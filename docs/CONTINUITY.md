@@ -1,5 +1,16 @@
 ﻿# CONTINUITY
 
+## 2026-11-28 - FAV contact sheets; side-wall ridge + pointed H beak built and queued (night sidewall_2026-11-28)
+
+- Contact sheets of the FAV-001 variants (23 designs): `docs/renders/2026-11-28-fav-variants/`.
+- Owner sketch on #17: ridges on the H-controlling side walls + pointed/curled side-wall lip. Optional `osse_rollback`
+  knobs `g_sr_deg/_n/_spacing_deg/_width_deg` (ATH per-direction angle lobes placed on the side walls),
+  `g_beak_h_point` (chevron H beak), `g_wrap_h_deg` (side-wall curl); absent = byte-identical. Tests: grid + mesh +
+  catalog **213 passed / 0 failed**. No published source specifies side-wall ridges (Bose included): labeled
+  experiment. Research `docs/research/typologies/FAV_SIDEWALL_RIDGE_BEAK_2026-11-28.md`; renders
+  `docs/renders/2026-11-28-sidewall-ridge/`.
+- Night `sidewall_2026-11-28` launched 13:57 (GPU idle): 5 singles + `favSW__sketch_cma` (80 valid) + verify top 3.
+
 ## Archive
 
 Entries dated before 2026-11-01 are archived verbatim; every November entry stays live.

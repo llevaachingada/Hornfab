@@ -141,3 +141,38 @@ def test_beak_moves_only_axially_after_start():
 def test_ridge_beak_illegal_values_refused(bad):
     with pytest.raises(GeneratorError):
         _pts({**FAV, **bad})
+
+
+# --- Side-wall ridges + pointed H beak + side-wall curl (2026-11-28) ---
+
+def test_sidewall_ridge_changes_only_side_rows():
+    _, m0 = _pts(FAV)
+    _, m1 = _pts({**FAV, "g_sr_deg": 5.0, "g_sr_n": 3.0, "g_sr_spacing_deg": 15.0, "g_sr_width_deg": 4.0})
+    a0, a1 = np.array(m0["row_a_deg"]), np.array(m1["row_a_deg"])
+    d = a1 - a0
+    assert d[0] == pytest.approx(5.0, abs=0.05)          # central ridge on the H axis (side-wall centre)
+    assert abs(d[-1]) < 0.05                             # V axis (top/bottom walls) untouched
+    assert abs(d[12]) < 0.05                             # diagonal untouched
+    assert d[4] == pytest.approx(5.0, abs=0.6)           # phi 15 deg: the second ridge (rows every 3.75 deg)
+
+
+def test_pointed_h_beak_is_a_chevron_and_zero_point_is_cos2():
+    plain = {**FAV, "g_sf_amt": 0.0, "g_sf_m": 0.0, "g_wrap_deg": 0.0, "g_r_lip_mm": 0.0}
+    smooth, _ = _pts({**plain, "g_beak_h_mm": 20.0})
+    same, _ = _pts({**plain, "g_beak_h_mm": 20.0, "g_beak_h_point": 0.0})
+    np.testing.assert_allclose(smooth, same, atol=1e-12)
+    pointy, _ = _pts({**plain, "g_beak_h_mm": 20.0, "g_beak_h_point": 1.0})
+    zs, zp = smooth[:, :, 2].max(axis=1), pointy[:, :, 2].max(axis=1)
+    assert zp[0] == pytest.approx(zs[0], abs=0.5)        # same apex projection on the H axis
+    assert zp[6] < zs[6] - 2.0                           # falls off faster away from the apex (chevron)
+
+
+def test_sidewall_curl_and_ridge_refusals():
+    p0, _ = _pts(FAV)
+    p1, _ = _pts({**FAV, "g_wrap_h_deg": 40.0})
+    np.testing.assert_allclose(p0[-1], p1[-1], atol=1e-9)   # V row lip unchanged (cos^2 = 0)
+    assert not np.allclose(p0[0], p1[0])
+    for bad in ({"g_sr_n": 2.0}, {"g_sr_deg": 5.0, "g_sr_n": 2.5}, {"g_beak_h_point": 0.5},
+                {"g_wrap_h_deg": 150.0, "g_wrap_deg": 120.0}, {"g_sr_deg": 25.0}):
+        with pytest.raises(GeneratorError):
+            _pts({**FAV, **bad})

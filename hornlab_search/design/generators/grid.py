@@ -2045,9 +2045,17 @@ ROWS_OSSE_ROLL_V_EXP_MAX_MM = 120.0
 #: beak_*: AXIAL lip offset dz = eta(u) [beak_h cos^2 + beak_v sin^2 + beak_d sin^2(2 phi)] (signed mm, + = toward the
 #: listener) after arc fraction beak_start, eta = quintic smootherstep (C2); the Klangfilm hv-core beak law in signed form.
 #: Optional: absent = byte-identical. LABELED HYPOTHESIS-SHAPE EXPERIMENT.
-ROWS_OSSE_ROLL_SHAPE_KNOBS = ("a_d_deg", "beak_h_mm", "beak_v_mm", "beak_d_mm", "beak_start")
+ROWS_OSSE_ROLL_SHAPE_KNOBS = ("a_d_deg", "beak_h_mm", "beak_v_mm", "beak_d_mm", "beak_start",
+                              "sr_deg", "sr_n", "sr_spacing_deg", "sr_width_deg", "beak_h_point", "wrap_h_deg")
+#: Side-wall ridges + pointed H beak (owner 2026-11-28, docs/research/typologies/FAV_SIDEWALL_RIDGE_BEAK_2026-11-28.md):
+#: sr_deg = signed wall-angle lobe(s) on the HORIZONTAL-controlling side walls (the ATH per-direction mechanism placed
+#: on the side walls instead of the diagonal): a(phi) += sr * sum_k exp(-((d - phi_k)/w)^2 / 2), d = angular distance
+#: from the H axis, phi_k = (k - (n-1)/2) * spacing; beak_h_point blends the H beak weight cos^2 -> (1 - |sin|) (a
+#: chevron rim, apex at mid-height, in side view); wrap_h_deg adds lip curl on the side walls, wrap += wrap_h cos^2.
 ROWS_OSSE_ROLL_SHAPE_RANGES = {"a_d_deg": (-15.0, 20.0), "beak_h_mm": (-60.0, 60.0), "beak_v_mm": (-60.0, 60.0),
-                               "beak_d_mm": (-40.0, 40.0), "beak_start": (0.3, 0.95)}
+                               "beak_d_mm": (-40.0, 40.0), "beak_start": (0.3, 0.95),
+                               "sr_deg": (-10.0, 10.0), "sr_n": (1.0, 4.0), "sr_spacing_deg": (6.0, 30.0),
+                               "sr_width_deg": (2.5, 12.0), "beak_h_point": (0.0, 1.0), "wrap_h_deg": (0.0, 90.0)}
 OSSE_ROLL_LABEL = (
     "LABELED HYPOTHESIS-SHAPE EXPERIMENT (owner-directed hybrid 2026-10-28): per-azimuth OS/OSSE "
     "wall from Magnus's profile_points formula (the constant-directivity throat), the even-lobe "
@@ -2154,6 +2162,12 @@ def _rows_osse_rollback_knobs(knobs: dict, prefix: str = "g") -> dict:
             if not (math.isfinite(v) and lo_s <= v <= hi_s):
                 raise registry.GeneratorError(f"osse_rollback rows: {n} must be in [{lo_s:g}, {hi_s:g}], got {v!r}")
             shape[n] = v
+    if "sr_n" in shape and shape["sr_n"] != int(shape["sr_n"]):
+        raise registry.GeneratorError(f"osse_rollback rows: sr_n must be an integer 1..4, got {shape['sr_n']}")
+    if any(k in shape for k in ("sr_n", "sr_spacing_deg", "sr_width_deg")) and "sr_deg" not in shape:
+        raise registry.GeneratorError("osse_rollback rows: sr_n / sr_spacing_deg / sr_width_deg need sr_deg")
+    if "beak_h_point" in shape and "beak_h_mm" not in shape:
+        raise registry.GeneratorError("osse_rollback rows: beak_h_point needs beak_h_mm")
     if "beak_start" in shape and not any(k in shape for k in ("beak_h_mm", "beak_v_mm", "beak_d_mm")):
         raise registry.GeneratorError("osse_rollback rows: beak_start needs a beak_h_mm / beak_v_mm / beak_d_mm")
     if shape:
@@ -2212,6 +2226,17 @@ def _rows_osse_rollback_marches(ok: dict, phis, r0: float, a0: float) -> list[di
         shp = ok.get("_shape") or {}
         if "a_d_deg" in shp:
             a_phi = a_phi + shp["a_d_deg"] * math.sin(2.0 * ang) ** 2
+        if "sr_deg" in shp:
+            dpsi = abs(math.atan2(math.sin(float(phi)), math.cos(float(phi))))
+            dpsi = min(dpsi, math.pi - dpsi)                               # angular distance from the H axis
+            n_sr = int(shp.get("sr_n", 1)); sp = math.radians(shp.get("sr_spacing_deg", 15.0))
+            wd = math.radians(shp.get("sr_width_deg", 5.0))
+            bump = 0.0
+            for kk in range(n_sr):
+                pk = (kk - 0.5 * (n_sr - 1)) * sp
+                for pos in (pk, -pk) if pk != 0.0 else (pk,):
+                    bump += math.exp(-0.5 * ((dpsi - pos) / wd) ** 2) * (0.5 if pk != 0.0 else 1.0)
+            a_phi = a_phi + shp["sr_deg"] * bump
         split = ok.get("_split") or {}
         k_phi = (ok["k"] if hv_rho is None
                  else ok["k"] * float(throat_hv.hv_scale_inverse(hv_rho, float(phi))))
@@ -2251,7 +2276,9 @@ def _rows_osse_rollback_marches(ok: dict, phis, r0: float, a0: float) -> list[di
             if not np.all(ys > 0.0):
                 raise registry.GeneratorError(
                     "osse_rollback: the superformula morph pinches the wall to zero radius")
-        beak = (shp.get("beak_h_mm", 0.0) * c2 + shp.get("beak_v_mm", 0.0) * s2
+        pt = shp.get("beak_h_point", 0.0)
+        w_h = (1.0 - pt) * c2 + pt * (1.0 - abs(math.sin(ang)))
+        beak = (shp.get("beak_h_mm", 0.0) * w_h + shp.get("beak_v_mm", 0.0) * s2
                 + shp.get("beak_d_mm", 0.0) * math.sin(2.0 * ang) ** 2)
         if beak != 0.0:
             fr = _arc_length(xs, ys); fr = fr / float(fr[-1])
@@ -2269,7 +2296,10 @@ def _rows_osse_rollback_marches(ok: dict, phis, r0: float, a0: float) -> list[di
                        * w * np.cos(lobes * float(phi)))
         end_deg = math.degrees(math.atan2(float(ys[-1] - ys[-2]), float(xs[-1] - xs[-2])))
         wrap = ok["wrap_deg"] * ((1.0 + ok["wrap_cos_amp"] * math.cos(lobes * float(phi)))
-                                 if lobes else 1.0)
+                                 if lobes else 1.0) + shp.get("wrap_h_deg", 0.0) * c2
+        if wrap > ROWS_OSSE_ROLL_MAX_WRAP_DEG:
+            raise registry.GeneratorError(
+                f"osse_rollback: wrap {wrap:.1f} deg (wrap_deg + wrap_h_deg) exceeds {ROWS_OSSE_ROLL_MAX_WRAP_DEG:g}")
         xs, ys, lip = append_tangent_lip(xs, ys, ok["r_lip_mm"], end_deg, wrap_deg=wrap)
         stop = end_deg + (wrap if ok["r_lip_mm"] > 0.0 else 0.0)
         out.append({"phi": float(phi), "phi_deg": float(np.degrees(phi)), "a_deg": float(a_phi),
