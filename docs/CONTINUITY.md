@@ -9,6 +9,15 @@ Entries dated before 2026-11-01 are archived verbatim; every November entry stay
 - Machine-readable index: [docs/history/manifest.json](history/manifest.json).
 
 ## 2026-11-28 - Agent tooling enforced across Claude Code / OpenCode / Codex; CI made to really run
+- **CI round 2 (PR #78):** 541 -> 23 failures once the mesher/bayes installs landed. Then: 14 tests read
+  machine-local data (gitignored `runs/`, `system_runs/`, `C:/Users/hunte/Github/boundary-lab`) ->
+  new `conftest.requires_local_path(...)` gate (they still run in full on the owner's checkout);
+  `tools/data/system_cases.py` used `Path()` on recorded Windows paths (real Linux bug ->
+  `PureWindowsPath`); plughorn previews need the `[cad]` extra -> existing `requires_build123d`;
+  grid self-approach test pinned physics SHAs (solve cache is off when SHAs are unknown);
+  `study_production[current]` -> `requires_beat`; `reference_cli` run-exists test needs Boundary Lab.
+  3 `sculpted_rosse` bit-exact float64 surface hashes differ on Linux (libm last-ulp) ->
+  `conftest.measured_on_windows`; they still run on every Windows run.
 
 - **Owner ask:** make agent instructions, skills and repo rules actually enforced and working across
   Claude Code, OpenCode (oh-my-opencode-slim) and Codex; make CI green; housekeeping.

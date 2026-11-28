@@ -12,6 +12,8 @@ The real Boundary Lab staging/validate/solve paths stay behind the established
 """
 from __future__ import annotations
 
+from conftest import requires_local_path
+
 import json
 import os
 import shutil
@@ -332,6 +334,7 @@ def test_build_solve_argv_matches_the_recorded_smoke_invocation() -> None:
     ]
 
 
+@requires_local_path("C:/Users/hunte/Github/boundary-lab")
 def test_solve_refuses_an_existing_run_directory(tmp_path: Path) -> None:
     case = _copy_run_case(tmp_path)
     (case / "case.blab.json").write_text(json.dumps(_fake_project()), encoding="utf-8")
