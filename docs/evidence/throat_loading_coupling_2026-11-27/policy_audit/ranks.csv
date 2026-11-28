@@ -1,0 +1,3 @@
+brief_key,brief_name,objective_version,n_rows,job,rank_j,rank_load,rank_min_r_common,rank_nonload,j_minus_minr
+rolled_bb_h065_2026_11_25|11|900.0|8000.0|5600.0,rolled_bb_h065_2026_11_25,11,2,control,2,1,2,2,0
+rolled_bb_h065_2026_11_25|11|900.0|8000.0|5600.0,rolled_bb_h065_2026_11_25,11,2,h065,1,2,1,1,0

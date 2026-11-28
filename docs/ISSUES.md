@@ -1,5 +1,18 @@
 ﻿# ISSUES
 
+## 2026-11-28 - Acoustic integrity: WP0–WP4 + WP6 R0
+
+- DONE: bb_h exact replay and three-policy report; additive loading/source contract (22 tests);
+  18-identity verified driver registry (46 tests); complex coupling pilot (35 tests); research-only
+  policy audit (25 tests); WP6 R0 reflection diagnostics (11 tests); verification proposal and
+  deferred lanes.
+- OPEN: dense-LF physical significance of the 896.28 Hz dip (WP5, not authorized).
+- OPEN: `UNRESOLVED` production gate semantics, additive `drive()` key approval, catalog P12
+  completeness bar, surface-cap-as-port policy, and WP5/R1/R2/WP7/WP8 authorization.
+- OPEN: plan says "15 anchors" while its annex table has 16 model rows; registry covers all 16 as
+  18 impedance variants. HD1480T 0.8 vs 1.2 kHz conflict and JBL min-XO null recorded.
+- VERIFY: scoped 153 passed; full offline `.venv` 74 failed/0 errors, all documented baseline.
+
 ## 2026-11-27 (night, 3) - Log sweep
 
 - DONE: CODE_MAP/ACTIVE_STATE/NOTES_FOR_SENIOR synced for the research view.

@@ -13,6 +13,10 @@ used.
 Companion catalogs: [research by topic](../research/README.md) ·
 [queue sources of truth](../queue/README.md).
 
+## Acoustic integrity
+
+- [docs/evidence/throat_loading_coupling_2026-11-27/](throat_loading_coupling_2026-11-27) — 2026-11-27 — CPU-only release: bb_h policy mismatch (h065 study fail +0.0270 @ 896.28 Hz; v11/gate pass), loading/source contract, 18-driver registry, coupling pilot, policy audit, WP6 R0; no solve.
+
 ## CD backbone
 
 - [docs/evidence/cd_variants_2026-11-25/](cd_variants_2026-11-25) — 2026-11-25 — **negative** — No variant passes all six rules (14 solves): 8 kHz H tops 59.9 deg; mid-band fails; hypothesis rejected.
@@ -157,6 +161,8 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 ## Crowe typology and geometry truth
 
+- [docs/renders/2026-11-28-sidewall-ridge/](../renders/2026-11-28-sidewall-ridge/README.md) — 2026-11-28 — geometry only: side-wall ridge + pointed H beak variants (owner sketch) on the FAV-001 horn; research `docs/research/typologies/FAV_SIDEWALL_RIDGE_BEAK_2026-11-28.md`, night `sidewall_2026-11-28`.
+- [docs/renders/2026-11-28-fav-variants/](../renders/2026-11-28-fav-variants/README.md) — 2026-11-28 — geometry only: two high-res contact sheets of the FAV-001 (Crowe-X on OS-SE) variants: P1 split-plane, SplitCore, 9-deg, 2-inch, room 90x50/90x60, 400 mm cube and 13 ridge+beak designs; 3D views + H/V cuts and mouth outline at one mm scale.
 - [docs/evidence/crowe_v2a_geometry_truth/](crowe_v2a_geometry_truth) — 2026-11-17 — 12 admitted four-DOF cases (seed, interiors, single-variable pairs, corners); no invalid corner dropped; no outcome claimed.
 - [docs/evidence/CROWE_V2A_SOLVER_SURFACE_TRUTH_2026-11-17.md](CROWE_V2A_SOLVER_SURFACE_TRUTH_2026-11-17.md) — 2026-11-17 — DONE: p99 error about 0.11-0.13 mm across 12 cases; rank 4; 26 tests pass.
 - [docs/evidence/CROWE_HV_AREA_ASPECT_V2A_2026-11-16.md](CROWE_HV_AREA_ASPECT_V2A_2026-11-16.md) — 2026-11-16 — Four search dimensions only, hold fixed at 0; law-level and mesh evidence, no BEM solve.

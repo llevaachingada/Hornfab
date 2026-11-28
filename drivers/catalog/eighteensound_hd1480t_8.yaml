@@ -1,0 +1,39 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: Eighteen Sound
+  model: HD1480T
+  variant: HD1480T-8
+  impedance_ohm: 8
+  architecture: single_diaphragm_dome
+  source_url: https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "manufacturer product page and HD1480T 8 ohm datasheet PDF, retrieved 2026-11-27 (plan URL eighteensound.com was unreachable; eighteensound.it mirror opened)"
+  evidence_grade: published
+interface:
+  nominal_exit: "1.4 in"
+  actual_exit_diameter_mm: 35
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: unpublished
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published: {}
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 800
+  min_crossover_filter: "12 dB/oct or higher high-pass"
+  min_crossover_condition: "Specification table Recommended Crossover 0.8 kHz with 12 dB/oct. or higher slope high-pass filter; driver mounted on Eighteen Sound XR1464C horn. CONFLICT: the manufacturer description says the diaphragm 'lowers the minimum crossover point value at 1,2kHz'; both statements are recorded, not silently resolved."
+  power_aes_w: 100
+  power_condition: "Nominal Power Handling 100 W; Continuous Power Handling 200 W (3 dB greater than nominal); 2 hour pink noise test from the recommended crossover to 20 kHz, power calculated on rated nominal impedance"
+  sensitivity_db: 109
+  sensitivity_condition: "Applied RMS Voltage is set to 2.83 V for 8 ohms nominal impedance; driver mounted on Eighteen Sound XR1464C horn"
+  frequency_range_hz: [500, 20000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Ti-Pen diaphragm; 75 mm voice coil; 1.8 T; ferrite. CONFLICT RECORDED: the specification table lists Recommended Crossover 0.8 kHz while the manufacturer description says 'lowers the minimum crossover point value at 1,2kHz'. No silent choice is made. The product page and current datasheet PDF both give throat diameter 35 mm; the plan annex's alternative 35.5 mm was not reproduced by the opened primary source. Mounting-hole pattern is not listed, so mounting is marked unpublished."

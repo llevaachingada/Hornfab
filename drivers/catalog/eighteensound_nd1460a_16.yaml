@@ -1,0 +1,39 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: Eighteen Sound
+  model: ND1460A
+  variant: ND1460A-16
+  impedance_ohm: 16
+  architecture: single_diaphragm_dome
+  source_url: https://www.eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "manufacturer product page and ND1460A 16 ohm datasheet PDF, retrieved 2026-11-27 (plan URL eighteensound.com was unreachable; eighteensound.it mirror opened)"
+  evidence_grade: published
+interface:
+  nominal_exit: "1.4 in"
+  actual_exit_diameter_mm: 35
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: unpublished
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published: {}
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 800
+  min_crossover_filter: "12 dB/oct or higher high-pass"
+  min_crossover_condition: "Recommended Crossover 0.8 kHz with 12 dB/oct. or higher slope high-pass filter; driver mounted on Eighteen Sound XR1464C horn"
+  power_aes_w: 80
+  power_condition: "Nominal Power Handling 80 W; Continuous Power Handling 160 W (3 dB greater than nominal); 2 hour pink noise test from the recommended crossover to 20 kHz, power calculated on rated nominal impedance"
+  sensitivity_db: 110
+  sensitivity_condition: "Applied RMS Voltage is set to 2.83 V for 8 ohms nominal impedance (exact manufacturer note on the 16 ohm datasheet; retained verbatim, not corrected or inferred)"
+  frequency_range_hz: [500, 20000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Aluminium dome on PEN surround; 75 mm voice coil; 1.9 T; neodymium. Mounting-hole pattern is not listed on the product page or datasheet, so mounting is marked unpublished. The 16 ohm datasheet retains the 8 ohm sensitivity-voltage note; no 16 ohm voltage was inferred."

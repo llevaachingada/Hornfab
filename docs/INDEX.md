@@ -18,6 +18,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [ISSUES.md](ISSUES.md) — open work, newest first (read the first 60–80 lines only). **CURRENT**
 - [NEXT_DEV_PRIORITIES.md](NEXT_DEV_PRIORITIES.md) — next development round: priorities (after the beta). **CURRENT**
 - [../NOTES_FOR_SENIOR.md](../NOTES_FOR_SENIOR.md) — append-only senior notes (read the last 60 lines only). **CURRENT**
+- [Plan 13 — acoustic integrity](plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md) — WP0–WP4 + WP6 R0 execution plan; CPU-only, frozen scope. **CURRENT**
 
 ## Acoustic knowledge
 
@@ -88,6 +89,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 ## Evidence by family
 
 - [evidence/CATALOG.md](evidence/CATALOG.md) — one line per evidence folder, evidence document and committed queue copy. **CURRENT**
+- [Acoustic integrity: throat loading and driver coupling](evidence/throat_loading_coupling_2026-11-27/README.md) — WP0–WP4 + WP6 R0 evidence, 2026-11-27. **CURRENT**
 - [CD backbone](evidence/CATALOG.md#cd-backbone) — CD backbone. **CURRENT**
 - [Coverage, constancy and room fit](evidence/CATALOG.md#coverage-constancy-and-room-fit) — Coverage, constancy and room fit. **CURRENT**
 - [Compact 400, favL and size policy](evidence/CATALOG.md#compact-400-favl-and-size-policy) — Compact 400, favL and size policy. **CURRENT**

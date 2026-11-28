@@ -8,6 +8,36 @@ Entries dated before 2026-11-01 are archived verbatim; every November entry stay
 - 2026-10-23 to 2026-10-31 (158 blocks): [docs/history/CONTINUITY_2026-10-23_2026-10-31.md](history/CONTINUITY_2026-10-23_2026-10-31.md) (rotated 2026-11-25).
 - Machine-readable index: [docs/history/manifest.json](history/manifest.json).
 
+## 2026-11-28 - Acoustic integrity: WP0–WP4 + WP6 R0 (CPU-only)
+
+- **WP0:** `tools/analysis/throat_loading_case.py` replays the frozen 16-row bb_h sweep from stored
+  responses (no solve). h065 J `4.6755183089792665`, h065_th025 `4.678685677764932`, control
+  `8.120908895342117` with the matched brief. The study rule actually filters `f >= 880` with no
+  upper cap; h065 fails by `+0.027035688841732464` at `896.28 Hz`, while the v11 `load` term is
+  `0.0` and `gate_audit.gate_loading` passes. The 900 Hz `R` is interpolated
+  (`0.8743265431342389`), not measured. `h065_ri022` has lower J (`4.348819331702018`) but also
+  fails; dense-LF significance is `[unresolved]`.
+- **WP1:** additive `metrics/evidence.py` + `metrics/loading.py` (strict grids, NaN-safe crossings,
+  bounded onset, ln-f deficits, explicit peak/RMS power, passivity, balloon quadrature, energy
+  closure); 22 tests; h065 build gives v11-window min Re(z) `0.9948894300149006`.
+- **WP2:** verified `drivers/catalog/` registry: 16 model rows, 18 variants, 315 provenance rows;
+  all P12-incomplete and strict-refused, BMS coaxial-refused; 46 tests. HD1480T 0.8/1.2 kHz
+  conflict, Axi2050 null min XO and JBL 2451 38 mm/PDF evidence recorded.
+- **WP3:** additive complex/power keys in `driver/compression.py` + `driver/coupling.py`; six stored
+  candidates, parity `2.84e-14 dB`, power residual `6.35e-16 W`, 35 tests; bracket results
+  `[inferred]`, no safe-SPL claim, HF200-class refused on 1.4-inch sources.
+- **WP4:** research-only `objective/loading_policy.py` + `loading_policy_audit.py`: 32 rows, 480
+  policy results, exact legacy parity, 16-row manifest study rule 11 PASS / 5 FAIL (all rows 17/15),
+  sensitivity/ranks/Pareto; no production wiring.
+- **WP5/6 R0:** `metrics/reflection.py` + retrospective tool: 26/26 stored cases, 11 tests, all R0
+  labels (`proxy_only`, `port_mode_verified=False`, `sparse_grid`, `impulse_available=False`);
+  verification proposal and deferred-lane ledger; no impulse/reflectance claim.
+- **Verification:** scoped suite `153 passed`; full offline `.venv` profile `74 failed, 0 errors`,
+  all in the documented baseline (metric-BO environment/other-lane items), no scoped failure. No
+  GPU/solve/mesher/gpu-clean, no production default/weight/gate/brief change, stale GPU lock untouched.
+- **Evidence:** `docs/evidence/throat_loading_coupling_2026-11-27/`. Plan:
+  `docs/plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md`.
+
 ## 2026-11-27 (night, 3) - Research-view log sweep
 
 - Logging surfaces synced: CODE_MAP (index.py, Typologies list, view switch), ACTIVE_STATE pointer to the research

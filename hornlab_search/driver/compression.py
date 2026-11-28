@@ -65,6 +65,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..compare.hornfab_side import accel_to_canonical
 from ..constants import C_AIR, REF_P, RHO_AIR
 from ..metrics.loudness import onaxis_pressure_per_accel, throat_area_m2
 
@@ -280,7 +281,13 @@ def drive(driver: CompressionDriver, resp, *, volts_rms: float = 2.83, ref_dista
     ``inductance_model`` ('plain' / 'lr2'). The throat SHAPE versus the driver exit is checked from the
     mesh by tools/loudness_report.py (an aspect-stretched OS throat has the right area class but the
     wrong shape). Raises ``ValueError`` when the response has no throat impedance or no usable throat
-    area."""
+    area.
+
+    Additive complex/power keys (2026-11-27, never used by the magnitude path): ``throat_velocity_mps_complex``,
+    ``throat_volume_velocity_m3s``, ``current_a_rms_complex``, ``diaphragm_velocity_mps_complex``,
+    ``p_axis_pa`` (complex Pa per volt RMS at ``ref_distance_m``; ``None`` without ``resp.p_h``,
+    with the reason in ``coupling_assumptions``), ``electrical_power_w``, ``apparent_power_va``,
+    ``power_factor`` and ``coupling_assumptions``."""
     if resp.z_throat is None:
         raise ValueError("drive: the response has no throat impedance (z_throat)")
     area = throat_area_m2(resp)
@@ -331,9 +338,23 @@ def drive(driver: CompressionDriver, resp, *, volts_rms: float = 2.83, ref_dista
     vt = ut / area
 
     r = float((resp.meta or {}).get("distance_m", float("nan")))
-    p_axis = onaxis_pressure_per_accel(resp) * w * np.abs(vt) * (r / float(ref_distance_m))
+    ref_distance = float(ref_distance_m)
+    p_axis = onaxis_pressure_per_accel(resp) * w * np.abs(vt) * (r / ref_distance)
     p_in = np.real(float(volts_rms) * np.conj(i))
     p_ac = np.real(zta) * np.abs(ut) ** 2
+    # Complex pressure per unit velocity (canonical exp(+j w t)), times this drive's throat velocity.
+    # ``accel_to_canonical`` conjugates the stored exp(-i w t) acceleration pressure once; the magnitude
+    # is |p_h| * w, which is exactly the magnitude chain behind ``spl_onaxis_db`` below.
+    if resp.p_h is not None:
+        h_v = accel_to_canonical(np.asarray(resp.p_h, dtype=complex)[:, resp.axis_index], f)
+        p_axis_complex = h_v * vt * (r / ref_distance)
+        phase_reason = None
+    else:
+        p_axis_complex = None
+        phase_reason = "response has no complex pressure (p_h); pressure phase is unavailable"
+    apparent = np.abs(float(volts_rms) * np.conj(i))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        power_factor = np.where(apparent > 0.0, p_in / apparent, np.nan)
     with np.errstate(divide="ignore", invalid="ignore"):
         out = {
             "freqs_hz": f,
@@ -351,6 +372,36 @@ def drive(driver: CompressionDriver, resp, *, volts_rms: float = 2.83, ref_dista
             "breakup_applied": bool(d.f_breakup_hz is not None),
             "rear_box_m3": d.rear_box_m3,
             "inductance_model": d.inductance_model,
+            # -- additive complex / power diagnostics (2026-11-27, WP3). Existing keys above are
+            # byte-identical to before; these are new and never feed a magnitude path.
+            "throat_velocity_mps_complex": vt,
+            "throat_volume_velocity_m3s": ut,
+            "current_a_rms_complex": i,
+            "diaphragm_velocity_mps_complex": v,
+            "p_axis_pa": p_axis_complex,
+            "electrical_power_w": p_in,
+            "apparent_power_va": apparent,
+            "power_factor": power_factor,
+            "coupling_assumptions": {
+                "time_convention": "exp(+j w t), rms",
+                "volts_rms": float(volts_rms),
+                "ref_distance_m": ref_distance,
+                "pressure_phase_available": bool(resp.p_h is not None),
+                "pressure_phase_reason": phase_reason,
+                "piston_model": True,
+                "modal_source": False,
+                "nonlinear_model": False,
+                "thermal_model": False,
+                "phase_plug_model": "short lossless channels (pressure and volume velocity continuous)",
+                "cap_area_used_as_port_area": False,
+                "compression_ratio_basis": (
+                    "Sd / driven throat area (lumped model assumption; not a planar port area)"
+                ),
+                "complex_pressure_source": (
+                    "stored p_h (unit normal acceleration, exp(-j w t) -> canonical H_v)"
+                    if resp.p_h is not None else None
+                ),
+            },
         }
     return out
 

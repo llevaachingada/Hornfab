@@ -1,0 +1,39 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: BMS Speakers
+  model: "4590"
+  variant: "4590-16"
+  impedance_ohm: 16
+  architecture: coaxial_multiport
+  source_url: https://bmsspeakers.com/product/2-coaxial-compression-driver/
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "manufacturer product page, retrieved 2026-11-27; page states nominal impedance '8 or 16 Ohm'"
+  evidence_grade: published
+interface:
+  nominal_exit: "2 in"
+  actual_exit_diameter_mm: 50.8
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: "4 x M6 on 101.6 mm PCD"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published: {}
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 300
+  min_crossover_filter: null
+  min_crossover_condition: "Recommended Crossover: 300 Hz (slope not published); coaxial MF/HF design with internal middle/high crossover at 6300 Hz"
+  power_aes_w: null
+  power_condition: "MF: 150 W AES above 400 Hz, 1000 W peak above 500 Hz; HF: 80 W AES, 450 W peak (no single scalar AES rating applies to this coaxial driver)"
+  sensitivity_db: 118
+  sensitivity_condition: "1 W / 1 m on BMS 2242 horn"
+  frequency_range_hz: [300, 22000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Coaxial/multiport with separate MF and HF diaphragms; internal crossover 6300 Hz; MF 300-7000 Hz, HF 6000-22000 Hz; scalar coupling refused. The single manufacturer page states nominal impedance '8 or 16 Ohm'; the 8 ohm and 16 ohm identities differ only by rated impedance, all other values are model-level published data."

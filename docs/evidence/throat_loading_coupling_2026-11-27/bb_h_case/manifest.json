@@ -1,0 +1,173 @@
+{
+  "command": "python tools/analysis/throat_loading_case.py --out docs/evidence/throat_loading_coupling_2026-11-27/bb_h_case",
+  "control": {
+    "brief_name": "rolled_bb_h065_2026_11_25",
+    "brief_run": "runs/20261125T131111Z-verify-1f727a",
+    "brief_source": "reconstructed_from_matched_run",
+    "control_min_R": 0.9908789007709835,
+    "job": "control",
+    "study_floor": 0.8908789007709835
+  },
+  "counts": {
+    "exact_complete": 16,
+    "gate_audit_load_pass": 16,
+    "rows": 16,
+    "study_rule_fail": 5,
+    "study_rule_fail_jobs": [
+      "h100",
+      "lame_h050",
+      "lame_h100",
+      "h065",
+      "h065_ri022"
+    ],
+    "v11_objective_load_pass": 16
+  },
+  "dedup": {
+    "duplicate_groups": [],
+    "rows": 16,
+    "unique_physical_ids": 16
+  },
+  "manifest": [
+    {
+      "design_hash": "fa5b207bca6d",
+      "expected_j": 8.120908895342117,
+      "job": "control",
+      "run_dir": "runs/rolled_lame_anchor_verify_2026-11-24/rolled"
+    },
+    {
+      "design_hash": "5d7e895fb799",
+      "expected_j": 5.406979987985896,
+      "job": "h050",
+      "run_dir": "runs/20261125T005748Z-verify-576beb"
+    },
+    {
+      "design_hash": "7ccb8ca2d05f",
+      "expected_j": 5.559357432168108,
+      "job": "h100",
+      "run_dir": "runs/20261125T005859Z-verify-a8c159"
+    },
+    {
+      "design_hash": "5356b7b8ff3b",
+      "expected_j": 7.856915856839918,
+      "job": "lame_h050",
+      "run_dir": "runs/20261125T010025Z-verify-9884a8"
+    },
+    {
+      "design_hash": "b95a5bd14d89",
+      "expected_j": 7.9943012212322575,
+      "job": "lame_h100",
+      "run_dir": "runs/20261125T010117Z-verify-31638b"
+    },
+    {
+      "design_hash": "5d7e895fb799",
+      "expected_j": 5.377030809139798,
+      "job": "h050_epw9",
+      "run_dir": "runs/20261125T010331Z-verify-972a9e"
+    },
+    {
+      "design_hash": "987d88259433",
+      "expected_j": 6.473473808745943,
+      "job": "h035",
+      "run_dir": "runs/20261125T130851Z-verify-38c04e"
+    },
+    {
+      "design_hash": "a211fd8aec61",
+      "expected_j": 5.7429473498970385,
+      "job": "h045",
+      "run_dir": "runs/20261125T131005Z-verify-1cac90"
+    },
+    {
+      "design_hash": "aaccb6c1b730",
+      "expected_j": 4.6755183089792665,
+      "job": "h065",
+      "run_dir": "runs/20261125T131111Z-verify-1f727a"
+    },
+    {
+      "design_hash": "a155f19db56e",
+      "expected_j": 4.678685677764932,
+      "job": "h065_th025",
+      "run_dir": "runs/20261125T153942Z-verify-eff909"
+    },
+    {
+      "design_hash": "9e540821574a",
+      "expected_j": 5.005758989471142,
+      "job": "h065_th030",
+      "run_dir": "runs/20261125T154048Z-verify-727459"
+    },
+    {
+      "design_hash": "b4e499b42a45",
+      "expected_j": 4.348819331702018,
+      "job": "h065_ri022",
+      "run_dir": "runs/20261125T154149Z-verify-d92d5e"
+    },
+    {
+      "design_hash": "47790d111bf1",
+      "expected_j": 5.232931088347361,
+      "job": "h065_ri038",
+      "run_dir": "runs/20261125T154255Z-verify-07c9c4"
+    },
+    {
+      "design_hash": "cda0da0fe14f",
+      "expected_j": 5.2719479184923745,
+      "job": "h050_th025",
+      "run_dir": "runs/20261125T154402Z-verify-94038c"
+    },
+    {
+      "design_hash": "c9c809221014",
+      "expected_j": 4.874625938572689,
+      "job": "h080_th030",
+      "run_dir": "runs/20261125T154554Z-verify-4a2a3b"
+    },
+    {
+      "design_hash": "a155f19db56e",
+      "expected_j": 4.662802279420937,
+      "job": "h065_th025_epw9",
+      "run_dir": "runs/20261125T154757Z-verify-9417e2"
+    }
+  ],
+  "outputs": {
+    "candidates.csv": {
+      "bytes": 22651,
+      "sha256": "c5f772d3c9df9b93a02f4b8d9bc29e1f3272a50118ffd2fa219a64c7ad061174"
+    },
+    "case.json": {
+      "bytes": 96725,
+      "sha256": "e7ee057243008b6ef52b612f97c1cddf51fc101c8365c66da3a07226ddeb5fc8"
+    },
+    "z_rx.png": {
+      "generated": true,
+      "status": "generated"
+    }
+  },
+  "plan": "docs/plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md",
+  "plan_sections": [
+    "2.2",
+    "2.3",
+    "2.4",
+    "WP0",
+    "9.WP0"
+  ],
+  "policies": {
+    "gate_audit": {
+      "absolute_re_z_floor": 0.5,
+      "window_hz": "[F_X, min(8000, band_hi, f11)]"
+    },
+    "study_rule": {
+      "filter_hz": 880.0,
+      "floor": "control_min_R - 0.1",
+      "upper_cap_hz": null
+    },
+    "v11_objective": {
+      "absolute_re_z_floor": 0.5,
+      "window_hz": "[F_X, min(band_hi, f11)]"
+    }
+  },
+  "schema": "throat_loading_case.bb_h.v1",
+  "study_rule": {
+    "filter_hz": 880.0,
+    "floor": 0.8908789007709835,
+    "floor_offset_R": 0.1,
+    "upper_cap_hz": null
+  },
+  "tool": "tools/analysis/throat_loading_case.py"
+}
