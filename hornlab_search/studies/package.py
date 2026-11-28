@@ -1,4 +1,4 @@
-﻿"""Immutable adaptive-serial run packages for Bayesian design studies.
+"""Immutable adaptive-serial run packages for Bayesian design studies.
 
 A package is an authorization binding, not a claim that future candidates are
 known.  Its bytes are canonical JSON and its identity is the SHA-256 of those

@@ -33,6 +33,11 @@ STUDY_MODULES = [
 FORBIDDEN_CLEANUP = ('gpu-clean', 'clear_stale_hosts', 'taskkill',
                      'subprocess.Popen', 'subprocess.run', 'os.kill',
                      '.terminate(', '.kill(')
+#: Exact spawn sites the owner-approved features need (path, token) -> allowed count. Spawning the
+#: ordinary CLI is not host cleanup; every kill/cleanup token above stays forbidden everywhere.
+#: study_jobs._subprocess_runner (b019623b, 2026-11-15): runs `hornlab_search.cli verify` in the
+#: study interpreter and waits for it (never kills, never a second solver). Logged 2026-11-28.
+SANCTIONED_SPAWNS = {('hornlab_search/gui/study_jobs.py', 'subprocess.Popen'): 1}
 
 
 def _lane(tmp_path):
@@ -116,6 +121,9 @@ def test_study_modules_have_no_host_cleanup_or_process_kill_paths():
         text = (root / relative).read_text(encoding='utf-8')
         for token in FORBIDDEN_CLEANUP:
             if token in text:
+                allowed = SANCTIONED_SPAWNS.get((relative.as_posix(), token))
+                if allowed is not None and text.count(token) == allowed:
+                    continue
                 hits.append((relative.as_posix(), token))
     assert hits == [], f'study path can touch hosts/processes: {hits}'
 

@@ -1,4 +1,4 @@
-﻿"""Metric refit transaction, restart, crash-recovery and budget tests.
+"""Metric refit transaction, restart, crash-recovery and budget tests.
 
 The acoustic evaluation is a pure-Python fake (``measure_fn``); everything else is real: the
 study service, the durable journal, :func:`run_package`, :class:`MetricRefitLedger`, the

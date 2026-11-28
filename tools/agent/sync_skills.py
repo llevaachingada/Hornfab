@@ -35,17 +35,15 @@ _ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 def _frontmatter(text: str) -> tuple[dict, int] | None:
     """(fields, index just after the closing ``---`` line) or None when there is no frontmatter."""
-    if not text.startswith("---\n"):
-        return None
-    end = text.find("\n---\n", 4)
-    if end < 0:
+    m = re.match(r"---\r?\n(.*?)\r?\n---\r?\n", text, re.S)   # LF or CRLF (Windows editors)
+    if m is None:
         return None
     fields = {}
-    for line in text[4:end].splitlines():
-        m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
-        if m:
-            fields[m.group(1)] = m.group(2).strip().strip('"').strip("'")
-    return fields, end + len("\n---\n")
+    for line in m.group(1).splitlines():
+        f = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
+        if f:
+            fields[f.group(1)] = f.group(2).strip().strip('"').strip("'")
+    return fields, m.end()
 
 
 def validate(skill_id: str, text: str) -> list[str]:

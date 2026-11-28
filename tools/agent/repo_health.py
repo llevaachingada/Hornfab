@@ -39,7 +39,8 @@ CODEX_DOC_BUDGET = 32 * 1024
 def git(root: Path, *args: str, timeout: int = 30) -> str:
     r = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=timeout)
-    return r.stdout.strip() if r.returncode == 0 else ""
+    # rstrip only: `git status --porcelain` lines start with a significant space (" M path").
+    return r.stdout.rstrip() if r.returncode == 0 else ""
 
 
 def _du_mb(p: Path) -> float:
@@ -52,13 +53,13 @@ def checks(root: Path, fetch: bool = False, now: float | None = None) -> list[tu
     now = time.time() if now is None else now
     out: list[tuple[str, str, str]] = []
 
-    hooks = git(root, "config", "--get", "core.hooksPath")
+    hooks = git(root, "config", "--get", "core.hooksPath").strip()
     if hooks.replace("\\", "/").rstrip("/") == ".githooks":
         out.append(("OK", "hooks", "git hooks active (.githooks)"))
     else:
         out.append(("FAIL", "hooks", "git hooks are OFF - run: git config core.hooksPath .githooks"))
 
-    top = Path(git(root, "rev-parse", "--show-toplevel") or root)
+    top = Path(git(root, "rev-parse", "--show-toplevel").strip() or root)
     wts = [ln[9:] for ln in git(root, "worktree", "list", "--porcelain").splitlines()
            if ln.startswith("worktree ")]
     extra = [w for w in wts if Path(w).resolve() != CANONICAL.resolve()]

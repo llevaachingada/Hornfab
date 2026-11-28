@@ -9,6 +9,7 @@ pre-commit (blocks the commit):
   * the .agents/skills mirror must match .claude/skills (tools/agent/sync_skills.py)
   * no staged file larger than 10 MB (data belongs in runs/, which is gitignored)
   * no staged path under runs/, .venv/, cache/, dataset/ or a root-level scratch_* path
+  * no staged .py file starting with a UTF-8 BOM (tools reading source as utf-8 skip it)
 pre-push (blocks the push) for main and hornfab-all-*:
   * the pushed range must touch docs/CONTINUITY.md AND docs/ISSUES.md (the repo push rule)
   * the skills mirror must be in sync
@@ -73,7 +74,22 @@ def pre_commit() -> list[str]:
             size = 0
         staged.append((n, size))
     errs = staged_problems(staged)
+    errs += bom_problems(n for n, _ in staged)
     errs += [f"skills: {e}" for e in sync_skills.check(root)]
+    return errs
+
+
+def bom_problems(names) -> list[str]:
+    """Staged .py files that start with a UTF-8 BOM. Python imports them, but tools that read
+    source as plain UTF-8 (ast-based audits) silently skip them: cache_producer_audit missed
+    search/evaluate.py that way until 2026-11-28."""
+    errs = []
+    for n in names:
+        if not n.endswith(".py"):
+            continue
+        head = subprocess.run(["git", "cat-file", "-p", f":{n}"], capture_output=True).stdout[:3]
+        if head == b"\xef\xbb\xbf":
+            errs.append(f"{n}: starts with a UTF-8 BOM; save it as UTF-8 without BOM")
     return errs
 
 

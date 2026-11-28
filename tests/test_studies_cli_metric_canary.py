@@ -69,6 +69,13 @@ def _cli_root(tmp_path, monkeypatch):
     record = _approval_record(tmp_path, stages, status='HELD_PENDING_PARENT_RELEASE',
                               owner_authorization={'authorized': False})
     monkeypatch.setattr(package_mod, 'repo_root', lambda: tmp_path)
+    # Hermetic dependency pins: the real package freezes the INSTALLED HornLab SHAs, which differ per
+    # environment (CI and the bayes venv lack hornlab_bempp_bem -> 'unknown' -> refused). This test
+    # is about the CLI flow, so pin fixed valid SHAs (the pin rule itself is tested in
+    # test_studies_package_metric_real.py::test_dependency_pins_accept_archived_git_shas_and_refuse_unknown).
+    from hornlab_search.search import evaluate as _ev
+    monkeypatch.setattr(_ev, 'collect_lib_shas', lambda: {
+        'hornlab_mesher': 'a' * 40, 'hornlab_beat_bem': 'b' * 40, 'hornlab_bempp_bem': 'c' * 40})
     return stages, record
 
 
