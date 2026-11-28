@@ -14,6 +14,26 @@ globally installed skills. Measured 2026-11-17 with `opencode debug skill` (Open
 A pointer `AGENTS.md` alone does **not** fix skill discovery. The fix is either to launch OpenCode in
 the canonical checkout or to register the nested skill source explicitly.
 
+## Three tools, one setup (2026-11-28)
+
+The owner works with **Claude Code, OpenCode (oh-my-opencode-slim) and Codex** in this repo. What
+each one reads, checked against the official docs on 2026-11-28:
+
+| | Rules file | Project skills | Session-start check |
+|---|---|---|---|
+| Claude Code | `CLAUDE.md` (points to `AGENTS.md`) | `.claude/skills/` | automatic: `.claude/settings.json` SessionStart runs `tools/agent/repo_health.py` |
+| OpenCode | `AGENTS.md` (then ancestors, e.g. `Hrns/AGENTS.md`) | `.agents/skills/`, `.claude/skills/` (and `.opencode/skills/`, which would win: keep it absent) | AGENTS.md step 1 |
+| Codex | `AGENTS.md` from the git root down (max 32 KiB) | `.agents/skills/` only | AGENTS.md step 1 |
+
+- **Skills:** edit `.claude/skills/<id>/SKILL.md` only, then run
+  `.venv\Scripts\python.exe tools\agent\sync_skills.py`. It writes full copies to `.agents/skills/`.
+  Frontmatter must carry `name` (= folder name) and `description`; Codex hides skills without both.
+- **Enforcement that works in every tool is git:** `.githooks/` (pre-commit, pre-push) calls
+  `tools/agent/git_gate.py`. Activate once per clone with `git config core.hooksPath .githooks`;
+  `repo_health.py` FAILs when it is off. CI repeats the skills check.
+- **Verify:** `tools/agent/sync_skills.py --check`, `tools/agent/repo_health.py`, and for OpenCode
+  `opencode debug skill` from the repo root (11 `hornlab-*` skills expected).
+
 ## Canonical workspace
 
 ```

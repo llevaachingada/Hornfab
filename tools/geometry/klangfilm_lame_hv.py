@@ -1,4 +1,4 @@
-﻿"""Klangfilm-Lame H/V throat core (Phase A): independent H and V wall tangents on one round driver rim.
+"""Klangfilm-Lame H/V throat core (Phase A): independent H and V wall tangents on one round driver rim.
 
 ``rows.type: klangfilm_lame_hv_cd``, schema ``klangfilm-lame-hv-v1``. The legacy kernel
 ``klangfilm_lame.py`` (schema ``klangfilm-lame-v1``) is imported **read-only** as the parent; it is never

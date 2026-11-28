@@ -8,6 +8,50 @@ Entries dated before 2026-11-01 are archived verbatim; every November entry stay
 - 2026-10-23 to 2026-10-31 (158 blocks): [docs/history/CONTINUITY_2026-10-23_2026-10-31.md](history/CONTINUITY_2026-10-23_2026-10-31.md) (rotated 2026-11-25).
 - Machine-readable index: [docs/history/manifest.json](history/manifest.json).
 
+## 2026-11-28 - Agent tooling enforced across Claude Code / OpenCode / Codex; CI made to really run
+- **CI round 2 (PR #78):** 541 -> 23 failures once the mesher/bayes installs landed. Then: 14 tests read
+  machine-local data (gitignored `runs/`, `system_runs/`, `C:/Users/hunte/Github/boundary-lab`) ->
+  new `conftest.requires_local_path(...)` gate (they still run in full on the owner's checkout);
+  `tools/data/system_cases.py` used `Path()` on recorded Windows paths (real Linux bug ->
+  `PureWindowsPath`); plughorn previews need the `[cad]` extra -> existing `requires_build123d`;
+  grid self-approach test pinned physics SHAs (solve cache is off when SHAs are unknown);
+  `study_production[current]` -> `requires_beat`; `reference_cli` run-exists test needs Boundary Lab.
+  3 `sculpted_rosse` bit-exact float64 surface hashes differ on Linux (libm last-ulp) ->
+  `conftest.measured_on_windows`; they still run on every Windows run.
+
+- **Owner ask:** make agent instructions, skills and repo rules actually enforced and working across
+  Claude Code, OpenCode (oh-my-opencode-slim) and Codex; make CI green; housekeeping.
+- **Skills, one source:** docs checked 2026-11-28 - Codex reads only `.agents/skills`, OpenCode reads
+  `.opencode/skills` > `.agents/skills` > `.claude/skills`, Claude reads `.claude/skills`. Before: 11
+  Claude skills, 2 stale pointer copies in `.agents`, 1 in `.opencode` (shadowing). Now
+  `tools/agent/sync_skills.py` mirrors all 11 into `.agents/skills` (full copies, do-not-edit marker),
+  `.opencode/skills` retired; `--check` runs in the pre-commit hook and CI.
+- **Enforcement via git (works in all three tools):** `.githooks/` + `tools/agent/git_gate.py`, active
+  with `git config core.hooksPath .githooks` (set 2026-11-28). Pre-commit: skills drift, files > 10 MB,
+  data paths, `.py` with a UTF-8 BOM. Pre-push: `main`/`hornfab-all-*` pushes must touch CONTINUITY +
+  ISSUES (the push rule, previously honour-system).
+- **Session start:** `tools/agent/repo_health.py` (hooks, worktrees, uncommitted-work age FAIL > 12 h,
+  big untracked data, branch lag, skills, AGENTS.md vs Codex 32 KiB); Claude runs it from
+  `.claude/settings.json` SessionStart, AGENTS.md makes it step 1 for OpenCode/Codex.
+- **AGENTS.md owner amendment 2026-11-28:** session start + definition of done: each agent commits its
+  own files at the end of a work package (replaces "only the parent integrator performs git
+  mutations", which is why finished work sat uncommitted for days); never `--no-verify`; CI red = ISSUES item.
+- **CI:** red on every run since 2026-11-20 (360 failed, 181 errors): 475 were missing packages
+  (`hornlab_mesher` 332, `meshio` 93, `gpytorch` 50) because CI installs a slim set and newer tests are
+  not gated. CI now installs the pinned mesher fork (gmsh, meshio) and the `[bayes]` pins, so those
+  tests run instead of being skipped (hard rule 7). Real failures fixed: stale pins after intentional
+  changes (v8 x2 for v11 + oa_excess_raw; dataset census v11; scout40 24 jobs + same-brief s40w
+  continuations; score_identities.yaml is a registry, not a brief; failure markers now
+  `invalid_envelope` after WP 0.1); preflight fixture now embeds the brief like real run dirs;
+  metric-canary CLI tests get hermetic dependency pins; cache_producer_audit skipped `evaluate.py`
+  because of a UTF-8 BOM (tool reads `utf-8-sig`; 18 BOMs stripped; hook blocks new ones); b8
+  study-path guard allows exactly the one sanctioned `study_jobs` verify spawn (kill/cleanup tokens
+  still banned). New `tests/test_agent_tooling.py` (11). CI result: see PR #78.
+- **Housekeeping:** 5 broken doc links fixed (Haiku agent; its CRLF damage to NOTES_FOR_SENIOR.md was
+  caught and rebuilt byte-exact); root `scratch_*` gitignored; 427 MB `screen_12k_2026-11-23/experiment`
+  moved to `runs/_archive/` (README points there). Left alone: `docs/renders/2026-11-28-sidewall-ridge/`
+  (live work) and the acoustic-integrity pass (another agent).
+
 ## 2026-11-27 (night, 3) - Research-view log sweep
 
 - Logging surfaces synced: CODE_MAP (index.py, Typologies list, view switch), ACTIVE_STATE pointer to the research

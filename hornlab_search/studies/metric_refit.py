@@ -1,4 +1,4 @@
-﻿"""Durable metric-composite refit transaction (real canary worker, Pass 2/3).
+"""Durable metric-composite refit transaction (real canary worker, Pass 2/3).
 
 This module owns the *only* place a real ``metric_composite_v1`` screen may enter a refit and
 the only place a training snapshot/pointer is advanced.  It is deliberately small and numpy-only

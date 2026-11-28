@@ -1,4 +1,4 @@
-﻿"""A.8 report_day.py — run every Group A analysis from one YAML spec into one REPORT.md.
+"""A.8 report_day.py — run every Group A analysis from one YAML spec into one REPORT.md.
 
 Usage:  PY tools\\analysis\\report_day.py --spec <yaml> --out <dir>
 

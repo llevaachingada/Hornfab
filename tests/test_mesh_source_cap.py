@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from conftest import EXAMPLES, REPO, requires_mesher
+from conftest import EXAMPLES, REPO, requires_mesher, requires_local_path
 from hornlab_search.config import load_config, mesh_spec
 from hornlab_search.constants import C_AIR
 from hornlab_search.design.generators import grid as G
@@ -152,6 +152,7 @@ def _capture_tiny_geometry(cap, out_dir, monkeypatch) -> dict:
 # ------------------------------------------------------------------ auto is inert
 
 
+@requires_local_path("runs/20261119T090559Z-screen-9b8767")
 def test_auto_cap_keeps_the_stored_mesh_hash_and_the_auto_angle_branch(monkeypatch, tmp_path):
     design = _stored_design()
     assert design.hash() == DESIGN_HASH
@@ -205,6 +206,7 @@ def test_auto_cap_keeps_the_stored_mesh_hash_and_the_auto_angle_branch(monkeypat
     assert recipe["radius_mm"] == pytest.approx(auto_radius, rel=1e-12)
 
 
+@requires_local_path("runs/20261119T090559Z-screen-9b8767")
 def test_auto_cap_rebuilds_the_stored_mesh_byte_for_byte(tmp_path):
     """The strongest form of "auto is inert": the rebuilt .msh is the stored one exactly."""
     design = _stored_design()
@@ -301,6 +303,7 @@ def test_mesher_guard_errors_from_geometry_construction_are_wrapped(monkeypatch,
 # These two tests pin the identity: absent/auto is byte-identical to every stored hash, an explicit
 # radius is a different mesh.
 
+@requires_local_path("runs/20261119T090559Z-screen-9b8767")
 def test_mesh_spec_hash_is_unchanged_for_auto_and_stored_runs():
     cfg = load_config(RUN / "config.yaml")
     stored = json.loads((RUN / "search.ndjson").read_text(encoding="utf-8").splitlines()[0])
@@ -311,6 +314,7 @@ def test_mesh_spec_hash_is_unchanged_for_auto_and_stored_runs():
     assert mesh_spec("verify", auto).hash() == mesh_spec("verify", auto).hash()  # stable
 
 
+@requires_local_path("runs/20261119T090559Z-screen-9b8767")
 def test_mesh_spec_hash_changes_with_an_explicit_cap():
     briefs = SOURCE_BRIEF.parent
     auto = load_config(RUN / "config.yaml", brief=briefs / "room_landscape_80x50_700_hf1440_v7_12k_auto.yaml")

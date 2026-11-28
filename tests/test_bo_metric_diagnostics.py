@@ -1,4 +1,4 @@
-﻿"""Focused tests for the synthetic model-comparison diagnostics.
+"""Focused tests for the synthetic model-comparison diagnostics.
 
 Pure-metric tests use known arrays.  The comparison test runs small real CPU GP fits on synthetic
 landscapes (n_train <= 24, d <= 3) so it stays fast; it records whatever outcome occurs and never

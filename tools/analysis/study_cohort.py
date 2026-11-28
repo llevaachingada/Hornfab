@@ -1,4 +1,4 @@
-﻿"""Prepare a task-specific scalar study cohort using canonical offline replay.
+"""Prepare a task-specific scalar study cohort using canonical offline replay.
 
 Reads dataset metadata/arrays without opening a writable DatasetStore. The caller
 chooses one config, backend and fidelity. Distinct dependency/grid groups remain

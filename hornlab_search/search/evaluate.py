@@ -1,4 +1,4 @@
-﻿"""One candidate, end to end. ``evaluate`` NEVER raises (the search loop is never killed by one
+"""One candidate, end to end. ``evaluate`` NEVER raises (the search loop is never killed by one
 bad candidate), with ONE deliberate exception: the mesh consistency errors (units bug, quadrants
 vs symmetry flag, 01_CONTRACTS section 15) propagate and stop the run, because a wrong-units
 horn solves fine and looks smooth.

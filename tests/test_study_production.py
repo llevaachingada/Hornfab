@@ -1,4 +1,6 @@
 """Production adapters with real durable registry and instrumented pipeline boundary."""
+
+from conftest import requires_beat
 from datetime import datetime, timezone, timedelta
 import json
 from types import SimpleNamespace
@@ -246,7 +248,8 @@ def test_replay_configuration_and_policy_code_are_bound_before_dispatch(tmp_path
     assert 'objective/replay.py' in status['detail']
 
 
-@pytest.mark.parametrize('pins_status', ['current', 'missing', 'changed'])
+# 'current' compares the cohort's measured pins with the INSTALLED hornlab_beat_bem (absent in CI).
+@pytest.mark.parametrize('pins_status', [pytest.param('current', marks=requires_beat), 'missing', 'changed'])
 def test_execution_requires_current_measured_cohort_dependencies(tmp_path, monkeypatch, pins_status):
     service, package, _ = _prepared(tmp_path, monkeypatch)
     import sys
