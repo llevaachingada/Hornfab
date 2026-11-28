@@ -1,5 +1,12 @@
 ﻿# ISSUES
 
+## 2026-11-28 - Sculpted-throat integration review and CD backbone hardening
+
+- OPEN (integrator): `rows_bb_v1` digest hashes all of `grid.py`/`profiles.py`/`throat_hv.py`; registering `throat_sculpt_v1` or committing any dispatch edit orphans saved `rows_bb_v1` designs. Decide digest policy or replay in the same commit.
+- OPEN: throat-sculpt pilot docs (MATCHED_ACOUSTIC_PILOT.md, evidence README, 03 optimizer note) still say "running"; the complete table resolves to hold.
+- STAGED: `docs/queue/cd_backbone_xband_2026-11-28.yaml` (4 GPU solves, 2–12 kHz diagnostic); run when the GPU lane is free.
+- DONE: backbone geometry audit, loading-window audit, digest pin tests. [Evidence](evidence/cd_backbone_hardening_2026-11-28/README.md)
+
 ## 2026-11-28 - Acoustic integrity: WP0–WP4 + WP6 R0
 
 - DONE: bb_h exact replay and three-policy report; additive loading/source contract (22 tests);

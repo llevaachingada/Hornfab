@@ -1,5 +1,9 @@
 # Docs index — topic catalog
 
+[Sculpted-throat senior integration review](research/typologies/sculpted_throat_2026-11-25/04_SENIOR_INTEGRATION_REVIEW_2026-11-28.md) — what of the throat-sculpt workstream is integrated, the complete pilot verdict, the rows_bb_v1 digest coupling.
+
+[CD backbone hardening](evidence/cd_backbone_hardening_2026-11-28/README.md) — sculpt acceptance checks over 27 backbone designs, loading-window robustness, digest guards, staged 2–12 kHz diagnostic.
+
 Look up a topic, then open its catalog. This file is an index, not a feed: the pre-2026-11-25
 newest-first feed is preserved verbatim at [history/INDEX_feed_through_2026-11-25.md](history/INDEX_feed_through_2026-11-25.md).
 

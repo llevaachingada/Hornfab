@@ -1,5 +1,10 @@
 ﻿# CONTINUITY
 
+## 2026-11-28 — sculpted-throat senior review; CD backbone hardened
+
+- Review: the throat-sculpt pilot (`2ad05ba0`) finished 16 cases, all worse than both controls by > 0.02 J (best `S_h10` +1.05 J, 8 kHz H 69 → 79°); by its own rule the CMA lane is held. The family is not registered in dispatch: `rows_bb_v1` hashes the whole of `grid.py`, so registration (or the staged side-wall-ridge edit) orphans saved `rows_bb_v1` designs unless replayed in the same commit. [Review](research/typologies/sculpted_throat_2026-11-25/04_SENIOR_INTEGRATION_REVIEW_2026-11-28.md)
+- Hardening: 27 backbone candidates audited with the sculpt checks (no pinch, monotone area, entrance ≤ 0.23°, throat/return/rim exact); loading verdicts unchanged under the v11 interpolated-900 Hz window; byte-pin digest guards (55 tests pass); 2–12 kHz diagnostic staged, not run (GPU held). [Evidence](evidence/cd_backbone_hardening_2026-11-28/README.md)
+
 ## 2026-11-28 - FAV contact sheets; side-wall ridge + pointed H beak built and queued (night sidewall_2026-11-28)
 
 - Contact sheets of the FAV-001 variants (23 designs): `docs/renders/2026-11-28-fav-variants/`.
