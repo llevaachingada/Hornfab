@@ -43,6 +43,11 @@ it is wrong in a way that invalidates the results; the gaps are integration and 
    `rows_bb_v1` design (the cd_variants evidence and the ~300 designs the 02 audit counted) unless they are replayed or the
    digest policy changes in the same commit. The sculpt lane recognised this and deliberately did not register; nobody has
    since owned the decision.
+   **Update 2026-11-28 17:45 EST [measured]:** the side-wall-ridge edit has since been committed (`fae94e99`), and the digest at
+   HEAD is `d6fb8c3a…`. `rows_bb_replay_check.py` (in the hardening folder) shows the saved cd_variants designs carry `344c386e…`
+   and are **all refused** ("rows_bb_v1 schema or implementation differs from saved recipe"): they were already orphaned by an earlier
+   `grid.py` edit before today. Their evidence numbers stand (stored responses are intact), but the designs cannot be re-verified,
+   resumed or re-scored through the adapter until the digest policy is fixed or a replay shim is added.
 2. **Registration is the only path to CLI `search`/`verify`/preflight.** Until then the pilot tool (`tools/geometry/throat_sculpt_pilot.py`)
    is the sole route, which bypasses the night runner, lock policy and dataset conventions.
 3. **Stale status text.** The evidence README and MATCHED_ACOUSTIC_PILOT.md say the pilot is running; 03 recommends a search lane

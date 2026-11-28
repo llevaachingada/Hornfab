@@ -39,6 +39,13 @@ numpy/scipy versions into its digest, the same reason `test_klangfilm_hv_digest_
 and records that `rows_bb_v1` hashes `grid.py` / `profiles.py` / `throat_hv.py`. With the backbone, parent and throat-sculpt
 suites: **55 passed, 0 failed** (`runs/cd_backbone_hardening_tests.xml`).
 
+## 3b. Saved rows_bb_v1 designs no longer rebuild [measured]
+
+`rows_bb_replay_check.py`: at HEAD (`82c03055`, after the other lane's `fae94e99` grid.py commit) the `rows_bb_v1` digest is
+`d6fb8c3a…`; the saved cd_variants designs carry `344c386e…` and are all refused by the adapter. The rolled and Lamé backbone
+kinds are unaffected (their digests do not include `grid.py`). Fix belongs to the integrator: a digest that binds the
+rows-generation functions actually called, or a recorded replay under the new digest.
+
 ## 4. Extended-band diagnostic (staged, predeclared, not run)
 
 The sculpt lane's checklist asked for a 12 kHz look and never ran it. Configs
