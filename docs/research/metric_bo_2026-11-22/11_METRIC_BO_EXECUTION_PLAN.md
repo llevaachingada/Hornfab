@@ -1,6 +1,6 @@
 # Metric-aware BO implementation and launch plan
 
-2026-11-23 · Successor to [the Phase B handoff](../../../../hornfab-metric-bo-wt/docs/research/metric_bo_2026-11-22/10_SENIOR_HANDOFF_PHASE_B.md) at `8c815e2e`.
+2026-11-23 · Successor to [the Phase B handoff](10_SENIOR_HANDOFF_PHASE_B.md) at `8c815e2e`.
 
 **Updated owner gate for this campaign:** Require **150 qualified unique CMA screens per horn** before BO handoff. Earlier 100-row guidance below describes the existing admission floor. It does not qualify a release under the new campaign. Keep confirmation and verify rows out of the training count when reserved. [Expanded queue and reconciliation](../../queue/v11_bo_day_2026-11-23/CMA_150PLUS.md)
 

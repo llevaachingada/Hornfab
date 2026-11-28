@@ -94,7 +94,7 @@ Companion catalogs: [research by topic](../research/README.md) ·
 - [docs/evidence/HOME_OSSE_HIFI_RERANK_2026-11-16.md](HOME_OSSE_HIFI_RERANK_2026-11-16.md) — 2026-11-16 — Spearman +0.87/+0.89 vs J_v7; top-N overlap 18; dsp and passive rankings reported.
 - [docs/evidence/RESCORE_V6_V7_2026-11-12.md](RESCORE_V6_V7_2026-11-12.md) — 2026-11-12 — 22,928 rows rescored; top-20 overlap 2/20, Kendall tau 0.32 (class A): rankings diverge.
 - [docs/evidence/OBJECTIVE_V4_TOLERANCES.md](OBJECTIVE_V4_TOLERANCES.md) — 2026-10-27 — Recommends Option A physical tolerances with per-class blocks and floors.
-- [docs/evidence/objective_v2_rescore/](objective_v2_rescore) — 2026-10-24 — 18,059 records: Spearman rho 0.989; both compare-tier claims survive; v1 drift 0.
+- [docs/evidence/OBJECTIVE_V2_RESCORE.md/](OBJECTIVE_V2_RESCORE.md) — 2026-10-24 — 18,059 records: Spearman rho 0.989; both compare-tier claims survive; v1 drift 0.
 - [docs/evidence/OBJECTIVE_V2_RESCORE.md](OBJECTIVE_V2_RESCORE.md) — 2026-10-24 — Verdicts recomputed: v1 medians reproduce; v2 claim tables printed, several survive.
 
 ## Search, cohorts and verification
