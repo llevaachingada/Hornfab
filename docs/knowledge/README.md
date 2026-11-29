@@ -30,6 +30,7 @@ resolved targets; a DI slope target does not itself define sloping beamwidth tar
 | Multicell | [Family card](typologies/multicell.md) |
 | MEH / multiple-entry | [Family card](typologies/meh.md) |
 | Derived morphs / rolled and experimental forms | [Family card](typologies/experimental_morphs.md) |
+| Directional sculpt, RX-style free-standing (HF throat sculpts) | [Family card](typologies/directional_sculpt_rx.md) |
 
 Hybrid and new-law **construction contracts** (draft, 2026-11-18): [contracts/](contracts/README.md).
 

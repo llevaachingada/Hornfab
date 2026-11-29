@@ -27,6 +27,7 @@
   - Tranche 1 was paused by the owner at 27/40 on s1 (best J 7.5339), then restarted 01:45 as `dt_A_tranche1b_2026-11-29` (s1 +13, s2, s3), followed by `ds_vchannel_sweep_2026-11-29`.
 - **Handoff for multi-day orchestration:** `docs/handoffs/directional_sculpt_2026-11-29/` (kickoff, commit plan, WP1–WP7). Runbook: `docs/research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md`. Plan: `docs/plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md`.
 - Commit 2/3 (lane tools): throat-bank builder, hash-pinned screen/ladder/sweep router, night generator, gates S1/G1-G5, axis probe, ledger, CMA config + CMA->wave bridge, compare/field tools; tests.
+- Commit 3/3 (docs): RX research package + owner brief, program plan, HF 10 kHz proposal, runbook, card, skill, evidence (large binaries local only: field-plane mp4s and field_planes.npz), handoffs WP1-WP7, INDEX/CODE_MAP/AGENTS/ACTIVE_STATE/NOTES_FOR_SENIOR.
 
 ## 2026-11-28 — sculpted-throat senior review; CD backbone hardened
 

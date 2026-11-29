@@ -1,0 +1,1441 @@
+[
+ {
+  "pair": "1_rolled",
+  "control": "rolled_bb_control",
+  "candidate": "rolled_bb_h065_th025",
+  "topology": {
+   "rolled_bb_control": {
+    "triangles": 6744,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   },
+   "rolled_bb_h065_th025": {
+    "triangles": 7048,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   }
+  },
+  "driver_nodes": {
+   "n": [
+    40,
+    39
+   ],
+   "radius_mm": [
+    18.000000000000004,
+    18.000000000000004
+   ],
+   "z_mm": [
+    0.3141911687079073,
+    0.3141911687079073
+   ],
+   "rolled_bb_control_rim_radius_minmax_mm": [
+    17.999999999999993,
+    18.000000000000004
+   ],
+   "rolled_bb_control_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ],
+   "rolled_bb_h065_th025_rim_radius_minmax_mm": [
+    17.999999999999993,
+    18.000000000000004
+   ],
+   "rolled_bb_h065_th025_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "self_crossings": {
+   "meridian": {
+    "0": [
+     0,
+     0
+    ],
+    "15": [
+     0,
+     0
+    ],
+    "30": [
+     0,
+     0
+    ],
+    "45": [
+     0,
+     0
+    ],
+    "60": [
+     0,
+     0
+    ],
+    "75": [
+     0,
+     0
+    ],
+    "90": [
+     0,
+     0
+    ]
+   },
+   "axial_total": [
+    0,
+    0
+   ]
+  },
+  "identity": {
+   "0": {
+    "forward_station_mm": [
+     [
+      182.297,
+      187.395
+     ],
+     [
+      183.933,
+      187.411
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.20986195296400093,
+    "preroll_max_dev_mm": 15.818695934044545,
+    "entrance_deg": [
+     3.8474342188237602,
+     3.8920901012056337
+    ]
+   },
+   "45": {
+    "forward_station_mm": [
+     [
+      186.627,
+      198.008
+     ],
+     [
+      187.93,
+      197.975
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.43783281144729436,
+    "preroll_max_dev_mm": 3.891512579038257,
+    "entrance_deg": [
+     4.514795051145065,
+     3.9432984493028935
+    ]
+   },
+   "90": {
+    "forward_station_mm": [
+     [
+      131.467,
+      214.199
+     ],
+     [
+      131.474,
+      214.201
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.1725529061675726,
+    "preroll_max_dev_mm": 0.0071344785700879175,
+    "entrance_deg": [
+     3.7275147153481414,
+     3.6707044831879134
+    ]
+   }
+  },
+  "throat_z0.5_inner_radius_mm": [
+   [
+    17.990057072131872,
+    21.099889537372036
+   ],
+   [
+    17.989780128857124,
+    21.07448180658411
+   ]
+  ],
+  "axial_levels_z_mm": {
+   "throat z 0.5": 0.5,
+   "20 % arc": 54.54,
+   "40 % arc": 105.0,
+   "60 % arc": 146.4,
+   "roll-on - 1 mm": 186.4
+  },
+  "analytic": {
+   "backbone_rows": {
+    "theta_c_h_deg": 38.7473,
+    "theta_c_v_deg": null,
+    "max_lam": 0.65,
+    "rows_changed": 64
+   },
+   "inner_max_move_mm": 17.093007337802135,
+   "throat_station_max_move_mm": 5.0242958677880805e-15,
+   "forward_and_after_max_move_mm": 6.961868572213853e-14,
+   "rim_max_move_mm": 0.0,
+   "forward_station_index_same": true,
+   "outer_after_forward_max_move_mm": 0.00026955683186460623,
+   "shell_offset_mm_minmax": [
+    2.999999999999926,
+    3.0000000000000804
+   ],
+   "rows_moved_gt_0.05mm": 59,
+   "rows": 65,
+   "H_angle_20_60_mean_deg": [
+    32.29167405685961,
+    36.39840356944037
+   ],
+   "H_max_turn_deg_per_station": [
+    1.6299331169790179,
+    2.9665367688398163
+   ],
+   "V_angle_20_60_mean_deg": [
+    19.346736948977263,
+    19.346736948977263
+   ],
+   "V_max_turn_deg_per_station": [
+    3.9367178491670956,
+    3.9367178491670956
+   ]
+  },
+  "arc": {
+   "0": {
+    "arc_mm": [
+     275.4470745594539,
+     268.83027810681534
+    ],
+    "angle_20_60_mean_deg": [
+     31.079758964001623,
+     36.16886785765695
+    ],
+    "angle_20_60_range_deg": [
+     34.57177656422955,
+     13.266597371182296
+    ],
+    "max_turn_deg_per_seg": [
+     3.203878444506671,
+     7.250544238802469
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.989565083160761,
+      3.0934803047262767
+     ],
+     [
+      2.9849565100474322,
+      3.1577492031376595
+     ]
+    ]
+   },
+   "90": {
+    "arc_mm": [
+     258.24192318306206,
+     258.2477701638418
+    ],
+    "angle_20_60_mean_deg": [
+     18.75858165094868,
+     18.773081937990835
+    ],
+    "angle_20_60_range_deg": [
+     24.863702022259673,
+     24.73988059027144
+    ],
+    "max_turn_deg_per_seg": [
+     8.379944107708909,
+     7.295943615086728
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.982201992731443,
+      3.5263891313508426
+     ],
+     [
+      2.9804185265718086,
+      3.426650103094875
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "pair": "2_rolled2",
+  "control": "rolled2_bb_control",
+  "candidate": "rolled2_bb_h065_th025",
+  "topology": {
+   "rolled2_bb_control": {
+    "triangles": 9936,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   },
+   "rolled2_bb_h065_th025": {
+    "triangles": 10701,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   }
+  },
+  "driver_nodes": {
+   "n": [
+    40,
+    40
+   ],
+   "radius_mm": [
+    18.000000000000004,
+    18.000000000000007
+   ],
+   "z_mm": [
+    0.3141911687079073,
+    0.3141911687079073
+   ],
+   "rolled2_bb_control_rim_radius_minmax_mm": [
+    17.999999999999993,
+    18.000000000000004
+   ],
+   "rolled2_bb_control_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ],
+   "rolled2_bb_h065_th025_rim_radius_minmax_mm": [
+    17.999999999999996,
+    18.000000000000007
+   ],
+   "rolled2_bb_h065_th025_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "self_crossings": {
+   "meridian": {
+    "0": [
+     0,
+     0
+    ],
+    "15": [
+     0,
+     0
+    ],
+    "30": [
+     0,
+     0
+    ],
+    "45": [
+     0,
+     0
+    ],
+    "60": [
+     0,
+     0
+    ],
+    "75": [
+     0,
+     0
+    ],
+    "90": [
+     0,
+     0
+    ]
+   },
+   "axial_total": [
+    0,
+    0
+   ]
+  },
+  "identity": {
+   "0": {
+    "forward_station_mm": [
+     [
+      194.661,
+      195.061
+     ],
+     [
+      194.381,
+      195.058
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.4959605900211432,
+    "preroll_max_dev_mm": 16.950538012545902,
+    "entrance_deg": [
+     3.8508008510007037,
+     3.705309632263113
+    ]
+   },
+   "45": {
+    "forward_station_mm": [
+     [
+      173.332,
+      196.548
+     ],
+     [
+      172.968,
+      196.545
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.3829925717250524,
+    "preroll_max_dev_mm": 3.6821574165187574,
+    "entrance_deg": [
+     3.809516518862773,
+     3.8514467926389258
+    ]
+   },
+   "90": {
+    "forward_station_mm": [
+     [
+      135.304,
+      221.487
+     ],
+     [
+      135.275,
+      221.489
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.2935584176855409,
+    "preroll_max_dev_mm": 0.00652817621198663,
+    "entrance_deg": [
+     3.7399868087309933,
+     3.7252698265536264
+    ]
+   }
+  },
+  "throat_z0.5_inner_radius_mm": [
+   [
+    17.991161816779695,
+    21.109898673177657
+   ],
+   [
+    17.990213946574396,
+    21.074150581569416
+   ]
+  ],
+  "axial_levels_z_mm": {
+   "throat z 0.5": 0.5,
+   "20 % arc": 57.7,
+   "40 % arc": 110.83,
+   "60 % arc": 154.59,
+   "roll-on - 1 mm": 194.06
+  },
+  "analytic": {
+   "backbone_rows": {
+    "theta_c_h_deg": 39.7208,
+    "theta_c_v_deg": null,
+    "max_lam": 0.65,
+    "rows_changed": 64
+   },
+   "inner_max_move_mm": 17.330116303260816,
+   "throat_station_max_move_mm": 5.0242958677880805e-15,
+   "forward_and_after_max_move_mm": 5.859285502108464e-14,
+   "rim_max_move_mm": 0.0,
+   "forward_station_index_same": true,
+   "outer_after_forward_max_move_mm": 0.0002843080785932977,
+   "shell_offset_mm_minmax": [
+    2.9999999999999285,
+    3.0000000000000795
+   ],
+   "rows_moved_gt_0.05mm": 59,
+   "rows": 65,
+   "H_angle_20_60_mean_deg": [
+    32.44071915678191,
+    37.06625396651401
+   ],
+   "H_max_turn_deg_per_station": [
+    1.5164472596393495,
+    2.909785338374917
+   ],
+   "V_angle_20_60_mean_deg": [
+    19.205602841851494,
+    19.205602841851494
+   ],
+   "V_max_turn_deg_per_station": [
+    4.551076419935981,
+    4.551076419935981
+   ]
+  },
+  "arc": {
+   "0": {
+    "arc_mm": [
+     291.87343281592274,
+     282.39909320416086
+    ],
+    "angle_20_60_mean_deg": [
+     32.18191162326773,
+     37.11887481252095
+    ],
+    "angle_20_60_range_deg": [
+     34.252616920280346,
+     15.528418063154184
+    ],
+    "max_turn_deg_per_seg": [
+     2.3213958223252664,
+     7.686345109588107
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.9861908892687663,
+      3.0952875114725953
+     ],
+     [
+      2.9924832048011223,
+      3.1632037919737015
+     ]
+    ]
+   },
+   "90": {
+    "arc_mm": [
+     266.47566215599164,
+     266.4459002003445
+    ],
+    "angle_20_60_mean_deg": [
+     18.958907802893016,
+     18.954731346201374
+    ],
+    "angle_20_60_range_deg": [
+     25.144467984424786,
+     25.061051683221017
+    ],
+    "max_turn_deg_per_seg": [
+     5.737391689405882,
+     5.474725104641436
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.9813014570472594,
+      3.6134154019400504
+     ],
+     [
+      2.9887833907171113,
+      3.3549865770950573
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "pair": "3_lame",
+  "control": "lame_bb_control_m040",
+  "candidate": "lame_bb_h100_m040_t25_r20",
+  "topology": {
+   "lame_bb_control_m040": {
+    "triangles": 6808,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   },
+   "lame_bb_h100_m040_t25_r20": {
+    "triangles": 7045,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   }
+  },
+  "driver_nodes": {
+   "n": [
+    40,
+    40
+   ],
+   "radius_mm": [
+    18.00007480250264,
+    18.000132323703994
+   ],
+   "z_mm": [
+    0.3141911687079073,
+    0.3141911687079073
+   ],
+   "lame_bb_control_m040_rim_radius_minmax_mm": [
+    17.999832588202146,
+    18.00007480250264
+   ],
+   "lame_bb_control_m040_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ],
+   "lame_bb_h100_m040_t25_r20_rim_radius_minmax_mm": [
+    17.999968625904366,
+    18.000132323703994
+   ],
+   "lame_bb_h100_m040_t25_r20_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "self_crossings": {
+   "meridian": {
+    "0": [
+     0,
+     0
+    ],
+    "15": [
+     0,
+     0
+    ],
+    "30": [
+     0,
+     0
+    ],
+    "45": [
+     0,
+     0
+    ],
+    "60": [
+     0,
+     0
+    ],
+    "75": [
+     0,
+     0
+    ],
+    "90": [
+     0,
+     0
+    ]
+   },
+   "axial_total": [
+    0,
+    0
+   ]
+  },
+  "identity": {
+   "0": {
+    "forward_station_mm": [
+     [
+      183.494,
+      207.242
+     ],
+     [
+      178.721,
+      207.187
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.07239680052442606,
+    "preroll_max_dev_mm": 20.766611561912985,
+    "entrance_deg": [
+     11.47019090597761,
+     11.650246163742832
+    ]
+   },
+   "45": {
+    "forward_station_mm": [
+     [
+      137.74,
+      188.148
+     ],
+     [
+      136.472,
+      188.122
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.1790335478604352,
+    "preroll_max_dev_mm": 4.55888132010988,
+    "entrance_deg": [
+     11.657116556291124,
+     11.88074702757071
+    ]
+   },
+   "90": {
+    "forward_station_mm": [
+     [
+      95.252,
+      169.692
+     ],
+     [
+      95.387,
+      169.704
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.006182819138004168,
+    "preroll_max_dev_mm": 0.13557008633111495,
+    "entrance_deg": [
+     11.522424526617382,
+     11.15815089613313
+    ]
+   }
+  },
+  "throat_z0.5_inner_radius_mm": [
+   [
+    18.058339057055125,
+    21.365136001820904
+   ],
+   [
+    18.05861228189144,
+    21.36436341417416
+   ]
+  ],
+  "axial_levels_z_mm": {
+   "throat z 0.5": 0.5,
+   "20 % arc": 55.06,
+   "40 % arc": 106.08,
+   "60 % arc": 153.32,
+   "roll-on - 1 mm": 206.24
+  },
+  "analytic": {
+   "backbone_rows": {
+    "theta_c_h_deg": 37.0125,
+    "theta_c_v_deg": null,
+    "max_lam": 1.0,
+    "rows_changed": 18
+   },
+   "inner_max_move_mm": 20.8143379373051,
+   "throat_station_max_move_mm": 3.66205343881779e-15,
+   "forward_and_after_max_move_mm": 4.081757258616412e-14,
+   "rim_max_move_mm": 0.0,
+   "forward_station_index_same": true,
+   "outer_after_forward_max_move_mm": 0.0048341666051107965,
+   "shell_offset_mm_minmax": [
+    2.9999999999999845,
+    3.000000000000018
+   ],
+   "rows_moved_gt_0.05mm": 17,
+   "rows": 19,
+   "H_angle_20_60_mean_deg": [
+    29.16468165280655,
+    36.9080683422395
+   ],
+   "H_max_turn_deg_per_station": [
+    5.197982095720818,
+    12.665745111234976
+   ],
+   "V_angle_20_60_mean_deg": [
+    11.585717285600335,
+    11.585717285600335
+   ],
+   "V_max_turn_deg_per_station": [
+    7.721898505401867,
+    7.721898505401867
+   ]
+  },
+  "arc": {
+   "0": {
+    "arc_mm": [
+     284.0372843270264,
+     271.7986116137204
+    ],
+    "angle_20_60_mean_deg": [
+     29.78997482595548,
+     37.0380952374116
+    ],
+    "angle_20_60_range_deg": [
+     18.606533899260317,
+     2.548822433585805
+    ],
+    "max_turn_deg_per_seg": [
+     2.8109127665532583,
+     6.063681399419167
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.996685596925157,
+      3.3851346453605693
+     ],
+     [
+      2.9909733823157416,
+      3.3963498576851956
+     ]
+    ]
+   },
+   "90": {
+    "arc_mm": [
+     199.11250664454008,
+     199.24611893193838
+    ],
+    "angle_20_60_mean_deg": [
+     11.402886171660223,
+     11.433434992472016
+    ],
+    "angle_20_60_range_deg": [
+     14.08338099177341,
+     14.0833799836373
+    ],
+    "max_turn_deg_per_seg": [
+     6.613957817887439,
+     6.880115978307828
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.973947221710375,
+      3.245298457660365
+     ],
+     [
+      2.9743512729119383,
+      3.2467553391274206
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "pair": "4a_lcl_parent_vs_control",
+  "control": "lcl_parent",
+  "candidate": "lcl_control",
+  "topology": {
+   "lcl_parent": {
+    "triangles": 3346,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   },
+   "lcl_control": {
+    "triangles": 3346,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   }
+  },
+  "driver_nodes": {
+   "n": [
+    40,
+    40
+   ],
+   "radius_mm": [
+    18.00004420340943,
+    18.00004420340943
+   ],
+   "z_mm": [
+    0.3141911687079073,
+    0.3141911687079073
+   ],
+   "lcl_parent_rim_radius_minmax_mm": [
+    17.99992645482031,
+    18.00004420340943
+   ],
+   "lcl_parent_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ],
+   "lcl_control_rim_radius_minmax_mm": [
+    17.99992645482031,
+    18.00004420340943
+   ],
+   "lcl_control_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "self_crossings": {
+   "meridian": {
+    "0": [
+     0,
+     0
+    ],
+    "15": [
+     0,
+     0
+    ],
+    "30": [
+     0,
+     0
+    ],
+    "45": [
+     0,
+     0
+    ],
+    "60": [
+     0,
+     0
+    ],
+    "75": [
+     0,
+     0
+    ],
+    "90": [
+     0,
+     0
+    ]
+   },
+   "axial_total": [
+    0,
+    0
+   ]
+  },
+  "identity": {
+   "0": {
+    "forward_station_mm": [
+     [
+      218.711,
+      235.257
+     ],
+     [
+      218.711,
+      235.257
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.0,
+    "preroll_max_dev_mm": 0.0,
+    "entrance_deg": [
+     8.280405279070443,
+     8.280405279070443
+    ]
+   },
+   "45": {
+    "forward_station_mm": [
+     [
+      150.199,
+      235.183
+     ],
+     [
+      150.199,
+      235.183
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.0,
+    "preroll_max_dev_mm": 0.0,
+    "entrance_deg": [
+     7.486826433010525,
+     7.486826433010525
+    ]
+   },
+   "90": {
+    "forward_station_mm": [
+     [
+      118.413,
+      235.253
+     ],
+     [
+      118.413,
+      235.253
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.0,
+    "preroll_max_dev_mm": 0.0,
+    "entrance_deg": [
+     6.723015381708884,
+     6.723015381708884
+    ]
+   }
+  },
+  "throat_z0.5_inner_radius_mm": [
+   [
+    18.01715518001248,
+    21.313323750558066
+   ],
+   [
+    18.01715518001248,
+    21.313323750558066
+   ]
+  ],
+  "axial_levels_z_mm": {
+   "throat z 0.5": 0.5,
+   "20 % arc": 67.08,
+   "40 % arc": 130.83,
+   "60 % arc": 185.39,
+   "roll-on - 1 mm": 234.26
+  },
+  "analytic": null,
+  "arc": {
+   "0": {
+    "arc_mm": [
+     341.39832003873045,
+     341.39832003873045
+    ],
+    "angle_20_60_mean_deg": [
+     27.836560668963248,
+     27.836560668963248
+    ],
+    "angle_20_60_range_deg": [
+     32.01704011938355,
+     32.01704011938355
+    ],
+    "max_turn_deg_per_seg": [
+     5.919937731140454,
+     5.919937731140454
+    ],
+    "thickness_mm_min_max": [
+     [
+      3.0016531350658107,
+      3.9149123635395173
+     ],
+     [
+      3.0016531350658107,
+      3.9149123635395173
+     ]
+    ]
+   },
+   "90": {
+    "arc_mm": [
+     269.17584350264764,
+     269.17584350264764
+    ],
+    "angle_20_60_mean_deg": [
+     14.09359217367548,
+     14.09359217367548
+    ],
+    "angle_20_60_range_deg": [
+     12.089809373240092,
+     12.089809373240092
+    ],
+    "max_turn_deg_per_seg": [
+     6.254514930323978,
+     6.254514930323978
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.9971237658177357,
+      3.5963420041269076
+     ],
+     [
+      2.9971237658177357,
+      3.5963420041269076
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "pair": "4b_lcl",
+  "control": "lcl_control",
+  "candidate": "lcl_bb_h100_v000_t25_r30",
+  "topology": {
+   "lcl_control": {
+    "triangles": 3346,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   },
+   "lcl_bb_h100_v000_t25_r30": {
+    "triangles": 3724,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   }
+  },
+  "driver_nodes": {
+   "n": [
+    40,
+    39
+   ],
+   "radius_mm": [
+    18.00004420340943,
+    18.000081187325907
+   ],
+   "z_mm": [
+    0.3141911687079073,
+    0.3141911687079073
+   ],
+   "lcl_control_rim_radius_minmax_mm": [
+    17.99992645482031,
+    18.00004420340943
+   ],
+   "lcl_control_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ],
+   "lcl_bb_h100_v000_t25_r30_rim_radius_minmax_mm": [
+    17.99992493303198,
+    18.000081187325907
+   ],
+   "lcl_bb_h100_v000_t25_r30_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "self_crossings": {
+   "meridian": {
+    "0": [
+     0,
+     0
+    ],
+    "15": [
+     0,
+     0
+    ],
+    "30": [
+     0,
+     0
+    ],
+    "45": [
+     0,
+     0
+    ],
+    "60": [
+     0,
+     0
+    ],
+    "75": [
+     0,
+     0
+    ],
+    "90": [
+     0,
+     0
+    ]
+   },
+   "axial_total": [
+    0,
+    0
+   ]
+  },
+  "identity": {
+   "0": {
+    "forward_station_mm": [
+     [
+      218.711,
+      235.257
+     ],
+     [
+      218.785,
+      235.215
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.018268322182198607,
+    "preroll_max_dev_mm": 32.98643306062899,
+    "entrance_deg": [
+     8.280405279070443,
+     8.74446641497602
+    ]
+   },
+   "45": {
+    "forward_station_mm": [
+     [
+      150.199,
+      235.183
+     ],
+     [
+      147.728,
+      235.252
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.13606628080819763,
+    "preroll_max_dev_mm": 2.9274943874764214,
+    "entrance_deg": [
+     7.486826433010525,
+     7.272331613758722
+    ]
+   },
+   "90": {
+    "forward_station_mm": [
+     [
+      118.413,
+      235.253
+     ],
+     [
+      118.413,
+      235.251
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.011092394065724865,
+    "preroll_max_dev_mm": 0.0068472357560923364,
+    "entrance_deg": [
+     6.723015381708884,
+     6.82855756095216
+    ]
+   }
+  },
+  "throat_z0.5_inner_radius_mm": [
+   [
+    18.01715518001248,
+    21.313323750558066
+   ],
+   [
+    18.017273236509272,
+    21.307930871222645
+   ]
+  ],
+  "axial_levels_z_mm": {
+   "throat z 0.5": 0.5,
+   "20 % arc": 67.08,
+   "40 % arc": 130.83,
+   "60 % arc": 185.39,
+   "roll-on - 1 mm": 234.26
+  },
+  "analytic": {
+   "backbone_rows": {
+    "theta_c_h_deg": 37.5396,
+    "theta_c_v_deg": null,
+    "max_lam": 1.0,
+    "rows_changed": 14
+   },
+   "inner_max_move_mm": 33.049403547699036,
+   "throat_station_max_move_mm": 3.972054645195637e-15,
+   "forward_and_after_max_move_mm": 0.0,
+   "rim_max_move_mm": 0.0,
+   "forward_station_index_same": true,
+   "outer_after_forward_max_move_mm": null,
+   "shell_offset_mm_minmax": null,
+   "rows_moved_gt_0.05mm": 13,
+   "rows": 15,
+   "H_angle_20_60_mean_deg": [
+    28.916358469607754,
+    37.49301273509323
+   ],
+   "H_max_turn_deg_per_station": [
+    5.044947868890318,
+    12.799959556701246
+   ],
+   "V_angle_20_60_mean_deg": [
+    14.548156000795302,
+    14.548156000795302
+   ],
+   "V_max_turn_deg_per_station": [
+    11.978490068341316,
+    11.978490068341316
+   ]
+  },
+  "arc": {
+   "0": {
+    "arc_mm": [
+     341.39832003873045,
+     326.32578436653347
+    ],
+    "angle_20_60_mean_deg": [
+     27.836560668963248,
+     37.519186481291975
+    ],
+    "angle_20_60_range_deg": [
+     32.01704011938355,
+     4.198059158430404
+    ],
+    "max_turn_deg_per_seg": [
+     5.919937731140454,
+     4.941926919023636
+    ],
+    "thickness_mm_min_max": [
+     [
+      3.0016531350658107,
+      3.9149123635395173
+     ],
+     [
+      2.9492406054605578,
+      3.8834283763614303
+     ]
+    ]
+   },
+   "90": {
+    "arc_mm": [
+     269.17584350264764,
+     269.17685544417975
+    ],
+    "angle_20_60_mean_deg": [
+     14.09359217367548,
+     13.992348011370431
+    ],
+    "angle_20_60_range_deg": [
+     12.089809373240092,
+     13.083814234677366
+    ],
+    "max_turn_deg_per_seg": [
+     6.254514930323978,
+     7.38372022461148
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.9971237658177357,
+      3.5963420041269076
+     ],
+     [
+      2.9884608568712108,
+      3.604511633672715
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "pair": "5_sculpt",
+  "control": "B0s_station",
+  "candidate": "S_h10",
+  "topology": {
+   "B0s_station": {
+    "triangles": 8770,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   },
+   "S_h10": {
+    "triangles": 8704,
+    "nonmanifold_edges": 0,
+    "open_edges_off_symmetry_planes": 0,
+    "orientation_conflicts": 0
+   }
+  },
+  "driver_nodes": {
+   "n": [
+    39,
+    40
+   ],
+   "radius_mm": [
+    18.000000000000007,
+    18.000000000000007
+   ],
+   "z_mm": [
+    0.3141911687079073,
+    0.3141911687079073
+   ],
+   "B0s_station_rim_radius_minmax_mm": [
+    17.999999999999996,
+    18.000000000000007
+   ],
+   "B0s_station_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ],
+   "S_h10_rim_radius_minmax_mm": [
+    17.999999999999996,
+    18.000000000000007
+   ],
+   "S_h10_rim_z_minmax_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "self_crossings": {
+   "meridian": {
+    "0": [
+     0,
+     0
+    ],
+    "15": [
+     0,
+     0
+    ],
+    "30": [
+     0,
+     0
+    ],
+    "45": [
+     0,
+     0
+    ],
+    "60": [
+     0,
+     0
+    ],
+    "75": [
+     0,
+     0
+    ],
+    "90": [
+     0,
+     0
+    ]
+   },
+   "axial_total": [
+    0,
+    0
+   ]
+  },
+  "identity": {
+   "0": {
+    "forward_station_mm": [
+     [
+      277.978,
+      260.418
+     ],
+     [
+      278.108,
+      260.369
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.07618115754910267,
+    "preroll_max_dev_mm": 5.077414883432438,
+    "entrance_deg": [
+     5.4884828918275606,
+     3.42083364241685
+    ]
+   },
+   "45": {
+    "forward_station_mm": [
+     [
+      278.895,
+      260.436
+     ],
+     [
+      279.099,
+      260.383
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.3161161486911278,
+    "preroll_max_dev_mm": 2.85953250536328,
+    "entrance_deg": [
+     5.262303123466098,
+     3.6442381067179976
+    ]
+   },
+   "90": {
+    "forward_station_mm": [
+     [
+      209.1,
+      260.491
+     ],
+     [
+      209.353,
+      260.499
+     ]
+    ],
+    "return_lip_rim_max_dev_mm": 0.06517823553799722,
+    "preroll_max_dev_mm": 1.873895611007332,
+    "entrance_deg": [
+     4.548120711359079,
+     3.5128163957990797
+    ]
+   }
+  },
+  "throat_z0.5_inner_radius_mm": [
+   [
+    17.996920042015745,
+    21.290621330974474
+   ],
+   [
+    17.988446341755154,
+    21.070695995216234
+   ]
+  ],
+  "axial_levels_z_mm": {
+   "throat z 0.5": 0.5,
+   "20 % arc": 67.04,
+   "40 % arc": 127.35,
+   "60 % arc": 183.65,
+   "roll-on - 1 mm": 259.42
+  },
+  "analytic": null,
+  "arc": {
+   "0": {
+    "arc_mm": [
+     380.70814422463224,
+     383.01167291673676
+    ],
+    "angle_20_60_mean_deg": [
+     39.73843584272562,
+     39.62422816548225
+    ],
+    "angle_20_60_range_deg": [
+     9.931926105001367,
+     9.884454612992762
+    ],
+    "max_turn_deg_per_seg": [
+     5.6286045845291,
+     9.975750374268095
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.994088164976352,
+      3.7921556362454063
+     ],
+     [
+      2.902728445746118,
+      3.9775699814735765
+     ]
+    ]
+   },
+   "90": {
+    "arc_mm": [
+     336.31922672247214,
+     337.0792373201162
+    ],
+    "angle_20_60_mean_deg": [
+     30.556371576662514,
+     30.5610704824821
+    ],
+    "angle_20_60_range_deg": [
+     8.350053366995724,
+     8.205730306953043
+    ],
+    "max_turn_deg_per_seg": [
+     5.115520683376573,
+     5.00992490589104
+    ],
+    "thickness_mm_min_max": [
+     [
+      2.9953466012601986,
+      3.506039821562255
+     ],
+     [
+      2.9616307137598032,
+      3.6604135380297778
+     ]
+    ]
+   }
+  }
+ }
+]

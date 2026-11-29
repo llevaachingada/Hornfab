@@ -22,6 +22,10 @@ git log --oneline -5; git status --porcelain
 
 ## State at write time
 
+- **Directional-sculpt / RX throat lane (2026-11-29 01:50):**
+  - CMA campaign A on the registered `directional_throat_v1` is running as night `dt_A_tranche1b_2026-11-29`, followed by `ds_vchannel_sweep_2026-11-29`.
+  - The orchestrator kickoff is `docs/handoffs/directional_sculpt_2026-11-29/00_ORCHESTRATOR_KICKOFF.md`; state block in runbook §1.
+  - Metric BO starts at ≥ 100 rows of task `dt_A_honly__home700_v11cd`.
 - **GPU lane:** check `tools/night_status.py`. The `cd_bo_cohort_2026-11-25` night was live at
   2026-11-25 18:00; the favL 2-inch compact500 continuation best is 1.691470 (run
   `runs/20261125T204727Z-screen-02b4bf`). Evidence:

@@ -1,0 +1,122 @@
+{
+ "rolled keeper": {
+  "std": {
+   "grid": [
+    65,
+    129
+   ],
+   "max_turn_ctrl_cand_deg": [
+    13.5,
+    27.4
+   ],
+   "zigzag_mm_z100_ctrl_cand": [
+    0.044,
+    0.266
+   ],
+   "zigzag_mm_z150_ctrl_cand": [
+    0.231,
+    0.61
+   ],
+   "theta_c_h": 38.7473
+  },
+  "dense": {
+   "grid": [
+    129,
+    257
+   ],
+   "max_turn_ctrl_cand_deg": [
+    6.9,
+    27.0
+   ],
+   "zigzag_mm_z100_ctrl_cand": [
+    0.011,
+    0.129
+   ],
+   "zigzag_mm_z150_ctrl_cand": [
+    0.058,
+    0.308
+   ],
+   "theta_c_h": 39.0458
+  }
+ },
+ "lame": {
+  "std": {
+   "grid": [
+    19,
+    65
+   ],
+   "max_turn_ctrl_cand_deg": [
+    18.8,
+    26.8
+   ],
+   "zigzag_mm_z100_ctrl_cand": [
+    0.48,
+    0.87
+   ],
+   "zigzag_mm_z150_ctrl_cand": [
+    0.941,
+    1.838
+   ],
+   "theta_c_h": 37.0125
+  },
+  "dense": {
+   "grid": [
+    37,
+    129
+   ],
+   "max_turn_ctrl_cand_deg": [
+    9.6,
+    18.5
+   ],
+   "zigzag_mm_z100_ctrl_cand": [
+    0.125,
+    0.365
+   ],
+   "zigzag_mm_z150_ctrl_cand": [
+    0.244,
+    0.675
+   ],
+   "theta_c_h": 36.9046
+  }
+ },
+ "lcl": {
+  "std": {
+   "grid": [
+    15,
+    33
+   ],
+   "max_turn_ctrl_cand_deg": [
+    18.3,
+    27.8
+   ],
+   "zigzag_mm_z100_ctrl_cand": [
+    0.112,
+    1.539
+   ],
+   "zigzag_mm_z150_ctrl_cand": [
+    0.321,
+    2.509
+   ],
+   "theta_c_h": 37.5396
+  },
+  "dense": {
+   "grid": [
+    29,
+    65
+   ],
+   "max_turn_ctrl_cand_deg": [
+    10.0,
+    18.2
+   ],
+   "zigzag_mm_z100_ctrl_cand": [
+    0.029,
+    0.503
+   ],
+   "zigzag_mm_z150_ctrl_cand": [
+    0.085,
+    0.792
+   ],
+   "theta_c_h": 37.3657
+  }
+ }
+}

@@ -10,6 +10,7 @@
 - OPEN: GUI "Pause" (graceful, after the current eval) + "Resume" buttons. WP7 waits for the GUI lane's uncommitted field-viewer files.
 - NOTE: the mesher's mirror-plane guard refuses many fine quarter meshes (EPW 9, 11–13); the lane picks the rungs that build and never bypasses the guard.
 - Commit 2/3 (lane tools): throat-bank builder, hash-pinned screen/ladder/sweep router, night generator, gates S1/G1-G5, axis probe, ledger, CMA config + CMA->wave bridge, compare/field tools; tests.
+- Commit 3/3 (docs): RX research package + owner brief, program plan, HF 10 kHz proposal, runbook, card, skill, evidence (large binaries local only: field-plane mp4s and field_planes.npz), handoffs WP1-WP7, INDEX/CODE_MAP/AGENTS/ACTIVE_STATE/NOTES_FOR_SENIOR.
 
 ## 2026-11-28 - Sculpted-throat integration review and CD backbone hardening
 

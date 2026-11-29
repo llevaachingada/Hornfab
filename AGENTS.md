@@ -134,7 +134,7 @@ All agents use `opencode-go-max` in `.opencode/oh-my-opencode-slim.json` (mirror
 is set there; the hard cap here is 3 concurrent writers, and one GPU solve at a time.
 
 Skills (`.claude/skills/`): `hornlab-gpu-job`, `hornlab-night-queue`, `hornlab-evidence`,
-`hornlab-shape-check`, `hornlab-search-economy`, `hornlab-render`, `hornlab-acoustic-grounding`,
+`hornlab-shape-check`, `hornlab-search-economy`, `hornlab-render`, `hornlab-acoustic-grounding`, `hornlab-directional-sculpt`,
 `hornlab-typology-research`, `hornlab-brief-scoring`, `hornlab-generator-family`, `hornlab-find`.
 Umbrella sessions get them through `Hrns/.opencode/opencode.jsonc`; verify with
 `opencode debug skill`. If a skill is unavailable, move to the canonical checkout (see

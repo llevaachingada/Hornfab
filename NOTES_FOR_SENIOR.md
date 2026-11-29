@@ -1376,3 +1376,14 @@ epw-6 control (`check(k, v, a)` with `a = runs['control']`). PREDECLARED's refin
 at epw 9, so V-not-narrower, loading and J should use `control_epw9`. Re-evaluated in
 `hornlab_search/research/sources.py::_refined_mesh_verdict`: both epw-9 rows still pass. Not edited (evidence
 owner's file); suggested change: pass `runs['control_epw9']` as the control for `*_epw9` keys.
+
+
+## 2026-11-29  directional-sculpt lane  family registry + rows_bb_v1 replay allow-list (owner-approved)
+What I was doing: registering the RX directional-throat family for CMA / metric BO (owner: "set up our solves on CMA so that the Bayesian optimization stuff will run after we have a sufficient amount of CMA solves").
+What happened: registering any family edits `grid.py`, and `rows_bb_v1` hashes all of `grid.py`; all 195 saved rows_bb_v1 designs were already refused at `ce140a67`.
+What I tried: the owner chose "registry + replay allow-list".
+- The dispatch lists moved to `hornlab_search/design/generators/family_registry.py`.
+- `cd_backbone_rows_family.accepted_digests()` reads the tool-written `rows_bb_v1_replay_allowlist.json`.
+- `tools/geometry/rows_bb_replay_parity.py` rebuilt all 195 saved designs: every mesh byte-identical; 344c and 3ce8 listed.
+- New family `directional_throat_v1` (digest excludes grid.py).
+What I need decided: nothing now. Whoever edits `grid.py`/`profiles.py`/`throat_hv.py` must re-run the parity tool in the same commit. Never hand-edit the allow-list. Never edit `_directional_throat_v1.py`/`directional_throat_family.py` once CMA rows exist (make a v2 kind).
