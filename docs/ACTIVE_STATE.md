@@ -22,10 +22,15 @@ git log --oneline -5; git status --porcelain
 
 ## State at write time
 
-- **Directional-sculpt / RX throat lane (2026-11-29 01:50):**
-  - CMA campaign A on the registered `directional_throat_v1` is running as night `dt_A_tranche1b_2026-11-29`, followed by `ds_vchannel_sweep_2026-11-29`.
-  - The orchestrator kickoff is `docs/handoffs/directional_sculpt_2026-11-29/00_ORCHESTRATOR_KICKOFF.md`; state block in runbook §1.
-  - Metric BO starts at ≥ 100 rows of task `dt_A_honly__home700_v11cd`.
+- **Directional-sculpt / RX throat lane (2026-11-29 14:30 EST, orchestrator):**
+  - Tranche 1 done (s1 49 / s2 40 / s3 35 valid; best J 7.4953); decisive V-channel check
+    `V_channel__epw10_ts1` fail G1–G5, node 8482.26 Hz (the V channel carries the neck mode).
+  - cmaA1 wave gated (12/12 PROMOTE); bounds widened twice by owner (z 68, curv 0.035, radius
+    9.0–12.5, diagonal knob active); stall watchdog 1 %/20 evals per owner.
+  - Metric BO blocked (WP6: config-scoped cohort 49/124 + no family pool sampler) — owner decision.
+  - Round-1 WPs (WP2 multiparent, WP3 BLD-landscape, WP6 BO readiness) landed; WP4/WP1/WP5 running.
+  - Kickoff/handoff: `docs/handoffs/directional_sculpt_2026-11-29/00_ORCHESTRATOR_KICKOFF.md`;
+    state block in runbook §1; wave evidence `docs/evidence/directional_sculpt_throat_bank_2026-11-29_cmaA1/`.
 - **GPU lane:** check `tools/night_status.py`. The `cd_bo_cohort_2026-11-25` night was live at
   2026-11-25 18:00; the favL 2-inch compact500 continuation best is 1.691470 (run
   `runs/20261125T204727Z-screen-02b4bf`). Evidence:

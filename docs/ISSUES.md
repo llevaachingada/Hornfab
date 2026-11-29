@@ -2,6 +2,13 @@
 
 ## 2026-11-29 - Directional-sculpt lane, family registry, rows_bb_v1 replay
 
+- OPEN (owner): **metric-BO intake blockers (WP6 2026-11-29)**. B1: the ≥100-row floor is unreachable as specified — `study_cohort` pools by config name and `build_native_training_set` refuses other-config rows (`config_mismatch` × 75; only 49/124 admitted). B2: the candidate pool has no sampler for `g_dst_*` point-grid families (`geometry_rejected` 100 % → `pool_exhausted`; `prepare_study` refuses). Minimal fixes are spelled out in `docs/evidence/directional_throat_bo_readiness_2026-11-29/README.md` §6; both are `hornlab_search/bo`/`studies` changes (study contracts — owner decision). Interim organic path: s1 resume +60 running.
+- OPEN (owner): 10 kHz screen identity + HF band floor (`docs/plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md`). Until decided, CMA/BO optimize the 8 kHz J, which rewarded the V-channel neck trap; the lane gates G1–G5 are mandatory.
+- OPEN (owner): 16 kHz tier / DOF cap (WP5); P6 RX28 parent needs a 1-inch brief.
+- OPEN (owner): h_soften amp searched + waist-relative soften windows are not expressible in `directional_throat_v1` (KNOBS list; absolute-z windows) — needs the v2 family (WP4), v1 stays frozen. The absolute-z windows are a confound of the owner's longer-throat direction (deep waists get weaker soften coverage).
+- OPEN: the production CMA mesh has no 0.5× throat refinement (EPW 8 is used instead); CMA J is not equal to lane-screen J.
+- NOTE: budget-cap overshoot on resume — s1 ran to 49 valid rows against a cumulative cap of 40 (`budget_counts: valid`); observed on tranche1c, recorded only.
+- NOTE: `directional_wave_queue` skips a case whose output `result.json` exists even when `status: failed` (a failed attempt blocks re-queue until the stale result/case dir is moved aside); cost two hygiene retries on `ds_vchannel_sweep` before `ds_vchannel_sweep3` solved.
 - RESOLVED: `rows_bb_v1` digest coupling (2026-11-28 OPEN). Dispatch lists moved to `family_registry.py`; older digests are accepted only via the replay allow-list (195/195 byte-identical). **Rule: after any edit to grid.py/profiles.py/throat_hv.py run `python -m tools.geometry.rows_bb_replay_parity --write-allowlist`.**
 - OPEN (pre-existing, not this lane): `tests/test_design_generated.py::test_failure_marker_replays_without_counting` and `::test_failure_marker_is_ignored_after_a_library_change` fail with an `invalid_envelope` vs `invalid_geometry` label mismatch. They fail identically on the pre-refactor code.
 - OPEN (owner): 10 kHz screen identity + HF band floor (`docs/plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md`). Until decided, CMA/BO optimize the 8 kHz J, which rewarded the V-channel neck trap; the lane gates G1–G5 are mandatory.

@@ -3,20 +3,26 @@ r"""Mechanical promotion gates for directional-sculpt throat waves (CPU; reads s
 Thresholds are PREDECLARED here (2026-11-29, before any wave-1 result was read) and must not be tuned after
 looking at a wave. Change them only in a new dated version with the reason written in the runbook.
 
-Stage 1  screen   (runs/<bank>_screen/<case>/result.json vs the E6 control screen J 8.120115...)
-  S1  dJ = J - J_E6 <= -0.10        (measured E6-family mesh drift of J is <= 0.02; 0.10 ~ 5x that)
+Stage 1  screen   (runs/<bank>_screen/<case>/result.json vs the parent's control screen J, default E6 8.120115...)
+  S1  dJ = J - J_control <= -0.10   (measured E6-family mesh drift of J is <= 0.02; 0.10 ~ 5x that)
   -> PROMOTE_TO_LADDER when S1 passes. Every case is still listed with its terms.
 
-Stage 2  HF sweep (runs/<ladder>_hf_sweep/<case>/response.npz + traces.npz vs E6 L3 sweep, same solve 14daeb1450c9)
+Stage 2  HF sweep (runs/<ladder>_hf_sweep/<case>/response.npz + traces.npz vs the parent's own L3 sweep, same solve
+         14daeb1450c9)
   G1 neck   no on-axis neck node at or below 10 kHz (tools.analysis.directional_axis_probe, node < 0 dB)
-  G2 gain   mean H -6 dB width over 5.3-7.5 kHz >= E6 + 2.0 deg          (the effect worth having)
-  G3 beam   min H and min V -6 dB width over 8-10 kHz >= E6 min - 3.0 deg (no new / deeper beaming)
-  G4 DI     max DI over 8-10 kHz <= E6 max + 0.5 dB
-  G5 axis   |axis level - E6| <= 1.5 dB at every sample 4-10 kHz           (no on-axis dip/peak)
+  G2 gain   mean H -6 dB width over 5.3-7.5 kHz >= control + 2.0 deg            (the effect worth having)
+  G3 beam   min H and min V -6 dB width over 8-10 kHz >= control min - 3.0 deg   (no new / deeper beaming)
+  G4 DI     max DI over 8-10 kHz <= control max + 0.5 dB
+  G5 axis   |axis level - control| <= 1.5 dB at every sample 4-10 kHz            (no on-axis dip/peak)
   -> CANDIDATE when G1-G5 all pass; otherwise list the failing gates (that is the design feedback).
+
+The thresholds are ABSOLUTE and predeclared; every comparison is relative to the PARENT, so the reference is a switch
+(--parent-screen RESULT_JSON, --parent-sweep CASE_DIR; defaults are the E6 control) and never a re-tuning.
 
     .venv\Scripts\python.exe -B -m tools.analysis.directional_wave_gate screen --dir runs/<bank>_screen
     .venv\Scripts\python.exe -B -m tools.analysis.directional_wave_gate sweep --dir runs/<ladder>_hf_sweep
+    .venv\Scripts\python.exe -B -m tools.analysis.directional_wave_gate screen --dir runs/<bank>_screen \
+        --parent-screen runs/<parents>_baseline/<parent>/result.json
 Writes <dir>/gate.json and prints a table. Sweep stage caches directional_report sidecars in <dir>/_reports/ and
 axis probes in <dir>/_probe/ (probe ~4 min per case on CPU).
 """
@@ -38,8 +44,8 @@ TH = {"S1_dJ": -0.10, "G1_node_hz": 10000.0, "G2_gain_deg": 2.0, "G3_beam_deg": 
 TERMS = ("diag", "dislope", "distd", "flat", "load", "offaxis_smooth", "rip", "cd_lw", "cd_di_std", "di_roughness")
 
 
-def screen(d: Path) -> dict:
-    e6 = json.loads(E6_SCREEN.read_text())
+def screen(d: Path, parent_screen: Path = E6_SCREEN) -> dict:
+    e6 = json.loads(parent_screen.read_text())
     out = {"control_J": e6["J_v11"], "thresholds": TH, "cases": {}}
     print(f"{'case':28s} {'J':>8s} {'dJ':>7s}  verdict   " + " ".join(f"{t[:8]:>8s}" for t in TERMS))
     for p in sorted(d.glob("*/result.json")):
@@ -78,15 +84,19 @@ def _probe(case_dir: Path, cache: Path) -> dict:
     return json.loads(side.read_text())[case_dir.name]
 
 
-def sweep(d: Path) -> dict:
-    e6_cache = ROOT / "runs/directional_sculpt_hf_sweep_2026-11-28"
-    ref = _report(E6_SWEEP, e6_cache / "_reports")
+def sweep(d: Path, parent_sweep: Path = E6_SWEEP) -> dict:
+    e6_cache = parent_sweep.parent
+    ref = _report(parent_sweep, e6_cache / "_reports")
     f = ref["f_hz"]
 
     def band(lo_hi):
         return (f >= lo_hi[0]) & (f <= lo_hi[1])
     gb, bb, ab = band(TH["gain_band_hz"]), band(TH["beam_band_hz"]), band(TH["axis_band_hz"])
-    out = {"thresholds": TH, "reference": str(E6_SWEEP.relative_to(ROOT)), "cases": {}}
+    try:
+        ref_label = str(parent_sweep.relative_to(ROOT))
+    except ValueError:
+        ref_label = str(parent_sweep)
+    out = {"thresholds": TH, "reference": ref_label, "cases": {}}
     print(f"{'case':34s} G1 neck      G2 gain     G3 beam(H/V)      G4 DI      G5 axis    verdict")
     for p in sorted(d.glob("*/result.json")):
         r = json.loads(p.read_text())
@@ -122,9 +132,18 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stage", choices=("screen", "sweep"))
     ap.add_argument("--dir", required=True, type=Path)
+    ap.add_argument("--parent-screen", type=Path, default=E6_SCREEN,
+                    help="the parent control's screen result.json (default: the E6 control)")
+    ap.add_argument("--parent-sweep", type=Path, default=E6_SWEEP,
+                    help="the parent control's L3 HF sweep case dir (default: the E6 control)")
     a = ap.parse_args(argv)
     d = a.dir if a.dir.is_absolute() else ROOT / a.dir
-    res = screen(d) if a.stage == "screen" else sweep(d)
+    if a.stage == "screen":
+        ps = a.parent_screen if a.parent_screen.is_absolute() else ROOT / a.parent_screen
+        res = screen(d, ps)
+    else:
+        pw = a.parent_sweep if a.parent_sweep.is_absolute() else ROOT / a.parent_sweep
+        res = sweep(d, pw)
     (d / "gate.json").write_text(json.dumps(res, indent=1, default=str) + "\n", encoding="utf-8")
     return 0
 

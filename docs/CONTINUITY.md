@@ -1,5 +1,17 @@
 ﻿# CONTINUITY
 
+## 2026-11-29 — RX lane: tranche 1 + cmaA1 gated, bounds opened twice (owner), BO intake blocked (WP6), round-1 WPs landed
+
+- **Owner decisions (chat, ~10:00–14:30 EST):** longer-throat variants (longer driver-to-waist section); "open up the parameters and let the optimizer actually explore"; a 1 % stall watchdog. Recorded in `NOTES_FOR_SENIOR.md` and in `tools/geometry/directional_throat_cma_config.py` (dated comments).
+- **Tranche 1 (campaign A_honly, old box z 20–48 / curv 0.003–0.02):** s1 49 valid (owner-paused at 27, resume +13; the `dt_A_tranche1b` resume job had failed because the night YAML gave the increment 13 where the strict-resume guard requires the cumulative cap 40 — relaunched as `dt_A_tranche1c`, exit 0), s2 40 valid best 7.5091, s3 watchdog **bound-pinned** at 35 (3/6 of top 6 at the curvature hi 0.02). Best tranche J 7.4953 (s3).
+- **Decisive V-channel check (card open item closed):** `V_channel__epw10_ts1` (EPW 10/ts 1.0) swept and gated **fail G1,G2,G3,G4,G5, node 8482.26 Hz** — the V channel alone carries the neck mode. Two hygiene retries first (stale BEAT host `WorkerReleaseError`; leftover case dir blocking re-solve).
+- **cmaA1 wave (top 4 × 3 runs, 12 variants):** 12/12 `PROMOTE_TO_LADDER` (ΔJ −0.46…−0.50), ladder EPW 6 rebuilds byte-identical, sweep ran; gate 2 and README under `docs/evidence/directional_sculpt_throat_bank_2026-11-29_cmaA1/`. Ledger rebuilt: 26 rows.
+- **Bounds (owner-authorized widenings in the config tool):** waist z 48→68, curvature 0.02→0.035, radius 9.6–11.6→9.0–12.5; campaign A_diag (diagonal ±2 mm) joins exploration. **h_soften amp is not a v1 knob** (KNOBS = radius/waist_z/curv/v_lift/diag/ext) — opening it requires family v2 (WP4). The v1 soften windows are absolute-z, a built-in confound of the longer-throat direction.
+- **Tranche 2:** s4 watchdog-stopped at 30 evals (best 7.5163), s5 41 rows best 7.5148 (43.4 s/eval); s1 resume +60 running (organic path past the BO floor for the s1 cohort). `dt_A_tranche2b` (s6/s7 widest box + s8 diag, preflighted) staged behind it.
+- **Metric-BO blocked (STOP-AND-ASK evidence, WP6):** `preflight_arms` refused `insufficient_rows: status=ok n=49 < 100`; the intake is config-scoped (`config_mismatch` × 75 on a merged 124-row cohort) and the candidate pool has no sampler for `g_dst_*` families (`pool_exhausted`). Minimal fixes spelled out in `docs/evidence/directional_throat_bo_readiness_2026-11-29/README.md`; they are study-contract changes, not made by this lane.
+- **Work packages:** WP2 (multi-parent infrastructure; 235 tests pass, E6 gates byte-identical), WP3 (BLD-landscape parents; L0 = R4_entry byte-identical; coupled constriction–coverage law identified as the missing element), WP6 (BO readiness; 7 tests) accepted; WP4 (v2 mechanism vocabulary), WP1 (ledger v2 + wave-1 README), WP5 (Sobol waves + 16 kHz tier prep) dispatched.
+- **GPU chain state:** tranche 2 (s1 resume) → `dt_A_tranche2b_2026-11-29` staged; parent-baseline nights (P5 RX10c screen + L3 sweep) written, not launched; P6 RX28 needs an owner 1-inch brief.
+
 ## 2026-11-29 — RX directional-sculpt lane: registered CMA family, rows_bb_v1 restored, wave 1 + mechanism, multi-day handoff
 
 - **Owner decisions (chat):**
