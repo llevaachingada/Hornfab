@@ -69,6 +69,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [BLD-landscape parents (T1)](evidence/directional_sculpt_bld_landscape_2026-11-29/README.md) — L0–L4 BLD parent bank + authority report (L0 = R4_entry byte-identical; coupled constriction–coverage law is the missing element). **CURRENT**
 - [Directional parent baselines](../examples/typologies/directional_parents_2026-11-29/parents.yaml) — P1 E6_replay / P5 RX10c / P6 RX28_E6 parent baseline bank (multi-parent infra, `tests/test_directional_multiparent.py`). **CURRENT**
 - [Directional-throat BO readiness](evidence/directional_throat_bo_readiness_2026-11-29/README.md) — CMA→BO intake gates on saved rows; blockers B1 (config-scoped cohort) + B2 (no family pool sampler), minimal fixes proposed. **CURRENT**
+- [16 kHz tier proposal](plan/HF16K_TIER_PROPOSAL_2026-11-29.md) — owner decision: DOF cap, solve identity and the 8–16 kHz 1/12-octave list for a half-model 16 kHz tier; CPU mesh table incl. refusals (`scratch/hf16k_tier_2026-11-29/`). **CURRENT**
 
 ## Search & BO
 
