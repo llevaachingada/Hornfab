@@ -28,6 +28,7 @@
 - **Handoff for multi-day orchestration:** `docs/handoffs/directional_sculpt_2026-11-29/` (kickoff, commit plan, WP1–WP7). Runbook: `docs/research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md`. Plan: `docs/plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md`.
 - Commit 2/3 (lane tools): throat-bank builder, hash-pinned screen/ladder/sweep router, night generator, gates S1/G1-G5, axis probe, ledger, CMA config + CMA->wave bridge, compare/field tools; tests.
 - Commit 3/3 (docs): RX research package + owner brief, program plan, HF 10 kHz proposal, runbook, card, skill, evidence (large binaries local only: field-plane mp4s and field_planes.npz), handoffs WP1-WP7, INDEX/CODE_MAP/AGENTS/ACTIVE_STATE/NOTES_FOR_SENIOR.
+- Pushed (owner-authorized) 2026-11-29 01:52: 6245bd82, bc70ecbe, 8b04a443; handoff marks C0 done. The branch push also carried 3 earlier local commits (fae94e99, 82c03055, ce140a67), two of which do not touch both CONTINUITY and ISSUES.
 
 ## 2026-11-28 — sculpted-throat senior review; CD backbone hardened
 

@@ -15,7 +15,7 @@ You are the orchestrator and integrator for the HornFab directional-sculpt (RX t
 
 ### Read first, in this order (do not re-read the research archive)
 1. `AGENTS.md`, then `CLAUDE.md`.
-2. `docs/handoffs/directional_sculpt_2026-11-29/01_COMMIT_PLAN.md`: do commit C0 before anything else.
+2. `docs/handoffs/directional_sculpt_2026-11-29/01_COMMIT_PLAN.md`. **C0 is already DONE and pushed** (`6245bd82`, `bc70ecbe`, `8b04a443` on origin, 2026-11-29 01:52); start at C1/C2.
 3. `docs/research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md`: §0 authority, §1 "Running / queued", §3 wave loop, §10–§14.
 4. `docs/plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md`: phases and the ticket list (§8).
 5. `docs/knowledge/typologies/directional_sculpt_rx.md`: mechanism and wave log.

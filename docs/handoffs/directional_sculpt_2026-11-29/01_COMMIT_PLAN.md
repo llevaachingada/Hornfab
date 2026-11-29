@@ -22,7 +22,7 @@ tests/test_mesh_build_grid_rows.py tests/test_sculpted_rosse_generator.py tests/
 tests/test_studies_production_versions.py tests/test_design_generated_recipe.py
 ```
 
-## C0 — before anything else (three commits, in this order)
+## C0 — DONE 2026-11-29 01:52 by the planning session and pushed (owner-authorized): `6245bd82` (C0a), `bc70ecbe` (C0b), `8b04a443` (C0c). Kept for reference.
 
 ### C0a `feat(generators): family registry, rows_bb_v1 replay allow-list, directional_throat_v1 family`
 
