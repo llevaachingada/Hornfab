@@ -1,0 +1,33 @@
+﻿.venv\Scripts\python.exe : [hornlab-mesher] outer wall clearance wants 1.557 mm on 15 of 181 rings, finer than the 
+1.786 mm this build requests anywhere; holding at 1.786 mm. The outer shell may still chord through its own wall there 
+-- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+At line:1 char:114
++ ... 11-29.log"; .venv\Scripts\python.exe tools/geometry/directional_sculp ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([hornlab-mesher... is unaffected.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+L0: meshed  tri=7215  scale=0.5  
+[hornlab-mesher] outer wall clearance wants 1.561 mm on 14 of 181 rings, finer than the 1.786 mm this build requests 
+anywhere; holding at 1.786 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness 
+or open the throat curvature. The acoustic (inner) surface is unaffected.
+
+L1: meshed  tri=6954  scale=0.5  
+L2: refused  tri=None  scale=None  ValueError: native return cannot be combined with slot, front_plane or independent return settings
+[hornlab-mesher] outer wall clearance wants 1.551 mm on 12 of 181 rings, finer than the 1.786 mm this build requests 
+anywhere; holding at 1.786 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness 
+or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 1.551 mm on 27 of 181 rings, finer than the 2.680 mm this build requests 
+anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness 
+or open the throat curvature. The acoustic (inner) surface is unaffected.
+
+
+L3: meshed  tri=5661  scale=0.75  
+L4: refused  tri=None  scale=None  ValueError: row psi 0.0: non-positive radius
+[hornlab-mesher] outer wall clearance wants 1.987 mm on 23 of 181 rings, finer than the 2.680 mm this build requests 
+anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness 
+or open the throat curvature. The acoustic (inner) surface is unaffected.
+
+
+L4b: meshed  tri=5609  scale=0.75  
