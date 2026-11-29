@@ -110,7 +110,7 @@ The procedure for the next waves is the [orchestrator runbook](../../research/ty
   - **`H_only_r10p5`** has the same 10.5 mm waist and the same neck aspect (2.467) but no V channel, and it has **no node** up to 12 kHz. It gives +3.5° H at 5.3–7.5 kHz, DI 16.5 dB at 8–10 kHz (E6 16.1) and an axis deviation of 0.43 dB. It fails only G3, by 0.1°.
   - The aspect ratio therefore does **not** predict the node. **The V channel (z 4–36 mm, ≈3.1 mm outward) does.**
 - **Inferred, open:** the near-cylindrical outward V section (slope 0.035 between 18 and 28 mm) behaves like a short resonant duct segment or step, which couples a transverse mode at about 8.5 kHz.
-- **Decisive check still missing:** `V_channel` alone (screen-solved, never swept). Expected: a node.
+- ~~**Decisive check still missing:** `V_channel` alone (screen-solved, never swept).~~ **DONE 2026-11-29 12:34:** `V_channel__epw10_ts1` swept (4–12 kHz, EPW 10/ts 1.0, `ds_vchannel_sweep3_2026-11-29` after two hygiene retries): **node 8482.26 Hz, fail G1,G2,G3,G4,G5**. The V channel alone carries the neck mode.
 
 ## Wave log (one line per wave; newest last)
 
@@ -118,6 +118,8 @@ The procedure for the next waves is the [orchestrator runbook](../../research/ty
 |---|---|---|---|---|---|---|
 | photo (11-28) | `runs/directional_sculpt_photo_throat_2026-11-28` | 3/3 | −0.675 (H_round) | 0 (H_round fail G1,G3,G4,G5) | V_channel_H_round | mode trap at the waist |
 | 1 (11-29) | `runs/directional_sculpt_throat_bank_2026-11-29_wave1` | 8/10 (2 inward refused) | −0.738 (Hr10p5_z44); all 8 ≤ −0.40 → all PROMOTE | 0. **H_only_r10p5 fails only G3 (by 0.1°)**; all 7 V-channel arms fail G1,G3,G4,G5 (node 8482 Hz) | H_only_r10p5 | **the V channel carries the neck mode**; H waist alone is node-free; CMA campaign A (H-only) launched |
+| decisive (11-29) | `ds_vchannel_sweep3_2026-11-29` | — | — | `V_channel__epw10_ts1` **fail G1,G2,G3,G4,G5, node 8482.26 Hz** | — | V channel alone carries the neck mode (card open item closed) |
+| cmaA1 (11-29) | `runs/directional_sculpt_throat_bank_2026-11-29_cmaA1` (12 = top 4 × 3 CMA runs, tranche 1) | 12/12 | −0.46…−0.50; all PROMOTE | **0 — all 12 fail G3 only** (H beam 52.4–53.1° vs E6 57°; node-free, DI/axis pass) | unchanged | 8 kHz CMA J trades gain into HF beaming; tranche 2 runs in the owner-widened box |
 
 Production CMA (2026-11-29): `directional_throat_v1` is a registered family (`family_registry.py`). Campaign A smoke `runs/20261129T061809Z-screen-47791b` gave 4/4 ok, J 7.597 at the H_only start (production mesh EPW 8), ≈ 50 s/eval. Tranche 1 (`dt_A_tranche1_2026-11-29`, 3 × 40) is running. CMA→lane round trip is bit-identical (eval 0 = wave-1 `H_only_r10p5` mesh `7698c56f…`). Metric-BO task `dt_A_honly__home700_v11cd` is registered; it starts at ≥ 100 rows (runbook §13). Ledger: `docs/evidence/directional_sculpt_ledger/`.
 

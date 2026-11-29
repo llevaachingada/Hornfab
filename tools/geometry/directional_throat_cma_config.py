@@ -6,7 +6,9 @@ TERMS template, the searched g_dst_* knobs with bounds, and the Home-700 v11 bri
 campaign shares bounds and terms (one BO identity); only the CMA seed / start point differ between tranches.
 
   A_honly   H-only waist (no V channel: wave 1 showed the channel carries the 8.5 kHz neck node)
-            free: g_dst_h_radius_mm [9.6, 11.6], g_dst_h_waist_z_mm [20, 48], g_dst_h_curv_per_mm [0.003, 0.02]
+            free: g_dst_h_radius_mm [9.6, 11.6], g_dst_h_waist_z_mm [20, 68], g_dst_h_curv_per_mm [0.003, 0.035]
+            (bounds widened 2026-11-29 by owner amendment: curvature was watchdog-pinned at hi 0.02; the owner asked
+            for a longer driver-to-constriction section, so the waist-z cap moved 48 -> 68. s1-s3 rows predate it.)
   A_honly_diag   A_honly + diagonal (width 20 deg, z 10->40->90 mm); free adds g_dst_diag_amp_mm [-2, 2]
   B_ridge   A_honly + clean h_extension (z 70->100->160); free adds g_dst_ext_amp_mm [0, 3]   (after A converges)
 
@@ -33,15 +35,23 @@ DIAG = {"amp_mm": 0.0, "width_deg": 20.0, "on_mm": 10.0, "peak_mm": 40.0, "end_m
 EXT = {"amp_mm": 0.0, "on_mm": 70.0, "peak_mm": 100.0, "end_mm": 160.0}
 BASE_TERMS = {"v_channel": None, "h_waist": H_WAIST, "h_soften": H_SOFTEN, "h_tail": None, "h_extension": None,
               "diagonal": None}
+# Owner amendment 2026-11-29 (chat): bounds opened after tranche-1 watchdog bound-pinning
+# (g_dst_h_curv_per_mm pinned 3/6 of top 6 at hi 0.02) and the owner's longer-throat request
+# (waist deeper = a longer driver-to-constriction section; wave-1 best screen arm was z 44,
+# old cap 48). Old boxes: z (20, 48), curv (0.003, 0.02) — s1-s3 rows predate the widening.
+# Owner 2026-11-29 (chat, "open up the parameters and let the optimizer actually explore"):
+# radius 9.6-11.6 -> 9.0-12.5, and the diagonal knob (A_honly_diag) joins exploration.
+# h_soften amp is NOT a v1 knob (KNOBS has radius/waist_z/curv/v_lift/diag/ext only);
+# opening it needs a new family kind (v2), not a bound edit.
 CAMPAIGNS = {
-    "A_honly": {"terms": {}, "bounds": {"g_dst_h_radius_mm": (9.6, 11.6), "g_dst_h_waist_z_mm": (20.0, 48.0),
-                                         "g_dst_h_curv_per_mm": (0.003, 0.02)}},
+    "A_honly": {"terms": {}, "bounds": {"g_dst_h_radius_mm": (9.0, 12.5), "g_dst_h_waist_z_mm": (20.0, 68.0),
+                                         "g_dst_h_curv_per_mm": (0.003, 0.035)}},
     "A_honly_diag": {"terms": {"diagonal": DIAG},
-                     "bounds": {"g_dst_h_radius_mm": (9.6, 11.6), "g_dst_h_waist_z_mm": (20.0, 48.0),
-                                "g_dst_h_curv_per_mm": (0.003, 0.02), "g_dst_diag_amp_mm": (-2.0, 2.0)}},
+                     "bounds": {"g_dst_h_radius_mm": (9.0, 12.5), "g_dst_h_waist_z_mm": (20.0, 68.0),
+                                "g_dst_h_curv_per_mm": (0.003, 0.035), "g_dst_diag_amp_mm": (-2.0, 2.0)}},
     "B_ridge": {"terms": {"h_extension": EXT},
-                "bounds": {"g_dst_h_radius_mm": (9.6, 11.6), "g_dst_h_waist_z_mm": (20.0, 48.0),
-                           "g_dst_h_curv_per_mm": (0.003, 0.02), "g_dst_ext_amp_mm": (0.0, 3.0)}},
+                "bounds": {"g_dst_h_radius_mm": (9.0, 12.5), "g_dst_h_waist_z_mm": (20.0, 68.0),
+                           "g_dst_h_curv_per_mm": (0.003, 0.035), "g_dst_ext_amp_mm": (0.0, 3.0)}},
 }
 STARTS = {  # named start points (knob values); H_only_r10p5 = wave-1's only node-free variant
     "H_only_r10p5": {"g_dst_h_radius_mm": 10.5, "g_dst_h_waist_z_mm": 32.0, "g_dst_h_curv_per_mm": 0.008},

@@ -1,0 +1,259 @@
+# Wave cmaA1: CMA finalists exported by tools/geometry/directional_cma_to_wave.py
+schema: directional-sculpt-throat-bank-v1
+parent:
+  bank: examples/typologies/directional_sculpt_v3_2026-11-28/bank.yaml
+  case: E6_replay
+  reference: runs/directional_sculpt_v3_2026-11-28_r2/E6_replay
+variants:
+- id: cma_d5ea9e_e32
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 40.0154840744
+    - 76.0154840744
+    radius_mm: 10.4055265546
+    curvature_per_mm: 0.0085305799
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T062217Z-screen-d5ea9e eval 32 J 7.5238 knobs {''g_dst_h_radius_mm'': 10.4055265546, ''g_dst_h_waist_z_mm'': 40.0154840744, ''g_dst_h_curv_per_mm'':
+    0.0085305799}'
+- id: cma_d5ea9e_e39
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 40.1236410065
+    - 76.12364100650001
+    radius_mm: 10.8122178629
+    curvature_per_mm: 0.0082737356
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T062217Z-screen-d5ea9e eval 39 J 7.5248 knobs {''g_dst_h_radius_mm'': 10.8122178629, ''g_dst_h_waist_z_mm'': 40.1236410065, ''g_dst_h_curv_per_mm'':
+    0.0082737356}'
+- id: cma_d5ea9e_e30
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 39.8683501062
+    - 75.8683501062
+    radius_mm: 10.7202990694
+    curvature_per_mm: 0.0096575796
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T062217Z-screen-d5ea9e eval 30 J 7.5268 knobs {''g_dst_h_radius_mm'': 10.7202990694, ''g_dst_h_waist_z_mm'': 39.8683501062, ''g_dst_h_curv_per_mm'':
+    0.0096575796}'
+- id: cma_d5ea9e_e45
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 39.4012944624
+    - 75.4012944624
+    radius_mm: 10.6782412837
+    curvature_per_mm: 0.0061782486
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T062217Z-screen-d5ea9e eval 45 J 7.5290 knobs {''g_dst_h_radius_mm'': 10.6782412837, ''g_dst_h_waist_z_mm'': 39.4012944624, ''g_dst_h_curv_per_mm'':
+    0.0061782486}'
+- id: cma_f5621c_e36
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 42.5267843966
+    - 78.5267843966
+    radius_mm: 11.5365859012
+    curvature_per_mm: 0.0134077675
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T064621Z-screen-f5621c eval 36 J 7.5091 knobs {''g_dst_h_radius_mm'': 11.5365859012, ''g_dst_h_waist_z_mm'': 42.5267843966, ''g_dst_h_curv_per_mm'':
+    0.0134077675}'
+- id: cma_f5621c_e6
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 40.225282708
+    - 76.22528270800001
+    radius_mm: 11.1904345923
+    curvature_per_mm: 0.0054663213
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T064621Z-screen-f5621c eval 6 J 7.5165 knobs {''g_dst_h_radius_mm'': 11.1904345923, ''g_dst_h_waist_z_mm'': 40.225282708, ''g_dst_h_curv_per_mm'':
+    0.0054663213}'
+- id: cma_f5621c_e24
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 40.2354955988
+    - 76.2354955988
+    radius_mm: 10.8913143875
+    curvature_per_mm: 0.0065647676
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T064621Z-screen-f5621c eval 24 J 7.5228 knobs {''g_dst_h_radius_mm'': 10.8913143875, ''g_dst_h_waist_z_mm'': 40.2354955988, ''g_dst_h_curv_per_mm'':
+    0.0065647676}'
+- id: cma_f5621c_e27
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 39.0603208667
+    - 75.06032086670001
+    radius_mm: 10.7940231959
+    curvature_per_mm: 0.0106527529
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T064621Z-screen-f5621c eval 27 J 7.5253 knobs {''g_dst_h_radius_mm'': 10.7940231959, ''g_dst_h_waist_z_mm'': 39.0603208667, ''g_dst_h_curv_per_mm'':
+    0.0106527529}'
+- id: cma_c438ae_e32
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 43.3926776018
+    - 79.3926776018
+    radius_mm: 11.4689571179
+    curvature_per_mm: 0.0199671969
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T070953Z-screen-c438ae eval 32 J 7.4953 knobs {''g_dst_h_radius_mm'': 11.4689571179, ''g_dst_h_waist_z_mm'': 43.3926776018, ''g_dst_h_curv_per_mm'':
+    0.0199671969}'
+- id: cma_c438ae_e28
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 43.7112182756
+    - 79.7112182756
+    radius_mm: 11.5250975277
+    curvature_per_mm: 0.019971352
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T070953Z-screen-c438ae eval 28 J 7.5057 knobs {''g_dst_h_radius_mm'': 11.5250975277, ''g_dst_h_waist_z_mm'': 43.7112182756, ''g_dst_h_curv_per_mm'':
+    0.019971352}'
+- id: cma_c438ae_e31
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 40.7343263017
+    - 76.73432630170001
+    radius_mm: 11.3562556278
+    curvature_per_mm: 0.0180821501
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T070953Z-screen-c438ae eval 31 J 7.5057 knobs {''g_dst_h_radius_mm'': 11.3562556278, ''g_dst_h_waist_z_mm'': 40.7343263017, ''g_dst_h_curv_per_mm'':
+    0.0180821501}'
+- id: cma_c438ae_e15
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 41.0555234713
+    - 77.0555234713
+    radius_mm: 11.2276196643
+    curvature_per_mm: 0.0189381592
+    end_offset_mm: 0.0
+  h_soften:
+    amp: 0.48
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+  h_tail: null
+  h_extension: null
+  diagonal: null
+  note: 'CMA 20261129T070953Z-screen-c438ae eval 15 J 7.5084 knobs {''g_dst_h_radius_mm'': 11.2276196643, ''g_dst_h_waist_z_mm'': 41.0555234713, ''g_dst_h_curv_per_mm'':
+    0.0189381592}'

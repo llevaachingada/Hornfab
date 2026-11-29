@@ -94,6 +94,18 @@ The V-channel sweep runs in the same queue after it (`queue.ps1 -Nights dt_A_tra
 | `ds_vchannel_sweep_2026-11-29` (launcher pid 35416 waits for 10456) | Decisive check: legacy `V_channel` alone, 4–12 kHz sweep on rung `__epw10_ts1` (throat 2.14 mm; the E6 reference is ts0.75; label it) | `directional_wave_gate sweep --dir runs\directional_sculpt_photo_throat_2026-11-28_ladder_hf_sweep`; expect G1 fail |
 | (not queued) `wave2.yaml` | 9 one-step variants around `H_only_r10p5` (diagonal ±, extension +, radius/z/curvature ±) from `directional_wave_next` | D2 CPU/GPU slot per §14; it overlaps CMA A on radius/z/curvature, so run it only if CMA tranche 1 shows no gate-2 CANDIDATE |
 
+### State 2026-11-29 16:10 EST (orchestrator, after tranche 1 + cmaA1)
+
+| Item | State |
+|---|---|
+| Tranche 1 (A_honly, old box) | done: s1 49 valid (resume via tranche1c), s2 40, s3 35 (bound-pinned). Best J 7.4953. |
+| cmaA1 gate 2 | **0 CANDIDATE — all 12 fail G3 only** (H beam 52.4–53.1° vs E6 57°; node-free to 12 kHz; DI/axis pass). Incumbent unchanged. |
+| Decisive V-channel check | DONE: `V_channel__epw10_ts1` fail G1–G5, node 8482.26 Hz (`ds_vchannel_sweep3_2026-11-29`). |
+| Bounds | owner-widened twice: z 48→68, curv 0.02→0.035, radius 9.6–11.6→9.0–12.5, diagonal ±2 active. Owner 2026-11-29: "min and max parameters less constrained on the next runs" → tranche 3 widens again (preflight-gated). |
+| Running / queued | `dt_A_tranche2b_2026-11-29` (s6/s7 widest box + s8 diag, stall watchdog 1 %/20) → `ds_vocab_pilot_2026-11-29` (10 v2-term arms). Tranche 2 partial: s4 watchdog-stopped (30 evals, 7.5163), s5 41 rows best 7.5148. |
+| s1 cohort | 124 rows in `runs/20261129T062217Z-screen-d5ea9e` (resume +60 done) — past the BO 100-row floor for the s1 config cohort; B2 (pool sampler) still owner-blocked. |
+| WPs | WP2/WP3/WP6/WP5/WP4/WP1 committed (C2). Open: wave_next v1-KINDS copy bug on v2 banks (fix before any v2 next-wave); P6 RX28 brief; BO B1/B2; 10 kHz screen; 16 kHz cap. |
+
 ---
 
 ## 2. Tools (all CPU unless marked GPU; run from the repo root with `.venv\Scripts\python.exe -B -m …`)
