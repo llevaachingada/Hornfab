@@ -1,0 +1,49 @@
+# WP4 pilot wave (2026-11-29): the v2 mechanism vocabulary on the H_only parent (H waist alone, no V channel).
+# Every arm changes ONE vocabulary term from the H_only parent except the area-matched pair, which is the
+# controlled comparison the owner brief section 5 asks for (natural vs area-matched).
+# Parent = E6_replay; control = runs/directional_sculpt_v3_2026-11-28_r2/E6_replay (lane default).
+# The area-match OFF control is wave 1's H_only_r10p5 (runs/directional_sculpt_throat_bank_2026-11-29_wave1,
+# mesh already solved), so it is not rebuilt here; the queue would skip it as a duplicate.
+# STUDY_ arms are D-1 study-only: they never rank as RX candidates (directional_wave_next skips STUDY_ ids).
+schema: directional-sculpt-throat-bank-v1
+kernel: v2
+parent: {bank: examples/typologies/directional_sculpt_v3_2026-11-28/bank.yaml, case: E6_replay,
+         reference: runs/directional_sculpt_v3_2026-11-28_r2/E6_replay}
+defaults:
+  v_channel: null                      # H_only: the V channel is off in every arm of this wave
+variants:
+  - id: vw_aw30
+    h_waist: {angular_width_deg: 30.0}
+    note: "circumferential width 30 deg (half-depth angle ~15 deg, half the v1 weight extent)"
+  - id: vw_aw60
+    h_waist: {angular_width_deg: 60.0}
+    note: "circumferential width 60 deg: the H waist reaches past the diagonal (45 deg row moves)"
+  - id: vw_ff_p0p6_r0
+    fourfold: {amp_mm: 0.6, rot_deg: 0.0, width_deg: 20.0, on_mm: 10.0, peak_mm: 40.0, end_mm: 90.0}
+    note: "fourfold outward ridges on H and V axes (rot 0), +0.6 mm"
+  - id: vw_ff_p0p6_r45
+    fourfold: {amp_mm: 0.6, rot_deg: 45.0, width_deg: 20.0, on_mm: 10.0, peak_mm: 40.0, end_mm: 90.0}
+    note: "fourfold outward ridges on the two diagonals (rot 45), +0.6 mm"
+  - id: STUDY_vw_ff_m0p6_r0
+    fourfold: {amp_mm: -0.6, rot_deg: 0.0, width_deg: 20.0, on_mm: 10.0, peak_mm: 40.0, end_mm: 90.0}
+    note: "study-only (D-1): inward fourfold at rot 0 reaches the V axis; excluded from RX candidate ranking"
+  - id: vw_ff_m0p6_r45
+    fourfold: {amp_mm: -0.6, rot_deg: 45.0, width_deg: 20.0, on_mm: 10.0, peak_mm: 40.0, end_mm: 90.0}
+    note: "paired -: fourfold constrictions on the diagonals (rot 45), no V-axis lobe"
+  - id: vw_ext_mid
+    h_extension: {amp_mm: 1.5, on_mm: 8.0, peak_mm: 12.0}
+    extent: {class: mid}
+    note: "ridge extent: extension bump ends at 0.5 x core depth (measured authority < that, 0.25 mm threshold)"
+  - id: vw_ext_body
+    h_extension: {amp_mm: 1.5, on_mm: 8.0, peak_mm: 12.0}
+    extent: {class: body}
+    note: "ridge extent: extension bump ends at 0.8 x core depth"
+  - id: vw_am_on
+    area_match: true
+    note: "area-matched H_only: same H waist, the non-sculpted azimuths absorb the area (paired with wave-1 H_only)"
+  - id: STUDY_vw_vwaist_am
+    h_waist: null
+    h_soften: null
+    v_waist: {knots_mm: [8.0, 32.0, 68.0], radius_mm: 15.0, curvature_per_mm: 0.008, angular_width_deg: 45.0}
+    area_match: true
+    note: "study-only (D-1): twofold V constriction to r/r0 0.83, area-matched on the H half"

@@ -28,11 +28,16 @@ def _names(t):
 
 def test_registry_preserves_each_sites_historical_list_and_appends_new_families():
     g = _names(reg.grid_families())
-    assert g == PRE[:6] + ["rolled_terminal_family"] + PRE[6:] + ["record_body", "directional_throat_family"]
-    assert _names(reg.mesh_build_families()) == PRE + ["record_body", "directional_throat_family"]
+    assert g == PRE[:6] + ["rolled_terminal_family"] + PRE[6:] + ["record_body", "directional_throat_family",
+                                                                   "sculpted_rosse_throat_family",
+                                                                   "directional_throat_v2_family"]
+    assert _names(reg.mesh_build_families()) == PRE + ["record_body", "directional_throat_family",
+                                                       "sculpted_rosse_throat_family", "directional_throat_v2_family"]
     assert _names(reg.generated_space_families()) == PRE + ["crowe_hv_area_aspect_v1", "record_body",
-                                                             "directional_throat_family"]
-    assert _names(reg.generated_knobs_families()) == PRE + ["directional_throat_family"]
+                                                             "directional_throat_family", "sculpted_rosse_throat_family",
+                                                             "directional_throat_v2_family"]
+    assert _names(reg.generated_knobs_families()) == PRE + ["directional_throat_family", "sculpted_rosse_throat_family",
+                                                            "directional_throat_v2_family"]
 
 
 def test_no_inline_family_tuple_left_at_dispatch_sites():
