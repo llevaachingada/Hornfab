@@ -1,0 +1,28 @@
+night: directional_sculpt_relief_screen_2026-11-28
+lane: gpu
+# Four independently checked saved meshes, one solve at a time.
+jobs:
+  - id: E6_replay
+    kind: command
+    timeout_s: 1500
+    env:
+      HORNLAB_GPU_LOCK: refuse
+    argv: ['.venv\Scripts\python.exe', '-B', 'tools/bench/run_with_memwatch.py', '--out', 'runs/directional_sculpt_relief_screen_2026-11-28/E6_replay_memory.json', '--', '.venv\Scripts\python.exe', '-B', '-m', 'tools.geometry.solve_directional_relief_screen', 'E6_replay']
+  - id: V_scoop_1p6
+    kind: command
+    timeout_s: 1500
+    env:
+      HORNLAB_GPU_LOCK: refuse
+    argv: ['.venv\Scripts\python.exe', '-B', 'tools/bench/run_with_memwatch.py', '--out', 'runs/directional_sculpt_relief_screen_2026-11-28/V_scoop_1p6_memory.json', '--', '.venv\Scripts\python.exe', '-B', '-m', 'tools.geometry.solve_directional_relief_screen', 'V_scoop_1p6']
+  - id: V_scoop_1
+    kind: command
+    timeout_s: 1500
+    env:
+      HORNLAB_GPU_LOCK: refuse
+    argv: ['.venv\Scripts\python.exe', '-B', 'tools/bench/run_with_memwatch.py', '--out', 'runs/directional_sculpt_relief_screen_2026-11-28/V_scoop_1_memory.json', '--', '.venv\Scripts\python.exe', '-B', '-m', 'tools.geometry.solve_directional_relief_screen', 'V_scoop_1']
+  - id: V_scoop_1p6_H_soft
+    kind: command
+    timeout_s: 1500
+    env:
+      HORNLAB_GPU_LOCK: refuse
+    argv: ['.venv\Scripts\python.exe', '-B', 'tools/bench/run_with_memwatch.py', '--out', 'runs/directional_sculpt_relief_screen_2026-11-28/V_scoop_1p6_H_soft_memory.json', '--', '.venv\Scripts\python.exe', '-B', '-m', 'tools.geometry.solve_directional_relief_screen', 'V_scoop_1p6_H_soft']

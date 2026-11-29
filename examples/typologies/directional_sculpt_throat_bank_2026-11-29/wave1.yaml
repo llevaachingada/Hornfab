@@ -1,0 +1,28 @@
+# RESULT (2026-11-29 01:15): every variant WITH the V channel has the 8482 Hz neck node; H_only_r10p5 has none.
+# The mechanism comment below (ellipticity) is superseded: the V channel carries the trap. See the card.
+# Wave 1 (2026-11-29): keep V_channel_H_round's 5.3-7.5 kHz H gain WITHOUT its 8.5-9 kHz neck mode trap.
+# Mechanism (field planes + axis probe, docs/evidence/directional_sculpt_photo_screen_2026-11-28): the 10.5 mm H waist
+# plus the outward V channel makes the neck elliptical (r_V/r_H max 2.47 vs E6 2.22); an on-axis node appears at the
+# 32 mm waist at 8.5 kHz (-10.8 dB) and 9 kHz. Axes below separate the channel, waist depth, waist position,
+# diagonal shaping and a clean downstream extension. Legacy V_channel / H_round / H_long are already solved:
+# do NOT rebuild them here (identical meshes would be duplicate solves).
+schema: directional-sculpt-throat-bank-v1
+parent: {bank: examples/typologies/directional_sculpt_v3_2026-11-28/bank.yaml, case: E6_replay,
+         reference: runs/directional_sculpt_v3_2026-11-28_r2/E6_replay}
+variants:
+  - {id: H_only_r10p5, v_channel: null, note: "attribution: H waist alone (no V channel)"}
+  - {id: Hr10p5_z24, h_waist: {knots_mm: [8.0, 24.0, 60.0]}, note: "waist earlier"}
+  - {id: Hr10p5_z44, h_waist: {knots_mm: [8.0, 44.0, 80.0]}, note: "waist later"}
+  - id: Hr10p5_diag_p1
+    diagonal: {amp_mm: 1.0, width_deg: 20.0, on_mm: 10.0, peak_mm: 40.0, end_mm: 90.0}
+    note: "open the diagonal around the neck (paired +)"
+  - id: Hr10p5_diag_m1
+    diagonal: {amp_mm: -1.0, width_deg: 20.0, on_mm: 10.0, peak_mm: 40.0, end_mm: 90.0}
+    note: "close the diagonal around the neck (paired -)"
+  - id: Hr10p5_ext1p5
+    h_extension: {amp_mm: 1.5, on_mm: 70.0, peak_mm: 100.0, end_mm: 160.0}
+    note: "CLEAN long arm: identical to H_round for z <= 70 mm on every azimuth"
+sweeps:
+  - prefix: W
+    note: "milder waist x channel lift (aspect reduction)"
+    grid: {h_waist.radius_mm: [11.0, 11.4], v_channel.lift_mm: [0.0, 0.8]}

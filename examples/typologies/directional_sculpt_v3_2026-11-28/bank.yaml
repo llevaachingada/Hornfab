@@ -1,0 +1,387 @@
+# CPU geometry only. Frozen resolved coefficients, with no envelope or waist refits.
+# E6 changes use the historical independent-return kernel for exact parity at the join.
+mesh_config: examples/typologies/fav8_2026-11-20/fav8__k1_cd_polish.yaml
+cases:
+- id: R4_entry
+  purpose: H-rotated native BLD with active 9 mm / 2 degree entry
+  group: bld
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 9.0
+      angle_deg: 2.0
+    front_plane: null
+    return:
+      native: true
+    laws:
+      R: 184.252
+      a: 39.5
+      a0:
+        value: 8.0
+        pinch:
+          amp: 35.0
+          pow: 4.0
+          axis: h
+      k: 3.0
+      q: 4.5
+      r: 0.25
+      m: 0.82
+      b: 0.29
+  control: R3
+- id: R5_entry
+  purpose: V-oriented native BLD with active 9 mm / 2 degree entry
+  group: bld
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 9.0
+      angle_deg: 2.0
+    front_plane: null
+    return:
+      native: true
+    laws:
+      R: 184.252
+      a: 39.5
+      a0:
+        value: 8.0
+        pinch:
+          amp: 35.0
+          pow: 4.0
+          axis: v
+      k: 3.0
+      q: 4.5
+      r: 0.25
+      m: 0.82
+      b: 0.29
+  control: R4_entry
+- id: E6_replay
+  purpose: Replay frozen E6 resolved geometry
+  group: rx34
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 8.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 32.0
+      end_deg: 205.0
+      blend_mm: 12.0
+    laws:
+      R:
+        superellipse:
+          a: 184.8197
+          b: 124.3211
+          n: 6.0
+      a:
+        anchors:
+        - 30.0
+        - 29.0
+        - 28.5
+        - 22.0
+        - 20.0
+        lobes:
+        - psi_deg: 0.0
+          amp: -3.0
+          width_deg: 7.0
+        - psi_deg: 45.0
+          amp: 2.0
+          width_deg: 9.0
+      a0:
+        value: 8.0
+        pinch:
+          amp: 26.199186
+          pow: 8.0
+          axis: h
+      k: 1.5
+      q: 3.0
+      r: 0.25
+      m: 0.9
+      b: 0.2
+  control: E6
+- id: E6_short
+  purpose: Frozen E6 core and pinch with only the independent return changed
+  group: rx34
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 8.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 10.0
+      end_deg: 150.0
+      blend_mm: 6.0
+    laws:
+      R:
+        superellipse:
+          a: 184.8197
+          b: 124.3211
+          n: 6.0
+      a:
+        anchors:
+        - 30.0
+        - 29.0
+        - 28.5
+        - 22.0
+        - 20.0
+        lobes:
+        - psi_deg: 0.0
+          amp: -3.0
+          width_deg: 7.0
+        - psi_deg: 45.0
+          amp: 2.0
+          width_deg: 9.0
+      a0:
+        value: 8.0
+        pinch:
+          amp: 26.199186
+          pow: 8.0
+          axis: h
+      k: 1.5
+      q: 3.0
+      r: 0.25
+      m: 0.9
+      b: 0.2
+  control: E6_replay
+- id: E6_no_lobes
+  purpose: E6 without the crest and valley lobes, frozen R law and pinch, realized
+    opening may change
+  group: rx34
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 8.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 32.0
+      end_deg: 205.0
+      blend_mm: 12.0
+    laws:
+      R:
+        superellipse:
+          a: 184.8197
+          b: 124.3211
+          n: 6.0
+      a:
+        anchors:
+        - 30.0
+        - 29.0
+        - 28.5
+        - 22.0
+        - 20.0
+      a0:
+        value: 8.0
+        pinch:
+          amp: 26.199186
+          pow: 8.0
+          axis: h
+      k: 1.5
+      q: 3.0
+      r: 0.25
+      m: 0.9
+      b: 0.2
+  control: E6_replay
+- id: E6_no_pinch
+  purpose: E6 without pinch, frozen R and lobe laws, realized opening may change
+  group: rx34
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 8.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 32.0
+      end_deg: 205.0
+      blend_mm: 12.0
+    laws:
+      R:
+        superellipse:
+          a: 184.8197
+          b: 124.3211
+          n: 6.0
+      a:
+        anchors:
+        - 30.0
+        - 29.0
+        - 28.5
+        - 22.0
+        - 20.0
+        lobes:
+        - psi_deg: 0.0
+          amp: -3.0
+          width_deg: 7.0
+        - psi_deg: 45.0
+          amp: 2.0
+          width_deg: 9.0
+      a0:
+        value: 8.0
+      k: 1.5
+      q: 3.0
+      r: 0.25
+      m: 0.9
+      b: 0.2
+  control: E6_replay
+- id: RX2_q_only
+  purpose: RX1 with q 3 to 1.2, frozen R law, realized opening may change
+  group: rx34
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 8.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 30.0
+      end_deg: 200.0
+      blend_mm: 12.0
+    laws:
+      R:
+        superellipse:
+          a: 186.8156
+          b: 125.786
+          n: 3.0
+      a:
+        anchors:
+        - 30.0
+        - 28.5
+        - 26.0
+        - 22.0
+        - 20.0
+      a0:
+        value: 8.0
+      k: 1.5
+      q: 1.2
+      r: 0.25
+      m: 0.9
+      b: 0.2
+  control: RX1
+- id: RX12_diag_only
+  purpose: RX12 without the slot, frozen diagonal law
+  group: rx34
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 8.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 30.0
+      end_deg: 200.0
+      blend_mm: 12.0
+    laws:
+      R:
+        superellipse:
+          a: 186.8156
+          b: 125.786
+          n: 3.0
+      a:
+        anchors:
+        - 30.0
+        - 30.0
+        - 29.0
+        - 22.0
+        - 20.0
+      a0:
+        value: 8.0
+      k: 1.5
+      q: 3.0
+      r: 0.25
+      m: 0.9
+      b: 0.2
+  control: RX12
+- id: RX12_slot_only
+  purpose: RX12 slot on the baseline directional law
+  group: rx34
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 8.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 30.0
+      end_deg: 200.0
+      blend_mm: 12.0
+    laws:
+      R:
+        superellipse:
+          a: 186.8156
+          b: 125.786
+          n: 3.0
+      a:
+        anchors:
+        - 30.0
+        - 28.5
+        - 26.0
+        - 22.0
+        - 20.0
+      a0:
+        value: 8.0
+      k: 1.5
+      q: 3.0
+      r: 0.25
+      m: 0.9
+      b: 0.2
+    slot:
+      depth_h_mm: 15.0
+      recover_mm: 60.0
+      pow: 2.0
+      k: 1.0
+  control: RX1

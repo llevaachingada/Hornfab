@@ -1,0 +1,10 @@
+# Reproduces runs/directional_sculpt_photo_throat_2026-11-28 bit-for-bit (rows + mesh SHA256). Regression anchor.
+schema: directional-sculpt-throat-bank-v1
+parent: {bank: examples/typologies/directional_sculpt_v3_2026-11-28/bank.yaml, case: E6_replay,
+         reference: runs/directional_sculpt_v3_2026-11-28_r2/E6_replay}
+variants:
+  - {id: V_channel, h_waist: null}
+  - {id: V_channel_H_round}
+  - id: V_channel_H_long
+    h_waist: {end_offset_mm: -2.2}
+    h_tail: {amp_mm: 2.2, hold_mm: 105.0, end_mm: 168.0}

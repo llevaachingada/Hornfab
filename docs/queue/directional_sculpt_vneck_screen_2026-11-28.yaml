@@ -1,0 +1,64 @@
+night: directional_sculpt_vneck_screen_2026-11-28
+lane: gpu
+# Four saved meshes, serialized in separate processes. 8 kHz screening only.
+jobs:
+  - id: E6_replay
+    kind: command
+    timeout_s: 1500
+    argv:
+      - .venv\Scripts\python.exe
+      - -B
+      - tools/bench/run_with_memwatch.py
+      - --out
+      - runs/directional_sculpt_vneck_screen_2026-11-28/E6_replay_memory.json
+      - --
+      - .venv\Scripts\python.exe
+      - -B
+      - -m
+      - tools.geometry.solve_directional_vneck_screen
+      - E6_replay
+  - id: V21
+    kind: command
+    timeout_s: 1500
+    argv:
+      - .venv\Scripts\python.exe
+      - -B
+      - tools/bench/run_with_memwatch.py
+      - --out
+      - runs/directional_sculpt_vneck_screen_2026-11-28/V21_memory.json
+      - --
+      - .venv\Scripts\python.exe
+      - -B
+      - -m
+      - tools.geometry.solve_directional_vneck_screen
+      - V21
+  - id: V14
+    kind: command
+    timeout_s: 1500
+    argv:
+      - .venv\Scripts\python.exe
+      - -B
+      - tools/bench/run_with_memwatch.py
+      - --out
+      - runs/directional_sculpt_vneck_screen_2026-11-28/V14_memory.json
+      - --
+      - .venv\Scripts\python.exe
+      - -B
+      - -m
+      - tools.geometry.solve_directional_vneck_screen
+      - V14
+  - id: V26
+    kind: command
+    timeout_s: 1500
+    argv:
+      - .venv\Scripts\python.exe
+      - -B
+      - tools/bench/run_with_memwatch.py
+      - --out
+      - runs/directional_sculpt_vneck_screen_2026-11-28/V26_memory.json
+      - --
+      - .venv\Scripts\python.exe
+      - -B
+      - -m
+      - tools.geometry.solve_directional_vneck_screen
+      - V26

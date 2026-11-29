@@ -26,6 +26,7 @@
   - Smoke 4/4 ok, ≈ 50 s/eval.
   - Tranche 1 was paused by the owner at 27/40 on s1 (best J 7.5339), then restarted 01:45 as `dt_A_tranche1b_2026-11-29` (s1 +13, s2, s3), followed by `ds_vchannel_sweep_2026-11-29`.
 - **Handoff for multi-day orchestration:** `docs/handoffs/directional_sculpt_2026-11-29/` (kickoff, commit plan, WP1–WP7). Runbook: `docs/research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md`. Plan: `docs/plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md`.
+- Commit 2/3 (lane tools): throat-bank builder, hash-pinned screen/ladder/sweep router, night generator, gates S1/G1-G5, axis probe, ledger, CMA config + CMA->wave bridge, compare/field tools; tests.
 
 ## 2026-11-28 — sculpted-throat senior review; CD backbone hardened
 

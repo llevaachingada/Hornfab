@@ -1,0 +1,202 @@
+# Directional-sculpt v2 geometry bank (LABELED HYPOTHESIS-SHAPE EXPERIMENT; owner brief 2026-11-28,
+# docs/research/typologies/rx_freestanding_2026-11-28/). Geometry/mesh only: NO acoustic campaign until owner approval.
+# Built by tools/geometry/directional_sculpt_v2.py; kernel hornlab_search/design/generators/_directional_sculpt_v2.py.
+# Axes: psi 0 = H (width), 90 = V (height). Lengths mm, angles deg. "like" inherits a case; "control" is the matched
+# reference for the deviation map / extension-authority measure. size_to = OUTER W x H solved on the pinch-free body;
+# waist = min forward r / r0 solved by bisection on laws.a0.pinch.amp. AudioHorn RX34 published outer 416 x 290 x 207,
+# RX28 337 x 230 x 153, X34 339 x 211 x 207, X40 408 x 248 x 230: envelope references only, not acoustic apertures.
+mesh_config: examples/typologies/fav8_2026-11-20/fav8__k1_cd_polish.yaml   # FAV-001: 80x50 700 Hz v11cd HF1440 brief, epw 6
+defaults:
+  r0: 18.0
+  wall_thickness_mm: 3.0
+  n_phi: 49            # quarter rows (1.875 deg)
+  n_core: 140          # forward-wall stations, u^gamma clustered toward the throat
+  n_ret: 40            # return stations
+  station_gamma: 1.35
+  join_deg: 72.0       # roll-on: where the R-OSSE wall angle reaches 72 deg
+  entry: {length_mm: 8.0, angle_deg: 2.0}     # C2 match to the historical 36 mm / 2 deg source over 0.22 d
+  front_plane: 204.0   # every row's roll-on station at z = 204 mm (planar front face)
+  return: {rho_mm: 30.0, end_deg: 200.0, blend_mm: 12.0}
+  laws:
+    R: {superellipse: {a: 186.9, b: 125.8, n: 3.0}}
+    a: {anchors: [30.0, 28.5, 26.0, 22.0, 20.0]}
+    a0: {value: 8.0}
+    k: 1.5
+    q: 3.0
+    r: 0.25
+    m: 0.9
+    b: 0.2
+cases:
+  # ---------------------------------------------------------------- historical references (unchanged v1 route)
+  - id: R0
+    group: reference
+    purpose: "FAV-001 archived neutral (osse_rollback; the v1 pilot's parent, 700 Hz brief)"
+    pilot: {cases: examples/typologies/throat_sculpt_2026-11-25/pilot_fav001.yaml, id: B0_parent}
+  - id: R1
+    group: reference
+    purpose: "v1 X_bldlike_h: localized negative control (compact window, opposite-wall bulb/stall)"
+    control: R0
+    pilot: {cases: examples/typologies/throat_sculpt_2026-11-25/pilot_fav001.yaml, id: X_bldlike_h}
+  # ---------------------------------------------------------------- BLD reference lane (R-OSSE native return)
+  - id: R2
+    group: bld
+    purpose: "native ST260-BLD recipe, 25.4 mm source, native signed tangent, CAD orientation (V constricted)"
+    spec:
+      r0: 12.7
+      entry: null
+      front_plane: null
+      return: {native: true}
+      laws: {R: 130.0, a: 39.5, a0: {value: 8.0, pinch: {amp: 35.0, pow: 4.0, axis: v}}, k: 3.0, q: 4.5, r: 0.25, m: 0.82, b: 0.29}
+  - id: R3
+    group: bld
+    purpose: "BLD geometrically scaled to a 36 mm source (R x 36/25.4); reference only, not a driver match"
+    like: R2
+    spec: {r0: 18.0, laws: {R: 184.252}}
+  - id: R4
+    group: bld
+    purpose: "36 mm driver-matched BLD, pinch rotated to H; C2 entry (2 deg) over 9 mm, native profile beyond"
+    like: R3
+    spec: {entry: {length_mm: 9.0, angle_deg: 2.0}, laws: {a0: {value: 8.0, pinch: {amp: 35.0, pow: 4.0, axis: h}}}}
+  - id: R5
+    group: bld
+    purpose: "R4 rotated back to V (orientation / sign check)"
+    like: R4
+    control: R4
+    spec: {laws: {a0: {value: 8.0, pinch: {amp: 35.0, pow: 4.0, axis: v}}}}
+  # ---------------------------------------------------------------- RX34-sized free-standing bank (36 mm, matched)
+  - id: RX1
+    group: rx34
+    purpose: "RX34 envelope, gradual elliptical-to-rounded-rect transition, NO pinch: diagonal baseline"
+    size_to: {W: 416, H: 290}
+  - id: RX2
+    group: rx34
+    purpose: "same aperture, RAPID round-to-rectangular transition (q 1.2, superellipse n 6): negative hypothesis"
+    like: RX1
+    control: RX1
+    spec: {laws: {q: 1.2, R: {superellipse: {a: 186.9, b: 125.8, n: 6.0}}}}
+  - id: RX3
+    group: rx34
+    purpose: "RX1 with a mild TRUE H contraction (waist 0.90 r0) in the continuous profile law"
+    like: RX1
+    control: RX1
+    waist: 0.90
+    spec: {laws: {a0: {value: 8.0, pinch: {amp: 10.0, pow: 4.0, axis: h}}}}
+  - id: RX4
+    group: rx34
+    purpose: "RX3 with an independently tuned diagonal (a at 22.5/45 deg opened +1.5/+3 deg)"
+    like: RX3
+    control: RX1
+    spec: {laws: {a: {anchors: [30.0, 30.0, 29.0, 22.0, 20.0]}}}
+  - id: RX5
+    group: rx34
+    purpose: "RX4 at the SAME waist with longer directional authority (q 3 -> 5: throat law dominates deeper)"
+    like: RX4
+    control: RX1
+    spec: {laws: {q: 5.0}}
+  - id: RX6
+    group: rx34
+    purpose: "RX4 with a stronger pinch (waist 0.65 r0), opposite wall opening continuously"
+    like: RX4
+    control: RX1
+    waist: 0.65
+  - id: RX7
+    group: rx34
+    size_to: {W: 416, H: 290, sizing_return: {rho_mm: 30.0, end_deg: 200.0, blend_mm: 12.0}}   # core identical to RX4
+    purpose: "RX4 core with a SHORT rounded return (rho 20, wrap to 185 deg)"
+    like: RX4
+    control: RX4
+    spec: {return: {rho_mm: 20.0, end_deg: 185.0, blend_mm: 10.0}}
+  - id: RX8
+    group: rx34
+    size_to: {W: 416, H: 290, sizing_return: {rho_mm: 30.0, end_deg: 200.0, blend_mm: 12.0}}   # core identical to RX4
+    purpose: "RX4 core with a LARGER, DEEPER return (rho 42, wrap to 215 deg)"
+    like: RX4
+    control: RX4
+    spec: {return: {rho_mm: 42.0, end_deg: 215.0, blend_mm: 14.0}}
+  - id: RX9
+    group: rx34
+    size_to: {W: 416, H: 290, sizing_return: {rho_mm: 30.0, end_deg: 200.0, blend_mm: 12.0}}   # core identical to RX4
+    purpose: "RX4 core with a short safely-rounded rim (rho 6, ends at 120 deg): diagnostic, NOT a product"
+    like: RX4
+    control: RX4
+    spec: {return: {rho_mm: 6.0, end_deg: 120.0, blend_mm: 4.0}}
+  - id: RX10c
+    group: rx34
+    purpose: "slow-flare R-OSSE parent (k 5, q 2), no pinch: parent-dependence control"
+    like: RX1
+    spec: {laws: {k: 5.0, q: 2.0}}
+  - id: RX10
+    group: rx34
+    purpose: "RX4-style continuous sculpt (waist 0.90, diagonal +3) on the slow-flare parent"
+    like: RX10c
+    control: RX10c
+    waist: 0.90
+    spec: {laws: {a: {anchors: [30.0, 30.0, 29.0, 22.0, 20.0]}, a0: {value: 8.0, pinch: {amp: 10.0, pow: 4.0, axis: h}}}}
+  - id: RX12
+    group: rx34
+    purpose: "CORRECTED slot (H onset delay 15 mm, recovery 60 mm, v2 map) + the RX4 diagonal; no pinch"
+    like: RX1
+    control: RX1
+    spec: {slot: {depth_h_mm: 15.0, recover_mm: 60.0, pow: 2.0, k: 1.0}, laws: {a: {anchors: [30.0, 30.0, 29.0, 22.0, 20.0]}}}
+  - id: E5
+    group: photo
+    purpose: "photo-inspired: narrow H waist 0.65 (pow 8), H-sidewall crest (a lobe -3 deg, 7 deg wide) continuing to the mouth, diagonal valleys (+2 deg at 45), rect-ish mouth (n 6), short rounded rim"
+    like: RX1
+    control: RX1
+    waist: 0.65
+    spec:
+      return: {rho_mm: 10.0, end_deg: 150.0, blend_mm: 6.0}
+      laws:
+        R: {superellipse: {a: 186.9, b: 125.8, n: 6.0}}
+        a: {anchors: [30.0, 29.0, 28.5, 22.0, 20.0], lobes: [{psi_deg: 0.0, amp: -3.0, width_deg: 7.0}, {psi_deg: 45.0, amp: 2.0, width_deg: 9.0}]}
+        a0: {value: 8.0, pinch: {amp: 20.0, pow: 8.0, axis: h}}
+  - id: E6
+    group: photo
+    purpose: "E5's directional core with a coherent rolled free-standing return (rho 32, wrap to 205 deg)"
+    like: E5
+    control: RX1
+    spec: {return: {rho_mm: 32.0, end_deg: 205.0, blend_mm: 12.0}}
+  - id: E8
+    group: rx34
+    purpose: "RX4 + sidewall angle lobes (a -2.5 deg at psi 20, 5 deg wide): ridge feature vs matched no-ridge RX4"
+    like: RX4
+    control: RX4
+    spec: {laws: {a: {anchors: [30.0, 30.0, 29.0, 22.0, 20.0], lobes: [{psi_deg: 20.0, amp: -2.5, width_deg: 5.0}]}}}
+  # ---------------------------------------------------------------- RX28-sized cohort (1-inch, 25.4 mm source)
+  - id: RX28_1
+    group: rx28
+    purpose: "RX28 envelope (337 x 230 x 153), 25.4 mm source, no pinch"
+    like: RX1
+    size_to: {W: 337, H: 230}
+    spec: {r0: 12.7, front_plane: 150.0, entry: {length_mm: 5.6, angle_deg: 2.0}, return: {rho_mm: 22.0, end_deg: 200.0, blend_mm: 9.0}}
+  - id: RX28_4
+    group: rx28
+    purpose: "RX28: waist 0.80 + diagonal +3 (RX4 recipe at 1 inch)"
+    like: RX28_1
+    control: RX28_1
+    waist: 0.80
+    spec: {laws: {a: {anchors: [30.0, 30.0, 29.0, 22.0, 20.0]}, a0: {value: 8.0, pinch: {amp: 15.0, pow: 4.0, axis: h}}}}
+  - id: RX28_E6
+    group: rx28
+    purpose: "RX28: photo-inspired core (E5 laws) with rolled return"
+    like: RX28_1
+    control: RX28_1
+    waist: 0.65
+    spec:
+      laws:
+        R: {superellipse: {a: 150.0, b: 100.0, n: 6.0}}
+        a: {anchors: [30.0, 29.0, 28.5, 22.0, 20.0], lobes: [{psi_deg: 0.0, amp: -3.0, width_deg: 7.0}, {psi_deg: 45.0, amp: 2.0, width_deg: 9.0}]}
+        a0: {value: 8.0, pinch: {amp: 20.0, pow: 8.0, axis: h}}
+  # ---------------------------------------------------------------- compact X-size references (baffle-like short rim)
+  - id: C1
+    group: compact
+    purpose: "X34-size (339 x 211 x 207) original hypothesis, RX4 laws, short rim: compact/baffle reference, not the product form"
+    like: RX4
+    size_to: {W: 339, H: 211}
+    spec: {return: {rho_mm: 8.0, end_deg: 130.0, blend_mm: 5.0}}
+  - id: C2
+    group: compact
+    purpose: "X40-size (408 x 248 x 230) original hypothesis, RX4 laws, short rim"
+    like: C1
+    size_to: {W: 408, H: 248}
+    spec: {front_plane: 227.0}
