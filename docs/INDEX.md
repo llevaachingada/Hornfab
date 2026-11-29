@@ -66,6 +66,9 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [sculpted_rosse_crowe.md](knowledge/typologies/sculpted_rosse_crowe.md) — Sculpted R-OSSE meridians / Crowe-inspired sections. **CURRENT**
 - [throat_sculpt.md](knowledge/typologies/throat_sculpt.md) — Throat sculpt (directional throat constriction / angular slot). **REFERENCE**
 - [directional_sculpt_rx.md](knowledge/typologies/directional_sculpt_rx.md) — RX-style free-standing directional sculpt (per-azimuth R-OSSE laws, outward V relief, rounded return): construction, matched screens, mesh convergence, 4–12 kHz sweep, lessons for HF throat sculpts. **REFERENCE**
+- [BLD-landscape parents (T1)](evidence/directional_sculpt_bld_landscape_2026-11-29/README.md) — L0–L4 BLD parent bank + authority report (L0 = R4_entry byte-identical; coupled constriction–coverage law is the missing element). **CURRENT**
+- [Directional parent baselines](../examples/typologies/directional_parents_2026-11-29/parents.yaml) — P1 E6_replay / P5 RX10c / P6 RX28_E6 parent baseline bank (multi-parent infra, `tests/test_directional_multiparent.py`). **CURRENT**
+- [Directional-throat BO readiness](evidence/directional_throat_bo_readiness_2026-11-29/README.md) — CMA→BO intake gates on saved rows; blockers B1 (config-scoped cohort) + B2 (no family pool sampler), minimal fixes proposed. **CURRENT**
 
 ## Search & BO
 
