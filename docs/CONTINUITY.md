@@ -1,5 +1,32 @@
 ﻿# CONTINUITY
 
+## 2026-11-29 — RX directional-sculpt lane: registered CMA family, rows_bb_v1 restored, wave 1 + mechanism, multi-day handoff
+
+- **Owner decisions (chat):**
+  - "registry + replay allow-list" for registering a CMA family;
+  - D-1, V-side constrictions as `STUDY_` arms only;
+  - "CMA first, metric BO at ≥ 100 rows";
+  - the program brief "Native BLD landscape development and controlled optimization" (verbatim in `docs/research/typologies/rx_freestanding_2026-11-28/07_…`).
+- **Registry:** the family dispatch lists moved from `grid.py` (4 sites), `mesh/build.py` (1) and `design/generated.py` (2) to `hornlab_search/design/generators/family_registry.py` (per-site lists preserved). `rows_bb_v1` now accepts older digests only through the tool-written `rows_bb_v1_replay_allowlist.json`: **195/195 saved designs (344c × 14, 3ce8 × 181) rebuild byte-identical meshes**, and all 195 were refused at `ce140a67`. [Evidence](evidence/rows_bb_replay_2026-11-29/README.md)
+- **New registered family `directional_throat_v1`:** a directional-sculpt-v2 parent (E6_replay) + overlay terms, knobs `g_dst_*`. It rebuilds E6 and the photo cases bit-for-bit. Metric-BO task `dt_A_honly__home700_v11cd` is registered in `studies/builders.py`.
+- **Photo-throat screen → convergence → 4–12 kHz sweep → trace fields:**
+  - V_channel_H_round won the 8 kHz screen (J 7.445 vs E6 8.120; mesh-converged, drift ≤ 0.23°).
+  - The sweep shows a real H gain at 5.3–7.5 kHz but an **on-axis neck node at 8.48 kHz** (−10.8 dB at z 32 mm) and deeper beaming at 8.5–9.5 kHz.
+  - Wave 1 (8 variants): **every V-channel arm has the node; H-only does not.** The V channel carries the trap (it was first misread as neck ellipticity). 0 gate-2 CANDIDATE.
+  - [Photo screen evidence](evidence/directional_sculpt_photo_screen_2026-11-28/README.md), [card](knowledge/typologies/directional_sculpt_rx.md).
+- **Lane tooling:**
+  - YAML throat-bank builder (bit-for-bit legacy reproduction);
+  - hash-pinned screen / ladder / sweep router and night generator;
+  - predeclared gates S1 / G1–G5;
+  - axis neck probe;
+  - coordinate-search proposer;
+  - ledger;
+  - CMA→wave bridge and CMA config generator.
+- **CMA campaign A (H-only):**
+  - Smoke 4/4 ok, ≈ 50 s/eval.
+  - Tranche 1 was paused by the owner at 27/40 on s1 (best J 7.5339), then restarted 01:45 as `dt_A_tranche1b_2026-11-29` (s1 +13, s2, s3), followed by `ds_vchannel_sweep_2026-11-29`.
+- **Handoff for multi-day orchestration:** `docs/handoffs/directional_sculpt_2026-11-29/` (kickoff, commit plan, WP1–WP7). Runbook: `docs/research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md`. Plan: `docs/plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md`.
+
 ## 2026-11-28 — sculpted-throat senior review; CD backbone hardened
 
 - Review: the throat-sculpt pilot (`2ad05ba0`) finished 16 cases, all worse than both controls by > 0.02 J (best `S_h10` +1.05 J, 8 kHz H 69 → 79°); by its own rule the CMA lane is held. The family is not registered in dispatch: `rows_bb_v1` hashes the whole of `grid.py`, so registration (or the staged side-wall-ridge edit) orphans saved `rows_bb_v1` designs unless replayed in the same commit. [Review](research/typologies/sculpted_throat_2026-11-25/04_SENIOR_INTEGRATION_REVIEW_2026-11-28.md)

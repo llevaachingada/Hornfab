@@ -1,0 +1,40 @@
+{
+ "current_digest": "3c0e0079b926fcf4cebccc890a2bbf6c4fe4780c92a7a1b69b1b68cbd96e03e3",
+ "partial": true,
+ "summary": {
+  "344c386ea472cc15c39576939e44bfe7fea8281985fa9a86a27f7e7e47fe9e08": {
+   "n": 3,
+   "identical": 3,
+   "different": 0,
+   "failed": 0,
+   "no_mesh": 0
+  }
+ },
+ "designs": [
+  {
+   "design": "runs/20261125T163109Z-verify-6aaa2d/designs/b6cfe52392bc",
+   "digest": "344c386ea472cc15c39576939e44bfe7fea8281985fa9a86a27f7e7e47fe9e08",
+   "mode": "verify",
+   "saved_mesh_sha256": "8f6222a7ccea997e55ee756a62cf9e28f31d92d180ddf69013e2873e32c2b79f",
+   "rebuilt_mesh_sha256": "8f6222a7ccea997e55ee756a62cf9e28f31d92d180ddf69013e2873e32c2b79f",
+   "verdict": "identical"
+  },
+  {
+   "design": "runs/20261125T163155Z-verify-a6e3e4/designs/0f0899ad3896",
+   "digest": "344c386ea472cc15c39576939e44bfe7fea8281985fa9a86a27f7e7e47fe9e08",
+   "mode": "verify",
+   "saved_mesh_sha256": "cb7220f8e735119d545b9c4d64d02c79528c78a0d2fbdfbfa28907afd973c79b",
+   "rebuilt_mesh_sha256": "cb7220f8e735119d545b9c4d64d02c79528c78a0d2fbdfbfa28907afd973c79b",
+   "verdict": "identical"
+  },
+  {
+   "design": "runs/20261125T163245Z-verify-40d7d8/designs/ab730d892ce0",
+   "digest": "344c386ea472cc15c39576939e44bfe7fea8281985fa9a86a27f7e7e47fe9e08",
+   "mode": "verify",
+   "saved_mesh_sha256": "3e2c22c5766a9b5f4a1c432deb7c657dd2fddc2524ce958fc5ef0a400afe5fcd",
+   "rebuilt_mesh_sha256": "3e2c22c5766a9b5f4a1c432deb7c657dd2fddc2524ce958fc5ef0a400afe5fcd",
+   "verdict": "identical"
+  }
+ ],
+ "rule": "a digest is allow-listed only if n >= 1 and every design with a saved mesh rebuilds byte-identically (no different, no failed)"
+}

@@ -1,5 +1,15 @@
 ﻿# ISSUES
 
+## 2026-11-29 - Directional-sculpt lane, family registry, rows_bb_v1 replay
+
+- RESOLVED: `rows_bb_v1` digest coupling (2026-11-28 OPEN). Dispatch lists moved to `family_registry.py`; older digests are accepted only via the replay allow-list (195/195 byte-identical). **Rule: after any edit to grid.py/profiles.py/throat_hv.py run `python -m tools.geometry.rows_bb_replay_parity --write-allowlist`.**
+- OPEN (pre-existing, not this lane): `tests/test_design_generated.py::test_failure_marker_replays_without_counting` and `::test_failure_marker_is_ignored_after_a_library_change` fail with an `invalid_envelope` vs `invalid_geometry` label mismatch. They fail identically on the pre-refactor code.
+- OPEN (owner): 10 kHz screen identity + HF band floor (`docs/plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md`). Until decided, CMA/BO optimize the 8 kHz J, which rewarded the V-channel neck trap; the lane gates G1–G5 are mandatory.
+- OPEN (owner): 16 kHz tier / DOF cap (WP5); P6 RX28 parent needs a 1-inch brief.
+- OPEN: the production CMA mesh has no 0.5× throat refinement (EPW 8 is used instead); CMA J is not equal to lane-screen J.
+- OPEN: GUI "Pause" (graceful, after the current eval) + "Resume" buttons. WP7 waits for the GUI lane's uncommitted field-viewer files.
+- NOTE: the mesher's mirror-plane guard refuses many fine quarter meshes (EPW 9, 11–13); the lane picks the rungs that build and never bypasses the guard.
+
 ## 2026-11-28 - Sculpted-throat integration review and CD backbone hardening
 
 - OPEN (integrator): `rows_bb_v1` digest hashes all of `grid.py`/`profiles.py`/`throat_hv.py`; registering `throat_sculpt_v1` or committing any dispatch edit orphans saved `rows_bb_v1` designs. Decide digest policy or replay in the same commit.

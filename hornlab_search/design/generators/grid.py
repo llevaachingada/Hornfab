@@ -3064,8 +3064,8 @@ def rows_grid_points(spec: dict, knobs: dict, brief: dict,
                      prefix: str = "g") -> tuple[np.ndarray, dict]:
     """Public rows-route entry used by ``mesh/build.py`` and ``design_params``."""
     from ...config import brief_for_envelope_adapter
-    from . import rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body
-    for family in (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body):
+    from .family_registry import grid_families
+    for family in grid_families():
         if family.is_family_spec(spec):
             if prefix != 'g':
                 raise registry.GeneratorError('versioned family knobs require the g prefix')
@@ -3153,8 +3153,8 @@ def design_params(spec: dict, knobs: dict, brief: dict) -> dict:
     canonicalised away so an explicit zero and an absent zero hash identically.
     """
     from ...config import brief_for_envelope_adapter
-    from . import rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body
-    for family in (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body):
+    from .family_registry import grid_families
+    for family in grid_families():
         if family.is_family_spec(spec):
             return family.design_params(spec, knobs, brief_for_envelope_adapter(brief))
     knob_map = _knob_map(knobs)
@@ -3201,8 +3201,8 @@ def validate_grid_params(block: dict) -> None:
     Same structural ranges as :func:`grid_points`; meridian/brief-dependent legality was already
     enforced when the design was materialised. Raises ``registry.GeneratorError``.
     """
-    from . import rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body
-    for family in (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body):
+    from .family_registry import grid_families
+    for family in grid_families():
         if family.is_family_spec(block):
             family.validate_grid_params(block)
             return
@@ -3257,8 +3257,8 @@ def validate_grid_params(block: dict) -> None:
 def envelope_extents(spec: dict, knobs: dict, brief: dict) -> tuple[float, float, float]:
     """Estimate outer W/H/D from independent axis extrema and the declared shell."""
     from ...config import brief_for_envelope_adapter
-    from . import rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body
-    for family in (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body):
+    from .family_registry import grid_families
+    for family in grid_families():
         if family.is_family_spec(spec):
             adapter_brief = brief_for_envelope_adapter(brief)
             block = family.design_params(spec, knobs, adapter_brief)['grid'] if 'implementation_sha256' not in spec['rows'] else {**spec, 'knobs': knobs}

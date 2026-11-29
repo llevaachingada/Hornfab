@@ -267,10 +267,8 @@ class GeneratedSpace:
         self.gen = dict(gen)
         self.brief = dict(brief)
         self.bounds = dict(bounds)
-        from .generators import (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family,
-                                lecleach_swept_hv, sculpted_rosse_family, crowe_hv_area_aspect_v1, record_body)
-        for family in (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family,
-                       lecleach_swept_hv, sculpted_rosse_family, crowe_hv_area_aspect_v1, record_body):
+        from .generators.family_registry import generated_space_families
+        for family in generated_space_families():
             if family.is_family_spec(self.gen):
                 family.validate_search_config(self.gen, seed_knobs, self.bounds, self.brief)
                 break
@@ -378,9 +376,9 @@ class GeneratedSpace:
     def knobs_for(self, d: Design) -> dict | None:
         k = self._knobs_by_hash.get(d.hash())
         if k is None:
-            from .generators import rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family
+            from .generators.family_registry import generated_knobs_families
             block = d.params.get('grid') if isinstance(d.params, dict) else None
-            for family in (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family):
+            for family in generated_knobs_families():
                 if family.is_family_spec(block) and family.is_family_spec(self.gen):
                     from ..config import brief_for_envelope_adapter
                     family.resolve_grid(block, brief_for_envelope_adapter(self.brief))

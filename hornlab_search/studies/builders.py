@@ -151,6 +151,15 @@ HOME900_V11CD_BRIEF = (
     REPO_ROOT / "examples" / "briefs" / "home_xo900_2026-11-20"
     / "room_landscape_80x50_900_hf1440_v11cd.yaml")
 HOME900_V11CD_OBJECTIVE_VERSION = 11
+# RX directional-throat campaign A (registered 2026-11-29, owner: "CMA first, metric BO once enough rows"):
+# registered generator directional_throat_v1 on the E6_replay parent, H-only waist, Home-700 v11 brief.
+# Seed/start arms are derived configs of the same task identity (same bounds/terms/brief).
+DT_A_HONLY_TASK_NAME = "dt_A_honly__home700_v11cd"
+DT_A_HONLY_CONFIG = (
+    REPO_ROOT / "examples" / "typologies" / "directional_throat_2026-11-29" / "dt_A_honly_s1.yaml")
+DT_A_HONLY_BRIEF = (
+    REPO_ROOT / "examples" / "briefs" / "cd_v11_2026-11-20" / "room_landscape_80x50_700_hf1440_v11cd.yaml")
+DT_A_HONLY_OBJECTIVE_VERSION = 11
 
 # Task registry: maps every accepted task name to its (config, brief, objective_version).
 # A task in this registry may be used by _read_task as a named task; a name absent from
@@ -215,6 +224,11 @@ _TASK_REGISTRY: dict[str, dict] = {
         "brief": HOME900_V11CD_BRIEF,
         "objective_version": HOME900_V11CD_OBJECTIVE_VERSION,
     },
+    DT_A_HONLY_TASK_NAME: {
+        "config": DT_A_HONLY_CONFIG,
+        "brief": DT_A_HONLY_BRIEF,
+        "objective_version": DT_A_HONLY_OBJECTIVE_VERSION,
+    },
 }
 
 SNAPSHOT_SCHEMA = "study-snapshot-v1"
@@ -240,6 +254,7 @@ _ALLOWED_TASK_NAMES = {
     COMPACT400_V10XO_TASK_NAME,
     HOME_V10_TASK_NAME,
     HOME900_V11CD_TASK_NAME,
+    DT_A_HONLY_TASK_NAME,
 }
 
 
