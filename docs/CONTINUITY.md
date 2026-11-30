@@ -14,7 +14,11 @@
 - **Owner redirect (~18:20):** WP8 (hf10 constraint) cancelled uncommitted and parked; campaign **`A2_v2`** created
   (directional_throat_v2, 9 searched knobs, widest box, σ0 0.117, stall watchdog). Tranche 1: s17 **best J 7.0921**
   (campaign-best), s18 7.3517. `directional_cma_to_wave.py` made family-aware (v1/v2); `cmaA2v2.yaml` exported
-  (8 variants, best J 7.0921), all 8 PROMOTE at gate 1 (s17 arms ΔJ −0.90…−0.92), 7 swept + 1 ts-1.0 retry; gate 2 next.
+  (8 variants, best J 7.0921), all 8 PROMOTE at gate 1 (s17 arms ΔJ −0.90…−0.92), swept, **gate 2: 8/8 CANDIDATE**
+  (s17 arms +8.8…+11.6° gain with H beams 58.9–61.4°, wider than E6), **§5 L2 convergence passed on all 8**
+  (deltas ≤ 0.1°/0.1 dB, none mesh-sensitive). Ledger: 476 rows, **11 CANDIDATEs**. Addendum:
+  `docs/evidence/directional_sculpt_vocab_pilot_2026-11-29/cmaA2v2_addendum.md`. Recipe learned: diagonal −0.7…−2.8 +
+  width 40–54° + fourfold 0.06–0.35 hold the beam wide; ext ≈ 0, z ≤ 44.5, no bound-pinning.
 - **Tranches 2/2b/3 (v1 wide box):** H-only arms stall at J 7.50–7.52 even with bounds wide open — the score keeps
   steering into the beamed basin; the diagonal arm repeatedly finds J 7.138–7.146 (campaign-A best v1 J).
 - Checkpoints: C1 (`669cda1f` cmaA1) + C2 ×7 + this commit. PUSH: not allowed (local only).
