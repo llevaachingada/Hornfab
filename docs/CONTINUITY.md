@@ -1,5 +1,13 @@
 ﻿# CONTINUITY
 
+## 2026-11-30 - targeted hardening (isolated CPU patch)
+
+- Corrected generator registry/digest, shape-check and BO identity guidance; added opt-in `tools/bo_compare/preflight_geometry.py` (seed only or 2-4 candidates, no refill, mesh or BEM). No production defaults, scoring or queue changes.
+- Dirty local checkout evidence: V2/V3 unsupported before materialization; rolled 2/2 candidates accepted; V4 seed reproduced design ab59492b13e4 and surface d142baf3a0accc48c1ce. Eight earlier registry/digest tests passed; follow-up preflight/V4/cohort tests: 14 passed in 16.47 s, including local integration dependencies not shipped here.
+- Concurrent config-pool-v2 retains fixed values and resolves brief/policy; six tests passed including the earlier fixed-seed collision regression. Full cohort and BO lifecycle approval remain unverified; geometry/mesh authority and report integration open.
+- Isolated patch from published 80b67848. Local integration head 02999343 was nine commits ahead and referenced untracked sculpted_rosse_throat_family.py. Excluded those nine commits and unrelated active work. Real V4 fixture stays local with V4 provider/config. No whole-suite or clean-install claim. Check live queues with `tools/night_status.py`.
+- [Targeted hardening handoff](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) (historical proposal/audit); see ISSUES and senior notes.
+
 ## 2026-11-29 — RX directional-sculpt lane: registered CMA family, rows_bb_v1 restored, wave 1 + mechanism, multi-day handoff
 
 - **Owner decisions (chat):**

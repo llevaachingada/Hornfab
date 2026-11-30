@@ -1,5 +1,7 @@
 # Docs index — topic catalog
 
+[Targeted repository hardening](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) - historical audit and proposed implementation order. **REFERENCE**. Current patch: [CONTINUITY](CONTINUITY.md), [ISSUES](ISSUES.md); [BO geometry preflight](TOOLS.md#bo-identity-encoding-and-metric-bo). **CURRENT**.
+
 [Directional-sculpt program plan](plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md) — owner brief 2026-11-29 mapped to phases, parents P1–P6, campaigns A–E, ledger and ticket list; [orchestrator runbook](research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md) — how to run one throat wave.
 [HF 10 kHz screen proposal](plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) — owner decision: 10 kHz screen as a new v11 brief variant + HF band floor (detection is not demotion).
 [RX free-standing research + continuation review](research/typologies/rx_freestanding_2026-11-28/START_HERE.md) — AudioHorn RX target, cross-wavefront research, field-diagnostics spec, 2026-11-28 continuation order (05_).

@@ -1,8 +1,8 @@
 # Directional sculpt, RX-style free-standing horn (continuous directional flare, throat relief, rounded return)
 
 - **Status:** navigation summary and lessons, 2026-11-28. **LABELED HYPOTHESIS / screening evidence only.**
-  - Not registered in the CLI dispatch; the `rows_bb_v1` digest blocker is still open.
-  - No production optimizer exposure. All solves are ideal-source, quarter-symmetry BEM.
+  - Historical 2026-11-28 status: not registered; no production optimizer exposure.
+  - Published registry/replay fix registers V1. V2/V3/V4 research was observed in the local integration checkout; V2/V3 BO providers absent at audit, V4 seed passed locally but study lifecycle unestablished. All cited solves are ideal-source, quarter-symmetry BEM. See [targeted hardening](../../handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md).
   - Supersedes the "localized throat bump" reading of [throat_sculpt.md](throat_sculpt.md) for this lane.
 - **Product reference:** AudioHorn RX-Shape (RX34 envelope ≈ 416 × 290 × 207 mm, HF1440, 750 Hz crossover; RX28 ≈ 337 × 230 × 153 mm).
   - The vendor publishes no throat, return or rear geometry. We build an original horn, not a replica.

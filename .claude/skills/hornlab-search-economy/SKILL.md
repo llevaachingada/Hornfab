@@ -74,12 +74,12 @@ Everything else is a report computed from the config and history, never a fixed 
 
 ## BO identity and starts (metric-BO)
 
-- **Identity = brief + bounds** (+ objective/scorer version). `ActiveProjection.identity(space)` encodes one
+- **Identity requires resolved task provenance, not just brief + bounds** (+ objective/scorer version). `ActiveProjection.identity(space)` encodes one
   `DesignSpace`; the box identity is `bo.metric_identity.bounds_identity` — a sha256 of per-key physical bounds
   and transforms (`hornlab_search/bo/metric_identity.py:159-161`) — and the score identity is objective version
   + brief hash (`:200-236`). A different brief or a changed bound is a **different identity**: rows do not pool
   and J is not comparable.
-- **One box per family so runs pool.** Repeat runs of a family must reuse byte-identical searched bounds; the
+- **One box per family is necessary, not sufficient for pooling.** Repeat runs of a family must reuse byte-identical searched bounds; the
   two rolled campaigns share one identity and pool to 200 rows (`docs/evidence/cd_bo_cohort_2026-11-25/PREDECLARED.md:18-22`);
   `check_explore.py:24-30` prints distinct boxes per family.
 - **>=100 usable rows per identity; aim for >=5 groups (independent runs).** `tools/bo_compare/prepare_study.py`
@@ -90,6 +90,7 @@ Everything else is a report computed from the config and history, never a fixed 
   raises `HashMismatchError`. Snap each start `denormalize(normalize_design(seed, verify_round_trip=False))` and keep
   it only if `snapped.hash() == space.seed.hash()` (`docs/evidence/cd_bo_cohort_2026-11-25/snap_starts.py:20-28`;
   `check_explore.py:21-25` asserts it, and `bo/encoding.py:264-274` is the same check inside `normalize_design`).
+- **Before BO pool generation:** run `.venv\Scripts\python.exe tools/bo_compare/preflight_geometry.py --config <yaml> --pool-size 2`. Unsupported routes stop before geometry generation; cheap pass is not lifecycle approval. Verify fixed/unbounded values, generator digest/parent, active transforms, mesh/solve/brief/score and exact source-row provenance. Never admit rows on config name or bounds alone.
 - **Explore first.** A CMA exploration cohort makes the valid rows BO needs; open no BO arm until the cohort clears
   the row/group floor. Never widen a queued config's bounds to "add data" — that is a new identity and splits the pool.
 

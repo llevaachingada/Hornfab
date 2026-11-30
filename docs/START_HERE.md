@@ -49,12 +49,14 @@ or heuristic across typologies.
 5. **Offline re-score.** `replay_run_dir(run, hash, brief=...)` or
    `tools/analysis/rescore_identity.py rescore`. Only `exact_complete` rows may rank; never
    compare J across score identities. See [SCORING_REFERENCE §7](knowledge/SCORING_REFERENCE.md#7-how-to-re-score-offline-no-gpu).
-6. **BO identity and starts.** Identity = brief + bounds. Snap Sobol/scrambled starts so
-   `ActiveProjection` round-trips the seed hash; use one box per family so runs pool. See
+6. **BO identity and starts.** A shared brief and box are necessary, not sufficient for pooling.
+   Verify resolved recipe, fixed values, encoding, mesh/solve and score identity. Snap Sobol/scrambled
+   starts so `ActiveProjection` round-trips the seed hash; pool only verified same-task runs. See
    [TOOLS: BO identity](TOOLS.md#bo-identity-encoding-and-metric-bo).
-7. **Generator identity.** Editing a family’s implementation-digest file orphans every saved
-   recipe. New behaviour = new module plus byte-wise (CRLF) registration in `grid.py`,
-   `mesh/build.py` and `generated.py`. See
+7. **Generator identity.** Editing a digest-bearing implementation can orphan saved recipes.
+   New behavior = new versioned module; register through
+   `hornlab_search/design/generators/family_registry.py`, preserving existing dispatch membership
+   and digests. BO closed-surface support is a separate tested opt-in. See
    [hornlab-generator-family](../.claude/skills/hornlab-generator-family/SKILL.md).
 
 ## Current state

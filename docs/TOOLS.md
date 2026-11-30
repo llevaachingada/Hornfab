@@ -37,9 +37,9 @@
 |---|---|
 | **Scorer semantics / offline re-score.** Corridor mode charges zero inside `[min,max]` and never uses `preferred_deg`; beamwidth flatness needs the opt-in `objective.constancy` term. | [`docs/knowledge/SCORING_REFERENCE.md`](knowledge/SCORING_REFERENCE.md); replay with `replay_run_dir` / `rescore_identity.py` above. |
 | **Family laws.** Joint validity rules (rolled relief limits, Klangfilm inert knobs, OSSE throat coupling, beak/backbone limits) were only in code. | [`docs/knowledge/FAMILY_LAWS.md`](knowledge/FAMILY_LAWS.md), then `tools/shape_check.py` / `tools/search_preflight.py`. |
-| **Generator identity.** Editing a family's implementation digest orphans every saved recipe; new behaviour goes in a new module, registered byte-wise (CRLF) in `grid.py`, `mesh/build.py`, `generated.py`. | `.claude/skills/hornlab-generator-family/SKILL.md`; `tools/analysis/classify_recipes.py` reports which stored recipes still rebuild. |
+| **Generator identity.** Editing digest-bearing files can orphan recipes; register new versioned modules via `family_registry.py` and preserve historical replay identity. | `.claude/skills/hornlab-generator-family/SKILL.md`; `tools/analysis/classify_recipes.py` reports which stored recipes still rebuild. |
 | **Watchdog exploration.** Default `no_gain_valid`/`stall_valid`/`pin_ignore`/`refusal_max` stops cut campaigns far below the rows metric-BO needs; exploration jobs must override them. | `.claude/skills/hornlab-night-queue/SKILL.md`; the night files under `docs/queue/` and `runs/nights/`. |
-| **BO identity and snapped starts.** Identity = brief + bounds; scrambled/Sobol starts must be snapped so `ActiveProjection` round-trips the seed hash; one box per family so runs pool. | `.claude/skills/hornlab-search-economy/SKILL.md`; `hornlab_search/bo/metric_identity.py`, `bo/encoding.py`, `bo/data.py`. |
+| **BO identity and snapped starts.** Shared brief/bounds necessary, not sufficient; validate fixed values, recipe, encoding, mesh/solve and score provenance. Snap starts for exact `ActiveProjection` round-trip. | `.claude/skills/hornlab-search-economy/SKILL.md`; `hornlab_search/bo/metric_identity.py`, `bo/encoding.py`, `bo/data.py`. |
 | **Live-night splice.** `runs/nights/<night>.yaml` is re-read before each job; splice after the running job, then validate. | `.claude/skills/hornlab-night-queue/SKILL.md`; `tools/run_campaign_night.py --night ... --dry-run`. |
 | **Find anything else.** Search order: `START_HERE` → this file → `docs/knowledge/` → `docs/research/README.md` → `docs/evidence/CATALOG.md`. | `.claude/skills/hornlab-find/SKILL.md`. |
 
@@ -186,7 +186,7 @@ The tables below are the complete live inventory. Descriptions are the tools' ow
 
 ## BO identity, encoding and metric-BO
 
-23 live entry point(s).
+24 live entry point(s).
 
 **Environment exception.** `tools/bo_compare/prepare_study.py` runs on the
 BoTorch/Torch/GPyTorch interpreter named in its own header
@@ -202,6 +202,7 @@ stay reproducible.
 | `.venv\Scripts\python.exe tools/analysis/surrogate_validation.py [--rows ...]` | Advisory surrogate validation (offline, numpy only, never changes a default). | n | [`tools/analysis/surrogate_validation.py`](../tools/analysis/surrogate_validation.py) |
 | `.venv\Scripts\python.exe tools\bench\fake_harness.py --dry-run --seed 7` | Deterministic offline fake-evaluator harness for S9 / bo-study-v1.1. | n | [`tools/bench/fake_harness.py`](../tools/bench/fake_harness.py) |
 | `.venv\Scripts\python.exe tools\bo_compare\preflight_arms.py` | Read-only preflight for staged BoTorch arms (no solves, no GPU, no study created). | n | [`tools/bo_compare/preflight_arms.py`](../tools/bo_compare/preflight_arms.py) |
+| `.venv\Scripts\python.exe tools/bo_compare/preflight_geometry.py --config <yaml> --pool-size 2` | Bounded geometry-only BO compatibility (0 for seed only, 2-4 candidates); not study or acoustic approval. | n | [`tools/bo_compare/preflight_geometry.py`](../tools/bo_compare/preflight_geometry.py) |
 | `..\oc-wt\bo-study\bayes-venv\Scripts\python.exe tools\bo_compare\prepare_study.py` | Prepare ONE BoTorch study package for the matched BO-vs-CMA comparison (no solves; CPU only). | n | [`tools/bo_compare/prepare_study.py`](../tools/bo_compare/prepare_study.py) |
 | `.venv\Scripts\python.exe tools/experiments/manifest.py [--overlay ...]` | Build and validate bo-study-v1.1 M2 pilot manifests (S11). | n | [`tools/experiments/manifest.py`](../tools/experiments/manifest.py) |
 | `.venv\Scripts\python.exe tools\night_queue\mirror_bo_studies.py` | Mirror BO/TuRBO study solves into ordinary run folders so every CMA view shows them. | n | [`tools/night_queue/mirror_bo_studies.py`](../tools/night_queue/mirror_bo_studies.py) |

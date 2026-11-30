@@ -1,5 +1,13 @@
 ﻿# ISSUES
 
+## 2026-11-30 - targeted hardening gates
+
+- DONE: registry/identity/shape-check guidance and portable opt-in geometry preflight (seven portable tests; real V4 test stays local).
+- OPEN (integrator, release blocker): local head 02999343 imports untracked sculpted_rosse_throat_family.py. Land owning lane's module/tests and verify all registry imports before publishing the integration branch.
+- IN PROGRESS: local config-pool-v2 fixed the reproduced fixed-seed collision (six tests pass). Surface-contract lifecycle changes present locally. Verify exact proposal/evaluation/intake/refit/restart identities, pinned source-row provenance and admitted cohort before BO; 100 rows is only an operational floor. Older WP6 figures are historical.
+- OPEN: directional geometry authority, local crest mesh approximation and optimizer evidence integration; reuse existing tools.
+- GitHub open-issue query returned none; these are internal gates. [Handoff](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md).
+
 ## 2026-11-29 - Directional-sculpt lane, family registry, rows_bb_v1 replay
 
 - RESOLVED: `rows_bb_v1` digest coupling (2026-11-28 OPEN). Dispatch lists moved to `family_registry.py`; older digests are accepted only via the replay allow-list (195/195 byte-identical). **Rule: after any edit to grid.py/profiles.py/throat_hv.py run `python -m tools.geometry.rows_bb_replay_parity --write-allowlist`.**

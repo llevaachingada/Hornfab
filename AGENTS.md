@@ -144,6 +144,11 @@ Umbrella sessions get them through `Hrns/.opencode/opencode.jsonc`; verify with
 not routing. Objective versions live in `hornlab_search/objective/versions.py`; never enumerate them
 from memory, and never rank J across versions.
 
+**BO geometry and identity:** before expensive BO candidate generation, run the bounded CPU-only
+`tools/bo_compare/preflight_geometry.py --config <yaml> --pool-size 2`. Cheap pass is not mesh,
+acoustic or study readiness. Register via `family_registry.py`; follow `hornlab-generator-family` and
+`hornlab-search-economy`. Shared brief and bounds alone cannot prove cohort compatibility.
+
 **sigma0 rule:** sigma0 and bound width are one measured decision — never ship sigma0 ≥ 0.25 with
 >8 free keys or global bounds; run `tools/search_preflight.py`'s sigma sweep before queueing and
 pick sigma0 for ≈≥20 % expected in-basin hits.

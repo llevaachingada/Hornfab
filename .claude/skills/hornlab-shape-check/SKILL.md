@@ -43,24 +43,27 @@ contract in `docs/knowledge/` and let geometry, product envelope and BEM results
 
 - **Write configs with a Python file + `yaml.safe_dump`, not shell heredocs** with nested quotes (bash eval broke
   on triple quotes; single quotes inside a YAML single-quoted description broke the load).
-- **Span and mesh quadrants must agree**: rows `span: quarter` <-> `mesh.quadrants: '1'`; `span: half` <-> `'14'`.
-  A 4-fold-symmetric shape is a quarter model (half the dofs). The mesher refuses a mismatch - fix the config.
+- **Span, mesh quadrants and boundary conditions must agree**: confirm the actual geometric
+  mirror planes, mounting and source/BC symmetry. For compatible rows routes, quarter maps
+  to `mesh.quadrants: '1'` and half to `'14'`; do not infer solver symmetry from appearance
+  or assume native formula and generated-grid paths share identical conventions.
 - **Round coupling**: OSSE/R-OSSE `aspect_ratio` and the R-OSSE cross-section `exponent` reshape the throat itself
   (24x36 mm on a 36 mm driver). Lock `aspect_ratio: 1` (and `exponent: 2` for R-OSSE) and shape the mouth with the
   morph / superformula, whose windows open after the throat. Owner rule: round at the coupling plane is the safe
   default for prints; the effect of non-round coupling is unmeasured (memory note).
 - **Envelope**: measure with the bbox (it includes the shell); X/star lobes push the diagonal extent past the
   axis width - check W, not just the axis radius.
-- **Dof cap 12,000** at screen: curled lips (rollback past 180 deg) add a lot of surface; shrink ~5-10 % (raise fc
-  or shorten L) rather than raise the cap toward the card's ~14k limit.
+- **DOF cap**: use the resolved per-task mesh/solve cap, backend and fidelity, not a universal
+  12,000 screen limit. A successful mesh below the cap does not establish convergence.
+  Adjust geometry or propose a separately validated policy; do not raise hardware caps blindly.
 - **Constant directivity vs looks**: Salmon / Le Cleac'h rows are loading profiles and narrow at high frequency
   (670 stored designs: ~111 -> 70 -> 43 deg). For even coverage use `rows: {type: osse_rollback}` (OS throat +
   flutes + curled lip + superformula + a_fold/a_union petals). OS loading is set by `r0/tan(a)` (cone rule): a
   1.4" exit at 45 deg cannot load at 400-600 Hz; extra depth helps via OS `k` (slower throat), not narrower walls.
-- **Generator changes are additive**: new knobs default to today's geometry and are listed in the kind's
-  defaults so design hashes do not move; run `tests/test_design_generators_grid*.py tests/test_mesh_build_grid*.py
-  tests/test_param_catalog.py` (CPU) after any edit to `design/generators/grid.py`. For a new behaviour or a new
-  module (not a knob), follow `hornlab-generator-family` — editing a hashed file orphans saved recipes.
+- **Generator changes are versioned**: follow `hornlab-generator-family` for new behavior
+  and register via `family_registry.py`, not inline edits to digest-bearing `grid.py`.
+  Check exact protected geometry, saved recipe and applicable capability tests; formula/native
+  and generated routes can have different contracts. Do not infer BO support from a mesh pass.
 - Brief changes for one experiment: copy the brief (`<name>_deep_v4.yaml`), never edit one a night uses.
 - New typology / shape law: CLAUDE.md "Research grounding" applies (hornlab-typology-research); label
   experiments "LABELED HYPOTHESIS-SHAPE EXPERIMENT", no published names.

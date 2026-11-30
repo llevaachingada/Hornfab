@@ -1387,3 +1387,13 @@ What I tried: the owner chose "registry + replay allow-list".
 - `tools/geometry/rows_bb_replay_parity.py` rebuilt all 195 saved designs: every mesh byte-identical; 344c and 3ce8 listed.
 - New family `directional_throat_v1` (digest excludes grid.py).
 What I need decided: nothing now. Whoever edits `grid.py`/`profiles.py`/`throat_hv.py` must re-run the parity tool in the same commit. Never hand-edit the allow-list. Never edit `_directional_throat_v1.py`/`directional_throat_family.py` once CMA rows exist (make a v2 kind).
+
+## 2026-11-30 - targeted hardening publication follow-up (owner-authorized)
+
+Isolated patch from 80b67848. Local integration head 02999343 is nine commits ahead and imports untracked sculpted_rosse_throat_family.py; integrator owns missing module/tests and clean-checkout verification. No unrelated runtime, queue, dataset or active-state changes published.
+Earlier config-pool-v1 collision: fingerprint 0ab0eb8af05917d4d3b4 for fixed a_deg 24.2 vs 25.2; decoded hashes e6f567ee3fe1 and de1f9629e78f. Concurrent config-pool-v2 retains fixed values/resolves policy; six focused tests passed including regression. Full cohort/lifecycle not approved.
+Follow-up command (single-thread OMP/BLAS/MKL/NUMEXPR/VECLIB):
+.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_bo_preflight_geometry.py tests/test_bo_preflight_geometry_v4.py tests/test_bo_config_pool.py
+..............                                                           [100%]
+Exit 0 (16.47 s). Seven portable tests shipped, one actual V4 test kept local with provider/YAML, six other-lane pooling tests excluded. Eight prior registry/digest tests passed. No new skips, BEM, global policy changes or full-suite/clean-install claim.
+Local V2/V3: 0 generated, probe elapsed 0.002533/0.000014 s; V4 seed only 9.460675 s, design ab59492b13e4 / surface d142baf3a0accc48c1ce; rolled 2/2 1.297388 s, design ea245183b4da / surface b1fa0b3ab558d48c3fde. Dirty-checkout measurements, not release certification.
