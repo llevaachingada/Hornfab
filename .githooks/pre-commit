@@ -1,0 +1,15 @@
+#!/bin/sh
+# Repo-wide git hook (tool-agnostic: Claude Code, OpenCode and Codex all commit through git).
+# Activate once per clone:  git config core.hooksPath .githooks
+# Logic lives in tools/agent/git_gate.py. Agents must never bypass it with --no-verify.
+top=$(git rev-parse --show-toplevel)
+common=$(cd "$(git rev-parse --git-common-dir)" && pwd)
+for py in "$top/.venv/Scripts/python.exe" "$top/.venv/bin/python" \
+          "$(dirname "$common")/.venv/Scripts/python.exe" "$(dirname "$common")/.venv/bin/python"; do
+  [ -x "$py" ] && exec "$py" "$top/tools/agent/git_gate.py" pre-commit "$@"
+done
+for py in python3 python; do
+  command -v "$py" >/dev/null 2>&1 && exec "$py" "$top/tools/agent/git_gate.py" pre-commit "$@"
+done
+echo "pre-commit hook: no Python found; skipping checks" >&2
+exit 0

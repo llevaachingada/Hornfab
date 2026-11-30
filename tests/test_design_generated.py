@@ -192,20 +192,22 @@ def test_failure_marker_replays_without_counting(tmp_path):
     from hornlab_search.search import evaluate as E
     cfg = _cfg("conical")
     space = DesignSpace.from_config(cfg)
-    bad = space.design_from_knobs({**space.seed_knobs, "h_rm_mm": 400.0})   # envelope -> invalid
+    # envelope -> invalid. Since WP 0.1 (34c10aac, 2026-11-17) an envelope refusal is its own
+    # deterministic class, `invalid_envelope` (was folded into invalid_geometry).
+    bad = space.design_from_knobs({**space.seed_knobs, "h_rm_mm": 400.0})
     # Pin physics SHAs: with unknown SHAs (no physics libs installed) the shared solve cache is
     # deliberately disabled, so the marker path would never run. Pinning exercises it everywhere.
     shas = {k: "0" * 40 for k in ("hornlab_beat_bem", "hornlab_bempp_bem", "hornlab_mesher")}
     ctx1 = E.make_context(cfg, None, cache_dir=tmp_path / "cache", lib_shas=shas)
     ev1 = E.evaluate(bad, space, cfg, "screen", tmp_path / "run1", None, None, ctx=ctx1)
-    assert ev1.error.startswith("invalid_geometry") and not ev1.cached
+    assert ev1.error.startswith("invalid_envelope") and not ev1.cached
     # A1: failure markers live under the physics-namespaced solve cache, not the flat root.
     assert ctx1.solve_cache_root is not None
     markers = list((ctx1.solve_cache_root / "failures").glob("*.json"))
-    assert len(markers) == 1 and json.loads(markers[0].read_text())["kind"] == "invalid_geometry"
+    assert len(markers) == 1 and json.loads(markers[0].read_text())["kind"] == "invalid_envelope"
     ctx2 = E.make_context(cfg, None, cache_dir=tmp_path / "cache", lib_shas=shas)
     ev2 = E.evaluate(bad, space, cfg, "screen", tmp_path / "run2", None, None, ctx=ctx2)
-    assert ev2.error.startswith("invalid_geometry") and ev2.cached
+    assert ev2.error.startswith("invalid_envelope") and ev2.cached
     row = json.loads((tmp_path / "run2" / "search.ndjson").read_text().splitlines()[0])
     assert row["generator"]["knobs"]["h_rm_mm"] == 400.0
 
@@ -219,7 +221,7 @@ def test_failure_marker_is_ignored_after_a_library_change(tmp_path):
     E.evaluate(bad, space, cfg, "screen", tmp_path / "r1", None, None, ctx=ctx1)
     ctx2 = E.make_context(cfg, None, cache_dir=tmp_path / "c", lib_shas={"hornlab_mesher": "new"})
     ev = E.evaluate(bad, space, cfg, "screen", tmp_path / "r2", None, None, ctx=ctx2)
-    assert ev.error.startswith("invalid_geometry") and not ev.cached     # re-evaluated, not replayed
+    assert ev.error.startswith("invalid_envelope") and not ev.cached     # re-evaluated, not replayed
 
 
 def test_campaign_counts_keys_from_yaml_bounds():

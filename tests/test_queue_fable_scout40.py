@@ -17,7 +17,8 @@ def _cfg_path(job):
 
 def test_scout40_jobs_are_budgeted_and_grouped():
     jobs = yaml.safe_load(NIGHT.read_text(encoding="utf-8"))["jobs"]
-    assert len(jobs) == 18 and len({j["id"] for j in jobs}) == 18
+    # 18 at launch (25ffd44d); +6 owner-directed lanes on 2026-11-18/19 (2c691d43, da4f48d3, 143c0784).
+    assert len(jobs) == 24 and len({j["id"] for j in jobs}) == 24
     smooth = 0
     for j in jobs:
         p = _cfg_path(j)
@@ -28,9 +29,11 @@ def test_scout40_jobs_are_budgeted_and_grouped():
         raw = yaml.safe_load(p.read_text(encoding="utf-8"))
         brief = str(raw["brief_file"])
         assert "home_landscape_2026-11-15" in brief
-        if "smooth" in brief:
+        if "smooth" in brief and j["id"].startswith("s40__"):
             smooth += 1
-            assert "warm_start" not in raw["search"]      # no cross-brief warm starts
+            assert "warm_start" not in raw["search"]      # launch lanes: no cross-brief warm starts
+        # s40w* continuation lanes (2026-11-19) warm-start from scout40 runs on the SAME brief;
+        # the cross-brief guard below still applies to every lane.
         ws = raw["search"].get("warm_start")
         if ws:
             assert ws["top_k"] == 10 and not ws.get("allow_cross_brief", False)

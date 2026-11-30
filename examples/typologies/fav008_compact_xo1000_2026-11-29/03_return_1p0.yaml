@@ -1,0 +1,325 @@
+bounds:
+  g_h_setback_mm:
+    lo: 0.2685528855
+    hi: 0.2685528855
+    search: false
+  g_v_projection_mm:
+    lo: -13.9899621563
+    hi: -13.9899621563
+    search: false
+brief:
+  description: FAV-008 compact XO1000 controlled study; open envelope, post-hoc 500
+    x 390 x 300 mm target.
+  driver:
+    exit_angle_deg: 2.0
+    exit_radius_mm: 18.0
+  envelope:
+    enforce: false
+    max_depth_mm: 300
+    max_mouth_h_mm: 390
+    max_mouth_w_mm: 500
+    sanity_max_mm: 1200.0
+  grid:
+    screen_extra_hz:
+    - 250
+    - 315
+    - 400
+    - 2573
+    - 3311
+    - 4260
+    verify_points_per_octave: 6
+  name: fav008_compact500_xo1000_v11cd_pm5const
+  objective:
+    cd:
+      band_hz:
+      - 1000.0
+      - 8000.0
+      di_std:
+        tolerance_db: 1.0
+        weight: 0.75
+      lw:
+        tolerance_db: 1.5
+        weight: 1.5
+      nacc:
+        tolerance: 0.02
+        weight: 0.75
+      offaxis:
+        angles_h_deg:
+        - -40
+        - -30
+        - 30
+        - 40
+        angles_v_deg:
+        - -25
+        - -10
+        - 10
+        - 25
+        band_hz:
+        - 2500.0
+        - 8000.0
+        reference: band_mean
+        tolerance_db: 1.0
+        weight: 1.0
+      report:
+        contour: false
+        omega: true
+      window_h_deg: 30.0
+      window_v_deg: 10.0
+    cov_below_f0: one_sided
+    cov_narrow_ratio: 2.0
+    cov_v_weight: 0.5
+    flat_band: scored
+    lfp_crossover_ratio: 1.6
+    lfp_re_z: 0.2
+    loaded_re_z: 0.5
+    ripple_region: preferred_edge
+    tolerances:
+      cov_profile: 3.0
+      di_roughness: 1.0
+      dislope: 9.0
+      flat: 1.5
+      flat_cv: 1.5
+      load: 0.3
+      rip: 1.0
+    version: 11
+    constancy:
+      mode: strict
+      weight: 1.0
+      tolerance: 0.25
+  source:
+    cap: auto
+  symmetry: hv
+  target:
+    band_hi_hz: 8000.0
+    band_lo_hz: 350.0
+    coverage_h_deg: 80.0
+    coverage_profile:
+      h:
+      - hz: 1000
+        min_deg: 75
+        max_deg: 85
+        preferred_deg: 80
+      - hz: 8000
+        min_deg: 75
+        max_deg: 85
+        preferred_deg: 80
+      interpolation: log_frequency
+      mode: corridor
+      v:
+      - hz: 1000
+        min_deg: 45
+        max_deg: 55
+        preferred_deg: 50
+      - hz: 8000
+        min_deg: 45
+        max_deg: 55
+        preferred_deg: 50
+    coverage_v_deg: 50.0
+    coverage_v_down_deg: null
+    coverage_v_up_deg: null
+    di_slope_target: 0.0
+    di_target_db: null
+    driver_exit_radius_mm: null
+    f0_hz: 1000.0
+    f0_v_hz: 1000.0
+    freq_weights:
+      band_hz:
+      - - 2500.0
+        - 5500.0
+        - 2.0
+    loaded_hi_hz: 5600.0
+    z_min: 0.5
+  weights:
+    cov_profile: 1.0
+    di_roughness: 0.5
+    dislope: 0.5
+    flat: 0.5
+    flat_cv: 0.5
+    load: 1.0
+    rip: 0.5
+brief_file: null
+description: Fixed candidate CPU matched screen; FAV-008 6a04b927cdaa; 03_return_1p0
+family: FREEFORM
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        h: 42
+        d: 32
+        v: 25
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 390
+      k: 2.4794610419
+      q: 3.0
+      tmax: 1.0
+      width_mm: 500
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_meridians_v1
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+grid:
+  screen_extra_hz:
+  - 250
+  - 315
+  - 400
+  - 2573
+  - 3311
+  - 4260
+  verify_points_per_octave: 6
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 8900
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 6.0
+  quadrants: '1'
+name: f8_03_return_1p0
+objective:
+  cd:
+    band_hz:
+    - 1000.0
+    - 8000.0
+    di_std:
+      tolerance_db: 1.0
+      weight: 0.75
+    lw:
+      tolerance_db: 1.5
+      weight: 1.5
+    nacc:
+      tolerance: 0.02
+      weight: 0.75
+    offaxis:
+      angles_h_deg:
+      - -40
+      - -30
+      - 30
+      - 40
+      angles_v_deg:
+      - -25
+      - -10
+      - 10
+      - 25
+      band_hz:
+      - 2500.0
+      - 8000.0
+      reference: band_mean
+      tolerance_db: 1.0
+      weight: 1.0
+    report:
+      contour: false
+      omega: true
+    window_h_deg: 30.0
+    window_v_deg: 10.0
+  cov_below_f0: one_sided
+  cov_narrow_ratio: 2.0
+  cov_v_weight: 0.5
+  flat_band: scored
+  lfp_crossover_ratio: 1.6
+  lfp_re_z: 0.2
+  loaded_re_z: 0.5
+  ripple_region: preferred_edge
+  tolerances:
+    cov_profile: 3.0
+    di_roughness: 1.0
+    dislope: 9.0
+    flat: 1.5
+    flat_cv: 1.5
+    load: 0.3
+    rip: 1.0
+  version: 11
+  constancy:
+    mode: strict
+    weight: 1.0
+    tolerance: 0.25
+search:
+  algorithm: cma
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  infeasible_penalty: resample_strict
+  popsize: null
+  tolfun: 0.001
+  budget: 1
+  max_attempts: 240
+  sigma0: 0.25
+  seed: 91351
+seed_params:
+  g_h_setback_mm: 0.2685528855
+  g_v_projection_mm: -13.9899621563
+solve:
+  angle_count: 73
+  backend: beat_cpu
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: false
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+target:
+  band_hi_hz: 8000.0
+  band_lo_hz: 350.0
+  coverage_h_deg: 80.0
+  coverage_profile:
+    h:
+    - hz: 1000
+      min_deg: 75
+      max_deg: 85
+      preferred_deg: 80
+    - hz: 8000
+      min_deg: 75
+      max_deg: 85
+      preferred_deg: 80
+    interpolation: log_frequency
+    mode: corridor
+    v:
+    - hz: 1000
+      min_deg: 45
+      max_deg: 55
+      preferred_deg: 50
+    - hz: 8000
+      min_deg: 45
+      max_deg: 55
+      preferred_deg: 50
+  coverage_v_deg: 50.0
+  coverage_v_down_deg: null
+  coverage_v_up_deg: null
+  di_slope_target: 0.0
+  di_target_db: null
+  driver_exit_radius_mm: null
+  f0_hz: 1000.0
+  f0_v_hz: 1000.0
+  freq_weights:
+    band_hz:
+    - - 2500.0
+      - 5500.0
+      - 2.0
+  loaded_hi_hz: 5600.0
+  z_min: 0.5
+weights:
+  cov_profile: 1.0
+  di_roughness: 0.5
+  dislope: 0.5
+  flat: 0.5
+  flat_cv: 0.5
+  load: 1.0
+  rip: 0.5

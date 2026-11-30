@@ -1,5 +1,47 @@
 ﻿# CONTINUITY
 
+## 2026-11-30 - collaborator handoff candidate
+
+- Consolidated directional snapshot through 02999343 plus registered missing sculpted R-OSSE throat provider/fixtures; PR #78 CI/tooling content and conflict resolution. Original local branch and active jobs untouched.
+- Candidate includes portable system asset paths, beta acoustic field GUI and diagonal plots. New V3-V5 and experimental BO runtime not promoted. No new acoustic claims.
+- Clean-source focused checks: 113 passed, 8 skipped, 1 deselected in 14.53s; generated parameter catalog check passed. Fixed V2 bank rejection before parent archive IO. Full CI and clean dependency installation still required.
+- [Collaborator handoff](guides/COLLABORATOR_HANDOFF_2026-11-30.md).
+
+## 2026-11-29 (evening) — vocab pilot: 3 converged CANDIDATEs (angular width + fourfold decouple gain from beaming); A2_v2 unlocked campaign running; cmaA2v2 gated
+
+- **The vocab pilot produced the lane's first CANDIDATEs.** Gate 2 (4–12 kHz sweep, L3 EPW 10/ts 0.75):
+  `vw_aw60` **+7.9° gain with H beam 56.0°** (E6 57), `vw_ff_m0p6_r45` +4.6° (55.1°), `vw_ff_p0p6_r0` +3.9° (55.8°) —
+  node-free, DI/axis pass. `vw_ff_p0p6_r45` fail G3; `vw_ext_mid`/`vw_ext_body` fail G3,G4 with a 10089 Hz node
+  (h_extension is not the decoupler); the STUDY V-inward arm fail G3,G4 (D-1 holds). §5 L2 convergence (EPW 8/ts 0.5,
+  `ds_vocab_conv_*` nights): all three **identical verdicts on both rungs, deltas ≤ 0.1°/0.06 dB** — converged
+  CANDIDATEs, none mesh-sensitive. Owner review packet: `docs/evidence/directional_sculpt_vocab_pilot_2026-11-29/`
+  (views beside the owner target photo, cohort/hf-sweep plots, axis probes, field planes at 5996/8482/10089 Hz).
+- **Mechanism:** `h_waist.angular_width_deg` (45→60) and rotated `fourfold` ridges hold the 8–10 kHz H beam near E6
+  while adding gain — the trade the v1 3-knob space could not break (cmaA1: all 12 fail G3 only).
+- **Owner redirect (~18:20):** WP8 (hf10 constraint) cancelled uncommitted and parked; campaign **`A2_v2`** created
+  (directional_throat_v2, 9 searched knobs, widest box, σ0 0.117, stall watchdog). Tranche 1: s17 **best J 7.0921**
+  (campaign-best), s18 7.3517. `directional_cma_to_wave.py` made family-aware (v1/v2); `cmaA2v2.yaml` exported
+  (8 variants, best J 7.0921), all 8 PROMOTE at gate 1 (s17 arms ΔJ −0.90…−0.92), swept, **gate 2: 8/8 CANDIDATE**
+  (s17 arms +8.8…+11.6° gain with H beams 58.9–61.4°, wider than E6), **§5 L2 convergence passed on all 8**
+  (deltas ≤ 0.1°/0.1 dB, none mesh-sensitive). Ledger: 476 rows, **11 CANDIDATEs**. Addendum:
+  `docs/evidence/directional_sculpt_vocab_pilot_2026-11-29/cmaA2v2_addendum.md`. Recipe learned: diagonal −0.7…−2.8 +
+  width 40–54° + fourfold 0.06–0.35 hold the beam wide; ext ≈ 0, z ≤ 44.5, no bound-pinning.
+- **Tranches 2/2b/3 (v1 wide box):** H-only arms stall at J 7.50–7.52 even with bounds wide open — the score keeps
+  steering into the beamed basin; the diagonal arm repeatedly finds J 7.138–7.146 (campaign-A best v1 J).
+- Checkpoints: C1 (`669cda1f` cmaA1) + C2 ×7 + this commit. PUSH: not allowed (local only).
+
+## 2026-11-29 — RX lane: tranche 1 + cmaA1 gated, bounds opened twice (owner), BO intake blocked (WP6), round-1 WPs landed
+
+- **Owner decisions (chat, ~10:00–14:30 EST):** longer-throat variants (longer driver-to-waist section); "open up the parameters and let the optimizer actually explore"; a 1 % stall watchdog. Recorded in `NOTES_FOR_SENIOR.md` and in `tools/geometry/directional_throat_cma_config.py` (dated comments).
+- **Tranche 1 (campaign A_honly, old box z 20–48 / curv 0.003–0.02):** s1 49 valid (owner-paused at 27, resume +13; the `dt_A_tranche1b` resume job had failed because the night YAML gave the increment 13 where the strict-resume guard requires the cumulative cap 40 — relaunched as `dt_A_tranche1c`, exit 0), s2 40 valid best 7.5091, s3 watchdog **bound-pinned** at 35 (3/6 of top 6 at the curvature hi 0.02). Best tranche J 7.4953 (s3).
+- **Decisive V-channel check (card open item closed):** `V_channel__epw10_ts1` (EPW 10/ts 1.0) swept and gated **fail G1,G2,G3,G4,G5, node 8482.26 Hz** — the V channel alone carries the neck mode. Two hygiene retries first (stale BEAT host `WorkerReleaseError`; leftover case dir blocking re-solve).
+- **cmaA1 wave (top 4 × 3 runs, 12 variants):** 12/12 `PROMOTE_TO_LADDER` (ΔJ −0.46…−0.50), ladder EPW 6 rebuilds byte-identical, sweep ran; **gate 2: 0 CANDIDATE — all 12 fail G3 only** (H beam 52.4–53.1° vs E6 57° at 8–10 kHz; G1 node-free, G4 DI 16.5, G5 axis ≤ 0.47 pass). The 8 kHz-topped CMA J trades H gain (+4.8°) into HF beaming. README + gate tables under `docs/evidence/directional_sculpt_throat_bank_2026-11-29_cmaA1/`. Ledger rebuilt on the settled s1 cohort: 367 rows (parent 9 / lane 41 / cma 317 ok), 23 gated sweeps, joined 16.
+- **Bounds (owner-authorized widenings in the config tool):** waist z 48→68, curvature 0.02→0.035, radius 9.6–11.6→9.0–12.5; campaign A_diag (diagonal ±2 mm) joins exploration. **h_soften amp is not a v1 knob** (KNOBS = radius/waist_z/curv/v_lift/diag/ext) — opening it requires family v2 (WP4). The v1 soften windows are absolute-z, a built-in confound of the longer-throat direction.
+- **Tranche 2:** s4 watchdog-stopped at 30 evals (best 7.5163), s5 41 rows best 7.5148 (43.4 s/eval); s1 resume +60 running (organic path past the BO floor for the s1 cohort). `dt_A_tranche2b` (s6/s7 widest box + s8 diag, preflighted) staged behind it.
+- **Metric-BO blocked (STOP-AND-ASK evidence, WP6):** `preflight_arms` refused `insufficient_rows: status=ok n=49 < 100`; the intake is config-scoped (`config_mismatch` × 75 on a merged 124-row cohort) and the candidate pool has no sampler for `g_dst_*` families (`pool_exhausted`). Minimal fixes spelled out in `docs/evidence/directional_throat_bo_readiness_2026-11-29/README.md`; they are study-contract changes, not made by this lane.
+- **Work packages:** WP2 (multi-parent infrastructure; 235 tests pass, E6 gates byte-identical), WP3 (BLD-landscape parents; L0 = R4_entry byte-identical; coupled constriction–coverage law identified as the missing element), WP6 (BO readiness; 7 tests) accepted; WP4 (v2 mechanism vocabulary), WP1 (ledger v2 + wave-1 README), WP5 (Sobol waves + 16 kHz tier prep) dispatched.
+- **GPU chain state:** tranche 2 (s1 resume) → `dt_A_tranche2b_2026-11-29` staged; parent-baseline nights (P5 RX10c screen + L3 sweep) written, not launched; P6 RX28 needs an owner 1-inch brief.
+
 ## 2026-11-29 — RX directional-sculpt lane: registered CMA family, rows_bb_v1 restored, wave 1 + mechanism, multi-day handoff
 
 - **Owner decisions (chat):**
@@ -83,6 +125,50 @@ Entries dated before 2026-11-01 are archived verbatim; every November entry stay
   GPU/solve/mesher/gpu-clean, no production default/weight/gate/brief change, stale GPU lock untouched.
 - **Evidence:** `docs/evidence/throat_loading_coupling_2026-11-27/`. Plan:
   `docs/plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md`.
+
+## 2026-11-28 - Agent tooling enforced across Claude Code / OpenCode / Codex; CI made to really run
+- **CI round 2 (PR #78):** 541 -> 23 failures once the mesher/bayes installs landed. Then: 14 tests read
+  machine-local data (gitignored `runs/`, `system_runs/`, `C:/Users/hunte/Github/boundary-lab`) ->
+  new `conftest.requires_local_path(...)` gate (they still run in full on the owner's checkout);
+  `tools/data/system_cases.py` used `Path()` on recorded Windows paths (real Linux bug ->
+  `PureWindowsPath`); plughorn previews need the `[cad]` extra -> existing `requires_build123d`;
+  grid self-approach test pinned physics SHAs (solve cache is off when SHAs are unknown);
+  `study_production[current]` -> `requires_beat`; `reference_cli` run-exists test needs Boundary Lab.
+  3 `sculpted_rosse` bit-exact float64 surface hashes differ on Linux (libm last-ulp) ->
+  `conftest.measured_on_windows`; they still run on every Windows run.
+
+- **Owner ask:** make agent instructions, skills and repo rules actually enforced and working across
+  Claude Code, OpenCode (oh-my-opencode-slim) and Codex; make CI green; housekeeping.
+- **Skills, one source:** docs checked 2026-11-28 - Codex reads only `.agents/skills`, OpenCode reads
+  `.opencode/skills` > `.agents/skills` > `.claude/skills`, Claude reads `.claude/skills`. Before: 11
+  Claude skills, 2 stale pointer copies in `.agents`, 1 in `.opencode` (shadowing). Now
+  `tools/agent/sync_skills.py` mirrors all 11 into `.agents/skills` (full copies, do-not-edit marker),
+  `.opencode/skills` retired; `--check` runs in the pre-commit hook and CI.
+- **Enforcement via git (works in all three tools):** `.githooks/` + `tools/agent/git_gate.py`, active
+  with `git config core.hooksPath .githooks` (set 2026-11-28). Pre-commit: skills drift, files > 10 MB,
+  data paths, `.py` with a UTF-8 BOM. Pre-push: `main`/`hornfab-all-*` pushes must touch CONTINUITY +
+  ISSUES (the push rule, previously honour-system).
+- **Session start:** `tools/agent/repo_health.py` (hooks, worktrees, uncommitted-work age FAIL > 12 h,
+  big untracked data, branch lag, skills, AGENTS.md vs Codex 32 KiB); Claude runs it from
+  `.claude/settings.json` SessionStart, AGENTS.md makes it step 1 for OpenCode/Codex.
+- **AGENTS.md owner amendment 2026-11-28:** session start + definition of done: each agent commits its
+  own files at the end of a work package (replaces "only the parent integrator performs git
+  mutations", which is why finished work sat uncommitted for days); never `--no-verify`; CI red = ISSUES item.
+- **CI:** red on every run since 2026-11-20 (360 failed, 181 errors): 475 were missing packages
+  (`hornlab_mesher` 332, `meshio` 93, `gpytorch` 50) because CI installs a slim set and newer tests are
+  not gated. CI now installs the pinned mesher fork (gmsh, meshio) and the `[bayes]` pins, so those
+  tests run instead of being skipped (hard rule 7). Real failures fixed: stale pins after intentional
+  changes (v8 x2 for v11 + oa_excess_raw; dataset census v11; scout40 24 jobs + same-brief s40w
+  continuations; score_identities.yaml is a registry, not a brief; failure markers now
+  `invalid_envelope` after WP 0.1); preflight fixture now embeds the brief like real run dirs;
+  metric-canary CLI tests get hermetic dependency pins; cache_producer_audit skipped `evaluate.py`
+  because of a UTF-8 BOM (tool reads `utf-8-sig`; 18 BOMs stripped; hook blocks new ones); b8
+  study-path guard allows exactly the one sanctioned `study_jobs` verify spawn (kill/cleanup tokens
+  still banned). New `tests/test_agent_tooling.py` (11). CI result: see PR #78.
+- **Housekeeping:** 5 broken doc links fixed (Haiku agent; its CRLF damage to NOTES_FOR_SENIOR.md was
+  caught and rebuilt byte-exact); root `scratch_*` gitignored; 427 MB `screen_12k_2026-11-23/experiment`
+  moved to `runs/_archive/` (README points there). Left alone: `docs/renders/2026-11-28-sidewall-ridge/`
+  (live work) and the acoustic-integrity pass (another agent).
 
 ## 2026-11-27 (night, 3) - Research-view log sweep
 
@@ -7467,5 +7553,3 @@ Newest entry first. Every push updates this file and `docs/ISSUES.md` in the sam
 - **Next (next agent):** The implementation plan's NON-OWNER-GATED work is COMPLETE as of M6/WP12: the machine carries the brief-agnostic shape surface (classical + splice/throat-blend/salmon + GRID + organic rows + rollback lecleach/iwata_ar/toroidal + saddle halves) + restarts schedules + the QD-atlas contract + the CADâ†’STEP multicell category + the enclosure-mounting route (measured: dofs +199 %/+107 %, both under the unchanged caps) + the WP16 source plug + WP17 fused-CUDA near correction (stage 1) on the hosted fork's pinned stack (`760a1ec`; installed == pinned â€” the mesh-pin tripwire is green). **Everything remaining needs the owner: [a] the brief-design consultation (deferred) â€” 2â€“4 real briefs turn the machinery from "calibrated" into "aimed"; [b] resume-or-park the deferred WP14 multicell PHYSICS (the fixture's mouth-topology defect + the full resume recipe live in `docs/ISSUES.md`'s deferred-WP14 block; WP17 stage 1 is ready for it); [c] P6a superformula campaign + P6b GSA-vs-CMA-ES bake-off (owner-gated); [d] the small parked proposals (W7 balloon density, the M3/5 calibration proposals); [e] WP17 stage 2 (fused + per-image symmetry near caches) only when symmetric-drive multicells need the GPU. WP13 axisymmetric backend = OWNER-DEFERRED ("don't know how necessary that is" 2026-10-25).** Nothing else runs without the owner.
 - **Open owner decisions:** v2 objective as brief DEFAULT (today opt-in); bound proposals (`docs/evidence/TYPOLOGY_COMPARE_2026-10-23.md`); mesher bump (post-beta); surrogate OSSE top-up; GUI contrast owner click-path check remains; **P6a/P6b + W7 + the brief-design consultation + resume-or-park the deferred WP14 multicell physics (all owner-gated â€” see Next). RESOLVED 2026-10-25: fork hosting + pin (hosted fork; `760a1ec` pinned; installed == pinned â€” tripwire green); WP13 = OWNER-DEFERRED.**
 - **Blockers:** none (owner gate on the pin hosting only).
-
-

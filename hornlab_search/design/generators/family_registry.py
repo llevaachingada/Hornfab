@@ -23,8 +23,8 @@ def _base():
 
 def _added():
     """Families registered after the 2026-11-29 move (all four site lists)."""
-    from . import directional_throat_family
-    return (directional_throat_family,)
+    from . import directional_throat_family, sculpted_rosse_throat_family, directional_throat_v2_family
+    return (directional_throat_family, sculpted_rosse_throat_family, directional_throat_v2_family,)
 
 
 def grid_families():

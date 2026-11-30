@@ -189,7 +189,7 @@ def _write_run_dir(tmp_path: Path, rows, best_hash: str = "prior-best", *,
                    bounds: dict | None = None, family: str = "OSSE",
                    objective_version: int = 1, brief_file: str | None = None,
                    best_params: dict | None = None,
-                   best_objective: float = 1.0) -> Path:
+                   best_objective: float = 1.0, brief: dict | None = None) -> Path:
     run_dir = tmp_path / "run_fixture"
     run_dir.mkdir()
     config: dict = {
@@ -198,6 +198,10 @@ def _write_run_dir(tmp_path: Path, rows, best_hash: str = "prior-best", *,
     }
     if brief_file is not None:
         config["brief_file"] = brief_file
+    if brief is not None:
+        # Real run dirs embed the resolved brief (load_config does); the warm-start/history identity
+        # check compares that embedded brief's hash, not the brief_file path (hardened 2026-11).
+        config["brief"] = brief
     run_json = {
         "objective_version": objective_version,
         "family": family,
@@ -425,13 +429,17 @@ def test_generated_history_fallback_reads_grid_knobs(capsys, tmp_path):
         brief_file=cfg.raw.get("brief_file"),
         best_params=rows[0][0],
         best_objective=1.0,
+        brief=cfg.raw.get("brief"),
     )
     code, payload = _run_json(capsys, [str(CTRL), "--from-runs", str(run_dir)])
     assert code == 0
     report = _report(payload, "sab__lecleach_ctrl")
     history = report["history"]
     assert history is not None
-    assert history["source"] == "preflight-fallback"
+    # With a realistic run dir (embedded brief) the production warm-start path reads the grid
+    # knobs itself; the fallback is only the safety net. Either way the spread must come from
+    # params.grid.knobs (three distinct rows -> a positive spread).
+    assert history.get("source") in (None, "preflight-fallback")
     assert history["sigma_from_spread"]["median_spread"] > 0.0
     assert report["sigma"]["recommended_sigma"] is not None
     assert report["sigma"]["expected_hits"] is not None

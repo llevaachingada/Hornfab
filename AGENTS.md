@@ -23,8 +23,28 @@ intentionally non-CD horns. New construction/objective priorities: `hornlab-typo
 ## One consolidated checkout (owner amendment 2026-11-12)
 
 Work only in `C:/Users/hunte/Hrns/hornlab-search`; no worktrees or private copies unless the owner
-asks. Parallel agents may read the shared tree and edit disjoint files; only the parent integrator
-performs git mutations. Old worktree paths in evidence are provenance.
+asks. Parallel agents (Claude Code, OpenCode, Codex) may read the shared tree and edit disjoint
+files. Old worktree paths in evidence are provenance.
+
+## Session start and definition of done (owner amendment 2026-11-28, all three tools)
+
+Finished work sat uncommitted for days three times in November 2026, and CI was red for a week
+unnoticed. These rules close that, and git hooks enforce the parts that can be enforced:
+
+1. **Session start:** run `.venv\Scripts\python.exe tools\agent\repo_health.py` (Claude Code runs
+   it automatically; OpenCode and Codex: run it as your first command). Fix every FAIL before new
+   work. `unsaved` FAIL = someone's finished work is uncommitted; ask the owner before touching it.
+2. **Hooks are on** (`git config core.hooksPath .githooks`; `repo_health` checks it). Pre-commit
+   blocks a drifted skills mirror, files > 10 MB and data paths; pre-push blocks a push to `main` /
+   `hornfab-all-*` that does not update CONTINUITY + ISSUES. **Never use `--no-verify`.**
+3. **Done means committed.** At the end of each work package: run the tests for the code you
+   touched, then commit **your own files only** (`git add <paths>`, never `git add -A` while other
+   agents work) with the CONTINUITY/ISSUES entry. Never end a session with your finished work
+   uncommitted. New module/doc: CODE_MAP/INDEX line in the same commit.
+4. **Pushing:** `git fetch` and rebase onto the integration branch first; never force-push `main` or
+   `hornfab-all-*`; `main` is fast-forwarded to `hornfab-all-*`, never diverges from it.
+5. **CI must stay green** (`.github/workflows/ci.yml`, runs on every push to `main`). A red CI run is
+   an ISSUES item the same day, not background noise.
 
 ## What this is
 
@@ -136,9 +156,13 @@ is set there; the hard cap here is 3 concurrent writers, and one GPU solve at a 
 Skills (`.claude/skills/`): `hornlab-gpu-job`, `hornlab-night-queue`, `hornlab-evidence`,
 `hornlab-shape-check`, `hornlab-search-economy`, `hornlab-render`, `hornlab-acoustic-grounding`, `hornlab-directional-sculpt`,
 `hornlab-typology-research`, `hornlab-brief-scoring`, `hornlab-generator-family`, `hornlab-find`.
-Umbrella sessions get them through `Hrns/.opencode/opencode.jsonc`; verify with
-`opencode debug skill`. If a skill is unavailable, move to the canonical checkout (see
-`docs/guides/AGENT_BOOTSTRAP_CONTAINER.md`).
+**One source, three tools:** edit only `.claude/skills/<id>/SKILL.md` (Claude Code reads it), then
+run `.venv\Scripts\python.exe tools\agent\sync_skills.py`, which writes full copies to
+`.agents/skills/` (Codex reads only that; OpenCode reads it too). Never edit `.agents/skills` and
+never create `.opencode/skills` (it would shadow the shared copy in OpenCode); the pre-commit hook
+and CI refuse both. Frontmatter needs `name` = folder name and a `description`. Umbrella OpenCode
+sessions get the skills through `Hrns/.opencode/opencode.jsonc`; verify with `opencode debug
+skill` (see `docs/guides/AGENT_BOOTSTRAP_CONTAINER.md`).
 
 **Current state / versions:** `docs/ACTIVE_STATE.md` + `tools/night_status.py`; a dated handoff is
 not routing. Objective versions live in `hornlab_search/objective/versions.py`; never enumerate them

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HornFab 3D acoustic field</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/controls/OrbitControls.js":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=Spline+Sans:wght@400;500&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gui-style.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#17232d;background:#e8eef5}header{height:70px;padding:13px 20px;background:#f8fafc;border-bottom:1px solid #becbd7;display:flex;justify-content:space-between;align-items:center}h1{font-size:21px;margin:0 0 4px}small,.note{color:#596b7b}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;height:calc(100dvh - 70px)}#scene{position:relative;min-height:0;overflow:hidden}#scene canvas{display:block;width:100%;height:100%;touch-action:none}aside{padding:14px 17px;background:#f8fafc;border-left:1px solid #becbd7;overflow:auto}h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#506476;margin:15px 0 8px;border-bottom:1px solid #dae2e9;padding-bottom:5px}label{display:block;margin:8px 0 4px}select,input[type=range]{width:100%}select,button,input[type=number]{font:inherit;padding:6px;border:1px solid #b4c2d0;border-radius:5px;background:white;color:#17232d}input[type=number]{width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.row{display:flex;gap:7px;margin:7px 0}.row>*{flex:1;min-width:0}input{accent-color:#32748f}#status{position:absolute;bottom:14px;left:14px;right:14px;max-width:760px;pointer-events:none;background:#f8fbf1ed;padding:10px 14px;border:1px solid #c3d1d9;border-radius:6px;font-size:12px}#legend{height:14px;margin-top:9px;border:1px solid #a7b5c0}.ticks{display:flex;justify-content:space-between;font-size:11px;margin-top:4px}.note{font-size:12px;line-height:1.45;margin:6px 0}.check{display:flex;align-items:center;gap:7px}output{float:right;font-variant-numeric:tabular-nums}#fatal{color:#a5291f}.toolbar{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}.toolbar button{background:#ffffffed;box-shadow:0 1px 4px #0001}.pill{position:absolute;top:12px;right:12px;padding:7px;background:#ffffffdf;border-radius:5px;color:#536474;font-size:12px}@media(max-width:800px){main{display:block;height:auto}#scene{height:62vh;min-height:360px}aside{border-left:0}}
+
+body{font-family:var(--f-body);color:var(--ink);background:var(--bg);line-height:1.4}
+header,aside{background:var(--surface);border-color:var(--rule)}
+header{height:76px}main{height:calc(100dvh - 76px);grid-template-columns:minmax(0,1fr) 336px}
+h1{font-family:var(--f-display);font-size:22px;font-weight:600;letter-spacing:-.02em}
+small,.note{color:var(--muted)}
+h2{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--label);border-color:var(--rule)}
+select,button,input[type=number]{background:var(--surface);color:var(--ink);border-color:var(--control-border);font-family:var(--f-body);font-size:13px}
+button:hover{background:var(--accent-soft);border-color:var(--accent)}
+input{accent-color:var(--accent)}
+.toolbar button,.pill,#status{background:var(--surface);color:var(--ink);border-color:var(--rule)}
+#status{font-family:var(--f-mono);max-width:none;right:14px}
+#scene{background:var(--viz-canvas)}
+#fatal{color:var(--bad)}#legend{border-color:var(--rule)}
+output,.ticks{font-family:var(--f-mono)}
+.sweepbox{border:1px solid var(--rule);border-radius:6px;padding:10px;margin:10px 0;background:var(--bg)}
+.sweepbox h2{margin:0 0 8px;border:0;padding:0}
+#sweep-progress{width:100%;height:7px;accent-color:var(--accent)}
+#sweep-state{font:11px var(--f-mono);color:var(--muted);min-height:2.4em;margin:5px 0}
+#sweep-play{font-weight:500}
+#sweep-frame{font:12px var(--f-mono);color:var(--accent)}
+#timeline{margin:4px 0}#theme{margin-left:8px}
+#scene-legend{position:absolute;right:12px;top:55px;width:210px;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:9px 11px;pointer-events:none}
+#scene-legend #legend{margin:4px 0 0}
+#scene-legend .note{font-size:10px;margin:4px 0 0}
+#scene-legend .ticks{font-size:10px}
+#frequency-display{position:absolute;left:12px;top:55px;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:7px 11px;font:600 20px var(--f-display)}
+@media(max-width:800px){#scene-legend{width:150px}header{height:auto;min-height:70px}main{display:block;height:auto}#scene{height:62vh;min-height:360px}aside{border-left:0}#status{font-size:10px}}
+</style></head><body>
+<header><div><h1>3D acoustic field explorer</h1><small id="identity">Loading archived solution...</small></div><div><span class="eyebrow">hornlab / research preview</span><button id="theme" aria-label="Toggle theme">Theme</button></div></header>
+<main><div id="scene"><div class="toolbar"><button id="home">Orbit</button><button id="face">Face plane</button><button id="detail">Horn detail</button><button id="shot">PNG</button></div><div id="frequency-display">-- Hz</div><div class="pill">+Z acoustic axis</div><div id="scene-legend"><span class="eyebrow">Pressure scale</span><div id="legend"></div><div class="ticks"><span id="lo"></span><span id="mid"></span><span id="hi"></span></div><p id="legendlabel" class="note"></p></div><div id="status" role="status">Loading renderer...</div></div><aside>
+<h2>Acoustic result</h2><label for="frequency">Solved frequency</label><select id="frequency"></select><label for="mode">Display</label><select id="mode"><option value="spl">Spatial SPL</option><option value="instant">Instantaneous pressure</option><option value="surface">Surface SPL</option><option value="surface-instant">Surface instantaneous pressure</option></select>
+<section class="sweepbox" aria-label="Frequency sweep">
+<h2>Frequency sweep</h2><div class="row"><button id="preload" class="primary">Preload all</button><button id="stop-preload" disabled>Stop</button></div>
+<progress id="sweep-progress" max="1" value="0"></progress><p id="sweep-state" role="status">Preload the selected plane at all stored frequencies.</p>
+<div class="row"><button id="sweep-play" disabled>Play sweep</button><select id="sweep-loop" aria-label="Sweep direction"><option value="loop">Loop</option><option value="bounce">Ping-pong</option></select></div>
+<label for="timeline">Frequency frame <output id="sweep-frame">0 / 0</output></label><input id="timeline" type="range" min="0" max="0" value="0" disabled>
+<label for="sweep-speed">Playback rate <output id="speedout">3 fps</output></label><input id="sweep-speed" type="range" min="1" max="12" value="3">
+<p class="note">Actual solved frequencies only. Geometry changes invalidate the sweep. Locked scale uses a common range across frames.</p>
+</section>
+<h2>Observation plane</h2><label for="angle">Axial rotation <output id="angleout">0°</output></label><input id="angle" type="range" min="0" max="359" step="1" value="0"><div class="row"><button id="h">H / 0°</button><button id="d">45°</button><button id="v">V / 90°</button></div>
+<div class="row"><div><label for="extent">Extent</label><select id="extent"><option value="wide-horn">Horn detail / wide</option><option value="wide-near" selected>Near field / wide</option><option value="wide-extended">Extended / wide</option><option value="horn">Horn detail / standard</option><option value="near">Near field / standard</option><option value="extended">Extended / standard</option></select></div><div><label for="samples">Grid</label><select id="samples"></select></div></div>
+<label for="offset">Normal offset (mm)</label><div class="row"><input id="offset" type="number" min="-200" max="200" step="0.123" value=".123"><button id="apply">Apply</button></div><p class="note">Drag the orange axial handle or angle slider. Release to evaluate the new plane. No rotated stale pressure.</p>
+<label class="check"><input type="checkbox" id="cut"> Cutaway (camera-facing half)</label><label class="check"><input type="checkbox" id="wire" checked> Mesh edges</label><label for="opacity">Horn opacity</label><input id="opacity" type="range" min=".15" max="1" step=".05" value="1">
+<h2>Pressure scale</h2><div class="row"><div><label for="palette">Palette</label><select id="palette"><option value="legacy">ABEC rainbow</option><option value="seq">Viridis</option></select></div><div><label for="style">Rendering</label><select id="style"><option value="smooth">Smooth</option><option value="bands">3 dB bands</option><option value="samples">Raw samples</option></select></div></div>
+<label class="check"><input id="lock" type="checkbox" checked> Lock scale across angles / sweep</label><label for="range">SPL range (dB)</label><input id="range" type="number" min="12" max="100" step="3" value="48"><button id="rescale">Reset scale to current field</button>
+<label for="phase">Cycle phase <output id="phaseout">0°</output></label><input id="phase" type="range" min="0" max="360" value="0" disabled><button id="play" disabled>Play cycle</button>
+<p id="sampling" class="note"></p><p id="plane-dimensions" class="note"></p>
+<p class="note">Original solved mesh. Solid regions and points within the 3D clearance are excluded. Near-wall quadrature is not yet validated. Drag to orbit; right-drag to pan; scroll to zoom.</p><p id="fatal"></p>
+</aside></main>
+<script type="module">
+import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const el=id=>document.getElementById(id),status=el('status'),C=document.createElement('canvas'),cx=C.getContext('2d');
+let M,Q=null,S=null,scene,cam,renderer,controls,geo,horn,base,edges,surfmat,plane,outline,sectionLines,ring,handle,texture,axisLine,center,span,settings,rev=0,busy=false,pending=false,drag=false,playing=false,last=0;
+let planeScale=null,surfaceScale=null,clipSide=0;
+const orient=a=>{let r=a*Math.PI/180;return {u:new T.Vector3(Math.cos(r),Math.sin(r),0),n:new T.Vector3(-Math.sin(r),Math.cos(r),0)}};
+const read=()=>({angle:+el('angle').value,frequency:+el('frequency').value,preset:el('extent').value,samples:+el('samples').value,offset:+el('offset').value});
+const surfMode=()=>el('mode').value.startsWith('surface'),instMode=()=>el('mode').value.includes('instant');
+function at(z,l,a,offset){let {u,n}=orient(a);return u.multiplyScalar(l).addScaledVector(n,offset).add(new T.Vector3(0,0,z))}
+function destroy(o){if(o){o.removeFromParent();o.geometry?.dispose();o.material?.dispose()}}
+function buildPlane(s){
+ destroy(plane);destroy(outline);destroy(sectionLines);sectionLines=null;let b=M.presets[s.preset],dx=(b.zlim[1]-b.zlim[0])/(s.samples-1)/2,dy=b.side/(s.samples-1);
+ el("plane-dimensions").textContent="Plane: "+((b.side*2)*1000).toFixed(0)+" mm wide x "+((b.zlim[1]-b.zlim[0])*1000).toFixed(0)+" mm axial";
+ let points=[at(b.zlim[0]-dx,-b.side-dy,s.angle,s.offset/1000),at(b.zlim[1]+dx,-b.side-dy,s.angle,s.offset/1000),at(b.zlim[1]+dx,b.side+dy,s.angle,s.offset/1000),at(b.zlim[0]-dx,b.side+dy,s.angle,s.offset/1000)];
+ let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(points.flatMap(p=>p.toArray()),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();
+ plane=new T.Mesh(g,new T.MeshBasicMaterial({map:texture,side:T.DoubleSide,transparent:true,alphaTest:.5,depthWrite:true,toneMapped:false}));plane.visible=false;scene.add(plane);
+ outline=new T.LineLoop(new T.BufferGeometry().setFromPoints(points),new T.LineBasicMaterial({color:0x597489}));scene.add(outline);outline.visible=!surfMode();
+ handle.position.copy(at(center.z,ring.userData.radius,s.angle,0));ring.visible=handle.visible=!surfMode();clipSide=0;clip();
+}
+function clip(){if(!horn||!settings)return;let {n}=orient(settings.angle),side=n.dot(cam.position.clone().sub(center))>=0?1:-1;if(side===clipSide)return;clipSide=side;n.multiplyScalar(-side);let p=new T.Plane().setFromNormalAndCoplanarPoint(n,at(0,0,settings.angle,settings.offset/1000));for(let m of [base,edges.material,surfmat]){m.clippingPlanes=el('cut').checked?[p]:[];m.needsUpdate=true}}
+function camera(which){let b=M.presets[el('extent').value],mid=(b.zlim[0]+b.zlim[1])/2,d=Math.max(b.zlim[1]-b.zlim[0],2*b.side);controls.target.set(0,0,which==='detail'?center.z:mid);let n=orient(+el('angle').value).n;cam.position.copy(controls.target).addScaledVector(which==='face'?n: new T.Vector3(.48,1.25,.32).normalize(),which==='detail'?span*2.1:d*Math.max(1.7,1.7/Math.max(.4,cam.aspect)));controls.update();clipSide=0}
+function setup(){
+ scene=new T.Scene();scene.background=new T.Color(getComputedStyle(document.documentElement).getPropertyValue("--viz-canvas").trim());geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(M.vertices,3));geo.setIndex(M.faces);geo.computeVertexNormals();geo.computeBoundingBox();center=geo.boundingBox.getCenter(new T.Vector3());span=geo.boundingBox.getSize(new T.Vector3()).length();
+ geo.setAttribute('color',new T.BufferAttribute(new Float32Array(M.vertices.length),3));base=new T.MeshStandardMaterial({color:0x8796a5,roughness:.75,side:T.DoubleSide});surfmat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,toneMapped:false});horn=new T.Mesh(geo,base);scene.add(horn);
+ edges=new T.LineSegments(new T.WireframeGeometry(geo),new T.LineBasicMaterial({color:0x21303d,transparent:true,opacity:.35}));scene.add(edges);scene.add(new T.HemisphereLight(0xffffff,0x8b9bac,2.2));let key=new T.DirectionalLight(0xffffff,2);key.position.set(1,2,3);scene.add(key);
+ let z=M.presets.extended.zlim;axisLine=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,z[0]),new T.Vector3(0,0,z[1])]),new T.LineBasicMaterial({color:0x385de4,transparent:true,opacity:.65}));scene.add(axisLine);
+ let r=span*.65,pts=Array.from({length:96},(_,i)=>new T.Vector3(r*Math.cos(i*Math.PI/48),r*Math.sin(i*Math.PI/48),center.z));ring=new T.LineLoop(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0xd58a38,transparent:true,opacity:.65,depthTest:false}));ring.userData.radius=r;scene.add(ring);
+ handle=new T.Mesh(new T.SphereGeometry(span*.035,16,12),new T.MeshBasicMaterial({color:0xe88b2d,depthTest:false}));handle.renderOrder=10;scene.add(handle);
+ texture=new T.CanvasTexture(C);texture.colorSpace=T.SRGBColorSpace;texture.magFilter=T.NearestFilter;texture.minFilter=T.NearestFilter;
+ renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true;el('scene').prepend(renderer.domElement);
+ cam=new T.PerspectiveCamera(39,1,.0005,100);cam.up.set(0,0,1);controls=new OrbitControls(cam,renderer.domElement);controls.enableDamping=true;
+ new ResizeObserver(()=>{let s=el('scene');renderer.setSize(s.clientWidth,s.clientHeight);cam.aspect=s.clientWidth/s.clientHeight;cam.updateProjectionMatrix()}).observe(el('scene'));camera('orbit');
+ let ray=new T.Raycaster(),point=new T.Vector2(),hit=new T.Vector3(),canvas=renderer.domElement;
+ function rayAt(e){let b=canvas.getBoundingClientRect();point.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(point,cam)}
+ canvas.addEventListener('pointerdown',e=>{if(e.button!==0||!handle.visible||preloading)return;rayAt(e);if(!ray.intersectObject(handle).length)return;e.preventDefault();e.stopImmediatePropagation();drag=true;controls.enabled=false;canvas.setPointerCapture(e.pointerId);},true);
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;rayAt(e);if(ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),-center.z),hit)){el('angle').value=Math.round((Math.atan2(hit.y,hit.x)*180/Math.PI+360)%360);preview()}},true);
+ function end(e){if(!drag)return;drag=false;controls.enabled=true;if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);load()}
+ canvas.addEventListener('pointerup',end,true);canvas.addEventListener('pointercancel',end,true);requestAnimationFrame(loop);
+}
+function peak(q){let a=0;for(let i=0;i<q.re.length;i++)if(!q.valid||q.valid[i])a=Math.max(a,Math.hypot(q.re[i],q.im[i]));return Math.max(a,1e-30)}
+function scale(q,surface){let a=peak(q),old=surface?surfaceScale:planeScale;if(!old||!el('lock').checked){old={amp:a,high:20*Math.log10(a/.00002)};if(surface)surfaceScale=old;else planeScale=old}return old}
+function color(v,inst,sc,p){let range=Math.min(100,Math.max(12,+el('range').value||48));if(!inst&&el('style').value==='bands')v=sc.high-Math.ceil((sc.high-v)/3)*3;let t=inst?(v+sc.amp)/(2*sc.amp):(v-sc.high+range)/range;return p[Math.max(0,Math.min(255,Math.round(t*255)))]}
+function legend(p,sc,inst){let range=Math.min(100,Math.max(12,+el('range').value||48)),lo=inst?-sc.amp:sc.high-range,hi=inst?sc.amp:sc.high;el('legend').style.background='linear-gradient(90deg,'+[0,51,102,153,204,255].map(i=>'rgb('+p[i].join(',')+')').join(',')+')';let fmt=x=>inst?x.toPrecision(3)+' Pa':x.toFixed(1)+' dB';el('lo').textContent=fmt(lo);el('mid').textContent=fmt((lo+hi)/2);el('hi').textContent=fmt(hi);el('legendlabel').textContent=(el('lock').checked?'Locked scale. ':'Auto scale. ')+(inst?'Signed model pressure, slow cycle.':'Model SPL re 20 µPa, unit acceleration.')}
+function redraw(){el("frequency-display").textContent=Number(el("frequency").value).toLocaleString("en-US")+" Hz";
+ let surf=surfMode(),inst=instMode(),p=M.palettes[inst?'div':el('palette').value],phase=+el('phase').value*Math.PI/180;horn.material=surf&&S?surfmat:base;base.transparent=+el('opacity').value<1;base.opacity=+el('opacity').value;edges.visible=el('wire').checked;ring.visible=handle.visible=!surf;outline.visible=!surf;plane.visible=!surf&&!!Q;if(sectionLines)sectionLines.visible=!surf&&!!Q;
+ el('phase').disabled=el('play').disabled=!inst;el('phaseout').textContent=el('phase').value+'°';
+ if(surf&&S){let sc=scale(S,true),arr=geo.attributes.color.array;for(let k=0;k<S.re.length;k++){let v=inst?S.re[k]*Math.cos(phase)+S.im[k]*Math.sin(phase):20*Math.log10(Math.hypot(S.re[k],S.im[k])/.00002),rgb=color(v,inst,sc,p),c=new T.Color().setRGB(...rgb.map(x=>x/255),T.SRGBColorSpace);arr.set([c.r,c.g,c.b],k*3)}geo.attributes.color.needsUpdate=true;legend(p,sc,inst);el('sampling').textContent='Original P1 pressure nodes; display colors interpolate across triangles.'}
+ if(!surf&&Q){let sc=scale(Q,false),n=Q.z.length,m=Q.lateral.length,kf=el('style').value==='samples'?1:3;C.width=n*kf;C.height=m*kf;let im=cx.createImageData(C.width,C.height);
+ for(let y=0;y<C.height;y++)for(let x=0;x<C.width;x++){let i=(x+.5)/kf-.5,j=m-.5-(y+.5)/kf,ii=Math.max(0,Math.min(n-1,Math.round(i))),jj=Math.max(0,Math.min(m-1,Math.round(j))),k=jj*n+ii;if(!Q.valid[k])continue;let re=Q.re[k],iv=Q.im[k];if(kf>1){let a=Math.max(0,Math.min(n-1,i)),b=Math.max(0,Math.min(m-1,j)),i0=Math.floor(a),j0=Math.floor(b),i1=Math.min(n-1,i0+1),j1=Math.min(m-1,j0+1),ids=[j0*n+i0,j0*n+i1,j1*n+i0,j1*n+i1],u=a-i0,v=b-j0,w=[(1-u)*(1-v),u*(1-v),(1-u)*v,u*v];if(ids.every(k=>Q.valid[k])){re=ids.reduce((s,k,l)=>s+Q.re[k]*w[l],0);iv=ids.reduce((s,k,l)=>s+Q.im[k]*w[l],0)}}let v=inst?re*Math.cos(phase)+iv*Math.sin(phase):20*Math.log10(Math.hypot(re,iv)/.00002);im.data.set([...color(v,inst,sc,p),255],(y*C.width+x)*4)}
+ cx.putImageData(im,0,0);texture.needsUpdate=true;legend(p,sc,inst);let spacing=Math.max(Q.z[1]-Q.z[0],Q.lateral[1]-Q.lateral[0]),ppw=343/Q.frequency/spacing;el('sampling').textContent='Grid '+n+' × '+m+' · max spacing '+(spacing*1000).toFixed(1)+' mm · '+ppw.toFixed(1)+' samples/wavelength'+(ppw<8?' (coarse at this frequency)':'')+'. Smooth mode interpolates complex samples only.'}
+}
+function preview(){if(preloading)return;invalidateSweep();rev++;pending=false;Q=null;settings=read();el('angleout').textContent=settings.angle+'°';buildPlane(settings);redraw();status.textContent='Plane preview; release to evaluate'}
+async function loadField(){pending=true;rev++;let s=read();settings=s;Q=null;S=null;playing=false;el('play').textContent='Play cycle';buildPlane(s);redraw();status.textContent='Evaluating '+s.angle+'° / '+s.frequency+' Hz...';if(busy)return;busy=true;pending=false;sweepControls();let id=rev;
+ try{let surf=surfMode(),url=surf?'/api/surface?frequency='+s.frequency:'/api/field?'+new URLSearchParams(s),res=await fetch(url),data=await res.json();if(id!==rev)return;if(!res.ok)throw Error(data.error);
+ if(data.frequency!==s.frequency)throw Error("Frequency mismatch");
+ if(surf){S=data;status.textContent='Surface pressure · '+s.frequency+' Hz · '+S.re.length+' original/mirrored nodes'}
+ else{Q=data;let pts=Q.section.flatMap(seg=>seg.map(p=>at(p[0],p[1],s.angle,s.offset/1000)));sectionLines=new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x18212b}));scene.add(sectionLines);status.textContent=s.angle+'° · '+s.frequency+' Hz · '+Q.valid.filter(Boolean).length+' valid field samples · '+Q.source+' '+Q.elapsed_s.toFixed(3)+' s · polar parity '+Q.parity.max_db_error_above_minus60dB.toExponential(2)+' dB'}
+ rememberFrame(s,data);redraw();
+ }catch(e){if(id===rev)status.textContent='Field unavailable: '+e.message}finally{busy=false;sweepControls();if(pending)load()}}
+function loop(t){requestAnimationFrame(loop);sweepTick(t);controls.update();if(el('cut').checked)clip();if(playing&&t-last>65){el('phase').value=(+el('phase').value+10)%360;redraw();last=t}renderer.render(scene,cam)}
+let frames=new Map(),sweepKey=null,preloading=false,sweepPlaying=false,sweepEpoch=0,sweepLast=0,sweepDir=1;
+const keyOf=s=>JSON.stringify(surfMode()?["surface"]:["plane",s.angle,s.preset,s.samples,s.offset]);
+const currentKey=()=>keyOf(read());
+const fieldReady=()=>frames.size===M.frequencies.length&&sweepKey===currentKey();
+function setSweepPlaying(value){sweepPlaying=value;sweepLast=0;el("sweep-play").textContent=value?"Pause sweep":"Play sweep";el("sweep-play").setAttribute("aria-pressed",String(value))}
+function sweepControls(){
+ let n=M.frequencies.length;el("sweep-progress").max=n;el("sweep-progress").value=frames.size;
+ el("sweep-frame").textContent=(M.frequencies.indexOf(+el("frequency").value)+1)+" / "+n;
+ el("timeline").max=n-1;el("timeline").value=Math.max(0,M.frequencies.indexOf(+el("frequency").value));
+ el("timeline").disabled=!fieldReady()||preloading;el("sweep-play").disabled=!fieldReady()||preloading||n<2;
+ el("preload").disabled=preloading||busy;el("stop-preload").disabled=!preloading;
+}
+function setPreloading(value){
+ preloading=value;
+ for(let id of ["frequency","mode","angle","h","d","v","extent","samples","offset","apply"]){el(id).disabled=value}
+ sweepControls();
+}
+function invalidateSweep(){
+ setSweepPlaying(false);sweepEpoch++;frames.clear();sweepKey=null;
+ if(M){setPreloading(false);el("sweep-state").textContent="Preload the selected configuration.";sweepControls()}
+}
+function load(){
+ if(preloading)return;
+ if(sweepKey!==currentKey())invalidateSweep();
+ else setSweepPlaying(false);
+ if(sweepKey===currentKey()&&frames.has(+el("frequency").value)){showFrame(+el("frequency").value);return}
+ return loadField();
+}
+function showFrame(f){
+ if(sweepKey!==currentKey()||!frames.has(f))return;
+ let s=read(),data=frames.get(f);el("frequency").value=f;s.frequency=f;
+ if(surfMode()){S=data;Q=null;status.textContent="Surface pressure ? "+f+" Hz ? preloaded frequency"}
+ else {
+  S=null;Q=data;
+  // The observation geometry is identical for all frames of a sweep.
+  if(!sectionLines){let pts=Q.section.flatMap(seg=>seg.map(p=>at(p[0],p[1],s.angle,s.offset/1000)));sectionLines=new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x18212b}));scene.add(sectionLines)}
+  status.textContent=s.angle+"? ? "+f+" Hz ? "+Q.valid.filter(Boolean).length+" valid field samples ? preloaded";
+ }
+ settings=s;redraw();sweepControls();
+}
+function commonScale(surf){
+ let a=1e-30;for(let d of frames.values())a=Math.max(a,peak(d));
+ let sc={amp:a,high:20*Math.log10(a/.00002)};
+ if(surf)surfaceScale=sc;else planeScale=sc;
+}
+function rememberFrame(s,data){
+ let key=keyOf(s);
+ if(sweepKey!==key){frames.clear();sweepKey=key}
+ frames.set(s.frequency,data);
+ if(fieldReady())commonScale(surfMode());
+ el("sweep-state").textContent=frames.size+"/"+M.frequencies.length+" ready"+(fieldReady()?" | press Play sweep":" | preload remaining frequencies");
+ sweepControls();
+}
+async function preload(){
+ if(busy||preloading)return;
+ let s=read(),key=keyOf(s),surf=surfMode(),epoch=++sweepEpoch;
+ if(sweepKey!==key){frames.clear();sweepKey=key}
+ if(surf&&S)frames.set(s.frequency,S);if(!surf&&Q&&Q.frequency===s.frequency)frames.set(s.frequency,Q);
+ setSweepPlaying(false);setPreloading(true);
+ try{
+  for(let f of M.frequencies){
+   if(epoch!==sweepEpoch)return;
+   if(frames.has(f))continue;
+   el("sweep-state").textContent=frames.size+"/"+M.frequencies.length+" ready ? evaluating "+f+" Hz";
+   let url=surf?"/api/surface?frequency="+f:"/api/field?"+new URLSearchParams({...s,frequency:f});
+   let res=await fetch(url),data=await res.json();
+   if(epoch!==sweepEpoch)return;
+   if(!res.ok)throw Error(f+" Hz: "+data.error);
+   if(data.frequency!==f)throw Error("Frequency mismatch");
+   frames.set(f,data);sweepControls();
+  }
+  commonScale(surf);
+  el("sweep-state").textContent=frames.size+"/"+M.frequencies.length+" ready ? press Play sweep";
+  showFrame(+el("frequency").value);
+ }catch(e){if(epoch===sweepEpoch)el("sweep-state").textContent="Preload stopped: "+e.message+" ? "+frames.size+" ready"}
+ finally{if(epoch===sweepEpoch)setPreloading(false)}
+}
+function stopPreload(){sweepEpoch++;setPreloading(false);el("sweep-state").textContent=frames.size+" ready ? current server calculation may finish; click Preload to resume"}
+function sweepTick(t){
+ if(!sweepPlaying||!fieldReady())return;
+ if(!sweepLast){sweepLast=t;return}
+ if(t-sweepLast<1000/+el("sweep-speed").value)return;
+ sweepLast=t;let i=M.frequencies.indexOf(+el("frequency").value),n=M.frequencies.length;
+ if(el("sweep-loop").value==="bounce"){if(i+sweepDir>=n||i+sweepDir<0)sweepDir*=-1;i+=sweepDir}else{i=(i+1)%n}
+ showFrame(M.frequencies[Math.max(0,i)]);
+}
+function applyTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ try{localStorage.setItem("hl-field-theme",theme)}catch{}
+ if(scene)scene.background.set(getComputedStyle(document.documentElement).getPropertyValue("--viz-canvas").trim());
+ el("theme").textContent=theme==="dark"?"Light mode":"Dark mode";
+}
+try{
+ let theme;try{theme=localStorage.getItem("hl-field-theme")}catch{}
+ applyTheme(theme|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+ el("theme").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+ M=await (await fetch('/api/meta')).json();el('identity').textContent=M.name+' · archived complex pressure · '+M.clearance_mm+' mm clearance · '+M.cache_identity;for(let f of M.frequencies)el('frequency').add(new Option(f+' Hz',f));el('frequency').value=M.initial;for(let n of M.sample_options)el('samples').add(new Option(n+' × '+n,n));el('samples').value=M.samples;el('offset').value=Number((M.offset*1000).toFixed(6));setup();
+ const params=new URLSearchParams(location.search);
+ if(M.presets[params.get("preset")])el("extent").value=params.get("preset");
+ if(["spl","instant","surface","surface-instant"].includes(params.get("mode")))el("mode").value=params.get("mode");
+ if(M.sample_options.includes(+params.get("samples")))el("samples").value=params.get("samples");
+ camera("orbit");sweepControls();
+ el("preload").onclick=preload;el("stop-preload").onclick=stopPreload;
+ el("sweep-play").onclick=()=>{if(fieldReady())setSweepPlaying(!sweepPlaying)};
+ el("timeline").oninput=()=>{setSweepPlaying(false);showFrame(M.frequencies[+el("timeline").value])};
+ el("sweep-speed").oninput=()=>el("speedout").textContent=el("sweep-speed").value+" fps";
+ el('angle').oninput=preview;el('angle').onchange=load;for(let [id,a] of [['h',0],['d',45],['v',90]])el(id).onclick=()=>{el('angle').value=a;el('angleout').textContent=a+'°';load()};
+ el('frequency').onchange=()=>{if(!el('lock').checked)planeScale=surfaceScale=null;load()};el('extent').onchange=()=>{load();camera('orbit')};el('samples').onchange=load;el('apply').onclick=load;el('mode').onchange=()=>{playing=false;el('play').textContent='Play cycle';if(sweepKey!==currentKey())invalidateSweep();if(surfMode()?S:Q)redraw();else load()};
+ for(let id of ['wire','opacity','palette','style','phase','lock','range'])el(id).oninput=redraw;el('cut').onchange=()=>{clipSide=0;clip()};el('rescale').onclick=()=>{planeScale=surfaceScale=null;redraw()};el('play').onclick=()=>{playing=!playing;el('play').textContent=playing?'Pause':'Play cycle'};
+ el('home').onclick=()=>camera('orbit');el('face').onclick=()=>camera('face');el('detail').onclick=()=>camera('detail');el('shot').onclick=()=>{renderer.render(scene,cam);let a=document.createElement('a');a.download='hornfab-field.png';a.href=renderer.domElement.toDataURL();a.click()};load();
+}catch(e){status.textContent='Viewer initialization failed: '+e.message;el('fatal').textContent=e.stack||e.message;console.error(e)}
+</script></body></html>

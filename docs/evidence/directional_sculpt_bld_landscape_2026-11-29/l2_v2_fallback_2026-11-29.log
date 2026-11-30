@@ -1,0 +1,4 @@
+﻿v2 route built L2: directional-sculpt-v2 grid (49, 181, 3)
+front_plane 204 vs None on the v2 native branch: max |delta| = 0.0 mm
+v2-native L2 vs v3 L1 on the emitted grid: max |dr| at z < 15 mm = 0.993 mm; overall max = 0.993 mm
+v2-native L2 throat radius at z ~ 4.5 mm (psi 0): 17.613 | v3 L1: 18.011

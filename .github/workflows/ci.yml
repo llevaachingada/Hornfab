@@ -28,6 +28,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: "pip"
+      - name: Agent tooling checks
+        # Shared skills mirror (.claude/skills -> .agents/skills) must match; see AGENTS.md "Skills".
+        run: python tools/agent/sync_skills.py --check
+      - name: System libraries for gmsh
+        # The pip gmsh wheel links X/GL libraries even when meshing headless.
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
       - name: Install
         run: |
           python -m pip install --upgrade pip
@@ -43,6 +49,11 @@ jobs:
           python -m pip install "ribs==0.12.0"
           # Phase-2 surrogate tests need CPU torch (otherwise they importorskip).
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          # 2026-11-28: ~475 tests import the mesher (geometry generators, GUI previews, system) or
+          # the BO stack (metric-aware BO). They were red in CI, not gated. Install the same pinned
+          # mesher fork as pyproject.toml (pulls gmsh + meshio) and the pinned [bayes] extra (CPU torch above).
+          python -m pip install "hornlab-waveguide-mesher @ git+https://github.com/jamescollinharky/hornlab-waveguide-mesher.git@55da4f46d662d8dcd7a9f94a609eeea4009fcd62"
+          python -m pip install "botorch==0.18.1" "gpytorch==1.15.2" "linear_operator==0.6.1"
           python -m pip install -e . --no-deps
       - name: Test
         # -n 2 on the 2-core runner, module-scoped ordering so module fixtures stay shared.

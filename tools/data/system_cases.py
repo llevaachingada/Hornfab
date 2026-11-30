@@ -63,7 +63,7 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any, Iterable
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -542,7 +542,10 @@ def _metadata(case: Path, payload: dict) -> dict:
         for key in ("mesh_path", "mesh_file"):
             value = _text(horn.get(key))
             if value:
-                horn_mesh = Path(value).parent.name or Path(value).name
+                # Requests record Windows paths; PureWindowsPath splits on both separators on any OS
+                # (Path() on Linux kept 'C:\a\b\mesh.msh' as one name).
+                wp = PureWindowsPath(value)
+                horn_mesh = wp.parent.name or wp.name
                 break
         if horn_mesh is None:
             horn_mesh = _text(horn.get("mesh_name")) or _text(horn.get("name")) or None

@@ -182,7 +182,10 @@ def test_grid_self_approach_classifies_invalid_geometry_and_is_memoized(tmp_path
     assert cfg.raw.get("feasibility") is None              # derivation-inert premise holds
     assert dict(cfg.seed_params.get("grid", {}).get("knobs")
                 or cfg.seed_params).get("g_fc_h_hz", 800.0) == pytest.approx(800.0)
-    ctx = E.make_context(cfg, None, cache_dir=tmp_path / "cache")
+    # Pin physics SHAs (as test_design_generated does): with unknown SHAs (no beat/bempp installed,
+    # e.g. CI) the shared solve cache is deliberately disabled and no failure marker is written.
+    shas = {k: "0" * 40 for k in ("hornlab_beat_bem", "hornlab_bempp_bem", "hornlab_mesher")}
+    ctx = E.make_context(cfg, None, cache_dir=tmp_path / "cache", lib_shas=shas)
     ev1 = E.evaluate(space.seed, space, cfg, "screen", tmp_path / "run1", None, None, ctx=ctx)
     assert E.error_kind(ev1.error) == E.KIND_INVALID, ev1.error
     assert "self-approach" in ev1.error, ev1.error                  # it IS the guard that failed
@@ -190,7 +193,7 @@ def test_grid_self_approach_classifies_invalid_geometry_and_is_memoized(tmp_path
     assert ctx.solve_cache_root is not None
     markers = list((ctx.solve_cache_root / "failures").glob("*.json"))
     assert len(markers) >= 1
-    ctx2 = E.make_context(cfg, None, cache_dir=tmp_path / "cache")
+    ctx2 = E.make_context(cfg, None, cache_dir=tmp_path / "cache", lib_shas=shas)
     ev2 = E.evaluate(space.seed, space, cfg, "screen", tmp_path / "run2", None, None, ctx=ctx2)
     assert ev2.cached and E.error_kind(ev2.error) == E.KIND_INVALID
     row = json.loads((tmp_path / "run2" / "search.ndjson").read_text(encoding="utf-8").splitlines()[0])

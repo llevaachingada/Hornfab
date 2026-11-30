@@ -7,6 +7,8 @@ five-name seam pin. No GPU, no meshing, no writes.
 """
 from __future__ import annotations
 
+from conftest import requires_build123d
+
 import importlib.util
 import json
 from pathlib import Path
@@ -112,6 +114,7 @@ def test_native_kind_measures_its_envelope_from_the_preview_geometry():
     assert len(out["section"]["h"]["inner"]) >= 2
 
 
+@requires_build123d     # plughorn 3D tessellates with build123d ([cad] extra)
 def test_plughorn_3d_survives_one_untriangulable_face():
     """A valid, gmsh-meshable solid can still defeat build123d's whole-shape tessellate.
 
@@ -130,6 +133,7 @@ def test_plughorn_3d_survives_one_untriangulable_face():
     assert ok["shape3d"]["available"] is True and ok["shape3d"]["warnings"] == []
 
 
+@requires_build123d     # plughorn 3D tessellates with build123d ([cad] extra)
 def test_typology_link_resolves_by_catalog_name():
     """`#/typology/<catalog name>` must reach the config it names.
 

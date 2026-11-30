@@ -81,7 +81,8 @@ def test_v8_is_registered_nowhere_and_never_changes_a_default():
     # v9 registered 2026-11-17 (owner-approved, amended non-CD profile RFC); v8 stays a
     # sign-off-gated importable-only PROPOSAL and no default version changed. v10 (2026-11-18
     # PR-A, owner-gated) is registered as an explicit opt-in; no brief or default uses it.
-    assert SUPPORTED_OBJECTIVE_VERSIONS == (1, 2, 3, 4, 5, 6, 7, 9, 10)
+    # v11 (2026-11-20, owner-directed CD matrix, objective/scalar_v11.py) is registered the same way.
+    assert SUPPORTED_OBJECTIVE_VERSIONS == (1, 2, 3, 4, 5, 6, 7, 9, 10, 11)
     assert 8 not in _OBJECTIVE_SCORERS and 8 not in SUPPORTED_OBJECTIVE_VERSIONS
     assert tuple(sorted(_OBJECTIVE_SCORERS)) == SUPPORTED_OBJECTIVE_VERSIONS
 
@@ -94,7 +95,9 @@ def test_v8_key_set_is_v4_minus_load_plus_the_extras():
     assert "load" not in V8_ALL_KEYS and "load" not in V8_DEFAULT_WEIGHTS
     assert set(V8_ALL_KEYS) == set(V8_WEIGHTED_KEYS) | {
         "penalty", "total", "n_nan", "n_in_band", "di_estimated",
-        "lfp20_hz", "lfp50_hz", "rez_min_from_fx", "f11_hz", "loaded_hi_hz", "gate_failed"}
+        "lfp20_hz", "lfp50_hz", "rez_min_from_fx", "f11_hz", "loaded_hi_hz", "gate_failed",
+        # H12 (2026-11-16, commit 4db14538) added oa_excess_raw to the shared v7 diagnostic keys.
+        "oa_excess_raw"}
 
 
 def test_params_require_every_tolerance_and_reject_bad_values():

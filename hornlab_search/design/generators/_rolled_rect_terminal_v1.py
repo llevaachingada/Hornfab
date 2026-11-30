@@ -1,4 +1,4 @@
-﻿"""H-only terminal roll-onset / C-return law for the rolled rectangular body (v1).
+"""H-only terminal roll-onset / C-return law for the rolled rectangular body (v1).
 
 New versioned kernel: the frozen parent and the existing CD wall-angle kernel are untouched.
 The law rewrites only the H meridian's terminal section (forward station to lip) as an explicit

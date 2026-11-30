@@ -271,6 +271,8 @@ function normalizeAcoustics(payload) {
     angles,
     polarH,
     polarV,
+    polarD45: Array.isArray(source.polar_d45) ? source.polar_d45 : null,
+    anglesD45: finiteArray(source.angles_d45),
     profile: source.profile ?? payload.profile ?? null,
     params: source.params ?? payload.params ?? null,
     scoreWindow,
@@ -972,6 +974,9 @@ function renderAcousticCards(state) {
   if (ac.polarV && ac.angles.length) {
     cards.push(chartCard("iso_v", "Isobar map — vertical", "Level relative to on-axis, 3 dB bands. Coverage guides follow the recorded target."));
   }
+  if (ac.polarD45 && ac.anglesD45.length) {
+    cards.push(chartCard("iso_d45", "Isobar map — 45° diagonal", "Stored balloon slice, relative to on-axis. Diagnostic only; no H/V coverage guides."));
+  }
   if (ac.polarH && ac.angles.length) cards.push(chartCard("polar_h", "Horizontal cuts", "Directional level by angle and frequency."));
   if (ac.polarV && ac.angles.length) cards.push(chartCard("polar_v", "Vertical cuts", "Directional level by angle and frequency."));
   if (ac.onAxis.some(v => v != null)) cards.push(chartCard("on_axis", "On-axis response", "Measured on-axis response, normalised per the stored artifact."));
@@ -1255,13 +1260,15 @@ function drawDI(svg, ac, target) {
 
 function drawIsobar(svg, ac, target, plane) {
   if (!svg || !ac) return false;
-  const rows = plane === "h" ? ac.polarH : ac.polarV;
-  if (!rows || !ac.angles.length || ac.freqs.length < 2) return false;
-  const deg = plane === "h" ? target?.hDeg : target?.vDeg;
-  const lo = plane === "h" ? target?.loH : target?.loV;
+  const diagonal = plane === "d45";
+  const rows = diagonal ? ac.polarD45 : (plane === "h" ? ac.polarH : ac.polarV);
+  const angles = diagonal ? ac.anglesD45 : ac.angles;
+  if (!rows || !angles.length || ac.freqs.length < 2) return false;
+  const deg = diagonal ? undefined : (plane === "h" ? target?.hDeg : target?.vDeg);
+  const lo = diagonal ? undefined : (plane === "h" ? target?.loH : target?.loV);
   const xlim = target?.bandLo != null && target?.bandHi != null ? [target.bandLo, target.bandHi] : undefined;
-  isobarMap(svg, rows, ac.angles, ac.freqs, {
-    H: 300, title: plane === "h" ? "Horizontal" : "Vertical", legend: true,
+  isobarMap(svg, rows, angles, ac.freqs, {
+    H: 300, title: diagonal ? "45° diagonal" : (plane === "h" ? "Horizontal" : "Vertical"), legend: true,
     f0: target?.f0 ?? undefined, target: deg ?? undefined, targetLoHz: lo ?? undefined, xlim,
   });
   return true;
@@ -1283,6 +1290,7 @@ function drawAcousticCharts(state) {
   drawBw(find("bw"), ac, target);
   drawIsobar(find("iso_h"), ac, target, "h");
   drawIsobar(find("iso_v"), ac, target, "v");
+  drawIsobar(find("iso_d45"), ac, target, "d45");
   drawPolar(find("polar_h"), ac, "h");
   drawPolar(find("polar_v"), ac, "v");
   drawLine(find("on_axis"), ac, "on_axis", "on-axis (dB)", "On-axis response against frequency");

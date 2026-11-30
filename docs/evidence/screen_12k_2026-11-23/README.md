@@ -1,5 +1,10 @@
 # SCREEN at 12 kHz — high-frequency screening policy (2026-11-23)
 
+> **Data location (moved 2026-11-28):** the raw `experiment/` folder (427 MB: cache, dataset, runs,
+> configs) now lives at `runs/_archive/screen_12k_2026-11-23_experiment/` (gitignored, canonical
+> checkout only). Paths below that say `experiment/...` refer to that folder.
+
+
 Status: **complete (2026-11-24).** 24 designs × 7 arms = 162 evaluations (161 ok, 1 solve-timeout),
 plus epw 5/6/8 on 4 designs. **Outcome: no default change** — see `ADOPTION_DECISION.md` and
 `HANDBACK.md`; measured tables in `GPU_BENCHMARK.csv`, `SCREEN_RANKING.csv`, `HF_FAILURES.csv`,

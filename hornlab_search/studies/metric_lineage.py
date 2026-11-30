@@ -1,4 +1,4 @@
-﻿"""Promote a published metric refit snapshot into a child study (adaptive continuation).
+"""Promote a published metric refit snapshot into a child study (adaptive continuation).
 
 The canary/refit ledger is append-only per study and the run-package binding is one package per
 study revision.  An adaptive tranche must therefore continue in a *child study* whose base

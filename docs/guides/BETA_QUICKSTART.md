@@ -4,15 +4,48 @@ For beta testers on a Windows machine with an NVIDIA GPU (measured on an 8 GB RT
 command runs from the repository root with the project interpreter. Allow about one hour for
 the first full loop.
 
-## 0. Check the machine (1 minute, no GPU work)
+## First launch / update (no solve required)
+
+This is a historical beta workflow, not the current scoring or GPU-capacity specification.
+For current work see [Start here](../START_HERE.md), [active state](../ACTIVE_STATE.md)
+and the [scoring reference](../knowledge/SCORING_REFERENCE.md).
+
+For a new Windows checkout (Git and Python 3.12 installed):
+
+```powershell
+git clone https://github.com/llevaachingada/Hornfab.git hornlab-search
+Set-Location hornlab-search
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,crosscheck]"
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\hornlab-search.exe --help
+.\.venv\Scripts\hornlab-search.exe gui
+```
+
+For an existing checkout, first run `git status --short --branch`.
+If it is clean and on `main`, run `git pull --ff-only origin main`, then repeat the pip
+install and check commands above. If the fast-forward is refused, preserve local work
+and ask the integrator; do not reset, clean or force-pull.
+
+The GUI opens at http://127.0.0.1:8765. If the port is already in use, use
+`.\.venv\Scripts\hornlab-search.exe gui --port 8766`.
+A fresh checkout has no private run history by default. Existing runs, solve caches and
+datasets are independent of Git; do not download or overwrite them just to launch the GUI.
+For the optional Bayesian or CAD workflows, install the corresponding extras
+(`bayes` or `cad`) in the project environment when needed. On another OS, use its
+venv interpreter/entry point rather than the Windows Scripts paths; that installation
+must be validated separately.
+
+## 0. Check the machine (before a solve)
 
 ```powershell
 .\.venv\Scripts\hornlab-search.exe doctor
 ```
 
-Expect `doctor OK: 11 checks, 0 failed` (the last one is free disk space). If `gpu-hygiene` reports BEAT hosts
-alive, clear them with `.\.venv\Scripts\hornlab-search.exe gpu-clean` (it kills only this project's Julia / BEAT
-worker hosts and refuses while another GPU job is running).
+Read the reported checks rather than relying on an old fixed count. GPU/Julia checks matter
+for the CUDA solve path; a failed GPU check does not necessarily prevent opening the GUI
+or reading existing results. Do not run GPU cleanup while an agent or user has active jobs.
+Only the owner of the idle solver lane should decide whether stale workers need cleanup.
 
 ## 0a. Or use the browser GUI
 
@@ -45,7 +78,7 @@ skipped with the reason. Results: `runs\campaign_<time>\leaderboard.md`; each fa
 
 Typologies available: conical, exponential, hyperbolic-exponential (hypex), tractrix, OSSE meridian (classical);
 OSSE-H × hypex-V, OSSE-H × tractrix-V, convex blends, perturbed OSSE / tractrix (hybrids); OSSE, R-OSSE, ICW,
-FREEFORM (Magnus's families). Le Cléac'h is disabled until a verifiable published construction is available.
+FREEFORM (Magnus's families). Use the current catalog and family cards for availability; this list is historical.
 Adding a typology run is a new YAML in `examples/typologies/` plus a catalog line.
 
 ## 1. Describe the horn you want
@@ -115,6 +148,9 @@ Writes closed STEP solids in millimetres (full horn, throat open) to `runs\<dir>
 driver flange and mounting in CAD; the solver did not model them.
 
 ## What to send back
+
+The timings, frequency limits and feature exclusions below are historical (October 2026).
+They are not current safety limits; verify the chosen brief, mesh settings and solver capability.
 
 The run directory name, `report.html`, your config, and a note on anything that surprised you.
 Known limits: no woofer entry ports, no room or baffle, searches stop at 5.5 kHz on 8 GB cards (finalists can be

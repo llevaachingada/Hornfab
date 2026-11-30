@@ -1,5 +1,10 @@
 # Docs index — topic catalog
 
+## 2026-11-30 - collaborator candidate
+
+- [Collaborator handoff](guides/COLLABORATOR_HANDOFF_2026-11-30.md): branch, setup, included/excluded changes and data boundaries.
+- [Acoustic field GUI beta](plan/ACOUSTIC_FIELDS_GUI_HANDOFF_2026-11-29.md): integration evidence and outstanding gates.
+
 [Directional-sculpt program plan](plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md) — owner brief 2026-11-29 mapped to phases, parents P1–P6, campaigns A–E, ledger and ticket list; [orchestrator runbook](research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md) — how to run one throat wave.
 [HF 10 kHz screen proposal](plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) — owner decision: 10 kHz screen as a new v11 brief variant + HF band floor (detection is not demotion).
 [RX free-standing research + continuation review](research/typologies/rx_freestanding_2026-11-28/START_HERE.md) — AudioHorn RX target, cross-wavefront research, field-diagnostics spec, 2026-11-28 continuation order (05_).
@@ -66,6 +71,11 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [sculpted_rosse_crowe.md](knowledge/typologies/sculpted_rosse_crowe.md) — Sculpted R-OSSE meridians / Crowe-inspired sections. **CURRENT**
 - [throat_sculpt.md](knowledge/typologies/throat_sculpt.md) — Throat sculpt (directional throat constriction / angular slot). **REFERENCE**
 - [directional_sculpt_rx.md](knowledge/typologies/directional_sculpt_rx.md) — RX-style free-standing directional sculpt (per-azimuth R-OSSE laws, outward V relief, rounded return): construction, matched screens, mesh convergence, 4–12 kHz sweep, lessons for HF throat sculpts. **REFERENCE**
+- [BLD-landscape parents (T1)](evidence/directional_sculpt_bld_landscape_2026-11-29/README.md) — L0–L4 BLD parent bank + authority report (L0 = R4_entry byte-identical; coupled constriction–coverage law is the missing element). **CURRENT**
+- [Throat wave 1](evidence/directional_sculpt_throat_bank_2026-11-29_wave1/README.md) — 8 variants: all V-channel arms carry the 8482 Hz neck node (fail G1,G3,G4,G5); `H_only_r10p5` node-free, fails only G3 by 0.1°; 0 CANDIDATE. **CURRENT**
+- [Directional parent baselines](../examples/typologies/directional_parents_2026-11-29/parents.yaml) — P1 E6_replay / P5 RX10c / P6 RX28_E6 parent baseline bank (multi-parent infra, `tests/test_directional_multiparent.py`). **CURRENT**
+- [Directional-throat BO readiness](evidence/directional_throat_bo_readiness_2026-11-29/README.md) — CMA→BO intake gates on saved rows; blockers B1 (config-scoped cohort) + B2 (no family pool sampler), minimal fixes proposed. **CURRENT**
+- [16 kHz tier proposal](plan/HF16K_TIER_PROPOSAL_2026-11-29.md) — owner decision: DOF cap, solve identity and the 8–16 kHz 1/12-octave list for a half-model 16 kHz tier; CPU mesh table incl. refusals (`scratch/hf16k_tier_2026-11-29/`). **CURRENT**
 
 ## Search & BO
 
