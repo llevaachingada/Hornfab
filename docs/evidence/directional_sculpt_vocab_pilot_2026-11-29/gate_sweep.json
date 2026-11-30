@@ -1,0 +1,245 @@
+{
+ "thresholds": {
+  "S1_dJ": -0.1,
+  "G1_node_hz": 10000.0,
+  "G2_gain_deg": 2.0,
+  "G3_beam_deg": 3.0,
+  "G4_di_db": 0.5,
+  "G5_axis_db": 1.5,
+  "gain_band_hz": [
+   5300.0,
+   7500.0
+  ],
+  "beam_band_hz": [
+   8000.0,
+   10000.0
+  ],
+  "axis_band_hz": [
+   4000.0,
+   10000.0
+  ]
+ },
+ "reference": "runs\\directional_sculpt_hf_sweep_2026-11-28\\E6_replay__epw10_ts0.75",
+ "cases": {
+  "STUDY_vw_ff_m0p6_r0__epw10_ts1": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": false,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 0.8405245936536829,
+    "gain_deg": 3.215202561484098,
+    "beam_min_h_deg": 52.501668817703575,
+    "beam_min_v_deg": 32.364751128116495,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.654221897149007,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.473953840877158
+   },
+   "verdict": "fail G3,G4"
+  },
+  "vw_aw60__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 0.28342264802088124,
+    "gain_deg": 7.923693603660048,
+    "beam_min_h_deg": 56.035945906952534,
+    "beam_min_v_deg": 31.99867719805122,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.416630727684847,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.8348536592669831
+   },
+   "verdict": "CANDIDATE"
+  },
+  "vw_aw60__epw8": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 0.2577468435375323,
+    "gain_deg": 7.874734020716794,
+    "beam_min_h_deg": 56.03929479388246,
+    "beam_min_v_deg": 31.950417311124042,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.422171068903772,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.8239117012764012
+   },
+   "verdict": "CANDIDATE"
+  },
+  "vw_ext_body__epw10_ts1": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": false,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": 10088.96,
+    "worst_neck_db": -3.360143159712102,
+    "gain_deg": 3.407108732971942,
+    "beam_min_h_deg": 50.9548022419776,
+    "beam_min_v_deg": 32.42030893456403,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.765593997214022,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.4580343147948298
+   },
+   "verdict": "fail G3,G4"
+  },
+  "vw_ext_mid__epw10_ts1": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": false,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": 10088.96,
+    "worst_neck_db": -3.350016686408125,
+    "gain_deg": 3.8497880061383754,
+    "beam_min_h_deg": 50.73670308661232,
+    "beam_min_v_deg": 32.04683087839928,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.793584016375448,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.5076037170115058
+   },
+   "verdict": "fail G3,G4"
+  },
+  "vw_ff_m0p6_r45__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 0.4886730496989671,
+    "gain_deg": 4.6010117543347135,
+    "beam_min_h_deg": 55.10492785165039,
+    "beam_min_v_deg": 32.21955215662788,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.442547015597896,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.4871013730030427
+   },
+   "verdict": "CANDIDATE"
+  },
+  "vw_ff_m0p6_r45__epw8": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 0.4470584989155242,
+    "gain_deg": 4.588913624581146,
+    "beam_min_h_deg": 55.05614825465426,
+    "beam_min_v_deg": 32.18203905690835,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.45567318467766,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.4810309376398578
+   },
+   "verdict": "CANDIDATE"
+  },
+  "vw_ff_p0p6_r0__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 0.4076721598366362,
+    "gain_deg": 3.851590537606846,
+    "beam_min_h_deg": 55.80095883728042,
+    "beam_min_v_deg": 32.10093820667986,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.398020583996217,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.44137713673929113
+   },
+   "verdict": "CANDIDATE"
+  },
+  "vw_ff_p0p6_r0__epw8": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 0.40930899547417,
+    "gain_deg": 3.8088242558292578,
+    "beam_min_h_deg": 55.730004352267855,
+    "beam_min_v_deg": 32.02597473573559,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.415738949292628,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.433599088232441
+   },
+   "verdict": "CANDIDATE"
+  },
+  "vw_ff_p0p6_r45__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 0.9895024282973068,
+    "gain_deg": 2.4186447619322635,
+    "beam_min_h_deg": 53.544562127160916,
+    "beam_min_v_deg": 32.210036417969675,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.6003216733946,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.4916744788070986
+   },
+   "verdict": "fail G3"
+  }
+ }
+}

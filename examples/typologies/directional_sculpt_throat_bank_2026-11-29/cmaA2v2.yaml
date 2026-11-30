@@ -1,0 +1,360 @@
+# Wave cmaA2v2: CMA finalists exported by tools/geometry/directional_cma_to_wave.py
+schema: directional-sculpt-throat-bank-v1
+parent:
+  bank: examples/typologies/directional_sculpt_v3_2026-11-28/bank.yaml
+  case: E6_replay
+  reference: runs/directional_sculpt_v3_2026-11-28_r2/E6_replay
+variants:
+- id: cma_b5869a_e42
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 37.3453990898
+    - 73.3453990898
+    radius_mm: 11.6172387144
+    curvature_per_mm: 0.0172263102
+    end_offset_mm: 0.0
+    angular_width_deg: 53.6071964143
+  h_soften:
+    amp: 0.4796258406
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+    follow_waist: true
+    z_ref_mm: null
+  h_tail: null
+  h_extension:
+    amp_mm: 0.026510827
+    on_mm: 70.0
+    peak_mm: 100.0
+    end_mm: 160.0
+  diagonal:
+    amp_mm: -1.8047211417
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  v_waist: null
+  fourfold:
+    amp_mm: 0.1945059009
+    rot_deg: 3.3736143573
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  extent: null
+  area_match: null
+  note: 'CMA 20261130T011645Z-screen-b5869a eval 42 J 7.0921 knobs {''g_dt2_h_radius_mm'': 11.6172387144, ''g_dt2_h_waist_z_mm'': 37.3453990898, ''g_dt2_h_curv_per_mm'':
+    0.0172263102, ''g_dt2_h_width_deg'': 53.6071964143, ''g_dt2_soften_amp'': 0.4796258406, ''g_dt2_diag_amp_mm'': -1.8047211417, ''g_dt2_ext_amp_mm'': 0.026510827,
+    ''g_dt2_four_amp_mm'': 0.1945059009, ''g_dt2_four_rot_deg'': 3.3736143573}'
+- id: cma_b5869a_e44
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 35.6279179246
+    - 71.6279179246
+    radius_mm: 12.0396363691
+    curvature_per_mm: 0.0162068641
+    end_offset_mm: 0.0
+    angular_width_deg: 53.1968755619
+  h_soften:
+    amp: 0.5042697797
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+    follow_waist: true
+    z_ref_mm: null
+  h_tail: null
+  h_extension:
+    amp_mm: 0.0205317064
+    on_mm: 70.0
+    peak_mm: 100.0
+    end_mm: 160.0
+  diagonal:
+    amp_mm: -2.4723911102
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  v_waist: null
+  fourfold:
+    amp_mm: 0.3506830269
+    rot_deg: 4.6535255008
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  extent: null
+  area_match: null
+  note: 'CMA 20261130T011645Z-screen-b5869a eval 44 J 7.0999 knobs {''g_dt2_h_radius_mm'': 12.0396363691, ''g_dt2_h_waist_z_mm'': 35.6279179246, ''g_dt2_h_curv_per_mm'':
+    0.0162068641, ''g_dt2_h_width_deg'': 53.1968755619, ''g_dt2_soften_amp'': 0.5042697797, ''g_dt2_diag_amp_mm'': -2.4723911102, ''g_dt2_ext_amp_mm'': 0.0205317064,
+    ''g_dt2_four_amp_mm'': 0.3506830269, ''g_dt2_four_rot_deg'': 4.6535255008}'
+- id: cma_b5869a_e12
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 37.3617728924
+    - 73.3617728924
+    radius_mm: 12.2508805968
+    curvature_per_mm: 0.0084692522
+    end_offset_mm: 0.0
+    angular_width_deg: 40.1095374459
+  h_soften:
+    amp: 0.4796107896
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+    follow_waist: true
+    z_ref_mm: null
+  h_tail: null
+  h_extension:
+    amp_mm: 0.1299680911
+    on_mm: 70.0
+    peak_mm: 100.0
+    end_mm: 160.0
+  diagonal:
+    amp_mm: -2.7706747715
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  v_waist: null
+  fourfold:
+    amp_mm: 0.0665929864
+    rot_deg: 0.8410141095
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  extent: null
+  area_match: null
+  note: 'CMA 20261130T011645Z-screen-b5869a eval 12 J 7.1045 knobs {''g_dt2_h_radius_mm'': 12.2508805968, ''g_dt2_h_waist_z_mm'': 37.3617728924, ''g_dt2_h_curv_per_mm'':
+    0.0084692522, ''g_dt2_h_width_deg'': 40.1095374459, ''g_dt2_soften_amp'': 0.4796107896, ''g_dt2_diag_amp_mm'': -2.7706747715, ''g_dt2_ext_amp_mm'': 0.1299680911,
+    ''g_dt2_four_amp_mm'': 0.0665929864, ''g_dt2_four_rot_deg'': 0.8410141095}'
+- id: cma_b5869a_e39
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 36.6109536406
+    - 72.6109536406
+    radius_mm: 10.8141056277
+    curvature_per_mm: 0.0069559462
+    end_offset_mm: 0.0
+    angular_width_deg: 46.8345163309
+  h_soften:
+    amp: 0.433725305
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+    follow_waist: true
+    z_ref_mm: null
+  h_tail: null
+  h_extension:
+    amp_mm: 0.1595941751
+    on_mm: 70.0
+    peak_mm: 100.0
+    end_mm: 160.0
+  diagonal:
+    amp_mm: -2.1128507059
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  v_waist: null
+  fourfold:
+    amp_mm: 0.2389856998
+    rot_deg: 4.135669143
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  extent: null
+  area_match: null
+  note: 'CMA 20261130T011645Z-screen-b5869a eval 39 J 7.1217 knobs {''g_dt2_h_radius_mm'': 10.8141056277, ''g_dt2_h_waist_z_mm'': 36.6109536406, ''g_dt2_h_curv_per_mm'':
+    0.0069559462, ''g_dt2_h_width_deg'': 46.8345163309, ''g_dt2_soften_amp'': 0.433725305, ''g_dt2_diag_amp_mm'': -2.1128507059, ''g_dt2_ext_amp_mm'': 0.1595941751,
+    ''g_dt2_four_amp_mm'': 0.2389856998, ''g_dt2_four_rot_deg'': 4.135669143}'
+- id: cma_8d3da4_e25
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 28.3952193906
+    - 64.3952193906
+    radius_mm: 10.4734268982
+    curvature_per_mm: 0.011841341
+    end_offset_mm: 0.0
+    angular_width_deg: 43.2322104396
+  h_soften:
+    amp: 0.4011589791
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+    follow_waist: true
+    z_ref_mm: null
+  h_tail: null
+  h_extension:
+    amp_mm: 0.0648325897
+    on_mm: 70.0
+    peak_mm: 100.0
+    end_mm: 160.0
+  diagonal:
+    amp_mm: -1.4101622024
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  v_waist: null
+  fourfold:
+    amp_mm: 0.0617898395
+    rot_deg: 6.9627217317
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  extent: null
+  area_match: null
+  note: 'CMA 20261130T015355Z-screen-8d3da4 eval 25 J 7.3517 knobs {''g_dt2_h_radius_mm'': 10.4734268982, ''g_dt2_h_waist_z_mm'': 28.3952193906, ''g_dt2_h_curv_per_mm'':
+    0.011841341, ''g_dt2_h_width_deg'': 43.2322104396, ''g_dt2_soften_amp'': 0.4011589791, ''g_dt2_diag_amp_mm'': -1.4101622024, ''g_dt2_ext_amp_mm'': 0.0648325897,
+    ''g_dt2_four_amp_mm'': 0.0617898395, ''g_dt2_four_rot_deg'': 6.9627217317}'
+- id: cma_8d3da4_e38
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 44.4964736538
+    - 80.4964736538
+    radius_mm: 11.0742567412
+    curvature_per_mm: 0.0093747843
+    end_offset_mm: 0.0
+    angular_width_deg: 43.2858792642
+  h_soften:
+    amp: 0.3384197087
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+    follow_waist: true
+    z_ref_mm: null
+  h_tail: null
+  h_extension:
+    amp_mm: 0.0083864609
+    on_mm: 70.0
+    peak_mm: 100.0
+    end_mm: 160.0
+  diagonal:
+    amp_mm: -1.8057887657
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  v_waist: null
+  fourfold:
+    amp_mm: 0.273455489
+    rot_deg: 8.7099266895
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  extent: null
+  area_match: null
+  note: 'CMA 20261130T015355Z-screen-8d3da4 eval 38 J 7.3616 knobs {''g_dt2_h_radius_mm'': 11.0742567412, ''g_dt2_h_waist_z_mm'': 44.4964736538, ''g_dt2_h_curv_per_mm'':
+    0.0093747843, ''g_dt2_h_width_deg'': 43.2858792642, ''g_dt2_soften_amp'': 0.3384197087, ''g_dt2_diag_amp_mm'': -1.8057887657, ''g_dt2_ext_amp_mm'': 0.0083864609,
+    ''g_dt2_four_amp_mm'': 0.273455489, ''g_dt2_four_rot_deg'': 8.7099266895}'
+- id: cma_8d3da4_e35
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 39.6120711548
+    - 75.61207115479999
+    radius_mm: 11.2634444068
+    curvature_per_mm: 0.0177533701
+    end_offset_mm: 0.0
+    angular_width_deg: 44.6365698239
+  h_soften:
+    amp: 0.4567010669
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+    follow_waist: true
+    z_ref_mm: null
+  h_tail: null
+  h_extension:
+    amp_mm: 0.207434005
+    on_mm: 70.0
+    peak_mm: 100.0
+    end_mm: 160.0
+  diagonal:
+    amp_mm: -0.7902950547
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  v_waist: null
+  fourfold:
+    amp_mm: 0.1328527922
+    rot_deg: 2.6329796529
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  extent: null
+  area_match: null
+  note: 'CMA 20261130T015355Z-screen-8d3da4 eval 35 J 7.4409 knobs {''g_dt2_h_radius_mm'': 11.2634444068, ''g_dt2_h_waist_z_mm'': 39.6120711548, ''g_dt2_h_curv_per_mm'':
+    0.0177533701, ''g_dt2_h_width_deg'': 44.6365698239, ''g_dt2_soften_amp'': 0.4567010669, ''g_dt2_diag_amp_mm'': -0.7902950547, ''g_dt2_ext_amp_mm'': 0.207434005,
+    ''g_dt2_four_amp_mm'': 0.1328527922, ''g_dt2_four_rot_deg'': 2.6329796529}'
+- id: cma_8d3da4_e40
+  v_channel: null
+  h_waist:
+    knots_mm:
+    - 8.0
+    - 34.1598237759
+    - 70.15982377590001
+    radius_mm: 10.5546660811
+    curvature_per_mm: 0.0129906311
+    end_offset_mm: 0.0
+    angular_width_deg: 44.0298333986
+  h_soften:
+    amp: 0.5054384895
+    on_mm: 8.0
+    rise_mm: 21.0
+    off_mm: 43.0
+    fall_mm: 25.0
+    follow_waist: true
+    z_ref_mm: null
+  h_tail: null
+  h_extension:
+    amp_mm: 0.7103377714
+    on_mm: 70.0
+    peak_mm: 100.0
+    end_mm: 160.0
+  diagonal:
+    amp_mm: -0.6558845813
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  v_waist: null
+  fourfold:
+    amp_mm: 0.3354673066
+    rot_deg: 3.5873263933
+    width_deg: 20.0
+    on_mm: 10.0
+    peak_mm: 40.0
+    end_mm: 90.0
+  extent: null
+  area_match: null
+  note: 'CMA 20261130T015355Z-screen-8d3da4 eval 40 J 7.4459 knobs {''g_dt2_h_radius_mm'': 10.5546660811, ''g_dt2_h_waist_z_mm'': 34.1598237759, ''g_dt2_h_curv_per_mm'':
+    0.0129906311, ''g_dt2_h_width_deg'': 44.0298333986, ''g_dt2_soften_amp'': 0.5054384895, ''g_dt2_diag_amp_mm'': -0.6558845813, ''g_dt2_ext_amp_mm'': 0.7103377714,
+    ''g_dt2_four_amp_mm'': 0.3354673066, ''g_dt2_four_rot_deg'': 3.5873263933}'
+kernel: v2

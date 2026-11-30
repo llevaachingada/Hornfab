@@ -12,7 +12,7 @@
 - NOTE: `directional_wave_queue` skips a case whose output `result.json` exists even when `status: failed` (a failed attempt blocks re-queue until the stale result/case dir is moved aside); cost two hygiene retries on `ds_vchannel_sweep` before `ds_vchannel_sweep3` solved.
 - RESOLVED: `rows_bb_v1` digest coupling (2026-11-28 OPEN). Dispatch lists moved to `family_registry.py`; older digests are accepted only via the replay allow-list (195/195 byte-identical). **Rule: after any edit to grid.py/profiles.py/throat_hv.py run `python -m tools.geometry.rows_bb_replay_parity --write-allowlist`.**
 - OPEN (pre-existing, not this lane): `tests/test_design_generated.py::test_failure_marker_replays_without_counting` and `::test_failure_marker_is_ignored_after_a_library_change` fail with an `invalid_envelope` vs `invalid_geometry` label mismatch. They fail identically on the pre-refactor code.
-- OPEN (owner): 10 kHz screen identity + HF band floor (`docs/plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md`). Until decided, CMA/BO optimize the 8 kHz J, which rewarded the V-channel neck trap; the lane gates G1–G5 are mandatory.
+- DECIDED then REDIRECTED (owner 2026-11-29 ~18:00–18:20 chat): the 10 kHz/HF-floor screen identity was decided as "HF floor as constraint", but the owner then paused that implementation ("don't know about this, stop" → WP8 cancelled uncommitted) and redirected: "skip to actually running these on the optimizer without so many constraints and parameters locked" → **campaign `A2_v2`** on the registered `directional_throat_v2` family: 9 searched knobs (radius 8.0–13.5, waist z 15–90, curv 0.002–0.05, angular width 25–75°, soften amp 0–0.9 with waist-following windows, diagonal ±4, extension 0–3, fourfold ±1 mm rot 0–45), V-side terms stay null (D-1), brief unchanged (v11), gates still select finalists. The hf10-constraint work stays parked in `WP8_hf_floor_constraint.md` for a later owner call.
 - OPEN (owner): 16 kHz tier / DOF cap (WP5); P6 RX28 parent needs a 1-inch brief.
 - OPEN: the production CMA mesh has no 0.5× throat refinement (EPW 8 is used instead); CMA J is not equal to lane-screen J.
 - OPEN: GUI "Pause" (graceful, after the current eval) + "Resume" buttons. WP7 waits for the GUI lane's uncommitted field-viewer files.
@@ -4474,3 +4474,5 @@ Local-only, added 2026-11-13 (**bo-study-v1.1 pushed; cloud completion kickoff i
 
 
 
+
+- UPDATE (BO intake, 2026-11-29 ~16:30): B1 solved organically - the s1 cohort reached 124 valid rows (resume +60) and preflight_arms now returns ready: true, n_eligible 124. B2 (no candidate-pool sampler for g_dst_* families: pool_exhausted) remains the owner-blocked piece; no BO study can run until it is decided. Tranche-3 box (radius 8.0-13.5, z 15-90, curv 0.002-0.05, diag +/-4) needed sigma0 0.117 (preflight: sigma0 0.25 was 3-6x the basin, expected in-basin hits 0.68 -> 5.93 of 40).
