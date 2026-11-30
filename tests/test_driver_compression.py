@@ -310,3 +310,55 @@ def test_breakup_area_law_lowers_the_level_and_keeps_energy():
             assert np.array_equal(value, other), key
         else:
             assert value == other, key
+
+
+# --- additive complex/power outputs (2026-11-27, WP3; existing keys must not move) ---------------
+
+ADDITIVE_KEYS = ("throat_velocity_mps_complex", "throat_volume_velocity_m3s", "current_a_rms_complex",
+                 "diaphragm_velocity_mps_complex", "p_axis_pa", "electrical_power_w",
+                 "apparent_power_va", "power_factor", "coupling_assumptions")
+
+
+def test_additive_complex_outputs_preserve_existing_magnitudes():
+    d = CompressionDriver.from_dict(BASE)
+    f = np.geomspace(300, 8000, 25)
+    resp = fake_response(f, 0.8 - 0.2j, 0.01)
+    out = drive(d, resp, volts_rms=2.83)
+    for key in ADDITIVE_KEYS:
+        assert key in out
+    # the old magnitudes are reproduced exactly by the new complex quantities
+    np.testing.assert_allclose(np.abs(out["throat_velocity_mps_complex"]),
+                               out["throat_velocity_mps"], rtol=0.0, atol=1e-15)
+    np.testing.assert_allclose(np.abs(out["throat_volume_velocity_m3s"]),
+                               out["throat_velocity_mps"] * out["throat_area_m2"],
+                               rtol=0.0, atol=1e-18)
+    w = 2.0 * np.pi * f
+    np.testing.assert_allclose(np.abs(out["diaphragm_velocity_mps_complex"]),
+                               out["excursion_mm_peak"] * 1e-3 * w / math.sqrt(2.0),
+                               rtol=0.0, atol=1e-15)
+    np.testing.assert_allclose(20.0 * np.log10(np.abs(out["p_axis_pa"]) / REF_P),
+                               out["spl_onaxis_db"], rtol=0.0, atol=1e-10)
+    i = out["current_a_rms_complex"]
+    np.testing.assert_allclose(out["electrical_power_w"], np.real(2.83 * np.conj(i)),
+                               rtol=0.0, atol=1e-15)
+    np.testing.assert_allclose(out["apparent_power_va"], np.abs(2.83 * np.conj(i)),
+                               rtol=0.0, atol=1e-15)
+    np.testing.assert_allclose(out["power_factor"],
+                               out["electrical_power_w"] / out["apparent_power_va"],
+                               rtol=0.0, atol=1e-15)
+    assert out["coupling_assumptions"]["pressure_phase_available"] is True
+    assert out["coupling_assumptions"]["cap_area_used_as_port_area"] is False
+
+
+def test_complex_pressure_is_none_without_p_h_but_spl_is_unchanged():
+    d = CompressionDriver.from_dict(BASE)
+    f = np.geomspace(300, 8000, 25)
+    phased = fake_response(f, 0.8 - 0.2j, 0.01)
+    mag_only = fake_response(f, 0.8 - 0.2j, 0.01)
+    mag_only.p_h = None
+    mag_only.p_v = None
+    a, b = drive(d, phased), drive(d, mag_only)
+    np.testing.assert_allclose(a["spl_onaxis_db"], b["spl_onaxis_db"], rtol=0.0, atol=1e-12)
+    assert b["p_axis_pa"] is None
+    assert b["coupling_assumptions"]["pressure_phase_available"] is False
+    assert b["coupling_assumptions"]["pressure_phase_reason"]

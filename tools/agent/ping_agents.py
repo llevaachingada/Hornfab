@@ -29,16 +29,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 CONTAINER = REPO.parent
 
-HORNLAB_SKILLS = [
-    "hornlab-acoustic-grounding",
-    "hornlab-evidence",
-    "hornlab-gpu-job",
-    "hornlab-night-queue",
-    "hornlab-render",
-    "hornlab-search-economy",
-    "hornlab-shape-check",
-    "hornlab-typology-research",
-]
+# Every skill in the single source (.claude/skills, mirrored to .agents/skills by sync_skills.py);
+# derived, not hard-coded, so a new skill is checked the day it lands.
+HORNLAB_SKILLS = sorted(p.name for p in (REPO / ".claude" / "skills").iterdir()
+                        if (p / "SKILL.md").is_file())
 
 RBASSIST_SKILLS = [
     "rbassist-cloud-desktop-clickthrough",
@@ -85,14 +79,15 @@ def parse_first_json(text: str):
     start = text.find("{")
     if start < 0:
         raise ValueError("no JSON object in output")
-    return json.loads(text[start:])
+    # raw_decode: OpenCode 1.17 prints log/trailer text after the JSON ("Extra data" otherwise).
+    return json.JSONDecoder().raw_decode(text[start:])[0]
 
 
 def parse_skills(text: str) -> list[str]:
     start = text.find("[")
     if start < 0:
         return []
-    return sorted(s["name"] for s in json.loads(text[start:]))
+    return sorted(s["name"] for s in json.JSONDecoder().raw_decode(text[start:])[0])
 
 
 RESULTS: list[tuple[str, bool, str]] = []
@@ -116,7 +111,7 @@ def static_checks() -> None:
             continue
         missing = [s for s in HORNLAB_SKILLS if s not in names]
         check(
-            f"{label}: all 8 hornlab skills discoverable",
+            f"{label}: all {len(HORNLAB_SKILLS)} hornlab skills discoverable",
             not missing,
             f"{len(names)} skills" if not missing else f"missing {missing}",
         )

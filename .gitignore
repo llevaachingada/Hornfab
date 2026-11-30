@@ -7,12 +7,13 @@ __pycache__/
 /cache_cpu/
 /dataset_cpu/
 /scratch/
+# root-level scratch seed files (2026-11-19); data, never committed (pre-commit also blocks them)
+/scratch_*
 *.msh
 report.html
 .pytest_cache/
+# .opencode/skills is retired: shared skills live in .agents/skills (tools/agent/sync_skills.py)
 .opencode/*
-!.opencode/skills/
-!.opencode/skills/**
 *.egg-info/
 
 # review page build outputs (regenerate with tools/review)

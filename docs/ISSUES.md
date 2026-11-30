@@ -1,5 +1,69 @@
 ﻿# ISSUES
 
+## 2026-11-30 - collaborator candidate gates
+
+- DONE in candidate: supply the missing registered sculpted R-OSSE throat provider and fixtures; portable horn asset roots; source-checkout beta GUI and diagnostic diagonal slices.
+- OPEN: candidate-specific full offline CI, clean dependency installation, data restore/trace backfill GPU parity and field convergence. New directional BO lifecycle and V3-V5 stay local; PR #75/#77 remain independent.
+- GitHub issue list was empty on audit; internal gates remain unresolved, not silently closed.
+
+## 2026-11-29 - Directional-sculpt lane, family registry, rows_bb_v1 replay
+
+- OPEN (owner): **metric-BO intake blockers (WP6 2026-11-29)**. B1: the ≥100-row floor is unreachable as specified — `study_cohort` pools by config name and `build_native_training_set` refuses other-config rows (`config_mismatch` × 75; only 49/124 admitted). B2: the candidate pool has no sampler for `g_dst_*` point-grid families (`geometry_rejected` 100 % → `pool_exhausted`; `prepare_study` refuses). Minimal fixes are spelled out in `docs/evidence/directional_throat_bo_readiness_2026-11-29/README.md` §6; both are `hornlab_search/bo`/`studies` changes (study contracts — owner decision). Interim organic path: s1 resume +60 running.
+- OPEN (owner): 10 kHz screen identity + HF band floor (`docs/plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md`). Until decided, CMA/BO optimize the 8 kHz J, which rewarded the V-channel neck trap; the lane gates G1–G5 are mandatory.
+- OPEN (owner): 16 kHz tier / DOF cap (WP5); P6 RX28 parent needs a 1-inch brief.
+- OPEN (owner): h_soften amp searched + waist-relative soften windows are not expressible in `directional_throat_v1` (KNOBS list; absolute-z windows) — now **implemented in `directional_throat_v2`** (WP4: `g_dt2_soften_amp`, `h_soften.follow_waist`, off by default, v1 bytes untouched). Remaining owner decision: whether a v2 campaign (new BO identity) searches them; v1 campaigns A/A_diag/B keep the fixed 0.48 amp.
+- OPEN: `tools/geometry/directional_wave_next.py` copies incumbents with the module-level v1 `KINDS`, so on a `kernel: v2` bank it would silently drop v2 terms when proposing the next wave. Fix (kernel-aware copy + test) before any v2-bank next-wave proposal; the vocab pilot builds/queues directly and is unaffected.
+- OPEN: the production CMA mesh has no 0.5× throat refinement (EPW 8 is used instead); CMA J is not equal to lane-screen J.
+- NOTE: budget-cap overshoot on resume — s1 ran to 49 valid rows against a cumulative cap of 40 (`budget_counts: valid`); observed on tranche1c, recorded only.
+- NOTE: `directional_wave_queue` skips a case whose output `result.json` exists even when `status: failed` (a failed attempt blocks re-queue until the stale result/case dir is moved aside); cost two hygiene retries on `ds_vchannel_sweep` before `ds_vchannel_sweep3` solved.
+- RESOLVED: `rows_bb_v1` digest coupling (2026-11-28 OPEN). Dispatch lists moved to `family_registry.py`; older digests are accepted only via the replay allow-list (195/195 byte-identical). **Rule: after any edit to grid.py/profiles.py/throat_hv.py run `python -m tools.geometry.rows_bb_replay_parity --write-allowlist`.**
+- OPEN (pre-existing, not this lane): `tests/test_design_generated.py::test_failure_marker_replays_without_counting` and `::test_failure_marker_is_ignored_after_a_library_change` fail with an `invalid_envelope` vs `invalid_geometry` label mismatch. They fail identically on the pre-refactor code.
+- DECIDED then REDIRECTED (owner 2026-11-29 ~18:00–18:20 chat): the 10 kHz/HF-floor screen identity was decided as "HF floor as constraint", but the owner then paused that implementation ("don't know about this, stop" → WP8 cancelled uncommitted) and redirected: "skip to actually running these on the optimizer without so many constraints and parameters locked" → **campaign `A2_v2`** on the registered `directional_throat_v2` family: 9 searched knobs (radius 8.0–13.5, waist z 15–90, curv 0.002–0.05, angular width 25–75°, soften amp 0–0.9 with waist-following windows, diagonal ±4, extension 0–3, fourfold ±1 mm rot 0–45), V-side terms stay null (D-1), brief unchanged (v11), gates still select finalists. The hf10-constraint work stays parked in `WP8_hf_floor_constraint.md` for a later owner call.
+- OPEN (owner): 16 kHz tier / DOF cap (WP5); P6 RX28 parent needs a 1-inch brief.
+- OPEN: the production CMA mesh has no 0.5× throat refinement (EPW 8 is used instead); CMA J is not equal to lane-screen J.
+- OPEN: GUI "Pause" (graceful, after the current eval) + "Resume" buttons. WP7 waits for the GUI lane's uncommitted field-viewer files.
+- NOTE: the mesher's mirror-plane guard refuses many fine quarter meshes (EPW 9, 11–13); the lane picks the rungs that build and never bypasses the guard.
+- Commit 2/3 (lane tools): throat-bank builder, hash-pinned screen/ladder/sweep router, night generator, gates S1/G1-G5, axis probe, ledger, CMA config + CMA->wave bridge, compare/field tools; tests.
+- Commit 3/3 (docs): RX research package + owner brief, program plan, HF 10 kHz proposal, runbook, card, skill, evidence (large binaries local only: field-plane mp4s and field_planes.npz), handoffs WP1-WP7, INDEX/CODE_MAP/AGENTS/ACTIVE_STATE/NOTES_FOR_SENIOR.
+- Pushed (owner-authorized) 2026-11-29 01:52: 6245bd82, bc70ecbe, 8b04a443; handoff marks C0 done. The branch push also carried 3 earlier local commits (fae94e99, 82c03055, ce140a67), two of which do not touch both CONTINUITY and ISSUES.
+
+## 2026-11-28 - Sculpted-throat integration review and CD backbone hardening
+
+- OPEN (integrator): `rows_bb_v1` digest hashes all of `grid.py`/`profiles.py`/`throat_hv.py`; registering `throat_sculpt_v1` or committing any dispatch edit orphans saved `rows_bb_v1` designs. Decide digest policy or replay in the same commit.
+- OPEN: throat-sculpt pilot docs (MATCHED_ACOUSTIC_PILOT.md, evidence README, 03 optimizer note) still say "running"; the complete table resolves to hold.
+- STAGED: `docs/queue/cd_backbone_xband_2026-11-28.yaml` (4 GPU solves, 2–12 kHz diagnostic); run when the GPU lane is free.
+- DONE: backbone geometry audit, loading-window audit, digest pin tests. [Evidence](evidence/cd_backbone_hardening_2026-11-28/README.md)
+
+## 2026-11-28 - Acoustic integrity: WP0–WP4 + WP6 R0
+
+- DONE: bb_h exact replay and three-policy report; additive loading/source contract (22 tests);
+  18-identity verified driver registry (46 tests); complex coupling pilot (35 tests); research-only
+  policy audit (25 tests); WP6 R0 reflection diagnostics (11 tests); verification proposal and
+  deferred lanes.
+- OPEN: dense-LF physical significance of the 896.28 Hz dip (WP5, not authorized).
+- OPEN: `UNRESOLVED` production gate semantics, additive `drive()` key approval, catalog P12
+  completeness bar, surface-cap-as-port policy, and WP5/R1/R2/WP7/WP8 authorization.
+- OPEN: plan says "15 anchors" while its annex table has 16 model rows; registry covers all 16 as
+  18 impedance variants. HD1480T 0.8 vs 1.2 kHz conflict and JBL min-XO null recorded.
+- VERIFY: scoped 153 passed; full offline `.venv` 74 failed/0 errors, all documented baseline.
+
+## 2026-11-28 - Agent tooling enforcement + CI
+- OPEN (test design): `tests/test_sculpted_rosse_generator.py` pins bit-exact float64 surface hashes
+  measured on Windows; Linux differs in the last ulp. Store rounded reference arrays (or hash values
+  rounded to 1e-9 m) so the pin holds on both platforms, then drop `measured_on_windows`.
+- NOTE: new gates `requires_local_path` / `measured_on_windows` in tests/conftest.py are environment
+  facts, not skips of behaviour; the full set runs on the owner's Windows checkout.
+
+- DONE: one skill source (`tools/agent/sync_skills.py`, `.agents/skills` mirror, `.opencode/skills`
+  retired); git hooks (`.githooks`, `tools/agent/git_gate.py`); session health (`tools/agent/repo_health.py`);
+  AGENTS.md owner amendment 2026-11-28 (session start, definition of done).
+- DONE: CI installs mesher + bayes; 14 real test failures fixed (see CONTINUITY 2026-11-28).
+- OWNER-VISIBLE: `tests/test_b8_lanes_bounded_gui.py` now allows exactly one sanctioned spawn
+  (`gui/study_jobs.py` CLI verify, b019623b); all kill/cleanup tokens still forbidden.
+- OPEN: oh-my-opencode-slim grants skills only to the orchestrator (`skills: ["*"]`); fixer/explorer/
+  designer get none - decide whether sub-agents should see `hornlab-find` / grounding skills.
+- OPEN: gui_bridge_preview rolled_es_spiral_v7 / crowe_panel_home_v7 - confirm on CI (PR #78).
+
 ## 2026-11-27 (night, 3) - Log sweep
 
 - DONE: CODE_MAP/ACTIVE_STATE/NOTES_FOR_SENIOR synced for the research view.
@@ -4432,3 +4496,6 @@ Local-only, added 2026-11-13 (**bo-study-v1.1 pushed; cloud completion kickoff i
 
 
 
+
+
+- UPDATE (BO intake, 2026-11-29 ~16:30): B1 solved organically - the s1 cohort reached 124 valid rows (resume +60) and preflight_arms now returns ready: true, n_eligible 124. B2 (no candidate-pool sampler for g_dst_* families: pool_exhausted) remains the owner-blocked piece; no BO study can run until it is decided. Tranche-3 box (radius 8.0-13.5, z 15-90, curv 0.002-0.05, diag +/-4) needed sigma0 0.117 (preflight: sigma0 0.25 was 3-6x the basin, expected in-basin hits 0.68 -> 5.93 of 40).

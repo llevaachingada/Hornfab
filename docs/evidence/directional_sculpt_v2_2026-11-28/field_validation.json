@@ -1,0 +1,122 @@
+{
+ "traces": "runs/m3_wp5a/hv/traces.npz",
+ "mesh_path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\m3_wp5a\\hv\\run\\designs\\fed761193da7\\mesh.msh",
+ "symmetry_plane": "yz+xz",
+ "freqs_hz": [
+  1025.99,
+  4091.79,
+  7567.0,
+  12000.0
+ ],
+ "convention": "unit normal acceleration, exp(-i omega t); metres",
+ "far_field_parity": [
+  {
+   "f_hz": 1025.99,
+   "max_ddb": 2.440608369624897e-06,
+   "max_dphase_deg_away_from_nulls": 0.00013003195794255434
+  },
+  {
+   "f_hz": 4091.79,
+   "max_ddb": 1.364603205900039e-05,
+   "max_dphase_deg_away_from_nulls": 0.00090353906456837
+  },
+  {
+   "f_hz": 7567.0,
+   "max_ddb": 5.878978200257734e-05,
+   "max_dphase_deg_away_from_nulls": 0.0010290374839927443
+  },
+  {
+   "f_hz": 12000.0,
+   "max_ddb": 0.000242794995500617,
+   "max_dphase_deg_away_from_nulls": 0.0017402465768764058
+  }
+ ],
+ "extinction_inside_solid": [
+  {
+   "offset_mm": 0.4,
+   "f_hz": 1025.99,
+   "solid_side": "-normal",
+   "median_ratio_solid_over_air": 0.1742094882192225,
+   "p90_ratio": 0.20741132283505992
+  },
+  {
+   "offset_mm": 0.4,
+   "f_hz": 4091.79,
+   "solid_side": "-normal",
+   "median_ratio_solid_over_air": 0.17624200198266443,
+   "p90_ratio": 0.21163261812993797
+  },
+  {
+   "offset_mm": 0.8,
+   "f_hz": 1025.99,
+   "solid_side": "-normal",
+   "median_ratio_solid_over_air": 0.02653751380061405,
+   "p90_ratio": 0.04077981542721134
+  },
+  {
+   "offset_mm": 0.8,
+   "f_hz": 4091.79,
+   "solid_side": "-normal",
+   "median_ratio_solid_over_air": 0.02765448362580871,
+   "p90_ratio": 0.054017557356182744
+  },
+  {
+   "offset_mm": 1.2,
+   "f_hz": 1025.99,
+   "solid_side": "-normal",
+   "median_ratio_solid_over_air": 0.0030633512234324767,
+   "p90_ratio": 0.01660326702834283
+  },
+  {
+   "offset_mm": 1.2,
+   "f_hz": 4091.79,
+   "solid_side": "-normal",
+   "median_ratio_solid_over_air": 0.0035893383850338955,
+   "p90_ratio": 0.04294037229622283
+  },
+  {
+   "offset_mm": 1.5,
+   "f_hz": 1025.99,
+   "solid_side": "-normal",
+   "median_ratio_solid_over_air": 0.0018844090674528173,
+   "p90_ratio": 0.038774943386299575
+  },
+  {
+   "offset_mm": 1.5,
+   "f_hz": 4091.79,
+   "solid_side": "-normal",
+   "median_ratio_solid_over_air": 0.0020865160168502955,
+   "p90_ratio": 0.0864027656926342
+  }
+ ],
+ "interior_axis": [
+  {
+   "f_hz": 1025.99,
+   "max_step_db_between_samples": 0.554524172727259,
+   "finite": true,
+   "mouth_z_m": 0.139769657,
+   "level_db_at_mouth_minus_inside_10mm": -0.5626277996792837
+  },
+  {
+   "f_hz": 4091.79,
+   "max_step_db_between_samples": 0.4462353644934396,
+   "finite": true,
+   "mouth_z_m": 0.139769657,
+   "level_db_at_mouth_minus_inside_10mm": -0.49489862424507436
+  },
+  {
+   "f_hz": 7567.0,
+   "max_step_db_between_samples": 0.39567001502187793,
+   "finite": true,
+   "mouth_z_m": 0.139769657,
+   "level_db_at_mouth_minus_inside_10mm": -0.8112718431241177
+  },
+  {
+   "f_hz": 12000.0,
+   "max_step_db_between_samples": 0.3485921747575631,
+   "finite": true,
+   "mouth_z_m": 0.139769657,
+   "level_db_at_mouth_minus_inside_10mm": -0.4958835572575282
+  }
+ ]
+}

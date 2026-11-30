@@ -1,0 +1,633 @@
+{
+  "schema": "hornfab_driver_coupling_pilot_v1",
+  "generated_utc": "2026-11-28T04:51:30+00:00",
+  "scope": "CPU read-only over stored response.npz; no new solve, mesher or GPU job",
+  "evidence_grade": "inferred",
+  "volts_rms": 2.83,
+  "ref_distance_m": 1.0,
+  "candidates": [
+    {
+      "id": "bb_h_control",
+      "label": "bb_h control (fa5b207bca6d)",
+      "path": "runs/rolled_lame_anchor_verify_2026-11-24/rolled/designs/fa5b207bca6d/response.npz",
+      "status": "ok",
+      "throat_area_m2": 0.0010115642668077982,
+      "equiv_diameter_mm": 35.88821013286564,
+      "distance_m": 10.0,
+      "has_complex_pressure": true
+    },
+    {
+      "id": "h050",
+      "label": "h050 (5d7e895fb799)",
+      "path": "runs/20261125T005748Z-verify-576beb/designs/5d7e895fb799/response.npz",
+      "status": "ok",
+      "throat_area_m2": 0.0010115642852637132,
+      "equiv_diameter_mm": 35.8882104602545,
+      "distance_m": 10.0,
+      "has_complex_pressure": true
+    },
+    {
+      "id": "h065_th025",
+      "label": "h065_th025 (a155f19db56e)",
+      "path": "runs/20261125T153942Z-verify-eff909/designs/a155f19db56e/response.npz",
+      "status": "ok",
+      "throat_area_m2": 0.0010115642942264513,
+      "equiv_diameter_mm": 35.88821061924421,
+      "distance_m": 10.0,
+      "has_complex_pressure": true
+    },
+    {
+      "id": "gateA_fold_warm",
+      "label": "Gate A fold_warm (00826f071b24)",
+      "path": "runs/study-0c9805ad97208a2e/screen/designs/00826f071b24/response.npz",
+      "status": "ok",
+      "throat_area_m2": 0.001011633707049161,
+      "equiv_diameter_mm": 35.889441909871195,
+      "distance_m": 10.0,
+      "has_complex_pressure": true
+    },
+    {
+      "id": "gateA_ext_throat",
+      "label": "Gate A ext_throat (a23763f1c6fc)",
+      "path": "runs/study-4e1a6a9cd4bb5201/screen/designs/a23763f1c6fc/response.npz",
+      "status": "ok",
+      "throat_area_m2": 0.0010130459961460113,
+      "equiv_diameter_mm": 35.914484862360574,
+      "distance_m": 10.0,
+      "has_complex_pressure": true
+    },
+    {
+      "id": "gateA_rosse",
+      "label": "Gate A R-OSSE (fd45d3b5e62f)",
+      "path": "runs/20261116T150941Z-screen-0e777a/designs/fd45d3b5e62f/response.npz",
+      "status": "ok",
+      "throat_area_m2": 0.0010115642241984033,
+      "equiv_diameter_mm": 35.88820937701898,
+      "distance_m": 10.0,
+      "has_complex_pressure": true
+    }
+  ],
+  "bracket_drivers": [
+    {
+      "id": "HF1440-class [inferred]",
+      "label": "HF1440-class [inferred]",
+      "catalog_yaml": "faitalpro_hf1440_8.yaml",
+      "assumed_keys": [
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "qms",
+        "bl_tm",
+        "le_mh"
+      ],
+      "evidence_grade": "inferred",
+      "parameters": {
+        "name": "HF1440-class [inferred]",
+        "re_ohm": 6.8,
+        "sd_cm2": 10.0,
+        "mmd_g": 1.5,
+        "fs_hz": 600.0,
+        "qms": 3.0,
+        "bl_tm": 12.0,
+        "le_mh": 0.08,
+        "exit_diameter_mm": 35.8,
+        "nominal_impedance_ohm": 8.0,
+        "min_crossover_hz": 700.0,
+        "power_aes_w": 120.0
+      },
+      "interface_diameter_mm": 35.8,
+      "architecture": "single_diaphragm_annular"
+    },
+    {
+      "id": "HF200-class [inferred]",
+      "label": "HF200-class [inferred]",
+      "catalog_yaml": "faitalpro_hf200_8.yaml",
+      "assumed_keys": [
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "qms",
+        "bl_tm",
+        "le_mh"
+      ],
+      "evidence_grade": "inferred",
+      "parameters": {
+        "name": "HF200-class [inferred]",
+        "re_ohm": 5.6,
+        "sd_cm2": 12.0,
+        "mmd_g": 1.8,
+        "fs_hz": 500.0,
+        "qms": 3.0,
+        "bl_tm": 11.0,
+        "le_mh": 0.1,
+        "exit_diameter_mm": 50.8,
+        "nominal_impedance_ohm": 8.0,
+        "min_crossover_hz": 900.0,
+        "power_aes_w": 70.0
+      },
+      "interface_diameter_mm": 50.8,
+      "architecture": "single_diaphragm_dome"
+    }
+  ],
+  "registry_drivers": [
+    {
+      "variant": "2451H-8",
+      "architecture": "unknown",
+      "p12_complete": false,
+      "model_unavailable": [
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for 2451H-8; missing published parameter(s): ['cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 'sd_cm2']"
+    },
+    {
+      "variant": "2451J-16",
+      "architecture": "unknown",
+      "p12_complete": false,
+      "model_unavailable": [
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for 2451J-16; missing published parameter(s): ['cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 'sd_cm2']"
+    },
+    {
+      "variant": "4590-16",
+      "architecture": "coaxial_multiport",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "UnsupportedArchitecture",
+      "refusal": "4590-16 is coaxial/multiport; scalar coupling is not defined"
+    },
+    {
+      "variant": "4590-8",
+      "architecture": "coaxial_multiport",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "UnsupportedArchitecture",
+      "refusal": "4590-8 is coaxial/multiport; scalar coupling is not defined"
+    },
+    {
+      "variant": "Axi2050-8",
+      "architecture": "unknown",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for Axi2050-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 're_ohm', 'sd_cm2']"
+    },
+    {
+      "variant": "CDX1-1412-8",
+      "architecture": "unknown",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for CDX1-1412-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 're_ohm', 'sd_cm2']"
+    },
+    {
+      "variant": "CDX14-3050-8",
+      "architecture": "unknown",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for CDX14-3050-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 're_ohm', 'sd_cm2']"
+    },
+    {
+      "variant": "CDX20-3000-8",
+      "architecture": "unknown",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for CDX20-3000-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 're_ohm', 'sd_cm2']"
+    },
+    {
+      "variant": "DE1085TN-8",
+      "architecture": "unknown",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for DE1085TN-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 're_ohm', 'sd_cm2']"
+    },
+    {
+      "variant": "DE1090TN-16",
+      "architecture": "unknown",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for DE1090TN-16; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 're_ohm', 'sd_cm2']"
+    },
+    {
+      "variant": "DE250-8",
+      "architecture": "unknown",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for DE250-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 're_ohm', 'sd_cm2']"
+    },
+    {
+      "variant": "HD1480T-8",
+      "architecture": "single_diaphragm_dome",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for HD1480T-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 're_ohm', 'sd_cm2']"
+    },
+    {
+      "variant": "HF108-8",
+      "architecture": "single_diaphragm_dome",
+      "p12_complete": false,
+      "model_unavailable": [
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for HF108-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 'sd_cm2']"
+    },
+    {
+      "variant": "HF1440-8",
+      "architecture": "single_diaphragm_annular",
+      "p12_complete": false,
+      "model_unavailable": [
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for HF1440-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 'sd_cm2']"
+    },
+    {
+      "variant": "HF146-16",
+      "architecture": "single_diaphragm_dome",
+      "p12_complete": false,
+      "model_unavailable": [
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for HF146-16; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 'sd_cm2']"
+    },
+    {
+      "variant": "HF200-8",
+      "architecture": "single_diaphragm_dome",
+      "p12_complete": false,
+      "model_unavailable": [
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for HF200-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 'sd_cm2']"
+    },
+    {
+      "variant": "HMF200-8",
+      "architecture": "single_diaphragm_annular",
+      "p12_complete": false,
+      "model_unavailable": [
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for HMF200-8; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 'sd_cm2']"
+    },
+    {
+      "variant": "ND1460A-16",
+      "architecture": "single_diaphragm_dome",
+      "p12_complete": false,
+      "model_unavailable": [
+        "re_ohm",
+        "sd_cm2",
+        "mmd_g",
+        "fs_hz",
+        "cms_mm_per_n",
+        "qms",
+        "bl_tm"
+      ],
+      "status": "refused",
+      "refusal_type": "DriverModelIncomplete",
+      "refusal": "driver P12 model incomplete for ND1460A-16; missing published parameter(s): ['bl_tm', 'cms_mm_per_n', 'fs_hz', 'mmd_g', 'qms', 're_ohm', 'sd_cm2']"
+    }
+  ],
+  "results": [
+    {
+      "candidate": "bb_h_control",
+      "driver": "HF1440-class [inferred]",
+      "interface_match": "area_equivalent; matched=True; shape_verified=False; source_diameter_mm=35.888",
+      "unresolved": [
+        "xmax_mm",
+        "front_chamber_volume",
+        "rear_chamber_volume",
+        "calibrated_two_port"
+      ],
+      "magnitude_parity_max_db": 1.4210854715202004e-14,
+      "power_conservation_max_abs_w": 4.423544863740858e-16,
+      "power_conservation_max_rel": 5.087611298492826e-16,
+      "spl_onaxis_band_900_1100_db": 101.32542101859235,
+      "current_at_1khz_a_rms": 0.12018170977225548,
+      "electrical_power_at_1khz_w": 0.20688988035925693,
+      "power_factor_at_1khz": 0.608295263312469,
+      "efficiency_band_900_1100_pct": 13.642263904219268
+    },
+    {
+      "candidate": "h050",
+      "driver": "HF1440-class [inferred]",
+      "interface_match": "area_equivalent; matched=True; shape_verified=False; source_diameter_mm=35.888",
+      "unresolved": [
+        "xmax_mm",
+        "front_chamber_volume",
+        "rear_chamber_volume",
+        "calibrated_two_port"
+      ],
+      "magnitude_parity_max_db": 1.4210854715202004e-14,
+      "power_conservation_max_abs_w": 6.349087922075114e-16,
+      "power_conservation_max_rel": 5.651115081846266e-16,
+      "spl_onaxis_band_900_1100_db": 100.941576965449,
+      "current_at_1khz_a_rms": 0.12334711578943694,
+      "electrical_power_at_1khz_w": 0.20773066535317652,
+      "power_factor_at_1khz": 0.5950934603737138,
+      "efficiency_band_900_1100_pct": 11.245637707424693
+    },
+    {
+      "candidate": "h065_th025",
+      "driver": "HF1440-class [inferred]",
+      "interface_match": "area_equivalent; matched=True; shape_verified=False; source_diameter_mm=35.888",
+      "unresolved": [
+        "xmax_mm",
+        "front_chamber_volume",
+        "rear_chamber_volume",
+        "calibrated_two_port"
+      ],
+      "magnitude_parity_max_db": 1.4210854715202004e-14,
+      "power_conservation_max_abs_w": 5.312590645178972e-16,
+      "power_conservation_max_rel": 5.235023027396333e-16,
+      "spl_onaxis_band_900_1100_db": 101.63706760235937,
+      "current_at_1khz_a_rms": 0.12411630823429738,
+      "electrical_power_at_1khz_w": 0.2120760536897451,
+      "power_factor_at_1khz": 0.6037766989591581,
+      "efficiency_band_900_1100_pct": 12.767401971279957
+    },
+    {
+      "candidate": "gateA_fold_warm",
+      "driver": "HF1440-class [inferred]",
+      "interface_match": "area_equivalent; matched=True; shape_verified=False; source_diameter_mm=35.889",
+      "unresolved": [
+        "xmax_mm",
+        "front_chamber_volume",
+        "rear_chamber_volume",
+        "calibrated_two_port"
+      ],
+      "magnitude_parity_max_db": 2.842170943040401e-14,
+      "power_conservation_max_abs_w": 4.215378046623641e-16,
+      "power_conservation_max_rel": 6.020186429208821e-16,
+      "spl_onaxis_band_900_1100_db": 104.5711340234366,
+      "current_at_1khz_a_rms": 0.12499787948794862,
+      "electrical_power_at_1khz_w": 0.20980240978768558,
+      "power_factor_at_1khz": 0.5930910783218956,
+      "efficiency_band_900_1100_pct": 10.753926237739266
+    },
+    {
+      "candidate": "gateA_ext_throat",
+      "driver": "HF1440-class [inferred]",
+      "interface_match": "area_equivalent; matched=True; shape_verified=False; source_diameter_mm=35.914",
+      "unresolved": [
+        "xmax_mm",
+        "front_chamber_volume",
+        "rear_chamber_volume",
+        "calibrated_two_port"
+      ],
+      "magnitude_parity_max_db": 1.4210854715202004e-14,
+      "power_conservation_max_abs_w": 5.022024462952857e-16,
+      "power_conservation_max_rel": 5.825849053366193e-16,
+      "spl_onaxis_band_900_1100_db": 101.43807290484796,
+      "current_at_1khz_a_rms": 0.12395464897477725,
+      "electrical_power_at_1khz_w": 0.1990395846775958,
+      "power_factor_at_1khz": 0.5674011366391747,
+      "efficiency_band_900_1100_pct": 5.903691800509692
+    },
+    {
+      "candidate": "gateA_rosse",
+      "driver": "HF1440-class [inferred]",
+      "interface_match": "area_equivalent; matched=True; shape_verified=False; source_diameter_mm=35.888",
+      "unresolved": [
+        "xmax_mm",
+        "front_chamber_volume",
+        "rear_chamber_volume",
+        "calibrated_two_port"
+      ],
+      "magnitude_parity_max_db": 1.4210854715202004e-14,
+      "power_conservation_max_abs_w": 2.8362728832220796e-16,
+      "power_conservation_max_rel": 4.1567928571833907e-16,
+      "spl_onaxis_band_900_1100_db": 101.36112213959251,
+      "current_at_1khz_a_rms": 0.13037547979079475,
+      "electrical_power_at_1khz_w": 0.20818465000575642,
+      "power_factor_at_1khz": 0.5642432203160267,
+      "efficiency_band_900_1100_pct": 4.9013429764576495
+    }
+  ],
+  "refusals": [
+    {
+      "candidate": "bb_h_control",
+      "driver": "HF200-class [inferred]",
+      "type": "InterfaceMismatch",
+      "reason": "actual exit 50.800 mm vs source 35.888 mm (area_equivalent); delta 14.912 mm > 0.500 mm"
+    },
+    {
+      "candidate": "h050",
+      "driver": "HF200-class [inferred]",
+      "type": "InterfaceMismatch",
+      "reason": "actual exit 50.800 mm vs source 35.888 mm (area_equivalent); delta 14.912 mm > 0.500 mm"
+    },
+    {
+      "candidate": "h065_th025",
+      "driver": "HF200-class [inferred]",
+      "type": "InterfaceMismatch",
+      "reason": "actual exit 50.800 mm vs source 35.888 mm (area_equivalent); delta 14.912 mm > 0.500 mm"
+    },
+    {
+      "candidate": "gateA_fold_warm",
+      "driver": "HF200-class [inferred]",
+      "type": "InterfaceMismatch",
+      "reason": "actual exit 50.800 mm vs source 35.889 mm (area_equivalent); delta 14.911 mm > 0.500 mm"
+    },
+    {
+      "candidate": "gateA_ext_throat",
+      "driver": "HF200-class [inferred]",
+      "type": "InterfaceMismatch",
+      "reason": "actual exit 50.800 mm vs source 35.914 mm (area_equivalent); delta 14.886 mm > 0.500 mm"
+    },
+    {
+      "candidate": "gateA_rosse",
+      "driver": "HF200-class [inferred]",
+      "type": "InterfaceMismatch",
+      "reason": "actual exit 50.800 mm vs source 35.888 mm (area_equivalent); delta 14.912 mm > 0.500 mm"
+    }
+  ],
+  "filters": {
+    "bb_h_control | HF1440-class [inferred]": {
+      "crossover_hz": 700.0,
+      "LR2_allpass": false,
+      "LR4_allpass": true,
+      "LR8_allpass": true
+    },
+    "h050 | HF1440-class [inferred]": {
+      "crossover_hz": 700.0,
+      "LR2_allpass": false,
+      "LR4_allpass": true,
+      "LR8_allpass": true
+    },
+    "h065_th025 | HF1440-class [inferred]": {
+      "crossover_hz": 700.0,
+      "LR2_allpass": false,
+      "LR4_allpass": true,
+      "LR8_allpass": true
+    },
+    "gateA_fold_warm | HF1440-class [inferred]": {
+      "crossover_hz": 700.0,
+      "LR2_allpass": false,
+      "LR4_allpass": true,
+      "LR8_allpass": true
+    },
+    "gateA_ext_throat | HF1440-class [inferred]": {
+      "crossover_hz": 700.0,
+      "LR2_allpass": false,
+      "LR4_allpass": true,
+      "LR8_allpass": true
+    },
+    "gateA_rosse | HF1440-class [inferred]": {
+      "crossover_hz": 700.0,
+      "LR2_allpass": false,
+      "LR4_allpass": true,
+      "LR8_allpass": true
+    }
+  },
+  "magnitude_parity_max_db": 2.842170943040401e-14,
+  "power_conservation_max_abs_w": 6.349087922075114e-16,
+  "heatmap": "heatmap.png",
+  "notes": [
+    "Bracket driver P12 values are [inferred] declared assumptions, not measurements.",
+    "Stored responses are reused unchanged; the scalar horn/source solve does not depend on the driver.",
+    "SPL targets are scenarios, not safe limits; xmax/power/front-rear chamber/two-port data are unresolved where absent.",
+    "No measured acoustic performance, standards compliance, calibrated coupling or probability is claimed.",
+    "Complex pressure is refused (None) when a response carries no p_h; magnitude-only results keep their SPL but have no phase."
+  ]
+}

@@ -1,4 +1,4 @@
-﻿"""Worker recycling inside one solve sweep (MEH contracted-band fix, 2026-10-31).
+"""Worker recycling inside one solve sweep (MEH contracted-band fix, 2026-10-31).
 
 The 41-frequency 120-12 kHz sweep grows the persistent BEAT host past the 8 GB card's ceiling
 (measured: CUDA error 719 at 7,908/8,188 MiB after completing the sweep). ``worker_restart_every``

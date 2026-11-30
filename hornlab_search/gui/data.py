@@ -426,7 +426,7 @@ def _norm_polar(spl: np.ndarray) -> np.ndarray:
 
 def _balloon_great_circle(row: np.ndarray, n_theta: int, n_phi: int, plane: str,
                           n_ang: int = 145) -> np.ndarray:
-    """Sample one balloon row along a full 360° great circle in the H or V plane.
+    """Sample one balloon row along a full 360° great circle in the H, V or 45-degree diagonal plane.
 
     The stored balloon is theta-major (index = i*n_phi + j), theta 0..180 from +Z and phi
     0..360 from +X toward +Y. The cuts stop at ±90°; the balloon already holds the −X/−Y half,
@@ -444,8 +444,11 @@ def _balloon_great_circle(row: np.ndarray, n_theta: int, n_phi: int, plane: str,
         phi = np.where(sin_a >= 0.0, 0.0, 180.0)
     elif plane == "v":
         phi = np.where(sin_a >= 0.0, 90.0, 270.0)
+    elif plane == "d45":
+        # Positive angle points toward +X,+Y; negative toward -X,-Y.
+        phi = np.where(sin_a >= 0.0, 45.0, 225.0)
     else:
-        raise ValueError(f"unknown plane {plane!r}; must be 'h' or 'v'")
+        raise ValueError(f"unknown plane {plane!r}; must be 'h', 'v' or 'd45'")
     it = np.clip(th / 180.0, 0.0, 1.0) * (n_theta - 1)
     i0 = np.floor(it).astype(int)
     i1 = np.minimum(n_theta - 1, i0 + 1)
@@ -466,7 +469,7 @@ _GLOBE360_ANGLES = 145
 
 
 def _balloon_full_circles(z) -> dict:
-    """Full 360° H and V plane slices from a stored balloon, or {} when it is absent.
+    """Full 360° H/V and 45-degree diagonal slices, or {} without a stored balloon.
 
     Normalised to the on-axis pole row like ``_norm_polar`` and clipped at −40 dB. Read-only:
     nothing here is solved; this only re-projects the balloon the search already wrote.
@@ -487,11 +490,20 @@ def _balloon_full_circles(z) -> dict:
         return {}
     ref = bal[:, 0:n_p].mean(axis=1)
     rel = np.maximum(bal - ref[:, None], -40.0)
-    return {
+    out = {
         "angles360": _rnd(np.linspace(-180.0, 180.0, _GLOBE360_ANGLES), 1),
         "polar_h360": [_rnd(_balloon_great_circle(r, n_t, n_p, "h", _GLOBE360_ANGLES), 2) for r in rel],
         "polar_v360": [_rnd(_balloon_great_circle(r, n_t, n_p, "v", _GLOBE360_ANGLES), 2) for r in rel],
     }
+    # Do not manufacture a diagonal for a missing/degenerate azimuth grid or
+    # an invalid balloon. The front cut is the central half of the same slice.
+    if n_t >= 2 and n_p >= 8 and np.all(np.isfinite(ref)) and not np.any(np.isnan(bal) | np.isposinf(bal)):
+        rows = [_rnd(_balloon_great_circle(r, n_t, n_p, "d45", _GLOBE360_ANGLES), 2) for r in rel]
+        front = [i for i, a in enumerate(out["angles360"]) if -90.0 <= a <= 90.0]
+        out["polar_d45_360"] = rows
+        out["angles_d45"] = [out["angles360"][i] for i in front]
+        out["polar_d45"] = [[row[i] for i in front] for row in rows]
+    return out
 
 
 def mesh_nodes_tris(msh: Path) -> tuple[np.ndarray, np.ndarray] | None:
@@ -768,7 +780,7 @@ def design_curves_at(design_dir: Path, config_dir: Path, h: str) -> dict | None:
             out["angles"] = _rnd(z["h_angles_deg"], 1)
             out["polar_h"] = [_rnd(r, 2) for r in _norm_polar(np.asarray(z["spl_h_db"], float))]
             out["polar_v"] = [_rnd(r, 2) for r in _norm_polar(np.asarray(z["spl_v_db"], float))]
-            out.update(_balloon_full_circles(z))          # full 360° H/V slices (Globe · full)
+            out.update(_balloon_full_circles(z))          # H/V full circles + diagonal cuts
             if "z_throat" in z.files:
                 zt = np.asarray(z["z_throat"], dtype=complex)
                 out["z_re"], out["z_im"] = _rnd(zt.real, 3), _rnd(zt.imag, 3)   # exp(-i w t): mass-like < 0

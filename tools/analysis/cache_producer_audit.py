@@ -192,7 +192,7 @@ def source_coverage(repo_root: Path) -> dict:
             continue
         scanned.append(rel)
         try:
-            tree = ast.parse(path.read_text(encoding="utf-8"), filename=rel)
+            tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=rel)  # utf-8-sig: a BOM must not hide a file
         except (OSError, SyntaxError) as exc:
             problems.append(f"{rel}: unreadable ({type(exc).__name__}: {exc})")
             continue

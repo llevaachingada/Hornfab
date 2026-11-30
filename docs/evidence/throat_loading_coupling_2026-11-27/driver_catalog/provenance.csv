@@ -1,0 +1,316 @@
+driver,variant,field,value,condition,source_url,retrieved_utc,evidence_grade
+FaitalPRO HF1440,HF1440-8,nominal_exit,1.4 in,Nominal Specifications: Throat Diameter 35.8 mm (1.4 in),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,actual_exit_diameter_mm,35.8,Nominal Specifications: Throat Diameter 35.8 mm (1.4 in),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,exit_angle_convention,combined_exit,Exit Angle (5): Combined Exit,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,adaptation_throat,none,"Note (5): the driver's exit coincides with the end of the phase plug, there is no adaptation throat",https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,impedance_ohm,8,Nominal Impedance 8 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,re_ohm,6.8,Re 6.8 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,min_crossover_hz,700,Minimum Crossover Frequency (3) 0.7 kHz; (3) 12 dB/oct or higher slope high-pass filter; driver mounted on FaitalPRO LTH142 Horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,power_aes_w,120,AES Power Handling (1) 120 W; (1) 2 Hours Test According to AES 2-1984 Rev. 2003; Maximum Power Handling 240 W (3 dB above nominal),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,sensitivity_db,109,Sensitivity (1W/1m) (4) 109 dB; (4) averaged within the frequency range; driver mounted on LTH142 horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,frequency_range_hz,500-20000,Frequency Range 0.5 to 20 kHz,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,mounting,4 x M6 on 102 mm PCD,90 deg Mounting Holes Diameter (4xM6) 102 mm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,published
+FaitalPRO HF1440,HF1440-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,unresolved
+FaitalPRO HF1440,HF1440-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,unresolved
+FaitalPRO HF1440,HF1440-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,unresolved
+FaitalPRO HF1440,HF1440-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,unresolved
+FaitalPRO HF1440,HF1440-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,unresolved
+FaitalPRO HF1440,HF1440-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185,2026-11-27,unresolved
+FaitalPRO HF108,HF108-8,nominal_exit,1 in,Nominal Specifications: Throat Diameter 25.4 mm (1 in),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,actual_exit_diameter_mm,25.4,Nominal Specifications: Throat Diameter 25.4 mm (1 in),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,exit_angle_deg,31,Exit Angle (5): 31 deg Conical,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,exit_angle_convention,unknown,Exit Angle (5): 31 deg Conical; half/full convention not stated,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,adaptation_throat,conical,Note (5): the phase plug is recessed from the driver's exit which is at the end of a conical adaptation horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,impedance_ohm,8,Nominal Impedance 8 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,re_ohm,5.8,Re 5.8 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,min_crossover_hz,1300,Minimum Crossover Frequency (3) 1.3 kHz; 12 dB/oct or higher slope high-pass filter; driver mounted on a 1 in 50 deg x 40 deg horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,power_aes_w,60,AES Power Handling (1) 60 W; Maximum Power Handling 120 W (3 dB above nominal); AES 2-1984 Rev. 2003,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,sensitivity_db,109,Sensitivity (1W/1m) (4) 109 dB; averaged within the frequency range; 1 in 50 deg x 40 deg horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,frequency_range_hz,1000-20000,Frequency Range 1 to 20 kHz,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,mounting,2 x M5 on 76 mm PCD,180 deg Mounting Holes Diameter (2xM5) 76 mm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,published
+FaitalPRO HF108,HF108-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,unresolved
+FaitalPRO HF108,HF108-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,unresolved
+FaitalPRO HF108,HF108-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,unresolved
+FaitalPRO HF108,HF108-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,unresolved
+FaitalPRO HF108,HF108-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,unresolved
+FaitalPRO HF108,HF108-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170,2026-11-27,unresolved
+FaitalPRO HF146,HF146-16,nominal_exit,1.4 in,Nominal Specifications: Throat Diameter 35.6 mm (1.4 in),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,actual_exit_diameter_mm,35.6,Nominal Specifications: Throat Diameter 35.6 mm (1.4 in),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,exit_angle_deg,29,Exit Angle (5): 29 deg Conical,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,exit_angle_convention,unknown,Exit Angle (5): 29 deg Conical; half/full convention not stated,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,adaptation_throat,conical,Note (5): conical adaptation horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,impedance_ohm,16,Nominal Impedance 16 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,re_ohm,11,Re 11 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,min_crossover_hz,900,Minimum Crossover Frequency (3) 0.9 kHz; 12 dB/oct or higher slope high-pass filter; driver mounted on FaitalPRO LTH142 Horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,power_aes_w,80,AES Power above 0.9 kHz 80 W; above 0.65 kHz 40 W; maximum 160 W / 80 W (3 dB above nominal),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,sensitivity_db,109,Sensitivity (1W/1m) (4) 109 dB; averaged within the frequency range; LTH142 horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,frequency_range_hz,700-18000,Frequency Range 0.7 to 18 kHz,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,mounting,4 x M6 on 102 mm PCD,90 deg Mounting Holes Diameter (4xM6) 102 mm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,published
+FaitalPRO HF146,HF146-16,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,unresolved
+FaitalPRO HF146,HF146-16,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,unresolved
+FaitalPRO HF146,HF146-16,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,unresolved
+FaitalPRO HF146,HF146-16,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,unresolved
+FaitalPRO HF146,HF146-16,qms,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,unresolved
+FaitalPRO HF146,HF146-16,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174,2026-11-27,unresolved
+FaitalPRO HF200,HF200-8,nominal_exit,2 in,Nominal Specifications: Throat Diameter 50.8 mm (2 in),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,actual_exit_diameter_mm,50.8,Nominal Specifications: Throat Diameter 50.8 mm (2 in),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,exit_angle_deg,24,Exit Angle (5): 24 deg Conical,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,exit_angle_convention,unknown,Exit Angle (5): 24 deg Conical; half/full convention not stated,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,adaptation_throat,conical,Note (5): the phase plug is recessed from the driver's exit which is at the end of a conical adaptation horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,impedance_ohm,8,Nominal Impedance 8 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,re_ohm,5.6,Re 5.6 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,min_crossover_hz,900,Minimum Crossover Frequency (3) 0.9 kHz; 12 dB/oct or higher slope high-pass filter; 2 in 90 deg x 40 deg horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,power_aes_w,70,AES Power above 0.9 kHz 70 W; above 0.65 kHz 50 W; maximum 140 W / 100 W (3 dB above nominal),https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,sensitivity_db,109,Sensitivity (1W/1m) (4) 109 dB; averaged within the frequency range; 2 in 90 deg x 40 deg horn,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,frequency_range_hz,500-18000,Frequency Range 0.5 to 18 kHz,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,mounting,4 x M6 on 102 mm PCD,90 deg Mounting Holes Diameter (4xM6) 102 mm,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,published
+FaitalPRO HF200,HF200-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,unresolved
+FaitalPRO HF200,HF200-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,unresolved
+FaitalPRO HF200,HF200-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,unresolved
+FaitalPRO HF200,HF200-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,unresolved
+FaitalPRO HF200,HF200-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,unresolved
+FaitalPRO HF200,HF200-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502030150,2026-11-27,unresolved
+FaitalPRO HMF200,HMF200-8,nominal_exit,2 in,Nominal Specifications: Throat Diameter 50.8 mm (2 in),https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,actual_exit_diameter_mm,50.8,Nominal Specifications: Throat Diameter 50.8 mm (2 in),https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,exit_angle_convention,combined_exit,Exit Angle (5): Combined Exit,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,adaptation_throat,none,"Note (5): the driver's exit coincides with the end of the phase plug, there is no adaptation throat",https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,impedance_ohm,8,Nominal Impedance 8 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,re_ohm,5.5,Re 5.5 Ohm,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,min_crossover_hz,450,Minimum Crossover Frequency (3) 0.45 kHz; 12 dB/oct or higher slope high-pass filter; 2 in 90 deg x 40 deg horn,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,power_aes_w,40,AES Power Handling (1) 40 W; Maximum Power Handling 80 W (3 dB above nominal); AES 2-1984 Rev. 2003,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,sensitivity_db,108,Sensitivity (1W/1m) (4) 108 dB; averaged within the frequency range; 2 in 90 deg x 40 deg horn,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,frequency_range_hz,450-9000,Frequency Range 0.45 to 9 kHz,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,mounting,4 x M6 on 102 mm PCD,90 deg Mounting Holes Diameter (4xM6) 102 mm,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,published
+FaitalPRO HMF200,HMF200-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,unresolved
+FaitalPRO HMF200,HMF200-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,unresolved
+FaitalPRO HMF200,HMF200-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,unresolved
+FaitalPRO HMF200,HMF200-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,unresolved
+FaitalPRO HMF200,HMF200-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,unresolved
+FaitalPRO HMF200,HMF200-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://faitalpro.com/en/products/HF_Drivers/product_details/?id=502030090,2026-11-27,unresolved
+B&C DE250,DE250-8,nominal_exit,1 in,Throat Diameter: 25 mm (1 in),https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,published
+B&C DE250,DE250-8,actual_exit_diameter_mm,25,Throat Diameter: 25 mm (1 in),https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,published
+B&C DE250,DE250-8,exit_angle_convention,unknown,no exit angle published,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,unresolved
+B&C DE250,DE250-8,adaptation_throat,unknown,no adaptation throat published,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,unresolved
+B&C DE250,DE250-8,impedance_ohm,8,Nominal Impedance: 8 ohm,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,published
+B&C DE250,DE250-8,le_mh,0.11,Inductance: 0.11 mH,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,published
+B&C DE250,DE250-8,min_crossover_hz,1600,Recommended Crossover: 1.6 kHz (slope not stated),https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,published
+B&C DE250,DE250-8,power_aes_w,60,Nominal Power Handling 60 W; Continuous Power Handling 120 W (3 dB greater),https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,published
+B&C DE250,DE250-8,sensitivity_db,108.5,Sensitivity: 108.5 dB (measurement conditions not stated),https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,published
+B&C DE250,DE250-8,frequency_range_hz,1000-18000,Frequency Range: 1 kHz - 18 kHz,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,published
+B&C DE250,DE250-8,mounting,2 x M6 180 deg on 76 mm PCD + 3 x M6 120 deg on 57 mm PCD,Two M6 holes 180 deg on 76 mm diameter; three M6 holes 120 deg on 57 mm diameter,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,published
+B&C DE250,DE250-8,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,unresolved
+B&C DE250,DE250-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,unresolved
+B&C DE250,DE250-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,unresolved
+B&C DE250,DE250-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,unresolved
+B&C DE250,DE250-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,unresolved
+B&C DE250,DE250-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,unresolved
+B&C DE250,DE250-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250,2026-11-27,unresolved
+B&C DE1090TN,DE1090TN-16,nominal_exit,1.4 in,Throat Diameter: 36 mm (1.4 in),https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,published
+B&C DE1090TN,DE1090TN-16,actual_exit_diameter_mm,36,Throat Diameter: 36 mm (1.4 in),https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,published
+B&C DE1090TN,DE1090TN-16,exit_angle_convention,unknown,no exit angle published,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,unresolved
+B&C DE1090TN,DE1090TN-16,adaptation_throat,unknown,no adaptation throat published,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,unresolved
+B&C DE1090TN,DE1090TN-16,impedance_ohm,16,Nominal Impedance: 16 ohm,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,published
+B&C DE1090TN,DE1090TN-16,le_mh,0.18,Inductance: 0.18 mH,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,published
+B&C DE1090TN,DE1090TN-16,min_crossover_hz,800,Recommended Crossover 0.8 kHz; 12 dB/oct. or higher slope high-pass filter; B&C ME 90 horn,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,published
+B&C DE1090TN,DE1090TN-16,power_aes_w,120,"Nominal Power Handling 120 W; Continuous Power Handling 240 W (3 dB greater); 2 hour pink noise, rated minimum impedance",https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,published
+B&C DE1090TN,DE1090TN-16,sensitivity_db,109,Sensitivity 109 dB; Applied RMS Voltage is set to 4 V for 16 ohms nominal impedance; B&C ME 90 horn,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,published
+B&C DE1090TN,DE1090TN-16,frequency_range_hz,500-20000,Frequency Range: 0.5 kHz - 20 kHz,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,published
+B&C DE1090TN,DE1090TN-16,mounting,4 x M6 on 102 mm PCD,Four M6 holes 90 deg on 102 mm diameter,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,published
+B&C DE1090TN,DE1090TN-16,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,unresolved
+B&C DE1090TN,DE1090TN-16,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,unresolved
+B&C DE1090TN,DE1090TN-16,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,unresolved
+B&C DE1090TN,DE1090TN-16,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,unresolved
+B&C DE1090TN,DE1090TN-16,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,unresolved
+B&C DE1090TN,DE1090TN-16,qms,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,unresolved
+B&C DE1090TN,DE1090TN-16,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/1.4/16/DE1090TN,2026-11-27,unresolved
+B&C DE1085TN,DE1085TN-8,nominal_exit,2 in,Throat Diameter: 50 mm (2 in),https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,published
+B&C DE1085TN,DE1085TN-8,actual_exit_diameter_mm,50,Throat Diameter: 50 mm (2 in),https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,published
+B&C DE1085TN,DE1085TN-8,exit_angle_convention,unknown,no exit angle published,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,unresolved
+B&C DE1085TN,DE1085TN-8,adaptation_throat,unknown,no adaptation throat published,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,unresolved
+B&C DE1085TN,DE1085TN-8,impedance_ohm,8,Nominal Impedance: 8 ohm,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,published
+B&C DE1085TN,DE1085TN-8,le_mh,0.18,Inductance: 0.18 mH,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,published
+B&C DE1085TN,DE1085TN-8,min_crossover_hz,800,Recommended Crossover 0.8 kHz; 12 dB/oct. or higher slope high-pass filter; B&C ME60 horn,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,published
+B&C DE1085TN,DE1085TN-8,power_aes_w,140,"Nominal Power Handling 140 W; Continuous Power Handling 280 W (3 dB greater); 2 hour pink noise, rated minimum impedance",https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,published
+B&C DE1085TN,DE1085TN-8,sensitivity_db,109,Sensitivity 109 dB; Applied RMS Voltage is set to 2.83 V for 8 ohms nominal impedance; B&C ME60 horn,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,published
+B&C DE1085TN,DE1085TN-8,frequency_range_hz,500-20000,Frequency Range: 0.5 kHz - 20 kHz,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,published
+B&C DE1085TN,DE1085TN-8,mounting,4 x M6 on 102 mm PCD,Four M6 holes 90 deg on 102 mm diameter,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,published
+B&C DE1085TN,DE1085TN-8,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,unresolved
+B&C DE1085TN,DE1085TN-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,unresolved
+B&C DE1085TN,DE1085TN-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,unresolved
+B&C DE1085TN,DE1085TN-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,unresolved
+B&C DE1085TN,DE1085TN-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,unresolved
+B&C DE1085TN,DE1085TN-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,unresolved
+B&C DE1085TN,DE1085TN-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,nominal_exit,1.4 in,Throat Diameter 35 mm (1.4 in); datasheet PDF p.2,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,published
+Eighteen Sound ND1460A,ND1460A-16,actual_exit_diameter_mm,35,Throat Diameter 35 mm (1.4 in); datasheet PDF p.2,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,published
+Eighteen Sound ND1460A,ND1460A-16,exit_angle_convention,unknown,no exit angle published,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,adaptation_throat,unknown,no adaptation throat published,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,impedance_ohm,16,Nominal Impedance 16 ohm; datasheet PDF p.2,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,published
+Eighteen Sound ND1460A,ND1460A-16,min_crossover_hz,800,Recommended Crossover 0.8 kHz; 12 dB/oct. or higher slope high-pass filter; XR1464C horn,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,published
+Eighteen Sound ND1460A,ND1460A-16,power_aes_w,80,"Nominal Power Handling 80 W; Continuous Power Handling 160 W (3 dB greater); 2 hour pink noise, rated nominal impedance",http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,published
+Eighteen Sound ND1460A,ND1460A-16,sensitivity_db,110,Sensitivity 110.0 dB; note 4: Applied RMS Voltage is set to 2.83 V for 8 ohms Nominal Impedance (verbatim on the 16 ohm datasheet),http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,published
+Eighteen Sound ND1460A,ND1460A-16,frequency_range_hz,500-20000,Frequency Range 0.5 - 20.0 kHz; datasheet PDF p.2,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,published
+Eighteen Sound ND1460A,ND1460A-16,mounting,,[unresolved] mounting-hole pattern not listed on product page or datasheet,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,qms,,[unresolved] not published on the manufacturer page/datasheet,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound ND1460A,ND1460A-16,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,http://eighteensound.it/en/products/hf-driver/1-4/16/nd1460a%2016ohm.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,nominal_exit,1.4 in,Throat Diameter 35 mm (1.4 in); datasheet PDF p.2,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,published
+Eighteen Sound HD1480T,HD1480T-8,actual_exit_diameter_mm,35,Throat Diameter 35 mm (1.4 in); product page and datasheet PDF p.2,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,published
+Eighteen Sound HD1480T,HD1480T-8,exit_angle_convention,unknown,no exit angle published,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,adaptation_throat,unknown,no adaptation throat published,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,impedance_ohm,8,Nominal Impedance 8 ohm; datasheet PDF p.2,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,published
+Eighteen Sound HD1480T,HD1480T-8,min_crossover_hz,800,Specification table: Recommended Crossover 0.8 kHz; 12 dB/oct. or higher high-pass; XR1464C horn,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,published
+Eighteen Sound HD1480T,HD1480T-8,min_crossover_conflict_1.2kHz,1200,"Description: 'lowers the minimum crossover point value at 1,2kHz' - CONFLICT with the 0.8 kHz specification table; both recorded, not resolved",https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T,2026-11-27,published
+Eighteen Sound HD1480T,HD1480T-8,power_aes_w,100,"Nominal Power Handling 100 W; Continuous Power Handling 200 W (3 dB greater); 2 hour pink noise, rated nominal impedance",https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,published
+Eighteen Sound HD1480T,HD1480T-8,sensitivity_db,109,Sensitivity 109.0 dB; note 4: Applied RMS Voltage is set to 2.83 V for 8 ohms Nominal Impedance; XR1464C horn,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,published
+Eighteen Sound HD1480T,HD1480T-8,frequency_range_hz,500-20000,Frequency Range 0.5 - 20.0 kHz; datasheet PDF p.2,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,published
+Eighteen Sound HD1480T,HD1480T-8,mounting,,[unresolved] mounting-hole pattern not listed on product page or datasheet,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Eighteen Sound HD1480T,HD1480T-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://www.eighteensound.it/en/products/hf-driver/1-4/8/HD1480T.pdf,2026-11-27,unresolved
+Celestion CDX1-1412,CDX1-1412-8,nominal_exit,1 in,Throat exit: 25 mm / 1 in,https://celestion.com/product/cdx1-1412/,2026-11-27,published
+Celestion CDX1-1412,CDX1-1412-8,actual_exit_diameter_mm,25,Throat exit: 25 mm / 1 in,https://celestion.com/product/cdx1-1412/,2026-11-27,published
+Celestion CDX1-1412,CDX1-1412-8,exit_angle_convention,unknown,no exit angle published,https://celestion.com/product/cdx1-1412/,2026-11-27,unresolved
+Celestion CDX1-1412,CDX1-1412-8,adaptation_throat,unknown,no adaptation throat published,https://celestion.com/product/cdx1-1412/,2026-11-27,unresolved
+Celestion CDX1-1412,CDX1-1412-8,impedance_ohm,8,Rated impedance 8 ohm; additional impedances 16 ohm,https://celestion.com/product/cdx1-1412/,2026-11-27,published
+Celestion CDX1-1412,CDX1-1412-8,min_crossover_hz,2000,Recommended min. crossover (12 dB/oct): 2000 Hz,https://celestion.com/product/cdx1-1412/,2026-11-27,published
+Celestion CDX1-1412,CDX1-1412-8,power_aes_w,35,"Power rating 35 W (2 h plane wave tube, AES pink noise, minimum impedance); continuous 70 W (3 dB greater)",https://celestion.com/product/cdx1-1412/,2026-11-27,published
+Celestion CDX1-1412,CDX1-1412-8,sensitivity_db,106,"Sensitivity 106 dB; 1 W / 1 m on axis using typical horn, 2 pi anechoic",https://celestion.com/product/cdx1-1412/,2026-11-27,published
+Celestion CDX1-1412,CDX1-1412-8,frequency_range_hz,1500-20000,"Frequency range 1500 - 20,000 Hz",https://celestion.com/product/cdx1-1412/,2026-11-27,published
+Celestion CDX1-1412,CDX1-1412-8,mounting,2 x M5 on 52 mm PCD,Fitting: Bolt (2 x M5 holes on 52 mm / 2.05 in PCD),https://celestion.com/product/cdx1-1412/,2026-11-27,published
+Celestion CDX1-1412,CDX1-1412-8,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx1-1412/,2026-11-27,unresolved
+Celestion CDX1-1412,CDX1-1412-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx1-1412/,2026-11-27,unresolved
+Celestion CDX1-1412,CDX1-1412-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx1-1412/,2026-11-27,unresolved
+Celestion CDX1-1412,CDX1-1412-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx1-1412/,2026-11-27,unresolved
+Celestion CDX1-1412,CDX1-1412-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx1-1412/,2026-11-27,unresolved
+Celestion CDX1-1412,CDX1-1412-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx1-1412/,2026-11-27,unresolved
+Celestion CDX1-1412,CDX1-1412-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx1-1412/,2026-11-27,unresolved
+Celestion CDX14-3050,CDX14-3050-8,nominal_exit,1.4 in,Throat exit: 36 mm / 1.4 in,https://celestion.com/product/cdx14-3050/,2026-11-27,published
+Celestion CDX14-3050,CDX14-3050-8,actual_exit_diameter_mm,36,Throat exit: 36 mm / 1.4 in,https://celestion.com/product/cdx14-3050/,2026-11-27,published
+Celestion CDX14-3050,CDX14-3050-8,exit_angle_convention,unknown,no exit angle published,https://celestion.com/product/cdx14-3050/,2026-11-27,unresolved
+Celestion CDX14-3050,CDX14-3050-8,adaptation_throat,unknown,no adaptation throat published,https://celestion.com/product/cdx14-3050/,2026-11-27,unresolved
+Celestion CDX14-3050,CDX14-3050-8,impedance_ohm,8,Rated impedance 8 ohm; additional impedances 16 ohm,https://celestion.com/product/cdx14-3050/,2026-11-27,published
+Celestion CDX14-3050,CDX14-3050-8,min_crossover_hz,1000,Recommended min. crossover (12 dB/oct): 1000 Hz,https://celestion.com/product/cdx14-3050/,2026-11-27,published
+Celestion CDX14-3050,CDX14-3050-8,power_aes_w,75,"Power rating 75 W (2 h plane wave tube, AES pink noise, minimum impedance); continuous 150 W (3 dB greater)",https://celestion.com/product/cdx14-3050/,2026-11-27,published
+Celestion CDX14-3050,CDX14-3050-8,sensitivity_db,106.5,"Sensitivity 106.5 dB; 1 W / 1 m on axis using typical horn, 2 pi anechoic",https://celestion.com/product/cdx14-3050/,2026-11-27,published
+Celestion CDX14-3050,CDX14-3050-8,frequency_range_hz,500-18000,"Frequency range 500 - 18,000 Hz",https://celestion.com/product/cdx14-3050/,2026-11-27,published
+Celestion CDX14-3050,CDX14-3050-8,mounting,4 x M6 on 102 mm PCD,Fitting: Bolt (4 x M6 holes on 102 mm / 4 in PCD),https://celestion.com/product/cdx14-3050/,2026-11-27,published
+Celestion CDX14-3050,CDX14-3050-8,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx14-3050/,2026-11-27,unresolved
+Celestion CDX14-3050,CDX14-3050-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx14-3050/,2026-11-27,unresolved
+Celestion CDX14-3050,CDX14-3050-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx14-3050/,2026-11-27,unresolved
+Celestion CDX14-3050,CDX14-3050-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx14-3050/,2026-11-27,unresolved
+Celestion CDX14-3050,CDX14-3050-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx14-3050/,2026-11-27,unresolved
+Celestion CDX14-3050,CDX14-3050-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx14-3050/,2026-11-27,unresolved
+Celestion CDX14-3050,CDX14-3050-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx14-3050/,2026-11-27,unresolved
+Celestion CDX20-3000,CDX20-3000-8,nominal_exit,2 in,Throat exit: 50 mm / 2 in,https://celestion.com/product/cdx20-3000/,2026-11-27,published
+Celestion CDX20-3000,CDX20-3000-8,actual_exit_diameter_mm,50,Throat exit: 50 mm / 2 in,https://celestion.com/product/cdx20-3000/,2026-11-27,published
+Celestion CDX20-3000,CDX20-3000-8,exit_angle_convention,unknown,no exit angle published,https://celestion.com/product/cdx20-3000/,2026-11-27,unresolved
+Celestion CDX20-3000,CDX20-3000-8,adaptation_throat,unknown,no adaptation throat published,https://celestion.com/product/cdx20-3000/,2026-11-27,unresolved
+Celestion CDX20-3000,CDX20-3000-8,impedance_ohm,8,Rated impedance 8 ohm; additional impedances 16 ohm,https://celestion.com/product/cdx20-3000/,2026-11-27,published
+Celestion CDX20-3000,CDX20-3000-8,min_crossover_hz,800,Recommended min. crossover (12 dB/oct): 800 Hz,https://celestion.com/product/cdx20-3000/,2026-11-27,published
+Celestion CDX20-3000,CDX20-3000-8,power_aes_w,75,"Power rating 75 W (2 h plane wave tube, AES pink noise, minimum impedance); continuous 150 W (3 dB greater)",https://celestion.com/product/cdx20-3000/,2026-11-27,published
+Celestion CDX20-3000,CDX20-3000-8,sensitivity_db,107,"Sensitivity 107 dB; 1 W / 1 m on axis using typical horn, 2 pi anechoic",https://celestion.com/product/cdx20-3000/,2026-11-27,published
+Celestion CDX20-3000,CDX20-3000-8,frequency_range_hz,500-18000,"Frequency range 500 - 18,000 Hz",https://celestion.com/product/cdx20-3000/,2026-11-27,published
+Celestion CDX20-3000,CDX20-3000-8,mounting,4 x M6 on 102 mm PCD,Fitting: Bolt (4 x M6 holes on 102 mm / 4 in PCD),https://celestion.com/product/cdx20-3000/,2026-11-27,published
+Celestion CDX20-3000,CDX20-3000-8,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx20-3000/,2026-11-27,unresolved
+Celestion CDX20-3000,CDX20-3000-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx20-3000/,2026-11-27,unresolved
+Celestion CDX20-3000,CDX20-3000-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx20-3000/,2026-11-27,unresolved
+Celestion CDX20-3000,CDX20-3000-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx20-3000/,2026-11-27,unresolved
+Celestion CDX20-3000,CDX20-3000-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx20-3000/,2026-11-27,unresolved
+Celestion CDX20-3000,CDX20-3000-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx20-3000/,2026-11-27,unresolved
+Celestion CDX20-3000,CDX20-3000-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/cdx20-3000/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,nominal_exit,2 in,Throat exit: 50 mm / 2 in,https://celestion.com/product/axi2050/,2026-11-27,published
+Celestion Axi2050,Axi2050-8,actual_exit_diameter_mm,50,Throat exit: 50 mm / 2 in,https://celestion.com/product/axi2050/,2026-11-27,published
+Celestion Axi2050,Axi2050-8,exit_angle_convention,unknown,no exit angle published,https://celestion.com/product/axi2050/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,adaptation_throat,unknown,no adaptation throat published,https://celestion.com/product/axi2050/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,impedance_ohm,8,Rated impedance 8 ohm,https://celestion.com/product/axi2050/,2026-11-27,published
+Celestion Axi2050,Axi2050-8,min_crossover_hz,,"[unresolved] no recommended minimum crossover published; 300-20,000 Hz is a frequency range, not a minimum crossover",https://celestion.com/product/axi2050/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,power_aes_w,150,"Power rating 150 W (2 h plane wave tube, AES pink noise, minimum impedance); continuous 300 W (3 dB greater)",https://celestion.com/product/axi2050/,2026-11-27,published
+Celestion Axi2050,Axi2050-8,sensitivity_db,108,"Sensitivity 108 dB; 1 W / 1 m on axis using compatible horn, 2 pi anechoic",https://celestion.com/product/axi2050/,2026-11-27,published
+Celestion Axi2050,Axi2050-8,frequency_range_hz,300-20000,"Frequency range 300 - 20,000 Hz (a range, not a minimum crossover)",https://celestion.com/product/axi2050/,2026-11-27,published
+Celestion Axi2050,Axi2050-8,mounting,4 x M6 on 102 mm PCD,Fitting: Bolt (4 x M6 holes on 102 mm / 4 in PCD),https://celestion.com/product/axi2050/,2026-11-27,published
+Celestion Axi2050,Axi2050-8,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/axi2050/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/axi2050/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/axi2050/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/axi2050/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/axi2050/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/axi2050/,2026-11-27,unresolved
+Celestion Axi2050,Axi2050-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://celestion.com/product/axi2050/,2026-11-27,unresolved
+BMS 4590,4590-8,nominal_exit,2 in,Throat diameter: 2 in (50.8 mm),https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-8,actual_exit_diameter_mm,50.8,Throat diameter: 2 in (50.8 mm),https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-8,exit_angle_convention,unknown,no exit angle published,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-8,adaptation_throat,unknown,no adaptation throat published,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-8,impedance_ohm,8,Nominal Impedance: 8 or 16 Ohm; variant identity split by rated impedance,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-8,min_crossover_hz,300,Recommended Crossover: 300 Hz (slope not published); internal middle/high crossover 6300 Hz,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-8,power_aes_w,,"[unresolved] no single scalar AES rating: MF 150 W AES above 400 Hz, HF 80 W AES; peaks 1000 W / 450 W",https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-8,sensitivity_db,118,Sensitivity 1 W / 1 m: 118 dB on 2242 horn,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-8,frequency_range_hz,300-22000,"Frequency Range: 300 - 22000 Hz; MF 300-7000 Hz, HF 6000-22000 Hz",https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-8,mounting,4 x M6 on 101.6 mm PCD,"4 x M6 holes, 90 deg on 101.6 mm (4 in) diameter",https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-8,architecture,coaxial_multiport,2 in Coaxial Compression Driver; separate MF/HF diaphragms; scalar coupling refused,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-8,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-8,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,nominal_exit,2 in,Throat diameter: 2 in (50.8 mm),https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-16,actual_exit_diameter_mm,50.8,Throat diameter: 2 in (50.8 mm),https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-16,exit_angle_convention,unknown,no exit angle published,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,adaptation_throat,unknown,no adaptation throat published,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,impedance_ohm,16,Nominal Impedance: 8 or 16 Ohm; variant identity split by rated impedance,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-16,min_crossover_hz,300,Recommended Crossover: 300 Hz (slope not published); internal middle/high crossover 6300 Hz,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-16,power_aes_w,,"[unresolved] no single scalar AES rating: MF 150 W AES above 400 Hz, HF 80 W AES; peaks 1000 W / 450 W",https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,sensitivity_db,118,Sensitivity 1 W / 1 m: 118 dB on 2242 horn,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-16,frequency_range_hz,300-22000,"Frequency Range: 300 - 22000 Hz; MF 300-7000 Hz, HF 6000-22000 Hz",https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-16,mounting,4 x M6 on 101.6 mm PCD,"4 x M6 holes, 90 deg on 101.6 mm (4 in) diameter",https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-16,architecture,coaxial_multiport,2 in Coaxial Compression Driver; separate MF/HF diaphragms; scalar coupling refused,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,published
+BMS 4590,4590-16,re_ohm,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,qms,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+BMS 4590,4590-16,bl_tm,,[unresolved] not published on the manufacturer page/datasheet,https://bmsspeakers.com/product/2-coaxial-compression-driver/,2026-11-27,unresolved
+JBL 2451H/J,2451H-8,nominal_exit,1.5 in,PDF: Throat Diameter 38 mm (1.5 in); landing page subtitle 38 mm (1.5 in) exit,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,actual_exit_diameter_mm,38,PDF: Throat Diameter 38 mm (1.5 in); parsed from 2451_original.pdf with pdftotext,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,exit_angle_convention,unknown,no exit angle published,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451H-8,adaptation_throat,none,PDF: phasing plug provides in-phase summation at the 38 mm exit; no separate adaptation throat described,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,impedance_ohm,8,PDF: Nominal Impedance 2451H 8 ohms / 2451J 16 ohms; variant is 2451H-8,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,re_ohm,4.3,PDF: DC Resistance 4.3 ohms +/-10% at 25 C (2451H-8),https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,bl_tm,12.7,PDF: Bl Factor 12.7 T m (2451H-8),https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,min_crossover_hz,,"[unresolved] PDF states 'Frequency Range: 500 Hz or higher, 12 dB/octave minimum'; no separately labelled recommended minimum crossover",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451H-8,power_aes_w,100,"PDF: 100 W continuous program above 500 Hz; 150 W continuous program above 1 kHz (continuous program, not AES)",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,sensitivity_db,111,"PDF: 111 dB SPL, 1 W @ 1 m on-axis on horn with Q=6.3, averaged in the 2 kHz octave band; 118 dB SPL, 1 mW on plane wave tube",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,frequency_range_hz,500-20000,"PDF: 500 Hz or higher, 12 dB/octave minimum; landing page 500 Hz to 20 kHz response",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,mounting,4 x 1/4-20 threaded holes on 114 mm PCD,"PDF: Four 1/4-20 threaded holes, 90 deg apart on 114 mm (4.5 in) diameter",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451H-8,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451H-8,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451H-8,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451H-8,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451H-8,qms,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451J-16,nominal_exit,1.5 in,PDF: Throat Diameter 38 mm (1.5 in); landing page subtitle 38 mm (1.5 in) exit,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,actual_exit_diameter_mm,38,PDF: Throat Diameter 38 mm (1.5 in); parsed from 2451_original.pdf with pdftotext,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,exit_angle_convention,unknown,no exit angle published,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451J-16,adaptation_throat,none,PDF: phasing plug provides in-phase summation at the 38 mm exit; no separate adaptation throat described,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,impedance_ohm,16,PDF: Nominal Impedance 2451H 8 ohms / 2451J 16 ohms; variant is 2451J-16,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,re_ohm,8.5,PDF: DC Resistance 8.5 ohms +/-10% at 25 C (2451J-16),https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,bl_tm,18.0,PDF: Bl Factor 18.0 T m (2451J-16),https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,min_crossover_hz,,"[unresolved] PDF states 'Frequency Range: 500 Hz or higher, 12 dB/octave minimum'; no separately labelled recommended minimum crossover",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451J-16,power_aes_w,100,"PDF: 100 W continuous program above 500 Hz; 150 W continuous program above 1 kHz (continuous program, not AES)",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,sensitivity_db,111,"PDF: 111 dB SPL, 1 W @ 1 m on-axis on horn with Q=6.3, averaged in the 2 kHz octave band; 118 dB SPL, 1 mW on plane wave tube",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,frequency_range_hz,500-20000,"PDF: 500 Hz or higher, 12 dB/octave minimum; landing page 500 Hz to 20 kHz response",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,mounting,4 x 1/4-20 threaded holes on 114 mm PCD,"PDF: Four 1/4-20 threaded holes, 90 deg apart on 114 mm (4.5 in) diameter",https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,published
+JBL 2451H/J,2451J-16,sd_cm2,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451J-16,mmd_g,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451J-16,fs_hz,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451J-16,cms_mm_per_n,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved
+JBL 2451H/J,2451J-16,qms,,[unresolved] not published on the manufacturer page/datasheet,https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf,2026-11-27,unresolved

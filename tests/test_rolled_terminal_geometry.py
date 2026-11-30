@@ -1,4 +1,4 @@
-﻿"""Focused CPU contracts for the H-only rolled terminal roll/C law.
+"""Focused CPU contracts for the H-only rolled terminal roll/C law.
 
 Covers the additive zero control, V/throat/depth preservation, the roll-onset/lip landmarks,
 digest/schema/driver guards, rolling guards and composition with the front-load CD law.

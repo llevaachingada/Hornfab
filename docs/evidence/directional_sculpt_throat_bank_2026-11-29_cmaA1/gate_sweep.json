@@ -1,0 +1,289 @@
+{
+ "thresholds": {
+  "S1_dJ": -0.1,
+  "G1_node_hz": 10000.0,
+  "G2_gain_deg": 2.0,
+  "G3_beam_deg": 3.0,
+  "G4_di_db": 0.5,
+  "G5_axis_db": 1.5,
+  "gain_band_hz": [
+   5300.0,
+   7500.0
+  ],
+  "beam_band_hz": [
+   8000.0,
+   10000.0
+  ],
+  "axis_band_hz": [
+   4000.0,
+   10000.0
+  ]
+ },
+ "reference": "runs\\directional_sculpt_hf_sweep_2026-11-28\\E6_replay__epw10_ts0.75",
+ "cases": {
+  "cma_c438ae_e15__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.3889188929557648,
+    "gain_deg": 4.659066663130325,
+    "beam_min_h_deg": 52.793958489262806,
+    "beam_min_v_deg": 32.55423901445755,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.492318752693656,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.4057724482588867
+   },
+   "verdict": "fail G3"
+  },
+  "cma_c438ae_e28__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.5762990477618501,
+    "gain_deg": 4.977656705926613,
+    "beam_min_h_deg": 52.44814680769166,
+    "beam_min_v_deg": 32.584659095039754,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.506772050685004,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.4024051282612504
+   },
+   "verdict": "fail G3"
+  },
+  "cma_c438ae_e31__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.3769994905765799,
+    "gain_deg": 4.550440331618681,
+    "beam_min_h_deg": 52.936177300380734,
+    "beam_min_v_deg": 32.62918390022294,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.480050265279033,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.3948458340640286
+   },
+   "verdict": "fail G3"
+  },
+  "cma_c438ae_e32__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.5465825888989144,
+    "gain_deg": 4.967772559771568,
+    "beam_min_h_deg": 52.47095727802618,
+    "beam_min_v_deg": 32.578976852272056,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.50586454299021,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.40391307008616195
+   },
+   "verdict": "fail G3"
+  },
+  "cma_d5ea9e_e30__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.317209254138966,
+    "gain_deg": 4.790903010906867,
+    "beam_min_h_deg": 52.89173559639362,
+    "beam_min_v_deg": 32.27014255345577,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.519926287576958,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.445585382763781
+   },
+   "verdict": "fail G3"
+  },
+  "cma_d5ea9e_e32__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.325657370099293,
+    "gain_deg": 4.9810461554961805,
+    "beam_min_h_deg": 52.80793743640236,
+    "beam_min_v_deg": 32.13786534530409,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.537904550191847,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.4663490578231517
+   },
+   "verdict": "fail G3"
+  },
+  "cma_d5ea9e_e39__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.3196820845479635,
+    "gain_deg": 4.857077359675337,
+    "beam_min_h_deg": 52.90829269221367,
+    "beam_min_v_deg": 32.281801885986354,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.51813631966757,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.44695289961823903
+   },
+   "verdict": "fail G3"
+  },
+  "cma_d5ea9e_e45__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.2738690195422535,
+    "gain_deg": 4.779893893121077,
+    "beam_min_h_deg": 52.874470008292775,
+    "beam_min_v_deg": 32.20169579291009,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.53510971126796,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.45383784686035256
+   },
+   "verdict": "fail G3"
+  },
+  "cma_f5621c_e24__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.348840220292864,
+    "gain_deg": 4.844838206787962,
+    "beam_min_h_deg": 52.760766821477816,
+    "beam_min_v_deg": 32.2831906518756,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.529224225691678,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.4425430844738969
+   },
+   "verdict": "fail G3"
+  },
+  "cma_f5621c_e27__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.2451333875572317,
+    "gain_deg": 4.577697191572746,
+    "beam_min_h_deg": 53.09868251129092,
+    "beam_min_v_deg": 32.31310894021421,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.51266873082446,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.4350748006119005
+   },
+   "verdict": "fail G3"
+  },
+  "cma_f5621c_e36__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.5271245798868236,
+    "gain_deg": 4.886443430551161,
+    "beam_min_h_deg": 52.66429126393953,
+    "beam_min_v_deg": 32.56080611769684,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.50088175480607,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.40255876961209935
+   },
+   "verdict": "fail G3"
+  },
+  "cma_f5621c_e6__epw10_ts0.75": {
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "values": {
+    "first_node_hz": null,
+    "worst_neck_db": 1.3520820161458431,
+    "gain_deg": 4.760834729471931,
+    "beam_min_h_deg": 52.807736200124964,
+    "beam_min_v_deg": 32.383369857762744,
+    "e6_beam_min_h_deg": 57.22016315062764,
+    "e6_beam_min_v_deg": 34.42076105052065,
+    "di_max_8_10k": 16.520736098144557,
+    "e6_di_max_8_10k": 16.148810010928823,
+    "axis_max_abs_delta_db": 0.431485169941098
+   },
+   "verdict": "fail G3"
+  }
+ }
+}

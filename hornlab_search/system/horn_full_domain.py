@@ -52,6 +52,7 @@ from ..config import Config, load_config, mesh_spec
 from ..design.generators import grid as grid_gen
 from ..mesh import sizing
 from ..mesh.build import build_mesh, read_msh_summary
+from ..system import horn_assets
 from ..system.boundarylab import assemble
 from ..types import Design, MeshSpec
 
@@ -77,7 +78,7 @@ __all__ = [
 ]
 
 #: Canonical read-only run tree (the same default ``horn_assets`` uses).
-DEFAULT_RUNS_ROOT = Path("C:/Users/hunte/Hrns/hornlab-search/runs")
+DEFAULT_RUNS_ROOT = Path(horn_assets.DEFAULT_RUNS_ROOT)
 #: Primary reference asset (handoff W1 route A / REF-02).
 DEFAULT_RUN_NAME = "20261118T200653Z-screen-31495a"
 DEFAULT_DESIGN_HASH = "9e02db06ecc3"
@@ -146,7 +147,7 @@ def discover_asset(runs_root: str | Path | None = None,
     recipe from memory.  The reconstructed :class:`~hornlab_search.types.Design`
     hash is verified against ``design.json["design_hash"]``.
     """
-    root = Path(runs_root) if runs_root is not None else DEFAULT_RUNS_ROOT
+    root = Path(runs_root) if runs_root is not None else horn_assets.default_runs_root()
     run_dir = root / run_name
     design_dir = run_dir / "designs" / design_hash
     design_path = design_dir / "design.json"

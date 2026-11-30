@@ -61,6 +61,30 @@ def implementation_digest():
     return digest.hexdigest()
 
 
+_REPLAY_ALLOWLIST = Path(__file__).with_name("rows_bb_v1_replay_allowlist.json")
+
+
+def accepted_digests():
+    """The current digest plus older digests PROVEN replay-identical (owner decision 2026-11-29).
+
+    ``rows_bb_v1`` hashes grid.py/profiles.py/throat_hv.py, so unrelated edits there move its digest. An older digest
+    is accepted only through ``rows_bb_v1_replay_allowlist.json`` (a data file, deliberately outside the digest),
+    whose entries are written solely by ``tools/geometry/rows_bb_replay_parity.py --write-allowlist`` when EVERY
+    saved design with that digest rebuilds a byte-identical mesh at the checked checkout. New designs always record
+    the current digest.
+    """
+    import json
+    out = {implementation_digest()}
+    try:
+        data = json.loads(_REPLAY_ALLOWLIST.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return out
+    for digest, entry in (data.get("accepted") or {}).items():
+        if isinstance(entry, dict) and entry.get("parity") == "all_meshes_identical":
+            out.add(digest)
+    return out
+
+
 def _parent_spec(spec):
     """The generic rows spec of the parent (no knobs)."""
     if not is_family_spec(spec):
@@ -80,7 +104,7 @@ def _check_recipe(block):
     rows = block["rows"]
     if set(rows) - _ROW_META:
         raise GeneratorError("unknown rows_bb_v1 rows metadata")
-    if rows.get("schema") != SCHEMA or rows.get("implementation_sha256") != implementation_digest():
+    if rows.get("schema") != SCHEMA or rows.get("implementation_sha256") not in accepted_digests():
         raise GeneratorError("rows_bb_v1 schema or implementation differs from saved recipe")
     if "knobs" not in block:
         raise GeneratorError("rows_bb_v1 knobs are required")

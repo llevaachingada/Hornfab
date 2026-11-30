@@ -1,0 +1,153 @@
+bounds:
+  g_L_mm:
+    lo: 244.9
+    hi: 244.9
+    search: false
+  g_a_d_deg:
+    lo: 5.0
+    hi: 5.0
+    search: false
+  g_a_h_deg:
+    lo: 34.8933034795
+    hi: 34.8933034795
+    search: false
+  g_a_v_deg:
+    lo: 26.757225392
+    hi: 26.757225392
+    search: false
+  g_beak_h_mm:
+    lo: -15.0
+    hi: -15.0
+    search: false
+  g_beak_start:
+    lo: 0.65
+    hi: 0.65
+    search: false
+  g_beak_v_mm:
+    lo: 15.0
+    hi: 15.0
+    search: false
+  g_k:
+    lo: 1.0
+    hi: 1.0
+    search: false
+  g_k_v:
+    lo: 3.0
+    hi: 3.0
+    search: false
+  g_n:
+    lo: 2.5626991237
+    hi: 2.5626991237
+    search: false
+  g_q:
+    lo: 0.996
+    hi: 0.996
+    search: false
+  g_r_lip_mm:
+    lo: 18.2138278197
+    hi: 18.2138278197
+    search: false
+  g_s:
+    lo: 0.4370597301
+    hi: 0.4370597301
+    search: false
+  g_s_v:
+    lo: 0.5512
+    hi: 0.5512
+    search: false
+  g_sf_ab:
+    lo: 0.8307639652
+    hi: 0.8307639652
+    search: false
+  g_sf_amt:
+    lo: 0.1880415375
+    hi: 0.1880415375
+    search: false
+  g_sf_m:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  g_sf_n1:
+    lo: 1.8
+    hi: 1.8
+    search: false
+  g_sf_n2:
+    lo: 7.0
+    hi: 7.0
+    search: false
+  g_sf_start:
+    lo: 0.25
+    hi: 0.25
+    search: false
+  g_wrap_deg:
+    lo: 81.3898015929
+    hi: 81.3898015929
+    search: false
+  g_beak_d_mm:
+    lo: -20.0
+    hi: -20.0
+    search: false
+brief_file: ../../../examples/briefs/cd_v11_2026-11-20/room_landscape_80x50_700_hf1440_v11cd.yaml
+description: 'single: P1 FAV + ridge 8 + beak H-15/V+15'
+family: FREEFORM
+generator:
+  n_phi: 25
+  n_s: 40
+  name: grid
+  rows:
+    type: osse_rollback
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+mesh:
+  dof_cap_final: 24000
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_per_triangle: 0.51
+  epw: 6.0
+  quadrants: '1'
+name: rb_ridge5_beakdiag
+search:
+  algorithm: cma
+  budget: 1
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  infeasible_penalty: resample_strict
+  max_attempts: 300
+  popsize: null
+  seed: 1234
+  sigma0: 0.1
+  tolfun: 0.001
+seed_params:
+  g_L_mm: 244.9
+  g_a_d_deg: 5.0
+  g_a_h_deg: 34.8933034795
+  g_a_v_deg: 26.757225392
+  g_beak_h_mm: -15.0
+  g_beak_start: 0.65
+  g_beak_v_mm: 15.0
+  g_k: 1.0
+  g_k_v: 3.0
+  g_n: 2.5626991237
+  g_q: 0.996
+  g_r_lip_mm: 18.2138278197
+  g_s: 0.4370597301
+  g_s_v: 0.5512
+  g_sf_ab: 0.8307639652
+  g_sf_amt: 0.1880415375
+  g_sf_m: 4.0
+  g_sf_n1: 1.8
+  g_sf_n2: 7.0
+  g_sf_start: 0.25
+  g_wrap_deg: 81.3898015929
+  g_beak_d_mm: -20.0
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900

@@ -1,0 +1,68 @@
+night: cd_backbone_xband_2026-11-28
+lane: gpu
+# STAGED, NOT RUN: extended-band (2-12 kHz) diagnostic for the rolled backbone keepers; predeclared in docs/evidence/cd_backbone_hardening_2026-11-28/README.md. Run only when the GPU lane is free.
+jobs:
+  - id: rolled_bb_control_xband
+    kind: command
+    timeout_s: 1800
+    env:
+      HORNLAB_GPU_LOCK: refuse
+    argv:
+      - .venv\Scripts\hornlab-search.exe
+      - run
+      - --config
+      - examples/typologies/cd_backbone_xband_2026-11-28/rolled_bb_control_xband.yaml
+      - --mode
+      - verify
+      - --cache-dir
+      - runs/cd_backbone_xband_2026-11-28/cache_rolled_bb_control_xband
+      - --dataset-dir
+      - runs/cd_backbone_xband_2026-11-28/dataset
+  - id: rolled_bb_h065_th025_xband
+    kind: command
+    timeout_s: 1800
+    env:
+      HORNLAB_GPU_LOCK: refuse
+    argv:
+      - .venv\Scripts\hornlab-search.exe
+      - run
+      - --config
+      - examples/typologies/cd_backbone_xband_2026-11-28/rolled_bb_h065_th025_xband.yaml
+      - --mode
+      - verify
+      - --cache-dir
+      - runs/cd_backbone_xband_2026-11-28/cache_rolled_bb_h065_th025_xband
+      - --dataset-dir
+      - runs/cd_backbone_xband_2026-11-28/dataset
+  - id: rolled2_bb_control_xband
+    kind: command
+    timeout_s: 1800
+    env:
+      HORNLAB_GPU_LOCK: refuse
+    argv:
+      - .venv\Scripts\hornlab-search.exe
+      - run
+      - --config
+      - examples/typologies/cd_backbone_xband_2026-11-28/rolled2_bb_control_xband.yaml
+      - --mode
+      - verify
+      - --cache-dir
+      - runs/cd_backbone_xband_2026-11-28/cache_rolled2_bb_control_xband
+      - --dataset-dir
+      - runs/cd_backbone_xband_2026-11-28/dataset
+  - id: rolled2_bb_h065_th025_xband
+    kind: command
+    timeout_s: 1800
+    env:
+      HORNLAB_GPU_LOCK: refuse
+    argv:
+      - .venv\Scripts\hornlab-search.exe
+      - run
+      - --config
+      - examples/typologies/cd_backbone_xband_2026-11-28/rolled2_bb_h065_th025_xband.yaml
+      - --mode
+      - verify
+      - --cache-dir
+      - runs/cd_backbone_xband_2026-11-28/cache_rolled2_bb_h065_th025_xband
+      - --dataset-dir
+      - runs/cd_backbone_xband_2026-11-28/dataset

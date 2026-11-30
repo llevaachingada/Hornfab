@@ -1,0 +1,287 @@
+# Native BLD -> landscape RX34-class parents (plan ticket T1; owner brief 2026-11-29 §1-§2). CPU geometry only.
+# Built by tools/geometry/directional_sculpt_v3.py <this file> --out runs/directional_sculpt_bld_landscape_2026-11-29
+# (mesh defaults epw 6, f_max 8000 Hz, throat res scale 0.5 = the R4_entry settings). Report:
+# tools/geometry/directional_bld_landscape_report.py. Evidence: docs/evidence/directional_sculpt_bld_landscape_2026-11-29/.
+#
+# Frozen BLD recipe (R4_entry, runs/directional_sculpt_v3_2026-11-28_r2/R4_entry): r0 18 mm, 36 mm driver-matched
+# 2 deg entry over 9 mm, a0 = 8 - 35 cos^4(psi) signed throat angle (H constricted; the V stays at 8), BLD
+# k 3 / q 4.5 / r 0.25 / m 0.82 / b 0.29, native R-OSSE rollback. NO new generator, NO STL stretch, NO CAD re-section:
+# every step is one of the existing v2/v3 YAML laws.
+#
+# Each case carries its FULL spec (no `defaults`/`like`): the v3 tool builds case["spec"] verbatim.
+# `control:` names the matched reference for the deviation/authority map; the report tool walks the same chain.
+#
+# Two kernel facts that shape this bank (both are measured in the evidence README, not assumed):
+#  * the v3 native branch does not evaluate `size_to`, so L1/L2 carry the SOLVED superellipse a/b as numbers
+#    (a 208 / b 145 = the directional_sculpt_v2.size_to solution for 416 x 290 outer on the pinch-free body);
+#  * the v3 kernel refuses `front_plane` together with `return.native`, and the v2 native branch ignores BOTH
+#    `front_plane` and `entry`. L2 therefore cannot be built at all; see its `purpose` and the README refusal log.
+# L3/L4/L4b carry `size_to` (sizing_return = the independent return), so `build_geometry` re-solves
+# laws.R.superellipse in place: the 208/145 written there is only the seed, the realized values are
+# 232.6503/135.8762 (L3) and 223.2815/137.1928 (L4, L4b) -- see runs/.../<case>/case.json -> resolved_spec.
+mesh_config: examples/typologies/fav8_2026-11-20/fav8__k1_cd_polish.yaml
+cases:
+- id: L0
+  group: bld_landscape
+  purpose: R4_entry unchanged (square 369 x 369 x 157, native rollback) - anchor; must reproduce the saved R4_entry
+    rows/mesh SHA
+  control: R4_entry
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 9.0
+      angle_deg: 2.0
+    front_plane: null
+    return:
+      native: true
+    laws:
+      R: 184.252
+      a: 39.5
+      a0:
+        value: 8.0
+        pinch:
+          amp: 35.0
+          pow: 4.0
+          axis: h
+      k: 3.0
+      q: 4.5
+      r: 0.25
+      m: 0.82
+      b: 0.29
+- id: L1
+  group: bld_landscape
+  purpose: L0 with the mouth radius carried to the RX34 aperture 416 x 290 by superellipse a/b only (n 2 - the one
+    exponent for which the R4 anchor a=b=184.252 is exactly a circle); BLD a0 law, entry and native rollback untouched
+  control: L0
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 9.0
+      angle_deg: 2.0
+    front_plane: null
+    return:
+      native: true
+    laws:
+      R:
+        superellipse:
+          a: 208.0
+          b: 145.0
+          n: 2.0
+      a: 39.5
+      a0:
+        value: 8.0
+        pinch:
+          amp: 35.0
+          pow: 4.0
+          axis: h
+      k: 3.0
+      q: 4.5
+      r: 0.25
+      m: 0.82
+      b: 0.29
+- id: L2
+  group: bld_landscape
+  purpose: 'P2a: L1 + front_plane 204 (RX34 depth). REFUSED BY THE KERNEL - the native rollback is the R-OSSE
+    curve''s own turning point, so there is no independent roll-on station to plane: "_directional_sculpt_v3.validate"
+    raises "native return cannot be combined with slot, front_plane or independent return settings". No v2 fallback:
+    the v2 native branch silently drops BOTH front_plane and entry, so it would not be L2 either. P2a is therefore
+    L1 (see the evidence README).'
+  control: L1
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 9.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      native: true
+    laws:
+      R:
+        superellipse:
+          a: 208.0
+          b: 145.0
+          n: 2.0
+      a: 39.5
+      a0:
+        value: 8.0
+        pinch:
+          amp: 35.0
+          pow: 4.0
+          axis: h
+      k: 3.0
+      q: 4.5
+      r: 0.25
+      m: 0.82
+      b: 0.29
+- id: L3
+  group: bld_landscape
+  purpose: 'P2b: L1 laws + front_plane 204 + the independent rounded return (E6 values rho 30 / end 200 / blend 12).
+    size_to.sizing_return is P2b''s own return (the WP3 table), so the 416 x 290 target is reached by the realised
+    return-inclusive envelope. NOTE: the two return families consume the R law differently (native peaks at the R-OSSE
+    apex; the 72 deg roll-on plus lip peaks lower), so P2a and P2b cannot share one R scale - see the README confound.'
+  control: L2
+  size_to:
+    W: 416.0
+    H: 290.0
+    sizing_return:
+      rho_mm: 30.0
+      end_deg: 200.0
+      blend_mm: 12.0
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 9.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 30.0
+      end_deg: 200.0
+      blend_mm: 12.0
+    laws:
+      R:
+        superellipse:
+          a: 208.0
+          b: 145.0
+          n: 2.0
+      a: 39.5
+      a0:
+        value: 8.0
+        pinch:
+          amp: 35.0
+          pow: 4.0
+          axis: h
+      k: 3.0
+      q: 4.5
+      r: 0.25
+      m: 0.82
+      b: 0.29
+- id: L4
+  group: bld_landscape
+  purpose: L3 with the body wall law moved to the RX coverage anchors 80 x 50 (a anchors 30 / 28.5 / 26 / 22 / 20 as
+    in the RX bank defaults) while the BLD a0 throat law, the R aperture and the return stay frozen
+  control: L3
+  size_to:
+    W: 416.0
+    H: 290.0
+    sizing_return:
+      rho_mm: 30.0
+      end_deg: 200.0
+      blend_mm: 12.0
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 9.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 30.0
+      end_deg: 200.0
+      blend_mm: 12.0
+    laws:
+      R:
+        superellipse:
+          a: 208.0
+          b: 145.0
+          n: 2.0
+      a:
+        anchors:
+        - 30.0
+        - 28.5
+        - 26.0
+        - 22.0
+        - 20.0
+      a0:
+        value: 8.0
+        pinch:
+          amp: 35.0
+          pow: 4.0
+          axis: h
+      k: 3.0
+      q: 4.5
+      r: 0.25
+      m: 0.82
+      b: 0.29
+- id: L4b
+  group: bld_landscape
+  purpose: 'PROBE BEYOND THE WP3 TABLE: the smallest legal form of L4''s intent. L4 is refused because the BLD a0
+    law (H throat angle -27 deg) and the RX coverage anchor a_H 30 deg are infeasible together (the H meridian crosses
+    the axis); at constant a the floor is a_H ~ 34.3 deg, and at a_H 30 deg the deepest legal pinch is amp 27.0 (min
+    r/r0 0.409 at z 51 mm). Everything else is L3: R aperture, entry, return, front plane, BLD k/q/r/m/b.'
+  control: L3
+  size_to:
+    W: 416.0
+    H: 290.0
+    sizing_return:
+      rho_mm: 30.0
+      end_deg: 200.0
+      blend_mm: 12.0
+  spec:
+    r0: 18.0
+    wall_thickness_mm: 3.0
+    n_phi: 49
+    n_core: 140
+    n_ret: 40
+    station_gamma: 1.35
+    join_deg: 72.0
+    entry:
+      length_mm: 9.0
+      angle_deg: 2.0
+    front_plane: 204.0
+    return:
+      rho_mm: 30.0
+      end_deg: 200.0
+      blend_mm: 12.0
+    laws:
+      R:
+        superellipse:
+          a: 208.0
+          b: 145.0
+          n: 2.0
+      a:
+        anchors:
+        - 30.0
+        - 28.5
+        - 26.0
+        - 22.0
+        - 20.0
+      a0:
+        value: 8.0
+        pinch:
+          amp: 27.0
+          pow: 4.0
+          axis: h
+      k: 3.0
+      q: 4.5
+      r: 0.25
+      m: 0.82
+      b: 0.29

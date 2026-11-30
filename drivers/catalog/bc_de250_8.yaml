@@ -1,0 +1,40 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: B&C Speakers
+  model: DE250
+  variant: DE250-8
+  impedance_ohm: 8
+  architecture: unknown
+  source_url: https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "manufacturer product page, retrieved 2026-11-27"
+  evidence_grade: published
+interface:
+  nominal_exit: "1 in"
+  actual_exit_diameter_mm: 25
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: "2 x M6 180 deg on 76 mm PCD + 3 x M6 120 deg on 57 mm PCD"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published:
+    le_mh: 0.11
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 1600
+  min_crossover_filter: null
+  min_crossover_condition: "Recommended Crossover: 1.6 kHz (slope not stated on the product page)"
+  power_aes_w: 60
+  power_condition: "Nominal Power Handling 60 W; Continuous Power Handling 120 W (defined as 3 dB greater than nominal)"
+  sensitivity_db: 108.5
+  sensitivity_condition: "manufacturer sensitivity specification (measurement conditions not stated on the product page)"
+  frequency_range_hz: [1000, 18000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Polyimide diaphragm; 44 mm aluminium voice coil; 0.11 mH; 1.85 T; mounting 2 x M6 180 deg on 76 mm diameter and 3 x M6 120 deg on 57 mm diameter. Diaphragm shape not stated, so architecture is unknown."

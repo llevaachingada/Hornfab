@@ -1,0 +1,43 @@
+# Parent baseline bank (WP2 T2/T5/T6; DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29 section 2, P-set P1/P5/P6).
+#
+# One ALL-NULL baseline per parent: the builder rebuilds the parent from its bank (v2 bank resolved through
+# directional_sculpt_v2.resolve_case, v3 case already resolved), checks the rebuilt station grid against the archived
+# rows.npz bit-for-bit, and meshes it on the parent's OWN screen route (read from the archived case.json: verify mode,
+# f_max 8 kHz, EPW 6, throat res scale as recorded). So every case here reproduces the archived parent mesh SHA256 and
+# IS the parent; nothing is sculpted.
+#
+# Built with:
+#   .venv\Scripts\python.exe -B -m tools.geometry.directional_sculpt_throat_bank \
+#       examples\typologies\directional_parents_2026-11-29\parents.yaml --out runs\directional_parents_2026-11-29
+#
+# Then each baseline is solved once (the ONLY allowed way to solve a parent's own baseline):
+#   directional_wave_queue screen --bank runs/directional_parents_2026-11-29 --night ds_parent_baselines_2026-11-29 --baseline
+#
+# KEEP OUT of --baseline: E6_replay's mesh is already solved by the lane control
+# (runs/directional_sculpt_relief_screen_2026-11-28/E6_replay, J 8.1201); the queue skips it as a duplicate solve.
+#
+# P6 RX28_E6 is MESHED here (T2 proof) but NOT in the baseline night: its r0 is 12.7 mm while the Home-700 v11 brief's
+# driver exit radius is 18 mm, so the shared admission refuses it. P6 needs an RX28 / 1-inch brief: OWNER DECISION.
+schema: directional-sculpt-throat-bank-v1
+parents:
+  - id: E6_replay
+    label: P1
+    bank: examples/typologies/directional_sculpt_v3_2026-11-28/bank.yaml
+    case: E6_replay
+    reference: runs/directional_sculpt_v3_2026-11-28_r2/E6_replay
+    format: v3
+    note: "P1 reference parent (RX34 size, photo-like, rounded return): already baselined, reproduced here only"
+  - id: RX10c
+    label: P5
+    bank: examples/typologies/directional_sculpt_v2_2026-11-28/bank.yaml
+    case: RX10c
+    reference: runs/directional_sculpt_v2_2026-11-28/RX10c
+    format: v2
+    note: "P5 slow-flare parent (k 5, q 2), 416 x 293 x 208, r0 18: baseline solve queued"
+  - id: RX28_E6
+    label: P6
+    bank: examples/typologies/directional_sculpt_v2_2026-11-28/bank.yaml
+    case: RX28_E6
+    reference: runs/directional_sculpt_v2_2026-11-28/RX28_E6
+    format: v2
+    note: "P6 compact RX28-size (333 x 230 x 154), r0 12.7: needs an RX28 / 1-inch brief (owner decision); mesh only"

@@ -1,0 +1,706 @@
+[
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/lame_bb_h050_m040.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 29.7121,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.141,
+   10.201
+  ],
+  "entrance_deg_V": [
+   10.074,
+   10.074
+  ],
+  "throat_station_max_delta_mm": 3.972054645195637e-15,
+  "return_max_delta_mm": 4.263256414560601e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 8.184,
+  "core_extent_z_mm": [
+   11.37,
+   207.07
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/lame_bb_h075_m040_t25_r20.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 29.531,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.141,
+   10.166
+  ],
+  "entrance_deg_V": [
+   10.074,
+   10.074
+  ],
+  "throat_station_max_delta_mm": 0.0,
+  "return_max_delta_mm": 2.842170943040401e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 15.611,
+  "core_extent_z_mm": [
+   5.61,
+   207.05
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/lame_bb_h100_m040.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 29.7047,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.141,
+   10.261
+  ],
+  "entrance_deg_V": [
+   10.074,
+   10.074
+  ],
+  "throat_station_max_delta_mm": 3.66205343881779e-15,
+  "return_max_delta_mm": 4.081757258616412e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 16.369,
+  "core_extent_z_mm": [
+   5.64,
+   207.06
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/lame_bb_h100_m040_t25_r15.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 29.3876,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.141,
+   10.177
+  ],
+  "entrance_deg_V": [
+   10.074,
+   10.074
+  ],
+  "throat_station_max_delta_mm": 3.66205343881779e-15,
+  "return_max_delta_mm": 4.081757258616412e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 24.327,
+  "core_extent_z_mm": [
+   5.54,
+   207.01
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/lame_bb_h100_m040_t25_r20.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 29.4683,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.141,
+   10.175
+  ],
+  "entrance_deg_V": [
+   10.074,
+   10.074
+  ],
+  "throat_station_max_delta_mm": 3.66205343881779e-15,
+  "return_max_delta_mm": 4.081757258616412e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 20.814,
+  "core_extent_z_mm": [
+   5.58,
+   207.05
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/lame_bb_h100_m040_t30_r15.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 29.3969,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.141,
+   10.163
+  ],
+  "entrance_deg_V": [
+   10.074,
+   10.074
+  ],
+  "throat_station_max_delta_mm": 3.66205343881779e-15,
+  "return_max_delta_mm": 4.081757258616412e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 22.939,
+  "core_extent_z_mm": [
+   5.55,
+   207.01
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled2_bb_h050_th025.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.4913,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.389,
+   2.392
+  ],
+  "entrance_deg_V": [
+   2.221,
+   2.221
+  ],
+  "throat_station_max_delta_mm": 3.972054645195637e-15,
+  "return_max_delta_mm": 6.51223174224333e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 13.331,
+  "core_extent_z_mm": [
+   3.01,
+   194.78
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled2_bb_h065_th025.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.4842,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.389,
+   2.393
+  ],
+  "entrance_deg_V": [
+   2.221,
+   2.221
+  ],
+  "throat_station_max_delta_mm": 5.0242958677880805e-15,
+  "return_max_delta_mm": 5.859285502108464e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 17.33,
+  "core_extent_z_mm": [
+   3.0,
+   194.78
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h035.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5443,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.401
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 3.972054645195637e-15,
+  "return_max_delta_mm": 6.961868572213853e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 10.84,
+  "core_extent_z_mm": [
+   3.05,
+   186.78
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h045.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5395,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.404
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 3.972054645195637e-15,
+  "return_max_delta_mm": 6.355287432313019e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 13.937,
+  "core_extent_z_mm": [
+   3.04,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h050.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5371,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.406
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 0.0,
+  "return_max_delta_mm": 6.365209823104904e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 15.486,
+  "core_extent_z_mm": [
+   3.03,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h050_th025.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5377,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.394
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 0.0,
+  "return_max_delta_mm": 6.365209823104904e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 13.148,
+  "core_extent_z_mm": [
+   3.05,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h065.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5299,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.411
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 5.0242958677880805e-15,
+  "return_max_delta_mm": 6.961868572213853e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 20.131,
+  "core_extent_z_mm": [
+   3.01,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h065_ri022.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5211,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.412
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 5.0242958677880805e-15,
+  "return_max_delta_mm": 6.961868572213853e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 22.884,
+  "core_extent_z_mm": [
+   2.99,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h065_ri038.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5394,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.409
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 5.0242958677880805e-15,
+  "return_max_delta_mm": 6.961868572213853e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 17.242,
+  "core_extent_z_mm": [
+   3.04,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h065_th025.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5307,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.395
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 5.0242958677880805e-15,
+  "return_max_delta_mm": 6.961868572213853e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 17.093,
+  "core_extent_z_mm": [
+   3.03,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h065_th030.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5342,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.393
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 5.0242958677880805e-15,
+  "return_max_delta_mm": 6.961868572213853e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 15.486,
+  "core_extent_z_mm": [
+   3.04,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h080_th030.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.528,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.394
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 3.972054645195637e-15,
+  "return_max_delta_mm": 6.961868572213853e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 19.06,
+  "core_extent_z_mm": [
+   3.02,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_backbone_2026-11-25/rolled_bb_h100.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 3.5131,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   2.39,
+   2.423
+  ],
+  "entrance_deg_V": [
+   2.236,
+   2.236
+  ],
+  "throat_station_max_delta_mm": 3.972054645195637e-15,
+  "return_max_delta_mm": 5.859285502108464e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 30.972,
+  "core_extent_z_mm": [
+   2.96,
+   186.55
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/iwar_bb_h065_v000_t25_r30.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 32.2305,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   6.802,
+   6.868
+  ],
+  "entrance_deg_V": [
+   6.031,
+   6.031
+  ],
+  "throat_station_max_delta_mm": 3.66205343881779e-15,
+  "return_max_delta_mm": 2.842170943040401e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 16.029,
+  "core_extent_z_mm": [
+   9.69,
+   235.35
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/iwar_bb_h100_v000_t25_r20.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 31.9788,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   6.802,
+   6.918
+  ],
+  "entrance_deg_V": [
+   6.031,
+   6.031
+  ],
+  "throat_station_max_delta_mm": 0.0,
+  "return_max_delta_mm": 4.0194366942304644e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 32.263,
+  "core_extent_z_mm": [
+   9.43,
+   235.25
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/iwar_bb_h100_v000_t25_r30.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 32.1936,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   6.802,
+   6.904
+  ],
+  "entrance_deg_V": [
+   6.031,
+   6.031
+  ],
+  "throat_station_max_delta_mm": 0.0,
+  "return_max_delta_mm": 4.0194366942304644e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 24.66,
+  "core_extent_z_mm": [
+   9.58,
+   235.34
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/iwar_parent.yaml",
+  "skipped": "examples\\typologies\\cd_variants_2026-11-25\\iwar_parent.yaml: not a cd-backbone kind (iwata_ar)"
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/lcar_bb_h065_v000_t25_r30.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 51.1322,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.828,
+   10.96
+  ],
+  "entrance_deg_V": [
+   7.033,
+   7.033
+  ],
+  "throat_station_max_delta_mm": 3.66205343881779e-15,
+  "return_max_delta_mm": 5.684341886080802e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 15.367,
+  "core_extent_z_mm": [
+   11.94,
+   220.92
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/lcar_bb_h100_v000_t25_r20.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 50.7678,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.828,
+   11.059
+  ],
+  "entrance_deg_V": [
+   7.033,
+   7.033
+  ],
+  "throat_station_max_delta_mm": 0.0,
+  "return_max_delta_mm": 2.842170943040401e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 30.391,
+  "core_extent_z_mm": [
+   11.65,
+   220.92
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/lcar_bb_h100_v000_t25_r30.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 51.0816,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.828,
+   11.033
+  ],
+  "entrance_deg_V": [
+   7.033,
+   7.033
+  ],
+  "throat_station_max_delta_mm": 0.0,
+  "return_max_delta_mm": 2.842170943040401e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 23.641,
+  "core_extent_z_mm": [
+   11.81,
+   220.92
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/lcar_bb_h100_v100_t25_r30.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 51.2639,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   10.828,
+   11.033
+  ],
+  "entrance_deg_V": [
+   7.033,
+   7.139
+  ],
+  "throat_station_max_delta_mm": 0.0,
+  "return_max_delta_mm": 0.0,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 23.641,
+  "core_extent_z_mm": [
+   11.81,
+   220.92
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/lcar_parent.yaml",
+  "skipped": "examples\\typologies\\cd_variants_2026-11-25\\lcar_parent.yaml: not a cd-backbone kind (lecleach_ar)"
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/lcl_bb_h065_v000_t25_r30.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 31.9916,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   7.17,
+   7.235
+  ],
+  "entrance_deg_V": [
+   5.515,
+   5.515
+  ],
+  "throat_station_max_delta_mm": 0.0,
+  "return_max_delta_mm": 3.1776437161565096e-14,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 21.482,
+  "core_extent_z_mm": [
+   9.65,
+   234.75
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/lcl_bb_h100_v000_t25_r20.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 31.743,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   7.17,
+   7.283
+  ],
+  "entrance_deg_V": [
+   5.515,
+   5.515
+  ],
+  "throat_station_max_delta_mm": 3.972054645195637e-15,
+  "return_max_delta_mm": 0.0,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 40.439,
+  "core_extent_z_mm": [
+   9.37,
+   234.56
+  ]
+ },
+ {
+  "config": "examples/typologies/cd_variants_2026-11-25/lcl_bb_h100_v000_t25_r30.yaml",
+  "min_r_over_r0": 1.0,
+  "pinch": false,
+  "area_monotone_to_forward": true,
+  "area_min_step_mm2": 31.9257,
+  "parent_area_monotone": true,
+  "entrance_deg_H": [
+   7.17,
+   7.272
+  ],
+  "entrance_deg_V": [
+   5.515,
+   5.515
+  ],
+  "throat_station_max_delta_mm": 3.972054645195637e-15,
+  "return_max_delta_mm": 0.0,
+  "rim_max_delta_mm": 0.0,
+  "max_displacement_mm": 33.049,
+  "core_extent_z_mm": [
+   9.5,
+   234.73
+  ]
+ }
+]

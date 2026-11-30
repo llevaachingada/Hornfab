@@ -6304,6 +6304,7 @@ async function viewRunDetail(id) {
         <nav class="run-tabs" aria-label="Views of this run">
           <a class="run-tab-link" aria-current="page" href="#/run/${esc(id)}">Overview</a>
           <a class="run-tab-link" href="#/run/${esc(id)}/3d">3D</a>
+          ${sum.best_hash ? `<a class="run-tab-link" href="/acoustic-fields.html?run=${encodeURIComponent(id)}&amp;design=${encodeURIComponent(sum.best_hash)}" title="Open the best design from this exact run if its boundary trace was archived">Acoustic field (best)</a>` : ""}
           <a class="run-tab-link" href="#/run/${esc(id)}/balloon" title="The stored directivity balloon in 3D — shape + colour = SPL, isobar rings, radar slicer, freq × angle slice">Balloon</a>
           ${isVerify ? "" : `<a class="run-tab-link" href="#/run/${esc(id)}/evolution">Evolution</a>
           <a class="run-tab-link" href="#/run/${esc(id)}/umap" title="2-D cloud of OK designs in the searchable unit box (UMAP if installed, else PCA); color by param quartiles or total J">Design cloud</a>
@@ -6334,7 +6335,7 @@ async function viewRunDetail(id) {
             <button type="button" data-isoview="globe" aria-pressed="false">Globe</button>
             <button type="button" data-isoview="globe360" aria-pressed="false">Full globe</button>
           </div></div>
-        <div class="cap" id="cap-polar">Level relative to on-axis at 2 m, in 3 dB colour bands (thin lines every 3 dB; the heavier line is the −6 dB beamwidth edge). A good design keeps its −6 dB edge on the coverage-target guides. Hover for values. Interpolated between the ${((d.best || {}).freqs || []).length} solved frequencies (screen fidelity), ticked below the frequency axis. Globe view: the cut data wrapped into a half-circle (front at the bottom, frequency rising outward from the centre). Full globe: the stored balloon sampled right around the circle (front at the bottom, ±180° at the top) — no extra solves, just a different slice of the same data. Axis spans the brief band; the colour map is drawn only across the solved frequencies.</div>
+        <div class="cap" id="cap-polar">Level relative to on-axis at 2 m, in 3 dB colour bands (thin lines every 3 dB; the heavier line is the −6 dB beamwidth edge). A good design keeps its −6 dB edge on the coverage-target guides. Hover for values. Interpolated between the ${((d.best || {}).freqs || []).length} solved frequencies (screen fidelity), ticked below the frequency axis. Globe view: the cut data wrapped into a half-circle (front at the bottom, frequency rising outward from the centre). Full globe: the stored balloon sampled right around the circle (front at the bottom, ±180° at the top) — no extra solves, just a different slice of the same data. Axis spans the brief band; the colour map is drawn only across the solved frequencies. The 45° diagonal is sampled from the stored balloon (positive toward +X/+Y, negative toward −X/−Y); it is diagnostic, with no H/V target guides. Angular interpolation cannot recover unsampled lobes.</div>
         <div id="polar-legend"></div>
         <div class="maps iso-maps" id="polar-maps"></div>
       </div>
@@ -6615,7 +6616,7 @@ async function viewRunDetail(id) {
     };
     // one shared scale + line key above the small multiples, instead of a colour bar on every map
     const legEl = document.getElementById("polar-legend");
-    const anyOver = [B.polar_h, B.polar_v, withStart ? S.polar_h : null, withStart ? S.polar_v : null]
+    const anyOver = [B.polar_h, B.polar_v, B.polar_d45, withStart ? S.polar_h : null, withStart ? S.polar_v : null, withStart ? S.polar_d45 : null]
       .some(r => Array.isArray(r) && r.some(row => Array.isArray(row) && row.some(v => v != null && v > 1)));
     if (legEl) legEl.innerHTML = "" && isobarLegendHtml({ target: !!(t.coverage_h_deg || t.coverage_v_deg), f0: !!f0Finite, over: anyOver, below: wideBelow, floor: !!svFloor, illustrative: false,
       corridor: !!profile, preferred: !!profile });
@@ -6625,8 +6626,8 @@ async function viewRunDetail(id) {
       capPolar.innerHTML += " White dashes: scored coverage target, drawn from the scoring floor only. Amber f0 line marks the mask boundary.";
       capPolar.dataset.scoringNote = "1";
     }
-    const plots = [["Best design · horizontal", B.polar_h, B], ["Best design · vertical", B.polar_v, B]];
-    if (withStart) plots.push(["Starting design · horizontal", S.polar_h, S], ["Starting design · vertical", S.polar_v, S]);
+    const plots = [["Best design · horizontal", B.polar_h, B], ["Best design · vertical", B.polar_v, B], ["Best design · 45° diagonal", B.polar_d45, B, true]];
+    if (withStart) plots.push(["Starting design · horizontal", S.polar_h, S], ["Starting design · vertical", S.polar_v, S], ["Starting design · 45° diagonal", S.polar_d45, S, true]);
     // view: rectangular map (frequency x angle), half globe (cut data) or full globe (balloon data)
     let view = "rect";
     try { const v = localStorage.getItem("hl.isoView"); view = (v === "globe" || v === "globe360") ? v : "rect"; } catch (_) { /* storage blocked */ }
@@ -6635,20 +6636,28 @@ async function viewRunDetail(id) {
       b.onclick = () => { try { localStorage.setItem("hl.isoView", b.dataset.isoview); } catch (_) { /* ignore */ } drawIsobars(); };
     });
     mapsEl.classList.toggle("iso-globes", view !== "rect");
-    for (const [lbl, rows, D2] of plots) {
+    for (const [lbl, rows, D2, diagonal = false] of plots) {
       const vert = /vertical/.test(lbl);
+      const angles = diagonal ? D2.angles_d45 : D2.angles;
+      if (diagonal && (!rows || !angles || (view === "globe360" && !D2.polar_d45_360))) {
+        const note = document.createElement("div");
+        note.className = "cap";
+        note.textContent = lbl + ": unavailable (no usable stored balloon).";
+        mapsEl.appendChild(note);
+        continue;
+      }
       // Scored-coverage onset per plane + the v7 floor rays (both optional, both default-off).
-      const tgtLoHz = scoreLoFor(vert ? "v" : "h");
-      const floorRays = svFloor ? { h_deg: svFloor.floor_h_deg, v_deg: svFloor.floor_v_deg } : null;
-      const corridorEdgeCurves = corridorEdgeCurvesFor(vert ? "v" : "h");
+      const tgtLoHz = diagonal ? null : scoreLoFor(vert ? "v" : "h");
+      const floorRays = !diagonal && svFloor ? { h_deg: svFloor.floor_h_deg, v_deg: svFloor.floor_v_deg } : null;
+      const corridorEdgeCurves = diagonal ? null : corridorEdgeCurvesFor(vert ? "v" : "h");
       if (view === "globe360") {
         // full circle needs the stored balloon; older runs without one simply skip this view
-        const r360 = vert ? D2.polar_v360 : D2.polar_h360;
+        const r360 = diagonal ? D2.polar_d45_360 : (vert ? D2.polar_v360 : D2.polar_h360);
         if (!r360 || !D2.angles360) continue;
         const svgEl = document.createElementNS(NS, "svg"); svgEl.setAttribute("class", "polar");
         svgEl.setAttribute("role", "img"); svgEl.setAttribute("aria-label", lbl + " full globe plot");
         mapsEl.appendChild(svgEl);
-        const tgt = vert ? t.coverage_v_deg : t.coverage_h_deg;
+        const tgt = diagonal ? null : (vert ? t.coverage_v_deg : t.coverage_h_deg);
         requestAnimationFrame(() => globePlot(svgEl, r360, D2.angles360, D2.freqs || F, { title: lbl, H: 360, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays, corridorEdgeCurves }));
         continue;
       }
@@ -6656,14 +6665,14 @@ async function viewRunDetail(id) {
       const svgEl = document.createElementNS(NS, "svg"); svgEl.setAttribute("class", "polar");
       svgEl.setAttribute("role", "img"); svgEl.setAttribute("aria-label", lbl + (view === "globe" ? " globe plot" : " isobar plot"));
       mapsEl.appendChild(svgEl);
-      const tgt = vert ? t.coverage_v_deg : t.coverage_h_deg;
+      const tgt = diagonal ? null : (vert ? t.coverage_v_deg : t.coverage_h_deg);
       if (view === "globe") {
-        requestAnimationFrame(() => globePlot(svgEl, rows, D2.angles || [], D2.freqs || F, { title: lbl, H: 320, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays, corridorEdgeCurves }));
+        requestAnimationFrame(() => globePlot(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: 320, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays, corridorEdgeCurves }));
       } else if (corridorEdgeCurves) {
         // v9 profile run: add the scored corridor spirals; the legacy call below stays byte-identical.
-        requestAnimationFrame(() => isobarMap(svgEl, rows, D2.angles || [], D2.freqs || F, { title: lbl, H: 300, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays, corridorEdgeCurves }));
+        requestAnimationFrame(() => isobarMap(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: 300, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays, corridorEdgeCurves }));
       } else {
-        requestAnimationFrame(() => isobarMap(svgEl, rows, D2.angles || [], D2.freqs || F, { title: lbl, H: 300, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays }));
+        requestAnimationFrame(() => isobarMap(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: 300, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays }));
       }
     }
   }

@@ -12,7 +12,7 @@ sanctioned write target elsewhere.
 Runs root
 ---------
 The scanned root is parameterised by the environment variable **``HORNLAB_SYSTEM_RUNS_ROOT``**.
-When it is unset the canonical run tree ``C:/Users/hunte/Hrns/hornlab-search/runs`` is used
+When it is unset the run tree in this source checkout is used
 (:data:`DEFAULT_RUNS_ROOT`). The audit CLI (``tools/system/audit_saved_horns.py``) takes the same
 default; ``--runs-root`` overrides both.
 
@@ -89,7 +89,7 @@ __all__ = [
 ]
 
 #: Canonical run tree scanned when the environment variable is unset.
-DEFAULT_RUNS_ROOT = "C:/Users/hunte/Hrns/hornlab-search/runs"
+DEFAULT_RUNS_ROOT = str(Path(__file__).resolve().parents[2] / "runs")
 #: Environment variable that parameterises the scanned runs root.
 RUNS_ROOT_ENV = "HORNLAB_SYSTEM_RUNS_ROOT"
 

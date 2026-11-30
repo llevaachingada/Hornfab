@@ -1,0 +1,40 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: FaitalPRO
+  model: HF1440
+  variant: HF1440-8
+  impedance_ohm: 8
+  architecture: single_diaphragm_annular
+  source_url: https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "manufacturer product page, retrieved 2026-11-27"
+  evidence_grade: published
+interface:
+  nominal_exit: "1.4 in"
+  actual_exit_diameter_mm: 35.8
+  exit_angle_deg: null
+  exit_angle_convention: combined_exit
+  adaptation_throat: none
+  adaptation_throat_length_mm: null
+  mounting: "4 x M6 on 102 mm PCD"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published:
+    re_ohm: 6.8
+  fitted: {}
+  assumed: {}
+  unavailable: [sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 700
+  min_crossover_filter: "12 dB/oct or higher high-pass"
+  min_crossover_condition: "2 h AES 2-1984 Rev. 2003; 12 dB/oct or higher slope high-pass filter; driver mounted on FaitalPRO LTH142 horn"
+  power_aes_w: 120
+  power_condition: "AES 120 W (2 h AES 2-1984 Rev. 2003); maximum 240 W (3 dB above nominal)"
+  sensitivity_db: 109
+  sensitivity_condition: "1 W / 1 m, averaged within the frequency range, driver mounted on FaitalPRO LTH142 horn"
+  frequency_range_hz: [500, 20000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Radial phase plug. Manufacturer states 'Combined Exit': the driver exit coincides with the end of the phase plug, there is no adaptation throat."

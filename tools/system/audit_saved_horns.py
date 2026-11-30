@@ -12,7 +12,7 @@ Usage::
     .venv\\Scripts\\python.exe tools/system/audit_saved_horns.py --runs-root <dir> --md
 
 Defaults:
-    --runs-root  $HORNLAB_SYSTEM_RUNS_ROOT, else C:/Users/hunte/Hrns/hornlab-search/runs
+    --runs-root  $HORNLAB_SYSTEM_RUNS_ROOT, else <source checkout>/runs
     --limit      40 newest run directories by mtime
     output       --json (machine, sorted keys) unless --md is given
 """

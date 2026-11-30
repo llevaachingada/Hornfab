@@ -1,0 +1,40 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: FaitalPRO
+  model: HF146
+  variant: HF146-16
+  impedance_ohm: 16
+  architecture: single_diaphragm_dome
+  source_url: https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020174
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "manufacturer product page, retrieved 2026-11-27"
+  evidence_grade: published
+interface:
+  nominal_exit: "1.4 in"
+  actual_exit_diameter_mm: 35.6
+  exit_angle_deg: 29
+  exit_angle_convention: unknown
+  adaptation_throat: conical
+  adaptation_throat_length_mm: null
+  mounting: "4 x M6 on 102 mm PCD"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published:
+    re_ohm: 11
+  fitted: {}
+  assumed: {}
+  unavailable: [sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 900
+  min_crossover_filter: "12 dB/oct or higher high-pass"
+  min_crossover_condition: "2 h AES 2-1984 Rev. 2003; 12 dB/oct or higher slope high-pass filter; driver mounted on FaitalPRO LTH142 horn"
+  power_aes_w: 80
+  power_condition: "AES 80 W above 0.9 kHz; 40 W above 0.65 kHz; maximum 160 W above 0.9 kHz and 80 W above 0.65 kHz (3 dB above nominal)"
+  sensitivity_db: 109
+  sensitivity_condition: "1 W / 1 m, averaged within the frequency range, driver mounted on FaitalPRO LTH142 horn"
+  frequency_range_hz: [700, 18000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Dome diaphragm with annular phase plug. Manufacturer states '29 deg Conical' adaptation; the angle convention (half vs full) is not stated. Separate lower-band power rating retained in power_condition."

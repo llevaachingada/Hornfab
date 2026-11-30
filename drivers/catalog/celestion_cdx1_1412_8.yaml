@@ -1,0 +1,39 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: Celestion
+  model: CDX1-1412
+  variant: CDX1-1412-8
+  impedance_ohm: 8
+  architecture: unknown
+  source_url: https://celestion.com/product/cdx1-1412/
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "manufacturer product page, retrieved 2026-11-27"
+  evidence_grade: published
+interface:
+  nominal_exit: "1 in"
+  actual_exit_diameter_mm: 25
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: "2 x M5 on 52 mm PCD"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published: {}
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 2000
+  min_crossover_filter: "12 dB/oct"
+  min_crossover_condition: "Recommended min. crossover (12 dB/oct): 2000 Hz"
+  power_aes_w: 35
+  power_condition: "Power rating 35 W (2 h plane wave tube, continuous band-limited pink noise per AES, power calculated on minimum impedance); continuous power rating 70 W (3 dB greater than AES)"
+  sensitivity_db: 106
+  sensitivity_condition: "1 W / 1 m on axis using typical horn, 2 pi anechoic environment"
+  frequency_range_hz: [1500, 20000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Polyimide diaphragm and surround; 35 mm voice coil; mounting 2 x M5 on 52 mm PCD. A 16 ohm variant is advertised, but only the plan's 8 ohm anchor is seeded. Diaphragm shape not stated, so architecture is unknown."

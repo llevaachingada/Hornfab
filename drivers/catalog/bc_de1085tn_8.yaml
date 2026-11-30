@@ -1,0 +1,40 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: B&C Speakers
+  model: DE1085TN
+  variant: DE1085TN-8
+  impedance_ohm: 8
+  architecture: unknown
+  source_url: https://www.bcspeakers.com/en/products/hf-driver/2/8/DE1085TN
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "manufacturer product page, retrieved 2026-11-27"
+  evidence_grade: published
+interface:
+  nominal_exit: "2 in"
+  actual_exit_diameter_mm: 50
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: "4 x M6 on 102 mm PCD"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published:
+    le_mh: 0.18
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 800
+  min_crossover_filter: "12 dB/oct or higher high-pass"
+  min_crossover_condition: "Recommended Crossover 0.8 kHz with 12 dB/oct. or higher slope high-pass filter; driver mounted on B&C ME60 horn"
+  power_aes_w: 140
+  power_condition: "Nominal Power Handling 140 W; Continuous Power Handling 280 W (3 dB greater); 2 hour pink noise test from the recommended crossover to 20 kHz, power calculated on rated minimum impedance"
+  sensitivity_db: 109
+  sensitivity_condition: "Applied RMS Voltage is set to 2.83 V for 8 ohms nominal impedance; driver mounted on B&C ME60 horn"
+  frequency_range_hz: [500, 20000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Titanium diaphragm; 100 mm voice coil; 0.18 mH; 1.95 T; mounting 4 x M6 90 deg on 102 mm diameter. The product page also advertises a 16 ohm variant; only the plan's 8 ohm anchor is seeded. Diaphragm shape not stated, so architecture is unknown."

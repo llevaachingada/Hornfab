@@ -64,7 +64,7 @@ What happened: runs after the first crashed with "Warm BEAT Engine solver exited
 What I tried: killed all julia.exe between jobs and re-ran (results in TOOLCHAIN.md).
 What I need decided: (1) task 05 must make `solve/worker.py` release hosts reliably and test it by process list; contract 01 section 9 assumes shutdown works. (2) The "GPU / Julia hygiene" rules are now in AGENTS.md and CLAUDE.md. (3) Consider a `doctor` check that warns when more than one julia host is alive or VRAM baseline is above 1 GB.
 
-> Rotated 2026-10-30 to [docs/history/NOTES_FOR_SENIOR_resolved.md](history/NOTES_FOR_SENIOR_resolved.md) - entry "## 2026-10-12  task-06  RESOLVED HERE, please confirm: "-6 dB" is implemented as HALF PRESSURE (-6.0206 dB), not -6.0000 dB".
+> Rotated 2026-10-30 to [docs/history/NOTES_FOR_SENIOR_resolved.md](docs/history/NOTES_FOR_SENIOR_resolved.md) - entry "## 2026-10-12  task-06  RESOLVED HERE, please confirm: "-6 dB" is implemented as HALF PRESSURE (-6.0206 dB), not -6.0000 dB".
 
 ## 2026-10-12  task-06  CONTRACT GAP: di_from_cuts formula contradicts tests 14 and 15
 What I was doing: contract tests 14 (target_di_db(360, 180) == 0.0) and 15 (di_from_cuts(180, 180) on an omni pattern agrees with the balloon DI, 0 dB, to 0.3).
@@ -1376,3 +1376,14 @@ epw-6 control (`check(k, v, a)` with `a = runs['control']`). PREDECLARED's refin
 at epw 9, so V-not-narrower, loading and J should use `control_epw9`. Re-evaluated in
 `hornlab_search/research/sources.py::_refined_mesh_verdict`: both epw-9 rows still pass. Not edited (evidence
 owner's file); suggested change: pass `runs['control_epw9']` as the control for `*_epw9` keys.
+
+
+## 2026-11-29  directional-sculpt lane  family registry + rows_bb_v1 replay allow-list (owner-approved)
+What I was doing: registering the RX directional-throat family for CMA / metric BO (owner: "set up our solves on CMA so that the Bayesian optimization stuff will run after we have a sufficient amount of CMA solves").
+What happened: registering any family edits `grid.py`, and `rows_bb_v1` hashes all of `grid.py`; all 195 saved rows_bb_v1 designs were already refused at `ce140a67`.
+What I tried: the owner chose "registry + replay allow-list".
+- The dispatch lists moved to `hornlab_search/design/generators/family_registry.py`.
+- `cd_backbone_rows_family.accepted_digests()` reads the tool-written `rows_bb_v1_replay_allowlist.json`.
+- `tools/geometry/rows_bb_replay_parity.py` rebuilt all 195 saved designs: every mesh byte-identical; 344c and 3ce8 listed.
+- New family `directional_throat_v1` (digest excludes grid.py).
+What I need decided: nothing now. Whoever edits `grid.py`/`profiles.py`/`throat_hv.py` must re-run the parity tool in the same commit. Never hand-edit the allow-list. Never edit `_directional_throat_v1.py`/`directional_throat_family.py` once CMA rows exist (make a v2 kind).

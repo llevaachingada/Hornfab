@@ -263,6 +263,7 @@ def test_default_runs_root_honours_environment(monkeypatch: pytest.MonkeyPatch,
     assert H.default_runs_root() == tmp_path
     monkeypatch.delenv(H.RUNS_ROOT_ENV)
     assert H.default_runs_root() == Path(H.DEFAULT_RUNS_ROOT)
+    assert H.default_runs_root() == Path(H.__file__).resolve().parents[2] / "runs"
 
 
 # --------------------------------------------------------------------------- SYS-12 audit

@@ -1,0 +1,39 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: Celestion
+  model: Axi2050
+  variant: Axi2050-8
+  impedance_ohm: 8
+  architecture: unknown
+  source_url: https://celestion.com/product/axi2050/
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "manufacturer product page, retrieved 2026-11-27"
+  evidence_grade: published
+interface:
+  nominal_exit: "2 in"
+  actual_exit_diameter_mm: 50
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: "4 x M6 on 102 mm PCD"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published: {}
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: null
+  min_crossover_filter: null
+  min_crossover_condition: "No recommended minimum crossover published. The published frequency range 300-20000 Hz is a frequency range, not a minimum crossover frequency."
+  power_aes_w: 150
+  power_condition: "Power rating 150 W (2 h plane wave tube, continuous band-limited pink noise per AES, power calculated on minimum impedance); continuous power rating 300 W (3 dB greater than AES)"
+  sensitivity_db: 108
+  sensitivity_condition: "1 W / 1 m on axis using compatible horn, 2 pi anechoic environment"
+  frequency_range_hz: [300, 20000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "125 mm titanium voice coil/diaphragm assembly; PWT power rating; compatible-horn sensitivity. Minimum crossover intentionally null: 300-20 kHz is a frequency range, not a minimum crossover. Diaphragm shape not stated, so architecture is unknown."

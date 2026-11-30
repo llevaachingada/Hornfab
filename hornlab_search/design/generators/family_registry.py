@@ -1,0 +1,54 @@
+"""Versioned rows-family dispatch lists (single source; 2026-11-29 owner decision "registry + replay allow-list").
+
+Before this module the same family tuples were spelled out inline at seven dispatch sites in ``grid.py``,
+``mesh/build.py`` and ``design/generated.py``. ``rows_bb_v1`` hashes the whole of ``grid.py`` into its
+implementation digest, so registering ANY new family there orphaned every saved ``rows_bb_v1`` design. The lists
+now live here; adding a family edits only this file (no digest covers it).
+
+Each function returns the exact tuple its call site used before the move (membership, order, and the historical
+duplicate ``rolled_terminal_family`` in the grid list are preserved verbatim), plus families registered after
+the move, appended at the end. Imports stay lazy (call time) as they were at the sites, which avoids import cycles.
+"""
+from __future__ import annotations
+
+
+def _base():
+    from . import (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family,
+                   rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family,
+                   klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family)
+    return (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family,
+            rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family, klangfilm_lame_hv_core_family,
+            lecleach_swept_hv, sculpted_rosse_family)
+
+
+def _added():
+    """Families registered after the 2026-11-29 move (all four site lists)."""
+    from . import directional_throat_family, sculpted_rosse_throat_family, directional_throat_v2_family
+    return (directional_throat_family, sculpted_rosse_throat_family, directional_throat_v2_family,)
+
+
+def grid_families():
+    """``grid.rows_grid_points`` / ``design_params`` / ``validate_grid_params`` / ``envelope_extents``."""
+    from . import (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family,
+                   rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family,
+                   klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body)
+    return (rolled_family, rolled_cd_family, cd_backbone_family, cd_backbone_rows_family, rim_beak_family,
+            rolled_terminal_family, rolled_terminal_family, klangfilm_lame_family, klangfilm_lame_hv_family,
+            klangfilm_lame_hv_core_family, lecleach_swept_hv, sculpted_rosse_family, record_body) + _added()
+
+
+def mesh_build_families():
+    """``mesh/build.py`` grid route."""
+    from . import record_body
+    return _base() + (record_body,) + _added()
+
+
+def generated_space_families():
+    """``design/generated.GeneratedSpace.__init__`` (search-config validation)."""
+    from . import crowe_hv_area_aspect_v1, record_body
+    return _base() + (crowe_hv_area_aspect_v1, record_body) + _added()
+
+
+def generated_knobs_families():
+    """``design/generated.GeneratedSpace.knobs_for`` (recover knobs of a saved family design)."""
+    return _base() + _added()

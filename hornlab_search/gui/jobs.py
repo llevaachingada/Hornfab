@@ -24,7 +24,7 @@ import yaml
 
 from . import data as D
 
-GPU_KINDS = {"run", "search", "campaign", "verify"}    # campaign dry-run tier is not a GPU job
+GPU_KINDS = {"run", "search", "campaign", "verify", "field-backfill"}    # campaign dry-run tier is not a GPU job
 TIERS = {"dry-run", "screen", "compare"}
 SEARCH_MODES = ("screen", "verify", "final", "finalist")  # cli.py's `search --mode` choices
 RESTART_MODES = ("ipop", "bipop", "off")               # cli.py's `search --restarts-mode`
@@ -263,6 +263,14 @@ class JobManager:
         a = a or {}
         brief = ["--brief", self._repo_file(a["brief"])] if a.get("brief") else []
         seed = ["--cma-seed", self._int(a["cma_seed"], 0, 2**31 - 1, "cma_seed")] if a.get("cma_seed") not in (None, "") else []
+        if kind == "field-backfill":
+            from .field_backfill import preflight
+            rid, design = str(a.get("run") or ""), str(a.get("design") or "")
+            try:
+                preflight(self.root,self.runs,rid,design)
+            except (ValueError,OSError,KeyError) as exc:
+                raise JobError(str(exc)) from exc
+            return ["--root",str(self.root),"--runs",str(self.runs),"--run",rid,"--design",design,"--execute"], True
         if kind == "dry-run":
             return ["run", "--config", self._repo_file(a.get("config")), "--dry-run", *brief], False
         if kind == "run":
@@ -501,6 +509,8 @@ class JobManager:
             return SNAPSHOT_ENTRY
         if kind == "research-snapshot":
             return RESEARCH_ENTRY
+        if kind == "field-backfill":
+            return "hornlab_search/gui/field_backfill.py"
         return self._bridge_entry(argv)
 
     def preview(self, kind: str, args: dict) -> dict:

@@ -47,7 +47,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from conftest import REPO, requires_mesher
+from conftest import REPO, requires_mesher, requires_local_path
 from hornlab_search.config import load_config, mesh_spec
 from hornlab_search.mesh import build
 from hornlab_search.types import Design
@@ -138,6 +138,7 @@ def _geometry_identity(geometry) -> str:
 # ------------------------------------------------------------------ auto is inert
 
 
+@requires_local_path("runs/20261119T081214Z-screen-8470bd")
 def test_native_auto_reproduces_the_stored_runs_mesh_hash_and_msh(tmp_path):
     """The strongest form of "auto is inert" on the native route: same hash, same bytes."""
     design = _design()
@@ -160,6 +161,7 @@ def test_native_auto_reproduces_the_stored_runs_mesh_hash_and_msh(tmp_path):
     assert rebuilt == stored
 
 
+@requires_local_path("runs/20261119T081214Z-screen-8470bd")
 def test_native_auto_mesher_config_has_no_source_override(monkeypatch, tmp_path):
     """``auto`` must not add a ``source`` section: the mesher's own default stays in force."""
     design = _design()
@@ -176,6 +178,7 @@ def test_native_auto_mesher_config_has_no_source_override(monkeypatch, tmp_path)
 # ------------------------------------------------------------------ the knob is wired
 
 
+@requires_local_path("runs/20261119T081214Z-screen-8470bd")
 def test_explicit_cap_reaches_the_native_geometry_and_keeps_the_auto_angle(monkeypatch, tmp_path):
     from hornlab_mesher.config_builder import resolve_geometry
 
@@ -218,6 +221,7 @@ def test_explicit_cap_reaches_the_native_geometry_and_keeps_the_auto_angle(monke
     assert h_auto != h_cap
 
 
+@requires_local_path("runs/20261119T081214Z-screen-8470bd")
 def test_cap60_native_mesh_is_no_longer_byte_identical_to_auto(tmp_path):
     """The measured bug artifacts: auto is still the stored c59ec195 mesh, cap 60 now differs."""
     design = _design()
@@ -259,6 +263,7 @@ def test_cap60_native_mesh_is_no_longer_byte_identical_to_auto(tmp_path):
 # ------------------------------------------------------------------ mesh identity
 
 
+@requires_local_path("runs/20261119T081214Z-screen-8470bd")
 def test_mesh_spec_hash_is_unchanged_for_native_auto_and_changes_with_the_cap():
     screen_row = _ndjson_row(RUN)                       # 8e789cd0deef, screen / 8 kHz
     auto_12k = _ndjson_row(SS2 / "ss_morph_auto")       # 7abdb667298f, verify / 12 kHz

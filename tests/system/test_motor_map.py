@@ -6,6 +6,8 @@ copied from ``tests/system/test_bl_stage.py``. Nothing here imports ``blab``.
 """
 from __future__ import annotations
 
+from conftest import requires_local_path
+
 import json
 import math
 import os
@@ -188,6 +190,7 @@ def test_geometry_converts_present_manufacturer_fields(tmp_path: Path) -> None:
     assert geo.refusals == {"driver_y_m": M.GEOMETRY_FIELD_UNAVAILABLE}
 
 
+@requires_local_path("system_runs/woofer_seed_stage5_blfit/woofer_seed.json")
 def test_panel_placement_default_shape_fits_but_real_diameter_does_not() -> None:
     point = M.load_seed_reference_box().point
     demo = M.panel_placement(point, _DEFAULTS["driver_diameter_m"])
@@ -222,6 +225,7 @@ def test_local_patch_schema_rejects_unknown_section_and_null() -> None:
 
 # --------------------------------------------------------------------------- seed box / source
 
+@requires_local_path("system_runs/woofer_seed_stage5_blfit/woofer_seed.json")
 def test_seed_box_is_the_committed_row_and_source_is_derived() -> None:
     seed = M.load_seed_reference_box()
     assert isinstance(seed.point, BoxPoint)
@@ -251,6 +255,7 @@ def test_seed_box_is_the_committed_row_and_source_is_derived() -> None:
     assert record["port_neck_m"] > 0.0
 
 
+@requires_local_path("system_runs/woofer_seed_stage5_blfit/woofer_seed.json")
 def test_build_spec_dry_run_records_tokens_and_real_patch(tmp_path: Path) -> None:
     root = fake_bl_root(tmp_path)
     spec = M.build_motor_stage_spec(root, case_dir=tmp_path / "case")
@@ -266,6 +271,7 @@ def test_build_spec_dry_run_records_tokens_and_real_patch(tmp_path: Path) -> Non
     assert spec["mapping"]["dry_mass_kg"] == pytest.approx(0.0295)
 
 
+@requires_local_path("system_runs/woofer_seed_stage5_blfit/woofer_seed.json")
 def test_stage_motor_project_dry_run_does_not_execute(tmp_path: Path) -> None:
     root = fake_bl_root(tmp_path)
     result = M.stage_motor_project(root, store_root=tmp_path, run_now=False)

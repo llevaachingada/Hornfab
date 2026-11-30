@@ -144,6 +144,7 @@ The tables below are the complete live inventory. Descriptions are the tools' ow
 | Command | What it does | GPU | Source |
 |---|---|---|---|
 | `.venv\Scripts\python.exe tools/analysis/brief_truth_replay.py identity --out <dir>` | Brief-truth replay and frequency-fidelity laboratory (master plan WP3, 2026-11-17). | n | [`tools/analysis/brief_truth_replay.py`](../tools/analysis/brief_truth_replay.py) |
+| `.venv\Scripts\python.exe tools/analysis/throat_loading_case.py --out docs/evidence/throat_loading_coupling_2026-11-27/bb_h_case` | Reproduce the bb_h loading case and the three legacy policies from stored responses (CPU-only; no solve). | n | [`tools/analysis/throat_loading_case.py`](../tools/analysis/throat_loading_case.py) |
 | `.venv\Scripts\python.exe tools\analysis\hifi_rescore.py --run runs\<a> --run runs\<b> ...` | Offline DSP-aware / passive "hi-fi" re-score of stored designs (NO GPU, NO solver). | n | [`tools/analysis/hifi_rescore.py`](../tools/analysis/hifi_rescore.py) |
 | `.venv\Scripts\python.exe tools/analysis/offline_scores.py` | Bounded, read-only offline re-scoring pilot (R0 / M0). | n | [`tools/analysis/offline_scores.py`](../tools/analysis/offline_scores.py) |
 | `.venv\Scripts\python.exe tools/analysis/queue_score_audit.py <queue> [--out ...]` | Inventory queued scoring contracts without starting workers or solving acoustics. | n | [`tools/analysis/queue_score_audit.py`](../tools/analysis/queue_score_audit.py) |

@@ -1,0 +1,41 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: JBL Professional
+  model: "2451H/J"
+  variant: 2451H-8
+  impedance_ohm: 8
+  architecture: unknown
+  source_url: https://adn.harmanpro.com/product_documents/documents/7604_1574030805/2451_original.pdf
+  source_retrieved_utc: "2026-11-27"
+  source_revision: "JBL spec sheet SS 2451H/J (10/96) PDF, extracted 2026-11-27; landing page https://jblpro.com/en-US/products/2451h-j also opened"
+  evidence_grade: published
+interface:
+  nominal_exit: "1.5 in"
+  actual_exit_diameter_mm: 38
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: none
+  adaptation_throat_length_mm: null
+  mounting: "4 x 1/4-20 threaded holes on 114 mm PCD"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published:
+    re_ohm: 4.3
+    bl_tm: 12.7
+  fitted: {}
+  assumed: {}
+  unavailable: [sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms]
+  p12_complete: false
+limits:
+  min_crossover_hz: null
+  min_crossover_filter: "12 dB/octave minimum"
+  min_crossover_condition: "PDF states 'Frequency Range: 500 Hz or higher, 12 dB/octave minimum'; no separately labelled recommended minimum crossover frequency is published, so min_crossover_hz is null."
+  power_aes_w: 100
+  power_condition: "100 W continuous program above 500 Hz; 150 W continuous program above 1 kHz (continuous program power, not AES)"
+  sensitivity_db: 111
+  sensitivity_condition: "111 dB SPL, 1 W @ 1 m on-axis on a horn with Q = 6.3 averaged in the 2 kHz octave band (JBL 2352 horn); PDF also gives 118 dB SPL, 1 mW on a plane wave tube"
+  frequency_range_hz: [500, 20000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "100 mm pure titanium radial-rib diaphragm; Coherent Wave phasing plug; 100 mm edgewound aluminium voice coil; 1.9 T. PDF also gives DC resistance 4.3 ohm +/-10% at 25 C and Bl factor 12.7 T m for the 8 ohm H variant. The 38 mm exit is read from the primary PDF, not assumed from the nominal inch class. No coil-to-Sd inference is made."
