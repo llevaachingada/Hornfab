@@ -1,5 +1,29 @@
 ﻿# ISSUES
 
+
+## 2026-12-01 — ATH reference benchmark gates
+
+- DONE: corrected parity tooling + 14 tests; authenticated Ath bank; X/S/F/M/#488 parity; ABEC M1/M2; 15 v11-scored reference screens; M Rev2 extension sweep; GUI reference runs.
+- OPEN (owner/integrator): true infinite baffle for X/2021/#488 needs Boundary Lab or a solver aperture BC; the shell results are ATH_DERIVED unbaffled.
+- OPEN: F/M enclosure parity (2.3–6.0 mm) and dense F/M/#488 near-throat gate; CORE/Sheeple/Slot/Mefisto/TwinRay/ST260/ATHEX/MAXVAR replication and inverse fitting; Stage C/HF.
+- BUDGET: Stage B 18-freq solves 20 vs the 12 ceiling (owner-directed shell fix + M sweep); record the overrun, do not assume Stage C budget intact.
+- DO NOT: auto-repair/close website CAD silently; treat a quarter-mirrored asymmetric run as the author geometry; apply the Boundary-Lab velocity-basis +20log10(2πf) conversion to ABEC acceleration results.
+
+## 2026-11-30 - size-policy containment
+
+- DONE (local): shared v11+ size5 admission, recorded exception, resume-size identity, stock CLI/night/GUI forwarding, canonical agent/skill docs, CPU-only tests. 110% embedded brief drift is now caught before stock night dispatch.
+- OPEN (owning agent): rd2_fav010_2026-11-30 night references 110% size5_home configs; reconcile the intended 130% or document explicit owner approval before launch. Do not edit a running or frozen campaign.
+- OPEN: production size5 metric-composite and Pareto parity (currently blocked), scalar BO validation and explicit new-study admission, custom wrapper coverage, broader family tests, historical cross-policy replay, policy-aware findings, calibration and manufacturing dimensions. Do not claim completed integration.
+- OPEN (integrator): reconcile Codex discovery pointers with the separate 5407ef3c skill-sync lane; rerun its sync/check using current canonical skills, preserve concurrent changes. Re-release stale BO packages only after checking code/score identity and approvals. [Canonical policy](knowledge/SIZE_POLICY.md).
+
+## 2026-11-30 - targeted hardening gates
+
+- DONE: registry/identity/shape-check guidance and portable opt-in geometry preflight (seven portable tests; real V4 test stays local).
+- OPEN (integrator, release blocker): local head 02999343 imports untracked sculpted_rosse_throat_family.py. Land owning lane's module/tests and verify all registry imports before publishing the integration branch.
+- IN PROGRESS: local config-pool-v2 fixed the reproduced fixed-seed collision (six tests pass). Surface-contract lifecycle changes present locally. Verify exact proposal/evaluation/intake/refit/restart identities, pinned source-row provenance and admitted cohort before BO; 100 rows is only an operational floor. Older WP6 figures are historical.
+- OPEN: directional geometry authority, local crest mesh approximation and optimizer evidence integration; reuse existing tools.
+- GitHub open-issue query returned none; these are internal gates. [Handoff](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md).
+
 ## 2026-11-29 - Directional-sculpt lane, family registry, rows_bb_v1 replay
 
 - OPEN (owner): **metric-BO intake blockers (WP6 2026-11-29)**. B1: the ≥100-row floor is unreachable as specified — `study_cohort` pools by config name and `build_native_training_set` refuses other-config rows (`config_mismatch` × 75; only 49/124 admitted). B2: the candidate pool has no sampler for `g_dst_*` point-grid families (`geometry_rejected` 100 % → `pool_exhausted`; `prepare_study` refuses). Minimal fixes are spelled out in `docs/evidence/directional_throat_bo_readiness_2026-11-29/README.md` §6; both are `hornlab_search/bo`/`studies` changes (study contracts — owner decision). Interim organic path: s1 resume +60 running.

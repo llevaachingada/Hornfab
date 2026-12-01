@@ -1,0 +1,38 @@
+[
+  {
+    "label": "core",
+    "kind": "ath",
+    "length_mm": 352.63,
+    "throat_r_h_mm": 38.6619906169226,
+    "throat_r_v_mm": 35.92332508112366,
+    "mouth_r_h_mm": 295.5460660389487,
+    "mouth_r_v_mm": 203.5335289895429,
+    "envelope_area_mouth_mm2": 188977.89987318002,
+    "envelope_area_throat_mm2": 4363.255172078248,
+    "note": "envelope (max |x|,|y| in a slab); includes shell/roundover if present"
+  },
+  {
+    "label": "tritonia_ath",
+    "kind": "ath",
+    "length_mm": 135.0,
+    "throat_r_h_mm": 18.206,
+    "throat_r_v_mm": 18.196,
+    "mouth_r_h_mm": 211.0334066946385,
+    "mouth_r_v_mm": 182.0304299359807,
+    "envelope_area_mouth_mm2": 120682.71649376092,
+    "envelope_area_throat_mm2": 1040.73542914945,
+    "note": "envelope (max |x|,|y| in a slab); includes shell/roundover if present"
+  },
+  {
+    "label": "tritonia_native",
+    "kind": "msh",
+    "length_mm": 135.0,
+    "throat_r_h_mm": 18.000000000000004,
+    "throat_r_v_mm": 17.95803529990359,
+    "mouth_r_h_mm": 211.0581993917423,
+    "mouth_r_v_mm": 182.0656279047199,
+    "envelope_area_mouth_mm2": 120720.23290696627,
+    "envelope_area_throat_mm2": 1015.5029718794995,
+    "note": "envelope (max |x|,|y| in a slab); includes shell/roundover if present"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "spec": "runs/20261120T084006Z-screen-fc4e18:4140768780f0",
+    "J": 4.996463749003073,
+    "terms_total": 4.996463749003073,
+    "total_matches_J": true,
+    "breakdown_sum": 4.996463749003073,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  },
+  {
+    "spec": "runs/20261120T081227Z-screen-05f20b:e0afacc68811",
+    "J": 7.327793999538116,
+    "terms_total": 7.327793999538116,
+    "total_matches_J": true,
+    "breakdown_sum": 7.327793999538116,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  },
+  {
+    "spec": "runs/20261120T090536Z-screen-6e83a9:3433d030c472",
+    "J": 7.684656215474072,
+    "terms_total": 7.684656215474072,
+    "total_matches_J": true,
+    "breakdown_sum": 7.684656215474072,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  },
+  {
+    "spec": "runs/20261120T075520Z-screen-a342b2:be14a93d2dd6",
+    "J": 9.052243399146821,
+    "terms_total": 9.052243399146821,
+    "total_matches_J": true,
+    "breakdown_sum": 9.052243399146821,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  },
+  {
+    "spec": "runs/20261120T074140Z-screen-a65a29:422d2d4ddd86",
+    "J": 11.965254537554419,
+    "terms_total": 11.965254537554419,
+    "total_matches_J": true,
+    "breakdown_sum": 11.965254537554419,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  },
+  {
+    "spec": "runs/20261130T204547Z-screen-8dd0dc:64d805b58ad1",
+    "J": 7.9750149667295105,
+    "terms_total": 7.9750149667295105,
+    "total_matches_J": true,
+    "breakdown_sum": 7.975014966729511,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  },
+  {
+    "spec": "runs/20261120T063822Z-screen-a5a822:adebb7ef5633",
+    "J": 7.6524808900539085,
+    "terms_total": 7.6524808900539085,
+    "total_matches_J": true,
+    "breakdown_sum": 7.6524808900539085,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  },
+  {
+    "spec": "runs/20261120T061413Z-screen-5ad3a1:201324051faa",
+    "J": 7.414006505795345,
+    "terms_total": 7.414006505795345,
+    "total_matches_J": true,
+    "breakdown_sum": 7.414006505795345,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  },
+  {
+    "spec": "runs/20261120T060710Z-screen-6d6b36:479f86d1790d",
+    "J": 9.61782826414681,
+    "terms_total": 9.61782826414681,
+    "total_matches_J": true,
+    "breakdown_sum": 9.61782826414681,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  },
+  {
+    "spec": "runs/20261120T055336Z-screen-e23136:75a988491456",
+    "J": 7.9246198080444366,
+    "terms_total": 7.9246198080444366,
+    "total_matches_J": true,
+    "breakdown_sum": 7.924619808044436,
+    "sum_matches_J": true,
+    "breakdown_available": true
+  }
+]

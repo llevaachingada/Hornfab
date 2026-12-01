@@ -97,6 +97,35 @@ def _as_dict(v: Any) -> dict:
     return v if isinstance(v, dict) else {}
 
 
+#: ``resolved score.json -> ((mtime_ns, size), record)``. A production score record is written once
+#: (tools/ath_benchmark/score_reference_runs.py) and is authoritative for that reference run.
+_PRODUCTION_SCORE_CACHE: dict[str, tuple] = {}
+
+
+def production_score(run_dir: Path) -> dict | None:
+    """The run's authoritative ``score.json`` (production-metric v11 record), or None.
+
+    Reference runs carry a stored ``metrics.json`` from solve time plus the regenerated production
+    score. The production record is the verified one (owner direction 2026-12-01 section 3); the
+    stored row stays visible as the historical value, never silently overwritten.
+    """
+    p = Path(run_dir) / "score.json"
+    try:
+        st = p.stat()
+    except OSError:
+        return None
+    key = str(p.resolve())
+    stamp = (st.st_mtime_ns, st.st_size)
+    hit = _PRODUCTION_SCORE_CACHE.get(key)
+    if hit is not None and hit[0] == stamp:
+        return hit[1]
+    rec = _read_json(p)
+    if not isinstance(rec, dict):
+        return None
+    _PRODUCTION_SCORE_CACHE[key] = (stamp, rec)
+    return rec
+
+
 def read_ndjson(p: Path) -> list[dict]:
     rows = []
     try:
@@ -277,7 +306,16 @@ def run_summary(run_dir: Path, run_id: str | None = None) -> dict:
         verify_stamp = (vst.st_mtime_ns, vst.st_size)
     except OSError:
         verify_stamp = None
-    stamp = (nd, rj, verify_stamp) if (nd is not None or rj is not None or verify_stamp is not None) else None
+    # A reference run's authoritative production score.json is a third identity: it can appear (or
+    # be rewritten) without touching the ndjson, so it must invalidate the memo.
+    try:
+        sst = (run_dir / "score.json").stat()
+        score_stamp = (sst.st_mtime_ns, sst.st_size)
+    except OSError:
+        score_stamp = None
+    stamp = ((nd, rj, verify_stamp, score_stamp)
+             if (nd is not None or rj is not None or verify_stamp is not None
+                 or score_stamp is not None) else None)
     key = str(run_dir.resolve())
     sum_id = run_id or run_dir.name
     hit = _RUN_SUMMARY_CACHE.get(key)
@@ -325,7 +363,7 @@ def _run_summary(run_dir: Path, run_id: str | None = None) -> dict:
     else:
         srows = rows
     ok_s = [r for r in srows if r.get("ok")]
-    return clean({
+    out = clean({
         "id": run_id or run_dir.name,
         "name": cfg.get("name") or run_id or run_dir.name,
         "family": cfg.get("family") or (rows[0].get("family") if rows else None),
@@ -362,6 +400,32 @@ def _run_summary(run_dir: Path, run_id: str | None = None) -> dict:
         "algorithm": _run_algorithm(rj_sum, cfg),
         "source_study": rj_sum.get("source_study"),
     })
+    # A reference run's production score.json is authoritative for DISPLAY (owner direction
+    # 2026-12-01 section 3): the stored solve-time metric row under-reported the DI/CD terms. The
+    # historical value stays on the record as ``stored_best_j`` (and in search.ndjson).
+    prod = production_score(run_dir)
+    if prod is not None and prod.get("J") is not None:
+        meta = _as_dict(prod.get("metadata"))
+        out["stored_best_j"] = out.get("best_j")
+        out["stored_session_best_j"] = out.get("session_best_j")
+        out["best_j"] = prod.get("J")
+        out["session_best_j"] = prod.get("J")
+        out["score_source"] = "production_regenerated"
+        out["production_score"] = clean({
+            "J": prod.get("J"),
+            "status": prod.get("status"),
+            "reasons": prod.get("reasons"),
+            "metric_source": _as_dict(prod.get("objective")).get("metric_source"),
+            "regeneration": _as_dict(prod.get("objective")).get("regeneration"),
+            "identity": meta.get("identity"),
+            "provenance": meta.get("provenance"),
+            "mounting": meta.get("mounting"),
+            "throat_diameter_mm": meta.get("throat_diameter_mm"),
+            "terms": prod.get("terms"),
+            "breakdown": prod.get("breakdown"),
+            "created_utc": prod.get("created_utc"),
+        })
+    return out
 
 
 def _run_algorithm(rj: dict, cfg: dict) -> str:
@@ -426,7 +490,7 @@ def _norm_polar(spl: np.ndarray) -> np.ndarray:
 
 def _balloon_great_circle(row: np.ndarray, n_theta: int, n_phi: int, plane: str,
                           n_ang: int = 145) -> np.ndarray:
-    """Sample one balloon row along a full 360° great circle in the H or V plane.
+    """Sample one balloon row along a full 360° great circle in the H, V or 45-degree diagonal plane.
 
     The stored balloon is theta-major (index = i*n_phi + j), theta 0..180 from +Z and phi
     0..360 from +X toward +Y. The cuts stop at ±90°; the balloon already holds the −X/−Y half,
@@ -444,8 +508,11 @@ def _balloon_great_circle(row: np.ndarray, n_theta: int, n_phi: int, plane: str,
         phi = np.where(sin_a >= 0.0, 0.0, 180.0)
     elif plane == "v":
         phi = np.where(sin_a >= 0.0, 90.0, 270.0)
+    elif plane == "d45":
+        # Positive angle points toward +X,+Y; negative toward -X,-Y.
+        phi = np.where(sin_a >= 0.0, 45.0, 225.0)
     else:
-        raise ValueError(f"unknown plane {plane!r}; must be 'h' or 'v'")
+        raise ValueError(f"unknown plane {plane!r}; must be 'h', 'v' or 'd45'")
     it = np.clip(th / 180.0, 0.0, 1.0) * (n_theta - 1)
     i0 = np.floor(it).astype(int)
     i1 = np.minimum(n_theta - 1, i0 + 1)
@@ -466,7 +533,7 @@ _GLOBE360_ANGLES = 145
 
 
 def _balloon_full_circles(z) -> dict:
-    """Full 360° H and V plane slices from a stored balloon, or {} when it is absent.
+    """Full 360° H/V and 45-degree diagonal slices, or {} without a stored balloon.
 
     Normalised to the on-axis pole row like ``_norm_polar`` and clipped at −40 dB. Read-only:
     nothing here is solved; this only re-projects the balloon the search already wrote.
@@ -487,15 +554,29 @@ def _balloon_full_circles(z) -> dict:
         return {}
     ref = bal[:, 0:n_p].mean(axis=1)
     rel = np.maximum(bal - ref[:, None], -40.0)
-    return {
+    out = {
         "angles360": _rnd(np.linspace(-180.0, 180.0, _GLOBE360_ANGLES), 1),
         "polar_h360": [_rnd(_balloon_great_circle(r, n_t, n_p, "h", _GLOBE360_ANGLES), 2) for r in rel],
         "polar_v360": [_rnd(_balloon_great_circle(r, n_t, n_p, "v", _GLOBE360_ANGLES), 2) for r in rel],
     }
+    # Do not manufacture a diagonal for a missing/degenerate azimuth grid or
+    # an invalid balloon. The front cut is the central half of the same slice.
+    if n_t >= 2 and n_p >= 8 and np.all(np.isfinite(ref)) and not np.any(np.isnan(bal) | np.isposinf(bal)):
+        rows = [_rnd(_balloon_great_circle(r, n_t, n_p, "d45", _GLOBE360_ANGLES), 2) for r in rel]
+        front = [i for i, a in enumerate(out["angles360"]) if -90.0 <= a <= 90.0]
+        out["polar_d45_360"] = rows
+        out["angles_d45"] = [out["angles360"][i] for i in front]
+        out["polar_d45"] = [[row[i] for i in front] for row in rows]
+    return out
 
 
-def mesh_nodes_tris(msh: Path) -> tuple[np.ndarray, np.ndarray] | None:
-    """Nodes (m) and triangles (0-based) from a gmsh 2.2 ASCII file, as the mesher writes it."""
+def mesh_nodes_tris(msh: Path, *, exclude_tags: tuple[int, ...] = (12,)) -> tuple[np.ndarray, np.ndarray] | None:
+    """Nodes (m) and triangles (0-based) from a gmsh 2.2 ASCII file, as the mesher writes it.
+
+    ``exclude_tags`` defaults to ``(12,)`` — the mesher's ``MOUTH_APERTURE`` cap. That cap is a
+    mesh-closure/aperture surface, not horn material; drawing it makes an open horn look closed,
+    and the solver treats it as a rigid wall, so it must not be shown as the horn surface.
+    """
     try:
         txt = msh.read_text(errors="ignore")
     except OSError:
@@ -516,6 +597,9 @@ def mesh_nodes_tris(msh: Path) -> tuple[np.ndarray, np.ndarray] | None:
             a = ln.split()
             if len(a) > 3 and a[1] == "2":                     # 3-node triangle
                 ntags = int(a[2])
+                phys = int(a[3]) if ntags >= 1 else 0
+                if phys in exclude_tags:
+                    continue
                 tris.append([index[int(v)] for v in a[3 + ntags:6 + ntags]])
     return np.asarray(pts, float), np.asarray(tris, int).reshape(-1, 3)
 
@@ -768,7 +852,7 @@ def design_curves_at(design_dir: Path, config_dir: Path, h: str) -> dict | None:
             out["angles"] = _rnd(z["h_angles_deg"], 1)
             out["polar_h"] = [_rnd(r, 2) for r in _norm_polar(np.asarray(z["spl_h_db"], float))]
             out["polar_v"] = [_rnd(r, 2) for r in _norm_polar(np.asarray(z["spl_v_db"], float))]
-            out.update(_balloon_full_circles(z))          # full 360° H/V slices (Globe · full)
+            out.update(_balloon_full_circles(z))          # H/V full circles + diagonal cuts
             if "z_throat" in z.files:
                 zt = np.asarray(z["z_throat"], dtype=complex)
                 out["z_re"], out["z_im"] = _rnd(zt.real, 3), _rnd(zt.imag, 3)   # exp(-i w t): mass-like < 0
@@ -1115,6 +1199,18 @@ def run_detail(runs: Path, run_id: str, root: Path | None = None) -> dict:
         "step_files_detail": step_files_detail,
         "objective_version": version,
     })
+    # Production score overlay for reference runs (owner direction 2026-12-01 section 3): the
+    # regenerated v11 term row replaces the stored one in the DISPLAY, and the best-row J is
+    # replaced so the curve/breakdown agree. The stored row stays on the record.
+    prod = production_score(d)
+    if prod is not None and prod.get("J") is not None:
+        out["production_score"] = clean(prod)
+        out["stored_terms_best"] = out.get("terms_best")
+        out["terms_best"] = prod.get("terms")
+        out["score_source"] = "production_regenerated"
+        idx = next((i for i, r in enumerate(rows) if r.get("design_hash") == best_hash), None)
+        if idx is not None and isinstance(out.get("J"), list) and idx < len(out["J"]):
+            out["J"][idx] = prod.get("J")
     # Score breakdown (2026-11-20 FAV-001): every weighted term of THIS run's objective version,
     # with weights resolved the way the objective resolves them (v11's CD weights live only in
     # objective.cd); the rows sum to the stored total. See gui/data_breakdown.py.

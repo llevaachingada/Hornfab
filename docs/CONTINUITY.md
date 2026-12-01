@@ -1,5 +1,32 @@
 ﻿# CONTINUITY
 
+
+## 2026-12-01 — ATH reference benchmark: exact replication, parity, ABEC cross-solver, v11 screens
+
+- WP0: corrected `tools/ath_benchmark/surface_compare.py` (source-rim frame, explicit H/V/diagonal lookup, true point-to-triangle distance, robust vertex/coplanar sections, full-360, per-tag) + new `geom_metrics.py`; 14 tests pass; validated vs the known-good Tritonia dense pair (rH 18.096/18.105, RMS 0.0065 mm). `atlas.py` fixed.
+- WP1/WP2: authenticated Ath 2025-08 (zip `7da8c9a2…`, exe `19414aee…`, NotSigned, Defender clean) run for Tritonia-X/S/F/M Rev2/#488 in isolated dirs; bank `reference/ath_benchmark_2026-11-30/replication_2026-12-01/` (`INVENTORY.json`). Parity PASS: Tritonia 2021 dense, X dense, S inner wall dense, F horn, M horn; #488 full 0.30 mm (quarter-mirror fails 19/78); F/M enclosure gap 2.3–6.0 mm.
+- WP3: ABEC M1/M2 executed (archived 914-dof + dense 4 526-dof). Impedance RMS 0.006; H polar <0.3 dB to 8 kHz; 8–16 kHz divergence is solver/coarse-mesh (M2−M1 HF RMS 0.38 dB).
+- WP5/WP6: 18-freq v11 screens for 15 reference cases, canonical replay (`objective.replay`) exact_complete. F-strong 4.823 (best), M Rev2 `s1` sweep 10.045→6.176 / load 7.01→1.61; F same-angle control 8.114 ≈ author F 8.097, so the F-strong gain is the extension. Frozen v11 brief declares no soft size penalty; all utilizations <1.
+- Critical defect: infinite-baffle `mouth_aperture` tag 12 is a rigid Neumann cap in the current solver, so the first X/#488/2021 solves were closed cavities; quarantined. Valid route is a closed freestanding shell (unbaffled, derived); true infinite baffle needs Boundary Lab or an aperture BC. GUI viewer excludes tag 12.
+- GUI: 15 honest reference runs under `runs/ath_reference_2026-12-01/` (`family: ath_reference`, `reference: true`, `scored: v11_replay`) with v11 J + 11-term breakdown.
+- Stage B budget overrun: 20 18-freq solves (10 initial + 4 shell + 1 F-same + 5 M sweep) vs the 12 ceiling, under direct owner instruction. Stage C/HF not run. Handoff: `docs/research/typologies/ath_reference_benchmark_2026-11-30/notes/HANDOFF_2026-12-01.md`.
+
+## 2026-11-30 - mandatory size5 campaign admission (local, not pushed)
+
+- Owner size intent is now an executable new-v11+ admission guard in search/campaign_size_policy.py; stock CLI search/screen run, multi-family campaign, night runner and GUI CLI args use it. Standard 130% ceiling, 1200 mm sanity, weight 1, tolerance 0.05. Nonbaseline requires a recorded owner-approved exception. Historical loads/verify remain unchanged; resume rejects changes to the saved size objective/admission even with allow-config-change.
+- Existing scorer, replay, acoustic objectives and generator digests unchanged. Production metric-composite/Pareto BO size5 execution refused until a versioned parity contract exists. Scalar BO and arbitrary wrappers still require deliberate eligibility review.
+- AGENTS.md/CLAUDE.md, five canonical skills, Codex discovery pointers and SCORING_REFERENCE.md now agree; canonical contract docs/knowledge/SIZE_POLICY.md. Separate agent-infrastructure branch 5407ef3c contains generated-mirror sync machinery; reconcile pointers with it on integration, do not restore stale skill content.
+- Evidence: broad focused offline batch exit 0 (106 tests; final 45-test batch 45 passed in 3.52s). Real RD2 110% config and night preflight exit 2; equivalent 130% config exit 0. The 35-job 110% manifest was NOT edited, launched or silently waived; resolve it with the owning agent. No GPU work; no git mutations.
+- Remaining: full-family dispatch/evaluator regression coverage, scalar/metric/Pareto score contract, custom wrapper audit, manufacturing geometry authority, historical replay and calibration; existing frozen BO packages may require re-release after execution-code pin changes. See ISSUES.
+
+## 2026-11-30 - targeted hardening (isolated CPU patch)
+
+- Corrected generator registry/digest, shape-check and BO identity guidance; added opt-in `tools/bo_compare/preflight_geometry.py` (seed only or 2-4 candidates, no refill, mesh or BEM). No production defaults, scoring or queue changes.
+- Dirty local checkout evidence: V2/V3 unsupported before materialization; rolled 2/2 candidates accepted; V4 seed reproduced design ab59492b13e4 and surface d142baf3a0accc48c1ce. Eight earlier registry/digest tests passed; follow-up preflight/V4/cohort tests: 14 passed in 16.47 s, including local integration dependencies not shipped here.
+- Concurrent config-pool-v2 retains fixed values and resolves brief/policy; six tests passed including the earlier fixed-seed collision regression. Full cohort and BO lifecycle approval remain unverified; geometry/mesh authority and report integration open.
+- Isolated patch from published 80b67848. Local integration head 02999343 was nine commits ahead and referenced untracked sculpted_rosse_throat_family.py. Excluded those nine commits and unrelated active work. Real V4 fixture stays local with V4 provider/config. No whole-suite or clean-install claim. Check live queues with `tools/night_status.py`.
+- [Targeted hardening handoff](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) (historical proposal/audit); see ISSUES and senior notes.
+
 ## 2026-11-29 (evening) — vocab pilot: 3 converged CANDIDATEs (angular width + fourfold decouple gain from beaming); A2_v2 unlocked campaign running; cmaA2v2 gated
 
 - **The vocab pilot produced the lane's first CANDIDATEs.** Gate 2 (4–12 kHz sweep, L3 EPW 10/ts 0.75):

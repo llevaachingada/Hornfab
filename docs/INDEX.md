@@ -1,9 +1,14 @@
 # Docs index — topic catalog
 
+[Product-size campaign policy](knowledge/SIZE_POLICY.md) - **CURRENT**: mandatory size5 launch policy and exceptions.
+
+[Targeted repository hardening](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) - historical audit and proposed implementation order. **REFERENCE**. Current patch: [CONTINUITY](CONTINUITY.md), [ISSUES](ISSUES.md); [BO geometry preflight](TOOLS.md#bo-identity-encoding-and-metric-bo). **CURRENT**.
+
 [Directional-sculpt program plan](plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md) — owner brief 2026-11-29 mapped to phases, parents P1–P6, campaigns A–E, ledger and ticket list; [orchestrator runbook](research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md) — how to run one throat wave.
 [HF 10 kHz screen proposal](plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) — owner decision: 10 kHz screen as a new v11 brief variant + HF band floor (detection is not demotion).
 [RX free-standing research + continuation review](research/typologies/rx_freestanding_2026-11-28/START_HERE.md) — AudioHorn RX target, cross-wavefront research, field-diagnostics spec, 2026-11-28 continuation order (05_).
 [Sculpted-throat senior integration review](research/typologies/sculpted_throat_2026-11-25/04_SENIOR_INTEGRATION_REVIEW_2026-11-28.md) — what of the throat-sculpt workstream is integrated, the complete pilot verdict, the rows_bb_v1 digest coupling.
+[ATH reference benchmark](research/typologies/ath_reference_benchmark_2026-11-30/11_EXACT_REPLICATION_AND_ACOUSTIC_BENCHMARK.md) — authenticated Ath 2025-08 reference bank, corrected parity tooling, ABEC M1/M2 cross-solver, v11-scored reference screens, M Rev2 extension sweep; [handoff](research/typologies/ath_reference_benchmark_2026-11-30/notes/HANDOFF_2026-12-01.md). **CURRENT**
 
 [CD backbone hardening](evidence/cd_backbone_hardening_2026-11-28/README.md) — sculpt acceptance checks over 27 backbone designs, loading-window robustness, digest guards, staged 2–12 kHz diagnostic.
 
@@ -31,7 +36,11 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 
 - [knowledge/README.md](knowledge/README.md) — canonical navigation and applicability guidance for acoustic, geometry, scoring and optimization decisions. **CURRENT**
 - [knowledge/SOURCES.md](knowledge/SOURCES.md) — source catalog. **CURRENT**
-- [knowledge/sources.yaml](knowledge/sources.yaml) — source metadata. **CURRENT**
+- [knowledge/sources.yaml](knowledge/sources.yaml) - source metadata. **CURRENT**
+- [knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md](knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md) - research-basis schema freeze: work records, claims, concepts, routes, retrieval CLI. **CURRENT**
+- [knowledge/vocabulary.yaml](knowledge/vocabulary.yaml) - concept vocabulary: aliases, provenance and forbidden equivalences. **CURRENT**
+- [knowledge/metrics.yaml](knowledge/metrics.yaml) - metric identity map (code symbol, objective versions, role, failure mode; linkage only). **CURRENT**
+- [knowledge/research_routes.yaml](knowledge/research_routes.yaml) - applicability routes: required/contrary sources, code anchors, uncovered gaps. **CURRENT**
 - [knowledge/claims/KH-001_keele_mouth_heuristic.md](knowledge/claims/KH-001_keele_mouth_heuristic.md) — Keele mouth sizing is not universal. **CURRENT**
 - [knowledge/contracts/README.md](knowledge/contracts/README.md) — scientific construction contracts (WP-K0 drafts, 2026-11-18). **REFERENCE**
 - [knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md](knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md) — throat-region H/V control audit (read-only), 2026-11-18. **REFERENCE**
@@ -102,6 +111,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 ## Evidence by family
 
 - [evidence/CATALOG.md](evidence/CATALOG.md) — one line per evidence folder, evidence document and committed queue copy. **CURRENT**
+- [Horn + woofer research-mode workflow](evidence/horn_woofer_system_2026-11-30/README.md) — calibration adapter, two staged assembly packets, crossover study; interface freeze [2026-11-30](handoffs/HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md). **CURRENT**
 - [Acoustic integrity: throat loading and driver coupling](evidence/throat_loading_coupling_2026-11-27/README.md) — WP0–WP4 + WP6 R0 evidence, 2026-11-27. **CURRENT**
 - [CD backbone](evidence/CATALOG.md#cd-backbone) — CD backbone. **CURRENT**
 - [Coverage, constancy and room fit](evidence/CATALOG.md#coverage-constancy-and-room-fit) — Coverage, constancy and room fit. **CURRENT**

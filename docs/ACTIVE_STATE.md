@@ -3,8 +3,10 @@
 **This is a pointer, not authority.** It names where current state lives and what was verified when
 it was last written. If it disagrees with the tools below, the tools win.
 
-Last checked **2026-11-25** in the canonical checkout, branch `hornfab-all-2026-11-18` with local
+Last checked **2026-11-30** (directional block; others 2026-11-25) in the canonical checkout, branch `hornfab-all-2026-11-18` with local
 changes. Older dated state moved to [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
+
+New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md); stock RD2 110% queue is refused until its policy is reconciled.
 
 ## Verify first (never trust this file alone)
 
@@ -22,15 +24,23 @@ git log --oneline -5; git status --porcelain
 
 ## State at write time
 
-- **Directional-sculpt / RX throat lane (2026-11-29 14:30 EST, orchestrator):**
-  - Tranche 1 done (s1 49 / s2 40 / s3 35 valid; best J 7.4953); decisive V-channel check
-    `V_channel__epw10_ts1` fail G1–G5, node 8482.26 Hz (the V channel carries the neck mode).
-  - cmaA1 wave gated (12/12 PROMOTE); bounds widened twice by owner (z 68, curv 0.035, radius
-    9.0–12.5, diagonal knob active); stall watchdog 1 %/20 evals per owner.
-  - Metric BO blocked (WP6: config-scoped cohort 49/124 + no family pool sampler) — owner decision.
-  - Round-1 WPs (WP2 multiparent, WP3 BLD-landscape, WP6 BO readiness) landed; WP4/WP1/WP5 running.
-  - Kickoff/handoff: `docs/handoffs/directional_sculpt_2026-11-29/00_ORCHESTRATOR_KICKOFF.md`;
-    state block in runbook §1; wave evidence `docs/evidence/directional_sculpt_throat_bank_2026-11-29_cmaA1/`.
+- **ATH reference benchmark (2026-12-01):** handoff
+  `docs/research/typologies/ath_reference_benchmark_2026-11-30/notes/HANDOFF_2026-12-01.md`; report
+  `11_EXACT_REPLICATION_AND_ACOUSTIC_BENCHMARK.md`. Bank
+  `reference/ath_benchmark_2026-11-30/replication_2026-12-01/` (`INVENTORY.json`,
+  `acoustic/v11_scorecard.json`). 15 GUI reference runs `runs/ath_reference_2026-12-01/`
+  (`family: ath_reference`, v11 replay). The infinite-baffle `mouth_aperture` cap (tag 12) is rigid
+  in the current solver: X/#488/2021 are unbaffled shell derivations; true IB needs Boundary Lab.
+  Stage B budget overrun (20 vs 12, owner-directed); Stage C/HF and website CAD open.
+- **Directional throat V4/V5 program (2026-11-30, senior owner):** handoff
+  `docs/research/typologies/rx_freestanding_2026-11-28/13_PROGRAM_STATE_2026-11-30.md` (queue, gates, next).
+  - V4 mesh calibration DONE: EPW8 + rear 1.5 passes frozen criteria vs EPW12 (`runs/dt_A4_calib_2026-11-30/README.md`).
+  - GPU queue chain: `dt_A4_e6_sobol_2026-11-30` (32 space-filling, done) -> `dt_A4_e6_cma1_2026-11-30`
+    (V4 E6 s55/s56, 48 valid each) -> `dt_A4_base_bld_2026-11-30` (parent baselines E6/L3/L4b, V5 seeds
+    s71-73, BLD L3/L4b CMA pilots 40 each). Next decision: s57/s58 + V5 CMA after reviewing CMA1.
+  - V5 true-waist family (new identity) `12_TRUE_WAIST_V5_2026-11-30.md`; ledger
+    `python -m tools.analysis.dt_campaign_ledger` -> `docs/evidence/directional_campaign_2026-11-30/`.
+  - Metric BO B1 (multi-config pooling) implemented: `hornlab_search/bo/config_pool.py`; A2_v2 169 rows pooled.
 - **GPU lane:** check `tools/night_status.py`. The `cd_bo_cohort_2026-11-25` night was live at
   2026-11-25 18:00; the favL 2-inch compact500 continuation best is 1.691470 (run
   `runs/20261125T204727Z-screen-02b4bf`). Evidence:
@@ -41,6 +51,17 @@ git log --oneline -5; git status --porcelain
 - **Research snapshot (2026-11-27):** read-only, sourced research view — GUI Overview > Briefing >
   "Generate research snapshot" or `python -m hornlab_search.research build`; handback
   `docs/research/research_view_2026-11-27/README.md`.
+- **Horn + woofer research-mode workflow (2026-11-30 → 12-01):** explicit calibration adapter
+  (`system/calibration.py`; quality `APPROXIMATION`, no compression-driver motor model), three
+  staged `StagePlanV1` packets over two distinct horns (`system_runs/stage_plans_2026-11-30/`),
+  crossover study over **three** studied cases (`system_runs/system/crossover_study_2026-11-30/`,
+  interior optima `xo800 g−21/−18/−16 dB` after the research spec widened to `gain_db_range:
+  [-30, 0]`), reproducible replay
+  `docs/evidence/horn_woofer_system_2026-11-30/replay_calibration.py`. Owner granted GO R1+R2 and
+  R1b: three new assemblies BL-validated and solved (`hf_assemblies_2026-12-01`; 12PR300 proxy 7/7,
+  10PR320 3/3 then 7/7, ~34 s/frequency at L0). Cross-build repeatability is ≤0.01 dB / ≤0.2°, but
+  gmsh is not deterministic, so `assembly_geometry_id` is a per-build id, not per-intent.
+  GUI stage forwards `--pose` and probes a default BL root; dry runs create nothing.
 - **Recent evidence:** CD wall-angle backbone best rolled bb_h 0.50, J 8.121 → 5.407
   ([readout](evidence/cd_backbone_2026-11-25/README.md)); directivity attribution readout
   ([2026-11-24](evidence/directivity_attribution_2026-11-24/README.md)).

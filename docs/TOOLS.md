@@ -37,9 +37,9 @@
 |---|---|
 | **Scorer semantics / offline re-score.** Corridor mode charges zero inside `[min,max]` and never uses `preferred_deg`; beamwidth flatness needs the opt-in `objective.constancy` term. | [`docs/knowledge/SCORING_REFERENCE.md`](knowledge/SCORING_REFERENCE.md); replay with `replay_run_dir` / `rescore_identity.py` above. |
 | **Family laws.** Joint validity rules (rolled relief limits, Klangfilm inert knobs, OSSE throat coupling, beak/backbone limits) were only in code. | [`docs/knowledge/FAMILY_LAWS.md`](knowledge/FAMILY_LAWS.md), then `tools/shape_check.py` / `tools/search_preflight.py`. |
-| **Generator identity.** Editing a family's implementation digest orphans every saved recipe; new behaviour goes in a new module, registered byte-wise (CRLF) in `grid.py`, `mesh/build.py`, `generated.py`. | `.claude/skills/hornlab-generator-family/SKILL.md`; `tools/analysis/classify_recipes.py` reports which stored recipes still rebuild. |
+| **Generator identity.** Editing digest-bearing files can orphan recipes; register new versioned modules via `family_registry.py` and preserve historical replay identity. | `.claude/skills/hornlab-generator-family/SKILL.md`; `tools/analysis/classify_recipes.py` reports which stored recipes still rebuild. |
 | **Watchdog exploration.** Default `no_gain_valid`/`stall_valid`/`pin_ignore`/`refusal_max` stops cut campaigns far below the rows metric-BO needs; exploration jobs must override them. | `.claude/skills/hornlab-night-queue/SKILL.md`; the night files under `docs/queue/` and `runs/nights/`. |
-| **BO identity and snapped starts.** Identity = brief + bounds; scrambled/Sobol starts must be snapped so `ActiveProjection` round-trips the seed hash; one box per family so runs pool. | `.claude/skills/hornlab-search-economy/SKILL.md`; `hornlab_search/bo/metric_identity.py`, `bo/encoding.py`, `bo/data.py`. |
+| **BO identity and snapped starts.** Shared brief/bounds necessary, not sufficient; validate fixed values, recipe, encoding, mesh/solve and score provenance. Snap starts for exact `ActiveProjection` round-trip. | `.claude/skills/hornlab-search-economy/SKILL.md`; `hornlab_search/bo/metric_identity.py`, `bo/encoding.py`, `bo/data.py`. |
 | **Live-night splice.** `runs/nights/<night>.yaml` is re-read before each job; splice after the running job, then validate. | `.claude/skills/hornlab-night-queue/SKILL.md`; `tools/run_campaign_night.py --night ... --dry-run`. |
 | **Find anything else.** Search order: `START_HERE` → this file → `docs/knowledge/` → `docs/research/README.md` → `docs/evidence/CATALOG.md`. | `.claude/skills/hornlab-find/SKILL.md`. |
 
@@ -53,6 +53,8 @@ The tables below are the complete live inventory. Descriptions are the tools' ow
 | Command | What it does | GPU | Source |
 |---|---|---|---|
 | `.venv\Scripts\python.exe tools/agent/ping_agents.py` | Prove skill discovery, skill grants and skill loading actually work. | n | [`tools/agent/ping_agents.py`](../tools/agent/ping_agents.py) |
+| `.venv\Scripts\python.exe tools/agent/research_retrieval_bench.py` | Two-arm research-retrieval benchmark (plain-text baseline vs the literature layer); model-free, offline. | n | [`tools/agent/research_retrieval_bench.py`](../tools/agent/research_retrieval_bench.py) |
+| `.venv\Scripts\python.exe -m hornlab_search.research literature {build,query,doctor,coverage,resolve-source}` | Literature registry index and retrieval: source/claim/concept/route packets, offline and read-only. | n | [`hornlab_search/research/literature.py`](../hornlab_search/research/literature.py) |
 | `.venv\Scripts\python.exe tools/analysis/benchmark_orchestrator.py [--spec ...]` | Controlled, pre-registered matched-benchmark orchestrator (advisory, offline). | n | [`tools/analysis/benchmark_orchestrator.py`](../tools/analysis/benchmark_orchestrator.py) |
 | `.venv\Scripts\python.exe tools/analysis/hypothesis_cards.py [--spec ...]` | Provenance-checked experiment cards. Offline preparation; no acoustic claims. | n | [`tools/analysis/hypothesis_cards.py`](../tools/analysis/hypothesis_cards.py) |
 | `.venv\Scripts\python.exe tools\analysis\seed_pack.py` | Diverse, feasible seed packs from real catalog records | n | [`tools/analysis/seed_pack.py`](../tools/analysis/seed_pack.py) |
@@ -107,6 +109,8 @@ The tables below are the complete live inventory. Descriptions are the tools' ow
 | `.venv\Scripts\python.exe tools/geometry/rolled_rect_cli.py` | Opt-in CLI bridge for the original rolled-rectangle experiment. | n | [`tools/geometry/rolled_rect_cli.py`](../tools/geometry/rolled_rect_cli.py) |
 | `.venv\Scripts\python.exe tools/geometry/rosse_rect_cli.py` | Explicit entry point for the rectangular R-OSSE rolled-mouth family (``rows.type: rosse_rect``). | n | [`tools/geometry/rosse_rect_cli.py`](../tools/geometry/rosse_rect_cli.py) |
 | `.venv\Scripts\python.exe tools/geometry/section_pucker_cli.py` | Explicit entry point for the separate, versioned section-based H/V relief study. | n | [`tools/geometry/section_pucker_cli.py`](../tools/geometry/section_pucker_cli.py) |
+| `.venv\Scripts\python.exe tools/ath_benchmark/surface_compare.py --ath <surface.npz> --native <mesh.msh> --out <json>` | Corrected ATH parity (source-rim frame, full-360, true point-to-triangle, per-tag). CPU only. | n | [`tools/ath_benchmark/surface_compare.py`](../tools/ath_benchmark/surface_compare.py) |
+| `.venv\Scripts\python.exe tools/ath_benchmark/build_native.py <script.ath> --out <mesh.msh>` | Build the pinned mesher's mesh from an Ath-syntax script (CPU geometry only). | n | [`tools/ath_benchmark/build_native.py`](../tools/ath_benchmark/build_native.py) |
 | `.venv\Scripts\python.exe tools\make_shape_variants.py` | Generate Morph / guiding-curve SEARCH variants of every typology that can take them. | n | [`tools/make_shape_variants.py`](../tools/make_shape_variants.py) |
 | `.venv\Scripts\python.exe tools/rescore/driver_check.py [--out scratch/driver_check]` | Driver-file readiness audit (report-only; NO code change to any driver model). | n | [`tools/rescore/driver_check.py`](../tools/rescore/driver_check.py) |
 | `.venv\Scripts\python.exe tools/shape_check.py examples/typologies/<folder>/*.yaml [--brief <yaml>]` | does a config's seed mesh, fit the solver cap, fit the brief envelope and couple round to the driver? (CPU-only, safe during a night) | n | [`tools/shape_check.py`](../tools/shape_check.py) |
@@ -186,7 +190,7 @@ The tables below are the complete live inventory. Descriptions are the tools' ow
 
 ## BO identity, encoding and metric-BO
 
-23 live entry point(s).
+24 live entry point(s).
 
 **Environment exception.** `tools/bo_compare/prepare_study.py` runs on the
 BoTorch/Torch/GPyTorch interpreter named in its own header
@@ -202,6 +206,7 @@ stay reproducible.
 | `.venv\Scripts\python.exe tools/analysis/surrogate_validation.py [--rows ...]` | Advisory surrogate validation (offline, numpy only, never changes a default). | n | [`tools/analysis/surrogate_validation.py`](../tools/analysis/surrogate_validation.py) |
 | `.venv\Scripts\python.exe tools\bench\fake_harness.py --dry-run --seed 7` | Deterministic offline fake-evaluator harness for S9 / bo-study-v1.1. | n | [`tools/bench/fake_harness.py`](../tools/bench/fake_harness.py) |
 | `.venv\Scripts\python.exe tools\bo_compare\preflight_arms.py` | Read-only preflight for staged BoTorch arms (no solves, no GPU, no study created). | n | [`tools/bo_compare/preflight_arms.py`](../tools/bo_compare/preflight_arms.py) |
+| `.venv\Scripts\python.exe tools/bo_compare/preflight_geometry.py --config <yaml> --pool-size 2` | Bounded geometry-only BO compatibility (0 for seed only, 2-4 candidates); not study or acoustic approval. | n | [`tools/bo_compare/preflight_geometry.py`](../tools/bo_compare/preflight_geometry.py) |
 | `..\oc-wt\bo-study\bayes-venv\Scripts\python.exe tools\bo_compare\prepare_study.py` | Prepare ONE BoTorch study package for the matched BO-vs-CMA comparison (no solves; CPU only). | n | [`tools/bo_compare/prepare_study.py`](../tools/bo_compare/prepare_study.py) |
 | `.venv\Scripts\python.exe tools/experiments/manifest.py [--overlay ...]` | Build and validate bo-study-v1.1 M2 pilot manifests (S11). | n | [`tools/experiments/manifest.py`](../tools/experiments/manifest.py) |
 | `.venv\Scripts\python.exe tools\night_queue\mirror_bo_studies.py` | Mirror BO/TuRBO study solves into ordinary run folders so every CMA view shows them. | n | [`tools/night_queue/mirror_bo_studies.py`](../tools/night_queue/mirror_bo_studies.py) |
