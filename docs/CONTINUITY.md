@@ -1,5 +1,11 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration checkpoint: publication
+
+- Pushed the dependency-ordered integration commits from `372cb59d` through `70f9086f` to `origin/hornfab-all-2026-11-18` (fast-forward, `25ff6054..70f9086f`, push exit 0). Authoritative integration PR into `main`: **#80** (https://github.com/llevaachingada/Hornfab/pull/80). It carries the verbatim full-suite output (70 failed / 6950 passed / 40 skipped / 4 errors, exit 3), the xdist crash, the rerun timeout under concurrent lane load, and the exact remediation command.
+- Merge into `main` is deliberately NOT performed: the standard offline suite is red and the integration checks have not passed. `main` is unprotected, but repository rules require green checks and a complete unedited checkpoint in the PR body.
+- Open PR dispositions: #78 superseded (all unique tooling landed); #79 superseded (tooling landed; its collaborator guide is covered by canonical routing docs); #77 and #75 remain open with genuinely unique work (35 and 9 files respectively) that was not silently merged. No PR was closed.
+- Residual dirty paths at handoff are actively changing concurrent-lane work (Horn Explorer WP2 + GUI redesign + test-targeting tooling, plus four held queue YAMLs and the ATH `13_` rewrite). They were not deleted or hidden; the pre-edit backup and the current working tree preserve every byte. They are listed explicitly in ISSUES.
 ## 2026-12-02 - integration checkpoint: full offline suite (actual output) and publication
 
 - Standard offline suite on the committed tree, pinned interpreter, mandated thread caps:

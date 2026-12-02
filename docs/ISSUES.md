@@ -1,5 +1,13 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration checkpoint: PR #80 and residual paths
+
+- DONE: pushed `70f9086f`; opened PR #80 into main with the real (red) checkpoint and remediation. No force-push, no history rewrite, no PR closed.
+- BLOCKER (merge): full offline suite red (70 failed / 6950 passed / 4 errors, exit 3; xdist worker crash). Remediation command is in the 2026-12-02 checkpoint entry; do not merge until green or every failure is signed off.
+- Residual dirty paths (explicit justification, none hidden or lost):
+  - held by decision: `docs/research/typologies/ath_reference_benchmark_2026-11-30/13_...md` (owner sign-off), four `docs/queue/*.yaml` campaigns (size policy), `hornlab_search/explorer/**` + `tests/test_explorer*.py` (owning lane still editing).
+  - late concurrent-lane work still in flight: `.github/workflows/*`, `pyproject.toml`, `tests/conftest.py`, GUI static/data modules, `docs/evidence/horn_explorer_wp2_2026-12-02/**`, `docs/evidence/hw_native_gui_redesign_2026-12-02/**`, `docs/guides/TEST_TARGETING_2026-12-01.md`, `docs/handoffs/HornFab_*_Handoff*`, `tools/agent/{bench_schedulers,test_runner}.py`, `tests/system/test_gui_hw_*`, `AGENTS.md`, `CONTRIBUTING.md`, `NOTES_FOR_SENIOR.md`, favorites/plan docs. These belong to other active lanes; they remain in the worktree and in the verified pre-edit backup and must be integrated by their owners.
+- NOTE: PR #77 (35 unique system-v1 files) and #75 (9 unique Fable/meridian files) remain open; PR #78/#79 are superseded but not closed pending the authoritative PR outcome.
 ## 2026-12-02 - integration checkpoint: open suite failures
 
 - OPEN (integrator, merge blocker): standard offline suite is red — 70 failed / 6950 passed / 40 skipped / 4 errors, exit 3, plus an xdist worker crash. A rerun to capture per-test ids timed out under concurrent lane load. Merge into main is therefore NOT performed.
