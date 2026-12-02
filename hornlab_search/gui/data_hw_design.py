@@ -190,6 +190,20 @@ def _scenario_for(records: Mapping[str, Any], domain: str) -> dict[str, Any]:
                 "calibration_id": None}
     entry = records.get(domain)
     if isinstance(entry, Mapping):
+        # A record that declares its own scenario token wins: the backend owns the vocabulary.
+        token = str(entry.get("scenario") or "").strip().upper()
+        if token:
+            spec = backend_scenarios().get(token)
+            return {
+                "key": token.lower(),
+                "label": (spec or {}).get("label") or token,
+                "note": (spec or {}).get("display") or "",
+                "spl_policy": (spec or {}).get("spl_policy"),
+                "allows_absolute_spl": (spec or {}).get("allows_absolute_spl"),
+                "must_not_display": (spec or {}).get("must_not_display") or [],
+                "calibration_id": entry.get("calibration_id"),
+                "quality": entry.get("quality"),
+            }
         quality = str(entry.get("quality") or "").upper()
         key = ("measured" if quality == "MEASURED"
                else "driver_informed" if quality == "DRIVER_INFORMED"
@@ -200,6 +214,29 @@ def _scenario_for(records: Mapping[str, Any], domain: str) -> dict[str, Any]:
                 "quality": quality or None}
     return {"key": "raw", "label": SCENARIOS["raw"][0],
             "note": "records exist for other domains only", "calibration_id": None}
+
+
+def backend_scenarios() -> dict[str, dict[str, Any]]:
+    """The scenario descriptors from ``hornlab_search.system.calibration``, keyed by token.
+
+    Read from the backend module rather than duplicated here, so the GUI cannot drift from the
+    vocabulary (labels, ``spl_policy``, ``allows_absolute_spl``, ``must_not_display``).
+    """
+    try:
+        from hornlab_search.system import calibration as CAL
+    except Exception:  # noqa: BLE001 - the GUI must still render if the science layer is missing
+        return {}
+    tokens = list(getattr(CAL, "CALIBRATION_SCENARIOS", ()) or ())
+    out: dict[str, dict[str, Any]] = {}
+    for token in tokens:
+        try:
+            spec = CAL.scenario_spec(token)
+            payload = spec.to_dict() if hasattr(spec, "to_dict") else dict(spec)
+        except Exception:  # noqa: BLE001
+            payload = {"scenario": token}
+        payload.setdefault("scenario", token)
+        out[str(token).upper()] = payload
+    return out
 
 
 def _readiness(row: Mapping[str, Any], *, has_plan: bool, has_record: bool,
@@ -276,7 +313,7 @@ def hw_designs(root: str | Path, store: str | Path) -> dict[str, Any]:
         fmin, fmax = solve.get("fmin_hz"), solve.get("fmax_hz")
         band = (f"{fmin:g}-{fmax:g} Hz" if isinstance(fmin, (int, float))
                 and isinstance(fmax, (int, float)) else None)
-        records = records_by_case.get(key) or {}
+        records = (records_by_case.get(key) or {}).get("records") or {}
         domain = "observation:probe:on_axis_2m"
         scenario = _scenario_for(records, domain)
         has_study = bool(study_cases.get(key))
@@ -341,6 +378,7 @@ def hw_designs(root: str | Path, store: str | Path) -> dict[str, Any]:
         "designs": designs,
         "counts": counts,
         "scenarios": [{"key": k, "label": v[0], "note": v[1]} for k, v in SCENARIOS.items()],
+        "backend_scenarios": list(backend_scenarios().values()),
         "notes": [
             "a title is derived from the recorded horn mesh and driver YAML; an unrecorded driver "
             "shows 'Unknown driver' and is never guessed from the experiment name",

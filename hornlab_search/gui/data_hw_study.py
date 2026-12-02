@@ -85,9 +85,15 @@ def _summary(store: str | Path, path: Path, data: Mapping[str, Any]) -> dict[str
     validity = data.get("validity") if isinstance(data.get("validity"), Mapping) else {}
     ranking = data.get("ranking") if isinstance(data.get("ranking"), Mapping) else {}
     points = data.get("points") or ()
+    schema = (data.get("metrics_schema")
+              or (validity.get("metrics_schema") if isinstance(validity, Mapping) else None)
+              or "crossover_metrics_v1")
     return {
         "file": ASM._rel(store, path),
         "schema": data.get("schema"),
+        "metrics_schema": str(schema),
+        "is_v2": str(schema) == "crossover_metrics_v2",
+        "study_revision": data.get("study_revision"),
         "case_key": validity.get("case_key"),
         "candidate_id": validity.get("candidate_id") or data.get("candidate_id"),
         "plan_id": validity.get("plan_id") or data.get("plan_id"),
@@ -112,6 +118,7 @@ def _summary(store: str | Path, path: Path, data: Mapping[str, Any]) -> dict[str
         "sound_power": validity.get("sound_power"),
         "numerical_confidence": validity.get("numerical_confidence"),
         "null_handling": validity.get("null_handling") or ranking.get("null_handling"),
+        "admissible_rows": len(ranking.get("admissible_rows") or ()),
     }
 
 
@@ -157,15 +164,136 @@ def hw_studies(root: str | Path, store: str | Path) -> dict[str, Any]:
             continue
         rows.append(_summary(store, path, data))
     rows.sort(key=lambda r: (str(r.get("case_key") or ""), r["file"]))
+    # One study per case: a v2 revision supersedes the historic v1 report for DISPLAY purposes, but
+    # the v1 file is still listed so the supersession is visible rather than hidden.
+    by_case: dict[str, dict[str, Any]] = {}
+    superseded: dict[str, list[str]] = {}
+    for row in rows:
+        case = str(row.get("case_key") or row["file"])
+        current = by_case.get(case)
+        if current is None or (row.get("is_v2") and not current.get("is_v2")):
+            if current is not None:
+                superseded.setdefault(case, []).append(str(current["file"]))
+            by_case[case] = row
+        else:
+            superseded.setdefault(case, []).append(str(row["file"]))
+    primary = list(by_case.values())
+    for row in primary:
+        row["superseded_files"] = superseded.get(str(row.get("case_key") or row["file"]), [])
+    primary.sort(key=lambda r: (not r.get("is_v2"), str(r.get("case_key") or "")))
+    notes = [
+        "a study report is a CPU crossover analysis of already-solved fields; it is not a "
+        "speaker ranking and not a measurement",
+        "reports are read from system/crossover_study_*/crossover_study_*.json only",
+    ]
+    if any(r.get("is_v2") for r in primary):
+        notes.append(
+            "crossover_metrics_v2 reports are shown in place of their historic v1 file; the v1 file "
+            "stays on disk, byte-identical, and is listed under 'superseded'")
     return {
-        "studies": rows,
-        "count": len(rows),
+        "studies": primary,
+        "count": len(primary),
+        "superseded_count": sum(len(v) for v in superseded.values()),
         "skipped": skipped,
-        "notes": [
-            "a study report is a CPU crossover analysis of already-solved fields; it is not a "
-            "speaker ranking and not a measurement",
-            "reports are read from system/crossover_study_*/crossover_study_*.json only",
-        ],
+        "notes": notes,
+    }
+
+
+def _metrics_v2(point: Mapping[str, Any]) -> dict[str, Any] | None:
+    """The corrected, raw-first metric block for one point (``crossover_metrics_v2``), or None.
+
+    Field names come from ``docs/evidence/horn_woofer_correction_2026-12-01/API_lane_b.md``. Every
+    value is copied; nothing is recomputed and an absent value stays absent. ``masked`` is returned
+    as a diagnostic only and is never labelled primary.
+    """
+    metrics = point.get("metrics") if isinstance(point.get("metrics"), Mapping) else {}
+    if str(metrics.get("metrics_schema") or "") != "crossover_metrics_v2":
+        return None
+    def block(name: str) -> Mapping[str, Any]:
+        value = metrics.get(name)
+        return value if isinstance(value, Mapping) else {}
+    xo = block("xo_ripple")
+    common = block("common_band_ripple")
+    adm = block("admissibility")
+    slopes = block("branch_slopes")
+    legacy = block("acoustic_slopes")
+    direct = block("directivity")
+    seat = block("seat_variation")
+    eq = block("eq_demand")
+    null_flag = block("null_flag")
+    return {
+        "schema": "crossover_metrics_v2",
+        "raw_db": metrics.get("xo_ripple_raw_db"),
+        "masked_db": metrics.get("xo_ripple_masked_db", metrics.get("xo_ripple_db")),
+        "primary": metrics.get("xo_ripple_primary"),
+        "common_band_raw_db": metrics.get("common_band_ripple_raw_db"),
+        "common_band_masked_db": metrics.get("common_band_ripple_masked_db"),
+        "xo_band_hz": metrics.get("xo_band_hz"),
+        "comparison_band_hz": metrics.get("comparison_band_hz"),
+        "window": {
+            "n_samples": xo.get("n_samples"), "n_kept": xo.get("n_kept"),
+            "coverage_fraction": xo.get("coverage_fraction"),
+            "max_gap_oct": xo.get("max_gap_oct"),
+            "nearest_sample_oct": xo.get("nearest_sample_oct"),
+            "n_below_fc": xo.get("n_below_fc"), "n_above_fc": xo.get("n_above_fc"),
+            "masked_hz": xo.get("masked_hz"), "mask_reason": xo.get("mask_reason"),
+            "status": xo.get("status"),
+        },
+        "common_window": {
+            "n_samples": common.get("n_samples"), "n_kept": common.get("n_kept"),
+            "coverage_fraction": common.get("coverage_fraction"),
+            "max_gap_oct": common.get("max_gap_oct"), "status": common.get("status"),
+        },
+        "admissibility": {
+            "status": adm.get("status"), "tokens": list(adm.get("tokens") or ()),
+            "claim": adm.get("claim"), "primary_metric": adm.get("primary_metric"),
+            "masked_is_not_an_admission_criterion": adm.get("masked_is_not_an_admission_criterion"),
+        },
+        "branch_slopes": {
+            "horn_highpass_db_oct": slopes.get("horn_highpass_db_oct"),
+            "woofer_lowpass_db_oct": slopes.get("woofer_lowpass_db_oct"),
+            "sum_tilt_highpass_db_oct": slopes.get("sum_tilt_highpass_db_oct"),
+            "sum_tilt_lowpass_db_oct": slopes.get("sum_tilt_lowpass_db_oct"),
+            "status": slopes.get("status"), "label": slopes.get("label"),
+            "is_measurement": slopes.get("is_measurement"),
+            "reasons": {k: (slopes.get(k) or {}).get("reason")
+                        for k in ("horn_highpass", "woofer_lowpass") if isinstance(slopes.get(k), Mapping)},
+        },
+        "sum_tilt_legacy_db_oct": {
+            "highpass": legacy.get("highpass_db_oct"), "lowpass": legacy.get("lowpass_db_oct"),
+            "meaning": legacy.get("meaning"), "superseded_by": legacy.get("superseded_by"),
+        },
+        "directivity": {
+            "status": direct.get("status"),
+            "normalized_transition_db": direct.get("normalized_transition_db"),
+            "transition_abs_db": direct.get("transition_abs_db"),
+            "reference_label": direct.get("reference_label"),
+            "reason": direct.get("reason"),
+            "legacy_abs_db": metrics.get("directivity_step_legacy_abs_db"),
+            "method": direct.get("method"),
+        },
+        "seat_variation": {
+            "worst_db": seat.get("worst_db"), "p50_db": seat.get("p50_db"),
+            "p90_db": seat.get("p90_db"), "p95_db": seat.get("p95_db"),
+            "worst_freq_hz": seat.get("worst_freq_hz"), "n_samples": seat.get("n_samples"),
+            "coverage_loss_db": seat.get("coverage_loss_db"),
+            "worst_angle_deg": seat.get("worst_angle_deg"),
+        },
+        "eq_demand": {
+            "uncapped_max_boost_db": eq.get("uncapped_max_boost_db"),
+            "feasible_max_boost_db": eq.get("feasible_max_boost_db"),
+            "cap_db": eq.get("cap_db"), "residual_after_cap_db": eq.get("residual_after_cap_db"),
+            "clipped": eq.get("clipped"), "status": eq.get("status"),
+        },
+        "null_flag": {
+            "status": null_flag.get("status"), "worst_direction": null_flag.get("worst_direction"),
+            "worst_dip_db": null_flag.get("worst_dip_db"),
+            "worst_freq_hz": null_flag.get("worst_freq_hz"),
+            "n_samples": null_flag.get("n_samples"), "sparse": null_flag.get("sparse"),
+            "proves_absence": null_flag.get("proves_absence"),
+            "sign_convention": null_flag.get("sign_convention"),
+        },
+        "axis_status": point.get("axis_status"),
     }
 
 
@@ -190,11 +318,26 @@ def hw_study_detail(root: str | Path, store: str | Path, file: str,
     for point_id in ([best] if best else []) + ([admissible] if admissible else []) + requested:
         if point_id and point_id in by_id and point_id not in selected:
             selected.append(point_id)
+    if not selected:
+        # A v2 report with no winner still has exploratory rows; show the top one so the page has
+        # something real to render, clearly labelled by admissibility rather than as a best point.
+        for point_id in (ranking.get("top_k") or [])[:1]:
+            if point_id in by_id:
+                selected.append(str(point_id))
+        if not selected and by_id:
+            selected.append(next(iter(by_id)))
     selected = selected[:MAX_DETAIL_POINTS]
 
     detail_points: dict[str, Any] = {}
     for point_id in selected:
         detail_points[point_id] = _point_view(by_id[point_id], curves=point_id in requested)
+
+    # v2 metrics for the same selected points, raw-first. Absent for a v1 report.
+    metrics_v2: dict[str, Any] = {}
+    for point_id in selected:
+        block = _metrics_v2(by_id[point_id])
+        if block is not None:
+            metrics_v2[point_id] = block
 
     trimmed_validity = {k: v for k, v in validity.items() if k not in VALIDITY_SKIP}
     trimmed_validity["curves"] = [
@@ -214,6 +357,7 @@ def hw_study_detail(root: str | Path, store: str | Path, file: str,
         "ranking": trimmed_ranking,
         "validity": trimmed_validity,
         "points": detail_points,
+        "metrics_v2": metrics_v2,
         "selected_point_ids": selected,
         "curves_served_for": [pid for pid in requested if pid in detail_points],
         "unknown_point_ids": unknown,
@@ -259,6 +403,8 @@ def hw_study_compare(root: str | Path, store: str | Path,
             "summary": _summary(store, path, data),
             "band_hz": validity.get("band_hz"),
             "domain": validity.get("study_domain"),
+            "metrics_schema": str(validity.get("metrics_schema")
+                                  or data.get("metrics_schema") or "crossover_metrics_v1"),
             "on_axis_label": validity.get("on_axis_label"),
             "observation_labels": list(data.get("observation_labels") or ()),
             "per_input": validity.get("calibration_per_input"),
@@ -291,6 +437,12 @@ def hw_study_compare(root: str | Path, store: str | Path,
     if len(grids) > 1:
         reasons.append("the reports were solved on different frequency grids; no interpolation is "
                        "performed to reconcile them")
+    schemas = {str(e.get("metrics_schema")) for e in entries}
+    if len(schemas) > 1:
+        reasons.append(
+            "the reports use different metric schemas "
+            f"{sorted(schemas)}; a v1 report's ripple is not the same quantity as a v2 report's "
+            "raw ripple and they must not be ranked together")
     labels = {tuple(sorted(e["observation_labels"])) for e in entries}
     if len(labels) > 1:
         reasons.append("the reports observe different label sets: "

@@ -186,7 +186,7 @@
       "screenshot": "compare_studies_ok.png",
       "marker_found": true,
       "scroll_ok": true,
-      "text_len": 8287
+      "text_len": 8527
     },
     {
       "name": "compare_studies_ok__768",
@@ -197,7 +197,18 @@
       "screenshot": "compare_studies_ok__768.png",
       "marker_found": true,
       "scroll_ok": true,
-      "text_len": 8287
+      "text_len": 8527
+    },
+    {
+      "name": "compare_v2",
+      "route": "/#/hw/compare?study=system/crossover_study_2026-11-30/crossover_study_v2_case-98b4310e.json&study=system/crossover_study_2026-11-30/crossover_study_v2_case-7dee2536.json",
+      "marker": "Compatible: 2 reports",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "compare_v2.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 8237
     },
     {
       "name": "compare_studies_refused",
@@ -208,7 +219,7 @@
       "screenshot": "compare_studies_refused.png",
       "marker_found": true,
       "scroll_ok": true,
-      "text_len": 8413
+      "text_len": 8653
     },
     {
       "name": "readiness",
@@ -230,7 +241,7 @@
       "screenshot": "home_designs.png",
       "marker_found": true,
       "scroll_ok": true,
-      "text_len": 19024
+      "text_len": 19717
     }
   ],
   "failures": []

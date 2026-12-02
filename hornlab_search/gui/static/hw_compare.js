@@ -1050,7 +1050,12 @@ async function mountStudyCompare(host, state, query) {
     return;
   }
   const byFile = new Map(studies.map(s => [s.file, s]));
-  const chosen = wanted.filter(f => byFile.has(f)).slice(0, 4);
+  // An old URL may name a file this listing no longer shows (a superseded v1 revision). Pass it
+  // through anyway: the server resolves paths itself and refuses an unknown or mixed pair with a
+  // reason, which is better than silently dropping the user's selection.
+  const extra = wanted.filter(f => !byFile.has(f));
+  const options = studies.concat(extra.map(f => ({ file: f, case_key: f, legacy_entry: true })));
+  const chosen = wanted.slice(0, 4);
 
   const optFor = s => {
     const band = Array.isArray(s.band_hz)
@@ -1067,9 +1072,9 @@ async function mountStudyCompare(host, state, query) {
     <div class="form-grid">
       <label for="hwm-study-pick">Reports</label>
       <div>
-        <select id="hwm-study-pick" multiple size="${Math.min(6, studies.length)}"
-          aria-label="Stored crossover studies">${studies.map(s =>
-            `<option value="${esc(s.file)}"${chosen.includes(s.file) ? " selected" : ""}>${esc(optFor(s))}</option>`).join("")}</select>
+        <select id="hwm-study-pick" multiple size="${Math.min(6, Math.max(3, options.length))}"
+          aria-label="Stored crossover studies">${options.map(s =>
+            `<option value="${esc(s.file)}"${chosen.includes(s.file) ? " selected" : ""}>${esc(optFor(s))}${s.legacy_entry ? " (not in the current listing)" : ""}</option>`).join("")}</select>
         <span class="hint">Pick two to four. A shared band, domain and calibration class is required.</span>
       </div>
       <span class="form-label">Compare</span>
@@ -1106,13 +1111,14 @@ async function mountStudyCompare(host, state, query) {
     const rowHtml = rows.map(s => {
       const sm = s.summary || {};
       return `<tr>
-        <td class="hw-wrap"><span class="mono">${esc(sm.case_key || sm.file)}</span></td>
+        <td class="hw-wrap"><span class="mono">${esc(sm.case_key || sm.file)}</span>
+          ${sm.is_v2 ? `<span class="pill good">v2</span>` : `<span class="pill warn">v1 legacy</span>`}</td>
         <td>${Array.isArray(sm.band_hz) ? `${num(sm.band_hz[0], 1)}–${num(sm.band_hz[1], 1)}` : "—"}</td>
         <td>${esc(sm.calibration_quality || "—")}</td>
         <td>${esc(sm.study_domain || s.domain || "—")}</td>
         <td>${esc((sm.observation_labels || []).join(", ") || "—")}</td>
-        <td class="hw-wrap">${esc(sm.best_point || "—")}</td>
-        <td>${esc(sm.admissible_winner || "—")}</td>
+        <td>${esc(sm.best_point || "—")}</td>
+        <td>${sm.admissible_rows == null ? "—" : esc(sm.admissible_rows)}</td>
         <td>${esc(sm.points)} / ${esc(sm.pareto)}</td>
       </tr>`;
     }).join("");
@@ -1154,6 +1160,57 @@ async function mountStudyCompare(host, state, query) {
     out.innerHTML = `<p class="hint" role="status">Pick two to four reports and press
       “Compare selected”. Changing the selection updates the URL, so the comparison is reproducible.</p>`;
   }
+}
+
+/** Corrected raw-first metrics for one point (crossover_metrics_v2). Raw is primary; masked is a
+ *  diagnostic and is never shown alone. Every number is copied from the report. */
+function metricsV2Html(pointId, m) {
+  if (!m) return "";
+  const n = v => (v == null || !isFinite(Number(v))) ? "—" : Number(v).toFixed(3);
+  const adm = m.admissibility || {};
+  const tokens = Array.isArray(adm.tokens) ? adm.tokens : [];
+  const win = m.window || {};
+  const slopes = m.branch_slopes || {};
+  const legacy = m.sum_tilt_legacy_db_oct || {};
+  const dir = m.directivity || {};
+  const seat = m.seat_variation || {};
+  const eq = m.eq_demand || {};
+  const nul = m.null_flag || {};
+  const rejected = String(adm.status || "") !== "ADMISSIBLE";
+  return `<div class="stack" style="gap:8px" data-v2="${esc(pointId)}">
+    <div class="fig-head"><h3 style="margin:0;font-size:1rem">Corrected metrics (v2)</h3>
+      <span class="pill ${rejected ? "bad" : "good"}">${esc(adm.status || "?")}</span>
+      <span class="pill">${esc(m.schema || "")}</span>
+      <span class="pill">${esc(pointId)}</span></div>
+    <p class="hint" role="status"><b>Raw is primary.</b> The masked value removes bracketed stored-null
+      samples and is a diagnostic only — it is never an admission criterion and is never shown alone.</p>
+    <div class="tbl-wrap"><table class="hwd-table"><tbody>
+      <tr><td>crossover ripple — <b>raw</b></td><td><b>${n(m.raw_db)}</b> dB</td></tr>
+      <tr><td>crossover ripple — masked (diagnostic)</td><td>${n(m.masked_db)} dB
+        ${win.masked_hz && win.masked_hz.length ? `<span class="muted">· removed at ${win.masked_hz.map(v => n(v)).join(", ")} Hz</span>` : ""}</td></tr>
+      <tr><td>common-band ripple — <b>raw</b></td><td><b>${n(m.common_band_raw_db)}</b> dB</td></tr>
+      <tr><td>window samples / coverage / max gap</td><td>${esc(win.n_samples)} (${esc(win.n_kept)} kept)
+        · coverage ${win.coverage_fraction == null ? "—" : (Number(win.coverage_fraction) * 100).toFixed(0) + " %"}
+        · gap ${n(win.max_gap_oct)} oct · nearest ${n(win.nearest_sample_oct)} oct from fc</td></tr>
+      <tr><td>branch slopes (SIMULATED)</td><td>horn HP ${n(slopes.horn_highpass_db_oct)} dB/oct ·
+        woofer LP ${n(slopes.woofer_lowpass_db_oct)} dB/oct</td></tr>
+      <tr><td>sum tilt (was labelled acoustic)</td><td>${n(legacy.highpass)} / ${n(legacy.lowpass)} dB/oct
+        <span class="muted">· ${esc(legacy.meaning || "TOTAL_RESPONSE_TILT")}, superseded by the branch slopes</span></td></tr>
+      <tr><td>directivity transition (normalized)</td><td>${n(dir.normalized_transition_db)} dB
+        ${dir.legacy_abs_db == null ? "" : `<span class="muted">· legacy raw-level step ${n(dir.legacy_abs_db)} dB (superseded)</span>`}</td></tr>
+      <tr><td>seat variation (worst / p90)</td><td>${n(seat.worst_db)} / ${n(seat.p90_db)} dB
+        ${seat.worst_freq_hz == null ? "" : `<span class="muted">at ${n(seat.worst_freq_hz)} Hz</span>`}</td></tr>
+      <tr><td>EQ demand (uncapped / feasible / residual)</td><td>${n(eq.uncapped_max_boost_db)} /
+        ${n(eq.feasible_max_boost_db)} / ${n(eq.residual_after_cap_db)} dB
+        ${eq.clipped ? `<span class="pill warn">clipped</span>` : ""}</td></tr>
+      <tr><td>null detector</td><td>${esc(nul.status)} · ${esc(nul.worst_direction || "—")}
+        ${nul.worst_dip_db == null ? "" : `${n(nul.worst_dip_db)} dB`}
+        · proves absence: <b>${nul.proves_absence === true ? "yes" : "NO"}</b>
+        ${nul.sparse ? `<span class="pill warn">sparse</span>` : ""}</td></tr>
+    </tbody></table></div>
+    ${tokens.length ? `<p class="hint"><b>Admissibility tokens:</b> ${tokens.map(t => `<code>${esc(t)}</code>`).join(" ")}</p>` : ""}
+    ${adm.claim ? `<p class="hint">${esc(adm.claim)}</p>` : ""}
+  </div>`;
 }
 
 /** One report's Pareto table plus a curve table for one chosen point (bounded by the server). */
@@ -1202,6 +1259,7 @@ async function openStudyDetail(host, file) {
     </div>
     <div id="hwm-par-plot"></div>
     <div id="hwm-par-table"></div>
+    <div id="hwm-v2"></div>
     <details class="hw-refusal"><summary>Validity and refusal statements from the report</summary>
       <div class="tbl-wrap"><table class="hwd-table"><tbody>
         ${["band_hz", "calibration_state", "calibration_quality", "on_axis_label", "probes_used",
@@ -1226,4 +1284,15 @@ async function openStudyDetail(host, file) {
   host.querySelector("#hwm-par-x").addEventListener("change", draw);
   host.querySelector("#hwm-par-y").addEventListener("change", draw);
   draw();
+
+  const v2Host = host.querySelector("#hwm-v2");
+  const v2Ids = Object.keys(detail.metrics_v2 || {});
+  if (v2Host) {
+    v2Host.innerHTML = v2Ids.length
+      ? v2Ids.map(id => metricsV2Html(id, detail.metrics_v2[id])).join("")
+      : `<p class="hint" role="status">This report predates the corrected metrics
+         (<code>crossover_metrics_v2</code>). Its numbers are the historic v1 interpretation — in
+         particular a "masked" ripple was once reported as the result, and the acoustic slopes were
+         the summed-response tilt. Treat them as legacy diagnostic until a v2 revision exists.</p>`;
+  }
 }

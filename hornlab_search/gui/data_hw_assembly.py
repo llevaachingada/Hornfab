@@ -665,15 +665,13 @@ def hw_case_steps(root: str | Path, store: str | Path, key: str) -> dict[str, An
         try:
             from . import data_hw_design as DES
 
-            quality = ""
-            if catalogue is not None:
-                admitted_rows = [r for r in catalogue["records"] if r["admitted"]]
-                quality = str((admitted_rows[0].get("quality") if admitted_rows else "") or "").upper()
-            key_name = ("measured" if quality == "MEASURED"
-                        else "driver_informed" if quality == "DRIVER_INFORMED"
-                        else "synthetic" if quality else "raw")
-            label, note = DES.SCENARIOS[key_name]
-            scenario = {"key": key_name, "label": label, "note": note, "quality": quality or None}
+            admitted_rows = ([r for r in catalogue["records"] if r["admitted"]]
+                             if catalogue is not None else [])
+            if admitted_rows:
+                scenario = DES._scenario_for(
+                    {str(catalogue["domain"]): admitted_rows[0]}, str(catalogue["domain"]))
+            else:
+                scenario = DES._scenario_for({}, "observation:probe:on_axis_2m")
         except Exception:  # noqa: BLE001 - a missing label must not break the page
             scenario = None
 

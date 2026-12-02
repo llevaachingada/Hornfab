@@ -143,6 +143,9 @@ def _entry(store: str | Path, path: Path, data: Mapping[str, Any], *, calibratio
         "calibration_id": calibration_id,
         "file": _relative(store, path),
         "kind": data.get("kind"),
+        # The backend owns the scenario vocabulary; this is the record's own declared token when it
+        # has one (Lane A adds it only when explicitly set, so legacy records stay payload-identical).
+        "scenario": data.get("scenario"),
         "quality": data.get("quality"),
         "admitted": bool(admitted),
         "refusal": dict(refusal) if refusal else None,
