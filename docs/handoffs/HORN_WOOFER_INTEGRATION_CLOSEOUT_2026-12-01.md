@@ -133,9 +133,14 @@ Tests: **254 passed** across the 12 HW/system files.
    group but no horn design hash or asset id, and `SourceBasis` has no horn-identity field, so a
    production check must pass `StagePlanV1`'s linkage. Until then the demo builder's fixed path stays
    a labelled synthetic scenario.
-5. **The stage argv still has no `candidate_id`/`screen_id`**, so a staged case cannot record the
-   screen it came from; the workflow ladder therefore shows `screened: not_recorded` for every real
-   case. Traceability is recovered by the packet join, not by the stage command.
+5. **FIXED 2026-12-02 (parent, backend) — stage trace ids.** `reference prepare` now accepts
+   `--candidate-id` / `--screen-id`, both stage adapters record them in the case manifest's `spec`
+   copy only (BL's `adapter_spec.json` and argv stay clean), and the GUI `hw-stage` argv forwards
+   them when the launch payload carries them (blank = not recorded, control characters refused).
+   A case staged with ids now shows `screened: done` with real evidence instead of
+   `not_recorded`. Remaining half (GUI agent): expose the two fields in the stage form and pass the
+   originating screen id from "Use in system"; until then a direct CLI/API launch can record them
+   but the form does not collect them.
 6. **Packet 3 remains CLI-only** (mesh outside the GUI allow-list), and `p2_illegal_dz000.json` still
    carries stale `legal: true` flags.
 7. **No LF path in the GUI.** 20–200 Hz, excursion and port behaviour remain unexposed.
@@ -172,13 +177,13 @@ Tests: **254 passed** across the 12 HW/system files.
 | # | action | owner | why first |
 |---|---|---|---|
 | 1 | ~~Fix `score.py::flag_off_axis_cancellation`~~ -> DONE 2026-12-02 (clamped on-axis-relative drops + sparse refusal; 28 passed) | parent | the one place a known-wrong metric still reaches production |
-| 2 | Add `candidate_id`/`screen_id` to the stage argv/manifest | parent + owner | makes the workflow ladder honest; no science risk |
+| 2 | ~~Add `candidate_id`/`screen_id` to the stage argv/manifest~~ -> DONE 2026-12-02 backend (`--candidate-id`/`--screen-id`, manifest `spec`, GUI argv); form fields remain in row 8 | parent + owner | makes the workflow ladder honest; no science risk |
 | 3 | Real `REAL_DRIVER_INFORMED` record for one 1-inch driver (measured or documented model), then the scenario-sensitivity envelope on that case | owner decision | unlocks absolute SPL and any "is it flat" claim |
 | 4 | Installed-horn identity field (design hash/asset id in the BL manifest or `SourceBasis`) | parent | turns the fixed-path demo into a checkable record |
 | 5 | One bounded controlled diagnostic: reproduce `dedea434`'s intent at **L1**, 1250-1600 Hz, same 5 probes, both excitations (~8 min at 84 s/f), with a pre-declared **|Δ| <= 1.0 dB** convergence criterion | owner authorization | Lane C's proposal; the only test that decides whether the 1400 Hz feature is physical or numerical |
 | 6 | GUI: angular view in the crossover page (per-probe curves from the same DSP point) and cross-case curve overlay for compatible v2 studies | GUI agent | the remaining shape-blindness |
 | 7 | GUI: LF seat (20–200 Hz) once a validated LF basis exists | GUI agent | the system is two-way; today only one way is visible |
-| 8 | Widen the GUI stage form to the full override set (driver mount, port geometry, mesh level) | GUI agent | the backend accepts them; the form does not expose them |
+| 8 | Widen the GUI stage form to the full override set (driver mount, port geometry, mesh level) and expose the `candidate_id`/`screen_id` trace fields | GUI agent | the backend accepts them; the form does not expose them |
 
 ## 7. Demo
 
