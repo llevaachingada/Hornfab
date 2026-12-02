@@ -24,6 +24,23 @@ git log --oneline -5; git status --porcelain
 
 ## State at write time
 
+- **Repository integration pass (2026-12-02):** verified local branch `hornfab-all-2026-11-18` consolidated and published; see the newest `docs/CONTINUITY.md` entries for the commit list, test evidence and the authoritative integration PR. Held, not committed: ATH benchmark `13_` rewrite (owner sign-off), four pre-size-policy `docs/queue/*.yaml` campaigns, and the still-changing Horn Explorer module (`hornlab_search/explorer/**`, ADR at `docs/plan/HORN_EXPLORER_ADR_2026-12-01.md`). Five canary approval flips and a tool-rewritten `.opencode` config were reverted (NOTES_FOR_SENIOR.md). November logs are archived in `docs/history/`; `manifest.json` is current.
+- **HF16K throat mechanisms (2026-12-01 late, CURRENT HF program):** start at the senior-cycle checkpoint
+  `docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/08_SENIOR_CYCLE_CHECKPOINT_2026-12-01.md`
+  (WP0 bracket replay + corrections, WP1 loading, WP2 spec, WP3 pre-registration). Results table, commands and
+  run identities remain in `07_HANDOFF_2026-12-01_PM.md`. Q3: **p65 and p60 are provisional research finalists**
+  (H improvement established through 10.7 kHz under ideal-source conditions; V/spectral trade-offs and >= 11.6 kHz
+  source dependence open). Old pointer kept for the queue detail:
+  `docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/07_HANDOFF_2026-12-01_PM.md` (rules, results table,
+  queue, commands, owner questions D-1 / area term). Queue state: `AD_b1`, `C_b1`, `C_b2`, `trackb_b2` (3/6
+  mesh-failed), `D_f2`, `A_fav001_b2`, `C_b3` (deeper/downstream pinch + lead bracket) and `fb_dense` (full-band
+  300-8000 Hz midband/loading check) done; GPU lane free.
+  Goal 80x50 CD to 16 kHz in 400x340x300; Tracks A-D concurrent; shape rules are diagnostics (V5gd family). Track D
+  closed (flat-cap artefact, KH-028); Track B depth exhausted, position untested; Track C `c5_p65h25` is the lead, and
+  the Psi01 bracket bounds the robust H claim at 10.7 kHz (WP0: p65 4-10.7 kHz moves < 1.1 deg at a01 = 0.2; 12.7-16 kHz
+  spans 44-64 deg). WP1: the pinch buys +2.4 dB output at 1-2 kHz and costs a 3.3 dB tilt into 2-4 kHz. Next task is WP2
+  (versioned kernel + family, neutral parity), then the 8-arm WP3 registration.
+
 - **ATH reference benchmark (2026-12-01):** handoff
   `docs/research/typologies/ath_reference_benchmark_2026-11-30/notes/HANDOFF_2026-12-01.md`; report
   `11_EXACT_REPLICATION_AND_ACOUSTIC_BENCHMARK.md`. Bank

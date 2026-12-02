@@ -1,5 +1,10 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass: remaining GUI tests, pointers and publication state
+
+- Landed three additional GUI test files (`test_gui_acoustic_fields.py`, `test_gui_empty_checkout.py`, `test_gui_production_score_overlay.py`, 32 tests pass, exit 0) and the research-basis implementation/validation handoff. `docs/ACTIVE_STATE.md` and `docs/START_HERE.md` now point at the integration entries, the retained held items and the rotated history; `NOTES_FOR_SENIOR.md` carries the dated freeze, backup, blocked-approval and reverted-config records.
+- Held uncommitted by design, each preserved in the working tree and in the verified pre-edit backup: ATH benchmark `13_` rewrite (owner sign-off), four pre-size-policy queue YAMLs, and the still-changing Horn Explorer module. No data was deleted; no campaign was launched; the stale GPU lock was not removed.
+- Publication: this branch carries the dependency-ordered integration commits; the authoritative PR into `main` and the final offline-suite result are recorded in the next entry.
 ## 2026-12-02 - integration pass: system integration, GUI and acoustic-field tools
 
 - Consolidated the remaining system/GUI work: horn+woofer assembly and contracts, Boundary Lab result/stage handling, calibration/funnel/portfolio/reference paths, GUI backend + static frontend, crossover study views, acoustic-field 3D/2D visualization and driver-geometry example catalogs.

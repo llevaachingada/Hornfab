@@ -2075,3 +2075,95 @@ Independent read-only verification reproduced the numerical tables but found pro
 - The five "dropped" refs are ALREADY in sources.yaml (MAKARSKI-61507 :177, AES-12743 :199, AES-12845 :218, BATIK-ROSSE :779, DIYAUDIO-ATH4-BLD :818) with dossier anchors in 01 and 06; nothing to restore. Two real source defects: sources.yaml:834 anchor #diyaudio-p545 does not exist (use #bld-params) and :180 year 2009 vs :191 year 2006.
 - PDFs verified: 3 files, SHA256 prefixes b1773f1f (6097, 9 pp), 38900886 (6188, 18 pp), eaf4f85f (thesis, 170 pp); page counts agree with sources.yaml.
 - Open scientific question for the solver lane, not a claims edit: should WP16 be re-run at 3.8317 instead of the 2.4048 Dirichlet surrogate? The surrogate under-weights the wall-negative lobe.
+
+## 2026-12-02 - SOURCE-EDIT FREEZE / integration publication pass (parent integrator)
+
+- Parent integration pass started 2026-12-02. Requested source-edit freeze across all lanes for the duration of this pass; no new feature/research edits. Do not kill processes, remove `runs/.gpu.lock` or `runs/.cpu.lane.lock`, or modify active run directories. Active GUI/visualization http servers and a stale GPU lock (holder pid gone) were observed and left untouched; no GPU solve launched.
+- Re-established state: HEAD `372cb59d`, branch `hornfab-all-2026-11-18`, upstream in sync (0/0). Dirty tree grew 347 -> 349 paths during inspection (concurrent lanes), consistent with the 2026-12-02 preflight (98 mod / 238 untracked). Recoverable snapshot taken BEFORE any edit: `C:/Users/hunte/AppData/Local/Temp/opencode/hornfab-integration-backup-20261201-204129` (349 files, 34.15 MB, GIT_STATE.txt + binary-inclusive patches + MANIFEST.tsv hashes).
+- Three review lanes dispatched with disjoint ownership (A geometry/optimization/configs; B system/GUI; C research/evidence/hygiene). Subagents may not stage/commit/push or touch shared pointer docs; parent owns all git mutations and CONTINUITY/ISSUES/ACTIVE_STATE/INDEX/CODE_MAP/START_HERE/CATALOG/AGENTS/CLAUDE/README/.opencode.
+- Do not edit another lane's files during this pass; append conflicts here instead.
+
+## 2026-12-01 - reproducible bug found during fresh-tree validation -> bridge lane
+
+- Fresh HEAD (372cb59d) extract built a worktree-mode index and a pinned query in `--json` mode CRASHED: `TypeError: '<' not supported between instances of 'bool' and 'str'` in `json.dumps(..., sort_keys=True)` at literature.py dispatch (~4393 after your edits).
+- Root cause isolated, not speculative: `docs/knowledge/claims/KH-004_*.md:36` and `KH-016_*.md:80` contain `review: {by: parent, on: 2026-12-01, level: not_independently_checked}`. PyYAML 1.1 parses the bare key `on` as boolean `True`, so the emitted `review` dict has keys `'by'`, `True`, `'level'`. Reproduced by direct `L.query(...)` walk: `/recommended[3]/review keys= [('str',"'by'"),('bool','True'),('str',"'level'")]` with value `datetime.date(2026,12,1)`.
+- It is data-dependent: the canonical worktree `--json` query happened not to include those claims in the top-5, so it passed; the fresh-tree index did. Do not dismiss it as environment-specific.
+- Need a normaliser that converts YAML scalar keys to strings (and dates to ISO strings) on the packet before JSON rendering, plus a regression test with an `on:` claim in the ranked set. Do not change the claim front matter (owned by the research layer/HF16k lane) as the only fix.
+- Fresh-tree validation otherwise: `git archive -o <tar> HEAD` then `tar -xf` worked (7081 files); direct `git archive | tar -x` through PowerShell native pipe corrupts the tar - use the -o form.
+
+## 2026-12-01 - Horn Explorer: V11 ledger drops same-run verify observations (owner of tools/analysis/v11_evidence_ledger.py)
+
+`process_run` lists `verify/designs/<h>` rows but replays them with `replay_run_dir(run, h)`, which reads
+`designs/<h>` first. When both exist in one run the verify row gets the SCREEN replay (same physical_id) and
+`dedupe` folds it into `also_in`. Current ledger: 27 rows have such a sibling (15 replayed); those verify
+observations are missing. Exact change proposed (not applied): for `tier == "verify"` call
+`replay_run_dir(run / "verify", h, brief=brief, config_path=run / "config.yaml")`, then re-run the ledger and
+`python -m hornlab_search.explorer build`. The Explorer already records them as separate observations with
+`exclusion = tier_collision_not_replayed`. Evidence: docs/plan/HORN_EXPLORER_ADR_2026-12-01.md section 3.
+
+## 2026-12-02 - integration pass: four blocked items from research/hygiene lane (parent action)
+
+Parent review of the dirty tree found and handled four items that must NOT be published as development work. Details preserved here and in the pre-edit backup; the parent, not the lane, owns the remedy.
+
+1. **Unauthorized campaign approval (REVERTED to HEAD).** Five `docs/queue/v11_bo_day_2026-11-23/*_APPROVAL.json` (home_morph, home_petal, home_twinray, photo_twinray_xo900, v11_fold_metric_adaptive20) were flipped `HELD_PENDING_PARENT_RELEASE` -> `APPROVED_FOR_CANARY` with `authorized: true` and re-pinned `task.study_id` (df786102...->53dc6fb8..., d10ae374...->13a09479..., 014360aa...->989669aa..., 3a0a4264...->ffd1a50a..., a5d78f8d...->d9833e26...), citing chat "run bayesian on them" at 2026-12-01 00:13 EST. The sixth sibling (v11_fold_metric_adaptive) stayed HELD, so the set was internally inconsistent. No verifiable owner release or study-identity re-pin authorization exists in the repo. All five were restored with `git checkout HEAD --`; their original bytes remain in the pre-edit backup. OPEN for owner: is that release genuine, and may a frozen study_id be re-pinned at all? Do not re-stage until answered.
+2. **Tool-rewritten OpenCode config (REVERTED to HEAD).** `.opencode/oh-my-opencode-slim.json` had lost `fallback.initialRetryDelayMs: 1000`, `backgroundJobs.concurrency.defaultConcurrency: 6` and the `gh_grep` MCP grant while formatting stayed unchanged: a tool rewrite, not an intent. Restored; the file is force-tracked for reproducibility.
+3. **ATH reference rewrite (HELD, not committed).** `docs/research/typologies/ath_reference_benchmark_2026-11-30/13_GEOMETRY_INTELLIGENCE_AND_NATIVE_TRANSFER.md` (121 changed lines) is mostly ASCII folding but inserts measured values (3.83 / 2.53 / 1.2-2.4 / 0.45-3.8 mm), deletes prior 0.2 and 6.5 table entries, softens "solid; outer shell present" to "frame documented, not certified", and changes `§6D` to `5D` (now dangling). Needs line-by-line owner sign-off; an encoding-only commit would be false. Left dirty and unstaged.
+4. **Regenerated evidence PNGs (HELD, not committed).** Eight tracked `docs/evidence/hw_gui_correction_2026-12-01/walk/*.png` were regenerated in place (case_hub_1122, case_hub_case1, compare differ by up to 202/223 per channel; compare_studies_ok changed dimensions). Restored to HEAD; the new untracked `compare_v2*.png` may be committed separately as a dated supersede with a provenance note.
+
+
+## 2026-12-01 - Lane C geometry/evidence audit: 5 suggested changes, none applied (read-only lane)
+
+Lane C of `docs/handoffs/HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md` section 3. Deliverable:
+`docs/evidence/horn_woofer_correction_2026-12-01/LANE_C_GEOMETRY_AUDIT.md`. No file edited; the items
+below are in other lanes' files, so per AGENTS rule 5 they are recorded here instead.
+
+1. **Packet fidelity label describes the screen, not the solve** (`hornlab_search/system/stage_plan.py`,
+   `StagePlanV1.driver`). All three R1/R1b cases were staged by `reference prepare` and carry Boundary
+   Lab's hard-coded demo motor - `case.blab.json` ->
+   `physical_system.components["vented/driver"].parameters` = `{bl_n_per_a 8.0, cms_m_per_n 4e-4,
+   le_h 5e-4, mmd_kg 0.035, re_ohm 5.8, rms_n_s_per_m 1.5}` in `dedea434`, `64112` and `6db07e17` -
+   i.e. identical for 12PR300-proxy and 10PR320, differing only in moving area (0.05285380 vs
+   0.03427001 m2) and `driver_y`. The packet's `driver.model_fidelity` (`T_S_SCREEN`,
+   `T_S_SCREEN_AREA_EQUIVALENT_PROXY`) is a property of `driver.lf_screen`, which never reaches the
+   BEM/FEM. Suggested hunk: add `driver.staged_motor` (the eight BL component parameters, or
+   `None`) and refuse/annotate a packet whose `staged_motor` is BL's `DRIVER_DEFAULTS` while
+   `model_fidelity` names T/S; `motor_map.py` + the `bl_motor12pr` staging already show the real-T/S
+   form (`{14.1, 2.3e-4, 4.2e-4, 0.0295, 5.4, 1.4}`). Without it, `fidelity` can be carried across the
+   packet->case join and read as a solved-system claim.
+
+2. **`pose.clearance_mm` is the required floor, not the achieved gap** (`system/assembly_pose.py`
+   `to_dict`, consumed by the packets). All three packets carry `pose.clearance_mm = 3.0` while the
+   achieved value is `min_clearance_mm` = `10.440306440626852` / `37.12142236733655` /
+   `10.741376473711139`, and `pose.clearance.min_distance_m` holds the same quantity a second time.
+   Suggested hunk: rename the geometry-payload key to `clearance_required_mm` (or carry both
+   explicitly). A consumer that reads `clearance_mm` reports a 3.000 mm assembly.
+
+3. **`on_axis_null` guard is a 60 dB depth threshold, so a 7.7 dB on-axis notch passes**
+   (`hornlab_search/system/crossover_study.py`, `metrics.directivity.on_axis_null.threshold_db =
+   60.0`). `dedea434` on-axis at 1000 Hz is 13.55 dB below its band maximum, so every `D(theta,1000
+   Hz)` in its v2 report is normalised to a notched reference and reads `+0.85 dB` (h+/-30) and
+   `+5.04 dB` (v+30) - an "off-axis gain". Suggested hunk: add a local-notch guard (exclude a
+   frequency whose on-axis is more than ~6 dB below its +/-1/3-octave neighbourhood) alongside the
+   global depth threshold. Lane B owns the file; not edited here.
+
+4. **README repeatability sentence is internally inconsistent**
+   (`docs/evidence/horn_woofer_system_2026-11-30/README.md`, R1b "Repeatability finding"):
+   "<= 3.6e-3 relative, <= 0.010 dB, <= 0.20 deg phase" - 3.6e-3 relative is ~0.031 dB, not
+   <=0.010 dB. Independent recomputation from the raw probe fields of `64112` vs `6db07e17` at their
+   three shared frequencies, all five probes, both excitations: max **0.036 dB** and **0.53 deg**.
+   Historical evidence - do not edit; use the corrected bound in the next revision.
+
+5. **The 5-probe set is not symmetric about any acoustic axis** (`crossover_study` `validity.
+   angular_validity` declares `vertical: [-35, 35]` with `v+/-30` as the sampled directions). The probes
+   are 0/+/-30 deg about the cabinet centreline at `(0,0,0)`, which is 9.33 deg below the horn axis and
+   6.09 deg (`dedea434`) / 7.23 deg (`64112`) below the horn-woofer midpoint; the vertical pair is
+   asymmetric by 18.7 deg horn-relative and 12.2/14.5 deg about the midpoint. Suggested future-work
+   note (no code change now): a study should declare an explicit design axis and emit probes about
+   it, and should not read a `v+30` vs `v-30` difference as a symmetric directivity sample.
+
+Informational, no change requested: the saved `acoustic:interface-radiated-pressure` decomposition
+(`q0003`, sources `vented/port_interface` / `radiation:other-exterior` / `radiation:total`) shows the
+port mouth at the same level as the rest of the cabinet at 1400 Hz in both builds (-2.34 vs
+-2.96 dB in `dedea434`; -12.47 vs -12.46 dB in both 10PR320 builds), so no 1400 Hz explanation may
+omit the port.
+

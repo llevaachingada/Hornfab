@@ -1,5 +1,11 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass: publication state
+
+- DONE: pointers and senior notes updated; remaining GUI tests committed (32 pass).
+- OPEN (owner): ATH `13_` line-by-line sign-off; size-policy exception or re-baseline for four queue YAMLs; release authority for the five reverted canary approvals; blind benchmark pilot + confirmatory run before any generalisation claim.
+- OPEN (owner/lane): Horn Explorer module remains untracked while its owner edits it; its ADR is committed and 21 CPU tests pass locally, but it is not part of this publication.
+- NOTE: main's CI was already red at `6de84033` before this pass; see the authoritative integration PR for the actual CI outcome and exact remaining remediation.
 ## 2026-12-02 - integration pass: system/GUI
 
 - DONE: remaining system/GUI/field files committed; 245 targeted tests pass, 5 real-Boundary-Lab tests environment-gated (`HORNLAB_BL_REAL_TESTS=1`) and unchanged.
