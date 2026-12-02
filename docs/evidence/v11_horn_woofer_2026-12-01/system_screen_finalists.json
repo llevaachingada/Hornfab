@@ -1,0 +1,635 @@
+{
+ "spec": "examples/systems/two_way_80x50_700_research.yaml",
+ "drivers": [
+  "faitalpro_10pr300",
+  "faitalpro_10pr320",
+  "faitalpro_12pr300",
+  "faitalpro_12pr320"
+ ],
+ "horns": {
+  "v04w": {
+   "run": "runs/20261201T065511Z-screen-89f7e9",
+   "design_hash": "fe4c45e1dbcc",
+   "asset_id": "a65f992f9aada9c7",
+   "asset_quality": "MAGNITUDE_ONLY",
+   "drivers": {
+    "faitalpro_10pr300": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071149Z-pilot-69040-e88d09ba/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 5,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 35.0,
+      "f3_hz": 52.8,
+      "margin_40hz_db": -10.28,
+      "external_mm": [
+       317,
+       317,
+       501
+      ],
+      "tuning_hz": 41.7
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.5,
+       "piston_bw": null,
+       "mismatch": null
+      },
+      "1300.0": {
+       "horn_bw": 35.5,
+       "piston_bw": 61.9,
+       "mismatch": 26.4
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_10pr320": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071149Z-pilot-43188-d3525b18/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 7,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 35.0,
+      "f3_hz": 54.9,
+      "margin_40hz_db": -7.66,
+      "external_mm": [
+       317,
+       317,
+       505
+      ],
+      "tuning_hz": 35.8
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.5,
+       "piston_bw": null,
+       "mismatch": null
+      },
+      "1300.0": {
+       "horn_bw": 35.5,
+       "piston_bw": 62.1,
+       "mismatch": 26.6
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_12pr300": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071150Z-pilot-19320-bf80aec3/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 4,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 115.0,
+      "f3_hz": 45.6,
+      "margin_40hz_db": -4.99,
+      "external_mm": [
+       371,
+       371,
+       1078
+      ],
+      "tuning_hz": 47.5
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.5,
+       "piston_bw": 68.0,
+       "mismatch": 25.4
+      },
+      "1300.0": {
+       "horn_bw": 35.5,
+       "piston_bw": 45.5,
+       "mismatch": 10.0
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_12pr320": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071151Z-pilot-32532-7ac8488b/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 4,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 115.0,
+      "f3_hz": 46.0,
+      "margin_40hz_db": -4.99,
+      "external_mm": [
+       372,
+       372,
+       1073
+      ],
+      "tuning_hz": 47.5
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.5,
+       "piston_bw": 67.2,
+       "mismatch": 24.7
+      },
+      "1300.0": {
+       "horn_bw": 35.5,
+       "piston_bw": 45.2,
+       "mismatch": 9.6
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    }
+   }
+  },
+  "v07w": {
+   "run": "runs/20261201T070202Z-screen-8ff202",
+   "design_hash": "6bb9fa649900",
+   "asset_id": "4fd8aea9d1b35f7b",
+   "asset_quality": "MAGNITUDE_ONLY",
+   "drivers": {
+    "faitalpro_10pr300": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071151Z-pilot-29664-81c2ad27/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 5,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 35.0,
+      "f3_hz": 52.8,
+      "margin_40hz_db": -10.28,
+      "external_mm": [
+       317,
+       317,
+       501
+      ],
+      "tuning_hz": 41.7
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.6,
+       "piston_bw": null,
+       "mismatch": null
+      },
+      "1300.0": {
+       "horn_bw": 35.8,
+       "piston_bw": 61.9,
+       "mismatch": 26.1
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_10pr320": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071152Z-pilot-36368-1388a279/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 7,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 35.0,
+      "f3_hz": 54.9,
+      "margin_40hz_db": -7.66,
+      "external_mm": [
+       317,
+       317,
+       505
+      ],
+      "tuning_hz": 35.8
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.6,
+       "piston_bw": null,
+       "mismatch": null
+      },
+      "1300.0": {
+       "horn_bw": 35.8,
+       "piston_bw": 62.1,
+       "mismatch": 26.3
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_12pr300": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071153Z-pilot-06632-441d4c12/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 4,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 115.0,
+      "f3_hz": 45.6,
+      "margin_40hz_db": -4.99,
+      "external_mm": [
+       371,
+       371,
+       1078
+      ],
+      "tuning_hz": 47.5
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.6,
+       "piston_bw": 68.0,
+       "mismatch": 25.4
+      },
+      "1300.0": {
+       "horn_bw": 35.8,
+       "piston_bw": 45.5,
+       "mismatch": 9.7
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_12pr320": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071154Z-pilot-17140-ad6deb39/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 4,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 115.0,
+      "f3_hz": 46.0,
+      "margin_40hz_db": -4.99,
+      "external_mm": [
+       372,
+       372,
+       1073
+      ],
+      "tuning_hz": 47.5
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.6,
+       "piston_bw": 67.2,
+       "mismatch": 24.6
+      },
+      "1300.0": {
+       "horn_bw": 35.8,
+       "piston_bw": 45.2,
+       "mismatch": 9.3
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    }
+   }
+  },
+  "v07": {
+   "run": "runs/20261201T025437Z-screen-3c87b2",
+   "design_hash": "870604763f87",
+   "asset_id": "32a1e2df332dc34c",
+   "asset_quality": "MAGNITUDE_ONLY",
+   "drivers": {
+    "faitalpro_10pr300": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071154Z-pilot-01204-74fe2dd5/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 5,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 35.0,
+      "f3_hz": 52.8,
+      "margin_40hz_db": -10.28,
+      "external_mm": [
+       317,
+       317,
+       501
+      ],
+      "tuning_hz": 41.7
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.6,
+       "piston_bw": null,
+       "mismatch": null
+      },
+      "1300.0": {
+       "horn_bw": 35.8,
+       "piston_bw": 61.9,
+       "mismatch": 26.1
+      },
+      "700.0": {
+       "horn_bw": 53.2,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_10pr320": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071155Z-pilot-43848-4e0ba45c/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 7,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 35.0,
+      "f3_hz": 54.9,
+      "margin_40hz_db": -7.66,
+      "external_mm": [
+       317,
+       317,
+       505
+      ],
+      "tuning_hz": 35.8
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.6,
+       "piston_bw": null,
+       "mismatch": null
+      },
+      "1300.0": {
+       "horn_bw": 35.8,
+       "piston_bw": 62.1,
+       "mismatch": 26.3
+      },
+      "700.0": {
+       "horn_bw": 53.2,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_12pr300": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071156Z-pilot-78944-2a380258/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 4,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 115.0,
+      "f3_hz": 45.6,
+      "margin_40hz_db": -4.99,
+      "external_mm": [
+       371,
+       371,
+       1078
+      ],
+      "tuning_hz": 47.5
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.6,
+       "piston_bw": 68.0,
+       "mismatch": 25.4
+      },
+      "1300.0": {
+       "horn_bw": 35.8,
+       "piston_bw": 45.5,
+       "mismatch": 9.7
+      },
+      "700.0": {
+       "horn_bw": 53.2,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_12pr320": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071156Z-pilot-80196-0d74dd56/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 4,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 115.0,
+      "f3_hz": 46.0,
+      "margin_40hz_db": -4.99,
+      "external_mm": [
+       372,
+       372,
+       1073
+      ],
+      "tuning_hz": 47.5
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.6,
+       "piston_bw": 67.2,
+       "mismatch": 24.6
+      },
+      "1300.0": {
+       "horn_bw": 35.8,
+       "piston_bw": 45.2,
+       "mismatch": 9.3
+      },
+      "700.0": {
+       "horn_bw": 53.2,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    }
+   }
+  },
+  "v04": {
+   "run": "runs/20261201T025228Z-screen-b86d37",
+   "design_hash": "5c54310f27b4",
+   "asset_id": "10fe5028a87c6fed",
+   "asset_quality": "MAGNITUDE_ONLY",
+   "drivers": {
+    "faitalpro_10pr300": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071157Z-pilot-63276-7added08/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 5,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 35.0,
+      "f3_hz": 52.8,
+      "margin_40hz_db": -10.28,
+      "external_mm": [
+       317,
+       317,
+       501
+      ],
+      "tuning_hz": 41.7
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.5,
+       "piston_bw": null,
+       "mismatch": null
+      },
+      "1300.0": {
+       "horn_bw": 35.5,
+       "piston_bw": 61.9,
+       "mismatch": 26.4
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_10pr320": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071158Z-pilot-39084-44e158ba/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 7,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 35.0,
+      "f3_hz": 54.9,
+      "margin_40hz_db": -7.66,
+      "external_mm": [
+       317,
+       317,
+       505
+      ],
+      "tuning_hz": 35.8
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.5,
+       "piston_bw": null,
+       "mismatch": null
+      },
+      "1300.0": {
+       "horn_bw": 35.5,
+       "piston_bw": 62.1,
+       "mismatch": 26.6
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_12pr300": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071158Z-pilot-69724-7f81d261/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 4,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 115.0,
+      "f3_hz": 45.6,
+      "margin_40hz_db": -4.99,
+      "external_mm": [
+       371,
+       371,
+       1078
+      ],
+      "tuning_hz": 47.5
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.5,
+       "piston_bw": 68.0,
+       "mismatch": 25.4
+      },
+      "1300.0": {
+       "horn_bw": 35.5,
+       "piston_bw": 45.5,
+       "mismatch": 10.0
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    },
+    "faitalpro_12pr320": {
+     "manifest": "system_runs/v11_horn_woofer_2026-12-01/system/two_way_80x50_700_pilot/20261201T071159Z-pilot-67412-5efff949/manifest.json",
+     "n_boxes": 8,
+     "n_lf_pass": 4,
+     "smallest_lf_pass_box": {
+      "net_volume_l": 115.0,
+      "f3_hz": 46.0,
+      "margin_40hz_db": -4.99,
+      "external_mm": [
+       372,
+       372,
+       1073
+      ],
+      "tuning_hz": 47.5
+     },
+     "xo_screen": {
+      "1000.0": {
+       "horn_bw": 42.5,
+       "piston_bw": 67.2,
+       "mismatch": 24.7
+      },
+      "1300.0": {
+       "horn_bw": 35.5,
+       "piston_bw": 45.2,
+       "mismatch": 9.6
+      },
+      "700.0": {
+       "horn_bw": 53.3,
+       "piston_bw": null,
+       "mismatch": null
+      }
+     },
+     "mismatch_flag_deg": 30.0,
+     "crossover_physics": [
+      "FAIL"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,4 +1,9 @@
 ﻿# CONTINUITY
+
+## 2026-12-02 - integration pass: evidence folders and render sheets
+
+- Landed the reviewed evidence package (12 HF16k folders plus horn+woofer, native-GUI audit, midbody, P2 finalists, ten-inch driver catalog, V04 h-throat, V11 common ledger, v11 horn+woofer, system architecture WP2, directivity review, fav010 MRN, CMA/BO feed and compact-home summaries) and the three render generations. Raw NPZ/MP4/replay dumps remain ignored by the exact paths recorded in `docs/archive/2026-12/ARCHIVE_MANIFEST.md`; READMEs, JSON/CSV summaries and analysis scripts are committed.
+- No evidence file was silently deleted; the `hw_gui_correction/walk` PNGs with provenance were published in an earlier integration commit (`666e32d8`). Bulk media per `docs/evidence/README.md` stays out of Git.
 ﻿
 ## 2026-12-02 - integration pass: agent policy, knowledge and research dossiers
 

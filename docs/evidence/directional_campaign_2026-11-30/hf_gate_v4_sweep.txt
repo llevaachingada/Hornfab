@@ -1,0 +1,16 @@
+case                               G1 neck      G2 gain     G3 beam(H/V)      G4 DI      G5 axis    verdict
+hf_v4_07eb708504fb__epw10_ts0.75        None    -0.7 deg   49.7/ 36.1 (E6 57/34)   16.7   0.82  fail G2,G3,G4
+hf_v4_286262a5d3ab__epw10_ts0.75        None    -0.3 deg   56.1/ 39.8 (E6 57/34)   15.9   0.51  fail G2
+hf_v4_4238e4536ffc__epw10_ts0.75        None    +0.7 deg   53.7/ 34.6 (E6 57/34)   16.3   0.73  fail G2,G3
+hf_v4_48c97d108a59__epw10_ts0.75        None    +2.8 deg   61.8/ 33.6 (E6 57/34)   15.6   0.47  CANDIDATE
+hf_v4_4a10d495da36__epw10_ts0.75        None    +4.9 deg   62.9/ 32.9 (E6 57/34)   15.5   1.36  CANDIDATE
+hf_v4_646a01847883__epw10_ts0.75        None    +0.7 deg   47.0/ 36.1 (E6 57/34)   16.9   0.66  fail G2,G3,G4
+hf_v4_6880601b583e__epw10_ts0.75        None    +1.2 deg   46.7/ 37.7 (E6 57/34)   16.8   0.60  fail G2,G3,G4
+hf_v4_6cf8478d3eba__epw10_ts0.75        None    +1.8 deg   59.8/ 33.4 (E6 57/34)   16.0   0.32  fail G2
+hf_v4_82d9d5cf4308__epw10_ts0.75        None    +1.3 deg   62.6/ 33.7 (E6 57/34)   15.6   0.69  fail G2
+hf_v4_85200e63496e__epw10_ts0.75        None    -1.3 deg   47.2/ 34.6 (E6 57/34)   17.0   0.91  fail G2,G3,G4
+hf_v4_b475284c7a6e__epw10_ts0.75        None    +1.6 deg   60.1/ 33.5 (E6 57/34)   15.8   0.27  fail G2
+hf_v4_dea3f0fbc03b__epw10_ts0.75        None    +1.4 deg   59.1/ 34.0 (E6 57/34)   16.0   0.67  fail G2
+hf_v4_eadef9511399__epw10_ts0.75        None    -1.4 deg   53.2/ 38.9 (E6 57/34)   16.3   1.12  fail G2,G3
+hf_v4_f04dcf722fe9__epw10_ts0.75        None    -0.9 deg   50.8/ 36.4 (E6 57/34)   16.4   1.05  fail G2,G3
+hf_v4_f39d3aa9c18a__epw10_ts0.75        None    +0.5 deg   57.9/ 34.0 (E6 57/34)   16.1   0.62  fail G2

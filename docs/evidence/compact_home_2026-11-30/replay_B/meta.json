@@ -1,0 +1,23 @@
+{
+ "brief": "examples/briefs/cd_v11_2026-11-20/room_landscape_80x60_700_hf1440_v11cd_home400B_2026-11-30.yaml",
+ "brief_name": "room_landscape_80x60_700_hf1440_v11cd_home400B",
+ "box_mm": [
+  400.0,
+  340.0,
+  250.0
+ ],
+ "soft_penalty": {
+  "weight": 1.0,
+  "tolerance": 0.05
+ },
+ "hard_ceiling": 1.1,
+ "source_briefs": [
+  "room_landscape_80x50_700_hf1440_v11cd",
+  "room_landscape_80x50_700_hf1440_v11cd_open",
+  "room_landscape_80x50_700_hf1440_v11cd_size5"
+ ],
+ "n_rows": 3329,
+ "n_ok": 3329,
+ "n_not_ok": 0,
+ "note": "J_acoustic = replay of stored response under the brief; size measured here vs the brief box"
+}

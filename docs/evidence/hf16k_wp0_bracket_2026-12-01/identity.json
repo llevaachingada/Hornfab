@@ -1,0 +1,74 @@
+[
+ {
+  "pair": "c2:s0_vs_alpha+1",
+  "s0": "runs/20261201T215300Z-screen-28561b\\designs\\6ad95d63aa01\\response.npz",
+  "other": "runs/20261201T222051Z-screen-abc46f\\designs\\815ab3a590dc\\response.npz",
+  "n_dof_equal": false,
+  "freqs_identical": true,
+  "h_angles_identical": true,
+  "v_angles_identical": true,
+  "balloon_dirs_identical": true,
+  "mesh_equal": false,
+  "mesh_sig": {
+   "n_nodes": 10580,
+   "n_triangles": 20715,
+   "area_m2": 0.07636119087406171,
+   "format": "2.2 0 8"
+  },
+  "geometry_equal": false,
+  "meta_equal": false,
+  "meta_diff": {
+   "n_triangles": [
+    20715,
+    20728
+   ],
+   "n_vertices": [
+    10580,
+    10586
+   ]
+  },
+  "source_keys_present": true
+ },
+ {
+  "pair": "p65:s0_vs_alpha+1",
+  "s0": "runs/20261201T222615Z-screen-4e3f3e\\designs\\16a81e811ebf\\response.npz",
+  "other": "runs/20261201T234759Z-screen-42f08b\\designs\\16a81e811ebf\\response.npz",
+  "n_dof_equal": true,
+  "freqs_identical": true,
+  "h_angles_identical": true,
+  "v_angles_identical": true,
+  "balloon_dirs_identical": true,
+  "mesh_equal": true,
+  "mesh_sig": {
+   "n_nodes": 10632,
+   "n_triangles": 20810,
+   "area_m2": 0.0761976387378502,
+   "format": "2.2 0 8"
+  },
+  "geometry_equal": true,
+  "meta_equal": true,
+  "meta_diff": {},
+  "source_keys_present": true
+ },
+ {
+  "pair": "neutral:s0_vs_alpha+1",
+  "s0": "runs/20261201T205748Z-screen-d05e90\\designs\\95cdf2cdab6c\\response.npz",
+  "other": "runs/20261201T211355Z-screen-aa1797\\designs\\95cdf2cdab6c\\response.npz",
+  "n_dof_equal": true,
+  "freqs_identical": true,
+  "h_angles_identical": true,
+  "v_angles_identical": true,
+  "balloon_dirs_identical": true,
+  "mesh_equal": true,
+  "mesh_sig": {
+   "n_nodes": 10974,
+   "n_triangles": 21522,
+   "area_m2": 0.07887891739972583,
+   "format": "2.2 0 8"
+  },
+  "geometry_equal": true,
+  "meta_equal": true,
+  "meta_diff": {},
+  "source_keys_present": true
+ }
+]

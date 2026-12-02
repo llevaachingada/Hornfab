@@ -1,0 +1,4289 @@
+{
+  "policy": "xo_local_radius_and_hv_shape_v1",
+  "source": "docs/evidence/v11_horn_woofer_2026-12-01/system_screen_finalists.json",
+  "source_sha256": "9942a7f11a563bd99ea82e75b35ac774ff524ec2cf6947d87216301ff02e9095",
+  "spec": "examples/systems/two_way_80x50_700_research.yaml",
+  "mode": "read-only offline replay; no installed system ranking",
+  "rows": [
+    {
+      "horn": "v04w",
+      "design_hash": "fe4c45e1dbcc",
+      "asset_id": "a65f992f9aada9c7",
+      "response_path": "runs\\20261201T065511Z-screen-89f7e9\\designs\\fe4c45e1dbcc\\response.npz",
+      "response_sha256": "5897797ea32241ec48e780679f6d9ece2bb1713d37d35d3e87568126d4f190e0",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_10pr300",
+      "study_id": "0b065ede1f95e17a",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 53.95223784551856,
+        "1000.0": 41.024045961139905,
+        "1300.0": 34.26743836154108
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 104.98910302342865,
+          "1000.0": 82.34678567497372,
+          "1300.0": 68.53701108162394
+        },
+        "V": {
+          "700.0": 134.33791901222415,
+          "1000.0": 91.9785818281502,
+          "1300.0": 73.27335274389934
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": null,
+        "1300.0": 123.88317099132324
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v04w",
+      "design_hash": "fe4c45e1dbcc",
+      "asset_id": "a65f992f9aada9c7",
+      "response_path": "runs\\20261201T065511Z-screen-89f7e9\\designs\\fe4c45e1dbcc\\response.npz",
+      "response_sha256": "5897797ea32241ec48e780679f6d9ece2bb1713d37d35d3e87568126d4f190e0",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_10pr320",
+      "study_id": "97eace8cc317dc21",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 53.95223784551856,
+        "1000.0": 41.024045961139905,
+        "1300.0": 34.26743836154108
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 104.98910302342865,
+          "1000.0": 82.34678567497372,
+          "1300.0": 68.53701108162394
+        },
+        "V": {
+          "700.0": 134.33791901222415,
+          "1000.0": 91.9785818281502,
+          "1300.0": 73.27335274389934
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": null,
+        "1300.0": 124.19351565555431
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v04w",
+      "design_hash": "fe4c45e1dbcc",
+      "asset_id": "a65f992f9aada9c7",
+      "response_path": "runs\\20261201T065511Z-screen-89f7e9\\designs\\fe4c45e1dbcc\\response.npz",
+      "response_sha256": "5897797ea32241ec48e780679f6d9ece2bb1713d37d35d3e87568126d4f190e0",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_12pr300",
+      "study_id": "9186ed81693c4fe3",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 53.95223784551856,
+        "1000.0": 41.024045961139905,
+        "1300.0": 34.26743836154108
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "RADIUS_MATCH_HYPOTHESIS",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1000.0,
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 104.98910302342865,
+          "1000.0": 82.34678567497372,
+          "1300.0": 68.53701108162394
+        },
+        "V": {
+          "700.0": 134.33791901222415,
+          "1000.0": 91.9785818281502,
+          "1300.0": 73.27335274389934
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": 135.93651982216548,
+        "1300.0": 90.9686400111752
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v04w",
+      "design_hash": "fe4c45e1dbcc",
+      "asset_id": "a65f992f9aada9c7",
+      "response_path": "runs\\20261201T065511Z-screen-89f7e9\\designs\\fe4c45e1dbcc\\response.npz",
+      "response_sha256": "5897797ea32241ec48e780679f6d9ece2bb1713d37d35d3e87568126d4f190e0",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_12pr320",
+      "study_id": "9c3669b8bd6923d8",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 53.95223784551856,
+        "1000.0": 41.024045961139905,
+        "1300.0": 34.26743836154108
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "RADIUS_MATCH_HYPOTHESIS",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1000.0,
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 104.98910302342865,
+          "1000.0": 82.34678567497372,
+          "1300.0": 68.53701108162394
+        },
+        "V": {
+          "700.0": 134.33791901222415,
+          "1000.0": 91.9785818281502,
+          "1300.0": 73.27335274389934
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": 134.38201798941205,
+        "1300.0": 90.3200127923358
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v07w",
+      "design_hash": "6bb9fa649900",
+      "asset_id": "4fd8aea9d1b35f7b",
+      "response_path": "runs\\20261201T070202Z-screen-8ff202\\designs\\6bb9fa649900\\response.npz",
+      "response_sha256": "a81aa157140bd95570292f0f0091e30b3f2b034f44c4c8090d2ff49ec7c092c0",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_10pr300",
+      "study_id": "bbe090b44b3b4d8c",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 54.04268564512313,
+        "1000.0": 41.13947420701927,
+        "1300.0": 34.60318887667573
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 105.13123610397706,
+          "1000.0": 82.57698496641731,
+          "1300.0": 69.2294524293889
+        },
+        "V": {
+          "700.0": 130.67951060006945,
+          "1000.0": 89.88217034909816,
+          "1300.0": 73.21681883011641
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": null,
+        "1300.0": 123.88317099132324
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v07w",
+      "design_hash": "6bb9fa649900",
+      "asset_id": "4fd8aea9d1b35f7b",
+      "response_path": "runs\\20261201T070202Z-screen-8ff202\\designs\\6bb9fa649900\\response.npz",
+      "response_sha256": "a81aa157140bd95570292f0f0091e30b3f2b034f44c4c8090d2ff49ec7c092c0",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_10pr320",
+      "study_id": "cd274df5e3ab6878",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 54.04268564512313,
+        "1000.0": 41.13947420701927,
+        "1300.0": 34.60318887667573
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 105.13123610397706,
+          "1000.0": 82.57698496641731,
+          "1300.0": 69.2294524293889
+        },
+        "V": {
+          "700.0": 130.67951060006945,
+          "1000.0": 89.88217034909816,
+          "1300.0": 73.21681883011641
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": null,
+        "1300.0": 124.19351565555431
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v07w",
+      "design_hash": "6bb9fa649900",
+      "asset_id": "4fd8aea9d1b35f7b",
+      "response_path": "runs\\20261201T070202Z-screen-8ff202\\designs\\6bb9fa649900\\response.npz",
+      "response_sha256": "a81aa157140bd95570292f0f0091e30b3f2b034f44c4c8090d2ff49ec7c092c0",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_12pr300",
+      "study_id": "4fc265657d713131",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 54.04268564512313,
+        "1000.0": 41.13947420701927,
+        "1300.0": 34.60318887667573
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "RADIUS_MATCH_HYPOTHESIS",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1000.0,
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 105.13123610397706,
+          "1000.0": 82.57698496641731,
+          "1300.0": 69.2294524293889
+        },
+        "V": {
+          "700.0": 130.67951060006945,
+          "1000.0": 89.88217034909816,
+          "1300.0": 73.21681883011641
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": 135.93651982216548,
+        "1300.0": 90.9686400111752
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v07w",
+      "design_hash": "6bb9fa649900",
+      "asset_id": "4fd8aea9d1b35f7b",
+      "response_path": "runs\\20261201T070202Z-screen-8ff202\\designs\\6bb9fa649900\\response.npz",
+      "response_sha256": "a81aa157140bd95570292f0f0091e30b3f2b034f44c4c8090d2ff49ec7c092c0",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_12pr320",
+      "study_id": "64e68ce5818ef1e0",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 54.04268564512313,
+        "1000.0": 41.13947420701927,
+        "1300.0": 34.60318887667573
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "RADIUS_MATCH_HYPOTHESIS",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1000.0,
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 105.13123610397706,
+          "1000.0": 82.57698496641731,
+          "1300.0": 69.2294524293889
+        },
+        "V": {
+          "700.0": 130.67951060006945,
+          "1000.0": 89.88217034909816,
+          "1300.0": 73.21681883011641
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": 134.38201798941205,
+        "1300.0": 90.3200127923358
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v07",
+      "design_hash": "870604763f87",
+      "asset_id": "32a1e2df332dc34c",
+      "response_path": "runs\\20261201T025437Z-screen-3c87b2\\designs\\870604763f87\\response.npz",
+      "response_sha256": "5bd0c8392724d8e202be9f0af31ad83c1f6d44e7ab7c311e9dc2df1032952395",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_10pr300",
+      "study_id": "cebf0a4b06305e2c",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 54.0428294387208,
+        "1000.0": 41.140419177628935,
+        "1300.0": 34.608029908758176
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 105.1278137137256,
+          "1000.0": 82.57883070843314,
+          "1300.0": 69.23942089509264
+        },
+        "V": {
+          "700.0": 130.67376159400297,
+          "1000.0": 89.88196569054905,
+          "1300.0": 73.21648065484997
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": null,
+        "1300.0": 123.88317099132324
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v07",
+      "design_hash": "870604763f87",
+      "asset_id": "32a1e2df332dc34c",
+      "response_path": "runs\\20261201T025437Z-screen-3c87b2\\designs\\870604763f87\\response.npz",
+      "response_sha256": "5bd0c8392724d8e202be9f0af31ad83c1f6d44e7ab7c311e9dc2df1032952395",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_10pr320",
+      "study_id": "9923bcc5cf86c1fd",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 54.0428294387208,
+        "1000.0": 41.140419177628935,
+        "1300.0": 34.608029908758176
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 105.1278137137256,
+          "1000.0": 82.57883070843314,
+          "1300.0": 69.23942089509264
+        },
+        "V": {
+          "700.0": 130.67376159400297,
+          "1000.0": 89.88196569054905,
+          "1300.0": 73.21648065484997
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": null,
+        "1300.0": 124.19351565555431
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v07",
+      "design_hash": "870604763f87",
+      "asset_id": "32a1e2df332dc34c",
+      "response_path": "runs\\20261201T025437Z-screen-3c87b2\\designs\\870604763f87\\response.npz",
+      "response_sha256": "5bd0c8392724d8e202be9f0af31ad83c1f6d44e7ab7c311e9dc2df1032952395",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_12pr300",
+      "study_id": "333c765e6760c4c7",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 54.0428294387208,
+        "1000.0": 41.140419177628935,
+        "1300.0": 34.608029908758176
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "RADIUS_MATCH_HYPOTHESIS",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1000.0,
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 105.1278137137256,
+          "1000.0": 82.57883070843314,
+          "1300.0": 69.23942089509264
+        },
+        "V": {
+          "700.0": 130.67376159400297,
+          "1000.0": 89.88196569054905,
+          "1300.0": 73.21648065484997
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": 135.93651982216548,
+        "1300.0": 90.9686400111752
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v07",
+      "design_hash": "870604763f87",
+      "asset_id": "32a1e2df332dc34c",
+      "response_path": "runs\\20261201T025437Z-screen-3c87b2\\designs\\870604763f87\\response.npz",
+      "response_sha256": "5bd0c8392724d8e202be9f0af31ad83c1f6d44e7ab7c311e9dc2df1032952395",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_12pr320",
+      "study_id": "092d5804f3f3c9ae",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 54.0428294387208,
+        "1000.0": 41.140419177628935,
+        "1300.0": 34.608029908758176
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "RADIUS_MATCH_HYPOTHESIS",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1000.0,
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 105.1278137137256,
+          "1000.0": 82.57883070843314,
+          "1300.0": 69.23942089509264
+        },
+        "V": {
+          "700.0": 130.67376159400297,
+          "1000.0": 89.88196569054905,
+          "1300.0": 73.21648065484997
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": 134.38201798941205,
+        "1300.0": 90.3200127923358
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v04",
+      "design_hash": "5c54310f27b4",
+      "asset_id": "10fe5028a87c6fed",
+      "response_path": "runs\\20261201T025228Z-screen-b86d37\\designs\\5c54310f27b4\\response.npz",
+      "response_sha256": "49af581d34bc2118c86da8b1a05b37c1555d75272764e5bcaccf42c64780edb8",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_10pr300",
+      "study_id": "4b539cbfc548e205",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 53.9523149734288,
+        "1000.0": 41.02524879396065,
+        "1300.0": 34.2696129029212
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 104.9860908426146,
+          "1000.0": 82.34914009480627,
+          "1300.0": 68.54149304541056
+        },
+        "V": {
+          "700.0": 134.33277024621822,
+          "1000.0": 91.98070207833999,
+          "1300.0": 73.27032371980027
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": null,
+        "1300.0": 123.88317099132324
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v04",
+      "design_hash": "5c54310f27b4",
+      "asset_id": "10fe5028a87c6fed",
+      "response_path": "runs\\20261201T025228Z-screen-b86d37\\designs\\5c54310f27b4\\response.npz",
+      "response_sha256": "49af581d34bc2118c86da8b1a05b37c1555d75272764e5bcaccf42c64780edb8",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_10pr320",
+      "study_id": "d8c03391f3ef5243",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 53.9523149734288,
+        "1000.0": 41.02524879396065,
+        "1300.0": 34.2696129029212
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 104.9860908426146,
+          "1000.0": 82.34914009480627,
+          "1300.0": 68.54149304541056
+        },
+        "V": {
+          "700.0": 134.33277024621822,
+          "1000.0": 91.98070207833999,
+          "1300.0": 73.27032371980027
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": null,
+        "1300.0": 124.19351565555431
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v04",
+      "design_hash": "5c54310f27b4",
+      "asset_id": "10fe5028a87c6fed",
+      "response_path": "runs\\20261201T025228Z-screen-b86d37\\designs\\5c54310f27b4\\response.npz",
+      "response_sha256": "49af581d34bc2118c86da8b1a05b37c1555d75272764e5bcaccf42c64780edb8",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_12pr300",
+      "study_id": "ce461d705a5a463e",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 53.9523149734288,
+        "1000.0": 41.02524879396065,
+        "1300.0": 34.2696129029212
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "RADIUS_MATCH_HYPOTHESIS",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1000.0,
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 104.9860908426146,
+          "1000.0": 82.34914009480627,
+          "1300.0": 68.54149304541056
+        },
+        "V": {
+          "700.0": 134.33277024621822,
+          "1000.0": 91.98070207833999,
+          "1300.0": 73.27032371980027
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": 135.93651982216548,
+        "1300.0": 90.9686400111752
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    },
+    {
+      "horn": "v04",
+      "design_hash": "5c54310f27b4",
+      "asset_id": "10fe5028a87c6fed",
+      "response_path": "runs\\20261201T025228Z-screen-b86d37\\designs\\5c54310f27b4\\response.npz",
+      "response_sha256": "49af581d34bc2118c86da8b1a05b37c1555d75272764e5bcaccf42c64780edb8",
+      "source_freqs_hz": [
+        250.0,
+        315.0,
+        400.0,
+        500.0,
+        643.33,
+        827.75,
+        1065.04,
+        1370.35,
+        1763.18,
+        2268.63,
+        2573.0,
+        2918.96,
+        3311.0,
+        3755.72,
+        4260.0,
+        4832.36,
+        6217.63,
+        8000.0
+      ],
+      "driver": "faitalpro_12pr320",
+      "study_id": "4a579721a2819439",
+      "old_axis": [
+        "FAIL"
+      ],
+      "new_axis": "SCREEN",
+      "legacy_radius_by_xo": {
+        "700.0": 53.9523149734288,
+        "1000.0": 41.02524879396065,
+        "1300.0": 34.2696129029212
+      },
+      "radius_status": {
+        "700.0": "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE",
+        "1000.0": "RADIUS_MATCH_HYPOTHESIS",
+        "1300.0": "RADIUS_MATCH_HYPOTHESIS"
+      },
+      "radius_match_centers_hz": [
+        1000.0,
+        1300.0
+      ],
+      "horn_total_widths": {
+        "H": {
+          "700.0": 104.9860908426146,
+          "1000.0": 82.34914009480627,
+          "1300.0": 68.54149304541056
+        },
+        "V": {
+          "700.0": 134.33277024621822,
+          "1000.0": 91.98070207833999,
+          "1300.0": 73.27032371980027
+        }
+      },
+      "piston_total_widths": {
+        "700.0": null,
+        "1000.0": 134.38201798941205,
+        "1300.0": 90.3200127923358
+      },
+      "shape": {
+        "threshold_db2": 9.0,
+        "half_octaves": 0.3333333333333333,
+        "min_freqs": 3,
+        "min_dirs": 3,
+        "good_bands": [],
+        "hypothesis_centers_hz": [],
+        "fallback_used": false,
+        "data_quality": "SCREEN_MAGNITUDE level-only; H and V separate; good-match bands are provisional reporting labels, not a validated ranking",
+        "reasons": [],
+        "candidates": [
+          {
+            "f_x_hz": 700.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 700.0,
+                "plane": "H",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 700.0,
+                "plane": "V",
+                "band_hz": [
+                  555.5903681888699,
+                  881.9447349264112
+                ],
+                "band_freqs_hz": [
+                  643.33,
+                  827.75
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [555.590, 881.945] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1000.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1000.0,
+                "plane": "H",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1000.0,
+                "plane": "V",
+                "band_hz": [
+                  793.7005259840998,
+                  1259.9210498948732
+                ],
+                "band_freqs_hz": [
+                  827.75,
+                  1065.04
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [793.701, 1259.921] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          },
+          {
+            "f_x_hz": 1300.0,
+            "band_hz": null,
+            "e_max_db2": null,
+            "accepted": false,
+            "good_match": false,
+            "reasons": [
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band",
+              "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+            ],
+            "planes": {
+              "H": {
+                "f_x_hz": 1300.0,
+                "plane": "H",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 25,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              },
+              "V": {
+                "f_x_hz": 1300.0,
+                "plane": "V",
+                "band_hz": [
+                  1031.8106837793298,
+                  1637.897364863335
+                ],
+                "band_freqs_hz": [
+                  1065.04,
+                  1370.35
+                ],
+                "e_shape_db2": null,
+                "e_shape_rms_db": null,
+                "n_freqs": 2,
+                "n_dirs": 13,
+                "weights": {},
+                "null_fraction": null,
+                "uncertainty_db2": null,
+                "good_match": false,
+                "data_quality": "SCREEN_MAGNITUDE level-only (stored magnitudes; no phase/delay claim); stored fields=['balloon_dirs', 'freqs_hz', 'h_angles_deg', 'p_balloon', 'p_h', 'p_v', 'spl_balloon_db', 'spl_h_db', 'spl_v_db', 'v_angles_deg', 'z_throat']",
+                "accepted": false,
+                "reasons": [
+                  "only 2 stored frequency sample(s) inside the candidate band [1031.811, 1637.897] Hz (need >= 3); refused instead of interpolating or widening the band"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "shape_unavailable_reasons": {},
+      "n_boxes": 8
+    }
+  ]
+}

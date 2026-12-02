@@ -1,0 +1,43 @@
+{
+ "schema": "v11_evidence_ledger_v1",
+ "generated": "2026-11-30 23:51",
+ "seconds": 1804,
+ "briefs": {
+  "canonical": {
+   "path": "examples/briefs/cd_v11_2026-11-20/room_landscape_80x50_700_hf1440_v11cd.yaml",
+   "sha256": "dbd37f9c1c18c1ddbe92895102212092d74a0d28f0cff215f527ec74c9d71bde"
+  },
+  "brief_a": {
+   "path": "examples/briefs/cd_v11_2026-11-20/room_landscape_80x50_700_hf1440_v11cd_home400A_2026-11-30.yaml",
+   "sha256": "ba9a194c113b5841279b32df665ce244612226e9eb34537bb0df719fd73cd09e"
+  },
+  "brief_b": {
+   "path": "examples/briefs/cd_v11_2026-11-20/room_landscape_80x60_700_hf1440_v11cd_home400B_2026-11-30.yaml",
+   "sha256": "65d9155132f004a94ae689af3dc1d43b05735479991cdf32e4f57130841c98f2"
+  }
+ },
+ "reference_physical_setup": {
+  "driver_exit_radius_mm": 18.0,
+  "driver_exit_angle_deg": 2.0,
+  "source_cap": "auto",
+  "mounting": null,
+  "distance_m": 10.0,
+  "angle_count": 73.0,
+  "balloon": true,
+  "source_motion": "normal"
+ },
+ "reference_physical_meta": {
+  "modal_count": 130,
+  "n_canonical_native_runs": 130,
+  "variants": {
+   "{\"angle_count\": 73.0, \"balloon\": true, \"distance_m\": 10.0, \"driver_exit_angle_deg\": 2.0, \"driver_exit_radius_mm\": 18.0, \"source_cap\": \"auto\", \"source_motion\": \"normal\"}": 130
+  }
+ },
+ "n_configs": 514,
+ "n_rows_raw": 10883,
+ "n_rows_dedup": 10856,
+ "worker_errors": [],
+ "ledger_path": "runs\\ledgers\\v11_common_2026-11-30",
+ "parity_tol_rel": 1e-09,
+ "note": "read-only replay; no solves; production v11 scorer unchanged"
+}

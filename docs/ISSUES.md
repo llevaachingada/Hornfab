@@ -1,5 +1,9 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass: evidence/renders
+
+- DONE: reviewer-classified evidence folders and render sheets committed; bulk data hashed and ignored by exact path. `docs/evidence/CATALOG.md` carries one-line outcomes for all 16 previously unlisted folders.
+- NOTE: three large render sheets (5.5/5.8/7.7 MB) are tracked as committed evidence images; no new bulk-media ignore pattern was added without a dated manifest entry.
 ## 2026-12-02 - integration pass: policy/knowledge/research docs
 
 - DONE: reviewed knowledge, policy and research dossiers committed; legacy `.opencode/skills` shadow removed after mirror reconciliation.

@@ -1,0 +1,116 @@
+﻿
+==============================================================================
+1. Boundary Lab result (real reader, read-only)
+==============================================================================
+case_dir                 system_runs/system/hf_overhang_2026-11-22/20261122T212531Z-assembly-21700-98b4310e
+run_dir                  system_runs/system/hf_overhang_2026-11-22/20261122T212531Z-assembly-21700-98b4310e/run
+status                   complete
+solve_kind               coupled_bem_fem
+backend                  beat_cpu
+quality                  EXACT_COMPLEX
+frequencies_hz           21 samples 400..2500 Hz
+excitations              vented/voltage, excitation:horn
+per_input[vented/voltage]   V_rms
+per_input[excitation:horn]  normal_velocity_mps
+source_geometry_hash     a8755df26df3e926
+transducer_reference_v   2.83 (status 'consistent', source 'frequencies/*.json diagnostics.transducer_reference_voltage_v')
+domains                  observation:horizontal-polar, observation:vertical-polar, observation:probe:on_axis_2m, observation:probe:up30_2m, observation:probe:down30_2m, observation:probe:horz_right_2m, observation:probe:horz_left_2m
+
+==============================================================================
+2. The uncalibrated pair is refused (one reason only)
+==============================================================================
+cannot coherently sum 'vented/voltage' and 'excitation:horn': per_input 'V_rms' vs 'normal_velocity_mps'
+
+==============================================================================
+3. Horn provenance (installed horn's own saved solve)
+==============================================================================
+file                     runs/20261118T200653Z-screen-31495a/designs/9e02db06ecc3/response.npz
+frequencies_hz           12 samples 500..5500 Hz
+distance_m               2.0
+quadrants                1
+z_throat_convention      exp(-i*omega*t); z = Z_specific/(rho*c); mass-like loading has Im < 0
+tag_areas_m2             {'1': 0.030251097167065377, '2': 0.00012540165389258724}
+throat_area_m2 (tag 2)   0.00050160661557
+complex fields           p_h=True p_v=True z_throat=True
+
+==============================================================================
+4. Driver model (DEMONSTRATION ONLY -- not manufacturer evidence)
+==============================================================================
+driver_id                SYNTHETIC-DEMO-1IN (demonstration input, not manufacturer evidence)
+re_ohm                   6.0
+sd_cm2                   44.0
+mmd_g                    2.5
+fs_hz                    500.0
+qms                      4.0
+bl_tm                    16.0
+note                     These constants are a declared demonstration input. A genuine
+                         DRIVER_INFORMED record needs a datasheet-backed 1-inch
+                         compression-driver model; none exists in this repository.
+
+==============================================================================
+5. Calibration record
+==============================================================================
+calibration_id           bb27f1ffcc8193c9
+kind                     driver_informed
+quality                  APPROXIMATION
+interpolation            bounded_linear_complex (axis log10_hz)
+validity_band_hz         [500, 2300]
+reference_v_rms          1.0 (unit volt)
+polarity                 +1
+time_convention          exp(+jomega_t)
+identity[case_id]       20261122T212531Z-assembly-21700-98b4310e
+identity[domain_id]     observation:horizontal-polar
+identity[project_id]    69bab3be8a462f951c5ec2fc0d6e07ed49d4cfa35e90b6b8b3d6d8db27fe83f4
+identity[solve_id]      f55833a224abc31038bb03753099d8d5b969714fd9b0b5877f7868552125254f
+identity[source_geometry_hash] a8755df26df3e926
+channel[vented/voltage]    V_rms -> V_rms |T| 0.353357..0.353357 (12 samples)
+channel[excitation:horn]   normal_velocity_mps -> V_rms |T| 0.220481..0.513939 (12 samples)
+assumptions:
+  baffle_non_ideality = not modelled by drive(); declared, not captured
+  channel_reference_v = {'vented/voltage': 2.83}
+  channel_reference_v_source = {'vented/voltage': 'artifact:data_quality.transducer_reference_voltage_v'}
+  delay_ms = 0.0
+  display_reference_v = 2.83
+  drive_volts_rms = 2.83
+  driver_id = SYNTHETIC-DEMO-1IN (demonstration input, not manufacturer evidence)
+  gain_db = 0.0
+  horn_impedance = standalone_isolated_horn (specific z_throat conj'ed by driver/compression._load_impedance to exp(+j omega t), scaled rho*c/A)
+  interpolation = linear in log10(f) over the horn grid, bounded, applied once; no extrapolation
+  standalone_horn_impedance = the isolated-horn throat impedance is applied to the installed horn field; baffle, cabinet and woofer coupling are not captured
+  standalone_horn_impedance_on_installed_field = APPROXIMATION: the isolated-horn throat impedance is applied to an installed field; baffle/cabinet loading and the coupling to the woofer are not captured
+  validity_band = the installed horn solve's in-band coverage; BL samples outside it are refused
+
+==============================================================================
+6. Refused samples (no extrapolation)
+==============================================================================
+validity band            [500, 2300] Hz
+refused frequencies_hz   400, 438.4, 480.4, 2500
+
+==============================================================================
+7. Calibrated in-band sum on axis at [0, 0, 2] m (observation 18)
+==============================================================================
+freq_hz  horn_dB_re_1Pa  woofer_dB_re_1Pa  sum_dB_re_1Pa  sum_phase_deg  sum_SPL_dB_re_20uPa
+  526.6          -20.09            -22.69         -16.17         126.10              77.81
+  577.1          -16.06            -17.67         -30.23          72.47              63.75
+  632.5          -11.58            -40.43         -11.28         -74.85              82.70
+  693.1           -8.16            -17.35         -11.82         150.40              82.16
+  759.7           -3.14            -17.29          -4.98          -7.58              89.00
+  832.6           -0.20            -17.33          -1.13         165.07              92.85
+  912.4            0.22            -16.46          -0.43         -30.44              93.55
+ 1000.0            0.02            -16.82          -0.58         130.02              93.40
+ 1096.0            0.26            -18.63          -0.21         -84.40              93.77
+ 1201.1            0.49            -16.33           0.08          40.25              94.06
+ 1316.4            1.45            -15.51           1.27         146.74              95.25
+ 1442.7            2.07            -19.51           1.88        -129.30              95.86
+ 1581.1            1.98            -21.94           1.85         -70.57              95.83
+ 1732.9            2.37            -22.15           2.40         -41.39              96.38
+ 1899.1            2.89            -23.52           2.98         -42.50              96.96
+ 2081.4            3.36            -43.21           3.39         -79.72              97.37
+ 2281.1            2.93            -25.50           3.11        -156.69              97.09
+
+==============================================================================
+8. Read-only check
+==============================================================================
+case manifest.json sha256 unchanged   True
+case manifest.json sha256             f55833a224abc31038bb03753099d8d5b969714fd9b0b5877f7868552125254f
+replay done: no solve, no mesh, no GPU, no write into the case directory
