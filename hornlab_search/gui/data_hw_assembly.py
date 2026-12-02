@@ -658,6 +658,24 @@ def hw_case_steps(root: str | Path, store: str | Path, key: str) -> dict[str, An
                 calibration_blockers = ["no admitted CalibrationRecord for this case"]
     steps.append(_step("calibrated", "Calibrated channels", calibration_state,
                        calibration_detail, blockers=calibration_blockers))
+    # Display-only scenario label for the page header. It is a *label* derived from an admitted
+    # record's declared quality; the backend owns the real enumeration.
+    scenario: dict[str, Any] | None = None
+    if solved:
+        try:
+            from . import data_hw_design as DES
+
+            quality = ""
+            if catalogue is not None:
+                admitted_rows = [r for r in catalogue["records"] if r["admitted"]]
+                quality = str((admitted_rows[0].get("quality") if admitted_rows else "") or "").upper()
+            key_name = ("measured" if quality == "MEASURED"
+                        else "driver_informed" if quality == "DRIVER_INFORMED"
+                        else "synthetic" if quality else "raw")
+            label, note = DES.SCENARIOS[key_name]
+            scenario = {"key": key_name, "label": label, "note": note, "quality": quality or None}
+        except Exception:  # noqa: BLE001 - a missing label must not break the page
+            scenario = None
 
     studies = [s for s in _study_reports(store) if s.get("case_key") == str(key)]
     if studies:
@@ -690,10 +708,45 @@ def hw_case_steps(root: str | Path, store: str | Path, key: str) -> dict[str, An
                 break
     except Exception as exc:  # noqa: BLE001 - a packet read failure must not hide the steps
         packet = {"error": f"{type(exc).__name__}: {exc}"}
+
+    # A plain design title for the page header: derived from the recorded horn mesh and (only when a
+    # packet or registry declared it) the driver. No packet -> the recorded cone diameter, and the
+    # area-equivalent match is offered as a suggestion only.
+    design: dict[str, Any] | None = None
+    try:
+        from . import data_hw_design as DES
+
+        horn_info = DES.horn_name(
+            horn.get("mesh")
+            or (Path(str(horn.get("mesh_path") or "")).parent.name if horn.get("mesh_path") else None))
+        driver_raw = (packet or {}).get("driver") if isinstance(packet, Mapping) else None
+        declared = driver_raw if isinstance(driver_raw, Mapping) else {}
+        woofer = DES.driver_name(declared.get("driver_yaml"),
+                                 fidelity=declared.get("model_fidelity"),
+                                 sd_cm2=declared.get("sd_cm2"),
+                                 frame_od_mm=declared.get("frame_od_mm"))
+        if woofer["name"] == "Unknown driver":
+            dia = overrides.get("driver_diameter_mm")
+            woofer["display"] = (f"Ø {float(dia):g} mm driver (model not recorded)"
+                                 if isinstance(dia, (int, float)) else "Unknown driver")
+            woofer["possible_models"] = DES.possible_models(dia, [])
+        else:
+            woofer["display"] = woofer["name"]
+        layout = (pose or {}).get("layout") if pose else None
+        design = {
+            "title": f"{horn_info['name']} + {woofer['display']}",
+            "horn": horn_info,
+            "woofer": woofer,
+            "variant": DES._variant_from_layout(layout, str(key).split("/")[0]),
+        }
+    except Exception:  # noqa: BLE001 - naming must never break the case page
+        design = None
     return {
         "case": str(key),
         "steps": steps,
         "order": list(STEP_ORDER),
+        "design": design,
+        "scenario": scenario,
         "furthest": next((s["id"] for s in reversed(steps) if s["state"] == "done"), None),
         "blocked_now": next((s["id"] for s in steps if s["state"] != "done"), None),
         "blockers": blockers,

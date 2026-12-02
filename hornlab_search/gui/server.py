@@ -682,6 +682,11 @@ class App:
                     "server, and only when a solve is actually authorized and launched",
                 ],
             }
+        if sub == "designs" and len(parts) == 1:
+            # Design-first rows for the workspace home: plain names, actual band, blocker, next
+            # action. Composes recorded artifacts only; no acoustics.
+            from . import data_hw_design as DESIGN
+            return DESIGN.hw_designs(self.root, self.system_store)
         raise FileNotFoundError("/".join(["hw", *parts]))
 
     def _budget_hint(self, q: dict) -> dict:

@@ -415,228 +415,153 @@ export async function viewHwCases(root, query = "") {
  * recent screens and cases, and the readiness summary. Every count and tick comes from
  * /api/hw/overview; this view never guesses a step, a label or a number. */
 export async function viewHwOverview(root) {
-  skel(root, "Loading overview");
-  let k;
-  try { k = await api("/api/hw/overview"); } catch (e) { busyDone(root); root.innerHTML = errBanner(e.message); return; }
+  skel(root, "Loading designs");
+  let d;
+  try { d = await api("/api/hw/designs"); }
+  catch (e) { busyDone(root); root.innerHTML = errBanner(e.message); return; }
   busyDone(root);
+  if (!root.isConnected) return;
 
-  const kp = k.kpis || {};
-  const rdy = k.readiness || {};
-  const next = k.next_step || {};
-  const screens = Array.isArray(k.recent_screens) ? k.recent_screens : [];
-  const cases = Array.isArray(k.recent_cases) ? k.recent_cases : [];
-  const open = Array.isArray(rdy.open_decisions) ? rdy.open_decisions : [];
-  const screenErrors = Array.isArray(k.screen_errors) ? k.screen_errors : [];
-  const missing = Array.isArray(k.declared_missing) ? k.declared_missing : [];
+  ensureDesignStyles();
+  const designs = Array.isArray(d.designs) ? d.designs : [];
+  const counts = d.counts || {};
+  const state = { q: "", filter: "all" };
 
-  const fmtWhen = iso => {
-    if (!iso) return MISSING;
-    const t = new Date(iso);
-    if (isNaN(t.getTime())) return String(iso);
-    return t.toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  const STATE_LABEL = {
+    solved: "solved", staged: "staged", refused: "refused", failed: "failed",
+  };
+  const stateChip = row => {
+    const s = String(row.state || "unknown");
+    const cls = s === "solved" ? "good" : (s === "refused" || s === "failed") ? "bad" : "warn";
+    return `<span class="pill ${cls}">${esc(STATE_LABEL[s] || s)}</span>`;
+  };
+  const scenarioChip = sc => {
+    const key = String((sc || {}).key || "raw");
+    const cls = key === "measured" ? "good" : key === "driver_informed" ? "good" : "warn";
+    return `<span class="pill ${cls}" title="${esc((sc || {}).note || "")}">${esc((sc || {}).label || "RAW")}</span>`;
+  };
+  const bandCell = row => {
+    const s = row.samples || {};
+    if (!row.band_text) return `<span class="muted">no solve</span>`;
+    const n = s.done != null && s.total != null ? `${s.done}/${s.total}` : "";
+    return `<b>${esc(row.band_text)}</b>${n ? ` <span class="muted">· ${esc(n)} samples</span>` : ""}`;
   };
 
-  // The seven steps (§5.1). next_step.id names the step that is *next*, so every earlier step
-  // has produced something on disk; ids after the story (compare, r3_audit) mean all seven are done.
-  // An id this view does not know falls back to the recorded counts — never a fabricated tick.
-  const STEPS = [
-    { n: 1, label: "Pick a horn", href: "#/hw/new", note: "A saved horn from the inventory." },
-    { n: 2, label: "Drivers", href: "#/hw/new", note: "Woofer drivers from the catalog." },
-    { n: 3, label: "Box limits", href: "#/hw/new", note: "Box size, tuning and assembly ranges." },
-    { n: 4, label: "Screen", href: "#/hw/screens", note: "The fast CPU shortlist; estimates, not results." },
-    { n: 5, label: "Check in Boundary Lab", href: "#/hw/cases", note: "Stage and validate one shortlisted design." },
-    { n: 6, label: "Solve", href: "#/hw/cases", note: "The full Boundary Lab solve; needs owner approval (decision 6)." },
-    { n: 7, label: "Read", href: "#/hw/cases", note: "Per-channel response, polars and provenance." },
-  ];
-  const NEXT_AT = { new: 1, screen: 4, stage: 5, solve: 6, read: 7, compare: 8, r3_audit: 8 };
-  const byCount = kp.screens
-    ? (kp.shortlisted ? (kp.checked_in_bl ? (kp.solved ? 7 : 6) : 5) : 4)
-    : 1;
-  const nextAt = NEXT_AT[String(next.id || "")] || byCount;
-  const steps = STEPS.map(s => ({
-    ...s,
-    done: s.n < nextAt,
-    current: s.n === nextAt,
-    // The current step links to exactly what the server says to do next.
-    href: s.n === nextAt && next.href ? next.href : s.href,
-    title: s.n === nextAt && next.why ? `Next: ${next.label || s.label}. ${next.why}` : s.note,
-  }));
-  const stepHtml = s => `<a class="btn btn-sm" href="${esc(s.href)}" title="${esc(s.title)}"${s.current ? ' aria-current="step"' : ""}>
-    <span class="mono muted" aria-hidden="true">${s.n}</span> ${esc(s.label)}${s.done
-      ? ` <span class="good-text" aria-hidden="true">✓</span><span class="sr-only"> (done)</span>`
-      : s.current ? ` <span aria-hidden="true">→</span><span class="sr-only"> (next step)</span>` : ""}</a>`;
-
-  const cnt = (s, key) => {
-    const miss = new Set(s.counts_missing || []);
-    return (miss.has(key) || (s.counts || {})[key] == null) ? MISSING : String(s.counts[key]);
-  };
-  const screenRow = s => {
-    const h = s.horn || {};
-    const hash = h.design_hash ? String(h.design_hash).slice(0, 8) : MISSING;
-    const replay = Number(s.replay_count) || 1;
-    const replayChip = replay > 1
-      ? (s.byte_identical
-        ? `<span class="pill good" title="This study file has byte-identical replays">replay ×${esc(replay)}</span>`
-        : `<span class="pill warn" title="The replays differ; the study needs investigation">replays differ</span>`)
-      : "";
-    return `<tr class="clickable" data-study="${esc(s.study_id)}" tabindex="0">
-      <td><a href="#/hw/screen/${encodeURIComponent(s.study_id)}" class="mono">${esc(s.study_id)}</a></td>
-      <td class="mono">${esc(fmtWhen(s.mtime_utc))}</td>
-      <td>${esc(h.brief_id || MISSING)}<br><span class="mono muted">${esc(hash)}</span></td>
-      <td class="r">${esc(s.driver_count == null ? MISSING : s.driver_count)}</td>
-      <td class="r">${esc(cnt(s, "shortlist_rows"))}</td>
-      <td class="r">${esc(cnt(s, "bl_panel_fit_rejected"))}</td>
-      <td><span class="pill" title="${esc(s.claim || "")}">heuristic · no winner</span>${replayChip ? " " + replayChip : ""}</td>
-    </tr>`;
-  };
-
-  // Recent cases reuse the Cases ledger's exact seven columns and row idiom (§5.1).
-  const caseRow = r => {
-    const solve = r.solve && r.solve.fmin_hz != null
-      ? `<span class="hw-ledger-band ${r.state === "solved" ? "good-text" : "muted"}">${num(r.solve.fmin_hz)}–${num(r.solve.fmax_hz)} Hz</span>`
-      : `<span class="muted">${MISSING}</span>`;
-    const horn = r.horn
-      ? `<div>${num((r.horn.translation_mm || [])[2], 1)} mm</div>${clearancePill(r.clearance)}`
-      : `<span class="muted">vented only</span>`;
-    const ref = r.ref && r.ref !== "-" ? `${esc(r.ref)} · ` : "";
-    const title = ref + esc(r.gate || caseShort(r.case));
-    const tokens = (r.tokens || []).filter(t => !isClearanceToken(t));
-    const note = r.note ? `<div class="hw-row-note">${esc(r.note)}</div>` : "";
-    const tokenRow = tokens.length || note
-      ? `<tr class="hw-tokens-row"><td colspan="7">${note}${tokens.length ? tokenChips(tokens) : ""}</td></tr>`
-      : "";
-    return `<tr class="clickable" data-key="${esc(r.key)}" tabindex="0">
-      <td class="hw-ledger-case">
-        <div class="hw-ledger-title">${title}</div>
-        <div class="hw-ledger-id">${brk(r.case)}</div>
+  function rowHtml(row) {
+    const possible = Array.isArray(row.woofer.possible_models) ? row.woofer.possible_models : [];
+    const readiness = row.readiness || {};
+    const links = [
+      `<a class="btn btn-sm" href="${caseHref(row.key)}" title="Open the design workspace">Open</a>`,
+    ];
+    if (row.state === "solved") {
+      links.push(`<a class="btn btn-sm" href="${caseHref(row.key)}/crossover" title="Crossover workbench">Crossover</a>`);
+      links.push(`<a class="btn btn-sm" href="#/hw/compare?a=${encodeURIComponent(row.key)}" title="Compare this design">Compare</a>`);
+    }
+    return `<tr data-key="${esc(row.key)}">
+      <td class="hwp-design">
+        <div class="hwp-title">${esc(row.title)}</div>
+        <div class="hwp-sub"><span class="hwp-variant">${esc(row.variant)}</span>
+          ${row.packet ? `<span class="muted" title="stage packet">· packet <code>${esc(row.packet.plan_id)}</code></span>` : ""}
+          ${possible.length
+            ? `<span class="muted" title="area-equivalent cone diameter matches; the model is NOT declared for this case">· model not recorded — area-equivalent match: ${esc(possible.map(p => p.name).join(", "))}</span>`
+            : ""}</div>
+        <div class="hwp-sub mono muted">${esc(row.key)}</div>
       </td>
-      <td>${statePill(r)}</td>
-      <td>${roleBadge("motor", r.motor)}<br>${roleBadge("shape", r.transducer_shape)}</td>
-      <td style="white-space:normal">${esc(boxText(r.box))}</td>
-      <td style="white-space:normal">${horn}</td>
-      <td>${solve}</td>
-      <td>${fidelityBadge(r.fidelity, r.status)}</td>
-    </tr>${tokenRow}`;
-  };
+      <td>${bandCell(row)}</td>
+      <td>${stateChip(row)}<div class="hwp-sub">${esc(readiness.stage || "")}</div></td>
+      <td>${scenarioChip(row.scenario)}</td>
+      <td class="hwp-block">${readiness.blocker
+        ? `<span class="pill bad">blocker</span> ${esc(readiness.blocker)}`
+        : `<span class="pill good">no blocker</span>`}
+        <div class="hwp-sub">${esc(readiness.next || "")}</div></td>
+      <td class="hwp-actions">${links.join(" ")}</td>
+    </tr>`;
+  }
 
-  const levels = rdy.risks_by_level || {};
-  const levelBits = [["CRITICAL", "critical"], ["HIGH", "high"], ["MEDIUM", "medium"], ["LOW", "low"]]
-    .filter(([key]) => levels[key]).map(([key, word]) => `${levels[key]} ${word}`);
-  const blocked = kp.blocked_decisions == null ? open.length : Number(kp.blocked_decisions);
-  // The payload label starts with "Next:"; the card's heading already says Next step.
-  const nextLabel = String(next.label || "").replace(/^Next:\s*/i, "").trim();
-  const nextTitle = nextLabel ? nextLabel.charAt(0).toUpperCase() + nextLabel.slice(1) : "";
-  const nextWhy = String(next.why || "");
-  const nextWhyOne = (nextWhy.match(/^.*?[.!?](?=\s|$)/) || [""])[0] || nextWhy;
-  const decisionPills = open.length
-    ? open.map(d => `<span class="pill warn" style="white-space:normal" title="${esc([d.question, d.recommendation ? `Recommendation: ${d.recommendation}` : ""].filter(Boolean).join(" "))}">${esc(d.blocks || `decision ${d.id}`)} (${esc(d.id)})</span>`).join("")
-    : `<span class="pill good">none open</span>`;
+  function visible() {
+    const q = state.q.trim().toLowerCase();
+    return designs.filter(row => {
+      if (state.filter === "solved" && row.state !== "solved") return false;
+      if (state.filter === "analysed" && !(row.analysis && row.analysis.has_study)) return false;
+      if (state.filter === "blocked" && !(row.readiness && row.readiness.blocker)) return false;
+      if (!q) return true;
+      const hay = [row.title, row.variant, row.key, row.horn && row.horn.name,
+                   row.woofer && row.woofer.display, row.woofer && row.woofer.name]
+        .join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+  }
 
-  const pills = [
-    `<span class="pill">updated ${esc(rdy.updated || MISSING)}</span>`,
-    `<span class="pill">read-only from disk</span>`,
-    screenErrors.length ? `<span class="pill bad">${esc(screenErrors.length)} unreadable study file${screenErrors.length === 1 ? "" : "s"}</span>` : "",
-    missing.length ? `<span class="pill bad">${esc(missing.length)} registry ${missing.length === 1 ? "entry" : "entries"} missing on disk</span>` : "",
-  ].filter(Boolean).join("");
-
-  root.innerHTML = `<div class="stack" style="gap:18px">
+  root.innerHTML = `<div id="hw-designs-view" class="stack" style="gap:16px">
     ${pageHead({
-      eyebrow: "Horn + woofer · Overview · system story",
-      title: "Design a two-way: a saved horn over a vented woofer",
-      id: k.store,
-      pills,
-      story: "Steps 1–7 of the system story: pick a horn, choose drivers and box limits, screen the field, check one design in Boundary Lab, then read the solved case. Every tick and count below comes from what is already on disk.",
-      storyTitle: "This page is read-only. The next step is computed server-side from the studies, cases and readiness registry; the GUI does not guess it.",
+      eyebrow: "Horn + woofer · designs",
+      title: "Designs",
+      id: `${counts.designs || 0} installed · ${counts.solved || 0} solved · ${counts.analysed || 0} analysed`,
+      pills: [
+        `<span class="pill">${esc(counts.designs || 0)} cases</span>`,
+        `<span class="pill">${esc(counts.with_record || 0)} with a calibration record</span>`,
+        counts.blocked ? `<span class="pill warn">${esc(counts.blocked)} blocked</span>` : "",
+      ].filter(Boolean).join(" "),
     })}
-    ${k.registry_error ? errBanner(k.registry_error) : ""}
-    ${screenErrors.map(e => `<div class="alert warn" role="alert"><b>Unreadable study file:</b>
-      <code style="overflow-wrap:anywhere">${esc(e && typeof e === "object" ? e.path : e)}</code>${e && typeof e === "object" && e.error ? ` — ${esc(e.error)}` : ""}</div>`).join("")}
-    ${missing.length ? `<div class="alert warn" role="alert">Registry cases missing on disk:
-      ${missing.map(m => `<code>${esc((m && m.key) || m || MISSING)}</code>`).join(", ")}</div>` : ""}
-    <div class="kpis hw-kpi-fit">
-      ${kpi("Screens", kp.screens ?? 0, "screen studies on disk")}
-      ${kpi("Shortlisted", kp.shortlisted ?? 0, "shortlist rows across screens")}
-      ${kpi("In BL", kp.checked_in_bl ?? 0, "staged or solved in Boundary Lab")}
-      ${kpi("Solved", kp.solved ?? 0, "full Boundary Lab solves", kp.solved ? "good" : "")}
-      ${kpi("Blocked by decisions", blocked, "open owner decisions", blocked ? "warn" : "good")}
+    <div class="run-toolbar">
+      <div class="run-actions" style="flex-wrap:wrap">
+        <a class="btn primary btn-sm" href="#/hw/new">New system…</a>
+        <a class="btn btn-sm" href="#/hw/screens">Screens</a>
+        <a class="btn btn-sm" href="#/hw/readiness">Readiness &amp; governance</a>
+      </div>
+      <span class="hint" role="status">Every row is an installed assembly or a staged attempt. Readiness
+        is artifact state, not a scientific admission.</span>
     </div>
-    <section class="card">
-      <div class="fig-head"><h3>How it works</h3>
-        <span class="muted">Steps 1–7 · a tick means the step produced something on disk</span></div>
-      <nav class="btn-row" aria-label="The seven steps of the system story" style="margin-top:8px">
-        ${steps.map(stepHtml).join("")}
-      </nav>
-      <p class="hint" style="font-size:0.8rem;margin:8px 0 0">✓ = the step produced
-        something on disk · → = the server's next step. Solving needs owner approval (decision 6).</p>
-    </section>
-    <section class="card" data-next-id="${esc(next.id || "")}">
-      <div class="fig-head"><h3>Next step</h3>
-        <span class="muted">computed from what is on disk</span></div>
-      <p style="margin:6px 0 4px"><b>${esc(nextTitle || "—")}</b></p>
-      <p class="muted" style="margin:0 0 12px;max-width:82ch" title="${esc(nextWhy)}">${esc(nextWhyOne)}</p>
-      ${next.href ? `<a class="btn primary" style="white-space:normal;text-align:left;max-width:100%" href="${esc(next.href)}">${esc(nextTitle || "Open")} →</a>` : ""}
-    </section>
-    <section class="card">
-      <div class="fig-head"><h3>Recent screens</h3>
-        <a class="btn btn-sm" href="#/hw/screens">All screens →</a></div>
-      ${screens.length ? `<div class="tbl-scroll hw-tbl-scroll">
-        <p class="tbl-scroll-hint">scroll for all columns →</p>
-        <div class="tbl-wrap"><table class="hw-ov-table">
-          <colgroup><col style="width:18%"><col style="width:14%"><col style="width:22%">
-            <col style="width:8%"><col style="width:11%"><col style="width:12%"><col style="width:15%"></colgroup>
-          <thead><tr><th>Study</th><th>When</th><th>Horn</th><th class="r">Drivers</th>
-            <th class="r">Shortlist</th><th class="r">Panel-fit rejected</th><th>Claim</th></tr></thead>
-          <tbody>${screens.map(screenRow).join("")}</tbody></table></div>
-      </div>` : `<div class="alert info" role="status">No screen studies yet. A screen is step 4: pick a horn,
-        drivers and box limits, then screen.</div>
-        <div class="btn-row" style="margin-top:8px"><a class="btn btn-sm primary" href="#/hw/new">Start a new system →</a></div>`}
-    </section>
-    <section class="card">
-      <div class="fig-head"><h3>Recent cases</h3>
-        <a class="btn btn-sm" href="#/hw/cases">All cases →</a></div>
-      ${cases.length ? `<div class="tbl-scroll hw-tbl-scroll">
-        <p class="tbl-scroll-hint">scroll for all columns →</p>
-        <div class="tbl-wrap"><table class="hw-ov-table hw-ov-cases">
-          <colgroup><col style="width:23%"><col style="width:11%"><col style="width:14%">
-            <col style="width:17%"><col style="width:12%"><col style="width:11%">
-            <col style="width:12%"></colgroup>
-          <thead><tr><th>Case</th><th>State</th><th>Motor / shape</th>
-            <th>Box</th><th>${tip("clearance", "Gap / offset")}</th><th>Solved band</th>
-            <th>${tip("hw_fidelity", "Fidelity")}</th></tr></thead>
-          <tbody>${cases.map(caseRow).join("")}</tbody></table></div>
-      </div>` : `<div class="alert info" role="status">No Boundary Lab cases yet. Check a shortlisted design
-        in Boundary Lab once a screen has produced a shortlist.</div>
-        <div class="btn-row" style="margin-top:8px"><a class="btn btn-sm" href="${kp.screens ? "#/hw/screens" : "#/hw/new"}">${kp.screens ? "Open the screens →" : "Start a new system →"}</a></div>`}
-    </section>
-    <section class="card">
-      <div class="fig-head"><h3>Readiness</h3>
-        <a class="btn btn-sm" href="#/hw/readiness">Open Readiness →</a></div>
-      <p class="muted" style="margin:6px 0;max-width:82ch">${rdy.risks_total != null
-        ? `${esc(rdy.risks_total)} risks tracked${levelBits.length ? " · " + levelBits.map(esc).join(" · ") : ""}.`
-        : "The readiness registry was not read."}</p>
-      <p style="margin:0 0 8px"><b>${esc(blocked)} owner ${Number(blocked) === 1 ? "decision" : "decisions"}</b>
-        open${Number(blocked) ? " and blocking:" : "."}</p>
-      <div class="pill-row">${decisionPills}</div>
+    <section class="card stack" style="gap:10px">
+      <div class="run-toolbar" style="align-items:end">
+        <label class="hwp-search"><span class="sr-only">Filter designs</span>
+          <input id="hwp-q" type="search" placeholder="Filter by horn, driver, variant or key…" autocomplete="off">
+        </label>
+        <label><span class="sr-only">Show</span>
+          <select id="hwp-filter">
+            <option value="all">All designs</option>
+            <option value="solved">Solved only</option>
+            <option value="analysed">With a crossover study</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </label>
+        <span class="hint" role="status" id="hwp-count"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="hwp-table">
+          <thead><tr>
+            <th>Design</th><th>Solved band</th><th>State</th><th>Calibration scenario</th>
+            <th>Blocker · next action</th><th>Open</th>
+          </tr></thead>
+          <tbody id="hwp-rows"></tbody>
+        </table>
+      </div>
+      <p class="hint" role="status">A title comes from the recorded horn mesh and driver YAML. When the
+        case never recorded a driver, the row says so and only offers an area-equivalent diameter match
+        — it is not presented as the driver.</p>
     </section>
   </div>`;
 
-  root.querySelectorAll("tr[data-study]").forEach(tr => {
-    const go = () => { location.hash = "#/hw/screen/" + encodeURIComponent(tr.dataset.study); };
-    tr.addEventListener("click", e => { if (!e.target.closest("a")) go(); });
-    tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  const tbody = root.querySelector("#hwp-rows");
+  const counter = root.querySelector("#hwp-count");
+  const draw = () => {
+    const rows = visible();
+    tbody.innerHTML = rows.length
+      ? rows.map(rowHtml).join("")
+      : `<tr><td colspan="6" class="muted">No design matches this filter.</td></tr>`;
+    counter.textContent = `${rows.length} of ${designs.length} designs shown.`;
+  };
+  root.querySelector("#hwp-q").addEventListener("input", ev => {
+    state.q = ev.target.value;
+    draw();
   });
-  root.querySelectorAll("tr[data-key]").forEach(tr => {
-    const go = () => { location.hash = caseHref(tr.dataset.key); };
-    tr.addEventListener("click", e => { if (!e.target.closest("a")) go(); });
-    tr.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(); } });
+  root.querySelector("#hwp-filter").addEventListener("change", ev => {
+    state.filter = ev.target.value;
+    draw();
   });
+  draw();
   wireScrollHints(root);
 }
-
-// ── Boundary Lab dialogs (P6) ───────────────────────────────────────────────
-
-/** One native <dialog>. The element itself owns the top layer, the modal focus trap and Esc;
- * this helper only skins it, restores focus to the opener and closes on a route change. */
 function hwDialog({ title, subtitle = "" }) {
   const opener = document.activeElement;
   const dlg = document.createElement("dialog");
@@ -1537,6 +1462,21 @@ const HW_STEPS_CSS = `
 .hw-step-name{font-weight:600}
 .hw-step-detail{font-size:.82rem;opacity:.86;overflow-wrap:anywhere}
 @media (max-width:640px){.hw-step{grid-template-columns:1fr;gap:3px}}
+.hwp-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.hwp-table th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;
+  opacity:.7;padding:6px 8px;border-bottom:1px solid var(--line,#2a2f3a);white-space:nowrap}
+.hwp-table td{padding:8px;border-bottom:1px solid var(--line,#2a2f3a);vertical-align:top}
+.hwp-table tr:hover td{background:rgba(127,127,127,.06)}
+.hwp-design{min-width:16rem}
+.hwp-title{font-weight:650;line-height:1.25}
+.hwp-sub{font-size:.76rem;opacity:.78;margin-top:2px;overflow-wrap:anywhere}
+.hwp-variant{display:inline-block;padding:0 6px;border:1px solid var(--line,#2a2f3a);
+  border-radius:999px;font-size:.72rem;opacity:.9}
+.hwp-block{max-width:22rem;overflow-wrap:anywhere}
+.hwp-actions{white-space:nowrap}
+.hwp-actions .btn{margin:1px 0}
+.hwp-search input{min-width:min(22rem,60vw)}
+@media (max-width:900px){.hwp-table .hwp-block,.hwp-table th:nth-child(5){display:none}}
 `;
 
 function ensureHwStepsStyles() {
@@ -1545,6 +1485,10 @@ function ensureHwStepsStyles() {
   style.id = HW_STEPS_STYLE_ID;
   style.textContent = HW_STEPS_CSS;
   document.head.appendChild(style);
+}
+
+function ensureDesignStyles() {
+  ensureHwStepsStyles();
 }
 
 function caseStepsHtml(data) {
@@ -1613,6 +1557,21 @@ function caseStepsHtml(data) {
     </section>`;
   }
 
+/**
+ * One line that says what the numbers on this page *are*: raw mixed-basis curves, or a scenario
+ * conditional on an assumed transfer. Never a measurement, never absolute SPL.
+ */
+function scenarioBanner(scenario) {
+  if (!scenario) return "";
+  const raw = scenario.key === "raw";
+  return `<section class="alert ${raw ? "warn" : "info"} hw-scenario" role="note">
+    <b>${esc(scenario.label)}.</b> ${esc(scenario.note || "")}${
+      raw ? "" : ` The result is conditional on that record; it is not a measurement and its level is
+        not an absolute SPL.`}
+    <span class="muted"> · ${esc(scenario.quality || "no record")}</span>
+  </section>`;
+}
+
 export async function viewHwCase(root, key) {
   skel(root, "Loading case");
   let d;
@@ -1629,11 +1588,18 @@ export async function viewHwCase(root, key) {
   const probe = q.get("probe");
   let phaseMode = q.get("phase") === "unwrapped" ? "unwrapped" : "wrapped";
   let probeMode = probe;
-  const title = `${r.ref && r.ref !== "-" ? r.ref + " · " : ""}${r.gate || r.experiment}`;
+  const design = steps && steps.design ? steps.design : null;
+  const scenario = steps && steps.scenario ? steps.scenario : null;
+  const title = design
+    ? design.title
+    : `${r.ref && r.ref !== "-" ? r.ref + " · " : ""}${r.gate || r.experiment}`;
 
   const pills = [
     statePill(r), fidelityBadge(r.fidelity, r.status),
     roleBadge("motor", r.motor), roleBadge("shape", r.transducer_shape),
+    design ? `<span class="pill">${esc(design.variant)}</span>` : "",
+    scenario ? `<span class="pill ${scenario.key === "raw" ? "warn" : "good"}"
+      title="${esc(scenario.note || "")}">${esc(scenario.label)}</span>` : "",
     r.horn ? clearancePill(r.clearance) : "",
     r.integrity !== "ok" ? `<span class="pill bad" title="${esc(r.integrity)}">manifest ${esc(r.integrity.split(":")[0])}</span>` : "",
     r.kind ? `<span class="pill">${esc(r.kind)}</span>` : `<span class="pill warn">no manifest</span>`,
@@ -1675,6 +1641,7 @@ export async function viewHwCase(root, key) {
     <div id="hw-action-status" class="stack" style="gap:8px" aria-live="polite"></div>
     ${d.run && d.run.error ? errBanner("Result reader refused: " + d.run.error) : ""}
     ${caseStatusBand(r, d)}
+    ${scenarioBanner(scenario)}
     ${caseStepsHtml(steps)}
     ${packetHtml(steps && steps.packet)}
     ${r.note ? `<div class="alert warn" role="note">${esc(r.note)}</div>` : ""}
@@ -2061,13 +2028,23 @@ async function drawBases(host, key, run, caption, initialProbe, initialPhase, on
   const fmin = Math.min(...run.frequencies_hz), fmax = Math.max(...run.frequencies_hz);
   const selected = probes.some(p => p.id === initialProbe) ? initialProbe : probes[0].id;
   let phaseMode = initialPhase === "unwrapped" ? "unwrapped" : "wrapped";
-  // One shared x treatment for every panel: the solved band plus a fixed 25 % right margin, so no
-  // dead decade opens after the last solved frequency. Below fmin stays visible and is tinted.
-  const xlim = [Math.min(20, fmin), Math.max(fmax * 1.25, 25)];
-  const showNotSolved = fmin > xlim[0] + 0.5;
-  const bandOpt = showNotSolved ? [xlim[0], fmin] : undefined;
-  // Ticks stop at the last solved frequency; the axis itself keeps its 25 % margin.
-  const xticks = logTicks(xlim[0], xlim[1]).filter(t => t <= fmax + 0.5);
+  // Fit the SOLVED band by default: a 7-sample 700-1400 Hz case on a 20 Hz-1.75 kHz axis spends
+  // 90 % of its width on frequencies that were never solved. "Full range" is an explicit opt-in and
+  // keeps the not-solved tint, so the two views can never be mistaken for each other.
+  let fitBand = true;
+  const range = () => {
+    if (fitBand) {
+      const lo = fmin / 1.12, hi = Math.max(fmax * 1.12, fmin * 1.05);
+      return { xlim: [lo, hi], xticks: logTicks(lo, hi), bandOpt: undefined, showNotSolved: false };
+    }
+    const lo = Math.min(20, fmin), hi = Math.max(fmax * 1.25, 25);
+    return {
+      xlim: [lo, hi],
+      xticks: logTicks(lo, hi).filter(t => t <= fmax + 0.5),
+      bandOpt: fmin > lo + 0.5 ? [lo, fmin] : undefined,
+      showNotSolved: fmin > lo + 0.5,
+    };
+  };
   host.insertAdjacentHTML("beforeend", `
     <p class="cap" style="max-width:80ch">Each channel is plotted on its own axis, per its own reference input. They are
       <b>not summed</b>: the woofer is referenced to 2.83 V and the horn to 1 m/s, and there is no calibration policy yet (R1).</p>
@@ -2078,9 +2055,13 @@ async function drawBases(host, key, run, caption, initialProbe, initialPhase, on
         <button type="button" class="btn btn-sm" data-phase="wrapped" aria-pressed="${phaseMode === "wrapped"}">Phase: wrapped</button>
         <button type="button" class="btn btn-sm" data-phase="unwrapped" aria-pressed="${phaseMode === "unwrapped"}">Phase: unwrapped</button>
       </div>
+      <div class="hw-phase-toggle" role="group" aria-label="Frequency range">
+        <button type="button" class="btn btn-sm" data-range="fit" aria-pressed="true">Fit solved band</button>
+        <button type="button" class="btn btn-sm" data-range="full" aria-pressed="false">Full range</button>
+      </div>
     </div>
     <div class="grid2" id="hw-basis-charts" style="gap:12px;margin-top:10px"></div>
-    ${showNotSolved ? `<p class="legend hw-chart-legend"><span class="hw-swatch hw-swatch-band"></span>not solved below ${fmtHz(fmin)}</p>` : ""}
+    <p class="legend hw-chart-legend" id="hw-range-legend"></p>
     <p class="cap" style="font-size:0.8rem">${esc(caption || "")}</p>`);
   host.querySelectorAll("button[data-phase]").forEach(btn => btn.addEventListener("click", () => {
     const mode = btn.dataset.phase === "unwrapped" ? "unwrapped" : "wrapped";
@@ -2091,6 +2072,25 @@ async function drawBases(host, key, run, caption, initialProbe, initialPhase, on
     if (onPhase) onPhase(phaseMode);
     draw();
   }));
+  host.querySelectorAll("button[data-range]").forEach(btn => btn.addEventListener("click", () => {
+    const mode = btn.dataset.range === "full" ? false : true;
+    if (mode === fitBand) return;
+    fitBand = mode;
+    host.querySelectorAll("button[data-range]").forEach(b =>
+      b.setAttribute("aria-pressed", String((b.dataset.range === "full") === !fitBand)));
+    draw();
+  }));
+  const legend = host.querySelector("#hw-range-legend");
+  const drawLegend = () => {
+    if (!legend) return;
+    const R = range();
+    const n = Array.isArray(run.frequencies_hz) ? run.frequencies_hz.length : 0;
+    legend.innerHTML = fitBand
+      ? `<span class="hw-swatch"></span>fitted to the solved band ${fmtHz(fmin)}–${fmtHz(fmax)}
+         · ${n} actual sample${n === 1 ? "" : "s"}; nothing outside it is drawn.`
+      : `<span class="hw-swatch hw-swatch-band"></span>full range: the tinted region below
+         ${fmtHz(fmin)} was <b>not solved</b> for this case.`;
+  };
   const sel = host.querySelector("#hw-probe"), box = host.querySelector("#hw-basis-charts");
   const draw = async () => {
     box.innerHTML = `<p class="muted" role="status">Loading…</p>`;
@@ -2115,11 +2115,12 @@ async function drawBases(host, key, run, caption, initialProbe, initialPhase, on
       }
       const allFreqs = [...b.frequencies_hz, ...overlays.flatMap(o => o.freqs)];
       const fLo = Math.min(...allFreqs), fHi = Math.max(...allFreqs);
-      const xlim2 = overlays.length ? [Math.min(20, fLo), Math.max(fHi * 1.25, 25)] : xlim;
+      const R = range();
+      const xlim2 = overlays.length ? [Math.min(20, fLo), Math.max(fHi * 1.25, 25)] : R.xlim;
       const xticks2 = overlays.length
-        ? logTicks(xlim2[0], xlim2[1]).filter(t => t <= fHi + 0.5) : xticks;
+        ? logTicks(xlim2[0], xlim2[1]).filter(t => t <= fHi + 0.5) : R.xticks;
       const band2 = overlays.length
-        ? (fLo > xlim2[0] + 0.5 ? [xlim2[0], fLo] : undefined) : bandOpt;
+        ? (fLo > xlim2[0] + 0.5 ? [xlim2[0], fLo] : undefined) : R.bandOpt;
       const pts = b.frequencies_hz.map((f, k) => [f, ex.spl_db[k]]);
       const overlayPts = overlays.flatMap(o => o.freqs.map((f, k) => [f, o.ex.spl_db[k]]));
       const ys = [...pts, ...overlayPts].map(p => p[1]).filter(v => v != null);
@@ -2183,6 +2184,7 @@ async function drawBases(host, key, run, caption, initialProbe, initialPhase, on
           `<p class="muted" style="font-size:0.78rem">unwrapped phase is not in this run; showing wrapped.</p>`);
       }
     });
+    drawLegend();
   };
   sel.addEventListener("change", () => { draw(); if (onProbe) onProbe(sel.value); });
   await draw();

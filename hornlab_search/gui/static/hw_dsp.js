@@ -730,6 +730,12 @@ function renderView(root, state, r, notice) {
       analog-prototype filter bank. The woofer (Pa per 2.83 V) and the horn (Pa per 1 m/s) sit on
       their own axes unless a validated ${tip("calibration_policy", "calibration record")} puts them
       in one basis.</p>
+    <p class="hint" role="status"><b>Mode: ${admitted
+      ? esc((labels || {}).calibration_quality ? `calibrated scenario (${(labels || {}).calibration_quality})` : "calibrated scenario")
+      : "RAW — mixed per-input basis"}</b>. ${
+      admitted
+        ? "Both branches share one declared basis; the sum is a model under that record's assumptions, not a measurement."
+        : "The two branches are never summed here. Filtered branches and the filter design are still inspectable; choosing a stored record on this page puts them in one basis."}</p>
     <div class="btn-row">
       <a class="btn btn-sm" href="${caseHref(key)}">← Back to the case</a>
       <span class="hint" role="status">Story step 7 · read the results.</span>
@@ -745,17 +751,17 @@ function renderView(root, state, r, notice) {
     ${r && r.ok === false && !channels.length
       ? errBanner("The preview is not ok; the per-channel curves are omitted. See the verdicts below.")
       : ""}
-    ${admissionHtml(admission, labels)}
-    ${calibrationHtml(state.catalogue, labels, admission)}
-    ${dsp ? controlsHtml(dsp)
-      : `<div class="alert warn" role="status">The payload carries no DSP point/ranges, so the controls
-         cannot be shown. See the verdicts below.</div>`}
-    ${presetsHtml(dsp)}
     ${channels.length ? phaseToggleHtml() + channelsHtml(channels, freqs)
       : `<section class="card"><h3>Per-channel filtered curves</h3>
          <div class="alert warn" role="status">No per-channel curves were returned for this case. The
            verdicts below are the server's.</div></section>`}
     ${totalHtml(total, labels)}
+    ${calibrationHtml(state.catalogue, labels, admission)}
+    ${dsp ? controlsHtml(dsp)
+      : `<div class="alert warn" role="status">The payload carries no DSP point/ranges, so the controls
+         cannot be shown. See the verdicts below.</div>`}
+    ${presetsHtml(dsp)}
+    ${admissionHtml(admission, labels)}
     ${verdictsHtml(verdicts)}
     ${lockedHtml(locked, dec, risk)}
     ${captionsHtml(captions)}

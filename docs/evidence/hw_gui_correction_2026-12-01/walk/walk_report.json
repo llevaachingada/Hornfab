@@ -1,0 +1,237 @@
+{
+  "base": "http://127.0.0.1:8799",
+  "runs": [
+    {
+      "name": "cases_list",
+      "route": "/#/hw/cases",
+      "marker": "case",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "cases_list.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 14564
+    },
+    {
+      "name": "screen_list",
+      "route": "/#/hw/screens",
+      "marker": "screen",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "screen_list.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 795
+    },
+    {
+      "name": "screen_detail",
+      "route": "/#/hw/screen/27616eedee09009f",
+      "marker": "shortlist",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "screen_detail.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 1939
+    },
+    {
+      "name": "screen_detail__768",
+      "route": "/#/hw/screen/27616eedee09009f",
+      "marker": "shortlist",
+      "width": 768,
+      "errors": [],
+      "screenshot": "screen_detail__768.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 1981
+    },
+    {
+      "name": "screen_detail__390",
+      "route": "/#/hw/screen/27616eedee09009f",
+      "marker": "shortlist",
+      "width": 390,
+      "errors": [],
+      "screenshot": "screen_detail__390.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 3346
+    },
+    {
+      "name": "case_hub_case1",
+      "route": "/#/hw/case/hf_assemblies_2026-12-01/20261201T054239Z-assembly-64500-dedea434",
+      "marker": "Workflow",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "case_hub_case1.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 4183
+    },
+    {
+      "name": "case_hub_case1__768",
+      "route": "/#/hw/case/hf_assemblies_2026-12-01/20261201T054239Z-assembly-64500-dedea434",
+      "marker": "Workflow",
+      "width": 768,
+      "errors": [],
+      "screenshot": "case_hub_case1__768.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 4183
+    },
+    {
+      "name": "case_hub_case1__390",
+      "route": "/#/hw/case/hf_assemblies_2026-12-01/20261201T054239Z-assembly-64500-dedea434",
+      "marker": "Workflow",
+      "width": 390,
+      "errors": [],
+      "screenshot": "case_hub_case1__390.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 4183
+    },
+    {
+      "name": "case_hub_case2",
+      "route": "/#/hw/case/hf_assemblies_2026-12-01/20261201T054733Z-assembly-64112-3be60c7e",
+      "marker": "Workflow",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "case_hub_case2.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 4084
+    },
+    {
+      "name": "case_hub_1122",
+      "route": "/#/hw/case/hf_overhang_2026-11-22/20261122T212531Z-assembly-21700-98b4310e",
+      "marker": "Workflow",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "case_hub_1122.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 3378
+    },
+    {
+      "name": "crossover_locked",
+      "route": "/#/hw/case/hf_assemblies_2026-12-01/20261201T054733Z-assembly-64112-3be60c7e/crossover",
+      "marker": "Channel calibration",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "crossover_locked.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 4584
+    },
+    {
+      "name": "crossover_locked__768",
+      "route": "/#/hw/case/hf_assemblies_2026-12-01/20261201T054733Z-assembly-64112-3be60c7e/crossover",
+      "marker": "Channel calibration",
+      "width": 768,
+      "errors": [],
+      "screenshot": "crossover_locked__768.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 4584
+    },
+    {
+      "name": "crossover_locked__390",
+      "route": "/#/hw/case/hf_assemblies_2026-12-01/20261201T054733Z-assembly-64112-3be60c7e/crossover",
+      "marker": "Channel calibration",
+      "width": 390,
+      "errors": [],
+      "screenshot": "crossover_locked__390.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 4584
+    },
+    {
+      "name": "crossover_calibrated",
+      "route": "/#/hw/case/hf_assemblies_2026-12-01/20261201T054239Z-assembly-64500-dedea434/crossover?cal=daab89fe92c07df5",
+      "marker": "Calibrated system sum",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "crossover_calibrated.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 5907
+    },
+    {
+      "name": "crossover_1122_cal",
+      "route": "/#/hw/case/hf_overhang_2026-11-22/20261122T212531Z-assembly-21700-98b4310e/crossover?cal=af2ea56b340db488",
+      "marker": "Calibrated system sum",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "crossover_1122_cal.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 5974
+    },
+    {
+      "name": "compare",
+      "route": "/#/hw/compare",
+      "marker": "System design compare",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "compare.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 7686
+    },
+    {
+      "name": "compare_studies_ok",
+      "route": "/#/hw/compare?study=system/crossover_study_2026-11-30/crossover_study_case-98b4310e.json&study=system/crossover_study_2026-11-30/crossover_study_case-7dee2536.json",
+      "marker": "Compatible: 2 reports",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "compare_studies_ok.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 8287
+    },
+    {
+      "name": "compare_studies_ok__768",
+      "route": "/#/hw/compare?study=system/crossover_study_2026-11-30/crossover_study_case-98b4310e.json&study=system/crossover_study_2026-11-30/crossover_study_case-7dee2536.json",
+      "marker": "Compatible: 2 reports",
+      "width": 768,
+      "errors": [],
+      "screenshot": "compare_studies_ok__768.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 8287
+    },
+    {
+      "name": "compare_studies_refused",
+      "route": "/#/hw/compare?study=system/crossover_study_2026-11-30/crossover_study_case-98b4310e.json&study=system/crossover_study_2026-11-30/crossover_study_case-dedea434.json",
+      "marker": "Not comparable as one ranking",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "compare_studies_refused.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 8413
+    },
+    {
+      "name": "readiness",
+      "route": "/#/hw/readiness",
+      "marker": "readiness",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "readiness.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 5957
+    },
+    {
+      "name": "home_designs",
+      "route": "/#/hw",
+      "marker": "Designs",
+      "width": 1440,
+      "errors": [],
+      "screenshot": "home_designs.png",
+      "marker_found": true,
+      "scroll_ok": true,
+      "text_len": 19024
+    }
+  ],
+  "failures": []
+}
