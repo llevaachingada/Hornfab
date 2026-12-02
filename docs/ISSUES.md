@@ -1,5 +1,9 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass: late research updates
+
+- DONE: late research claims and handoffs committed with `unreviewed` status preserved; no scope upgraded.
+- NOTE: source-edit freeze was posted at the start of the pass; late-arriving work is captured rather than discarded, but the owner should confirm the intended freeze boundary for the research lane.
 ## 2026-12-02 - integration pass: final PR tooling file
 
 - DONE: `.claude/settings.json` adopted with a project-relative interpreter path; no absolute machine path introduced.

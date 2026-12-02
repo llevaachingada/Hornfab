@@ -79,7 +79,7 @@ the header and Wilson intervals. The 30-case regression set is unchanged.
 doctor (after typed edges)   → ok; 31/31 edges checked (6 typed ok, 25 legacy textual,
                                 24 legacy ok, 1 derived correction); 0 errors, 0 warnings
 doctor --strict              → "strict": true, "warnings": []
-pytest (9 research modules)  → 207 passed, exit 0, -p no:cacheprovider (BLAS caps set)
+pytest (9 research modules)  → 208 passed, exit 0, -p no:cacheprovider (BLAS caps set)
 link check (docs/knowledge + docs/research) → checked 131 relative links; broken=0; exit 0
 fresh HEAD archive extract    → 7081 files; build --source-mode head ok; pinned query ok
 fresh-tree --json query       → no crash after _packet_jsonable fix

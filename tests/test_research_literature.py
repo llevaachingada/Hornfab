@@ -819,3 +819,19 @@ def test_v2_edge_with_a_legacy_holds_block_keeps_its_textual_check(tmp_path):
                       "check_strength": "textual"}
     _write_bridge(root, [edge])
     assert "bridge_holds_mismatch" in _error_kinds(L.doctor(root))
+
+
+def test_packet_jsonable_coerces_yaml_bool_keys_without_mutating_the_packet():
+    """YAML 1.1 reads `on:` as True; a rendered packet must still sort keys and stay intact.
+
+    Regression for the fresh-tree `--json` crash: `review: {by: parent, on: <date>, level: ...}`
+    made `json.dumps(result, sort_keys=True)` raise TypeError on mixed bool/str keys.
+    """
+    packet = {"review": {"by": "parent", True: "2026-12-01", "level": "unchecked"},
+              "items": [{"on": 1}]}
+    rendered = L._packet_jsonable(packet)
+    assert set(rendered["review"]) == {"by", "True", "level"}
+    assert rendered["review"]["True"] == "2026-12-01"
+    assert rendered["items"][0]["on"] == 1
+    json.dumps(rendered, sort_keys=True)  # previously raised TypeError
+    assert set(packet["review"]) == {"by", True, "level"}  # the source packet is untouched

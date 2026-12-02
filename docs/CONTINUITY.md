@@ -1,5 +1,9 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass: late research-lane updates
+
+- Captured research-lane updates that landed while the integration was in progress: claims KH-042/KH-043 (both explicitly `status: unreviewed`), HF16K WP3/senior-cycle handoff corrections, the research-basis validation handoff, two HF16K evidence comparison files, an INDEX/CATALOG pointer refresh and three added literature tests. They are committed as research material, not as validated production claims.
+- These arrived after the source-edit freeze notice; no history was rewritten and no test was loosened. Any further concurrent edits remain in the working tree and will be listed explicitly in the final state.
 ## 2026-12-02 - integration pass: last unique PR tooling file
 
 - Adopted the final unique file from the green-CI tooling PRs: `.claude/settings.json` (SessionStart `repo_health.py` hook). The PR's hard-coded `C:/Users/hunte/...` interpreter path was replaced with `${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe` so the hook is not machine-dependent. With this, PR #78's unique work is fully present on this branch.

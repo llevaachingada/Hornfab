@@ -23,7 +23,7 @@ response, the realised geometry, the uncertainty, the remaining blockers and the
 | WP0 evidence correct + replay | **done** (one invalid bracket found and corrected) | `docs/evidence/hf16k_wp0_bracket_2026-12-01/` |
 | WP1 loading consequences | **first pass done** | `docs/evidence/hf16k_wp1_loading_2026-12-01/` |
 | WP2 geometric freedom (kernel + family) | **implemented** (v4 kernel + registered family, parity tested) | `docs/evidence/hf16k_wp2_v4_kernel_2026-12-01/` |
-| WP3 bounded solves | **pre-registered**, waits on WP2 | sec. 7 |
+| WP3 bounded solves | **done** (7 arms, night `hf16k_wp3_b1_2026-12-01`) | `docs/evidence/hf16k_wp3_v4_2026-12-01/` |
 | WP4 realistic HF source | not started (needs the radial + angular basis) | - |
 | WP5 optimization | **blocked** (needs WP2-WP4 authority) | - |
 
@@ -121,6 +121,24 @@ Total new solves: 5-8 at ~2.5 min each plus one alpha +1 per surviving arm (brac
 identical to the existing 4-16 kHz grid; dense 300-8000 only for the survivor. Mesh-convergence and frequency-density
 checks are separate from acoustic comparison; narrow features get adaptive refinement only where the existing evidence
 names them (9.5-12 kHz, 6-7 kHz V dip).
+
+## 7b. WP3 outcome (measured)
+
+| arm | 4-16 missH / missV | 8-12.7 (Hmin) | 12.7-16 (Hmin) |
+|---|---|---|---|
+| **control p60** | **2.5 / 1.8** | **0.0 (70.5)** | **13.7 (51.8)** |
+| pos_early | 5.0 / 2.5 | 5.7 (53.9) | 18.6 (36.6) |
+| v2 | 2.7 / 2.2 | 0.0 (72.8) | 13.0 (53.8) |
+| v4 | 3.0 / 3.9 | 0.3 (73.8) | 12.9 (53.7) |
+| v6 | 4.0 / 5.9 | 1.7 (73.0) | 13.6 (52.0) |
+| v4 cv0.5 | 3.2 / 3.2 | 0.0 (72.4) | 13.3 (53.7) |
+| v4 cv1.0 | 3.3 / 3.2 | 0.0 (72.0) | 13.1 (53.9) |
+
+1. **Position dominates at fixed depth** (KH-042): an early waist costs 5.7 deg of 8-12.7 kHz H and 5 deg of the top band.
+2. **The downstream V lever trades V for H** (KH-043): +2/+4/+6 mm widens H but degrades V monotonically; area
+   compensation recovers V (cv 1.0 gives the best 8-12.7 V miss, 0.5) but not the corridor.
+3. **No WP3 arm beats the control**; p65/p60 remain the provisional finalists. The window is best used at low dose for
+   the top band, not as an H-widening device.
 
 ## 8. Recommendation
 

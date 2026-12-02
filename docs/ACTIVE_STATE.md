@@ -38,8 +38,10 @@ git log --oneline -5; git status --porcelain
   Goal 80x50 CD to 16 kHz in 400x340x300; Tracks A-D concurrent; shape rules are diagnostics (V5gd family). Track D
   closed (flat-cap artefact, KH-028); Track B depth exhausted, position untested; Track C `c5_p65h25` is the lead, and
   the Psi01 bracket bounds the robust H claim at 10.7 kHz (WP0: p65 4-10.7 kHz moves < 1.1 deg at a01 = 0.2; 12.7-16 kHz
-  spans 44-64 deg). WP1: the pinch buys +2.4 dB output at 1-2 kHz and costs a 3.3 dB tilt into 2-4 kHz. Next task is WP2
-  (versioned kernel + family, neutral parity), then the 8-arm WP3 registration.
+  spans 44-64 deg). WP1: the pinch buys +2.4 dB output at 1-2 kHz and costs a 3.3 dB tilt into 2-4 kHz. WP2 landed (v4 kernel + `directional_parent_v4`, exact neutral parity; D-1 policy proven inert against shell
+  clearance, KH-041) and the 7-arm WP3 night ran: no arm beats the p60 control (position dominates at fixed depth,
+  KH-042; the downstream V lever trades V for H, KH-043). Next: use the window at low dose for the top band, or
+  change the shell construction before revisiting D-1.
 
 - **ATH reference benchmark (2026-12-01):** handoff
   `docs/research/typologies/ath_reference_benchmark_2026-11-30/notes/HANDOFF_2026-12-01.md`; report
