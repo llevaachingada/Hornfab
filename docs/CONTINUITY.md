@@ -1,5 +1,10 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass 3/5: blind retrieval runner wired to the frozen key
+
+- `tools/agent/research_retrieval_bench.py` gains split-aware intake (`development`, `validation_seen`, `pilot_unseen`, `confirmatory`), rejects a split the loaded gold file does not declare, and pins the blind v1 pair to the committed bytes (`eda31762…1412f`, `4e28ea12…9ea2`) so an accidental re-freeze is loud. Provisional floors are reported, not silently changed; small denominators are labelled "consistent with", never a demonstration. The 30-case regression gold set and its CLI remain unchanged.
+- `tests/agent_bench/test_research_blind_harness.py` (130 lines) covers intake, pin enforcement, split refusal, bucket/route behaviour and the small-denominator rule with synthetic data. No solver, GPU or real run directory is touched.
+- Tests (pinned interpreter, thread caps): `.venv\Scripts\python.exe -m pytest -p no:cacheprovider -q tests/agent_bench/test_research_blind_harness.py` -> `10 passed`, exit 0; `…-q tests/test_research_retrieval_bench.py` -> `40 passed`, exit 0. No pilot or confirmatory blind run was executed: the key stays unrun by design.
 ## 2026-12-02 - integration pass 2/5: reconcile green-CI agent tooling and skill mirrors
 
 - Reconciled the four previously unmerged agent-tooling commits (`5407ef3c`, `24e5732b`, `a61c552b`, `af910ad5`, PR #78 head `af910ad5`, green `docs`+`test` checks) into this branch as ONE conventional commit instead of blindly merging the stale PR: CI installs the pinned mesher fork + botorch extras and system GL libraries, runs `sync_skills --check`, and gates machine-local data with environment markers; new `tools/agent/{git_gate,repo_health,sync_skills}.py`, `.githooks/`, `tests/test_agent_tooling.py` and the OpenCode 1.17 JSON `raw_decode` fix in `ping_agents.py`. `PR #79` contains the same four commits plus this branch's older history and is CI-red; `PR #78` is its green subset.

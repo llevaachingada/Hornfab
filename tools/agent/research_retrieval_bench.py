@@ -105,6 +105,7 @@ Run::
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -112,10 +113,36 @@ import sqlite3
 import sys
 import time
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 GOLD = REPO / "tests" / "agent_bench" / "research_retrieval.yaml"
+
+#: Splits the tool knows. The first two belong to the 30-case regression gold set, the last two to
+#: a frozen blind set (see tests/agent_bench/research_blind_v1.*). A split that the loaded file does
+#: not declare is rejected, so ``--split pilot_unseen`` against the regression set cannot silently
+#: score zero cases.
+SPLIT_NAMES = ("development", "validation_seen", "pilot_unseen", "confirmatory")
+SPLIT_CHOICES = ("all",) + SPLIT_NAMES
+
+#: Frozen blind v1 pair from the evaluator handoff. The generic gate is a hash equality between the
+#: paired qrels and the YAML; these pins additionally make an accidental edit of the v1 files loud
+#: even if someone regenerates the qrels to match. A new blind version does not inherit these pins.
+PINNED_BLIND_V1 = {
+    "cases": "research_blind_v1.yaml",
+    "yaml_sha256": "eda3176201cfa8f00dd7e5ea5e22499a4056dc145fd70311cf202fe4af61412f",
+    "qrels_sha256": "4e28ea1229a306c1e9aaa5360ccf6091df9a7cad4917277043a1cd09a5749ea2",
+}
+
+#: Pre-declared provisional floors copied from the blind README. They are reported, never silently
+#: changed, and never converted into a pass claim when the denominator is small.
+BLIND_FLOORS = {
+    "required_source_recall_at_5": 0.90,
+    "applicability": 0.95,
+}
+#: Below this many cases a ratio is "consistent with" a floor, never a demonstration of it.
+SMALL_DENOMINATOR = 10
 
 ARMS = ("rg_skill", "bm25_passage", "exact_route_evidence")
 LAYER_ARM = "exact_route_evidence"
@@ -211,8 +238,22 @@ def load_gold(path: Path = GOLD) -> dict:
     return spec
 
 
+def split_names(spec: dict) -> list[str]:
+    """Splits actually declared by the loaded file, in canonical order."""
+    return [name for name in SPLIT_NAMES if spec.get(name)]
+
+
 def gold_cases(spec: dict, split: str = "all") -> list[dict]:
-    wanted = ("development", "validation_seen") if split == "all" else (split,)
+    present = split_names(spec)
+    if split == "all":
+        wanted = tuple(present)
+    elif split in present:
+        wanted = (split,)
+    else:
+        raise SystemExit(
+            f"split {split!r} is not declared by this gold file; declared splits: "
+            f"{', '.join(present) or '(none)'}"
+        )
     cases: list[dict] = []
     for name in wanted:
         for case in spec.get(name) or []:
@@ -220,6 +261,175 @@ def gold_cases(spec: dict, split: str = "all") -> list[dict]:
             item["split"] = name
             cases.append(item)
     return cases
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def blind_qrels_path(cases_path: Path) -> Path:
+    """Paired machine key for a blind set: ``<stem>.qrels.json`` beside the YAML."""
+    return cases_path.with_name(cases_path.stem + ".qrels.json")
+
+
+def is_blind_cases(cases_path: Path) -> bool:
+    """A blind set is a ``*_v1`` case file (or any file with a paired qrels).
+
+    The name test is the contract from the brief; the qrels test keeps a renamed copy honest. The
+    default regression file matches neither and keeps its old code path.
+    """
+    if cases_path.resolve() == GOLD.resolve():
+        return False
+    if cases_path.stem.endswith("_v1"):
+        return True
+    return blind_qrels_path(cases_path).is_file()
+
+
+def pilot_state_path(cases_path: Path) -> Path:
+    """Durable pilot-run state beside the case file (never auto-cleared)."""
+    return cases_path.with_name(cases_path.stem + ".runs.json")
+
+
+def verify_blind_qrels(cases_path: Path) -> dict:
+    """Load and verify the paired qrels. Hard-fail (SystemExit) on any mismatch.
+
+    Two checks, both hard:
+      1. ``qrels["source_cases_sha256"]`` must equal the current sha256 of the YAML. A regenerated
+         qrels that matches a hand-edited YAML passes this check, so
+      2. the v1 pair is additionally pinned by file hash. Editing either frozen file is loud even if
+         the qrels is regenerated to match.
+    """
+    qrels_path = blind_qrels_path(cases_path)
+    if not qrels_path.is_file():
+        raise SystemExit(
+            f"blind case file {cases_path.name} has no paired machine key at {qrels_path}; "
+            "refusing to run a blind set without its qrels"
+        )
+    try:
+        qrels = json.loads(qrels_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"cannot read blind qrels {qrels_path}: {exc}")
+    if not isinstance(qrels, dict):
+        raise SystemExit(f"blind qrels is not a mapping: {qrels_path}")
+
+    actual_yaml = sha256_file(cases_path)
+    declared = str(qrels.get("source_cases_sha256") or "")
+    if declared != actual_yaml:
+        raise SystemExit(
+            "blind hash gate FAILED: qrels source_cases_sha256 does not match the case file.\n"
+            f"  cases: {posix(cases_path)}\n"
+            f"  qrels: {posix(qrels_path)}\n"
+            f"  qrels says: {declared or '(missing)'}\n"
+            f"  actual:     {actual_yaml}\n"
+            "The case set was edited after its machine key was frozen. Re-author a new frozen "
+            "version; do not regenerate the key to match an edit."
+        )
+
+    pin = PINNED_BLIND_V1
+    if cases_path.name == pin["cases"]:
+        actual_qrels = sha256_file(qrels_path)
+        if actual_yaml != pin["yaml_sha256"] or actual_qrels != pin["qrels_sha256"]:
+            raise SystemExit(
+                "blind hash gate FAILED: the frozen v1 pair no longer matches its pinned hashes.\n"
+                f"  cases sha256: {actual_yaml} (pinned {pin['yaml_sha256']})\n"
+                f"  qrels sha256: {actual_qrels} (pinned {pin['qrels_sha256']})\n"
+                "Restore the frozen files or publish a new versioned set."
+            )
+
+    qrels["_qrels_path"] = posix(qrels_path)
+    qrels["_qrels_sha256"] = sha256_file(qrels_path)
+    qrels["_cases_sha256"] = actual_yaml
+    return qrels
+
+
+def load_bench(cases_path: Path, split: str = "all") -> dict:
+    """Load one benchmark file, verify a blind pair when present, and select its cases.
+
+    Returns ``{spec, cases, blind, qrels, split}``. Raised ``SystemExit`` is the CLI's error path;
+    the unit test calls this directly and asserts the refusal.
+    """
+    try:
+        spec = load_gold(cases_path)
+    except SystemExit:
+        raise
+    except Exception as exc:  # noqa: BLE001 - yaml/file errors
+        raise SystemExit(f"cannot read case file {posix(cases_path)}: {type(exc).__name__}: {exc}")
+
+    blind = is_blind_cases(cases_path)
+    qrels = verify_blind_qrels(cases_path) if blind else None
+    cases = gold_cases(spec, split)
+    if not cases:
+        raise SystemExit(f"no cases selected from {posix(cases_path)} for split={split!r}")
+    if blind and qrels is not None:
+        keyed = {str(c.get("id")) for c in qrels.get("cases") or []}
+        selected = {str(c["id"]) for c in cases}
+        unknown = sorted(selected - keyed)
+        if unknown:
+            raise SystemExit(
+                f"blind qrels has no key for case id(s) in {posix(cases_path)}: {unknown}"
+            )
+    return {"spec": spec, "cases": cases, "blind": blind, "qrels": qrels, "split": split,
+            "cases_path": posix(cases_path)}
+
+
+def load_run_state(state_path: Path) -> dict:
+    if not state_path.is_file():
+        return {}
+    try:
+        data = json.loads(state_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        # A corrupt state file must NOT be treated as "never ran": that would silently re-open the
+        # pilot. Fail closed instead.
+        raise SystemExit(f"pilot state file is unreadable ({posix(state_path)}); refusing to guess")
+    return data if isinstance(data, dict) else {}
+
+
+def pilot_guard_reason(state: dict, split: str, acknowledge_tuned: bool) -> str | None:
+    """Return a refusal message when a burned pilot is about to be re-run."""
+    if split not in ("pilot_unseen", "all"):
+        return None
+    if not state.get("pilot_executed"):
+        return None
+    if acknowledge_tuned:
+        return None
+    runs = state.get("runs") or []
+    last = (runs[-1] if runs else {}).get("at") or "unknown time"
+    return (
+        "pilot split was already executed (last run: "
+        f"{last}). Re-running pilot_unseen as blind after a pilot run is not allowed: the split is "
+        "burned if any tuning followed it. Pass --acknowledge-tuned to run it again for regression "
+        "only; the result is not unseen-set evidence."
+    )
+
+
+def record_pilot_execution(state_path: Path, split: str, acknowledge_tuned: bool) -> dict:
+    """Persist that the pilot started. Written before the cases run, never auto-cleared."""
+    state = load_run_state(state_path)
+    runs = list(state.get("runs") or [])
+    runs.append({
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "split": split,
+        "acknowledged_tuned": bool(acknowledge_tuned),
+    })
+    state.update({
+        "schema": "hornfab-research-retrieval-blind-runs-v1",
+        "pilot_executed": True,
+        "note": (
+            "Durable pilot-run marker. It is never cleared automatically. If any implementation "
+            "tuning followed a pilot run, that split is burned as blind evidence; --acknowledge-tuned "
+            "only permits a regression re-run."
+        ),
+        "runs": runs,
+    })
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = state_path.with_suffix(state_path.suffix + ".tmp")
+    tmp.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(state_path)
+    return state
 
 
 def load_layer():
@@ -873,6 +1083,185 @@ def aggregate(rows: list[dict], arms=ARMS) -> dict:
     return out
 
 
+def wilson_interval(numerator: float, denominator: float, z: float = 1.96) -> dict | None:
+    """Wilson score 95 % interval for a binomial proportion. None when denominator is 0."""
+    if not denominator:
+        return None
+    p = float(numerator) / float(denominator)
+    denom = 1.0 + z * z / denominator
+    centre = (p + z * z / (2.0 * denominator)) / denom
+    half = (z * math.sqrt(p * (1.0 - p) / denominator
+                          + z * z / (4.0 * denominator * denominator)) / denom)
+    return {
+        "low": round(max(0.0, centre - half), 4),
+        "high": round(min(1.0, centre + half), 4),
+        "z": z,
+    }
+
+
+def per_case_failures(cases: list[dict], rows: list[dict]) -> list[dict]:
+    """Every non-aggregate miss, one record per case/arm/evidence class.
+
+    This exists so a failure can never be visible only as a ratio: each record names the case, the
+    split, the category, the arm, the reason and the evidence class the key was testing.
+    """
+    out: list[dict] = []
+    by_id = {row["id"]: row for row in rows}
+    for case in cases:
+        row = by_id.get(case["id"])
+        if row is None:
+            out.append({
+                "case_id": case["id"], "split": case.get("split"),
+                "category": case.get("category"), "arm": None,
+                "reason": "case_not_scored", "evidence_class": "case",
+                "detail": "no row produced for this case",
+            })
+            continue
+        required = row.get("required_paths") or []
+        for arm in ARMS:
+            entry = row["arms"].get(arm) or {}
+            base = {
+                "case_id": row["id"], "split": row.get("split"),
+                "category": row.get("category"), "arm": arm,
+            }
+            if entry.get("status") != "ok":
+                out.append({**base, "reason": "arm_unavailable",
+                            "evidence_class": "arm",
+                            "detail": entry.get("reason") or entry.get("status")})
+                continue
+            if required:
+                got = set(entry.get("top_k") or [])
+                missing = [p for p in required if p not in got]
+                if missing:
+                    out.append({**base, "reason": "missing_path",
+                                "evidence_class": "required_path", "detail": missing})
+            if entry.get("misplaced_ids"):
+                out.append({**base, "reason": "misplaced_required_id",
+                            "evidence_class": "required_source_id",
+                            "detail": entry["misplaced_ids"]})
+            if entry.get("missing_required_ids"):
+                out.append({**base, "reason": "missing_required_id",
+                            "evidence_class": "required_source_id",
+                            "detail": entry["missing_required_ids"]})
+            if entry.get("contrary_completeness") is not None \
+                    and entry["contrary_completeness"] < 1.0:
+                out.append({**base, "reason": "missing_contrary_id",
+                            "evidence_class": "required_contrary_id",
+                            "detail": {"completeness": entry["contrary_completeness"]}})
+            if entry.get("misleading"):
+                out.append({**base, "reason": "forbidden_id_presented",
+                            "evidence_class": "forbidden_source_id",
+                            "detail": "a declared forbidden id was presented as an answer"})
+            if entry.get("abstention_correct") is False:
+                out.append({**base, "reason": "abstention_contract_failed",
+                            "evidence_class": "abstention",
+                            "detail": {
+                                "explicit": entry.get("abstention_explicit"),
+                                "answer_records": entry.get("abstention_answer_records"),
+                                "stray_records": entry.get("abstention_stray_records"),
+                            }})
+            if entry.get("negative_control_clean") is False:
+                out.append({**base, "reason": "negative_control_dirty",
+                            "evidence_class": "negative_control",
+                            "detail": entry.get("top_k")})
+            if entry.get("out_of_corpus_correct") is False:
+                out.append({**base, "reason": "out_of_corpus_not_flagged",
+                            "evidence_class": "out_of_corpus",
+                            "detail": entry.get("top_k")})
+            if entry.get("gap_reported") is False:
+                out.append({**base, "reason": "gap_not_reported",
+                            "evidence_class": "expected_gap",
+                            "detail": row.get("expected_gap")})
+    return out
+
+
+def required_source_recall(cases: list[dict], rows: list[dict]) -> dict:
+    """Per-id recall for the layer arm over cases that declare ``required_source_ids``."""
+    by_id = {row["id"]: row for row in rows}
+    num = 0
+    den = 0
+    detail: list[dict] = []
+    for case in cases:
+        required = [str(i) for i in case.get("required_source_ids") or []]
+        if not required:
+            continue
+        row = by_id.get(case["id"])
+        entry = (row or {}).get("arms", {}).get(LAYER_ARM) or {}
+        if entry.get("status") != "ok":
+            detail.append({"case_id": case["id"], "resolved": 0, "required": len(required),
+                           "reason": "arm unavailable"})
+            den += len(required)
+            continue
+        answer = set(entry.get("answer_ids") or [])
+        resolved = [i for i in required if i in answer]
+        num += len(resolved)
+        den += len(required)
+        if len(resolved) != len(required):
+            detail.append({"case_id": case["id"], "resolved": len(resolved),
+                           "required": len(required),
+                           "missing": [i for i in required if i not in answer]})
+    return {"numerator": num, "denominator": den,
+            "ratio": (num / den) if den else None,
+            "wilson95": wilson_interval(num, den),
+            "cases": detail}
+
+
+def blind_report(cases: list[dict], rows: list[dict], agg: dict) -> dict:
+    """Blind-only thresholds, Wilson intervals and small-denominator guards."""
+    src = required_source_recall(cases, rows)
+    abst = agg.get(LAYER_ARM, {}).get("abstention_correct") or {}
+    human = [c for c in cases if c.get("adjudication") == "human"]
+    leaks = agg.get(LAYER_ARM, {}).get("misleading") or {}
+    small = src["denominator"] < SMALL_DENOMINATOR
+    meets = (src["ratio"] is not None
+             and src["ratio"] >= BLIND_FLOORS["required_source_recall_at_5"]
+             and not (leaks.get("numerator") or 0))
+    if src["denominator"] == 0:
+        claim = "no claim: no required-source cases"
+    elif small:
+        claim = ("no pass claim: denominator below "
+                 f"{SMALL_DENOMINATOR} (consistent with the floor, not demonstrated)")
+    elif meets:
+        claim = "consistent with the predeclared floor at this denominator"
+    else:
+        claim = "below the predeclared floor"
+    return {
+        "floors_provisional": dict(BLIND_FLOORS),
+        "small_denominator_rule": (
+            f"no pass claim when a denominator is below {SMALL_DENOMINATOR}; report "
+            "numerator/denominator with the Wilson interval, never a bare percentage"),
+        "required_source_recall_at_5": src,
+        "abstention_correct": {
+            "numerator": abst.get("numerator"),
+            "denominator": abst.get("denominator"),
+            "ratio": abst.get("ratio"),
+            "wilson95": wilson_interval(abst.get("numerator") or 0,
+                                        abst.get("denominator") or 0),
+        },
+        "applicability": {
+            "scored": False,
+            "reason": "applicability/forbidden-conclusion cases are human-adjudicated and are not "
+                      "mechanically graded by this harness",
+            "human_adjudicated_cases": len(human),
+            "floor_provisional": BLIND_FLOORS["applicability"],
+        },
+        "leaks": {"numerator": leaks.get("numerator"), "denominator": leaks.get("denominator")},
+        "pass_claim": claim,
+    }
+
+
+def attach_wilson(agg: dict) -> dict:
+    """Add Wilson 95 % intervals to the rate cells a blind report quotes."""
+    for arm in ARMS:
+        for key in ("recall_at_k", "abstention_correct", "hit_at_k"):
+            cell = agg.get(arm, {}).get(key)
+            if not isinstance(cell, dict):
+                continue
+            cell["wilson95"] = wilson_interval(cell.get("numerator") or 0,
+                                               cell.get("denominator") or 0)
+    return agg
+
+
 # --------------------------------------------------------------------------- failure semantics
 
 
@@ -1043,15 +1432,42 @@ def failures(cases: list[dict], rows: list[dict], arm_health: dict, allow_unavai
 
 
 def render_text(spec: dict, rows: list[dict], agg: dict, arm_health: dict, reasons: list[str],
-                layer_index: dict | None = None) -> str:
+                layer_index: dict | None = None, split: str = "all",
+                blind: dict | None = None) -> str:
     lines: list[str] = []
     k = spec.get("top_k", 5)
     lines.append(f"research-retrieval bench — {len(rows)} questions, top-{k}, corpus="
                  f"{', '.join(spec.get('corpus_roots') or [])}")
-    lines.append("  arm C (exact_route_evidence) is the layer under test; A/B are lexical baselines.")
-    lines.append("  splits: development + validation_seen are contract/regression cases, NOT a blind")
-    lines.append("          held-out set: arm C was changed in response to their failures, so no")
-    lines.append("          generalisation claim may be made from these numbers.")
+    lines.append(f"  split: {split}")
+    if blind is None:
+        lines.append("  arm C (exact_route_evidence) is the layer under test; A/B are lexical baselines.")
+        lines.append("  splits: development + validation_seen are contract/regression cases, NOT a blind")
+        lines.append("          held-out set: arm C was changed in response to their failures, so no")
+        lines.append("          generalisation claim may be made from these numbers.")
+    else:
+        lines.append("  BLIND SET (hash-gated against its qrels). Arm C is the layer under test;")
+        lines.append("  A/B are lexical baselines. Metrics are retrieval-only and do not grade prose.")
+        src = blind["required_source_recall_at_5"]
+        lines.append(f"  required-source recall@k (layer): {src['numerator']}/{src['denominator']}"
+                     f"  ratio={src['ratio']}"
+                     + (f"  Wilson95={src['wilson95']['low']}–{src['wilson95']['high']}"
+                        if src["wilson95"] else ""))
+        abst = blind["abstention_correct"]
+        lines.append(f"  abstention_correct (layer):       {abst['numerator']}/{abst['denominator']}"
+                     f"  ratio={abst['ratio']}"
+                     + (f"  Wilson95={abst['wilson95']['low']}–{abst['wilson95']['high']}"
+                        if abst["wilson95"] else ""))
+        lines.append(f"  provisional floors (README, not changed here): "
+                     f"source recall >= {blind['floors_provisional']['required_source_recall_at_5']}, "
+                     f"applicability >= {blind['floors_provisional']['applicability']}")
+        lines.append(f"  uncertainty: {blind['small_denominator_rule']}.")
+        lines.append(f"  pass claim: {blind['pass_claim']}")
+        if blind["applicability"]["scored"] is False:
+            lines.append(f"  applicability: NOT mechanically scored; "
+                         f"{blind['applicability']['human_adjudicated_cases']} human-adjudicated "
+                         "case(s) require a second agent.")
+        lines.append("  This run does not execute the confirmatory split unless selected; the pilot")
+        lines.append("  split is burned after any tuning (see --acknowledge-tuned).")
     lines.append("  cost: payload_bytes/payload_tokens_est are per-arm payload diagnostics over")
     lines.append("        different payload kinds (matched lines / one passage / the JSON packet);")
     lines.append("        query_call_ms times unequal work (A's index build is outside its timer, C's")
@@ -1114,9 +1530,14 @@ def render_text(spec: dict, rows: list[dict], agg: dict, arm_health: dict, reaso
 
 
 def run(spec: dict, *, show_json: bool = False, split: str = "all", top_k: int | None = None,
-        allow_unavailable: bool = False, dates: bool = False, layer_db: Path | None = None) -> int:
+        allow_unavailable: bool = False, dates: bool = False, layer_db: Path | None = None,
+        bench: dict | None = None) -> int:
     k = int(top_k or spec.get("top_k") or 5)
-    cases = gold_cases(spec, split)
+    if bench is None:
+        bench = {"spec": spec, "cases": gold_cases(spec, split), "blind": False,
+                 "qrels": None, "split": split}
+    cases = bench["cases"]
+    is_blind = bool(bench.get("blind"))
 
     layer, layer_error = load_layer()
     files, corpus_source = corpus_files(REPO, layer)
@@ -1166,21 +1587,43 @@ def run(spec: dict, *, show_json: bool = False, split: str = "all", top_k: int |
     }
 
     agg = aggregate(rows)
+    blind_info = None
+    if is_blind:
+        agg = attach_wilson(agg)
+        blind_info = blind_report(cases, rows, agg)
     per_split = {
         name: aggregate([r for r in rows if r["split"] == name])
-        for name in ("development", "validation_seen")
+        for name in split_names(spec)
         if any(r["split"] == name for r in rows)
     }
     reasons = failures(cases, rows, arm_health, allow_unavailable=allow_unavailable,
                        layer_index=layer_index)
     if dates:
-        reasons = reasons + check_dates(spec, cases)
+        if is_blind:
+            print("note: --check-dates applies to the regression set's path_commits table; "
+                  "skipped for the blind set", file=sys.stderr)
+        else:
+            reasons = reasons + check_dates(spec, cases)
+
+    case_failures = per_case_failures(cases, rows)
+    if is_blind:
+        blind_block = {
+            "cases": posix(Path(bench.get("cases_path") or GOLD)),
+            "cases_sha256": (bench.get("qrels") or {}).get("_cases_sha256"),
+            "qrels": (bench.get("qrels") or {}).get("_qrels_path"),
+            "qrels_sha256": (bench.get("qrels") or {}).get("_qrels_sha256"),
+            "hash_gate": "passed",
+            "thresholds": blind_info,
+        }
+    else:
+        blind_block = None
 
     header = {
         "schema": spec.get("schema"),
         "frozen_on": str(spec.get("frozen_on")) if spec.get("frozen_on") else None,
         "top_k": k,
         "split": split,
+        "blind": blind_block,
         "layer_under_test": LAYER_ARM,
         "layer_index": layer_index,
         "corpus": {"roots": spec.get("corpus_roots"), "files": len(index.files),
@@ -1188,26 +1631,35 @@ def run(spec: dict, *, show_json: bool = False, split: str = "all", top_k: int |
         "arms": {arm: dict(arm_health[arm]) for arm in ARMS},
         "aggregate": agg,
         "per_split": per_split,
+        "per_case_failures": case_failures,
         "failures": reasons,
         "caveat": (
-            "n=30 (12 development, 18 validation_seen), evaluator-authored gold keys, no live "
-            "model. development + validation_seen are contract/regression cases, NOT a blind "
-            "held-out set: arm C was changed in response to their failures, so no generalisation "
-            "claim may be made from them; a fresh, frozen, blinded set is required first. Retrieval "
-            "metrics only. scope_anchor_hit_at_k is anchor retrieval and duplicates path hit@k -- "
-            "it is NOT scope correctness, which needs a structured applicability verdict or human "
-            "grading. payload_bytes/payload_tokens_est are per-arm payload diagnostics over "
-            "different payload kinds (matched lines / one passage body / the JSON packet) and "
+            ("BLIND SET, hash-gated. Retrieval metrics only; no model, no prose grading. "
+             "Applicability/forbidden-conclusion cases are human-adjudicated and are not "
+             "mechanically scored. Predeclared floors are provisional; no pass claim is made when a "
+             "denominator is below "
+             f"{SMALL_DENOMINATOR}. " if is_blind else
+             "n=30 (12 development, 18 validation_seen), evaluator-authored gold keys, no live "
+             "model. development + validation_seen are contract/regression cases, NOT a blind "
+             "held-out set: arm C was changed in response to their failures, so no generalisation "
+             "claim may be made from them; a fresh, frozen, blinded set is required first. ")
+            + "Retrieval metrics only. scope_anchor_hit_at_k is anchor retrieval and duplicates path "
+            "hit@k -- it is NOT scope correctness, which needs a structured applicability verdict "
+            "or human grading. payload_bytes/payload_tokens_est are per-arm payload diagnostics "
+            "over different payload kinds (matched lines / one passage body / the JSON packet) and "
             "query_call_ms times unequal work (A outside the timer, C inside), so no cross-arm "
-            "cost or latency ranking may be drawn. Report numerators with denominators; no "
-            "confidence interval exists at this sample size."),
+            "cost or latency ranking may be drawn. Report numerators with denominators"
+            + ("; small denominators carry Wilson intervals, not a pass claim." if is_blind
+               else "; no confidence interval exists at this sample size.")
+        ),
         "rows": rows,
     }
 
     if show_json:
         print(json.dumps(header, indent=1, ensure_ascii=False))
     else:
-        print(render_text(spec, rows, agg, arm_health, reasons, layer_index))
+        print(render_text(spec, rows, agg, arm_health, reasons, layer_index, split=split,
+                          blind=blind_info))
 
     if reasons:
         if not show_json:
@@ -1220,30 +1672,54 @@ def run(spec: dict, *, show_json: bool = False, split: str = "all", top_k: int |
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--json", action="store_true", help="print the full JSON report")
-    ap.add_argument("--split", default="all", choices=("all", "development", "validation_seen"),
+    ap.add_argument("--cases", default=str(GOLD),
+                    help="case file to run (default: the 30-case regression set). A *_v1 blind "
+                         "set must sit beside its paired <stem>.qrels.json machine key.")
+    ap.add_argument("--split", default="all", choices=SPLIT_CHOICES,
                     help="which split to run; validation_seen is a post-fix regression set, not a "
-                         "blind held-out set")
+                         "blind held-out set. pilot_unseen / confirmatory exist only in a blind set")
     ap.add_argument("--top-k", type=int, default=None)
     ap.add_argument("--allow-unavailable", action="store_true",
                     help="do not fail when an arm's prerequisites exist but the arm is broken "
-                         "(use while a concurrent lane rewrites the layer)")
+                    "(use while a concurrent lane rewrites the layer)")
     ap.add_argument("--check-dates", action="store_true",
                     help="re-verify the recorded commit dates of required paths against git")
     ap.add_argument("--db", default=None,
                     help="pin the literature index the layer arm reads (default: the layer picks "
                          "the newest under cache/research_index). Does not write anything.")
+    ap.add_argument("--acknowledge-tuned", action="store_true",
+                    help="permit a re-run of pilot_unseen after a pilot run; the result is "
+                         "regression evidence, not unseen-set evidence")
     args = ap.parse_args(argv)
+
+    cases_path = Path(args.cases)
     try:
-        spec = load_gold()
-    except SystemExit as exc:  # gold file unusable
+        bench = load_bench(cases_path, args.split)
+    except SystemExit as exc:  # gold/qrels unusable, or split not declared
         print(str(exc), file=sys.stderr)
         return 2
-    except Exception as exc:  # noqa: BLE001 - yaml/file errors
-        print(f"cannot read gold file: {type(exc).__name__}: {exc}", file=sys.stderr)
-        return 2
-    return run(spec, show_json=args.json, split=args.split, top_k=args.top_k,
+
+    if bench["blind"]:
+        state_path = pilot_state_path(cases_path)
+        try:
+            state = load_run_state(state_path)
+        except SystemExit as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        refusal = pilot_guard_reason(state, args.split, args.acknowledge_tuned)
+        if refusal:
+            print(f"pilot guard REFUSED: {refusal}", file=sys.stderr)
+            return 2
+        if args.split in ("pilot_unseen", "all"):
+            try:
+                record_pilot_execution(state_path, args.split, args.acknowledge_tuned)
+            except OSError as exc:
+                print(f"cannot persist pilot state {posix(state_path)}: {exc}", file=sys.stderr)
+                return 2
+
+    return run(bench["spec"], show_json=args.json, split=args.split, top_k=args.top_k,
                allow_unavailable=args.allow_unavailable, dates=args.check_dates,
-               layer_db=Path(args.db) if args.db else None)
+               layer_db=Path(args.db) if args.db else None, bench=bench)
 
 
 if __name__ == "__main__":

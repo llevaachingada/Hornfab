@@ -1,5 +1,10 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass 3/5: blind runner
+
+- DONE: split-aware retrieval bench with frozen-key pins and a 10-test synthetic harness; the existing 40-test retrieval suite still passes. No blind pilot or confirmatory run was performed.
+- OPEN (evaluator/owner): before any claim, run `pilot_unseen` once on the recorded commit, log the pre-confirmatory record (commit under test + tuning status), and only then run `confirmatory`. Any retrieval-code change after the pilot burns the blind claim.
+- NOTE: pins in the bench tool and in `tests/test_research_blind_fixture_lock.py` must be updated together if the evaluator re-freezes v1; a new blind version should NOT inherit v1 pins.
 ## 2026-12-02 - integration pass 2/5: agent tooling reconciliation
 
 - DONE: green-CI agent tooling from PR #78 reconciled (CI deps + system libs + skill mirror check; environment gates for machine-local data; git hooks/health/sync tools; OpenCode 1.17 JSON parsing). 11 tooling tests pass; 12 skills mirror clean. PR #78's unique work is no longer missing from this branch.
