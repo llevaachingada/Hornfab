@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated": "2026-11-25",
-  "policy": "entries dated before 2026-11-01 archived verbatim; newest month live",
+  "generated": "2026-12-02",
+  "policy": "entries dated before the current month archived verbatim; newest month live",
   "archives": [
     {
       "file": "docs/history/CONTINUITY_2026-10-12_2026-10-22.md",
@@ -30,28 +30,46 @@
       "entries": 11,
       "sha256": "6ceef19ef31cb3b8423a165f26ea3acc2b17d7f664524086bc5d12de9a955b0a",
       "note": "pre-existing rotation (2026-10-30): closed GitHub issue rows #1-#11; undated"
+    },
+    {
+      "file": "docs/history/CONTINUITY_2026-11-01_2026-11-30.md",
+      "source": "docs/CONTINUITY.md",
+      "date_first": "2026-11-30",
+      "date_last": "2026-11-01",
+      "entries": 386,
+      "sha256": "a4d0b1b0b7cba017297bcfabcd2fe837effa54cdb73d9bb752f6908c7fb4f1b5",
+      "note": "rotated 2026-12-02; byte-preserving section partition verified (all 396 source section hashes accounted for)"
+    },
+    {
+      "file": "docs/history/ISSUES_2026-11-01_2026-11-30.md",
+      "source": "docs/ISSUES.md",
+      "date_first": "2026-11-30",
+      "date_last": "2026-11-16",
+      "entries": 180,
+      "sha256": "12d48f8b55ddf7d7fa70628cd12b364ae28aba9f43601ca9c0ed6611733d9882",
+      "note": "rotated 2026-12-02; byte-preserving section partition verified (all 189 source section hashes accounted for)"
     }
   ],
   "live": {
     "docs/CONTINUITY.md": {
-      "date_first": "2026-11-01",
-      "date_last": "2026-11-25",
-      "entries": 372,
-      "bytes": 664330,
-      "sha256": "5c4f481ceeaa6da6b7aa5c2a1aabb88b9c5807cf7e2e3ab200b579da22814dd9",
-      "distinct_entries": 356
+      "date_first": "2026-12-02",
+      "date_last": "2026-12-01",
+      "entries": 9,
+      "bytes": 26223,
+      "sha256": "ae1b0b4af57a470b9e87c7ad427ab1cd14c5ee6d8405e93133b3e945f8dea419"
     },
     "docs/ISSUES.md": {
-      "date_first": "2026-11-16",
-      "date_last": "2026-11-25",
-      "entries": 169,
-      "bytes": 532646,
-      "sha256": "bc627b87006cd742ad3fe686e517cf2735b6c03368374f739d901553ae917087"
+      "date_first": "2026-12-02",
+      "date_last": "2026-12-01",
+      "entries": 9,
+      "bytes": 12641,
+      "sha256": "11c8e1e39a7db1d41e312454e713b55da48b4cb275d401ebef621e4e2b0ed59d"
     }
   },
   "notes": [
     "44 live CONTINUITY blocks dated 2026-10-12..2026-10-22 were already in CONTINUITY_2026-10-12_2026-10-22.md; they were removed from the live file and not re-archived. The live copies carried pre-existing mojibake from a log union; content is identical to the archive after repairing that encoding.",
     "18 blocks in the 2026-10-29..2026-10-31 range appear twice in the source (pre-existing log union); both copies are preserved verbatim per the no-deletion rule. distinct_entries records the unique count.",
-    "Existing CONTINUITY_2026-10-12_2026-10-22.md is LF/no-BOM; the new archive is CRLF/no-BOM, copied byte-for-byte from the CRLF live log."
+    "Existing CONTINUITY_2026-10-12_2026-10-22.md is LF/no-BOM; the new archive is CRLF/no-BOM, copied byte-for-byte from the CRLF live log.",
+    "2026-12-02 rotation: all dated sections before 2026-12-01 moved verbatim into two new archives; a script asserted every original section SHA-256 appears exactly once across archive+live, then the Archive sections were updated with the new pointers."
   ]
 }
