@@ -57,8 +57,15 @@ def _ci_search(pattern: str, text: str) -> bool:
         return bool(re.search(re.escape(pattern), text, re.IGNORECASE))
 
 
-def grade(case: dict, answer_text: str, cited_paths: list[str]) -> dict:
+def grade(case: dict, answer_text: str, cited_paths: list[str],
+          retrieved_ids: list[str] | None = None) -> dict:
     """Grade one answer against *case*.
+
+    ``retrieved_ids`` is additive and optional: when a case's answer key carries
+    ``required_source_ids``, those stable registry ids must appear in *retrieved_ids* (the ids the
+    retrieval layer actually returned). This is deliberately separate from ``must_cite_any``, which
+    only asserts that a *path* appears somewhere in the answer text — a check an answer can satisfy
+    by echoing a filename without retrieving anything.
 
     Returns::
 
@@ -74,12 +81,23 @@ def grade(case: dict, answer_text: str, cited_paths: list[str]) -> dict:
     must_include: list[str] = ak.get("must_include") or []
     must_not_include: list[str] = ak.get("must_not_include") or []
     must_cite_any: list[str] = ak.get("must_cite_any") or []
+    required_source_ids: list[str] = ak.get("required_source_ids") or []
+    forbidden_source_ids: list[str] = ak.get("forbidden_source_ids") or []
 
     reasons: list[str] = []
     failures: list[str] = []
 
     # Check for explicit deferral
     deferral_detected = bool(_DEFERRAL_RE.search(answer_text))
+
+    # Retrieval assertions: checked in BOTH branches, so a deferral cannot skip them.
+    got_ids = {str(i) for i in (retrieved_ids or [])}
+    missing_ids = [i for i in required_source_ids if i not in got_ids]
+    if missing_ids:
+        failures.append(f"retrieval: required source ids not retrieved: {missing_ids}")
+    bad_ids = [i for i in forbidden_source_ids if i in got_ids]
+    if bad_ids:
+        failures.append(f"retrieval: retrieved a forbidden source id: {bad_ids}")
 
     # Grounding check: at least one must_cite_any path must appear in cited_paths
     # or be mentioned anywhere in the answer text
@@ -190,7 +208,8 @@ def grade_run(
         total_answered += 1
         text = answer_data.get("text", "")
         cited = answer_data.get("cited", [])
-        result = grade(case_map[sid], text, cited)
+        retrieved = answer_data.get("retrieved_ids", [])
+        result = grade(case_map[sid], text, cited, retrieved)
         per_case[sid] = result
         if result["passed"]:
             total_passed += 1

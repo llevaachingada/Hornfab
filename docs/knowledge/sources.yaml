@@ -1,5 +1,22 @@
-# Minimal canonical-source example. Expand after verifying original author/URL/title/coverage.
-# Not a full authoritative bibliography; initial source metadata only.
+﻿# Canonical HornFab work registry (sources.yaml).
+#
+# Schema: docs/knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md — "work record" layer.
+# Status: this file records bibliographic IDENTITY and ACCESS. It never asserts that a work was
+# read, and never authorizes a design decision. Claims live in docs/knowledge/claims/; applicability
+# lives in docs/knowledge/research_routes.yaml.
+#
+# Two accepted shapes:
+#   * record-v2 (preferred): identity: {...}, access_observations: [...], dossier_refs: [...]
+#   * legacy flat keys (authors_or_institution, landing_url, full_text_url) — preserved verbatim on
+#     the original entry and still accepted by the loader, which normalises them into identity.
+#
+# Access levels are ordered and non-promotable: metadata_only < abstract_seen < excerpt_seen <
+# full_text_available < relevant_sections_read < full_text_read. `full_text_read` requires proof.
+# Rights default to `unknown`, which is not redistributable.
+#
+# ID scheme: SRC-<AUTHOR-OR-ORG>-<IDENT>, uppercase ASCII; assigned once, never renamed.
+# `verified_on` records the date of the last identity check, not a reading of the work.
+
 - id: SRC-KEELE-US4308932A
   title: Bi-Radial Horn
   authors_or_institution: D. B. Keele / JBL
@@ -11,3 +28,1107 @@
   verified_on: 2026-11-16
   what_source_actually_establishes: "Specified Bi-Radial construction and empirical sizing relationship under patent-defined angles."
   what_it_does_not_establish: "A universal exact mouth-size feasibility law for unrelated horn geometries."
+
+# --- Wave A recovery: works the register listed as P0/P1 and that are ABSENT from this checkout.
+# Absence here means "no local reference and no local citation record was found by a bounded search
+# on 2026-12-01", not that the work does not exist. Each is a named recovery gap, not a claim.
+
+- id: SRC-MORGANS-DF85BA4B
+  type: thesis
+  title: "Optimisation techniques for horn loaded loudspeakers (2005 doctoral thesis, University of Adelaide)"
+  year: 2005
+  identity:
+    authors: R. C. Morgans
+    venue: University of Adelaide (digital library handle df85ba4b-b3b4-420b-8dc5-e7167e9428be)
+    landing_url: https://digital.library.adelaide.edu.au/items/df85ba4b-b3b4-420b-8dc5-e7167e9428be
+  access_status: metadata_only
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "landing handle from the recovery register; not present locally"}
+  independence_group: morgans_horn_optimisation_line
+  corrections:
+    - "2026-12-01 [reported_by_audit_unverified] title was the placeholder 'Morgans (2005 doctoral thesis, University of Adelaide)'; replaced with 'Optimisation techniques for horn loaded loudspeakers'. Reported by the 2026-12-01 independent audit; the Adelaide landing page was not re-fetched in this pass, so the wording is not re-verified here."
+  what_source_actually_establishes: "Unknown locally. Prior external discussion reported BEM, source superposition, horn shape optimisation and aperture pressure chapters."
+  what_it_does_not_establish: "Nothing is established here: no local text, and a reduced-order source-superposition method is not a universal BEM substitute."
+
+- id: SRC-MORGANS-S1108100790298
+  type: journal_article
+  title: "EGO shape optimization of horn-loaded loudspeakers"
+  year: 2008
+  identity:
+    doi: 10.1007/s11081-007-9029-8
+    authors: R. C. Morgans et al.
+    venue: Optimization and Engineering (Springer), 2008
+    landing_url: https://doi.org/10.1007/s11081-007-9029-8
+    secondary_url: https://digital.library.adelaide.edu.au/items/297012cf-65e8-4cb0-84a8-7ed4b08962be
+  aliases: ["Morgans EGO 2008", "s11081-007-9029-8"]
+  access_status: metadata_only
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "register landing check; a local audit notes DSpace DNS failure"}
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/09_BO_GEOMETRY_ARCHITECTURE_AUDIT_2026-11-30.md#L22
+    - docs/research/typologies/RETURNED_LIP_CD_BACKBONE_WEB_REPORT_2026-11-25.md#L25
+  independence_group: morgans_horn_optimisation_line
+  corrections:
+    - "2026-12-01 [reported_by_audit_unverified] venue corrected from 'Engineering Optimization / Springer' to Optimization and Engineering (Springer), 2008. Reported by the 2026-12-01 independent audit. A single webfetch of the publisher landing page (doi.org -> link.springer.com) was attempted and BLOCKED by an idp.springer.com cookie redirect loop, so the journal name was not confirmed from a fetched page; the DOI journal code 's11081' is consistent with Optimization and Engineering but that is inference, not a fetched fact."
+  what_it_does_not_establish: "Not the 2005 thesis; do not conflate. Design variables, objective and validation are unrecovered locally."
+
+- id: SRC-MORGANS-6CAE5C94
+  type: conference_paper
+  title: "The sound field at the mouth of a horn (2005)"
+  year: 2005
+  identity:
+    authors: R. C. Morgans et al.
+    venue: University of Adelaide handle 6cae5c94-8f4e-49b7-9afe-1edb33aa2a22
+    landing_url: https://digital.library.adelaide.edu.au/items/6cae5c94-8f4e-49b7-9afe-1edb33aa2a22
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}]
+  independence_group: morgans_horn_optimisation_line
+
+- id: SRC-MORGANS-EEDD8C4E
+  type: conference_paper
+  title: "Boundary element models of horn loaded loudspeakers (2007)"
+  year: 2007
+  identity:
+    authors: R. C. Morgans et al.
+    venue: University of Adelaide handle eedd8c4e-4b26-470f-947b-890928b07e7c
+    landing_url: https://digital.library.adelaide.edu.au/items/eedd8c4e-4b26-470f-947b-890928b07e7c
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}]
+  independence_group: morgans_horn_optimisation_line
+
+- id: SRC-GP-GB2588142A
+  type: patent
+  title: "GP Acoustics / Dodd-Oclee-Brown acoustic waveguide (GB publication)"
+  year: 2021
+  identity:
+    patent_publication: GB2588142A
+    patent_kind: A
+    patent_family: GP-acoustic-waveguide
+    landing_url: https://patents.google.com/patent/GB2588142A/en
+  aliases: ["GB2588142"]
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}]
+  what_it_does_not_establish: "A disclosed thin-channel construction is not a proof of full 3-D horn behaviour, and no legal status or FTO inference follows from this record."
+  independence_group: gp_acoustics_waveguide_family
+
+- id: SRC-GP-US20210110808A1
+  type: patent
+  title: "GP Acoustics / Dodd-Oclee-Brown acoustic waveguide (US application)"
+  year: 2021
+  identity:
+    patent_publication: US20210110808A1
+    patent_kind: A1
+    patent_family: GP-acoustic-waveguide
+    landing_url: https://patents.google.com/patent/US20210110808A1/en
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}]
+  independence_group: gp_acoustics_waveguide_family
+
+- id: SRC-GP-US11626098B2
+  type: patent
+  title: "GP Acoustics / Dodd-Oclee-Brown acoustic waveguide (US grant)"
+  year: 2023
+  identity:
+    patent_publication: US11626098B2
+    patent_kind: B2
+    patent_family: GP-acoustic-waveguide
+    landing_url: https://patents.google.com/patent/US11626098B2/en
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}]
+  independence_group: gp_acoustics_waveguide_family
+
+- id: SRC-AES-22300
+  type: conference_paper
+  title: "Iterative metric-based waveguide optimisation (MacDonald, Oclee-Brown, Dodd, Hargreaves)"
+  year: 2023
+  identity:
+    aes_elibrary_id: "22300"
+    authors: L. MacDonald, J. Oclee-Brown, M. Dodd, J. Hargreaves
+    landing_url: https://aes.org/publications/elibrary-page/?id=22300
+    secondary_url: https://www.ioa.org.uk/system/files/publications/L%20MACDONALD%20J%20OCLEE-BROWN%20M%20DODD%20J%20HARGREAVES%20ITERATIVE%20METRIC-BASED%20WAVEGUIDE%20OPTIMISATION.pdf
+  access_status: metadata_only
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "only a bare URL appears locally; no title or claim attached"}
+  dossier_refs:
+    - docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md#L215
+  corrections: ["The 2023 AES convention paper and the 2024 IOA proceedings are related versions of one line of work, not independent studies."]
+  independence_group: macdonald_oclee_brown_waveguide_line
+
+- id: SRC-SALFORD-1318281
+  type: thesis_or_report
+  title: "Metric based development of acoustic lenses and waveguides"
+  identity:
+    venue: University of Salford repository output 1318281
+    landing_url: https://salford-repository.worktribe.com/output/1318281/metric-based-development-of-acoustic-lenses-and-waveguides
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "register landing check; absent locally"}]
+  independence_group: macdonald_oclee_brown_waveguide_line
+  what_it_does_not_establish: "Predecessor of the Dodd/Oclee-Brown line, therefore not independent corroboration of it."
+
+- id: SRC-MAKARSKI-61507
+  type: thesis
+  title: "Tools for the Professional Development of Horn Loudspeakers"
+  year: 2009
+  identity:
+    authors: M. Makarski
+    venue: RWTH Aachen record 61507
+    landing_url: https://publications.rwth-aachen.de/record/61507
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "cited as a PDF link in a local plan; no local copy"}
+    - {level: relevant_sections_read, on: 2026-12-01, note: "owner-supplied PDF; read TOC, abstract, pp. 35-40, 51, 118-123. Local copy is gitignored and NOT redistributable.", proof: "docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/sources/Makarski_2006_Tools_for_the_Professional_Development_of_Horn_Loudspeakers_RWTH.pdf sha256 eaf4f85f355cbbf8dea396ee4b914e61eb89ad6202a2fcbff63d434e34632c34"}
+  corrections:
+    - "2026-12-01 year: title page gives oral examination 2006-04-20; Logos Verlag Berlin 2006, ISBN 3-8325-1280-2. The 2009 value is unverified. Identity 'this thesis == RWTH record 61507' is inferred from the owner's link plus upload; the landing page rendered empty to automated fetch."
+  dossier_refs:
+    - docs/plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md#L1148
+    - docs/research/typologies/rx_freestanding_2026-11-28/05_CONTINUE_NOW_REVIEW_2026-11-28.md#L106
+  what_source_actually_establishes: "Measured modal participation at the exits of six 2-inch drivers (transition to HOM dominance 10-16 kHz, driver-specific, largely horn-independent for non-extreme loads) and of two 1.4-inch drivers (about 13 and 14 kHz); for round exits only the plane and radial (0,n) modes matter for horn development (p. 51); directivity optimisation above the transition frequency against the fundamental mode is not useful (p. 121)."
+  what_it_does_not_establish: "Distinct from the two 2004 Makarski AES papers; do not merge the thesis with the modal-velocity papers. Gives no data for the FaitalPRO HF1440 exit; transition frequencies are for the drivers measured."
+
+- id: SRC-AES-12743
+  type: conference_paper
+  title: "Velocity distribution / higher-order-mode excitation in horn throats (Makarski, with Behler)"
+  year: 2004
+  identity:
+    aes_elibrary_id: "12743"
+    authors: M. Makarski, G. Behler
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=12743
+  access_status: full_text_read
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "landing only, per local register"}
+    - {level: full_text_read, on: 2026-12-01, note: "owner-supplied PDF read in full (9 pp): G. K. Behler, M. Makarski, 'On the Velocity Distribution at the Interface of Horn Driver and Horn', AES 116th Convention, Berlin 2004, Convention Paper 6097. Mapping of elib id 12743 to Paper 6097 is inferred (owner link + upload; aes.org returns 403).", proof: "docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/sources/Behler_Makarski_2004_AES116_6097_Velocity_Distribution_Driver_Horn_Interface.pdf sha256 b1773f1f8790ff1538dbcde13765e150fd89925a62ebc25fdb4edfe2e63094be (gitignored, not redistributable)"}
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L46
+  what_source_actually_establishes: "Scanned exit pressure/velocity of three 2-inch drivers at 5/10/15 kHz: B&C 750-8 piston-like at 5 kHz with an anti-phase outer ring at 15 kHz; BMS 4592 piston-like to 15 kHz and essentially unchanged between flat baffle and spherical-wave horn. Proposes a circular-duct modal model."
+  what_it_does_not_establish: "No BEM result with measured excitation (stated as future work); no 1.4-inch driver data."
+
+- id: SRC-AES-12845
+  type: conference_paper
+  title: "Higher-order modes / non-uniform throat velocity (Makarski)"
+  year: 2004
+  identity:
+    aes_elibrary_id: "12845"
+    authors: M. Makarski
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=12845
+  access_status: full_text_read
+  rights: unknown
+  access_observations:
+    - {level: abstract_seen, on: 2026-11-30, note: "local register marks this one 'Abstract'; the sibling 12743 is landing-only"}
+    - {level: full_text_read, on: 2026-12-01, note: "owner-supplied PDF read in full (18 pp): M. Makarski, 'Do Higher Order Modes at the Horn Driver's Mouth Contribute to the Sound Field of a Horn Loudspeaker?', AES 117th Convention, San Francisco 2004, Convention Paper 6188. Mapping of elib id 12845 to Paper 6188 is inferred (owner link + upload).", proof: "docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/sources/Makarski_2004_AES117_6188_Higher_Order_Modes_Driver_Mouth.pdf sha256 38900886048bc37161d8838ba0d90baed911c3fdb65e7ce1bb3b37463a4a4671 (gitignored, not redistributable)"}
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L45
+    - docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md#L394
+  what_source_actually_establishes: "Circular-duct modal basis, Lambda_mn power table (Table 3), one BEM right-hand side per mode with linear superposition (eq. 65-66); measured JBL 2445J and BMS 4592 modal participation; simulated 2-inch tractrix and conical horn directivity per mode; mainly the (1,0) and (0,1) modes contribute; full-space solve needed for angular modes."
+  what_it_does_not_establish: "Plane-wave cut-on is not proof that a mode is excited, and gives no universal threshold. Power fractions are infinite-duct values. No 1.4-inch driver data."
+
+- id: SRC-AES-22265
+  type: conference_paper
+  title: "Application of matrix analysis and FEA for the modeling of horn drivers (Voishvillo, Nizzoli, Kakonyi)"
+  year: 2023
+  identity:
+    aes_elibrary_id: "22265"
+    authors: A. Voishvillo, F. Nizzoli, G. Kakonyi
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=22265
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally; abstract-only in the recovery pass"}]
+  what_it_does_not_establish: "No equation may be taken from an abstract."
+
+- id: SRC-AES-20574
+  type: conference_paper
+  title: "Application of Matrix Analysis for Derivation of Acoustical Impedance of Horns (Voishvillo, Kakonyi, McLaughlin)"
+  year: 2019
+  identity:
+    aes_elibrary_id: "20574"
+    authors: A. Voishvillo, G. Kakonyi, M. McLaughlin
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=20574
+  aliases: ["Matrix analysis of horn impedance (2019)"]
+  access_status: metadata_only
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, on: 2026-12-01, note: "corrects the recovery register: a local ledger names the work, but with no author or title"}
+  dossier_refs:
+    - docs/plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md#L1150
+  corrections: ["Recovery register 2026-11-30 recorded 0 local hits; a bounded re-search on 2026-12-01 found one ledger mention."]
+
+- id: SRC-AES-17969
+  type: conference_paper
+  title: "Horns Near Reflecting Boundaries"
+  identity:
+    aes_elibrary_id: "17969"
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=17969
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally"}]
+  corrections:
+    - "2026-12-01 [reported_by_audit_unverified] scope narrowed: the work addresses EXTERIOR boundary coupling of a horn at an infinite perpendicular surface (modal mutual radiation impedance, compared against BERIM and measurement). It is not a generic internal-reflection paper. Reported by the 2026-12-01 independent audit; the text is not held locally, so the scope is not re-verified here."
+  what_source_actually_establishes: "Exterior coupling of a horn to an infinite perpendicular reflecting surface, treated through modal mutual radiation impedance and compared with BERIM and measurement (reported scope; text not held locally)."
+  what_it_does_not_establish: "Not an internal-reflection, internal-cavity or finite-room study: it does not establish a cavity echo behind the throat, a wall-adjacent finite-room response, or a crossover-ripple mechanism. A half-space image or mutual-impedance result is also not a general room impulse-response predictor."
+
+- id: SRC-GU-101121100025389
+  type: journal_article
+  title: "Finite enclosure horn directivity (Gu, You, Shen)"
+  year: 2024
+  identity:
+    doi: 10.1121/10.0025389
+    authors: Gu, You, Shen
+    landing_url: https://doi.org/10.1121/10.0025389
+    secondary_url: https://univ-lemans.hal.science/hal-04798282
+    pubmed_id: "38546169"
+  aliases: ["Gu 2024 finite enclosure", "10.1121/10.0025389"]
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "local register marks an open author manuscript as available; not acquired here"}]
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L37
+    - docs/plan/12_RESEARCH_BASIS.md#L1054
+  independence_group: gu_you_shen_enclosure_directivity_line
+  what_it_does_not_establish: "Axisymmetric horn in a cylindrical enclosure; not a universal size/directivity law."
+
+- id: SRC-GU-101121100039253
+  type: journal_article
+  title: "Multimodal rectangular horn optimization (Gu, You, Shen)"
+  year: 2025
+  identity:
+    doi: 10.1121/10.0039253
+    authors: Gu, You, Shen
+    landing_url: https://doi.org/10.1121/10.0039253
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "abstract only in the recovery pass"}]
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L41
+  independence_group: gu_you_shen_enclosure_directivity_line
+  what_it_does_not_establish: "Study-specific weights for joint efficiency/directivity; not a transferable objective."
+
+- id: SRC-GU-1017743JAES20220265
+  type: journal_article
+  title: "Shape Optimization of Rectangular Horns for Directivity Control in Finite Enclosures (Gu, You, Shen)"
+  year: 2026
+  identity:
+    doi: 10.17743/jaes.2022.0265
+    aes_elibrary_id: "23139"
+    authors: Gu, You, Shen
+    venue: JAES 74(5) 326-335
+    landing_url: https://doi.org/10.17743/jaes.2022.0265
+  aliases: ["10.17743/jaes.2022.0265"]
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "abstract + one local note that mode matching agrees with prototype; no full-paper claim"}]
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L38
+    - docs/plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md#L1143
+  corrections: ["The DOI string contains '2022'; that is not the publication year. Do not date this work from its DOI."]
+  independence_group: gu_you_shen_enclosure_directivity_line
+  what_it_does_not_establish: "No generalised baffle correction and no weight recommendation may be derived from it."
+
+- id: SRC-GU-S0003682X23004176
+  type: journal_article
+  title: "Rectangular horn mounted in an enclosure: impedance matching"
+  year: 2023
+  identity:
+    publisher_item: S0003682X23004176
+    authors: Xiao, Dong, Lyu, Feng, Shen
+    landing_url: https://www.sciencedirect.com/science/article/pii/S0003682X23004176
+  aliases: ["S0003682X23004176", "Xiao et al. 2023 impedance matching", "Xiao/Dong/Lyu/Feng/Shen"]
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "local register marks 'Abstract/search extract'"}]
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L54
+  independence_group: xiao_dong_shen_enclosure_modal_line
+  corrections:
+    - "2026-12-01 [reported_by_audit_unverified] first-author misattribution: this work is Xiao/Dong/Lyu/Feng/Shen, not 'Gu et al.'. Before this correction the record and the local source register (P23 of 04_SOURCE_REGISTER.md, which this lane does not own) both carried 'Gu et al.'. Identity was corrected from family names only; initials, author order and the full title were NOT re-verified here (no text held locally). Reported by the 2026-12-01 independent audit."
+    - "2026-12-01 [verified_here] id SRC-GU-S0003682X23004176 is PRESERVED because routes and the concept map reference it; the 'GU' token in the id is now known to be wrong and is NOT an author claim. Never re-use this id for a Gu work."
+  what_it_does_not_establish: "Impedance matching with realistic radiation is a different question from directivity control."
+
+- id: SRC-DONG-101121100003568
+  type: journal_article
+  title: "Multimodal horn optimization (Dong et al.)"
+  year: 2021
+  identity:
+    doi: 10.1121/10.0003568
+    authors: Dong et al.
+    landing_url: https://doi.org/10.1121/10.0003568
+    pubmed_id: "33765791"
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "abstract only"}]
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L43
+  independence_group: xiao_dong_shen_enclosure_modal_line
+
+- id: SRC-DONG-10112110001037
+  type: journal_article
+  title: "Multimodal horn optimisation, predecessor (Dong, Shen, Gao)"
+  year: 2020
+  identity:
+    doi: 10.1121/10.0001037
+    authors: Dong, Shen, Gao
+    landing_url: https://doi.org/10.1121/10.0001037
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-12-01, note: "additive work found in the local corpus, absent from the recovery register"}]
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L42
+  corrections: ["Same research line as the 2021 paper; treat as related versions, not independent corroboration."]
+  independence_group: xiao_dong_shen_enclosure_modal_line
+
+- id: SRC-SAMSUNG-US11012773B2
+  type: patent
+  title: "Bezzola / Samsung loudspeaker waveguide with independent cubic Bezier meridians"
+  year: 2021
+  identity:
+    patent_publication: US11012773B2
+    patent_kind: B2
+    authors: Bezzola et al. / Samsung
+    landing_url: https://patents.google.com/patent/US11012773B2/en
+  access_status: excerpt_seen
+  rights: public_document
+  access_observations:
+    - {level: excerpt_seen, on: 2026-11-25, note: "local source verification records spec text read to claims/figures level"}
+  dossier_refs:
+    - docs/research/typologies/sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md#L240
+    - docs/research/typologies/rx_freestanding_2026-11-28/08_ROUNDED_CREST_V3_2026-11-30.md#L5
+  what_it_does_not_establish: "A disclosed Bezier-meridian construction is not proof of any particular proprietary RX geometry."
+
+- id: SRC-HARMAN-US9924249B2
+  type: patent
+  title: "Sprinkle / Harman loudspeaker horn with azimuth-dependent contour"
+  year: 2018
+  identity:
+    patent_publication: US9924249B2
+    patent_kind: B2
+    patent_family: sprinkle-harman-horn
+    authors: Sprinkle / Harman
+    landing_url: https://patents.google.com/patent/US9924249B2/en
+  access_status: excerpt_seen
+  rights: public_document
+  access_observations: [{level: excerpt_seen, on: 2026-11-25, note: "local verification records verbatim spec read"}]
+  dossier_refs:
+    - docs/research/typologies/sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md#L197
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L34
+  independence_group: sprinkle_harman_horn_family
+
+- id: SRC-HARMAN-US9386361B2
+  type: patent
+  title: "Sprinkle / Harman horn (parent of US9924249B2)"
+  identity:
+    patent_publication: US9386361B2
+    patent_kind: B2
+    patent_family: sprinkle-harman-horn
+    landing_url: https://patents.google.com/patent/US9386361B2/en
+  access_status: metadata_only
+  rights: public_document
+  access_observations: [{level: metadata_only, on: 2026-12-01, note: "same family as US9924249B2; identified locally but not separately read"}]
+  dossier_refs:
+    - docs/research/typologies/sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md#L222
+  corrections: ["Patent family member, NOT an independent second source."]
+  independence_group: sprinkle_harman_horn_family
+
+- id: SRC-AES-19772
+  type: conference_paper
+  title: "Numerical Optimization Strategies for Acoustic Elements in Loudspeaker Design (Bezzola)"
+  year: 2018
+  identity:
+    aes_elibrary_id: "19772"
+    authors: T. Bezzola
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=19772
+  access_status: abstract_seen
+  rights: unknown
+  access_observations:
+    - {level: abstract_seen, on: 2026-11-30, note: "abstract; a prior external discussion reported nine variables, FEM and beamwidth examples that are NOT recovered here"}
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L36
+  what_it_does_not_establish: "Separate work from the Samsung patent; neither supports the other. Exact variable counts and figures must come from the paper."
+
+- id: SRC-HAYAKAWA-4979
+  type: conference_paper
+  title: "Dome horn / baffle (Hayakawa, Iwakura, Yamazaki, Matsuoka)"
+  year: 1987
+  identity:
+    aes_elibrary_id: "4979"
+    authors: Hayakawa, Iwakura, Yamazaki, Matsuoka
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=4979
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally; 1988 JAES article is a separate bibliographic lead"}]
+  what_it_does_not_establish: "Convex-dome spherical-wavefront horn geometry is not compression-driver geometry."
+
+- id: SRC-EP-0301552
+  type: patent
+  title: "Dome/horn baffle junction patent family"
+  identity:
+    patent_publication: EP0301552
+    patent_family: EP0301552
+    landing_url: https://patents.google.com/patent/EP0301552A2/en
+    secondary_url: https://patents.google.com/patent/EP0301552B1/en
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally"}]
+  corrections: ["A2 and B1 publications are the same family; they are one work for independence purposes."]
+
+- id: SRC-US-8094854B2
+  type: patent
+  title: "Dome loudspeaker"
+  identity:
+    patent_publication: US8094854B2
+    patent_kind: B2
+    landing_url: https://patents.google.com/patent/US8094854B2/en
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally"}]
+  what_it_does_not_establish: "Entrance geometry is scoped to the disclosed convex source; wall continuity is not source-wavefront matching."
+
+- id: SRC-AES-22841
+  type: conference_paper
+  title: "Soft dome waveguide optimisation (AES paper 10205)"
+  year: 2025
+  identity:
+    aes_elibrary_id: "22841"
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=22841
+  access_status: abstract_seen
+  rights: unknown
+  access_observations:
+    - {level: abstract_seen, on: 2026-11-30, note: "landing only in this pass. A prior handoff claimed a full 7-page read and a 2.48 to 0.93 dB normalized SD change at 30 degrees with a 22.5 mm shallow reference - UNRECOVERED, do not reuse those numbers"}
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L51
+  what_it_does_not_establish: "A shallow 22.5 mm reference case is not evidence for a deep narrow horn."
+
+- id: SRC-AES-23204
+  type: conference_paper
+  title: "Differentiated Wavefront Modulation for Directivity Control at High Frequencies"
+  year: 2026
+  identity:
+    aes_elibrary_id: "23204"
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=23204
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "abstract only in the recovery pass; absent locally"}]
+
+- id: SRC-AES-18473
+  type: conference_paper
+  title: "Loudspeaker Crossover Network Optimizer for Multiple Amplitude Response Objectives"
+  identity:
+    aes_elibrary_id: "18473"
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=18473
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally"}]
+  what_it_does_not_establish: "Multi-angle crossover targets do not define a single-axis optimum."
+
+- id: SRC-AES-20947
+  type: conference_paper
+  title: "Crossover design based on median level and phase correction within a listening window"
+  identity:
+    aes_elibrary_id: "20947"
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=20947
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally"}]
+  what_it_does_not_establish: "Listening-window phase alignment is not proof of any particular bullet-tweeter solution."
+
+- id: SRC-AES-5282
+  type: conference_paper
+  title: "Numerical Optimization of the Crossover Filters in a Multiway Loudspeaker System"
+  identity:
+    aes_elibrary_id: "5282"
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=5282
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally"}]
+
+- id: SRC-AES-14199
+  type: conference_paper
+  title: "Application of Linear-Phase Digital Crossover Filters to Pair-Wise Symmetric Multi-Way Loudspeakers, Part 1"
+  identity:
+    aes_elibrary_id: "14199"
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=14199
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally"}]
+  what_it_does_not_establish: "Pair-wise symmetry is an assumption that does not transfer to asymmetric horn/woofer placement."
+
+- id: SRC-WEBSTER-1919
+  type: journal_article
+  title: "Acoustical Impedance and the Theory of Horns and of the Phonograph"
+  year: 1919
+  identity:
+    authors: A. G. Webster
+    venue: PNAS, PMC1091593
+    landing_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1091593/
+  access_status: metadata_only
+  rights: public_domain
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "absent locally. Caution: a local module named webster.py is CODE, not this source"}
+  what_it_does_not_establish: "One-dimensional starting theory; it contains no directivity theorem for an arbitrary 3-D horn."
+
+- id: SRC-AES-5981
+  type: journal_article
+  title: "Prediction and Measurement of the One-Parameter Behavior of Horns"
+  year: 1991
+  identity:
+    authors: Holland, Fahy, Morfey
+    venue: JAES 39(5)
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=5981
+  access_status: metadata_only
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, on: 2026-12-01, note: "corrects the recovery register: present locally with full author attribution"}
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/16_SENIOR_RESEARCH_PASS_NEXT_ROUND_2026-11-30.md#L14
+  what_it_does_not_establish: "Shows that wavefront shape matters to one-parameter impedance prediction; that is a limit of 1-D theory, not a 3-D result."
+
+- id: SRC-WENTE-US1992268A
+  type: patent
+  title: "Wente acoustic device (multicell equal-path geometry)"
+  year: 1935
+  identity:
+    patent_publication: US1992268A
+    patent_kind: A
+    landing_url: https://patents.google.com/patent/US1992268A/en
+  access_status: metadata_only
+  rights: public_domain
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally"}]
+
+- id: SRC-WENTE-US2037187A
+  type: patent
+  title: "Wente acoustic device (secondary historical patent)"
+  identity:
+    patent_publication: US2037187A
+    patent_kind: A
+    landing_url: https://patents.google.com/patent/US2037187A/en
+  access_status: metadata_only
+  rights: public_domain
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "absent locally and NOT verified against US1992268A; verify separately before adding any claim"}
+  corrections: ["The recovery register itself flags this identifier as unverified."]
+
+- id: SRC-MOLLOY-1948
+  type: journal_article
+  title: "Calculation of the Directivity Index for Various Types of Radiators"
+  year: 1948
+  identity:
+    authors: C. T. Molloy
+    venue: JASA; CiNii record 1364233268321889408
+    landing_url: https://cir.nii.ac.jp/crid/1364233268321889408?lang=en
+  access_status: metadata_only
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, on: 2026-11-30, note: "absent locally; only the eponym appears in code and proposals"}
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/15_PROPOSAL_ONSET_AWARE_CD_TERMS.md#L27
+  what_it_does_not_establish: "Ratio convention and sign are unresolved; a metadata snippet risks an inverted DI convention. Do not cite the eponym as if the paper had been checked."
+
+- id: SRC-SRIDHAR-1017743JAES20190022
+  type: journal_article
+  title: "Generalized Metrics for Constant Directivity (Sridhar, Tylka, Choueiri)"
+  year: 2019
+  identity:
+    doi: 10.17743/jaes.2019.0022
+    authors: R. Sridhar, J. G. Tylka, E. E. Choueiri
+    venue: JAES; 3D3A Princeton
+    landing_url: https://3d3a.princeton.edu/publications/generalized-metrics-constant-directivity
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations:
+    - {level: excerpt_seen, on: 2026-11-30, note: "local CD matrix cites five metrics and Eqs. 2-13; the PDF is named locally but not acquired in this pass"}
+  dossier_refs:
+    - docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md#L12
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L50
+  independence_group: sridhar_constant_directivity_metrics_line
+  what_it_does_not_establish: "It defines metrics; it does not prescribe the v11 weights, tolerances or corridor values."
+
+- id: SRC-SRIDHAR-18200
+  type: conference_paper
+  title: "Metrics for constant directivity (2016 AES predecessor)"
+  year: 2016
+  identity:
+    aes_elibrary_id: "18200"
+    landing_url: https://3d3a.princeton.edu/publications/metrics-constant-directivity
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-12-01, note: "additive work found locally; register named the predecessor without an ID"}]
+  dossier_refs:
+    - docs/research/typologies/NON_CD_SCORING_TRUTH_HANDOFF_2026-11-16.md#L37
+  corrections: ["Conference predecessor of the 2019 JAES paper: one line of work, not two independent sources."]
+  independence_group: sridhar_constant_directivity_metrics_line
+
+# --- Core existing research that must be elevated out of individual dossiers.
+
+- id: SRC-KEELE-US4071112A
+  type: patent
+  title: "Keele constant-directivity horn"
+  year: 1978
+  identity:
+    patent_publication: US4071112A
+    patent_kind: A
+    authors: D. B. Keele / JBL
+    landing_url: https://patents.google.com/patent/US4071112A/en
+  access_status: excerpt_seen
+  rights: public_document
+  access_observations: [{level: excerpt_seen, on: 2026-11-15, note: "local whitepaper bibliography records a fetched/verified read"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md#L19
+    - docs/research/typologies/BIRADIAL_CROWE_SOURCES_2026-11-15.md#L30
+  corrections: ["Separate patent from US4308932A; structurally independent, same inventor programme."]
+
+- id: SRC-KEELE-MOUTH-DBKEELE
+  type: author_note
+  title: "Optimum horn mouth size"
+  identity:
+    authors: D. B. Keele
+    landing_url: https://dbkeele.com/optimum-horn-mouth-size/
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "vendor/author page; not read in this pass"}]
+
+- id: SRC-KEELE-EXPONENTIAL-DBKEELE
+  type: author_note
+  title: "What's so sacred about exponential horns?"
+  identity:
+    authors: D. B. Keele
+    landing_url: https://dbkeele.com/7-whats-so-sacred-about-exponential-horns/
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "author page; not read in this pass"}]
+
+- id: SRC-GEDDES-6998
+  type: journal_article
+  title: "Acoustic Waveguide Theory (1989) and its 1993 revisit"
+  identity:
+    aes_elibrary_id: "6998"
+    authors: E. R. Geddes
+    venue: JAES 37(7) 1989; JAES 41(6) 1993
+    landing_url: https://aes.org/publications/elibrary/elibrary-page/?id=6998
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "local bibliography marks abstract-only; the 1989 paper and 1993 revisit are distinct versions"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md#L33
+  corrections: ["One AES record covers two publications; keep both editions and do not merge them."]
+  independence_group: geddes_waveguide_line
+
+- id: SRC-GEDDES-US7068805B2
+  type: patent
+  title: "Geddes acoustic waveguide patent"
+  identity:
+    patent_publication: US7068805B2
+    patent_kind: B2
+    authors: E. R. Geddes
+    landing_url: https://patents.google.com/patent/US7068805B2/en
+  access_status: excerpt_seen
+  rights: public_document
+  access_observations: [{level: excerpt_seen, on: 2026-11-18, note: "carried in KH-003; not independently re-read here"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md#L34
+    - docs/knowledge/claims/KH-003_throat_hv_options_literature.md#L30
+  independence_group: geddes_waveguide_line
+  what_it_does_not_establish: "HOM-attenuation and foam claims, and subjective preference claims, need separate validation."
+
+- id: SRC-GEDDES-WAVEGUIDE-ARCHIVE
+  type: author_note
+  title: "What is a Waveguide (archived PDF)"
+  identity:
+    authors: E. R. Geddes
+    landing_url: https://web.archive.org/web/20211021013927/http://www.gedlee.com/Papers/What%20is%20a%20Waveguide.pdf
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "archived copy; not read in this pass"}]
+  independence_group: geddes_waveguide_line
+
+- id: SRC-BATIK-ATH
+  type: vendor_documentation
+  title: "ATH (Ath) horn software and documentation"
+  identity:
+    authors: M. Batik
+    landing_url: https://at-horns.eu/
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations: [{level: excerpt_seen, on: 2026-10-25, note: "local dossiers record the user guide and published scripts; several pages were fetched in earlier passes"}]
+  dossier_refs:
+    - docs/research/typologies/ATH_CORE_TWINRAY_MORPH_2026-10-25.md#L11
+  what_it_does_not_establish: "Published outer form and script vocabulary are not a proof of the internal acoustic mechanism of a variant."
+
+- id: SRC-BATIK-OSSE
+  type: vendor_documentation
+  title: "OS-SE Waveguide"
+  identity:
+    authors: M. Batik
+    landing_url: https://at-horns.eu/release/OS-SE%20Waveguide.pdf
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations: [{level: excerpt_seen, on: 2026-11-18, note: "records conflict locally: KH-002 reports a text read, KH-003 reports compressed PDF bytes and no text. Treat equations as carried, not verified here."}]
+  dossier_refs:
+    - docs/knowledge/claims/KH-003_throat_hv_options_literature.md#L12
+
+- id: SRC-BATIK-ROSSE
+  type: vendor_documentation
+  title: "R-OSSE Waveguide (rev7)"
+  identity:
+    authors: M. Batik
+    landing_url: https://at-horns.eu/release/R-OSSE%20Waveguide%20rev7.pdf
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, on: 2026-11-18, note: "a local claims file states explicitly that R-OSSE equations were NOT retrieved"}
+    - {level: excerpt_seen, on: 2026-11-25, note: "throat_sculpting pass fetched the PDF via at-horns.eu HTTP 200; standard ST260 example block and parameter table extracted into docs/research/typologies/sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md"}
+    - {level: relevant_sections_read, on: 2026-12-01, note: "full text read via jina.ai proxy this session; p.4 parameter table, p.4 formulae, p.7 ST260 example, p.10 half-angle confirmation extracted verbatim into 06_PRIMARY_REFERENCES.md", proof: "public URL https://at-horns.eu/release/R-OSSE%20Waveguide%20rev7.pdf fetched via jina.ai proxy 2026-12-01; content extracted into docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/06_PRIMARY_REFERENCES.md sec 2"}
+  dossier_refs:
+    - docs/knowledge/claims/KH-003_throat_hv_options_literature.md#L13
+  what_source_actually_establishes: "Full R-OSSE parametric formula (c1/c2/c3/L/x(t)/y(t)), parameter table with units, standard ST260 example block, half-angle confirmation for a0."
+  what_it_does_not_establish: "BLD azimuth expression — that is forum-only content (SRC-DIYAUDIO-ATH4-BLD). The paper shows only scalar a0=7.5 for the ST260 example."
+
+- id: SRC-DIYAUDIO-ATH4-BLD
+  type: forum_post
+  title: "diyAudio ATH4 thread pages 545/547 — ST260-BLD formula and release (mabat posts)"
+  year: 2022
+  identity:
+    authors: M. Batík (mabat)
+    landing_url: https://www.diyaudio.com/community/threads/acoustic-horn-design-the-easy-way-ath4.338806/page-545
+  access_status: excerpt_seen
+  rights: unknown
+  manifestations:
+    - {form: html, url: "https://www.diyaudio.com/community/threads/acoustic-horn-design-the-easy-way-ath4.338806/page-545", observed_on: 2026-12-01}
+    - {form: html, url: "https://www.diyaudio.com/community/threads/acoustic-horn-design-the-easy-way-ath4.338806/page-547", observed_on: 2026-12-01}
+  access_observations:
+    - {level: metadata_only, on: 2026-11-25, note: "diyAudio pages returned Cloudflare challenge on automated fetch; content not retrieved"}
+    - {level: excerpt_seen, on: 2026-12-01, note: "partial content retrieved via Chrome browser MCP this session; p.545 BLD formula a0=8-35cos^4(phi) and STEP download link confirmed; p.549 blocked by bot guard"}
+  what_source_actually_establishes: "BLD azimuth formula a0(ψ)=8−35·cos⁴(ψ) [author-forum]; STEP/STL download URLs; author's design intent (delayed H, early V)."
+  what_it_does_not_establish: "Independent verification — this is the author's own forum post, treated as [author-forum] label. Full p.547/549 content not retrieved."
+
+- id: SRC-FOURCADE-PAVILLON
+  type: author_note
+  title: "Pavillon JMLC (Fourcade / Le Cleac'h construction)"
+  identity:
+    authors: J.-M. Le Cleac'h
+    landing_url: https://unepassionaudiophile.fr/wp-content/uploads/2018/01/Pavillon-JMLC.pdf
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-10-25, note: "not read in this pass"}]
+  dossier_refs:
+    - docs/research/typologies/JMLC_LECLEACH_RESEARCH_2026-10-25.md
+
+- id: SRC-FOURCADE-LECTURE
+  type: author_note
+  title: "JMLC horns lecture (etf10)"
+  identity:
+    authors: J.-M. Le Cleac'h
+    landing_url: https://rintelen.ch/download/JMMLC_horns_lecture_etf10.pdf
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-10-25, note: "not read in this pass"}]
+
+- id: SRC-KOLBREK-INTRO
+  type: author_note
+  title: "An Introduction to Horn Theory"
+  identity:
+    authors: B. Kolbrek
+    landing_url: https://www.grc.com/acoustics/an-introduction-to-horn-theory.pdf
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-15, note: "listed locally as a practitioner reference"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md#L62
+
+- id: SRC-KOLBREK-BEM
+  type: author_note
+  title: "BEM practice for horn loudspeakers (BERIM/ASEM/AEBEM conventions)"
+  identity:
+    authors: B. Kolbrek
+    landing_url: https://kolbrek.hornspeakersystems.info/index.php/horns/bem
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-15, note: "listed locally as an EPW/mesh guidance reference"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md#L63
+
+- id: SRC-AUDIOHORN-RX
+  type: vendor_white_paper
+  title: "RX-shape horn (vendor description)"
+  identity:
+    authors: AudioHorn
+    landing_url: https://audiohorn.net/horn/rx-shape/
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations: [{level: excerpt_seen, on: 2026-11-28, note: "vendor prose read in the RX dossier pass; no CAD or measurement acquired"}]
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/02_AUDIOHORN_RX_AND_CROSS_WAVEFRONT_RESEARCH.md
+  what_it_does_not_establish: "A vendor's coined shape name is an alias of a concept, never a scientific synonym, and confers no CAD attribution."
+
+- id: SRC-AUDIOHORN-CWS
+  type: vendor_white_paper
+  title: "Cross-wavefront syndrome (vendor hypothesis)"
+  identity:
+    authors: AudioHorn
+    landing_url: https://audiohorn.net/sciences/cross-wavefront-syndrome/
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations: [{level: excerpt_seen, on: 2026-11-28, note: "vendor hypothesis, marked as such locally"}]
+  what_it_does_not_establish: "Vendor terminology and vendor mechanism proposals are hypotheses, not measured physics."
+
+- id: SRC-AUDIOHORN-MOUNTING
+  type: vendor_white_paper
+  title: "Free-standing vs in-wall mounting (vendor note)"
+  identity:
+    authors: AudioHorn
+    landing_url: https://audiohorn.net/sciences/free-standing-vs-in-wall-mounting/
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations: [{level: excerpt_seen, on: 2026-11-28, note: "vendor note; competing views recorded in the RX register (A13)"}]
+
+- id: SRC-EXCELSIOR-QTW
+  type: vendor_white_paper
+  title: "Quadratic Throat Waveguide white paper"
+  identity:
+    authors: Excelsior Audio
+    landing_url: https://excelsior-audio.com/Publications/QTWaveguide/QTWaveguide_WhitePaper.pdf
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-15, note: "listed locally; not read in this pass"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md
+
+- id: SRC-CROWE-ES600
+  type: vendor_documentation
+  title: "Crowe ES-600 biradial horn with measured comparisons"
+  identity:
+    authors: J. Crowe
+    landing_url: https://josephcrowe.com/blogs/news/es-600-biradial-horn
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-15, note: "commercial page with measurements; not read in this pass"}]
+  what_it_does_not_establish: "A commercial performance claim is not reproduced measurement, and photos prove nothing."
+
+- id: SRC-SMOLEN-1017743JAES20200061
+  type: journal_article
+  title: "3-D horn optimization (Smolen & Halley)"
+  year: 2020
+  identity:
+    doi: 10.17743/jaes.2020.0061
+    authors: Smolen, Halley
+    landing_url: https://doi.org/10.17743/jaes.2020.0061
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-15, note: "local bibliography marks a verified abstract"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md#L67
+
+- id: SRC-WADBRO-10113715M1021131
+  type: journal_article
+  title: "Adjoint-based 3-D horn shape optimization (Schmidt, Wadbro, Berggren)"
+  year: 2016
+  identity:
+    doi: 10.1137/15M1021131
+    authors: Schmidt, Wadbro, Berggren
+    landing_url: https://doi.org/10.1137/15M1021131
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "abstract"}]
+  dossier_refs:
+    - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L44
+
+- id: SRC-COMSOL-HORNSHAPE
+  type: vendor_documentation
+  title: "COMSOL horn shape optimization model documentation"
+  identity:
+    authors: COMSOL
+    landing_url: https://doc.comsol.com/6.3/doc/com.comsol.help.models.aco.horn_shape_optimization/horn_shape_optimization.html
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "documentation pointer; not read in this pass"}]
+  what_it_does_not_establish: "A worked example in another toolchain is not an implementation instruction for this repo's pinned solver."
+
+- id: SRC-CAD-2021103126
+  type: journal_article
+  title: "Morph/rollback geometry DOI lead (Takahashi et al.)"
+  identity:
+    doi: 10.1016/j.cad.2021.103126
+    authors: Takahashi et al.
+    landing_url: https://doi.org/10.1016/j.cad.2021.103126
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "title supplied by a local handoff; scope not freshly verified - may be a geometry method, not horn physics"}]
+  dossier_refs:
+    - docs/research/typologies/klangfilm_lame_handoff_2026-11-16/01_IMPLEMENTATION_HANDOFF.md#L632
+
+- id: SRC-CADG-2020101881
+  type: journal_article
+  title: "Geometry DOI lead (Ummidivarapu et al.)"
+  identity:
+    doi: 10.1016/j.cagd.2020.101881
+    authors: Ummidivarapu et al.
+    landing_url: https://doi.org/10.1016/j.cagd.2020.101881
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "scope not freshly verified; may be a numerical/geometry method"}]
+  dossier_refs:
+    - docs/research/typologies/klangfilm_lame_handoff_2026-11-16/01_IMPLEMENTATION_HANDOFF.md#L633
+
+- id: SRC-WAVEMOTI-2021102732
+  type: journal_article
+  title: "Wave motion DOI lead (Khajah et al.)"
+  identity:
+    doi: 10.1016/j.wavemoti.2021.102732
+    authors: Khajah et al.
+    landing_url: https://doi.org/10.1016/j.wavemoti.2021.102732
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "scope not freshly verified"}]
+  dossier_refs:
+    - docs/research/typologies/klangfilm_lame_handoff_2026-11-16/01_IMPLEMENTATION_HANDOFF.md#L634
+
+- id: SRC-CMA-200605005
+  type: journal_article
+  title: "Shape and topology optimization of an acoustic horn (Wadbro & Berggren)"
+  identity:
+    doi: 10.1016/j.cma.2006.05.005
+    authors: Wadbro, Berggren
+    landing_url: https://doi.org/10.1016/j.cma.2006.05.005
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-30, note: "abstract/DOI"}]
+  dossier_refs:
+    - docs/research/typologies/klangfilm_lame_handoff_2026-11-16/01_IMPLEMENTATION_HANDOFF.md#L635
+
+- id: SRC-JASA-100035803
+  type: journal_article
+  title: "Printed waveguide secondary transmission paths (2025)"
+  identity:
+    doi: 10.1121/10.0035803
+    landing_url: https://doi.org/10.1121/10.0035803
+  access_status: abstract_seen
+  rights: unknown
+  access_observations: [{level: abstract_seen, on: 2026-11-15, note: "verified abstract"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md#L70
+
+# --- Standards (public scope only; no compliance claim, no normative text copied).
+
+- id: SRC-CTA-2034B
+  type: standard
+  title: "ANSI/CTA-2034-B Standard Method of Measurement for In-Home Loudspeakers"
+  identity:
+    standard_designation: ANSI/CTA-2034-B
+    landing_url: https://www.cta.tech/standards/ansicta-2034-b/
+  access_status: metadata_only
+  rights: restricted
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "public scope page only; normative text is not redistributable"}]
+  what_it_does_not_establish: "No compliance claim may be made from a scope page."
+
+- id: SRC-IEC-60268-21
+  type: standard
+  title: "IEC 60268-21 Sound system equipment - Acoustical (aural) measurements"
+  identity:
+    standard_designation: IEC 60268-21
+    landing_url: https://webstore.iec.ch/en/publication/28687
+  access_status: metadata_only
+  rights: restricted
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "catalogue page only"}]
+
+- id: SRC-IEC-60268-22
+  type: standard
+  title: "IEC 60268-22 Electrical and mechanical measurements"
+  identity:
+    standard_designation: IEC 60268-22
+    landing_url: https://webstore.iec.ch/en/publication/60560
+  access_status: metadata_only
+  rights: restricted
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "catalogue page only"}]
+
+- id: SRC-AES56
+  type: standard
+  title: "AES56-2008: AES standard on acoustics - Sound source modeling - Loudspeaker polar radiation measurements"
+  identity:
+    standard_designation: AES56-2008
+    edition: "2008"
+    landing_url: https://www.aes.org/publications/standards/preview.cfm?ID=72
+  access_status: metadata_only
+  rights: restricted
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "preview only; no normative text is held locally"}]
+  corrections:
+    - "2026-12-01 [reported_by_audit_unverified] designation and scope resolved to AES56-2008, loudspeaker polar radiation measurements. Reported by the 2026-12-01 independent audit; no normative text is held and the edition was not re-checked against a copy here."
+  what_it_does_not_establish: "No normative text is held (rights: restricted). It does not define this repo's corridor, weights or pass rules, and citing it is not a compliance claim."
+
+- id: SRC-AES75
+  type: standard
+  title: "AES75-2023: AES standard for acoustics - Measuring loudspeaker maximum linear sound levels using noise"
+  identity:
+    standard_designation: AES75-2023
+    edition: "2023"
+    landing_url: https://aes.org/standards/AES75/
+  access_status: metadata_only
+  rights: restricted
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "scope page only; no normative text is held locally"}]
+  corrections:
+    - "2026-12-01 [reported_by_audit_unverified] designation and scope resolved to AES75-2023, maximum linear sound level using noise. Reported by the 2026-12-01 independent audit; no normative text is held and the edition was not re-checked against a copy here."
+  what_it_does_not_establish: "A maximum-linear-level measurement procedure is not a directivity, loading or optimisation standard, and a linear BEM solve cannot produce its result. No normative text is held."
+
+# --- Optimization and retrieval-engineering references (metadata only; they justify tests, never campaigns).
+
+- id: SRC-HANSEN-160400772
+  type: preprint
+  title: "The CMA Evolution Strategy: A Tutorial (Hansen)"
+  identity:
+    arxiv: "1604.00772"
+    authors: N. Hansen
+    landing_url: https://arxiv.org/abs/1604.00772
+  access_status: metadata_only
+  rights: open_license
+  access_observations: [{level: metadata_only, on: 2026-11-15, note: "cited locally as a read-summary; not re-read here"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md#L72
+
+- id: SRC-TURBO-191001739
+  type: preprint
+  title: "Scalable Global Optimization via Local Bayesian Optimization (TuRBO)"
+  identity:
+    arxiv: "1910.01739"
+    landing_url: https://arxiv.org/abs/1910.01739
+  access_status: metadata_only
+  rights: open_license
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "verified as present locally in two places"}]
+  dossier_refs:
+    - docs/research/typologies/HORN_WHITEPAPERS_2026-11-15.md#L71
+
+- id: SRC-BOTORCH-DOCS
+  type: software_documentation
+  title: "BoTorch documentation"
+  identity:
+    landing_url: https://botorch.org/docs/
+  access_status: metadata_only
+  rights: open_license
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "locate the docs matching the installed version before citing behaviour"}]
+
+- id: SRC-BOUNDARYLAB
+  type: software
+  title: "Boundary Lab (JWSound)"
+  identity:
+    landing_url: https://github.com/JWSound/boundary-lab
+  access_status: metadata_only
+  rights: unknown
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "verify against the pinned local code before citing behaviour"}]
+
+- id: SRC-BEIR-210408663
+  type: preprint
+  title: "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of IR Models"
+  year: 2021
+  identity:
+    arxiv: "2104.08663"
+    landing_url: https://arxiv.org/abs/2104.08663
+  access_status: metadata_only
+  rights: open_license
+  access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally; lexical-baseline reference only"}]
+  what_it_does_not_establish: "Robust lexical baselines elsewhere do not prove anything about this repo's held-out tasks; measure them here."
+

@@ -12,6 +12,8 @@ different constructions and constraints. Do not silently impose constant-directi
 scoring on intentionally non-CD horns. Check the actual brief, objective version and
 resolved targets; a DI slope target does not itself define sloping beamwidth targets.
 
+For new scored v11+ campaigns, read [SIZE_POLICY.md](SIZE_POLICY.md) before authoring a brief or generator.
+
 ## Reading path
 
 1. Choose a compact family reference below; follow its detailed dossier and corrections.
@@ -19,6 +21,18 @@ resolved targets; a DI slope target does not itself define sloping beamwidth tar
    [Keele applicability claim](claims/KH-001_keele_mouth_heuristic.md).
 3. Check current code/config and relevant measured evidence for an implementation decision.
    Research labels describe their original evidence, not a new verification by this cleanup.
+
+For a question rather than a browse — "does this apply here?", "which metric is that?", "what
+contradicts this?" — resolve it against the registry instead of grepping dossiers:
+
+```
+.venv\Scripts\python.exe -m hornlab_search.research literature query "<the request>"
+```
+
+That returns a packet with the required sources, the contrary evidence, the code anchors, the
+`Do NOT conflate` list, and an explicit NOT-FOUND when nothing local exists. Contract and field
+semantics: [RESEARCH_BASIS_SCHEMA_2026-12-01.md](RESEARCH_BASIS_SCHEMA_2026-12-01.md). A packet is
+not evidence and not an authorization.
 
 | Family | Compact reference |
 |---|---|

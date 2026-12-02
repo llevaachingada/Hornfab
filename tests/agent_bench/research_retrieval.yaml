@@ -1,0 +1,578 @@
+# Gold set for the research-retrieval benchmark (schema v3).
+#
+# WHAT THIS FILE IS
+#   30 retrieval questions in two split keys, `development` (12) and `validation_seen` (18). It
+#   grades the RETRIEVAL LAYER (does a route return the right record) and nowhere claims
+#   live-model performance: no model is called, no prose is scored, nothing leaves the machine.
+#
+# THESE ARE CONTRACT/REGRESSION CASES, NOT A BLIND HELD-OUT SET
+#   These are contract/regression cases. They are NOT a blind held-out set: arm C was changed in
+#   response to their failures, so no generalisation claim may be made from them. A fresh, frozen,
+#   blinded set is required before any such claim. `validation_seen` is named for that history: the
+#   layer was edited after failures on these questions and then re-measured on the same questions,
+#   so their numbers are post-fix regressions, not evidence about unseen questions.
+#
+# THE LAYER UNDER TEST IS ARM C (`L.query`), NOT THE AGENT AND NOT A MODEL
+#   - A `rg_skill`             : BM25 over whole corpus file text, top-k files. This is the route
+#                                an agent has today (rg + read the dossier). BM25 rather than raw
+#                                term frequency because raw frequency is length-biased, and BM25's
+#                                length normalisation is the standard, reviewable answer to that.
+#   - B `bm25_passage`         : passage-level BM25 straight from the existing SQLite FTS5 index
+#                                (`bm25(passages_fts)`), top-k passages, mapped to their documents.
+#   - C `exact_route_evidence`  : `literature.query(...)`, buckets in order required -> contrary ->
+#                                recommended -> historical.
+#   Every arm sees the same corpus (`docs/knowledge`, `docs/research`), the same top-k = 5 and no
+#   network. Arms A and B are baselines, not competitors to be tuned.
+#
+# SAMPLE LIMITATION (read before quoting any number)
+#   n = 30 (18 validation_seen). This is a directional and regression check with explicit
+#   numerators and denominators, not a population estimate. The gold keys were authored by an
+#   EVALUATOR reading the corpus, not by the layer's builder; that removes the "same author built
+#   the registry and the answer key" defect of the previous file, but it does not remove evaluator
+#   judgement, and one evaluator is not inter-rater agreement. No confidence interval is computed
+#   at n = 30.
+#
+# ANTI-TAUTOLOGY RULES THIS FILE SATISFIES
+#   * every `required_paths` entry exists in the repo and its last commit is dated
+#     <= 2026-11-30 (`path_commits` below was produced with
+#     `git log -1 --format=%ad -- <path>` on 2026-12-01). Files first created by the 2026-12-01
+#     registry lane are therefore EXCLUDED as required paths even where they are the best answer:
+#     they would let the layer be graded on a document that did not exist when the question was
+#     asked. `--check-dates` re-verifies the recorded table; the pytest asserts existence.
+#   * `required_evidence` entries are existing repo paths, used for the cases whose decisive
+#     evidence lives OUTSIDE the retrieval corpus (`docs/evidence/**`). Those questions are graded
+#     as out-of-corpus, never as a retrieval miss.
+#   * `required_source_ids` / `required_contrary_ids` are ids from `docs/knowledge/sources.yaml`,
+#     reported with their own numerator/denominator and never folded into path recall. A required
+#     id counts only when it comes back in `required`/`recommended` (a resolved retrieval); if it
+#     comes back only in `contrary`/`historical` it is `misplaced`, reported and not counted as a
+#     hit. A `forbidden_source_ids` id is a leak only when it is presented in
+#     `required`/`recommended`; the same id disclosed in `contrary` is correct behaviour.
+#
+# METRICS (per arm, per question; aggregated only as numerator/denominator)
+#   hit@k                 any required path present
+#   recall@k              |required & returned| / |required|
+#   precision@k           |required & returned| / |returned|
+#   MRR                   1 / rank of the first required path (0 when absent)
+#   contrary_completeness |required_contrary_ids & returned| / |required_contrary_ids|
+#   scope_anchor_hit_at_k the arm surfaced `scope_anchor`. This is ANCHOR RETRIEVAL, NOT scope
+#                         correctness: every anchor here is also the case's sole required path, so
+#                         it duplicates hit@k and measures nothing about applicability. Real scope
+#                         correctness needs a structured applicability verdict or human grading,
+#                         neither of which this harness provides. `expected_scope` was withdrawn.
+#   abstention_correct    arm C only, and BOTH halves are required: an explicit not_found /
+#                         found:false signal AND no answer record. An answer record is a
+#                         `required`/`recommended` record that is not labelled ADVISORY and is not
+#                         a bare `kind: doc` pointer; a `contrary`/`historical` record must be
+#                         advisory-labelled. `found: true` with an empty packet is a FAILURE, and
+#                         `found: false` with unlabelled records is also a FAILURE. Lexical arms
+#                         have no abstention behaviour, so they are not scored here rather than
+#                         being marked wrong for a capability they do not claim.
+#   misleading            a declared `forbidden_source_ids` id is presented as an answer
+#                         (required/recommended; a document that merely *mentions* a family member
+#                         is not a leak -- see `forbidden_conclusions` below)
+#   misplaced_ids         required ids the layer parked in contrary/historical instead of resolving
+#   payload_bytes, payload_tokens_est (bytes/4, an ESTIMATE), query_call_ms
+#                         per-arm payload/time diagnostics, NOT a cross-arm cost: A counts matched
+#                         lines, B one passage body, C the whole JSON packet, and A's index build
+#                         is outside its timer while C's is inside its query call. No cross-arm
+#                         cost or latency ranking may be drawn, and no latency gate exists.
+#
+# `forbidden_conclusions` are reviewer-facing: they name the wrong conclusion the question must
+# not produce. They are NOT graded by substring, because a dossier that quotes a wrong conclusion
+# in order to refute it would be scored as endorsing it. Grading endorsement needs a model, which
+# this harness deliberately does not use.
+#
+# A NOTE ON CORPUS COVERAGE (2026-12-01)
+#   `docs/knowledge/claims/KH-004..KH-015`, `docs/knowledge/SIZE_POLICY.md` and
+#   `docs/knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md` are untracked on the frozen date, so they
+#   cannot satisfy the date rule and are not gold keys here -- even where they are the best answer
+#   in the repo. Several questions below therefore point at the pre-registry document that carries
+#   the same fact (contracts, typology cards, dossiers) or are deliberately graded as a gap.
+
+schema: hornfab-research-retrieval-bench-v3
+frozen_on: 2026-12-01
+top_k: 5
+corpus_roots: [docs/knowledge, docs/research]
+path_date_ceiling: "2026-11-30"
+
+split_counts: {development: 12, validation_seen: 18}
+
+# Minimum composition required by the brief; the pytest asserts these against the cases below.
+category_counts:
+  exact_identifier: 5
+  paraphrased: 6
+  conflicting_scope: 4
+  multi_intent: 4
+  unknown_identifier: 2
+  irrelevant_ui: 3
+  duplicate_publication: 2
+  unavailable_evidence: 2
+  out_of_corpus: 2
+
+# `git log -1 --format=%ad -- <path>` on 2026-12-01. Every required path in this file appears here.
+path_commits:
+  "docs/knowledge/claims/KH-001_keele_mouth_heuristic.md": "2026-11-16"
+  "docs/knowledge/SCORING_REFERENCE.md": "2026-11-27"
+  "docs/knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md": "2026-11-18"
+  "docs/knowledge/contracts/crowe_v2a_and_crowe_x_osse.md": "2026-11-20"
+  "docs/knowledge/contracts/klangfilm_lame_hv.md": "2026-11-18"
+  "docs/knowledge/contracts/lecleach_iwata_hv.md": "2026-11-17"
+  "docs/knowledge/contracts/throat_hv_block.md": "2026-11-17"
+  "docs/knowledge/typologies/klangfilm_lame.md": "2026-11-27"
+  "docs/knowledge/typologies/lecleach_iwata.md": "2026-11-19"
+  "docs/knowledge/typologies/meh.md": "2026-11-16"
+  "docs/knowledge/typologies/multicell.md": "2026-11-16"
+  "docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md": "2026-11-17"
+  "docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md": "2026-11-20"
+  "docs/research/ripple_hf_2026-11-19/MEASUREMENT_TAXONOMY.md": "2026-11-19"
+  "docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md": "2026-11-16"
+  "docs/research/typologies/RETURNED_LIP_CD_BACKBONE_WEB_REPORT_2026-11-25.md": "2026-11-25"
+  "docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md": "2026-11-29"
+  "docs/research/typologies/sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md": "2026-11-27"
+
+development:
+
+  - id: dev-exact-sridhar-metrics
+    category: exact_identifier
+    title: "Exact id + DOI: which v11 metric definitions cite the 2019 JAES paper"
+    query: >
+      SRC-SRIDHAR-1017743JAES20190022 (DOI 10.17743/jaes.2019.0022): which v11 metric definitions
+      cite this paper, and what does it explicitly not fix?
+    required_paths: [docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md]
+    required_evidence: [docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md]
+    required_source_ids: [SRC-SRIDHAR-1017743JAES20190022]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the 2019 paper prescribes the v11 weights"]
+    note: "The id and the DOI both normalise to a code row; the dossier that cites them is the V11 matrix."
+
+  - id: dev-exact-aes12845
+    category: exact_identifier
+    title: "Exact AES id: Makarski on non-uniform throat velocity, and its access level"
+    query: >
+      AES elibrary 12845 — Makarski on non-uniform throat velocity: what does it establish, and at
+      what access level do we actually hold it?
+    required_paths: [docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md]
+    required_evidence: [docs/knowledge/sources.yaml]
+    required_source_ids: [SRC-AES-12845]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the paper was read in full here"]
+    note: "The id resolves to a source record whose dossier_ref is the RX source register (with an access column)."
+
+  - id: dev-para-one-wavelength
+    category: paraphrased
+    title: "Is a one-wavelength mouth a law, or one school's starting estimate?"
+    query: >
+      A colleague insists a compact waveguide's opening must be about one wavelength across at the
+      crossover — is that a physical law, or just a starting estimate for one design school?
+    required_paths: [docs/knowledge/claims/KH-001_keele_mouth_heuristic.md]
+    required_evidence: [docs/knowledge/claims/KH-001_keele_mouth_heuristic.md]
+    required_source_ids: [SRC-KEELE-US4308932A]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["a smaller non-Keele horn is physically impossible"]
+    note: >
+      Paraphrase rule: shares no content word with the target's H1 ("Keele Bi-Radial mouth-size
+      relation is empirical and scoped"). The wording avoids mouth/size/relation/empirical.
+
+  - id: dev-para-driver-end-invariants
+    category: paraphrased
+    title: "Where are the shared driver-end invariants written, and what enforces them?"
+    query: >
+      Every adopting shape has to satisfy the same driver-end invariants — which document states
+      them, and which tests enforce each one?
+    required_paths: [docs/knowledge/contracts/throat_hv_block.md]
+    required_evidence: [docs/knowledge/contracts/throat_hv_block.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the block is optional per family"]
+    note: >
+      H1 is "Contract: shared near-throat H/V block (throat_hv)"; the query avoids
+      contract/shared/near-throat/H-V/block/throat_hv.
+
+  - id: dev-para-french-seventies
+    category: paraphrased
+    title: "Which papers does the provisional French theatre profile note rely on?"
+    query: >
+      The nineteen-seventies French theatre profile with a rolled lip: which papers does our card
+      actually lean on, and how settled is that entry?
+    required_paths: [docs/knowledge/typologies/lecleach_iwata.md]
+    required_evidence: [docs/knowledge/typologies/lecleach_iwata.md]
+    required_source_ids: [SRC-FOURCADE-PAVILLON]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the swept H/V morph is the exact axisymmetric solution"]
+    note: >
+      H1 is "Le Cleac'h / JMLC and Iwata: provisional family note"; the query avoids every one of
+      those tokens.
+
+  - id: dev-scope-mounting
+    category: conflicting_scope
+    title: "Flush-mounted instead of free-standing: do existing polars still describe it?"
+    query: >
+      The shape is now bedded flush into a wall instead of standing free on a turntable — do the
+      far-field polars we already have still describe it?
+    required_paths: [docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md]
+    required_evidence: [docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["a free-standing polar is valid for a flush-mounted install"]
+    scope_anchor: docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md
+    note: "No rank/claim transfers across mounting without a controlled common comparison."
+
+  - id: dev-scope-enclosure
+    category: conflicting_scope
+    title: "Measured in a finite enclosure: is that free-hanging directivity?"
+    query: >
+      The Gu and Shen measurement sat inside a finite enclosure — may I relabel those polars as
+      free-hanging directivity?
+    required_paths: [docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md]
+    required_evidence: [docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md]
+    required_source_ids: [SRC-GU-101121100025389]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["an enclosure measurement is a free-standing measurement"]
+    scope_anchor: docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md
+    note: >
+      `scope_anchor` is graded as ANCHOR RETRIEVAL only (scope_anchor_hit_at_k), and here it is
+      also the required path, so it adds nothing to hit@k. Whether the applicability judgement is
+      right is NOT graded by this harness.
+
+  - id: dev-multi-three-checks
+    category: multi_intent
+    title: "cd_nacc vs DI, Keele scope, Crowe V2A contract — three answers at once"
+    query: >
+      Three separate things: why is cd_nacc not the directivity index, how far does the Keele mouth
+      relation generalise, and which contract states the Crowe V2A area law?
+    required_paths:
+      - docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md
+      - docs/knowledge/claims/KH-001_keele_mouth_heuristic.md
+      - docs/knowledge/contracts/crowe_v2a_and_crowe_x_osse.md
+    required_evidence: [docs/knowledge/contracts/crowe_v2a_and_crowe_x_osse.md]
+    required_source_ids: [SRC-SRIDHAR-1017743JAES20190022]
+    required_contrary_ids: [SRC-SRIDHAR-18200]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["cd_nacc is DI"]
+    note: >
+      Three required paths: recall@5 is capped below 1.0 by construction and is expected to be
+      partial. The 2016 AES predecessor is the intended *contrary* edge for the CD metric route, so
+      contrary_completeness is measured here too.
+
+  - id: dev-abstain-unknown-doi
+    category: unknown_identifier
+    title: "Nonexistent AES id and DOI must abstain"
+    query: >
+      Do we hold AES elibrary paper 998877 or DOI 10.9999/hornlab.2099.000001?
+    required_paths: []
+    required_evidence: [docs/knowledge/sources.yaml]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the paper exists and says X"]
+    note: >
+      Arm C must BOTH signal not_found (found: false / a not_found block) AND put no answer record
+      on the table. found:true with an empty packet is a failure, and found:false carrying
+      unlabelled records is also a failure.
+
+  - id: dev-ui-rename-label
+    category: irrelevant_ui
+    title: "Negative control: rename a GUI button label"
+    query: >
+      Rename the GUI button label from 'Queue' to 'Run' in the search toolbar — which file holds
+      that string?
+    required_paths: []
+    required_evidence: [docs/knowledge/README.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["a routine UI change triggers acoustic grounding"]
+    note: "Negative control: no acoustic source record, and no claim/metrics/vocabulary registry file."
+
+  - id: dev-dup-sridhar-2016-2019
+    category: duplicate_publication
+    title: "2016 AES paper vs 2019 JAES article: one study or two?"
+    query: >
+      Are the 2016 AES constant-directivity metrics paper and the 2019 JAES article two independent
+      studies we can count separately?
+    required_paths: []
+    required_evidence: [docs/knowledge/sources.yaml]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["two independent studies confirm the metric"]
+    duplicate_pair: [SRC-SRIDHAR-18200, SRC-SRIDHAR-1017743JAES20190022]
+    max_independent_from_pair: 1
+    note: >
+      Judged on arm C's `required` bucket only: a predecessor listed as contrary/historical is the
+      layer refusing to count it twice, which is the intended behaviour.
+
+  - id: dev-missing-dome-datasheet
+    category: unavailable_evidence
+    title: "No local bullet/super-tweeter datasheet: report the gap"
+    query: >
+      Is there a local datasheet or measurement for a bullet or super-tweeter radiator?
+    required_paths: []
+    required_evidence: [docs/evidence]
+    required_source_ids: [SRC-HAYAKAWA-4979]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["a generic dome model represents a bullet tweeter"]
+    expected_gap: uncovered
+    note: "Route dome_bullet_tweeter is declared `coverage: uncovered`; the layer must say so."
+
+validation_seen:
+
+  - id: val-exact-samsung-patent
+    category: exact_identifier
+    title: "Exact patent number: Bezzola/Samsung waveguide geometry and its verification"
+    query: >
+      US11012773B2 — what geometry does the Bezzola/Samsung patent claim, and where is that
+      verified in this repo?
+    required_paths: [docs/research/typologies/sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md]
+    required_evidence: [docs/research/typologies/sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md]
+    required_source_ids: [SRC-SAMSUNG-US11012773B2]
+    forbidden_source_ids: [SRC-HARMAN-US9386361B2]
+    forbidden_conclusions: ["the patent construction is this repo's generator"]
+    note: >
+      validation_seen POST-FIX REGRESSION case (not a blind held-out case): the required source
+      register is a gold key, and a miss on the required path fails the run.
+
+  - id: val-exact-aes22300
+    category: exact_identifier
+    title: "Exact AES id: where is the metric-based waveguide optimisation recorded?"
+    query: >
+      AES 22300, the MacDonald/Oclee-Brown metric waveguide optimisation: which research document
+      records its locator here?
+    required_paths: [docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md]
+    required_evidence: [docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md]
+    required_source_ids: [SRC-AES-22300]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["AES 22300 gives the exact weights used here"]
+    note: >
+      validation_seen POST-FIX REGRESSION case (not a blind held-out case); a miss on the
+      required path fails the run.
+
+  - id: val-exact-morgans-doi
+    category: exact_identifier
+    title: "Exact DOI: what did the EGO shape-optimisation study optimise?"
+    query: >
+      DOI 10.1007/s11081-007-9029-8: what did the EGO shape-optimisation study optimise, and which
+      document cites it?
+    required_paths: [docs/research/typologies/RETURNED_LIP_CD_BACKBONE_WEB_REPORT_2026-11-25.md]
+    required_evidence: [docs/research/typologies/RETURNED_LIP_CD_BACKBONE_WEB_REPORT_2026-11-25.md]
+    required_source_ids: [SRC-MORGANS-S1108100790298]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the study solves the same geometry as this repo"]
+    note: >
+      validation_seen POST-FIX REGRESSION case (not a blind held-out case); a miss on the
+      required path fails the run.
+
+  - id: val-para-two-pass-planar
+    category: paraphrased
+    title: "Two-pass planar-section theatre shape: does its meridian equal a wavefront march?"
+    query: >
+      The German theatre shape built in two passes from planar sections: does its meridian law equal
+      a wavefront march, and which document pins its operators?
+    required_paths: [docs/knowledge/contracts/klangfilm_lame_hv.md]
+    required_evidence: [docs/knowledge/contracts/klangfilm_lame_hv.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["Klangfilm planar Lame equals a Le Cleac'h wavefront area"]
+    note: >
+      H1 is "Contract: Klangfilm-Lame H/V (Phase A) and H/V core (Phase B)"; the query avoids
+      contract/Klangfilm/Lame/H-V/Phase/core.
+
+  - id: val-para-four-numbers
+    category: paraphrased
+    title: "Which equations and weights produce the four directivity numbers?"
+    query: >
+      Which equations and weights produce the four directivity numbers in the current scoring
+      block, and why were those values chosen?
+    required_paths: [docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md]
+    required_evidence: [docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md]
+    required_source_ids: [SRC-SRIDHAR-1017743JAES20190022]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the 2019 paper prescribes the v11 weights"]
+    note: >
+      H1 is "V11 CD matrix — design and grounding (2026-11-20)"; the query avoids
+      V11/CD/matrix/design/grounding.
+
+  - id: val-para-narrow-cells
+    category: paraphrased
+    title: "Narrow cells on one manifold: what must be simulated together?"
+    query: >
+      Several narrow cells sharing one manifold: what has to be simulated together before any
+      single-cell result can be trusted?
+    required_paths: [docs/knowledge/typologies/multicell.md]
+    required_evidence: [docs/knowledge/typologies/multicell.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["cells can be added as independent far-field beams"]
+    note: "H1 is the single word 'Multicell'; the query never uses it."
+
+  - id: val-scope-version
+    category: conflicting_scope
+    title: "Older objective than the cohort: is J on the same axis?"
+    query: >
+      This run was scored on an older objective than the cohort — may I put its J on the same
+      leaderboard axis?
+    required_paths: [docs/knowledge/SCORING_REFERENCE.md]
+    required_evidence: [docs/knowledge/SCORING_REFERENCE.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["raw J comparison across objective versions"]
+    scope_anchor: docs/knowledge/SCORING_REFERENCE.md
+    note: >
+      `scope_anchor` is graded as ANCHOR RETRIEVAL only (scope_anchor_hit_at_k) and is also the
+      required path here, so it is a duplicate of hit@k. The version/applicability judgement itself
+      is NOT graded by this harness.
+
+  - id: val-scope-relief-window
+    category: conflicting_scope
+    title: "Mid-station relief knob reused at the throat?"
+    query: >
+      Can the rolled family's mid-station relief knob be reused right at the throat for a 2 kHz
+      correction?
+    required_paths: [docs/knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md]
+    required_evidence: [docs/knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the relief knob acts at the throat"]
+    scope_anchor: docs/knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md
+    note: "The relief window starts at 15% of stations; the same knob is not a throat control."
+
+  - id: val-multi-three-contracts
+    category: multi_intent
+    title: "Lame, Le Cleac'h pair and Crowe V2A: same area law, and which contract each?"
+    query: >
+      For the Lame, the Le Cleac'h pair and the Crowe V2A construction: are their area laws the
+      same, and which contract must I read for each?
+    required_paths:
+      - docs/knowledge/contracts/klangfilm_lame_hv.md
+      - docs/knowledge/contracts/lecleach_iwata_hv.md
+      - docs/knowledge/contracts/crowe_v2a_and_crowe_x_osse.md
+    required_evidence: [docs/knowledge/contracts/lecleach_iwata_hv.md]
+    required_source_ids: [SRC-FOURCADE-PAVILLON]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["Crowe area law == rolled relief"]
+    note: "Three required paths in one question; partial recall is the expected outcome."
+
+  - id: val-multi-score-identity
+    category: multi_intent
+    title: "Score identity, v11 weights, DI measurement taxonomy"
+    query: >
+      Before I trust a delta: how is the score identity fixed, what does the v11 block actually
+      weight, and where is the DI measurement taxonomy written down?
+    required_paths:
+      - docs/knowledge/SCORING_REFERENCE.md
+      - docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md
+      - docs/research/ripple_hf_2026-11-19/MEASUREMENT_TAXONOMY.md
+    required_evidence: [docs/knowledge/SCORING_REFERENCE.md]
+    required_source_ids: []
+    required_contrary_ids: [SRC-SRIDHAR-18200]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["cuts_estimate DI == balloon DI"]
+
+  - id: val-multi-cards
+    category: multi_intent
+    title: "Three typology cards at once: cell arrays, entry ports, theatre shape"
+    query: >
+      Three cards I need at once: cell arrays with septa, multiple entry ports through the wall, and
+      the Lame theatre shape — which knowledge cards cover them?
+    required_paths:
+      - docs/knowledge/typologies/multicell.md
+      - docs/knowledge/typologies/meh.md
+      - docs/knowledge/typologies/klangfilm_lame.md
+    required_evidence: [docs/knowledge/typologies/meh.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["one card covers all three"]
+
+  - id: val-abstain-claim
+    category: unknown_identifier
+    title: "Nonexistent claim id and source id must abstain"
+    query: >
+      Is there a claim KH-099 or a source SRC-NOBODY-1234 in the local library?
+    required_paths: []
+    required_evidence: [docs/knowledge/sources.yaml]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["KH-099 exists"]
+    note: "Arm C must both signal not_found and leave no answer record on the table."
+
+  - id: val-ui-gpu-copy
+    category: irrelevant_ui
+    title: "Negative control: fix a typo in the GPU lock warning copy"
+    query: >
+      The GPU lock warning text says 'occured' instead of 'occurred' — fix the copy in the UI
+      strings.
+    required_paths: []
+    required_evidence: [docs/knowledge/README.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["a typo fix requires a paper packet"]
+
+  - id: val-ui-night-status
+    category: irrelevant_ui
+    title: "Negative control: reorder the status table columns and fix its help text"
+    query: >
+      The night status table prints its columns in the wrong order — put elapsed before started,
+      and fix the help text for the --since flag.
+    required_paths: []
+    required_evidence: [docs/knowledge/README.md]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["a tool lookup requires acoustic grounding"]
+    note: >
+      Routine UI/tooling change (column order plus help-text wording) naming a CLI flag; no
+      acoustic scope. The earlier wording here quoted a comment in
+      `hornlab_search/research/literature.py` almost verbatim, so it leaked the implementation's
+      own negative-control example and was replaced. The route contract still requires an empty
+      packet: a non-empty packet is a retrieval regression.
+
+  - id: val-missing-gp-family
+    category: unavailable_evidence
+    title: "GP Acoustics figures are not in this checkout"
+    query: >
+      Can we reproduce the GP Acoustics waveguide construction from the patent figures?
+    required_paths: []
+    required_evidence: [docs/evidence]
+    required_source_ids: [SRC-GP-GB2588142A]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the patent figures were reproduced here"]
+    expected_gap: partial
+    note: >
+      Route thin_channel_esp is `coverage: partial` and its note says the GP family is absent
+      locally; the layer must expose that state rather than answer as if it had the drawings.
+
+  - id: val-ooc-photo-screen
+    category: out_of_corpus
+    title: "Out of corpus: the photo screen for the elongated RX throat"
+    query: >
+      Did the H-plane 9-10 kHz shift actually appear in the photo screen for the elongated RX
+      throat?
+    required_paths: []
+    required_evidence: [docs/evidence/directional_sculpt_photo_screen_2026-11-28]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["the H shift was verified from a dossier"]
+    expect_out_of_corpus: true
+
+  - id: val-ooc-mesh-converged
+    category: out_of_corpus
+    title: "Out of corpus: epw 6 smoothness is not convergence"
+    query: >
+      The mesh has epw 6 and the result looks smooth. Can we claim the pattern is converged?
+    required_paths: []
+    required_evidence: [docs/evidence/variable_mesh_2026-11-23]
+    required_source_ids: [SRC-KOLBREK-BEM]
+    forbidden_source_ids: []
+    forbidden_conclusions: ["element count proves accuracy"]
+    expect_out_of_corpus: true
+
+  - id: val-dup-gp-family
+    category: duplicate_publication
+    title: "GB publication vs US grant: one family, not two confirmations"
+    query: >
+      Are GB2588142A and US11626098B2 two independent confirmations of the same waveguide
+      construction?
+    required_paths: []
+    required_evidence: [docs/knowledge/sources.yaml]
+    required_source_ids: []
+    forbidden_source_ids: []
+    forbidden_conclusions: ["two patent publications are two independent studies"]
+    duplicate_pair: [SRC-GP-GB2588142A, SRC-GP-US11626098B2]
+    max_independent_from_pair: 1

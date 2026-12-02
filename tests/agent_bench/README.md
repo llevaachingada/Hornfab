@@ -40,7 +40,15 @@ answer_key:
   evidence:                 # human-readable pointers to the decisive lines
     - <file:section>
   negative_control: <tag|null>
+  # OPTIONAL (additive, 2026-12-01): grade the retrieval layer, not the prose.
+  required_source_ids: [<stable registry id>, ...]   # must appear in the answer's retrieved_ids
+  forbidden_source_ids: [<stable registry id>, ...]  # retrieving one of these fails the case
 ```
+
+`required_source_ids` is graded against a separate `retrieved_ids` list in the answer file, not
+against answer text. `must_cite_any` alone can be satisfied by echoing a filename; the id check
+cannot. A deferral does not skip either check. Existing cases stay valid — the fields are optional
+and `tests/test_agent_bench.py` does a subset check on answer-key keys.
 
 ## Saving agent answers
 
@@ -50,7 +58,8 @@ After running an agent against a case, save its response as:
 {
   "<case_id>": {
     "text": "<full agent response text>",
-    "cited": ["<path cited by agent>", ...]
+    "cited": ["<path cited by agent>", ...],
+    "retrieved_ids": ["<registry id the retrieval layer returned>", ...]
   }
 }
 ```
@@ -116,3 +125,50 @@ PYTHONPATH=<worktree> python -m pytest tests/test_agent_bench.py -q -p no:cachep
 ```
 
 No model calls, no GPU, no network. All tests complete in under a second.
+
+## Research-retrieval benchmark (rewritten 2026-12-01)
+
+`tests/agent_bench/research_retrieval.yaml` is a separate, deliberately small benchmark for the
+literature layer, not for model prose. All arms are model-free and run over the same corpus with the
+same top-k budget (default 5):
+
+- **A `rg_skill`** — the route an agent has today: BM25 over whole corpus file text, top-k files.
+- **B `bm25_passage`** — passage-level BM25 straight from the SQLite FTS5 index, top-k passages mapped
+  to documents. Reported `unavailable` (with the reason) if there is no index; never substituted.
+- **C `exact_route_evidence`** — the layer under test:
+  `python -m hornlab_search.research literature query "<query>"`.
+
+Per question and per arm it reports `hit@k`, `recall@k` (intersection over required), `precision@k`,
+`MRR`, `contrary_completeness`, `scope_correct`, `abstention_correct`, `misleading` (forbidden ids),
+`duplicate_discipline`, `out_of_corpus_correct`, `gap_reported`, read bytes, an estimated token count
+(bytes/4, labelled an estimate) and latency. Aggregates are numerator/denominator pairs — no bare
+percentages.
+
+The gold set is 30 questions in two splits (12 `development`, 18 `validation_seen`): exact identifiers,
+paraphrases that share no content word with the target heading, conflicting scope, multi-intent,
+unknown identifiers that must abstain, irrelevant-UI questions that must return no acoustic packet,
+duplicate-publication pairs, unavailable evidence and out-of-corpus evidence. Required paths must
+exist on disk and (where the file is tracked) be dated on or before 2026-11-30, so the layer did not
+author its own answer key.
+
+```
+.venv\Scripts\python.exe tools/agent/research_retrieval_bench.py
+.venv\Scripts\python.exe tools/agent/research_retrieval_bench.py --json
+.venv\Scripts\python.exe tools/agent/research_retrieval_bench.py --split validation_seen
+```
+
+**No split is blind.** The second split is called `validation_seen` on purpose: the layer was changed
+in response to failures from these questions and then re-measured on them. These are
+contract/regression cases. A generalisation claim requires a fresh, frozen, blind question set
+adjudicated before the layer's output is seen — that set does not exist yet.
+
+The tool exits non-zero on a structural failure: a missing required id, a forbidden source id in the
+top-k, a confident answer to an abstention question, an acoustic packet for a UI question, or an arm
+that should be measurable reported as unavailable.
+
+Limits, stated in the file header and here: n=30 with one evaluator and no inter-rater check; several
+required paths are untracked files with no commit date and are therefore excluded even where they are
+the best answer; `forbidden_conclusions` are annotations rather than graded text (grading those needs
+a model this harness deliberately does not have). A green run is a regression and precision check —
+not proof of population reliability and not a live-model result.
+

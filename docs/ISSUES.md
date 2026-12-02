@@ -1,7 +1,18 @@
 ﻿# ISSUES
 
 
-## 2026-12-01 — ATH reference benchmark gates
+## 2026-12-01 - research basis / literature layer gates
+
+- DONE: literature registry + `literature` CLI (build/query/doctor/coverage/resolve-source), immutable `CorpusReader` provenance, structured/frozen index, typed routing with tri-state applicability, claims KH-004..KH-016, `EVIDENCE_BRIDGE.yaml`, strict doctor, stale-index exit guard, bridge numeric re-check, skill + `ping_agents` integration; 179 tests pass with and without the cache.
+- OPEN (integrator, primary): **no blind evaluation set exists.** The `validation_seen` split is post-fix, so arm C's 12/19 hit and 14/27 recall are regression numbers, not capability. Build 20-30 natural requests with independently adjudicated relevance keys, freeze them before seeing any output, predeclare thresholds, and run arms A/B/C once. Do not quote the current numbers outside that caveat.
+- OPEN: six families have no research anchor (`beak_v1`, `canonical_record_v2`, `fav008_roll_v1`, `klangfilm_lame_hv_core`, `rolled_family_rect_cd_v1`, `rolled_family_rect_term_v1`) plus the orphan `throat_sculpt_v1`; nine metrics have no authored claim. `literature coverage` reports these per dimension.
+- OPEN (source access): Morgans thesis/EGO/mouth/BEM, GP Acoustics `GB2588142A`/`US20210110808A1`/`US11626098B2`, Hayakawa `4979`, `EP0301552`, `US8094854B2` and AES `17969` remain absent from this checkout; their routes are partial/uncovered and no content was reconstructed. No paywalled full text acquired.
+- OPEN: two scope questions cannot be answered from the packet because their deciding documents are prose-only. Add a claiming record that nominates its deciding document rather than promoting documents into `required`.
+- OPEN (owner): `docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md` P23 still attributes `S0003682X23004176` to "Gu et al."; the `sources.yaml` correction (Xiao et al., id preserved) is authoritative.
+- OPEN: evidence label defect - `min_re_z_from_900` is computed as `re[f >= 880].min()` and the realised minimum is the 896.28 Hz bin. Rename the field or fix the label.
+- DO NOT: read a retrieved packet as evidence of reading or as authorization; promote an access level without a located passage and content hash; quote J across objective identities; treat the `validation_seen` split as held-out.
+
+## 2026-12-01 - ATH reference benchmark gates
 
 - DONE: corrected parity tooling + 14 tests; authenticated Ath bank; X/S/F/M/#488 parity; ABEC M1/M2; 15 v11-scored reference screens; M Rev2 extension sweep; GUI reference runs.
 - OPEN (owner/integrator): true infinite baffle for X/2021/#488 needs Boundary Lab or a solver aperture BC; the shell results are ATH_DERIVED unbaffled.

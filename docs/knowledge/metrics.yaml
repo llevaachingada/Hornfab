@@ -1,0 +1,211 @@
+# Metric identity map (retrieval layer).
+#
+# Schema: docs/knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md layer 3 ("metrics").
+#
+# HARD RULE: this file is LINKAGE ONLY. It never restates a default, a weight, a tolerance or a
+# band value. Those live in code (`hornlab_search/objective/*`, `hornlab_search/metrics/*`) and in
+# `docs/knowledge/SCORING_REFERENCE.md`. If this file ever carries a number that also appears in
+# code, it has become a second objective contract and is wrong.
+#
+# `role` separates four things an agent must never conflate:
+#   weighted_objective_term  enters J for the listed versions
+#   diagnostic_reported      computed and reported, never weighted
+#   gate                     a pass/fail constraint, not a score
+#   policy                   an owner policy layer, not a measurement
+
+schema: hornfab-metrics-v1
+updated_on: 2026-12-01
+authority:
+  code: hornlab_search/objective/versions.py
+  prose: docs/knowledge/SCORING_REFERENCE.md
+  note: >
+    Version identifiers are read from SUPPORTED_OBJECTIVE_VERSIONS at runtime; the list below is a
+    snapshot for retrieval only and the doctor command re-checks it against the module.
+
+metrics:
+
+  - symbol: cd_lw_db
+    label: "CD listening-window uniformity"
+    concept: listening_window
+    code: {path: hornlab_search/metrics/cd.py, symbol: "listening_window_metrics / _window_lw"}
+    objective_versions: [11]
+    role: weighted_objective_term
+    inputs: [balloon (nf, nb), balloon_dirs, balloon_grid]
+    units: dB
+    failure_mode: "nan when fewer than two in-band samples; without a balloon it degrades to a H/V-cuts fallback that must be labelled"
+    forbidden_equivalences: ["flatness term", "coverage corridor error"]
+    claims: [KH-005]
+
+  - symbol: cd_nacc
+    label: "Normalised aligned polar cross-correlation"
+    concept: nacc_polar_correlation
+    code: {path: hornlab_search/metrics/cd.py, symbol: "nacc_mean / nacc_matrix"}
+    objective_versions: [11]
+    role: weighted_objective_term
+    inputs: [spl_h_db, spl_v_db, h_angles_deg, v_angles_deg]
+    units: dimensionless 0-1
+    failure_mode: "nan with n_pairs=0 when fewer than two in-band frequencies or a length mismatch"
+    forbidden_equivalences: ["DI", "DI spread", "coverage error"]
+    claims: [KH-006]
+
+  - symbol: cd_di_std_db
+    label: "DI spread (log-frequency weighted std of DI)"
+    concept: di_spread_term
+    code: {path: hornlab_search/metrics/cd.py, symbol: di_std_log_db}
+    objective_versions: [11]
+    role: weighted_objective_term
+    inputs: [freqs_hz, di_db]
+    units: dB
+    failure_mode: "nan with fewer than three usable in-band samples"
+    forbidden_equivalences: ["DI slope", "cd_nacc"]
+    claims: [KH-006]
+
+  - symbol: offaxis_smooth_db
+    label: "Off-axis fixed-angle residual"
+    concept: offaxis_residual
+    code: {path: hornlab_search/metrics/cd.py, symbol: offaxis_smooth_db}
+    objective_versions: [11]
+    role: weighted_objective_term
+    inputs: [H cuts at fixed angles, V cuts at fixed angles, reference mode]
+    units: dB
+    failure_mode: "missing angle samples are skipped; nan when none remain"
+    forbidden_equivalences: ["coverage corridor/target term"]
+    claims: []
+
+  - symbol: cd_omega_2pi
+    label: "Forward-region solid angle / 2*pi"
+    concept: omega_2pi_report_only
+    code: {path: hornlab_search/metrics/cd.py, symbol: "cd_omega_2pi / _omega_forward_region"}
+    objective_versions: [11]
+    role: diagnostic_reported
+    inputs: [balloon, balloon_grid]
+    units: dimensionless
+    failure_mode: "sentinel -1.0 / nan when the grid does not describe the balloon (n_theta*n_phi != nb)"
+    forbidden_equivalences: ["a weighted term", "a literal measured value of -1"]
+    claims: [KH-007]
+
+  - symbol: rip
+    label: "Detrended ripple"
+    concept: ripple_term
+    code: {path: hornlab_search/objective/scalar_v2.py, symbol: _v2_ripple_values}
+    objective_versions: [2, 3, 4, 6, 7, 9, 10, 11]
+    role: weighted_objective_term
+    inputs: [per-frequency H/V cuts, coverage angles]
+    units: dB
+    failure_mode: "falls back to stored ripple_h_db/ripple_v_db; v9+ add ripple_region semantics"
+    forbidden_equivalences: ["internal reflection coefficient", "cd_lw"]
+    claims: []
+
+  - symbol: load_near
+    label: "Throat loading (under-target Re(Z) hinge + loading-onset ratio)"
+    aliases: ["load", "load_near"]
+    concept: loading_and_impedance
+    code: {path: hornlab_search/objective/scalar_v6.py, symbol: _load_near_term}
+    objective_versions: [6, 7, 9, 10, 11]
+    role: weighted_objective_term
+    inputs: [z_throat_real, frequency grid, target z_min]
+    units: dimensionless / normalised
+    failure_mode: "NaN term fill when z_real is missing or the band is empty"
+    forbidden_equivalences: ["an accepted design", "a universal physical requirement"]
+    claims: []
+
+  - symbol: z_smooth
+    label: "Re(Z) smoothness above f0"
+    concept: loading_and_impedance
+    code: {path: hornlab_search/objective/scalar_v6.py, symbol: z_smooth}
+    objective_versions: [6]
+    role: weighted_objective_term
+    inputs: [z_throat_real, f0]
+    units: dB-equivalent
+    failure_mode: "NaN term fill with zero samples; 0.0 with one"
+    forbidden_equivalences: ["ripple"]
+    claims: []
+
+  - symbol: di_roughness
+    label: "DI roughness"
+    concept: di_spread_term
+    code: {path: hornlab_search/objective/scalar_v9.py, symbol: V9_BASE_WEIGHTED_KEYS}
+    objective_versions: [9, 10, 11]
+    role: weighted_objective_term
+    inputs: [di_db over band]
+    units: dB
+    failure_mode: "per version NaN rules"
+    forbidden_equivalences: ["cd_di_std"]
+    claims: []
+
+  - symbol: xo_lob
+    label: "MEH crossover lobing"
+    concept: xo_lobing
+    code: {path: hornlab_search/objective/scalar_meh.py, symbol: xo_lob_term}
+    objective_versions: [5]
+    role: weighted_objective_term
+    inputs: [meh_ctx xo_hz, both planes of synthesised response]
+    units: dB (RMS mismatch)
+    failure_mode: "requires a synthesised MEH response; not computable from cuts alone"
+    forbidden_equivalences: ["internal reflection diagnostic", "target.f0_hz"]
+    claims: []
+
+  - symbol: port_reflection_diagnostic
+    label: "Port/internal reflection diagnostic"
+    concept: internal_reflection_diagnostic
+    code: {path: hornlab_search/metrics/reflection.py, symbol: "port_reflection_diagnostic / translate_reflection_phase"}
+    objective_versions: []
+    role: diagnostic_reported
+    inputs: [complex pressure and volume velocity, reference plane]
+    units: dimensionless coefficient
+    failure_mode: "refuses phase translation unless plane_mode_verified; a flaring wavefront is not a plane-wave reflection"
+    forbidden_equivalences: ["xo_lob", "a measured room reflection", "a loading gate"]
+    claims: []
+
+  - symbol: size_soft_penalty
+    label: "Product size soft penalty"
+    concept: size_policy
+    code: {path: hornlab_search/objective/size_penalty.py, symbol: soft_penalty_block}
+    objective_versions: [11]
+    role: weighted_objective_term
+    inputs: [resolved envelope, utilisation]
+    units: penalty added to J
+    failure_mode: "must remain soft for new v11+ campaigns; a hard refusal for size is policy drift"
+    doc_anchor: docs/knowledge/SIZE_POLICY.md
+    forbidden_equivalences: ["geometry-validity gate"]
+    claims: [KH-015]
+
+  - symbol: lfp_loaded_gate
+    label: "Low-frequency loading gate (v8 only)"
+    concept: loading_and_impedance
+    code: {path: hornlab_search/objective/scalar_v8.py, symbol: "lfp_crossover_ratio / loaded_re_z / lfp_re_z"}
+    objective_versions: [8]
+    registration_status: >
+      NOT REGISTERED: 8 is absent from SUPPORTED_OBJECTIVE_VERSIONS, scalar_v8.py says so itself, and
+      no v9/v10/v11 module imports it. This gate is INERT for current scored runs. Do not describe a
+      loading gate as active unless the resolved objective version is 8.
+    role: gate
+    inputs: [Re(Z) at and above f0, driver parameters]
+    units: ratio
+    failure_mode: "a failed loading constraint is information, not a licence to lower the gate"
+    forbidden_equivalences: ["internal reflection", "a blanket loading rule for every typology"]
+    claims: []
+
+  - symbol: di_source
+    label: "DI provenance flag"
+    concept: di_source_identity
+    code: {path: hornlab_search/types.py, symbol: MetricSet.di_source}
+    objective_versions: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+    role: gate
+    inputs: []
+    units: enum {balloon, cuts_estimate}
+    failure_mode: "a cuts_estimate DI presented as real DI is a silent killer"
+    forbidden_equivalences: ["cuts_estimate == balloon"]
+    claims: []
+
+  - symbol: mesh_epw
+    label: "Elements per wavelength"
+    concept: mesh_epw
+    code: {path: hornlab_search/types.py, symbol: MeshSpec.epw}
+    objective_versions: []
+    role: diagnostic_reported
+    inputs: [edge length, sound speed]
+    units: elements per wavelength
+    failure_mode: "f_valid = C/(epw*edge_len) is a mesh statement, not an accuracy guarantee"
+    forbidden_equivalences: ["accuracy", "a universal EPW proof"]
+    claims: [KH-014]

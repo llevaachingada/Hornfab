@@ -1,0 +1,648 @@
+# Research route map (retrieval layer).
+#
+# Schema: docs/knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md layer 3 ("routes").
+#
+# A route answers one question: "for this request, what literature and code MUST be considered,
+# what contradicts it, and what must never be conflated?" It is a retrieval contract, not a policy.
+#
+# `authorization` is always "none". A retrieved source justifies asking a question; it does not
+# authorize a campaign, a gate, a weight, a GPU solve or a geometry change. Any route with no local
+# anchor is `coverage: uncovered` — an explicit gap, never a silent omission.
+
+schema: hornfab-research-routes-v1
+updated_on: 2026-12-01
+vocabulary: docs/knowledge/vocabulary.yaml
+sources: docs/knowledge/sources.yaml
+
+routes:
+
+  - id: rx_elongated_throat_hv
+    question: >
+      For an elongated RX-style throat, does the H-plane want an inward rounded waist and the
+      V-plane an outward relief, and what is already known to go wrong?
+    triggers:
+      terms: ["RX", "elongated throat", "H waist", "rounded waist", "V relief", "inward", "outward", "throat sculpt", "9 kHz shift", "10 kHz"]
+      families: [directional_throat_v1, directional_throat_v2, directional_throat_v3, directional_throat_v4, directional_throat_v5, directional_throat_v5g, directional_parent_v1, sculpted_rosse_throat_v1, sculpted_rosse_dir_v2, sculpted_rosse_dir_v2f, sculpted_rosse_dir_v2p]
+      symptoms: ["HF H widening", "H-plane narrowing", "throat-induced asymmetry"]
+    required_evidence:
+      - "local measured screen/HF-sweep evidence for THIS family and brief identity"
+      - "actual generator code for the knob under discussion (commanded vs realised geometry)"
+      - "at least one independent construction source, not only the vendor page"
+    required_source_ids: [SRC-HARMAN-US9924249B2, SRC-SAMSUNG-US11012773B2, SRC-BATIK-ATH, SRC-AES-12845, SRC-MAKARSKI-61507]
+    contrary_source_ids: [SRC-HARMAN-US9386361B2]
+    historical_source_ids: [SRC-AUDIOHORN-RX, SRC-AUDIOHORN-CWS]
+    code_anchors:
+      - {path: hornlab_search/design/generators/directional_throat_family.py, symbol: "g_dst_h_radius_mm / g_dst_v_lift_mm"}
+      - {path: hornlab_search/design/generators/directional_throat_v4_family.py, symbol: "KNOBS (forbid reverse V flare)"}
+    forbidden_equivalences:
+      - "H waist == V relief"
+      - "V relief == V delay tube"
+      - "commanded waist z == realised minimum-radius station"
+      - "vendor shape name == this repo's construction (no CAD attribution)"
+    next_step: "Compare against the family's own measured H/V onset record before proposing a new throat law; treat vendor prose as a hypothesis."
+    coverage: partial
+    coverage_note: "The two patent families are present at excerpt level; Makarski's modal papers are abstract/metadata only; no local measurement of the adverse 9-10 kHz H shift was located by name in the registry."
+    authorization: none
+    out_of_corpus_evidence:
+      - "docs/evidence/directional_sculpt_photo_screen_2026-11-28 (screen/HF-sweep rows)"
+      - "docs/evidence/directional_campaign_2026-11-30"
+      - "runs/directional_throat_*"
+
+  - id: compact_700hz_80x50
+    question: >
+      A compact horn asked for 700 Hz use and 80x50 coverage: which of flare fc, loading onset,
+      HV control onset, driver power/phase/crossover and product size actually governs the answer?
+    triggers:
+      terms: ["700 Hz", "80x50", "80 x 50", "compact", "crossover", "coverage target", "too small", "impossible", "mouth size", "mouth-size"]
+      families: [lecleach_swept_hv, sculpted_rosse_meridians_v1, rolled_family_rect_v1, klangfilm_lame_v1, directional_throat_v5]
+      symptoms: ["coverage not met at f0", "loading fails near crossover"]
+    required_evidence:
+      - "resolved brief: target.f0_hz, coverage angles as TOTAL angle, band edges"
+      - "resolved size policy state (soft vs legacy hard) from the RESOLVED config"
+      - "actual driver power/phase handling, not an assumed crossover slope"
+    required_source_ids: [SRC-KEELE-US4308932A, SRC-KEELE-MOUTH-DBKEELE, SRC-AES-5981, SRC-GU-101121100025389]
+    contrary_source_ids: [SRC-GU-S0003682X23004176]
+    historical_source_ids: [SRC-KEELE-EXPONENTIAL-DBKEELE]
+    code_anchors:
+      - {path: hornlab_search/targets/spec.py, symbol: "coverage_h_deg / coverage_v_deg (total included angle)"}
+      - {path: hornlab_search/targets/spec.py, symbol: f0_hz}
+      - {path: hornlab_search/config.py, symbol: "EnvelopePolicy / envelope_policy"}
+      - {path: hornlab_search/search/campaign_size_policy.py, symbol: "resolved-config size validation"}
+    forbidden_equivalences:
+      - "80x50 total == +-80/+-50 half angles"
+      - "f0_hz == meh.xo_hz == driver minimum crossover"
+      - "coverage achieved at f0 == coverage held across the band"
+      - "Keele mouth heuristic == a universal feasibility law"
+      - "product box == physical validity"
+    next_step: "Read the resolved brief and the size policy state, then check the family's own loading record; do not refuse geometry from a heuristic."
+    coverage: covered
+    authorization: none
+
+  - id: bb_h_hf_horizontal
+    question: >
+      Does raising bb_h widen the HF horizontal pattern — and what does that widening cost — for a given
+      body, brief and objective identity?
+    triggers:
+      terms: ["bb_h", "g_bb_h", "bb_v", "backbone blend", "HF H width", "HF horizontal", "body angle", "bb_h dose", "widening", "H target at 8 kHz"]
+      families: [rolled_family_rect_bb_v1, klangfilm_lame_hv_bb_v1, rows_bb_v1]
+      symptoms: ["wider HF H", "narrower HF H", "bb_h cannot reach the H target", "J falls while loading fails"]
+    required_evidence:
+      - "the predeclared experiment on the SAME body, brief and objective identity, with its pass rules written before the solves (docs/evidence/cd_backbone_2026-11-25/PREDECLARED.md)"
+      - "the H width at the 6-8 kHz bins AND the throat loading minimum from the same run; widening is not the whole result (results.json#/rolled/runs/<name>/H/28 and .../min_re_z_from_900)"
+      - "the actual blend law and its bounds from code"
+      - "the actual scorer bands that would register the change"
+      - "for any body other than the two solved rolled bodies: its own control solve first, because the Lamé counter-example shows the same lever failing rule 2 at every dose"
+    required_source_ids: []
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors:
+      - {path: hornlab_search/design/generators/_cd_backbone_v1.py, symbol: "lambda(psi) = bb_h*cos^2 + bb_v*sin^2; MAX_BODY_SUM"}
+      - {path: hornlab_search/design/generators/cd_backbone_family.py, symbol: BB_KNOB_KEYS}
+    forbidden_equivalences:
+      - "bb_h == coverage_h_deg"
+      - "bb_h change == HF-only change"
+      - "lowest J == an accepted design"
+      - "a dossier bb_v range == the code bound"
+      - "min_re_z_from_900 == a value at 900 Hz (the saved grid has 896.28 Hz there and analyze.py scans f >= 880)"
+      - "the rolled dose curve == a general law for every backbone body or family"
+    contrary_notes:
+      - "J is non-monotone on this axis: 8.1209 (control) -> 6.4735 -> 5.7429 -> 5.4070 -> 4.6755 (bb_h 0.65) -> 5.5594 (bb_h 1.0). The lowest-J candidate fails a predeclared rule, so J must not pick the dose."
+      - "The same lever fails on the Klangfilm-Lamé body: its control already fails rule 2 (H 61.5-69.5 deg across 2037-4037 Hz) and every dose stays in 46.8-85.8 deg with loading 0.487-0.608 against a 0.617 floor. No Lamé candidate passes; this is a body limit, not a dose-tuning problem."
+      - "Widening at 8 kHz costs throat loading at g_bb_throat_frac 0.15 (min Re(z) 0.998 -> 0.864 -> 0.610 at bb_h 0.45/0.65/1.0), so a dose is only legal together with its near-throat flare."
+    evidence:
+      - {ref: docs/evidence/cd_backbone_2026-11-25/results.json, locator: "#/rolled/runs/control/H/28", note: "control H at 8000 Hz = 54.8 deg"}
+      - {ref: docs/evidence/cd_backbone_2026-11-25/results.json, locator: "#/rolled/runs/rolled_bb_h050/H/28", note: "H at 8000 Hz = 65.7 deg at bb_h 0.50"}
+      - {ref: docs/evidence/cd_backbone_2026-11-25/results.json, locator: "#/rolled/runs/rolled_bb_h100/H/28", note: "H at 8000 Hz = 77.9 deg at bb_h 1.00"}
+      - {ref: docs/evidence/cd_backbone_2026-11-25/results.json, locator: "#/rolled/runs/rolled_bb_h065/min_re_z_from_900", note: "loading minimum 0.8638 fails rule 5 at bb_h 0.65, throat 0.15"}
+      - {ref: docs/evidence/cd_backbone_2026-11-25/results.json, locator: "#/rolled/checks/rolled_bb_h065_th025", note: "all six predeclared rules true for bb_h 0.65 with throat 0.25"}
+      - {ref: docs/evidence/cd_backbone_2026-11-25/results.json, locator: "#/lame/checks/lame_bb_h100_m040", note: "Lamé fails rules 2 and 5 at full dose"}
+      - {ref: docs/evidence/cd_backbone_2026-11-25/PREDECLARED.md, locator: "sections 'Pass rule (per candidate)' and the three addenda (01:25Z / 01:40Z / 15:39Z)", note: "the six rules were written before the solves; the dose bracket is post-hoc but predeclared. Markdown has no JSON pointer; the machine-applied form is results.json#/rolled/checks/."}
+    next_step: "State the body, brief and objective identity, read H at the 6-8 kHz bins together with min Re(z), and check the predeclared verdict. Do not import the rolled dose curve to another family without its own control solve."
+    coverage: covered
+    coverage_note: >
+      COVERED for the empirical sub-question on the solved rolled body: the predeclared experiment, its dose
+      bracket, its epw-9 re-check and a second rolled body all exist locally (KH-016). UNCOVERED as a general law:
+      the Lamé counter-example shows the same lever failing, and no external source is claimed for either direction.
+    authorization: none
+    out_of_corpus_evidence:
+      - "docs/evidence/cd_backbone_2026-11-25/PREDECLARED.md"
+      - "docs/evidence/cd_backbone_2026-11-25/results.json"
+      - "docs/evidence/cd_backbone_2026-11-25/README.md"
+      - "docs/evidence/cd_backbone_2026-11-25/results_transfer.json"
+
+  - id: cd_metric_change
+    question: >
+      What changes if cd_nacc / cd_lw / cd_di_std / offaxis_smooth / rip is retuned, and is the
+      resulting J comparison even legal?
+    triggers:
+      terms: ["cd_nacc", "cd_lw", "cd_di_std", "offaxis_smooth", "rip", "CD metric", "constant directivity", "weight", "tolerance", "v11"]
+      metrics: [cd_nacc, cd_lw_db, cd_di_std_db, offaxis_smooth_db, rip, di_roughness]
+      symptoms: ["J improved but pattern unchanged", "metric moves with band choice"]
+    required_evidence:
+      - "the exact metric definition and its code symbol"
+      - "the complete score identity (version, brief, mesh) for both sides of any comparison"
+      - "the actual 3D sampling used (balloon vs cuts), and the declared di_source"
+    required_source_ids: [SRC-SRIDHAR-1017743JAES20190022, SRC-GU-1017743JAES20220265]
+    contrary_source_ids: [SRC-SRIDHAR-18200]
+    historical_source_ids: []
+    code_anchors:
+      - {path: hornlab_search/metrics/cd.py, symbol: "cd_lw_db / cd_nacc / cd_di_std_db / offaxis_smooth_db / cd_omega_2pi"}
+      - {path: hornlab_search/objective/scalar_v11.py, symbol: "v11 cd block wiring"}
+      - {path: hornlab_search/objective/versions.py, symbol: SUPPORTED_OBJECTIVE_VERSIONS}
+    forbidden_equivalences:
+      - "cd_nacc == DI"
+      - "cd_lw == flatness"
+      - "cd_di_std == DI slope"
+      - "offaxis_smooth == coverage"
+      - "rip == internal reflection"
+      - "raw J comparison across objective versions"
+      - "2019 paper prescribes the v11 weights"
+    next_step: "Read the resolved brief and the metric's own code, then state the identity of both J values before comparing anything."
+    coverage: covered
+    authorization: none
+    out_of_corpus_evidence:
+      - "docs/evidence/cd_backbone_2026-11-25"
+      - "docs/evidence/v11_common_ledger_2026-11-30"
+
+  - id: internal_reflection_crossover
+    question: "A ripple near the crossover: is it an internal reflection, a room/boundary effect, a lobing artifact, or a sampling artifact?"
+    triggers:
+      terms: ["internal reflection", "reflection", "ripple", "near crossover", "standing wave", "impulse", "group delay", "port", "baffle", "wall", "in-wall", "freestanding", "near field"]
+      metrics: [port_reflection_diagnostic, rip, xo_lob]
+      symptoms: ["ripple near crossover", "periodic response ripple", "pattern changes when the box is mounted differently"]
+    required_evidence:
+      - "complex pressure AND volume velocity, with the reference plane recorded"
+      - "a frequency sampling dense enough to distinguish ripple from aliasing"
+      - "plane_mode_verified before any phase translation"
+      - "the mounting/boundary state of the model or the measurement: freestanding, infinite baffle, wall-adjacent or in-enclosure"
+      - "for a boundary claim: whether the evidence is about INTERIOR cavity behaviour or EXTERIOR coupling to a surface (they are different questions with different sources)"
+    required_source_ids: [SRC-AES-20574, SRC-AES-17969]
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors:
+      - {path: hornlab_search/metrics/reflection.py, symbol: "port_reflection_diagnostic / translate_reflection_phase"}
+      - {path: hornlab_search/objective/scalar_meh.py, symbol: xo_lob_term}
+    forbidden_equivalences:
+      - "reflection diagnostic == MEH lobing term"
+      - "internal reflection == low-frequency loading gate"
+      - "a sparse sweep ripple == a proven internal echo"
+      - "pressure magnitude alone == a reflection coefficient"
+      - "exterior boundary coupling (infinite perpendicular surface) == an internal cavity reflection"
+      - "an in-enclosure solve == a freestanding solve"
+      - "a vendor freestanding-vs-in-wall note == a validated baffle theory"
+    next_step: "Name the diagnostic, the reference plane and the mounting state; if the reference plane is unverified or the mounting state is unstated, report it as an open question rather than a reflection."
+    coverage: partial
+    coverage_note: >
+      The transfer-matrix/impedance reference is present at metadata level and the reflecting-boundary paper is
+      absent locally (scope per its corrected record: exterior coupling at an infinite perpendicular surface, compared
+      to BERIM and measurement). No local measurement separates an internal cavity echo from an exterior boundary
+      effect, and the only freestanding-vs-in-wall item is a vendor note (SRC-AUDIOHORN-MOUNTING, excerpt level).
+    authorization: none
+    out_of_corpus_evidence:
+      - "docs/evidence/directivity_review_2026-11-30"
+      - "runs/*/fields (dense sweeps)"
+
+  - id: dome_bullet_tweeter
+    question: "A dome or bullet-tweeter request: which radiator model applies, and what can a linear BEM not prove?"
+    triggers:
+      terms: ["dome", "bullet tweeter", "super tweeter", "ring radiator", "annular", "phase center", "lobing", "tweeter"]
+      symptoms: ["vertical lobing at crossover", "phase-center mismatch"]
+    required_evidence:
+      - "the actual driver architecture from the driver catalog"
+      - "a real datasheet or independent measurement for the specific driver"
+      - "an explicit statement that linear BEM cannot establish nonlinear maximum output"
+    required_source_ids: [SRC-HAYAKAWA-4979, SRC-US-8094854B2, SRC-AES-22841]
+    contrary_source_ids: []
+    historical_source_ids: [SRC-EP-0301552, SRC-AES-23204, SRC-AES-20947]
+    code_anchors:
+      - {path: hornlab_search/driver/catalog.py, symbol: ARCHITECTURES}
+    forbidden_equivalences:
+      - "dome taxonomy == horn throat H/V shape"
+      - "bullet tweeter == compression driver surrogate"
+      - "a 'bullet' source exists as a code symbol (it does not)"
+      - "linear BEM == nonlinear maximum output"
+      - "patent numbers apply universally to every dome"
+    next_step: "Establish the radiator architecture and datasheet first; if none exists locally, report the missing source rather than modelling a generic dome."
+    coverage: uncovered
+    coverage_note: "No bullet/super-tweeter source or symbol exists locally; the dome sources are metadata-only or absent."
+    authorization: none
+    out_of_corpus_evidence:
+      - "docs/evidence (no local dome/bullet measurement found)"
+
+  - id: jmlc_rolled_klangfilm_crowe_identity
+    question: "Two constructions look alike on the outside: are they the same law?"
+    triggers:
+      terms: ["JMLC", "Le Cleac'h", "rolled", "Klangfilm", "Lame", "Crowe", "same shape", "morph", "rollback"]
+      families: [lecleach_swept_hv, rolled_family_rect_v1, rolled_family_section_v1, klangfilm_lame_v1, klangfilm_lame_hv_cd, crowe_hv_area_aspect_v1, sculpted_rosse_meridians_v1]
+    required_evidence:
+      - "each construction's own area/wavefront law, from code or its contract note"
+      - "the actual knob mapping for each family"
+      - "which parent law (if any) still governs the 3-D junction"
+    required_source_ids: [SRC-FOURCADE-PAVILLON, SRC-BATIK-ROSSE]
+    contrary_source_ids: []
+    historical_source_ids: [SRC-CAD-2021103126, SRC-CADG-2020101881, SRC-WAVEMOTI-2021102732]
+    code_anchors:
+      - {path: hornlab_search/design/generators/lecleach_swept_hv.py, symbol: KEYS}
+      - {path: hornlab_search/design/generators/rolled_family.py, symbol: "shape_keys() / RELIEF_KEYS"}
+      - {path: hornlab_search/design/generators/klangfilm_lame_family.py, symbol: SHAPE_KEYS}
+      - {path: hornlab_search/design/generators/crowe_hv_area_aspect_v1.py, symbol: "PARAM_KEYS / is_family_spec"}
+    forbidden_equivalences:
+      - "Klangfilm planar Lame == Le Cleac'h wavefront area"
+      - "Crowe area law == rolled relief"
+      - "independent H and V marches == one shared wavefront station"
+      - "outer visual similarity == same construction"
+      - "one J identity across these families"
+    contracts: [docs/knowledge/contracts/klangfilm_lame_hv.md, docs/knowledge/contracts/lecleach_iwata_hv.md, docs/knowledge/contracts/crowe_v2a_and_crowe_x_osse.md]
+    next_step: "Quote each family's own law from code or its contract, and refuse the identity question until both are stated."
+    coverage: covered
+    authorization: none
+
+  - id: thin_channel_esp
+    question: "A thin-channel / ESP / phase-plug / corrugated-lens request: does the open-horn law even apply?"
+    triggers:
+      terms: ["ESP", "phase plug", "corrugated", "lens", "thin channel", "slot", "annular channel", "waveguide channel"]
+      symptoms: ["channel resonance", "path-length equalisation"]
+    required_evidence:
+      - "the confined-domain assumption stated explicitly (channel length, clearance, reference plane)"
+      - "mode cut-on and geometry source/excitation separated"
+      - "evidence that a thin-domain metric is not being extrapolated to an open horn"
+    required_source_ids: [SRC-GP-GB2588142A, SRC-GP-US11626098B2, SRC-AES-22300]
+    contrary_source_ids: []
+    historical_source_ids: [SRC-SALFORD-1318281]
+    code_anchors:
+      - {path: hornlab_search/driver/compression.py, symbol: "short lossless channels / phase_plug_model"}
+      - {path: hornlab_search/driver/coupling.py, symbol: phase_plug_model}
+      - {path: hornlab_search/design/generators/grid.py, symbol: "corrugated-horn mouth-ripple note"}
+    forbidden_equivalences:
+      - "phase-plug channel == horn wall corrugation"
+      - "mouth ridge/ripple == fore-aft corrugation"
+      - "thin-domain metric == generic open-horn directivity law"
+      - "ESP == a symbol that exists in this repo (it does not)"
+    next_step: "State the domain first. If the request is an open horn, this route does not apply; if it is a confined channel, the thin-domain caveats bind."
+    coverage: partial
+    coverage_note: "GP Acoustics patent family is absent locally; only the driver-side channel code and the mouth-ripple note are available."
+    authorization: none
+    out_of_corpus_evidence:
+      - "docs/evidence (no local thin-channel measurement found)"
+
+  - id: optimizer_claim
+    question: "An optimizer claim: which policy actually ran, and is the comparison legal?"
+    triggers:
+      terms: ["EGO", "BO", "Bayesian", "CMA-ES", "TuRBO", "acquisition", "qLogNEI", "surrogate", "constrained", "multi-objective", "QD"]
+      symptoms: ["better J under a different policy", "surrogate improves but measurements do not"]
+    required_evidence:
+      - "the actual proposal policy from code (cma_seed is not BO)"
+      - "local matched-identity evidence for the claim"
+      - "an explicit statement that a numerical improvement is not a listening result"
+    required_source_ids: [SRC-TURBO-191001739, SRC-HANSEN-160400772, SRC-BOTORCH-DOCS]
+    contrary_source_ids: [SRC-MORGANS-S1108100790298]
+    historical_source_ids: [SRC-WADBRO-10113715M1021131, SRC-CMA-200605005, SRC-SMOLEN-1017743JAES20200061]
+    code_anchors:
+      - {path: hornlab_search/bo/policy.py, symbol: PROPOSAL_POLICIES}
+      - {path: hornlab_search/bo/propose.py, symbol: qLogNEI}
+      - {path: hornlab_search/bo/turbo.py, symbol: SELECTION_TRUST_REGION}
+      - {path: hornlab_search/search/cma.py, symbol: STRICT_PROTOCOL}
+    forbidden_equivalences:
+      - "cma_seed policy == CMA-ES optimisation"
+      - "trust-region acquisition == EGO (no EGO symbol exists here)"
+      - "numerical improvement == listening result"
+      - "train across different score/mesh/solve identities"
+    next_step: "Name the policy and the identity, then check the local matched evidence; pool nothing."
+    coverage: covered
+    authorization: none
+
+  - id: bem_validity
+    question: "Does a BEM result show behaviour, or does it show the mesh?"
+    triggers:
+      terms: ["BEM", "mesh", "epw", "convergence", "quadrature", "far field", "EPW", "discretisation", "fit error"]
+      metrics: [mesh_epw, di_source]
+      symptoms: ["result changes with mesh density", "fit residual larger than the claimed gain"]
+    required_evidence:
+      - "the actual mesh and the f_valid derived from it"
+      - "mesh validity against the ACTUAL inner surface, not the generator's intended points"
+      - "the declared DI source"
+    required_source_ids: [SRC-KOLBREK-BEM, SRC-JASA-100035803]
+    contrary_source_ids: []
+    historical_source_ids: [SRC-KOLBREK-INTRO]
+    code_anchors:
+      - {path: hornlab_search/types.py, symbol: MeshSpec.epw}
+      - {path: hornlab_search/compare/export_for_bl.py, symbol: "f_valid_p95 / f_valid_max"}
+      - {path: hornlab_search/mesh/build.py, symbol: "bbox assertion (mesh_scale guard)"}
+    forbidden_equivalences:
+      - "element count == accuracy"
+      - "assumed epw == measured edge length"
+      - "cuts_estimate DI == balloon DI"
+      - "a universal EPW proof"
+    doc_anchor: AGENTS.md ("The three silent killers")
+    next_step: "Report the mesh-derived f_valid and the measure-vs-generator residual before interpreting any pattern."
+    coverage: covered
+    authorization: none
+    out_of_corpus_evidence:
+      - "docs/evidence/variable_mesh_2026-11-23"
+      - "docs/evidence/cd_backbone_2026-11-25"
+
+  - id: size_policy
+    question: "The geometry is larger than the product box, or the envelope is in play: refusal or penalty?"
+    triggers:
+      terms: ["product box", "larger than", "too big", "envelope", "size policy", "max_utilization", "sanity max", "size penalty"]
+      symptoms: ["geometry exceeds the envelope"]
+    required_evidence:
+      - "the RESOLVED config's envelope policy (enforce, max_utilization, sanity_max_mm, soft_penalty)"
+      - "confirmation that the campaign is new v11+ and not a historical run being resumed"
+    required_source_ids: []
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors:
+      - {path: hornlab_search/config.py, symbol: "EnvelopePolicy / envelope_policy"}
+      - {path: hornlab_search/objective/size_penalty.py, symbol: soft_penalty_block}
+      - {path: hornlab_search/search/campaign_size_policy.py, symbol: "resolved-config validation"}
+    doc_anchor: docs/knowledge/SIZE_POLICY.md
+    forbidden_equivalences:
+      - "product box == physical validity"
+      - "larger than product box == a refusal"
+      - "mixing size scores on resume"
+    next_step: "Read the resolved envelope policy, then decide; never hard-refuse geometry to fit a product box."
+    coverage: covered
+    authorization: none
+
+  - id: routine_no_research
+    question: "Routine UI copy, a tool lookup, or a library rename: does any acoustic literature belong in the answer?"
+    triggers:
+      terms: ["GUI", "label", "copy", "typo", "rename", "help text", "button", "tool lookup", "where is the file"]
+      symptoms: ["ordinary code navigation"]
+    required_evidence: []
+    required_source_ids: []
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors: []
+    forbidden_equivalences:
+      - "a routine UI change triggers acoustic grounding"
+      - "a tool-lookup question requires a paper packet"
+    next_step: "Answer from code and navigation only. Do not activate a research route."
+    coverage: covered
+    coverage_note: "Negative control: this route must return an EMPTY literature packet. A non-empty packet here is a retrieval regression, not a thoroughness win."
+    authorization: none
+
+  - id: source_identity_access
+    question: "Is this source real, which work is it, and what may we actually claim about it?"
+    triggers:
+      terms: ["DOI", "patent number", "AES", "cite", "citation", "reference", "full text", "abstract", "paywall", "retracted", "correction", "is this the right paper"]
+    required_evidence:
+      - "an exact identifier (DOI / patent publication + kind / AES id / standard edition), not a title match"
+      - "manifestation and edition recorded separately from the work"
+      - "access level recorded as observed, with proof required before full_text_read"
+    required_source_ids: []
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors: []
+    forbidden_equivalences:
+      - "a retrieved link == evidence of reading"
+      - "a successful download == permission to redistribute"
+      - "patent family members == independent studies"
+      - "a journal article == its conference predecessor"
+      - "an abstract == a source for an exact equation or parameter"
+      - "an eponym used in code == the paper having been checked"
+    next_step: "Resolve the identifier in sources.yaml first; if absent, say NOT FOUND and give the search terms, never a fabricated summary."
+    coverage: covered
+    authorization: none
+
+  # --- Broader decisions (2026-12-01). New routes only where an agent would otherwise make a real mistake.
+
+  - id: system_crossover_phase_centre
+    question: >
+      A horn plus woofer system at a crossover: where is the acoustic crossover, what does "phase centre"
+      mean here, and what must exist before either is claimed?
+    triggers:
+      terms: ["crossover", "xo", "phase centre", "phase center", "acoustic centre", "delay", "alignment", "two-way", "woofer", "listening window phase", "measurement geometry"]
+      metrics: [xo_lob]
+      symptoms: ["null at crossover", "vertical lobing at crossover", "horn and woofer disagree on phase", "phase centre quoted with no measurement"]
+    required_evidence:
+      - "the resolved brief's f0_hz stated separately from the crossover frequency being proposed (they are different quantities)"
+      - "the driver data actually held (datasheet or measured impedance/response), not an assumed slope"
+      - "the measurement geometry and reference plane behind any phase or phase-centre number, plus what was equalised"
+    required_source_ids: [SRC-AES-18473, SRC-AES-20947, SRC-AES-5282, SRC-AES-14199]
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors:
+      - {path: hornlab_search/targets/spec.py, symbol: f0_hz}
+      - {path: hornlab_search/objective/scalar_meh.py, symbol: xo_lob_term}
+    forbidden_equivalences:
+      - "f0_hz == the crossover frequency"
+      - "an electrical crossover slope == the acoustic crossover"
+      - "the driver mounting plane == the acoustic phase centre"
+      - "a multi-angle amplitude target == a single-axis optimum"
+      - "a linear-phase filter pair == lobing-free at every seat"
+      - "a simulated phase == a measured phase centre"
+    next_step: "State f0, the proposed crossover, which driver data exists and the measurement geometry; if the driver data is missing, report the gap instead of inventing a slope."
+    coverage: partial
+    coverage_note: >
+      Four crossover-design papers are present at metadata level only (no full text, no equations), and xo_lob
+      exists in code for the MEH path only. No local two-way horn+woofer measurement or phase-centre measurement
+      was found in this pass.
+    authorization: none
+
+  - id: driver_nonlinear_and_hom_limits
+    question: >
+      What do the phase plug, higher-order modes and distortion actually allow, and what can the linear
+      BEM model not establish about the driver?
+    triggers:
+      terms: ["phase plug", "distortion", "max SPL", "maximum output", "maximum linear level", "nonlinear", "HOM", "higher order mode", "compression driver", "power compression", "excursion", "two-inch"]
+      metrics: [load_near]
+      symptoms: ["claiming max SPL from a BEM solve", "distortion claimed from geometry", "throat HOM excitation asserted"]
+    required_evidence:
+      - "an explicit statement that the linear BEM model cannot establish nonlinear distortion, maximum linear level or power compression"
+      - "the actual driver architecture and exit/wavefront from the driver catalog or a datasheet"
+      - "if HOM excitation is claimed: the assumed throat velocity distribution stated as an assumption, not a measurement"
+    required_source_ids: [SRC-AES-12845, SRC-AES-12743, SRC-AES-22265, SRC-MAKARSKI-61507]
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors:
+      - {path: hornlab_search/driver/compression.py, symbol: "short lossless channels / phase_plug_model"}
+      - {path: hornlab_search/driver/coupling.py, symbol: phase_plug_model}
+      - {path: hornlab_search/driver/catalog.py, symbol: ARCHITECTURES}
+    related_routes: [thin_channel_esp]
+    forbidden_equivalences:
+      - "linear BEM == nonlinear maximum output"
+      - "plane-wave cut-on == an excited higher-order mode"
+      - "a phase-plug model == the real driver's phase plug"
+      - "an assumed uniform piston == a compression driver's exit wavefront"
+      - "a distortion claim from geometry alone"
+      - "AES75 maximum linear level == a value a linear solve can produce"
+    next_step: "Separate what was simulated (linear, uniform source) from what is claimed; use the driver's own data or refuse the nonlinear claim. For the confined-channel domain question itself, use thin_channel_esp."
+    coverage: partial
+    coverage_note: >
+      The modal/HOM and matrix-modelling references are abstract or metadata level (AES-12743 is landing-only), so
+      no equation may be taken from them. No local distortion, max-linear-level or power-compression measurement
+      exists; the driver catalog carries an assumed wavefront, not a measured one.
+    authorization: none
+
+  - id: acoustic_method_choice
+    question: >
+      Which acoustical model applies to this question — mode matching, transfer/matrix line, FEM, BEM or source
+      superposition — and where do two applicable methods actually disagree?
+    triggers:
+      terms: ["mode matching", "multimodal", "transfer matrix", "FEM", "BEM", "source superposition", "method choice", "which solver", "cross-check", "validation", "agreement"]
+      metrics: [mesh_epw, di_source]
+      symptoms: ["two methods disagree", "a method's applicability is assumed", "an abstract is used for an equation"]
+    required_evidence:
+      - "the assumption each candidate method makes (domain, mode count, wall impedance, exterior radiation)"
+      - "for a disagreement: both runs' identity, and a statement of what each method cannot represent"
+      - "the local implementation actually used (backend, mesh, source), not a method name"
+    required_source_ids: [SRC-KOLBREK-BEM, SRC-AES-22265, SRC-AES-20574, SRC-MORGANS-EEDD8C4E, SRC-GU-1017743JAES20220265]
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors:
+      - {path: hornlab_search/types.py, symbol: MeshSpec.epw}
+      - {path: hornlab_search/mesh/build.py, symbol: "bbox assertion (mesh_scale guard)"}
+      - {path: hornlab_search/compare/export_for_bl.py, symbol: "f_valid_p95 / f_valid_max"}
+    forbidden_equivalences:
+      - "one method agreeing with another == validation of either"
+      - "mode matching == a full 3-D exterior solve"
+      - "a transfer-matrix input impedance == a radiated pattern"
+      - "BEM == FEM with a different mesh"
+      - "a method ranking invented from metadata"
+      - "an abstract == an equation or a parameter value"
+    next_step: "Name the method and its assumptions before comparing numbers; report a disagreement as a disagreement, never as a ranking."
+    coverage: partial
+    coverage_note: >
+      Method papers are held at abstract/metadata level only. No local cross-method comparison of one geometry
+      (for example BEM vs bempp, or mode matching vs BEM) was found in this pass; the repository's own
+      cross-method check is still listed as open work in the cd_backbone evidence.
+    authorization: none
+
+  - id: manufacturing_and_realism
+    question: >
+      The simulation looks good: which manufacturing tolerance, throat clearance, shell/panel resonance and
+      simulation-to-real gap can still destroy the result?
+    triggers:
+      terms: ["tolerance", "clearance", "shell resonance", "panel resonance", "print artifacts", "roughness", "manufacturing", "build error", "simulation to real", "prototype", "validation"]
+      symptoms: ["prototype disagrees with the solve", "unexplained mid-band resonance", "printed part behaves differently"]
+    required_evidence:
+      - "the actual build tolerance and the throat/clearance dimension it affects"
+      - "a measured prototype or shell resonance before attributing a simulated feature to physics"
+      - "the model's own assumptions stated (linear, rigid wall, thin shell, ideal source)"
+    required_source_ids: []
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors:
+      - {path: hornlab_search/design/generators/grid.py, symbol: grid_outer_points}
+      - {path: hornlab_search/mesh/build.py, symbol: "bbox assertion (mesh_scale guard)"}
+    forbidden_equivalences:
+      - "a rigid-wall BEM solve == a real printed shell"
+      - "a wall-thickness parameter == a measured shell resonance"
+      - "a simulated peak == a manufacturing defect"
+      - "one printed sample == a tolerance distribution"
+      - "a mesh-quality flag == a build-quality statement"
+    next_step: "Report the tolerance and the model's rigid-wall assumption; if no prototype measurement exists, say the sim-to-real step is unverified instead of estimating it."
+    coverage: uncovered
+    coverage_note: >
+      No local tolerance, throat-clearance, shell-resonance or prototype-validation evidence was found. The nearest
+      item is SRC-JASA-100035803 (abstract only: secondary transmission paths in a printed waveguide), which is
+      adjacent to, not evidence for, this question.
+    search_terms:
+      - "loudspeaker horn manufacturing tolerance directivity"
+      - "compression driver throat clearance gap acoustic effect"
+      - "horn shell vibration resonance measurement"
+      - "3D printed waveguide surface roughness acoustic"
+      - "simulation to measurement validation horn loudspeaker"
+    authorization: none
+
+  - id: measurement_claim_and_standards
+    question: >
+      A measured or simulated polar is being reported: which measurement definition applies, and is any standard
+      being claimed rather than merely named?
+    triggers:
+      terms: ["measurement", "standard", "AES56", "AES75", "CTA-2034", "IEC 60268", "compliance", "smoothing", "normalisation", "beamwidth definition", "polar", "balloon"]
+      metrics: [di_source, mesh_epw]
+      symptoms: ["compliance claimed without the text", "beamwidth definition unstated", "a simulated polar presented as a standard measurement"]
+    required_evidence:
+      - "the declared measurement geometry, normalisation, smoothing and beamwidth definition used for the number"
+      - "whether the number is simulated or measured, and the DI source flag when it is simulated"
+      - "the standard's exact designation and edition, with the access level that supports it; no normative text is held locally"
+    required_source_ids: [SRC-AES56, SRC-CTA-2034B, SRC-IEC-60268-21, SRC-AES75]
+    contrary_source_ids: []
+    historical_source_ids: []
+    code_anchors:
+      - {path: hornlab_search/types.py, symbol: MetricSet.di_source}
+      - {path: hornlab_search/metrics/cd.py, symbol: "_window_lw"}
+    forbidden_equivalences:
+      - "a cited standard number == compliance"
+      - "AES56 or CTA-2034 == this repository's corridor or weights"
+      - "AES75 maximum linear sound level == anything a linear solve produces"
+      - "a simulated beamwidth == a standard measurement"
+      - "a -6 dB width with an unstated smoothing == a defined beamwidth"
+    next_step: "State simulated vs measured, the definition used and the standard's edition plus access level; never imply compliance without the normative text."
+    coverage: partial
+    coverage_note: >
+      Four measurement standards are present at metadata level with rights: restricted and no normative text held;
+      no local measurement campaign under any of them was found. The definitions therefore cannot be quoted from
+      a held copy here.
+    authorization: none
+
+# --- Family anchors (2026-12-01). One row per implemented family or orphan that no route anchored, so the gap
+# is explicit instead of silent. `status` is an anchor statement, not an evidence-quality score:
+#   anchored  = a local typology card and/or local acoustic evidence exists and the row names it
+#   partial   = some local material exists (card, dossier or a parent's solve) but not for the decision itself
+#   gap       = nothing local; do not invent research for it, and do not silently omit it either
+# These rows do NOT make a family "covered" in `literature coverage`; that command derives coverage from route
+# triggers only. A gap row is deliberately the opposite of a route.
+
+family_coverage:
+
+  - family: beak_v1
+    status: partial
+    route: null
+    reason: "Typology card and dossier exist (typologies/rim_beak.md; research/typologies/FAV_SPLIT_PLANE_PROPOSALS_2026-11-20.md) but no route or source id anchors the beak's own acoustic claim; it is a labeled hypothesis over a rows_bb_v1 / rolled_family_rect_bb_v1 parent."
+    evidence:
+      - docs/knowledge/typologies/rim_beak.md
+      - docs/research/typologies/FAV_SPLIT_PLANE_PROPOSALS_2026-11-20.md
+
+  - family: canonical_record_v2
+    status: anchored
+    route: null
+    reason: "Not a construction law: it solves a contract-v2 record as-is and re-checks the record digest (adapter docstring, senior plan WP 4.2/4.3), so its anchor is the record contract rather than acoustics literature. No acoustic research route applies by design."
+    evidence:
+      - hornlab_search/design/generators/record_body.py
+
+  - family: fav008_roll_v1
+    status: gap
+    route: null
+    reason: "Experimental v1 adapter only ('FAV008 compact rollover search adapter, experimental v1'); no typology card, no source, no route and no local acoustic evidence was found."
+    evidence: []
+
+  - family: klangfilm_lame_hv_core
+    status: gap
+    route: null
+    reason: "CPU geometry interface only: the adapter itself states 'no acoustic readiness claim, and no BEM has been run for this family'. The Lamé backbone evidence does not transfer here and, per the cd_backbone cross-application table, its no-returned-lip geometry is outside that construction."
+    evidence:
+      - hornlab_search/design/generators/klangfilm_lame_hv_core_family.py
+
+  - family: rolled_family_rect_cd_v1
+    status: partial
+    route: bb_h_hf_horizontal
+    reason: "The parent rolled body is solved and controlled locally (anchor fa5b207bca6d is a rolled_family_rect_cd_v1 design; its control solve is in the cd_backbone evidence), but no route line names this kind and no dedicated typology source exists; the CD-backbone claims were tested on its child, rolled_family_rect_bb_v1."
+    evidence:
+      - docs/evidence/cd_backbone_2026-11-25/neutral_parity.json
+      - docs/evidence/cd_backbone_2026-11-25/results.json
+
+  - family: rolled_family_rect_term_v1
+    status: gap
+    route: null
+    reason: "H-only terminal roll-onset/C-return variant with an adapter docstring but no typology card, no source and no route; nothing local anchors an acoustic claim for it."
+    evidence:
+      - hornlab_search/design/generators/rolled_terminal_family.py
+
+  - family: sculpted_rosse_dir_v2p_throat_v1
+    status: gap
+    route: null
+    reason: "Throat-sculpt variant of sculpted_rosse_dir_v2p with no typology card and no route of its own; not assessed in this pass, listed so it is not a silent omission."
+    evidence: []
+
+  - family: throat_sculpt_v1
+    status: anchored_but_orphaned
+    route: null
+    reason: "ORPHAN: no KIND named throat_sculpt_v1 is registered in family_registry, while a typology card and a 2026-11-25 source check do exist (sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md). Its live successors are sculpted_rosse_throat_v1 and directional_throat_v1..v5, all anchored by rx_elongated_throat_hv. Recorded, not resurrected."
+    evidence:
+      - docs/knowledge/typologies/throat_sculpt.md
+      - docs/research/typologies/sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md
+

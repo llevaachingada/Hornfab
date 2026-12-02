@@ -29,9 +29,17 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 CONTAINER = REPO.parent
 
-HORNLAB_SKILLS = [
+SKILLS_DIR = REPO / ".claude" / "skills"
+
+# Assertion baseline: the hornlab skills this checkout is expected to ship. The live
+# list below is derived from SKILLS_DIR so the check cannot silently under-report.
+EXPECTED_HORNLAB_SKILLS = [
     "hornlab-acoustic-grounding",
+    "hornlab-brief-scoring",
+    "hornlab-directional-sculpt",
     "hornlab-evidence",
+    "hornlab-find",
+    "hornlab-generator-family",
     "hornlab-gpu-job",
     "hornlab-night-queue",
     "hornlab-render",
@@ -39,6 +47,20 @@ HORNLAB_SKILLS = [
     "hornlab-shape-check",
     "hornlab-typology-research",
 ]
+
+
+def discover_hornlab_skills(root: Path = SKILLS_DIR) -> list[str]:
+    """hornlab-* skill directories that actually contain a SKILL.md, sorted by name."""
+    if not root.is_dir():
+        return []
+    return sorted(
+        entry.name
+        for entry in root.iterdir()
+        if entry.is_dir() and entry.name.startswith("hornlab-") and (entry / "SKILL.md").is_file()
+    )
+
+
+HORNLAB_SKILLS = discover_hornlab_skills()
 
 RBASSIST_SKILLS = [
     "rbassist-cloud-desktop-clickthrough",
@@ -114,11 +136,21 @@ def static_checks() -> None:
         except Exception as exc:  # noqa: BLE001 - report, do not crash the ping
             check(f"{label}: skill list parses", False, str(exc))
             continue
-        missing = [s for s in HORNLAB_SKILLS if s not in names]
+        missing = [s for s in EXPECTED_HORNLAB_SKILLS if s not in names]
+        unexpected = [s for s in names if s.startswith("hornlab-") and s not in EXPECTED_HORNLAB_SKILLS]
+        not_on_disk = [s for s in EXPECTED_HORNLAB_SKILLS if s not in HORNLAB_SKILLS]
+        extra_on_disk = [s for s in HORNLAB_SKILLS if s not in EXPECTED_HORNLAB_SKILLS]
+        problems = [
+            f"missing {missing}" if missing else "",
+            f"unexpected {unexpected}" if unexpected else "",
+            f"missing on disk {not_on_disk}" if not_on_disk else "",
+            f"unexpected on disk {extra_on_disk}" if extra_on_disk else "",
+        ]
+        problems = [p for p in problems if p]
         check(
-            f"{label}: all 8 hornlab skills discoverable",
-            not missing,
-            f"{len(names)} skills" if not missing else f"missing {missing}",
+            f"{label}: all {len(EXPECTED_HORNLAB_SKILLS)} hornlab skills discoverable",
+            not problems,
+            f"{len(names)} skills" if not problems else "; ".join(problems),
         )
 
     proc = run(bin_cmd + ["debug", "config"], cwd=REPO, timeout=180)

@@ -192,7 +192,14 @@ def main(argv: list[str] | None = None) -> int:
                    help="ISO-8601 UTC instant, or 'now' (default) for the current second")
     b.add_argument("--commit", default="HEAD", help="git ref the committed sources are read from")
     b.add_argument("--out", default=None, help="default runs/analysis/research_<date>_<id8>")
+    # Additive: the literature layer is a sibling subcommand. It uses its OWN nested `litcmd` dest,
+    # so the top-level `cmd` value is never overwritten, and it never touches `build`'s arguments or
+    # the snapshot schema/id. See docs/knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md section 7.
+    from .literature import add_subcommands as _add_literature, dispatch as _dispatch_literature
+    _add_literature(sub)
     a = ap.parse_args(argv)
+    if a.cmd == "literature":
+        return _dispatch_literature(a)
     root = Path(a.root).resolve()
     try:
         snap = build_snapshot(root, a.cutoff, resolve_commit(root, a.commit))

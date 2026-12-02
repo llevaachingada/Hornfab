@@ -1,0 +1,263 @@
+# Evidence bridge: a reverse join from the knowledge layer to evidence that ALREADY exists.
+#
+# What this file is
+# ----------------
+# The knowledge layer (claims, routes) states what the project asserts. The M1 research snapshot and the
+# immutable evidence folders hold the measurements. This file is only the *join*: for a claim or route, which
+# existing artifact supports, contradicts or qualifies it, and under which score/mesh/source identity.
+#
+# What this file is NOT
+# ---------------------
+# * It adds no finding, derives no statistic and re-scores nothing.
+# * It does not modify M1 (`docs/research/research_view_2026-11-27/snapshot_bc737b91/**`) or any evidence folder.
+#   Every evidence file it points at is treated as immutable.
+# * It grants nothing. No edge is evidence that a design is good, that a campaign may run, or that a weight,
+#   gate or objective may change. `authorization` does not exist here because nothing here could grant it.
+#
+# Locator forms (exactly two)
+# ---------------------------
+# 1. `locator: <repo-relative path>#/<json-pointer>` — an immutable artifact plus an RFC 6901 pointer into it.
+#    Local paths only; no URL. The pointer is resolved against the file, so `#/rolled/runs/control/H/28` must
+#    exist and the edge is invalid if it does not.
+# 2. `locator_m1_finding: <id>` — a finding id in
+#    docs/research/research_view_2026-11-27/snapshot_bc737b91/findings.ndjson. The finding's own `scope`,
+#    `strength` and `cells` locators apply; do not re-quote a finding as if it were a raw measurement.
+# Anything that cannot be expressed in one of these two forms is listed under `unavailable` with the reason.
+# A markdown file has no JSON pointer, so a prose rule (for example PREDECLARED.md) enters the bridge through
+# the machine-checkable form it produced (a `checks` block) or through an M1 finding — never by inventing a
+# third locator shape.
+
+schema: hornfab-evidence-bridge-v1
+updated_on: 2026-12-01
+m1_findings: docs/research/research_view_2026-11-27/snapshot_bc737b91/findings.ndjson
+claims_dir: docs/knowledge/claims
+routes: docs/knowledge/research_routes.yaml
+
+# Identities. An edge is only meaningful inside one of these; never pool numbers across them.
+identities:
+
+  - id: cd_backbone_rolled_epw6
+    what: "CD wall-angle backbone fixed-candidate verifies, first rolled body (anchor fa5b207bca6d)"
+    score: {objective_version: 11, frozen: true, brief: room_landscape_80x50_900_hf1440_v11cd,
+            brief_hash_as_recorded_in_m1: 205eb1c8efbb}
+    mesh: {epw: 6.0, backend: beat_cuda, dof_range: [3495, 5497]}
+    solve: {frequency_grid: verify_29, di: 1024_point_balloon, di_source: balloon, interpolation: none}
+    source: {model: "36 mm exit, 2 A, assumed ideal piston", measured: false}
+    mounting: free_standing_quarter_model
+    note: "brief_hash is the value printed by M1 finding 3c624f7396c2208b; it was not recomputed in this pass"
+
+  - id: cd_backbone_rolled_epw9
+    what: "Predeclared single mesh-refinement step (epw 6 -> 9) on the same surface grids; NOT a convergence study"
+    score: {objective_version: 11, frozen: true, brief: room_landscape_80x50_900_hf1440_v11cd}
+    mesh: {epw: 9.0, backend: beat_cuda, dof_range: [6749, 6787]}
+    solve: {frequency_grid: verify_29, di: 1024_point_balloon, di_source: balloon, interpolation: none}
+    source: {model: "36 mm exit, 2 A, assumed ideal piston", measured: false}
+    mounting: free_standing_quarter_model
+
+  - id: cd_backbone_lame_epw6
+    what: "Same experiment and same brief applied to the Klangfilm-Lame body (morph_frac 0.40); used only as the counter-example"
+    score: {objective_version: 11, frozen: true, brief: room_landscape_80x50_900_hf1440_v11cd}
+    mesh: {epw: 6.0, backend: beat_cuda, dof_range: [3529, 3647]}
+    solve: {frequency_grid: verify_29, di: 1024_point_balloon, di_source: balloon, interpolation: none}
+    source: {model: "36 mm exit, 2 A, assumed ideal piston", measured: false}
+    mounting: free_standing_quarter_model
+
+  - id: m1_snapshot_bc737b91
+    what: "M1 research snapshot findings (2026-11-27); each finding carries its own scope and strength"
+    score: {objective_version: 11}
+    mesh: {note: "per finding; the dose-row findings are epw 6"}
+    solve: {note: "derived from run artifacts; not a new solve"}
+    source: {note: "as recorded by the parent rows"}
+    mounting: free_standing_quarter_model
+    note: "A finding is a derived statement with a stated strength (for example 'n = 2'). Never quote a finding as a measurement without its strength; never pool findings across score identities."
+
+edges:
+
+  # ---- KH-016: raising g_bb_h widens H at 8 kHz and costs throat loading (EMPIRICAL, simulated BEM)
+  - target: {kind: claim, id: KH-016}
+    relation: supports
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/control/H/28
+    identity: cd_backbone_rolled_epw6
+    holds: "H at 8000 Hz = 54.8392 deg on the control (index 28 of the saved verify grid is 8000.0 Hz)"
+  - target: {kind: claim, id: KH-016}
+    relation: supports
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/rolled_bb_h050/H/28
+    identity: cd_backbone_rolled_epw6
+    holds: "H at 8000 Hz = 65.6654 deg at g_bb_h 0.50, throat 0.15 (J 5.4070)"
+  - target: {kind: claim, id: KH-016}
+    relation: supports
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/rolled_bb_h100/H/28
+    identity: cd_backbone_rolled_epw6
+    holds: "H at 8000 Hz = 77.9024 deg at g_bb_h 1.00 (rule 2 also fails: 87.03 deg at 4037 Hz)"
+  - target: {kind: claim, id: KH-016}
+    relation: supports
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/rolled_bb_h065_th025/min_re_z_from_900
+    identity: cd_backbone_rolled_epw6
+    holds: "min Re(z) = 0.9928 at g_bb_h 0.65 with g_bb_throat_frac 0.25; H at 8000 Hz is 68.4733 deg in the same run"
+  - target: {kind: claim, id: KH-016}
+    relation: contradicts
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/rolled_bb_h065/min_re_z_from_900
+    identity: cd_backbone_rolled_epw6
+    holds: "min Re(z) = 0.8638 at g_bb_h 0.65, throat 0.15: rule 5 fails, so the widening is not free"
+  - target: {kind: claim, id: KH-016}
+    relation: contradicts
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/rolled_bb_h100/min_re_z_from_900
+    identity: cd_backbone_rolled_epw6
+    holds: "min Re(z) = 0.6103 at g_bb_h 1.00: the loading cost grows with the dose"
+  - target: {kind: claim, id: KH-016}
+    relation: qualifies
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/rolled_bb_h065/J
+    identity: cd_backbone_rolled_epw6
+    holds: "J = 4.6755, the lowest of the batch, on a candidate that FAILS rule 5: J does not pick the dose"
+  - target: {kind: claim, id: KH-016}
+    relation: qualifies
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/rolled_bb_h100/J
+    identity: cd_backbone_rolled_epw6
+    holds: "J = 5.5594, higher than at g_bb_h 0.65: J is non-monotone on this axis"
+  - target: {kind: claim, id: KH-016}
+    relation: qualifies
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/checks/rolled_bb_h065_th025
+    identity: cd_backbone_rolled_epw6
+    holds: "all six predeclared rules true (H_HF_min 68.47, H_MID_range [76.5, 82.32], V_HF_not_narrower true, no_multilobe true, min_re_z 0.993, J 4.6787)"
+    note: "this block is the machine-applied form of PREDECLARED.md's pass rule; the prose rules are markdown and have no JSON pointer"
+  - target: {kind: claim, id: KH-016}
+    relation: qualifies
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/rolled_bb_h050_epw9/min_re_z_from_900
+    identity: cd_backbone_rolled_epw9
+    holds: "min Re(z) = 0.9974 at epw 9 for the 0.50 dose (H at 8000 Hz 65.9555, J 5.3770): the predeclared mesh gate passes"
+  - target: {kind: claim, id: KH-016}
+    relation: contradicts
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/lame/runs/lame_bb_h100_m040/H/16
+    identity: cd_backbone_lame_epw6
+    holds: "H = 46.81 deg at 2677.73 Hz on the Lame at g_bb_h 1.00 while H at 8000 Hz is 69.80 deg: the same lever waistbands on this body"
+  - target: {kind: claim, id: KH-016}
+    relation: contradicts
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/lame/checks/lame_bb_h100_m040
+    identity: cd_backbone_lame_epw6
+    holds: "H_MID_all_65_85 false (range [46.81, 61.21]) and min_re_z_ok false (0.487): no Lame dose passes, so this is not a general law"
+  - target: {kind: claim, id: KH-016}
+    relation: supports
+    locator_m1_finding: 960c75bf36ecd0d9
+    identity: m1_snapshot_bc737b91
+    holds: "matched pair: rolled_bb_h065 fails and rolled_bb_h065_th025 passes all six rules at +0.0032 J"
+    note: "M1's own strength label: 6 matched pairs, simulated verify fidelity"
+
+  # ---- KH-004: bb_h is a geometry blend amplitude, not a coverage target (statement unchanged)
+  - target: {kind: claim, id: KH-004}
+    relation: qualifies
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/runs/rolled_bb_h100/H/28
+    identity: cd_backbone_rolled_epw6
+    holds: "the blend change DID move H at 8000 Hz (77.9024 deg) in one measured experiment"
+    note: "a measured consequence of a geometry change, owned by KH-016; it does not make bb_h a coverage setting and KH-004's statement is unchanged"
+
+  # ---- route bb_h_hf_horizontal: coverage: covered for the empirical sub-question only
+  - target: {kind: route, id: bb_h_hf_horizontal}
+    relation: supports
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/checks/rolled_bb_h050
+    identity: cd_backbone_rolled_epw6
+    holds: "bb_h 0.50 at throat 0.15 passes all six rules (H_HF_min 65.67, H_MID_range [72.41, 80.63], min_re_z 0.997)"
+  - target: {kind: route, id: bb_h_hf_horizontal}
+    relation: contradicts
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/rolled/checks/rolled_bb_h065
+    identity: cd_backbone_rolled_epw6
+    holds: "bb_h 0.65 at throat 0.15 fails only min_re_z_ok (0.864) although every H band is inside its corridor: the upper edge is a loading limit, not an H limit"
+  - target: {kind: route, id: bb_h_hf_horizontal}
+    relation: qualifies
+    locator_m1_finding: 3c624f7396c2208b
+    identity: m1_snapshot_bc737b91
+    holds: "the lowest-J candidate of the batch fails a predeclared rule; the nearest passing candidate is 0.3299 J higher"
+    note: "M1 strength: 11 candidates in one identity; scope limited to that experiment's predeclared rules"
+
+  # ---- route bem_validity: what a mesh change does and does not show
+  - target: {kind: route, id: bem_validity}
+    relation: qualifies
+    locator: docs/evidence/cd_backbone_2026-11-25/results.json#/mesh_gate/rolled/control_J
+    identity: cd_backbone_rolled_epw6
+    holds: "the same control body scores 8.1209 at epw 6 and 8.0821 at epw 9: the mesh moves the control, and a candidate's delta must be read beside that movement"
+  - target: {kind: route, id: bem_validity}
+    relation: qualifies
+    locator_m1_finding: a0ca5d4f9b1eb61f
+    identity: m1_snapshot_bc737b91
+    holds: "negative control: 7 design/fidelity pairs solved in two independent study packages, max |delta J| 2.71e-06"
+    note: "exact-repeat agreement is not mesh convergence; M1 strength: 7 repeats"
+  - target: {kind: route, id: bem_validity}
+    relation: qualifies
+    locator_m1_finding: 952b10fbefb9bd1c
+    identity: m1_snapshot_bc737b91
+    holds: "rear coarsening: 21.7-22.1% fewer solved DOF at factor 1.5 on the tested formula classes, 7.3% on point-grid FREEFORM, 0.0% on CAD/STEP"
+    note: "M1 strength: 5 acoustic cases, one design each; no universal factor and GPU timing unmeasured"
+
+  # ---- route cd_metric_change / optimizer_claim: what the stored numbers can and cannot prove
+  - target: {kind: route, id: cd_metric_change}
+    relation: qualifies
+    locator_m1_finding: e4e613ccd1a044c4
+    identity: m1_snapshot_bc737b91
+    holds: "24 dose rows: weighted stored terms sum to the stored total, worst |residual| 1.776e-15"
+    note: "attribution reconciles exactly; that says nothing about whether the chosen metric or weight is the right acoustic priority"
+  - target: {kind: route, id: optimizer_claim}
+    relation: supports
+    locator_m1_finding: 1dac280e5348308d
+    identity: m1_snapshot_bc737b91
+    holds: "three v11 screen cohorts clear the 150-row floor and still cannot be admitted (hold / replay_mismatch): count is not admission"
+    note: "M1 action policy: suggestion only; never auto-dispatched"
+  - target: {kind: route, id: optimizer_claim}
+    relation: qualifies
+    locator_m1_finding: 91e174c0855c0e0a
+    identity: m1_snapshot_bc737b91
+    holds: "screen order was preserved by verify for 2 of 2 designs (30e9fc43aa80, 1797afbe4d5f)"
+    note: "n = 2: no calibration claim and no trust in screen gaps from this"
+  - target: {kind: route, id: optimizer_claim}
+    relation: qualifies
+    locator_m1_finding: b09e20a1decb46f7
+    identity: m1_snapshot_bc737b91
+    holds: "three admission-relevant cohorts span different software pins (6, 2 and 2 runs)"
+    note: "do not pool rows across software pins without re-admission"
+  - target: {kind: route, id: optimizer_claim}
+    relation: qualifies
+    locator_m1_finding: b5eb8f2ec8008924
+    identity: m1_snapshot_bc737b91
+    holds: "one cohort's handoff status (needs_admission) disagrees with its admission artifact (pilot_eligible)"
+    note: "prose status is not the artifact; read the artifact"
+
+# Anything the bridge cannot express, with the reason. Not a to-do list; a boundary of this file.
+unavailable:
+
+  - target: {kind: claim, id: KH-016}
+    what: "the label/definition mismatch of min_re_z_from_900 (computed as f >= 880 Hz)"
+    reason: "the evidence is a code line (docs/evidence/cd_backbone_2026-11-25/analyze.py:129) plus the saved grid in the JSON, and no M1 finding covers it; a code line is expressible in neither allowed locator form. The claim's own evidence edges carry it."
+
+  - target: {kind: claim, id: KH-016}
+    what: "the transfer of the rolled recipe to a second rolled body (20874108fe25)"
+    reason: "it exists (docs/evidence/cd_backbone_2026-11-25/results_transfer.json) but lies OUTSIDE KH-016's declared one-body scope, and no M1 finding covers it; promoting it into this bridge would silently widen the claim or duplicate the evidence layer. Read the artifact directly."
+
+  - target: {kind: claim, id: KH-002}
+    what: "any M1 evidence edge for the throat H/V asymmetry dossier"
+    reason: "KH-002 is a legacy prose dossier (literature), not a measured result; no M1 finding and no local measurement of the adverse 9-10 kHz H shift was located by name."
+
+  - target: {kind: claim, id: KH-003}
+    what: "any M1 evidence edge for the throat-shape options dossier"
+    reason: "legacy prose dossier; its sources are patents and papers at excerpt/metadata level, so a measurement edge would misrepresent it."
+
+  - target: {kind: route, id: thin_channel_esp}
+    what: "local thin-channel / ESP evidence"
+    reason: "no local thin-channel measurement exists and the GP Acoustics family is absent locally (route coverage_note says the same); nothing to join."
+
+  - target: {kind: route, id: dome_bullet_tweeter}
+    what: "local dome/bullet measurement"
+    reason: "no local dome or bullet/super-tweeter measurement or symbol exists; the dome sources are metadata-only or absent."
+
+  - target: {kind: route, id: manufacturing_and_realism}
+    what: "any tolerance, throat-clearance, shell-resonance or sim-to-real evidence"
+    reason: "none found locally in this pass; the route is deliberately uncovered with search terms. The nearest item (SRC-JASA-100035803) is abstract-only and adjacent, not evidence."
+
+  - target: {kind: route, id: system_crossover_phase_centre}
+    what: "a local two-way horn+woofer or phase-centre measurement"
+    reason: "no such artifact was found in this pass; the crossover sources are metadata-only, so there is nothing to join (route coverage: partial)."
+
+  - target: {kind: route, id: measurement_claim_and_standards}
+    what: "a local measurement held under a standard"
+    reason: "the measurement standards are metadata-only with rights: restricted and no normative text is held; there is no local measurement campaign to join."
+
+  - target: {kind: route, id: acoustic_method_choice}
+    what: "a local cross-method comparison of one geometry (BEM vs bempp, or mode matching vs BEM)"
+    reason: "not present in the M1 snapshot; the cd_backbone evidence records the independent bempp cross-check as not done."

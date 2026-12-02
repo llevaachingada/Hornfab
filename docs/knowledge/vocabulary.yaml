@@ -1,0 +1,502 @@
+# HornFab concept vocabulary (retrieval layer).
+#
+# Schema: docs/knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md layer 3 ("concepts").
+# Purpose: give every retrieval query one canonical concept per idea, record the
+# vendor/practitioner aliases, and record the equivalences that must NEVER be collapsed.
+#
+# `provenance` is about the CONCEPT, not the evidence strength:
+#   exact_published      the term and its definition come from a published work
+#   derived              this project derived the concept from published geometry + code
+#   approximate          a working approximation, not a published law
+#   original_hypothesis  a HornFab hypothesis that is not established anywhere
+#
+# A vendor's coined name is an `alias` of a concept. It is never a scientific synonym, and
+# naming a concept after a vendor confers no attribution of their CAD or mechanism.
+
+schema: hornfab-vocabulary-v1
+updated_on: 2026-12-01
+sources_file: docs/knowledge/sources.yaml
+claims_dir: docs/knowledge/claims
+
+concepts:
+
+  - id: coverage_total_angle
+    label: Coverage angle (total included angle)
+    aliases: ["coverage_h_deg", "coverage_v_deg", "80x50", "90x40", "nominal coverage"]
+    tags: [design_intent, acoustic_behavior]
+    provenance: derived
+    definition: >
+      The intended included (full) angular width of the pattern, as carried by
+      `target.coverage_h_deg` / `target.coverage_v_deg`. It is a total included angle, not a
+      half-angle and not a mouth dimension.
+    code_anchors:
+      - {path: hornlab_search/targets/spec.py, symbol: "coverage_h_deg/coverage_v_deg (required, >0)"}
+    claims: [KH-011]
+    forbidden_equivalences:
+      - "total included angle == half-angle (+-80 is not 80x50)"
+      - "coverage angle == mouth width or height in mm"
+      - "coverage angle == achieved -6 dB beamwidth after the solve"
+    related: [k_law_pattern_frequency, mouth_size_heuristic]
+
+  - id: k_law_pattern_frequency
+    label: Pattern-control design frequency (K-law f0)
+    aliases: ["f0_hz", "f0_v_hz", "K-law frequency", "pattern frequency"]
+    tags: [design_intent, physical_mechanism]
+    provenance: derived
+    definition: >
+      The per-plane design frequency at which the intended coverage pattern is meant to be
+      established. Distinct from a crossover frequency, a driver's minimum crossover, and a
+      band boundary.
+    code_anchors:
+      - {path: hornlab_search/targets/spec.py, symbol: f0_hz / f0_v_hz / f0_effective_hz}
+    forbidden_equivalences:
+      - "f0_hz == meh.xo_hz == driver minimum crossover"
+      - "f0_hz == band_lo_hz (the scoring band edge)"
+
+  - id: mouth_size_heuristic
+    label: Mouth-size heuristic (Keele-style empirical relation)
+    aliases: ["Keele mouth rule", "25,000/(A*f)", "mouth size estimate"]
+    tags: [heuristic, geometry_feature]
+    provenance: exact_published
+    definition: >
+      An empirical starting estimate of mouth size for a Keele-like Bi-Radial design, scoped to
+      its own angle convention. It is a preliminary sizing aid, not a feasibility law.
+    claims: [KH-001]
+    sources: [SRC-KEELE-US4308932A, SRC-KEELE-US4071112A, SRC-KEELE-MOUTH-DBKEELE]
+    code_anchors:
+      - {path: hornlab_search/constants.py, symbol: KEELE_K}
+      - {path: hornlab_search/targets/venue.py, symbol: "venue mouth helpers"}
+    forbidden_equivalences:
+      - "heuristic mouth estimate == physical impossibility of a smaller horn"
+      - "Keele scoping == a universal gate for JMLC/OSSE/R-OSSE/MEH"
+
+  - id: throat_h_waist_inward
+    label: Horizontal throat waist (inward radius)
+    aliases: ["H waist", "g_dst_h_radius_mm", "g_dt4_waist_radius_mm", "g_dt5_waist_u", "inward rounded waist"]
+    tags: [geometry_feature, construction]
+    provenance: derived
+    definition: >
+      An inward (radius-reducing) H-plane feature near the throat: the H meridian is pulled
+      inward by a waist radius / depth. It changes the H-plane wavefront delay.
+    code_anchors:
+      - {path: hornlab_search/design/generators/directional_throat_family.py, symbol: "g_dst_h_radius_mm -> h_waist.radius_mm"}
+      - {path: hornlab_search/design/generators/_directional_throat_v4.py, symbol: "g_dt4_waist_radius_mm / g_dt4_waist_z_mm"}
+    claims: [KH-009]
+    forbidden_equivalences:
+      - "H waist (inward radius) == V relief (outward displacement)"
+      - "commanded waist z knob == realised minimum-radius station"
+      - "inward H waist == an inward V delay tube"
+
+  - id: throat_v_relief_outward
+    label: Vertical throat relief (outward channel)
+    aliases: ["V relief", "g_dst_v_lift_mm", "g_dt4_v_relief_mm", "v_channel.lift_mm", "outward V relief"]
+    tags: [geometry_feature, construction]
+    provenance: derived
+    definition: >
+      An outward V-plane displacement that widens the vertical channel near the throat. The
+      implemented direction is outward; the V side is not an inward delay tube.
+    code_anchors:
+      - {path: hornlab_search/design/generators/directional_throat_family.py, symbol: "g_dst_v_lift_mm -> v_channel.lift_mm"}
+      - {path: hornlab_search/design/generators/_directional_throat_v4.py, symbol: g_dt4_v_relief_mm}
+    forbidden_equivalences:
+      - "V relief == V delay tube"
+      - "V relief == H waist mirrored into the other plane"
+
+  - id: throat_diagonal_and_modal
+    label: Throat diagonal / four-fold and modal content
+    aliases: ["g_dst_diag_amp_mm", "g_dt4_diagonal_mm", "g_dt2_four_amp_mm", "diagonal relief"]
+    tags: [geometry_feature, physical_mechanism]
+    provenance: original_hypothesis
+    definition: >
+      Diagonal / four-fold modulation superimposed on the throat. Its effect is a hypothesis
+      about circumferential mode content, not an established directivity control.
+    code_anchors:
+      - {path: hornlab_search/design/generators/directional_throat_family.py, symbol: g_dst_diag_amp_mm}
+    forbidden_equivalences:
+      - "diagonal amplitude == an independently validated modal threshold"
+
+  - id: throat_hv_control_onset
+    label: HV control onset (where throat shaping stops controlling the pattern)
+    aliases: ["onset fraction", "g_dt4_onset_fraction", "g_dt5_onset_frac", "control onset", "throat control", "near-throat control", "where control stops", "control region"]
+    tags: [acoustic_behavior, geometry_feature]
+    provenance: derived
+    doc_anchor: docs/knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md
+    definition: >
+      The axial fraction at which the sculpt expires and the parent law resumes governing the
+      wall. Beyond it, a throat knob is no longer the reason a pattern behaves a certain way.
+      The per-typology audit is the local evidence for where each construction acts.
+    code_anchors:
+      - {path: hornlab_search/design/generators/_directional_throat_v4.py, symbol: "g_dt4_onset_fraction / g_dt4_hold_fraction / g_dt4_recovery_fraction"}
+      - {path: hornlab_search/design/generators/_directional_throat_v5.py, symbol: "g_dt5_onset_frac / g_dt5_hold_u / g_dt5_recovery_frac"}
+    forbidden_equivalences:
+      - "onset fraction == a frequency in Hz"
+      - "throat knob still active above the onset"
+
+  - id: cd_blend_amplitude_bb
+    label: CD-backbone blend amplitude (bb_h / bb_v)
+    aliases: ["bb_h", "bb_v", "g_bb_h", "g_bb_v", "body blend"]
+    tags: [geometry_feature, design_intent]
+    provenance: derived
+    definition: >
+      The azimuthal blend weight lambda(psi) = bb_h*cos^2(psi) + bb_v*sin^2(psi) that mixes the
+      parent wall toward the CD-backbone wall angle. It is a GEOMETRY mix amplitude in [0, 1],
+      not a coverage target and not a metric. On one solved rolled body the HF H width did widen
+      with bb_h under a measured loading cost (KH-016); that is a measured consequence, not a
+      coverage setting.
+    code_anchors:
+      - {path: hornlab_search/design/generators/_cd_backbone_v1.py, symbol: "lambda(psi) at :120, BB_KEYS, LIMITS, MAX_BODY_SUM"}
+      - {path: hornlab_search/design/generators/cd_backbone_family.py, symbol: "BB_KNOB_KEYS = 'g_' + key"}
+    claims: [KH-004, KH-016]
+    forbidden_equivalences:
+      - "bb_h == coverage_h_deg"
+      - "bb_h == an HF-only effect"
+      - "bb_v limits differ from bb_h by physics (they differ by convention)"
+
+  - id: rows_bb_cd_hybrid
+    label: rows_bb CD hybrid
+    aliases: ["rows_bb_v1", "rows-bb-v1"]
+    tags: [construction, design_intent]
+    provenance: original_hypothesis
+    definition: >
+      A rows-parent recipe with the same bb_* blend applied to a rows typology. It is labelled a
+      CD hybrid; it is never the parent typology and never a substitute for it.
+    claims: [KH-012]
+    forbidden_equivalences:
+      - "rows_bb == its rows parent typology"
+
+  - id: lecleach_wavefront_march
+    label: Le Cleac'h / JMLC wavefront march
+    aliases: ["JMLC", "Fourcade", "wavefront marching", "lecleach_swept_hv"]
+    tags: [construction, geometry_feature]
+    provenance: exact_published
+    definition: >
+      A construction law that marches a shared wavefront station along the horn. The H and V
+      meridians are derived from one marching law, not from two independent marches.
+    sources: [SRC-FOURCADE-PAVILLON, SRC-FOURCADE-LECTURE]
+    code_anchors:
+      - {path: hornlab_search/design/generators/lecleach_swept_hv.py, symbol: KEYS}
+    forbidden_equivalences:
+      - "independent H and V marches == one shared wavefront station"
+      - "JMLC == Klangfilm planar-area Lame"
+      - "JMLC == rolled relief"
+
+  - id: klangfilm_lame_area
+    label: Klangfilm / Lame planar area law
+    aliases: ["Klangfilm", "Lame", "klangfilm_lame_v1", "curved cap"]
+    tags: [construction, geometry_feature]
+    provenance: exact_published
+    definition: >
+      An area-law construction using a planar Lame (superellipse) area quantity with a curved cap.
+    contracts: [docs/knowledge/contracts/klangfilm_lame_hv.md]
+    forbidden_equivalences:
+      - "Klangfilm Lame planar area == Le Cleac'h wavefront area"
+      - "curved cap == Le Cleac'h planar Lame (different area quantities)"
+
+  - id: crowe_area_aspect
+    label: Crowe H/V area-aspect law
+    aliases: ["Crowe", "crowe_hv_area_aspect_v1", "area mid bias", "aspect timing"]
+    tags: [construction, geometry_feature]
+    provenance: original_hypothesis
+    definition: >
+      A log-area law with an H/V aspect-timing parameterisation; the meridional law is
+      name-dispatched and carries no span check.
+    forbidden_equivalences:
+      - "Crowe area law == rolled inward/axial relief"
+      - "Crowe-X / OSSE CD == historical Crowe geometry"
+
+  - id: osse_rosse
+    label: OSSE / R-OSSE family
+    aliases: ["OSSE", "R-OSSE", "sculpted_rosse", "ATH OSSE"]
+    tags: [construction, geometry_feature]
+    provenance: exact_published
+    definition: >
+      The OSSE/R-OSSE wall law as published by Batik, and this project's sculpted/morph variants
+      of it. Outer published form is not the internal mechanism.
+    sources: [SRC-BATIK-ATH, SRC-BATIK-OSSE, SRC-BATIK-ROSSE]
+    forbidden_equivalences:
+      - "outer published form == internal acoustic mechanism"
+      - "zero-amplitude morph == a different law (it must be identical)"
+
+  - id: mounting_boundary_context
+    label: Mounting and boundary context (freestanding, baffled, in-wall, in-enclosure)
+    aliases: ["mounting", "free-standing", "freestanding", "in-wall", "baffled", "flush", "in enclosure", "baffle"]
+    tags: [mounting, acoustic_behavior]
+    provenance: derived
+    doc_anchor: docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md
+    definition: >
+      The physical boundary a horn radiates into: freestanding, flush-mounted on a baffle, in-wall,
+      or inside a finite enclosure. A solved or measured pattern belongs to its mounting. The
+      master plan states the distinction and warns that a stored BEM predicts a horn "under that
+      source and mounting" only.
+    sources: [SRC-AUDIOHORN-MOUNTING, SRC-GU-101121100025389]
+    forbidden_equivalences:
+      - "freestanding pattern == in-wall or baffled pattern"
+      - "one mounting's BEM result == the horn's universal directivity"
+      - "a vendor mounting note == measured barrier/baffle theory"
+    related: [coverage_total_angle]
+
+  - id: thin_channel_phase_plug
+    label: Thin-channel / phase-plug / corrugated lens
+    aliases: ["ESP", "phase plug", "corrugated lens", "annular channel", "thin domain"]
+    tags: [construction, physical_mechanism, source]
+    provenance: exact_published
+    definition: >
+      Short lossless channel models inside a compression driver or a thin corrugated acoustic
+      lens, where path-length equalisation in a confined domain is the design object.
+    forbidden_equivalences:
+      - "phase-plug channel model == horn wall corrugation"
+      - "mouth ripple/ridge geometry == fore-aft corrugation"
+      - "thin-domain metric == a generic open-horn directivity law"
+    code_anchors:
+      - {path: hornlab_search/driver/compression.py, symbol: "short lossless channels / phase_plug_model"}
+      - {path: hornlab_search/driver/coupling.py, symbol: phase_plug_model}
+    claims: [KH-010]
+
+  - id: dome_vs_compression_driver
+    label: Dome radiator vs compression driver vs "bullet"
+    aliases: ["dome tweeter", "bullet tweeter", "super tweeter", "ring radiator", "annular radiator"]
+    tags: [source, construction, measurement]
+    provenance: exact_published
+    definition: >
+      Radiator taxonomy: a direct-radiating dome, a compression driver with phase plug and front
+      cavity, an annular/ring radiator, and a so-far-unnamed practitioner "bullet" form.
+    claims: [KH-013]
+    code_anchors:
+      - {path: hornlab_search/driver/catalog.py, symbol: ARCHITECTURES}
+    forbidden_equivalences:
+      - "dome taxonomy == horn throat H/V shape"
+      - "bullet tweeter == compression driver surrogate"
+      - "linear BEM == nonlinear maximum output"
+      - "a 'bullet' source exists as a symbol in this repo (it does not)"
+
+  - id: listening_window
+    label: Listening window metrics
+    aliases: ["cd_lw", "listening window", "window_h_deg", "window_v_deg"]
+    tags: [measurement, acoustic_behavior]
+    provenance: exact_published
+    definition: >
+      Power-weighted listening-window response uniformity from a balloon, in a +-30 deg H and
+      +-10 deg V window. It requires a balloon; with only H/V cuts it degrades to a labelled
+      fallback.
+    claims: [KH-005, KH-006]
+    code_anchors:
+      - {path: hornlab_search/metrics/cd.py, symbol: "listening_window_metrics / _window_lw"}
+    forbidden_equivalences:
+      - "cd_lw == flatness term"
+      - "cuts fallback == a balloon-measured listening window"
+
+  - id: nacc_polar_correlation
+    label: Normalised aligned cross-correlation of polars (nacc)
+    aliases: ["cd_nacc", "nacc_mean", "nacc_matrix"]
+    tags: [measurement]
+    provenance: exact_published
+    definition: >
+      Cross-frequency normalised correlation between aligned H (and V) power polars; diagonal is
+      1.0 and the H/V matrices are averaged. It is a pattern-consistency measure.
+    claims: [KH-006]
+    code_anchors:
+      - {path: hornlab_search/metrics/cd.py, symbol: "nacc_mean / nacc_matrix"}
+    forbidden_equivalences:
+      - "cd_nacc == DI"
+      - "cd_nacc == cd_di_std"
+      - "cd_nacc == coverage error"
+
+  - id: di_spread_term
+    label: DI spread (log-frequency weighted std of DI)
+    aliases: ["cd_di_std", "di_std_log_db", "DI spread"]
+    tags: [measurement]
+    provenance: exact_published
+    definition: >
+      The log-frequency trapezoid-weighted standard deviation of DI over the scoring band.
+    claims: [KH-006]
+    code_anchors:
+      - {path: hornlab_search/metrics/cd.py, symbol: di_std_log_db}
+    forbidden_equivalences:
+      - "cd_di_std == DI slope"
+      - "cd_di_std == cd_nacc"
+
+  - id: offaxis_residual
+    label: Off-axis fixed-angle residual
+    aliases: ["offaxis_smooth", "offaxis_smooth_db", "fixed angle residual"]
+    tags: [measurement]
+    provenance: exact_published
+    definition: >
+      The worst band-mean residual at fixed off-axis angles (H +-30/+-40 deg, V +-10/+-25 deg)
+      against a band mean or trend reference.
+    code_anchors:
+      - {path: hornlab_search/metrics/cd.py, symbol: offaxis_smooth_db}
+      - {path: hornlab_search/metrics/spectral.py, symbol: fixed_angle_residual_db}
+    forbidden_equivalences:
+      - "offaxis_smooth == coverage error"
+      - "offaxis_smooth == a corridor/target coverage term"
+
+  - id: ripple_term
+    label: Detrended ripple (rip)
+    aliases: ["rip", "ripple", "ripple_region", "ripple_h_db", "ripple_v_db"]
+    tags: [measurement, acoustic_behavior]
+    provenance: derived
+    definition: >
+      Sum of H+V detrended ripple per frequency, over the ripple region where the version defines
+      one. It is a smoothness measure, not a CD metric.
+    code_anchors:
+      - {path: hornlab_search/objective/scalar_v2.py, symbol: _v2_ripple_values}
+      - {path: hornlab_search/metrics/smoothness.py, symbol: ripple_detrended_db}
+    forbidden_equivalences:
+      - "rip == internal reflection coefficient"
+      - "rip == cd_lw"
+
+  - id: omega_2pi_report_only
+    label: Omega_CD/(2*pi) (report-only)
+    aliases: ["cd_omega_2pi", "omega_over_2pi", "forward-region solid angle"]
+    tags: [measurement]
+    provenance: exact_published
+    definition: >
+      Forward-region solid angle normalised by 2*pi, computed from the balloon grid; sentinel -1.0
+      when unavailable. Reported, never weighted.
+    claims: [KH-007]
+    code_anchors:
+      - {path: hornlab_search/metrics/cd.py, symbol: "cd_omega_2pi / _omega_forward_region"}
+    forbidden_equivalences:
+      - "sentinel -1.0 == a measured value of -1"
+      - "report-only term == a weighted objective term"
+
+  - id: internal_reflection_diagnostic
+    label: Port/internal reflection diagnostic
+    aliases: ["reflection", "port_reflection_diagnostic", "internal reflection", "ripple near crossover"]
+    tags: [measurement, physical_mechanism]
+    provenance: derived
+    definition: >
+      A diagnostic of pressure reflection at a port/reference plane. It is not a room reflection,
+      not a lobing term, and not a loading gate.
+    code_anchors:
+      - {path: hornlab_search/metrics/reflection.py, symbol: "port_reflection_diagnostic / translate_reflection_phase"}
+    forbidden_equivalences:
+      - "internal reflection diagnostic == MEH crossover lobing (xo_lob)"
+      - "internal reflection == low-frequency loading gate"
+      - "a ripple in a sparse sweep == a proven internal echo"
+      - "phase translation is valid without plane_mode_verified"
+
+  - id: xo_lobing
+    label: MEH crossover lobing term
+    aliases: ["xo_lob", "crossover lobing", "meh.xo_hz"]
+    tags: [measurement, acoustic_behavior]
+    provenance: derived
+    definition: >
+      The RMS mismatch term around each crossover for a synthesised MEH response, with its own
+      objective version (v5) and tolerance.
+    code_anchors:
+      - {path: hornlab_search/objective/scalar_meh.py, symbol: xo_lob_term}
+    forbidden_equivalences:
+      - "xo_lob == internal reflection diagnostic"
+      - "meh.xo_hz == target.f0_hz"
+
+  - id: loading_and_impedance
+    label: Loading and throat impedance
+    aliases: ["load", "load_near", "z_min", "z_smooth", "loaded_re_z", "impedance"]
+    tags: [physical_mechanism, measurement]
+    provenance: derived
+    definition: >
+      Measures of how well the horn loads the driver: under-target Re(Z) hinge and loading-onset
+      ratio, plus Re(Z) smoothness above f0.
+    code_anchors:
+      - {path: hornlab_search/objective/scalar_v6.py, symbol: "_load_near_term / z_smooth"}
+    forbidden_equivalences:
+      - "lowest J == an accepted design (loading can fail with a better J)"
+      - "loading gate == a universal physical requirement"
+
+  - id: mesh_epw
+    label: Mesh elements per wavelength
+    aliases: ["mesh.epw", "epw", "elements per wavelength", "f_valid"]
+    tags: [solver, measurement]
+    provenance: derived
+    definition: >
+      A declarative mesh density budget. The derived valid-frequency ceiling is C/(epw*edge_len),
+      which is a mesh statement, not an accuracy guarantee.
+    claims: [KH-014]
+    code_anchors:
+      - {path: hornlab_search/types.py, symbol: MeshSpec.epw}
+      - {path: hornlab_search/compare/export_for_bl.py, symbol: "f_valid_p95 / f_valid_max"}
+    forbidden_equivalences:
+      - "element count == accuracy"
+      - "assumed epw == measured edge length"
+      - "epw-valid == a universal EPW proof"
+
+  - id: di_source_identity
+    label: DI source identity (balloon vs cuts estimate)
+    aliases: ["di_source", "cuts_estimate", "balloon"]
+    tags: [measurement, solver]
+    provenance: derived
+    definition: >
+      Every DI value declares whether it came from a full balloon or a cuts estimate. A cuts
+      estimate can never be presented as real DI.
+    code_anchors:
+      - {path: hornlab_search/metrics, symbol: MetricSet.di_source}
+    forbidden_equivalences:
+      - "cuts_estimate == balloon DI"
+
+  - id: objective_identity
+    label: Score identity (objective version)
+    aliases: ["objective_version", "J", "score identity"]
+    tags: [design_intent, measurement]
+    provenance: derived
+    definition: >
+      The resolved objective version plus brief and mesh identity under which a J value was
+      produced. J values are comparable only within one identity.
+    claims: [KH-008]
+    code_anchors:
+      - {path: hornlab_search/objective/versions.py, symbol: SUPPORTED_OBJECTIVE_VERSIONS}
+      - {path: hornlab_search/config.py, symbol: "objective_version resolved from raw config"}
+    forbidden_equivalences:
+      - "raw J comparison across objective versions"
+      - "objective version inferred from a filename"
+      - "numerical improvement == a listening result"
+
+  - id: optimizer_policies
+    label: Optimizer / acquisition policies
+    aliases: ["EGO", "BO", "CMA-ES", "TuRBO", "qLogNEI", "cma_seed", "trust region"]
+    tags: [optimizer]
+    provenance: exact_published
+    definition: >
+      The distinct proposal policies this repo implements (scalar, pareto, cma_seed, exploration,
+      turbo) and the acquisition they use. cma_seed is explicitly not BO and carries no score math.
+    code_anchors:
+      - {path: hornlab_search/bo/policy.py, symbol: PROPOSAL_POLICIES}
+      - {path: hornlab_search/bo/propose.py, symbol: qLogNEI}
+      - {path: hornlab_search/bo/turbo.py, symbol: SELECTION_TRUST_REGION}
+      - {path: hornlab_search/search/cma.py, symbol: STRICT_PROTOCOL}
+    forbidden_equivalences:
+      - "cma_seed policy == CMA-ES optimisation"
+      - "trust-region acquisition == EGO (no EGO symbol exists here)"
+      - "CMA-ES == BO"
+      - "pooling score/mesh/solve identities in one surrogate"
+
+  - id: size_policy
+    label: Product size policy (soft objective)
+    aliases: ["envelope", "max_utilization", "sanity_max_mm", "soft_penalty", "SIZE_POLICY"]
+    tags: [design_intent, policy]
+    provenance: derived
+    definition: >
+      For new v11+ scored searches, product size is a SOFT objective term, not a geometry-validity
+      gate. The canonical statement is docs/knowledge/SIZE_POLICY.md; this concept exists only to
+      route to it.
+    doc_anchor: docs/knowledge/SIZE_POLICY.md
+    claims: [KH-015]
+    code_anchors:
+      - {path: hornlab_search/config.py, symbol: "EnvelopePolicy / envelope_policy"}
+      - {path: hornlab_search/objective/size_penalty.py, symbol: soft_penalty}
+    forbidden_equivalences:
+      - "product box == physical validity"
+      - "larger than product box == a refusal"
+
+  - id: epw_di_symmetry_killers
+    label: The three silent killers
+    aliases: ["mesh_scale", "symmetry mismatch", "cuts DI", "silent killer"]
+    tags: [solver, measurement]
+    provenance: derived
+    definition: >
+      Wrong mesh_scale, a quadrant/symmetry disagreement, and DI from cuts labelled as real DI.
+      These produce smooth, plausible, wrong numbers instead of crashing.
+    doc_anchor: AGENTS.md ("The three silent killers")
+    forbidden_equivalences:
+      - "a smooth response == a correct solve"
+

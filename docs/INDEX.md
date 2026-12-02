@@ -10,6 +10,10 @@
 [Sculpted-throat senior integration review](research/typologies/sculpted_throat_2026-11-25/04_SENIOR_INTEGRATION_REVIEW_2026-11-28.md) — what of the throat-sculpt workstream is integrated, the complete pilot verdict, the rows_bb_v1 digest coupling.
 [ATH reference benchmark](research/typologies/ath_reference_benchmark_2026-11-30/11_EXACT_REPLICATION_AND_ACOUSTIC_BENCHMARK.md) — authenticated Ath 2025-08 reference bank, corrected parity tooling, ABEC M1/M2 cross-solver, v11-scored reference screens, M Rev2 extension sweep; [handoff](research/typologies/ath_reference_benchmark_2026-11-30/notes/HANDOFF_2026-12-01.md). **CURRENT**
 
+[ATH geometry intelligence + native transfer](research/typologies/ath_reference_benchmark_2026-11-30/13_GEOMETRY_INTELLIGENCE_AND_NATIVE_TRANSFER.md) - corrected production-v11 reference scorecard, completed CAD bank, measured atlas, inverse OSSE fits, mechanism A-E evidence, native transfer variants; tooling in `tools/ath_benchmark/{import_cad_surface,geom_atlas,fit_osse_reference,mechanism_study,score_reference_runs}.py`. **LATEST**
+
+[HF16K throat mechanisms](research/typologies/hf16k_throat_mechanisms_2026-12-01/README.md) — driver-exit HOM model (KH-017), modal bracket (KH-018), and Peavey/Hughes QT construction (KH-019); wave A source recovery, three mechanisms toward 16 kHz control; **continue from [07 handoff](research/typologies/hf16k_throat_mechanisms_2026-12-01/07_HANDOFF_2026-12-01_PM.md)** (80x50 CD to 16 kHz, Tracks A-D; claims KH-017..029). **CURRENT**
+
 [CD backbone hardening](evidence/cd_backbone_hardening_2026-11-28/README.md) — sculpt acceptance checks over 27 backbone designs, loading-window robustness, digest guards, staged 2–12 kHz diagnostic.
 
 Look up a topic, then open its catalog. This file is an index, not a feed: the pre-2026-11-25
@@ -109,6 +113,8 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [TOOLS: historical tools](TOOLS.md#historical-tools) — dead and one-off tools kept for provenance. **HISTORICAL**
 
 ## Evidence by family
+
+- HF16K (2026-12-01): [Track B screen 1](evidence/hf16k_trackb_screen_2026-12-01/README.md) (aperture law; 9.5-12 kHz waist event), [Track B CPU map](evidence/hf16k_trackb_feasibility_2026-12-01/README.md), [V5gd / constant-z revisit](evidence/hf16k_section_diag_law_2026-12-01/README.md), [entry sign test](evidence/hf16k_entry_2026-12-01/README.md), [source bracket WP2a](evidence/hf16k_src_2026-12-01/README.md), [Track A V-entry](evidence/hf16k_trackA_2026-12-01/README.md), [Track C lead](evidence/hf16k_trackC_2026-12-01/README.md), [Track D entry tangent (closed)](evidence/hf16k_trackD_2026-12-01/README.md), [symmetry-plane mesh failures](evidence/hf16k_symplane_mesh_2026-12-01/README.md), [full-band dense midband/loading check](evidence/hf16k_fb_dense_2026-12-01/README.md). **CURRENT**
 
 - [evidence/CATALOG.md](evidence/CATALOG.md) — one line per evidence folder, evidence document and committed queue copy. **CURRENT**
 - [Horn + woofer research-mode workflow](evidence/horn_woofer_system_2026-11-30/README.md) — calibration adapter, two staged assembly packets, crossover study; interface freeze [2026-11-30](handoffs/HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md). **CURRENT**

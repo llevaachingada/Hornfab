@@ -30,3 +30,16 @@ priorities, also use `.claude/skills/hornlab-typology-research/SKILL.md`. That s
 source tables/reference cases; do not duplicate its protocol here. Reuse completed
 research before fetching missing evidence. Existing evidence, shape and GPU skills
 retain their separate roles; this skill never authorizes solves or code changes.
+
+## Source and claim packet
+
+After choosing the route, get the compact source+claim packet before answering:
+
+```powershell
+python -m hornlab_search.research literature query "<request>"
+python -m hornlab_search.research literature doctor
+```
+
+The packet's `Do NOT conflate` section is mandatory reading; `coverage: uncovered` means
+there is no local anchor and the answer must say so. A retrieved source is not a reading,
+not evidence and not an authorization.

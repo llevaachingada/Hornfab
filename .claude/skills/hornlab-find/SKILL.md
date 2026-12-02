@@ -68,3 +68,8 @@ Get-ChildItem docs\evidence -Directory | Where-Object Name -match "<topic>"
 
 If nothing in steps 1-5 answers the task, record that in your report/plan (which five you searched, what
 was missing) before building. That record is what makes the next agent's `rg` succeed.
+
+For scientific/claim questions only (not locating a file or a tool — the first-hit stop in steps 1-2 still
+applies there), before concluding no such source or claim exists run
+`python -m hornlab_search.research literature query "<terms>"`. If it returns nothing (`found: false`),
+report the explicit NOT FOUND with the search terms you used rather than a fabricated summary.
