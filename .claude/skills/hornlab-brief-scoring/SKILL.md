@@ -32,8 +32,11 @@ brief that optimised to a flat ~66 × 62° under a too-wide corridor — see `SC
    (corridor H 75-85 / V 45-55, `constancy: {mode: strict}`, `version: 11`).
 2. Keep `objective.version` and the `target:` block internally consistent; `hornlab_search.config.load_brief`
    validates it. Missing/contradictory fields fail loudly — do not invent keys (hard rule 3).
-3. State envelope policy explicitly (`envelope.enforce`, `max_utilization`, `resample_strict`); size is not a
-   soft J term (`SCORING_REFERENCE.md` §5).
+3. Follow AGENTS.md and docs/knowledge/SIZE_POLICY.md: new v11+ campaigns explicitly use
+   size5 (enforce: false, max_utilization: 1.30, sanity_max_mm: 1200,
+   soft_penalty: {weight: 1.0, tolerance: 0.05}). Resolve the entire config, not merely
+   the referenced brief. The evaluator adds the size cost after acoustic J; resampling
+   is a different refusal policy. Any alternative requires a recorded owner-approved exception.
 
 ## New-identity consequences
 

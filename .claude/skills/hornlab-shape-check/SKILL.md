@@ -16,6 +16,14 @@ and inward relief ≤ 15 % of height, disjoint non-dormant relief window, `width
 R-OSSE `exponent` are throat-coupled or inert per mode. Check every bound endpoint against the seed's other
 values before the first mesh.
 
+## Size policy (mandatory)
+
+Read AGENTS.md and docs/knowledge/SIZE_POLICY.md. Product fit and candidate admission
+are separate: report measured W/H/D and utilization; valid product-oversize horns
+are eligible for size5 scoring. Do not shrink or reject them merely to fit the product
+box. A candidate ceiling or DOF limit is a separate refusal. Check the effective
+resolved brief, not its name.
+
 ## The check (always, before queueing)
 
 ```
@@ -32,7 +40,7 @@ from hornlab_search.design.generators import grid
 pts, meta = grid.rows_grid_points(SPEC, knobs, {"driver": {"exit_radius_mm": 18.0, "exit_angle_deg": 2.0}})
 meta["mouth_w_mm"], meta["mouth_h_mm"], meta["x_span_mm"]
 ```
-Sweep a few knob sets in one script, pick one that lands inside the brief envelope with the mouth size the
+Sweep a few knob sets in one script, retain physically valid candidates inside the resolved candidate ceiling (including product-oversize candidates), with the mouth size the
 **family's own** sizing rule suggests, then run `shape_check.py` on the written config. The Keele K-law
 (`25,400,000 / (f0 * coverage)` mm per axis) is a scoped **Keele/Bi-Radial starting estimate only**
 (`docs/knowledge/claims/KH-001_keele_mouth_heuristic.md`): never a pass/fail gate, and not applicable to
@@ -43,24 +51,27 @@ contract in `docs/knowledge/` and let geometry, product envelope and BEM results
 
 - **Write configs with a Python file + `yaml.safe_dump`, not shell heredocs** with nested quotes (bash eval broke
   on triple quotes; single quotes inside a YAML single-quoted description broke the load).
-- **Span and mesh quadrants must agree**: rows `span: quarter` <-> `mesh.quadrants: '1'`; `span: half` <-> `'14'`.
-  A 4-fold-symmetric shape is a quarter model (half the dofs). The mesher refuses a mismatch - fix the config.
+- **Span, mesh quadrants and boundary conditions must agree**: confirm the actual geometric
+  mirror planes, mounting and source/BC symmetry. For compatible rows routes, quarter maps
+  to `mesh.quadrants: '1'` and half to `'14'`; do not infer solver symmetry from appearance
+  or assume native formula and generated-grid paths share identical conventions.
 - **Round coupling**: OSSE/R-OSSE `aspect_ratio` and the R-OSSE cross-section `exponent` reshape the throat itself
   (24x36 mm on a 36 mm driver). Lock `aspect_ratio: 1` (and `exponent: 2` for R-OSSE) and shape the mouth with the
   morph / superformula, whose windows open after the throat. Owner rule: round at the coupling plane is the safe
   default for prints; the effect of non-round coupling is unmeasured (memory note).
 - **Envelope**: measure with the bbox (it includes the shell); X/star lobes push the diagonal extent past the
   axis width - check W, not just the axis radius.
-- **Dof cap 12,000** at screen: curled lips (rollback past 180 deg) add a lot of surface; shrink ~5-10 % (raise fc
-  or shorten L) rather than raise the cap toward the card's ~14k limit.
+- **DOF cap**: use the resolved per-task mesh/solve cap, backend and fidelity, not a universal
+  12,000 screen limit. A successful mesh below the cap does not establish convergence.
+  Adjust geometry or propose a separately validated policy; do not raise hardware caps blindly.
 - **Constant directivity vs looks**: Salmon / Le Cleac'h rows are loading profiles and narrow at high frequency
   (670 stored designs: ~111 -> 70 -> 43 deg). For even coverage use `rows: {type: osse_rollback}` (OS throat +
   flutes + curled lip + superformula + a_fold/a_union petals). OS loading is set by `r0/tan(a)` (cone rule): a
   1.4" exit at 45 deg cannot load at 400-600 Hz; extra depth helps via OS `k` (slower throat), not narrower walls.
-- **Generator changes are additive**: new knobs default to today's geometry and are listed in the kind's
-  defaults so design hashes do not move; run `tests/test_design_generators_grid*.py tests/test_mesh_build_grid*.py
-  tests/test_param_catalog.py` (CPU) after any edit to `design/generators/grid.py`. For a new behaviour or a new
-  module (not a knob), follow `hornlab-generator-family` — editing a hashed file orphans saved recipes.
+- **Generator changes are versioned**: follow `hornlab-generator-family` for new behavior
+  and register via `family_registry.py`, not inline edits to digest-bearing `grid.py`.
+  Check exact protected geometry, saved recipe and applicable capability tests; formula/native
+  and generated routes can have different contracts. Do not infer BO support from a mesh pass.
 - Brief changes for one experiment: copy the brief (`<name>_deep_v4.yaml`), never edit one a night uses.
 - New typology / shape law: CLAUDE.md "Research grounding" applies (hornlab-typology-research); label
   experiments "LABELED HYPOTHESIS-SHAPE EXPERIMENT", no published names.

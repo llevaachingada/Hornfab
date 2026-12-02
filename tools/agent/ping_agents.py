@@ -107,14 +107,15 @@ def parse_first_json(text: str):
     start = text.find("{")
     if start < 0:
         raise ValueError("no JSON object in output")
-    return json.loads(text[start:])
+    # OpenCode 1.17 prints log/trailer text after the JSON; raw_decode avoids "Extra data".
+    return json.JSONDecoder().raw_decode(text[start:])[0]
 
 
 def parse_skills(text: str) -> list[str]:
     start = text.find("[")
     if start < 0:
         return []
-    return sorted(s["name"] for s in json.loads(text[start:]))
+    return sorted(s["name"] for s in json.JSONDecoder().raw_decode(text[start:])[0])
 
 
 RESULTS: list[tuple[str, bool, str]] = []

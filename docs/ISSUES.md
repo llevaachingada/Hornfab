@@ -1,5 +1,11 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass 2/5: agent tooling reconciliation
+
+- DONE: green-CI agent tooling from PR #78 reconciled (CI deps + system libs + skill mirror check; environment gates for machine-local data; git hooks/health/sync tools; OpenCode 1.17 JSON parsing). 11 tooling tests pass; 12 skills mirror clean. PR #78's unique work is no longer missing from this branch.
+- OPEN (integrator): PR #78 remains a draft on its own branch; PR #79 (which contains the same tooling plus older integration history) is CI-red with 17 failures/25 errors, mostly machine-local run data plus GUI preview timeouts. Do not close either until the authoritative integration PR is published.
+- OPEN (owner): the five reverted canary approvals and study-id re-pins still need a release decision; see entry 1/5 and NOTES_FOR_SENIOR.md.
+- NOTE: `measured_on_windows` and `requires_local_path` are environment gates on absent local data, not weakened assertions; the full checks still run on the owner's machine. No test was loosened in this pass.
 ## 2026-12-02 - integration pass 1/5: blind retrieval fixture
 
 - DONE: `tests/agent_bench/research_blind_v1.{README.md,yaml,qrels.json}` landed as a frozen, unrun 38-case retrieval key with verified bytes and intact `source_cases_sha256`. `tests/test_research_blind_fixture_lock.py` (3 CPU tests, exit 0) now fails on any silent key edit. Implementer read-only rule is in the fixture README.

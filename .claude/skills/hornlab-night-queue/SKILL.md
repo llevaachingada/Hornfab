@@ -9,6 +9,15 @@ Tools (all in the repo): `tools/run_campaign_night.py` (one night file, strictly
 `tools/night_queue/queue.ps1` (several nights back to back, keep-awake, cutoff, optional wait-for-runner),
 `tools/night_queue/launch_detached.ps1` (WMI launch, outside the session), `tools/night_status.py` (status).
 
+## Size admission (mandatory)
+
+Read AGENTS.md and docs/knowledge/SIZE_POLICY.md. Before launching/splicing a new
+scored campaign, run the CPU-only night --dry-run and check the fully resolved size
+policy of every new run/search. Default size5 is 130%, not 110%; require an explicit
+owner-approved exception reason for a different policy. In structured search jobs use
+size_policy_exception; command jobs pass --size-policy-exception REASON. Do not change
+a live job or historical configuration. Check again after any queue rewrite.
+
 ## Hard rules (each one cost a lost night or a near miss on 2026-10-27/28)
 
 1. **Launch detached, never from the tool shell.** A runner started by a session's shell dies when that session
