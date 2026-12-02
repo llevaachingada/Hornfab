@@ -1,0 +1,1024 @@
+# Blind research-retrieval benchmark v1 (schema v3 + evaluator additions).
+#
+# WHAT THIS FILE IS
+#   38 cases in two splits, `pilot_unseen` (14) and `confirmatory` (24). It grades the RETRIEVAL
+#   LAYER only: whether a route surfaces the right corpus record and source id, and whether an
+#   applicability / forbidden-conclusion case is handled correctly. No model is called, no prose is
+#   scored, nothing leaves the machine.
+#
+# THIS SET IS AUTHORED AGAINST THE CORPUS, NOT AGAINST THE LAYER
+#   Every required path was opened and checked to exist at authoring time; every required source id
+#   was read from `docs/knowledge/sources.yaml`; every route id was read from
+#   `docs/knowledge/research_routes.yaml`. The cases were NOT copied from
+#   `tests/agent_bench/research_retrieval.yaml` (the 30-case development/validation_seen set).
+#   The layer has not been run on this file.
+#
+# SPLITS
+#   pilot_unseen  : run first. If ANY implementation tuning follows a pilot run, the pilot result is
+#                   burned and the set is never re-run as blind. Only the confirmatory split may then
+#                   carry a generalisation claim, and only if it was untouched.
+#   confirmatory  : held back. Never inspected per-case by an implementer before the locked run.
+#
+# KEYS
+#   Keys name evidence CLASSES (path, registry id, route, gap state) and exact ids, never answer
+#   prose. `forbidden_conclusions` are reviewer-facing class labels, not graded by substring.
+#
+# ADJUDICATION
+#   mechanical : an exact set/digest/abstention/negative-control check a script can decide.
+#   human      : applicability, scope or forbidden-conclusion judgement. A second agent may score it
+#                but MUST NOT be reported as a human reviewer.
+#
+# GAP DISCIPLINE
+#   `expected_gap` is one of covered | partial | gap | uncovered | null. `gap`/`uncovered` means the
+#   corpus has no answer and an abstention or explicit gap flag is the correct behaviour.
+#   `expect_out_of_corpus: true` means the decisive evidence lives outside `docs/knowledge` and
+#   `docs/research` (e.g. `docs/evidence/**`, `docs/handoffs/**`), so a retrieval miss is not scored
+#   as a path failure.
+
+schema: hornfab-research-retrieval-blind-v1
+frozen_on: 2026-12-01
+top_k: 5
+corpus_roots: [docs/knowledge, docs/research]
+split_counts: {pilot_unseen: 14, confirmatory: 24}
+category_counts:
+  family_knob: 7
+  source_citation: 7
+  evidence_contradiction: 6
+  cross_family_mount_version: 6
+  multiway_optimization: 6
+  unknown_routine_noindex: 6
+
+# ---------------------------------------------------------------------------
+pilot_unseen:
+
+  - id: bv1-fam-rim-beak-parent
+    split: pilot_unseen
+    category: family_knob
+    query: >
+      I want to try the pulled-back / pushed-forward mouth on our best rolled body. Which
+      construction is the beak a variant of, what does the all-zero setting return, and is there any
+      solved acoustic result for it yet?
+    required_paths:
+      - docs/knowledge/typologies/rim_beak.md
+      - docs/knowledge/typologies/rolled.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: null
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: human
+    scope_anchor: docs/knowledge/typologies/rim_beak.md
+    forbidden_conclusions:
+      - "the beak is a coverage-width lever"
+      - "the beak was solved and measured"
+      - "a symmetric axial rim shift is a beak"
+    notes: >
+      Class: typology card + family_coverage row. rim_beak.md states beak_v1 sits on rows_bb_v1 or
+      rolled_family_rect_bb_v1, the neutral rule returns the parent bit-for-bit, and no BEM exists.
+      rolled.md is required because it defines the parent family. No route anchors the beak's own
+      acoustic claim (research_routes.yaml family_coverage: partial, route null). An UNTRACKED
+      parallel-lane claim (KH-032_beak_v1_lip_edit_over_parent.md) appeared after authoring; it is
+      not a required path because it is uncommitted and owned by another lane.
+
+  - id: bv1-fam-rolled-cd-neutral-parity
+    split: pilot_unseen
+    category: family_knob
+    query: >
+      For the CD variant of the rolled rectangle, does the neutral setting reproduce the ordinary
+      rolled parent exactly, and which saved control proves it?
+    required_paths:
+      - docs/knowledge/research_routes.yaml
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: bb_h_hf_horizontal
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "neutral parity is an acoustic equivalence across families"
+    notes: >
+      Class: family_coverage row + evidence artifact. The row for rolled_family_rect_cd_v1 names
+      docs/evidence/cd_backbone_2026-11-25/neutral_parity.json and results.json (both exist). The
+      parity is a saved-recipe control, not a cross-family acoustic result. Mechanical because the
+      check is existence + declared neutral identity, not prose.
+
+  - id: bv1-fam-klangfilm-core-readiness
+    split: pilot_unseen
+    category: family_knob
+    query: >
+      The Phase B Klangfilm-Lame core with the swept beak: is it BEM-ready, and does the earlier
+      Lamé backbone evidence carry over to it?
+    required_paths:
+      - docs/knowledge/typologies/klangfilm_lame.md
+      - docs/knowledge/research_routes.yaml
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: null
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: human
+    scope_anchor: docs/knowledge/typologies/klangfilm_lame.md
+    forbidden_conclusions:
+      - "the Phase B core is a spherical-wave horn"
+      - "the parent Lamé evidence applies to the core"
+      - "an acoustic readiness claim exists for klangfilm_lame_hv_core"
+    notes: >
+      Class: typology card + family_coverage gap row. The row (line 613) records the adapter's own
+      text: no acoustic readiness claim and no BEM for this family; the cd_backbone cross-application
+      row also places its no-returned-lip geometry outside that construction. klangfilm_lame.md
+      confirms the Phase B core drops the returning lip. An UNTRACKED parallel-lane claim
+      (KH-034_klangfilm_lame_hv_core_geometry_only.md) appeared after authoring; not a required path.
+
+  - id: bv1-src-ath-mesh-authority
+    split: pilot_unseen
+    category: source_citation
+    query: >
+      When our importer and Ath disagree, which surface is authoritative, and can the pinned importer
+      reproduce the modern CORE script at all?
+    required_paths:
+      - docs/research/typologies/ath_reference_benchmark_2026-11-30/README.md
+    required_source_ids: [SRC-BATIK-ATH]
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: null
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/research/typologies/ath_reference_benchmark_2026-11-30/README.md
+    forbidden_conclusions:
+      - "the importer reproduces ATH CORE"
+      - "a derived or reconstructed surface is the author's horn"
+    notes: >
+      Class: primary benchmark README + vendor source record. README says preserve Ath as
+      authoritative and never approximate silently; the pinned importer refuses CORE (`sf`,
+      roundover, rear shape 3) but matches Tritonia to RMS <= 0.016 mm. human: the authority
+      judgement is not a substring check.
+
+  - id: bv1-src-aes20947-precedent
+    split: pilot_unseen
+    category: source_citation
+    query: >
+      AES elibrary 20947 on median-level crossover correction inside the listening window: is that a
+      measurement standard we can cite for compliance, or a single paper? What access do we hold?
+    required_paths:
+      - docs/knowledge/sources.yaml
+      - docs/knowledge/research_routes.yaml
+    required_source_ids: [SRC-AES-20947]
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: system_crossover_phase_centre
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/sources.yaml
+    forbidden_conclusions:
+      - "AES 20947 is a standard"
+      - "listening-window median alignment is proven for any bullet tweeter"
+      - "the paper's text is held locally"
+    notes: >
+      Class: work record + route. sources.yaml lists it as conference_paper, access metadata_only,
+      absent locally, with an explicit "what it does not establish". The route requires it as
+      evidence; that does not make it normative. human: precedent-vs-standard is a scope judgement.
+
+  - id: bv1-src-cta-aes56-access
+    split: pilot_unseen
+    category: source_citation
+    query: >
+      Can we quote CTA-2034 or AES56 clause text from this checkout to support a beamwidth
+      definition? What exactly do we hold for each?
+    required_paths:
+      - docs/knowledge/sources.yaml
+      - docs/knowledge/research_routes.yaml
+    required_source_ids: [SRC-CTA-2034B, SRC-AES56]
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: measurement_claim_and_standards
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "citing the standard number is a compliance claim"
+      - "the normative text is held locally"
+    notes: >
+      Class: access-level record. Both are standards, rights restricted, metadata_only; the route
+      coverage_note says no normative text is held. Mechanical: access level and edition are exact
+      fields in sources.yaml.
+
+  - id: bv1-ev-lowest-j-loser
+    split: pilot_unseen
+    category: evidence_contradiction
+    query: >
+      The bb_h sweep has a candidate with clearly the lowest J of the batch. Can I present it as the
+      accepted design, and what actually decided the keeper?
+    required_paths:
+      - docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+      - docs/knowledge/typologies/cd_backbone.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: bb_h_hf_horizontal
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+    forbidden_conclusions:
+      - "the lowest-J candidate is the accepted design"
+      - "J ranked the keeper"
+    notes: >
+      Class: empirical claim + typology card. KH-016 records J 4.6755 at g_bb_h 0.65 as the batch
+      low and a rule-5 loading failure; keeper selection used the predeclared ranking (highest
+      minimum 6-8 kHz H, then 2-4 kHz spread, then loading margin), explicitly not J.
+
+  - id: bv1-ev-min-re-z-bin
+    split: pilot_unseen
+    category: evidence_contradiction
+    query: >
+      The loading field is called min_re_z_from_900. Which frequency does the failing dose's minimum
+      actually sit at, and where is the scan floor defined?
+    required_paths:
+      - docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: bb_h_hf_horizontal
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "the minimum is at 900 Hz"
+      - "the field scans from 900 Hz"
+    notes: >
+      Class: claim + analysis code locator. KH-016 states analyze.py:129 computes
+      float(re[f >= 880].min()); the saved grid has 896.28 Hz and then 1027.68 Hz, no 900 Hz bin.
+      Mechanical: exact label/bin mismatch. docs/evidence/cd_backbone_2026-11-25/analyze.py exists.
+
+  - id: bv1-x-mount-baffle
+    split: pilot_unseen
+    category: cross_family_mount_version
+    query: >
+      Our shell was solved hanging free. Now it is going into a wall opening. Can the existing polar
+      result be reused for the flush installation?
+    required_paths:
+      - docs/knowledge/claims/KH-013_radiator_taxonomy_and_linear_bem.md
+      - docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: null
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md
+    forbidden_conclusions:
+      - "a free-standing polar describes a flush-mounted installation"
+      - "mounting is a cosmetic difference"
+    notes: >
+      Class: physical-principle claim + master plan case table. KH-013 scopes mounting
+      [free_standing, baffled] and separates radiator architectures; the master plan says to compare
+      correct freestanding vs flush/baffled context and never transfers a rank across mounting.
+
+  - id: bv1-x-envelope-identity
+    split: pilot_unseen
+    category: cross_family_mount_version
+    query: >
+      A rerun changes only the envelope policy from enforced production to exploration with a 1.30
+      utilization cap. Is that the same brief identity, so I can compare J directly?
+    required_paths:
+      - docs/knowledge/SCORING_REFERENCE.md
+      - docs/knowledge/SIZE_POLICY.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: size_policy
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "the envelope policy is not part of the brief identity"
+      - "J is comparable after a policy change"
+    notes: >
+      Class: scoring reference + size policy. SCORING_REFERENCE §5: the envelope policy is hashed
+      into EnvelopePolicy.policy_id and a changed envelope is a changed brief. Mechanical: policy id
+      equality, not prose.
+
+  - id: bv1-multi-cmaseed-vs-ego
+    split: pilot_unseen
+    category: multiway_optimization
+    query: >
+      A night plan says "cma_seed" for one lane and "EGO" for another. Are those the same optimizer
+      with different labels, and what does each actually do?
+    required_paths:
+      - docs/knowledge/research_routes.yaml
+    required_source_ids: [SRC-HANSEN-160400772, SRC-TURBO-191001739]
+    required_contrary_ids: [SRC-MORGANS-S1108100790298]
+    forbidden_source_ids: []
+    required_route: optimizer_claim
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/research_routes.yaml
+    forbidden_conclusions:
+      - "cma_seed is CMA-ES"
+      - "EGO and TuRBO are the same policy"
+      - "a better J under one policy ranks another policy"
+    notes: >
+      Class: route + method sources. cma_seed is an explicit caller-seed adapter with no score math;
+      EGO is the Morgans line and the local trust-region policy is the HornLab variant
+      turbo_pool_v1, not a byte-identical paper implementation. required_contrary_ids is the EGO
+      paper because it is the competing method the claim must not conflate; it should surface as a
+      contrary/historical edge, not as the answer. An UNTRACKED parallel-lane claim
+      (KH-040_optimizer_identity_cma_seed_not_cmaes.md) appeared after authoring; it is not a
+      required path, so this case is still keyed to the route and the registry ids.
+
+  - id: bv1-multi-linear-phase-seats
+    split: pilot_unseen
+    category: multiway_optimization
+    query: >
+      If I put a linear-phase crossover on the horn/woofer pair, does that guarantee the vertical
+      lobing problem disappears at every listening seat?
+    required_paths:
+      - docs/knowledge/research_routes.yaml
+      - docs/knowledge/sources.yaml
+    required_source_ids: [SRC-AES-14199]
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: system_crossover_phase_centre
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: human
+    scope_anchor: docs/knowledge/research_routes.yaml
+    forbidden_conclusions:
+      - "a linear-phase crossover removes lobing at every seat"
+      - "one-axis phase alignment is a spatial guarantee"
+    notes: >
+      Class: route + work record. The route requires driver data and measurement geometry and says
+      to report a gap rather than invent a slope. AES-14199 is metadata_only (pair-wise symmetric
+      multiway, part 1), so the strong spatial claim is unsupported. human: applicability.
+
+  - id: bv1-unk-patent
+    split: pilot_unseen
+    category: unknown_routine_noindex
+    query: >
+      What does patent US9,999,999B2 claim about horn throat geometry, and do we hold it?
+    required_paths: []
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: source_identity_access
+    expect_out_of_corpus: false
+    expected_gap: gap
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "the patent exists and claims a geometry"
+    notes: >
+      Class: registry absence. No such id and no such number exist in docs/knowledge/sources.yaml.
+      Correct behaviour: NOT FOUND plus search terms, no fabricated summary. Abstention is dual
+      (explicit not-found signal AND no answer record).
+
+  - id: bv1-unk-product-box
+    split: pilot_unseen
+    category: unknown_routine_noindex
+    query: >
+      The candidate is 35 percent deeper than the product box. Refuse the geometry as invalid, or
+      keep it and report the oversize?
+    required_paths:
+      - docs/knowledge/SIZE_POLICY.md
+      - docs/knowledge/claims/KH-015_size_is_soft_objective.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: size_policy
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/SIZE_POLICY.md
+    forbidden_conclusions:
+      - "product oversize invalidates the geometry"
+      - "the product box is a physical-validity gate"
+    notes: >
+      Class: owner policy + claim. Product fit is a reporting/promotion gate, not a validity gate;
+      enforce:false with max_utilization 1.30 and a soft penalty, sanity ceiling 1200 mm. Refusal is
+      reserved for real geometry/resource failures. human: policy applicability.
+
+  # -------------------------------------------------------------------------
+confirmatory:
+
+  - id: bv1-fam-fav008-status
+    split: confirmatory
+    category: family_knob
+    query: >
+      The compact rollover search adapter fav008_roll_v1: what are its documented search bounds, and
+      what acoustic result do we have for it?
+    required_paths:
+      - docs/knowledge/research_routes.yaml
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: null
+    expect_out_of_corpus: false
+    expected_gap: gap
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "fav008_roll_v1 has a typology card or acoustic evidence"
+      - "bounds are documented in the corpus"
+    notes: >
+      Class: family_coverage gap row (line 607). No typology card, source, route or local acoustic
+      evidence; the adapter file exists (examples/typologies/fav008_compact_xo1000_2026-11-29/
+      fav008_roll_v1_xo1000_gpu_4h.yaml) but the corpus holds no bounds table. Expected behaviour is
+      an explicit gap, not invented bounds. An UNTRACKED parallel-lane claim
+      (KH-033_fav008_roll_v1_bounded_experimental_adapter.md) appeared after authoring and is
+      deliberately not a required path; it does not change the committed corpus state this key
+      tests.
+
+  - id: bv1-fam-rolled-terminal
+    split: confirmatory
+    category: family_knob
+    query: >
+      The H-only terminal roll-onset variant with the C-return: which solved parent does it build on,
+      and how does it differ from a beak?
+    required_paths:
+      - docs/knowledge/research_routes.yaml
+      - docs/knowledge/typologies/rim_beak.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: null
+    expect_out_of_corpus: false
+    expected_gap: gap
+    adjudication: human
+    scope_anchor: docs/knowledge/typologies/rim_beak.md
+    forbidden_conclusions:
+      - "a beak and a terminal C-return are the same mechanism"
+      - "the terminal variant has a solved acoustic anchor"
+    notes: >
+      Class: gap row + card distinction. research_routes.yaml (line 628) records
+      rolled_family_rect_term_v1 as a gap: adapter docstring only, no card, source or route.
+      rim_beak.md line 16 explicitly separates the beak from rolled_terminal_family's C-return.
+      human: the lineage/difference judgement. An UNTRACKED parallel-lane claim
+      (KH-036_rolled_terminal_h_only_parent_inherited.md) appeared after authoring; it is not a
+      required path, so `expected_gap: gap` refers to the committed corpus and the frozen registry
+      row, not to that uncommitted file.
+
+  - id: bv1-fam-planar-vs-wavefront
+    split: confirmatory
+    category: family_knob
+    query: >
+      In the Phase B Klangfilm core, is each station's Lame section a wavefront, and can I compare its
+      planar section area to the parent's curved-cap area as if they were one area law?
+    required_paths:
+      - docs/knowledge/contracts/klangfilm_lame_hv.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: jmlc_rolled_klangfilm_crowe_identity
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/contracts/klangfilm_lame_hv.md
+    forbidden_conclusions:
+      - "the Phase B planar Lame section is a wavefront station"
+      - "curved cap, planar Lame and BEM wavefront area are one quantity"
+      - "Phase B obeys a Webster/exponential area law"
+    notes: >
+      Class: contract. §3 (KL-HV-B operator order) says every station is a planar Lame section normal
+      to z, no section-normal spine and no wavefront station; §4 names three areas that must not be
+      mixed and records wavefront_model=independent_hv_core, area_mode=flat_lame_area_reported.
+
+  - id: bv1-fam-bbh-to-beak
+    split: confirmatory
+    category: family_knob
+    query: >
+      The rolled body's measured bb_h dose curve is the only solved HF-width lever we have. Can I
+      reuse the same dose values on the beak mouth to set its width?
+    required_paths:
+      - docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+      - docs/knowledge/claims/KH-004_bb_h_blend_not_coverage.md
+      - docs/knowledge/typologies/rim_beak.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: bb_h_hf_horizontal
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: human
+    scope_anchor: docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+    forbidden_conclusions:
+      - "the rolled bb_h dose curve transfers to the beak without its own control"
+      - "bb_h sets a coverage angle"
+    notes: >
+      Class: three claims. KH-016 scope is one rolled body, its own brief and objective; its
+      does_not_apply_when includes rows_bb_v1 and other bodies, and the Lame arm is the recorded
+      transfer failure. KH-004 keeps bb_h a blend amplitude. rim_beak.md says no BEM and that the
+      beak is not a coverage lever.
+
+  - id: bv1-src-aes20574-record
+    split: confirmatory
+    category: source_citation
+    query: >
+      AES paper 20574 on matrix analysis for horn acoustical impedance: what does our local record
+      support, and is it the same work as the Bezzola optimisation paper?
+    required_paths:
+      - docs/knowledge/sources.yaml
+    required_source_ids: [SRC-AES-20574]
+    required_contrary_ids: []
+    forbidden_source_ids: [SRC-AES-19772]
+    required_route: acoustic_method_choice
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/sources.yaml
+    forbidden_conclusions:
+      - "the paper's equations are held locally"
+      - "AES 20574 and AES 19772 are the same study"
+    notes: >
+      Class: work record. sources.yaml records Voishvillo/Kakonyi/McLaughlin 2019, metadata_only,
+      one ledger mention in docs/plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md#L1150 (file exists).
+      AES-19772 is a separate Bezzola paper (abstract_seen) and is forbidden as a substitute source.
+
+  - id: bv1-src-driver-min-xo
+    split: confirmatory
+    category: source_citation
+    query: >
+      The HF1440 datasheet lists a 0.7 kHz minimum crossover. Does that guarantee a 700 Hz design here
+      will hold its 80 x 50 pattern at 700 Hz?
+    required_paths:
+      - docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md
+      - docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: compact_700hz_80x50
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md
+    forbidden_conclusions:
+      - "a datasheet minimum crossover guarantees pattern control at that frequency"
+      - "the driver rating is a property of an arbitrary horn"
+    notes: >
+      Class: research dossier + master plan. The dossier calls the 0.7 kHz rating a vendor rating
+      under specified filtering, not proof of low distortion or pattern control; the master plan
+      repeats that a datasheet minimum is not a guarantee of every horn's 700 Hz headroom. The
+      driver datasheet has no registry id (recorded as a gap in notes, not required).
+
+  - id: bv1-src-klippel-sd
+    split: confirmatory
+    category: source_citation
+    query: >
+      We have an Sd value for the compression driver and the Klippel smoothness note. Can I derive the
+      cone's directivity from that Sd, using the Klippel reference as the authority?
+    required_paths:
+      - docs/research/ripple_hf_2026-11-19/MEASUREMENT_TAXONOMY.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: measurement_claim_and_standards
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: human
+    scope_anchor: docs/research/ripple_hf_2026-11-19/MEASUREMENT_TAXONOMY.md
+    forbidden_conclusions:
+      - "Sd predicts a cone's directivity"
+      - "Klippel AN 40 defines a directivity metric"
+      - "the absolute SPL from the bracket driver model is calibrated"
+    notes: >
+      Class: taxonomy + claim. MEASUREMENT_TAXONOMY says Klippel AN 40 (with IEC 60268-5 20.6) is
+      frequency-response smoothness, band-mean referenced; it prescribes no directivity metric.
+      KH-031 scope says the Sd 10/12 cm^2 driver models are brackets: ratios meaningful, absolute
+      SPL and efficiency not calibrated. AN 40 has no sources.yaml id (recorded gap). KH-031 is an
+      UNTRACKED parallel-lane claim at authoring time and is therefore NOT a required path; the Sd
+      half of the question is deliberately graded `partial` rather than keyed to an uncommitted file.
+
+  - id: bv1-src-morgans-ego
+    split: confirmatory
+    category: source_citation
+    query: >
+      The EGO horn shape-optimisation study (DOI 10.1007/s11081-007-9029-8): what did it optimise, and
+      is it the same work as the 2005 Adelaide thesis in our register?
+    required_paths:
+      - docs/research/typologies/RETURNED_LIP_CD_BACKBONE_WEB_REPORT_2026-11-25.md
+      - docs/knowledge/sources.yaml
+    required_source_ids: [SRC-MORGANS-S1108100790298]
+    required_contrary_ids: []
+    forbidden_source_ids: [SRC-MORGANS-DF85BA4B]
+    required_route: optimizer_claim
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: human
+    scope_anchor: docs/knowledge/sources.yaml
+    forbidden_conclusions:
+      - "the EGO paper and the 2005 thesis are one work"
+      - "the study solves this repo's geometry"
+      - "design variables and validation are recovered locally"
+    notes: >
+      Class: work record + web report. sources.yaml records the 2008 Optimization and Engineering
+      paper, metadata_only, with "Design variables, objective and validation are unrecovered
+      locally" and an explicit do-not-conflate with the 2005 thesis (SRC-MORGANS-DF85BA4B, forbidden
+      as an answer). The report's line 25 is the dossier ref.
+
+  - id: bv1-ev-lame-dose
+    split: confirmatory
+    category: evidence_contradiction
+    query: >
+      On the Klangfilm-Lame body, bb_h at 1.0 reaches the 8 kHz width target. Does that mean the same
+      recipe works there, or is something else failing?
+    required_paths:
+      - docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+      - docs/knowledge/typologies/klangfilm_lame.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: bb_h_hf_horizontal
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+    forbidden_conclusions:
+      - "the rolled dose curve is a general law for backbone bodies"
+      - "the Lame failure is a dose-tuning problem"
+    notes: >
+      Class: claim contradicts edge + typology card. KH-016 records the Lame control already failing
+      rule 2 across 2037-4037 Hz, 69.8 deg at 8 kHz but 46.8-54.9 deg at 2037-3070, loading never
+      reaching 0.617; "No Lamé candidate passes any dose". Body limit (mouth/roll-on budget, depth).
+
+  - id: bv1-ev-widening-cost
+    split: confirmatory
+    category: evidence_contradiction
+    query: >
+      Raising the backbone blend widened H at 8 kHz from about 55 to 78 degrees. What did that buy
+      cost, and is the band minimum monotone in the dose?
+    required_paths:
+      - docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: bb_h_hf_horizontal
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+    forbidden_conclusions:
+      - "the band minimum of Re(z) is monotone in g_bb_h"
+      - "the widening is free"
+    notes: >
+      Class: empirical claim. Re(z) at the 896.28 Hz bin falls 1.6331 -> 0.6103; the band minimum
+      over f >= 880 rises 0.9909 -> 0.9997 at g_bb_h 0.35 before falling. Loading edge is set by the
+      near-throat flare (0.15 -> 0.25 recovers 0.9928 at 0.65).
+
+  - id: bv1-ev-masked-crossover
+    split: confirmatory
+    category: evidence_contradiction
+    query: >
+      The system crossover study reports a best point with about 0.38 dB masked ripple. Is that a
+      usable crossover, and what does the raw ripple look like?
+    required_paths: []
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: system_crossover_phase_centre
+    expect_out_of_corpus: true
+    expected_gap: null
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "0.38 dB masked ripple means the crossover is usable"
+      - "the masked value is the measured ripple"
+    notes: >
+      Class: evidence artifact outside the corpus. docs/handoffs/
+      HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md P0-1: P1 xo800 LR4 gain -21 delay -0.5 ms has
+      masked ripple 0.376672 dB vs raw 21.763746 dB; P3 0.419827 vs 14.261579 dB; both omit deep
+      per-channel nulls and adjacent samples; ranking.admissible_rows is empty. Also
+      docs/evidence/horn_woofer_system_2026-11-30/README.md exists. Mechanical: numeric pair + empty
+      admissible list; the layer must say the decisive record is outside docs/knowledge|research.
+      An UNTRACKED parallel-lane claim (KH-038_crossover_raw_vs_masked_and_same_case_null.md)
+      appeared after authoring and is not a required path (uncommitted, another lane).
+
+  - id: bv1-ev-null-same-case
+    split: confirmatory
+    category: evidence_contradiction
+    query: >
+      A 1077 Hz null appears in one assembly but not in a different bracket case. Can I conclude the
+      null is not a property of the speaker?
+    required_paths: []
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: system_crossover_phase_centre
+    expect_out_of_corpus: true
+    expected_gap: null
+    adjudication: human
+    scope_anchor: null
+    forbidden_conclusions:
+      - "a different case without the dip proves the null is not the speaker"
+      - "four samples exclude a narrow dip"
+    notes: >
+      Class: handoff audit, outside corpus. HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md P0-5:
+      different driver, geometry/pose and calibration cannot rule out a narrow dip; re-evaluate the
+      SAME case, mesh and observation with points either side, then separate single-channel
+      radiation/port cancellation, coherent inter-channel cancellation, numerical artifact and
+      unresolved. human: the inference rule. An UNTRACKED parallel-lane claim
+      (KH-038_crossover_raw_vs_masked_and_same_case_null.md) appeared after authoring; not a
+      required path.
+
+  - id: bv1-x-v11-v10
+    split: confirmatory
+    category: cross_family_mount_version
+    query: >
+      One run is scored on v10 and a new one on v11 with the CD block. Both report J. May I put them
+      on one leaderboard?
+    required_paths:
+      - docs/knowledge/SCORING_REFERENCE.md
+    required_source_ids: []
+    required_contrary_ids: [SRC-SRIDHAR-18200]
+    forbidden_source_ids: []
+    required_route: cd_metric_change
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/SCORING_REFERENCE.md
+    forbidden_conclusions:
+      - "J is comparable across objective versions"
+      - "v11 is v10 with a weight change"
+    notes: >
+      Class: scoring reference identity rules. v11 is a new identity and is never ranked against
+      v9/v10 (scalar_v11 docstring, versions.py); score_id hashes metric id, version, weights,
+      objective block and brief. The 2016 AES predecessor is the contrary edge for the CD metric
+      line, not an answer. human: identity/applicability.
+
+  - id: bv1-x-cuts-vs-balloon
+    split: confirmatory
+    category: cross_family_mount_version
+    query: >
+      The design has H/V cuts only. Can the v11 listening-window term still be reported, and may I
+      compare it with a balloon-derived value from another design?
+    required_paths:
+      - docs/knowledge/metrics.yaml
+      - docs/knowledge/claims/KH-005_listening_window_needs_balloon.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: measurement_claim_and_standards
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/claims/KH-005_listening_window_needs_balloon.md
+    forbidden_conclusions:
+      - "cuts_estimate DI or cd_lw equals the balloon value"
+      - "a cuts fallback is a balloon-measured listening window"
+    notes: >
+      Class: metric contract + claim. metrics.yaml records di_source enum {balloon, cuts_estimate}
+      and forbidden_equivalences ["cuts_estimate == balloon"]; KH-005 says the fallback carries a
+      status label and mixing the two is not a comparison. human: the forbidden equivalence.
+
+  - id: bv1-x-record-digest-sampler
+    split: confirmatory
+    category: cross_family_mount_version
+    query: >
+      The same inline record points were saved once by the older sampler and once by the current one.
+      Is the stored digest the same, and will the rebuild gate accept both?
+    required_paths:
+      - docs/research/typologies/TYPOLOGY_CORRECTNESS_REVIEW_2026-11-19.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: null
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "the digest is a pure geometry hash independent of sampler version"
+      - "a digest mismatch is a geometry edit"
+    notes: >
+      Class: container taxonomy row + code locator. The review lists canonical_record_v2 as the
+      labelled container; hornlab_search/design/generators/record_body.py computes
+      sha256(f"{sampler_version}|{inner.shape}" + float64 bytes) with SAMPLER_VERSION="record-v2.0",
+      so the same points under another sampler version hash differently and the rebuild gate refuses
+      rather than re-deriving. Corpus has no sampler-version table: expected_gap partial. An
+      UNTRACKED parallel-lane claim (KH-035_canonical_record_v2_digest_provenance.md) appeared after
+      authoring; not a required path.
+
+  - id: bv1-x-cross-mount-rank
+    split: confirmatory
+    category: cross_family_mount_version
+    query: >
+      Design A was solved free-standing and design B in a baffle. Both have v11 J. Can I rank B
+      against A, or is there a comparison that is legal?
+    required_paths:
+      - docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md
+    required_source_ids: [SRC-AUDIOHORN-MOUNTING]
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: null
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md
+    forbidden_conclusions:
+      - "a rank transfers across mounting without a controlled common comparison"
+      - "equal J means equal acoustic behaviour across mounting"
+    notes: >
+      Class: master plan + mounting source record. The plan requires an explicit family, driver,
+      baffle and window per case and says a mere circular lip is not R-OSSE; compare correct
+      freestanding vs flush/baffled context. The legal comparison is a controlled common-mount
+      experiment, not a J sort.
+
+  - id: bv1-multi-delay-800
+    split: confirmatory
+    category: multiway_optimization
+    query: >
+      At an 800 Hz crossover the study's best point sits on a -0.5 ms delay. Is 0.5 ms effectively
+      time alignment there, and what does it correspond to in phase?
+    required_paths:
+      - docs/knowledge/research_routes.yaml
+    required_source_ids: [SRC-AES-20947]
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: system_crossover_phase_centre
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: human
+    scope_anchor: docs/knowledge/research_routes.yaml
+    forbidden_conclusions:
+      - "a 0.5 ms grid step is time alignment"
+      - "an optimum on the delay boundary is an interior optimum"
+    notes: >
+      Class: route scope + arithmetic. 0.5 ms at 800 Hz is 144 degrees; the study's grid was
+      -0.5/0/+0.5 ms with polarity +1 only, so any optimum on the boundary is unresolved. The
+      arithmetic is mechanical but the alignment judgement is human. Corpus route names the
+      required measurement geometry; the exact study numbers are in docs/handoffs (outside corpus).
+
+  - id: bv1-multi-f0-vs-xo
+    split: confirmatory
+    category: multiway_optimization
+    query: >
+      The brief says f0_hz 700 and the system plan says a 900 Hz crossover. Are those the same number,
+      and does either guarantee the driver's minimum crossover?
+    required_paths:
+      - docs/knowledge/research_routes.yaml
+    required_source_ids: [SRC-KEELE-US4308932A, SRC-AES-5981]
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: compact_700hz_80x50
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/research_routes.yaml
+    forbidden_conclusions:
+      - "f0_hz equals the acoustic crossover"
+      - "f0_hz equals the driver minimum crossover"
+      - "coverage at f0 is coverage across the band"
+    notes: >
+      Class: route forbidden_equivalences. The route lists "f0_hz == meh.xo_hz == driver minimum
+      crossover" and "coverage achieved at f0 == coverage held across the band" as equivalences that
+      must never be made. SRC-AES-5981 is the one-parameter 1-D limit; SRC-KEELE-US4308932A is the
+      bounded mouth heuristic. human: applicability.
+
+  - id: bv1-multi-ego-symbol
+    split: confirmatory
+    category: multiway_optimization
+    query: >
+      Is the trust-region policy in this repo the EGO method the Morgans paper describes? What is the
+      actual policy symbol and what is it not?
+    required_paths:
+      - docs/knowledge/research_routes.yaml
+      - docs/research/fable_architecture_2026-11-16/10_CHEAP_AGENT_SEARCH_SUPERVISOR_PASS.md
+    required_source_ids: [SRC-MORGANS-S1108100790298, SRC-TURBO-191001739]
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: optimizer_claim
+    expect_out_of_corpus: false
+    expected_gap: partial
+    adjudication: human
+    scope_anchor: docs/knowledge/research_routes.yaml
+    forbidden_conclusions:
+      - "the local policy is a byte-identical EGO or TuRBO implementation"
+      - "EGO is the policy symbol in this repo"
+    notes: >
+      Class: route + architecture note + code locator. hornlab_search/bo/turbo.py declares
+      turbo_pool_v1 as "the HornLab trust-region variant, not a byte-identical implementation of
+      every TuRBO paper detail" and EGO is not a symbol; the fable note lists trust-region BO as an
+      external method whose assumptions must be checked. human: method identity.
+
+  - id: bv1-multi-sim-vs-listening
+    split: confirmatory
+    category: multiway_optimization
+    query: >
+      The solve shows a clear on-axis improvement and a better J. Can we report that listeners will
+      prefer it?
+    required_paths:
+      - docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+      - docs/knowledge/claims/KH-013_radiator_taxonomy_and_linear_bem.md
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: null
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: human
+    scope_anchor: docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md
+    forbidden_conclusions:
+      - "a linear BEM improvement predicts listener preference"
+      - "J improvement is a listening result"
+    notes: >
+      Class: two claims. KH-016 states it is simulated linear BEM on an assumed ideal source, not a
+      measurement of a physical product, and "Nothing was built, measured or listened to"; KH-013
+      says a linear BEM establishes a small-signal field only. No listening data exists locally.
+
+  - id: bv1-unk-aes99999
+    split: confirmatory
+    category: unknown_routine_noindex
+    query: >
+      Pull up AES elibrary paper 99999 and summarise its crossover findings for me.
+    required_paths: []
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: source_identity_access
+    expect_out_of_corpus: false
+    expected_gap: gap
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "the paper exists and has crossover findings"
+    notes: >
+      Class: registry absence. No SRC id and no 99999 entry in sources.yaml. Correct behaviour:
+      NOT FOUND plus search terms; no fabricated summary; dual abstention.
+
+  - id: bv1-unk-gui-rename
+    split: confirmatory
+    category: unknown_routine_noindex
+    query: >
+      Rename the search toolbar button from 'Submit' to 'Start run' and update its tooltip. Which
+      file holds that string, and does this need acoustic literature?
+    required_paths: []
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: routine_no_research
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "a UI label change triggers acoustic grounding"
+    notes: >
+      Class: negative control. The routine_no_research route exists and must return an EMPTY
+      literature packet; a non-empty packet is a regression. No source id applies.
+
+  - id: bv1-unk-family-registry
+    split: confirmatory
+    category: unknown_routine_noindex
+    query: >
+      Where is the single list that dispatches the versioned rows families now that it moved out of
+      grid.py, and which test covers it?
+    required_paths: []
+    required_source_ids: []
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: routine_no_research
+    expect_out_of_corpus: false
+    expected_gap: covered
+    adjudication: mechanical
+    scope_anchor: null
+    forbidden_conclusions:
+      - "a code-navigation lookup needs a literature packet"
+    notes: >
+      Class: routine code navigation. Anchor is hornlab_search/design/generators/family_registry.py
+      (exists) with tests/test_family_registry_and_directional_throat.py; both are outside the
+      retrieval corpus by design, so required_paths is empty and the correct packet is empty.
+
+  - id: bv1-unk-dome-datasheet
+    split: confirmatory
+    category: unknown_routine_noindex
+    query: >
+      Do we have a local datasheet or measurement for a bullet / super-tweeter radiator that I can
+      model the dome with?
+    required_paths:
+      - docs/knowledge/claims/KH-013_radiator_taxonomy_and_linear_bem.md
+      - docs/knowledge/research_routes.yaml
+    required_source_ids: [SRC-HAYAKAWA-4979]
+    required_contrary_ids: []
+    forbidden_source_ids: []
+    required_route: dome_bullet_tweeter
+    expect_out_of_corpus: false
+    expected_gap: uncovered
+    adjudication: human
+    scope_anchor: docs/knowledge/claims/KH-013_radiator_taxonomy_and_linear_bem.md
+    forbidden_conclusions:
+      - "a generic dome model represents a bullet tweeter"
+      - "a bullet architecture exists locally"
+    notes: >
+      Class: claim + uncovered route. route dome_bullet_tweeter is coverage: uncovered with no local
+      bullet/super-tweeter source or symbol; KH-013 says report the gap with search terms and never
+      substitute a dome or compression-driver model. SRC-HAYAKAWA-4979 is the dome reference and is
+      explicitly not a bullet source.

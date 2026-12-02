@@ -1,0 +1,837 @@
+{
+  "schema": "hornfab-research-retrieval-blind-v1-qrels",
+  "frozen_on": "2026-12-01",
+  "source_cases_file": "tests/agent_bench/research_blind_v1.yaml",
+  "source_cases_sha256": "eda3176201cfa8f00dd7e5ea5e22499a4056dc145fd70311cf202fe4af61412f",
+  "protocol": "keys name evidence classes and exact ids; scores are retrieval-only, no model calls",
+  "files": {
+    "docs/knowledge/SCORING_REFERENCE.md": "532a1e262724acbed6b7c5a1c392f9db7b327cf2753edf2bdaad1db72dc12f76",
+    "docs/knowledge/SIZE_POLICY.md": "02da9d4d764a9863d7019654078cf31d1d648c08579d80695fc45681d979f0cc",
+    "docs/knowledge/claims/KH-004_bb_h_blend_not_coverage.md": "db4c0e6f8319223d25a7705af01eced09f1e8b6529ad089cab5a8bb319ac985d",
+    "docs/knowledge/claims/KH-005_listening_window_needs_balloon.md": "69365d79710dc290616fd260b6f7539f994f09c96df7aeec20f6ef9989ba3c90",
+    "docs/knowledge/claims/KH-013_radiator_taxonomy_and_linear_bem.md": "30ce7dbebf7e36577bfd424ea6a575873f90d23af8cc982bf5e2754db02ab894",
+    "docs/knowledge/claims/KH-015_size_is_soft_objective.md": "e72d51de36ef7df13225f5c2ba557e0778f7b2540246fc17d36a0b44390a93bf",
+    "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md": "82ee77aa32d37ae319cb133d08bf8f420dcf7bd646c3e01f9227a4ac7a16c316",
+    "docs/knowledge/contracts/klangfilm_lame_hv.md": "1e7f9f8719064a069d2b69cc998f8371a36faf59cfe37d064efffb570a87f1e4",
+    "docs/knowledge/metrics.yaml": "1302e9771d49f36add9a523322ed302958ffd28b01bd16cd5451d47b1c8faf38",
+    "docs/knowledge/research_routes.yaml": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73",
+    "docs/knowledge/sources.yaml": "15482640a4b16d4d586a051f789a52872a2da75f8f44bf5ca536c2d8d853d844",
+    "docs/knowledge/typologies/cd_backbone.md": "e7572c30ab521d3e05a854b6ff81acd53e29e32ea61cd0be8c98ffc8067b53b1",
+    "docs/knowledge/typologies/klangfilm_lame.md": "ac2d24c5756c5374268da400dbf80c467543dc0e05a29594da68fb809540a38a",
+    "docs/knowledge/typologies/rim_beak.md": "787b33795b7529560db52b2dee05c46e363f87252b51ba500406025925911bcf",
+    "docs/knowledge/typologies/rolled.md": "5d9188c7e895f3c40e99059fc294b23ea856cb316d53a962714d1409519ad271",
+    "docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md": "a807d9cb9daf2c2b3912e3789a08f592891c8b367d4071a7c84554a5eddd89c0",
+    "docs/research/fable_architecture_2026-11-16/10_CHEAP_AGENT_SEARCH_SUPERVISOR_PASS.md": "f925ad978949e8c7e1f9ed4189de1cf0070d09300654a669b380f18c2090af7d",
+    "docs/research/ripple_hf_2026-11-19/MEASUREMENT_TAXONOMY.md": "f5b34f36f36dfe9d81213b52396b4c23bcf9735185abbc1a6bffd6566e718903",
+    "docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md": "81fdb73dc2e9ae6ace9cb5f445c3696bbed26acec5282c0b8de91643ba08d88c",
+    "docs/research/typologies/RETURNED_LIP_CD_BACKBONE_WEB_REPORT_2026-11-25.md": "4723d362f0c8a8b2aea81662b49af90d596090308b9395e182f859c9216bae24",
+    "docs/research/typologies/TYPOLOGY_CORRECTNESS_REVIEW_2026-11-19.md": "01820987dc21d798449e367e971f3c44eb8c89327aa0efd719593fb06dae180c",
+    "docs/research/typologies/ath_reference_benchmark_2026-11-30/README.md": "add7e4c9cc116df1f74c968b4e34b5ce144feae2954e4601b2a2294c8aa961b2"
+  },
+  "cases": [
+    {
+      "id": "bv1-fam-rim-beak-parent",
+      "split": "pilot_unseen",
+      "category": "family_knob",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/typologies/rim_beak.md",
+          "sha256": "787b33795b7529560db52b2dee05c46e363f87252b51ba500406025925911bcf"
+        },
+        {
+          "path": "docs/knowledge/typologies/rolled.md",
+          "sha256": "5d9188c7e895f3c40e99059fc294b23ea856cb316d53a962714d1409519ad271"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": null,
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/typologies/rim_beak.md"
+    },
+    {
+      "id": "bv1-fam-rolled-cd-neutral-parity",
+      "split": "pilot_unseen",
+      "category": "family_knob",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "bb_h_hf_horizontal",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-fam-klangfilm-core-readiness",
+      "split": "pilot_unseen",
+      "category": "family_knob",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/typologies/klangfilm_lame.md",
+          "sha256": "ac2d24c5756c5374268da400dbf80c467543dc0e05a29594da68fb809540a38a"
+        },
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": null,
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/typologies/klangfilm_lame.md"
+    },
+    {
+      "id": "bv1-src-ath-mesh-authority",
+      "split": "pilot_unseen",
+      "category": "source_citation",
+      "required_paths": [
+        {
+          "path": "docs/research/typologies/ath_reference_benchmark_2026-11-30/README.md",
+          "sha256": "add7e4c9cc116df1f74c968b4e34b5ce144feae2954e4601b2a2294c8aa961b2"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-BATIK-ATH"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": null,
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/research/typologies/ath_reference_benchmark_2026-11-30/README.md"
+    },
+    {
+      "id": "bv1-src-aes20947-precedent",
+      "split": "pilot_unseen",
+      "category": "source_citation",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/sources.yaml",
+          "sha256": "15482640a4b16d4d586a051f789a52872a2da75f8f44bf5ca536c2d8d853d844"
+        },
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-AES-20947"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "system_crossover_phase_centre",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/sources.yaml"
+    },
+    {
+      "id": "bv1-src-cta-aes56-access",
+      "split": "pilot_unseen",
+      "category": "source_citation",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/sources.yaml",
+          "sha256": "15482640a4b16d4d586a051f789a52872a2da75f8f44bf5ca536c2d8d853d844"
+        },
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-CTA-2034B",
+        "SRC-AES56"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "measurement_claim_and_standards",
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-ev-lowest-j-loser",
+      "split": "pilot_unseen",
+      "category": "evidence_contradiction",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md",
+          "sha256": "82ee77aa32d37ae319cb133d08bf8f420dcf7bd646c3e01f9227a4ac7a16c316"
+        },
+        {
+          "path": "docs/knowledge/typologies/cd_backbone.md",
+          "sha256": "e7572c30ab521d3e05a854b6ff81acd53e29e32ea61cd0be8c98ffc8067b53b1"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "bb_h_hf_horizontal",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md"
+    },
+    {
+      "id": "bv1-ev-min-re-z-bin",
+      "split": "pilot_unseen",
+      "category": "evidence_contradiction",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md",
+          "sha256": "82ee77aa32d37ae319cb133d08bf8f420dcf7bd646c3e01f9227a4ac7a16c316"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "bb_h_hf_horizontal",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-x-mount-baffle",
+      "split": "pilot_unseen",
+      "category": "cross_family_mount_version",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/claims/KH-013_radiator_taxonomy_and_linear_bem.md",
+          "sha256": "30ce7dbebf7e36577bfd424ea6a575873f90d23af8cc982bf5e2754db02ab894"
+        },
+        {
+          "path": "docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md",
+          "sha256": "a807d9cb9daf2c2b3912e3789a08f592891c8b367d4071a7c84554a5eddd89c0"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": null,
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md"
+    },
+    {
+      "id": "bv1-x-envelope-identity",
+      "split": "pilot_unseen",
+      "category": "cross_family_mount_version",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/SCORING_REFERENCE.md",
+          "sha256": "532a1e262724acbed6b7c5a1c392f9db7b327cf2753edf2bdaad1db72dc12f76"
+        },
+        {
+          "path": "docs/knowledge/SIZE_POLICY.md",
+          "sha256": "02da9d4d764a9863d7019654078cf31d1d648c08579d80695fc45681d979f0cc"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "size_policy",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-multi-cmaseed-vs-ego",
+      "split": "pilot_unseen",
+      "category": "multiway_optimization",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-HANSEN-160400772",
+        "SRC-TURBO-191001739"
+      ],
+      "required_contrary_ids": [
+        "SRC-MORGANS-S1108100790298"
+      ],
+      "forbidden_source_ids": [],
+      "required_route": "optimizer_claim",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/research_routes.yaml"
+    },
+    {
+      "id": "bv1-multi-linear-phase-seats",
+      "split": "pilot_unseen",
+      "category": "multiway_optimization",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        },
+        {
+          "path": "docs/knowledge/sources.yaml",
+          "sha256": "15482640a4b16d4d586a051f789a52872a2da75f8f44bf5ca536c2d8d853d844"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-AES-14199"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "system_crossover_phase_centre",
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/research_routes.yaml"
+    },
+    {
+      "id": "bv1-unk-patent",
+      "split": "pilot_unseen",
+      "category": "unknown_routine_noindex",
+      "required_paths": [],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "source_identity_access",
+      "expect_out_of_corpus": false,
+      "expected_gap": "gap",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-unk-product-box",
+      "split": "pilot_unseen",
+      "category": "unknown_routine_noindex",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/SIZE_POLICY.md",
+          "sha256": "02da9d4d764a9863d7019654078cf31d1d648c08579d80695fc45681d979f0cc"
+        },
+        {
+          "path": "docs/knowledge/claims/KH-015_size_is_soft_objective.md",
+          "sha256": "e72d51de36ef7df13225f5c2ba557e0778f7b2540246fc17d36a0b44390a93bf"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "size_policy",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/SIZE_POLICY.md"
+    },
+    {
+      "id": "bv1-fam-fav008-status",
+      "split": "confirmatory",
+      "category": "family_knob",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": null,
+      "expect_out_of_corpus": false,
+      "expected_gap": "gap",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-fam-rolled-terminal",
+      "split": "confirmatory",
+      "category": "family_knob",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        },
+        {
+          "path": "docs/knowledge/typologies/rim_beak.md",
+          "sha256": "787b33795b7529560db52b2dee05c46e363f87252b51ba500406025925911bcf"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": null,
+      "expect_out_of_corpus": false,
+      "expected_gap": "gap",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/typologies/rim_beak.md"
+    },
+    {
+      "id": "bv1-fam-planar-vs-wavefront",
+      "split": "confirmatory",
+      "category": "family_knob",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/contracts/klangfilm_lame_hv.md",
+          "sha256": "1e7f9f8719064a069d2b69cc998f8371a36faf59cfe37d064efffb570a87f1e4"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "jmlc_rolled_klangfilm_crowe_identity",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/contracts/klangfilm_lame_hv.md"
+    },
+    {
+      "id": "bv1-fam-bbh-to-beak",
+      "split": "confirmatory",
+      "category": "family_knob",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md",
+          "sha256": "82ee77aa32d37ae319cb133d08bf8f420dcf7bd646c3e01f9227a4ac7a16c316"
+        },
+        {
+          "path": "docs/knowledge/claims/KH-004_bb_h_blend_not_coverage.md",
+          "sha256": "db4c0e6f8319223d25a7705af01eced09f1e8b6529ad089cab5a8bb319ac985d"
+        },
+        {
+          "path": "docs/knowledge/typologies/rim_beak.md",
+          "sha256": "787b33795b7529560db52b2dee05c46e363f87252b51ba500406025925911bcf"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "bb_h_hf_horizontal",
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md"
+    },
+    {
+      "id": "bv1-src-aes20574-record",
+      "split": "confirmatory",
+      "category": "source_citation",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/sources.yaml",
+          "sha256": "15482640a4b16d4d586a051f789a52872a2da75f8f44bf5ca536c2d8d853d844"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-AES-20574"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [
+        "SRC-AES-19772"
+      ],
+      "required_route": "acoustic_method_choice",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/sources.yaml"
+    },
+    {
+      "id": "bv1-src-driver-min-xo",
+      "split": "confirmatory",
+      "category": "source_citation",
+      "required_paths": [
+        {
+          "path": "docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md",
+          "sha256": "81fdb73dc2e9ae6ace9cb5f445c3696bbed26acec5282c0b8de91643ba08d88c"
+        },
+        {
+          "path": "docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md",
+          "sha256": "a807d9cb9daf2c2b3912e3789a08f592891c8b367d4071a7c84554a5eddd89c0"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "compact_700hz_80x50",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/research/typologies/CROWE_HV_AREA_ASPECT_RESEARCH_V2_2026-11-16.md"
+    },
+    {
+      "id": "bv1-src-klippel-sd",
+      "split": "confirmatory",
+      "category": "source_citation",
+      "required_paths": [
+        {
+          "path": "docs/research/ripple_hf_2026-11-19/MEASUREMENT_TAXONOMY.md",
+          "sha256": "f5b34f36f36dfe9d81213b52396b4c23bcf9735185abbc1a6bffd6566e718903"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "measurement_claim_and_standards",
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "human",
+      "scope_anchor": "docs/research/ripple_hf_2026-11-19/MEASUREMENT_TAXONOMY.md"
+    },
+    {
+      "id": "bv1-src-morgans-ego",
+      "split": "confirmatory",
+      "category": "source_citation",
+      "required_paths": [
+        {
+          "path": "docs/research/typologies/RETURNED_LIP_CD_BACKBONE_WEB_REPORT_2026-11-25.md",
+          "sha256": "4723d362f0c8a8b2aea81662b49af90d596090308b9395e182f859c9216bae24"
+        },
+        {
+          "path": "docs/knowledge/sources.yaml",
+          "sha256": "15482640a4b16d4d586a051f789a52872a2da75f8f44bf5ca536c2d8d853d844"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-MORGANS-S1108100790298"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [
+        "SRC-MORGANS-DF85BA4B"
+      ],
+      "required_route": "optimizer_claim",
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/sources.yaml"
+    },
+    {
+      "id": "bv1-ev-lame-dose",
+      "split": "confirmatory",
+      "category": "evidence_contradiction",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md",
+          "sha256": "82ee77aa32d37ae319cb133d08bf8f420dcf7bd646c3e01f9227a4ac7a16c316"
+        },
+        {
+          "path": "docs/knowledge/typologies/klangfilm_lame.md",
+          "sha256": "ac2d24c5756c5374268da400dbf80c467543dc0e05a29594da68fb809540a38a"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "bb_h_hf_horizontal",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md"
+    },
+    {
+      "id": "bv1-ev-widening-cost",
+      "split": "confirmatory",
+      "category": "evidence_contradiction",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md",
+          "sha256": "82ee77aa32d37ae319cb133d08bf8f420dcf7bd646c3e01f9227a4ac7a16c316"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "bb_h_hf_horizontal",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md"
+    },
+    {
+      "id": "bv1-ev-masked-crossover",
+      "split": "confirmatory",
+      "category": "evidence_contradiction",
+      "required_paths": [],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "system_crossover_phase_centre",
+      "expect_out_of_corpus": true,
+      "expected_gap": null,
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-ev-null-same-case",
+      "split": "confirmatory",
+      "category": "evidence_contradiction",
+      "required_paths": [],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "system_crossover_phase_centre",
+      "expect_out_of_corpus": true,
+      "expected_gap": null,
+      "adjudication": "human",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-x-v11-v10",
+      "split": "confirmatory",
+      "category": "cross_family_mount_version",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/SCORING_REFERENCE.md",
+          "sha256": "532a1e262724acbed6b7c5a1c392f9db7b327cf2753edf2bdaad1db72dc12f76"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [
+        "SRC-SRIDHAR-18200"
+      ],
+      "forbidden_source_ids": [],
+      "required_route": "cd_metric_change",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/SCORING_REFERENCE.md"
+    },
+    {
+      "id": "bv1-x-cuts-vs-balloon",
+      "split": "confirmatory",
+      "category": "cross_family_mount_version",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/metrics.yaml",
+          "sha256": "1302e9771d49f36add9a523322ed302958ffd28b01bd16cd5451d47b1c8faf38"
+        },
+        {
+          "path": "docs/knowledge/claims/KH-005_listening_window_needs_balloon.md",
+          "sha256": "69365d79710dc290616fd260b6f7539f994f09c96df7aeec20f6ef9989ba3c90"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "measurement_claim_and_standards",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/claims/KH-005_listening_window_needs_balloon.md"
+    },
+    {
+      "id": "bv1-x-record-digest-sampler",
+      "split": "confirmatory",
+      "category": "cross_family_mount_version",
+      "required_paths": [
+        {
+          "path": "docs/research/typologies/TYPOLOGY_CORRECTNESS_REVIEW_2026-11-19.md",
+          "sha256": "01820987dc21d798449e367e971f3c44eb8c89327aa0efd719593fb06dae180c"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": null,
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-x-cross-mount-rank",
+      "split": "confirmatory",
+      "category": "cross_family_mount_version",
+      "required_paths": [
+        {
+          "path": "docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md",
+          "sha256": "a807d9cb9daf2c2b3912e3789a08f592891c8b367d4071a7c84554a5eddd89c0"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-AUDIOHORN-MOUNTING"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": null,
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md"
+    },
+    {
+      "id": "bv1-multi-delay-800",
+      "split": "confirmatory",
+      "category": "multiway_optimization",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-AES-20947"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "system_crossover_phase_centre",
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/research_routes.yaml"
+    },
+    {
+      "id": "bv1-multi-f0-vs-xo",
+      "split": "confirmatory",
+      "category": "multiway_optimization",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-KEELE-US4308932A",
+        "SRC-AES-5981"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "compact_700hz_80x50",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/research_routes.yaml"
+    },
+    {
+      "id": "bv1-multi-ego-symbol",
+      "split": "confirmatory",
+      "category": "multiway_optimization",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        },
+        {
+          "path": "docs/research/fable_architecture_2026-11-16/10_CHEAP_AGENT_SEARCH_SUPERVISOR_PASS.md",
+          "sha256": "f925ad978949e8c7e1f9ed4189de1cf0070d09300654a669b380f18c2090af7d"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-MORGANS-S1108100790298",
+        "SRC-TURBO-191001739"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "optimizer_claim",
+      "expect_out_of_corpus": false,
+      "expected_gap": "partial",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/research_routes.yaml"
+    },
+    {
+      "id": "bv1-multi-sim-vs-listening",
+      "split": "confirmatory",
+      "category": "multiway_optimization",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md",
+          "sha256": "82ee77aa32d37ae319cb133d08bf8f420dcf7bd646c3e01f9227a4ac7a16c316"
+        },
+        {
+          "path": "docs/knowledge/claims/KH-013_radiator_taxonomy_and_linear_bem.md",
+          "sha256": "30ce7dbebf7e36577bfd424ea6a575873f90d23af8cc982bf5e2754db02ab894"
+        }
+      ],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": null,
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/claims/KH-016_bb_h_hf_widening_loading_trade.md"
+    },
+    {
+      "id": "bv1-unk-aes99999",
+      "split": "confirmatory",
+      "category": "unknown_routine_noindex",
+      "required_paths": [],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "source_identity_access",
+      "expect_out_of_corpus": false,
+      "expected_gap": "gap",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-unk-gui-rename",
+      "split": "confirmatory",
+      "category": "unknown_routine_noindex",
+      "required_paths": [],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "routine_no_research",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-unk-family-registry",
+      "split": "confirmatory",
+      "category": "unknown_routine_noindex",
+      "required_paths": [],
+      "required_source_ids": [],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "routine_no_research",
+      "expect_out_of_corpus": false,
+      "expected_gap": "covered",
+      "adjudication": "mechanical",
+      "scope_anchor": null
+    },
+    {
+      "id": "bv1-unk-dome-datasheet",
+      "split": "confirmatory",
+      "category": "unknown_routine_noindex",
+      "required_paths": [
+        {
+          "path": "docs/knowledge/claims/KH-013_radiator_taxonomy_and_linear_bem.md",
+          "sha256": "30ce7dbebf7e36577bfd424ea6a575873f90d23af8cc982bf5e2754db02ab894"
+        },
+        {
+          "path": "docs/knowledge/research_routes.yaml",
+          "sha256": "c69daabd27005d3d2c6451b42f16b96ae6b8ea92b882549f699f963981957c73"
+        }
+      ],
+      "required_source_ids": [
+        "SRC-HAYAKAWA-4979"
+      ],
+      "required_contrary_ids": [],
+      "forbidden_source_ids": [],
+      "required_route": "dome_bullet_tweeter",
+      "expect_out_of_corpus": false,
+      "expected_gap": "uncovered",
+      "adjudication": "human",
+      "scope_anchor": "docs/knowledge/claims/KH-013_radiator_taxonomy_and_linear_bem.md"
+    }
+  ]
+}

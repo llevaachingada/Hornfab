@@ -15,6 +15,7 @@
 [HF16K throat mechanisms](research/typologies/hf16k_throat_mechanisms_2026-12-01/README.md) — driver-exit HOM model (KH-017), modal bracket (KH-018), and Peavey/Hughes QT construction (KH-019); wave A source recovery, three mechanisms toward 16 kHz control; **continue from [08 senior-cycle checkpoint](research/typologies/hf16k_throat_mechanisms_2026-12-01/08_SENIOR_CYCLE_CHECKPOINT_2026-12-01.md)** (WP0 bracket replay, WP1 loading, WP2 spec, WP3 pre-registration; p65/p60 provisional finalists; claims KH-017..031). [07 handoff](research/typologies/hf16k_throat_mechanisms_2026-12-01/07_HANDOFF_2026-12-01_PM.md) = results table, commands, run identities. **CURRENT**
 
 [CD backbone hardening](evidence/cd_backbone_hardening_2026-11-28/README.md) - sculpt acceptance checks over 27 backbone designs, loading-window robustness, digest guards, staged 2-12 kHz diagnostic.
+[Horn Explorer ADR + WP1 slice](plan/HORN_EXPLORER_ADR_2026-12-01.md) - 2026-12-01: snapshot read model over the V11 ledger, `#/explorer` GUI, CLI, benchmarks, ledger same-run verify drop (27 rows). **CURRENT**.
 [Horn Explorer read-only preflight](evidence/horn_explorer_preflight_2026-12-02/README.md) - 2026-12-02 audit: no Explorer route; 94 intra-run screen/verify tier collisions and 10 both-tier ledger hashes; exact catalog/replay/identity/GUI/metric/QD/Pareto/BO anchors. **CURRENT** (read before Explorer work).
 
 Look up a topic, then open its catalog. This file is an index, not a feed: the pre-2026-11-25
@@ -50,6 +51,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [knowledge/contracts/README.md](knowledge/contracts/README.md) — scientific construction contracts (WP-K0 drafts, 2026-11-18). **REFERENCE**
 - [knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md](knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md) — throat-region H/V control audit (read-only), 2026-11-18. **REFERENCE**
 - [knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md](knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md) — agent science benchmark: specification (WP-K1, draft 2026-11-18). **REFERENCE**
+- [tests/agent_bench/research_blind_v1.README.md](../tests/agent_bench/research_blind_v1.README.md) — blind retrieval benchmark v1 protocol, frozen key, unrun; implementer read-only. **REFERENCE**
 - [knowledge/imported/HornFab_Research_Knowledge_Base_2026-11-16.md](knowledge/imported/HornFab_Research_Knowledge_Base_2026-11-16.md) — HornFab: consolidated horn research and source library (imported verbatim). **REFERENCE**
 - [knowledge/templates/typology.md](knowledge/templates/typology.md) — family-card template. **REFERENCE**
 - [knowledge/templates/claim.md](knowledge/templates/claim.md) — claim template. **REFERENCE**

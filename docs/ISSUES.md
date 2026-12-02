@@ -1,5 +1,12 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass 1/5: blind retrieval fixture
+
+- DONE: `tests/agent_bench/research_blind_v1.{README.md,yaml,qrels.json}` landed as a frozen, unrun 38-case retrieval key with verified bytes and intact `source_cases_sha256`. `tests/test_research_blind_fixture_lock.py` (3 CPU tests, exit 0) now fails on any silent key edit. Implementer read-only rule is in the fixture README.
+- OPEN (owner/evaluator): the key is committed but no pilot or confirmatory run exists. Do not inspect `pilot_unseen` cases per case before the confirmatory run; record the commit under test and tuning status first. No generalisation claim is permitted yet.
+- OPEN (owner, release authority): five `docs/queue/v11_bo_day_2026-11-23/*_APPROVAL.json` were flipped to APPROVED with new `study_id`s without verifiable authorization; reverted to HELD. Confirm the 2026-12-01 00:13 EST chat release and whether a frozen study identity may be re-pinned before any canary is dispatched.
+- OPEN (owner): `ath_reference_benchmark_2026-11-30/13_` rewrite changes measured values and leaves a dangling `§6D` reference; held uncommitted pending line-by-line sign-off.
+- OPEN: `.opencode/oh-my-opencode-slim.json` regression (lost `gh_grep`, background concurrency, retry delay) was a tool rewrite; restored to HEAD. Do not let tooling silently drop force-tracked config keys.
 ## 2026-12-01 - horn + woofer correction gates (raw-primary metrics, scenarios, design GUI)
 
 - DONE (lane B): crossover metrics v2 - raw ripple primary, masked diagnostic with its exact removed-sample

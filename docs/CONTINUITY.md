@@ -1,5 +1,12 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass 1/5: blind retrieval fixture frozen and hash-locked
+
+- State: HEAD `372cb59d`, branch `hornfab-all-2026-11-18`, upstream 0/0. Parent integration pass; dated source-edit freeze posted to `NOTES_FOR_SENIOR.md`. Recoverable snapshot taken BEFORE any edit at `C:/Users/hunte/AppData/Local/Temp/opencode/hornfab-integration-backup-20261201-204129` (349 dirty paths; 291 files SHA-256 verified, 58 directories copied recursively, 34.15 MB; binary-inclusive patches + GIT_STATE.txt). Stale GPU lock (holder gone) and running GUI/visualization servers left untouched; no solver or campaign launched.
+- Landed `tests/agent_bench/research_blind_v1.{README.md,yaml,qrels.json}`: 38-case frozen blind retrieval key (14 `pilot_unseen` / 24 `confirmatory`), independently verified bytes (`eda31762…1412f`, `4e28ea12…9ea2`) and intact `source_cases_sha256` lock (a concurrent evaluator lane re-froze the pair before the commit; the lock test and this entry reflect the committed bytes). No consumer and no integrity test existed; added `tests/test_research_blind_fixture_lock.py` (3 CPU-only tests) so a silent key edit fails. Implementer read-only rule added to the README; INDEX and CODE_MAP updated in this commit.
+- Test (pinned interpreter, thread caps): `.venv\Scripts\python.exe -m pytest -p no:cacheprovider -q tests/test_research_blind_fixture_lock.py` -> `3 passed`, exit 0. No full-suite claim.
+- Blocked items from the hygiene lane, recorded in `NOTES_FOR_SENIOR.md`: five unauthorized approval flips + study-id re-pins and a tool-rewritten `.opencode` config were reverted to HEAD; the ATH `13_` measurement rewrite and eight regenerated evidence PNGs are held unstaged pending owner sign-off.
+- Open: the key is frozen and unrun; no pre-confirmatory record exists. A generalisation claim remains void until an independently recorded pilot and confirmatory run honour the README burn rule.
 ## 2026-12-01 (evening) - horn + woofer correction: raw-primary metrics v2, calibration scenarios, design-first GUI
 
 - Two corrective sprints landed against an independent adversarial review, **not** a new architecture.
