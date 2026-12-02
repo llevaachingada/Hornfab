@@ -712,13 +712,19 @@ function hwFailurePanel(job, what) {
 export async function openHwStageDialog(prefill = {}) {
   const sourceLine = prefill.source === "case" && prefill.caseKey
     ? `From case ${prefill.caseKey}`
-    : prefill.source === "shortlist"
-      ? `From the picked row${prefill.driver ? ` · ${prefill.driver}` : ""}${prefill.candidateId ? ` · ${String(prefill.candidateId).slice(0, 8)}` : ""}`
-      : "CPU staging; nothing runs until you press the button";
+    : prefill.source === "plan" && prefill.planId
+      ? `From packet ${String(prefill.planId)}${prefill.driver ? ` · ${prefill.driver}` : ""}`
+      : prefill.source === "shortlist"
+        ? `From the picked row${prefill.driver ? ` · ${prefill.driver}` : ""}${prefill.candidateId ? ` · ${String(prefill.candidateId).slice(0, 8)}` : ""}`
+        : "CPU staging; nothing runs until you press the button";
   const ui = hwDialog({ title: "Stage + validate in Boundary Lab", subtitle: sourceLine });
   let opts;
+  let poseCatalogue = { poses: [], notes: [] };
   try { opts = await api("/api/hw/stage-options"); }
   catch (e) { ui.body.innerHTML = errBanner(e.message); return; }
+  if (!ui.dlg.isConnected) return;
+  try { poseCatalogue = await api("/api/hw/poses"); }
+  catch (e) { poseCatalogue = { poses: [], notes: [], error: e.message }; }
   if (!ui.dlg.isConnected) return;
 
   const meshes = Array.isArray(opts.horn_meshes) ? opts.horn_meshes : [];
@@ -743,6 +749,8 @@ export async function openHwStageDialog(prefill = {}) {
   const net = pick("net_volume_l");
   const tuning = pick("derived_tuning_hz", "requested_tuning_hz");
   const zStart = prefill.dzMm != null && isFinite(Number(prefill.dzMm)) ? Number(prefill.dzMm) : 0;
+  const dxStart = prefill.dxMm != null && isFinite(Number(prefill.dxMm)) ? Number(prefill.dxMm) : 0;
+  const dyStart = prefill.dyMm != null && isFinite(Number(prefill.dyMm)) ? Number(prefill.dyMm) : 0;
   const wanted = prefill.designHash
     ? meshes.find(m => String(m.dir || "").includes(String(prefill.designHash))) : null;
   const firstMesh = wanted || meshes[0];
@@ -764,11 +772,39 @@ export async function openHwStageDialog(prefill = {}) {
           <select id="hw-stage-group"></select>
           <span class="hint">The mesh's own 2D physical groups; the server re-checks the choice.</span>
         </div>
-        <label for="hw-stage-z">Horn translation z</label>
+        <label for="hw-stage-mode">Placement</label>
         <div>
-          <input id="hw-stage-z" type="number" step="0.1" min="-100" max="200" value="${esc(fieldText(zStart))}">
+          <select id="hw-stage-mode">
+            <option value="pose">Resolved pose from the store</option>
+            <option value="explicit">Explicit x / y / z (mm)</option>
+            <option value="legacy">Legacy z only (x = y = 0)</option>
+          </select>
+          <span class="hint">A resolved <code>AssemblyPose</code> is validated against this exact
+            mesh, carries its own legality and clearance, and is forwarded as <code>--pose</code>.
+            Explicit x/y/z and the legacy z form are alternative placements, never combined.</span>
+        </div>
+        <label for="hw-stage-pose">Resolved pose</label>
+        <div id="hw-stage-pose-wrap">
+          <select id="hw-stage-pose"></select>
+          <div id="hw-stage-pose-detail" class="hint" role="status"></div>
+        </div>
+        <label for="hw-stage-x">Explicit translation</label>
+        <div>
+          <div class="hw-field-grid">
+            <label>x (mm)<input id="hw-stage-x" type="number" step="0.001" value="${esc(fieldText(dxStart))}"></label>
+            <label>y (mm)<input id="hw-stage-y" type="number" step="0.001" value="${esc(fieldText(dyStart))}"></label>
+            <label>z (mm)<input id="hw-stage-z" type="number" step="0.001" value="${esc(fieldText(zStart))}"></label>
+          </div>
+          <span class="hint">Raw placement. Without a resolved pose the server records the
+            translation verbatim and <b>no</b> clearance/legality verdict is claimed here: validate
+            the staged case before trusting it.</span>
+        </div>
+        <label for="hw-stage-zlegacy">Legacy translation z</label>
+        <div>
+          <input id="hw-stage-zlegacy" type="number" step="0.1" min="-100" max="200" value="${esc(fieldText(zStart))}">
           <span class="muted" style="font-size:0.78rem">mm</span>
-          <span class="hint">Only z is exposed; x and y stay 0 (see Advanced).</span>
+          <span class="hint">The pre-existing form: <code>0 0 z</code>. Keep it for byte-identical
+            historical staging; it cannot express x or y.</span>
         </div>
         <label for="hw-stage-exp">Experiment id</label>
         <div>
@@ -790,14 +826,9 @@ export async function openHwStageDialog(prefill = {}) {
             ${net != null ? `net ${esc(fieldText(net))} L` : ""}${net != null && tuning != null ? " · " : ""}${tuning != null ? `tuning ${esc(fieldText(tuning))} Hz` : ""}${port != null ? ` · port ${esc(fieldText(port))} cm²` : ""}.</p>` : ""}
         </div>
       </div>
-      <details class="hw-dialog-adv">
-        <summary>Advanced</summary>
-        <div class="hw-field-grid" style="margin-top:6px">
-          <label>Horn x (mm)<input type="number" value="0" disabled></label>
-          <label>Horn y (mm)<input type="number" value="0" disabled></label>
-        </div>
-        <p class="hint">x and y are fixed at 0 in this GUI; only the z offset is a stage argument.</p>
-      </details>
+      <h4>Resolved placement</h4>
+      <div id="hw-stage-resolution" aria-live="polite" class="hint">— previewing…</div>
+      <div id="hw-stage-packet"></div>
       <h4>Exact command</h4>
       <pre class="hw-verbatim mono" id="hw-stage-cmd" aria-live="polite">— previewing…</pre>
       <p class="hint">${esc(opts.clearance_note || "")}</p>
@@ -814,12 +845,21 @@ export async function openHwStageDialog(prefill = {}) {
   const form = ui.body.querySelector("#hw-stage-form");
   const result = ui.body.querySelector("#hw-stage-result");
   const cmd = ui.body.querySelector("#hw-stage-cmd");
+  const resolutionEl = ui.body.querySelector("#hw-stage-resolution");
+  const packetEl = ui.body.querySelector("#hw-stage-packet");
   const progress = ui.body.querySelector("#hw-stage-progress");
   const msg = ui.foot.querySelector("#hw-stage-msg");
   const runBtn = ui.foot.querySelector("#hw-stage-run");
   const meshSel = form.querySelector("#hw-stage-mesh");
   const groupSel = form.querySelector("#hw-stage-group");
+  const modeSel = form.querySelector("#hw-stage-mode");
+  const poseSel = form.querySelector("#hw-stage-pose");
+  const poseWrap = form.querySelector("#hw-stage-pose-wrap");
+  const poseDetail = form.querySelector("#hw-stage-pose-detail");
+  const xInput = form.querySelector("#hw-stage-x");
+  const yInput = form.querySelector("#hw-stage-y");
   const zInput = form.querySelector("#hw-stage-z");
+  const legacyInput = form.querySelector("#hw-stage-zlegacy");
   const expInput = form.querySelector("#hw-stage-exp");
   const boxFields = [
     { key: "width_m", label: "Box width", scale: "mm", input: form.querySelector('[data-box="width_mm"]') },
@@ -836,7 +876,84 @@ export async function openHwStageDialog(prefill = {}) {
     if (preferred && groups.includes(preferred)) groupSel.value = preferred;
     groupSel.disabled = !groups.length;
   };
+
+  /** Only the poses resolved against the mesh currently chosen may be offered. */
+  function fillPoses(preferredRel, preferredGeometryId) {
+    const meshRel = meshSel.value;
+    const usable = (poseCatalogue.poses || []).filter(
+      p => Array.isArray(p.usable_for_meshes) && p.usable_for_meshes.includes(meshRel));
+    poseSel.innerHTML = usable.length
+      ? usable.map(p => {
+        const t = Array.isArray(p.translation_mm)
+          ? p.translation_mm.map(v => Number(v).toFixed(1)).join(", ") : "?";
+        const gap = p.clearance_mm != null ? ` · ${Number(p.clearance_mm).toFixed(2)} mm` : "";
+        return `<option value="${esc(p.rel)}">${esc(p.geometry_id)} · ${esc(p.layout || "layout?")} · `
+          + `(${esc(t)}) mm${esc(gap)}</option>`;
+      }).join("")
+      : `<option value="">(no pose was resolved against this mesh)</option>`;
+    if (preferredRel && usable.some(p => p.rel === preferredRel)) poseSel.value = preferredRel;
+    else if (preferredGeometryId) {
+      const hit = usable.find(p => String(p.geometry_id) === String(preferredGeometryId));
+      if (hit) poseSel.value = hit.rel;
+    }
+    poseSel.disabled = !usable.length;
+    if (modeSel.value === "pose" && !usable.length) modeSel.value = "explicit";
+    syncMode();
+    showPoseDetail();
+    if (!usable.length) {
+      const unusable = (poseCatalogue.poses || []).length;
+      poseDetail.innerHTML = unusable
+        ? `${unusable} stored pose(s) exist but none was resolved against `
+          + `<code>${esc(meshRel)}</code>; a pose is never re-used on another mesh. `
+          + `Pick the mesh it was resolved against, or use explicit x/y/z and validate the case.`
+        : `No resolved pose is stored. Explicit x/y/z still stages, but without a legality or `
+          + `clearance verdict of its own — validate the case afterwards.`;
+    }
+  }
+
+  function showPoseDetail() {
+    const pose = (poseCatalogue.poses || []).find(p => p.rel === poseSel.value);
+    if (!pose) return;
+    const frame = pose.driver_frame || {};
+    const rows = [
+      ["geometry id", pose.geometry_id],
+      ["layout", pose.layout],
+      ["legal", pose.legal ? "yes (recorded)" : "NO — recorded as illegal"],
+      ["translation", Array.isArray(pose.translation_mm)
+        ? pose.translation_mm.map(v => Number(v).toFixed(3)).join(", ") + " mm" : "—"],
+      ["exact clearance", pose.clearance_mm == null ? "—" : `${Number(pose.clearance_mm).toFixed(3)} mm`],
+      ["clearance status", pose.clearance_status || "—"],
+      ["support", pose.support || "—"],
+      ["cabinet", Array.isArray(pose.cabinet_dims_mm)
+        ? pose.cabinet_dims_mm.map(v => Number(v).toFixed(0)).join(" × ") + " mm" : "—"],
+      ["driver frame", frame.frame_od_mm == null ? "—"
+        : `${Number(frame.frame_od_mm).toFixed(1)} mm OD, centre y ${Number(frame.center_y_mm || 0).toFixed(1)} mm`],
+    ];
+    poseDetail.innerHTML = `<table class="hwd-table"><tbody>${rows.map(
+      ([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
+      <p class="hint" style="margin:6px 0 0">Legality and clearance are the pose's own recorded
+        computation for this mesh and cabinet; the stage still re-validates them.</p>`;
+  }
+
+  function syncMode() {
+    const mode = modeSel.value;
+    poseWrap.hidden = mode !== "pose";
+    for (const el of [xInput, yInput, zInput]) el.disabled = mode !== "explicit";
+    legacyInput.disabled = mode !== "legacy";
+  }
+
   fillGroups(prefill.sourceGroup || (firstMesh.groups || [])[0] || "");
+  if (prefill.poseRel) modeSel.value = "pose";
+  fillPoses(prefill.poseRel || null, prefill.poseGeometryId || null);
+  if (prefill.layoutNote) {
+    packetEl.innerHTML = `<div class="alert info" role="note">${esc(prefill.layoutNote)}</div>`;
+  }
+
+  meshSel.addEventListener("change", () => {
+    fillPoses(null, prefill.poseGeometryId || null);
+  });
+  modeSel.addEventListener("change", () => syncMode());
+  poseSel.addEventListener("change", () => showPoseDetail());
 
   const setMsg = text => { if (msg) msg.textContent = text; };
   const buildArgs = () => {
@@ -847,9 +964,23 @@ export async function openHwStageDialog(prefill = {}) {
     if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,120}$/.test(experiment)) {
       return { error: "Experiment id: letters, digits, _ . - (max 121 chars), starting with a letter or digit." };
     }
-    const z = Number(zInput.value);
-    if (!isFinite(z) || z < -100 || z > 200) {
-      return { error: "Horn translation z must be a number between -100 and 200 mm." };
+    const mode = modeSel.value;
+    const args = { horn_mesh: mesh, source_group: group, experiment_id: experiment };
+    if (mode === "pose") {
+      if (!poseSel.value) return { error: "No resolved pose is available for this mesh." };
+      args.pose = poseSel.value;
+    } else if (mode === "explicit") {
+      const triple = [xInput, yInput, zInput].map(el => Number(el.value));
+      if (triple.some(v => !isFinite(v))) {
+        return { error: "Explicit x, y and z must each be a number (mm)." };
+      }
+      args.dx_mm = triple[0]; args.dy_mm = triple[1]; args.dz_mm = triple[2];
+    } else {
+      const z = Number(legacyInput.value);
+      if (!isFinite(z) || z < -100 || z > 200) {
+        return { error: "Legacy translation z must be a number between -100 and 200 mm." };
+      }
+      args.translation_z_mm = z;
     }
     const overrides = {};
     for (const field of boxFields) {
@@ -860,7 +991,6 @@ export async function openHwStageDialog(prefill = {}) {
       const value = field.scale === "cm2" ? n / 10000 : n / 1000;
       overrides[field.key] = Math.round(value * 1e9) / 1e9;   // clean mm/m round-trip in the argv
     }
-    const args = { horn_mesh: mesh, source_group: group, translation_z_mm: z, experiment_id: experiment };
     if (Object.keys(overrides).length) args.overrides = overrides;
     return { args };
   };
@@ -880,6 +1010,7 @@ export async function openHwStageDialog(prefill = {}) {
     if (built.error) {
       cmd.textContent = "— " + built.error;
       cmd.classList.add("muted");
+      resolutionEl.textContent = "— nothing to resolve yet";
       setMsg(built.error);
       runBtn.disabled = true;
       lastJob = null;
@@ -887,11 +1018,17 @@ export async function openHwStageDialog(prefill = {}) {
     }
     const job = { kind: "hw-stage", args: built.args };
     let r;
-    try { r = await postJson("/api/preview", job); }
-    catch (e) {
+    let placement;
+    try {
+      [r, placement] = await Promise.all([
+        postJson("/api/preview", job),
+        postJson("/api/hw/stage-preview", built.args),
+      ]);
+    } catch (e) {
       if (my !== seq || !ui.dlg.isConnected) return;
       cmd.textContent = "— " + e.message;
       cmd.classList.add("muted");
+      resolutionEl.textContent = "— " + e.message;
       setMsg("Preview failed: " + e.message);
       runBtn.disabled = true;
       lastJob = null;
@@ -899,12 +1036,41 @@ export async function openHwStageDialog(prefill = {}) {
     }
     if (my !== seq || !ui.dlg.isConnected) return;
     const bad = r.error || !r.command;
+    const poseBad = placement && placement.error;
     cmd.textContent = bad ? "— " + (r.error || "the server returned no command") : r.command;
     cmd.classList.toggle("muted", !!bad);
-    runBtn.disabled = !!bad || running;
-    runBtn.title = bad ? (r.error || "") : "Stage + validate with the previewed command";
-    lastJob = bad ? null : job;
-    setMsg(bad ? "Fix the form: " + (r.error || "no command") : "Ready. The server validated this exact command.");
+
+    if (poseBad) {
+      resolutionEl.innerHTML = `<span class="pill bad">placement refused</span> ${esc(placement.error)}`;
+    } else if (placement && Array.isArray(placement.translation_mm)) {
+      const source = placement.translation_source === "pose"
+        ? `<span class="pill good">resolved pose</span>`
+        : placement.translation_source === "explicit"
+          ? `<span class="pill warn">explicit x/y/z — no pose verdict</span>`
+          : `<span class="pill warn">legacy z only — x = y = 0</span>`;
+      const t = placement.translation_mm.map(v => Number(v).toFixed(3)).join(", ");
+      const known = (poseCatalogue.poses || []).find(p => p.rel === poseSel.value) || {};
+      const extra = placement.translation_source === "pose"
+        ? ` · pose <code>${esc(placement.pose_path || "")}</code>`
+          + ` · geometry ${esc(known.geometry_id || "?")}`
+          + ` · legal ${known.legal ? "yes" : "NO"}`
+          + `${known.clearance_mm != null ? ` · clearance ${Number(known.clearance_mm).toFixed(3)} mm` : ""}`
+          + `${known.support ? ` · support ${esc(known.support)}` : ""}`
+        : "";
+      resolutionEl.innerHTML = `${source} translation (${esc(t)}) mm${extra}${
+        placement.legacy_translation_ignored
+          ? ` · <b>the legacy z value is ignored beside a pose</b>` : ""}`;
+    } else {
+      resolutionEl.textContent = "— the server returned no placement detail";
+    }
+
+    runBtn.disabled = !!bad || !!poseBad || running;
+    runBtn.title = (bad ? (r.error || "") : (poseBad ? placement.error : "")) ||
+      "Stage + validate with the previewed command";
+    lastJob = (bad || poseBad) ? null : job;
+    setMsg(bad || poseBad
+      ? "Fix the form: " + (r.error || placement.error || "no command")
+      : "Ready. The server validated this exact command and placement.");
   }
 
   /** Identify the new case by diffing the experiment's cases before and after the job. */
@@ -1051,8 +1217,9 @@ export async function openHwStageDialog(prefill = {}) {
   refreshPreview();
 }
 
-/** P6 solve dialog. Visible so the reason is readable; the primary is disabled because owner
- * decision 6 is open (the server's authorization state is shown, never overridden). */
+/** P6 solve dialog. The request is inspectable and exportable; launching stays disabled because
+ * owner decision 6 is open. The server's authorization state is shown, never overridden: the button
+ * has no client-side enable path at all. */
 export async function openHwSolveDialog(caseKey) {
   const ui = hwDialog({ title: "Solve in Boundary Lab", subtitle: caseKey ? `Case ${caseKey}` : "" });
   let presetsData, auth;
@@ -1071,9 +1238,17 @@ export async function openHwSolveDialog(caseKey) {
   const notes = Array.isArray(presetsData.notes) ? presetsData.notes : [];
   const reason = auth.reason || "needs owner approval for GUI-started Boundary Lab solves (decision 6)";
   const allowed = !!auth.allowed;
+  const firstReady = presets.find(p => Array.isArray(p.frequencies_hz) && p.frequencies_hz.length);
+
+  const laneLine = (label, text) => text
+    ? `<li><b>${esc(label)}</b>: <span class="pill warn">busy</span> ${esc(text)}</li>`
+    : `<li><b>${esc(label)}</b>: <span class="pill good">free</span></li>`;
 
   ui.body.innerHTML = `<div class="stack" style="gap:12px">
-    <div class="alert warn" role="note"><b>Solve is ${allowed ? "authorized" : "disabled"}.</b> ${esc(reason)}</div>
+    <div class="alert ${allowed ? "info" : "warn"}" role="note"><b>Solve is ${allowed ? "authorized" : "disabled"}.</b> ${esc(reason)}</div>
+    <p class="hint" role="status">Nothing on this page starts a solve. It shows the exact request a
+      launch would submit and lets you export it, so the work can be handed to an authorized
+      operator or a CLI run without guessing.</p>
     <section>
       <h4>Preset</h4>
       <div class="hw-preset-list" role="radiogroup" aria-label="Solve preset">
@@ -1092,9 +1267,13 @@ export async function openHwSolveDialog(caseKey) {
         <ul class="hint" style="margin:6px 0 0;padding-left:1.2em">
           <li><code>${esc(auth.env_var || "HORNLAB_GUI_ALLOW_BL_SOLVE")}=1</code> is ${auth.env_set ? "set" : "not set"}.</li>
           <li>Owner decision 6 is ${auth.decision_recorded ? "recorded" : "not recorded"}${auth.decision_status ? ` (${esc(auth.decision_status)})` : ""}.</li>
-          <li>The preset request JSON is written into the case directory by the job, never by the server.</li>
+          <li>The server repeats every check at launch; DOM state is not security.</li>
         </ul>
       </div>
+    </section>
+    <section>
+      <h4>Exact request</h4>
+      <div id="hw-solve-request" aria-live="polite"><p class="hint">Reading the request…</p></div>
     </section>
     <section>
       <label for="hw-solve-confirm" style="font-weight:600">Typed confirmation</label>
@@ -1104,7 +1283,101 @@ export async function openHwSolveDialog(caseKey) {
     ${notes.length ? `<ul class="hint" style="margin:0;padding-left:1.2em">${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
   </div>`;
   ui.foot.innerHTML = `<span class="hint" role="status">${allowed ? "Authorized on the server; no GUI override exists." : "Solve is unavailable until decision 6 is recorded; this button has no override."}</span>
-    <button type="button" class="btn primary" disabled title="${esc(reason)}">Solve</button>`;
+    <button type="button" class="btn primary" id="hw-solve-run" disabled aria-disabled="true" data-locked="decision-6" title="${esc(reason)}">Solve</button>`;
+
+  const host = ui.body.querySelector("#hw-solve-request");
+  let latest = null;
+
+  function requestHtml(data) {
+    const freqs = Array.isArray(data.frequencies_hz) ? data.frequencies_hz : [];
+    const ports = Array.isArray(data.excitation_port_ids) ? data.excitation_port_ids : [];
+    const obs = Array.isArray(data.observations) ? data.observations : [];
+    const lanes = data.lanes || {};
+    const json = JSON.stringify(data.request || {}, null, 2);
+    return `<div class="stack" style="gap:8px">
+      <div class="tbl-wrap"><table class="hwd-table"><tbody>
+        <tr><td>preset</td><td><code>${esc(data.preset)}</code></td></tr>
+        <tr><td>case</td><td class="hw-wrap"><code>${esc(data.case || "(no case selected)")}</code></td></tr>
+        <tr><td>case manifest sha256</td><td><code>${esc((data.case_manifest_sha256 || "—").slice(0, 24))}…</code></td></tr>
+        <tr><td>frequencies</td><td>${esc(data.frequency_count)} ${freqs.length
+          ? `· ${num(freqs[0], 1)}–${num(freqs[freqs.length - 1], 1)} Hz` : ""}
+          · <span class="muted">${esc(data.frequencies_source || "")}</span></td></tr>
+        <tr><td>excitations</td><td>${esc(data.excitation_count)}
+          ${ports.length ? `· ${ports.map(p => `<code>${esc(p)}</code>`).join(" ")}` : ""}</td></tr>
+        <tr><td>observations</td><td>${obs.length
+          ? obs.map(o => `${esc(o.probe_id || "?")}${o.distance_m != null ? ` @ ${num(o.distance_m, 2)} m` : ""}`).join(" · ")
+          : "no recorded probe set"}</td></tr>
+        <tr><td>time estimate</td><td>${esc(data.estimate_text || "estimate unavailable")}</td></tr>
+      </tbody></table></div>
+      <h4 style="margin:2px 0 0">Lane occupancy</h4>
+      <ul class="hint" style="margin:0;padding-left:1.2em">
+        ${laneLine("GPU lane", lanes.gpu)}
+        ${laneLine("CPU lane", lanes.cpu
+          ? `${lanes.cpu.user || lanes.cpu.command || "a holder"} (pid ${lanes.cpu.pid}), `
+            + `${lanes.cpu.alive ? "alive" : "stale"}`
+          : null)}
+      </ul>
+      <details class="hw-refusal"><summary>Exact frequency list (${esc(data.frequency_count)})</summary>
+        <p class="mono hw-wrap" style="margin:6px 0 0">${freqs.map(f => num(f, 1)).join(", ") || "—"}</p>
+      </details>
+      <details class="hw-refusal"><summary>Request overlay JSON</summary>
+        <pre class="hw-verbatim mono" style="max-height:220px" id="hw-solve-json">${esc(json)}</pre>
+      </details>
+      <div class="btn-row" style="flex-wrap:wrap">
+        <button type="button" class="btn btn-sm" id="hw-solve-copy">Copy the request JSON</button>
+        <button type="button" class="btn btn-sm" id="hw-solve-download">Download ${esc(data.preset)}_request.json</button>
+        <span class="hint" role="status" id="hw-solve-copy-msg"></span>
+      </div>
+      <p class="hint">Once a solve is authorized the job writes this overlay into the case directory
+        as <code>${esc(data.preset)}_request.json</code>. The server never writes it.</p>
+    </div>`;
+  }
+
+  async function loadRequest(preset) {
+    host.innerHTML = `<p class="hint" role="status">Reading the request…</p>`;
+    let data;
+    try {
+      const qs = new URLSearchParams({ preset });
+      if (caseKey) qs.set("case", caseKey);
+      data = await api("/api/hw/solve-request?" + qs.toString());
+    } catch (e) {
+      host.innerHTML = errBanner(e.message);
+      latest = null;
+      return;
+    }
+    if (!ui.dlg.isConnected) return;
+    latest = data;
+    host.innerHTML = requestHtml(data);
+    host.querySelector("#hw-solve-copy")?.addEventListener("click", async () => {
+      const text = JSON.stringify(data.request || {}, null, 2);
+      const msg = host.querySelector("#hw-solve-copy-msg");
+      try {
+        await navigator.clipboard.writeText(text);
+        if (msg) msg.textContent = "Copied.";
+      } catch {
+        if (msg) msg.textContent = "Clipboard blocked; select the JSON above instead.";
+      }
+    });
+    host.querySelector("#hw-solve-download")?.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(data.request || {}, null, 2) + "\n"],
+                            { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${data.preset}_request.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    });
+  }
+
+  ui.body.querySelectorAll('input[name="hw-solve-preset"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+      if (radio.checked) loadRequest(radio.value);
+    });
+  });
+
   const input = ui.body.querySelector("#hw-solve-confirm");
   const confirmMsg = ui.body.querySelector("#hw-solve-confirm-msg");
   input.addEventListener("input", () => {
@@ -1113,7 +1386,11 @@ export async function openHwSolveDialog(caseKey) {
       ? "Confirmation matches — solve remains disabled until owner decision 6 is recorded."
       : "Type solve exactly to confirm. The button stays disabled until decision 6 is recorded.";
   });
+
   ui.focusFirst();
+  if (firstReady) loadRequest(firstReady.id);
+  else host.innerHTML = `<p class="hint" role="status">No preset declares a recorded frequency grid,
+    so no request can be previewed. Nothing is invented here.</p>`;
 }
 
 /** P6 validate: one click, one CPU job, then a fresh case read. */
@@ -1247,11 +1524,103 @@ function channelNote(run) {
   return `<p class="muted hw-channel-note">horn channel: not in this run</p>`;
 }
 
+/**
+ * The workflow ladder (WP GUI-3): one rung per real step, each either evidenced or explicitly
+ * missing. No single green badge: a solved case with no calibration must look exactly like that.
+ */
+const HW_STEPS_STYLE_ID = "hw-steps-style";
+const HW_STEPS_CSS = `
+.hw-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hw-step{display:grid;grid-template-columns:minmax(9rem,14rem) auto minmax(0,1fr);gap:8px;
+  align-items:baseline;padding:6px 8px;border:1px solid var(--line,#2a2f3a);border-radius:8px}
+.hw-step[data-state="not_recorded"]{opacity:.72}
+.hw-step-name{font-weight:600}
+.hw-step-detail{font-size:.82rem;opacity:.86;overflow-wrap:anywhere}
+@media (max-width:640px){.hw-step{grid-template-columns:1fr;gap:3px}}
+`;
+
+function ensureHwStepsStyles() {
+  if (document.getElementById(HW_STEPS_STYLE_ID)) return;
+  const style = document.createElement("style");
+  style.id = HW_STEPS_STYLE_ID;
+  style.textContent = HW_STEPS_CSS;
+  document.head.appendChild(style);
+}
+
+function caseStepsHtml(data) {
+  if (!data || !Array.isArray(data.steps) || !data.steps.length) return "";
+  const statePill = state => state === "done"
+    ? `<span class="pill good">done</span>`
+    : state === "blocked"
+      ? `<span class="pill bad">blocked</span>`
+      : `<span class="pill warn">not recorded</span>`;
+  const rows = data.steps.map(s => `<li class="hw-step" data-step="${esc(s.id)}" data-state="${esc(s.state)}">
+      <span class="hw-step-name">${esc(s.label)}</span>
+      ${statePill(s.state)}
+      <span class="hw-step-detail">${esc(s.detail)}</span>
+    </li>`).join("");
+  const blockers = Array.isArray(data.blockers) ? data.blockers : [];
+  ensureHwStepsStyles();
+  return `<section class="card stack" style="gap:8px" id="hw-case-steps">
+    <div class="fig-head"><h3 style="margin:0;font-size:1rem">Workflow</h3>
+      <span class="pill">furthest: ${esc(data.furthest || "none")}</span>
+      ${blockers.length ? `<span class="pill warn">${blockers.length} blocker${blockers.length === 1 ? "" : "s"}</span>` : ""}</div>
+    <ol class="hw-steps">${rows}</ol>
+    ${blockers.length ? `<details class="hw-refusal"><summary>What is blocking the next step</summary>
+      <ul class="hint" style="margin:6px 0 0;padding-left:1.2em">${blockers.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+    </details>` : ""}
+  </section>`;
+}
+
+  function packetHtml(packet) {
+    if (!packet) return "";
+    if (packet.error) {
+      return `<div class="alert warn" role="note">Packet join unavailable:
+        ${esc(packet.error)}</div>`;
+    }
+    const driver = packet.driver || {};
+    const cab = packet.cabinet || {};
+    return `<section class="card stack" style="gap:8px" id="hw-case-packet">
+      <div class="fig-head"><h3 style="margin:0;font-size:1rem">Candidate packet</h3>
+        <span class="pill good">joined</span>
+        <span class="pill">${esc(packet.plan_id || "?")}</span></div>
+      <p class="hint" role="status">This case came from the packet below, joined on the exact pose
+        geometry id, driver diameter and port area it recorded — not on a similar name.</p>
+      <div class="tbl-wrap"><table class="hwd-table"><tbody>
+        <tr><td>plan id</td><td><code>${esc(packet.plan_id)}</code></td></tr>
+        <tr><td>candidate id</td><td><code>${esc(packet.candidate_id)}</code></td></tr>
+        <tr><td>asset id</td><td><code>${esc(packet.asset_id)}</code> · design
+          <code>${esc(packet.horn_design_hash)}</code></td></tr>
+        <tr><td>horn physical solve</td><td><code>${esc(packet.horn_physical_solve_id)}</code></td></tr>
+        <tr><td>spec id</td><td><code>${esc(packet.spec_id)}</code></td></tr>
+        <tr><td>horn mesh</td><td class="hw-wrap">${esc(packet.mesh_rel || "not allow-listed")}
+          · sha <code>${esc(String(packet.horn_mesh_sha256 || "").slice(0, 16))}…</code>
+          · group <code>${esc(packet.source_group)}</code></td></tr>
+        <tr><td>driver</td><td class="hw-wrap">${esc(driver.driver_yaml || "?")}
+          · model ${esc(driver.model_fidelity || "?")}
+          · Sd ${esc(driver.sd_cm2 == null ? "?" : driver.sd_cm2)} cm²
+          · frame ${esc(driver.frame_od_mm == null ? "?" : driver.frame_od_mm)} mm
+          ${driver.area_equivalent ? "· <b>area-equivalent cone, not CAD</b>" : ""}</td></tr>
+        <tr><td>cabinet</td><td>${cab.external_width_mm == null ? "—"
+          : `${esc(cab.external_width_mm)} × ${esc(cab.external_height_mm)} × ${esc(cab.external_depth_mm)} mm
+             · ${esc(cab.net_volume_l)} L net · port ${esc(cab.port_length_mm)} mm`}</td></tr>
+        <tr><td>pose geometry</td><td><code>${esc(packet.pose_geometry_id)}</code></td></tr>
+        <tr><td>packet file</td><td class="mono hw-wrap">${esc(packet.file)}</td></tr>
+      </tbody></table></div>
+      ${(packet.blockers || []).length ? `<details class="hw-refusal"><summary>Packet limitations</summary>
+        <ul class="hint" style="margin:6px 0 0;padding-left:1.2em">${packet.blockers.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+      </details>` : ""}
+    </section>`;
+  }
+
 export async function viewHwCase(root, key) {
   skel(root, "Loading case");
   let d;
   try { d = await api("/api/hw/case/" + encKey(key)); }
   catch (e) { busyDone(root); root.innerHTML = `<p><a href="#/hw/cases">← All cases</a></p>` + errBanner(e.message); return; }
+  let steps = null;
+  try { steps = await api("/api/hw/steps?case=" + encodeURIComponent(key)); }
+  catch { steps = null; }
   busyDone(root);
   const r = d.row;
   const run = d.run && !d.run.error ? d.run : null;
@@ -1295,14 +1664,19 @@ export async function viewHwCase(root, key) {
         <a class="btn btn-sm" href="#/hw/compare?a=${encodeURIComponent(r.key)}${r.pair_with ? `&b=${encodeURIComponent(r.pair_with)}` : ""}"
           title="Compare this case with another solved case (per probe, per excitation; never summed)">Compare…</a>
         <a class="btn btn-sm" href="${caseHref(r.key)}/crossover"
-          title="Crossover preview is locked until the channel calibration policy is answered (owner decision 3, risk R1)">Crossover…
-          <span class="pill warn" style="font-size:0.62rem">locked</span></a>
+          title="${steps && steps.steps
+            ? (steps.steps.find(s => s.id === "calibrated" || s.state === "done") || {}).detail || "Crossover preview and DSP workbench"
+            : "Crossover preview and DSP workbench"}">Crossover…${
+          steps && Array.isArray(steps.steps) && (steps.steps.find(s => s.id === "calibrated") || {}).state === "done"
+            ? "" : ` <span class="pill warn" style="font-size:0.62rem">no record</span>`}</a>
         <a class="btn btn-sm" href="#/hw/cases">← All cases</a>
       </div>
     </div>
     <div id="hw-action-status" class="stack" style="gap:8px" aria-live="polite"></div>
     ${d.run && d.run.error ? errBanner("Result reader refused: " + d.run.error) : ""}
     ${caseStatusBand(r, d)}
+    ${caseStepsHtml(steps)}
+    ${packetHtml(steps && steps.packet)}
     ${r.note ? `<div class="alert warn" role="note">${esc(r.note)}</div>` : ""}
     <div class="kpis hw-kpis-slim" id="hw-case-kpis"></div>
     ${channelNote(run)}
@@ -1321,7 +1695,16 @@ export async function viewHwCase(root, key) {
     caseKey: r.key,
     box: r.box || null,
     dzMm: r.horn && Array.isArray(r.horn.translation_mm) ? r.horn.translation_mm[2] : null,
+    dxMm: r.horn && Array.isArray(r.horn.translation_mm) ? r.horn.translation_mm[0] : null,
+    dyMm: r.horn && Array.isArray(r.horn.translation_mm) ? r.horn.translation_mm[1] : null,
+    poseGeometryId: steps && steps.pose ? steps.pose.geometry_id || null : null,
+    sourceGroup: steps ? steps.source_group || null : null,
     designHash: r.horn && r.horn.mesh ? (String(r.horn.mesh).match(/([0-9a-f]{8,})$/) || [])[1] : "",
+    layoutNote: steps && steps.pose
+      ? `This case's own placement is ${steps.pose.layout || "an unnamed layout"} at `
+        + `(${(steps.pose.translation_mm || []).map(v => Number(v).toFixed(1)).join(", ")}) mm, `
+        + `geometry ${steps.pose.geometry_id}. A variant is a NEW case with its own plan identity.`
+      : "This case records no resolved pose, so its placement is a legacy translation only.",
   }));
   const validateBtn = root.querySelector("[data-hw-validate]");
   if (validateBtn) validateBtn.addEventListener("click", () => runHwValidate(root, r.key, validateBtn));

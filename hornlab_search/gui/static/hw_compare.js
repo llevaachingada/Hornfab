@@ -305,6 +305,8 @@ export async function viewHwCompare(root, query = "") {
     a: String(q.get("a") || ""),
     b: String(q.get("b") || ""),
     matrix: !!q.get("matrix"),
+    studyFiles: (typeof q.getAll === "function" ? q.getAll("study") : [])
+      .map(s => String(s || "")).filter(Boolean),
   };
   const allCases = casesData && Array.isArray(casesData.cases) ? casesData.cases : [];
   const solved = allCases.filter(r => r && r.state === "solved");
@@ -315,6 +317,8 @@ export async function viewHwCompare(root, query = "") {
     if (state.a) p.set("a", state.a);
     if (state.b) p.set("b", state.b);
     if (state.matrix) p.set("matrix", "motor,box");
+    // Keep the study selection: it is the reproducible half of this page's URL state.
+    for (const f of (state.studyFiles || [])) p.append("study", f);
     history.replaceState(null, "", "#/hw/compare" + (p.toString() ? "?" + p.toString() : ""));
   }
 
@@ -400,11 +404,19 @@ export async function viewHwCompare(root, query = "") {
       </div>
     </div>
 
+    <div id="hwm-study-card" class="card stack" style="gap:12px">
+      <div class="fig-head"><h3 style="margin:0;font-size:1rem">System design compare</h3>
+        <span class="pill">crossover studies</span></div>
+      <p class="hint" role="status">Loading the stored crossover studies…</p>
+    </div>
+
     <div id="hwm-results"></div>
   </div>`;
 
   const results = root.querySelector("#hwm-results");
   const pickers = root.querySelector("#hwm-pickers-card");
+  const studyCard = root.querySelector("#hwm-study-card");
+  if (studyCard) mountStudyCompare(studyCard, state, query);
   const selA = root.querySelector("#hwm-a");
   const selB = root.querySelector("#hwm-b");
 
@@ -894,4 +906,324 @@ export async function viewHwCompare(root, query = "") {
     results.innerHTML = `<div class="alert info" role="status">Pick two solved cases above, or use a
       quick pair. The compare is per probe and per excitation; it never sums the channels.</div>`;
   }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// System design compare — the stored crossover studies, side by side
+// ════════════════════════════════════════════════════════════════════════════
+//
+// This is NOT the diagnostic A/B above. That one compares two solved cases' pressure ratios and
+// phases per probe/excitation. This one reads `system.crossover_study_v1` reports — CPU crossover
+// analyses of already-solved fields — and compares their declared bands, observation sets,
+// calibration quality and ranking metrics. Every number is the report's; nothing is recomputed here
+// and an incompatible pair is refused with its reason instead of being overlaid.
+
+const STUDY_AXES = [
+  { key: "xo_ripple_db", label: "XO ripple (dB)", dir: "min" },
+  { key: "xo_ripple_null_masked", label: "null-masked ripple (dB)", dir: "min" },
+  { key: "vertical_cancel_p90_db", label: "vertical cancel p90 (dB)", dir: "min" },
+  { key: "vertical_cancel_worst_db", label: "vertical cancel worst (dB)", dir: "min" },
+  { key: "seat_variation_db", label: "seat variation (dB)", dir: "min" },
+  { key: "eq_max_boost_db", label: "max required boost (dB)", dir: "min" },
+  { key: "directivity_step_abs_db", label: "directivity step |dB|", dir: "min" },
+];
+
+function studyAxis(key) {
+  return STUDY_AXES.find(a => a.key === key) || STUDY_AXES[0];
+}
+
+/** A small scatter of two backend axes; nulls are dropped, never treated as zero. */
+function drawParetoScatter(host, rows, xKey, yKey, bestId) {
+  if (!host) return;
+  host.innerHTML = "";
+  const pts = rows
+    .map(r => ({ id: r.point_id, x: r[xKey], y: r[yKey] }))
+    .filter(p => isFiniteNum2(p.x) && isFiniteNum2(p.y));
+  if (!pts.length) {
+    host.innerHTML = `<p class="hint" role="status">Neither axis has a finite value in this report,
+      so no scatter is drawn. Missing metrics are not treated as zero.</p>`;
+    return;
+  }
+  const xs = pts.map(p => Number(p.x));
+  const ys = pts.map(p => Number(p.y));
+  const pad = v => {
+    const lo = Math.min(...v); const hi = Math.max(...v);
+    const span = hi - lo || Math.abs(hi) || 1;
+    return [lo - span * 0.06, hi + span * 0.06];
+  };
+  const [x0, x1] = pad(xs);
+  const [y0, y1] = pad(ys);
+  const W = 460; const H = 230; const m = { l: 52, r: 12, t: 14, b: 34 };
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label",
+    `Pareto scatter: ${studyAxis(xKey).label} against ${studyAxis(yKey).label}, `
+    + `${pts.length} backend rows from this crossover study.`);
+  svg.style.width = "100%";
+  host.appendChild(svg);
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const rect = document.createElementNS(NS, "rect");
+  rect.setAttribute("x", m.l); rect.setAttribute("y", m.t);
+  rect.setAttribute("width", W - m.l - m.r); rect.setAttribute("height", H - m.t - m.b);
+  rect.setAttribute("fill", "none");
+  rect.setAttribute("stroke", css("--rule") || "#444");
+  svg.appendChild(rect);
+  for (const t of niceTicks(x0, x1, 5)) {
+    const x = X(t);
+    const line = document.createElementNS(NS, "line");
+    line.setAttribute("x1", x); line.setAttribute("x2", x);
+    line.setAttribute("y1", m.t); line.setAttribute("y2", H - m.b);
+    line.setAttribute("stroke", css("--rule") || "#333");
+    line.setAttribute("stroke-opacity", "0.35");
+    svg.appendChild(line);
+    const label = document.createElementNS(NS, "text");
+    label.setAttribute("x", x); label.setAttribute("y", H - m.b + 14);
+    label.setAttribute("text-anchor", "middle");
+    label.setAttribute("style", `font-size:9px;fill:${css("--muted") || "#888"}`);
+    label.textContent = Number(t).toFixed(2);
+    svg.appendChild(label);
+  }
+  for (const t of niceTicks(y0, y1, 5)) {
+    const y = Y(t);
+    const label = document.createElementNS(NS, "text");
+    label.setAttribute("x", m.l - 6); label.setAttribute("y", y + 3);
+    label.setAttribute("text-anchor", "end");
+    label.setAttribute("style", `font-size:9px;fill:${css("--muted") || "#888"}`);
+    label.textContent = Number(t).toFixed(2);
+    svg.appendChild(label);
+  }
+  for (const p of pts) {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", X(Number(p.x)));
+    c.setAttribute("cy", Y(Number(p.y)));
+    c.setAttribute("r", p.id === bestId ? 4.5 : 2.6);
+    c.setAttribute("fill", p.id === bestId ? (css("--best") || "#e08") : (css("--accent") || "#48f"));
+    c.setAttribute("fill-opacity", p.id === bestId ? "1" : "0.55");
+    const t = document.createElementNS(NS, "title");
+    t.textContent = `${p.id} · ${studyAxis(xKey).label} ${Number(p.x).toFixed(3)} · `
+      + `${studyAxis(yKey).label} ${Number(p.y).toFixed(3)}`;
+    c.appendChild(t);
+    svg.appendChild(c);
+  }
+  const xl = document.createElementNS(NS, "text");
+  xl.setAttribute("x", (m.l + W - m.r) / 2); xl.setAttribute("y", H - 4);
+  xl.setAttribute("text-anchor", "middle");
+  xl.setAttribute("style", `font-size:9px;fill:${css("--muted") || "#888"}`);
+  xl.textContent = studyAxis(xKey).label;
+  svg.appendChild(xl);
+  const yl = document.createElementNS(NS, "text");
+  yl.setAttribute("x", 10); yl.setAttribute("y", (m.t + H - m.b) / 2);
+  yl.setAttribute("transform", `rotate(-90 10 ${(m.t + H - m.b) / 2})`);
+  yl.setAttribute("text-anchor", "middle");
+  yl.setAttribute("style", `font-size:9px;fill:${css("--muted") || "#888"}`);
+  yl.textContent = studyAxis(yKey).label;
+  svg.appendChild(yl);
+  svg.dataset.chart = "1";
+}
+
+const isFiniteNum2 = v => v != null && isFinite(Number(v));
+
+async function mountStudyCompare(host, state, query) {
+  const q = readQuery(query);
+  const wanted = (typeof q.getAll === "function" ? q.getAll("study") : [q.get("study")])
+    .map(s => String(s || "").trim()).filter(Boolean);
+  let listing;
+  try { listing = await api("/api/hw/studies"); }
+  catch (e) {
+    host.innerHTML = `<div class="fig-head"><h3 style="margin:0;font-size:1rem">System design compare</h3></div>
+      ${errBanner("Could not read the crossover studies: " + e.message)}`;
+    return;
+  }
+  if (!host.isConnected) return;
+  const studies = Array.isArray(listing.studies) ? listing.studies : [];
+  if (!studies.length) {
+    host.innerHTML = `<div class="fig-head"><h3 style="margin:0;font-size:1rem">System design compare</h3>
+        <span class="pill warn">no reports</span></div>
+      <div class="alert info" role="status">No <code>system.crossover_study_v1</code> report is stored
+        yet. A report is a CPU crossover analysis of already-solved fields and never starts a solver.
+        Build one with the study CLI, then reload this page.
+        <pre class="hw-verbatim mono" style="margin:6px 0 0">.venv\\Scripts\\python.exe -m hornlab_search.system.crossover_study --store system_runs</pre></div>`;
+    return;
+  }
+  const byFile = new Map(studies.map(s => [s.file, s]));
+  const chosen = wanted.filter(f => byFile.has(f)).slice(0, 4);
+
+  const optFor = s => {
+    const band = Array.isArray(s.band_hz)
+      ? `${num(s.band_hz[0], 1)}–${num(s.band_hz[1], 1)} Hz` : "band?";
+    return `${s.case_key || s.file} · ${band} · ${s.calibration_quality || "?"}`;
+  };
+  host.innerHTML = `<div class="fig-head"><h3 style="margin:0;font-size:1rem">System design compare</h3>
+      <span class="pill">${esc(studies.length)} report(s)</span>
+      <span class="pill">CPU crossover analysis</span></div>
+    <p class="hint" role="status">These are <b>crossover studies</b>, not the diagnostic A/B above:
+      each one is a CPU analysis of one case's already-solved fields across a bounded crossover set.
+      They are compared on shared bands, observation sets and calibration quality — never as a
+      speaker ranking, and never as a measurement.</p>
+    <div class="form-grid">
+      <label for="hwm-study-pick">Reports</label>
+      <div>
+        <select id="hwm-study-pick" multiple size="${Math.min(6, studies.length)}"
+          aria-label="Stored crossover studies">${studies.map(s =>
+            `<option value="${esc(s.file)}"${chosen.includes(s.file) ? " selected" : ""}>${esc(optFor(s))}</option>`).join("")}</select>
+        <span class="hint">Pick two to four. A shared band, domain and calibration class is required.</span>
+      </div>
+      <span class="form-label">Compare</span>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm" id="hwm-study-run">Compare selected</button>
+        <span class="hint" role="status" id="hwm-study-hint"></span>
+      </div>
+    </div>
+    <div id="hwm-study-out"></div>`;
+
+  const pick = host.querySelector("#hwm-study-pick");
+  const runBtn = host.querySelector("#hwm-study-run");
+  const out = host.querySelector("#hwm-study-out");
+  const hint = host.querySelector("#hwm-study-hint");
+
+  async function compare(files) {
+    if (files.length < 2) { hint.textContent = "Pick at least two reports."; return; }
+    hint.textContent = "Comparing on the server…";
+    out.innerHTML = resultSkeleton("Comparing the reports");
+    let data;
+    try {
+      const qs = files.map(f => "files=" + encodeURIComponent(f));
+      data = await api("/api/hw/study-compare?" + qs.join("&"));
+    } catch (e) {
+      out.innerHTML = errBanner(e.message);
+      hint.textContent = "The server refused the comparison.";
+      return;
+    }
+    if (!host.isConnected) return;
+    hint.textContent = data.compatible
+      ? "Compatible: shared band, domain, basis and grid."
+      : `${data.reasons.length} incompatibility reason(s) — shown, not plotted as one ranking.`;
+    const rows = Array.isArray(data.studies) ? data.studies : [];
+    const rowHtml = rows.map(s => {
+      const sm = s.summary || {};
+      return `<tr>
+        <td class="hw-wrap"><span class="mono">${esc(sm.case_key || sm.file)}</span></td>
+        <td>${Array.isArray(sm.band_hz) ? `${num(sm.band_hz[0], 1)}–${num(sm.band_hz[1], 1)}` : "—"}</td>
+        <td>${esc(sm.calibration_quality || "—")}</td>
+        <td>${esc(sm.study_domain || s.domain || "—")}</td>
+        <td>${esc((sm.observation_labels || []).join(", ") || "—")}</td>
+        <td class="hw-wrap">${esc(sm.best_point || "—")}</td>
+        <td>${esc(sm.admissible_winner || "—")}</td>
+        <td>${esc(sm.points)} / ${esc(sm.pareto)}</td>
+      </tr>`;
+    }).join("");
+    out.innerHTML = `${data.compatible
+      ? `<div class="alert info" role="status">Compatible: ${esc(rows.length)} reports share one band,
+         domain set, per-input basis, calibration class and frequency grid.</div>`
+      : `<div class="alert warn" role="alert"><b>Not comparable as one ranking.</b>
+         <ul style="margin:6px 0 0 16px;padding:0">${data.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+         Comparing them silently would compare different questions.</div>`}
+      <div class="tbl-wrap"><table class="hwd-table">
+        <thead><tr><th>case</th><th>band (Hz)</th><th>calibration</th><th>domain</th>
+          <th>observations</th><th>best point</th><th>admissible winner</th>
+          <th>points / pareto</th></tr></thead>
+        <tbody>${rowHtml}</tbody></table></div>
+      <p class="hint">${data.common_frequencies_hz && data.common_frequencies_hz.length
+        ? `Common solved frequencies: ${data.common_frequencies_hz.length}
+           (${num(data.common_frequencies_hz[0], 1)}–${num(data.common_frequencies_hz[data.common_frequencies_hz.length - 1], 1)} Hz).`
+        : "The reports share no solved frequency sample; no curve is interpolated to create one."}</p>
+      ${data.compatible ? `<div class="btn-row" style="flex-wrap:wrap">
+        ${rows.map((s, i) => `<button type="button" class="btn btn-sm hwm-study-detail"
+          data-file="${esc(s.file)}"
+          title="Pareto table and curves for ${esc((s.summary || {}).case_key || s.file)}"
+          >Pareto &amp; curves · report ${i + 1}</button>`).join("")}
+      </div><div id="hwm-study-detail"></div>` : ""}`;
+    out.querySelectorAll(".hwm-study-detail").forEach(btn => btn.addEventListener("click", () => {
+      openStudyDetail(out.querySelector("#hwm-study-detail"), btn.dataset.file);
+    }));
+  }
+
+  runBtn.addEventListener("click", () => {
+    const files = [...pick.selectedOptions].map(o => o.value).slice(0, 4);
+    state.studyFiles = files;
+    syncUrl();
+    compare(files);
+  });
+
+  if (chosen.length >= 2) compare(chosen);
+  else {
+    out.innerHTML = `<p class="hint" role="status">Pick two to four reports and press
+      “Compare selected”. Changing the selection updates the URL, so the comparison is reproducible.</p>`;
+  }
+}
+
+/** One report's Pareto table plus a curve table for one chosen point (bounded by the server). */
+async function openStudyDetail(host, file) {
+  if (!host) return;
+  host.innerHTML = resultSkeleton("Reading the report");
+  const q = new URLSearchParams();
+  q.set("file", file);
+  let detail;
+  try { detail = await api("/api/hw/study?" + q.toString()); }
+  catch (e) { host.innerHTML = errBanner(e.message); return; }
+  if (!host.isConnected) return;
+  const ranking = detail.ranking || {};
+  const rows = Array.isArray(ranking.pareto_rows) ? ranking.pareto_rows : [];
+  const bestId = ranking.best_point;
+
+  function tableHtml(xKey, yKey) {
+    const axis = studyAxis(xKey);
+    const list = rows.slice().sort((a, b) => {
+      const av = isFiniteNum2(a[xKey]) ? Number(a[xKey]) : Infinity;
+      const bv = isFiniteNum2(b[xKey]) ? Number(b[xKey]) : Infinity;
+      return axis.dir === "min" ? av - bv : bv - av;
+    });
+    return `<div class="tbl-wrap"><table class="hwd-table">
+      <thead><tr><th>point</th>${STUDY_AXES.map(a => `<th>${esc(a.label)}</th>`).join("")}</tr></thead>
+      <tbody>${list.map(r => `<tr${r.point_id === bestId ? ' style="font-weight:600"' : ""}>
+        <td><code>${esc(r.point_id)}</code>${r.point_id === bestId ? " ★" : ""}</td>
+        ${STUDY_AXES.map(a => `<td>${isFiniteNum2(r[a.key]) ? num(r[a.key], 3) : "—"}</td>`).join("")}
+      </tr>`).join("")}</tbody></table></div>`;
+  }
+
+  const xSel = (id, def) => `<select id="${id}" aria-label="${def === "xo_ripple_db" ? "x axis" : "y axis"}">
+    ${STUDY_AXES.map(a => `<option value="${a.key}"${a.key === def ? " selected" : ""}>${esc(a.label)}</option>`).join("")}
+  </select>`;
+
+  host.innerHTML = `<section class="card stack" style="gap:10px">
+    <div class="fig-head"><h3 style="margin:0;font-size:1rem">${esc((detail.summary || {}).case_key || file)}</h3>
+      <span class="pill">${esc(rows.length)} of ${esc((detail.counts || {}).pareto)} Pareto rows shown</span>
+      <span class="pill">${esc(((detail.summary || {}).calibration_quality) || "?")}</span></div>
+    <p class="hint" role="status">Metrics are the report's own. A missing metric stays “—” and is
+      never treated as zero. ★ marks the report's best point. Axes are the study's declared
+      directions, not a client score.</p>
+    <div class="form-grid">
+      <label for="hwm-par-x">Scatter x</label><div>${xSel("hwm-par-x", "xo_ripple_db")}</div>
+      <label for="hwm-par-y">Scatter y</label><div>${xSel("hwm-par-y", "vertical_cancel_p90_db")}</div>
+    </div>
+    <div id="hwm-par-plot"></div>
+    <div id="hwm-par-table"></div>
+    <details class="hw-refusal"><summary>Validity and refusal statements from the report</summary>
+      <div class="tbl-wrap"><table class="hwd-table"><tbody>
+        ${["band_hz", "calibration_state", "calibration_quality", "on_axis_label", "probes_used",
+           "model_fidelity", "report_status", "headroom_excursion", "sound_power",
+           "numerical_confidence", "band_restriction"].map(k => {
+          const v = (detail.validity || {})[k];
+          if (v == null) return "";
+          return `<tr><td>${esc(k)}</td><td class="hw-wrap">${esc(typeof v === "string" ? v : JSON.stringify(v))}</td></tr>`;
+        }).join("")}
+      </tbody></table></div>
+    </details>
+    <p class="hint">Markdown report body is not sent to the browser; the CLI prints it
+      (<code>hornlab_search.system.crossover_study</code>).</p>
+  </section>`;
+
+  const draw = () => {
+    const xKey = host.querySelector("#hwm-par-x").value;
+    const yKey = host.querySelector("#hwm-par-y").value;
+    drawParetoScatter(host.querySelector("#hwm-par-plot"), rows, xKey, yKey, bestId);
+    host.querySelector("#hwm-par-table").innerHTML = tableHtml(xKey, yKey);
+  };
+  host.querySelector("#hwm-par-x").addEventListener("change", draw);
+  host.querySelector("#hwm-par-y").addEventListener("change", draw);
+  draw();
 }

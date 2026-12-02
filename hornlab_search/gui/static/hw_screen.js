@@ -609,17 +609,35 @@ export async function viewHwScreen(root, studyId, query = "") {
       ? "Stages a new case; the dialog previews the exact CPU command."
       : "Pick a row to stage it in Boundary Lab.";
   };
-  if (stageOpen) stageOpen.addEventListener("click", () => {
+  if (stageOpen) stageOpen.addEventListener("click", async () => {
     const row = selected ? byId.get(selected) : null;
     if (!row || !row.box) return;
+    // Carry the exact candidate identity: if a staged packet exists for this candidate, its mesh,
+    // group and resolved pose travel with the dialog. Nothing is defaulted to the newest mesh.
+    let packet = null;
+    try {
+      const plans = await api("/api/hw/plans");
+      packet = (plans.plans || []).find(p => String(p.candidate_id) === String(row.candidate_id)) || null;
+    } catch { packet = null; }
     openHwStageDialog({
-      source: "shortlist",
+      source: packet ? "plan" : "shortlist",
       studyId: d.study_id,
       candidateId: row.candidate_id,
+      planId: packet ? packet.plan_id : null,
       driver: row.driver_name || row.driver_id,
       box: row.box,
       dzMm: row.placement && row.placement.dz_mm != null ? row.placement.dz_mm : null,
-      designHash: d.asset && d.asset.design_hash,
+      dxMm: packet && packet.pose ? (packet.pose.translation_mm || [])[0] : null,
+      dyMm: packet && packet.pose ? (packet.pose.translation_mm || [])[1] : null,
+      poseGeometryId: packet ? packet.pose_geometry_id : null,
+      sourceGroup: packet ? packet.source_group : null,
+      designHash: packet ? packet.horn_design_hash : (d.asset && d.asset.design_hash),
+      layoutNote: packet
+        ? `Packet ${packet.plan_id} for candidate ${packet.candidate_id}: `
+          + `mesh ${packet.mesh_rel || packet.horn_mesh_path} · group ${packet.source_group} · `
+          + `pose ${packet.pose_geometry_id}. Staging creates a NEW case; this packet is its identity.`
+        : `No stage packet is stored for candidate ${row.candidate_id}, so this is a manual assembly `
+          + `prefilled from the shortlist row — a new, explicitly different variant.`,
     });
   });
   syncStageButton();

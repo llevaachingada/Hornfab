@@ -1,0 +1,726 @@
+{
+  "base": "http://127.0.0.1:8799",
+  "runs": [
+    {
+      "route": "/#/hw",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Design a two-way: a saved horn over a vented woofer",
+        "body_text_len": 3157
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15696
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_cases__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/screens",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/screens",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/screens",
+        "title": "Screens",
+        "body_text_len": 1287
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_screens__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6360
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_readiness__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/compare",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/compare",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/compare",
+        "title": "Compare",
+        "body_text_len": 8035
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_compare__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Design a two-way: a saved horn over a vented woofer",
+        "body_text_len": 3261
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15800
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_cases__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/screens",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/screens",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/screens",
+        "title": "Screens",
+        "body_text_len": 1273
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_screens__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6464
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_readiness__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/compare",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/compare",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/compare",
+        "title": "Compare",
+        "body_text_len": 8139
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_compare__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Design a two-way: a saved horn over a vented woofer",
+        "body_text_len": 3207
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15017
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_cases__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/screens",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/screens",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/screens",
+        "title": "Screens",
+        "body_text_len": 1248
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_screens__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6410
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_readiness__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/compare",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/compare",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/compare",
+        "title": "Compare",
+        "body_text_len": 8139
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_compare__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Design a two-way: a saved horn over a vented woofer",
+        "body_text_len": 3157
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15696
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_cases__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/screens",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/screens",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/screens",
+        "title": "Screens",
+        "body_text_len": 1287
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_screens__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6360
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_readiness__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/compare",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/compare",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/compare",
+        "title": "Compare",
+        "body_text_len": 8035
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_compare__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Design a two-way: a saved horn over a vented woofer",
+        "body_text_len": 3261
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15800
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_cases__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/screens",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/screens",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/screens",
+        "title": "Screens",
+        "body_text_len": 1273
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_screens__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6464
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_readiness__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/compare",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/compare",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/compare",
+        "title": "Compare",
+        "body_text_len": 8139
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_compare__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Design a two-way: a saved horn over a vented woofer",
+        "body_text_len": 3207
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15017
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_cases__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/screens",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/screens",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/screens",
+        "title": "Screens",
+        "body_text_len": 1248
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_screens__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6410
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_readiness__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/compare",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/compare",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/compare",
+        "title": "Compare",
+        "body_text_len": 8139
+      },
+      "screenshot": "docs\\evidence\\hw_gui_integration_2026-12-01\\matrix\\hw_compare__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    }
+  ],
+  "failures": []
+}

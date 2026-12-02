@@ -18,6 +18,7 @@ import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Any, Mapping
 from urllib.parse import parse_qs, unquote, urlparse
 
 from . import data as D
@@ -603,6 +604,84 @@ class App:
         if sub == "authorization" and len(parts) == 1:
             from . import data_hw_stage as HWS
             return HWS.authorization_state(self.root)
+        if sub == "calibrations" and len(parts) == 1:
+            # Store-scoped CalibrationRecord catalogue for the crossover workbench.  Admission is
+            # decided by the contract's own validate_calibration against this case's response.
+            from . import data_hw_calibration as CALG
+            key = (q.get("case") or [""])[0]
+            return CALG.hw_calibrations(self.root, self.system_store, key)
+        if sub == "poses" and len(parts) == 1:
+            # Resolved AssemblyPose files inside the store + the allow-listed meshes they fit.
+            from . import data_hw_assembly as ASM
+            return ASM.hw_poses(self.root, self.system_store)
+        if sub == "plans" and len(parts) == 1:
+            # StagePlanV1 packets: exact candidate identity and real staging capability.
+            from . import data_hw_assembly as ASM
+            return ASM.hw_stage_plans(self.root, self.system_store)
+        if sub == "steps" and len(parts) == 1:
+            # The workflow ladder for one case, every rung evidenced or explicitly missing.
+            from . import data_hw_assembly as ASM
+            return ASM.hw_case_steps(self.root, self.system_store, (q.get("case") or [""])[0])
+        if sub == "studies" and len(parts) == 1:
+            from . import data_hw_study as STD
+            return STD.hw_studies(self.root, self.system_store)
+        if sub == "study" and len(parts) == 1:
+            from . import data_hw_study as STD
+            pts = [p for v in (q.get("point") or []) for p in str(v).split(",") if p]
+            return STD.hw_study_detail(self.root, self.system_store,
+                                       (q.get("file") or [""])[0], points=pts)
+        if sub == "study-compare" and len(parts) == 1:
+            from . import data_hw_study as STD
+            files = [f for v in (q.get("files") or []) for f in str(v).split(",") if f]
+            return STD.hw_study_compare(self.root, self.system_store, files)
+        if sub == "solve-request" and len(parts) == 1:
+            # The exact request a locked solve would run: no solve, no authorization change.
+            # Read-only: the same overlay `solve_argv`/the job writes, plus the identity and the
+            # lane occupancy a reader needs to decide, so the locked state is actionable.
+            from . import data_hw_stage as HWS
+            from . import data as D
+            preset = (q.get("preset") or [""])[0]
+            case_key = (q.get("case") or [""])[0]
+            overlay = HWS.solve_request(self.root, self.system_store, preset)
+            case_dir = None
+            manifest_sha = None
+            if case_key:
+                case_dir, _case_rel = HWS._resolve_case(Path(self.root), self.system_store, case_key)
+                manifest = case_dir / "manifest.json"
+                if manifest.is_file():
+                    manifest_sha = HWS._file_sha256(manifest)
+            frequencies = [float(f) for f in (overlay.get("frequencies_hz") or [])]
+            ports = [str(p) for p in (overlay.get("excitation_port_ids") or [])]
+            probes = overlay.get("probes") or []
+            rows = {p["id"]: p for p in HWS.solve_presets(self.root, self.system_store)["presets"]}
+            row = rows.get(preset) or {}
+            return {
+                "preset": preset,
+                "case": case_key or None,
+                "case_dir": None if case_dir is None else case_dir.name,
+                "case_manifest_sha256": manifest_sha,
+                "request": overlay,
+                "frequencies_hz": frequencies,
+                "frequency_count": len(frequencies),
+                "excitation_port_ids": ports,
+                "excitation_count": len(ports),
+                "observations": [{"probe_id": p.get("id") or p.get("name"),
+                                  "distance_m": p.get("distance_m")}
+                                 for p in probes if isinstance(p, Mapping)],
+                "estimate_text": row.get("estimate_text"),
+                "recorded_runs": row.get("recorded_runs") or [],
+                "frequencies_source": row.get("frequencies_source"),
+                "authorization": HWS.authorization_state(self.root),
+                "lanes": {
+                    "gpu": self.jobs.gpu_busy(),
+                    "cpu": D._lane_lock(self.runs, "cpu"),
+                },
+                "notes": [
+                    "the request is the exact overlay a solve would post; nothing here starts one",
+                    "the request file is written into the case directory by the job, never by the "
+                    "server, and only when a solve is actually authorized and launched",
+                ],
+            }
         raise FileNotFoundError("/".join(["hw", *parts]))
 
     def _budget_hint(self, q: dict) -> dict:
@@ -709,9 +788,21 @@ class App:
                                      payload.get("spec") or {}, replace=bool(payload.get("replace")))
             if len(parts) == 2 and parts[1] == "dsp-preview":
                 from . import data_hw_dsp as DSP
-                payload = body or {}
+                payload = dict(body or {})
+                if not payload.get("calibration") and payload.get("calibration_id"):
+                    # A selection travels as a record id; the server resolves it from the store and
+                    # the preview still re-validates it.  No client-built record reaches the sum.
+                    from . import data_hw_calibration as CALG
+                    payload["calibration"] = CALG.resolve_record(
+                        self.root, self.system_store, str(payload.get("case") or ""),
+                        str(payload["calibration_id"]))
                 return DSP.hw_dsp_preview(self.root, self.system_store,
                                           str(payload.get("case") or ""), payload)
+            if len(parts) == 2 and parts[1] == "stage-preview":
+                # The same single validated resolution a launch uses (preview == launch), plus how
+                # the translation was decided.  May materialise a content-addressed pose file.
+                from . import data_hw_stage as HWS
+                return HWS.stage_preview(self.root, self.system_store, body or {})
             raise FileNotFoundError(path)
         if head == "studies":
             from hornlab_search.studies.schema import StudyError
