@@ -39,9 +39,14 @@ routes:
       - "V relief == V delay tube"
       - "commanded waist z == realised minimum-radius station"
       - "vendor shape name == this repo's construction (no CAD attribution)"
+      - "the sculpted/directional successors == the orphan throat_sculpt_v1 (different parents and kernels; KH-037)"
     next_step: "Compare against the family's own measured H/V onset record before proposing a new throat law; treat vendor prose as a hypothesis."
     coverage: partial
-    coverage_note: "The two patent families are present at excerpt level; Makarski's modal papers are abstract/metadata only; no local measurement of the adverse 9-10 kHz H shift was located by name in the registry."
+    coverage_note: >
+      The two patent families are present at excerpt level; Makarski's modal papers are abstract/metadata only; no
+      local measurement of the adverse 9-10 kHz H shift was located by name in the registry. This route anchors the
+      LIVE successors of the sculpted-throat line only: the earlier `throat_sculpt_v1` adapter is an orphan with no
+      dispatch list entry, and it is recorded as such rather than co-located with these families (KH-037).
     authorization: none
     out_of_corpus_evidence:
       - "docs/evidence/directional_sculpt_photo_screen_2026-11-28 (screen/HF-sweep rows)"
@@ -83,8 +88,8 @@ routes:
       Does raising bb_h widen the HF horizontal pattern — and what does that widening cost — for a given
       body, brief and objective identity?
     triggers:
-      terms: ["bb_h", "g_bb_h", "bb_v", "backbone blend", "HF H width", "HF horizontal", "body angle", "bb_h dose", "widening", "H target at 8 kHz"]
-      families: [rolled_family_rect_bb_v1, klangfilm_lame_hv_bb_v1, rows_bb_v1]
+      terms: ["bb_h", "g_bb_h", "bb_v", "backbone blend", "HF H width", "HF horizontal", "body angle", "bb_h dose", "widening", "H target at 8 kHz", "rim beak", "beak_v1", "beak amplitude"]
+      families: [rolled_family_rect_bb_v1, klangfilm_lame_hv_bb_v1, rows_bb_v1, beak_v1]
       symptoms: ["wider HF H", "narrower HF H", "bb_h cannot reach the H target", "J falls while loading fails"]
     required_evidence:
       - "the predeclared experiment on the SAME body, brief and objective identity, with its pass rules written before the solves (docs/evidence/cd_backbone_2026-11-25/PREDECLARED.md)"
@@ -105,6 +110,7 @@ routes:
       - "a dossier bb_v range == the code bound"
       - "min_re_z_from_900 == a value at 900 Hz (the saved grid has 896.28 Hz there and analyze.py scans f >= 880)"
       - "the rolled dose curve == a general law for every backbone body or family"
+      - "a beak-cohort screen J == the acoustic effect of a beak amplitude (no analysed beak result exists; KH-032)"
     contrary_notes:
       - "J is non-monotone on this axis: 8.1209 (control) -> 6.4735 -> 5.7429 -> 5.4070 -> 4.6755 (bb_h 0.65) -> 5.5594 (bb_h 1.0). The lowest-J candidate fails a predeclared rule, so J must not pick the dose."
       - "The same lever fails on the Klangfilm-Lamé body: its control already fails rule 2 (H 61.5-69.5 deg across 2037-4037 Hz) and every dose stays in 46.8-85.8 deg with loading 0.487-0.608 against a 0.617 floor. No Lamé candidate passes; this is a body limit, not a dose-tuning problem."
@@ -123,6 +129,11 @@ routes:
       COVERED for the empirical sub-question on the solved rolled body: the predeclared experiment, its dose
       bracket, its epw-9 re-check and a second rolled body all exist locally (KH-016). UNCOVERED as a general law:
       the Lamé counter-example shows the same lever failing, and no external source is claimed for either direction.
+      UNCOVERED for the beak mouth: `beak_v1` is a lip re-offset over exactly these parents with the parent inside
+      its digest (KH-032). Its two predeclared campaigns (`lcl_beak_cohort`, `iwar_beak_cohort`) were solved as
+      screens, but no verify run, pass-rule verdict or `results.json` exists, so no beak dose curve is available
+      and it must not be inferred from the cohort screen J. (The `rolled_beak_*` cohorts change `g_depth_h_ratio`
+      on the rolled family and are not this kind.)
     authorization: none
     out_of_corpus_evidence:
       - "docs/evidence/cd_backbone_2026-11-25/PREDECLARED.md"
@@ -132,12 +143,13 @@ routes:
 
   - id: cd_metric_change
     question: >
-      What changes if cd_nacc / cd_lw / cd_di_std / offaxis_smooth / rip is retuned, and is the
-      resulting J comparison even legal?
+      What changes if a score term is retuned — cd_nacc / cd_lw / cd_di_std / offaxis_smooth / rip, or a base
+      term (cov, cov_profile, constancy, flat, flat_cv, di, dislope, hf_floor, cov_pat, di_rise, the MEH terms)
+      or a policy knob behind them — and is the resulting J comparison even legal?
     triggers:
-      terms: ["cd_nacc", "cd_lw", "cd_di_std", "offaxis_smooth", "rip", "CD metric", "constant directivity", "weight", "tolerance", "v11"]
-      metrics: [cd_nacc, cd_lw_db, cd_di_std_db, offaxis_smooth_db, rip, di_roughness]
-      symptoms: ["J improved but pattern unchanged", "metric moves with band choice"]
+      terms: ["cd_nacc", "cd_lw", "cd_di_std", "offaxis_smooth", "rip", "CD metric", "constant directivity", "weight", "tolerance", "v11", "cov", "cov_profile", "constancy", "flat_cv", "dislope", "hf_floor", "cov_pat", "di_rise", "lw_resid", "headroom", "cov_v_weight", "cov_below_f0", "cov_narrow_ratio", "cd_status_code", "score term"]
+      metrics: [cd_nacc, cd_lw_db, cd_di_std_db, offaxis_smooth_db, rip, di_roughness, cov, cov_profile, constancy, flat, flat_cv, di, dislope, hf_floor, cov_pat, di_rise, lw_resid, notch, headroom, cd_status_code, cov_narrow_ratio, cov_below_f0, cov_v_weight, diag, distd]
+      symptoms: ["J improved but pattern unchanged", "metric moves with band choice", "a weight change is described as a design finding"]
     required_evidence:
       - "the exact metric definition and its code symbol"
       - "the complete score identity (version, brief, mesh) for both sides of any comparison"
@@ -147,8 +159,10 @@ routes:
     historical_source_ids: []
     code_anchors:
       - {path: hornlab_search/metrics/cd.py, symbol: "cd_lw_db / cd_nacc / cd_di_std_db / offaxis_smooth_db / cd_omega_2pi"}
-      - {path: hornlab_search/objective/scalar_v11.py, symbol: "v11 cd block wiring"}
+      - {path: hornlab_search/objective/scalar_v11.py, symbol: "v11 cd block wiring / CD_STATUS_CODES"}
       - {path: hornlab_search/objective/versions.py, symbol: SUPPORTED_OBJECTIVE_VERSIONS}
+      - {path: hornlab_search/objective/terms.py, symbol: "cov_term / rip_term / di_term / dislope_term / flat_term"}
+      - {path: hornlab_search/objective/scalar_v9.py, symbol: "V9_BASE_WEIGHTED_KEYS / V9_OPTIONAL_WEIGHTED_KEYS / cov_narrow_ratio / cov_below_f0 / cov_v_weight / hf_floor"}
     forbidden_equivalences:
       - "cd_nacc == DI"
       - "cd_lw == flatness"
@@ -157,8 +171,18 @@ routes:
       - "rip == internal reflection"
       - "raw J comparison across objective versions"
       - "2019 paper prescribes the v11 weights"
+      - "cov == cov_profile (pre-v9 base term vs profile cost)"
+      - "cov_pat / di_rise == the cov / di terms under another name (v6 only)"
+      - "diag or distd == a scored term (diag is diagnostic; distd is a stored zero placeholder)"
+      - "a row in metrics.yaml == an acoustic finding (it is a code identity)"
     next_step: "Read the resolved brief and the metric's own code, then state the identity of both J values before comparing anything."
     coverage: covered
+    coverage_note: >
+      COVERED as code identity: every weighted/diagnostic/policy score term of v1-v11 named in the audit
+      (cov, cov_profile, constancy, flat, flat_cv, di, dislope, diag, distd, cov_pat, di_rise, lw_resid, notch,
+      headroom, hf_floor, cd_status_code and the three cov_* policy knobs) now has a metrics.yaml row with its
+      symbol and version set. PARTIAL as science: no external source prescribes these terms or weights, so a
+      retune is a policy act, not a literature finding.
     authorization: none
     out_of_corpus_evidence:
       - "docs/evidence/cd_backbone_2026-11-25"
@@ -190,6 +214,7 @@ routes:
       - "exterior boundary coupling (infinite perpendicular surface) == an internal cavity reflection"
       - "an in-enclosure solve == a freestanding solve"
       - "a vendor freestanding-vs-in-wall note == a validated baffle theory"
+      - "an unbaffled shell solve == an infinite-baffle solve (KH-039)"
     next_step: "Name the diagnostic, the reference plane and the mounting state; if the reference plane is unverified or the mounting state is unstated, report it as an open question rather than a reflection."
     coverage: partial
     coverage_note: >
@@ -197,6 +222,8 @@ routes:
       absent locally (scope per its corrected record: exterior coupling at an infinite perpendicular surface, compared
       to BERIM and measurement). No local measurement separates an internal cavity echo from an exterior boundary
       effect, and the only freestanding-vs-in-wall item is a vendor note (SRC-AUDIOHORN-MOUNTING, excerpt level).
+      One local mounting failure is documented and is not a reflection result: the tag-12 mouth cap made an
+      "infinite-baffle" solve a closed cavity, and the valid shell re-solves are unbaffled (KH-039).
     authorization: none
     out_of_corpus_evidence:
       - "docs/evidence/directivity_review_2026-11-30"
@@ -252,9 +279,14 @@ routes:
       - "independent H and V marches == one shared wavefront station"
       - "outer visual similarity == same construction"
       - "one J identity across these families"
+      - "a planar Lamé section == a modelled wavefront (KL-HV-B models none; KH-034)"
     contracts: [docs/knowledge/contracts/klangfilm_lame_hv.md, docs/knowledge/contracts/lecleach_iwata_hv.md, docs/knowledge/contracts/crowe_v2a_and_crowe_x_osse.md]
     next_step: "Quote each family's own law from code or its contract, and refuse the identity question until both are stated."
     coverage: covered
+    coverage_note: >
+      COVERED for the identity question, including the distinction the route exists to protect: the Klangfilm-Lamé
+      H/V core builds planar Lamé sections normal to z and models no wavefront station, and its adapter claims no
+      acoustic readiness (KH-034). Visual or area similarity to a Le Cleac'h family is not an identity.
     authorization: none
 
   - id: thin_channel_esp
@@ -307,8 +339,15 @@ routes:
       - "trust-region acquisition == EGO (no EGO symbol exists here)"
       - "numerical improvement == listening result"
       - "train across different score/mesh/solve identities"
+      - "a policy name == a published method's implementation (KH-040)"
     next_step: "Name the policy and the identity, then check the local matched evidence; pool nothing."
     coverage: covered
+    coverage_note: >
+      COVERED as code identity: `optimizer_claim` carries the policy list, the trust-region selector and the
+      strict-CMA protocol symbol, and KH-040 names what each is not (cma_seed is a deterministic seed-pack
+      selection with no score math; SELECTION_TRUST_REGION is a selection reason string; no EGO symbol exists).
+      PARTIAL as comparison evidence: no matched local study compares two proposal policies on one score
+      identity, so an "optimiser A beat optimiser B" claim has no local anchor.
     authorization: none
 
   - id: bem_validity
@@ -333,9 +372,14 @@ routes:
       - "assumed epw == measured edge length"
       - "cuts_estimate DI == balloon DI"
       - "a universal EPW proof"
+      - "a mesh tag == a boundary condition (the tag-12 mouth cap was a rigid wall, not a baffle; KH-039)"
     doc_anchor: AGENTS.md ("The three silent killers")
     next_step: "Report the mesh-derived f_valid and the measure-vs-generator residual before interpreting any pattern."
     coverage: covered
+    coverage_note: >
+      COVERED for the mesh/DI silent killers. Also carries the ATH mounting defect as a mesh-boundary lesson: the
+      infinite-baffle mode closed the mouth with tag 12, the solver treated it as a rigid Neumann face, and the
+      resulting solves were closed cavities (KH-039). A mesh is valid only for the boundary it was built for.
     authorization: none
     out_of_corpus_evidence:
       - "docs/evidence/variable_mesh_2026-11-23"
@@ -433,13 +477,21 @@ routes:
       - "a multi-angle amplitude target == a single-axis optimum"
       - "a linear-phase filter pair == lobing-free at every seat"
       - "a simulated phase == a measured phase centre"
+      - "a masked crossover ripple == the ripple that was achieved (KH-038)"
+      - "no null in another case == no null in this case (KH-038)"
     next_step: "State f0, the proposed crossover, which driver data exists and the measurement geometry; if the driver data is missing, report the gap instead of inventing a slope."
     coverage: partial
     coverage_note: >
       Four crossover-design papers are present at metadata level only (no full text, no equations), and xo_lob
       exists in code for the MEH path only. No local two-way horn+woofer measurement or phase-centre measurement
-      was found in this pass.
+      was found in this pass. What exists is the 2026-11-30 SIMULATION study, and it constrains the claim rather
+      than supporting one: its best points carry raw crossover ripple one to two orders above their masked value
+      and an EMPTY admissible_rows list, and it only evaluates LR4, polarity +1, three delays (KH-038). A null may
+      only be ruled out in the same case, mesh, observation and source basis with stored points either side.
     authorization: none
+    out_of_corpus_evidence:
+      - "system_runs/system/crossover_study_2026-11-30/crossover_study_case-*.json"
+      - "docs/handoffs/HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md"
 
   - id: driver_nonlinear_and_hom_limits
     question: >
@@ -502,12 +554,17 @@ routes:
       - "BEM == FEM with a different mesh"
       - "a method ranking invented from metadata"
       - "an abstract == an equation or a parameter value"
+      - "a geometry-only interface == a method-ready acoustic model (KH-034)"
+      - "a mesh that closes the mouth == an infinite-baffle method (KH-039)"
     next_step: "Name the method and its assumptions before comparing numbers; report a disagreement as a disagreement, never as a ranking."
     coverage: partial
     coverage_note: >
       Method papers are held at abstract/metadata level only. No local cross-method comparison of one geometry
       (for example BEM vs bempp, or mode matching vs BEM) was found in this pass; the repository's own
-      cross-method check is still listed as open work in the cd_backbone evidence.
+      cross-method check is still listed as open work in the cd_backbone evidence. Two boundary facts are local
+      and are recorded here rather than as method support: the Klangfilm-Lamé H/V core is a CPU geometry interface
+      with no BEM run (KH-034), and the ATH infinite-baffle route was a closed cavity until the cap was removed
+      (KH-039).
     authorization: none
 
   - id: manufacturing_and_realism
@@ -571,12 +628,16 @@ routes:
       - "AES75 maximum linear sound level == anything a linear solve produces"
       - "a simulated beamwidth == a standard measurement"
       - "a -6 dB width with an unstated smoothing == a defined beamwidth"
+      - "a masked ripple == a measured crossover ripple (KH-038)"
+      - "an unbaffled shell solve == an infinite-baffle measurement (KH-039)"
     next_step: "State simulated vs measured, the definition used and the standard's edition plus access level; never imply compliance without the normative text."
     coverage: partial
     coverage_note: >
       Four measurement standards are present at metadata level with rights: restricted and no normative text held;
       no local measurement campaign under any of them was found. The definitions therefore cannot be quoted from
-      a held copy here.
+      a held copy here. Two local mounting/measurement corrections are recorded instead of a standard: the
+      horn+woofer study's raw-vs-masked rule (KH-038) and the ATH infinite-baffle cap defect, which makes every
+      shell result UNBAFFLED (KH-039).
     authorization: none
 
 # --- Family anchors (2026-12-01). One row per implemented family or orphan that no route anchored, so the gap
@@ -592,30 +653,34 @@ family_coverage:
   - family: beak_v1
     status: partial
     route: null
-    reason: "Typology card and dossier exist (typologies/rim_beak.md; research/typologies/FAV_SPLIT_PLANE_PROPOSALS_2026-11-20.md) but no route or source id anchors the beak's own acoustic claim; it is a labeled hypothesis over a rows_bb_v1 / rolled_family_rect_bb_v1 parent."
+    reason: "Typology card and dossier exist (typologies/rim_beak.md; research/typologies/FAV_SPLIT_PLANE_PROPOSALS_2026-11-20.md) but no route or source id anchors the beak's own acoustic claim; it is a labeled hypothesis over a rows_bb_v1 / rolled_family_rect_bb_v1 parent, with the parent carried inside its digest (KH-032). Beware the stale card line: two beak_v1 campaigns (lcl_beak_cohort, iwar_beak_cohort) were predeclared and solved as screens (runs/nights/cd_bo_cohort_2026-11-25, runs/20261125T222703Z-screen-1d95db), but no verify, pass-rule verdict or results.json was produced, so there is still no analysed acoustic result."
     evidence:
       - docs/knowledge/typologies/rim_beak.md
       - docs/research/typologies/FAV_SPLIT_PLANE_PROPOSALS_2026-11-20.md
+      - docs/evidence/cd_bo_cohort_2026-11-25/PREDECLARED.md
 
   - family: canonical_record_v2
     status: anchored
     route: null
-    reason: "Not a construction law: it solves a contract-v2 record as-is and re-checks the record digest (adapter docstring, senior plan WP 4.2/4.3), so its anchor is the record contract rather than acoustics literature. No acoustic research route applies by design."
+    reason: "Not a construction law: it solves a contract-v2 record as-is and re-checks the record digest (adapter docstring, senior plan WP 4.2/4.3), so its anchor is the record contract rather than acoustics literature. No acoustic research route applies by design. KH-035 records the digest equality with geometry.record.SurfaceRecord, the host-relative edit checks and the explicit non-acoustic scope."
     evidence:
       - hornlab_search/design/generators/record_body.py
+      - hornlab_search/geometry/record.py
 
   - family: fav008_roll_v1
     status: gap
     route: null
-    reason: "Experimental v1 adapter only ('FAV008 compact rollover search adapter, experimental v1'); no typology card, no source, no route and no local acoustic evidence was found."
-    evidence: []
+    reason: "Experimental v1 adapter only (KH-033): eight bounded knobs, fixed sampling and a report_only size policy, with geometry.record.sample_record as its only surface authority. No typology card, no source and no route exist; one 36-row v11 screen exists locally (runs/20261130T131616Z-screen-333db9) with no verify, control arm or analysis, so there is no acoustic evidence."
+    evidence:
+      - hornlab_search/design/generators/fav008_roll_family.py
 
   - family: klangfilm_lame_hv_core
     status: gap
     route: null
-    reason: "CPU geometry interface only: the adapter itself states 'no acoustic readiness claim, and no BEM has been run for this family'. The Lamé backbone evidence does not transfer here and, per the cd_backbone cross-application table, its no-returned-lip geometry is outside that construction."
+    reason: "CPU geometry interface only: the adapter itself states 'no acoustic readiness claim, and no BEM has been run for this family' (KH-034). Its sections are planar Lamé sections normal to z with no modelled wavefront station, so a planar area law is not a wavefront-area law (contracts/klangfilm_lame_hv.md:42). The Lamé backbone evidence does not transfer here and, per the cd_backbone cross-application table, its no-returned-lip geometry is outside that construction."
     evidence:
       - hornlab_search/design/generators/klangfilm_lame_hv_core_family.py
+      - docs/knowledge/contracts/klangfilm_lame_hv.md
 
   - family: rolled_family_rect_cd_v1
     status: partial
@@ -628,9 +693,10 @@ family_coverage:
   - family: rolled_family_rect_term_v1
     status: gap
     route: null
-    reason: "H-only terminal roll-onset/C-return variant with an adapter docstring but no typology card, no source and no route; nothing local anchors an acoustic claim for it."
+    reason: "H-only terminal roll-onset/C-return variant: it delegates the parent rolled-CD recipe and returns the delegated object when g_tm_roll_frac is zero (KH-036). No typology card, no source and no route; two single-row v10 screens exist locally (20261120T165805Z-screen-01eebe, 20261120T182453Z-screen-63c7f7) but there is no neutral arm of the SAME kind, the dof differ, and the handoff documents an H-cut mismatch, so nothing anchors an acoustic claim."
     evidence:
       - hornlab_search/design/generators/rolled_terminal_family.py
+      - docs/handoffs/HANDOFF_ROLLED_TERMINAL_2026-11-20.md
 
   - family: sculpted_rosse_dir_v2p_throat_v1
     status: gap
@@ -641,7 +707,7 @@ family_coverage:
   - family: throat_sculpt_v1
     status: anchored_but_orphaned
     route: null
-    reason: "ORPHAN: no KIND named throat_sculpt_v1 is registered in family_registry, while a typology card and a 2026-11-25 source check do exist (sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md). Its live successors are sculpted_rosse_throat_v1 and directional_throat_v1..v5, all anchored by rx_elongated_throat_hv. Recorded, not resurrected."
+    reason: "ORPHAN: no KIND named throat_sculpt_v1 is registered in family_registry, while a typology card and a 2026-11-25 source check do exist (sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md). Its live successors are sculpted_rosse_throat_v1 and directional_throat_v1..v5, all anchored by rx_elongated_throat_hv. Recorded, not resurrected (KH-037)."
     evidence:
       - docs/knowledge/typologies/throat_sculpt.md
       - docs/research/typologies/sculpted_throat_2026-11-25/01_SOURCE_VERIFICATION.md

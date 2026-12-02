@@ -1,0 +1,8 @@
+{
+ "hf950": {
+  "label": "hf950",
+  "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\final\\hf950_inspired_cd36_cma_v1\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ }
+}

@@ -27,7 +27,11 @@
 # the machine-checkable form it produced (a `checks` block) or through an M1 finding — never by inventing a
 # third locator shape.
 
-schema: hornfab-evidence-bridge-v1
+# Schema v2 is additive: the original 25 v1 edges below keep their textual strength and their exact
+# sentences. The typed edges added later in `edges:` cite the same immutable artifacts with an exact
+# pointer, a declared measure (value/unit/precision/frequency), an LF-normalised artifact hash and a
+# scoped identity. A typed edge is a stronger check, not a reclassification of the old assertion.
+schema: hornfab-evidence-bridge-v2
 updated_on: 2026-12-01
 m1_findings: docs/research/research_view_2026-11-27/snapshot_bc737b91/findings.ndjson
 claims_dir: docs/knowledge/claims
@@ -70,6 +74,19 @@ identities:
     source: {note: "as recorded by the parent rows"}
     mounting: free_standing_quarter_model
     note: "A finding is a derived statement with a stated strength (for example 'n = 2'). Never quote a finding as a measurement without its strength; never pool findings across score identities."
+
+# Unit catalog for typed measures. A number without its unit is not an assertion: deg is an angle,
+# dimensionless is a normalised impedance ratio, and J is a version-specific objective value.
+measures:
+  - name: H_deg
+    unit: deg
+    meaning: "horizontal -6 dB beamwidth from the saved verify balloon"
+  - name: min_re_z
+    unit: dimensionless
+    meaning: "band minimum of normalised throat resistance; label says 900 Hz, scan floor is 880 Hz"
+  - name: J
+    unit: J
+    meaning: "objective value under its own version/brief identity; never rank across versions"
 
 edges:
 
@@ -218,6 +235,103 @@ edges:
     identity: m1_snapshot_bc737b91
     holds: "one cohort's handoff status (needs_admission) disagrees with its admission artifact (pilot_eligible)"
     note: "prose status is not the artifact; read the artifact"
+
+  # ---- Additive TYPED edges (v2). Same immutable artifact as the legacy edges above; each names the
+  # exact cell, its own Hz grid index, unit, byte identity and scoped identity. The old sentences are
+  # retained under `legacy.holds` so the historical assertion remains visible at textual strength.
+  # All numbers are SIMULATED BEM, not measurements of a built horn.
+  - id: typed-kh016-control-h8k
+    target: {kind: claim, id: KH-016}
+    relation: supports
+    evidence_class: simulation
+    status: resolved
+    locator:
+      kind: json_pointer
+      path: docs/evidence/cd_backbone_2026-11-25/results.json
+      pointer: /rolled/runs/control/H/28
+    measure: {name: H_deg, value: 54.8392, unit: deg, precision: 4, frequency_index: 28, frequency_hz: 8000}
+    reason: "fixed rolled body, one brief and one objective identity: the control's -6 dB H at 8 kHz is 54.8392 deg"
+    scope: {family: rolled_family_rect_bb_v1, band_hz: [8000, 8000], mounting: free_standing_quarter_model, source: ideal_piston_36mm}
+    artifact: {path: docs/evidence/cd_backbone_2026-11-25/results.json, sha256: 3d21e02919c0d45ac8ffedb859e97d143e1686a3724c1635f3ae7f58b4cec7e3, sha256_basis: lf_normalized}
+    identity_ref: cd_backbone_rolled_epw6
+    identity: {mesh: {dof_range: [3495, 5497]}}
+    caveats: ["simulated BEM, not a built horn", "index 28 of this artifact's own 29-point verify grid is 8000.0 Hz"]
+    legacy: {holds: "H at 8000 Hz = 54.8392 deg on the control (index 28 of the saved verify grid is 8000.0 Hz)", check_strength: textual}
+
+  - id: typed-kh016-bbh050-h8k
+    target: {kind: claim, id: KH-016}
+    relation: supports
+    evidence_class: simulation
+    status: resolved
+    locator: {kind: json_pointer, path: docs/evidence/cd_backbone_2026-11-25/results.json, pointer: /rolled/runs/rolled_bb_h050/H/28}
+    measure: {name: H_deg, value: 65.6654, unit: deg, precision: 4, frequency_index: 28, frequency_hz: 8000}
+    reason: "g_bb_h 0.50 at throat 0.15 widens H at 8 kHz to 65.6654 deg on the same body, brief and mesh identity"
+    scope: {family: rolled_family_rect_bb_v1, band_hz: [8000, 8000], mounting: free_standing_quarter_model, source: ideal_piston_36mm}
+    artifact: {path: docs/evidence/cd_backbone_2026-11-25/results.json, sha256: 3d21e02919c0d45ac8ffedb859e97d143e1686a3724c1635f3ae7f58b4cec7e3, sha256_basis: lf_normalized}
+    identity_ref: cd_backbone_rolled_epw6
+    identity: {mesh: {dof_range: [3495, 5497]}}
+    caveats: ["simulated BEM, not a built horn", "the widening dose is not selected by J"]
+    legacy: {holds: "H at 8000 Hz = 65.6654 deg at g_bb_h 0.50, throat 0.15 (J 5.4070)", check_strength: textual}
+
+  - id: typed-kh016-bbh100-h8k
+    target: {kind: claim, id: KH-016}
+    relation: supports
+    evidence_class: simulation
+    status: resolved
+    locator: {kind: json_pointer, path: docs/evidence/cd_backbone_2026-11-25/results.json, pointer: /rolled/runs/rolled_bb_h100/H/28}
+    measure: {name: H_deg, value: 77.9024, unit: deg, precision: 4, frequency_index: 28, frequency_hz: 8000}
+    reason: "the dose end of the bracket reaches 77.9024 deg; this is a bracket endpoint, not a recommended dose"
+    scope: {family: rolled_family_rect_bb_v1, band_hz: [8000, 8000], mounting: free_standing_quarter_model, source: ideal_piston_36mm}
+    artifact: {path: docs/evidence/cd_backbone_2026-11-25/results.json, sha256: 3d21e02919c0d45ac8ffedb859e97d143e1686a3724c1635f3ae7f58b4cec7e3, sha256_basis: lf_normalized}
+    identity_ref: cd_backbone_rolled_epw6
+    identity: {mesh: {dof_range: [3495, 5497]}}
+    caveats: ["simulated BEM, not a built horn", "this dose fails predeclared coverage and loading rules"]
+    legacy: {holds: "H at 8000 Hz = 77.9024 deg at g_bb_h 1.00 (rule 2 also fails: 87.03 deg at 4037 Hz)", check_strength: textual}
+
+  - id: typed-kh016-bbh065-th025-loading
+    target: {kind: claim, id: KH-016}
+    relation: supports
+    evidence_class: simulation
+    status: resolved
+    locator: {kind: json_pointer, path: docs/evidence/cd_backbone_2026-11-25/results.json, pointer: /rolled/runs/rolled_bb_h065_th025/min_re_z_from_900}
+    measure: {name: min_re_z, value: 0.9928, unit: dimensionless, precision: 4}
+    reason: "the longer throat transition recovers loading at g_bb_h 0.65: band minimum 0.9928"
+    scope: {family: rolled_family_rect_bb_v1, band_hz: [880, 8000], mounting: free_standing_quarter_model, source: ideal_piston_36mm}
+    artifact: {path: docs/evidence/cd_backbone_2026-11-25/results.json, sha256: 3d21e02919c0d45ac8ffedb859e97d143e1686a3724c1635f3ae7f58b4cec7e3, sha256_basis: lf_normalized}
+    identity_ref: cd_backbone_rolled_epw6
+    identity: {mesh: {dof_range: [3495, 5497]}}
+    caveats: ["the field name says 900 Hz but the scan floor is 880 Hz and the realised minimum bin is 896.28 Hz; see DERIVED_CORRECTIONS.yaml", "simulated BEM, not a built horn"]
+    legacy: {holds: "min Re(z) = 0.9928 at g_bb_h 0.65 with g_bb_throat_frac 0.25; H at 8000 Hz is 68.4733 deg in the same run", check_strength: textual}
+
+  - id: typed-kh016-bbh065-loading-fails
+    target: {kind: claim, id: KH-016}
+    relation: contradicts
+    evidence_class: simulation
+    status: resolved
+    locator: {kind: json_pointer, path: docs/evidence/cd_backbone_2026-11-25/results.json, pointer: /rolled/runs/rolled_bb_h065/min_re_z_from_900}
+    measure: {name: min_re_z, value: 0.8638, unit: dimensionless, precision: 4}
+    reason: "at throat 0.15 the same widening drops the band minimum to 0.8638 and fails rule 5: widening is not free"
+    scope: {family: rolled_family_rect_bb_v1, band_hz: [880, 8000], mounting: free_standing_quarter_model, source: ideal_piston_36mm}
+    artifact: {path: docs/evidence/cd_backbone_2026-11-25/results.json, sha256: 3d21e02919c0d45ac8ffedb859e97d143e1686a3724c1635f3ae7f58b4cec7e3, sha256_basis: lf_normalized}
+    identity_ref: cd_backbone_rolled_epw6
+    identity: {mesh: {dof_range: [3495, 5497]}}
+    caveats: ["the 880/900/896.28 Hz label discrepancy is recorded in DERIVED_CORRECTIONS.yaml", "simulated BEM, not a built horn"]
+    legacy: {holds: "min Re(z) = 0.8638 at g_bb_h 0.65, throat 0.15: rule 5 fails, so the widening is not free", check_strength: textual}
+
+  - id: typed-kh016-bbh100-loading-fails
+    target: {kind: claim, id: KH-016}
+    relation: contradicts
+    evidence_class: simulation
+    status: resolved
+    locator: {kind: json_pointer, path: docs/evidence/cd_backbone_2026-11-25/results.json, pointer: /rolled/runs/rolled_bb_h100/min_re_z_from_900}
+    measure: {name: min_re_z, value: 0.6103, unit: dimensionless, precision: 4}
+    reason: "at the dose endpoint loading collapses to 0.6103; this incompatible identity bounds any widening claim"
+    scope: {family: rolled_family_rect_bb_v1, band_hz: [880, 8000], mounting: free_standing_quarter_model, source: ideal_piston_36mm}
+    artifact: {path: docs/evidence/cd_backbone_2026-11-25/results.json, sha256: 3d21e02919c0d45ac8ffedb859e97d143e1686a3724c1635f3ae7f58b4cec7e3, sha256_basis: lf_normalized}
+    identity_ref: cd_backbone_rolled_epw6
+    identity: {mesh: {dof_range: [3495, 5497]}}
+    caveats: ["the 880/900/896.28 Hz label discrepancy is recorded in DERIVED_CORRECTIONS.yaml", "simulated BEM, not a built horn"]
+    legacy: {holds: "min Re(z) = 0.6103 at g_bb_h 1.00: the loading cost grows with the dose", check_strength: textual}
 
 # Anything the bridge cannot express, with the reason. Not a to-do list; a boundary of this file.
 unavailable:

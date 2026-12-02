@@ -1,0 +1,34 @@
+{
+  "flare25": {
+    "entry_mm": 36.0,
+    "secondary_exponent": 2.5,
+    "feeder_bulge_mm": 0.0,
+    "tip_H_mm": 26.98187477284273,
+    "tip_V_mm": 124.46091545615404,
+    "min_area_step": 1.504960349119301
+  },
+  "flare6": {
+    "entry_mm": 36.0,
+    "secondary_exponent": 6.0,
+    "feeder_bulge_mm": 0.0,
+    "tip_H_mm": 26.84390659999788,
+    "tip_V_mm": 124.46091545615404,
+    "min_area_step": 1.504960349119301
+  },
+  "entry64": {
+    "entry_mm": 64.0,
+    "secondary_exponent": 4.0,
+    "feeder_bulge_mm": 0.0,
+    "tip_H_mm": 26.84675122867877,
+    "tip_V_mm": 124.46091545615404,
+    "min_area_step": 1.9790847401319525
+  },
+  "feeder_bulge": {
+    "entry_mm": 36.0,
+    "secondary_exponent": 4.0,
+    "feeder_bulge_mm": 1.5,
+    "tip_H_mm": 26.84675122867877,
+    "tip_V_mm": 124.46091545615404,
+    "min_area_step": 1.504960349119301
+  }
+}

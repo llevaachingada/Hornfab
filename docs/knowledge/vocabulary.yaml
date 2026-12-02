@@ -500,3 +500,69 @@ concepts:
     forbidden_equivalences:
       - "a smooth response == a correct solve"
 
+  - id: signed_start_angle_a0
+    label: Signed per-azimuth start angle a0(ψ)
+    aliases: ["BLD a0", "a0_H", "a0_V", "throat opening angle", "a0 convention"]
+    tags: [geometry_feature, construction]
+    provenance: exact_published
+    sources: [SRC-BATIK-ROSSE, SRC-DIYAUDIO-ATH4-BLD]
+    claims: [KH-020]
+    definition: >
+      In the R-OSSE parametric formula, a0 is the throat opening half-angle (the PDF uses "*0.5"
+      notation; a0=7.5 gives a 15° full cone at the throat). When expressed as a function of
+      azimuth ψ, a0(ψ) can be negative (converging wall) or positive (diverging wall). For BLD:
+      a0(ψ)=8−35·cos⁴(ψ) with ψ=0 at H gives a0_H=−27 deg (converging) and a0_V=+8 deg (diverging).
+      The convention (which azimuth is ψ=0) MUST be declared in every config.
+    forbidden_equivalences:
+      - "signed a0 == a local waist that recovers to a parent — it is a native profile-law property"
+      - "commanded a0 == realised passage width at any z"
+      - "a0_H (half-angle) == full cone angle"
+      - "BLD a0 convention (cos⁴ψ, ψ=0 at H) == sin⁴φ convention without declaring φ=0 at V"
+
+  - id: native_continuous_constriction
+    label: Native continuous constriction (R-OSSE signed a0)
+    aliases: ["continuous directional R-OSSE", "signed-a0 constriction", "native constriction"]
+    tags: [construction, geometry_feature]
+    provenance: original_hypothesis
+    claims: [KH-021, KH-023]
+    definition: >
+      A constriction in one plane that arises from a negative start angle a0 in the R-OSSE parametric
+      formula and is part of the main flare law — not a local waist added on top of a parent and
+      blended back. The H meridian converges from the throat, reaches a minimum r_min, and then
+      expands continuously as the body term takes over. There is no explicit recovery/rejoin term;
+      the full depth and development are intrinsic to the formula.
+    forbidden_equivalences:
+      - "native signed-a0 constriction == local waist that recovers to a parent"
+      - "BLD == RX (AudioHorn) — no CAD attribution; different construction principle"
+      - "continuous constriction == area contraction — section area can be monotone while one meridian radius contracts"
+
+  - id: opposite_plane_opening_rate
+    label: Opposite-plane (cross-plane) opening rate near the throat
+    aliases: ["dV", "V entry rate", "QT-style V entry", "signed V opening", "cross-plane coupling"]
+    tags: [geometry_feature, physical_mechanism, acoustic_behavior]
+    provenance: derived
+    claims: [KH-026, KH-027]
+    definition: >
+      The signed change of the wall opening rate in the plane OPPOSITE the one being controlled (usually V while H is
+      constricted), applied near the throat. Measured on HF16K bodies: changing it alone moves H, V and D together
+      (odd and ~linear in dV; ~+-20 deg at 8-9 kHz). It is a design control in its own right, searched as a signed
+      knob, in "free" mode (commanded) or "coordinated" mode (solved against section area at the waist).
+    forbidden_equivalences:
+      - "V opening rate only affects V (it moves H as much as V at 8-9 kHz)"
+      - "area-coordinated opening == any V start-angle change (a scalar V a0 cannot keep area at a deep waist, KH-027)"
+    related: [native_continuous_constriction, throat_v_relief_outward, throat_h_waist_inward, signed_start_angle_a0]
+
+  - id: waist_cross_plane_event
+    label: Waist cross-plane event (narrow-band V collapse then balloon behind a deep H waist)
+    aliases: ["9.5-12 kHz event", "neck mode", "waist transverse mode"]
+    tags: [acoustic_behavior, physical_mechanism]
+    provenance: original_hypothesis
+    claims: [KH-025]
+    definition: >
+      A narrow-band directivity event seen behind deep native H waists with a V-wide section: V width collapses then
+      balloons over ~2 kHz, with an on-axis/DI dip and a throat Re(Z) dip; geometric onset, frequency falls as V opens.
+      Hypothesised transverse mode of the waist section.
+    forbidden_equivalences:
+      - "waist cross-plane event == source (Psi01) excitation effect (onset is geometric; only its upper state is source-sensitive)"
+    related: [throat_diagonal_and_modal, native_continuous_constriction]
+

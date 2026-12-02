@@ -1,0 +1,14 @@
+{
+ "v1": {
+  "label": "v1",
+  "mesh": "runs\\20261201T204508Z-screen-e10cbc\\designs\\70e363150be4\\mesh.msh",
+  "run_dir": "runs\\20261201T204508Z-screen-e10cbc",
+  "design_hash": "70e363150be4"
+ },
+ "v2": {
+  "label": "v2",
+  "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\v2\\hf950_inferred_staged_v2_wall_baseline\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ }
+}

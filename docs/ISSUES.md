@@ -1,5 +1,11 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass: policy/knowledge/research docs
+
+- DONE: reviewed knowledge, policy and research dossiers committed; legacy `.opencode/skills` shadow removed after mirror reconciliation.
+- OPEN (owner, high): ATH benchmark `13_` rewrite must be signed off line by line before publication — it changes measured numbers (3.83/2.53/1.2–2.4/0.45–3.8 mm), deletes 0.2 and 6.5 table entries, softens an enclosure claim, and leaves `§6D` dangling. It remains dirty and unstaged.
+- OPEN (owner): four new queue YAMLs (`fav008_compact_xo1000_cpu{,_b}`, `hf950_termination_v1_cpu`, `hf950_v5_cma50_xo900_gpu`) are committed-to-disk but untracked and unlaunched; they carry pre-size-policy `enforce: true` configs with no `soft_penalty`. Validate with `campaign_size_policy --config` and record an exception, or re-baseline before dispatch.
+- NOTE: no broad ignore rule was added; all research manifests remain reviewable in Git.
 ## 2026-12-02 - integration pass: config generations
 
 - DONE: all new typology/brief generations committed as experimental configurations; no historical config bytes changed; no campaign launched.

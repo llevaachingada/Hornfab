@@ -1,5 +1,11 @@
 ﻿# CONTINUITY
+﻿
+## 2026-12-02 - integration pass: agent policy, knowledge and research dossiers
 
+- Landed the reviewed root/policy docs (`AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/guides/BETA_QUICKSTART.md`), the knowledge layer (`SCORING_REFERENCE.md`, `sources.yaml`, `vocabulary.yaml`, two typology cards and claims KH-017â€¦KH-033) and the research/handoff/plan package (HF16k throat mechanisms, RCF HF950 reconstruction, RX freestanding 10â€“19, source acquisition, HORN_WOOFER handoffs, targeted-hardening/research-basis closeouts, `docs/plan/*`, `docs/favorites/FAVORITES.yaml`).
+- `.opencode/skills/hornlab-acoustic-grounding/SKILL.md` (legacy OpenCode shadow) is removed by the reconciled `sync_skills.py`; the canonical source is `.claude/skills` and the shared mirror is `.agents/skills` (12/12 match). No `.opencode` config keys were dropped in this pass.
+- Held unstaged: `ath_reference_benchmark_2026-11-30/13_GEOMETRY_INTELLIGENCE_AND_NATIVE_TRANSFER.md` (121-line ASCII-folding diff that also changes measured values, deletes table entries and leaves a dangling `Â§6D` reference) and four new `docs/queue/*.yaml` campaigns (size-policy posture unresolved). No approval file was re-flipped.
+- No new planning document was created; existing canonical docs were updated. No GPU or campaign action.
 ## 2026-12-02 - integration pass: experimental config generations
 
 - Landed 554 new typology configs, 7 brief YAMLs, `examples/score_identities.yaml` (duplicate `source:` key removed by the lane) and the typology README/independent-V notes. No historical typology YAML was modified: the 12 ±10 % bound edits were reverted before this commit. `examples/systems/**` is held for the system/GUI lane.

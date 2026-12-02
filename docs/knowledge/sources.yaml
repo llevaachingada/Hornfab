@@ -192,6 +192,7 @@
   dossier_refs:
     - docs/plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md#L1148
     - docs/research/typologies/rx_freestanding_2026-11-28/05_CONTINUE_NOW_REVIEW_2026-11-28.md#L106
+    - docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/01_RESEARCH_RECONCILIATION.md#2-driver-exit-wavefront-what-is-actually-established-wp2-basis
   what_source_actually_establishes: "Measured modal participation at the exits of six 2-inch drivers (transition to HOM dominance 10-16 kHz, driver-specific, largely horn-independent for non-extreme loads) and of two 1.4-inch drivers (about 13 and 14 kHz); for round exits only the plane and radial (0,n) modes matter for horn development (p. 51); directivity optimisation above the transition frequency against the fundamental mode is not useful (p. 121)."
   what_it_does_not_establish: "Distinct from the two 2004 Makarski AES papers; do not merge the thesis with the modal-velocity papers. Gives no data for the FaitalPRO HF1440 exit; transition frequencies are for the drivers measured."
 
@@ -210,6 +211,7 @@
     - {level: full_text_read, on: 2026-12-01, note: "owner-supplied PDF read in full (9 pp): G. K. Behler, M. Makarski, 'On the Velocity Distribution at the Interface of Horn Driver and Horn', AES 116th Convention, Berlin 2004, Convention Paper 6097. Mapping of elib id 12743 to Paper 6097 is inferred (owner link + upload; aes.org returns 403).", proof: "docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/sources/Behler_Makarski_2004_AES116_6097_Velocity_Distribution_Driver_Horn_Interface.pdf sha256 b1773f1f8790ff1538dbcde13765e150fd89925a62ebc25fdb4edfe2e63094be (gitignored, not redistributable)"}
   dossier_refs:
     - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L46
+    - docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/01_RESEARCH_RECONCILIATION.md
   what_source_actually_establishes: "Scanned exit pressure/velocity of three 2-inch drivers at 5/10/15 kHz: B&C 750-8 piston-like at 5 kHz with an anti-phase outer ring at 15 kHz; BMS 4592 piston-like to 15 kHz and essentially unchanged between flat baffle and spherical-wave horn. Proposes a circular-duct modal model."
   what_it_does_not_establish: "No BEM result with measured excitation (stated as future work); no 1.4-inch driver data."
 
@@ -229,6 +231,7 @@
   dossier_refs:
     - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L45
     - docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md#L394
+    - docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/01_RESEARCH_RECONCILIATION.md#2a-cut-on-and-power-table-for-the-hornfab-36-mm-exit-computed-here-c--343-ms-r0--18-mm
   what_source_actually_establishes: "Circular-duct modal basis, Lambda_mn power table (Table 3), one BEM right-hand side per mode with linear superposition (eq. 65-66); measured JBL 2445J and BMS 4592 modal participation; simulated 2-inch tractrix and conical horn directivity per mode; mainly the (1,0) and (0,1) modes contribute; full-space solve needed for angular modes."
   what_it_does_not_establish: "Plane-wave cut-on is not proof that a mode is excited, and gives no universal threshold. Power fractions are infinite-duct values. No 1.4-inch driver data."
 
@@ -787,8 +790,30 @@
     - {level: relevant_sections_read, on: 2026-12-01, note: "full text read via jina.ai proxy this session; p.4 parameter table, p.4 formulae, p.7 ST260 example, p.10 half-angle confirmation extracted verbatim into 06_PRIMARY_REFERENCES.md", proof: "public URL https://at-horns.eu/release/R-OSSE%20Waveguide%20rev7.pdf fetched via jina.ai proxy 2026-12-01; content extracted into docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/06_PRIMARY_REFERENCES.md sec 2"}
   dossier_refs:
     - docs/knowledge/claims/KH-003_throat_hv_options_literature.md#L13
+    - docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/06_PRIMARY_REFERENCES.md#rosse-rev7
   what_source_actually_establishes: "Full R-OSSE parametric formula (c1/c2/c3/L/x(t)/y(t)), parameter table with units, standard ST260 example block, half-angle confirmation for a0."
   what_it_does_not_establish: "BLD azimuth expression — that is forum-only content (SRC-DIYAUDIO-ATH4-BLD). The paper shows only scalar a0=7.5 for the ST260 example."
+
+- id: SRC-BATIK-BLD
+  type: cad_release
+  title: "ST260-BLD CAD release (STEP v1 and STL medium-resolution)"
+  year: 2022
+  identity:
+    authors: M. Batik
+    canonical_url: https://at-horns.eu/ext/ST260-BLD-v1-STEP.zip
+  access_status: relevant_sections_read
+  rights: unknown
+  manifestations:
+    - {form: step, url: "https://at-horns.eu/ext/ST260-BLD-v1-STEP.zip", observed_on: 2026-11-25}
+    - {form: stl, url: "https://at-horns.eu/ext/ST260-BLD-mres.zip", observed_on: 2026-11-25}
+  access_observations:
+    - {level: relevant_sections_read, on: 2026-11-25, note: "both archives downloaded, hashed, archived in reference/ath_st260_bld/; STEP tessellated via gmsh OCC; STL sectioned with numpy; derived measurements committed to docs/evidence/throat_sculpting_2026-11-25/", proof: "reference/ath_st260_bld/ST260-BLD-mres.zip sha256 7f39635d95a772b66ec236e1d0d369d23f4584308959895c560ff90b10a037d5; reference/ath_st260_bld/ST260-BLD-v1-STEP.zip sha256 d8e0f8f121cda7b2960c45f69fe92d2b043735b5cea48431b2f3459b89665f90"}
+    - {level: relevant_sections_read, on: 2026-12-01, note: "STEP re-analyzed in ath_reference_benchmark pass (import_cad_surface.py); measurements in docs/research/typologies/ath_reference_benchmark_2026-11-30/13_GEOMETRY_INTELLIGENCE_AND_NATIVE_TRANSFER.md", proof: "reference/ath_st260_bld/ST260-BLD-mres.zip sha256 7f39635d95a772b66ec236e1d0d369d23f4584308959895c560ff90b10a037d5"}
+  dossier_refs:
+    - docs/research/typologies/sculpted_throat_2026-11-25/02_REFERENCE_AND_REPO_AUDIT.md#sec-2
+    - docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/06_PRIMARY_REFERENCES.md#bld-cad
+  what_source_actually_establishes: "Realised H/V/D meridian radii and section area(z) for the BLD design at r0=12.7 mm. The STEP header names 'ST260-BLD v5 v1.step', Autodesk translator, 2022-11-19."
+  what_it_does_not_establish: "The BLD formula itself — that is forum-only (SRC-DIYAUDIO-ATH4-BLD). The CAD was compared against the forum formula and found to match to 0.082 mm RMS [measured-here]."
 
 - id: SRC-DIYAUDIO-ATH4-BLD
   type: forum_post
@@ -805,6 +830,8 @@
   access_observations:
     - {level: metadata_only, on: 2026-11-25, note: "diyAudio pages returned Cloudflare challenge on automated fetch; content not retrieved"}
     - {level: excerpt_seen, on: 2026-12-01, note: "partial content retrieved via Chrome browser MCP this session; p.545 BLD formula a0=8-35cos^4(phi) and STEP download link confirmed; p.549 blocked by bot guard"}
+  dossier_refs:
+    - docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/06_PRIMARY_REFERENCES.md#diyaudio-p545
   what_source_actually_establishes: "BLD azimuth formula a0(ψ)=8−35·cos⁴(ψ) [author-forum]; STEP/STL download URLs; author's design intent (delayed H, early V)."
   what_it_does_not_establish: "Independent verification — this is the author's own forum post, treated as [author-forum] label. Full p.547/549 content not retrieved."
 
@@ -1132,3 +1159,22 @@
   access_observations: [{level: metadata_only, on: 2026-11-30, note: "absent locally; lexical-baseline reference only"}]
   what_it_does_not_establish: "Robust lexical baselines elsewhere do not prove anything about this repo's held-out tasks; measure them here."
 
+- id: SRC-HUGHES-US6059069A
+  type: patent
+  title: "Loudspeaker waveguide design"
+  year: 2000
+  identity:
+    patent_publication: US6059069A
+    authors: C. E. Hughes II / Peavey Electronics Corp
+    landing_url: https://patents.google.com/patent/US6059069A/en
+  aliases: ["Peavey Quadratic Throat (QT) waveguide"]
+  access_status: relevant_sections_read
+  rights: public_document
+  access_observations:
+    - {level: relevant_sections_read, on: 2026-12-01, note: "Google Patents text read (about 40k of 56k chars); Eq. 1-4 are image placeholders so their exact form was NOT read; PDF at patentimages.storage.googleapis.com not fetched", proof: "owner-supplied URL https://patents.google.com/patent/US6059069A/en in the 2026-12-01 HF16K program brief; text read via WebFetch"}
+  corrections:
+    - "2026-12-01 earlier repo text attributed US6059069 to JBL and said it ties the top-end limit to phase-plug coupling; both are wrong (see dossier_refs). Priority 1999-03-05 (provisional 60/123,303), filed 1999-08-25, granted 2000-05-09, expired."
+  dossier_refs:
+    - docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/01_RESEARCH_RECONCILIATION.md#3-continuous-quadratic-style-throat-wp3-basis
+  what_source_actually_establishes: "Per-plane construction: straight wall at coverage half-angle joined to the throat by a circular arc that is perpendicular to the throat entrance and tangent to the straight wall; both planes share one apex in the throat-entrance plane (claim 1); elliptical corner portions to a round entrance; area quasi-quadratic in x in the arc region. Measured (1/3-oct): 0.875-inch example V beamwidth closer to target, lower 2nd/3rd harmonic."
+  what_it_does_not_establish: "No diagonal interpolation or aspect-progression law; no measured HF beamwidth widening (the large-throat example narrowed above 5 kHz and is confounded by a smaller 1.6-inch entry); no link between the top-end limit and the driver phase plug. 'No astigmatism / one-parameter wave' is asserted, not shown."

@@ -1,0 +1,26 @@
+{
+ "cab10": {
+  "label": "cab10",
+  "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\cab10\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ },
+ "cab12": {
+  "label": "cab12",
+  "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\cab12\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ },
+ "roll18": {
+  "label": "roll18",
+  "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\free_roll18\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ },
+ "roll28": {
+  "label": "roll28",
+  "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\free_roll28\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ }
+}

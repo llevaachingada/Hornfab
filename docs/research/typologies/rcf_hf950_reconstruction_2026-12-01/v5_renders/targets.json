@@ -1,0 +1,14 @@
+{
+ "V5_flare6": {
+  "label": "V5_flare6",
+  "mesh": "runs\\20261201T225935Z-screen-386765\\designs\\6ea3cf894010\\mesh.msh",
+  "run_dir": "runs\\20261201T225935Z-screen-386765",
+  "design_hash": "6ea3cf894010"
+ },
+ "V4_control": {
+  "label": "V4_control",
+  "mesh": "runs\\20261201T223006Z-screen-df63a5\\designs\\9a17324b0fd5\\mesh.msh",
+  "run_dir": "runs\\20261201T223006Z-screen-df63a5",
+  "design_hash": "9a17324b0fd5"
+ }
+}

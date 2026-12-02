@@ -69,6 +69,23 @@ lines) is grep-only. Stuck: `docs/plan/10_TROUBLESHOOTING.md`, then `NOTES_FOR_S
 8. **Blocked twice on the same error: stop.** Append a dated block to `NOTES_FOR_SENIOR.md` and
    report; do not improvise an architecture.
 
+## Product size policy (owner amendment 2026-11-30; mandatory)
+
+For NEW v11+ scored searches and screening campaigns, product size is a soft objective,
+not geometry validity. Read [SIZE_POLICY.md](docs/knowledge/SIZE_POLICY.md).
+Use the existing brief envelope with explicit enforce: false, max_utilization: 1.30,
+sanity_max_mm: 1200 and soft_penalty: {weight: 1.0, tolerance: 0.05}.
+Do not hard-code product-box refusal or clamp a geometry merely to fit it; preserve physical
+validity and actual resource/safety guards. Larger than product box is not a refusal.
+An owner-approved different ceiling, penalty or legacy hard/unpenalized experiment must
+carry a specific --size-policy-exception REASON; never invent approval. Validate the
+RESOLVED config (including embedded brief/CLI overrides) before queueing with
+.venv/Scripts/python.exe -m hornlab_search.search.campaign_size_policy --config PATH.
+Never change
+historical run briefs or mix size scores on resume. Do not launch size5 metric-composite
+or Pareto BO until objective parity is implemented and tested. Follow the linked contract
+for tests and the CPU-only night dry-run. Older contradictory guidance is superseded.
+
 ## The three silent killers
 
 BEM returns smooth, plausible, wrong answers instead of crashing.
@@ -143,6 +160,11 @@ Umbrella sessions get them through `Hrns/.opencode/opencode.jsonc`; verify with
 **Current state / versions:** `docs/ACTIVE_STATE.md` + `tools/night_status.py`; a dated handoff is
 not routing. Objective versions live in `hornlab_search/objective/versions.py`; never enumerate them
 from memory, and never rank J across versions.
+
+**BO geometry and identity:** before expensive BO candidate generation, run the bounded CPU-only
+`tools/bo_compare/preflight_geometry.py --config <yaml> --pool-size 2`. Cheap pass is not mesh,
+acoustic or study readiness. Register via `family_registry.py`; follow `hornlab-generator-family` and
+`hornlab-search-economy`. Shared brief and bounds alone cannot prove cohort compatibility.
 
 **sigma0 rule:** sigma0 and bound width are one measured decision — never ship sigma0 ≥ 0.25 with
 >8 free keys or global bounds; run `tools/search_preflight.py`'s sigma sweep before queueing and

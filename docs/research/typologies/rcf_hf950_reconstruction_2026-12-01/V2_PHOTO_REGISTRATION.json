@@ -1,0 +1,234 @@
+{
+  "source_hashes": {
+    "oblique.webp": "20681da7903694e0820f84551b0019250d1dcc89f6af78195e93697227d69bee",
+    "front.webp": "d617155ba5d9db58ab18aa8359dfb4d01b330331ccb786e49fd0b7ca9cb4038e",
+    "rear.webp": "f07fdf1b05bcbcbfaa4eae41eb4558328d0e4f6ca57c78713b2405cc624418be",
+    "DXF": "3e8cb90e4d8fcd45b5fc0f26ac89451c5e308cd0ee7e165e8044e67fb23eacc4",
+    "GIF": "bcf76ff266331823e2df2801c2929a745439f0f101d6036cb609cf797eb8a2fb",
+    "PDF": "0c18949f0b9433c717afe8980e9c87ae139e8774aa2a194eff93be7a4c657b5d"
+  },
+  "drawing_scale": 0.3,
+  "front_center_paper_mm": [
+    57.3464384826,
+    114.1239656341
+  ],
+  "side_origin_paper_mm_approx": [
+    121.583,
+    114.1239656341
+  ],
+  "camera_model": "Pinhole, zero distortion, fixed principal point (400,400); U long slot, W short slot downward, d positive behind front mounting plane. Manual picks, no calibrated camera metadata.",
+  "camera_focal_pixels": 3033.650836503415,
+  "camera_Rodrigues": [
+    0.21334383735262605,
+    0.7697207095918713,
+    0.40236377997302
+  ],
+  "camera_translation_mm": [
+    -27.318094016927873,
+    -8.942386262742266,
+    1697.4973772682147
+  ],
+  "hole_model_points_mm": [
+    [
+      -135,
+      -135,
+      0
+    ],
+    [
+      -45,
+      -135,
+      0
+    ],
+    [
+      45,
+      -135,
+      0
+    ],
+    [
+      135,
+      -135,
+      0
+    ],
+    [
+      -135,
+      135,
+      0
+    ],
+    [
+      -45,
+      135,
+      0
+    ],
+    [
+      45,
+      135,
+      0
+    ],
+    [
+      135,
+      135,
+      0
+    ],
+    [
+      -135,
+      -45,
+      0
+    ],
+    [
+      -135,
+      45,
+      0
+    ],
+    [
+      135,
+      -45,
+      0
+    ],
+    [
+      135,
+      45,
+      0
+    ]
+  ],
+  "hole_image_points_px": [
+    [
+      265,
+      70
+    ],
+    [
+      364,
+      130
+    ],
+    [
+      472,
+      192
+    ],
+    [
+      589,
+      258
+    ],
+    [
+      147,
+      491
+    ],
+    [
+      239,
+      560
+    ],
+    [
+      337,
+      634
+    ],
+    [
+      445,
+      713
+    ],
+    [
+      226,
+      216
+    ],
+    [
+      186,
+      357
+    ],
+    [
+      535,
+      415
+    ],
+    [
+      489,
+      567
+    ]
+  ],
+  "hole_RMS_per_coordinate_px": 1.0481548076192961,
+  "fin_manual_endpoints_px": [
+    [
+      [
+        447,
+        338
+      ],
+      [
+        433,
+        381
+      ]
+    ],
+    [
+      [
+        479,
+        359
+      ],
+      [
+        466,
+        401
+      ]
+    ],
+    [
+      [
+        515,
+        380
+      ],
+      [
+        499,
+        423
+      ]
+    ]
+  ],
+  "fin_offset_mm": [
+    -29.85,
+    0,
+    29.85
+  ],
+  "fin_fit_depth_behind_mouth_and_halfspan_mm": [
+    [
+      98.53624,
+      14.00286
+    ],
+    [
+      97.63295,
+      13.48745
+    ],
+    [
+      97.78228,
+      13.92636
+    ]
+  ],
+  "sensitivity": "For focal lengths 2400..4000 and center 350..450, near 95..102 mm behind mouth, 13.3..14.2 mm halfspan. Not a statistical confidence interval.",
+  "side_arc": {
+    "handles": [
+      "D28",
+      "D1D",
+      "D02",
+      "CE4"
+    ],
+    "radius_mm": 500,
+    "center_z_radius_mm": [
+      -107.827291701,
+      515.985175255
+    ],
+    "concentric_handles": [
+      "D33",
+      "D34",
+      "D35"
+    ],
+    "concentric_radius_mm": 497.5
+  },
+  "vane_projection": {
+    "center_handles": [
+      "398",
+      "39F",
+      "5CC",
+      "5D9"
+    ],
+    "outer_handles": [
+      "3A1",
+      "5C4",
+      "3A7",
+      "5A4"
+    ],
+    "outer_center_mm": 29.85,
+    "outer_thickness_mm_projected": 1.499,
+    "central_thickness_projected_outer_mm": 3.5,
+    "central_thickness_projected_inner_mm": 1.518
+  },
+  "warning": "Front projected features are not necessarily coplanar. Exact vane leading edges, wall thickness, hidden bore and physical H/V mounting orientation remain unverified."
+}

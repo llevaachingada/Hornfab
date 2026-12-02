@@ -222,3 +222,130 @@ favorites:
     g_throat_turn_deg: 15.271766
     g_width_mm: 597.91018
   status: active
+- id: FAV-007
+  added: '2026-11-28'
+  added_by: owner (GUI star)
+  title: x_s2b_fold_open_b (ce14b43d58c8)
+  owner_note: needs To be made Wider
+  design_hash: ce14b43d58c8
+  family: OSSE
+  config: examples/typologies/round2_2026-11-22/x_s2b_fold_open_b.yaml
+  brief: examples/briefs/compact400_2026-11-19/compact400_xo1000_1400_hf1440_v10xo.yaml
+  objective: v10
+  runs:
+    screen:
+      run_dir: runs/20261122T161653Z-screen-c963ef
+      eval_no: 28
+      J: 1.0243115855338432
+  gui: http://127.0.0.1:8765/#/run/20261122T161653Z-screen-c963ef
+  knobs:
+    L_mm: 200.123183
+    a0_deg: 2.0066
+    a_deg: 39.668743
+    aspect_ratio: 1.0
+    az_a_cos_amp: 9.741254
+    az_a_cos_pow: 1.560396
+    az_a_sf_amp: 0.0
+    az_fold_h_deg: -3.416282
+    az_fold_h_width_deg: 18.239254
+    az_fold_v_deg: 8.317013
+    az_fold_v_width_deg: 26.127615
+    az_n_cos2_amp: 0.0
+    az_s_cos2_amp: -0.166216
+    az_sf_a: 1.0
+    az_sf_b: 0.8569
+    az_sf_m: 4.0
+    az_sf_n1: 7.4958
+    az_sf_n2: 12.4449
+    az_sf_n3: 13.4442
+    exponent: 2.0
+    k: 2.594234
+    morph_allow_shrinkage: 1
+    morph_corner_mm: 26.211601
+    morph_exponent: 4.0
+    morph_fixed: 0.0
+    morph_height_mm: 349.156322
+    morph_rate: 3.152149
+    morph_target: 1
+    morph_width_mm: 386.151998
+    n: 4.649841
+    q: 0.972603
+    r0_mm: 18.0
+    s: 1.005628
+    s1: 1.1799
+    s2: 0.0286
+  status: active
+- id: FAV-008
+  added: '2026-11-28'
+  added_by: owner (GUI star)
+  title: sculpted_beak_r4 (6a04b927cdaa)
+  owner_note: Needs some edits to be made smaller as well as looking at bowing the sides out more, as well as putting
+    ath style folds in the vertical sides
+  design_hash: 6a04b927cdaa
+  family: FREEFORM
+  generator: grid / rows.type sculpted_rosse_meridians_v1
+  config: examples/typologies/cd_explore_2026-11-25/sculpted_beak_r4.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261126T134417Z-screen-73885f
+      eval_no: 19
+      J: 2.269511468261125
+  gui: http://127.0.0.1:8765/#/run/20261126T134417Z-screen-73885f
+  knobs:
+    g_h_setback_mm: 0.268553
+    g_v_projection_mm: -13.989962
+  status: active
+- id: FAV-009
+  added: '2026-11-28'
+  added_by: owner (GUI star)
+  title: iwar_beak_pm5 (ade407ab4ebf)
+  owner_note: J Keeper
+  design_hash: ade407ab4ebf
+  family: FREEFORM
+  generator: grid / rows.type beak_v1
+  config: runs\20261126T023830Z-screen-8991b8\config.yaml
+  brief: briefs/home_xo900_2026-11-20/room_landscape_80x50_900_hf1440_v11cd_open115_pm5const_size5_2026-11-25.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261126T023830Z-screen-8991b8
+      eval_no: 96
+      J: 9.701192634106405
+  gui: http://127.0.0.1:8765/#/run/20261126T023830Z-screen-8991b8
+  knobs:
+    g_T: 1.404042
+    g_ar_m: 1.409949
+    g_ar_p: 4.101508
+    g_bb_h: 0.98499
+    g_bb_rollin_frac: 0.160657
+    g_bb_throat_frac: 0.299463
+    g_bb_v: 0.005732
+    g_fc_hz: 459.263827
+    g_rb_d_mm: -8.64204
+    g_rb_h_mm: -12.552707
+    g_rb_start_frac: 0.674722
+    g_rb_v_mm: 29.230922
+    g_stop_deg: 118.971094
+  status: active
+- id: FAV-010
+  added: '2026-11-29'
+  added_by: owner (GUI star)
+  title: sculpted_sweep_r3 (29362ea758c4)
+  owner_note: Let's try adding the Audio HORN Throat stuff plus making this smaller and adding more of a ROLLBACK
+  design_hash: 29362ea758c4
+  family: FREEFORM
+  generator: grid / rows.type sculpted_rosse_meridians_v1
+  config: examples/typologies/cd_explore_2026-11-25/sculpted_sweep_r3.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261126T115134Z-screen-2f0c92
+      eval_no: 4
+      J: 2.0658839052339673
+  gui: http://127.0.0.1:8765/#/run/20261126T115134Z-screen-2f0c92
+  knobs:
+    g_aperture_scale: 0.985149
+    g_diagonal_delta_deg: 1.233719
+    g_sweep: 0.246161
+  status: active

@@ -1,0 +1,11 @@
+{
+ "docs/knowledge/EVIDENCE_BRIDGE.yaml": "ece793fa8535b66e789c03f6d6cc24a2210eb433c59a43cf2682d9251d7771cc",
+ "docs/knowledge/derived/DERIVED_CORRECTIONS.yaml": "1d7ca0ab0ef3e42ada1af14727ffb2e9d3f2cfaf3781a8d2293914c7100fdbb8",
+ "docs/knowledge/metrics.yaml": "63c1e119891c650d217186c4844f37e38c15a4f38045f0566881e944f712055a",
+ "docs/knowledge/research_routes.yaml": "380fab8ea18343b52baf4ba063256dbf32566af13da1cd3b3903d433888130b7",
+ "hornlab_search/research/literature.py": "36cb3f78a315053416ed5398029e08ed412c3254b38136e3b79de071601263f7",
+ "tests/agent_bench/research_blind_v1.qrels.json": "4e28ea1229a306c1e9aaa5360ccf6091df9a7cad4917277043a1cd09a5749ea2",
+ "tests/agent_bench/research_blind_v1.yaml": "eda3176201cfa8f00dd7e5ea5e22499a4056dc145fd70311cf202fe4af61412f",
+ "tests/test_research_literature.py": "6d2ffb5e31b6a15676d63153e7b9ff1da0442c5e2a43e30371e636e3312d1c8d",
+ "tools/agent/research_retrieval_bench.py": "07de796f9141022dc8530d154704c4b96d252d1a817be66b40bbfb6d0c785979"
+}

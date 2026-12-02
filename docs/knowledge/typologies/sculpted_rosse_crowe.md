@@ -122,3 +122,22 @@ Crowe V2A:
 - The Crowe V2A four-DOF family is a geometry/diagnostics lane, not solved as a search.
 - The native R-OSSE evaluator is an installed mesher dependency; the sculpted family is a
   hypothesis around it, not the archived reference.
+
+## Compact R-OSSE v2p lineage: mesh default and overlay mechanisms (2026-12-01, owner-directed)
+
+- **Mesh default for this lineage: `mesh.rear_res_factor: 4.0`** (owner decision 2026-12-01). Evidence:
+  `docs/evidence/p2_v11_finalists_2026-12-01/README.md` sec C - rear 4.0 vs 1.5 at the same EPW on q10 and v04: worst
+  on-axis / DI 0.002-0.004 dB, beamwidth <= 0.08 deg (about 1 % of the frozen tolerances), J change <= 0.0007, q10 EPW12
+  solve -31 %. Limits: measured on `sculpted_rosse_dir_v2p` only (3 mm shell; the mesher's outer-wall clearance cap
+  limits the coarsening); the global code default stays 1.0 until other families are calibrated. All configs written by
+  the lineage builders (`docs/evidence/midbody_2026-12-01/make_mb.py` onward) carry 4.0; historical configs are unchanged.
+- **H-only throat waist** `sculpted_rosse_dir_v2p_throat_v1` (frozen v2p parent + `_directional_throat_v1` H waist):
+  gentle z22 / end 50 / r17.5 lifts the 6-10 kHz H droop to ~80 deg without overshoot; strong waists overshoot 4-5 kHz
+  and add lobes; no clean fix above 10 kHz (source-limited). Evidence `docs/evidence/v04_hthroat_2026-12-01/`.
+- **H mid-body wall-angle mode** `sculpted_rosse_dir_v2p_midbody_v1` (C2 (1-t^2)^3 radial bulge in the H half, zero net
+  radial change so the mouth is fixed; knobs signed peak H wall-angle change, axial centre, span; support between the
+  throat overlay end + 5 mm and 20 mm before the lip apex): LEADING HYPOTHESIS for the 1.37 kHz H dip, under test.
+  Evidence `docs/evidence/midbody_2026-12-01/`.
+- **2026-12-01 result:** the mid-body mode does NOT move the 1.26-1.6 kHz H dip core (both windows, both bodies); it widens
+  1.7-2.25 kHz at a 3-4 kHz cost. Full geometry map, mechanism effects, finalists and next steps:
+  [handoff doc 19](../../research/typologies/rx_freestanding_2026-11-28/19_HANDOFF_COMPACT_ROSSE_MECHANISMS_2026-12-01.md).

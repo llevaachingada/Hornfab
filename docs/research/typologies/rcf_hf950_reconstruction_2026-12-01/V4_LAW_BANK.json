@@ -1,0 +1,58 @@
+{
+  "arc500": {
+    "radius_mm": 500.0,
+    "source_blend_mm": 15.0,
+    "entry_constriction_mm": 36.0,
+    "crest_mm": 38.0,
+    "bell_start_mm": 109.0,
+    "slot_mm": 26.6,
+    "arc_center_z_mm": -126.87541005284568,
+    "tip_H_mm": 26.84675122867877,
+    "tip_V_mm": 126.73267197630085,
+    "min_analytic_area_step_mm2": 1.9692778155061887,
+    "min_V_slope_change": 6.677545425423648e-07,
+    "V_mouth_angle_deg": 43.137445250410885
+  },
+  "arc500_blend30": {
+    "radius_mm": 500.0,
+    "source_blend_mm": 30.0,
+    "entry_constriction_mm": 36.0,
+    "crest_mm": 38.0,
+    "bell_start_mm": 109.0,
+    "slot_mm": 26.6,
+    "arc_center_z_mm": -129.85264029468755,
+    "tip_H_mm": 26.84675122867877,
+    "tip_V_mm": 124.46091545615404,
+    "min_analytic_area_step_mm2": 1.504960349119301,
+    "min_V_slope_change": 8.632024150329043e-08,
+    "V_mouth_angle_deg": 43.606783799661564
+  },
+  "arc750": {
+    "radius_mm": 750.0,
+    "source_blend_mm": 50.0,
+    "entry_constriction_mm": 36.0,
+    "crest_mm": 38.0,
+    "bell_start_mm": 109.0,
+    "slot_mm": 26.6,
+    "arc_center_z_mm": -266.97571352251333,
+    "tip_H_mm": 26.84675122867877,
+    "tip_V_mm": 130.752483567155,
+    "min_analytic_area_step_mm2": 0.0375389743960568,
+    "min_V_slope_change": 2.760987193733966e-08,
+    "V_mouth_angle_deg": 39.988533123140776
+  },
+  "arc500_early": {
+    "radius_mm": 500.0,
+    "source_blend_mm": 15.0,
+    "entry_constriction_mm": 36.0,
+    "crest_mm": 38.0,
+    "bell_start_mm": 98.0,
+    "slot_mm": 26.6,
+    "arc_center_z_mm": -126.87541005284568,
+    "tip_H_mm": 31.719362035177188,
+    "tip_V_mm": 126.73267197630085,
+    "min_analytic_area_step_mm2": 1.9692778155061887,
+    "min_V_slope_change": 6.677545425423648e-07,
+    "V_mouth_angle_deg": 43.137445250410885
+  }
+}

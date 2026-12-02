@@ -1,8 +1,13 @@
 # Directional sculpt, RX-style free-standing horn (continuous directional flare, throat relief, rounded return)
 
 - **Status:** navigation summary and lessons, 2026-11-28. **LABELED HYPOTHESIS / screening evidence only.**
-  - Not registered in the CLI dispatch; the `rows_bb_v1` digest blocker is still open.
-  - No production optimizer exposure. All solves are ideal-source, quarter-symmetry BEM.
+  - Historical 2026-11-28 status: not registered; no production optimizer exposure.
+  - **Local checkout correction 2026-11-30 (not release status):** V1/V2 registered for CMA; V2 has completed real screen runs.
+    V3 and V4 are registered; V3 geometry/mesh evidence is not acoustic validation.
+    V2/V3 have no registered BO closed-surface provider in the inspected working tree.
+    V4 has a provider and bounded pool evidence, but full study identity/replay/refit is
+    not established. V4 calibration was active at review; no acoustic verdict here.
+    All cited solves are ideal-source, quarter-symmetry BEM. See [targeted hardening](../../handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md).
   - Supersedes the "localized throat bump" reading of [throat_sculpt.md](throat_sculpt.md) for this lane.
 - **Product reference:** AudioHorn RX-Shape (RX34 envelope ≈ 416 × 290 × 207 mm, HF1440, 750 Hz crossover; RX28 ≈ 337 × 230 × 153 mm).
   - The vendor publishes no throat, return or rear geometry. We build an original horn, not a replica.
@@ -87,6 +92,12 @@
    - `min_self_approach_grid_proxy_mm` is not shell thickness.
 8. **Fixtures:** `preview.build(...)` returns 7 items; `info` is index 4.
 
+## HF16K continuation (2026-12-01)
+The 16 kHz extension of this lane (native signed-a0 Track B, V5gd X sections on H-major parents, V-rate coupling,
+throat delay/extension, driver interface) lives in `docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/07_HANDOFF_2026-12-01_PM.md`.
+Key lessons: realised waist width sets 12.7-16 kHz H (KH-024); deep V-wide waists add a 9.5-12 kHz event (KH-025);
+V opening rate moves all planes (KH-026); shape rules are diagnostics, not refusals (V5gd).
+
 ## Continuing the lane
 
 Program (owner brief, 2026-11-29): multi-parent mechanism study (E6, BLD-landscape, sculpted R-OSSE, compact CD, slow-flare, RX28), campaigns A–E, evidence ledger. See [plan](../../plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md) and [brief](../../research/typologies/rx_freestanding_2026-11-28/07_OWNER_PROGRAM_BRIEF_2026-11-29.md).
@@ -123,7 +134,7 @@ The procedure for the next waves is the [orchestrator runbook](../../research/ty
 | vocab pilot (11-29) | `runs/directional_sculpt_throat_bank_2026-11-29_wave_vocab` (10 v2-term arms; 7 promoted at gate 1) | 10/10 | −0.686 (aw60); 7 ≤ −0.17 → PROMOTE | **3 CANDIDATEs: `vw_aw60` (+7.9°, beam 56.0°), `vw_ff_m0p6_r45` (+4.6°, 55.1°), `vw_ff_p0p6_r0` (+3.9°, 55.8°)** — node-free, DI/axis pass; `vw_ff_p0p6_r45` fail G3; ext_mid/ext_body fail G3,G4 with a 10089 Hz node; STUDY fourfold rot-0 (V-inward) fail G3,G4 | aw60 (pending §5 convergence) | **angular width + fourfold decouple gain from beaming** — the v1 3-knob space could not; §5 L2 convergence + §7 packet before owner review |
 | cmaA2v2 (11-30) | `runs/directional_sculpt_throat_bank_2026-11-29_cmaA2v2` (8 = top 4 × 2 A2_v2 runs, 9-knob v2 box, σ0 0.117) | 8/8 | −0.567…−0.919; all PROMOTE | **8/8 CANDIDATEs, all §5-converged** (L2 deltas ≤ 0.1°/0.1 dB): best `cma_b5869a_e42/e44` **+11.6° gain, H beam 59.2–61.4° = wider than E6**; diagonal −0.7…−2.8 on every finalist, width 40–54°, fourfold 0.06–0.35; ext ≈ 0, z ≤ 44.5, no pinning | 8 converged (review pending) | the unlocked vocabulary inverts the gain-vs-beaming trade; DI cost 0.3–0.6 dB; addendum `docs/evidence/directional_sculpt_vocab_pilot_2026-11-29/cmaA2v2_addendum.md` |
 
-Production CMA (2026-11-29): `directional_throat_v1` is a registered family (`family_registry.py`). Campaign A smoke `runs/20261129T061809Z-screen-47791b` gave 4/4 ok, J 7.597 at the H_only start (production mesh EPW 8), ≈ 50 s/eval. Tranche 1 (`dt_A_tranche1_2026-11-29`, 3 × 40) is running. CMA→lane round trip is bit-identical (eval 0 = wave-1 `H_only_r10p5` mesh `7698c56f…`). Metric-BO task `dt_A_honly__home700_v11cd` is registered; it starts at ≥ 100 rows (runbook §13). Ledger: `docs/evidence/directional_sculpt_ledger/`.
+Production CMA (2026-11-29): `directional_throat_v1` is a registered family (`family_registry.py`). Campaign A smoke `runs/20261129T061809Z-screen-47791b` gave 4/4 ok, J 7.597 at the H_only start (production mesh EPW 8), ≈ 50 s/eval. Tranche 1 (`dt_A_tranche1_2026-11-29`, 3 × 40) was running at that historical checkpoint. CMA→lane round trip is bit-identical (eval 0 = wave-1 `H_only_r10p5` mesh `7698c56f…`). Metric-BO task `dt_A_honly__home700_v11cd` is registered; 100 compatible rows is an operational floor, not BO authorization (runbook §13). Ledger: `docs/evidence/directional_sculpt_ledger/`.
 
 ## Open items (in order)
 
@@ -131,6 +142,7 @@ Production CMA (2026-11-29): `directional_throat_v1` is a registered family (`fa
 2. Build a clean same-precursor long/short H pair (the current `long` changes 32–68 mm too), and a ± diagonal-compensation arm.
 3. Odd modes and a real driver source: the quarter model with an ideal piston cannot test them.
 4. Integration (owner/integrator):
-   - dispatch registration with a `rows_bb_v1` digest strategy;
+   - dispatch registration moved to the registry (2026-11-29); preserve the approved
+     rows_bb replay allow-list and finish capability-specific BO identity validation;
    - an HF screen identity (see `docs/plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md`);
    - full 3D shell clearance before fabrication.

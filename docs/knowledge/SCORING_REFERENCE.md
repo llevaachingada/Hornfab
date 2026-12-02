@@ -209,11 +209,12 @@ Resolved by `envelope_policy(brief)` (`config.py:309-322`), validated at `config
 per-dimension sanity ceiling remains (`config.py:267-269`). The policy (limits + mode +
 `max_utilization`) is folded into `EnvelopePolicy.policy_id` (`config.py:292-303`).
 
-**There is no soft size term in J.** The objective term sets contain no size, envelope, volume or
-footprint key (`objective/terms.py:21-24`; `scalar_v9.py:63-66`; `scalar_v11.py:53-59`). Envelope
-violations are pre-mesh `invalid_envelope` refusals, not a graded J term: the refusal is flat
-`PENALTY_INVALID` or graded by overshoot depending on `search.infeasible_penalty`
-(`search/evaluate.py:1144-1155`; grades defined at `objective/terms.py:104-115`).
+**Soft size cost exists since 2026-11-25.** The frozen acoustic scorer does not
+contain a size term; search/evaluate.py and objective/replay.py add the brief's
+optional soft cost after acoustic J. With size5, the cost is
+weight * (max(0, max(W/W0,H/H0,D/D0)-1)/tolerance)^2. The measured mesh dimensions
+are used. Product oversize is not a refusal; the resolved candidate ceiling and
+physical/resource limits still apply. See [SIZE_POLICY.md](SIZE_POLICY.md).
 
 `resample_strict` is a **search** policy, not a size term:
 
@@ -222,8 +223,8 @@ violations are pre-mesh `invalid_envelope` refusals, not a graded J term: the re
 - it replaces deterministic refusals drawn from the current CMA distribution (up to
   `RESAMPLE_CAP` per slot) and never reports a refusal penalty (`search/cma.py:65-75`).
 
-So: `enforce` decides whether the build box refuses; `max_utilization` shrinks an open box;
-`resample_strict` changes how refusals are handled; none of them adds a soft size cost to J.
+So: enforce and max_utilization set candidate admission; resample_strict handles refusals.
+Only envelope.soft_penalty adds the size cost to solved J.
 
 ## 6. Worked example — the favL 66 × 62 “80 × 50” case
 
@@ -321,5 +322,5 @@ Exact command, rescoring the favL run under the ±5 constancy brief:
 | Does v10/v11 need a ripple region? | Yes, required, no default (`scalar_v10.py:70-74`). |
 | Does v11 need a CD block? | Yes, required, no default (`scalar_v11.py:174-191`). |
 | Is `cd_lw` a beamwidth? | No: a listening-window level/distortion term in dB (`metrics/cd.py:229-255`). |
-| Is there a size term in J? | No (`objective/terms.py:21-24`; `scalar_v11.py:53-59`). |
+| Is there a size term in J? | Yes, opt-in post-acoustic cost (objective/size_penalty.py; search/evaluate.py; objective/replay.py). |
 | How do I re-score without a GPU? | `replay_run_dir` / `rescore_identity.py rescore` (§7). |

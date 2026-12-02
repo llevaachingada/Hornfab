@@ -1,0 +1,56 @@
+# Derived corrections: a value the knowledge layer DERIVED from an immutable artifact whose LABEL
+# does not match its computation.
+#
+# What this file is
+# ----------------
+# A correction is not a finding and not a claim. It records that the KEY a reader sees (for example
+# `min_re_z_from_900`) was computed over a different range than the key names, states the exact
+# predicate and its source line, and pins the artifact by path + sha256. Nothing here re-scores,
+# re-derives or edits an evidence folder: the artifact is immutable and is read, never written.
+#
+# Field contract
+# --------------
+#   id                        the historical field name, preserved VERBATIM (never renamed here)
+#   artifact                  {path, sha256, sha256_basis: raw|lf_normalized}
+#   computation               {path, line, predicate} — the predicate must appear on that line
+#   scan_floor_hz             the floor the computation actually applies
+#   realised_min_frequency_hz the first frequency of the saved grid that clears the floor
+#   label_says_hz             the frequency the field NAME advertises
+#   scope                     where the correction applies (family, band, mounting)
+#   target                    the claim/route whose reading this correction qualifies
+#   reason                    why the correction exists and what a reader must do with it
+#
+# Checked by `literature doctor` (layer="derived"): required fields, the computation line, the
+# predicate containing the floor, realised >= floor, label != floor, and the artifact sha256 on its
+# declared byte basis. HF/EOL normalisation is stated, never implied.
+
+schema: hornfab-derived-corrections-v1
+updated_on: 2026-12-01
+
+corrections:
+
+  - id: min_re_z_from_900
+    target: {kind: claim, id: KH-016}
+    artifact:
+      path: docs/evidence/cd_backbone_2026-11-25/results.json
+      sha256: 3d21e02919c0d45ac8ffedb859e97d143e1686a3724c1635f3ae7f58b4cec7e3
+      sha256_basis: lf_normalized
+    computation:
+      path: docs/evidence/cd_backbone_2026-11-25/analyze.py
+      line: 129
+      predicate: "re[f >= 880].min()"
+    scan_floor_hz: 880
+    realised_min_frequency_hz: 896.28
+    label_says_hz: 900
+    scope:
+      family: cd_wall_angle_backbone
+      band_hz: [880, 8000]
+      mounting: free_standing_quarter_model
+    reason: >
+      The field is named `min_re_z_from_900` and quoted that way in the bridge and the claim, but
+      the predicate scans from 880 Hz, and the saved verify grid's first frequency at or above
+      880 Hz is 896.28 Hz. The value is therefore the minimum over 896.28 Hz and up, not over
+      900 Hz and up. Read the number under its historical name but do not claim a 900 Hz floor,
+      and do not re-derive it: the saved grid is what was solved. The label/definition mismatch is
+      stated here instead of renaming the field, because renaming it in the artifact would edit
+      immutable evidence and break every stored reference.

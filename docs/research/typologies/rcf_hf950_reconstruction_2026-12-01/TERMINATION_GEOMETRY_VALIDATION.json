@@ -1,0 +1,126 @@
+{
+  "free_control": {
+    "status": "passed",
+    "bbox_mm": [
+      263.5659745110124,
+      270.0177519798318,
+      217.5000000000001
+    ],
+    "mouth_end_width_height_mm": [
+      263.39,
+      269.9999999999998
+    ],
+    "n_nodes": 2283,
+    "tags": [
+      1,
+      2
+    ],
+    "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\free_control\\mesh.msh",
+    "config": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\free_control\\config.yaml",
+    "mounting": null
+  },
+  "cab10": {
+    "status": "passed",
+    "bbox_mm": [
+      340.3505694195868,
+      651.4899014989081,
+      350.00000000000017
+    ],
+    "mouth_end_width_height_mm": [
+      265.64943058041325,
+      290.51009850109176
+    ],
+    "n_nodes": 7076,
+    "tags": [
+      1,
+      2,
+      3
+    ],
+    "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\cab10\\mesh.msh",
+    "config": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\cab10\\config.yaml",
+    "mounting": {
+      "type": "enclosure",
+      "depth_mm": 350.0,
+      "margins_mm": {
+        "l": 37.175284709793374,
+        "t": 25.0,
+        "r": 37.175284709793374,
+        "b": 334.48990149890824
+      },
+      "edge_mm": 18.0,
+      "plan": "rounded_rectangle"
+    }
+  },
+  "cab12": {
+    "status": "passed",
+    "bbox_mm": [
+      380.35056941958686,
+      731.4899014989084,
+      380.0000000000001
+    ],
+    "mouth_end_width_height_mm": [
+      265.64943058041325,
+      290.51009850109176
+    ],
+    "n_nodes": 8538,
+    "tags": [
+      1,
+      2,
+      3
+    ],
+    "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\cab12\\mesh.msh",
+    "config": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\cab12\\config.yaml",
+    "mounting": {
+      "type": "enclosure",
+      "depth_mm": 380.0,
+      "margins_mm": {
+        "l": 57.175284709793374,
+        "t": 25.0,
+        "r": 57.175284709793374,
+        "b": 414.48990149890824
+      },
+      "edge_mm": 18.0,
+      "plan": "rounded_rectangle"
+    }
+  },
+  "free_roll18": {
+    "status": "passed",
+    "bbox_mm": [
+      301.43401171843,
+      319.681545198627,
+      212.5007101017595
+    ],
+    "mouth_end_width_height_mm": [
+      296.8263451165767,
+      316.0487317780758
+    ],
+    "n_nodes": 3990,
+    "tags": [
+      1,
+      2
+    ],
+    "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\free_roll18\\mesh.msh",
+    "config": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\free_roll18\\config.yaml",
+    "mounting": null
+  },
+  "free_roll28": {
+    "status": "passed",
+    "bbox_mm": [
+      321.6248310137636,
+      336.2315896153775,
+      212.5003552865851
+    ],
+    "mouth_end_width_height_mm": [
+      314.1468531922655,
+      330.23686137640027
+    ],
+    "n_nodes": 4253,
+    "tags": [
+      1,
+      2
+    ],
+    "mesh": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\free_roll28\\mesh.msh",
+    "config": "runs\\rcf_hf950_reconstruction_2026-12-01\\termination_v1\\free_roll28\\config.yaml",
+    "mounting": null
+  }
+}

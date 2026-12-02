@@ -209,3 +209,297 @@ metrics:
     failure_mode: "f_valid = C/(epw*edge_len) is a mesh statement, not an accuracy guarantee"
     forbidden_equivalences: ["accuracy", "a universal EPW proof"]
     claims: [KH-014]
+
+  # --- Base score terms (2026-12-01 expansion). LINKAGE ONLY: registered names, not values.
+  # The line numbers below are code anchors for retrievers; they are not a second definition.
+
+  - symbol: cov
+    label: "Base coverage corridor/target error"
+    code:
+      path: hornlab_search/objective/terms.py
+      symbol: "cov_term (:49); registered in TERM_KEYS :22, WEIGHTED_KEYS :24, DEFAULT_WEIGHTS :30"
+    objective_versions: [1, 2, 3, 4, 5, 7]
+    role: weighted_objective_term
+    inputs: [per-frequency H/V widths, coverage target block]
+    units: deg (width error), normalised into J
+    failure_mode: >
+      NaN fill when the band holds no usable width. v6 scores cov_pat instead; v9+ score cov_profile
+      and the optional constancy term; v8 carries a copy but is not a registered version.
+    forbidden_equivalences:
+      - "cov == coverage_h_deg (the width that was realised)"
+      - "cov == cd_lw_db"
+    claims: [KH-011]
+
+  - symbol: cov_profile
+    label: "v9+ coverage profile error (H + weighted V)"
+    code:
+      path: hornlab_search/objective/scalar_v9.py
+      symbol: "_cov_profile_term (:455); V9_BASE_WEIGHTED_KEYS :63; V9_WEIGHTED_KEYS :64"
+    objective_versions: [9, 10, 11]
+    role: weighted_objective_term
+    inputs: [per-frequency H/V widths, coverage profile target, cov_v_weight]
+    units: deg (per-plane cost), normalised into J
+    failure_mode: "mean_H(cost) + cov_v_weight * mean_V(cost) over one cov_profile tolerance; NaN fill per version rules"
+    forbidden_equivalences:
+      - "cov_profile == cov (the pre-v9 base term)"
+      - "cov_profile == a single-frequency width target"
+      - "cov_profile == cd_nacc or cd_lw_db"
+    claims: [KH-011]
+
+  - symbol: constancy
+    label: "Opt-in plane constancy (flatness at the chosen angle)"
+    code:
+      path: hornlab_search/objective/scalar_v9.py
+      symbol: "_plane_constancy_cost (:583-620); V9_OPTIONAL_WEIGHTED_KEYS :66; _validate_constancy :212"
+    objective_versions: [9, 10, 11]
+    role: weighted_objective_term
+    inputs: [H/V widths at the chosen angle over frequency, cov_v_weight]
+    units: dimensionless cost, normalised into J
+    failure_mode: "opt-in: it is absent from the weighted set unless the brief declares it, so it cannot move J by existing"
+    forbidden_equivalences:
+      - "constancy == on-axis flatness"
+      - "constancy == cov_profile"
+    claims: []
+
+  - symbol: flat
+    label: "On-axis flatness (base term)"
+    code:
+      path: hornlab_search/objective/terms.py
+      symbol: "flat_term (:82); TERM_KEYS :22, WEIGHTED_KEYS :24"
+    objective_versions: [1, 2, 3, 4, 5, 6, 7]
+    role: weighted_objective_term
+    inputs: [on-axis response over the scored band]
+    units: dB
+    failure_mode: "NaN fill with no usable in-band samples; v9+ replace it with the profile flatness plus optional flat_cv"
+    forbidden_equivalences:
+      - "flat == cd_lw_db (windowed CD uniformity)"
+      - "flat == flat_cv (constant-velocity variant)"
+    claims: []
+
+  - symbol: flat_cv
+    label: "Constant-velocity on-axis flatness"
+    code:
+      path: hornlab_search/objective/scalar_v7.py
+      symbol: "_flat_cv_term (:377); V7_EXTRA_WEIGHTED_KEYS :79; imported by scalar_v9.py:52"
+    objective_versions: [7, 9, 10, 11]
+    role: weighted_objective_term
+    inputs: [constant-velocity on-axis response over the low band]
+    units: dB
+    failure_mode: "inert at the version default (a brief must raise it before it can move J); requires the velocity-referenced curve"
+    forbidden_equivalences:
+      - "flat_cv == flat"
+      - "flat_cv == a measured diaphragm velocity"
+    claims: []
+
+  - symbol: di
+    label: "Directivity-index target error"
+    code:
+      path: hornlab_search/objective/terms.py
+      symbol: "di_term (:67); di_target (:62)"
+    objective_versions: [1, 2, 3, 4, 5, 7]
+    role: weighted_objective_term
+    inputs: [di_db over the band, di target]
+    units: dB
+    failure_mode: "NaN fill when di_db is missing; v6 uses di_rise, v9+ use di_roughness"
+    forbidden_equivalences:
+      - "di == cd_di_std_db (log-frequency spread)"
+      - "di == a measured directivity index when di_source is cuts_estimate"
+    claims: []
+
+  - symbol: dislope
+    label: "Directivity-index slope error"
+    code:
+      path: hornlab_search/objective/terms.py
+      symbol: "dislope_term (:73)"
+    objective_versions: [1, 2, 3, 4, 5, 7]
+    role: weighted_objective_term
+    inputs: [freqs_hz, di_db, di target slope]
+    units: dB/oct
+    failure_mode: "NaN fill with fewer than two usable in-band points"
+    forbidden_equivalences:
+      - "dislope == cd_di_std_db"
+      - "dislope == di"
+    claims: []
+
+  - symbol: diag
+    label: "Diagonal-plane (45/135 deg) beamwidth error against the round reference"
+    code:
+      path: hornlab_search/objective/scalar_v4.py
+      symbol: "_diag_term (:198); computed at :250; V4_EXTRA_KEYS :58; V4_DEFAULT_WEIGHTS :62; also scalar_v6.py:319 and scalar_v7.py:625"
+    objective_versions: [4, 5, 6, 7]
+    role: diagnostic_reported
+    inputs: [balloon directions, balloon SPL, on-axis cut, coverage H/V target]
+    units: deg (squared error), normalised
+    failure_mode: "needs a balloon: without balloon directions/SPL it fills NAN_TERM_FILL. A diagnostic by owner decision - computed and stored, not scored at the version default."
+    forbidden_equivalences:
+      - "diag == a scored objective term"
+      - "diag == distd"
+    claims: []
+
+  - symbol: distd
+    label: "Reserved diagnostic key (stored as a zero placeholder)"
+    code:
+      path: hornlab_search/objective/scalar_v4.py
+      symbol: "V4_EXTRA_KEYS (:58) and the zero fill at :151-152; scalar_v7.py:239 does the same"
+    objective_versions: [4, 5, 6, 7]
+    role: diagnostic_reported
+    inputs: []
+    units: dimensionless
+    failure_mode: >
+      NOT IMPLEMENTED: every version that carries the key writes it as a zero placeholder, so a
+      non-zero distd cannot come from this code. It must not be described as a diagnostic that ran.
+    forbidden_equivalences:
+      - "distd == diag"
+      - "distd == cd_di_std_db"
+      - "a stored distd value == a computed measurement"
+    claims: []
+
+  - symbol: cov_pat
+    label: "v6 pattern coverage term"
+    code:
+      path: hornlab_search/objective/scalar_v6.py
+      symbol: "_cov_pat_term (:241); V6_WEIGHTED_KEYS :34"
+    objective_versions: [6]
+    role: weighted_objective_term
+    inputs: [per-frequency H/V pattern widths, coverage target]
+    units: deg (pattern error)
+    failure_mode: "v6 only; v7 returns to cov, v9+ use cov_profile/constancy"
+    forbidden_equivalences:
+      - "cov_pat == cov"
+      - "cov_pat == a measured pattern"
+    claims: []
+
+  - symbol: di_rise
+    label: "v6 DI rise term"
+    code:
+      path: hornlab_search/objective/scalar_v6.py
+      symbol: "_di_rise_term (:265); V6_WEIGHTED_KEYS :34"
+    objective_versions: [6]
+    role: weighted_objective_term
+    inputs: [freqs_hz, di_db, di target]
+    units: dB
+    failure_mode: "v6 only; the v9+ replacement is di_roughness"
+    forbidden_equivalences:
+      - "di_rise == di"
+      - "di_rise == a physical directivity rise"
+    claims: []
+
+  - symbol: cov_narrow_ratio
+    label: "Policy: narrow-region coverage scaling"
+    code:
+      path: hornlab_search/objective/scalar_v9.py
+      symbol: "V9Params.cov_narrow_ratio (:100); validation :154-157"
+    objective_versions: [9, 10, 11]
+    role: policy
+    inputs: [narrow-band width, wide-band width]
+    units: dimensionless ratio
+    failure_mode: "a policy knob on the coverage cost, not a term of its own; not a measurement"
+    forbidden_equivalences:
+      - "cov_narrow_ratio == a measured width ratio"
+      - "cov_narrow_ratio == a weight on cov_profile"
+    claims: []
+
+  - symbol: cov_below_f0
+    label: "Policy: how samples below the plane onset are treated"
+    code:
+      path: hornlab_search/objective/scalar_v9.py
+      symbol: "V9Params.cov_below_f0 (:101); _COV_BELOW_F0 :80; validation :158-160"
+    objective_versions: [9, 10, 11]
+    role: policy
+    inputs: [band mask, plane onset frequency]
+    units: "enum {mask, one_sided}"
+    failure_mode: "a bookkeeping policy for the scored-frequency count; it changes which samples are scored, not how they are scored"
+    forbidden_equivalences:
+      - "cov_below_f0 == a band definition change"
+      - "cov_below_f0 == a physical onset"
+    claims: []
+
+  - symbol: cov_v_weight
+    label: "Policy: V-plane weight inside the coverage profile"
+    code:
+      path: hornlab_search/objective/scalar_v9.py
+      symbol: "V9Params.cov_v_weight (:100); validation :164-167; used at :620"
+    objective_versions: [9, 10, 11]
+    role: policy
+    inputs: [V-plane cost, H-plane cost]
+    units: dimensionless factor on the V cost
+    failure_mode: "an owner policy factor, not an acoustic measurement; changing it changes the axis balance of the same geometry"
+    forbidden_equivalences:
+      - "cov_v_weight == a measured V/H balance"
+      - "cov_v_weight == a weight of the objective term itself"
+    claims: []
+
+  - symbol: hf_floor
+    label: "Opt-in explicit HF width floor"
+    code:
+      path: hornlab_search/objective/scalar_v9.py
+      symbol: "_validate_hf_floor (:245-270); V9_OPTIONAL_WEIGHTED_KEYS :66; _HF_FLOOR_KEYS :83"
+    objective_versions: [9, 10, 11]
+    role: weighted_objective_term
+    inputs: [high-band H/V widths, declared floor mapping with its own tolerance]
+    units: deg (width floor), normalised into J
+    failure_mode: "opt-in and independently weighted: it joins the weighted set only when the brief declares it, with its own keys and tolerance"
+    forbidden_equivalences:
+      - "hf_floor == coverage_h_deg"
+      - "hf_floor == the pre-v9 coverage term"
+    claims: []
+
+  - symbol: lw_resid
+    label: "MEH listening-window residual"
+    code:
+      path: hornlab_search/objective/scalar_meh.py
+      symbol: "lw_resid_term (:287); MEH_EXTRA_KEYS :72; MEH_WEIGHTED_KEYS :74"
+    objective_versions: [5]
+    role: weighted_objective_term
+    inputs: [meh_ctx listening-window arrays, synthesised system response]
+    units: dB
+    failure_mode: "v5 only; needs a synthesised MEH response, so it is not computable from cuts alone"
+    forbidden_equivalences:
+      - "lw_resid == cd_lw_db"
+      - "lw_resid == a measured listening window"
+    claims: []
+
+  - symbol: notch
+    label: "MEH notch penalty"
+    code:
+      path: hornlab_search/objective/scalar_meh.py
+      symbol: "notch_term (:310); MEH_EXTRA_KEYS :72"
+    objective_versions: [5]
+    role: weighted_objective_term
+    inputs: [meh_ctx synthesised response, notch definition]
+    units: dB
+    failure_mode: "v5 only; requires the synthesised MEH context"
+    forbidden_equivalences:
+      - "notch == port_reflection_diagnostic"
+      - "notch == xo_lob"
+    claims: []
+
+  - symbol: headroom
+    label: "MEH headroom term"
+    code:
+      path: hornlab_search/objective/scalar_meh.py
+      symbol: "headroom_term (:470); MEH_EXTRA_KEYS :72"
+    objective_versions: [5]
+    role: weighted_objective_term
+    inputs: [meh_ctx headroom budget, synthesised response]
+    units: dB
+    failure_mode: "v5 only; a linear BEM solve cannot establish a nonlinear maximum-output limit, so this is a budget term inside the study, not a measured SPL ceiling"
+    forbidden_equivalences:
+      - "headroom == a measured maximum SPL or AES75 level"
+      - "headroom == a distortion measurement"
+    claims: []
+
+  - symbol: cd_status_code
+    label: "v11 CD status flag (report only)"
+    code:
+      path: hornlab_search/objective/scalar_v11.py
+      symbol: "CD_STATUS_BALLOON / CD_STATUS_CUTS_FALLBACK / CD_STATUS_UNMEASURABLE / CD_STATUS_CODES (:61-66)"
+    objective_versions: [11]
+    role: diagnostic_reported
+    inputs: [metrics.cd.cd_status]
+    units: "enum code {balloon, cuts_fallback, unmeasurable}"
+    failure_mode: "report-only provenance flag for the CD terms; it is never a score, and a cuts_fallback code means the CD numbers are an estimate that must be labelled"
+    forbidden_equivalences:
+      - "cd_status_code == a CD score"
+      - "cuts_fallback == balloon"
+    claims: [KH-005]

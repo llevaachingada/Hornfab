@@ -45,17 +45,37 @@ acoustics on your GPU, scores how close it gets, and evolves better shapes overn
 It is a search layer over the HornLab packages (geometry/meshing and the GPU and CPU boundary-element
 solvers); it never re-implements a solver or mesher. License: **AGPL-3.0-or-later**.
 
+## Start here (collaborators)
+
+The default GitHub branch is `main`. Pull it with `git pull --ff-only origin main`
+after checking that your checkout is clean and on `main`. Do not reset or overwrite
+local work to update. Active development branches can contain unfinished experiments;
+a published commit is not automatically a validated release.
+
+- [Start here](docs/START_HERE.md): current documentation and tool routing.
+- [Active state](docs/ACTIVE_STATE.md): dated project status; verify against Git and live tools.
+- [Scoring reference](docs/knowledge/SCORING_REFERENCE.md): objective versions, coverage and replay.
+- [Data download runbook](docs/guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md):
+  historical snapshot instructions; confirm the current manifest before downloading.
+
 ## Install
 
 ```powershell
+# From the repository root; create the environment only if missing.
+if (-not (Test-Path .venv\Scripts\python.exe)) { py -3.12 -m venv .venv }
 .\.venv\Scripts\python.exe -m pip install -e ".[dev,crosscheck]"
+.\.venv\Scripts\hornlab-search.exe --help
 ```
 
 Requires Python `>=3.11,<3.14`, a recent NVIDIA driver (the CUDA runtime is provisioned
 automatically), and Julia 1.12 via juliaup. See `TOOLCHAIN.md` for the pinned dependency SHAs and
 measured machine numbers.
 
-## Status (2026-10-26, pre-beta)
+## Historical status (2026-10-26, pre-beta)
+
+The following is retained as historical evidence, not current feature coverage, defaults or
+hardware limits. See the current routing above; newer system, Bayesian and scoring work
+must be evaluated using its own evidence and validation status.
 
 - **Solver verified** on the GPU (2026-10-22): GPU tests 18/18; analytic pulsating sphere within
   0.020 dB; GPU (`beat_cuda`) vs CPU (`bempp_cpu`) cross-check within 0.039 dB.
@@ -83,7 +103,7 @@ measured machine numbers.
   (`runs/nights/<night>.yaml`, not committed) and runs its jobs strictly sequentially — one GPU
   job at a time, per-job hygiene, timeouts and a `summary.jsonl`. The runs and their leaderboards
   appear in the GUI automatically.
-- **Beta readiness pass** in progress (`docs/HANDOFF_BETA.md`); results go to
+- **Beta readiness pass** in progress (`docs/archive/2026-10/HANDOFF_BETA.md`); results go to
   `docs/evidence/BETA_READINESS.md`.
 
 Known limits: free-standing horn, no baffle, room or enclosure; rigid lossless walls, no air
@@ -119,12 +139,16 @@ resonances.
 Only one GPU job runs at a time: a second GPU command fails fast with `GPU busy: ...`.
 Overnight batches go through `tools/run_campaign_night.py --night runs\nights\<night>.yaml` (same
 rule — jobs run sequentially, with per-job hygiene, timeouts and a `summary.jsonl`).
-New users start at `docs/BETA_QUICKSTART.md`.
+New users start at [the beta quickstart](docs/guides/BETA_QUICKSTART.md) (historical workflow;
+check current briefs and limits before running a solve).
 
-## The one artifact to back up
+## Software and simulation data are separate
 
-`dataset/` is gitignored but precious: it is the only artifact here that costs GPU-hours to
-regenerate, and it is the entire prerequisite for phase 2. **Back up `dataset/`.**
+Git carries source and curated evidence. Raw simulation data is not delivered by a Git pull.
+Preserve `dataset/`, `dataset_cpu/`, `cache/solve/`, `cache_cpu/`, `runs/` and
+`system_runs/` as applicable. Do not overwrite live run folders or delete caches to update.
+See the [data runbook](docs/guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md) and verify the
+snapshot manifest and included groups. The upload default does not include the solve cache.
 
 ## Docs
 
@@ -135,4 +159,5 @@ regenerate, and it is the entire prerequisite for phase 2. **Back up `dataset/`.
   the YAMLs (every knob's meaning, hard limits, per-typology seed and search range). Regenerate with
   `tools/gen_param_catalog.py --write`; `--check` fails on drift.
 - `docs/evidence/` — measured runs, one dated document per pass; `docs/evidence/README.md` indexes them.
-- `docs/BETA_QUICKSTART.md` — first loop for beta testers; `docs/TYPOLOGY_PLAN.md` — typologies and briefs.
+- [Beta quickstart](docs/guides/BETA_QUICKSTART.md): historical first loop for beta testers;
+  [family laws](docs/knowledge/FAMILY_LAWS.md) and [scoring reference](docs/knowledge/SCORING_REFERENCE.md): current guidance.
