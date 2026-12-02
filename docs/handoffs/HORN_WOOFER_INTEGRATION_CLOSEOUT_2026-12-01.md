@@ -106,9 +106,23 @@ Tests: **254 passed** across the 12 HW/system files.
 
 ## 4. What is still wrong, honestly
 
-1. **`score.py::flag_off_axis_cancellation` still has the sign/selection defect.** Lane B may not edit
-   production scoring; the exact hunk is in `NOTES_FOR_SENIOR.md`. The study layer uses its own audited
-   detector, so the v2 reports are unaffected — but anything reading the production flag is not.
+1. **FIXED 2026-12-02 (parent) — `score.py::flag_off_axis_cancellation` sign/selection defect.**
+   Lane B's recorded hunk could not be applied verbatim: its per-direction band-mean
+   renormalisation contradicts the function's documented on-axis-relative semantics and would fail
+   the existing SYS-18 tests (a band 12 dB below the on-axis level is a dip relative to on-axis,
+   not to itself). The production contract is kept and the audited defect is fixed in that
+   convention: per-direction drops are clamped at 0 dB (`max(0, on_level - min)`), so a direction
+   ABOVE the on-axis mean can never be reported as a negative "drop" nor out-rank a real dip;
+   `worst_direction` is null unless a positive drop exists; a crossover band with fewer than five
+   stored samples returns `SCREEN_ONLY` (`NULL_DETECTOR_SPARSE_IN_WINDOW`, `proves_absence: false`);
+   every result states `drop_convention`. Lane B's study layer keeps its own audited detector, so
+   the v2 reports are unchanged. Regression tests: a coverage gain must not become a negative drop,
+   the deepest direction must win, a 2-sample window must refuse the claim.
+   Evidence: `.venv\Scripts\python.exe -m pytest tests/system/test_score.py tests/system/test_combine.py -p no:cacheprovider`
+   -> `28 passed in 0.27s`, exit 0; full `tests/system` -> exit 0.
+   Residual (unchanged, pre-existing): `render_report` still counts `SCREEN_ONLY` as winner-eligible,
+   so a sparse-window row can be a sole winner; making SCREEN_ONLY ineligible is an owner/contract
+   decision, not part of this fix.
 2. **The library default grid is still polarity `+1` only and 3 delay steps.** The reporter scans both
    polarities and reports `delay_resolution`, but the library default could not change without editing
    an existing test that asserts 465 points. Do not read a v2 `best_point` as "the alignment".
@@ -157,7 +171,7 @@ Tests: **254 passed** across the 12 HW/system files.
 
 | # | action | owner | why first |
 |---|---|---|---|
-| 1 | Fix `score.py::flag_off_axis_cancellation` with Lane B's recorded hunk and re-run its tests | parent | the one place a known-wrong metric still reaches production |
+| 1 | ~~Fix `score.py::flag_off_axis_cancellation`~~ -> DONE 2026-12-02 (clamped on-axis-relative drops + sparse refusal; 28 passed) | parent | the one place a known-wrong metric still reaches production |
 | 2 | Add `candidate_id`/`screen_id` to the stage argv/manifest | parent + owner | makes the workflow ladder honest; no science risk |
 | 3 | Real `REAL_DRIVER_INFORMED` record for one 1-inch driver (measured or documented model), then the scenario-sensitivity envelope on that case | owner decision | unlocks absolute SPL and any "is it flat" claim |
 | 4 | Installed-horn identity field (design hash/asset id in the BL manifest or `SourceBasis`) | parent | turns the fixed-path demo into a checkable record |

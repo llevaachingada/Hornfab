@@ -223,3 +223,51 @@ def test_sys18_requires_a_frequency_axis_for_a_band_claim() -> None:
     responses, _ = _detector_inputs(-12.0)
     with pytest.raises(C.SchemaError, match="freqs_hz"):
         score.flag_off_axis_cancellation(responses, xo_hz=1000.0)
+
+
+def test_sys18_does_not_report_a_coverage_gain_as_a_negative_drop() -> None:
+    # Recorded defect (P0-7): with a negative on-axis band level, directions ABOVE the
+    # on-axis mean produced negative "dips" and max() reported the shallowest direction.
+    freqs = np.geomspace(200.0, 5000.0, 400)
+    in_band = (freqs >= 1000.0 * 2.0 ** -0.5) & (freqs <= 1000.0 * 2.0 ** 0.5)
+    on_axis = np.full_like(freqs, -20.0)
+    louder_a = np.where(in_band, -15.5, -20.0)
+    louder_b = np.where(in_band, -16.5, -20.0)
+    result = score.flag_off_axis_cancellation(
+        {"on_axis": on_axis, "v+30": louder_a, "v-30": louder_b},
+        freqs_hz=freqs, xo_hz=1000.0)
+    assert result["status"] == "PASS"
+    assert result["worst_drop_db"] == 0.0
+    assert result["worst_direction"] is None
+    assert result["dips"] == {"v+30": 0.0, "v-30": 0.0}
+    assert result["drop_convention"].startswith("positive dB")
+
+
+def test_sys18_ranks_the_deepest_direction_and_ignores_coverage_gain() -> None:
+    freqs = np.geomspace(200.0, 5000.0, 400)
+    in_band = (freqs >= 1000.0 * 2.0 ** -0.5) & (freqs <= 1000.0 * 2.0 ** 0.5)
+    on_axis = np.zeros_like(freqs)
+    gain = np.where(in_band, 3.0, 0.0)
+    drop = np.where(in_band, -9.0, 0.0)
+    result = score.flag_off_axis_cancellation(
+        {"on_axis": on_axis, "v+30": gain, "v-30": drop}, freqs_hz=freqs, xo_hz=1000.0)
+    assert result["status"] == "FAIL: vertical/oblique null"
+    assert result["worst_direction"] == "v-30"
+    assert result["worst_drop_db"] == pytest.approx(9.0, abs=1e-9)
+    assert result["dips"]["v+30"] == 0.0
+
+
+def test_sys18_refuses_a_sparse_crossover_window() -> None:
+    # dedea434 carried 4 stored samples in the crossover window: no FAIL/PASS is possible.
+    freqs = np.array([500.0, 900.0, 1200.0, 2000.0])
+    on_axis = np.zeros_like(freqs)
+    off_axis = np.full_like(freqs, -12.0)
+    result = score.flag_off_axis_cancellation(
+        {"on_axis": on_axis, "v+30": off_axis, "v-30": off_axis},
+        freqs_hz=freqs, xo_hz=1000.0)
+    assert result["status"] == "SCREEN_ONLY"
+    assert result["sparse"] is True
+    assert result["token"] == "NULL_DETECTOR_SPARSE_IN_WINDOW"
+    assert result["proves_absence"] is False
+    assert result["dips"] == {}
+    assert result["worst_direction"] is None

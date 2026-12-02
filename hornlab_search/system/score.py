@@ -461,6 +461,11 @@ def flag_off_axis_cancellation(
     every non-on-axis key is used. ``freqs_hz`` + ``xo_hz`` select the crossover octave
     ``xo_hz * 2**(+-octave_halfwidth)``; without ``xo_hz`` the whole array is inspected.
 
+    Drop convention: a direction's drop is its crossover-band minimum below the ON-AXIS band
+    mean, clamped at 0 dB (a direction that sits above the on-axis level has no drop). Only
+    positive drops can be reported as ``worst_direction``; a sparse band (<5 stored samples)
+    returns SCREEN_ONLY because it can neither show nor exclude a narrow null.
+
     Returns a JSON-friendly dict with ``status``, ``axis='crossover_physics'``, the worst drop
     and the per-direction drops. No phase is invented; this is a magnitude-only detector.
     """
@@ -496,11 +501,27 @@ def flag_off_axis_cancellation(
         band_hz = [float(np.nanmin(freqs)) if freqs is not None else 0.0,
                    float(np.nanmax(freqs)) if freqs is not None else float(n - 1)]
 
+    drop_convention = ("positive dB = that direction's crossover-band minimum below the "
+                       "on-axis band mean, clamped at 0")
     if not np.any(mask):
         return {"status": "SCREEN_ONLY", "axis": "crossover_physics",
                 "detail": "no samples inside the requested crossover band",
                 "band_hz": band_hz, "worst_drop_db": 0.0, "worst_direction": None,
-                "on_axis_ripple_db": None, "dips": {}}
+                "on_axis_ripple_db": None, "dips": {}, "sparse": True,
+                "token": "NULL_DETECTOR_SPARSE_IN_WINDOW", "proves_absence": False,
+                "drop_convention": drop_convention}
+
+    band_samples = int(np.count_nonzero(mask))
+    if band_samples < 5:
+        where = ("inside the crossover band "
+                 f"{band_hz[0]:.3f}-{band_hz[1]:.3f} Hz") if freqs is not None else "in the response"
+        return {"status": "SCREEN_ONLY", "axis": "crossover_physics",
+                "detail": (f"{band_samples} stored sample(s) {where}; a sparse window can "
+                           "neither show nor exclude a narrow null"),
+                "band_hz": band_hz, "worst_drop_db": 0.0, "worst_direction": None,
+                "on_axis_ripple_db": None, "dips": {}, "sparse": True,
+                "token": "NULL_DETECTOR_SPARSE_IN_WINDOW", "proves_absence": False,
+                "drop_convention": drop_convention}
 
     on_values = arrays[on_key][mask]
     on_finite = on_values[np.isfinite(on_values)]
@@ -508,7 +529,8 @@ def flag_off_axis_cancellation(
         return {"status": "SCREEN_ONLY", "axis": "crossover_physics",
                 "detail": "too few finite on-axis samples to judge smoothness",
                 "band_hz": band_hz, "worst_drop_db": 0.0, "worst_direction": None,
-                "on_axis_ripple_db": None, "dips": {}}
+                "on_axis_ripple_db": None, "dips": {},
+                "proves_absence": False, "drop_convention": drop_convention}
 
     on_ripple = float(np.max(on_finite) - np.min(on_finite))
     on_level = float(np.mean(on_finite))
@@ -517,7 +539,8 @@ def flag_off_axis_cancellation(
                 "detail": (f"on-axis ripple {on_ripple:.3f} dB exceeds smoothness "
                            f"{float(smoothness_db):.3f} dB; null detector not applicable"),
                 "band_hz": band_hz, "worst_drop_db": 0.0, "worst_direction": None,
-                "on_axis_ripple_db": on_ripple, "dips": {}}
+                "on_axis_ripple_db": on_ripple, "dips": {},
+                "proves_absence": False, "drop_convention": drop_convention}
 
     if off_axis_keys is not None:
         keys = [k for k in (str(k) for k in off_axis_keys) if k in arrays and k != on_key]
@@ -533,18 +556,24 @@ def flag_off_axis_cancellation(
         finite = values[np.isfinite(values)]
         if finite.size == 0:
             continue
-        dips[key] = float(on_level - np.min(finite))
+        # Clamp at 0: a direction above the on-axis band mean has no drop, and must never
+        # out-rank a real dip (nor be reported as a negative "drop").
+        dips[key] = float(max(0.0, on_level - float(np.min(finite))))
 
     worst_key = max(dips, key=lambda k: dips[k]) if dips else None
     worst_drop = float(dips[worst_key]) if worst_key is not None else 0.0
+    if worst_key is not None and worst_drop <= 0.0:
+        worst_key = None
     if worst_key is not None and worst_drop > float(dip_db):
         detail = (f"on-axis smooth (ripple {on_ripple:.3f} dB) but {worst_key} dips "
                   f"{worst_drop:.3f} dB > {float(dip_db):.3f} dB in the crossover band")
         return {"status": "FAIL: vertical/oblique null", "axis": "crossover_physics",
                 "detail": detail, "band_hz": band_hz, "worst_drop_db": worst_drop,
-                "worst_direction": worst_key, "on_axis_ripple_db": on_ripple, "dips": dips}
+                "worst_direction": worst_key, "on_axis_ripple_db": on_ripple, "dips": dips,
+                "proves_absence": False, "drop_convention": drop_convention}
 
     return {"status": "PASS", "axis": "crossover_physics",
             "detail": "no off-axis dip exceeds the threshold in the crossover band",
             "band_hz": band_hz, "worst_drop_db": worst_drop,
-            "worst_direction": worst_key, "on_axis_ripple_db": on_ripple, "dips": dips}
+            "worst_direction": worst_key, "on_axis_ripple_db": on_ripple, "dips": dips,
+            "proves_absence": False, "drop_convention": drop_convention}
