@@ -1037,6 +1037,13 @@ def _load_pool(pool_arg, source_spec, config_path, *, root, seed=0,
         from hornlab_search.config import load_config
         from hornlab_search.design.space import DesignSpace
         cfg = load_config(config_path)
+        from hornlab_search.bo import surface_contract
+        from hornlab_search.design.generators import rolled_family
+        gen = cfg.generator or {}
+        if "rows" in gen and not (surface_contract.supports(gen) or rolled_family.is_family_spec(gen)):
+            raise Unavailable("generated rows family has no BO surface capability")
+        if surface_contract.supports(gen) and (cfg.mounting is not None or gen.get("span", "quarter") != "quarter"):
+            raise Unavailable("registered closed-surface BO capability requires unmounted quarter geometry")
         space = DesignSpace.from_config(cfg)
         if trusted_family:
             return build_candidate_pool(space, _task_encoding(space), cfg, seed=int(seed),
@@ -1417,7 +1424,9 @@ def build_proposal(service, study_id, *, root, policy=None, seed=None, idempoten
     pool_error = None
     try:
         from hornlab_search.design.generators import rolled_family
-        is_family = rolled_family.is_family_spec(getattr(space, "gen", None))
+        from hornlab_search.bo import surface_contract
+        is_family = (rolled_family.is_family_spec(getattr(space, "gen", None))
+                     or surface_contract.supports(getattr(space, "gen", None)))
         region = envelope_policy(cfg.brief)
         source = effective.get("source") or {}
         external_pool = pool is not None or source.get("pool_json") is not None

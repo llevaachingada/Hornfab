@@ -39,8 +39,13 @@ convergence:
 seed_groups:
   # - id: core_law_v4_seeds      # g1+g2: same brief, seeds 1030/1031 (g2 pending)
   #   seeds: ["<FILL_g1_run_dir>", "<FILL_g2_run_dir>"]
-  - id: v6_seeds                 # g6+c2 now; g7 adds the third v6 seed when it finishes
-    seeds: ["20261112T113047Z-screen-24053e", "20261112T144510Z-screen-00cf9c"]
+  # v6_seeds removed 2026-11-28: the two runs are NOT one task/scoring identity — the analysis
+  # refuses them with `task_config_hash_mismatch` (054ce9e0b9ae = run-local config snapshot vs
+  # e6607fb01fc4 = examples/typologies/lecleach_rollback.yaml), so this section was always an
+  # error and the day_2026-11-12 report published incomplete. A seed group needs >=2 runs of the
+  # SAME task config; v6 work is retired (score_identities status: legacy), so it is not rebuilt.
+  # - id: v6_seeds               # g6+c2; NOT a valid group, see above
+  #   seeds: ["20261112T113047Z-screen-24053e", "20261112T144510Z-screen-00cf9c"]
   # atlas resumes mix briefs/families -> A.2 refuses; not a seed group.
 
 sensitivity:

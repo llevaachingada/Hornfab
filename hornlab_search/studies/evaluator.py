@@ -132,7 +132,7 @@ def load_metric_dataset_record(store, position, result, *, run_id, version):
                   "physical_solve_id": physical_solve_id(*full_key)}
 
 
-def bind_metric_record_identity(meta, result, *, expected, encoding, bounds_hash):
+def bind_metric_record_identity(meta, result, *, expected, encoding, bounds_hash, config=None):
     """Validate task and active-space identity before a measured row can enter a refit."""
     from hornlab_search.bo.metric_training import bounds_identity
     from hornlab_search.dataset.catalog_identity import catalog_identity_from_record
@@ -152,7 +152,15 @@ def bind_metric_record_identity(meta, result, *, expected, encoding, bounds_hash
     if (measured.shape != proposed.shape or not np.isfinite(proposed).all()
             or np.max(np.abs(measured - proposed)) > 1e-6):
         raise ValueError("metric_proposal_projection_mismatch")
-    return {**expected, "bounds_hash": bounds_hash, "active_keys": list(encoding.active_keys)}
+    identity = {**expected, "bounds_hash": bounds_hash, "active_keys": list(encoding.active_keys)}
+    from hornlab_search.bo import surface_contract
+    if surface_contract.requires_identity(design.params):
+        if result.get("surface_contract") != surface_contract.SCHEMA or config is None:
+            raise ValueError("metric_closed_surface_proof_missing")
+        identity.update(surface_contract=surface_contract.SCHEMA,
+            geometry_hash=surface_contract.verified_hash(design, config,
+                claimed=result.get("geometry_hash"), require_claim=True))
+    return identity
 
 
 def _engine_available() -> bool:
@@ -167,7 +175,12 @@ def _family_geometry_hash(candidate):
     if not isinstance(grid, dict):
         return None
     from hornlab_search.design.generators.rolled_family import is_family_spec
+    from hornlab_search.bo import surface_contract
     value = candidate.get("geometry_hash")
+    if surface_contract.supports(grid):
+        if not surface_contract.valid_hash(value):
+            raise ContractError("closed-surface identity missing or malformed")
+        return value
     return value if is_family_spec(grid) and isinstance(value, str) and value else None
 
 
@@ -321,6 +334,16 @@ class PipelineStudyEvaluator:
             "checks": dict(raw.get("checks") or {}),
             "descriptors": dict(raw.get("descriptors") or {}),
         }
+        from hornlab_search.bo import surface_contract
+        closed_task = surface_contract.supports(getattr(self.config, "generator", None))
+        if closed_task and not surface_contract.requires_identity(candidate["params"]):
+            raise ContractError("closed-surface task proposal lacks a registered recipe")
+        if surface_contract.requires_identity(candidate["params"]):
+            if not surface_contract.valid_hash(raw.get("geometry_hash")):
+                raise ContractError("closed-surface proposal lacks explicit surface identity")
+            if raw.get("geometry_id") not in (None, raw["geometry_hash"]):
+                raise ContractError("closed-surface proposal geometry ID mismatch")
+            candidate["geometry_id"] = raw["geometry_hash"]
         if vector is not None:
             candidate["active_vector"] = vector
         if candidate["params"] or candidate["x"] is not None:
@@ -486,15 +509,17 @@ class PipelineStudyEvaluator:
                 continue
             vector = None
             params = {}
+            design_hash = None
             for result in self._measured:
                 if result.get("geometry_id") == geometry:
                     vector = result.get("x")
                     params = dict(result.get("params") or {})
+                    design_hash = result.get("design_hash")
                     break
             self._issued.add(solve_id)
             candidate = self._normalise({
                 "solve_id": solve_id, "geometry_id": geometry,
-                "geometry_hash": geometry, "x": vector, "params": params,
+                "geometry_hash": geometry, "design_hash": design_hash, "x": vector, "params": params,
                 "active_vector": vector, "status": "measured screen finalist",
             }, kind=kind)
             if candidate is None:
@@ -553,6 +578,9 @@ class PipelineStudyEvaluator:
         if not callable(self.evaluate_fn):
             raise CapabilityMissing("no evaluate_fn injected")
         design = self._design(candidate)
+        from hornlab_search.bo import surface_contract
+        if surface_contract.supports(getattr(self.config, "generator", None)) or surface_contract.requires_identity(design.params):
+            surface_contract.verify_proposal(design, self.config, candidate, encoding=self.encoding)
         evaluation = self.evaluate_fn(design, attempt_id, self.runtime)
         return self.result_from_evaluation(candidate, evaluation)
 
@@ -602,6 +630,12 @@ class PipelineStudyEvaluator:
         }
         family_hash = _family_geometry_hash(candidate)
         if family_hash:
+            from hornlab_search.bo import surface_contract
+            if surface_contract.requires_identity(candidate.get("params")):
+                if (candidate.get("design_hash") is not None and
+                        candidate["design_hash"] != result["design_hash"]):
+                    raise ContractError("closed-surface evaluated design identity mismatch")
+                result["surface_contract"] = surface_contract.SCHEMA
             result["geometry_hash"] = family_hash
         return result
 
@@ -839,6 +873,16 @@ class PipelineStudyEvaluator:
             # validated proposal and its complete-surface identity separately.
             family_hash = _family_geometry_hash(candidate) if isinstance(candidate, dict) else None
             if family_hash:
+                from hornlab_search.bo import surface_contract
+                if surface_contract.requires_identity(candidate.get("params")) and result.get("outcome") in ("success", "cached"):
+                    if (result.get("geometry_hash") != family_hash or
+                            result.get("surface_contract") != surface_contract.SCHEMA):
+                        return False
+                    try:
+                        surface_contract.verified_hash(self._design(candidate), self.config,
+                            claimed=family_hash, require_claim=True)
+                    except ValueError:
+                        return False
                 result = {**result, "params": candidate.get("params"), "geometry_hash": family_hash}
             if result.get("kind") in ("verify", "audit"):
                 self.observe(result)
@@ -898,6 +942,15 @@ class MetricPipelineStudyEvaluator(PipelineStudyEvaluator):
                                  else metric_artifact)
         self._metric_seen = set(str(v) for v in (
             getattr(metric_artifact, "observation_ids", None) or ()))
+        from hornlab_search.bo import surface_contract
+        meta = getattr(metric_artifact, "metadata", {}) or {}
+        if metric_mode and surface_contract.supports(getattr(self.space, "gen", None)) and meta.get("surface_contract") != surface_contract.SCHEMA:
+            raise ContractError("registered surface family requires verified training identities")
+        if meta.get("surface_contract") == surface_contract.SCHEMA:
+            from .metric_refit import closed_surface_history
+            known = closed_surface_history(metric_artifact)
+            self._family_history_hashes = tuple(dict.fromkeys((*self._family_history_hashes, *known)))
+            self.history = replace(self.history, excluded_geometry_hashes=self._family_history_hashes)
         self._metric_accepted = []
         self._metric_attempt_ids = []
         self._metric_items = {}
@@ -966,6 +1019,11 @@ class MetricPipelineStudyEvaluator(PipelineStudyEvaluator):
         except MetricRefitError as exc:
             self._metric_excluded[str(result.get("solve_id") or "")] = str(exc)
             return False
+        from hornlab_search.bo import surface_contract
+        if (self._metric_base_artifact.metadata.get("surface_contract") == surface_contract.SCHEMA
+                and any(c.geometry_hash == candidate.geometry_hash for c in self._metric_accepted)):
+            self._metric_excluded[str(result.get("solve_id") or "")] = "duplicate_closed_surface_observation"
+            return False
         self._metric_seen.add(candidate.observation_id)
         self._metric_accepted.append(candidate)
         attempt_id = result.get("attempt_id")
@@ -1002,6 +1060,7 @@ class MetricPipelineStudyEvaluator(PipelineStudyEvaluator):
         self._metric_excluded = {}
         self._metric_seen = set(str(v) for v in (self._metric_base_artifact.observation_ids or ()))
         self._metric_error = None
+        self._metric_artifact = self._metric_base_artifact
         if not super().restore_progress(progress):
             return False
         # Re-derive the current artifact from the durable pointer after the journal replay; an

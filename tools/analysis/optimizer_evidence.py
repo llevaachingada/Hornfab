@@ -670,9 +670,30 @@ def _geometry_activity_section(config_paths: list[Path], requested: bool) -> dic
 # --------------------------------------------------------------------------- assembly
 
 
+def _diagnostic_section(paths):
+    """Attach precomputed, hash-pinned evidence without running geometry or a solver."""
+    import hashlib
+    import json
+    entries = []
+    for raw in paths or []:
+        path = Path(raw)
+        data = path.read_bytes()
+        payload = json.loads(data.decode("utf-8-sig"))
+        schema = payload.get("schema")
+        if schema not in ("directional-radius-authority-v1", "sculpted-mesh-fidelity-v1"):
+            if not isinstance(payload.get("results"), list) or "package_pins" not in payload:
+                raise ValueError(f"unrecognized diagnostic payload: {path}")
+            schema = "bo-geometry-preflight"
+        entries.append({"path":str(path), "sha256":hashlib.sha256(data).hexdigest(),
+                        "schema":schema, "payload":payload})
+    return {"requested":bool(paths), "status":"attached" if entries else "skipped",
+            "reason":"read-only supplied diagnostics; not an acoustic or BO admission gate" if entries else "not requested",
+            "entries":entries}
+
+
 def build_report(*, run_dirs=None, configs=None, catalog=None, scores=None,
                  qd_manifest_a=None, qd_manifest_b=None, space_card: bool = False,
-                 geometry_activity: bool = False, seed_k: int = 8, seed_task=None,
+                 geometry_activity: bool = False, diagnostics=None, seed_k: int = 8, seed_task=None,
                  seed_objective_version=None, seed_family=None, seed_fidelity=None,
                  seed_percentile: float = 0.0, seed: int = 0) -> dict:
     """Compose the full advisory payload (does not write files)."""
@@ -779,6 +800,7 @@ def build_report(*, run_dirs=None, configs=None, catalog=None, scores=None,
             "space_card": _space_card_section(config_paths, space_card, run_paths),
             "geometry_activity": _geometry_activity_section(config_paths,
                                                             geometry_activity),
+            "diagnostics": _diagnostic_section(diagnostics),
         },
         "limitations": [
             "Advisory only: this report never dispatches work, edits a queue/config/run or "
@@ -897,7 +919,7 @@ def _md(payload: dict) -> str:
 
     opt_in = payload.get("opt_in") or {}
     lines += ["## Opt-in analyses", ""]
-    for name in ("space_card", "geometry_activity"):
+    for name in ("space_card", "geometry_activity", "diagnostics"):
         section = opt_in.get(name) or {}
         lines.append(f"- {name}: requested={section.get('requested')}; "
                      f"status={section.get('status')}; "
@@ -927,6 +949,8 @@ def main(argv=None) -> int:
                         help="opt-in: CPU space cards (no mesh, no BEM solve)")
     parser.add_argument("--geometry-activity", action="store_true",
                         help="opt-in: CPU parameter/geometry activity (no mesh, no BEM solve)")
+    parser.add_argument("--diagnostic", action="append", default=[],
+                        help="attach a precomputed geometry/preflight/fidelity JSON (repeatable)")
     parser.add_argument("--seed-k", type=int, default=8,
                         help="seed pack k when --catalog is supplied (default 8)")
     parser.add_argument("--seed-task", default=None, help="seed pack task filter")
@@ -952,6 +976,7 @@ def main(argv=None) -> int:
             catalog=args.catalog, scores=args.scores,
             qd_manifest_a=args.qd_manifest_a, qd_manifest_b=args.qd_manifest_b,
             space_card=args.space_card, geometry_activity=args.geometry_activity,
+            diagnostics=args.diagnostic,
             seed_k=args.seed_k, seed_task=args.seed_task,
             seed_objective_version=args.seed_objective_version,
             seed_family=args.seed_family, seed_fidelity=args.seed_fidelity,

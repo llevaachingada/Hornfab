@@ -355,6 +355,8 @@ def build_metric_training(service, study_id, *, root, spec=None, selection=None,
              "Synthetic-only Pass 2 artifact; no BEM/GPU solve, replay or queue action was taken."),
         ],
     }
+    if metadata.get("surface_contract") is not None:
+        manifest["surface_contract"] = metadata["surface_contract"]
     if intake_provenance is not None:
         manifest["offline_intake"] = intake_provenance
     training_meta = builders._attach_once(
@@ -397,6 +399,10 @@ def _load_training_artifact(service, study_id):
                           f"{validation.detail or validation.reason}")
     if str(artifact.checksum) != str(manifest.get("checksum")):
         raise Unavailable("metric training checksum disagrees with the manifest")
+    if artifact.metadata.get("surface_contract") != manifest.get("surface_contract"):
+        raise Unavailable("metric surface contract disagrees with the manifest")
+    from .metric_refit import closed_surface_history
+    closed_surface_history(artifact)
     return artifact, manifest, training_meta, manifest_meta
 
 
@@ -491,15 +497,38 @@ def build_metric_pool(service, study_id, *, root, pool=None, config_path=None, e
                 "pool": _unwrap(existing), "artifact": existing}
     snapshot_meta = builders._require(service, study_id, "snapshot")
     snapshot = _json(service, study_id, "snapshot")
+    # Only a registered surface task uses this stricter path; legacy artifacts remain unchanged.
+    from hornlab_search.bo import surface_contract
+    from hornlab_search.config import load_config
+    from .metric_refit import closed_surface_history
+    path = config_path or (snapshot.get("task") or {}).get("config")
+    cfg = load_config(path) if path and Path(path).is_file() else None
+    closed = cfg is not None and surface_contract.supports(cfg.generator)
+    known = ()
+    if closed:
+        artifact, _, _, _ = _load_training_artifact(service, study_id)
+        known = closed_surface_history(artifact)
+        if not known:
+            raise Unavailable("registered surface task has no verified training surface identities")
     if pool is None:
         task = snapshot.get("task") or {}
         config_path = config_path or task.get("config")
         if config_path is None:
             raise Unavailable("a candidate pool or frozen task config is required")
         source = effective.get("source") if isinstance(effective, dict) else None
-        pool = builders._load_pool(None, source, config_path, root=root, seed=0)
+        pool = (builders._load_pool(None, source, config_path, root=root, seed=0,
+                                    known_geometry_hashes=known, trusted_family=True)
+                if closed else builders._load_pool(None, source, config_path, root=root, seed=0))
         if encoding is None:
             encoding = _config_encoding(snapshot)
+    if closed:
+        # External/lineage pool: reject known or malformed identities. Selected proposal
+        # is independently resolved again by production before a backend call.
+        for candidate in pool.candidates:
+            if (not surface_contract.valid_hash(candidate.geometry_hash) or
+                    candidate.geometry_hash in known or
+                    not surface_contract.requires_identity(candidate.params)):
+                raise Unavailable("closed-surface pool contains missing or known geometry")
     payload = builders._pool_manifest(
         pool, policy=METRIC_POLICY,
         config_path=(config_path or (snapshot.get("task") or {}).get("config") or ""),
@@ -579,8 +608,13 @@ def build_metric_proposal(service, study_id, *, root, policy=METRIC_POLICY, seed
     bounds_hash = str((training_manifest.get("bounds") or {}).get("hash") or "")
     proposal_policy = MetricProposalPolicy(
         acq_seed=int(seed), proposal_seed=int(seed), bounds_hash=bounds_hash)
+    from .metric_refit import closed_surface_history
+    history = _fresh_metric_history()
+    known = closed_surface_history(artifact)
+    if known:
+        history = replace(history, excluded_geometry_hashes=known)
     result = propose_metric_candidate(
-        fitted, pool, policy=proposal_policy, history=_fresh_metric_history(),
+        fitted, pool, policy=proposal_policy, history=history,
         require_identity=True, expected_bounds_hash=bounds_hash)
     if getattr(result, "status", None) != "ok":
         raise Unavailable(f"metric proposal refused: {result.reason}: {result.detail}")

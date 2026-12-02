@@ -99,6 +99,8 @@ def select_offline_metric_cohort(intake, *, snapshot):
         space = DesignSpace.from_config(cfg)
         projection = _task_encoding(space)
         recipe_cache = {}
+        from hornlab_search.bo import surface_contract
+        closed_surface = surface_contract.requires_identity(space.seed.params)
         identity = dict(intake['identity'])
         fields = ('task_identity', 'backend', 'fidelity', 'grid_hash', 'dependency_hash', 'mesh_hash')
         if any(not identity.get(key) for key in (*fields, 'brief_hash', 'score_hash')):
@@ -109,7 +111,11 @@ def select_offline_metric_cohort(intake, *, snapshot):
             if key in catalog:
                 raise Unavailable(f'duplicate catalog row {key}')
             catalog[key] = row
-        replay = json.loads(replay_bytes)['rows']
+        replay_payload = json.loads(replay_bytes)
+        from hornlab_search.bo.config_pool import validate_cohort_pool
+        pool_names = validate_cohort_pool(replay_payload.get("cohort") or {}, config_path)
+        expected_configs = pool_names if pool_names is not None else {cfg.name}
+        replay = replay_payload['rows']
         shards, candidates, seen = {}, [], set()
         for row in replay:
             key = (int(row['shard']), int(row['row']))
@@ -119,7 +125,8 @@ def select_offline_metric_cohort(intake, *, snapshot):
             entry = catalog[key]
             if row['status'] != 'exact_complete' or row.get('complete') is not True:
                 raise Unavailable(f'replay row {key} is not exact_complete')
-            if entry['config_name'] != cfg.name or row['config_name'] != cfg.name:
+            if (entry['config_name'] not in expected_configs or
+                    row['config_name'] != entry['config_name']):
                 raise Unavailable(f'config identity mismatch at {key}')
             for field in fields:
                 if entry[field] != str(identity[field]):
@@ -135,6 +142,19 @@ def select_offline_metric_cohort(intake, *, snapshot):
             if index < 0:
                 raise Unavailable(f'invalid shard row {key}')
             meta = json.loads(shards[shard][index])
+            if pool_names is not None and (meta.get("config_name") != entry['config_name']
+                    or (meta.get("provenance") or {}).get("config") != entry['config_name']):
+                raise Unavailable(f'multi-config source provenance mismatch at {key}')
+            if pool_names is not None or closed_surface:
+                from hornlab_search.bo.config_pool import record_catalog_mismatches
+                changed = record_catalog_mismatches(meta, entry)
+                if changed:
+                    raise Unavailable(f"stored catalog identity mismatch at {key}: {changed}")
+                allowed_runs = (replay_payload.get("selection") or {}).get("run_ids")
+                if allowed_runs is not None and meta["run_id"] not in allowed_runs:
+                    raise Unavailable(f"stored run outside replay allow-list at {key}")
+                if not all(row.get(k) for k in ("physical_id", "metric_id", "score_id")):
+                    raise Unavailable(f"replay identity missing at {key}")
             if meta['run_id'] != entry['run_id'] or row['catalog_run_id'] != entry['run_id']:
                 raise Unavailable(f'run identity mismatch at {key}')
             if meta['design_hash'] != row['design_hash'] or meta['design_hash'] != entry['design_hash']:
@@ -152,18 +172,32 @@ def select_offline_metric_cohort(intake, *, snapshot):
             if design.hash() != meta['design_hash']:
                 raise Unavailable(f'design hash mismatch at {key}')
             x = projection.normalize_design(design, verify_round_trip=True)
+            geometry_hash = meta['design_hash']
+            if closed_surface:
+                if Design(meta["family"], meta["params"]).hash() != design.hash():
+                    raise Unavailable(f"stored recipe differs from rebuilt design at {key}")
+                geometry_hash = surface_contract.verified_hash(design, cfg)
+                if row.get("surface_contract") not in (None, surface_contract.SCHEMA):
+                    raise Unavailable(f"replay surface contract mismatch at {key}")
+                if row.get("surface_contract") == surface_contract.SCHEMA and not row.get("geometry_hash"):
+                    raise Unavailable(f"replay surface identity missing at {key}")
+                if row.get("geometry_hash") is not None and row["geometry_hash"] != geometry_hash:
+                    raise Unavailable(f"replay surface identity mismatch at {key}")
             oid = entry['physical_solve_id']
             candidates.append(MetricTrainingCandidate(
                 observation_id=oid, x=x, J=j, objective_version=version, physical_id=oid,
                 solve_id=entry['solve_hash'], design_hash=meta['design_hash'],
-                geometry_hash=meta['design_hash'], **identity,
+                geometry_hash=geometry_hash, **identity,
                 active_keys=tuple(projection.active_keys), bounds_hash=bounds_identity(projection),
                 components=contribution.components, component_names=contribution.component_names,
                 cd_status=contribution.cd_status, quality_flags=contribution.quality_flags,
-                source=dict(run_id=meta['run_id'], created_utc=meta['created_utc'], shard=shard, row=index)))
+                source=dict(run_id=meta['run_id'], created_utc=meta['created_utc'], shard=shard, row=index,
+                            **({"surface_contract": surface_contract.SCHEMA} if closed_surface else {}))))
         selection = select_metric_training_observations(candidates, encoding=projection)
         if not selection.ok:
             raise Unavailable(f'offline metric selection refused: {selection.status}')
+        if closed_surface:
+            identity["surface_contract"] = surface_contract.SCHEMA
         return selection, {**identity, 'objective_version': version, 'encoding': projection}
     except Unavailable:
         raise

@@ -1,4 +1,4 @@
-﻿"""Prepare a task-specific scalar study cohort using canonical offline replay.
+"""Prepare a task-specific scalar study cohort using canonical offline replay.
 
 Reads dataset metadata/arrays without opening a writable DatasetStore. The caller
 chooses one config, backend and fidelity. Distinct dependency/grid groups remain
@@ -42,6 +42,8 @@ def _metric_candidates(selected, *, cfg, projection, space):
     # not an invertible continuous vector); native tasks keep the historical Design() path.
     from hornlab_search.studies.metric_intake import _historical_design
     recipe_cache = {}
+    from hornlab_search.bo import surface_contract
+    closed_surface = surface_contract.requires_identity(space.seed.params)
     candidates, by_id, exclusions = [], {}, []
     for shard, row, meta, entry in selected:
         observation_id = str(entry.get('physical_solve_id')
@@ -70,6 +72,11 @@ def _metric_candidates(selected, *, cfg, projection, space):
             # A historical vector must reproduce the recorded design hash; a non-invertible
             # encoding is refused (``encode_refused:HashMismatchError``) rather than trained on.
             x = projection.normalize_design(design, verify_round_trip=True)
+            geometry_hash = str(entry.get('design_hash') or entry.get('geometry_id') or '')
+            if closed_surface:
+                if Design(meta['family'], meta['params']).hash() != design.hash():
+                    raise ValueError("stored recipe differs from rebuilt design")
+                geometry_hash = surface_contract.verified_hash(design, cfg)
         except Exception as exc:  # noqa: BLE001 - an unrepresentable row is refused, never clipped
             exclusions.append({'observation_id': observation_id,
                                'reasons': [f'encode_refused:{type(exc).__name__}'],
@@ -84,7 +91,7 @@ def _metric_candidates(selected, *, cfg, projection, space):
             physical_id=str(entry.get('physical_solve_id') or ''),
             solve_id=str(entry.get('solve_hash') or ''),
             design_hash=str(entry.get('design_hash') or ''),
-            geometry_hash=str(entry.get('design_hash') or entry.get('geometry_id') or ''),
+            geometry_hash=geometry_hash,
             brief_hash=str((entry.get('provenance') or {}).get('brief_hash') or ''),
             score_hash=str(entry.get('score_identity') or ''),
             task_identity=str(entry.get('task_identity') or ''),
@@ -96,7 +103,8 @@ def _metric_candidates(selected, *, cfg, projection, space):
             active_keys=tuple(projection.active_keys),
             bounds_hash=expected_bounds,
             status='ok',
-            source={'shard': shard, 'row': row},
+            source={'shard': shard, 'row': row,
+                    **({"surface_contract": surface_contract.SCHEMA} if closed_surface else {})},
         )
         candidates.append(candidate)
         by_id[observation_id] = (shard, row, meta, entry)
@@ -148,15 +156,33 @@ def prepare(config, dataset, out, *, limit=256, run_ids=None,
     ``status="replay_authorized"`` so it can never masquerade as ranked selection.  Non-metric
     (legacy) objective versions keep their historical behaviour exactly.
     """
-    config, dataset, out = map(lambda p: Path(p).resolve(), (config, dataset, out))
+    # B1 (2026-11-30): ``config`` may be a list of configs of ONE task (several CMA seeds). The
+    # first is the anchor (space/brief/encoding); all must share ``bo.config_pool`` fingerprint.
+    # A single path keeps the historical behaviour and payload byte-identical.
+    pool = None
+    if isinstance(config, (list, tuple)):
+        from hornlab_search.bo.config_pool import check_poolable
+        configs = [Path(c).resolve() for c in config]
+        if len(configs) > 1:
+            pool = check_poolable(configs)
+        config = configs[0]
+    dataset, out = map(lambda p: Path(p).resolve(), (dataset, out))
+    config = Path(config).resolve()
     if out == dataset or dataset in out.parents:
         raise ValueError('output must be outside the source dataset')
     cfg = load_config(config)
+    pool_names = set(pool['names']) if pool else {cfg.name}
     brief = replay.brief_from_config(config)
     groups = {}
     excluded = Counter()
     for shard, row, meta, _ in iter_dataset_rows(dataset):
-        if catalog._config_name(meta) != cfg.name:
+        if catalog._config_name(meta) not in pool_names:
+            if pool:
+                excluded['unrelated_or_missing_config'] += 1
+            continue
+        if pool and (meta.get('config_name') != catalog._config_name(meta)
+                     or (meta.get('provenance') or {}).get('config') != meta.get('config_name')):
+            excluded['source_config_provenance_mismatch'] += 1
             continue
         solve = catalog._solve_block(meta)
         if (meta.get('ok') is not True or meta.get('objective_version') != cfg.objective_version
@@ -259,6 +285,11 @@ def prepare(config, dataset, out, *, limit=256, run_ids=None,
     else:
         chosen = list(selected)
 
+    closed_hashes = {}
+    if metric_selection is not None:
+        from hornlab_search.bo import surface_contract
+        closed_hashes = {c.observation_id: c.geometry_hash for c in metric_selection.selected
+                         if c.source.get("surface_contract") == surface_contract.SCHEMA}
     rows, entries = [], []
     for shard, row, meta, entry in chosen:
         path = dataset / f'shard-{shard:04d}' / f'rec-{row:04d}.npz'
@@ -267,9 +298,13 @@ def prepare(config, dataset, out, *, limit=256, run_ids=None,
             continue
         with np.load(path, allow_pickle=False) as arrays:
             result = replay.replay_record(meta, {k: arrays[k] for k in arrays.files}, brief=brief)
-        rows.append({'shard': shard, 'row': row, 'config_name': cfg.name,
+        rows.append({'shard': shard, 'row': row,
+                     'config_name': catalog._config_name(meta) if pool else cfg.name,
                      'catalog_run_id': entry.get('run_id'),
                      'stored_objective_version': meta.get('objective_version'), **result.to_dict()})
+        if entry.get("physical_solve_id") in closed_hashes:
+            rows[-1].update(geometry_hash=closed_hashes[entry["physical_solve_id"]],
+                            surface_contract=surface_contract.SCHEMA)
         entries.append(entry)
 
     selected_ids = [str((entry.get('physical_solve_id') or f'native-s{shard:04d}-r{row:04d}'))
@@ -288,7 +323,10 @@ def prepare(config, dataset, out, *, limit=256, run_ids=None,
         writer.writeheader()
         writer.writerows(csv_rows)
     counts = Counter(r['status'] for r in rows)
-    payload = {'tool': 'study_cohort', 'cohort': {'native_config': cfg.name},
+    cohort_block = {'native_config': cfg.name}
+    if pool:
+        cohort_block.update(native_configs=pool['names'], config_pool=pool)
+    payload = {'tool': 'study_cohort', 'cohort': cohort_block,
                'brief': {'objective_version': cfg.objective_version}, 'rows': rows,
                'selection': {'group': list(key), 'group_count': len(groups),
                              'dependency_pins': {k: v for k, v in selected[0][2].get('lib_shas', {}).items()
@@ -310,7 +348,9 @@ def prepare(config, dataset, out, *, limit=256, run_ids=None,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', required=True)
+    parser.add_argument('--config', required=True, action='append',
+                        help='task config (repeatable: configs of ONE task identity, e.g. CMA '
+                             'seeds; refused unless their bo.config_pool fingerprints match)')
     parser.add_argument('--dataset', required=True)
     parser.add_argument('--out', required=True)
     parser.add_argument('--limit', type=int, default=256)
@@ -327,7 +367,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.limit < 1:
         parser.error('--limit must be positive')
-    print(json.dumps(prepare(args.config, args.dataset, args.out, limit=args.limit,
+    config = args.config[0] if len(args.config) == 1 else args.config
+    print(json.dumps(prepare(config, args.dataset, args.out, limit=args.limit,
                              run_ids=set(args.run_id) if args.run_id else None,
                              allow_unranked_replay=bool(args.allow_unranked_replay),
                              expected_score_identity=args.expected_score_identity,

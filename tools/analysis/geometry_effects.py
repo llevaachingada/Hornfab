@@ -455,3 +455,48 @@ __all__ = [
     "with_params",
     "materialize_geometry",
 ]
+
+
+def local_radius_authority(sample, unit, keys, *, delta=0.02):
+    """Finite differences of a fixed physical radius field in normalized coordinates.
+
+    Report refused perturbations, not fabricated zero columns. No acoustic inference.
+    """
+    x = np.asarray(unit, dtype=float)
+    if x.shape != (len(keys),) or not np.isfinite(x).all() or np.any((x < 0) | (x > 1)):
+        raise ValueError("invalid normalized seed")
+    if not 0 < delta <= 0.25:
+        raise ValueError("delta must be in (0, 0.25]")
+    base = np.asarray(sample(x), dtype=float)
+    if not base.size or not np.isfinite(base).all():
+        raise ValueError("nonfinite or empty seed field")
+    cols, records, accepted = [], {}, []
+    for i, key in enumerate(keys):
+        lo, hi = x.copy(), x.copy()
+        lo[i], hi[i] = max(0., x[i]-delta), min(1., x[i]+delta)
+        try:
+            a, b = np.asarray(sample(lo)), np.asarray(sample(hi))
+            if a.shape != base.shape or b.shape != base.shape or not np.isfinite(a).all() or not np.isfinite(b).all():
+                raise ValueError("incompatible field")
+            col = ((b-a)/(hi[i]-lo[i])).ravel()
+            records[key] = {"status": "ok", "step": float(hi[i]-lo[i]),
+                "rms_mm_per_1pct": float(np.sqrt(np.mean(col**2))*0.01),
+                "peak_mm_per_1pct": float(np.max(np.abs(col))*0.01)}
+            cols.append(col)
+            accepted.append(key)
+        except (ValueError, ArithmeticError) as exc:
+            records[key] = {"status": "refused", "reason": str(exc)}
+    if cols:
+        mat = np.stack(cols, axis=1)
+        sv = np.linalg.svd(mat, compute_uv=False)
+        norms = np.linalg.norm(mat, axis=0)
+        pairs = [{"a": accepted[i], "b": accepted[j],
+                  "abs_cosine": float(min(1., abs(mat[:, i] @ mat[:, j])/(norms[i]*norms[j])))}
+                 for i in range(len(cols)) for j in range(i+1,len(cols)) if norms[i]*norms[j] > 0]
+        relative = (sv/sv[0]).tolist() if sv[0] > 0 else [0.]*len(sv)
+    else:
+        relative, pairs = [], []
+    return {"status": "ok" if len(cols)==len(keys) else "partial",
+            "delta": delta, "columns": records, "sample_count": int(base.size),
+            "relative_singular_values": relative, "pairs": sorted(pairs,key=lambda p:-p["abs_cosine"]),
+            "limitations": "local geometry field sensitivity only; no pruning or acoustic conclusion"}

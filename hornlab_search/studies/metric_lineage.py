@@ -1,4 +1,4 @@
-﻿"""Promote a published metric refit snapshot into a child study (adaptive continuation).
+"""Promote a published metric refit snapshot into a child study (adaptive continuation).
 
 The canary/refit ledger is append-only per study and the run-package binding is one package per
 study revision.  An adaptive tranche must therefore continue in a *child study* whose base
@@ -143,9 +143,12 @@ def promote_metric_refit(service, parent_study_id, package_id, *, root, seed=Non
     cfg = load_config(config_path)
     space = DesignSpace.from_config(cfg)
     encoding = _task_encoding(space)
+    from .metric_refit import closed_surface_history
+    known = _known_geometry(service, parent_study_id, pointer)
+    known.update(closed_surface_history(promoted))
     pool = build_candidate_pool(
         space, encoding, cfg, n=128, seed=0,
-        known_geometry_hashes=_known_geometry(service, parent_study_id, pointer))
+        known_geometry_hashes=known)
     pool_result = build_metric_pool(service, child_id, root=root, pool=pool,
                                     config_path=config_path, encoding=encoding)
     proposal = build_metric_proposal(service, child_id, root=root, seed=int(seed))

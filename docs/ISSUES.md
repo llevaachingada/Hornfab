@@ -1,5 +1,13 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass: geometry/BO/search
+
+- DONE: 20 targeted test files re-run after reconciliation — 221 passed, exit 0. Closed-surface BO identity, family registry, cohort pooling and size admission consolidated.
+- OPEN (owner): 453 of 515 new v11 configs are refused by `campaign_size_policy` (legacy `max_utilization: 1.1` or pm5const briefs without `soft_penalty`). They are committed as historical/experimental configs and are NOT launchable under the current policy; no exception was invented. Two new briefs carry `max_utilization`/`soft_penalty: null` and need an owner-recorded reason.
+- OPEN (owner): 12 historical typology YAMLs had unauthorized ±10 % bound widenings; reverted to HEAD. If those were intended seed-admission repairs, re-apply with a dated owner-authorized change.
+- NOTE: `examples/typologies/directivity_rosse_v2_2026-11-30/home400B/sobol_n16_raw/*` shares 16 configs with `sobol/` but has a distinct n=16 manifest; keep both, do not dedup by config bytes.
+- NOTE (contract gap): new `surface_contract`/`surface_identities`/`config_pool`/`native_configs` and `--size-policy-exception` fields are additive but undocumented in frozen `docs/plan/01_CONTRACTS.md`; an addendum (not a contract edit) is required before any production claim.
+- NOTE: 17 `osse_ext_compact` configs carry a stale `brief_file: ../../briefs/...` that resolves nowhere at their nesting depth; the embedded `brief:` wins, so the resolved envelope is authoritative. Cosmetic only.
 ## 2026-12-02 - integration pass 5/5: monthly log rotation
 
 - DONE: November CONTINUITY/ISSUES entries archived verbatim with byte-level verification; manifest and both Archive sections updated. December entries remain live and searchable.

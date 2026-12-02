@@ -1,4 +1,4 @@
-﻿"""Durable metric-composite refit transaction (real canary worker, Pass 2/3).
+"""Durable metric-composite refit transaction (real canary worker, Pass 2/3).
 
 This module owns the *only* place a real ``metric_composite_v1`` screen may enter a refit and
 the only place a training snapshot/pointer is advanced.  It is deliberately small and numpy-only
@@ -99,9 +99,29 @@ def _artifact_identity_metadata(metadata) -> dict:
             "score_identity_payload", "task_identity", "backend", "fidelity", "grid_hash",
             "dependency_hash", "mesh_hash", "bounds_hash", "bounds_identity_payload",
             "active_keys", "projection_version", "component_schema", "component_schema_hash",
+            "surface_contract",
         )
         if key in metadata
     }
+
+
+def closed_surface_history(artifact):
+    """Read the checksum-bound row identities; refuse incomplete opted-in artifacts."""
+    from hornlab_search.bo import surface_contract
+    meta = getattr(artifact, "metadata", {}) or {}
+    if meta.get("surface_contract") != surface_contract.SCHEMA:
+        return ()
+    identities = meta.get("surface_identities")
+    if not isinstance(identities, dict) or set(identities) != set(artifact.observation_ids):
+        raise MetricRefitError("closed_surface_artifact_identity_missing")
+    values = []
+    for oid in artifact.observation_ids:
+        item = identities[oid]
+        if (not isinstance(item, dict) or not surface_contract.valid_hash(item.get("geometry_hash"))
+                or not all(item.get(k) for k in ("design_hash", "physical_id", "solve_id"))):
+            raise MetricRefitError("closed_surface_artifact_identity_invalid")
+        values.append(item["geometry_hash"])
+    return tuple(values)
 
 
 def _artifact_candidates(artifact) -> tuple[MetricTrainingCandidate, ...]:
@@ -128,12 +148,16 @@ def _artifact_candidates(artifact) -> tuple[MetricTrainingCandidate, ...]:
     X = np.asarray(artifact.X, dtype=np.float64)
     J = np.asarray(artifact.J, dtype=np.float64).reshape(-1)
     Y = np.asarray(artifact.Y_components, dtype=np.float64)
+    closed = bool(closed_surface_history(artifact))
+    identities = metadata.get("surface_identities", {}) if closed else {}
     return tuple(
         MetricTrainingCandidate(
             observation_id=str(artifact.observation_ids[index]),
             x=np.array(X[index], dtype=np.float64, copy=True),
             J=float(J[index]),
             components=np.array(Y[index], dtype=np.float64, copy=True),
+            **(identities[str(artifact.observation_ids[index])] if closed else {}),
+            source=({"surface_contract": metadata["surface_contract"]} if closed else {}),
             **stamps,
         )
         for index in range(int(artifact.n))
@@ -246,6 +270,19 @@ def metric_candidate_from_result(result, *, artifact, seen_ids) -> MetricTrainin
     if not isinstance(design_hash, str) or not design_hash:
         raise MetricRefitError("design_identity_missing")
 
+    from hornlab_search.bo import surface_contract
+    geometry_hash = result.get("geometry_hash") or design_hash
+    if metadata.get("surface_contract") == surface_contract.SCHEMA:
+        if (result.get("surface_contract") != surface_contract.SCHEMA or
+                identity.get("surface_contract") != surface_contract.SCHEMA or
+                not surface_contract.valid_hash(result.get("geometry_hash")) or
+                identity.get("geometry_hash") != result.get("geometry_hash")):
+            raise MetricRefitError("closed_surface_measurement_identity_mismatch")
+        solve_id = result.get("solve_hash")
+        if not isinstance(solve_id, str) or not solve_id:
+            raise MetricRefitError("closed_surface_solve_identity_missing")
+        if geometry_hash in closed_surface_history(artifact):
+            raise MetricRefitError("duplicate_closed_surface_observation")
     stamps = {
         "brief_hash": str(metadata.get("brief_hash") or ""),
         "score_hash": str(metadata.get("score_hash") or ""),
@@ -263,7 +300,7 @@ def metric_candidate_from_result(result, *, artifact, seen_ids) -> MetricTrainin
         physical_id=catalog_id,
         solve_id=solve_id,
         design_hash=design_hash,
-        geometry_hash=str(result.get("geometry_hash") or design_hash),
+        geometry_hash=str(geometry_hash),
         x=np.array(x, dtype=np.float64, copy=True),
         J=j,
         objective_version=version,
@@ -275,6 +312,8 @@ def metric_candidate_from_result(result, *, artifact, seen_ids) -> MetricTrainin
         source={
             "attempt_id": result.get("attempt_id"),
             "dataset": {k: record.get(k) for k in ("root", "shard", "row")},
+            **({"surface_contract": surface_contract.SCHEMA}
+               if metadata.get("surface_contract") == surface_contract.SCHEMA else {}),
         },
         **stamps,
     )

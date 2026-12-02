@@ -30,14 +30,14 @@ def test_registry_preserves_each_sites_historical_list_and_appends_new_families(
     g = _names(reg.grid_families())
     assert g == PRE[:6] + ["rolled_terminal_family"] + PRE[6:] + ["record_body", "directional_throat_family",
                                                                    "sculpted_rosse_throat_family",
-                                                                   "directional_throat_v2_family"]
+                                                                   "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family"]
     assert _names(reg.mesh_build_families()) == PRE + ["record_body", "directional_throat_family",
-                                                       "sculpted_rosse_throat_family", "directional_throat_v2_family"]
+                                                       "sculpted_rosse_throat_family", "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family"]
     assert _names(reg.generated_space_families()) == PRE + ["crowe_hv_area_aspect_v1", "record_body",
                                                              "directional_throat_family", "sculpted_rosse_throat_family",
-                                                             "directional_throat_v2_family"]
+                                                             "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family"]
     assert _names(reg.generated_knobs_families()) == PRE + ["directional_throat_family", "sculpted_rosse_throat_family",
-                                                            "directional_throat_v2_family"]
+                                                            "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family"]
 
 
 def test_no_inline_family_tuple_left_at_dispatch_sites():

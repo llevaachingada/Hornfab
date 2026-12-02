@@ -277,3 +277,13 @@ def test_output_json_has_no_non_finite_values(tmp_path):
     text = (tmp_path / "out" / "optimizer_evidence.json").read_text(encoding="utf-8")
     parsed = json.loads(text, parse_constant=_reject_constant)
     _assert_all_finite(parsed)
+
+
+def test_attach_precomputed_diagnostic(tmp_path):
+    import hashlib
+    from optimizer_evidence import build_report
+    p=tmp_path/"authority.json"
+    p.write_text('{"schema":"directional-radius-authority-v1","steps":[]}',encoding="utf-8")
+    r=build_report(diagnostics=[p])["opt_in"]["diagnostics"]
+    assert r["status"] == "attached"
+    assert r["entries"][0]["sha256"] == hashlib.sha256(p.read_bytes()).hexdigest()

@@ -625,6 +625,10 @@ def _cmd_run(args, argv) -> int:
     if pre is not None:
         return pre
     cfg = _load_cfg(args)
+    if not args.dry_run and args.mode == "screen":
+        from hornlab_search.search.campaign_size_policy import require_new_campaign, report
+        reason = getattr(args, "size_policy_exception", None)
+        print(report(require_new_campaign(cfg, exception=reason), reason))
     worker.install_handlers()
     if args.dry_run:
         return _dry_run(cfg, args.mode)
@@ -708,7 +712,7 @@ def _search_body(args, argv, d) -> int:
             print("search FAILED: --config is required (or --resume DIR)")
             return 2
         cfg_path = args.config
-        run_dir = rundir.new_run_dir(d["runs"], args.mode)
+        run_dir = None
     # --brief / --cma-seed must reach the search exactly as they reach `run` (found 2026-10-22: a
     # plain load_config here silently dropped them, so native-family campaign runs kept their own
     # target). On a resume of a run without --config, run_dir/config.yaml already holds the merged raw.
@@ -722,10 +726,15 @@ def _search_body(args, argv, d) -> int:
     cfg = load_config(cfg_path, **kw)
     why = _verify_only_refusal(cfg.brief, "search")
     if why:
-        if not args.resume:
-            run_dir.rmdir()                      # created above, still empty
         print(why)
         return 2
+    from hornlab_search.search.campaign_size_policy import require_new_campaign, require_resume_policy, report
+    reason = getattr(args, "size_policy_exception", None)
+    if args.resume:
+        require_resume_policy(cfg, run_dir)
+    else:
+        print(report(require_new_campaign(cfg, exception=reason), reason))
+        run_dir = rundir.new_run_dir(d["runs"], args.mode)
     try:
         _apply_restarts_cli(cfg, getattr(args, "restarts_mode", None),
                             getattr(args, "restarts_max", None))
@@ -1581,6 +1590,8 @@ def _campaign_body(args, runs_dir, run_campaign, print_compact_table) -> int:
             runs_dir=runs_dir,
             n_seeds=args.seeds,
             budget_override=args.budget,
+            **({"size_policy_exception": args.size_policy_exception}
+               if getattr(args, "size_policy_exception", None) else {}),
         )
     except KeyboardInterrupt as exc:
         print(f"campaign INTERRUPTED: partial campaign.json + leaderboard.md in {exc}; "
@@ -1631,6 +1642,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--mode", choices=("screen", "verify", "final", "finalist"), default="screen",
                    help="fidelity tier (default screen; finalist is the config-resolved wide tier)")
     r.add_argument("--dry-run", action="store_true", help="mesh and estimate; launch no solver")
+    r.add_argument("--size-policy-exception", metavar="REASON", help="owner-approved nonbaseline size experiment")
     r.add_argument("--brief", metavar="PATH",
                    help="brief YAML; overrides config target/weights and is folded into config_sha")
     r.add_argument("--cma-seed", type=int, metavar="INT",
@@ -1643,6 +1655,7 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--mode", choices=("screen", "verify", "final", "finalist"), default="screen",
                    help="fidelity tier (default screen; finalist is the config-resolved wide tier)")
     q.add_argument("--resume", metavar="DIR")
+    q.add_argument("--size-policy-exception", metavar="REASON", help="owner-approved nonbaseline size experiment")
     q.add_argument("--allow-config-change", action="store_true",
                    help="resume even if the run's config_sha differs from the current config "
                         "(mixes old-J and new-J rows; off by default)")
@@ -1750,6 +1763,7 @@ def build_parser() -> argparse.ArgumentParser:
                           "compare: max(150,25k) budget 2 seeds")
     cmp.add_argument("--seeds", type=int, metavar="N",
                      help="override the number of CMA seeds (default: 1 for screen, 2 for compare)")
+    cmp.add_argument("--size-policy-exception", metavar="REASON", help="owner-approved nonbaseline size experiment")
     cmp.add_argument("--budget", type=int, metavar="N",
                      help="override the per-search budget for this campaign")
     # ---------------------------------------------------------------------- gpu-clean

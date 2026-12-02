@@ -150,7 +150,7 @@ def test_dry_run_prints_jobs_and_launches_nothing(tmp_path, capsys, monkeypatch)
     monkeypatch.setattr(night, "REPO_ROOT", tmp_path)
     argv_config = tmp_path / "examples" / "typologies" / "campaign_2026-10-26" / "b1t__rosse_morph.yaml"
     argv_config.parent.mkdir(parents=True, exist_ok=True)
-    argv_config.write_text("placeholder placeholder: for the dry-run argv check\n", encoding="utf-8")
+    argv_config.write_bytes((REPO / "examples/search_smoke.yaml").read_bytes())
 
     class BoomRunner:
         def __init__(self, *args, **kwargs):  # pragma: no cover - must not run
@@ -517,14 +517,16 @@ def test_dry_run_fails_listing_every_missing_path(tmp_path):
 def test_dry_run_passes_when_every_argv_path_exists(tmp_path):
     cfg = tmp_path / "examples" / "foo.yaml"
     cfg.parent.mkdir(parents=True, exist_ok=True)
-    cfg.write_text("x: 1\n", encoding="utf-8")
+    cfg.write_bytes((REPO / "examples/search_smoke.yaml").read_bytes())
+    brief = cfg.with_name("brief.yaml")
+    brief.write_bytes((REPO / "examples/briefs/hifi_90x60_14in.yaml").read_bytes())
     doc = {
         "night": NIGHT_NAME,
         "jobs": [{"id": "fine", "kind": "command",
                   "argv": ["hornlab-search.exe", "search",
                            "--config", "examples/foo.yaml",
                            "--config=examples/foo.yaml",
-                           "--brief", "examples/foo.yaml"]}],
+                           "--brief", "examples/brief.yaml"]}],
     }
     plan = night.load_night(_write_night(tmp_path, doc), repo_root=tmp_path)
     assert night.run_night(plan, dry_run=True, repo_root=tmp_path) == []

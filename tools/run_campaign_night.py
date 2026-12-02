@@ -599,6 +599,46 @@ def zero_dimension_searches(jobs, repo_root: Path | str | None = None,
     return refused, unchecked
 
 
+def check_size_admission(job, root):
+    """Check stock CLI scored jobs before hygiene or dispatch; custom commands own their preflight."""
+    argv = list(job.argv)
+    if not argv:
+        return
+    if Path(argv[0]).stem.lower() == "hornlab-search":
+        args = argv[1:]
+    elif len(argv) >= 4 and argv[1:3] == ["-m", "hornlab_search.cli"]:
+        args = argv[3:]
+    else:
+        return
+    if not args or args[0] not in ("search", "run"):
+        return
+
+    def resolved_flag(flag):
+        # Match argparse's last-value-wins semantics, including --flag=value.
+        values = [token.split("=", 1)[1] if token.startswith(flag + "=") else args[i + 1]
+                  for i, token in enumerate(args)
+                  if token.startswith(flag + "=") or (token == flag and i + 1 < len(args))]
+        return values[-1] if values else None
+
+    if resolved_flag("--resume") or "--dry-run" in args:
+        return
+    if args[0] == "run" and (resolved_flag("--mode") or "screen") != "screen":
+        return
+    value = resolved_flag("--config")
+    if not value:
+        return
+    path = root / value
+    # Existing dry-run missing-path and config checks report missing/invalid inputs.
+    if not path.is_file():
+        return
+    from hornlab_search.config import load_config
+    from hornlab_search.search.campaign_size_policy import require_new_campaign, report
+    brief = resolved_flag("--brief")
+    cfg = load_config(path, **({"brief": root / brief} if brief else {}))
+    reason = resolved_flag("--size-policy-exception")
+    print(f"  job {job.id}: " + report(require_new_campaign(cfg, exception=reason), reason))
+
+
 def _search_argv(job_id: str, spec: dict, cli_exe: Path) -> tuple[str, ...]:
     config = spec.get("config")
     if not config:
@@ -632,6 +672,8 @@ def _search_argv(job_id: str, spec: dict, cli_exe: Path) -> tuple[str, ...]:
     dataset_dir = spec.get("dataset_dir")
     if dataset_dir:
         argv.extend(["--dataset-dir", str(dataset_dir)])
+    if spec.get("size_policy_exception"):
+        argv.extend(["--size-policy-exception", str(spec["size_policy_exception"])])
     return tuple(argv)
 
 
@@ -1882,6 +1924,8 @@ def run_night(plan: NightPlan, *, dry_run: bool = False, only: str | None = None
             raise ValueError(f"--dry-run: {len(refused)} search job(s) have zero free dimensions: "
                              + ", ".join(refused) + " (use kind: command + hornlab-search run "
                              "--mode screen|finalist for a single design)")
+        for job in jobs:
+            check_size_admission(job, root)
         return []
 
     wait = float(GPU_BUSY_RETRY_WAIT_S if retry_wait_s is None else retry_wait_s)
@@ -1944,6 +1988,7 @@ def run_night(plan: NightPlan, *, dry_run: bool = False, only: str | None = None
             job = next_job()
             if job is None:
                 break
+            check_size_admission(job, root)
             if live:
                 _write_queue_state(night_dir, current, done, job.id, "running")
             write_queue_line(queue_log, f"START {job.id} : {' '.join(job.argv)}")

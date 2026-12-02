@@ -453,7 +453,7 @@ def _build_dry_run_argv(entry: dict, brief_path: Path, runs_dir: Path) -> list[s
 
 def run_job(entry: dict, brief_path: Path, seed: int, budget: int,
             runs_dir: Path, tier: str,
-            hygiene_module=None) -> JobResult:
+            hygiene_module=None, size_policy_exception=None) -> JobResult:
     """Run a single search (or dry-run) subprocess and collect its results."""
     from . import hygiene as _hygiene_default
     hyg = hygiene_module or _hygiene_default
@@ -465,6 +465,8 @@ def run_job(entry: dict, brief_path: Path, seed: int, budget: int,
         argv = _build_dry_run_argv(entry, brief_path, runs_dir)
     else:
         argv = _build_search_argv(entry, brief_path, budget, seed, runs_dir)
+        if size_policy_exception:
+            argv.extend(["--size-policy-exception", size_policy_exception])
 
     log.info("campaign: running %s", " ".join(argv))
     t0 = time.time()
@@ -538,6 +540,7 @@ def run_campaign(
     budget_override: int | None = None,
     catalog_path: Path | None = None,
     hygiene_module=None,
+    size_policy_exception=None,
 ) -> dict:
     """Run the full campaign and return a results dict.
 
@@ -551,6 +554,11 @@ def run_campaign(
     hyg = hygiene_module or _hygiene_default
 
     brief = load_brief(brief_path)
+    if tier != TIER_DRY_RUN:
+        from types import SimpleNamespace
+        from .campaign_size_policy import require_new_campaign, report
+        cfg = SimpleNamespace(brief=brief, objective_version=int(brief.get("objective", {}).get("version", 1)))
+        print(report(require_new_campaign(cfg, exception=size_policy_exception), size_policy_exception))
     catalog = load_catalog(catalog_path)
     selected = resolve_families(families_spec, catalog)
     seeds = seeds_for_tier(tier, n_seeds)
@@ -580,7 +588,8 @@ def run_campaign(
             for seed in seeds:
                 log.info("campaign: %s seed %d budget %d tier %s", entry["name"], seed, budget, tier)
                 job = run_job(entry, brief_path, seed, budget, runs_dir, tier,
-                              hygiene_module=hyg)
+                              hygiene_module=hyg, **({"size_policy_exception": size_policy_exception}
+                                                     if size_policy_exception else {}))
                 er.jobs.append(job)
         except CampaignInterrupted as ci:
             er.jobs.append(ci.job)

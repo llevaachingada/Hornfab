@@ -455,3 +455,30 @@ def test_artifact_refuses_missing_components():
     artifact = build_metric_training_artifact(selection, identity_metadata={})
     assert artifact.status == "refused"
     assert any("has no components" in reason for reason in artifact.reasons)
+
+
+def test_closed_surface_artifact_refit_preserves_explicit_identity():
+    from hornlab_search.bo.surface_contract import SCHEMA
+    from hornlab_search.bo.metric_artifact import artifact_bytes, artifact_from_bytes
+    from hornlab_search.studies.metric_refit import (
+        build_refit_artifact, closed_surface_history, MetricRefitError,
+    )
+    import pytest
+    records = [dataclasses.replace(c, geometry_hash=f"{i+1:020x}",
+                                  solve_id=f"solve-{i}", brief_hash="b"*32, score_hash="c"*32,
+                                  source={"surface_contract": SCHEMA})
+               for i, c in enumerate(_component_cohort(17))]
+    selection = _select(records[:16])
+    base = build_metric_training_artifact(selection, identity_metadata={
+        **IDENTITY, "brief_hash": "b"*32, "score_hash": "c"*32,
+        "objective_version": 10, "encoding": ENC, "surface_contract": SCHEMA})
+    assert base.ok, base.reasons
+    assert set(closed_surface_history(base)) == {c.geometry_hash for c in records[:16]}
+    updated = build_refit_artifact(base, records[16:])
+    assert set(closed_surface_history(updated)) == {c.geometry_hash for c in records}
+    restored, check = artifact_from_bytes(artifact_bytes(updated))
+    assert check.ok, check
+    assert closed_surface_history(restored) == closed_surface_history(updated)
+    with pytest.raises(MetricRefitError):
+        build_refit_artifact(base, [dataclasses.replace(records[-1],
+            geometry_hash=records[0].geometry_hash, solve_id=records[0].solve_id)])

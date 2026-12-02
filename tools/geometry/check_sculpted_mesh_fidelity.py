@@ -17,7 +17,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-import vtk
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -48,6 +47,7 @@ def read_wall_mesh(path):
 
 
 def locator_for(xyz, triangles):
+    import vtk
     points = vtk.vtkPoints()
     points.SetDataTypeToDouble()
     for point in xyz:
@@ -67,6 +67,7 @@ def locator_for(xyz, triangles):
 
 
 def distances(locator, samples):
+    import vtk
     values = []
     for sample in samples.reshape(-1, 3):
         closest = [0.0, 0.0, 0.0]
@@ -89,17 +90,44 @@ def stats(dist):
     }
 
 
-def analyze(surface, mesh, lip_stations):
+def region_mask(points, z_interval, phi_max_deg):
+    """Physical quarter-domain H-side region; no row-index assumptions."""
+    points = np.asarray(points, dtype=float)
+    phi = np.degrees(np.arctan2(np.abs(points[...,1]), np.abs(points[...,0])))
+    return ((points[...,2] >= z_interval[0]) & (points[...,2] <= z_interval[1])
+            & (phi <= phi_max_deg))
+
+
+def region_summary(xyz, tri, z_interval, phi_max_deg):
+    pts = xyz[tri]
+    chosen = pts[region_mask(pts.mean(axis=1), z_interval, phi_max_deg)]
+    if not len(chosen):
+        return {"status":"missing","triangles":0}
+    lengths = np.linalg.norm(chosen-np.roll(chosen,1,axis=1),axis=2).ravel()
+    return {"status":"ok","triangles":int(len(chosen)),
+            "edge_p50_mm":float(np.median(lengths)),
+            "edge_p95_mm":float(np.quantile(lengths,.95)),
+            "edge_max_mm":float(np.max(lengths))}
+
+
+def analyze(surface, mesh, lip_stations, *, crest=None):
     with np.load(surface) as data:
         sheets = {name: np.asarray(data[name], dtype=float) for name in ("inner", "outer")}
     xyz, tri = read_wall_mesh(mesh)
     locator = locator_for(xyz, tri)
+    try:
+        mesh_ref = str(mesh.relative_to(ROOT))
+    except ValueError:
+        mesh_ref = str(mesh)  # external input: keep the real path, but only outside the repo
     result = {
-        "mesh": str(mesh.relative_to(ROOT)),
+        "mesh": mesh_ref,
+        "surface_sha256": hashlib.sha256(surface.read_bytes()).hexdigest(),
         "mesh_sha256": hashlib.sha256(mesh.read_bytes()).hexdigest(),
         "wall_triangles": len(tri),
         "sheets": {},
     }
+    if crest is not None:
+        result["crest_region"] = {**crest, **region_summary(xyz,tri,crest["z_interval_mm"],crest["phi_max_deg"])}
     for name, sheet in sheets.items():
         if sheet.ndim != 3 or sheet.shape[-1] != 3 or not np.isfinite(sheet).all():
             raise ValueError(f"{name} must be finite (azimuth, station, 3)")
@@ -108,15 +136,35 @@ def analyze(surface, mesh, lip_stations):
         near = stats(d[:, -count:])
         near["worst_grid_index"][1] += d.shape[1] - count
         result["sheets"][name] = {"all": stats(d), "near_lip": near, "lip_station_count": count}
+        if crest is not None:
+            mask = region_mask(sheet, crest["z_interval_mm"], crest["phi_max_deg"])
+            local = d[mask]
+            if local.size:
+                indices = np.argwhere(mask)
+                rec = stats(local)
+                rec["worst_grid_index"] = indices[int(np.argmax(local))].tolist()
+                rec["status"] = "ok"
+            else:
+                rec = {"status":"missing","n":0}
+            result["sheets"][name]["crest"] = rec
     return result
 
 
 def main():
+    import vtk
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("manifest", type=Path)
     p.add_argument("--out", type=Path)
     p.add_argument("--lip-stations", type=int, default=6)
+    p.add_argument("--crest-z-mm", nargs=2, type=float)
+    p.add_argument("--crest-phi-deg", type=float, default=20.)
     args = p.parse_args()
+    crest = None
+    if args.crest_z_mm is not None:
+        lo, hi = args.crest_z_mm
+        if not (np.isfinite([lo,hi,args.crest_phi_deg]).all() and lo < hi and 0 < args.crest_phi_deg <= 90):
+            p.error("invalid crest region")
+        crest = {"z_interval_mm":[lo,hi],"phi_max_deg":args.crest_phi_deg}
     if args.lip_stations < 1:
         p.error("--lip-stations must be positive")
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
@@ -138,7 +186,7 @@ def main():
                 if case.get(key):
                     try:
                         row["meshes"][key] = analyze(
-                            ROOT / case["surface"], ROOT / case[key], args.lip_stations
+                            ROOT / case["surface"], ROOT / case[key], args.lip_stations, crest=crest
                         )
                     except (OSError, ValueError, KeyError) as exc:
                         row["meshes"][key] = {"error": f"{type(exc).__name__}: {exc}"}

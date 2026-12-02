@@ -23,8 +23,8 @@ def _base():
 
 def _added():
     """Families registered after the 2026-11-29 move (all four site lists)."""
-    from . import directional_throat_family, sculpted_rosse_throat_family, directional_throat_v2_family
-    return (directional_throat_family, sculpted_rosse_throat_family, directional_throat_v2_family,)
+    from . import directional_throat_family, sculpted_rosse_throat_family, directional_throat_v2_family, fav008_roll_family, directional_throat_v3_family, directional_throat_v4_family, directional_throat_v5_family, directional_parent_family, directional_throat_v5g_family, sculpted_rosse_dir_v2_family, sculpted_rosse_dir_v2f_family, sculpted_rosse_dir_v2p_family, sculpted_rosse_dir_v2p_throat_family, sculpted_rosse_dir_v2p_midbody_family, sculpted_rosse_dir_v2p_entry_family, directional_throat_v5gd_family, directional_parent_v4_family
+    return (directional_throat_family, sculpted_rosse_throat_family, directional_throat_v2_family, fav008_roll_family, directional_throat_v3_family, directional_throat_v4_family, directional_throat_v5_family, directional_parent_family, directional_throat_v5g_family, sculpted_rosse_dir_v2_family, sculpted_rosse_dir_v2f_family, sculpted_rosse_dir_v2p_family, sculpted_rosse_dir_v2p_throat_family, sculpted_rosse_dir_v2p_midbody_family, sculpted_rosse_dir_v2p_entry_family, directional_throat_v5gd_family, directional_parent_v4_family,)
 
 
 def grid_families():
@@ -52,3 +52,9 @@ def generated_space_families():
 def generated_knobs_families():
     """``design/generated.GeneratedSpace.knobs_for`` (recover knobs of a saved family design)."""
     return _base() + _added()
+
+
+def bo_surface_families():
+    """Explicitly validated BO closed-surface capability, separate from mesh registration."""
+    from . import directional_throat_v4_family
+    return (directional_throat_v4_family,)

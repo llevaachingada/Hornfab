@@ -203,6 +203,9 @@ def execution_capability(service, package, *, root):
                 raise Unavailable(f'{field} changed since snapshot; rebuild the study')
         from hornlab_search.config import load_config
         cfg = load_config(task['config'])
+        from hornlab_search.search.campaign_size_policy import describe
+        if describe(cfg)["soft_penalty"] is not None and policy in {METRIC_POLICY, "pareto"}:
+            raise Unavailable("size5 objective parity is not validated for metric-composite/Pareto BO")
         if cfg.objective_version != task['objective_version']:
             raise Unavailable('resolved objective differs from frozen task')
         if real_metric:
@@ -355,6 +358,9 @@ def build_worker(service, package, *, root, backend_factory=None):
     from .package import verify_candidate_policy
     verify_candidate_policy(package, cfg, pool=_json(service, package['study_id'], 'pool'))
     policy = (package.get('proposal_policy') or {}).get('policy') or 'scalar'
+    from hornlab_search.search.campaign_size_policy import describe
+    if describe(cfg)["soft_penalty"] is not None and policy in {POLICY_METRIC_COMPOSITE, "pareto"}:
+        raise Unavailable("size5 objective parity is not validated for metric-composite/Pareto BO")
     metric_brief = None
     if policy == POLICY_METRIC_COMPOSITE:
         from hornlab_search.objective.replay import brief_from_config
@@ -431,6 +437,9 @@ def build_worker(service, package, *, root, backend_factory=None):
             # Same transformations as the production pipeline, before computing identity.
             design = pipeline.apply_links(design, space, cfg)
             design = pipeline._derive_throat_coupling(design, cfg)
+            from hornlab_search.bo import surface_contract
+            if surface_contract.supports(cfg.generator) or surface_contract.requires_identity(design.params):
+                surface_contract.verify_proposal(design, cfg, candidate, encoding=encoding)
             candidate.update(params=dict(design.params), design_hash=design.hash())
             candidate['solve_id'] = hashlib.sha256(canonical({
                 'design': design.hash(), 'mesh': mesh_spec(mode, cfg).hash(),
@@ -446,6 +455,12 @@ def build_worker(service, package, *, root, backend_factory=None):
             result = json.loads(path.read_text(encoding='utf-8'))
             if result.get('solve_id') != candidate['solve_id']:
                 raise Unavailable('persisted result identity mismatch')
+            from hornlab_search.bo import surface_contract
+            if (surface_contract.requires_identity(candidate.get("params"))
+                    and result.get("outcome") in ("success", "cached")) and (
+                    result.get("surface_contract") != surface_contract.SCHEMA or
+                    result.get("geometry_hash") != candidate.get("geometry_hash")):
+                raise Unavailable("persisted closed-surface identity mismatch")
             if result.get('outcome') not in ('success', 'cached', 'cheap_refusal'):
                 return None  # Transient failures are retried under a new durable reservation.
             return {**result, 'call_status': 'not_called',
@@ -455,6 +470,9 @@ def build_worker(service, package, *, root, backend_factory=None):
             runtime = lane.runtime
             if runtime is None:
                 raise RuntimeError('study lane is not owned')
+            from hornlab_search.bo import surface_contract
+            if surface_contract.supports(cfg.generator) or surface_contract.requires_identity(candidate.get("params")):
+                surface_contract.verify_proposal(self._design(candidate), cfg, candidate, encoding=encoding)
             from hornlab_search.dataset.store import DatasetStore
             from hornlab_search.search.outcomes import classify
             mode = 'screen' if candidate['kind'] == 'screen' else 'verify'
@@ -535,7 +553,8 @@ def build_worker(service, package, *, root, backend_factory=None):
                             store, evaluation.dataset_position, result, run_id=study_run_id,
                             version=metric_brief.objective_version)
                         reference['identity'] = bind_metric_record_identity(
-                            meta, result, expected=metric_task, encoding=encoding, bounds_hash=metric_bounds)
+                            meta, result, expected=metric_task, encoding=encoding, bounds_hash=metric_bounds,
+                            config=cfg)
                     except (OSError, ValueError, TypeError, IndexError, KeyError) as exc:
                         result.update(eligible=False, metric_refusal=str(exc))
                     else:

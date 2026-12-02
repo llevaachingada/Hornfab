@@ -508,6 +508,11 @@ def build_native_training_set(config_path, *, scores_json, catalog_csv, limit=No
     rows = all_rows
     expected_config = str((payload.get("cohort") or {}).get("native_config")
                           or config_path.stem)
+    # B1 (2026-11-30): a cohort built from several configs of ONE task declares the set (and the
+    # ``bo.config_pool`` fingerprint that proved it). Absent -> the historical single name.
+    from .config_pool import validate_cohort_pool
+    pool_names = validate_cohort_pool(payload.get("cohort") or {}, config_path)
+    expected_configs = pool_names if pool_names is not None else {expected_config}
     brief_block = payload.get("brief") if isinstance(payload.get("brief"), Mapping) else {}
     expected_version = brief_block.get("objective_version")
     if expected_version is None:
@@ -552,8 +557,9 @@ def build_native_training_set(config_path, *, scores_json, catalog_csv, limit=No
         catalog_config = str(catalog_row.get("config_name") or "")
         score_config = str(score_row.get("config_name") or "")
         effective_config = catalog_config or score_config
-        if effective_config != expected_config or (
-                score_config and score_config != expected_config):
+        if (effective_config not in expected_configs or
+                (score_config and score_config not in expected_configs) or
+                (pool_names is not None and catalog_config != score_config)):
             refuse(obs_id, [NATIVE_R_CONFIG_MISMATCH], shard=shard, row=row_idx,
                    detail=f"catalog={catalog_config!r} score={score_config!r} "
                           f"expected={expected_config!r}")
@@ -584,6 +590,26 @@ def build_native_training_set(config_path, *, scores_json, catalog_csv, limit=No
         if meta is None:
             refuse(obs_id, [NATIVE_R_DATASET_ROW_MISSING], shard=shard, row=row_idx)
             continue
+        if pool_names is not None:
+            provenance = meta.get("provenance") or {}
+            source_name = meta.get("config_name")
+            if (source_name != effective_config or provenance.get("config") != source_name
+                    or meta.get("run_id") != catalog_row.get("run_id")
+                    or score_row.get("catalog_run_id") != meta.get("run_id")):
+                refuse(obs_id, [NATIVE_R_CONFIG_MISMATCH], shard=shard, row=row_idx,
+                       detail="multi-config source or run provenance mismatch")
+                continue
+        from . import surface_contract
+        if pool_names is not None or surface_contract.requires_identity(meta.get("params")):
+            from .config_pool import record_catalog_mismatches
+            changed = record_catalog_mismatches(meta, catalog_row)
+            allowed_runs = (payload.get("selection") or {}).get("run_ids")
+            if allowed_runs is not None and meta.get("run_id") not in allowed_runs:
+                changed.append("run_allowlist")
+            if changed:
+                refuse(obs_id, [NATIVE_R_IDENTITY_MISSING], shard=shard, row=row_idx,
+                       detail=f"stored catalog identity mismatch: {changed}")
+                continue
         if meta.get("ok") is not True:
             refuse(obs_id, [NATIVE_R_RECORD_NOT_OK], shard=shard, row=row_idx,
                    detail=str(meta.get("error") or "")[:200])
@@ -640,6 +666,12 @@ def build_native_training_set(config_path, *, scores_json, catalog_csv, limit=No
                               "active; the active-projection-v1 no-op does not apply")
                 continue
         try:
+            if surface_contract.requires_identity(params):
+                from ..design.generated import design_from_recipe
+                recipe = (meta.get("provenance") or {}).get("generator")
+                rebuilt = design_from_recipe(space, recipe, expected_design_hash=actual_design_hash)
+                if rebuilt.hash() != design.hash():
+                    raise ValueError("stored recipe differs from rebuilt design")
             x = projection.normalize_design(design, verify_round_trip=False)
             reconstructed = canonical_design(projection.denormalize(x), replay_cfg, space=space)
         except EncodingError as exc:
@@ -693,7 +725,8 @@ def build_native_training_set(config_path, *, scores_json, catalog_csv, limit=No
         block = params.get("grid")
         if isinstance(block, dict):
             from ..design.generators import rolled_family
-            if rolled_family.is_family_spec(block):
+            from . import surface_contract
+            if rolled_family.is_family_spec(block) or surface_contract.supports(block):
                 try:
                     mat = materialize_geometry(design, replay_cfg)
                     desc, _, throat_ok = geometry_checks(mat, cfg, params)
@@ -704,6 +737,13 @@ def build_native_training_set(config_path, *, scores_json, catalog_csv, limit=No
                     brief = getattr(cfg, "brief", None) or {}
                     product_envelope_ok = _envelope_ok(desc, brief.get("envelope") or {})
                     geometry_hash = materialized_geometry_hash(mat)
+                    if surface_contract.supports(block):
+                        stamp = score_row.get("surface_contract")
+                        claim = score_row.get("geometry_hash")
+                        if (stamp not in (None, surface_contract.SCHEMA)
+                                or (stamp == surface_contract.SCHEMA and not claim)
+                                or (claim is not None and claim != geometry_hash)):
+                            raise ValueError("historical replay surface identity mismatch")
                 except Exception as exc:  # noqa: BLE001 - historical data must fail closed
                     refuse(obs_id, [f"{NATIVE_R_ENCODE_REFUSED}:surface_replay"],
                            shard=shard, row=row_idx, detail=str(exc)[:200])
@@ -829,6 +869,8 @@ def build_native_training_set(config_path, *, scores_json, catalog_csv, limit=No
                     "ties by observation/design ID",
         },
     }
+    if len(expected_configs) > 1:
+        extra_meta["config_names"] = sorted(expected_configs)
     return replace(ts, meta={**ts.meta, **extra_meta})
 
 
@@ -851,6 +893,9 @@ def _geometry_hash(points: np.ndarray, formula: str) -> str:
 
 def materialized_geometry_hash(mat: Mapping[str, Any]) -> str:
     """Hash the complete resolved surface, preserving historical native identities."""
+    from . import surface_contract
+    if mat.get("surface_contract") == surface_contract.SCHEMA:
+        return surface_contract.geometry_hash(mat)
     if mat["formula"] != "rolled-family-v1":
         return _geometry_hash(mat["inner_points"], mat["formula"])
     h = hashlib.sha256(b"rolled-family-v1\0")
@@ -906,6 +951,12 @@ def materialize_geometry(design, config, *, resolution_mm: float = 20.0) -> dict
     if isinstance(params, dict) and "grid" in params:
         from hornlab_search.design.generators import rolled_family
         block = params["grid"]
+        from . import surface_contract
+        if surface_contract.supports(block):
+            try:
+                return surface_contract.resolve(design, config, resolution_mm=resolution_mm)
+            except Exception as exc:
+                raise UnsupportedGeometryError(f"registered surface resolve failed: {exc}") from exc
         if rolled_family.is_family_spec(block):
             try:
                 brief = getattr(config, "brief", None)
@@ -1097,7 +1148,9 @@ def build_candidate_pool(space, encoding, config, *, n: int = POOL_SIZE, seed: i
                          known_geometry_hashes: Iterable[str] | None = None,
                          known_identities: Iterable[tuple[str, str]] | None = None,
                          max_extra_seeds: int = 2,
-                         resolution_mm: float = 30.0) -> CandidatePool:
+                         resolution_mm: float = 30.0,
+                         ranked_vectors=None,
+                         max_accepted: int | None = None) -> CandidatePool:
     """Generate a finite scrambled-Sobol pool through the audited active projection.
 
     Cheap checks only: schema validation, a pure geometry resolve (no gmsh/BEM), brief envelope,
@@ -1109,6 +1162,20 @@ def build_candidate_pool(space, encoding, config, *, n: int = POOL_SIZE, seed: i
     if n < 1:
         raise DataError(f"n must be >= 1, got {n}")
     d = int(encoding.d)
+    # Explicit, opt-in ordered shortlist. Acquisition can rank unit vectors
+    # before expensive surface materialization. Legacy Sobol route unchanged.
+    if ranked_vectors is not None:
+        ranked_vectors = np.asarray(ranked_vectors, dtype=float)
+        if (ranked_vectors.ndim != 2 or ranked_vectors.shape[1] != d
+                or not len(ranked_vectors) or not np.isfinite(ranked_vectors).all()
+                or np.any((ranked_vectors < 0.) | (ranked_vectors > 1.))):
+            raise DataError("ranked_vectors must be finite active vectors in the unit box")
+        n = len(ranked_vectors)
+        max_extra_seeds = 0
+    elif max_accepted is not None:
+        raise DataError("max_accepted requires an explicit ranked shortlist")
+    if max_accepted is not None and not 1 <= int(max_accepted) <= n:
+        raise DataError("invalid ranked shortlist acceptance limit")
     solve_hash = intended_solve_identity(config)
     known = {str(h) for h in (known_geometry_hashes or ())}
     known_ids = {(str(a), str(b)) for a, b in (known_identities or ())}
@@ -1126,9 +1193,10 @@ def build_candidate_pool(space, encoding, config, *, n: int = POOL_SIZE, seed: i
         accepted: list[PoolCandidate] = []
         accepted_vectors: list[np.ndarray] = []
         seen_geometry: dict[tuple[str, str], str] = {}
-        unit, method = _sobol_unit(d, n, this_seed)
-        counts["generated"] = int(unit.shape[0])
+        unit, method = (_sobol_unit(d, n, this_seed) if ranked_vectors is None
+                        else (ranked_vectors, "caller_ranked_vectors"))
         for i in range(unit.shape[0]):
+            counts["generated"] += 1
             active = np.asarray(unit[i], dtype=float)
             try:
                 full = encoding.to_full(active)
@@ -1185,6 +1253,8 @@ def build_candidate_pool(space, encoding, config, *, n: int = POOL_SIZE, seed: i
             seen_geometry[identity] = cand.candidate_id
             counts["unique"] += 1
             counts["novel"] += 1
+            if max_accepted is not None and counts["novel"] >= int(max_accepted):
+                break
         aggregate["generated"] += counts["generated"]
         for key in ("schema_rejected", "envelope_rejected", "throat_rejected",
                     "geometry_rejected", "geometry_duplicate", "near_duplicate",
@@ -1192,7 +1262,7 @@ def build_candidate_pool(space, encoding, config, *, n: int = POOL_SIZE, seed: i
             aggregate[key] += counts[key]
         seed_reports.append({"seed": this_seed, "method": method, "counts": dict(counts)})
         if counts["novel"] > 0:
-            aggregate["generated"] = int(unit.shape[0])
+            aggregate["generated"] = counts["generated"]
             return CandidatePool(
                 status="ok", requested=int(n), seed=this_seed, seeds_tried=tuple(tried),
                 candidates=tuple(accepted), counts=counts, seed_reports=tuple(seed_reports),
@@ -1218,6 +1288,10 @@ def _jsonable_params(params) -> dict:
         if isinstance(value, (list, tuple)):
             out[str(key)] = [float(v) if isinstance(v, (int, float, np.floating, np.integer)) else v
                              for v in value]
+        elif key == "grid" and isinstance(value, dict):
+            # A grid is a durable recipe, not a display string. Preserve exact nested types.
+            from ..dataset.record import to_jsonable
+            out[str(key)] = to_jsonable(value)
         elif isinstance(value, (int, float, bool, str)) or value is None:
             out[str(key)] = value
         else:
@@ -1287,7 +1361,8 @@ def geometry_checks(mat: Mapping[str, Any], config, params: Mapping[str, Any]):
     inner = np.asarray(mat["inner_points"], dtype=float)
     desc = _surface_descriptors(inner)
     symmetry = mat.get("native_symmetry_plane")
-    if mat["formula"] != "rolled-family-v1":
+    from . import surface_contract
+    if mat["formula"] != "rolled-family-v1" and mat.get("surface_contract") != surface_contract.SCHEMA:
         w, h, depth = sampled_surface_extents_mm(inner, symmetry)
         desc.update(envelope_width_mm=w, envelope_height_mm=h, envelope_depth_mm=depth)
         return (desc, _envelope_ok(desc, _brief_envelope(config), 0.0),

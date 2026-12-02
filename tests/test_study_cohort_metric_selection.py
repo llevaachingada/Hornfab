@@ -92,3 +92,25 @@ def test_study_cohort_without_limit_still_ranks_the_whole_group(tmp_path):
     assert {row["design_hash"] for row in scores["rows"]} == {d.hash() for d in designs}
     selected = scores["selection"]["selected_ids"]
     assert len(selected) == 3 and len(set(selected)) == 3
+
+
+def test_explicit_two_seed_cohort_preserves_source_and_run_filter(tmp_path):
+    import yaml
+    from hornlab_search.bo.config_pool import validate_cohort_pool
+    cfg, dataset, _ = _write_dataset(tmp_path)
+    raw = dict(cfg.raw)
+    raw.pop("brief_file", None)
+    raw["brief"] = {k:v for k,v in cfg.brief.items() if k != "path"}
+    a, b = tmp_path/"a.yaml", tmp_path/"b.yaml"
+    a.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    other = cfg.name + "_seed2"
+    b.write_text(yaml.safe_dump({**raw,"name":other}), encoding="utf-8")
+    file = dataset/"shard-0000.jsonl"
+    rows = [json.loads(line) for line in file.read_text().splitlines()]
+    rows[1]["config_name"] = rows[1]["provenance"]["config"] = other
+    rows[2]["run_id"] = "held_out"
+    file.write_text("\n".join(json.dumps(row) for row in rows)+"\n", encoding="utf-8")
+    prepare([a,b],dataset,tmp_path/"out",run_ids=["run"])
+    scores = json.loads((tmp_path/"out"/"offline_scores.json").read_text())
+    assert len(scores["rows"]) == 2
+    assert validate_cohort_pool(scores["cohort"],a) == {cfg.name,other}

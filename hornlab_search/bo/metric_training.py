@@ -582,6 +582,9 @@ def _identity_mismatch_fields(reference: tuple[str, ...],
 
 
 def _physical_key(candidate: MetricTrainingCandidate):
+    from . import surface_contract
+    if candidate.source.get("surface_contract") == surface_contract.SCHEMA:
+        return ("closed_surface", candidate.geometry_hash, candidate.mesh_hash, candidate.solve_id)
     if candidate.physical_id:
         return ("physical", candidate.physical_id)
     if candidate.geometry_hash or candidate.mesh_hash or candidate.solve_id:
@@ -987,6 +990,24 @@ def build_metric_training_artifact(selection, *, identity_metadata: Mapping[str,
     schema = component_schema(version)
     schema_hash = component_schema_hash(version)
     metadata: dict[str, Any] = dict(stamped_metadata)
+    from . import surface_contract
+    if metadata.get("surface_contract") == surface_contract.SCHEMA:
+        surface_identities = {}
+        seen_surfaces = set()
+        for candidate in selected:
+            if (candidate.source.get("surface_contract") != surface_contract.SCHEMA or
+                    not surface_contract.valid_hash(candidate.geometry_hash) or
+                    not candidate.design_hash or not candidate.physical_id or not candidate.solve_id):
+                return _refused(("closed-surface observation identity missing",))
+            key = (candidate.geometry_hash, candidate.mesh_hash, candidate.solve_id)
+            if key in seen_surfaces:
+                return _refused(("duplicate closed-surface observation identity",))
+            seen_surfaces.add(key)
+            surface_identities[candidate.observation_id] = {
+                "geometry_hash": candidate.geometry_hash, "design_hash": candidate.design_hash,
+                "physical_id": candidate.physical_id, "solve_id": candidate.solve_id,
+            }
+        metadata["surface_identities"] = surface_identities
     metadata.update({
         "version": METRIC_TRAINING_VERSION,
         "objective_version": version,

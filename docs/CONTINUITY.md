@@ -1,5 +1,11 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass: geometry, BO and search infrastructure
+
+- Consolidated the reviewed production code from the geometry/optimization lane: closed-surface BO identity and generator-family registration (15 new families + 6 helpers, unique KINDs and stable digests), multi-config cohort pooling, v11+ size-policy admission in CLI/campaign/night runner, and the analysis/geometry/BO-preflight/cad diagnostic tools. All 20 targeted test files re-run after the parent's corrections: `221 passed`, exit 0 (thread caps; `-m "not slow and not gpu and not crosscheck"`, no `-n`).
+- Parent corrections before staging: reverted 12 historical typology YAMLs whose ±10 % bound widenings changed published experiment search spaces without authorization; restored repo-relative `mesh` paths in `tools/geometry/check_sculpted_mesh_fidelity.py` so evidence JSON is machine-independent; removed a duplicate `source:` key in `examples/score_identities.yaml` (lane edit).
+- `sobol_n16_raw` is NOT a pure duplicate: 16 configs match `sobol/` byte-for-byte but its manifest is a distinct n=16 experiment (`n_requested: 16`, `n_valid: 16`, `n_refused: 11` vs 24/24/16). Kept, with the shared configs recorded as intentionally duplicated in an ISSUES note.
+- No GPU, solver, queue or run-directory action; no test weakened or skipped.
 ## 2026-12-02 - integration pass 5/5: December monthly log rotation
 
 - Rotated the overdue monthly logs: all 386 dated CONTINUITY blocks (2026-11-01..11-30) and 180 dated ISSUES blocks (2026-11-16..11-30) moved verbatim to `docs/history/CONTINUITY_2026-11-01_2026-11-30.md` and `docs/history/ISSUES_2026-11-01_2026-11-30.md`. A byte-level check asserted every original section SHA-256 appears exactly once across archive + live before the write; archive SHA-256s are `a4d0b1b0…f4cf` and `12d48f8b…9882`. Eight December sections stay live in each file (24.6 KB / 11.7 KB, down from ~698 KB / ~552 KB).
