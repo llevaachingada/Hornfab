@@ -1,5 +1,10 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass: clean-checkout imports and missed tests
+
+- Found a clean-checkout hazard in the prior integration commit: `tests/test_campaign_size_policy.py` imported `hornlab_search/search/campaign_size_policy.py`, which was still untracked. It is now committed, along with the untracked BO config-pool/geometry-preflight tests, `tests/test_hf16k_compare.py`, the modified literature registry and its tests, and the blind runner's `research_blind_v1.runs.json` record.
+- Also removed two duplicate root-level `docs/CONTINUITY_2026-11-01_...`/`ISSUES_...` files left by the rotation helper; both were byte-identical to the archives in `docs/history/` (hash-verified before removal). No unique content was lost.
+- Tests (thread caps): `.venv\Scripts\python.exe -m pytest -m "not slow and not gpu and not crosscheck" -p no:cacheprovider -q tests/test_bo_config_pool.py tests/test_bo_preflight_geometry.py tests/test_bo_preflight_geometry_v4.py tests/test_hf16k_compare.py tests/test_research_literature.py` -> `68 passed`, exit 0.
 ## 2026-12-02 - integration pass: evidence folders and render sheets
 
 - Landed the reviewed evidence package (12 HF16k folders plus horn+woofer, native-GUI audit, midbody, P2 finalists, ten-inch driver catalog, V04 h-throat, V11 common ledger, v11 horn+woofer, system architecture WP2, directivity review, fav010 MRN, CMA/BO feed and compact-home summaries) and the three render generations. Raw NPZ/MP4/replay dumps remain ignored by the exact paths recorded in `docs/archive/2026-12/ARCHIVE_MANIFEST.md`; READMEs, JSON/CSV summaries and analysis scripts are committed.

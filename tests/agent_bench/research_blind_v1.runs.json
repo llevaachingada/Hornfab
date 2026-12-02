@@ -1,0 +1,12 @@
+{
+  "schema": "hornfab-research-retrieval-blind-runs-v1",
+  "pilot_executed": true,
+  "note": "Durable pilot-run marker. It is never cleared automatically. If any implementation tuning followed a pilot run, that split is burned as blind evidence; --acknowledge-tuned only permits a regression re-run.",
+  "runs": [
+    {
+      "at": "2026-12-02T02:06:50+00:00",
+      "split": "all",
+      "acknowledged_tuned": false
+    }
+  ]
+}

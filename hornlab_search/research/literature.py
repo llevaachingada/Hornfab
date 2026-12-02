@@ -1512,8 +1512,42 @@ def _route_view(route: dict) -> dict:
             "authorization": route.get("authorization", "none")}
 
 
+def _readiness(result: dict) -> dict:
+    """Whether this packet may be called CERTIFIABLE, and every reason it may not.
+
+    Advisory queries always return the packet; ``--require-ready`` is the only caller that turns
+    this into a non-zero exit. Blocking conditions are the packet's own: a stale index, a missing
+    required source, an edge that did not verify, an edge whose own status is stale/unavailable, a
+    contradictory edge, and any bridge warning.
+    """
+    blocking: list[dict] = []
+    if result.get("stale"):
+        index = result.get("index") or {}
+        blocking.append({"kind": "stale_index",
+                         "detail": f"index built {index.get('built_utc') or 'unknown'}, "
+                                   f"{len(result.get('stale_paths') or [])} path(s) changed"})
+    for item in result.get("missing") or []:
+        blocking.append({"kind": "missing", "id": item.get("id"), "why": item.get("why")})
+    for edge in result.get("bridge_edges") or []:
+        check = edge.get("check") or {}
+        if edge.get("status") == "resolved" and (check.get("resolved") is not True
+                                                 or check.get("ok") is not True):
+            blocking.append({"kind": "bridge_edge_unverified", "edge": edge.get("id"),
+                             "detail": check.get("detail")})
+        if edge.get("status") in ("stale", "unavailable"):
+            blocking.append({"kind": f"bridge_status_{edge['status']}", "edge": edge.get("id")})
+        if edge.get("relation") == "contradicts":
+            blocking.append({"kind": "contradictory_edge", "edge": edge.get("id")})
+    for warning in result.get("bridge_warnings") or []:
+        blocking.append({"kind": "bridge_warning", "detail": warning})
+    return {"certifiable": not blocking, "mode": result.get("readiness_mode") or "advisory",
+            "checked_edges": len(result.get("bridge_edges") or []), "blocking": blocking}
+
+
 def _stamp(result: dict, started: float) -> dict:
-    """Shared tail for every return path: elapsed time and the access legend."""
+    """Shared tail for every return path: elapsed time, readiness and the access legend."""
+    if result.get("readiness") is None:
+        result["readiness"] = _readiness(result)
     result["elapsed_ms"] = round((time.perf_counter() - started) * 1000.0, 1)
     result["access_legend"] = {"levels": ACCESS_LEVELS, "availability": ACCESS_AVAILABILITY,
                                "rights": RIGHTS,
@@ -1606,7 +1640,8 @@ def _exact_status(probe: dict | None, code_rows: list[dict]) -> str | None:
 
 def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
           route: str | None = None, family: str | None = None, metric: str | None = None,
-          request: Request | None = None, intent: str | None = None) -> dict:
+          request: Request | None = None, intent: str | None = None,
+          readiness: str = "advisory") -> dict:
     """Resolve one request to a bucketed source/claim/route packet. Read-only.
 
     With a usable index the records come from that database and from nowhere else, so a frozen
@@ -1618,6 +1653,10 @@ def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
     is reported as candidates with an explicit ``route_ambiguous`` flag, every claim/concept
     carries a tri-state ``applicability``, identifier-shaped input gets an ``exact_status``, and
     the ``routine_no_research`` route with no scientific intent returns an EMPTY packet on purpose.
+
+    ``readiness="advisory"`` (default) never changes the packet; it only fills ``readiness`` so the
+    caller can see WHY the packet is not certifiable. The CLI's ``--require-ready`` is the one place
+    that turns that verdict into a non-zero exit.
     """
     root = Path(root).resolve()
     started = time.perf_counter()
@@ -1672,6 +1711,8 @@ def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
         "required": [], "recommended": [], "contrary": [], "historical": [],
         "missing": [], "forbidden_equivalences": [], "applicability_warnings": [],
         "exact_status": None, "exact": None, "diversity": None, "routine": False,
+        "bridge_edges": [], "bridge_warnings": [], "derived_corrections": [],
+        "readiness": None, "readiness_mode": readiness,
         "warnings": warnings,
         "stale": stale["stale"], "stale_paths": stale["changes"],
     }
@@ -2196,6 +2237,52 @@ def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
     for bucket, cap in caps.items():
         result[bucket] = _dedupe(result[bucket], cap)
 
+    # --- evidence bridge: typed assertions attached to the claims this packet carries. The edges are
+    # added AFTER the cap and live in their own UNCAPPED bucket: an edge is the one item here that
+    # must never be lost to `--limit`, because dropping it would hide a failed check.
+    bridge_ctx = _bridge_load(root)
+    in_play_targets = {(str(item.get("kind")), str(item.get("id")))
+                       for bucket in ("required", "recommended", "contrary", "historical")
+                       for item in result[bucket]
+                       if item.get("kind") in ("claim", "route") and item.get("id")}
+    # A claim the REQUEST puts in play is a target even when the bucket cap cut its entry: the
+    # edges must not vanish because `--limit` truncated the claim they belong to.
+    in_play_targets |= {("claim", str(cid)) for cid in claim_hits}
+    if chosen is not None:
+        in_play_targets.add(("route", str(chosen["id"])))
+    bridge_records, bridge_errors, bridge_warnings = _bridge_evaluate(
+        bridge_ctx, set(claim_by_id), {str(r["id"]) for r in routes}, targets=in_play_targets)
+    result["bridge_edges"] = bridge_records
+    result["bridge_warnings"] = [str(w.get("why") or w.get("detail") or w.get("kind"))
+                                 for w in bridge_warnings]
+    for bucket in ("required", "recommended", "contrary", "historical"):
+        for item in result[bucket]:
+            if item.get("kind") != "claim" or not item.get("id"):
+                continue
+            mine = [rec for rec in bridge_records
+                    if rec.get("target", {}).get("kind") == "claim"
+                    and str(rec.get("target", {}).get("id")) == str(item["id"])]
+            if mine:
+                item["bridge_edges"] = mine
+    for problem in bridge_errors:
+        result["warnings"].append(
+            "evidence bridge: " + str(problem.get("why") or problem.get("detail")
+                                      or problem.get("kind") or "edge not verified"))
+    corrections, correction_errors, correction_warnings = _load_derived_corrections(root)
+    packet_claims = {str(item.get("id")) for bucket in
+                     ("required", "recommended", "contrary", "historical")
+                     for item in result[bucket] if item.get("kind") == "claim" and item.get("id")}
+    packet_claims |= {str(cid) for cid in claim_hits}
+    packet_families = set(declared_families)
+    result["derived_corrections"] = [
+        c for c in corrections
+        if (isinstance(c.get("target"), dict) and str(c["target"].get("id")) in packet_claims)
+        or (str((c.get("scope") or {}).get("family") or "") in packet_families)]
+    for problem in correction_errors:
+        result["warnings"].append("derived correction: " + str(problem.get("kind") or "invalid"))
+    for warning in correction_warnings:
+        result["warnings"].append("derived correction: " + str(warning.get("kind") or "warning"))
+
     # disclosed deciding documents go AFTER the cap so they never displace a retrieval hit
     tail = [d for d in scope_docs + expanded
             if str(d.get("path")) not in {str(i.get("path")) for i in result["recommended"]}]
@@ -2606,86 +2693,339 @@ def _bridge_pointer(document: Any, pointer: str) -> Any:
     return cur
 
 
-def _bridge_checks(root: Path, claim_ids: set[str], route_ids: set[str]
-                   ) -> tuple[list[dict], list[dict], dict]:
-    """Validate the evidence bridge: locators, finding ids, target ids and the numbers in ``holds``.
+#: Bridge schemas this module validates. v2 adds a TYPED assertion per edge: an exact locator, a
+#: named measure with unit/precision/frequency index, a declared identity and an artifact hash. v1
+#: (``holds`` plus a string locator) stays accepted, and its edges are never silently reclassified:
+#: they keep being re-checked by the textual checker at TEXTUAL strength.
+BRIDGE_SCHEMAS = ("hornfab-evidence-bridge-v1", "hornfab-evidence-bridge-v2")
+BRIDGE_RELATIONS = ("supports", "contradicts", "qualifies")
+BRIDGE_EVIDENCE_CLASSES = ("simulation", "physical_measurement", "derived_finding",
+                           "geometry_check", "theory")
+BRIDGE_STATUSES = ("resolved", "unavailable", "stale")
+BRIDGE_LOCATOR_KINDS = ("json_pointer", "m1_finding", "m1_cell")
+BRIDGE_SHA_BASIS = ("raw", "lf_normalized")
+#: A DERIVED correction records a value the knowledge layer derived from an artifact whose LABEL does
+#: not match its computation. It is bridge-adjacent (same reader, same doctor), not a claim.
+DERIVED_CORRECTIONS_REL = "docs/knowledge/derived/DERIVED_CORRECTIONS.yaml"
+DERIVED_SCHEMA = "hornfab-derived-corrections-v1"
 
-    ``docs/knowledge/EVIDENCE_BRIDGE.yaml`` joins a claim or route to evidence that already exists.
-    Nothing else in the codebase reads it, so every one of its edges would otherwise be guarded only
-    by convention. Returns ``(errors, warnings, summary)``; every finding carries
-    ``layer="bridge"`` so it sits under the doctor's existing lists.
 
-    What IS checked, per edge:
-      * the ``target`` names an existing claim note or route (else ``bridge_dangling_target``);
-      * a ``locator`` is a repo-relative ``docs/`` path whose file exists
-        (``bridge_missing_file`` / ``bridge_bad_locator``) and whose ``#/pointer`` resolves
-        (``bridge_bad_pointer``);
-      * a ``locator_m1_finding`` is an id present in the M1 snapshot's ``findings.ndjson``
-        (``bridge_missing_file`` / ``bridge_unknown_finding``);
-      * the numbers quoted in ``holds`` are re-checked against the value the locator selects:
-        at least one must BE that value, and every quoted number must appear somewhere in the
-        artifact it lives in (``bridge_holds_mismatch``). A non-JSON locator cannot be checked and
-        says so (``warning: bridge_holds_unchecked``).
+def _bridge_sha256(path: Path, basis: str = "lf_normalized") -> str:
+    """sha256 of an artifact on the declared byte basis.
 
-    What is NOT checked, deliberately: that the sentence's ATTRIBUTION is right (a number that is
-    real in the same artifact but belongs to another run is only caught when the pointer's own value
-    is missing from the sentence). This is a locator/number guard, not a re-reading of the evidence.
+    ``lf_normalized`` is the basis the M1 research view records (CRLF -> LF before hashing), so a
+    checkout whose line endings differ is not a false mismatch; ``raw`` hashes the bytes untouched.
+    """
+    raw = path.read_bytes()
+    if basis == "raw":
+        return hashlib.sha256(raw).hexdigest()
+    text = raw.decode("utf-8", errors="replace")
+    return hashlib.sha256(text.replace("\r\n", "\n").encode("utf-8")).hexdigest()
 
-    A missing bridge file is a WARNING only where the bridge's own referent exists (the M1 findings
-    file): a root that carries neither has no bridge layer at all and nothing to guard.
+
+def _bridge_precision_tolerance(precision: int) -> float:
+    """Half of the last digit a declared precision prints: ``precision=4`` -> 0.00005."""
+    return 0.5 * 10.0 ** (-int(precision))
+
+
+def _bridge_cell_value(cell: Any) -> Any:
+    """An M1 finding cell stores its value under ``v``; a bare value is accepted as itself."""
+    if isinstance(cell, dict) and "v" in cell:
+        return cell["v"]
+    return cell
+
+
+def _bridge_as_float(value: Any) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _packet_jsonable(value: Any) -> Any:
+    """Make a whole query packet JSON-serialisable with ``sort_keys=True``.
+
+    YAML 1.1 parses a bare ``on:`` key in a claim's ``review:`` mapping as boolean ``True``. The
+    packet is allowed to carry that field for the reader, but mixed bool/str keys make
+    ``json.dumps(sort_keys=True)`` raise ``TypeError``. Coerce every non-string key to text at the
+    rendering boundary only: the corpus, the index and the stored claim records are untouched.
+    """
+    if isinstance(value, dict):
+        return {(k if isinstance(k, str) else str(k)): _packet_jsonable(v)
+                for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_packet_jsonable(v) for v in value]
+    return value
+
+
+def _bridge_jsonable(value: Any) -> Any:
+    """Round-trip a record through JSON so a YAML date or tuple can never break ``--json``."""
+    try:
+        return json.loads(json.dumps(value, default=str, sort_keys=True))
+    except (TypeError, ValueError):  # pragma: no cover - defensive
+        return str(value)
+
+
+def _bridge_edge_id(index: int, edge: dict) -> str:
+    """Stable edge id: an explicit ``id`` wins, else ``<index>-<target kind>-<target>-<relation>``."""
+    explicit = str(edge.get("id") or "").strip()
+    if explicit:
+        return explicit
+    target = edge.get("target") if isinstance(edge.get("target"), dict) else {}
+    return (f"{index:02d}-{str(target.get('kind') or '?')}-"
+            f"{str(target.get('id') or '?')}-{str(edge.get('relation') or '?')}")
+
+
+def _bridge_is_v2(edge: dict) -> bool:
+    """An edge is v2 when it carries a typed locator/measure/legacy block; otherwise it is v1."""
+    return (isinstance(edge.get("locator"), dict) or isinstance(edge.get("measure"), dict)
+            or isinstance(edge.get("legacy"), dict) or "evidence_class" in edge)
+
+
+def _bridge_target(edge: dict) -> dict:
+    target = edge.get("target") if isinstance(edge.get("target"), dict) else {}
+    return {"kind": target.get("kind"), "id": target.get("id")}
+
+
+def _bridge_target_problem(target: dict, claim_ids: set[str], route_ids: set[str]) -> str:
+    """``""`` when the target names a real claim/route, else the reason it does not."""
+    target_kind = str(target.get("kind") or "")
+    target_id = str(target.get("id") or "")
+    if not target_id or target_kind not in ("claim", "route"):
+        return "a target must be {kind: claim|route, id: <id>}"
+    if target_kind == "claim" and target_id not in claim_ids:
+        return f"no note under {CLAIMS_DIR} declares id {target_id}"
+    if target_kind == "route" and target_id not in route_ids:
+        return f"{ROUTES_REL} declares no route {target_id}"
+    return ""
+
+
+def _bridge_identity_pairs(block: Any) -> dict[str, Any]:
+    """Flat identity fields, so a declared identity and an artifact compare key by key."""
+    out: dict[str, Any] = {}
+    if not isinstance(block, dict):
+        return out
+    for key in ("run_id", "design_id", "snapshot_id"):
+        if block.get(key) not in (None, ""):
+            out[key] = block[key]
+    mesh = block.get("mesh") if isinstance(block.get("mesh"), dict) else {}
+    for key in ("epw", "backend", "dof_range"):
+        if mesh.get(key) not in (None, ""):
+            out[f"mesh.{key}"] = mesh[key]
+    solve = block.get("solve") if isinstance(block.get("solve"), dict) else {}
+    for key in ("frequency_grid", "di_source", "interpolation"):
+        if solve.get(key) not in (None, ""):
+            out[f"solve.{key}"] = solve[key]
+    score = block.get("score") if isinstance(block.get("score"), dict) else {}
+    for key in ("objective_version", "frozen", "brief", "brief_hash"):
+        if score.get(key) not in (None, ""):
+            out[f"score.{key}"] = score[key]
+    return out
+
+
+def _bridge_identity_equal(declared: Any, observed: Any) -> bool:
+    """Same value, with numbers compared numerically (6 == 6.0) and lists element-wise."""
+    if isinstance(declared, (list, tuple)) or isinstance(observed, (list, tuple)):
+        left = list(declared) if isinstance(declared, (list, tuple)) else [declared]
+        right = list(observed) if isinstance(observed, (list, tuple)) else [observed]
+        return len(left) == len(right) and all(
+            _bridge_identity_equal(a, b) for a, b in zip(left, right))
+    left_num, right_num = _bridge_as_float(declared), _bridge_as_float(observed)
+    if left_num is not None and right_num is not None:
+        return abs(left_num - right_num) <= 1e-12
+    return str(declared) == str(observed)
+
+
+def _bridge_artifact_identity(document: Any, pointer: str = "",
+                              finding: Any = None) -> dict[str, Any]:
+    """Identity fields the ARTIFACT itself exposes at the locator's scope.
+
+    Only fields the artifact actually carries are returned. A declared identity field the artifact
+    does not expose is reported as unverifiable rather than silently accepted, so an identity is
+    never assumed just because the edge asserts it.
+    """
+    candidates: list[dict] = []
+    if isinstance(finding, dict):
+        candidates.append(finding)
+    if isinstance(document, dict):
+        candidates.append(document)
+        if pointer.startswith("/"):
+            cur: Any = document
+            for raw in pointer.split("/")[1:]:
+                token = raw.replace("~1", "/").replace("~0", "~")
+                try:
+                    if isinstance(cur, list):
+                        cur = cur[int(token)]
+                    elif isinstance(cur, dict):
+                        cur = cur[token]
+                    else:
+                        break
+                except (KeyError, IndexError, ValueError):
+                    break
+                if isinstance(cur, dict):
+                    candidates.append(cur)
+    flat: dict[str, Any] = {}
+    for cand in candidates:
+        for key in ("epw", "backend", "n_dof", "dof_range", "objective_version", "frozen",
+                    "brief", "brief_hash", "run_id", "design_id", "snapshot_id",
+                    "frequency_grid"):
+            if key in cand and key not in flat:
+                flat[key] = cand[key]
+    out: dict[str, Any] = {}
+    for key in ("run_id", "design_id", "snapshot_id"):
+        if key in flat:
+            out[key] = flat[key]
+    if "epw" in flat:
+        out["mesh.epw"] = flat["epw"]
+    if "backend" in flat:
+        out["mesh.backend"] = flat["backend"]
+    if "dof_range" in flat:
+        out["mesh.dof_range"] = flat["dof_range"]
+    if "n_dof" in flat:
+        out["mesh.n_dof"] = flat["n_dof"]
+    if "frequency_grid" in flat:
+        out["solve.frequency_grid"] = flat["frequency_grid"]
+    for key in ("objective_version", "frozen", "brief", "brief_hash"):
+        if key in flat:
+            out[f"score.{key}"] = flat[key]
+    return out
+
+
+def _bridge_frequency_grid(document: Any, pointer: str = "",
+                           finding: Any = None) -> list | None:
+    """The ``freqs`` grid an array index is an index INTO, or ``None`` when the artifact has none."""
+    def as_grid(value: Any) -> list | None:
+        if isinstance(value, (list, tuple)) and value:
+            return list(value)
+        return None
+
+    if isinstance(finding, dict):
+        grid = as_grid(finding.get("freqs"))
+        if grid is not None:
+            return grid
+    if not isinstance(document, dict):
+        return None
+    segments = [s for s in pointer.split("/")[1:] if s] if pointer.startswith("/") else []
+    for cut in range(len(segments), -1, -1):
+        base = "/" + "/".join(segments[:cut]) if cut else ""
+        candidate = (base + "/freqs") if base else "/freqs"
+        try:
+            grid = as_grid(_bridge_pointer(document, candidate))
+        except (KeyError, IndexError, ValueError):
+            continue
+        if grid is not None:
+            return grid
+    return None
+
+
+def _bridge_load(root: Path) -> dict:
+    """Read the bridge once and hold every referent an edge resolves against.
+
+    Loader-level failures are reported ONCE here (``bridge_missing`` / ``bridge_unparseable`` /
+    ``bridge_schema_mismatch``); the per-edge checkers then work from the returned context. A
+    checkout with no bridge file has no bridge layer at all, so that is a warning only where the M1
+    findings file the layer would join actually exists.
+
+    The M1 side is a reverse join only: this loader reads ``findings.ndjson`` and the sibling
+    ``manifest.json`` and never writes to the snapshot.
     """
     root = Path(root).resolve()
-    errors: list[dict] = []
-    warnings: list[dict] = []
-    summary: dict[str, Any] = {
-        "path": BRIDGE_REL, "present": False, "edges": 0, "checked": 0, "unavailable": 0,
-        "numeric_checked": 0, "numeric_unchecked": 0, "mismatches": 0,
+    ctx: dict[str, Any] = {
+        "root": root, "present": False, "data": None, "schema": None, "edges": [],
+        "findings": {}, "findings_rel": M1_FINDINGS_REL, "findings_reason": "",
+        "snapshot_id": None, "identities": {}, "measures": {}, "document_cache": {},
+        "errors": [], "warnings": [],
+        "summary": {"path": BRIDGE_REL, "present": False, "schema": None, "edges": 0,
+                    "checked": 0, "unavailable": 0, "numeric_checked": 0,
+                    "numeric_unchecked": 0, "mismatches": 0, "typed_edges": 0,
+                    "legacy_edges": 0, "typed_checked": 0, "legacy_checked": 0,
+                    "typed_ok": 0, "legacy_ok": 0, "stale_edges": 0,
+                    "contradicted_edges": 0, "derived_corrections": 0},
     }
     bridge_path = root / BRIDGE_REL
     if not bridge_path.is_file():
         if (root / M1_FINDINGS_REL).is_file():
-            warnings.append({"layer": "bridge", "kind": "bridge_missing", "path": BRIDGE_REL,
-                             "note": "the M1 snapshot this checkout carries has no evidence "
-                                     "bridge: claims/routes are joined to nothing machine-checked"})
-        return errors, warnings, summary
-    summary["present"] = True
+            ctx["warnings"].append({
+                "layer": "bridge", "kind": "bridge_missing", "path": BRIDGE_REL,
+                "note": "the M1 snapshot this checkout carries has no evidence bridge: claims/routes "
+                        "are joined to nothing machine-checked"})
+        return ctx
+    ctx["present"] = True
+    ctx["summary"]["present"] = True
 
     try:
         import yaml
         data = yaml.safe_load(bridge_path.read_text(encoding="utf-8"))
     except Exception as exc:  # unparseable is a broken file, not an absent one
-        errors.append({"layer": "bridge", "kind": "bridge_unparseable", "path": BRIDGE_REL,
-                       "detail": str(exc)})
-        return errors, warnings, summary
+        ctx["errors"].append({"layer": "bridge", "kind": "bridge_unparseable", "path": BRIDGE_REL,
+                              "detail": str(exc)})
+        return ctx
     if not isinstance(data, dict):
-        errors.append({"layer": "bridge", "kind": "bridge_unparseable", "path": BRIDGE_REL,
-                       "detail": "expected a mapping with `edges` and `unavailable`"})
-        return errors, warnings, summary
-    if data.get("schema") not in (None, BRIDGE_SCHEMA):
-        warnings.append({"layer": "bridge", "kind": "bridge_schema_mismatch", "path": BRIDGE_REL,
-                         "value": data.get("schema"), "expected": BRIDGE_SCHEMA})
+        ctx["errors"].append({"layer": "bridge", "kind": "bridge_unparseable", "path": BRIDGE_REL,
+                              "detail": "expected a mapping with `edges` and `unavailable`"})
+        return ctx
+    ctx["data"] = data
+    ctx["schema"] = data.get("schema")
+    ctx["summary"]["schema"] = ctx["schema"]
+    if ctx["schema"] not in (None, *BRIDGE_SCHEMAS):
+        ctx["warnings"].append({"layer": "bridge", "kind": "bridge_schema_mismatch",
+                                "path": BRIDGE_REL, "value": ctx["schema"],
+                                "expected": " | ".join(BRIDGE_SCHEMAS)})
 
-    # --- the M1 findings the `locator_m1_finding` form resolves against.
+    for row in data.get("identities") or []:
+        if isinstance(row, dict) and row.get("id"):
+            ctx["identities"][str(row["id"])] = row
+    for row in data.get("measures") or []:
+        if isinstance(row, dict) and row.get("name"):
+            ctx["measures"][str(row["name"])] = row
+
     findings_rel = _posix(str(data.get("m1_findings") or M1_FINDINGS_REL)).strip()
-    findings: dict[str, dict] | None = {}
-    findings_reason = ""
+    ctx["findings_rel"] = findings_rel
     if not _within(root, findings_rel) or not (root / findings_rel).is_file():
-        findings, findings_reason = None, f"unreadable or missing: {findings_rel}"
+        ctx["findings"] = None
+        ctx["findings_reason"] = f"unreadable or missing: {findings_rel}"
     else:
         try:
+            loaded: dict[str, dict] = {}
             for line in (root / findings_rel).read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     obj = json.loads(line)
                     if isinstance(obj, dict) and obj.get("id"):
-                        findings[str(obj["id"])] = obj
+                        loaded[str(obj["id"])] = obj
+            ctx["findings"] = loaded
         except Exception as exc:
-            findings, findings_reason = None, f"{findings_rel}: {exc}"
+            ctx["findings"] = None
+            ctx["findings_reason"] = f"{findings_rel}: {exc}"
+    manifest_rel = _posix(Path(findings_rel).parent / "manifest.json")
+    if _within(root, manifest_rel) and (root / manifest_rel).is_file():
+        try:
+            manifest = json.loads((root / manifest_rel).read_text(encoding="utf-8"))
+            if isinstance(manifest, dict):
+                ctx["snapshot_id"] = manifest.get("snapshot_id")
+        except Exception:  # pragma: no cover - a broken manifest is reported by the M1 layer
+            pass
 
-    document_cache: dict[str, Any] = {}
+    raw_edges = data.get("edges")
+    if raw_edges is not None and not isinstance(raw_edges, list):
+        ctx["errors"].append({"layer": "bridge", "kind": "bridge_unparseable", "path": BRIDGE_REL,
+                              "detail": "`edges` must be a list"})
+        raw_edges = []
+    for row in raw_edges or []:
+        if isinstance(row, dict):
+            ctx["edges"].append(row)
+        else:
+            # an edge that is not a mapping would otherwise vanish: `edges` is the whole point
+            ctx["warnings"].append({"layer": "bridge", "kind": "bridge_malformed_edge",
+                                    "path": BRIDGE_REL, "value": str(row)[:120],
+                                    "note": "an entry under `edges` is not a mapping and was skipped"})
+    ctx["summary"]["edges"] = len(ctx["edges"])
 
     def load_document(rel: str) -> tuple[Any, str | None]:
-        if rel in document_cache:
-            return document_cache[rel], None
+        cache = ctx["document_cache"]
+        if rel in cache:
+            return cache[rel], None
         try:
             text = (root / rel).read_text(encoding="utf-8")
             if Path(rel).suffix.lower() == ".ndjson":
@@ -2694,145 +3034,753 @@ def _bridge_checks(root: Path, claim_ids: set[str], route_ids: set[str]
                 value = json.loads(text)
         except Exception as exc:
             return None, str(exc)
-        document_cache[rel] = value
+        cache[rel] = value
         return value, None
 
-    def dangling(index: int, target: dict, why: str) -> None:
-        errors.append({"layer": "bridge", "kind": "bridge_dangling_target", "edge": index,
-                       "target": {"kind": target.get("kind"), "id": target.get("id")},
-                       "why": why})
+    ctx["load_document"] = load_document
+    return ctx
 
-    raw_edges = data.get("edges")
-    if raw_edges is not None and not isinstance(raw_edges, list):
-        errors.append({"layer": "bridge", "kind": "bridge_unparseable", "path": BRIDGE_REL,
-                       "detail": "`edges` must be a list"})
-        raw_edges = []
-    edges: list[dict] = []
-    for row in raw_edges or []:
-        if isinstance(row, dict):
-            edges.append(row)
+
+def _bridge_check_edge_legacy(ctx: dict, index: int, edge: dict,
+                              target_why: str = "") -> tuple[dict, list[dict], list[dict]]:
+    """Re-check ONE v1 edge exactly as before: the locator, then the numbers quoted by ``holds``.
+
+    This is the TEXTUAL checker and its strength is recorded as ``textual``: it proves the sentence
+    quotes numbers that exist in the artifact the locator selects, not that the attribution is right
+    (a value belonging to another run in the same file still passes here). It is kept, not deleted,
+    because the edges already on disk were written to this contract.
+    """
+    root = ctx["root"]
+    summary = ctx["summary"]
+    errors: list[dict] = []
+    warnings: list[dict] = []
+    record: dict[str, Any] = {
+        "kind": "bridge_edge", "edge": index, "id": _bridge_edge_id(index, edge),
+        "schema": "hornfab-evidence-bridge-v1", "target": _bridge_target(edge),
+        "relation": edge.get("relation"),
+        "locator": edge.get("locator") or edge.get("locator_m1_finding"),
+        "identity": edge.get("identity"), "holds": str(edge.get("holds") or ""),
+        "note": edge.get("note"), "evidence_class": None, "status": "resolved",
+        "measure": None, "scope": edge.get("scope") or {}, "caveats": [],
+        "reason": str(edge.get("note") or ""),
+        "legacy": {"holds": str(edge.get("holds") or ""), "check_strength": "textual"},
+        "check": {"strength": "textual", "resolved": False, "ok": None, "detail": ""},
+    }
+    summary["legacy_edges"] += 1
+    if target_why:
+        record["check"]["detail"] = target_why
+        record["check"]["ok"] = False
+        return _bridge_jsonable(record), errors, warnings
+
+    locator = edge.get("locator")
+    finding_id = edge.get("locator_m1_finding")
+    value: Any = _MISSING
+    document: Any = None
+    json_target = False
+    path_part = ""
+    target_ref = str(locator or finding_id or "")
+    if finding_id and not locator:
+        target_ref = f"{ctx['findings_rel']}#{finding_id}"
+        if ctx["findings"] is None:
+            errors.append({"layer": "bridge", "kind": "bridge_missing_file", "edge": index,
+                           "target": target_ref, "path": ctx["findings_rel"],
+                           "detail": ctx["findings_reason"]})
+        elif str(finding_id) not in ctx["findings"]:
+            errors.append({"layer": "bridge", "kind": "bridge_unknown_finding", "edge": index,
+                           "id": str(finding_id), "target": target_ref,
+                           "path": ctx["findings_rel"]})
         else:
-            # an edge that is not a mapping would otherwise vanish: `edges` is the whole point
-            warnings.append({"layer": "bridge", "kind": "bridge_malformed_edge",
-                             "path": BRIDGE_REL, "value": str(row)[:120],
-                             "note": "an entry under `edges` is not a mapping and was skipped"})
-    summary["edges"] = len(edges)
-    for index, edge in enumerate(edges):
-        target = edge.get("target") if isinstance(edge.get("target"), dict) else {}
-        target_kind = str(target.get("kind") or "")
-        target_id = str(target.get("id") or "")
-        if not target_id or target_kind not in ("claim", "route"):
-            dangling(index, target, "a target must be {kind: claim|route, id: <id>}")
-        elif target_kind == "claim" and target_id not in claim_ids:
-            dangling(index, target, f"no note under {CLAIMS_DIR} declares id {target_id}")
-        elif target_kind == "route" and target_id not in route_ids:
-            dangling(index, target, f"{ROUTES_REL} declares no route {target_id}")
-
-        locator = edge.get("locator")
-        finding_id = edge.get("locator_m1_finding")
-        value: Any = _MISSING
-        document: Any = None
-        json_target = False
-        path_part = ""
-        if finding_id and not locator:
-            target_ref = f"{findings_rel}#{finding_id}"
-            if findings is None:
-                errors.append({"layer": "bridge", "kind": "bridge_missing_file", "edge": index,
-                               "target": target_ref, "path": findings_rel,
-                               "detail": findings_reason})
-            elif str(finding_id) not in findings:
-                errors.append({"layer": "bridge", "kind": "bridge_unknown_finding", "edge": index,
-                               "id": str(finding_id), "target": target_ref, "path": findings_rel})
+            value = document = ctx["findings"][str(finding_id)]
+            summary["checked"] += 1
+            json_target = True
+    elif locator:
+        raw = str(locator)
+        path_part, _, pointer = raw.partition("#")
+        path_part = _posix(path_part.strip())
+        pointer = pointer.strip()
+        target_ref = raw
+        if not path_part.startswith("docs/") or not _within(root, path_part):
+            errors.append({"layer": "bridge", "kind": "bridge_bad_locator", "edge": index,
+                           "path": path_part, "target": target_ref,
+                           "why": "a locator must be a repo-relative path under docs/"})
+        elif not (root / path_part).is_file():
+            errors.append({"layer": "bridge", "kind": "bridge_missing_file", "edge": index,
+                           "path": path_part, "target": target_ref})
+        elif Path(path_part).suffix.lower() in (".json", ".ndjson"):
+            document, problem = ctx["load_document"](path_part)
+            if problem is not None:
+                errors.append({"layer": "bridge", "kind": "bridge_unparseable", "edge": index,
+                               "path": path_part, "target": target_ref, "detail": problem})
             else:
-                value = document = findings[str(finding_id)]
-                summary["checked"] += 1
-                json_target = True
-        elif locator:
-            raw = str(locator)
-            path_part, _, pointer = raw.partition("#")
-            path_part = _posix(path_part.strip())
-            pointer = pointer.strip()
-            target_ref = raw
+                try:
+                    value = (_bridge_pointer(document, pointer) if pointer else document)
+                except (KeyError, IndexError, ValueError) as exc:
+                    errors.append({"layer": "bridge", "kind": "bridge_bad_pointer", "edge": index,
+                                   "path": path_part,
+                                   "pointer": f"#{pointer}" if pointer else "",
+                                   "target": target_ref, "detail": str(exc)})
+                else:
+                    summary["checked"] += 1
+                    json_target = True
+    else:
+        errors.append({"layer": "bridge", "kind": "bridge_bad_locator", "edge": index,
+                       "target": _bridge_target(edge),
+                       "why": "an edge declares neither `locator` nor `locator_m1_finding`"})
+
+    holds = str(edge.get("holds") or "")
+    quoted = _bridge_numbers(holds)
+    record["check"]["resolved"] = value is not _MISSING
+    if not quoted or value is _MISSING:
+        # nothing numeric asserted, or the locator already failed (one error, not two)
+        record["check"]["ok"] = False if errors else None
+        record["check"]["detail"] = ("no numeric assertion in `holds`" if not quoted
+                                     else "locator did not resolve")
+        return _bridge_jsonable(record), errors, warnings
+    if not json_target:
+        summary["numeric_unchecked"] += 1
+        warnings.append({"layer": "bridge", "kind": "bridge_holds_unchecked", "edge": index,
+                         "path": path_part, "numbers": quoted,
+                         "note": "the locator points at a non-JSON artifact: the numbers quoted by "
+                                 "`holds` are NOT re-checked"})
+        record["check"]["detail"] = "non-JSON locator: numbers not re-checked"
+        return _bridge_jsonable(record), errors, warnings
+
+    hay_target = _bridge_haystack(value)
+    hay_artifact = hay_target if document is value else _bridge_haystack(document)
+    matched = [token for token in quoted if _bridge_matches(token, hay_target)]
+    absent = [token for token in quoted if not _bridge_matches(token, hay_artifact)]
+    summary["numeric_checked"] += 1
+    summary["legacy_checked"] += 1
+    if not matched:
+        summary["mismatches"] += 1
+        errors.append({"layer": "bridge", "kind": "bridge_holds_mismatch", "edge": index,
+                       "target": target_ref, "number": (absent or quoted)[0], "numbers": quoted,
+                       "why": "no number quoted by `holds` appears in the value the locator "
+                              "selects: the sentence and the pointer disagree"})
+        record["check"]["ok"] = False
+        record["check"]["detail"] = "no quoted number matches the selected value"
+    else:
+        for token in absent:
+            summary["mismatches"] += 1
+            errors.append({"layer": "bridge", "kind": "bridge_holds_mismatch", "edge": index,
+                           "target": target_ref, "number": token,
+                           "why": "the number appears nowhere in the artifact the locator points at"})
+        if errors:
+            record["check"]["ok"] = False
+        else:
+            summary["legacy_ok"] += 1
+            record["check"]["ok"] = True
+            record["check"]["detail"] = "quoted numbers present (textual strength only)"
+    return _bridge_jsonable(record), errors, warnings
+
+
+def _bridge_check_edge_v2(ctx: dict, index: int, edge: dict,
+                          target_why: str = "") -> tuple[dict, list[dict], list[dict]]:
+    """Re-check ONE typed edge against the artifact and cell it names.
+
+    In order: closed vocabularies; the locator resolves to the EXACT cell (never a haystack); the
+    artifact hash on its declared byte basis; the measure's value, unit, precision and frequency
+    index; then the declared identity against what the artifact itself exposes. A declared identity
+    field the artifact does not carry is reported UNVERIFIABLE rather than accepted.
+    """
+    root = ctx["root"]
+    summary = ctx["summary"]
+    errors: list[dict] = []
+    warnings: list[dict] = []
+    record: dict[str, Any] = {
+        "kind": "bridge_edge", "edge": index, "id": _bridge_edge_id(index, edge),
+        "schema": "hornfab-evidence-bridge-v2", "target": _bridge_target(edge),
+        "relation": str(edge.get("relation") or ""),
+        "evidence_class": str(edge.get("evidence_class") or ""),
+        "status": str(edge.get("status") or "resolved"),
+        "locator": edge.get("locator"), "measure": edge.get("measure"),
+        "scope": edge.get("scope") or {}, "caveats": list(edge.get("caveats") or []),
+        "reason": str(edge.get("reason") or edge.get("note") or ""),
+        "identity": edge.get("identity"), "artifact": edge.get("artifact") or {},
+        "legacy": edge.get("legacy") or {},
+        "check": {"strength": "typed", "resolved": False, "ok": None, "detail": ""},
+    }
+    summary["typed_edges"] += 1
+
+    def fail(kind: str, **fields: Any) -> None:
+        errors.append({"layer": "bridge", "kind": kind, "edge": index, "id": record["id"], **fields})
+
+    relation = record["relation"]
+    if relation not in BRIDGE_RELATIONS:
+        fail("bridge_bad_relation", value=relation, allowed=list(BRIDGE_RELATIONS))
+    if record["evidence_class"] not in BRIDGE_EVIDENCE_CLASSES:
+        fail("bridge_bad_evidence_class", value=record["evidence_class"],
+             allowed=list(BRIDGE_EVIDENCE_CLASSES))
+    if record["status"] not in BRIDGE_STATUSES:
+        fail("bridge_bad_status", value=record["status"], allowed=list(BRIDGE_STATUSES))
+    if relation == "contradicts":
+        summary["contradicted_edges"] += 1
+    if record["status"] == "stale":
+        summary["stale_edges"] += 1
+        warnings.append({"layer": "bridge", "kind": "bridge_edge_stale", "edge": index,
+                         "id": record["id"],
+                         "why": "the edge records that its own evidence is stale: it may be read "
+                                "advisiely but it cannot certify a packet"})
+    if record["caveats"] and not all(isinstance(c, str) for c in record["caveats"]):
+        warnings.append({"layer": "bridge", "kind": "bridge_bad_caveats", "edge": index,
+                         "id": record["id"], "note": "`caveats` must be a list of strings"})
+    if not record["reason"].strip():
+        warnings.append({"layer": "bridge", "kind": "bridge_edge_without_reason", "edge": index,
+                         "id": record["id"],
+                         "note": "a typed edge states WHY it exists: without a reason the edge is "
+                                 "an assertion without an argument"})
+    if target_why:
+        record["check"]["detail"] = target_why
+        record["check"]["ok"] = False
+        return _bridge_jsonable(record), errors, warnings
+
+    # --- artifact hash, on the declared byte basis. A missing artifact is an ERROR.
+    artifact = edge.get("artifact")
+    art_path = ""
+    if artifact:
+        if not isinstance(artifact, dict):
+            fail("bridge_bad_artifact", why="`artifact` must be a mapping {path, sha256, sha256_basis}")
+        else:
+            art_path = _posix(str(artifact.get("path") or "").strip())
+            basis = str(artifact.get("sha256_basis") or "lf_normalized").strip()
+            declared_sha = str(artifact.get("sha256") or "").strip()
+            if basis not in BRIDGE_SHA_BASIS:
+                fail("bridge_bad_artifact", path=art_path, value=basis,
+                     why="sha256_basis must be raw or lf_normalized")
+            elif not art_path.startswith("docs/") or not _within(root, art_path):
+                fail("bridge_bad_locator", path=art_path,
+                     why="an artifact path must be a repo-relative path under docs/")
+            elif not (root / art_path).is_file():
+                fail("bridge_missing_artifact", path=art_path,
+                     why="a declared artifact must exist: a missing artifact is an error, not a "
+                         "warning")
+            elif declared_sha:
+                try:
+                    digest = _bridge_sha256(root / art_path, basis)
+                except OSError as exc:
+                    fail("bridge_missing_artifact", path=art_path, detail=str(exc))
+                else:
+                    record["check"]["artifact_sha256"] = digest
+                    record["check"]["artifact_sha256_basis"] = basis
+                    if digest.lower() != declared_sha.lower():
+                        fail("bridge_artifact_hash_mismatch", path=art_path, basis=basis,
+                             declared=declared_sha, computed=digest,
+                             why="the declared bytes and the file on disk disagree; a value read "
+                                 "from different bytes is not the same evidence")
+
+    # --- status unavailable: the boundary is the assertion, so the reason is what is checked.
+    if record["status"] == "unavailable":
+        record["check"]["detail"] = "status=unavailable: no locator/measure is asserted"
+        return _bridge_jsonable(record), errors, warnings
+
+    # --- locator: the EXACT cell, never a haystack.
+    locator = edge.get("locator")
+    value: Any = _MISSING
+    document: Any = None
+    finding: Any = None
+    pointer = ""
+    if not isinstance(locator, dict):
+        fail("bridge_bad_locator", value=locator,
+             why="a v2 locator is a mapping: {kind: json_pointer|m1_finding|m1_cell, ...}")
+    else:
+        kind = str(locator.get("kind") or "")
+        if kind not in BRIDGE_LOCATOR_KINDS:
+            fail("bridge_bad_locator", value=kind, allowed=list(BRIDGE_LOCATOR_KINDS))
+        elif kind == "json_pointer":
+            path_part = _posix(str(locator.get("path") or "").strip())
+            pointer = str(locator.get("pointer") or "").strip()
             if not path_part.startswith("docs/") or not _within(root, path_part):
-                errors.append({"layer": "bridge", "kind": "bridge_bad_locator", "edge": index,
-                               "path": path_part, "target": target_ref,
-                               "why": "a locator must be a repo-relative path under docs/"})
+                fail("bridge_bad_locator", path=path_part,
+                     why="a locator must be a repo-relative path under docs/")
             elif not (root / path_part).is_file():
                 errors.append({"layer": "bridge", "kind": "bridge_missing_file", "edge": index,
-                               "path": path_part, "target": target_ref})
-            elif Path(path_part).suffix.lower() in (".json", ".ndjson"):
-                document, problem = load_document(path_part)
+                               "id": record["id"], "path": path_part})
+            else:
+                document, problem = ctx["load_document"](path_part)
                 if problem is not None:
-                    errors.append({"layer": "bridge", "kind": "bridge_unparseable",
-                                   "edge": index, "path": path_part, "target": target_ref,
-                                   "detail": problem})
+                    fail("bridge_unparseable", path=path_part, detail=problem)
                 else:
                     try:
                         value = (_bridge_pointer(document, pointer) if pointer else document)
                     except (KeyError, IndexError, ValueError) as exc:
-                        errors.append({"layer": "bridge", "kind": "bridge_bad_pointer",
-                                       "edge": index, "path": path_part,
-                                       "pointer": f"#{pointer}" if pointer else "",
-                                       "target": target_ref, "detail": str(exc)})
+                        fail("bridge_bad_pointer", path=path_part,
+                             pointer=f"#{pointer}" if pointer else "", detail=str(exc))
                     else:
                         summary["checked"] += 1
-                        json_target = True
         else:
-            errors.append({"layer": "bridge", "kind": "bridge_bad_locator", "edge": index,
-                           "target": {"kind": edge.get("target"),
-                                      "id": edge.get("target")},
-                           "why": "an edge declares neither `locator` nor `locator_m1_finding`"})
+            fid = str(locator.get("finding_id") or "").strip()
+            cell = str(locator.get("cell") or "").strip()
+            declared_snapshot = str(locator.get("snapshot_id") or "").strip()
+            if declared_snapshot and ctx["snapshot_id"] and declared_snapshot != ctx["snapshot_id"]:
+                fail("bridge_snapshot_mismatch", declared=declared_snapshot,
+                     actual=ctx["snapshot_id"],
+                     why="the edge names a snapshot, but the findings file belongs to another one")
+            if ctx["findings"] is None:
+                errors.append({"layer": "bridge", "kind": "bridge_missing_file", "edge": index,
+                               "id": record["id"], "path": ctx["findings_rel"],
+                               "detail": ctx["findings_reason"]})
+            elif fid not in ctx["findings"]:
+                errors.append({"layer": "bridge", "kind": "bridge_unknown_finding", "edge": index,
+                               "id": record["id"], "finding_id": fid,
+                               "path": ctx["findings_rel"]})
+            else:
+                finding = ctx["findings"][fid]
+                cells = finding.get("cells") if isinstance(finding.get("cells"), dict) else {}
+                if kind == "m1_cell":
+                    if not cell:
+                        fail("bridge_bad_locator", finding_id=fid,
+                             why="an m1_cell locator must name `cell`")
+                    elif cell not in cells:
+                        errors.append({"layer": "bridge", "kind": "bridge_unknown_cell",
+                                       "edge": index, "id": record["id"], "finding_id": fid,
+                                       "cell": cell, "path": ctx["findings_rel"]})
+                    else:
+                        value = _bridge_cell_value(cells[cell])
+                        document = finding
+                        summary["checked"] += 1
+                else:
+                    value = finding
+                    document = finding
+                    summary["checked"] += 1
 
-        holds = str(edge.get("holds") or "")
-        quoted = _bridge_numbers(holds)
-        if not quoted or value is _MISSING:
-            # nothing numeric asserted, or the locator already failed (one error, not two)
-            continue
-        if not json_target:
-            summary["numeric_unchecked"] += 1
-            warnings.append({"layer": "bridge", "kind": "bridge_holds_unchecked", "edge": index,
-                             "path": path_part, "numbers": quoted,
-                             "note": "the locator points at a non-JSON artifact: the numbers quoted "
-                                     "by `holds` are NOT re-checked"})
-            continue
-        hay_target = _bridge_haystack(value)
-        hay_artifact = hay_target if document is value else _bridge_haystack(document)
-        matched = [token for token in quoted if _bridge_matches(token, hay_target)]
-        absent = [token for token in quoted if not _bridge_matches(token, hay_artifact)]
-        summary["numeric_checked"] += 1
-        if not matched:
-            summary["mismatches"] += 1
-            errors.append({"layer": "bridge", "kind": "bridge_holds_mismatch", "edge": index,
-                           "target": target_ref, "number": (absent or quoted)[0],
-                           "numbers": quoted,
-                           "why": "no number quoted by `holds` appears in the value the locator "
-                                  "selects: the sentence and the pointer disagree"})
+    # --- measure: the exact value, at its own precision, with its unit and frequency index.
+    measure = edge.get("measure")
+    resolved: Any = _MISSING
+    if not isinstance(measure, dict):
+        fail("bridge_bad_measure", why="a v2 edge declares `measure` {name, value, unit, precision}")
+    else:
+        name = str(measure.get("name") or "").strip()
+        declared_value = _bridge_as_float(measure.get("value"))
+        unit = str(measure.get("unit") or "").strip()
+        try:
+            precision = int(measure.get("precision"))
+        except (TypeError, ValueError):
+            precision = None
+        if not name or declared_value is None or not unit or precision is None or precision < 0:
+            fail("bridge_bad_measure", name=name, value=measure.get("value"), unit=unit,
+                 precision=measure.get("precision"),
+                 why="a measure needs a name, a numeric value, a unit and an integer precision")
+        elif value is _MISSING:
+            pass  # the locator already failed: one error, not two
         else:
-            for token in absent:
+            cell_value = value
+            if isinstance(value, dict) and name in (value.get("cells") or {}):
+                cell_value = _bridge_cell_value(value["cells"][name])
+            elif isinstance(value, dict) and record["status"] == "resolved" and finding is None:
+                # a pointer that selected a whole run: name the FIELD it must hit
+                if name in value:
+                    cell_value = value[name]
+                else:
+                    fail("bridge_unknown_cell", name=name,
+                         why="the locator selects a mapping that has no field of this name")
+                    cell_value = _MISSING
+            if cell_value is not _MISSING:
+                index_value = measure.get("frequency_index")
+                declared_hz = _bridge_as_float(measure.get("frequency_hz"))
+                if declared_hz is not None and index_value is None:
+                    fail("bridge_bad_measure", name=name,
+                         why="frequency_hz needs frequency_index: a frequency without an index "
+                             "does not say which grid cell is asserted")
+                idx: int | None = None
+                if index_value is not None:
+                    try:
+                        idx = int(index_value)
+                    except (TypeError, ValueError):
+                        idx = None
+                if isinstance(cell_value, (list, tuple)):
+                    if idx is None:
+                        fail("bridge_bad_measure", name=name,
+                             why="the locator selects an array: name the frequency_index asserted")
+                    elif idx < 0 or idx >= len(cell_value):
+                        fail("bridge_bad_measure", name=name, frequency_index=index_value,
+                             length=len(cell_value),
+                             why="the frequency index is outside the selected array")
+                    else:
+                        resolved = cell_value[idx]
+                else:
+                    resolved = cell_value
+                if idx is not None and resolved is not _MISSING:
+                    # The index is anchored to the artifact's OWN grid whether the pointer selected
+                    # the array or one element of it: a swapped index is a different frequency.
+                    grid = _bridge_frequency_grid(document, pointer, finding)
+                    if grid is None:
+                        fail("bridge_frequency_unavailable", name=name,
+                             why="the artifact exposes no `freqs` grid at this scope, so the index "
+                                 "cannot be anchored to a frequency")
+                    elif idx < 0 or idx >= len(grid):
+                        fail("bridge_frequency_unavailable", name=name,
+                             frequency_index=idx, grid_length=len(grid))
+                    elif declared_hz is not None:
+                        grid_hz = _bridge_as_float(grid[idx])
+                        tol_hz = max(0.5 * 10.0 ** (-min(precision, 2)), 1e-9)
+                        if grid_hz is not None and abs(grid_hz - declared_hz) > tol_hz:
+                            fail("bridge_frequency_mismatch", name=name,
+                                 frequency_index=idx, declared_hz=declared_hz, grid_hz=grid_hz,
+                                 why="the asserted frequency is not the frequency at that index "
+                                     "of this artifact's own grid")
+                if resolved is not _MISSING:
+                    resolved_num = _bridge_as_float(resolved)
+                    if resolved_num is None:
+                        fail("bridge_measure_mismatch", name=name, declared=declared_value,
+                             resolved=resolved,
+                             why="the locator resolves to a non-numeric value")
+                    else:
+                        declared_tol = _bridge_as_float(measure.get("tolerance"))
+                        precision_tol = _bridge_precision_tolerance(precision)
+                        if declared_tol is not None and declared_tol < 0:
+                            fail("bridge_bad_measure", name=name, tolerance=declared_tol,
+                                 why="a tolerance cannot be negative")
+                        elif declared_tol is not None and declared_tol > precision_tol:
+                            fail("bridge_bad_measure", name=name, tolerance=declared_tol,
+                                 precision_tolerance=precision_tol,
+                                 why="a tolerance may not exceed the half-digit of the declared "
+                                     "precision: that would widen the assertion")
+                        else:
+                            tol = precision_tol if declared_tol is None else declared_tol
+                            record["check"]["resolved_value"] = resolved_num
+                            if abs(resolved_num - declared_value) > tol + 1e-12:
+                                fail("bridge_measure_mismatch", name=name,
+                                     declared=declared_value, resolved=resolved_num,
+                                     tolerance=tol,
+                                     why="the asserted value is not the value at the exact cell the "
+                                         "locator selects")
+                    expected_unit = None
+                    if name in ctx["measures"]:
+                        expected_unit = str(ctx["measures"][name].get("unit") or "").strip() or None
+                    if expected_unit is None and isinstance(document, dict) \
+                            and isinstance(document.get("units"), dict):
+                        expected_unit = str(document["units"].get(name) or "").strip() or None
+                    if expected_unit is not None and unit.lower() != expected_unit.lower():
+                        fail("bridge_unit_mismatch", name=name, declared=unit,
+                             expected=expected_unit,
+                             why="the unit is part of the assertion: the same number in another unit "
+                                 "is another measurement")
+                    elif expected_unit is None:
+                        record["check"]["unit_unverified"] = True
+
+    # --- identity: compare declared fields against what the artifact itself exposes.
+    identity = edge.get("identity")
+    identity_ref = edge.get("identity_ref")
+    if isinstance(identity, str) and identity.strip() and not identity_ref:
+        identity_ref = identity
+    declared_block = ctx["identities"].get(str(identity_ref)) if identity_ref else None
+    if identity_ref and declared_block is None:
+        fail("bridge_unknown_identity", identity_ref=str(identity_ref),
+             allowed=sorted(ctx["identities"]))
+    identity_block: dict[str, Any] = {}
+    if isinstance(identity, dict):
+        identity_block = identity
+    elif isinstance(declared_block, dict):
+        identity_block = declared_block
+    if isinstance(identity, dict) and isinstance(declared_block, dict):
+        for key, declared_value in _bridge_identity_pairs(identity).items():
+            pairs = _bridge_identity_pairs(declared_block)
+            if key in pairs and not _bridge_identity_equal(declared_value, pairs[key]):
+                fail("bridge_identity_mismatch", field=key, declared=declared_value,
+                     identity_ref=str(identity_ref), identity_value=pairs[key],
+                     why="the edge's inline identity disagrees with the identity it cites")
+    if identity_block:
+        observed = _bridge_artifact_identity(document, pointer, finding)
+        unverifiable: list[str] = []
+        for key, declared_value in _bridge_identity_pairs(identity_block).items():
+            if key in observed:
+                if not _bridge_identity_equal(declared_value, observed[key]):
+                    fail("bridge_identity_mismatch", field=key, declared=declared_value,
+                         artifact=observed[key],
+                         why="the artifact on disk was produced under another identity")
+            elif key == "mesh.dof_range" and "mesh.n_dof" in observed:
+                dof = _bridge_as_float(observed["mesh.n_dof"])
+                try:
+                    lo, hi = float(declared_value[0]), float(declared_value[1])
+                except (TypeError, ValueError, IndexError):
+                    unverifiable.append(key)
+                else:
+                    if dof is None or not (lo <= dof <= hi):
+                        fail("bridge_identity_mismatch", field=key, declared=declared_value,
+                             artifact=observed["mesh.n_dof"],
+                             why="the artifact's solved DOF count is outside the declared range")
+            else:
+                unverifiable.append(key)
+        if unverifiable:
+            warnings.append({"layer": "bridge", "kind": "bridge_identity_unverifiable",
+                             "edge": index, "id": record["id"], "fields": unverifiable,
+                             "note": "the artifact does not expose these identity fields, so they "
+                                     "are declared but NOT verified"})
+
+    # --- an OPTIONAL legacy block on a converted edge keeps its old sentence check. Dropping it
+    # silently would reclassify an assertion the file still declares.
+    legacy = edge.get("legacy")
+    if isinstance(legacy, dict) and str(legacy.get("holds") or "").strip():
+        quoted = _bridge_numbers(str(legacy["holds"]))
+        strength = str(legacy.get("check_strength") or "textual")
+        legacy_check: dict[str, Any] = {"strength": strength, "ok": None, "detail": ""}
+        if strength != "textual":
+            warnings.append({"layer": "bridge", "kind": "bridge_bad_legacy_strength",
+                             "edge": index, "id": record["id"], "value": strength,
+                             "note": "a `legacy` block is a textual assertion: check_strength must "
+                                     "be 'textual'"})
+            legacy_check["detail"] = "check_strength must be textual"
+        elif quoted and value is not _MISSING:
+            hay = _bridge_haystack(value)
+            hay_doc = hay if document is value else _bridge_haystack(document)
+            matched = [token for token in quoted if _bridge_matches(token, hay)]
+            absent = [token for token in quoted if not _bridge_matches(token, hay_doc)]
+            if not matched:
                 summary["mismatches"] += 1
-                errors.append({"layer": "bridge", "kind": "bridge_holds_mismatch", "edge": index,
-                               "target": target_ref, "number": token,
-                               "why": "the number appears nowhere in the artifact the locator "
-                                      "points at"})
+                fail("bridge_holds_mismatch", strength="textual", numbers=quoted,
+                     why="no number quoted by `legacy.holds` appears in the value the locator "
+                         "selects")
+                legacy_check["ok"] = False
+            elif absent:
+                for token in absent:
+                    summary["mismatches"] += 1
+                    fail("bridge_holds_mismatch", strength="textual", number=token,
+                         why="the number appears nowhere in the artifact the locator points at")
+                legacy_check["ok"] = False
+            else:
+                legacy_check["ok"] = True
+                legacy_check["detail"] = "quoted numbers present (textual strength only)"
+        else:
+            legacy_check["detail"] = "no numeric assertion in legacy.holds"
+        record["legacy"] = dict(record["legacy"], check=legacy_check)
 
+    record["check"]["resolved"] = resolved is not _MISSING
+    if not errors and record["check"]["resolved"]:
+        summary["typed_checked"] += 1
+        summary["typed_ok"] += 1
+        record["check"]["ok"] = True
+        record["check"]["detail"] = "typed value/unit/precision/frequency/identity verified"
+    elif errors:
+        record["check"]["ok"] = False
+        record["check"]["detail"] = record["check"]["detail"] or "typed check failed"
+    else:
+        record["check"]["detail"] = record["check"]["detail"] or "typed check did not resolve"
+    return _bridge_jsonable(record), errors, warnings
+
+
+def _bridge_evaluate(ctx: dict, claim_ids: set[str], route_ids: set[str],
+                     targets: Iterable[tuple[str, str]] | None = None
+                     ) -> tuple[list[dict], list[dict], list[dict]]:
+    """Check edges and return ``(records, errors, warnings)``.
+
+    ``targets`` restricts evaluation to the edges a packet actually carries (query); ``None`` checks
+    every edge (doctor). An edge outside ``targets`` is neither evaluated nor counted.
+    """
+    errors: list[dict] = []
+    warnings: list[dict] = []
+    records: list[dict] = []
+    wanted = None if targets is None else {(str(kind), str(tid)) for kind, tid in targets}
+    for index, edge in enumerate(ctx["edges"]):
+        target = edge.get("target") if isinstance(edge.get("target"), dict) else {}
+        target_kind = str(target.get("kind") or "")
+        target_id = str(target.get("id") or "")
+        if wanted is not None and (target_kind, target_id) not in wanted:
+            continue
+        target_why = _bridge_target_problem(target, claim_ids, route_ids)
+        if target_why:
+            errors.append({"layer": "bridge", "kind": "bridge_dangling_target", "edge": index,
+                           "target": {"kind": target.get("kind"), "id": target.get("id")},
+                           "why": target_why})
+        if _bridge_is_v2(edge):
+            record, edge_errors, edge_warnings = _bridge_check_edge_v2(
+                ctx, index, edge, target_why)
+        else:
+            record, edge_errors, edge_warnings = _bridge_check_edge_legacy(
+                ctx, index, edge, target_why)
+        errors.extend(edge_errors)
+        warnings.extend(edge_warnings)
+        records.append(record)
+    return records, errors, warnings
+
+
+def _load_derived_corrections(root: Path) -> tuple[list[dict], list[dict], list[dict]]:
+    """Read ``DERIVED_CORRECTIONS.yaml``: values derived from an artifact whose LABEL is wrong.
+
+    A correction is valid only when it says where the computation is (path + line + predicate), what
+    its scan floor and realised first frequency are, and what its label claims. The predicate must
+    contain the scan floor, the realised frequency cannot be below the floor, and a correction whose
+    label equals the floor is not a correction (there would be nothing to correct). No write happens
+    here or anywhere in this module.
+    """
+    root = Path(root).resolve()
+    path = root / DERIVED_CORRECTIONS_REL
+    errors: list[dict] = []
+    warnings: list[dict] = []
+    if not path.is_file():
+        return [], errors, warnings
+    try:
+        import yaml
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append({"layer": "derived", "kind": "derived_unparseable",
+                       "path": DERIVED_CORRECTIONS_REL, "detail": str(exc)})
+        return [], errors, warnings
+    if not isinstance(data, dict):
+        errors.append({"layer": "derived", "kind": "derived_unparseable",
+                       "path": DERIVED_CORRECTIONS_REL,
+                       "detail": "expected a mapping with `corrections`"})
+        return [], errors, warnings
+    if data.get("schema") not in (None, DERIVED_SCHEMA):
+        warnings.append({"layer": "derived", "kind": "derived_schema_mismatch",
+                         "path": DERIVED_CORRECTIONS_REL, "value": data.get("schema"),
+                         "expected": DERIVED_SCHEMA})
+    rows = data.get("corrections")
+    if rows is not None and not isinstance(rows, list):
+        errors.append({"layer": "derived", "kind": "derived_unparseable",
+                       "path": DERIVED_CORRECTIONS_REL, "detail": "`corrections` must be a list"})
+        rows = []
+    corrections: list[dict] = []
+    for index, row in enumerate(rows or []):
+        if not isinstance(row, dict):
+            warnings.append({"layer": "derived", "kind": "derived_malformed",
+                             "path": DERIVED_CORRECTIONS_REL, "value": str(row)[:120]})
+            continue
+        cid = str(row.get("id") or "").strip()
+        if not cid:
+            errors.append({"layer": "derived", "kind": "derived_missing_field", "row": index,
+                           "field": "id"})
+            continue
+        correction = _bridge_jsonable(row)
+        corrections.append(correction)
+        computation = row.get("computation") if isinstance(row.get("computation"), dict) else {}
+        artifact = row.get("artifact") if isinstance(row.get("artifact"), dict) else {}
+        missing = [field for field, present in (
+            ("computation.path", bool(computation.get("path"))),
+            ("computation.line", computation.get("line") is not None),
+            ("computation.predicate", bool(computation.get("predicate"))),
+            ("scan_floor_hz", row.get("scan_floor_hz") is not None),
+            ("realised_min_frequency_hz", row.get("realised_min_frequency_hz") is not None),
+            ("label_says_hz", row.get("label_says_hz") is not None),
+            ("artifact.path", bool(artifact.get("path"))),
+        ) if not present]
+        if missing:
+            errors.append({"layer": "derived", "kind": "derived_missing_field", "id": cid,
+                           "fields": missing})
+            continue
+        comp_path = _posix(str(computation["path"]))
+        if not _within(root, comp_path) or not (root / comp_path).is_file():
+            errors.append({"layer": "derived", "kind": "derived_missing_computation", "id": cid,
+                           "path": comp_path})
+        else:
+            try:
+                lines = (root / comp_path).read_text(encoding="utf-8", errors="replace").splitlines()
+                line_no = int(computation["line"])
+                line_text = lines[line_no - 1] if 0 < line_no <= len(lines) else ""
+            except (OSError, TypeError, ValueError):
+                line_text = ""
+            predicate = str(computation["predicate"]).strip()
+            compact_line = line_text.replace(" ", "")
+            if not line_text:
+                errors.append({"layer": "derived", "kind": "derived_missing_computation", "id": cid,
+                               "path": comp_path, "line": computation.get("line")})
+            elif compact_line and predicate.replace(" ", "") not in compact_line:
+                errors.append({"layer": "derived", "kind": "derived_predicate_mismatch", "id": cid,
+                               "path": comp_path, "line": computation.get("line"),
+                               "predicate": predicate})
+        art_path = _posix(str(artifact["path"]))
+        if not _within(root, art_path) or not (root / art_path).is_file():
+            errors.append({"layer": "derived", "kind": "derived_missing_artifact", "id": cid,
+                           "path": art_path})
+        else:
+            declared_sha = str(artifact.get("sha256") or "").strip()
+            basis = str(artifact.get("sha256_basis") or "lf_normalized").strip()
+            if basis not in BRIDGE_SHA_BASIS:
+                errors.append({"layer": "derived", "kind": "derived_bad_artifact", "id": cid,
+                               "path": art_path, "value": basis})
+            elif declared_sha:
+                try:
+                    digest = _bridge_sha256(root / art_path, basis)
+                except OSError as exc:
+                    errors.append({"layer": "derived", "kind": "derived_missing_artifact",
+                                   "id": cid, "path": art_path, "detail": str(exc)})
+                else:
+                    if digest.lower() != declared_sha.lower():
+                        errors.append({"layer": "derived", "kind": "derived_artifact_hash_mismatch",
+                                       "id": cid, "path": art_path, "basis": basis,
+                                       "declared": declared_sha, "computed": digest})
+        floor = _bridge_as_float(row.get("scan_floor_hz"))
+        realised = _bridge_as_float(row.get("realised_min_frequency_hz"))
+        label = _bridge_as_float(row.get("label_says_hz"))
+        if floor is not None and realised is not None and realised < floor:
+            errors.append({"layer": "derived", "kind": "derived_impossible_scan", "id": cid,
+                           "scan_floor_hz": floor, "realised_min_frequency_hz": realised,
+                           "why": "the realised first frequency cannot be below the scan floor"})
+        if floor is not None and label is not None and label == floor:
+            errors.append({"layer": "derived", "kind": "derived_not_a_correction", "id": cid,
+                           "scan_floor_hz": floor, "label_says_hz": label,
+                           "why": "the label agrees with the predicate: there is nothing to correct"})
+        if floor is not None and str(computation.get("predicate") or "") \
+                and str(int(floor)) not in str(computation.get("predicate")):
+            errors.append({"layer": "derived", "kind": "derived_predicate_mismatch", "id": cid,
+                           "scan_floor_hz": floor,
+                           "predicate": computation.get("predicate"),
+                           "why": "the scan floor the entry states does not appear in its predicate"})
+    return corrections, errors, warnings
+
+
+def _bridge_checks(root: Path, claim_ids: set[str], route_ids: set[str]
+                   ) -> tuple[list[dict], list[dict], dict]:
+    """Validate the evidence bridge: targets, locators, typed assertions and the derived corrections.
+
+    ``docs/knowledge/EVIDENCE_BRIDGE.yaml`` joins a claim or route to evidence that already exists.
+    Nothing else in the codebase reads it, so every one of its edges would otherwise be guarded only
+    by convention. Returns ``(errors, warnings, summary)``; every finding carries ``layer="bridge"``
+    so it sits under the doctor's existing lists.
+
+    What IS checked, per edge:
+      * the ``target`` names an existing claim note or route (else ``bridge_dangling_target``);
+      * a v1 edge's locator (string) resolves and the numbers quoted by ``holds`` appear in the value
+        it selects: TEXTUAL strength, reported as ``legacy`` (``bridge_holds_unchecked`` when the
+        locator points at a non-JSON artifact, ``bridge_holds_mismatch`` when a number is absent);
+      * a v2 edge's locator (mapping) resolves to the EXACT cell, and its ``measure`` matches that
+        cell's value at the declared precision, in the declared unit, at the declared frequency index
+        of the artifact's own grid (``bridge_measure_mismatch`` / ``bridge_unit_mismatch`` /
+        ``bridge_frequency_mismatch`` / ``bridge_frequency_unavailable``);
+      * a v2 edge's ``artifact`` exists (``bridge_missing_artifact`` is an ERROR, not a warning) and
+        hashes to its declared sha256 on the declared byte basis, CRLF -> LF for ``lf_normalized``
+        (``bridge_artifact_hash_mismatch``);
+      * a v2 edge's declared ``identity`` agrees with the identity the artifact itself exposes
+        (``bridge_identity_mismatch``); a field the artifact does not expose is reported as
+        ``bridge_identity_unverifiable`` rather than accepted.
+
+    What is NOT checked, deliberately: that a v1 ``holds`` sentence's ATTRIBUTION is right. That is
+    exactly what the typed form exists for. Neither form re-reads the evidence, and neither grants
+    anything.
+    """
+    root = Path(root).resolve()
+    ctx = _bridge_load(root)
+    summary = ctx["summary"]
+    errors: list[dict] = list(ctx["errors"])
+    warnings: list[dict] = list(ctx["warnings"])
+    if ctx["data"] is None:
+        return errors, warnings, summary
+
+    records, edge_errors, edge_warnings = _bridge_evaluate(ctx, claim_ids, route_ids)
+    errors.extend(edge_errors)
+    warnings.extend(edge_warnings)
+    summary["results"] = records
+
+    data = ctx["data"]
     unavailable = [r for r in (data.get("unavailable") or []) if isinstance(r, dict)]
     summary["unavailable"] = len(unavailable)
     for row_index, row in enumerate(unavailable):
         target = row.get("target") if isinstance(row.get("target"), dict) else {}
-        target_kind = str(target.get("kind") or "")
-        target_id = str(target.get("id") or "")
-        if not target_id or target_kind not in ("claim", "route"):
-            dangling(row_index, target, "an unavailable row's target must be a claim or a route")
-        elif target_kind == "claim" and target_id not in claim_ids:
-            dangling(row_index, target, f"no note under {CLAIMS_DIR} declares id {target_id}")
-        elif target_kind == "route" and target_id not in route_ids:
-            dangling(row_index, target, f"{ROUTES_REL} declares no route {target_id}")
+        why = _bridge_target_problem(target, claim_ids, route_ids)
+        if why:
+            errors.append({"layer": "bridge", "kind": "bridge_dangling_target", "row": row_index,
+                           "target": {"kind": target.get("kind"), "id": target.get("id")},
+                           "why": why})
         if not str(row.get("reason") or "").strip():
             warnings.append({"layer": "bridge", "kind": "bridge_unavailable_without_reason",
                              "row": row_index,
                              "target": {"kind": target.get("kind"), "id": target.get("id")},
                              "note": "an `unavailable` row states a boundary of the file; it must "
                                      "say why the evidence cannot be expressed here"})
+
+    corrections, derived_errors, derived_warnings = _load_derived_corrections(root)
+    errors.extend(derived_errors)
+    warnings.extend(derived_warnings)
+    summary["derived_corrections"] = len(corrections)
     return errors, warnings, summary
 
 
@@ -2985,11 +3933,20 @@ def doctor(root: Path, *, strict: bool = False) -> dict:
     errors.extend(bridge_errors)
     warnings.extend(bridge_warnings)
 
+    bridge_report = {k: v for k, v in bridge.items() if k != "results"}
     return {"schema": SCHEMA, "ok": not errors and not (strict and warnings), "strict": strict,
             "errors": errors, "warnings": warnings, "legacy": legacy, "index": index_state,
+            "bridge": bridge_report,
             "counts": {"sources": len(sources), "claims": len(claims), "concepts": len(concepts),
                        "metrics": len(metrics), "routes": len(routes),
-                       "bridge_edges": bridge["edges"], "bridge_edges_checked": bridge["checked"]}}
+                       "bridge_edges": bridge["edges"], "bridge_edges_checked": bridge["checked"],
+                       "bridge_edges_typed": bridge["typed_edges"],
+                       "bridge_edges_legacy": bridge["legacy_edges"],
+                       "bridge_edges_typed_ok": bridge["typed_ok"],
+                       "bridge_edges_legacy_ok": bridge["legacy_ok"],
+                       "bridge_edges_stale": bridge["stale_edges"],
+                       "bridge_edges_contradicting": bridge["contradicted_edges"],
+                       "derived_corrections": bridge["derived_corrections"]}}
 
 
 def coverage(root: Path) -> dict:
@@ -3313,6 +4270,32 @@ def _render_detail(item: dict) -> list[str]:
                    f"{item.get('ref')} @ {item.get('locator') or '(no locator)'} — {item.get('why')}")
         if item.get("note"):
             out.append(f"  - {item['note']}")
+    elif kind == "bridge_edge":
+        check = item.get("check") or {}
+        target = item.get("target") or {}
+        locator = item.get("locator")
+        locator_text = locator if isinstance(locator, str) else json.dumps(
+            locator, sort_keys=True, ensure_ascii=False)
+        out.append(f"- `{item.get('id')}` {item.get('relation')} "
+                   f"[{item.get('evidence_class') or 'unclassified'}] "
+                   f"status={item.get('status')} -> {target.get('kind')}:{target.get('id')}")
+        out.append(f"  - locator: {locator_text}")
+        measure = item.get("measure")
+        if isinstance(measure, dict):
+            line = (f"  - measure: {measure.get('name')} = {measure.get('value')} "
+                    f"{measure.get('unit')} @ precision {measure.get('precision')}")
+            if measure.get("frequency_index") is not None:
+                line += (f" (frequency_index {measure.get('frequency_index')}"
+                         + (f" = {measure.get('frequency_hz')} Hz"
+                            if measure.get("frequency_hz") is not None else "") + ")")
+            out.append(line)
+        out.append(f"  - check: {check.get('strength')} resolved={check.get('resolved')} "
+                   f"ok={check.get('ok')}"
+                   + (f" — {check['detail']}" if check.get("detail") else ""))
+        if item.get("reason"):
+            out.append(f"  - reason: {item['reason']}")
+        for caveat in (item.get("caveats") or [])[:3]:
+            out.append(f"  - caveat: {caveat}")
     elif kind == "passage":
         marker = "ADVISORY " if item.get("advisory") else ""
         out.append(f"- {marker}{item.get('path')}:{item.get('line')} "
@@ -3328,7 +4311,7 @@ def _render_detail(item: dict) -> list[str]:
                    f"{item.get('record_layer')} at {item.get('path')}:{item.get('line')} "
                    f"— {item.get('why')}")
     else:
-        out.append(f"- {json.dumps(item, sort_keys=True, ensure_ascii=False)[:300]}")
+        out.append(f"- {json.dumps(_packet_jsonable(item), sort_keys=True, ensure_ascii=False, default=str)[:300]}")
     return out
 
 
@@ -3418,6 +4401,36 @@ def to_markdown(result: dict) -> str:
     block("Recommended", result.get("recommended") or [])
     block("Historical (provenance, not current)", result.get("historical") or [])
     block("Missing / unresolved", result.get("missing") or [])
+
+    # The evidence bridge is UNCAPPED here on purpose: every edge id is printed even at --limit 1,
+    # because an edge the reader cannot see is an edge check that might as well not have run.
+    edges = result.get("bridge_edges") or []
+    if edges:
+        out.append("\n## Evidence bridge")
+        out.append(f"edges (all {len(edges)}, uncapped): "
+                   + ", ".join(f"`{e.get('id')}`" for e in edges))
+        failed = [e for e in edges if (e.get("check") or {}).get("ok") is not True]
+        if failed:
+            out.append("not verified: " + ", ".join(f"`{e.get('id')}`" for e in failed))
+        for edge in edges[:4]:
+            out.extend(_render_detail(edge))
+        if len(edges) > 4:
+            out.append(f"overflow: {len(edges) - 4} more bridge edge(s) — ids: "
+                       + ", ".join(f"`{e.get('id')}`" for e in edges[4:]))
+    corrections = result.get("derived_corrections") or []
+    if corrections:
+        out.append("\n## Derived corrections")
+        for correction in corrections[:4]:
+            out.append(f"- `{correction.get('id')}` — label says "
+                       f"{correction.get('label_says_hz')} Hz, computed from "
+                       f"{correction.get('scan_floor_hz')} Hz "
+                       f"(first realised {correction.get('realised_min_frequency_hz')} Hz)")
+        if len(corrections) > 4:
+            out.append("overflow: " + ", ".join(f"`{c.get('id')}`" for c in corrections[4:]))
+    readiness = result.get("readiness") or {}
+    if readiness.get("certifiable") is False:
+        out.append(f"\nreadiness: NOT CERTIFIABLE ({len(readiness.get('blocking') or [])} blocking "
+                   "item(s)) — advisory only; see the readiness block in --json")
     if result.get("metrics"):
         out.append("\n## Metrics")
         for met in result["metrics"][:6]:
@@ -3454,6 +4467,7 @@ def to_markdown(result: dict) -> str:
     out.append("\n---")
     out.append("A retrieval hit is not evidence, not a reading, and not an authorization. "
                "Literature may justify a test; it never authorizes a campaign, gate, weight or GPU solve.")
+    out.append("A retrieval hit is not evidence; an edge check is not scientific review.")
     return "\n".join(out)
 
 
@@ -3485,6 +4499,9 @@ def add_subcommands(subparsers) -> None:
     q.add_argument("--allow-stale", action="store_true",
                    help="acknowledge quoting frozen-but-outdated records: exit 0 even when the "
                         "index is stale (the packet still prints the STALE INDEX line first)")
+    q.add_argument("--require-ready", action="store_true",
+                   help="exit 4 when the packet is not certifiable (stale index, missing required "
+                        "source, unverified/stale/contradictory bridge edge, bridge warning)")
 
     d = sub.add_parser("doctor", help="structural validation of the registry, claims and index")
     d.add_argument("--root", default=".")
@@ -3517,8 +4534,10 @@ def dispatch(args) -> int:
             print(f"  {len(manifest['problems'])} registry finding(s); run `literature doctor`")
         return 0
     if cmd == "query":
+        require_ready = bool(getattr(args, "require_ready", False))
         result = query(args.text, root=root, db=Path(args.db) if args.db else None,
-                       limit=args.limit, route=args.route, family=args.family, metric=args.metric)
+                       limit=args.limit, route=args.route, family=args.family, metric=args.metric,
+                       readiness="required" if require_ready else "advisory")
         allow_stale = bool(getattr(args, "allow_stale", False))
         error = result.get("error") or {}
         if error.get("kind") == "unknown_route":
@@ -3526,10 +4545,12 @@ def dispatch(args) -> int:
             # would let an agent quote a different route's evidence as if it had been chosen.
             print(f"literature query: unknown route {error['route']!r}; not in {ROUTES_REL}. "
                   f"Known routes: {', '.join(error.get('known_routes') or [])}", file=sys.stderr)
-            print(json.dumps(result, sort_keys=True, indent=1, ensure_ascii=False)
+            print(json.dumps(_packet_jsonable(result), sort_keys=True, indent=1,
+                             ensure_ascii=False, default=str)
                   if args.json else to_markdown(result))
             return 2
-        print(json.dumps(result, sort_keys=True, indent=1, ensure_ascii=False)
+        print(json.dumps(_packet_jsonable(result), sort_keys=True, indent=1,
+                         ensure_ascii=False, default=str)
               if args.json else to_markdown(result))
         if result.get("stale") and not allow_stale:
             # Exit 0 here would let a stale packet be quoted as current: the caller must either
@@ -3540,13 +4561,33 @@ def dispatch(args) -> int:
                   "are FROZEN values, not current files: run `literature build`, or pass "
                   "--allow-stale to quote them knowingly.", file=sys.stderr)
             return 3
+        readiness = result.get("readiness") or {}
+        if require_ready and not readiness.get("certifiable"):
+            # Exit 4 sits AFTER the unknown-route (2) and stale (3) exits: a broken route or a
+            # frozen answer is the more specific failure and must keep its own code.
+            blocking = readiness.get("blocking") or []
+            for item in blocking[:10]:
+                print(f"literature query: not certifiable - {item.get('kind')}"
+                      + (f" ({item.get('edge') or item.get('id')})"
+                         if item.get("edge") or item.get("id") else "")
+                      + (f": {item['detail']}" if item.get("detail") else ""), file=sys.stderr)
+            if len(blocking) > 10:
+                print(f"literature query: ... and {len(blocking) - 10} more blocking item(s)",
+                      file=sys.stderr)
+            print(f"literature query: packet is NOT CERTIFIABLE ({len(blocking)} blocking item(s)). "
+                  "It stays advisory: do not quote it as evidence.", file=sys.stderr)
+            return 4
         return 0
     if cmd == "doctor":
         report = doctor(root, strict=args.strict)
         print(json.dumps(report, sort_keys=True, indent=1, ensure_ascii=False))
         counts = report.get("counts") or {}
         bridge = (f"bridge: {counts.get('bridge_edges_checked', 0)}/"
-                  f"{counts.get('bridge_edges', 0)} edge(s) checked")
+                  f"{counts.get('bridge_edges', 0)} edge(s) checked"
+                  f" ({counts.get('bridge_edges_typed', 0)} typed, "
+                  f"{counts.get('bridge_edges_legacy', 0)} legacy textual"
+                  + (f", {counts.get('derived_corrections', 0)} derived correction(s)"
+                     if counts.get("derived_corrections") else "") + ")")
         if report["errors"]:
             print(f"doctor: {len(report['errors'])} error(s), {len(report['warnings'])} warning(s), "
                   f"{len(report.get('legacy') or [])} legacy label(s); {bridge}", file=sys.stderr)

@@ -12,6 +12,7 @@ The suite has two halves:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 from pathlib import Path
@@ -498,3 +499,323 @@ def test_existing_cases_still_declare_only_supported_answer_key_fields():
         case = yaml.safe_load(path.read_text(encoding="utf-8"))
         assert "required_source_ids" not in (case.get("answer_key") or {}), path.name
 
+# --------------------------------------------------------------- evidence bridge (typed v2)
+#
+# The bridge is the one place a claim meets a stored number. These tests are the adversarial forms
+# the legacy haystack could not catch: a same-value number from ANOTHER run, a swapped frequency
+# index, a changed unit, a changed artifact hash, a wrong identity, and a missing artifact. Each
+# mutation is applied to a small fixture artifact, so the failure has exactly one cause.
+
+ARTIFACT_REL = "docs/knowledge/fixture/results.json"
+FINDINGS_REL = "docs/knowledge/fixture/findings.ndjson"
+MANIFEST_REL = "docs/knowledge/fixture/manifest.json"
+
+#: Two runs with DIFFERENT values, one shared grid. `65.6654` exists in the file but belongs to
+#: run_b: the legacy way of matching "a number that exists in the artifact" cannot see that.
+ARTIFACT = {
+    "units": {"H": "deg", "V": "deg"},
+    "run_a": {"run_id": "runA", "epw": 6.0, "backend": "beat_cuda", "n_dof": 3495,
+              "objective_version": 11, "freqs": [2000.0, 4000.0, 8000.0],
+              "H": [40.0, 50.0, 54.8392], "V": [30.0, 35.0, 40.0], "J": 4.6755,
+              "min_re_z_from_900": 0.9928},
+    "run_b": {"run_id": "runB", "epw": 9.0, "backend": "beat_cuda", "n_dof": 6787,
+              "objective_version": 11, "freqs": [2000.0, 4000.0, 8000.0],
+              "H": [41.0, 51.0, 65.6654], "V": [31.0, 36.0, 41.0], "J": 5.4070,
+              "min_re_z_from_900": 0.8638},
+}
+
+
+def _artifact_text() -> str:
+    return json.dumps(ARTIFACT, indent=1)
+
+
+def _lf_sha(text: str) -> str:
+    return hashlib.sha256(text.replace("\r\n", "\n").encode("utf-8")).hexdigest()
+
+
+def _typed_edge(**overrides) -> dict:
+    edge = {
+        "id": "edge-H-8000",
+        "target": {"kind": "claim", "id": "KH-900"},
+        "relation": "supports",
+        "evidence_class": "simulation",
+        "status": "resolved",
+        "locator": {"kind": "json_pointer", "path": ARTIFACT_REL, "pointer": "/run_a/H/2"},
+        "measure": {"name": "H", "value": 54.8392, "unit": "deg", "precision": 4,
+                    "frequency_index": 2, "frequency_hz": 8000.0},
+        "artifact": {"path": ARTIFACT_REL, "sha256": _lf_sha(_artifact_text()),
+                     "sha256_basis": "lf_normalized"},
+        "identity": {"run_id": "runA",
+                     "mesh": {"epw": 6.0, "backend": "beat_cuda", "dof_range": [3400, 3600]},
+                     "score": {"objective_version": 11}},
+        "reason": "the saved control run's H at 8 kHz",
+        "scope": {"family": "one"},
+    }
+    edge.update(overrides)
+    return edge
+
+
+def _write_bridge(root: Path, edges: list[dict],
+                  schema: str = "hornfab-evidence-bridge-v2") -> None:
+    """Rewrite the bridge file and rebuild the index (the bridge is an indexed .yaml)."""
+    payload = {"schema": schema, "m1_findings": FINDINGS_REL,
+               "measures": [{"name": "H", "unit": "deg"}, {"name": "V", "unit": "deg"},
+                            {"name": "J", "unit": "1"},
+                            {"name": "min_re_z_from_900", "unit": "1"}],
+               "edges": edges, "unavailable": []}
+    (root / "docs/knowledge/EVIDENCE_BRIDGE.yaml").write_text(
+        json.dumps(payload, indent=1), encoding="utf-8")
+    L.build_index(root)
+
+
+def _bridge_fixture(tmp_path: Path, edges: list[dict]) -> Path:
+    root = _fixture(tmp_path)
+    (root / "docs/knowledge/fixture").mkdir(parents=True, exist_ok=True)
+    # CRLF on purpose: the M1 research view hashes the LF-NORMALISED text, so a raw-byte check
+    # would false-fail on a working file whose line endings differ.
+    (root / ARTIFACT_REL).write_bytes(
+        _artifact_text().replace("\n", "\r\n").encode("utf-8"))
+    findings = [{"id": "find0001", "cells": {"H_8000": {"v": 54.8392}},
+                 "strength": "1 simulated pair", "scope": "fixture"}]
+    (root / FINDINGS_REL).write_text(
+        "\n".join(json.dumps(row) for row in findings) + "\n", encoding="utf-8")
+    (root / MANIFEST_REL).write_text(json.dumps({"snapshot_id": "snap_fixture"}),
+                                     encoding="utf-8")
+    _write_bridge(root, edges)
+    return root
+
+
+@pytest.fixture()
+def bridge_root(tmp_path):
+    return _bridge_fixture(tmp_path, [_typed_edge()])
+
+
+def _bridge_errors(report: dict) -> list[dict]:
+    return [e for e in report["errors"] if e.get("layer") == "bridge"]
+
+
+def _error_kinds(report: dict) -> set[str]:
+    return {e.get("kind") for e in report["errors"]}
+
+
+def _bridge_edges(root: Path) -> list[dict]:
+    return L.query("KH-900", root=root, limit=1)["bridge_edges"]
+
+
+def test_typed_edge_verifies_the_exact_cell_and_the_lf_hash(bridge_root):
+    """Baseline: the exact cell, the declared unit/precision/frequency and the LF hash all agree."""
+    report = L.doctor(bridge_root)
+    assert _bridge_errors(report) == []
+    assert report["counts"]["bridge_edges_typed"] == 1
+    record = _bridge_edges(bridge_root)[0]
+    assert record["check"]["strength"] == "typed"
+    assert record["check"]["ok"] is True
+    assert record["check"]["resolved_value"] == 54.8392
+    assert record["check"]["artifact_sha256_basis"] == "lf_normalized"
+    result = L.query("KH-900", root=bridge_root, limit=1)
+    assert result["readiness"]["certifiable"] is True
+    assert "## Evidence bridge" in L.to_markdown(result)
+
+
+def test_typed_edge_rejects_a_value_that_belongs_to_another_run(tmp_path):
+    """65.6654 IS in the artifact -- it belongs to run_b. A haystack would pass it; the pointer must not."""
+    edge = _typed_edge(measure={"name": "H", "value": 65.6654, "unit": "deg", "precision": 4,
+                                "frequency_index": 2, "frequency_hz": 8000.0})
+    root = _bridge_fixture(tmp_path, [edge])
+    errors = _bridge_errors(L.doctor(root))
+    assert [e["kind"] for e in errors] == ["bridge_measure_mismatch"]
+    assert errors[0]["resolved"] == 54.8392
+
+
+def test_typed_edge_rejects_a_swapped_frequency_index(tmp_path):
+    """The value is right for index 1; the frequency it claims belongs to index 2."""
+    edge = _typed_edge(
+        locator={"kind": "json_pointer", "path": ARTIFACT_REL, "pointer": "/run_a/H/1"},
+        measure={"name": "H", "value": 50.0, "unit": "deg", "precision": 4,
+                 "frequency_index": 1, "frequency_hz": 8000.0})
+    root = _bridge_fixture(tmp_path, [edge])
+    kinds = _error_kinds(L.doctor(root))
+    assert "bridge_frequency_mismatch" in kinds
+    assert "bridge_measure_mismatch" not in kinds
+
+
+def test_typed_edge_rejects_a_changed_unit(tmp_path):
+    edge = _typed_edge(measure={"name": "H", "value": 54.8392, "unit": "rad", "precision": 4,
+                                "frequency_index": 2, "frequency_hz": 8000.0})
+    root = _bridge_fixture(tmp_path, [edge])
+    kinds = _error_kinds(L.doctor(root))
+    assert "bridge_unit_mismatch" in kinds
+    assert "bridge_measure_mismatch" not in kinds
+
+
+def test_typed_edge_rejects_a_changed_artifact_hash(tmp_path):
+    edge = _typed_edge(artifact={"path": ARTIFACT_REL, "sha256": "0" * 64,
+                                 "sha256_basis": "lf_normalized"})
+    root = _bridge_fixture(tmp_path, [edge])
+    errors = _bridge_errors(L.doctor(root))
+    assert [e["kind"] for e in errors] == ["bridge_artifact_hash_mismatch"]
+    assert errors[0]["declared"] == "0" * 64
+
+
+def test_missing_artifact_is_an_error_not_a_warning(tmp_path):
+    edge = _typed_edge(artifact={"path": "docs/knowledge/fixture/missing.json",
+                                 "sha256": "0" * 64, "sha256_basis": "raw"})
+    root = _bridge_fixture(tmp_path, [edge])
+    report = L.doctor(root)
+    assert "bridge_missing_artifact" in _error_kinds(report)
+    assert not any(w.get("kind") == "bridge_missing_artifact" for w in report["warnings"])
+
+
+def test_typed_edge_rejects_a_wrong_identity(tmp_path):
+    """The artifact says epw 6; the edge declares epw 9. Same numbers, another solve identity."""
+    edge = _typed_edge(identity={"run_id": "runA", "mesh": {"epw": 9.0}})
+    root = _bridge_fixture(tmp_path, [edge])
+    errors = _bridge_errors(L.doctor(root))
+    assert [e["kind"] for e in errors] == ["bridge_identity_mismatch"]
+    assert errors[0]["field"] == "mesh.epw"
+
+
+def test_contradictory_edge_blocks_readiness_but_is_not_a_bridge_error(tmp_path):
+    """An honest contradiction is valid evidence; it makes the packet non-certifiable, not invalid."""
+    root = _bridge_fixture(tmp_path, [_typed_edge(relation="contradicts")])
+    assert _bridge_errors(L.doctor(root)) == []
+    result = L.query("KH-900", root=root, limit=1)
+    kinds = {b["kind"] for b in result["readiness"]["blocking"]}
+    assert "contradictory_edge" in kinds
+    assert result["readiness"]["certifiable"] is False
+    assert result["found"] is True
+
+
+def test_legacy_textual_edge_still_verifies_at_lower_strength(tmp_path):
+    """A v1 edge keeps its old check: numbers present in the artifact, at TEXTUAL strength only."""
+    legacy = {"id": "legacy-H", "target": {"kind": "claim", "id": "KH-900"},
+              "relation": "qualifies", "locator": f"{ARTIFACT_REL}#/run_a/H/2",
+              "holds": "H at 8000 Hz = 54.8392 deg on the control",
+              "note": "v1 edge, preserved"}
+    root = _bridge_fixture(tmp_path, [legacy])
+    report = L.doctor(root)
+    assert _bridge_errors(report) == []
+    assert report["counts"]["bridge_edges_legacy"] == 1
+    assert report["counts"]["bridge_edges_legacy_ok"] == 1
+    record = _bridge_edges(root)[0]
+    assert record["check"]["strength"] == "textual"
+    assert record["check"]["ok"] is True
+    # textual strength is weaker ON PURPOSE: with the correct value also quoted, a sentence that
+    # additionally cites the OTHER run's number still passes (the typed form rejects that value).
+    legacy["holds"] = ("H at 8000 Hz = 54.8392 deg on run A; run B reads 65.6654 deg "
+                       "at the same index")
+    _write_bridge(root, [legacy])
+    assert _bridge_errors(L.doctor(root)) == []
+
+
+def test_stale_edge_blocks_readiness_but_not_an_advisory_query(tmp_path):
+    root = _bridge_fixture(tmp_path, [_typed_edge(status="stale")])
+    assert _bridge_errors(L.doctor(root)) == []
+    result = L.query("KH-900", root=root, limit=1)
+    assert result["found"] is True
+    kinds = {b["kind"] for b in result["readiness"]["blocking"]}
+    assert "bridge_status_stale" in kinds
+    assert result["readiness"]["certifiable"] is False
+
+
+def test_mandatory_bridge_edges_survive_json_and_text_at_limit_one(tmp_path):
+    second = _typed_edge(id="edge-min-re-z",
+                         locator={"kind": "json_pointer", "path": ARTIFACT_REL,
+                                  "pointer": "/run_a/min_re_z_from_900"},
+                         measure={"name": "min_re_z_from_900", "value": 0.9928, "unit": "1",
+                                  "precision": 4})
+    root = _bridge_fixture(tmp_path, [_typed_edge(), second])
+    result = L.query("KH-900", root=root, limit=1)
+    ids = [edge["id"] for edge in result["bridge_edges"]]
+    assert ids == ["edge-H-8000", "edge-min-re-z"]
+    # JSON: the uncapped bucket is present in full
+    blob = json.dumps(result)
+    assert all(edge_id in blob for edge_id in ids)
+    # text: every edge id is printed as a one-line summary even at --limit 1
+    text = L.to_markdown(result)
+    assert "## Evidence bridge" in text
+    assert all(edge_id in text for edge_id in ids)
+
+
+def test_m1_cell_edge_is_a_read_only_reverse_join(tmp_path):
+    """The M1 side is read from findings.ndjson + manifest.json and never written."""
+    edge = _typed_edge(
+        id="edge-m1",
+        locator={"kind": "m1_cell", "finding_id": "find0001", "cell": "H_8000",
+                 "snapshot_id": "snap_fixture"},
+        measure={"name": "H_8000", "value": 54.8392, "unit": "deg", "precision": 4},
+        artifact={})
+    root = _bridge_fixture(tmp_path, [edge])
+    before = (root / FINDINGS_REL).read_bytes()
+    assert _bridge_errors(L.doctor(root)) == []
+    assert (root / FINDINGS_REL).read_bytes() == before
+    # a snapshot id that is not the manifest's is a broken join
+    edge["locator"] = dict(edge["locator"], snapshot_id="snap_other")
+    _write_bridge(root, [edge])
+    assert "bridge_snapshot_mismatch" in _error_kinds(L.doctor(root))
+
+
+def test_require_ready_is_the_only_caller_that_turns_readiness_into_an_exit(tmp_path, capsys):
+    """Advisory query: exit 0 and the packet. --require-ready: exit 4 with the blocking reasons."""
+    import argparse
+
+    root = _bridge_fixture(tmp_path, [_typed_edge(relation="contradicts")])
+    base = dict(root=str(root), litcmd="query", text="KH-900", db=None, limit=1, route=None,
+                family=None, metric=None, json=True, allow_stale=False)
+
+    assert L.dispatch(argparse.Namespace(require_ready=False, **base)) == 0
+    assert "NOT CERTIFIABLE" not in capsys.readouterr().err
+
+    assert L.dispatch(argparse.Namespace(require_ready=True, **base)) == 4
+    err = capsys.readouterr().err
+    assert "NOT CERTIFIABLE" in err
+    assert "contradictory_edge" in err
+
+    # precedence: a STALE index keeps its own exit 3 even when --require-ready is also set
+    stale_root = _bridge_fixture(tmp_path / "stale", [_typed_edge()])
+    (stale_root / "docs/research/dossier.md").write_text(DOSSIER + "\nedited\n", encoding="utf-8")
+    assert L.dispatch(argparse.Namespace(require_ready=True,
+                                        **dict(base, root=str(stale_root)))) == 3
+
+
+def test_derived_correction_must_match_its_line_artifact_and_label(tmp_path):
+    """A derived correction is pinned to a computation line and an artifact, and must correct something."""
+    root = _bridge_fixture(tmp_path, [_typed_edge()])
+    comp = root / "docs/knowledge/fixture/compute.py"
+    comp.write_text("def summarize():\n    return float(re[f >= 880].min())\n", encoding="utf-8")
+    payload = {
+        "schema": "hornfab-derived-corrections-v1",
+        "corrections": [{
+            "id": "min_re_z_from_900", "target": {"kind": "claim", "id": "KH-900"},
+            "artifact": {"path": ARTIFACT_REL, "sha256": _lf_sha(_artifact_text()),
+                         "sha256_basis": "lf_normalized"},
+            "computation": {"path": "docs/knowledge/fixture/compute.py", "line": 2,
+                            "predicate": "re[f >= 880].min()"},
+            "scan_floor_hz": 880, "realised_min_frequency_hz": 896.28, "label_says_hz": 900,
+            "scope": {"family": "one"}, "reason": "label/definition mismatch"}],
+    }
+    derived = root / "docs/knowledge/derived/DERIVED_CORRECTIONS.yaml"
+    derived.parent.mkdir(parents=True, exist_ok=True)
+    derived.write_text(json.dumps(payload), encoding="utf-8")
+    assert not any(e.get("layer") == "derived" for e in L.doctor(root)["errors"])
+    assert [c["id"] for c in L.query("KH-900", root=root, limit=1)["derived_corrections"]] \
+        == ["min_re_z_from_900"]
+    # a floor that is not the predicate's floor is rejected: the entry would correct the wrong range
+    payload["corrections"][0]["scan_floor_hz"] = 900
+    derived.write_text(json.dumps(payload), encoding="utf-8")
+    assert "derived_predicate_mismatch" in _error_kinds(L.doctor(root))
+
+
+def test_v2_edge_with_a_legacy_holds_block_keeps_its_textual_check(tmp_path):
+    """A converted edge that still carries `legacy.holds` must not lose that assertion silently."""
+    edge = _typed_edge(legacy={"holds": "H at 8000 Hz = 54.8392 deg",
+                               "check_strength": "textual"})
+    root = _bridge_fixture(tmp_path, [edge])
+    record = _bridge_edges(root)[0]
+    assert record["check"]["strength"] == "typed"
+    assert record["legacy"]["check"]["strength"] == "textual"
+    assert record["legacy"]["check"]["ok"] is True
+    edge["legacy"] = {"holds": "H at 8000 Hz = 54.8392 deg (was 12.3456)",
+                      "check_strength": "textual"}
+    _write_bridge(root, [edge])
+    assert "bridge_holds_mismatch" in _error_kinds(L.doctor(root))

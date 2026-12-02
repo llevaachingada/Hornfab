@@ -1,5 +1,10 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass: clean-checkout imports
+
+- DONE: missing imported module and five test files committed; 68 targeted tests pass; duplicate root-level log archives removed after hash verification.
+- NOTE: this is why the standard offline suite must run on the committed tree, not only on the dirty working tree — untracked modules can satisfy local imports while CI fails.
+- OPEN: `hornlab_search/explorer/**` + `tests/test_explorer*.py` remain untracked (concurrent lane still editing, including `size_backfill.py`); 21 CPU tests pass locally but the module is held until its owner finishes. Not lost: bytes are in the pre-edit backup and working tree.
 ## 2026-12-02 - integration pass: evidence/renders
 
 - DONE: reviewer-classified evidence folders and render sheets committed; bulk data hashed and ignored by exact path. `docs/evidence/CATALOG.md` carries one-line outcomes for all 16 previously unlisted folders.
