@@ -1,0 +1,856 @@
+{
+ "generation": "20261202T031641Z-6d6d60a493",
+ "n_obs": 65405,
+ "cold_load_s": 1.16,
+ "rss_mb_after_load": 328.3046875,
+ "queries": {
+  "compact_W500_H300_canonicalJ": {
+   "p50_ms": 26.8,
+   "p95_ms": 28.4,
+   "counts": {
+    "total": 65405,
+    "eligible": 11013,
+    "ranked": 1628,
+    "unranked_missing_sort_value": 9385,
+    "unknown": 15,
+    "excluded": 54377
+   },
+   "top3": [
+    {
+     "key": "runs/20261123T202944Z-screen-2b601e/designs/dcf0a32d8ba5",
+     "method": "search_cma",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 5.7025,
+     "dims_mm": [
+      451.555,
+      293.899,
+      303.965
+     ],
+     "corr": {}
+    },
+    {
+     "key": "runs/20261126T053226Z-screen-8e286d/designs/54e67aa49f10",
+     "method": "search_cma_strict",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 5.8746,
+     "dims_mm": [
+      389.088,
+      264.231,
+      253.997
+     ],
+     "corr": {}
+    },
+    {
+     "key": "runs/20261126T053226Z-screen-8e286d/designs/b55603f48bb9",
+     "method": "search_cma_strict",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 6.1028,
+     "dims_mm": [
+      334.992,
+      269.112,
+      212.353
+     ],
+     "corr": {}
+    }
+   ],
+   "by_method_top": [
+    {
+     "method": "search_cma",
+     "n_eligible": 8121,
+     "n_ranked": 747,
+     "best_key": "runs/20261123T202944Z-screen-2b601e/designs/dcf0a32d8ba5",
+     "best_rank": 0,
+     "best_value": 5.70249474206606
+    },
+    {
+     "method": "search_cma_strict",
+     "n_eligible": 1760,
+     "n_ranked": 869,
+     "best_key": "runs/20261126T053226Z-screen-8e286d/designs/54e67aa49f10",
+     "best_rank": 1,
+     "best_value": 5.8745586584132194
+    },
+    {
+     "method": "verification",
+     "n_eligible": 37,
+     "n_ranked": 12,
+     "best_key": "runs/20261125T155858Z-verify-cf126b/designs/164b08c52667",
+     "best_rank": 1062,
+     "best_value": 9.501549610949702
+    },
+    {
+     "method": "bo_study:pareto",
+     "n_eligible": 23,
+     "n_ranked": 0,
+     "best_key": null,
+     "best_rank": null,
+     "best_value": null
+    },
+    {
+     "method": "bo_study:scalar",
+     "n_eligible": 24,
+     "n_ranked": 0,
+     "best_key": null,
+     "best_rank": null,
+     "best_value": null
+    },
+    {
+     "method": "cma_me",
+     "n_eligible": 1037,
+     "n_ranked": 0,
+     "best_key": null,
+     "best_rank": null,
+     "best_value": null
+    }
+   ],
+   "relaxations": null,
+   "unknown_reasons": {
+    "width unknown": 15
+   }
+  },
+  "compact_W500_H300_D350_pref_corridor": {
+   "p50_ms": 45.2,
+   "p95_ms": 47.7,
+   "counts": {
+    "total": 65405,
+    "eligible": 5764,
+    "ranked": 5764,
+    "unranked_missing_sort_value": 0,
+    "unknown": 5099,
+    "excluded": 54542
+   },
+   "top3": [
+    {
+     "key": "runs/20261030T064105Z-screen-1206a5/designs/6e0313d0a1ec",
+     "method": "cma_me",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 8.5675,
+     "dims_mm": [
+      446.284,
+      250.993,
+      196.888
+     ],
+     "corr": {
+      "frac": 0.778,
+      "wfrac_observed": 0.813,
+      "wfrac_band": 0.788,
+      "mean_dev": 4.218,
+      "worst_dev": 35.729
+     }
+    },
+    {
+     "key": "runs/20261027T092638Z-screen-7f072d/designs/6d61a1a2f36a",
+     "method": "search_cma",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 8.5706,
+     "dims_mm": [
+      479.825,
+      247.222,
+      217.095
+     ],
+     "corr": {
+      "frac": 0.778,
+      "wfrac_observed": 0.813,
+      "wfrac_band": 0.788,
+      "mean_dev": 3.763,
+      "worst_dev": 33.449
+     }
+    },
+    {
+     "key": "runs/20261030T064105Z-screen-1206a5/designs/2360cac3d7f6",
+     "method": "cma_me",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 8.5713,
+     "dims_mm": [
+      469.011,
+      245.481,
+      216.851
+     ],
+     "corr": {
+      "frac": 0.778,
+      "wfrac_observed": 0.813,
+      "wfrac_band": 0.788,
+      "mean_dev": 4.151,
+      "worst_dev": 35.607
+     }
+    }
+   ],
+   "by_method_top": [
+    {
+     "method": "cma_me",
+     "n_eligible": 965,
+     "n_ranked": 965,
+     "best_key": "runs/20261030T064105Z-screen-1206a5/designs/6e0313d0a1ec",
+     "best_rank": 0,
+     "best_value": 8.567490061074885
+    },
+    {
+     "method": "search_cma",
+     "n_eligible": 3568,
+     "n_ranked": 3568,
+     "best_key": "runs/20261027T092638Z-screen-7f072d/designs/6d61a1a2f36a",
+     "best_rank": 1,
+     "best_value": 8.570620800812417
+    },
+    {
+     "method": "search_cma_strict",
+     "n_eligible": 1166,
+     "n_ranked": 1166,
+     "best_key": "runs/20261126T072922Z-screen-978e17/designs/b8fbf26f8065",
+     "best_rank": 5,
+     "best_value": 11.033176712140431
+    },
+    {
+     "method": "run_algorithm:matched_screen",
+     "n_eligible": 11,
+     "n_ranked": 11,
+     "best_key": "runs/20261129T003650Z-sculpt-relief/designs/70a3bee938cc",
+     "best_rank": 42,
+     "best_value": 13.47154632516647
+    },
+    {
+     "method": "bo_study:scalar",
+     "n_eligible": 11,
+     "n_ranked": 11,
+     "best_key": "runs/20261118T172616Z-scalar-7738f3/designs/905e9bac3fa9",
+     "best_rank": 643,
+     "best_value": 15.9168206088065
+    },
+    {
+     "method": "verification",
+     "n_eligible": 31,
+     "n_ranked": 31,
+     "best_key": "runs/20261125T155957Z-verify-8dfb40/designs/d21a20512042",
+     "best_rank": 1046,
+     "best_value": 18.970067851824865
+    }
+   ],
+   "relaxations": null,
+   "unknown_reasons": {
+    "corridor: insufficient frequency support or invalid curve": 5084,
+    "width unknown": 15
+   }
+  },
+  "home700_v11_ledger_canonicalJ": {
+   "p50_ms": 94.5,
+   "p95_ms": 98.4,
+   "counts": {
+    "total": 65405,
+    "eligible": 8221,
+    "ranked": 8221,
+    "unranked_missing_sort_value": 0,
+    "unknown": 0,
+    "excluded": 57184
+   },
+   "top3": [
+    {
+     "key": "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+     "method": "search_cma_strict",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 3.0969,
+     "dims_mm": [
+      707.726,
+      474.601,
+      407.681
+     ],
+     "corr": {}
+    },
+    {
+     "key": "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7",
+     "method": "search_cma_strict",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 3.1853,
+     "dims_mm": [
+      694.89,
+      470.6,
+      390.284
+     ],
+     "corr": {}
+    },
+    {
+     "key": "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c",
+     "method": "search_cma_strict",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 3.2093,
+     "dims_mm": [
+      679.181,
+      447.582,
+      386.64
+     ],
+     "corr": {}
+    }
+   ],
+   "by_method_top": [
+    {
+     "method": "search_cma_strict",
+     "n_eligible": 5448,
+     "n_ranked": 5448,
+     "best_key": "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+     "best_rank": 0,
+     "best_value": 3.0968693760877333
+    },
+    {
+     "method": "search_cma",
+     "n_eligible": 2710,
+     "n_ranked": 2710,
+     "best_key": "runs/20261122T232104Z-screen-2cc59b/designs/5987a94e99c0",
+     "best_rank": 12,
+     "best_value": 3.3079239150110915
+    },
+    {
+     "method": "verification",
+     "n_eligible": 63,
+     "n_ranked": 63,
+     "best_key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+     "best_rank": 17,
+     "best_value": 3.3405686204251346
+    }
+   ],
+   "relaxations": null,
+   "unknown_reasons": {}
+  },
+  "corridor_1_8k_all_methods_worst": {
+   "p50_ms": 88.5,
+   "p95_ms": 96.9,
+   "counts": {
+    "total": 65405,
+    "eligible": 1053,
+    "ranked": 1053,
+    "unranked_missing_sort_value": 0,
+    "unknown": 15921,
+    "excluded": 48431
+   },
+   "top3": [
+    {
+     "key": "runs/20261117T053153Z-screen-15f0e4/designs/02283e214be8",
+     "method": "search_cma",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 0.0,
+     "dims_mm": [
+      578.02,
+      441.017,
+      461.48
+     ],
+     "corr": {
+      "frac": 1.0,
+      "wfrac_observed": 1.0,
+      "wfrac_band": 0.97,
+      "mean_dev": 0.0,
+      "worst_dev": 0.0
+     }
+    },
+    {
+     "key": "runs/20261117T053153Z-screen-15f0e4/designs/0e0795eeca64",
+     "method": "search_cma",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 0.0,
+     "dims_mm": [
+      578.106,
+      444.893,
+      444.951
+     ],
+     "corr": {
+      "frac": 1.0,
+      "wfrac_observed": 1.0,
+      "wfrac_band": 0.97,
+      "mean_dev": 0.0,
+      "worst_dev": 0.0
+     }
+    },
+    {
+     "key": "runs/20261117T053153Z-screen-15f0e4/designs/1370d6cd69f1",
+     "method": "search_cma",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 0.0,
+     "dims_mm": [
+      583.019,
+      438.281,
+      471.569
+     ],
+     "corr": {
+      "frac": 1.0,
+      "wfrac_observed": 1.0,
+      "wfrac_band": 0.97,
+      "mean_dev": 0.0,
+      "worst_dev": 0.0
+     }
+    }
+   ],
+   "by_method_top": [
+    {
+     "method": "search_cma",
+     "n_eligible": 380,
+     "n_ranked": 380,
+     "best_key": "runs/20261117T053153Z-screen-15f0e4/designs/02283e214be8",
+     "best_rank": 0,
+     "best_value": 0.0
+    },
+    {
+     "method": "search_cma_strict",
+     "n_eligible": 637,
+     "n_ranked": 637,
+     "best_key": "runs/20261117T070118Z-screen-8627f8/designs/02172ed10ab2",
+     "best_rank": 46,
+     "best_value": 0.0
+    },
+    {
+     "method": "bo_study:turbo",
+     "n_eligible": 30,
+     "n_ranked": 30,
+     "best_key": "runs/20261117T114100Z-turbo-3ddea3/designs/8062732bdd49",
+     "best_rank": 560,
+     "best_value": 0.3676515357933141
+    },
+    {
+     "method": "run_algorithm:fixed_candidate",
+     "n_eligible": 5,
+     "n_ranked": 5,
+     "best_key": "runs/20261121T132642Z-verify-e78fc6/designs/5fd2301e74e3",
+     "best_rank": 636,
+     "best_value": 1.6163412472437102
+    },
+    {
+     "method": "bo_study:scalar",
+     "n_eligible": 1,
+     "n_ranked": 1,
+     "best_key": "runs/20261115T185505Z-scalar-9d248c/designs/733cc20351ff",
+     "best_rank": 1004,
+     "best_value": 9.86423845443801
+    }
+   ],
+   "relaxations": null,
+   "unknown_reasons": {
+    "corridor: insufficient frequency support or invalid curve": 15921
+   }
+  },
+  "smooth_narrowing_pref": {
+   "p50_ms": 197.4,
+   "p95_ms": 222.4,
+   "counts": {
+    "total": 65405,
+    "eligible": 33301,
+    "ranked": 33286,
+    "unranked_missing_sort_value": 15,
+    "unknown": 15921,
+    "excluded": 16183
+   },
+   "top3": [
+    {
+     "key": "runs/20261023T200104Z-verify-4fdec8/designs/01f4562e93fc",
+     "method": "verification",
+     "family": "FREEFORM",
+     "tier": "verify",
+     "value": 0.4977,
+     "dims_mm": [
+      387.438,
+      292.494,
+      142.818
+     ],
+     "corr": {
+      "frac": 1.0,
+      "wfrac_observed": 1.0,
+      "wfrac_band": 0.946,
+      "mean_dev": 0.0,
+      "worst_dev": 0.0
+     }
+    },
+    {
+     "key": "runs/20261023T195059Z-verify-19ffe4/designs/fed761193da7",
+     "method": "verification",
+     "family": "FREEFORM",
+     "tier": "verify",
+     "value": 0.4999,
+     "dims_mm": [
+      393.934,
+      293.007,
+      142.77
+     ],
+     "corr": {
+      "frac": 1.0,
+      "wfrac_observed": 1.0,
+      "wfrac_band": 0.946,
+      "mean_dev": 0.0,
+      "worst_dev": 0.0
+     }
+    },
+    {
+     "key": "runs/m3_wp5b/hv_b1024/run/designs/fed761193da7",
+     "method": "verification",
+     "family": "FREEFORM",
+     "tier": "verify",
+     "value": 0.4999,
+     "dims_mm": [
+      393.934,
+      293.007,
+      142.77
+     ],
+     "corr": {
+      "frac": 1.0,
+      "wfrac_observed": 1.0,
+      "wfrac_band": 0.946,
+      "mean_dev": 0.0,
+      "worst_dev": 0.0
+     }
+    }
+   ],
+   "by_method_top": [
+    {
+     "method": "verification",
+     "n_eligible": 130,
+     "n_ranked": 130,
+     "best_key": "runs/20261023T200104Z-verify-4fdec8/designs/01f4562e93fc",
+     "best_rank": 0,
+     "best_value": 0.49774708332015116
+    },
+    {
+     "method": "search_cma",
+     "n_eligible": 20524,
+     "n_ranked": 20524,
+     "best_key": "runs/20261027T050856Z-screen-f03753/designs/d65abe1cf806",
+     "best_rank": 14,
+     "best_value": 0.6396077283359932
+    },
+    {
+     "method": "cma_me",
+     "n_eligible": 3850,
+     "n_ranked": 3850,
+     "best_key": "runs/20261030T064105Z-screen-1206a5/designs/0cf9040868c8",
+     "best_rank": 153,
+     "best_value": 0.6827105134182796
+    },
+    {
+     "method": "search_cma_strict",
+     "n_eligible": 7574,
+     "n_ranked": 7574,
+     "best_key": "runs/20261126T004808Z-screen-d3037f/designs/a0bae28a2e5f",
+     "best_rank": 302,
+     "best_value": 0.7031079061720424
+    },
+    {
+     "method": "bo_study:scalar",
+     "n_eligible": 650,
+     "n_ranked": 650,
+     "best_key": "runs/20261117T035609Z-scalar-2660bf/designs/20175974734d",
+     "best_rank": 1102,
+     "best_value": 1.664208134970045
+    },
+    {
+     "method": "bo_study:turbo",
+     "n_eligible": 423,
+     "n_ranked": 423,
+     "best_key": "runs/20261115T200718Z-turbo-4e1a6a/designs/0867ef2814cf",
+     "best_rank": 1573,
+     "best_value": 1.8687053764682913
+    }
+   ],
+   "relaxations": null,
+   "unknown_reasons": {
+    "corridor: insufficient frequency support or invalid curve": 15921
+   }
+  },
+  "bo_only_compact_pref": {
+   "p50_ms": 87.6,
+   "p95_ms": 95.7,
+   "counts": {
+    "total": 65405,
+    "eligible": 47,
+    "ranked": 47,
+    "unranked_missing_sort_value": 0,
+    "unknown": 0,
+    "excluded": 65358
+   },
+   "top3": [
+    {
+     "key": "runs/20261118T172616Z-scalar-7738f3/designs/905e9bac3fa9",
+     "method": "bo_study:scalar",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 15.9042,
+     "dims_mm": [
+      345.289,
+      279.336,
+      219.095
+     ],
+     "corr": {
+      "frac": 0.667,
+      "wfrac_observed": 0.625,
+      "wfrac_band": 0.606,
+      "mean_dev": 3.925,
+      "worst_dev": 30.219
+     }
+    },
+    {
+     "key": "runs/20261115T192554Z-pareto-e312cd/designs/7f2b9fce6214",
+     "method": "bo_study:pareto",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 15.9349,
+     "dims_mm": [
+      498.713,
+      269.431,
+      400.533
+     ],
+     "corr": {
+      "frac": 0.667,
+      "wfrac_observed": 0.625,
+      "wfrac_band": 0.606,
+      "mean_dev": 5.219,
+      "worst_dev": 41.805
+     }
+    },
+    {
+     "key": "runs/20261118T172616Z-scalar-7738f3/designs/37bcebc07c4c",
+     "method": "bo_study:scalar",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 17.155,
+     "dims_mm": [
+      484.309,
+      257.643,
+      213.039
+     ],
+     "corr": {
+      "frac": 0.667,
+      "wfrac_observed": 0.594,
+      "wfrac_band": 0.576,
+      "mean_dev": 5.343,
+      "worst_dev": 37.747
+     }
+    }
+   ],
+   "by_method_top": [
+    {
+     "method": "bo_study:scalar",
+     "n_eligible": 24,
+     "n_ranked": 24,
+     "best_key": "runs/20261118T172616Z-scalar-7738f3/designs/905e9bac3fa9",
+     "best_rank": 0,
+     "best_value": 15.90420909292798
+    },
+    {
+     "method": "bo_study:pareto",
+     "n_eligible": 23,
+     "n_ranked": 23,
+     "best_key": "runs/20261115T192554Z-pareto-e312cd/designs/7f2b9fce6214",
+     "best_rank": 1,
+     "best_value": 15.93489389292798
+    }
+   ],
+   "relaxations": null,
+   "unknown_reasons": {}
+  },
+  "pareto_width_vs_corrdev_D300": {
+   "p50_ms": 199.4,
+   "p95_ms": 410.7,
+   "counts": {
+    "total": 65405,
+    "eligible": 19051,
+    "ranked": 19051,
+    "unranked_missing_sort_value": 0,
+    "unknown": 13178,
+    "excluded": 33176
+   },
+   "top3": [
+    {
+     "key": "runs/20261120T221434Z-screen-037ca6/designs/5f4759368784",
+     "method": "search_cma_strict",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 0.0256,
+     "dims_mm": [
+      583.731,
+      467.607,
+      299.558
+     ],
+     "corr": {
+      "frac": 0.917,
+      "wfrac_observed": 0.875,
+      "wfrac_band": 0.848,
+      "mean_dev": 0.026,
+      "worst_dev": 0.205
+     }
+    },
+    {
+     "key": "runs/20261122T163937Z-screen-14dc3f/designs/2f89d79a6cb3",
+     "method": "search_cma",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 0.0479,
+     "dims_mm": [
+      574.077,
+      436.669,
+      299.035
+     ],
+     "corr": {
+      "frac": 0.917,
+      "wfrac_observed": 0.937,
+      "wfrac_band": 0.909,
+      "mean_dev": 0.048,
+      "worst_dev": 0.766
+     }
+    },
+    {
+     "key": "runs/20261120T202339Z-screen-e4b845/designs/8c26cadd918c",
+     "method": "search_cma_strict",
+     "family": "FREEFORM",
+     "tier": "screen",
+     "value": 0.1009,
+     "dims_mm": [
+      584.942,
+      442.14,
+      299.119
+     ],
+     "corr": {
+      "frac": 0.917,
+      "wfrac_observed": 0.937,
+      "wfrac_band": 0.909,
+      "mean_dev": 0.101,
+      "worst_dev": 1.614
+     }
+    }
+   ],
+   "by_method_top": [
+    {
+     "method": "search_cma_strict",
+     "n_eligible": 4119,
+     "n_ranked": 4119,
+     "best_key": "runs/20261120T221434Z-screen-037ca6/designs/5f4759368784",
+     "best_rank": 0,
+     "best_value": 0.02564974918015254
+    },
+    {
+     "method": "search_cma",
+     "n_eligible": 12272,
+     "n_ranked": 12272,
+     "best_key": "runs/20261122T163937Z-screen-14dc3f/designs/2f89d79a6cb3",
+     "best_rank": 1,
+     "best_value": 0.0478732738675656
+    },
+    {
+     "method": "cma_me",
+     "n_eligible": 2406,
+     "n_ranked": 2406,
+     "best_key": "runs/20261030T064105Z-screen-1206a5/designs/1cb3415496e4",
+     "best_rank": 312,
+     "best_value": 0.809168221346057
+    },
+    {
+     "method": "bo_study:scalar",
+     "n_eligible": 116,
+     "n_ranked": 116,
+     "best_key": "runs/20261118T172616Z-scalar-7738f3/designs/667a6268e43e",
+     "best_rank": 516,
+     "best_value": 1.0806982745877942
+    },
+    {
+     "method": "bo_study:turbo",
+     "n_eligible": 15,
+     "n_ranked": 15,
+     "best_key": "runs/20261116T180335Z-turbo-48298e/designs/6f7d95184327",
+     "best_rank": 577,
+     "best_value": 1.1629740441104968
+    },
+    {
+     "method": "verification",
+     "n_eligible": 97,
+     "n_ranked": 97,
+     "best_key": "runs/20261119T000058Z-verify-d1b149/designs/045bec7ab6be",
+     "best_rank": 766,
+     "best_value": 1.3801098695602183
+    }
+   ],
+   "relaxations": null,
+   "unknown_reasons": {
+    "corridor: insufficient frequency support or invalid curve": 13163,
+    "depth unknown": 15
+   }
+  },
+  "no_match_W100": {
+   "p50_ms": 52.0,
+   "p95_ms": 58.5,
+   "counts": {
+    "total": 65405,
+    "eligible": 17,
+    "ranked": 17,
+    "unranked_missing_sort_value": 0,
+    "unknown": 15,
+    "excluded": 65373
+   },
+   "top3": [
+    {
+     "key": "runs/20261026T000826Z-screen-d4c9a4/designs/7b9bb8400aa0",
+     "method": "search_cma",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 26.809,
+     "dims_mm": [
+      26.809,
+      68.151,
+      15.076
+     ],
+     "corr": {}
+    },
+    {
+     "key": "runs/20261026T000826Z-screen-d4c9a4/designs/b4ea17cd76d0",
+     "method": "search_cma",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 56.832,
+     "dims_mm": [
+      56.832,
+      178.113,
+      66.431
+     ],
+     "corr": {}
+    },
+    {
+     "key": "runs/20261026T000826Z-screen-d4c9a4/designs/d9be0e70bdba",
+     "method": "search_cma",
+     "family": "OSSE",
+     "tier": "screen",
+     "value": 67.926,
+     "dims_mm": [
+      67.926,
+      153.388,
+      94.394
+     ],
+     "corr": {}
+    }
+   ],
+   "by_method_top": [
+    {
+     "method": "search_cma",
+     "n_eligible": 11,
+     "n_ranked": 11,
+     "best_key": "runs/20261026T000826Z-screen-d4c9a4/designs/7b9bb8400aa0",
+     "best_rank": 0,
+     "best_value": 26.809
+    },
+    {
+     "method": "cma_me",
+     "n_eligible": 6,
+     "n_ranked": 6,
+     "best_key": "runs/20261030T064105Z-screen-1206a5/designs/fccdf3fd0856",
+     "best_rank": 4,
+     "best_value": 82.602
+    }
+   ],
+   "relaxations": null,
+   "unknown_reasons": {
+    "width unknown": 15
+   }
+  }
+ }
+}

@@ -1,0 +1,353 @@
+{
+ "generation": "20261202T041828Z-9eea76d0b9",
+ "legacy_vs_mainlobe": {
+  "legacy_pass": 1053,
+  "main_lobe_pass": 1053,
+  "legacy_only": 0,
+  "main_lobe_only": 0,
+  "legacy_pass_with_detached_lobe_above_-6dB": 0,
+  "main_lobe_and_no_detached_lobe": 1053,
+  "main_lobe_unknown_reasons": {
+   "corridor: insufficient frequency support or invalid curve": 15921
+  }
+ },
+ "queries": {
+  "compact_pref_mainlobe_2m": {
+   "p50_ms": 479.5,
+   "p95_ms": 483.8,
+   "counts": {
+    "total": 65405,
+    "eligible": 0,
+    "ranked": 0,
+    "unranked_missing_sort_value": 0,
+    "unknown": 5116,
+    "excluded": 60289
+   },
+   "warnings": [],
+   "top3": []
+  },
+  "compact_pref_mainlobe_10m": {
+   "p50_ms": 486.6,
+   "p95_ms": 495.1,
+   "counts": {
+    "total": 65405,
+    "eligible": 0,
+    "ranked": 0,
+    "unranked_missing_sort_value": 0,
+    "unknown": 5116,
+    "excluded": 60289
+   },
+   "warnings": [],
+   "top3": []
+  },
+  "smooth_narrowing_di_slope_target": {
+   "p50_ms": 224.7,
+   "p95_ms": 227.5,
+   "counts": {
+    "total": 65405,
+    "eligible": 26323,
+    "ranked": 10457,
+    "unranked_missing_sort_value": 15866,
+    "unknown": 0,
+    "excluded": 39082
+   },
+   "warnings": [],
+   "top3": [
+    {
+     "key": "runs/20261027T060142Z-screen-c64eb8/designs/389d982618d3",
+     "method": "search_cma",
+     "family": "OSSE",
+     "value": -0.020277470497915832,
+     "dims": [
+      283.267,
+      208.252,
+      69.0
+     ],
+     "features": {
+      "di_band_mean": 9.11264743837998,
+      "di_band_slope": 3.002798097065093,
+      "outside_peak": -6.0,
+      "balloon_outside_peak": -6.0,
+      "loading_onset": 1763.18,
+      "loading_status": "valid"
+     },
+     "corridor": null
+    },
+    {
+     "key": "runs/20261030T064105Z-screen-1206a5/designs/f5117bf47a7a",
+     "method": "cma_me",
+     "family": "FREEFORM",
+     "value": -0.01743045111818535,
+     "dims": [
+      404.979,
+      197.695,
+      147.788
+     ],
+     "features": {
+      "di_band_mean": 10.760112606580336,
+      "di_band_slope": 2.9996350008760215,
+      "outside_peak": -6.0,
+      "balloon_outside_peak": -6.0,
+      "loading_onset": 1370.35,
+      "loading_status": "valid"
+     },
+     "corridor": null
+    },
+    {
+     "key": "runs/20261027T005852Z-screen-208e51/designs/6cccad520dc0",
+     "method": "search_cma",
+     "family": "OSSE",
+     "value": -0.0086814817930236,
+     "dims": [
+      335.561,
+      292.2,
+      84.815
+     ],
+     "features": {
+      "di_band_mean": 8.636496963517862,
+      "di_band_slope": 2.993563203430221,
+      "outside_peak": -6.0,
+      "balloon_outside_peak": -6.0,
+      "loading_onset": 1763.18,
+      "loading_status": "valid"
+     },
+     "corridor": null
+    }
+   ]
+  },
+  "cd_flat_di_target": {
+   "p50_ms": 225.8,
+   "p95_ms": 227.2,
+   "counts": {
+    "total": 65405,
+    "eligible": 26323,
+    "ranked": 10472,
+    "unranked_missing_sort_value": 15851,
+    "unknown": 0,
+    "excluded": 39082
+   },
+   "warnings": [],
+   "top3": [
+    {
+     "key": "runs/20261028T160336Z-screen-b4a679/designs/0ed2ebc7c061",
+     "method": "search_cma",
+     "family": "FREEFORM",
+     "value": 0.051584597579660336,
+     "dims": [
+      653.438,
+      560.16,
+      210.187
+     ],
+     "features": {
+      "di_band_mean": 9.948978406323144,
+      "di_band_slope": -0.0013196991509029769,
+      "outside_peak": -6.0,
+      "balloon_outside_peak": -6.0,
+      "loading_onset": 1763.18,
+      "loading_status": "valid"
+     },
+     "corridor": null
+    },
+    {
+     "key": "runs/20261030T064105Z-screen-1206a5/designs/f1556c5a85a8",
+     "method": "cma_me",
+     "family": "FREEFORM",
+     "value": 0.1492571043678256,
+     "dims": [
+      311.348,
+      219.519,
+      106.146
+     ],
+     "features": {
+      "di_band_mean": 10.085185953375056,
+      "di_band_slope": -0.03673397149358293,
+      "outside_peak": -6.0,
+      "balloon_outside_peak": -6.0,
+      "loading_onset": 1763.18,
+      "loading_status": "valid"
+     },
+     "corridor": null
+    },
+    {
+     "key": "runs/20261028T193802Z-screen-16a574/designs/d745e02bf3ae",
+     "method": "search_cma",
+     "family": "OSSE",
+     "value": 0.15815104261531213,
+     "dims": [
+      335.11,
+      291.581,
+      136.635
+     ],
+     "features": {
+      "di_band_mean": 10.15593973711362,
+      "di_band_slope": -0.016297703263899028,
+      "outside_peak": -6.0,
+      "balloon_outside_peak": -6.0,
+      "loading_onset": 1370.35,
+      "loading_status": "valid"
+     },
+     "corridor": null
+    }
+   ]
+  },
+  "loading_first_onset_le_700": {
+   "p50_ms": 161.7,
+   "p95_ms": 163.0,
+   "counts": {
+    "total": 65405,
+    "eligible": 9972,
+    "ranked": 9972,
+    "unranked_missing_sort_value": 0,
+    "unknown": 0,
+    "excluded": 55433
+   },
+   "warnings": [],
+   "top3": [
+    {
+     "key": "runs/20261118T133922Z-scalar-9a1f8a/designs/6def2dbf5623",
+     "method": "bo_study:scalar",
+     "family": "OSSE",
+     "value": 315.0,
+     "dims": [
+      584.469,
+      731.787,
+      478.241
+     ],
+     "features": {
+      "loading_onset": 315.0,
+      "loading_status": "valid"
+     },
+     "corridor": null
+    },
+    {
+     "key": "runs/20261126T143208Z-screen-6a3516/designs/04a4f90d6cfc",
+     "method": "search_cma_strict",
+     "family": "OSSE",
+     "value": 315.0,
+     "dims": [
+      490.737,
+      505.459,
+      492.383
+     ],
+     "features": {
+      "loading_onset": 315.0,
+      "loading_status": "valid"
+     },
+     "corridor": null
+    },
+    {
+     "key": "runs/20261115T192554Z-pareto-e312cd/verify/designs/d8508621a241",
+     "method": "bo_study:pareto",
+     "family": "OSSE",
+     "value": 394.41,
+     "dims": [
+      541.585,
+      439.777,
+      377.948
+     ],
+     "features": {
+      "loading_onset": 394.41,
+      "loading_status": "valid"
+     },
+     "corridor": null
+    }
+   ]
+  },
+  "all_mixed_corridor_warning": {
+   "p50_ms": 114.1,
+   "p95_ms": 116.1,
+   "counts": {
+    "total": 65405,
+    "eligible": 1053,
+    "ranked": 1053,
+    "unranked_missing_sort_value": 0,
+    "unknown": 15921,
+    "excluded": 48431
+   },
+   "warnings": [],
+   "top3": [
+    {
+     "key": "runs/20261117T053153Z-screen-15f0e4/designs/02283e214be8",
+     "method": "search_cma",
+     "family": "FREEFORM",
+     "value": 0.0,
+     "dims": [
+      578.02,
+      441.017,
+      461.48
+     ],
+     "features": {
+      "di_band_mean": 12.683271634359144,
+      "di_band_slope": 1.6382054812158344,
+      "outside_peak": -6.0,
+      "balloon_outside_peak": -6.0,
+      "loading_onset": 1065.04,
+      "loading_status": "valid"
+     },
+     "corridor": {
+      "frac": 1.0,
+      "wfrac_observed": 1.0,
+      "wfrac_band": 0.9696974616123993,
+      "mean_dev": 0.0,
+      "worst_dev": 0.0,
+      "n_indeterminate": 0.0
+     }
+    },
+    {
+     "key": "runs/20261117T053153Z-screen-15f0e4/designs/0e0795eeca64",
+     "method": "search_cma",
+     "family": "FREEFORM",
+     "value": 0.0,
+     "dims": [
+      578.106,
+      444.893,
+      444.951
+     ],
+     "features": {
+      "di_band_mean": 12.491846208074143,
+      "di_band_slope": 1.8595487184249357,
+      "outside_peak": -6.0,
+      "balloon_outside_peak": -6.0,
+      "loading_onset": 1065.04,
+      "loading_status": "valid"
+     },
+     "corridor": {
+      "frac": 1.0,
+      "wfrac_observed": 1.0,
+      "wfrac_band": 0.9696974616123993,
+      "mean_dev": 0.0,
+      "worst_dev": 0.0,
+      "n_indeterminate": 0.0
+     }
+    },
+    {
+     "key": "runs/20261117T053153Z-screen-15f0e4/designs/1370d6cd69f1",
+     "method": "search_cma",
+     "family": "FREEFORM",
+     "value": 0.0,
+     "dims": [
+      583.019,
+      438.281,
+      471.569
+     ],
+     "features": {
+      "di_band_mean": 12.721413553943314,
+      "di_band_slope": 2.058472495672921,
+      "outside_peak": -6.0,
+      "balloon_outside_peak": -6.0,
+      "loading_onset": 1065.04,
+      "loading_status": "valid"
+     },
+     "corridor": {
+      "frac": 1.0,
+      "wfrac_observed": 1.0,
+      "wfrac_band": 0.9696974616123993,
+      "mean_dev": 0.0,
+      "worst_dev": 0.0,
+      "n_indeterminate": 0.0
+     }
+    }
+   ]
+  }
+ }
+}

@@ -84,6 +84,21 @@ class App:
         self.analysis_dir = (Path(analysis_dir) if analysis_dir is not None
                              else self.runs / "analysis").resolve()
         self.jobs = JobManager(self.root, self.runs, system_root=self.system_store)
+        # Horn Explorer: load the published snapshot in the background so the first Explorer visit
+        # does not pay the load while competing with other startup requests. Read-only; a missing
+        # snapshot is simply skipped (the page shows its own "build it" state).
+        def _warm_explorer(root=self.root):
+            try:
+                from ..explorer import query as _EXQ
+                _EXQ.load_snapshot(root)
+                # the launchpad's first draft otherwise imports the generator stack (scipy) under load
+                from ..explorer import launchpad as _EXL  # noqa: F401
+                from .. import config as _cfg  # noqa: F401
+                from ..design import generators as _gen, space as _space  # noqa: F401
+                from ..search import campaign_size_policy as _sp  # noqa: F401
+            except Exception:  # noqa: BLE001 - warming is an optimisation, never a startup failure
+                pass
+        threading.Thread(target=_warm_explorer, name="explorer-warm", daemon=True).start()
         self._study_service = study_service
         self._study_jobs = study_jobs
         self._study_runs = study_runs
@@ -305,7 +320,19 @@ class App:
             if parts == ["explorer", "query"]:
                 return EX.run_query(snap, q)
             if parts == ["explorer", "obs"]:
-                return EX.observation_detail(snap, _q_str(q, "key", ""))
+                det = EX.observation_detail(snap, _q_str(q, "key", ""),
+                                            resolve=lambda rid: D._direct_run_path(self.runs, rid) is not None)
+                from ..explorer import launchpad as LP
+                det["lineage"] = LP.lineage(self.root, snap, det["observation"]["key"])
+                return det
+            if parts == ["explorer", "manifest"]:
+                return EX.manifest(snap, q)
+            if parts == ["explorer", "proposals"]:
+                return EX.proposals(snap, q)
+            if parts == ["explorer", "mesh"]:      # stored surface only, decimated for a quick preview
+                dd, tier_dir, h = EX.mesh_locator(snap, self.root, _q_str(q, "key", ""))
+                cap = _q_int(q, "tris", EX.MESH_PREVIEW_TRIS)      # cards ask for fewer
+                return D.mesh_surface_at(dd, tier_dir, h, max_tris=min(max(cap, 500), EX.MESH_PREVIEW_TRIS))
             raise FileNotFoundError(path)
         if head == "status":
             return self._annotate_night_studies(D.status(self.root, self.runs))
@@ -776,6 +803,29 @@ class App:
     def post(self, path: str, body: dict) -> object:
         parts = [unquote(p) for p in path.strip("/").split("/")][1:]
         head = parts[0] if parts else ""
+        if head == "explorer" and parts == ["explorer", "bayes-study"]:
+            # Create a Bayesian study DRAFT for a setup saved by the launchpad (registry write only;
+            # data / proposals / solves stay behind the study pages' own gates).
+            from ..explorer import launchpad as LP
+            b = body or {}
+            spec = LP.study_spec(self.root, str(b.get("saved") or ""), policy=str(b.get("policy") or "turbo"))
+            import hashlib as _hl
+            # deterministic: the same saved setup + policy can never create two studies (double click)
+            idem = str(b.get("idempotency_key") or "") or "explorer-" + _hl.sha256(
+                json.dumps([spec["task"], spec["policy"]], sort_keys=True).encode()).hexdigest()[:32]
+            created = self._studies().create_study(spec, idem, None)
+            self._study_index().roots(force=True)
+            return {**created, "href": f"#/bayes/study/{created['id']}/overview"}
+        if head == "explorer" and len(parts) == 2 and parts[1] in ("draft", "save-draft"):
+            # Horn Explorer launchpad: draft + CPU checks, or save the checked draft to
+            # examples/explorer/ (never overwrites, never launches; launching is POST /api/jobs).
+            from ..explorer import launchpad as LP, query as EX
+            b = body or {}
+            snap = EX.load_snapshot(self.root, generation=str(b.get("gen") or "") or None)
+            kw = {k: b[k] for k in ("range_frac", "sigma0", "budget", "bounds", "apply_size_policy", "goal", "policy")
+                  if k in b}
+            fn = LP.save_draft if parts[1] == "save-draft" else LP.build_draft
+            return fn(self.root, snap, str(b.get("key") or ""), **kw)
         if head == "favorites":
             # Owner star toggle (docs/favorites/FAVORITES.yaml, append-only; un-star = retire).
             # ValueError (already starred, empty note, unknown id) maps to 400.

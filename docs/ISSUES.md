@@ -1,5 +1,13 @@
 ﻿# ISSUES
 
+## 2026-12-02 - Horn Explorer v2 + pipeline committed
+
+- DONE: Explorer package, tests and GUI committed (closes the "explorer module untracked" items of the integration checkpoint).
+- DONE: P5 child -> parent lineage ("Descended from") via run.json `config_path` + Explorer sidecar.
+- OPEN (Explorer): the parent horn page does not yet list its descendants (needs a reverse index at snapshot build).
+- OPEN (Explorer): derive main-lobe width / full-sphere DI / loading for rows missing features; ingest dataset-only records (ADR 10.7).
+- NOTE (dataset owner): `physical_solve_id` does not encode the solver library; 52/300 sampled same-id groups differ in stored curves. Explorer requires id + identical curves.
+
 ## 2026-12-02 - integration checkpoint: PR #80 and residual paths
 
 - DONE: pushed `70f9086f`; opened PR #80 into main with the real (red) checkpoint and remediation. No force-push, no history rewrite, no PR closed.

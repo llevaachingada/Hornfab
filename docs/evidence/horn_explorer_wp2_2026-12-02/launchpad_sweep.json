@@ -1,0 +1,242 @@
+{
+ "('search_cma', 'FREEFORM')": [
+  [
+   "runs/20261117T082535Z-screen-dd6a6c/designs/9abfc128a045",
+   [
+    "seed_is_this_horn: the starting design does not materialize: GeometryInvalidError: generator seed is not a legal horn: unknown ro"
+   ]
+  ]
+ ],
+ "('verification', 'FREEFORM')": [
+  [
+   "runs/20261119T000013Z-verify-85d3a2/designs/41356be7a7c6",
+   [
+    "searched_knobs: no knob is searched; widen at least one range"
+   ]
+  ],
+  [
+   "runs/20261125T163155Z-verify-a6e3e4/designs/0f0899ad3896",
+   [
+    "seed_is_this_horn: the draft's starting design hash d1a31feec35f differs from this horn's 0f0899ad3896",
+    "searched_knobs: no knob is searched; widen at least one range"
+   ]
+  ],
+  [
+   "runs/20261023T195300Z-verify-bdae12/designs/59f57bc457cb",
+   [
+    "seed_is_this_horn: the starting design does not materialize: TypeError: float() argument must be a string or a real number, not '"
+   ]
+  ],
+  [
+   "runs/20261125T131005Z-verify-1cac90/designs/a211fd8aec61",
+   [
+    "searched_knobs: no knob is searched; widen at least one range"
+   ]
+  ],
+  [
+   "runs/20261124T235127Z-verify-faa19b/designs/ae8406a3c05e",
+   [
+    "searched_knobs: no knob is searched; widen at least one range"
+   ]
+  ],
+  [
+   "runs/20261125T010117Z-verify-31638b/designs/b95a5bd14d89",
+   [
+    "searched_knobs: no knob is searched; widen at least one range"
+   ]
+  ],
+  [
+   "runs/20261125T163109Z-verify-6aaa2d/designs/b6cfe52392bc",
+   [
+    "seed_is_this_horn: the draft's starting design hash a9bf0b9c6dce differs from this horn's b6cfe52392bc",
+    "searched_knobs: no knob is searched; widen at least one range"
+   ]
+  ]
+ ],
+ "('verification', 'OSSE')": [
+  [
+   "runs/20261113T135049Z-verify-ea3660/designs/121b292c5106",
+   [
+    "searched_knobs: no knob is searched; widen at least one range"
+   ]
+  ]
+ ],
+ "('search_cma_strict', 'FREEFORM')": [
+  [
+   "runs/20261117T070118Z-screen-8627f8/designs/7b54befd65a4",
+   [
+    "seed_is_this_horn: the starting design does not materialize: GeometryInvalidError: generator seed is not a legal horn: unknown ro"
+   ]
+  ],
+  [
+   "runs/20261118T203926Z-screen-b0d36f/designs/86644472f292",
+   [
+    "seed_is_this_horn: the starting design does not materialize: GeometryInvalidError: generator seed is not a legal horn: unknown ro"
+   ]
+  ],
+  [
+   "runs/20261117T070118Z-screen-8627f8/designs/1c8e1a968b3f",
+   [
+    "seed_is_this_horn: the starting design does not materialize: GeometryInvalidError: generator seed is not a legal horn: unknown ro"
+   ]
+  ]
+ ],
+ "('run_algorithm', 'FREEFORM')": [
+  [
+   "runs/20261121T132801Z-verify-d60fb8/designs/b4e29f7cba58",
+   [
+    "loads: the draft does not load: ConfigError: Sculpted_V11_fixed_mesh_R3_6__from_b4e29f7cba58.yaml:search: missing req"
+   ]
+  ],
+  [
+   "runs/20261121T132815Z-verify-eeaabb/designs/fdaa4f1bb8bb",
+   [
+    "loads: the draft does not load: ConfigError: Sculpted_V11_fixed_mesh_FAV__from_fdaa4f1bb8bb.yaml:search: missing requ"
+   ]
+  ],
+  [
+   "runs/20261121T132819Z-verify-e3efb5/designs/bf79e31e13d6",
+   [
+    "loads: the draft does not load: ConfigError: Sculpted_V11_fixed_mesh_R2_tmax_0.96__from_bf79e31e13d6.yaml:search: mis"
+   ]
+  ],
+  [
+   "runs/20261121T132808Z-verify-efc713/designs/f4049ffebc8f",
+   [
+    "loads: the draft does not load: ConfigError: Sculpted_V11_fixed_mesh_K2_6__from_f4049ffebc8f.yaml:search: missing req"
+   ]
+  ],
+  [
+   "runs/20261121T132804Z-verify-8edfb9/designs/95fb5c90db14",
+   [
+    "loads: the draft does not load: ConfigError: Sculpted_V11_fixed_mesh_K1_6__from_95fb5c90db14.yaml:search: missing req"
+   ]
+  ],
+  [
+   "runs/20261121T132812Z-verify-b9ffee/designs/7a2a1ed8f791",
+   [
+    "loads: the draft does not load: ConfigError: Sculpted_V11_fixed_mesh_R1_6__from_7a2a1ed8f791.yaml:search: missing req"
+   ]
+  ],
+  [
+   "runs/20261121T132642Z-verify-e78fc6/designs/5fd2301e74e3",
+   [
+    "loads: the draft does not load: ConfigError: Sculpted_V11_fixed_mesh_R2_6__from_5fd2301e74e3.yaml:search: missing req"
+   ]
+  ]
+ ],
+ "('run_algorithm', 'DIRECTIONAL_SCULPT')": [
+  [
+   "runs/20261129T040509Z-sculpt-photo/designs/cf997ef9618b",
+   [
+    "loads: the draft does not load: ConfigError: 20261129T040509Z-sculpt-photo__from_cf997ef9618b.yaml: missing required "
+   ]
+  ],
+  [
+   "runs/20261129T041816Z-sculpt-convergence/designs/fab913fa1d94",
+   [
+    "loads: the draft does not load: ConfigError: 20261129T041816Z-sculpt-convergence__from_fab913fa1d94.yaml: missing req"
+   ]
+  ],
+  [
+   "runs/20261129T003650Z-sculpt-relief/designs/e5ee93133d3d",
+   [
+    "loads: the draft does not load: ConfigError: 20261129T003650Z-sculpt-relief__from_e5ee93133d3d.yaml: missing required"
+   ]
+  ],
+  [
+   "runs/20261129T003650Z-sculpt-relief/designs/483d32688c2f",
+   [
+    "loads: the draft does not load: ConfigError: 20261129T003650Z-sculpt-relief__from_483d32688c2f.yaml: missing required"
+   ]
+  ],
+  [
+   "runs/20261129T003650Z-sculpt-relief/designs/70a3bee938cc",
+   [
+    "loads: the draft does not load: ConfigError: 20261129T003650Z-sculpt-relief__from_70a3bee938cc.yaml: missing required"
+   ]
+  ],
+  [
+   "runs/20261129T040509Z-sculpt-photo/designs/2ddf6c85341d",
+   [
+    "loads: the draft does not load: ConfigError: 20261129T040509Z-sculpt-photo__from_2ddf6c85341d.yaml: missing required "
+   ]
+  ],
+  [
+   "runs/20261129T041816Z-sculpt-convergence/designs/cca4b37f20c7",
+   [
+    "loads: the draft does not load: ConfigError: 20261129T041816Z-sculpt-convergence__from_cca4b37f20c7.yaml: missing req"
+   ]
+  ],
+  [
+   "runs/20261129T041816Z-sculpt-convergence/designs/2cd2ac373f26",
+   [
+    "loads: the draft does not load: ConfigError: 20261129T041816Z-sculpt-convergence__from_2cd2ac373f26.yaml: missing req"
+   ]
+  ]
+ ],
+ "('unknown', 'ath_reference')": [
+  [
+   "runs/ath_reference_2026-12-01/D254_T04_F/designs/05c48e5e3624",
+   [
+    "loads: the draft does not load: ConfigError: ATH_ref_D254_T04_F__from_05c48e5e3624.yaml: missing required key 'mesh'"
+   ]
+  ],
+  [
+   "runs/ath_reference_2026-12-01/D254_T03S_noext/designs/cdc7904bb6b4",
+   [
+    "loads: the draft does not load: ConfigError: ATH_ref_D254_T03S_noext__from_cdc7904bb6b4.yaml: missing required key 'm"
+   ]
+  ],
+  [
+   "runs/ath_reference_2026-12-01/D254_T04F_strong/designs/b76b494acc30",
+   [
+    "loads: the draft does not load: ConfigError: ATH_ref_D254_T04F_strong__from_b76b494acc30.yaml: missing required key '"
+   ]
+  ],
+  [
+   "runs/ath_reference_2026-12-01/D254_T05_M_s1_0.80/designs/2f02753460d2",
+   [
+    "loads: the draft does not load: ConfigError: ATH_ref_D254_T05_M_s1_0.80__from_2f02753460d2.yaml: missing required key"
+   ]
+  ],
+  [
+   "runs/ath_reference_2026-12-01/D254_T05_M_s1_1.20/designs/f22bfc6cdb4b",
+   [
+    "loads: the draft does not load: ConfigError: ATH_ref_D254_T05_M_s1_1.20__from_f22bfc6cdb4b.yaml: missing required key"
+   ]
+  ],
+  [
+   "runs/ath_reference_2026-12-01/D254_T05_M_s1_1.60/designs/c854de384f48",
+   [
+    "loads: the draft does not load: ConfigError: ATH_ref_D254_T05_M_s1_1.60__from_c854de384f48.yaml: missing required key"
+   ]
+  ],
+  [
+   "runs/ath_reference_2026-12-01/D254_T03_S/designs/ca30bd36763f",
+   [
+    "loads: the draft does not load: ConfigError: ATH_ref_D254_T03_S__from_ca30bd36763f.yaml: missing required key 'mesh'"
+   ]
+  ],
+  [
+   "runs/ath_reference_2026-12-01/D254_A01_488_shell/designs/7cde3f089975",
+   [
+    "loads: the draft does not load: ConfigError: ATH_ref_shell_D254_A01_488_shell__from_7cde3f089975.yaml: missing requir"
+   ]
+  ]
+ ],
+ "('unknown', 'FREEFORM')": [
+  [
+   "runs/m3_wp7/axi_rear2.0/run/designs/59f57bc457cb",
+   [
+    "seed_is_this_horn: the starting design does not materialize: TypeError: float() argument must be a string or a real number, not '"
+   ]
+  ],
+  [
+   "runs/m3_wp7/axi_rear1.5/run/designs/59f57bc457cb",
+   [
+    "seed_is_this_horn: the starting design does not materialize: TypeError: float() argument must be a string or a real number, not '"
+   ]
+  ]
+ ]
+}

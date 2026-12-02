@@ -2182,3 +2182,76 @@ omit the port.
 - Fixed its three mechanical defects: (1) typed checker now rejects pointer array index != measure frequency_index (new bridge_frequency_index_mismatch + regression test); (2) KH-037 locator corrected to literature.py:3973-3974 / 4014-4027; (3) KH-040 PROPOSAL_POLICIES corrected to six items (:55-56); also KH-039 typo.
 - Post-fix: 9 research modules 210 passed exit 0 (46 literature), doctor 31/31 edges 6 typed OK 0 errors/warnings, doctor --strict clean, 131 links broken=0. Blind set NOT re-run (pilot burned); no tuning.
 - Conclusion unchanged: structurally complete, scientifically NOT certified for grounded decisions; advisory use only. Report 06 section 4 has the full disposition.
+
+
+## 2026-12-02 — Horn Explorer v2 (Opus): integrator manifest and cross-lane findings
+
+CPU-only, no git mutation, no solver/GPU/job. Decisions: `docs/plan/HORN_EXPLORER_ADR_2026-12-01.md`
+section 10. Evidence: `docs/evidence/horn_explorer_wp2_2026-12-02/README.md`.
+
+**1. Commit manifest for the parent integrator (Explorer-owned; commit together).** Without the
+package, a checkout that already has the committed route/JS breaks `/api/explorer/*` (lazy import).
+
+```text
+hornlab_search/explorer/__init__.py      (untracked)
+hornlab_search/explorer/__main__.py      (untracked)
+hornlab_search/explorer/archive.py       (untracked, new)
+hornlab_search/explorer/build.py         (untracked)
+hornlab_search/explorer/query.py         (untracked)
+hornlab_search/explorer/size_backfill.py (untracked)
+tests/test_explorer.py                   (untracked)
+tests/test_explorer_size_backfill.py     (untracked)
+hornlab_search/gui/static/explorer.js    (modified; Explorer-owned)
+hornlab_search/gui/server.py             (modified: +4 lines inside the `head == "explorer"` block only)
+docs/plan/HORN_EXPLORER_ADR_2026-12-01.md (modified; Explorer-owned)
+docs/evidence/horn_explorer_wp2_2026-12-02/ (new: README, bench.json, coverage.json, 3 screenshots)
+```
+
+Not Explorer's and not touched: the `hornlab_search/gui/data.py` diff in the tree (sandbox preview
+lane). Tests: `tests/test_explorer.py tests/test_explorer_size_backfill.py tests/test_bo_pareto.py
+tests/test_v11_evidence_ledger.py tests/test_gui_elites_catalog.py tests/test_gui_views_elites.py`
+junit 108/0/0/0; `tests/test_gui.py tests/test_gui_empty_checkout.py tests/test_gui_discovery.py`
+junit 54/0/0/0.
+
+**2. Proposed shared-doc lines (owners of these files, please apply in the commit).**
+
+- `docs/CONTINUITY.md` (new top entry): "2026-12-02 Horn Explorer v2: full run archive (65,405
+  occurrences / 1,486 tiers incl. all 1,156 measured Bayesian-study observations; 1,167/1,167
+  successful study attempts linked), ledger as score overlay, corridor-v2 band evidence,
+  augmented-Chebyshev preference ranking, GUI presets/compare/manifest/proposals. CPU-only, no
+  solves. ADR section 10; evidence docs/evidence/horn_explorer_wp2_2026-12-02."
+- `docs/ISSUES.md`: open "Explorer: derive main-lobe width / full-sphere DI / loading from
+  response.npz into the feature cache" and "Explorer: ingest dataset-only records (no run
+  artifact)" (owner: Explorer; plan ref ADR 10.7); close/annotate the WP1.5 corridor
+  sampled-vs-weighted decision as resolved by corridor-v2.
+- `docs/INDEX.md`: evidence line for `docs/evidence/horn_explorer_wp2_2026-12-02/README.md`.
+- `docs/CODE_MAP.md`: `hornlab_search/explorer/archive.py` — optimizer-independent read-only run
+  archive adapter (design occurrences, `mode=ro` study registries, proposals).
+
+**3. Findings for other owners (no change made to their files).**
+
+- Dataset/identity owner: `physical_solve_id` (design, mesh, solve hash) does not encode the solver
+  library. 52 of 300 sampled same-id groups have different stored curves, all with different
+  `hornlab_beat_bem` + `hornlab_search` SHAs (e.g. `runs/20261013T121958Z-screen-9e5a5c/designs/0b82d140c297`
+  vs `runs/20261025T075549Z-screen-930b14/designs/0b82d140c297`). Any consumer that dedups by this id
+  alone silently merges different responses. Explorer now requires id + identical curves.
+- V11 ledger owner: the WP1.5 `proposed_patch.diff` is no longer needed for Explorer correctness
+  (the score overlay is joined by the replayed artifact); applying it would only add canonical
+  scores to the 27 same-run verify rows.
+- Study owner: no primary `studies.sqlite3` exists for the 22 top-level `runs/study-*` packages in
+  the night-arm layout; their attempts are found by package sha16 in the night-arm registries.
+  9 study specs record no `policy`; those rows are labelled `study:unknown`, never guessed.
+
+**2026-12-02 22:25 addendum (Horn Explorer v2):** `hornlab_search/gui/server.py` now also carries another lane's uncommitted `request-builder` block (+42 lines, `data_hw_stage`). Explorer owns only the 4 lines adding the `explorer/manifest` and `explorer/proposals` routes; stage that hunk alone (e.g. `git add -p`), do not commit the whole file on Explorer's behalf.
+
+**2026-12-02 23:30 addendum (Horn Explorer features-v1):** add `hornlab_search/explorer/features.py` (new, untracked) to the Explorer commit manifest; also `docs/evidence/horn_explorer_wp2_2026-12-02/{04_compact_mainlobe_detail.jpg,bench_features.json}`. Decisions in ADR section 11. Not committed here because the integration lane holds shared docs staged in the index. Finding for the solver/config owner: 12,818 stored responses lack `meta.source_motion` (pre-WP5); Explorer treats them as `normal` by code history and labels it inferred.
+
+**2026-12-02 23:40 addendum (Horn Explorer 3D preview):** `gui/server.py` Explorer block gains 3 more lines (`explorer/mesh` route); still stage only the Explorer hunks. Add `docs/evidence/horn_explorer_wp2_2026-12-02/05_detail_3d_preview.jpg` to the manifest.
+
+**2026-12-02 pipeline addendum (Horn Explorer P0-P2):** add `hornlab_search/explorer/launchpad.py` (new) and `docs/plan/HORN_EXPLORER_PIPELINE_PLAN_2026-12-02.md` (new) and evidence `06-08_*.jpg` to the Explorer manifest. `gui/server.py` now has two Explorer hunks: the GET `explorer` block (obs resolver + mesh) and a new POST `explorer/{draft,save-draft}` block at the top of `App.post`; stage only those. New owner-approved (delegated) writable folder `examples/explorer/` is created on the first saved setup; it is empty now.
+
+**2026-12-02 P4 addendum (Horn Explorer):** `gui/server.py` gains a third Explorer hunk in `App.__init__` (daemon thread `explorer-warm` that loads the published snapshot read-only; failures ignored) and the mesh route reads an optional `tris` cap (500..6000). Add evidence `09-11_*.jpg`. Observation for the GUI owner: on a fresh server the app waits ~9 s before the first page data request and `/api/lanes` took 8.6 s; both are outside the Explorer.
+
+**2026-12-02 P3 addendum (Horn Explorer):** `gui/server.py` Explorer hunks now also include POST `explorer/bayes-study` (creates a bo-study-v1.1 draft through `self._studies().create_study` with a deterministic idempotency key) and extra pre-imports in the `explorer-warm` thread. `server.py` also carries another lane's newer uncommitted edits; stage only the Explorer hunks. Saved Explorer setups now come as three files: `<name>.yaml`, `<name>.brief.yaml`, `<name>.explorer.json`.
+
+**2026-12-02 P5 + commit (Horn Explorer):** lineage reader `launchpad.lineage()` added and shown on the detail and horn pages; the `obs` route adds a `lineage` field. Explorer committed with only the Explorer hunks of `gui/server.py` and Explorer entries in shared docs; the HW-GUI lane's pending edits in `server.py`, CONTINUITY, ISSUES, CODE_MAP and NOTES remain unstaged in the working tree.

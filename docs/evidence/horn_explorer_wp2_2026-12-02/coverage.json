@@ -1,0 +1,565 @@
+{
+ "generation": "20261202T031641Z-6d6d60a493",
+ "occurrences": 65405,
+ "observations_ranked_pool": 49222,
+ "unique_physical_id": 56402,
+ "unique_design_hash": 55945,
+ "by_method": {
+  "bo_study:bo": {
+   "observation": 19,
+   "occurrences": 21,
+   "tier:screen": 21,
+   "feature_ready(dims+grid)": 19,
+   "ledger_canonical_exact": 0,
+   "study_linked": 0,
+   "excluded:no_metrics_json": 2
+  },
+  "bo_study:pareto": {
+   "observation": 64,
+   "occurrences": 128,
+   "tier:screen": 116,
+   "feature_ready(dims+grid)": 64,
+   "ledger_canonical_exact": 0,
+   "study_linked": 64,
+   "tier:verify": 12,
+   "link:identical_response": 64
+  },
+  "bo_study:scalar": {
+   "observation": 650,
+   "occurrences": 1360,
+   "tier:screen": 1292,
+   "feature_ready(dims+grid)": 650,
+   "ledger_canonical_exact": 0,
+   "study_linked": 650,
+   "tier:verify": 68,
+   "excluded:no_metrics_json": 60,
+   "link:identical_response": 650
+  },
+  "bo_study:turbo": {
+   "observation": 423,
+   "occurrences": 854,
+   "tier:screen": 818,
+   "feature_ready(dims+grid)": 423,
+   "ledger_canonical_exact": 0,
+   "study_linked": 423,
+   "excluded:no_metrics_json": 8,
+   "tier:verify": 36,
+   "link:identical_response": 423
+  },
+  "cma_me": {
+   "observation": 3897,
+   "occurrences": 5279,
+   "tier:screen": 5279,
+   "feature_ready(dims+grid)": 3897,
+   "ledger_canonical_exact": 0,
+   "study_linked": 0,
+   "excluded:no_metrics_json": 1366,
+   "link:identical_response": 16
+  },
+  "run_algorithm:fixed_candidate": {
+   "observation": 7,
+   "occurrences": 7,
+   "tier:verify": 7,
+   "feature_ready(dims+grid)": 7,
+   "ledger_canonical_exact": 0,
+   "study_linked": 0
+  },
+  "run_algorithm:matched_screen": {
+   "observation": 11,
+   "occurrences": 15,
+   "tier:screen": 15,
+   "feature_ready(dims+grid)": 11,
+   "ledger_canonical_exact": 0,
+   "study_linked": 0,
+   "excluded:solve_failed_or_refused": 4
+  },
+  "search_cma": {
+   "observation": 35783,
+   "occurrences": 48074,
+   "tier:screen": 48074,
+   "feature_ready(dims+grid)": 35783,
+   "ledger_canonical_exact": 2710,
+   "study_linked": 0,
+   "excluded:no_metrics_json": 5979,
+   "link:identical_response": 6312
+  },
+  "search_cma_strict": {
+   "observation": 8174,
+   "occurrences": 9445,
+   "tier:screen": 9445,
+   "feature_ready(dims+grid)": 8174,
+   "ledger_canonical_exact": 5448,
+   "study_linked": 0,
+   "link:identical_response": 50,
+   "excluded:no_metrics_json": 1221
+  },
+  "study:unknown": {
+   "observation": 26,
+   "occurrences": 53,
+   "tier:verify": 16,
+   "feature_ready(dims+grid)": 26,
+   "ledger_canonical_exact": 0,
+   "study_linked": 20,
+   "tier:screen": 37,
+   "link:identical_response": 25,
+   "excluded:no_metrics_json": 2
+  },
+  "unknown": {
+   "observation": 25,
+   "occurrences": 25,
+   "tier:screen": 25,
+   "feature_ready(dims+grid)": 10,
+   "ledger_canonical_exact": 0,
+   "study_linked": 0
+  },
+  "verification": {
+   "observation": 143,
+   "occurrences": 144,
+   "tier:verify": 144,
+   "feature_ready(dims+grid)": 143,
+   "ledger_canonical_exact": 63,
+   "study_linked": 0,
+   "link:identical_response": 1
+  }
+ },
+ "proposals_by_policy_state": {
+  "pareto|evaluated_linked": 64,
+  "pareto|failed": 2,
+  "scalar|evaluated_linked": 650,
+  "scalar|failed": 2,
+  "scalar|pending": 1,
+  "scalar|refused": 29,
+  "turbo|evaluated_linked": 423,
+  "turbo|failed": 8,
+  "turbo|pending": 1,
+  "turbo|refused": 2,
+  "None|evaluated_linked": 30
+ },
+ "bo_observations": 1156,
+ "bo_occurrences": 2363,
+ "registries": {
+  "runs/bo_multityp_2026-11-16/_smoke_bo_ath14/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_multityp_2026-11-16/_smoke_bo_atlas/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_multityp_2026-11-16/_smoke_bo_corelaw/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_multityp_2026-11-16/_smoke_bo_cov/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_multityp_2026-11-16/_smoke_bo_hvlaw/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_multityp_2026-11-16/bo_ath14_s71002/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 30,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_multityp_2026-11-16/bo_corelaw_s71003/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 26,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_multityp_2026-11-16/bo_cov_s71001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 32,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_multityp_2026-11-16/bo_hvlaw_s71004/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 25,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_vs_cma_2026-11-15/bo_s31001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 66,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_vs_cma_2026-11-15/bo_s31002/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 66,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/bo_vs_cma_2026-11-15/bo_s31003/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 69,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/home18_a_2026-11-16/turbo_ath14_s83001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 2,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/home_day_2026-11-16/turbo_trit_s85001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 66,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/home_day_2026-11-16/turbo_twin_80x2/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 82,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/home_day_2026-11-16/turbo_warm_retry_80x2/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 82,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/home_extension_2026-11-16/_preflight_trit_scalar/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/home_landscape_b_2026-11-15/pareto_s63001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "pareto"
+   ]
+  },
+  "runs/home_landscape_b_2026-11-15/scalar_s61001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/home_landscape_b_2026-11-15/turbo_s62001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/home_landscape_d_2026-11-15/pareto_s63001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 66,
+   "error": null,
+   "policies": [
+    "pareto"
+   ]
+  },
+  "runs/home_landscape_d_2026-11-15/scalar_s61001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 66,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/home_landscape_d_2026-11-15/turbo_s62001/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 22,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/home_landscape_d_2026-11-15/turbo_s62001_rerun/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 67,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/metric_bo_canary_2026-11-23/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_canary_2026-11-23/registry_v2/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_canary_2026-11-23/registry_v3/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 10,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_canary_2026-11-23/registry_v3_diagcopy/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 10,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_canary_2026-11-23/registry_v4/studies.sqlite3": {
+   "n_studies": 5,
+   "n_attempts": 10,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/c400_v11/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/c500/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/home_morph_v11/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/home_morph_v11/registry_r2/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/home_petal_v11/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/home_petal_v11/registry_r2/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/home_twinray_v11/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/home_twinray_v11/registry_r2/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/osse_morph/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/twinray/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/metric_bo_cohorts_2026-11-24/twinray/registry_r2/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/night31_2026-11-17/t_ath14_scalar100/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 92,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/night31_2026-11-17/t_ath14_turbo100/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 31,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/night31_2026-11-17/t_atlas_corelaw_turbo_cpu/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/night31_2026-11-17/t_corelaw_scalar100/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 105,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/night31_2026-11-17/t_corelaw_turbo100/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/night31_2026-11-17/t_klame_scalar100/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/night31_2026-11-17/t_klame_turbo100/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/night31_2026-11-17/t_klame_turbo_cpu/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/night31_2026-11-17/t_trit_scalar100/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 105,
+   "error": null,
+   "policies": [
+    "scalar"
+   ]
+  },
+  "runs/night31_2026-11-17/turbo_trit80/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/night31_2026-11-17/turbo_trit80_rc2/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 82,
+   "error": null,
+   "policies": [
+    "turbo"
+   ]
+  },
+  "runs/studies/studies.sqlite3": {
+   "n_studies": 0,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/v11_bo_day_planning/fold_metric_service_05q6fqg4/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/v11_bo_day_planning/fold_metric_service_2x45dvv7/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/v11_bo_day_planning/fold_metric_service_thl19c64/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  },
+  "runs/v11_bo_day_planning/metric_canary_rehearsal/registry/studies.sqlite3": {
+   "n_studies": 1,
+   "n_attempts": 0,
+   "error": null,
+   "policies": []
+  }
+ },
+ "size_stats": {
+  "recorded": 59282,
+  "mesh_backfill_ok": 15,
+  "unavailable": 6108
+ },
+ "dedup": {
+  "groups_multi": 5403,
+  "dup_links": 7541,
+  "response_variant_groups": 281,
+  "scalar_drift_groups": 1966
+ },
+ "scan_stats": {
+  "tiers": 1486,
+  "occurrences": 65405,
+  "cache_hits": 65405,
+  "parsed": 0
+ }
+}

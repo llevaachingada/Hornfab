@@ -1,5 +1,12 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - Horn Explorer v2 + "What next?" pipeline (P0-P5) committed
+
+- Commits the Horn Explorer package (`hornlab_search/explorer/`: archive, build, query, features, size backfill, launchpad), the `#/explorer` GUI (`gui/static/explorer.js`) and only the Explorer hunks of `gui/server.py` (obs + lineage, manifest, proposals, mesh, POST draft/save-draft/bayes-study, `explorer-warm` thread). Other lanes' uncommitted `server.py` and shared-doc edits were NOT staged.
+- Horn page "What next?": Verify, Refine (CMA seeded exactly at the horn), Explore around (CMA-ME; source run's `qd` grid else 16x16 beam-width cells), Let the model propose (Bayesian `turbo`/`scalar` study DRAFT, only for families with >= 100 solved horns). Saves `examples/explorer/<name>.{yaml,brief.yaml,explorer.json}`; never overwrites, never launches by itself.
+- P5 lineage: `launchpad.lineage()` reads each run's recorded `config_path`; a horn from a run that used an Explorer-saved setup shows "Descended from <horn>" (labelled when the setup file was edited after saving). 0.6 ms per horn on the 65,405-row snapshot.
+- Tests: Explorer + GUI set 183 passed. CPU-only; no solve, no job launched, nothing saved into the real `examples/explorer/`. Plan: `docs/plan/HORN_EXPLORER_PIPELINE_PLAN_2026-12-02.md` section 6; evidence `docs/evidence/horn_explorer_wp2_2026-12-02/`.
+
 ## 2026-12-02 - integration checkpoint: publication
 
 - Pushed the dependency-ordered integration commits from `372cb59d` through `70f9086f` to `origin/hornfab-all-2026-11-18` (fast-forward, `25ff6054..70f9086f`, push exit 0). Authoritative integration PR into `main`: **#80** (https://github.com/llevaachingada/Hornfab/pull/80). It carries the verbatim full-suite output (70 failed / 6950 passed / 40 skipped / 4 errors, exit 3), the xdist crash, the rerun timeout under concurrent lane load, and the exact remediation command.

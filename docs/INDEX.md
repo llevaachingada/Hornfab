@@ -16,6 +16,7 @@
 
 [CD backbone hardening](evidence/cd_backbone_hardening_2026-11-28/README.md) - sculpt acceptance checks over 27 backbone designs, loading-window robustness, digest guards, staged 2-12 kHz diagnostic.
 [Horn Explorer ADR + WP1 slice](plan/HORN_EXPLORER_ADR_2026-12-01.md) - 2026-12-01: snapshot read model over the V11 ledger, `#/explorer` GUI, CLI, benchmarks, ledger same-run verify drop (27 rows). **CURRENT**.
+[Horn Explorer pipeline plan](plan/HORN_EXPLORER_PIPELINE_PLAN_2026-12-02.md) - 2026-12-02: horn page, What next? (verify / refine / explore around / Bayesian draft), launchpad saves + lineage; evidence `evidence/horn_explorer_wp2_2026-12-02/README.md`
 [Horn Explorer read-only preflight](evidence/horn_explorer_preflight_2026-12-02/README.md) - 2026-12-02 audit: no Explorer route; 94 intra-run screen/verify tier collisions and 10 both-tier ledger hashes; exact catalog/replay/identity/GUI/metric/QD/Pareto/BO anchors. **CURRENT** (read before Explorer work).
 
 Look up a topic, then open its catalog. This file is an index, not a feed: the pre-2026-11-25
