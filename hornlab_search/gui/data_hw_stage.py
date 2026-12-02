@@ -698,6 +698,25 @@ def _stage_resolution(root: str | Path, store: str | Path,
 
     experiment = _key_arg(payload.get("experiment_id"), "experiment_id", _default_experiment_id())
 
+    # Optional traceability labels (screen/candidate).  They are forwarded to
+    # `reference prepare`, which records them in the case manifest only: BL's own spec and
+    # argv stay untouched.  Blank means "not recorded" so an empty form field is not an error.
+    trace: dict[str, str] = {}
+    for key in ("candidate_id", "screen_id"):
+        raw = payload.get(key)
+        if raw in (None, ""):
+            continue
+        if not isinstance(raw, str):
+            raise StageArgError(f"{key}: expected a string label, got {type(raw).__name__}")
+        text = raw.strip()
+        if not text:
+            continue
+        if any(ord(char) < 32 for char in text):
+            raise StageArgError(f"{key}: must be a single-line label without control characters")
+        trace[key] = text
+    if trace:
+        detail["trace"] = trace
+
     if payload.get("clearance_m") not in (None, ""):
         raise StageArgError(
             "clearance: fixed at the R16 1 mm minimum; not a stage argument")
@@ -719,6 +738,9 @@ def _stage_resolution(root: str | Path, store: str | Path,
         else:
             argv += ["--translation-mm",
                      _mm_text(requested[0]), _mm_text(requested[1]), _mm_text(requested[2])]
+    for key, flag in (("candidate_id", "--candidate-id"), ("screen_id", "--screen-id")):
+        if key in trace:
+            argv += [flag, trace[key]]
     argv += [
         "--experiment-id", experiment,
         "--out", _store_label(root, store),

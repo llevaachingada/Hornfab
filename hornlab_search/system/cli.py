@@ -155,6 +155,8 @@ def _cmd_reference_prepare(args: argparse.Namespace) -> int:
                            if args.pose else None),
             timeout_s=args.timeout_s,
             run_now=not args.dry_run,
+            candidate_id=args.candidate_id,
+            screen_id=args.screen_id,
         )
     except (REF.ReferenceError, ValueError, OSError, RuntimeError) as exc:
         return _reference_error(exc)
@@ -387,6 +389,12 @@ def main(argv: list[str] | None = None) -> int:
     p_ref_prepare.add_argument("--case-dir", default=None, metavar="DIR",
                                help="explicit fresh case directory (must be empty)")
     p_ref_prepare.add_argument("--timeout-s", type=float, default=1800.0)
+    p_ref_prepare.add_argument("--candidate-id", default=None,
+                               help="optional search candidate label recorded in the case "
+                                    "manifest (traceability only; never passed to BL)")
+    p_ref_prepare.add_argument("--screen-id", default=None,
+                               help="optional screen label recorded in the case manifest "
+                                    "(traceability only; never passed to BL)")
     p_ref_prepare.add_argument("--dry-run", action="store_true",
                                help="build the BL-side spec only; create nothing")
     p_ref_prepare.set_defaults(func=_cmd_reference_prepare)

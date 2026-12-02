@@ -133,7 +133,7 @@ _SOLVE_RECORD = "reference_solve.json"
 _PREPARE_SPEC_KEYS = frozenset({
     "root", "overrides", "horn_mesh", "source_group", "store_root", "case_dir",
     "experiment_id", "case_name", "mesh_name", "horn_name", "scale_factor",
-    "translation_mm", "mesh_role", "timeout_s", "run_now",
+    "translation_mm", "mesh_role", "timeout_s", "run_now", "candidate_id", "screen_id",
 })
 
 
@@ -423,6 +423,8 @@ def prepare(
     mesh_role: str | None = None,
     timeout_s: float | None = None,
     run_now: bool | None = None,
+    candidate_id: str | None = None,
+    screen_id: str | None = None,
 ) -> PreparedCase:
     """Stage the reference project and record its identity/blockers in the case directory.
 
@@ -520,6 +522,8 @@ def prepare(
         mesh_name=str(pick("mesh_name", mesh_name, "vented")),
         timeout_s=float(pick("timeout_s", timeout_s, 1800.0)),
         run_now=resolved_run_now,
+        candidate_id=pick("candidate_id", candidate_id),
+        screen_id=pick("screen_id", screen_id),
     )
     if resolved_horn is not None:
         stage_kind = "bl_stage_horn_project"
@@ -575,6 +579,8 @@ def prepare(
             "source_group": None if resolved_horn is None else str(group),
             "mesh_role": None if resolved_horn is None else str(role),
             "assembly_pose": pose_payload,
+            "candidate_id": common["candidate_id"],
+            "screen_id": common["screen_id"],
             "valid": staged.valid,
             "returncode": staged.returncode,
             "blockers": blockers,

@@ -115,6 +115,27 @@ def test_stage_argv_forwards_concrete_overrides_only(tmp_path: Path) -> None:
     assert payload == {"width_m": 0.3712, "wall_m": 0.018}
 
 
+def test_stage_argv_forwards_trace_labels_only_when_supplied(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    argv, _ = _jm(root).build_argv("hw-stage", _stage_args())
+    assert "--candidate-id" not in argv and "--screen-id" not in argv
+
+    argv, _ = _jm(root).build_argv(
+        "hw-stage", _stage_args(candidate_id=" cand-1 ", screen_id="screen-2"))
+    assert argv[argv.index("--candidate-id") + 1] == "cand-1"
+    assert argv[argv.index("--screen-id") + 1] == "screen-2"
+    assert argv[argv.index("--candidate-id") - 1] == "20"          # after the translation pair
+    assert argv[argv.index("--screen-id") - 1] == "cand-1"
+    assert argv[argv.index("--screen-id") + 2] == "--experiment-id"
+
+
+@pytest.mark.parametrize("value", [7, "cand\ninjected"])
+def test_stage_refuses_a_bad_trace_label(tmp_path: Path, value) -> None:
+    root = _mini_repo(tmp_path)
+    with pytest.raises(J.JobError, match="candidate_id"):
+        _jm(root).build_argv("hw-stage", _stage_args(candidate_id=value))
+
+
 def test_stage_argv_rejects_a_clearance_choice(tmp_path: Path) -> None:
     # F5: the R16 minimum is a fixed gate, not a dialog knob that silently does nothing.
     root = _mini_repo(tmp_path)

@@ -257,6 +257,48 @@ def test_run_now_creates_the_case_and_writes_the_manifest(
     assert payload["spec"]["case_dir"] == str(case)
 
 
+def test_trace_ids_are_recorded_in_the_manifest_not_in_the_bl_spec(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = fake_bl_root(tmp_path)
+    horn = write_closed_box_double(tmp_path / "horn" / "mesh.msh")
+
+    def fake_execute(argv, timeout_s, cancel_path):  # noqa: ANN001 - mirrors _execute
+        return 1, ["[adapter] mocked runner refusal"]
+
+    monkeypatch.setattr(S, "_execute", fake_execute)
+    result = S.stage_horn_project(
+        root, horn, source_group="horn_throat", mesh_role="test_double",
+        store_root=tmp_path, candidate_id=" cand-0042 ", screen_id="screen-0007",
+    )
+    payload = provenance.load_manifest(result.manifest_path)["payload"]
+    assert payload["spec"]["candidate_id"] == "cand-0042"
+    assert payload["spec"]["screen_id"] == "screen-0007"
+    assert payload["detail"]["trace"] == {"candidate_id": "cand-0042",
+                                          "screen_id": "screen-0007"}
+    # The file BL reads stays clean of the trace labels.
+    adapter = json.loads((Path(result.case_dir) / "adapter_spec.json").read_text(encoding="utf-8"))
+    assert "candidate_id" not in adapter and "screen_id" not in adapter
+
+
+def test_blank_trace_ids_are_absent_and_control_characters_are_refused(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = fake_bl_root(tmp_path)
+
+    def fake_execute(argv, timeout_s, cancel_path):  # noqa: ANN001 - mirrors _execute
+        return 1, ["[adapter] mocked runner refusal"]
+
+    monkeypatch.setattr(S, "_execute", fake_execute)
+    result = S.stage_reference_project(
+        root, store_root=tmp_path, candidate_id="   ", screen_id=None)
+    payload = provenance.load_manifest(result.manifest_path)["payload"]
+    assert "candidate_id" not in payload["spec"] and "screen_id" not in payload["spec"]
+    assert "trace" not in payload["detail"]
+
+    with pytest.raises(ValueError, match="single-line"):
+        S.stage_reference_project(root, store_root=tmp_path, run_now=False,
+                                  candidate_id="cand\ninjected")
+
+
 def test_unknown_override_key_is_rejected_locally(tmp_path: Path) -> None:
     root = fake_bl_root(tmp_path)
     with pytest.raises(ValueError, match="unknown vented-source key"):

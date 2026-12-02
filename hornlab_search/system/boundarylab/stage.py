@@ -227,6 +227,28 @@ def _preview_case_dir(experiment_id: str, *, store_root: str | os.PathLike[str] 
     return root / "system" / experiment_id / f"{stamp}-{tag}-{suffix}"
 
 
+def _trace_ids(candidate_id: Any = None, screen_id: Any = None) -> dict[str, str]:
+    """The optional screen/candidate trace ids recorded in the case manifest.
+
+    These are traceability labels, never Boundary Lab parameters: they are added to the
+    manifest's recorded ``spec`` copy only, so BL's own input schema and argv are untouched.
+    A blank value is "not recorded", not an error (a GUI form posts ``""`` for an empty field).
+    """
+    trace: dict[str, str] = {}
+    for key, value in (("candidate_id", candidate_id), ("screen_id", screen_id)):
+        if value is None:
+            continue
+        if not isinstance(value, str):
+            raise ValueError(f"{key} must be a string, got {type(value).__name__}")
+        text = value.strip()
+        if not text:
+            continue
+        if any(ord(char) < 32 for char in text):
+            raise ValueError(f"{key} must be a single-line label without control characters")
+        trace[key] = text
+    return trace
+
+
 def _stage(
     root: BLRoot,
     spec: dict[str, Any],
@@ -240,7 +262,10 @@ def _stage(
     run_now: bool,
     kind: str,
     min_clearance_m: float = DEFAULT_MIN_GAP_M,
+    candidate_id: Any = None,
+    screen_id: Any = None,
 ) -> StagedProject:
+    trace = _trace_ids(candidate_id, screen_id)
     # Resolve the case path first; never create it for a dry run.  A dry run with an explicit
     # case directory that already holds artifacts is refused (the public `reference.prepare`
     # path keeps its typed REFERENCE_CASE_EXISTS refusal for real runs).  A real run derives
@@ -264,10 +289,13 @@ def _stage(
     resolved_case_dir = Path(resolved_case_dir)
     spec["case_dir"] = str(resolved_case_dir)
     if not run_now:
+        detail: dict[str, Any] = {"spec_dry_run": spec}
+        if trace:
+            detail["trace"] = trace
         return StagedProject(
             ok=False, case_dir=resolved_case_dir, project_path=None, output_dir=None,
             meshes=(), mesh_info=None, validation=None, manifest_path=None,
-            captured_log_tail=(), returncode=-1, detail={"spec_dry_run": spec},
+            captured_log_tail=(), returncode=-1, detail=detail,
         )
     resolved_case_dir.mkdir(parents=True, exist_ok=True)
     spec_path = resolved_case_dir / "adapter_spec.json"
@@ -367,12 +395,18 @@ def _stage(
         "runner_version": spec.get("runner_version"),
         "overrides": spec.get("overrides", {}),
     }
+    if trace:
+        detail["trace"] = trace
+    # The recorded spec is the BL spec plus trace ids only; ``adapter_spec.json`` (what BL
+    # actually reads) stays byte-clean of them.
+    recorded_spec = dict(spec)
+    recorded_spec.update(trace)
     manifest_payload: dict[str, Any] = {
         "kind": kind,
         "bl_root": root.to_dict(),
         "bl_dependency_hashes": _stage_dependency_hashes(root),
         "runner": str(runner_path()),
-        "spec": spec,
+        "spec": recorded_spec,
         "detail": detail,
         "result": None if final is None else final,
         "validate": _validate_dict(validation),
@@ -404,11 +438,15 @@ def stage_reference_project(
     timeout_s: float = 1800.0,
     cancel_path: Path | None = None,
     run_now: bool = True,
+    candidate_id: Any = None,
+    screen_id: Any = None,
 ) -> StagedProject:
     """Stage an R0 vented-only project and validate it with BL's own CLI.
 
     The generation/staging happens in BL's interpreter; ``blab project validate --json`` runs
     from BL's ``blab`` entry point. ``run_now=False`` returns the would-be spec only.
+    ``candidate_id`` / ``screen_id`` are optional trace labels recorded in the case manifest
+    (never passed to BL).
     """
     _require_verified(root)
     spec = build_stage_spec(
@@ -417,7 +455,8 @@ def stage_reference_project(
     )
     return _stage(root, spec, store_root=store_root, case_dir=case_dir,
                   experiment_id=experiment_id, tag="ref_case", timeout_s=timeout_s,
-                  cancel_path=cancel_path, run_now=run_now, kind="bl_stage_reference_project")
+                  cancel_path=cancel_path, run_now=run_now, kind="bl_stage_reference_project",
+                  candidate_id=candidate_id, screen_id=screen_id)
 
 
 def stage_horn_project(
@@ -440,6 +479,8 @@ def stage_horn_project(
     run_now: bool = True,
     min_clearance_m: float = DEFAULT_MIN_GAP_M,
     pose: Mapping[str, Any] | None = None,
+    candidate_id: Any = None,
+    screen_id: Any = None,
 ) -> StagedProject:
     """Stage the two-body project: seeded vented system + one imported closed horn BEM mesh.
 
@@ -474,7 +515,8 @@ def stage_horn_project(
     return _stage(root, spec, store_root=store_root, case_dir=case_dir,
                   experiment_id=experiment_id, tag="assembly", timeout_s=timeout_s,
                   cancel_path=cancel_path, run_now=run_now,
-                  kind="bl_stage_horn_project", min_clearance_m=min_clearance_m)
+                  kind="bl_stage_horn_project", min_clearance_m=min_clearance_m,
+                  candidate_id=candidate_id, screen_id=screen_id)
 
 
 def resolve_full_domain_horn_mesh(

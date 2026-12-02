@@ -181,6 +181,29 @@ def test_prepare_writes_layout_geometry_id_and_blockers(tmp_path: Path, monkeypa
     assert REF.BLOCKED_BY_FULL_DOMAIN_HORN_MESH_INPUT in payload["blockers"]
 
 
+def test_prepare_records_trace_labels_and_forwards_them(tmp_path: Path, monkeypatch) -> None:
+    calls = _install_fake_stage(monkeypatch, has_horn=False)
+    root = _fake_root(tmp_path)
+    prepared = REF.prepare(root, store_root=tmp_path / "store",
+                           candidate_id="cand-0042", screen_id="screen-0007")
+
+    assert calls["candidate_id"] == "cand-0042"
+    assert calls["screen_id"] == "screen-0007"
+    payload = json.loads(prepared.record_path.read_text(encoding="utf-8"))["payload"]
+    if isinstance(payload, str):
+        payload = json.loads(payload)
+    assert payload["candidate_id"] == "cand-0042"
+    assert payload["screen_id"] == "screen-0007"
+
+
+def test_prepare_cli_help_lists_the_trace_labels(capsys) -> None:
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["reference", "prepare", "--help"])
+    assert exc.value.code == 0
+    out = capsys.readouterr().out
+    assert "--candidate-id" in out and "--screen-id" in out
+
+
 def test_prepare_is_immutable_and_never_reuses_a_case_directory(tmp_path: Path, monkeypatch) -> None:
     _install_fake_stage(monkeypatch, has_horn=False)
     root = _fake_root(tmp_path)
