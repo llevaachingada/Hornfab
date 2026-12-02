@@ -1,5 +1,15 @@
 ﻿# ISSUES
 
+## 2026-12-02 - HF16K WP4 radial basis
+
+- DONE: derived the rigid-duct radial basis and the 11.62 kHz (0,1) cut-on at R = 18 mm; verified 94.76 % (0,1) energy
+  share of the WP16 drive and the closed form m = 2 J1(2.405)/2.405 = 0.431755 for the WP2a normalisation (KH-044).
+- OPEN (owner): angular (2,1) excitation is symmetry-allowed above 9.26 kHz but needs a pinned-solver fork change; the
+  search layer cannot express it.
+- OPEN: no measured HF1440 exit profile (transition frequency, (0,1) amplitude) exists in the repository; the local
+  Behler/Makarski PDFs are gitignored and the index holds those routes at abstract/metadata level.
+- OPEN: local-section cut-ons do not explain the early-waist structure; the downstream flare is implicated (no closure).
+
 ## 2026-12-02 - research basis Phase 3: completed structurally, retrieval claim FAILED
 
 - DONE (parent, authorized commit): typed evidence bridge with 6 hash/identity-pinned production edges; derived correction for `min_re_z_from_900`; query readiness gate and YAML bool-key JSON fix; KH-032..040 and 34 metric rows; legal primary-source acquisition manifest; independent blind set, harness guard and honest single-run result. Doctor 31/31 edges, strict clean, 210 research-module tests pass, 131 links clean. Independent reviewer: SHIP-WITH-LIMITATIONS, all three mechanical defects fixed.

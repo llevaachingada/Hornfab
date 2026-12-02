@@ -36,7 +36,8 @@ Evidence: `docs/evidence/hf16k_src_2026-12-01/` (WP2a), `docs/evidence/hf16k_ent
 F1/F2, closed), `docs/evidence/hf16k_symplane_mesh_2026-12-01/` (symmetry-plane mesh failures), `docs/evidence/hf16k_fb_dense_2026-12-01/`
 (full-band 300-8000 Hz dense midband/loading check), `docs/evidence/hf16k_wp0_bracket_2026-12-01/` (bracket replay, identity audit),
 `docs/evidence/hf16k_wp1_loading_2026-12-01/` (driver-coupled loading scenarios), `docs/evidence/hf16k_wp2_v4_kernel_2026-12-01/`
-(v4 kernel, policies, D-1 vs clearance), `docs/evidence/hf16k_wp3_v4_2026-12-01/` (WP3 bounded solves).
+(v4 kernel, policies, D-1 vs clearance), `docs/evidence/hf16k_wp3_v4_2026-12-01/` (WP3 bounded solves), `docs/evidence/hf16k_wp4_radial_basis_2026-12-02/`
+(radial modal basis, 11.62 kHz cut-on, angular-mode blocker).
 Configs: `examples/typologies/hf16k_{trackA,trackb,trackC,trackD}_2026-12-01/`.
 Claims: KH-017 (driver exit not a piston above its transition), KH-018 (Psi01 bracket for the 36 mm exit), KH-019
 (US6059069 construction; correction of the "JBL / phase-plug" attribution), KH-020..023 (BLD a0 convention, CAD contraction,

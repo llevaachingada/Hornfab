@@ -24,7 +24,7 @@ response, the realised geometry, the uncertainty, the remaining blockers and the
 | WP1 loading consequences | **first pass done** | `docs/evidence/hf16k_wp1_loading_2026-12-01/` |
 | WP2 geometric freedom (kernel + family) | **implemented** (v4 kernel + registered family, parity tested) | `docs/evidence/hf16k_wp2_v4_kernel_2026-12-01/` |
 | WP3 bounded solves | **done** (7 arms, night `hf16k_wp3_b1_2026-12-01`) | `docs/evidence/hf16k_wp3_v4_2026-12-01/` |
-| WP4 realistic HF source | not started (needs the radial + angular basis) | - |
+| WP4 realistic HF source | **radial basis derived and verified**; angular modes blocked by the axisymmetric source | `docs/evidence/hf16k_wp4_radial_basis_2026-12-02/` |
 | WP5 optimization | **blocked** (needs WP2-WP4 authority) | - |
 
 ## 2. WP0 - the bracket is now real (and one previous claim was invalid)
@@ -139,6 +139,19 @@ names them (9.5-12 kHz, 6-7 kHz V dip).
    compensation recovers V (cv 1.0 gives the best 8-12.7 V miss, 0.5) but not the corridor.
 3. **No WP3 arm beats the control**; p65/p60 remain the provisional finalists. The window is best used at low dose for
    the top band, not as an H-widening device.
+
+## 7c. WP4 radial basis (derived)
+
+- Hard-wall duct: `J0(j r/R)`, `J0'(j)=0` -> j = 3.831706 for (0,1); **cut-on 11 620.7 Hz at R = 18 mm** - the program's
+  ">= 11.6 kHz" rule is now derived, not empirical. (0,2) cuts on at 21.28 kHz, outside the band.
+- The WP16 drive puts **94.76 %** of its zero-mean energy into (0,1) and 3.98 % into (0,2); its plane coefficient is
+  `1 + m` with **m = 2 J1(2.405)/2.405 = 0.431755**, matching the fitted 0.432403 to 0.15 %. A wider radial bracket is
+  inert in 4-16 kHz.
+- Angular (2,1) is symmetry-allowed (9.26 kHz) but the pinned solver's source is axisymmetric -> **blocker** for angular
+  modes without a fork change; nothing fabricated.
+- Local section cut-ons: the waist is a plane-selective filter (V ~6-8 kHz, H ~18-21 kHz); the mouth supports everything.
+  This is consistent with V-side cross-plane events but does **not** explain the stronger early-waist structure
+  (higher cut-ons, worse result) - the downstream flare is implicated. Open.
 
 ## 8. Recommendation
 

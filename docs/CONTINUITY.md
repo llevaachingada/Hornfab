@@ -1,5 +1,31 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - HF16K WP4: exact radial modal basis, 11.62 kHz cut-on derived, angular-mode blocker
+
+- Derived the rigid-wall circular-duct basis instead of assuming it: eigenfunctions `J0(j r/R)` with `J0'(j)=0`
+  (zeros of `J1`). At the 36 mm interface (R = 18 mm) the first radial higher-order mode (0,1) has j = 3.831706 and
+  **cut-on 11 620.7 Hz** - the program's ">= 11.6 kHz is excitation-limited" rule is now derived, not empirical; (0,2)
+  cuts on at 21 276.8 Hz, outside the 4-16 kHz band.
+- The WP16 drive profile `1 + a J0(2.405 r/R)` puts **94.76 %** of its zero-mean energy into (0,1) and 3.98 % into (0,2)
+  (dossier said 94.7 %), and its plane coefficient is `1 + m` with **m = 2 J1(2.405)/2.405 = 0.431755** - the fitted WP2a
+  normalisation (0.432403, KH-030) now has a closed form. A wider radial bracket would be inert in 4-16 kHz.
+- Normalisation caveat recorded: the bracket's `a01` is a model coordinate (`p = p0 + (a01/0.6967) g`); the physical
+  (0,1)/plane amplitude ratio at alpha = +1 is 0.196, so `a01 = 0.2` must not be read as a 20 % power share.
+- Angular (2,1) is symmetry-allowed (9.26 kHz at R = 18) but the pinned solver's source is axisymmetric
+  (`source_profile_alpha` is `1 + a J0`), so it cannot be driven without a pinned-fork change. Blocker, not a config.
+- Local section cut-ons: the waist is a plane-selective transverse filter (V ~6-8 kHz, H ~18-21 kHz) and the mouth
+  supports everything. Consistent with V-side cross-plane events, but it does **not** explain why the early waist
+  (higher cut-ons) is worse - the downstream flare is implicated. Open.
+- Claim KH-044; evidence `docs/evidence/hf16k_wp4_radial_basis_2026-12-02/` (`modal_basis.py`,
+  `modal_basis.json`). Local Behler/Makarski PDFs are present but gitignored; the index holds those routes at
+  abstract/metadata level, and no HF1440 measured exit profile exists, so nothing driver-specific was invented.
+
+## 2026-12-02 - owner-directed publication: ATH geometry intelligence report (parent integrator)
+
+- Published the held ATH `13_GEOMETRY_INTELLIGENCE_AND_NATIVE_TRANSFER.md` rewrite on explicit owner instruction; the "held for owner sign-off" item is closed. Content: production-v11 corrected reference scorecard (verified-score gate PASS, the five owner values reproduce to three decimals), completed CAD bank (12 imported references plus Ath-generated Sheeple 155/181 and the published strong-F arm), measured comparative atlas, inverse OSSE/R-OSSE fits with held-out sectors, mechanism A-E evidence, and one native transfer experiment whose result is negative (the mouth morph absorbs and re-orders the azlaw: -12 deg gives 3.83 mm and -25 deg gives 0.45 mm realized V-radius change).
+- Scope of this commit: the report plus these CONTINUITY/ISSUES entries. The tools, GUI production-score overlay, figures and machine-readable companions were already published in the preceding integration commits. Tests were skipped at owner direction; no solver, GPU, campaign or geometry job was run for this commit.
+- Still blocked: the 4-16 kHz comparison (GPU lock held by the active `v04_hthroat` campaign, PID 35516) and Stage B is already over its 12-solve ceiling. No HF claim is made.
+
 ## 2026-12-02 - research basis Phase 3 completed, blind run failed honestly (parent integrator, authorized commit)
 
 - Published the remaining research-basis work: typed evidence bridge with six production v2 edges pinning exact cells, units, the 8000 Hz grid index, LF-normalised artifact hashes and scoped identities for KH-016; the 25 legacy edges and their historical sentences are preserved. `DERIVED_CORRECTIONS.yaml` records the 880 Hz scan floor and realised 896.28 Hz minimum without touching `docs/evidence/**`. `query` exposes bridge/status/evidence class/scope/caveats and `--require-ready` exits 4 for a non-certifiable packet. Fixed a reproducible YAML `on:` bool-key JSON crash with a regression test.
