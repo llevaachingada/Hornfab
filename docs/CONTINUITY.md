@@ -1,5 +1,9 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass: last unique PR tooling file
+
+- Adopted the final unique file from the green-CI tooling PRs: `.claude/settings.json` (SessionStart `repo_health.py` hook). The PR's hard-coded `C:/Users/hunte/...` interpreter path was replaced with `${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe` so the hook is not machine-dependent. With this, PR #78's unique work is fully present on this branch.
+- No other PR-only file was copied: PR #79's collaborator handoff guide is superseded by current canonical routing docs, and PRs #77/#75 retain genuinely unique work and remain open.
 ## 2026-12-02 - integration pass: remaining GUI tests, pointers and publication state
 
 - Landed three additional GUI test files (`test_gui_acoustic_fields.py`, `test_gui_empty_checkout.py`, `test_gui_production_score_overlay.py`, 32 tests pass, exit 0) and the research-basis implementation/validation handoff. `docs/ACTIVE_STATE.md` and `docs/START_HERE.md` now point at the integration entries, the retained held items and the rotated history; `NOTES_FOR_SENIOR.md` carries the dated freeze, backup, blocked-approval and reverted-config records.

@@ -1,5 +1,9 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass: final PR tooling file
+
+- DONE: `.claude/settings.json` adopted with a project-relative interpreter path; no absolute machine path introduced.
+- NOTE: PR #77 (35 unique system-v1 files) and PR #75 (9 unique Fable/meridian files) remain open deliberately — their unique work is not superseded and must be reviewed separately.
 ## 2026-12-02 - integration pass: publication state
 
 - DONE: pointers and senior notes updated; remaining GUI tests committed (32 pass).
