@@ -187,6 +187,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [top_designs/README.md](top_designs/README.md) — top GPU-solved designs, by typology and score set. **CURRENT**
 - [system_data/README.md](system_data/README.md) — system data export (HORN + VENTED-WOOFER). **CURRENT**
 - [history/manifest.json](history/manifest.json) — rotation manifest: archived CONTINUITY/ISSUES sources, entry counts and sha256. **CURRENT**
+- [archive/2026-12/ARCHIVE_MANIFEST.md](archive/2026-12/ARCHIVE_MANIFEST.md) — 2026-12 bulk-data/cache archive manifest (bytes + SHA-256; files retained locally, targeted ignores). **REFERENCE**
 - [Evidence: infrastructure, provenance and releases](evidence/CATALOG.md#infrastructure-provenance-and-releases) — infrastructure, provenance and releases. **CURRENT**
 
 ## Historical

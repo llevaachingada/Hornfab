@@ -45,3 +45,10 @@ setup_pip.err.log
 
 # system example driver geometry drafts (lane B, added only after provenance review)
 
+# 2026-12-02 integration: regenerable bulk data and derived caches (see docs/archive/2026-12/ARCHIVE_MANIFEST.md)
+docs/evidence/directional_sculpt_photo_screen_2026-11-28/field_planes/field_planes.npz
+docs/evidence/directional_sculpt_photo_screen_2026-11-28/field_planes/videos/
+docs/evidence/compact_home_2026-11-30/*/replay.jsonl
+docs/evidence/directional_campaign_2026-11-30/descriptor_cache.json
+docs/evidence/directional_campaign_2026-11-30/ledger.csv
+docs/system_data_2026-11-30_sprint/

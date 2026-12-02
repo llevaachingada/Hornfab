@@ -1,5 +1,10 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass 4/5: evidence catalog completed, bulk data archived
+
+- `docs/evidence/CATALOG.md` now lists the 16 evidence folders that existed in the checkout but were missing from the catalog; folder-level pointers only, with the bulk/regenerable files explicitly marked as ignored. `docs/INDEX.md` gained the catalog pointer and an `archive/2026-12/ARCHIVE_MANIFEST.md` entry.
+- Archival manifest: 10 regenerable bulk artifacts (28.6 MB) recorded with byte counts and SHA-256 — field-plane NPZ + four MP4s, two compact-home `replay.jsonl` dumps, directional-campaign `descriptor_cache.json` + `ledger.csv`, and `system_cases.json`. `docs/evidence/README.md`'s rule ("evidence *about* the data, never the data itself") is honoured: READMEs, summaries and analysis scripts stay committed; the raw arrays are retained locally and in the pre-edit backup, then hidden by **targeted** `.gitignore` paths. `git check-ignore -v` confirms the replay dump is ignored while the manifest itself is not. No broad `tests/`, `docs/` or `*.jsonl` pattern was added.
+- No GPU, queue or run-directory action. No data was deleted.
 ## 2026-12-02 - integration pass 3/5: blind retrieval runner wired to the frozen key
 
 - `tools/agent/research_retrieval_bench.py` gains split-aware intake (`development`, `validation_seen`, `pilot_unseen`, `confirmatory`), rejects a split the loaded gold file does not declare, and pins the blind v1 pair to the committed bytes (`eda31762…1412f`, `4e28ea12…9ea2`) so an accidental re-freeze is loud. Provisional floors are reported, not silently changed; small denominators are labelled "consistent with", never a demonstration. The 30-case regression gold set and its CLI remain unchanged.

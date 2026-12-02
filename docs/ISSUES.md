@@ -1,5 +1,10 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass 4/5: evidence catalog / archive
+
+- DONE: 16 previously unlisted evidence folders catalogued; 28.6 MB of bulk/derived artifacts recorded in `docs/archive/2026-12/ARCHIVE_MANIFEST.md` with hashes and ignored by exact paths. Files remain in the working tree and in the pre-edit backup.
+- OPEN (owner): `docs/evidence/hw_gui_correction_2026-12-01/` walk PNGs were regenerated in place without a dated supersede note; the tracked versions were restored to HEAD and the untracked `compare_v2*.png` files are held. Decide whether to publish them with provenance.
+- OPEN: `docs/evidence/compact_home_2026-11-30/` has no folder README; the catalog entry is a pointer only. Add a README if that folder is to be cited as evidence rather than raw data.
 ## 2026-12-02 - integration pass 3/5: blind runner
 
 - DONE: split-aware retrieval bench with frozen-key pins and a 10-test synthetic harness; the existing 40-test retrieval suite still passes. No blind pilot or confirmatory run was performed.

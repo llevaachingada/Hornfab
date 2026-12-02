@@ -318,3 +318,23 @@ Companion catalogs: [research by topic](../research/README.md) ·
 - [docs/queue/klangfilm_ellipse_renders.png](../queue/klangfilm_ellipse_renders.png) — undated — committed queue-support image (seed/render sheet), not a config
 - [docs/queue/klangfilm_ellipse_bend.png](../queue/klangfilm_ellipse_bend.png) — undated — committed queue-support image (seed/render sheet), not a config
 - [docs/evidence/hw_gui_integration_2026-12-01/](hw_gui_integration_2026-12-01/README.md) — 2026-12-01 — horn+woofer GUI integration pass: acceptance matrix, 21-page walk report, 30 route×width×theme browser combinations, 54 screenshots
+## Integration pass 2026-12-02 — newly catalogued evidence folders
+
+Sixteen folders present in the checkout but absent from this catalog; recorded here so the index reflects the actual repository state. Folder-level pointers only — bulk data stays ignored per `docs/evidence/README.md`.
+
+- [cma_bo_feed_2026-12-01/](cma_bo_feed_2026-12-01/) — owner-directed CMA feed onto the best research horns; screening-tier only, not a convergence claim.
+- [compact_home_2026-11-30/](compact_home_2026-11-30/) — compact-home replay summaries; the two `replay.jsonl` files are regenerable bulk data and are gitignored.
+- [directional_campaign_2026-11-30/](directional_campaign_2026-11-30/) — V4/V5 directional-sculpt campaign ledger; `descriptor_cache.json` and `ledger.csv` are derived caches/flattenings, gitignored.
+- [directional_sculpt_photo_screen_2026-11-28/](directional_sculpt_photo_screen_2026-11-28/README.md) — screening tier only (8 kHz, EPW 6, ideal source, quarter symmetry); not convergence-proven and not a ranking. Field-plane NPZ/video bulk is gitignored.
+- [directivity_review_2026-11-30/](directivity_review_2026-11-30/) — directivity-attribution review material; no folder README, outcome in CONTINUITY 2026-11-30.
+- [fav010_mrn_2026-11-30/](fav010_mrn_2026-11-30/) — fav010 MRN study material; no folder README, outcome in CONTINUITY 2026-11-30.
+- [horn_woofer_correction_2026-12-01/](horn_woofer_correction_2026-12-01/) — raw-primary metric correction walk artefacts; no folder README, specification in `docs/research/.../HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md`.
+- [hw_gui_correction_2026-12-01/](hw_gui_correction_2026-12-01/) — GUI correction walk/screenshot artefacts; regenerated PNGs held pending provenance note.
+- [hw_native_gui_audit_2026-12-01/](hw_native_gui_audit_2026-12-01/) — native GUI audit material; no folder README.
+- [midbody_2026-12-01/](midbody_2026-12-01/README.md) — `sculpted_rosse_dir_v2p_midbody_v1` zero-net radial H-bulge family study.
+- [p2_v11_finalists_2026-12-01/](p2_v11_finalists_2026-12-01/README.md) — owner-authorized P2 v11 finalist screens ("Yes, authorize P2").
+- [system_architecture_wp2_2026-12-01/](system_architecture_wp2_2026-12-01/README.md) — per-frequency own-peak balloon beamwidth screen; missing/nonfinite patterns withheld.
+- [teninch_driver_catalog_2026-12-01/](teninch_driver_catalog_2026-12-01/README.md) — ten-inch driver catalog; FaitalPRO 10PR320 efficient all-round reference, 18 Sound 10NW650 close alternative.
+- [v04_hthroat_2026-12-01/](v04_hthroat_2026-12-01/README.md) — owner-directed h-throat design/research basis pass.
+- [v11_common_ledger_2026-11-30/](v11_common_ledger_2026-11-30/) — V11 common evidence ledger source; no folder README, counts verified in CONTINUITY 2026-12-02 preflight.
+- [v11_horn_woofer_2026-12-01/](v11_horn_woofer_2026-12-01/) — v11-scored horn+woofer system runs; no folder README, replay spec in `docs/evidence/horn_woofer_system_2026-11-30/`.
