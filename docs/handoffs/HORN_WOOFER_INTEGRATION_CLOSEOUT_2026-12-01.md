@@ -49,9 +49,33 @@ detector (`proves_absence`); completeness-aware ranking with no winner when none
 both gain and delay; `delay_resolution` (0.5 ms @ 800 Hz = 144°) plus a bounded 0.02 ms diagnostic
 refinement. 71 tests pass. GUI contract: `API_lane_b.md`.
 
-**Lane C — geometry evidence audit**: dispatched; its document
-`LANE_C_GEOMETRY_AUDIT.md` answers the centre/axis, piston-sanity, confound and mesh questions. Read
-it before quoting any "driver A is better" statement.
+**Lane C — geometry evidence audit** (`docs/evidence/horn_woofer_correction_2026-12-01/LANE_C_GEOMETRY_AUDIT.md`)
+is the authority on what the stored geometry does and does not prove. Headlines:
+
+- Packets 1 and 2 are faithfully staged **as intent**: `dedea434`/`64112` join packet 1/2 on horn mesh
+  sha `9b4057c2…9815d`, `pose.geometry_id`, driver diameter/y, cabinet and port — **except mesh class**
+  (L0 `0.03/0.009` delivered vs L1 `0.021/0.0063` declared) and, for packet 2, a 0.086 L net-volume
+  difference. **No solved case carries a `candidate_id`/`plan_id`**; the join is values-only. Packet 3
+  was never staged and its own screen refused it.
+- `pose.clearance_mm` is the **required 3 mm floor, not the achieved gap** (achieved 10.44 / 37.12 /
+  10.74 mm in `clearance.min_distance_m`). The GUI now labels them separately; the field name is a
+  live consumer trap (recorded in `NOTES_FOR_SENIOR.md`).
+- **The "driver A/B" is not a driver comparison.** Both solved cases use BL's default motor
+  (`bl 8.0 / cms 4e-4 / le 5e-4 / mmd 0.035 / re 5.8 / rms 1.5`); the T/S never reaches BEM/FEM. They
+  differ in moving area (1.5424×), vertical placement (+81 mm) and depth (+27 mm).
+- **The 2 m reference is the cabinet centreline, not an acoustic axis**: 9.33° below the horn axis,
+  6.09°/7.23° below the pair midpoint, and the sources arrive −0.368/−0.384 ms apart — more than one
+  0.5 ms grid step, which is why a reported optimum is pinned at the scanned edge.
+- Only **1000 Hz** of the C4 mesh ladder is converged (0.085 dB); 1100/1400/1600 spread 1.17/9.04/14.69
+  dB and are non-monotone. There is no mesh control on the 86 L / 260.5 mm intent at all, so
+  `dedea434`'s 1400 Hz feature is uninterpreted while its 1000 Hz dip is not (adjacent class).
+- New from saved fields: the **port mouth radiates at 1400 Hz** in both builds, so no 1400 Hz
+  explanation may omit the port; the 1000 Hz dip is not the port.
+- Supported: "this installed assembly, at this pose/cabinet/port/mesh, produces this field", within
+  each case's own grid, with L/R symmetry ≤0.01 dB and rebuild repeatability ≤0.036 dB / ≤0.53°.
+  Not supported: any driver ranking, any symmetric-directivity reading of the 5-probe set, "2 m on
+  axis" as a listening-axis claim, 0.5 ms time alignment, a piston model of the installed system,
+  `D(θ)` at an on-axis-notched frequency, multi-horn optimisation.
 
 ## 3. What landed in the GUI
 
@@ -124,6 +148,10 @@ Tests: **254 passed** across the 12 HW/system files.
 - **Bound the render before adding fields.** v2 reports are 15 MB; the browser serves summaries, a
   bounded Pareto table and at most four curve sets. Without that, the page is unusable regardless of
   correctness.
+- **A stored field can mean the opposite of its name.** `pose.clearance_mm` is the *required* 3 mm
+  floor, not the achieved gap (`clearance.min_distance_m`). It had already been rendered as "exact
+  clearance" in this GUI for a day. Any new field gets its meaning checked against the computation
+  that wrote it before a page renders it.
 
 ## 6. Next steps, in order
 
@@ -133,7 +161,7 @@ Tests: **254 passed** across the 12 HW/system files.
 | 2 | Add `candidate_id`/`screen_id` to the stage argv/manifest | parent + owner | makes the workflow ladder honest; no science risk |
 | 3 | Real `REAL_DRIVER_INFORMED` record for one 1-inch driver (measured or documented model), then the scenario-sensitivity envelope on that case | owner decision | unlocks absolute SPL and any "is it flat" claim |
 | 4 | Installed-horn identity field (design hash/asset id in the BL manifest or `SourceBasis`) | parent | turns the fixed-path demo into a checkable record |
-| 5 | One bounded controlled diagnostic: same case, same mesh, frequencies bracketing 632.5/1000/1077/1400 Hz, L0 vs L1, both excitations, both polarities | owner authorization | decides whether the P1 structure is physical or numerical — the audit's open question |
+| 5 | One bounded controlled diagnostic: reproduce `dedea434`'s intent at **L1**, 1250-1600 Hz, same 5 probes, both excitations (~8 min at 84 s/f), with a pre-declared **|Δ| <= 1.0 dB** convergence criterion | owner authorization | Lane C's proposal; the only test that decides whether the 1400 Hz feature is physical or numerical |
 | 6 | GUI: angular view in the crossover page (per-probe curves from the same DSP point) and cross-case curve overlay for compatible v2 studies | GUI agent | the remaining shape-blindness |
 | 7 | GUI: LF seat (20–200 Hz) once a validated LF basis exists | GUI agent | the system is two-way; today only one way is visible |
 | 8 | Widen the GUI stage form to the full override set (driver mount, port geometry, mesh level) | GUI agent | the backend accepts them; the form does not expose them |

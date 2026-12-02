@@ -846,7 +846,10 @@ export async function openHwStageDialog(prefill = {}) {
       ["legal", pose.legal ? "yes (recorded)" : "NO — recorded as illegal"],
       ["translation", Array.isArray(pose.translation_mm)
         ? pose.translation_mm.map(v => Number(v).toFixed(3)).join(", ") + " mm" : "—"],
-      ["exact clearance", pose.clearance_mm == null ? "—" : `${Number(pose.clearance_mm).toFixed(3)} mm`],
+      ["clearance achieved (≥)", pose.clearance_achieved_mm == null ? "not recorded"
+        : `${Number(pose.clearance_achieved_mm).toFixed(3)} mm`],
+      ["clearance required floor", pose.clearance_floor_mm == null ? "—"
+        : `${Number(pose.clearance_floor_mm).toFixed(3)} mm`],
       ["clearance status", pose.clearance_status || "—"],
       ["support", pose.support || "—"],
       ["cabinet", Array.isArray(pose.cabinet_dims_mm)

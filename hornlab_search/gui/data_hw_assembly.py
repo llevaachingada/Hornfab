@@ -171,6 +171,15 @@ def _pose_entry(store: str | Path, path: Path, data: Mapping[str, Any]) -> dict[
     geometry_id = data.get("geometry_id")
     mesh_sha = data.get("horn_mesh_sha256")
     status = clearance.get("status") if isinstance(clearance, Mapping) else None
+    # `clearance_mm` in a stored pose is the REQUIRED minimum gap (the R16 3 mm floor), not the gap
+    # the pose achieved. The achieved value is `clearance.min_distance_m` — a Lane C audit trap.
+    floor_mm = data.get("clearance_mm")
+    try:
+        achieved_mm = (float(clearance["min_distance_m"]) * 1000.0
+                       if isinstance(clearance, Mapping) and clearance.get("min_distance_m") is not None
+                       else None)
+    except (TypeError, ValueError):
+        achieved_mm = None
     # Mirror `data_hw_stage._validate_pose_payload` exactly, so a pose is offered only when the
     # stage would accept it.  A file's own `legal` flag is a record of the computation at the time
     # it was written; the stage re-checks it, and so does this list.
@@ -193,7 +202,9 @@ def _pose_entry(store: str | Path, path: Path, data: Mapping[str, Any]) -> dict[
         "ok": bool(data.get("ok")),
         "support": data.get("support"),
         "translation_mm": data.get("translation_mm"),
-        "clearance_mm": data.get("clearance_mm"),
+        "clearance_mm": achieved_mm if achieved_mm is not None else floor_mm,
+        "clearance_floor_mm": floor_mm,
+        "clearance_achieved_mm": achieved_mm,
         "clearance_status": status,
         "aabb_gap_m": clearance.get("aabb_gap_m") if isinstance(clearance, Mapping) else None,
         "cabinet_dims_mm": data.get("cabinet_dims_mm"),
