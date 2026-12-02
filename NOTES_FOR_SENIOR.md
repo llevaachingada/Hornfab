@@ -1378,6 +1378,98 @@ at epw 9, so V-not-narrower, loading and J should use `control_epw9`. Re-evaluat
 owner's file); suggested change: pass `runs['control_epw9']` as the control for `*_epw9` keys.
 
 
+## 2026-11-28 - collaborator portability and README cleanup (local, pending integrator)
+
+Six isolated files edited, no staging/commit/push and no changes to geometry, objective,
+queue, datasets or solver workers: README.md, hornlab_search/system/horn_assets.py,
+hornlab_search/system/horn_full_domain.py, tools/system/audit_saved_horns.py,
+tests/system/test_horn_assets.py, tests/system/test_horn_full_domain.py.
+System saved-horn discovery now defaults to the editable source checkout's runs/ and
+honours HORNLAB_SYSTEM_RUNS_ROOT in both readers; explicit runs_root still wins.
+README separates historical status and live guidance, adds first-time venv creation,
+repairs links and distinguishes code from data. No fresh install or full BEM test claimed.
+
+Targeted local validation (single thread caps, no pytest cache):
+    .venv\Scripts\python.exe -m pytest tests/system/test_horn_assets.py tests/system/test_horn_full_domain.py tests/system/test_horn_import.py -k 'not full_domain_rebuild_closes_the_reference_case' -p no:cacheprovider -q
+    ................................                                         [100%]
+    exit 0
+The live CPU mesh rebuild was deliberately not run alongside ongoing work. Scoped git
+diff --check passed; README relative Markdown links resolved.
+
+Integrator: stage these exact paths plus this note when ready; coordinate required
+CONTINUITY/ISSUES updates in the eventual integration commit. Do not blindly stage all.
+Score registry (currently another lane's dirty file) has duplicate 'source' under
+home_landscape_v7_smooth; ACTIVE_STATE/START_HERE still mention v7 as default.
+Reconcile with the remediation lane before release rather than editing its work here.
+
+
+## 2026-11-28 - release-only follow-up (main handoff; no size cleanup)
+
+Updated docs/guides/BETA_QUICKSTART.md with clean-clone and fast-forward-only
+update commands, no-data GUI startup, optional extras and no active-worker cleanup.
+Local pip check: No broken requirements found. CLI --help and gui --help printed
+successfully. Offline GUI/discovery/pin URL tests: 59 passed, exit 0.
+
+Release blocker found in PR #78: commit 24e5732b strips UTF-8 BOM from
+hornlab_search/design/generators/_rolled_rect_terminal_v1.py. That file is included
+verbatim (except newline normalization) in rolled_terminal_family.implementation_digest().
+Measured by applying the adapter hash algorithm to Git blobs:
+  origin/main and local: c66d2254d1c5e0b7188f3cde0d7939138be1b948c9580844e2394460620ab75a
+  PR #78 head:          0efa94708bd1fc588755382eda056b0a073f2b0660fd578c950b00ce2518c163
+_check_recipe requires the exact digest. Do not merge this formatting edit blindly:
+restore the original kernel bytes in PR #78 and exempt only the legacy frozen file from
+BOM enforcement (or implement and test an explicit compatibility contract). The four
+rolled_terminal_2026-11-20 configs use this family; extent of saved-run impact not counted.
+Check existing rows_bb_v1 replay refusal separately. Do not edit grid.py as housekeeping.
+
+Main at 6de84033 still has failed CI; PR #78 at af910ad5 has green Linux CI and docs
+but is draft and not tested in combination with integration branch ce140a67 or dirty work.
+Parent integrator should resolve digest issue, check the Windows-only test gates and CI
+coverage, then integrate #78 and approved completed lanes. Defer unfinished experiments,
+conflicting PR #75/#77 and repository-size/branch cleanup. Validate final combined SHA in
+CI and a clean checkout with no private data; explicitly verify GUI start and report
+whether optional solver/data capabilities were tested. Only then hand off main.
+
+
+## 2026-11-28 - clean-data GUI smoke and branch integration rehearsal
+
+Added tests/test_gui_empty_checkout.py (untracked, include in release commit).
+Real loopback HTTP server with a synthetic empty-data checkout and two shipped YAML
+files, GPU probes stubbed: index.html, app.js, runs/campaigns/leaders (empty),
+briefs/configs, status, studies, system cases/readiness, research snapshots all passed.
+Command: .venv\Scripts\python.exe -m pytest tests/test_gui_empty_checkout.py -p no:cacheprovider -q
+Result: . [100%], exit 0. No fresh package install or browser JS execution implied.
+
+All four Git dependency repositories are public and the exact pyproject.toml SHA
+resolved via GitHub API (mesher 55da4f46, BEAT 38e5b1f8, plots 9e4a6d0d,
+crosscheck 8e691060). No inaccessible fork found; a clean install is still required.
+
+Read-only three-way merge rehearsal of committed ce140a67 with af910ad5:
+docs/CONTINUITY.md and docs/ISSUES.md have conflict markers; docs/CODE_MAP.md
+and docs/evidence/CATALOG.md changed in both but no conflict markers reported.
+No production-code textual conflict reported by git merge-tree (legacy mode);
+this does not test semantic compatibility or include uncommitted agent work.
+Preserve both sets of log entries. PR #78 fingerprint blocker remains.
+
+Release integrator should include this new smoke test with the prior eight modified
+paths, test the exact final candidate SHA on a clean machine/CI, and publish main.
+No branches deleted, staged, committed, merged or pushed by this lane.
+
+## 2026-11-29 ~01:35 (HF push lane) � network flapping kills hf upload
+
+Two consecutive 	ools/hf_sync.py push --lab hunter-4060 --out ..\.hf_stage_hunter_20261128_text
+--groups text,dataset attempts aborted mid-dataset-000.tar with getaddrinfo failures /
+WinError 10054/10060/10038 against the LFS endpoint. Probes: endpoint unreachable 0/6 at ~01:33,
+reachable again at ~01:37 (connection flapping in short windows; hf_hub's 1/2/4/8 s backoff cannot
+survive a drop longer than that). Staging shards are intact and hf upload is resumable, so no
+data was lost. Stopped retrying per the blocked-twice rule; owner deciding between an auto-retry
+loop and waiting for a stable window. Wave 2 (solve cache, 12.85 GB) not started.
+
+## 2026-11-29 — acoustic-field GUI integration lane
+
+Implemented archive picker + main GUI nav/route, private CPU worker, exact quarter-symmetry cache reuse and portable mesh recovery. See docs/plan/ACOUSTIC_FIELDS_GUI_HANDOFF_2026-11-29.md for file list, validation and merge gates. Parent integrator: register in docs/INDEX.md and docs/CODE_MAP.md (concurrent edits), include existing V3 research viewer dependencies and tests. app.js/data.py left untouched; add design detail links from that lane if desired. Do not restart main GUI port 8765 while it owns work without coordination; integrated test instance at 8770. No git mutations or GPU solves by this lane.
+
+
 ## 2026-11-29  directional-sculpt lane  family registry + rows_bb_v1 replay allow-list (owner-approved)
 What I was doing: registering the RX directional-throat family for CMA / metric BO (owner: "set up our solves on CMA so that the Bayesian optimization stuff will run after we have a sufficient amount of CMA solves").
 What happened: registering any family edits `grid.py`, and `rows_bb_v1` hashes all of `grid.py`; all 195 saved rows_bb_v1 designs were already refused at `ce140a67`.
@@ -1387,3 +1479,599 @@ What I tried: the owner chose "registry + replay allow-list".
 - `tools/geometry/rows_bb_replay_parity.py` rebuilt all 195 saved designs: every mesh byte-identical; 344c and 3ce8 listed.
 - New family `directional_throat_v1` (digest excludes grid.py).
 What I need decided: nothing now. Whoever edits `grid.py`/`profiles.py`/`throat_hv.py` must re-run the parity tool in the same commit. Never hand-edit the allow-list. Never edit `_directional_throat_v1.py`/`directional_throat_family.py` once CMA rows exist (make a v2 kind).
+
+## 2026-11-29 — owner-approved acoustic-field trace backfill
+
+Owner approved targeted missing trace recovery and policy proposal. Preflight for rolled_pm5 winner a8a92f1786f9 (run 20261126T012130Z-screen-30b545) passes exact original solve hash/frequencies/versions; actual replay not run because GPU lane is locked by dt_A_honly_s1_resume2. New field-backfill GUI action and CLI use exclusive GPU lock, exact mesh, and complex response parity before archive publication. Parent integrator: schedule targeted command when safe, and implement completed-run top-3/favorites/verify capture policy with deduplication; no automatic policy modification or queue mutation here. See handoff doc appended section. 30 focused tests + browser busy refusal pass. Include field_backfill.py/tests and targeted jobs.py/server.py/picker changes in release. No git mutations.
+
+## 2026-11-29 (orchestrator, directional-sculpt lane) owner amendment
+- Owner 2026-11-29 (chat): try longer-throat variants (longer section from the compression driver to the waist constriction) and open the CMA bounds. Authorization for widening campaign A_honly bounds: g_dst_h_waist_z_mm hi 48 -> 68, g_dst_h_curv_per_mm hi 0.02 -> 0.035 (curvature was watchdog bound-pinned 3/6 of top 6; wave-1 best screen arm was z 44). Radius bounds unchanged. Applied in tools/geometry/directional_throat_cma_config.py with a dated comment; s1-s3 rows were produced under the older box and remain valid rows of task dt_A_honly__home700_v11cd.
+
+## 2026-11-29 trace coverage planner
+
+New field_capture_plan.py + test_field_capture_plan.py: bounded, read-only default, exact requested/favorite/finished-run top-3 and verification eligibility planner, explicit --execute-limit for sequential exclusive-lock replays. Actual 12 eligible (requested rolled_pm5 winner + 11 favorite variants); 34 tests passed. Scratch plan acoustic_field_capture_plan_2026-11-29.json. GPU ladder sweep still active; no replay launched. Parent integrator: wire automatic future verification capture and post-completion top-three via existing scheduler, include planner/tests in release. See appended GUI handoff section for command and limitations.
+
+## 2026-11-29 14:45 (orchestrator, directional-sculpt lane) cross-lane registry edit observed
+- family_registry._added() gained 'sculpted_rosse_throat_family' from another lane (uncommitted at observation time; the directional-sculpt lane did not touch it and will not stage it). tests/test_family_registry_and_directional_throat.py::test_registry_preserves_each_sites_historical_list_and_appends_new_families now fails because its expected tuples lack the new family. That test update belongs to the lane that appends the entry. The directional-sculpt T run below carries this one failure as external-lane attribution.
+
+## 2026-11-29 17:10 (orchestrator, directional-sculpt lane) cross-lane config reuse observed
+- night_status attributes a fav008_independent_v_cpu job (v30_deeper_h25, runs/20261129T220823Z-screen-d48fa1, CPU backend) to examples/typologies/directional_throat_2026-11-29/dt_A_diag_s8.yaml - a directional-sculpt config. If that lane is reusing the file, its rows carry the same task identity under a different backend/mesh; the study_cohort single-backend policy will keep them in a separate disclosed group. The directional-sculpt lane does not stage or revert that lane's night; flagging for the BO intake decision (B2).
+
+## 2026-11-29 18:30 (orchestrator, directional-sculpt lane) owner redirect: v2 vocabulary campaign
+- Owner paused the WP8 hf10-constraint implementation (cancelled before any commit; spec kept at docs/handoffs/directional_sculpt_2026-11-29/WP8_hf_floor_constraint.md) and redirected to 'running these on the optimizer without so many constraints and parameters locked'. Implemented as campaign A2_v2 in tools/geometry/directional_throat_cma_config.py (family directional_throat_v2, 9 searched g_dt2_* knobs, widest box, V-side null per D-1). configs only via the tool; sigma0 to be set from the preflight recommendation before queueing (9 free keys -> the sigma0 rule forbids 0.25).
+
+## 2026-11-30 11:25 EST - owner-authorized A2_v2 BO-intake tranche (Desktop Commander)
+- Queue `runs/nights/dt_A2v2_bo_intake_2026-11-30.yaml` launched detached PID 40460; GPU lock held PID 28192 at 11:25:42. 3 x 40 valid screen budget: s19 width-60 exploration (sigma .117), s20 extension-bearing e40 (sigma .117), s21 e42 refinement (.08). New configs in `examples/typologies/directional_throat_2026-11-29/`; unchanged A2_v2 generator, bounds, brief, mesh, solve, objective, grid. No existing configs edited. No stall/no-gain stop in bounded tranche; refusal threshold .5, min_attempts 30, other safety guards retained.
+- Actual prior s17/s18 histories: 29+30 successful rows (88 attempted); not yet a verified deduplicated BO cohort. Preflight exit 0; s21 no-headroom warning accepted as explicit refinement, s19/s20 headroom. Expected in-basin hits 6.67/6.67/28.18. Shape checks exit 0, DOFs 5435/5455/5415, round matching driver, fits envelope; outer shell clearance warnings (inner acoustic surface unaffected). No fresh 64-point box sample; historical same-box results used for launch. Doctor pinned SHAs pass, GPU idle 1137 MiB before launch.
+- Owner authorized continuation and B1/B2 work. Parent integrator: coordinate implementation of multi-config identity-safe intake and generated-family pool adapter, v2 task registration, dry-run and actual metric-composite canary before launching BO; no BO execution yet. Keep gates and frozen recipes; do not duplicate live queue. After tranche verify representative finalists and count compatible unique rows, then schedule alternate-parent/extent and Sobol work. No git mutations by this agent.
+
+## 2026-11-30 - directional_throat_v3 rounded crest (Desktop Commander)
+New independently versioned C2 mirrored-lobe and transverse quintic Bezier cap, 11 free parameters, 3 configs, reusable config factory. CPU tests 32+7 pass; V2 digest unchanged. EPW8 seed meshes pass; 16 uniform geometry samples 11 valid, 5 refused. Mesh crest still faceted, EPW10/12 build (7906/10860 nodes); EPW16 y=0 topology refusal. No GPU solves started, no git mutations. Read docs/research/typologies/rx_freestanding_2026-11-28/08_ROUNDED_CREST_V3_2026-11-30.md before launching V3; mesh convergence and acoustic A/B required. Registry shared file appended without reverting others; expected registry tuple now covers preexisting fav008 and v3. V3 cohort separate; BO B1/B2 still pending.
+
+## 2026-11-30 - generated-family BO architecture follow-up
+Read-only production audit plus CPU diagnostic bridge: production resolver refuses V2/V3, temporary authoritative resolver bridge passes V2 4/4 and V3 2/4 candidates (2 schema refusals), 42.2s/37.05s. Not production-ready: hashes/identity, cohort pooling, metric intake/refit/lineage, pool economy. V3 local geometry Jacobian at S42 condition ~959; crest-radius authority .000144 mm RMS per 1% range vs waist-z .05435 mm. See docs/research/typologies/rx_freestanding_2026-11-28/09_BO_GEOMETRY_ARCHITECTURE_AUDIT_2026-11-30.md and scratch/bo_pointgrid_probe_20261130/. No production BO code or geometry edits this follow-up; no BEM. Senior should challenge cap and compare native smooth parameterization, not discard point grids on BO grounds.
+
+## 2026-11-30 - V4 finite-arc geometry and opt-in BO surface contract
+New V4 original nine-knob continuous deformation with finite circular crest at reference station, C2 quintic shoulder and axial window; no V2/V3 modifications. Four seeds and meshes passed (4023–4270 nodes); 32/32 Sobol full geometry pass; local condition 45.3 at R6.35 vs V3 959, ~121x crest authority. Actual BO pool 4/4 via registered surface capability (V4 only), full inner+outer hash, opt-in ranked vector shortlist in existing bo/data.py, seven focused tests pass. Full study identity/metric lifecycle and B1 still open; no GPU solves, no git mutations. Research, code, limits and next steps: docs/research/typologies/rx_freestanding_2026-11-28/10_FINITE_ARC_V4_2026-11-30.md. Evidence and 12 1100px renders scratch/dt_A4_finite_arc_20261130/. Need index/code-map entries on integration commit. Do not activate full V4 BO until intake/lineage/package tested.
+
+## 2026-11-30 - V4 exploration handoff
+Six new prevalidated seed configs: E6 s55–58 (192 valid target) + BLD L3/L4b s61/62 (80). RX10c refused reverse shoulder across 24 trial combinations; L2/L4 archived failures; RX28_E6 has 12.7mm driver. Realized H minimum often differs from reference station/opening; see manifest. A2_v2 169/169 unique component parity passes (171 successful rows, 2 duplicates, 49 refusals); formal cohort admission still open. Draft queues and manifest scratch/dt_A4_campaign_20261130/, no live queue launch. Handoff docs/research/typologies/rx_freestanding_2026-11-28/11_CMA_EXPLORATION_METRIC_BO_HANDOFF_2026-11-30.md. Senior to gate fidelity, preflight, then launch real CMA and space-filling studies while fixing BO lifecycle. No old config/kernel edits, no GPU solves, no git mutation.
+
+## 2026-11-30 14:28 ET - targeted hardening review lane (Desktop Commander)
+Owner assigned handoff 12. Claiming only generator-family and shape-check skills, START_HERE registration correction and directional_sculpt_rx status correction; no git mutation. Observed B1 changes in study_cohort.py/config_pool.py and V4 surface changes in bo/data.py/family_registry.py; leave those to current owners. Active V4 calibration observed via night_status. No GPU work or active job path source edits. Senior to coordinate shared runtime patches and integration logs.
+
+Targeted hardening lane also claims new disjoint tools/bo_compare/preflight_geometry.py and tests/test_bo_preflight_geometry.py (opt-in bounded CPU probe; no production source changes). Senior to integrate with existing preflight/report after runtime lane tests. B1 review concern: config_pool.py fingerprint currently hashes raw YAML and drops all seed_params; fixed/unbounded seed values and external brief resolution require resolved identity validation, not name/fingerprint alone.
+
+
+## 2026-11-30 - targeted hardening lane 1 delivery (Desktop Commander)
+Read handoff 12 and verified live dirty HEAD 02999343. Claimed only docs and standalone BO diagnostic/test; calibration was still running, no GPU/BEM/mesh jobs launched or touched, no git mutation. Files: .claude/skills/hornlab-generator-family/SKILL.md, .claude/skills/hornlab-shape-check/SKILL.md, docs/START_HERE.md, docs/knowledge/typologies/directional_sculpt_rx.md, tools/bo_compare/preflight_geometry.py, tests/test_bo_preflight_geometry.py. No generator, production solver, registry, scoring or identity source changes by this lane. Integrator owns shared files and index/code-map/CONTINUITY/ISSUES/ACTIVE_STATE.
+
+Preflight command: .venv/Scripts/python.exe tools/bo_compare/preflight_geometry.py --config <yaml> --pool-size 2 (0 for seed only; 2-4 candidates, no refill). Unsupported static capability exits nonzero before DesignSpace.from_config. Seed envelope/throat refusal, ambiguous resolver failure, and empty pool distinguished. No automatic default production gate; passed means cheap checks only. Evidence (stdout fields from fresh runs):
+- dt_A2v2_s21: status unsupported; pool_generated 0; elapsed_s 0.002533
+- dt_A3_large_crest_s42: status unsupported; pool_generated 0; elapsed_s 0.000014
+- dt_A4_finite_arc_s52: status cheap_checks_passed; design_hash ab59492b13e4; surface_hash d142baf3a0accc48c1ce; dimensions 9; elapsed_s 9.460675; pool_status untested (seed-only).
+- rf__rect_radial_v7: status cheap_checks_passed; design_hash ea245183b4da; surface_hash b1fa0b3ab558d48c3fde; novel 2/2; elapsed_s 1.297388.
+Elapsed probe only, not total startup/load. Package pins in output: mesher 55da4f46d662d8dcd7a9f94a609eeea4009fcd62; BEM 38e5b1f8ca840ebf6351c54611a08fedb1a0750f; BEMPP 8e6910602ece9abb2e9ce0db7a637f4bedf17f53; plots 9e4a6d0dd2ccb6e735dd00233dccccb50d12ed44. Dirty checkout, not proof of clean HEAD.
+
+Tests (single-thread BLAS/OMP, no cacheprovider):
+.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_family_registry_and_directional_throat.py::test_registry_preserves_each_sites_historical_list_and_appends_new_families tests/test_family_registry_and_directional_throat.py::test_no_inline_family_tuple_left_at_dispatch_sites tests/test_family_registry_and_directional_throat.py::test_rows_bb_allowlist_entries_are_parity_backed tests/test_family_registry_and_directional_throat.py::test_rows_bb_refuses_unlisted_digest tests/test_klangfilm_hv_digest_pin.py tests/test_cd_backbone_geometry.py::test_existing_kind_digest_is_unchanged_by_rows_kind
+........ [100%] exit 0
+.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_bo_preflight_geometry.py
+....... [100%] exit 0, runtime 13.88s
+15 total selected tests, no new skips/tolerance changes; V4 test depends on the other lane's new s52 YAML and surface_contract.py (include both in integration commit), not historical run dirs. Includes actual native/rolled resolution, mixed pool refusal, exact historical hashes, static refusal and failed-stage distinctions. Not whole suite or fresh historical mesh replay. git diff --check for owned tracked docs passed; CRLF conversion warning on knowledge card only.
+
+P0c blocker: evaluator.py _family_geometry_hash still special-cases rolled family; metric_intake.py assigns meta design_hash as geometry_hash; metric_refit.py falls back to design_hash. Distinguish surface identity from recipe hash, propagate/validate through proposal/eval/refit/restart/dedup before opt-in V2 or actual V4 BO. Do not enable V4 simply because a seed or pool passes.
+
+P0d blocker reproduced in concurrent config_pool.py (not edited). Load native__ath_core_v4.yaml, make two in-memory mappings from cfg.family/seed_params/bounds_raw, remove a_deg bound in both, set different names, increment second fixed a_deg by 1, use DesignSpace.from_config(SimpleNamespace(...)), decode identical midpoint vector. Raw fingerprint strips seed_params including fixed values. Exact stdout:
+fixed key a_deg 24.2 25.2
+fingerprints 0ab0eb8af05917d4d3b4 0ab0eb8af05917d4d3b4
+decoded hashes e6f567ee3fe1 de1f9629e78f
+REPRODUCED: raw pooling fingerprint does not protect non-searched seed values
+This proves fingerprint alone insufficient, not that downstream admission accepted the wrong rows. Retain fixed/unbounded seed values; resolve relative brief paths, generated recipe/digest, effective bounds/transforms/order, backend/fidelity/policy and exact row provenance. Native intake currently allows both names without requiring equal catalog/score config_name; metric intake still uses single cfg.name. Test real conflicting provenance, held-out seed, historical identities, and fixture-based same-task admission before reporting counts. 169 A2_v2 raw successes not yet certified admitted. Keep legacy default.
+
+P1/P2 remaining: geometry_effects.py's monotone full axial assumption and parameter_activity.py's native param_get path are unsuitable for arbitrary directional rollback grids. Reuse existing scoped forward station/consistent surface correspondence + CROWE Jacobian, finite-difference step sensitivity and synthetic null/collinear tests; no automatic knob pruning. Existing scratch V3 evidence is local condition ~959 and crest RMS .000144 mm per 1% range vs waist z .05435; V4 local condition ~45.3, not global or acoustic. mesh_region_audit nearest-grid role residual is assignment diagnostic, not geometric approximation; check_sculpted_mesh_fidelity already uses VTK nearest wall triangle (one-sided discrete samples, either wall); extend it and region audit with explicit crest station mask, actual edge quantiles, sampled-surface provenance, unknown coverage, not a new mesher. No geometry/mesh diagnostics or report code modified in lane 1. Existing generator skill now links new preflight. Integrator to wire optional capability/identity/cohort/authority/mesh status into optimizer_evidence once lanes 2/3 validated. Keep code patches separate and reversible. No jobs, staged files, commit or push.
+
+## 2026-11-30 15:30 ET - owner continuation of targeted hardening
+Owner requests continue until complete. BO config_pool/data/study_cohort unchanged since 14:24; evaluator/metric_intake older. Claiming bounded BO-only identity/pooling fixes and tests, then disjoint read-only geometry/mesh/report tools. Please avoid simultaneous edits to these files; no registry/kernel changes, no git operations. Live V4 CMA remains untouched. No acknowledgment channel to other local agents beyond this shared append-only log.
+
+### 2026-11-30 15:35 EST - directional V4/V5 senior owner (Claude session hrns-11)
+- B1 multi-config pooling: I added `hornlab_search/bo/config_pool.py` (v1), `study_cohort --config` repeatable, and a
+  set-membership check in `bo/data.py::build_native_training_set`. At 15:33 another writer upgraded config_pool to
+  schema v2 (resolved-task fingerprint, source sha pins, `validate_cohort_pool`). Kept as-is (strictly better).
+  OPEN for that writer / integrator: `bo/data.py` lines ~510-521 still call `fingerprint()` directly; switch them to
+  `validate_cohort_pool(payload["cohort"], config_path)` so the source pins are enforced. Cohorts built before 15:33
+  (runs/dt_bo_cohorts_2026-11-30/a2v2) carry a v1 proof and must be rebuilt; they fail closed today.
+- CMA s55 (V4 E6) stopped by the bound-pin watchdog at 30 valid: top 6 at the V4 kernel floor crest radius 3.175 mm
+  (kernel-enforced, cannot widen). Treated as a genuine signal (8 kHz J prefers the sharpest crest; consistent with the
+  calibration J-vs-R trend). Resumed in night dt_A4_e6_cma2 with job-level `pin_ignore: [g_dt4_crest_radius_mm]` only.
+- New identities this pass: directional_throat_v5 (true waist, variable fillet) and directional_parent_v1 (unmodified
+  parent control for matched baselines); appended to family_registry `_added()`; registry test tuple updated.
+
+
+## 2026-11-30 - targeted hardening publication follow-up (owner-authorized)
+
+Isolated patch from 80b67848. Local integration head 02999343 is nine commits ahead and imports untracked sculpted_rosse_throat_family.py; integrator owns missing module/tests and clean-checkout verification. No unrelated runtime, queue, dataset or active-state changes published.
+Earlier config-pool-v1 collision: fingerprint 0ab0eb8af05917d4d3b4 for fixed a_deg 24.2 vs 25.2; decoded hashes e6f567ee3fe1 and de1f9629e78f. Concurrent config-pool-v2 retains fixed values/resolves policy; six focused tests passed including regression. Full cohort/lifecycle not approved.
+Follow-up command (single-thread OMP/BLAS/MKL/NUMEXPR/VECLIB):
+.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_bo_preflight_geometry.py tests/test_bo_preflight_geometry_v4.py tests/test_bo_config_pool.py
+..............                                                           [100%]
+Exit 0 (16.47 s). Seven portable tests shipped, one actual V4 test kept local with provider/YAML, six other-lane pooling tests excluded. Eight prior registry/digest tests passed. No new skips, BEM, global policy changes or full-suite/clean-install claim.
+Local V2/V3: 0 generated, probe elapsed 0.002533/0.000014 s; V4 seed only 9.460675 s, design ab59492b13e4 / surface d142baf3a0accc48c1ce; rolled 2/2 1.297388 s, design ea245183b4da / surface b1fa0b3ab558d48c3fde. Dirty-checkout measurements, not release certification.
+
+## 2026-11-30 - targeted hardening continuation closeout (integrator review required)
+- P0d: config-pool-v2 fingerprints resolved brief, mesh/solve, bounds, fixed values, generator identity; source YAMLs individually pinned and revalidated in native + metric intake. Two-config fixture with held-out run passed. All five A2v2 configs same strict fingerprint d3668f2284a5fe8f14f7. Old runs/dt_bo_cohorts_2026-11-30/a2v2 cohort v1 proof refused (do not relabel). Read-only 169/169 source/catalog/replay/shard/design hash consistency checks in scratch/targeted_hardening_20261130/a2v2_locator_audit.json; these are provisional, not final BO admission. Full fresh surface replay and held-out component validation still required.
+- P0c: structured grid recipe serialization, surface identity carried through metric intake, artifact, proposal/evaluation, persisted result, refit and restart; legacy native/rolled routes retained. Explicitly unsupported rows families now fail before study pool generation. V2 isolated temporary provider opt-in and V4 actual provider seed tests passed: V2 e943f1ec838989c607e0 / V4 d142baf3a0accc48c1ce. Registry not edited; senior to decide V2 opt-in after full mesh/production canary and review. No actual V2/V4 adaptive BEM canary; synthetic model/refit tests are not one.
+- P1a: existing geometry_effects + CROWE Jacobian tool extended for directional forward law, two finite-difference steps, refused-column accounting, relative SVD and pair cosine. S42 V3 crest RMS .00014413366 mm/1% vs V4 S52 .017465524; sampled H minima 13.3976 at z22 vs 11.9813 at z30. Local-only, distinct laws/bounds; no automatic pruning. V5/other new adapters not certified. Multiple-start and matched mesh/acoustic sensitivity still open.
+- P1b: check_sculpted_mesh_fidelity optional physical H-side crest mask + actual edge quantiles, reference/mesh SHA. V4 S52 existing mesh, z15-55 mm phi<=20deg: 126 triangles; edge p50 3.4298/p95 4.1719 mm; inner sampled crest p95 .194816/max .239956 mm; outer max .288669 mm. One-sided nearest wall, not correspondence, continuous tolerance or acoustic convergence. Existing inspection packet/render integration and matched refinement study remain open.
+- P2: optimizer_evidence --diagnostic attaches precomputed hash-pinned diagnostic JSON; report generated scratch/targeted_hardening_20261130/report. No dispatch. P1c acquisition economy intentionally deferred until identity gates and matched profiling; ranked shortlist existing tests pass. No solver/default/queue edits, no registry/kernel edits or git mutations by this lane. Senior owns integration, index/code map and published claims.
+- Tests in canonical checkout: 46 pool/cohort/rolled passed; 30 metric training/artifact/intake passed; 25 study/model/refit passed in sanctioned ../oc-wt/bo-study/bayes-venv with PYTHONPATH canonical checkout (BoTorch 0.18.1 / GPyTorch 1.15.2); 14 cohort + optimizer evidence tests passed; 3 geometry diagnostic fixtures passed; 9 closed-surface/V4 tests passed. Initial model test run in base venv failed because optional gpytorch missing; rerun in sanctioned env passed. One new fixture corrected to use actual catalog-format identity tokens and artifact loader return contract. No new skips or tolerance relaxations. Full clean checkout suite not run. All results local dirty checkout only; no claim of release readiness.
+
+
+## 2026-11-30 16:50 ET - continuation gates (Desktop Commander)
+GPU occupied by dt_hf_v4_sweep; CPU only, capped threads, no queue or registry edits. Claiming prior BO intake/cohort/refit files for small safety fixes and a disjoint bounded shortlist diagnostic. metric_bo_loro.py belongs to other lane; read existing result, do not edit. Isolated V2 replay via temporary process-only opt-in; no production approval implied. Initial audit stopped own PID tree after 20 provider executions to profile repeated fixed-parent work; no output cohort published.
+
+## 2026-11-30 - Collaborator handoff candidate (Desktop Commander)
+
+- Published a separate candidate branch `task/00-collaborator-handoff-2026-11-30` at `c04ba376f1ce37e0837e83b55ffd7a626c06ebe4`; draft PR #79 against main. Canonical branch/HEAD 02999343 unchanged; original nine commits remain local, active queues untouched. Candidate incorporates their committed tree with missing registered sculpted R-OSSE throat provider/fixtures, PR #78 CI/tooling, portable system paths and field GUI beta/diagonal view. Three governance-document conflicts resolved in candidate; skills mirror regenerated. Candidate deliberately excludes ongoing V3-V5, new directional BO lifecycle, findings/favorites/roll lane and PR #75/#77.
+- Candidate source-checkout tests: 113 passed, 8 skipped, 1 deselected in 14.53s; param catalog check passed; hooks passed. Fixed study-only refusal before local parent archive IO in candidate tools/geometry/directional_sculpt_throat_bank.py; integrate that fix later. Full candidate CI, clean dependency installation, data restore and actual GPU trace backfill remain gates; no main merge.
+- Local uncommitted work by this session: config_pool.py repo-relative source proof and test_bo_config_pool.py relocation/tamper regression; original absolute v2 proofs still validate locally. Focused pool/cohort/lifecycle tests 12 passed in 54.54s. Not included in candidate because new BO lane is not promoted; parent integrator owns eventual commit. Read candidate docs/guides/COLLABORATOR_HANDOFF_2026-11-30.md. No active solve or data files changed.
+
+## 2026-11-30 - targeted hardening: V2 offline gates completed experimentally
+
+- Fresh prepare (not relabelled old cohort): scratch/targeted_hardening_20261130/a2v2_surface_cohort/{catalog.csv,offline_scores.json,audit_context.json}; 169/169 exact_complete, 169 unique closed-surface hashes, metric selection ok, zero selection exclusions. 49 source rows excluded for failed/incompatible version/backend/fidelity; 54258 unrelated/missing-config records excluded; no competing dependency-grid-brief groups. Portable config-pool-v2 fingerprint d3668f2284a5fe8f14f7; replay SHA256 16f183aafc8276aabce711c2989df56de9837187f37d6815520475b8a79d57ae. Temporary process-only V2 provider registration, exact-input parent-grid cache with defensive copies; exact seed inner/outer arrays and metadata parity. 169 real provider executions, 508 cache hits, 315.43 s. No production registry edits or skipped geometry descriptors/guards.
+- Independently recomputed actual catalog identity, stored design hash, exact replay/recipe identities and component parity for 169/169. Diagnostic model built from already surface-replayed rows using bound-normalized saved knobs (no clipping); not a second complete production select_offline_metric_cohort/snapshot/package run. Fresh five-run LORO reused other lane's fit/holdout code via process-local loader replacement, actual surface hashes for dedup, no source edit to metric_bo_loro.py; output a2v2_surface_loro/loro.json. Scalar vs composite MAE .0450543/.0448625, RMSE .0715217/.0700281, Spearman .981761/.982798, top-decile recall .647059/.764706, 95% latent coverage .917160/.881657. Exactly reproduced older validation. Both retrieve overall best measured J=7.01664377. CMA trajectory distribution, not random global holdout. Composite offaxis_smooth_j coverage .887574; do not claim calibrated uncertainty or prospective superiority.
+- P1c first bounded diagnostic: scratch/targeted_hardening_20261130/ranked_pool_benchmark.json and benchmark_ranked_pool.py. Real 169-observation GP fit 2.63 s; seed17, same four Sobol active vectors, frozen qLogNEI scores, full pool 4 generated/2 schema-refused/2 accepted 20.569 s, ranked 1 generated/1 accepted 11.012 s + .154 s ranking. Identical winner 01966c1113e27850c451, score -41.7740125618. About 46% elapsed reduction in one small benchmark; no production policy switch, independent MC redraw, multi-seed distribution or mesh/BEM measurement. Profile original V2 build 2.466 s: unchanged parent-grid build 1.163 s, detailed describe .980 s. Future cache proposal must prove exact parity across diverse parents and mutations before production use.
+- Additional guards: config_pool.record_catalog_mismatches re-derives record identity using canonical catalog helper; strict multi-config/closed-surface intake compares record, replay and catalog, run allowlist, recipe and explicit surface hashes. Prepared closed rows carry surface stamps, refit preserves stamp and refuses unproved closed artifact rows. Before backend, registered-family proposal must have exact design/geometry hash and vector matching reconstructed recipe. Verify/audit finalists now carry measured screen design_hash. Closed pool preflight rejects mounted/non-quarter route. Legacy routes untouched except carrying measured design hash into verification candidate.
+- Tests: 51 passed in sanctioned bayes-venv (pool, metric training, cohort/metric intake, evaluator, refit, new pre-call refusal); additional measured-finalist hash regression passed. Initial new-test import typo fixed; no relaxed tolerances or added skips; pytest returned 0. diff --check clean for changed tracked files (CRLF warnings only). No full clean-checkout certification.
+- Remaining: integrator to review/register V2 and integrate local patches; production strict full intake/frozen package canary not executed; V2 config has embedded brief, ensure explicit matching brief pin rather than unrelated default in snapshot builder. Actual GPU canary and matched fine-crest mesh acoustic comparison are still gated by live HF sweep and owner/senior lane authorization; no new solves dispatched. Broader ranked benchmark and production integration deferred. No git mutations in this lane; shared governance/index/code map updates owned by integrator. All local diagnostic processes completed; scratch evidence is local/ignored.
+
+## 2026-11-30 - Lane A (calibration adapter) notes for parent/other lanes
+
+Landed `hornlab_search/system/calibration.py` to the frozen interface plus the value-level
+`SourceBasis.compatible_for_sum_with` fix. Two requested changes and one cross-lane integration
+item, all in files this lane does not own:
+
+1. `hornlab_search/driver/compression.py:286-290` docstring vs code (verified numerically in
+   `tests/system/test_calibration.py::test_trace_drive_velocity_parity_and_complex_pressure`, not
+   edited here): the additive note calls `p_axis_pa` "complex Pa per volt RMS", but `drive()` returns
+   Pa at the requested `volts_rms` (`p_axis_pa(2.83)/2.83 == p_axis_pa(1.0)`). Exact requested change:
+   replace "``p_axis_pa`` (complex Pa per volt RMS at ``ref_distance_m``" with "``p_axis_pa`` (complex
+   Pa at ``volts_rms`` and ``ref_distance_m``" in the `drive()` docstring. The calibration bridge
+   divides by `volts_rms` explicitly and records the discrepancy in its ledger; no behaviour change
+   is requested. `|throat_velocity_mps_complex| == throat_velocity_mps` exactly (parity holds).
+
+2. `hornlab_search/system/boundarylab/bl_results.py:178` declares the `V_rms` basis as
+   "2.83 V voltage reference" while `contracts.SourceBasis.per_input == "V_rms"` documents Pa per
+   1 rms volt: the same literal means Pa/2.83 V for a Boundary Lab import. The reader does not
+   surface `diagnostics.transducer_reference_voltage_v` (present per frequency in every real case;
+   2.83 in `hf_overhang_2026-11-22`). Calibration records resolve this explicitly
+   (`provenance["voltage_reference_v"]` is required for a `V_rms` channel and is divided out;
+   `reference_v_rms` must be exactly 1.0). Optional additive follow-up for the parent: add
+   `data_quality["voltage_reference_v"]` (single consistent value, else None + note) in
+   `read_bl_headless_result` so callers do not have to read the per-frequency JSON.
+
+3. Lane C integration: `tests/system/test_gui_hw_dsp.py::_stub_calibration` (line 132) injects a
+   placeholder `hornlab_search.system.calibration` because "Lane A has not landed". Two of its tests
+   (`test_a_validated_record_unlocks_the_labelled_cpu_sum` line 195,
+   `test_preview_never_invokes_a_solver_or_a_subprocess` line 238) now fail. Cause is NOT the new
+   adapter: the GUI preview defaults to `observation:probe:on_axis`, whose `distance_m` is None, so
+   `combine` refuses with "missing distance declaration on at least one field" even under Lane C's
+   own stub (reproduced with the stub only, no Lane A code). Requested change: Lane C should drop the
+   stub and either use a polar domain (distance 2.0) for the calibrated preview or define the probe
+   frame's reference distance before asking for a physical sum. Not touched by this lane.
+- Correction to item 3 above (same day, 2026-11-30): after Lane C updated `gui/data_hw_dsp.DEFAULT_PROBE`
+  to `observation:probe:on_axis_2m`, the full `tests/system` run is green again (603 passed / 11 skipped
+  / 0 failed). Item 3 is closed by Lane C; the root cause recorded there (probe domain with no declared
+  reference distance cannot support a physical sum) still applies to any future probe-domain sum.
+
+## 2026-11-30 23:55 ET - V11 reconciliation P0 (common evidence ledger) - integrator action needed
+- Input: scratch/HORNFAB_SENIOR_V11_RECONCILIATION_HANDOFF_2026-11-30.md. Record: docs/research/typologies/rx_freestanding_2026-11-28/17_V11_RECONCILIATION_P0_2026-11-30.md (sec 7 = lane files + requested shared-doc edits).
+- CPU only; GPU lock held by the ATH benchmark lane (M2, then stageB_screen) - not touched. No scorer/brief/registry/queue/size-policy change.
+- New: tools/analysis/v11_evidence_ledger.py (+ tests/test_v11_evidence_ledger.py, 16 offline); corrected tools/analysis/compact_replay.py + compact_ab_compare.py. Tables: docs/evidence/v11_common_ledger_2026-11-30/. 61 + 144 focused tests passed.
+- Ledger: 514 configs, 10 883 rows, 8 318 replayed; canonical parity 3566/3566; all 20 handoff J values reproduced.
+- NEW COHORT (same inline-brief bug class): examples/typologies/cd_explore_2026-11-25/klangfilm_r1..r6 + klangfilm_core_beak_cohort (7 runs, 2026-11-26) ran a 700 Hz top-level target under the 900 open115 label/CD block. Native J = hybrid identity. Please open an ISSUES item and decide whether test_inline_brief_target_consistency.py should list them as known mismatches.
+- Corrections recorded (docs 13/14/16 left unedited): piston 2 asin(1.6/ka) is -2.95 dB not -6 dB (true 12in/10in -6 dB widths at 1.2 kHz 82.6/104.8 deg); w08 not lowest load; LW/SPDI 0.2 dB not a hold criterion; handoff table mixes EPW8/EPW12 (mrnp01 EPW8 = 3.9070).
+- Request: wire `python -m tools.analysis.v11_evidence_ledger --check-config CFG [--legacy-exception REASON]` into queue admission.
+- Follow-up (same day): the optional surfacing proposed in item 2 is now implemented additively in
+  `bl_results.read_bl_headless_result` — `data_quality["transducer_reference_voltage_v"]` (single
+  value only when `..._status == "consistent"`), `..._status` ("absent"/"partial"/"consistent"/
+  "inconsistent"), `..._by_frequency` (aligned list) and `..._source`; a partial/inconsistent
+  declaration adds a provenance note and never yields a single value. `calibration._voltage_reference`
+  consumes it as the default, refuses partial/inconsistent even with an explicit override, and refuses
+  `CALIBRATION_REFERENCE_CONFLICT` when an explicit value disagrees. No BL schema change, no existing
+  key's meaning altered; `BLResultProvenance` untouched.
+
+## 2026-11-30 — Lane C (crossover/DSP) blocked item + closure of the GUI-preview item above
+
+- **Closure.** The two `tests/system/test_gui_hw_dsp.py` failures noted above are closed. The stub
+  is gone: the preview tests now build a real `hornlab_search.system.calibration.CalibrationRecord`
+  and go through the real `validate_calibration` / `apply_calibration`. The committed BL headless
+  fixture's probe points are not equidistant (`domains.npz` `d0002_c_0000` radii 3.0/0.218 m), so
+  `bl_results` derives `distance_m = None`; the test copies the fixture to `tmp_path` and scales those
+  points to one 2 m radius, which is what a real solve declares. No production behaviour changed and
+  `DEFAULT_PROBE` was already `observation:probe:on_axis_2m`.
+- **Requested change (blocked, `system/dsp.py` is not Lane C's file).** `dsp.filter_bank` returns
+  `{"horn", "woofer"}` but nothing in the contract layer maps an excitation id
+  (`vented/voltage`, `excitation:horn`, any future port) to that channel. `reference._channel_for` is
+  private, so `system/crossover_study.py` carries a small public `channel_for_excitation(name)` and
+  `gui/data_hw_dsp.py` imports it. Requested hunk: add to `system/dsp.py`
+  ```python
+  def channel_for_excitation(name: str) -> str:
+      low = str(name).lower()
+      if "horn" in low: return "horn"
+      if any(t in low for t in ("woofer", "voltage", "driver", "vented")): return "woofer"
+      raise contracts.SchemaError(f"unrecognised excitation {name!r}")
+  ```
+  and have `reference._channel_for` delegate to it; then Lane C's copy can be deleted. No behaviour
+  change today (the two implementations agree); the duplication is only a divergence risk.
+- **Real-case path exercised end to end (CPU only).** `system/crossover_study.run_case_study` was
+  run on both 2026-11-22 cases through Lane A's adapter with declared unit-scalar APPROXIMATION
+  records (per probe domain, as A binds a record to its domain). Artifacts:
+  `system_runs/system/crossover_study_2026-11-30/`. The records there are a *demonstration*
+  (unit transfer, quality APPROXIMATION), not a derived calibration; replace them with A's real
+  records when available — the reports are relational and do not print absolute SPL either way.
+
+## 2026-12-01 - Lane B: `reference prepare --dry-run` mutates the store; GUI stage `root` default missing
+
+- **Blocked on `system/boundarylab/stage.py` (not Lane B's file).** `prepare --dry-run` sets
+  `run_now=False`, but `_stage` calls `provenance.new_case_dir(...)` (which `mkdir`s) *before*
+  its `if not run_now: return` (`stage.py:226-235`, `provenance.py:75`). A dry run without
+  `--case-dir` therefore creates one empty case directory under `<out>/system/<experiment>/`.
+  It does not start the BL runner or a solver and writes no manifest/record. Requested hunk:
+  move the `new_case_dir` call after the `if not run_now` branch (a placeholder case dir in the
+  dry spec is enough), so `--dry-run` creates nothing.
+- **Blocked on `system/reference.py` / `system/cli.py` (parent-owned).** The CLI documents
+  `--root` as "default: probe", but `reference.prepare` raises `REFERENCE_BL_ROOT_MISSING: no
+  Boundary Lab root supplied` when `root is None`. The GUI stage verb never passes `--root`, so
+  a GUI stage job fails before the spec is built. Requested hunk: when `root_value is None`, use
+  `probe_boundarylab().verified_root` (raise with `probe.status` if absent), or make
+  `cli._cmd_reference_prepare` pass the probed root. Evidence: the two packet `--pose` argv
+  dry-runs exit 2 without `--root` and 0 with `--root C:/Users/hunte/Github/boundary-lab`; the
+  pose is accepted verbatim (README `system_runs/stage_plans_2026-11-30/README.md` section 4.1).
+
+### 2026-12-01 — Lane C correction: the unit-scalar demo records are withdrawn and now refused
+
+- The `calibration_records/` directory I wrote on 2026-11-30 (unit-scalar `user_complex` records,
+  |T| = 1 at every frequency on both channels) was **wrong as a study input** and has been deleted.
+  It is a today-only sprint artifact, not historical data. Symptom it produced: in-band ripple fell
+  monotonically toward the most negative scanned gain, so the "min-ripple point" sat on the scan
+  edge (g = -6 dB of {-6,-3,0}) and was reported as a best point. The two real reports were
+  regenerated from Lane A's real records and now carry `GAIN_EDGE_PINNED`, `best_point: null`, and
+  the measured required level offset per crossover.
+- Guard added in `system/crossover_study.run_case_study`: a record whose **every** channel transfer
+  is frequency-flat raises `CROSSOVER_CONSTANT_TRANSFER_REFUSED` unless the caller passes
+  `allow_constant_transfer=True`; the opt-in is only for a deliberate sensitivity study and its
+  optimum must not be quoted. The default gain grid is now the full `DspRanges.gain_db_range` at
+  1 dB steps (195 points), not three hand-picked levels.
+- Integration fact worth knowing: Lane A binds a `CalibrationRecord` to its observation domain
+  (`identities.domain_id`), so a multi-probe study needs one record per probe. `run_case_study`
+  therefore takes either one record (on-axis only) or `{probe label: record}`, and records the
+  skip reason for any probe without its own record. When a case has no stored record set, the CLI
+  calls Lane A's own `build_record(case_dir, domain_id)` from
+  `docs/evidence/horn_woofer_system_2026-11-30/replay_calibration.py` (`--record-builder`); it never
+  derives a transfer itself.
+
+- **Update 2026-12-01 (Lane B).** `system/boundarylab/stage.py` is a Lane B file; the reorder
+  above is implemented and tested (`run_now=False` now validates the case path and creates
+  nothing; a dry run against an occupied dir is refused; the non-dry path is unchanged).
+  `reference.prepare(root=None)` now probes and resolves `C:/Users/hunte/Github/boundary-lab`,
+  so the `--root` request above is also resolved in the current tree. No request remains.
+
+### 2026-12-01 (later) — Lane C: two report claims withdrawn, references stated, slope windows guarded
+
+- **Withdrawn:** "required gain at 1000 Hz −14.5 vs −20.5 dB (6.0 dB placement sensitivity)". That
+  column was the gain minimising the *summed* in-band ripple (per-case shape/phase optimum), not a
+  level requirement, and it is not comparable across cases. It is now reported as
+  `ripple_optimal_gain_db_horn` with `ripple_optimal_comparable_across_cases: false`.
+  The comparable quantity is `channel_level_offset_db` = 20log10(mean|H_horn·F_hp| / mean|W_woofer·F_lp|)
+  over [fc/2,fc]+[fc,2fc], both channels in the calibrated Pa per 1 V_rms basis; measured
+  +17.30 / +19.07 dB at 1000 Hz (1.77 dB apart, consistent with the raw 16.34 / 17.42 and with the
+  parent's independent check), with `balance_gain_db_horn = -offset` outside `DspRanges`.
+- **Withdrawn:** the numeric acoustic slopes (−2.07 / +4.05 dB/oct). `_acoustic_slopes` now fits only
+  `fc/2..fc` and `fc..2fc` and returns `UNAVAILABLE` with `SLOPE_WINDOW_EDGE` (window not strictly
+  inside the declared band), `SLOPE_WINDOW_NULL` (a null-masked stored sample inside the window) or
+  `SLOPE_WINDOW_SPARSE` (<3 samples). At both real cases every fc=1000 row is `SLOPE_WINDOW_EDGE`
+  (HP) / `SLOPE_WINDOW_NULL` (LP, the 1899.1 Hz bracket of the 2081 Hz dip). The
+  "electrical LR4 is not an acoustic LR4" point stands without a number.
+- Report wording fixed: "17 stored response samples; no interpolation in the recombination" is now
+  separate from "calibration transfer: bounded_linear_complex (log10_hz), 12 transfer samples -> 21
+  response samples, band 500–2300 Hz", with the out-of-band samples (400 / 438.4 / 480.4 / 2500 Hz)
+  listed as refused. The 1077 Hz null stays a bracketed 1000/1096 location, never interpolated to a
+  shape.
+- Recorded, not fixed: case 2's records come from Lane A's builder because the stored `index.json`
+  covers only case 1 and a record is refused for a foreign `case_dir`; the report header says so and
+  notes Lane A could emit a per-case index if both lanes agree.
+
+### 2026-12-01 (owner decision) — Lane C: the study CLI now reads its gain range from the spec
+
+- `crossover_study.main` gained `--spec PATH` (default `examples/systems/two_way_80x50_700_research.yaml`)
+  and builds `DspRanges` from that spec's `dsp` block via `contracts.parse_system_spec_dict` (no new
+  schema, no second parser). Missing/invalid spec => `SchemaError("CROSSOVER_SPEC_MISSING" /
+  "CROSSOVER_SPEC_INVALID")`, printed and exit 2 — never a silent fallback to the code defaults.
+- `run_crossover_study(..., ranges=None)` / `run_case_study(..., ranges=None)` keep the
+  `contracts.DspRanges()` defaults, so library semantics are unchanged; only the CLI reads the spec.
+- Grid ceiling: the CLI computes `max_points` from the declared grid (5 fc x 31 gains x 3 delays =
+  465 for the widened [-30, 0] range) so nothing is truncated; `--max-points N` smaller than the
+  grid refuses with `CROSSOVER_GRID_TOO_LARGE` instead of dropping points. The library default stays
+  400.
+- Both real cases now have an *interior* optimum (no `GAIN_EDGE_PINNED`): 21700 `xo800|LR4|g-21|d-0.5`
+  ripple 0.377 dB (offset match 0.19 dB, and one admissible row at `xo900|g-21|d-0.5`); 36576
+  `xo800|g-18|d-0.5` ripple 0.42 dB, with the ripple optimum 4.85 dB above its level offset (shape/
+  phase sets that minimum, not level). Reports state the spec path, `spec_id` and scanned range.
+
+### 2026-12-01 (robustness) — Lane C: one refused case no longer aborts the case run
+
+- `crossover_study.main` isolates each case: `DataQualityError`/`IncompatibleBasis`/
+  `PhaseUnavailable`/`SchemaError`/`ReferenceError` from one case are recorded as
+  `{case, refused: true, token, samples_in_band, stored_frequencies, band_hz, records_source,
+  reason}` and the loop continues. A bare `Exception` is deliberately NOT caught (a real bug still
+  surfaces; covered by a test).
+- Refusals go to `case_refusals.json` in the out dir AND to `pairing_funnel.json` as
+  `case_refusals` + `case_run` (`studied` / `refused` / `exit_rule`), and appear in
+  `pairing_funnel.md` under "Case run (per-case isolation)".
+- Exit rule (in `--help`, the CLI banner and every CLI study report header): 0 while at least one
+  case produced a report, 1 only if every case was refused. A refusal record also flags
+  `stale_report_present` when an older report with the same case suffix is still on disk, so the
+  stale file is visible rather than silently trusted; reports are never deleted.
+- `band_slice` is unchanged (its refusal is correct). Fixed en route: `_rank` no longer assumes the
+  `xo_ripple_db` axis exists (a case whose masked band is too sparse for some fc now reports the
+  axis as omitted instead of raising `KeyError`).
+- Verified on the four-case set: 3 studied (21700, 36576, 64500), 1 refused
+  (`64112`: CROSSOVER_BAND_INSUFFICIENT, 3 stored samples in 500–2300 Hz), EXIT=0.
+
+## 2026-12-01 02:15 ET - horn improvement night closeout (doc 18) - integrator action needed
+- Record: docs/research/typologies/rx_freestanding_2026-11-28/18_HORN_IMPROVEMENT_NIGHT_2026-12-01.md (sec 7 = files).
+- Owner rejected the OSSE fold/morph/twinray/petal horns (no research basis for 80x50 home prints); staged metric_bo_release_2026-12-01 night is PAUSED (runner alive, idle) pending owner cancel/retarget - do not unpause without the owner.
+- New brief room_400box_80x50_hconst_hf1440_v11cd_2026-12-01 (H 75-85 from 900, V 45-55 from 1.5k, constancy, cov x2) - new score identity, replay-validated; register if adopted.
+- New family sculpted_rosse_dir_v2p_throat_v1 (H-only throat waist on frozen v2p); family_registry._added() appended; registry test lists appended (documented pattern); 12 new tests.
+- Result: gentle waist removes the 6-10 kHz H droop on v04/v07 (71 -> 80-81 deg), verified 4-16 kHz; 1.37 kHz dip and 12-16 kHz narrowing remain (see doc 18).
+- Private --runs-dir relocates runs/.gpu.lock (gpu_lock runs_root) -> concurrent-lane overlap risk; night jobs should use the default runs root or the lock should be repo-global (code owner decision).
+
+### 2026-12-01 (integration) � frontend lane: horn+woofer GUI integration pass
+
+Cross-lane edits, called out because they are outside the frontend file list in
+`docs/handoffs/HORN_WOOFER_GUI_INTEGRATION_2026-12-01.md` �2. Both were required to make a real
+workbench reachable; both are small and additive, and neither loosens a gate.
+
+- `hornlab_search/gui/data_hw_dsp.py` (Lane C, handed back at the end of its sprint): **the sum was
+  unreachable even with a valid record.** `hw_dsp_preview` validated the *full* solved grid against a
+  record whose `validity_band_hz` is narrower, so `validate_calibration` refused every real case with
+  `CALIBRATION_OUT_OF_BAND` (the 2026-11-22 cases are solved over 400�2500 Hz, their records declare
+  500�2300 Hz) � the documented "no path to load a matching record" was in fact two defects, and the
+  second one survived loading a record. Added `band_view(response, band_hz)`: a pure column
+  selection that DROPS out-of-band samples (no interpolation, no extrapolation, input untouched),
+  requires at least one in-band sample, and returns the dropped frequencies. The preview now narrows
+  the response *before* validating, so per-channel curves, the total and the reported grid stay on
+  one honest grid, and `labels.band_restriction` lists what was dropped. Deliberately NOT
+  `crossover_study.band_slice`: its =4-sample floor is a study rule, and applying it would cost the
+  per-channel charts on a sparse case (an existing test pins that the charts survive a bad band).
+  `tests/system/test_gui_hw_dsp.py` still passes unchanged (10/10).
+- `hornlab_search/gui/server.py` (parent): five read-only GET branches under `/api/hw` �
+  `calibrations?case=`, `poses`, `plans`, `steps?case=`, `studies`, `study?file=&point=`,
+  `study-compare?files=` � plus POST `hw/stage-preview`, and `hw/dsp-preview` now accepts
+  `calibration_id` and resolves it server-side. No existing branch was changed.
+
+New, additive, no owner conflict: `gui/data_hw_calibration.py`, `gui/data_hw_assembly.py`,
+`gui/data_hw_study.py`, `tools/system/build_calibration_records.py`.
+
+Open for the parent/owner (not fixed here):
+- the GUI stage argv still has no field for `candidate_id`/`screen_id`, so a staged case's link to
+  the screen it came from is not persisted by the stage command. Traceability is recovered
+  *downstream* by joining the case to a `system.stage_plan_v1` packet on exact pose geometry id +
+  driver diameter + port area (implemented, exact, and shown on the case page) � but a case staged
+  without a stored packet remains unjoined, which is why the new case page says `not_recorded` rather
+  than guessing.
+- the GUI mesh allow-list (`<store>/system/ref_case/horn_full/*/mesh.msh`) still excludes packet 3's
+  mesh, so that packet is CLI-only by policy; the pose list reports the exact reason.
+- `p2_illegal_dz000.json` in `system_runs/poses_2026-11-22/` carries `legal: true`, `ok: true`,
+  `clearance.status: PASS` and the placeholder `geometry_id: "ILLEGAL-TEST-ONLY"`. The stage backend
+  refuses it for the geometry-id reason (correct), and the new pose catalogue refuses it for the same
+  reason, but the file's own flags are stale and will mislead anyone reading them directly.
+
+## 2026-12-01 09:55 ET - handoff for the next agent: compact R-OSSE v2p mechanisms (doc 19)
+- START HERE for compact home-horn work: docs/research/typologies/rx_freestanding_2026-11-28/19_HANDOFF_COMPACT_ROSSE_MECHANISMS_2026-12-01.md (geometry map, mechanism effects, finalists, process lessons, files, next steps).
+- Mid-body wall-angle study done (9 screens): hypothesis not supported for the 1.26-1.6 kHz dip core; flank 1.7-2.25 kHz improves at a 3-4 kHz cost. New family sculpted_rosse_dir_v2p_midbody_v1 registered; 12 tests.
+- rear_res_factor 4.0 adopted as the default for this lineage only (family card); global default unchanged.
+- metric_bo_release_2026-12-01 stays PAUSED (owner: do not resume).
+
+## 2026-12-01 HF16K throat mechanisms: correction — US6059069 is Peavey/Hughes 'Loudspeaker waveguide design', not JBL, and does not tie top end to phase plug
+- Affected: `rx_freestanding_2026-11-28/19_HANDOFF...` sec 5 and `docs/evidence/v04_hthroat_2026-12-01/README.md` ~L65. Both should cite Makarski/Behler for the driver-transition-frequency limit (KH-017) and remove the false JBL/phase-plug attribution.
+- Makarski papers + thesis now local (gitignored) under `docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/sources/`; see KH-017/018/019.
+- Three mechanisms program (WP0 complete): driver-exit HOM model, modal bracket for round 36 mm exit, and QT construction details. See `docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/README.md` (start here) and `01_RESEARCH_RECONCILIATION.md`.
+
+## 2026-12-01 HF16K: two owner questions (from 07_HANDOFF sec. 6)
+- Q1 D-1 on the diagonal: `directional_parent_family.build` refuses any psi >= 45 deg row whose forward radius decreases
+  ("reverse V-side flare", owner D-1). It blocks diagonal contraction (X sections) and caps native Track B pinch depth
+  (~32 deg at n 4 / a0 8; n <= 3 always refused). Workaround in use: raise the base start angle (`--a0c 12-14`), which
+  confounds depth. Keep D-1 at 45 deg, or restrict it to near-V (e.g. psi >= 67.5)?
+- Q2 Area-coordinated constriction needs a downstream V term (KH-027); proposal: a NEW versioned v2 kernel variant (no
+  edit to `_directional_sculpt_v2.py`, which every directional parent digest hashes).
+- Also: V5g refusal cause on FAV-001 was "lobe enters the shoulder" (32/32), not the reversal rule doc 12 sec. 7 names;
+  correction recorded in `docs/evidence/hf16k_section_diag_law_2026-12-01/README.md`.
+
+
+## 2026-12-01 HF950 V3 construction research
+Six wall-only screens complete; see docs/research/typologies/rcf_hf950_reconstruction_2026-12-01/V3_RESULTS.md. Contract gap: existing STEP dispatcher does not register HF950 vaned shell. Need integrator-owned versioned adapter, actual source cap, tags, closed rigid solid, symmetry and thin-vane convergence before BEM. Offline compiler uses existing native FREEFORM, no new registered family or shared solver edits. Do not treat vane CAD as solved.
+
+
+## 2026-12-01 HF950 V5 mechanism results / STEP cap blocker
+Four matched V5 wall screens complete; flare6 J10.184 / OEM six-width RMSE9.63deg; no loading resolution. See docs/research/typologies/rcf_hf950_reconstruction_2026-12-01/V5_RESULTS.md. Short-rib source cap probe refused by strict multicell driver-face selector; native cap is curved (z 0..0.314 mm), attempted planar closure area differs from bore. Integrator must preserve native source geometry through STEP label/repair, not loosen guard or pass arbitrary tags. Existing compare.hornfab_side.solve_reference supports a prebuilt mesh diagnostic once admitted. No new registry/schema/solver changes; no GPU interference.
+
+
+## 2026-12-01 — system architecture WP0/WP2 first implementation slice
+- Controlling plan: docs/handoffs/HORN_WOOFER_SYSTEM_ARCHITECTURE_IMPLEMENTATION_2026-12-01.md. Evidence: docs/evidence/system_architecture_wp2_2026-12-01/{README.md,screen_replay.json}.
+- Scoped clean-file edits only: system/optimize.py, system/portfolio.py, tests/system/test_horn_import.py, tests/system/test_portfolio.py. Per-XO advisory radius evidence; corrected moving balloon peak; bounded interpolation; actual signed H/V total widths and existing H/V shape screen; both planes required; report identity policy xo_local_radius_and_hv_shape_v1. Historical reports untouched. 38 targeted tests passed in 1.58s, exit 0; no solves. Real replay 16/16 previous blanket FAIL -> exploratory SCREEN, zero accepted shape bands (2 samples vs minimum 3 per overlap band). Do not treat this as a speaker pass.
+- WP0 physical-intent/build/request identity and exact manifest join remain open; shared dirty files avoided. Next: cabinet W/H/D search, exact stage identities, WP1 actual source model and WP3 metric corrections. Parent integrate INDEX/CODE_MAP/CONTINUITY/ISSUES/catalog in own scoped changes; no git staging/push or new solve authorization here. Existing agent ownership and active lanes preserved.
+
+## 2026-12-01 evening - HF16K round 2/3 results and owner question Q3
+
+- Batches landed: Track B screen 2 (3/6 jobs), Track C b1/b2/b3, Track D F1/F2, FAV-001 b2. All in
+  `docs/evidence/hf16k_{trackb_screen,trackC,trackD,section_diag_law}_2026-12-01/`; table rows 21-30 in
+  `docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/07_HANDOFF_2026-12-01_PM.md`.
+- **Lead is Track C c5_p65h25** (native pinch w/d 0.65 at z 55.5 + H flare-onset delay 25 mm): 4-16 kHz H corridor miss
+  2.5 deg, 8-12.7 kHz miss 0.2 (Hmin 68.6), 12.7-16 miss 14.7 (Hmin 53.2), no band event. Co-lead c6_p60h25.
+- **Q3 (owner decision, new):** the 4-10.7 kHz CD shape is solved and source-robust; everything at 11.3-16 kHz moves
+  13-28 deg with the Psi01 source model, and the matched-cap test showed that entry-angle "gains" there can be pure
+  source artefact (KH-028). Options: (a) promote on 4-10.7 kHz with the top band as a bracket range; (b) build an explicit
+  throat wavefront model before further geometry nights; (c) keep spending nights on waist variants. Recommendation: (a)
+  now, (b) before any 11.3-16 kHz promotion, not (c).
+- **D-1/Q2 now cap three of the four strong knobs** (evidence, not opinion): w/d 0.55 + H delay >= 15 mm is refused by D-1
+  (`reverse V-side flare`); w/d 0.65 + delay 30/35 mm and 0.60 + 35 mm fail grid self-approach (`min non-adjacent gap
+  4.1-6.9 mm < 2t + 2 mm`). Only w/d 0.60-0.65 with delay 25 builds. This strengthens the case for the separately
+  versioned kernel term in Q2 rather than more config retries.
+- Track B depth is exhausted (w/d 0.45 raises waist aspect to 3.31 and costs the top band); its position arms died at
+  mesh build with `non-sliver triangle(s) ... in the y=0 symmetry plane` (3/6 of screen 2). Track D is closed.
+  FAV-001/V5gd X sections are buildable but not acoustically free; no Sobol on that family without an owner go-ahead.
+- Pre-existing, unrelated to this work: `tests/test_bo_physical_composite.py::test_physical_fit_is_research_only_and_tagged`
+  fails with `result.status == 'unavailable'` in this environment; the 155 research/knowledge tests pass.
+
+
+## 2026-12-01 - owner-directed 10-inch home monitor catalog expansion
+
+11 new system driver T/S + partial geometry pairs under examples/systems/{driver_ts,driver_geometry}; 15 total GUI driver records, 13 near-10-inch. Narrow clean-file GUI discovery patch in hornlab_search/gui/data_hw_new.py, no changes to dirty woofer_seed.py or historical default cohort. 73 focused tests pass; no GPU/mesh/solve, no git mutations. Actual seed screen two horns/13 drivers accepted all catalog records, no shortlist due sparse XO grid and small 2-box sample/gates. See docs/evidence/teninch_driver_catalog_2026-12-01/README.md for source links, caveats, exact output and next actions. Integrator: add INDEX/CODE_MAP/evidence catalog pointers and continuity/issues at integration; existing shared docs dirty, preserved. Live GUI GET timeout; use normal restart when safe. Missing installed geometry stays unresolved; PURIFI/Satori power mapping explicit not AES; no inferred polar/phase. All new work local/uncommitted.
+
+## 2026-12-01 late - HF16K senior cycle: WP0 + WP1 results, WP2 next
+
+- Senior decisions applied: D-1 -> build a new experimental family with three diagonal policies (45 deg / 67.5 V-protect
+  / physical-only); Q2 -> versioned downstream V term with free/partial/full area compensation; Q3 -> p65 and p60 are
+  provisional research finalists (H through 10.7 kHz established under ideal-source conditions; V/spectral and >=11.6 kHz
+  source dependence open). Checkpoint: `docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/08_SENIOR_CYCLE_CHECKPOINT_2026-12-01.md`.
+- **WP0 correction (blocking for earlier claims):** c2's "alpha bracket" was an independent builder rebuild (10580 vs
+  10586 nodes), so it was never a valid node-wise superposition; 07 handoff row 25 is corrected. Rule: bracket by copying
+  the solved config and changing only `solve.source_profile_alpha`. Alpha +1 is a ~3.5x stress (a01 ~ 0.70), not the
+  a01 = 0.2 standard bracket. m = 0.432403 re-fitted on the Track C mesh (linearity 0.00045 dB); m belongs to the 36 mm
+  source disc, not the horn.
+- **WP0 measured:** with the standard bracket, p65 4-8 kHz H 68.4-85.1 and 8-10.7 kHz H 78.3-86.1 are unchanged;
+  12.7-16 kHz spans 44.1-63.9 (+/-10 deg). The old "12.7-16 collapses to 35.8" was the stress case.
+- **WP1 measured (bracket drivers, ratios only):** the pinch raises normalised throat resistance 0.86 -> 1.55 at 1-2 kHz
+  (+2.4 dB output, 1.1 dB less drive) - a benefit - and lowers it 1.07 -> 0.90 at 2-4 kHz (-0.9 dB), detrended ripple
+  0.04 -> 0.21, phase -16 deg. 8-12.7 kHz Re(Z) is unchanged but output drops 2.6 dB, so that band is NOT a loading
+  effect. Absolute SPL/efficiency uncalibrated (assumed Sd); one measured driver impedance would retire the bracket.
+- **WP2 is the next task** (spec in 08 sec. 6): new versioned kernel + registered family, neutral parity, independent
+  waist depth / position / passage / downstream V expansion / diagonal policy, bracketed inverse maps. WP3 pre-registered
+  as 5-8 new solves (position pair, area-compensation pair, three D-1 policies, optional V expansion) with reused controls.
+- Tooling: `hf16k_compare.py` metric_version 2 (band completeness/censoring, interior-only axdip with a window ladder,
+  raw vs detrended Re(Z), null semantics, grid-intersection deltas); 8 tests pass.
+- GPU: `hf16k_wp0_b1` (2 solves) and `hf16k_wp1_c2dense` (1) done clean; the HF950 CMA lane held the lock 19:28-19:55 and
+  was waited for. No lock held now.
+
+## 2026-12-01 - Lane A (source/physical model): calibration scenarios, installed-asset identity, scenario sensitivity
+
+## 2026-12-01 - Lane B (metrics/DSP/study): crossover study v2, raw-primary metrics, superseding revision
+
+Scope: `hornlab_search/system/crossover_study.py`, `tests/system/test_crossover_study.py` (unchanged
+assertions), NEW `tests/system/test_crossover_metrics.py`, NEW
+`docs/evidence/horn_woofer_correction_2026-12-01/API_lane_b.md`. No git mutation, no GPU/mesher/solve,
+no production scoring or frozen-contract change. Historic reports in
+`system_runs/system/crossover_study_2026-11-30/` are byte-identical; v2 is written beside them as
+`crossover_study_v2_<candidate>.json/.md` with `metrics_schema: crossover_metrics_v2` and a
+`SUPERSEDES` header. Acceptance reproduced offline: P1 raw 21.763746 / masked 0.376672 dB, P3 raw
+14.261579 / masked 0.419827 dB, dedea434 refused (`XO_WINDOW_TOO_SPARSE` + `XO_WINDOW_NO_SAMPLE_NEAR_FC`,
+4 samples in window, common-band raw 6.449 dB), all three `admissible_rows: []`, `winner: null`.
+Branch LP slopes -22.747 (P1) / -22.944 (P3) dB/oct beside sum tilts +2.398 / +4.348 dB/oct: the v1
+"acoustic HP/LP" was the summed tilt.
+
+**Cross-lane request (parent owns `hornlab_search/system/score.py`; do not edit from this lane).**
+`score.flag_off_axis_cancellation` still carries the audited sign/selection defect (P0-7). Exact hunk,
+`score.py` after the `dips` loop:
+
+```python
+    dips: dict[str, float] = {}
+    for key in keys:
+        values = arrays[key][mask]
+        finite = values[np.isfinite(values)]
+        if finite.size == 0:
+            continue
+        dips[key] = float(on_level - np.min(finite))
+
+    worst_key = max(dips, key=lambda k: dips[k]) if dips else None
+```
+
+Proposed replacement (only if another caller needs it; Lane B no longer calls this function):
+
+```python
+    if int(np.count_nonzero(mask)) < 5:
+        return {"status": "SCREEN_ONLY", "axis": "crossover_physics",
+                "detail": "fewer than 5 stored samples in the crossover band; a sparse window "
+                          "can neither show nor exclude a narrow null",
+                "band_hz": band_hz, "worst_drop_db": 0.0, "worst_direction": None,
+                "on_axis_ripple_db": None, "dips": {}, "sparse": True,
+                "token": "NULL_DETECTOR_SPARSE_IN_WINDOW", "proves_absence": False}
+    dips: dict[str, float] = {}
+    for key in keys:
+        values = arrays[key][mask]
+        finite = values[np.isfinite(values)]
+        if finite.size == 0:
+            continue
+        # positive dB = dip below THAT direction's own crossover-band mean
+        dips[key] = float(max(0.0, float(np.mean(finite)) - float(np.min(finite))))
+
+    worst_key = max(dips, key=lambda k: dips[k]) if dips else None
+```
+
+Rationale: with its own band-mean-normalised off-axis curves and a negative `on_level`,
+`on_level - min` produced negative dips, so `max()` selected the SHALLOWEST direction. The recorded
+`crossover_study_case-dedea434.json` states `worst_direction: "v-30", worst_drop_db: -2.946` while
+`dips["v+30"] = -4.793` is deeper. `MAX_CANCEL_DEFICIT_DB`-style caps are not involved. Lane B's
+in-lane `_null_detector` fixes both the sign and the selection and states the convention on every
+result, so the v2 reports are correct without this change; the request is only so other callers of
+the production helper do not inherit the defect.
+
+GUI note (parent/GUI owner): the existing glob `system/crossover_study_*/crossover_study_*.json`
+already matches `crossover_study_v2_*.json`, so v1 and v2 reports will both be listed; the reader must
+key on `metrics_schema` (`crossover_metrics_v2` present/absent) and must not render
+`acoustic_slopes` as acoustic HP/LP or `directivity_step_db` as directivity. Field-by-field contract:
+`docs/evidence/horn_woofer_correction_2026-12-01/API_lane_b.md`.
+
+Implemented (only in `hornlab_search/system/calibration.py` + `tests/system/test_calibration_scenarios.py`, both mine):
+additive `CalibrationRecord.scenario` (omitted from `to_dict()` when None, so every legacy record keeps its
+exact payload and `calibration_id`  -  the 2026-11-30 replay still hashes `bb27f1ffcc8193c9`), `SCENARIO_SPECS`
+(RAW / GEOMETRY_NORMALIZED / SYNTHETIC_DRIVER_SCENARIO / REAL_DRIVER_INFORMED / MEASURED_VALIDATED /
+UNSPECIFIED), `scenario_spec`, `scenario_of`, `spl_policy_for`, `require_scenario_sum`, `check_scenario`,
+`unit_normalized_record`, `installed_asset_identity`, `require_installed_asset_matches`,
+`ScenarioEnvelope`, `scenario_sensitivity`. `apply_calibration` refusal behaviour is unchanged; it only adds
+`scenario` / `scenario_label` / `scenario_spl_policy` / `absolute_spl_allowed` to
+`physics_provenance["calibration"]`. 9 new hermetic tests; 37 pre-existing Lane A tests unchanged and passing.
+
+**Requested hunk (NOT applied: file is evidence-owned).** `docs/evidence/horn_woofer_system_2026-11-30/replay_calibration.py`
+hardcodes `HORN = runs/20261118T200653Z-screen-31495a/designs/9e02db06ecc3/response.npz` and synthetic
+Re=6 / Sd=44 cm2 / Mmd=2.5 g / Fs=500 Hz / Qms=4 / BL=16 Tm. Its demo record is a SYNTHETIC scenario, not a
+production default. Exact requested change in `_prepare`, after `record = CAL.driver_informed_record(...)`:
+```
+    record = CAL.driver_informed_record(..., scenario="SYNTHETIC_DRIVER_SCENARIO")
+    CAL.require_installed_asset_matches(
+        impedance_source={"design_hash": HORN.parent.name,
+                          "path": HORN_REL.as_posix(),
+                          "throat_area_m2": throat_area_m2(horn)},
+        response=response,
+        expected_identities={"source_geometry_hash": result.provenance.source_geometry_hash})
+```
+Consequence to decide deliberately: with today's artifacts that call REFUSES
+(`CALIBRATION_INSTALLED_ASSET_UNVERIFIED`, because the horn design dir and the installed case share no
+comparable identity key)  -  which is the correct outcome for a fixed path, but it turns the historical replay
+into a refusal. The parent/evidence owner must either (a) keep the replay as a labelled historical synthetic
+demo and print `assumptions["installed_asset_check"] = NOT_PERFORMED` (what
+`driver_informed_record(scenario=...)` already records when no identity is passed), or (b) add the real
+identity linkage first and then apply the hunk. Do not silently keep the fixed path as a production default.
+
+**Contract gap recorded (parent decision, no edit made):** nothing in a Boundary Lab case links the installed
+assembly to the horn whose standalone `z_throat` produced the driver transfer. `run/manifest.json` and
+`run/request.json` carry mesh paths/sq256 and `compiled-system.json` carries the horn source group
+(`boundary:horn:sd1d1001`), but no horn design hash, asset id or `StagePlanV1`-style linkage, and
+`contracts.SourceBasis` has no horn-identity field. So `require_installed_asset_matches` can only compare
+declared keys the caller supplies; a production call must pass the linkage from `StagePlanV1`
+(`horn_design_hash` / `horn_mesh_sha256` / `source_group` + `pose_geometry_id`). If a durable field is wanted,
+the minimal additive change is an optional `physics_provenance["installed_asset"]` mapping stamped by the BL
+reader/builder  -  `installed_asset_identity` already reads that key first. Owner: parent (contracts.py /
+bl_results.py); Lane A does not edit it.
+
+## 2026-12-01 - research-basis completion tranche: lane ownership and ID reservation (parent integrator)
+
+- Parent owns integration only; no git mutation authorized. Baseline verified live: HEAD cebf605b, branch hornfab-all-2026-11-18, 338 dirty paths at 2026-12-01 inspection; strict `literature doctor` exit 0, 25/25 bridge edges, counts 81 sources / 31 claims / 35 concepts / 15 metrics / 18 routes; live bench arm C 11/19 hit, 13/27 recall, 13/95 precision (moved from handoff's 12/19 / 14/27 after HF16k additions).
+- RESERVED claim IDs KH-032..KH-045 for this tranche. Do not reuse. Existing KH-017..KH-031, docs/knowledge/sources.yaml and docs/knowledge/vocabulary.yaml are HF16k-lane-owned: research-basis lanes must READ them only and coordinate corrections here, never overwrite.
+- Owned scopes this tranche: (a) bridge lane -> literature.py, EVIDENCE_BRIDGE.yaml, docs/knowledge/derived/DERIVED_CORRECTIONS.yaml, tests/test_research_literature.py; (b) independent evaluator -> tests/agent_bench/research_blind_v1.* only; (c) coverage lane -> docs/knowledge/metrics.yaml, research_routes.yaml, new claim files KH-032+. No shared files.
+- Known science issue for HF16k lane to reconcile: KH-018 prose says J0(kappa r) is zero on axis; J0(0)=1. First radial hard-wall zero is r/R≈0.6276 (2.4048/3.8317). Split math proposition from model choice and empirical outcome; do not assume the RHS code is wrong.
+- Skill wrapper gap: .agents/skills lacks hornlab-evidence, hornlab-gpu-job, hornlab-render, hornlab-directional-sculpt; descriptions belong to other lanes. Parent requests owners add wrappers; research-basis lane does not create them.
+
+- 2026-12-01 Lane A pointer (append-only): this lane's heading is `Lane A (source/physical model)`; a concurrent Lane B block landed between that heading and this lane's body, which begins at `Implemented (only in hornlab_search/system/calibration.py`. Both blocks are intact; nothing was moved or rewritten.
+
+
+## 2026-12-02 - Horn Explorer read-only preflight (append-only, no implementation)
+
+[- Scope: CPU-only read audit at HEAD cebf605; no tracked source edited, no solver/job/git mutation in the preflight pass. Packet in gitignored scratch/2026-12-01_horn_explorer_preflight/; committed summary docs/evidence/horn_explorer_preflight_2026-12-02/README.md, plus CONTINUITY/ISSUES/INDEX/CODE_MAP lines in this commit.]
+[- Owner decision needed: the DeepSeek prompt names HornFab_Horn_Explorer_Opus_Handoff_Cost_Aware_v3.md, which does not exist; the 2026-12-01 Senior Opus Horn Explorer handoff was used instead. Confirm the attachment.]
+[- Senior ruling needed before indexing: 94 run dirs contain the same design hash in both designs/ and verify/designs/ (349 occurrences); 10 V11 ledger hashes span both tiers with different physical_id and J (0636d3f22d5c screen J 3.7525 E2 vs verify J 3.6645 E1); sampled response NPZ digests differ. The handoff zero-collision statement is contradicted. Require explicit tier/artifact locators and ambiguity refusal; never dedup by design hash or catalog score_hash alone.]
+[- Existing code to reuse, do not rewrite: tools/analysis/catalog.py scan_root/records_for; objective/replay.py replay_record/replay_run_dir (designs/ first, verify/designs/ second, L998-1000); dataset/identity_v2.py + catalog_identity.py (score_hash is schema identity, not replay score_id); gui/study_designs.py observations pagination; bo/pareto.py nondominated; search/cma_me.py descriptors. No Explorer route exists. DatasetStore is recovery-writing (r+b) and must not be a reader.]
+[- Verified safe test output: tests/test_bo_pareto.py + tests/test_v11_evidence_ledger.py, 21 passed, exit 0. Other candidate tests unreviewed for side effects; none run. No full-suite claim.]
+## 2026-12-01 - science verification of KH-017..031 -> HF16k lane (exact coordinated corrections, parent did NOT edit claims)
+
+Independent read-only verification reproduced the numerical tables but found prose/scope defects. Owned files left untouched; please apply in your lane.
+
+- P0 KH-018 math (file line 94): "J0(kappa01 r), zero at axis, reversed sign at outer ring" is false. J0(0)=1 (maximum at axis); the (0,1) node is r/R=2.4048/3.8317=0.6276 and J0(3.8317)=-0.4028 at the wall. More importantly the SHIPPED WP16 RHS is not that eigenfunction: it uses J0_FIRST_ZERO=2.4048255576957728 (Dirichlet zero), so it is ~0 at the wall with no sign reversal (docs/archive/2026-10/CONE_SOURCE_MODEL_PLAN_2026-10-29.md:80; docs/evidence/hf16k_src_2026-12-01/analyze_wp2a.py:3-7). It projects 0.6967 onto the true (0,1) and carries 94.7% of zero-mean energy (independently reproduced). Correct prose: name the surrogate explicitly; do not call it a (0,1) mode. Table cut-ons 11.62/5.58/9.26/12.74 kHz and norms 0.162/0.119/0.068/0.046 reproduce exactly; the dB are POWER (10log10), pressure would be -19.1 dB - state this so it is never compared to SPL dB.
+- Scope: KH-018:3,9,79-86 "only plane + radial modes matter" conflicts with your own 01_RESEARCH_RECONCILIATION.md:42-43 (6188 says (0,1) AND (1,0) matter) and :49-50 (measured m>=1 asymmetry). KH-017:65 says azimuthal modes matter - resolve the tension. KH-018:104 "reliable to design 10-11.6 kHz" is piston-model-only. Nothing supports "angular modes irrelevant" in directional/asymmetric geometry.
+- KH-024: "monotonically falls" breaks at w/d 0.45 (screen-2: miss 8.4, Hmin 45.3). Make provisional; add trend holds down to ~0.55, reverses at 0.45. KH-024:19 and KH-025:10 mislabel alpha=+1 as "the Psi01 bracket": it is a ~3.5x stress (a01 ~ 0.70); standard bracket is a01=0.2 x 4 phases. KH-026:16 is correct.
+- KH-029:8-9 merges two arms: split "miss 7.5/5.7/4.7 (z 14-180)" from "spread 8.7 / 1.0 dB (vm12near, z 14-90); near-throat miss 6.6".
+- KH-030:11 "69.67 % Psi01" is a projection coefficient (0.6967, 94.7% of zero-mean energy), not a percentage of Psi01; :24 radius-free re-fit rule should be dropped. KH-031:17 band_hz [300,8000] excludes the 8-12.7 kHz sentence at :11 -> [300,12700] or move the sentence. KH-031 mixes dense (300-8000, rear 4, 2650 dof) and fine (4-16k, 10632 dof) runs: declare both identities. KH-028:11 "no better than (13.9)" is wrong - 10.1 is better. KH-019:77 "No measured HF-beamwidth data" contradicts :81-85 -> "no measured HF-beamwidth advantage". KH-022: "matches 0.378 within tolerance" is 0.359 vs 0.378 (5 %).
+- The five "dropped" refs are ALREADY in sources.yaml (MAKARSKI-61507 :177, AES-12743 :199, AES-12845 :218, BATIK-ROSSE :779, DIYAUDIO-ATH4-BLD :818) with dossier anchors in 01 and 06; nothing to restore. Two real source defects: sources.yaml:834 anchor #diyaudio-p545 does not exist (use #bld-params) and :180 year 2009 vs :191 year 2006.
+- PDFs verified: 3 files, SHA256 prefixes b1773f1f (6097, 9 pp), 38900886 (6188, 18 pp), eaf4f85f (thesis, 170 pp); page counts agree with sources.yaml.
+- Open scientific question for the solver lane, not a claims edit: should WP16 be re-run at 3.8317 instead of the 2.4048 Dirichlet surrogate? The surrogate under-weights the wall-negative lobe.

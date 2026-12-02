@@ -1,5 +1,14 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - Horn Explorer read-only preflight (audit, no implementation)
+
+- Status: `HEAD cebf605ba56fd241d6bff2aecaaeb66fc03fad1c`, branch `hornfab-all-2026-11-18`; GPU and CPU lane locks free, no running job. Point-in-time dirty tree 98 modified / 238 untracked (two more untracked appeared during the pass from concurrent lanes); HEAD and the modified set did not move. No solver, meshing, job, worktree, install or recovery action; no tracked source edited by the preflight.
+- Prompt attachment `HornFab_Horn_Explorer_Opus_Handoff_Cost_Aware_v3.md` does not exist under `C:/Users/hunte`; the 2026-12-01 Horn Explorer Senior Opus handoff (SHA256 `1129cd99…0386e`) was read in full and used. Owner confirmation remains open.
+- Inventory: GPU index 54,923 rows / 47,007 ok / 53,030 unique hashes (+2/+2 vs handoff); CPU index 1,887 / 1,733 / 1,886 unchanged. V11 ledger meta 514 configs, 10,883 raw -> 10,856 dedup, 1,804 s; 8,318 compatible replay, 1,677 no response, 839 incompatible, 22 unloadable; grades 55/6002/2261/2516/22 and parity 3566/4422/330 all confirmed.
+- Decisive correction: replay-tier collision is real. 1,203 screen and 131 verify run dirs; 56 cross-run hash intersections; of 108 run dirs with `verify/designs/`, 94 contain the same hash in both `designs/` and `verify/designs/` (349 occurrences); 10 ledger hashes span both tiers with different `physical_id` and J; sampled response NPZ digests differ across frequency grids, balloon grids and sometimes meshes. The handoff's zero-collision check is contradicted; Explorer must carry an explicit tier/artifact locator and refuse ambiguity.
+- Anchors and no route: exact source/test anchors recorded for catalog, replay, identities, GUI, metrics, ledger, QD, Pareto and BO. No Explorer-equivalent route exists; Elites is gate-audit-only. Proposed seam is a thin read-only adapter, never `DatasetStore`, with no solver import in the query path; no architecture chosen.
+- Tests: two reviewed CPU-only files ran clean (21 passed, exit 0): `tests/test_bo_pareto.py` and `tests/test_v11_evidence_ledger.py`. Other relevant tests proposed but not run because unreviewed for solver/subprocess/source-write side effects. No full-suite or performance claim.
+- Evidence: [preflight README](evidence/horn_explorer_preflight_2026-12-02/README.md); INDEX and CODE_MAP updated in this commit. Raw machine-readable packet remains in gitignored `scratch/2026-12-01_horn_explorer_preflight/`.
 
 ## 2026-12-01 - research basis: literature registry, retrieval layer and evidence-linked claims
 

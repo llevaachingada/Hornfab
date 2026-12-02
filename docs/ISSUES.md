@@ -1,5 +1,13 @@
 ﻿# ISSUES
 
+## 2026-12-02 - Horn Explorer preflight findings
+
+- DONE (read-only): source/test anchors for catalog ingestion, canonical replay, identities, GUI routes/components, metrics, ledger, QD, Pareto and BO; no Explorer-equivalent route exists; ledger counts, grades and parity confirmed; GPU index drift +2 rows/+2 ok recorded. Evidence: `docs/evidence/horn_explorer_preflight_2026-12-02/README.md`.
+- OPEN (owner): prompt names attachment `HornFab_Horn_Explorer_Opus_Handoff_Cost_Aware_v3.md`, which is absent under `C:/Users/hunte`; confirm the intended handoff before any architecture decision.
+- OPEN (architect/Opus, high risk): replay-tier ambiguity is real, not hypothetical — 94 run dirs hold the same design hash in both `designs/` and `verify/designs/`, 10 ledger hashes span both tiers with different `physical_id` and J, and sampled response NPZ digests differ. Define explicit tier/artifact locators and an ambiguity refusal before indexing; do not dedup by design hash alone.
+- OPEN (integrator): any Explorer seam must avoid the concurrently dirty `gui/server.py`, `app.js`, `jobs.py`, `bo/*`, `studies/*` and untracked field/woofer files; land new modules with minimal owner-reconciled route additions. Do not edit shared docs outside this commit's append-only lines.
+- OPEN (before WP1): no target-neutral read model or cached sufficient-statistics layer exists; `docs/knowledge/metrics.yaml` code anchors are partly imprecise (`offaxis_smooth_db` and `cd_omega_2pi` are output keys). Verify metric applicability and grid compatibility on real stored curves before any ranking claim.
+- DO NOT: present a screen observation as verified, merge on catalog `score_hash`, rank J across objective versions, instantiate recovery-writing `DatasetStore` as a reader, launch any solver or new campaign from a query path. No full-suite green or measured query performance was established by this audit.
 
 ## 2026-12-01 - research basis / literature layer gates
 

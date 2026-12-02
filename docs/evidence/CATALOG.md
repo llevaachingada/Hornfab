@@ -13,9 +13,17 @@ used.
 Companion catalogs: [research by topic](../research/README.md) ·
 [queue sources of truth](../queue/README.md).
 
+## Retrieval / Horn Explorer preflight
+
+- [docs/evidence/horn_explorer_preflight_2026-12-02/](horn_explorer_preflight_2026-12-02) — 2026-12-02 — read-only CPU audit: no Explorer route exists; 94 intra-run and 56 cross-run screen/verify design-hash collisions, 10 ledger hashes span both tiers; ledger counts confirmed, no code or solve.
+
 ## Acoustic integrity
 
 - [docs/evidence/throat_loading_coupling_2026-11-27/](throat_loading_coupling_2026-11-27) — 2026-11-27 — CPU-only release: bb_h policy mismatch (h065 study fail +0.0270 @ 896.28 Hz; v11/gate pass), loading/source contract, 18-driver registry, coupling pilot, policy audit, WP6 R0; no solve.
+
+## Horn + woofer system
+
+- [docs/evidence/horn_woofer_system_2026-11-30/](horn_woofer_system_2026-11-30) — 2026-11-30 — research-mode workflow: calibration adapter (quality `APPROXIMATION`, no compression-driver motor model), two staged `StagePlanV1` assemblies, crossover study on recorded two-channel cases; no solve, no GPU.
 
 ## CD backbone
 
@@ -80,6 +88,18 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 ## Sculpted / R-OSSE, ripple and HF
 
+- [docs/evidence/hf16k_wp1_loading_2026-12-01/](hf16k_wp1_loading_2026-12-01) — 2026-12-01 — WP1 loading consequences (bracket drivers, Nov-27 infrastructure): the pinch raises normalised throat resistance 0.86 -> 1.55 at 1-2 kHz (+2.4 dB output, 1.1 dB less drive) and lowers it 1.07 -> 0.90 at 2-4 kHz; 8-12.7 kHz is unchanged in Re(Z) but 2.6 dB lower in output, so that band is not a loading effect.
+- [docs/evidence/hf16k_wp0_bracket_2026-12-01/](hf16k_wp0_bracket_2026-12-01) — 2026-12-01 — WP0 bracket replay: node-identity audit (c2's alpha pair is cross-mesh and invalid for superposition), m re-fit 0.432403 on the Track C mesh, four-phase a01 = 0.2/0.5/1.0 brackets. 4-10.7 kHz moves < 1.1 deg; 12.7-16 kHz +/-10 deg at a01 = 0.2 (the old 18 deg drop was the alpha +1 stress).
+- [docs/evidence/hf16k_fb_dense_2026-12-01/](hf16k_fb_dense_2026-12-01) — 2026-12-01 — Full-band 300-8000 Hz dense check of the Track C lead vs the neutral body: directivity does not regress below 4 kHz, throat-impedance ripple rises 0.30 -> 0.53 and the 2-3.2 kHz Re(Z) drops.
+- [docs/evidence/hf16k_trackC_2026-12-01/](hf16k_trackC_2026-12-01) — 2026-12-01 — Lead Track C body: native pinch w/d 0.65 at z 55.5 + H flare-onset delay 25 mm; 4-16 kHz H corridor miss 2.5 deg, 8-12.7 miss 0.2; Psi01 bracket bounds the robust claim at 10.7 kHz; depth saturates, early waist reintroduces the 9.5-12 kHz structure.
+- [docs/evidence/hf16k_trackD_2026-12-01/](hf16k_trackD_2026-12-01) — 2026-12-01 — Entry tangent has no CD authority: the t22/t29 widening was a flat-source wavefront artefact; matched cap removes the bump, the -2.8 dB axis dip and the DI step (KH-028). Track D closed.
+- [docs/evidence/hf16k_trackA_2026-12-01/](hf16k_trackA_2026-12-01) — 2026-12-01 — V-entry dose dV -6/-9/-12 monotone (-7.5/-5.7/-4.7 deg H miss); near-throat support (z 14-90) is clean (1.0 dB dip, V flat); H+V matched slowing gives no gain (plane asymmetry is the knob). FAV-001 V5gd X-section acoustics.
+- [docs/evidence/hf16k_trackb_screen_2026-12-01/](hf16k_trackb_screen_2026-12-01) — 2026-12-01 — Aperture law: 12.7-16 kHz H miss 24 -> 3.9 deg as realised w/d falls; deep pinch creates a 9.5-12 kHz V cross-plane event (KH-025). Screen 2: aspect/exponent/V-rate do not remove it, w/d 0.45 regresses, position arms failed at mesh.
+- [docs/evidence/hf16k_section_diag_law_2026-12-01/](hf16k_section_diag_law_2026-12-01) — 2026-12-01 — Section rules as diagnostics: V5g refused 32/32 for a shoulder-lobe rule, V5gd builds 32/32 as real X sections. Acoustic answer: the X sections are not free (case 8 worst on every structure metric).
+- [docs/evidence/hf16k_trackb_feasibility_2026-12-01/](hf16k_trackb_feasibility_2026-12-01) — 2026-12-01 — CPU map of the native-pinch family: 80x50 reachable for pinch 15-30 deg with a cliff; entry length erases an overlapping waist; azimuth exponent has no authority on w/d; every pinch adds a diagonal shoulder.
+- [docs/evidence/hf16k_entry_2026-12-01/](hf16k_entry_2026-12-01) — 2026-12-01 — Entry-rate sign test (dV +/-6/+/-12): odd and ~linear in dV, strong cross-plane authority, no neck mode.
+- [docs/evidence/hf16k_src_2026-12-01/](hf16k_src_2026-12-01) — 2026-12-01 — WP2a Psi01 source bracket: event onset geometric, H at 12-16 kHz partly excitation-dependent (KH-017/KH-018).
+- [docs/evidence/hf16k_symplane_mesh_2026-12-01/](hf16k_symplane_mesh_2026-12-01) — 2026-12-01 — Three of six Track B screen-2 configs fail at mesh with a non-sliver triangle in the y=0 symmetry plane; a dry-run does not catch it.
 - [docs/evidence/sculpted_xo900_v11_2026-11-21/](sculpted_xo900_v11_2026-11-21) — 2026-11-21 — R3 best J 2.694; R2 3.106; controls 2.9-3.4; single-seed matched comparison, 7/7 queue complete.
 - [docs/evidence/sculpted_meridians_2026-11-20/](sculpted_meridians_2026-11-20) — 2026-11-20 — Nine derivatives plus two byte-matched controls; geometry checkpoint only; no acoustic ranking claimed.
 - [docs/evidence/ripple_program_2026-11-20/](ripple_program_2026-11-20) — 2026-11-20 — Not redundant across 748 runs; source.cap inert on grid path; HF width cannot widen inside envelope.
@@ -297,3 +317,4 @@ Companion catalogs: [research by topic](../research/README.md) ·
 - [docs/queue/klangfilm_ellipse_throat.png](../queue/klangfilm_ellipse_throat.png) — undated — committed queue-support image (seed/render sheet), not a config
 - [docs/queue/klangfilm_ellipse_renders.png](../queue/klangfilm_ellipse_renders.png) — undated — committed queue-support image (seed/render sheet), not a config
 - [docs/queue/klangfilm_ellipse_bend.png](../queue/klangfilm_ellipse_bend.png) — undated — committed queue-support image (seed/render sheet), not a config
+- [docs/evidence/hw_gui_integration_2026-12-01/](hw_gui_integration_2026-12-01/README.md) — 2026-12-01 — horn+woofer GUI integration pass: acceptance matrix, 21-page walk report, 30 route×width×theme browser combinations, 54 screenshots
