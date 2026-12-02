@@ -1,0 +1,27 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-01.
+name: FaitalPRO 10RS430
+kind: cone
+re_ohm: 6.8
+le_mh: 0.78
+bl_tm: 18
+sd_cm2: 344
+xmax_mm: 13.57
+p_aes_w: 400
+fs_hz: 32
+qms: 10
+mms_g: 69
+vas_l: 59.2
+cutout_mm: 230
+depth_mm: 136
+frame_od_mm: 261
+sens_db_2v83: 91
+source: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=151040095
+notes: Manufacturer source reviewed 2026-12-01. Published 1 W/1 m (8 ohm nominal equivalent
+  to 2.83 V); Qes 0.29 Qts 0.28; range 30-2500 Hz; aluminum demodulation ring; Xmax
+  winding-gap formula includes gap/3; flange/gasket 17 mm, bolt circle 246 mm, occupied
+  volume 2 L. Bass-first active two-way comparator; lower sensitivity; upper-midrange
+  distortion and polar verification needed. Cone depth, surround width, dust-cap diameter
+  and mounting depth remain unverified; installed-tier geometry incomplete.
+mmd_g: 61.8
+cms_mm_per_n: 0.36
+rms_kg_s: 1.4

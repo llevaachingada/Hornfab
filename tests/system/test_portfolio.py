@@ -187,3 +187,34 @@ def test_cuts_beamwidth_by_xo_matches_the_expected_width(tmp_path: Path) -> None
     expected = 53.6 * math.sqrt(2.0 * math.log(2.0))
     for value in by_xo.values():
         assert value is not None and value == pytest.approx(expected, rel=0.02)
+
+
+
+def test_cut_diagnostic_uses_actual_angles_and_refuses_censored_or_out_of_band(tmp_path):
+    f = np.array([700., 1000., 1300.])
+    h = np.array([-90., -60., -23., 0., 12., 31., 60., 90.])
+    v = np.array([-90., -40., -10., 0., 20., 50., 90.])
+    hp = np.tile(np.exp(-.5*(np.radians(h)/.45)**2), (3,1))
+    vp = np.tile(np.exp(-.5*(np.radians(v)/.60)**2), (3,1))
+    vp[1] = 1.
+    path = tmp_path / "asymmetric_sampling.npz"
+    np.savez(path, freqs_hz=f, h_angles_deg=h, v_angles_deg=v,
+             spl_h_db=20*np.log10(hp), spl_v_db=20*np.log10(vp),
+             p_h=canonical_to_accel(hp.astype(complex), f),
+             p_v=canonical_to_accel(vp.astype(complex), f),
+             meta=np.array(json.dumps({"distance_m": 2.0})))
+    asset = C.HornAsset(asset_id="actual_angles", design_hash="d", response_path=str(path),
+                        mesh_path=None, geometry=C.GeometryMetadata(family="OSSE"),
+                        available_fields=frozenset({"p_h","p_v","spl_h_db","spl_v_db","freqs_hz"}),
+                        quality="MAGNITUDE_ONLY", freqs_hz=tuple(f), source_basis=None)
+    from hornlab_search.metrics.polar import beamwidth_deg
+    from hornlab_search.system.optimize import horn_cut_widths_by_xo
+    widths = horn_cut_widths_by_xo(asset, (600.,700.,900.,1000.,1300.,1400.))
+    assert widths["H"][700.] == pytest.approx(beamwidth_deg(h,20*np.log10(hp[0]))[0])
+    assert widths["V"][700.] == pytest.approx(beamwidth_deg(v,20*np.log10(vp[0]))[0])
+    assert widths["V"][900.] is None and widths["V"][1000.] is None
+    assert widths["H"][600.] is None and widths["V"][1400.] is None
+    alternate = portfolio.cuts_beamwidth_by_xo(horn_import.convert_asset(asset, mode="cuts"),
+                                               (700.,1000.,1400.))
+    assert alternate[700.] == pytest.approx(max(widths["H"][700.],widths["V"][700.])/2)
+    assert alternate[1000.] is None and alternate[1400.] is None

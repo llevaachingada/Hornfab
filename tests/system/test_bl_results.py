@@ -11,6 +11,7 @@ import hashlib
 import json
 import shutil
 import sys
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable
 
@@ -237,6 +238,91 @@ def test_unknown_port_kind_is_refused(tmp_path: Path) -> None:
 
 
 # --------------------------------------------------------------------------- independence guard
+
+def test_shared_sensitivity_reference_guard_is_value_level() -> None:
+    """The BL reader guard and the combiner share one value-checked frame comparison."""
+    result = R.read_bl_headless_result(FIXTURE)
+    assert result.assert_shared_sensitivity_reference("observation:horizontal-polar") == \
+        "normal_velocity_mps"
+    fields = result.fields_for("observation:horizontal-polar")
+    assert R.require_shared_sensitivity_reference(fields) == "normal_velocity_mps"
+
+    # A field declared at another distance/origin is a different field, even with the same units.
+    shifted = replace(fields[1], basis=replace(fields[1].basis, distance_m=3.0))
+    with pytest.raises(C.IncompatibleBasis, match="distance"):
+        R.require_shared_sensitivity_reference((fields[0], shifted))
+    moved = replace(fields[1], basis=replace(fields[1].basis, origin_xyz_m=(0.0, 0.0, 0.5)))
+    with pytest.raises(C.IncompatibleBasis, match="origin"):
+        R.require_shared_sensitivity_reference((fields[0], moved))
+    # ... the same-domain pair still passes, so the real case is not refused by the fix.
+    assert R.require_shared_sensitivity_reference((fields[0], fields[1])) == "normal_velocity_mps"
+
+
+def test_voltage_reference_diagnostic_is_surfaced_and_never_averaged(tmp_path: Path) -> None:
+    """BL records the voltage-port reference it drove; the reader surfaces it, or says why not."""
+    pristine = R.read_bl_headless_result(FIXTURE)
+    assert pristine.data_quality["transducer_reference_voltage_v"] is None
+    assert pristine.data_quality["transducer_reference_voltage_v_status"] == "absent"
+    assert pristine.data_quality["transducer_reference_voltage_v_by_frequency"] == [None, None]
+    assert pristine.data_quality["transducer_reference_voltage_v_source"] is None
+
+    root = _copy(tmp_path)
+    for index in (0, 1):
+        path = root / "frequencies" / f"{index:06d}.json"
+        payload = _json(path)
+        payload.setdefault("diagnostics", {})["transducer_reference_voltage_v"] = 2.83
+        _write_json(path, payload)
+    consistent = R.read_bl_headless_result(root)
+    assert consistent.data_quality["transducer_reference_voltage_v"] == pytest.approx(2.83)
+    assert consistent.data_quality["transducer_reference_voltage_v_status"] == "consistent"
+    assert consistent.data_quality["transducer_reference_voltage_v_by_frequency"] == [2.83, 2.83]
+    assert "transducer_reference_voltage_v" in \
+        consistent.data_quality["transducer_reference_voltage_v_source"]
+
+    def _set_mixed(root_path: Path) -> None:
+        for index, value in ((0, 2.83), (1, 4.0)):
+            path = root_path / "frequencies" / f"{index:06d}.json"
+            payload = _json(path)
+            payload.setdefault("diagnostics", {})["transducer_reference_voltage_v"] = value
+            _write_json(path, payload)
+
+    mixed = tmp_path / "mixed"
+    shutil.copytree(FIXTURE, mixed)
+    _set_mixed(mixed)
+    inconsistent = R.read_bl_headless_result(mixed)
+    assert inconsistent.data_quality["transducer_reference_voltage_v"] is None
+    assert inconsistent.data_quality["transducer_reference_voltage_v_status"] == "inconsistent"
+    assert inconsistent.data_quality["transducer_reference_voltage_v_by_frequency"] == [2.83, 4.0]
+    assert any("differs across frequencies" in note for note in inconsistent.provenance.notes)
+
+    invalid = tmp_path / "invalid"
+    shutil.copytree(FIXTURE, invalid)
+    path = invalid / "frequencies" / "000000.json"
+    payload = _json(path)
+    payload.setdefault("diagnostics", {})["transducer_reference_voltage_v"] = 0.0
+    _write_json(path, payload)
+    with pytest.raises(C.DataQualityError, match="transducer_reference_voltage_v"):
+        R.read_bl_headless_result(invalid)
+
+
+REAL_CASE = (Path(__file__).resolve().parents[2] / "system_runs" / "system"
+             / "hf_overhang_2026-11-22" / "20261122T212531Z-assembly-21700-98b4310e" / "run")
+
+
+@pytest.mark.skipif(not REAL_CASE.is_dir(),
+                    reason="untracked real BL case system_runs/... is not in this checkout")
+def test_real_case_surfaced_voltage_reference_matches_the_raw_bl_json() -> None:
+    result = R.read_bl_headless_result(REAL_CASE)
+    raw = []
+    for index in range(result.frequencies_hz.size):
+        payload = _json(REAL_CASE / "frequencies" / f"{index:06d}.json")
+        raw.append(float(payload["diagnostics"]["transducer_reference_voltage_v"]))
+    assert result.data_quality["transducer_reference_voltage_v_status"] == "consistent"
+    assert result.data_quality["transducer_reference_voltage_v"] == pytest.approx(raw[0])
+    assert result.data_quality["transducer_reference_voltage_v_by_frequency"] == raw
+    assert set(result.data_quality["per_input_by_excitation"].values()) == {
+        "V_rms", "normal_velocity_mps"}
+
 
 def test_per_excitation_independence_is_structural_and_documented() -> None:
     result = R.read_bl_headless_result(FIXTURE)

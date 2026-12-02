@@ -1,5 +1,10 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass: system/GUI
+
+- DONE: remaining system/GUI/field files committed; 245 targeted tests pass, 5 real-Boundary-Lab tests environment-gated (`HORNLAB_BL_REAL_TESTS=1`) and unchanged.
+- OPEN (owner): real Boundary Lab validation of the staged system packets is not part of this offline cleanup; run it in the owning lane before treating `APPROXIMATION` calibration as measured.
+- NOTE: GUI backend/static JS interface drift was reviewed with the tree as committed; no new dependency was introduced.
 ## 2026-12-02 - integration pass: clean-checkout imports
 
 - DONE: missing imported module and five test files committed; 68 targeted tests pass; duplicate root-level log archives removed after hash verification.

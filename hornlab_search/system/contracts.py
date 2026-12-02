@@ -34,7 +34,8 @@ import hashlib
 import json
 import math
 from dataclasses import asdict, dataclass, field
-from typing import Any, Literal, Mapping, cast
+from itertools import combinations
+from typing import Any, Literal, Mapping, Sequence, cast
 
 import numpy as np
 
@@ -44,7 +45,8 @@ __all__ = [
     "SCHEMA_VERSION", "TIME_CONVENTION", "SYSTEM_OBJECTIVE_VERSION",
     "AssetQuality", "Fidelity", "SystemMode", "SpecFidelity", "StatusToken",
     "PhaseUnavailable", "IncompatibleBasis", "SchemaError", "DataQualityError",
-    "SourceBasis", "GeometryMetadata", "HornAsset",
+    "FRAME_DISTANCE_TOL_M", "FRAME_ORIGIN_TOL_M",
+    "SourceBasis", "require_compatible_bases", "GeometryMetadata", "HornAsset",
     "DriverGeometry", "WooferDriver",
     "VentedBoxRanges", "BoxPoint", "AssemblyRanges", "AssemblyPoint",
     "DspRanges", "DspPoint", "SystemTargets", "HornRef", "WooferRef",
@@ -115,6 +117,12 @@ def require(condition: bool, message: str, error: type[Exception] = ValueError) 
 
 # --------------------------------------------------------------------------- source basis
 
+#: Absolute tolerance for comparing two declared observation distances (metres).
+FRAME_DISTANCE_TOL_M = 1e-9
+#: Absolute tolerance for comparing two declared observation origins (metres).
+FRAME_ORIGIN_TOL_M = 1e-9
+
+
 @dataclass(frozen=True)
 class SourceBasis:
     """The normalisation/frame declaration of a complex acoustic field.
@@ -150,10 +158,14 @@ class SourceBasis:
     def compatible_for_sum_with(self, other: "SourceBasis") -> tuple[bool, str]:
         """Whether two independent-source fields may be coherently summed as stored.
 
-        Equality is required in time convention, quantity and per-input normalisation.
-        Distances/origins may differ ONLY if a geometric phase/spatial factor is explicitly
-        applied by the combiner; returning False here is the conservative default whenever the
-        field metadata does not prove a single shared observation frame.
+        Equality is required in time convention, quantity and per-input normalisation, in the
+        **declared observation frame by value** (``distance_m``, ``origin_xyz_m`` within
+        :data:`FRAME_ORIGIN_TOL_M`, ``angular_frame``) and in the source-geometry identity.
+        Declaring a distance/origin is not enough: two fields sampled at 1 m and at 2 m, or in two
+        different origins, are different fields and are refused. Distances/origins may differ ONLY
+        if a geometric phase/spatial factor is explicitly applied by the combiner; returning False
+        here is the conservative default whenever the field metadata does not prove a single
+        shared observation frame.
         """
         if self.time_convention != other.time_convention:
             return False, f"time convention {self.time_convention!r} vs {other.time_convention!r}"
@@ -163,13 +175,46 @@ class SourceBasis:
             return False, f"per_input {self.per_input!r} vs {other.per_input!r}"
         if self.distance_m is None or other.distance_m is None:
             return False, "missing distance declaration on at least one field"
+        if abs(float(self.distance_m) - float(other.distance_m)) > FRAME_DISTANCE_TOL_M:
+            return False, (f"observation distance {self.distance_m!r} m vs {other.distance_m!r} m "
+                           "(a spatial/1/r factor is not applied by the combiner)")
         if self.angular_frame != other.angular_frame:
             return False, f"angular frame {self.angular_frame!r} vs {other.angular_frame!r}"
         if not (self.origin_xyz_m and other.origin_xyz_m):
             return False, "observation origin not declared on both fields"
+        for axis, (a, b) in zip("xyz", zip(self.origin_xyz_m, other.origin_xyz_m)):
+            if abs(float(a) - float(b)) > FRAME_ORIGIN_TOL_M:
+                return False, (f"observation origin {tuple(self.origin_xyz_m)!r} vs "
+                               f"{tuple(other.origin_xyz_m)!r} ({axis} differs by "
+                               f"{abs(float(a) - float(b)):.3e} m)")
         if not (self.source_geometry_hash and other.source_geometry_hash):
             return False, "source geometry hash missing on at least one field"
+        if self.source_geometry_hash != other.source_geometry_hash:
+            return False, (f"source geometry {self.source_geometry_hash!r} vs "
+                           f"{other.source_geometry_hash!r}")
         return True, "declared compatible"
+
+
+def require_compatible_bases(bases: Mapping[str, SourceBasis],
+                             names: Sequence[str]) -> None:
+    """Raise :class:`IncompatibleBasis` unless every pair of ``names`` may be summed as stored.
+
+    The single guard shared by :mod:`hornlab_search.system.combine` (which sums the arrays) and
+    the Boundary Lab reader's sensitivity-reference check, so a value-level frame/identity
+    mismatch cannot pass one gate and fail another. Presence-only declarations never pass:
+    :meth:`SourceBasis.compatible_for_sum_with` compares the values.
+    """
+    for a, b in combinations([str(name) for name in names], 2):
+        try:
+            basis_a = bases[a]
+            basis_b = bases[b]
+        except KeyError as exc:
+            raise IncompatibleBasis(
+                f"excitation {exc.args[0]!r} has no SourceBasis; cannot prove a shared frame"
+            ) from None
+        ok, reason = basis_a.compatible_for_sum_with(basis_b)
+        if not ok:
+            raise IncompatibleBasis(f"cannot coherently sum {a!r} and {b!r}: {reason}")
 
 
 # --------------------------------------------------------------------------- horn asset

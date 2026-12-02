@@ -24,7 +24,7 @@ import yaml
 
 from . import data as D
 
-GPU_KINDS = {"run", "search", "campaign", "verify"}    # campaign dry-run tier is not a GPU job
+GPU_KINDS = {"run", "search", "campaign", "verify", "field-backfill"}    # campaign dry-run tier is not a GPU job
 TIERS = {"dry-run", "screen", "compare"}
 SEARCH_MODES = ("screen", "verify", "final", "finalist")  # cli.py's `search --mode` choices
 RESTART_MODES = ("ipop", "bipop", "off")               # cli.py's `search --restarts-mode`
@@ -263,10 +263,19 @@ class JobManager:
         a = a or {}
         brief = ["--brief", self._repo_file(a["brief"])] if a.get("brief") else []
         seed = ["--cma-seed", self._int(a["cma_seed"], 0, 2**31 - 1, "cma_seed")] if a.get("cma_seed") not in (None, "") else []
+        size_exception = ["--size-policy-exception", str(a["size_policy_exception"])] if a.get("size_policy_exception") else []
+        if kind == "field-backfill":
+            from .field_backfill import preflight
+            rid, design = str(a.get("run") or ""), str(a.get("design") or "")
+            try:
+                preflight(self.root,self.runs,rid,design)
+            except (ValueError,OSError,KeyError) as exc:
+                raise JobError(str(exc)) from exc
+            return ["--root",str(self.root),"--runs",str(self.runs),"--run",rid,"--design",design,"--execute"], True
         if kind == "dry-run":
             return ["run", "--config", self._repo_file(a.get("config")), "--dry-run", *brief], False
         if kind == "run":
-            argv = ["run", "--config", self._repo_file(a.get("config")), *brief, *seed]
+            argv = ["run", "--config", self._repo_file(a.get("config")), *brief, *seed, *size_exception]
             argv += self._backend_argv(a)
             return argv, True
         if kind == "search":
@@ -326,7 +335,7 @@ class JobManager:
                                        0, RESTARTS_MAX_CAP, "restarts_max")]
             elif rmax not in (None, ""):
                 raise JobError("restarts_max requires restarts_mode (ipop|bipop|off)")
-            argv = [*argv, *brief, *seed]
+            argv = [*argv, *brief, *seed, *size_exception]
             argv += self._backend_argv(a)
             return argv, True
         if kind == "campaign":
@@ -339,7 +348,7 @@ class JobManager:
                 raise JobError(f"tier must be one of {sorted(TIERS)}")
             if not brief:
                 raise JobError("campaign needs a brief")
-            return ["campaign", *brief, "--families", fams, "--tier", tier], tier != "dry-run"
+            return ["campaign", *brief, "--families", fams, "--tier", tier, *size_exception], tier != "dry-run"
         if kind == "export-step":
             return ["export-step", "--run", self._run_id(a.get("run")),
                     "--top", self._int(a.get("top", 3), 1, 10, "top")], False
@@ -501,6 +510,8 @@ class JobManager:
             return SNAPSHOT_ENTRY
         if kind == "research-snapshot":
             return RESEARCH_ENTRY
+        if kind == "field-backfill":
+            return "hornlab_search/gui/field_backfill.py"
         return self._bridge_entry(argv)
 
     def preview(self, kind: str, args: dict) -> dict:

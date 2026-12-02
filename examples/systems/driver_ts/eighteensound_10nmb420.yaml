@@ -1,0 +1,25 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-01.
+name: Eighteen Sound 10NMB420
+kind: cone
+re_ohm: 5
+le_mh: 0.37
+bl_tm: 14.5
+sd_cm2: 346
+xmax_mm: 4
+p_aes_w: 350
+fs_hz: 56
+qms: 5
+mms_g: 29.5
+vas_l: 40
+cutout_mm: 232
+depth_mm: 122
+frame_od_mm: 260
+sens_db_2v83: 99
+source: https://eighteensound.it/en/products/lf-driver/10-0/8/10nmb420
+notes: 'Manufacturer source reviewed 2026-12-01. Historical comparator: manufacturer
+  lists 10NW650 as alternative/current model. Published nominal/AES power (not program),
+  2.83 V sensitivity; Qes 0.26 Qts 0.25; range 65-5000 Hz; recommended 25 L / 70 Hz;
+  single demodulating ring; flange/gasket 11 mm, bolt circle 244 mm. Mmd/Cms/Rms unpublished;
+  loader derives Cms/Rms. Verify availability; short excursion favors subwoofer use.
+  Cone depth, surround width, dust-cap diameter and mounting depth remain unverified;
+  installed-tier geometry incomplete.'

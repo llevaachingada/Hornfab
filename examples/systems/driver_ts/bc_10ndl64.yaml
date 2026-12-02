@@ -1,0 +1,25 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-01.
+name: B&C 10NDL64
+kind: cone
+re_ohm: 5.7
+le_mh: 0.9
+bl_tm: 16.2
+sd_cm2: 320
+xmax_mm: 6
+p_aes_w: 250
+fs_hz: 56
+qms: 3.4
+mms_g: 37
+vas_l: 31
+cutout_mm: 230
+depth_mm: 113
+frame_od_mm: 261
+sens_db_2v83: 97
+source: https://www.bcspeakers.com/en/products/lf-driver/10/8/10NDL64
+notes: Manufacturer source reviewed 2026-12-01. Published nominal power in p_aes_w
+  (not program rating), nominal 8-ohm sensitivity; Qes 0.29 Qts 0.26; range 50-3000
+  Hz; recommended 26 L / 62 Hz; flange/gasket 13 mm, bolt circle 245 mm, occupied
+  volume 1.5 L. Mmd, Cms and Rms unpublished on page; loader derives Cms/Rms from
+  Vas/Qms. Xmax manufacturer definition, not matched Klippel displacement. Sub-supported
+  baseline. Cone depth, surround width, dust-cap diameter and mounting depth remain
+  unverified; installed-tier geometry incomplete.

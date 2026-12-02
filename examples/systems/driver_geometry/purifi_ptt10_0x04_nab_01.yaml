@@ -1,0 +1,8 @@
+# Additive sourced system comparator; 2026-12-01. See power and impedance conventions in notes.
+driver_id: purifi_ptt10_0x04_nab_01
+measured_by: manufacturer
+cutout_mm: 242
+frame_od_mm: 269
+depth_mm: 145
+sourced_from:
+- https://ptt.purifi-audio.com/shop/ptt10-0x04-nab-01-ptt10-0x04-nab-01-2043

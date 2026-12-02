@@ -1,0 +1,28 @@
+# Additive sourced system comparator; 2026-12-01. See power and impedance conventions in notes.
+name: PURIFI PTT10.0X08-NAB-01 (8 ohm)
+kind: cone
+re_ohm: 6.4
+le_mh: 1.06
+bl_tm: 15.7
+sd_cm2: 360
+xmax_mm: 14.75
+p_aes_w: 135
+fs_hz: 22
+qms: 6.1
+mms_g: 118
+vas_l: 81
+cutout_mm: 242
+depth_mm: 145
+frame_od_mm: 269
+sens_db_2v83: 84.2
+source: https://purifi-audio.com/shop/ptt10-0x08-nab-01-ptt10-0x08-nab-01-2566
+notes: Manufacturer source reviewed 2026-12-01. 8 ohm nominal. Live product page publishes
+  135 W rated noise power 100 h, mapped conservatively to p_aes_w, NOT AES equivalent;
+  earlier PDF had TBD, 450 W long-term maximum not used. 2.83 V sensitivity 84.2 dB,
+  1 W 83.9 dB. Xlin +/-14.75 mm (not mechanical +/-25 mm). Qes .42 Qts .40; 1.4 L
+  displaced; bolt circle 257.5 mm. CAD and FRD downloads available. Low-distortion
+  deep-bass reference, substantial efficiency trade-off. Installed-tier cone geometry
+  incomplete; no acoustic response imported.
+cms_mm_per_n: 0.44
+rms_kg_s: 2.69
+motor_od_mm: 140

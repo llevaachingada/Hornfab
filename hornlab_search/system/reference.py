@@ -75,6 +75,9 @@ __all__ = [
     "ReferenceSolveResult",
     "ReferenceValidation",
     "REFERENCE_EXPECTED_PORT_IDS",
+    "SUM_BASIS_NOMINAL",
+    "SUM_BASIS_SHARED",
+    "require_shared_sensitivity",
     "REFERENCE_TOKENS",
     "assert_graph",
     "build_solve_argv",
@@ -122,6 +125,7 @@ REFERENCE_TOKENS: tuple[str, ...] = (
     "GRAPH_MESH_SCALE",
     "GRAPH_SOLVE_KIND",
     "REFERENCE_REPORT_DOMAIN",
+    "REFERENCE_SUM_NOT_PHYSICAL",
 )
 
 _PREPARE_RECORD = "reference_prepare.json"
@@ -444,8 +448,19 @@ def prepare(
 
     root_value = pick("root", root)
     if root_value is None:
-        raise ReferenceError("REFERENCE_BL_ROOT_MISSING", "no Boundary Lab root supplied")
-    bl_root = _coerce_root(root_value)
+        # The CLI documents ``--root`` as "default: probe": an unspecified root means "locate a
+        # verified Boundary Lab the same read-only way every other entry point does", not "refuse".
+        # Refuse only when the probe really cannot find one.
+        probed = probe_boundarylab()
+        if probed.verified_root is None:
+            raise ReferenceError(
+                "REFERENCE_BL_ROOT_MISSING",
+                "no Boundary Lab root was supplied and the default probe found none; "
+                f"probe status {probed.status}",
+            )
+        bl_root = probed.verified_root
+    else:
+        bl_root = _coerce_root(root_value)
     if not bl_root.verified:
         raise BLCapabilityError((f"BLRoot at {bl_root.path} is not verified: "
                                  + " | ".join(bl_root.missing),))
@@ -1211,6 +1226,13 @@ def dsp_preset_columns(xo_hz: Sequence[float] = DSP_XO_HZ) -> tuple[PresetColumn
     return tuple(columns)
 
 
+#: Sum-basis labels. Only ``SUM_BASIS_SHARED`` is a physical coherent sum; the nominal label
+#: records the historical linear algebra evaluated with every channel at 1 unit of its own
+#: declared reference and is never a sensitivity, SPL or ranking input.
+SUM_BASIS_SHARED = "shared_sensitivity_reference"
+SUM_BASIS_NOMINAL = "nominal_per_input_sum"
+
+
 @dataclass(frozen=True)
 class PresetSum:
     """Coherent (nominal per-input) total for one domain and one DSP preset."""
@@ -1223,8 +1245,37 @@ class PresetSum:
     shared_sensitivity_reference: bool
     refusal_reason: str | None
 
+    @property
+    def basis_label(self) -> str:
+        """Machine-readable sum basis; only the shared label is physically comparable."""
+        return SUM_BASIS_SHARED if self.shared_sensitivity_reference else SUM_BASIS_NOMINAL
+
+    @property
+    def usable_as_physical(self) -> bool:
+        """False for every nominal per-input sum (never an SPL, sensitivity or ranking input)."""
+        return bool(self.shared_sensitivity_reference)
+
     def max_abs_pa(self) -> float:
         return float(np.max(np.abs(self.total_pa))) if self.total_pa.size else 0.0
+
+
+def require_shared_sensitivity(total: PresetSum) -> PresetSum:
+    """Pass a physical coherent sum through; refuse a nominal per-input sum by name.
+
+    Calibrated paths (a validated driver-informed transfer, or any ranking) call this so a
+    nominal fallback cannot be silently promoted to SPL. The historical nominal table stays
+    readable for provenance; it simply cannot enter a calibrated output or a score.
+    """
+    if not total.usable_as_physical:
+        raise ReferenceError(
+            "REFERENCE_SUM_NOT_PHYSICAL",
+            f"preset {total.preset!r} on domain {total.domain_id!r} is a "
+            f"{SUM_BASIS_NOMINAL} (channels at their own declared references: "
+            f"{dict(total.per_input_by_excitation)}); it is not a physical combined response "
+            f"and may not enter a calibrated output, SPL claim or ranking. Refusal recorded: "
+            f"{total.refusal_reason}",
+        )
+    return total
 
 
 def _fidelity_for(result: R.BLHeadlessResult) -> str:
@@ -1357,6 +1408,14 @@ class ReferenceReport:
                 preset: {domain: _encode(sums.total_pa) for domain, sums in by_domain.items()}
                 for preset, by_domain in self.sums.items()
             },
+            "sum_basis": {
+                preset: {domain: sums.basis_label for domain, sums in by_domain.items()}
+                for preset, by_domain in self.sums.items()
+            },
+            "sum_usable_as_physical": {
+                preset: {domain: sums.usable_as_physical for domain, sums in by_domain.items()}
+                for preset, by_domain in self.sums.items()
+            },
             "vertical_lobing": self.vertical_lobing,
             "markdown": self.markdown,
         }
@@ -1450,6 +1509,13 @@ def _render_report(result: R.BLHeadlessResult,
                  "\"what pressure results when the woofer sees its declared 2.83 V reference and "
                  "the horn sees its declared 1 m/s reference, through this analog DSP\". They do "
                  "not answer which channel is louder for the same electrical or acoustic input.")
+    _nominal_count = sum(
+        1 for _preset, by_domain in sums.items()
+        for _domain, total in by_domain.items() if not total.usable_as_physical)
+    lines.append(f"- Machine-readable sum basis: `{SUM_BASIS_NOMINAL}` for {_nominal_count} "
+                 f"preset/domain sums; `sum_usable_as_physical` is false for those. A nominal "
+                 "sum is excluded from calibrated outputs, SPL claims and ranking by "
+                 "`require_shared_sensitivity`. Historical labels are retained for provenance.")
     per_input_text = ", ".join(f"`{name}` = `{per_input}`"
                                for name, per_input in result.data_quality
                                .get("per_input_by_excitation", {}).items())

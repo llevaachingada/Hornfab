@@ -97,6 +97,8 @@ class App:
         self._study_runs_lock = threading.Lock()
         self._study_solve_jobs_by_root = {}
         self._study_solve_jobs_lock = threading.Lock()
+        from .field_bridge import FieldBridge
+        self.fields = FieldBridge(self.root, self.runs)
 
     def _studies(self):
         if self._study_service is None:
@@ -286,6 +288,25 @@ class App:
     def _get_uncoalesced(self, path: str, q: dict) -> object:
         parts = [unquote(p) for p in path.strip("/").split("/")[1:]]      # drop "api"
         head = parts[0] if parts else ""
+        if head == "acoustic-fields":
+            if parts == ["acoustic-fields", "catalog"]:
+                return self.fields.list(_q_str(q,"design","") or None)
+            if len(parts) == 3:
+                return self.fields.request(parts[1], parts[2], q)
+            raise FileNotFoundError(path)
+        if head == "explorer":
+            # Horn Explorer (read-only snapshot under runs/explorer; no solver import, no job).
+            # A `gen` query parameter pins EVERY route to one published generation; there is no
+            # silent fallback to CURRENT when that generation is gone (404 instead).
+            from ..explorer import query as EX
+            snap = EX.load_snapshot(self.root, generation=_q_str(q, "gen", "") or None)
+            if parts == ["explorer", "meta"]:
+                return EX.meta(snap)
+            if parts == ["explorer", "query"]:
+                return EX.run_query(snap, q)
+            if parts == ["explorer", "obs"]:
+                return EX.observation_detail(snap, _q_str(q, "key", ""))
+            raise FileNotFoundError(path)
         if head == "status":
             return self._annotate_night_studies(D.status(self.root, self.runs))
         if head == "lanes":
@@ -634,6 +655,11 @@ class App:
             from . import data_hw_study as STD
             files = [f for v in (q.get("files") or []) for f in str(v).split(",") if f]
             return STD.hw_study_compare(self.root, self.system_store, files)
+        if sub == "designs" and len(parts) == 1:
+            # Design-first rows for the workspace home: plain names, actual band, blocker, next
+            # action. Composes recorded artifacts only; no acoustics.
+            from . import data_hw_design as DESIGN
+            return DESIGN.hw_designs(self.root, self.system_store)
         if sub == "solve-request" and len(parts) == 1:
             # The exact request a locked solve would run: no solve, no authorization change.
             # Read-only: the same overlay `solve_argv`/the job writes, plus the identity and the
@@ -682,11 +708,6 @@ class App:
                     "server, and only when a solve is actually authorized and launched",
                 ],
             }
-        if sub == "designs" and len(parts) == 1:
-            # Design-first rows for the workspace home: plain names, actual band, blocker, next
-            # action. Composes recorded artifacts only; no acoustics.
-            from . import data_hw_design as DESIGN
-            return DESIGN.hw_designs(self.root, self.system_store)
         raise FileNotFoundError("/".join(["hw", *parts]))
 
     def _budget_hint(self, q: dict) -> dict:
@@ -864,12 +885,12 @@ class App:
             if head == "preview":                       # the exact command a launch would run (same validation)
                 kind = str(body.get("kind", ""))
                 args = body.get("args") or {}
-                if kind.startswith("hw-") or kind in ("overview-snapshot", "research-snapshot"):
+                if kind.startswith("hw-") or kind in ("overview-snapshot", "research-snapshot", "field-backfill"):
                     # These jobs run through a repo entry script, not the stock CLI; the preview
                     # must print the command that will really run (never a lie).
                     prev = self.jobs.preview(kind, args)
                     return {"command": prev["command"], "gpu": prev["gpu"], "entry": prev.get("entry"),
-                            "gpu_busy": None}
+                            "gpu_busy": self.jobs.gpu_busy() if prev["gpu"] else None}
                 argv, gpu = self.jobs.build_argv(kind, args)
                 from .jobs import _quote
                 return {"command": "hornlab-search " + " ".join(_quote(x) for x in argv), "gpu": gpu,
@@ -934,7 +955,13 @@ def make_handler(app: App, port: int):
                 return
             u = urlparse(self.path)
             try:
+                if u.path == "/acoustic-field-view":
+                    from .field_bridge import viewer_html
+                    trace = _q_str(parse_qs(u.query), "trace", "")
+                    return self._send(200, viewer_html(app.root, trace), "text/html; charset=utf-8")
                 if u.path.startswith("/api/"):
+                    if u.path.startswith("/api/acoustic-fields/") and self.headers.get("Sec-Fetch-Site") == "cross-site":
+                        return self._json(403, {"error": "cross-site field request refused"})
                     return self._json(200, app.get(u.path, parse_qs(u.query)))
                 if u.path.startswith("/runs/"):
                     return self._report(u.path)
@@ -1143,6 +1170,7 @@ def serve(root: Path, port: int = DEFAULT_PORT, open_browser: bool = True, runs:
         print("gui stopped")
     finally:
         httpd.server_close()
+        app.fields.close()
     return 0
 
 

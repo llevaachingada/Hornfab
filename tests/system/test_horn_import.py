@@ -260,3 +260,41 @@ def test_horn_balloon_beamwidth_screen_symmetry_and_slope() -> None:
     expected = sigma * np.sqrt(2.0 * math.log(2.0))
     np.testing.assert_allclose(bw, np.degrees(expected), rtol=0.03)
     assert bw[1] < bw[0], f"narrower lobe must read narrower: {bw}"
+
+
+
+def test_radius_interpolation_refuses_extrapolation_and_missing_brackets() -> None:
+    f = [700., 1000., 1300.]
+    assert optimize._bounded_radius_at(f, [60., 50., 40.], 600.) is None
+    assert optimize._bounded_radius_at(f, [60., 50., 40.], 1400.) is None
+    assert optimize._bounded_radius_at(f, [60., np.nan, 40.], 900.) is None
+    assert optimize._bounded_radius_at(f, [60., np.nan, 40.], 1300.) == 40.
+    assert optimize._bounded_radius_at(f, [60., 50., 40.], math.sqrt(700*1000)) == pytest.approx(55.)
+
+
+def test_balloon_radius_tracks_peak_at_each_frequency() -> None:
+    theta = np.radians(np.arange(-90., 91.))
+    dirs = np.stack([np.sin(theta), np.zeros_like(theta), np.cos(theta)], axis=1)
+    # Same lobe width, shifted 30 degrees at the second frequency.
+    p = np.exp(-.5 * ((theta[None, :] - np.radians([[0.], [30.]])) / .3)**2)
+    _, radii, _ = optimize.horn_balloon_beamwidth_screen(
+        _FakeConverted(np.array([700., 1300.]), dirs, p.astype(complex)))
+    assert radii[0] == pytest.approx(radii[1], abs=.1)
+
+
+def test_real_pair_screen_retains_local_match_despite_other_xo_warning(tmp_path, monkeypatch) -> None:
+    path = _write_synthetic_response(tmp_path)
+    asset = _asset_for(path, frozenset({"p_balloon", "p_h", "p_v", "spl_h_db",
+                                        "spl_v_db", "balloon_dirs", "freqs_hz"}))
+    monkeypatch.setattr(optimize, "horn_balloon_beamwidth_screen",
+                        lambda _: (np.array([700., 1000., 1300.]), np.array([30., 30., 45.]), "fixture"))
+    result = optimize.run_pilot(_spec(), asset=asset, limit_boxes=1)
+    row = result.rows[0]
+    screen = row["crossover_screen"]
+    assert screen["mismatch_flag"] is True
+    assert screen["radius_status_by_xo"][700.] == "PISTON_CROSSING_OUTSIDE_FRONT_HEMISPHERE"
+    assert 1300. in screen["radius_match_centers_hz"]
+    assert row["crossover_physics"] == "SCREEN"
+    assert screen["shape_screen"] is not None
+    assert set(screen["shape_screen"]["candidates"][0]["planes"]) == {"H", "V"}
+    assert result.meta["screen_policy"] == optimize.POLAR_SCREEN_POLICY

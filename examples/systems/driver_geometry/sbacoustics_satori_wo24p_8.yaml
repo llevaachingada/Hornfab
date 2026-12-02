@@ -1,0 +1,9 @@
+# Additive sourced system comparator; 2026-12-01. See power and impedance conventions in notes.
+driver_id: sbacoustics_satori_wo24p_8
+measured_by: manufacturer
+cutout_mm: 209.3
+frame_od_mm: 242
+depth_mm: 131.4
+sourced_from:
+- https://sbacoustics.com/wp-content/uploads/2024/04/9.5in-SATORI-WO24P-8.pdf
+- https://www.rumoh.eu/speakers/woofer/woofer-9-inch/3330/sb-acoustics-satori-wo24p-8

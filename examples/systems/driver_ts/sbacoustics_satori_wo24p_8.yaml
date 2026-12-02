@@ -1,0 +1,28 @@
+# Additive sourced system comparator; 2026-12-01. See power and impedance conventions in notes.
+name: SB Acoustics Satori WO24P-8 (9.5 inch)
+kind: cone
+re_ohm: 5.8
+le_mh: 0.56
+bl_tm: 9.9
+sd_cm2: 255
+xmax_mm: 8.5
+p_aes_w: 90
+fs_hz: 24.5
+qms: 5.7
+mms_g: 44.5
+vas_l: 87.5
+cutout_mm: 209.3
+depth_mm: 131.4
+frame_od_mm: 242
+sens_db_2v83: 88
+source: https://sbacoustics.com/wp-content/uploads/2024/04/9.5in-SATORI-WO24P-8.pdf
+notes: Manufacturer source reviewed 2026-12-01. 8 ohm; 9.5-inch nominal, not a true
+  10-inch effective piston; linear coil travel 17 mm peak-to-peak converted to +/-8.5
+  mm; IEC 268-5 rated 90 W mapped conservatively to p_aes_w for model only, NOT AES-rated.
+  Qes .41 Qts .38. Outer frame 242 and total depth 131.4 from drawing; 209.3 mm mounting
+  diameter corroborated by retailer. 116.4 mm behind flange from drawing not promoted
+  to installed geometry. Dual shorting rings. Independent measurements https://hificompass.com/en/node/770
+  . Low-level home monitor reference; do not equate power protocol with pro drivers.
+  Installed-tier cone geometry incomplete; no acoustic response imported.
+cms_mm_per_n: 0.95
+rms_kg_s: 1.2

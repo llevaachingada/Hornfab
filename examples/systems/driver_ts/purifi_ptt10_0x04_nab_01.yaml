@@ -1,0 +1,29 @@
+# Additive sourced system comparator; 2026-12-01. See power and impedance conventions in notes.
+name: PURIFI PTT10.0X04-NAB-01 (4 ohm)
+kind: cone
+re_ohm: 3.9
+le_mh: 0.62
+bl_tm: 12.8
+sd_cm2: 360
+xmax_mm: 14.75
+p_aes_w: 135
+fs_hz: 24
+qms: 5.5
+mms_g: 98
+vas_l: 82
+cutout_mm: 242
+depth_mm: 145
+frame_od_mm: 269
+sens_db_2v83: 88
+source: https://ptt.purifi-audio.com/shop/ptt10-0x04-nab-01-ptt10-0x04-nab-01-2043
+notes: Manufacturer source reviewed 2026-12-01. 4 ohm nominal. 135 W rated noise power
+  100 h mapped conservatively to p_aes_w, NOT AES equivalent; 450 W long-term maximum
+  not used. Published 2.83 V sensitivity 88 dB, 1 W sensitivity 85.7 dB (not interchangeable).
+  Xlin +/-14.75 mm (not mechanical +/-25 mm). Qes .35 Qts .33; 1.4 L displaced; bolt
+  circle 257.5 mm. Manufacturer provides FRD and 3D CAD downloads. Independent 4-ohm
+  review https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+  . Low-distortion active reference, not an efficiency match to a compression driver.
+  Installed-tier cone geometry incomplete; no acoustic response imported.
+cms_mm_per_n: 0.44
+rms_kg_s: 2.69
+motor_od_mm: 140

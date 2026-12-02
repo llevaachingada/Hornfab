@@ -13,7 +13,6 @@ Rules (master doc §6.2/§10.4 Stage 3):
 """
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, field
 from typing import Any, Mapping, Sequence
 
@@ -99,36 +98,17 @@ def select_diverse_assets(assets: Sequence[C.HornAsset], k: int = 6) -> tuple[tu
 
 
 def cuts_beamwidth_by_xo(converted: Any, xo_points: Sequence[float]) -> dict[float, float | None]:
-    """Alternate screen: plane-cuts -6 dB HALF-ANGLE, max(H,V)-chord/2, at each crossover.
+    """Alternate diagnostic: max of measured H/V total included widths divided by two.
 
-    Reference level per plane/frequency is the max over the +-10 deg on-axis band; the chord is
-    the widest -6 dB span of that plane. Half of that chord is the same quantity as the
-    balloon-radius screen (angular radius from the main-lobe peak), so the comparison is
-    apples-to-apples. Per-frequency values are log-interpolated to each ``xo``.
+    Uses actual stored signed cuts and bounded frequency brackets. This is not
+    the same angular statistic as the minimum radius around a balloon peak.
+    Missing/censored planes yield unavailable rather than a fabricated width.
     """
-    resp = converted.response
-    p = resp.p_by_excitation["horn"]
-    half = p.shape[1] // 2
-    angles = np.linspace(-90.0, 90.0, half)
-    near = np.abs(angles) <= 10.0
-    f = resp.frequencies_hz
-    widths = np.full(f.shape, np.nan)
-    for lo, hi in ((0, half), (half, p.shape[1])):
-        db = 20.0 * np.log10(np.maximum(np.abs(p[:, lo:hi]), 1e-30))
-        for i in range(db.shape[0]):
-            ref = float(np.max(db[i][near]))
-            idxs = np.nonzero(db[i] >= ref - 6.0)[0]
-            if idxs.size == 0:
-                continue
-            span = float(angles[idxs[-1]] - angles[idxs[0]])
-            half_chord = 0.5 * span
-            if not np.isfinite(widths[i]) or half_chord > widths[i]:
-                widths[i] = half_chord   # max(nan, x) is nan under Python comparison semantics
-    out: dict[float, float | None] = {}
-    for xo in xo_points:
-        out[float(xo)] = (float(np.interp(math.log(xo), np.log(f), widths))
-                          if bool(np.any(np.isfinite(widths))) and f.size >= 2 else None)
-    return out
+    widths = optimize.horn_cut_widths_by_xo(converted.asset, xo_points)
+    return {float(xo): (max(widths["H"][float(xo)], widths["V"][float(xo)]) / 2.0
+                        if widths["H"][float(xo)] is not None
+                        and widths["V"][float(xo)] is not None else None)
+            for xo in xo_points}
 
 
 def run_portfolio(spec: C.SystemSpecV1, *,
@@ -179,7 +159,8 @@ def run_portfolio(spec: C.SystemSpecV1, *,
                     diffs = []
                     for k, bal_v in bal.items():
                         cuts_v = cuts_by_xo.get(k)
-                        if bal_v is not None and cuts_v is not None:
+                        if (bal_v is not None and cuts_v is not None
+                                and np.isfinite(bal_v) and np.isfinite(cuts_v)):
                             diffs.append(abs(float(bal_v) - float(cuts_v)))
                     disagreement = max(diffs, default=None)
                 grow["portfolio"] = {
@@ -188,10 +169,9 @@ def run_portfolio(spec: C.SystemSpecV1, *,
                     "brief_id": asset.geometry.brief_id,
                     "driver": stem,
                     "alternate_cuts_half_angle_deg": cuts_by_xo,
-                    "alternate_screen_note": ("max(H,V) plane-cuts -6 dB chord/2 (half-angle, "
-                                              "same quantity as the balloon radius) at each xo; "
-                                              "screen approximation; disagreements are report-"
-                                              "only, never silent corrections"),
+                    "alternate_screen_note": ("max(H,V) included cut width / 2 at each XO; "
+                                              "not the same statistic as minimum balloon peak radius; "
+                                              "difference is diagnostic only, not model validation"),
                     "screen_disagreement_deg": disagreement,
                     "screen_disagreement_flag": bool(
                         disagreement is not None and disagreement > SCREEN_DISAGREE_TOL_DEG),
@@ -219,6 +199,7 @@ def run_portfolio(spec: C.SystemSpecV1, *,
         "assets": tuple(sorted(a.asset_id for a in selected)),
         "k": k, "limit_boxes": limit_boxes, "scan_limit": scan_limit,
         "seed": "deterministic-no-rng",
+        "screen_policy": optimize.POLAR_SCREEN_POLICY,
         "note": "not a horn leaderboard; v9/v7 J never loaded",
     })
     result = PortfolioResult(
@@ -226,6 +207,7 @@ def run_portfolio(spec: C.SystemSpecV1, *,
         meta={"study_id": study_hash,
               "system_objective_version": C.SYSTEM_OBJECTIVE_VERSION,
               "fidelity_cap": "screen_only",
+              "screen_policy": optimize.POLAR_SCREEN_POLICY,
               "same_budget_per_cell": True,
               "rejected_count": len(rejected),
               "gpu_or_solves_used": False,

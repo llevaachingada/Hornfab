@@ -1,0 +1,27 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-01.
+name: Eighteen Sound 10NMBA520
+kind: cone
+re_ohm: 5
+le_mh: 0.01
+bl_tm: 14.6
+sd_cm2: 350
+xmax_mm: 4
+p_aes_w: 300
+fs_hz: 60
+qms: 4.2
+mms_g: 28
+vas_l: 42
+cutout_mm: 232
+depth_mm: 104
+frame_od_mm: 260
+sens_db_2v83: 100.5
+source: https://eighteensound.it/en/products/lf-driver/10-0/8/10NMBA520
+notes: 'Manufacturer source reviewed 2026-12-01. Published nominal power in p_aes_w
+  (2 h pink noise; not program), 2.83 V sensitivity; Qes 0.24 Qts 0.23; range 60-7000
+  Hz; recommended 15 L / 64 Hz. Active Impedance Control secondary coil: published
+  Le=0.01 mH retained, validate wiring and frequency-dependent impedance before using
+  beyond screening. Flange/gasket 14 mm. Manufacturer bolt circle 275 mm conflicts
+  with 260 mm outer diameter; do not use that dimension until verified. Mmd/Cms/Rms
+  unpublished; loader derives Cms/Rms. Sub-supported midbass comparator. Cone depth,
+  surround width, dust-cap diameter and mounting depth remain unverified; installed-tier
+  geometry incomplete.'

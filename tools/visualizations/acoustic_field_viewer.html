@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HornFab archived acoustic field preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131a20;color:#edf1f3;font:15px system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:24px}h1{font-size:25px;margin:0 0 8px}p{color:#aab9c3;margin:8px 0}header{margin-bottom:20px}.controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:12px 0 20px}button,select,input{accent-color:#7fb9be}button,select{background:#26343e;color:inherit;border:1px solid #54616a;padding:8px;border-radius:5px}label{display:flex;gap:8px;align-items:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{border:1px solid #45515b;border-radius:8px;padding:12px;background:#1b252d}.panel h2{font-size:16px;margin:0 0 10px}canvas{width:100%;height:auto;display:block}.wide{grid-column:1/-1}img{max-width:100%;display:block;margin:auto}.note{font-size:13px;line-height:1.5}.scale{height:12px;border-radius:2px;margin:10px 0 4px}.ticks{display:flex;justify-content:space-between;color:#bdc8ce;font-size:12px}#surface3d{height:420px;display:none}#surface3d canvas{height:100%}@media(max-width:750px){.grid{grid-template-columns:1fr}main{padding:14px}}
+</style></head><body><main>
+<header><h1>Acoustic field explorer</h1><p id="summary"></p><p class="note">Archived ideal-source BEM data. Near-wall accuracy is not validated; blank areas are excluded. The pressure cycle is slowed for inspection.</p></header>
+<div class="controls"><label>Mode <select id="mode"><option value="spl">Spatial SPL</option><option value="instant">Instantaneous pressure</option></select></label><button id="play" disabled>Play</button><label>Phase <input id="phase" type="range" min="0" max="360" step="1" value="0" disabled><output id="angle">0°</output></label></div>
+<div class="grid"><section class="panel"><h2>Horizontal section (+X)</h2><canvas id="h" width="650" height="440"></canvas></section><section class="panel"><h2>Vertical section (+Y)</h2><canvas id="v" width="650" height="440"></canvas></section><section class="panel wide"><div class="scale" id="scale"></div><div class="ticks"><span id="lo"></span><span id="mid"></span><span id="hi"></span></div></section>
+<section class="panel wide"><h2>Surface pressure | solved mesh</h2><p class="note">Independent model SPL scale. Complex nodal pressure averaged at triangle centroids, then converted to dB. Static views below.</p><img src="surface_pressure.png" alt="Two views of the solved BEM surface pressure"><p class="note">Raw data: <a style="color:#a4dde0" href="fields.npz">fields.npz</a> · <a style="color:#a4dde0" href="manifest.json">provenance manifest</a></p></section></div>
+<script id="data" type="application/json">__FIELD_DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent);
+const mode=document.getElementById("mode"),phase=document.getElementById("phase"),play=document.getElementById("play"),angle=document.getElementById("angle");
+let playing=false,last=0;
+document.getElementById("summary").textContent=D.frequency+" Hz | "+D.samples+" × "+D.samples+" samples per plane | offset "+D.offset+" mm | clearance "+D.clearance+" mm";
+const palette=(x,p)=>p[Math.min(255,Math.max(0,Math.round(x*255)))];
+function draw(key){
+ const p=D[key],c=document.getElementById(key),ctx=c.getContext("2d"),inst=mode.value==="instant",rad=+phase.value*Math.PI/180;
+ const x0=62,y0=22,W=c.width-78,H=c.height-68,dx=p.z[1]-p.z[0],dy=p.lateral[1]-p.lateral[0];
+ const zlo=p.z[0]-dx/2,zhi=p.z.at(-1)+dx/2,ylo=p.lateral[0]-dy/2,yhi=p.lateral.at(-1)+dy/2;
+ const s=Math.min(W/(zhi-zlo),H/(yhi-ylo)),w=(zhi-zlo)*s,h=(yhi-ylo)*s,X=x0+(W-w)/2,Y=y0+(H-h)/2;
+ const xx=z=>X+(z-zlo)*s,yy=y=>Y+(yhi-y)*s;
+ ctx.fillStyle="#1b252d";ctx.fillRect(0,0,c.width,c.height);
+ const tmp=document.createElement("canvas");tmp.width=p.z.length;tmp.height=p.lateral.length;
+ const t=tmp.getContext("2d"),im=t.createImageData(tmp.width,tmp.height);
+ for(let j=0;j<tmp.height;j++)for(let i=0;i<tmp.width;i++){
+  const k=j*tmp.width+i,q=((tmp.height-1-j)*tmp.width+i)*4;
+  let rgb=[55,65,73];
+  if(p.valid[k]){
+   const re=p.re[k],imv=p.im[k],val=inst?(re*Math.cos(rad)+imv*Math.sin(rad)):20*Math.log10(Math.hypot(re,imv)/.00002);
+   rgb=palette(inst?(val+D.amp)/(2*D.amp):(val-D.high+50)/50,inst?D.div:D.seq);
+  }
+  im.data[q]=rgb[0];im.data[q+1]=rgb[1];im.data[q+2]=rgb[2];im.data[q+3]=255;
+ }
+ t.putImageData(im,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(tmp,X,Y,w,h);
+ ctx.strokeStyle="#f0f1f2";ctx.lineWidth=1;ctx.beginPath();
+ for(const seg of p.section){ctx.moveTo(xx(seg[0][0]),yy(seg[0][1]));ctx.lineTo(xx(seg[1][0]),yy(seg[1][1]));}ctx.stroke();
+ ctx.fillStyle="#c2cdd4";ctx.font="12px system-ui";ctx.textAlign="center";
+ for(let i=0;i<=4;i++){const z=zlo+(zhi-zlo)*i/4;ctx.fillText(Math.round(z*1000),xx(z),Y+h+16);}
+ ctx.fillText("Axial z (mm)",X+w/2,c.height-9);ctx.textAlign="right";
+ for(let i=0;i<=4;i++){const y=ylo+(yhi-ylo)*i/4;ctx.fillText(Math.round(y*1000),X-7,yy(y)+4);}
+}
+function redraw(){
+ const inst=mode.value==="instant",p=inst?D.div:D.seq;
+ document.getElementById("scale").style.background="linear-gradient(90deg,"+[0,51,102,153,204,255].map(i=>"rgb("+p[i].join(",")+")").join(",")+")";
+ const lo=inst?-D.amp:D.high-50,hi=inst?D.amp:D.high;
+ const fmt=x=>inst?x.toPrecision(3)+" Pa":x.toFixed(1)+" dB";
+ document.getElementById("lo").textContent=fmt(lo);document.getElementById("mid").textContent=fmt((lo+hi)/2);document.getElementById("hi").textContent=fmt(hi);
+ angle.textContent=phase.value+"°";draw("h");draw("v");
+}
+mode.onchange=()=>{playing=false;play.textContent="Play";play.disabled=phase.disabled=mode.value!=="instant";redraw();};
+phase.oninput=()=>{playing=false;play.textContent="Play";redraw();};
+play.onclick=()=>{playing=!playing;play.textContent=playing?"Pause":"Play";if(playing){last=0;requestAnimationFrame(tick);}};
+function tick(t){if(!playing)return;if(t-last>70){phase.value=(+phase.value+12)%360;redraw();last=t;}requestAnimationFrame(tick);}
+redraw();
+</script></main></body></html>

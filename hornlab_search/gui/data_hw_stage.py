@@ -14,6 +14,11 @@ What comes from where (never invented):
   parsed by the frozen :func:`hornlab_search.system.contracts.parse_system_spec_dict`.  The example
   carries search *ranges*, so ``--overrides`` stays empty until a concrete shortlisted box is chosen;
   Boundary Lab's provider ``default_source`` is the fallback, exactly as the CLI's ``prepare`` uses it.
+* **Pose** - the single resolved 3-D placement is forwarded as ``reference prepare --pose`` (the CLI
+  records it verbatim and lets its ``translation_mm`` override ``--translation-mm``).  A pose posted
+  as a mapping is written to a store-owned, content-addressed file under ``<store>/stage_poses``
+  first; a pose file must resolve inside the store.  The legacy ``translation_z_mm`` path still emits
+  ``--translation-mm 0 0 z`` and is reported as legacy.
 * **Solve presets** - frequency grids and CPU-time estimates are read from the recorded run
   manifests under ``<store>/system/*/*/run/manifest.json``.  A preset with no recorded run says
   ``estimate unavailable``; no time is fabricated.  The low-band preset (R3) names its documented
@@ -28,6 +33,7 @@ read-only file inspection.
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib
 import json
 import math
 import os
@@ -46,7 +52,9 @@ __all__ = [
     "DEFAULT_SPEC_REL",
     "ENV_ALLOW_SOLVE",
     "HORN_SUBDIR",
+    "POSE_SUBDIR",
     "SOLVE_PRESETS",
+    "TRANSLATION_MM_LIMIT",
     "StageArgError",
     "authorization_state",
     "solve_argv",
@@ -66,14 +74,20 @@ _OVERRIDE_KEY = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 #: The only folder the GUI may stage a horn from (store-relative).
 HORN_SUBDIR = Path("system") / "ref_case" / "horn_full"
+#: Store-owned folder where a pose supplied as a *mapping* is materialised before it is
+#: forwarded as ``--pose``.  Never a dated evidence directory and never outside the store.
+POSE_SUBDIR = Path("stage_poses")
 #: Committed example spec that supplies the stage-dialog defaults.
 DEFAULT_SPEC_REL = Path("examples/systems/two_way_80x50_700_research.yaml")
 #: Readiness registry that records the owner decisions (decision 6 gates GUI solves).
 READINESS_REL = Path("docs/research/system_woofer_2026-11-18/readiness.yaml")
 
-#: Exposed translation range for the horn's z offset (x/y stay fixed at 0).
+#: Exposed translation range for the legacy horn z offset (x/y stay fixed at 0).
 TRANSLATION_Z_MIN = -100.0
 TRANSLATION_Z_MAX = 200.0
+#: Sane cabinet-scale envelope for an explicit dx/dy/dz or a resolved pose translation.
+#: A metres-as-millimetres value (369000 mm) is refused instead of being staged.
+TRANSLATION_MM_LIMIT = 2000.0
 #: A clearance value is not a stage choice: the CLI stage path enforces the R16 1 mm minimum.
 #: Kept in stage_options as a note only (senior review 2026-11-20 F5).
 #: Allowed solve presets (the GUI shows exactly these; no free-form grid).
@@ -223,6 +237,174 @@ def _resolve_case(root: str | Path, store: str | Path, value: Any) -> tuple[Path
     return case, Path("system") / parts[0] / parts[1]
 
 
+# --------------------------------------------------------------------------- poses
+
+
+_POSE_HEX16 = re.compile(r"^[0-9a-f]{16}$")
+_POSE_HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+#: Payload keys that actually carry a placement.  Anything else translation-shaped is a
+#: mistyped input the backend cannot recover, so it is refused instead of ignored.
+_ACCEPTED_TRANSLATION_KEYS = ("pose", "dx_mm", "dy_mm", "dz_mm", "translation_z_mm")
+_TRANSLATION_TOKEN = re.compile(r"(^|_)(dx|dy|dz|xyz|x|y|z)(_|$)", re.I)
+
+
+def _refuse_unread_translation_keys(payload: Mapping[str, Any]) -> None:
+    """Refuse translation-shaped payload keys this builder does not read.
+
+    A caller that posts the pose-dict key ``translation_mm`` (or another x/y/z offset name)
+    would otherwise get a successful preview in which the placement was silently discarded —
+    the same class of error as applying a translation twice.  The refusal names the accepted
+    alternatives.
+    """
+    for key in payload:
+        name = str(key)
+        if name in _ACCEPTED_TRANSLATION_KEYS:
+            continue
+        low = name.lower()
+        if ("translation" in low
+                or low in {"x", "y", "z", "dx", "dy", "dz", "offset"}
+                or (low.endswith("_mm") and _TRANSLATION_TOKEN.search(low))):
+            raise StageArgError(
+                f"{name}: unsupported translation input; use pose, dx_mm/dy_mm/dz_mm or "
+                "the legacy translation_z_mm (translation_mm is a pose-dict key, not a "
+                "stage argument)")
+
+
+
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _pose_number(value: Any, field: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise StageArgError(f"pose: {field} must be a finite number")
+    number = float(value)
+    if not math.isfinite(number) or abs(number) > TRANSLATION_MM_LIMIT:
+        raise StageArgError(
+            f"pose: {field} must be finite and within +/-{TRANSLATION_MM_LIMIT:g} mm "
+            "(a metres-as-mm value is refused)")
+    return number
+
+
+def _mm_text(value: float) -> str:
+    """Shortest round-trip decimal text for a millimetre coordinate.
+
+    ``format(x, "g")`` loses precision at six significant figures, which is enough to turn
+    a proven 3.000 mm seat clearance into 2.99984 mm (recorded 2026-11-22).  ``repr`` of a
+    float is the shortest representation that round-trips, so a pose translation reaches
+    the backend unchanged.
+    """
+    number = float(value)
+    if not math.isfinite(number):
+        raise StageArgError("translation: a coordinate must be finite")
+    if number == int(number) and abs(number) < 1e9:
+        return str(int(number))
+    return repr(number)
+
+
+def _pose_translation(data: Mapping[str, Any], label: str) -> tuple[float, float, float]:
+    """The pose's three-component translation, checked against its own dx/dy/dz fields."""
+    translation = data.get("translation_mm")
+    if not isinstance(translation, (list, tuple)) or len(translation) != 3:
+        raise StageArgError(
+            f"{label}: translation_mm must carry three numbers, got {translation!r}")
+    t = tuple(_pose_number(v, "translation_mm") for v in translation)
+    for key, expected in zip(("dx_mm", "dy_mm", "dz_mm"), t):
+        if key not in data:
+            raise StageArgError(f"{label}: missing {key}")
+        value = _pose_number(data[key], key)
+        if abs(value - expected) > 1e-6:
+            raise StageArgError(
+                f"{label}: {key}={value:g} disagrees with translation_mm {expected:g}")
+    return t
+
+
+def _validate_pose_payload(data: Any, *, label: str) -> dict[str, Any]:
+    """Reject anything that is not a complete, legal ``AssemblyPose.to_dict()`` payload."""
+    if not isinstance(data, Mapping):
+        raise StageArgError(
+            f"{label}: a resolved AssemblyPose JSON object is required, got "
+            f"{type(data).__name__}")
+    payload = dict(data)
+    if payload.get("kind") != "horn_cabinet_pose_v1":
+        raise StageArgError(
+            f"{label}: kind must be 'horn_cabinet_pose_v1', got {payload.get('kind')!r}")
+    gid = payload.get("geometry_id")
+    if not isinstance(gid, str) or not _POSE_HEX16.fullmatch(gid):
+        raise StageArgError(
+            f"{label}: geometry_id {gid!r} is not a 16-hex AssemblyPose identity; a "
+            "hand-written pose is refused (resolve it with tools/system/pose.py)")
+    _pose_translation(payload, label)
+    if payload.get("legal") is not True:
+        raise StageArgError(f"{label}: the pose is not legal; an illegal pose is never staged")
+    clearance = payload.get("clearance")
+    status = clearance.get("status") if isinstance(clearance, Mapping) else None
+    if status != "PASS":
+        raise StageArgError(
+            f"{label}: pose clearance status is {status!r}, not 'PASS'; the exact "
+            "horn-vs-cabinet clearance must be proven before staging")
+    sha = payload.get("horn_mesh_sha256")
+    if not isinstance(sha, str) or not _POSE_HEX64.fullmatch(sha):
+        raise StageArgError(f"{label}: horn_mesh_sha256 must be a 64-hex SHA-256")
+    return payload
+
+
+def _materialise_pose(store: str | Path, data: Mapping[str, Any]) -> tuple[str, ...]:
+    """Write a mapping pose to a store-owned, content-addressed file; return its parts.
+
+    ``reference prepare --pose <path>`` records the pose verbatim, so the pose must be a
+    real file rather than an inline dict.  The name carries the pose geometry id and a
+    content digest, so two poses that differ only in a check input (the driver-frame
+    solid) can never overwrite each other.  Nothing is written outside the store.
+    """
+    base = (Path(store) / POSE_SUBDIR).resolve()
+    store_root = Path(store).resolve()
+    if base != store_root and store_root not in base.parents:
+        raise StageArgError(f"pose: {POSE_SUBDIR.as_posix()} escapes the system store")
+    base.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
+    name = f"pose_{data['geometry_id']}_{digest}.json"
+    target = base / name
+    if target.is_file():
+        if target.read_text(encoding="utf-8") != text:
+            raise StageArgError(
+                f"pose: {name} already exists with different content; refusing to overwrite")
+    else:
+        target.write_text(text, encoding="utf-8", newline="\n")
+    return POSE_SUBDIR.parts + (name,)
+
+
+def _resolve_pose_file(root: str | Path, store: str | Path,
+                       value: Any) -> tuple[Path, tuple[str, ...]]:
+    """Resolve a pose JSON inside the system store (no traversal, no arbitrary path)."""
+    if not isinstance(value, str) or not value.strip():
+        raise StageArgError(
+            "pose: a JSON object or a store-relative pose JSON path is required")
+    raw = Path(value.strip())
+    candidates = [raw] if raw.is_absolute() else [Path(store) / raw, Path(root) / raw]
+    store_root = Path(store).resolve()
+    for candidate in candidates:
+        try:
+            resolved = candidate.resolve()
+        except OSError:
+            continue
+        if not resolved.is_file() or resolved.suffix.lower() != ".json":
+            continue
+        if store_root not in resolved.parents:
+            continue
+        return resolved, resolved.relative_to(store_root).parts
+    raise StageArgError(
+        f"pose: not a JSON pose file inside the system store "
+        f"({_store_label(root, Path(store))}): {value!r}")
+
+
+
 # --------------------------------------------------------------------------- stage options
 
 
@@ -316,10 +498,16 @@ def stage_options(root: str | Path, store: str | Path) -> dict[str, Any]:
             f"{_store_label(repo, Path(st) / HORN_SUBDIR)}; stage is unavailable")
     notes.append("meshes are read only from the allow-listed ref_case/horn_full folder; "
                  "groups come from the file, never a user path")
+    pose_dir = _store_label(repo, Path(st) / POSE_SUBDIR)
+    notes.append(
+        "a resolved pose is supplied as the AssemblyPose JSON written by "
+        "tools/system/pose.py; a pose posted as a JSON object is materialised under "
+        f"{pose_dir} and forwarded as --pose")
     return {
         "horn_meshes": meshes,
         "default_experiment_id": _default_experiment_id(),
         "defaults": _spec_defaults(repo),
+        "pose_dir": pose_dir,
         "clearance_note": (
             f"Horn/box clearance is fixed at the R16 {DEFAULT_MIN_GAP_M * 1000:g} mm minimum; "
             "it is not a stage choice."),
@@ -365,17 +553,49 @@ def _spec_arg(root: str | Path, value: Any) -> None:
         raise StageArgError(f"spec: {exc}") from None
 
 
-def stage_argv(root: str | Path, store: str | Path, payload: Mapping[str, Any]) -> list[str]:
-    """The ``stage ...`` argv for one validated Boundary Lab staging request.
+def _pose_matches_overrides(pose: Mapping[str, Any],
+                            overrides: Mapping[str, float] | None) -> None:
+    """Refuse a pose whose resolved cabinet/frame disagrees with the BL overrides being sent.
 
-    ``horn_mesh`` is required and allow-listed; ``source_group`` must be one of that mesh's own 2D
-    physical groups; ``translation_z_mm`` is bounded and x/y stay 0; ``experiment_id`` is a safe
-    label defaulting to ``bl_gui_<YYYYMMDD>``.  ``backend`` is accepted only as ``beat_cpu`` (and is
-    not forwarded: staging is CPU work).  A ``clearance_m`` field is REFUSED: the R16 minimum is a
-    fixed 1 mm gate, not a stage argument (senior review 2026-11-20 F5).
+    ``reference prepare`` applies the pose translation to whatever box the overrides define,
+    so mixing a pose resolved on one cabinet with another cabinet's overrides would stage an
+    unproven placement.  Only keys that are actually present are compared; an omitted key
+    means BL's provider default, which the pose cannot vouch for.
+    """
+    if not overrides:
+        return
+    dims = pose.get("cabinet_dims_mm")
+    if isinstance(dims, (list, tuple)) and len(dims) == 3:
+        for key, index in (("width_m", 0), ("height_m", 1), ("depth_m", 2)):
+            if key not in overrides:
+                continue
+            value_mm = float(overrides[key]) * 1e3
+            if abs(value_mm - float(dims[index])) > 1e-6:
+                raise StageArgError(
+                    f"pose: cabinet {key}={value_mm:g} mm disagrees with the pose's "
+                    f"{float(dims[index]):g} mm; send the overrides the pose was resolved "
+                    "for (or omit them for the provider default)")
+    detail = pose.get("detail")
+    frame = detail.get("driver_frame") if isinstance(detail, Mapping) else None
+    if isinstance(frame, Mapping) and "driver_y_m" in overrides:
+        value_mm = float(overrides["driver_y_m"]) * 1e3
+        center = float(frame.get("center_y_mm", 0.0))
+        if abs(value_mm - center) > 1e-6:
+            raise StageArgError(
+                f"pose: driver_y_m={value_mm:g} mm disagrees with the pose's frame centre "
+                f"{center:g} mm; the pose was resolved with a different mount height")
+
+
+def _stage_resolution(root: str | Path, store: str | Path,
+                      payload: Mapping[str, Any]) -> tuple[list[str], dict[str, Any]]:
+    """The one validated stage resolution: argv plus how the translation was decided.
+
+    ``stage_argv`` and ``stage_preview`` both call this, so a preview cannot drift from a
+    launch.  See :func:`stage_argv` for the frozen rules.
     """
     if not isinstance(payload, Mapping):
         raise StageArgError(f"payload must be a mapping, got {type(payload).__name__}")
+    _refuse_unread_translation_keys(payload)
 
     backend = payload.get("backend")
     if backend not in (None, "") and str(backend) != "beat_cpu":
@@ -400,8 +620,82 @@ def stage_argv(root: str | Path, store: str | Path, payload: Mapping[str, Any]) 
             f"source_group: {group!r} is not a 2D physical group of the horn mesh; "
             f"available: {', '.join(groups) or '(none)'}")
 
-    z = _float_arg(payload.get("translation_z_mm"), TRANSLATION_Z_MIN, TRANSLATION_Z_MAX,
-                   "translation_z_mm", 0.0)
+    # ---- one pose resolution path ------------------------------------------------
+    pose_data: dict[str, Any] | None = None
+    pose_rel: tuple[str, ...] | None = None
+    raw_pose = payload.get("pose")
+    if raw_pose not in (None, ""):
+        if isinstance(raw_pose, Mapping):
+            pose_data = _validate_pose_payload(raw_pose, label="pose")
+            pose_rel = _materialise_pose(store, pose_data)
+        elif isinstance(raw_pose, str):
+            pose_path, pose_rel = _resolve_pose_file(root, store, raw_pose)
+            try:
+                loaded = json.loads(pose_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                raise StageArgError(f"pose: cannot read {pose_path.name}: {exc}") from None
+            pose_data = _validate_pose_payload(loaded, label=f"pose {pose_path.name}")
+        else:
+            raise StageArgError(
+                "pose: must be a resolved AssemblyPose JSON object or a store-relative "
+                "JSON path")
+
+    if pose_data is not None:
+        mesh_sha = _file_sha256(mesh_path)
+        if pose_data["horn_mesh_sha256"] != mesh_sha:
+            raise StageArgError(
+                "pose: the pose was resolved against a different horn mesh "
+                f"({pose_data['horn_mesh_sha256'][:12]}... != {mesh_sha[:12]}...); "
+                "resolve it against the staged mesh")
+        _pose_matches_overrides(pose_data, overrides)
+
+    # ---- translation: pose wins; explicit and legacy are mutually exclusive ---------
+    explicit_keys = ("dx_mm", "dy_mm", "dz_mm")
+    has_explicit = any(payload.get(key) not in (None, "") for key in explicit_keys)
+    has_legacy = payload.get("translation_z_mm") not in (None, "")
+    if has_explicit and has_legacy:
+        raise StageArgError(
+            "translation: supply either dx_mm/dy_mm/dz_mm or the legacy translation_z_mm, "
+            "not both")
+    if has_explicit and not all(payload.get(key) not in (None, "") for key in explicit_keys):
+        raise StageArgError(
+            "translation: dx_mm, dy_mm and dz_mm must be supplied together (use "
+            "translation_z_mm for the legacy x=y=0 path)")
+    legacy_z: float | None = None
+    if has_legacy:
+        legacy_z = _float_arg(payload.get("translation_z_mm"), TRANSLATION_Z_MIN,
+                              TRANSLATION_Z_MAX, "translation_z_mm", 0.0)
+
+    if pose_data is not None:
+        t = _pose_translation(pose_data, "pose")
+        if has_explicit:
+            requested = tuple(_pose_number(payload.get(key), key) for key in explicit_keys)
+            if any(abs(a - b) > 1e-6 for a, b in zip(requested, t)):
+                raise StageArgError(
+                    "pose: conflicts with the explicit translation "
+                    f"{list(requested)} (pose translation is {list(t)}); drop the "
+                    "translation or drop the pose")
+        # A legacy z-only field cannot express x/y, so it is ignored beside a pose rather
+        # than allowed to override or silently rewrite it.  The preview reports that.
+        detail = {
+            "translation_source": "pose",
+            "translation_mm": list(t),
+            "pose_path": None if pose_rel is None else _path_label(root, store, pose_rel),
+            "legacy_translation_ignored": bool(has_legacy),
+            "submitted_translation_z_mm": legacy_z,
+        }
+    elif has_explicit:
+        requested = tuple(_pose_number(payload.get(key), key) for key in explicit_keys)
+        detail = {"translation_source": "explicit", "translation_mm": list(requested),
+                  "pose_path": None, "legacy_translation_ignored": False}
+    else:
+        # Legacy byte-for-byte: x=y=0 and the historical "g" formatting.
+        z = 0.0 if legacy_z is None else float(legacy_z)
+        requested = (0.0, 0.0, z)
+        detail = {"translation_source": "legacy", "translation_mm": list(requested),
+                  "pose_path": None, "legacy_translation_ignored": False,
+                  "legacy_default": legacy_z is None}
+
     experiment = _key_arg(payload.get("experiment_id"), "experiment_id", _default_experiment_id())
 
     if payload.get("clearance_m") not in (None, ""):
@@ -414,16 +708,59 @@ def stage_argv(root: str | Path, store: str | Path, payload: Mapping[str, Any]) 
     argv += [
         "--horn-mesh", _path_label(root, store, mesh_rel.parts),
         "--source-group", group,
-        "--translation-mm", "0", "0", format(z, "g"),
+    ]
+    if pose_data is not None:
+        assert pose_rel is not None
+        argv += ["--pose", _path_label(root, store, pose_rel)]
+    else:
+        assert requested is not None
+        if detail["translation_source"] == "legacy":
+            argv += ["--translation-mm", "0", "0", format(requested[2], "g")]
+        else:
+            argv += ["--translation-mm",
+                     _mm_text(requested[0]), _mm_text(requested[1]), _mm_text(requested[2])]
+    argv += [
         "--experiment-id", experiment,
         "--out", _store_label(root, store),
     ]
-    return argv
+    return argv, detail
+
+
+def stage_argv(root: str | Path, store: str | Path, payload: Mapping[str, Any]) -> list[str]:
+    """The ``stage ...`` argv for one validated Boundary Lab staging request.
+
+    The stage verb forwards to ``hornlab_search.system.cli reference prepare``, which
+    already carries ``--pose``: its ``translation_mm`` overrides ``--translation-mm`` and
+    the pose is recorded verbatim in the case manifest.  This builder therefore has one
+    resolution order:
+
+    * ``pose`` (a mapping or a store-relative JSON path) -> ``--pose <path>``; the pose is
+      validated (legal, PASS clearance, complete translation, this exact mesh) and, when it
+      arrives as a mapping, written to a store-owned content-addressed file first.  No
+      ``--translation-mm`` is emitted beside a pose.
+    * explicit ``dx_mm``/``dy_mm``/``dz_mm`` (all three) -> ``--translation-mm x y z``.
+    * legacy ``translation_z_mm`` -> ``--translation-mm 0 0 z`` (reported as legacy; x/y
+      stay 0 exactly as before this change).
+
+    An explicit translation that disagrees with the pose is REFUSED, never silently
+    resolved; the legacy z-only field is ignored beside a pose (it cannot express x/y) and
+    the preview reports it.  ``horn_mesh`` must be allow-listed and ``source_group`` must be
+    one of that mesh's own 2D physical groups.  ``experiment_id`` is a safe label defaulting
+    to ``bl_gui_<YYYYMMDD>``.  ``backend`` is accepted only as ``beat_cpu`` (and is not
+    forwarded: staging is CPU work).  A ``clearance_m`` field is REFUSED: the R16 minimum is
+    a fixed 1 mm gate, not a stage argument (senior review 2026-11-20 F5).
+    """
+    return _stage_resolution(root, store, payload)[0]
 
 
 def stage_preview(root: str | Path, store: str | Path, payload: Mapping[str, Any]) -> dict[str, Any]:
-    """The validated argv a ``hw-stage`` launch would use (same single validation path)."""
-    return {"argv": stage_argv(root, store, payload), "gpu": False}
+    """The validated argv a ``hw-stage`` launch would use (same single validation path).
+
+    ``translation_source`` says whether the placement came from a resolved ``pose``, an
+    explicit ``dx_mm``/``dy_mm``/``dz_mm`` triple, or the legacy ``translation_z_mm`` path.
+    """
+    argv, detail = _stage_resolution(root, store, payload)
+    return {"argv": argv, "gpu": False, **detail}
 
 
 def validate_argv(root: str | Path, store: str | Path, payload: Mapping[str, Any]) -> list[str]:

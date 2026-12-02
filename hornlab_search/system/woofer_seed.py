@@ -59,6 +59,7 @@ __all__ = [
     "bl_panel_fit_feasible",
     "bl_panel_fit_separation",
     "select_box_sample",
+    "candidate_id_for",
     "SeedResult",
     "run_seed_screen",
     "main",
@@ -1085,6 +1086,18 @@ def _candidate_id(asset_id: str, driver_id: str, point: C.BoxPoint,
                         float(point.external_depth_mm)],
         "xo_hz": float(xo_hz), "dz_mm": float(dz_mm),
     })
+
+
+def candidate_id_for(asset_id: str, driver_id: str, point: C.BoxPoint,
+                     xo_hz: float, dz_mm: float) -> str:
+    """Public, deterministic pairing identity (the screen's own ``candidate_id``).
+
+    Exposes :func:`_candidate_id` unchanged so callers outside the screen (a stage plan,
+    the pairing funnel) can carry the *same* id a screen row would produce for the same
+    asset, driver, resolved box, crossover hypothesis and forward offset.  It is a hash of
+    concrete resolved values only -- never a score, path or timestamp.
+    """
+    return _candidate_id(asset_id, driver_id, point, xo_hz, dz_mm)
 
 
 @dataclass

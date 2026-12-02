@@ -11,13 +11,19 @@ from pathlib import Path
 
 from hornlab_search.system.funnel import (
     ASSET_ONLY_LABEL,
+    HEURISTIC_TOKEN,
     OUTPUT_JSON,
     OUTPUT_MARKDOWN,
+    PAIRING_SCHEMA,
+    REACH_ORDER,
     SCHEMA,
     TOKENS,
     build_ledger,
+    pairing_funnel,
     render_markdown,
+    render_pairing_markdown,
     write_ledger,
+    write_pairing,
 )
 
 PAIR_BAND = [700.0, 1300.0]
@@ -287,3 +293,100 @@ def test_write_ledger_writes_only_when_called(tmp_path: Path) -> None:
     assert markdown.startswith("# System funnel ledger")
     assert "FALSE_NEGATIVE_AUDIT" not in markdown  # this fixture has a solved pair
     assert "BEM_CHANNEL_MISSING" in markdown
+
+
+# --------------------------------------------------------------------------- pairing workflow
+
+
+def _pairing_fixture(root: Path) -> None:
+    """A screen whose stored ledger records its own refusal stages, plus joined cases."""
+    _write_json(
+        root / "system_runs" / "study-p" / "woofer_seed.json",
+        {
+            "schema": "hornlab.system.woofer_seed.v1",
+            "study_id": "study-p",
+            "shortlist": [
+                _row("cand-solved", band=PAIR_BAND, driver="driver-a"),
+                _row("cand-staged", band=PAIR_BAND, driver="driver-b"),
+                _row("cand-nocase", band=PAIR_BAND, driver="driver-c"),
+                _row("cand-woofer", band=PAIR_BAND, driver="driver-d"),
+            ],
+            "kept_rows": [{"row_id": "k1"}, {"row_id": "k2"}],
+            "rejected_ledger": [
+                {"stage": "box_gate", "reasons": ["f3 too high"]},
+                {"stage": "box_gate", "reasons": ["port velocity"]},
+                {"stage": "bl_panel_fit", "reasons": ["does not fit"]},
+            ],
+        },
+    )
+    _case(root, "exp", "20260101T000001Z-p", seed={"candidate_id": "cand-solved"},
+          run=_solved_run(["vented/voltage", "excitation:horn"], [700.0, 1000.0, 1300.0]))
+    _case(root, "exp", "20260101T000002Z-p", seed={"candidate_id": "cand-staged"})
+    _case(root, "exp", "20260101T000003Z-p", seed={"candidate_id": "cand-woofer"},
+          run=_solved_run(["vented/voltage"], [30.0, 60.0, 100.0]))
+
+
+def test_pairing_funnel_carries_candidate_ids_and_refusal_stages(tmp_path: Path) -> None:
+    _pairing_fixture(tmp_path)
+    ledger = build_ledger(tmp_path)
+    pairing = pairing_funnel(ledger, top_k=2, control_k=2, root=tmp_path)
+
+    assert pairing["schema"] == PAIRING_SCHEMA
+    assert pairing["read_only"] is True
+    assert pairing["claims"]["is_speaker_ranking"] is False
+    assert pairing["claims"]["is_shortlist_only"] is True
+    assert HEURISTIC_TOKEN in pairing["tokens"]
+
+    top = pairing["top_candidates"]
+    assert [row["candidate_id"] for row in top] == ["cand-solved", "cand-woofer"]
+    assert top[0]["reach_stage"] == "reached_solved_two_channel_band"
+    assert top[0]["refusal_stage"] is None
+    assert top[0]["token"] is None
+    assert top[1]["reach_stage"] == "channel_missing"
+    assert top[1]["refusal_stage"] == "channel_missing"
+    assert top[1]["token"] == "BEM_CHANNEL_MISSING"
+
+    controls = pairing["controls"]
+    assert {row["candidate_id"] for row in controls} == {"cand-staged", "cand-nocase"}
+    by_id = {row["candidate_id"]: row for row in controls}
+    assert by_id["cand-nocase"]["refusal_stage"] == "no_bem_case"
+    assert by_id["cand-nocase"]["token"] == "NO_BEM_CASE_FOR_CANDIDATE"
+    assert by_id["cand-staged"]["refusal_stage"] == "case_staged_not_solved"
+    assert by_id["cand-staged"]["token"] == "BEM_CASE_STAGED_NOT_SOLVED"
+    assert all(row["control_reason"].startswith("distinct_driver:") for row in controls)
+
+    stages = pairing["stages"]
+    assert stages["screen_rejection_stage_counts"] == {"bl_panel_fit": 1, "box_gate": 2}
+    assert stages["candidate_refusal_stage_by_driver"] == {
+        "case_staged_not_solved": {"driver-b": 1},
+        "channel_missing": {"driver-d": 1},
+        "no_bem_case": {"driver-c": 1},
+        "reached_solved_two_channel_band": {"driver-a": 1},
+    }
+    assert stages["reach_order"] == list(REACH_ORDER)
+
+    # Deterministic, and the join ledger itself is untouched.
+    again = pairing_funnel(build_ledger(tmp_path), top_k=2, control_k=2, root=tmp_path)
+    assert again == pairing
+    assert render_pairing_markdown(pairing) == render_pairing_markdown(again)
+    assert "not better or worse speakers" in render_pairing_markdown(pairing)
+
+
+def test_pairing_funnel_writes_only_when_asked(tmp_path: Path) -> None:
+    _pairing_fixture(tmp_path)
+    pairing = pairing_funnel(build_ledger(tmp_path), root=tmp_path)
+    out = tmp_path / "derived" / "pairing"
+    assert not out.exists()
+    written = write_pairing(pairing, out)
+    assert Path(written["json"]).is_file() and Path(written["markdown"]).is_file()
+    assert json.loads(Path(written["json"]).read_text(encoding="utf-8")) == pairing
+    text = Path(written["markdown"]).read_text(encoding="utf-8")
+    assert text.startswith("# Pairing funnel")
+    assert "speaker ranking" in text.lower()
+
+
+def test_pairing_funnel_without_a_root_records_the_skip(tmp_path: Path) -> None:
+    _pairing_fixture(tmp_path)
+    pairing = pairing_funnel(build_ledger(tmp_path))
+    assert pairing["stages"]["screen_rejection_stage_counts"] == {}
+    assert pairing["stages"]["screen_diagnostics"][0]["reason"].startswith("no root supplied")

@@ -34,7 +34,6 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import asdict, replace
-from itertools import combinations
 from typing import Mapping
 
 import numpy as np
@@ -68,19 +67,12 @@ def _require_complex(response: contracts.SystemResponse) -> None:
 
 def _require_compatible(bases: Mapping[str, contracts.SourceBasis],
                         names: tuple[str, ...]) -> None:
-    """All stored fields must be pairwise sum-compatible, else ``IncompatibleBasis``."""
-    for a, b in combinations(names, 2):
-        try:
-            basis_a = bases[a]
-            basis_b = bases[b]
-        except KeyError as exc:
-            raise contracts.IncompatibleBasis(
-                f"excitation {exc.args[0]!r} has no SourceBasis; cannot prove a shared frame"
-            ) from None
-        ok, reason = basis_a.compatible_for_sum_with(basis_b)
-        if not ok:
-            raise contracts.IncompatibleBasis(
-                f"cannot coherently sum {a!r} and {b!r}: {reason}")
+    """All stored fields must be pairwise sum-compatible, else ``IncompatibleBasis``.
+
+    Delegates to :func:`contracts.require_compatible_bases` (the one value-level guard shared
+    with the Boundary Lab sensitivity-reference check).
+    """
+    contracts.require_compatible_bases(bases, names)
 
 
 def combine(response: contracts.SystemResponse,

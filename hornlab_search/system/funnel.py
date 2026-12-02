@@ -27,6 +27,8 @@ API::
     ledger = build_ledger(Path("."))
     print(render_markdown(ledger))
     write_ledger(ledger, Path("scratch/funnel"))
+    pairing = pairing_funnel(ledger, root=Path("."))
+    write_pairing(pairing, Path("scratch/funnel"))
 """
 from __future__ import annotations
 
@@ -860,4 +862,275 @@ def write_ledger(ledger: dict, out_dir: Path | str) -> dict[str, str]:
         encoding="utf-8",
     )
     md_path.write_text(render_markdown(ledger), encoding="utf-8")
+    return {"json": str(json_path), "markdown": str(md_path)}
+
+
+# --------------------------------------------------------------------------- pairing workflow
+
+PAIRING_SCHEMA = "hornlab.system.pairing_funnel.v1"
+PAIRING_MARKDOWN = "pairing_funnel.md"
+PAIRING_JSON = "pairing_funnel.json"
+
+#: The pairing workflow never claims a speaker ranking. This token is always emitted.
+HEURISTIC_TOKEN = "SHORTLIST_IS_HEURISTIC_NOT_A_RANKING"
+
+#: Funnel *reach* order used to pick which candidates are carried forward. This is how far a
+#: candidate has travelled through the mechanical/BEM funnel — never acoustic quality, and never
+#: a replacement for the metrics report.
+REACH_ORDER: tuple[str, ...] = (
+    "reached_solved_two_channel_band",
+    "band_out_of_range",
+    "channel_missing",
+    "case_staged_not_solved",
+    "case_refused",
+    "no_bem_case",
+    "case_invalid",
+)
+
+#: Funnel stage at which a shortlist row currently stops (None = it reached a solved two-channel
+#: case inside its own crossover band).
+REFUSAL_STAGE: dict[str, str] = {
+    "missing_case": "no_bem_case",
+    "staged": "case_staged_not_solved",
+    "refused": "case_refused",
+    "invalid": "case_invalid",
+}
+
+
+def _pairing_row(row: dict) -> dict:
+    """One shortlist row as a carried-forward candidate (candidate_id preserved verbatim)."""
+    outcome = _text(row.get("outcome")) or "missing_case"
+    if outcome == "solved":
+        if row.get("missing_channel"):
+            reach = "channel_missing"
+        elif row.get("band_miss"):
+            reach = "band_out_of_range"
+        else:
+            reach = "reached_solved_two_channel_band"
+    else:
+        reach = REFUSAL_STAGE.get(outcome, outcome)
+    token = {
+        "channel_missing": "BEM_CHANNEL_MISSING",
+        "band_out_of_range": "BEM_BAND_OUT_OF_RANGE",
+        "no_bem_case": "NO_BEM_CASE_FOR_CANDIDATE",
+        "case_staged_not_solved": "BEM_CASE_STAGED_NOT_SOLVED",
+    }.get(reach)
+    return {
+        "candidate_id": row.get("candidate_id"),
+        "driver_id": row.get("driver_id"),
+        "study_id": row.get("study_id"),
+        "source_path": row.get("source_path"),
+        "screen_status": row.get("status"),
+        "xo_hz": row.get("xo_hz"),
+        "xo_band_hz": row.get("xo_band_hz"),
+        "outcome": outcome,
+        "case_keys": list(row.get("case_keys") or []),
+        "solved_case_keys": list(row.get("solved_case_keys") or []),
+        "missing_channel": bool(row.get("missing_channel")),
+        "band_miss": bool(row.get("band_miss")),
+        "reach_stage": reach,
+        "refusal_stage": None if reach == "reached_solved_two_channel_band" else reach,
+        "token": token,
+    }
+
+
+def _screen_rejection_stages(ledger: dict, root: Path | None) -> tuple[dict[str, int],
+                                                                      list[dict]]:
+    """Aggregate the stored screen's own rejection stages (``box_gate``, ``bl_panel_fit``...)."""
+    counts: dict[str, int] = {}
+    diagnostics: list[dict] = []
+    if root is None:
+        return counts, [{"path": None, "reason": "no root supplied; screen stages not read"}]
+    for study in ledger.get("screens") or []:
+        label = study.get("path")
+        if not label:
+            continue
+        path = Path(root) / label
+        data, error = _read_json(path)
+        if not isinstance(data, dict):
+            diagnostics.append({"path": label, "reason": error or "screen file is not an object"})
+            continue
+        rejected = data.get("rejected_ledger")
+        if not isinstance(rejected, list):
+            continue
+        for entry in rejected:
+            if not isinstance(entry, dict):
+                continue
+            stage = _text(entry.get("stage")) or "unattributed"
+            counts[stage] = counts.get(stage, 0) + 1
+    return {key: counts[key] for key in sorted(counts)}, sorted(
+        diagnostics, key=lambda item: (item.get("path") or ""))
+
+
+def pairing_funnel(ledger: dict, *, top_k: int = 4, control_k: int = 2,
+                   root: Path | str | None = None) -> dict:
+    """Carry the shortlist forward: top candidates plus diverse controls, with refusal stages.
+
+    ``ledger`` is :func:`build_ledger` output.  ``top_k`` rows are taken in funnel *reach* order
+    (:data:`REACH_ORDER`, documented above as mechanical progress, not acoustic quality);
+    ``control_k`` diverse controls are then picked from the remaining rows, first one per
+    distinct driver, then by ``candidate_id``.  Every row keeps its ``candidate_id`` verbatim
+    and its refusal stage/token, and the record states in its own words that this is not a
+    speaker ranking.
+    """
+    rows = [_pairing_row(row) for row in (ledger.get("join") or {}).get("rows") or []]
+    # The same study is stored more than once on the real store (replay copies share one
+    # study_id). Collapse byte-identical shortlist rows so a copied file cannot look like
+    # extra candidates; the copy count stays visible.
+    collapsed: dict[tuple, dict] = {}
+    duplicates = 0
+    for row in rows:
+        key = (row["candidate_id"], row["driver_id"], row["xo_hz"],
+               tuple(row["xo_band_hz"] or ()))
+        if key in collapsed:
+            duplicates += 1
+            continue
+        collapsed[key] = row
+    rows = list(collapsed.values())
+    rows.sort(key=lambda item: (
+        REACH_ORDER.index(item["reach_stage"]) if item["reach_stage"] in REACH_ORDER
+        else len(REACH_ORDER),
+        item["candidate_id"] or "",
+        item["driver_id"] or "",
+    ))
+    n_top = max(0, min(int(top_k), len(rows)))
+    top = rows[:n_top]
+    taken = {(row["candidate_id"], row["driver_id"]) for row in top}
+    remaining = [row for row in rows if (row["candidate_id"], row["driver_id"]) not in taken]
+
+    controls: list[dict] = []
+    seen_drivers: set[str] = {row.get("driver_id") or "" for row in top}
+    for row in remaining:
+        if len(controls) >= int(control_k):
+            break
+        driver = row.get("driver_id") or ""
+        if driver and driver not in seen_drivers:
+            seen_drivers.add(driver)
+            controls.append({**row, "control_reason": f"distinct_driver:{driver}"})
+    for row in remaining:
+        if len(controls) >= int(control_k):
+            break
+        if any((row["candidate_id"], row["driver_id"]) ==
+               (c["candidate_id"], c["driver_id"]) for c in controls):
+            continue
+        controls.append({**row, "control_reason": "diverse_fill"})
+
+    stages: dict[str, dict[str, int]] = {}
+    for row in rows:
+        stage = row["reach_stage"]
+        stages.setdefault(stage, {})
+        key = row["driver_id"] or "unknown"
+        stages[stage][key] = stages[stage].get(key, 0) + 1
+    screen_counts, screen_diagnostics = _screen_rejection_stages(
+        ledger, Path(root) if root is not None else None)
+
+    carried = top + controls
+    tokens = [HEURISTIC_TOKEN]
+    for token in ledger.get("tokens") or []:
+        if token not in tokens:
+            tokens.append(token)
+    for row in carried:
+        if row["token"] and row["token"] not in tokens:
+            tokens.append(row["token"])
+
+    return {
+        "schema": PAIRING_SCHEMA,
+        "read_only": True,
+        "source": {
+            "ledger_schema": ledger.get("schema"),
+            "root": (ledger.get("source") or {}).get("root"),
+            "screens_root": (ledger.get("source") or {}).get("screens_root"),
+            "system_root": (ledger.get("source") or {}).get("system_root"),
+        },
+        "top_candidates": top,
+        "controls": controls,
+        "stages": {
+            "reach_order": list(REACH_ORDER),
+            "candidate_refusal_stage_by_driver": {
+                stage: dict(sorted(by_driver.items()))
+                for stage, by_driver in sorted(stages.items())},
+            "screen_rejection_stage_counts": screen_counts,
+            "screen_diagnostics": screen_diagnostics,
+        },
+        "tokens": tokens,
+        "claims": {
+            "is_speaker_ranking": False,
+            "is_shortlist_only": True,
+            "note": ("The top candidates are a mechanical funnel reach list and the controls are "
+                     "diverse arms, not better or worse speakers. No acoustic comparison, score "
+                     "or winner is produced here; that needs a calibrated two-channel case and "
+                     "an explicit metrics report."),
+        },
+        "counts": {
+            "shortlist_rows": len(rows),
+            "duplicate_shortlist_copies_collapsed": duplicates,
+            "carried": len(carried),
+            "top": len(top),
+            "controls": len(controls),
+        },
+    }
+
+
+def render_pairing_markdown(pairing: dict) -> str:
+    """Deterministic Markdown view of the pairing funnel (never a speaker ranking)."""
+    claims = pairing.get("claims") or {}
+    lines = [
+        "# Pairing funnel (mechanical reach only)", "",
+        f"Schema: `{pairing.get('schema')}`  ",
+        f"Speaker ranking: {claims.get('is_speaker_ranking')}  ",
+        f"Note: {claims.get('note')}", "",
+        "## Tokens", "",
+    ]
+    lines.extend(f"- `{token}`" for token in pairing.get("tokens") or [])
+    refusals = pairing.get("case_refusals") or []
+    if refusals:
+        run = pairing.get("case_run") or {}
+        lines.extend(["", "## Case run (per-case isolation)", "",
+                      f"Studied: {', '.join(run.get('studied') or []) or '(none)'}  ",
+                      f"Exit rule: {run.get('exit_rule')}", "",
+                      "| case | refused | token | samples in band | reason |",
+                      "| --- | --- | --- | --- | --- |"])
+        for row in refusals:
+            lines.append(
+                f"| {row.get('case')} | {row.get('refused')} | `{row.get('token')}` | "
+                f"{row.get('samples_in_band')} | {str(row.get('reason'))[:120]} |")
+    lines.extend(["", "## Refusal stage counts", "", "| stage | counts by driver |",
+                  "| --- | --- |"])
+    for stage, by_driver in (pairing.get("stages") or {}).get(
+            "candidate_refusal_stage_by_driver", {}).items():
+        lines.append(f"| {stage} | " + ", ".join(
+            f"{driver}: {count}" for driver, count in sorted(by_driver.items())) + " |")
+    screen_counts = (pairing.get("stages") or {}).get("screen_rejection_stage_counts") or {}
+    lines.extend(["", "### Screen rejections (stored screen ledger)", "",
+                  "| stage | count |", "| --- | --- |"])
+    for stage, count in sorted(screen_counts.items()):
+        lines.append(f"| {stage} | {count} |")
+    lines.extend([
+        "", "## Carried forward", "",
+        "| role | candidate_id | driver | xo_hz | band_hz | outcome | refusal stage | token |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ])
+    for role, rows in (("top", pairing.get("top_candidates") or []),
+                       ("control", pairing.get("controls") or [])):
+        for row in rows:
+            band = row.get("xo_band_hz")
+            band_text = "-" if not band else f"{_fmt(band[0])}..{_fmt(band[1])}"
+            lines.append(
+                f"| {role} | {_fmt(row.get('candidate_id'))} | {_fmt(row.get('driver_id'))} | "
+                f"{_fmt(row.get('xo_hz'))} | {band_text} | {_fmt(row.get('outcome'))} | "
+                f"{_fmt(row.get('refusal_stage'))} | {_fmt(row.get('token'))} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_pairing(pairing: dict, out_dir: Path | str) -> dict[str, str]:
+    """Write ``pairing_funnel.json`` + ``pairing_funnel.md`` under ``out_dir``."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    json_path = out / PAIRING_JSON
+    md_path = out / PAIRING_MARKDOWN
+    json_path.write_text(
+        json.dumps(pairing, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8")
+    md_path.write_text(render_pairing_markdown(pairing), encoding="utf-8")
     return {"json": str(json_path), "markdown": str(md_path)}

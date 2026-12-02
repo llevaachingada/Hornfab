@@ -47,12 +47,46 @@ def test_full_circles_read_front_and_back(tmp_path: Path):
     ang = out["angles360"]
     assert ang[0] == -180.0 and ang[-1] == 180.0 and len(ang) == 145
     c = len(ang) // 2                                      # a = 0 (front)
-    for key in ("polar_h360", "polar_v360"):
+    for key in ("polar_h360", "polar_v360", "polar_d45_360"):
         row = out[key][0]
         assert row[c] == pytest.approx(0.0), f"{key}: front must be on-axis"
         assert row[0] == pytest.approx(-FRONT_BACK_DB), f"{key}: −180° is the back pole"
         assert row[-1] == pytest.approx(-FRONT_BACK_DB), f"{key}: +180° is the back pole"
     assert len(out["polar_h360"]) == 3 and len(out["polar_h360"][0]) == 145
+
+
+def test_diagonal_is_independent_signed_balloon_slice(tmp_path: Path):
+    from hornlab_search.gui.data import _balloon_full_circles
+
+    # H and V are both 0 dB at the equator, but the two diagonal rays
+    # differ. The opposite half must not be mirrored from the positive half.
+    n_t, n_p = 19, 8
+    bal = np.zeros((2, n_t, n_p))
+    bal[:, 1:-1, 1] = -17.0  # phi=45
+    bal[:, 1:-1, 5] = -9.0   # phi=225
+    bal[:, 1:-1, 3] = -3.0   # phi=135 (not the requested cut)
+    bal[:, 1:-1, 7] = -2.0   # phi=315
+    p = tmp_path / "diagonal.npz"
+    np.savez(p, spl_balloon_db=bal.reshape(2, -1),
+             meta=np.array(json.dumps({"balloon_grid": [n_t, n_p]})))
+    with np.load(p, allow_pickle=False) as z:
+        out = _balloon_full_circles(z)
+    angles = out["angles_d45"]
+    assert angles[0] == -90 and angles[-1] == 90 and len(angles) == 73
+    assert out["polar_d45"][0][0] == -9.0
+    assert out["polar_d45"][0][-1] == -17.0
+    assert out["polar_d45"][0][36] == 0.0
+    assert out["polar_d45"][0] == out["polar_d45_360"][0][36:109]
+    assert out["polar_h360"][0][108] == out["polar_v360"][0][108] == 0.0
+
+
+def test_no_diagonal_without_balloon(tmp_path: Path):
+    from hornlab_search.gui.data import _balloon_full_circles
+
+    p = tmp_path / "cuts_only.npz"
+    np.savez(p, spl_h_db=np.zeros((2, 3)), spl_v_db=np.zeros((2, 3)))
+    with np.load(p, allow_pickle=False) as z:
+        assert _balloon_full_circles(z) == {}
 
 
 _SCRIPT = r'''

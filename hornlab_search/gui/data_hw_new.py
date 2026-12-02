@@ -304,7 +304,10 @@ def hw_drivers(root: str | Path, store: str | Path) -> dict:
         notes.append(f"no driver T/S directory at {_label(repo, ts_dir)}")
         return {"drivers": [], "notes": notes}
 
-    catalog = W.load_driver_catalog(ts_dir=ts_dir, geometry_dir=geometry_dir)
+    # Discover additive catalog records without changing historical default study cohorts.
+    stems = sorted(p.stem for p in ts_dir.glob("*.yaml")
+                   if p.is_file() and _KEY_PART.fullmatch(p.stem) and ".." not in p.stem)
+    catalog = W.load_driver_catalog(stems, ts_dir=ts_dir, geometry_dir=geometry_dir)
     for rejected in catalog.rejected:
         notes.append(f"{rejected.get('driver_id')}: {rejected.get('reason')}")
     notes.append(_R15_NOTE)

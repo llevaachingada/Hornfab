@@ -18,6 +18,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from hornlab_search.system import provenance  # noqa: E402
+from hornlab_search.system import reference as REF  # noqa: E402
 from hornlab_search.system.boundarylab import stage as S  # noqa: E402
 from hornlab_search.system.boundarylab.probe import BLCapabilityError, BLRoot, probe_boundarylab  # noqa: E402
 
@@ -166,6 +167,94 @@ def test_stage_horn_dry_run_records_explicit_groups_and_drops_air_volume(tmp_pat
     assert spec["horn"]["scale_factor"] == 1.0
     assert "air_volume_m3_min" not in spec["expectations"]
     assert spec["expectations"]["mmd_kg"] == 0.035
+
+
+def test_stage_horn_dry_run_records_the_pose_verbatim(tmp_path: Path) -> None:
+    """The stage spec/manifest carries the resolved pose unchanged (CLI ``--pose`` path)."""
+    root = fake_bl_root(tmp_path)
+    horn = write_closed_box_double(tmp_path / "horn" / "mesh.msh")
+    pose = {
+        "kind": "horn_cabinet_pose_v1",
+        "layout": "seated_overhang",
+        "dx_mm": 0.0,
+        "dy_mm": 268.674157,
+        "dz_mm": 13.0,
+        "translation_mm": [0.0, 268.674157, 13.0],
+        "clearance_mm": 3.0,
+        "clearance": {"status": "PASS"},
+        "geometry_id": "ecfae5f89ebee429",
+        "detail": {"driver_frame": {"frame_od_mm": 315.2,
+                                    "depth_behind_baffle_mm": 140.6,
+                                    "center_y_mm": 98.0}},
+    }
+    result = S.stage_horn_project(
+        root, horn, source_group="horn_throat", pose=pose, mesh_role="test_double",
+        translation_mm=(0.0, 268.674157, 13.0), store_root=tmp_path, run_now=False,
+    )
+    spec = result.detail["spec_dry_run"]
+    assert isinstance(spec, dict)
+    assert spec["pose"] == pose
+    assert spec["pose"]["translation_mm"] == [0.0, 268.674157, 13.0]
+    assert spec["pose"]["geometry_id"] == "ecfae5f89ebee429"
+
+
+def test_dry_run_creates_no_case_directory(tmp_path: Path) -> None:
+    """`run_now=False` builds the spec only: no store, no case directory, no artifacts."""
+    root = fake_bl_root(tmp_path)
+    horn = write_closed_box_double(tmp_path / "horn" / "mesh.msh")
+    result = S.stage_horn_project(
+        root, horn, source_group="horn_throat", mesh_role="test_double",
+        store_root=tmp_path, run_now=False,
+    )
+    spec = result.detail["spec_dry_run"]
+    assert spec["case_dir"] == str(result.case_dir)
+    assert not Path(result.case_dir).exists()
+    assert not (tmp_path / "system").exists()
+    assert not list(tmp_path.rglob("adapter_spec.json"))
+    assert not list(tmp_path.rglob("manifest.json"))
+
+
+def test_dry_run_refuses_an_occupied_case_directory(tmp_path: Path) -> None:
+    root = fake_bl_root(tmp_path)
+    horn = write_closed_box_double(tmp_path / "horn" / "mesh.msh")
+    occupied = tmp_path / "occupied"
+    occupied.mkdir()
+    (occupied / "keep.txt").write_text("keep", encoding="utf-8")
+    with pytest.raises(ValueError, match="already contains artifacts"):
+        S.stage_horn_project(
+            root, horn, source_group="horn_throat", mesh_role="test_double",
+            case_dir=occupied, store_root=tmp_path, run_now=False,
+        )
+    # The parent path keeps its typed refusal too (nothing is written either way).
+    with pytest.raises(REF.ReferenceError, match="already contains artifacts"):
+        REF.prepare(
+            root=root, horn_mesh=horn, source_group="horn_throat", case_dir=occupied,
+            store_root=tmp_path, run_now=False,
+        )
+    assert (occupied / "keep.txt").read_text(encoding="utf-8") == "keep"
+    assert sorted(p.name for p in occupied.iterdir()) == ["keep.txt"]
+
+
+def test_run_now_creates_the_case_and_writes_the_manifest(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = fake_bl_root(tmp_path)
+    horn = write_closed_box_double(tmp_path / "horn" / "mesh.msh")
+
+    def fake_execute(argv, timeout_s, cancel_path):  # noqa: ANN001 - mirrors _execute
+        return 1, ["[adapter] mocked runner refusal"]
+
+    monkeypatch.setattr(S, "_execute", fake_execute)
+    result = S.stage_horn_project(
+        root, horn, source_group="horn_throat", mesh_role="test_double",
+        store_root=tmp_path,
+    )
+    case = Path(result.case_dir)
+    assert case.is_dir()
+    assert (case / "adapter_spec.json").is_file()
+    assert result.manifest_path is not None and result.manifest_path.is_file()
+    payload = provenance.load_manifest(result.manifest_path)["payload"]
+    assert payload["kind"] == "bl_stage_horn_project"
+    assert payload["spec"]["case_dir"] == str(case)
 
 
 def test_unknown_override_key_is_rejected_locally(tmp_path: Path) -> None:

@@ -1,5 +1,10 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass: system integration, GUI and acoustic-field tools
+
+- Consolidated the remaining system/GUI work: horn+woofer assembly and contracts, Boundary Lab result/stage handling, calibration/funnel/portfolio/reference paths, GUI backend + static frontend, crossover study views, acoustic-field 3D/2D visualization and driver-geometry example catalogs.
+- Targeted tests (pinned interpreter, thread caps): 17 system/GUI/field test files -> `245 passed, 5 skipped`, exit 0. The five skips are real Boundary Lab workflow tests gated by `HORNLAB_BL_REAL_TESTS=1` (environment only, not weakened assertions); no solver, GPU or live BL job was launched.
+- Note: the larger raw-primary crossover/calibration correction and its GUI wiring were already published in `666e32d8` by the owning lane; this commit completes the remaining interface files and adds the driver-catalog examples. No test was loosened.
 ## 2026-12-02 - integration pass: clean-checkout imports and missed tests
 
 - Found a clean-checkout hazard in the prior integration commit: `tests/test_campaign_size_policy.py` imported `hornlab_search/search/campaign_size_policy.py`, which was still untracked. It is now committed, along with the untracked BO config-pool/geometry-preflight tests, `tests/test_hf16k_compare.py`, the modified literature registry and its tests, and the blind runner's `research_blind_v1.runs.json` record.

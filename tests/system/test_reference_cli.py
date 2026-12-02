@@ -203,6 +203,39 @@ def test_prepare_dry_run_creates_nothing(tmp_path: Path, monkeypatch) -> None:
     assert not (tmp_path / "store").exists()
 
 
+def test_prepare_without_a_root_uses_the_read_only_probe(tmp_path: Path, monkeypatch) -> None:
+    """``--root`` documents "default: probe", so an unspecified root must probe, not refuse.
+
+    Regression: GUI staging never passes ``--root`` and used to die with
+    REFERENCE_BL_ROOT_MISSING before the spec was built (2026-12-01).
+    """
+    _install_fake_stage(monkeypatch, has_horn=False)
+    root = _fake_root(tmp_path)
+
+    class _Probe:
+        status = "BL_CAPABILITY_OK"
+
+        @property
+        def verified_root(self) -> BLRoot:
+            return root
+
+    monkeypatch.setattr(REF, "probe_boundarylab", lambda **kwargs: _Probe())
+    prepared = REF.prepare(None, store_root=tmp_path / "store", run_now=False)
+    assert prepared.ok is False  # no full-domain horn mesh in this fixture
+    assert "REFERENCE_BL_ROOT_MISSING" not in str(prepared.blockers)
+
+
+def test_prepare_without_a_root_refuses_when_the_probe_finds_nothing(monkeypatch) -> None:
+    class _Probe:
+        status = "BL_CAPABILITY_MISSING"
+
+        verified_root = None
+
+    monkeypatch.setattr(REF, "probe_boundarylab", lambda **kwargs: _Probe())
+    with pytest.raises(REF.ReferenceError, match="REFERENCE_BL_ROOT_MISSING"):
+        REF.prepare(None, run_now=False)
+
+
 def test_prepare_horn_mesh_requires_an_explicit_source_group(tmp_path: Path) -> None:
     root = _fake_root(tmp_path)
     with pytest.raises(REF.ReferenceError, match="REFERENCE_SOURCE_GROUP_REQUIRED"):
@@ -412,6 +445,13 @@ def test_recomposition_records_a_mixed_per_input_refusal(tmp_path: Path) -> None
     assert summed.shared_sensitivity_reference is False
     assert "SENSITIVITY_REFERENCE_MISMATCH" in (summed.refusal_reason or "")
     assert np.all(np.isfinite(summed.total_pa))
+    # Parent reconciliation 2026-11-30: a nominal per-input sum is machine-readably excluded
+    # from calibrated outputs, SPL claims and ranking, while staying readable for provenance.
+    assert summed.basis_label == REF.SUM_BASIS_NOMINAL
+    assert summed.usable_as_physical is False
+    with pytest.raises(REF.ReferenceError) as excinfo:
+        REF.require_shared_sensitivity(summed)
+    assert "REFERENCE_SUM_NOT_PHYSICAL" in str(excinfo.value)
 
 
 def test_report_contains_presets_lobing_and_honesty_labels(tmp_path: Path) -> None:

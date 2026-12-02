@@ -1,0 +1,25 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-01.
+name: Eighteen Sound 10NW650
+kind: cone
+re_ohm: 5
+le_mh: 0.7
+bl_tm: 14
+sd_cm2: 346
+xmax_mm: 7
+p_aes_w: 300
+fs_hz: 51
+qms: 8
+mms_g: 34
+vas_l: 48
+cutout_mm: 230
+depth_mm: 131
+frame_od_mm: 260
+sens_db_2v83: 96
+source: https://www.eighteensound.it/en/products/lf-driver/10-0/8/10NW650
+notes: Manufacturer source reviewed 2026-12-01. Published nominal power in p_aes_w
+  (2 h pink noise; not program), 2.83 V sensitivity; Qes 0.29 Qts 0.28; range 60-6000
+  Hz; recommended 30 L / 55 Hz; flange/gasket 9 mm, bolt circle 243 mm. Current alternative
+  to 10NMB420 per manufacturer. Mmd/Cms/Rms not published; loader derives Cms/Rms.
+  Balanced efficient two-way/sub-supported comparator. Cone depth, surround width,
+  dust-cap diameter and mounting depth remain unverified; installed-tier geometry
+  incomplete.

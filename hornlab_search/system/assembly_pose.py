@@ -134,7 +134,7 @@ class AssemblyPose:
             "transform_m": [list(row) for row in self.transform_m],
             "support": self.support,
             "clearance_mm": self.clearance_mm,
-            "horn_mesh_path": self.horn_mesh_path,
+            "horn_mesh_path": _pose_path_text(self.horn_mesh_path),
             "horn_mesh_sha256": self.horn_mesh_sha256,
             "horn_design_hash": self.horn_design_hash,
             "horn_bbox_mm": list(self.horn_bbox_mm),
@@ -185,6 +185,26 @@ def _cabinet_sha(width_mm: float, height_mm: float, depth_mm: float) -> str:
     payload = {"w_mm": round(float(width_mm), 9), "h_mm": round(float(height_mm), 9),
                "d_mm": round(float(depth_mm), 9), "frame": "baffle_z0_body_zneg"}
     return C.domain_sha16("system.cabinet_box_v1", payload)
+
+
+def _pose_path_text(path: str | Path) -> str:
+    """Repo-relative POSIX path for a mesh inside the checkout, else an absolute POSIX path.
+
+    A pose is serialised into a stage plan and hashed into ``plan_id``; embedding a
+    machine-specific checkout path would make the same assembly hash differently on another
+    machine.  ``resolve_pose`` still keeps the absolute path on the dataclass, so equality
+    with an older pose file is unchanged -- only the serialised value is normalised.
+    """
+    text = str(path)
+    candidate = Path(text)
+    if not candidate.is_absolute():
+        return candidate.as_posix()
+    resolved = candidate.resolve()
+    repo = Path(__file__).resolve().parents[2]
+    try:
+        return resolved.relative_to(repo).as_posix()
+    except ValueError:
+        return resolved.as_posix()
 
 
 def _file_sha(path: Path) -> str:

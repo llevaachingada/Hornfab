@@ -48,6 +48,37 @@ def test_compatible_bases_sum_flag() -> None:
     assert not ok
 
 
+def test_compatible_bases_compare_frame_values_not_just_presence() -> None:
+    """A declared distance/origin is not enough: the *values* must describe one shared frame."""
+    a = _basis()
+    # Inside the documented absolute tolerance: still one frame.
+    ok, reason = a.compatible_for_sum_with(_basis(distance_m=2.0 + 5e-10))
+    assert ok, reason
+    ok, reason = a.compatible_for_sum_with(_basis(origin_xyz_m=(0.0, 0.0, 5e-10)))
+    assert ok, reason
+    # A real difference in distance, origin or source geometry is refused by value.
+    ok, reason = a.compatible_for_sum_with(_basis(distance_m=3.0))
+    assert not ok and "distance" in reason
+    ok, reason = a.compatible_for_sum_with(_basis(origin_xyz_m=(0.0, 0.0, 1e-8)))
+    assert not ok and "origin" in reason
+    ok, reason = a.compatible_for_sum_with(_basis(source_geometry_hash="other-geom"))
+    assert not ok and "geometry" in reason
+    # The tolerances are exported so callers can reason about them.
+    assert C.FRAME_DISTANCE_TOL_M == C.FRAME_ORIGIN_TOL_M == 1e-9
+
+
+def test_require_compatible_bases_is_the_one_shared_guard() -> None:
+    bases = {"horn": _basis(), "woofer": _basis(per_input="V_rms")}
+    with pytest.raises(C.IncompatibleBasis, match="per_input"):
+        C.require_compatible_bases(bases, ("horn", "woofer"))
+    with pytest.raises(C.IncompatibleBasis, match="no SourceBasis"):
+        C.require_compatible_bases({"horn": _basis()}, ("horn", "woofer"))
+    C.require_compatible_bases({"horn": _basis(), "woofer": _basis()}, ("horn", "woofer"))
+    with pytest.raises(C.IncompatibleBasis, match="distance"):
+        C.require_compatible_bases(
+            {"horn": _basis(), "woofer": _basis(distance_m=1.0)}, ("horn", "woofer"))
+
+
 # --------------------------------------------------------------------------- phase honesty
 
 def _asset(quality: C.AssetQuality, fields: frozenset[str] = frozenset({"p_h", "p_v"})) -> C.HornAsset:

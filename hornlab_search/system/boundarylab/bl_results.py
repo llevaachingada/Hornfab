@@ -62,9 +62,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal, Mapping
+from typing import Any, Literal, Mapping, Sequence
 
 import numpy as np
 
@@ -86,6 +87,7 @@ __all__ = [
     "BLHeadlessResult",
     "is_bl_headless_result_dir",
     "read_bl_headless_result",
+    "require_shared_sensitivity_reference",
     "to_system_response",
 ]
 
@@ -535,20 +537,36 @@ class BLHeadlessResult:
 
     def assert_shared_sensitivity_reference(self, domain_id: str) -> str:
         """Require one comparable per-input reference across the domain's excitations."""
-        fields = self.fields_for(domain_id)
-        reference = fields[0].basis.per_input
-        for field in fields[1:]:
-            if field.basis.per_input != reference:
-                raise C.IncompatibleBasis(
-                    "SENSITIVITY_REFERENCE_MISMATCH: excitation "
-                    f"{fields[0].excitation_id!r} is Pa per {reference!r} but "
-                    f"{field.excitation_id!r} is Pa per {field.basis.per_input!r}; these are not "
-                    "comparable sensitivity references. Apply the electrodynamic model for the "
-                    "voltage port (or drive both as normal velocity) before any coherent sum.")
-        return reference
+        return require_shared_sensitivity_reference(self.fields_for(domain_id))
 
 
 # --------------------------------------------------------------------------- domain reading
+
+def require_shared_sensitivity_reference(fields: Sequence[BLPressureBasis]) -> str:
+    """One guard for "these fields may be summed as stored" (shared with ``combine``).
+
+    Checks the per-input sensitivity reference (``SENSITIVITY_REFERENCE_MISMATCH``) and then the
+    value-level observation frame/source identity through
+    :func:`hornlab_search.system.contracts.require_compatible_bases`, so the reader and the
+    combiner cannot disagree about whether two fields share a frame.
+    """
+    fields = tuple(fields)
+    if not fields:
+        raise _error("EXCITATION_BASIS_UNKNOWN",
+                     "no complex pressure basis to check for a shared sensitivity reference")
+    reference = fields[0].basis.per_input
+    for field in fields[1:]:
+        if field.basis.per_input != reference:
+            raise C.IncompatibleBasis(
+                "SENSITIVITY_REFERENCE_MISMATCH: excitation "
+                f"{fields[0].excitation_id!r} is Pa per {reference!r} but "
+                f"{field.excitation_id!r} is Pa per {field.basis.per_input!r}; these are not "
+                "comparable sensitivity references. Apply the electrodynamic model for the "
+                "voltage port (or drive both as normal velocity) before any coherent sum.")
+    names = [field.excitation_id for field in fields]
+    C.require_compatible_bases({field.excitation_id: field.basis for field in fields}, names)
+    return reference
+
 
 class _DomainStore:
     """Lazy access to ``domains.json`` + ``domains.npz`` (no topology is loaded)."""
@@ -659,6 +677,33 @@ class _FrequencyBlock:
     pressure: tuple[tuple[str, str, np.ndarray], ...]
     axes_source: str
     phasor_convention: str
+    #: ``diagnostics.transducer_reference_voltage_v`` for this frequency, if the solver declared it.
+    reference_voltage_v: float | None = None
+
+
+def _diagnostic_reference_voltage(diagnostics: Mapping[str, Any],
+                                  meta_path: Path) -> float | None:
+    """``diagnostics.transducer_reference_voltage_v`` for one frequency, or ``None``.
+
+    Boundary Lab records the voltage-port reference it actually drove
+    (``src/blab/config.py:17`` ``DEFAULT_CHANNEL_VOLTAGE_V = 2.83``, overridable per solve through
+    ``solver_options.transducer_reference_voltage_v``). The stored pressure of a ``voltage`` port is
+    Pa per *that* value, so the reader surfaces it instead of letting a caller assume 1 V or 2.83 V.
+    """
+    raw = diagnostics.get("transducer_reference_voltage_v")
+    if raw is None:
+        return None
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        raise _error("SCHEMA_MISMATCH",
+                     f"{meta_path} diagnostics.transducer_reference_voltage_v is not a number: "
+                     f"{raw!r}") from None
+    if not math.isfinite(value) or value <= 0.0:
+        raise _error("SCHEMA_MISMATCH",
+                     f"{meta_path} diagnostics.transducer_reference_voltage_v must be finite and "
+                     f"> 0, got {raw!r}")
+    return value
 
 
 def _frequency_tolerance(expected_hz: float) -> float:
@@ -711,6 +756,7 @@ def _read_frequency_block(
     diagnostics = meta.get("diagnostics")
     diagnostics = diagnostics if isinstance(diagnostics, Mapping) else {}
     convention = str(diagnostics.get("phasor_convention", expected_convention))
+    reference_voltage_v = _diagnostic_reference_voltage(diagnostics, meta_path)
 
     quantities = meta.get("quantities")
     if not isinstance(quantities, list):
@@ -809,6 +855,7 @@ def _read_frequency_block(
         pressure=tuple(blocks),
         axes_source=";".join(sorted(axes_sources)),
         phasor_convention=convention,
+        reference_voltage_v=reference_voltage_v,
     )
 
 
@@ -1110,6 +1157,34 @@ def read_bl_headless_result(
             notes.append(f"domain {observation.domain_id!r} kind {observation.kind!r} has no "
                          "declared sampling-frame mapping; angular_frame='unknown'")
 
+    # BL records the voltage-port reference it drove per frequency; surface one stable value only
+    # when every completed frequency declares the same one (no averaging, no guessing).
+    reference_by_frequency: list[float | None] = [None] * int(frequencies.size)
+    declared: list[float] = []
+    undeclared = 0
+    for block in blocks:
+        reference_by_frequency[int(block.index)] = block.reference_voltage_v
+        if block.reference_voltage_v is None:
+            undeclared += 1
+        else:
+            declared.append(float(block.reference_voltage_v))
+    reference_voltage: float | None = None
+    if not declared:
+        reference_status = "absent"
+    elif undeclared:
+        reference_status = "partial"
+        notes.append(
+            f"transducer_reference_voltage_v is declared on {len(declared)} of "
+            f"{len(blocks)} completed frequencies; no single voltage reference is claimed")
+    elif all(math.isclose(value, declared[0], rel_tol=1e-12) for value in declared):
+        reference_voltage = declared[0]
+        reference_status = "consistent"
+    else:
+        reference_status = "inconsistent"
+        notes.append(
+            "transducer_reference_voltage_v differs across frequencies "
+            f"{sorted(set(declared))}; no single voltage reference is claimed")
+
     provenance = BLResultProvenance(
         output_dir=str(root),
         manifest_path=str(manifest_path),
@@ -1154,6 +1229,15 @@ def read_bl_headless_result(
         "completed_frequencies": int(completed.size),
         "missing_frequency_indices": list(missing_indices),
         "axes_source": "+".join(sorted(axes_sources)),
+        # BL drives a voltage port at its own reference voltage, so a "V_rms" basis is
+        # Pa per that value, not necessarily per 1 V. Surfaced here so no caller re-parses the
+        # per-frequency JSON or guesses between 1 V and 2.83 V.
+        "transducer_reference_voltage_v": reference_voltage,
+        "transducer_reference_voltage_v_status": reference_status,
+        "transducer_reference_voltage_v_by_frequency": reference_by_frequency,
+        "transducer_reference_voltage_v_source": (
+            "frequencies/*.json diagnostics.transducer_reference_voltage_v"
+            if reference_status != "absent" else None),
         "phase_qualified": True,
         "claims_allowed": (
             "per_excitation_complex_pressure_basis",

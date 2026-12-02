@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from conftest import requires_mesher  # noqa: E402
 from hornlab_search.design.generators import grid as grid_gen  # noqa: E402
 from hornlab_search.system import horn_full_domain as H  # noqa: E402
+from hornlab_search.system import horn_assets as HA  # noqa: E402
 from hornlab_search.types import Design  # noqa: E402
 
 
@@ -149,6 +150,18 @@ def test_discover_asset_reads_the_saved_recipe_and_checks_its_hash(tmp_path: Pat
     assert ref.design.params["grid"]["n_phi"] == 15
 
 
+def test_discover_asset_uses_shared_runs_root_and_explicit_override(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    run, design_hash = _write_saved_design(tmp_path)
+    monkeypatch.delenv(HA.RUNS_ROOT_ENV, raising=False)
+    assert H.DEFAULT_RUNS_ROOT == HA.default_runs_root()
+    monkeypatch.setenv(HA.RUNS_ROOT_ENV, str(tmp_path / "runs"))
+    ref = H.discover_asset(run_name=run.name, design_hash=design_hash)
+    assert ref.design_hash == design_hash
+    with pytest.raises(FileNotFoundError):
+        H.discover_asset(tmp_path / "absent", run.name, design_hash)
+
+
 def test_discover_asset_refuses_a_recipe_that_changed_under_its_hash(tmp_path: Path) -> None:
     run, design_hash = _write_saved_design(tmp_path)
     design_json = run / "designs" / design_hash / "design.json"
@@ -169,7 +182,7 @@ def test_full_domain_rebuild_closes_the_reference_case(tmp_path: Path) -> None:
     CPU gmsh only (no GPU, no solve).  The canonical run tree is read-only; if this
     machine does not carry it, the test skips with the suite's existing asset wording.
     """
-    design_dir = (H.DEFAULT_RUNS_ROOT / H.DEFAULT_RUN_NAME / "designs"
+    design_dir = (HA.default_runs_root() / H.DEFAULT_RUN_NAME / "designs"
                   / H.DEFAULT_DESIGN_HASH)
     if not (design_dir / "design.json").is_file():
         pytest.skip("canonical run mesh not present")

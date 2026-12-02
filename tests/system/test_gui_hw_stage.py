@@ -21,6 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from hornlab_search.gui import data_hw_stage as HWS  # noqa: E402
 from hornlab_search.gui import jobs as J  # noqa: E402
+from hornlab_search.system import assembly_pose as AP  # noqa: E402
+from hornlab_search.system import stage_plan as SP  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 STORE = REPO / "system_runs"
@@ -374,3 +376,290 @@ def test_entry_script_stage_help_runs_under_the_venv_python() -> None:
     first = proc.stdout.splitlines()[0]
     assert first.startswith("gui_system_job argv: stage --help")
     assert "prepare" in proc.stdout
+
+
+# --------------------------------------------------------------------------- resolved pose
+#
+# The stage verb maps to ``reference prepare``, which already accepts ``--pose`` and records
+# the pose verbatim.  These tests pin the one resolution path: a pose is forwarded as a file
+# (never as a translation), a mapping is written into the store first, and a conflicting
+# translation is refused.
+
+
+def _resolved_pose(root: Path) -> dict:
+    """A real AssemblyPose over the mini-repo's test-double mesh."""
+    mesh = root / "system_runs" / MESH_REL
+    pose = AP.resolve_pose(
+        mesh, cabinet={"external_width_mm": 320.0, "external_height_mm": 500.0,
+                       "external_depth_mm": 360.0},
+        dz_mm=0.0, clearance_mm=3.0, horn_design_hash="deadbeefcafe")
+    return pose.to_dict()
+
+
+def _pose_args(pose: dict, **over: dict) -> dict:
+    args = _stage_args(pose=pose, translation_z_mm=None)
+    args.update(over)
+    return args
+
+
+def test_stage_argv_materialises_a_pose_mapping_under_the_store(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    jm = _jm(root)
+    argv, gpu = jm.build_argv("hw-stage", _pose_args(pose))
+    assert gpu is False
+    assert "--pose" in argv
+    assert "--translation-mm" not in argv
+    label = argv[argv.index("--pose") + 1]
+    assert label.startswith("system_runs/stage_poses/pose_")
+    assert label.endswith(".json")
+    stored = root / label
+    assert stored.is_file()
+    assert json.loads(stored.read_text(encoding="utf-8")) == pose
+    # The same payload always resolves to the same file: preview and launch cannot drift.
+    again, _ = jm.build_argv("hw-stage", _pose_args(pose))
+    assert again == argv
+
+
+def test_stage_argv_forwards_a_store_relative_pose_file(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    folder = root / "system_runs" / "poses_2026-11-22"
+    folder.mkdir(parents=True)
+    (folder / "p2b_overhang_dz013.json").write_text(json.dumps(pose), encoding="utf-8")
+    argv, _ = _jm(root).build_argv(
+        "hw-stage", _pose_args("poses_2026-11-22/p2b_overhang_dz013.json"))
+    assert argv[argv.index("--pose") + 1] == \
+        "system_runs/poses_2026-11-22/p2b_overhang_dz013.json"
+    assert "--translation-mm" not in argv
+
+
+def test_stage_argv_refuses_a_pose_conflicting_with_an_explicit_translation(
+        tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    dx, dy, dz = pose["translation_mm"]
+    with pytest.raises(J.JobError, match="conflicts with the explicit translation"):
+        _jm(root).build_argv("hw-stage", _pose_args(pose, dx_mm=dx, dy_mm=dy, dz_mm=dz + 13))
+
+
+def test_stage_argv_ignores_the_legacy_z_beside_a_pose(tmp_path: Path) -> None:
+    """The old z-only field cannot express x/y, so it never overrides a resolved pose."""
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    argv, _ = _jm(root).build_argv("hw-stage", _pose_args(pose, translation_z_mm=20))
+    assert "--pose" in argv
+    assert "--translation-mm" not in argv
+    preview = HWS.stage_preview(root, root / "system_runs",
+                                _pose_args(pose, translation_z_mm=20))
+    assert preview["translation_source"] == "pose"
+    assert preview["legacy_translation_ignored"] is True
+    assert preview["submitted_translation_z_mm"] == 20.0
+    assert preview["translation_mm"] == [float(v) for v in pose["translation_mm"]]
+
+
+def test_stage_argv_accepts_an_agreeing_translation_beside_a_pose(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    dx, dy, dz = pose["translation_mm"]
+    argv, _ = _jm(root).build_argv("hw-stage", _pose_args(pose, dx_mm=dx, dy_mm=dy, dz_mm=dz))
+    assert "--pose" in argv
+    assert "--translation-mm" not in argv
+
+
+def test_stage_argv_refuses_an_illegal_or_hand_written_pose(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    jm = _jm(root)
+
+    illegal = {**pose, "legal": False, "clearance": {"status": "VIOLATION"}}
+    with pytest.raises(J.JobError, match="not legal"):
+        jm.build_argv("hw-stage", _pose_args(illegal))
+
+    violation = {**pose, "clearance": {**pose["clearance"], "status": "VIOLATION"}}
+    with pytest.raises(J.JobError, match="clearance status"):
+        jm.build_argv("hw-stage", _pose_args(violation))
+
+    hand_written = {**pose, "geometry_id": "ILLEGAL-TEST-ONLY"}
+    with pytest.raises(J.JobError, match="16-hex"):
+        jm.build_argv("hw-stage", _pose_args(hand_written))
+
+
+def test_stage_argv_refuses_a_pose_resolved_for_another_mesh(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    wrong = {**pose, "horn_mesh_sha256": "0" * 64}
+    with pytest.raises(J.JobError, match="different horn mesh"):
+        _jm(root).build_argv("hw-stage", _pose_args(wrong))
+
+
+@pytest.mark.parametrize("value", [
+    "../../outside/pose.json",                # traversal above the store root
+    "outside/pose.json",                      # sibling of the store, not inside it
+])
+def test_stage_argv_refuses_a_pose_outside_the_store(tmp_path: Path, value: str) -> None:
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    (root / "outside").mkdir(parents=True, exist_ok=True)
+    (root / "outside" / "pose.json").write_text(json.dumps(pose), encoding="utf-8")
+    with pytest.raises(J.JobError, match="pose"):
+        _jm(root).build_argv("hw-stage", _pose_args(value))
+    with pytest.raises(J.JobError, match="pose"):
+        _jm(root).build_argv("hw-stage", _pose_args(str((root / "outside" / "pose.json"))))
+
+
+def test_stage_argv_forwards_a_nonzero_y_translation(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    argv, _ = _jm(root).build_argv(
+        "hw-stage", _stage_args(translation_z_mm=None, dx_mm=1.5, dy_mm=328.674157, dz_mm=13))
+    idx = argv.index("--translation-mm")
+    assert argv[idx + 1: idx + 4] == ["1.5", "328.674157", "13"]
+    assert "--pose" not in argv
+    preview = HWS.stage_preview(root, root / "system_runs",
+                                _stage_args(translation_z_mm=None, dx_mm=1.5,
+                                            dy_mm=328.674157, dz_mm=13))
+    assert preview["translation_source"] == "explicit"
+    assert preview["translation_mm"] == [1.5, 328.674157, 13.0]
+
+
+def test_stage_argv_refuses_partial_or_doubled_translations(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    jm = _jm(root)
+    with pytest.raises(J.JobError, match="supplied together"):
+        jm.build_argv("hw-stage", _stage_args(translation_z_mm=None, dz_mm=13))
+    with pytest.raises(J.JobError, match="not both"):
+        jm.build_argv("hw-stage", _stage_args(dx_mm=0, dy_mm=0, dz_mm=13))
+
+
+def test_stage_argv_legacy_z_path_is_unchanged_and_never_a_pose(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    argv, _ = _jm(root).build_argv("hw-stage", _stage_args())
+    idx = argv.index("--translation-mm")
+    assert argv[idx + 1: idx + 4] == ["0", "0", "20"]
+    assert "--pose" not in argv
+    preview = HWS.stage_preview(root, root / "system_runs", _stage_args())
+    assert preview["translation_source"] == "legacy"
+    # No translation and no pose is the historical zero default, still the legacy path.
+    argv, _ = _jm(root).build_argv("hw-stage", _stage_args(translation_z_mm=None))
+    idx = argv.index("--translation-mm")
+    assert argv[idx + 1: idx + 4] == ["0", "0", "0"]
+    assert HWS.stage_preview(
+        root, root / "system_runs",
+        _stage_args(translation_z_mm=None))["legacy_default"] is True
+
+
+def test_stage_preview_and_launch_agree_for_a_pose(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    jm = _jm(root)
+    args = _pose_args(pose)
+    preview = jm.preview("hw-stage", args)
+    argv, _ = jm.build_argv("hw-stage", args)
+    assert preview["gpu"] is False
+    assert preview["command"].endswith(" ".join(argv))
+    assert HWS.stage_preview(root, root / "system_runs", args)["argv"] == argv
+
+
+def test_stage_argv_refuses_a_metres_scale_translation(tmp_path: Path) -> None:
+    """A mm/m mix (369000 mm) is refused, never staged as a metres-away placement."""
+    root = _mini_repo(tmp_path)
+    with pytest.raises(J.JobError, match="metres-as-mm|within"):
+        _jm(root).build_argv(
+            "hw-stage", _stage_args(translation_z_mm=None, dx_mm=0, dy_mm=369000, dz_mm=0))
+
+
+def test_the_forwarded_pose_matches_the_plan_and_manifest(tmp_path: Path) -> None:
+    """The GUI pose file is exactly the pose a StagePlanV1 records/hashes."""
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    argv, _ = _jm(root).build_argv("hw-stage", _pose_args(pose))
+    stored = json.loads((root / argv[argv.index("--pose") + 1]).read_text(encoding="utf-8"))
+    mesh = root / "system_runs" / MESH_REL
+    import hashlib
+
+    sha = hashlib.sha256(mesh.read_bytes()).hexdigest()
+    plans = tmp_path / "plans"
+    plan = SP.StagePlanV1(
+        candidate_id="candidate-retained",
+        asset_id="asset-1",
+        horn_physical_solve_id="solve-1",
+        horn_mesh_sha256=sha,
+        horn_design_hash="deadbeefcafe",
+        horn_mesh_path=mesh.as_posix(),
+        source_group="horn_throat",
+        full_domain_mesh_path=None,
+        full_domain_group=None,
+        cabinet={"external_width_mm": 320.0, "external_height_mm": 500.0,
+                 "external_depth_mm": 360.0, "wall_mm": 18.0, "net_volume_l": 42.0,
+                 "port_length_mm": 220.0, "port_area_m2": 0.002827433388},
+        cabinet_overrides={"wall_m": 0.018},
+        pose=stored,
+        pose_geometry_id=stored["geometry_id"],
+        driver={"driver_yaml": "x.yaml", "model_fidelity": "T_S_SCREEN", "sd_cm2": 533.0,
+                "frame_od_mm": 315.2, "area_equivalent": False,
+                "throat_driver": "UNMODELLED"},
+        bl_validation={"status": "PASS", "clearance": stored["clearance"],
+                       "min_clearance_mm": stored["clearance"]["min_distance_m"] * 1e3},
+        case_dir="system_runs/system/exp/case",
+        spec_id="0000000000000000",
+    )
+    plan.write(plans / "one.json")
+    again = SP.StagePlanV1.load(plans / "one.json")
+    assert again.pose == stored
+    assert again.pose_geometry_id == stored["geometry_id"]
+    assert again.candidate_id == "candidate-retained"
+    assert again.plan_id() == plan.plan_id()
+
+
+def test_stage_argv_refuses_pose_overrides_for_another_box_or_mount(tmp_path: Path) -> None:
+    """The pose and the BL overrides must describe the same cabinet and mount height."""
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    with pytest.raises(J.JobError, match="cabinet width_m"):
+        _jm(root).build_argv("hw-stage", _pose_args(pose, overrides={"width_m": 0.42}))
+    framed = {**pose, "detail": {**pose["detail"],
+                                 "driver_frame": {"frame_od_mm": 315.2,
+                                                  "depth_behind_baffle_mm": 140.6,
+                                                  "center_y_mm": 98.0}}}
+    with pytest.raises(J.JobError, match="frame centre"):
+        _jm(root).build_argv("hw-stage", _pose_args(framed, overrides={"driver_y_m": 0.179}))
+
+
+@pytest.mark.parametrize("key, value", [
+    ("translation_mm", [0.0, 268.674, 0.0]),
+    ("translation", [0.0, 268.674, 0.0]),
+    ("offset_xyz_mm", [0.0, 268.674, 0.0]),
+    ("mount_offset_z_mm", 13.0),
+    ("x_mm", 0.0),
+    ("z", 0.0),
+])
+def test_stage_argv_refuses_an_unread_translation_key(
+        tmp_path: Path, key: str, value) -> None:
+    """A mistyped placement key must be refused, never silently discarded."""
+    root = _mini_repo(tmp_path)
+    payload = _stage_args()
+    payload[key] = value
+    with pytest.raises(J.JobError, match="unsupported translation input") as info:
+        _jm(root).build_argv("hw-stage", payload)
+    assert "pose" in str(info.value)
+    assert "dx_mm/dy_mm/dz_mm" in str(info.value)
+
+
+def test_stage_argv_still_accepts_every_documented_translation_input(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    pose = _resolved_pose(root)
+    for args in (_pose_args(pose),
+                 _pose_args(pose, dx_mm=pose["translation_mm"][0],
+                            dy_mm=pose["translation_mm"][1],
+                            dz_mm=pose["translation_mm"][2]),
+                 _stage_args(),
+                 _stage_args(translation_z_mm=None, dx_mm=0, dy_mm=0, dz_mm=1)):
+        argv, _ = _jm(root).build_argv("hw-stage", args)
+        assert "--pose" in argv or "--translation-mm" in argv
+
+
+def test_stage_options_names_the_store_owned_pose_area(tmp_path: Path) -> None:
+    root = _mini_repo(tmp_path)
+    options = HWS.stage_options(root, root / "system_runs")
+    assert options["pose_dir"] == "system_runs/stage_poses"
+    assert any("--pose" in note for note in options["notes"])

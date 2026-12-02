@@ -1,0 +1,24 @@
+# Additive sourced system comparator; 2026-12-01. See power and impedance conventions in notes.
+name: Eighteen Sound 10NW750
+kind: cone
+re_ohm: 5.8
+le_mh: 0.6
+bl_tm: 16.4
+sd_cm2: 340
+xmax_mm: 7.5
+p_aes_w: 450
+fs_hz: 53
+qms: 5.74
+mms_g: 45
+vas_l: 34
+cutout_mm: 232
+depth_mm: 130
+frame_od_mm: 260
+sens_db_2v83: 94
+source: https://www.eighteensound.it/en/products/lf-driver/10-0/8/10NW750
+notes: Manufacturer source reviewed 2026-12-01. 8 ohm. Nominal power (2 h pink noise,
+  not program) mapped to p_aes_w; Qes .32 Qts .31; range 50-5000 Hz; recommended 25
+  L / 60 Hz. Copper ring plus demodulation ring described by manufacturer; candidate
+  for low-distortion high-headroom midbass. Flange/gasket 11 mm, bolt circle 244 mm.
+  Mmd/Cms/Rms unpublished; loader derives Cms/Rms. Installed-tier cone geometry incomplete;
+  no acoustic response imported.

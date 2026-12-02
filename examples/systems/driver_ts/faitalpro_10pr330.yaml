@@ -1,0 +1,28 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-01.
+name: FaitalPRO 10PR330
+kind: cone
+re_ohm: 5.3
+le_mh: 0.64
+bl_tm: 14.3
+sd_cm2: 348
+xmax_mm: 7.37
+p_aes_w: 300
+fs_hz: 60
+qms: 4.6
+mms_g: 36.5
+vas_l: 32.5
+cutout_mm: 230
+depth_mm: 111
+frame_od_mm: 261
+sens_db_2v83: 96
+source: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101040135
+notes: 'Manufacturer source reviewed 2026-12-01. Published 1 W/1 m (8 ohm nominal
+  equivalent to 2.83 V); Qes 0.36 Qts 0.33; range 60-3150 Hz; Xmax winding-gap formula
+  includes gap/3; no demodulation ring; flange/gasket 12 mm, bolt circle 246 mm, occupied
+  volume 1.3 L. Independent polar/distortion test: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+  . Midbass/sub-supported comparator; not a demonstrated distortion winner. Cone depth,
+  surround width, dust-cap diameter and mounting depth remain unverified; installed-tier
+  geometry incomplete.'
+mmd_g: 29.2
+cms_mm_per_n: 0.19
+rms_kg_s: 3.0

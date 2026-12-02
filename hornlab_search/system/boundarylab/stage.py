@@ -25,8 +25,10 @@ the case manifest under ``result.horn``.
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import os
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
@@ -209,6 +211,22 @@ def _validate_dict(result: bl_run.ValidationResult | None) -> dict[str, Any] | N
     }
 
 
+def _preview_case_dir(experiment_id: str, *, store_root: str | os.PathLike[str] | None,
+                      tag: str) -> Path:
+    """The case path a real launch would derive, computed **without creating it**.
+
+    ``provenance.new_case_dir`` makes the directory as part of deriving the name.  A dry run
+    must build the spec only, so it derives the same layout here and creates nothing.
+    """
+    if not experiment_id or any(c in experiment_id for c in '/\\:*?"<>|'):
+        raise provenance.SchemaError(
+            f"experiment_id must be a safe non-empty label, got {experiment_id!r}")
+    root = Path(store_root) if store_root else provenance.default_store_root()
+    suffix = f"{os.getpid() % 100000:05d}-{uuid.uuid4().hex[:8]}"
+    stamp = _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    return root / "system" / experiment_id / f"{stamp}-{tag}-{suffix}"
+
+
 def _stage(
     root: BLRoot,
     spec: dict[str, Any],
@@ -223,8 +241,26 @@ def _stage(
     kind: str,
     min_clearance_m: float = DEFAULT_MIN_GAP_M,
 ) -> StagedProject:
-    resolved_case_dir = Path(case_dir) if case_dir is not None else provenance.new_case_dir(
-        experiment_id, store_root=store_root, tag=tag)
+    # Resolve the case path first; never create it for a dry run.  A dry run with an explicit
+    # case directory that already holds artifacts is refused (the public `reference.prepare`
+    # path keeps its typed REFERENCE_CASE_EXISTS refusal for real runs).  A real run derives
+    # a fresh directory only when no explicit path was given; its behaviour is unchanged.
+    if case_dir is not None:
+        candidate = Path(case_dir)
+        if not run_now and candidate.exists():
+            if not candidate.is_dir():
+                raise ValueError(f"case path {candidate} exists and is not a directory")
+            if any(candidate.iterdir()):
+                raise ValueError(
+                    f"case directory {candidate} already contains artifacts; a dry run "
+                    "must use an empty or new case directory")
+        resolved_case_dir = candidate
+    elif run_now:
+        resolved_case_dir = provenance.new_case_dir(
+            experiment_id, store_root=store_root, tag=tag)
+    else:
+        resolved_case_dir = _preview_case_dir(
+            experiment_id, store_root=store_root, tag=tag)
     resolved_case_dir = Path(resolved_case_dir)
     spec["case_dir"] = str(resolved_case_dir)
     if not run_now:

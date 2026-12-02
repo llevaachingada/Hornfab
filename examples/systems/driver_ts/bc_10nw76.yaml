@@ -1,0 +1,25 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-01.
+name: B&C 10NW76
+kind: cone
+re_ohm: 5.5
+le_mh: 0.38
+bl_tm: 20
+sd_cm2: 320
+xmax_mm: 6.8
+p_aes_w: 400
+fs_hz: 67
+qms: 7.8
+mms_g: 47
+vas_l: 17.6
+cutout_mm: 233
+depth_mm: 119
+frame_od_mm: 261
+sens_db_2v83: 96.5
+source: https://bcspeakers.com/en/products/lf-driver/10/8/10NW76/
+notes: 'Manufacturer source reviewed 2026-12-01. Published nominal power in p_aes_w
+  (not program rating), nominal 8-ohm sensitivity; Qes 0.27 Qts 0.26; range 65-3500
+  Hz; recommended 26 L / 65 Hz; flange/gasket 13 mm, bolt circle 246 mm, occupied
+  volume 1.5 L. Mmd/Cms/Rms not published on page; loader derives Cms/Rms from Vas/Qms.
+  Independent polar/distortion test: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+  . Sub-supported high-headroom comparator. Cone depth, surround width, dust-cap diameter
+  and mounting depth remain unverified; installed-tier geometry incomplete.'

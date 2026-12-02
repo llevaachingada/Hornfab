@@ -41,7 +41,12 @@ dsp:
   active: true
   xo_hz_range: [700, 1300]
   crossover_types: [LR4]     # research branches can widen to LR2/LR8 later
-  gain_db_range: [-12, 0]
+  # Owner grant 2026-12-01 (horn+woofer delivery): the installed horn sits far above the woofer
+  # per their declared references (measured required balance gain -17.3 .. -22.9 dB on the
+  # 2026-11-22 installed cases), so the old [-12, 0] range could not express a balanced crossover.
+  # Widened for RESEARCH specs only; the DspRanges defaults in contracts.py are unchanged and
+  # production/objective paths are unaffected.
+  gain_db_range: [-30, 0]
   relative_delay_ms_range: [-1.5, 1.5]
   peq_max_bands: 2
   peq_max_boost_db: 3
