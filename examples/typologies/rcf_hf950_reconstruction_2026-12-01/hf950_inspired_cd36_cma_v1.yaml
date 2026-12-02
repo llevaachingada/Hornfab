@@ -1,0 +1,361 @@
+bounds:
+  profileH.points.1.0:
+    lo: 25.0
+    hi: 48.0
+    search: true
+  profileH.points.1.1:
+    lo: 11.5
+    hi: 16.5
+    search: true
+  profileH.points.2.1:
+    lo: 29.0
+    hi: 44.0
+    search: true
+  profileV.points.1.1:
+    lo: 29.0
+    hi: 39.0
+    search: true
+  profileV.points.2.1:
+    lo: 49.0
+    hi: 62.0
+    search: true
+  crossSections.1.exponent:
+    lo: 2.0
+    hi: 3.7
+    search: true
+  crossSections.3.exponent:
+    lo: 4.0
+    hi: 8.0
+    search: true
+brief:
+  description: CAD-constrained HF950-inspired hypothesis, 36 mm round source, 90 x
+    50 nominal target. No exact replica or validated acoustic claim. 2 deg half-angle
+    source assumption; baffle absent. Size5.
+  driver:
+    exit_angle_deg: 2.0
+    exit_radius_mm: 18.0
+  envelope:
+    max_mouth_w_mm: 300.0
+    max_mouth_h_mm: 300.0
+    max_depth_mm: 221.035269411
+    enforce: false
+    max_utilization: 1.3
+    sanity_max_mm: 1200.0
+    soft_penalty:
+      weight: 1.0
+      tolerance: 0.05
+  grid:
+    screen_extra_hz:
+    - 250
+    - 315
+    - 400
+    - 2000
+    - 2573
+    - 3311
+    - 4000
+    - 4260
+    - 8000
+    verify_points_per_octave: 6
+  name: hf950_inspired_90x50_36mm_v11_size5
+  objective:
+    cd:
+      band_hz:
+      - 700.0
+      - 8000.0
+      di_std:
+        tolerance_db: 1.0
+        weight: 0.75
+      lw:
+        tolerance_db: 1.5
+        weight: 1.5
+      nacc:
+        tolerance: 0.02
+        weight: 0.75
+      offaxis:
+        angles_h_deg:
+        - -45
+        - -35
+        - 35
+        - 45
+        angles_v_deg:
+        - -25
+        - -10
+        - 10
+        - 25
+        band_hz:
+        - 2500.0
+        - 8000.0
+        reference: band_mean
+        tolerance_db: 1.0
+        weight: 1.0
+      report:
+        contour: false
+        omega: true
+      window_h_deg: 30.0
+      window_v_deg: 10.0
+    cov_below_f0: one_sided
+    cov_narrow_ratio: 2.0
+    cov_v_weight: 0.5
+    flat_band: scored
+    lfp_crossover_ratio: 1.6
+    lfp_re_z: 0.2
+    loaded_re_z: 0.5
+    ripple_region: preferred_edge
+    tolerances:
+      cov_profile: 3.0
+      di_roughness: 1.0
+      dislope: 9.0
+      flat: 1.5
+      flat_cv: 1.5
+      load: 0.3
+      rip: 1.0
+    version: 11
+    constancy:
+      mode: strict
+      weight: 1.0
+      tolerance: 0.25
+  source:
+    cap: auto
+  symmetry: hv
+  target:
+    band_hi_hz: 8000.0
+    band_lo_hz: 350.0
+    coverage_h_deg: 90.0
+    coverage_profile:
+      h:
+      - hz: 1100
+        min_deg: 85.0
+        max_deg: 95.0
+        preferred_deg: 90.0
+      - hz: 8000
+        min_deg: 85.0
+        max_deg: 95.0
+        preferred_deg: 90.0
+      interpolation: log_frequency
+      mode: corridor
+      v:
+      - hz: 2000
+        min_deg: 45.0
+        max_deg: 55.0
+        preferred_deg: 50.0
+      - hz: 8000
+        min_deg: 45.0
+        max_deg: 55.0
+        preferred_deg: 50.0
+    coverage_v_deg: 50.0
+    coverage_v_down_deg: null
+    coverage_v_up_deg: null
+    di_slope_target: 0.0
+    di_target_db: null
+    driver_exit_radius_mm: null
+    f0_hz: 700.0
+    f0_v_hz: 2000.0
+    freq_weights:
+      band_hz:
+      - - 2500.0
+        - 5500.0
+        - 2.0
+    loaded_hi_hz: 5600.0
+    z_min: 0.5
+  weights:
+    cov_profile: 2.0
+    di_roughness: 0.5
+    dislope: 0.5
+    flat: 0.5
+    flat_cv: 0.5
+    load: 1.0
+    rip: 0.5
+brief_file: null
+description: HF950-inspired, CAD-constrained continuous FREEFORM. Seven active geometric
+  dimensions. Inferred internal geometry, not an exact RCF solid or acoustically validated
+  replica.
+family: FREEFORM
+grid:
+  screen_extra_hz:
+  - 250
+  - 315
+  - 400
+  - 2000
+  - 2573
+  - 3311
+  - 4000
+  - 4260
+  - 8000
+  verify_points_per_octave: 6
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+name: hf950_inspired_cd36_cma_v1
+objective:
+  cd:
+    band_hz:
+    - 700.0
+    - 8000.0
+    di_std:
+      tolerance_db: 1.0
+      weight: 0.75
+    lw:
+      tolerance_db: 1.5
+      weight: 1.5
+    nacc:
+      tolerance: 0.02
+      weight: 0.75
+    offaxis:
+      angles_h_deg:
+      - -45
+      - -35
+      - 35
+      - 45
+      angles_v_deg:
+      - -25
+      - -10
+      - 10
+      - 25
+      band_hz:
+      - 2500.0
+      - 8000.0
+      reference: band_mean
+      tolerance_db: 1.0
+      weight: 1.0
+    report:
+      contour: false
+      omega: true
+    window_h_deg: 30.0
+    window_v_deg: 10.0
+  cov_below_f0: one_sided
+  cov_narrow_ratio: 2.0
+  cov_v_weight: 0.5
+  flat_band: scored
+  lfp_crossover_ratio: 1.6
+  lfp_re_z: 0.2
+  loaded_re_z: 0.5
+  ripple_region: preferred_edge
+  tolerances:
+    cov_profile: 3.0
+    di_roughness: 1.0
+    dislope: 9.0
+    flat: 1.5
+    flat_cv: 1.5
+    load: 0.3
+    rip: 1.0
+  version: 11
+  constancy:
+    mode: strict
+    weight: 1.0
+    tolerance: 0.25
+search:
+  algorithm: cma
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  infeasible_penalty: resample_strict
+  popsize: null
+  tolfun: 0.001
+  budget: 48
+  max_attempts: 240
+  sigma0: 0.12
+  seed: 9501
+seed_params:
+  profileH:
+    points:
+    - - 0.0
+      - 18.0
+      - 2.0
+    - - 35.0
+      - 14.0
+      - 0.0
+    - - 85.0
+      - 35.0
+    - - 155.0
+      - 90.0
+    - - 208.0
+      - 131.695
+      - 50.0
+  profileV:
+    points:
+    - - 0.0
+      - 18.0
+      - 2.0
+    - - 35.0
+      - 34.0
+    - - 85.0
+      - 55.0
+    - - 155.0
+      - 91.0
+    - - 208.0
+      - 122.438
+      - 55.0
+  crossSections:
+  - t: 0.0
+    shape: circle
+  - t: 0.16
+    shape: superellipse
+    exponent: 2.7
+  - t: 0.55
+    shape: superellipse
+    exponent: 3.0
+  - t: 1.0
+    shape: superellipse
+    exponent: 6.0
+  inflectionPolicy: warn
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+target:
+  band_hi_hz: 8000.0
+  band_lo_hz: 350.0
+  coverage_h_deg: 90.0
+  coverage_profile:
+    h:
+    - hz: 1100
+      min_deg: 85.0
+      max_deg: 95.0
+      preferred_deg: 90.0
+    - hz: 8000
+      min_deg: 85.0
+      max_deg: 95.0
+      preferred_deg: 90.0
+    interpolation: log_frequency
+    mode: corridor
+    v:
+    - hz: 2000
+      min_deg: 45.0
+      max_deg: 55.0
+      preferred_deg: 50.0
+    - hz: 8000
+      min_deg: 45.0
+      max_deg: 55.0
+      preferred_deg: 50.0
+  coverage_v_deg: 50.0
+  coverage_v_down_deg: null
+  coverage_v_up_deg: null
+  di_slope_target: 0.0
+  di_target_db: null
+  driver_exit_radius_mm: null
+  f0_hz: 700.0
+  f0_v_hz: 2000.0
+  freq_weights:
+    band_hz:
+    - - 2500.0
+      - 5500.0
+      - 2.0
+  loaded_hi_hz: 5600.0
+  z_min: 0.5
+weights:
+  cov_profile: 2.0
+  di_roughness: 0.5
+  dislope: 0.5
+  flat: 0.5
+  flat_cv: 0.5
+  load: 1.0
+  rip: 0.5

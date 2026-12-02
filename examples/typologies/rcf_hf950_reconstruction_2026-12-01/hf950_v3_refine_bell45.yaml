@@ -1,0 +1,605 @@
+bounds:
+  wall_thickness_mm:
+    lo: 2.5
+    hi: 2.5
+    search: false
+brief:
+  description: CAD-constrained HF950-inspired hypothesis, 36 mm round source, 90 x
+    50 nominal target. No exact replica or validated acoustic claim. 2 deg half-angle
+    source assumption; baffle absent. Size5.
+  driver:
+    exit_angle_deg: 2.0
+    exit_radius_mm: 18.0
+  envelope:
+    max_mouth_w_mm: 300.0
+    max_mouth_h_mm: 300.0
+    max_depth_mm: 221.035269411
+    enforce: false
+    max_utilization: 1.3
+    sanity_max_mm: 1200.0
+    soft_penalty:
+      weight: 1.0
+      tolerance: 0.05
+  grid:
+    screen_extra_hz:
+    - 250
+    - 315
+    - 400
+    - 2000
+    - 2573
+    - 3311
+    - 4000
+    - 4260
+    - 8000
+    verify_points_per_octave: 6
+  name: hf950_inspired_90x50_36mm_v11_size5
+  objective:
+    cd:
+      band_hz:
+      - 700.0
+      - 8000.0
+      di_std:
+        tolerance_db: 1.0
+        weight: 0.75
+      lw:
+        tolerance_db: 1.5
+        weight: 1.5
+      nacc:
+        tolerance: 0.02
+        weight: 0.75
+      offaxis:
+        angles_h_deg:
+        - -45
+        - -35
+        - 35
+        - 45
+        angles_v_deg:
+        - -25
+        - -10
+        - 10
+        - 25
+        band_hz:
+        - 2500.0
+        - 8000.0
+        reference: band_mean
+        tolerance_db: 1.0
+        weight: 1.0
+      report:
+        contour: false
+        omega: true
+      window_h_deg: 30.0
+      window_v_deg: 10.0
+    cov_below_f0: one_sided
+    cov_narrow_ratio: 2.0
+    cov_v_weight: 0.5
+    flat_band: scored
+    lfp_crossover_ratio: 1.6
+    lfp_re_z: 0.2
+    loaded_re_z: 0.5
+    ripple_region: preferred_edge
+    tolerances:
+      cov_profile: 3.0
+      di_roughness: 1.0
+      dislope: 9.0
+      flat: 1.5
+      flat_cv: 1.5
+      load: 0.3
+      rip: 1.0
+    version: 11
+    constancy:
+      mode: strict
+      weight: 1.0
+      tolerance: 0.25
+  source:
+    cap: auto
+  symmetry: hv
+  target:
+    band_hi_hz: 8000.0
+    band_lo_hz: 350.0
+    coverage_h_deg: 90.0
+    coverage_profile:
+      h:
+      - hz: 1100
+        min_deg: 85.0
+        max_deg: 95.0
+        preferred_deg: 90.0
+      - hz: 8000
+        min_deg: 85.0
+        max_deg: 95.0
+        preferred_deg: 90.0
+      interpolation: log_frequency
+      mode: corridor
+      v:
+      - hz: 2000
+        min_deg: 45.0
+        max_deg: 55.0
+        preferred_deg: 50.0
+      - hz: 8000
+        min_deg: 45.0
+        max_deg: 55.0
+        preferred_deg: 50.0
+    coverage_v_deg: 50.0
+    coverage_v_down_deg: null
+    coverage_v_up_deg: null
+    di_slope_target: 0.0
+    di_target_db: null
+    driver_exit_radius_mm: null
+    f0_hz: 700.0
+    f0_v_hz: 2000.0
+    freq_weights:
+      band_hz:
+      - - 2500.0
+        - 5500.0
+        - 2.0
+    loaded_hi_hz: 5600.0
+    z_min: 0.5
+  weights:
+    cov_profile: 2.0
+    di_roughness: 0.5
+    dislope: 0.5
+    flat: 0.5
+    flat_cv: 0.5
+    load: 1.0
+    rip: 0.5
+brief_file: null
+description: Second bounded fixed law-derived screen; bell45; wall-only.
+family: FREEFORM
+grid:
+  screen_extra_hz:
+  - 250
+  - 315
+  - 400
+  - 2000
+  - 2573
+  - 3311
+  - 4000
+  - 4260
+  - 8000
+  verify_points_per_octave: 6
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+name: hf950_v3_refine_bell45
+objective:
+  cd:
+    band_hz:
+    - 700.0
+    - 8000.0
+    di_std:
+      tolerance_db: 1.0
+      weight: 0.75
+    lw:
+      tolerance_db: 1.5
+      weight: 1.5
+    nacc:
+      tolerance: 0.02
+      weight: 0.75
+    offaxis:
+      angles_h_deg:
+      - -45
+      - -35
+      - 35
+      - 45
+      angles_v_deg:
+      - -25
+      - -10
+      - 10
+      - 25
+      band_hz:
+      - 2500.0
+      - 8000.0
+      reference: band_mean
+      tolerance_db: 1.0
+      weight: 1.0
+    report:
+      contour: false
+      omega: true
+    window_h_deg: 30.0
+    window_v_deg: 10.0
+  cov_below_f0: one_sided
+  cov_narrow_ratio: 2.0
+  cov_v_weight: 0.5
+  flat_band: scored
+  lfp_crossover_ratio: 1.6
+  lfp_re_z: 0.2
+  loaded_re_z: 0.5
+  ripple_region: preferred_edge
+  tolerances:
+    cov_profile: 3.0
+    di_roughness: 1.0
+    dislope: 9.0
+    flat: 1.5
+    flat_cv: 1.5
+    load: 0.3
+    rip: 1.0
+  version: 11
+  constancy:
+    mode: strict
+    weight: 1.0
+    tolerance: 0.25
+search:
+  algorithm: cma
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  infeasible_penalty: resample_strict
+  popsize: null
+  tolfun: 0.001
+  budget: 1
+  max_attempts: 240
+  sigma0: 0.12
+  seed: 9501
+seed_params:
+  profileH:
+    points:
+    - - 0.0
+      - 18.0
+      - 2.0
+    - - 5.0
+      - 18.069700930222734
+      - -1.3711413537315766
+    - - 10.0
+      - 17.66780963874593
+      - -7.921237256756418
+    - - 15.0
+      - 16.713137089211234
+      - -13.189342757821624
+    - - 20.0
+      - 15.441483887813408
+      - -14.596498191208841
+    - - 25.0
+      - 14.250240609445427
+      - -11.483413226051246
+    - - 30.0
+      - 13.504005140353865
+      - -5.208355709023728
+    - - 35.0
+      - 13.301217037304625
+      - -0.20582423778422884
+    - - 36.0
+      - 13.3
+      - -3.656070506336741e-06
+    - - 40.0
+      - 13.3
+      - 0.0
+    - - 45.0
+      - 13.3
+      - 0.0
+    - - 50.0
+      - 13.3
+      - 0.0
+    - - 55.0
+      - 13.3
+      - 0.0
+    - - 60.0
+      - 13.3
+      - 0.0
+    - - 65.0
+      - 13.3
+      - 0.0
+    - - 70.0
+      - 13.3
+      - 0.0
+    - - 75.0
+      - 13.3
+      - 0.0
+    - - 80.0
+      - 13.3
+      - 0.0
+    - - 85.0
+      - 13.3
+      - 0.0
+    - - 90.0
+      - 13.3
+      - 0.0
+    - - 95.0
+      - 13.3
+      - 0.0
+    - - 100.0
+      - 13.3
+      - 0.0
+    - - 105.0
+      - 13.3
+      - 0.0
+    - - 109.0
+      - 13.3
+      - 3.2670657687976532e-09
+    - - 110.0
+      - 13.300109271238442
+      - 0.02477247370343112
+    - - 115.0
+      - 13.412623698696438
+      - 3.9848291564106044
+    - - 117.0
+      - 13.622627054293
+      - 8.257676914801067
+    - - 120.0
+      - 14.287330347481493
+      - 17.029060581798568
+    - - 125.0
+      - 16.634223027550384
+      - 32.43771260262744
+    - - 130.0
+      - 20.538902937419746
+      - 42.120805976686114
+    - - 135.0
+      - 25.397211090387295
+      - 45.32568305784105
+    - - 137.0
+      - 27.428508049129068
+      - 45.52112839461578
+    - - 140.0
+      - 30.49308341908275
+      - 45.70491615070808
+    - - 145.0
+      - 35.651162561572605
+      - 46.09626182331615
+    - - 150.0
+      - 40.89079067545914
+      - 46.604537515450225
+    - - 155.0
+      - 46.236115706380886
+      - 47.23963495050931
+    - - 160.0
+      - 51.714421696812586
+      - 48.00827251298941
+    - - 165.0
+      - 57.35612878606513
+      - 48.91348617413442
+    - - 170.0
+      - 63.194793210285596
+      - 49.95424154188616
+    - - 175.0
+      - 69.26710730245722
+      - 51.1252273317965
+    - - 180.0
+      - 75.61289949239945
+      - 52.416883012863316
+    - - 185.0
+      - 82.27513430676787
+      - 53.81569494652031
+    - - 190.0
+      - 89.29991236905423
+      - 55.304766260226124
+    - - 195.0
+      - 96.73647039958652
+      - 56.864629601993464
+    - - 200.0
+      - 104.63718121552887
+      - 58.47423572455667
+    - - 205.0
+      - 113.05755373088155
+      - 60.11202310563618
+    - - 210.0
+      - 122.05623295648104
+      - 61.75696188877689
+    - - 215.0
+      - 131.695
+      - 63.38785228022309
+  profileV:
+    points:
+    - - 0.0
+      - 18.0
+      - 2.0
+    - - 5.0
+      - 18.236504810844465
+      - 3.8212855731935513
+    - - 10.0
+      - 18.72698969576615
+      - 7.656067634002912
+    - - 15.0
+      - 19.621709703634792
+      - 12.743928893294452
+    - - 20.0
+      - 20.98915900255877
+      - 17.598246335787525
+    - - 25.0
+      - 22.709856682740064
+      - 19.709514650482596
+    - - 30.0
+      - 24.43028071170113
+      - 17.68510999586593
+    - - 35.0
+      - 25.900816172904022
+      - 15.971342384212802
+    - - 36.0
+      - 26.19256015105069
+      - 16.64859138847238
+    - - 40.0
+      - 27.4918374610846
+      - 18.801214149681577
+    - - 45.0
+      - 29.2468636554135
+      - 19.75693365989656
+    - - 50.0
+      - 31.05896131558867
+      - 19.961242436961573
+    - - 55.0
+      - 32.85625117970592
+      - 19.480829502122695
+    - - 60.0
+      - 34.581064711274365
+      - 18.533597234065784
+    - - 65.0
+      - 36.20542125510339
+      - 17.482042139125404
+    - - 70.0
+      - 37.74207456428718
+      - 16.78502280898176
+    - - 75.0
+      - 39.248192354934645
+      - 16.912534694677
+    - - 80.0
+      - 40.821077367973736
+      - 18.230662849614696
+    - - 85.0
+      - 42.587738584846306
+      - 20.916073863657157
+    - - 90.0
+      - 44.69104135343775
+      - 24.892167784184178
+    - - 95.0
+      - 47.274352574835795
+      - 29.843122487478297
+    - - 100.0
+      - 50.465926173300055
+      - 35.240245018973575
+    - - 105.0
+      - 54.36408837756912
+      - 40.56002017269547
+    - - 109.0
+      - 58.053290122236646
+      - 44.710809466673076
+    - - 110.0
+      - 59.060369905492806
+      - 45.64274809134506
+    - - 115.0
+      - 64.07803795334378
+      - 40.57726775015451
+    - - 117.0
+      - 65.5
+      - 28.464909064921947
+    - - 120.0
+      - 67.13831389628615
+      - 28.835006943005098
+    - - 125.0
+      - 69.92849210513833
+      - 29.491141967159027
+    - - 130.0
+      - 72.79449366768836
+      - 30.151554633311253
+    - - 135.0
+      - 75.73783679174755
+      - 30.81641922877404
+    - - 137.0
+      - 76.93718551778744
+      - 31.083652229059503
+    - - 140.0
+      - 78.76012314748698
+      - 31.485918421490528
+    - - 145.0
+      - 81.86304372770871
+      - 32.16024389727048
+    - - 150.0
+      - 85.04838527439983
+      - 32.83959705878482
+    - - 155.0
+      - 88.31803733935561
+      - 33.52418979399947
+    - - 160.0
+      - 91.6740000565174
+      - 34.214245321133966
+    - - 165.0
+      - 95.11839271522831
+      - 34.90999912191741
+    - - 170.0
+      - 98.65346323719075
+      - 35.61169997299347
+    - - 175.0
+      - 102.28159867594405
+      - 36.31961108814633
+    - - 180.0
+      - 106.00533687667092
+      - 37.03401138859609
+    - - 185.0
+      - 109.82737945672278
+      - 37.75519691801819
+    - - 190.0
+      - 113.75060629422461
+      - 38.48348242189466
+    - - 195.0
+      - 117.77809174446435
+      - 39.219203116935724
+    - - 200.0
+      - 121.9131228427425
+      - 39.96271667914413
+    - - 205.0
+      - 126.15921979953737
+      - 40.714405484270664
+    - - 210.0
+      - 130.5201591512481
+      - 41.47467913980596
+    - - 215.0
+      - 135.00000000000006
+      - 42.243203383617114
+  crossSections:
+  - t: 0.0
+    shape: circle
+  - t: 0.18
+    shape: rounded_rectangle
+    cornerRadiusMm: 7.0
+  - t: 0.48
+    shape: rounded_rectangle
+    cornerRadiusMm: 7.0
+  - t: 0.65
+    shape: rounded_rectangle
+    cornerRadiusMm: 10.0
+  - t: 0.84
+    shape: rounded_rectangle
+    cornerRadiusMm: 19.0
+  - t: 1.0
+    shape: rounded_rectangle
+    cornerRadiusMm: 26.0
+  inflectionPolicy: warn
+  wall_thickness_mm: 2.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+target:
+  band_hi_hz: 8000.0
+  band_lo_hz: 350.0
+  coverage_h_deg: 90.0
+  coverage_profile:
+    h:
+    - hz: 1100
+      min_deg: 85.0
+      max_deg: 95.0
+      preferred_deg: 90.0
+    - hz: 8000
+      min_deg: 85.0
+      max_deg: 95.0
+      preferred_deg: 90.0
+    interpolation: log_frequency
+    mode: corridor
+    v:
+    - hz: 2000
+      min_deg: 45.0
+      max_deg: 55.0
+      preferred_deg: 50.0
+    - hz: 8000
+      min_deg: 45.0
+      max_deg: 55.0
+      preferred_deg: 50.0
+  coverage_v_deg: 50.0
+  coverage_v_down_deg: null
+  coverage_v_up_deg: null
+  di_slope_target: 0.0
+  di_target_db: null
+  driver_exit_radius_mm: null
+  f0_hz: 700.0
+  f0_v_hz: 2000.0
+  freq_weights:
+    band_hz:
+    - - 2500.0
+      - 5500.0
+      - 2.0
+  loaded_hi_hz: 5600.0
+  z_min: 0.5
+weights:
+  cov_profile: 2.0
+  di_roughness: 0.5
+  dislope: 0.5
+  flat: 0.5
+  flat_cv: 0.5
+  load: 1.0
+  rip: 0.5

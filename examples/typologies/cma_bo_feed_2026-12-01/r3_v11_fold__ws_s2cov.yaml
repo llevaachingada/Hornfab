@@ -1,0 +1,20 @@
+extends: ../round3_2026-11-22/r3_v11_fold.yaml
+name: r3_v11_fold__ws_s2cov
+description: '2026-12-01 CMA refinement (owner: more optimizer time on the metric-BO
+  cohort horns before BO). Warm start from the 6 prior r3_v11_fold runs (mean = measured
+  best), sigma from top-10 spread capped at 0.08; + transferred CMA covariance (P1b
+  opt-in) = treatment vs ws_s1 control. Same brief/box/mesh/solve as r3_v11_fold.'
+search:
+  seed: 71102
+  sigma0: 0.08
+  warm_start:
+    from_runs:
+    - runs/20261123T001107Z-screen-c88c3d
+    - runs/20261123T162314Z-screen-9a1835
+    - runs/20261123T204853Z-screen-fe8efb
+    - runs/20261124T033511Z-screen-3b2969
+    - runs/20261124T045139Z-screen-f58b04
+    - runs/20261124T061534Z-screen-c5a770
+    top_k: 10
+    sigma_from_spread: true
+    covariance: true

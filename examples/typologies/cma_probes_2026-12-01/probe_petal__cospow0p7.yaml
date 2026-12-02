@@ -1,0 +1,41 @@
+extends: ../v11_bo_day_2026-11-23/home_core_petal_v11_open.yaml
+name: probe_petal__cospow0p7
+description: '2026-12-01 bound-pinned knob probe (report-only, single eval) on petal
+  best 19da8bf65e2e (runs/20261124T071205Z-screen-caefba); change {''az_a_cos_pow'':
+  0.7}. Bounds widened only for the probed key.'
+seed_params:
+  L_mm: 305.4355072054
+  a0_deg: 2.2944601631
+  a_deg: 26.7199302285
+  aspect_ratio: 1.0
+  az_a_cos_amp: 9.7329046852
+  az_a_cos_pow: 0.7
+  az_a_sf_amp: 0.3569432142
+  az_n_cos2_amp: 0.0
+  az_s_cos2_amp: 0.138722837
+  az_sf_a: 1.0
+  az_sf_b: 0.8569
+  az_sf_m: 4.0
+  az_sf_n1: 7.4958
+  az_sf_n2: 12.4449
+  az_sf_n3: 13.4442
+  exponent: 2.0
+  k: 0.8416773935
+  morph_allow_shrinkage: 0
+  morph_corner_mm: 15.0
+  morph_exponent: 4.5
+  morph_fixed: 0.0
+  morph_height_mm: 400.0
+  morph_rate: 3.46
+  morph_target: 0
+  morph_width_mm: 540.0
+  n: 7.123114018
+  q: 0.9967643778
+  r0_mm: 18.0
+  s: 0.581215105
+  s1: 1.1799
+  s2: 0.0286
+bounds:
+  az_a_cos_pow:
+    lo: 0.7
+    hi: 6.0

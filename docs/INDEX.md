@@ -244,3 +244,8 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 
 - [archive/2026-11-14/README.md](archive/2026-11-14/README.md) — batch not moved; these files now live under docs/guides, docs/handoffs, docs/archive/2026-10 and docs/archive/2026-11. **HISTORICAL**
 
+## Integration additions 2026-12-02
+
+- Generator families added this pass: `directional_parent{,_v4}_family`, `directional_throat_v{3,4,5,5g,5gd}_family`, `fav008_roll_family`, `sculpted_rosse_dir_v2{,_v2f,_v2p_entry,_v2p_midbody,_v2p_throat}_family`, `sculpted_rosse_throat_family`; registry and digest handling in `hornlab_search/design/generators/family_registry.py`.
+- Additive search contracts (documentation addendum required, frozen contract unchanged): `hornlab_search/bo/surface_contract.py`, `config_pool.py`, `tools/bo_compare/preflight_geometry.py`, `tools/analysis/study_cohort.py`.
+- New brief/typology generations under `examples/briefs/**` and `examples/typologies/**` are experimental; 453/515 new v11 configs are refused by `campaign_size_policy` and require an owner-recorded exception before launch. See `docs/ISSUES.md` 2026-12-02 geometry/BO entry.

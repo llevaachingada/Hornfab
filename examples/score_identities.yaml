@@ -12,7 +12,7 @@
 #   legacy      - superseded; hidden unless "show legacy" is on
 # A (brief, version) pair NOT listed here is "unregistered" when version >= 7, "legacy" below that.
 schema: score_identities_v1
-updated: 2026-11-20
+updated: 2026-11-28
 defaults:
   min_valid_for_leader: 10      # runs with fewer valid evaluations are probes, not leaderboard rows
   legacy_below_version: 7
@@ -65,43 +65,43 @@ identities:
     brief: room_landscape_80x50_700_hf1440_v7
     objective_version: 7
     floor_j: null
-    status: current
-    source: docs/ACTIVE_STATE.md (R1 - v7 is the nights' default)
+    status: legacy
+    source: docs/ACTIVE_STATE.md (R1 - v7 was the nights' default; retired 2026-11-28, see docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md)
   - id: home_landscape_v7_smooth
     label: "Home landscape 80x50 · v7 smooth"
     brief: room_landscape_80x50_700_hf1440_v7_smooth
     objective_version: 7
     floor_j: null
-    status: current
-    source: examples/briefs/home_landscape_2026-11-15
+    status: legacy
+    source: examples/briefs/home_landscape_2026-11-15 (retired 2026-11-28, docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md)
   - id: home_landscape_rosse_rect_v7
     label: "Home landscape 80x50 · R-OSSE rect v7"
     brief: room_landscape_80x50_700_hf1440_rosse_rect_v7
     objective_version: 7
     floor_j: null
-    status: current
-    source: examples/briefs/home_landscape_2026-11-15
+    status: legacy
+    source: examples/briefs/home_landscape_2026-11-15 (retired 2026-11-28, docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md)
   - id: room_80x60_v7
     label: "Room 80x60 · v7"
     brief: room_80x60_700_hf1440_v7
     objective_version: 7
     floor_j: null
-    status: current
-    source: examples/briefs/print_80x60_2026-11-13
+    status: legacy
+    source: examples/briefs/print_80x60_2026-11-13 (retired 2026-11-28, docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md)
   - id: room_80x60_v7_cov
     label: "Room 80x60 · v7 coverage"
     brief: room_80x60_700_hf1440_v7_cov
     objective_version: 7
     floor_j: null
-    status: current
-    source: examples/briefs/print_80x60_2026-11-13
+    status: legacy
+    source: examples/briefs/print_80x60_2026-11-13 (retired 2026-11-28, docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md)
   - id: lecleach_rollback_1in_v6
     label: "Le Cleac'h rollback 1in · v6"
     brief: lecleach_rollback_1in_v6
     objective_version: 6
     floor_j: null
-    status: current
-    source: examples/briefs/lecleach_rollback_1in_v6.yaml
+    status: legacy
+    source: examples/briefs/lecleach_rollback_1in_v6.yaml (retired 2026-11-28, docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md)
   - id: home_hifi_v9_pilot
     label: "Home hi-fi range · v9 pilot"
     brief: home_hifi_range_60_90x40_60_v9_h12_pilot
@@ -109,3 +109,113 @@ identities:
     floor_j: null
     status: diagnostic
     source: 15-evaluation pilots (2026-11-17)
+
+  # Auto-registered 2026-11-28 from the findings report (>=100 evals, previously "unregistered").
+  # floor_j: null = no published score-consistency floor yet, same as the other v11 rows above.
+  # Owner decision: do not invent floors; publish them later as one v11 floor study.
+  # Source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md
+  - id: room_landscape_80x50_900_hf1440_v11cd__v11
+    label: "Room landscape 80x50 · v11 CD (hf1440, 900 Hz)"
+    brief: room_landscape_80x50_900_hf1440_v11cd
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: room_landscape_80x50_900_hf1440_v11cd_open115__v11
+    label: "Room landscape 80x50 · v11 CD (hf1440, 900 Hz) · open115"
+    brief: room_landscape_80x50_900_hf1440_v11cd_open115
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: room_landscape_80x50_900_hf1440_v11cd_open115_pm5const_size5__v11
+    label: "Room landscape 80x50 · v11 CD (hf1440, 900 Hz) · open115 pm5const size5"
+    brief: room_landscape_80x50_900_hf1440_v11cd_open115_pm5const_size5
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: room_landscape_80x50_700_hf1440_v11cd_open__v11
+    label: "Room landscape 80x50 · v11 CD (hf1440, 700 Hz) · open"
+    brief: room_landscape_80x50_700_hf1440_v11cd_open
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: room_landscape_80x50_700_hf1440a9_v11cd__v11
+    label: "Room landscape 80x50 · v11 CD (hf1440a9, 700 Hz)"
+    brief: room_landscape_80x50_700_hf1440a9_v11cd
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: room_landscape_80x50_700_hf1440_v10_open__v10
+    label: "Room landscape 80x50 · v10 (hf1440, 700 Hz) · open"
+    brief: room_landscape_80x50_700_hf1440_v10_open
+    objective_version: 10
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: room_w90x50_700_hf1440_v11cd__v11
+    label: "Room 90x50 · v11 CD (hf1440, 700 Hz)"
+    brief: room_w90x50_700_hf1440_v11cd
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: room_w90x50_700_hf1440_v11cd_open__v11
+    label: "Room 90x50 · v11 CD (hf1440, 700 Hz) · open"
+    brief: room_w90x50_700_hf1440_v11cd_open
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: compact500_xo900_80x50_hf1440_v11cd_open__v11
+    label: "Compact 500 mm cube, XO 900 Hz · v11 CD · open"
+    brief: compact500_xo900_80x50_hf1440_v11cd_open
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: compact500_xo900_80x50_hf2in_v11cd_open115__v11
+    label: "Compact 500 mm cube, XO 900 Hz, 2-inch exit · v11 CD · open115"
+    brief: compact500_xo900_80x50_hf2in_v11cd_open115
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: compact500_xo900_80x50_hf2in_v11cd_open115_pm5const__v11
+    label: "Compact 500 mm cube, XO 900 Hz, 2-inch exit · v11 CD · open115 pm5const"
+    brief: compact500_xo900_80x50_hf2in_v11cd_open115_pm5const
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: compact500_xo900_80x50_hf2in_v11cd_open115_pm5const_size5__v11
+    label: "Compact 500 mm cube, XO 900 Hz, 2-inch exit · v11 CD · open115 pm5const size5"
+    brief: compact500_xo900_80x50_hf2in_v11cd_open115_pm5const_size5
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: compact400_xo1000_80x50_hf1440_v11cd_open__v11
+    label: "Compact 400 mm cube · v11 CD (hf1440, XO 1000 Hz) · open"
+    brief: compact400_xo1000_80x50_hf1440_v11cd_open
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: compact400_xo1000_w90x50_hf1440_v11cd__v11
+    label: "Compact 400 mm cube, 90x50 · v11 CD (hf1440, XO 1000 Hz)"
+    brief: compact400_xo1000_w90x50_hf1440_v11cd
+    objective_version: 11
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata
+  - id: compact400_xo1000_1400_hf1440_v10xo_open__v10
+    label: "Compact 400 mm cube · v10xo (hf1440, 1400 Hz) · open"
+    brief: compact400_xo1000_1400_hf1440_v10xo_open
+    objective_version: 10
+    floor_j: null
+    status: current
+    source: docs/plan/FINDINGS_REMEDIATION_PLAN_2026-11-28.md ; brief from run metadata

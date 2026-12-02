@@ -1,0 +1,948 @@
+{
+ "tool": "sobol_seed_configs",
+ "base": "examples/typologies/directional_throat_2026-11-30_finite_arc/dt_A4_e6_s55.yaml",
+ "base_sha256": "384d89c0e8c653a0f32cffac77da5782424f985203b401494c39ca816f2270b9",
+ "sobol_seed": 31930,
+ "scramble": true,
+ "keys": [
+  "g_dt4_crest_radius_mm",
+  "g_dt4_diagonal_mm",
+  "g_dt4_hold_fraction",
+  "g_dt4_onset_fraction",
+  "g_dt4_recovery_fraction",
+  "g_dt4_shoulder_deg",
+  "g_dt4_v_relief_mm",
+  "g_dt4_waist_radius_mm",
+  "g_dt4_waist_z_mm"
+ ],
+ "n_requested": 32,
+ "n_valid": 32,
+ "n_refused": 1,
+ "valid": [
+  {
+   "index": 0,
+   "unit": [
+    0.027196330949664116,
+    0.5233895983546972,
+    0.18493584264069796,
+    0.16176467761397362,
+    0.02664193045347929,
+    0.29402570240199566,
+    0.5190648380666971,
+    0.19740451499819756,
+    0.02141262125223875
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 3.4150076206,
+    "g_dt4_diagonal_mm": -0.3830520082,
+    "g_dt4_hold_fraction": 0.0777403764,
+    "g_dt4_onset_fraction": 0.0904411694,
+    "g_dt4_recovery_fraction": 0.4106567722,
+    "g_dt4_shoulder_deg": 36.6462313216,
+    "g_dt4_v_relief_mm": 1.7014750628,
+    "g_dt4_waist_radius_mm": 11.18442709,
+    "g_dt4_waist_z_mm": 32.7066165013
+   },
+   "design_hash": "54619d7ef3a8",
+   "name": "dt_A4_e6_sobol_k00",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k00.yaml"
+  },
+  {
+   "index": 1,
+   "unit": [
+    0.7781860791146755,
+    0.47484595235437155,
+    0.9607650488615036,
+    0.8484440995380282,
+    0.9525611633434892,
+    0.5976257212460041,
+    0.4827865082770586,
+    0.5298299817368388,
+    0.7359159076586366
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 10.0424921482,
+    "g_dt4_diagonal_mm": -0.6257702382,
+    "g_dt4_hold_fraction": 0.1941147573,
+    "g_dt4_onset_fraction": 0.2621110249,
+    "g_dt4_recovery_fraction": 0.7810244653,
+    "g_dt4_shoulder_deg": 39.3786314912,
+    "g_dt4_v_relief_mm": 1.6035235723,
+    "g_dt4_waist_radius_mm": 13.1789798904,
+    "g_dt4_waist_z_mm": 56.2852249527
+   },
+   "design_hash": "85200e63496e",
+   "name": "dt_A4_e6_sobol_k01",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k01.yaml"
+  },
+  {
+   "index": 3,
+   "unit": [
+    0.2783756721764803,
+    0.2001201007515192,
+    0.7220260221511126,
+    0.649818348698318,
+    0.4104628302156925,
+    0.1642060372978449,
+    0.0349954841658473,
+    0.4824388977140188,
+    0.333240638487041
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 5.631665307,
+    "g_dt4_diagonal_mm": -1.9993994962,
+    "g_dt4_hold_fraction": 0.1583039033,
+    "g_dt4_onset_fraction": 0.2124545872,
+    "g_dt4_recovery_fraction": 0.5641851321,
+    "g_dt4_shoulder_deg": 35.4778543357,
+    "g_dt4_v_relief_mm": 0.3944878072,
+    "g_dt4_waist_radius_mm": 12.8946333863,
+    "g_dt4_waist_z_mm": 42.9969410701
+   },
+   "design_hash": "fd4e8a50e623",
+   "name": "dt_A4_e6_sobol_k02",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k02.yaml"
+  },
+  {
+   "index": 4,
+   "unit": [
+    0.4123458322137594,
+    0.9075823547318578,
+    0.8017887584865093,
+    0.5242289323359728,
+    0.32227486837655306,
+    0.4054259406402707,
+    0.7738240333274007,
+    0.993259503506124,
+    0.7581163458526134
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 6.8139519693,
+    "g_dt4_diagonal_mm": 1.5379117737,
+    "g_dt4_hold_fraction": 0.1702683138,
+    "g_dt4_onset_fraction": 0.1810572331,
+    "g_dt4_recovery_fraction": 0.5289099474,
+    "g_dt4_shoulder_deg": 37.6488334658,
+    "g_dt4_v_relief_mm": 2.38932489,
+    "g_dt4_waist_radius_mm": 15.959557021,
+    "g_dt4_waist_z_mm": 57.0178394131
+   },
+   "design_hash": "908b03ae86dd",
+   "name": "dt_A4_e6_sobol_k03",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k03.yaml"
+  },
+  {
+   "index": 5,
+   "unit": [
+    0.6574417538940907,
+    0.0786750577390194,
+    0.09328087512403727,
+    0.4625410484150052,
+    0.6544431513175368,
+    0.7048534145578742,
+    0.22436330188065767,
+    0.2946421504020691,
+    0.48065720312297344
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 8.9769234781,
+    "g_dt4_diagonal_mm": -2.6066247113,
+    "g_dt4_hold_fraction": 0.0639921313,
+    "g_dt4_onset_fraction": 0.1656352621,
+    "g_dt4_recovery_fraction": 0.6617772605,
+    "g_dt4_shoulder_deg": 40.343680731,
+    "g_dt4_v_relief_mm": 0.9057809151,
+    "g_dt4_waist_radius_mm": 11.7678529024,
+    "g_dt4_waist_z_mm": 47.8616877031
+   },
+   "design_hash": "fecb435a29d1",
+   "name": "dt_A4_e6_sobol_k04",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k04.yaml"
+  },
+  {
+   "index": 6,
+   "unit": [
+    0.9140002802014351,
+    0.6362878084182739,
+    0.5014652889221907,
+    0.9740296099334955,
+    0.7824631258845329,
+    0.8329683197662234,
+    0.7089199833571911,
+    0.009363928809762001,
+    0.1688284706324339
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 11.2410524728,
+    "g_dt4_diagonal_mm": 0.1814390421,
+    "g_dt4_hold_fraction": 0.1252197933,
+    "g_dt4_onset_fraction": 0.2935074025,
+    "g_dt4_recovery_fraction": 0.7129852504,
+    "g_dt4_shoulder_deg": 41.4967148779,
+    "g_dt4_v_relief_mm": 2.2140839551,
+    "g_dt4_waist_radius_mm": 10.0561835729,
+    "g_dt4_waist_z_mm": 37.5713395309
+   },
+   "design_hash": "596e7cc98a3f",
+   "name": "dt_A4_e6_sobol_k05",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k05.yaml"
+  },
+  {
+   "index": 7,
+   "unit": [
+    0.15714319981634617,
+    0.36939425859600306,
+    0.3545418484136462,
+    0.03516818303614855,
+    0.23935782350599766,
+    0.025479436852037907,
+    0.2892654426395893,
+    0.7160381423309445,
+    0.5709214024245739
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 4.5617887384,
+    "g_dt4_diagonal_mm": -1.153028707,
+    "g_dt4_hold_fraction": 0.1031812773,
+    "g_dt4_onset_fraction": 0.0587920458,
+    "g_dt4_recovery_fraction": 0.4957431294,
+    "g_dt4_shoulder_deg": 34.2293149317,
+    "g_dt4_v_relief_mm": 1.0810166951,
+    "g_dt4_waist_radius_mm": 14.296228854,
+    "g_dt4_waist_z_mm": 50.84040628
+   },
+   "design_hash": "1a8880623396",
+   "name": "dt_A4_e6_sobol_k06",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k06.yaml"
+  },
+  {
+   "index": 8,
+   "unit": [
+    0.2347875153645873,
+    0.8267302270978689,
+    0.6231427574530244,
+    0.4187284428626299,
+    0.9191352250054479,
+    0.2458714097738266,
+    0.8256148053333163,
+    0.8864965792745352,
+    0.8228892143815756
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 5.2469998231,
+    "g_dt4_diagonal_mm": 1.1336511355,
+    "g_dt4_hold_fraction": 0.1434714136,
+    "g_dt4_onset_fraction": 0.1546821107,
+    "g_dt4_recovery_fraction": 0.76765409,
+    "g_dt4_shoulder_deg": 36.212842688,
+    "g_dt4_v_relief_mm": 2.5291599744,
+    "g_dt4_waist_radius_mm": 15.3189794756,
+    "g_dt4_waist_z_mm": 59.1553440746
+   },
+   "design_hash": "f2e7860ddcc8",
+   "name": "dt_A4_e6_sobol_k07",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k07.yaml"
+  },
+  {
+   "index": 9,
+   "unit": [
+    0.9916141973808408,
+    0.18688648100942373,
+    0.27009671553969383,
+    0.6071014748886228,
+    0.1182479402050376,
+    0.9269079361110926,
+    0.17257634084671736,
+    0.34317938331514597,
+    0.4207676686346531
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 11.9259952919,
+    "g_dt4_diagonal_mm": -2.065567595,
+    "g_dt4_hold_fraction": 0.0905145073,
+    "g_dt4_onset_fraction": 0.2017753687,
+    "g_dt4_recovery_fraction": 0.4472991761,
+    "g_dt4_shoulder_deg": 42.342171425,
+    "g_dt4_v_relief_mm": 0.7659561203,
+    "g_dt4_waist_radius_mm": 12.0590762999,
+    "g_dt4_waist_z_mm": 45.8853330649
+   },
+   "design_hash": "4a10d495da36",
+   "name": "dt_A4_e6_sobol_k08",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k08.yaml"
+  },
+  {
+   "index": 10,
+   "unit": [
+    0.7360780173912644,
+    0.5979006690904498,
+    0.8228192878887057,
+    0.07946912385523319,
+    0.4434114545583725,
+    0.5469662081450224,
+    0.6258839759975672,
+    0.12040120642632246,
+    0.23247337713837624
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 9.6708885035,
+    "g_dt4_diagonal_mm": -0.0104966545,
+    "g_dt4_hold_fraction": 0.1734228932,
+    "g_dt4_onset_fraction": 0.069867281,
+    "g_dt4_recovery_fraction": 0.5773645818,
+    "g_dt4_shoulder_deg": 38.9226958733,
+    "g_dt4_v_relief_mm": 1.9898867352,
+    "g_dt4_waist_radius_mm": 10.7224072386,
+    "g_dt4_waist_z_mm": 39.6716214456
+   },
+   "design_hash": "9fdca2c34501",
+   "name": "dt_A4_e6_sobol_k09",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k09.yaml"
+  },
+  {
+   "index": 11,
+   "unit": [
+    0.49095145892351866,
+    0.39604722894728184,
+    0.03135768882930279,
+    0.8906688513234258,
+    0.5177367199212313,
+    0.3739815540611744,
+    0.37230526097118855,
+    0.6717752926051617,
+    0.5102052744477987
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 7.507646625,
+    "g_dt4_diagonal_mm": -1.0197638553,
+    "g_dt4_hold_fraction": 0.0547036533,
+    "g_dt4_onset_fraction": 0.2726672128,
+    "g_dt4_recovery_fraction": 0.607094688,
+    "g_dt4_shoulder_deg": 37.3658339866,
+    "g_dt4_v_relief_mm": 1.3052242046,
+    "g_dt4_waist_radius_mm": 14.0306517556,
+    "g_dt4_waist_z_mm": 48.8367740568
+   },
+   "design_hash": "5d342a0e4f87",
+   "name": "dt_A4_e6_sobol_k10",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k10.yaml"
+  },
+  {
+   "index": 12,
+   "unit": [
+    0.3257161071524024,
+    0.7424179883673787,
+    0.4905354380607605,
+    0.7672652862966061,
+    0.7465653596445918,
+    0.07223271857947111,
+    0.568897720426321,
+    0.1806361423805356,
+    0.08496829960495234
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 6.0494446456,
+    "g_dt4_diagonal_mm": 0.7120899418,
+    "g_dt4_hold_fraction": 0.1235803157,
+    "g_dt4_onset_fraction": 0.2418163216,
+    "g_dt4_recovery_fraction": 0.6986261439,
+    "g_dt4_shoulder_deg": 34.6500944672,
+    "g_dt4_v_relief_mm": 1.8360238452,
+    "g_dt4_waist_radius_mm": 11.0838168543,
+    "g_dt4_waist_z_mm": 34.803953887
+   },
+   "design_hash": "09b8a8d896fb",
+   "name": "dt_A4_e6_sobol_k11",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k11.yaml"
+  },
+  {
+   "index": 13,
+   "unit": [
+    0.5728037478402257,
+    0.25970886275172234,
+    0.6530912714079022,
+    0.20388355385512114,
+    0.28942711744457483,
+    0.7569186994805932,
+    0.43294981494545937,
+    0.6058007273823023,
+    0.675289842300117
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 8.2299930747,
+    "g_dt4_diagonal_mm": -1.7014556862,
+    "g_dt4_hold_fraction": 0.1479636907,
+    "g_dt4_onset_fraction": 0.1009708885,
+    "g_dt4_recovery_fraction": 0.515770847,
+    "g_dt4_shoulder_deg": 40.8122682953,
+    "g_dt4_v_relief_mm": 1.4689645004,
+    "g_dt4_waist_radius_mm": 13.6348043643,
+    "g_dt4_waist_z_mm": 54.2845647959
+   },
+   "design_hash": "4238e4536ffc",
+   "name": "dt_A4_e6_sobol_k12",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k12.yaml"
+  },
+  {
+   "index": 14,
+   "unit": [
+    0.8245650688186288,
+    0.9559866040945053,
+    0.19021196849644184,
+    0.7305088229477406,
+    0.14773486368358135,
+    0.627094273455441,
+    0.8857701243832707,
+    0.820766806602478,
+    0.9879725901409984
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 10.4517867323,
+    "g_dt4_diagonal_mm": 1.7799330205,
+    "g_dt4_hold_fraction": 0.0785317953,
+    "g_dt4_onset_fraction": 0.2326272057,
+    "g_dt4_recovery_fraction": 0.4590939455,
+    "g_dt4_shoulder_deg": 39.6438484611,
+    "g_dt4_v_relief_mm": 2.6915793358,
+    "g_dt4_waist_radius_mm": 14.9246008396,
+    "g_dt4_waist_z_mm": 64.6030954747
+   },
+   "design_hash": "618b0e1ae9cc",
+   "name": "dt_A4_e6_sobol_k13",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k13.yaml"
+  },
+  {
+   "index": 15,
+   "unit": [
+    0.07360595744103193,
+    0.034314424730837345,
+    0.9143522446975112,
+    0.29431779962033033,
+    0.8158110789954662,
+    0.44998142030090094,
+    0.11607932019978762,
+    0.40317036118358374,
+    0.2732613990083337
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 3.8245725744,
+    "g_dt4_diagonal_mm": -2.8284278763,
+    "g_dt4_hold_fraction": 0.1871528367,
+    "g_dt4_onset_fraction": 0.1235794499,
+    "g_dt4_recovery_fraction": 0.7263244316,
+    "g_dt4_shoulder_deg": 38.0498327827,
+    "g_dt4_v_relief_mm": 0.6134141645,
+    "g_dt4_waist_radius_mm": 12.4190221671,
+    "g_dt4_waist_z_mm": 41.0176261673
+   },
+   "design_hash": "82d9d5cf4308",
+   "name": "dt_A4_e6_sobol_k14",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k14.yaml"
+  },
+  {
+   "index": 16,
+   "unit": [
+    0.12092421855777502,
+    0.9750473974272609,
+    0.3017823453992605,
+    0.9418214131146669,
+    0.39091238752007484,
+    0.7955057518556714,
+    0.44055330846458673,
+    0.852150627411902,
+    0.3836917132139206
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 4.2421562288,
+    "g_dt4_diagonal_mm": 1.8752369871,
+    "g_dt4_hold_fraction": 0.0952673518,
+    "g_dt4_onset_fraction": 0.2854553533,
+    "g_dt4_recovery_fraction": 0.556364955,
+    "g_dt4_shoulder_deg": 41.1595517667,
+    "g_dt4_v_relief_mm": 1.4894939329,
+    "g_dt4_waist_radius_mm": 15.1129037645,
+    "g_dt4_waist_z_mm": 44.6618265361
+   },
+   "design_hash": "f4f6280043ad",
+   "name": "dt_A4_e6_sobol_k15",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k15.yaml"
+  },
+  {
+   "index": 17,
+   "unit": [
+    0.8719105096533895,
+    0.023192020133137703,
+    0.5933054564520717,
+    0.004913111217319965,
+    0.5668311472982168,
+    0.0942225893959403,
+    0.5615015858784318,
+    0.43379790149629116,
+    0.8560513723641634
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 10.8696102477,
+    "g_dt4_diagonal_mm": -2.8840398993,
+    "g_dt4_hold_fraction": 0.1389958185,
+    "g_dt4_onset_fraction": 0.0512282778,
+    "g_dt4_recovery_fraction": 0.6267324589,
+    "g_dt4_shoulder_deg": 34.8480033046,
+    "g_dt4_v_relief_mm": 1.8160542819,
+    "g_dt4_waist_radius_mm": 12.602787409,
+    "g_dt4_waist_z_mm": 60.249695288
+   },
+   "design_hash": "b25e4f32be91",
+   "name": "dt_A4_e6_sobol_k16",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k16.yaml"
+  },
+  {
+   "index": 18,
+   "unit": [
+    0.6191473314538598,
+    0.6998314838856459,
+    0.0015199072659015656,
+    0.5564409736543894,
+    0.9955719942227006,
+    0.4739201171323657,
+    0.014320924878120422,
+    0.14851991459727287,
+    0.5432453621178865
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 8.6389752001,
+    "g_dt4_diagonal_mm": 0.4991574194,
+    "g_dt4_hold_fraction": 0.0502279861,
+    "g_dt4_onset_fraction": 0.1891102434,
+    "g_dt4_recovery_fraction": 0.7982287977,
+    "g_dt4_shoulder_deg": 38.2652810542,
+    "g_dt4_v_relief_mm": 0.3386664972,
+    "g_dt4_waist_radius_mm": 10.8911194876,
+    "g_dt4_waist_z_mm": 49.9270969499
+   },
+   "design_hash": "140e03f01e9e",
+   "name": "dt_A4_e6_sobol_k17",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k17.yaml"
+  },
+  {
+   "index": 19,
+   "unit": [
+    0.3720868704840541,
+    0.3099896153435111,
+    0.8545053908601403,
+    0.4927999647334218,
+    0.046215261332690716,
+    0.6676396885886788,
+    0.9877320602536201,
+    0.5749290315434337,
+    0.19551949203014374
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 6.458666632,
+    "g_dt4_diagonal_mm": -1.4500519233,
+    "g_dt4_hold_fraction": 0.1781758086,
+    "g_dt4_onset_fraction": 0.1731999912,
+    "g_dt4_recovery_fraction": 0.4184861045,
+    "g_dt4_shoulder_deg": 40.0087571973,
+    "g_dt4_v_relief_mm": 2.9668765627,
+    "g_dt4_waist_radius_mm": 13.4495741893,
+    "g_dt4_waist_z_mm": 38.452143237
+   },
+   "design_hash": "583356fe5bec",
+   "name": "dt_A4_e6_sobol_k18",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k18.yaml"
+  },
+  {
+   "index": 20,
+   "unit": [
+    0.44356978591531515,
+    0.5789676681160927,
+    0.6848817011341453,
+    0.36818717047572136,
+    0.18848132528364658,
+    0.9029995184391737,
+    0.19604683481156826,
+    0.08950520493090153,
+    0.6457707500085235
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 7.0895033607,
+    "g_dt4_diagonal_mm": -0.1051616594,
+    "g_dt4_hold_fraction": 0.1527322552,
+    "g_dt4_onset_fraction": 0.1420467926,
+    "g_dt4_recovery_fraction": 0.4753925301,
+    "g_dt4_shoulder_deg": 42.126995666,
+    "g_dt4_v_relief_mm": 0.829326454,
+    "g_dt4_waist_radius_mm": 10.5370312296,
+    "g_dt4_waist_z_mm": 53.3104347503
+   },
+   "design_hash": "7cda5a2570cf",
+   "name": "dt_A4_e6_sobol_k19",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k19.yaml"
+  },
+  {
+   "index": 21,
+   "unit": [
+    0.6886701183393598,
+    0.4072936112061143,
+    0.4608029369264841,
+    0.6801039380952716,
+    0.7706491276621819,
+    0.20535675063729286,
+    0.8018595855683088,
+    0.6396824168041348,
+    0.11057349015027285
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 9.2525137943,
+    "g_dt4_diagonal_mm": -0.963531944,
+    "g_dt4_hold_fraction": 0.1191204405,
+    "g_dt4_onset_fraction": 0.2200259845,
+    "g_dt4_recovery_fraction": 0.7082596511,
+    "g_dt4_shoulder_deg": 35.8482107557,
+    "g_dt4_v_relief_mm": 2.465020881,
+    "g_dt4_waist_radius_mm": 13.8380945008,
+    "g_dt4_waist_z_mm": 35.648925175
+   },
+   "design_hash": "dbfd4d2def60",
+   "name": "dt_A4_e6_sobol_k20",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k20.yaml"
+  },
+  {
+   "index": 22,
+   "unit": [
+    0.9452110016718507,
+    0.8691965686157346,
+    0.8846192630007863,
+    0.12952211871743202,
+    0.6662495201453567,
+    0.3354252576828003,
+    0.255168161354959,
+    0.9171484550461173,
+    0.2987445192411542
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 11.5164870898,
+    "g_dt4_diagonal_mm": 1.3459828431,
+    "g_dt4_hold_fraction": 0.1826928895,
+    "g_dt4_onset_fraction": 0.0823805297,
+    "g_dt4_recovery_fraction": 0.6664998081,
+    "g_dt4_shoulder_deg": 37.0188273191,
+    "g_dt4_v_relief_mm": 0.9889540357,
+    "g_dt4_waist_radius_mm": 15.5028907303,
+    "g_dt4_waist_z_mm": 41.858569135
+   },
+   "design_hash": "385cb81b8494",
+   "name": "dt_A4_e6_sobol_k21",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k21.yaml"
+  },
+  {
+   "index": 23,
+   "unit": [
+    0.18835809361189604,
+    0.1364893801510334,
+    0.22200287133455276,
+    0.8181546656414866,
+    0.3731437372043729,
+    0.5250066164880991,
+    0.742740168236196,
+    0.3745398223400116,
+    0.9585755681619048
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 4.8372601761,
+    "g_dt4_diagonal_mm": -2.3175530992,
+    "g_dt4_hold_fraction": 0.0833004307,
+    "g_dt4_onset_fraction": 0.2545386664,
+    "g_dt4_recovery_fraction": 0.5492574949,
+    "g_dt4_shoulder_deg": 38.7250595484,
+    "g_dt4_v_relief_mm": 2.3053984542,
+    "g_dt4_waist_radius_mm": 12.247238934,
+    "g_dt4_waist_z_mm": 63.6329937493
+   },
+   "design_hash": "6880601b583e",
+   "name": "dt_A4_e6_sobol_k22",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k22.yaml"
+  },
+  {
+   "index": 24,
+   "unit": [
+    0.14101778529584408,
+    0.6865996746346354,
+    0.9904808793216944,
+    0.7002499215304852,
+    0.5373024214059114,
+    0.7424685163423419,
+    0.15408378839492798,
+    0.040510269813239574,
+    0.7106025787070394
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 4.4194819552,
+    "g_dt4_diagonal_mm": 0.4329983732,
+    "g_dt4_hold_fraction": 0.1985721319,
+    "g_dt4_onset_fraction": 0.2250624804,
+    "g_dt4_recovery_fraction": 0.6149209686,
+    "g_dt4_shoulder_deg": 40.6822166471,
+    "g_dt4_v_relief_mm": 0.7160262287,
+    "g_dt4_waist_radius_mm": 10.2430616189,
+    "g_dt4_waist_z_mm": 55.4498850973
+   },
+   "design_hash": "f783ed16a464",
+   "name": "dt_A4_e6_sobol_k23",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k23.yaml"
+  },
+  {
+   "index": 25,
+   "unit": [
+    0.8978400565683842,
+    0.32702078111469746,
+    0.1531277885660529,
+    0.26210577320307493,
+    0.4864146560430527,
+    0.4283877471461892,
+    0.8438188061118126,
+    0.7478797249495983,
+    0.050624667666852474
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 11.0984384992,
+    "g_dt4_diagonal_mm": -1.3648960944,
+    "g_dt4_hold_fraction": 0.0729691683,
+    "g_dt4_onset_fraction": 0.1155264433,
+    "g_dt4_recovery_fraction": 0.5945658624,
+    "g_dt4_shoulder_deg": 37.8554897243,
+    "g_dt4_v_relief_mm": 2.5783107765,
+    "g_dt4_waist_radius_mm": 14.4872783497,
+    "g_dt4_waist_z_mm": 33.670614033
+   },
+   "design_hash": "a7266c54b773",
+   "name": "dt_A4_e6_sobol_k24",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k24.yaml"
+  },
+  {
+   "index": 26,
+   "unit": [
+    0.6422910019755363,
+    0.8962466847151518,
+    0.6902184411883354,
+    0.7975203432142735,
+    0.07525236811488867,
+    0.05039962101727724,
+    0.3283783355727792,
+    0.9628455694764853,
+    0.3623306145891547
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 8.8432180924,
+    "g_dt4_diagonal_mm": 1.4812334236,
+    "g_dt4_hold_fraction": 0.1535327662,
+    "g_dt4_onset_fraction": 0.2493800858,
+    "g_dt4_recovery_fraction": 0.4301009472,
+    "g_dt4_shoulder_deg": 34.4535965892,
+    "g_dt4_v_relief_mm": 1.186621506,
+    "g_dt4_waist_radius_mm": 15.7770734169,
+    "g_dt4_waist_z_mm": 43.9569102814
+   },
+   "design_hash": "964dd259d68f",
+   "name": "dt_A4_e6_sobol_k25",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k25.yaml"
+  },
+  {
+   "index": 27,
+   "unit": [
+    0.3971602711826563,
+    0.09770497586578131,
+    0.41432772297412157,
+    0.23609173577278852,
+    0.8995771529152989,
+    0.8725322624668479,
+    0.6695261681452394,
+    0.2630447233095765,
+    0.8979188771918416
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 6.6799393932,
+    "g_dt4_diagonal_mm": -2.5114751207,
+    "g_dt4_hold_fraction": 0.1121491584,
+    "g_dt4_onset_fraction": 0.1090229339,
+    "g_dt4_recovery_fraction": 0.7598308612,
+    "g_dt4_shoulder_deg": 41.8527903622,
+    "g_dt4_v_relief_mm": 2.107720654,
+    "g_dt4_waist_radius_mm": 11.5782683399,
+    "g_dt4_waist_z_mm": 61.6313229473
+   },
+   "design_hash": "f04dcf722fe9",
+   "name": "dt_A4_e6_sobol_k26",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k26.yaml"
+  },
+  {
+   "index": 28,
+   "unit": [
+    0.294442443177104,
+    0.7595130428671837,
+    0.1231358079239726,
+    0.1097585428506136,
+    0.8666723184287548,
+    0.5727358162403107,
+    0.39664000924676657,
+    0.7756611406803131,
+    0.447306239977479
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 5.773454561,
+    "g_dt4_diagonal_mm": 0.7975652143,
+    "g_dt4_hold_fraction": 0.0684703712,
+    "g_dt4_onset_fraction": 0.0774396357,
+    "g_dt4_recovery_fraction": 0.7466689274,
+    "g_dt4_shoulder_deg": 39.1546223462,
+    "g_dt4_v_relief_mm": 1.370928025,
+    "g_dt4_waist_radius_mm": 14.6539668441,
+    "g_dt4_waist_z_mm": 46.7611059193
+   },
+   "design_hash": "af1074eea2f5",
+   "name": "dt_A4_e6_sobol_k27",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k27.yaml"
+  },
+  {
+   "index": 29,
+   "unit": [
+    0.5415335409343243,
+    0.24261755589395761,
+    0.7701198067516088,
+    0.9229113953188062,
+    0.15953360311686993,
+    0.2544925156980753,
+    0.6054187109693885,
+    0.45206169690936804,
+    0.7953658923506737
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 7.9540334987,
+    "g_dt4_diagonal_mm": -1.7869122205,
+    "g_dt4_hold_fraction": 0.165517971,
+    "g_dt4_onset_fraction": 0.2807278488,
+    "g_dt4_recovery_fraction": 0.4638134412,
+    "g_dt4_shoulder_deg": 36.2904326413,
+    "g_dt4_v_relief_mm": 1.9346305196,
+    "g_dt4_waist_radius_mm": 12.7123701815,
+    "g_dt4_waist_z_mm": 58.2470744476
+   },
+   "design_hash": "646a01847883",
+   "name": "dt_A4_e6_sobol_k28",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k28.yaml"
+  },
+  {
+   "index": 30,
+   "unit": [
+    0.7932743579149246,
+    0.534605105407536,
+    0.32287336979061365,
+    0.3884428683668375,
+    0.2776054898276925,
+    0.1266216915100813,
+    0.0894870962947607,
+    0.22928375471383333,
+    0.6080488786101341
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 10.1756462086,
+    "g_dt4_diagonal_mm": -0.326974473,
+    "g_dt4_hold_fraction": 0.0984310055,
+    "g_dt4_onset_fraction": 0.1471107171,
+    "g_dt4_recovery_fraction": 0.5110421959,
+    "g_dt4_shoulder_deg": 35.1395952236,
+    "g_dt4_v_relief_mm": 0.54161516,
+    "g_dt4_waist_radius_mm": 11.3757025283,
+    "g_dt4_waist_z_mm": 52.0656129941
+   },
+   "design_hash": "8ecb0d652a99",
+   "name": "dt_A4_e6_sobol_k29",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k29.yaml"
+  },
+  {
+   "index": 31,
+   "unit": [
+    0.04231846518814564,
+    0.45569968596100807,
+    0.5313197411596775,
+    0.5748627753928304,
+    0.6956812320277095,
+    0.9524381197988987,
+    0.9125697147101164,
+    0.5609396193176508,
+    0.13559957779943943
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 3.5484604553,
+    "g_dt4_diagonal_mm": -0.7215015702,
+    "g_dt4_hold_fraction": 0.1296979612,
+    "g_dt4_onset_fraction": 0.1937156938,
+    "g_dt4_recovery_fraction": 0.6782724928,
+    "g_dt4_shoulder_deg": 42.5719430782,
+    "g_dt4_v_relief_mm": 2.7639382297,
+    "g_dt4_waist_radius_mm": 13.3656377159,
+    "g_dt4_waist_z_mm": 36.4747860674
+   },
+   "design_hash": "66909b73e93f",
+   "name": "dt_A4_e6_sobol_k30",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k30.yaml"
+  },
+  {
+   "index": 32,
+   "unit": [
+    0.0559133579954505,
+    0.7844146499410272,
+    0.8427204675972462,
+    0.8404926899820566,
+    0.23061129730194807,
+    0.8448444958776236,
+    0.02997502125799656,
+    0.7237599268555641,
+    0.8747086524963379
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 3.6684353843,
+    "g_dt4_diagonal_mm": 0.9220732497,
+    "g_dt4_hold_fraction": 0.1764080701,
+    "g_dt4_onset_fraction": 0.2601231725,
+    "g_dt4_recovery_fraction": 0.4922445189,
+    "g_dt4_shoulder_deg": 41.6036004629,
+    "g_dt4_v_relief_mm": 0.3809325574,
+    "g_dt4_waist_radius_mm": 14.3425595611,
+    "g_dt4_waist_z_mm": 60.8653855324
+   },
+   "design_hash": "286262a5d3ab",
+   "name": "dt_A4_e6_sobol_k31",
+   "config": "examples/typologies/directional_throat_2026-11-30_finite_arc/sobol_e6/dt_A4_e6_sobol_k31.yaml"
+  }
+ ],
+ "refused": [
+  {
+   "index": 2,
+   "unit": [
+    0.5254329144954681,
+    0.8096971167251468,
+    0.3846123730763793,
+    0.3359484560787678,
+    0.6098190899938345,
+    0.9753696471452713,
+    0.9668577713891864,
+    0.8072962546721101,
+    0.9231101358309388
+   ],
+   "knobs": {
+    "g_dt4_crest_radius_mm": 7.8119454704,
+    "g_dt4_diagonal_mm": 1.0484855836,
+    "g_dt4_hold_fraction": 0.107691856,
+    "g_dt4_onset_fraction": 0.133987114,
+    "g_dt4_recovery_fraction": 0.643927636,
+    "g_dt4_shoulder_deg": 42.7783268243,
+    "g_dt4_v_relief_mm": 2.9105159828,
+    "g_dt4_waist_radius_mm": 14.843777528,
+    "g_dt4_waist_z_mm": 62.4626344824
+   },
+   "design_hash": "261c305ff248",
+   "reason": "GeneratorError: rounded H section has a reverse shoulder or nonpositive radius"
+  }
+ ]
+}

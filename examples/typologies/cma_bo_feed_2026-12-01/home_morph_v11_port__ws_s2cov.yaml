@@ -1,0 +1,18 @@
+extends: ../v11_bo_day_2026-11-23/home_morph_v11_port.yaml
+name: home_morph_v11_port__ws_s2cov
+description: '2026-12-01 CMA refinement (owner: more optimizer time on the metric-BO
+  cohort horns before BO). Warm start from the 4 prior home_morph_v11_port runs (mean
+  = measured best), sigma from top-10 spread capped at 0.08; + transferred CMA covariance
+  (P1b opt-in) = treatment vs ws_s1 control. Same brief/box/mesh/solve as home_morph_v11_port.'
+search:
+  seed: 71202
+  sigma0: 0.08
+  warm_start:
+    from_runs:
+    - runs/20261123T204048Z-screen-9d3630
+    - runs/20261124T024648Z-screen-e58c9d
+    - runs/20261124T075036Z-screen-747530
+    - runs/20261124T105026Z-screen-59fb8d
+    top_k: 10
+    sigma_from_spread: true
+    covariance: true

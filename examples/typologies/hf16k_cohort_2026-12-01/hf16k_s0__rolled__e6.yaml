@@ -1,0 +1,418 @@
+name: hf16k_s0__rolled__e6
+family: FREEFORM
+brief_file: null
+description: 'HF16K S0 CONTROL DIAGNOSTIC (not a score identity; J NOT comparable):
+  rolled_v3_s2 best design (native aa8c16949362, runs/20261125T185314Z-screen-5194ae)
+  with target.band_hi_hz 16000 and solve.freq_grid 4-16 kHz 12/oct; mesh EPW 6 (native),
+  f_max 16 kHz. Report-only HF metrics.'
+generator:
+  n_phi: 65
+  n_s: 128
+  name: grid
+  rows:
+    mode: hybrid
+    type: rolled_family_rect_bb_v1
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_axial_h_mm: -7.4474562849
+  g_axial_v_mm: -0.935545948
+  g_bb_h: 0.6869986795
+  g_bb_rollin_frac: 0.2030038
+  g_bb_throat_frac: 0.2484576878
+  g_bb_v: 0.0
+  g_cd_end_s: 0.88
+  g_cd_h_deg: 0.0
+  g_cd_peak_s: 0.6
+  g_cd_start_s: 0.3
+  g_cd_v_deg: 0.0
+  g_decay: 0.8757964596
+  g_depth_h_ratio: 1.1322714204
+  g_depth_mm: 223.4101787896
+  g_height_mm: 413.3473695385
+  g_inward_h_mm: 6.0362505357
+  g_inward_v_mm: 0.0534470584
+  g_rect_exponent: 10.0473212183
+  g_rect_turn_deg: 58.9285545111
+  g_relief_end_s: 0.96
+  g_relief_peak_s: 0.8
+  g_relief_start_s: 0.5
+  g_terminal_deg: 260.7510165046
+  g_throat_turn_deg: 15.2717656942
+  g_width_mm: 597.9101797778
+bounds:
+  g_axial_h_mm:
+    lo: -7.4474562849
+    hi: -7.4474562849
+    search: false
+  g_axial_v_mm:
+    lo: -0.935545948
+    hi: -0.935545948
+    search: false
+  g_decay:
+    lo: 0.8757964596
+    hi: 0.8757964596
+    search: false
+  g_depth_h_ratio:
+    lo: 1.1322714204
+    hi: 1.1322714204
+    search: false
+  g_depth_mm:
+    lo: 223.4101787896
+    hi: 223.4101787896
+    search: false
+  g_height_mm:
+    lo: 413.3473695385
+    hi: 413.3473695385
+    search: false
+  g_inward_h_mm:
+    lo: 6.0362505357
+    hi: 6.0362505357
+    search: false
+  g_inward_v_mm:
+    lo: 0.0534470584
+    hi: 0.0534470584
+    search: false
+  g_rect_exponent:
+    lo: 10.0473212183
+    hi: 10.0473212183
+    search: false
+  g_rect_turn_deg:
+    lo: 58.9285545111
+    hi: 58.9285545111
+    search: false
+  g_relief_end_s:
+    lo: 0.96
+    hi: 0.96
+    search: false
+  g_relief_peak_s:
+    lo: 0.8
+    hi: 0.8
+    search: false
+  g_relief_start_s:
+    lo: 0.5
+    hi: 0.5
+    search: false
+  g_terminal_deg:
+    lo: 260.7510165046
+    hi: 260.7510165046
+    search: false
+  g_throat_turn_deg:
+    lo: 15.2717656942
+    hi: 15.2717656942
+    search: false
+  g_width_mm:
+    lo: 597.9101797778
+    hi: 597.9101797778
+    search: false
+  g_cd_h_deg:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_cd_v_deg:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_cd_start_s:
+    lo: 0.3
+    hi: 0.3
+    search: false
+  g_cd_peak_s:
+    lo: 0.6
+    hi: 0.6
+    search: false
+  g_cd_end_s:
+    lo: 0.88
+    hi: 0.88
+    search: false
+  g_bb_h:
+    lo: 0.6869986795
+    hi: 0.6869986795
+    search: false
+  g_bb_v:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_bb_throat_frac:
+    lo: 0.2484576878
+    hi: 0.2484576878
+    search: false
+  g_bb_rollin_frac:
+    lo: 0.2030038
+    hi: 0.2030038
+    search: false
+target:
+  band_hi_hz: 16000.0
+  band_lo_hz: 350.0
+  coverage_h_deg: 80.0
+  coverage_profile:
+    h:
+    - hz: 900
+      max_deg: 90
+      min_deg: 60
+      preferred_deg: 80
+    - hz: 8000
+      max_deg: 90
+      min_deg: 60
+      preferred_deg: 80
+    interpolation: log_frequency
+    mode: corridor
+    v:
+    - hz: 1000
+      max_deg: 60
+      min_deg: 40
+      preferred_deg: 50
+    - hz: 8000
+      max_deg: 60
+      min_deg: 40
+      preferred_deg: 50
+  coverage_v_deg: 50.0
+  coverage_v_down_deg: null
+  coverage_v_up_deg: null
+  di_slope_target: 0.0
+  di_target_db: null
+  driver_exit_radius_mm: null
+  f0_hz: 900.0
+  f0_v_hz: 900.0
+  freq_weights:
+    band_hz:
+    - - 2500.0
+      - 5500.0
+      - 2.0
+  loaded_hi_hz: 5600.0
+  z_min: 0.5
+weights:
+  cov_profile: 1.0
+  di_roughness: 0.5
+  dislope: 0.5
+  flat: 0.5
+  flat_cv: 0.5
+  load: 1.0
+  rip: 0.5
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+  freq_grid:
+    lo_hz: 4000.0
+    hi_hz: 16000.0
+    points_per_octave: 12
+search:
+  algorithm: cma
+  sigma0: 0.12
+  seed: 81522
+  budget: 100
+  popsize: null
+  tolfun: 0.001
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  budget_counts: valid
+  max_attempts: 500
+brief:
+  name: room_landscape_80x50_900_hf1440_v11cd_open115__xband16k_diag
+  description: '(objective v11) HOME XO900 CD identity (room_landscape_80x50_900_hf1440_v11cd)
+    with an OPEN size policy: envelope.enforce false, max_utilization 1.15 per axis
+    (candidate box 690 x 552 x 552 mm, product box 600 x 480 x 480 mm). Over-cap candidates
+    are refused pre-mesh; every row records size_feasibility (margins, max utilization)
+    for post-hoc and Pareto filtering. NEW J/BO IDENTITY: not rankable against the
+    closed v11cd brief.'
+  driver:
+    exit_angle_deg: 2.0
+    exit_radius_mm: 18.0
+  envelope:
+    max_depth_mm: 480.0
+    max_mouth_h_mm: 480.0
+    max_mouth_w_mm: 600.0
+    enforce: false
+    max_utilization: 1.15
+    sanity_max_mm: 1200.0
+  symmetry: hv
+  source:
+    cap: auto
+  target:
+    band_hi_hz: 16000.0
+    band_lo_hz: 350.0
+    coverage_h_deg: 80.0
+    coverage_profile:
+      h:
+      - hz: 900
+        max_deg: 90
+        min_deg: 60
+        preferred_deg: 80
+      - hz: 8000
+        max_deg: 90
+        min_deg: 60
+        preferred_deg: 80
+      interpolation: log_frequency
+      mode: corridor
+      v:
+      - hz: 1000
+        max_deg: 60
+        min_deg: 40
+        preferred_deg: 50
+      - hz: 8000
+        max_deg: 60
+        min_deg: 40
+        preferred_deg: 50
+    coverage_v_deg: 50.0
+    coverage_v_down_deg: null
+    coverage_v_up_deg: null
+    di_slope_target: 0.0
+    di_target_db: null
+    driver_exit_radius_mm: null
+    f0_hz: 900.0
+    f0_v_hz: 900.0
+    freq_weights:
+      band_hz:
+      - - 2500.0
+        - 5500.0
+        - 2.0
+    loaded_hi_hz: 5600.0
+    z_min: 0.5
+  weights:
+    cov_profile: 1.0
+    di_roughness: 0.5
+    dislope: 0.5
+    flat: 0.5
+    flat_cv: 0.5
+    load: 1.0
+    rip: 0.5
+  grid:
+    verify_points_per_octave: 6
+    screen_extra_hz:
+    - 250
+    - 315
+    - 400
+    - 2573
+    - 3311
+    - 4260
+  objective:
+    cov_below_f0: one_sided
+    cov_narrow_ratio: 2.0
+    cov_v_weight: 0.5
+    flat_band: scored
+    lfp_crossover_ratio: 1.6
+    lfp_re_z: 0.2
+    loaded_re_z: 0.5
+    tolerances:
+      cov_profile: 3.0
+      di_roughness: 1.0
+      dislope: 9.0
+      flat: 1.5
+      flat_cv: 1.5
+      load: 0.3
+      rip: 1.0
+    version: 11
+    ripple_region: preferred_edge
+    cd:
+      band_hz:
+      - 900.0
+      - 8000.0
+      window_h_deg: 30.0
+      window_v_deg: 10.0
+      lw:
+        weight: 1.5
+        tolerance_db: 1.5
+      di_std:
+        weight: 0.75
+        tolerance_db: 1.0
+      nacc:
+        weight: 0.75
+        tolerance: 0.02
+      offaxis:
+        weight: 1.0
+        tolerance_db: 1.0
+        reference: band_mean
+        band_hz:
+        - 2500.0
+        - 8000.0
+        angles_h_deg:
+        - -40
+        - -30
+        - 30
+        - 40
+        angles_v_deg:
+        - -25
+        - -10
+        - 10
+        - 25
+      report:
+        omega: true
+        contour: false
+objective:
+  cov_below_f0: one_sided
+  cov_narrow_ratio: 2.0
+  cov_v_weight: 0.5
+  flat_band: scored
+  lfp_crossover_ratio: 1.6
+  lfp_re_z: 0.2
+  loaded_re_z: 0.5
+  tolerances:
+    cov_profile: 3.0
+    di_roughness: 1.0
+    dislope: 9.0
+    flat: 1.5
+    flat_cv: 1.5
+    load: 0.3
+    rip: 1.0
+  version: 11
+  ripple_region: preferred_edge
+  cd:
+    band_hz:
+    - 900.0
+    - 8000.0
+    window_h_deg: 30.0
+    window_v_deg: 10.0
+    lw:
+      weight: 1.5
+      tolerance_db: 1.5
+    di_std:
+      weight: 0.75
+      tolerance_db: 1.0
+    nacc:
+      weight: 0.75
+      tolerance: 0.02
+    offaxis:
+      weight: 1.0
+      tolerance_db: 1.0
+      reference: band_mean
+      band_hz:
+      - 2500.0
+      - 8000.0
+      angles_h_deg:
+      - -40
+      - -30
+      - 30
+      - 40
+      angles_v_deg:
+      - -25
+      - -10
+      - 10
+      - 25
+    report:
+      omega: true
+      contour: false
+grid:
+  verify_points_per_octave: 6
+  screen_extra_hz:
+  - 250
+  - 315
+  - 400
+  - 2573
+  - 3311
+  - 4260

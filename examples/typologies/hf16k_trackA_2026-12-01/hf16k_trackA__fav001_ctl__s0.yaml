@@ -1,0 +1,317 @@
+bounds: {}
+brief:
+  description: '(objective v11, production scorer unchanged) EXPERIMENTAL brief B for a compact home hi-fi two-way
+    (10-12 in woofer below the horn), owner 2026-11-30. H corridor 60-90 (pref 80) from 700 Hz and 700 Hz loading
+    exactly as the 80x50 v11cd brief; V corridor 50-70 (pref 60) with full V control from 1250 Hz (first V anchor
+    + f0_v_hz; cov_below_f0 one_sided: wider below onset is free, narrower than 50 deg is charged). Keele ~25400/(60*1250)
+    = 0 mm height. Product box 400 x 340 x 250 (W x H x D); size5 soft cost ((u-1)/0.05)^2 on J; hard ceiling 1.10x
+    (owner-approved exception to the 1.30 baseline). Separate J/BO identity; compared with its sibling A/B brief
+    by CPU replay of the same responses.'
+  driver:
+    exit_angle_deg: 2.0
+    exit_radius_mm: 18.0
+  envelope:
+    max_mouth_w_mm: 600.0
+    max_mouth_h_mm: 480.0
+    max_depth_mm: 480.0
+    enforce: false
+    max_utilization: 1.1
+    sanity_max_mm: 1200.0
+    soft_penalty:
+      weight: 1.0
+      tolerance: 0.05
+  grid:
+    screen_extra_hz:
+    - 250
+    - 315
+    - 400
+    - 2573
+    - 3311
+    - 4260
+    verify_points_per_octave: 6
+  name: room_landscape_80x60_700_hf1440_v11cd_home400B__xband16k_diag
+  objective:
+    cd:
+      band_hz:
+      - 700.0
+      - 8000.0
+      di_std:
+        tolerance_db: 1.0
+        weight: 0.75
+      lw:
+        tolerance_db: 1.5
+        weight: 1.5
+      nacc:
+        tolerance: 0.02
+        weight: 0.75
+      offaxis:
+        angles_h_deg:
+        - -40
+        - -30
+        - 30
+        - 40
+        angles_v_deg:
+        - -25
+        - -10
+        - 10
+        - 25
+        band_hz:
+        - 2500.0
+        - 8000.0
+        reference: band_mean
+        tolerance_db: 1.0
+        weight: 1.0
+      report:
+        contour: false
+        omega: true
+      window_h_deg: 30.0
+      window_v_deg: 10.0
+    cov_below_f0: one_sided
+    cov_narrow_ratio: 2.0
+    cov_v_weight: 0.5
+    flat_band: scored
+    lfp_crossover_ratio: 1.6
+    lfp_re_z: 0.2
+    loaded_re_z: 0.5
+    ripple_region: preferred_edge
+    tolerances:
+      cov_profile: 3.0
+      di_roughness: 1.0
+      dislope: 9.0
+      flat: 1.5
+      flat_cv: 1.5
+      load: 0.3
+      rip: 1.0
+    version: 11
+  source:
+    cap: auto
+  symmetry: hv
+  target:
+    band_hi_hz: 16000.0
+    band_lo_hz: 350.0
+    coverage_h_deg: 80.0
+    coverage_profile:
+      h:
+      - hz: 700
+        max_deg: 90
+        min_deg: 60
+        preferred_deg: 80
+      - hz: 8000
+        max_deg: 90
+        min_deg: 60
+        preferred_deg: 80
+      interpolation: log_frequency
+      mode: corridor
+      v:
+      - hz: 1250
+        min_deg: 50
+        max_deg: 70
+        preferred_deg: 60
+      - hz: 8000
+        min_deg: 50
+        max_deg: 70
+        preferred_deg: 60
+    coverage_v_deg: 60.0
+    coverage_v_down_deg: null
+    coverage_v_up_deg: null
+    di_slope_target: 0.0
+    di_target_db: null
+    driver_exit_radius_mm: null
+    f0_hz: 700.0
+    f0_v_hz: 1250.0
+    freq_weights:
+      band_hz:
+      - - 2500.0
+        - 5500.0
+        - 2.0
+    loaded_hi_hz: 5600.0
+    z_min: 0.5
+  weights:
+    cov_profile: 1.0
+    di_roughness: 0.5
+    dislope: 0.5
+    flat: 0.5
+    flat_cv: 0.5
+    load: 1.0
+    rip: 0.5
+description: 'HF16K Track A DIAGNOSTIC (not a score identity): FAV-001 (Crowe-X OSSE rollback) parent control through
+  the V5gd route (empty knobs, bit-identical to parent). Piston source, 4-16 kHz. Shape guards are diagnostics (V5gd).
+  Envelope = FAV-001''s own 600x480x480 (mechanism-transfer diagnostic, not a 400x340x300 product).'
+family: FREEFORM
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+  rows:
+    type: directional_throat_v5gd
+    parent_grid:
+      name: grid
+      rows:
+        type: osse_rollback
+      n_phi: 25
+      n_s: 40
+      wall_thickness_mm: 3.0
+      span: quarter
+    parent_knobs:
+      g_L_mm: 260.3130381464
+      g_a_h_deg: 34.8933034795
+      g_a_v_deg: 26.757225392
+      g_k: 1.0
+      g_n: 2.5626991237
+      g_q: 0.996
+      g_r_lip_mm: 18.2138278197
+      g_s: 0.4370597301
+      g_sf_ab: 0.8307639652
+      g_sf_amt: 0.1880415375
+      g_sf_m: 4.0
+      g_sf_n1: 1.8
+      g_sf_n2: 7.0
+      g_sf_start: 0.25
+      g_wrap_deg: 81.3898015929
+    parent_id: FAV-001
+grid:
+  screen_extra_hz:
+  - 250
+  - 315
+  - 400
+  - 2573
+  - 3311
+  - 4260
+  verify_points_per_octave: 6
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24500
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+name: hf16k_trackA__fav001_ctl__s0
+objective:
+  cd:
+    band_hz:
+    - 700.0
+    - 8000.0
+    di_std:
+      tolerance_db: 1.0
+      weight: 0.75
+    lw:
+      tolerance_db: 1.5
+      weight: 1.5
+    nacc:
+      tolerance: 0.02
+      weight: 0.75
+    offaxis:
+      angles_h_deg:
+      - -40
+      - -30
+      - 30
+      - 40
+      angles_v_deg:
+      - -25
+      - -10
+      - 10
+      - 25
+      band_hz:
+      - 2500.0
+      - 8000.0
+      reference: band_mean
+      tolerance_db: 1.0
+      weight: 1.0
+    report:
+      contour: false
+      omega: true
+    window_h_deg: 30.0
+    window_v_deg: 10.0
+  cov_below_f0: one_sided
+  cov_narrow_ratio: 2.0
+  cov_v_weight: 0.5
+  flat_band: scored
+  lfp_crossover_ratio: 1.6
+  lfp_re_z: 0.2
+  loaded_re_z: 0.5
+  ripple_region: preferred_edge
+  tolerances:
+    cov_profile: 3.0
+    di_roughness: 1.0
+    dislope: 9.0
+    flat: 1.5
+    flat_cv: 1.5
+    load: 0.3
+    rip: 1.0
+  version: 11
+search:
+  algorithm: cma
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  infeasible_penalty: resample_strict
+  popsize: null
+  tolfun: 0.001
+  budget: 40
+  max_attempts: 160
+  sigma0: 0.12
+  seed: 503
+seed_params: {}
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  freq_grid:
+    lo_hz: 4000.0
+    hi_hz: 16000.0
+    points_per_octave: 12
+target:
+  band_hi_hz: 16000.0
+  band_lo_hz: 350.0
+  coverage_h_deg: 80.0
+  coverage_profile:
+    h:
+    - hz: 700
+      max_deg: 90
+      min_deg: 60
+      preferred_deg: 80
+    - hz: 8000
+      max_deg: 90
+      min_deg: 60
+      preferred_deg: 80
+    interpolation: log_frequency
+    mode: corridor
+    v:
+    - hz: 1250
+      min_deg: 50
+      max_deg: 70
+      preferred_deg: 60
+    - hz: 8000
+      min_deg: 50
+      max_deg: 70
+      preferred_deg: 60
+  coverage_v_deg: 60.0
+  coverage_v_down_deg: null
+  coverage_v_up_deg: null
+  di_slope_target: 0.0
+  di_target_db: null
+  driver_exit_radius_mm: null
+  f0_hz: 700.0
+  f0_v_hz: 1250.0
+  freq_weights:
+    band_hz:
+    - - 2500.0
+      - 5500.0
+      - 2.0
+  loaded_hi_hz: 5600.0
+  z_min: 0.5
+weights:
+  cov_profile: 1.0
+  di_roughness: 0.5
+  dislope: 0.5
+  flat: 0.5
+  flat_cv: 0.5
+  load: 1.0
+  rip: 0.5

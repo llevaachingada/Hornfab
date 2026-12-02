@@ -1,0 +1,45 @@
+extends: ../round3_2026-11-22/r3_v11_fold.yaml
+name: probe_fold__foldvw4
+description: '2026-12-01 bound-pinned knob probe (report-only, single eval) on fold
+  best 606abb301970 (runs/20261123T001107Z-screen-c88c3d); change {''az_fold_v_width_deg'':
+  4.0}. Bounds widened only for the probed key.'
+seed_params:
+  L_mm: 318.3722234819
+  a0_deg: 2.4182336218
+  a_deg: 36.4076128241
+  aspect_ratio: 1.0
+  az_a_cos_amp: 5.5833637606
+  az_a_cos_pow: 2.0012692433
+  az_a_sf_amp: 0.0
+  az_fold_h_deg: -10.3340982122
+  az_fold_h_width_deg: 24.3342923688
+  az_fold_v_deg: 4.7003136457
+  az_fold_v_width_deg: 4.0
+  az_n_cos2_amp: 0.0
+  az_s_cos2_amp: -0.1956944766
+  az_sf_a: 1.0
+  az_sf_b: 0.8569
+  az_sf_m: 4.0
+  az_sf_n1: 7.4958
+  az_sf_n2: 12.4449
+  az_sf_n3: 13.4442
+  exponent: 2.0
+  k: 3.1204136429
+  morph_allow_shrinkage: 1
+  morph_corner_mm: 10.5405722973
+  morph_exponent: 4.0
+  morph_fixed: 0.0
+  morph_height_mm: 440.6165593368
+  morph_rate: 3.4343095362
+  morph_target: 1
+  morph_width_mm: 518.5650839182
+  n: 6.1740012644
+  q: 0.9538421588
+  r0_mm: 18.0
+  s: 1.1535982315
+  s1: 1.1799
+  s2: 0.0286
+bounds:
+  az_fold_v_width_deg:
+    hi: 50.0
+    lo: 4.0

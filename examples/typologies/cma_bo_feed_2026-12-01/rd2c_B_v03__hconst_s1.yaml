@@ -1,0 +1,8 @@
+extends: ../directivity_rosse_v2_2026-11-30/home400B_w08/rd2c_B_v03.yaml
+name: rd2c_B_v03__hconst_s1
+description: '2026-12-01 owner-directed: R-OSSE v2p compact refinement of v03 under the 80x50 H-priority brief
+  room_400box_80x50_hconst_hf1440_v11cd_2026-12-01 (passed via --brief; tight H 75-85 from 900 Hz, V 45-55 from 1.5 kHz,
+  strict constancy, cov weight 2) so the optimizer cannot trade horizontal dispersion away. Seed = v03 knobs, sigma0 0.08.'
+search:
+  seed: 72003
+  sigma0: 0.08

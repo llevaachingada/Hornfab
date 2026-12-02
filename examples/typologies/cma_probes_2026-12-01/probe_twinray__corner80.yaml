@@ -1,0 +1,37 @@
+extends: ../v11_bo_day_2026-11-23/home_twinray_v11_open.yaml
+name: probe_twinray__corner80
+description: '2026-12-01 bound-pinned knob probe (report-only, single eval) on twinray
+  best 2f648d528b90 (runs/20261124T014025Z-screen-0a87b6); change {''morph_corner_mm'':
+  80.0}. Bounds widened only for the probed key.'
+seed_params:
+  L_mm: 354.9267286757
+  a0_deg: 3.5552455282
+  a_deg: 38.6933994998
+  aspect_ratio: 1.0
+  az_a_cos2p_amp: 0.0
+  az_a_cos2p_pow: 1.0
+  az_fold_h_deg: 0.0
+  az_fold_h_width_deg: 20.0
+  az_fold_v_deg: -6.4252580459
+  az_fold_v_width_deg: 21.2287160576
+  az_s_cos2_amp: 0.0
+  exponent: 2.0
+  k: 1.5751176588
+  morph_allow_shrinkage: 1
+  morph_corner_mm: 80.0
+  morph_exponent: 4.0
+  morph_fixed: 0.0
+  morph_height_mm: 472.238610185
+  morph_rate: 2.0586517087
+  morph_target: 1
+  morph_width_mm: 588.6769938844
+  n: 6.2878999059
+  q: 0.9916370882
+  r0_mm: 18.0
+  s: 0.6244741686
+  s1: 1.14
+  s2: 0.025
+bounds:
+  morph_corner_mm:
+    hi: 80.0
+    lo: 8.0

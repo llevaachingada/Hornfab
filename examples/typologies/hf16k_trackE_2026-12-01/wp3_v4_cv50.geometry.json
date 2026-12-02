@@ -1,0 +1,55 @@
+{
+ "passage_len_mm_w_le_1p1d": 63.0,
+ "w_min_over_d": 0.6028046690654167,
+ "z_wmin_mm": 55.5,
+ "z_wmin_over_d": 1.5416666666666667,
+ "v_at_waist_mm": 66.71825526454909,
+ "aspect_v_over_h_at_waist": 3.074436817705832,
+ "r45_at_waist_mm": 31.69653221108835,
+ "diag_excess_at_waist_mm": -1.662595421186193,
+ "A_min_over_A0": 0.9999999999999996,
+ "z_Amin_mm": 0.0,
+ "area_monotone": true,
+ "recovery_z_mm": 62.5,
+ "area_at_waist_over_unpinched": null,
+ "diagonal_policy": "d1_45",
+ "downstream": {
+  "v_amp_mm": 4.0,
+  "h_amp_mm": -2.113256648166071,
+  "z_centre_mm": 90.0,
+  "width_mm": 40.0,
+  "pow": 2.0,
+  "cv": 0.5
+ },
+ "area_compensation": {
+  "area_mm2": 8642.39129097307,
+  "area_unpinned_mm2": 8305.827957878648,
+  "area_v_only_mm2": 8978.954256400279,
+  "area_target_mm2": 8642.391107139463,
+  "ratio_vs_unpinned": 1.0405213465534364,
+  "ok": true,
+  "h_amp_mm": -2.113256648166071,
+  "cv": 0.5,
+  "roots": [
+   -2.1105474157846364,
+   -135.35998851437338
+  ],
+  "bracket": [
+   -80.0,
+   0.0
+  ]
+ },
+ "A_pinch_deg": 33.8573,
+ "pow": 4.0,
+ "dV_deg": 0.0,
+ "area_mode": "free",
+ "L_i_mm": 6.0,
+ "theta_d_deg": 2.0,
+ "mouth_w_mm": 366.070826566987,
+ "mouth_h_mm": 330.3098627585589,
+ "depth_mm": 178.42429993937435,
+ "min_self_approach_mm": 10.131655955760465,
+ "envelope_violations": [],
+ "kernel": "v4",
+ "commanded_w_min_over_d": 0.6
+}

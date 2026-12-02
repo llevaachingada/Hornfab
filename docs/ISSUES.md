@@ -1,5 +1,10 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration pass: config generations
+
+- DONE: all new typology/brief generations committed as experimental configurations; no historical config bytes changed; no campaign launched.
+- OPEN (owner): size-policy exceptions for the two null-penalty briefs and the pm5const/110 % configs, or re-baseline them to the 130 % soft-penalty envelope before use. Do not treat a committed config as launch authorization.
+- NOTE: generator-family doc lines were added to INDEX/CODE_MAP; frozen `docs/plan/01_CONTRACTS.md` was not touched (addendum needed, not a contract edit).
 ## 2026-12-02 - integration pass: geometry/BO/search
 
 - DONE: 20 targeted test files re-run after reconciliation — 221 passed, exit 0. Closed-surface BO identity, family registry, cohort pooling and size admission consolidated.

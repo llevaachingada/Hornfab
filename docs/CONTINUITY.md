@@ -1,5 +1,10 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration pass: experimental config generations
+
+- Landed 554 new typology configs, 7 brief YAMLs, `examples/score_identities.yaml` (duplicate `source:` key removed by the lane) and the typology README/independent-V notes. No historical typology YAML was modified: the 12 ±10 % bound edits were reverted before this commit. `examples/systems/**` is held for the system/GUI lane.
+- These are **experimental/legacy configurations, not validated production settings**: 453/515 new v11 configs are refused by `campaign_size_policy` (`max_utilization: 1.1` or pm5const briefs without `soft_penalty`). Nothing was launched and no exception was invented. Two new briefs have null `max_utilization`/`soft_penalty` and are recorded in ISSUES.
+- `INDEX.md` and `CODE_MAP.md` gained an "Integration additions 2026-12-02" lookup section naming the new families, additive contracts and the size-policy posture. Documentation only in this group beyond the configs.
 ## 2026-12-02 - integration pass: geometry, BO and search infrastructure
 
 - Consolidated the reviewed production code from the geometry/optimization lane: closed-surface BO identity and generator-family registration (15 new families + 6 helpers, unique KINDs and stable digests), multi-config cohort pooling, v11+ size-policy admission in CLI/campaign/night runner, and the analysis/geometry/BO-preflight/cad diagnostic tools. All 20 targeted test files re-run after the parent's corrections: `221 passed`, exit 0 (thread caps; `-m "not slow and not gpu and not crosscheck"`, no `-n`).

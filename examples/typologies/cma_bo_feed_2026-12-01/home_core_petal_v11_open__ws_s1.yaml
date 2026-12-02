@@ -1,0 +1,16 @@
+extends: ../v11_bo_day_2026-11-23/home_core_petal_v11_open.yaml
+name: home_core_petal_v11_open__ws_s1
+description: '2026-12-01 CMA refinement (owner: more optimizer time on the metric-BO
+  cohort horns before BO). Warm start from the 3 prior home_core_petal_v11_open runs
+  (mean = measured best), sigma from top-10 spread capped at 0.08; control arm. Same
+  brief/box/mesh/solve as home_core_petal_v11_open.'
+search:
+  seed: 71301
+  sigma0: 0.08
+  warm_start:
+    from_runs:
+    - runs/20261124T022103Z-screen-34c957
+    - runs/20261124T071205Z-screen-caefba
+    - runs/20261124T100850Z-screen-d6c447
+    top_k: 10
+    sigma_from_spread: true

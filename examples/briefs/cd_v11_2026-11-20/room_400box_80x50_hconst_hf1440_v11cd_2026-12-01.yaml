@@ -1,0 +1,142 @@
+description: '(objective v11, production scorer unchanged) OWNER-DIRECTED 2026-12-01:
+  80 x 50 home hi-fi in the research-B product box (400 x 340 x 250, size5 soft cost,
+  1.10x ceiling as for A/B). Copy of home400A with ONLY the coverage encoding changed
+  so the optimizer cannot trade horizontal dispersion for DI-slope/DI-std gains (observed
+  2026-12-01: r3_v11_fold CMA "best" fell from H 70-75 to 53-66 deg while V11 J improved).
+  H corridor 75-85 (pref 80) from 900 Hz (Keele: 80 deg H in a 400 mm mouth ~ 25400/(80*400)
+  = 790 Hz), V corridor 45-55 (pref 50) from 1500 Hz (340 mm height), cov_below_f0
+  one_sided, cov_narrow_ratio 2.0, opt-in v9 constancy strict (weight 1.0, tolerance
+  0.25: 5 deg rms off a flat in-corridor line = 1.0), cov_profile weight 2.0 (was
+  1.0). Loading f0 700 Hz and all other terms as home400A. NEW J/BO IDENTITY; never
+  rank against V11/A/B J.'
+driver:
+  exit_angle_deg: 2.0
+  exit_radius_mm: 18.0
+envelope:
+  max_mouth_w_mm: 400.0
+  max_mouth_h_mm: 340.0
+  max_depth_mm: 250.0
+  enforce: false
+  max_utilization: 1.1
+  sanity_max_mm: 1200.0
+  soft_penalty:
+    weight: 1.0
+    tolerance: 0.05
+grid:
+  screen_extra_hz:
+  - 250
+  - 315
+  - 400
+  - 2573
+  - 3311
+  - 4260
+  verify_points_per_octave: 6
+name: room_400box_80x50_hconst_hf1440_v11cd_2026-12-01
+objective:
+  cd:
+    band_hz:
+    - 700.0
+    - 8000.0
+    di_std:
+      tolerance_db: 1.0
+      weight: 0.75
+    lw:
+      tolerance_db: 1.5
+      weight: 1.5
+    nacc:
+      tolerance: 0.02
+      weight: 0.75
+    offaxis:
+      angles_h_deg:
+      - -40
+      - -30
+      - 30
+      - 40
+      angles_v_deg:
+      - -25
+      - -10
+      - 10
+      - 25
+      band_hz:
+      - 2500.0
+      - 8000.0
+      reference: band_mean
+      tolerance_db: 1.0
+      weight: 1.0
+    report:
+      contour: false
+      omega: true
+    window_h_deg: 30.0
+    window_v_deg: 10.0
+  cov_below_f0: one_sided
+  cov_narrow_ratio: 2.0
+  cov_v_weight: 0.5
+  flat_band: scored
+  lfp_crossover_ratio: 1.6
+  lfp_re_z: 0.2
+  loaded_re_z: 0.5
+  ripple_region: preferred_edge
+  tolerances:
+    cov_profile: 3.0
+    di_roughness: 1.0
+    dislope: 9.0
+    flat: 1.5
+    flat_cv: 1.5
+    load: 0.3
+    rip: 1.0
+  version: 11
+  constancy:
+    mode: strict
+    weight: 1.0
+    tolerance: 0.25
+source:
+  cap: auto
+symmetry: hv
+target:
+  band_hi_hz: 8000.0
+  band_lo_hz: 350.0
+  coverage_h_deg: 80.0
+  coverage_profile:
+    h:
+    - hz: 900
+      min_deg: 75
+      max_deg: 85
+      preferred_deg: 80
+    - hz: 8000
+      min_deg: 75
+      max_deg: 85
+      preferred_deg: 80
+    interpolation: log_frequency
+    mode: corridor
+    v:
+    - hz: 1500
+      min_deg: 45
+      max_deg: 55
+      preferred_deg: 50
+    - hz: 8000
+      min_deg: 45
+      max_deg: 55
+      preferred_deg: 50
+  coverage_v_deg: 50.0
+  coverage_v_down_deg: null
+  coverage_v_up_deg: null
+  di_slope_target: 0.0
+  di_target_db: null
+  driver_exit_radius_mm: null
+  f0_hz: 700.0
+  f0_v_hz: 1500.0
+  freq_weights:
+    band_hz:
+    - - 2500.0
+      - 5500.0
+      - 2.0
+  loaded_hi_hz: 5600.0
+  z_min: 0.5
+weights:
+  cov_profile: 2.0
+  di_roughness: 0.5
+  dislope: 0.5
+  flat: 0.5
+  flat_cv: 0.5
+  load: 1.0
+  rip: 0.5
