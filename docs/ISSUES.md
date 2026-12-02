@@ -1,5 +1,11 @@
 ﻿# ISSUES
 
+## 2026-12-02 - ATH 13_ publication (owner sign-off received)
+
+- DONE (owner-directed): the ATH `13_` rewrite is published after explicit owner instruction; the previous 'held for owner sign-off' item is closed. Its verified-score gate PASS is recorded in the report.
+- OPEN (owner/repo): the 4-16 kHz HF pair (X shell vs X slot-off shell, then F-strong vs F-no-extension) is not run - the GPU lock is held by the live `v04_hthroat` lane and Stage B is already over budget. No HF claim is made in the report.
+- NOTE: tests were skipped at owner direction for this publication; other lanes' uncommitted working changes were not staged.
+
 ## 2026-12-02 - HF16K WP4 radial basis
 
 - DONE: derived the rigid-duct radial basis and the 11.62 kHz (0,1) cut-on at R = 18 mm; verified 94.76 % (0,1) energy

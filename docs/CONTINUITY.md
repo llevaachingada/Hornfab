@@ -25,6 +25,7 @@
 - Published the held ATH `13_GEOMETRY_INTELLIGENCE_AND_NATIVE_TRANSFER.md` rewrite on explicit owner instruction; the "held for owner sign-off" item is closed. Content: production-v11 corrected reference scorecard (verified-score gate PASS, the five owner values reproduce to three decimals), completed CAD bank (12 imported references plus Ath-generated Sheeple 155/181 and the published strong-F arm), measured comparative atlas, inverse OSSE/R-OSSE fits with held-out sectors, mechanism A-E evidence, and one native transfer experiment whose result is negative (the mouth morph absorbs and re-orders the azlaw: -12 deg gives 3.83 mm and -25 deg gives 0.45 mm realized V-radius change).
 - Scope of this commit: the report plus these CONTINUITY/ISSUES entries. The tools, GUI production-score overlay, figures and machine-readable companions were already published in the preceding integration commits. Tests were skipped at owner direction; no solver, GPU, campaign or geometry job was run for this commit.
 - Still blocked: the 4-16 kHz comparison (GPU lock held by the active `v04_hthroat` campaign, PID 35516) and Stage B is already over its 12-solve ceiling. No HF claim is made.
+- Publication: report commit `97644cb0` on this branch; `docs/ISSUES.md` carries the matching dated status line, so the pre-push continuity gate is satisfied by the same push.
 
 ## 2026-12-02 - research basis Phase 3 completed, blind run failed honestly (parent integrator, authorized commit)
 
