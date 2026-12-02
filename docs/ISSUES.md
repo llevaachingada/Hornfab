@@ -1,5 +1,13 @@
 ﻿# ISSUES
 
+## 2026-12-02 - integration checkpoint: open suite failures
+
+- OPEN (integrator, merge blocker): standard offline suite is red — 70 failed / 6950 passed / 40 skipped / 4 errors, exit 3, plus an xdist worker crash. A rerun to capture per-test ids timed out under concurrent lane load. Merge into main is therefore NOT performed.
+- DONE: one identified real failure (`test_gui_freq_range.py::test_frequency_charts_and_floor_marker_are_wired`) re-pinned to the refactored GUI call; 4 tests pass, exit 0. No test was weakened.
+- Remediation (exact): wait for other test lanes to finish, then from the repo root run
+  `$env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1"; $env:NUMEXPR_NUM_THREADS="1"; $env:VECLIB_MAXIMUM_THREADS="1"; .venv\Scripts\python.exe -m pytest -m "not slow and not gpu and not crosscheck" -n 6 --dist loadscope -p no:cacheprovider -rf --tb=short`
+  and triage the printed FAILED ids; do not merge until it is green or each remaining failure is signed off with a reason.
+- NOTE: all targeted scope batches were green before the full run (221 + 245 + 68 + 32 + 11 + 3 + 10 + 40 + 21 tests), so the failures are in tests outside those scopes or under environmental contention — not proven either way.
 ## 2026-12-02 - ATH 13_ publication (owner sign-off received)
 
 - DONE (owner-directed): the ATH `13_` rewrite is published after explicit owner instruction; the previous 'held for owner sign-off' item is closed. Its verified-score gate PASS is recorded in the report.

@@ -1,5 +1,14 @@
 ﻿# CONTINUITY
 
+## 2026-12-02 - integration checkpoint: full offline suite (actual output) and publication
+
+- Standard offline suite on the committed tree, pinned interpreter, mandated thread caps:
+  `$env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1"; $env:NUMEXPR_NUM_THREADS="1"; $env:VECLIB_MAXIMUM_THREADS="1"`
+  `.venv\Scripts\python.exe -m pytest -m "not slow and not gpu and not crosscheck" -n 6 --dist loadscope -p no:cacheprovider`
+  -> `70 failed, 6950 passed, 40 skipped, 5 warnings, 4 errors in 1139.98s (0:18:59)`, exit 3. An xdist worker also died (`node down: Not properly terminated`) and the run ended with `INTERNALERROR ... KeyError: <WorkerController gw6>`. This is **not** a green suite and no green claim is made.
+- A second capture run with `-q --tb=no -rf` was started to obtain the per-test failure list but exceeded 3600 s and was terminated (exit 143). Another lane's 6-worker baseline suite (`-m "... and not native" --junitxml=runs/junit/baseline_2026-12-01.xml`, PIDs 69464/2528) was running concurrently and is the likely cause of worker contention; it was left untouched. The exact 70 failing test ids were therefore not captured.
+- One real failure was identified by a focused re-run of the previously CI-red files: `tests/test_gui_freq_range.py::test_frequency_charts_and_floor_marker_are_wired` failed because its exact-string assertion still expected `D2.angles || []` after a legitimate diagonal-view refactor introduced a derived `angles` variable. The assertion was re-pinned to the current isobarMap call with the same strict fields (f0, target, belowMode, floorRays); 4 tests pass, exit 0. No tolerance, skip or assertion was weakened.
+- Remediation for a definitive result: on a machine with no concurrent test lanes, re-run the exact command above with `-rf --tb=short` and capture the full output; triage the remaining failures per test id. Pre-existing machine-local data debt and concurrent lane contention are the leading hypotheses, not proven causes.
 ## 2026-12-02 - HF16K WP4: exact radial modal basis, 11.62 kHz cut-on derived, angular-mode blocker
 
 - Derived the rigid-wall circular-duct basis instead of assuming it: eigenfunctions `J0(j r/R)` with `J0'(j)=0`
