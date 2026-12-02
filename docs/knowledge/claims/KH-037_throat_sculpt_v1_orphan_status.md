@@ -38,7 +38,7 @@ evidence:
     note: "no dispatch list names throat_sculpt_family; a KIND that is not in a list cannot be selected"
   - relation: supports
     ref: hornlab_search/research/literature.py
-    locator: ":3001-3005 'a third is implemented but dispatched nowhere (throat_sculpt_v1); ... the third under orphans'"
+    locator: ":3973-3974 'a third is implemented but dispatched nowhere (throat_sculpt_v1); the first two are reported under dispatch and the third under orphans'; :4014-4027 the orphans list is built and reported"
     note: "the retrieval layer already reports the orphan class explicitly, not as an accidental omission"
   - relation: supports
     ref: docs/knowledge/research_routes.yaml
@@ -72,7 +72,7 @@ of either "discovering" a dead module or quietly re-registering it.
   `sculpted_rosse_family`, `record_body`, `crowe_hv_area_aspect_v1` and the directional/sculpted
   successors — not `throat_sculpt_family`.
 - `literature coverage` therefore classifies it as an **orphan**, separately from families that are
-  dispatched by name (`record_body`, `crowe_hv_area_aspect_v1`) — `literature.py:3001-3005`.
+  dispatched by name (`record_body`, `crowe_hv_area_aspect_v1`) - `literature.py:3973-3974` and `:4014-4027`.
 - `research_routes.yaml` records `status: anchored_but_orphaned` with the successor list.
 
 ## Successors, not synonyms

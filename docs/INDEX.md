@@ -51,7 +51,10 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [knowledge/contracts/README.md](knowledge/contracts/README.md) — scientific construction contracts (WP-K0 drafts, 2026-11-18). **REFERENCE**
 - [knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md](knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md) — throat-region H/V control audit (read-only), 2026-11-18. **REFERENCE**
 - [knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md](knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md) — agent science benchmark: specification (WP-K1, draft 2026-11-18). **REFERENCE**
-- [tests/agent_bench/research_blind_v1.README.md](../tests/agent_bench/research_blind_v1.README.md) — blind retrieval benchmark v1 protocol, frozen key, unrun; implementer read-only. **REFERENCE**
+- [tests/agent_bench/research_blind_v1.README.md](../tests/agent_bench/research_blind_v1.README.md) — blind retrieval benchmark v1 protocol, frozen key; run once 2026-12-02 and FAILED the predeclared recall floor, pilot burned — never re-run v1 as blind. **REFERENCE**
+- [handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md](handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md) — Phase 3 implementation, exact validation and the negative blind result, with independent-review disposition. **CURRENT**
+- [research/source_acquisition_2026-12-01/SOURCE_ACQUISITION.md](research/source_acquisition_2026-12-01/SOURCE_ACQUISITION.md) — legally acquired primary sources: hashes, rights, access level and reviewed scope. **CURRENT**
+- [knowledge/derived/DERIVED_CORRECTIONS.yaml](knowledge/derived/DERIVED_CORRECTIONS.yaml) — label corrections derived from immutable artifacts (`min_re_z_from_900` floor 880 Hz, realised 896.28 Hz). **CURRENT**
 - [knowledge/imported/HornFab_Research_Knowledge_Base_2026-11-16.md](knowledge/imported/HornFab_Research_Knowledge_Base_2026-11-16.md) — HornFab: consolidated horn research and source library (imported verbatim). **REFERENCE**
 - [knowledge/templates/typology.md](knowledge/templates/typology.md) — family-card template. **REFERENCE**
 - [knowledge/templates/claim.md](knowledge/templates/claim.md) — claim template. **REFERENCE**

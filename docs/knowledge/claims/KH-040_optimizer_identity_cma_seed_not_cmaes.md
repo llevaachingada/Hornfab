@@ -16,7 +16,7 @@ scope:
   band_hz: []
   units: "n/a (proposal-policy identity)"
   conditions:
-    - "PROPOSAL_POLICIES is the closed policy list (scalar, pareto, cma_seed, exploration, turbo), bo/policy.py:55"
+    - "PROPOSAL_POLICIES is the closed six-item policy list (scalar, pareto, cma_seed, exploration, turbo, metric_composite_v1), bo/policy.py:55-56"
     - "the strict CMA reference implementation elsewhere in the tree is a separate identity (search/cma.py STRICT_PROTOCOL = 'strict-cma-v1', :72) and is not what cma_seed proposes with"
 does_not_apply_when:
   families: []
@@ -28,7 +28,7 @@ does_not_apply_when:
 evidence:
   - relation: supports
     ref: hornlab_search/bo/policy.py
-    locator: ":9 'cma_seed -- an explicit, caller-supplied CMA archive seed pack; no score math'; :45 POLICY_CMA_SEED; :55 PROPOSAL_POLICIES; :72 'cma_seed/exploration are explicitly non-BO'; :1083-1097 deterministic selection, selection_reason 'cma_archive_seed'"
+    locator: ":9 'cma_seed -- an explicit, caller-supplied CMA archive seed pack; no score math'; :45 POLICY_CMA_SEED; :55-56 PROPOSAL_POLICIES (six items); :72 'cma_seed/exploration are explicitly non-BO'; :1083-1097 deterministic selection, selection_reason 'cma_archive_seed'"
     note: "the policy's own docstring and dispatch say what it is and is not"
   - relation: supports
     ref: hornlab_search/bo/turbo.py

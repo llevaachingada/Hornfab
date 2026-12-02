@@ -835,3 +835,12 @@ def test_packet_jsonable_coerces_yaml_bool_keys_without_mutating_the_packet():
     assert rendered["items"][0]["on"] == 1
     json.dumps(rendered, sort_keys=True)  # previously raised TypeError
     assert set(packet["review"]) == {"by", True, "level"}  # the source packet is untouched
+
+
+def test_typed_edge_pointer_index_must_agree_with_frequency_index(tmp_path):
+    """A pointer selecting array cell 2 cannot assert cell 3's frequency (reviewer defect 2)."""
+    edge = _typed_edge()
+    # Keep the value from the pointed cell; only claim the WRONG frequency index.
+    edge["measure"] = dict(edge["measure"], frequency_index=3, frequency_hz=4000.0)
+    root = _bridge_fixture(tmp_path, [edge])
+    assert "bridge_frequency_index_mismatch" in _error_kinds(L.doctor(root))

@@ -1,5 +1,14 @@
 ﻿# ISSUES
 
+## 2026-12-02 - research basis Phase 3: completed structurally, retrieval claim FAILED
+
+- DONE (parent, authorized commit): typed evidence bridge with 6 hash/identity-pinned production edges; derived correction for `min_re_z_from_900`; query readiness gate and YAML bool-key JSON fix; KH-032..040 and 34 metric rows; legal primary-source acquisition manifest; independent blind set, harness guard and honest single-run result. Doctor 31/31 edges, strict clean, 210 research-module tests pass, 131 links clean. Independent reviewer: SHIP-WITH-LIMITATIONS, all three mechanical defects fixed.
+- **OPEN (owner, high): the blind retrieval evaluation FAILED.** Arm C recall@5 7/51 (0.137, Wilson 0.068–0.257) vs `rg` 27/51 and BM25 26/51; required-source recall 13/16 = 0.8125 (Wilson 0.570–0.934), below the predeclared 0.90 floor; harness exit 1. All required paths exist inside the declared corpus. **Do not cite this layer as validated grounding or promote it to a gate.** Next legitimate step is a routing/ranking fix followed by a NEW independently authored blind v2.
+- NOTE: the v1 blind pilot is burned (guard state recorded). Re-running v1 is regression-only evidence, never a blind claim. No tuning was performed before or after the run.
+- OPEN (HF16k lane): KH-018's prose and the shipped `J₀(2.4048 r/r₀)` surrogate (0.6967 overlap with the true (0,1) mode) need the owner's scoped correction; eleven further claim/scope defects and two `sources.yaml` defects are in `NOTES_FOR_SENIOR.md`. Solver-lane decision: whether to re-run WP16 at 3.8317.
+- NOTE (source limits): Salford Worktribe returned 403 Cloudflare; RWTH 61507 is JS-only through this client. Naked full text was acquired only for the Morgans thesis chapters and ICSV14 paper (hashes in the acquisition manifest). 15 metric rows and several families remain declared gaps, not fabricated anchors.
+- NOTE: no embeddings, database or GUI was introduced; none was demonstrated necessary.
+
 ## 2026-12-02 - integration pass: late research updates
 
 - DONE: late research claims and handoffs committed with `unreviewed` status preserved; no scope upgraded.

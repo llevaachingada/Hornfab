@@ -79,7 +79,7 @@ the header and Wilson intervals. The 30-case regression set is unchanged.
 doctor (after typed edges)   → ok; 31/31 edges checked (6 typed ok, 25 legacy textual,
                                 24 legacy ok, 1 derived correction); 0 errors, 0 warnings
 doctor --strict              → "strict": true, "warnings": []
-pytest (9 research modules)  → 208 passed, exit 0, -p no:cacheprovider (BLAS caps set)
+pytest (9 research modules)  → 210 passed, exit 0, -p no:cacheprovider (BLAS caps set); 46 in the literature module
 link check (docs/knowledge + docs/research) → checked 131 relative links; broken=0; exit 0
 fresh HEAD archive extract    → 7081 files; build --source-mode head ok; pinned query ok
 fresh-tree --json query       → no crash after _packet_jsonable fix
@@ -134,3 +134,34 @@ pilot re-run guard now marks the set used; **no tuning was performed and none ma
   rows and several families remain honest gaps; Salford/RWTH full texts remain unrecovered.
 - No embeddings, database or GUI was added; none is demonstrated necessary. The next legitimate step
   is a **new** independently authored blind set after a routing fix, never a re-run of this one.
+
+## 4. Independent review and disposition
+
+An independent reviewer that did not write the layer verified all nine frozen hashes, re-derived the
+six typed cells to four decimals, confirmed the M1 reverse join is read-only and that the LF hash is
+the basis recorded by M1 itself, checked packet non-truncation at `--limit 1`, spot-checked the new
+claims and metric rows against code, and confirmed the blind keys are hash-pinned and outside the
+corpus. Verdict: **SHIP-WITH-LIMITATIONS** — the bridge/typed-checker/acquisition layer is real and
+hash-honest, but "complete" is **structurally true only** because the blind retrieval result fails
+its own floor and loses to `rg`.
+
+Disposition of its ranked defects (all fixed, no blind-set re-run):
+
+1. HIGH — blind generalisation failure: accepted, cannot be fixed by tuning a burned set; recorded
+   above and left as the release blocker.
+2. MODERATE — checker did not reconcile a pointer's trailing array index with `frequency_index`;
+   a pointer to cell 16 could assert 8 kHz falsely. Fixed in `literature.py` with
+   `bridge_frequency_index_mismatch` and a regression test (pointer index must equal the measure's
+   index). All six shipped edges were already internally consistent.
+3. MODERATE — KH-037's cited `literature.py:3001-3005` was wrong; corrected to `:3973-3974` and
+   `:4014-4027` in both the evidence edge and the body.
+4. MINOR — KH-040 omitted `metric_composite_v1` from the closed six-item `PROPOSAL_POLICIES`;
+   corrected to `:55-56` with all six items. KH-039's "unfbaffled" typo corrected.
+
+Post-fix re-validation: focused literature tests 46 passed; all nine research modules **210 passed,
+exit 0**; `doctor` 31/31 edges (6 typed OK), 0 errors/warnings; `doctor --strict` clean; 131 links,
+0 broken. The reviewer's remaining minor observations (one legacy edge without a numeric assertion,
+cosmetic bool-key rendering difference between frozen/live paths) are recorded, not silently changed.
+The reviewer explicitly refused to certify any claim that the blind run improves retrieval, any
+"certifiable" KH-016 packet (contradictory edges block readiness by design), or the KH-037 citation
+as originally written; all three are now consistent with that refusal.

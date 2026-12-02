@@ -3399,6 +3399,18 @@ def _bridge_check_edge_v2(ctx: dict, index: int, edge: dict,
                         resolved = cell_value[idx]
                 else:
                     resolved = cell_value
+                if idx is not None and pointer.startswith("/"):
+                    # A pointer that ends in an array index already SELECTS a grid cell. If the
+                    # measure names a different frequency_index, the two assertions disagree: the
+                    # value would be read from one cell and reported as another cell's frequency.
+                    tail = [s for s in pointer.split("/")[1:] if s]
+                    last = tail[-1].replace("~1", "/").replace("~0", "~") if tail else ""
+                    if last.isdigit() and int(last) != idx:
+                        fail("bridge_frequency_index_mismatch", name=name, pointer=pointer,
+                             pointer_index=int(last), frequency_index=idx,
+                             why="the pointer selects a different grid cell than the measure's "
+                                 "frequency_index; the asserted Hz belongs to another index")
+                        resolved = _MISSING
                 if idx is not None and resolved is not _MISSING:
                     # The index is anchored to the artifact's OWN grid whether the pointer selected
                     # the array or one element of it: a swapped index is a different frequency.

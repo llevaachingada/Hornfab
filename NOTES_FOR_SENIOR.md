@@ -2167,3 +2167,18 @@ port mouth at the same level as the rest of the cabinet at 1400 Hz in both build
 -2.96 dB in `dedea434`; -12.47 vs -12.46 dB in both 10PR320 builds), so no 1400 Hz explanation may
 omit the port.
 
+
+## 2026-12-01 - research-basis completion tranche: final measured outcome (parent integrator)
+
+- Implemented, no git mutation by parent: typed evidence bridge (6 v2 production edges pinning exact cells/hash/identity for KH-016; 25 legacy edges preserved), DERIVED_CORRECTIONS.yaml, query readiness + --require-ready (exit 4), mandatory bridge rendering; _packet_jsonable regression fix for YAML `on:` bool-key JSON crash; KH-032..040, metrics.yaml 15->34, route coverage; legal primary-source acquisition manifest; independent hash-pinned blind set + harness gate.
+- Exact validation: doctor 31/31 edges (6 typed OK, 0 errors/warnings), doctor --strict warnings=[], 9 research modules 208 passed exit 0, link check 131 links broken=0, fresh HEAD archive build and pinned query OK, default 30-case regression exit 0 arm C 11/19 hit 13/27 recall. opencode skills discoverable and 12/12 wrappers present.
+- BLIND RESULT IS NEGATIVE, report honestly: single run of 38 independently authored unseen cases (yaml eda31762..., qrels 4e28ea12...) exited 1. Arm C hit@5 6/32 (0.188), recall@5 7/51 (0.137; Wilson95 0.068-0.257), vs rg 23/32, 27/51 and BM25 19/32, 26/51. Required-source recall 13/16 = 0.8125 (Wilson 0.570-0.934), below predeclared 0.90 floor; applicability not mechanically scored (27 human cases). All 51 required paths exist inside the declared corpus, so this is a real routing/ranking failure, not bad keys. Misrouting reproduced on unseen phrasings; crossover query routes correctly. Pilot guard marks set used: NO tuning, no blind re-run claim.
+- Status: structurally complete, scientifically NOT certified. Advisory use defensible; do not promote to a release gate. Next legitimate step is a routing/Ranking fix followed by a NEW independently authored blind set, never a re-run of v1. Full record: docs/handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md.
+- Concurrent lanes committed during the tranche (372cb59d, 82fd3249, f0d039c2, 9f564a7e, 4adc0af1, then more). Parent made no git mutation. Frozen candidate hashes in candidate_freeze_2026-12-01.json remained unchanged at last check.
+
+## 2026-12-01 - independent review disposition (research-basis tranche close)
+
+- Independent reviewer verified all 9 frozen hashes, re-derived the 6 typed cells, confirmed read-only M1 join, packet non-truncation, claim/metric code anchors and blind-key independence. Verdict SHIP-WITH-LIMITATIONS; refused to certify any retrieval-capability claim from the failed blind run.
+- Fixed its three mechanical defects: (1) typed checker now rejects pointer array index != measure frequency_index (new bridge_frequency_index_mismatch + regression test); (2) KH-037 locator corrected to literature.py:3973-3974 / 4014-4027; (3) KH-040 PROPOSAL_POLICIES corrected to six items (:55-56); also KH-039 typo.
+- Post-fix: 9 research modules 210 passed exit 0 (46 literature), doctor 31/31 edges 6 typed OK 0 errors/warnings, doctor --strict clean, 131 links broken=0. Blind set NOT re-run (pilot burned); no tuning.
+- Conclusion unchanged: structurally complete, scientifically NOT certified for grounded decisions; advisory use only. Report 06 section 4 has the full disposition.

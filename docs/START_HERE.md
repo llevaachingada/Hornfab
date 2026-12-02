@@ -24,6 +24,7 @@ or heuristic across typologies.
 | Understand BO identity and starts | [TOOLS: BO identity](TOOLS.md#bo-identity-encoding-and-metric-bo) + [research: BO studies](research/README.md#bo-studies-and-the-botorch-gui) |
 | Find evidence for a family | [evidence/CATALOG.md](evidence/CATALOG.md) |
 | Find the current research answer | [research/README.md](research/README.md) |
+| Retrieve a grounded research packet | `python -m hornlab_search.research literature query "…"` — advisory only; the blind run failed its recall floor. [Phase 3 result](handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md) |
 | Find a tool or exact command | [TOOLS.md](TOOLS.md) |
 | Find the code behind a concept | [CODE_MAP.md](CODE_MAP.md) |
 | Find a guide or a dated handoff | [INDEX.md](INDEX.md) sections “Guides” and “Handoffs” |

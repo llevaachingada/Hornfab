@@ -26,7 +26,7 @@ does_not_apply_when:
   contexts:
     - "presenting an unbaffled shell solve as an infinite-baffle result"
     - "scoring or ranking the capped (closed-cavity) solves"
-    - "comparing an unfbaffled shell against an in-enclosure result as if the mounting were equal"
+    - "comparing an unbaffled shell against an in-enclosure result as if the mounting were equal"
     - "using the tag-12 cap as a wall, a baffle model or a mouth closure in a new mesh"
 evidence:
   - relation: supports
