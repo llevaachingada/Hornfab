@@ -1,5 +1,30 @@
 ﻿# ISSUES
 
+## 2026-12-01 - horn + woofer correction gates (raw-primary metrics, scenarios, design GUI)
+
+- DONE (lane B): crossover metrics v2 - raw ripple primary, masked diagnostic with its exact removed-sample
+  list and coverage, admissibility tokens, filtered-branch slopes separate from the summed tilt,
+  normalized directivity, per-frequency seat variation, uncapped/feasible/residual EQ, audited null
+  detector, completeness-aware ranking, both-boundary flags, delay resolution. P1 raw 21.763746 vs masked
+  0.376672; P3 14.261579 vs 0.419827; dedea434 refused on 4 sparse samples. No admissible row and no
+  winner on any real case. 71 tests.
+- DONE (lane A): calibration scenario vocabulary + ScenarioSpec + sensitivity envelope + installed-asset
+  identity tokens; legacy record ids unchanged. 46 tests.
+- DONE (GUI): design-first home, fit-to-band charts, RAW/scenario banner, v2 study panel; 254 tests and
+  22 browser page loads green. Closeout: `docs/handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md`.
+- OPEN (parent): `score.py::flag_off_axis_cancellation` sign/selection defect - exact hunk in
+  NOTES_FOR_SENIOR.md; the study layer no longer uses it, production scoring still does.
+- OPEN: no REAL_DRIVER_INFORMED or MEASURED_VALIDATED record exists; every real record is a synthetic
+  scenario, so absolute SPL/sensitivity remain withheld. The demo builder's fixed horn path cannot be
+  identity-checked until BL records a horn design hash/asset id (or the caller passes StagePlanV1).
+- OPEN: the library default grid is still polarity +1 and three delay steps (an existing test asserts
+  465 points); the reporter scans both polarities but the default is not the recommendation.
+- OPEN: stage argv has no candidate_id/screen_id, so a staged case cannot record the screen it came from;
+  packet 3's mesh is outside the GUI allow-list; no GUI LF path and no angular view in the crossover page.
+- DO NOT: quote the v1 "best point"/ripple as a result; read `acoustic_slopes` as an acoustic branch slope;
+  compare a v1 and a v2 report on one axis; present a masked ripple alone; treat `proves_absence: false` as
+  "no null"; enable a solve from the DOM.
+
 ## 2026-12-02 - Horn Explorer preflight findings
 
 - DONE (read-only): source/test anchors for catalog ingestion, canonical replay, identities, GUI routes/components, metrics, ledger, QD, Pareto and BO; no Explorer-equivalent route exists; ledger counts, grades and parity confirmed; GPU index drift +2 rows/+2 ok recorded. Evidence: `docs/evidence/horn_explorer_preflight_2026-12-02/README.md`.

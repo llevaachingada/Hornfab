@@ -1,5 +1,41 @@
 ﻿# CONTINUITY
 
+## 2026-12-01 (evening) - horn + woofer correction: raw-primary metrics v2, calibration scenarios, design-first GUI
+
+- Two corrective sprints landed against an independent adversarial review, **not** a new architecture.
+  Backend spec `HORN_WOOFER_SCIENTIFIC_CORRECTION_2026-12-01.md` (lanes A+B done, C auditing), GUI spec
+  `HORN_WOOFER_GUI_CORRECTION_2026-12-01.md` (phase 1 done). Closeout, lessons and next steps:
+  `docs/handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md`.
+- **The headline results were wrong in a way tests could not catch.** The reported "best" ripple was the
+  null-masked diagnostic: P1 0.376672 dB masked vs **21.763746 dB raw**, P3 0.419827 vs **14.261579**.
+  The "acoustic" slopes were the summed-response tilt (+2.398/+4.348 dB/oct) rather than the filtered
+  branches (-22.747/-22.944). Directivity compared raw levels, not normalized D(theta,f). All three real
+  cases now report `admissible_rows: []`, `winner: null`, `best_point: null`.
+- Lane B: `system/crossover_study.py` v2 - raw primary / masked diagnostic with the exact masked list and
+  coverage, admissibility tokens, branch slopes separated from `TOTAL_RESPONSE_TILT`, normalized
+  directivity, per-frequency seat variation, uncapped/feasible/residual EQ, audited null detector
+  (`proves_absence`), completeness-aware ranking, gain+delay boundary flags and a delay-resolution block.
+  Historic v1 reports untouched; `crossover_study_v2_*.json` are new files. 71 tests.
+- Lane A: `system/calibration.py` scenario layer - RAW / GEOMETRY_NORMALIZED / SYNTHETIC_DRIVER_SCENARIO /
+  REAL_DRIVER_INFORMED / MEASURED_VALIDATED with `spl_policy`, `allows_absolute_spl`, `must_not_display`,
+  a scenario-sensitivity envelope and installed-asset identity tokens. Legacy record ids unchanged
+  (`bb27f1ffcc8193c9` still reproduces). 46 tests.
+- GUI: `#/hw` is a designs table (74 rows: 34 solved, 4 analysed, 41 blocked) with plain titles from the
+  recorded mesh/driver, variant from the resolved pose, actual solved band, blocker and next action; no
+  seven-tick story. Charts fit the solved band by default with an explicit full-range toggle. Case header
+  states the scenario (RAW vs calibrated). Study browser shows the v2 revision with v1 visible as
+  superseded, and a "Corrected metrics (v2)" panel renders raw vs masked, coverage, branch slopes, EQ
+  residual and admissibility tokens. 22/22 browser page loads at 1440/768/390, no console errors.
+- Verification: 254 passed across 12 HW/system test files; v2 regeneration is byte-identical twice.
+- Not done / open: `score.py::flag_off_axis_cancellation` still carries the sign/selection defect (exact
+  hunk recorded in NOTES; production scoring is parent-owned); the library grid default stays polarity
+  +1 / 3 delay steps because an existing test asserts it; no REAL_DRIVER_INFORMED record exists; the
+  installed-horn identity field is missing from the BL manifest and `SourceBasis`; the stage argv still
+  has no `candidate_id`/`screen_id`; no GUI LF path or angular crossover view yet.
+- The mandatory pre-commit gate required `tools/agent/sync_skills.py`; it rewrote `.agents/skills` from
+  `.claude/skills` and removed the `.opencode/skills` shadow. Those generated files are left unstaged
+  for the lane that owns the `.claude/skills` source edits.
+
 ## 2026-12-02 - Horn Explorer read-only preflight (audit, no implementation)
 
 - Status: `HEAD cebf605ba56fd241d6bff2aecaaeb66fc03fad1c`, branch `hornfab-all-2026-11-18`; GPU and CPU lane locks free, no running job. Point-in-time dirty tree 98 modified / 238 untracked (two more untracked appeared during the pass from concurrent lanes); HEAD and the modified set did not move. No solver, meshing, job, worktree, install or recovery action; no tracked source edited by the preflight.
