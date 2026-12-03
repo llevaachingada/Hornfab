@@ -386,6 +386,9 @@ def displayname_problems(data: dict) -> list[str]:
         name = spec.get("displayName")
         if not isinstance(name, str) or not name:
             continue
+        name = name.strip().lstrip("@")  # the runtime trims and drops a leading mention sigil
+        if not name:
+            continue
         if name in taken:
             problems.append(f"{agent_id}: displayName {name!r} conflicts with an agent name")
         if name in seen:

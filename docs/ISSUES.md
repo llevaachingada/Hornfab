@@ -1,5 +1,17 @@
 # ISSUES
 
+## 2026-12-03 - specialist agents: dropdown visibility is subagent-mode, not a defect
+
+- DONE: `explorer` thinking level raised to `high` (repository and umbrella preset); model chain
+  unchanged. No measured quality claim.
+- NOTE (host behaviour, not a config defect): `applyAgentToDraft` in the installed `dist/index.js` sets
+  `mode = "subagent"` for every non-orchestrator agent. The six specialists are therefore delegation
+  targets (`@horn-acoustics` / orchestrator routing), not rows in the primary agent picker; the adjusted
+  definition is what the orchestrator prompt lists, and that is the supported surface.
+- OPEN: the backend process from 18:45 still serves the pre-config registry (`agents registered
+  {"count":13}`, no `horn-*`). Ending that process and starting a new session is the only activation
+  path; `liveConfigRefresh` reloads model profiles, not the agent registry.
+
 ## 2026-12-03 - specialist agents: runtime-only displayName rejection (fixed)
 
 - DONE: the six specialists never registered because each carried `displayName` equal to its own id.

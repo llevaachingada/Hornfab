@@ -1,5 +1,20 @@
 # CONTINUITY
 
+## 2026-12-03 - explorer thinking level raised to high; displayName guard hardened
+
+- `presets.opencode-go-max.explorer.variant` is now `high` (was `low`) in the repository config and the
+  umbrella mirror; the model chain is unchanged (`opencode-go/deepseek-v4.1-flash`, then
+  `opencode-go/glm-5.3-flash`). The variant is provider-side reasoning effort; it cannot be verified
+  without a model call, so this is a configuration change, not a measured quality claim.
+- `tools/agent/ping_agents.py` displayName guard now trims whitespace and drops a leading `@` before
+  comparing, matching the runtime's `normalizeAgentName`; a `displayName` that differs only by case or a
+  mention sigil is still caught. Settled tree: 15/15, `doctor` exit 0.
+- Note for the dropdown question: in this plugin version a custom agent is created with
+  `mode = "subagent"` unless the entry says otherwise (`dist/index.js` `applyAgentToDraft`), so the six
+  specialists are delegation targets (`@horn-acoustics`, orchestrator routing), not primary slots in the
+  agent picker. Their registry is built when the backend starts; the long-lived backend from 18:45 still
+  holds the pre-config roster, so a reload needs the backend process to end, not just the window.
+
 ## 2026-12-03 - specialist agents: runtime displayName rejection fixed; activation needs a fresh backend
 
 - The six specialists did not register even though `doctor` reported every layer `ok`. The runtime log
