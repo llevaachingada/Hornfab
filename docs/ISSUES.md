@@ -1,5 +1,18 @@
 # ISSUES
 
+## 2026-12-03 - Design Intelligence DI0 re-verified at HEAD 2e1127e3
+
+- DONE (DI parent): Session 1 was already complete at `ad04c510`; re-ran gate G0 at the moved HEAD ->
+  129 passed / 0 failed / 0 errors (35 contract + 94 Explorer); 14/14 pilot keys resolve; 20 blind
+  cases still untracked. No code change. Evidence
+  `docs/handoffs/design_intelligence/HANDOFF_01_ADDENDUM_2026-12-03.md`.
+- NOTE (DI): `6b475b8d` committed the HW 42-line `gui/server.py` hunk that V-03 recorded as
+  uncommitted; the file is clean at HEAD. DI Session 3 still adds only its own dispatcher branch and
+  stages only its own hunk. No DI-reused function changed.
+- OPEN (unchanged from 2026-12-02): historical goal unresolved for 664 v10/v11 runs
+  (owner/scoring lane, NOTES 2026-12-02 21:40); pilot categories 5/11/12/16 absent from the live
+  generation; literature index stale.
+
 ## 2026-12-02 - horn + woofer remaining work (handoff)
 
 - OPEN (integrator, small edits): add INDEX/CODE_MAP lines for `gui/data_hw_design.py`,

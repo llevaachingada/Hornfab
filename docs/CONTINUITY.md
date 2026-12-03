@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-03 - DI Session 1 re-verification at HEAD 2e1127e3 (no code change)
+
+- The Session 1 prompt was re-issued after DI0 had landed. Session 1 was already complete and pushed
+  (`0834d152` package, `ad04c510` DI0 contracts/stubs/pilot set), so no duplicate contract or feat
+  commit was made and no DI0 work was redone.
+- Gate G0 re-run at HEAD 2e1127e3: `pytest -q tests/test_di_contracts.py tests/test_explorer.py` ->
+  **129 passed / 0 failed / 0 errors / 0 skipped** (13.525 s; 35 contract + 94 Explorer). 13 example
+  DTOs, 16 agent stubs still `NotImplementedError`, 14/14 pilot keys resolve in generation
+  `20261202T041828Z-9eea76d0b9`, 20 blind retrieval cases still untracked and withheld.
+- Baseline drift `ad04c510..HEAD` = two commits. Only `6b475b8d` touches a DI-adjacent path: +42
+  lines in `gui/server.py` (the HW hunk V-03 recorded as uncommitted, now committed). No
+  `explorer/`, `geometry/`, `targets/`, `research/`, `metrics/` or `dataset/` change; no DI-reused
+  function changed, so D-01..D-13 and the V-10/V-11 call sequence stand.
+- Addendum: `docs/handoffs/design_intelligence/HANDOFF_01_ADDENDUM_2026-12-03.md`. CPU only; no GPU
+  job, solve, mesh build, server restart or lock touch.
+
 ## 2026-12-02 - horn + woofer: remaining work and integration checklist
 
 - Added `docs/handoffs/HORN_WOOFER_REMAINING_2026-12-02.md`: the five integration gaps (missing
