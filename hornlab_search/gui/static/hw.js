@@ -1717,11 +1717,13 @@ function scenarioBanner(scenario) {
 export async function viewHwCase(root, key) {
   skel(root, "Loading case");
   let d;
-  try { d = await api("/api/hw/case/" + encKey(key)); }
+  // Case and workflow ladder are independent; start both before awaiting either. The ladder is the
+  // slower read (it joins studies and calibration), so serialising them made first paint wait twice.
+  const caseReq = api("/api/hw/case/" + encKey(key));
+  const stepsReq = api("/api/hw/steps?case=" + encodeURIComponent(key)).catch(() => null);
+  try { d = await caseReq; }
   catch (e) { busyDone(root); root.innerHTML = `<p><a href="#/hw/cases">← All cases</a></p>` + errBanner(e.message); return; }
-  let steps = null;
-  try { steps = await api("/api/hw/steps?case=" + encodeURIComponent(key)); }
-  catch { steps = null; }
+  const steps = await stepsReq;
   busyDone(root);
   const r = d.row;
   const run = d.run && !d.run.error ? d.run : null;
@@ -2373,10 +2375,14 @@ async function drawPolars(host, key, run, caption) {
   // redraws on resize; measuring while the grid still had one child made the first panel ~2× wide
   // and its tick labels tiny (the G0 polar bug). Same H and same column width now align both axes.
   const pending = [];
-  for (const cut of cuts) {
-    let b;
-    try { b = await api(`/api/hw/basis/${key2}?domain=${encodeURIComponent(cut.id)}`); }
-    catch (e) { grid.insertAdjacentHTML("beforeend", errBanner(e.message)); continue; }
+  // One round trip per cut, all in flight together. They were awaited one by one, so N polar cuts
+  // cost N server reads before any panel could be drawn.
+  const fetched = await Promise.all(cuts.map(async cut => {
+    try { return { cut, b: await api(`/api/hw/basis/${key2}?domain=${encodeURIComponent(cut.id)}`) }; }
+    catch (e) { return { cut, error: e }; }
+  }));
+  for (const { cut, b, error } of fetched) {
+    if (error) { grid.insertAdjacentHTML("beforeend", errBanner(error.message)); continue; }
     const keep = b.angles_deg.map((a, i) => [a, i]).filter(([a]) => a >= -90 && a <= 90);
     const angles = keep.map(([a]) => a);
     for (const ex of b.excitations) {

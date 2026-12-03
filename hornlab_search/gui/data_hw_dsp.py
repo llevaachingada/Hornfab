@@ -231,7 +231,8 @@ def hw_dsp_preview(root: str | Path, store: str | Path, key: str,
 
     from hornlab_search.system.boundarylab import bl_results as R
 
-    res = R.read_bl_headless_result(case / "run")
+    res = HW._cached(("res",) + HW._stamp(case / "run" / "manifest.json"),
+                     lambda: R.read_bl_headless_result(case / "run"))
     domain = DEFAULT_PROBE if DEFAULT_PROBE in res.observation_sets else None
     if domain is None:
         domain = next((d for d in res.domain_ids()

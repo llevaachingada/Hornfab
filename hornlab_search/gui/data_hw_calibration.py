@@ -178,7 +178,8 @@ def _case_context(store: str | Path, key: str) -> dict[str, Any]:
     run = HW._run_manifest(case)
     if run is None or str(run.get("status")) != "complete":
         raise CalibrationCatalogError(f"{key} has no solved run, so no record can apply to it")
-    result = R.read_bl_headless_result(case / "run")
+    result = HW._cached(("res",) + HW._stamp(case / "run" / "manifest.json"),
+                        lambda: R.read_bl_headless_result(case / "run"))
     domain = DSPMOD.DEFAULT_PROBE if DSPMOD.DEFAULT_PROBE in result.observation_sets else None
     if domain is None:
         domain = next((d for d in result.domain_ids()

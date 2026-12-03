@@ -1,15 +1,18 @@
 # ISSUES
 
-## 2026-12-03 - horn + woofer integration gaps 1-2 closed
+## 2026-12-03 - Directivity tab first paint fixed
 
-- DONE (integrator, docs): INDEX/CODE_MAP lines for the three hw GUI modules, the five tests and
-  the three lane evidence docs; supersession notice on the 2026-11-30 evidence README; INDEX and
-  `docs/evidence/CATALOG.md` tags corrected. No code or test change.
+- DONE: Directivity tab no longer serialises four slow reads. The 2-report study cache was thrashing
+  across eight 3-4 MB reports on every `/api/hw/steps`; derived rows are now cached by stamp, the BL
+  result is parsed once and shared, case+steps start together and polar cuts fetch in parallel.
+  Measured first paint 5.5-6.1 s -> 1.15 s warm (3.15 s first request of a fresh server) on
+  `ev_mesh_refine_dense/...dense_49...`; no display or contract change. Validation: 336 focused
+  tests passed, lifecycle harness ok.
 - OPEN (unchanged, handoff `HORN_WOOFER_REMAINING_2026-12-02.md`): `docs/favorites/FAVORITES.yaml`
   and the Explorer asset inventory are uncommitted on other lanes; `NOTES_FOR_SENIOR.md`
-  reconciliation; Directivity tab ~25 s first paint; no LF seat; favourites join 0 installed cases;
-  3D is a rendering not a mount; 37x7 polar contour interpolates; science items including the
-  unauthorized bounded L1 experiment.
+  reconciliation; no LF seat; favourites join 0 installed cases; 3D is a rendering not a mount;
+  37x7 polar contour interpolates; science items including the unauthorized bounded L1 experiment.
+
 
 ## 2026-12-03 - Design Intelligence DI0 re-verified at HEAD 2e1127e3
 

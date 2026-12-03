@@ -1,5 +1,24 @@
 # CONTINUITY
 
+## 2026-12-03 - Directivity tab first paint: study-row cache, shared BL parse, parallel fetches
+
+- Root cause: `data_hw_assembly.STUDY_CACHE_LIMIT = 2` while eight 3-4 MB reports exist, so every
+  `_study_reports()` call (including every `/api/hw/steps`) re-parsed all eight (0.7-1.2 s); the
+  calibration and DSP paths re-read the BL result the case/basis endpoints had already parsed;
+  `viewHwCase` serialised case then steps; `drawPolars` awaited each polar cut in turn.
+- Fix: derived study rows cached by file stamp (`_STUDY_ROW_CACHE`, 256 tiny rows; the full-report
+  cache stays at 2), BL result reads go through the shared stamp cache, case+steps start together,
+  and all polar cuts are fetched with `Promise.all`. No display, data or contract change.
+- Measured on `ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad` (49 freqs, 2 polar
+  cuts): `_study_reports` warm 0.7-1.2 s -> 0.003 s; `/api/hw/steps` in-process warm 1.1-2.0 s ->
+  0.10 s; browser Directivity first paint (4 SVGs) 5.5-6.1 s before -> 1.15 s warm, 3.15 s on the
+  first request of a fresh server (module imports), 0 console errors; Response and Overview tabs
+  still paint. The handoff's 25 s was not reproduced on this machine; the same defect class
+  (repeated 3-4 MB parses plus serial requests) is what was fixed.
+- Validation: `pytest tests/system -k "gui_hw or calibration or crossover_metrics"` -> 336 passed /
+  0 failed / 0 skipped (`runs/junit/hw_directivity_fix_system.xml`); `node
+  tests/gui_hw_lifecycle.mjs` -> `hw GUI lifecycle ok`. No GPU, no solve, no test weakened.
+
 ## 2026-12-03 - horn + woofer integration gaps 1-2: registries and supersession notice
 
 - `docs/INDEX.md` and `docs/CODE_MAP.md` now register `gui/data_hw_design.py`,
