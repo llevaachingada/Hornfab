@@ -129,7 +129,7 @@ Execution follows [`design_intelligence_2026-12-02/00_ORCHESTRATOR_RUNBOOK.md`](
 
 | Package | State | Date | Evidence | Open items |
 |---|---|---|---|---|
-| DI0 reconcile + contract freeze | not started | - | - | - |
+| DI0 reconcile + contract freeze | gate passed (G0) | 2026-12-02 | [RUNLOG_DI0.md](../evidence/design_intelligence_2026-12-02/RUNLOG_DI0.md) · [pilot_set.json](../evidence/design_intelligence_2026-12-02/pilot_set.json) · [HANDOFF_01](../handoffs/design_intelligence/HANDOFF_01_2026-12-02.md) | historical goal unresolved for the 664 v10/v11 runs incl. FAV-001 (NOTES 2026-12-02 21:40); pilot categories 5/11/12/16 not found in the live generation; literature index stale |
 | DI1 diagnosis + evidence (Agent A) | not started | - | - | - |
 | DI2 lineage + precedents + census (Agent B) | not started | - | - | - |
 | DI3 Improve/History GUI (Agent C) + milestone demo | not started | - | - | - |

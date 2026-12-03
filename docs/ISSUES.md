@@ -1,5 +1,21 @@
 # ISSUES
 
+## 2026-12-02 - Design Intelligence DI0: contracts frozen, G0 passed; owner gaps recorded
+
+- DONE (DI parent): DI0 complete per the execution package runbook - contracts frozen
+  (`hornlab_search/design_intelligence/` contracts + stubs + examples, 35/35 contract tests), V-01..V-24
+  with decisions, pilot set (14 keys, 4 documented gaps), blind retrieval cases withheld, gate G0 passed
+  (129 tests green incl. 94 Explorer). Evidence `docs/evidence/design_intelligence_2026-12-02/RUNLOG_DI0.md`;
+  handoff `docs/handoffs/design_intelligence/HANDOFF_01_2026-12-02.md`. Plan: [DI spec](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md).
+- OPEN (owner/scoring lane): `targets.scoring_view.build_scoring_view` supports objective versions 1-9
+  only; the historical goal is unresolved for the 664 v10/v11 runs incl. FAV-001 (NOTES 2026-12-02 21:40).
+  DI applies "goal unresolved" meanwhile; no new goal compiler was written.
+- OPEN (owner): pilot category 11 (unsupported CAD-multicell/ported host) has no instance in the live
+  generation; synthetic fixtures will carry the RecordRefusal tests. Categories 5/12/16 also not found
+  (documented in pilot_set.json).
+- NOTE (DI): literature index is STALE (1 path changed since 2026-12-02T03:10:46Z); DI consumes exact
+  claim ids + frozen packets and does not rebuild it (research lane owns the rebuild).
+
 ## 2026-12-03 - Design Intelligence and six-hour discovery planning
 
 - OPEN (DI parent): DI0 ownership/contract/capability gates, DI1-DI3 read-only diagnosis/precedent/GUI milestone; no implementation or release claimed. Plan: [DI spec](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) and [execution package](plan/design_intelligence_2026-12-02/README.md).

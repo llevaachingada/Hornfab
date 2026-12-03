@@ -1,5 +1,28 @@
 # CONTINUITY
 
+## 2026-12-02 - DI lane Session 1: M0 verified, DI0 contracts frozen, gate G0 passed
+
+- Design Intelligence Session 1 (M0 + DI0) complete at HEAD 0834d152. M0 was already published by the
+  documentation lane in that commit (nine-file package + spec + shared-doc lines verified in-tree); no
+  duplicate commit was made. DI0 ran exactly per `docs/plan/design_intelligence_2026-12-02/00_ORCHESTRATOR_RUNBOOK.md`
+  section 3: live meta on 8765 read-only (generation 20261202T041828Z-9eea76d0b9, curves_sha256=null),
+  V-01..V-24 recorded (20 PASS / 4 DIFF / 0 blocking FAIL) in
+  `docs/evidence/design_intelligence_2026-12-02/RUNLOG_DI0.md`, D-01..D-13 applied (D-08 changed by V-21).
+- Contracts frozen: `hornlab_search/design_intelligence/` `__init__` + `contracts` + 11 agent stubs with
+  the exact runbook signatures; 13 example DTOs in `tests/data/di/contract_examples/` (built by their own
+  builders); `tests/test_di_contracts.py` 35/35 green. G0 run: `pytest tests/test_di_contracts.py
+  tests/test_explorer.py` -> 129 passed, 0 failed (junitxml archived; Explorer count 94 = new baseline).
+- Pilot set: 14 real keys + 4 documented category gaps (no directional verify parent, no CAD/ported host,
+  no detached-lobe row, no launchpad sidecar in the live generation); raw response.npz sha256 recorded per
+  pilot because the generation predates curves_sha256 binding. Blind retrieval cases (20) written to
+  scratch/ and withheld. **Key owner gap (NOTES 2026-12-02 21:40):** `targets.scoring_view.build_scoring_view`
+  supports objective versions 1-9 only, so the historical goal is `unresolved` for the 664 v10/v11 runs
+  incl. FAV-001; DI applies the decision table (no new goal compiler) and asks the owner whether a scoring
+  lane will extend it. Literature index is STALE (consumed frozen; not rebuilt by DI).
+- CPU only. No GPU job, solve, mesh build, server restart or lock touch; the live horn6h night and the HW
+  lane's 42-line server.py hunk were recorded and left alone. Handoff:
+  `docs/handoffs/design_intelligence/HANDOFF_01_2026-12-02.md` (contains the complete Session 2 starter prompt).
+
 ## 2026-12-03 - senior design intelligence and discovery-night documentation reconciliation
 
 - Owner requested documentation refresh and publication on the integration branch. Audited cf9c3405; git fetch origin hornfab-all-2026-11-18 reported 0 / 0 ahead/behind before changes. No staged files or changes to the five routing docs before this edit.

@@ -2350,3 +2350,23 @@ Integrator: INDEX line for the package and CODE_MAP entry for hornlab_search/des
 ## 2026-12-02 19:15 - parent integrator: CI fixture bundle verified (read-only)
 
 Built a minimal shadow checkout in `%TEMP%/hornfab-shadow-min-20261202` and ran the exact 49 checkout-dependent ids iteratively, then captured all opened data files with a Python audit hook and rebuilt the shadow with only those files: **49/49 pass, no FAILED/ERROR**. Requirement is 100 files / 21.79 MB (99 under `runs/`, 1 under `system_runs/`), hash-locked in `%TEMP%/hornfab-runs-minimal-manifest.tsv`; two warm-start run dirs need to exist (empty placeholders suffice); `drivers/catalog/` is already tracked. Owner chose plan A (committed `tests/fixtures/runs_minimal/` + repoint ~15 modules), detailed in `%TEMP%/hornfab-ci-data-plan-20261202.md`. No repo file, test, fixture, lock or git state was changed by the verification; the bundle has not been committed.
+## 2026-12-02 - DI lane Session 1 started (coordination note, append-only)
+DI lane (Design Intelligence) began Session 1 at HEAD 0834d152. It will CREATE ONLY:
+hornlab_search/design_intelligence/{__init__,contracts,refs,http,service,__main__,diagnose,mechanisms,
+evidence,recommend,plan,lineage,descriptors,operators,precedents,census,index_build}.py;
+tests/test_di_{contracts,service_api,diagnose,evidence,recommend_plan,lineage,operators,precedents,census}.py;
+tests/di_fixtures.py; tests/data/di/**; docs/evidence/design_intelligence_2026-12-02/**;
+docs/handoffs/design_intelligence/HANDOFF_01_2026-12-02.md. It will add ONE hunk to hornlab_search/gui/
+server.py under /api/explorer/di/ beside the HW lane's hunk (parent adds it in Session 3 only, staged with
+git add -p taking only that hunk). It consumes (never edits) universal-scoring outputs (R2/R3/R4) and
+other lanes' evidence. It never touches runs/.gpu.lock, runs/.cpu.lane.lock, port 8765, or the live
+horn6h_2026-12-02 night. No GPU job, no BEM solve, no mesh build. DI-owned shared-doc hunks (INDEX/
+CONTINUITY/ISSUES) are staged hunk-by-hunk only.
+
+## 2026-12-02 21:40 - Design Intelligence DI0: build_scoring_view supports objective versions 1-9 only (v10/v11 historical goals unresolved)
+Context: DI0 step 0.3 V-06, file hornlab_search/targets/scoring_view.py:55 `_SUPPORTED_VERSIONS = (1,2,3,4,5,6,7,8,9)`, reached via `gui/data.py::_cfg_scoring_view`.
+Evidence: `.venv\Scripts\python.exe -c "from hornlab_search.targets import scoring_view as SV; print(SV._as_version(11), SV._as_version(9))"` -> `None 9`; `_cfg_scoring_view(runs/20261120T185832Z-verify-e5de4a)` (v11, FAV-001) -> None; `_cfg_scoring_view(runs/20261117T190640Z-screen-643de7)` (v9) -> full dict with coverage + profile. Version census of top-level runs/: 466 v1, 7 v2, 85 v3, 123 v4, 7 v5, 12 v6, 269 v7, 4 v9, 79 v10, 585 v11.
+Rule involved: DI spec (HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md reconciliation bullet 1 "Historical scoring view still uses targets/scoring_view.py::build_scoring_view"); DI runbook decision table row "scoring_view returns None for a run -> goal unresolved"; 01 section 4.2 historical_brief.
+What I did: applied the decision table (historical goal status "unresolved" for v10/v11 runs; diagnosis then insufficient_evidence; selection/explicit goals still work). No scoring code touched (other lane's file).
+Proposed change (for the owning scoring lane): extend `build_scoring_view` (or add `build_scoring_view_v10`) to assemble the v10/v11 display payload from the same raw target/objective/weights, or publish the v11 target-profile arrays the universal-scoring pilot already builds, so the Explorer historical goal is resolvable for the 664 v10/v11 runs.
+Owner decision needed: yes; is extending the scoring view for v10/v11 in scope for a scoring lane, and should DI treat FAV-001 (v11) historical goal as permanently unresolved for the DI3 milestone?
