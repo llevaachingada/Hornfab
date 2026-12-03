@@ -64,6 +64,9 @@ from .terms import NAN_TERM_FILL
 from .versions import SUPPORTED_OBJECTIVE_VERSIONS, is_supported_objective_version
 
 __all__ = [
+    "ArtifactRef",
+    "ArtifactSelectionError",
+    "ARTIFACT_MODES",
     "Brief",
     "ReplayResult",
     "STATUS_EXACT_COMPLETE",
@@ -77,6 +80,8 @@ __all__ = [
     "replay_run_dir",
     "rank_complete",
     "incomplete_results",
+    "resolve_design_artifact",
+    "artifact_ref",
 ]
 
 # ------------------------------------------------------------------ statuses / reason codes
@@ -977,16 +982,204 @@ def _metrics_from_json(payload: dict | None) -> MetricSet | None:
     )
 
 
+# ------------------------------------------------------------------ explicit artifact selection
+#
+# A stored design may exist in ``<run>/designs/<hash>`` (a screen solve, or a verify solve when the
+# run itself was launched with ``--mode verify``) and in ``<run>/verify/designs/<hash>`` (a nested
+# verify solve). The historical ``replay_run_dir`` callers select by hash only and therefore prefer
+# ``designs/``; the default below is kept byte-identical for them. The explicit seam added here
+# never falls back: a named artifact must exist, must belong to the requested run/hash, and an
+# ambiguous hash (both locations present, no mode requested) is a refusal.
+
+ARTIFACT_SCREEN = "screen"
+ARTIFACT_VERIFY = "verify"
+ARTIFACT_NESTED_VERIFY = "nested_verify"
+ARTIFACT_MODES = (ARTIFACT_SCREEN, ARTIFACT_VERIFY, ARTIFACT_NESTED_VERIFY)
+
+
+class ArtifactSelectionError(ValueError):
+    """Typed refusal from the explicit artifact selector (never a silent screen fallback).
+
+    ``reason`` is a stable code: ``run_dir_missing``, ``run_config_missing``,
+    ``design_hash_missing``, ``artifact_missing``, ``artifact_ambiguous``,
+    ``artifact_mode_mismatch``, ``artifact_mode_unknown``, ``artifact_not_in_run``,
+    ``artifact_design_mismatch``, ``artifact_metadata_conflict``.
+    """
+
+    def __init__(self, reason: str, detail: str = "", candidates: tuple[str, ...] = ()):
+        super().__init__(f"{reason}: {detail}" if detail else str(reason))
+        self.reason = str(reason)
+        self.detail = str(detail)
+        self.candidates = tuple(candidates)
+
+
+@dataclass(frozen=True)
+class ArtifactRef:
+    """One stored design artifact selected explicitly (location, mode and run-relative path)."""
+
+    run_dir: Path
+    design_hash: str
+    dir: Path
+    mode: str
+    relative: str
+
+    def to_dict(self) -> dict:
+        return {"run": str(self.run_dir), "design_hash": self.design_hash,
+                "artifact": self.relative, "artifact_mode": self.mode}
+
+
+def _json_object(path: Path) -> dict:
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return raw if isinstance(raw, dict) else {}
+
+
+def _recorded_solve_mode(ddir: Path) -> str | None:
+    mode = _json_object(ddir / "status.json").get("mode")
+    return str(mode) if mode else None
+
+
+def _same_path(a: Path, b: Path) -> bool:
+    try:
+        return Path(a).resolve() == Path(b).resolve()
+    except OSError:  # pragma: no cover - defensively lexical
+        return Path(a) == Path(b)
+
+
+def _artifact_location_mode(run_dir: Path, ddir: Path) -> str | None:
+    """Mode implied by a directory's location: ``screen``/``verify`` under designs/, else nested."""
+    if _same_path(ddir.parent, Path(run_dir) / "designs"):
+        return ARTIFACT_VERIFY if _recorded_solve_mode(ddir) == "verify" else ARTIFACT_SCREEN
+    if _same_path(ddir.parent, Path(run_dir) / "verify" / "designs"):
+        return ARTIFACT_NESTED_VERIFY
+    return None
+
+
+def _check_artifact_identity(ddir: Path, design_hash: str) -> None:
+    recorded = _json_object(ddir / "design.json").get("design_hash")
+    if isinstance(recorded, str) and recorded and recorded != design_hash:
+        raise ArtifactSelectionError(
+            "artifact_metadata_conflict",
+            f"{ddir / 'design.json'} records design_hash={recorded!r}, directory is {design_hash!r}")
+
+
+def _artifact_ref(run_dir: Path, design_hash: str, ddir: Path, mode: str) -> ArtifactRef:
+    _check_artifact_identity(ddir, design_hash)
+    try:
+        relative = ddir.relative_to(run_dir).as_posix()
+    except ValueError:  # pragma: no cover - callers pass a child directory
+        relative = str(ddir)
+    return ArtifactRef(run_dir=run_dir, design_hash=design_hash, dir=ddir, mode=mode,
+                       relative=relative)
+
+
+def resolve_design_artifact(run_dir, design_hash: str, *, mode: str | None = None,
+                            require_config: bool = True) -> ArtifactRef:
+    """Resolve ONE stored artifact of ``run_dir`` explicitly, or refuse.
+
+    ``mode`` is ``"screen"``, ``"verify"`` (a run launched with ``--mode verify`` stores its
+    designs under ``designs/``) or ``"nested_verify"`` (``verify/designs/``). With ``mode=None``
+    the hash must be unambiguous: if it exists in both places the selector refuses instead of
+    choosing one. A requested artifact that is absent is a refusal, never a fallback to the other
+    location. ``require_config`` checks the run's native context (``config.yaml``) is present so a
+    caller cannot cite a mode/digest it cannot validate.
+    """
+    run_dir = Path(run_dir)
+    if not run_dir.is_dir():
+        raise ArtifactSelectionError("run_dir_missing", str(run_dir))
+    if require_config and not (run_dir / "config.yaml").is_file():
+        raise ArtifactSelectionError("run_config_missing", str(run_dir / "config.yaml"))
+    if not design_hash:
+        raise ArtifactSelectionError("design_hash_missing", str(run_dir))
+
+    screen = run_dir / "designs" / design_hash
+    nested = run_dir / "verify" / "designs" / design_hash
+    have_screen, have_nested = screen.is_dir(), nested.is_dir()
+
+    if mode is None:
+        if have_screen and have_nested:
+            raise ArtifactSelectionError(
+                "artifact_ambiguous",
+                f"{design_hash!r} exists in both designs/ and verify/designs/ of {run_dir}; "
+                "pass an explicit artifact mode or artifact directory",
+                candidates=(ARTIFACT_SCREEN, ARTIFACT_NESTED_VERIFY))
+        if not (have_screen or have_nested):
+            raise ArtifactSelectionError(
+                "artifact_missing", f"no designs/{design_hash} or verify/designs/{design_hash} in {run_dir}")
+        ddir = screen if have_screen else nested
+        return _artifact_ref(run_dir, design_hash, ddir, _artifact_location_mode(run_dir, ddir))
+
+    if mode == ARTIFACT_SCREEN:
+        if not have_screen:
+            raise ArtifactSelectionError("artifact_missing", f"no screen artifact designs/{design_hash} in {run_dir}")
+        recorded = _recorded_solve_mode(screen)
+        if recorded == "verify":
+            raise ArtifactSelectionError(
+                "artifact_mode_mismatch",
+                f"designs/{design_hash} records mode {recorded!r} (a verify-mode run), not a screen solve")
+        return _artifact_ref(run_dir, design_hash, screen, ARTIFACT_SCREEN)
+
+    if mode == ARTIFACT_VERIFY:
+        if not have_screen:
+            raise ArtifactSelectionError(
+                "artifact_missing",
+                f"no top-level verify artifact designs/{design_hash} in {run_dir} (nested verify/designs/ "
+                "is a different artifact: ask for nested_verify)")
+        recorded = _recorded_solve_mode(screen)
+        if recorded != "verify":
+            raise ArtifactSelectionError(
+                "artifact_mode_mismatch",
+                f"designs/{design_hash} records mode {recorded!r}, not 'verify'; refusing to cite it as verify")
+        return _artifact_ref(run_dir, design_hash, screen, ARTIFACT_VERIFY)
+
+    if mode == ARTIFACT_NESTED_VERIFY:
+        if not have_nested:
+            raise ArtifactSelectionError(
+                "artifact_missing", f"no nested verify artifact verify/designs/{design_hash} in {run_dir}")
+        return _artifact_ref(run_dir, design_hash, nested, ARTIFACT_NESTED_VERIFY)
+
+    raise ArtifactSelectionError("artifact_mode_unknown", repr(mode), candidates=ARTIFACT_MODES)
+
+
+def artifact_ref(run_dir, design_hash: str, artifact_dir) -> ArtifactRef:
+    """Validate an EXPLICIT artifact directory against a run and design hash (no fallback)."""
+    run_dir = Path(run_dir)
+    ddir = Path(artifact_dir)
+    if not run_dir.is_dir():
+        raise ArtifactSelectionError("run_dir_missing", str(run_dir))
+    if not design_hash:
+        raise ArtifactSelectionError("design_hash_missing", str(run_dir))
+    if not ddir.is_dir():
+        raise ArtifactSelectionError("artifact_missing", str(ddir))
+    if ddir.name != design_hash:
+        raise ArtifactSelectionError(
+            "artifact_design_mismatch",
+            f"{ddir} is not an artifact of design {design_hash!r} (directory name {ddir.name!r})")
+    mode = _artifact_location_mode(run_dir, ddir)
+    if mode is None:
+        raise ArtifactSelectionError(
+            "artifact_not_in_run",
+            f"{ddir} is neither {run_dir / 'designs' / design_hash} nor {run_dir / 'verify' / 'designs' / design_hash}")
+    return _artifact_ref(run_dir, design_hash, ddir, mode)
+
+
 def replay_run_dir(run_dir, design_hash: str | None = None, *, brief: Brief | str | None = None,
                    config_path=None, target: Target | dict | None = None,
                    weights: dict | None = None, objective_params=None,
                    objective_version: int | None = None,
                    regenerate_metrics: bool | None = None,
-                   allow_metric_regeneration: bool = True) -> ReplayResult:
+                   allow_metric_regeneration: bool = True,
+                   artifact_dir=None, artifact_mode: str | None = None) -> ReplayResult:
     """Replay a run directory's stored ``response.npz`` + ``metrics.json``.
 
-    ``run_dir/designs/<hash>/`` is tried first, then ``run_dir/verify/designs/<hash>/``. Nothing
-    is written; the solve cache's read-only loader is used.
+    Default (historical) selection: ``run_dir/designs/<hash>/`` is tried first, then
+    ``run_dir/verify/designs/<hash>/``; nothing is written and the solve cache's read-only loader
+    is used. Callers that know WHICH stored artifact they mean pass ``artifact_dir=<dir>`` or
+    ``artifact_mode`` (``screen`` | ``verify`` | ``nested_verify``); that path validates the
+    artifact explicitly and refuses instead of falling back. Ambiguity is only refused on the
+    explicit path; the default selector is unchanged for existing callers.
     """
     run_dir = Path(run_dir)
     if design_hash is None:
@@ -995,11 +1188,29 @@ def replay_run_dir(run_dir, design_hash: str | None = None, *, brief: Brief | st
             raise ValueError("replay_run_dir: pass design_hash when the run has != 1 design")
         design_hash = dirs[0].name
 
-    candidates = [run_dir / "designs" / design_hash,
-                  run_dir / "verify" / "designs" / design_hash]
-    ddir = next((p for p in candidates if p.is_dir()), None)
-    if ddir is None:
-        raise FileNotFoundError(f"replay_run_dir: no design directory for {design_hash!r}")
+    cfg_path = Path(config_path) if config_path is not None else run_dir / "config.yaml"
+    explicit = artifact_dir is not None or artifact_mode is not None
+    ref: ArtifactRef | None = None
+    if explicit:
+        # A cited artifact needs its native context: the stored mode/target come from the run config.
+        if not cfg_path.is_file():
+            raise ArtifactSelectionError("run_config_missing", str(cfg_path))
+        if artifact_dir is not None:
+            ref = artifact_ref(run_dir, design_hash, artifact_dir)
+            if artifact_mode is not None and artifact_mode != ref.mode:
+                raise ArtifactSelectionError(
+                    "artifact_mode_mismatch",
+                    f"requested {artifact_mode!r} but {ref.dir} is the {ref.mode!r} artifact",
+                    candidates=(ref.mode,))
+        else:
+            ref = resolve_design_artifact(run_dir, design_hash, mode=artifact_mode, require_config=False)
+        ddir = ref.dir
+    else:
+        candidates = [run_dir / "designs" / design_hash,
+                      run_dir / "verify" / "designs" / design_hash]
+        ddir = next((p for p in candidates if p.is_dir()), None)
+        if ddir is None:
+            raise FileNotFoundError(f"replay_run_dir: no design directory for {design_hash!r}")
 
     if isinstance(brief, (str, Path)):
         brief = load_brief_context(brief)
@@ -1010,7 +1221,6 @@ def replay_run_dir(run_dir, design_hash: str | None = None, *, brief: Brief | st
     # to re-score. An explicit brief may be a *variant*; the run config still defines the stored
     # target identity, which is what target-change detection must compare against.
     cfg_brief = None
-    cfg_path = Path(config_path) if config_path is not None else run_dir / "config.yaml"
     if cfg_path.is_file():
         try:
             cfg_brief = brief_from_config(cfg_path)
@@ -1089,10 +1299,17 @@ def replay_run_dir(run_dir, design_hash: str | None = None, *, brief: Brief | st
     }
     if status.get("size_feasibility"):
         meta["size_feasibility"] = status["size_feasibility"]
-    return _replay_core(
+    result = _replay_core(
         meta, arrays, response=response, stored_metrics=stored_metrics,
         stored_metric_reasons=[], brief=brief, target=target, weights_override=weights,
         objective_params_override=objective_params,
         objective_version_override=objective_version, regenerate_metrics=regenerate_metrics,
         allow_metric_regeneration=allow_metric_regeneration,
     )
+    if ref is not None:
+        # Provenance of the explicit selection travels with the result; the historical (hash-only)
+        # path is untouched so existing callers see byte-identical diagnostics.
+        result = dataclasses.replace(
+            result, diagnostics={**result.diagnostics, "artifact": ref.relative,
+                                 "artifact_mode": ref.mode})
+    return result

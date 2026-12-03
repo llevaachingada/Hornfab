@@ -71,43 +71,57 @@ def _brief_block(rec: dict | None) -> dict | None:
             "parity": rec.get("parity"), "reasons": rec.get("reasons") or []}
 
 
-def ledger_artifact(root: Path, r: dict) -> str | None:
-    """The design directory a ledger row's numbers actually came from (see module docstring)."""
+def ledger_artifact(root: Path, r: dict) -> tuple[str | None, str, str | None]:
+    """(artifact, basis, error) for one ledger row.
+
+    ``basis`` is ``"explicit"`` when the row names the design directory its numbers came from and
+    ``"legacy_inferred"`` when it does not. An explicit artifact is honoured exactly or refused —
+    never silently replaced by a screen-directory guess (H05 in
+    07_SENIOR_HARDENING_AND_PILOT_PROTOCOL). Historical ledgers carry no ``artifact`` key, so their
+    fallback stays available but is labelled legacy, not proven.
+    """
     run, h = r.get("run"), r.get("design_hash")
-    if not run or not h:
-        return None
     explicit = r.get("artifact")
-    cands = (f"{run}/designs/{h}", f"{run}/verify/designs/{h}")
-    if isinstance(explicit, str) and explicit in cands and (root / explicit).is_dir():
-        return explicit
-    for c in cands:
+    if isinstance(explicit, str) and explicit.strip():
+        if (root / explicit).is_dir():
+            return explicit, "explicit", None
+        return None, "explicit", f"artifact {explicit!r} not on disk"
+    if not run or not h:
+        return None, "none", "run/design_hash missing"
+    for c in (f"{run}/designs/{h}", f"{run}/verify/designs/{h}"):
         if (root / c).is_dir():
-            return c
-    return None
+            return c, "legacy_inferred", None
+    return None, "legacy_inferred", "no design directory on disk"
 
 
-def _load_ledger(root: Path, ledger_dir: Path | None) -> tuple[dict, dict, list]:
-    """(overlay by artifact key, source identity, ledger rows with no artifact on disk)."""
+def _load_ledger(root: Path, ledger_dir: Path | None) -> tuple[dict, dict, list, dict]:
+    """(overlay by artifact key, source identity, orphan rows, join diagnostics)."""
     if ledger_dir is None:
-        return {}, {}, []
+        return {}, {}, [], {"rows": 0}
     ledger = ledger_dir / "ledger.jsonl"
     if not ledger.is_file():
-        return {}, {"ledger": None, "reason": f"{ledger} absent"}, []
+        return {}, {"ledger": None, "reason": f"{ledger} absent"}, [], {"rows": 0}
     meta_path = ledger_dir / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
     overlay: dict[str, dict] = {}
     orphans: list = []
+    conflicts: list = []
+    basis_counts: dict[str, int] = {}
+    rows = 0
     with open(ledger, "rb") as fh:
         for line in fh:
             if not line.strip():
                 continue
+            rows += 1
             r = json.loads(line)
-            art = ledger_artifact(root, r)
+            art, basis, err = ledger_artifact(root, r)
+            basis_counts[basis] = basis_counts.get(basis, 0) + 1
             fid = r.get("fidelity") or {}
             blk = {"run": r.get("run"), "grade": r.get("grade"), "row_status": r.get("row_status"),
                    "compat_status": r.get("compat_status"), "reason": r.get("reason"),
                    "physical_id": r.get("physical_id"), "metric_id": r.get("metric_id"),
-                   "explicit_artifact": isinstance(r.get("artifact"), str),
+                   "artifact_basis": basis,
+                   "explicit_artifact": basis == "explicit",
                    "native": {k: (r.get("native") or {}).get(k) for k in (
                        "brief", "config_name", "objective_version", "score_identity", "stored_j")},
                    "label_parity": ((r.get("native") or {}).get("label_parity") or {}).get("status"),
@@ -121,15 +135,40 @@ def _load_ledger(root: Path, ledger_dir: Path | None) -> tuple[dict, dict, list]
                                for a in (r.get("also_in") or [])]}
             if art is None:
                 orphans.append({"run": r.get("run"), "design_hash": r.get("design_hash"),
-                                "row_status": r.get("row_status")})
-            elif art not in overlay:
+                                "row_status": r.get("row_status"), "artifact_basis": basis,
+                                "reason": err})
+                continue
+            prev = overlay.get(art)
+            if prev is None:
                 overlay[art] = blk
+                continue
+            # Two ledger rows for one artifact must not overwrite by file order (H05): a real
+            # disagreement is a conflict the caller must see, not a silent pick.
+            same = (prev.get("canonical") or {}).get("score_id") == (blk.get("canonical") or {}).get("score_id") \
+                and prev.get("metric_id") == blk.get("metric_id")
+            merged = prev.setdefault("also_in", [])
+            merged.append({"run": blk.get("run"), "design_hash": None, "brief": None})
+            if same:
+                prev["repeated_rows"] = int(prev.get("repeated_rows") or 0) + 1
+            else:
+                prev["overlay_conflict"] = True
+                conflicts.append({"artifact": art, "first_run": prev.get("run"),
+                                  "second_run": blk.get("run"),
+                                  "first_score_id": (prev.get("canonical") or {}).get("score_id"),
+                                  "second_score_id": (blk.get("canonical") or {}).get("score_id"),
+                                  "first_metric_id": prev.get("metric_id"),
+                                  "second_metric_id": blk.get("metric_id")})
     briefs = {k: {"path": (v or {}).get("path"), "sha256": (v or {}).get("sha256")}
               for k, v in (meta.get("briefs") or {}).items()}
     ident = {"ledger": str(ledger.relative_to(root)).replace("\\", "/") if ledger.is_relative_to(root) else str(ledger),
              "ledger_sha256": _sha256(ledger), "ledger_generated": meta.get("generated"), "briefs": briefs,
-             "reference_physical_setup": meta.get("reference_physical_setup")}
-    return overlay, ident, orphans
+             "reference_physical_setup": meta.get("reference_physical_setup"),
+             "artifact_basis_counts": dict(sorted(basis_counts.items())),
+             "overlay_conflicts": len(conflicts)}
+    diag = {"rows": rows, "artifact_basis_counts": dict(sorted(basis_counts.items())),
+            "conflicts": conflicts[:20], "n_conflicts": len(conflicts),
+            "n_orphans": len(orphans)}
+    return overlay, ident, orphans, diag
 
 
 def _read_cache(path: Path) -> dict:
@@ -263,7 +302,7 @@ def build(root: Path, ledger_dir: Path | None = DEFAULT_LEDGER, out_dir: Path = 
         os.write(fd, str(os.getpid()).encode())
         cache = _read_cache(out_dir / CACHE_NAME)
         res = A.scan(root, cache=cache, runs_dir=runs_dir, progress=progress)
-        overlay, ledger_ident, ledger_orphans = _load_ledger(root, ledger_dir)
+        overlay, ledger_ident, ledger_orphans, ledger_join = _load_ledger(root, ledger_dir)
         occs = res["occurrences"][:limit] if limit is not None else res["occurrences"]
 
         size_stats = {"recorded": 0, "mesh_backfill_ok": 0, "unavailable": 0}
@@ -392,10 +431,25 @@ def build(root: Path, ledger_dir: Path | None = DEFAULT_LEDGER, out_dir: Path = 
         for p in res["proposals"]:
             proposals.append(dict(p, observation_key=key_by_attempt.get(p["attempt_id"])))
 
+        gen_skeleton = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        arrays = {}
+        for gid, g in grids.items():
+            arrays[f"{gid}__freqs"] = np.asarray(g["freqs"], float)
+            arrays[f"{gid}__rows"] = np.asarray(g["rows"], np.int64)
+            for k in ("bw_h", "bw_v", "di", *FEATURE_ARRAYS):
+                arrays[f"{gid}__{k}"] = np.asarray(g[k], np.float64).reshape(len(g["rows"]), len(g["freqs"]))
+        ctmp = out_dir / f".tmp-{gen_skeleton}.curves.npz"
+        with open(ctmp, "wb") as fh:
+            np.savez_compressed(fh, **arrays)
+        # The curves file is the ranked data: digest it and bind the digest into the generation
+        # identity before publishing (H08 in 07_SENIOR_HARDENING_AND_PILOT_PROTOCOL).
+        curves_sha = _sha256(ctmp)
+
         identity = {
             "snapshot_schema": SNAPSHOT_SCHEMA, "schema_version": SNAPSHOT_SCHEMA_VERSION,
             "metric_content_schema": METRIC_CONTENT_SCHEMA, "build_logic": BUILD_LOGIC, "ledger": ledger_ident,
             "feature_schema": FEATURE_SCHEMA if features else None,
+            "curves_sha256": curves_sha,
             "registries": res["registries"],
             "observations": sorted((r["key"], r["metrics_sha256"] or "", tuple(r["dims_mm"] or ()),
                                     r["physical_id"] or "", r["method"],
@@ -404,10 +458,13 @@ def build(root: Path, ledger_dir: Path | None = DEFAULT_LEDGER, out_dir: Path = 
         }
         content = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":"),
                                             default=str).encode()).hexdigest()
-        gen = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + content[:10]
+        gen = gen_skeleton + "-" + content[:10]
+        final = out_dir / f"snapshot-{gen}.json.gz"
+        curves = out_dir / f"snapshot-{gen}.curves.npz"
         grid_meta = {gid: {"freqs": g["freqs"], "n_rows": len(g["rows"])} for gid, g in grids.items()}
         snap = {"schema": SNAPSHOT_SCHEMA, "schema_version": SNAPSHOT_SCHEMA_VERSION,
                 "content_identity": content, "metric_content_schema": METRIC_CONTENT_SCHEMA,
+                "curves_sha256": curves_sha, "curves_name": curves.name,
                 "generation": gen, "built_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "cohort": "run_archive+v11_ledger_overlay",
                 "sources": {"runs_dir": runs_dir, "ledger": ledger_ident, "registries": res["registries"]},
@@ -415,17 +472,6 @@ def build(root: Path, ledger_dir: Path | None = DEFAULT_LEDGER, out_dir: Path = 
                 "feature_stats": feat_stats, "conventions": conventions,
                 "ledger_orphans": ledger_orphans, "limit": limit, "n_observations": len(rows),
                 "grids": grid_meta, "tiers": res["tiers"], "observations": rows, "proposals": proposals}
-        final = out_dir / f"snapshot-{gen}.json.gz"
-        curves = out_dir / f"snapshot-{gen}.curves.npz"
-        arrays = {}
-        for gid, g in grids.items():
-            arrays[f"{gid}__freqs"] = np.asarray(g["freqs"], float)
-            arrays[f"{gid}__rows"] = np.asarray(g["rows"], np.int64)
-            for k in ("bw_h", "bw_v", "di", *FEATURE_ARRAYS):
-                arrays[f"{gid}__{k}"] = np.asarray(g[k], np.float64).reshape(len(g["rows"]), len(g["freqs"]))
-        ctmp = out_dir / f".tmp-{gen}.curves.npz"
-        with open(ctmp, "wb") as fh:
-            np.savez_compressed(fh, **arrays)
         os.replace(ctmp, curves)
         _write_gz_json(final, snap)
         ptr_tmp = out_dir / ".CURRENT.tmp"

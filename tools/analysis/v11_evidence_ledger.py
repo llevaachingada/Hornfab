@@ -31,6 +31,36 @@ Run (CPU only; safe beside a GPU solve):
     .venv\Scripts\python.exe -B -m tools.analysis.v11_evidence_ledger --out runs/ledgers/v11_common_2026-11-30 \
         --summary docs/evidence/v11_common_ledger_2026-11-30 --workers 4
 
+Comparison column for a cohort with no native runs (e.g. an experimental 2 m profile), 2026-12-02 hardening:
+
+    .venv\Scripts\python.exe -B -m tools.analysis.v11_evidence_ledger --cohort-spec COHORT.json --out DIR
+
+2026-12-02 hardening (07_SENIOR_HARDENING_AND_PILOT_PROTOCOL.md H01-H04), all additive fields:
+
+* H02 each row records the ACTUAL replayed artifact (``artifact``, ``artifact_mode`` screen|verify|
+  nested_verify, ``response_sha256``); ``process_run`` enumerates the design dirs itself and passes
+  the explicit path to ``replay.replay_run_dir`` instead of letting a hash-only selector prefer
+  ``designs/``.
+* H03 ``comparison_id`` is derived from the run's full effective SCORING contract (objective version,
+  objective block/options, weights, target, grid, envelope policy id, metric/score code versions) —
+  never from a brief name and never from inert physical input (the brief ``driver`` block is measured
+  inert for a v9/v10/v11 score). ``stratum_id`` carries the physical setup instead (distance, angles,
+  balloon, mounting, source motion, driver pin, source cap): it labels comparability and never enters
+  a score identity. ``score_id`` stays the replay identity. ``dedupe`` keys on the response digest
+  (plus tier for rows without one), keeps every occurrence as an alias record, never merges conflicting
+  response variants, and chooses the representative by a fixed rule, so worker completion order cannot
+  change the ledger.
+* H01 ``--cohort-spec PATH`` (JSON, ``PHYS_FIELDS`` + optional name/note) states a comparison cohort
+  explicitly; it is validated and checked against observed setups. Absent, the historical modal
+  derivation is unchanged.
+* H04 the new canonical column is replayed with ``regenerate_metrics=True`` explicitly and every row
+  records ``metric_source``.
+* ``--include-other-native-versions`` (default OFF) also replays and carries runs whose native
+  objective version is older but supported (R-OSSE v1, ICW v3, ...): the discovery text pre-filter is
+  skipped (it hides those configs entirely), rows are marked ``native_status="replayed_other_native"``,
+  ``score_scope="comparison_only"`` and ``compat_status="replayed_other_native"`` so the replayed J is
+  never read as a native score.
+
 Launch check for one config (exit 1 on label/target mismatch; legacy exceptions must be named):
 
     .venv\Scripts\python.exe -B -m tools.analysis.v11_evidence_ledger --check-config PATH
@@ -179,13 +209,15 @@ def phys_diff(a: dict, ref: dict) -> list[str]:
 
 def evidence_grade(row: dict) -> str:
     """E1 verify+exact+compatible+declared dims; E2 screen exact compatible label-match; E3 exact but caveated
-    (label mismatch, heuristic/missing dims, parity fail); E4 not replayed/incomplete/incompatible."""
+    (label mismatch, heuristic/missing dims, parity fail, other-native replay); E4 not replayed/incomplete/incompatible."""
     can = row.get("canonical") or {}
-    if row.get("compat_status") != "compatible" or can.get("status") != "exact_complete":
+    if row.get("compat_status") not in ("compatible", "replayed_other_native") \
+            or can.get("status") != "exact_complete":
         return "E4"
     caveat = (row.get("native", {}).get("label_parity", {}).get("status") != "match"
               or row.get("dims_source") != "declared_symmetry"
-              or can.get("parity") == "fail")
+              or can.get("parity") == "fail"
+              or row.get("compat_status") == "replayed_other_native")
     if caveat:
         return "E3"
     return "E1" if row.get("fidelity", {}).get("tier") == "verify" else "E2"
@@ -193,6 +225,65 @@ def evidence_grade(row: dict) -> str:
 
 def grid_digest(freqs) -> str:
     return hashlib.sha256(json.dumps([round(float(x), 3) for x in freqs]).encode()).hexdigest()[:10]
+
+
+def file_sha256(path) -> str | None:
+    """Raw byte digest of one stored file (None when it is absent/unreadable)."""
+    p = Path(path)
+    h = hashlib.sha256()
+    try:
+        with p.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+    except OSError:
+        return None
+    return h.hexdigest()
+
+
+def _rel_path(p) -> str:
+    p = Path(p)
+    try:
+        return p.resolve().relative_to(ROOT).as_posix()
+    except (ValueError, OSError):
+        return str(p)
+
+
+def artifact_records(run, ddir, mode: str) -> dict:
+    """H02 artifact identity of ONE enumerated design directory (the bytes actually replayed)."""
+    return {"artifact": _rel_path(ddir), "artifact_mode": mode,
+            "response_sha256": file_sha256(Path(ddir) / "response.npz")}
+
+
+def enumerate_artifacts(run) -> list[tuple[Path, str]]:
+    """Every stored artifact of a run with its mode: designs/ is screen or verify (by stored solve
+    mode), verify/designs/ is nested_verify. Order is deterministic (designs/ first, then nested)."""
+    run = Path(run)
+    out: list[tuple[Path, str]] = []
+    designs = run / "designs"
+    if designs.is_dir():
+        for d in sorted(designs.glob("*")):
+            if d.is_dir():
+                st = _load_json(d / "status.json") or {}
+                out.append((d, "verify" if st.get("mode") == "verify" else "screen"))
+    vdesigns = run / "verify" / "designs"
+    if vdesigns.is_dir():
+        for d in sorted(vdesigns.glob("*")):
+            if d.is_dir():
+                out.append((d, "nested_verify"))
+    return out
+
+
+def incompat_reason(diff: list[str], phys: dict, ref: dict, label: str = "canonical") -> str:
+    return f"physical setup differs from {label}: " + ", ".join(
+        f"{k}={phys.get(k)!r} (ref {ref.get(k)!r})" for k in diff)
+
+
+def phys_compat(phys: dict, ref: dict, label: str = "canonical") -> tuple[str, str | None]:
+    """(compatible|incompatible, reason). The distance is never overridden to force a row through."""
+    diff = phys_diff(phys, ref)
+    if not diff:
+        return "compatible", None
+    return "incompatible", incompat_reason(diff, phys, ref, label)
 
 
 # ------------------------------------------------------------------ brief / registry resolution
@@ -264,6 +355,102 @@ def resolved_view(cfg) -> dict:
             "source_motion": cfg.solve.source_motion}
 
 
+#: Target keys surfaced from the brief's ``driver`` block: a physical input, not a scoring input.
+#: Only the v7/v8 objectives actually read the driver-exit radius (driver-exit cross-mode); the
+#: v9/v10/v11 scored path is measured inert under a driver change (2026-12-02, parent probe:
+#: identical j and metric_id, different score_id). It is therefore kept in the contract only for the
+#: versions whose score can move with it, and always recorded in the stratum identity.
+_DRIVER_SURFACED_TARGET_KEYS = ("driver_exit_radius_mm",)
+_DRIVER_SCORED_VERSIONS = (7, 8)
+
+
+def _scoring_target(target_norm: dict | None, version: int) -> dict | None:
+    """Target as a scoring input: driver-surfaced keys dropped where the scorer cannot read them."""
+    if not isinstance(target_norm, dict) or version in _DRIVER_SCORED_VERSIONS:
+        return target_norm
+    return {k: v for k, v in target_norm.items() if k not in _DRIVER_SURFACED_TARGET_KEYS}
+
+
+def comparison_identity(cfg) -> tuple[str | None, str, list[str]]:
+    """Derived comparison identity of a run: ONLY what can change its score.
+
+    Historical rows carry no comparison identity when the run recorded no native brief (272 tiers);
+    hashing the brief *name* there would be a guess. So the identity is derived from the effective
+    contract the stored native score actually used: objective version, parsed objective block/options,
+    weights, target/coverage/band, frequency grid, envelope/size-adapter policy id, and the metric and
+    score implementation versions. Brief ``driver``/``source`` blocks and the driver-surfaced target
+    key are PHYSICAL (see :func:`stratum_identity`): they are not hashed here, because a driver change
+    does not move a v9/v10/v11 score. Missing pieces make the identity ``unresolved`` with reasons
+    instead of a fabricated digest. This is a NEW field; the registry ``score_id`` stays immutable.
+
+    Returns ``(comparison_id, status, reasons)`` with status ``native_brief`` (the resolved config
+    carries a named brief), ``resolved_inline`` (a fully resolved inline contract) or ``unresolved``.
+    """
+    if not isinstance(getattr(cfg, "target_raw", None), dict) or not cfg.target_raw:
+        return None, "unresolved", ["no_target"]
+    reasons: list[str] = []
+    weights = getattr(cfg, "weights", None)
+    if not isinstance(weights, dict) or not weights:
+        reasons.append("no_weights")
+    try:
+        version = int(getattr(cfg, "objective_version", 1) or 1)
+    except (TypeError, ValueError):
+        return None, "unresolved", ["unreadable_objective_version"]
+    brief = getattr(cfg, "brief", None)
+    brief = brief if isinstance(brief, dict) else {}
+    block = None
+    if getattr(cfg, "objective_params", None) is not None:
+        try:
+            block = dict(cfg.objective_params)
+        except (TypeError, ValueError):
+            reasons.append("unreadable_objective_block")
+    elif isinstance(brief.get("objective"), dict):
+        block = dict(brief["objective"])
+    if block is None and version in (4, 7, 9, 10, 11):
+        reasons.append("no_objective_block")
+    if reasons:
+        return None, "unresolved", reasons
+    try:
+        from hornlab_search.config import envelope_policy
+        envelope = envelope_policy(brief or None).as_dict()
+        from hornlab_search.objective.replay import METRIC_CODE_VERSION, SCORE_CODE_VERSION
+    except Exception as exc:  # noqa: BLE001 - recorded, never guessed
+        return None, "unresolved", [f"envelope_unresolved:{type(exc).__name__}"]
+    contract = {
+        "objective_version": version,
+        "objective": _obj_norm(block if block is not None else {"version": version}),
+        "weights": _norm(weights),
+        "target": _scoring_target(_target_norm(cfg.target_raw), version),
+        "grid": _norm(getattr(cfg, "grid", None)),
+        "envelope_policy_id": envelope["policy_id"],
+        "metric_code": METRIC_CODE_VERSION,
+        "score_code": SCORE_CODE_VERSION,
+    }
+    payload = json.dumps(_norm(contract), sort_keys=True, ensure_ascii=True, separators=(",", ":"),
+                         default=str)
+    status = "native_brief" if isinstance(brief.get("name"), str) and brief.get("name") else "resolved_inline"
+    return "cmp_" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24], status, []
+
+
+def stratum_identity(rv: dict | None) -> tuple[str | None, str, list[str]]:
+    """Physical stratum of a stored solve: comparability label, never a score input.
+
+    Distance/angles/balloon/mounting/source motion PLUS the resolved driver pin (exit radius/angle)
+    and source cap. Two solves in different strata are not compared, even when their scoring contract
+    (``comparison_id``) is identical; two solves with the same stratum and the same contract are.
+    """
+    if not isinstance(rv, dict):
+        return None, "unresolved", ["no_resolved_view"]
+    phys = phys_key(rv)
+    missing = [k for k in ("distance_m", "angle_count", "balloon", "source_motion")
+               if phys.get(k) is None]
+    if missing:
+        return None, "unresolved", [f"missing:{k}" for k in missing]
+    payload = json.dumps(_norm(phys), sort_keys=True, ensure_ascii=True, separators=(",", ":"),
+                         default=str)
+    return "str_" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24], "resolved", []
+
+
 def check_config(path, legacy_exception: str | None = None) -> int:
     """Launch-time label/target parity check (CPU, no solve). 0 = match or named exception, 1 = mismatch."""
     from hornlab_search.config import load_config
@@ -303,39 +490,56 @@ def _brief_ctx(path: str):
     return b, box, soft, env.get("max_utilization")
 
 
-def process_run(cfg_path: str, ref_phys: dict, briefs: dict, idx: dict, reg: dict) -> list[dict]:
+def process_run(cfg_path: str, ref_phys: dict, briefs: dict, idx: dict, reg: dict,
+                cohort_label: str = "canonical") -> list[dict]:
     from hornlab_search.config import load_config
     from hornlab_search.objective.replay import replay_run_dir
 
     cfg_path = Path(cfg_path)
     run = cfg_path.parent
-    rel = run.relative_to(ROOT).as_posix()
-    ddirs = [(d, "screen") for d in sorted((run / "designs").glob("*")) if d.is_dir()]
-    ddirs += [(d, "verify") for d in sorted((run / "verify" / "designs").glob("*")) if d.is_dir()]
+    rel = _rel_path(run)
+    # H02: enumerate the ACTUAL artifacts and replay each one's own bytes; the historical helper
+    # preferred designs/ whenever both existed, so a verify ddir could be scored from screen bytes.
+    ddirs = enumerate_artifacts(run)
     if not ddirs:
         return []
     try:
         cfg = load_config(cfg_path)
     except Exception as exc:  # noqa: BLE001 - recorded, not hidden
         return [{"run": rel, "design_hash": d.name, "row_status": "config_unloadable",
-                 "reason": f"{type(exc).__name__}: {exc}"[:240]} for d, _ in ddirs]
+                 **artifact_records(run, d, mode),
+                 "reason": f"{type(exc).__name__}: {exc}"[:240]} for d, mode in ddirs]
     rv = resolved_view(cfg)
     bname = (cfg.brief or {}).get("name")
     native = {"brief": bname, "config_name": cfg.name, "objective_version": int(cfg.objective_version),
               "score_identity": reg.get((bname, int(cfg.objective_version)), "unregistered"),
               "label_parity": label_parity(rv, declared_view(idx.get(bname))),
               "resolved_target_digest": hashlib.sha256(json.dumps(_norm(rv["target"])).encode()).hexdigest()[:12]}
-    pdiff = phys_diff(phys_key(rv), ref_phys)
+    # H03: a derived comparison identity (never a hash of a guessed brief name); score_id untouched.
+    # CHANGE 1 (2026-12-02): the scoring contract (comparison_id) is split from the physical stratum
+    # (stratum_id), so a driver block that cannot move a v11 score cannot split a comparison either.
+    comparison_id, comparison_status, comparison_reasons = comparison_identity(cfg)
+    s_id, s_status, s_reasons = stratum_identity(rv)
+    compat_status, compat_reason = phys_compat(phys_key(rv), ref_phys, cohort_label)
     gen = cfg.generator or {}
     rows_type = ((gen.get("rows") or {}).get("type") if isinstance(gen.get("rows"), dict) else None)
     fam = rows_type or gen.get("name") or cfg.family
     canon_view = declared_view(ROOT / briefs["canonical"][0].source_path)  # ROOT / absolute -> absolute
     canon_inputs = {k: _norm(canon_view[k]) for k in ("target", "weights", "objective")}
     out = []
-    for ddir, tier in ddirs:
+    for ddir, mode in ddirs:
         h = ddir.name
         row = {"schema": LEDGER_SCHEMA, "run": rel, "design_hash": h, "family": fam, "native": dict(native),
                "phys": phys_key(rv)}
+        row.update(artifact_records(run, ddir, mode))
+        row["comparison_id"] = comparison_id
+        row["comparison_id_status"] = comparison_status
+        if comparison_reasons:
+            row["comparison_id_reasons"] = list(comparison_reasons)
+        row["stratum_id"] = s_id
+        row["stratum_id_status"] = s_status
+        if s_reasons:
+            row["stratum_id_reasons"] = list(s_reasons)
         st = _load_json(ddir / "status.json") or {}
         row["native"]["stored_j"] = (st.get("terms") or {}).get("total", st.get("objective"))
         row["native"]["stored_j_acoustic"] = (st.get("terms") or {}).get("J_acoustic")
@@ -345,8 +549,9 @@ def process_run(cfg_path: str, ref_phys: dict, briefs: dict, idx: dict, reg: dic
         row["dims_mm"] = None if dims is None else [round(v, 2) for v in dims]
         row["dims_source"] = dsrc
         res = (mm or {}).get("result") or {}
-        # A run launched with --mode verify keeps its designs under designs/, so the stored solve mode decides the tier.
-        tier = "verify" if (tier == "verify" or st.get("mode") == "verify") else "screen"
+        # The enumerated artifact mode decides the tier: designs/ is screen or verify (a run launched
+        # with --mode verify keeps its designs there), verify/designs/ is nested verify.
+        tier = "verify" if mode in ("verify", "nested_verify") else "screen"
         row["fidelity"] = {"tier": tier, "mode": st.get("mode"), "epw": cfg.mesh.epw,
                            "rear_res_factor": cfg.mesh.rear_res_factor, "quadrants": res.get("quadrants"),
                            "symmetry_plane": res.get("symmetry_plane"), "backend": cfg.solve.backend,
@@ -357,10 +562,8 @@ def process_run(cfg_path: str, ref_phys: dict, briefs: dict, idx: dict, reg: dic
             row["grade"] = "E4"
             out.append(row)
             continue
-        if pdiff:
-            row.update(compat_status="incompatible", row_status="not_replayed",
-                       reason="physical setup differs from canonical: " + ", ".join(
-                           f"{k}={row['phys'].get(k)!r} (ref {ref_phys.get(k)!r})" for k in pdiff))
+        if compat_status != "compatible":
+            row.update(compat_status=compat_status, row_status="not_replayed", reason=compat_reason)
             row["grade"] = "E4"
             out.append(row)
             continue
@@ -372,16 +575,21 @@ def process_run(cfg_path: str, ref_phys: dict, briefs: dict, idx: dict, reg: dic
                                    di_source=m.get("di_source"))
         for key, (brief, box, soft, cap) in briefs.items():
             try:
-                r = replay_run_dir(run, h, brief=brief).to_dict()
+                # H02/H04: replay THIS artifact explicitly and regenerate metrics for the new column
+                # instead of relying on the target_changed inference.
+                r = replay_run_dir(run, h, brief=brief, artifact_dir=ddir,
+                                   regenerate_metrics=True).to_dict()
             except Exception as exc:  # noqa: BLE001
                 row[key] = {"status": "error", "reason": f"{type(exc).__name__}: {exc}"[:240]}
                 continue
             t = r.get("terms") or {}
             jac = t.get("J_acoustic", r.get("j"))
-            rec = {"status": r["status"], "reasons": r["reasons"], "j_acoustic": jac, "score_id": r["score_id"]}
+            rec = {"status": r["status"], "reasons": r["reasons"], "j_acoustic": jac, "score_id": r["score_id"],
+                   "metric_source": r["metric_source"], "artifact_mode": r["diagnostics"].get("artifact_mode", mode)}
             if key == "canonical":
                 row["physical_id"] = r["physical_id"]
                 row["metric_id"] = r["metric_id"]
+                row["metric_source"] = r["metric_source"]
                 rec["terms"] = {k: t.get(k) for k in (
                     "cov_profile", "load", "flat", "flat_cv", "rip", "dislope", "di_roughness", "diag", "distd",
                     "hf_floor", "constancy", "penalty", "cd_lw", "cd_di_std", "cd_nacc", "offaxis_smooth",
@@ -417,9 +625,18 @@ def process_run(cfg_path: str, ref_phys: dict, briefs: dict, idx: dict, reg: dic
 
 # ------------------------------------------------------------------ discovery, dedup, report
 
-def discover(min_version: int = 11) -> list[Path]:
+def discover(min_version: int = 11, include_other_native: bool = False) -> list[Path]:
+    """Run configs to process.
+
+    Default = the historical text pre-filter (a config that never mentions v11 is invisible). With
+    ``include_other_native`` the pre-filter is skipped, because a v1/v3-native run's config cannot
+    match it at all; admission then happens on the RESOLVED rows in :func:`keep_rows`. This is what
+    actually reaches the R-OSSE/ICW v1/v3 responses the v11 text filter hides.
+    """
     import re
     cfgs = sorted(ROOT.glob("runs/*/config.yaml")) + sorted(ROOT.glob("runs/*/runs/*/config.yaml"))
+    if include_other_native:
+        return cfgs
     keep = []
     for c in cfgs:
         txt = c.read_text(encoding="utf-8", errors="ignore")
@@ -428,12 +645,162 @@ def discover(min_version: int = 11) -> list[Path]:
     return keep
 
 
-def reference_phys(canon_path: str, cfgs: list[Path]) -> tuple[dict, dict]:
-    """Canonical physical setup: the brief's driver/source + the MODAL solve setup of runs natively on that brief."""
+def keep_rows(rows: list[dict], include_other_native: bool = False) -> list[dict]:
+    """Row admission gate. Default = the historical v11-native filter, byte-identical.
+
+    ``include_other_native`` (CLI ``--include-other-native-versions``, default OFF) additionally keeps
+    runs whose NATIVE objective version is older but supported by the objective registry, and rows
+    whose native contract cannot be resolved at all. Those rows are replayed under the comparison
+    brief and marked so the replayed J is never read as a native score:
+
+    * ``native_status``: ``native`` | ``replayed_other_native`` | ``unresolved_native_contract``
+    * ``score_scope``: ``native`` | ``comparison_only``
+    * ``compat_status="replayed_other_native"`` (the physical status moves to ``phys_compat``)
+    * ``native.objective_version`` is kept untouched as provenance.
+    """
+    if not include_other_native:
+        # Historical expression, kept literally: default output must not move.
+        return [r for r in rows
+                if r.get("native", {}).get("objective_version", 11) >= 11
+                or r.get("row_status") == "config_unloadable"]
+    from hornlab_search.objective.versions import is_supported_objective_version
+
+    kept: list[dict] = []
+    for r in rows:
+        if r.get("row_status") == "config_unloadable":
+            kept.append(r)
+            continue
+        ov = (r.get("native") or {}).get("objective_version")
+        try:
+            ov_int = None if ov is None else int(ov)
+        except (TypeError, ValueError):
+            ov_int = None
+        if ov_int is None:
+            # No resolvable native contract: retained, explicitly unresolved (never guessed).
+            r["native_status"] = "unresolved_native_contract"
+            r["score_scope"] = "comparison_only"
+            kept.append(r)
+            continue
+        if ov_int >= 11:
+            r["native_status"] = "native"
+            r["score_scope"] = "native"
+            kept.append(r)
+            continue
+        if not is_supported_objective_version(ov_int):
+            continue
+        r["native_status"] = "replayed_other_native"
+        r["score_scope"] = "comparison_only"
+        if r.get("row_status") == "replayed":
+            r["phys_compat"] = r.get("compat_status")
+            r["compat_status"] = "replayed_other_native"
+        kept.append(r)
+    return kept
+
+
+#: Cohort-spec keys that are documentation, not physical setup.
+COHORT_META_KEYS = ("name", "note", "reason", "description", "derived_from", "source")
+
+
+def _finite_number(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v))
+
+
+def validate_cohort_spec(spec) -> dict:
+    """Validate an explicit comparison cohort (H01). Returns {PHYS_FIELDS} or raises ValueError.
+
+    The spec is a derived tool input (JSON passed with ``--cohort-spec``), NOT a new production YAML
+    key: it states the physical setup a column is compared within, so a comparison-only brief with no
+    native runs is possible without inventing a reference run or overriding a distance.
+    """
+    if not isinstance(spec, dict):
+        raise ValueError("must be a JSON object holding the physical setup")
+    unknown = sorted(str(k) for k in spec if k not in PHYS_FIELDS and k not in COHORT_META_KEYS)
+    missing = [k for k in PHYS_FIELDS if k not in spec]
+    problems = []
+    if unknown:
+        problems.append("unknown field(s): " + ", ".join(unknown))
+    if missing:
+        problems.append("missing field(s) (state the whole physical setup): " + ", ".join(missing))
+    if problems:
+        raise ValueError("invalid cohort spec: " + "; ".join(problems))
+    checks = {
+        "distance_m": lambda v: _finite_number(v) and float(v) > 0.0,
+        "angle_count": lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 1,
+        "balloon": lambda v: isinstance(v, bool),
+        "source_motion": lambda v: isinstance(v, str) and bool(v),
+        "driver_exit_radius_mm": lambda v: v is None or (_finite_number(v) and float(v) > 0.0),
+        "driver_exit_angle_deg": lambda v: v is None or _finite_number(v),
+        "source_cap": lambda v: v is None or _finite_number(v) or isinstance(v, str),
+        "mounting": lambda v: v is None or isinstance(v, str),
+    }
+    bad = [f"{k}={spec.get(k)!r}" for k, ok in checks.items() if not ok(spec.get(k))]
+    if bad:
+        raise ValueError("invalid cohort spec value(s): " + ", ".join(bad))
+    return {k: spec.get(k) for k in PHYS_FIELDS}
+
+
+def load_cohort_spec(path) -> dict:
+    """Read + validate a ``--cohort-spec`` JSON file (typed SystemExit on any problem)."""
+    p = Path(path)
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise SystemExit(f"--cohort-spec: cannot read {path}: {type(exc).__name__}: {exc}")
+    except ValueError as exc:
+        raise SystemExit(f"--cohort-spec: {path} is not valid JSON: {exc}")
+    try:
+        return validate_cohort_spec(raw)
+    except ValueError as exc:
+        raise SystemExit(f"--cohort-spec: {path}: {exc}")
+
+
+def _explicit_cohort(canon: dict, cfgs: list[Path], spec: dict) -> tuple[dict, dict]:
+    """Explicit cohort reference: no native runs required, but observed setups are checked."""
+    from collections import Counter
+
+    from hornlab_search.config import load_config
+    ref = validate_cohort_spec(spec)
+    pin = (canon.get("driver") or {}).get("exit_radius_mm")
+    got = ref.get("driver_exit_radius_mm")
+    if pin is not None and got is not None and _norm(pin) != _norm(got):
+        raise SystemExit(
+            f"cohort spec driver_exit_radius_mm={got!r} conflicts with the requested brief's driver pin "
+            f"{pin!r}: a changed driver is a different physical experiment, not a distance change")
+    # Census observation: every loadable run in the scan, independent of any named design brief.
+    seen: Counter = Counter()
+    unreadable = 0
+    for c in cfgs:
+        try:
+            cfg = load_config(c)
+        except Exception:  # noqa: BLE001 - counted, not fatal
+            unreadable += 1
+            continue
+        seen[json.dumps(_norm(phys_key(resolved_view(cfg))), sort_keys=True)] += 1
+    key = json.dumps(_norm(phys_key(ref)), sort_keys=True)
+    observed = seen.get(key, 0)
+    if seen and not observed:
+        raise SystemExit(
+            "cohort setup is not observed in the census, so it is a claim rather than a measured "
+            f"stratum: {key}")
+    return ref, {"mode": "explicit_cohort_spec", "name": spec.get("name"),
+                 "native_brief_required": False, "observed_count": observed,
+                 "n_census_setups": sum(seen.values()), "n_census_unreadable": unreadable,
+                 "variants": {k: v for k, v in seen.most_common()}}
+
+
+def reference_phys(canon_path: str, cfgs: list[Path], cohort_spec: dict | None = None) -> tuple[dict, dict]:
+    """Canonical physical setup: the brief's driver/source + the MODAL solve setup of runs natively on that brief.
+
+    ``cohort_spec`` (H01) replaces the modal derivation with a validated explicit comparison cohort,
+    so a new comparison-only brief (e.g. 2 m) needs no native runs. Absent (the legacy CLI path) the
+    historical behaviour is unchanged: modal setup of native runs, SystemExit when there are none.
+    """
     from collections import Counter
 
     from hornlab_search.config import load_config
     canon = yaml.safe_load((ROOT / canon_path).read_text())
+    if cohort_spec is not None:
+        return _explicit_cohort(canon, cfgs, cohort_spec)
     seen: Counter = Counter()
     for c in cfgs:
         txt = c.read_text(encoding="utf-8", errors="ignore")
@@ -456,17 +823,94 @@ def reference_phys(canon_path: str, cfgs: list[Path]) -> tuple[dict, dict]:
                  "variants": {k: v for k, v in seen.most_common()}}
 
 
+#: Representative preference: strongest artifact first, then a stable lexical order. Never input order.
+_TIER_RANK = {"verify": 0, "nested_verify": 1, "screen": 2}
+
+
+def _occ_tier(r: dict) -> str | None:
+    return r.get("artifact_mode") or (r.get("fidelity") or {}).get("tier")
+
+
+def _occurrence(r: dict) -> dict:
+    """Complete alias record for ONE stored occurrence (never dropped by dedup)."""
+    return {"run": r.get("run"), "design_hash": r.get("design_hash"), "tier": _occ_tier(r),
+            "artifact": r.get("artifact"), "artifact_mode": r.get("artifact_mode"),
+            "response_sha256": r.get("response_sha256"), "physical_id": r.get("physical_id"),
+            "backend": (r.get("fidelity") or {}).get("backend"),
+            "brief": (r.get("native") or {}).get("brief")}
+
+
+def _occ_sort_key(occ: dict):
+    return (str(occ.get("run")), str(occ.get("tier")), str(occ.get("design_hash")),
+            str(occ.get("artifact")))
+
+
+def _group_key(r: dict):
+    """Group ONLY on proven equality of the stored response.
+
+    The group key carries the response digest, so the same ``physical_id`` with different response
+    bytes (same-stat / phase-only swap) is a conflicting variant and stays separate. A physical id
+    without a response digest is the weaker historical identity: it still groups (the id hashes the
+    stored arrays) but the row is labelled ``solve_unverified``. Not-replayed rows keep the
+    run+tier+hash key so two tiers of one design stay distinct and worker order cannot matter.
+    """
+    pid = r.get("physical_id")
+    sha = r.get("response_sha256")
+    tier = _occ_tier(r)
+    if pid:
+        return ("solve", str(pid), (None if sha is None else str(sha)))
+    return ("occurrence", str(r.get("run")), str(tier), str(r.get("design_hash")), str(sha))
+
+
 def dedupe(rows: list[dict]) -> list[dict]:
-    """One row per physical solve (physical_id); rows without one (not replayed) dedupe on (run, hash)."""
-    by: dict[str, dict] = {}
+    """One row per verified physical solve; every occurrence kept as an explicit alias record.
+
+    Deterministic and non-lossy (H03): the group key contains the response digest (and the tier for
+    rows without one), all occurrences are retained with their run/tier/method/hash/artifact, rows
+    whose ``physical_id`` collides with different response bytes are kept as separate variants, and
+    the representative is chosen by a fixed rule (verify > nested_verify > screen, then run/hash)
+    rather than by first arrival. The output is sorted, so worker completion order cannot change it.
+    """
+    groups: dict[tuple, list[dict]] = {}
     for r in rows:
-        key = r.get("physical_id") or f"{r['run']}::{r['design_hash']}"
-        if key in by:
-            by[key].setdefault("also_in", []).append({"run": r["run"], "design_hash": r["design_hash"],
-                                                      "brief": r.get("native", {}).get("brief")})
+        groups.setdefault(_group_key(r), []).append(r)
+
+    out: list[dict] = []
+    for key, members in groups.items():
+        occ = sorted((_occurrence(r) for r in members), key=_occ_sort_key)
+        rep = min(members, key=lambda r: (_TIER_RANK.get(_occ_tier(r) or "", 3), str(r.get("run")),
+                                          str(r.get("design_hash")), str(r.get("artifact"))))
+        row = dict(rep)
+        row["occurrences"] = occ
+        row["n_occurrences"] = len(occ)
+        if key[0] == "solve":
+            row["identity_status"] = "verified" if key[2] is not None else "solve_unverified"
         else:
-            by[key] = r
-    return list(by.values())
+            row["identity_status"] = "occurrence_only"
+        if len(members) > 1:
+            # Historical shape: every OTHER occurrence, in the fixed order (never input order).
+            row["also_in"] = [{"run": o["run"], "design_hash": o["design_hash"], "brief": o["brief"]}
+                              for o in occ if not _same_occurrence(o, rep)]
+        out.append(row)
+
+    # Conflicting response variants: same physical id, different response bytes -> both kept + flagged.
+    by_pid: dict[str, set] = {}
+    for r in out:
+        if r.get("physical_id"):
+            by_pid.setdefault(str(r["physical_id"]), set()).add(r.get("response_sha256"))
+    for r in out:
+        pid = r.get("physical_id")
+        if pid and len(by_pid.get(str(pid), set())) > 1:
+            r["identity_status"] = "variant_conflict"
+            r["identity_variants"] = sorted(s for s in by_pid[str(pid)] if s)
+    return sorted(out, key=lambda r: (str(r.get("run")), str(_occ_tier(r)), str(r.get("design_hash")),
+                                      str(r.get("artifact"))))
+
+
+def _same_occurrence(occ: dict, row: dict) -> bool:
+    return (occ.get("run") == row.get("run") and occ.get("design_hash") == row.get("design_hash")
+            and occ.get("tier") == _occ_tier(row) and occ.get("artifact") == row.get("artifact")
+            and occ.get("response_sha256") == row.get("response_sha256"))
 
 
 def _f(v, n=3):
@@ -496,6 +940,13 @@ def write_summary(rows: list[dict], meta: dict, out: Path, top: int = 30) -> Non
     L += ["", "Evidence grades: " + ", ".join(f"{k} {g[k]}" for k in sorted(g, key=str)) +
           " (E1 verify exact compatible; E2 screen exact, label match, declared-symmetry dims; E3 exact with caveat; "
           "E4 not replayed).", ""]
+    ns = Counter(r.get("native_status") for r in rows if r.get("native_status"))
+    if ns:
+        L += ["Native-version scope: " + ", ".join(f"{k} {v}" for k, v in sorted(ns.items(), key=lambda kv: -kv[1])) +
+              ". `replayed_other_native` = replayed under the comparison brief, NOT a native score "
+              "(`native.objective_version` and `native.stored_j` are the provenance); "
+              "`unresolved_native_contract` = no derivable native scoring contract. "
+              "`comparison_id` is the scoring contract, `stratum_id` the physical setup.", ""]
     # label parity / corrected cohorts
     mis = defaultdict(list)
     for r in rows:
@@ -524,7 +975,8 @@ def write_summary(rows: list[dict], meta: dict, out: Path, top: int = 30) -> Non
         gs = defaultdict(list)
         for r in rows:
             rec = r.get(key) or {}
-            if r.get("compat_status") == "compatible" and rec.get("status") == "exact_complete":
+            if r.get("compat_status") in ("compatible", "replayed_other_native") \
+                    and rec.get("status") == "exact_complete":
                 fd = r["fidelity"]
                 gs[(fd["tier"], fd.get("n_freqs"), fd.get("grid"))].append(r)
         return gs
@@ -605,6 +1057,12 @@ def main(argv=None) -> int:
     ap.add_argument("--brief-b", default=BRIEF_B)
     ap.add_argument("--check-config", default=None)
     ap.add_argument("--legacy-exception", default=None)
+    ap.add_argument("--cohort-spec", type=Path, default=None,
+                    help="explicit comparison cohort (JSON): physical setup of a column, so a "
+                         "comparison-only brief (e.g. 2 m) needs no native runs. Absent = legacy modal setup.")
+    ap.add_argument("--include-other-native-versions", action="store_true",
+                    help="also replay/carry runs whose native objective version is older but supported "
+                         "(marked replayed_other_native / comparison_only; default OFF)")
     ap.add_argument("--leaders", type=Path, default=None, help="write leaders.md from an existing ledger.jsonl")
     a = ap.parse_args(argv)
     if a.leaders:
@@ -613,8 +1071,14 @@ def main(argv=None) -> int:
     if a.check_config:
         return check_config(a.check_config, a.legacy_exception)
     t0 = time.time()
-    cfgs = discover()
-    ref, refmeta = reference_phys(a.canonical, cfgs)
+    cfgs = discover(include_other_native=a.include_other_native_versions)
+    cohort = load_cohort_spec(a.cohort_spec) if a.cohort_spec else None
+    ref, refmeta = reference_phys(a.canonical, cfgs, cohort_spec=cohort)
+    if a.cohort_spec:
+        refmeta["cohort_spec_path"] = str(a.cohort_spec)
+        cohort_label = f"cohort {refmeta.get('name') or a.cohort_spec.stem}"
+    else:
+        cohort_label = "canonical"
     if a.run_glob:
         cfgs = [c for c in cfgs if a.run_glob in c.parent.as_posix()]
     if a.limit_runs:
@@ -625,7 +1089,7 @@ def main(argv=None) -> int:
     rows: list[dict] = []
     errors = []
     with ProcessPoolExecutor(max_workers=a.workers, initializer=_init_worker, initargs=(paths,)) as ex:
-        futs = {ex.submit(_worker, str(c), ref, idx, reg): c for c in cfgs}
+        futs = {ex.submit(_worker, str(c), ref, idx, reg, cohort_label): c for c in cfgs}
         for i, fu in enumerate(as_completed(futs), 1):
             try:
                 rows.extend(fu.result())
@@ -633,8 +1097,7 @@ def main(argv=None) -> int:
                 errors.append({"config": futs[fu].relative_to(ROOT).as_posix(), "error": f"{type(exc).__name__}: {exc}"[:300]})
             if i % 50 == 0:
                 print(f"{i}/{len(cfgs)} runs, {len(rows)} rows, {time.time() - t0:.0f}s", flush=True)
-    rows = [r for r in rows if r.get("native", {}).get("objective_version", 11) >= 11 or r.get("row_status") ==
-            "config_unloadable"]
+    rows = keep_rows(rows, include_other_native=a.include_other_native_versions)
     ded = dedupe(rows)
     a.out.mkdir(parents=True, exist_ok=True)
     with (a.out / "ledger.jsonl").open("w", encoding="utf-8") as fh:
@@ -647,6 +1110,11 @@ def main(argv=None) -> int:
             "n_rows_raw": len(rows), "n_rows_dedup": len(ded), "worker_errors": errors,
             "ledger_path": (a.out / "ledger.jsonl").relative_to(ROOT).as_posix() if a.out.is_relative_to(ROOT) else str(a.out),
             "parity_tol_rel": PARITY_TOL, "note": "read-only replay; no solves; production v11 scorer unchanged"}
+    if a.include_other_native_versions:
+        meta["include_other_native_versions"] = True
+        meta["native_status_counts"] = {k: sum(1 for r in rows if r.get("native_status") == k)
+                                        for k in ("native", "replayed_other_native",
+                                                  "unresolved_native_contract")}
     (a.out / "meta.json").write_text(json.dumps(meta, indent=1, default=str))
     write_summary(ded, meta, a.summary or a.out)
     print(json.dumps({k: meta[k] for k in ("n_configs", "n_rows_raw", "n_rows_dedup", "seconds")} |
@@ -662,8 +1130,8 @@ def _init_worker(paths):
     _BRIEFS = {k: _brief_ctx(v) for k, v in paths.items()}
 
 
-def _worker(cfg, ref, idx, reg):
-    return process_run(cfg, ref, _BRIEFS, idx, reg)
+def _worker(cfg, ref, idx, reg, cohort_label="canonical"):
+    return process_run(cfg, ref, _BRIEFS, idx, reg, cohort_label)
 
 
 if __name__ == "__main__":

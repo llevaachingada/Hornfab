@@ -222,8 +222,63 @@ def test_explicit_ledger_artifact_wins_over_path_inference(repo):
     assert ver["ledger"]["canonical"]["j_acoustic"] == 2.0 and scr["ledger"]["canonical"]["j_acoustic"] == 3.0
 
 
-def test_identical_physical_solve_counted_once_with_links(repo):
-    # same design/mesh/solve hash and byte-identical metrics in another run: a cache/replay link
+def test_explicit_ledger_artifact_missing_is_orphaned_not_inferred(repo):
+    """H05: an explicit artifact that is absent must never be replaced by a screen guess."""
+    led = repo / "runs/ledgers/test/ledger.jsonl"
+    rows = [json.loads(line) for line in led.read_text().splitlines() if line]
+    v = json.loads(json.dumps(rows[0]))
+    v["artifact"] = "runs/r1/verify/designs/does-not-exist"
+    v["canonical"] = {"status": "exact_complete", "j_acoustic": 2.0, "score_id": "ghost-score"}
+    rows.append(v)
+    led.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    man, snap = _snap(repo)
+    scr = snap.obs[snap.by_key["runs/r1/designs/aaaaaaaaaaaa"]]
+    # the row's numbers are not transplanted onto the screen artifact
+    assert scr["ledger"]["canonical"]["j_acoustic"] == 3.0
+    orphans = snap.meta["ledger_orphans"]
+    assert any(o.get("reason") and "not on disk" in o["reason"] for o in orphans)
+    assert any(o.get("artifact_basis") == "explicit" for o in orphans)
+    assert snap.meta["sources"]["ledger"]["artifact_basis_counts"].get("explicit") == 1
+
+
+def test_ledger_rows_without_artifact_are_labelled_legacy_inferred(repo):
+    _, snap = _snap(repo)
+    scr = snap.obs[snap.by_key["runs/r1/designs/aaaaaaaaaaaa"]]
+    assert scr["ledger"]["artifact_basis"] == "legacy_inferred"
+    assert scr["ledger"]["explicit_artifact"] is False
+
+
+def test_overlay_conflict_is_reported_and_not_overwritten(repo):
+    """Two ledger rows for one artifact with different scores is a conflict, not a first-wins."""
+    led = repo / "runs/ledgers/test/ledger.jsonl"
+    rows = [json.loads(line) for line in led.read_text().splitlines() if line]
+    v = json.loads(json.dumps(rows[0]))
+    v["canonical"] = {"status": "exact_complete", "j_acoustic": 9.9, "score_id": "other-score"}
+    v["metric_id"] = "other-metric"
+    rows.append(v)
+    led.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    man, snap = _snap(repo)
+    scr = snap.obs[snap.by_key["runs/r1/designs/aaaaaaaaaaaa"]]
+    assert scr["ledger"]["overlay_conflict"] is True
+    # determinism: the first row in file order is kept, never the last writer
+    assert scr["ledger"]["canonical"]["j_acoustic"] == 3.0
+    assert snap.meta["sources"]["ledger"]["overlay_conflicts"] == 1
+
+
+def test_curves_digest_is_bound_and_tampering_is_refused(repo):
+    """H08: the arrays are the ranked data, so the generation must pin and verify their bytes."""
+    man, snap = _snap(repo)
+    assert snap.meta["curves_sha256"] == hashlib.sha256(Path(man["curves"]).read_bytes()).hexdigest()
+    assert snap.curves_verified is True
+    arrays = dict(np.load(man["curves"]))
+    victim = next(k for k in arrays if k.endswith("__bw_h"))
+    arrays[victim] = arrays[victim] + 100.0
+    np.savez_compressed(man["curves"], **arrays)
+    with pytest.raises(Q.QueryError, match="do not match the manifest"):
+        Q.Snapshot(Path(man["path"]))
+
+
+def test_identical_physical_solve_counted_once_with_links(repo):    # same design/mesh/solve hash and byte-identical metrics in another run: a cache/replay link
     src = repo / "runs/r3/designs/eeeeeeeeeeee"
     _run(repo, "runs/r4")
     shutil.copytree(src, repo / "runs/r4/designs/eeeeeeeeeeee")

@@ -16,6 +16,7 @@ Contracts pinned here:
 from __future__ import annotations
 
 import dataclasses
+import json
 import math
 from pathlib import Path
 
@@ -359,3 +360,159 @@ def test_replay_run_dir(tmp_path, brief):
     res = replay.replay_run_dir(tmp_path, "design-1", brief=brief)
     assert res.status == replay.STATUS_EXACT_COMPLETE
     assert res.j == pytest.approx(stored_j, abs=1e-9)
+
+
+# ------------------------------------------------------------------ explicit artifact selection (H02)
+
+def _write_artifact(run: Path, sub: str, brief, *, design_hash: str = "design-1", tighten: float = 0.0,
+                    ok: bool = True, mode: str | None = None, recorded_hash: str | None = None) -> Path:
+    """One stored design dir under ``sub`` (``designs`` or ``verify/designs``).
+
+    ``tighten`` narrows the synthetic cardioid's cuts so the artifact's bytes/J differ from the other
+    artifact of the same design: selecting the wrong directory is then visible in J.
+    """
+    ddir = run / sub / design_hash
+    ddir.mkdir(parents=True)
+    resp = make_fake_response()
+    if tighten:
+        for name in ("spl_h_db", "spl_v_db"):
+            angles = np.asarray(resp.h_angles_deg if name == "spl_h_db" else resp.v_angles_deg, float)
+            lift = tighten * (1.0 - np.cos(np.radians(np.abs(angles))))[None, :]
+            setattr(resp, name, np.asarray(getattr(resp, name), float) - lift)
+    save_response(ddir / "response.npz", resp)
+    m = compute_metrics(resp, brief.target)
+    payload = {
+        "freqs_hz": list(np.asarray(resp.freqs_hz, float)),
+        "bw_h_deg": list(m.bw_h_deg),
+        "bw_v_deg": list(m.bw_v_deg),
+        "di_db": list(m.di_db),
+        "di_source": "balloon",
+        "ripple_h_db": list(m.ripple_h_db),
+        "ripple_v_db": list(m.ripple_v_db),
+        "on_axis_db": list(m.on_axis_db),
+        "z_throat_real": list(np.real(np.asarray(resp.z_throat, complex))),
+        "scalars": dict(m.scalars),
+    }
+    (ddir / "metrics.json").write_text(json.dumps(payload), encoding="utf-8")
+    (ddir / "design.json").write_text(
+        json.dumps({"design_hash": recorded_hash or design_hash, "family": "OSSE", "params": {}}),
+        encoding="utf-8")
+    (ddir / "status.json").write_text(json.dumps({"ok": ok, "mode": mode}), encoding="utf-8")
+    return ddir
+
+
+def _both_tiers(tmp_path, brief, *, screen_ok: bool = True) -> Path:
+    run = tmp_path / "run"
+    _write_artifact(run, "designs", brief, tighten=0.0, ok=screen_ok, mode="screen")
+    _write_artifact(run, "verify/designs", brief, tighten=6.0, mode="verify")
+    return run
+
+
+def test_default_selection_is_unchanged_and_still_prefers_screen(tmp_path, brief):
+    """Historical callers keep the screen-first default (this is the behaviour the ledger used to cite)."""
+    run = _both_tiers(tmp_path, brief)
+    legacy = replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY)
+    explicit_screen = replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY,
+                                            artifact_mode=replay.ARTIFACT_SCREEN)
+    assert legacy.j == explicit_screen.j
+    assert "artifact_mode" not in legacy.diagnostics          # unchanged for old callers
+    assert explicit_screen.diagnostics["artifact_mode"] == "screen"
+
+
+def test_explicit_modes_select_their_own_bytes(tmp_path, brief):
+    run = _both_tiers(tmp_path, brief)
+    screen = replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY,
+                                   artifact_mode="screen")
+    nested = replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY,
+                                   artifact_mode="nested_verify")
+    assert screen.j != pytest.approx(nested.j)
+    assert nested.diagnostics["artifact"] == "verify/designs/design-1"
+    assert nested.diagnostics["artifact_mode"] == "nested_verify"
+    # An explicit artifact DIRECTORY is validated, not followed blindly.
+    by_dir = replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY,
+                                   artifact_dir=run / "verify" / "designs" / "design-1")
+    assert by_dir.j == nested.j
+    assert by_dir.diagnostics["artifact_mode"] == "nested_verify"
+
+
+def test_verify_only_run_replays_verify_bytes(tmp_path, brief):
+    run = tmp_path / "run"
+    _write_artifact(run, "verify/designs", brief, tighten=6.0, mode="verify")
+    ref = replay.resolve_design_artifact(run, "design-1", require_config=False)
+    assert ref.mode == "nested_verify"
+    res = replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY,
+                                artifact_mode=ref.mode)
+    assert res.status == replay.STATUS_EXACT_COMPLETE
+    # The verify-only copy of the same artifact scores identically through the historical selector.
+    lone = tmp_path / "lone"
+    _write_artifact(lone, "verify/designs", brief, tighten=6.0, mode="verify")
+    assert res.j == replay.replay_run_dir(lone, "design-1", brief=brief, config_path=TYPOLOGY).j
+
+
+def test_screen_only_run_still_resolves_screen(tmp_path, brief):
+    run = tmp_path / "run"
+    ddir = _write_artifact(run, "designs", brief, mode="screen")
+    ref = replay.resolve_design_artifact(run, "design-1", require_config=False)
+    assert ref.mode == "screen" and ref.dir == ddir
+    res = replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY,
+                                artifact_mode="screen")
+    assert res.status == replay.STATUS_EXACT_COMPLETE
+
+
+def test_ambiguous_artifact_refuses_without_a_mode(tmp_path, brief):
+    run = _both_tiers(tmp_path, brief)
+    with pytest.raises(replay.ArtifactSelectionError) as err:
+        replay.resolve_design_artifact(run, "design-1", require_config=False)
+    assert err.value.reason == "artifact_ambiguous"
+    assert set(err.value.candidates) == {"screen", "nested_verify"}
+    # Asking for the verify artifact of a run that only has a screen one never falls back.
+    only_screen = tmp_path / "only_screen"
+    _write_artifact(only_screen, "designs", brief, mode="screen")
+    with pytest.raises(replay.ArtifactSelectionError) as err2:
+        replay.replay_run_dir(only_screen, "design-1", brief=brief, config_path=TYPOLOGY,
+                              artifact_mode="nested_verify")
+    assert err2.value.reason == "artifact_missing"
+
+
+def test_failed_screen_plus_valid_verify_chooses_verify_only_when_asked(tmp_path, brief):
+    run = _both_tiers(tmp_path, brief, screen_ok=False)
+    legacy = replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY)
+    assert legacy.status == replay.STATUS_ADDITIONAL_DATA_OR_SOLVE_REQUIRED
+    assert replay.R_RECORD_NOT_OK in legacy.reasons          # no silent verify fallback
+    asked = replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY,
+                                  artifact_mode="nested_verify")
+    assert asked.status == replay.STATUS_EXACT_COMPLETE
+    assert asked.j is not None
+
+
+def test_artifact_selector_mismatches_are_typed(tmp_path, brief):
+    run = _both_tiers(tmp_path, brief)
+    other = tmp_path / "other"
+    _write_artifact(other, "designs", brief, mode="screen")
+    with pytest.raises(replay.ArtifactSelectionError) as err:
+        replay.replay_run_dir(run, "design-1", brief=brief, config_path=TYPOLOGY,
+                              artifact_dir=other / "designs" / "design-1")
+    assert err.value.reason == "artifact_not_in_run"
+    with pytest.raises(replay.ArtifactSelectionError) as err2:
+        replay.replay_run_dir(run, "design-2", brief=brief, config_path=TYPOLOGY,
+                              artifact_dir=run / "designs" / "design-1")
+    assert err2.value.reason == "artifact_design_mismatch"
+    # A design.json that names a different hash is a metadata conflict, not a usable artifact.
+    bad = tmp_path / "bad"
+    _write_artifact(bad, "designs", brief, mode="screen", recorded_hash="deadbeef")
+    with pytest.raises(replay.ArtifactSelectionError) as err3:
+        replay.resolve_design_artifact(bad, "design-1", require_config=False)
+    assert err3.value.reason == "artifact_metadata_conflict"
+    with pytest.raises(replay.ArtifactSelectionError) as err4:
+        replay.resolve_design_artifact(run, "design-1", mode="nope", require_config=False)
+    assert err4.value.reason == "artifact_mode_unknown"
+
+
+def test_absent_config_is_a_typed_refusal_on_the_explicit_path(tmp_path, brief):
+    run = _both_tiers(tmp_path, brief)          # no config.yaml: the earlier tests cite TYPOLOGY instead
+    with pytest.raises(replay.ArtifactSelectionError) as err:
+        replay.resolve_design_artifact(run, "design-1", mode="screen")
+    assert err.value.reason == "run_config_missing"
+    with pytest.raises(replay.ArtifactSelectionError) as err2:
+        replay.replay_run_dir(run, "design-1", brief=brief, artifact_mode="screen")
+    assert err2.value.reason == "run_config_missing"

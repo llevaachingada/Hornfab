@@ -127,7 +127,18 @@ class Snapshot:
         self.grids: dict[str, dict] = {}
         self.row_grid: dict[int, tuple[str, int]] = {}
         cpath = self.path.with_name(self.path.name.replace(".json.gz", ".curves.npz"))
+        expected = snap.get("curves_sha256")
+        self.curves_verified: bool | None = None
         if cpath.is_file():
+            if expected:
+                # The arrays are the ranked data; a mismatch means the published generation can no
+                # longer be trusted, so refuse rather than silently re-rank (H08).
+                actual = hashlib.sha256(cpath.read_bytes()).hexdigest()
+                if actual != expected:
+                    raise QueryError(
+                        f"curve arrays for generation {self.generation} do not match the manifest "
+                        f"(expected {expected[:16]}, found {actual[:16]})")
+                self.curves_verified = True
             with np.load(cpath) as z:
                 for gid in {k.split("__")[0] for k in z.files}:
                     g = {k.split("__", 1)[1]: z[k] for k in z.files if k.startswith(gid + "__")}
