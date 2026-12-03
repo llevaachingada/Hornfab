@@ -1,5 +1,26 @@
 # CONTINUITY
 
+## 2026-12-03 - FAV-011 merged; NOTES_FOR_SENIOR reconciled; Explorer inventory left in its lane
+
+- `docs/favorites/FAVORITES.yaml`: merged the owner's GUI star FAV-011 (`rd2c_B_y01`, hash
+  `359540d37d77`, run `runs/20261201T014950Z-screen-a09307`, J 5.613942655091231) as data. The
+  config and run dir both exist; `load_favorites` parses 11 entries and `build_entry` on that run
+  reproduces the entry field-for-field (no field differs except `added`), so the entry was not
+  edited.
+- `NOTES_FOR_SENIOR.md`: appended a dated reconciliation (46 lines, no earlier block touched).
+  `score.py` P0-7 is closed at `c80beede` as the on-axis-relative clamp + sparse-window refusal
+  (Lane B's band-mean variant was rejected); residual open is `SCREEN_ONLY` not being in
+  `_INELIGIBLE_PREFIXES`, so a sparse row can still be a sole winner. The
+  `replay_calibration.py` fixed-path/synthetic-identity request is still open under the evidence
+  owner with options (a) label as historical synthetic + `NOT_PERFORMED` or (b) add identity
+  linkage first. The remaining open items (`dsp.py` channel helper, v11 ledger verify replay,
+  cold `list_configs` gate, O(N^2) grid temporary, BoTorch deps, native CI, fixture bundle, DI
+  `scoring_view` v10/v11) are listed with owners.
+- `hornlab_search/gui/static/explorer.js` (+836 lines of DI tabs/fields) and
+  `tests/explorer_improve.mjs` are in-flight Explorer/DI-lane work, so they were left untouched.
+- Verification: `pytest tests/system/test_score.py tests/system/test_combine.py` -> 28 passed,
+  exit 0. No GPU, no solve, no test weakened.
+
 ## 2026-12-03 - Directivity tab first paint: study-row cache, shared BL parse, parallel fetches
 
 - Root cause: `data_hw_assembly.STUDY_CACHE_LIMIT = 2` while eight 3-4 MB reports exist, so every

@@ -2370,3 +2370,49 @@ Rule involved: DI spec (HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md reconcil
 What I did: applied the decision table (historical goal status "unresolved" for v10/v11 runs; diagnosis then insufficient_evidence; selection/explicit goals still work). No scoring code touched (other lane's file).
 Proposed change (for the owning scoring lane): extend `build_scoring_view` (or add `build_scoring_view_v10`) to assemble the v10/v11 display payload from the same raw target/objective/weights, or publish the v11 target-profile arrays the universal-scoring pilot already builds, so the Explorer historical goal is resolvable for the 664 v10/v11 runs.
 Owner decision needed: yes; is extending the scoring view for v10/v11 in scope for a scoring lane, and should DI treat FAV-001 (v11) historical goal as permanently unresolved for the DI3 milestone?
+
+## 2026-12-03 - parent integrator: NOTES reconciliation (status only; no earlier block rewritten)
+
+Append-only reconciliation of the pending cross-lane requests recorded above, checked against the tree at
+`39f24fde`. This entry adds no new request and edits no other lane's file; it only says what is applied, what is
+open and who owns it.
+
+### Closed
+
+- **`system/score.py` P0-7 (dips sign/selection), requested 2026-12-01 by Lane B** - applied in `c80beede` in
+  the on-axis-relative form, not the band-mean renormalisation proposed above. Current code
+  (`score.py:456-579`): `drop_convention` is stated on every result, a band with fewer than 5 stored samples
+  returns `SCREEN_ONLY` / `NULL_DETECTOR_SPARSE_IN_WINDOW` / `proves_absence: false`, and
+  `dips[key] = max(0.0, on_level - min(finite))`, so a direction ABOVE the on-axis band mean can neither report
+  a negative drop nor out-rank a real dip. Lane B's `mean(finite) - min(finite)` variant was NOT adopted: it
+  contradicts the documented on-axis-relative semantics and fails the SYS-18 tests. Re-verified at `39f24fde`
+  with `pytest tests/system/test_score.py tests/system/test_combine.py -q -p no:cacheprovider` -> `28 passed`,
+  exit 0.
+  - **Residual open, owner/contract:** `_INELIGIBLE_PREFIXES = ("FAIL", "REFUSED", "BLOCKED",
+    "PHASE_UNAVAILABLE")` (`score.py:57`) does not include `SCREEN_ONLY`, so a sparse-window row can still be a
+    sole winner in `render_report`. That changes report semantics, so it was left to the owner.
+- **Lane B GUI note (v1 and v2 study reports share the glob), requested 2026-12-01** - handled in `39f24fde`.
+  `data_hw_assembly._study_row` / `_study_reports` key on `metrics_schema`, publish the v2 row as the headline and
+  list a same-case v1 file under `superseded`; the legacy `acoustic_slopes` / `directivity_step_db` fields are
+  already labelled superseded in `crossover_study.py`.
+
+### Still open (owner in brackets; nothing applied here)
+
+1. `docs/evidence/horn_woofer_system_2026-11-30/replay_calibration.py` fixed path and synthetic identity
+   [evidence owner] - NOT applied. At `39f24fde` the file still has `HORN = REPO_ROOT / HORN_REL` (line 77) and
+   `DRIVER_ID = "SYNTHETIC-DEMO-1IN ..."` (line 100), with no `scenario="SYNTHETIC_DRIVER_SCENARIO"` and no
+   `require_installed_asset_matches` call. The decision remains (a) keep it as a labelled historical synthetic
+   demo and print `assumptions["installed_asset_check"] = NOT_PERFORMED`, or (b) add the real horn/assembly
+   identity linkage first and then apply the hunk. The folder's scores are now tagged SUPERSEDED (`99b12ba7`), so
+   (a) plus a supersede cross-reference is the cheapest honest route; the file itself was not touched.
+2. `system/dsp.py::channel_for_excitation` [parent] - NOT applied. The duplicate still sits at
+   `crossover_study.py:1585` beside `reference.py:1296 _channel_for`. Both agree today; divergence risk only.
+3. `tools/analysis/v11_evidence_ledger.py` verify-tier replay [ledger owner] - NOT applied; 27 rows still replay
+   the screen sibling for a verify tier.
+4. Cold `list_configs` seed gate vs `timeout=900` [owner decision] - only the preview lookup was fixed; the full
+   gate remains open (escalation 1 below).
+5. O(N^2) grid cross-row temporary, missing `botorch`/`gpytorch`, native CI job, `test_runner` lock/mapping
+   [owner] - all four escalations unchanged (items 2-5 below).
+6. CI fixture bundle, plan A chosen by the owner [parent] - verified 49/49 in a shadow checkout (100 files /
+   21.79 MB), bundle NOT committed and about 15 modules not repointed.
+7. DI0 `scoring_view` v10/v11 [scoring lane owner] - unchanged; 664 v10/v11 runs still resolve no historical goal.

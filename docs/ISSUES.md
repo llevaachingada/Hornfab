@@ -1,5 +1,17 @@
 # ISSUES
 
+## 2026-12-03 - favourites merged, senior notes reconciled
+
+- DONE: FAV-011 (owner GUI star, `359540d37d77`, J 5.613942655091231) merged into
+  `docs/favorites/FAVORITES.yaml`; `build_entry` reproduces it field-for-field. `NOTES_FOR_SENIOR.md`
+  gained a dated reconciliation: `score.py` P0-7 closed by `c80beede`, the
+  `replay_calibration.py` fixed-path request still open (evidence owner, options a/b), and every
+  other pending cross-lane item listed with its owner. 28 score/combine tests pass.
+- OPEN (unchanged): the Explorer asset/DI inventory (`gui/static/explorer.js`, +836 lines, plus
+  `tests/explorer_improve.mjs`) is in-flight DI-lane work and was left untouched; `score.py`
+  `render_report` still treats `SCREEN_ONLY` as winner-eligible (owner/contract decision); science
+  items including the unauthorized bounded L1 experiment.
+
 ## 2026-12-03 - Directivity tab first paint fixed
 
 - DONE: Directivity tab no longer serialises four slow reads. The 2-report study cache was thrashing
@@ -8,10 +20,10 @@
   Measured first paint 5.5-6.1 s -> 1.15 s warm (3.15 s first request of a fresh server) on
   `ev_mesh_refine_dense/...dense_49...`; no display or contract change. Validation: 336 focused
   tests passed, lifecycle harness ok.
-- OPEN (unchanged, handoff `HORN_WOOFER_REMAINING_2026-12-02.md`): `docs/favorites/FAVORITES.yaml`
-  and the Explorer asset inventory are uncommitted on other lanes; `NOTES_FOR_SENIOR.md`
-  reconciliation; no LF seat; favourites join 0 installed cases; 3D is a rendering not a mount;
-  37x7 polar contour interpolates; science items including the unauthorized bounded L1 experiment.
+- OPEN (unchanged, handoff `HORN_WOOFER_REMAINING_2026-12-02.md`): the Explorer asset inventory is
+  uncommitted on another lane; no LF seat; favourites join 0 installed cases; 3D is a rendering not
+  a mount; 37x7 polar contour interpolates; science items including the unauthorized bounded L1
+  experiment.
 
 
 ## 2026-12-03 - Design Intelligence DI0 re-verified at HEAD 2e1127e3
