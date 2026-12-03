@@ -38,7 +38,17 @@
   (repeated 3-4 MB parses plus serial requests) is what was fixed.
 - Validation: `pytest tests/system -k "gui_hw or calibration or crossover_metrics"` -> 336 passed /
   0 failed / 0 skipped (`runs/junit/hw_directivity_fix_system.xml`); `node
-  tests/gui_hw_lifecycle.mjs` -> `hw GUI lifecycle ok`. No GPU, no solve, no test weakened.
+  tests/gui_hw_lifecycle.mjs` -> `hw GUI lifecycle ok`.
+- Full standard suite (`test_runner.py --full`, same selection): 7096 cases, 62 failed/errored, 39
+  skipped, 605.5 s (`runs/junit/hw_directivity_fix_full.xml`). Against `final_2026-12-02.xml`
+  (6928 / 73 / 39): **0 new failing ids, 11 resolved**, common 62 - all the known BoTorch/gpytorch
+  and pre-existing set; `test_gui_hw*`, `test_calibration*`, `test_crossover*` clean.
+- Browser: 5 HW routes x 1440/768/390 x light/dark = 30/30 ok, 0 console errors, no horizontal
+  scroll, both case tabs draw 4 SVG panels; evidence in
+  `docs/evidence/hw_directivity_fix_2026-12-03/`. Found and fixed a harness defect on the way: the
+  shell polls `/api/status|runs|lanes`, so `networkidle` never settles (first home load waited 126.5 s
+  while `domcontentloaded` was 0.3 s); `browser_check.py` now defaults to `domcontentloaded` and its
+  screenshot names include `?tab=`. No GPU, no solve, no test weakened.
 
 ## 2026-12-03 - horn + woofer integration gaps 1-2: registries and supersession notice
 

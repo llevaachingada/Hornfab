@@ -146,6 +146,7 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [evidence/CATALOG.md](evidence/CATALOG.md) — one line per evidence folder, evidence document and committed queue copy. **CURRENT**
 - [Horn + woofer research-mode workflow](evidence/horn_woofer_system_2026-11-30/README.md) — historical v1 record (calibration adapter, two staged assembly packets, crossover study); headline is the null-masked diagnostic and is corrected in [the closeout](handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md). **SUPERSEDED** (interface freeze: [2026-11-30](handoffs/HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md)).
 - [HornFab native GUI redesign](evidence/hw_native_gui_redesign_2026-12-02/README.md) — G1 cabinet-bbox fix + regression, mesh role groups, complex polar payload, native role 3D, locked task-mode request builder; browser workflow evidence. **CURRENT**
+- [HW Directivity first paint](evidence/hw_directivity_fix_2026-12-03/README.md) — study-row stamp cache, shared BL parse, parallel polar fetches; 5.5-6.1 s -> 1.15 s warm, 30/30 browser combinations, 0 new full-suite failing ids. **CURRENT**
 - [Acoustic integrity: throat loading and driver coupling](evidence/throat_loading_coupling_2026-11-27/README.md) — WP0–WP4 + WP6 R0 evidence, 2026-11-27. **CURRENT**
 - [CD backbone](evidence/CATALOG.md#cd-backbone) — CD backbone. **CURRENT**
 - [Coverage, constancy and room fit](evidence/CATALOG.md#coverage-constancy-and-room-fit) — Coverage, constancy and room fit. **CURRENT**

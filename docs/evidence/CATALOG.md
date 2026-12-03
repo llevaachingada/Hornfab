@@ -48,6 +48,8 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 ## BO studies and GUI
 
+- [docs/evidence/hw_directivity_fix_2026-12-03/](hw_directivity_fix_2026-12-03/README.md) — 2026-12-03 — HW Directivity first paint: study rows cached by file stamp, shared BL parse, parallel polar fetches; 5.5-6.1 s -> 1.15 s warm, 30/30 route×width×theme browser combinations, 0 new failing ids in the full suite.
+
 - [docs/evidence/cd_bo_cohort_2026-11-25/](cd_bo_cohort_2026-11-25) — 2026-11-25 — Predeclared four 100-valid CMA cohorts under v11 open115; builds and space preflight present; no results yet.
 - [docs/evidence/metric_bo_gui_2026-11-23/](metric_bo_gui_2026-11-23) — 2026-11-23 — C3 tests and rehearsal pass; metric canary remains HELD pending B4; held packages launch disabled.
 - [docs/evidence/overview_phase234_2026-11-20/](overview_phase234_2026-11-20) — 2026-11-20 — 79+4 tests pass; live payload 305 runs, 11 identities; no GPU or solver used.

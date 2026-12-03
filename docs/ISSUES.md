@@ -19,7 +19,14 @@
   result is parsed once and shared, case+steps start together and polar cuts fetch in parallel.
   Measured first paint 5.5-6.1 s -> 1.15 s warm (3.15 s first request of a fresh server) on
   `ev_mesh_refine_dense/...dense_49...`; no display or contract change. Validation: 336 focused
-  tests passed, lifecycle harness ok.
+  tests passed, lifecycle harness ok; full suite 7096 cases / 62 failed / 39 skipped with **0 new
+  failing ids and 11 resolved** vs `final_2026-12-02.xml`; browser 30/30 (5 routes x 3 widths x 2
+  themes), 0 console errors, no horizontal scroll
+  (`docs/evidence/hw_directivity_fix_2026-12-03/`).
+- DONE (harness): `tools/gui/browser_check.py` no longer waits for `networkidle`, which the shell's
+  `/api/status|runs|lanes` poll never reaches (126.5 s on a cold home load, `domcontentloaded` 0.3 s);
+  it defaults to `domcontentloaded` with the selector+settle paint proof, and screenshot names now
+  include `?tab=` so tab captures no longer overwrite each other.
 - OPEN (unchanged, handoff `HORN_WOOFER_REMAINING_2026-12-02.md`): the Explorer asset inventory is
   uncommitted on another lane; no LF seat; favourites join 0 installed cases; 3D is a rendering not
   a mount; 37x7 polar contour interpolates; science items including the unauthorized bounded L1

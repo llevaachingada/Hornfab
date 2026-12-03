@@ -72,6 +72,11 @@ def main(argv=None) -> int:
     ap.add_argument("--themes", default=",".join(DEFAULT_THEMES))
     ap.add_argument("--settle-ms", type=int, default=900)
     ap.add_argument("--timeout-ms", type=int, default=30000)
+    ap.add_argument("--wait-until", default="domcontentloaded",
+                    choices=("commit", "domcontentloaded", "load", "networkidle"),
+                    help="navigation wait condition. The default is domcontentloaded because the "
+                         "shell polls /api/{status,runs,lanes} on a timer, so networkidle never "
+                         "settles: the selector + settle wait below is what proves the paint.")
     a = ap.parse_args(argv)
 
     from playwright.sync_api import sync_playwright
@@ -98,11 +103,14 @@ def main(argv=None) -> int:
                     # inside the route belongs to the hash, so build base + ?theme= + fragment.
                     frag = route[1:] if route.startswith("/") else "/" + route
                     url = f"{a.base}/?theme={theme}{frag}"
-                    name = route.strip("/#").split("?")[0].replace("/", "_") or "home"
+                    # include the query: two tabs of the same case used to share one filename and
+                    # the later screenshot silently overwrote the earlier one.
+                    name = (route.strip("/#").replace("/", "_").replace("?", "_")
+                            .replace("=", "-").replace("&", "-")) or "home"
                     entry = {"route": route, "width": width, "theme": theme, "url": url,
                              "console_errors": [], "checks": {}, "screenshot": ""}
                     try:
-                        page.goto(url, wait_until="networkidle", timeout=a.timeout_ms)
+                        page.goto(url, wait_until=a.wait_until, timeout=a.timeout_ms)
                         page.wait_for_selector("#view-root *", timeout=a.timeout_ms)
                         page.wait_for_timeout(a.settle_ms)
                         res = page.evaluate(CHECKS_JS)
@@ -119,7 +127,7 @@ def main(argv=None) -> int:
                         entry["first_tab"] = focused
                         # reload restores the same hash
                         h0 = res.get("hash")
-                        page.reload(wait_until="networkidle", timeout=a.timeout_ms)
+                        page.reload(wait_until=a.wait_until, timeout=a.timeout_ms)
                         page.wait_for_selector("#view-root *", timeout=a.timeout_ms)
                         page.wait_for_timeout(300)
                         h1 = page.evaluate("() => location.hash")
