@@ -59,6 +59,12 @@ or heuristic across typologies.
    `hornlab_search/design/generators/family_registry.py`, preserving existing dispatch membership
    and digests. BO closed-surface support is a separate tested opt-in. See
    [hornlab-generator-family](../.claude/skills/hornlab-generator-family/SKILL.md).
+8. **Which agent/skill answers this?** Six project specialists (`horn-acoustics`, `horn-geometry`,
+   `horn-optimization`, `horn-systems`, `horn-research`, `horn-verifier`) own domain routing, and any
+   material scientific step starts with
+   [hornlab-research-routing](../.claude/skills/hornlab-research-routing/SKILL.md); retrieval is
+   advisory, not evidence. Mechanical, UI and path fixes must not load science skills. Dispatch checks:
+   [AGENT_SMOKE_SET_2026-12-02.md](knowledge/AGENT_SMOKE_SET_2026-12-02.md).
 
 ## Current state
 

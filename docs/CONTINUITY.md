@@ -1,5 +1,54 @@
 # CONTINUITY
 
+## 2026-12-02 - specialist agents: project config activation fixed, six roles and five grounding skills
+
+- P0 root cause: the installed `oh-my-opencode-slim@3.0.8` validator rejected the whole project layer, so
+  `.opencode/oh-my-opencode-slim.json` (preset + agents) was silently inactive. Its own CLI printed
+  `Removed fallback.initialRetryDelayMs on OpenCode v2` and `Unsupported backgroundJobs.concurrency.defaultConcurrency = 6`
+  with `✗` on the project line; after removing both retired keys all three layers and `[preset] opencode-go-max`
+  report `✓` (exit 0). The validator has teeth: a throwaway probe with `"skills": "*"` fails with
+  `Schema error: expected array, received string → at agents["horn-acoustics"].skills`.
+- Added six project specialists in root `agents.*` — `horn-acoustics`, `horn-geometry`, `horn-optimization`,
+  `horn-systems`, `horn-research`, `horn-verifier` — each with its own prompt, dispatch sentence
+  (`orchestratorPrompt`, including the DI A/B/C mapping), explicit `hornlab-*` grants (no wildcard), Go-only
+  model chains (GLM-first for acoustics/systems/verifier, DeepSeek-first for geometry/optimization, DeepSeek
+  high for research) and no GPU/launch authority. `horn-research` and `horn-verifier` carry `permission.edit:
+  deny` as a guardrail only (shell is not sandboxed and is not claimed to be). Orchestrator de-wildcarded to
+  17 explicit skills with the rbassist `skills_remove` list preserved; Fixer narrowed to find/test-targeting/
+  evidence, Designer to find/render.
+- Added five procedural skills — `hornlab-research-routing`, `hornlab-acoustic-integrity`,
+  `hornlab-system-integration`, `hornlab-archive-selection`, `hornlab-test-targeting` — and pointer-only
+  edits to `hornlab-acoustic-grounding`, `hornlab-typology-research`, `hornlab-find` (retrieval is advisory:
+  recall@5 7/51 vs 27/51 for `rg`). No new ontology, threshold, objective or DI logic; DI stays literal
+  frozen-brief work.
+- Orchestrator prompt: `.opencode/oh-my-opencode-slim/orchestrator_append.md`. The plugin reads **one**
+  append file per agent (project shadows the global file, it does not merge), so the project file mirrors
+  the global delegation/child-lifecycle text and adds the HornFab dispatch rules. Umbrella mirror
+  `../.opencode/oh-my-opencode-slim.{json,/orchestrator_append.md}` carries the same roster with a canonical
+  repo-root prefix line. `.gitignore` now un-ignores that prompt directory.
+- Validation (settled tree): `tools/agent/sync_skills.py --check` → `17 skills … match` exit 0; `doctor` exit 0
+  from the repo and the umbrella; `tools/agent/ping_agents.py` → `13/13 checks passed` (17 hornlab skills
+  discoverable in both cwds via `opencode debug skill`, plugin doctor both cwds, no rbassist grant, six
+  specialists configured, preset chains unchanged); `git diff --check` exit 0; all new files UTF-8, no BOM.
+  `ping_agents.py`'s native `debug agent orchestrator` check was replaced because OpenCode 1.17.10's CLI never
+  loads this external plugin — it now uses the installed plugin's own validator plus static effective-config
+  assertions, which is stronger and no longer fails for an environmental reason.
+- Independent audit (`oracle`) PASS on invented-authority, duplicated-science, DI isolation, grant posture,
+  config validity, smoke-set honesty and scope; one citation repaired (`f_valid_p95_hz`/`f_valid_max_edge_hz`,
+  `hornlab_search/compare/export_for_bl.py:66-67`).
+- Runtime: skills are registered and the config is accepted. Model-backed delegation is **not** observed: the
+  1.17.10 CLI (`run`/`debug`/`serve`) does not load the plugin (`opencode run --agent horn-research` →
+  `agent "horn-research" not found. Falling back to default agent`). Next check after an app restart: the six
+  agents in the picker and smoke case 1 in `docs/knowledge/AGENT_SMOKE_SET_2026-12-02.md` (authored, not run —
+  no measured-improvement claim).
+- Open owner decisions: handoff wording says "above 10.7 kHz" while `claims/KH-044` derives 11.62 kHz;
+  umbrella duplicate prompt bodies (drift risk) versus documented canonical-only use; `hornlab-shape-check`
+  and `hornlab-directional-sculpt` predate the 2026-11-30 size-policy validation (reported, not edited);
+  `TEST_TARGETING_2026-12-01.md` self-declares its amendment DRAFT. Rollback bundle:
+  `%TEMP%/opencode/hornfab-specialist-rollback/`.
+- No GPU, solve, queue, generator, objective, frozen contract or historical artifact was touched; the 94
+  paths of other active lanes were not staged.
+
 ## 2026-12-02 - woofer-matched directivity: CPU evidence, research overlay, one-request BL plan
 
 - Executed the CPU half of `docs/handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md` with three disjoint lanes plus the parent: no GPU/BEM/mesher job, no Boundary Lab staging or solve, no campaign or queue change, no production objective/contract/scoring change, no worktree. Evidence bundle: `docs/evidence/woofer_matched_directivity_2026-12-02/` (README, `08_SENIOR_ADJUDICATION.md`, 20 supporting artifacts).

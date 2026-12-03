@@ -1,5 +1,23 @@
 # ISSUES
 
+## 2026-12-02 - specialist agents: config activation fixed, live delegation unverified
+
+- DONE: the project Slim config was silently inactive because the installed validator rejected two retired
+  keys; both removed, `doctor` exit 0 in the repo and the umbrella. Six specialists, five new skills, mirrors
+  in sync (17/17), `ping_agents.py` 13/13, independent audit PASS.
+- OPEN (runtime): model-backed specialist delegation and skill loading in a fresh session are unverified —
+  the 1.17.10 CLI cannot load the external plugin. Owner check after restart: six `horn-*` agents in the
+  picker plus `docs/knowledge/AGENT_SMOKE_SET_2026-12-02.md` case 1.
+- OPEN (owner wording): the commissioning handoff says "HF waist above 10.7 kHz"; `claims/KH-044` derives the
+  (0,1) radial cut-on at 11.62 kHz ((2,1) at 9.26 kHz). The smoke set leaves it open; no claim or rule changed.
+- OPEN (owner decision): the umbrella mirror now duplicates the six specialist prompt bodies (with a canonical
+  repo-root prefix). Accept the duplication or revert the umbrella to canonical-only use.
+- OPEN (skill owners): `hornlab-shape-check` (lines 33, 79-83) and `hornlab-directional-sculpt` (line 29) omit
+  the 2026-11-30 mandatory resolved-config size-policy validation; reported, not edited. `TEST_TARGETING_2026-12-01.md`
+  self-declares its owner amendment DRAFT while the 2026-12-01 native marker is binding in `AGENTS.md`.
+- NOTE: the nine-case smoke set is a specification, not a measurement; the 24-case benchmark and DI's blind
+  test were not run or conflated.
+
 ## 2026-12-02 - woofer-matched directivity: CPU evidence landed, installed experiment blocked
 
 - DONE: WP0 identity/census/replay (byte-identical), WP1 research overlay + oracle, WP2 target-profile compiler, WP3 pre-registration, evidence bundle `docs/evidence/woofer_matched_directivity_2026-12-02/`. Plan: `docs/handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md`.

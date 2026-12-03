@@ -37,6 +37,9 @@ tools/cloud/*.secret
 
 # Keep shared OpenCode skill grants reproducible.
 !.opencode/oh-my-opencode-slim.json
+# Project agent prompt overrides (orchestrator_append.md) must ship with the config.
+!.opencode/oh-my-opencode-slim/
+!.opencode/oh-my-opencode-slim/**
 
 # feat/woofer-system-v0: isolated system store + local setup logs (never tracked)
 system_runs/

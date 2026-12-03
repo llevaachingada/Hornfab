@@ -40,6 +40,11 @@ Reuse linked dossiers; library maintenance does not require a fresh research pas
   validated. OUTCOME: if the research already exists (WP9b for the organic family; appendix A + 02 s7 for
   breadth), the deliverable is a CITATION of it — fetch only for the gaps.
 
+For a real gap that this inventory cannot close, `hornlab-research-routing` is the task-triggered route to
+fill it. Its retrieval library is advisory (blind exact-route recall@5 7/51 vs 27/51 for `rg`), and that
+advisory status does NOT replace the citation requirement of §6: a load-bearing claim still needs a source
+locator you actually read.
+
 ## 3. Outside research (librarian lane or webfetch directly)
 
 - Source hierarchy (the 9b.0 model): author primaries (papers, author forum posts, published reference

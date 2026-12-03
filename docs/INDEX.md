@@ -52,6 +52,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [knowledge/contracts/README.md](knowledge/contracts/README.md) — scientific construction contracts (WP-K0 drafts, 2026-11-18). **REFERENCE**
 - [knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md](knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md) — throat-region H/V control audit (read-only), 2026-11-18. **REFERENCE**
 - [knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md](knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md) — agent science benchmark: specification (WP-K1, draft 2026-11-18). **REFERENCE**
+- [knowledge/AGENT_SMOKE_SET_2026-12-02.md](knowledge/AGENT_SMOKE_SET_2026-12-02.md) — nine independently authored specialist-dispatch smoke cases; authored, not run. **REFERENCE**
 - [tests/fixtures/runs_minimal/README.md](../tests/fixtures/runs_minimal/README.md) — hash-locked minimal `runs/` fixture bundle (100 files, 21.77 MiB) for offline tests and fresh clones; root `conftest.py` installs it only when absent. **CURRENT**
 - [tests/agent_bench/research_blind_v1.README.md](../tests/agent_bench/research_blind_v1.README.md) — blind retrieval benchmark v1 protocol, frozen key; run once 2026-12-02 and FAILED the predeclared recall floor, pilot burned — never re-run v1 as blind. **REFERENCE**
 - [handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md](handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md) — Phase 3 implementation, exact validation and the negative blind result, with independent-review disposition. **CURRENT**
@@ -109,6 +110,18 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [Evidence: campaigns, nights and artifacts](evidence/CATALOG.md#campaigns-nights-and-artifacts) — campaigns, nights and artifacts. **CURRENT**
 - [.claude/skills/hornlab-night-queue/SKILL.md](../.claude/skills/hornlab-night-queue/SKILL.md) — unattended GPU solve queues: watchdog keys, exit 75, live-night splice. **CURRENT**
 - [.claude/skills/hornlab-gpu-job/SKILL.md](../.claude/skills/hornlab-gpu-job/SKILL.md) — single GPU job mechanics: hygiene, log capture, verified shutdown. **CURRENT**
+
+## Agent routing & specialist skills
+
+Project-scoped specialists live in `.opencode/oh-my-opencode-slim.json` (`horn-acoustics`,
+`horn-geometry`, `horn-optimization`, `horn-systems`, `horn-research`, `horn-verifier`); the installed
+plugin's `doctor` must exit 0 or the whole project layer is ignored.
+
+- [.claude/skills/hornlab-research-routing/SKILL.md](../.claude/skills/hornlab-research-routing/SKILL.md) — task-triggered grounding: canonical IDs, routes, claims, contrary evidence; retrieval is advisory. **CURRENT**
+- [.claude/skills/hornlab-acoustic-integrity/SKILL.md](../.claude/skills/hornlab-acoustic-integrity/SKILL.md) — source/units/mesh/sampling/censoring integrity before trusting a number. **CURRENT**
+- [.claude/skills/hornlab-system-integration/SKILL.md](../.claude/skills/hornlab-system-integration/SKILL.md) — driver/cabinet/crossover/phase and installed-vs-isolated system claims. **CURRENT**
+- [.claude/skills/hornlab-archive-selection/SKILL.md](../.claude/skills/hornlab-archive-selection/SKILL.md) — archive ranking, identity/digests and cross-version refusal. **CURRENT**
+- [.claude/skills/hornlab-test-targeting/SKILL.md](../.claude/skills/hornlab-test-targeting/SKILL.md) — focused changed-path tests, category markers, no weakened gates. **CURRENT**
 
 ## Tools
 

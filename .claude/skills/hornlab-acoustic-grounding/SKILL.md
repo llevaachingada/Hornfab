@@ -31,6 +31,11 @@ source tables/reference cases; do not duplicate its protocol here. Reuse complet
 research before fetching missing evidence. Existing evidence, shape and GPU skills
 retain their separate roles; this skill never authorizes solves or code changes.
 
+When the dossiers and evidence cannot close a grounding gap, `hornlab-research-routing` is the
+task-triggered next step (not a default). Its retrieval library is advisory: blind exact-route
+recall@5 is 7/51 vs 27/51 for plain `rg`, so a retrieved passage is a lead to verify, never
+evidence or authority.
+
 ## Source and claim packet
 
 After choosing the route, get the compact source+claim packet before answering:

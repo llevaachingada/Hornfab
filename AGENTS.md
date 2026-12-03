@@ -121,10 +121,20 @@ Offline `pytest` runs in CI (Python 3.12); solver/GPU/mesher tests are marked in
 deselected in CI, run locally and pasted into PRs. The `slow` marker is legacy (one test still
 carries it; `pyproject.toml` declares it); the standard run deselects it.
 
+**Owner amendment 2026-12-01 — native work is a separate category, not part of the standard
+offline suite.** Real mesher/CAD/native-geometry and real-solve tests carry the `native` marker
+(applied automatically in `tests/conftest.py` to every `requires_mesher` / `requires_beat` /
+`requires_bempp` / `requires_build123d` / `requires_ribs` test, plus the ungated real-preview
+modules). The standard full offline run deselects `native`; it is never deleted or skipped and
+still runs in its own category before checkpoints/releases and when diagnosing those areas.
+This supersedes the 2026-11-13 "everything in one fast lane" decision; it separates categories,
+it does not weaken or remove any assertion.
+
 ```powershell
 $env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1"; $env:NUMEXPR_NUM_THREADS="1"; $env:VECLIB_MAXIMUM_THREADS="1"
-.venv\Scripts\python.exe -m pytest -m "not slow and not gpu and not crosscheck" -n 6 --dist loadscope -p no:cacheprovider
-.venv\Scripts\python.exe -m pytest -m "gpu"   # separate terminal, concurrent
+.venv\Scripts\python.exe -m pytest -m "not slow and not gpu and not crosscheck and not native" -n 6 --dist loadscope -p no:cacheprovider
+.venv\Scripts\python.exe -m pytest -m "gpu"     # separate terminal, concurrent
+.venv\Scripts\python.exe -m pytest -m "native"  # separate category: meshing / CAD / real solves
 ```
 
 Do not use `-n auto` or drop the thread caps (six BLAS pools inflate the suite ~1.8×). After an
@@ -148,12 +158,20 @@ scripts clear their workers; a crash/OOM counts only after it reproduces clean (
 
 All agents use `opencode-go-max` in `.opencode/oh-my-opencode-slim.json` (mirror
 `Hrns/.opencode/oh-my-opencode-slim.json`; keep the preset blocks identical). Background concurrency
-is set there; the hard cap here is 3 concurrent writers, and one GPU solve at a time.
+is not a config key on this plugin version (native lifecycle); the hard cap here is 3 concurrent
+writers, and one GPU solve at a time. The project config is only active when the installed plugin's
+own validator passes: `node "$env:USERPROFILE\.cache\opencode\packages\oh-my-opencode-slim@3.0.8\node_modules\oh-my-opencode-slim\dist\cli\index.js" doctor`
+must exit 0 — a rejected project layer silently falls back to the global preset.
 
 Skills (`.claude/skills/`): `hornlab-gpu-job`, `hornlab-night-queue`, `hornlab-evidence`,
 `hornlab-shape-check`, `hornlab-search-economy`, `hornlab-render`, `hornlab-acoustic-grounding`, `hornlab-directional-sculpt`,
-`hornlab-typology-research`, `hornlab-brief-scoring`, `hornlab-generator-family`, `hornlab-find`.
-Umbrella sessions get them through `Hrns/.opencode/opencode.jsonc`; verify with
+`hornlab-typology-research`, `hornlab-brief-scoring`, `hornlab-generator-family`, `hornlab-find`,
+`hornlab-research-routing`, `hornlab-acoustic-integrity`, `hornlab-system-integration`,
+`hornlab-archive-selection`, `hornlab-test-targeting`.
+Domain specialists (project config, `agents.<id>`): `horn-acoustics`, `horn-geometry`,
+`horn-optimization`, `horn-systems`, `horn-research` (read-only) and `horn-verifier` (read-only).
+They are advisory routing plus explicit skills; they do not add scientific authority.
+Umbrella sessions get the skills through `Hrns/.opencode/opencode.jsonc`; verify with
 `opencode debug skill`. If a skill is unavailable, move to the canonical checkout (see
 `docs/guides/AGENT_BOOTSTRAP_CONTAINER.md`).
 
