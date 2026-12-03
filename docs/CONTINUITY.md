@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-03 - collaborator handoff and `main` publication
+
+- Added `docs/handoffs/COLLABORATOR_HANDOFF_2026-12-03.md`: exact clone/venv/extras commands, the native-separated offline test commands, and an explicit known-red-CI notice listing the failure groups and their owner dispositions. `main` is fast-forwarded from the consolidated branch under **explicit owner authorization with this notice**; no test was skipped, weakened, xfailed or tolerance-adjusted, and no history was rewritten.
+- The 100-file hash-locked `runs/` fixture bundle (`739fd18c`) and the test-infra remediation (`d6c8baf5`) are on this branch. The local integrated suite log `runs/junit/integrated_2026-12-02.log` ends at 96% without final counters, so PR #80 CI remains the authoritative check; its status is recorded in the handoff at publication.
+- Other active lanes' modified/untracked paths (GUI redesign, Explorer, favorites) remain unstaged; PRs #75/#77 remain open with unique work and were not silently merged.
+
 ## 2026-12-02 - test-failure remediation: 73-case inventory addressed (integrated suite pending at commit)
 
 - Parent reconciled the December 2 inventory directly from `runs/junit/final_2026-12-02.xml`: 6928 cases, 73 bad, 39 skipped, 6816 passed; **62** BoTorch-capability failures and **11** other failures; `test_studies_metric_recovery` has **5** failures (handoff text corrected). Against the preserved 76-bad baseline XML: **0 new failing test IDs, 3 removed** (`pytest::internal` worker crash and two GUI tests). Baseline/log/trace SHA-256 hashes recorded in the failure handoff.

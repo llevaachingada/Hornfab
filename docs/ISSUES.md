@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-03 - collaborator handoff / `main` publication
+
+- DONE: `docs/handoffs/COLLABORATOR_HANDOFF_2026-12-03.md` records clone/setup/test commands and the explicit red-CI notice. `main` fast-forwarded from the consolidated branch under owner authorization; no test weakened, no history rewritten.
+- OPEN: final PR #80 CI counters were still pending at publication; the local `integrated_2026-12-02.log` stopped at 96% with no summary. Owner dispositions for each failure group remain in `docs/handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md`.
+- NOTE: PRs #75 (9 unique Fable/meridian files) and #77 (35 unique system-v1 files) remain open; other lanes' dirty paths remain their owners' and were not staged.
+
 ## 2026-12-02 - test-failure remediation (73-case inventory)
 
 - DONE: Groups E/F - study-path process creation replaced by an injected reviewed adapter; guard test unchanged and strengthened with fake-worker cases; night dry-run unloadable-config admission fixed without relaxing real admission. No campaign launched.
