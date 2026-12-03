@@ -2,7 +2,7 @@
 
 ## 2026-12-03 - integrated suite: provisioning blocker, not a regression
 
-- DONE: all 73 bad IDs from `runs/junit/final_2026-12-02.xml` are absent from `runs/junit/integrated_2026-12-02.xml`; 0 new failures from the original 76-bad baseline. Integrated run 507.3 s, 5 bad, 45 skipped, 7038 passed, exit 1.
+- DONE: all 73 bad IDs from `runs/junit/final_2026-12-02.xml` are absent from `runs/junit/integrated_2026-12-02.xml`; 0 new failures from the original 76-bad baseline. Integrated run 507.3 s, 5 failures, 0 errors, 45 skipped, 6993 passed, exit 1.
 - BLOCKER (owner): `bayes-venv` (required for real BoTorch tests) has no `ribs`; five `tests/test_rolled_family_workers.py` cases fail with `ModuleNotFoundError: No module named 'ribs'`. Main `.venv` has `ribs` but no BoTorch. No install was performed to make the suite green. Choose: one approved interpreter with both extras, or two complementary validation lanes with separately reported counters. Do not merge on a green claim while this is unresolved.
 - NOTE: peak RAM 97.6% / Python WS 15.59 GB at `-n 6`; headroom is small on this 31.7 GB box. Do not add workers.
 
