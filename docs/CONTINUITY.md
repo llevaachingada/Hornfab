@@ -1,5 +1,20 @@
 # CONTINUITY
 
+## 2026-12-03 - README and GitHub Pages splash refreshed (docs only)
+
+- `README.md` rewritten for a mixed audience (applied math, sound-system design, parametric
+  form): the loop, the typology catalog, physics plates, a GUI tour (Explorer, Overview, runs,
+  method board, horn + woofer), search methods, research grounding, current limits, install and
+  commands. Historical 2026-10-26 status block dropped from the README (still in git history and
+  `docs/history/`).
+- `docs/index.html` (NEW): the GitHub Pages landing page (`main:/docs`, `.nojekyll`); the site root
+  previously returned 404. Static, no scripts; links the existing `docs/atlas/`.
+- `docs/images/readme/` (NEW, 9 JPEGs, ~1.7 MB): a horn gallery composed from existing renders,
+  one anatomy sheet, a wavefront strip from the 2026-11-28 field-plane evidence, and six GUI
+  screenshots captured from the local GUI on 2026-12-03.
+- Status: no code, queue, objective or GPU change; tests not affected. Design-intelligence work is
+  not on `main` and is not described.
+
 ## 2026-12-03 - specialist agents: runtime displayName rejection fixed; activation needs a fresh backend
 
 - The six specialists did not register even though `doctor` reported every layer `ok`. The runtime log

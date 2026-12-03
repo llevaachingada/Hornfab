@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-03 - README / Pages refresh (docs only)
+
+- No issue opened, closed or changed; open items are as in the entries below.
+
 ## 2026-12-03 - specialist agents: runtime-only displayName rejection (fixed)
 
 - DONE: the six specialists never registered because each carried `displayName` equal to its own id.
