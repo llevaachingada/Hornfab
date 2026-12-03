@@ -10,6 +10,13 @@
 
 - NOTE: CI status wording corrected in `docs/handoffs/COLLABORATOR_HANDOFF_2026-12-03.md` — failures remediated in `d6c8baf5`; main's checks pending at publication, not red. No test or code change.
 
+## 2026-12-03 - universal scoring: lane A corrections (docs only)
+
+- DONE: loading-deficit mapping corrected from "exact" to "unsupported target" after the registered raw load term was read; a measured fixture reverses rank between the raw term and the deficit, so no monotone proxy exists either.
+- DONE: cohort occurrence counts corrected (2 m 31,957 / 10 m 24,805 / unknown 8,642 after `dup_of` resolution); deduped pilot counts unaffected.
+- OPEN (owner): choose the 2 m comparison parameterisation — pilot brief (90x90, 12.7/5) or lane A's registered-Home700 corridor (H60-90/V40-60, 18/2). The pilot measured corridor width as rank-neutral (0/10), so both produce the same winner set with different J and a different score identity.
+- OPEN (science): 0% of 2 m responses have both band endpoints sampled and only 65.1% pass a 0.35-octave gap cap at 700-5500 Hz; the H07 admission preflight is still required before any strict profile.
+
 ## 2026-12-03 - universal scoring hardening: Gate 1 landed, Gates 2-3 piloted, fleet replay gated
 
 - DONE: Explorer overlay/identity hardening — explicit ledger artifact honoured or refused (no silent screen fallback), legacy rows labelled `legacy_inferred`, duplicate rows raise `overlay_conflict`, and `curves_sha256` is bound into `content_identity` and verified on load (a tampered curves file now refuses instead of silently re-ranking). 94 Explorer tests pass; four new cases.

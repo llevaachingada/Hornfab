@@ -11,6 +11,12 @@
 
 - Corrected `docs/handoffs/COLLABORATOR_HANDOFF_2026-12-03.md`: the December 2 failure inventory was remediated in `d6c8baf5`, and at publication `main`'s `docs` / `test` checks were **pending**, not red. The original inventory is retained as explanation of what was resolved and why it was not a regression. No test or code change.
 
+## 2026-12-03 - universal scoring: lane A corrections (docs only)
+
+- Lane A's late census falsified two committed claims, both corrected: (1) loading deficit does **not** map exactly to the registered `load` term — the raw term is `max(0, log2(lfp20*lfp_crossover_ratio/fx)) + max(0, loaded_re_z - min Re z over [fx, min(band_hi, f11)])` (`scalar_v7.py:334-371`), a crossing-plus-window-worst penalty with a measured rank reversal against the deficit, so it is now `unsupported target`; (2) cohort occurrence counts understated both distances by reading folded rows as unknown — parent-verified 2 m 26,323→31,957, 10 m 22,898→24,805, unknown 16,183→8,642 after resolving `dup_of`.
+- Recorded lane A's disagreeing 2 m parameter proposal (registered Home700 H60-90/V40-60 corridor and 18/2 pin versus the pilot brief's 90x90/70-110 and 12.7/5), the measured reason the pilot cannot settle it (corridor width moves 0/10 winners), and its admission evidence (0% endpoint-sampled at 700-5500 Hz, 65.1% within a 0.35-octave gap cap). No fleet column may be built from the committed experimental brief pending the owner choice.
+- Docs-only. No code, test, objective, frozen contract or historical result touched. Prior pass `270c4d31` is unchanged.
+
 ## 2026-12-03 - universal scoring hardening: Gate 1 patches and Gate 3 pilot (fleet replay NOT started)
 
 - Baseline was `238f8b9d`; other lanes committed `ca869f4c`..`582d219b` during the pass, so this work lands on `582d219b`. Read-only research phase plus owner-approved CPU-only P1. No BEM, no GPU, no archive rebuild, no published-generation change.

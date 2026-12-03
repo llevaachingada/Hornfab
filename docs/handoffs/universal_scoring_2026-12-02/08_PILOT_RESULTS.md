@@ -169,7 +169,7 @@ comparison_id_status resolved_inline 800        stratum_id_status resolved 800
 
 Without the flag the same run reports `n_configs: 0` — it is not discovered, so this is a real coverage change, not a relabelling. The J range being high is the honest reading: an ICW horn designed for another target sits far from a 90x90 / 700–5500 corridor, which is a statement about the declared target, not about the horn.
 
-## 5. Two identity findings that block publishing
+## 5. Findings that block publishing
 
 ### 5.1 J reproduces exactly; `score_id` does not
 
@@ -207,6 +207,20 @@ Recorded throat pins in the 120-row 2 m sample:
 | unrecorded | 22 |
 
 A single 2 m brief is a valid *yardstick* for all of them (the driver block is inert in replay, measured above), but a cross-pin rank table is not a controlled comparison. The pilot therefore licenses **per-stratum** reporting, and the brief's own description now says so. The owner decision is whether the 2 m canonical column is published once with stratum labels (recommended) or as separate per-pin columns.
+
+### 5.3 Lane A's parameter review disagrees with the pilot brief (unresolved, owner decision)
+
+A's late census dares to disagree with the brief this pilot used, and the disagreement is substantive rather than cosmetic:
+
+| parameter | pilot brief (committed) | lane A proposal | evidence A gives |
+|---|---|---|---|
+| band | 700–5500 | 700–5500 | 98.84% span-evaluable; **0% endpoint-sampled**; only 65.14% pass a 0.35-octave gap cap, so A proposes a **0.40** cap |
+| coverage | H/V 70–110, pref 90 | the registered Home700 corridor **H 60–90 / V 40–60** | native 2 m targets are family-specific (FREEFORM 90×90, OSSE 50×50 and 75×45, ICW 100×100), so no single native target is neutral; reusing the registered corridor keeps one declared target across both cohorts |
+| throat pin | 12.7 mm / 5.0° | **18 mm / 2.0°** | 2,051 certified responses at 18/2 versus 7,936 at 12.7/5 as the alternative |
+
+The pilot cannot settle this: it measured that corridor width changes no top-10 (0/10) and `z_min` changes none, so both corridors would produce the *same* winner set with different J values and a different score identity. The band is already shown to be the sensitive parameter (3/10), and A's 0%-endpoint and 65%-gap findings say the band should not be promoted to a strict profile without the H07 preflight. Until the owner chooses, the committed brief is **the pilot's parameterisation, explicitly experimental**, and no fleet column may be built from it.
+
+A also found two census defects worth recording: 22 ledger rows are `config_unloadable` because 7 verify configs lack `search` and 15 sculpt configs are non-mapping, and the 2 m/10 m occurrence counts in §3 N2 were understated by reading folded rows as unknown distance (corrected there).
 
 ## 6. Cost, memory, and fleet estimate
 
@@ -250,7 +264,7 @@ Not licensed yet:
 1. **Other-native path proven** on the ICW run `20261013T204408Z-screen-6bdcbd`: 787/800 replayed `exact_complete` as `comparison_only`, 13 `no_stored_response`, 0 worker errors, 524 s. R-OSSE remains to be shown the same way, but it uses the same v1/v3-native mechanism.
 2. `regenerate_metrics=True` is mandatory on the new canonical path (H04) — the pilot does this; the ledger now records `metric_source` per row.
 3. Per-term status and reason vocabulary on published rows (H04): the pilot reports raw terms + admission class; the ledger needs the same fields.
-4. Admission preflight (endpoints, gaps, resolution, active-term support) before any row is labelled exact in a *strict* profile (H04/H07). The pilot's 2 m band 700–5500 was accepted on stored grids without that preflight; it must not be promoted to a strict profile until it has one.
+4. Admission preflight (endpoints, gaps, resolution, active-term support) before any row is labelled exact in a *strict* profile (H04/H07). Lane A measured why this matters: at 700–5500 Hz **0% of 2 m responses have both endpoints sampled** and only 65.1% pass a 0.35-octave gap cap (proposed cap 0.40). The pilot accepted the band on stored grids without that preflight, so the 2 m column must not be promoted to a strict profile until it exists.
 5. **Audit the previously reported 27 ledger collisions** against actual artifacts (corrected / ambiguous / unavailable). Three were spot-checked and all three were wrong before the fix (0.205 J); the full count is still a census task.
 6. Owner decision: publish one 2 m column with stratum labels, or one column per throat pin. The current cohort spec leaves the pin null and relies on the per-row `stratum_id`; both readings are available.
 7. Owner decision: whether the 10 m canonical column is re-published with `curves_sha256` (a new generation), which is the only way `curves_verified` becomes `True`.
@@ -274,5 +288,5 @@ Artefacts: `pilot_2m_120.json`, `pilot_2m_bands.json`, `pilot_2m_corridor.json`,
 ## 10. Lane status
 
 - **B (H01–H04, ledger + replay)**: delivered, spot-checked, and both follow-ups delivered (§2.5). 64 tests pass in the two owned files; old ledger byte-identical; default path deterministic.
-- **A (cohort census, H06/H07, 2 m parameters)**: no completion received. The brief in this pass was authored from the observed native 2 m briefs and validated by the pilot, so the pilot does not depend on it; if A's census revises the band or coverage rationale, the affected variants must be re-piloted before the fleet run.
+- **A (cohort census, H06/H07, 2 m parameters)**: delivered after the first push. Its H06 finding falsifies my earlier "loading deficit maps exactly" claim (corrected in `06` §6), its distance correction fixes `06` §3 N2, and its 2 m parameter proposal disagrees with the pilot brief's corridor and pin (§5.3). None of it changes the pilot's admission or cost results; it changes the brief's *rationale* and the strict-profile gate.
 - **C (mapping levels, Gate 4)**: complete; its corrections (loading deficit is *not* the registered `load` term; `score_id` path dependence; rho is not rank-invariant) are consistent with §5 and are carried into the Gate 4 design.
