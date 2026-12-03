@@ -1,0 +1,150 @@
+{
+ "artifacts": [
+  {
+   "bytes": 18538,
+   "name": "08_SENIOR_ADJUDICATION.md",
+   "sha256": "81f8f2da34338d75847ba6269e4080a3d453dd473882baa40b00f471fa049cc1"
+  },
+  {
+   "bytes": 4146,
+   "name": "census_support.py",
+   "sha256": "8dc808be2318376b906faeb040bfea665da932a5d882fed9bf881c3ac297b495"
+  },
+  {
+   "bytes": 2080,
+   "name": "make_manifest.py",
+   "sha256": "187bfd8c620b994993d6f9c1b44a2ef341ccc974297e8faf6adaeed5390a4efa"
+  },
+  {
+   "bytes": 6298,
+   "name": "README.md",
+   "sha256": "00558f74550a321dde957a0f931c5f8fd4534e23ebc17b9fcadc3f368f6396ea"
+  },
+  {
+   "bytes": 9077,
+   "name": "wp0_cohort_census.json",
+   "sha256": "34cfebdce5b7cffeece0d4a6adc21f675a1b3d022b783b102a5e6d1b75d856e9"
+  },
+  {
+   "bytes": 6044,
+   "name": "WP0_COHORT_CENSUS.md",
+   "sha256": "6abea610b23da651cd45e79166155d1f8a4b664d372cd5d8d31277029ac2717c"
+  },
+  {
+   "bytes": 13556,
+   "name": "WP0_EXPLORER_IDENTITY.md",
+   "sha256": "be8630cbee36f2479636824093a3a7d2efdeee72cd4ca30881b5cfe08e1978ac"
+  },
+  {
+   "bytes": 275618,
+   "name": "wp0_inventory.json",
+   "sha256": "ea756209e2db594d5c4de9482d355785da214481e47fb84b10721aba2d962955"
+  },
+  {
+   "bytes": 53553,
+   "name": "WP0_INVENTORY.md",
+   "sha256": "2eae5eeff45fd524dab9a0c1a5df2d8679b9d12424f58c401faa97da4ff48cff"
+  },
+  {
+   "bytes": 198949,
+   "name": "wp0_replay.json",
+   "sha256": "421e225bb6a0cd34dd0d9e72d79daa692bf47273d7e584176d9810b101b87c85"
+  },
+  {
+   "bytes": 22112,
+   "name": "WP0_REPLAY.md",
+   "sha256": "5318d284c5a18fc7d6e5f3fa7841b771a4e44d43a0d6168e3253e8d1285d4add"
+  },
+  {
+   "bytes": 3364,
+   "name": "wp1_empirical_sigma.py",
+   "sha256": "f1ffbc8d3a5e65dc7c8d33ccca23dc766c0067e4d4914c30e3a8880a7653af0e"
+  },
+  {
+   "bytes": 12202,
+   "name": "WP1_METRIC_EVIDENCE.md",
+   "sha256": "f2c75f96c2f33da6aa40dcfb1f2d4f7c00b4b9a6398794d0267d791c2ec0d8c6"
+  },
+  {
+   "bytes": 3016,
+   "name": "wp1_oracle.json",
+   "sha256": "07b7549fe02c5a1429758d463d2116ebbfd33fd293f85479e5e578ce7a4302d7"
+  },
+  {
+   "bytes": 5352,
+   "name": "wp1_refusals.json",
+   "sha256": "0094e2f1e571b63926e0456beea169d5659db082f1f6e67f7316bbf18a89d059"
+  },
+  {
+   "bytes": 3038,
+   "name": "wp1_refusals.py",
+   "sha256": "9318c68d8b100f88b251897eb057afa70e03b4679a24b235af9e9a825eb306b8"
+  },
+  {
+   "bytes": 4138,
+   "name": "wp1_significance.py",
+   "sha256": "1c22b5298b3abc0670fc0594c80c09fca15e4c653b1cea7a041a3374363bb503"
+  },
+  {
+   "bytes": 7995,
+   "name": "WP1_STUDY.md",
+   "sha256": "17e76a8be972206bb52e999342f725b1ffdfd4436242c730af58b3af17116b07"
+  },
+  {
+   "bytes": 4865587,
+   "name": "wp1_study_level.json",
+   "sha256": "4d96ea1765d8685e1c45c2ba18fd0cb767b5c9e92789e68bfb70915ed61c65a6"
+  },
+  {
+   "bytes": 6270,
+   "name": "WP1_STUDY_PROTOCOL.md",
+   "sha256": "3b4512d808b15fa8fe5dd3c8952cd4ebb6d7dfc8e219508ad88312589fb66e36"
+  },
+  {
+   "bytes": 1802894,
+   "name": "wp1_study_slope.json",
+   "sha256": "0936ef59cc2cb0638f55005cf506df6ed40b3b510a33595e67e4fd2612f9d91f"
+  },
+  {
+   "bytes": 4754,
+   "name": "wp1_summary.py",
+   "sha256": "f16297f05f7503ac1bff4b72638213d398c4d11df040f23e6b9bcf32037fd5f0"
+  },
+  {
+   "bytes": 14384,
+   "name": "wp2_alternatives.json",
+   "sha256": "ca4cc475ab28f187d745f347a58aa7fcb7ae03b89e01c3d42d6f8a4f8406b8c8"
+  },
+  {
+   "bytes": 4640,
+   "name": "wp2_alternatives.py",
+   "sha256": "099905439912b6491704e125ec83e4114acb0882e8c592e54815549f57147d6f"
+  },
+  {
+   "bytes": 2760,
+   "name": "wp2_brief_diff.py",
+   "sha256": "79137fab5150db4bd9ef60d46d33eb5f3bac28ff58f623e94b757c67d3c0bf80"
+  },
+  {
+   "bytes": 17060,
+   "name": "WP2_TARGET_PROFILE.md",
+   "sha256": "0d0474577dda30a7cdf1a566ad913446601e134d0f5d9b049318d0a4c7f05cbc"
+  },
+  {
+   "bytes": 17992,
+   "name": "WP3_PREREGISTRATION.md",
+   "sha256": "96407c1e54e5cf2ca8da31859697350fbbc14baae4fc4b41699f423356f3699e"
+  }
+ ],
+ "branch": "hornfab-all-2026-11-18",
+ "generated_utc": "2026-12-02T20:00:08-05:00",
+ "head": "9f50b43f8592b2001bc359e45308487219c813c1",
+ "inputs": {
+  "boundary_lab_pinned_sha": "15f9a89245a9adfec8c2f0006c164953ce381e58",
+  "boundary_lab_probe": "BL_CAPABILITY_OK",
+  "curves_sha256": "65d77040893467919a235c1fa34e0ef5bcf89eb59e6a4cad60cf5ec32f1f3c4f",
+  "explorer_generation": "20261202T041828Z-9eea76d0b9"
+ },
+ "schema": "woofer-matched-directivity-manifest-v1",
+ "total_bytes": 7385417
+}

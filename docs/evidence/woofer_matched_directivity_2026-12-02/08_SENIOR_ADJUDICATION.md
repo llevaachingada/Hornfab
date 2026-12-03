@@ -12,7 +12,7 @@ git mutation. Boundary Lab probe: pinned checkout `C:/Users/hunte/Github/boundar
 | **WP0 data integrity** | **PASS.** Inputs are reproducible from the pinned generation, cohorts are separable, the legacy parity anchor is exact, and the current-code replay of the three stored v2 crossover studies is **byte-identical** (`wp0_replay.json`: 0 leaf diffs, 0 point mismatches, `byte_identical: true`). One documented five-case replay differs only in a cross-case aggregate mean because one extra case joins the set, and one case is explicitly refused for band support (`CROSSOVER_BAND_INSUFFICIENT`, 3 samples). Open: the published generation's curve arrays are not digest-verified (pre-dates the fix; an active lane is landing it). |
 | **WP1 research overlay** | **ACCEPTED as research code.** 17 scoped tests, analytic oracles reproduce the handoff table, `E_level` is bit-identical to `sqrt(legacy e_shape_db2)` on real data. |
 | **WP1 incremental value of `E_slope`** | **NOT ESTABLISHED (indeterminate).** No production objective, no hard cutoff, no brief term. Keep as a named diagnostic. |
-| **WP2 target-profile compiler** | **ACCEPTED as research code; the product journey is BLOCKED.** The compiler correctly refuses censored/low-frequency widths, non-existent brief keys, `main_lobe` translation and an earlier V onset. It cannot yet produce a score-identical child brief, and `launchpad`/`server` cannot carry one. |
+| **WP2 target-profile compiler** | **ACCEPTED; the module is complete, the product journey is BLOCKED.** It compiles, refuses censored onsets/unknown keys/`main_lobe`/earlier V onset, `patch_brief` keeps the parent objective/weights/grid byte-identical (18/18 alternatives load), and the size5 envelope is applied to v11+. Only the launchpad/server wiring is missing (another lane's files, owner approval). |
 | **WP3 experimental plan** | **PRE-REGISTERED, NOT AUTHORIZED.** The smallest discriminating experiment is **one** new cabinet-only solve for a 10PR320 proxy in the existing 420×620×420 box, on the stored grid of the existing installed case `6db07e17`, compared against that case's voltage field. It is blocked only by owner GO and BL `validate`; the driver remains a declared proxy (BL defaults, Sd-equivalent 210.2 mm). |
 | **WP4 (objective/optimisation)** | **DO NOT START.** The pre-condition (demonstrated predictive utility) is not met. |
 
@@ -162,10 +162,11 @@ settle, not to this task.
    Horn A (`fe4c45e1dbcc`) is step 2 and needs a new GO; it has never been staged in a box. Do **not**
    require the product-proportion cabinet for the base experiment — the 420×620×420 box already
    compiles and solves.
-5. **WP2 wiring (owner-approved, additive).** `patch_brief(parent, profile)` + `brief_override` in
-   `build_draft` + `server.py:867` + lineage `brief_sha256`; then one complete non-launching journey
-   from an exact archived horn to a saved draft. Prove the objective block is unchanged and size5
-   applies to the resolved draft.
+5. **WP2 wiring (owner-approved, additive).** `patch_brief`/`brief_diff` are landed and tested (the
+   parent objective block is proven unchanged; 18/18 declared alternatives load through the real
+   loader). What remains is the seam: `brief_override` in `explorer/launchpad.py`,
+   `gui/server.py:867`, and lineage `brief_sha256`; then one complete non-launching journey from an
+   exact archived horn to a saved draft. Those are another lane's files and need approval.
 6. **Explorer integrity.** Let the active lane finish the curves-digest binding/verification, then
    rebuild the generation and re-run the 183 scoped Explorer tests before any ranking is quoted as
    identity-covered.

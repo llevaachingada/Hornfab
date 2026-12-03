@@ -1,0 +1,725 @@
+{
+ "parent": "examples\\briefs\\cd_v11_2026-11-20\\room_landscape_80x50_700_hf1440_v11cd.yaml",
+ "parent_sha256": "dbd37f9c1c18c1ddbe92895102212092d74a0d28f0cff215f527ec74c9d71bde",
+ "results": [
+  {
+   "changed_target": [
+    "coverage_profile",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "10PR320",
+   "effective_f0_hz": 1200.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 146.4256143374649
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1200.0,
+   "plateau_hz": 1800.0,
+   "profile_sha256": "1b5a5f5578e6c5f7",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 146.4256143374649
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 50.0
+    }
+   ],
+   "v_plateau_deg": 50.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "10PR320",
+   "effective_f0_hz": 1200.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 146.4256143374649
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1200.0,
+   "plateau_hz": 1800.0,
+   "profile_sha256": "3cc365888156f9f4",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 146.4256143374649
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 65.0
+    }
+   ],
+   "v_plateau_deg": 65.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "10PR320",
+   "effective_f0_hz": 1200.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 146.4256143374649
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1200.0,
+   "plateau_hz": 1800.0,
+   "profile_sha256": "b72fbc043812ca6f",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 146.4256143374649
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 70.0
+    }
+   ],
+   "v_plateau_deg": 70.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "10PR320",
+   "effective_f0_hz": 1500.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 99.9755473954065
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1500.0,
+   "plateau_hz": 2100.0,
+   "profile_sha256": "bc9aef1a43b7fd59",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 99.9755473954065
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 50.0
+    }
+   ],
+   "v_plateau_deg": 50.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "10PR320",
+   "effective_f0_hz": 1500.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 99.9755473954065
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1500.0,
+   "plateau_hz": 2100.0,
+   "profile_sha256": "2ba66c61c81989fd",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 99.9755473954065
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 65.0
+    }
+   ],
+   "v_plateau_deg": 65.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "10PR320",
+   "effective_f0_hz": 1500.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 99.9755473954065
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1500.0,
+   "plateau_hz": 2100.0,
+   "profile_sha256": "116c816059732488",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 99.9755473954065
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 70.0
+    }
+   ],
+   "v_plateau_deg": 70.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "10PR320",
+   "effective_f0_hz": 1800.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 79.32380018378518
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1800.0,
+   "plateau_hz": 2400.0,
+   "profile_sha256": "a0714a3e435926ab",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 79.32380018378518
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 50.0
+    }
+   ],
+   "v_plateau_deg": 50.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "10PR320",
+   "effective_f0_hz": 1800.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 79.32380018378518
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1800.0,
+   "plateau_hz": 2400.0,
+   "profile_sha256": "70f372293b3cf9ab",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 79.32380018378518
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 65.0
+    }
+   ],
+   "v_plateau_deg": 65.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "10PR320",
+   "effective_f0_hz": 1800.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 79.32380018378518
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1800.0,
+   "plateau_hz": 2400.0,
+   "profile_sha256": "54ee85d77502a9a0",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 79.32380018378518
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 70.0
+    }
+   ],
+   "v_plateau_deg": 70.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "12PR300",
+   "effective_f0_hz": 1200.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 101.15426061155925
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1200.0,
+   "plateau_hz": 1800.0,
+   "profile_sha256": "30ac944812b9dbcb",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 101.15426061155925
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 50.0
+    }
+   ],
+   "v_plateau_deg": 50.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "12PR300",
+   "effective_f0_hz": 1200.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 101.15426061155925
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1200.0,
+   "plateau_hz": 1800.0,
+   "profile_sha256": "de24034363273460",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 101.15426061155925
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 65.0
+    }
+   ],
+   "v_plateau_deg": 65.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "12PR300",
+   "effective_f0_hz": 1200.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 101.15426061155925
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1200.0,
+   "plateau_hz": 1800.0,
+   "profile_sha256": "781a27bdcf15eb4b",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1200.0,
+     "preferred_deg": 101.15426061155925
+    },
+    {
+     "hz": 1800.0,
+     "preferred_deg": 70.0
+    }
+   ],
+   "v_plateau_deg": 70.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "12PR300",
+   "effective_f0_hz": 1500.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 76.33814724247503
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1500.0,
+   "plateau_hz": 2100.0,
+   "profile_sha256": "35ed852d32e91110",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 76.33814724247503
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 50.0
+    }
+   ],
+   "v_plateau_deg": 50.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "12PR300",
+   "effective_f0_hz": 1500.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 76.33814724247503
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1500.0,
+   "plateau_hz": 2100.0,
+   "profile_sha256": "bb364fc375f0f0f6",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 76.33814724247503
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 65.0
+    }
+   ],
+   "v_plateau_deg": 65.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "12PR300",
+   "effective_f0_hz": 1500.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 76.33814724247503
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1500.0,
+   "plateau_hz": 2100.0,
+   "profile_sha256": "14d5e9c0117522e4",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1500.0,
+     "preferred_deg": 76.33814724247503
+    },
+    {
+     "hz": 2100.0,
+     "preferred_deg": 70.0
+    }
+   ],
+   "v_plateau_deg": 70.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "12PR300",
+   "effective_f0_hz": 1800.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 61.99314082513749
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1800.0,
+   "plateau_hz": 2400.0,
+   "profile_sha256": "4ee6549a0dc42921",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 61.99314082513749
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 50.0
+    }
+   ],
+   "v_plateau_deg": 50.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "12PR300",
+   "effective_f0_hz": 1800.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 61.99314082513749
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1800.0,
+   "plateau_hz": 2400.0,
+   "profile_sha256": "ca7de71af1956ca1",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 61.99314082513749
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 65.0
+    }
+   ],
+   "v_plateau_deg": 65.0,
+   "weights_unchanged": true
+  },
+  {
+   "changed_target": [
+    "coverage_profile",
+    "coverage_v_deg",
+    "f0_hz",
+    "f0_v_hz"
+   ],
+   "driver": "12PR300",
+   "effective_f0_hz": 1800.0,
+   "grid_unchanged": true,
+   "h_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 61.99314082513749
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 80.0
+    }
+   ],
+   "h_plateau_deg": 80.0,
+   "objective_unchanged": true,
+   "onset_hz": 1800.0,
+   "plateau_hz": 2400.0,
+   "profile_sha256": "12551bf3983a792e",
+   "size5_added": true,
+   "status": "accepted",
+   "v_anchors": [
+    {
+     "hz": 1800.0,
+     "preferred_deg": 61.99314082513749
+    },
+    {
+     "hz": 2400.0,
+     "preferred_deg": 70.0
+    }
+   ],
+   "v_plateau_deg": 70.0,
+   "weights_unchanged": true
+  }
+ ],
+ "schema": "wp2-alternatives-v1",
+ "supported_hz": [
+  600.0,
+  4000.0
+ ]
+}

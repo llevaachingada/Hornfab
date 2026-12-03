@@ -19,7 +19,7 @@ from hornlab_search.explorer import target_profile as TP
 from hornlab_search.explorer import launchpad as LP
 from hornlab_search.config import ConfigError
 from hornlab_search.objective.scalar_v9 import V9Params, _plane_cov_cost
-from hornlab_search.targets.profile import profile_value
+from hornlab_search.targets.profile import profile_onset_hz, profile_value
 from hornlab_search.targets.spec import Target
 
 FREQS = [600.0, 800.0, 1000.0, 1200.0, 1500.0, 1800.0, 2400.0, 3000.0, 4000.0]
@@ -301,3 +301,88 @@ def test_module_has_no_solver_mesher_or_boundarylab_imports():
                                            "boundarylab")):
                 bad.append(name)
     assert bad == []
+
+# ------------------------------------------------------------------ patch_brief (score identity)
+
+def test_patch_brief_changes_only_the_coverage_intent(tmp_path):
+    parent = _brief(_piston_profile(), name="parent_v9")
+    parent["grid"] = {"verify_points_per_octave": 6}
+    child = TP.compile_target_profile(
+        references={"h": TP.analytic_piston_reference("h", 347.0, FREQS),
+                    "v": TP.analytic_piston_reference("v", 347.0, FREQS)},
+        plateaus_deg={"h": 80.0, "v": 65.0},
+        transitions_hz={"h": (1200.0, 1800.0), "v": (1200.0, 1800.0)},
+        supported_hz={"h": (600.0, 4000.0), "v": (600.0, 4000.0)},
+        source_pin={"repo_head": "238f8b9d"},
+    )
+    patched = TP.patch_brief(parent, child, name="child_v9")
+    diff = TP.brief_diff(parent, patched)
+    assert diff["changed_top_level"] == ["name"]
+    assert set(diff["changed_target"]) <= {
+        "coverage_profile", "f0_hz", "f0_v_hz", "coverage_h_deg", "coverage_v_deg"}
+    assert patched["objective"] == parent["objective"]
+    assert patched["weights"] == parent["weights"]
+    assert patched["grid"] == parent["grid"]
+    assert patched["driver"] == parent["driver"]
+    assert patched["envelope"] == parent["envelope"]          # v9: no size5 overlay
+    assert patched["target"]["coverage_profile"]["v"] == child["planes"]["v"]["anchors"]
+    assert patched["target"]["coverage_v_deg"] == 65.0
+    assert patched["target"]["band_lo_hz"] == parent["target"]["band_lo_hz"]
+    resolved = TP.write_brief(tmp_path / "child.yaml", patched)
+    assert resolved["objective"] == parent["objective"]
+    assert Target.from_dict(dict(resolved["target"])).coverage_profile_mode == "target"
+
+
+def test_patch_brief_v11_applies_size5_and_keeps_cd_block():
+    parent = _brief(_piston_profile(), name="parent_v11", objective_version=11,
+                    objective_cd=dict(CD_BLOCK))
+    child = _piston_profile(plateaus=("h", 80.0, "v", 70.0))
+    patched = TP.patch_brief(parent, child)
+    assert patched["objective"] == parent["objective"]        # CD block untouched
+    for key, value in TP.SIZE5_ENVELOPE.items():
+        assert patched["envelope"][key] == value
+    assert patched["envelope"]["max_mouth_w_mm"] == 600.0     # parent keys preserved
+
+
+def test_patch_brief_refuses_a_parent_without_target():
+    parent = _brief(_piston_profile())
+    parent.pop("target")
+    with pytest.raises(TP.TargetProfileError):
+        TP.patch_brief(parent, _piston_profile())
+
+
+def test_patch_brief_refuses_corridor_anchors():
+    profile = _piston_profile()
+    profile["planes"]["h"] = dict(profile["planes"]["h"])
+    profile["planes"]["h"]["anchors"] = [
+        {"hz": 1200.0, "preferred_deg": 80.0, "min_deg": 60.0, "max_deg": 90.0}]
+    parent = _brief(_piston_profile())
+    with pytest.raises(TP.TargetProfileError):
+        TP.patch_brief(parent, profile)
+
+
+def test_patch_brief_refuses_onset_above_the_first_anchor():
+    parent = _brief(_piston_profile())       # first anchor 1200 Hz
+    with pytest.raises(TP.TargetProfileError):
+        TP.patch_brief(parent, _piston_profile(), f0_hz=1500.0)
+
+
+def test_patch_brief_allows_a_scoring_floor_below_the_first_anchor(tmp_path):
+    parent = _brief(_piston_profile())       # first anchor 1200 Hz on both planes
+    patched = TP.patch_brief(parent, _piston_profile(), f0_hz=500.0)
+    # each plane's floor is overridden independently; V keeps its own first anchor
+    assert patched["target"]["f0_hz"] == 500.0
+    assert patched["target"]["f0_v_hz"] == 1200.0
+    resolved = TP.write_brief(tmp_path / "wp2_f0_floor.yaml", patched)
+    target = Target.from_dict(dict(resolved["target"]))
+    # the scorer's effective onset is max(first anchor, f0): the profile still owns 1200 Hz
+    assert profile_onset_hz(target.coverage_profile_h, 500.0) == 1200.0
+
+
+def test_brief_diff_refuses_an_objective_change():
+    parent = _brief(_piston_profile())
+    patched = TP.patch_brief(parent, _piston_profile(plateaus=("h", 80.0, "v", 60.0)))
+    broken = json.loads(json.dumps(patched))
+    broken["objective"]["cov_narrow_ratio"] = 3.0
+    with pytest.raises(TP.TargetProfileError):
+        TP.brief_diff(parent, broken)

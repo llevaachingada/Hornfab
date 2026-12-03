@@ -657,6 +657,144 @@ def write_brief(path, brief: dict) -> dict:
         raise TargetProfileError(f"the existing brief loader refused the compiled brief: {exc}") from None
 
 
+def brief_diff(parent_brief: dict, patched_brief: dict) -> dict:
+    """Field-level diff that proves a patched brief keeps the parent's score identity.
+
+    ``objective`` (and every other score-bearing block except the coverage intent) must be
+    unchanged; ``envelope`` may differ only by the owner size5 keys for new v11+ searches.  Raises
+    :class:`TargetProfileError` when score identity would change.
+    """
+    if not isinstance(parent_brief, dict) or not isinstance(patched_brief, dict):
+        raise TargetProfileError("both briefs must be mappings")
+    out: dict = {"changed_top_level": [], "changed_target": [], "size5_added": False}
+    # ``path`` is injected by config.load_brief, ``name``/``description`` are provenance only.
+    provenance_only = {"name", "description", "path"}
+    for key in sorted(set(parent_brief) | set(patched_brief)):
+        if key in ("target", "envelope"):
+            continue
+        if parent_brief.get(key) != patched_brief.get(key):
+            out["changed_top_level"].append(key)
+    score_bearing = [k for k in out["changed_top_level"] if k not in provenance_only]
+    if score_bearing:
+        raise TargetProfileError(
+            f"patched brief changes score-bearing top-level key(s) "
+            f"{score_bearing}; only the coverage intent may change")
+    pt = parent_brief.get("target")
+    qt = patched_brief.get("target")
+    if not isinstance(pt, dict) or not isinstance(qt, dict):
+        raise TargetProfileError("both briefs need a target mapping")
+    for key in sorted(set(pt) | set(qt)):
+        if pt.get(key) != qt.get(key):
+            out["changed_target"].append(key)
+    allowed = {"coverage_profile", "f0_hz", "f0_v_hz", "coverage_h_deg", "coverage_v_deg"}
+    extra = sorted(set(out["changed_target"]) - allowed)
+    if extra:
+        raise TargetProfileError(
+            f"patched brief changes target key(s) {extra} outside the coverage intent; "
+            f"allowed: {sorted(allowed)}")
+    pe = parent_brief.get("envelope") or {}
+    qe = patched_brief.get("envelope") or {}
+    added = {k: qe.get(k) for k in SIZE5_ENVELOPE if qe.get(k) != pe.get(k)}
+    if added:
+        out["size5_added"] = True
+    extra_env = [k for k in sorted(set(pe) | set(qe))
+                 if k not in SIZE5_ENVELOPE and pe.get(k) != qe.get(k)]
+    if extra_env:
+        raise TargetProfileError(
+            f"patched brief changes envelope key(s) {extra_env} outside the owner size policy")
+    return out
+
+
+def patch_brief(
+    parent_brief: dict,
+    profile: dict,
+    *,
+    name: str | None = None,
+    f0_hz: float | None = None,
+    f0_v_hz: float | None = None,
+    apply_size_policy: bool = True,
+) -> dict:
+    """Clone a parent brief and replace **only** its coverage intent from ``profile``.
+
+    The parent's objective block, weights, grid, driver, source, symmetry, mounting and gates are
+    copied byte-for-byte; ``brief_diff`` proves it.  The profile may change
+    ``target.coverage_profile``, ``target.f0_hz``/``f0_v_hz`` and the legacy scalar
+    ``coverage_h_deg``/``coverage_v_deg`` (kept in agreement with the profile plateau).  The scored
+    band ``band_lo_hz``/``band_hi_hz`` is **never** narrowed: outside the profile support the scorer
+    holds the declared plateau, which is the target's own stated behaviour.
+
+    For objective version >= 11 the owner size5 envelope is overlaid (new searches only); for
+    v9/v10 the parent envelope is untouched.  Nothing is written; use :func:`write_brief` to
+    validate through the real loader.
+    """
+    if not isinstance(parent_brief, dict) or not isinstance(parent_brief.get("target"), dict):
+        raise TargetProfileError(
+            "patch_brief needs a parent brief with a target block; a brief without one cannot "
+            "prove score identity")
+    if profile.get("schema") != TARGET_PROFILE_SCHEMA:
+        raise TargetProfileError(f"profile.schema must be {TARGET_PROFILE_SCHEMA!r}")
+    if profile.get("width_basis", "legacy") != "legacy":
+        raise MissingBriefKeyError(
+            "width_basis 'main_lobe' has no registered objective term; v9/v10/v11 price the "
+            "stored metrics.bw_*_deg widths only")
+    planes = profile.get("planes") or {}
+    objective_version = int((parent_brief.get("objective") or {}).get("version") or 1)
+
+    out = copy.deepcopy(parent_brief)
+    # ``config.load_brief`` injects the resolved file path; it is not a brief key and must not be
+    # written back (the loader would refuse its own artifact).
+    out.pop("path", None)
+    out["target"] = copy.deepcopy(parent_brief["target"])
+    anchors: dict = {}
+    onsets: dict = {}
+    plateaus: dict = {}
+    for plane in PLANES:
+        node = planes.get(plane)
+        if not isinstance(node, dict) or not node.get("anchors"):
+            raise TargetProfileError(f"profile is missing plane {plane!r} anchors")
+        rows = copy.deepcopy(node["anchors"])
+        for row in rows:
+            if not isinstance(row, dict) or "preferred_deg" not in row:
+                raise TargetProfileError(f"profile.{plane} anchors must carry preferred_deg")
+            if "min_deg" in row or "max_deg" in row:
+                raise TargetProfileError(
+                    f"profile.{plane} anchor carries min/max; a woofer-derived target is "
+                    f"'target' mode (preferred only), not a corridor")
+        first = min(float(r["hz"]) for r in rows)
+        default_f0 = float(f0_hz if plane == "h" and f0_hz is not None
+                           else f0_v_hz if plane == "v" and f0_v_hz is not None else first)
+        from ..targets.profile import parse_profile
+
+        try:
+            parse_profile(rows, plane, default_f0)      # the scorer's own validator
+        except ValueError as exc:
+            raise TargetProfileError(f"profile.{plane} anchors refused: {exc}") from None
+        anchors[plane] = rows
+        onsets[plane] = default_f0
+        plateaus[plane] = float(node.get("plateau_deg", rows[-1]["preferred_deg"]))
+    if onsets["v"] + 1e-9 < onsets["h"]:
+        raise MissingBriefKeyError(
+            f"independent vertical onset {onsets['v']:g} Hz < horizontal onset "
+            f"{onsets['h']:g} Hz is not expressible: target.f0_v_hz must be >= target.f0_hz")
+
+    out["target"]["coverage_profile"] = {
+        "mode": "target", "interpolation": "log_frequency",
+        "h": anchors["h"], "v": anchors["v"],
+    }
+    out["target"]["f0_hz"] = onsets["h"]
+    out["target"]["f0_v_hz"] = onsets["v"]
+    out["target"]["coverage_h_deg"] = plateaus["h"]
+    out["target"]["coverage_v_deg"] = plateaus["v"]
+    if name:
+        out["name"] = name
+    if objective_version >= 11 and apply_size_policy:
+        out["envelope"] = {**copy.deepcopy(out.get("envelope") or {}),
+                          **copy.deepcopy(SIZE5_ENVELOPE)}
+    validate_brief_keys(out)
+    brief_diff(parent_brief, out)      # raises if score identity would change
+    return out
+
+
 def neutral_self_cost(profile: dict) -> dict:
     """Score the compiled target against a response exactly equal to itself via the real scorer.
 
@@ -695,4 +833,5 @@ __all__ = [
     "analytic_piston_reference", "level_array_reference",
     "compile_target_profile", "constant_profile",
     "profile_to_brief", "validate_brief_keys", "write_brief", "neutral_self_cost",
+    "patch_brief", "brief_diff",
 ]

@@ -1,5 +1,15 @@
 # ISSUES
 
+## 2026-12-03 - woofer-matched directivity: module complete, installed experiment still blocked
+
+- DONE: WP2 score identity closed at module level (`patch_brief`/`brief_diff`, 19 tests); 18/18 declared onset/plateau alternatives compile and load with the parent objective, weights and grid unchanged; per-cohort refusal ledger added; `MANIFEST.json` pins all 27 artifacts plus the generation/curves/BL hashes. Stable subset 106 passed / 0 failed.
+- OPEN (owner): the WP3 base experiment is **one** cabinet-only 10PR320-proxy solve in 420x620x420 against the existing installed case `6db07e17`; not authorized. Decision frequency 1000 Hz.
+- OPEN (owner): 10PR320/12PR300 moving profile (cone depth, surround, cap, moving diameter) still absent; every solved BL case uses BL defaults. No real-driver or absolute-SPL claim is possible.
+- OPEN (owner): no product-proportion cabinet from `bass_reference` (external ranges inert); the base experiment reuses the existing 420x620x420 box.
+- OPEN (S03/Explorer): `launchpad.build_draft` and `gui/server.py:867` still cannot carry a patched brief; the saved-draft journey needs the additive `brief_override` seam. Module side is ready.
+- OPEN (Explorer): live generation curves digest is `None`; the owning lane's bind/verify plus a rebuild is still required before quoting the generation as identity-covered.
+- NOTE: `E_slope` remains a diagnostic only. The archive cannot settle its predictive value; only an installed pair can.
+
 ## 2026-12-03 - integrated suite: provisioning blocker, not a regression
 
 - DONE: all 73 bad IDs from `runs/junit/final_2026-12-02.xml` are absent from `runs/junit/integrated_2026-12-02.xml`; 0 new failures from the original 76-bad baseline. Integrated run 507.3 s, 5 failures, 0 errors, 45 skipped, 6993 passed, exit 1.

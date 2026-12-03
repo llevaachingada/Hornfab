@@ -1,5 +1,14 @@
 # CONTINUITY
 
+## 2026-12-03 - woofer-matched directivity: completion pass (score-identity patch, manifests)
+
+- Landed `patch_brief` + `brief_diff` in `hornlab_search/explorer/target_profile.py`, closing the WP2 score-identity gap at module level: the parent brief is cloned, the loader-injected `path` is dropped, and only `target.coverage_profile`, `target.f0_hz`/`f0_v_hz` and `coverage_h_deg`/`coverage_v_deg` may change. `brief_diff` raises if any score-bearing top-level key, any other `target` key, or any envelope key outside the owner size5 block changes; v11+ gets size5, v9/v10 do not. 7 new tests (19 in the module).
+- `wp2_alternatives.py`: the pre-declared matrix (onsets 1200/1500/1800 Hz, plateau +600 Hz, H 80 deg, V 50/65/70 deg, both drivers) is **18/18 accepted**: each patched brief loads through `config.load_brief` with `objective`, `weights` and `grid` unchanged. Record `wp2_alternatives.json`.
+- `wp1_refusals.py` adds the per-cohort refusal ledger. It shows eligibility is **per-fc**, not per-horn (a 500-5500 Hz grid can hold 3 samples at 900 Hz and 2 at 1000 Hz), and that the 2 m dense cohorts are effectively single-`fc` cohorts. Only the 10 m normal cohort supports all four `fc`.
+- `MANIFEST.json` (`make_manifest.py`) hashes all 27 artifacts and pins the Explorer generation `20261202T041828Z-9eea76d0b9`, the curves digest `65d77040...` and the Boundary Lab SHA `15f9a892...`.
+- Validation: the stable dependency + new-module subset is **106 passed, 0 failed** (1.271 s) in the standard offline selection. No solve, stage, GPU/mesher job, objective or contract change; the other lanes' dirty paths were not touched.
+- Still owner-gated: driver moving profile, product-proportion cabinet generator, WP3 GO (one cabinet-only request), WP2 `launchpad`/`server` wiring (another lane's files), Explorer curves-digest rebuild.
+
 ## 2026-12-03 - integrated suite after remediation: 73 original failures resolved, one provisioning blocker
 
 - Integrated standard offline suite (sanctioned `bayes-venv` interpreter with the `[bayes]` stack, canonical-checkout import provenance, five thread caps, `CUDA_VISIBLE_DEVICES=""`, `-n 6 --dist loadscope`, JUnit): **507.3 s**, exit 1, 7043 cases, **5 bad**, 45 skipped, 6993 passed, 2524.1 summed test-seconds. Evidence `runs/junit/integrated_2026-12-02.{xml,log}`; peak RAM 97.6%, CPU 53%, Python WS 15.59 GB (156 samples).

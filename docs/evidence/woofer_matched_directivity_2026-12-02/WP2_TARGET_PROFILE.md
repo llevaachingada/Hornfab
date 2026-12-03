@@ -269,3 +269,31 @@ which constrain how it may be used:
    level-based (`E_level`) comparison or a declared inequality, not a beamwidth corridor. This is a
    physical constraint, not a compiler defect.
 
+---
+
+## 7. Score-identity patch and the declared alternatives (parent completion pass)
+
+`patch_brief(parent, profile)` + `brief_diff(parent, patched)` close the identity gap inside the
+module:
+
+* the parent is deep-copied, the loader-injected `path` is dropped, and **only**
+  `target.coverage_profile`, `target.f0_hz`/`f0_v_hz` and the legacy scalar
+  `coverage_h_deg`/`coverage_v_deg` change;
+* `brief_diff` re-reads both mappings and raises if any score-bearing top-level key, any `target`
+  key outside that set, or any envelope key outside the owner size5 block changes;
+* v11+ gets the size5 envelope; v9/v10 keep the parent envelope unchanged;
+* `f0` may be declared below the first anchor (the scorer's effective onset stays
+  `max(first anchor, f0)`), and an `f0` above the first anchor is refused by the scorer's own
+  `parse_profile`;
+* corridor anchors are refused — a woofer-derived match is a *target* (it pulls), not a corridor.
+
+`wp2_alternatives.py` compiles the pre-declared matrix: onsets 1200/1500/1800 Hz with a plateau
+600 Hz later, H 80°, V 50/65/70°, both drivers, against the parent v11 brief. **18/18 accepted**;
+every patched brief loads through `config.load_brief`, `objective` and `weights` are unchanged,
+`grid` is unchanged, and size5 is applied. Result record: `wp2_alternatives.json`.
+
+That leaves exactly one WP2 gap, and it is another lane's file: `launchpad.build_draft` and
+`gui/server.py:867` cannot carry a patched brief, so the saved-draft journey still requires the
+owner-approved additive wiring described in §6.1.
+
+

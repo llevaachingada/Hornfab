@@ -21,8 +21,9 @@ tool (see the manifest); nothing in `objective/`, `contracts.py`, `compatibility
 | `WP0_REPLAY.md`, `wp0_replay.json` | lane A | current-code replay of the stored v2 crossover studies: byte-identical on the 3-case set; one explained cross-case aggregate diff; one band-support refusal |
 | `WP1_METRIC_EVIDENCE.md`, `wp1_oracle.json` | lane C | `angular_match` research overlay: analytic oracles, legacy bit-parity, adversarial tests |
 | `WP1_STUDY_PROTOCOL.md` | parent | cohorts/weights/bands/decision rules fixed **before** the study ran |
-| `WP1_STUDY.md`, `wp1_study_level.json`, `wp1_study_slope.json`, `wp1_summary.py`, `wp1_significance.py`, `wp1_empirical_sigma.py` | parent | the level and slope cohorts over 325 / 123 unique archived horns; the indeterminate verdict |
-| `WP2_TARGET_PROFILE.md` | lane B | woofer-derived target-profile compiler, brief emission, refusals, journey gap |
+| `WP1_STUDY.md`, `wp1_study_level.json`, `wp1_study_slope.json`, `wp1_summary.py`, `wp1_significance.py`, `wp1_empirical_sigma.py`, `wp1_refusals.py`, `wp1_refusals.json` | parent | the level and slope cohorts over 325 / 123 unique archived horns, the per-cohort refusal ledger, and the indeterminate verdict |
+| `WP2_TARGET_PROFILE.md`, `wp2_alternatives.py`, `wp2_alternatives.json`, `wp2_brief_diff.py` | lane B + parent | woofer-derived target-profile compiler, `patch_brief` score-identity guard, the 18-case alternatives matrix, and the journey gap |
+| `make_manifest.py`, `MANIFEST.json` | parent | sha256 of every artifact plus the input pins (generation, curves digest, BL SHA) |
 | `WP3_PREREGISTRATION.md` | parent | the smallest discriminating installed experiment and its authorization ladder |
 | `08_SENIOR_ADJUDICATION.md` | parent | the decision: what is accepted, what is blocked, what to spend next |
 
@@ -45,12 +46,12 @@ $env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1
 
 junit counters for the first run: **203 tests, 0 failures, 0 errors, 0 skipped, 13.88 s**, process
 exit 0. That run included `tests/test_explorer.py`, which another lane is editing in the same tree.
-After the tree changed further, the stable dependency + new-module subset was re-run:
+After the completion pass (7 added `patch_brief` tests) the stable dependency + new-module subset is:
 
 ```powershell
-.venv/Scripts/python.exe -m pytest tests/system/test_angular_match.py tests/system/test_compatibility.py tests/system/test_piston.py tests/system/test_woofer_seed.py tests/system/test_screen_calibration.py tests/system/test_horn_assets.py tests/test_explorer_target_profile.py -p no:cacheprovider --junitxml=scoped2.xml -q
+.venv/Scripts/python.exe -m pytest tests/system/test_angular_match.py tests/system/test_compatibility.py tests/system/test_piston.py tests/system/test_woofer_seed.py tests/system/test_screen_calibration.py tests/system/test_horn_assets.py tests/test_explorer_target_profile.py -p no:cacheprovider --junitxml=scoped3.xml -q
 ```
-junit counters: **99 tests, 0 failures, 0 errors, 0 skipped, 1.597 s**, exit 0.
+junit counters: **106 tests, 0 failures, 0 errors, 0 skipped, 1.271 s**, exit 0.
 
 Caveat recorded honestly: `tests/test_explorer.py`, `hornlab_search/explorer/build.py`,
 `hornlab_search/explorer/query.py`, and several `tests/test_*.py` files are being edited by other
@@ -58,6 +59,23 @@ active lanes in the same working tree (uncommitted; discovered during reconcilia
 set grew from 47 to 72 paths during this session). The runs above passed against the tree at those
 moments; they are not claims about those lanes' final state. No file owned by another lane was
 edited or reverted by this task.
+
+## Completeness
+
+**Closed by CPU work (this bundle):** WP0 preflight and replay, WP1 overlay + oracle + study, WP2
+compiler + score-identity patch + alternatives matrix, WP3 pre-registration, artifact manifest.
+
+**Owner-gated, cannot be closed here:**
+
+1. driver moving profile (cone depth, surround, cap, moving diameter) → every real-driver claim;
+2. product-proportion cabinet generator → the 500×300 intent;
+3. WP3 GO for the one cabinet-only request (and BL `validate` before it);
+4. WP2 wiring in `explorer/launchpad.py` + `gui/server.py` (another lane's files; needs approval);
+5. Explorer curves-digest rebuild (owning lane).
+
+**Outcome, stated plainly:** the archive supports a level screen over 325 unique horns and does not
+establish that a transition-slope term adds predictive value. The next spend that can change that is
+one Boundary Lab cabinet-only solve, not another CPU ranking.
 
 ## Reading order
 

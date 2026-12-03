@@ -1,0 +1,333 @@
+{
+ "schema": "wp1-refusals-v1",
+ "studies": {
+  "level": {
+   "10.0|normal|None": {
+    "1000": {
+     "band_refused": 0,
+     "cases": 129,
+     "level_ok": {
+      "H": 129,
+      "V": 129
+     },
+     "slope_ok": {
+      "H": 129,
+      "V": 129
+     },
+     "slope_refused": 0
+    },
+    "1100": {
+     "band_refused": 0,
+     "cases": 129,
+     "level_ok": {
+      "H": 129,
+      "V": 129
+     },
+     "slope_ok": {
+      "H": 129,
+      "V": 129
+     },
+     "slope_refused": 0
+    },
+    "800": {
+     "band_refused": 0,
+     "cases": 129,
+     "level_ok": {
+      "H": 129,
+      "V": 129
+     },
+     "slope_ok": {
+      "H": 129,
+      "V": 129
+     },
+     "slope_refused": 0
+    },
+    "900": {
+     "band_refused": 0,
+     "cases": 129,
+     "level_ok": {
+      "H": 129,
+      "V": 129
+     },
+     "slope_ok": {
+      "H": 129,
+      "V": 129
+     },
+     "slope_refused": 0
+    }
+   },
+   "2.0|axial|None": {
+    "1000": {
+     "band_refused": 0,
+     "cases": 42,
+     "level_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_refused": 0
+    },
+    "1100": {
+     "band_refused": 0,
+     "cases": 42,
+     "level_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_refused": 0
+    },
+    "800": {
+     "band_refused": 0,
+     "cases": 42,
+     "level_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_refused": 0
+    },
+    "900": {
+     "band_refused": 0,
+     "cases": 42,
+     "level_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_refused": 0
+    }
+   },
+   "2.0|normal|None": {
+    "1000": {
+     "band_refused": 152,
+     "cases": 154,
+     "level_ok": {
+      "H": 2,
+      "V": 2
+     },
+     "slope_ok": {
+      "H": 2,
+      "V": 2
+     },
+     "slope_refused": 0
+    },
+    "1100": {
+     "band_refused": 0,
+     "cases": 154,
+     "level_ok": {
+      "H": 154,
+      "V": 154
+     },
+     "slope_ok": {
+      "H": 154,
+      "V": 154
+     },
+     "slope_refused": 0
+    },
+    "800": {
+     "band_refused": 152,
+     "cases": 154,
+     "level_ok": {
+      "H": 2,
+      "V": 2
+     },
+     "slope_ok": {
+      "H": 2,
+      "V": 2
+     },
+     "slope_refused": 0
+    },
+    "900": {
+     "band_refused": 0,
+     "cases": 154,
+     "level_ok": {
+      "H": 154,
+      "V": 154
+     },
+     "slope_ok": {
+      "H": 154,
+      "V": 154
+     },
+     "slope_refused": 0
+    }
+   }
+  },
+  "slope": {
+   "10.0|normal|None": {
+    "1000": {
+     "band_refused": 0,
+     "cases": 79,
+     "level_ok": {
+      "H": 79,
+      "V": 79
+     },
+     "slope_ok": {
+      "H": 79,
+      "V": 79
+     },
+     "slope_refused": 0
+    },
+    "1100": {
+     "band_refused": 0,
+     "cases": 79,
+     "level_ok": {
+      "H": 79,
+      "V": 79
+     },
+     "slope_ok": {
+      "H": 79,
+      "V": 79
+     },
+     "slope_refused": 0
+    },
+    "800": {
+     "band_refused": 0,
+     "cases": 79,
+     "level_ok": {
+      "H": 79,
+      "V": 79
+     },
+     "slope_ok": {
+      "H": 79,
+      "V": 79
+     },
+     "slope_refused": 0
+    },
+    "900": {
+     "band_refused": 0,
+     "cases": 79,
+     "level_ok": {
+      "H": 79,
+      "V": 79
+     },
+     "slope_ok": {
+      "H": 79,
+      "V": 79
+     },
+     "slope_refused": 0
+    }
+   },
+   "2.0|axial|None": {
+    "1000": {
+     "band_refused": 42,
+     "cases": 42,
+     "level_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_refused": 0
+    },
+    "1100": {
+     "band_refused": 42,
+     "cases": 42,
+     "level_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_refused": 0
+    },
+    "800": {
+     "band_refused": 0,
+     "cases": 42,
+     "level_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_ok": {
+      "H": 42,
+      "V": 42
+     },
+     "slope_refused": 0
+    },
+    "900": {
+     "band_refused": 42,
+     "cases": 42,
+     "level_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_refused": 0
+    }
+   },
+   "2.0|normal|None": {
+    "1000": {
+     "band_refused": 0,
+     "cases": 2,
+     "level_ok": {
+      "H": 2,
+      "V": 2
+     },
+     "slope_ok": {
+      "H": 2,
+      "V": 2
+     },
+     "slope_refused": 0
+    },
+    "1100": {
+     "band_refused": 2,
+     "cases": 2,
+     "level_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_refused": 0
+    },
+    "800": {
+     "band_refused": 2,
+     "cases": 2,
+     "level_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_ok": {
+      "H": 0,
+      "V": 0
+     },
+     "slope_refused": 0
+    },
+    "900": {
+     "band_refused": 0,
+     "cases": 2,
+     "level_ok": {
+      "H": 2,
+      "V": 2
+     },
+     "slope_ok": {
+      "H": 2,
+      "V": 2
+     },
+     "slope_refused": 0
+    }
+   }
+  }
+ }
+}

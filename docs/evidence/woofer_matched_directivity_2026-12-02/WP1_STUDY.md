@@ -36,6 +36,29 @@ is therefore met twice over, before any judgement about the metric is made.
 
 ## 2. Level cohort (±1/3 octave, ≥3 stored samples)
 
+### 2.1 Refusal ledger
+
+`wp1_refusals.py` (writes `wp1_refusals.json`) counts, per cohort and `fc`, how many cases keep a
+level and a slope value and how many are refused for band support:
+
+| study | cohort | fc | level H/V | slope H/V | band-refused |
+|---|---|---:|---:|---:|---:|
+| level | 10 m normal | 800/900/1000/1100 | 129/129 | 129/129 | 0 |
+| level | 2 m axial | 800/900/1000/1100 | 42/42 | 42/42 | 0 |
+| level | 2 m normal | 800 | 2/2 | 2/2 | **152** |
+| level | 2 m normal | 900 | 154/154 | 154/154 | 0 |
+| level | 2 m normal | 1000 | 2/2 | 2/2 | **152** |
+| level | 2 m normal | 1100 | 154/154 | 154/154 | 0 |
+| slope | 10 m normal | 800/900/1000/1100 | 79/79 | 79/79 | 0 |
+| slope | 2 m axial | 800 | 42/42 | 42/42 | 0 |
+| slope | 2 m axial | 900/1000/1100 | 0/0 | 0/0 | **42** |
+
+Two structural facts follow. First, **eligibility is per-`fc`, not per-horn**: the same 500–5500 Hz
+grid can hold 3 samples at 900 Hz and 2 at 1000 Hz, so a cohort size quoted for one `fc` is not a
+cohort size for the next. Second, the dense-capable 2 m cohorts are effectively **single-`fc`
+cohorts**; only the 10 m normal cohort supports all four `fc`, which is why its ρ table is the one
+that can be read as a trend.
+
 | statistic (50–100 groups) | value |
 |---|---|
 | Spearman `E_level_uniform` vs `E_level_weighted` | min 0.955, **median 0.998**, max 1.000 |
