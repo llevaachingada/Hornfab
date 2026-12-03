@@ -1,5 +1,24 @@
 # CONTINUITY
 
+## 2026-12-03 - specialist agents: runtime displayName rejection fixed; activation needs a fresh backend
+
+- The six specialists did not register even though `doctor` reported every layer `ok`. The runtime log
+  showed the real cause: `[v2] config watcher refresh failed "Error: displayName 'horn-acoustics'
+  conflicts with an agent name"`. A custom agent's `displayName` must not equal any agent id; the whole
+  project config was discarded and the previous 12-agent roster kept. Removed all six `displayName` keys
+  (repo and umbrella) and removed a UTF-8 BOM my earlier PowerShell write had added to the umbrella file.
+- `tools/agent/ping_agents.py` now checks this class explicitly (`no displayName shadows an agent name`):
+  `displayName` must not equal an agent id, a built-in role or another agent's label. Negative probe:
+  self-name and duplicate labels both fail; distinct labels pass. Settled tree: 15/15, exit 0; `doctor`
+  exit 0 in the repository and the umbrella; `sync_skills.py --check` 17/17.
+- Activation is process-boundary bound, not file-bound: the GUI restarted at 20:21 but the backend
+  (`opencode-cli`, PID 27096, started 18:45) still served the old registry, so no config edit or UI action
+  could surface the agents. Ending the backend and relaunching is the required step; the plugin's live
+  config refresh reloads model profiles, not the agent registry created at setup.
+- Still unverified: model-backed delegation. Run `docs/knowledge/AGENT_SMOKE_SET_2026-12-02.md` case 1 in
+  a session created after that restart; pass = routes to `horn-acoustics`, cites KH-018/KH-044 with line
+  locators and refuses 10.7 kHz without a source.
+
 ## 2026-12-03 - woofer-matched directivity: completion pass (score-identity patch, manifests)
 
 - Landed `patch_brief` + `brief_diff` in `hornlab_search/explorer/target_profile.py`, closing the WP2 score-identity gap at module level: the parent brief is cloned, the loader-injected `path` is dropped, and only `target.coverage_profile`, `target.f0_hz`/`f0_v_hz` and `coverage_h_deg`/`coverage_v_deg` may change. `brief_diff` raises if any score-bearing top-level key, any other `target` key, or any envelope key outside the owner size5 block changes; v11+ gets size5, v9/v10 do not. 7 new tests (19 in the module).

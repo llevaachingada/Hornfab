@@ -1,5 +1,21 @@
 # ISSUES
 
+## 2026-12-03 - specialist agents: runtime-only displayName rejection (fixed)
+
+- DONE: the six specialists never registered because each carried `displayName` equal to its own id.
+  The installed runtime aborted the whole project config (`v2 config watcher refresh failed
+  "Error: displayName 'horn-acoustics' conflicts with an agent name"`) and kept the previous roster,
+  while the plugin's `doctor` still reported the file as `ok`. All six `displayName` keys removed;
+  `doctor` exit 0 in both directories and the watcher refresh no longer reports an error.
+- DONE: `tools/agent/ping_agents.py` now asserts that no `displayName` equals an agent id, a built-in
+  role or another agent's label, and a negative probe shows it fires on the exact runtime message
+  (15/15 at the settled tree). This error class is invisible to the schema validator.
+- NOTE (runtime, not a defect): the backend process is long-lived. The desktop GUI can restart while
+  `opencode-cli` (PID 27096, started 18:45, log `oh-my-opencode-slim.20261202T234507-27096.log`) keeps
+  serving sessions created before the config existed, so no UI action can pick up new agents.
+- OPEN: live delegation unverified until a session is created by a backend started after this config;
+  then `docs/knowledge/AGENT_SMOKE_SET_2026-12-02.md` case 1 (route + real locator + abstention).
+
 ## 2026-12-03 - woofer-matched directivity: module complete, installed experiment still blocked
 
 - DONE: WP2 score identity closed at module level (`patch_brief`/`brief_diff`, 19 tests); 18/18 declared onset/plateau alternatives compile and load with the parent objective, weights and grid unchanged; per-cohort refusal ledger added; `MANIFEST.json` pins all 27 artifacts plus the generation/curves/BL hashes. Stable subset 106 passed / 0 failed.

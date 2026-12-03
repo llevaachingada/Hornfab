@@ -82,6 +82,22 @@ BASE_PRESET_ROLES = {
     "designer": ["opencode-go/deepseek-v4.1-flash", "opencode-go/glm-5.3-flash"],
 }
 
+# Names the runtime already owns. A custom agent's `displayName` must not equal any of these:
+# the installed 3.0.8 runtime aborts the whole project config load with
+# "displayName '<id>' conflicts with an agent name" and silently keeps the previous roster,
+# while the plugin's own `doctor` still reports the file as valid (observed 2026-12-03).
+BUILTIN_AGENT_NAMES = [
+    "orchestrator",
+    "oracle",
+    "fixer",
+    "explorer",
+    "librarian",
+    "designer",
+    "council",
+    "observer",
+]
+NATIVE_AGENT_NAMES = ["build", "plan", "general", "compaction", "summary", "title"]
+
 SLIM_CONFIG = REPO / ".opencode" / "oh-my-opencode-slim.json"
 CONTAINER_SLIM_CONFIG = CONTAINER / ".opencode" / "oh-my-opencode-slim.json"
 
@@ -357,6 +373,27 @@ def preset_problems(data: dict) -> list[str]:
     return problems
 
 
+def displayname_problems(data: dict) -> list[str]:
+    """A `displayName` equal to an agent name aborts the runtime config load (not schema-checked)."""
+    agents = data.get("agents")
+    agents = agents if isinstance(agents, dict) else {}
+    taken = set(agents) | set(BUILTIN_AGENT_NAMES) | set(NATIVE_AGENT_NAMES)
+    problems: list[str] = []
+    seen: dict[str, str] = {}
+    for agent_id, spec in agents.items():
+        if not isinstance(spec, dict):
+            continue
+        name = spec.get("displayName")
+        if not isinstance(name, str) or not name:
+            continue
+        if name in taken:
+            problems.append(f"{agent_id}: displayName {name!r} conflicts with an agent name")
+        if name in seen:
+            problems.append(f"{agent_id}: displayName {name!r} duplicates {seen[name]}")
+        seen[name] = agent_id
+    return problems
+
+
 def slim_config_checks(label: str, path: Path) -> None:
     """Static assertions on one specialised effective-config layer."""
     parse_name = f"{label}: slim config parses"
@@ -364,6 +401,7 @@ def slim_config_checks(label: str, path: Path) -> None:
         f"{label}: orchestrator grants no rbassist skill",
         f"{label}: {len(EXPECTED_SPECIALIST_AGENTS)} specialist agents configured",
         f"{label}: active preset keeps base model lists",
+        f"{label}: no displayName shadows an agent name",
     ]
     try:
         data = load_config(path)
@@ -399,6 +437,13 @@ def slim_config_checks(label: str, path: Path) -> None:
         names[2],
         not problems,
         f"{data.get('preset')} unchanged" if not problems else shorten("; ".join(problems)),
+    )
+
+    problems = displayname_problems(data)
+    check(
+        names[3],
+        not problems,
+        "no displayName equals an agent id" if not problems else shorten("; ".join(problems)),
     )
 
 
