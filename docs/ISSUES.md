@@ -1,5 +1,16 @@
 # ISSUES
 
+## 2026-12-03 - horn + woofer integration gaps 1-2 closed
+
+- DONE (integrator, docs): INDEX/CODE_MAP lines for the three hw GUI modules, the five tests and
+  the three lane evidence docs; supersession notice on the 2026-11-30 evidence README; INDEX and
+  `docs/evidence/CATALOG.md` tags corrected. No code or test change.
+- OPEN (unchanged, handoff `HORN_WOOFER_REMAINING_2026-12-02.md`): `docs/favorites/FAVORITES.yaml`
+  and the Explorer asset inventory are uncommitted on other lanes; `NOTES_FOR_SENIOR.md`
+  reconciliation; Directivity tab ~25 s first paint; no LF seat; favourites join 0 installed cases;
+  3D is a rendering not a mount; 37x7 polar contour interpolates; science items including the
+  unauthorized bounded L1 experiment.
+
 ## 2026-12-03 - Design Intelligence DI0 re-verified at HEAD 2e1127e3
 
 - DONE (DI parent): Session 1 was already complete at `ad04c510`; re-ran gate G0 at the moved HEAD ->

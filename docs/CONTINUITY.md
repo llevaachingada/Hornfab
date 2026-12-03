@@ -1,5 +1,25 @@
 # CONTINUITY
 
+## 2026-12-03 - horn + woofer integration gaps 1-2: registries and supersession notice
+
+- `docs/INDEX.md` and `docs/CODE_MAP.md` now register `gui/data_hw_design.py`,
+  `gui/data_hw_study.py`, `gui/data_hw_calibration.py`, the five hermetic tests
+  (`tests/system/test_gui_hw_{assembly,calibration,study}.py`, `test_calibration_scenarios.py`,
+  `test_crossover_metrics.py`) and
+  `docs/evidence/horn_woofer_correction_2026-12-01/{API_lane_a,API_lane_b,LANE_C_GEOMETRY_AUDIT}.md`;
+  INDEX also links the closeout and the remaining-work handoff.
+- `docs/evidence/horn_woofer_system_2026-11-30/README.md` gained a top-of-file **SUPERSEDED**
+  notice (0.376672 dB is the null-masked diagnostic; raw 21.763746 dB; all three cases
+  `admissible_rows: []` / `winner: null`) pointing at the closeout and lane contracts. The
+  historical body is unedited. The INDEX tag and the `docs/evidence/CATALOG.md` line were
+  corrected from current to superseded.
+- Docs-only: no code, config, schema, test or frozen-contract change, so no test run is implied
+  (no test validates these registries). `git diff --stat` for the four files: 30 insertions(+),
+  2 deletions(-).
+- Still open from `HORN_WOOFER_REMAINING_2026-12-02.md`: FAVORITES/Explorer inventory merge
+  (other-lane uncommitted), `NOTES_FOR_SENIOR.md` reconciliation, the five product issues and the
+  six science items.
+
 ## 2026-12-03 - DI Session 1 re-verification at HEAD 2e1127e3 (no code change)
 
 - The Session 1 prompt was re-issued after DI0 had landed. Session 1 was already complete and pushed

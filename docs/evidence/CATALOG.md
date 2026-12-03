@@ -23,7 +23,7 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 ## Horn + woofer system
 
-- [docs/evidence/horn_woofer_system_2026-11-30/](horn_woofer_system_2026-11-30) — 2026-11-30 — research-mode workflow: calibration adapter (quality `APPROXIMATION`, no compression-driver motor model), two staged `StagePlanV1` assemblies, crossover study on recorded two-channel cases; no solve, no GPU.
+- [docs/evidence/horn_woofer_system_2026-11-30/](horn_woofer_system_2026-11-30) — 2026-11-30 — research-mode workflow: calibration adapter (quality `APPROXIMATION`, no compression-driver motor model), two staged `StagePlanV1` assemblies, crossover study on recorded two-channel cases; no solve, no GPU. **Superseded** by [`horn_woofer_correction_2026-12-01/`](horn_woofer_correction_2026-12-01/) and `docs/handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md` (the v1 0.377 dB headline is null-masked; raw is 21.76 dB).
 
 ## CD backbone
 
