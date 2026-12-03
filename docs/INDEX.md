@@ -3,6 +3,7 @@
 [Product-size campaign policy](knowledge/SIZE_POLICY.md) - **CURRENT**: mandatory size5 launch policy and exceptions.
 
 [Six-hour discovery campaign](evidence/sixh_night_2026-12-02/README.md) - 2026-12-03 executed night (304 min, 33 jobs): FAV008 widened-box extension 4.5536 -> 3.6176 with verified design `099892745abd`, R-OSSE width-only 371->400 -> 5.6737 with the 1.3-1.6 kHz narrowing unchanged, RX V5 -> 9.3037 via shoulder relief; Home12/10 QD pilot and BO stayed held. **CURRENT**.
+[FAV008 roll v3 low-side arm](evidence/fav008_v3_2026-12-03/README.md) - 2026-12-03 predeclared falsifier (60 valid, 2566 s): opening `g_rho_v_mm` [12,28]->[6,28] on `fav008_roll_v3` produced no design below 13.2 mm and no J gain (best = seed 3.61756); `g_rho_v_mm` is the mouth-side V rim rollover radius; kernel floor rho_v > 3.0. **CURRENT**.
 
 [Targeted repository hardening](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) - historical audit and proposed implementation order. **REFERENCE**. Current patch: [CONTINUITY](CONTINUITY.md), [ISSUES](ISSUES.md); [BO geometry preflight](TOOLS.md#bo-identity-encoding-and-metric-bo). **CURRENT**.
 

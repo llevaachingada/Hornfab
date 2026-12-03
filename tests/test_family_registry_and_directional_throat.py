@@ -13,6 +13,7 @@ from hornlab_search.design.generators import directional_throat_family as F
 from hornlab_search.design.generators import _directional_throat_v1 as K
 from hornlab_search.design.generators import fav008_roll_family as FAV1
 from hornlab_search.design.generators import fav008_roll_v2_family as FAV2
+from hornlab_search.design.generators import fav008_roll_v3_family as FAV3
 from hornlab_search.design.generators import grid as grid_mod
 from hornlab_search.design.generators.registry import GeneratorError
 from hornlab_search.design.space import Bound
@@ -34,14 +35,14 @@ def test_registry_preserves_each_sites_historical_list_and_appends_new_families(
     g = _names(reg.grid_families())
     assert g == PRE[:6] + ["rolled_terminal_family"] + PRE[6:] + ["record_body", "directional_throat_family",
                                                                    "sculpted_rosse_throat_family",
-                                                                   "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family", "fav008_roll_v2_family"]
+                                                                   "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family", "fav008_roll_v2_family", "fav008_roll_v3_family"]
     assert _names(reg.mesh_build_families()) == PRE + ["record_body", "directional_throat_family",
-                                                       "sculpted_rosse_throat_family", "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family", "fav008_roll_v2_family"]
+                                                       "sculpted_rosse_throat_family", "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family", "fav008_roll_v2_family", "fav008_roll_v3_family"]
     assert _names(reg.generated_space_families()) == PRE + ["crowe_hv_area_aspect_v1", "record_body",
                                                              "directional_throat_family", "sculpted_rosse_throat_family",
-                                                             "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family", "fav008_roll_v2_family"]
+                                                             "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family", "fav008_roll_v2_family", "fav008_roll_v3_family"]
     assert _names(reg.generated_knobs_families()) == PRE + ["directional_throat_family", "sculpted_rosse_throat_family",
-                                                            "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family", "fav008_roll_v2_family"]
+                                                            "directional_throat_v2_family", "fav008_roll_family", "directional_throat_v3_family", "directional_throat_v4_family", "directional_throat_v5_family", "directional_parent_family", "directional_throat_v5g_family", "sculpted_rosse_dir_v2_family", "sculpted_rosse_dir_v2f_family", "sculpted_rosse_dir_v2p_family", "sculpted_rosse_dir_v2p_throat_family", "sculpted_rosse_dir_v2p_midbody_family", "sculpted_rosse_dir_v2p_entry_family", "directional_throat_v5gd_family", "directional_parent_v4_family", "fav008_roll_v2_family", "fav008_roll_v3_family"]
 
 
 def test_no_inline_family_tuple_left_at_dispatch_sites():
@@ -118,6 +119,7 @@ FAV008_BEST_KNOBS = {
     "g_v_angle_deg": 49.0858925875, "g_v_entry_frac": 0.3738810111,
 }
 FAV008_V1_DIGEST = "9094e3db6404bfa33713273f4ed88a512ed123f047fce262a98a67402b04a668"
+FAV008_V2_DIGEST = "3afbe434b30b2cc9b3616fd432c4fd0896bb79b6289b9811cdbb028685f40e5b"
 
 
 def _fav008_spec(family):
@@ -195,5 +197,84 @@ def test_fav008_roll_v2_refuses_above_the_widened_cap_and_v1_keeps_its_own():
 
 def test_fav008_roll_v1_implementation_digest_pin_unchanged():
     assert FAV1.implementation_digest() == FAV008_V1_DIGEST
-    assert len(FAV2.implementation_digest()) == 64
-    assert FAV2.implementation_digest() != FAV008_V1_DIGEST
+    assert FAV2.implementation_digest() == FAV008_V2_DIGEST
+    assert len(FAV3.implementation_digest()) == 64
+    assert FAV3.implementation_digest() not in (FAV008_V1_DIGEST, FAV008_V2_DIGEST)
+
+
+# --- fav008 roll v3: low-side extension of the v2 box (2026-12-03) -----------------------------
+# Same unchanged kernel and the same digest input set as v2; exactly two floors move
+# (g_rho_v_mm 12 -> 6, g_join_h_mm 165 -> 150). CPU construction only: no mesh, no solver.
+def test_fav008_roll_v3_is_registered_and_lowers_only_two_box_floors():
+    for site in (reg.grid_families(), reg.mesh_build_families(),
+                 reg.generated_space_families(), reg.generated_knobs_families()):
+        assert "fav008_roll_v3_family" in _names(site)
+    assert "fav008_roll_v3_family" not in _names(reg.bo_surface_families())
+    assert len({FAV1.KIND, FAV2.KIND, FAV3.KIND}) == 3
+    assert len({FAV1.SCHEMA, FAV2.SCHEMA, FAV3.SCHEMA}) == 3
+    assert FAV3.is_family_spec({"rows": {"type": FAV3.KIND}})
+    assert not FAV3.is_family_spec({"rows": {"type": FAV2.KIND}})
+    assert not FAV2.is_family_spec({"rows": {"type": FAV3.KIND}})
+    lowered = {"g_rho_v_mm": 6.0, "g_join_h_mm": 150.0}
+    assert set(FAV3.KNOBS) == set(FAV2.KNOBS) == set(FAV008_BEST_KNOBS)
+    for knob, (lo, hi) in FAV3.KNOBS.items():
+        assert hi == FAV2.KNOBS[knob][1], knob
+        assert lo == lowered.get(knob, FAV2.KNOBS[knob][0]), knob
+        assert lo <= FAV2.KNOBS[knob][0], knob
+    assert {k for k in FAV3.KNOBS if FAV3.KNOBS[k][0] != FAV2.KNOBS[k][0]} == set(lowered)
+
+
+def test_fav008_roll_v3_geometry_is_bit_identical_to_v2_at_shared_knobs():
+    blocks = {family: grid_mod.design_params(_fav008_spec(family), FAV008_BEST_KNOBS, BRIEF)["grid"]
+              for family in (FAV2, FAV3)}
+    assert blocks[FAV2]["rows"]["implementation_sha256"] != blocks[FAV3]["rows"]["implementation_sha256"]
+    r2 = FAV2.resolve_grid(blocks[FAV2], BRIEF)
+    r3 = FAV3.resolve_grid(blocks[FAV3], BRIEF)
+    assert r2["meta"]["record_digest"] == r3["meta"]["record_digest"]
+    np.testing.assert_array_equal(r2["inner_points"], r3["inner_points"])
+    np.testing.assert_array_equal(r2["outer_points"], r3["outer_points"])
+    for key in ("throat_radius_mm", "mouth_w_mm", "mouth_h_mm", "x_span_mm",
+                "sampled_clearance_mm", "size_policy"):
+        assert r2["meta"][key] == r3["meta"][key], key
+    _, meta = grid_mod.rows_grid_points(blocks[FAV3], blocks[FAV3]["knobs"], BRIEF)
+    assert meta["record_digest"] == r2["meta"]["record_digest"]
+
+
+def test_fav008_roll_v3_admits_the_low_corner_it_declares():
+    """The declared corner (rho_v 6, join_h 150, joins at their own lows) must construct."""
+    low = {**FAV008_BEST_KNOBS, "g_rho_v_mm": 6.0, "g_join_h_mm": 150.0,
+           "g_join_v_mm": 245.0, "g_join_d_mm": 230.0}
+    r = FAV3.resolve_grid(_fav008_block(FAV3, low), BRIEF)
+    meta = r["meta"]
+    limit = 2.0 * 3.0 + grid_mod.SELF_APPROACH_MARGIN_MM
+    assert meta["sampled_clearance_mm"] >= limit
+    assert 8.0 <= meta["sampled_clearance_mm"] < 9.0  # measured 8.760: the tightest legal corner
+    assert abs(meta["mouth_w_mm"] - 500.0) < 0.1 and abs(meta["mouth_h_mm"] - 390.0) < 0.1
+    assert 250.0 < meta["x_span_mm"] < 260.0  # measured 255.0 mm, inside the 300 mm brief depth
+
+
+def test_fav008_roll_v3_refuses_below_the_new_floors_and_v2_keeps_its_own():
+    for knobs in ({**FAV008_BEST_KNOBS, "g_rho_v_mm": 5.9}, {**FAV008_BEST_KNOBS, "g_join_h_mm": 149.9}):
+        with pytest.raises(GeneratorError, match="invalid fav008 roll knobs"):
+            FAV3.validate_grid_params(_fav008_block(FAV3, knobs))
+    with pytest.raises(GeneratorError, match="invalid fav008 roll knobs"):
+        FAV2.validate_grid_params(_fav008_block(FAV2, {**FAV008_BEST_KNOBS, "g_rho_v_mm": 11.9}))
+    # ... and the same values are accepted by the family that declares them.
+    FAV3.validate_grid_params(_fav008_block(FAV3, {**FAV008_BEST_KNOBS, "g_rho_v_mm": 6.0,
+                                                  "g_join_h_mm": 150.0}))
+    FAV2.validate_grid_params(_fav008_block(FAV2, {**FAV008_BEST_KNOBS, "g_rho_v_mm": 12.0,
+                                                   "g_join_h_mm": 165.0}))
+    for knob, lo in (("g_rho_v_mm", 5.9), ("g_join_h_mm", 149.9)):
+        bad = {k: Bound(lo=lv, hi=hv) for k, (lv, hv) in FAV3.KNOBS.items()}
+        bad[knob] = Bound(lo=lo, hi=FAV3.KNOBS[knob][1])
+        with pytest.raises(GeneratorError, match=f"invalid bound {knob}"):
+            FAV3.validate_search_config(_fav008_spec(FAV3), FAV008_BEST_KNOBS, bad, BRIEF)
+
+
+def test_fav008_roll_v3_refuses_a_v2_recipe_and_a_v3_recipe_carrying_v2s_digest():
+    with pytest.raises(GeneratorError, match="invalid fav008 roll recipe"):
+        FAV3.validate_grid_params(_fav008_block(FAV2, FAV008_BEST_KNOBS))
+    stale = _fav008_block(FAV3, FAV008_BEST_KNOBS)
+    stale["rows"]["implementation_sha256"] = FAV008_V2_DIGEST
+    with pytest.raises(GeneratorError, match="fav008 roll recipe digest mismatch"):
+        FAV3.validate_grid_params(stale)

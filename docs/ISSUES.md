@@ -1,5 +1,18 @@
 # ISSUES
 
+## 2026-12-03 (late) - FAV008 v3 low-side arm null; tooling items from the continuation
+
+- DONE: `fav008_roll_v3_family` registered (bounds rho_v [6,28], join_h [150,215]; v1/v2 unchanged);
+  v1=v2=v3 parity; 16 tests passed; single bounded arm `fav008_v3_low_side` (60 valid, 2566 s) no
+  gain, best = seed 3.61756, no design below 13.2 mm rho_v. The earlier "binding low-side rho_v wall"
+  reading is superseded (see N9 -> N10).
+- OPEN: `fav008_roll_v1` has no FAMILY_LAWS card and KH-033 carries no knob-range table; `g_rho_v_mm`
+  floor is only the shared `2t+2 = 8 mm` self-approach rule + `lame_shell` sampled checks, with shell
+  `global_self_intersection` NOT_CHECKED - owner/science lane to confirm any manufacturing floor.
+- OPEN (from NOTES_FOR_SENIOR 2026-12-03): `verify` rejects `--size-policy-exception`; resumed-run
+  `strict_draw_cap` 108-vs-120-row accounting; `HORNLAB_GPU_LOCK=refuse` not exported by the night
+  infrastructure (ran at `warn`). No GPU solve ran concurrently in either case.
+- OPEN (unchanged): Home12/Home10 QD pilot HELD; BoTorch/TuRBO closed; paused BO night not released.
 ## 2026-12-03 - Six-hour campaign: FAV008 bound wall resolved, three tool items open
 
 - DONE: FAV008's 4.5536 was a search-domain artefact, not an acoustic limit. `fav008_roll_v2_family`

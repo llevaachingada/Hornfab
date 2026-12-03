@@ -2470,3 +2470,31 @@ Owner decision needed: no (optional Explorer-lane API improvement).
   digest `3afbe434...`, v1 digest `9094e3db...` pinned, not BO-admitted) is untracked and uncommitted.
   Evidence: `docs/evidence/sixh_night_2026-12-02/README.md`. No queue YAML committed; the night file
   is local (`runs/nights/horn6h_2026-12-02.yaml`).
+
+
+## 2026-12-03 (continuation: FAV008 v3 low-side arm; commit/push)
+
+- Grounding check after invoking `hornlab-typology-research`: a **bounds tweak to an EXISTING
+  typology** needs no dossier. `fav008_roll_v2_family` / `fav008_roll_v3_family` add no new typology,
+  no new name, no shape-law or knob-name change; `_fav008_roll_v1.py` is untouched. The family has no
+  published reference (KH-033: no typology card, no source, no acoustic authority) and **no dossier
+  exists in `docs/research/typologies/`**, so there are no documented knob ranges to re-check against.
+  The range extension is instead validated empirically: kernel guard scan (floor `rho_v > 3.0`),
+  self-approach scan (min 8.539 mm vs 8.0 mm guard, 240/240 feasible), v1=v2=v3 record-digest parity,
+  offline tests, `shape_check`, `campaign_size_policy`, and one bounded GPU arm which returned a null
+  result. Both modules are labelled research adapters; nothing ships under a new name and no acoustic
+  claim is attached (R9). `docs/evidence/fav008_v3_2026-12-03/README.md`.
+- GPU hygiene correction (honest): neither `queue.ps1`, `launch_detached.ps1`, nor
+  `run_campaign_night.py` exports `HORNLAB_GPU_LOCK=refuse`, and I did not set it for the
+  `horn6h_2026-12-02` or `fav008_v3_2026-12-03` nights, so the lock ran at its `warn` default. What
+  actually protected the single-GPU invariant was: locks verified free before launch,
+  `tools/night_status.py` re-check, one detached controller at a time, strictly sequential jobs inside
+  `run_campaign_night.py`, `gpu-clean` pre/post per job, and no other GPU work launched concurrently.
+  Future nights should add `-ScriptArgs` env or a per-job `env: {HORNLAB_GPU_LOCK: refuse}`.
+- `fav008_roll_v1` has no FAMILY_LAWS section and KH-033 has no knob-range table; `g_rho_v_mm`'s
+  physical identity (mouth-side V rim rollover radius) was read from `_fav008_roll_v1.py:40,44`, and
+  the only numeric floor is the shared `2t+2 = 8 mm` self-approach rule (`grid.py:680-695`) plus the
+  `lame_shell` sampled-Jacobian checks; shell `global_self_intersection` is NOT_CHECKED.
+- N10 recorded: opening `g_rho_v_mm` [12,28] -> [6,28] on `fav008_roll_v3` produced no design below
+  13.2 mm and no J gain (60 valid, sigma 0.10, seeded at the v2 plateau); the earlier 3/6 pin at the
+  12 mm wall was a small-sample artefact, not a binding optimum.

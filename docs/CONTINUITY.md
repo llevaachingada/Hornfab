@@ -1,5 +1,36 @@
 # CONTINUITY
 
+## 2026-12-03 (late) - FAV008 v3 low-side arm: null result; v3 module committed
+
+- `hornlab_search/design/generators/fav008_roll_v3_family.py` (NEW, registered, kernel
+  `_fav008_roll_v1.py` untouched, own digest `63e62cdc...`, not BO-admitted; v1 `9094e3db...`, v2
+  `3afbe434...` unchanged; v1=v2=v3 record-digest parity at shared knobs) widens only two low bounds:
+  `g_rho_v_mm` [6,28] and `g_join_h_mm` [150,215]. `fav008_roll_v2_family` stays at .62/.62/.55.
+- Geometry admissibility measured before launch (CPU): `g_rho_v_mm` is the **mouth-side V rim rollover
+  radius** (`_fav008_roll_v1.py:40,44`), not a throat entry; throat fixed r=18 mm/2 deg; kernel floor
+  `rho_v > 3.0` (3.0 refused); only numeric guard is shared `2t+2 = 8.0 mm` self-approach
+  (`grid.py:680-695`); 240/240 box draws feasible, tight tail 8.539 mm; tight corners mesh
+  (5585/5913 DOF, 500x390x260 mm); shell `global_self_intersection` NOT_CHECKED. Seed 5536 DOF,
+  500x390x287 mm, `shape_check` ok; size-policy admitted (same `a674ef42...`).
+- Grounding determination (`hornlab-typology-research`): a bounds tweak to an EXISTING typology needs
+  no dossier; no FAV008 typology card/source/dossier exists (KH-033) so no published-range check is
+  possible; empirical validation substitutes; no new name, no shape-law change, no acoustic claim.
+- Arm `fav008_v3_2026-12-03` (`fav008_v3_low_side`, `runs/nights/fav008_v3_2026-12-03.yaml`,
+  log `runs/nights/queue_fav008_v3_2026-12-03.log`, seed = v2 cont2 best, CMA sigma 0.10 popsize 10,
+  seed 91356, 60 valid, `resample_strict`, watchdog no_gain/stall 0 refusal 0.60 min_attempts 50, pin
+  detection ON, timeout 3600, max_attempts 240): **60/60 valid, 2566 s, no gain, best = seed
+  3.61756**; top-6 `g_rho_v_mm` 13.20/13.18/15.16/15.87/14.30/13.94 - **no design below 13.2 mm**, so
+  the earlier 3/6 pin at the 12 mm wall did not replicate; N10 (see
+  `docs/evidence/sixh_night_2026-12-02/README.md`); predeclaration + result in
+  `docs/evidence/fav008_v3_2026-12-03/README.md`.
+- Validation: `pytest tests/test_family_registry_and_directional_throat.py -o addopts="" -q` -> 16
+  passed; `tests/test_campaign_size_policy.py ...` -> 71 passed 1 deselected; `shape_check`;
+  `campaign_size_policy` exit 0; night `--dry-run` exit 0. No tolerance/test weakened.
+- Honesty corrections in `NOTES_FOR_SENIOR.md` (this date): (i) my earlier reading that the v3 arm
+  was justified by a binding low-side wall is refuted by this arm; (ii) `HORNLAB_GPU_LOCK=refuse` was
+  **not** set for either night - lock was at `warn`, protection came from free locks, sequential
+  jobs, `gpu-clean`, no concurrent GPU work; (iii) `fav008_roll_v1` has no FAMILY_LAWS section or
+  knob-range table.
 ## 2026-12-03 - Six-hour discovery night executed; FAV008 roll v2 bound extension
 
 - Campaign: `runs/nights/horn6h_2026-12-02.yaml` (local, not committed), 33 jobs, 20:45 -> 01:49

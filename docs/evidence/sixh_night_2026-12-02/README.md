@@ -219,10 +219,14 @@ without the flag under a new id.
 - **N8** BoTorch/TuRBO stayed closed: no size5 total-J cohort reaches the ≥100 usable rows parity
   floor for the new identities, and no approved interpreter has BoTorch *and* `ribs`. The paused BO
   night was not released.
-- **N9** The widened FAV008 box now has a *second* wall on the low side: at the plateau the top-6
-  designs sit at 11–35 % of `g_rho_v_mm` [12, 28] and the second continuation was stopped with
-  3/6 at the low limit. Any further gain needs `g_rho_v_mm` < 12 (a v3 module), not more entry/exit
-  freedom.
+- **N9** (superseded by N10) The widened box appeared to have a second wall on the low side: the
+  second continuation was stopped with 3/6 of its top 6 at `g_rho_v_mm` [12, 28]. That appearance did
+  not survive the follow-up arm.
+- **N10** Opening `g_rho_v_mm` to [6, 28] (`fav008_roll_v3`, 60 valid, sigma 0.10, seeded at the
+  plateau) produced **no design below 13.2 mm** and no J gain (best = seed 3.61756). The earlier
+  low-wall pin was a 6-sample artefact, and the v2/cont plateau is a genuine local optimum rather than
+  a bound artefact. Designs at 6-12 mm are geometrically admissible (kernel floor `rho_v > 3.0`) but
+  the objective does not want them. Evidence: `docs/evidence/fav008_v3_2026-12-03/README.md`.
 
 ## Candidates for printing / next verification (evidence-bounded)
 
@@ -249,7 +253,15 @@ without the flag under a new id.
 - The low side is binding: `g_rho_v_mm` [12, 28] hit its low wall in the second continuation
   (3/6 of the top 6), and `g_join_h_mm` sits at 0.20–0.36. A future **v3** extension should lower
   `g_rho_v_mm` (and possibly `g_join_h_mm`) under the same versioned-module + parity-test discipline;
-  this was deliberately not attempted tonight.
+  this was not attempted in the six-hour block.
+- Correction recorded before the v3 arm: `g_rho_v_mm` is the **mouth-side V rim rollover (return)
+  radius** (`_fav008_roll_v1.py:40,44`), not a throat entry dimension — the throat is the fixed
+  r=18 mm source (`:31,34`), and "entry" in the family KNOBS is a naming artefact. Reducing it
+  steepens the V body and is therefore expected to **widen** an already-too-wide V corridor
+  (V 62/59 deg at 1.37/1.76 kHz against the 45-55 corridor), so the low-side pin is more plausibly a
+  constancy/flatness trade than a coverage gain. The v3 arm runs as a predeclared *falsifier*; a 6 mm
+  concave lip with a 3 mm wall offset is 2x the kernel floor (rho_v > 3.0 refused, measured) and gives
+  an outer bead radius of exactly 3.0 mm — sharp, with no acoustic claim attached.
 - R-OSSE and V5 remain 8 kHz-limited in the grid they were given; any 10.7–16 kHz claim needs a wider
   verify band and the source-model caveats recorded in the KH-024/025 lane.
 

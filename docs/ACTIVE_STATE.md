@@ -22,6 +22,7 @@ git log --oneline -5; git status --porcelain
   `Hrns/.opencode/opencode.jsonc` — see `docs/guides/AGENT_BOOTSTRAP_CONTAINER.md`.
 - Current routing: `AGENTS.md`, `docs/START_HERE.md`, `docs/INDEX.md`.
 
+- **FAV008 v3 low-side arm (2026-12-03):** `fav008_roll_v3_family` registered; `fav008_v3_low_side` 60 valid no gain; `docs/evidence/fav008_v3_2026-12-03/README.md`.
 ## Latest proposed work (2026-12-02 evening / 2026-12-03 UTC)
 - [Design Intelligence specification](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) + [execution package](plan/design_intelligence_2026-12-02/README.md): DI0-DI3 first, all gates pending; CPU only. Latest reconciliation at cf9c3405.
 - [Six-hour discovery night](handoffs/HORN_SIX_HOUR_DISCOVERY_NIGHT_2026-12-02.md): proposed bounded campaign, not live or launched. Recheck locks, existing holds and preflight before execution. GPU/CPU both free at inspection.
