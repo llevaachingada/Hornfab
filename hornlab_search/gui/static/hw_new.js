@@ -523,6 +523,11 @@ export async function viewHwNew(root, query = "") {
     mode: "guided",
     step: Math.min(4, Math.max(1, Math.trunc(Number(q.get("step")) || 1))),
     assetId: String(q.get("asset") || ""),
+    // Exact deep link from a native Elites / Favorites / run card: ?design=<hash>&run=<id>.
+    // Resolved by exact design_hash (and the run id when given), never by recency or a favorite.
+    design: String(q.get("design") || ""),
+    runId: String(q.get("run") || ""),
+    linkStatus: null,
     drivers: new Set(wantedDrivers.filter(id => knownDrivers.has(id))),
     spec: baseSpec ? JSON.parse(JSON.stringify(baseSpec)) : null,
     baseJson: baseSpec ? JSON.stringify(baseSpec) : null,
@@ -555,9 +560,80 @@ export async function viewHwNew(root, query = "") {
   const selectedAsset = () => assets.find(a => a.asset_id === state.assetId) || null;
   const driverIds = () => drivers.filter(d => state.drivers.has(d.driver_id)).map(d => d.driver_id);
 
+  /** Run id labels of one asset row (the API sends strings; objects are tolerated). */
+  const runIdOf = r => String(r).replace(/^runs[\\/]/, "").trim();
+  const runsOf = a => (Array.isArray(a && a.runs) ? a.runs : [])
+    .map(r => typeof r === "string" ? r : (r && (r.run_id || r.id || r.label)) || "")
+    .filter(Boolean).map(runIdOf);
+
+  /**
+   * Resolve ?design=<hash>&run=<id> against the loaded asset rows. Exactly one asset must carry
+   * that design_hash (and the run id when supplied). Zero or several matches leave the picker
+   * unselected and set a specific status — the newest run or an arbitrary favorite is never
+   * substituted for an exact identity.
+   */
+  function resolveExact() {
+    if (!state.design) { state.linkStatus = null; return; }
+    const byHash = assets.filter(a => String((a && a.design_hash) || "") === state.design);
+    if (!byHash.length) {
+      state.linkStatus = { status: "missing", count: 0 };
+      state.assetId = "";
+      return;
+    }
+    const wantedRun = runIdOf(state.runId);
+    const matches = wantedRun ? byHash.filter(a => runsOf(a).includes(wantedRun)) : byHash;
+    if (!matches.length) {
+      state.linkStatus = { status: "run-missing", count: byHash.length };
+      state.assetId = "";
+      return;
+    }
+    if (matches.length > 1) {
+      state.linkStatus = { status: "ambiguous", rows: matches.map(a => a.asset_id) };
+      state.assetId = "";
+      return;
+    }
+    state.linkStatus = { status: "ok", asset: matches[0].asset_id };
+    state.assetId = matches[0].asset_id;
+  }
+  resolveExact();
+
+  function exactStatusHtml() {
+    const st = state.linkStatus;
+    if (!st || st.status === "ok") return "";
+    if (st.status === "missing") {
+      return `<div class="alert warn" role="alert" data-hw-new-exact="missing"><b>Exact asset not
+        found.</b> No saved horn in the loaded ${state.assetsFull ? "newest 200" : "first 40"} run dirs
+        has design hash <code>${esc(state.design)}</code>${state.runId ? ` with run
+        <code>${esc(state.runId)}</code>` : ""}. The picker stays unselected; nothing newer or
+        arbitrary was chosen.${state.assetsFull ? "" : ` Use “Load all saved horns (slower)” in step 1
+        to search the full inventory.`}</div>`;
+    }
+    if (st.status === "run-missing") {
+      return `<div class="alert warn" role="alert" data-hw-new-exact="run-missing"><b>Exact asset not
+        found.</b> Design hash <code>${esc(state.design)}</code> exists, but none of its
+        ${esc(st.count)} asset row${st.count === 1 ? "" : "s"} records run id
+        <code>${esc(state.runId)}</code>. The picker stays unselected rather than falling back to
+        another run.</div>`;
+    }
+    return `<div class="alert warn" role="alert" data-hw-new-exact="ambiguous"><b>Ambiguous exact
+      asset.</b> ${esc((st.rows || []).length)} saved assets share design hash
+      <code>${esc(state.design)}</code>${state.runId ? ` and run <code>${esc(state.runId)}</code>` : ""}
+      (${esc((st.rows || []).join(", "))}). The picker stays unselected; choose one explicitly.</div>`;
+  }
+
+  function exactMatchHtml(a) {
+    if (!a || !state.linkStatus || state.linkStatus.status !== "ok") return "";
+    if (state.linkStatus.asset !== a.asset_id) return "";
+    return `<div class="alert info" role="status" data-hw-new-exact="ok">
+      <b>Exact linked asset.</b> design hash <span class="mono">${esc(state.design)}</span>${
+        state.runId ? ` · run <span class="mono">${esc(state.runId)}</span>` : ""}
+      · full-domain mesh <b>${a.full_domain_mesh ? "recorded" : "not recorded"}</b>
+      · band ${bandLabel(a)}.</div>`;
+  }
+
   function selectedSummaryHtml() {
     const sel = selectedAsset();
-    if (sel) return assetSummaryHtml(sel);
+    if (sel) return exactMatchHtml(sel) + assetSummaryHtml(sel);
     if (state.assetId) {
       return `<p class="hint" role="status"><span class="warn-text">Selected asset
         <code>${esc(state.assetId)}</code> is not in the loaded
@@ -571,6 +647,9 @@ export async function viewHwNew(root, query = "") {
     const p = new URLSearchParams();
     p.set("step", String(state.step));
     if (state.assetId) p.set("asset", state.assetId);
+    // Provenance of an exact deep link survives every step and a back-navigation.
+    if (state.design) p.set("design", state.design);
+    if (state.runId) p.set("run", state.runId);
     const ids = driverIds();
     if (ids.length) p.set("drivers", ids.join(","));
     writeRoute(ROUTE_NEW, p);
@@ -592,6 +671,7 @@ export async function viewHwNew(root, query = "") {
     <p class="lede" style="max-width:76ch;margin:0">Design a two-way: a saved horn over a vented woofer.
       Steps 1–3 set the horn, drivers and box; step 4 runs the fast CPU screen. Nothing is solved here.</p>
     <div id="hwn-stepper">${stepperHtml(state.step)}</div>
+    <div id="hwn-exact-status"></div>
     <div id="hwn-asset-missing"></div>
     ${droppedDrivers.length ? `<div class="alert warn" role="status">Ignored driver id(s) not in the
       catalog: ${esc(droppedDrivers.join(", "))}.</div>` : ""}
@@ -601,6 +681,11 @@ export async function viewHwNew(root, query = "") {
 
   const stepBody = root.querySelector("#hwn-step-body");
   const stepper = root.querySelector("#hwn-stepper");
+  const exactStatusHost = root.querySelector("#hwn-exact-status");
+  function renderExactStatus() {
+    if (exactStatusHost) exactStatusHost.innerHTML = exactStatusHtml();
+  }
+  renderExactStatus();
 
   function updateAssetLoadUi() {
     const sel = selectedAsset();
@@ -653,6 +738,9 @@ export async function viewHwNew(root, query = "") {
     assets = Array.isArray(data.assets) ? data.assets : assets;
     state.assetsFull = true;
     state.assetsError = null;
+    // The full inventory may now contain the exact linked design; re-resolve before painting.
+    resolveExact();
+    renderExactStatus();
     if (state.step === 1) {
       renderStep1();
       const q = stepBody.querySelector("#hwn-asset-q");
@@ -824,6 +912,15 @@ export async function viewHwNew(root, query = "") {
     grid.addEventListener("change", e => {
       if (!e.target || e.target.name !== "hwn-asset") return;
       state.assetId = String(e.target.value || "");
+      // A manual pick that is not the linked asset replaces the deep-link provenance; keeping a
+      // stale design/run in the URL would claim an identity this draft no longer has.
+      const picked = selectedAsset();
+      if (state.design && (!picked || String(picked.design_hash || "") !== state.design)) {
+        state.design = "";
+        state.runId = "";
+        state.linkStatus = null;
+        renderExactStatus();
+      }
       syncUrl();
       grid.querySelectorAll(".hwn-asset").forEach(el => {
         el.classList.toggle("is-picked", el.dataset.asset === state.assetId);

@@ -403,7 +403,7 @@ export async function viewHwScreens(root, query = "") {
         ? `${count} driver${count === 1 ? "" : "s"} · ${names[0]}${names.length > 1 ? ` +${names.length - 1}` : ""}`
         : "–";
       const driverTitle = names.length ? names.join(", ") : "";
-      const claimChip = `<span class="pill" title="${esc(s.claim || "")}">heuristic · no winner</span>`;
+      const claimChip = `<span class="pill" title="${esc(s.claim || "magnitude-only CPU screen; not an installed ranking")}">magnitude-only · cheap · no winner</span>`;
       const openLink = `<a class="hw-open" href="${href}" title="Open study ${esc(s.study_id)}">${esc(s.study_id)} →</a>`;
       const hornHtml = `<b>${esc(horn.brief_id || "–")}</b><br><span class="mono" title="${esc(hash)}">${esc(hash8)}</span>${horn.quality ? ` <span class="pill">${esc(horn.quality)}</span>` : ""}`;
       const row = `<tr class="clickable" data-id="${esc(s.study_id)}" tabindex="0">
@@ -441,9 +441,10 @@ export async function viewHwScreens(root, query = "") {
       id: data.store,
       pills,
     })}
-    <p class="lede" style="max-width:76ch">Step 4 (Screen) of the system story: the fast CPU screen
-      narrows a horn + driver set to a shortlist and never names a single winner; the numbers are
-      estimates, not results.</p>
+    <p class="lede" style="max-width:76ch">Screening (step 4 of the system story): a fast, <b>cheap
+      CPU screen</b> that narrows a horn + driver set to a shortlist. Every number here is
+      <b>magnitude-only</b> — no phase or delay claims — and an estimate, not an installed result. A
+      screen never ranks installed systems and never names a single winner.</p>
     ${errors.map(e => `<div class="alert warn" role="alert"><b>Unreadable study file:</b>
       <code style="overflow-wrap:anywhere">${esc(e.path)}</code> — ${esc(e.error)}</div>`).join("")}
     ${studies.length ? `<div class="tbl-scroll hw-table-view" id="hw-screens-scroll">
@@ -553,6 +554,7 @@ export async function viewHwScreen(root, studyId, query = "") {
   const pills = [
     `<span class="pill" title="${esc(fidelityTitle)}">SCREEN_MAGNITUDE</span>`,
     `<span class="pill">no phase/delay claims</span>`,
+    `<span class="pill" title="A cheap CPU screen over magnitude data. It never implies an installed or full-system ranking.">cheap CPU screen · not an installed ranking</span>`,
     `<span class="pill" title="${esc(panelApplied)}">panel-fit applied (demo transducer dims)</span>`,
   ].join("");
 
@@ -565,6 +567,10 @@ export async function viewHwScreen(root, studyId, query = "") {
         <span class="mono" style="text-transform:none;letter-spacing:0.04em">${esc(d.study_id || sid)}</span></div>
       <h2>${esc(title)}</h2>
       <p class="mono muted" style="font-size:0.78rem;overflow-wrap:anywhere">${brk(d.dir || "")}</p>
+      <p class="hint" role="status" data-hw-screen-identity>Asset identity: brief
+        <b>${esc(asset.brief_id || "—")}</b> · design hash
+        <code>${esc(asset.design_hash || "—")}</code> · study <code>${esc(d.study_id || sid)}</code>.
+        Magnitude-only screen; not an installed solve or ranking.</p>
       <div class="pill-row" style="margin:8px 0 0">${pills}</div>
     </div>
     ${d.claim ? `<div class="alert warn" role="note">${esc(d.claim)}</div>` : ""}

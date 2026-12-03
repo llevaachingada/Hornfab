@@ -522,25 +522,46 @@ def _manifest_parts(case: Path) -> tuple[dict[str, Any], dict[str, Any], dict[st
 
 
 def _study_reports(store: str | Path) -> list[dict[str, Any]]:
-    out: list[dict[str, Any]] = []
+    """One authoritative study row per case, preferring a ``crossover_metrics_v2`` revision.
+
+    A v1 and a v2 report can both sit on disk for the same case. Listing both would let a caller
+    quote the v1 ``best_point`` (which v2 sets to null) as if it were current, so the superseded file
+    is reported as ``superseded`` and never supplies the headline fields.
+    """
+    rows: dict[str, dict[str, Any]] = {}
     for path in _iter_json(store, STUDY_GLOBS, STUDY_MAX_BYTES):
         data = cached_study_json(path)
         if not isinstance(data, Mapping) or "ranking" not in data or "validity" not in data:
             continue
         validity = data.get("validity") if isinstance(data.get("validity"), Mapping) else {}
         ranking = data.get("ranking") if isinstance(data.get("ranking"), Mapping) else {}
-        out.append({
+        schema = str(data.get("metrics_schema") or validity.get("metrics_schema") or "v1")
+        case = str(validity.get("case_key") or "")
+        entry = {
             "file": _rel(store, path),
-            "case_key": validity.get("case_key"),
+            "case_key": case,
             "candidate_id": validity.get("candidate_id") or data.get("candidate_id"),
             "plan_id": validity.get("plan_id") or data.get("plan_id"),
             "calibration_id": validity.get("calibration_id") or data.get("calibration_id"),
             "band_hz": validity.get("band_hz"),
             "best_point": ranking.get("best_point"),
+            "winner": ranking.get("winner"),
+            "admissible_rows": len(ranking.get("admissible_rows") or ()),
             "calibration_quality": validity.get("calibration_quality"),
+            "metrics_schema": schema,
+            "is_v2": schema == "crossover_metrics_v2",
             "points": len(data.get("points") or ()),
-        })
-    return out
+            "superseded": [],
+        }
+        current = rows.get(case)
+        if current is None:
+            rows[case] = entry
+        elif entry["is_v2"] and not current["is_v2"]:
+            entry["superseded"] = [current["file"]] + list(current.get("superseded") or [])
+            rows[case] = entry
+        else:
+            current["superseded"] = list(current.get("superseded") or []) + [entry["file"]]
+    return list(rows.values())
 
 
 def hw_case_steps(root: str | Path, store: str | Path, key: str) -> dict[str, Any]:

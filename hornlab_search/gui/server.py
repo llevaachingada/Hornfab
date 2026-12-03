@@ -735,6 +735,48 @@ class App:
                     "server, and only when a solve is actually authorized and launched",
                 ],
             }
+        if sub == "request-builder" and len(parts) == 1:
+            # Pure, read-only request construction with EXPLICIT frequencies / observations / mesh
+            # level / sources. The backend reports coverage and missing support; it never authorizes
+            # a solve or writes a request file. The GUI submit stays locked.
+            from . import data_hw_stage as HWS
+
+            def _floats(name: str) -> list[float] | None:
+                raw = (q.get(name) or [""])[0]
+                if raw in ("", None):
+                    return None
+                try:
+                    return [float(v) for v in str(raw).split(",") if v.strip()]
+                except ValueError:
+                    raise ValueError(f"{name} must be a comma-separated list of numbers") from None
+
+            def _num(name: str) -> float | None:
+                raw = (q.get(name) or [""])[0]
+                if raw in ("", None):
+                    return None
+                try:
+                    return float(raw)
+                except ValueError:
+                    raise ValueError(f"{name} must be a number") from None
+
+            def _strs(name: str) -> list[str] | None:
+                raw = (q.get(name) or [""])[0]
+                return [v.strip() for v in str(raw).split(",") if v.strip()] or None
+
+            return HWS.build_request(
+                self.root, self.system_store,
+                mode=(q.get("mode") or [""])[0],
+                frequencies_hz=_floats("frequencies"),
+                band_hz=_floats("band"),
+                sample_step_oct=_num("step"),
+                exact_xo_hz=_num("xo"),
+                observation_ids=_strs("observations"),
+                reference=(q.get("reference") or [None])[0],
+                mesh_level=(q.get("mesh_level") or [None])[0],
+                source_ids=_strs("sources"),
+                backend=(q.get("backend") or [None])[0],
+                time_budget_s=_num("budget"),
+            )
         raise FileNotFoundError("/".join(["hw", *parts]))
 
     def _budget_hint(self, q: dict) -> dict:

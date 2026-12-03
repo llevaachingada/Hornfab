@@ -1,5 +1,49 @@
 # CONTINUITY
 
+## 2026-12-02 - systems GUI: native workbench, mesh roles, real 3D, request builder; v2 study precedence
+
+- The Horn + Woofer tab is now a native workbench rather than an evidence browser. Committed on the
+  native-redesign lane's behalf after it reported complete; parent ran the full validation.
+- **P0 drawing defect fixed.** `hw.js::drawGeometry` sized the cabinet from the UNION of box and horn
+  bbox, drawing 420x755.35x572.87 mm instead of the actual 420x620x420 (height +21.8 %, depth
+  +36.4 %). Cabinet rectangles now use their own bbox; union is framing only. A DOM regression in
+  `tests/gui_hw_lifecycle.mjs` pins aspect 620/420 = 1.476 (not 1.798), equal width/depth at one
+  scale, labels inside the viewBox, desktop side-by-side and 390 px stacking. The invented 45 mm
+  depth tick is gone; the driver circle is labelled area-equivalent; the horn hull is labelled
+  envelope-only; support is "not modeled".
+- **Mesh roles and angular data.** `GET /api/hw/mesh/...?part=box` returns physical groups from the
+  mesh's own names (outer_wall 3947, driver 476, port_mouth 193 = 4616 triangles, none unassigned)
+  instead of assuming tag numbers; `GET /api/hw/basis/...?domain=observation:horizontal-polar`
+  exposes the 37-point H and 37-point V domains at 2 m with `rel_db`, `on_axis_spl_db`,
+  `normalised_to_deg`, `rel_phase_deg`, `complex_rel_re/im`. No angle is invented.
+- **Native 3D.** `hw3d.js` renders role-based opaque surfaces (outer wall, horn, driver, port) with
+  Iso/Front/Side/Top, opacity presets, longest-real-edge and lambda(1 kHz) notes; the clearance chip
+  no longer covers the horn mouth. Still a rendering, not a mount: physical support is unmodeled.
+- **Workbench shell.** Case tab rail Overview | 3D / Geometry | Response | Directivity, with
+  provenance/workflow/packet/limitations collapsed into Details so geometry starts in the first
+  viewport. Compare leads with "what differs" before any ranking. The exact-asset deep link
+  (`?design=<hash>&run=<id>`) refuses an unknown hash instead of falling back to the newest mesh.
+- **Locked request builder.** `data_hw_stage.build_request` + `GET /api/hw/request-builder` build an
+  explicit request (frequencies, observations, mesh level, sources) and report coverage and missing
+  support; submit stays disabled and the server still refuses without decision 6. Example:
+  "exact_xo_hz 800 is not a requested frequency; nearest grid point 785.58 Hz (no point is inserted)".
+- **Fixed here:** the case workflow rung counted the v1 and v2 study reports for one case and quoted
+  the **v1** `best_point` (which v2 sets to null). `data_hw_assembly._study_reports` now keeps one
+  authoritative row per case, prefers `crossover_metrics_v2`, and names the superseded file. The rung
+  now reads "1 report(s); best point none with 930 DSP points".
+- Validation on this tree: focused HW/system batch green; `node tests/gui_hw_lifecycle.mjs` ok;
+  `node --check` on 7 static modules; `py_compile` on server/data_hw/data_hw_stage/data_hw_assembly;
+  **full suite `tools/agent/test_runner.py --full`: 7094 cases, 62 failed/errored, 39 skipped,
+  0 NEW failing IDs versus `runs/junit/final_2026-12-02.xml` (73 bad), 11 resolved, and 0 failures in
+  the touched areas** (`test_gui_hw*`, `test_calibration*`, `test_crossover*`). Browser: 10/10 page
+  loads at 1440/768/390 with no console errors and no horizontal scroll.
+- Known issue found while validating: the **Directivity tab takes ~25 s** to first paint (48 requests,
+  5 SVGs) — it is the slowest page in the tab and trips a `networkidle` wait. Not fixed here.
+- Not done: no solve, stage, mesh rebuild or GPU work. Favourites do not join to installed cases
+  (0 honest matches, empty state points at native Elites); the 37x7 contour interpolates for display
+  while the sampled points are also drawn; full 20 Hz-16 kHz installed verification is unavailable
+  (recorded grids stop at 2500 Hz).
+
 ## 2026-12-02 - DI lane Session 1: M0 verified, DI0 contracts frozen, gate G0 passed
 
 - Design Intelligence Session 1 (M0 + DI0) complete at HEAD 0834d152. M0 was already published by the

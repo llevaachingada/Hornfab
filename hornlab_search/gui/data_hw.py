@@ -17,6 +17,7 @@ resolve inside the store, so a manifest cannot point the GUI at an arbitrary fil
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import math
@@ -76,6 +77,27 @@ def _cached(key: tuple, fn):
 def _stamp(p: Path) -> tuple:
     st = p.stat()
     return (str(p), st.st_mtime_ns, st.st_size)
+
+
+def _tag_stamp(p: Path) -> tuple:
+    """The file's declared gmsh physical-name block, hashed (the TAG CONTENT part of a key).
+
+    ``_stamp`` catches a rewrite by mtime and size; this adds the declared ``$PhysicalNames``
+    block so a mesh whose group names/tags changed is never served from a stale cache entry.
+    A non-gmsh file (or one without the block) hashes as ``None`` and keeps the stamp key.
+    """
+    try:
+        with Path(p).open("rb") as handle:
+            head = handle.read(65536)
+    except OSError:
+        return (str(p), None)
+    text = head.decode("ascii", "replace")
+    start = text.find("$PhysicalNames")
+    if start < 0:
+        return (str(p), None)
+    end = text.find("$EndPhysicalNames", start)
+    block = text[start:] if end < 0 else text[start:end + len("$EndPhysicalNames")]
+    return (str(p), hashlib.sha256(block.encode("ascii", "replace")).hexdigest())
 
 
 # --------------------------------------------------------------------------- registry
@@ -384,8 +406,38 @@ def _basis_payload(case: Path, domain: str) -> dict:
                               for row in rel]
             item["on_axis_spl_db"] = [_db(v) for v in ref[:, 0]]
             item["normalised_to_deg"] = angles[i0]
+            # Complex response relative to that same sample, derived only from the stored
+            # complex p: p/p_ref has |ratio| = 10**(rel_db/20) and arg(ratio) = relative phase.
+            phase, real, imag = _complex_grid(p[:, i0:i0 + 1], p, float(np.max(mag)))
+            item["rel_phase_deg"] = phase
+            item["complex_rel_re"] = real
+            item["complex_rel_im"] = imag
         out["excitations"].append(item)
     return out
+
+
+def _complex_grid(ref: np.ndarray, p: np.ndarray,
+                  scale: float) -> tuple[list[list[float | None]], ...]:
+    """(relative phase deg, relative re, relative im) grids for one excitation domain.
+
+    ``ratio = p / ref`` elementwise, using the chosen reference-angle sample per frequency.
+    Where a reference sample's magnitude is ~0 (below ``1e-12`` of the domain's peak, so the
+    relative angle would be noise) every field is ``None`` — no phase is invented.  The
+    magnitude of the returned complex pair reproduces ``rel_db`` exactly (3-dp rounding).
+    """
+    ratio = np.full(p.shape, np.nan + 0j, dtype=np.complex128)
+    floor = 1e-12 * scale
+    if floor > 0.0:
+        with np.errstate(divide="ignore", invalid="ignore"):
+            np.divide(p, ref, out=ratio, where=np.abs(ref) > floor)
+    ok = np.isfinite(ratio.real) & np.isfinite(ratio.imag)
+    phase = np.degrees(np.angle(ratio))
+
+    def grid(values: np.ndarray) -> list[list[float | None]]:
+        return [[round(float(values[f, a]), 3) if ok[f, a] else None
+                 for a in range(values.shape[1])] for f in range(values.shape[0])]
+
+    return grid(phase), grid(ratio.real), grid(ratio.imag)
 
 
 def _probe_domain(case: Path) -> str:
@@ -769,10 +821,95 @@ def _rel(p: Path, base: Path) -> str:
         return p.name
 
 
-def _mesh_arrays(path: Path) -> tuple[np.ndarray, np.ndarray]:
-    """(float64 points, int64 triangle indices) from ``meshio``, triangles only.
+#: meshio cell-data keys that carry a gmsh physical tag per cell, in preference order.
+_PHYSICAL_KEYS = ("gmsh:physical", "physical")
 
-    A mesh with no triangle cells is refused by name, never silently returned empty.
+
+def _physical_groups(mesh) -> tuple[tuple[dict, ...], np.ndarray]:
+    """(2-D physical-group rows, per-triangle group index) from a ``meshio`` mesh.
+
+    Groups are identified by the NAMES the mesh declares in ``field_data`` (never by an
+    assumed tag number); only names declared at dimension 2 belong to the triangle surface.
+    A name declared with several tags is one group whose ``tags`` lists every tag it covers.
+
+    Rows are keyed by name in first-appearance order and carry the exact triangle count, the
+    first/last triangle index, whether those triangles are one contiguous run, and every run
+    as ``[start, end)``.  ``role[i]`` is the row index for triangle ``i``, or ``-1`` when the
+    triangle has no named 2-D physical group (nothing is guessed for it).
+    """
+    names: dict[int, str] = {}
+    for name, value in (getattr(mesh, "field_data", None) or {}).items():
+        try:
+            tag = int(value[0])
+            dimension = int(value[1])
+        except (TypeError, IndexError, ValueError):
+            continue
+        if dimension != 2:
+            continue
+        names.setdefault(tag, str(name))
+    cell_data = getattr(mesh, "cell_data", None) or {}
+    per_block: list | None = None
+    for key in _PHYSICAL_KEYS:
+        value = cell_data.get(key)
+        if isinstance(value, list) and len(value) == len(mesh.cells):
+            per_block = value
+            break
+    order: list[str] = []
+    index_of: dict[str, int] = {}
+    tags_of: dict[str, set[int]] = {}
+    role_chunks: list[np.ndarray] = []
+    for block_index, cell in enumerate(mesh.cells):
+        if cell.type != "triangle" or not len(cell.data):
+            continue
+        count = int(len(cell.data))
+        role = np.full(count, -1, dtype=np.int64)
+        raw = None if per_block is None else np.asarray(per_block[block_index]).reshape(-1)
+        if raw is not None and raw.size == count:
+            for position in range(count):
+                try:
+                    tag = int(raw[position])
+                except (TypeError, ValueError):
+                    continue
+                name = names.get(tag)
+                if name is None:
+                    continue
+                row = index_of.get(name)
+                if row is None:
+                    row = len(order)
+                    index_of[name] = row
+                    order.append(name)
+                    tags_of[name] = set()
+                tags_of[name].add(tag)
+                role[position] = row
+        role_chunks.append(role)
+    role = (np.concatenate(role_chunks) if role_chunks
+            else np.zeros(0, dtype=np.int64))
+    rows: list[dict] = []
+    for row, name in enumerate(order):
+        where = np.flatnonzero(role == row)
+        runs: list[list[int]] = []
+        if where.size:
+            breaks = np.flatnonzero(np.diff(where) != 1)
+            starts = np.concatenate(([where[0]], where[breaks + 1]))
+            ends = np.concatenate((where[breaks], [where[-1]])) + 1
+            runs = [[int(a), int(b)] for a, b in zip(starts, ends)]
+        rows.append({
+            "name": name, "dim": 2, "tags": sorted(tags_of[name]),
+            "triangle_count": int(where.size),
+            "tri_start": runs[0][0] if runs else 0,
+            "tri_end": runs[-1][1] if runs else 0,
+            "contiguous": len(runs) == 1,
+            "ranges": runs,
+        })
+    return tuple(rows), role
+
+
+def _mesh_arrays(path: Path) -> tuple[np.ndarray, np.ndarray, tuple[dict, ...], np.ndarray]:
+    """(points, int64 triangles, 2-D physical-group rows, per-triangle role) from ``meshio``.
+
+    Triangle-only.  A mesh with no triangle cells is refused by name, never silently returned
+    empty.  The cache key is the file's stamp *and* its declared physical-name block, so a
+    same-size rewrite that changed the groups cannot be served stale.
     """
     def read():
         try:
@@ -789,8 +926,9 @@ def _mesh_arrays(path: Path) -> tuple[np.ndarray, np.ndarray]:
         if not tris:
             types = ", ".join(f"{k} ({v})" for k, v in sorted(found.items())) or "no cells"
             raise ValueError(f"{Path(path).name}: no triangle cells (found: {types})")
-        return np.asarray(mesh.points, dtype=np.float64), np.vstack(tris)
-    return _cached(("meshio",) + _stamp(Path(path)), read)
+        groups, role = _physical_groups(mesh)
+        return (np.asarray(mesh.points, dtype=np.float64), np.vstack(tris), groups, role)
+    return _cached(("meshio",) + _stamp(Path(path)) + _tag_stamp(Path(path)), read)
 
 
 def _surface_area(points: np.ndarray, tris: np.ndarray) -> float:
@@ -842,20 +980,55 @@ def _decimate(points: np.ndarray, tris: np.ndarray,
     return verts, t, True                           # pitch > bbox: collapses to a handful
 
 
+_DECIMATED_GROUPS_NOTE = (
+    "decimated: per-triangle physical groups are omitted because vertex clustering changes "
+    "triangle identity and group membership cannot be preserved exactly")
+_NO_GROUPS_NOTE = (
+    "no named 2-D physical groups in the source mesh file(s); groups is empty and no "
+    "role_tris is emitted (tags without a declared name are never translated)")
+
+
 def _mesh_payload(key: str, part: str, verts: np.ndarray, tris: np.ndarray,
-                  source_files: list[str], frame: str, decimated: bool) -> dict:
+                  source_files: list[str], frame: str, decimated: bool, *,
+                  groups: tuple[dict, ...] = (), role: np.ndarray | None = None) -> dict:
     if len(verts):
         lo, hi = verts.min(0), verts.max(0)
         bbox = [[round(float(v), 6) for v in lo], [round(float(v), 6) for v in hi]]
     else:
         bbox = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
-    return {
+    out = {
         "key": key, "part": part, "units": "mm", "frame": frame,
         "verts": np.round(np.asarray(verts, dtype=np.float64), 6).reshape(-1).tolist(),
         "tris": np.asarray(tris, dtype=np.int64).reshape(-1).tolist(),
         "bbox": bbox, "triangle_count": int(len(tris)), "decimated": bool(decimated),
         "source_files": source_files,
     }
+    if decimated:
+        out["groups_accurate"] = False
+        out["groups_note"] = _DECIMATED_GROUPS_NOTE
+        return out
+    rows = [dict(g) for g in groups]
+    out["groups"] = rows
+    out["groups_accurate"] = True
+    if not rows:
+        out["groups_note"] = _NO_GROUPS_NOTE
+        return out
+    role = np.zeros(0, dtype=np.int64) if role is None else np.asarray(role, dtype=np.int64)
+    if role.reshape(-1).size != int(len(tris)):
+        raise ValueError(
+            f"{key}: {part} role_tris length {role.reshape(-1).size} does not match "
+            f"{len(tris)} triangles")
+    unassigned = int((role < 0).sum())
+    out["unassigned_triangle_count"] = unassigned
+    if unassigned:
+        # The viewer accepts only indices into ``groups``; a triangle with no named group has
+        # none, so no role map is published for this part (never a fabricated index).
+        out["groups_note"] = (
+            f"{unassigned} of {len(tris)} triangles carry no named 2-D physical group, so no "
+            "per-triangle role map is published for this part")
+        return out
+    out["role_tris"] = [int(v) for v in role.reshape(-1)]
+    return out
 
 
 def hw_mesh(root: Path, store: Path, key: str, part: str) -> dict:
@@ -865,6 +1038,13 @@ def hw_mesh(root: Path, store: Path, key: str, part: str) -> dict:
     (a solve-only case uses the staged parent it solved). ``part="horn"`` is the manifest's
     ``spec.horn.mesh_path``, scaled and translated into the BL project frame; a path outside
     the store is refused before any read. Triangle-only, no solver, no Boundary Lab import.
+
+    Each part also carries the mesh file's own dimension-2 physical groups by NAME
+    (``groups``, ``role_tris``, ``groups_accurate``): ``role_tris[i]`` is the group index of
+    triangle ``i``, so a component can be highlighted without assuming a tag number. For
+    ``part="box"`` the triangle offsets of the concatenated ``exterior.msh`` files are applied
+    to every index. A decimated part drops the group arrays and says so instead of relabelling
+    triangles it no longer has.
     """
     if part not in _MESH_PARTS:
         raise ValueError(f"bad mesh part {part!r}: expected one of {', '.join(_MESH_PARTS)}")
@@ -882,21 +1062,36 @@ def hw_mesh(root: Path, store: Path, key: str, part: str) -> dict:
                 f"{key}: no enclosure exterior mesh (bl_output/*/exterior.msh) inside the store")
         source_files = [_rel(p, base) for p in files]
         stamps = tuple(_stamp(p) for p in files)
+        tags = tuple(_tag_stamp(p) for p in files)
 
         def build_box():
-            chunks, off = [], 0
-            for p in files:
-                v, t = _mesh_arrays(p)
-                chunks.append((v, t + off))
-                off += len(v)
+            chunks, rows, roles, vertex_off, tri_off, group_off = [], [], [], 0, 0, 0
+            for p, rel in zip(files, source_files):
+                v, t, file_rows, file_role = _mesh_arrays(p)
+                chunks.append((v, t + vertex_off))
+                for row in file_rows:
+                    shifted = dict(row)
+                    shifted["file"] = rel
+                    shifted["tri_start"] = int(row["tri_start"]) + tri_off
+                    shifted["tri_end"] = int(row["tri_end"]) + tri_off
+                    shifted["ranges"] = [[int(a) + tri_off, int(b) + tri_off]
+                                         for a, b in row["ranges"]]
+                    rows.append(shifted)
+                roles.append(np.where(file_role >= 0, file_role + group_off, -1))
+                vertex_off += len(v)
+                tri_off += len(t)
+                group_off += len(file_rows)
             verts = np.vstack([v for v, _ in chunks]) * 1000.0      # BL meshes are metres
             tris = np.vstack([t for _, t in chunks])
+            role = np.concatenate(roles) if rows else None
             dec = len(tris) > _TRI_CAP
             if dec:
                 verts, tris, dec = _decimate(verts, tris)
-            return _mesh_payload(key, "box", verts, tris, source_files, _FRAME, dec)
+                return _mesh_payload(key, "box", verts, tris, source_files, _FRAME, dec)
+            return _mesh_payload(key, "box", verts, tris, source_files, _FRAME, dec,
+                                 groups=tuple(rows), role=role)
 
-        return _cached(("hwmesh", "box", key, *stamps), build_box)
+        return _cached(("hwmesh", "box", key, *stamps, *tags), build_box)
 
     horn = horn if isinstance(horn, dict) else {}
     mesh_path = horn.get("mesh_path")
@@ -916,17 +1111,23 @@ def hw_mesh(root: Path, store: Path, key: str, part: str) -> dict:
         raise ValueError(f"{key}: horn translation_mm must be three numbers, "
                          f"got {horn.get('translation_mm')!r}")
     stamps = _stamp(path)
+    tag_stamp = _tag_stamp(path)
+    source_rel = _rel(path, base)
 
     def build_horn():
-        pts, tris = _mesh_arrays(path)
+        pts, tris, rows, role = _mesh_arrays(path)
         verts = (pts * scale + t_mm / 1000.0) * 1000.0
         dec = len(tris) > _TRI_CAP
         if dec:
             verts, tris, dec = _decimate(verts, tris)
-        return _mesh_payload(key, "horn", verts, tris, [_rel(path, base)],
-                             _FRAME + "; horn mesh scaled and translated into it", dec)
+            return _mesh_payload(key, "horn", verts, tris, [source_rel],
+                                 _FRAME + "; horn mesh scaled and translated into it", dec)
+        return _mesh_payload(key, "horn", verts, tris, [source_rel],
+                             _FRAME + "; horn mesh scaled and translated into it", dec,
+                             groups=tuple(dict(r, file=source_rel) for r in rows), role=role)
 
-    return _cached(("hwmesh", "horn", key, stamps, scale, tuple(t_mm.tolist())), build_horn)
+    return _cached(("hwmesh", "horn", key, stamps, tag_stamp, scale, tuple(t_mm.tolist())),
+                   build_horn)
 
 
 def _run_view(case: Path) -> dict | None:
@@ -1021,7 +1222,9 @@ def hw_basis(root: Path, store: Path, key: str, domain: str) -> dict:
     """One observation domain of a case, per excitation, never summed.
 
     Probe domains: |p| in dB SPL per declared input + wrapped/unwrapped phase (deg). Polar
-    domains: dB normalised per frequency to that excitation's own 0-degree sample.
+    domains: dB normalised per frequency to that excitation's own 0-degree sample, plus the
+    complex ratio to that sample (``rel_phase_deg``, ``complex_rel_re``, ``complex_rel_im``) —
+    all three derived from the stored complex pressure, never from a fitted or mirrored curve.
 
     Control links (senior review §3.2/§3.3): an ``lf`` control adds a SECOND, separate point-probe
     series under ``overlays`` (never concatenated with the main grid). A staged-only case with a

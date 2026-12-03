@@ -5839,6 +5839,14 @@ function eliteCardHtml(c, labels, fav = null) {
     ? ` <small class="elite-jver">${esc(jVersionLabel(card))}</small>` : "";
   const open = card.run_linked && card.run
     ? `<a class="btn elite-open" href="#/run/${esc(card.run)}">Open run →</a>` : "";
+  // Deep-link the EXACT starred design + its run into a system draft. hw_new.js resolves by
+  // design hash AND run id; it never falls back to the newest run or an arbitrary favorite.
+  const useInSystem = hash && card.run_linked && card.run
+    ? `<a class="btn elite-open" href="#/hw/new?design=${encodeURIComponent(hash)}&run=${encodeURIComponent(card.run)}"
+         title="${card.has_mesh
+           ? "Use this exact horn mesh in a new system draft"
+           : "No stored full-domain mesh for this design; the draft will say so"}">Use in system →</a>`
+    : "";
   const thumb = drawable
     ? `<div class="elite-thumb is-loading" data-elite-thumb data-run="${esc(card.run)}"
          data-hash="${esc(hash)}" role="img" aria-busy="true" aria-label="horn outline, loading"></div>`
@@ -5852,7 +5860,7 @@ function eliteCardHtml(c, labels, fav = null) {
       <div class="elite-foot">
         <span class="elite-hash mono" title="design id${cellNote ? " · " + esc(cellNote) : ""}">${esc(hash.slice(0, 8))}</span>
         ${j}${jver}
-        ${open}
+        ${open}${useInSystem}
       </div>
     </div>
   </article>`;
@@ -6324,6 +6332,8 @@ async function viewRunDetail(id) {
           <a class="run-tab-link" href="#/compare?a=${esc(id)}">Compare…</a>
         </nav>
         <div class="run-actions">
+          ${sum.best_hash ? `<a class="btn btn-sm" href="#/hw/new?design=${encodeURIComponent(sum.best_hash)}&run=${encodeURIComponent(id)}"
+            title="Use this run's exact best design in a system draft; identity is rechecked there">Use in system →</a>` : ""}
           <span id="report-slot">${sum.has_report
             ? `<a class="btn btn-sm" href="/runs/${esc(id)}/report.html" target="_blank" rel="noopener">Full report ↗</a>`
             : `<button id="btn-gen-report" class="btn-sm" title="Builds the detailed HTML report (about 30 s)">Make full report</button>`}</span>

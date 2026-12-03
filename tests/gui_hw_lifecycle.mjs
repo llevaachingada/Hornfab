@@ -834,7 +834,7 @@ const assetsPayload = () => ({
   assets: [{
     asset_id: "asset_a", name: "Horn A", brief_id: "demo-horn",
     design_hash: "abcdef1234567890", quality: "MAGNITUDE_ONLY",
-    full_domain_mesh: true,
+    full_domain_mesh: true, runs: ["run_a"],
   }],
 });
 
@@ -1002,6 +1002,7 @@ async function fakeFetch(input, init = {}) {
     return json(dspServed);
   }
   if (path === "/api/hw/overview") return json(overviewPayload());
+  if (path === "/api/hw/designs") return json({ designs: [], counts: { designs: 0, solved: 0, analysed: 0 } });
   if (path === "/api/hw/cases") return json(casesPayload());
   if (path === "/api/hw/readiness") return json(readinessPayload());
   if (path === "/api/hw/screens") return json(screensPayload());
@@ -1092,7 +1093,7 @@ const caseHash = key => "#/hw/case/" + String(key).split("/").map(encodeURICompo
 // ── 1. every view mounts, does not throw, and paints ───────────────────────────────────────
 {
   const mounts = [
-    ["hw overview", "#/hw", root => hw.viewHwOverview(root), "Design a two-way"],
+    ["hw overview", "#/hw", root => hw.viewHwOverview(root), "Designs"],
     ["hw cases", "#/hw/cases", root => hw.viewHwCases(root), "Boundary Lab cases"],
     ["hw case", caseHash(KEY_A), root => hw.viewHwCase(root, KEY_A), "Story step 7"],
     ["hw readiness", "#/hw/readiness", root => hw.viewHwReadiness(root), "Readiness"],
@@ -1119,7 +1120,7 @@ const caseHash = key => "#/hw/case/" + String(key).split("/").map(encodeURICompo
   // Prove every contract endpoint the task names was actually exercised, not just stubbed.
   const paths = fetchLog.map(entry => entry.path);
   const endpoints = [
-    ["overview", p => p === "/api/hw/overview"],
+    ["designs", p => p === "/api/hw/designs"],
     ["cases", p => p === "/api/hw/cases"],
     ["case", p => p.startsWith("/api/hw/case/")],
     ["readiness", p => p === "/api/hw/readiness"],
@@ -1153,7 +1154,7 @@ const caseHash = key => "#/hw/case/" + String(key).split("/").map(encodeURICompo
     r => hw.viewHwCase(r, KEY_A));
   console.warn = realWarn;
   assert.equal(error, null, `geometry3d mount must not throw${error ? ": " + error.stack : ""}`);
-  assert.ok(root.innerHTML.includes("Geometry 3D"), "the geometry3d tab paints its panel");
+  assert.ok(root.innerHTML.includes("3D / Geometry"), "the geometry3d tab paints its panel");
   const hosts = root.querySelectorAll("[data-v3d]");
   assert.equal(hosts.length, 1, "the geometry3d tab has exactly one [data-v3d] host");
   const host = hosts[0];
@@ -1242,6 +1243,113 @@ const caseHash = key => "#/hw/case/" + String(key).split("/").map(encodeURICompo
   await tick(2);
   assert.equal(pendingTimers.size, 0, "dsp mount leaves no timer");
   assert.equal(rafPending, 0, "dsp mount leaves no animation frame");
+}
+
+// ── 7. G1 geometry regression: cabinet rectangle uses its own bbox, not box∪horn ─────────────
+// Exact audit fixture: box 420x620x420, union with horn 420x755.35x572.87. The old code drew
+// the cabinet at 754x568 (union extents); the regression must fail if that returns.
+function geometryFixture(hornBbox) {
+  return {
+    units: "mm",
+    box_bbox_mm: [[-210, -310, -420], [210, 310, 0]],
+    horn_bbox_mm: hornBbox,
+    horn_front: [[-116.67, 212], [116.67, 212], [116.67, 445.35], [-116.67, 445.35]],
+    horn_side: [[10, 212], [152.87, 212], [152.87, 445.35], [10, 445.35]],
+  };
+}
+const geoRun = {
+  box: { driver_diameter_mm: 260.507, driver_y_mm: 98, port_area_cm2: 28.274, port_y_mm: -130 },
+  clearance: { status: "PASS", aabb_gap_m: 0.01 }, horn: {},
+};
+function geometryAssert(host, tag) {
+  const svg = host.querySelector("svg");
+  assert.ok(svg, `${tag}: drawGeometry paints an SVG`);
+  const vb = svg.getAttribute("viewBox").split(/\s+/).map(Number);
+  const [W, H] = [vb[2], vb[3]];
+  const rects = svg.children.filter(c => c.tagName === "RECT");
+  assert.equal(rects.length, 2, `${tag}: exactly two cabinet rectangles (front and side)`);
+  const w = rects.map(c => Number(c.getAttribute("width")));
+  const h = rects.map(c => Number(c.getAttribute("height")));
+  assert.ok(Math.abs(w[0] - w[1]) < 0.01, `${tag}: both views share one scale (equal width)`);
+  assert.ok(Math.abs(h[0] - h[1]) < 0.01, `${tag}: both views share one scale (equal height)`);
+  // The rectangle aspect must be the BOX aspect (620/420 = 1.476), not the union aspect
+  // (755.35/420 = 1.798). This is the exact original defect.
+  assert.ok(Math.abs(h[0] / w[0] - 620 / 420) < 0.01,
+    `${tag}: cabinet height comes from its own bbox (620), not union 755.35; got ${(h[0] / w[0]).toFixed(3)}`);
+  const s = w[0] / 420;
+  assert.ok(Math.abs(w[1] / s - 420) < 0.01,
+    `${tag}: cabinet depth comes from its own bbox (420), not union 572.87`);
+  // Union may frame the viewport, but the whole box must fit inside it (no clipped bottom).
+  const fy = Number(rects[0].getAttribute("y")), sy = Number(rects[1].getAttribute("y"));
+  assert.ok(fy >= 0 && fy + h[0] <= H,
+    `${tag}: front cabinet bottom inside viewBox (fy=${fy.toFixed(1)} h=${h[0].toFixed(1)} H=${H})`);
+  assert.ok(sy >= 0 && sy + h[1] <= H, `${tag}: side cabinet bottom inside viewBox`);
+  // Labels and scale bars never leave the reserved bands.
+  for (const t of svg.children.filter(c => c.tagName === "TEXT")) {
+    const x = Number(t.getAttribute("x")), y = Number(t.getAttribute("y"));
+    assert.ok(x >= -1 && x <= W + 1 && y >= 0 && y <= H + 1,
+      `${tag}: label "${t.textContent}" inside viewBox (${x},${y})`);
+  }
+  return { W, H, s, rects };
+}
+{
+  const g = geometryFixture([[ -116.67, 212, 10 ], [ 116.67, 445.35, 152.87 ]]);
+  const wide = makeRoot(); wide.clientWidth = 1440;
+  hw.drawGeometry(wide, g, geoRun);
+  const a = geometryAssert(wide, "wide 1440");
+  assert.ok(a.W >= 700 && a.H < 600, "desktop: side-by-side elevations fit a short viewport");
+
+  const desk = makeRoot(); desk.clientWidth = 680;   // actual case-page content column at 1440
+  hw.drawGeometry(desk, g, geoRun);
+  const d = geometryAssert(desk, "desktop 680");
+  assert.ok(d.H < 500, "desktop content column: elevations sit side by side");
+
+  const narrow = makeRoot(); narrow.clientWidth = 390;
+  hw.drawGeometry(narrow, g, geoRun);
+  const b = geometryAssert(narrow, "narrow 390");
+  assert.ok(b.H > a.H, "mobile: elevations stack instead of overflowing sideways");
+
+  // Asymmetric horn: wider than the cabinet, overhanging in x and partly behind the baffle.
+  const asym = makeRoot(); asym.clientWidth = 1440;
+  hw.drawGeometry(asym, geometryFixture([[-300, 250, -50], [300, 500, 100]]), geoRun);
+  const c = geometryAssert(asym, "asymmetric horn");
+  assert.ok(Math.abs(c.rects[0].getAttribute("width") / c.s - 420) < 0.01,
+    "asymmetric horn never inflates the cabinet rectangle");
+  disposeRoot(wide); disposeRoot(desk); disposeRoot(narrow); disposeRoot(asym);
+}
+
+// ── 5. exact deep link: ?design=<hash>&run=<id> resolves by identity, never by recency ──────
+{
+  const okQuery = "design=abcdef1234567890&run=run_a";
+  const { root, error } = await mountView("#/hw/new?" + okQuery,
+    r => hwNew.viewHwNew(r, okQuery));
+  assert.equal(error, null, `exact design link must not throw${error ? ": " + error.stack : ""}`);
+  // The DOM stub keeps each element's own raw markup, so read the summary host directly.
+  const summary = root.querySelector("#hwn-asset-summary");
+  assert.ok(summary && /data-hw-new-exact="ok"/.test(summary.innerHTML),
+    "the exact design hash + run id resolves one asset");
+  assert.ok(summary.innerHTML.includes("Exact linked asset"));
+  assert.ok(summary.innerHTML.includes("full-domain mesh <b>recorded</b>"),
+    "the pick summary carries the recorded mesh state");
+  assert.ok(/band/i.test(summary.innerHTML), "the pick summary carries the recorded band");
+  const picked = root.querySelector('input[name="hwn-asset"][value="asset_a"]');
+  assert.ok(picked && picked.checked, "the exact asset is the selected radio");
+  disposeRoot(root);
+  await tick(2);
+  assert.equal(pendingTimers.size, 0, "exact design link leaves no timer");
+
+  const badQuery = "design=abcdef1234567890&run=run_missing";
+  const bad = await mountView("#/hw/new?" + badQuery, r => hwNew.viewHwNew(r, badQuery));
+  assert.equal(bad.error, null, "a missing run id must not throw");
+  const badStatus = bad.root.querySelector("#hwn-exact-status");
+  assert.ok(badStatus && /data-hw-new-exact="run-missing"/.test(badStatus.innerHTML),
+    "a run id the asset does not record leaves the picker unselected");
+  const badGrid = bad.root.querySelector("#hwn-assets");
+  assert.ok(badGrid && !/checked/.test(badGrid.innerHTML),
+    "nothing is picked when the exact asset is not found");
+  disposeRoot(bad.root);
+  await tick(2);
+  assert.equal(pendingTimers.size, 0, "unresolved exact link leaves no timer");
 }
 
 console.log("hw GUI lifecycle ok");

@@ -1,5 +1,30 @@
 # ISSUES
 
+## 2026-12-02 - systems GUI native workbench: closed defects and open items
+
+- DONE: G1 cabinet geometry defect (union-bbox extents drawn as the cabinet, 420x755x573 instead of
+  420x620x420) with a DOM regression in `tests/gui_hw_lifecycle.mjs`.
+- DONE: mesh physical groups from the mesh's own names (no assumed tag), 37-point H/V polar domains
+  exposed with complex relative data, role-based native 3D, workbench tab rail with collapsed
+  provenance, differences-first compare, exact-asset deep link with a refusal path, and a locked
+  request builder that reports coverage without authorizing anything.
+- DONE: the case workflow rung no longer quotes a superseded v1 `best_point` when a v2 revision
+  exists; `_study_reports` keeps one authoritative row per case and names the superseded file.
+- OPEN: **Directivity tab first paint is ~25 s** (48 requests, 5 SVGs) and trips a `networkidle` wait.
+  Needs request batching or a lazily-drawn domain, and a loading state that does not block the shell.
+- OPEN (owner): favourites still do not join to installed cases by design hash (0 honest matches);
+  "Use in system" lands on an explicit not-found state for most starred designs. Either record the
+  asset join or keep the current honest refusal.
+- OPEN: the 37x7 polar contour interpolates for display; only the sampled angles/frequencies are
+  actual. Do not promote it to a heatmap of measured data.
+- OPEN: no installed verification above 2500 Hz; the wideband mode reports the goal and missing
+  support rather than fabricating points.
+- OPEN (from the scientific correction, unchanged): no REAL_DRIVER_INFORMED record, no installed-horn
+  identity field, mesh convergence only at 1000 Hz, no LF seat in the GUI.
+- DO NOT: read the 3D view as a physical mount or the driver circle as a real frame; quote the 3D
+  longest-edge/lambda note as a mesh-convergence result; enable the request builder submit from the
+  DOM.
+
 ## 2026-12-02 - Design Intelligence DI0: contracts frozen, G0 passed; owner gaps recorded
 
 - DONE (DI parent): DI0 complete per the execution package runbook - contracts frozen
