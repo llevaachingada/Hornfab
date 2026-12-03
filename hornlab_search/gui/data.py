@@ -2652,15 +2652,49 @@ def _seed_gate_key(p: Path, raw: dict, root: Path) -> tuple:
     return (_file_stamp(p), _file_stamp(brief_p))
 
 
+def _config_files(root: Path) -> list[Path]:
+    """The config YAML files ``list_configs`` indexes (not briefs, not drivers, not catalogs).
+
+    Factored out so the seed-gate-free preview index (:func:`_config_name_index`) walks exactly
+    the same files in the same order: name resolution in the sandbox must not drift from the
+    listing it links to.
+    """
+    ex = root / "examples"
+    return [p for p in sorted(ex.rglob("*.yaml"))
+            if not (p.name == "catalog.yaml" or p.name.startswith(".")
+                    or p.relative_to(ex).parts[0] in ("briefs", "drivers"))]
+
+
+def _config_name_index(root: Path) -> list[dict]:
+    """NAME -> PATH index over ``examples/`` that materializes NO geometry.
+
+    ``list_configs`` legitimately runs the honest seed gate on every config (it is the GUI's
+    ``disabled`` column). The sandbox preview only needs to resolve ONE name to ONE path, so
+    paying the gate for the whole tree there is pure waste and it does not scale: every preview
+    subprocess re-ran ``DesignSpace.from_config`` for all 1304 configs (measured 205.7 s for the
+    first 390 on this tree, ~0.53 s/config) before it could look at the config it was asked
+    about. That is what stalled the six bridge-preview subprocesses into their 180 s timeout.
+    """
+    cat = {e.get("config"): e for e in catalog(root)}
+    ex = root / "examples"
+    out = []
+    for p in _config_files(root):
+        try:
+            raw = _yaml_load(p.read_text(encoding="utf-8-sig")) or {}
+        except yaml.YAMLError:
+            continue
+        e = cat.get(p.relative_to(ex).as_posix(), {})
+        out.append({"path": p.relative_to(root).as_posix(), "name": raw.get("name") or p.stem,
+                    "catalog_name": e.get("name")})
+    return out
+
+
 def list_configs(root: Path) -> list[dict]:
     """Every runnable config under examples/ (not briefs, not the catalog), with its catalog entry."""
     cat = {e.get("config"): e for e in catalog(root)}
     ex = root / "examples"
     out = []
-    for p in sorted(ex.rglob("*.yaml")):
-        if (p.name == "catalog.yaml" or p.name.startswith(".")
-                or p.relative_to(ex).parts[0] in ("briefs", "drivers")):
-            continue
+    for p in _config_files(root):
         try:
             raw = _yaml_load(p.read_text(encoding="utf-8-sig")) or {}
         except yaml.YAMLError:
@@ -3533,13 +3567,20 @@ PREVIEW_NOTES_CAD = (
 
 
 def _preview_config(root: Path, name: str) -> dict:
-    """Resolve a config NAME through ``list_configs`` (never a client path); 404 when unknown.
+    """Resolve a config NAME to its path entry (never a client path); 404 when unknown.
 
-    Process-local memo on the two config-directory stamps: a live sandbox drag calls this on
-    every tick, and re-parsing ~46 YAML files per tick (measured 0.7 s under cProfile) would
-    swamp the 20-30 ms geometry. Adding/removing a config file changes a directory mtime and
-    rebuilds the index; file CONTENT edits do not change name -> path resolution (the seed gate
-    keeps its own per-file stamp cache).
+    Uses :func:`_config_name_index`, NOT ``list_configs``: the sandbox needs name -> path and
+    nothing else, while ``list_configs`` runs the seed gate (a real generator march) on every
+    config in ``examples/``. Routing this through the listing made one preview pay the gate for
+    all 1304 configs -- measured 205.7 s for the first 390 in a fresh process, i.e. the six
+    ``test_gui_bridge_preview`` subprocesses each blew past their 180 s budget before reaching
+    their own geometry.
+
+    Process-local memo on the config-directory stamps: a live sandbox drag calls this on every
+    tick, and re-parsing the tree per tick (measured 2.2 s for 1304 files, dominated by YAML
+    parsing) would swamp the 20-30 ms geometry. Adding/removing a config file changes a
+    directory mtime and rebuilds the index; file CONTENT edits do not change name -> path
+    resolution (the seed gate keeps its own per-file stamp cache).
     """
     key = str(root.resolve())
     try:
@@ -3551,7 +3592,7 @@ def _preview_config(root: Path, name: str) -> dict:
         signature = None
     cached = _PREVIEW_CONFIG_CACHE.get(key)
     if cached is None or signature is None or cached[0] != signature:
-        cached = (signature, list_configs(root))
+        cached = (signature, _config_name_index(root))
         _PREVIEW_CONFIG_CACHE[key] = cached
     for entry in cached[1]:
         if entry.get("name") == name:
@@ -3567,7 +3608,7 @@ def _preview_config(root: Path, name: str) -> dict:
     raise FileNotFoundError(f"unknown config {name!r}")
 
 
-#: ``root -> (directory stamps, list_configs entries)``; see ``_preview_config``.
+#: ``root -> (directory stamps, name index)``; see ``_preview_config``.
 _PREVIEW_CONFIG_CACHE: dict[str, tuple] = {}
 
 

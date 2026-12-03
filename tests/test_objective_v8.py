@@ -23,12 +23,15 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from hornlab_search.config import Config
 from hornlab_search.metrics.di import target_di_gaussian_db
 from hornlab_search.objective import DEFAULT_WEIGHTS
 from hornlab_search.objective.scalar_v4 import V4_WEIGHTED_KEYS
+from hornlab_search.objective.scalar_v7 import V7_DIAGNOSTIC_KEYS
 from hornlab_search.objective.scalar_v8 import (
     V8_ALL_KEYS,
     V8_DEFAULT_WEIGHTS,
+    V8_DIAGNOSTIC_KEYS,
     V8_MEASURED_TOLERANCES,
     V8_WEIGHTED_KEYS,
     LOADING_GATE_Z_MIN,
@@ -81,9 +84,15 @@ def test_v8_is_registered_nowhere_and_never_changes_a_default():
     # v9 registered 2026-11-17 (owner-approved, amended non-CD profile RFC); v8 stays a
     # sign-off-gated importable-only PROPOSAL and no default version changed. v10 (2026-11-18
     # PR-A, owner-gated) is registered as an explicit opt-in; no brief or default uses it.
-    assert SUPPORTED_OBJECTIVE_VERSIONS == (1, 2, 3, 4, 5, 6, 7, 9, 10)
+    # v11 (commit 22ae1f71, 2026-11-20 owner-directed: v10 plus the required objective.cd
+    # constant-directivity matrix) is registered on the same terms: a NEW identity that
+    # opt-in briefs name explicitly, never a default (dispatch pin only, own version file).
+    assert SUPPORTED_OBJECTIVE_VERSIONS == (1, 2, 3, 4, 5, 6, 7, 9, 10, 11)
     assert 8 not in _OBJECTIVE_SCORERS and 8 not in SUPPORTED_OBJECTIVE_VERSIONS
     assert tuple(sorted(_OBJECTIVE_SCORERS)) == SUPPORTED_OBJECTIVE_VERSIONS
+    # Registering a version must not move a default: the config dataclass default, the
+    # fallback a config without an ``objective:`` block gets, is still v1.
+    assert Config.__dataclass_fields__["objective_version"].default == 1
 
 
 def test_v8_key_set_is_v4_minus_load_plus_the_extras():
@@ -92,9 +101,18 @@ def test_v8_key_set_is_v4_minus_load_plus_the_extras():
     assert V8_DEFAULT_WEIGHTS == {"cov": 1.0, "rip": 1.0, "di": 0.3, "dislope": 0.5, "flat": 0.5,
                                   "distd": 0.0, "diag": 0.0, "flat_cv": 0.0}
     assert "load" not in V8_ALL_KEYS and "load" not in V8_DEFAULT_WEIGHTS
+    # The stored key set is v8's weighted terms plus the header keys plus the C1 diagnostic
+    # block it shares with v7 by design (``V8_DIAGNOSTIC_KEYS = V7_DIAGNOSTIC_KEYS``) plus
+    # the refusal flag. ``oa_excess_raw`` joined v7's C1 block in commit 4db14538 (2026-11-16,
+    # H12 opt-in off-axis excess, ``objective.oa_excess_tol``): it is a read-only diagnostic,
+    # never a weight, and under v8 it stays unmeasured (v8 has no H12 knob), so the v4-minus-
+    # load relation above is untouched. Both halves are pinned: the inheritance AND the exact
+    # diagnostic set, so no further key can leak in silently.
+    assert set(V8_DIAGNOSTIC_KEYS) == {"lfp20_hz", "lfp50_hz", "rez_min_from_fx", "f11_hz",
+                                      "loaded_hi_hz", "oa_excess_raw"}
     assert set(V8_ALL_KEYS) == set(V8_WEIGHTED_KEYS) | {
-        "penalty", "total", "n_nan", "n_in_band", "di_estimated",
-        "lfp20_hz", "lfp50_hz", "rez_min_from_fx", "f11_hz", "loaded_hi_hz", "gate_failed"}
+        "penalty", "total", "n_nan", "n_in_band", "di_estimated", "gate_failed"
+    } | set(V7_DIAGNOSTIC_KEYS)
 
 
 def test_params_require_every_tolerance_and_reject_bad_values():

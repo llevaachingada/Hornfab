@@ -163,6 +163,39 @@ def test_mesher_freeform_reproduces_the_analytic_meridian(name):
     assert err <= 0.2, f"{name}: mesher FREEFORM deviates {err:.3f} mm from the analytic meridian"
 
 
+def test_product_fit_is_soft_and_the_candidate_ceiling_is_the_hard_limit():
+    """SIZE_POLICY (owner 2026-11-30): the product box is a soft objective; the candidate
+    ceiling ``min(product * 1.30, sanity 1200)`` is not. The 800 mm mouth used by the failure
+    marker tests is past BOTH for this legacy brief (which declares no max_utilization, so its
+    candidate limits equal its product box), so that refusal is legitimate; it must not be
+    softened just to fit a product box. The refusal kind stays invalid_envelope: it is a
+    pre-mesh envelope estimate, not invalid_geometry and not a resource failure."""
+    from dataclasses import replace
+    from hornlab_search.config import envelope_policy
+    from hornlab_search.design.generators import registry
+    cfg = _cfg("conical")
+    assert envelope_policy(cfg.brief).candidate_limits_mm == (360.0, 360.0, 220.0)
+    exploration = replace(cfg, brief={**cfg.brief, "envelope": {
+        **cfg.brief["envelope"], "enforce": False, "max_utilization": 1.30}})
+    policy = envelope_policy(exploration.brief)
+    assert policy.mode == "exploration"
+    assert policy.candidate_limits_mm == (468.0, 468.0, 286.0)      # 360 x 1.30, 220 x 1.30
+    space = DesignSpace.from_config(exploration)
+    # 400 mm mouth: outside the 360 mm product box, inside the 468 mm candidate ceiling -> legal
+    wide = space.design_from_knobs({**space.seed_knobs, "h_rm_mm": 200.0})
+    assert GENERATOR_ERROR_KEY not in wide.params
+    assert registry.envelope_overshoot_estimate(wide.params, exploration.brief) == 0.0
+    # 480 mm inner mouth: past the candidate ceiling -> the generator refuses before any mesh
+    too_wide = space.design_from_knobs({**space.seed_knobs, "h_rm_mm": 240.0})
+    err = too_wide.params[GENERATOR_ERROR_KEY]
+    assert err.startswith("GeneratorError: invalid_envelope") and "468" in err
+    # and the same 480 mm mouth is refused under the production (product-box) brief too: the
+    # 800 mm failure tests sit beyond every ceiling, they are not a product-box clamp artifact
+    prod_space = DesignSpace.from_config(cfg)
+    prod = prod_space.design_from_knobs({**prod_space.seed_knobs, "h_rm_mm": 240.0})
+    assert prod.params[GENERATOR_ERROR_KEY].startswith("GeneratorError: invalid_envelope")
+
+
 def test_envelope_violation_applies_to_any_mesh():
     from hornlab_search.search.evaluate import envelope_violation
     from hornlab_search.types import MeshResult
@@ -192,20 +225,27 @@ def test_failure_marker_replays_without_counting(tmp_path):
     from hornlab_search.search import evaluate as E
     cfg = _cfg("conical")
     space = DesignSpace.from_config(cfg)
-    bad = space.design_from_knobs({**space.seed_knobs, "h_rm_mm": 400.0})   # envelope -> invalid
+    bad = space.design_from_knobs({**space.seed_knobs, "h_rm_mm": 400.0})   # envelope -> refused
+    # h_rm_mm 400 puts the inner mouth at 800 mm, far past this legacy brief's candidate ceiling
+    # (360 x 1.30 = 468 mm; the brief declares no max_utilization, so min(product, sanity) =
+    # 360 mm). The refusal path is the generator's pre-mesh envelope check, which
+    # evaluate._generator_error_kind codes as invalid_envelope -- not invalid_geometry; SIZE_POLICY
+    # is explicit that the three refusal kinds must not be conflated. The marker semantics under
+    # test (deterministic refusal replayed, never charged a solve) are unchanged.
     # Pin physics SHAs: with unknown SHAs (no physics libs installed) the shared solve cache is
     # deliberately disabled, so the marker path would never run. Pinning exercises it everywhere.
     shas = {k: "0" * 40 for k in ("hornlab_beat_bem", "hornlab_bempp_bem", "hornlab_mesher")}
     ctx1 = E.make_context(cfg, None, cache_dir=tmp_path / "cache", lib_shas=shas)
     ev1 = E.evaluate(bad, space, cfg, "screen", tmp_path / "run1", None, None, ctx=ctx1)
-    assert ev1.error.startswith("invalid_geometry") and not ev1.cached
+    assert ev1.error.startswith("invalid_envelope") and not ev1.cached
+    assert "800 x 800" in ev1.error                     # the envelope refusal, not a mesh failure
     # A1: failure markers live under the physics-namespaced solve cache, not the flat root.
     assert ctx1.solve_cache_root is not None
     markers = list((ctx1.solve_cache_root / "failures").glob("*.json"))
-    assert len(markers) == 1 and json.loads(markers[0].read_text())["kind"] == "invalid_geometry"
+    assert len(markers) == 1 and json.loads(markers[0].read_text())["kind"] == "invalid_envelope"
     ctx2 = E.make_context(cfg, None, cache_dir=tmp_path / "cache", lib_shas=shas)
     ev2 = E.evaluate(bad, space, cfg, "screen", tmp_path / "run2", None, None, ctx=ctx2)
-    assert ev2.error.startswith("invalid_geometry") and ev2.cached
+    assert ev2.error.startswith("invalid_envelope") and ev2.cached
     row = json.loads((tmp_path / "run2" / "search.ndjson").read_text().splitlines()[0])
     assert row["generator"]["knobs"]["h_rm_mm"] == 400.0
 
@@ -219,7 +259,9 @@ def test_failure_marker_is_ignored_after_a_library_change(tmp_path):
     E.evaluate(bad, space, cfg, "screen", tmp_path / "r1", None, None, ctx=ctx1)
     ctx2 = E.make_context(cfg, None, cache_dir=tmp_path / "c", lib_shas={"hornlab_mesher": "new"})
     ev = E.evaluate(bad, space, cfg, "screen", tmp_path / "r2", None, None, ctx=ctx2)
-    assert ev.error.startswith("invalid_geometry") and not ev.cached     # re-evaluated, not replayed
+    # re-evaluated, not replayed: the stored verdict came from other library pins (kind is the
+    # pre-mesh envelope refusal, see test_failure_marker_replays_without_counting)
+    assert ev.error.startswith("invalid_envelope") and not ev.cached
 
 
 def test_campaign_counts_keys_from_yaml_bounds():

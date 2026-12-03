@@ -192,7 +192,11 @@ def source_coverage(repo_root: Path) -> dict:
             continue
         scanned.append(rel)
         try:
-            tree = ast.parse(path.read_text(encoding="utf-8"), filename=rel)
+            # ``utf-8-sig``: hornlab_search/search/evaluate.py (and any Edit-era source) may
+            # carry a UTF-8 BOM. Reading it as plain utf-8 leaves a U+FEFF prefix that makes
+            # ``ast.parse`` raise SyntaxError, which silently dropped the whole normal-solve
+            # path (``_compute``) from caller coverage -- the historical BOM blind spot.
+            tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=rel)
         except (OSError, SyntaxError) as exc:
             problems.append(f"{rel}: unreadable ({type(exc).__name__}: {exc})")
             continue
@@ -257,7 +261,8 @@ def _read_entry(path: Path, *, want_hashes: bool) -> dict:
     status = None
     if out["status_present"]:
         try:
-            status = json.loads(status_path.read_text(encoding="utf-8"))
+            # a BOM'd status.json is still a valid entry: decode it, don't report a read error
+            status = json.loads(status_path.read_text(encoding="utf-8-sig"))
             if not isinstance(status, dict):
                 raise ValueError("status.json is not an object")
             out["status_keys"] = sorted(status)

@@ -494,8 +494,17 @@ def _generator_history_fallback(cfg, path: str, report: dict, space, from_runs,
     """
     version_self = int(getattr(cfg, "objective_version", 1))
     raw_self = getattr(cfg, "raw", None) or {}
-    brief_self = raw_self.get("brief_file") or (
-        raw_self.get("brief") if isinstance(raw_self.get("brief"), dict) else None)
+    raw_self = raw_self if isinstance(raw_self, dict) else {}
+    # Compare the tagged, location-independent brief identity the production helper uses
+    # (``warmstart._brief_key``: ("path", brief_file) or ("embedded", content sha)) instead of a
+    # bare path/dict: the production identity has been a tuple since the embedded-brief change,
+    # so the old comparison could never match. A run snapshot may record the brief either as the
+    # embedded dict (the merged ``cfg.raw`` shape) or as a bare ``brief_file`` path, so accept
+    # both spellings OF THIS CONFIG'S OWN BRIEF; a different path or content hash still refuses.
+    brief_self = {warmstart._brief_key(raw_self)}
+    if isinstance(raw_self.get("brief_file"), str):
+        brief_self.add(warmstart._brief_key({"brief_file": raw_self["brief_file"]}))
+    brief_self_label = " or ".join(warmstart._brief_label(b) for b in sorted(brief_self, key=str))
     sources = []
     for run_dir in from_runs or []:
         run_dir = Path(run_dir)
@@ -505,12 +514,12 @@ def _generator_history_fallback(cfg, path: str, report: dict, space, from_runs,
             report["findings"].append(_finding(
                 "WARN", "history_unusable", f"generator history is unusable: {exc}", path))
             return None
-        if version != version_self or brief != brief_self:
+        if version != version_self or brief not in brief_self:
             report["findings"].append(_finding(
                 "WARN", "history_unusable",
                 f"generator history is unusable: {run_dir} has objective version {version} "
-                f"and brief {brief!r}, this config has version {version_self} and brief "
-                f"{brief_self!r}",
+                f"and {warmstart._brief_label(brief)}, this config has version {version_self} "
+                f"and {brief_self_label}",
                 path))
             return None
         if str(run_json.get("family")) != str(cfg.family):

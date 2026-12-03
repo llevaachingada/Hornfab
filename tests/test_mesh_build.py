@@ -48,6 +48,18 @@ def osse_seed(osse_cfg):
     return DesignSpace.from_config(osse_cfg).seed
 
 
+@pytest.fixture(scope="module")
+def full_3000(osse_cfg, osse_seed, tmp_path_factory):
+    """The full-domain 3000 Hz mesh both half-domain pairings divide by.
+
+    Both parametrizations build exactly this mesh (same seed, spec and cfg) and only read its
+    ``n_triangles``, so it is built once per module instead of once per quadrant case. Nothing
+    else is reused: each test still builds its own half-domain mesh.
+    """
+    out = tmp_path_factory.mktemp("full3000")
+    return build.build_mesh(osse_seed, spec(3000.0, "1234"), big(osse_cfg), out)
+
+
 def example_seeds():
     out = {}
     for name in ("osse_baseline.yaml", "icw_termination.yaml", "freeform_hv.yaml"):
@@ -205,11 +217,11 @@ def test_quarter_is_a_quarter(osse_cfg, osse_seed, tmp_path):
 
 
 @pytest.mark.parametrize("quadrants,plane", [("12", "xz"), ("14", "yz")])
-def test_half_domain_symmetry_pairing(quadrants, plane, osse_cfg, osse_seed, tmp_path):
+def test_half_domain_symmetry_pairing(quadrants, plane, osse_cfg, osse_seed, tmp_path, full_3000):
     """Silent killer #2: what we ask for, what the mesher built, and the solver flag agree."""
     r = build.build_mesh(osse_seed, spec(3000.0, quadrants), big(osse_cfg), tmp_path)
     assert r.symmetry_plane == plane == sizing.SYMMETRY_PLANE[quadrants]
-    full = build.build_mesh(osse_seed, spec(3000.0, "1234"), big(osse_cfg), tmp_path / "full")
+    full = full_3000
     assert r.n_triangles / full.n_triangles == pytest.approx(0.5, rel=0.20)
 
 

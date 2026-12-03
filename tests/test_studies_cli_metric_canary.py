@@ -6,6 +6,7 @@ made; a counting fake backend is instrumented to prove the dry run is zero-call.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -19,6 +20,17 @@ from hornlab_search.studies.cli import (EXIT_INVALID, EXIT_OK, EXIT_UNAVAILABLE,
 from test_studies_metric import _stages
 from test_studies_metric_offline_package import _offline
 from test_studies_package_metric_real import _approval_record, _real_stages
+
+
+#: The canary's subject is the CLI gate, not ambient pip metadata.  ``collect_lib_shas`` reports
+#: ``unknown`` for any HornLab distribution that is not installed in the running interpreter (the
+#: optional ``[crosscheck]`` extra provides ``hornlab_bempp_bem``), and the real-metric pin guard
+#: then correctly refuses to prepare a package.  Inject deterministic 40-hex git-style pins instead,
+#: the same seam ``test_studies_package_metric_real`` uses for its ``dependency_pins`` option; the
+#: guard itself (accept 40/64-hex, refuse ``unknown``/``UPPER``/short) is tested there.
+_DEPENDENCY_PINS = {key: hashlib.sha1(key.encode()).hexdigest()
+                    for key in ("hornlab_mesher", "hornlab_bempp_bem", "hornlab_beat_bem",
+                                "hornlab_plots")}
 
 
 def invoke(argv, capsys):
@@ -69,6 +81,10 @@ def _cli_root(tmp_path, monkeypatch):
     record = _approval_record(tmp_path, stages, status='HELD_PENDING_PARENT_RELEASE',
                               owner_authorization={'authorized': False})
     monkeypatch.setattr(package_mod, 'repo_root', lambda: tmp_path)
+    # Both the prepare path (package.prepare_real_metric_package) and the execute gate
+    # (production) read the module attribute at call time, so one patch covers the whole flow.
+    from hornlab_search.search import evaluate as evaluate_mod
+    monkeypatch.setattr(evaluate_mod, 'collect_lib_shas', lambda: dict(_DEPENDENCY_PINS))
     return stages, record
 
 
@@ -86,6 +102,8 @@ def test_cli_prepare_then_dry_run_is_zero_backend(tmp_path, capsys, monkeypatch)
     assert code == EXIT_OK and prepared['ok'] is True
     package = prepared['package']
     assert package['metric']['provenance_mode'] == 'real_metric_v1'
+    # The CLI must carry the ambient pins it read, not drop them.
+    assert package['dependency_pins'] == _DEPENDENCY_PINS
     assert package['budget'] == {'screen_calls': 8, 'verify_calls': 2,
                                  'total_calls': 10, 'attempts': 60}
     assert prepared['approvals']['status'] == 'HELD_PENDING_PARENT_RELEASE'

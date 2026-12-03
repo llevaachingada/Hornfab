@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import threading
+import time
 from pathlib import Path
 
 import numpy as np
@@ -14,11 +16,17 @@ from b8_fake_study import (CanonicalJournal, CoupledEvaluator, SNAPSHOT, canonic
 from hornlab_search.dataset.store import DatasetStore
 from hornlab_search.gui import data_studies
 from hornlab_search.gui.server import App
+from hornlab_search.gui.study_jobs import (
+    StudyJobError,
+    StudySolveDesignJobs,
+    read_solve_ledger,
+)
 from hornlab_search.studies import cli
 from hornlab_search.studies.lanes import StudyLane
 from hornlab_search.studies.runner import run_package
 from hornlab_search.studies.service import StudyService
 
+ROOT = Path(__file__).resolve().parents[1]
 STUDY_MODULES = [
     Path('hornlab_search/studies/schema.py'),
     Path('hornlab_search/studies/store.py'),
@@ -33,6 +41,10 @@ STUDY_MODULES = [
 FORBIDDEN_CLEANUP = ('gpu-clean', 'clear_stale_hosts', 'taskkill',
                      'subprocess.Popen', 'subprocess.run', 'os.kill',
                      '.terminate(', '.kill(')
+#: The trusted executor adapter for ``solve_design`` is deliberately NOT study code: it owns the
+#: one bounded child launch, and the guard below proves it can do nothing else to the host.
+STUDY_EXEC_ADAPTER = Path('hornlab_search/gui/study_verify_exec.py')
+DESIGN = 'abc12345'
 
 
 def _lane(tmp_path):
@@ -118,6 +130,245 @@ def test_study_modules_have_no_host_cleanup_or_process_kill_paths():
             if token in text:
                 hits.append((relative.as_posix(), token))
     assert hits == [], f'study path can touch hosts/processes: {hits}'
+
+
+#: The executor adapter is allowed exactly one bounded child launch, so ``subprocess.Popen`` is
+#: counted rather than banned; everything that could touch ANOTHER process stays forbidden.
+FORBIDDEN_HOST_SIGNALS = ('gpu-clean', 'clear_stale_hosts', 'taskkill',
+                          'subprocess.run', 'os.kill', '.terminate(', '.kill(')
+
+
+def test_study_executor_adapter_has_no_host_cleanup_or_kill_paths():
+    """Moving the launch out of the study module must not smuggle in host cleanup."""
+    text = (ROOT / STUDY_EXEC_ADAPTER).read_text(encoding='utf-8')
+    hits = [token for token in FORBIDDEN_HOST_SIGNALS if token in text]
+    assert hits == [], f'executor adapter can touch hosts/processes: {hits}'
+    # Exactly ONE reviewed child launch: the ordinary CLI verify body, never a shell string.
+    assert text.count('subprocess.Popen') == 1
+    assert '"verify"' in text
+    assert 'CREATE_NO_WINDOW' in text
+
+
+def _study_registry(tmp_path):
+    """A real study registry with one measured physical observation for DESIGN."""
+    service = StudyService(tmp_path / 'registry')
+    config = ROOT / 'examples' / 'osse_baseline.yaml'
+    created = service.create_study({
+        'protocol': 'bo-study-v1.1', 'question': 'b8 solve guard',
+        'policy': {'proposal_policy': 'scalar'},
+        'task': {'config': str(config)}}, 'create')
+    sid = created['id']
+    payloads = {
+        'snapshot': {'task': {'config': str(config)}},
+        'results': {'status': 'pool_exhausted', 'observations': [{
+            'candidate': {'design_hash': DESIGN, 'kind': 'screen',
+                          'params': {'L_mm': 120.0}},
+            'result': {'design_hash': DESIGN, 'kind': 'screen', 'observed_j': 2.5,
+                       'physical_measurement': True, 'params': {'L_mm': 120.0}}}]},
+    }
+    for kind, payload in payloads.items():
+        service.attach_artifact(sid, 1, kind, json.dumps(payload).encode(), {}, kind)
+    return service, sid
+
+
+def _solve_request(key='k1'):
+    return {'kind': 'solve_design', 'expected_revision': 1,
+            'idempotency_key': key, 'design_hash': DESIGN}
+
+
+def _solve_jobs(service, tmp_path, **kw):
+    return StudySolveDesignJobs(service, runs_root=tmp_path / 'runs', root=tmp_path,
+                                gpu_busy=lambda: None, **kw)
+
+
+def _complete_executor(calls, gate=None):
+    """A fake verify worker: counts launches, optionally parks, then leaves a measured design."""
+    def executor(run_dir, design_hash, env):
+        calls.append(design_hash)
+        if gate is not None:
+            assert gate.wait(5), 'test gate was never released'
+        design = run_dir / 'designs' / design_hash
+        design.mkdir(parents=True, exist_ok=True)
+        (design / 'metrics.json').write_text(json.dumps({'freqs_hz': [100.0]}), encoding='utf-8')
+        with (run_dir / 'search.ndjson').open('a', encoding='utf-8') as handle:
+            handle.write(json.dumps({'ok': True, 'design_hash': design_hash,
+                                     'mode': 'verify', 'objective': 2.4}) + '\n')
+        return 0
+    return executor
+
+
+def _wait_until(predicate, timeout=5.0):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if predicate():
+            return True
+        time.sleep(0.01)
+    return predicate()
+
+
+def _run_status(bridge, job_id):
+    job = (read_solve_ledger(bridge.store_root)['jobs'] or {}).get(job_id) or {}
+    return job.get('status')
+
+
+def test_solve_design_duplicate_submissions_launch_one_worker(tmp_path):
+    service, sid = _study_registry(tmp_path)
+    calls = []
+    bridge = _solve_jobs(service, tmp_path, synchronous=True,
+                         runner=_complete_executor(calls))
+
+    first = bridge.submit(sid, _solve_request())
+    second = bridge.submit(sid, _solve_request())
+
+    assert first['job_id'] == second['job_id']
+    assert second['status'] == 'complete'
+    assert calls == [DESIGN]
+    assert len(list((tmp_path / 'runs').glob('*'))) == 1
+    assert len(read_solve_ledger(service.store.root)['jobs']) == 1
+
+
+def test_solve_design_concurrent_duplicate_submits_launch_one_worker(tmp_path):
+    """The reservation is atomic, so a double click cannot launch two children."""
+    service, sid = _study_registry(tmp_path)
+    calls, gate = [], threading.Event()
+    bridge = _solve_jobs(service, tmp_path, runner=_complete_executor(calls, gate))
+    barrier = threading.Barrier(2)
+    results, errors = [], []
+
+    def submit():
+        try:
+            barrier.wait(5)
+            results.append(bridge.submit(sid, _solve_request()))
+        except Exception as exc:  # noqa: BLE001 - surfaced below, never swallowed
+            errors.append(exc)
+
+    threads = [threading.Thread(target=submit) for _ in range(2)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(5)
+
+    assert errors == []
+    assert len(results) == 2
+    assert {row['job_id'] for row in results} == {results[0]['job_id']}
+    job_id = results[0]['job_id']
+    assert len(read_solve_ledger(service.store.root)['jobs']) == 1
+    assert _wait_until(lambda: calls == [DESIGN]), calls
+    gate.set()
+    assert _wait_until(lambda: _run_status(bridge, job_id) == 'complete'), results
+
+
+def test_solve_design_ambiguous_launch_is_unknown_and_never_relaunched(tmp_path):
+    service, sid = _study_registry(tmp_path)
+    calls = []
+
+    def dies_after_spawn(run_dir, design_hash, env):
+        calls.append(design_hash)
+        raise RuntimeError('executor died between create and exec')
+
+    bridge = _solve_jobs(service, tmp_path, synchronous=True, runner=dies_after_spawn)
+    job = bridge.submit(sid, _solve_request())
+
+    assert job['status'] == 'unknown'
+    assert 'launch outcome unknown: RuntimeError' in job['reason']
+    replay = bridge.submit(sid, _solve_request())
+    assert replay['job_id'] == job['job_id'] and replay['status'] == 'unknown'
+    assert calls == [DESIGN], 'an ambiguous launch must never be retried automatically'
+    ledger = read_solve_ledger(service.store.root)
+    assert f'{sid}/{DESIGN}' not in ledger['solves']
+    meta = json.loads((tmp_path / 'runs' / job['run_id'] / 'run.json').read_text(encoding='utf-8'))
+    assert meta['status'] == 'unknown'
+
+
+def test_solve_design_unavailable_executor_is_a_typed_capability_gap(tmp_path, monkeypatch):
+    from hornlab_search.gui import study_verify_exec
+
+    service, sid = _study_registry(tmp_path)
+
+    def unavailable(root, runs_root):
+        raise ImportError('study interpreter adapter is not installed')
+
+    monkeypatch.setattr(study_verify_exec, 'default_verify_executor', unavailable)
+    bridge = _solve_jobs(service, tmp_path)
+    with pytest.raises(StudyJobError) as exc:
+        bridge.submit(sid, _solve_request())
+    assert exc.value.http_status == 503
+    assert 'executor unavailable' in str(exc.value)
+    ledger = read_solve_ledger(service.store.root)
+    assert ledger['jobs'] == {} and ledger['keys'] == {}
+    assert not (tmp_path / 'runs').exists()
+
+
+def test_solve_design_cancellation_is_ledger_only_and_discards_the_result(tmp_path):
+    service, sid = _study_registry(tmp_path)
+    calls, started, gate = [], threading.Event(), threading.Event()
+
+    def parked_executor(run_dir, design_hash, env):
+        started.set()
+        assert gate.wait(5), 'test gate was never released'
+        return _complete_executor(calls)(run_dir, design_hash, env)
+
+    bridge = _solve_jobs(service, tmp_path, runner=parked_executor)
+    job = bridge.submit(sid, _solve_request())
+    assert started.wait(5), 'the worker never reached the executor'
+    job = read_solve_ledger(service.store.root)['jobs'][job['job_id']]
+    assert job['run_id'], 'the worker must prepare its run before the child starts'
+
+    cancelled = bridge.cancel(sid, {'job_id': job['job_id'], 'idempotency_key': 'c1'})
+    assert cancelled['status'] == 'interrupted'
+    # Idempotent: no second transition, no process work.
+    assert bridge.cancel(sid, {'job_id': job['job_id'],
+                               'idempotency_key': 'c2'})['status'] == 'interrupted'
+    assert calls == []
+
+    gate.set()      # the child finishes normally; the GUI never signals it
+    run_dir = tmp_path / 'runs' / job['run_id']
+
+    def run_json():
+        try:
+            return json.loads((run_dir / 'run.json').read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return {}
+
+    assert _wait_until(lambda: run_json().get('status') == 'interrupted'), run_json()
+    assert _run_status(bridge, job['job_id']) == 'interrupted'
+    assert calls == [DESIGN], 'the child ran to completion and was never killed'
+    assert (run_dir / 'designs' / DESIGN / 'metrics.json').is_file(), 'child was not killed'
+    assert f'{sid}/{DESIGN}' not in read_solve_ledger(service.store.root)['solves']
+
+
+def test_solve_design_restart_interrupts_orphans_and_never_relaunches(tmp_path):
+    service, sid = _study_registry(tmp_path)
+    dead_pid = 0x7FFFFFFF
+    ledger = {'version': 1, 'solves': {},
+              'keys': {f'{sid}:k1': 'orphan'},
+              'jobs': {
+                  'orphan': {'job_id': 'orphan', 'study_id': sid, 'design_hash': DESIGN,
+                             'status': 'running', 'reason': None, 'run_id': None,
+                             'idempotency_key': 'k1', 'pid': dead_pid,
+                             'started_utc': '2026-12-02T00:00:00Z', 'finished_utc': None},
+                  'live': {'job_id': 'live', 'study_id': sid, 'design_hash': DESIGN,
+                           'status': 'running', 'reason': None, 'run_id': None,
+                           'idempotency_key': 'k-other', 'pid': os.getpid(),
+                           'started_utc': '2026-12-02T00:00:00Z', 'finished_utc': None},
+              }}
+    (service.store.root / 'study_solve_designs.json').write_text(
+        json.dumps(ledger), encoding='utf-8')
+
+    calls = []
+    bridge = _solve_jobs(service, tmp_path, runner=_complete_executor(calls))
+    jobs = read_solve_ledger(service.store.root)['jobs']
+    assert jobs['orphan']['status'] == 'interrupted'
+    assert 'GUI process ended' in jobs['orphan']['reason']
+    assert jobs['live']['status'] == 'running', 'a live GUI-owned solve must not be reconciled away'
+
+    replay = bridge.submit(sid, _solve_request('k1'))
+    assert replay['status'] == 'interrupted' and replay['job_id'] == 'orphan'
+    assert calls == [], 'a restart must never relaunch an orphaned solve'
+    with pytest.raises(StudyJobError) as exc:
+        bridge.submit(sid, _solve_request('k-new'))
+    assert exc.value.http_status == 409 and 'already active' in str(exc.value)
+    assert calls == []
 
 
 def test_list_and_detail_endpoints_do_not_read_artifact_bytes(tmp_path, monkeypatch):

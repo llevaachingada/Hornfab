@@ -634,7 +634,14 @@ def check_size_admission(job, root):
     from hornlab_search.config import load_config
     from hornlab_search.search.campaign_size_policy import require_new_campaign, report
     brief = resolved_flag("--brief")
-    cfg = load_config(path, **({"brief": root / brief} if brief else {}))
+    try:
+        cfg = load_config(path, **({"brief": root / brief} if brief else {}))
+    except Exception as exc:  # noqa: BLE001 - dry-run reports an unloadable config, never guesses
+        # Same refusal path as ``zero_dimension_searches``: a config that cannot be loaded is
+        # reported and skipped here, and the job names its own error when it actually runs.
+        # Only a LOADED config is admitted by the size policy, which stays strict below.
+        print(f"  NOTE job {job.id}: size-policy admission skipped (unloadable config: {exc})")
+        return
     reason = resolved_flag("--size-policy-exception")
     print(f"  job {job.id}: " + report(require_new_campaign(cfg, exception=reason), reason))
 

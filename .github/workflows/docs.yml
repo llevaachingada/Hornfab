@@ -34,6 +34,11 @@ on:
     branches: [main]
     paths: *paths
 
+# Same rule as ci.yml: a newer commit on the same PR makes the older docs check pointless.
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   docs:
     runs-on: ubuntu-latest

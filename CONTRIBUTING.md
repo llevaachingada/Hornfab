@@ -22,6 +22,41 @@ Read `CLAUDE.md` first, then `docs/CONTINUITY.md`. The plan in `docs/plan/` is t
   `config.yaml` snapshot, so reproducibility survives. Do not copy an unchanged config into a new
   generation just to keep the directories parallel.
 
+## Tests
+
+- **Ordinary commits and development-branch pushes:** run the targeted slice for what you changed.
+  `.venv\Scripts\python.exe tools/agent/test_runner.py --target <core|gui|mesh|search|research>`
+  runs serially with the BLAS thread caps; `git diff --name-only | .venv\Scripts\python.exe
+  tools/agent/test_runner.py --mapped` prints the conservative test-file list for the change,
+  `NATIVE` for native-only work, or `FULL` when the change reaches shared code. `--target list`
+  lists the slices.
+- **Before merging to `main` (once per merge batch):** the standard complete offline suite,
+  `.venv\Scripts\python.exe tools/agent/test_runner.py --full`. It runs
+  `-m "not slow and not gpu and not crosscheck and not native"` at `-n 6 --dist loadscope`, sets the
+  thread caps, writes JUnit XML under `runs/junit/` and refuses (exit 3) while another full suite
+  holds `runs/.locks/test_runner_full.lock`. Paste its counts in the PR/checkpoint. The merge gate
+  also includes the native category run separately (see below) before the checkpoint/release.
+- **Native work is its own category, not a skip.** Meshing, CAD/native-build and real-solve tests
+  carry the `native` marker (set in `tests/conftest.py`); they are deselected from the offline modes
+  above, never deleted or permanently skipped. Run them with
+  `.venv\Scripts\python.exe tools/agent/test_runner.py --target native` (serial, same thread caps)
+  when diagnosing meshing/CAD/solve areas and before checkpoints or releases, and paste its counts
+  next to the offline ones. Owner direction 2026-12-01 supersedes the 2026-11-13 "one fast lane"
+  decision: this is a category separation; no assertion is weakened.
+- **Never** use `-n auto`, drop the thread caps, or run two full suites at once. Only one full
+  suite runs machine-wide, regardless of how many agents are active.
+- GPU/mesher checkpoints are unchanged and stay out of both offline modes: `pytest -m "gpu"` runs
+  in its own terminal, and every unattended GPU job keeps `HORNLAB_GPU_LOCK=refuse`.
+- A change to shared core (`hornlab_search/types.py`, `config.py`, `search/evaluate.py`,
+  `search/cma*`, `dataset/record.py`, `objective/**`), `examples/**`, `pyproject.toml`,
+  `TOOLCHAIN.md`, CI config, `tests/conftest.py` or `tests/fixtures/**` always needs `--full`;
+  `--mapped` prints `FULL` for those.
+- Mapping, targets and the full-suite fallback rule:
+  `docs/guides/TEST_TARGETING_2026-12-01.md`. **Pending owner sign-off:** the 2026-12-01 amendment
+  in that guide would make targeted tests the sufficient gate for ordinary commits and
+  development-branch pushes, with complete validation still mandatory before `main`. Until it is
+  signed, treat it as guidance, not policy.
+
 ## The 8 hard rules (verbatim from `docs/plan/00_ORCHESTRATOR.md`)
 
 > **Owner amendment 2026-10-24 to rule 1:** never hand-edit the installed copies in `.venv`; changes to Magnus's packages (Python or Julia) are allowed through our pinned forks, following `docs/guides/FORKS.md` (branch, commit, install by SHA, pin in `pyproject.toml` + `TOOLCHAIN.md`, validate before data counts). Rule 2 still means no new solver/mesher from scratch.

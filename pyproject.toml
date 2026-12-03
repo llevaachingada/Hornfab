@@ -66,5 +66,6 @@ markers = [
   "slow: needs a real BEM solve",
   "gpu: needs a working CUDA backend",
   "crosscheck: needs hornlab-bempp-bem",
+  "native: real mesher/CAD/native-geometry or real-solve work; separate category, not a skip",
 ]
 addopts = "-ra -q"

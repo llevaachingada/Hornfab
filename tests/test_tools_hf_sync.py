@@ -116,6 +116,10 @@ def test_push_packs_then_uploads_under_the_lab_prefix_with_xet_disabled(fake_dat
 
 
 def test_push_dry_run_makes_no_network_call(fake_dataset, tmp_path, monkeypatch):
+    # The "text" group walks RUNS_ROOT. Point it at this test's tmp dir: the real repo has
+    # thousands of runs/ files, which made this dry-run test spend ~55 s (158 s under -n 6)
+    # enumerating data unrelated to the assertion. The real _files/pack path still runs.
+    monkeypatch.setattr(hf_sync, "RUNS_ROOT", tmp_path / "runs")
     calls = _commands(monkeypatch)
     hf_sync.push("collin", "myname/hornlab-search-data", tmp_path / "stage", ["text"],
                  dry_run=True, dataset_root=fake_dataset)

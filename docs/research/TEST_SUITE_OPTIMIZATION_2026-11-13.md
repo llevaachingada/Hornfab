@@ -542,3 +542,61 @@ Machine: 24 logical cores, Windows, `.venv` with `hornlab_mesher`, `hornlab_beat
 `hornlab_bempp_bem`, `build123d`, `torch`, `hornlab_plots` installed (so every `requires_*` gate runs).
 The capture was taken while two read-only audit lanes were also running, so absolute seconds are
 slightly pessimistic; the ranking and the shares are stable against the 2026-11-12 capture.
+
+---
+
+## 2026-12-01 reconciliation (appended; sections 0-8 above are unchanged history)
+
+Written by the test-workflow pass on 2026-12-01. No new timings are claimed and no test, marker or
+CI file was edited.
+
+**Applied vs open, as of 2026-12-01.** Phase 0 (xdist `-n 6 --dist loadscope` with single-thread
+BLAS), Phase 1b (fused GPU lane, advisory GPU lock) and Phase 3 (CI topology) are in place as
+recorded in section 4. Phase 1 (`slow` lane) is cancelled by the owner decision quoted there.
+Phase 2 (fixture re-computation) and Phase 4 (curation with a bar) have no new evidence in this
+pass; the open decisions in section 7 (branch protection, worktree retirement, the bayes coverage
+hole) are still open. The `-n 6`, `--dist loadscope`, `-p no:cacheprovider` canonical command is
+unchanged and remains the only full-suite shape.
+
+**What this pass adds.** `tools/agent/test_runner.py` wraps that canonical command so lanes do not
+retype it: `--full` acquires `runs/.locks/test_runner_full.lock` (a second `--full` exits 3),
+writes JUnit XML under `runs/junit/`, prints wall time and the slowest cases, and always sets the
+five thread caps; `--target core|gui|mesh|search|research` runs a serial subsystem slice with the
+same selection and caps; `--mapped` turns changed paths into a conservative test-file list and
+prints `FULL` for shared core (`types.py`, `config.py`, `search/evaluate.py`, `search/cma*.py`,
+`dataset/record.py`, `objective/**`), `examples/**`, selection/tooling config and `tests/conftest.py`.
+`--dry-run` prints the exact argv. Contract: `docs/guides/TEST_TARGETING_2026-12-01.md`.
+
+**Does it change any measurement here?** No. It encodes the measured levers (six workers, loadscope,
+caps) and does not revisit `-n 8` (measured worse) or `-n auto` (forbidden on this box). It also
+does not create a `slow` lane, so the "no test is deferred" property of section 4 holds.
+
+**New hermeticity evidence.** The audit recorded in the guide finds five modules that read
+gitignored `runs/` data with no skip guard and cannot pass in a clean checkout:
+`tests/test_driver_catalog.py`, `tests/test_metrics_loading.py`, `tests/test_loading_policy.py`,
+`tests/test_mesh_source_cap.py`, `tests/test_mesh_source_cap_native.py` (exact lines in the guide).
+The existing `requires_local_path` helper (`tests/conftest.py:72`) is the obvious gate, but editing
+those modules is another lane's work and is escalated rather than applied. This sharpens the
+2026-11-13 finding that local and CI runs are not the same suite: it is not only optional installs,
+it is owner-local output data.
+
+**Effect on the plan's protocol decision (section 7 item 3).** The runner makes the proposed
+protocol executable - targeted per change, full suite for shared core or once per merge batch -
+without changing what any test asserts. The owner amendment that would formalise it is drafted in
+the guide, section 4, and is **not in force**; CI and the push rule are untouched.
+
+### 2026-12-01 (later same day): native category (supersedes the single-lane framing)
+
+Owner direction later on 2026-12-01: meshing, CAD/native-build and real-solve work is a separate
+`native` test category. The standard complete offline suite is now
+`-m "not slow and not gpu and not crosscheck and not native"` with `-n 6 --dist loadscope`;
+`-m "native"` runs the category separately (before checkpoints/releases and when diagnosing those
+areas). This supersedes the 2026-11-13 "everything in one fast lane / no `slow` profile" decision
+for those tests, but it is category separation, not deletion or skipping: the tests keep their
+assertions, are never permanently skipped, and the marker only decides which run includes them.
+The 34 % of local test time that sat behind `requires_mesher/beat/bempp/build123d`
+(section 1) is now native-category work, and the routine offline suite no longer pays for it. On
+2026-12-01 the 2026-11-12 review's R4 idea and this plan's cancelled Phase 1 are therefore both
+superseded by an explicit marker category, not by a `slow` profile. `tools/agent/test_runner.py`
+provides `--target native` and the updated offline selection; `--mapped` prints `NATIVE` for
+native-only changed paths.

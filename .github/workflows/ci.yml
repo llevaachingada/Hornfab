@@ -11,6 +11,15 @@ on:
     branches: [main]
     paths-ignore: ["docs/**", "**/*.md", "NOTES_FOR_SENIOR.md"]
 
+# Superseded PR pushes are wasted work: a branch that gets three pushes in ten minutes used to pay
+# for three installs + three suites while only the last one can be merged. Cancel the older run.
+# `github.ref` is refs/pull/<N>/merge for PRs, so each PR has its own group and never cancels
+# another PR. Pushes to main are NOT cancelled: every main commit is the trunk's evidence, and a
+# half-cancelled main run would leave the tracking issue without a verdict.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -57,4 +66,48 @@ jobs:
           python -m pip install -e . --no-deps
       - name: Test
         # -n 2 on the 2-core runner, module-scoped ordering so module fixtures stay shared.
-        run: python -m pytest -m "not slow and not gpu and not crosscheck" -n 2 --dist loadscope
+        #
+        # Timings are an ARTIFACT, not a log grep: --junitxml carries a per-test `time` and
+        # --durations=0 records the slowest set as readable text. Both go out even on failure
+        # (`if: always()` on the upload), so "which test ate the runner" is answerable from the
+        # run page without a re-run. The suite is kept in ONE job on purpose: -n 2 already uses
+        # both cores, and a second shard would pay another full install (torch + pinned git
+        # deps, ~5 min) to save at most half of the test wall clock -- more runner-minutes, not
+        # fewer. Shard only when the test wall clock itself exceeds ~10 min (measured, from the
+        # artifact below), not before.
+        run: |
+          mkdir -p reports
+          python -m pytest -m "not slow and not gpu and not crosscheck and not native" -n 2 --dist loadscope \
+            --junitxml=reports/junit.xml --durations=0 2>&1 | tee reports/pytest.log
+          exit ${PIPESTATUS[0]}
+      - name: Timing summary
+        # Slowest tests straight into the job summary; never fails the build (a summary is not a
+        # check) and says so plainly when the file is missing.
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import os, xml.etree.ElementTree as ET
+          path = "reports/junit.xml"
+          if not os.path.exists(path):
+              print("### Test timings\n\nNo junit report was produced (the run died before pytest started).")
+              raise SystemExit(0)
+          root = ET.parse(path).getroot()
+          suites = root.findall("testsuite") or [root]
+          cases = [(float(c.get("time") or 0), c.get("classname", ""), c.get("name", ""))
+                   for s in suites for c in s.iter("testcase")]
+          total = sum(t for t, _, _ in cases)
+          bad = sum(1 for s in suites for c in s.iter("testcase")
+                    if c.find("failure") is not None or c.find("error") is not None)
+          print(f"### Test timings\n\n{len(cases)} tests, {total / 60:.1f} summed test-minutes, {bad} failing.")
+          print("\n| test | s |\n|---|---|")
+          for t, cls, name in sorted(cases, reverse=True)[:20]:
+              print(f"| `{cls}.{name}` | {t:.2f} |")
+          PY
+      - name: Upload test timings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-timings
+          path: reports/
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,5 +1,13 @@
 # CONTINUITY
 
+## 2026-12-02 - test-failure remediation: 73-case inventory addressed (integrated suite pending at commit)
+
+- Parent reconciled the December 2 inventory directly from `runs/junit/final_2026-12-02.xml`: 6928 cases, 73 bad, 39 skipped, 6816 passed; **62** BoTorch-capability failures and **11** other failures; `test_studies_metric_recovery` has **5** failures (handoff text corrected). Against the preserved 76-bad baseline XML: **0 new failing test IDs, 3 removed** (`pytest::internal` worker crash and two GUI tests). Baseline/log/trace SHA-256 hashes recorded in the failure handoff.
+- Three disjoint lanes resolved the inventory without skips, xfails, tolerance widening or assertion deletion. **Safety/night runner:** `study_jobs.py` no longer creates processes; a single reviewed adapter (`hornlab_search/gui/study_verify_exec.py`) owns the one `Popen`, with injected execution, CAS/idempotency, ambiguous-launch refusal, ledger-only cancel and fake-worker tests. `check_size_admission` skips only unloadable configs while real launch admission stays strict. Focused recheck: 28 passed, exit 0; wider regression 118 passed, exit 0.
+- **Contracts/geometry/cache:** v11 registration (`22ae1f71`) and opt-in H12 `oa_excess_raw` (`4db14538`) are legitimate; pins now preserve the original invariants (including an explicit "default unchanged" assertion). The 800 mm case is a generator-envelope refusal beyond the 360 mm product/468 mm candidate ceiling, correctly labelled `invalid_envelope` under SIZE_POLICY; generated-history recovery uses persisted knobs/provenance. `_compute` is a real cache producer missed because `search/evaluate.py` has a UTF-8 BOM; audit is now BOM-robust and stronger. Focused: 92 passed across five files, exit 0; 201 passed with neighbours, exit 0.
+- **Dependencies/data fixtures:** real BoTorch tests run CPU-only on the sanctioned `bayes-venv` (Python 3.12.10, torch 2.14.1+cpu, botorch 0.18.1, gpytorch 1.15.2) with canonical-checkout import provenance and all five thread caps: **145 passed, 0 failed, exit 0**. `score_identities.yaml` is a different schema and is excluded from target parametrization; the 24-job scout40 queue is authorized and now pinned by budget/group/unique-id invariants (no blind 18→24).
+- Full offline integrated suite with the sanctioned interpreter, thread caps, `-n 6 --dist loadscope` and JUnit was started before this commit; final counters go in the next entry, not as a claim here. No GPU campaign, host-wide cleanup, dependency change or frozen-contract edit.
+
 ## 2026-12-02 - specialist agents: project config activation fixed, six roles and five grounding skills
 
 - P0 root cause: the installed `oh-my-opencode-slim@3.0.8` validator rejected the whole project layer, so

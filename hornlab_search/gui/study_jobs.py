@@ -7,6 +7,9 @@ HTTP origin/hostname/JSON restrictions before calling this Python seam.
 ``StudySolveDesignJobs`` (bottom of this module) is the one GPU job: it re-solves a single study
 design through the ordinary CLI ``verify`` body and keeps its own durable ledger next to the study
 registry, because the frozen studies registry only reserves analyze/propose/diagnose CPU jobs.
+Process lifecycle is injected exactly like ``StudyCpuJobs``'s dispatcher and ``StudyRunBridge``'s
+launcher: the executor is trusted application code (``gui.study_verify_exec`` in production), and
+this module only reserves, records and reconciles jobs.
 """
 from __future__ import annotations
 
@@ -615,6 +618,12 @@ class StudySolveDesignJobs:
     store directory because the frozen studies registry only reserves analyze/propose/diagnose
     CPU jobs.  Every failure is recorded on the job (status + reason); a run dir is only advertised
     as finished after the verify body left the design directory behind.
+
+    ``runner`` is the injected trusted executor ``runner(run_dir, design_hash, env) -> int``.
+    With none injected the production adapter (``gui.study_verify_exec``) is bound here; when that
+    adapter cannot be resolved, ``submit`` refuses with ``capability_missing`` before any reserve,
+    exactly like the other bridges.  A raised executor exception is an ambiguous launch: the job
+    becomes ``unknown`` and is never relaunched automatically.
     """
 
     def __init__(self, service, *, runs_root, root=None, gpu_busy=None, runner=None,
@@ -624,7 +633,7 @@ class StudySolveDesignJobs:
         self.root = Path(root) if root is not None else self.runs_root.parent
         self.store_root = Path(service.store.root)
         self._gpu_busy = gpu_busy or (lambda: _gpu_busy(self.runs_root))
-        self._runner = runner or self._subprocess_runner
+        self._runner = runner
         self.synchronous = bool(synchronous)
         self._reconcile()
 
@@ -641,6 +650,40 @@ class StudySolveDesignJobs:
             if isinstance(job, dict):
                 job.update(fields)
         self._update(mutate)
+
+    def _job_status(self, job_id: str) -> str | None:
+        job = (self._ledger().get("jobs") or {}).get(job_id)
+        return job.get("status") if isinstance(job, dict) else None
+
+    def _settle_job(self, job_id: str, status: str, *, expected, **fields) -> bool:
+        """Apply one state transition only while the job is in an ``expected`` state.
+
+        This is the CAS boundary that makes cancellation and ambiguous launches durable: a
+        terminal state written by ``cancel`` is never overwritten by a worker that finished later.
+        """
+        changed = [False]
+
+        def mutate(ledger):
+            job = (ledger.get("jobs") or {}).get(job_id)
+            if isinstance(job, dict) and job.get("status") in expected:
+                job.update(status=status, **fields)
+                changed[0] = True
+        self._update(mutate)
+        return changed[0]
+
+    def _executor(self):
+        """The injected trusted executor, or the production adapter bound to this checkout."""
+        if self._runner is not None:
+            return self._runner
+        try:
+            from .study_verify_exec import default_verify_executor
+            executor = default_verify_executor(self.root, self.runs_root)
+        except Exception as exc:  # noqa: BLE001 - a missing adapter is a typed capability gap
+            raise StudyJobError(
+                "capability_missing", f"solve_design executor unavailable: {exc}", 503) from exc
+        if not callable(executor):
+            raise StudyJobError("capability_missing", "solve_design executor unavailable", 503)
+        return executor
 
     def _reconcile(self) -> None:
         """A job whose owning GUI process is gone is interrupted, never left 'running'."""
@@ -704,6 +747,9 @@ class StudySolveDesignJobs:
             raise StudyJobError(
                 "conflict", f"a study solve is already active for design "
                             f"{active.get('design_hash')}", 409)
+        # Capability before any job work: a missing executor is a typed 503, and nothing has
+        # been reserved or recorded yet.
+        executor = self._executor()
         design = self._design_observation(study_id, design_hash)
         config_path, brief = self._config_paths(study_id, study)
         cfg = self._load_config(config_path, brief)
@@ -722,41 +768,101 @@ class StudySolveDesignJobs:
                   "idempotency_key": key, "pid": os.getpid(),
                   "started_utc": now, "finished_utc": None}
 
+        # Reservation is atomic under the ledger's single-writer lock: the key and the one-active
+        # solve invariant are re-checked inside the write, so two concurrent identical submits
+        # cannot both reserve (and launch) a job.  The checks above stay as fast refusals.
+        winner: list = []
+
         def reserve(ledger_):
+            keys = ledger_["keys"]
+            existing = keys.get(f"{study_id}:{key}")
+            if existing is not None:
+                winner.append(existing)
+                return
+            other = _active_solve_job(ledger_, study_id)
+            if other is not None:
+                winner.append(other)
+                return
             ledger_["jobs"][job_id] = record
-            ledger_["keys"][f"{study_id}:{key}"] = job_id
+            keys[f"{study_id}:{key}"] = job_id
+            winner.append(job_id)
         self._update(reserve)
+        if winner[0] != job_id:
+            # Lost the race: reuse the winning key's job, or report the active solve.
+            other = winner[0]
+            if isinstance(other, dict):
+                raise StudyJobError(
+                    "conflict", f"a study solve is already active for design "
+                                f"{other.get('design_hash')}", 409)
+            existing = (self._ledger().get("jobs") or {}).get(str(other))
+            if isinstance(existing, dict):
+                return self.view(existing)
+            raise StudyJobError("conflict", "idempotency key has no job", 409)
         policy = (study.get("spec") or {}).get("policy") or {}
         policy_name = ((policy.get("proposal_policy") or policy.get("mode"))
                        if isinstance(policy, dict) else None)
         if self.synchronous:
-            self._execute(study_id, job_id, design_hash, design, cfg, policy_name, study)
+            self._execute(study_id, job_id, design_hash, design, cfg, policy_name, study,
+                          executor)
         else:
             threading.Thread(target=self._execute, daemon=True,
                              args=(study_id, job_id, design_hash, design, cfg,
-                                   policy_name, study)).start()
+                                   policy_name, study, executor)).start()
         return self.view((self._ledger().get("jobs") or {}).get(job_id) or record)
 
     def _record_failed(self, study_id, design_hash, key, reason) -> str:
+        """Record a pre-launch refusal under the key; a concurrent duplicate reuses the record."""
         job_id = uuid.uuid4().hex
         now = _utc_now()
         record = {"job_id": job_id, "study_id": study_id, "design_hash": design_hash,
                   "status": "failed", "reason": reason, "run_id": None,
                   "idempotency_key": key, "pid": os.getpid(),
                   "started_utc": now, "finished_utc": now}
+        settled: list = []
 
         def mutate(ledger):
+            existing = ledger["keys"].get(f"{study_id}:{key}")
+            if existing is not None:
+                settled.append(str(existing))
+                return
             ledger["jobs"][job_id] = record
             ledger["keys"][f"{study_id}:{key}"] = job_id
+            settled.append(job_id)
         self._update(mutate)
-        return job_id
+        return settled[0]
+
+    # ---- cancellation
+    def cancel(self, study_id, payload) -> dict:
+        """Idempotently mark an owned solve job interrupted; never signals a process.
+
+        The verify child owns the GPU lane, so the GUI must not kill it.  Cancellation is a
+        durable ledger transition: ``_execute`` will not publish a result or a finished run for
+        an interrupted job, and the child is left to finish its own solve and release its lane.
+        """
+        _id(study_id, "study id")
+        if not isinstance(payload, dict) or set(payload) != {"job_id", "idempotency_key"}:
+            raise StudyJobError("invalid_input", "invalid cancel request fields", 400)
+        job_id = _id(payload["job_id"], "job id")
+        _id(payload["idempotency_key"], "idempotency key")
+        job = (self._ledger().get("jobs") or {}).get(job_id)
+        if not isinstance(job, dict) or job.get("study_id") != study_id:
+            raise StudyJobError("not_found", "solve job not found for this study", 404)
+        if job.get("status") in ("complete", "failed", "interrupted", "unknown"):
+            return self.view(job)
+        self._settle_job(job_id, "interrupted", expected=("queued", "running"),
+                         reason="cancelled by the user", finished_utc=_utc_now())
+        return self.view((self._ledger().get("jobs") or {}).get(job_id) or job)
 
     # ---- worker
-    def _execute(self, study_id, job_id, design_hash, design, cfg, policy, study) -> None:
+    def _execute(self, study_id, job_id, design_hash, design, cfg, policy, study,
+                 executor) -> None:
         from hornlab_search.search import rundir
         from hornlab_search.search.evaluate import read_ndjson
 
-        self._patch_job(job_id, status="running", started_utc=_utc_now())
+        # A job cancelled while it was still queued never reaches the executor.
+        if not self._settle_job(job_id, "running", expected=("queued",),
+                                started_utc=_utc_now()):
+            return
         run_dir = None
         try:
             run_dir = new_verify_run_dir(self.runs_root, design_hash)
@@ -764,7 +870,17 @@ class StudySolveDesignJobs:
                                family=design["family"], params=design["params"],
                                objective=design["objective"], policy=policy, study=study)
             self._patch_job(job_id, run_id=run_dir.name, run_dir=str(run_dir))
-            rc = self._runner(run_dir, design_hash, _verify_env())
+            if self._job_status(job_id) != "running":
+                self._close_run(run_dir, "interrupted", "solve_design cancelled before launch")
+                return
+            try:
+                rc = executor(run_dir, design_hash, _verify_env())
+            except Exception as exc:  # noqa: BLE001 - the child may already exist
+                # Ambiguous: the executor may have created the process before raising.  Record
+                # unknown and never relaunch automatically; the ledger key stays claimed.
+                self._abort(run_dir, job_id, "unknown",
+                            f"launch outcome unknown: {type(exc).__name__}: {exc}")
+                return
             metrics = run_dir / "designs" / design_hash / "metrics.json"
             if rc != 0:
                 raise StudyJobError("failed", f"verify exited {rc}", 422)
@@ -775,30 +891,48 @@ class StudySolveDesignJobs:
                     if row.get("ok") is True and row.get("design_hash") == design_hash
                     and isinstance(row.get("objective"), (int, float))]
             best = min(rows, key=lambda row: float(row["objective"])) if rows else None
+            now = _utc_now()
+            published = [False]
+
+            def publish(ledger):
+                job = (ledger.get("jobs") or {}).get(job_id)
+                if not isinstance(job, dict) or job.get("status") != "running":
+                    return                     # cancelled meanwhile: keep the interruption
+                ledger["solves"][_solve_key(study_id, design_hash)] = {
+                    "run_id": run_dir.name, "study_id": study_id,
+                    "design_hash": design_hash, "recorded_utc": now}
+                job.update(status="complete", reason=None, finished_utc=now)
+                published[0] = True
+            self._update(publish)
+            if not published[0]:
+                self._close_run(run_dir, "interrupted", "solve_design cancelled")
+                return
             rundir.update_run_json(
                 run_dir, status="finished", finished_utc=rundir.utc_now(),
                 stop_reason="solve_design: 1 design, 0 failed",
                 best=None if best is None else {
                     "design_hash": best.get("design_hash"),
                     "objective": float(best["objective"]), "eval_no": 0})
-            now = _utc_now()
-
-            def record(ledger):
-                ledger["solves"][_solve_key(study_id, design_hash)] = {
-                    "run_id": run_dir.name, "study_id": study_id,
-                    "design_hash": design_hash, "recorded_utc": now}
-            self._update(record)
-            self._patch_job(job_id, status="complete", reason=None, finished_utc=now)
         except Exception as exc:  # noqa: BLE001 - the job carries the reason, never a crash
-            if run_dir is not None:
-                try:
-                    rundir.update_run_json(
-                        run_dir, status="failed", finished_utc=rundir.utc_now(),
-                        stop_reason=f"solve_design failed: {exc}")
-                except Exception:  # noqa: BLE001 - diagnostics only
-                    pass
-            self._patch_job(job_id, status="failed",
-                            reason=f"{type(exc).__name__}: {exc}", finished_utc=_utc_now())
+            self._abort(run_dir, job_id, "failed", f"{type(exc).__name__}: {exc}")
+
+    def _abort(self, run_dir, job_id: str, status: str, reason: str) -> None:
+        """Settle a non-success outcome unless a cancellation already won; then close the run."""
+        now = _utc_now()
+        self._settle_job(job_id, status, expected=("queued", "running"),
+                         reason=reason, finished_utc=now)
+        if run_dir is not None:
+            self._close_run(run_dir, status, f"solve_design {status}: {reason}")
+
+    @staticmethod
+    def _close_run(run_dir, status: str, stop_reason: str) -> None:
+        """Best-effort run.json status; diagnostics only, never a launch or a kill."""
+        from hornlab_search.search import rundir
+        try:
+            rundir.update_run_json(run_dir, status=status, finished_utc=rundir.utc_now(),
+                                   stop_reason=stop_reason)
+        except Exception:  # noqa: BLE001 - diagnostics only
+            pass
 
     # ---- resolution
     def _read_artifact(self, study_id, kind):
@@ -904,19 +1038,3 @@ class StudySolveDesignJobs:
         except Exception as exc:  # noqa: BLE001 - a broken config is a typed refusal
             raise StudyJobError(
                 "unavailable", f"study config could not be loaded: {exc}", 422) from exc
-
-    def _subprocess_runner(self, run_dir, design_hash, env) -> int:
-        """Run the ordinary CLI verify body in the study interpreter (never a second solver)."""
-        import subprocess
-        from hornlab_search.studies.production import study_interpreter
-        argv = [str(study_interpreter(self.root)), "-m", "hornlab_search.cli", "verify",
-                "--run", str(run_dir), "--verify-dir", str(run_dir),
-                "--designs", design_hash,
-                "--runs-dir", str(self.runs_root),
-                "--dataset-dir", str(self.root / "dataset"),
-                "--cache-dir", str(self.root / "cache")]
-        with (run_dir / "worker.log").open("ab") as output:
-            process = subprocess.Popen(
-                argv, cwd=str(self.root), stdout=output, stderr=subprocess.STDOUT, env=env,
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            return process.wait()

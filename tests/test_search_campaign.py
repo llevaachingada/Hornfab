@@ -521,12 +521,31 @@ def test_cli_families_parses(monkeypatch, capsys):
     assert "families OK" in out
 
 
-def test_cli_families_with_brief(monkeypatch, capsys):
-    """families --brief marks incompatible entries."""
+@pytest.fixture(scope="module")
+def families_with_brief_output():
+    """One real ``families --brief hifi_90x60_1in`` run, shared by the two tests that read it.
+
+    Both tests ask the CLI exactly the same question (same brief, same catalog) and assert on
+    different lines of the answer. The expensive part is the CLI's own per-entry key count
+    (``load_config`` + ``DesignSpace.from_config`` for every catalog entry), which is identical,
+    so it is paid once per module instead of once per test. Nothing is mocked and stdout is
+    captured the same way ``capsys`` would capture it.
+    """
+    import contextlib
+    import io
+
     from hornlab_search import cli
+
     brief_path = str(EXAMPLES / "briefs" / "hifi_90x60_1in.yaml")
-    rc = cli.main(["families", "--brief", brief_path])
-    out = capsys.readouterr().out
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = cli.main(["families", "--brief", brief_path])
+    return rc, buf.getvalue()
+
+
+def test_cli_families_with_brief(families_with_brief_output):
+    """families --brief marks incompatible entries."""
+    rc, out = families_with_brief_output
     assert rc == 0
     # icw entries should be marked incompatible (90 != 60)
     assert "INCOMPAT" in out or "icw" in out.lower()
@@ -553,12 +572,9 @@ def test_cli_campaign_unknown_family(monkeypatch, capsys, tmp_path):
     assert rc != 0
 
 
-def test_cli_families_incompat_reason_not_truncated(capsys):
+def test_cli_families_incompat_reason_not_truncated(families_with_brief_output):
     """INCOMPAT reason shown in full — not cut mid-word at 60 chars (regression for cli.py reason[:60])."""
-    from hornlab_search import cli
-    brief_path = str(EXAMPLES / "briefs" / "hifi_90x60_1in.yaml")  # 90 != 60 → axisym incompatible
-    rc = cli.main(["families", "--brief", brief_path])
-    out = capsys.readouterr().out
+    rc, out = families_with_brief_output
     assert rc == 0
     # The full reason must include the coverage values, not be cut at "cov"
     assert "coverage_h" in out

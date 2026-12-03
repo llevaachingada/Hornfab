@@ -64,7 +64,17 @@ def test_manifest_census_groups_and_provenance(tmp_path):
     for name, sha in before.items():
         assert shards[name]["sha256"] == sha
 
-    assert set(doc["objective_versions"]) == {str(i) for i in (1, 2, 3, 4, 5, 6, 7)} | {"9", "10"}
+    # The legend is a register census, not a data selector: its keys are exactly the objective
+    # versions this build can score (the single source of truth, objective/versions.py), and the
+    # historical register stays present. v11 joined it in commit 22ae1f71 (2026-11-20
+    # owner-directed CD matrix) as an explicit opt-in identity; the rows above still report the
+    # version each row was scored under, so adding the register entry relabels nothing historical
+    # (the v5 -> v7 relabel below is unaffected). The register's exact contents are pinned by
+    # tests/test_objective_v8.py.
+    from hornlab_search.objective.versions import SUPPORTED_OBJECTIVE_VERSIONS
+    assert set(doc["objective_versions"]) == {str(v) for v in SUPPORTED_OBJECTIVE_VERSIONS}
+    assert {str(i) for i in (1, 2, 3, 4, 5, 6, 7)} | {"9", "10", "11"} <= set(
+        doc["objective_versions"])
     assert doc["relabel_note"] == RELABEL_NOTE
     # read-only over the shards
     assert {p.name: hashlib.sha256(p.read_bytes()).hexdigest()

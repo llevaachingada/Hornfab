@@ -82,6 +82,38 @@ def requires_local_path(*paths: str):
                               reason=f"local data not in this checkout: {missing[0] if missing else ''}")
 
 
+# ------------------------------------------------------------------ native category
+# Owner amendment 2026-12-01: real mesher/CAD/native-geometry and real-solve work is a
+# separate, explicitly selected category, not part of the standard offline suite. This is a
+# category separation only: every test still runs under `-m native`, with its assertions
+# intact. Nothing is deleted, skipped or weakened, and no tolerance is changed.
+_NATIVE_GATE_REASONS = (
+    "hornlab_mesher",
+    "hornlab_beat_bem",
+    "hornlab_bempp_bem",
+    "build123d",
+    "ribs (optional [qd] extra)",
+)
+# Real native-geometry/preview modules that carry no dependency gate.
+_NATIVE_MODULES = frozenset({
+    "test_gui_preview_shape.py",
+    "test_gui_bridge_preview.py",
+    # test_morph_capability_rule calls list_configs(ROOT), whose honest seed gate materializes
+    # every generator seed under examples/ (~750 s here). Every heavy test in this module is
+    # already requires_mesher-gated; the module belongs in the same native category.
+    "test_gui_sandbox_explore.py",
+})
+
+
+def pytest_collection_modifyitems(items):
+    """Mark native-work tests so the standard offline selection can deselect them."""
+    for item in items:
+        reasons = tuple(str(m.kwargs.get("reason", "")) for m in item.iter_markers("skipif"))
+        if (any(any(gate in r for gate in _NATIVE_GATE_REASONS) for r in reasons)
+                or item.path.name in _NATIVE_MODULES):
+            item.add_marker(pytest.mark.native)
+
+
 # ------------------------------------------------------------------ helpers
 
 def parse_toolchain(path: Path = TOOLCHAIN_MD) -> dict:

@@ -182,7 +182,12 @@ def test_cli_help(capsys):
 def test_caller_coverage_includes_real_call_sites(cache_tree):
     payload = module.build_report([cache_tree], sample_limit=5, repo_root=REPO,
                                   generated_utc="2026-01-01T00:00:00Z")
-    callers = payload["source_caller_coverage"]["callers"]
+    coverage = payload["source_caller_coverage"]
+    # every fixed consumer file must be readable and scanned: a file that fails the AST parse is
+    # dropped silently from coverage, which is exactly how the BOM on search/evaluate.py hid the
+    # normal single-mesh producer in the past
+    assert coverage["files_missing"] == []
+    callers = coverage["callers"]
     by_func = {}
     for c in callers:
         by_func.setdefault((c["file"], c["function"]), []).append(c)
@@ -198,7 +203,35 @@ def test_caller_coverage_includes_real_call_sites(cache_tree):
     assert {c["symbol"] for c in mb} >= {"mesh_cache_key", "_copy_entry", "prebuilt_key"}
     ev_calls = by_func[(ev, "_compute")]
     assert "build_mesh" in {c["symbol"] for c in ev_calls}
-    assert payload["source_caller_coverage"]["n_call_sites"] == len(callers) > 10
+    # _compute is the normal single-mesh producer: it reads a hit and writes a fresh response
+    assert {"lookup", "store"} <= {c["symbol"] for c in ev_calls}
+    assert all("producer-pin" in c["role"] for c in ev_calls)
+    assert coverage["n_call_sites"] == len(callers) > 10
+
+
+def test_source_coverage_survives_a_utf8_bom(tmp_path):
+    """Encoding robustness: a BOM must not drop a file from caller discovery.
+
+    ``hornlab_search/search/evaluate.py`` carries a UTF-8 BOM; reading it as plain utf-8 leaves
+    U+FEFF and ``ast.parse`` raises, so the whole file (including ``_compute``) vanished from the
+    coverage report. Scan a copy through the same code path with the BOM written explicitly.
+    """
+    rel = "hornlab_search/search/evaluate.py"
+    path = tmp_path / rel
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "def _compute(design, cfg):\n"
+        "    mesh = build_mesh(design)\n"
+        "    hit = solve_cache.lookup('k', 'root')\n"
+        "    solve_cache.store('k', 'root', hit, {})\n",
+        encoding="utf-8-sig")                     # write_text with utf-8-sig emits the BOM
+    assert path.read_bytes()[:3] == b"\xef\xbb\xbf"
+    cov = module.source_coverage(tmp_path)
+    assert cov["files_missing"] == [f"{other}: missing (excluded from caller coverage)"
+                                    for other in module.CONSUMER_FILES if other != rel]
+    got = {(c["file"], c["function"], c["symbol"]) for c in cov["callers"]}
+    assert (rel, "_compute", "build_mesh") in got
+    assert {(rel, "_compute", "lookup"), (rel, "_compute", "store")} <= got
 
 
 def test_missing_root_is_reported_not_invented(tmp_path):

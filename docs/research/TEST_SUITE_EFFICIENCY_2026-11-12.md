@@ -257,3 +257,54 @@ See §1.1 table; full junit at `oc-wt\A\scratch\junit_dayA_full.xml` (local, not
 `requires_mesher`, `requires_beat`, `requires_bempp`, `requires_build123d` (dependency gates — CI skips
 them via absence), `gpu`, `slow`, `crosscheck` (deselected in CI by `-m "not slow and not gpu and not
 crosscheck"`).
+
+---
+
+## 2026-12-01 reconciliation (appended; sections 1-5 above are unchanged history)
+
+Written by the test-workflow pass on 2026-12-01. No new suite timings are claimed here and no test
+was edited. Re-read sections 1-5 as the state at their dates.
+
+**What has been applied since this review.** Phase 0 and Phase 1b of
+`TEST_SUITE_OPTIMIZATION_2026-11-13.md` (xdist at `-n 6 --dist loadscope` with single-thread BLAS,
+the fused GPU lane, advisory GPU lock) and its Phase 3 CI topology are in place; the `slow` marking
+in R4 here was **not** applied (owner decision 2026-11-13, see that document's Phase 1). R1-R3 are
+in place in `.github/workflows/` (PR-only trigger plus `main`, pip cache, a separate docs job); the
+R5 protocol amendment is still a draft; R6 (branch protection) and the formal R8 GPU profiles have
+no evidence in this pass and should not be read as done.
+
+**What is new.** `tools/agent/test_runner.py` is the single local entry point:
+`--target core|gui|mesh|search|research` for serial targeted runs, `--full` for the canonical
+`-m "not slow and not gpu and not crosscheck" -n 6 --dist loadscope` suite under an exclusive lock
+(`runs/.locks/test_runner_full.lock`, second `--full` exits 3), `--mapped` for a conservative
+changed-path-to-test list with a full-suite fallback, and `--dry-run` to print the exact argv
+without running pytest. The thread caps are set by the runner for every mode, so the failure mode
+this document warns about (six BLAS pools inflating the suite ~1.8x) cannot be reintroduced by a
+forgotten shell line. Contract and mapping: `docs/guides/TEST_TARGETING_2026-12-01.md`.
+
+**Hermeticity findings (new, read-only).** The audit in that guide records concrete hard
+dependencies on gitignored `runs/` with no skip guard -
+`tests/test_driver_catalog.py:35-39,323`, `tests/test_metrics_loading.py:41-44,449-450`,
+`tests/test_loading_policy.py:54,99-104`, `tests/test_mesh_source_cap.py:36-40,155-215,304-310`,
+`tests/test_mesh_source_cap_native.py:58-60,141-160,227-245` - plus owner-absolute paths in
+`tests/system/*` and tooling. Those modules cannot pass in a clean checkout or CI as they stand.
+This is the concrete form of the "local full suite is not the CI suite" concern in section 1: the
+gap is now enumerated rather than inferred. Fixing it edits test files owned by other lanes, so it
+is escalated, not applied.
+
+**Effect on R5.** The proposed protocol ("targeted in the lane, CI green, full local suite only for
+shared core or once per merge batch") is what the runner encodes mechanically: `--mapped` prints
+`FULL` for shared core, `examples/**`, selection/tooling config, `tests/conftest.py` and unknown
+paths, and a file list otherwise. The owner amendment that would make this policy is drafted in
+the guide, section 4, and is **not in force**.
+
+### 2026-12-01 (later same day): native work is a separate category
+
+Owner direction later on 2026-12-01 supersedes the "everything in one fast lane" framing for
+meshing/CAD/real-solve tests. Those carry a `native` marker; the standard complete offline suite now
+selects `not slow and not gpu and not crosscheck and not native`, and `pytest -m "native"` runs the
+category separately (before checkpoints/releases and when diagnosing those areas). This is
+deselection by marker at the pytest layer: no test is deleted, no test is permanently skipped, and
+no assertion or tolerance changes. `tools/agent/test_runner.py` implements both selections and
+`--mapped` reports `NATIVE` for native-only changes. Section 1.1's 34 % "gated by installed
+packages" time now belongs to the native category rather than to the routine offline lane.

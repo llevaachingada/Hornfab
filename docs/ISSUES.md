@@ -1,5 +1,16 @@
 # ISSUES
 
+## 2026-12-02 - test-failure remediation (73-case inventory)
+
+- DONE: Groups E/F - study-path process creation replaced by an injected reviewed adapter; guard test unchanged and strengthened with fake-worker cases; night dry-run unloadable-config admission fixed without relaxing real admission. No campaign launched.
+- DONE: Groups B/D/G - objective/register pins updated to preserve invariants; `invalid_envelope` taxonomy verified against the 800 mm generator-envelope refusal; generated-history recovery reads persisted knobs; cache-producer audit now BOM-robust and covers `_compute`.
+- DONE: Groups A/C - real BoTorch coverage verified with sanctioned `bayes-venv` (145/145 pass); target parametrization excludes the `score_identities_v1` registry; scout40 queue pinned at its authorized 24 jobs.
+- OPEN (source owner): `hornlab_search/search/evaluate.py` starts with a UTF-8 BOM; `git_gate.py::bom_problems` will block its staged push until the owner re-saves it without BOM. The cache audit now tolerates it, but the file itself is unchanged.
+- OPEN (source owner): dependency-pin collection returns `unknown` for absent optional `hornlab_bempp_bem`; real `metric-package` preparation exits 3 on boxes/CI without `[crosscheck]`. Test-side pin seam applied; source-side not-applicable policy needs an owner ruling.
+- OPEN (science owner): `OBJECTIVE_LEGEND` has no entries for 9/10/11 (manifests label them `unclassified`); v8 inherits a diagnostic key it cannot measure. No ranking or publication may use those labels until resolved.
+- OPEN (server lane): no cancel route wired to `StudySolveDesignJobs.cancel()`; must never signal the child. New adapter needs INDEX/CODE_MAP pointers (added in this commit).
+- VERIFICATION: one integrated offline suite in progress at commit time; report new/removed IDs and counters in next CONTINUITY entry before any merge claim.
+
 ## 2026-12-02 - specialist agents: config activation fixed, live delegation unverified
 
 - DONE: the project Slim config was silently inactive because the installed validator rejected two retired
