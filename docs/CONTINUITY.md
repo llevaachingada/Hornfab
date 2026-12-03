@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-03 - handoff notice correction
+
+- Corrected `docs/handoffs/COLLABORATOR_HANDOFF_2026-12-03.md`: the December 2 failure inventory was remediated in `d6c8baf5`, and at publication `main`'s `docs` / `test` checks were **pending**, not red. The original inventory is retained as explanation of what was resolved and why it was not a regression. No test or code change.
+
 ## 2026-12-03 - collaborator handoff and `main` publication
 
 - Added `docs/handoffs/COLLABORATOR_HANDOFF_2026-12-03.md`: exact clone/venv/extras commands, the native-separated offline test commands, and an explicit known-red-CI notice listing the failure groups and their owner dispositions. `main` is fast-forwarded from the consolidated branch under **explicit owner authorization with this notice**; no test was skipped, weakened, xfailed or tolerance-adjusted, and no history was rewritten.

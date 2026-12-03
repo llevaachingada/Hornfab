@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-03 - handoff notice correction
+
+- NOTE: CI status wording corrected in `docs/handoffs/COLLABORATOR_HANDOFF_2026-12-03.md` — failures remediated in `d6c8baf5`; main's checks pending at publication, not red. No test or code change.
+
 ## 2026-12-03 - collaborator handoff / `main` publication
 
 - DONE: `docs/handoffs/COLLABORATOR_HANDOFF_2026-12-03.md` records clone/setup/test commands and the explicit red-CI notice. `main` fast-forwarded from the consolidated branch under owner authorization; no test weakened, no history rewritten.
