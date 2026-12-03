@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-03 - senior design intelligence and discovery-night documentation reconciliation
+
+- Owner requested documentation refresh and publication on the integration branch. Audited cf9c3405; git fetch origin hornfab-all-2026-11-18 reported 0 / 0 ahead/behind before changes. No staged files or changes to the five routing docs before this edit.
+- Published scope: two senior handoffs and the linked nine-file DI execution package, plus INDEX/CODE_MAP/ACTIVE_STATE/CONTINUITY/ISSUES. DI0-DI9 remain proposed; six-hour budget remains proposed; no jobs or code changes. Unrelated dirty GUI/favorites/tests, specialist draft, Home QD package and old queue YAMLs excluded.
+- Actual night_status --since-hours 12: lane gpu lock free; lane cpu lock free; no hornlab-search search process. Last queue log queue_hf16k_wp3_b1.log finished exit 0. Live Explorer meta: generation 20261202T041828Z-9eea76d0b9, curves_sha256=null, build_logic=null. New digest guard is committed but generation rebuild is still gated.
+- Latest recorded integrated result 6993 passed, 45 skipped, 5 failed, 0 errors, exit 1 (missing ribs under bayes-venv); no new suite run for this docs-only change, no main merge. patch_brief/brief_diff landed; launchpad override still open. Six specialists configured; fresh-backend delegation unverified. Details in the two reconciled documents.
+
 ## 2026-12-03 - explorer thinking level raised to high; displayName guard hardened
 
 - `presets.opencode-go-max.explorer.variant` is now `high` (was `low`) in the repository config and the

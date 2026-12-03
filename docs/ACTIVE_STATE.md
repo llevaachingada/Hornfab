@@ -22,6 +22,11 @@ git log --oneline -5; git status --porcelain
   `Hrns/.opencode/opencode.jsonc` — see `docs/guides/AGENT_BOOTSTRAP_CONTAINER.md`.
 - Current routing: `AGENTS.md`, `docs/START_HERE.md`, `docs/INDEX.md`.
 
+## Latest proposed work (2026-12-02 evening / 2026-12-03 UTC)
+- [Design Intelligence specification](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) + [execution package](plan/design_intelligence_2026-12-02/README.md): DI0-DI3 first, all gates pending; CPU only. Latest reconciliation at cf9c3405.
+- [Six-hour discovery night](handoffs/HORN_SIX_HOUR_DISCOVERY_NIGHT_2026-12-02.md): proposed bounded campaign, not live or launched. Recheck locks, existing holds and preflight before execution. GPU/CPU both free at inspection.
+- Latest integrated suite recorded 6993 passed / 45 skipped / 5 failed (bayes-venv missing ribs), no green release claim. Profile compiler module and curves digest check landed; old live snapshot lacks digest and Launchpad patched-brief wiring is open. See newest CONTINUITY/ISSUES.
+
 ## State at write time
 
 - **Repository integration pass (2026-12-02):** verified local branch `hornfab-all-2026-11-18` consolidated and published; see the newest `docs/CONTINUITY.md` entries for the commit list, test evidence and the authoritative integration PR. Held, not committed: ATH benchmark `13_` rewrite (owner sign-off), four pre-size-policy `docs/queue/*.yaml` campaigns, and the still-changing Horn Explorer module (`hornlab_search/explorer/**`, ADR at `docs/plan/HORN_EXPLORER_ADR_2026-12-01.md`). Five canary approval flips and a tool-rewritten `.opencode` config were reverted (NOTES_FOR_SENIOR.md). November logs are archived in `docs/history/`; `manifest.json` is current.

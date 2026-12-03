@@ -21,6 +21,9 @@
 [Horn Explorer pipeline plan](plan/HORN_EXPLORER_PIPELINE_PLAN_2026-12-02.md) - 2026-12-02: horn page, What next? (verify / refine / explore around / Bayesian draft), launchpad saves + lineage; evidence `evidence/horn_explorer_wp2_2026-12-02/README.md`
 [Horn Explorer read-only preflight](evidence/horn_explorer_preflight_2026-12-02/README.md) - 2026-12-02 audit: no Explorer route; 94 intra-run screen/verify tier collisions and 10 both-tier ledger hashes; exact catalog/replay/identity/GUI/metric/QD/Pareto/BO anchors. **CURRENT** (read before Explorer work).
 
+[Horn Explorer design intelligence](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) - **PROPOSED**: DI0-DI9, evidence-grounded Improve/History, controlled-pair census, optional ML; [execution package](plan/design_intelligence_2026-12-02/README.md). Updated against cf9c3405, gates pending.
+[Six-hour horn discovery night](handoffs/HORN_SIX_HOUR_DISCOVERY_NIGHT_2026-12-02.md) - **PROPOSED**: FAV008 bound pressure, compact Home12 QD/CMA, R-OSSE termination, RX V5, conditional BO/HF950; bounded queue plan, not a live queue or release.
+
 Look up a topic, then open its catalog. This file is an index, not a feed: the pre-2026-11-25
 newest-first feed is preserved verbatim at [history/INDEX_feed_through_2026-11-25.md](history/INDEX_feed_through_2026-11-25.md).
 

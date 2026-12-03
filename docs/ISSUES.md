@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-03 - Design Intelligence and six-hour discovery planning
+
+- OPEN (DI parent): DI0 ownership/contract/capability gates, DI1-DI3 read-only diagnosis/precedent/GUI milestone; no implementation or release claimed. Plan: [DI spec](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) and [execution package](plan/design_intelligence_2026-12-02/README.md).
+- OPEN (queue parent): [six-hour handoff](handoffs/HORN_SIX_HOUR_DISCOVERY_NIGHT_2026-12-02.md) is proposed; verify live locks and measured cost, satisfy explicit Home QD hold/G1-G4, admit only legal configs; no launch from this commit. FAV008 hard-bound extension needs separate versioned geometry and validation, compact termination and RX V5 remain hypotheses.
+- OPEN (existing owners): old live generation digest missing; patched-brief Launchpad/server seam; failed blind retrieval benchmark; BO interpreter provisioning and size5 metric/Pareto parity; specialist runtime delegation. No unrelated files changed. GitHub open-issue query at audit returned [] (local engineering blockers above are not GitHub issue IDs).
+
 ## 2026-12-03 - specialist agents: dropdown visibility is subagent-mode, not a defect
 
 - DONE: `explorer` thinking level raised to `high` (repository and umbrella preset); model chain
