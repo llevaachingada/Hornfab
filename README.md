@@ -1,163 +1,220 @@
-# hornlab-search
+# HornFab · hornlab-search
 
-**Describe the horn you want. Let the computer find it.**
+**Sculpt horns by what they do to sound, not by what they look like on a napkin.**
 
-hornlab-search designs horn loudspeakers by goal instead of by guesswork. You say what you need,
-for example *"90° × 60° coverage from 850 Hz up, a 1.4-inch driver, and it has to fit in
-360 × 300 mm"*, and it builds candidate horns, simulates each one with real boundary-element
-acoustics on your GPU, scores how close it gets, and evolves better shapes overnight.
+HornFab is a design studio for loudspeaker horns and waveguides. You describe the result you
+want: how wide the sound should spread, which driver it bolts to, where the crossover sits and
+how big a box you can live with. HornFab grows candidate shapes, solves the 3D wave equation
+around every one of them on the GPU, scores how close each comes, and keeps the ones that earn
+their place. The search runs overnight; in the morning you get a ranked gallery of shapes you can
+spin, compare and export to CAD.
 
-![Ath CORE-style creased walls in the shape sandbox](docs/images/sandbox_core_crease.jpg)
+It sits where three crafts meet. **Applied math:** boundary-element acoustics, parametric surface
+families and evolutionary and Bayesian optimisation. **Sound system design:** constant
+directivity, throat loading and crossover-region behaviour. **Parametric architecture:** creased
+walls, folded planes, lobed and ruffled mouths, all generated from a handful of knobs.
 
-## Why it's fun
+![The HornFab workbench: Horn Explorer showing solved OSSE waveguides that match a smooth-narrowing brief](docs/images/readme/gui_explorer.jpg)
 
-- **Every serious horn family in one place:** OSSE and R-OSSE waveguides, Le Cléac'h, Salmon
-  rollback and X-shape horns, biradial, tractrix and exponential classics, hybrids, freeform shapes,
-  and Ath-style CORE / TwinRay designs.
-- **The creased, sculpted look, on purpose.** The folded walls of Ath's CORE horns come from a
-  coverage angle that changes with direction. Here that's a set of searchable knobs, so the
-  optimizer can explore folds, lobes and Morph-squared mouths, not just smooth trumpets.
-- **A real shape sandbox.** Pick any typology, drag a slider, and watch the side view, mouth outline
-  and 3D horn update live. Switch to "search limits only" to see exactly what a run can reach.
-- **Honest physics.** Every candidate gets a full 3D acoustic solve: beamwidth, directivity, on-axis
-  response and throat loading. The solver is checked against an exact analytic case and a second,
-  independent solver.
-- **Runs overnight, shows up in the morning.** Queue a night of searches; every run lands in the
-  GUI with leaderboards, curves, an evolution time-lapse and STEP export for CAD or 3D printing.
+<sub>Screenshots are taken from the local GUI (`hornlab-search gui`) on a 2560 × 1600 laptop
+display. Every horn shown is a solved design from the project's own runs.</sub>
 
-![Fluted 8-lobe mouth, straight on](docs/images/sandbox_8lobe_mouth.jpg)
+**Project site:** [llevaachingada.github.io/Hornfab](https://llevaachingada.github.io/Hornfab/) ·
+**Project atlas:** [docs/atlas](https://llevaachingada.github.io/Hornfab/atlas/)
 
-## What it looks like
+---
 
-| Live overnight run | Every run, ranked |
+## Contents
+
+- [The loop](#the-loop)
+- [A shape language for horns](#a-shape-language-for-horns)
+- [Physics you can see](#physics-you-can-see)
+- [The workbench](#the-workbench)
+- [How the search thinks](#how-the-search-thinks)
+- [Grounded in the literature](#grounded-in-the-literature)
+- [Honest limits](#honest-limits)
+- [Install and first run](#install-and-first-run)
+- [Commands](#commands)
+- [For collaborators](#for-collaborators)
+
+---
+
+## The loop
+
+```
+  brief  ──►  typology  ──►  search  ──►  mesh + BEM solve  ──►  score  ──►  verify  ──►  STEP / print
+ (goal)      (family +      (CMA-ES,      (GPU, one job        (versioned   (finer      (closed solids
+             its knobs)      QD, BO)       at a time)           objective)   re-solve)    in mm)
+```
+
+1. **A brief** states the goal: coverage target (say 90° × 50°), the band it must hold,
+   the driver exit, the crossover, and a size budget. Size is a soft cost, not a hard wall, so the
+   search can tell you what an extra few centimetres would buy.
+2. **A typology** is a horn family plus its knobs: flare laws, coverage angles, mouth outlines,
+   rollbacks, folds. There are 53 typologies in [`examples/catalog.yaml`](examples/catalog.yaml) and
+   46 briefs in [`examples/briefs/`](examples/briefs/).
+3. **The search** proposes shapes. Each one is meshed and solved with a boundary-element method
+   (BEM): the horn's surface is broken into thousands of small panels and the sound field they
+   radiate is solved exactly for that surface, frequency by frequency.
+4. **The score** turns beamwidth, directivity index, ripple, smoothness and throat loading into
+   one number, `J` (lower is better). Objectives are versioned (v1 to v11), so a score always
+   says which rules it was graded under.
+5. **Verify** re-solves the leaders at higher fidelity, and on a second, independent solver when
+   it matters, before anything is called a winner.
+6. **Fabricate:** `export-step` writes closed solids in millimetres for CAD or 3D printing.
+
+## A shape language for horns
+
+Every serious horn family lives in one catalog, and every family is a parametric object you can
+pull on:
+
+| Lineage | What it brings |
 |---|---|
-| ![Status page during an overnight run](docs/images/status_live_run.jpg) | ![Runs list](docs/images/runs_list.jpg) |
+| **OS-SE / OSSE, R-OSSE** | oblate-spheroidal waveguides: smooth wavefront launch, constant directivity |
+| **Ath-style CORE, TwinRay, Morph** | coverage that changes with direction, which is where the creased, folded walls come from |
+| **Le Cléac'h, Salmon, rollbacks** | spherical-wave and family-of-curves horns with rolled-back lips for smooth loading |
+| **Biradial, ICW, X-shape, QTW** | classic constant-directivity constructions and their modern descendants |
+| **Exponential, hyperbolic-exponential, tractrix, conical** | the textbook flares, kept as honest baselines |
+| **Hybrids, splices, freeform, superformula** | different laws in H and V, blended throats, lobed and ruffled mouths |
+| **Multi-entry horns, cone plug horns** | horns that load more than one driver, and woofer-in-horn constructions |
 
-![A run's beamwidth, directivity, response and throat-impedance curves](docs/images/run_charts.jpg)
+The **shape sandbox** puts any typology on sliders. Drag a knob and the 3D horn hot-swaps while you
+watch; flip to *search limits only* to see exactly how much of shape-space a run is allowed to
+explore, then save new bounds.
 
-## How it works, briefly
+![Shape sandbox: a Le Cléac'h rollback horn in 3D beside its shape parameters](docs/images/readme/gui_sandbox.jpg)
 
-1. **A brief** fixes the driver, the size you can build, the target coverage and the frequency band.
-2. **A typology** is a horn family with knobs (angles, lengths, flare laws, mouth shape).
-3. **The search** (CMA-ES) tries designs, meshes each one, solves it on the GPU and scores it.
-4. **The GUI** shows the results as they come in.
+## Physics you can see
 
-It is a search layer over the HornLab packages (geometry/meshing and the GPU and CPU boundary-element
-solvers); it never re-implements a solver or mesher. License: **AGPL-3.0-or-later**.
+Every candidate gets a full 3D acoustic solve: beamwidth and directivity in both planes,
+on-axis response and throat impedance, from a few hundred hertz to 8 kHz and beyond. Each run page
+puts the brief, the score history and the verify re-solves side by side.
 
-## Start here (collaborators)
+![A run page: coverage target, band, horn size, start and best scores, and GPU and CPU verify re-solves](docs/images/readme/gui_run.jpg)
 
-The default GitHub branch is `main`. Pull it with `git pull --ff-only origin main`
-after checking that your checkout is clean and on `main`. Do not reset or overwrite
-local work to update. Active development branches can contain unfinished experiments;
-a published commit is not automatically a validated release.
+**Checked, not assumed.** The GPU solver is tested against an exact analytic case (a pulsating
+sphere, within 0.02 dB) and cross-checked against an independent CPU solver (within 0.04 dB). When the GPU and
+CPU lanes re-solve the same design, their scores typically agree to about 0.0001 in `J`.
 
-- [Start here](docs/START_HERE.md): current documentation and tool routing.
-- [Active state](docs/ACTIVE_STATE.md): dated project status; verify against Git and live tools.
-- [Scoring reference](docs/knowledge/SCORING_REFERENCE.md): objective versions, coverage and replay.
-- [Data download runbook](docs/guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md):
-  historical snapshot instructions; confirm the current manifest before downloading.
+## The workbench
 
-## Install
+`hornlab-search gui` opens a local web app at `http://127.0.0.1:8765`. It reads the run archive
+directly, so everything ever solved is browsable, and browsing never starts a solve.
+
+| | |
+|---|---|
+| ![Project overview: runs, evaluations, solve lanes and leaders per score identity](docs/images/readme/gui_overview.jpg) | ![Method board comparing Bayesian optimisation against CMA-ES on matched arms](docs/images/readme/gui_method_board.jpg) |
+| **Project overview.** Where the search stands: leaders for each scoring identity, families compared against each score, what ran in the last day, and whether the GPU and CPU lanes are free. | **Method board.** Optimisers are compared with pre-declared rules over matched arms, so "BO beat CMA" is a recorded result, not an impression. |
+
+**Horn Explorer** (top of this page). Answer three plain questions (how big, how wide, what
+matters most) and search every horn already solved, by real size and measured coverage. Tens of
+thousands of designs, as pictures or as a table, each with a *What next?* path: verify, refine, or
+explore around it.
+
+**Runs** (above). Every run shows its brief, its best score against its start, its budget and
+failures, and GPU-versus-CPU verify re-solves side by side, plus beamwidth, DI, response and
+impedance curves, an evolution time-lapse and a 3D view.
+
+![Horn plus woofer workbench: polar maps for the woofer and the horn in one coupled cabinet case](docs/images/readme/gui_horn_woofer.jpg)
+
+**Horn + woofer.** A horn is only half a loudspeaker. The systems workbench stages a horn and a
+woofer in a vented cabinet, solves them together (coupled FEM/BEM/lumped models through
+Boundary Lab), and shows per-channel response, polar maps and a crossover preview. Every result is
+labelled with its fidelity, so a synthetic driver scenario never passes as a measurement.
+
+**Also in the GUI:** campaigns and leaderboards, side-by-side compare, the elite archive, a
+parameter glossary, brief editing, a launch page, and an acoustic-fields viewer that opens the
+archived 3D pressure field of any solved horn.
+
+## How the search thinks
+
+- **CMA-ES** is the workhorse: an evolutionary strategy that learns which knob combinations move
+  the score together. `pin-plan` and `narrow` read its covariance to tell you which knobs matter
+  and which bounds a run kept pushing against.
+- **CMA-ME (quality-diversity)** keeps a map of good-but-different shapes instead of a single
+  champion, which is useful when you want options, not just a winner.
+- **Bayesian optimisation** (BoTorch, TuRBO) runs as governed *studies* on families with enough
+  solved data to learn from, and is judged on the method board.
+- **Campaigns** run many typologies under one brief and rank them on one objective. **Night
+  queues** chain jobs strictly one GPU solve at a time, with per-job hygiene, timeouts and a
+  summary, so you can queue a night and read the results over breakfast.
+
+## Grounded in the literature
+
+New families and new scoring ideas start from research, not vibes. Each typology has a dossier of
+primary sources under [`docs/research/`](docs/research/), and a published name (Le Cléac'h,
+Salmon, Ath CORE and the rest) only ships with a verifiable reference behind it. A reference bank
+of Ath designs is replicated and solved as a benchmark, and the acoustic rules of thumb each family
+obeys are written down in [`docs/knowledge/FAMILY_LAWS.md`](docs/knowledge/FAMILY_LAWS.md), with
+the scoring explained in [`docs/knowledge/SCORING_REFERENCE.md`](docs/knowledge/SCORING_REFERENCE.md).
+
+## Honest limits
+
+- **Idealised source.** The driver is a rigid, uniform-velocity cap at the throat: no compression
+  chamber or phase plug. Above roughly 11 kHz, results compare geometries, not drivers.
+- **Rigid, lossless walls** and no air absorption. Most horn studies are free-standing; baffles
+  and cabinets come in through the horn + woofer workbench.
+- **Scores are comparable within a brief.** `J` from different briefs or objective versions is
+  not the same number, and the GUI says so.
+- **Screens are coarse.** A screen ranks candidates on a sparse frequency grid; claims like
+  "family A beats family B" need verify-fidelity re-solves and two seeds.
+- **GPU memory bounds frequency × size.** On an 8 GB card, roughly 8 kHz is safe to a ~474 mm
+  mouth and 10 kHz to ~353 mm (see [`TOOLCHAIN.md`](TOOLCHAIN.md)).
+
+## Install and first run
 
 ```powershell
 # From the repository root; create the environment only if missing.
 if (-not (Test-Path .venv\Scripts\python.exe)) { py -3.12 -m venv .venv }
 .\.venv\Scripts\python.exe -m pip install -e ".[dev,crosscheck]"
-.\.venv\Scripts\hornlab-search.exe --help
+.\.venv\Scripts\hornlab-search.exe doctor
+.\.venv\Scripts\hornlab-search.exe gui
 ```
 
 Requires Python `>=3.11,<3.14`, a recent NVIDIA driver (the CUDA runtime is provisioned
-automatically), and Julia 1.12 via juliaup. See `TOOLCHAIN.md` for the pinned dependency SHAs and
-measured machine numbers.
-
-## Historical status (2026-10-26, pre-beta)
-
-The following is retained as historical evidence, not current feature coverage, defaults or
-hardware limits. See the current routing above; newer system, Bayesian and scoring work
-must be evaluated using its own evidence and validation status.
-
-- **Solver verified** on the GPU (2026-10-22): GPU tests 18/18; analytic pulsating sphere within
-  0.020 dB; GPU (`beat_cuda`) vs CPU (`bempp_cpu`) cross-check within 0.039 dB.
-- **Typologies** (41 in `examples/catalog.yaml`): native OSSE, R-OSSE, ICW and FREEFORM families,
-  plus generator families (conical, exponential, hyperbolic-exponential, tractrix, biradial,
-  Le Cléac'h, Salmon, hybrids, monotone perturbations). Every one is a YAML config with a seed and
-  search bounds. Our FREEFORM implementations match the mesher's own evaluator within 0.2 mm.
-  Le Cléac'h was re-enabled on 2026-10-25 after its research dossier landed
-  (`docs/research/typologies/`); the R9 rule still stands — nothing ships under a published name
-  without a verifiable reference.
-- **Per-direction walls and guiding curves**: native OSSE can search the ATH CORE construction
-  (`a(p)`, `n(p)`, `s(p)` as superformula expressions — the `az_*` knobs) and an OS-SE guiding
-  curve (`gcurve_*`, superellipse or superformula). Those are the mechanisms behind the creased
-  CORE / TwinRay walls. Search boxes are physical ranges, not the constraint: the brief envelope
-  and mesh validity are (`tools/widen_campaign_boxes.py`).
-- **Briefs** (`examples/briefs/`) fix the driver exit, size envelope, target and weights so
-  typologies are compared on one objective; the 2026-10-26 campaign set adds the objective-v3
-  K-law f0 (plus a separate f0_v for wide horns). Screens are coarse rankings — a "family A beats
-  family B" claim needs the two-seed `compare` tier.
-- **Dataset**: 6,055 solved or failed records (OSSE, R-OSSE, ICW, FREEFORM), `dataset verify` OK.
-  The surrogate (fast-prediction) model is not active: its gates failed on too little data.
-  Caveat: objective-v3 runs currently write `search.ndjson` + `best.json` but **not** dataset
-  records (`dataset/record.py` accepts v1/v2 only) — fix owed.
-- **Overnight runs**: `tools/run_campaign_night.py` reads a runtime night YAML
-  (`runs/nights/<night>.yaml`, not committed) and runs its jobs strictly sequentially — one GPU
-  job at a time, per-job hygiene, timeouts and a `summary.jsonl`. The runs and their leaderboards
-  appear in the GUI automatically.
-- **Beta readiness pass** in progress (`docs/archive/2026-10/HANDOFF_BETA.md`); results go to
-  `docs/evidence/BETA_READINESS.md`.
-
-Known limits: free-standing horn, no baffle, room or enclosure; rigid lossless walls, no air
-absorption; rigid uniform-velocity spherical-cap source (no phase plug or compression chamber);
-the objective reads the **H and V planes only**, so diagonal (45°/135°) behaviour — exactly what a
-creased wall changes — is not scored; coverage is graded to 8 kHz at 12,000-dof caps with the fused
-CUDA path (measured ceiling on the 8 GB card: 8 kHz safe to a ~474 mm mouth, 10 kHz to ~353 mm,
-≥550 mm at 8 kHz is memory-saturated); 12 log-spaced screen frequencies cannot see narrow
-resonances.
+automatically) and Julia 1.12 via juliaup. Pinned dependency SHAs and measured machine numbers are
+in [`TOOLCHAIN.md`](TOOLCHAIN.md). New users: [beta quickstart](docs/guides/BETA_QUICKSTART.md).
 
 ## Commands
 
-```powershell
-.\.venv\Scripts\hornlab-search.exe doctor     # environment self-check (exit 0 = healthy)
-.\.venv\Scripts\hornlab-search.exe families --brief examples\briefs\axi_90x90_1in.yaml
-.\.venv\Scripts\hornlab-search.exe campaign --brief <brief> --families <names|group|all> --tier dry-run|screen|compare
-.\.venv\Scripts\hornlab-search.exe gpu-clean  # clear this project's Julia / BEAT hosts, print VRAM
-```
-
 | Command | Does |
 |---|---|
-| `doctor`, `version` | environment self-check; version |
+| `doctor`, `version`, `selftest` | environment self-check; version; analytic sphere and GPU-vs-CPU cross-check |
 | `families` | list typologies and whether each fits a brief |
-| `campaign` | run several typologies under one brief and write a leaderboard |
 | `run`, `search`, `verify` | evaluate a seed; CMA-ES search; re-solve the top designs at verify fidelity |
+| `campaign` | run several typologies under one brief and write a leaderboard |
+| `study` | Bayesian design study workflow: validate, create, propose, run, decide, export |
+| `pin-plan`, `narrow` | which knobs to pin; a narrowed or widened config from a run's own bound walls |
 | `report`, `compare` | HTML report of a run; how far two solved runs disagree |
 | `export-step` | closed STEP solids (mm) for CAD or 3D printing |
-| `selftest` | analytic sphere and GPU-vs-CPU cross-check |
-| `dataset`, `surrogate` | dataset verify / stats; phase-2 surrogate (inactive) |
-| `gpu-clean` | clear stale solver hosts |
-| `gui` | local web GUI at http://127.0.0.1:8765: status, campaigns, runs, compare, briefs, launch, evolution time-lapse, 3D view, and a **typology sandbox** (drag any knob and watch the H/V section and the 3D horn update live; save new search bounds) with parameter tooltips generated from the catalog |
+| `ab-bl` | A/B a design against Boundary Lab |
+| `dataset`, `surrogate` | dataset verify and stats; fast-prediction surrogate (experimental) |
+| `gpu-clean` | clear stale solver hosts and report VRAM |
+| `gui` | the local web workbench described above |
 
 Only one GPU job runs at a time: a second GPU command fails fast with `GPU busy: ...`.
-Overnight batches go through `tools/run_campaign_night.py --night runs\nights\<night>.yaml` (same
-rule — jobs run sequentially, with per-job hygiene, timeouts and a `summary.jsonl`).
-New users start at [the beta quickstart](docs/guides/BETA_QUICKSTART.md) (historical workflow;
-check current briefs and limits before running a solve).
 
-## Software and simulation data are separate
+## For collaborators
 
-Git carries source and curated evidence. Raw simulation data is not delivered by a Git pull.
-Preserve `dataset/`, `dataset_cpu/`, `cache/solve/`, `cache_cpu/`, `runs/` and
-`system_runs/` as applicable. Do not overwrite live run folders or delete caches to update.
-See the [data runbook](docs/guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md) and verify the
-snapshot manifest and included groups. The upload default does not include the solve cache.
+HornFab is a search layer over the pinned HornLab packages (geometry and meshing, the GPU and
+CPU boundary-element solvers, plotting). It never re-implements a solver or mesher; changes to
+those go through pinned forks ([`docs/guides/FORKS.md`](docs/guides/FORKS.md)).
 
-## Docs
+- **Branch:** the default branch is `main`. Update with `git pull --ff-only origin main` from a
+  clean checkout. Development branches can hold unfinished experiments; a published commit is not
+  automatically a validated release.
+- **Where to start:** [`docs/START_HERE.md`](docs/START_HERE.md) routes tasks to files;
+  [`docs/ACTIVE_STATE.md`](docs/ACTIVE_STATE.md) is the dated status pointer;
+  [`docs/INDEX.md`](docs/INDEX.md) catalogs the docs and [`docs/CODE_MAP.md`](docs/CODE_MAP.md) the
+  modules. [`docs/reference/PARAMETERS.md`](docs/reference/PARAMETERS.md) and
+  [`TYPOLOGIES.md`](docs/reference/TYPOLOGIES.md) are generated from the code
+  (`tools/gen_param_catalog.py --write`).
+- **Agents and contributors:** read [`AGENTS.md`](AGENTS.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md)
+  before changing code.
+- **Data is separate from code.** Git carries source and curated evidence; raw simulation data
+  (`dataset/`, `cache/`, `runs/`, `system_runs/`) does not travel with a pull. Preserve those
+  folders when updating, and see the
+  [data runbook](docs/guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md) for snapshots.
+- **Evidence:** every measured claim has a dated write-up under [`docs/evidence/`](docs/evidence/).
 
-- `docs/plan/` — the frozen plan and contracts. Start at `docs/plan/00_ORCHESTRATOR.md`.
-- `docs/CONTINUITY.md` — current wave, last checkpoint, next step, measured numbers.
-- `docs/ISSUES.md` — mirror of the open GitHub issues.
-- `docs/reference/PARAMETERS.md` and `docs/reference/TYPOLOGIES.md` — **generated** from the code and
-  the YAMLs (every knob's meaning, hard limits, per-typology seed and search range). Regenerate with
-  `tools/gen_param_catalog.py --write`; `--check` fails on drift.
-- `docs/evidence/` — measured runs, one dated document per pass; `docs/evidence/README.md` indexes them.
-- [Beta quickstart](docs/guides/BETA_QUICKSTART.md): historical first loop for beta testers;
-  [family laws](docs/knowledge/FAMILY_LAWS.md) and [scoring reference](docs/knowledge/SCORING_REFERENCE.md): current guidance.
+License: **AGPL-3.0-or-later**.

@@ -1,5 +1,7 @@
 # Docs index — topic catalog
 
+[Project site](index.html) - GitHub Pages landing page (served from `main:/docs`); images in `images/readme/`. Repository front page: `../README.md`.
+
 [Product-size campaign policy](knowledge/SIZE_POLICY.md) - **CURRENT**: mandatory size5 launch policy and exceptions.
 
 [Targeted repository hardening](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) - historical audit and proposed implementation order. **REFERENCE**. Current patch: [CONTINUITY](CONTINUITY.md), [ISSUES](ISSUES.md); [BO geometry preflight](TOOLS.md#bo-identity-encoding-and-metric-bo). **CURRENT**.
