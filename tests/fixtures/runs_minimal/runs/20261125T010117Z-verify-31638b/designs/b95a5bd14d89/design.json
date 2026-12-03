@@ -1,0 +1,101 @@
+{
+ "design_hash": "b95a5bd14d89",
+ "family": "FREEFORM",
+ "generator": {
+  "brief": "room_landscape_80x50_900_hf1440_v11cd",
+  "brief_hash": "205eb1c8efbb",
+  "derived": {},
+  "knobs": {
+   "g_aspect": 1.7429677913,
+   "g_bb_h": 1.0,
+   "g_bb_rollin_frac": 0.3,
+   "g_bb_throat_frac": 0.15,
+   "g_bb_v": 0.0,
+   "g_cd_core_blend": 0.0,
+   "g_core_join_fraction": 0.65,
+   "g_end_frac": 1.2135753946,
+   "g_entry_half_angle_deg": 2.0,
+   "g_fc_hz": 519.9916524292,
+   "g_h_mid_gain_mm": 0.0,
+   "g_lame_p": 3.9992265168,
+   "g_morph_frac": 0.4,
+   "g_rim_sweep_ratio": -0.2014039349,
+   "g_source_blend_ratio": 0.0,
+   "g_theta_h0_deg": 9.944991134895036,
+   "g_theta_v0_deg": 9.942713586128136,
+   "g_v_mid_gain_mm": 0.0
+  },
+  "name": "grid",
+  "recipe_meta": {
+   "mode": "freestanding",
+   "record_digest": {
+    "source": "not_recorded",
+    "value": null
+   },
+   "schema": "recipe_meta_v2",
+   "source_cap": {
+    "angle_deg": 2.0,
+    "curvature": 0,
+    "radius_mm": 515.7667502611888,
+    "radius_param": -1.0,
+    "shape": 1,
+    "source": "point_grid_resolved"
+   },
+   "termination": {
+    "kind": null,
+    "source": "not_recorded"
+   },
+   "wall_thickness_mm": {
+    "source": "recipe",
+    "value": 3.0
+   }
+  },
+  "spec": {
+   "n_phi": 19,
+   "n_s": 64,
+   "name": "grid",
+   "rows": {
+    "type": "klangfilm_lame_hv_bb_v1"
+   },
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ },
+ "params": {
+  "grid": {
+   "knobs": {
+    "g_aspect": 1.7429677913,
+    "g_bb_h": 1.0,
+    "g_bb_rollin_frac": 0.3,
+    "g_bb_throat_frac": 0.15,
+    "g_bb_v": 0.0,
+    "g_cd_core_blend": 0.0,
+    "g_core_join_fraction": 0.65,
+    "g_end_frac": 1.2135753946,
+    "g_entry_half_angle_deg": 2.0,
+    "g_fc_hz": 519.9916524292,
+    "g_h_mid_gain_mm": 0.0,
+    "g_lame_p": 3.9992265168,
+    "g_morph_frac": 0.4,
+    "g_rim_sweep_ratio": -0.2014039349,
+    "g_source_blend_ratio": 0.0,
+    "g_theta_h0_deg": 9.944991134895036,
+    "g_theta_v0_deg": 9.942713586128136,
+    "g_v_mid_gain_mm": 0.0
+   },
+   "n_phi": 19,
+   "n_s": 64,
+   "rows": {
+    "driver": {
+     "exit_angle_deg": 2.0,
+     "exit_radius_mm": 18.0
+    },
+    "implementation_sha256": "b15f6bd870551dcc34f248f57e1e57026315bfd9a88905f49da916a61b0e9b8f",
+    "schema": "klangfilm-lame-hv-bb-v1",
+    "type": "klangfilm_lame_hv_bb_v1"
+   },
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ }
+}

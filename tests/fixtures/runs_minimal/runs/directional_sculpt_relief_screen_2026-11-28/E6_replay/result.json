@@ -1,0 +1,131 @@
+{
+ "J_v11": 8.120054141232515,
+ "brief": "C:\\Users\\hunte\\Hrns\\hornlab-search\\examples\\briefs\\cd_v11_2026-11-20\\room_landscape_80x50_700_hf1440_v11cd.yaml",
+ "brief_sha256": "dbd37f9c1c18c1ddbe92895102212092d74a0d28f0cff215f527ec74c9d71bde",
+ "case": "E6_replay",
+ "finished_utc": "2026-11-29T00:37:47Z",
+ "input_manifest": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\directional_sculpt_v3_2026-11-28_r2\\E6_replay\\case.json",
+ "input_manifest_sha256": "ac03ab37a6ac1f413bf0f6a46eb345b86d29057f0639f008bee41c56afb9a37a",
+ "input_mesh_sha256": "483d32688c2f9f55d4e28b9ef9074a593be4b1fda23aff0b61c0029faad0be4a",
+ "lib_shas": {
+  "hornlab_beat_bem": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f",
+  "hornlab_bempp_bem": "8e6910602ece9abb2e9ce0db7a637f4bedf17f53",
+  "hornlab_mesher": "55da4f46d662d8dcd7a9f94a609eeea4009fcd62",
+  "hornlab_plots": "9e4a6d0dd2ccb6e735dd00233dccccb50d12ed44",
+  "hornlab_search": "ce140a67a82f34355ad78d684d108b1facbd5e4f"
+ },
+ "mesh_epw": 6.0,
+ "mesh_f_max_hz": 8000.0,
+ "mesh_summary": {
+  "area_m2": 0.10060378440804842,
+  "bbox_m": [
+   0.0,
+   0.0,
+   -0.003000000000000001,
+   0.20562684418938762,
+   0.146027153619336,
+   0.2061670334773184
+  ],
+  "format": "2.2 0 8",
+  "n_nodes": 4195,
+  "n_nodes_used": 4195,
+  "n_triangles": 8068,
+  "tag_names": {
+   "1": "SD1G0",
+   "2": "SD1D1001"
+  },
+  "tags": {
+   "1": 7860,
+   "2": 208
+  }
+ },
+ "objective_version": 11,
+ "response_sha256": "f631d3c87895716e939eae8301d3fd7a387613ff97afe682c6b0cfd6769d1e66",
+ "solve_hash": "ca3243f60c10",
+ "solve_s": 48.4579810000032,
+ "solve_spec": {
+  "backend": "beat_cuda",
+  "extra": {
+   "cuda_fused": true
+  },
+  "freqs_hz": [
+   250.0,
+   315.0,
+   400.0,
+   500.0,
+   643.33,
+   827.75,
+   1065.04,
+   1370.35,
+   1763.18,
+   2268.63,
+   2573.0,
+   2918.96,
+   3311.0,
+   3755.72,
+   4260.0,
+   4832.36,
+   6217.63,
+   8000.0
+  ],
+  "gmres_tol": 1e-05,
+  "mode": "screen",
+  "observation": {
+   "angle_count": 73,
+   "balloon": true,
+   "balloon_points": 512,
+   "distance_m": 10.0
+  }
+ },
+ "source_cap": {
+  "auto_angle_deg": 2.0,
+  "cap": "auto",
+  "radius_mm": null,
+  "radius_source": "auto_angle"
+ },
+ "source_tessellation": {
+  "area_delta_from_E6_mm2": 0.0,
+  "area_mm2": 1016.4577921753081,
+  "connectivity_matches_E6": true,
+  "height_mm": 36.00000000000001,
+  "n_triangles": 208,
+  "roundness": 0.9986066794381153,
+  "symmetric_node_sampling_gap_mm": 0.0,
+  "width_mm": 36.00000000000001
+ },
+ "started_utc": "2026-11-29T00:36:50Z",
+ "status": "ok",
+ "terms": {
+  "cd_di_std": 1.8947597073866267,
+  "cd_lw": 0.2795243824160468,
+  "cd_nacc": 1.1674029206373615,
+  "cd_omega_2pi": 0.45475137805949933,
+  "cd_status_code": 0.0,
+  "constancy": 0.0,
+  "cov_profile": 0.17440256617412797,
+  "di_estimated": 0.0,
+  "di_roughness": 0.3734923279013076,
+  "diag": 7.211620121131052,
+  "dislope": 4.644141431049809,
+  "distd": 1.8665161691506444,
+  "f11_hz": 5600.0,
+  "flat": 0.928678755421497,
+  "flat_cv": 0.7764639936343029,
+  "hf_floor": 0.0,
+  "lfp20_hz": 504.08541469008037,
+  "lfp50_hz": 841.0701249358222,
+  "load": 0.8006264283317749,
+  "loaded_hi_hz": 5600.0,
+  "n_in_band": 16,
+  "n_nan": 0,
+  "oa_excess_raw": 30.0,
+  "offaxis_smooth": 0.9965915779118732,
+  "penalty": 0.0,
+  "rez_min_from_fx": 0.4641972662749129,
+  "rip": 0.14227354033843922,
+  "total": 8.120054141232515
+ },
+ "throat_res_scale": 0.5,
+ "tier": "screening_only",
+ "traces_sha256": "188494224b1625cc5daeef0a1a38a88d17906ce88aa2f58e8e772e7c3bd1bbce"
+}

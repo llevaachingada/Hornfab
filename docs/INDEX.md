@@ -52,6 +52,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [knowledge/contracts/README.md](knowledge/contracts/README.md) — scientific construction contracts (WP-K0 drafts, 2026-11-18). **REFERENCE**
 - [knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md](knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md) — throat-region H/V control audit (read-only), 2026-11-18. **REFERENCE**
 - [knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md](knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md) — agent science benchmark: specification (WP-K1, draft 2026-11-18). **REFERENCE**
+- [tests/fixtures/runs_minimal/README.md](../tests/fixtures/runs_minimal/README.md) — hash-locked minimal `runs/` fixture bundle (100 files, 21.77 MiB) for offline tests and fresh clones; root `conftest.py` installs it only when absent. **CURRENT**
 - [tests/agent_bench/research_blind_v1.README.md](../tests/agent_bench/research_blind_v1.README.md) — blind retrieval benchmark v1 protocol, frozen key; run once 2026-12-02 and FAILED the predeclared recall floor, pilot burned — never re-run v1 as blind. **REFERENCE**
 - [handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md](handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md) — Phase 3 implementation, exact validation and the negative blind result, with independent-review disposition. **CURRENT**
 - [research/source_acquisition_2026-12-01/SOURCE_ACQUISITION.md](research/source_acquisition_2026-12-01/SOURCE_ACQUISITION.md) — legally acquired primary sources: hashes, rights, access level and reviewed scope. **CURRENT**
@@ -125,6 +126,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 
 - [evidence/CATALOG.md](evidence/CATALOG.md) — one line per evidence folder, evidence document and committed queue copy. **CURRENT**
 - [Horn + woofer research-mode workflow](evidence/horn_woofer_system_2026-11-30/README.md) — calibration adapter, two staged assembly packets, crossover study; interface freeze [2026-11-30](handoffs/HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md). **CURRENT**
+- [HornFab native GUI redesign](evidence/hw_native_gui_redesign_2026-12-02/README.md) — G1 cabinet-bbox fix + regression, mesh role groups, complex polar payload, native role 3D, locked task-mode request builder; browser workflow evidence. **CURRENT**
 - [Acoustic integrity: throat loading and driver coupling](evidence/throat_loading_coupling_2026-11-27/README.md) — WP0–WP4 + WP6 R0 evidence, 2026-11-27. **CURRENT**
 - [CD backbone](evidence/CATALOG.md#cd-backbone) — CD backbone. **CURRENT**
 - [Coverage, constancy and room fit](evidence/CATALOG.md#coverage-constancy-and-room-fit) — Coverage, constancy and room fit. **CURRENT**

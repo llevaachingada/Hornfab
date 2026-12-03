@@ -1,4 +1,10 @@
-﻿# CONTINUITY
+# CONTINUITY
+
+## 2026-12-02 - test fixtures: minimal `runs/` bundle committed for CI and fresh clones
+
+- Added `tests/fixtures/runs_minimal/` — 100 SHA-256-locked files (21.77 MiB; 99 under `runs/`, one under `system_runs/`) with `MANIFEST.tsv` and a README — and a root `conftest.py` that copies each file to its expected repo-relative location **only when absent**, never overwriting a real run. Two warm-start run directories are created empty because config validation only checks existence.
+- Verification: in a fresh-clone simulation (`%TEMP%/hornfab-shadow-min-20261202`, all `runs/` data removed, only the new conftest and committed fixtures present) the exact 49 checkout-dependent CI ids pass, `49/49`, with no FAILED/ERROR line. No assertion, tolerance, skip or test path was changed.
+- This closes 49 of the 85 PR #80 CI failures. Still open: 15 ids failing in both environments, six GUI preview 180 s timeouts (uncommitted infra-lane `gui/data.py` fix), CI selection alignment with the 2026-12-01 `and not native` amendment, and the 30 modified / 30 untracked paths owned by active lanes.
 
 ## 2026-12-02 - Horn Explorer v2 + "What next?" pipeline (P0-P5) committed
 
@@ -6,6 +12,14 @@
 - Horn page "What next?": Verify, Refine (CMA seeded exactly at the horn), Explore around (CMA-ME; source run's `qd` grid else 16x16 beam-width cells), Let the model propose (Bayesian `turbo`/`scalar` study DRAFT, only for families with >= 100 solved horns). Saves `examples/explorer/<name>.{yaml,brief.yaml,explorer.json}`; never overwrites, never launches by itself.
 - P5 lineage: `launchpad.lineage()` reads each run's recorded `config_path`; a horn from a run that used an Explorer-saved setup shows "Descended from <horn>" (labelled when the setup file was edited after saving). 0.6 ms per horn on the 65,405-row snapshot.
 - Tests: Explorer + GUI set 183 passed. CPU-only; no solve, no job launched, nothing saved into the real `examples/explorer/`. Plan: `docs/plan/HORN_EXPLORER_PIPELINE_PLAN_2026-12-02.md` section 6; evidence `docs/evidence/horn_explorer_wp2_2026-12-02/`.
+
+## 2026-12-02 - HornFab systems native GUI redesign (implementation, not committed)
+
+- Implemented `docs/handoffs/HORN_WOOFER_NATIVE_GUI_REDESIGN_2026-12-01.md` in the canonical tree with three writers (parent geometry/nav/workflow, backend data, GUI viewers); no git mutation, solve, stage or GPU job. G1 fixed first: cabinet rectangles now use their own 420×620×420 bbox; union is framing-only. DOM regression pins aspect 1.476 (not union 1.798), aligned y zero, label/scale bounds, 390/680/1440 layouts and an asymmetric-horn fixture.
+- Backend added named mesh role groups (real case: outer_wall 3947 / driver 476 / port_mouth 193 = 4616 triangles, `role_tris` aligned, decimation drops roles explicitly), complex relative fields on the 37-point H/V polar payloads, and an explicit `build_request` with coverage/missing support plus a read-only authorization snapshot. `GET /api/hw/request-builder` wired; submit stays locked, export works; XO 800 reported against the recorded grid without inserting a point.
+- GUI: role-driven neutral satin 3D with opaque cabinet + visible driver/port, orthographic presets and role legend; raw-first crossover with scenario picker; differences-first compare; exact `?design=&run=` asset deep link (refuses unknown/ambiguous). Parent added workbench tab rail, collapsed provenance, design-library bbox schematic/favorites bridge and the locked task-mode request builder.
+- Verification: `264 passed in 12.38s` across 16 scoped GUI test modules; `node tests/gui_hw_lifecycle.mjs` -> `hw GUI lifecycle ok`; JS syntax + Python compile OK. Real browser (temporary port 8899 server; 8765 untouched) confirmed corrected SVG rects/aspect, live WebGL role render, 37×7 complex polar payload, fit-to-band response, raw crossover curves, exact asset resolution and locked request export; no console errors or horizontal overflow on four key routes. Screenshots + exact commands: `docs/evidence/hw_native_gui_redesign_2026-12-02/README.md`.
+- Open limitations: no new compute; recorded grids stop at 2500 Hz so wideband verification reports missing support; starred Elites designs do not map to the saved-horn inventory (explicit refusal, no fallback); true 390 px browser viewport emulation unavailable (DOM harness only). Registry INDEX/CODE_MAP entries added; ISSUES and the full offline suite remain owned by the next parent checkpoint.
 
 ## 2026-12-02 - integration checkpoint: publication
 

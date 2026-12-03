@@ -1,0 +1,159 @@
+{
+  "id": "E6_replay",
+  "purpose": "Replay frozen E6 resolved geometry",
+  "control": "E6",
+  "group": "rx34",
+  "resolved_spec": {
+    "r0": 18.0,
+    "wall_thickness_mm": 3.0,
+    "n_phi": 49,
+    "n_core": 140,
+    "n_ret": 40,
+    "station_gamma": 1.35,
+    "join_deg": 72.0,
+    "entry": {
+      "length_mm": 8.0,
+      "angle_deg": 2.0
+    },
+    "front_plane": 204.0,
+    "return": {
+      "rho_mm": 32.0,
+      "end_deg": 205.0,
+      "blend_mm": 12.0
+    },
+    "laws": {
+      "R": {
+        "superellipse": {
+          "a": 184.8197,
+          "b": 124.3211,
+          "n": 6.0
+        }
+      },
+      "a": {
+        "anchors": [
+          30.0,
+          29.0,
+          28.5,
+          22.0,
+          20.0
+        ],
+        "lobes": [
+          {
+            "psi_deg": 0.0,
+            "amp": -3.0,
+            "width_deg": 7.0
+          },
+          {
+            "psi_deg": 45.0,
+            "amp": 2.0,
+            "width_deg": 9.0
+          }
+        ]
+      },
+      "a0": {
+        "value": 8.0,
+        "pinch": {
+          "amp": 26.199186,
+          "pow": 8.0,
+          "axis": "h"
+        }
+      },
+      "k": 1.5,
+      "q": 3.0,
+      "r": 0.25,
+      "m": 0.9,
+      "b": 0.2
+    }
+  },
+  "status": "meshed",
+  "bank_sha256": "042a3d6532dd25805a44d372a5c2fc19cb03994321b6a8878baf4502e7d48bce",
+  "schema": "directional-sculpt-v2",
+  "core_join_station": 140,
+  "descriptors": {
+    "r0_mm": 18.0,
+    "min_r_over_r0": 0.6500800159603978,
+    "waist_psi_deg": 0.0,
+    "waist_z_mm": 31.454661006638478,
+    "waist_z_over_d": 0.8737405835177355,
+    "true_pinch": true,
+    "recross_z_mm": 61.37494830563605,
+    "source_disk_occlusion": 0.08187732632011124,
+    "min_opposing_chord_mm": 23.40288057457432,
+    "area_min_over_source": 1.0,
+    "area_min_z_mm": 0.0,
+    "area_monotone": true,
+    "hull_ratio_min": 0.8928868770577983,
+    "entry_angle_deg_range": [
+      1.779875367889025,
+      2.060180903614515
+    ],
+    "shell_offset_mm_minmax": [
+      1.3664225306479818,
+      3.0000000000000497
+    ],
+    "outer_W_mm": 411.2518227009104,
+    "outer_H_mm": 292.078574271304,
+    "outer_D_mm": 209.1832877154246,
+    "front_aperture_W_mm": 346.2778043481436,
+    "front_aperture_H_mm": 234.41753427563307,
+    "roll_on_z_spread_mm": 1.6001266966377727,
+    "rim_z_mm_minmax": [
+      159.4441219782671,
+      160.66514422723475
+    ],
+    "max_wall_z_mm": 206.1832877154246,
+    "forward_core_min_z_mm": 204.58316101878683,
+    "dense_waist": {
+      "r_over_r0": 0.6499999963115808,
+      "z_mm": 31.880468096943254,
+      "psi_deg": 0.0
+    },
+    "dense_entry_tangent_deg_range": [
+      1.999995360411481,
+      2.000034138854385
+    ],
+    "true_core_join_z_mm_range": [
+      203.99999999999997,
+      204.00000000000003
+    ]
+  },
+  "source_auto_angle_deg": 2.0,
+  "source_cap": {
+    "cap": "auto",
+    "radius_mm": null,
+    "radius_source": "auto_angle",
+    "auto_angle_deg": 2.0
+  },
+  "min_self_approach_grid_proxy_mm": 11.943642169724956,
+  "code_sha256": {
+    "directional_sculpt_v3.py": "e395c638e705ec04fa0b5424eef93354c27d6bf48fec2fcd808b77bdb1fb7c12",
+    "directional_sculpt_v2.py": "7c987c037cd3ccf4b66423400c0709efe5aaf2f070b9df9ce97263cb8ac3798e",
+    "_directional_sculpt_v2.py": "edd9f4a5cf860ecbd18fd59f6db26099c884fd9f2265db29d30b16675105f049",
+    "_directional_sculpt_v3.py": "b55fffbc3d468280d3667bb9ca5d171f696978c3eea3f5e46340110840e305a4",
+    "grid.py": "04a89ef1d3bb293bcba3a39c1e005aa5a517edaf0a6f851925eae2e7ca9ae83d",
+    "profile_formulas.py": "7218afada09147821ae8ed2713720d970477c77c86d0cedefc8b1ede821975e6",
+    "grid_build.py": "c07713796003f5d7dea3198ef7ddef8349b60151fdcb14831ecc155822f36a32"
+  },
+  "rows_sha256": "519096f57750ec66eeeb1a1fbc6fdb36df1853b6b84e00e98cc7a4ed0efa6eb0",
+  "mesh_f_max_hz": 8000.0,
+  "mesh_epw": 6.0,
+  "throat_res_refused": [],
+  "n_triangles": 8068,
+  "mesh_sha16": "483d32688c2f9f55",
+  "mesh_sha256": "483d32688c2f9f55d4e28b9ef9074a593be4b1fda23aff0b61c0029faad0be4a",
+  "throat_res_scale": 0.5,
+  "achieved_res_mm": {
+    "throat": 1.7864583333333333,
+    "mouth": 7.145833333333333,
+    "rear": 7.145833333333333
+  },
+  "mesh_bbox_m": [
+    0.0,
+    0.0,
+    -0.003000000000000001,
+    0.20562684418938762,
+    0.146027153619336,
+    0.2061670334773184
+  ],
+  "mesh_sidecar": "attempt_0.5\\mesh_meta.json"
+}

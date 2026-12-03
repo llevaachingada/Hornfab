@@ -1,0 +1,72 @@
+{
+ "cached": false,
+ "error": "",
+ "key": "fa5b207bca6d-8e789cd0deef-35a2c89d3a47",
+ "kind": "",
+ "mode": "verify",
+ "objective": 8.120908895342117,
+ "ok": true,
+ "seconds": {
+  "mesh": 1.349138299934566,
+  "solve": 25.991994800046086,
+  "total": 29.74871199997142
+ },
+ "size_feasibility": {
+  "accuracy": "mesh_bounds",
+  "candidate_fit": "inside",
+  "depth_mm": 217.20423165193543,
+  "descriptor_id": "mesh-size-v1-3ee3b606a39fce34",
+  "envelope_volume_mm3": 46201203.93441551,
+  "height_mm": 365.964455769973,
+  "manufacturing_feasibility": "unassessed",
+  "max_utilization": 0.9687123881209988,
+  "mouth_aperture_mm": null,
+  "n_dof": 3495,
+  "policy_id": "envelope-v1-bbc3ba5d6ade7e09",
+  "product_fit": "inside",
+  "product_margins": {
+   "depth": -0.5474911840584679,
+   "height": -0.23757405047922298,
+   "width": -0.0312876118790012
+  },
+  "solid_volume_mm3": null,
+  "source": "solved_mesh_bbox",
+  "status": "mesh_measured",
+  "surface_identity": {
+   "design_hash": "fa5b207bca6d",
+   "mesh_spec_hash": "8e789cd0deef"
+  },
+  "surface_scope": "freestanding_solve_domain",
+  "width_mm": 581.2274328725993
+ },
+ "terms": {
+  "cd_di_std": 1.89350170941884,
+  "cd_lw": 0.3808869636758987,
+  "cd_nacc": 1.1122485238626578,
+  "cd_omega_2pi": 0.5448052441246557,
+  "cd_status_code": 0.0,
+  "constancy": 0.0,
+  "cov_profile": 0.6240470408875557,
+  "di_estimated": 0.0,
+  "di_roughness": 0.23287037148617204,
+  "diag": 6.754107579215863,
+  "dislope": 5.838664119063512,
+  "distd": 2.0229799424535293,
+  "f11_hz": 5600.0,
+  "flat": 0.18650712517593682,
+  "flat_cv": 0.18656090225376964,
+  "hf_floor": 0.0,
+  "lfp20_hz": 528.2601156864228,
+  "lfp50_hz": 621.761546014885,
+  "load": 0.0,
+  "loaded_hi_hz": 5600.0,
+  "n_in_band": 27,
+  "n_nan": 0,
+  "oa_excess_raw": 30.0,
+  "offaxis_smooth": 1.426821345170301,
+  "penalty": 0.0,
+  "rez_min_from_fx": 0.9908789007709835,
+  "rip": 0.04419225963918714,
+  "total": 8.120908895342117
+ }
+}

@@ -1,4 +1,10 @@
-﻿# ISSUES
+# ISSUES
+
+## 2026-12-02 - CI/fresh-clone `runs/` data gap: fixture bundle landed
+
+- DONE: 100 hash-locked files (21.77 MiB) committed under `tests/fixtures/runs_minimal/` with `MANIFEST.tsv`; root `conftest.py` installs them only when absent. The 49 checkout-dependent CI ids pass 49/49 in a fresh-clone simulation. No test, tolerance or skip was weakened.
+- OPEN: CI selection still lacks `and not native` (2026-12-01 amendment); six GUI preview 180 s timeouts need the infra lane's uncommitted `gui/data.py` config-name index committed by its owner; 15 ids fail in both environments and need owner disposition (dossier `%TEMP%/hornfab-p0-dossier-20261202.md`); the owner-absolute Boundary Lab path in `tests/system/test_assemble.py` is a separate hermeticity issue.
+- NOTE: PR #80 remains UNSTABLE and is not merged; the 30 modified / 30 untracked paths still belong to active lanes and were not staged.
 
 ## 2026-12-02 - Horn Explorer v2 + pipeline committed
 
@@ -7,6 +13,13 @@
 - OPEN (Explorer): the parent horn page does not yet list its descendants (needs a reverse index at snapshot build).
 - OPEN (Explorer): derive main-lobe width / full-sphere DI / loading for rows missing features; ingest dataset-only records (ADR 10.7).
 - NOTE (dataset owner): `physical_solve_id` does not encode the solver library; 52/300 sampled same-id groups differ in stored curves. Explorer requires id + identical curves.
+
+## 2026-12-02 - HornFab native GUI redesign implementation (scoped)
+
+- DONE (not committed): G1 cabinet-bbox correctness + DOM regression; mesh role groups and complex polar payload; explicit locked request builder; role-driven native 3D; raw-first crossover; workbench tab rail and exact asset deep link. 264 scoped tests pass; browser evidence in `docs/evidence/hw_native_gui_redesign_2026-12-02/README.md`.
+- OPEN (data, not code): the owner's starred Elites designs do not appear in the saved-horn asset inventory (no exact `design_hash`/run row). "Use in system" therefore refuses with an explicit status; do not substitute a newer run or arbitrary favorite. Needs a parent-owned identity mapping or a re-scanned inventory before workflow #1 succeeds from those cards.
+- OPEN (science): recorded grids stop at 2500 Hz; wideband installed verification remains a goal with reported missing support. Exact XO 800 has no stored sample; no point is inserted. No new solve/stage authorization was granted or used.
+- OPEN (verification): no true 390 px browser viewport emulation was available; responsive layout was checked at 390/680/1440 host widths in the DOM harness and via wrapping CSS. Full offline suite ownership stays with the integrator's red-suite checkpoint.
 
 ## 2026-12-02 - integration checkpoint: PR #80 and residual paths
 

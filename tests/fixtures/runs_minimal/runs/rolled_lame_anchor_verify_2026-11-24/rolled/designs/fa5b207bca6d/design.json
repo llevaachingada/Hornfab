@@ -1,0 +1,99 @@
+{
+ "design_hash": "fa5b207bca6d",
+ "family": "FREEFORM",
+ "generator": {
+  "brief": "room_landscape_80x50_900_hf1440_v11cd",
+  "brief_hash": "205eb1c8efbb",
+  "derived": {},
+  "knobs": {
+   "g_axial_h_mm": -10.9836519009,
+   "g_axial_v_mm": 11.9485575045,
+   "g_decay": 0.7988678118,
+   "g_depth_h_ratio": 0.9695030405,
+   "g_depth_mm": 202.9156143909,
+   "g_height_mm": 365.9959071336,
+   "g_inward_h_mm": 5.5150372058,
+   "g_inward_v_mm": 11.1475136593,
+   "g_rect_exponent": 10.1312350187,
+   "g_rect_turn_deg": 53.6911449729,
+   "g_relief_end_s": 0.96,
+   "g_relief_peak_s": 0.8,
+   "g_relief_start_s": 0.5,
+   "g_terminal_deg": 249.9896947196,
+   "g_throat_turn_deg": 15.3389818893,
+   "g_width_mm": 581.2571918878
+  },
+  "name": "grid",
+  "recipe_meta": {
+   "mode": "freestanding",
+   "record_digest": {
+    "source": "not_recorded",
+    "value": null
+   },
+   "schema": "recipe_meta_v2",
+   "source_cap": {
+    "angle_deg": 2.0,
+    "curvature": 0,
+    "radius_mm": 515.7667502611888,
+    "radius_param": -1.0,
+    "shape": 1,
+    "source": "point_grid_resolved"
+   },
+   "termination": {
+    "kind": null,
+    "source": "not_recorded"
+   },
+   "wall_thickness_mm": {
+    "source": "recipe",
+    "value": 3.0
+   }
+  },
+  "spec": {
+   "n_phi": 65,
+   "n_s": 128,
+   "name": "grid",
+   "rows": {
+    "mode": "hybrid",
+    "type": "rolled_family_rect_v1"
+   },
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ },
+ "params": {
+  "grid": {
+   "knobs": {
+    "g_axial_h_mm": -10.9836519009,
+    "g_axial_v_mm": 11.9485575045,
+    "g_decay": 0.7988678118,
+    "g_depth_h_ratio": 0.9695030405,
+    "g_depth_mm": 202.9156143909,
+    "g_height_mm": 365.9959071336,
+    "g_inward_h_mm": 5.5150372058,
+    "g_inward_v_mm": 11.1475136593,
+    "g_rect_exponent": 10.1312350187,
+    "g_rect_turn_deg": 53.6911449729,
+    "g_relief_end_s": 0.96,
+    "g_relief_peak_s": 0.8,
+    "g_relief_start_s": 0.5,
+    "g_terminal_deg": 249.9896947196,
+    "g_throat_turn_deg": 15.3389818893,
+    "g_width_mm": 581.2571918878
+   },
+   "n_phi": 65,
+   "n_s": 128,
+   "rows": {
+    "driver": {
+     "exit_angle_deg": 2.0,
+     "exit_radius_mm": 18.0
+    },
+    "implementation_sha256": "9bab82616bb4e47c98b6ba25dd84cdc52315e6969b71f68b1ed83e91eaaf5ca9",
+    "mode": "hybrid",
+    "schema": "rolled-family-master-v1",
+    "type": "rolled_family_rect_v1"
+   },
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ }
+}

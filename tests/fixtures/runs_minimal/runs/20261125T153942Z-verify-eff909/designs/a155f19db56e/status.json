@@ -1,0 +1,76 @@
+{
+ "cached": false,
+ "error": "",
+ "key": "a155f19db56e-8e789cd0deef-35a2c89d3a47",
+ "kind": "",
+ "mode": "verify",
+ "objective": 4.678685677764932,
+ "ok": true,
+ "seconds": {
+  "mesh": 0.8318313998170197,
+  "solve": 28.855690900003538,
+  "total": 33.11771930009127
+ },
+ "size_feasibility": {
+  "accuracy": "mesh_bounds",
+  "candidate_fit": "inside",
+  "depth_mm": 217.2042315725699,
+  "descriptor_id": "mesh-size-v1-22fec59b7cda0696",
+  "envelope_volume_mm3": 46202017.61569129,
+  "height_mm": 365.966937454494,
+  "manufacturing_feasibility": "unassessed",
+  "max_utilization": 0.968722880016719,
+  "mouth_aperture": {
+   "height_mm": 351.4045813028404,
+   "source": "sampled_terminal_inner_rim_projection",
+   "width_mm": 557.1477251446902
+  },
+  "n_dof": 3652,
+  "policy_id": "envelope-v1-bbc3ba5d6ade7e09",
+  "product_fit": "inside",
+  "product_margins": {
+   "depth": -0.5474911842238127,
+   "height": -0.2375688803031376,
+   "width": -0.03127711998328098
+  },
+  "solid_volume_mm3": null,
+  "source": "solved_mesh_bbox",
+  "status": "mesh_measured",
+  "surface_identity": {
+   "design_hash": "a155f19db56e",
+   "mesh_spec_hash": "8e789cd0deef"
+  },
+  "surface_scope": "freestanding_solve_domain",
+  "width_mm": 581.2337280100314
+ },
+ "terms": {
+  "cd_di_std": 1.2651837308736777,
+  "cd_lw": 0.18481482867149757,
+  "cd_nacc": 0.699827325422514,
+  "cd_omega_2pi": 0.6063535633374666,
+  "cd_status_code": 0.0,
+  "constancy": 0.0,
+  "cov_profile": 0.44088766852507527,
+  "di_estimated": 0.0,
+  "di_roughness": 0.42366608176347437,
+  "diag": 3.280266513880461,
+  "dislope": 2.3903291171127865,
+  "distd": 1.353782142947563,
+  "f11_hz": 5600.0,
+  "flat": 0.23611681117022573,
+  "flat_cv": 0.21326792067403755,
+  "hf_floor": 0.0,
+  "lfp20_hz": 540.455327093482,
+  "lfp50_hz": 693.736927380159,
+  "load": 0.0,
+  "loaded_hi_hz": 5600.0,
+  "n_in_band": 27,
+  "n_nan": 0,
+  "oa_excess_raw": 30.0,
+  "offaxis_smooth": 0.8100340468902145,
+  "penalty": 0.0,
+  "rez_min_from_fx": 0.9928263650473254,
+  "rip": 0.09018692351998014,
+  "total": 4.678685677764932
+ }
+}
