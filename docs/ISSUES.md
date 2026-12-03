@@ -1,8 +1,26 @@
 # ISSUES
 
+## 2026-12-03 - integrated suite: provisioning blocker, not a regression
+
+- DONE: all 73 bad IDs from `runs/junit/final_2026-12-02.xml` are absent from `runs/junit/integrated_2026-12-02.xml`; 0 new failures from the original 76-bad baseline. Integrated run 507.3 s, 5 bad, 45 skipped, 7038 passed, exit 1.
+- BLOCKER (owner): `bayes-venv` (required for real BoTorch tests) has no `ribs`; five `tests/test_rolled_family_workers.py` cases fail with `ModuleNotFoundError: No module named 'ribs'`. Main `.venv` has `ribs` but no BoTorch. No install was performed to make the suite green. Choose: one approved interpreter with both extras, or two complementary validation lanes with separately reported counters. Do not merge on a green claim while this is unresolved.
+- NOTE: peak RAM 97.6% / Python WS 15.59 GB at `-n 6`; headroom is small on this 31.7 GB box. Do not add workers.
+
 ## 2026-12-03 - handoff notice correction
 
 - NOTE: CI status wording corrected in `docs/handoffs/COLLABORATOR_HANDOFF_2026-12-03.md` — failures remediated in `d6c8baf5`; main's checks pending at publication, not red. No test or code change.
+
+## 2026-12-03 - universal scoring hardening: Gate 1 landed, Gates 2-3 piloted, fleet replay gated
+
+- DONE: Explorer overlay/identity hardening — explicit ledger artifact honoured or refused (no silent screen fallback), legacy rows labelled `legacy_inferred`, duplicate rows raise `overlay_conflict`, and `curves_sha256` is bound into `content_identity` and verified on load (a tampered curves file now refuses instead of silently re-ranking). 94 Explorer tests pass; four new cases.
+- DONE: H01-H04 ledger/replay hardening — explicit artifact seam with typed refusals, enumerated artifacts + `response_sha256`, deterministic non-lossy dedupe, validated `--cohort-spec`, `comparison_id` vs `stratum_id`, opt-in `--include-other-native-versions`, explicit regeneration. Old ledger untouched; 64 tests pass.
+- DONE: Gate 3 pilot on both cohorts. 2 m comparison brief admits 120/120 across five families; 10 m column reproduces the delivered ledger exactly (17/17, delta 0.0). Cost and memory bounded (<=1.2 h at 4 workers per cohort).
+- DONE: other-native coverage proven on ICW `20261013T204408Z-screen-6bdcbd` (787/800 `exact_complete`, `comparison_only`); the same run is invisible without the flag.
+- OPEN (owner): approve the full-fleet canonical replay and any replacement Explorer generation; these are deliberately not started.
+- OPEN (owner): publish one 2 m column with per-row stratum labels, or one column per throat pin. OPEN (owner): whether to re-publish the 10 m column so `curves_verified` becomes true.
+- OPEN (science): admission/support preflight (H04/H07) is not implemented, so the 2 m column must not be promoted to a strict profile; the previously reported 27 ledger collisions still need the full audit (3 spot-checked, all corrected, up to 0.205 J).
+- OPEN (science): `score_id` is not reproducible from the brief file or the run config while J reproduces exactly; it hashes inert brief fields. Contracts should use the derived `comparison_id`, not `score_id`.
+- NOTE: 2 m driver pins are stratified and 22/120 sampled rows record none, so no cross-pin ranking claim is licensed.
 
 ## 2026-12-03 - collaborator handoff / `main` publication
 
