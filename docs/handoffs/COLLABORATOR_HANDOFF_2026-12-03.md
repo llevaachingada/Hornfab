@@ -42,7 +42,13 @@ assertion to make a run pass. One full suite machine-wide; never two at once.
 
 ## Known red checks — explicit notice
 
-PR #80's `test` check is **red** at the handoff commit. This is a documented owner-decision
+**Publication update:** the inventory below was remediated in commit `d6c8baf5`
+(`test(infra): remediate December 2 suite failures and add native category`); group A was
+covered by installing the `[bayes]` extra above. The authoritative CI run on `main` was
+**pending** at publication (`docs` and `test` queued), not red. This notice is retained so the
+collaborator can see what was wrong, why it was not a regression, and what was done about it.
+
+PR #80's `test` check was **red** before that remediation. This was a documented owner-decision
 backlog, not a new regression from the integration: the pre-integration baseline
 (`runs/junit/baseline_2026-12-01.xml`) had 76 bad cases and the final local run 73, with **0
 new failing IDs and 3 resolved**. Groups and their required decisions:
