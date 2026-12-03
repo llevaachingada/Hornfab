@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-02 - horn + woofer: remaining work and integration checklist
+
+- Added `docs/handoffs/HORN_WOOFER_REMAINING_2026-12-02.md`: the five integration gaps (missing
+  INDEX/CODE_MAP lines for the three GUI modules, five test files and three evidence docs; no
+  supersession notice on the 2026-11-30 evidence README; uncommitted cross-lane FAVORITES and Explorer
+  asset inventory, both read by the systems UI; NOTES_FOR_SENIOR reconciliation), the five open
+  product issues (Directivity tab ~25 s first paint, no LF seat, favourites join 0, 3D is a rendering
+  not a mount, polar contour interpolates), the six open scientific items (no real driver-informed
+  record, no installed-horn identity, mesh convergence only at 1000 Hz, port radiates at 1400 Hz,
+  probes are not an acoustic axis, one bounded L1 experiment), and the validation state to preserve
+  (0 new failing IDs vs baseline, lifecycle harness, 10/10 browser loads).
+
 ## 2026-12-02 - systems GUI: native workbench, mesh roles, real 3D, request builder; v2 study precedence
 
 - The Horn + Woofer tab is now a native workbench rather than an evidence browser. Committed on the

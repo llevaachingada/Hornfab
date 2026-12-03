@@ -1,5 +1,19 @@
 # ISSUES
 
+## 2026-12-02 - horn + woofer remaining work (handoff)
+
+- OPEN (integrator, small edits): add INDEX/CODE_MAP lines for `gui/data_hw_design.py`,
+  `gui/data_hw_study.py`, `gui/data_hw_calibration.py`, five new test files and three evidence docs;
+  add a supersession notice to `docs/evidence/horn_woofer_system_2026-11-30/README.md`; merge the
+  uncommitted other-lane `docs/favorites/FAVORITES.yaml` and Explorer asset inventory that the systems
+  UI reads; reconcile `NOTES_FOR_SENIOR.md`.
+- OPEN (product): Directivity tab ~25 s first paint; no LF seat; favourites join 0 installed cases;
+  3D is a rendering not a mount; 37x7 polar contour interpolates for display.
+- OPEN (science, unchanged): no REAL_DRIVER_INFORMED record; no installed-horn identity; mesh
+  convergence only at 1000 Hz with no control on the 86 L intent; port radiates at 1400 Hz; 5-probe
+  set is not an acoustic axis; one bounded L1 experiment is the next spend (not authorized).
+- Full detail: `docs/handoffs/HORN_WOOFER_REMAINING_2026-12-02.md`.
+
 ## 2026-12-02 - systems GUI native workbench: closed defects and open items
 
 - DONE: G1 cabinet geometry defect (union-bbox extents drawn as the cabinet, 420x755x573 instead of
