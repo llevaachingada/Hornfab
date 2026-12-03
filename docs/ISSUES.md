@@ -1,5 +1,16 @@
 # ISSUES
 
+## 2026-12-02 - woofer-matched directivity: CPU evidence landed, installed experiment blocked
+
+- DONE: WP0 identity/census/replay (byte-identical), WP1 research overlay + oracle, WP2 target-profile compiler, WP3 pre-registration, evidence bundle `docs/evidence/woofer_matched_directivity_2026-12-02/`. Plan: `docs/handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md`.
+- OPEN (science/owner): `E_slope` predictive value is **indeterminate** on the archive (123 unique dense horns; sign unstable across fc; differences mostly inside the case's own across-band sigma). No production objective, no hard cutoff, no brief term. Only an installed pair can settle it.
+- OPEN (driver/owner): 10PR320 and 12PR300 moving profile absent (cone depth, surround width, dust cap, moving diameter incl. surround). `motor_map` derives only an Sd-equivalent diameter and refuses the rest; every solved BL case uses BL defaults (0.04/0.012/0.05 m). Real-driver and absolute-SPL claims are refused until calipers/CAD exist.
+- OPEN (cabinet/owner): `system/bass_reference.feasible_boxes` never reads the external W/H/D ranges, so the 500x300 product intent has no generator path; the base experiment deliberately reuses the existing 420x620x420 compiled box instead.
+- OPEN (Explorer/S03): `explorer/launchpad.build_draft` and `gui/server.py:867` cannot carry a compiled brief, and `profile_to_brief` output is not score-identical to its parent (drops 9 target/objective fields). Needs `patch_brief` + `brief_override` + lineage `brief_sha256` under owner approval.
+- OPEN (Explorer identity): the live generation records `curves_sha256: None` and `build_logic: None`; `Snapshot` verifies the digest only if present. The owning lane is landing the bind/verify in `build.py`/`query.py`; a rebuild is still required before quoting the generation as identity-covered.
+- OPEN (metrics owner): lane A observed 744 per-point `ADMISSIBLE` gates while the ranking admits none for the P1/P3 cases (common-band raw ripple 37.79/17.61 dB and a FAIL null detector decide it). Vocabulary/aggregation needs an owner adjudication; not asserted as a defect.
+- NOTE: the archive's real screen population at 900 Hz is 325 unique horns, not the whole archive. "Archive-wide woofer matching" from stored widths is not supportable.
+
 ## 2026-12-02 - CI/fresh-clone `runs/` data gap: fixture bundle landed
 
 - DONE: 100 hash-locked files (21.77 MiB) committed under `tests/fixtures/runs_minimal/` with `MANIFEST.tsv`; root `conftest.py` installs them only when absent. The 49 checkout-dependent CI ids pass 49/49 in a fresh-clone simulation. No test, tolerance or skip was weakened.

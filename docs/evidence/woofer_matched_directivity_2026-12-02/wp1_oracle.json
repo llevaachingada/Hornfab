@@ -1,0 +1,72 @@
+{
+  "schema": "woofer_matched_directivity.wp1_oracle.v1",
+  "generated": "2026-12-02",
+  "head": "238f8b9d",
+  "method": "angular_match.research_overlay.1",
+  "c_air_mps": 343.0,
+  "x_minus6_first_crossing": 2.2117854450525645,
+  "piston": {
+    "10PR320": {
+      "sd_cm2": 347.0,
+      "piston_radius_m": 0.10509687459947388,
+      "equivalent_diameter_mm": 210.19374919894776,
+      "d30_900hz_db": -0.8280487318711693,
+      "d45_900hz_db": -1.6842015244478832,
+      "d60_900hz_db": -2.571495091114832,
+      "first_minus6_crossing_hz": 1148.8608931261294,
+      "eighty_deg_full_width_hz": 1787.3102651844536,
+      "d30_1500hz_db": -2.3714533737468675,
+      "d45_1500hz_db": -5.007245630880586
+    },
+    "12PR300": {
+      "sd_cm2": 533.0,
+      "piston_radius_m": 0.13025327993411928,
+      "equivalent_diameter_mm": 260.5065598682386,
+      "d30_900hz_db": -1.2832898145729286,
+      "d45_900hz_db": -2.636715653563865,
+      "d60_900hz_db": -4.072954677780424,
+      "first_minus6_crossing_hz": 926.9761903745245,
+      "eighty_deg_full_width_hz": 1442.1189462979414,
+      "d30_1500hz_db": -3.745854107948705,
+      "d45_1500hz_db": -8.252192695217811
+    }
+  },
+  "interference_two_equal_in_phase_sources": {
+    "formula": "abs(cos(pi*d*sin(theta)/lambda))",
+    "lambda_m": 0.3811111111111111,
+    "lambda_mm": 381.11111111111114,
+    "cases": {
+      "250mm": {
+        "d_m": 0.25,
+        "first_null_deg": 49.66049768757068
+      },
+      "300mm": {
+        "d_m": 0.3,
+        "first_null_deg": 39.433720659308506
+      },
+      "350mm": {
+        "d_m": 0.35,
+        "first_null_deg": 32.98670708247892
+      }
+    }
+  },
+  "handoff_table_check": {
+    "piston_dB_tolerance_abs": 0.01,
+    "piston_dB_rationale": "handoff table is quoted to 0.01 dB; all computed values round to the table entries",
+    "frequency_tolerance_rel": 0.005,
+    "frequency_rationale": "handoff frequency landmarks imply x=2.215 while the exact first crossing is x=2.211785 (0.15% in x); 0.5% relative covers that rounding and no more",
+    "interference_tolerance_abs_deg": 0.1,
+    "interference_rationale": "handoff null angles are quoted to 0.1 deg from the closed form asin(lambda/(2d))"
+  },
+  "incremental_information": {
+    "claim": "E_slope adds information beyond E_level only when the frequency slope differs; a constant offset has E_slope exactly zero while E_level is the offset, and a zero-mean offset with nonzero slope has E_slope equal to the slope difference",
+    "synthetic_demonstration": "tests/system/test_angular_match.py::test_constant_offset_has_zero_slope_and_nonzero_slope_is_seen"
+  },
+  "guard_rails": {
+    "no_archive_ranking_claim": true,
+    "no_production_objective": true,
+    "no_phase_claim": true,
+    "coherent_sum_helper_implemented": false,
+    "coherent_sum_note": "no coherent-sum helper exists in angular_match; the two-source interference oracle is tested independently in the test module"
+  }
+}

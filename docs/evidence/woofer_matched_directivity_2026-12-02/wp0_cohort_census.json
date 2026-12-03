@@ -1,0 +1,371 @@
+{
+ "cohorts": {
+  "10 m | DIRECTIONAL_SCULPT": 11,
+  "10 m | FREEFORM": 11882,
+  "10 m | OSSE": 11005,
+  "2 m | FREEFORM": 16228,
+  "2 m | ICW": 965,
+  "2 m | OSSE": 7935,
+  "2 m | R-OSSE": 1180,
+  "2 m | ath_reference": 15,
+  "8 m | FREEFORM": 1,
+  "no-distance | ?": 4,
+  "no-distance | DIRECTIONAL_SCULPT": 4,
+  "no-distance | FREEFORM": 8346,
+  "no-distance | ICW": 962,
+  "no-distance | OSSE": 6111,
+  "no-distance | R-OSSE": 756
+ },
+ "generated_from": "runs/explorer snapshot + curves (read-only)",
+ "generation": "20261202T041828Z-9eea76d0b9",
+ "grids": {
+  "126a49be3e494cae": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 315.0,
+   "max_gap_octaves": 0.36364060442788926,
+   "median_gap_octaves": 0.3636329702460719,
+   "n_freqs": 17,
+   "rows": 6
+  },
+  "1babb6e556c33276": {
+   "f_hi_hz": 5500.0,
+   "f_lo_hz": 500.0,
+   "max_gap_octaves": 0.31449931969058653,
+   "median_gap_octaves": 0.3144944477438898,
+   "n_freqs": 12,
+   "rows": 18697
+  },
+  "22f86470897dbffa": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 250.0,
+   "max_gap_octaves": 0.36364060442788926,
+   "median_gap_octaves": 0.013740368211053955,
+   "n_freqs": 91,
+   "rows": 11
+  },
+  "26b22c14c1f443f4": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 250.0,
+   "max_gap_octaves": 0.36364060442788926,
+   "median_gap_octaves": 0.32192809488736174,
+   "n_freqs": 20,
+   "rows": 18
+  },
+  "29fe111c02b03031": {
+   "f_hi_hz": 10000.0,
+   "f_lo_hz": 500.0,
+   "max_gap_octaves": 0.39291086666692365,
+   "median_gap_octaves": 0.39290219344123933,
+   "n_freqs": 12,
+   "rows": 246
+  },
+  "375d4bd296cb0206": {
+   "f_hi_hz": 5500.0,
+   "f_lo_hz": 300.0,
+   "max_gap_octaves": 0.1748724666721806,
+   "median_gap_octaves": 0.17484901069448533,
+   "n_freqs": 26,
+   "rows": 4
+  },
+  "4666c0c611588760": {
+   "f_hi_hz": 12000.0,
+   "f_lo_hz": 300.0,
+   "max_gap_octaves": 0.2217678142470909,
+   "median_gap_octaves": 0.22174681349263015,
+   "n_freqs": 25,
+   "rows": 26
+  },
+  "4f7a168da2194b48": {
+   "f_hi_hz": 5500.0,
+   "f_lo_hz": 300.0,
+   "max_gap_octaves": 0.1748724666721806,
+   "median_gap_octaves": 0.1748492294135131,
+   "n_freqs": 25,
+   "rows": 10
+  },
+  "5347709bacf0c91e": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 300.0,
+   "max_gap_octaves": 0.1973924713650046,
+   "median_gap_octaves": 0.08475857099861894,
+   "n_freqs": 51,
+   "rows": 7
+  },
+  "6a201e3d589a3593": {
+   "f_hi_hz": 7000.0,
+   "f_lo_hz": 500.0,
+   "max_gap_octaves": 0.3461262758199659,
+   "median_gap_octaves": 0.34612293371241876,
+   "n_freqs": 12,
+   "rows": 1671
+  },
+  "87305fdc552830ee": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 500.0,
+   "max_gap_octaves": 0.36364156883266574,
+   "median_gap_octaves": 0.3636361390859175,
+   "n_freqs": 12,
+   "rows": 10466
+  },
+  "8f12a3ed6a8a66b7": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 250.0,
+   "max_gap_octaves": 0.3636368308243778,
+   "median_gap_octaves": 0.21245684626232286,
+   "n_freqs": 21,
+   "rows": 50
+  },
+  "a0c4b79b3f7a24ff": {
+   "f_hi_hz": 16000.0,
+   "f_lo_hz": 4000.0,
+   "max_gap_octaves": 0.08333482452081142,
+   "median_gap_octaves": 0.0833332499466799,
+   "n_freqs": 25,
+   "rows": 69
+  },
+  "a5fcee43aaeb3257": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 300.0,
+   "max_gap_octaves": 0.1973924713650046,
+   "median_gap_octaves": 0.1973732771842105,
+   "n_freqs": 25,
+   "rows": 3
+  },
+  "a66d7f6279974e9d": {
+   "f_hi_hz": 4500.0,
+   "f_lo_hz": 500.0,
+   "max_gap_octaves": 0.28818135232905817,
+   "median_gap_octaves": 0.28817510344944,
+   "n_freqs": 12,
+   "rows": 307
+  },
+  "a9d3ef710e9d3bc7": {
+   "f_hi_hz": 4000.0,
+   "f_lo_hz": 500.0,
+   "max_gap_octaves": 0.27273844677110226,
+   "median_gap_octaves": 0.272726950167959,
+   "n_freqs": 12,
+   "rows": 10
+  },
+  "addf0f077f2f2e8f": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 250.0,
+   "max_gap_octaves": 0.36364156883266574,
+   "median_gap_octaves": 0.34464817138744586,
+   "n_freqs": 18,
+   "rows": 24462
+  },
+  "ae3b851a23005e35": {
+   "f_hi_hz": 3000.0,
+   "f_lo_hz": 500.0,
+   "max_gap_octaves": 0.23500573337168973,
+   "median_gap_octaves": 0.23499793309275496,
+   "n_freqs": 12,
+   "rows": 54
+  },
+  "c8a4a88c6b185a7b": {
+   "f_hi_hz": 12000.0,
+   "f_lo_hz": 4000.0,
+   "max_gap_octaves": 0.08342076744480309,
+   "median_gap_octaves": 0.0834185784443866,
+   "n_freqs": 23,
+   "rows": 4
+  },
+  "eeef19939d78bd19": {
+   "f_hi_hz": 6500.0,
+   "f_lo_hz": 500.0,
+   "max_gap_octaves": 0.33641687803717524,
+   "median_gap_octaves": 0.33640396251140814,
+   "n_freqs": 12,
+   "rows": 400
+  },
+  "f0777d33db34ed07": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 300.0,
+   "max_gap_octaves": 0.08312731765006376,
+   "median_gap_octaves": 0.08310467954893852,
+   "n_freqs": 58,
+   "rows": 13
+  },
+  "f790b6b2c88fe30e": {
+   "f_hi_hz": 8000.0,
+   "f_lo_hz": 300.0,
+   "max_gap_octaves": 0.1973924713650046,
+   "median_gap_octaves": 0.19737051887293955,
+   "n_freqs": 29,
+   "rows": 233
+  }
+ },
+ "observations": 65405,
+ "rows_with_curves": 56767,
+ "support": {
+  "half_octaves_0.3333": {
+   "1000": {
+    "band_hz": [
+     793.701,
+     1259.921
+    ],
+    "rows_ge_3_by_cohort": {
+     "10 m | FREEFORM": 137,
+     "10 m | OSSE": 94,
+     "2 m | FREEFORM": 80,
+     "2 m | OSSE": 14,
+     "2 m | R-OSSE": 6,
+     "8 m | FREEFORM": 1,
+     "no-distance | FREEFORM": 4,
+     "no-distance | OSSE": 64
+    },
+    "rows_ge_3_samples": 400,
+    "rows_ge_5_samples": 20
+   },
+   "1100": {
+    "band_hz": [
+     873.071,
+     1385.913
+    ],
+    "rows_ge_3_by_cohort": {
+     "10 m | FREEFORM": 137,
+     "10 m | OSSE": 94,
+     "2 m | FREEFORM": 90,
+     "2 m | OSSE": 321,
+     "2 m | R-OSSE": 6,
+     "8 m | FREEFORM": 1,
+     "no-distance | FREEFORM": 4,
+     "no-distance | OSSE": 64
+    },
+    "rows_ge_3_samples": 717,
+    "rows_ge_5_samples": 20
+   },
+   "800": {
+    "band_hz": [
+     634.96,
+     1007.937
+    ],
+    "rows_ge_3_by_cohort": {
+     "10 m | FREEFORM": 137,
+     "10 m | OSSE": 94,
+     "2 m | FREEFORM": 80,
+     "2 m | OSSE": 14,
+     "2 m | R-OSSE": 6,
+     "8 m | FREEFORM": 1,
+     "no-distance | FREEFORM": 4,
+     "no-distance | OSSE": 64
+    },
+    "rows_ge_3_samples": 400,
+    "rows_ge_5_samples": 20
+   },
+   "900": {
+    "band_hz": [
+     714.33,
+     1133.929
+    ],
+    "rows_ge_3_by_cohort": {
+     "10 m | FREEFORM": 137,
+     "10 m | OSSE": 94,
+     "2 m | FREEFORM": 90,
+     "2 m | OSSE": 321,
+     "2 m | R-OSSE": 6,
+     "8 m | FREEFORM": 1,
+     "no-distance | FREEFORM": 4,
+     "no-distance | OSSE": 64
+    },
+    "rows_ge_3_samples": 717,
+    "rows_ge_5_samples": 20
+   }
+  },
+  "half_octaves_0.5000": {
+   "1000": {
+    "band_hz": [
+     707.107,
+     1414.214
+    ],
+    "rows_ge_3_by_cohort": {
+     "10 m | DIRECTIONAL_SCULPT": 11,
+     "10 m | FREEFORM": 11813,
+     "10 m | OSSE": 11005,
+     "2 m | FREEFORM": 15994,
+     "2 m | ICW": 965,
+     "2 m | OSSE": 7935,
+     "2 m | R-OSSE": 1180,
+     "2 m | ath_reference": 15,
+     "8 m | FREEFORM": 1,
+     "no-distance | FREEFORM": 4029,
+     "no-distance | ICW": 891,
+     "no-distance | OSSE": 2426,
+     "no-distance | R-OSSE": 183
+    },
+    "rows_ge_3_samples": 56448,
+    "rows_ge_5_samples": 296
+   },
+   "1100": {
+    "band_hz": [
+     777.817,
+     1555.635
+    ],
+    "rows_ge_3_by_cohort": {
+     "10 m | DIRECTIONAL_SCULPT": 11,
+     "10 m | FREEFORM": 11813,
+     "10 m | OSSE": 11005,
+     "2 m | FREEFORM": 16228,
+     "2 m | ICW": 965,
+     "2 m | OSSE": 7935,
+     "2 m | R-OSSE": 1180,
+     "2 m | ath_reference": 15,
+     "8 m | FREEFORM": 1,
+     "no-distance | FREEFORM": 4041,
+     "no-distance | ICW": 891,
+     "no-distance | OSSE": 2426,
+     "no-distance | R-OSSE": 183
+    },
+    "rows_ge_3_samples": 56694,
+    "rows_ge_5_samples": 270
+   },
+   "800": {
+    "band_hz": [
+     565.685,
+     1131.371
+    ],
+    "rows_ge_3_by_cohort": {
+     "10 m | DIRECTIONAL_SCULPT": 11,
+     "10 m | FREEFORM": 11813,
+     "10 m | OSSE": 11005,
+     "2 m | FREEFORM": 15994,
+     "2 m | ICW": 965,
+     "2 m | OSSE": 7935,
+     "2 m | R-OSSE": 1180,
+     "2 m | ath_reference": 15,
+     "8 m | FREEFORM": 1,
+     "no-distance | FREEFORM": 4029,
+     "no-distance | ICW": 891,
+     "no-distance | OSSE": 2426,
+     "no-distance | R-OSSE": 183
+    },
+    "rows_ge_3_samples": 56448,
+    "rows_ge_5_samples": 324
+   },
+   "900": {
+    "band_hz": [
+     636.396,
+     1272.792
+    ],
+    "rows_ge_3_by_cohort": {
+     "10 m | DIRECTIONAL_SCULPT": 11,
+     "10 m | FREEFORM": 11813,
+     "10 m | OSSE": 11005,
+     "2 m | FREEFORM": 16228,
+     "2 m | ICW": 131,
+     "2 m | OSSE": 7935,
+     "2 m | R-OSSE": 1180,
+     "2 m | ath_reference": 15,
+     "8 m | FREEFORM": 1,
+     "no-distance | FREEFORM": 4041,
+     "no-distance | ICW": 54,
+     "no-distance | OSSE": 2426,
+     "no-distance | R-OSSE": 183
+    },
+    "rows_ge_3_samples": 55023,
+    "rows_ge_5_samples": 296
+   }
+  }
+ }
+}

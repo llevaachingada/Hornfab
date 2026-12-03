@@ -1,0 +1,5613 @@
+{
+ "schema": "hornlab.wp0.replay.v1",
+ "head": "238f8b9dedcaa36e17706ed2112d720bda526b2e",
+ "branch": "hornfab-all-2026-11-18",
+ "stored_study_dir": "system_runs/system/crossover_study_2026-11-30",
+ "stored_files_sha256": {
+  "crossover_study_v2_case-98b4310e.json": "3b2c85976ba83dde5ad5043d9c9021a5dd750c5528cfee36d1d3b2dd1cd01538",
+  "crossover_study_v2_case-7dee2536.json": "8abe9bf7d182a39814db9505dd3f5e7b901d991beafbb2595776a042ffd41197",
+  "crossover_study_v2_case-dedea434.json": "b6545f901daec36244aa87b947903987be6f5e851818d7275b9d5775201032c2"
+ },
+ "replay_files_sha256_three_case_set": {
+  "crossover_study_v2_case-98b4310e.json": "3b2c85976ba83dde5ad5043d9c9021a5dd750c5528cfee36d1d3b2dd1cd01538",
+  "crossover_study_v2_case-7dee2536.json": "8abe9bf7d182a39814db9505dd3f5e7b901d991beafbb2595776a042ffd41197",
+  "crossover_study_v2_case-dedea434.json": "b6545f901daec36244aa87b947903987be6f5e851818d7275b9d5775201032c2"
+ },
+ "parity": {
+  "leaf_diffs_full_json": {
+   "98b4310e": 0,
+   "7dee2536": 0,
+   "dedea434": 0
+  },
+  "point_value_mismatches": {
+   "98b4310e": 0,
+   "7dee2536": 0,
+   "dedea434": 0
+  },
+  "byte_identical": true,
+  "case_set_used": "the three stored v2 cases (98b4310e, 7dee2536, dedea434)"
+ },
+ "documented_five_case_replay": {
+  "divergences": {
+   "case": "all three cases",
+   "field": "validity.comparison_point.mean_level_offset_db",
+   "stored": 18.53664722996466,
+   "replay": 19.320515335462854,
+   "cause": "the documented command adds case 6db07e17 (and 3be60c7e, refused), so the cross-case mean now averages four cases instead of three",
+   "new_fields": {
+    "per_case_channel_level_offset_db.20261201T061344Z-assembly-56560-6db07e17": 21.672119651957424,
+    "per_case_ripple_optimal_gain_db.20261201T061344Z-assembly-56560-6db07e17": -22.5
+   },
+   "point_level_mismatches": 0
+  },
+  "refusals": [
+   {
+    "case": "hf_assemblies_2026-12-01/20261201T054733Z-assembly-64112-3be60c7e",
+    "token": "CROSSOVER_BAND_INSUFFICIENT",
+    "reason": "only 3 stored samples lie inside the declared band [500, 2300] Hz",
+    "samples_in_band": 3
+   }
+  ],
+  "studied": [
+   "98b4310e",
+   "7dee2536",
+   "dedea434",
+   "6db07e17"
+  ]
+ },
+ "cases": {
+  "98b4310e": {
+   "source_json": "C:\\Users\\hunte\\AppData\\Local\\Temp\\opencode\\wp0_replay3\\crossover_study_v2_case-98b4310e.json",
+   "n_points": 930,
+   "stored_frequencies_hz": [
+    526.6,
+    577.1,
+    632.5,
+    693.1,
+    759.7,
+    832.6,
+    912.4,
+    1000.0,
+    1096.0,
+    1201.1,
+    1316.4,
+    1442.7,
+    1581.1,
+    1732.9,
+    1899.1,
+    2081.4,
+    2281.1
+   ],
+   "band_hz": [
+    526.6,
+    2281.1
+   ],
+   "comparison_band_hz": [
+    526.6,
+    1697.0562748477141
+   ],
+   "comparison_point": {
+    "fc_hz": 1000.0,
+    "gain_db_horn": -19.0,
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "mean_level_offset_db": 18.53664722996466,
+    "measured": {
+     "acoustic_slopes": {
+      "highpass": {
+       "detail": "window 500-1000 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+       "n_samples": 8,
+       "reason": "SLOPE_WINDOW_EDGE",
+       "slope_db_oct": null,
+       "status": "UNAVAILABLE",
+       "window_hz": [
+        500.0,
+        1000.0
+       ]
+      },
+      "highpass_db_oct": null,
+      "label": "SUM_TILT",
+      "lowpass": {
+       "detail": "window contains null-masked stored sample(s) [1899.1] Hz; a stored dip would be fitted as a slope",
+       "n_samples": 8,
+       "reason": "SLOPE_WINDOW_NULL",
+       "slope_db_oct": null,
+       "status": "UNAVAILABLE",
+       "window_hz": [
+        1000.0,
+        2000.0
+       ]
+      },
+      "lowpass_db_oct": null,
+      "meaning": "TOTAL_RESPONSE_TILT",
+      "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+      "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+      "status": "UNAVAILABLE",
+      "superseded_by": "branch_slopes"
+     },
+     "directivity_step_abs_db": 3.4566693320770394,
+     "eq_max_boost_db": 2.0930680883278576,
+     "null_flag": "SCREEN_ONLY",
+     "seat_variation_db": 4.782639491107861,
+     "vertical_cancel_p90_db": 0.29787145855383534,
+     "vertical_cancel_worst_db": 0.9757341197785083,
+     "xo_ripple_db": 4.335339363058836,
+     "xo_ripple_raw_db": 4.335339363058836
+    },
+    "per_case_channel_level_offset_db": {
+     "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+     "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+     "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516
+    },
+    "per_case_ripple_optimal_gain_db": {
+     "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+     "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+     "20261201T054239Z-assembly-64500-dedea434": -8.0
+    },
+    "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+    "polarity_woofer": 1.0,
+    "present_on_grid": true,
+    "relative_delay_ms": 0.0,
+    "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+   },
+   "admission_status_counts": {
+    "REFUSED": 186,
+    "ADMISSIBLE": 744
+   },
+   "token_counts": {
+    "XO_WINDOW_OUTSIDE_BAND": 186
+   },
+   "admissible_rows": [],
+   "best_point": null,
+   "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+   "min_ripple_point_id": "xo900|LR4|neg|g-18.00|d+0.000",
+   "min_ripple_metrics": {
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window 450-900 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       450.0,
+       900.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "n_samples": 8,
+      "reason": null,
+      "slope_db_oct": 2.7527089732702157,
+      "status": "MEASURED",
+      "window_hz": [
+       900.0,
+       1800.0
+      ]
+     },
+     "lowpass_db_oct": 2.7527089732702157,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "admissibility": {
+     "claim": null,
+     "common_band": {
+      "band_hz": [
+       526.6,
+       1697.0562748477141
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.9395199242918117,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13236630279750727,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 7,
+      "n_below_fc": 6,
+      "n_samples": 13,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.019741445207737806,
+      "samples_hz": [
+       526.6,
+       577.1,
+       632.5,
+       693.1,
+       759.7,
+       832.6,
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1,
+       1316.4,
+       1442.7,
+       1581.1
+      ],
+      "span_oct": 1.6882549793371804
+     },
+     "fc_hz": 900.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "ADMISSIBLE",
+     "strong_claim_refused": false,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [],
+     "xo_window": {
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.7932208469669391,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13236630279750727,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 4,
+      "n_below_fc": 3,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.019741445207737806,
+      "samples_hz": [
+       693.1,
+       759.7,
+       832.6,
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "alignment": {
+     "analytic_phase_alignment": {
+      "freq_hz": 912.4,
+      "phase_deg_per_ms": 324.0,
+      "relative_delay_ms": -0.38011002984226155,
+      "source": "unfiltered calibrated channel phases at the stored sample nearest fc; a seed for where to look, not an optimum",
+      "status": "MEASURED"
+     },
+     "crossover_type": "LR4",
+     "delay_phase_deg_per_ms_at_fc": 324.0,
+     "gain_db_horn": -18.0,
+     "gain_db_woofer": 0.0,
+     "polarity_woofer": -1.0,
+     "relative_delay_ms": 0.0
+    },
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window 450-900 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       450.0,
+       900.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window 450-900 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       450.0,
+       900.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": null,
+      "slope_db_oct": 2.7527089732702157,
+      "status": "MEASURED",
+      "window_hz": [
+       900.0,
+       1800.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": 2.7527089732702157,
+     "woofer_lowpass": {
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": null,
+      "slope_db_oct": -24.68249621689647,
+      "status": "MEASURED",
+      "window_hz": [
+       900.0,
+       1800.0
+      ]
+     },
+     "woofer_lowpass_db_oct": -24.68249621689647
+    },
+    "cancel_reference": {
+     "energy": "per direction: incoherent sum of that direction's per-channel powers (10 log10(sum_k |p_k|^2 / |sum_k p_k|^2)); 0 dB is a floor, and a numerical null is reported at the 120 dB cap",
+     "single_channel": "per direction: strongest channel power / total power: 10 log10(max_k |p_k|^2 / |sum_k p_k|^2)",
+     "window": [
+      "v+30",
+      "v-30"
+     ]
+    },
+    "common_band_ripple": {
+     "band_hz": [
+      526.6,
+      1697.0562748477141
+     ],
+     "coverage_fraction": 0.9395199242918117,
+     "delta_db": 30.781416358605995,
+     "kept_hz": [
+      526.6,
+      759.7,
+      832.6,
+      912.4,
+      1000.0,
+      1096.0,
+      1201.1,
+      1316.4,
+      1442.7,
+      1581.1
+     ],
+     "mask_reason": "stored per-channel null sample(s) and their +/-1 bracket are excluded from the masked diagnostic ONLY; the raw list is complete and primary",
+     "masked_db": 7.003843676747827,
+     "masked_hz": [
+      577.1,
+      632.5,
+      693.1
+     ],
+     "masked_role": "diagnostic",
+     "max_gap_oct": 0.13236630279750727,
+     "meaning": "fixed_comparison_band (independent of this point's own XO window)",
+     "n_above_fc": 7,
+     "n_below_fc": 6,
+     "n_kept": 10,
+     "n_samples": 13,
+     "nearest_sample_oct": 0.019741445207737806,
+     "primary": "raw",
+     "raw_db": 37.78526003535382,
+     "samples_hz": [
+      526.6,
+      577.1,
+      632.5,
+      693.1,
+      759.7,
+      832.6,
+      912.4,
+      1000.0,
+      1096.0,
+      1201.1,
+      1316.4,
+      1442.7,
+      1581.1
+     ],
+     "status": "OK"
+    },
+    "common_band_ripple_masked_db": 7.003843676747827,
+    "common_band_ripple_raw_db": 37.78526003535382,
+    "comparison_band_hz": [
+     526.6,
+     1697.0562748477141
+    ],
+    "coverage_and_cancellation": {
+     "coherent_cancel_p90_db": 7.412225743998382,
+     "coherent_cancel_worst_db": 14.008401224043876,
+     "coverage_loss": {
+      "incoherent_reference": "a coherent sum can never exceed the incoherent channel-power sum; the deficit against that sum is vertical_cancel_*",
+      "mean_is_contaminated_by_local_dips": true,
+      "meaning": "median D(theta,f) over the crossover window: a level/coverage loss, NOT an inter-channel cancellation",
+      "per_direction_db": {
+       "h+30": -2.62929624833927,
+       "h-30": -2.6297589329521514,
+       "v+30": -1.9471567796477838,
+       "v-30": -6.26629374189841
+      },
+      "per_direction_mean_db": {
+       "h+30": -2.4680697306826467,
+       "h-30": -2.4685508528261093,
+       "v+30": -2.1241238705176513,
+       "v-30": -8.03787919304172
+      },
+      "statistic": "median over the crossover window (robust to a frequency-local null)",
+      "status": "MEASURED",
+      "worst_db": -6.26629374189841
+     },
+     "incoherent_reference": "per direction the incoherent channel-power sum; the coherent deficit against it is the cancellation, while coverage_loss is a level difference",
+     "separation_note": "coverage loss (mean normalized angular level) and coherent inter-channel cancellation (deficit against the incoherent power sum) are reported separately; neither is inferred from the other",
+     "window": [
+      "h+30",
+      "h-30",
+      "v+30",
+      "v-30"
+     ]
+    },
+    "directivity": {
+     "detail": null,
+     "high_window_hz": [
+      900.0,
+      1800.0
+     ],
+     "legacy_field": "directivity_step_db (raw directional levels, superseded)",
+     "low_window_hz": [
+      450.0,
+      900.0
+     ],
+     "meaning": "how the off-axis response changes through the crossover, after removing the on-axis frequency response",
+     "method": "D(theta,f) = 20 log10(|P(theta,f)| / |P(reference,f)|), per stored frequency",
+     "normalized_transition_db": -7.038034504980526,
+     "on_axis_null": {
+      "detected": false,
+      "frequencies_hz": [],
+      "threshold_db": 60.0
+     },
+     "per_direction": {
+      "h+30": {
+       "high_mean_db": -3.11159676627606,
+       "low_mean_db": 0.011793808470772382,
+       "step_db": -3.1233905747468325
+      },
+      "h-30": {
+       "high_mean_db": -3.111766255197228,
+       "low_mean_db": 0.012694023582974001,
+       "step_db": -3.124460278780202
+      },
+      "v+30": {
+       "high_mean_db": -1.3119937658946614,
+       "low_mean_db": 6.905859564747893,
+       "step_db": -8.217853330642555
+      },
+      "v-30": {
+       "high_mean_db": -7.201412577266119,
+       "low_mean_db": 6.485021258486397,
+       "step_db": -13.686433835752517
+      }
+     },
+     "pooled_high_mean_db": -3.684192341158517,
+     "pooled_low_mean_db": 3.353842163822009,
+     "reason": null,
+     "reference_label": "on_axis",
+     "status": "MEASURED",
+     "transition_abs_db": 7.038034504980526
+    },
+    "directivity_step_abs_db": 7.038034504980526,
+    "directivity_step_db": -1.4585181448300677,
+    "directivity_step_legacy": {
+     "meaning": "LEGACY_RAW_DIRECTIONAL_LEVEL_STEP",
+     "superseded_by": "directivity.normalized_transition_db",
+     "value_db": -1.4585181448300677,
+     "why_superseded": "raw directional levels still contain the on-axis frequency response, so a spectral tilt is reported as a directivity step; the v2 axis uses the normalized transition"
+    },
+    "directivity_step_legacy_abs_db": 1.4585181448300677,
+    "directivity_transition_db": -7.038034504980526,
+    "electrical_order": "LR4",
+    "eq_demand": {
+     "band_hz": [
+      526.6,
+      1732.9
+     ],
+     "cap_db": 3.0,
+     "clipped": true,
+     "clipped_frequencies_hz": [
+      526.6
+     ],
+     "feasible_max_boost_db": 3.0,
+     "method": "third-octave power smoothing of the on-axis curve, demand = band mean - smoothed level; the boost cap is applied only to the feasible number, so a clipped requirement stays visible",
+     "residual_after_cap_db": 2.3870366946550483,
+     "smoothing_octaves": 0.3333333333333333,
+     "status": "MEASURED",
+     "uncapped_max_boost_db": 5.387036694655048,
+     "uncapped_max_cut_db": -1.8761436020323146
+    },
+    "eq_max_boost_db": 5.387036694655048,
+    "eq_max_boost_feasible_db": 3.0,
+    "eq_max_boost_uncapped_db": 5.387036694655048,
+    "eq_max_cut_db": -1.8761436020323146,
+    "headroom_excursion": {
+     "reason": "the response carries no excursion/thermal or power input, so headroom and excursion are not computed and no nonlinear claim is made",
+     "status": "UNAVAILABLE",
+     "token": "HEADROOM_EXCURSION_UNAVAILABLE"
+    },
+    "metrics_schema": "crossover_metrics_v2",
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      636.3961030678928,
+      1272.7922061357856
+     ],
+     "detail": "on-axis smooth (ripple 0.782 dB) but v-30 dips 10.903 dB > 6.000 dB below its own band mean in the crossover band",
+     "dips": {
+      "h+30": 1.0023298221861863,
+      "h-30": 1.0020311646891855,
+      "v+30": 1.139841062548479,
+      "v-30": 10.902678833620676
+     },
+     "dips_db": {
+      "h+30": 1.0023298221861863,
+      "h-30": 1.0020311646891855,
+      "v+30": 1.139841062548479,
+      "v-30": 10.902678833620676
+     },
+     "minimum_samples": 5,
+     "n_samples": 7,
+     "on_axis_ripple_db": 0.7817116690273203,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": false,
+     "status": "FAIL: vertical/oblique null",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "worst_dip_db": 10.902678833620676,
+     "worst_direction": "v-30",
+     "worst_drop_db": 10.902678833620676,
+     "worst_freq_hz": 1000.0
+    },
+    "nulls": [
+     {
+      "bracket_hz": [
+       577.1,
+       693.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 21.796735278645375,
+      "freq_hz": 632.5,
+      "local_dip_db": 22.75779200411,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     },
+     {
+      "bracket_hz": [
+       1899.1,
+       2281.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 24.57692326673961,
+      "freq_hz": 2081.4,
+      "local_dip_db": 17.70381123892096,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     }
+    ],
+    "seat_variation": {
+     "coverage_loss_db": {},
+     "directions": [
+      "h+30",
+      "h-30",
+      "v+30",
+      "v-30"
+     ],
+     "metric": "per-frequency spread of D(theta,f) across the declared probe directions",
+     "n_samples": 6,
+     "note": "per-frequency across probes, worst + quantiles; a mean over directions would hide a frequency-local cancellation",
+     "p50_db": 4.705967409523462,
+     "p90_db": 11.980748352712626,
+     "p95_db": 13.74725358153173,
+     "status": "MEASURED",
+     "worst_angle_deg": {
+      "high_direction": "v+30",
+      "low_direction": "v-30"
+     },
+     "worst_coverage_loss_db": null,
+     "worst_db": 15.513758810350833,
+     "worst_freq_hz": 1000.0
+    },
+    "seat_variation_db": 15.513758810350833,
+    "single_channel_cancel_worst_db": 11.067255912067795,
+    "vertical_cancel_p90_db": 7.412225743998382,
+    "vertical_cancel_worst_db": 14.008401224043876,
+    "xo_band_hz": [
+     636.3961030678928,
+     1272.7922061357856
+    ],
+    "xo_ripple": {
+     "band_hz": [
+      636.3961030678928,
+      1272.7922061357856
+     ],
+     "coverage_fraction": 0.7932208469669391,
+     "delta_db": 0.0,
+     "kept_hz": [
+      759.7,
+      832.6,
+      912.4,
+      1000.0,
+      1096.0,
+      1201.1
+     ],
+     "mask_reason": "stored per-channel null sample(s) and their +/-1 bracket are excluded from the masked diagnostic ONLY; the raw list is complete and primary",
+     "masked_db": 0.7817116690273203,
+     "masked_hz": [
+      693.1
+     ],
+     "masked_role": "diagnostic",
+     "max_gap_oct": 0.13236630279750727,
+     "meaning": "crossover_window (this point's own fc/2..2fc window)",
+     "n_above_fc": 4,
+     "n_below_fc": 3,
+     "n_kept": 6,
+     "n_samples": 7,
+     "nearest_sample_oct": 0.019741445207737806,
+     "primary": "raw",
+     "raw_db": 0.7817116690273203,
+     "samples_hz": [
+      693.1,
+      759.7,
+      832.6,
+      912.4,
+      1000.0,
+      1096.0,
+      1201.1
+     ],
+     "status": "OK"
+    },
+    "xo_ripple_db": 0.7817116690273203,
+    "xo_ripple_masked_db": 0.7817116690273203,
+    "xo_ripple_null_masked": true,
+    "xo_ripple_primary": "raw",
+    "xo_ripple_raw_db": 0.7817116690273203
+   },
+   "gain_edge": {
+    "at_declared_range_edge": false,
+    "balance_gain_at_that_fc_db": -18.929320542073242,
+    "channel_level_offset_at_that_fc_db": 18.929320542073242,
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "metric": "xo_ripple_raw_db",
+    "min_ripple_db": 0.7817116690273203,
+    "min_ripple_gain_db_horn": -18.0,
+    "min_ripple_masked_db": 0.7817116690273203,
+    "min_ripple_point_id": "xo900|LR4|neg|g-18.00|d+0.000",
+    "pinned": false,
+    "ripple_optimal_gain_at_that_fc_db": -21.0,
+    "token": null,
+    "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+   },
+   "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+   "response_data_quality": null,
+   "calibration_state": "CALIBRATED",
+   "calibration_source": "physics_provenance.calibration",
+   "calibration_quality": "APPROXIMATION",
+   "calibration_per_input": {
+    "excitation:horn": "V_rms",
+    "vented/voltage": "V_rms"
+   },
+   "quality_tokens": [
+    "APPROXIMATION"
+   ],
+   "driver_model_note": "the compression-driver model is a declared SYNTHETIC demonstration input (no real 1-inch throat driver T/S model exists), so the record is quality APPROXIMATION \u2014 never driver-informed, never manufacturer evidence",
+   "sum_basis": "shared_sensitivity_reference",
+   "external_null_findings": [
+    {
+     "action": "reported as a bracketed location; no interpolation, no null shaping",
+     "bracket_hz": [
+      1000.0,
+      1096.0
+     ],
+     "freq_near_hz": 1077.0,
+     "in_study_band": true,
+     "resolved_by_this_grid": false,
+     "source": "parent read-only finding 2026-11-30 (November 22 study)"
+    }
+   ],
+   "stored_nulls": [
+    {
+     "bracket_hz": [
+      577.1,
+      693.1
+     ],
+     "channel": "vented/voltage",
+     "depth_below_band_median_db": 21.796735278645375,
+     "freq_hz": 632.5,
+     "local_dip_db": 22.75779200411,
+     "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+     "resolved": false
+    },
+    {
+     "bracket_hz": [
+      1899.1,
+      2281.1
+     ],
+     "channel": "vented/voltage",
+     "depth_below_band_median_db": 24.57692326673961,
+     "freq_hz": 2081.4,
+     "local_dip_db": 17.70381123892096,
+     "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+     "resolved": false
+    }
+   ],
+   "null_flag": {
+    "axis": "crossover_physics",
+    "band_hz": [
+     636.3961030678928,
+     1272.7922061357856
+    ],
+    "detail": "on-axis smooth (ripple 0.782 dB) but v-30 dips 10.903 dB > 6.000 dB below its own band mean in the crossover band",
+    "dips": {
+     "h+30": 1.0023298221861863,
+     "h-30": 1.0020311646891855,
+     "v+30": 1.139841062548479,
+     "v-30": 10.902678833620676
+    },
+    "dips_db": {
+     "h+30": 1.0023298221861863,
+     "h-30": 1.0020311646891855,
+     "v+30": 1.139841062548479,
+     "v-30": 10.902678833620676
+    },
+    "minimum_samples": 5,
+    "n_samples": 7,
+    "on_axis_ripple_db": 0.7817116690273203,
+    "proves_absence": false,
+    "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+    "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+    "smoothness_db": 3.0,
+    "sparse": false,
+    "status": "FAIL: vertical/oblique null",
+    "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+    "threshold_db": 6.0,
+    "worst_dip_db": 10.902678833620676,
+    "worst_direction": "v-30",
+    "worst_drop_db": 10.902678833620676,
+    "worst_freq_hz": 1000.0
+   }
+  },
+  "7dee2536": {
+   "source_json": "C:\\Users\\hunte\\AppData\\Local\\Temp\\opencode\\wp0_replay3\\crossover_study_v2_case-7dee2536.json",
+   "n_points": 930,
+   "stored_frequencies_hz": [
+    526.6,
+    577.1,
+    632.5,
+    693.1,
+    759.7,
+    832.6,
+    912.4,
+    1000.0,
+    1096.0,
+    1201.1,
+    1316.4,
+    1442.7,
+    1581.1,
+    1732.9,
+    1899.1,
+    2081.4,
+    2281.1
+   ],
+   "band_hz": [
+    526.6,
+    2281.1
+   ],
+   "comparison_band_hz": [
+    526.6,
+    1697.0562748477141
+   ],
+   "comparison_point": {
+    "fc_hz": 1000.0,
+    "gain_db_horn": -19.0,
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "mean_level_offset_db": 18.53664722996466,
+    "measured": {
+     "acoustic_slopes": {
+      "highpass": {
+       "detail": "window 500-1000 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+       "n_samples": 8,
+       "reason": "SLOPE_WINDOW_EDGE",
+       "slope_db_oct": null,
+       "status": "UNAVAILABLE",
+       "window_hz": [
+        500.0,
+        1000.0
+       ]
+      },
+      "highpass_db_oct": null,
+      "label": "SUM_TILT",
+      "lowpass": {
+       "detail": "window contains null-masked stored sample(s) [1899.1] Hz; a stored dip would be fitted as a slope",
+       "n_samples": 8,
+       "reason": "SLOPE_WINDOW_NULL",
+       "slope_db_oct": null,
+       "status": "UNAVAILABLE",
+       "window_hz": [
+        1000.0,
+        2000.0
+       ]
+      },
+      "lowpass_db_oct": null,
+      "meaning": "TOTAL_RESPONSE_TILT",
+      "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+      "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+      "status": "UNAVAILABLE",
+      "superseded_by": "branch_slopes"
+     },
+     "directivity_step_abs_db": 2.4290480087537603,
+     "eq_max_boost_db": 11.954249858972872,
+     "null_flag": "SCREEN_ONLY",
+     "seat_variation_db": 13.418349298273412,
+     "vertical_cancel_p90_db": 0.39525181891875066,
+     "vertical_cancel_worst_db": 0.6569511976249487,
+     "xo_ripple_db": 18.040695976649854,
+     "xo_ripple_raw_db": 18.040695976649854
+    },
+    "per_case_channel_level_offset_db": {
+     "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+     "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+     "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516
+    },
+    "per_case_ripple_optimal_gain_db": {
+     "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+     "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+     "20261201T054239Z-assembly-64500-dedea434": -8.0
+    },
+    "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+    "polarity_woofer": 1.0,
+    "present_on_grid": true,
+    "relative_delay_ms": 0.0,
+    "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+   },
+   "admission_status_counts": {
+    "REFUSED": 186,
+    "ADMISSIBLE": 744
+   },
+   "token_counts": {
+    "XO_WINDOW_OUTSIDE_BAND": 186
+   },
+   "admissible_rows": [],
+   "best_point": null,
+   "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+   "min_ripple_point_id": "xo1200|LR4|pos|g-19.00|d-0.500",
+   "min_ripple_metrics": {
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window contains null-masked stored sample(s) [632.5, 693.1] Hz; a stored dip would be fitted as a slope",
+      "n_samples": 7,
+      "reason": "SLOPE_WINDOW_NULL",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       600.0,
+       1200.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "detail": "window 1200-2400 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 8,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       1200.0,
+       2400.0
+      ]
+     },
+     "lowpass_db_oct": null,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "admissibility": {
+     "claim": null,
+     "common_band": {
+      "band_hz": [
+       526.6,
+       1697.0562748477141
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.9395199242918117,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13236630279750727,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 4,
+      "n_below_fc": 9,
+      "n_samples": 13,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.0013218646920164514,
+      "samples_hz": [
+       526.6,
+       577.1,
+       632.5,
+       693.1,
+       759.7,
+       832.6,
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1,
+       1316.4,
+       1442.7,
+       1581.1
+      ],
+      "span_oct": 1.6882549793371804
+     },
+     "fc_hz": 1200.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "ADMISSIBLE",
+     "strong_claim_refused": false,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [],
+     "xo_window": {
+      "band_hz": [
+       848.5281374238571,
+       1697.0562748477141
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.7931902651060678,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13226164823731246,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 4,
+      "n_below_fc": 3,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.0013218646920164514,
+      "samples_hz": [
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1,
+       1316.4,
+       1442.7,
+       1581.1
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "alignment": {
+     "analytic_phase_alignment": {
+      "freq_hz": 1201.1,
+      "phase_deg_per_ms": 432.0,
+      "relative_delay_ms": 0.3742841499299552,
+      "source": "unfiltered calibrated channel phases at the stored sample nearest fc; a seed for where to look, not an optimum",
+      "status": "MEASURED"
+     },
+     "crossover_type": "LR4",
+     "delay_phase_deg_per_ms_at_fc": 432.0,
+     "gain_db_horn": -19.0,
+     "gain_db_woofer": 0.0,
+     "polarity_woofer": 1.0,
+     "relative_delay_ms": -0.5
+    },
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window contains null-masked stored sample(s) [632.5, 693.1] Hz; a stored dip would be fitted as a slope",
+      "label": "SIMULATED",
+      "n_samples": 7,
+      "reason": "SLOPE_WINDOW_NULL",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       600.0,
+       1200.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window contains null-masked stored sample(s) [632.5, 693.1] Hz; a stored dip would be fitted as a slope",
+      "label": "SIMULATED",
+      "n_samples": 7,
+      "reason": "SLOPE_WINDOW_NULL",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       600.0,
+       1200.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "detail": "window 1200-2400 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       1200.0,
+       2400.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": null,
+     "woofer_lowpass": {
+      "detail": "window 1200-2400 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       1200.0,
+       2400.0
+      ]
+     },
+     "woofer_lowpass_db_oct": null
+    },
+    "cancel_reference": {
+     "energy": "per direction: incoherent sum of that direction's per-channel powers (10 log10(sum_k |p_k|^2 / |sum_k p_k|^2)); 0 dB is a floor, and a numerical null is reported at the 120 dB cap",
+     "single_channel": "per direction: strongest channel power / total power: 10 log10(max_k |p_k|^2 / |sum_k p_k|^2)",
+     "window": [
+      "v+30",
+      "v-30"
+     ]
+    },
+    "common_band_ripple": {
+     "band_hz": [
+      526.6,
+      1697.0562748477141
+     ],
+     "coverage_fraction": 0.9395199242918117,
+     "delta_db": 15.454949135111349,
+     "kept_hz": [
+      526.6,
+      759.7,
+      832.6,
+      912.4,
+      1000.0,
+      1096.0,
+      1201.1,
+      1316.4,
+      1442.7,
+      1581.1
+     ],
+     "mask_reason": "stored per-channel null sample(s) and their +/-1 bracket are excluded from the masked diagnostic ONLY; the raw list is complete and primary",
+     "masked_db": 2.151012472298685,
+     "masked_hz": [
+      577.1,
+      632.5,
+      693.1
+     ],
+     "masked_role": "diagnostic",
+     "max_gap_oct": 0.13236630279750727,
+     "meaning": "fixed_comparison_band (independent of this point's own XO window)",
+     "n_above_fc": 4,
+     "n_below_fc": 9,
+     "n_kept": 10,
+     "n_samples": 13,
+     "nearest_sample_oct": 0.0013218646920164514,
+     "primary": "raw",
+     "raw_db": 17.605961607410034,
+     "samples_hz": [
+      526.6,
+      577.1,
+      632.5,
+      693.1,
+      759.7,
+      832.6,
+      912.4,
+      1000.0,
+      1096.0,
+      1201.1,
+      1316.4,
+      1442.7,
+      1581.1
+     ],
+     "status": "OK"
+    },
+    "common_band_ripple_masked_db": 2.151012472298685,
+    "common_band_ripple_raw_db": 17.605961607410034,
+    "comparison_band_hz": [
+     526.6,
+     1697.0562748477141
+    ],
+    "coverage_and_cancellation": {
+     "coherent_cancel_p90_db": 5.468699411118101,
+     "coherent_cancel_worst_db": 13.838483346622056,
+     "coverage_loss": {
+      "incoherent_reference": "a coherent sum can never exceed the incoherent channel-power sum; the deficit against that sum is vertical_cancel_*",
+      "mean_is_contaminated_by_local_dips": true,
+      "meaning": "median D(theta,f) over the crossover window: a level/coverage loss, NOT an inter-channel cancellation",
+      "per_direction_db": {
+       "h+30": -1.4693316974256976,
+       "h-30": -1.4708936049595245,
+       "v+30": -2.7133151596869087,
+       "v-30": -4.89489070050821
+      },
+      "per_direction_mean_db": {
+       "h+30": -1.4456890425696562,
+       "h-30": -1.4467368051139842,
+       "v+30": -4.8552062877144895,
+       "v-30": -3.7704195777725187
+      },
+      "statistic": "median over the crossover window (robust to a frequency-local null)",
+      "status": "MEASURED",
+      "worst_db": -4.89489070050821
+     },
+     "incoherent_reference": "per direction the incoherent channel-power sum; the coherent deficit against it is the cancellation, while coverage_loss is a level difference",
+     "separation_note": "coverage loss (mean normalized angular level) and coherent inter-channel cancellation (deficit against the incoherent power sum) are reported separately; neither is inferred from the other",
+     "window": [
+      "h+30",
+      "h-30",
+      "v+30",
+      "v-30"
+     ]
+    },
+    "directivity": {
+     "detail": null,
+     "high_window_hz": [
+      1200.0,
+      2400.0
+     ],
+     "legacy_field": "directivity_step_db (raw directional levels, superseded)",
+     "low_window_hz": [
+      600.0,
+      1200.0
+     ],
+     "meaning": "how the off-axis response changes through the crossover, after removing the on-axis frequency response",
+     "method": "D(theta,f) = 20 log10(|P(theta,f)| / |P(reference,f)|), per stored frequency",
+     "normalized_transition_db": -3.302295545669345,
+     "on_axis_null": {
+      "detected": false,
+      "frequencies_hz": [],
+      "threshold_db": 60.0
+     },
+     "per_direction": {
+      "h+30": {
+       "high_mean_db": -2.6840273560254766,
+       "low_mean_db": -2.0731006623829855,
+       "step_db": -0.6109266936424911
+      },
+      "h-30": {
+       "high_mean_db": -2.6844551701350987,
+       "low_mean_db": -2.0727589161023667,
+       "step_db": -0.611696254032732
+      },
+      "v+30": {
+       "high_mean_db": -3.983360635929221,
+       "low_mean_db": 2.046736740417695,
+       "step_db": -6.030097376346916
+      },
+      "v-30": {
+       "high_mean_db": -5.102417376751061,
+       "low_mean_db": 0.8540444819041791,
+       "step_db": -5.95646185865524
+      }
+     },
+     "pooled_high_mean_db": -3.6135651347102145,
+     "pooled_low_mean_db": -0.31126958904086954,
+     "reason": null,
+     "reference_label": "on_axis",
+     "status": "MEASURED",
+     "transition_abs_db": 3.302295545669345
+    },
+    "directivity_step_abs_db": 3.302295545669345,
+    "directivity_step_db": -1.302422361965987,
+    "directivity_step_legacy": {
+     "meaning": "LEGACY_RAW_DIRECTIONAL_LEVEL_STEP",
+     "superseded_by": "directivity.normalized_transition_db",
+     "value_db": -1.302422361965987,
+     "why_superseded": "raw directional levels still contain the on-axis frequency response, so a spectral tilt is reported as a directivity step; the v2 axis uses the normalized transition"
+    },
+    "directivity_step_legacy_abs_db": 1.302422361965987,
+    "directivity_transition_db": -3.302295545669345,
+    "electrical_order": "LR4",
+    "eq_demand": {
+     "band_hz": [
+      526.6,
+      1732.9
+     ],
+     "cap_db": 3.0,
+     "clipped": false,
+     "clipped_frequencies_hz": [],
+     "feasible_max_boost_db": 0.5989057387186882,
+     "method": "third-octave power smoothing of the on-axis curve, demand = band mean - smoothed level; the boost cap is applied only to the feasible number, so a clipped requirement stays visible",
+     "residual_after_cap_db": 0.0,
+     "smoothing_octaves": 0.3333333333333333,
+     "status": "MEASURED",
+     "uncapped_max_boost_db": 0.5989057387186882,
+     "uncapped_max_cut_db": -0.412769340963937
+    },
+    "eq_max_boost_db": 0.5989057387186882,
+    "eq_max_boost_feasible_db": 0.5989057387186882,
+    "eq_max_boost_uncapped_db": 0.5989057387186882,
+    "eq_max_cut_db": -0.412769340963937,
+    "headroom_excursion": {
+     "reason": "the response carries no excursion/thermal or power input, so headroom and excursion are not computed and no nonlinear claim is made",
+     "status": "UNAVAILABLE",
+     "token": "HEADROOM_EXCURSION_UNAVAILABLE"
+    },
+    "metrics_schema": "crossover_metrics_v2",
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      848.5281374238571,
+      1697.0562748477141
+     ],
+     "detail": "on-axis smooth (ripple 1.409 dB) but v+30 dips 10.498 dB > 6.000 dB below its own band mean in the crossover band",
+     "dips": {
+      "h+30": 1.0402591414462403,
+      "h-30": 1.0409977014863232,
+      "v+30": 10.498000898961836,
+      "v-30": 1.965261382860377
+     },
+     "dips_db": {
+      "h+30": 1.0402591414462403,
+      "h-30": 1.0409977014863232,
+      "v+30": 10.498000898961836,
+      "v-30": 1.965261382860377
+     },
+     "minimum_samples": 5,
+     "n_samples": 7,
+     "on_axis_ripple_db": 1.4088864986107836,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": false,
+     "status": "FAIL: vertical/oblique null",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "worst_dip_db": 10.498000898961836,
+     "worst_direction": "v+30",
+     "worst_drop_db": 10.498000898961836,
+     "worst_freq_hz": 1201.1
+    },
+    "nulls": [
+     {
+      "bracket_hz": [
+       577.1,
+       693.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 15.289733615442032,
+      "freq_hz": 632.5,
+      "local_dip_db": 18.37393198954189,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     },
+     {
+      "bracket_hz": [
+       1899.1,
+       2281.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 27.230742539713866,
+      "freq_hz": 2081.4,
+      "local_dip_db": 17.839216321466452,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     }
+    ],
+    "seat_variation": {
+     "coverage_loss_db": {},
+     "directions": [
+      "h+30",
+      "h-30",
+      "v+30",
+      "v-30"
+     ],
+     "metric": "per-frequency spread of D(theta,f) across the declared probe directions",
+     "n_samples": 7,
+     "note": "per-frequency across probes, worst + quantiles; a mean over directions would hide a frequency-local cancellation",
+     "p50_db": 3.8148557134755663,
+     "p90_db": 10.960137315757626,
+     "p95_db": 12.956969126580342,
+     "status": "MEASURED",
+     "worst_angle_deg": {
+      "high_direction": "h+30",
+      "low_direction": "v+30"
+     },
+     "worst_coverage_loss_db": null,
+     "worst_db": 14.95380093740307,
+     "worst_freq_hz": 1201.1
+    },
+    "seat_variation_db": 14.95380093740307,
+    "single_channel_cancel_worst_db": 11.139415766005476,
+    "vertical_cancel_p90_db": 5.468699411118101,
+    "vertical_cancel_worst_db": 13.838483346622056,
+    "xo_band_hz": [
+     848.5281374238571,
+     1697.0562748477141
+    ],
+    "xo_ripple": {
+     "band_hz": [
+      848.5281374238571,
+      1697.0562748477141
+     ],
+     "coverage_fraction": 0.7931902651060678,
+     "delta_db": 0.0,
+     "kept_hz": [
+      912.4,
+      1000.0,
+      1096.0,
+      1201.1,
+      1316.4,
+      1442.7,
+      1581.1
+     ],
+     "mask_reason": null,
+     "masked_db": 1.4088864986107836,
+     "masked_hz": [],
+     "masked_role": "diagnostic",
+     "max_gap_oct": 0.13226164823731246,
+     "meaning": "crossover_window (this point's own fc/2..2fc window)",
+     "n_above_fc": 4,
+     "n_below_fc": 3,
+     "n_kept": 7,
+     "n_samples": 7,
+     "nearest_sample_oct": 0.0013218646920164514,
+     "primary": "raw",
+     "raw_db": 1.4088864986107836,
+     "samples_hz": [
+      912.4,
+      1000.0,
+      1096.0,
+      1201.1,
+      1316.4,
+      1442.7,
+      1581.1
+     ],
+     "status": "OK"
+    },
+    "xo_ripple_db": 1.4088864986107836,
+    "xo_ripple_masked_db": 1.4088864986107836,
+    "xo_ripple_null_masked": false,
+    "xo_ripple_primary": "raw",
+    "xo_ripple_raw_db": 1.4088864986107836
+   },
+   "gain_edge": {
+    "at_declared_range_edge": false,
+    "balance_gain_at_that_fc_db": -20.79640994104693,
+    "channel_level_offset_at_that_fc_db": 20.79640994104693,
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "metric": "xo_ripple_raw_db",
+    "min_ripple_db": 1.4088864986107836,
+    "min_ripple_gain_db_horn": -19.0,
+    "min_ripple_masked_db": 1.4088864986107836,
+    "min_ripple_point_id": "xo1200|LR4|pos|g-19.00|d-0.500",
+    "pinned": false,
+    "ripple_optimal_gain_at_that_fc_db": -19.5,
+    "token": null,
+    "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+   },
+   "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+   "response_data_quality": null,
+   "calibration_state": "CALIBRATED",
+   "calibration_source": "physics_provenance.calibration",
+   "calibration_quality": "APPROXIMATION",
+   "calibration_per_input": {
+    "excitation:horn": "V_rms",
+    "vented/voltage": "V_rms"
+   },
+   "quality_tokens": [
+    "APPROXIMATION"
+   ],
+   "driver_model_note": "the compression-driver model is a declared SYNTHETIC demonstration input (no real 1-inch throat driver T/S model exists), so the record is quality APPROXIMATION \u2014 never driver-informed, never manufacturer evidence",
+   "sum_basis": "shared_sensitivity_reference",
+   "external_null_findings": [
+    {
+     "action": "reported as a bracketed location; no interpolation, no null shaping",
+     "bracket_hz": [
+      1000.0,
+      1096.0
+     ],
+     "freq_near_hz": 1077.0,
+     "in_study_band": true,
+     "resolved_by_this_grid": false,
+     "source": "parent read-only finding 2026-11-30 (November 22 study)"
+    }
+   ],
+   "stored_nulls": [
+    {
+     "bracket_hz": [
+      577.1,
+      693.1
+     ],
+     "channel": "vented/voltage",
+     "depth_below_band_median_db": 15.289733615442032,
+     "freq_hz": 632.5,
+     "local_dip_db": 18.37393198954189,
+     "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+     "resolved": false
+    },
+    {
+     "bracket_hz": [
+      1899.1,
+      2281.1
+     ],
+     "channel": "vented/voltage",
+     "depth_below_band_median_db": 27.230742539713866,
+     "freq_hz": 2081.4,
+     "local_dip_db": 17.839216321466452,
+     "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+     "resolved": false
+    }
+   ],
+   "null_flag": {
+    "axis": "crossover_physics",
+    "band_hz": [
+     848.5281374238571,
+     1697.0562748477141
+    ],
+    "detail": "on-axis smooth (ripple 1.409 dB) but v+30 dips 10.498 dB > 6.000 dB below its own band mean in the crossover band",
+    "dips": {
+     "h+30": 1.0402591414462403,
+     "h-30": 1.0409977014863232,
+     "v+30": 10.498000898961836,
+     "v-30": 1.965261382860377
+    },
+    "dips_db": {
+     "h+30": 1.0402591414462403,
+     "h-30": 1.0409977014863232,
+     "v+30": 10.498000898961836,
+     "v-30": 1.965261382860377
+    },
+    "minimum_samples": 5,
+    "n_samples": 7,
+    "on_axis_ripple_db": 1.4088864986107836,
+    "proves_absence": false,
+    "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+    "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+    "smoothness_db": 3.0,
+    "sparse": false,
+    "status": "FAIL: vertical/oblique null",
+    "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+    "threshold_db": 6.0,
+    "worst_dip_db": 10.498000898961836,
+    "worst_direction": "v+30",
+    "worst_drop_db": 10.498000898961836,
+    "worst_freq_hz": 1201.1
+   }
+  },
+  "dedea434": {
+   "source_json": "C:\\Users\\hunte\\AppData\\Local\\Temp\\opencode\\wp0_replay3\\crossover_study_v2_case-dedea434.json",
+   "n_points": 930,
+   "stored_frequencies_hz": [
+    700.0,
+    1000.0,
+    1050.0,
+    1100.0,
+    1150.0,
+    1250.0,
+    1400.0
+   ],
+   "band_hz": [
+    700.0,
+    1400.0
+   ],
+   "comparison_band_hz": [
+    700.0,
+    1400.0
+   ],
+   "comparison_point": {
+    "fc_hz": 1000.0,
+    "gain_db_horn": -19.0,
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "mean_level_offset_db": 18.53664722996466,
+    "measured": {
+     "acoustic_slopes": {
+      "highpass": {
+       "detail": "window 500-1000 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+       "n_samples": 2,
+       "reason": "SLOPE_WINDOW_EDGE",
+       "slope_db_oct": null,
+       "status": "UNAVAILABLE",
+       "window_hz": [
+        500.0,
+        1000.0
+       ]
+      },
+      "highpass_db_oct": null,
+      "label": "SUM_TILT",
+      "lowpass": {
+       "detail": "window 1000-2000 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+       "n_samples": 6,
+       "reason": "SLOPE_WINDOW_EDGE",
+       "slope_db_oct": null,
+       "status": "UNAVAILABLE",
+       "window_hz": [
+        1000.0,
+        2000.0
+       ]
+      },
+      "lowpass_db_oct": null,
+      "meaning": "TOTAL_RESPONSE_TILT",
+      "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+      "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+      "status": "UNAVAILABLE",
+      "superseded_by": "branch_slopes"
+     },
+     "directivity_step_abs_db": 1.4584377607869201,
+     "eq_max_boost_db": 3.1724754006220977,
+     "null_flag": "SCREEN_ONLY",
+     "seat_variation_db": 7.449899010138186,
+     "vertical_cancel_p90_db": 0.0,
+     "vertical_cancel_worst_db": 0.0,
+     "xo_ripple_db": 13.552455975413945,
+     "xo_ripple_raw_db": 13.552455975413945
+    },
+    "per_case_channel_level_offset_db": {
+     "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+     "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+     "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516
+    },
+    "per_case_ripple_optimal_gain_db": {
+     "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+     "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+     "20261201T054239Z-assembly-64500-dedea434": -8.0
+    },
+    "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+    "polarity_woofer": 1.0,
+    "present_on_grid": true,
+    "relative_delay_ms": 0.0,
+    "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+   },
+   "admission_status_counts": {
+    "REFUSED": 930
+   },
+   "token_counts": {
+    "XO_WINDOW_OUTSIDE_BAND": 930,
+    "COMMON_BAND_GAP_UNRESOLVED": 930,
+    "XO_WINDOW_SKIRT_UNRESOLVED": 744,
+    "XO_WINDOW_TOO_SPARSE": 372,
+    "NULL_DETECTOR_SPARSE_IN_WINDOW": 372,
+    "XO_WINDOW_GAP_UNRESOLVED": 372,
+    "RAW_RIPPLE_UNAVAILABLE": 186,
+    "XO_WINDOW_NO_SAMPLE_NEAR_FC": 186
+   },
+   "admissible_rows": [],
+   "best_point": null,
+   "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+   "min_ripple_point_id": "xo800|LR4|pos|g-16.00|d+0.000",
+   "min_ripple_metrics": {
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "lowpass_db_oct": null,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "admissibility": {
+     "claim": "no crossover optimum, no best point and no admission claim from this grid; the raw sample lists above are the evidence",
+     "common_band": {
+      "band_hz": [
+       700.0,
+       1400.0
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.485426827170242,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.514573172829758,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 6,
+      "n_below_fc": 1,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.19264507794239588,
+      "samples_hz": [
+       700.0,
+       1000.0,
+       1050.0,
+       1100.0,
+       1150.0,
+       1250.0,
+       1400.0
+      ],
+      "span_oct": 1.0
+     },
+     "fc_hz": 800.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "REFUSED",
+     "strong_claim_refused": true,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [
+      "XO_WINDOW_OUTSIDE_BAND",
+      "XO_WINDOW_TOO_SPARSE",
+      "XO_WINDOW_SKIRT_UNRESOLVED",
+      "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+      "XO_WINDOW_GAP_UNRESOLVED",
+      "COMMON_BAND_GAP_UNRESOLVED",
+      "NULL_DETECTOR_SPARSE_IN_WINDOW"
+     ],
+     "xo_window": {
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.1375035237499347,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.514573172829758,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 3,
+      "n_below_fc": 1,
+      "n_samples": 4,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.19264507794239588,
+      "samples_hz": [
+       700.0,
+       1000.0,
+       1050.0,
+       1100.0
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "alignment": {
+     "analytic_phase_alignment": {
+      "freq_hz": 700.0,
+      "phase_deg_per_ms": 288.0,
+      "relative_delay_ms": 0.4664018220093976,
+      "source": "unfiltered calibrated channel phases at the stored sample nearest fc; a seed for where to look, not an optimum",
+      "status": "MEASURED"
+     },
+     "crossover_type": "LR4",
+     "delay_phase_deg_per_ms_at_fc": 288.0,
+     "gain_db_horn": -16.0,
+     "gain_db_woofer": 0.0,
+     "polarity_woofer": 1.0,
+     "relative_delay_ms": 0.0
+    },
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": null,
+     "woofer_lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "woofer_lowpass_db_oct": null
+    },
+    "cancel_reference": {
+     "energy": "per direction: incoherent sum of that direction's per-channel powers (10 log10(sum_k |p_k|^2 / |sum_k p_k|^2)); 0 dB is a floor, and a numerical null is reported at the 120 dB cap",
+     "single_channel": "per direction: strongest channel power / total power: 10 log10(max_k |p_k|^2 / |sum_k p_k|^2)",
+     "window": [
+      "v+30",
+      "v-30"
+     ]
+    },
+    "common_band_ripple": {
+     "band_hz": [
+      700.0,
+      1400.0
+     ],
+     "coverage_fraction": 0.485426827170242,
+     "delta_db": 0.0,
+     "kept_hz": [
+      700.0,
+      1000.0,
+      1050.0,
+      1100.0,
+      1150.0,
+      1250.0,
+      1400.0
+     ],
+     "mask_reason": null,
+     "masked_db": 6.448818626998925,
+     "masked_hz": [],
+     "masked_role": "diagnostic",
+     "max_gap_oct": 0.514573172829758,
+     "meaning": "fixed_comparison_band (independent of this point's own XO window)",
+     "n_above_fc": 6,
+     "n_below_fc": 1,
+     "n_kept": 7,
+     "n_samples": 7,
+     "nearest_sample_oct": 0.19264507794239588,
+     "primary": "raw",
+     "raw_db": 6.448818626998925,
+     "samples_hz": [
+      700.0,
+      1000.0,
+      1050.0,
+      1100.0,
+      1150.0,
+      1250.0,
+      1400.0
+     ],
+     "status": "OK"
+    },
+    "common_band_ripple_masked_db": 6.448818626998925,
+    "common_band_ripple_raw_db": 6.448818626998925,
+    "comparison_band_hz": [
+     700.0,
+     1400.0
+    ],
+    "coverage_and_cancellation": {
+     "coherent_cancel_p90_db": 0.21584583929907683,
+     "coherent_cancel_worst_db": 0.7194861309969232,
+     "coverage_loss": {
+      "incoherent_reference": "a coherent sum can never exceed the incoherent channel-power sum; the deficit against that sum is vertical_cancel_*",
+      "mean_is_contaminated_by_local_dips": true,
+      "meaning": "median D(theta,f) over the crossover window: a level/coverage loss, NOT an inter-channel cancellation",
+      "per_direction_db": {
+       "h+30": -0.6809316150325007,
+       "h-30": -0.680959519927354,
+       "v+30": 2.6018242446174575,
+       "v-30": 3.300507928453438
+      },
+      "per_direction_mean_db": {
+       "h+30": -1.180078479746697,
+       "h-30": -1.1800088699246618,
+       "v+30": 2.812793639458239,
+       "v-30": 2.6531957760999947
+      },
+      "statistic": "median over the crossover window (robust to a frequency-local null)",
+      "status": "MEASURED",
+      "worst_db": -0.680959519927354
+     },
+     "incoherent_reference": "per direction the incoherent channel-power sum; the coherent deficit against it is the cancellation, while coverage_loss is a level difference",
+     "separation_note": "coverage loss (mean normalized angular level) and coherent inter-channel cancellation (deficit against the incoherent power sum) are reported separately; neither is inferred from the other",
+     "window": [
+      "h+30",
+      "h-30",
+      "v+30",
+      "v-30"
+     ]
+    },
+    "directivity": {
+     "detail": "the crossover skirt window holds fewer than 2 usable stored samples; a transition cannot be fitted",
+     "high_window_hz": [
+      800.0,
+      1600.0
+     ],
+     "legacy_field": "directivity_step_db (raw directional levels, superseded)",
+     "low_window_hz": [
+      400.0,
+      800.0
+     ],
+     "method": "D(theta,f) = 20 log10(|P(theta,f)| / |P(reference,f)|), per stored frequency",
+     "normalized_transition_db": null,
+     "on_axis_null": {
+      "detected": false,
+      "frequencies_hz": [],
+      "threshold_db": 60.0
+     },
+     "per_direction": {},
+     "reason": "SLOPE_WINDOW_SPARSE",
+     "reference_label": "on_axis",
+     "status": "UNAVAILABLE",
+     "transition_abs_db": null
+    },
+    "directivity_step_abs_db": null,
+    "directivity_step_db": 2.849138851881277,
+    "directivity_step_legacy": {
+     "meaning": "LEGACY_RAW_DIRECTIONAL_LEVEL_STEP",
+     "superseded_by": "directivity.normalized_transition_db",
+     "value_db": 2.849138851881277,
+     "why_superseded": "raw directional levels still contain the on-axis frequency response, so a spectral tilt is reported as a directivity step; the v2 axis uses the normalized transition"
+    },
+    "directivity_step_legacy_abs_db": 2.849138851881277,
+    "directivity_transition_db": null,
+    "electrical_order": "LR4",
+    "eq_demand": {
+     "band_hz": [
+      700.0,
+      1400.0
+     ],
+     "cap_db": 3.0,
+     "clipped": false,
+     "clipped_frequencies_hz": [],
+     "feasible_max_boost_db": 1.340026761373931,
+     "method": "third-octave power smoothing of the on-axis curve, demand = band mean - smoothed level; the boost cap is applied only to the feasible number, so a clipped requirement stays visible",
+     "residual_after_cap_db": 0.0,
+     "smoothing_octaves": 0.3333333333333333,
+     "status": "MEASURED",
+     "uncapped_max_boost_db": 1.340026761373931,
+     "uncapped_max_cut_db": -3.1890645703557574
+    },
+    "eq_max_boost_db": 1.340026761373931,
+    "eq_max_boost_feasible_db": 1.340026761373931,
+    "eq_max_boost_uncapped_db": 1.340026761373931,
+    "eq_max_cut_db": -3.1890645703557574,
+    "headroom_excursion": {
+     "reason": "the response carries no excursion/thermal or power input, so headroom and excursion are not computed and no nonlinear claim is made",
+     "status": "UNAVAILABLE",
+     "token": "HEADROOM_EXCURSION_UNAVAILABLE"
+    },
+    "metrics_schema": "crossover_metrics_v2",
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      565.685424949238,
+      1131.370849898476
+     ],
+     "detail": "only 4 stored sample(s) inside the crossover band [565.685, 1131.37] Hz (minimum 5); a sparse window can neither show nor exclude a narrow null",
+     "dips": {},
+     "dips_db": {},
+     "minimum_samples": 5,
+     "n_samples": 4,
+     "on_axis_ripple_db": null,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": true,
+     "status": "SCREEN_ONLY",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "token": "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "worst_dip_db": 0.0,
+     "worst_direction": null,
+     "worst_drop_db": 0.0,
+     "worst_freq_hz": null
+    },
+    "nulls": [],
+    "seat_variation": {
+     "coverage_loss_db": {},
+     "directions": [
+      "h+30",
+      "h-30",
+      "v+30",
+      "v-30"
+     ],
+     "metric": "per-frequency spread of D(theta,f) across the declared probe directions",
+     "n_samples": 4,
+     "note": "per-frequency across probes, worst + quantiles; a mean over directions would hide a frequency-local cancellation",
+     "p50_db": 4.35783217289804,
+     "p90_db": 7.191101706374063,
+     "p95_db": 7.7920779316130995,
+     "status": "MEASURED",
+     "worst_angle_deg": {
+      "high_direction": "v+30",
+      "low_direction": "h+30"
+     },
+     "worst_coverage_loss_db": null,
+     "worst_db": 8.39305415685214,
+     "worst_freq_hz": 700.0
+    },
+    "seat_variation_db": 8.39305415685214,
+    "single_channel_cancel_worst_db": 0.6247500992782793,
+    "vertical_cancel_p90_db": 0.21584583929907683,
+    "vertical_cancel_worst_db": 0.7194861309969232,
+    "xo_band_hz": [
+     565.685424949238,
+     1131.370849898476
+    ],
+    "xo_ripple": {
+     "band_hz": [
+      565.685424949238,
+      1131.370849898476
+     ],
+     "coverage_fraction": 0.1375035237499347,
+     "delta_db": 0.0,
+     "kept_hz": [
+      700.0,
+      1000.0,
+      1050.0,
+      1100.0
+     ],
+     "mask_reason": null,
+     "masked_db": 0.7323244054109637,
+     "masked_hz": [],
+     "masked_role": "diagnostic",
+     "max_gap_oct": 0.514573172829758,
+     "meaning": "crossover_window (this point's own fc/2..2fc window)",
+     "n_above_fc": 3,
+     "n_below_fc": 1,
+     "n_kept": 4,
+     "n_samples": 4,
+     "nearest_sample_oct": 0.19264507794239588,
+     "primary": "raw",
+     "raw_db": 0.7323244054109637,
+     "samples_hz": [
+      700.0,
+      1000.0,
+      1050.0,
+      1100.0
+     ],
+     "status": "OK"
+    },
+    "xo_ripple_db": 0.7323244054109637,
+    "xo_ripple_masked_db": 0.7323244054109637,
+    "xo_ripple_null_masked": false,
+    "xo_ripple_primary": "raw",
+    "xo_ripple_raw_db": 0.7323244054109637
+   },
+   "gain_edge": {
+    "at_declared_range_edge": false,
+    "balance_gain_at_that_fc_db": -20.524010982855707,
+    "channel_level_offset_at_that_fc_db": 20.524010982855707,
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "metric": "xo_ripple_raw_db",
+    "min_ripple_db": 0.7323244054109637,
+    "min_ripple_gain_db_horn": -16.0,
+    "min_ripple_masked_db": 0.7323244054109637,
+    "min_ripple_point_id": "xo800|LR4|pos|g-16.00|d+0.000",
+    "pinned": false,
+    "ripple_optimal_gain_at_that_fc_db": -16.0,
+    "token": null,
+    "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+   },
+   "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+   "response_data_quality": null,
+   "calibration_state": "CALIBRATED",
+   "calibration_source": "physics_provenance.calibration",
+   "calibration_quality": "APPROXIMATION",
+   "calibration_per_input": {
+    "excitation:horn": "V_rms",
+    "vented/voltage": "V_rms"
+   },
+   "quality_tokens": [
+    "APPROXIMATION"
+   ],
+   "driver_model_note": "the compression-driver model is a declared SYNTHETIC demonstration input (no real 1-inch throat driver T/S model exists), so the record is quality APPROXIMATION \u2014 never driver-informed, never manufacturer evidence",
+   "sum_basis": "shared_sensitivity_reference",
+   "external_null_findings": [
+    {
+     "action": "reported as a bracketed location; no interpolation, no null shaping",
+     "bracket_hz": [
+      1000.0,
+      1096.0
+     ],
+     "freq_near_hz": 1077.0,
+     "in_study_band": true,
+     "resolved_by_this_grid": false,
+     "source": "parent read-only finding 2026-11-30 (November 22 study)"
+    }
+   ],
+   "stored_nulls": [],
+   "null_flag": {
+    "axis": "crossover_physics",
+    "band_hz": [
+     565.685424949238,
+     1131.370849898476
+    ],
+    "detail": "only 4 stored sample(s) inside the crossover band [565.685, 1131.37] Hz (minimum 5); a sparse window can neither show nor exclude a narrow null",
+    "dips": {},
+    "dips_db": {},
+    "minimum_samples": 5,
+    "n_samples": 4,
+    "on_axis_ripple_db": null,
+    "proves_absence": false,
+    "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+    "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+    "smoothness_db": 3.0,
+    "sparse": true,
+    "status": "SCREEN_ONLY",
+    "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+    "threshold_db": 6.0,
+    "token": "NULL_DETECTOR_SPARSE_IN_WINDOW",
+    "worst_dip_db": 0.0,
+    "worst_direction": null,
+    "worst_drop_db": 0.0,
+    "worst_freq_hz": null
+   }
+  },
+  "6db07e17": {
+   "source_json": "C:\\Users\\hunte\\AppData\\Local\\Temp\\opencode\\wp0_replay\\crossover_study_v2_case-6db07e17.json",
+   "n_points": 930,
+   "stored_frequencies_hz": [
+    700.0,
+    1000.0,
+    1050.0,
+    1100.0,
+    1150.0,
+    1250.0,
+    1400.0
+   ],
+   "band_hz": [
+    700.0,
+    1400.0
+   ],
+   "comparison_band_hz": [
+    700.0,
+    1400.0
+   ],
+   "comparison_point": {
+    "fc_hz": 1000.0,
+    "gain_db_horn": -19.0,
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "mean_level_offset_db": 19.320515335462854,
+    "measured": {
+     "acoustic_slopes": {
+      "highpass": {
+       "detail": "window 500-1000 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+       "n_samples": 2,
+       "reason": "SLOPE_WINDOW_EDGE",
+       "slope_db_oct": null,
+       "status": "UNAVAILABLE",
+       "window_hz": [
+        500.0,
+        1000.0
+       ]
+      },
+      "highpass_db_oct": null,
+      "label": "SUM_TILT",
+      "lowpass": {
+       "detail": "window 1000-2000 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+       "n_samples": 6,
+       "reason": "SLOPE_WINDOW_EDGE",
+       "slope_db_oct": null,
+       "status": "UNAVAILABLE",
+       "window_hz": [
+        1000.0,
+        2000.0
+       ]
+      },
+      "lowpass_db_oct": null,
+      "meaning": "TOTAL_RESPONSE_TILT",
+      "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+      "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+      "status": "UNAVAILABLE",
+      "superseded_by": "branch_slopes"
+     },
+     "directivity_step_abs_db": 3.635480867494147,
+     "eq_max_boost_db": 6.363070763750514,
+     "null_flag": "SCREEN_ONLY",
+     "seat_variation_db": 10.911812346076736,
+     "vertical_cancel_p90_db": 0.916451031492217,
+     "vertical_cancel_worst_db": 4.1106115232388625,
+     "xo_ripple_db": 19.92925507013225,
+     "xo_ripple_raw_db": 19.92925507013225
+    },
+    "per_case_channel_level_offset_db": {
+     "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+     "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+     "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516,
+     "20261201T061344Z-assembly-56560-6db07e17": 21.672119651957424
+    },
+    "per_case_ripple_optimal_gain_db": {
+     "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+     "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+     "20261201T054239Z-assembly-64500-dedea434": -8.0,
+     "20261201T061344Z-assembly-56560-6db07e17": -22.5
+    },
+    "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+    "polarity_woofer": 1.0,
+    "present_on_grid": true,
+    "relative_delay_ms": 0.0,
+    "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+   },
+   "admission_status_counts": {
+    "REFUSED": 930
+   },
+   "token_counts": {
+    "XO_WINDOW_OUTSIDE_BAND": 930,
+    "COMMON_BAND_GAP_UNRESOLVED": 930,
+    "XO_WINDOW_SKIRT_UNRESOLVED": 744,
+    "XO_WINDOW_TOO_SPARSE": 372,
+    "NULL_DETECTOR_SPARSE_IN_WINDOW": 372,
+    "XO_WINDOW_GAP_UNRESOLVED": 372,
+    "RAW_RIPPLE_UNAVAILABLE": 186,
+    "XO_WINDOW_NO_SAMPLE_NEAR_FC": 186
+   },
+   "admissible_rows": [],
+   "best_point": null,
+   "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+   "min_ripple_point_id": "xo800|LR4|neg|g-13.00|d+0.500",
+   "min_ripple_metrics": {
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "lowpass_db_oct": null,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "admissibility": {
+     "claim": "no crossover optimum, no best point and no admission claim from this grid; the raw sample lists above are the evidence",
+     "common_band": {
+      "band_hz": [
+       700.0,
+       1400.0
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.485426827170242,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.514573172829758,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 6,
+      "n_below_fc": 1,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.19264507794239588,
+      "samples_hz": [
+       700.0,
+       1000.0,
+       1050.0,
+       1100.0,
+       1150.0,
+       1250.0,
+       1400.0
+      ],
+      "span_oct": 1.0
+     },
+     "fc_hz": 800.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "REFUSED",
+     "strong_claim_refused": true,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [
+      "XO_WINDOW_OUTSIDE_BAND",
+      "XO_WINDOW_TOO_SPARSE",
+      "XO_WINDOW_SKIRT_UNRESOLVED",
+      "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+      "XO_WINDOW_GAP_UNRESOLVED",
+      "COMMON_BAND_GAP_UNRESOLVED",
+      "NULL_DETECTOR_SPARSE_IN_WINDOW"
+     ],
+     "xo_window": {
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.1375035237499347,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.514573172829758,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 3,
+      "n_below_fc": 1,
+      "n_samples": 4,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.19264507794239588,
+      "samples_hz": [
+       700.0,
+       1000.0,
+       1050.0,
+       1100.0
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "alignment": {
+     "analytic_phase_alignment": {
+      "freq_hz": 700.0,
+      "phase_deg_per_ms": 288.0,
+      "relative_delay_ms": 0.4420254201876533,
+      "source": "unfiltered calibrated channel phases at the stored sample nearest fc; a seed for where to look, not an optimum",
+      "status": "MEASURED"
+     },
+     "crossover_type": "LR4",
+     "delay_phase_deg_per_ms_at_fc": 288.0,
+     "gain_db_horn": -13.0,
+     "gain_db_woofer": 0.0,
+     "polarity_woofer": -1.0,
+     "relative_delay_ms": 0.5
+    },
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": null,
+     "woofer_lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "woofer_lowpass_db_oct": null
+    },
+    "cancel_reference": {
+     "energy": "per direction: incoherent sum of that direction's per-channel powers (10 log10(sum_k |p_k|^2 / |sum_k p_k|^2)); 0 dB is a floor, and a numerical null is reported at the 120 dB cap",
+     "single_channel": "per direction: strongest channel power / total power: 10 log10(max_k |p_k|^2 / |sum_k p_k|^2)",
+     "window": [
+      "v+30",
+      "v-30"
+     ]
+    },
+    "common_band_ripple": {
+     "band_hz": [
+      700.0,
+      1400.0
+     ],
+     "coverage_fraction": 0.485426827170242,
+     "delta_db": 0.0,
+     "kept_hz": [
+      700.0,
+      1000.0,
+      1050.0,
+      1100.0,
+      1150.0,
+      1250.0,
+      1400.0
+     ],
+     "mask_reason": null,
+     "masked_db": 8.680699072021318,
+     "masked_hz": [],
+     "masked_role": "diagnostic",
+     "max_gap_oct": 0.514573172829758,
+     "meaning": "fixed_comparison_band (independent of this point's own XO window)",
+     "n_above_fc": 6,
+     "n_below_fc": 1,
+     "n_kept": 7,
+     "n_samples": 7,
+     "nearest_sample_oct": 0.19264507794239588,
+     "primary": "raw",
+     "raw_db": 8.680699072021318,
+     "samples_hz": [
+      700.0,
+      1000.0,
+      1050.0,
+      1100.0,
+      1150.0,
+      1250.0,
+      1400.0
+     ],
+     "status": "OK"
+    },
+    "common_band_ripple_masked_db": 8.680699072021318,
+    "common_band_ripple_raw_db": 8.680699072021318,
+    "comparison_band_hz": [
+     700.0,
+     1400.0
+    ],
+    "coverage_and_cancellation": {
+     "coherent_cancel_p90_db": 1.2133080313246436,
+     "coherent_cancel_worst_db": 2.8489746140653,
+     "coverage_loss": {
+      "incoherent_reference": "a coherent sum can never exceed the incoherent channel-power sum; the deficit against that sum is vertical_cancel_*",
+      "mean_is_contaminated_by_local_dips": true,
+      "meaning": "median D(theta,f) over the crossover window: a level/coverage loss, NOT an inter-channel cancellation",
+      "per_direction_db": {
+       "h+30": 0.6167327930278768,
+       "h-30": 0.6167780891976485,
+       "v+30": 3.1046929740059146,
+       "v-30": 5.083534848737409
+      },
+      "per_direction_mean_db": {
+       "h+30": -0.5147248852833635,
+       "h-30": -0.5147426012453504,
+       "v+30": 3.12648799054388,
+       "v-30": 2.1503615759921226
+      },
+      "statistic": "median over the crossover window (robust to a frequency-local null)",
+      "status": "MEASURED",
+      "worst_db": 0.6167327930278768
+     },
+     "incoherent_reference": "per direction the incoherent channel-power sum; the coherent deficit against it is the cancellation, while coverage_loss is a level difference",
+     "separation_note": "coverage loss (mean normalized angular level) and coherent inter-channel cancellation (deficit against the incoherent power sum) are reported separately; neither is inferred from the other",
+     "window": [
+      "h+30",
+      "h-30",
+      "v+30",
+      "v-30"
+     ]
+    },
+    "directivity": {
+     "detail": "the crossover skirt window holds fewer than 2 usable stored samples; a transition cannot be fitted",
+     "high_window_hz": [
+      800.0,
+      1600.0
+     ],
+     "legacy_field": "directivity_step_db (raw directional levels, superseded)",
+     "low_window_hz": [
+      400.0,
+      800.0
+     ],
+     "method": "D(theta,f) = 20 log10(|P(theta,f)| / |P(reference,f)|), per stored frequency",
+     "normalized_transition_db": null,
+     "on_axis_null": {
+      "detected": false,
+      "frequencies_hz": [],
+      "threshold_db": 60.0
+     },
+     "per_direction": {},
+     "reason": "SLOPE_WINDOW_SPARSE",
+     "reference_label": "on_axis",
+     "status": "UNAVAILABLE",
+     "transition_abs_db": null
+    },
+    "directivity_step_abs_db": null,
+    "directivity_step_db": 5.915729732058755,
+    "directivity_step_legacy": {
+     "meaning": "LEGACY_RAW_DIRECTIONAL_LEVEL_STEP",
+     "superseded_by": "directivity.normalized_transition_db",
+     "value_db": 5.915729732058755,
+     "why_superseded": "raw directional levels still contain the on-axis frequency response, so a spectral tilt is reported as a directivity step; the v2 axis uses the normalized transition"
+    },
+    "directivity_step_legacy_abs_db": 5.915729732058755,
+    "directivity_transition_db": null,
+    "electrical_order": "LR4",
+    "eq_demand": {
+     "band_hz": [
+      700.0,
+      1400.0
+     ],
+     "cap_db": 3.0,
+     "clipped": false,
+     "clipped_frequencies_hz": [],
+     "feasible_max_boost_db": 2.465542207367257,
+     "method": "third-octave power smoothing of the on-axis curve, demand = band mean - smoothed level; the boost cap is applied only to the feasible number, so a clipped requirement stays visible",
+     "residual_after_cap_db": 0.0,
+     "smoothing_octaves": 0.3333333333333333,
+     "status": "MEASURED",
+     "uncapped_max_boost_db": 2.465542207367257,
+     "uncapped_max_cut_db": -4.932505144676638
+    },
+    "eq_max_boost_db": 2.465542207367257,
+    "eq_max_boost_feasible_db": 2.465542207367257,
+    "eq_max_boost_uncapped_db": 2.465542207367257,
+    "eq_max_cut_db": -4.932505144676638,
+    "headroom_excursion": {
+     "reason": "the response carries no excursion/thermal or power input, so headroom and excursion are not computed and no nonlinear claim is made",
+     "status": "UNAVAILABLE",
+     "token": "HEADROOM_EXCURSION_UNAVAILABLE"
+    },
+    "metrics_schema": "crossover_metrics_v2",
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      565.685424949238,
+      1131.370849898476
+     ],
+     "detail": "only 4 stored sample(s) inside the crossover band [565.685, 1131.37] Hz (minimum 5); a sparse window can neither show nor exclude a narrow null",
+     "dips": {},
+     "dips_db": {},
+     "minimum_samples": 5,
+     "n_samples": 4,
+     "on_axis_ripple_db": null,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": true,
+     "status": "SCREEN_ONLY",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "token": "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "worst_dip_db": 0.0,
+     "worst_direction": null,
+     "worst_drop_db": 0.0,
+     "worst_freq_hz": null
+    },
+    "nulls": [],
+    "seat_variation": {
+     "coverage_loss_db": {},
+     "directions": [
+      "h+30",
+      "h-30",
+      "v+30",
+      "v-30"
+     ],
+     "metric": "per-frequency spread of D(theta,f) across the declared probe directions",
+     "n_samples": 4,
+     "note": "per-frequency across probes, worst + quantiles; a mean over directions would hide a frequency-local cancellation",
+     "p50_db": 4.466813846433954,
+     "p90_db": 8.803329210114597,
+     "p95_db": 9.7250843102462,
+     "status": "MEASURED",
+     "worst_angle_deg": {
+      "high_direction": "v+30",
+      "low_direction": "v-30"
+     },
+     "worst_coverage_loss_db": null,
+     "worst_db": 10.646839410377808,
+     "worst_freq_hz": 700.0
+    },
+    "seat_variation_db": 10.646839410377808,
+    "single_channel_cancel_worst_db": 2.183461727902746,
+    "vertical_cancel_p90_db": 1.2133080313246436,
+    "vertical_cancel_worst_db": 2.8489746140653,
+    "xo_band_hz": [
+     565.685424949238,
+     1131.370849898476
+    ],
+    "xo_ripple": {
+     "band_hz": [
+      565.685424949238,
+      1131.370849898476
+     ],
+     "coverage_fraction": 0.1375035237499347,
+     "delta_db": 0.0,
+     "kept_hz": [
+      700.0,
+      1000.0,
+      1050.0,
+      1100.0
+     ],
+     "mask_reason": null,
+     "masked_db": 0.3675814364316672,
+     "masked_hz": [],
+     "masked_role": "diagnostic",
+     "max_gap_oct": 0.514573172829758,
+     "meaning": "crossover_window (this point's own fc/2..2fc window)",
+     "n_above_fc": 3,
+     "n_below_fc": 1,
+     "n_kept": 4,
+     "n_samples": 4,
+     "nearest_sample_oct": 0.19264507794239588,
+     "primary": "raw",
+     "raw_db": 0.3675814364316672,
+     "samples_hz": [
+      700.0,
+      1000.0,
+      1050.0,
+      1100.0
+     ],
+     "status": "OK"
+    },
+    "xo_ripple_db": 0.3675814364316672,
+    "xo_ripple_masked_db": 0.3675814364316672,
+    "xo_ripple_null_masked": false,
+    "xo_ripple_primary": "raw",
+    "xo_ripple_raw_db": 0.3675814364316672
+   },
+   "gain_edge": {
+    "at_declared_range_edge": false,
+    "balance_gain_at_that_fc_db": -20.233331571177434,
+    "channel_level_offset_at_that_fc_db": 20.233331571177434,
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "metric": "xo_ripple_raw_db",
+    "min_ripple_db": 0.3675814364316672,
+    "min_ripple_gain_db_horn": -13.0,
+    "min_ripple_masked_db": 0.3675814364316672,
+    "min_ripple_point_id": "xo800|LR4|neg|g-13.00|d+0.500",
+    "pinned": false,
+    "ripple_optimal_gain_at_that_fc_db": -15.0,
+    "token": null,
+    "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+   },
+   "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+   "response_data_quality": null,
+   "calibration_state": "CALIBRATED",
+   "calibration_source": "physics_provenance.calibration",
+   "calibration_quality": "APPROXIMATION",
+   "calibration_per_input": {
+    "excitation:horn": "V_rms",
+    "vented/voltage": "V_rms"
+   },
+   "quality_tokens": [
+    "APPROXIMATION"
+   ],
+   "driver_model_note": "the compression-driver model is a declared SYNTHETIC demonstration input (no real 1-inch throat driver T/S model exists), so the record is quality APPROXIMATION \u2014 never driver-informed, never manufacturer evidence",
+   "sum_basis": "shared_sensitivity_reference",
+   "external_null_findings": [
+    {
+     "action": "reported as a bracketed location; no interpolation, no null shaping",
+     "bracket_hz": [
+      1000.0,
+      1096.0
+     ],
+     "freq_near_hz": 1077.0,
+     "in_study_band": true,
+     "resolved_by_this_grid": false,
+     "source": "parent read-only finding 2026-11-30 (November 22 study)"
+    }
+   ],
+   "stored_nulls": [],
+   "null_flag": {
+    "axis": "crossover_physics",
+    "band_hz": [
+     565.685424949238,
+     1131.370849898476
+    ],
+    "detail": "only 4 stored sample(s) inside the crossover band [565.685, 1131.37] Hz (minimum 5); a sparse window can neither show nor exclude a narrow null",
+    "dips": {},
+    "dips_db": {},
+    "minimum_samples": 5,
+    "n_samples": 4,
+    "on_axis_ripple_db": null,
+    "proves_absence": false,
+    "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+    "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+    "smoothness_db": 3.0,
+    "sparse": true,
+    "status": "SCREEN_ONLY",
+    "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+    "threshold_db": 6.0,
+    "token": "NULL_DETECTOR_SPARSE_IN_WINDOW",
+    "worst_dip_db": 0.0,
+    "worst_direction": null,
+    "worst_drop_db": 0.0,
+    "worst_freq_hz": null
+   }
+  }
+ },
+ "compare": {
+  "98b4310e": {
+   "case": "98b4310e",
+   "stored_present": true,
+   "replay_present": true,
+   "stored": {
+    "candidate_id": "case-98b4310e",
+    "metrics_schema": "crossover_metrics_v2",
+    "study_revision": "v2",
+    "calibration_id": "47659d23bef72561",
+    "plan_id": "ca4e813cdbcf659e",
+    "n_points": 930,
+    "n_freqs": 17,
+    "freqs": [
+     526.6,
+     577.1,
+     632.5,
+     693.1,
+     759.7,
+     832.6,
+     912.4,
+     1000.0,
+     1096.0,
+     1201.1,
+     1316.4,
+     1442.7,
+     1581.1,
+     1732.9,
+     1899.1,
+     2081.4,
+     2281.1
+    ],
+    "band_hz": [
+     526.6,
+     2281.1
+    ],
+    "comparison_band_hz": [
+     526.6,
+     1697.0562748477141
+    ],
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "gain_range_source": {
+     "gain_db_range": [
+      -30.0,
+      0.0
+     ],
+     "note": "gain range read from the spec's dsp block",
+     "spec": "examples\\systems\\two_way_80x50_700_research.yaml",
+     "spec_id": "two_way_80x50_700_pilot",
+     "xo_hz_range": [
+      700.0,
+      1300.0
+     ]
+    },
+    "order_grid": [
+     "LR4"
+    ],
+    "polarity_grid": [
+     1.0,
+     -1.0
+    ],
+    "delay_resolution": {
+     "argument": "a delay step is a phase step: 0.5 ms at 800 Hz is 144 deg, so a 3-value coarse delay grid is not a time alignment. The local refinement below is phase-resolved (0.02 ms) and is a diagnostic: it adds no grid points and never promotes a point into the admissible set",
+     "coarse_delays_ms": [
+      -0.5,
+      0.0,
+      0.5
+     ],
+     "coarse_step_ms": 0.5,
+     "coarse_step_phase_deg": {
+      "1000": 180.0,
+      "1200": 216.0,
+      "700": 126.0,
+      "800": 144.0,
+      "900": 162.0
+     },
+     "fine_step_ms": 0.02,
+     "phase_deg_per_ms": {
+      "1000": 360.0,
+      "1200": 432.0,
+      "700": 252.0,
+      "800": 288.0,
+      "900": 324.0
+     },
+     "refined": true
+    },
+    "comparison_point": {
+     "fc_hz": 1000.0,
+     "gain_db_horn": -19.0,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "mean_level_offset_db": 18.53664722996466,
+     "measured": {
+      "acoustic_slopes": {
+       "highpass": {
+        "detail": "window 500-1000 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+        "n_samples": 8,
+        "reason": "SLOPE_WINDOW_EDGE",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         500.0,
+         1000.0
+        ]
+       },
+       "highpass_db_oct": null,
+       "label": "SUM_TILT",
+       "lowpass": {
+        "detail": "window contains null-masked stored sample(s) [1899.1] Hz; a stored dip would be fitted as a slope",
+        "n_samples": 8,
+        "reason": "SLOPE_WINDOW_NULL",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         1000.0,
+         2000.0
+        ]
+       },
+       "lowpass_db_oct": null,
+       "meaning": "TOTAL_RESPONSE_TILT",
+       "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+       "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+       "status": "UNAVAILABLE",
+       "superseded_by": "branch_slopes"
+      },
+      "directivity_step_abs_db": 3.4566693320770394,
+      "eq_max_boost_db": 2.0930680883278576,
+      "null_flag": "SCREEN_ONLY",
+      "seat_variation_db": 4.782639491107861,
+      "vertical_cancel_p90_db": 0.29787145855383534,
+      "vertical_cancel_worst_db": 0.9757341197785083,
+      "xo_ripple_db": 4.335339363058836,
+      "xo_ripple_raw_db": 4.335339363058836
+     },
+     "per_case_channel_level_offset_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+      "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+      "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516
+     },
+     "per_case_ripple_optimal_gain_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+      "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+      "20261201T054239Z-assembly-64500-dedea434": -8.0
+     },
+     "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+     "polarity_woofer": 1.0,
+     "present_on_grid": true,
+     "relative_delay_ms": 0.0,
+     "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+    },
+    "stored_nulls": [
+     {
+      "bracket_hz": [
+       577.1,
+       693.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 21.796735278645375,
+      "freq_hz": 632.5,
+      "local_dip_db": 22.75779200411,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     },
+     {
+      "bracket_hz": [
+       1899.1,
+       2281.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 24.57692326673961,
+      "freq_hz": 2081.4,
+      "local_dip_db": 17.70381123892096,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     }
+    ],
+    "external_null_findings": [
+     {
+      "action": "reported as a bracketed location; no interpolation, no null shaping",
+      "bracket_hz": [
+       1000.0,
+       1096.0
+      ],
+      "freq_near_hz": 1077.0,
+      "in_study_band": true,
+      "resolved_by_this_grid": false,
+      "source": "parent read-only finding 2026-11-30 (November 22 study)"
+     }
+    ],
+    "quality_tokens": [
+     "APPROXIMATION"
+    ],
+    "admission_tokens": [
+     "COMMON_BAND_GAP_UNRESOLVED",
+     "COMMON_BAND_TOO_SPARSE",
+     "DELAY_EDGE_PINNED",
+     "DIRECTIVITY_NO_OFF_AXIS_WINDOW",
+     "DIRECTIVITY_ON_AXIS_NULL",
+     "GAIN_EDGE_PINNED",
+     "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "RAW_RIPPLE_UNAVAILABLE",
+     "SLOPE_WINDOW_EDGE",
+     "SLOPE_WINDOW_NULL",
+     "SLOPE_WINDOW_SPARSE",
+     "XO_WINDOW_GAP_UNRESOLVED",
+     "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+     "XO_WINDOW_OUTSIDE_BAND",
+     "XO_WINDOW_SKIRT_UNRESOLVED",
+     "XO_WINDOW_TOO_SPARSE"
+    ],
+    "admission_min_window_samples": 5,
+    "admission_max_gap_oct": 0.3333333333333333,
+    "best_point": null,
+    "admissible_rows": [],
+    "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+    "gain_edge": {
+     "at_declared_range_edge": false,
+     "balance_gain_at_that_fc_db": -18.929320542073242,
+     "channel_level_offset_at_that_fc_db": 18.929320542073242,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "metric": "xo_ripple_raw_db",
+     "min_ripple_db": 0.7817116690273203,
+     "min_ripple_gain_db_horn": -18.0,
+     "min_ripple_masked_db": 0.7817116690273203,
+     "min_ripple_point_id": "xo900|LR4|neg|g-18.00|d+0.000",
+     "pinned": false,
+     "ripple_optimal_gain_at_that_fc_db": -21.0,
+     "token": null,
+     "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+    },
+    "constraints": {
+     "comparison_band_hz": [
+      526.6,
+      1697.0562748477141
+     ],
+     "note": "Pareto membership is a metrics statement; admissibility additionally requires the raw ripple cap and a resolved interior grid",
+     "require_crossover_physics": "not FAIL: vertical/oblique null",
+     "require_interior_delay": "relative_delay_ms strictly inside the scanned delay grid",
+     "require_interior_gain": "gain_db_horn strictly inside DspRanges.gain_db_range",
+     "require_metrics_admissible": ">= 5 raw samples in the XO window, >= 2 per skirt, a sample within 0.167 oct of fc, no gap > 0.3333 oct",
+     "xo_ripple_db_max": 1.0,
+     "xo_ripple_metric": "common_band_ripple_raw_db (RAW; the masked value is a diagnostic and never an admission criterion)"
+    },
+    "validity_supersedes": {
+     "historic_file_rewritten": false,
+     "metrics_schema_from": "crossover_metrics_v1 (implicit in the v1 report)",
+     "metrics_schema_to": "crossover_metrics_v2",
+     "reason": "adversarial scientific correction 2026-12-01 (P0-1..P0-10): raw sampled ripple is primary and the null-masked value is a diagnostic; acoustic HP/LP are the FILTERED BRANCH slopes and the summed tilt is separate; directivity uses the normalized angular response D(theta,f)=20log10(|P(theta,f)|/|P(ref,f)|); seat variation is per-frequency; EQ demand is uncapped vs feasible; admissibility requires raw sample coverage on a fixed comparison band; the null-detector sign/worst selection is audited; missing objectives mark a POINT incomplete instead of dropping the axis; the grid scans both polarities and refines the delay locally. The v1 numbers are not retracted as arithmetic - they are reinterpreted, so the v1 file is kept byte-identical and this revision supersedes it.",
+     "study_revision": "v2",
+     "superseded_file": "crossover_study_case-98b4310e.json",
+     "superseded_markdown": "crossover_study_case-98b4310e.md"
+    },
+    "report_status": {
+     "allowed_status_tokens": [
+      "SCREEN",
+      "INSTALLED_PROXY",
+      "DRIVER_INFORMED",
+      "MEASURED",
+      "UNKNOWN"
+     ],
+     "calibration_quality": "APPROXIMATION",
+     "fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+     "note": "no status token is a measurement claim unless it is MEASURED and the record says so; UNKNOWN is always spelled out",
+     "report_status": "APPROXIMATION"
+    },
+    "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+    "calibration_source": "physics_provenance.calibration",
+    "calibration_state": "CALIBRATED"
+   },
+   "replay": {
+    "candidate_id": "case-98b4310e",
+    "metrics_schema": "crossover_metrics_v2",
+    "study_revision": "v2",
+    "calibration_id": "47659d23bef72561",
+    "plan_id": "ca4e813cdbcf659e",
+    "n_points": 930,
+    "n_freqs": 17,
+    "freqs": [
+     526.6,
+     577.1,
+     632.5,
+     693.1,
+     759.7,
+     832.6,
+     912.4,
+     1000.0,
+     1096.0,
+     1201.1,
+     1316.4,
+     1442.7,
+     1581.1,
+     1732.9,
+     1899.1,
+     2081.4,
+     2281.1
+    ],
+    "band_hz": [
+     526.6,
+     2281.1
+    ],
+    "comparison_band_hz": [
+     526.6,
+     1697.0562748477141
+    ],
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "gain_range_source": {
+     "gain_db_range": [
+      -30.0,
+      0.0
+     ],
+     "note": "gain range read from the spec's dsp block",
+     "spec": "examples\\systems\\two_way_80x50_700_research.yaml",
+     "spec_id": "two_way_80x50_700_pilot",
+     "xo_hz_range": [
+      700.0,
+      1300.0
+     ]
+    },
+    "order_grid": [
+     "LR4"
+    ],
+    "polarity_grid": [
+     1.0,
+     -1.0
+    ],
+    "delay_resolution": {
+     "argument": "a delay step is a phase step: 0.5 ms at 800 Hz is 144 deg, so a 3-value coarse delay grid is not a time alignment. The local refinement below is phase-resolved (0.02 ms) and is a diagnostic: it adds no grid points and never promotes a point into the admissible set",
+     "coarse_delays_ms": [
+      -0.5,
+      0.0,
+      0.5
+     ],
+     "coarse_step_ms": 0.5,
+     "coarse_step_phase_deg": {
+      "1000": 180.0,
+      "1200": 216.0,
+      "700": 126.0,
+      "800": 144.0,
+      "900": 162.0
+     },
+     "fine_step_ms": 0.02,
+     "phase_deg_per_ms": {
+      "1000": 360.0,
+      "1200": 432.0,
+      "700": 252.0,
+      "800": 288.0,
+      "900": 324.0
+     },
+     "refined": true
+    },
+    "comparison_point": {
+     "fc_hz": 1000.0,
+     "gain_db_horn": -19.0,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "mean_level_offset_db": 19.320515335462854,
+     "measured": {
+      "acoustic_slopes": {
+       "highpass": {
+        "detail": "window 500-1000 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+        "n_samples": 8,
+        "reason": "SLOPE_WINDOW_EDGE",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         500.0,
+         1000.0
+        ]
+       },
+       "highpass_db_oct": null,
+       "label": "SUM_TILT",
+       "lowpass": {
+        "detail": "window contains null-masked stored sample(s) [1899.1] Hz; a stored dip would be fitted as a slope",
+        "n_samples": 8,
+        "reason": "SLOPE_WINDOW_NULL",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         1000.0,
+         2000.0
+        ]
+       },
+       "lowpass_db_oct": null,
+       "meaning": "TOTAL_RESPONSE_TILT",
+       "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+       "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+       "status": "UNAVAILABLE",
+       "superseded_by": "branch_slopes"
+      },
+      "directivity_step_abs_db": 3.4566693320770394,
+      "eq_max_boost_db": 2.0930680883278576,
+      "null_flag": "SCREEN_ONLY",
+      "seat_variation_db": 4.782639491107861,
+      "vertical_cancel_p90_db": 0.29787145855383534,
+      "vertical_cancel_worst_db": 0.9757341197785083,
+      "xo_ripple_db": 4.335339363058836,
+      "xo_ripple_raw_db": 4.335339363058836
+     },
+     "per_case_channel_level_offset_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+      "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+      "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516,
+      "20261201T061344Z-assembly-56560-6db07e17": 21.672119651957424
+     },
+     "per_case_ripple_optimal_gain_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+      "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+      "20261201T054239Z-assembly-64500-dedea434": -8.0,
+      "20261201T061344Z-assembly-56560-6db07e17": -22.5
+     },
+     "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+     "polarity_woofer": 1.0,
+     "present_on_grid": true,
+     "relative_delay_ms": 0.0,
+     "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+    },
+    "stored_nulls": [
+     {
+      "bracket_hz": [
+       577.1,
+       693.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 21.796735278645375,
+      "freq_hz": 632.5,
+      "local_dip_db": 22.75779200411,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     },
+     {
+      "bracket_hz": [
+       1899.1,
+       2281.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 24.57692326673961,
+      "freq_hz": 2081.4,
+      "local_dip_db": 17.70381123892096,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     }
+    ],
+    "external_null_findings": [
+     {
+      "action": "reported as a bracketed location; no interpolation, no null shaping",
+      "bracket_hz": [
+       1000.0,
+       1096.0
+      ],
+      "freq_near_hz": 1077.0,
+      "in_study_band": true,
+      "resolved_by_this_grid": false,
+      "source": "parent read-only finding 2026-11-30 (November 22 study)"
+     }
+    ],
+    "quality_tokens": [
+     "APPROXIMATION"
+    ],
+    "admission_tokens": [
+     "COMMON_BAND_GAP_UNRESOLVED",
+     "COMMON_BAND_TOO_SPARSE",
+     "DELAY_EDGE_PINNED",
+     "DIRECTIVITY_NO_OFF_AXIS_WINDOW",
+     "DIRECTIVITY_ON_AXIS_NULL",
+     "GAIN_EDGE_PINNED",
+     "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "RAW_RIPPLE_UNAVAILABLE",
+     "SLOPE_WINDOW_EDGE",
+     "SLOPE_WINDOW_NULL",
+     "SLOPE_WINDOW_SPARSE",
+     "XO_WINDOW_GAP_UNRESOLVED",
+     "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+     "XO_WINDOW_OUTSIDE_BAND",
+     "XO_WINDOW_SKIRT_UNRESOLVED",
+     "XO_WINDOW_TOO_SPARSE"
+    ],
+    "admission_min_window_samples": 5,
+    "admission_max_gap_oct": 0.3333333333333333,
+    "best_point": null,
+    "admissible_rows": [],
+    "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+    "gain_edge": {
+     "at_declared_range_edge": false,
+     "balance_gain_at_that_fc_db": -18.929320542073242,
+     "channel_level_offset_at_that_fc_db": 18.929320542073242,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "metric": "xo_ripple_raw_db",
+     "min_ripple_db": 0.7817116690273203,
+     "min_ripple_gain_db_horn": -18.0,
+     "min_ripple_masked_db": 0.7817116690273203,
+     "min_ripple_point_id": "xo900|LR4|neg|g-18.00|d+0.000",
+     "pinned": false,
+     "ripple_optimal_gain_at_that_fc_db": -21.0,
+     "token": null,
+     "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+    },
+    "constraints": {
+     "comparison_band_hz": [
+      526.6,
+      1697.0562748477141
+     ],
+     "note": "Pareto membership is a metrics statement; admissibility additionally requires the raw ripple cap and a resolved interior grid",
+     "require_crossover_physics": "not FAIL: vertical/oblique null",
+     "require_interior_delay": "relative_delay_ms strictly inside the scanned delay grid",
+     "require_interior_gain": "gain_db_horn strictly inside DspRanges.gain_db_range",
+     "require_metrics_admissible": ">= 5 raw samples in the XO window, >= 2 per skirt, a sample within 0.167 oct of fc, no gap > 0.3333 oct",
+     "xo_ripple_db_max": 1.0,
+     "xo_ripple_metric": "common_band_ripple_raw_db (RAW; the masked value is a diagnostic and never an admission criterion)"
+    },
+    "validity_supersedes": {
+     "historic_file_rewritten": false,
+     "metrics_schema_from": "crossover_metrics_v1 (implicit in the v1 report)",
+     "metrics_schema_to": "crossover_metrics_v2",
+     "reason": "adversarial scientific correction 2026-12-01 (P0-1..P0-10): raw sampled ripple is primary and the null-masked value is a diagnostic; acoustic HP/LP are the FILTERED BRANCH slopes and the summed tilt is separate; directivity uses the normalized angular response D(theta,f)=20log10(|P(theta,f)|/|P(ref,f)|); seat variation is per-frequency; EQ demand is uncapped vs feasible; admissibility requires raw sample coverage on a fixed comparison band; the null-detector sign/worst selection is audited; missing objectives mark a POINT incomplete instead of dropping the axis; the grid scans both polarities and refines the delay locally. The v1 numbers are not retracted as arithmetic - they are reinterpreted, so the v1 file is kept byte-identical and this revision supersedes it.",
+     "study_revision": "v2",
+     "superseded_file": "crossover_study_case-98b4310e.json",
+     "superseded_markdown": "crossover_study_case-98b4310e.md"
+    },
+    "report_status": {
+     "allowed_status_tokens": [
+      "SCREEN",
+      "INSTALLED_PROXY",
+      "DRIVER_INFORMED",
+      "MEASURED",
+      "UNKNOWN"
+     ],
+     "calibration_quality": "APPROXIMATION",
+     "fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+     "note": "no status token is a measurement claim unless it is MEASURED and the record says so; UNKNOWN is always spelled out",
+     "report_status": "APPROXIMATION"
+    },
+    "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+    "calibration_source": "physics_provenance.calibration",
+    "calibration_state": "CALIBRATED"
+   },
+   "summary_diffs": [
+    [
+     "/comparison_point/mean_level_offset_db",
+     18.53664722996466,
+     19.320515335462854
+    ],
+    [
+     "/comparison_point/per_case_channel_level_offset_db/20261201T061344Z-assembly-56560-6db07e17",
+     "<absent>",
+     21.672119651957424
+    ],
+    [
+     "/comparison_point/per_case_ripple_optimal_gain_db/20261201T061344Z-assembly-56560-6db07e17",
+     "<absent>",
+     -22.5
+    ]
+   ],
+   "point_sets_equal": true,
+   "n_points_equal": true,
+   "point_field_value_mismatches": 0,
+   "max_abs_diff": 0.0,
+   "worst_diff": null,
+   "differing_fields": {},
+   "stored_keynum": {
+    "min_ripple_point_id": "xo900|LR4|neg|g-18.00|d+0.000",
+    "found": true,
+    "raw": 0.7817116690273203,
+    "masked": 0.7817116690273203,
+    "common_band_raw": 37.78526003535382,
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window 450-900 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       450.0,
+       900.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window 450-900 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       450.0,
+       900.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": null,
+      "slope_db_oct": 2.7527089732702157,
+      "status": "MEASURED",
+      "window_hz": [
+       900.0,
+       1800.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": 2.7527089732702157,
+     "woofer_lowpass": {
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": null,
+      "slope_db_oct": -24.68249621689647,
+      "status": "MEASURED",
+      "window_hz": [
+       900.0,
+       1800.0
+      ]
+     },
+     "woofer_lowpass_db_oct": -24.68249621689647
+    },
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window 450-900 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       450.0,
+       900.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "n_samples": 8,
+      "reason": null,
+      "slope_db_oct": 2.7527089732702157,
+      "status": "MEASURED",
+      "window_hz": [
+       900.0,
+       1800.0
+      ]
+     },
+     "lowpass_db_oct": 2.7527089732702157,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "directivity_transition_db": -7.038034504980526,
+    "seat_variation_db": 15.513758810350833,
+    "eq_uncapped": 5.387036694655048,
+    "eq_feasible": 3.0,
+    "admissibility": {
+     "claim": null,
+     "common_band": {
+      "band_hz": [
+       526.6,
+       1697.0562748477141
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.9395199242918117,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13236630279750727,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 7,
+      "n_below_fc": 6,
+      "n_samples": 13,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.019741445207737806,
+      "samples_hz": [
+       526.6,
+       577.1,
+       632.5,
+       693.1,
+       759.7,
+       832.6,
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1,
+       1316.4,
+       1442.7,
+       1581.1
+      ],
+      "span_oct": 1.6882549793371804
+     },
+     "fc_hz": 900.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "ADMISSIBLE",
+     "strong_claim_refused": false,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [],
+     "xo_window": {
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.7932208469669391,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13236630279750727,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 4,
+      "n_below_fc": 3,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.019741445207737806,
+      "samples_hz": [
+       693.1,
+       759.7,
+       832.6,
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      636.3961030678928,
+      1272.7922061357856
+     ],
+     "detail": "on-axis smooth (ripple 0.782 dB) but v-30 dips 10.903 dB > 6.000 dB below its own band mean in the crossover band",
+     "dips": {
+      "h+30": 1.0023298221861863,
+      "h-30": 1.0020311646891855,
+      "v+30": 1.139841062548479,
+      "v-30": 10.902678833620676
+     },
+     "dips_db": {
+      "h+30": 1.0023298221861863,
+      "h-30": 1.0020311646891855,
+      "v+30": 1.139841062548479,
+      "v-30": 10.902678833620676
+     },
+     "minimum_samples": 5,
+     "n_samples": 7,
+     "on_axis_ripple_db": 0.7817116690273203,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": false,
+     "status": "FAIL: vertical/oblique null",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "worst_dip_db": 10.902678833620676,
+     "worst_direction": "v-30",
+     "worst_drop_db": 10.902678833620676,
+     "worst_freq_hz": 1000.0
+    },
+    "n_raw_samples_window": null
+   },
+   "replay_keynum": {
+    "min_ripple_point_id": "xo900|LR4|neg|g-18.00|d+0.000",
+    "found": true,
+    "raw": 0.7817116690273203,
+    "masked": 0.7817116690273203,
+    "common_band_raw": 37.78526003535382,
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window 450-900 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       450.0,
+       900.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window 450-900 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       450.0,
+       900.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": null,
+      "slope_db_oct": 2.7527089732702157,
+      "status": "MEASURED",
+      "window_hz": [
+       900.0,
+       1800.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": 2.7527089732702157,
+     "woofer_lowpass": {
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": null,
+      "slope_db_oct": -24.68249621689647,
+      "status": "MEASURED",
+      "window_hz": [
+       900.0,
+       1800.0
+      ]
+     },
+     "woofer_lowpass_db_oct": -24.68249621689647
+    },
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window 450-900 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       450.0,
+       900.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "n_samples": 8,
+      "reason": null,
+      "slope_db_oct": 2.7527089732702157,
+      "status": "MEASURED",
+      "window_hz": [
+       900.0,
+       1800.0
+      ]
+     },
+     "lowpass_db_oct": 2.7527089732702157,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "directivity_transition_db": -7.038034504980526,
+    "seat_variation_db": 15.513758810350833,
+    "eq_uncapped": 5.387036694655048,
+    "eq_feasible": 3.0,
+    "admissibility": {
+     "claim": null,
+     "common_band": {
+      "band_hz": [
+       526.6,
+       1697.0562748477141
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.9395199242918117,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13236630279750727,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 7,
+      "n_below_fc": 6,
+      "n_samples": 13,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.019741445207737806,
+      "samples_hz": [
+       526.6,
+       577.1,
+       632.5,
+       693.1,
+       759.7,
+       832.6,
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1,
+       1316.4,
+       1442.7,
+       1581.1
+      ],
+      "span_oct": 1.6882549793371804
+     },
+     "fc_hz": 900.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "ADMISSIBLE",
+     "strong_claim_refused": false,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [],
+     "xo_window": {
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.7932208469669391,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13236630279750727,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 4,
+      "n_below_fc": 3,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.019741445207737806,
+      "samples_hz": [
+       693.1,
+       759.7,
+       832.6,
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      636.3961030678928,
+      1272.7922061357856
+     ],
+     "detail": "on-axis smooth (ripple 0.782 dB) but v-30 dips 10.903 dB > 6.000 dB below its own band mean in the crossover band",
+     "dips": {
+      "h+30": 1.0023298221861863,
+      "h-30": 1.0020311646891855,
+      "v+30": 1.139841062548479,
+      "v-30": 10.902678833620676
+     },
+     "dips_db": {
+      "h+30": 1.0023298221861863,
+      "h-30": 1.0020311646891855,
+      "v+30": 1.139841062548479,
+      "v-30": 10.902678833620676
+     },
+     "minimum_samples": 5,
+     "n_samples": 7,
+     "on_axis_ripple_db": 0.7817116690273203,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": false,
+     "status": "FAIL: vertical/oblique null",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "worst_dip_db": 10.902678833620676,
+     "worst_direction": "v-30",
+     "worst_drop_db": 10.902678833620676,
+     "worst_freq_hz": 1000.0
+    },
+    "n_raw_samples_window": null
+   }
+  },
+  "7dee2536": {
+   "case": "7dee2536",
+   "stored_present": true,
+   "replay_present": true,
+   "stored": {
+    "candidate_id": "case-7dee2536",
+    "metrics_schema": "crossover_metrics_v2",
+    "study_revision": "v2",
+    "calibration_id": "f38d4dac042ee704",
+    "plan_id": "c24e58f6bd759cb8",
+    "n_points": 930,
+    "n_freqs": 17,
+    "freqs": [
+     526.6,
+     577.1,
+     632.5,
+     693.1,
+     759.7,
+     832.6,
+     912.4,
+     1000.0,
+     1096.0,
+     1201.1,
+     1316.4,
+     1442.7,
+     1581.1,
+     1732.9,
+     1899.1,
+     2081.4,
+     2281.1
+    ],
+    "band_hz": [
+     526.6,
+     2281.1
+    ],
+    "comparison_band_hz": [
+     526.6,
+     1697.0562748477141
+    ],
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "gain_range_source": {
+     "gain_db_range": [
+      -30.0,
+      0.0
+     ],
+     "note": "gain range read from the spec's dsp block",
+     "spec": "examples\\systems\\two_way_80x50_700_research.yaml",
+     "spec_id": "two_way_80x50_700_pilot",
+     "xo_hz_range": [
+      700.0,
+      1300.0
+     ]
+    },
+    "order_grid": [
+     "LR4"
+    ],
+    "polarity_grid": [
+     1.0,
+     -1.0
+    ],
+    "delay_resolution": {
+     "argument": "a delay step is a phase step: 0.5 ms at 800 Hz is 144 deg, so a 3-value coarse delay grid is not a time alignment. The local refinement below is phase-resolved (0.02 ms) and is a diagnostic: it adds no grid points and never promotes a point into the admissible set",
+     "coarse_delays_ms": [
+      -0.5,
+      0.0,
+      0.5
+     ],
+     "coarse_step_ms": 0.5,
+     "coarse_step_phase_deg": {
+      "1000": 180.0,
+      "1200": 216.0,
+      "700": 126.0,
+      "800": 144.0,
+      "900": 162.0
+     },
+     "fine_step_ms": 0.02,
+     "phase_deg_per_ms": {
+      "1000": 360.0,
+      "1200": 432.0,
+      "700": 252.0,
+      "800": 288.0,
+      "900": 324.0
+     },
+     "refined": true
+    },
+    "comparison_point": {
+     "fc_hz": 1000.0,
+     "gain_db_horn": -19.0,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "mean_level_offset_db": 18.53664722996466,
+     "measured": {
+      "acoustic_slopes": {
+       "highpass": {
+        "detail": "window 500-1000 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+        "n_samples": 8,
+        "reason": "SLOPE_WINDOW_EDGE",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         500.0,
+         1000.0
+        ]
+       },
+       "highpass_db_oct": null,
+       "label": "SUM_TILT",
+       "lowpass": {
+        "detail": "window contains null-masked stored sample(s) [1899.1] Hz; a stored dip would be fitted as a slope",
+        "n_samples": 8,
+        "reason": "SLOPE_WINDOW_NULL",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         1000.0,
+         2000.0
+        ]
+       },
+       "lowpass_db_oct": null,
+       "meaning": "TOTAL_RESPONSE_TILT",
+       "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+       "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+       "status": "UNAVAILABLE",
+       "superseded_by": "branch_slopes"
+      },
+      "directivity_step_abs_db": 2.4290480087537603,
+      "eq_max_boost_db": 11.954249858972872,
+      "null_flag": "SCREEN_ONLY",
+      "seat_variation_db": 13.418349298273412,
+      "vertical_cancel_p90_db": 0.39525181891875066,
+      "vertical_cancel_worst_db": 0.6569511976249487,
+      "xo_ripple_db": 18.040695976649854,
+      "xo_ripple_raw_db": 18.040695976649854
+     },
+     "per_case_channel_level_offset_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+      "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+      "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516
+     },
+     "per_case_ripple_optimal_gain_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+      "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+      "20261201T054239Z-assembly-64500-dedea434": -8.0
+     },
+     "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+     "polarity_woofer": 1.0,
+     "present_on_grid": true,
+     "relative_delay_ms": 0.0,
+     "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+    },
+    "stored_nulls": [
+     {
+      "bracket_hz": [
+       577.1,
+       693.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 15.289733615442032,
+      "freq_hz": 632.5,
+      "local_dip_db": 18.37393198954189,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     },
+     {
+      "bracket_hz": [
+       1899.1,
+       2281.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 27.230742539713866,
+      "freq_hz": 2081.4,
+      "local_dip_db": 17.839216321466452,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     }
+    ],
+    "external_null_findings": [
+     {
+      "action": "reported as a bracketed location; no interpolation, no null shaping",
+      "bracket_hz": [
+       1000.0,
+       1096.0
+      ],
+      "freq_near_hz": 1077.0,
+      "in_study_band": true,
+      "resolved_by_this_grid": false,
+      "source": "parent read-only finding 2026-11-30 (November 22 study)"
+     }
+    ],
+    "quality_tokens": [
+     "APPROXIMATION"
+    ],
+    "admission_tokens": [
+     "COMMON_BAND_GAP_UNRESOLVED",
+     "COMMON_BAND_TOO_SPARSE",
+     "DELAY_EDGE_PINNED",
+     "DIRECTIVITY_NO_OFF_AXIS_WINDOW",
+     "DIRECTIVITY_ON_AXIS_NULL",
+     "GAIN_EDGE_PINNED",
+     "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "RAW_RIPPLE_UNAVAILABLE",
+     "SLOPE_WINDOW_EDGE",
+     "SLOPE_WINDOW_NULL",
+     "SLOPE_WINDOW_SPARSE",
+     "XO_WINDOW_GAP_UNRESOLVED",
+     "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+     "XO_WINDOW_OUTSIDE_BAND",
+     "XO_WINDOW_SKIRT_UNRESOLVED",
+     "XO_WINDOW_TOO_SPARSE"
+    ],
+    "admission_min_window_samples": 5,
+    "admission_max_gap_oct": 0.3333333333333333,
+    "best_point": null,
+    "admissible_rows": [],
+    "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+    "gain_edge": {
+     "at_declared_range_edge": false,
+     "balance_gain_at_that_fc_db": -20.79640994104693,
+     "channel_level_offset_at_that_fc_db": 20.79640994104693,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "metric": "xo_ripple_raw_db",
+     "min_ripple_db": 1.4088864986107836,
+     "min_ripple_gain_db_horn": -19.0,
+     "min_ripple_masked_db": 1.4088864986107836,
+     "min_ripple_point_id": "xo1200|LR4|pos|g-19.00|d-0.500",
+     "pinned": false,
+     "ripple_optimal_gain_at_that_fc_db": -19.5,
+     "token": null,
+     "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+    },
+    "constraints": {
+     "comparison_band_hz": [
+      526.6,
+      1697.0562748477141
+     ],
+     "note": "Pareto membership is a metrics statement; admissibility additionally requires the raw ripple cap and a resolved interior grid",
+     "require_crossover_physics": "not FAIL: vertical/oblique null",
+     "require_interior_delay": "relative_delay_ms strictly inside the scanned delay grid",
+     "require_interior_gain": "gain_db_horn strictly inside DspRanges.gain_db_range",
+     "require_metrics_admissible": ">= 5 raw samples in the XO window, >= 2 per skirt, a sample within 0.167 oct of fc, no gap > 0.3333 oct",
+     "xo_ripple_db_max": 1.0,
+     "xo_ripple_metric": "common_band_ripple_raw_db (RAW; the masked value is a diagnostic and never an admission criterion)"
+    },
+    "validity_supersedes": {
+     "historic_file_rewritten": false,
+     "metrics_schema_from": "crossover_metrics_v1 (implicit in the v1 report)",
+     "metrics_schema_to": "crossover_metrics_v2",
+     "reason": "adversarial scientific correction 2026-12-01 (P0-1..P0-10): raw sampled ripple is primary and the null-masked value is a diagnostic; acoustic HP/LP are the FILTERED BRANCH slopes and the summed tilt is separate; directivity uses the normalized angular response D(theta,f)=20log10(|P(theta,f)|/|P(ref,f)|); seat variation is per-frequency; EQ demand is uncapped vs feasible; admissibility requires raw sample coverage on a fixed comparison band; the null-detector sign/worst selection is audited; missing objectives mark a POINT incomplete instead of dropping the axis; the grid scans both polarities and refines the delay locally. The v1 numbers are not retracted as arithmetic - they are reinterpreted, so the v1 file is kept byte-identical and this revision supersedes it.",
+     "study_revision": "v2",
+     "superseded_file": "crossover_study_case-7dee2536.json",
+     "superseded_markdown": "crossover_study_case-7dee2536.md"
+    },
+    "report_status": {
+     "allowed_status_tokens": [
+      "SCREEN",
+      "INSTALLED_PROXY",
+      "DRIVER_INFORMED",
+      "MEASURED",
+      "UNKNOWN"
+     ],
+     "calibration_quality": "APPROXIMATION",
+     "fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+     "note": "no status token is a measurement claim unless it is MEASURED and the record says so; UNKNOWN is always spelled out",
+     "report_status": "APPROXIMATION"
+    },
+    "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+    "calibration_source": "physics_provenance.calibration",
+    "calibration_state": "CALIBRATED"
+   },
+   "replay": {
+    "candidate_id": "case-7dee2536",
+    "metrics_schema": "crossover_metrics_v2",
+    "study_revision": "v2",
+    "calibration_id": "f38d4dac042ee704",
+    "plan_id": "c24e58f6bd759cb8",
+    "n_points": 930,
+    "n_freqs": 17,
+    "freqs": [
+     526.6,
+     577.1,
+     632.5,
+     693.1,
+     759.7,
+     832.6,
+     912.4,
+     1000.0,
+     1096.0,
+     1201.1,
+     1316.4,
+     1442.7,
+     1581.1,
+     1732.9,
+     1899.1,
+     2081.4,
+     2281.1
+    ],
+    "band_hz": [
+     526.6,
+     2281.1
+    ],
+    "comparison_band_hz": [
+     526.6,
+     1697.0562748477141
+    ],
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "gain_range_source": {
+     "gain_db_range": [
+      -30.0,
+      0.0
+     ],
+     "note": "gain range read from the spec's dsp block",
+     "spec": "examples\\systems\\two_way_80x50_700_research.yaml",
+     "spec_id": "two_way_80x50_700_pilot",
+     "xo_hz_range": [
+      700.0,
+      1300.0
+     ]
+    },
+    "order_grid": [
+     "LR4"
+    ],
+    "polarity_grid": [
+     1.0,
+     -1.0
+    ],
+    "delay_resolution": {
+     "argument": "a delay step is a phase step: 0.5 ms at 800 Hz is 144 deg, so a 3-value coarse delay grid is not a time alignment. The local refinement below is phase-resolved (0.02 ms) and is a diagnostic: it adds no grid points and never promotes a point into the admissible set",
+     "coarse_delays_ms": [
+      -0.5,
+      0.0,
+      0.5
+     ],
+     "coarse_step_ms": 0.5,
+     "coarse_step_phase_deg": {
+      "1000": 180.0,
+      "1200": 216.0,
+      "700": 126.0,
+      "800": 144.0,
+      "900": 162.0
+     },
+     "fine_step_ms": 0.02,
+     "phase_deg_per_ms": {
+      "1000": 360.0,
+      "1200": 432.0,
+      "700": 252.0,
+      "800": 288.0,
+      "900": 324.0
+     },
+     "refined": true
+    },
+    "comparison_point": {
+     "fc_hz": 1000.0,
+     "gain_db_horn": -19.0,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "mean_level_offset_db": 19.320515335462854,
+     "measured": {
+      "acoustic_slopes": {
+       "highpass": {
+        "detail": "window 500-1000 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+        "n_samples": 8,
+        "reason": "SLOPE_WINDOW_EDGE",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         500.0,
+         1000.0
+        ]
+       },
+       "highpass_db_oct": null,
+       "label": "SUM_TILT",
+       "lowpass": {
+        "detail": "window contains null-masked stored sample(s) [1899.1] Hz; a stored dip would be fitted as a slope",
+        "n_samples": 8,
+        "reason": "SLOPE_WINDOW_NULL",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         1000.0,
+         2000.0
+        ]
+       },
+       "lowpass_db_oct": null,
+       "meaning": "TOTAL_RESPONSE_TILT",
+       "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+       "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+       "status": "UNAVAILABLE",
+       "superseded_by": "branch_slopes"
+      },
+      "directivity_step_abs_db": 2.4290480087537603,
+      "eq_max_boost_db": 11.954249858972872,
+      "null_flag": "SCREEN_ONLY",
+      "seat_variation_db": 13.418349298273412,
+      "vertical_cancel_p90_db": 0.39525181891875066,
+      "vertical_cancel_worst_db": 0.6569511976249487,
+      "xo_ripple_db": 18.040695976649854,
+      "xo_ripple_raw_db": 18.040695976649854
+     },
+     "per_case_channel_level_offset_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+      "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+      "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516,
+      "20261201T061344Z-assembly-56560-6db07e17": 21.672119651957424
+     },
+     "per_case_ripple_optimal_gain_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+      "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+      "20261201T054239Z-assembly-64500-dedea434": -8.0,
+      "20261201T061344Z-assembly-56560-6db07e17": -22.5
+     },
+     "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+     "polarity_woofer": 1.0,
+     "present_on_grid": true,
+     "relative_delay_ms": 0.0,
+     "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+    },
+    "stored_nulls": [
+     {
+      "bracket_hz": [
+       577.1,
+       693.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 15.289733615442032,
+      "freq_hz": 632.5,
+      "local_dip_db": 18.37393198954189,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     },
+     {
+      "bracket_hz": [
+       1899.1,
+       2281.1
+      ],
+      "channel": "vented/voltage",
+      "depth_below_band_median_db": 27.230742539713866,
+      "freq_hz": 2081.4,
+      "local_dip_db": 17.839216321466452,
+      "note": "bracketed stored sample; its true depth/position are not resolved by this grid and are never interpolated",
+      "resolved": false
+     }
+    ],
+    "external_null_findings": [
+     {
+      "action": "reported as a bracketed location; no interpolation, no null shaping",
+      "bracket_hz": [
+       1000.0,
+       1096.0
+      ],
+      "freq_near_hz": 1077.0,
+      "in_study_band": true,
+      "resolved_by_this_grid": false,
+      "source": "parent read-only finding 2026-11-30 (November 22 study)"
+     }
+    ],
+    "quality_tokens": [
+     "APPROXIMATION"
+    ],
+    "admission_tokens": [
+     "COMMON_BAND_GAP_UNRESOLVED",
+     "COMMON_BAND_TOO_SPARSE",
+     "DELAY_EDGE_PINNED",
+     "DIRECTIVITY_NO_OFF_AXIS_WINDOW",
+     "DIRECTIVITY_ON_AXIS_NULL",
+     "GAIN_EDGE_PINNED",
+     "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "RAW_RIPPLE_UNAVAILABLE",
+     "SLOPE_WINDOW_EDGE",
+     "SLOPE_WINDOW_NULL",
+     "SLOPE_WINDOW_SPARSE",
+     "XO_WINDOW_GAP_UNRESOLVED",
+     "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+     "XO_WINDOW_OUTSIDE_BAND",
+     "XO_WINDOW_SKIRT_UNRESOLVED",
+     "XO_WINDOW_TOO_SPARSE"
+    ],
+    "admission_min_window_samples": 5,
+    "admission_max_gap_oct": 0.3333333333333333,
+    "best_point": null,
+    "admissible_rows": [],
+    "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+    "gain_edge": {
+     "at_declared_range_edge": false,
+     "balance_gain_at_that_fc_db": -20.79640994104693,
+     "channel_level_offset_at_that_fc_db": 20.79640994104693,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "metric": "xo_ripple_raw_db",
+     "min_ripple_db": 1.4088864986107836,
+     "min_ripple_gain_db_horn": -19.0,
+     "min_ripple_masked_db": 1.4088864986107836,
+     "min_ripple_point_id": "xo1200|LR4|pos|g-19.00|d-0.500",
+     "pinned": false,
+     "ripple_optimal_gain_at_that_fc_db": -19.5,
+     "token": null,
+     "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+    },
+    "constraints": {
+     "comparison_band_hz": [
+      526.6,
+      1697.0562748477141
+     ],
+     "note": "Pareto membership is a metrics statement; admissibility additionally requires the raw ripple cap and a resolved interior grid",
+     "require_crossover_physics": "not FAIL: vertical/oblique null",
+     "require_interior_delay": "relative_delay_ms strictly inside the scanned delay grid",
+     "require_interior_gain": "gain_db_horn strictly inside DspRanges.gain_db_range",
+     "require_metrics_admissible": ">= 5 raw samples in the XO window, >= 2 per skirt, a sample within 0.167 oct of fc, no gap > 0.3333 oct",
+     "xo_ripple_db_max": 1.0,
+     "xo_ripple_metric": "common_band_ripple_raw_db (RAW; the masked value is a diagnostic and never an admission criterion)"
+    },
+    "validity_supersedes": {
+     "historic_file_rewritten": false,
+     "metrics_schema_from": "crossover_metrics_v1 (implicit in the v1 report)",
+     "metrics_schema_to": "crossover_metrics_v2",
+     "reason": "adversarial scientific correction 2026-12-01 (P0-1..P0-10): raw sampled ripple is primary and the null-masked value is a diagnostic; acoustic HP/LP are the FILTERED BRANCH slopes and the summed tilt is separate; directivity uses the normalized angular response D(theta,f)=20log10(|P(theta,f)|/|P(ref,f)|); seat variation is per-frequency; EQ demand is uncapped vs feasible; admissibility requires raw sample coverage on a fixed comparison band; the null-detector sign/worst selection is audited; missing objectives mark a POINT incomplete instead of dropping the axis; the grid scans both polarities and refines the delay locally. The v1 numbers are not retracted as arithmetic - they are reinterpreted, so the v1 file is kept byte-identical and this revision supersedes it.",
+     "study_revision": "v2",
+     "superseded_file": "crossover_study_case-7dee2536.json",
+     "superseded_markdown": "crossover_study_case-7dee2536.md"
+    },
+    "report_status": {
+     "allowed_status_tokens": [
+      "SCREEN",
+      "INSTALLED_PROXY",
+      "DRIVER_INFORMED",
+      "MEASURED",
+      "UNKNOWN"
+     ],
+     "calibration_quality": "APPROXIMATION",
+     "fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+     "note": "no status token is a measurement claim unless it is MEASURED and the record says so; UNKNOWN is always spelled out",
+     "report_status": "APPROXIMATION"
+    },
+    "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+    "calibration_source": "physics_provenance.calibration",
+    "calibration_state": "CALIBRATED"
+   },
+   "summary_diffs": [
+    [
+     "/comparison_point/mean_level_offset_db",
+     18.53664722996466,
+     19.320515335462854
+    ],
+    [
+     "/comparison_point/per_case_channel_level_offset_db/20261201T061344Z-assembly-56560-6db07e17",
+     "<absent>",
+     21.672119651957424
+    ],
+    [
+     "/comparison_point/per_case_ripple_optimal_gain_db/20261201T061344Z-assembly-56560-6db07e17",
+     "<absent>",
+     -22.5
+    ]
+   ],
+   "point_sets_equal": true,
+   "n_points_equal": true,
+   "point_field_value_mismatches": 0,
+   "max_abs_diff": 0.0,
+   "worst_diff": null,
+   "differing_fields": {},
+   "stored_keynum": {
+    "min_ripple_point_id": "xo1200|LR4|pos|g-19.00|d-0.500",
+    "found": true,
+    "raw": 1.4088864986107836,
+    "masked": 1.4088864986107836,
+    "common_band_raw": 17.605961607410034,
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window contains null-masked stored sample(s) [632.5, 693.1] Hz; a stored dip would be fitted as a slope",
+      "label": "SIMULATED",
+      "n_samples": 7,
+      "reason": "SLOPE_WINDOW_NULL",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       600.0,
+       1200.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window contains null-masked stored sample(s) [632.5, 693.1] Hz; a stored dip would be fitted as a slope",
+      "label": "SIMULATED",
+      "n_samples": 7,
+      "reason": "SLOPE_WINDOW_NULL",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       600.0,
+       1200.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "detail": "window 1200-2400 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       1200.0,
+       2400.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": null,
+     "woofer_lowpass": {
+      "detail": "window 1200-2400 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       1200.0,
+       2400.0
+      ]
+     },
+     "woofer_lowpass_db_oct": null
+    },
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window contains null-masked stored sample(s) [632.5, 693.1] Hz; a stored dip would be fitted as a slope",
+      "n_samples": 7,
+      "reason": "SLOPE_WINDOW_NULL",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       600.0,
+       1200.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "detail": "window 1200-2400 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 8,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       1200.0,
+       2400.0
+      ]
+     },
+     "lowpass_db_oct": null,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "directivity_transition_db": -3.302295545669345,
+    "seat_variation_db": 14.95380093740307,
+    "eq_uncapped": 0.5989057387186882,
+    "eq_feasible": 0.5989057387186882,
+    "admissibility": {
+     "claim": null,
+     "common_band": {
+      "band_hz": [
+       526.6,
+       1697.0562748477141
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.9395199242918117,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13236630279750727,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 4,
+      "n_below_fc": 9,
+      "n_samples": 13,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.0013218646920164514,
+      "samples_hz": [
+       526.6,
+       577.1,
+       632.5,
+       693.1,
+       759.7,
+       832.6,
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1,
+       1316.4,
+       1442.7,
+       1581.1
+      ],
+      "span_oct": 1.6882549793371804
+     },
+     "fc_hz": 1200.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "ADMISSIBLE",
+     "strong_claim_refused": false,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [],
+     "xo_window": {
+      "band_hz": [
+       848.5281374238571,
+       1697.0562748477141
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.7931902651060678,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13226164823731246,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 4,
+      "n_below_fc": 3,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.0013218646920164514,
+      "samples_hz": [
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1,
+       1316.4,
+       1442.7,
+       1581.1
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      848.5281374238571,
+      1697.0562748477141
+     ],
+     "detail": "on-axis smooth (ripple 1.409 dB) but v+30 dips 10.498 dB > 6.000 dB below its own band mean in the crossover band",
+     "dips": {
+      "h+30": 1.0402591414462403,
+      "h-30": 1.0409977014863232,
+      "v+30": 10.498000898961836,
+      "v-30": 1.965261382860377
+     },
+     "dips_db": {
+      "h+30": 1.0402591414462403,
+      "h-30": 1.0409977014863232,
+      "v+30": 10.498000898961836,
+      "v-30": 1.965261382860377
+     },
+     "minimum_samples": 5,
+     "n_samples": 7,
+     "on_axis_ripple_db": 1.4088864986107836,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": false,
+     "status": "FAIL: vertical/oblique null",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "worst_dip_db": 10.498000898961836,
+     "worst_direction": "v+30",
+     "worst_drop_db": 10.498000898961836,
+     "worst_freq_hz": 1201.1
+    },
+    "n_raw_samples_window": null
+   },
+   "replay_keynum": {
+    "min_ripple_point_id": "xo1200|LR4|pos|g-19.00|d-0.500",
+    "found": true,
+    "raw": 1.4088864986107836,
+    "masked": 1.4088864986107836,
+    "common_band_raw": 17.605961607410034,
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window contains null-masked stored sample(s) [632.5, 693.1] Hz; a stored dip would be fitted as a slope",
+      "label": "SIMULATED",
+      "n_samples": 7,
+      "reason": "SLOPE_WINDOW_NULL",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       600.0,
+       1200.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window contains null-masked stored sample(s) [632.5, 693.1] Hz; a stored dip would be fitted as a slope",
+      "label": "SIMULATED",
+      "n_samples": 7,
+      "reason": "SLOPE_WINDOW_NULL",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       600.0,
+       1200.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "detail": "window 1200-2400 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       1200.0,
+       2400.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": null,
+     "woofer_lowpass": {
+      "detail": "window 1200-2400 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 8,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       1200.0,
+       2400.0
+      ]
+     },
+     "woofer_lowpass_db_oct": null
+    },
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window contains null-masked stored sample(s) [632.5, 693.1] Hz; a stored dip would be fitted as a slope",
+      "n_samples": 7,
+      "reason": "SLOPE_WINDOW_NULL",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       600.0,
+       1200.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "detail": "window 1200-2400 Hz is not inside the declared band [526.6, 2281.1] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 8,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       1200.0,
+       2400.0
+      ]
+     },
+     "lowpass_db_oct": null,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "directivity_transition_db": -3.302295545669345,
+    "seat_variation_db": 14.95380093740307,
+    "eq_uncapped": 0.5989057387186882,
+    "eq_feasible": 0.5989057387186882,
+    "admissibility": {
+     "claim": null,
+     "common_band": {
+      "band_hz": [
+       526.6,
+       1697.0562748477141
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.9395199242918117,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13236630279750727,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 4,
+      "n_below_fc": 9,
+      "n_samples": 13,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.0013218646920164514,
+      "samples_hz": [
+       526.6,
+       577.1,
+       632.5,
+       693.1,
+       759.7,
+       832.6,
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1,
+       1316.4,
+       1442.7,
+       1581.1
+      ],
+      "span_oct": 1.6882549793371804
+     },
+     "fc_hz": 1200.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "ADMISSIBLE",
+     "strong_claim_refused": false,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [],
+     "xo_window": {
+      "band_hz": [
+       848.5281374238571,
+       1697.0562748477141
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.7931902651060678,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.13226164823731246,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 4,
+      "n_below_fc": 3,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.0013218646920164514,
+      "samples_hz": [
+       912.4,
+       1000.0,
+       1096.0,
+       1201.1,
+       1316.4,
+       1442.7,
+       1581.1
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      848.5281374238571,
+      1697.0562748477141
+     ],
+     "detail": "on-axis smooth (ripple 1.409 dB) but v+30 dips 10.498 dB > 6.000 dB below its own band mean in the crossover band",
+     "dips": {
+      "h+30": 1.0402591414462403,
+      "h-30": 1.0409977014863232,
+      "v+30": 10.498000898961836,
+      "v-30": 1.965261382860377
+     },
+     "dips_db": {
+      "h+30": 1.0402591414462403,
+      "h-30": 1.0409977014863232,
+      "v+30": 10.498000898961836,
+      "v-30": 1.965261382860377
+     },
+     "minimum_samples": 5,
+     "n_samples": 7,
+     "on_axis_ripple_db": 1.4088864986107836,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": false,
+     "status": "FAIL: vertical/oblique null",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "worst_dip_db": 10.498000898961836,
+     "worst_direction": "v+30",
+     "worst_drop_db": 10.498000898961836,
+     "worst_freq_hz": 1201.1
+    },
+    "n_raw_samples_window": null
+   }
+  },
+  "dedea434": {
+   "case": "dedea434",
+   "stored_present": true,
+   "replay_present": true,
+   "stored": {
+    "candidate_id": "case-dedea434",
+    "metrics_schema": "crossover_metrics_v2",
+    "study_revision": "v2",
+    "calibration_id": "91c2ce39f6b528b8",
+    "plan_id": "e0a3e8bdf731c0ee",
+    "n_points": 930,
+    "n_freqs": 7,
+    "freqs": [
+     700.0,
+     1000.0,
+     1050.0,
+     1100.0,
+     1150.0,
+     1250.0,
+     1400.0
+    ],
+    "band_hz": [
+     700.0,
+     1400.0
+    ],
+    "comparison_band_hz": [
+     700.0,
+     1400.0
+    ],
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "gain_range_source": {
+     "gain_db_range": [
+      -30.0,
+      0.0
+     ],
+     "note": "gain range read from the spec's dsp block",
+     "spec": "examples\\systems\\two_way_80x50_700_research.yaml",
+     "spec_id": "two_way_80x50_700_pilot",
+     "xo_hz_range": [
+      700.0,
+      1300.0
+     ]
+    },
+    "order_grid": [
+     "LR4"
+    ],
+    "polarity_grid": [
+     1.0,
+     -1.0
+    ],
+    "delay_resolution": {
+     "argument": "a delay step is a phase step: 0.5 ms at 800 Hz is 144 deg, so a 3-value coarse delay grid is not a time alignment. The local refinement below is phase-resolved (0.02 ms) and is a diagnostic: it adds no grid points and never promotes a point into the admissible set",
+     "coarse_delays_ms": [
+      -0.5,
+      0.0,
+      0.5
+     ],
+     "coarse_step_ms": 0.5,
+     "coarse_step_phase_deg": {
+      "1000": 180.0,
+      "1200": 216.0,
+      "700": 126.0,
+      "800": 144.0,
+      "900": 162.0
+     },
+     "fine_step_ms": 0.02,
+     "phase_deg_per_ms": {
+      "1000": 360.0,
+      "1200": 432.0,
+      "700": 252.0,
+      "800": 288.0,
+      "900": 324.0
+     },
+     "refined": false
+    },
+    "comparison_point": {
+     "fc_hz": 1000.0,
+     "gain_db_horn": -19.0,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "mean_level_offset_db": 18.53664722996466,
+     "measured": {
+      "acoustic_slopes": {
+       "highpass": {
+        "detail": "window 500-1000 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+        "n_samples": 2,
+        "reason": "SLOPE_WINDOW_EDGE",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         500.0,
+         1000.0
+        ]
+       },
+       "highpass_db_oct": null,
+       "label": "SUM_TILT",
+       "lowpass": {
+        "detail": "window 1000-2000 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+        "n_samples": 6,
+        "reason": "SLOPE_WINDOW_EDGE",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         1000.0,
+         2000.0
+        ]
+       },
+       "lowpass_db_oct": null,
+       "meaning": "TOTAL_RESPONSE_TILT",
+       "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+       "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+       "status": "UNAVAILABLE",
+       "superseded_by": "branch_slopes"
+      },
+      "directivity_step_abs_db": 1.4584377607869201,
+      "eq_max_boost_db": 3.1724754006220977,
+      "null_flag": "SCREEN_ONLY",
+      "seat_variation_db": 7.449899010138186,
+      "vertical_cancel_p90_db": 0.0,
+      "vertical_cancel_worst_db": 0.0,
+      "xo_ripple_db": 13.552455975413945,
+      "xo_ripple_raw_db": 13.552455975413945
+     },
+     "per_case_channel_level_offset_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+      "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+      "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516
+     },
+     "per_case_ripple_optimal_gain_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+      "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+      "20261201T054239Z-assembly-64500-dedea434": -8.0
+     },
+     "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+     "polarity_woofer": 1.0,
+     "present_on_grid": true,
+     "relative_delay_ms": 0.0,
+     "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+    },
+    "stored_nulls": [],
+    "external_null_findings": [
+     {
+      "action": "reported as a bracketed location; no interpolation, no null shaping",
+      "bracket_hz": [
+       1000.0,
+       1096.0
+      ],
+      "freq_near_hz": 1077.0,
+      "in_study_band": true,
+      "resolved_by_this_grid": false,
+      "source": "parent read-only finding 2026-11-30 (November 22 study)"
+     }
+    ],
+    "quality_tokens": [
+     "APPROXIMATION"
+    ],
+    "admission_tokens": [
+     "COMMON_BAND_GAP_UNRESOLVED",
+     "COMMON_BAND_TOO_SPARSE",
+     "DELAY_EDGE_PINNED",
+     "DIRECTIVITY_NO_OFF_AXIS_WINDOW",
+     "DIRECTIVITY_ON_AXIS_NULL",
+     "GAIN_EDGE_PINNED",
+     "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "RAW_RIPPLE_UNAVAILABLE",
+     "SLOPE_WINDOW_EDGE",
+     "SLOPE_WINDOW_NULL",
+     "SLOPE_WINDOW_SPARSE",
+     "XO_WINDOW_GAP_UNRESOLVED",
+     "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+     "XO_WINDOW_OUTSIDE_BAND",
+     "XO_WINDOW_SKIRT_UNRESOLVED",
+     "XO_WINDOW_TOO_SPARSE"
+    ],
+    "admission_min_window_samples": 5,
+    "admission_max_gap_oct": 0.3333333333333333,
+    "best_point": null,
+    "admissible_rows": [],
+    "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+    "gain_edge": {
+     "at_declared_range_edge": false,
+     "balance_gain_at_that_fc_db": -20.524010982855707,
+     "channel_level_offset_at_that_fc_db": 20.524010982855707,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "metric": "xo_ripple_raw_db",
+     "min_ripple_db": 0.7323244054109637,
+     "min_ripple_gain_db_horn": -16.0,
+     "min_ripple_masked_db": 0.7323244054109637,
+     "min_ripple_point_id": "xo800|LR4|pos|g-16.00|d+0.000",
+     "pinned": false,
+     "ripple_optimal_gain_at_that_fc_db": -16.0,
+     "token": null,
+     "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+    },
+    "constraints": {
+     "comparison_band_hz": [
+      700.0,
+      1400.0
+     ],
+     "note": "Pareto membership is a metrics statement; admissibility additionally requires the raw ripple cap and a resolved interior grid",
+     "require_crossover_physics": "not FAIL: vertical/oblique null",
+     "require_interior_delay": "relative_delay_ms strictly inside the scanned delay grid",
+     "require_interior_gain": "gain_db_horn strictly inside DspRanges.gain_db_range",
+     "require_metrics_admissible": ">= 5 raw samples in the XO window, >= 2 per skirt, a sample within 0.167 oct of fc, no gap > 0.3333 oct",
+     "xo_ripple_db_max": 1.0,
+     "xo_ripple_metric": "common_band_ripple_raw_db (RAW; the masked value is a diagnostic and never an admission criterion)"
+    },
+    "validity_supersedes": {
+     "historic_file_rewritten": false,
+     "metrics_schema_from": "crossover_metrics_v1 (implicit in the v1 report)",
+     "metrics_schema_to": "crossover_metrics_v2",
+     "reason": "adversarial scientific correction 2026-12-01 (P0-1..P0-10): raw sampled ripple is primary and the null-masked value is a diagnostic; acoustic HP/LP are the FILTERED BRANCH slopes and the summed tilt is separate; directivity uses the normalized angular response D(theta,f)=20log10(|P(theta,f)|/|P(ref,f)|); seat variation is per-frequency; EQ demand is uncapped vs feasible; admissibility requires raw sample coverage on a fixed comparison band; the null-detector sign/worst selection is audited; missing objectives mark a POINT incomplete instead of dropping the axis; the grid scans both polarities and refines the delay locally. The v1 numbers are not retracted as arithmetic - they are reinterpreted, so the v1 file is kept byte-identical and this revision supersedes it.",
+     "study_revision": "v2",
+     "superseded_file": "crossover_study_case-dedea434.json",
+     "superseded_markdown": "crossover_study_case-dedea434.md"
+    },
+    "report_status": {
+     "allowed_status_tokens": [
+      "SCREEN",
+      "INSTALLED_PROXY",
+      "DRIVER_INFORMED",
+      "MEASURED",
+      "UNKNOWN"
+     ],
+     "calibration_quality": "APPROXIMATION",
+     "fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+     "note": "no status token is a measurement claim unless it is MEASURED and the record says so; UNKNOWN is always spelled out",
+     "report_status": "APPROXIMATION"
+    },
+    "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+    "calibration_source": "physics_provenance.calibration",
+    "calibration_state": "CALIBRATED"
+   },
+   "replay": {
+    "candidate_id": "case-dedea434",
+    "metrics_schema": "crossover_metrics_v2",
+    "study_revision": "v2",
+    "calibration_id": "91c2ce39f6b528b8",
+    "plan_id": "e0a3e8bdf731c0ee",
+    "n_points": 930,
+    "n_freqs": 7,
+    "freqs": [
+     700.0,
+     1000.0,
+     1050.0,
+     1100.0,
+     1150.0,
+     1250.0,
+     1400.0
+    ],
+    "band_hz": [
+     700.0,
+     1400.0
+    ],
+    "comparison_band_hz": [
+     700.0,
+     1400.0
+    ],
+    "gain_range_db": [
+     -30.0,
+     0.0
+    ],
+    "gain_range_source": {
+     "gain_db_range": [
+      -30.0,
+      0.0
+     ],
+     "note": "gain range read from the spec's dsp block",
+     "spec": "examples\\systems\\two_way_80x50_700_research.yaml",
+     "spec_id": "two_way_80x50_700_pilot",
+     "xo_hz_range": [
+      700.0,
+      1300.0
+     ]
+    },
+    "order_grid": [
+     "LR4"
+    ],
+    "polarity_grid": [
+     1.0,
+     -1.0
+    ],
+    "delay_resolution": {
+     "argument": "a delay step is a phase step: 0.5 ms at 800 Hz is 144 deg, so a 3-value coarse delay grid is not a time alignment. The local refinement below is phase-resolved (0.02 ms) and is a diagnostic: it adds no grid points and never promotes a point into the admissible set",
+     "coarse_delays_ms": [
+      -0.5,
+      0.0,
+      0.5
+     ],
+     "coarse_step_ms": 0.5,
+     "coarse_step_phase_deg": {
+      "1000": 180.0,
+      "1200": 216.0,
+      "700": 126.0,
+      "800": 144.0,
+      "900": 162.0
+     },
+     "fine_step_ms": 0.02,
+     "phase_deg_per_ms": {
+      "1000": 360.0,
+      "1200": 432.0,
+      "700": 252.0,
+      "800": 288.0,
+      "900": 324.0
+     },
+     "refined": false
+    },
+    "comparison_point": {
+     "fc_hz": 1000.0,
+     "gain_db_horn": -19.0,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "mean_level_offset_db": 19.320515335462854,
+     "measured": {
+      "acoustic_slopes": {
+       "highpass": {
+        "detail": "window 500-1000 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+        "n_samples": 2,
+        "reason": "SLOPE_WINDOW_EDGE",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         500.0,
+         1000.0
+        ]
+       },
+       "highpass_db_oct": null,
+       "label": "SUM_TILT",
+       "lowpass": {
+        "detail": "window 1000-2000 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+        "n_samples": 6,
+        "reason": "SLOPE_WINDOW_EDGE",
+        "slope_db_oct": null,
+        "status": "UNAVAILABLE",
+        "window_hz": [
+         1000.0,
+         2000.0
+        ]
+       },
+       "lowpass_db_oct": null,
+       "meaning": "TOTAL_RESPONSE_TILT",
+       "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+       "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+       "status": "UNAVAILABLE",
+       "superseded_by": "branch_slopes"
+      },
+      "directivity_step_abs_db": 1.4584377607869201,
+      "eq_max_boost_db": 3.1724754006220977,
+      "null_flag": "SCREEN_ONLY",
+      "seat_variation_db": 7.449899010138186,
+      "vertical_cancel_p90_db": 0.0,
+      "vertical_cancel_worst_db": 0.0,
+      "xo_ripple_db": 13.552455975413945,
+      "xo_ripple_raw_db": 13.552455975413945
+     },
+     "per_case_channel_level_offset_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": 17.295554894688582,
+      "20261122T212630Z-assembly-36576-7dee2536": 19.068523537796892,
+      "20261201T054239Z-assembly-64500-dedea434": 19.245863257408516,
+      "20261201T061344Z-assembly-56560-6db07e17": 21.672119651957424
+     },
+     "per_case_ripple_optimal_gain_db": {
+      "20261122T212531Z-assembly-21700-98b4310e": -14.5,
+      "20261122T212630Z-assembly-36576-7dee2536": -20.5,
+      "20261201T054239Z-assembly-64500-dedea434": -8.0,
+      "20261201T061344Z-assembly-56560-6db07e17": -22.5
+     },
+     "point_id": "xo1000|LR4|pos|g-19.00|d+0.000",
+     "polarity_woofer": 1.0,
+     "present_on_grid": true,
+     "relative_delay_ms": 0.0,
+     "why": "one declared level/delay for both installs: minus the mean measured 1000 Hz channel level offset (the comparable quantity), rounded to 1 dB and clamped into DspRanges.gain_db_range, with 0 ms delay and normal polarity. It is not optimal for either install, so the install-to-install difference is the placement, not an optimum contest."
+    },
+    "stored_nulls": [],
+    "external_null_findings": [
+     {
+      "action": "reported as a bracketed location; no interpolation, no null shaping",
+      "bracket_hz": [
+       1000.0,
+       1096.0
+      ],
+      "freq_near_hz": 1077.0,
+      "in_study_band": true,
+      "resolved_by_this_grid": false,
+      "source": "parent read-only finding 2026-11-30 (November 22 study)"
+     }
+    ],
+    "quality_tokens": [
+     "APPROXIMATION"
+    ],
+    "admission_tokens": [
+     "COMMON_BAND_GAP_UNRESOLVED",
+     "COMMON_BAND_TOO_SPARSE",
+     "DELAY_EDGE_PINNED",
+     "DIRECTIVITY_NO_OFF_AXIS_WINDOW",
+     "DIRECTIVITY_ON_AXIS_NULL",
+     "GAIN_EDGE_PINNED",
+     "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "RAW_RIPPLE_UNAVAILABLE",
+     "SLOPE_WINDOW_EDGE",
+     "SLOPE_WINDOW_NULL",
+     "SLOPE_WINDOW_SPARSE",
+     "XO_WINDOW_GAP_UNRESOLVED",
+     "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+     "XO_WINDOW_OUTSIDE_BAND",
+     "XO_WINDOW_SKIRT_UNRESOLVED",
+     "XO_WINDOW_TOO_SPARSE"
+    ],
+    "admission_min_window_samples": 5,
+    "admission_max_gap_oct": 0.3333333333333333,
+    "best_point": null,
+    "admissible_rows": [],
+    "best_status": "no point meets the raw-ripple admission cap on a resolved grid; the min-raw-ripple row is still reported in gain_edge",
+    "gain_edge": {
+     "at_declared_range_edge": false,
+     "balance_gain_at_that_fc_db": -20.524010982855707,
+     "channel_level_offset_at_that_fc_db": 20.524010982855707,
+     "gain_range_db": [
+      -30.0,
+      0.0
+     ],
+     "metric": "xo_ripple_raw_db",
+     "min_ripple_db": 0.7323244054109637,
+     "min_ripple_gain_db_horn": -16.0,
+     "min_ripple_masked_db": 0.7323244054109637,
+     "min_ripple_point_id": "xo800|LR4|pos|g-16.00|d+0.000",
+     "pinned": false,
+     "ripple_optimal_gain_at_that_fc_db": -16.0,
+     "token": null,
+     "why": "the lowest-raw-ripple scanned gain is interior to DspRanges.gain_db_range"
+    },
+    "constraints": {
+     "comparison_band_hz": [
+      700.0,
+      1400.0
+     ],
+     "note": "Pareto membership is a metrics statement; admissibility additionally requires the raw ripple cap and a resolved interior grid",
+     "require_crossover_physics": "not FAIL: vertical/oblique null",
+     "require_interior_delay": "relative_delay_ms strictly inside the scanned delay grid",
+     "require_interior_gain": "gain_db_horn strictly inside DspRanges.gain_db_range",
+     "require_metrics_admissible": ">= 5 raw samples in the XO window, >= 2 per skirt, a sample within 0.167 oct of fc, no gap > 0.3333 oct",
+     "xo_ripple_db_max": 1.0,
+     "xo_ripple_metric": "common_band_ripple_raw_db (RAW; the masked value is a diagnostic and never an admission criterion)"
+    },
+    "validity_supersedes": {
+     "historic_file_rewritten": false,
+     "metrics_schema_from": "crossover_metrics_v1 (implicit in the v1 report)",
+     "metrics_schema_to": "crossover_metrics_v2",
+     "reason": "adversarial scientific correction 2026-12-01 (P0-1..P0-10): raw sampled ripple is primary and the null-masked value is a diagnostic; acoustic HP/LP are the FILTERED BRANCH slopes and the summed tilt is separate; directivity uses the normalized angular response D(theta,f)=20log10(|P(theta,f)|/|P(ref,f)|); seat variation is per-frequency; EQ demand is uncapped vs feasible; admissibility requires raw sample coverage on a fixed comparison band; the null-detector sign/worst selection is audited; missing objectives mark a POINT incomplete instead of dropping the axis; the grid scans both polarities and refines the delay locally. The v1 numbers are not retracted as arithmetic - they are reinterpreted, so the v1 file is kept byte-identical and this revision supersedes it.",
+     "study_revision": "v2",
+     "superseded_file": "crossover_study_case-dedea434.json",
+     "superseded_markdown": "crossover_study_case-dedea434.md"
+    },
+    "report_status": {
+     "allowed_status_tokens": [
+      "SCREEN",
+      "INSTALLED_PROXY",
+      "DRIVER_INFORMED",
+      "MEASURED",
+      "UNKNOWN"
+     ],
+     "calibration_quality": "APPROXIMATION",
+     "fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+     "note": "no status token is a measurement claim unless it is MEASURED and the record says so; UNKNOWN is always spelled out",
+     "report_status": "APPROXIMATION"
+    },
+    "model_fidelity": "COUPLED_VENTED_FEM_BEM_LEM",
+    "calibration_source": "physics_provenance.calibration",
+    "calibration_state": "CALIBRATED"
+   },
+   "summary_diffs": [
+    [
+     "/comparison_point/mean_level_offset_db",
+     18.53664722996466,
+     19.320515335462854
+    ],
+    [
+     "/comparison_point/per_case_channel_level_offset_db/20261201T061344Z-assembly-56560-6db07e17",
+     "<absent>",
+     21.672119651957424
+    ],
+    [
+     "/comparison_point/per_case_ripple_optimal_gain_db/20261201T061344Z-assembly-56560-6db07e17",
+     "<absent>",
+     -22.5
+    ]
+   ],
+   "point_sets_equal": true,
+   "n_points_equal": true,
+   "point_field_value_mismatches": 0,
+   "max_abs_diff": 0.0,
+   "worst_diff": null,
+   "differing_fields": {},
+   "stored_keynum": {
+    "min_ripple_point_id": "xo800|LR4|pos|g-16.00|d+0.000",
+    "found": true,
+    "raw": 0.7323244054109637,
+    "masked": 0.7323244054109637,
+    "common_band_raw": 6.448818626998925,
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": null,
+     "woofer_lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "woofer_lowpass_db_oct": null
+    },
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "lowpass_db_oct": null,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "directivity_transition_db": null,
+    "seat_variation_db": 8.39305415685214,
+    "eq_uncapped": 1.340026761373931,
+    "eq_feasible": 1.340026761373931,
+    "admissibility": {
+     "claim": "no crossover optimum, no best point and no admission claim from this grid; the raw sample lists above are the evidence",
+     "common_band": {
+      "band_hz": [
+       700.0,
+       1400.0
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.485426827170242,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.514573172829758,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 6,
+      "n_below_fc": 1,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.19264507794239588,
+      "samples_hz": [
+       700.0,
+       1000.0,
+       1050.0,
+       1100.0,
+       1150.0,
+       1250.0,
+       1400.0
+      ],
+      "span_oct": 1.0
+     },
+     "fc_hz": 800.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "REFUSED",
+     "strong_claim_refused": true,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [
+      "XO_WINDOW_OUTSIDE_BAND",
+      "XO_WINDOW_TOO_SPARSE",
+      "XO_WINDOW_SKIRT_UNRESOLVED",
+      "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+      "XO_WINDOW_GAP_UNRESOLVED",
+      "COMMON_BAND_GAP_UNRESOLVED",
+      "NULL_DETECTOR_SPARSE_IN_WINDOW"
+     ],
+     "xo_window": {
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.1375035237499347,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.514573172829758,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 3,
+      "n_below_fc": 1,
+      "n_samples": 4,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.19264507794239588,
+      "samples_hz": [
+       700.0,
+       1000.0,
+       1050.0,
+       1100.0
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      565.685424949238,
+      1131.370849898476
+     ],
+     "detail": "only 4 stored sample(s) inside the crossover band [565.685, 1131.37] Hz (minimum 5); a sparse window can neither show nor exclude a narrow null",
+     "dips": {},
+     "dips_db": {},
+     "minimum_samples": 5,
+     "n_samples": 4,
+     "on_axis_ripple_db": null,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": true,
+     "status": "SCREEN_ONLY",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "token": "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "worst_dip_db": 0.0,
+     "worst_direction": null,
+     "worst_drop_db": 0.0,
+     "worst_freq_hz": null
+    },
+    "n_raw_samples_window": null
+   },
+   "replay_keynum": {
+    "min_ripple_point_id": "xo800|LR4|pos|g-16.00|d+0.000",
+    "found": true,
+    "raw": 0.7323244054109637,
+    "masked": 0.7323244054109637,
+    "common_band_raw": 6.448818626998925,
+    "branch_slopes": {
+     "horn_highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "horn_highpass_db_oct": null,
+     "is_measurement": false,
+     "label": "SIMULATED",
+     "method": "least squares of dB vs log2(f) on the stored samples of the FILTERED horn branch (fc/2..fc) and the FILTERED woofer branch (fc..2fc); the summed tilt over the same windows is reported beside it",
+     "note": "branch magnitudes from the same CPU recombination as the sum; SIMULATED, not measured acoustics",
+     "status": "UNAVAILABLE",
+     "sum_tilt_highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "sum_tilt_highpass_db_oct": null,
+     "sum_tilt_lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "sum_tilt_lowpass_db_oct": null,
+     "woofer_lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "label": "SIMULATED",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "woofer_lowpass_db_oct": null
+    },
+    "acoustic_slopes": {
+     "highpass": {
+      "detail": "window 400-800 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 1,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       400.0,
+       800.0
+      ]
+     },
+     "highpass_db_oct": null,
+     "label": "SUM_TILT",
+     "lowpass": {
+      "detail": "window 800-1600 Hz is not inside the declared band [700, 1400] Hz; a band-limited fit is not a skirt slope",
+      "n_samples": 6,
+      "reason": "SLOPE_WINDOW_EDGE",
+      "slope_db_oct": null,
+      "status": "UNAVAILABLE",
+      "window_hz": [
+       800.0,
+       1600.0
+      ]
+     },
+     "lowpass_db_oct": null,
+     "meaning": "TOTAL_RESPONSE_TILT",
+     "method": "least squares of dB vs log2(f) on the stored samples inside fc/2..fc and fc..2fc; refused when the window touches the band edge, contains a stored null, or is too sparse",
+     "note": "slope of the summed on-axis response, NOT a filtered branch: a flat allpass sum reports 0 dB/oct. Read branch_slopes for the acoustic HP/LP",
+     "status": "UNAVAILABLE",
+     "superseded_by": "branch_slopes"
+    },
+    "directivity_transition_db": null,
+    "seat_variation_db": 8.39305415685214,
+    "eq_uncapped": 1.340026761373931,
+    "eq_feasible": 1.340026761373931,
+    "admissibility": {
+     "claim": "no crossover optimum, no best point and no admission claim from this grid; the raw sample lists above are the evidence",
+     "common_band": {
+      "band_hz": [
+       700.0,
+       1400.0
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.485426827170242,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.514573172829758,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 6,
+      "n_below_fc": 1,
+      "n_samples": 7,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.19264507794239588,
+      "samples_hz": [
+       700.0,
+       1000.0,
+       1050.0,
+       1100.0,
+       1150.0,
+       1250.0,
+       1400.0
+      ],
+      "span_oct": 1.0
+     },
+     "fc_hz": 800.0,
+     "masked_is_not_an_admission_criterion": true,
+     "primary_metric": "xo_ripple.raw_db",
+     "status": "REFUSED",
+     "strong_claim_refused": true,
+     "thresholds": {
+      "max_gap_oct": 0.3333333333333333,
+      "min_side_samples": 2,
+      "min_window_samples": 5,
+      "near_fc_oct": 0.16666666666666666
+     },
+     "tokens": [
+      "XO_WINDOW_OUTSIDE_BAND",
+      "XO_WINDOW_TOO_SPARSE",
+      "XO_WINDOW_SKIRT_UNRESOLVED",
+      "XO_WINDOW_NO_SAMPLE_NEAR_FC",
+      "XO_WINDOW_GAP_UNRESOLVED",
+      "COMMON_BAND_GAP_UNRESOLVED",
+      "NULL_DETECTOR_SPARSE_IN_WINDOW"
+     ],
+     "xo_window": {
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "coverage_definition": "fraction of the window's octave span bracketed by stored samples at most 0.3333 octave apart; edge margins are not counted (conservative)",
+      "coverage_fraction": 0.1375035237499347,
+      "max_gap_limit_oct": 0.3333333333333333,
+      "max_gap_oct": 0.514573172829758,
+      "minimum_samples": 5,
+      "minimum_side_samples": 2,
+      "n_above_fc": 3,
+      "n_below_fc": 1,
+      "n_samples": 4,
+      "near_fc_oct": 0.16666666666666666,
+      "nearest_sample_oct": 0.19264507794239588,
+      "samples_hz": [
+       700.0,
+       1000.0,
+       1050.0,
+       1100.0
+      ],
+      "span_oct": 1.0
+     }
+    },
+    "null_flag": {
+     "axis": "crossover_physics",
+     "band_hz": [
+      565.685424949238,
+      1131.370849898476
+     ],
+     "detail": "only 4 stored sample(s) inside the crossover band [565.685, 1131.37] Hz (minimum 5); a sparse window can neither show nor exclude a narrow null",
+     "dips": {},
+     "dips_db": {},
+     "minimum_samples": 5,
+     "n_samples": 4,
+     "on_axis_ripple_db": null,
+     "proves_absence": false,
+     "reference": "per-direction crossover-band mean (removes a constant coverage offset)",
+     "sign_convention": "positive dB = dip below that direction's own crossover-band mean; worst = max(dip), so a deeper null has a larger value",
+     "smoothness_db": 3.0,
+     "sparse": true,
+     "status": "SCREEN_ONLY",
+     "supersedes": "v1 score.flag_off_axis_cancellation sign/selection; recorded case-dedea434 listed the shallower v-30 as worst",
+     "threshold_db": 6.0,
+     "token": "NULL_DETECTOR_SPARSE_IN_WINDOW",
+     "worst_dip_db": 0.0,
+     "worst_direction": null,
+     "worst_drop_db": 0.0,
+     "worst_freq_hz": null
+    },
+    "n_raw_samples_window": null
+   }
+  },
+  "6db07e17": {
+   "case": "6db07e17",
+   "stored_present": false,
+   "replay_present": true
+  }
+ }
+}
