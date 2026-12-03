@@ -2416,3 +2416,57 @@ open and who owns it.
 6. CI fixture bundle, plan A chosen by the owner [parent] - verified 49/49 in a shadow checkout (100 files /
    21.79 MB), bundle NOT committed and about 15 modules not repointed.
 7. DI0 `scoring_view` v10/v11 [scoring lane owner] - unchanged; 664 v10/v11 runs still resolve no historical goal.
+
+## 2026-12-03 01:00 - Design Intelligence Session 2: server.py DI hunk and blind retrieval result
+
+Context: gui/server.py; DI runbook I1 and 01 section 5; rulebook 02 section 3.
+Evidence: `git diff --stat hornlab_search/gui/server.py` -> 1 file changed, **8 insertions(+)**, no
+deletions. GET branch inside the pinned `head == "explorer"` block (after `snap` is loaded, before
+`meta`): `if parts[:2] == ["explorer", "di"]: return DIH.get(self.root, snap, parts[2:], q)`.
+POST branch before bayes-study: `if head == "explorer" and parts[:2] == ["explorer", "di"]:
+return DIH.post(self.root, parts[2:], body or {})`. Nothing else in the file.
+Rule involved: 01 section 5 (one DI hunk, parent only; coexist with the HW lane), 02 section 3.
+What I did: added the two branches only. V-03's "uncommitted 42-line HW hunk" is historical: that hunk
+is committed (6b475b8d) and server.py was clean at session start, so this is now the only uncommitted
+change in that file. Blind retrieval set (20 cases, withheld in DI0) run once against the research
+packet: required-id recall@5 = 6/35 = 0.1714, forbidden leaks = 1 (KH-001 on B-01), floor 0.80 ->
+**not validated**. The set is burned as a regression set; no tuning on it.
+Proposed change (for the GUI lane, not applied): read `capabilities.research_index.retrieval`
+(status `not_validated`, recall 0.1714) and show "advisory: retrieval not validated" beside evidence.
+Owner decision needed: no (the capability flag is already exposed; the GUI label is Session 3 work).
+
+## 2026-12-03 01:15 - Design Intelligence Session 2: cross-lane requests and plan-text corrections
+
+Context: DI1 diagnosis (Agent A) on the pinned generation, rulebook 02 sections 1 and 4.
+Evidence:
+1. `integrator diag: 0.6238324625` for the analytic loading-deficit fixture with coverage 1.0
+   (0.3*ln(8)); the brief 03 text quotes "0.6236" - a digit transposition. The equality test uses the
+   measured value; no tolerance changed.
+2. Pilot category 4 (`ec561c920d47`, `runs/20261124T084536Z-screen-2d02b3`): the run config's seed
+   reproduces `e85cdd7c61f6`, not the stored design, so the Launchpad seed gate refuses and the
+   operator route is `not_supported` with the plain reason. The gate is correct; do not weaken it.
+3. explorer/query.py has no public per-bin corridor result carrying the censor flags;
+   `corridor_eval` returns aggregates only. Agent A reproduces the per-bin states locally and
+   equality-tests them against `_corridor_rows`.
+Rule involved: AGENTS rule 5 (only your own files), 02 section 1 (no new thresholds), 01 section 8
+(Explorer owns query.py).
+What I did: did NOT edit explorer/query.py; recorded the request. DI works without the wrapper.
+Proposed change (for the Explorer lane): expose a small public per-bin wrapper around
+`_corridor_rows` that returns each in-band bin's state, lo/hi and censored flag, with a docstring
+saying it is the display-truth equivalent of `corridor_eval`. No scoring change.
+Owner decision needed: no (optional Explorer-lane API improvement).
+
+
+## 2026-12-03 (six-hour discovery night, executed)
+
+- `verify` rejects `--size-policy-exception` (`unrecognized arguments`, exit 2) while `run`/`search`
+  accept it. A night job that passes the flag to `verify` fails in ~2 s; the size policy is not
+  consulted by `verify`. Asymmetric CLI surface, owning lane to decide the fix.
+- Resumed FAV008 v2 run (`runs/20261203T023110Z-screen-a1df06`, 2 resumes) wrote 120 `search.ndjson`
+  rows with `cached: False` everywhere and 0 duplicate design hashes, while the process reported
+  `budget counts: valid ... 108 valid of 175`, `attempts 108/120`, `stop: strict_draw_cap`. The 12-row
+  difference is unexplained; `strict_draw_cap` needs a look before it is trusted for budget accounting.
+- New generator `fav008_roll_v2_family` (only three widened entry/exit caps, kernel untouched, own
+  digest `3afbe434...`, v1 digest `9094e3db...` pinned, not BO-admitted) is untracked and uncommitted.
+  Evidence: `docs/evidence/sixh_night_2026-12-02/README.md`. No queue YAML committed; the night file
+  is local (`runs/nights/horn6h_2026-12-02.yaml`).

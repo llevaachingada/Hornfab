@@ -1,5 +1,22 @@
 # ISSUES
 
+## 2026-12-03 - Six-hour campaign: FAV008 bound wall resolved, three tool items open
+
+- DONE: FAV008's 4.5536 was a search-domain artefact, not an acoustic limit. `fav008_roll_v2_family`
+  (registered, kernel untouched, not BO-admitted) reproduced the v1 optimum (4.5535695 at the 0.40
+  wall) and reached 3.6176 with the caps at .62/.62/.55; verified design `099892745abd`
+  (494x390x284 mm, in box) re-solves at verify fidelity. R-OSSE width-only 371->400 -> 5.6737 under
+  the strict hconst brief with the 1.26-1.6 kHz narrowing unchanged; RX V5 -> 9.3037 via the V-relief
+  shoulder. Evidence `docs/evidence/sixh_night_2026-12-02/README.md`.
+- OPEN (owning lanes, recorded not fixed): `verify` rejects `--size-policy-exception` while
+  `run`/`search` accept it (night job failed exit 2 in 1.7 s, no solve lost); resumed search reported
+  `budget counts: valid ... 108 valid of 175`, `attempts 108/120` against 120 ndjson rows with
+  `cached: False` and 0 duplicate hashes -> 12-row difference unexplained, `strict_draw_cap` not
+  trusted as a budget source yet; FAV008 v2's remaining binding wall is `g_rho_v_mm` low (12 mm),
+  needs a v3 versioned module before more search there.
+- OPEN (unchanged): Home12/Home10 QD pilot stays HELD (G1 24-40 digest-verified occurrences, G2 v11
+  adversarial replay harness, G3 release); BoTorch/TuRBO stays closed (no size5 parity cohort, no
+  interpreter with BoTorch + ribs); paused BO night not released.
 ## 2026-12-03 - favourites merged, senior notes reconciled
 
 - DONE: FAV-011 (owner GUI star, `359540d37d77`, J 5.613942655091231) merged into

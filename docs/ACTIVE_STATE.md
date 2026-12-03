@@ -25,6 +25,7 @@ git log --oneline -5; git status --porcelain
 ## Latest proposed work (2026-12-02 evening / 2026-12-03 UTC)
 - [Design Intelligence specification](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) + [execution package](plan/design_intelligence_2026-12-02/README.md): DI0-DI3 first, all gates pending; CPU only. Latest reconciliation at cf9c3405.
 - [Six-hour discovery night](handoffs/HORN_SIX_HOUR_DISCOVERY_NIGHT_2026-12-02.md): proposed bounded campaign, not live or launched. Recheck locks, existing holds and preflight before execution. GPU/CPU both free at inspection.
+- **Executed 2026-12-03 (five-hour, 304 min):** `docs/evidence/sixh_night_2026-12-02/README.md` — 33 jobs, all locks free afterwards. FAV008 widened-box extension (`fav008_roll_v2_family`, committed this pass) 4.5536 → 3.6176, verified design `099892745abd`; R-OSSE width 371→400 → 5.6737 (dip unresolved); RX V5 → 9.3037; Home12/10 QD pilot stayed held; BO stayed closed.
 - Latest integrated suite recorded 6993 passed / 45 skipped / 5 failed (bayes-venv missing ribs), no green release claim. Profile compiler module and curves digest check landed; old live snapshot lacks digest and Launchpad patched-brief wiring is open. See newest CONTINUITY/ISSUES.
 
 ## State at write time

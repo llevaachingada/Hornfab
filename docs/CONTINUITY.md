@@ -1,5 +1,37 @@
 # CONTINUITY
 
+## 2026-12-03 - Six-hour discovery night executed; FAV008 roll v2 bound extension
+
+- Campaign: `runs/nights/horn6h_2026-12-02.yaml` (local, not committed), 33 jobs, 20:45 -> 01:49
+  local (304 min), detached via `tools/night_queue/launch_detached.ps1`, one GPU solve at a time,
+  locks free afterwards. Evidence `docs/evidence/sixh_night_2026-12-02/README.md`; per-job rows in
+  `runs/nights/horn6h_2026-12-02/summary.jsonl`. 30 ok / 2 watchdog / 1 CLI-flag error (1.7 s, no
+  solve). Both lane locks free at close; paused BO night untouched.
+- `hornlab_search/design/generators/fav008_roll_v2_family.py` (NEW, registered, own digest
+  `3afbe434...`, kernel untouched, not BO-admitted) widens only `g_h_entry_frac`/`g_h_exit_frac`/
+  `g_v_entry_frac` caps to .62/.62/.55. v1?v2 record digest parity is bit-identical at shared knobs;
+  v1 digest `9094e3db...` pinned; v1 still refuses 0.45. FAV008: v1 interior reproduces the historical
+  optimum 4.5535695 and stops at the same 0.40 wall, v2 reaches 3.7520 then 3.6176 under brief
+  `a674ef42...` (same 500x390 mouth, in-box 494x390x284 mm). Verify re-solve of `099892745abd` ok
+  (screen 3.75203 / verify 3.96831, different grids, not comparable).
+- The widened box' remaining wall is on the LOW side: second continuation watchdog-stopped with 3/6 of
+  the top 6 at `g_rho_v_mm` [12,28] low limit; entry/exit caps are not binding. A v3 low-side
+  extension is the recorded next step.
+- Compact R-OSSE width-only (existing `g_width_mm` knob, complete geometry variant): 371->385->400 mm
+  gives 6.2486 -> 5.9167 -> 5.6737 under the strict hconst brief, control reproduces the historical
+  finalist hash `fe4c45e1dbcc`; the 1.26-1.6 kHz H narrowing is unchanged (66->68 deg) and mouth
+  termination doses (.80/.84, radius .40) all degrade J. RX V5: control 10.1775, shoulder 42/44 deg
+  9.5053/9.3528, local CMA 9.3037 (verify re-solve ok, different grid).
+- Holds honoured: Home12/Home10 QD pilot NOT run (G1 24-40 digest-verified occurrences and G2 v11
+  adversarial replay harness are unreachable tonight, G3 needs its own release); only its two seed
+  controls ran (7.7645, 11.5144). No CMA vs CMA-ME comparison, no one-arm superiority claim.
+  BoTorch/TuRBO stayed closed (no size5 parity cohort, no interpreter with BoTorch + ribs).
+- Validation: `pytest tests/test_family_registry_and_directional_throat.py -o addopts="" -q` -> 11
+  passed; `shape_check` rows for every new config; size-policy lines admitted for all 33 jobs; night
+  `--dry-run` exit 0 at every splice. No tolerance/test weakened, no generator guard silently widened.
+- Open for owning lanes (also in NOTES_FOR_SENIOR): `verify` rejects `--size-policy-exception` while
+  `run`/`search` accept it; the resumed FAV008 run reported 108/175 valid against 120 ndjson rows with
+  `stop: strict_draw_cap` (unexplained 12-row difference).
 ## 2026-12-03 - FAV-011 merged; NOTES_FOR_SENIOR reconciled; Explorer inventory left in its lane
 
 - `docs/favorites/FAVORITES.yaml`: merged the owner's GUI star FAV-011 (`rd2c_B_y01`, hash
