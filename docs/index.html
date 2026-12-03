@@ -7,30 +7,27 @@
 <meta name="description" content="HornFab grows loudspeaker horn shapes, solves the 3D wave equation around each one on the GPU, and keeps the ones that meet your directivity goal.">
 <meta property="og:title" content="HornFab: sculpt horns by what they do to sound">
 <meta property="og:description" content="Parametric horn and waveguide design driven by GPU boundary-element acoustics and evolutionary search.">
-<meta property="og:image" content="https://llevaachingada.github.io/Hornfab/images/readme/horn_gallery.jpg">
+<meta property="og:image" content="https://llevaachingada.github.io/Hornfab/images/readme/gui_explorer.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one centred reading column (max 1120px). Sections stack; two-column grids collapse
    to one below 820px. Light "drafting paper" theme, dark theme via prefers-color-scheme. */
 :root{
-  --bg:#f5f4ef; --paper:#ffffff; --fg:#14181f; --muted:#5a6270; --line:#dcdad2; --grid:rgba(20,24,31,.045);
-  --accent:#c4661f; --accent-2:#1f7f86; --chip:#ece9df;
-  --display:"Instrument Sans","Segoe UI",system-ui,sans-serif;
-  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-  color-scheme:light dark;
+  /* Tokens copied from the GUI dark theme (hornlab_search/gui/static/app.css). */
+  --bg:#0e1418; --paper:#151d23; --fg:#e3eaee; --muted:#93a3ad; --line:#2a3842; --grid:rgba(92,195,207,.035);
+  --accent:#5cc3cf; --accent-2:#d9a466; --chip:#1d272e;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Spline Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"Spline Sans Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0f1216; --paper:#171b21; --fg:#e9ebee; --muted:#9aa3b0; --line:#2a303a; --grid:rgba(255,255,255,.035);
-  --accent:#f0954c; --accent-2:#5cc3c9; --chip:#20262e;
-}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--body);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:32px 32px}
-a{color:var(--accent-2)}
+a{color:var(--accent)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
@@ -45,8 +42,8 @@ h1{font:700 clamp(38px,6vw,68px)/1.04 var(--display);letter-spacing:-.025em;marg
 .lede{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:62ch;margin:0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-block;padding:11px 20px;border-radius:8px;font:600 15px var(--body);text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--paper)}
-.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.hero-img{margin:44px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 20px 50px -30px rgba(0,0,0,.35)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.hero-img{margin:44px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 20px 50px -30px rgba(0,0,0,.35)}
 .hero-img img{display:block;width:100%;height:auto;border-radius:8px}
 .cap{font:400 13px var(--mono);color:var(--muted);margin:10px 4px 0}
 section{padding:64px 0;border-top:1px solid var(--line)}
@@ -56,7 +53,7 @@ p{margin:0 0 14px;max-width:70ch}
 .muted{color:var(--muted)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
-.card .tag{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+.card .tag{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .loop{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:30px;counter-reset:s}
 .step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 14px;position:relative}
 .step::before{counter-increment:s;content:"0" counter(s);font:500 12px var(--mono);color:var(--accent)}
@@ -69,7 +66,7 @@ figure{margin:0}
 .shot figcaption{padding:14px 16px 16px;font-size:15px;color:var(--muted)}
 .shot figcaption b{color:var(--fg);font-weight:600}
 .wide{margin-top:28px}
-.plate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.plate{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px}
 .plate img{display:block;width:100%;height:auto}
 .families{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
 .families li{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font:500 14px var(--body)}
@@ -111,9 +108,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
     <a class="btn" href="#workbench">Tour the workbench</a>
   </div>
   <figure class="hero-img">
-    <img src="images/readme/horn_gallery.jpg" alt="Eight solved horns: superformula X and six-lobe mouths, a ruffled chanterelle, a split-plane CORE, a rolled-lip compact, a creased square X, a folded home horn and a fluted 60x40" width="1760" height="888">
+    <img src="images/readme/gui_explorer.jpg" alt="Horn Explorer in the HornFab GUI, showing solved OSSE waveguides that match a smooth-narrowing brief" width="2560" height="1600">
   </figure>
-  <p class="cap">Every shape here is a solved design from the project's own runs: real meshes, not concept art.</p>
+  <p class="cap">Horn Explorer, captured from the local GUI. Every horn shown is a solved design from the project's own runs.</p>
 </header>
 </div>
 
@@ -172,9 +169,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
     <li>Superformula</li><li>Freeform</li><li>Multi-entry horns</li><li>Cone plug horns</li>
   </ul>
   <figure class="shot wide">
-    <img src="images/readme/gui_sandbox.jpg" alt="Shape sandbox showing a Salmon X-shape horn in 3D beside its six shape parameters" loading="lazy" width="1600" height="1181">
-    <figcaption><b>Shape sandbox.</b> A Salmon X-shape with its diagonal term switched on: six knobs, one
-    sculpted surface, live in 3D.</figcaption>
+    <img src="images/readme/gui_sandbox.jpg" alt="Shape sandbox showing a Le Cléac'h rollback horn in 3D beside its shape parameters" loading="lazy" width="2560" height="1600">
+    <figcaption><b>Shape sandbox.</b> A Le Cléac'h rollback horn: a few knobs, one surface, live in 3D.</figcaption>
   </figure>
 </div>
 </section>
@@ -182,14 +178,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
 <section id="physics">
 <div class="wrap">
   <div class="kicker">Physics you can see</div>
-  <h2>Shape, section and sound field on one sheet.</h2>
-  <p>Every candidate gets a full 3D acoustic solve. The isobar maps show how the beam narrows,
-  or holds, from 300 Hz to 8 kHz in both planes, with the −6 dB contour traced in magenta.</p>
-  <div class="plate wide"><img src="images/readme/form_to_field.jpg" alt="One solved horn: 3D views, vertical and horizontal sections, V and H dispersion maps and a score breakdown" loading="lazy" width="2000" height="520"></div>
-  <p class="wide">Because the solver keeps the whole field, you can look inside the horn: the
-  wavefront leaving the throat, hugging the walls and peeling off the rolled lip, here between 6.2
-  and 9.5 kHz in the horizontal (top) and vertical (bottom) planes.</p>
-  <div class="plate"><img src="images/readme/wavefronts.jpg" alt="Phase fronts in the horizontal and vertical planes of a sculpted horn at five frequencies" loading="lazy" width="1560" height="546"></div>
+  <h2>Every design is solved, not guessed.</h2>
+  <p>Every candidate gets a full 3D acoustic solve: beamwidth and directivity in both planes,
+  on-axis response and throat impedance. Each run page puts the brief, the score history and the
+  verify re-solves side by side.</p>
+  <figure class="shot wide"><img src="images/readme/gui_run.jpg" alt="A run page with targets, scores and GPU and CPU verify re-solves" loading="lazy" width="2560" height="1600">
+    <figcaption><b>Runs.</b> Brief, best score against start, budget, failures and GPU-vs-CPU verify
+    re-solves, plus curves, an evolution time-lapse and a 3D view.</figcaption></figure>
   <p class="wide muted"><b>Checked, not assumed.</b> The GPU solver matches an exact pulsating
   sphere within 0.02 dB and an independent CPU solver within 0.04 dB.</p>
 </div>
@@ -201,21 +196,14 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
   <h2>Everything ever solved, one click away.</h2>
   <p>A local web app reads the run archive directly. Browsing never starts a solve.</p>
   <div class="two">
-    <figure class="shot"><img src="images/readme/gui_explorer.jpg" alt="Horn Explorer listing thousands of solved horns that match a compact 90 by 50 brief" loading="lazy" width="1600" height="1181">
-      <figcaption><b>Horn Explorer.</b> Three plain questions (how big, how wide, what matters
-      most) search every solved horn by real size and measured coverage, each with a path to verify,
-      refine or explore around it.</figcaption></figure>
-    <figure class="shot"><img src="images/readme/gui_overview.jpg" alt="Project overview with run counts, solve lanes and leaders per scoring identity" loading="lazy" width="1600" height="1181">
+    <figure class="shot"><img src="images/readme/gui_overview.jpg" alt="Project overview with run counts, solve lanes and leaders per scoring identity" loading="lazy" width="2560" height="1600">
       <figcaption><b>Project overview.</b> Leaders for each scoring identity, families compared
       against each score, and whether the GPU and CPU lanes are free.</figcaption></figure>
-    <figure class="shot"><img src="images/readme/gui_run.jpg" alt="A run page with targets, scores and GPU and CPU verify re-solves" loading="lazy" width="1600" height="1181">
-      <figcaption><b>Runs.</b> Brief, best score against start, budget, failures and GPU-vs-CPU
-      verify re-solves, plus curves, an evolution time-lapse and a 3D view.</figcaption></figure>
-    <figure class="shot"><img src="images/readme/gui_method_board.jpg" alt="Method board comparing Bayesian optimisation against CMA-ES" loading="lazy" width="1600" height="1181">
+    <figure class="shot"><img src="images/readme/gui_method_board.jpg" alt="Method board comparing Bayesian optimisation against CMA-ES" loading="lazy" width="2560" height="1600">
       <figcaption><b>Method board.</b> Optimisers compared under pre-declared rules over matched
       arms, so "BO beat CMA" is a recorded result.</figcaption></figure>
   </div>
-  <figure class="shot wide"><img src="images/readme/gui_horn_woofer.jpg" alt="Horn plus woofer workbench showing polar maps for the woofer and the horn" loading="lazy" width="1600" height="1181">
+  <figure class="shot wide"><img src="images/readme/gui_horn_woofer.jpg" alt="Horn plus woofer workbench showing polar maps for the woofer and the horn" loading="lazy" width="2560" height="1600">
     <figcaption><b>Horn + woofer.</b> A horn is half a loudspeaker. The systems workbench stages a horn
     and a woofer in a vented cabinet, solves them together through Boundary Lab, and shows response,
     polar maps and a crossover preview, every result labelled with its fidelity.</figcaption></figure>

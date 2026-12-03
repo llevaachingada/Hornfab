@@ -14,10 +14,10 @@ families and evolutionary and Bayesian optimisation. **Sound system design:** co
 directivity, throat loading and crossover-region behaviour. **Parametric architecture:** creased
 walls, folded planes, lobed and ruffled mouths, all generated from a handful of knobs.
 
-![Eight horns from the HornFab catalog: superformula X and six-lobe mouths, a ruffled chanterelle, a split-plane CORE, a rolled-lip compact, a creased square X, a folded home horn and a fluted 60x40](docs/images/readme/horn_gallery.jpg)
+![The HornFab workbench: Horn Explorer showing solved OSSE waveguides that match a smooth-narrowing brief](docs/images/readme/gui_explorer.jpg)
 
-<sub>Every shape above is a solved design from the project's own runs: real meshes, not concept
-art.</sub>
+<sub>Screenshots are taken from the local GUI (`hornlab-search gui`) on a 2560 × 1600 laptop
+display. Every horn shown is a solved design from the project's own runs.</sub>
 
 **Project site:** [llevaachingada.github.io/Hornfab](https://llevaachingada.github.io/Hornfab/) ·
 **Project atlas:** [docs/atlas](https://llevaachingada.github.io/Hornfab/atlas/)
@@ -82,22 +82,15 @@ The **shape sandbox** puts any typology on sliders. Drag a knob and the 3D horn 
 watch; flip to *search limits only* to see exactly how much of shape-space a run is allowed to
 explore, then save new bounds.
 
-![Shape sandbox: a Salmon X-shape horn in 3D beside its six shape parameters](docs/images/readme/gui_sandbox.jpg)
+![Shape sandbox: a Le Cléac'h rollback horn in 3D beside its shape parameters](docs/images/readme/gui_sandbox.jpg)
 
 ## Physics you can see
 
-Every candidate gets a full 3D acoustic solve. You get the shape, its sections and its
-directivity on one sheet: the isobar maps show how the beam narrows (or doesn't) from 300 Hz to
-8 kHz in both planes, with the −6 dB contour traced in magenta.
+Every candidate gets a full 3D acoustic solve: beamwidth and directivity in both planes,
+on-axis response and throat impedance, from a few hundred hertz to 8 kHz and beyond. Each run page
+puts the brief, the score history and the verify re-solves side by side.
 
-![One solved horn: 3D views, vertical and horizontal sections, V and H dispersion maps and the score breakdown](docs/images/readme/form_to_field.jpg)
-
-Because the solver keeps the whole field, you can also look inside the horn. Below are
-reconstructed wavefronts in the horizontal (top) and vertical (bottom) planes of one design between
-6.2 and 9.5 kHz: you can watch the wavefront leave the throat, hug the walls and peel off the
-rolled lip.
-
-![Phase fronts in the H and V planes of a sculpted horn at five frequencies from 6.2 to 9.5 kHz](docs/images/readme/wavefronts.jpg)
+![A run page: coverage target, band, horn size, start and best scores, and GPU and CPU verify re-solves](docs/images/readme/gui_run.jpg)
 
 **Checked, not assumed.** The GPU solver is tested against an exact analytic case (a pulsating
 sphere, within 0.02 dB) and cross-checked against an independent CPU solver (within 0.04 dB). When the GPU and
@@ -110,10 +103,17 @@ directly, so everything ever solved is browsable, and browsing never starts a so
 
 | | |
 |---|---|
-| ![Horn Explorer showing 5,754 solved horns matching a compact 90x50 brief](docs/images/readme/gui_explorer.jpg) | ![Project overview: runs, evaluations, solve lanes and leaders per score identity](docs/images/readme/gui_overview.jpg) |
-| **Horn Explorer.** Answer three plain questions (how big, how wide, what matters most) and search every horn already solved, by real size and measured coverage. Tens of thousands of designs, as pictures or as a table, each with a *What next?* path: verify, refine, or explore around it. | **Project overview.** Where the search stands: leaders for each scoring identity, families compared against each score, what ran in the last day, and whether the GPU and CPU lanes are free. |
-| ![A run page: coverage target, band, horn size, start and best scores, verify re-solves on GPU and CPU](docs/images/readme/gui_run.jpg) | ![Method board comparing Bayesian optimisation against CMA-ES on matched arms](docs/images/readme/gui_method_board.jpg) |
-| **Runs.** Every run shows its brief, its best score against its start, its budget and failures, and GPU-versus-CPU verify re-solves side by side, plus beamwidth, DI, response and impedance curves, an evolution time-lapse and a 3D view. | **Method board.** Optimisers are compared with pre-declared rules over matched arms, so "BO beat CMA" is a recorded result, not an impression. |
+| ![Project overview: runs, evaluations, solve lanes and leaders per score identity](docs/images/readme/gui_overview.jpg) | ![Method board comparing Bayesian optimisation against CMA-ES on matched arms](docs/images/readme/gui_method_board.jpg) |
+| **Project overview.** Where the search stands: leaders for each scoring identity, families compared against each score, what ran in the last day, and whether the GPU and CPU lanes are free. | **Method board.** Optimisers are compared with pre-declared rules over matched arms, so "BO beat CMA" is a recorded result, not an impression. |
+
+**Horn Explorer** (top of this page). Answer three plain questions (how big, how wide, what
+matters most) and search every horn already solved, by real size and measured coverage. Tens of
+thousands of designs, as pictures or as a table, each with a *What next?* path: verify, refine, or
+explore around it.
+
+**Runs** (above). Every run shows its brief, its best score against its start, its budget and
+failures, and GPU-versus-CPU verify re-solves side by side, plus beamwidth, DI, response and
+impedance curves, an evolution time-lapse and a 3D view.
 
 ![Horn plus woofer workbench: polar maps for the woofer and the horn in one coupled cabinet case](docs/images/readme/gui_horn_woofer.jpg)
 

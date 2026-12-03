@@ -9,9 +9,10 @@
   `docs/history/`).
 - `docs/index.html` (NEW): the GitHub Pages landing page (`main:/docs`, `.nojekyll`); the site root
   previously returned 404. Static, no scripts; links the existing `docs/atlas/`.
-- `docs/images/readme/` (NEW, 9 JPEGs, ~1.7 MB): a horn gallery composed from existing renders,
-  one anatomy sheet, a wavefront strip from the 2026-11-28 field-plane evidence, and six GUI
-  screenshots captured from the local GUI on 2026-12-03.
+- `docs/images/readme/` (NEW, 6 JPEGs, ~2.1 MB): GUI screenshots only (Explorer, Le Cléac'h
+  sandbox, Overview, run page, method board, horn + woofer directivity), captured from the local
+  GUI on 2026-12-03 at the owner's laptop size (2048 x 1280 CSS px at 125%, 2560 x 1600 px), dark
+  theme. Owner direction: no composed renders; the Pages site uses the GUI's dark tokens and fonts.
 - Status: no code, queue, objective or GPU change; tests not affected. Design-intelligence work is
   not on `main` and is not described.
 
