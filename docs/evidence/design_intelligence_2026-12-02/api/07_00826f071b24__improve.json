@@ -1,0 +1,1113 @@
+{
+  "http_status": 200,
+  "elapsed_ms": 197.8,
+  "body": {
+    "goal": {
+      "schema": "di-goal-ref-v1",
+      "kind": "historical_brief",
+      "status": "resolved",
+      "source": {
+        "run_config": "runs/20261116T161157Z-turbo-0c9805/config.yaml",
+        "config_sha256": "bf53fb46b01c824236a0563c235db27294fc03cb642a29726c1c6f9bcba0436b",
+        "brief_name": "room_landscape_80x50_700_hf1440_v7",
+        "brief_sha256": null,
+        "objective_version": 7,
+        "scoring_view": "targets.scoring_view.build_scoring_view"
+      },
+      "band_hz": [
+        350.0,
+        8000.0
+      ],
+      "coverage": {
+        "plane_h": {
+          "mode": "target",
+          "target_deg": 80.0,
+          "anchors": [
+            [
+              350.0,
+              80.0,
+              null,
+              null
+            ],
+            [
+              8000.0,
+              80.0,
+              null,
+              null
+            ]
+          ],
+          "basis": "total_angle"
+        },
+        "plane_v": {
+          "mode": "target",
+          "target_deg": 50.0,
+          "anchors": [
+            [
+              350.0,
+              50.0,
+              null,
+              null
+            ],
+            [
+              8000.0,
+              50.0,
+              null,
+              null
+            ]
+          ],
+          "basis": "total_angle"
+        },
+        "onset_hz": {
+          "h": 700.0,
+          "v": 700.0
+        },
+        "derivation": "unknown"
+      },
+      "di": {
+        "slope_target_db_per_dec": 0.0,
+        "slope_tolerance": null,
+        "roughness_tolerance": null
+      },
+      "loading": {},
+      "observation": {
+        "distance_m": 10.0,
+        "width_basis_default": "main_lobe"
+      },
+      "mapping": {
+        "status": "historical_exact",
+        "note": "targets are the run's own scored targets"
+      },
+      "notes": [
+        "Coverage is TOTAL included angle (KH-011).",
+        "No registered coverage tolerance in this target-mode objective; coverage findings are incomplete."
+      ],
+      "digest": "729189191e6e0d71896a8c96a03fe6b0fbd5e289768b9f5c704cd04cdd5ed20d"
+    },
+    "diagnosis": {
+      "schema": "di-diagnosis-v1",
+      "rulebook": "di-rules-v1",
+      "observation": {
+        "schema": "di-observation-ref-v1",
+        "generation": "20261202T041828Z-9eea76d0b9",
+        "snapshot_content_identity": "9eea76d0b9769b02d471a91d964735d87329b42cc86f97774539b5f6470de81c",
+        "key": "runs/20261116T161157Z-turbo-0c9805/designs/00826f071b24",
+        "run": "runs/20261116T161157Z-turbo-0c9805",
+        "tier": "screen",
+        "family": "OSSE",
+        "method": "bo_study:turbo",
+        "design_hash": "00826f071b24",
+        "physical_id": "6d39886fccb14478",
+        "metrics_sha256": "51144694186dff47aa82b9b8c5445dfb3afd25472734df885f0b666ea6b0b6ee",
+        "response_sha256": null,
+        "dup_of": null,
+        "resolved_from": null,
+        "physical_id_conflict": false,
+        "conventions": {
+          "conv_key": "04050540f2f7",
+          "distance_m": 10.0,
+          "source_motion": "normal",
+          "z_throat_convention": "exp(-i*omega*t); z = Z_specific/(rho*c); mass-like loading has Im < 0",
+          "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)"
+        },
+        "feature_status": "ok",
+        "digest": "e1bfca98c30716a00214071d4058687e9791be2af3f6bf41c1a0e4aeb30a242b"
+      },
+      "goal": {
+        "schema": "di-goal-ref-v1",
+        "kind": "historical_brief",
+        "status": "resolved",
+        "source": {
+          "run_config": "runs/20261116T161157Z-turbo-0c9805/config.yaml",
+          "config_sha256": "bf53fb46b01c824236a0563c235db27294fc03cb642a29726c1c6f9bcba0436b",
+          "brief_name": "room_landscape_80x50_700_hf1440_v7",
+          "brief_sha256": null,
+          "objective_version": 7,
+          "scoring_view": "targets.scoring_view.build_scoring_view"
+        },
+        "band_hz": [
+          350.0,
+          8000.0
+        ],
+        "coverage": {
+          "plane_h": {
+            "mode": "target",
+            "target_deg": 80.0,
+            "anchors": [
+              [
+                350.0,
+                80.0,
+                null,
+                null
+              ],
+              [
+                8000.0,
+                80.0,
+                null,
+                null
+              ]
+            ],
+            "basis": "total_angle"
+          },
+          "plane_v": {
+            "mode": "target",
+            "target_deg": 50.0,
+            "anchors": [
+              [
+                350.0,
+                50.0,
+                null,
+                null
+              ],
+              [
+                8000.0,
+                50.0,
+                null,
+                null
+              ]
+            ],
+            "basis": "total_angle"
+          },
+          "onset_hz": {
+            "h": 700.0,
+            "v": 700.0
+          },
+          "derivation": "unknown"
+        },
+        "di": {
+          "slope_target_db_per_dec": 0.0,
+          "slope_tolerance": null,
+          "roughness_tolerance": null
+        },
+        "loading": {},
+        "observation": {
+          "distance_m": 10.0,
+          "width_basis_default": "main_lobe"
+        },
+        "mapping": {
+          "status": "historical_exact",
+          "note": "targets are the run's own scored targets"
+        },
+        "notes": [
+          "Coverage is TOTAL included angle (KH-011).",
+          "No registered coverage tolerance in this target-mode objective; coverage findings are incomplete."
+        ],
+        "digest": "729189191e6e0d71896a8c96a03fe6b0fbd5e289768b9f5c704cd04cdd5ed20d"
+      },
+      "inputs": {
+        "curves": {
+          "grid": "addf0f077f2f2e8f",
+          "n_freqs": 18,
+          "f_min": 250.0,
+          "f_max": 8000.0
+        },
+        "width_basis": "main_lobe",
+        "width_basis_reason": "features ok",
+        "response_npz": {
+          "used": false,
+          "path": null
+        },
+        "max_gap_policy_oct": 0.5,
+        "source_radius": {
+          "mm": null,
+          "provenance": null,
+          "f_c_hz": null
+        }
+      },
+      "status": "no_supported_findings",
+      "checks": [
+        {
+          "rule": "R-SUPPORT",
+          "status": "ran",
+          "max_gap_policy_oct": 0.5,
+          "support_status": "ok"
+        },
+        {
+          "rule": "R-COV",
+          "plane": "h",
+          "status": "ran",
+          "reason": "coverage target without a numeric tolerance"
+        },
+        {
+          "rule": "R-COV",
+          "plane": "v",
+          "status": "ran",
+          "reason": "coverage target without a numeric tolerance"
+        },
+        {
+          "rule": "R-LOBE",
+          "plane": "balloon",
+          "status": "skipped",
+          "reason": "no_balloon_arrays"
+        },
+        {
+          "rule": "R-LOBE",
+          "plane": "h",
+          "status": "ran"
+        },
+        {
+          "rule": "R-LOBE",
+          "plane": "v",
+          "status": "ran"
+        },
+        {
+          "rule": "R-BASIS",
+          "plane": "h",
+          "status": "ran"
+        },
+        {
+          "rule": "R-BASIS",
+          "plane": "v",
+          "status": "ran"
+        },
+        {
+          "rule": "R-DI",
+          "status": "ran"
+        },
+        {
+          "rule": "R-LOAD",
+          "status": "skipped",
+          "reason": "no_load_threshold_in_goal"
+        },
+        {
+          "rule": "R-RIPPLE",
+          "status": "ran"
+        },
+        {
+          "rule": "R-SIZE",
+          "status": "skipped",
+          "reason": "no_recorded_size_utilization"
+        }
+      ],
+      "findings": [
+        {
+          "code": "COV_H_NO_TOLERANCE",
+          "rule": "R-COV",
+          "status": "incomplete",
+          "band_hz": [
+            350.0,
+            8000.0
+          ],
+          "bins": [],
+          "measure": {
+            "unit": "deg",
+            "n_bins": 0,
+            "n_indeterminate": 0
+          },
+          "hypotheses": [
+            {
+              "mechanism_id": "MECH_NUMERICAL_DISCRETIZATION",
+              "label": "Mesh element size at screen fidelity",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "family scope unknown for this code; band overlap not established",
+              "evidence": [
+                {
+                  "ref": "KH-014",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "435e60b345b1511095eae512560b8b872d296bce0e77e28654159df73c7e51fa",
+                  "locator": "docs/knowledge/claims/KH-014_mesh_epw_declarative.md:36",
+                  "excerpt": "`mesh.epw` states a mesh density budget and the code derives a valid-frequency ceiling from it as C/(epw * edge_length); an element count or a nominal epw therefore does not establish accuracy, and the derived ceiling is a mesh statement ra...",
+                  "applicability": "unknown",
+                  "applicability_reason": "family scope unknown for this code; band overlap not established",
+                  "scope_match": {
+                    "family": null,
+                    "mounting": null,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "verify-fidelity repeat"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_UNKNOWN",
+              "label": "No mechanism has applicable evidence",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "no supporting evidence item",
+              "evidence": [],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "collect the missing arrays first"
+              ]
+            }
+          ],
+          "missing": [
+            "no_coverage_tolerance_in_goal"
+          ],
+          "plane": "h",
+          "support": {
+            "n_bins": 16,
+            "requested_span_oct": 4.514573172829758,
+            "observed_span_oct": 4.321928094887362,
+            "max_internal_gap_oct": 0.36364156883266574,
+            "edge_gap_oct": {
+              "lo": 0.19264507794239627,
+              "hi": 0.0
+            },
+            "endpoint_missing": {
+              "lo": true,
+              "hi": false
+            },
+            "max_gap_policy_oct": 0.5,
+            "supported": true
+          },
+          "id": "F-441578297efd00d6"
+        },
+        {
+          "code": "COV_V_NO_TOLERANCE",
+          "rule": "R-COV",
+          "status": "incomplete",
+          "band_hz": [
+            350.0,
+            8000.0
+          ],
+          "bins": [],
+          "measure": {
+            "unit": "deg",
+            "n_bins": 0,
+            "n_indeterminate": 0
+          },
+          "hypotheses": [
+            {
+              "mechanism_id": "MECH_NUMERICAL_DISCRETIZATION",
+              "label": "Mesh element size at screen fidelity",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "family scope unknown for this code; band overlap not established",
+              "evidence": [
+                {
+                  "ref": "KH-014",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "435e60b345b1511095eae512560b8b872d296bce0e77e28654159df73c7e51fa",
+                  "locator": "docs/knowledge/claims/KH-014_mesh_epw_declarative.md:36",
+                  "excerpt": "`mesh.epw` states a mesh density budget and the code derives a valid-frequency ceiling from it as C/(epw * edge_length); an element count or a nominal epw therefore does not establish accuracy, and the derived ceiling is a mesh statement ra...",
+                  "applicability": "unknown",
+                  "applicability_reason": "family scope unknown for this code; band overlap not established",
+                  "scope_match": {
+                    "family": null,
+                    "mounting": null,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "verify-fidelity repeat"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_UNKNOWN",
+              "label": "No mechanism has applicable evidence",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "no supporting evidence item",
+              "evidence": [],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "collect the missing arrays first"
+              ]
+            }
+          ],
+          "missing": [
+            "no_coverage_tolerance_in_goal"
+          ],
+          "plane": "v",
+          "support": {
+            "n_bins": 16,
+            "requested_span_oct": 4.514573172829758,
+            "observed_span_oct": 4.321928094887362,
+            "max_internal_gap_oct": 0.36364156883266574,
+            "edge_gap_oct": {
+              "lo": 0.19264507794239627,
+              "hi": 0.0
+            },
+            "endpoint_missing": {
+              "lo": true,
+              "hi": false
+            },
+            "max_gap_policy_oct": 0.5,
+            "supported": true
+          },
+          "id": "F-9380c54504dafd87"
+        },
+        {
+          "code": "LOBE_DETACHED_H",
+          "rule": "R-LOBE",
+          "status": "not_observed",
+          "band_hz": [
+            350.0,
+            8000.0
+          ],
+          "bins": [],
+          "measure": {
+            "unit": "dB re axis",
+            "clip_db": -6.0,
+            "n_bins": 0,
+            "n_checked": 16
+          },
+          "hypotheses": [
+            {
+              "mechanism_id": "MECH_TERMINATION",
+              "label": "Mouth termination and lip curvature",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "card anchor: family-level navigation, no per-horn scope",
+              "evidence": [
+                {
+                  "ref": "KH-032",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "7359e50c065d16e6a3ad095b3d30accb4416953ddc45ac854b1c6acd2340129a",
+                  "locator": "docs/knowledge/claims/KH-032_beak_v1_lip_edit_over_parent.md:67",
+                  "excerpt": "`beak_v1` (`rim_beak_family.py`) is a mouth-lip re-offset applied AFTER a parent CD-backbone design has been resolved: `PARENT_TYPES` is exactly (`rows_bb_v1`, `rolled_family_rect_bb_v1`) (rim_beak_family.py:29-30), the parent's saved recip...",
+                  "applicability": "does_not_apply",
+                  "applicability_reason": "family scope does not include this horn/finding",
+                  "scope_match": {
+                    "family": false,
+                    "mounting": true,
+                    "source": null,
+                    "band": null
+                  }
+                },
+                {
+                  "ref": "KH-036",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "204b46682b238cdd6778131e3d2979fcaa6850aa23b0d4279d438d3eb8c8ad2f",
+                  "locator": "docs/knowledge/claims/KH-036_rolled_terminal_h_only_parent_inherited.md:58",
+                  "excerpt": "`rolled_family_rect_term_v1` (`rolled_terminal_family.py`, schema `rolled-family-term-v1`) delegates the parent surface and the CD wall-angle law to `rolled_cd_family` (PARENT_KIND, :29) and applies the versioned H-only terminal deformation...",
+                  "applicability": "does_not_apply",
+                  "applicability_reason": "family scope does not include this horn/finding",
+                  "scope_match": {
+                    "family": false,
+                    "mounting": true,
+                    "source": null,
+                    "band": null
+                  }
+                },
+                {
+                  "ref": "osse_ath",
+                  "kind": "family_card",
+                  "stance": "supports",
+                  "review": "unknown",
+                  "version": "48e82737944636fc07822d36eba1bc2971a33bcf66e627a249af3a411119e46d",
+                  "locator": "docs/knowledge/typologies/osse_ath.md",
+                  "excerpt": null,
+                  "applicability": "unknown",
+                  "applicability_reason": "card anchor: family-level navigation, no per-horn scope",
+                  "scope_match": {
+                    "family": null,
+                    "mounting": null,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [
+                "MECH_NUMERICAL_DISCRETIZATION",
+                "MECH_UNKNOWN"
+              ],
+              "required_to_test": [
+                "same-route control",
+                "same source bracket",
+                "verify-fidelity repeat"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_NUMERICAL_DISCRETIZATION",
+              "label": "Mesh element size at screen fidelity",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "family scope unknown for this code; band overlap not established",
+              "evidence": [
+                {
+                  "ref": "KH-014",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "435e60b345b1511095eae512560b8b872d296bce0e77e28654159df73c7e51fa",
+                  "locator": "docs/knowledge/claims/KH-014_mesh_epw_declarative.md:36",
+                  "excerpt": "`mesh.epw` states a mesh density budget and the code derives a valid-frequency ceiling from it as C/(epw * edge_length); an element count or a nominal epw therefore does not establish accuracy, and the derived ceiling is a mesh statement ra...",
+                  "applicability": "unknown",
+                  "applicability_reason": "family scope unknown for this code; band overlap not established",
+                  "scope_match": {
+                    "family": null,
+                    "mounting": null,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "verify-fidelity repeat"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_UNKNOWN",
+              "label": "No mechanism has applicable evidence",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "no supporting evidence item",
+              "evidence": [],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "collect the missing arrays first"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_MOUNTING",
+              "label": "Mounting (freestanding versus baffled)",
+              "kind": "proposed_mechanism",
+              "applicability": "does_not_apply",
+              "applicability_reason": "family scope does not include this horn/finding",
+              "evidence": [
+                {
+                  "ref": "KH-039",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "f7619b56eabf7d0583129fb529fd811576ec3f757c6544f6846c3780e1da1020",
+                  "locator": "docs/knowledge/claims/KH-039_infinite_baffle_mouth_cap_defect.md:50",
+                  "excerpt": "In this repository's mesher, infinite-baffle mode closes the mouth with a solid `mouth_aperture` surface (tag 12) and the solver makes every non-source tag a rigid Neumann face, so that mode produced CLOSED-CAVITY solves (axis SPL -24 to -4...",
+                  "applicability": "does_not_apply",
+                  "applicability_reason": "family scope does not include this horn/finding",
+                  "scope_match": {
+                    "family": false,
+                    "mounting": true,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [
+                "MECH_NUMERICAL_DISCRETIZATION",
+                "MECH_UNKNOWN"
+              ],
+              "required_to_test": [
+                "same-route control",
+                "same source bracket"
+              ]
+            }
+          ],
+          "missing": [],
+          "plane": "h",
+          "support": {
+            "n_bins": 16,
+            "requested_span_oct": 4.514573172829758,
+            "observed_span_oct": 4.321928094887362,
+            "max_internal_gap_oct": 0.36364156883266574,
+            "edge_gap_oct": {
+              "lo": 0.19264507794239627,
+              "hi": 0.0
+            },
+            "endpoint_missing": {
+              "lo": true,
+              "hi": false
+            },
+            "max_gap_policy_oct": 0.5,
+            "supported": true
+          },
+          "id": "F-9bb5786f71377cc7"
+        },
+        {
+          "code": "LOBE_DETACHED_V",
+          "rule": "R-LOBE",
+          "status": "not_observed",
+          "band_hz": [
+            350.0,
+            8000.0
+          ],
+          "bins": [],
+          "measure": {
+            "unit": "dB re axis",
+            "clip_db": -6.0,
+            "n_bins": 0,
+            "n_checked": 16
+          },
+          "hypotheses": [
+            {
+              "mechanism_id": "MECH_TERMINATION",
+              "label": "Mouth termination and lip curvature",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "card anchor: family-level navigation, no per-horn scope",
+              "evidence": [
+                {
+                  "ref": "KH-032",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "7359e50c065d16e6a3ad095b3d30accb4416953ddc45ac854b1c6acd2340129a",
+                  "locator": "docs/knowledge/claims/KH-032_beak_v1_lip_edit_over_parent.md:67",
+                  "excerpt": "`beak_v1` (`rim_beak_family.py`) is a mouth-lip re-offset applied AFTER a parent CD-backbone design has been resolved: `PARENT_TYPES` is exactly (`rows_bb_v1`, `rolled_family_rect_bb_v1`) (rim_beak_family.py:29-30), the parent's saved recip...",
+                  "applicability": "does_not_apply",
+                  "applicability_reason": "family scope does not include this horn/finding",
+                  "scope_match": {
+                    "family": false,
+                    "mounting": true,
+                    "source": null,
+                    "band": null
+                  }
+                },
+                {
+                  "ref": "KH-036",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "204b46682b238cdd6778131e3d2979fcaa6850aa23b0d4279d438d3eb8c8ad2f",
+                  "locator": "docs/knowledge/claims/KH-036_rolled_terminal_h_only_parent_inherited.md:58",
+                  "excerpt": "`rolled_family_rect_term_v1` (`rolled_terminal_family.py`, schema `rolled-family-term-v1`) delegates the parent surface and the CD wall-angle law to `rolled_cd_family` (PARENT_KIND, :29) and applies the versioned H-only terminal deformation...",
+                  "applicability": "does_not_apply",
+                  "applicability_reason": "family scope does not include this horn/finding",
+                  "scope_match": {
+                    "family": false,
+                    "mounting": true,
+                    "source": null,
+                    "band": null
+                  }
+                },
+                {
+                  "ref": "osse_ath",
+                  "kind": "family_card",
+                  "stance": "supports",
+                  "review": "unknown",
+                  "version": "48e82737944636fc07822d36eba1bc2971a33bcf66e627a249af3a411119e46d",
+                  "locator": "docs/knowledge/typologies/osse_ath.md",
+                  "excerpt": null,
+                  "applicability": "unknown",
+                  "applicability_reason": "card anchor: family-level navigation, no per-horn scope",
+                  "scope_match": {
+                    "family": null,
+                    "mounting": null,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [
+                "MECH_NUMERICAL_DISCRETIZATION",
+                "MECH_UNKNOWN"
+              ],
+              "required_to_test": [
+                "same-route control",
+                "same source bracket",
+                "verify-fidelity repeat"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_NUMERICAL_DISCRETIZATION",
+              "label": "Mesh element size at screen fidelity",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "family scope unknown for this code; band overlap not established",
+              "evidence": [
+                {
+                  "ref": "KH-014",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "435e60b345b1511095eae512560b8b872d296bce0e77e28654159df73c7e51fa",
+                  "locator": "docs/knowledge/claims/KH-014_mesh_epw_declarative.md:36",
+                  "excerpt": "`mesh.epw` states a mesh density budget and the code derives a valid-frequency ceiling from it as C/(epw * edge_length); an element count or a nominal epw therefore does not establish accuracy, and the derived ceiling is a mesh statement ra...",
+                  "applicability": "unknown",
+                  "applicability_reason": "family scope unknown for this code; band overlap not established",
+                  "scope_match": {
+                    "family": null,
+                    "mounting": null,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "verify-fidelity repeat"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_UNKNOWN",
+              "label": "No mechanism has applicable evidence",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "no supporting evidence item",
+              "evidence": [],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "collect the missing arrays first"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_MOUNTING",
+              "label": "Mounting (freestanding versus baffled)",
+              "kind": "proposed_mechanism",
+              "applicability": "does_not_apply",
+              "applicability_reason": "family scope does not include this horn/finding",
+              "evidence": [
+                {
+                  "ref": "KH-039",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "f7619b56eabf7d0583129fb529fd811576ec3f757c6544f6846c3780e1da1020",
+                  "locator": "docs/knowledge/claims/KH-039_infinite_baffle_mouth_cap_defect.md:50",
+                  "excerpt": "In this repository's mesher, infinite-baffle mode closes the mouth with a solid `mouth_aperture` surface (tag 12) and the solver makes every non-source tag a rigid Neumann face, so that mode produced CLOSED-CAVITY solves (axis SPL -24 to -4...",
+                  "applicability": "does_not_apply",
+                  "applicability_reason": "family scope does not include this horn/finding",
+                  "scope_match": {
+                    "family": false,
+                    "mounting": true,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [
+                "MECH_NUMERICAL_DISCRETIZATION",
+                "MECH_UNKNOWN"
+              ],
+              "required_to_test": [
+                "same-route control",
+                "same source bracket"
+              ]
+            }
+          ],
+          "missing": [],
+          "plane": "v",
+          "support": {
+            "n_bins": 16,
+            "requested_span_oct": 4.514573172829758,
+            "observed_span_oct": 4.321928094887362,
+            "max_internal_gap_oct": 0.36364156883266574,
+            "edge_gap_oct": {
+              "lo": 0.19264507794239627,
+              "hi": 0.0
+            },
+            "endpoint_missing": {
+              "lo": true,
+              "hi": false
+            },
+            "max_gap_policy_oct": 0.5,
+            "supported": true
+          },
+          "id": "F-5fb6414fd93ccf4d"
+        },
+        {
+          "code": "REZ_RIPPLE",
+          "rule": "R-RIPPLE",
+          "status": "not_observed",
+          "band_hz": [
+            350.0,
+            8000.0
+          ],
+          "bins": [],
+          "measure": {
+            "unit": "",
+            "n_flags": 0,
+            "status": "valid",
+            "max_width_octaves": 0.1
+          },
+          "hypotheses": [
+            {
+              "mechanism_id": "MECH_TERMINATION",
+              "label": "Mouth termination and lip curvature",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "card anchor: family-level navigation, no per-horn scope",
+              "evidence": [
+                {
+                  "ref": "KH-032",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "7359e50c065d16e6a3ad095b3d30accb4416953ddc45ac854b1c6acd2340129a",
+                  "locator": "docs/knowledge/claims/KH-032_beak_v1_lip_edit_over_parent.md:67",
+                  "excerpt": "`beak_v1` (`rim_beak_family.py`) is a mouth-lip re-offset applied AFTER a parent CD-backbone design has been resolved: `PARENT_TYPES` is exactly (`rows_bb_v1`, `rolled_family_rect_bb_v1`) (rim_beak_family.py:29-30), the parent's saved recip...",
+                  "applicability": "does_not_apply",
+                  "applicability_reason": "family scope does not include this horn/finding",
+                  "scope_match": {
+                    "family": false,
+                    "mounting": true,
+                    "source": null,
+                    "band": null
+                  }
+                },
+                {
+                  "ref": "KH-036",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "204b46682b238cdd6778131e3d2979fcaa6850aa23b0d4279d438d3eb8c8ad2f",
+                  "locator": "docs/knowledge/claims/KH-036_rolled_terminal_h_only_parent_inherited.md:58",
+                  "excerpt": "`rolled_family_rect_term_v1` (`rolled_terminal_family.py`, schema `rolled-family-term-v1`) delegates the parent surface and the CD wall-angle law to `rolled_cd_family` (PARENT_KIND, :29) and applies the versioned H-only terminal deformation...",
+                  "applicability": "does_not_apply",
+                  "applicability_reason": "family scope does not include this horn/finding",
+                  "scope_match": {
+                    "family": false,
+                    "mounting": true,
+                    "source": null,
+                    "band": null
+                  }
+                },
+                {
+                  "ref": "osse_ath",
+                  "kind": "family_card",
+                  "stance": "supports",
+                  "review": "unknown",
+                  "version": "48e82737944636fc07822d36eba1bc2971a33bcf66e627a249af3a411119e46d",
+                  "locator": "docs/knowledge/typologies/osse_ath.md",
+                  "excerpt": null,
+                  "applicability": "unknown",
+                  "applicability_reason": "card anchor: family-level navigation, no per-horn scope",
+                  "scope_match": {
+                    "family": null,
+                    "mounting": null,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [
+                "MECH_NUMERICAL_DISCRETIZATION",
+                "MECH_UNKNOWN"
+              ],
+              "required_to_test": [
+                "same-route control",
+                "same source bracket",
+                "verify-fidelity repeat"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_NUMERICAL_DISCRETIZATION",
+              "label": "Mesh element size at screen fidelity",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "family scope unknown for this code; band overlap not established",
+              "evidence": [
+                {
+                  "ref": "KH-014",
+                  "kind": "claim",
+                  "stance": "supports",
+                  "review": "reviewed",
+                  "version": "435e60b345b1511095eae512560b8b872d296bce0e77e28654159df73c7e51fa",
+                  "locator": "docs/knowledge/claims/KH-014_mesh_epw_declarative.md:36",
+                  "excerpt": "`mesh.epw` states a mesh density budget and the code derives a valid-frequency ceiling from it as C/(epw * edge_length); an element count or a nominal epw therefore does not establish accuracy, and the derived ceiling is a mesh statement ra...",
+                  "applicability": "unknown",
+                  "applicability_reason": "family scope unknown for this code; band overlap not established",
+                  "scope_match": {
+                    "family": null,
+                    "mounting": null,
+                    "source": null,
+                    "band": null
+                  }
+                }
+              ],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "verify-fidelity repeat"
+              ]
+            },
+            {
+              "mechanism_id": "MECH_UNKNOWN",
+              "label": "No mechanism has applicable evidence",
+              "kind": "proposed_mechanism",
+              "applicability": "unknown",
+              "applicability_reason": "no supporting evidence item",
+              "evidence": [],
+              "contrary": [],
+              "alternatives": [],
+              "required_to_test": [
+                "collect the missing arrays first"
+              ]
+            }
+          ],
+          "missing": [],
+          "support": {
+            "n_bins": 16,
+            "requested_span_oct": 4.514573172829758,
+            "observed_span_oct": 4.321928094887362,
+            "max_internal_gap_oct": 0.36364156883266574,
+            "edge_gap_oct": {
+              "lo": 0.19264507794239627,
+              "hi": 0.0
+            },
+            "endpoint_missing": {
+              "lo": true,
+              "hi": false
+            },
+            "max_gap_policy_oct": 0.5,
+            "supported": true
+          },
+          "id": "F-a21f622a6717573a"
+        }
+      ],
+      "caveats": [
+        {
+          "code": "FIDELITY_SCREEN_ONLY",
+          "text": "coarser screen-fidelity solve; HF findings need a verify-fidelity repeat"
+        },
+        {
+          "code": "FINITE_RADIUS",
+          "text": "finite-radius pressure at 10 m; not far-field validated"
+        }
+      ],
+      "summary": {
+        "checks_possible": 12,
+        "checks_run": 9,
+        "observed": 0,
+        "not_observed": 3,
+        "incomplete": 2,
+        "unsupported": 0,
+        "conflict": 0,
+        "not_applicable": 0
+      },
+      "id": "diag-a76f9a10dfb90919"
+    },
+    "investigations": {
+      "schema": "di-investigations-v1",
+      "diagnosis": "diag-a76f9a10dfb90919",
+      "items": [
+        {
+          "type": "collect_data",
+          "addresses": [
+            "F-441578297efd00d6"
+          ],
+          "mechanism_ids": [],
+          "operator": null,
+          "authority": {
+            "status": "not_computed"
+          },
+          "feasibility": {
+            "route": "not_supported",
+            "parent_seed_gate": null,
+            "size_policy": "unknown",
+            "feasible_unit_step": null,
+            "notes": []
+          },
+          "precedents": {
+            "by_grade": {
+              "P1": 0,
+              "P2": 0,
+              "P3": 0,
+              "P4": 0
+            },
+            "by_direction": {
+              "toward_target": 0,
+              "away_from_target": 0,
+              "mixed": 0,
+              "inconclusive": 0,
+              "not_measured": 0
+            }
+          },
+          "expected": {
+            "direction": "not_measured",
+            "tradeoffs": [
+              "collecting data changes no geometry"
+            ]
+          },
+          "contrary_count": 0,
+          "cost_class": "screen_solves:0",
+          "rank_key": {
+            "evidence": 0,
+            "precedent": null,
+            "authority": "not_computed",
+            "route": "not_supported",
+            "contrary": 0,
+            "cost": 0
+          },
+          "why": "COV_H_NO_TOLERANCE: an explicit numeric coverage tolerance in the goal",
+          "actions": {
+            "precedents": false,
+            "preview": false,
+            "plan": false,
+            "draft": false
+          },
+          "id": "INV-ae4ac12799628c93"
+        },
+        {
+          "type": "collect_data",
+          "addresses": [
+            "F-9380c54504dafd87"
+          ],
+          "mechanism_ids": [],
+          "operator": null,
+          "authority": {
+            "status": "not_computed"
+          },
+          "feasibility": {
+            "route": "not_supported",
+            "parent_seed_gate": null,
+            "size_policy": "unknown",
+            "feasible_unit_step": null,
+            "notes": []
+          },
+          "precedents": {
+            "by_grade": {
+              "P1": 0,
+              "P2": 0,
+              "P3": 0,
+              "P4": 0
+            },
+            "by_direction": {
+              "toward_target": 0,
+              "away_from_target": 0,
+              "mixed": 0,
+              "inconclusive": 0,
+              "not_measured": 0
+            }
+          },
+          "expected": {
+            "direction": "not_measured",
+            "tradeoffs": [
+              "collecting data changes no geometry"
+            ]
+          },
+          "contrary_count": 0,
+          "cost_class": "screen_solves:0",
+          "rank_key": {
+            "evidence": 0,
+            "precedent": null,
+            "authority": "not_computed",
+            "route": "not_supported",
+            "contrary": 0,
+            "cost": 0
+          },
+          "why": "COV_V_NO_TOLERANCE: an explicit numeric coverage tolerance in the goal",
+          "actions": {
+            "precedents": false,
+            "preview": false,
+            "plan": false,
+            "draft": false
+          },
+          "id": "INV-469f4614a34b2f81"
+        }
+      ],
+      "omitted": []
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # Horn Explorer design intelligence: reconciled implementation specification (v2)
 
 ## Latest reconciliation | 2026-12-02 local evening / 2026-12-03 UTC
-**Audit at cf9c3405; DI0-DI9 remain proposed, not implemented or released.** This update controls any stale statements in the original audit or execution package below. The earlier HEAD and six-test result are historical evidence only.
+**Historical audit at cf9c3405.** The observations in this reconciliation predate implementation; current implementation and gate status are tracked in section 12. The earlier HEAD and six-test result are historical evidence only.
 - Code commits 270c4d31 and dc04b060 landed canonical comparison/ledger artifact identity and target-profile module hardening. Reuse explorer/target_profile.py::patch_brief and brief_diff; only admitted coverage target fields and the v11+ size5 block may change. Do not write a second goal compiler. Historical scoring view still uses targets/scoring_view.py::build_scoring_view. General Explorer preference-to-brief translation is NOT established; comparison_id is not score_id. Existing Launchpad/server do not yet accept the patched brief; new lineage must bind brief bytes as well as config/plan.
 - Snapshot builder now binds curves_sha256 into content_identity and Snapshot checks it when present. Live GET /api/explorer/meta returned generation 20261202T041828Z-9eea76d0b9, schema horn_explorer_snapshot_v2, curves_sha256=null, build_logic=null, content_identity=9eea76d0b9769b02d471a91d964735d87329b42cc86f97774539b5f6470de81c. This older generation remains unverified for curve bytes. DI0 must require a verified generation or independently hash exact raw response artifacts for a bounded pilot; never claim the live generation is digest-covered or rebuild it without owner approval.
 - Universal-scoring pilot is comparison-only; strict 2 m support/admission and full-fleet replay/republication remain gated. Do not treat the canonical pilot as an objective migration or pool across distance/source/fidelity. See current ISSUES and universal_scoring_2026-12-02/08_PILOT_RESULTS.md.
@@ -130,12 +130,12 @@ Execution follows [`design_intelligence_2026-12-02/00_ORCHESTRATOR_RUNBOOK.md`](
 | Package | State | Date | Evidence | Open items |
 |---|---|---|---|---|
 | DI0 reconcile + contract freeze | gate passed (G0) | 2026-12-02 | [RUNLOG_DI0.md](../evidence/design_intelligence_2026-12-02/RUNLOG_DI0.md) · [pilot_set.json](../evidence/design_intelligence_2026-12-02/pilot_set.json) · [HANDOFF_01](../handoffs/design_intelligence/HANDOFF_01_2026-12-02.md), [re-verified 2026-12-03](../handoffs/design_intelligence/HANDOFF_01_ADDENDUM_2026-12-03.md) | historical goal unresolved for the 664 v10/v11 runs incl. FAV-001 (NOTES 2026-12-02 21:40); pilot categories 5/11/12/16 not found in the live generation; literature index stale |
-| DI1 diagnosis + evidence (Agent A) | not started | - | - | - |
-| DI2 lineage + precedents + census (Agent B) | not started | - | - | - |
-| DI3 Improve/History GUI (Agent C) + milestone demo | not started | - | - | - |
+| DI1 diagnosis + evidence (Agent A) | implemented; gate review incomplete | 2026-12-03 | [session handoff](../handoffs/design_intelligence/HANDOFF_02_2026-12-03.md) | Blind retrieval failed (recall@5 0.1714, one leak); advisory only. Historical v10/v11 goals remain unresolved. |
+| DI2 lineage + precedents + census (Agent B) | implemented; gate review incomplete | 2026-12-03 | [corrected scoped census](../evidence/design_intelligence_2026-12-02/census/census_final_2026-12-03.md) | Index covers 19 runs, not the fleet. No causal pairs meet the evidence requirements in this scope; reviewed matched-control P1 evidence needs an explicit contract. |
+| DI3 Improve/History GUI (Agent C) + milestone demo | implemented; partial checkpoint; G3 NOT PASSED | 2026-12-03 | [Session 3 handoff and continuation](../handoffs/design_intelligence/HANDOFF_03_2026-12-03.md), [evidence](../evidence/design_intelligence_2026-12-02/README.md) | Selection-goal demo, 14 browser pilots, 24 route/viewport/theme checks, verified raw plan download and targeted 460-test regression. Historical v10/v11, reviewed matched controls and performance budgets remain open; exact browser_check.py unavailable in pinned venv. |
 | DI4 changed-child preview | not started | - | - | - |
 | DI5 experiment setups via Launchpad | not started | - | - | - |
-| DI6 ML baselines (conditional on census) | not started | - | - | - |
+| DI6 ML baselines (conditional on census) | not eligible in scoped census | 2026-12-03 | [corrected scoped census](../evidence/design_intelligence_2026-12-02/census/census_final_2026-12-03.md) | Neither planning threshold is met in this scope; no fleet-wide conclusion. |
 | DI7 prospective GPU pilot (owner authorisation) | not authorised | - | - | - |
 | DI8-DI9 discover / optional provider | not started | - | - | - |
 

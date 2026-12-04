@@ -1,0 +1,20 @@
+{
+  "http_status": 200,
+  "elapsed_ms": 77.9,
+  "body": {
+    "schema": "di-history-v1",
+    "key": "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a",
+    "index": {
+      "status": "ok",
+      "generation": "20261202T041828Z-9eea76d0b9",
+      "manifest_digest": "e6370d04f2c5b462a2a6fd806a3069ac0ab0911acc10e6b08bbec81ef0fda339"
+    },
+    "came_from": {
+      "launchpad": null,
+      "warm_start_sources": []
+    },
+    "descendants": [],
+    "same_geometry": [],
+    "experiments": []
+  }
+}

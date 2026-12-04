@@ -315,6 +315,10 @@ class App:
             # silent fallback to CURRENT when that generation is gone (404 instead).
             from ..explorer import query as EX
             snap = EX.load_snapshot(self.root, generation=_q_str(q, "gen", "") or None)
+            if parts[:2] == ["explorer", "di"]:
+                # Design Intelligence: read-only diagnosis/evidence/lineage under the same pin.
+                from ..design_intelligence import http as DIH
+                return DIH.get(self.root, snap, parts[2:], q)
             if parts == ["explorer", "meta"]:
                 return EX.meta(snap)
             if parts == ["explorer", "query"]:
@@ -845,6 +849,10 @@ class App:
     def post(self, path: str, body: dict) -> object:
         parts = [unquote(p) for p in path.strip("/").split("/")][1:]
         head = parts[0] if parts else ""
+        if head == "explorer" and parts[:2] == ["explorer", "di"]:
+            # Design Intelligence is pure: plan/preview return JSON and write nothing.
+            from ..design_intelligence import http as DIH
+            return DIH.post(self.root, parts[2:], body or {})
         if head == "explorer" and parts == ["explorer", "bayes-study"]:
             # Create a Bayesian study DRAFT for a setup saved by the launchpad (registry write only;
             # data / proposals / solves stay behind the study pages' own gates).

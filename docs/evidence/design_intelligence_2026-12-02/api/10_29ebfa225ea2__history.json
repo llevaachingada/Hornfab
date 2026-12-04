@@ -1,0 +1,39 @@
+{
+  "http_status": 200,
+  "elapsed_ms": 80.3,
+  "body": {
+    "schema": "di-history-v1",
+    "key": "runs/20261114T102034Z-bo-3e3fa8/designs/29ebfa225ea2",
+    "index": {
+      "status": "ok",
+      "generation": "20261202T041828Z-9eea76d0b9",
+      "manifest_digest": "e6370d04f2c5b462a2a6fd806a3069ac0ab0911acc10e6b08bbec81ef0fda339"
+    },
+    "came_from": {
+      "launchpad": null,
+      "warm_start_sources": []
+    },
+    "descendants": [],
+    "same_geometry": [
+      {
+        "relationship": "response_variant",
+        "key": "runs/20261114T102431Z-bo-72834b/designs/29ebfa225ea2",
+        "tier": "screen",
+        "solver_sha": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f"
+      },
+      {
+        "relationship": "response_variant",
+        "key": "runs/study-72834b64942a29f1/screen/designs/29ebfa225ea2",
+        "tier": "screen",
+        "solver_sha": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f"
+      },
+      {
+        "relationship": "same_physical_response",
+        "key": "runs/study-3e3fa8aa05b730bc/screen/designs/29ebfa225ea2",
+        "tier": "screen",
+        "solver_sha": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f"
+      }
+    ],
+    "experiments": []
+  }
+}

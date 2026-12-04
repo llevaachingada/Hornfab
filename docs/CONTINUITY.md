@@ -1,5 +1,13 @@
 # CONTINUITY
 
+## 2026-12-03 (late) - Design Intelligence DI3b partial checkpoint; G3 not passed
+
+- DI1/DI2/DI3b implementation and Improve/History live wiring, on generation `20261202T041828Z-9eea76d0b9`. Browser selection-goal workflow on FAV-001 (4140768780f0): archived findings, 10 P4 unmeasured analogies, Compare, unapproved draft plan. No causal or historical-v11 claim.
+- Raw plan JSON download/copy now preserves server numeric representations (JS stringify had collapsed integral floats); API/download digest equality verified; jobs list unchanged. Same-panel action sequencing prevents late response overwrite. Precedents resolves diagnosis + investigation from one fresh report instead of two.
+- Targeted offline DI/Explorer/scoring/geometry/research run: **460 passed, 0 failures/errors/skips**; 14/14 real archived pilots opened; 24/24 automated route/width/theme cases with no unexpected errors or overflow. Full suite not run; known red baseline unchanged. Exact Python browser_check unavailable in pinned venv; installed Node browser driver used.
+- Same pinned Explorer workload against pre-DI dispatcher: exact query parity excluding measured latency, byte-identical manifest, p95 100.19 -> 101.75 ms (+1.55%, in-process). DI cold and warm latency remains over budgets. Bounded companion index refreshed (19 runs, 1,143 raw occurrences, L5/L6=0; no DI6 eligibility); retrieval stays advisory.
+- No new solves, mesh builds, jobs, dependencies, frozen contracts or historical scores. Production GUI 8765 untouched. G3 NOT PASSED; DI4+ not started. See [HANDOFF_03](handoffs/design_intelligence/HANDOFF_03_2026-12-03.md), [evidence](evidence/design_intelligence_2026-12-02/README.md), [spec](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md).
+
 ## 2026-12-03 (late) - FAV008 v3 low-side arm: null result; v3 module committed
 
 - `hornlab_search/design/generators/fav008_roll_v3_family.py` (NEW, registered, kernel

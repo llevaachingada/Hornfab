@@ -1,0 +1,213 @@
+{
+  "steps": [
+    {
+      "name": "01_open",
+      "ms": 832,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&family=FREEFORM&tier=verify&w_min=586.351&w_max=588.351&h_min=449.262&h_max=451.262&d_min=262.474&d_max=264.474&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0",
+      "ok": true
+    },
+    {
+      "name": "02_historical_unresolved",
+      "ok": false,
+      "error": "TimeoutError: locator.waitFor: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-di-findings]') to be visible\u001b[22m\n\u001b[2m    170 × locator resolved to hidden <div data-di-findings=\"\"></div>\u001b[22m\n",
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=historical"
+    },
+    {
+      "name": "03_selection_diagnosis",
+      "ms": 7331,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "04_contextual_precedents",
+      "ms": 12107,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "05_compare",
+      "ms": 1029,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "06_investigations",
+      "ms": 1158,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "07_plan_draft",
+      "ms": 6708,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "08_counterexample",
+      "ok": false,
+      "error": "TimeoutError: locator.waitFor: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-di-findings]') to be visible\u001b[22m\n\u001b[2m    175 × locator resolved to hidden <div data-di-findings=\"\"></div>\u001b[22m\n",
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261124T084536Z-screen-2d02b3%2Fdesigns%2Fec561c920d47&tab=improve&goal=historical"
+    }
+  ],
+  "errors": [],
+  "http": [
+    [
+      "01_open",
+      "meta",
+      200
+    ],
+    [
+      "01_open",
+      "query",
+      200
+    ],
+    [
+      "01_open",
+      "mesh",
+      200
+    ],
+    [
+      "01_open",
+      "mesh",
+      200
+    ],
+    [
+      "01_open",
+      "obs",
+      200
+    ],
+    [
+      "02_historical_unresolved",
+      "mesh",
+      200
+    ],
+    [
+      "02_historical_unresolved",
+      "obs",
+      200
+    ],
+    [
+      "02_historical_unresolved",
+      "improve",
+      200
+    ],
+    [
+      "02_historical_unresolved",
+      "capabilities",
+      200
+    ],
+    [
+      "03_selection_diagnosis",
+      "obs",
+      200
+    ],
+    [
+      "03_selection_diagnosis",
+      "improve",
+      200
+    ],
+    [
+      "04_contextual_precedents",
+      "precedents",
+      200
+    ],
+    [
+      "05_compare",
+      "meta",
+      200
+    ],
+    [
+      "05_compare",
+      "query",
+      200
+    ],
+    [
+      "05_compare",
+      "obs",
+      200
+    ],
+    [
+      "05_compare",
+      "obs",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "obs",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "07_plan_draft",
+      "plan",
+      200
+    ],
+    [
+      "08_counterexample",
+      "obs",
+      200
+    ],
+    [
+      "08_counterexample",
+      "improve",
+      200
+    ]
+  ],
+  "searchCard": true,
+  "compareCurves": 4,
+  "download": "plan-55f9837c0148.json"
+}

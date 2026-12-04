@@ -1,0 +1,28 @@
+{
+  "http_status": 200,
+  "elapsed_ms": 34.4,
+  "body": {
+    "schema": "di-precedents-v1",
+    "for": {
+      "key": "runs/20261114T102034Z-bo-3e3fa8/designs/29ebfa225ea2",
+      "investigation": null
+    },
+    "index": {
+      "status": "missing",
+      "build_command": "python -m hornlab_search.design_intelligence build-index --gen 20261202T041828Z-9eea76d0b9 [--families A,B] [--workers 4]"
+    },
+    "items": [],
+    "excluded": [
+      {
+        "reason": "companion index missing (P1-P3 need the scoped index)",
+        "n": 1
+      }
+    ],
+    "counts": {
+      "positive": 0,
+      "negative": 0,
+      "mixed": 0,
+      "inconclusive": 0
+    }
+  }
+}

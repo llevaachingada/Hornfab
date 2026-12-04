@@ -1,5 +1,13 @@
 # ISSUES
 
+## 2026-12-03 (late) - Design Intelligence DI3b partial checkpoint (G3 NOT PASSED)
+
+- DONE: live Improve/History tabs and selection-goal archive workflow; byte-preserving plan export, same-panel request guard and single fresh report in precedents. Targeted tests 460/460; 14 pilots and 24 automated viewport/theme route checks. [HANDOFF_03](handoffs/design_intelligence/HANDOFF_03_2026-12-03.md).
+- OPEN (scoring lane): canonical `targets/scoring_view.py` does not reconstruct v10/v11; use existing versioned scorer semantics and test real archived v11 goals, no new parser, no invented tolerance. [DI spec](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md).
+- OPEN (DI Agent B / owner): reviewed matched-control P1 evidence and brief identity for P2/P3. Bounded 19-run census has L5=0, L6=0; full-fleet CPU window not authorized. Do not train delta/forward models in this scope.
+- OPEN (DI parent + research owner): fresh Improve, precedents, plan over latency budgets; design revision-keyed or request-scoped research retrieval, preserve exact evidence freshness. Blind retrieval below floor, advisory only; new held-out cases required before promotion.
+- OPEN (GUI / parent): exact `browser_check.py` cannot run under pinned venv (Playwright absent); complete manual keyboard/focus/close and review screenshots; negative controlled precedent unavailable. G3 not claimed; DI4/DI5 held. See [evidence](evidence/design_intelligence_2026-12-02/README.md).
+
 ## 2026-12-03 (late) - FAV008 v3 low-side arm null; tooling items from the continuation
 
 - DONE: `fav008_roll_v3_family` registered (bounds rho_v [6,28], join_h [150,215]; v1/v2 unchanged);

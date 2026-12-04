@@ -1,0 +1,37 @@
+{
+  "screens": [
+    "01_overview_1440_light",
+    "02_findings_1440_light",
+    "03_hypotheses_1440_light",
+    "04_investigations_1440_light",
+    "05_contextual_precedents_1440_light",
+    "06_plan_1440_light",
+    "07_history_1440_light",
+    "08_historical_refusal_1440_light",
+    "09_noncd_1440_light",
+    "demo_08_counterexample",
+    "13_stale_generation_1440_light"
+  ],
+  "pilots": [],
+  "matrix": [],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "actions": [
+    {
+      "planByteEqual": true,
+      "download": "docs/evidence/design_intelligence_2026-12-02/api/session3_resume_plan-55f9837c0148.json",
+      "approval": {
+        "required": "owner",
+        "granted": false
+      }
+    },
+    {
+      "jobsStatus": [
+        200,
+        200
+      ],
+      "jobsEqual": true
+    }
+  ]
+}

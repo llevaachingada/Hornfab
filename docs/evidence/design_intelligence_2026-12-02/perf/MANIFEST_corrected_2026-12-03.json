@@ -1,0 +1,169 @@
+{
+  "builder_argv": [
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\hornlab_search\\design_intelligence\\__main__.py",
+    "build-index",
+    "--gen",
+    "20261202T041828Z-9eea76d0b9",
+    "--runs",
+    "runs/20261013T204408Z-screen-6bdcbd,runs/20261022T223132Z-screen-ad2b6d,runs/20261025T112519Z-screen-c6b2d8,runs/20261114T102034Z-bo-3e3fa8,runs/20261116T161157Z-turbo-0c9805,runs/20261120T185416Z-verify-9d392f,runs/20261120T185520Z-verify-fec2a6,runs/20261120T185832Z-verify-e5de4a,runs/20261124T035657Z-screen-11ff99,runs/20261124T084536Z-screen-2d02b3,runs/20261129T003650Z-sculpt-relief,runs/20261202T015015Z-screen-5edd2c,runs/20261202T015334Z-screen-5ed425,runs/20261202T015710Z-screen-653dc3,runs/20261202T020048Z-screen-a79f2e,runs/20261202T020405Z-screen-6c17ca,runs/20261202T020725Z-screen-e7f3ec,runs/20261202T021042Z-screen-06a76f,runs/ath_reference_2026-12-01/D254_A01_488_shell",
+    "--authority-keys",
+    "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0,runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6,runs/20261120T185520Z-verify-fec2a6/designs/68001408e339,runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a",
+    "--workers",
+    "4",
+    "--replace"
+  ],
+  "built_utc": "2026-12-03T23:44:07+00:00",
+  "code": {
+    "builder": "di-index-build-v1",
+    "descriptor_version": "desc-v1.0",
+    "git_head": "9a464d8780238cd4e62516669fd29514bf733640",
+    "operator_version": "op-v1",
+    "rulebook": "di-rules-v1",
+    "sampler_version": "record-v2.0"
+  },
+  "counts": {
+    "descriptor_cache": {
+      "computed": 5,
+      "hits": 1098
+    },
+    "descriptors": {
+      "error": 5,
+      "ok": 1097,
+      "refused": 1
+    },
+    "edges": {
+      "controlled_arm": 6,
+      "fidelity_pair": 217,
+      "response_variant": 786,
+      "same_physical_response": 7541,
+      "study_member": 2394,
+      "warm_start_descendant": 8
+    },
+    "occurrences": 65405,
+    "p1": 6,
+    "p1_excluded": {
+      "P1 control unresolved: design e32ca4607424 has 0 observations": 1,
+      "P1 manifest ath_native_transfer: no_explicit_control": 1,
+      "P1 manifest directional_campaign_ledger: no_explicit_control": 1,
+      "P1 manifest termination_overlay: no_explicit_control": 1
+    },
+    "p2": 0,
+    "p2_excluded": {
+      "brief sha missing/mismatch": 314142,
+      "no unit coordinates": 8,
+      "second knob above 0.1 x dominant": 6700
+    },
+    "p3": 1096,
+    "pilot_keys": [],
+    "representatives": 57864,
+    "scope": {
+      "mode": "bounded",
+      "n_designs": 1103,
+      "n_raw_occurrences": 1143,
+      "n_rows": 1103
+    },
+    "scope_families": [
+      "DIRECTIONAL_SCULPT",
+      "FREEFORM",
+      "ICW",
+      "OSSE",
+      "R-OSSE",
+      "ath_reference"
+    ],
+    "scope_observations": 1103
+  },
+  "generation": "20261202T041828Z-9eea76d0b9",
+  "inputs": {
+    "authority": {
+      "digest": "34760e24d0280a4a7c7d8f9cc3d650a5bf41cb8e9ffa71fd5d0ffdf530c7bfae",
+      "keys": [
+        "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0",
+        "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+        "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339",
+        "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a"
+      ]
+    },
+    "claims_listing_sha256": "b9a2f3c6fc6824c704c9a73772b58ddc2e82234712a7c534c759d1ab87aef7d4",
+    "curves_sha256": null,
+    "descriptor_cache": {
+      "entries": 1098,
+      "path": "descriptor_cache.json.gz"
+    },
+    "launchpad_sidecars_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "manifests": [
+      {
+        "kind": "hf16k_wp3",
+        "path": "C:/Users/hunte/Hrns/hornlab-search/docs/evidence/hf16k_wp3_v4_2026-12-01/compare.json",
+        "reason": null,
+        "status": "ok"
+      },
+      {
+        "kind": "directional_campaign_ledger",
+        "path": null,
+        "reason": "no_explicit_control",
+        "status": "refused"
+      },
+      {
+        "kind": "termination_overlay",
+        "path": null,
+        "reason": "no_explicit_control",
+        "status": "refused"
+      },
+      {
+        "kind": "cd_backbone",
+        "path": "C:/Users/hunte/Hrns/hornlab-search/docs/evidence/cd_backbone_2026-11-25/results.json + C:/Users/hunte/Hrns/hornlab-search/docs/evidence/cd_backbone_2026-11-25/neutral_parity.json",
+        "reason": null,
+        "status": "ok"
+      },
+      {
+        "kind": "ath_native_transfer",
+        "path": null,
+        "reason": "no_explicit_control",
+        "status": "refused"
+      }
+    ],
+    "scope": {
+      "families": [
+        "DIRECTIONAL_SCULPT",
+        "FREEFORM",
+        "ICW",
+        "OSSE",
+        "R-OSSE",
+        "ath_reference"
+      ],
+      "keys": [],
+      "mode": "bounded",
+      "n_designs": 1103,
+      "n_raw_occurrences": 1143,
+      "n_rows": 1103,
+      "runs": [
+        "runs/20261013T204408Z-screen-6bdcbd",
+        "runs/20261022T223132Z-screen-ad2b6d",
+        "runs/20261025T112519Z-screen-c6b2d8",
+        "runs/20261114T102034Z-bo-3e3fa8",
+        "runs/20261116T161157Z-turbo-0c9805",
+        "runs/20261120T185416Z-verify-9d392f",
+        "runs/20261120T185520Z-verify-fec2a6",
+        "runs/20261120T185832Z-verify-e5de4a",
+        "runs/20261124T035657Z-screen-11ff99",
+        "runs/20261124T084536Z-screen-2d02b3",
+        "runs/20261129T003650Z-sculpt-relief",
+        "runs/20261202T015015Z-screen-5edd2c",
+        "runs/20261202T015334Z-screen-5ed425",
+        "runs/20261202T015710Z-screen-653dc3",
+        "runs/20261202T020048Z-screen-a79f2e",
+        "runs/20261202T020405Z-screen-6c17ca",
+        "runs/20261202T020725Z-screen-e7f3ec",
+        "runs/20261202T021042Z-screen-06a76f",
+        "runs/ath_reference_2026-12-01/D254_A01_488_shell"
+      ]
+    },
+    "snapshot_sha256": "29cea019d8e8e6f4ee0255b5171bc32fb2cbc2941220bccd4035082ce3725309"
+  },
+  "manifest_digest": "f010ee984ca55b089713d42b75bb5260517c34cf5d9fbc7d64a47f3148c99eda",
+  "rss_mb": 586.3,
+  "rulebook": "di-rules-v1",
+  "schema": "di-index-manifest-v1",
+  "snapshot_content_identity": "9eea76d0b9769b02d471a91d964735d87329b42cc86f97774539b5f6470de81c",
+  "wall_s": 46.979
+}

@@ -1,0 +1,7 @@
+{
+ "kind": "termination_overlay",
+ "control": {"run": "runs/20261120T185832Z-verify-e5de4a", "design_hash": "4140768780f0"},
+ "arms": [],
+ "negative": true,
+ "notes": ["control-only: the axial overlay was held at the geometry gate; no solved treatment arm"]
+}

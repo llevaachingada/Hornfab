@@ -1,0 +1,7 @@
+{
+  "http_status": 400,
+  "elapsed_ms": 45.8,
+  "body": {
+    "error": "unknown_investigation: investigation 'INV-9961eb96e08241ed' addresses no finding"
+  }
+}

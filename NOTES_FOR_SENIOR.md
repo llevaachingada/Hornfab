@@ -2498,3 +2498,29 @@ Owner decision needed: no (optional Explorer-lane API improvement).
 - N10 recorded: opening `g_rho_v_mm` [12,28] -> [6,28] on `fav008_roll_v3` produced no design below
   13.2 mm and no J gain (60 valid, sigma 0.10, seeded at the v2 plateau); the earlier 3/6 pin at the
   12 mm wall was a small-sample artefact, not a binding optimum.
+
+
+## 2026-12-03 21:55 - Design Intelligence DI3b: stop on repeated PowerShell parser error; plan digest discrepancy
+Context: Session 3; parent browser demo and plan-digest acceptance. HEAD 9a464d87; generation 20261202T041828Z-9eea76d0b9.
+Evidence: two read-only rg calls used Bash-style brace expansion under PowerShell (first explorer{,_di}.js, second {contracts,plan,service,__main__}.py). Terminal output, respectively:
+```text
+Missing expression after unary operator ','.
+Unexpected token '_di' in expression or statement.
+Missing argument in parameter list.
+FullyQualifiedErrorId : MissingArgument
+```
+The first command was corrected; the same shell-expansion mistake occurred again. Per owner stop rule, no third diagnostic attempt.
+Separate G3 blocker: the independently downloaded Session 3 FAV-001 selection plan equals the API response, approval false, but the direct digest recomputation yielded:
+```text
+download_api_equal True digest 932c5fdf1b567afb66bc999625789711b457df5d706cc9d7c69104b539b589d9 recorded 55f9837c0148e789a7914fbdfbb7bd3a7740343ce439f61a576684a6904041e4 approval {'required': 'owner', 'granted': False}
+```
+Command used contracts.digest(x, _extra_exempt=('plan_digest',)) on the downloaded JSON. Previous continuation reported a match for this recorded digest; the discrepancy is unresolved, not proof of a faulty digest algorithm. Parent/Agent A must inspect canonicalization and test the exact downloaded artifact before accepting plan integrity.
+Rule involved: AGENTS rules 6/8, owner same-error-twice stop rule, 07 demo step 7. No change to contracts, no score rewrite, no job launch. G3 NOT PASSED.
+Other lane request: scoring owner to implement and test versioned v10/v11 historical scoring views (no alternate parser); Agent B to establish reviewed matched-control evidence; parent to address freshness-safe cache and performance. Owner decision: accept scoped index or authorize full-fleet build later; retain advisory retrieval; decide whether to approve a partial checkpoint commit rather than claim the milestone.
+What I did: stopped diagnostic work, documented the partial session. No git stage/commit/push. Session 3 handoff and evidence README record actual results.
+
+
+## 2026-12-03 (late) - DI3b resumed: plan integrity resolved, remaining G3 blockers
+Context: owner resumed after HANDOFF_03 stop. The raw HTTP JSON recomputes to the recorded digest; JS JSON.stringify had changed integral float tokens (700.0 -> 700). Preserved the canonical contract and original HTTP text for download/copy. Fresh browser download is byte-identical; independently recomputed digest 69325a6fee4bae1913830bf611f7a6b8f6100e1b1d4d421db97eaba2172ff0e6 matches recorded; approval false, launch never_from_this_object. /api/jobs before/after hash identical (640f0b068797c2afc124c24a1178a77220cce2463fdfee4fc866f4ae24d43720). 14/14 pilot response SHA prefixes unchanged. Added per-action latest guard, keyboard close/focus restoration, and one fresh Improve call in precedents. 460 targeted tests green, final 97 GUI/Explorer green. 14 pilots and 24 automated route/viewport/theme checks passed. Exact Python browser_check unavailable (pinned venv has no Playwright, greenlet or pyee); Node driver alternative, no dependencies installed.
+Authority artifact correctly refused after a package source edit; refreshed the same 19 runs/four keys in 96.951 s with lanes idle, manifest 687d94bd6b9bbeaa953e0635475a9c7ca59eff260123b4e2baa8b9c7e3421827; L5=L6=0. No full-fleet build, mesh or solve. No changed contract.
+Remaining: scoring lane v10/v11 historical goal reconstruction; Agent B reviewed matched-control and brief identity; research/DI parent freshness-safe request performance; exact browser_check and manual visual review. G3 NOT PASSED; no DI4/5 release. See HANDOFF_03 continuation and evidence README.

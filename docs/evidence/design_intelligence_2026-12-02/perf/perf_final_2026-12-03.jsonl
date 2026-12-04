@@ -1,0 +1,17 @@
+{"phase": "cold_per_design", "cycle": 1, "pilot": "fav", "improve_ms": 31308.42, "history_ms": 133.96, "actionable": true}
+{"phase": "cold_per_design", "cycle": 1, "pilot": "r8", "improve_ms": 3251.79, "history_ms": 83.65, "actionable": false}
+{"phase": "cold_per_design", "cycle": 1, "pilot": "r14", "improve_ms": 1312.24, "history_ms": 85.69, "actionable": false}
+{"phase": "cold_per_design", "cycle": 2, "pilot": "fav", "improve_ms": 31111.33, "history_ms": 320.22, "actionable": true}
+{"phase": "cold_per_design", "cycle": 2, "pilot": "r8", "improve_ms": 2860.31, "history_ms": 83.91, "actionable": false}
+{"phase": "cold_per_design", "cycle": 2, "pilot": "r14", "improve_ms": 1452.98, "history_ms": 128.53, "actionable": false}
+{"phase": "cold_per_design", "cycle": 3, "pilot": "fav", "improve_ms": 31143.58, "history_ms": 132.18, "actionable": true}
+{"phase": "cold_per_design", "cycle": 3, "pilot": "r8", "improve_ms": 3317.41, "history_ms": 89.86, "actionable": false}
+{"phase": "cold_per_design", "cycle": 3, "pilot": "r14", "improve_ms": 1467.84, "history_ms": 90.61, "actionable": false}
+{"phase": "warm", "pilot": "fav", "route": "improve", "n": 20, "p95_ms": 110.5, "max_ms": 114.84, "samples_ms": [86.76, 109.99, 108.27, 114.84, 84.6, 87.07, 102.25, 108.02, 99.14, 108.17, 109.31, 87.41, 97.06, 97.63, 88.89, 94.85, 96.44, 108.46, 110.5, 84.13]}
+{"phase": "warm", "pilot": "fav", "route": "history", "n": 20, "p95_ms": 117.3, "max_ms": 283.9, "samples_ms": [85.23, 283.9, 96.91, 86.64, 99.77, 104.86, 111.47, 113.86, 90.31, 110.58, 109.74, 117.3, 88.46, 93.07, 88.98, 109.31, 90.65, 87.72, 104.54, 93.63]}
+{"phase": "warm", "pilot": "r8", "route": "improve", "n": 20, "p95_ms": 113.4, "max_ms": 274.88, "samples_ms": [105.4, 84.38, 106.98, 86.31, 97.59, 107.66, 96.71, 104.69, 93.15, 98.74, 85.68, 101.26, 112.83, 105.29, 110.31, 113.4, 86.04, 95.17, 274.88, 86.16]}
+{"phase": "warm", "pilot": "r8", "route": "history", "n": 20, "p95_ms": 122.71, "max_ms": 142.13, "samples_ms": [89.72, 122.71, 91.48, 91.65, 105.68, 107.71, 106.56, 112.79, 104.82, 109.84, 109.64, 142.13, 114.48, 102.28, 108.15, 108.81, 112.35, 91.35, 113.17, 107.24]}
+{"phase": "warm", "pilot": "r14", "route": "improve", "n": 20, "p95_ms": 112.1, "max_ms": 287.71, "samples_ms": [108.41, 105.15, 106.06, 98.7, 106.81, 104.41, 112.1, 84.55, 104.03, 111.31, 106.34, 287.71, 100.99, 85.68, 105.53, 83.56, 101.9, 85.36, 103.13, 107.69]}
+{"phase": "warm", "pilot": "r14", "route": "history", "n": 20, "p95_ms": 110.28, "max_ms": 113.53, "samples_ms": [90.01, 98.67, 108.98, 89.88, 95.74, 84.31, 104.8, 109.66, 109.25, 89.7, 97.59, 110.28, 90.09, 109.62, 108.05, 101.0, 84.5, 85.03, 113.53, 105.51]}
+{"phase": "warm", "pilot": "fav", "route": "precedents", "n": 20, "p95_ms": 472.77, "max_ms": 484.58, "samples_ms": [261.19, 472.77, 279.01, 286.45, 277.9, 275.75, 278.75, 281.17, 280.08, 281.87, 285.65, 265.73, 484.58, 269.24, 280.29, 278.23, 277.4, 267.65, 273.28, 278.63]}
+{"phase": "warm", "pilot": "fav", "route": "plan", "n": 20, "p95_ms": 192.85, "max_ms": 386.65, "samples_ms": [169.88, 189.64, 192.85, 172.06, 168.99, 386.65, 172.51, 168.71, 171.77, 172.7, 169.42, 170.1, 181.58, 184.14, 185.76, 191.07, 166.06, 192.66, 184.48, 179.25]}

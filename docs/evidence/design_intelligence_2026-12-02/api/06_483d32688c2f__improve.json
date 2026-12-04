@@ -1,0 +1,228 @@
+{
+  "http_status": 200,
+  "elapsed_ms": 241.6,
+  "body": {
+    "goal": {
+      "schema": "di-goal-ref-v1",
+      "kind": "historical_brief",
+      "status": "unresolved",
+      "source": null,
+      "band_hz": [
+        null,
+        null
+      ],
+      "coverage": {
+        "plane_h": {
+          "mode": "none",
+          "anchors": [],
+          "basis": "total_angle"
+        },
+        "plane_v": {
+          "mode": "none",
+          "anchors": [],
+          "basis": "total_angle"
+        },
+        "onset_hz": {
+          "h": null,
+          "v": null
+        },
+        "derivation": "unknown"
+      },
+      "di": {
+        "slope_target_db_per_dec": null,
+        "slope_tolerance": null,
+        "roughness_tolerance": null
+      },
+      "observation": {
+        "distance_m": null,
+        "width_basis_default": "legacy"
+      },
+      "mapping": {
+        "status": "unsupported",
+        "note": "run config C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261129T003650Z-sculpt-relief\\config.yaml is missing or unreadable"
+      },
+      "notes": [
+        "run config C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261129T003650Z-sculpt-relief\\config.yaml is missing or unreadable"
+      ],
+      "digest": "82a617b779b85437a29a11b826af52e473dac0c6d5bb7ffe1676705677bcf4cd"
+    },
+    "diagnosis": {
+      "schema": "di-diagnosis-v1",
+      "rulebook": "di-rules-v1",
+      "observation": {
+        "schema": "di-observation-ref-v1",
+        "generation": "20261202T041828Z-9eea76d0b9",
+        "snapshot_content_identity": "9eea76d0b9769b02d471a91d964735d87329b42cc86f97774539b5f6470de81c",
+        "key": "runs/20261129T003650Z-sculpt-relief/designs/483d32688c2f",
+        "run": "runs/20261129T003650Z-sculpt-relief",
+        "tier": "screen",
+        "family": "DIRECTIONAL_SCULPT",
+        "method": "run_algorithm:matched_screen",
+        "design_hash": "483d32688c2f",
+        "physical_id": "584c60f74f997bbe",
+        "metrics_sha256": "b87c27279e86fab60936daeca99f12505fb788bdfbf292b5c17d0e27644129fc",
+        "response_sha256": null,
+        "dup_of": null,
+        "resolved_from": null,
+        "physical_id_conflict": false,
+        "conventions": {
+          "conv_key": "04050540f2f7",
+          "distance_m": 10.0,
+          "source_motion": "normal",
+          "z_throat_convention": "exp(-i*omega*t); z = Z_specific/(rho*c); mass-like loading has Im < 0",
+          "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)"
+        },
+        "feature_status": "ok",
+        "digest": "6a8beac526d7b1e204031cbb548e0dc49bfd95e5cad98bdd11c19d806cfd3a48"
+      },
+      "goal": {
+        "schema": "di-goal-ref-v1",
+        "kind": "historical_brief",
+        "status": "unresolved",
+        "source": null,
+        "band_hz": [
+          null,
+          null
+        ],
+        "coverage": {
+          "plane_h": {
+            "mode": "none",
+            "anchors": [],
+            "basis": "total_angle"
+          },
+          "plane_v": {
+            "mode": "none",
+            "anchors": [],
+            "basis": "total_angle"
+          },
+          "onset_hz": {
+            "h": null,
+            "v": null
+          },
+          "derivation": "unknown"
+        },
+        "di": {
+          "slope_target_db_per_dec": null,
+          "slope_tolerance": null,
+          "roughness_tolerance": null
+        },
+        "observation": {
+          "distance_m": null,
+          "width_basis_default": "legacy"
+        },
+        "mapping": {
+          "status": "unsupported",
+          "note": "run config C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261129T003650Z-sculpt-relief\\config.yaml is missing or unreadable"
+        },
+        "notes": [
+          "run config C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261129T003650Z-sculpt-relief\\config.yaml is missing or unreadable"
+        ],
+        "digest": "82a617b779b85437a29a11b826af52e473dac0c6d5bb7ffe1676705677bcf4cd"
+      },
+      "inputs": {
+        "curves": {
+          "grid": "addf0f077f2f2e8f",
+          "n_freqs": 18,
+          "f_min": 250.0,
+          "f_max": 8000.0
+        },
+        "width_basis": "main_lobe",
+        "width_basis_reason": "features ok",
+        "response_npz": {
+          "used": false,
+          "path": null
+        },
+        "max_gap_policy_oct": 0.5,
+        "source_radius": {
+          "mm": null,
+          "provenance": null,
+          "f_c_hz": null
+        }
+      },
+      "status": "insufficient_evidence",
+      "checks": [],
+      "findings": [],
+      "caveats": [
+        {
+          "code": "FIDELITY_SCREEN_ONLY",
+          "text": "coarser screen-fidelity solve; HF findings need a verify-fidelity repeat"
+        },
+        {
+          "code": "FINITE_RADIUS",
+          "text": "finite-radius pressure at 10 m; not far-field validated"
+        }
+      ],
+      "summary": {
+        "checks_possible": 0,
+        "checks_run": 0,
+        "observed": 0,
+        "not_observed": 0,
+        "incomplete": 0,
+        "unsupported": 0,
+        "conflict": 0,
+        "not_applicable": 0
+      },
+      "id": "diag-45c814406513de29"
+    },
+    "investigations": {
+      "schema": "di-investigations-v1",
+      "diagnosis": "diag-45c814406513de29",
+      "items": [
+        {
+          "type": "no_supported_action",
+          "addresses": [],
+          "mechanism_ids": [],
+          "operator": null,
+          "authority": {
+            "status": "not_computed"
+          },
+          "feasibility": {
+            "route": "not_supported",
+            "parent_seed_gate": null,
+            "size_policy": "unknown",
+            "feasible_unit_step": null,
+            "notes": []
+          },
+          "precedents": {
+            "by_grade": {
+              "P1": 0,
+              "P2": 0,
+              "P3": 0,
+              "P4": 0
+            },
+            "by_direction": {
+              "toward_target": 0,
+              "away_from_target": 0,
+              "mixed": 0,
+              "inconclusive": 0,
+              "not_measured": 0
+            }
+          },
+          "expected": {
+            "direction": "not_measured",
+            "tradeoffs": []
+          },
+          "contrary_count": 0,
+          "cost_class": "screen_solves:0",
+          "rank_key": {
+            "evidence": 0,
+            "precedent": null,
+            "authority": "not_computed",
+            "route": "not_supported",
+            "contrary": 0,
+            "cost": 0
+          },
+          "why": "no observed finding has an evidence-bearing mechanism whose geometry role is carried by an operator with active or conditional authority",
+          "actions": {
+            "precedents": false,
+            "preview": false,
+            "plan": false,
+            "draft": false
+          },
+          "id": "INV-9961eb96e08241ed"
+        }
+      ],
+      "omitted": []
+    }
+  }
+}

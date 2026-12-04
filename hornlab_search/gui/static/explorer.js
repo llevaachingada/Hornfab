@@ -4,6 +4,8 @@
 // v2: full run archive (CMA, CMA-ME, Bayesian studies, verification, manual) + preference ranking.
 
 import { init3d, mirrorMesh } from "./view3d.js";
+import { diTabsHtml, mountDI, cancelDI } from "./explorer_di.js";
+export * from "./explorer_di.js";
 
 const STYLE_ID = "explorer-style";
 const CSS = `
@@ -57,26 +59,103 @@ const CSS = `
 .ex-chip input:checked+span{border-color:var(--accent);background:var(--accent-soft)}
 .ex-chip input:focus-visible+span{outline:2px solid var(--accent)}
 .ex-3d{position:relative;height:clamp(260px,38vh,380px);border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--viz-canvas);margin:6px 0 2px}
+.di-tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin:10px 0 14px;overflow-x:auto}
+.di-tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--label);font:inherit;font-weight:600;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.di-tab[aria-selected=true]{color:var(--accent-strong);border-bottom-color:var(--accent)}
+.di-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.di-goalbar{margin:0 0 12px}
+.di-goal-radios{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem;margin:.2em 0}
+.di-goal-radios label{display:inline-flex;gap:6px;align-items:baseline}
+.di-goal-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.di-chip{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--rule);border-radius:999px;padding:2px 9px;font-size:.78rem;background:var(--surface);white-space:nowrap}
+.di-chip-off{color:var(--muted);border-style:dashed}
+.di-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:16px;align-items:start}
+.di-grid>*{min-width:0}
+@media (max-width:1099px){.di-grid{grid-template-columns:1fr}}
+.di-col-chart{position:sticky;top:8px}
+@media (max-width:1099px){.di-col-chart{position:static}}
+.di-summary{border-left:3px solid var(--rule);padding-left:10px;margin:8px 0 14px}
+.di-counts{display:flex;flex-wrap:wrap;gap:6px 12px;margin:.2em 0;font-size:.86rem;align-items:center}
+.di-report{margin:.3em 0;font-weight:600}
+.di-caveats{font-size:.8rem;color:var(--muted);margin:.2em 0}
+.di-checks{font-size:.82rem;margin:.3em 0}
+.di-pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 8px;font-size:.72rem;background:var(--accent-soft);color:var(--accent-strong);white-space:nowrap;font-weight:600}
+.di-ico{font-weight:700}
+.di-pill-not_applicable,.di-pill-unsupported{background:transparent;color:var(--muted);border:1px solid var(--rule)}
+.di-pill-incomplete{background:var(--warn-soft);color:var(--warn)}
+.di-pill-conflict{background:var(--bad-soft);color:var(--bad)}
+.di-finding{border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:8px;padding:8px 10px;margin:0 0 10px;background:var(--surface)}
+.di-finding-sel{outline:2px solid var(--accent);outline-offset:-1px}
+.di-finding-head{cursor:pointer}
+.di-finding-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.di-finding-title{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:.95rem;margin:.1em 0}
+.di-finding-where,.di-finding-nums{margin:.15em 0;font-size:.8rem;color:var(--label)}
+.di-finding-actions{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0 0}
+.di-hyps-wrap{margin:10px 0}
+.di-hyps-head{margin:.2em 0;font-size:.92rem}
+.di-hyps{list-style:none;padding:0;margin:0}
+.di-hyp{border-top:1px solid var(--rule);padding:6px 0}
+.di-hyp-label{margin:.1em 0;font-size:.88rem}
+.di-hyp p{margin:.15em 0}
+.di-hyp-group summary{cursor:pointer;font-weight:600;font-size:.82rem;margin:.3em 0}
+.di-app-applies{background:var(--accent-soft);color:var(--accent-strong)}
+.di-app-does_not_apply{background:transparent;color:var(--muted);border:1px solid var(--rule)}
+.di-evid{font-family:var(--f-mono);font-size:.72rem}
+.di-evid-contradicts{border-color:var(--bad);color:var(--bad)}
+.di-evid-supports{border-color:var(--good)}
+.di-evid-link{text-decoration:none}
+.di-inv{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:0 0 12px;background:var(--surface)}
+.di-inv-head{margin:.1em 0;font-size:1rem}
+.di-inv p{margin:.2em 0;font-size:.86rem}
+.di-key{font-family:var(--f-mono);font-size:.78rem;color:var(--label)}
+.di-tblwrap{overflow-x:auto}
+.di-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.di-tbl caption{text-align:left;font-size:.78rem;color:var(--muted);padding:0 0 4px}
+.di-tbl th,.di-tbl td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.di-tbl td.num{text-align:right;font-family:var(--f-mono)}
+.di-mono{font-family:var(--f-mono);font-size:.78rem;word-break:break-all}
+.di-banner{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:6px 10px;font-weight:600;margin:.3em 0 .6em}
+.di-note{border-left:3px solid var(--warn);padding-left:10px;margin:.4em 0;font-size:.86rem}
+.di-prev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.di-svg{width:100%;height:auto;display:block;background:var(--viz-canvas);border-radius:6px}
+.di-prec-bad{background:var(--bad-soft)}
+.di-help{font-size:.75rem;color:var(--muted);margin:.2em 0}
+.di-plan-actions{display:flex;flex-wrap:wrap;gap:8px;margin:.5em 0}
+@media (max-width:760px){
+  .di-goal-radios{flex-direction:column;gap:6px}
+  .di-finding-actions .btn,.di-inv .btn,.di-plan-actions .btn{min-height:44px}
+  .di-tbl thead{display:none}
+  .di-tbl tr{display:grid;grid-template-columns:1fr;gap:2px;border-bottom:1px solid var(--rule);padding:6px 0}
+  .di-tbl td{border:0;padding:1px 0}
+  .di-tbl td[data-label]::before{content:attr(data-label) ": ";color:var(--muted);font-size:.72rem}
+}
 `;
 
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt = (v, d = 2) => (v == null || !Number.isFinite(+v)) ? "—" : (+v).toFixed(d);
+export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export const fmt = (v, d = 2) => (v == null || !Number.isFinite(+v)) ? "—" : (+v).toFixed(d);
 
 async function api(path) {
   const r = await fetch(path);
   if (!r.ok) {
     let msg = r.status + "";
     try { msg += " " + ((await r.json()).error || ""); } catch { /* not JSON */ }
-    throw new Error(msg);
+    const error = new Error(msg); error.status = r.status; throw error;
   }
   return r.json();
 }
 
-const FIELDS = ["w_max","h_max","d_max","w_min","h_min","d_min","family","method","tier","grade_max","evidence",
+export const FIELDS = ["w_max","h_max","d_max","w_min","h_min","d_min","family","method","tier","grade_max","evidence",
                 "cohort","dedup","size_basis","band_lo","band_hi","h_lo","h_hi","v_lo","v_hi","corridor_min_frac",
                 "corridor_min_wfrac","max_gap_oct","require_endpoints","no_multilobe","rank","sort","pref","rho",
                 "px","py","page","page_size","show","gen","width_basis","max_outside_db","max_balloon_outside_db",
-                "load_threshold","load_dwell","load_onset_max","conv","distance","source_motion","horn","view"];
+                "load_threshold","load_dwell","load_onset_max","conv","distance","source_motion","horn","view",
+                "tab","goal","inv","pr","g_band_lo","g_band_hi","g_h_lo","g_h_hi","g_v_lo","g_v_hi",
+                "g_max_gap_oct","g_width_basis","g_load_threshold","g_di_slope","g_di_slope_tol"];
+
+// UI-only names: they shape the horn page (tab, goal, investigation, precedent) and never reach the
+// strict query API. serverQuery strips them; hornHref keeps goal and g_* for the next horn.
+const DI_UI_FIELDS = ["tab","goal","inv","pr","g_band_lo","g_band_hi","g_h_lo","g_h_hi","g_v_lo","g_v_hi",
+                      "g_max_gap_oct","g_width_basis","g_load_threshold","g_di_slope","g_di_slope_tol"];
 
 // Starting points only: every value lands in the form and stays editable. None is a universal score.
 const PRESETS = {
@@ -93,7 +172,7 @@ const PRESETS = {
   "Home700 V11 (canonical J)": {cohort: "v11_ledger", sort: "canonical_j"},
 };
 
-function numIn(name, label, unit, q, step = "any") {
+export function numIn(name, label, unit, q, step = "any") {
   return `<label>${esc(label)}<span><input type="number" step="${step}" name="${name}" value="${esc(q.get(name) || "")}"
     aria-label="${esc(label)} ${esc(unit)}"> ${esc(unit)}</span></label>`;
 }
@@ -273,8 +352,9 @@ function auxSvg(c) {
   <p class="ex-help"><span style="color:var(--cat-1)">■ full-sphere DI</span> (sin θ quadrature) · <span style="color:var(--cat-3)">■ Re(z_throat)/ρc</span> with the 0.7 reference dashed. Stored frequencies only.</p>`;
 }
 
-function hornHref(q, key) {
+export function hornHref(q, key) {
   const p = new URLSearchParams(q); p.set("horn", key); p.delete("show");
+  for (const k of ["tab", "inv", "pr"]) p.delete(k);
   return "#/explorer?" + p.toString();
 }
 
@@ -435,6 +515,7 @@ const saveTray = t => sessionStorage.setItem(TRAY_KEY, JSON.stringify([...t].sli
 let _gen = 0;
 
 export async function viewExplorer(root, query = "") {
+  cancelDI();
   if (!document.getElementById(STYLE_ID)) {
     const s = document.createElement("style"); s.id = STYLE_ID; s.textContent = CSS; document.head.appendChild(s);
   }
@@ -472,7 +553,7 @@ export async function viewExplorer(root, query = "") {
     go(p);
   });
 
-  if (![...q.keys()].some(k => !["gen", "view"].includes(k))) {
+  if (![...q.keys()].some(k => !["gen", "view", ...DI_UI_FIELDS].includes(k))) {
     right.innerHTML = guidedHtml() + `<p class="ex-help">Prefer every setting? Use the full form (beside or below this), or pick one of the common goals there.</p>`;
     right.querySelector("#ex-guide-form").addEventListener("submit", ev => {
       ev.preventDefault();
@@ -644,21 +725,37 @@ function isobarLegend() {
 
 async function viewHorn(root, q) {
   const key = q.get("horn");
-  const back = new URLSearchParams(q); back.delete("horn");
+  const back = new URLSearchParams(q);
+  for (const k of ["horn", ...DI_UI_FIELDS]) back.delete(k);
   const backHref = "#/explorer" + (back.toString() ? "?" + back.toString() : "");
   const withGen = obj => { const u = new URLSearchParams(obj); if (q.get("gen")) u.set("gen", q.get("gen")); return u; };
   root.innerHTML = `<p><a class="btn" href="${esc(backHref)}">← Back to results</a></p><div id="hp" aria-live="polite"><p class="muted">Loading horn…</p></div>`;
   const host = root.querySelector("#hp");
   let d;
   try { d = await api("/api/explorer/obs?" + withGen({key})); }
-  catch (e) { host.innerHTML = `<div class="card"><p><b>This horn is not in the current index.</b> ${esc(e.message)}</p></div>`; return; }
+  catch (e) {
+    if (!host.isConnected) return;
+    if (e.status === 404 && q.get("gen")) {
+      const current = new URLSearchParams(q); current.delete("gen");
+      host.innerHTML = `<p class="di-banner" role="alert">This index generation is no longer available. <a href="#/explorer?${esc(current.toString())}">Open the current index</a></p>`;
+    } else host.innerHTML = `<div class="card"><p><b>This horn is not in the current index.</b> ${esc(e.message)}</p></div>`;
+    return;
+  }
+  if (!host.isConnected) return;
   const o = d.observation, c = d.curves, L = d.links || {}, led = o.ledger || {}, sz = o.size || {};
   const kv = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
   const can = led.canonical || {};
+  const activeTab = ["improve", "history"].includes(q.get("tab")) ? q.get("tab") : "overview";
+  if (activeTab !== "overview") {
+    host.innerHTML = `<header><h2>${esc(o.family || "Horn")} horn</h2><p class="muted">${esc(o.design_hash)}</p></header>${diTabsHtml(activeTab)}<div id="di-panel-${activeTab}" role="tabpanel" aria-labelledby="di-tab-${activeTab}" aria-live="polite"><h3 tabindex="-1">${activeTab === "improve" ? "Improve" : "History"}</h3><div data-di-content>Loading…</div></div>`;
+    mountDI(host, q, d);
+    return;
+  }
   host.innerHTML = `
     <header><h2 style="margin:.2em 0">${esc(o.family || "Horn")} horn ${o.dims_mm ? `· ${o.dims_mm.map(v => fmt(v, 0)).join(" × ")} mm` : ""}</h2>
       <p class="muted" style="margin:0">${esc(o.design_hash)} · <span class="ex-pill">${o.tier === "verify" ? "verified" : "screened"}</span>
         <span class="ex-pill">${esc(METHOD_WORDS(o.method))}</span>${o.exclusion ? ` <span class="ex-pill warn">${esc(o.exclusion)}</span>` : ""}</p></header>
+    ${diTabsHtml("overview")}<div id="di-panel-overview" role="tabpanel" aria-labelledby="di-tab-overview"><h3 class="di-sr-only" tabindex="-1">Overview</h3></div>
     <div class="ex-hp-top">
       <div><div class="ex-3d ex-3d-big" data-v3d aria-label="3D view of the stored solve mesh"><div class="view3d-fallback">Loading 3D…</div></div>
         <p class="ex-help ex-3d-note">Drag to orbit, scroll to zoom.</p></div>
@@ -689,6 +786,7 @@ async function viewHorn(root, q) {
     </section>`;
   load3d(host, "/api/explorer/mesh?" + withGen({key}));
   wireNext(host, o, L, q);
+  mountDI(host, q, d);
   const iso = host.querySelector("#hp-iso"), par = host.querySelector("#hp-params");
   if (!L.design_api) {
     iso.innerHTML = `<p class="muted">Polar maps need the run pages, which cannot address this folder.</p>`;
@@ -883,9 +981,9 @@ function wireNext(host, o, L, q) {
 // ---------------------------------------------------------------- plain-language layer (P4)
 
 // UI-only URL fields never reach the strict server query (it refuses unknown fields by design).
-function serverQuery(q) {
+export function serverQuery(q) {
   const p = new URLSearchParams(q);
-  for (const k of ["view", "horn"]) p.delete(k);
+  for (const k of ["view", "horn", ...DI_UI_FIELDS]) p.delete(k);
   return p.toString();
 }
 

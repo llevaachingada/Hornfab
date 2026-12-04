@@ -1,0 +1,20 @@
+{
+  "http_status": 200,
+  "elapsed_ms": 78.6,
+  "body": {
+    "schema": "di-history-v1",
+    "key": "runs/ath_reference_2026-12-01/D254_A01_488_shell/designs/7cde3f089975",
+    "index": {
+      "status": "ok",
+      "generation": "20261202T041828Z-9eea76d0b9",
+      "manifest_digest": "e6370d04f2c5b462a2a6fd806a3069ac0ab0911acc10e6b08bbec81ef0fda339"
+    },
+    "came_from": {
+      "launchpad": null,
+      "warm_start_sources": []
+    },
+    "descendants": [],
+    "same_geometry": [],
+    "experiments": []
+  }
+}

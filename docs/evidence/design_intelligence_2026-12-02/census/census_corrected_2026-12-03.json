@@ -1,0 +1,368 @@
+{
+  "breakdowns": {
+    "l2_by_cohort": {
+      "04050540f2f7|a0c4b79b3f7a24ff": 7,
+      "04050540f2f7|addf0f077f2f2e8f": 205,
+      "04050540f2f7|f790b6b2c88fe30e": 3,
+      "2669c60ce0aa|a9d3ef710e9d3bc7": 1,
+      "2669c60ce0aa|addf0f077f2f2e8f": 1,
+      "a99e82fbac8e|1babb6e556c33276": 99,
+      "a99e82fbac8e|6a201e3d589a3593": 787
+    },
+    "l2_by_distance_m": {
+      "10.0": 215,
+      "2.0": 888
+    },
+    "l2_by_family": {
+      "DIRECTIONAL_SCULPT": 4,
+      "FREEFORM": 9,
+      "ICW": 787,
+      "OSSE": 203,
+      "R-OSSE": 99,
+      "ath_reference": 1
+    },
+    "l2_by_source_motion": {
+      "normal": 1103
+    },
+    "l2_by_tier": {
+      "screen": 1100,
+      "verify": 3
+    },
+    "p1_by_manifest_kind": {
+      "hf16k_wp3": 6
+    },
+    "pairs_by_family_role": {},
+    "pilot_coverage": {
+      "advisor_abstention": {
+        "reason": "the case-based advisor's abstention is measured by the diagnosis + recommendation path on a goal, which the census does not run; the precedent-coverage proxy above is what this build can state",
+        "status": "not_computed"
+      },
+      "n_descriptor_error_or_absent": 2,
+      "n_descriptor_ok": 11,
+      "n_descriptor_refused": 1,
+      "n_in_scope": 14,
+      "n_out_of_scope": 0,
+      "n_pilots": 14,
+      "n_with_any_precedent": 10,
+      "rows": [
+        {
+          "descriptor_status": "ok",
+          "family": "FREEFORM",
+          "has_any_precedent": false,
+          "in_scope": true,
+          "key": "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "OSSE",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "OSSE",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "OSSE",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "OSSE",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "OSSE",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c"
+        },
+        {
+          "descriptor_status": "error",
+          "family": "DIRECTIONAL_SCULPT",
+          "has_any_precedent": false,
+          "in_scope": true,
+          "key": "runs/20261129T003650Z-sculpt-relief/designs/483d32688c2f"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "OSSE",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261116T161157Z-turbo-0c9805/designs/00826f071b24"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "R-OSSE",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261022T223132Z-screen-ad2b6d/designs/0248b4e07553"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "ICW",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "OSSE",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261114T102034Z-bo-3e3fa8/designs/29ebfa225ea2"
+        },
+        {
+          "descriptor_status": "refused",
+          "family": "FREEFORM",
+          "has_any_precedent": false,
+          "in_scope": true,
+          "key": "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a"
+        },
+        {
+          "descriptor_status": "ok",
+          "family": "ICW",
+          "has_any_precedent": true,
+          "in_scope": true,
+          "key": "runs/20261013T204408Z-screen-6bdcbd/designs/bf573c342187"
+        },
+        {
+          "descriptor_status": "error",
+          "family": "ath_reference",
+          "has_any_precedent": false,
+          "in_scope": true,
+          "key": "runs/ath_reference_2026-12-01/D254_A01_488_shell/designs/7cde3f089975"
+        }
+      ]
+    },
+    "scope": {
+      "full_generation_raw_occurrences": 65405,
+      "keys": [],
+      "mode": "bounded",
+      "n_raw_occurrences": 1143,
+      "runs": [
+        "runs/20261013T204408Z-screen-6bdcbd",
+        "runs/20261022T223132Z-screen-ad2b6d",
+        "runs/20261025T112519Z-screen-c6b2d8",
+        "runs/20261114T102034Z-bo-3e3fa8",
+        "runs/20261116T161157Z-turbo-0c9805",
+        "runs/20261120T185416Z-verify-9d392f",
+        "runs/20261120T185520Z-verify-fec2a6",
+        "runs/20261120T185832Z-verify-e5de4a",
+        "runs/20261124T035657Z-screen-11ff99",
+        "runs/20261124T084536Z-screen-2d02b3",
+        "runs/20261129T003650Z-sculpt-relief",
+        "runs/20261202T015015Z-screen-5edd2c",
+        "runs/20261202T015334Z-screen-5ed425",
+        "runs/20261202T015710Z-screen-653dc3",
+        "runs/20261202T020048Z-screen-a79f2e",
+        "runs/20261202T020405Z-screen-6c17ca",
+        "runs/20261202T020725Z-screen-e7f3ec",
+        "runs/20261202T021042Z-screen-06a76f",
+        "runs/ath_reference_2026-12-01/D254_A01_488_shell"
+      ]
+    }
+  },
+  "exclusions": {
+    "descriptors": {
+      "error": 5,
+      "ok": 1097,
+      "refused": 1
+    },
+    "metrics_unreadable": 0,
+    "no_metrics_json": 38,
+    "p1_refused_or_unresolved": {
+      "P1 control unresolved: design e32ca4607424 has 0 observations": 1,
+      "P1 manifest ath_native_transfer: no_explicit_control": 1,
+      "P1 manifest directional_campaign_ledger: no_explicit_control": 1,
+      "P1 manifest termination_overlay: no_explicit_control": 1
+    },
+    "p2_rejected": {
+      "brief sha missing/mismatch": 314142,
+      "no unit coordinates": 8,
+      "second knob above 0.1 x dominant": 6700
+    },
+    "pairs_outside_scope": 217,
+    "solve_failed_or_refused": 0,
+    "tier_collision_not_replayed": 0
+  },
+  "funnel": {
+    "L0": {
+      "by_family": {
+        "DIRECTIONAL_SCULPT": 4,
+        "FREEFORM": 9,
+        "ICW": 800,
+        "OSSE": 219,
+        "R-OSSE": 110,
+        "ath_reference": 1
+      },
+      "definition": "raw occurrences in the pinned generation (bounded scope)",
+      "n": 1143
+    },
+    "L1": {
+      "by_family": {
+        "DIRECTIONAL_SCULPT": 4,
+        "FREEFORM": 9,
+        "ICW": 800,
+        "OSSE": 217,
+        "R-OSSE": 110,
+        "ath_reference": 1
+      },
+      "definition": "representative physical responses (bounded scope)",
+      "n": 1141,
+      "physical_id_conflict_rows": 3
+    },
+    "L2": {
+      "by_family": {
+        "DIRECTIONAL_SCULPT": 4,
+        "FREEFORM": 9,
+        "ICW": 787,
+        "OSSE": 203,
+        "R-OSSE": 99,
+        "ath_reference": 1
+      },
+      "definition": "L1 with usable curves and feature_status == ok (bounded scope)",
+      "n": 1103
+    },
+    "L3": {
+      "definition": "L2 partitioned by conv_key x grid (bounded scope)",
+      "n": 1103,
+      "n_cohorts": 7,
+      "rows_without_cohort": 0
+    },
+    "L4": {
+      "by_relationship": {
+        "P1": 6,
+        "P2": 0,
+        "P3": 7273,
+        "fidelity_pair": 0
+      },
+      "definition": "candidate pairs by relationship type (bounded scope)",
+      "n": 7279
+    },
+    "L5": {
+      "by_relationship": {
+        "P1": 6,
+        "P2": 0,
+        "P3": 7273,
+        "fidelity_pair": 0
+      },
+      "definition": "L4 pairs passing every recorded compatibility check (bounded scope)",
+      "n": 7279
+    },
+    "L6": {
+      "basis": "P1 + P2 causal candidates",
+      "definition": "independent parent groups (parent or run shared = one) (bounded scope)",
+      "n": 1
+    }
+  },
+  "generation": "20261202T041828Z-9eea76d0b9",
+  "notes": [
+    "scope: bounded; runs=['runs/20261013T204408Z-screen-6bdcbd', 'runs/20261022T223132Z-screen-ad2b6d', 'runs/20261025T112519Z-screen-c6b2d8', 'runs/20261114T102034Z-bo-3e3fa8', 'runs/20261116T161157Z-turbo-0c9805', 'runs/20261120T185416Z-verify-9d392f', 'runs/20261120T185520Z-verify-fec2a6', 'runs/20261120T185832Z-verify-e5de4a', 'runs/20261124T035657Z-screen-11ff99', 'runs/20261124T084536Z-screen-2d02b3', 'runs/20261129T003650Z-sculpt-relief', 'runs/20261202T015015Z-screen-5edd2c', 'runs/20261202T015334Z-screen-5ed425', 'runs/20261202T015710Z-screen-653dc3', 'runs/20261202T020048Z-screen-a79f2e', 'runs/20261202T020405Z-screen-6c17ca', 'runs/20261202T020725Z-screen-e7f3ec', 'runs/20261202T021042Z-screen-06a76f', 'runs/ath_reference_2026-12-01/D254_A01_488_shell']; keys=[]; L0 is the raw occurrence count IN THIS SCOPE (1143), not the fleet L0 (full generation 65405).",
+    "All funnel levels use the same scoped pool; scoped counts are never presented as fleet counts.",
+    "thresholds are evaluated on the scoped cohort; they are not a fleet statement.",
+    "L1 folds only same physical_solve_id AND identical stored curves; a physical_id_conflict row stays a separate observation.",
+    "L2 requires features.status == ok and a stored curve; absent arrays are never imputed.",
+    "L4 counts fidelity pairs but they are never causal and never enter L6.",
+    "L6 merges pairs that share a reference observation or a run.",
+    "Campaign counts use a run as the proxy because the archive records no campaign id.",
+    "P2 candidates come from sweeps and banks; CMA random multi-knob steps mostly fail the dominance rule (counted in exclusions.p2_rejected).",
+    "The advisor abstention is not computed here (typed not_computed, never zero)."
+  ],
+  "schema": "di-census-v1",
+  "thresholds": {
+    "decision": "publish_census_keep_case_based_advisor",
+    "delta_model": {
+      "any_operator_met": false,
+      "operators": [],
+      "predeclared": {
+        "min_groups": 20
+      }
+    },
+    "forward_model": {
+      "any_cohort_met": false,
+      "cohorts": [
+        {
+          "campaign_basis": "run counted as the campaign proxy; no campaign id is recorded in the archive",
+          "cohort": "a99e82fbac8e|6a201e3d589a3593",
+          "family": "ICW",
+          "n_campaigns_proxy": 1,
+          "n_l2": 787,
+          "n_runs": 1,
+          "threshold_met": false
+        },
+        {
+          "campaign_basis": "run counted as the campaign proxy; no campaign id is recorded in the archive",
+          "cohort": "04050540f2f7|addf0f077f2f2e8f",
+          "family": "OSSE",
+          "n_campaigns_proxy": 5,
+          "n_l2": 205,
+          "n_runs": 5,
+          "threshold_met": false
+        },
+        {
+          "campaign_basis": "run counted as the campaign proxy; no campaign id is recorded in the archive",
+          "cohort": "a99e82fbac8e|1babb6e556c33276",
+          "family": "R-OSSE",
+          "n_campaigns_proxy": 1,
+          "n_l2": 99,
+          "n_runs": 1,
+          "threshold_met": false
+        },
+        {
+          "campaign_basis": "run counted as the campaign proxy; no campaign id is recorded in the archive",
+          "cohort": "04050540f2f7|a0c4b79b3f7a24ff",
+          "family": "FREEFORM",
+          "n_campaigns_proxy": 7,
+          "n_l2": 7,
+          "n_runs": 7,
+          "threshold_met": false
+        },
+        {
+          "campaign_basis": "run counted as the campaign proxy; no campaign id is recorded in the archive",
+          "cohort": "04050540f2f7|f790b6b2c88fe30e",
+          "family": "OSSE",
+          "n_campaigns_proxy": 3,
+          "n_l2": 3,
+          "n_runs": 3,
+          "threshold_met": false
+        },
+        {
+          "campaign_basis": "run counted as the campaign proxy; no campaign id is recorded in the archive",
+          "cohort": "2669c60ce0aa|a9d3ef710e9d3bc7",
+          "family": "FREEFORM",
+          "n_campaigns_proxy": 1,
+          "n_l2": 1,
+          "n_runs": 1,
+          "threshold_met": false
+        },
+        {
+          "campaign_basis": "run counted as the campaign proxy; no campaign id is recorded in the archive",
+          "cohort": "2669c60ce0aa|addf0f077f2f2e8f",
+          "family": "ath_reference",
+          "n_campaigns_proxy": 1,
+          "n_l2": 1,
+          "n_runs": 1,
+          "threshold_met": false
+        }
+      ],
+      "predeclared": {
+        "min_campaigns": 2,
+        "min_l2": 300,
+        "min_runs": 10
+      }
+    },
+    "note": "A pass only allows an attempt; it proves nothing. Below both thresholds the census is the result and the deterministic case-based advisor stays.",
+    "rules_version": "di-thresholds-v1"
+  }
+}
