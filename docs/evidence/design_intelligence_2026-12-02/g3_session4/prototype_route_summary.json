@@ -1,0 +1,63 @@
+{
+  "history": {
+    "cold_ms": [
+      105.948,
+      91.887,
+      94.747
+    ],
+    "warm_n": 20,
+    "warm_p50_ms": 74.4125,
+    "warm_p95_ms": 96.295,
+    "budgets_ms": [
+      2000,
+      500
+    ],
+    "pass": true
+  },
+  "improve": {
+    "cold_ms": [
+      1766.537,
+      1847.061,
+      1886.551
+    ],
+    "warm_n": 20,
+    "warm_p50_ms": 683.5065,
+    "warm_p95_ms": 870.865,
+    "budgets_ms": [
+      3000,
+      1000
+    ],
+    "pass": true
+  },
+  "precedents": {
+    "cold_ms": [
+      678.399,
+      764.63,
+      757.728
+    ],
+    "warm_n": 20,
+    "warm_p50_ms": 771.3975,
+    "warm_p95_ms": 863.757,
+    "budgets_ms": [
+      4000,
+      1500
+    ],
+    "pass": true
+  },
+  "plan": {
+    "cold_ms": [
+      847.75,
+      918.952,
+      1111.23
+    ],
+    "warm_n": 20,
+    "warm_p50_ms": 820.4575,
+    "warm_p95_ms": 976.787,
+    "budgets_ms": [
+      5000,
+      2000
+    ],
+    "pass": true
+  },
+  "method": "actual loopback HTTP handler; 3 isolated processes, one per pilot, first call per route after snapshot load; 20 warm rounds across 3 pilots; no background startup warming beyond snapshot; n/a retained"
+}

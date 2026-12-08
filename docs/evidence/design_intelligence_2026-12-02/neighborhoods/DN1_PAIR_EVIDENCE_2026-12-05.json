@@ -1,0 +1,2548 @@
+{
+  "schema": "dn1-pair-evidence-preparation-v1",
+  "generation": "20261202T041828Z-9eea76d0b9",
+  "snapshot_content_identity": "9eea76d0b9769b02d471a91d964735d87329b42cc86f97774539b5f6470de81c",
+  "index_manifest_digest": "2928d8868883c68eb586f94f9cd50a9a36dcca4ede51902cdaf215f63523e7c0",
+  "queries": {
+    "compact": {
+      "gen": "20261202T041828Z-9eea76d0b9",
+      "w_max": "500",
+      "h_max": "300",
+      "sort": "canonical_j"
+    },
+    "unrestricted": {
+      "gen": "20261202T041828Z-9eea76d0b9",
+      "sort": "canonical_j"
+    }
+  },
+  "query_counts": {
+    "compact": 1628,
+    "unrestricted": 8221
+  },
+  "descriptor_coverage": {
+    "compact": 0,
+    "unrestricted": 123
+  },
+  "pair_counts": {
+    "same_hash_distinct_run": 8,
+    "same_run_distinct_hash": 12,
+    "cross_run_same_family": 10,
+    "cross_family": 6,
+    "descriptor_refused_or_error": 1,
+    "descriptor_available": 1
+  },
+  "n_pairs": 38,
+  "n_observations": 44,
+  "artifact_bytes_read": 42578851,
+  "pairs": [
+    {
+      "stratum": "same_hash_distinct_run",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/dt_A4_calib_2026-11-30/runs/20261130T193706Z-screen-05a067/designs/2a442f51b949",
+        "runs/dt_A4_calib_2026-11-30/runs/20261130T193501Z-screen-53ed9a/designs/2a442f51b949"
+      ],
+      "design.json_byte_match": true,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_hash_distinct_run",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/dt_A4_calib_2026-11-30/runs/20261130T193501Z-screen-53ed9a/designs/2a442f51b949",
+        "runs/dt_A4_calib_2026-11-30/runs/20261130T193607Z-screen-f4aa93/designs/2a442f51b949"
+      ],
+      "design.json_byte_match": true,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_hash_distinct_run",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/0e2cd51de51c",
+        "runs/20261126T055209Z-screen-49a6c2/designs/0e2cd51de51c"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": true,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_hash_distinct_run",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T055209Z-screen-49a6c2/designs/0e2cd51de51c",
+        "runs/20261120T085629Z-screen-90752f/designs/0e2cd51de51c"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": true,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_hash_distinct_run",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261120T085629Z-screen-90752f/designs/0e2cd51de51c",
+        "runs/20261126T072922Z-screen-978e17/designs/0e2cd51de51c"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": true,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_hash_distinct_run",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/dt_A4_calib_2026-11-30/runs/20261130T193324Z-screen-a062e5/designs/7ab1985c45b1",
+        "runs/20261130T011645Z-screen-b5869a/designs/7ab1985c45b1"
+      ],
+      "design.json_byte_match": true,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_hash_distinct_run",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261130T011645Z-screen-b5869a/designs/7ab1985c45b1",
+        "runs/dt_A4_calib_2026-11-30/runs/20261130T193127Z-screen-c96eea/designs/7ab1985c45b1"
+      ],
+      "design.json_byte_match": true,
+      "mesh.msh_byte_match": true,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_hash_distinct_run",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/dt_A4_calib_2026-11-30/runs/20261130T193127Z-screen-c96eea/designs/7ab1985c45b1",
+        "runs/dt_A4_calib_2026-11-30/runs/20261130T193228Z-screen-889b81/designs/7ab1985c45b1"
+      ],
+      "design.json_byte_match": true,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/54e67aa49f10",
+        "runs/20261126T053226Z-screen-8e286d/designs/b55603f48bb9"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/b55603f48bb9",
+        "runs/20261126T053226Z-screen-8e286d/designs/9f60e7a1dafb"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/9f60e7a1dafb",
+        "runs/20261126T053226Z-screen-8e286d/designs/29ac153beecb"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/29ac153beecb",
+        "runs/20261126T053226Z-screen-8e286d/designs/3ab984d4dd25"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/3ab984d4dd25",
+        "runs/20261126T053226Z-screen-8e286d/designs/e3225da2241d"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/e3225da2241d",
+        "runs/20261126T053226Z-screen-8e286d/designs/4c29c8c406aa"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+        "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c",
+        "runs/20261124T084536Z-screen-2d02b3/designs/626ebb95e21a"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T084536Z-screen-2d02b3/designs/626ebb95e21a",
+        "runs/20261124T084536Z-screen-2d02b3/designs/5fe4e1d2043f"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T084536Z-screen-2d02b3/designs/5fe4e1d2043f",
+        "runs/20261124T084536Z-screen-2d02b3/designs/27f2a71d376a"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T084536Z-screen-2d02b3/designs/27f2a71d376a",
+        "runs/20261124T084536Z-screen-2d02b3/designs/a3e1806ca82e"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "same_run_distinct_hash",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T084536Z-screen-2d02b3/designs/a3e1806ca82e",
+        "runs/20261124T084536Z-screen-2d02b3/designs/1127ba997850"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261123T202944Z-screen-2b601e/designs/dcf0a32d8ba5",
+        "runs/20261201T015805Z-screen-108684/designs/9a2c6dfb5f32"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/b55603f48bb9",
+        "runs/20261126T055209Z-screen-49a6c2/designs/e8c8c41231cc"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T055209Z-screen-49a6c2/designs/e8c8c41231cc",
+        "runs/20261126T053226Z-screen-8e286d/designs/9f60e7a1dafb"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/c9401f2367e8",
+        "runs/20261130T230033Z-screen-f3f406/designs/65cf69fa79f8"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261130T230033Z-screen-f3f406/designs/65cf69fa79f8",
+        "runs/20261126T053226Z-screen-8e286d/designs/30785023d7c3"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+        "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7",
+        "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c",
+        "runs/20261124T035657Z-screen-11ff99/designs/5f1b346ff871"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261124T035657Z-screen-11ff99/designs/5f1b346ff871",
+        "runs/20261123T211005Z-screen-cb8b69/designs/7cad9b600d10"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_run_same_family",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261123T211005Z-screen-cb8b69/designs/7cad9b600d10",
+        "runs/20261124T084536Z-screen-2d02b3/designs/626ebb95e21a"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_family",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261123T202944Z-screen-2b601e/designs/dcf0a32d8ba5",
+        "runs/20261126T053226Z-screen-8e286d/designs/54e67aa49f10"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_family",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261126T053226Z-screen-8e286d/designs/dcac67966f17",
+        "runs/20261201T015805Z-screen-108684/designs/9a2c6dfb5f32"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_family",
+      "query": "compact",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261201T015805Z-screen-108684/designs/9a2c6dfb5f32",
+        "runs/20261126T053226Z-screen-8e286d/designs/471d493ae4c2"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_family",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261123T211005Z-screen-cb8b69/designs/e85cdd7c61f6",
+        "runs/20261122T232104Z-screen-2cc59b/designs/5987a94e99c0"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_family",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261122T232104Z-screen-2cc59b/designs/5987a94e99c0",
+        "runs/20261124T001003Z-screen-ec87fc/designs/f68bc9c81c2c"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "cross_family",
+      "query": "unrestricted",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+        "runs/20261122T232104Z-screen-2cc59b/designs/198f8ea25a01"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "descriptor_refused_or_error",
+      "query": "index_scope",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b",
+        "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    },
+    {
+      "stratum": "descriptor_available",
+      "query": "index_scope",
+      "review_label": null,
+      "review_reason": null,
+      "keys": [
+        "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b",
+        "runs/20261013T204408Z-screen-6bdcbd/designs/0017eb520d57"
+      ],
+      "design.json_byte_match": false,
+      "mesh.msh_byte_match": false,
+      "response.npz_byte_match": false,
+      "geometry_equivalence": "not_adjudicated",
+      "acoustic_equivalence": "not_adjudicated"
+    }
+  ],
+  "observations": {
+    "runs/dt_A4_calib_2026-11-30/runs/20261130T193706Z-screen-05a067/designs/2a442f51b949": {
+      "key": "runs/dt_A4_calib_2026-11-30/runs/20261130T193706Z-screen-05a067/designs/2a442f51b949",
+      "design_hash": "2a442f51b949",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/dt_A4_calib_2026-11-30/runs/20261130T193706Z-screen-05a067",
+      "dims_mm": [
+        411.273,
+        292.067,
+        209.176
+      ],
+      "physical_id": "b2ff476cb37c892a",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "832389b0d74f9be50b0c657a4e4032720d76b2cdb20d968e9e63f0cc8be54e1b",
+      "snapshot_response_digest": "4dbf6d3744863a2d",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 6648,
+          "sha256": "524a8ed7f6be2d0c3696eadd2c14784b04548006a255f1b72681afc0bdba8f34"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4051,
+          "sha256": "832389b0d74f9be50b0c657a4e4032720d76b2cdb20d968e9e63f0cc8be54e1b"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 1084870,
+          "sha256": "de58062dda502658dc6f54771191751fdf95833892b4ca24d3e4fb467baea376"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 631806,
+          "sha256": "f7db2757168e85426ad1fe3359ffa4c521157a93cf94a2d249845a62f0a062fb"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/dt_A4_calib_2026-11-30/runs/20261130T193501Z-screen-53ed9a/designs/2a442f51b949": {
+      "key": "runs/dt_A4_calib_2026-11-30/runs/20261130T193501Z-screen-53ed9a/designs/2a442f51b949",
+      "design_hash": "2a442f51b949",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/dt_A4_calib_2026-11-30/runs/20261130T193501Z-screen-53ed9a",
+      "dims_mm": [
+        411.274,
+        292.073,
+        209.183
+      ],
+      "physical_id": "65fa4c0312ff2404",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "e6901dd5edcb073815054534c36afc82e5efa2fdeb43c230372362118e8f14bd",
+      "snapshot_response_digest": "442149d84cff9ef3",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 6648,
+          "sha256": "524a8ed7f6be2d0c3696eadd2c14784b04548006a255f1b72681afc0bdba8f34"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4061,
+          "sha256": "e6901dd5edcb073815054534c36afc82e5efa2fdeb43c230372362118e8f14bd"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 657363,
+          "sha256": "c0f1d44074170b3e96d2afde8344f0b367979ff7bb17a9a3d574af9b2a6b44d7"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 631818,
+          "sha256": "55e8bdc73d587792a37b34616e2ceb9067aabdb213a91a88e09274420f09ac09"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/dt_A4_calib_2026-11-30/runs/20261130T193607Z-screen-f4aa93/designs/2a442f51b949": {
+      "key": "runs/dt_A4_calib_2026-11-30/runs/20261130T193607Z-screen-f4aa93/designs/2a442f51b949",
+      "design_hash": "2a442f51b949",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/dt_A4_calib_2026-11-30/runs/20261130T193607Z-screen-f4aa93",
+      "dims_mm": [
+        411.274,
+        292.073,
+        209.183
+      ],
+      "physical_id": "ebeedca4057ed1b2",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "b7eca8c49f6dfdedfabfb7ec0f8dcb976035c1ac623e4da346e0f7c4054b7fc8",
+      "snapshot_response_digest": "029e6182a5719df7",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 6648,
+          "sha256": "524a8ed7f6be2d0c3696eadd2c14784b04548006a255f1b72681afc0bdba8f34"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4058,
+          "sha256": "b7eca8c49f6dfdedfabfb7ec0f8dcb976035c1ac623e4da346e0f7c4054b7fc8"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 543849,
+          "sha256": "939e63c0fdebe50b47a8237c873d2e6ef492d915581a783c01a8e6f67862e779"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 631766,
+          "sha256": "68d1400ec291da7a3597cb959a9eb09481e696fcc5a915a686a4d1f74f934c23"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/0e2cd51de51c": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/0e2cd51de51c",
+      "design_hash": "0e2cd51de51c",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        485.336,
+        285.803,
+        291.795
+      ],
+      "physical_id": "9dea3fc57e52f456",
+      "physical_id_conflict": true,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "49ed9db8bda1cda2d6bed2d82953586b3e0c99c017d769d2ccec9fb85611262b",
+      "snapshot_response_digest": "460d522e13901d2f",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2881,
+          "sha256": "af88c10556ce1016869810bef798eed49b87dc781ba385d9273dec9776555402"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4064,
+          "sha256": "49ed9db8bda1cda2d6bed2d82953586b3e0c99c017d769d2ccec9fb85611262b"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 371448,
+          "sha256": "51d92e56704246a7482be9003af773f58a532552786d32ef03a45575c006060c"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393282,
+          "sha256": "6a917c3d78e216a236518801d9ed3bf126db0d8c6d67afe9d9ee08d4afe8fe56"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T055209Z-screen-49a6c2/designs/0e2cd51de51c": {
+      "key": "runs/20261126T055209Z-screen-49a6c2/designs/0e2cd51de51c",
+      "design_hash": "0e2cd51de51c",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261126T055209Z-screen-49a6c2",
+      "dims_mm": [
+        485.336,
+        285.803,
+        291.795
+      ],
+      "physical_id": "9dea3fc57e52f456",
+      "physical_id_conflict": true,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "9e95b1b88f7e26a69a97c2c551a03df5682c96d2ad9c8e15b4a42be28a44d525",
+      "snapshot_response_digest": "3cfec96b3937db20",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2866,
+          "sha256": "f96efdbe10d051a631155f00edcd30eb141e64659532d28938f321663ee7f3f3"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4047,
+          "sha256": "9e95b1b88f7e26a69a97c2c551a03df5682c96d2ad9c8e15b4a42be28a44d525"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 371448,
+          "sha256": "51d92e56704246a7482be9003af773f58a532552786d32ef03a45575c006060c"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393286,
+          "sha256": "3b653d4e9d3cc93a4ad445d1859c318cdea3127b97a246de36ae4cdd5aa1cd8d"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261120T085629Z-screen-90752f/designs/0e2cd51de51c": {
+      "key": "runs/20261120T085629Z-screen-90752f/designs/0e2cd51de51c",
+      "design_hash": "0e2cd51de51c",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261120T085629Z-screen-90752f",
+      "dims_mm": [
+        485.336,
+        285.803,
+        291.795
+      ],
+      "physical_id": "9dea3fc57e52f456",
+      "physical_id_conflict": true,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "8d88986bb7e90bbb46ba5219441a373efa078d3f5ad13d28781b3d39d36be410",
+      "snapshot_response_digest": "340cc8284dcab0cd",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2858,
+          "sha256": "7eaae83982c1a69abada4ed54a1833f24dab8948e5493c40c91fb25bcae02f5d"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4049,
+          "sha256": "8d88986bb7e90bbb46ba5219441a373efa078d3f5ad13d28781b3d39d36be410"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 371448,
+          "sha256": "51d92e56704246a7482be9003af773f58a532552786d32ef03a45575c006060c"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393354,
+          "sha256": "82e561df05181c947ecabeba2035e1631dac64301d5866ca1448c8a9b89cf24c"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T072922Z-screen-978e17/designs/0e2cd51de51c": {
+      "key": "runs/20261126T072922Z-screen-978e17/designs/0e2cd51de51c",
+      "design_hash": "0e2cd51de51c",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T072922Z-screen-978e17",
+      "dims_mm": [
+        485.336,
+        285.803,
+        291.795
+      ],
+      "physical_id": "9dea3fc57e52f456",
+      "physical_id_conflict": true,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "37e5fb8dfb1e398f4afe8410fefbbf575e64d8da3724c95a17252e9cc1937ddc",
+      "snapshot_response_digest": "eb7ea9c2f36da953",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2866,
+          "sha256": "f96efdbe10d051a631155f00edcd30eb141e64659532d28938f321663ee7f3f3"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4055,
+          "sha256": "37e5fb8dfb1e398f4afe8410fefbbf575e64d8da3724c95a17252e9cc1937ddc"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 371448,
+          "sha256": "51d92e56704246a7482be9003af773f58a532552786d32ef03a45575c006060c"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393282,
+          "sha256": "b166331bef049219a15bb545ecf85dabcc376dfaa19315a85b756432784f365e"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/dt_A4_calib_2026-11-30/runs/20261130T193324Z-screen-a062e5/designs/7ab1985c45b1": {
+      "key": "runs/dt_A4_calib_2026-11-30/runs/20261130T193324Z-screen-a062e5/designs/7ab1985c45b1",
+      "design_hash": "7ab1985c45b1",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/dt_A4_calib_2026-11-30/runs/20261130T193324Z-screen-a062e5",
+      "dims_mm": [
+        411.27,
+        292.074,
+        209.177
+      ],
+      "physical_id": "2ec89059050983d3",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "3921bf0194a3f060df7f1ed73910898b43b4070cc7c5a6f5e3f75654d8e64ec4",
+      "snapshot_response_digest": "b1a41ba2f156e49c",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 6350,
+          "sha256": "157ac99e8c267a6fbe55d37dd0e1db8216ed6e814c661b0331e1380e4e94dd24"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4065,
+          "sha256": "3921bf0194a3f060df7f1ed73910898b43b4070cc7c5a6f5e3f75654d8e64ec4"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 1114769,
+          "sha256": "6ec0a339ba9dbdec53aee7e4063fca98ed9c6383010692ec4293e530082ace84"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 631770,
+          "sha256": "39997dd4a7c766bdf20e285be668d7dd17e2dfddaa1a0fc04f05b128425addf8"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261130T011645Z-screen-b5869a/designs/7ab1985c45b1": {
+      "key": "runs/20261130T011645Z-screen-b5869a/designs/7ab1985c45b1",
+      "design_hash": "7ab1985c45b1",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261130T011645Z-screen-b5869a",
+      "dims_mm": [
+        411.259,
+        291.958,
+        209.186
+      ],
+      "physical_id": "1306e2178d569e81",
+      "physical_id_conflict": true,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "4f5df3b1fc334174737f17ebc2cefc2b0e4d2c7ee995e5537ee2d29f2b1fe1d0",
+      "snapshot_response_digest": "94afc5d40fb22144",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 6350,
+          "sha256": "157ac99e8c267a6fbe55d37dd0e1db8216ed6e814c661b0331e1380e4e94dd24"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4063,
+          "sha256": "4f5df3b1fc334174737f17ebc2cefc2b0e4d2c7ee995e5537ee2d29f2b1fe1d0"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 687643,
+          "sha256": "0c93664ea00528f0ecc8d0b2a03376ad41bd755e29100e22ef7f89078ddefbd2"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 631770,
+          "sha256": "3336488a95bbf577fc134aaf315aab061161ef28d591c924bcd7051111292e8a"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/dt_A4_calib_2026-11-30/runs/20261130T193127Z-screen-c96eea/designs/7ab1985c45b1": {
+      "key": "runs/dt_A4_calib_2026-11-30/runs/20261130T193127Z-screen-c96eea/designs/7ab1985c45b1",
+      "design_hash": "7ab1985c45b1",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/dt_A4_calib_2026-11-30/runs/20261130T193127Z-screen-c96eea",
+      "dims_mm": [
+        411.259,
+        291.958,
+        209.186
+      ],
+      "physical_id": "1306e2178d569e81",
+      "physical_id_conflict": true,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "7948098fea87d6d216b9db549e9053a04de9e304b8d72e47429530ab505faa7c",
+      "snapshot_response_digest": "a7d58fa1aba8a709",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 6350,
+          "sha256": "157ac99e8c267a6fbe55d37dd0e1db8216ed6e814c661b0331e1380e4e94dd24"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4061,
+          "sha256": "7948098fea87d6d216b9db549e9053a04de9e304b8d72e47429530ab505faa7c"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 687643,
+          "sha256": "0c93664ea00528f0ecc8d0b2a03376ad41bd755e29100e22ef7f89078ddefbd2"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 631774,
+          "sha256": "99715a8a9d9606221357284b501d320fadfaa5b8ca13510607aaaf64c3cce72e"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/dt_A4_calib_2026-11-30/runs/20261130T193228Z-screen-889b81/designs/7ab1985c45b1": {
+      "key": "runs/dt_A4_calib_2026-11-30/runs/20261130T193228Z-screen-889b81/designs/7ab1985c45b1",
+      "design_hash": "7ab1985c45b1",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/dt_A4_calib_2026-11-30/runs/20261130T193228Z-screen-889b81",
+      "dims_mm": [
+        411.259,
+        291.958,
+        209.186
+      ],
+      "physical_id": "3ae1b1cc74450ea5",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "49cbd43baeeadcfbe9627f8688e6ace4b7a0f8c118337c2580349c022edf42dc",
+      "snapshot_response_digest": "90fd9dc2bcbc9036",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 6350,
+          "sha256": "157ac99e8c267a6fbe55d37dd0e1db8216ed6e814c661b0331e1380e4e94dd24"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4077,
+          "sha256": "49cbd43baeeadcfbe9627f8688e6ace4b7a0f8c118337c2580349c022edf42dc"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 578882,
+          "sha256": "42772ec90777d7508394eff1a9657884a840e6d4936a1cd594442a577452d885"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 631770,
+          "sha256": "f5c261cb6d84da62525abe1dee70aa0cd298d395065be460995caf357a86e1e4"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/54e67aa49f10": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/54e67aa49f10",
+      "design_hash": "54e67aa49f10",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        389.088,
+        264.231,
+        253.997
+      ],
+      "physical_id": "9bebb286c521a683",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "5b40aba2789d2c64e561ac19c4a87ef931856a2fdd3788dd43bd2eb26023b20a",
+      "snapshot_response_digest": "ba0c348b03b55610",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2889,
+          "sha256": "e657249f060fe38b55ce156ecb2f2f3390150c5120a111b7e3539a52d085e7d4"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4036,
+          "sha256": "5b40aba2789d2c64e561ac19c4a87ef931856a2fdd3788dd43bd2eb26023b20a"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 283208,
+          "sha256": "51f9bad0bf097f1c6e207d4df1ffb43857764c2c802cc83e63560f5e30d7fed2"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393362,
+          "sha256": "25396a741b7ded553bda31b853898e5974625db24ed00a814f720659178807a2"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/b55603f48bb9": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/b55603f48bb9",
+      "design_hash": "b55603f48bb9",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        334.992,
+        269.112,
+        212.353
+      ],
+      "physical_id": "cfff3195d6f5ca78",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "8371c33a1423c5e0a5b300abdad7f8b1bd80ff24e31177223cff06c82cc0e90f",
+      "snapshot_response_digest": "b39a13fdd5d910d7",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2885,
+          "sha256": "43a89b6e5ca16dc4ebdc98ef3f5ef69bd33d994678bf63d23297447422483d5e"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4025,
+          "sha256": "8371c33a1423c5e0a5b300abdad7f8b1bd80ff24e31177223cff06c82cc0e90f"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 226578,
+          "sha256": "f61d3458a70edfd87e7cd0dae295778dcbaf6411d46a2b73308e4f7c933a9de1"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393318,
+          "sha256": "50a2e2510201d64ab8a9034e3c312adefb047c9671b01c978436aa7732465434"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/9f60e7a1dafb": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/9f60e7a1dafb",
+      "design_hash": "9f60e7a1dafb",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        372.186,
+        273.0,
+        304.673
+      ],
+      "physical_id": "e9f17e29cdb7f9fd",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "8d54c491b1bb811b1f2373b694e01d56d287d9d136a65164c7e2266123f05676",
+      "snapshot_response_digest": "8596b345f2ceff49",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2887,
+          "sha256": "92f62e3d3c2951aa0fd37ac18b1cc8e4e22f534069907ad6eb35645866596dc0"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4040,
+          "sha256": "8d54c491b1bb811b1f2373b694e01d56d287d9d136a65164c7e2266123f05676"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 307284,
+          "sha256": "951910570062ddbee4e54eb3ec1f4a58d3051b31af7147c93b3d5499d0aac7cc"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393322,
+          "sha256": "9d09e91a0188a0d9a6abd646ebecf055944f63fb3995fcbbbd7634f45ca5db21"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/29ac153beecb": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/29ac153beecb",
+      "design_hash": "29ac153beecb",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        414.427,
+        277.065,
+        287.036
+      ],
+      "physical_id": "8105f17607e46aa8",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "e63209ec9e3d6547a420970a41324e1e2ea157b43c6bd814dc278daacf28a5a6",
+      "snapshot_response_digest": "bad5d0c5bb197f84",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2889,
+          "sha256": "a7ef299a8864ef8515602c78e4ea1d801c339f6aa4cc917e9691a12c6b4242e0"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4038,
+          "sha256": "e63209ec9e3d6547a420970a41324e1e2ea157b43c6bd814dc278daacf28a5a6"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 315275,
+          "sha256": "490f2a4298de5d31a7fbb66a0332e0794695000906a624607a296c1370d36fbc"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393306,
+          "sha256": "2c24e0fa58608514928c568c2a271f03f70baffcaf28fa77ef29f125d19d1e45"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/3ab984d4dd25": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/3ab984d4dd25",
+      "design_hash": "3ab984d4dd25",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        356.58,
+        227.176,
+        228.628
+      ],
+      "physical_id": "c7d99ecf8389b3b4",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "76d18769190f6ebfaee5fe2b195b0d8da7d9e98341cfcf4e9127d096c31a67bd",
+      "snapshot_response_digest": "163b4818f453370f",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2887,
+          "sha256": "59e444e528130ac313afc921155dabf13621e020da63e84c0fa9e2bb5c48fda8"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4023,
+          "sha256": "76d18769190f6ebfaee5fe2b195b0d8da7d9e98341cfcf4e9127d096c31a67bd"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 223501,
+          "sha256": "d482efa1a6f9321175dbfcd20f5847af344345afe55dd36b4e55642cd73fdd20"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393322,
+          "sha256": "a80c3685764ddf3e74fc68987b1a09d1ca66808ddfa157b8283520934716aba3"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/e3225da2241d": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/e3225da2241d",
+      "design_hash": "e3225da2241d",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        394.975,
+        243.646,
+        263.375
+      ],
+      "physical_id": "b18a1ee9ebb4c9df",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "0a3791c8552b212912f449add6368663012438e6afe356f8b82561800478bc92",
+      "snapshot_response_digest": "ba1498832ecc61e3",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2879,
+          "sha256": "49e73fce9265639d7213dc627356fe4d6ddd4be7904e174bd86d4b66e21085f4"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4026,
+          "sha256": "0a3791c8552b212912f449add6368663012438e6afe356f8b82561800478bc92"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 280715,
+          "sha256": "28ae9802af2ba0a7db95b2e935a667f173536d70e1e010ab6a10d20731eab252"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393322,
+          "sha256": "5317451126361706bb9e686d945f8bd68d0fb449af9929d6c51d7c842bd5b4a3"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/4c29c8c406aa": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/4c29c8c406aa",
+      "design_hash": "4c29c8c406aa",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        410.494,
+        276.424,
+        295.845
+      ],
+      "physical_id": "9b6119df9f91c934",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "a3363df0479aa18f029a1909be1741fe197c254a8cee2ffa8e3868ec6042270e",
+      "snapshot_response_digest": "fdefe03ef80053c8",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2883,
+          "sha256": "6cf7ca908cb526a39ccba0f4b115d678b0962b09380320017814f2d4bdfd1831"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4041,
+          "sha256": "a3363df0479aa18f029a1909be1741fe197c254a8cee2ffa8e3868ec6042270e"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 327654,
+          "sha256": "6c25a23ce6f1bc8bcb3c598479ccacf03ac39d581d02df33d81d8b409fccb57e"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393314,
+          "sha256": "31d269f7169e4396d17192a15be6240c89130ce4f606140029a4d9f0f1f9d5e1"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47": {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+      "design_hash": "ec561c920d47",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T084536Z-screen-2d02b3",
+      "dims_mm": [
+        707.726,
+        474.601,
+        407.681
+      ],
+      "physical_id": "2ca91ff729e6bf62",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "2662fc668f996649e8442a0ccbe131452e545289dab695ad3fc5333d4489deb7",
+      "snapshot_response_digest": "3d93c38d1d5ff17d",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "6bcdbc62f6d09911eb852dfe7c5cb957a74b63b567cf4c3ff598d4f11f3ea7d9",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 924,
+          "sha256": "d5c9cdce7bf4f780add6a76424a64fec19bc43ac6b27db2e8790d6235b581e2f"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4112,
+          "sha256": "2662fc668f996649e8442a0ccbe131452e545289dab695ad3fc5333d4489deb7"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 708127,
+          "sha256": "b0fce6bbb8852463d2c0bc82a43221cd1378066c914e4cee7d9f5fe8c79c0c2a"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393322,
+          "sha256": "2a8c4b51e46622e0c3310464c626e41c0537505deb0494c36fde619340fec670"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c": {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c",
+      "design_hash": "86144f4da13c",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T084536Z-screen-2d02b3",
+      "dims_mm": [
+        679.181,
+        447.582,
+        386.64
+      ],
+      "physical_id": "e415e9eccb1d6fd1",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "585274c2a4163ea5a816d817a216361d0745ca37d61773348a9ff965c81413e5",
+      "snapshot_response_digest": "fffa248d0aa6e030",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "08e93297a6fa934b6fea76f9bbd15eaf76679eb6be61798a6a4bc6ffa6508f5f",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 924,
+          "sha256": "7582730c43730452e6c89668ef5bc835cba13d2211680de58af9752e47141b05"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4093,
+          "sha256": "585274c2a4163ea5a816d817a216361d0745ca37d61773348a9ff965c81413e5"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 642798,
+          "sha256": "6159d805ea6b84144119e9e926d8ed054af0e105064eaede1e0bab865ffa0f77"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393314,
+          "sha256": "8d7104cb71daad15c9964fcee06f1e020189a844f582d8dd7afcc57e87613937"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T084536Z-screen-2d02b3/designs/626ebb95e21a": {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/626ebb95e21a",
+      "design_hash": "626ebb95e21a",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T084536Z-screen-2d02b3",
+      "dims_mm": [
+        749.065,
+        490.277,
+        411.76
+      ],
+      "physical_id": "e0cbf18c114c2408",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "e93669955944cc817690574f46193a9191a3479ff611cde0c6d51fd934d3f8cf",
+      "snapshot_response_digest": "2c72be89d6d36c92",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "8f90fb93e1f550b4518a55f6ba1d30098947524d98a46611387d51fff44201e2",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 923,
+          "sha256": "405e4c761bb8d417a2fb713386ea78b1f48d4ba9f08c5ba312864e30cc4aa191"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4107,
+          "sha256": "e93669955944cc817690574f46193a9191a3479ff611cde0c6d51fd934d3f8cf"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 761163,
+          "sha256": "a097fd951dfb1ec6efad3ddd81ef715f7387a2cf7df0819253ba66d2b45709f4"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393246,
+          "sha256": "06246747909c89fa0c44f781e1f6c75136525c8b8e163a86ff31d682e648306d"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T084536Z-screen-2d02b3/designs/5fe4e1d2043f": {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/5fe4e1d2043f",
+      "design_hash": "5fe4e1d2043f",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T084536Z-screen-2d02b3",
+      "dims_mm": [
+        742.358,
+        472.59,
+        387.744
+      ],
+      "physical_id": "c95b0004e04ba67e",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "66bc661caa0efd06fc3119c49a4b5b4ddb6abd5a425f69e4cba40e971389fb44",
+      "snapshot_response_digest": "25e8f85ba8b320b5",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "596d76ea983d9b98bbbced7572297fdcc80b445542042f8dcea560025621b3ea",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 924,
+          "sha256": "12e7ceb649ad21506f2d4c7f58cb62ee482ea016625c230f76aec47471842711"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4108,
+          "sha256": "66bc661caa0efd06fc3119c49a4b5b4ddb6abd5a425f69e4cba40e971389fb44"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 731320,
+          "sha256": "e73cc1cf1a335ced3eb65af020f6bd1d7dfe737719119c0de80414018e4d97c9"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393278,
+          "sha256": "04f1f5be565e75ec90c53157137f2a5fa0dc1b03ef69e7602c46b2a55ed6574f"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T084536Z-screen-2d02b3/designs/27f2a71d376a": {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/27f2a71d376a",
+      "design_hash": "27f2a71d376a",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T084536Z-screen-2d02b3",
+      "dims_mm": [
+        672.312,
+        447.095,
+        391.869
+      ],
+      "physical_id": "709c744c7754caf9",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "b9b3c253ff1f2e6da944381bf452ab54ad714a072c959ea410f3d46a8c6f1b89",
+      "snapshot_response_digest": "b15e6e3ab9d2836d",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "34c92a27ff5f5590371cfbee27e341ece760f2cd6f151491fc2c376d523933f8",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 924,
+          "sha256": "04c944e9db7652fbd61b5c7a77d5b25ff0316f3e47b191243739def6424d88e7"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4103,
+          "sha256": "b9b3c253ff1f2e6da944381bf452ab54ad714a072c959ea410f3d46a8c6f1b89"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 629475,
+          "sha256": "3518ce6c80a114904b51d13c909e84e9320a84fd2b65f3cf783be22b9f4d9661"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393278,
+          "sha256": "9e2946cffaa1c2c6a30e1d4f5131b9566fee8b0cdd90a189cdc48565398880b1"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T084536Z-screen-2d02b3/designs/a3e1806ca82e": {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/a3e1806ca82e",
+      "design_hash": "a3e1806ca82e",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T084536Z-screen-2d02b3",
+      "dims_mm": [
+        677.978,
+        415.372,
+        388.972
+      ],
+      "physical_id": "650e78aceb8e47db",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "e451518bacc47e1f492b5dd3406d0e31355f6e1d9b0cc5080033332286b2b28d",
+      "snapshot_response_digest": "9ff5ce300a3a8f79",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "2b0bcab7e78f221e66df0392b39da8218a9aacb0db0a6c9df7e3c3aee4d90fa5",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 924,
+          "sha256": "b68d3717f6652903f6c188bf96a4b4dc4232c31c4e34861d16b5ddca6906575d"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4098,
+          "sha256": "e451518bacc47e1f492b5dd3406d0e31355f6e1d9b0cc5080033332286b2b28d"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 628714,
+          "sha256": "e4a3c1673a46ad9c35d04d319a00bc95516c25bade3ccbf2f3fb469c5bac1caf"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393290,
+          "sha256": "8ccae10f2e7cab8f3fac2c396527de6c44fce284103678e69550f01a012e2978"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T084536Z-screen-2d02b3/designs/1127ba997850": {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/1127ba997850",
+      "design_hash": "1127ba997850",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T084536Z-screen-2d02b3",
+      "dims_mm": [
+        590.549,
+        393.824,
+        361.662
+      ],
+      "physical_id": "fdc5f9115c076a99",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "92b273552f7caf0fba671be723e29e24b8a19451718dc0009546d43b69cdfb79",
+      "snapshot_response_digest": "d20feb98ab9e87ee",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "f83afdb3e47000b1ba1aaa0b7b4487256a8ad03d44f9712b88f282ff9228610f",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 923,
+          "sha256": "906dc12cab81f7fc8b7c413188a416f7d32751939c7b8e138bb8b01ae28ae2c9"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4095,
+          "sha256": "92b273552f7caf0fba671be723e29e24b8a19451718dc0009546d43b69cdfb79"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 540358,
+          "sha256": "2390bc83e5a20f119a392be53546b994286ef9f12a1d8dfd6abe96042d9e5d61"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393314,
+          "sha256": "1a555bb07267aaece6a61cebd3e03789c4d8ee2ecd6f6883b5b3c38539bbddda"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261123T202944Z-screen-2b601e/designs/dcf0a32d8ba5": {
+      "key": "runs/20261123T202944Z-screen-2b601e/designs/dcf0a32d8ba5",
+      "design_hash": "dcf0a32d8ba5",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261123T202944Z-screen-2b601e",
+      "dims_mm": [
+        451.555,
+        293.899,
+        303.965
+      ],
+      "physical_id": "22a792e9e99c4900",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "640fc5353a012ebefbf5c8ecc7bac86425dc35dd03294296a0bc642923a54979",
+      "snapshot_response_digest": "c8e63aa77d5f3412",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 1007,
+          "sha256": "13e0bf598f6e16ee19945bea981393fa06b36b7ddd9eafaff6eda23bdfa12f35"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4076,
+          "sha256": "640fc5353a012ebefbf5c8ecc7bac86425dc35dd03294296a0bc642923a54979"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 326420,
+          "sha256": "8bbc16a5bab9e130b7ebee1a14f5235f4e4c92b10de8cb94e96c55f23d381beb"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393278,
+          "sha256": "3aab3b03cf1718f6dccc1fc56076f7d7615a8a4bcce7726c503424cc64da047b"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261201T015805Z-screen-108684/designs/9a2c6dfb5f32": {
+      "key": "runs/20261201T015805Z-screen-108684/designs/9a2c6dfb5f32",
+      "design_hash": "9a2c6dfb5f32",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261201T015805Z-screen-108684",
+      "dims_mm": [
+        411.032,
+        229.925,
+        209.404
+      ],
+      "physical_id": "7845eb49ee55dfbc",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "7f8daef54bbf2d6bcd7ee8d54aa31895e0061a8c04836fcd1c047afb0b9aae93",
+      "snapshot_response_digest": "fa4fba05d6f4c9e4",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 973,
+          "sha256": "9da816e1b749930f2274b6165b723d89f1f33472d7bff3ced979bc927ab2f03d"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4049,
+          "sha256": "7f8daef54bbf2d6bcd7ee8d54aa31895e0061a8c04836fcd1c047afb0b9aae93"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 229069,
+          "sha256": "812cd95d4ffe71a497be6d3f227fdb42ef3df1afd880882cfc1fce3f450eb3d7"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393350,
+          "sha256": "9c02b0260fee72c34f9230a91fb278583374a8aad97bf45b5473920b3881686b"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T055209Z-screen-49a6c2/designs/e8c8c41231cc": {
+      "key": "runs/20261126T055209Z-screen-49a6c2/designs/e8c8c41231cc",
+      "design_hash": "e8c8c41231cc",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261126T055209Z-screen-49a6c2",
+      "dims_mm": [
+        482.875,
+        281.162,
+        293.761
+      ],
+      "physical_id": "0122c4277f13aa19",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "57634d32c98673729fb53a19c7df1b5bcf7650ad56e76780fc04428683e57c41",
+      "snapshot_response_digest": "dfdfe4d0a4fc8910",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2866,
+          "sha256": "fd7c69fddbdba24e41a1489d18cbbd9ddc9c2a9d029a2df3471204e78dcbb7fe"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4042,
+          "sha256": "57634d32c98673729fb53a19c7df1b5bcf7650ad56e76780fc04428683e57c41"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 362475,
+          "sha256": "011401a8b59785e9f54a0a8759fc6358b388071c20ff0260ae1b14cec2dbd8e7"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393354,
+          "sha256": "9281301f79007baaceb963b06b6c7c9f3ad7e0d96a5e21ef145da8cdf5c33e5f"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/c9401f2367e8": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/c9401f2367e8",
+      "design_hash": "c9401f2367e8",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        381.108,
+        280.611,
+        239.985
+      ],
+      "physical_id": "4ce90b376a6ef22f",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "997c6ab5185b3d8c47fbccadf94138fa7df41e6ba19a6ae8f61e1aed4476ee86",
+      "snapshot_response_digest": "3c9a428706fe75d0",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2887,
+          "sha256": "ce9796422a9235043d7c631f28ddada2c0326da8dba912ff39c3395752630709"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4031,
+          "sha256": "997c6ab5185b3d8c47fbccadf94138fa7df41e6ba19a6ae8f61e1aed4476ee86"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 279379,
+          "sha256": "e9b8fb358486398fcdc7d249d6cbea2ba8dc99b9daa9fc09baf6dfaf51dd368d"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393278,
+          "sha256": "875f77a8446ce3785921edf5723d541f3f8c6435d2b9d62236c8c9f0bb19b586"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261130T230033Z-screen-f3f406/designs/65cf69fa79f8": {
+      "key": "runs/20261130T230033Z-screen-f3f406/designs/65cf69fa79f8",
+      "design_hash": "65cf69fa79f8",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261130T230033Z-screen-f3f406",
+      "dims_mm": [
+        378.464,
+        262.865,
+        201.338
+      ],
+      "physical_id": "8635f96ac090e0fd",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "1ba279e2c738c0360662f2850fc012d981dcbd96eb8f00c2136c73dea30fdcde",
+      "snapshot_response_digest": "a92592beef8f28da",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 3504,
+          "sha256": "a57b78be4f5ff5616ce0068d5f9a9e8227a79273ab8a256236cef411748c8760"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4022,
+          "sha256": "1ba279e2c738c0360662f2850fc012d981dcbd96eb8f00c2136c73dea30fdcde"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 334434,
+          "sha256": "bfa3195c1712c2e51d85096bbde6a3ca743a9b785ef1020d0659c9d0ffc0318a"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 631838,
+          "sha256": "3d9edfed9896470b5855097db928d49be350708a8db0c6ec1cb70b6b2bf78ad2"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/30785023d7c3": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/30785023d7c3",
+      "design_hash": "30785023d7c3",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        414.608,
+        276.793,
+        279.981
+      ],
+      "physical_id": "d005a9297116514f",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "9dc4a4541bd100eb1a148bf3d3df49f65a8f07a98b3c8a9e736f928841d21fbb",
+      "snapshot_response_digest": "db777d57e07728b9",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2885,
+          "sha256": "0eeea55eaa684835f33330b041bb9bdcd1a8245c3b9cdb66685391f015aa09e3"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4044,
+          "sha256": "9dc4a4541bd100eb1a148bf3d3df49f65a8f07a98b3c8a9e736f928841d21fbb"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 315242,
+          "sha256": "6162207a2889013070390b786056ac590bb5850873d0e7c43660449e5fcc43db"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393318,
+          "sha256": "aaeb30d429371efa1676e6afdb09ceb28d0af743769b0c8ed6c1ba0ad45279db"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7": {
+      "key": "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7",
+      "design_hash": "622f8752ace7",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T035657Z-screen-11ff99",
+      "dims_mm": [
+        694.89,
+        470.6,
+        390.284
+      ],
+      "physical_id": "39f103806a8e81f2",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "412fb38f844afc74af172426bdfa218282096103b3022b61458dd2ad1ace9bed",
+      "snapshot_response_digest": "00431a506687d1b6",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "90761c12a83101675f9209aa0dee3122843a25f7d6e8d7bfb1d7c629cc4876a4",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 925,
+          "sha256": "1c80fc52b2fd17daa520a9913cc93dd98ab4c48c00d858dbfcd9161e4feceec4"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4106,
+          "sha256": "412fb38f844afc74af172426bdfa218282096103b3022b61458dd2ad1ace9bed"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 688081,
+          "sha256": "1518ab97f0e07d02a3a21ccfe8302dabec8bcfac141fb616ee8ea19c3fbd3964"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393318,
+          "sha256": "2f58e577d86f270d9d2a066e446b8036836b52df574ad52788cb1e4e120447e6"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T035657Z-screen-11ff99/designs/5f1b346ff871": {
+      "key": "runs/20261124T035657Z-screen-11ff99/designs/5f1b346ff871",
+      "design_hash": "5f1b346ff871",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T035657Z-screen-11ff99",
+      "dims_mm": [
+        576.906,
+        408.373,
+        340.204
+      ],
+      "physical_id": "145f4dfba93f9d24",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "1698edca2ff75de40c52cbb83e3dec576513287ca6d3871c9462d740e59964cd",
+      "snapshot_response_digest": "02e1c2ed8dff62da",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "7816db485e3a8819439ec04b37868bda718b8ed2a860ad19dc4c5aa584be4921",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 923,
+          "sha256": "db25f047039ff184e1695a6a4742b4c48796207b0d357c22eabe64d1c98ecc65"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4095,
+          "sha256": "1698edca2ff75de40c52cbb83e3dec576513287ca6d3871c9462d740e59964cd"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 513755,
+          "sha256": "f29bcd6a0ed77c3e51070c2b6bac447e23173b560db6a157d54e64a5c73a5c55"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393274,
+          "sha256": "54a2bf9e73ee41dc2be5cb3d2b46bb6796f7463833990214f8858bc634fece6e"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261123T211005Z-screen-cb8b69/designs/7cad9b600d10": {
+      "key": "runs/20261123T211005Z-screen-cb8b69/designs/7cad9b600d10",
+      "design_hash": "7cad9b600d10",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261123T211005Z-screen-cb8b69",
+      "dims_mm": [
+        665.69,
+        454.484,
+        395.971
+      ],
+      "physical_id": "66f7656ffcef3046",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "e375647dde20635101a7f6046b83800268680038d72c2abe9464bcddf06211b6",
+      "snapshot_response_digest": "1aeb416336bdeff3",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 924,
+          "sha256": "4445e36a88c73f2fe354e3a7187aff368d5ab01db4d8ca9cb0b10097d7c92641"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4093,
+          "sha256": "e375647dde20635101a7f6046b83800268680038d72c2abe9464bcddf06211b6"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 657116,
+          "sha256": "3b5a31ca6c198f761691e948e72728f334bc364cc3cffa6202ac764643f91507"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393326,
+          "sha256": "4da3219a61702a9ce38e4d1c6e739e907d755b2716ee09ea978c8acb632aeb60"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/dcac67966f17": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/dcac67966f17",
+      "design_hash": "dcac67966f17",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        479.979,
+        274.674,
+        325.33
+      ],
+      "physical_id": "6e2f7890dd2cdfab",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "dbf56fdb3789f4aeb195d8752654087762e36a08a3079605913e0be646472157",
+      "snapshot_response_digest": "653d175eca1f1374",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2883,
+          "sha256": "f33f4f8df15e65c6f3a27719f67fbc33127e3bd6fe5f8a3f0652d041cdc0eed5"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4032,
+          "sha256": "dbf56fdb3789f4aeb195d8752654087762e36a08a3079605913e0be646472157"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 384082,
+          "sha256": "84e1f491682c2f44928cb37119f41483784c873c996c2d75ef66a09fa33c5031"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393278,
+          "sha256": "72a0b933658cc9539e1477b2630fd36e586cc28ded1a36c42567718466d8d07d"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261126T053226Z-screen-8e286d/designs/471d493ae4c2": {
+      "key": "runs/20261126T053226Z-screen-8e286d/designs/471d493ae4c2",
+      "design_hash": "471d493ae4c2",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261126T053226Z-screen-8e286d",
+      "dims_mm": [
+        477.557,
+        290.967,
+        342.425
+      ],
+      "physical_id": "e383f4e4893ec27e",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "8764f066a1493c6977297c7c55dbd7d9b42f0f8a21ad6de066c33cb4180790eb",
+      "snapshot_response_digest": "198b5a62382a69c6",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 2881,
+          "sha256": "98b196ee4dfef6d0096cb804da4ec6606affaea0c5747913945a1203cf22a25d"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4047,
+          "sha256": "8764f066a1493c6977297c7c55dbd7d9b42f0f8a21ad6de066c33cb4180790eb"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 400758,
+          "sha256": "c68ff090f516893b6f40df14fb1d28e1034b218ed4998aded5a08ed39e331d28"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393278,
+          "sha256": "3f5aabe751d5b09f9093a57d19e064110e9e3b2d260d17c7a65d2171b9bcd4a5"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261123T211005Z-screen-cb8b69/designs/e85cdd7c61f6": {
+      "key": "runs/20261123T211005Z-screen-cb8b69/designs/e85cdd7c61f6",
+      "design_hash": "e85cdd7c61f6",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261123T211005Z-screen-cb8b69",
+      "dims_mm": [
+        578.693,
+        411.01,
+        353.408
+      ],
+      "physical_id": "71bda079bc4db4d3",
+      "physical_id_conflict": true,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "09bb9a826b4180f1b330ba3664b224f080795fca997286f3466c8c1938a0d0e1",
+      "snapshot_response_digest": "269f118c5ad38cab",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 923,
+          "sha256": "3b8543677c197cfd954bed584d9bb09482d51f84edc346b2547756796a762afb"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4104,
+          "sha256": "09bb9a826b4180f1b330ba3664b224f080795fca997286f3466c8c1938a0d0e1"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 537042,
+          "sha256": "11ff33d80ce2ab0d0d111804c78a009deff2b25f3a860a64d58fa4de85c68273"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393282,
+          "sha256": "f327957adab6313ecb4694a4063bc6c401c3fb14f1c1e9f0c3d0901fb56dad24"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261122T232104Z-screen-2cc59b/designs/5987a94e99c0": {
+      "key": "runs/20261122T232104Z-screen-2cc59b/designs/5987a94e99c0",
+      "design_hash": "5987a94e99c0",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261122T232104Z-screen-2cc59b",
+      "dims_mm": [
+        720.138,
+        607.82,
+        418.423
+      ],
+      "physical_id": "74c365ebaecd347f",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "f651b3eb4981958b494d951b77814000948d7793c80002766df013f81f68a1ae",
+      "snapshot_response_digest": "efe151455b7a0c53",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 1883,
+          "sha256": "eb6cb63ca384a9f4af82463204ce86ea0adf4ed7ffd20850b9553a7ceda8a6d0"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4098,
+          "sha256": "f651b3eb4981958b494d951b77814000948d7793c80002766df013f81f68a1ae"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 1053133,
+          "sha256": "873944bb5cf56a406a09b11c78c2fca9b602e8fe27d8e8cbee00e0dd88e0338d"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393286,
+          "sha256": "e09b27d099c9dbb2369504586ac987681efeeeed32c45a68859808609160325f"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261124T001003Z-screen-ec87fc/designs/f68bc9c81c2c": {
+      "key": "runs/20261124T001003Z-screen-ec87fc/designs/f68bc9c81c2c",
+      "design_hash": "f68bc9c81c2c",
+      "family": "OSSE",
+      "tier": "screen",
+      "method": "search_cma_strict",
+      "run": "runs/20261124T001003Z-screen-ec87fc",
+      "dims_mm": [
+        578.55,
+        430.819,
+        412.798
+      ],
+      "physical_id": "c42174bd9a20c734",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "37533ed668a74f863079b60a9201a22c72a079d749b2b9f1cb66c018e99b2d91",
+      "snapshot_response_digest": "91498de05ed6c703",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 862,
+          "sha256": "927cd6a27c54f3055f03d738966eacd2c772ebe271e766f697a1a0121d318587"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4101,
+          "sha256": "37533ed668a74f863079b60a9201a22c72a079d749b2b9f1cb66c018e99b2d91"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 544759,
+          "sha256": "b976817022c19f13fd5b7e969b409da58994a14c8044aaf12f04183d4613eef0"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393314,
+          "sha256": "aa54b032c958a96f186e44ae5f5514278ac6453cdc76cbadae34ba8aeae5f780"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6": {
+      "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+      "design_hash": "e85cdd7c61f6",
+      "family": "OSSE",
+      "tier": "verify",
+      "method": "verification",
+      "run": "runs/20261120T185416Z-verify-9d392f",
+      "dims_mm": [
+        578.693,
+        411.01,
+        353.408
+      ],
+      "physical_id": "9836ac789cf27ec3",
+      "physical_id_conflict": false,
+      "grid": "f790b6b2c88fe30e",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "0dedfbffea7c9a86fe421884a06238f683fdedec49ddbde2143a59f5a3541510",
+      "snapshot_response_digest": "fcac851823eb4131",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "5fb3a7e314f76d0f281bf303da4a996ba64f5b32937412106a6c7b71563d3995",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 923,
+          "sha256": "3b8543677c197cfd954bed584d9bb09482d51f84edc346b2547756796a762afb"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 5973,
+          "sha256": "0dedfbffea7c9a86fe421884a06238f683fdedec49ddbde2143a59f5a3541510"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 537042,
+          "sha256": "11ff33d80ce2ab0d0d111804c78a009deff2b25f3a860a64d58fa4de85c68273"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 995982,
+          "sha256": "150338413b5f64d19b576631ce43491fdb39e5ad662d08bfc1b9940830427075"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261122T232104Z-screen-2cc59b/designs/198f8ea25a01": {
+      "key": "runs/20261122T232104Z-screen-2cc59b/designs/198f8ea25a01",
+      "design_hash": "198f8ea25a01",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261122T232104Z-screen-2cc59b",
+      "dims_mm": [
+        726.778,
+        583.999,
+        419.769
+      ],
+      "physical_id": "b89362c73c5f2f66",
+      "physical_id_conflict": false,
+      "grid": "addf0f077f2f2e8f",
+      "convention": "04050540f2f7",
+      "snapshot_metrics_sha256": "8ba389b5b4271457bf786f1f4f70babe4786b88cdd143876a7e2e5635331093e",
+      "snapshot_response_digest": "7a05cdec9df1f554",
+      "descriptor_status": "outside_index_scope",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 1883,
+          "sha256": "1a9cf24d53aaeb4fcd9c262d6dde426162ea77efc5207afced4cdf0226e893fd"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 4093,
+          "sha256": "8ba389b5b4271457bf786f1f4f70babe4786b88cdd143876a7e2e5635331093e"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 1031334,
+          "sha256": "56f7ca572908ee9e11873ca7abc3d26855185d08c57a8fd0cebaf7c5f7d2c2c0"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 393362,
+          "sha256": "1470aa62131c6005dc6866031dd673745352486eb9b96e259ac0681f09621f40"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b": {
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b",
+      "design_hash": "0008188abb5b",
+      "family": "ICW",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261013T204408Z-screen-6bdcbd",
+      "dims_mm": [
+        510.563,
+        510.563,
+        166.0
+      ],
+      "physical_id": "086663ab557ab574",
+      "physical_id_conflict": false,
+      "grid": "6a201e3d589a3593",
+      "convention": "a99e82fbac8e",
+      "snapshot_metrics_sha256": "55f822aa247528446e111736018b654d08faf9e3d75bce77272f12dfd5477773",
+      "snapshot_response_digest": "23b8d5c0d1ebbea5",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "26c2941eb2146c419a7605e104f8c461fc8608e9d629038c90ab99af44dcbde7",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 425,
+          "sha256": "c6a07402a0ce90e760a06706c49797236755835ac1df5fb5c3e548353574fbd6"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 2719,
+          "sha256": "55f822aa247528446e111736018b654d08faf9e3d75bce77272f12dfd5477773"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 308591,
+          "sha256": "e14f7c0f738d605d8a6da5d86671ba4016fef199bf5203f60b4943a70c46f080"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 266688,
+          "sha256": "d4d7388e593823258b457402fc8f306d4288cf73429676d67a68536eaaaccaf4"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a": {
+      "key": "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a",
+      "design_hash": "50fef832c23a",
+      "family": "FREEFORM",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261025T112519Z-screen-c6b2d8",
+      "dims_mm": [
+        346.41,
+        218.382,
+        300.0
+      ],
+      "physical_id": "d49d718b54f5662f",
+      "physical_id_conflict": false,
+      "grid": "a9d3ef710e9d3bc7",
+      "convention": "2669c60ce0aa",
+      "snapshot_metrics_sha256": "f0a6148b5efd9bb890e50de397aa346b58c3745af4bb4d4603a6fc733a0c2c86",
+      "snapshot_response_digest": "08f45f6a00e4526f",
+      "descriptor_status": "refused",
+      "indexed_record_sha256": null,
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 346,
+          "sha256": "ca81bafb9bd10ede195607e9b9abb24b1a00d9f22e6a40e4578b1d9ef4d408db"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 2818,
+          "sha256": "f0a6148b5efd9bb890e50de397aa346b58c3745af4bb4d4603a6fc733a0c2c86"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 580541,
+          "sha256": "f0027689a2a0536b090df66c1c28c2e4683c6245f16c9ad9db5067e544aa8c0b"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 267052,
+          "sha256": "1378287fcb33548f34073aad706e64aa185b9969b3c85defc16a7ef3923925b3"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    },
+    "runs/20261013T204408Z-screen-6bdcbd/designs/0017eb520d57": {
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/0017eb520d57",
+      "design_hash": "0017eb520d57",
+      "family": "ICW",
+      "tier": "screen",
+      "method": "search_cma",
+      "run": "runs/20261013T204408Z-screen-6bdcbd",
+      "dims_mm": [
+        521.581,
+        521.581,
+        166.0
+      ],
+      "physical_id": "bccac90e57485604",
+      "physical_id_conflict": false,
+      "grid": "6a201e3d589a3593",
+      "convention": "a99e82fbac8e",
+      "snapshot_metrics_sha256": "8b28999aaba13ac8470fdf87c221ca44edb7b8f9d06778f0367979c2962ddbfd",
+      "snapshot_response_digest": "72ca54d60647afe5",
+      "descriptor_status": "ok",
+      "indexed_record_sha256": "64668bf3c2cce144e9481c8788f62af4ae4142d056cca37889265b88a2023e2d",
+      "artifact_pins": {
+        "design.json": {
+          "status": "read",
+          "bytes": 425,
+          "sha256": "669845fee658d313a0af899c36d4764acf680fa9a71e0aef92c204aca8649f24"
+        },
+        "metrics.json": {
+          "status": "read",
+          "bytes": 2720,
+          "sha256": "8b28999aaba13ac8470fdf87c221ca44edb7b8f9d06778f0367979c2962ddbfd"
+        },
+        "mesh.msh": {
+          "status": "read",
+          "bytes": 321372,
+          "sha256": "5736869060133b25a9d96bb5cecc3267044b45ad6c942f88f46db690df7f357d"
+        },
+        "response.npz": {
+          "status": "read",
+          "bytes": 266736,
+          "sha256": "9af42fa2ae0dd02c1c087662a8f79d4be6b86d3060324849ae837d6bbfcde4d5"
+        }
+      },
+      "acoustic_parity": "not_recomputed"
+    }
+  },
+  "limits": "Convenience feasibility panel only; not blind labels, held-out calibration, source-frame proof, or acoustic parity. No threshold or collapse authorized."
+}

@@ -366,8 +366,10 @@ export async function viewHwCompare(root, query = "") {
     })}
     ${modeSwitchHtml(state.matrix)}
     <p class="lede" style="max-width:82ch;margin:0">Two solved cases, one probe and one excitation at a
-      time. The woofer (Pa per 2.83 V) and the horn (Pa per 1 m/s) are separate references; they are
-      never summed. No ${tip("calibration_policy", "calibration policy")} exists yet (risk R1).</p>
+      time. A pair is drawn only when the server confirms a matching per-input basis and a common
+      band; otherwise it is refused above with the exact mismatch tokens. The woofer (Pa per 2.83 V)
+      and the horn (Pa per 1 m/s) are separate references and are never summed. A calibrated
+      one-basis view exists only where a validated record is admitted; nothing is silently calibrated.</p>
     ${casesError ? errBanner("Could not load the case list: " + casesError
       + " — the quick pairs below still compare through the server.") : ""}
 
@@ -555,22 +557,27 @@ export async function viewHwCompare(root, query = "") {
   function whatChangedHtml(w) {
     if (!w || !w.a || !w.b) return "";
     const differs = new Set(Array.isArray(w.differs) ? w.differs : []);
-    const rows = DIFF_ROWS.map(row => {
+    // Changed variables first: the physical driver/box/pose/source identity is read before any
+    // ratio, band or Pareto number below it.
+    const rows = DIFF_ROWS.map(row => ({ row, changed: differs.has(row.path) }));
+    rows.sort((x, y) => (x.changed === y.changed ? 0 : x.changed ? -1 : 1));
+    const body = rows.map(({ row, changed }) => {
       const av = factText(row.get(w.a));
       const bv = factText(row.get(w.b));
-      const changed = differs.has(row.path);
       return `<tr><th scope="row">${esc(row.label)}</th><td>${esc(av)}</td><td>${esc(bv)}</td>
         <td>${changed ? `<span class="changed">changed</span>` : `<span class="muted">same</span>`}</td></tr>`;
     }).join("");
     return `<section class="card">
-      <div class="fig-head"><h3>What changed</h3>
-        <span class="muted">${differs.size} declared identity field${differs.size === 1 ? "" : "s"} differ</span></div>
+      <div class="fig-head"><h3>What differs — before any ranking</h3>
+        <span class="muted">${differs.size} of ${DIFF_ROWS.length} declared identity field${differs.size === 1 ? "" : "s"} differ</span></div>
       <div class="tbl-wrap" style="margin-top:8px"><table class="hwm-table">
         <thead><tr><th>Field</th><th>Case A</th><th>Case B</th><th></th></tr></thead>
-        <tbody>${rows}</tbody></table></div>
+        <tbody>${body}</tbody></table></div>
       <p class="hint" style="margin:8px 0 0">Rows are the declared identity facts returned in
-        <code>what_differs</code>; “changed” marks a path in <code>what_differs.differs</code>. A
-        “same” here is limited to this list, not a claim that the runs are identical.</p>
+        <code>what_differs</code>; “changed” marks a path in <code>what_differs.differs</code>, listed
+        first. A controlled comparison changes one variable; a whole-system comparison changes several —
+        either way the curves below compare the whole systems, not one isolated cause. A “same” here is
+        limited to this list, not a claim that the runs are identical.</p>
     </section>`;
   }
 
@@ -743,10 +750,10 @@ export async function viewHwCompare(root, query = "") {
   async function renderCompare(r, seq) {
     seriesSpecs = [];
     results.innerHTML = `<div class="stack" style="gap:16px">
-      ${onAxisSummaryHtml(r)}
       ${whatChangedHtml(r.what_differs)}
       ${r.caption ? `<div class="alert info" role="note">${esc(r.caption)}</div>` : ""}
       ${r.band_note ? `<p class="hint" role="status">${esc(r.band_note)}</p>` : ""}
+      ${onAxisSummaryHtml(r)}
       <p class="hint" role="status" id="hwm-axis-note">Loading the frequency axis…</p>
       <div id="hwm-probes" class="stack" style="gap:16px"></div>
     </div>`;
@@ -1130,13 +1137,15 @@ async function mountStudyCompare(host, state, query) {
          Comparing them silently would compare different questions.</div>`}
       <div class="tbl-wrap"><table class="hwd-table">
         <thead><tr><th>case</th><th>band (Hz)</th><th>calibration</th><th>domain</th>
-          <th>observations</th><th>best point</th><th>admissible winner</th>
+          <th>observations</th><th>report best point (not a winner)</th><th>admissible rows</th>
           <th>points / pareto</th></tr></thead>
         <tbody>${rowHtml}</tbody></table></div>
       <p class="hint">${data.common_frequencies_hz && data.common_frequencies_hz.length
         ? `Common solved frequencies: ${data.common_frequencies_hz.length}
            (${num(data.common_frequencies_hz[0], 1)}–${num(data.common_frequencies_hz[data.common_frequencies_hz.length - 1], 1)} Hz).`
-        : "The reports share no solved frequency sample; no curve is interpolated to create one."}</p>
+        : "The reports share no solved frequency sample; no curve is interpolated to create one."}
+        “Report best point” is that report's own selected row, not a cross-report winner; masked
+        diagnostics never outrank the raw values and no ranking is declared here.</p>
       ${data.compatible ? `<div class="btn-row" style="flex-wrap:wrap">
         ${rows.map((s, i) => `<button type="button" class="btn btn-sm hwm-study-detail"
           data-file="${esc(s.file)}"

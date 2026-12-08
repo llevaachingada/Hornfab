@@ -2350,3 +2350,232 @@ Integrator: INDEX line for the package and CODE_MAP entry for hornlab_search/des
 ## 2026-12-02 19:15 - parent integrator: CI fixture bundle verified (read-only)
 
 Built a minimal shadow checkout in `%TEMP%/hornfab-shadow-min-20261202` and ran the exact 49 checkout-dependent ids iteratively, then captured all opened data files with a Python audit hook and rebuilt the shadow with only those files: **49/49 pass, no FAILED/ERROR**. Requirement is 100 files / 21.79 MB (99 under `runs/`, 1 under `system_runs/`), hash-locked in `%TEMP%/hornfab-runs-minimal-manifest.tsv`; two warm-start run dirs need to exist (empty placeholders suffice); `drivers/catalog/` is already tracked. Owner chose plan A (committed `tests/fixtures/runs_minimal/` + repoint ~15 modules), detailed in `%TEMP%/hornfab-ci-data-plan-20261202.md`. No repo file, test, fixture, lock or git state was changed by the verification; the bundle has not been committed.
+## 2026-12-02 - DI lane Session 1 started (coordination note, append-only)
+DI lane (Design Intelligence) began Session 1 at HEAD 0834d152. It will CREATE ONLY:
+hornlab_search/design_intelligence/{__init__,contracts,refs,http,service,__main__,diagnose,mechanisms,
+evidence,recommend,plan,lineage,descriptors,operators,precedents,census,index_build}.py;
+tests/test_di_{contracts,service_api,diagnose,evidence,recommend_plan,lineage,operators,precedents,census}.py;
+tests/di_fixtures.py; tests/data/di/**; docs/evidence/design_intelligence_2026-12-02/**;
+docs/handoffs/design_intelligence/HANDOFF_01_2026-12-02.md. It will add ONE hunk to hornlab_search/gui/
+server.py under /api/explorer/di/ beside the HW lane's hunk (parent adds it in Session 3 only, staged with
+git add -p taking only that hunk). It consumes (never edits) universal-scoring outputs (R2/R3/R4) and
+other lanes' evidence. It never touches runs/.gpu.lock, runs/.cpu.lane.lock, port 8765, or the live
+horn6h_2026-12-02 night. No GPU job, no BEM solve, no mesh build. DI-owned shared-doc hunks (INDEX/
+CONTINUITY/ISSUES) are staged hunk-by-hunk only.
+
+## 2026-12-02 21:40 - Design Intelligence DI0: build_scoring_view supports objective versions 1-9 only (v10/v11 historical goals unresolved)
+Context: DI0 step 0.3 V-06, file hornlab_search/targets/scoring_view.py:55 `_SUPPORTED_VERSIONS = (1,2,3,4,5,6,7,8,9)`, reached via `gui/data.py::_cfg_scoring_view`.
+Evidence: `.venv\Scripts\python.exe -c "from hornlab_search.targets import scoring_view as SV; print(SV._as_version(11), SV._as_version(9))"` -> `None 9`; `_cfg_scoring_view(runs/20261120T185832Z-verify-e5de4a)` (v11, FAV-001) -> None; `_cfg_scoring_view(runs/20261117T190640Z-screen-643de7)` (v9) -> full dict with coverage + profile. Version census of top-level runs/: 466 v1, 7 v2, 85 v3, 123 v4, 7 v5, 12 v6, 269 v7, 4 v9, 79 v10, 585 v11.
+Rule involved: DI spec (HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md reconciliation bullet 1 "Historical scoring view still uses targets/scoring_view.py::build_scoring_view"); DI runbook decision table row "scoring_view returns None for a run -> goal unresolved"; 01 section 4.2 historical_brief.
+What I did: applied the decision table (historical goal status "unresolved" for v10/v11 runs; diagnosis then insufficient_evidence; selection/explicit goals still work). No scoring code touched (other lane's file).
+Proposed change (for the owning scoring lane): extend `build_scoring_view` (or add `build_scoring_view_v10`) to assemble the v10/v11 display payload from the same raw target/objective/weights, or publish the v11 target-profile arrays the universal-scoring pilot already builds, so the Explorer historical goal is resolvable for the 664 v10/v11 runs.
+Owner decision needed: yes; is extending the scoring view for v10/v11 in scope for a scoring lane, and should DI treat FAV-001 (v11) historical goal as permanently unresolved for the DI3 milestone?
+
+## 2026-12-03 - parent integrator: NOTES reconciliation (status only; no earlier block rewritten)
+
+Append-only reconciliation of the pending cross-lane requests recorded above, checked against the tree at
+`39f24fde`. This entry adds no new request and edits no other lane's file; it only says what is applied, what is
+open and who owns it.
+
+### Closed
+
+- **`system/score.py` P0-7 (dips sign/selection), requested 2026-12-01 by Lane B** - applied in `c80beede` in
+  the on-axis-relative form, not the band-mean renormalisation proposed above. Current code
+  (`score.py:456-579`): `drop_convention` is stated on every result, a band with fewer than 5 stored samples
+  returns `SCREEN_ONLY` / `NULL_DETECTOR_SPARSE_IN_WINDOW` / `proves_absence: false`, and
+  `dips[key] = max(0.0, on_level - min(finite))`, so a direction ABOVE the on-axis band mean can neither report
+  a negative drop nor out-rank a real dip. Lane B's `mean(finite) - min(finite)` variant was NOT adopted: it
+  contradicts the documented on-axis-relative semantics and fails the SYS-18 tests. Re-verified at `39f24fde`
+  with `pytest tests/system/test_score.py tests/system/test_combine.py -q -p no:cacheprovider` -> `28 passed`,
+  exit 0.
+  - **Residual open, owner/contract:** `_INELIGIBLE_PREFIXES = ("FAIL", "REFUSED", "BLOCKED",
+    "PHASE_UNAVAILABLE")` (`score.py:57`) does not include `SCREEN_ONLY`, so a sparse-window row can still be a
+    sole winner in `render_report`. That changes report semantics, so it was left to the owner.
+- **Lane B GUI note (v1 and v2 study reports share the glob), requested 2026-12-01** - handled in `39f24fde`.
+  `data_hw_assembly._study_row` / `_study_reports` key on `metrics_schema`, publish the v2 row as the headline and
+  list a same-case v1 file under `superseded`; the legacy `acoustic_slopes` / `directivity_step_db` fields are
+  already labelled superseded in `crossover_study.py`.
+
+### Still open (owner in brackets; nothing applied here)
+
+1. `docs/evidence/horn_woofer_system_2026-11-30/replay_calibration.py` fixed path and synthetic identity
+   [evidence owner] - NOT applied. At `39f24fde` the file still has `HORN = REPO_ROOT / HORN_REL` (line 77) and
+   `DRIVER_ID = "SYNTHETIC-DEMO-1IN ..."` (line 100), with no `scenario="SYNTHETIC_DRIVER_SCENARIO"` and no
+   `require_installed_asset_matches` call. The decision remains (a) keep it as a labelled historical synthetic
+   demo and print `assumptions["installed_asset_check"] = NOT_PERFORMED`, or (b) add the real horn/assembly
+   identity linkage first and then apply the hunk. The folder's scores are now tagged SUPERSEDED (`99b12ba7`), so
+   (a) plus a supersede cross-reference is the cheapest honest route; the file itself was not touched.
+2. `system/dsp.py::channel_for_excitation` [parent] - NOT applied. The duplicate still sits at
+   `crossover_study.py:1585` beside `reference.py:1296 _channel_for`. Both agree today; divergence risk only.
+3. `tools/analysis/v11_evidence_ledger.py` verify-tier replay [ledger owner] - NOT applied; 27 rows still replay
+   the screen sibling for a verify tier.
+4. Cold `list_configs` seed gate vs `timeout=900` [owner decision] - only the preview lookup was fixed; the full
+   gate remains open (escalation 1 below).
+5. O(N^2) grid cross-row temporary, missing `botorch`/`gpytorch`, native CI job, `test_runner` lock/mapping
+   [owner] - all four escalations unchanged (items 2-5 below).
+6. CI fixture bundle, plan A chosen by the owner [parent] - verified 49/49 in a shadow checkout (100 files /
+   21.79 MB), bundle NOT committed and about 15 modules not repointed.
+7. DI0 `scoring_view` v10/v11 [scoring lane owner] - unchanged; 664 v10/v11 runs still resolve no historical goal.
+
+## 2026-12-03 01:00 - Design Intelligence Session 2: server.py DI hunk and blind retrieval result
+
+Context: gui/server.py; DI runbook I1 and 01 section 5; rulebook 02 section 3.
+Evidence: `git diff --stat hornlab_search/gui/server.py` -> 1 file changed, **8 insertions(+)**, no
+deletions. GET branch inside the pinned `head == "explorer"` block (after `snap` is loaded, before
+`meta`): `if parts[:2] == ["explorer", "di"]: return DIH.get(self.root, snap, parts[2:], q)`.
+POST branch before bayes-study: `if head == "explorer" and parts[:2] == ["explorer", "di"]:
+return DIH.post(self.root, parts[2:], body or {})`. Nothing else in the file.
+Rule involved: 01 section 5 (one DI hunk, parent only; coexist with the HW lane), 02 section 3.
+What I did: added the two branches only. V-03's "uncommitted 42-line HW hunk" is historical: that hunk
+is committed (6b475b8d) and server.py was clean at session start, so this is now the only uncommitted
+change in that file. Blind retrieval set (20 cases, withheld in DI0) run once against the research
+packet: required-id recall@5 = 6/35 = 0.1714, forbidden leaks = 1 (KH-001 on B-01), floor 0.80 ->
+**not validated**. The set is burned as a regression set; no tuning on it.
+Proposed change (for the GUI lane, not applied): read `capabilities.research_index.retrieval`
+(status `not_validated`, recall 0.1714) and show "advisory: retrieval not validated" beside evidence.
+Owner decision needed: no (the capability flag is already exposed; the GUI label is Session 3 work).
+
+## 2026-12-03 01:15 - Design Intelligence Session 2: cross-lane requests and plan-text corrections
+
+Context: DI1 diagnosis (Agent A) on the pinned generation, rulebook 02 sections 1 and 4.
+Evidence:
+1. `integrator diag: 0.6238324625` for the analytic loading-deficit fixture with coverage 1.0
+   (0.3*ln(8)); the brief 03 text quotes "0.6236" - a digit transposition. The equality test uses the
+   measured value; no tolerance changed.
+2. Pilot category 4 (`ec561c920d47`, `runs/20261124T084536Z-screen-2d02b3`): the run config's seed
+   reproduces `e85cdd7c61f6`, not the stored design, so the Launchpad seed gate refuses and the
+   operator route is `not_supported` with the plain reason. The gate is correct; do not weaken it.
+3. explorer/query.py has no public per-bin corridor result carrying the censor flags;
+   `corridor_eval` returns aggregates only. Agent A reproduces the per-bin states locally and
+   equality-tests them against `_corridor_rows`.
+Rule involved: AGENTS rule 5 (only your own files), 02 section 1 (no new thresholds), 01 section 8
+(Explorer owns query.py).
+What I did: did NOT edit explorer/query.py; recorded the request. DI works without the wrapper.
+Proposed change (for the Explorer lane): expose a small public per-bin wrapper around
+`_corridor_rows` that returns each in-band bin's state, lo/hi and censored flag, with a docstring
+saying it is the display-truth equivalent of `corridor_eval`. No scoring change.
+Owner decision needed: no (optional Explorer-lane API improvement).
+
+
+## 2026-12-03 (six-hour discovery night, executed)
+
+- `verify` rejects `--size-policy-exception` (`unrecognized arguments`, exit 2) while `run`/`search`
+  accept it. A night job that passes the flag to `verify` fails in ~2 s; the size policy is not
+  consulted by `verify`. Asymmetric CLI surface, owning lane to decide the fix.
+- Resumed FAV008 v2 run (`runs/20261203T023110Z-screen-a1df06`, 2 resumes) wrote 120 `search.ndjson`
+  rows with `cached: False` everywhere and 0 duplicate design hashes, while the process reported
+  `budget counts: valid ... 108 valid of 175`, `attempts 108/120`, `stop: strict_draw_cap`. The 12-row
+  difference is unexplained; `strict_draw_cap` needs a look before it is trusted for budget accounting.
+- New generator `fav008_roll_v2_family` (only three widened entry/exit caps, kernel untouched, own
+  digest `3afbe434...`, v1 digest `9094e3db...` pinned, not BO-admitted) is untracked and uncommitted.
+  Evidence: `docs/evidence/sixh_night_2026-12-02/README.md`. No queue YAML committed; the night file
+  is local (`runs/nights/horn6h_2026-12-02.yaml`).
+
+
+## 2026-12-03 (continuation: FAV008 v3 low-side arm; commit/push)
+
+- Grounding check after invoking `hornlab-typology-research`: a **bounds tweak to an EXISTING
+  typology** needs no dossier. `fav008_roll_v2_family` / `fav008_roll_v3_family` add no new typology,
+  no new name, no shape-law or knob-name change; `_fav008_roll_v1.py` is untouched. The family has no
+  published reference (KH-033: no typology card, no source, no acoustic authority) and **no dossier
+  exists in `docs/research/typologies/`**, so there are no documented knob ranges to re-check against.
+  The range extension is instead validated empirically: kernel guard scan (floor `rho_v > 3.0`),
+  self-approach scan (min 8.539 mm vs 8.0 mm guard, 240/240 feasible), v1=v2=v3 record-digest parity,
+  offline tests, `shape_check`, `campaign_size_policy`, and one bounded GPU arm which returned a null
+  result. Both modules are labelled research adapters; nothing ships under a new name and no acoustic
+  claim is attached (R9). `docs/evidence/fav008_v3_2026-12-03/README.md`.
+- GPU hygiene correction (honest): neither `queue.ps1`, `launch_detached.ps1`, nor
+  `run_campaign_night.py` exports `HORNLAB_GPU_LOCK=refuse`, and I did not set it for the
+  `horn6h_2026-12-02` or `fav008_v3_2026-12-03` nights, so the lock ran at its `warn` default. What
+  actually protected the single-GPU invariant was: locks verified free before launch,
+  `tools/night_status.py` re-check, one detached controller at a time, strictly sequential jobs inside
+  `run_campaign_night.py`, `gpu-clean` pre/post per job, and no other GPU work launched concurrently.
+  Future nights should add `-ScriptArgs` env or a per-job `env: {HORNLAB_GPU_LOCK: refuse}`.
+- `fav008_roll_v1` has no FAMILY_LAWS section and KH-033 has no knob-range table; `g_rho_v_mm`'s
+  physical identity (mouth-side V rim rollover radius) was read from `_fav008_roll_v1.py:40,44`, and
+  the only numeric floor is the shared `2t+2 = 8 mm` self-approach rule (`grid.py:680-695`) plus the
+  `lame_shell` sampled-Jacobian checks; shell `global_self_intersection` is NOT_CHECKED.
+- N10 recorded: opening `g_rho_v_mm` [12,28] -> [6,28] on `fav008_roll_v3` produced no design below
+  13.2 mm and no J gain (60 valid, sigma 0.10, seeded at the v2 plateau); the earlier 3/6 pin at the
+  12 mm wall was a small-sample artefact, not a binding optimum.
+
+
+## 2026-12-03 21:55 - Design Intelligence DI3b: stop on repeated PowerShell parser error; plan digest discrepancy
+Context: Session 3; parent browser demo and plan-digest acceptance. HEAD 9a464d87; generation 20261202T041828Z-9eea76d0b9.
+Evidence: two read-only rg calls used Bash-style brace expansion under PowerShell (first explorer{,_di}.js, second {contracts,plan,service,__main__}.py). Terminal output, respectively:
+```text
+Missing expression after unary operator ','.
+Unexpected token '_di' in expression or statement.
+Missing argument in parameter list.
+FullyQualifiedErrorId : MissingArgument
+```
+The first command was corrected; the same shell-expansion mistake occurred again. Per owner stop rule, no third diagnostic attempt.
+Separate G3 blocker: the independently downloaded Session 3 FAV-001 selection plan equals the API response, approval false, but the direct digest recomputation yielded:
+```text
+download_api_equal True digest 932c5fdf1b567afb66bc999625789711b457df5d706cc9d7c69104b539b589d9 recorded 55f9837c0148e789a7914fbdfbb7bd3a7740343ce439f61a576684a6904041e4 approval {'required': 'owner', 'granted': False}
+```
+Command used contracts.digest(x, _extra_exempt=('plan_digest',)) on the downloaded JSON. Previous continuation reported a match for this recorded digest; the discrepancy is unresolved, not proof of a faulty digest algorithm. Parent/Agent A must inspect canonicalization and test the exact downloaded artifact before accepting plan integrity.
+Rule involved: AGENTS rules 6/8, owner same-error-twice stop rule, 07 demo step 7. No change to contracts, no score rewrite, no job launch. G3 NOT PASSED.
+Other lane request: scoring owner to implement and test versioned v10/v11 historical scoring views (no alternate parser); Agent B to establish reviewed matched-control evidence; parent to address freshness-safe cache and performance. Owner decision: accept scoped index or authorize full-fleet build later; retain advisory retrieval; decide whether to approve a partial checkpoint commit rather than claim the milestone.
+What I did: stopped diagnostic work, documented the partial session. No git stage/commit/push. Session 3 handoff and evidence README record actual results.
+
+
+## 2026-12-03 (late) - DI3b resumed: plan integrity resolved, remaining G3 blockers
+Context: owner resumed after HANDOFF_03 stop. The raw HTTP JSON recomputes to the recorded digest; JS JSON.stringify had changed integral float tokens (700.0 -> 700). Preserved the canonical contract and original HTTP text for download/copy. Fresh browser download is byte-identical; independently recomputed digest 69325a6fee4bae1913830bf611f7a6b8f6100e1b1d4d421db97eaba2172ff0e6 matches recorded; approval false, launch never_from_this_object. /api/jobs before/after hash identical (640f0b068797c2afc124c24a1178a77220cce2463fdfee4fc866f4ae24d43720). 14/14 pilot response SHA prefixes unchanged. Added per-action latest guard, keyboard close/focus restoration, and one fresh Improve call in precedents. 460 targeted tests green, final 97 GUI/Explorer green. 14 pilots and 24 automated route/viewport/theme checks passed. Exact Python browser_check unavailable (pinned venv has no Playwright, greenlet or pyee); Node driver alternative, no dependencies installed.
+Authority artifact correctly refused after a package source edit; refreshed the same 19 runs/four keys in 96.951 s with lanes idle, manifest 687d94bd6b9bbeaa953e0635475a9c7ca59eff260123b4e2baa8b9c7e3421827; L5=L6=0. No full-fleet build, mesh or solve. No changed contract.
+Remaining: scoring lane v10/v11 historical goal reconstruction; Agent B reviewed matched-control and brief identity; research/DI parent freshness-safe request performance; exact browser_check and manual visual review. G3 NOT PASSED; no DI4/5 release. See HANDOFF_03 continuation and evidence README.
+
+
+## 2026-12-05 — DI3b revalidation; cross-lane requests (G3 remains blocked)
+Historical v10/v11 scoring-view support remains owned by scoring lane. DI parent verified typed refusal and will not add a parallel parser. Research owner/Agent A: prior profiled 7.208 s Improve includes evidence.attach 4.099 s, literature.query 3.084 s, repeated _index_info 2.151 s; retain source freshness and all required evidence. Agent B: catalog_for 2.125 s, _host 1.060 s, catalog build 0.959 s; preserve source identity, and review matched-control admission (L5=L6=0). Agent C dispatched but no completion/report; dedicated PID 74368 stopped, no edits attributed. Pinned venv Playwright unavailable. See docs/handoffs/design_intelligence/HANDOFF_03_ADDENDUM_2026-12-05.md. Parent browser replay 8 captures, no console errors, raw plan digest/jobs unchanged. No milestone commit/push.
+
+
+## 2026-12-05 - DI3c tested parent patch held; authority and routing blockers
+Agent A named OpenCode dispatch PID 73276 had no events/report and zero-length log; stopped only verified child, wrapper exit -1. Same failure pattern as prior Agent C; S/B not launched. Preset doctor exit 0 but CLI agent list only generic agents. Parent request-local index reuse patch passed 22 focused and 629 expanded offline tests (2 standard deselections; exit 0); 24/24 Python313 browser checks on baseline exit 0. Direct-finding real-horn comparison: identical canonical output, 2 -> 1 index loads, 110 artifact hashes/mtimes unchanged. Package-wide source SHA in operators.authority_identity invalidates authority after any Python edit. Patch saved and only two owned source/test files restored; restored FAV-001 has three precedent and two plan actions (exit 0). Owner request: explicitly authorize coordinated bounded 19-run/four-key authority refresh and cross-lane scoring/research edits; resolve specialist routing. No stale fallback, no fleet rebuild. See docs/handoffs/design_intelligence/HANDOFF_03C_2026-12-05.md and scratch/di_2026-12-05_stabilize/. G3 NOT PASSED; no milestone commit or push.
+
+## 2026-12-05 - DI3c resumed under owner delegation; G3 still blocked
+Direct orchestration after prior repeated specialist dispatch failure; canonical v10/v11 display and frozen research provenance, request-local index/P4 reuse implemented. 718 selected tests pass. Authorized exact 19-run/four-key refresh exit 0; three admitted authority identities match, fourth CAD refusal identical; 104 historical/snapshot files unchanged. Real v11 parity two cases, v10 fixtures only, six fresh API reports, fresh 14 pilot opens, 24/24 matrix and exact browser checker, 8/8 demo; digest/jobs verified. 92 matched HTTP responses 200; three warm route budgets still fail (2529/2551/2659 ms), all cold-first pass. Network Explorer p95 -12.15% with exact manifest/query parity, dispatcher +12.16% retained. Prior blind retrieval advisory; L5=L6=0, no DI6. [Handoff](docs/handoffs/design_intelligence/HANDOFF_03C_RESUME_2026-12-05.md); scratch/di_2026-12-05_finish/. Next work needs freshness-safe latency reduction and matched-control evidence, not a relaxed gate. No staging, commit, push, solve, mesh, job, production restart or full-fleet rebuild.
+
+## 2026-12-05 — Session 4 G3 prerequisite recheck
+Fresh checkout: 377 targeted tests pass; eight browser steps complete with matching plan digest and unchanged jobs. Warm p95 Improve 1280.047 ms versus 1000 ms is the remaining unmodified-route budget miss. Precedents and Plan meet their budgets in this run. Isolated exact-text YAML and request-local path reuse prototype: Improve 870.865 ms, nine canonical pilot payloads match excluding plan creation time, 26 targeted tests pass. Existing source and authority artifact were preserved. Resume requires scoped authorization to refresh the 19-run/four-key authority index after integration, and compatible scientific evidence for the absent category-11 pilot and reviewed matched controls. [Session 4 G3 checkpoint](docs/handoffs/design_intelligence/HANDOFF_03D_SESSION4_G3_2026-12-05.md). No stage, commit, push, launch, solve, mesh build, refresh, or GUI restart. DI4 onward remains at the G3 gate.
+
+## 2026-12-05 — Session 4 authorized G3 continuation
+Integrated exact-text YAML reuse and request-local corpus-path reuse. Tests 379 and 166 passed. Authorized 19-run/four-key refresh completed in 110.261 s with three exact authority entries, one identical CAD refusal, and 104 archived artifacts hash/size/mtime unchanged. Integrated Improve/Precedents warm p95 1772.557/1892.371 ms miss their budgets. Paired in-process Improve p95 fell from 1232.538 to 815.641 ms with 12 identical payloads. Eight browser steps, plan digest and jobs invariance passed. Category 11 is the archived CAD multicell 50fef832c23a; Improve does not surface cad_body. Six WP3 candidates lack reviewed matched-control admission. [Continuation](docs/handoffs/design_intelligence/HANDOFF_03E_SESSION4_G3_REFRESH_2026-12-05.md). G3 remains open; DI4/5 held; L5=L6=0 and neither ML threshold met. No stage, commit, push, solve, mesh build or job launch.
+
+## 2026-12-05 — DI UI readiness review
+Fixed finding-specific DI/loading charts, mobile and tablet chart placement, selected-finding button state, plan focus and close controls, and missing-horn versus missing-generation messages. 123 offline tests, 14/14 archived browser opens, and 24/24 responsive tab/theme cases passed. Additional browser checks covered explicit goals, layout, focus, download digest, copy handler, and stale generation; jobs response unchanged. Authority identity reverified without rebuild. Capability and status docs reconciled. G3 remains open on warm Improve/Precedents performance, typed CAD refusal presentation and reviewed matched controls. Real v10 archive validation remains open. No stage, commit, push, job launch, solve, mesh build, or production restart by this review.
+
+## 2026-12-05 — DI GUI-first continuation
+DI5 development backend and transaction/recovery tests: docs/handoffs/design_intelligence/HANDOFF_DI5_DEVELOPMENT_2026-12-05.md. G3 release HOLD; no new index refresh or mesh dry-run authorization. Exact source authority refusal retained. No save capability promotion, jobs, production restart or push.
+
+## 2026-12-05 — G3 Explorer query p95 repeated failure; execution stopped
+
+Two completed runs of the same 20-pair query_network_ab.py (same script SHA256 6fcc22e5223d6976aad2ddd85358cb59e4c2a63365ff8a6187182252d0094ee3) exceeded the +10% search regression limit. The second run already existed in the shared checkout when this continuation started. The per-route DI budgets have a separate earlier pass. No third timing run was made.
+
+| Actual loopback p95 | Reference | Candidate | Change |
+|---|---:|---:|---:|
+| [First sample](docs/evidence/design_intelligence_2026-12-02/g3_workflow/query_network_ab.json) | 43.508 ms | 58.901 ms | +35.38% |
+| [Second sample](scratch/di_wave1_f5eb2a254360428aaa2c46005b80328c/query_network_ab.json) | 121.034 ms | 138.764 ms | +14.65% |
+
+Recorded command for the second harness: .venv\Scripts\python.exe scratch/di_wave1_f5eb2a254360428aaa2c46005b80328c/query_network_ab.py . Raw second report fields:
+
+```text
+regression_pct                       : 14.6486232281368
+manifest_byte_equal                  : True
+query_equal_except_top_level_latency : True
+manifest_sha256                      : 0d752313d3552d51f2c6f357ef8c7b9862d51a95a1795a65f7710439033e9c88
+```
+
+[Instrumented controls](scratch/di_wave1_f5eb2a254360428aaa2c46005b80328c/query_diagnostic.json) gave -3.56% for same-code A/A and -7.26% for swapped-listener A/B. These comparisons do not establish the cause of the two failed uninstrumented runs. Both dispatchers import the same working-tree query module. The senior decision is how to isolate query computation from dispatcher and machine variance in a follow-up while retaining the original acceptance limit. Keep G3 on hold. Working-tree DI4/DI5 development has advanced separately; see the [development handoff](docs/handoffs/design_intelligence/HANDOFF_DI5_DEVELOPMENT_2026-12-05.md) before resuming. No application edits, staging, commit, push, refresh, production restart or job launch in this continuation.
+
+
+## 2026-12-07 - Dec 11 DI sprint kickoff: delegation stopped, baseline red
+Remote parent read roadmap/sprint; HEAD 755f4706, no staged paths, CPU/GPU lanes idle. Ledger `docs/evidence/design_intelligence_2026-12-02/dec11_sprint/TASK_LEDGER.md`. Fresh exact offline baseline 239 pass/1 fail, exit 1: `test_adjacent_plans_can_publish` raised `path_outside_root` at experiment_setup.py:91 under adjacent fixture publication; Node exit 0. OpenCode CLI lists no named specialists; Codex 0.63 read-only smoke returned model_not_in_accessible_catalog twice (gpt-6.2-sol, gpt-5.2-codex). Per stop rule, do not retry same backend; parent sequential fallback, no workers credited. No commit/refresh/native/save/solve/job authorized or executed. G3 HOLD.
+
+
+## 2026-12-07 ET - DI S00 repeated containment error, stop rule
+Sole RDC session, no delegated agents. Prior S00 test_adjacent_plans_can_publish failed path_outside_root in _within; isolated recheck passed. Applied provisional canonical root check and regression test, then same error recurred in test_same_plan_simultaneous_publication. Actual output: 1 failed, 15 passed in 1.97s. See docs/evidence/design_intelligence_2026-12-02/dec11_sprint/s00_containment.log and .xml/.exit; ledger updated. Source/test original bytes preserved in scratch/di_s00_containment_2026-12-07/. AGENTS rule 8: stop this line; no third attempt or weaker containment. S00 BLOCKED, sequential dependencies held; local checkpoint commit not approved. G3 HOLD. No refresh, job, mesh, save, commit, push or GUI restart.
+
+## 2026-12-07 23:26 ET - DI preservation commit made by Claude session (owner-approved, local only)
+For the active Dec 11 sprint agent: S00's held local preservation commit is done on this branch, not pushed. It matches your S00-verified sources and deliberately leaves your S01 edits (config.py, design_intelligence/operators.py, tests/test_di_operators.py), dec11_sprint/, the sprint/roadmap docs and ACTIVE_STATE.md uncommitted in the tree. This session is not editing the authority code and ran no refresh.
+S10 lead: in the 19-run scope, runs 20261013T204408Z-screen-6bdcbd (800 designs) and 20261022T223132Z-screen-ad2b6d (110) have no recorded brief key, so `mine_p2` excludes their pairs ("brief sha missing/mismatch", 314142).

@@ -1,0 +1,11 @@
+{
+ "kind": "ath_native_transfer",
+ "control": {"run": "runs/ath_reference_2026-12-01/D254_A01_488_shell", "design_hash": "7cde3f089975"},
+ "arms": [
+  {"experiment_id": "D254_A01_488", "role": "negative_example", "solved": false,
+   "run": "reference/ath_benchmark_2026-11-30/replication_2026-12-01/acoustic/invalid_mounting/D254_A01_488",
+   "design_hash": "4c8a7ebce0c9"}
+ ],
+ "negative": true,
+ "notes": ["negative example: capped infinite-baffle meshes are closed-cavity results"]
+}

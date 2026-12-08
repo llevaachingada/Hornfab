@@ -1,0 +1,1074 @@
+{
+  "base": "http://127.0.0.1:8799",
+  "runs": [
+    {
+      "route": "/#/hw",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 42,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Designs",
+        "body_text_len": 21573
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 14873
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_cases__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          }
+        ],
+        "svg_total": 5,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2392
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-polars__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          }
+        ],
+        "svg_total": 4,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2449
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-response__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6266
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_readiness__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 42,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Designs",
+        "body_text_len": 16477
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15656
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_cases__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          }
+        ],
+        "svg_total": 5,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2392
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-polars__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          }
+        ],
+        "svg_total": 4,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2449
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-response__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 768,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6320
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_readiness__768__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 42,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Designs",
+        "body_text_len": 16371
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15550
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_cases__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          }
+        ],
+        "svg_total": 5,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2451
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-polars__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          }
+        ],
+        "svg_total": 4,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2343
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-response__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8799/?theme=light#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6214
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_readiness__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 42,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Designs",
+        "body_text_len": 21573
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 14873
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_cases__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          }
+        ],
+        "svg_total": 5,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2392
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-polars__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "559",
+            "rendered": 559,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          }
+        ],
+        "svg_total": 4,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2449
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-response__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6266
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_readiness__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 42,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Designs",
+        "body_text_len": 16477
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15656
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_cases__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          }
+        ],
+        "svg_total": 5,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2557
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-polars__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "458",
+            "rendered": 458,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          }
+        ],
+        "svg_total": 4,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2449
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-response__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 768,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6320
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_readiness__768__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 42,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw",
+        "title": "Designs",
+        "body_text_len": 16371
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/cases",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/cases",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/cases",
+        "title": "Boundary Lab cases",
+        "body_text_len": 15716
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_cases__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut horizontal, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) polar cut vertical, level relative to on-axis, in dB",
+            "stretched": false
+          }
+        ],
+        "svg_total": 5,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=polars",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2286
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-polars__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Woofer (voltage port) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) level at observation:probe:on_axis_2m",
+            "stretched": false
+          },
+          {
+            "width_attr": "340",
+            "rendered": 340,
+            "has_viewbox": true,
+            "aria_label": "Horn (ideal velocity source) phase, wrapped, at observation:probe:on_axis_2m",
+            "stretched": false
+          }
+        ],
+        "svg_total": 4,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/case/ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad?tab=response",
+        "title": "Unknown horn + Unknown driver",
+        "body_text_len": 2343
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_case_ev_mesh_refine_dense_20261120T151300Z-dense_49-40968-168d31ad_tab-response__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/hw/readiness",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8799/?theme=dark#/hw/readiness",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/hw/readiness",
+        "title": "Readiness",
+        "body_text_len": 6214
+      },
+      "screenshot": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hw_directivity_fix_2026-12-03\\hw_readiness__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    }
+  ],
+  "failures": []
+}

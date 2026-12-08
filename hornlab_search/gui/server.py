@@ -315,6 +315,10 @@ class App:
             # silent fallback to CURRENT when that generation is gone (404 instead).
             from ..explorer import query as EX
             snap = EX.load_snapshot(self.root, generation=_q_str(q, "gen", "") or None)
+            if parts[:2] == ["explorer", "di"]:
+                # Design Intelligence: read-only diagnosis/evidence/lineage under the same pin.
+                from ..design_intelligence import http as DIH
+                return DIH.get(self.root, snap, parts[2:], q)
             if parts == ["explorer", "meta"]:
                 return EX.meta(snap)
             if parts == ["explorer", "query"]:
@@ -735,6 +739,48 @@ class App:
                     "server, and only when a solve is actually authorized and launched",
                 ],
             }
+        if sub == "request-builder" and len(parts) == 1:
+            # Pure, read-only request construction with EXPLICIT frequencies / observations / mesh
+            # level / sources. The backend reports coverage and missing support; it never authorizes
+            # a solve or writes a request file. The GUI submit stays locked.
+            from . import data_hw_stage as HWS
+
+            def _floats(name: str) -> list[float] | None:
+                raw = (q.get(name) or [""])[0]
+                if raw in ("", None):
+                    return None
+                try:
+                    return [float(v) for v in str(raw).split(",") if v.strip()]
+                except ValueError:
+                    raise ValueError(f"{name} must be a comma-separated list of numbers") from None
+
+            def _num(name: str) -> float | None:
+                raw = (q.get(name) or [""])[0]
+                if raw in ("", None):
+                    return None
+                try:
+                    return float(raw)
+                except ValueError:
+                    raise ValueError(f"{name} must be a number") from None
+
+            def _strs(name: str) -> list[str] | None:
+                raw = (q.get(name) or [""])[0]
+                return [v.strip() for v in str(raw).split(",") if v.strip()] or None
+
+            return HWS.build_request(
+                self.root, self.system_store,
+                mode=(q.get("mode") or [""])[0],
+                frequencies_hz=_floats("frequencies"),
+                band_hz=_floats("band"),
+                sample_step_oct=_num("step"),
+                exact_xo_hz=_num("xo"),
+                observation_ids=_strs("observations"),
+                reference=(q.get("reference") or [None])[0],
+                mesh_level=(q.get("mesh_level") or [None])[0],
+                source_ids=_strs("sources"),
+                backend=(q.get("backend") or [None])[0],
+                time_budget_s=_num("budget"),
+            )
         raise FileNotFoundError("/".join(["hw", *parts]))
 
     def _budget_hint(self, q: dict) -> dict:
@@ -803,6 +849,10 @@ class App:
     def post(self, path: str, body: dict) -> object:
         parts = [unquote(p) for p in path.strip("/").split("/")][1:]
         head = parts[0] if parts else ""
+        if head == "explorer" and parts[:2] == ["explorer", "di"]:
+            # Design Intelligence is pure: plan/preview return JSON and write nothing.
+            from ..design_intelligence import http as DIH
+            return DIH.post(self.root, parts[2:], body or {})
         if head == "explorer" and parts == ["explorer", "bayes-study"]:
             # Create a Bayesian study DRAFT for a setup saved by the launchpad (registry write only;
             # data / proposals / solves stay behind the study pages' own gates).
@@ -822,8 +872,11 @@ class App:
             from ..explorer import launchpad as LP, query as EX
             b = body or {}
             snap = EX.load_snapshot(self.root, generation=str(b.get("gen") or "") or None)
-            kw = {k: b[k] for k in ("range_frac", "sigma0", "budget", "bounds", "apply_size_policy", "goal", "policy")
+            kw = {k: b[k] for k in ("range_frac", "sigma0", "budget", "bounds", "apply_size_policy", "goal", "policy",
+                                    "brief_override")
                   if k in b}
+            if parts[1] == "save-draft" and "draft_sha256" in b:
+                kw["draft_sha256"] = b["draft_sha256"]
             fn = LP.save_draft if parts[1] == "save-draft" else LP.build_draft
             return fn(self.root, snap, str(b.get("key") or ""), **kw)
         if head == "favorites":

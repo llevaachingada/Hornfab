@@ -1,0 +1,210 @@
+{
+  "generation": "20261202T041828Z-9eea76d0b9",
+  "pilots": [
+    {
+      "category": 1,
+      "key": "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0",
+      "design_hash": "4140768780f0",
+      "tier": "verify",
+      "family": "FREEFORM",
+      "query_used": "exact key runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0",
+      "why": "owner favourite FAV-001 Crowe-X, verify tier, FREEFORM",
+      "raw_response_bytes": 995990,
+      "response_file": "runs\\20261120T185832Z-verify-e5de4a\\designs\\4140768780f0\\response.npz",
+      "response_npz_sha256_16": "f563934774210f41",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 2,
+      "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+      "design_hash": "e85cdd7c61f6",
+      "tier": "verify",
+      "family": "OSSE",
+      "query_used": "exact key .../e85cdd7c61f6",
+      "why": "native OSSE termination-overlay host",
+      "raw_response_bytes": 995982,
+      "response_file": "runs\\20261120T185416Z-verify-9d392f\\designs\\e85cdd7c61f6\\response.npz",
+      "response_npz_sha256_16": "150338413b5f64d1",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 3,
+      "key": "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339",
+      "design_hash": "68001408e339",
+      "tier": "verify",
+      "family": "OSSE",
+      "query_used": "exact key .../68001408e339",
+      "why": "fold-warm OSSE known mismatch",
+      "raw_response_bytes": 995990,
+      "response_file": "runs\\20261120T185520Z-verify-fec2a6\\designs\\68001408e339\\response.npz",
+      "response_npz_sha256_16": "34674075cc5e958f",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 4,
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+      "design_hash": "ec561c920d47",
+      "tier": "screen",
+      "family": "OSSE",
+      "query_used": "design_hash=ec561c920d47 family=OSSE (tier=screen)",
+      "why": "legacy-only OSSE screen, 18 freqs, no lineage (spec section 1)",
+      "raw_response_bytes": 393322,
+      "response_file": "runs\\20261124T084536Z-screen-2d02b3\\designs\\ec561c920d47\\response.npz",
+      "response_npz_sha256_16": "2a8c4b51e46622e0",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 4,
+      "key": "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7",
+      "design_hash": "622f8752ace7",
+      "tier": "screen",
+      "family": "OSSE",
+      "query_used": "design_hash=622f8752ace7 family=OSSE (tier=screen)",
+      "why": "legacy-only OSSE screen, 18 freqs, no lineage (spec section 1)",
+      "raw_response_bytes": 393318,
+      "response_file": "runs\\20261124T035657Z-screen-11ff99\\designs\\622f8752ace7\\response.npz",
+      "response_npz_sha256_16": "2f58e577d86f270d",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 4,
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c",
+      "design_hash": "86144f4da13c",
+      "tier": "screen",
+      "family": "OSSE",
+      "query_used": "design_hash=86144f4da13c family=OSSE (tier=screen)",
+      "why": "legacy-only OSSE screen, 18 freqs, no lineage (spec section 1)",
+      "raw_response_bytes": 393314,
+      "response_file": "runs\\20261124T084536Z-screen-2d02b3\\designs\\86144f4da13c\\response.npz",
+      "response_npz_sha256_16": "8d7104cb71daad15",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 6,
+      "key": "runs/20261129T003650Z-sculpt-relief/designs/483d32688c2f",
+      "design_hash": "483d32688c2f",
+      "tier": "screen",
+      "family": "DIRECTIONAL_SCULPT",
+      "query_used": "family=DIRECTIONAL_SCULPT tier=screen",
+      "why": "intentionally non-CD (directional sculpt)",
+      "raw_response_bytes": 393302,
+      "response_file": "runs\\20261129T003650Z-sculpt-relief\\designs\\483d32688c2f\\response.npz",
+      "response_npz_sha256_16": "f631d3c87895716e",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 7,
+      "key": "runs/20261116T161157Z-turbo-0c9805/designs/00826f071b24",
+      "design_hash": "00826f071b24",
+      "tier": "screen",
+      "family": "OSSE",
+      "query_used": "same design_hash in screen and verify tiers (124 collisions)",
+      "why": "screen/verify same design hash (ADR collision set)",
+      "raw_response_bytes": 393330,
+      "response_file": "runs\\20261116T161157Z-turbo-0c9805\\designs\\00826f071b24\\response.npz",
+      "response_npz_sha256_16": "a6bc77dceadc4946",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 8,
+      "key": "runs/20261022T223132Z-screen-ad2b6d/designs/0248b4e07553",
+      "design_hash": "0248b4e07553",
+      "tier": "screen",
+      "family": "R-OSSE",
+      "query_used": "family=R-OSSE features.distance_m=2.0",
+      "why": "2 m cohort R-OSSE",
+      "raw_response_bytes": 266680,
+      "response_file": "runs\\20261022T223132Z-screen-ad2b6d\\designs\\0248b4e07553\\response.npz",
+      "response_npz_sha256_16": "34d5cd8a97aef922",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 9,
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b",
+      "design_hash": "0008188abb5b",
+      "tier": "screen",
+      "family": "ICW",
+      "query_used": "family=ICW features.distance_m=2.0",
+      "why": "2 m cohort ICW",
+      "raw_response_bytes": 266688,
+      "response_file": "runs\\20261013T204408Z-screen-6bdcbd\\designs\\0008188abb5b\\response.npz",
+      "response_npz_sha256_16": "d4d7388e59382325",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 10,
+      "key": "runs/20261114T102034Z-bo-3e3fa8/designs/29ebfa225ea2",
+      "design_hash": "29ebfa225ea2",
+      "tier": "screen",
+      "family": "OSSE",
+      "query_used": "method=bo_study:*",
+      "why": "Bayesian study horn",
+      "raw_response_bytes": 393394,
+      "response_file": "runs\\20261114T102034Z-bo-3e3fa8\\designs\\29ebfa225ea2\\response.npz",
+      "response_npz_sha256_16": "5c35896b5def1285",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 13,
+      "key": "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a",
+      "design_hash": "50fef832c23a",
+      "tier": "screen",
+      "family": "FREEFORM",
+      "query_used": ">=50% censored main_lobe_v bins, >=8 bins",
+      "why": "censored main lobe dominating",
+      "raw_response_bytes": 267052,
+      "response_file": "runs\\20261025T112519Z-screen-c6b2d8\\designs\\50fef832c23a\\response.npz",
+      "response_npz_sha256_16": "1378287fcb33548f",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 14,
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/bf573c342187",
+      "design_hash": "bf573c342187",
+      "tier": "screen",
+      "family": "ICW",
+      "query_used": "features.loading_status=not_reached (or non-valid)",
+      "why": "loading not reached in band",
+      "raw_response_bytes": 266804,
+      "response_file": "runs\\20261013T204408Z-screen-6bdcbd\\designs\\bf573c342187\\response.npz",
+      "response_npz_sha256_16": "e808eb46eec228ba",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    },
+    {
+      "category": 15,
+      "key": "runs/ath_reference_2026-12-01/D254_A01_488_shell/designs/7cde3f089975",
+      "design_hash": "7cde3f089975",
+      "tier": "screen",
+      "family": "ath_reference",
+      "query_used": "family=ath_reference",
+      "why": "ATH reference horn",
+      "raw_response_bytes": 361710,
+      "response_file": "runs\\ath_reference_2026-12-01\\D254_A01_488_shell\\designs\\7cde3f089975\\response.npz",
+      "response_npz_sha256_16": "d098cfc8eda5b0f0",
+      "verification_note": "independent sha256 of raw response.npz bytes (13 first-hex chars? no: 16); the snapshot response_digest is a digest of the four extracted curve arrays (freqs_hz,bw_h_deg,bw_v_deg,di_db), not of file bytes; the live generation predates curves_sha256 binding (meta curves_sha256=null), so per the spec reconciliation these raw hashes are the pilot identity evidence until the generation is rebuilt."
+    }
+  ],
+  "not_found": [
+    {
+      "category": 5,
+      "query_used": "family=DIRECTIONAL_SCULPT tier=verify|screen method=verification*",
+      "why": "no directional verify parent in generation"
+    },
+    {
+      "category": 11,
+      "query_used": "runs/*/config.yaml containing ports/ported/multicell/plughorn/cad generator; or snapshot family outside the 7 known codes",
+      "why": "not_found: no CAD-multicell or ported run in the pinned generation"
+    },
+    {
+      "category": 12,
+      "query_used": "max(outside_peak_*)> -6.0 with features ok",
+      "why": "not_found: no features-ok row has outside_peak above -6.0 in the pinned generation"
+    },
+    {
+      "category": 16,
+      "query_used": "config_path under examples/explorer/",
+      "why": "not_found: V-13 shows 0 *.explorer.json sidecars"
+    }
+  ],
+  "raw_response_verification": "curves_sha256 binding (universal-scoring R2) is in code at HEAD 0834d152 but the live generation 20261202T041828Z-9eea76d0b9 was built before it and carries curves_sha256=null; per spec reconciliation bullet 2 the pilot set independently hashes raw response.npz bytes."
+}

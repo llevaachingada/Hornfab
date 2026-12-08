@@ -4,3 +4,5 @@
 *.npz binary
 *.msh binary
 *.png binary
+# Frozen benchmark fixtures: pinned by CRLF byte hash; store as-is on all platforms.
+tests/agent_bench/research_blind_v1.qrels.json -text

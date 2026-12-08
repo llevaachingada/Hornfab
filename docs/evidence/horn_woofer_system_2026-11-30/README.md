@@ -1,5 +1,15 @@
 # Horn + woofer research-mode workflow — 2026-11-30
 
+> **SUPERSEDED (2026-12-01).** This is the historical v1 record. Its headline
+> (0.376672 dB "best point", `crossover_study_case-98b4310e`) is the **null-masked
+> diagnostic**, not the raw result (raw 21.763746 dB); all three cases now report
+> `admissible_rows: []`, `winner: null` and `best_point: null`. Read the corrected
+> interpretation in
+> [HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md](../../handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md)
+> and the lane contracts in
+> [horn_woofer_correction_2026-12-01](../horn_woofer_correction_2026-12-01/).
+> The body below is preserved unedited for provenance; do not quote it as current.
+
 Working record for the next-day implementation sprint
 (`docs/handoffs/HORN_WOOFER_NEXT_DAY_2026-11-30.md`). Interface freeze:
 `docs/handoffs/HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md`.

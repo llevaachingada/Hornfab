@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 import time
@@ -176,25 +177,33 @@ def arm(root, method, seed):
         status_path.write_text(json.dumps(status, indent=2), encoding='utf-8')
 
 
+def _night_env():
+    """Return os.environ copy defaulting HORNLAB_GPU_LOCK=refuse for unattended runs."""
+    env = dict(os.environ)
+    env.setdefault("HORNLAB_GPU_LOCK", "refuse")
+    return env
+
+
 def execute_arm(root, arm_root, m, method, seed):
+    _env = _night_env()
     if method in ('scalar', 'turbo'):
         cmd = [sys.executable, str(REPO / 'tools/night_queue/run_bo_arm.py'),
                '--root', str(arm_root / 'study'), '--cohort', m['cohort'], '--config', str(CONFIG),
                '--policy', method, '--seed', str(seed), '--budget-profile', 'comparison-80x2',
                '--scores-sha256', m['files_sha256'][str(Path(m['cohort']) / 'offline_scores.json')],
                '--catalog-sha256', m['files_sha256'][str(Path(m['cohort']) / 'catalog.csv')]]
-        return subprocess.run(cmd, cwd=REPO, check=False).returncode
+        return subprocess.run(cmd, cwd=REPO, check=False, env=_env).returncode
     runs = arm_root / 'runs'
     runs.mkdir()
     cmd = [str(CLI), 'search', '--config', str(root / 'cma.yaml'), '--mode', 'screen',
            '--budget', '80', '--cma-seed', str(seed), '--runs-dir', str(runs)]
-    rc = subprocess.run(cmd, cwd=REPO, check=False).returncode
+    rc = subprocess.run(cmd, cwd=REPO, check=False, env=_env).returncode
     candidates = [p for p in runs.iterdir() if p.is_dir() and (p / 'search.ndjson').is_file()]
     if rc or len(candidates) != 1:
         raise ValueError(f'CMA search rc={rc}, candidate run count={len(candidates)}')
     check(root)
     return subprocess.run([str(CLI), 'verify', '--run', str(candidates[0]), '--top', '2'],
-                          cwd=REPO, check=False).returncode
+                          cwd=REPO, check=False, env=_env).returncode
 
 
 def report(root):

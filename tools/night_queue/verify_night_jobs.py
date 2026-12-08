@@ -107,9 +107,11 @@ def main(argv: list[str] | None = None) -> int:
     for job, why in skipped:
         print(f"[verify_night_jobs] SKIP {job}: {why}", flush=True)
     env = dict(os.environ)
+    env.setdefault("HORNLAB_GPU_LOCK", "refuse")
     if a.freq_batch_size:
         env["HORNLAB_FREQ_BATCH_SIZE"] = str(a.freq_batch_size)
     print(f"[verify_night_jobs] HORNLAB_FREQ_BATCH_SIZE={env.get('HORNLAB_FREQ_BATCH_SIZE', '<unset>')}"
+          f" HORNLAB_GPU_LOCK={env['HORNLAB_GPU_LOCK']}"
           f" memwatch={'off' if a.no_memwatch else 'on'}", flush=True)
     mw_dir = Path(a.nights_dir) / a.night[-1] / "memwatch"
     failed = []

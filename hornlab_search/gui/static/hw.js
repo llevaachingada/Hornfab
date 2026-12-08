@@ -416,16 +416,42 @@ export async function viewHwCases(root, query = "") {
  * /api/hw/overview; this view never guesses a step, a label or a number. */
 export async function viewHwOverview(root) {
   skel(root, "Loading designs");
-  let d;
-  try { d = await api("/api/hw/designs"); }
-  catch (e) { busyDone(root); root.innerHTML = errBanner(e.message); return; }
+  let d, favs;
+  try {
+    [d, favs] = await Promise.all([
+      api("/api/hw/designs"),
+      api("/api/favorites").catch(() => null),   // owner stars; absence is not an error
+    ]);
+  } catch (e) { busyDone(root); root.innerHTML = errBanner(e.message); return; }
   busyDone(root);
   if (!root.isConnected) return;
 
   ensureDesignStyles();
   const designs = Array.isArray(d.designs) ? d.designs : [];
   const counts = d.counts || {};
-  const state = { q: "", filter: "all" };
+  const state = { q: "", filter: "all", favOnly: false };
+  // Match by the recorded design hash / asset id only — never by a fuzzy name or newest run.
+  const favHashes = Object.keys((favs && favs.by_hash) || {}).map(h => String(h).toLowerCase());
+  const isFav = row => {
+    if (!favHashes.length) return false;
+    const tokens = [row.horn && row.horn.detail, row.packet && row.packet.asset_id,
+      row.packet && row.packet.horn_design_hash].filter(Boolean).map(v => String(v).toLowerCase());
+    return tokens.some(t => favHashes.some(h => h.length >= 6 && (t === h || t.startsWith(h) || h.startsWith(t))));
+  };
+  // A small schematic from the RECORDED cabinet dimensions and driver y — not fabricated CAD.
+  const figSvg = row => {
+    const c = row.cabinet || {}, w = c.width_mm, h = c.height_mm;
+    if (!(w > 0) || !(h > 0)) return `<span class="hwp-fig" aria-hidden="true"></span>`;
+    const scale = 38 / Math.max(w, h), fw = w * scale, fh = h * scale;
+    const cy = c.driver_y_mm == null ? null : fh / 2 - c.driver_y_mm * scale;
+    const y = cy == null ? "" : `<circle cx="${(fw / 2).toFixed(1)}" cy="${cy.toFixed(1)}"
+      r="${Math.min(fw / 5, 4).toFixed(1)}" fill="none" stroke="currentColor" stroke-width=".7"/>`;
+    return `<svg class="hwp-fig" viewBox="0 0 38 52" role="img"
+      aria-label="Recorded cabinet ${Math.round(w)} by ${Math.round(h)} millimetres">
+      <rect x="${((38 - fw) / 2).toFixed(1)}" y="${((52 - fh) / 2).toFixed(1)}"
+        width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="none" stroke="currentColor" stroke-width=".8"/>
+      ${y}</svg>`;
+  };
 
   const STATE_LABEL = {
     solved: "solved", staged: "staged", refused: "refused", failed: "failed",
@@ -458,15 +484,19 @@ export async function viewHwOverview(root) {
       links.push(`<a class="btn btn-sm" href="#/hw/compare?a=${encodeURIComponent(row.key)}" title="Compare this design">Compare</a>`);
     }
     return `<tr data-key="${esc(row.key)}">
-      <td class="hwp-design">
-        <div class="hwp-title">${esc(row.title)}</div>
+      <td class="hwp-design"><div class="hwp-design-cell">${figSvg(row)}<div>
+        <div class="hwp-title">${isFav(row) ? `<span class="hwp-star" title="Starred in FAVORITES.yaml">★</span>` : ""}${esc(row.title)}</div>
         <div class="hwp-sub"><span class="hwp-variant">${esc(row.variant)}</span>
+          ${row.cabinet && row.cabinet.width_mm != null
+            ? `<span class="muted" title="recorded cabinet, not a product recommendation">· ${num(row.cabinet.width_mm)}×${num(row.cabinet.height_mm)}×${num(row.cabinet.depth_mm)} mm${row.cabinet.tuning_hz != null ? ` · Fb ${num(row.cabinet.tuning_hz)} Hz` : ""}</span>` : ""}
+          ${row.readiness && row.readiness.stage
+            ? `<span class="pill" style="font-size:.66rem">${esc(row.readiness.stage)}</span>` : ""}
           ${row.packet ? `<span class="muted" title="stage packet">· packet <code>${esc(row.packet.plan_id)}</code></span>` : ""}
           ${possible.length
             ? `<span class="muted" title="area-equivalent cone diameter matches; the model is NOT declared for this case">· model not recorded — area-equivalent match: ${esc(possible.map(p => p.name).join(", "))}</span>`
             : ""}</div>
         <div class="hwp-sub mono muted">${esc(row.key)}</div>
-      </td>
+      </div></div></td>
       <td>${bandCell(row)}</td>
       <td>${stateChip(row)}<div class="hwp-sub">${esc(readiness.stage || "")}</div></td>
       <td>${scenarioChip(row.scenario)}</td>
@@ -484,6 +514,7 @@ export async function viewHwOverview(root) {
       if (state.filter === "solved" && row.state !== "solved") return false;
       if (state.filter === "analysed" && !(row.analysis && row.analysis.has_study)) return false;
       if (state.filter === "blocked" && !(row.readiness && row.readiness.blocker)) return false;
+      if (state.favOnly && !isFav(row)) return false;
       if (!q) return true;
       const hay = [row.title, row.variant, row.key, row.horn && row.horn.name,
                    row.woofer && row.woofer.display, row.woofer && row.woofer.name]
@@ -525,6 +556,9 @@ export async function viewHwOverview(root) {
             <option value="blocked">Blocked</option>
           </select>
         </label>
+        <button type="button" class="btn btn-sm hwp-fav-toggle" id="hwp-fav" aria-pressed="false"
+          title="Only designs whose recorded design hash or asset id is starred in FAVORITES.yaml">
+          ★ Favorites (${designs.filter(isFav).length})</button>
         <span class="hint" role="status" id="hwp-count"></span>
       </div>
       <div class="tbl-wrap">
@@ -548,7 +582,11 @@ export async function viewHwOverview(root) {
     const rows = visible();
     tbody.innerHTML = rows.length
       ? rows.map(rowHtml).join("")
-      : `<tr><td colspan="6" class="muted">No design matches this filter.</td></tr>`;
+      : `<tr><td colspan="6" class="muted">${state.favOnly
+          ? `No installed design records one of the ${favHashes.length} owner-starred horn hashes.
+             Starred horns are design candidates, not installed cases —
+             <a href="#/elites">browse starred horns →</a> and choose “Use in system”.`
+          : "No design matches this filter."}</td></tr>`;
     counter.textContent = `${rows.length} of ${designs.length} designs shown.`;
   };
   root.querySelector("#hwp-q").addEventListener("input", ev => {
@@ -557,6 +595,11 @@ export async function viewHwOverview(root) {
   });
   root.querySelector("#hwp-filter").addEventListener("change", ev => {
     state.filter = ev.target.value;
+    draw();
+  });
+  root.querySelector("#hwp-fav").addEventListener("click", ev => {
+    state.favOnly = !state.favOnly;
+    ev.currentTarget.setAttribute("aria-pressed", String(state.favOnly));
     draw();
   });
   draw();
@@ -1166,7 +1209,6 @@ export async function openHwSolveDialog(caseKey) {
   const notes = Array.isArray(presetsData.notes) ? presetsData.notes : [];
   const reason = auth.reason || "needs owner approval for GUI-started Boundary Lab solves (decision 6)";
   const allowed = !!auth.allowed;
-  const firstReady = presets.find(p => Array.isArray(p.frequencies_hz) && p.frequencies_hz.length);
 
   const laneLine = (label, text) => text
     ? `<li><b>${esc(label)}</b>: <span class="pill warn">busy</span> ${esc(text)}</li>`
@@ -1177,6 +1219,25 @@ export async function openHwSolveDialog(caseKey) {
     <p class="hint" role="status">Nothing on this page starts a solve. It shows the exact request a
       launch would submit and lets you export it, so the work can be handed to an authorized
       operator or a CLI run without guessing.</p>
+    <section>
+      <h4>Intended task</h4>
+      <label>Goal <select id="hw-mode" aria-label="Simulation task mode">
+        ${[["diagnostic_smoke", "Diagnostic smoke (few points, not a design)"],
+           ["crossover_development", "Crossover development (explicit XO, refine gaps)"],
+           ["bass_alignment", "Bass alignment (LF model with overlap)"],
+           ["wideband_verification", "Wideband installed verification (goal only)"]]
+          .map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}
+      </select></label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+        <label>Band (Hz) <input id="hw-b-band" placeholder="400,2500" size="12"></label>
+        <label>Exact XO (Hz) <input id="hw-b-xo" placeholder="800" size="7"></label>
+        <label>Step (oct) <input id="hw-b-step" placeholder="0.0833" size="7"></label>
+        <label>Mesh <input id="hw-b-mesh" placeholder="L0" size="6"></label>
+        <label>Sources <input id="hw-b-sources" placeholder="vented/voltage,excitation:horn" size="26"></label>
+      </div>
+      <p class="hint" style="margin:6px 0 0">Optional fields. The backend uses only recorded data,
+        reports missing mesh/source/frequency support and never starts a solve.</p>
+    </section>
     <section>
       <h4>Preset</h4>
       <div class="hw-preset-list" role="radiogroup" aria-label="Solve preset">
@@ -1215,6 +1276,74 @@ export async function openHwSolveDialog(caseKey) {
 
   const host = ui.body.querySelector("#hw-solve-request");
   let latest = null;
+
+  function builderHtml(data) {
+    const cov = data.coverage || {}, req = data.request || {};
+    const freqs = Array.isArray(req.frequencies_hz) ? req.frequencies_hz : [];
+    const missing = Array.isArray(cov.missing_frequencies) ? cov.missing_frequencies : [];
+    const warnings = Array.isArray(data.warnings) ? data.warnings : [];
+    const json = JSON.stringify(req, null, 2);
+    return `<div class="stack" style="gap:8px">
+      <div class="tbl-wrap"><table class="hwd-table"><tbody>
+        <tr><td>task mode</td><td><code>${esc(data.mode)}</code></td></tr>
+        <tr><td>requested frequencies</td><td>${esc(cov.requested_frequencies ?? freqs.length)}
+          ${freqs.length ? `· ${num(freqs[0], 1)}–${num(freqs[freqs.length - 1], 1)} Hz` : ""}</td></tr>
+        <tr><td>supported / missing</td><td>${esc(cov.supported_frequencies ?? "—")} /
+          <span class="${missing.length ? "warn-text" : ""}">${esc(missing.length)} missing</span></td></tr>
+        <tr><td>excitations</td><td>${esc((req.excitation_port_ids || []).length)}</td></tr>
+        <tr><td>backend / time budget</td><td>${esc(req.backend || "not specified")} ·
+          ${esc(req.time_budget_s == null ? "no budget declared" : req.time_budget_s + " s")}</td></tr>
+        <tr><td>estimate</td><td>${esc(data.estimate_text || "estimate unavailable")}</td></tr>
+      </tbody></table></div>
+      ${missing.length ? `<details class="hw-refusal"><summary>${missing.length} unsupported frequency points</summary>
+        <p class="mono hw-wrap" style="margin:6px 0 0">${missing.map(f => num(f, 1)).join(", ")}</p></details>` : ""}
+      ${warnings.length ? `<ul class="hint" style="margin:0;padding-left:1.2em">${warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+      <div class="btn-row" style="flex-wrap:wrap">
+        <button type="button" class="btn btn-sm" id="hw-build-copy">Copy request JSON</button>
+        <button type="button" class="btn btn-sm" id="hw-build-download">Export request</button>
+        <span class="hint" role="status" id="hw-build-msg"></span>
+      </div>
+      <details class="hw-refusal"><summary>Request overlay JSON</summary>
+        <pre class="hw-verbatim mono" style="max-height:220px">${esc(json)}</pre></details>
+      <p class="hint">Submit stays locked until typed, case-specific owner authorization is recorded
+        and rechecked by the server. Export is always available.</p>
+    </div>`;
+  }
+
+  let builderSeq = 0;
+  async function loadBuilder() {
+    const seq = ++builderSeq;                 // ignore a slower older request (debounce stale results)
+    const modeSel = ui.body.querySelector("#hw-mode");
+    const mode = modeSel ? modeSel.value : "diagnostic_smoke";
+    const val = id => (ui.body.querySelector(id)?.value || "").trim();
+    const qs = new URLSearchParams({ mode });
+    if (val("#hw-b-band")) qs.set("band", val("#hw-b-band"));
+    if (val("#hw-b-xo")) qs.set("xo", val("#hw-b-xo"));
+    if (val("#hw-b-step")) qs.set("step", val("#hw-b-step"));
+    if (val("#hw-b-mesh")) qs.set("mesh_level", val("#hw-b-mesh"));
+    if (val("#hw-b-sources")) qs.set("sources", val("#hw-b-sources"));
+    if (caseKey) qs.set("case", caseKey);
+    host.innerHTML = `<p class="hint" role="status">Building an explicit request…</p>`;
+    let data;
+    try { data = await api("/api/hw/request-builder?" + qs.toString()); }
+    catch (e) { if (seq === builderSeq) host.innerHTML = errBanner(e.message); return; }
+    if (seq !== builderSeq || !ui.dlg.isConnected) return;
+    host.innerHTML = builderHtml(data);
+    const req = data.request || {};
+    host.querySelector("#hw-build-copy")?.addEventListener("click", async () => {
+      const msg = host.querySelector("#hw-build-msg");
+      try { await navigator.clipboard.writeText(JSON.stringify(req, null, 2)); msg.textContent = "Copied."; }
+      catch { msg.textContent = "Clipboard blocked; select the JSON above instead."; }
+    });
+    host.querySelector("#hw-build-download")?.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(req, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `${data.mode || "system"}_request.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    });
+  }
 
   function requestHtml(data) {
     const freqs = Array.isArray(data.frequencies_hz) ? data.frequencies_hz : [];
@@ -1262,6 +1391,7 @@ export async function openHwSolveDialog(caseKey) {
   }
 
   async function loadRequest(preset) {
+    ++builderSeq;
     host.innerHTML = `<p class="hint" role="status">Reading the request…</p>`;
     let data;
     try {
@@ -1305,6 +1435,10 @@ export async function openHwSolveDialog(caseKey) {
       if (radio.checked) loadRequest(radio.value);
     });
   });
+  ui.body.querySelector("#hw-mode")?.addEventListener("change", () => { loadBuilder(); });
+  for (const id of ["#hw-b-band", "#hw-b-xo", "#hw-b-step", "#hw-b-mesh", "#hw-b-sources"]) {
+    ui.body.querySelector(id)?.addEventListener("change", () => { loadBuilder(); });
+  }
 
   const input = ui.body.querySelector("#hw-solve-confirm");
   const confirmMsg = ui.body.querySelector("#hw-solve-confirm-msg");
@@ -1316,9 +1450,7 @@ export async function openHwSolveDialog(caseKey) {
   });
 
   ui.focusFirst();
-  if (firstReady) loadRequest(firstReady.id);
-  else host.innerHTML = `<p class="hint" role="status">No preset declares a recorded frequency grid,
-    so no request can be previewed. Nothing is invented here.</p>`;
+  loadBuilder();   // default to the intended task; recorded presets stay available as an alternative
 }
 
 /** P6 validate: one click, one CPU job, then a fresh case read. */
@@ -1374,8 +1506,10 @@ export async function runHwValidate(root, key, button) {
 
 // ── Case detail ─────────────────────────────────────────────────────────────
 
-const TABS = [["overview", "Overview"], ["geometry3d", "Geometry 3D"], ["response", "Response"],
-  ["polars", "Polars"], ["provenance", "Provenance"]];
+// Main workbench navigation, matching the native run tab rail. Crossover and Compare are real
+// routes (not in-page tabs) but live in the SAME rail so the selected design context is obvious.
+const TABS = [["overview", "Overview"], ["geometry3d", "3D / Geometry"], ["response", "Response"],
+  ["polars", "Directivity"]];
 
 function tabHref(key, tab, probe, phase) {
   const p = new URLSearchParams();
@@ -1479,6 +1613,11 @@ const HW_STEPS_CSS = `
 .hwp-actions{white-space:nowrap}
 .hwp-actions .btn{margin:1px 0}
 .hwp-search input{min-width:min(22rem,60vw)}
+.hwp-design-cell{display:flex;gap:10px;align-items:flex-start}
+.hwp-fig{flex:0 0 38px;width:38px;height:52px;border:1px solid var(--line,#2a2f3a);border-radius:4px;
+  background:var(--surface,#fff)}
+.hwp-star{color:#b8860b;font-size:1rem;line-height:1;margin-right:4px}
+.hwp-fav-toggle[aria-pressed="true"]{border-color:#b8860b;color:#b8860b}
 @media (max-width:900px){.hwp-table .hwp-block,.hwp-table th:nth-child(5){display:none}}
 `;
 
@@ -1578,11 +1717,13 @@ function scenarioBanner(scenario) {
 export async function viewHwCase(root, key) {
   skel(root, "Loading case");
   let d;
-  try { d = await api("/api/hw/case/" + encKey(key)); }
+  // Case and workflow ladder are independent; start both before awaiting either. The ladder is the
+  // slower read (it joins studies and calibration), so serialising them made first paint wait twice.
+  const caseReq = api("/api/hw/case/" + encKey(key));
+  const stepsReq = api("/api/hw/steps?case=" + encodeURIComponent(key)).catch(() => null);
+  try { d = await caseReq; }
   catch (e) { busyDone(root); root.innerHTML = `<p><a href="#/hw/cases">← All cases</a></p>` + errBanner(e.message); return; }
-  let steps = null;
-  try { steps = await api("/api/hw/steps?case=" + encodeURIComponent(key)); }
-  catch { steps = null; }
+  const steps = await stepsReq;
   busyDone(root);
   const r = d.row;
   const run = d.run && !d.run.error ? d.run : null;
@@ -1622,22 +1763,18 @@ export async function viewHwCase(root, key) {
     <div class="run-toolbar">
       <nav class="run-tabs" aria-label="Views of this case">
         ${TABS.map(([k, l]) => `<a class="run-tab-link" data-tab="${k}" href="${tabHref(key, k, probe, phaseMode)}"${k === tab ? ' aria-current="page"' : ""}>${esc(l)}</a>`).join("")}
+        <a class="run-tab-link" href="${caseHref(r.key)}/crossover"
+          title="Crossover workbench: raw channels, then an explicit scenario">Crossover</a>
+        <a class="run-tab-link" href="#/hw/compare?a=${encodeURIComponent(r.key)}${r.pair_with ? `&b=${encodeURIComponent(r.pair_with)}` : ""}"
+          title="Compare this case with another solved case (per probe, per excitation; never summed)">Compare</a>
       </nav>
       <div class="run-actions" style="flex-wrap:wrap">
         <button class="btn btn-sm" type="button" data-hw-stage
-          title="Open the stage dialog prefilled from this case">Stage a variant…</button>
+          title="Edit the physical design as a new draft variant">Edit design / Stage variant…</button>
         ${r.state === "staged" ? `<button class="btn btn-sm" type="button" data-hw-validate
           title="Run Boundary Lab's own validate on this staged case (CPU, seconds)">Validate</button>` : ""}
         ${(r.state === "staged" || r.state === "solved") ? `<button class="btn btn-sm" type="button" data-hw-solve
-          title="Open the solve dialog; running is disabled until owner decision 6 is recorded">Solve…</button>` : ""}
-        <a class="btn btn-sm" href="#/hw/compare?a=${encodeURIComponent(r.key)}${r.pair_with ? `&b=${encodeURIComponent(r.pair_with)}` : ""}"
-          title="Compare this case with another solved case (per probe, per excitation; never summed)">Compare…</a>
-        <a class="btn btn-sm" href="${caseHref(r.key)}/crossover"
-          title="${steps && steps.steps
-            ? (steps.steps.find(s => s.id === "calibrated" || s.state === "done") || {}).detail || "Crossover preview and DSP workbench"
-            : "Crossover preview and DSP workbench"}">Crossover…${
-          steps && Array.isArray(steps.steps) && (steps.steps.find(s => s.id === "calibrated") || {}).state === "done"
-            ? "" : ` <span class="pill warn" style="font-size:0.62rem">no record</span>`}</a>
+          title="Prepare a simulation request; running stays locked until typed owner authorization">Prepare simulation…</button>` : ""}
         <a class="btn btn-sm" href="#/hw/cases">← All cases</a>
       </div>
     </div>
@@ -1645,14 +1782,20 @@ export async function viewHwCase(root, key) {
     ${d.run && d.run.error ? errBanner("Result reader refused: " + d.run.error) : ""}
     ${caseStatusBand(r, d)}
     ${scenarioBanner(scenario)}
-    ${caseStepsHtml(steps)}
-    ${packetHtml(steps && steps.packet)}
-    ${r.note ? `<div class="alert warn" role="note">${esc(r.note)}</div>` : ""}
     <div class="kpis hw-kpis-slim" id="hw-case-kpis"></div>
     ${channelNote(run)}
     ${otherTokens.length ? `<div class="pill-row" role="group" aria-label="Recorded tokens">${tokenChips(otherTokens)}</div>` : ""}
-    ${placeholderBlock(d.placeholders)}
     <div id="hw-tab-body"></div>
+    <details class="hw-provenance" id="hw-provenance">
+      <summary aria-expanded="false"><span class="pill">Details</span> workflow, exact ids and limitations
+        ${((steps && steps.blockers) || []).length ? `<span class="pill warn">${(steps.blockers || []).length} blocker(s)</span>` : ""}
+        ${(d.placeholders || []).length ? `<span class="pill warn">${d.placeholders.length} limitations</span>` : ""}
+        <span class="muted">— open for provenance; nothing here hides a blocker</span></summary>
+      ${caseStepsHtml(steps)}
+      ${packetHtml(steps && steps.packet)}
+      ${r.note ? `<div class="alert warn" role="note">${esc(r.note)}</div>` : ""}
+      ${placeholderBlock(d.placeholders)}
+    </details>
   </div>`;
 
   root.querySelector("#hw-case-kpis").innerHTML = caseKpis(r, run);
@@ -1895,105 +2038,113 @@ function boxTable(r, d) {
   return kvTable(pairs);
 }
 
-// Two to-scale elevations (front x-y, side z-y), stacked at one shared scale, mm, in one SVG.
-// Each elevation gets its own 100 mm scale bar; the side view also marks the driver/port y
-// positions with dashed depth ticks so a vented-only case is not an empty rectangle.
+// Two to-scale elevations (front x-y, side z-y) in mm, drawn from the case's OWN mesh bboxes.
+// The UNION of box + horn frames the viewport and fixes ONE shared scale; it is never used for a
+// cabinet rectangle. G1 regression: the 420x620x420 box must not be drawn as the union
+// 420x755.35x572.87. Front/side sit side-by-side on wide hosts and stack on narrow ones, with
+// one y datum (aligned y zero) and labels outside the projections in reserved bands.
 export function drawGeometry(host, g, r) {
   if (!g) { host.innerHTML = `<p class="muted">No staged meshes on disk for this case.</p>`; return; }
   const [blo, bhi] = g.box_bbox_mm;
-  const hb = g.horn_bbox_mm;
-  const lo = hb ? blo.map((v, i) => Math.min(v, hb[0][i])) : blo;
-  const hi = hb ? bhi.map((v, i) => Math.max(v, hb[1][i])) : bhi;
-  const W = Math.max(360, host.clientWidth || 720), pad = 22, gutter = 130;
-  const frontW = hi[0] - lo[0], sideW = hi[2] - lo[2], tall = hi[1] - lo[1];
-  // Same scale for both views; the right gutter holds the side-view labels (never on a stroke).
-  const s = Math.min((W - 2 * pad - gutter) / Math.max(frontW, sideW), 320 / tall);
-  const viewH = 20 + tall * s + 34;          // title band + box + scale-bar band
-  const H = 2 * viewH + 6;
+  const hb = g.horn_bbox_mm || null;
+  const lo = hb ? blo.map((v, i) => Math.min(v, hb[0][i])) : blo.slice();
+  const hi = hb ? bhi.map((v, i) => Math.max(v, hb[1][i])) : bhi.slice();
+  // Cabinet dimensions come ONLY from the box bbox; the union is framing-only.
+  const boxW = bhi[0] - blo[0], boxH = bhi[1] - blo[1], boxD = bhi[2] - blo[2];
+  const frameW = Math.max(hi[0] - lo[0], 1), frameD = Math.max(hi[2] - lo[2], 1);
+  const frameH = Math.max(hi[1] - lo[1], 1);
+  const W = Math.max(360, host.clientWidth || 720);
+  const wide = W >= 660;
+  const lpad = wide ? 48 : 54, rpad = wide ? 60 : 104, colW = wide ? W / 2 : W;
+  const innerW = Math.max(120, colW - lpad - rpad);
+  const s = Math.min(innerW / Math.max(frameW, frameD), 330 / frameH);
+  const topF = 34, band = topF + frameH * s + 54;
+  const topS = wide ? topF : band + 20;
+  const H = wide ? band : band + 20 + frameH * s + 54;
+
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", "100%");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Front and side elevations of the box and horn, to scale");
+  svg.setAttribute("aria-label",
+    `Cabinet ${num(boxW)} x ${num(boxH)} x ${num(boxD)} mm; front and side elevations at one shared scale`);
   const ink = css("--ink"), muted = css("--muted"), accent = css("--accent") || "currentColor";
-  const bad = css("--bad"), good = css("--good");
-  const frontTop = 20, sideTop = viewH + 20;
-  const Yf = y => frontTop + (hi[1] - y) * s;
-  const Ys = y => sideTop + (hi[1] - y) * s;
-  const FX = x => (W - frontW * s) / 2 + (x - lo[0]) * s;
-  const SX = z => pad + (z - lo[2]) * s;       // left-aligned: the right gutter belongs to labels
-  const label = (x, y, t, anchor = "start", col = muted, size = 12) => {
+  const origin = (colStart, extent) => colStart + lpad + (innerW - extent * s) / 2;
+  const fx0 = origin(0, frameW), sx0 = origin(wide ? W / 2 : 0, frameD);
+  const FX = x => fx0 + (x - lo[0]) * s;
+  const SX = z => sx0 + (z - lo[2]) * s;
+  const Y = (y, top) => top + (hi[1] - y) * s;   // one y datum for both views
+  const label = (x, y, t, anchor = "start", col = muted, size = 11) => {
     const e = el("text", { x, y, "text-anchor": anchor, style: `fill:${col};font-size:${size}px` }, svg);
     e.textContent = t;
   };
-  label(pad, 12, "Front (x–y)");
-  label(pad, sideTop - 8, "Side (z–y)");
-  // box
-  el("rect", { x: FX(blo[0]), y: Yf(bhi[1]), width: frontW * s, height: tall * s,
-    fill: "none", stroke: ink, "stroke-width": 1.4 }, svg);
-  el("rect", { x: SX(blo[2]), y: Ys(bhi[1]), width: sideW * s, height: tall * s,
-    fill: "none", stroke: ink, "stroke-width": 1.4 }, svg);
-  // driver + port cutouts on the front view (source parameters; centred at x = 0). Labels sit
-  // outside the box with leader lines, never across a circle stroke.
-  const b = r.box;
-  const leader = (x1, y1, x2, y2) => el("line", { x1, y1, x2, y2, stroke: muted,
-    "stroke-width": 1, "stroke-dasharray": "2 2" }, svg);
-  if (b && b.driver_diameter_mm) {
-    const r0 = b.driver_diameter_mm / 2 * s;
-    el("circle", { cx: FX(0), cy: Yf(b.driver_y_mm), r: r0, fill: "none",
-      stroke: muted, "stroke-dasharray": "4 3" }, svg);
-    leader(FX(0) - r0, Yf(b.driver_y_mm), FX(blo[0]) - 12, Yf(b.driver_y_mm));
-    label(FX(blo[0]) - 18, Yf(b.driver_y_mm) + 4, `driver Ø${num(b.driver_diameter_mm)} mm`, "end", ink);
-  }
-  if (b && b.port_area_cm2) {
-    const pr = Math.sqrt(b.port_area_cm2 * 100 / Math.PI);
-    el("circle", { cx: FX(0), cy: Yf(b.port_y_mm), r: pr * s, fill: "none", stroke: muted, "stroke-dasharray": "2 2" }, svg);
-    leader(FX(0) - pr * s, Yf(b.port_y_mm), FX(blo[0]) - 12, Yf(b.port_y_mm));
-    label(FX(blo[0]) - 18, Yf(b.port_y_mm) + 4, `port ${num(b.port_area_cm2)} cm²`, "end", ink);
-  }
-  const poly = (pts, X, Y, col) => el("polygon", { points: pts.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "),
-    fill: col, "fill-opacity": 0.18, stroke: col, "stroke-width": 1.4 }, svg);
-  if (g.horn_front) poly(g.horn_front, FX, Yf, accent);
-  if (g.horn_side) poly(g.horn_side, SX, Ys, accent);
-  // Side view depth markers: the front-face opening (vertical dashed span) plus a dashed depth tick
-  // at the recorded y. Labels live in the right gutter, outside every stroke.
-  const sideFront = SX(bhi[2]);
-  const sideMark = (y, rmm, text) => {
-    const yy = Ys(y);
-    el("line", { x1: sideFront, x2: sideFront, y1: Ys(y - rmm), y2: Ys(y + rmm),
-      stroke: muted, "stroke-width": 1.2, "stroke-dasharray": "4 3" }, svg);
-    el("line", { x1: sideFront, x2: SX(bhi[2] - 45), y1: yy, y2: yy,
-      stroke: muted, "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
-    leader(sideFront, yy, sideFront + 10, yy);
-    label(sideFront + 14, yy + 4, text, "start", ink);
+  const dimW = (x0, x1, top, text) => {
+    const yy = top - 9;
+    el("line", { x1: x0, x2: x1, y1: yy, y2: yy, stroke: muted, "stroke-width": 1 }, svg);
+    for (const x of [x0, x1]) el("line", { x1: x, x2: x, y1: yy - 3, y2: yy + 3, stroke: muted, "stroke-width": 1 }, svg);
+    label((x0 + x1) / 2, yy - 3, text, "middle", ink);
   };
-  if (b && b.driver_diameter_mm) sideMark(b.driver_y_mm, b.driver_diameter_mm / 2, `driver y ${num(b.driver_y_mm, 1)} mm`);
-  if (b && b.port_area_cm2) sideMark(b.port_y_mm, Math.sqrt(b.port_area_cm2 * 100 / Math.PI), `port y ${num(b.port_y_mm, 1)} mm`);
-  // gap dimension on the side view
-  const c = r.clearance;
-  if (hb && c && c.status) {
-    const ok = c.status === "PASS";
-    const z0 = bhi[2], z1 = hb[0][2], yy = Math.min(bhi[1], hb[1][1]);
-    const x0 = SX(z0), x1 = SX(z1);
-    el("line", { x1: x0, x2: x1, y1: Ys(yy) - 8, y2: Ys(yy) - 8, stroke: ok ? good : bad, "stroke-width": 2 }, svg);
-    // Label to the left of the dimension line, not above the driver marker label in the gutter.
-    label(Math.min(x0, x1) - 4, Ys(yy) - 12, ok ? `gap ${num(c.aabb_gap_m * 1000, 1)} mm` : `${c.status}`, "end", ok ? good : bad);
+
+  label(12, 12, "Front (x–y) · mm");
+  label(wide ? W / 2 + 12 : 12, wide ? 12 : band + 12, "Side (z–y) · mm");
+  const b = r.box || {};
+  const frontBottom = Y(blo[1], topF), sideBottom = Y(blo[1], topS);
+  dimW(FX(blo[0]), FX(bhi[0]), topF, `W ${num(boxW)} mm`);
+  dimW(SX(blo[2]), SX(bhi[2]), topS, `D ${num(boxD)} mm`);
+  // Height dimension outside the front box, in the reserved left gutter.
+  const hx = FX(blo[0]) - 10, fTop = Y(bhi[1], topF);
+  el("line", { x1: hx, x2: hx, y1: fTop, y2: frontBottom, stroke: muted, "stroke-width": 1 }, svg);
+  for (const y of [fTop, frontBottom]) el("line", { x1: hx - 3, x2: hx + 3, y1: y, y2: y, stroke: muted, "stroke-width": 1 }, svg);
+  label(hx - 5, (fTop + frontBottom) / 2 + 3, `H ${num(boxH)} mm`, "end", ink);
+
+  // The cabinet rectangles: width/depth/height from their OWN bbox, anchored at its lower x/z
+  // and upper y. Never the union extents.
+  el("rect", { x: FX(blo[0]), y: fTop, width: boxW * s, height: boxH * s,
+    fill: "none", stroke: ink, "stroke-width": 1.6 }, svg);
+  el("rect", { x: SX(blo[2]), y: Y(bhi[1], topS), width: boxD * s, height: boxH * s,
+    fill: "none", stroke: ink, "stroke-width": 1.6 }, svg);
+
+  // Source-derived circles: driver diameter is an AREA-EQUIVALENT radiating surface proxy, not a
+  // verified outer frame; the port circle is an equal-area proxy from the recorded port area.
+  if (b.driver_diameter_mm) el("circle", { cx: FX(0), cy: Y(b.driver_y_mm, topF),
+    r: b.driver_diameter_mm / 2 * s, fill: "none", stroke: muted, "stroke-dasharray": "4 3" }, svg);
+  if (b.port_area_cm2) el("circle", { cx: FX(0), cy: Y(b.port_y_mm, topF),
+    r: Math.sqrt(b.port_area_cm2 * 100 / Math.PI) * s, fill: "none", stroke: muted, "stroke-dasharray": "2 2" }, svg);
+  // Horn outline is a convex-hull ENVELOPE ONLY (not an engineering section or an aperture).
+  const poly = (pts, X, Ymap) => el("polygon", {
+    points: pts.map(p => `${X(p[0]).toFixed(1)},${Ymap(p[1]).toFixed(1)}`).join(" "),
+    fill: accent, "fill-opacity": 0.10, stroke: accent, "stroke-width": 1.4,
+    "stroke-dasharray": "4 2" }, svg);
+  if (g.horn_front) poly(g.horn_front, FX, y => Y(y, topF));
+  if (g.horn_side) poly(g.horn_side, SX, y => Y(y, topS));
+  // Baffle plane on the side view (BL frame: z forward, front face at max z), with no invented tick.
+  el("line", { x1: SX(bhi[2]), x2: SX(bhi[2]), y1: Y(bhi[1], topS) - 4, y2: sideBottom,
+    stroke: accent, "stroke-width": 2, "stroke-dasharray": "5 3" }, svg);
+
+  // 100 mm scale bar in BOTH views (one scale, directly comparable).
+  for (const bottom of [frontBottom, sideBottom]) {
+    el("line", { x1: 12, x2: 12 + 100 * s, y1: bottom + 16, y2: bottom + 16, stroke: muted, "stroke-width": 2 }, svg);
+    label(12 + 100 * s + 5, bottom + 20, "100 mm", "start", muted, 10);
   }
-  // Side view: name the front face (BL frame: z forward, front face at max z).
-  const faceX = SX(bhi[2]), faceY = Ys(blo[1]);
-  el("line", { x1: faceX, x2: faceX, y1: faceY + 3, y2: faceY + 12, stroke: muted, "stroke-width": 1 }, svg);
-  label(faceX - 2, faceY + 24, "↑ front face", "end", ink);
-  // 100 mm scale bar in BOTH views (same scale, so both are directly comparable).
-  for (const bottom of [Yf(blo[1]), Ys(blo[1])]) {
-    el("line", { x1: pad, x2: pad + 100 * s, y1: bottom + 18, y2: bottom + 18, stroke: muted, "stroke-width": 2 }, svg);
-    label(pad + 100 * s + 4, bottom + 22, "100 mm", "start", muted, 11);
-  }
-  if (g.horn_missing) label(pad, H - 3, g.horn_missing);
+  const c = r.clearance || {};
+  const gapNote = hb && c.aabb_gap_m != null
+    ? `bbox separation ≥${num(c.aabb_gap_m * 1000, 1)} mm (lower bound, not fitted clearance)`
+    : "clearance: no exact points recorded";
+  label(12, (wide ? H : band) - 8,
+    `driver Ø${num(b.driver_diameter_mm)} mm area-equivalent · port ${num(b.port_area_cm2, 1)} cm²`, "start", muted, 10);
+  label(wide ? W / 2 + 12 : 12, H - 8, `baffle z ${num(bhi[2])} · ${gapNote}`, "start", muted, 10);
+  if (g.horn_missing) label(12, H - 22, g.horn_missing, "start", css("--bad"), 10);
+
   host.innerHTML = "";
   host.appendChild(svg);
-  host.insertAdjacentHTML("beforeend", `<p class="cap" style="margin:6px 0 0">Front and side are drawn at the
-    same scale, each with its own 100 mm bar. Dashed marks in the side view show the recorded driver and port
-    y positions on the front face. Outlines are convex hulls of the stored meshes in the Boundary Lab project
-    frame; driver and port circles come from the source parameters.</p>
+  const hornDims = hb
+    ? `Horn envelope only (convex hull, not a section): ${num(hb[1][0] - hb[0][0])} × ${num(hb[1][1] - hb[0][1])} × ${num(hb[1][2] - hb[0][2])} mm. `
+    : "";
+  const centreGap = hb && b.driver_y_mm != null
+    ? `Geometric centre separation: ${num((hb[0][1] + hb[1][1]) / 2 - b.driver_y_mm, 1)} mm (geometric, not acoustic). ` : "";
+  host.insertAdjacentHTML("beforeend", `<p class="cap" style="margin:6px 0 0">Cabinet ${num(boxW)} × ${num(boxH)} × ${num(boxD)} mm from
+    its own mesh bbox; front and side at one shared scale with aligned y zero. ${hornDims}${centreGap}
+    Horn fore-aft offset from the baffle plane (z ${num(bhi[2])}): ${hb ? `${num(hb[0][2] - bhi[2], 1)} mm` : MISSING}.
+    Support/mounting: not modeled. The bbox lower bound is not a verified physical clearance.</p>
     ${!r.horn ? `<p class="cap hw-geo-note">vented only: no horn body in this run</p>` : ""}`);
 }
 
@@ -2224,10 +2375,14 @@ async function drawPolars(host, key, run, caption) {
   // redraws on resize; measuring while the grid still had one child made the first panel ~2× wide
   // and its tick labels tiny (the G0 polar bug). Same H and same column width now align both axes.
   const pending = [];
-  for (const cut of cuts) {
-    let b;
-    try { b = await api(`/api/hw/basis/${key2}?domain=${encodeURIComponent(cut.id)}`); }
-    catch (e) { grid.insertAdjacentHTML("beforeend", errBanner(e.message)); continue; }
+  // One round trip per cut, all in flight together. They were awaited one by one, so N polar cuts
+  // cost N server reads before any panel could be drawn.
+  const fetched = await Promise.all(cuts.map(async cut => {
+    try { return { cut, b: await api(`/api/hw/basis/${key2}?domain=${encodeURIComponent(cut.id)}`) }; }
+    catch (e) { return { cut, error: e }; }
+  }));
+  for (const { cut, b, error } of fetched) {
+    if (error) { grid.insertAdjacentHTML("beforeend", errBanner(error.message)); continue; }
     const keep = b.angles_deg.map((a, i) => [a, i]).filter(([a]) => a >= -90 && a <= 90);
     const angles = keep.map(([a]) => a);
     for (const ex of b.excitations) {

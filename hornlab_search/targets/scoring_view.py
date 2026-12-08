@@ -52,7 +52,7 @@ __all__ = [
 ]
 
 #: Objective versions whose scoring windows this view can reconstruct.
-_SUPPORTED_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9)
+_SUPPORTED_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
 
 #: The v7 scorer's 8 kHz floor sampling cap (``scalar_v7.BW8K_HZ``), restated as a read-only constant.
 _BW8K_HZ = 8000.0
@@ -200,6 +200,34 @@ def _resolve_v6_fc_hz(raw_objective: Mapping, design_scalars, design_params,
 # --------------------------------------------------------------------------- public helpers
 
 
+def _validated_new_profile(raw_target, raw_objective, version):
+    """Resolve v10/v11 display inputs through the production target and parameter validators."""
+    from .spec import Target
+    from ..objective.scalar_v10 import V10Params
+    from ..objective.scalar_v11 import V11Params
+    from ..objective.scalar_v9 import _plane_anchors, _plane_onset, _profile_mode
+
+    target = Target.from_dict(_as_mapping(raw_target))
+    block = _as_mapping(raw_objective)
+    if block.get("version") != version:
+        raise ValueError("missing or conflicting objective version")
+    params = (V10Params if version == 10 else V11Params).from_block(block)
+    if target.coverage_profile_mode not in ("target", "corridor") or not (
+            target.coverage_profile_h and target.coverage_profile_v):
+        raise ValueError("v10/v11 require a declared two-plane profile")
+    mode = _profile_mode(target)
+    anchors = {p: _plane_anchors(target, p) for p in ("h", "v")}
+    for rows in anchors.values():
+        if mode == "corridor" and (len(rows) < 2 or any(r[2] is None or r[3] is None for r in rows)):
+            raise ValueError("incomplete corridor profile")
+        if mode == "target" and any(r[2] is not None or r[3] is not None for r in rows):
+            raise ValueError("target mode cannot declare corridor bounds")
+    if params.ripple_region["mode"] in ("min_edge", "max_edge") and mode != "corridor":
+        raise ValueError("ripple region requires corridor mode")
+    onsets = {p: _plane_onset(target, p) for p in ("h", "v")}
+    return target, params, mode, anchors, onsets
+
+
 def score_window(raw_target: dict, raw_objective: dict | None, version: int,
                  design_scalars: dict | None = None,
                  design_params: dict | None = None) -> dict | None:
@@ -280,6 +308,12 @@ def score_window(raw_target: dict, raw_objective: dict | None, version: int,
             out["fc_hz"] = float(fc)
             out["f_pattern_hz"] = float(beta * fc)
             out["pattern_beta"] = float(beta)
+            return out
+
+        if v in (10, 11):
+            _, params, _, _, onsets = _validated_new_profile(raw_target, raw_objective, v)
+            out.update(below_mode=params.cov_below_f0, narrow_ratio=params.cov_narrow_ratio,
+                       h_lo_hz=onsets["h"], v_lo_hz=onsets["v"])
             return out
 
         # v4 / v5 / v7 / v8 / v9
@@ -401,10 +435,10 @@ def di_summary(raw_target: dict, weights: dict | None, version: int) -> dict | N
     "slope_scored", "anchor_hz"}``:
 
     * ``level_source`` is ``"explicit"`` when ``target.di_target_db`` is set, else ``"cuts"``
-      (v1) or ``"gaussian"`` (v2+), using ``hornlab_search.metrics.di``. v6 and v9 (amended RFC
+      (v1) or ``"gaussian"`` (v2+), using ``hornlab_search.metrics.di``. v6 and v9-v11 (amended RFC
       2026-11-17) score no DI level at all, so they return ``level_db = level_source = None``.
     * ``level_scored`` is true iff the ``di`` weight is non-zero and the version is neither 6
-      nor 9.
+      nor 9-11.
     * ``slope_db_per_dec`` is ``target.di_slope_target`` (0.0 when absent).
     * ``slope_scored`` reads ``di_rise`` on v6 and ``dislope`` everywhere else.
     * ``anchor_hz`` is ``target.f0_hz`` (falling back to ``band_lo_hz``).
@@ -425,8 +459,8 @@ def di_summary(raw_target: dict, weights: dict | None, version: int) -> dict | N
         v_deg = target["v_deg"]
         explicit = target["di_target_db"]
 
-        if v in (6, 9):
-            # v6 and v9 (amended RFC 2026-11-17) score no DI level at all: v9's level truth is
+        if v in (6, 9, 10, 11):
+            # v6 and v9-v11 (amended RFC 2026-11-17) score no DI level at all: v9's level truth is
             # the declared per-plane profile, and only the slope/slope-residual terms are scored.
             level_db = None
             level_source = None
@@ -440,7 +474,7 @@ def di_summary(raw_target: dict, weights: dict | None, version: int) -> dict | N
             level_db = float(target_di_gaussian_db(h_deg, v_deg))
             level_source = "gaussian"
 
-        level_scored = v not in (6, 9) and _weight(weights, "di") != 0.0
+        level_scored = v not in (6, 9, 10, 11) and _weight(weights, "di") != 0.0
         if v == 6:
             slope_scored = _weight(weights, "di_rise") != 0.0
         else:
@@ -578,7 +612,7 @@ def build_scoring_view(raw_target, raw_objective, weights, version: int, *,
           "bw8k_floor": bw8k_floor(...) | None,
           "diag": diag_summary(...) | None,
           "notes": {...},                         # three fixed display caveats
-          "profile": {...},                       # v9 only (amendment 2026-11-17):
+          "profile": {...},                       # v9+ (amendment 2026-11-17):
                                                   # mode/interpolation/onsets + the shared
                                                   # 32-point log grid with per-plane
                                                   # pref/min/max arrays (None below each
@@ -596,6 +630,36 @@ def build_scoring_view(raw_target, raw_objective, weights, version: int, *,
         v = _as_version(version)
         if v is None:
             return None
+        new_profile = None
+        if v in (10, 11):
+            from ..objective.scalar_v10 import resolve_v10_weights, v10_inspected_total_deg
+            from ..objective.scalar_v11 import resolve_v11_weights
+            from ..objective.scalar_v7 import _resolve_f11_hz
+            from types import SimpleNamespace
+
+            target, params, mode, anchors, onsets = _validated_new_profile(raw_target, raw_objective, v)
+            weights = (resolve_v10_weights if v == 10 else resolve_v11_weights)(
+                _as_mapping(weights), params)
+            # Preserve exact original knots separately from the 32-point plotting grid.
+            nested = dict(_as_mapping(raw_target))
+            nested["coverage_profile"] = {"mode": mode, "interpolation": "log_frequency",
+                                          **anchors}
+            new_profile = _profile_view(nested)
+            if new_profile is None:
+                return None
+            for plane in ("h", "v"):
+                new_profile["anchors_" + plane] = [list(row) for row in anchors[plane]]
+                new_profile["onset_" + plane + "_hz"] = onsets[plane]
+            ripple = {"region": dict(params.ripple_region),
+                      "h_total_deg": [v10_inspected_total_deg(target, "h", f, params.ripple_region)
+                                      for f in new_profile["freqs_hz"]],
+                      "v_total_deg": [v10_inspected_total_deg(target, "v", f, params.ripple_region)
+                                      for f in new_profile["freqs_hz"]]}
+            hi = _resolve_f11_hz(target, SimpleNamespace(scalars=_as_mapping(design_scalars)))
+            lo = target.f0_effective_hz()
+            hi = min(target.band_hi_hz, hi) if hi is not None else target.band_hi_hz
+            loading = ({"z_min": params.loaded_re_z, "band_hz": [lo, hi]}
+                       if weights.get("load", 0) != 0 and lo < hi else {})
         out = {
             "objective_version": v,
             "coverage": score_window(
@@ -614,6 +678,12 @@ def build_scoring_view(raw_target, raw_objective, weights, version: int, *,
         profile_block = _profile_view(raw_target)
         if profile_block is not None and v == 9:
             out["profile"] = profile_block
+        if new_profile is not None:
+            out.update(profile=new_profile, ripple=ripple, loading=loading)
+            out["di"]["roughness_tolerance"] = (params.tolerances["di_roughness"]
+                                                 if weights.get("di_roughness", 0) != 0 else None)
+            if v == 11:
+                out["cd"] = params.cd.to_block()
         return out
     except Exception:  # noqa: BLE001
         return None

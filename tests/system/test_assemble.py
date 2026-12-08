@@ -1,6 +1,8 @@
 """Stage 4 CPU pre-work tests: horn mesh QA, scale guard, draft validate loop, import kinds."""
 from __future__ import annotations
 
+from conftest import requires_local_path
+
 import json
 import sys
 import zipfile
@@ -185,6 +187,7 @@ def test_validate_draft_enumerates_bl_expections_on_real_install(tmp_path: Path)
                    for e in plan.blockers), plan.blockers
 
 
+@requires_local_path("C:/Users/hunte/Github/boundary-lab/examples/Simple_Sealed/simple_sealed.blab.json")
 def test_import_results_kind_detection_and_refusals(tmp_path: Path) -> None:
     art = IR.detect_result_artifact(__import__("pathlib").Path(
         r"C:/Users/hunte/Github/boundary-lab/examples/Simple_Sealed/simple_sealed.blab.json"))

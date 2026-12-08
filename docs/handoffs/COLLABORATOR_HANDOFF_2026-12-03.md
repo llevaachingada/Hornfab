@@ -1,5 +1,7 @@
 # Collaborator handoff — 2026-12-03
 
+> **Superseded 2026-12-08** by [COLLABORATOR_HANDOFF_2026-12-08.md](COLLABORATOR_HANDOFF_2026-12-08.md). Kept as background.
+
 ## What to pull
 
 `main` is fast-forwarded from the consolidated integration branch

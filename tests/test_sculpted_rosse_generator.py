@@ -1,4 +1,6 @@
 """Regression tests for the measured sculpted R-OSSE optimizer seeds."""
+
+from conftest import measured_on_windows
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
@@ -38,6 +40,7 @@ def hashes(surface):
                  for name in ("inner_points", "outer_points"))
 
 
+@measured_on_windows
 @pytest.mark.parametrize("case", ["r3", "k1"])
 def test_normal_seed_reproduces_measured_surface(case):
     cfg = load_config(CONFIG / f"{case}.yaml")
@@ -50,6 +53,7 @@ def test_normal_seed_reproduces_measured_surface(case):
     assert meta["row_span"] == "quarter"
 
 
+@measured_on_windows
 def test_k_neutral_is_the_saved_original_and_source_is_immutable():
     cfg = load_config(CONFIG / "k1.yaml")
     seed = GeneratedSpace.from_config(cfg).seed.params["grid"]

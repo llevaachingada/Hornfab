@@ -3,6 +3,8 @@
 CPU only: the mesh checks build geometry on the CPU (no solver, no GPU). Tests that need the local (git-ignored)
 photo bank skip without it.
 """
+from conftest import measured_on_windows
+
 import json
 import math
 from pathlib import Path
@@ -280,6 +282,7 @@ def test_v_waist_and_v_inward_fourfold_need_a_study_arm():
     K.check_study_only("diag_in", ff45)                                 # 45 deg lobes are not V-inward
 
 
+@measured_on_windows
 def test_builder_refuses_v_waist_without_a_study_variant_id(tmp_path):
     spec = {"kernel": "v2", "schema": tb.SCHEMA,
             "parent": {"bank": "examples/typologies/directional_sculpt_v3_2026-11-28/bank.yaml", "case": "E6_replay",
@@ -336,6 +339,7 @@ def test_family_refuses_a_study_arm_without_the_study_label():
     assert t["v_waist"]["radius_mm"] == 15.0
 
 
+@measured_on_windows
 @pytest.mark.skipif(not (E6 / "case.json").exists(), reason="local E6 bank absent")
 def test_family_v1_terms_reproduce_the_e6_parent_rows():
     null = {k: None for k in K.KINDS}

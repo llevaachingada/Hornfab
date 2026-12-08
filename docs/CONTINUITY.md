@@ -1,5 +1,286 @@
 # CONTINUITY
 
+## 2026-12-08 - Design Intelligence preview release, target profiles, CI repair, collaborator handoff
+
+- **Owner decisions (2026-12-08):** responses under about a minute are fine, so speed is not a release gate (G3 row 11
+  waived). DI ships as a preview; G3 rows 6 (reviewed pairs) and 7 (retrieval recall) stay open and are not marked
+  passed. CPU mesh dry-runs are allowed, with no GPU. Machine-local or Windows-float tests may be gated if they still
+  run unchanged on the owner's PC. Plan: [finish and handoff](handoffs/HORNFAB_FINISH_AND_HANDOFF_PLAN_2026-12-08.md).
+- **Knob authority is computed live.** `POST /api/explorer/di/authority` computes one horn's table and keeps it in
+  memory, bound to the config bytes. GET routes never compute. The saved table, `authority_runtime.py` and
+  `build-index --authority-keys` are removed; old indexes still load. Removed tests covered only that saved table:
+  `test_di_authority_runtime.py`, five in `test_di_precedents.py`, one in `test_di_operators.py`.
+- **Experiments can be saved.** `POST /api/explorer/di/experiment-save` needs the approval digest, meshes every arm on
+  the CPU, then writes to `examples/explorer/`. Any preview warning keeps an arm preview-only. Nothing launches.
+- **Pilot results:** tables match the 2026-12-08 reference digests (8, 18, 9 knobs; 7, 19 and 51 s). All five suggested
+  plans on the three horns passed check, mesh and save. Rebuilt parent meshes are byte-identical to the archive. The
+  CAD pilot refuses with `cad_body`. One full journey was also clicked through in the GUI on a private port.
+- **Fixed on the way:** suggested doses were rounded up past the search box and then refused; they now round toward zero.
+- **Target profiles in Launchpad.** A draft accepts `brief_override` (`hornlab-woofer-target-v1`), shows old and new
+  values, and refuses a save that differs from what was shown. The scored top-level target changes with the brief.
+- **CI:** the 16 failures of run 47012788098 are fixed or gated on a confirmed cause. Bit-exact J replays also depend on
+  the runner's CPU kernel (reproduced locally with `OPENBLAS_CORETYPE`), so CI now pins the AVX2 kernels.
+- **Local suite:** 7252 passed, 58 failed, 4 errors, 39 skipped in the main venv. Every failure is a BO test without
+  BoTorch; all BO and study tests pass in `bayes-venv` (624 passed).
+- **Data:** `tools/data/explorer_bundle.py` packs the Explorer snapshot, DI index and pilot runs (72 MB). Not uploaded.
+
+## 2026-12-03 (late) - Design Intelligence DI3b partial checkpoint; G3 not passed
+
+- DI1/DI2/DI3b implementation and Improve/History live wiring, on generation `20261202T041828Z-9eea76d0b9`. Browser selection-goal workflow on FAV-001 (4140768780f0): archived findings, 10 P4 unmeasured analogies, Compare, unapproved draft plan. No causal or historical-v11 claim.
+- Raw plan JSON download/copy now preserves server numeric representations (JS stringify had collapsed integral floats); API/download digest equality verified; jobs list unchanged. Same-panel action sequencing prevents late response overwrite. Precedents resolves diagnosis + investigation from one fresh report instead of two.
+- Targeted offline DI/Explorer/scoring/geometry/research run: **460 passed, 0 failures/errors/skips**; 14/14 real archived pilots opened; 24/24 automated route/width/theme cases with no unexpected errors or overflow. Full suite not run; known red baseline unchanged. Exact Python browser_check unavailable in pinned venv; installed Node browser driver used.
+- Same pinned Explorer workload against pre-DI dispatcher: exact query parity excluding measured latency, byte-identical manifest, p95 100.19 -> 101.75 ms (+1.55%, in-process). DI cold and warm latency remains over budgets. Bounded companion index refreshed (19 runs, 1,143 raw occurrences, L5/L6=0; no DI6 eligibility); retrieval stays advisory.
+- No new solves, mesh builds, jobs, dependencies, frozen contracts or historical scores. Production GUI 8765 untouched. G3 NOT PASSED; DI4+ not started. See [HANDOFF_03](handoffs/design_intelligence/HANDOFF_03_2026-12-03.md), [evidence](evidence/design_intelligence_2026-12-02/README.md), [spec](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md).
+
+## 2026-12-03 (late) - FAV008 v3 low-side arm: null result; v3 module committed
+
+- `hornlab_search/design/generators/fav008_roll_v3_family.py` (NEW, registered, kernel
+  `_fav008_roll_v1.py` untouched, own digest `63e62cdc...`, not BO-admitted; v1 `9094e3db...`, v2
+  `3afbe434...` unchanged; v1=v2=v3 record-digest parity at shared knobs) widens only two low bounds:
+  `g_rho_v_mm` [6,28] and `g_join_h_mm` [150,215]. `fav008_roll_v2_family` stays at .62/.62/.55.
+- Geometry admissibility measured before launch (CPU): `g_rho_v_mm` is the **mouth-side V rim rollover
+  radius** (`_fav008_roll_v1.py:40,44`), not a throat entry; throat fixed r=18 mm/2 deg; kernel floor
+  `rho_v > 3.0` (3.0 refused); only numeric guard is shared `2t+2 = 8.0 mm` self-approach
+  (`grid.py:680-695`); 240/240 box draws feasible, tight tail 8.539 mm; tight corners mesh
+  (5585/5913 DOF, 500x390x260 mm); shell `global_self_intersection` NOT_CHECKED. Seed 5536 DOF,
+  500x390x287 mm, `shape_check` ok; size-policy admitted (same `a674ef42...`).
+- Grounding determination (`hornlab-typology-research`): a bounds tweak to an EXISTING typology needs
+  no dossier; no FAV008 typology card/source/dossier exists (KH-033) so no published-range check is
+  possible; empirical validation substitutes; no new name, no shape-law change, no acoustic claim.
+- Arm `fav008_v3_2026-12-03` (`fav008_v3_low_side`, `runs/nights/fav008_v3_2026-12-03.yaml`,
+  log `runs/nights/queue_fav008_v3_2026-12-03.log`, seed = v2 cont2 best, CMA sigma 0.10 popsize 10,
+  seed 91356, 60 valid, `resample_strict`, watchdog no_gain/stall 0 refusal 0.60 min_attempts 50, pin
+  detection ON, timeout 3600, max_attempts 240): **60/60 valid, 2566 s, no gain, best = seed
+  3.61756**; top-6 `g_rho_v_mm` 13.20/13.18/15.16/15.87/14.30/13.94 - **no design below 13.2 mm**, so
+  the earlier 3/6 pin at the 12 mm wall did not replicate; N10 (see
+  `docs/evidence/sixh_night_2026-12-02/README.md`); predeclaration + result in
+  `docs/evidence/fav008_v3_2026-12-03/README.md`.
+- Validation: `pytest tests/test_family_registry_and_directional_throat.py -o addopts="" -q` -> 16
+  passed; `tests/test_campaign_size_policy.py ...` -> 71 passed 1 deselected; `shape_check`;
+  `campaign_size_policy` exit 0; night `--dry-run` exit 0. No tolerance/test weakened.
+- Honesty corrections in `NOTES_FOR_SENIOR.md` (this date): (i) my earlier reading that the v3 arm
+  was justified by a binding low-side wall is refuted by this arm; (ii) `HORNLAB_GPU_LOCK=refuse` was
+  **not** set for either night - lock was at `warn`, protection came from free locks, sequential
+  jobs, `gpu-clean`, no concurrent GPU work; (iii) `fav008_roll_v1` has no FAMILY_LAWS section or
+  knob-range table.
+## 2026-12-03 - Six-hour discovery night executed; FAV008 roll v2 bound extension
+
+- Campaign: `runs/nights/horn6h_2026-12-02.yaml` (local, not committed), 33 jobs, 20:45 -> 01:49
+  local (304 min), detached via `tools/night_queue/launch_detached.ps1`, one GPU solve at a time,
+  locks free afterwards. Evidence `docs/evidence/sixh_night_2026-12-02/README.md`; per-job rows in
+  `runs/nights/horn6h_2026-12-02/summary.jsonl`. 30 ok / 2 watchdog / 1 CLI-flag error (1.7 s, no
+  solve). Both lane locks free at close; paused BO night untouched.
+- `hornlab_search/design/generators/fav008_roll_v2_family.py` (NEW, registered, own digest
+  `3afbe434...`, kernel untouched, not BO-admitted) widens only `g_h_entry_frac`/`g_h_exit_frac`/
+  `g_v_entry_frac` caps to .62/.62/.55. v1?v2 record digest parity is bit-identical at shared knobs;
+  v1 digest `9094e3db...` pinned; v1 still refuses 0.45. FAV008: v1 interior reproduces the historical
+  optimum 4.5535695 and stops at the same 0.40 wall, v2 reaches 3.7520 then 3.6176 under brief
+  `a674ef42...` (same 500x390 mouth, in-box 494x390x284 mm). Verify re-solve of `099892745abd` ok
+  (screen 3.75203 / verify 3.96831, different grids, not comparable).
+- The widened box' remaining wall is on the LOW side: second continuation watchdog-stopped with 3/6 of
+  the top 6 at `g_rho_v_mm` [12,28] low limit; entry/exit caps are not binding. A v3 low-side
+  extension is the recorded next step.
+- Compact R-OSSE width-only (existing `g_width_mm` knob, complete geometry variant): 371->385->400 mm
+  gives 6.2486 -> 5.9167 -> 5.6737 under the strict hconst brief, control reproduces the historical
+  finalist hash `fe4c45e1dbcc`; the 1.26-1.6 kHz H narrowing is unchanged (66->68 deg) and mouth
+  termination doses (.80/.84, radius .40) all degrade J. RX V5: control 10.1775, shoulder 42/44 deg
+  9.5053/9.3528, local CMA 9.3037 (verify re-solve ok, different grid).
+- Holds honoured: Home12/Home10 QD pilot NOT run (G1 24-40 digest-verified occurrences and G2 v11
+  adversarial replay harness are unreachable tonight, G3 needs its own release); only its two seed
+  controls ran (7.7645, 11.5144). No CMA vs CMA-ME comparison, no one-arm superiority claim.
+  BoTorch/TuRBO stayed closed (no size5 parity cohort, no interpreter with BoTorch + ribs).
+- Validation: `pytest tests/test_family_registry_and_directional_throat.py -o addopts="" -q` -> 11
+  passed; `shape_check` rows for every new config; size-policy lines admitted for all 33 jobs; night
+  `--dry-run` exit 0 at every splice. No tolerance/test weakened, no generator guard silently widened.
+- Open for owning lanes (also in NOTES_FOR_SENIOR): `verify` rejects `--size-policy-exception` while
+  `run`/`search` accept it; the resumed FAV008 run reported 108/175 valid against 120 ndjson rows with
+  `stop: strict_draw_cap` (unexplained 12-row difference).
+## 2026-12-03 - FAV-011 merged; NOTES_FOR_SENIOR reconciled; Explorer inventory left in its lane
+
+- `docs/favorites/FAVORITES.yaml`: merged the owner's GUI star FAV-011 (`rd2c_B_y01`, hash
+  `359540d37d77`, run `runs/20261201T014950Z-screen-a09307`, J 5.613942655091231) as data. The
+  config and run dir both exist; `load_favorites` parses 11 entries and `build_entry` on that run
+  reproduces the entry field-for-field (no field differs except `added`), so the entry was not
+  edited.
+- `NOTES_FOR_SENIOR.md`: appended a dated reconciliation (46 lines, no earlier block touched).
+  `score.py` P0-7 is closed at `c80beede` as the on-axis-relative clamp + sparse-window refusal
+  (Lane B's band-mean variant was rejected); residual open is `SCREEN_ONLY` not being in
+  `_INELIGIBLE_PREFIXES`, so a sparse row can still be a sole winner. The
+  `replay_calibration.py` fixed-path/synthetic-identity request is still open under the evidence
+  owner with options (a) label as historical synthetic + `NOT_PERFORMED` or (b) add identity
+  linkage first. The remaining open items (`dsp.py` channel helper, v11 ledger verify replay,
+  cold `list_configs` gate, O(N^2) grid temporary, BoTorch deps, native CI, fixture bundle, DI
+  `scoring_view` v10/v11) are listed with owners.
+- `hornlab_search/gui/static/explorer.js` (+836 lines of DI tabs/fields) and
+  `tests/explorer_improve.mjs` are in-flight Explorer/DI-lane work, so they were left untouched.
+- Verification: `pytest tests/system/test_score.py tests/system/test_combine.py` -> 28 passed,
+  exit 0. No GPU, no solve, no test weakened.
+
+## 2026-12-03 - Directivity tab first paint: study-row cache, shared BL parse, parallel fetches
+
+- Root cause: `data_hw_assembly.STUDY_CACHE_LIMIT = 2` while eight 3-4 MB reports exist, so every
+  `_study_reports()` call (including every `/api/hw/steps`) re-parsed all eight (0.7-1.2 s); the
+  calibration and DSP paths re-read the BL result the case/basis endpoints had already parsed;
+  `viewHwCase` serialised case then steps; `drawPolars` awaited each polar cut in turn.
+- Fix: derived study rows cached by file stamp (`_STUDY_ROW_CACHE`, 256 tiny rows; the full-report
+  cache stays at 2), BL result reads go through the shared stamp cache, case+steps start together,
+  and all polar cuts are fetched with `Promise.all`. No display, data or contract change.
+- Measured on `ev_mesh_refine_dense/20261120T151300Z-dense_49-40968-168d31ad` (49 freqs, 2 polar
+  cuts): `_study_reports` warm 0.7-1.2 s -> 0.003 s; `/api/hw/steps` in-process warm 1.1-2.0 s ->
+  0.10 s; browser Directivity first paint (4 SVGs) 5.5-6.1 s before -> 1.15 s warm, 3.15 s on the
+  first request of a fresh server (module imports), 0 console errors; Response and Overview tabs
+  still paint. The handoff's 25 s was not reproduced on this machine; the same defect class
+  (repeated 3-4 MB parses plus serial requests) is what was fixed.
+- Validation: `pytest tests/system -k "gui_hw or calibration or crossover_metrics"` -> 336 passed /
+  0 failed / 0 skipped (`runs/junit/hw_directivity_fix_system.xml`); `node
+  tests/gui_hw_lifecycle.mjs` -> `hw GUI lifecycle ok`.
+- Full standard suite (`test_runner.py --full`, same selection): 7096 cases, 62 failed/errored, 39
+  skipped, 605.5 s (`runs/junit/hw_directivity_fix_full.xml`). Against `final_2026-12-02.xml`
+  (6928 / 73 / 39): **0 new failing ids, 11 resolved**, common 62 - all the known BoTorch/gpytorch
+  and pre-existing set; `test_gui_hw*`, `test_calibration*`, `test_crossover*` clean.
+- Browser: 5 HW routes x 1440/768/390 x light/dark = 30/30 ok, 0 console errors, no horizontal
+  scroll, both case tabs draw 4 SVG panels; evidence in
+  `docs/evidence/hw_directivity_fix_2026-12-03/`. Found and fixed a harness defect on the way: the
+  shell polls `/api/status|runs|lanes`, so `networkidle` never settles (first home load waited 126.5 s
+  while `domcontentloaded` was 0.3 s); `browser_check.py` now defaults to `domcontentloaded` and its
+  screenshot names include `?tab=`. No GPU, no solve, no test weakened.
+
+## 2026-12-03 - horn + woofer integration gaps 1-2: registries and supersession notice
+
+- `docs/INDEX.md` and `docs/CODE_MAP.md` now register `gui/data_hw_design.py`,
+  `gui/data_hw_study.py`, `gui/data_hw_calibration.py`, the five hermetic tests
+  (`tests/system/test_gui_hw_{assembly,calibration,study}.py`, `test_calibration_scenarios.py`,
+  `test_crossover_metrics.py`) and
+  `docs/evidence/horn_woofer_correction_2026-12-01/{API_lane_a,API_lane_b,LANE_C_GEOMETRY_AUDIT}.md`;
+  INDEX also links the closeout and the remaining-work handoff.
+- `docs/evidence/horn_woofer_system_2026-11-30/README.md` gained a top-of-file **SUPERSEDED**
+  notice (0.376672 dB is the null-masked diagnostic; raw 21.763746 dB; all three cases
+  `admissible_rows: []` / `winner: null`) pointing at the closeout and lane contracts. The
+  historical body is unedited. The INDEX tag and the `docs/evidence/CATALOG.md` line were
+  corrected from current to superseded.
+- Docs-only: no code, config, schema, test or frozen-contract change, so no test run is implied
+  (no test validates these registries). `git diff --stat` for the four files: 30 insertions(+),
+  2 deletions(-).
+- Still open from `HORN_WOOFER_REMAINING_2026-12-02.md`: FAVORITES/Explorer inventory merge
+  (other-lane uncommitted), `NOTES_FOR_SENIOR.md` reconciliation, the five product issues and the
+  six science items.
+
+## 2026-12-03 - DI Session 1 re-verification at HEAD 2e1127e3 (no code change)
+
+- The Session 1 prompt was re-issued after DI0 had landed. Session 1 was already complete and pushed
+  (`0834d152` package, `ad04c510` DI0 contracts/stubs/pilot set), so no duplicate contract or feat
+  commit was made and no DI0 work was redone.
+- Gate G0 re-run at HEAD 2e1127e3: `pytest -q tests/test_di_contracts.py tests/test_explorer.py` ->
+  **129 passed / 0 failed / 0 errors / 0 skipped** (13.525 s; 35 contract + 94 Explorer). 13 example
+  DTOs, 16 agent stubs still `NotImplementedError`, 14/14 pilot keys resolve in generation
+  `20261202T041828Z-9eea76d0b9`, 20 blind retrieval cases still untracked and withheld.
+- Baseline drift `ad04c510..HEAD` = two commits. Only `6b475b8d` touches a DI-adjacent path: +42
+  lines in `gui/server.py` (the HW hunk V-03 recorded as uncommitted, now committed). No
+  `explorer/`, `geometry/`, `targets/`, `research/`, `metrics/` or `dataset/` change; no DI-reused
+  function changed, so D-01..D-13 and the V-10/V-11 call sequence stand.
+- Addendum: `docs/handoffs/design_intelligence/HANDOFF_01_ADDENDUM_2026-12-03.md`. CPU only; no GPU
+  job, solve, mesh build, server restart or lock touch.
+
+## 2026-12-02 - horn + woofer: remaining work and integration checklist
+
+- Added `docs/handoffs/HORN_WOOFER_REMAINING_2026-12-02.md`: the five integration gaps (missing
+  INDEX/CODE_MAP lines for the three GUI modules, five test files and three evidence docs; no
+  supersession notice on the 2026-11-30 evidence README; uncommitted cross-lane FAVORITES and Explorer
+  asset inventory, both read by the systems UI; NOTES_FOR_SENIOR reconciliation), the five open
+  product issues (Directivity tab ~25 s first paint, no LF seat, favourites join 0, 3D is a rendering
+  not a mount, polar contour interpolates), the six open scientific items (no real driver-informed
+  record, no installed-horn identity, mesh convergence only at 1000 Hz, port radiates at 1400 Hz,
+  probes are not an acoustic axis, one bounded L1 experiment), and the validation state to preserve
+  (0 new failing IDs vs baseline, lifecycle harness, 10/10 browser loads).
+
+## 2026-12-02 - systems GUI: native workbench, mesh roles, real 3D, request builder; v2 study precedence
+
+- The Horn + Woofer tab is now a native workbench rather than an evidence browser. Committed on the
+  native-redesign lane's behalf after it reported complete; parent ran the full validation.
+- **P0 drawing defect fixed.** `hw.js::drawGeometry` sized the cabinet from the UNION of box and horn
+  bbox, drawing 420x755.35x572.87 mm instead of the actual 420x620x420 (height +21.8 %, depth
+  +36.4 %). Cabinet rectangles now use their own bbox; union is framing only. A DOM regression in
+  `tests/gui_hw_lifecycle.mjs` pins aspect 620/420 = 1.476 (not 1.798), equal width/depth at one
+  scale, labels inside the viewBox, desktop side-by-side and 390 px stacking. The invented 45 mm
+  depth tick is gone; the driver circle is labelled area-equivalent; the horn hull is labelled
+  envelope-only; support is "not modeled".
+- **Mesh roles and angular data.** `GET /api/hw/mesh/...?part=box` returns physical groups from the
+  mesh's own names (outer_wall 3947, driver 476, port_mouth 193 = 4616 triangles, none unassigned)
+  instead of assuming tag numbers; `GET /api/hw/basis/...?domain=observation:horizontal-polar`
+  exposes the 37-point H and 37-point V domains at 2 m with `rel_db`, `on_axis_spl_db`,
+  `normalised_to_deg`, `rel_phase_deg`, `complex_rel_re/im`. No angle is invented.
+- **Native 3D.** `hw3d.js` renders role-based opaque surfaces (outer wall, horn, driver, port) with
+  Iso/Front/Side/Top, opacity presets, longest-real-edge and lambda(1 kHz) notes; the clearance chip
+  no longer covers the horn mouth. Still a rendering, not a mount: physical support is unmodeled.
+- **Workbench shell.** Case tab rail Overview | 3D / Geometry | Response | Directivity, with
+  provenance/workflow/packet/limitations collapsed into Details so geometry starts in the first
+  viewport. Compare leads with "what differs" before any ranking. The exact-asset deep link
+  (`?design=<hash>&run=<id>`) refuses an unknown hash instead of falling back to the newest mesh.
+- **Locked request builder.** `data_hw_stage.build_request` + `GET /api/hw/request-builder` build an
+  explicit request (frequencies, observations, mesh level, sources) and report coverage and missing
+  support; submit stays disabled and the server still refuses without decision 6. Example:
+  "exact_xo_hz 800 is not a requested frequency; nearest grid point 785.58 Hz (no point is inserted)".
+- **Fixed here:** the case workflow rung counted the v1 and v2 study reports for one case and quoted
+  the **v1** `best_point` (which v2 sets to null). `data_hw_assembly._study_reports` now keeps one
+  authoritative row per case, prefers `crossover_metrics_v2`, and names the superseded file. The rung
+  now reads "1 report(s); best point none with 930 DSP points".
+- Validation on this tree: focused HW/system batch green; `node tests/gui_hw_lifecycle.mjs` ok;
+  `node --check` on 7 static modules; `py_compile` on server/data_hw/data_hw_stage/data_hw_assembly;
+  **full suite `tools/agent/test_runner.py --full`: 7094 cases, 62 failed/errored, 39 skipped,
+  0 NEW failing IDs versus `runs/junit/final_2026-12-02.xml` (73 bad), 11 resolved, and 0 failures in
+  the touched areas** (`test_gui_hw*`, `test_calibration*`, `test_crossover*`). Browser: 10/10 page
+  loads at 1440/768/390 with no console errors and no horizontal scroll.
+- Known issue found while validating: the **Directivity tab takes ~25 s** to first paint (48 requests,
+  5 SVGs) — it is the slowest page in the tab and trips a `networkidle` wait. Not fixed here.
+- Not done: no solve, stage, mesh rebuild or GPU work. Favourites do not join to installed cases
+  (0 honest matches, empty state points at native Elites); the 37x7 contour interpolates for display
+  while the sampled points are also drawn; full 20 Hz-16 kHz installed verification is unavailable
+  (recorded grids stop at 2500 Hz).
+
+## 2026-12-02 - DI lane Session 1: M0 verified, DI0 contracts frozen, gate G0 passed
+
+- Design Intelligence Session 1 (M0 + DI0) complete at HEAD 0834d152. M0 was already published by the
+  documentation lane in that commit (nine-file package + spec + shared-doc lines verified in-tree); no
+  duplicate commit was made. DI0 ran exactly per `docs/plan/design_intelligence_2026-12-02/00_ORCHESTRATOR_RUNBOOK.md`
+  section 3: live meta on 8765 read-only (generation 20261202T041828Z-9eea76d0b9, curves_sha256=null),
+  V-01..V-24 recorded (20 PASS / 4 DIFF / 0 blocking FAIL) in
+  `docs/evidence/design_intelligence_2026-12-02/RUNLOG_DI0.md`, D-01..D-13 applied (D-08 changed by V-21).
+- Contracts frozen: `hornlab_search/design_intelligence/` `__init__` + `contracts` + 11 agent stubs with
+  the exact runbook signatures; 13 example DTOs in `tests/data/di/contract_examples/` (built by their own
+  builders); `tests/test_di_contracts.py` 35/35 green. G0 run: `pytest tests/test_di_contracts.py
+  tests/test_explorer.py` -> 129 passed, 0 failed (junitxml archived; Explorer count 94 = new baseline).
+- Pilot set: 14 real keys + 4 documented category gaps (no directional verify parent, no CAD/ported host,
+  no detached-lobe row, no launchpad sidecar in the live generation); raw response.npz sha256 recorded per
+  pilot because the generation predates curves_sha256 binding. Blind retrieval cases (20) written to
+  scratch/ and withheld. **Key owner gap (NOTES 2026-12-02 21:40):** `targets.scoring_view.build_scoring_view`
+  supports objective versions 1-9 only, so the historical goal is `unresolved` for the 664 v10/v11 runs
+  incl. FAV-001; DI applies the decision table (no new goal compiler) and asks the owner whether a scoring
+  lane will extend it. Literature index is STALE (consumed frozen; not rebuilt by DI).
+- CPU only. No GPU job, solve, mesh build, server restart or lock touch; the live horn6h night and the HW
+  lane's 42-line server.py hunk were recorded and left alone. Handoff:
+  `docs/handoffs/design_intelligence/HANDOFF_01_2026-12-02.md` (contains the complete Session 2 starter prompt).
+
+## 2026-12-03 - senior design intelligence and discovery-night documentation reconciliation
+
+- Owner requested documentation refresh and publication on the integration branch. Audited cf9c3405; git fetch origin hornfab-all-2026-11-18 reported 0 / 0 ahead/behind before changes. No staged files or changes to the five routing docs before this edit.
+- Published scope: two senior handoffs and the linked nine-file DI execution package, plus INDEX/CODE_MAP/ACTIVE_STATE/CONTINUITY/ISSUES. DI0-DI9 remain proposed; six-hour budget remains proposed; no jobs or code changes. Unrelated dirty GUI/favorites/tests, specialist draft, Home QD package and old queue YAMLs excluded.
+- Actual night_status --since-hours 12: lane gpu lock free; lane cpu lock free; no hornlab-search search process. Last queue log queue_hf16k_wp3_b1.log finished exit 0. Live Explorer meta: generation 20261202T041828Z-9eea76d0b9, curves_sha256=null, build_logic=null. New digest guard is committed but generation rebuild is still gated.
+- Latest recorded integrated result 6993 passed, 45 skipped, 5 failed, 0 errors, exit 1 (missing ribs under bayes-venv); no new suite run for this docs-only change, no main merge. patch_brief/brief_diff landed; launchpad override still open. Six specialists configured; fresh-backend delegation unverified. Details in the two reconciled documents.
+
+## 2026-12-03 - explorer thinking level raised to high; displayName guard hardened
+
+- `presets.opencode-go-max.explorer.variant` is now `high` (was `low`) in the repository config and the
+  umbrella mirror; the model chain is unchanged (`opencode-go/deepseek-v4.1-flash`, then
+  `opencode-go/glm-5.3-flash`). The variant is provider-side reasoning effort; it cannot be verified
+  without a model call, so this is a configuration change, not a measured quality claim.
+- `tools/agent/ping_agents.py` displayName guard now trims whitespace and drops a leading `@` before
+  comparing, matching the runtime's `normalizeAgentName`; a `displayName` that differs only by case or a
+  mention sigil is still caught. Settled tree: 15/15, `doctor` exit 0.
+- Note for the dropdown question: in this plugin version a custom agent is created with
+  `mode = "subagent"` unless the entry says otherwise (`dist/index.js` `applyAgentToDraft`), so the six
+  specialists are delegation targets (`@horn-acoustics`, orchestrator routing), not primary slots in the
+  agent picker. Their registry is built when the backend starts; the long-lived backend from 18:45 still
+  holds the pre-config roster, so a reload needs the backend process to end, not just the window.
 ## 2026-12-03 - README and GitHub Pages splash refreshed (docs only)
 
 - `README.md` rewritten for a mixed audience (applied math, sound-system design, parametric

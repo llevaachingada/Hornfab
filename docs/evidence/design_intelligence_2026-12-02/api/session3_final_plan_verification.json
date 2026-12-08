@@ -1,0 +1,12 @@
+{
+  "raw_equal": true,
+  "digest": "69325a6fee4bae1913830bf611f7a6b8f6100e1b1d4d421db97eaba2172ff0e6",
+  "recorded": "69325a6fee4bae1913830bf611f7a6b8f6100e1b1d4d421db97eaba2172ff0e6",
+  "approval": {
+    "required": "owner",
+    "granted": false
+  },
+  "launch": "never_from_this_object",
+  "jobs_before_sha256": "640f0b068797c2afc124c24a1178a77220cce2463fdfee4fc866f4ae24d43720",
+  "jobs_after_sha256": "640f0b068797c2afc124c24a1178a77220cce2463fdfee4fc866f4ae24d43720"
+}

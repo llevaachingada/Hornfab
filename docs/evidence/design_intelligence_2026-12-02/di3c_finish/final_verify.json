@@ -1,0 +1,27 @@
+{
+  "authority_entries": {
+    "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a": {
+      "status": "refused",
+      "code_matches": false
+    },
+    "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6": {
+      "status": "ok",
+      "code_matches": true
+    },
+    "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339": {
+      "status": "ok",
+      "code_matches": true
+    },
+    "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0": {
+      "status": "ok",
+      "code_matches": true
+    }
+  },
+  "authority_digest_verified": true,
+  "source_sha256": "0e42d65ec24d3d710b5be2750e590cb6be044a74972dd989e9dbc320a03acad0",
+  "same_scope": true,
+  "jobs_equal": true,
+  "git_head": "755f4706d48c6a25d686e31754eeb8bf6f8f0352",
+  "staged_paths": [],
+  "tracked_run_status": []
+}

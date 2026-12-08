@@ -1,0 +1,87 @@
+{
+  "steps": [
+    {
+      "name": "chart",
+      "role": "img",
+      "label": "beam width versus frequency with the goal corridor shaded; the band of \"Horizontal coverage narrower than target, 782–896 Hz\" is marked",
+      "viewBox": "0 0 680 280"
+    },
+    {
+      "name": "arrow",
+      "tag": "BUTTON",
+      "text": "History",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "history selected",
+      "selected": "true",
+      "focus": {
+        "tag": "H3",
+        "text": "History",
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "visible": true,
+        "focused": true
+      }
+    },
+    {
+      "name": "improve selected",
+      "selected": "true",
+      "focus": {
+        "tag": "H3",
+        "text": "Improve",
+        "outline": "auto",
+        "outlineWidth": "1px",
+        "visible": true,
+        "focused": true
+      }
+    },
+    {
+      "name": "finding keyboard",
+      "tag": "DIV",
+      "text": "◆ Observed in the simulation Horizontal coverage narrower than target, 782–896 H",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "hypothesis expanded",
+      "expanded": "true",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "Possible causes",
+        "outline": "solid",
+        "outlineWidth": "2px",
+        "visible": true,
+        "focused": true
+      }
+    },
+    {
+      "name": "precedents via keyboard",
+      "tag": "BUTTON",
+      "text": "Earlier experiments (10)",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "plan via keyboard",
+      "tag": "BUTTON",
+      "text": "Draft experiment plan",
+      "outline": "solid",
+      "outlineWidth": "2px",
+      "visible": true,
+      "focused": true
+    },
+    {
+      "name": "back/forward",
+      "restored": true
+    }
+  ],
+  "errors": []
+}

@@ -14,6 +14,14 @@
 // a validated CalibrationRecord (`admission.admitted`), and it is labelled with the record's
 // quality, observed band, distance, model and numerical uncertainty. Editing the bounded DSP
 // re-posts the same record; the server recomputes on the CPU and never starts a solver.
+//
+// Native redesign §4 / correction §3C: the raw per-channel curves and a RAW / stored-record
+// picker paint first, so the page is useful on load instead of a refusal screen. Sample support
+// (count, band, maximum adjacent spacing) and the RAW plotted peak-to-peak are shown before any
+// masked/diagnostic number; no "optimum", "pass" or "measured" wording is applied to a synthetic
+// or sparse result. When the run carries a polar observation domain, compact H/V cuts come from
+// the existing /api/hw/basis payload (angles_deg + rel_db, signed angles, stored sample markers);
+// no angle is invented and no full-sphere map is drawn.
 
 import { chart, niceTicks, css, NS } from "./charts.js";
 import { tip } from "./glossary.js";
@@ -163,6 +171,34 @@ function channelLabel(c) {
   return CHANNEL_NAME[c.channel] || String(c.channel || "channel");
 }
 
+// ── data quality / scenario helpers (format only; every value is the API's) ──
+
+/** Sample support of the plotted grid: count, band and the largest adjacent frequency ratio. */
+function sampleSupport(freqs) {
+  const f = (Array.isArray(freqs) ? freqs : []).filter(isFiniteNum).map(Number)
+    .sort((a, b) => a - b);
+  let maxRatio = null;
+  for (let i = 1; i < f.length; i += 1) {
+    if (!(f[i - 1] > 0)) continue;
+    const r = f[i] / f[i - 1];
+    if (maxRatio == null || r > maxRatio) maxRatio = r;
+  }
+  return { n: f.length, lo: f.length ? f[0] : null, hi: f.length ? f[f.length - 1] : null, maxRatio };
+}
+
+/** Peak-to-peak of one plotted curve, over its own finite samples. Raw: no masking is applied. */
+function peakToPeakDb(values) {
+  const v = (Array.isArray(values) ? values : []).filter(isFiniteNum).map(Number);
+  if (v.length < 2) return null;
+  return Math.max(...v) - Math.min(...v);
+}
+
+const signed = (v, d = 2, unit = "") =>
+  !isFiniteNum(v) ? "—" : `${Number(v) > 0 ? "+" : ""}${Number(v).toFixed(d)}${unit}`;
+
+/** Path length of a relative delay in air at 343 m/s (display conversion only). */
+const delayMm = ms => !isFiniteNum(ms) ? null : Math.abs(Number(ms)) * 343;
+
 function splChartOpts(c, freqs) {
   const vals = Array.isArray(c.spl_db) ? c.spl_db : [];
   const pts = freqs.map((f, i) => [f, vals[i] == null || !isFinite(vals[i]) ? null : vals[i]]);
@@ -257,6 +293,10 @@ export async function viewHwDsp(root, exp, caseName, query = "") {
     defaults: null,
     record: null,
     seq: 0,
+    polarDomains: null,
+    cuts: null,
+    cutFreq: null,
+    cutsBusy: false,
     exp, caseName, key, route,
   };
   skel(root, "Loading the crossover preview");
@@ -455,6 +495,11 @@ function renderView(root, state, r, notice) {
           ? `Every control is bounded by those ranges and validated again on the server.`
           : `Every control is disabled: editing needs a validated CalibrationRecord
              (${tip("calibration_policy", "calibration policy")}, risk ${esc(risk)}).`}</p>
+      ${pointSummaryHtml(d)}
+      <p class="hint" role="status">Same physical identity: case <code>${esc(key)}</code>${
+        r && r.probe_id ? ` · probe <code>${esc(r.probe_id)}</code>` : ""}${
+        r && r.distance_m != null ? ` · ${num(r.distance_m, 2)} m` : ""}. Changing DSP re-posts these
+        stored complex fields; it never re-meshes, re-solves or changes the geometry.</p>
       <form id="hwd-form" class="form-grid">
         <label for="hwd-type">Crossover type</label>
         <div><select id="hwd-type" name="crossover_type"${disabledAttr()}>${typeOpts}</select></div>
@@ -525,8 +570,98 @@ function renderView(root, state, r, notice) {
     </section>`;
   }
 
-  function phaseToggleHtml() {
-    return `<section class="card stack" style="gap:8px">
+  // ── scenario bar: RAW per-channel basis or one stored record, above the charts ──
+  function scenarioBarHtml(cat, lab, adm) {
+    const records = cat && Array.isArray(cat.records) ? cat.records : [];
+    const admittedRows = records.filter(x => x.admitted);
+    const current = state.calibrationId || "";
+    const currentOpt = current && !admittedRows.some(x => String(x.calibration_id) === String(current))
+      ? `<option value="${esc(current)}" selected>scenario · ${esc(current)}</option>` : "";
+    const opts = [
+      `<option value=""${current ? "" : " selected"}>RAW · per-channel basis (never summed)</option>`,
+      currentOpt,
+      ...admittedRows.map(x => {
+        const band = Array.isArray(x.validity_band_hz)
+          ? ` · ${num(x.validity_band_hz[0], 1)}–${num(x.validity_band_hz[1], 1)} Hz` : "";
+        return `<option value="${esc(x.calibration_id)}"${String(x.calibration_id) === String(current) ? " selected" : ""}>`
+          + `scenario · ${esc(x.calibration_id)} · ${esc(x.quality || "?")} · ${esc(x.kind || "?")}${esc(band)}</option>`;
+      }),
+    ].join("");
+    const stateText = adm && adm.admitted
+      ? `Scenario applied: ${esc((lab || {}).calibration_quality || "record")}${Array.isArray((lab || {}).observed_band_hz)
+        ? ` · ${num(lab.observed_band_hz[0], 1)}–${num(lab.observed_band_hz[1], 1)} Hz` : ""}. The two channels share one declared basis; the sum is a model under that record's assumptions.`
+      : admittedRows.length
+        ? "RAW: separate per-input bases, never summed. Pick a stored scenario only if you want one declared basis."
+        : "RAW: separate per-input bases, never summed; no stored record applies to this case. Per-channel curves remain fully usable.";
+    return `<section class="card stack" style="gap:8px" id="hwd-scenario-card">
+      <div class="fig-head"><h3 style="margin:0;font-size:1rem">Scenario</h3>
+        <span class="pill ${adm && adm.admitted ? "good" : "warn"}">${adm && adm.admitted ? "scenario applied" : "RAW"}</span>
+        <span class="pill">${esc(admittedRows.length)} stored record(s) apply</span></div>
+      <div class="form-grid">
+        <label for="hwd-scenario">Basis</label>
+        <div>
+          <select id="hwd-scenario">${opts}</select>
+          <span class="hint" role="status">Nothing is applied silently.</span>
+        </div>
+      </div>
+      <p class="hint" role="status">${stateText}</p>
+    </section>`;
+  }
+
+  // ── sample support + RAW ripple first, masked/diagnostic second ──
+  function dataQualityHtml(list, gridFreqs, lab) {
+    const sup = sampleSupport(gridFreqs);
+    if (!sup.n) return "";
+    const rows = list.map(c => `<tr>
+      <td>${esc(channelLabel(c))}</td>
+      <td class="n">${esc(c.per_input || "—")}</td>
+      <td class="n">${esc((Array.isArray(c.spl_db) ? c.spl_db : []).filter(isFiniteNum).length)}</td>
+      <td class="n">${isFiniteNum(peakToPeakDb(c.spl_db)) ? `${num(peakToPeakDb(c.spl_db), 2)} dB` : "—"}</td>
+    </tr>`).join("");
+    const br = lab && lab.band_restriction ? lab.band_restriction : null;
+    const sparse = sup.n <= 3;
+    return `<section class="card stack" style="gap:8px" id="hwd-quality">
+      <div class="fig-head"><h3 style="margin:0;font-size:1rem">Data quality</h3>
+        <span class="pill ${sparse ? "warn" : ""}">${esc(sup.n)} sample${sup.n === 1 ? "" : "s"}</span>
+        ${sup.maxRatio != null ? `<span class="pill" title="Largest ratio between adjacent stored samples; nothing is interpolated">max spacing ${esc(sup.maxRatio.toFixed(2))}×</span>` : ""}</div>
+      <p class="hint" role="status">Band ${num(sup.lo, 1)}–${num(sup.hi, 1)} Hz · ${esc(sup.n)} stored
+        sample${sup.n === 1 ? "" : "s"}${sup.maxRatio != null ? ` · largest adjacent spacing ${esc(sup.maxRatio.toFixed(2))}×` : ""}.
+        ${sparse ? `<b>Sparse:</b> ${esc(sup.n)} points cannot support a crossover verdict; no admissible
+          point is claimed from this grid.` : ""}</p>
+      <div class="tbl-wrap"><table class="hwd-table">
+        <thead><tr><th>channel</th><th class="n">reference</th><th class="n">samples</th>
+          <th class="n">RAW plotted peak-to-peak</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <p class="hint">Raw is primary: the peak-to-peak above is taken from the plotted stored samples and
+        no null is masked. ${br
+          ? `Diagnostic (secondary): the record's declared band drops
+             ${esc((br.dropped_frequencies_hz || []).length)} stored sample(s)
+             (${(br.dropped_frequencies_hz || []).map(f => num(f, 1)).join(", ") || "none"}); nothing is
+             interpolated to widen the band.`
+          : `This preview payload carries no masked metric, so none is shown — a masked value never
+             replaces the raw spread.`}</p>
+    </section>`;
+  }
+
+  // ── the DSP point itself, with signs spelled out (the form keeps the raw numbers) ──
+  function pointSummaryHtml(d) {
+    const p = (d && d.point) || null;
+    if (!p) return "";
+    const pol = Number(p.polarity_woofer) === -1 ? "inverted (−1)" : "normal (+1)";
+    const dm = delayMm(p.relative_delay_ms);
+    const peq = Array.isArray(p.peq_bands_woofer) ? p.peq_bands_woofer.length : 0;
+    const maxPeq = Number((d.ranges || {}).peq_max_bands);
+    return `<p class="hint" role="status" data-hwd-point-summary>
+      Woofer gain <b>${esc(signed(p.gain_db_woofer, 2, " dB"))}</b> ·
+      horn gain <b>${esc(signed(p.gain_db_horn, 2, " dB"))}</b> ·
+      horn delay <b>${esc(signed(p.relative_delay_ms, 2, " ms"))}</b>${
+        dm == null ? "" : ` (≈ ${num(dm, 0)} mm path in air at 343 m/s, sign as entered)`} ·
+      woofer polarity <b>${esc(pol)}</b> ·
+      crossover <b>${esc(p.crossover_type || "—")}</b> @ ${num(p.xo_hz, 0)} Hz ·
+      PEQ ${esc(peq)}${isFinite(maxPeq) ? ` of ${esc(maxPeq)}` : ""} band${peq === 1 ? "" : "s"}.</p>`;
+  }
+
+  function phaseToggleHtml() {    return `<section class="card stack" style="gap:8px">
       <div class="hwd-phase-row">
         <span class="form-label">Phase display</span>
         <div class="btn-row" role="group" aria-label="Phase display">
@@ -535,10 +670,8 @@ function renderView(root, state, r, notice) {
           <button type="button" class="btn btn-sm" data-phase="unwrapped"
             aria-pressed="${state.phase === "unwrapped"}">Unwrapped</button>
         </div>
-        <span class="hint" role="status">Applies to every phase chart; the SPL charts do not change.</span>
+        <span class="hint" role="status">Applies to every phase chart only.</span>
       </div>
-      <p class="hint" role="status">The woofer and horn charts have independent axes. Their dB
-        values use different per-input references and are never summed.</p>
     </section>`;
   }
 
@@ -726,20 +859,13 @@ function renderView(root, state, r, notice) {
       id: key,
       pills,
     })}
-    <p class="lede" style="max-width:82ch;margin:0">Per-channel filtered curves from the validated
-      analog-prototype filter bank. The woofer (Pa per 2.83 V) and the horn (Pa per 1 m/s) sit on
-      their own axes unless a validated ${tip("calibration_policy", "calibration record")} puts them
-      in one basis.</p>
-    <p class="hint" role="status"><b>Mode: ${admitted
+    ${scenarioBarHtml(state.catalogue, labels, admission)}
+    <p class="hint" role="status" style="margin:0"><b>Mode: ${admitted
       ? esc((labels || {}).calibration_quality ? `calibrated scenario (${(labels || {}).calibration_quality})` : "calibrated scenario")
       : "RAW — mixed per-input basis"}</b>. ${
       admitted
-        ? "Both branches share one declared basis; the sum is a model under that record's assumptions, not a measurement."
-        : "The two branches are never summed here. Filtered branches and the filter design are still inspectable; choosing a stored record on this page puts them in one basis."}</p>
-    <div class="btn-row">
-      <a class="btn btn-sm" href="${caseHref(key)}">← Back to the case</a>
-      <span class="hint" role="status">Story step 7 · read the results.</span>
-    </div>
+        ? "One declared basis; the sum is a model, not a measurement."
+        : "Woofer Pa/2.83 V and horn Pa/(1 m/s) keep separate axes; never summed without a validated record."}</p>
     ${notice ? `<div class="alert info" role="status">${esc(notice)}</div>` : ""}
     ${r && r.probe_id ? `<p class="hint" role="status">Probe <code>${esc(r.probe_id)}</code>${
       r.distance_m != null ? ` · ${num(r.distance_m, 2)} m` : ""}${
@@ -755,7 +881,9 @@ function renderView(root, state, r, notice) {
       : `<section class="card"><h3>Per-channel filtered curves</h3>
          <div class="alert warn" role="status">No per-channel curves were returned for this case. The
            verdicts below are the server's.</div></section>`}
+    ${channels.length ? dataQualityHtml(channels, freqs, labels) : ""}
     ${totalHtml(total, labels)}
+    <section class="stack" id="hwd-cuts" hidden></section>
     ${calibrationHtml(state.catalogue, labels, admission)}
     ${dsp ? controlsHtml(dsp)
       : `<div class="alert warn" role="status">The payload carries no DSP point/ranges, so the controls
@@ -795,27 +923,33 @@ function renderView(root, state, r, notice) {
     drawCharts();
   }));
 
+  // One selection path for both the compact scenario bar and the full record card.
+  const selectRecord = async (id, sel) => {
+    state.calibrationId = id || null;
+    state.record = null;
+    setCalParam(state, id);
+    if (sel) sel.disabled = true;
+    try {
+      const out = await loadPreview(state, editable ? currentPoint(root) : null, id
+        ? `Scenario ${id} selected: the server re-validated it for this case and domain.`
+        : "Scenario cleared: only the RAW per-channel curves; nothing is summed.");
+      if (!out || !root.isConnected) return;
+      renderView(root, state, out.next, out.notice);
+    } catch (e) {
+      if (!root.isConnected) return;
+      if (sel) sel.disabled = false;
+      const card = root.querySelector("#hwd-calibration");
+      if (card) card.insertAdjacentHTML("beforeend", errBanner(e.message));
+    }
+  };
+
   const calSel = root.querySelector("#hwd-cal");
   if (calSel) {
-    calSel.addEventListener("change", async () => {
-      const id = calSel.value || null;
-      state.calibrationId = id;
-      state.record = null;
-      setCalParam(state, id);
-      calSel.disabled = true;
-      try {
-        const out = await loadPreview(state, editable ? currentPoint(root) : null, id
-          ? `Calibration ${id} selected: the server re-validated it for this case and domain.`
-          : "Calibration cleared: only per-channel curves, the sum is locked.");
-        if (!out || !root.isConnected) return;
-        renderView(root, state, out.next, out.notice);
-      } catch (e) {
-        if (!root.isConnected) return;
-        calSel.disabled = false;
-        const card = root.querySelector("#hwd-calibration");
-        if (card) card.insertAdjacentHTML("beforeend", errBanner(e.message));
-      }
-    });
+    calSel.addEventListener("change", () => selectRecord(calSel.value || null, calSel));
+  }
+  const scenarioSel = root.querySelector("#hwd-scenario");
+  if (scenarioSel) {
+    scenarioSel.addEventListener("change", () => selectRecord(scenarioSel.value || null, scenarioSel));
   }
 
   const presetPick = root.querySelector("#hwd-preset-pick");
@@ -870,7 +1004,138 @@ function renderView(root, state, r, notice) {
     });
   }
 
+  // ── H/V cuts from real polar domains (read-only; no angle is invented) ──
+  function cutPlane(d) {
+    const s = String((d && d.plane) || "").trim().toLowerCase();
+    if (s === "h" || s.startsWith("hor")) return "H";
+    if (s === "v" || s.startsWith("ver")) return "V";
+    return null;
+  }
+
+  const cutFreqIndex = (freqs, want) => {
+    let idx = Math.max(0, freqs.length >> 1);
+    for (let i = 0; i < freqs.length; i += 1) {
+      if (Math.abs(freqs[i] - want) < 1e-6) return i;
+    }
+    return idx;
+  };
+
+  function drawCuts() {
+    const host = root.querySelector("#hwd-cuts");
+    if (!host) return;
+    const cuts = state.cuts || [];
+    if (!cuts.length) { host.hidden = true; return; }
+    const freqs = cuts[0].freqs;
+    const xo = dsp && dsp.point ? Number(dsp.point.xo_hz) : NaN;
+    if (state.cutFreq == null || !freqs.some(f => Math.abs(f - state.cutFreq) < 1e-6)) {
+      let idx = freqs.length >> 1;
+      if (isFiniteNum(xo)) {
+        let best = Infinity;
+        freqs.forEach((f, i) => { const gap = Math.abs(f - xo); if (gap < best) { best = gap; idx = i; } });
+      }
+      state.cutFreq = freqs[idx];
+    }
+    host.hidden = false;
+    host.innerHTML = `<section class="card stack" style="gap:10px">
+      <div class="fig-head"><h3 style="margin:0;font-size:1rem">H / V cuts</h3>
+        <span class="pill">${esc(cuts.length)} polar domain${cuts.length === 1 ? "" : "s"}</span>
+        <label class="form-label" for="hwd-cut-freq">at</label>
+        <select id="hwd-cut-freq" aria-label="Cut frequency">${freqs.map(f =>
+          `<option value="${f}"${Math.abs(f - state.cutFreq) < 1e-6 ? " selected" : ""}>${num(f, 1)} Hz</option>`).join("")}</select></div>
+      <p class="hint" role="status">Level relative to each channel's own 0° sample at this frequency.
+        Signed angles are the stored observation angles; the markers are the stored samples and the
+        line only connects them. No angle is invented, nothing is mirrored and no full-sphere map is
+        drawn.</p>
+      <div class="grid2" id="hwd-cut-grid"></div>
+    </section>`;
+    const grid = host.querySelector("#hwd-cut-grid");
+    for (const c of cuts) {
+      const idx = cutFreqIndex(c.freqs, state.cutFreq);
+      const row = Array.isArray(c.rows[idx]) ? c.rows[idx] : [];
+      const vals = c.angles.map((a, i) => isFiniteNum(row[i]) ? Math.max(-40, Number(row[i])) : null);
+      const finite = vals.filter(v => v != null);
+      if (finite.length < 2) continue;
+      const cell = document.createElement("div");
+      cell.className = "hwd-chart";
+      cell.innerHTML = `<div class="fig-head"><h3>${esc(c.plane || "cut")} · ${esc(c.domain)}</h3>
+        <span class="muted">${esc(c.perInput || "—")}${c.distance != null ? ` · ${num(c.distance, 2)} m` : ""}</span></div>`;
+      const svg = document.createElementNS(NS, "svg");
+      svg.style.width = "100%";
+      cell.appendChild(svg);
+      grid.appendChild(cell);
+      const lo = Math.floor(Math.min(-6, ...finite) / 6) * 6;
+      chart(svg, {
+        H: 200, xlog: false,
+        xlim: [c.angles[0], c.angles[c.angles.length - 1]],
+        ylim: [lo, 0], yticks: niceTicks(lo, 0, 4),
+        xlabel: "signed angle (deg)", ylabel: "dB re own 0°",
+        series: [{ pts: c.angles.map((a, i) => [a, vals[i]]), color: css("--best"), w: 1.8 }],
+        hlines: [{ y: -6, color: css("--rule"), dash: true }],
+        markers: true,
+        ariaLabel: `${c.plane || c.domain} level relative to on-axis at ${num(state.cutFreq, 1)} Hz; stored sample angles only.`,
+      });
+    }
+    const sel = host.querySelector("#hwd-cut-freq");
+    if (sel) sel.addEventListener("change", () => {
+      const v = Number(sel.value);
+      if (!isFiniteNum(v)) return;
+      state.cutFreq = v;
+      drawCuts();
+    });
+  }
+
+  async function ensureCuts() {
+    if (state.cutsBusy) return;
+    const host = root.querySelector("#hwd-cuts");
+    if (!host) return;
+    state.cutsBusy = true;
+    try {
+      if (!state.polarDomains) {
+        let cd = null;
+        try { cd = await apiGet(`/api/hw/case/${encKey(state.key)}`); } catch { cd = null; }
+        if (!root.isConnected) return;
+        const domains = cd && cd.run && Array.isArray(cd.run.domains) ? cd.run.domains : [];
+        state.polarDomains = domains.filter(d => d && d.kind === "polar_observation" && d.id);
+      }
+      if (!state.polarDomains.length) { host.hidden = true; return; }
+      if (!state.cuts) {
+        const chosen = [], seen = new Set();
+        for (const want of ["H", "V"]) {
+          const d = state.polarDomains.find(x => cutPlane(x) === want);
+          if (d && !seen.has(d.id)) { seen.add(d.id); chosen.push(d); }
+        }
+        for (const d of state.polarDomains) {
+          if (chosen.length >= 2) break;
+          if (!seen.has(d.id)) { seen.add(d.id); chosen.push(d); }
+        }
+        const cuts = [];
+        for (const d of chosen) {
+          let b = null;
+          try { b = await apiGet(`/api/hw/basis/${encKey(state.key)}?domain=${encodeURIComponent(d.id)}`); }
+          catch { continue; }
+          if (!root.isConnected) return;
+          const angles = Array.isArray(b && b.angles_deg) ? b.angles_deg : null;
+          const freqsB = Array.isArray(b && b.frequencies_hz) ? b.frequencies_hz : null;
+          if (!angles || angles.length < 2 || angles.some(a => !isFiniteNum(a))) continue;
+          if (!freqsB || !freqsB.length) continue;
+          if (Math.max(...angles) <= Math.min(...angles)) continue;
+          const ex = (Array.isArray(b.excitations) ? b.excitations : []).find(e =>
+            e && Array.isArray(e.rel_db) && e.rel_db.length === freqsB.length &&
+            e.rel_db.every(r2 => Array.isArray(r2) && r2.length === angles.length));
+          if (!ex) continue;
+          cuts.push({ domain: d.id, plane: cutPlane(d), angles, freqs: freqsB, rows: ex.rel_db,
+                      perInput: ex.per_input || null, distance: b.distance_m });
+        }
+        state.cuts = cuts;
+      }
+      drawCuts();
+    } finally {
+      state.cutsBusy = false;
+    }
+  }
+
   drawCharts();
+  ensureCuts().catch(() => { /* no polar domain / no angles is a normal state */ });
 }
 
 // ── verdicts / locked sum / captions (payload text, verbatim) ───────────────
@@ -888,7 +1153,7 @@ function verdictsHtml(verdicts) {
       <thead><tr><th>Check</th><th>Verdict</th><th>Detail</th></tr></thead>
       <tbody>${rows.map(v => `<tr>
         <td><code>${esc(v.check)}</code></td>
-        <td><span class="pill ${v.ok ? "good" : "bad"}">${v.ok ? "pass" : "refused"}</span></td>
+        <td><span class="pill ${v.ok ? "good" : "bad"}">${v.ok ? "ok" : "refused"}</span></td>
         <td>${esc(v.detail)}</td>
       </tr>`).join("")}</tbody></table></div>
   </section>`;

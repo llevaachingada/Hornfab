@@ -1,0 +1,420 @@
+{
+  "matrix": [
+    {
+      "width": 390,
+      "theme": "light",
+      "category": 1,
+      "tab": "improve",
+      "ms": 8259,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "category": 1,
+      "tab": "history",
+      "ms": 209,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "category": 6,
+      "tab": "improve",
+      "ms": 203,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "category": 6,
+      "tab": "history",
+      "ms": 202,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "category": 13,
+      "tab": "improve",
+      "ms": 2378,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "category": 13,
+      "tab": "history",
+      "ms": 311,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "category": 1,
+      "tab": "improve",
+      "ms": 7705,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "category": 1,
+      "tab": "history",
+      "ms": 318,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "category": 6,
+      "tab": "improve",
+      "ms": 211,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "category": 6,
+      "tab": "history",
+      "ms": 203,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "category": 13,
+      "tab": "improve",
+      "ms": 1874,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "category": 13,
+      "tab": "history",
+      "ms": 215,
+      "scroll": 390,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "category": 1,
+      "tab": "improve",
+      "ms": 8535,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "category": 1,
+      "tab": "history",
+      "ms": 212,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "category": 6,
+      "tab": "improve",
+      "ms": 200,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "category": 6,
+      "tab": "history",
+      "ms": 216,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "category": 13,
+      "tab": "improve",
+      "ms": 2371,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "category": 13,
+      "tab": "history",
+      "ms": 201,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "category": 1,
+      "tab": "improve",
+      "ms": 7257,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "category": 1,
+      "tab": "history",
+      "ms": 206,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "category": 6,
+      "tab": "improve",
+      "ms": 204,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "category": 6,
+      "tab": "history",
+      "ms": 200,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "category": 13,
+      "tab": "improve",
+      "ms": 1912,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "category": 13,
+      "tab": "history",
+      "ms": 318,
+      "scroll": 1440,
+      "charts": [],
+      "errors": [],
+      "ok": true
+    }
+  ],
+  "pilots": [
+    {
+      "category": 1,
+      "key": "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0",
+      "ms": 3056,
+      "summary": "?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 2,
+      "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+      "ms": 326,
+      "summary": "?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 3,
+      "key": "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339",
+      "ms": 318,
+      "summary": "?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 4,
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+      "ms": 320,
+      "summary": "?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 4,
+      "key": "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7",
+      "ms": 323,
+      "summary": "?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 4,
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c",
+      "ms": 325,
+      "summary": "?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 6,
+      "key": "runs/20261129T003650Z-sculpt-relief/designs/483d32688c2f",
+      "ms": 325,
+      "summary": "?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 7,
+      "key": "runs/20261116T161157Z-turbo-0c9805/designs/00826f071b24",
+      "ms": 840,
+      "summary": "○\nNothing we could check shows a problem\n○ 3 not seen\n? 2 not enough data\n· 9 of 12 checks ran\n\nNothing we could check shows a problem against this goal. This is not a certificate: 9 of 12 checks ran.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory\n\nWhat was checked (12)",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 8,
+      "key": "runs/20261022T223132Z-screen-ad2b6d/designs/0248b4e07553",
+      "ms": 2367,
+      "summary": "◆\nFindings present\n◆ 2 observed\n○ 2 not seen\n? 2 not enough data\n· 9 of 12 checks ran\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 2 m; not far-field validated · Evidence search: advisory\n\nWhat was checked (12)",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 9,
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b",
+      "ms": 1861,
+      "summary": "○\nNothing we could check shows a problem\n○ 3 not seen\n? 2 not enough data\n· 9 of 12 checks ran\n\nNothing we could check shows a problem against this goal. This is not a certificate: 9 of 12 checks ran.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 2 m; not far-field validated · Evidence search: advisory\n\nWhat was checked (12)",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 10,
+      "key": "runs/20261114T102034Z-bo-3e3fa8/designs/29ebfa225ea2",
+      "ms": 845,
+      "summary": "○\nNothing we could check shows a problem\n○ 3 not seen\n? 2 not enough data\n· 9 of 12 checks ran\n\nNothing we could check shows a problem against this goal. This is not a certificate: 9 of 12 checks ran.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 10 m; not far-field validated · same physical id with different stored curves: solver versions differ · Evidence search: advisory\n\nWhat was checked (12)",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 13,
+      "key": "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a",
+      "ms": 2888,
+      "summary": "◆\nFindings present\n◆ 2 observed\n○ 1 not seen\n? 2 not enough data\n· 8 of 12 checks ran\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 2 m; not far-field validated · Evidence search: advisory\n\nWhat was checked (12)",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 14,
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/bf573c342187",
+      "ms": 3934,
+      "summary": "◆\nFindings present\n◆ 4 observed\n○ 1 not seen\n? 2 not enough data\n· 9 of 12 checks ran\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 2 m; not far-field validated · Evidence search: advisory\n\nWhat was checked (12)",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    },
+    {
+      "category": 15,
+      "key": "runs/ath_reference_2026-12-01/D254_A01_488_shell/designs/7cde3f089975",
+      "ms": 207,
+      "summary": "?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 2 m; not far-field validated · Evidence search: advisory",
+      "correctHorn": true,
+      "errors": [],
+      "ok": true
+    }
+  ],
+  "interaction": {
+    "mobilePlan": {
+      "scroll": 390,
+      "width": 390,
+      "theme": "dark",
+      "charts": []
+    },
+    "arrow": "History",
+    "switched": "false",
+    "focus": {
+      "tag": "DIV",
+      "outline": "solid"
+    },
+    "back": "true",
+    "forward": true,
+    "race": true,
+    "errors": []
+  },
+  "screens": [
+    "10_improve_390_light",
+    "11_plan_390_dark",
+    "12_improve_1440_dark",
+    "14_race_1440_light"
+  ]
+}

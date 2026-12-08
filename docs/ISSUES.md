@@ -1,5 +1,173 @@
 # ISSUES
 
+## 2026-12-08 - Design Intelligence preview release and collaborator handoff
+
+- DONE: live knob doses, experiment save, Launchpad `brief_override` (closes the 2026-12-02 patched-brief seam items),
+  dose rounding, the CI failures of run 47012788098, and the Explorer data bundle tool.
+- DONE: `verify` accepts `--size-policy-exception` (verify never enforced the policy). `queue.ps1` and the night
+  wrappers default `HORNLAB_GPU_LOCK` to `refuse`; an explicit value still wins.
+- OPEN: resumed-run count mismatch (108 valid reported against 120 ndjson rows, `strict_draw_cap`). Not diagnosed.
+- SUPERSEDED: every DI latency item below. The owner waived speed as a gate on 2026-12-08.
+- OPEN (owner): where to host the Explorer data bundle; GitHub invite for the collaborator; draft PRs 75, 77, 78, 79.
+- OPEN (DI): no reviewed controlled pairs, retrieval recall 0.17 against 0.80, no runnable remesh-noise arm.
+- Ordered backlog: [NEXT_DEV_PRIORITIES](NEXT_DEV_PRIORITIES.md).
+
+## 2026-12-03 (late) - Design Intelligence DI3b partial checkpoint (G3 NOT PASSED)
+
+- DONE: live Improve/History tabs and selection-goal archive workflow; byte-preserving plan export, same-panel request guard and single fresh report in precedents. Targeted tests 460/460; 14 pilots and 24 automated viewport/theme route checks. [HANDOFF_03](handoffs/design_intelligence/HANDOFF_03_2026-12-03.md).
+- OPEN (scoring lane): canonical `targets/scoring_view.py` does not reconstruct v10/v11; use existing versioned scorer semantics and test real archived v11 goals, no new parser, no invented tolerance. [DI spec](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md).
+- OPEN (DI Agent B / owner): reviewed matched-control P1 evidence and brief identity for P2/P3. Bounded 19-run census has L5=0, L6=0; full-fleet CPU window not authorized. Do not train delta/forward models in this scope.
+- OPEN (DI parent + research owner): fresh Improve, precedents, plan over latency budgets; design revision-keyed or request-scoped research retrieval, preserve exact evidence freshness. Blind retrieval below floor, advisory only; new held-out cases required before promotion.
+- OPEN (GUI / parent): exact `browser_check.py` cannot run under pinned venv (Playwright absent); complete manual keyboard/focus/close and review screenshots; negative controlled precedent unavailable. G3 not claimed; DI4/DI5 held. See [evidence](evidence/design_intelligence_2026-12-02/README.md).
+
+## 2026-12-03 (late) - FAV008 v3 low-side arm null; tooling items from the continuation
+
+- DONE: `fav008_roll_v3_family` registered (bounds rho_v [6,28], join_h [150,215]; v1/v2 unchanged);
+  v1=v2=v3 parity; 16 tests passed; single bounded arm `fav008_v3_low_side` (60 valid, 2566 s) no
+  gain, best = seed 3.61756, no design below 13.2 mm rho_v. The earlier "binding low-side rho_v wall"
+  reading is superseded (see N9 -> N10).
+- OPEN: `fav008_roll_v1` has no FAMILY_LAWS card and KH-033 carries no knob-range table; `g_rho_v_mm`
+  floor is only the shared `2t+2 = 8 mm` self-approach rule + `lame_shell` sampled checks, with shell
+  `global_self_intersection` NOT_CHECKED - owner/science lane to confirm any manufacturing floor.
+- OPEN (from NOTES_FOR_SENIOR 2026-12-03): `verify` rejects `--size-policy-exception`; resumed-run
+  `strict_draw_cap` 108-vs-120-row accounting; `HORNLAB_GPU_LOCK=refuse` not exported by the night
+  infrastructure (ran at `warn`). No GPU solve ran concurrently in either case.
+- OPEN (unchanged): Home12/Home10 QD pilot HELD; BoTorch/TuRBO closed; paused BO night not released.
+## 2026-12-03 - Six-hour campaign: FAV008 bound wall resolved, three tool items open
+
+- DONE: FAV008's 4.5536 was a search-domain artefact, not an acoustic limit. `fav008_roll_v2_family`
+  (registered, kernel untouched, not BO-admitted) reproduced the v1 optimum (4.5535695 at the 0.40
+  wall) and reached 3.6176 with the caps at .62/.62/.55; verified design `099892745abd`
+  (494x390x284 mm, in box) re-solves at verify fidelity. R-OSSE width-only 371->400 -> 5.6737 under
+  the strict hconst brief with the 1.26-1.6 kHz narrowing unchanged; RX V5 -> 9.3037 via the V-relief
+  shoulder. Evidence `docs/evidence/sixh_night_2026-12-02/README.md`.
+- OPEN (owning lanes, recorded not fixed): `verify` rejects `--size-policy-exception` while
+  `run`/`search` accept it (night job failed exit 2 in 1.7 s, no solve lost); resumed search reported
+  `budget counts: valid ... 108 valid of 175`, `attempts 108/120` against 120 ndjson rows with
+  `cached: False` and 0 duplicate hashes -> 12-row difference unexplained, `strict_draw_cap` not
+  trusted as a budget source yet; FAV008 v2's remaining binding wall is `g_rho_v_mm` low (12 mm),
+  needs a v3 versioned module before more search there.
+- OPEN (unchanged): Home12/Home10 QD pilot stays HELD (G1 24-40 digest-verified occurrences, G2 v11
+  adversarial replay harness, G3 release); BoTorch/TuRBO stays closed (no size5 parity cohort, no
+  interpreter with BoTorch + ribs); paused BO night not released.
+## 2026-12-03 - favourites merged, senior notes reconciled
+
+- DONE: FAV-011 (owner GUI star, `359540d37d77`, J 5.613942655091231) merged into
+  `docs/favorites/FAVORITES.yaml`; `build_entry` reproduces it field-for-field. `NOTES_FOR_SENIOR.md`
+  gained a dated reconciliation: `score.py` P0-7 closed by `c80beede`, the
+  `replay_calibration.py` fixed-path request still open (evidence owner, options a/b), and every
+  other pending cross-lane item listed with its owner. 28 score/combine tests pass.
+- OPEN (unchanged): the Explorer asset/DI inventory (`gui/static/explorer.js`, +836 lines, plus
+  `tests/explorer_improve.mjs`) is in-flight DI-lane work and was left untouched; `score.py`
+  `render_report` still treats `SCREEN_ONLY` as winner-eligible (owner/contract decision); science
+  items including the unauthorized bounded L1 experiment.
+
+## 2026-12-03 - Directivity tab first paint fixed
+
+- DONE: Directivity tab no longer serialises four slow reads. The 2-report study cache was thrashing
+  across eight 3-4 MB reports on every `/api/hw/steps`; derived rows are now cached by stamp, the BL
+  result is parsed once and shared, case+steps start together and polar cuts fetch in parallel.
+  Measured first paint 5.5-6.1 s -> 1.15 s warm (3.15 s first request of a fresh server) on
+  `ev_mesh_refine_dense/...dense_49...`; no display or contract change. Validation: 336 focused
+  tests passed, lifecycle harness ok; full suite 7096 cases / 62 failed / 39 skipped with **0 new
+  failing ids and 11 resolved** vs `final_2026-12-02.xml`; browser 30/30 (5 routes x 3 widths x 2
+  themes), 0 console errors, no horizontal scroll
+  (`docs/evidence/hw_directivity_fix_2026-12-03/`).
+- DONE (harness): `tools/gui/browser_check.py` no longer waits for `networkidle`, which the shell's
+  `/api/status|runs|lanes` poll never reaches (126.5 s on a cold home load, `domcontentloaded` 0.3 s);
+  it defaults to `domcontentloaded` with the selector+settle paint proof, and screenshot names now
+  include `?tab=` so tab captures no longer overwrite each other.
+- OPEN (unchanged, handoff `HORN_WOOFER_REMAINING_2026-12-02.md`): the Explorer asset inventory is
+  uncommitted on another lane; no LF seat; favourites join 0 installed cases; 3D is a rendering not
+  a mount; 37x7 polar contour interpolates; science items including the unauthorized bounded L1
+  experiment.
+
+
+## 2026-12-03 - Design Intelligence DI0 re-verified at HEAD 2e1127e3
+
+- DONE (DI parent): Session 1 was already complete at `ad04c510`; re-ran gate G0 at the moved HEAD ->
+  129 passed / 0 failed / 0 errors (35 contract + 94 Explorer); 14/14 pilot keys resolve; 20 blind
+  cases still untracked. No code change. Evidence
+  `docs/handoffs/design_intelligence/HANDOFF_01_ADDENDUM_2026-12-03.md`.
+- NOTE (DI): `6b475b8d` committed the HW 42-line `gui/server.py` hunk that V-03 recorded as
+  uncommitted; the file is clean at HEAD. DI Session 3 still adds only its own dispatcher branch and
+  stages only its own hunk. No DI-reused function changed.
+- OPEN (unchanged from 2026-12-02): historical goal unresolved for 664 v10/v11 runs
+  (owner/scoring lane, NOTES 2026-12-02 21:40); pilot categories 5/11/12/16 absent from the live
+  generation; literature index stale.
+
+## 2026-12-02 - horn + woofer remaining work (handoff)
+
+- OPEN (integrator, small edits): add INDEX/CODE_MAP lines for `gui/data_hw_design.py`,
+  `gui/data_hw_study.py`, `gui/data_hw_calibration.py`, five new test files and three evidence docs;
+  add a supersession notice to `docs/evidence/horn_woofer_system_2026-11-30/README.md`; merge the
+  uncommitted other-lane `docs/favorites/FAVORITES.yaml` and Explorer asset inventory that the systems
+  UI reads; reconcile `NOTES_FOR_SENIOR.md`.
+- OPEN (product): Directivity tab ~25 s first paint; no LF seat; favourites join 0 installed cases;
+  3D is a rendering not a mount; 37x7 polar contour interpolates for display.
+- OPEN (science, unchanged): no REAL_DRIVER_INFORMED record; no installed-horn identity; mesh
+  convergence only at 1000 Hz with no control on the 86 L intent; port radiates at 1400 Hz; 5-probe
+  set is not an acoustic axis; one bounded L1 experiment is the next spend (not authorized).
+- Full detail: `docs/handoffs/HORN_WOOFER_REMAINING_2026-12-02.md`.
+
+## 2026-12-02 - systems GUI native workbench: closed defects and open items
+
+- DONE: G1 cabinet geometry defect (union-bbox extents drawn as the cabinet, 420x755x573 instead of
+  420x620x420) with a DOM regression in `tests/gui_hw_lifecycle.mjs`.
+- DONE: mesh physical groups from the mesh's own names (no assumed tag), 37-point H/V polar domains
+  exposed with complex relative data, role-based native 3D, workbench tab rail with collapsed
+  provenance, differences-first compare, exact-asset deep link with a refusal path, and a locked
+  request builder that reports coverage without authorizing anything.
+- DONE: the case workflow rung no longer quotes a superseded v1 `best_point` when a v2 revision
+  exists; `_study_reports` keeps one authoritative row per case and names the superseded file.
+- OPEN: **Directivity tab first paint is ~25 s** (48 requests, 5 SVGs) and trips a `networkidle` wait.
+  Needs request batching or a lazily-drawn domain, and a loading state that does not block the shell.
+- OPEN (owner): favourites still do not join to installed cases by design hash (0 honest matches);
+  "Use in system" lands on an explicit not-found state for most starred designs. Either record the
+  asset join or keep the current honest refusal.
+- OPEN: the 37x7 polar contour interpolates for display; only the sampled angles/frequencies are
+  actual. Do not promote it to a heatmap of measured data.
+- OPEN: no installed verification above 2500 Hz; the wideband mode reports the goal and missing
+  support rather than fabricating points.
+- OPEN (from the scientific correction, unchanged): no REAL_DRIVER_INFORMED record, no installed-horn
+  identity field, mesh convergence only at 1000 Hz, no LF seat in the GUI.
+- DO NOT: read the 3D view as a physical mount or the driver circle as a real frame; quote the 3D
+  longest-edge/lambda note as a mesh-convergence result; enable the request builder submit from the
+  DOM.
+
+## 2026-12-02 - Design Intelligence DI0: contracts frozen, G0 passed; owner gaps recorded
+
+- DONE (DI parent): DI0 complete per the execution package runbook - contracts frozen
+  (`hornlab_search/design_intelligence/` contracts + stubs + examples, 35/35 contract tests), V-01..V-24
+  with decisions, pilot set (14 keys, 4 documented gaps), blind retrieval cases withheld, gate G0 passed
+  (129 tests green incl. 94 Explorer). Evidence `docs/evidence/design_intelligence_2026-12-02/RUNLOG_DI0.md`;
+  handoff `docs/handoffs/design_intelligence/HANDOFF_01_2026-12-02.md`. Plan: [DI spec](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md).
+- OPEN (owner/scoring lane): `targets.scoring_view.build_scoring_view` supports objective versions 1-9
+  only; the historical goal is unresolved for the 664 v10/v11 runs incl. FAV-001 (NOTES 2026-12-02 21:40).
+  DI applies "goal unresolved" meanwhile; no new goal compiler was written.
+- OPEN (owner): pilot category 11 (unsupported CAD-multicell/ported host) has no instance in the live
+  generation; synthetic fixtures will carry the RecordRefusal tests. Categories 5/12/16 also not found
+  (documented in pilot_set.json).
+- NOTE (DI): literature index is STALE (1 path changed since 2026-12-02T03:10:46Z); DI consumes exact
+  claim ids + frozen packets and does not rebuild it (research lane owns the rebuild).
+
+## 2026-12-03 - Design Intelligence and six-hour discovery planning
+
+- OPEN (DI parent): DI0 ownership/contract/capability gates, DI1-DI3 read-only diagnosis/precedent/GUI milestone; no implementation or release claimed. Plan: [DI spec](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) and [execution package](plan/design_intelligence_2026-12-02/README.md).
+- OPEN (queue parent): [six-hour handoff](handoffs/HORN_SIX_HOUR_DISCOVERY_NIGHT_2026-12-02.md) is proposed; verify live locks and measured cost, satisfy explicit Home QD hold/G1-G4, admit only legal configs; no launch from this commit. FAV008 hard-bound extension needs separate versioned geometry and validation, compact termination and RX V5 remain hypotheses.
+- OPEN (existing owners): old live generation digest missing; patched-brief Launchpad/server seam; failed blind retrieval benchmark; BO interpreter provisioning and size5 metric/Pareto parity; specialist runtime delegation. No unrelated files changed. GitHub open-issue query at audit returned [] (local engineering blockers above are not GitHub issue IDs).
+
+## 2026-12-03 - specialist agents: dropdown visibility is subagent-mode, not a defect
+
+- DONE: `explorer` thinking level raised to `high` (repository and umbrella preset); model chain
+  unchanged. No measured quality claim.
+- NOTE (host behaviour, not a config defect): `applyAgentToDraft` in the installed `dist/index.js` sets
+  `mode = "subagent"` for every non-orchestrator agent. The six specialists are therefore delegation
+  targets (`@horn-acoustics` / orchestrator routing), not rows in the primary agent picker; the adjusted
+  definition is what the orchestrator prompt lists, and that is the supported surface.
+- OPEN: the backend process from 18:45 still serves the pre-config registry (`agents registered
+  {"count":13}`, no `horn-*`). Ending that process and starting a new session is the only activation
+  path; `liveConfigRefresh` reloads model profiles, not the agent registry.
 ## 2026-12-03 - README / Pages refresh (docs only)
 
 - No issue opened, closed or changed; open items are as in the entries below.

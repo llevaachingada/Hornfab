@@ -1,0 +1,7 @@
+{
+ "kind": "directional_campaign_ledger",
+ "rows": [
+  {"run": "runs/r1", "design_hash": "aaaaaaaaaaaa", "ok": true, "parent_id": "E6_replay"}
+ ],
+ "notes": ["no control block: parent_id is a label, not an identity"]
+}

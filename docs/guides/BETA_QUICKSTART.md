@@ -54,7 +54,9 @@ Only the owner of the idle solver lane should decide whether stale workers need 
 ```
 
 Opens http://127.0.0.1:8765 (local only). Every view reads the same run folders as the CLI; Launch runs the same CLI
-commands (shown before they start) and is refused with `GPU busy: ...` while another GPU job holds the lock. Ctrl-C in
+commands (shown before they start). The GPU lock defaults to warning, not refusal; set
+`$env:HORNLAB_GPU_LOCK="refuse"` before unattended work, measurements and checkpoints. Run only
+one GPU solve machine-wide. Ctrl-C in
 the terminal stops the GUI, not running jobs. The 3D view loads three.js from a CDN (needs internet; otherwise it
 falls back to the 2D wall profile). macOS: should work (stdlib + browser), untested.
 

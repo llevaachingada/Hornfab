@@ -1,4 +1,4 @@
-﻿"""Immutable-corpus provenance tests for the literature index.
+"""Immutable-corpus provenance tests for the literature index.
 
 The contract under test: a ``head`` build answers from the pinned commit and from nowhere else,
 ``query`` answers from the frozen records stored in the database rather than from live YAML, drift
@@ -413,3 +413,156 @@ def test_strict_doctor_rejects_bogus_labels_but_keeps_named_legacy_ones(repo):
     _write(repo, "docs/knowledge/sources.yaml", SOURCES)
     L.build_index(repo)
     assert L.doctor(repo, strict=True)["ok"] is True
+
+
+def test_query_batch_matches_unbatched_and_scans_once(repo, monkeypatch):
+    L.build_index(repo, source_mode="head")
+    def without_time(packet):
+        return {k:v for k,v in packet.items() if k != "elapsed_ms"}
+    texts = ["alpha", "US4308932A"]
+    expected = [without_time(L.query(t, root=repo)) for t in texts]
+    counts = {"batch_selection": 0, "candidates": 0, "stale": 0}
+    for name, key in (("_batch_latest_db", "batch_selection"),
+                      ("_index_candidates", "candidates"), ("_stale_detail", "stale")):
+        original = getattr(L, name)
+        def wrap(*a, original=original, key=key, **kw):
+            counts[key] += 1
+            return original(*a, **kw)
+        monkeypatch.setattr(L, name, wrap)
+    with L.query_batch(repo):
+        actual = [without_time(L.query(t, root=repo)) for t in texts]
+    assert actual == expected
+    assert counts == {"batch_selection": 1, "candidates": 0, "stale": 1}
+    assert L._QUERY_BATCH.get() is None
+    L.query("alpha", root=repo)
+    assert counts == {"batch_selection": 1, "candidates": 1, "stale": 2}
+
+
+def test_batch_index_selection_validates_newest_and_detects_replacement(repo):
+    older = L.build_index(repo)
+    newer = L.build_index(repo, includes=["docs/research/*"])
+    new_db = _db_of(repo, newer)
+    with sqlite3.connect(new_db) as conn:
+        conn.execute("update meta set value='2099-01-01T00:00:00Z' where key='built_utc'")
+        original = conn.execute("select body from structured order by row_id limit 1").fetchone()[0]
+        conn.execute("update structured set body='{' where row_id=(select min(row_id) from structured)")
+    with L.query_batch(repo):
+        packet = L.query("alpha", root=repo)
+        assert packet["index"]["manifest_sha256"] == older["manifest_sha256"]
+    with sqlite3.connect(new_db) as conn:
+        conn.execute("update structured set body=? where row_id=(select min(row_id) from structured)",
+                     (original,))
+    with L.query_batch(repo):
+        packet = L.query("alpha", root=repo)
+        assert packet["index"]["manifest_sha256"] == newer["manifest_sha256"]
+    new_db.with_suffix(".manifest.json").unlink()
+    with L.query_batch(repo):
+        assert L.query("alpha", root=repo)["index"]["manifest_sha256"] == older["manifest_sha256"]
+
+
+def test_batch_freshness_detects_same_size_same_mtime_and_add_delete(repo):
+    import os
+    L.build_index(repo, source_mode="head")
+    path = repo / "docs/research/dossier.md"
+    before = path.read_bytes()
+    stat = path.stat()
+    with L.query_batch(repo):
+        packet = L.query("alpha", root=repo)
+        assert not packet["stale"]
+    # Same size and mtime: content hashing must still catch edits on a new request.
+    path.write_bytes(before.replace(b"ALPHA", b"OMEGA", 1))
+    assert len(path.read_bytes()) == len(before) and path.read_bytes() != before
+    os.utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    (repo / "docs/research/second.md").unlink()
+    (repo / "docs/research/new.md").write_text("new material", encoding="utf-8")
+    with L.query_batch(repo):
+        result = L.query("alpha", root=repo)
+        assert result["stale"]
+        directions = _directions(result)
+        assert directions["docs/research/dossier.md"] == "modified"
+        assert directions["docs/research/second.md"] == "deleted"
+        assert directions["docs/research/new.md"] == "added"
+        assert result["index"]["manifest_sha256"] == packet["index"]["manifest_sha256"]
+    assert L._QUERY_BATCH.get() is None
+
+
+def test_query_batch_missing_corrupt_and_nested_root_isolation(repo, tmp_path):
+    manifest = L.build_index(repo)
+    db = _db_of(repo, manifest)
+    other = tmp_path / "other"
+    other.mkdir()
+    with L.query_batch(repo):
+        a = L.query("alpha", root=repo)
+        with L.query_batch(other):
+            b = L.query("alpha", root=other)
+            assert b["index"] is None
+        assert L.query("alpha", root=repo)["index"]["manifest_sha256"] == a["index"]["manifest_sha256"]
+    db.with_suffix(".manifest.json").unlink()
+    with L.query_batch(repo):
+        c = L.query("alpha", root=repo)
+        assert c["index"] is None and any("no usable" in w for w in c["warnings"])
+    assert L._QUERY_BATCH.get() is None
+
+
+def test_worktree_expansion_paths_reused_only_within_pinned_request(repo, monkeypatch):
+    manifest = L.build_index(repo)
+    db = _db_of(repo, manifest)
+    enumerate_paths = L._corpus_paths
+    listings = []
+
+    def trace(root):
+        paths = enumerate_paths(root)
+        listings.append(set(paths))
+        return paths
+
+    monkeypatch.setattr(L, "_corpus_paths", trace)
+    with L.query_batch(repo):
+        L.query("alpha", root=repo)
+        L.query("US4308932A", root=repo)
+        assert len(listings) == 1
+        L.query("alpha", root=repo, db=db)
+        assert len(listings) == 2
+        L.query("alpha", root=repo)
+        assert len(listings) == 2
+
+    _write(repo, "docs/research/new.md", "new material")
+    (repo / "docs/research/second.md").unlink()
+    with L.query_batch(repo):
+        L.query("alpha", root=repo)
+    assert len(listings) == 3
+    assert "docs/research/new.md" in listings[-1] - listings[0]
+    assert "docs/research/second.md" in listings[0] - listings[-1]
+
+
+def test_bridge_reuses_only_exact_yaml_content_without_sharing_mutation(tmp_path, monkeypatch):
+    import os
+
+    import yaml
+
+    parse = yaml.safe_load
+    parsed = []
+
+    def trace(text):
+        parsed.append(text)
+        return parse(text)
+
+    monkeypatch.setattr(yaml, "safe_load", trace)
+    bridge = tmp_path / L.BRIDGE_REL
+    _write(tmp_path, L.BRIDGE_REL, "edges: []\nvariant: alpha\n")
+    before = bridge.stat()
+    first = L._bridge_load(tmp_path)
+    first["data"]["variant"] = "caller mutation"
+    assert L._bridge_load(tmp_path)["data"]["variant"] == "alpha"
+    assert len(parsed) == 1
+
+    _write(tmp_path, L.BRIDGE_REL, "edges: []\nvariant: bravo\n")
+    os.utime(bridge, ns=(before.st_atime_ns, before.st_mtime_ns))
+    assert bridge.stat().st_size == before.st_size
+    assert bridge.stat().st_mtime_ns == before.st_mtime_ns
+    assert L._bridge_load(tmp_path)["data"]["variant"] == "bravo"
+    assert len(parsed) == 2
+
+    _write(tmp_path, L.BRIDGE_REL, "edges: [\n")
+    assert L._bridge_load(tmp_path)["errors"][0]["kind"] == "bridge_unparseable"
+    bridge.unlink()
+    assert not L._bridge_load(tmp_path)["present"]

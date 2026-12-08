@@ -1,0 +1,346 @@
+{
+  "generation": "20261202T041828Z-9eea76d0b9",
+  "base": "http://127.0.0.1:8800",
+  "capabilities": {
+    "status": 200,
+    "ms": 921.7
+  },
+  "pilots": [
+    {
+      "category": 1,
+      "key": "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0",
+      "design_hash": "4140768780f0",
+      "tier": "verify",
+      "family": "FREEFORM",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 94.5,
+          "goal_status": "unresolved",
+          "diagnosis_status": "insufficient_evidence",
+          "findings": 0
+        },
+        "history": {
+          "status": 200,
+          "ms": 87.4,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 2,
+      "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+      "design_hash": "e85cdd7c61f6",
+      "tier": "verify",
+      "family": "OSSE",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 104.3,
+          "goal_status": "unresolved",
+          "diagnosis_status": "insufficient_evidence",
+          "findings": 0
+        },
+        "history": {
+          "status": 200,
+          "ms": 98.8,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 3,
+      "key": "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339",
+      "design_hash": "68001408e339",
+      "tier": "verify",
+      "family": "OSSE",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 116.0,
+          "goal_status": "unresolved",
+          "diagnosis_status": "insufficient_evidence",
+          "findings": 0
+        },
+        "history": {
+          "status": 200,
+          "ms": 77.0,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 4,
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+      "design_hash": "ec561c920d47",
+      "tier": "screen",
+      "family": "OSSE",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 110.4,
+          "goal_status": "unresolved",
+          "diagnosis_status": "insufficient_evidence",
+          "findings": 0
+        },
+        "history": {
+          "status": 200,
+          "ms": 91.2,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 4,
+      "key": "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7",
+      "design_hash": "622f8752ace7",
+      "tier": "screen",
+      "family": "OSSE",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 119.1,
+          "goal_status": "unresolved",
+          "diagnosis_status": "insufficient_evidence",
+          "findings": 0
+        },
+        "history": {
+          "status": 200,
+          "ms": 82.2,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 4,
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c",
+      "design_hash": "86144f4da13c",
+      "tier": "screen",
+      "family": "OSSE",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 121.1,
+          "goal_status": "unresolved",
+          "diagnosis_status": "insufficient_evidence",
+          "findings": 0
+        },
+        "history": {
+          "status": 200,
+          "ms": 101.8,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 6,
+      "key": "runs/20261129T003650Z-sculpt-relief/designs/483d32688c2f",
+      "design_hash": "483d32688c2f",
+      "tier": "screen",
+      "family": "DIRECTIONAL_SCULPT",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 241.6,
+          "goal_status": "unresolved",
+          "diagnosis_status": "insufficient_evidence",
+          "findings": 0
+        },
+        "history": {
+          "status": 200,
+          "ms": 75.4,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 7,
+      "key": "runs/20261116T161157Z-turbo-0c9805/designs/00826f071b24",
+      "design_hash": "00826f071b24",
+      "tier": "screen",
+      "family": "OSSE",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 197.8,
+          "goal_status": "resolved",
+          "diagnosis_status": "no_supported_findings",
+          "findings": 5
+        },
+        "history": {
+          "status": 200,
+          "ms": 77.1,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 8,
+      "key": "runs/20261022T223132Z-screen-ad2b6d/designs/0248b4e07553",
+      "design_hash": "0248b4e07553",
+      "tier": "screen",
+      "family": "R-OSSE",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 1011.8,
+          "goal_status": "resolved",
+          "diagnosis_status": "findings_present",
+          "findings": 6
+        },
+        "history": {
+          "status": 200,
+          "ms": 88.6,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 9,
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b",
+      "design_hash": "0008188abb5b",
+      "tier": "screen",
+      "family": "ICW",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 99.5,
+          "goal_status": "resolved",
+          "diagnosis_status": "no_supported_findings",
+          "findings": 5
+        },
+        "history": {
+          "status": 200,
+          "ms": 75.7,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 10,
+      "key": "runs/20261114T102034Z-bo-3e3fa8/designs/29ebfa225ea2",
+      "design_hash": "29ebfa225ea2",
+      "tier": "screen",
+      "family": "OSSE",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 107.7,
+          "goal_status": "resolved",
+          "diagnosis_status": "no_supported_findings",
+          "findings": 5
+        },
+        "history": {
+          "status": 200,
+          "ms": 80.3,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 13,
+      "key": "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a",
+      "design_hash": "50fef832c23a",
+      "tier": "screen",
+      "family": "FREEFORM",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 1174.2,
+          "goal_status": "resolved",
+          "diagnosis_status": "findings_present",
+          "findings": 5
+        },
+        "history": {
+          "status": 200,
+          "ms": 77.9,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 14,
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/bf573c342187",
+      "design_hash": "bf573c342187",
+      "tier": "screen",
+      "family": "ICW",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 1616.5,
+          "goal_status": "resolved",
+          "diagnosis_status": "findings_present",
+          "findings": 7
+        },
+        "history": {
+          "status": 200,
+          "ms": 98.0,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    },
+    {
+      "category": 15,
+      "key": "runs/ath_reference_2026-12-01/D254_A01_488_shell/designs/7cde3f089975",
+      "design_hash": "7cde3f089975",
+      "tier": "screen",
+      "family": "ath_reference",
+      "calls": {
+        "improve": {
+          "status": 200,
+          "ms": 95.8,
+          "goal_status": "unresolved",
+          "diagnosis_status": "insufficient_evidence",
+          "findings": 0
+        },
+        "history": {
+          "status": 200,
+          "ms": 78.6,
+          "index_status": "ok"
+        },
+        "precedents": {
+          "skipped": "no investigations"
+        }
+      }
+    }
+  ]
+}

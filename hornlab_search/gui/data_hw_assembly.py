@@ -58,6 +58,11 @@ MAX_JSON_BYTES = 1 << 20
 STUDY_MAX_BYTES = 64 << 20
 STUDY_CACHE_LIMIT = 2
 _STUDY_CACHE: dict[str, tuple[tuple[int, int], dict[str, Any]]] = {}
+# Derived summary rows are tiny, so they get their own cache. Keeping the full report cache at 2
+# protected memory but made every page re-parse all eight 3-4 MB reports (the cache thrashed inside
+# one loop); the derived row is what callers actually need.
+_STUDY_ROW_CACHE: dict[str, tuple[tuple[int, int], dict[str, Any] | None]] = {}
+_STUDY_ROW_LIMIT = 256
 POSE_KIND = "horn_cabinet_pose_v1"
 PLAN_KIND = "system.stage_plan_v1"
 
@@ -521,26 +526,74 @@ def _manifest_parts(case: Path) -> tuple[dict[str, Any], dict[str, Any], dict[st
     return out_spec, out_validate, out_result
 
 
-def _study_reports(store: str | Path) -> list[dict[str, Any]]:
-    out: list[dict[str, Any]] = []
-    for path in _iter_json(store, STUDY_GLOBS, STUDY_MAX_BYTES):
-        data = cached_study_json(path)
-        if not isinstance(data, Mapping) or "ranking" not in data or "validity" not in data:
-            continue
+def _study_row(store: str | Path, path: Path) -> dict[str, Any] | None:
+    """The small summary row for one report, cached by file stamp.
+
+    Parsing a 3-4 MB report costs ~0.1 s and the case page asks for the same rows on every
+    request; the derived row is a few hundred bytes, so it is cached separately from the full
+    document (``STUDY_CACHE_LIMIT`` stays small on purpose). Each call returns a fresh copy so a
+    caller's ``superseded`` merge never mutates the cache.
+    """
+    try:
+        stat = path.stat()
+    except OSError:
+        return None
+    key = str(path)
+    stamp = (stat.st_mtime_ns, stat.st_size)
+    hit = _STUDY_ROW_CACHE.get(key)
+    if hit is not None and hit[0] == stamp:
+        row = hit[1]
+        return None if row is None else dict(row, superseded=[])
+    data = cached_study_json(path)
+    row: dict[str, Any] | None = None
+    if isinstance(data, Mapping) and "ranking" in data and "validity" in data:
         validity = data.get("validity") if isinstance(data.get("validity"), Mapping) else {}
         ranking = data.get("ranking") if isinstance(data.get("ranking"), Mapping) else {}
-        out.append({
+        schema = str(data.get("metrics_schema") or validity.get("metrics_schema") or "v1")
+        row = {
             "file": _rel(store, path),
-            "case_key": validity.get("case_key"),
+            "case_key": str(validity.get("case_key") or ""),
             "candidate_id": validity.get("candidate_id") or data.get("candidate_id"),
             "plan_id": validity.get("plan_id") or data.get("plan_id"),
             "calibration_id": validity.get("calibration_id") or data.get("calibration_id"),
             "band_hz": validity.get("band_hz"),
             "best_point": ranking.get("best_point"),
+            "winner": ranking.get("winner"),
+            "admissible_rows": len(ranking.get("admissible_rows") or ()),
             "calibration_quality": validity.get("calibration_quality"),
+            "metrics_schema": schema,
+            "is_v2": schema == "crossover_metrics_v2",
             "points": len(data.get("points") or ()),
-        })
-    return out
+            "superseded": [],
+        }
+    if len(_STUDY_ROW_CACHE) >= _STUDY_ROW_LIMIT:
+        _STUDY_ROW_CACHE.pop(next(iter(_STUDY_ROW_CACHE)))
+    _STUDY_ROW_CACHE[key] = (stamp, row)
+    return None if row is None else dict(row, superseded=[])
+
+
+def _study_reports(store: str | Path) -> list[dict[str, Any]]:
+    """One authoritative study row per case, preferring a ``crossover_metrics_v2`` revision.
+
+    A v1 and a v2 report can both sit on disk for the same case. Listing both would let a caller
+    quote the v1 ``best_point`` (which v2 sets to null) as if it were current, so the superseded file
+    is reported as ``superseded`` and never supplies the headline fields.
+    """
+    rows: dict[str, dict[str, Any]] = {}
+    for path in _iter_json(store, STUDY_GLOBS, STUDY_MAX_BYTES):
+        entry = _study_row(store, path)
+        if entry is None:
+            continue
+        case = entry["case_key"]
+        current = rows.get(case)
+        if current is None:
+            rows[case] = entry
+        elif entry["is_v2"] and not current["is_v2"]:
+            entry["superseded"] = [current["file"]] + list(current.get("superseded") or [])
+            rows[case] = entry
+        else:
+            current["superseded"] = list(current.get("superseded") or []) + [entry["file"]]
+    return list(rows.values())
 
 
 def hw_case_steps(root: str | Path, store: str | Path, key: str) -> dict[str, Any]:

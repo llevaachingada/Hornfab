@@ -22,6 +22,13 @@ git log --oneline -5; git status --porcelain
   `Hrns/.opencode/opencode.jsonc` — see `docs/guides/AGENT_BOOTSTRAP_CONTAINER.md`.
 - Current routing: `AGENTS.md`, `docs/START_HERE.md`, `docs/INDEX.md`.
 
+- **FAV008 v3 low-side arm (2026-12-03):** `fav008_roll_v3_family` registered; `fav008_v3_low_side` 60 valid no gain; `docs/evidence/fav008_v3_2026-12-03/README.md`.
+## Latest proposed work (2026-12-02 evening / 2026-12-03 UTC)
+- **Design Intelligence (2026-12-08):** shipped as a preview release. Start at [COLLABORATOR_HANDOFF_2026-12-08](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md); backlog at the top of `docs/NEXT_DEV_PRIORITIES.md`. G3 rows 6 and 7 open, speed waived by the owner.
+- [Six-hour discovery night](handoffs/HORN_SIX_HOUR_DISCOVERY_NIGHT_2026-12-02.md): proposed bounded campaign, not live or launched. Recheck locks, existing holds and preflight before execution. GPU/CPU both free at inspection.
+- **Executed 2026-12-03 (five-hour, 304 min):** `docs/evidence/sixh_night_2026-12-02/README.md` — 33 jobs, all locks free afterwards. FAV008 widened-box extension (`fav008_roll_v2_family`, committed this pass) 4.5536 → 3.6176, verified design `099892745abd`; R-OSSE width 371→400 → 5.6737 (dip unresolved); RX V5 → 9.3037; Home12/10 QD pilot stayed held; BO stayed closed.
+- Latest integrated suite recorded 6993 passed / 45 skipped / 5 failed (bayes-venv missing ribs), no green release claim. Profile compiler module and curves digest check landed; old live snapshot lacks digest. See newest CONTINUITY/ISSUES.
+
 ## State at write time
 
 - **Repository integration pass (2026-12-02):** verified local branch `hornfab-all-2026-11-18` consolidated and published; see the newest `docs/CONTINUITY.md` entries for the commit list, test evidence and the authoritative integration PR. Held, not committed: ATH benchmark `13_` rewrite (owner sign-off), four pre-size-policy `docs/queue/*.yaml` campaigns, and the still-changing Horn Explorer module (`hornlab_search/explorer/**`, ADR at `docs/plan/HORN_EXPLORER_ADR_2026-12-01.md`). Five canary approval flips and a tool-rewritten `.opencode` config were reverted (NOTES_FOR_SENIOR.md). November logs are archived in `docs/history/`; `manifest.json` is current.

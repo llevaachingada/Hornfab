@@ -1,20 +1,38 @@
 // hw3d.js — hornlab-search GUI   AGPL-3.0-or-later
 //
-// 3-D geometry tab for a horn + woofer case (handoff §5.6 "Geometry 3D", §6 P3).
+// 3-D geometry tab for a horn + woofer case (handoff §5.6 "Geometry 3D", §6 P3; native
+// redesign G3, docs/handoffs/HORN_WOOFER_NATIVE_GUI_REDESIGN_2026-12-01.md §3 G3).
 // Two meshes from GET /api/hw/mesh/<exp>/<case>?part=box|horn, one scene:
-//   box  = the staged/parent exterior, semi-transparent (opacity 0.15 / 0.45 / 0.85)
-//   horn = the manifest mesh with its scale + translation already applied, solid
-// The clearance record from /api/hw/case is drawn as a coloured measurement line; a violation
-// also gets a red intersection plane/outline so the overlap is visible.
+//   box  = the staged/parent exterior, one material per physical group when the payload
+//          carries `role_tris` + accurate `groups`; otherwise ONE neutral material
+//   horn = the manifest mesh with its scale + translation already applied
 //
-// A "Mesh" select (next to "Horn") draws every triangle edge of the horn over the surface in
-// white, black or gray, using view3d.js::buildMeshEdgeGeometry + createMeshNet — the same
-// anti-aliased net the horn 3D views offer. Its initial state follows the shared look-extra
-// setting (hl-v3d-look); changing it affects this scene only, without writing that preference.
+// Role rendering follows the backend contract, never a guessed tag number:
+//   groups: [{name, dim:2, triangle_count, tri_start, tri_end}]
+//   role_tris: optional flat per-triangle group index; groups_accurate: optional bool
+// Only a declared name is coloured (driver / port / outer wall / horn wall). An unknown group
+// stays neutral and is never promoted to a fabricated driver, port or motor. When role_tris is
+// absent or groups_accurate is false the part is drawn with one neutral satin material and the
+// panel says "roles unavailable (decimated)" — no invented roles.
+//
+// Materials are neutral satin (form over decoration): opaque cabinet by default, a distinct
+// real-material colour for a declared driver surface and port mouth. Cabinet normals are flat
+// (no smoothing across hard box edges); horn normals are smoothed WITHIN a role only, so a role
+// seam is never smoothed over. The 100 / 85 / 45 / 15 % cabinet presets are the ghost/x-ray
+// states: only the cabinet surface fades, so a distinct driver/port stays identifiable.
+//
+// Camera: orthographic Front / Side / Top plus the fitted isometric default, a "Reset fit" that
+// reframes the assembly bounding box, fit-on-resize, orbit/zoom/pan, target = assembly bbox.
+// The mesh net (view3d.js::buildMeshEdgeGeometry + createMeshNet) covers both parts and follows
+// the shared look-extra setting.
 //
 // UNITS: every mesh coordinate, bbox, camera distance, grid and scale bar is in MILLIMETRES.
 // The API returns mm and we do not rescale: three.js is unitless, so the whole scene stays in one
 // unit (mm) and the 100 mm bar is literally 100 scene units long.
+//
+// CLEARANCE: the case record's bbox gap is drawn as a coloured measurement line and labelled
+// "bbox lower bound" everywhere. It is never called a true physical clearance; support and
+// driver mounting are not modelled, and no motor/depth tick is invented.
 //
 // The viewer is lazy: hw.js calls mountHw3D only on ?tab=geometry3d. The [data-v3d] host carries
 // _dispose3d, which app.js's route() sweep calls before replacing the view. mountHw3D returns the
@@ -94,6 +112,144 @@ function clearanceGeometry(boxB, hornB) {
   return { gap, axis, pBox, pHorn, interLo, interHi, overlap, hasOverlap };
 }
 
+// ── role materials ──────────────────────────────────────────────────────────
+//
+// Neutral satin values, theme-independent on purpose: a role colour that swapped with the theme
+// would stop identifying the surface. Cabinet / driver / port / horn are the four declared names
+// the payload can carry; anything else is neutral and unlabelled.
+
+const ROLE_STYLE = {
+  cabinet: { label: "Cabinet", hex: 0xb9b5aa, roughness: 0.58, metalness: 0.02, flat: true },
+  driver:  { label: "Driver surface", hex: 0x3c4045, roughness: 0.74, metalness: 0.05, flat: false },
+  port:    { label: "Port mouth", hex: 0x15171b, roughness: 0.86, metalness: 0.02, flat: false },
+  horn:    { label: "Horn", hex: 0xd8d5cc, roughness: 0.50, metalness: 0.04, flat: false },
+  neutral: { label: "Surface", hex: 0x9ba4a9, roughness: 0.62, metalness: 0.03, flat: false },
+};
+const ROLE_SWATCH = { cabinet: "#b9b5aa", driver: "#3c4045", port: "#15171b",
+                      horn: "#d8d5cc", neutral: "#9ba4a9" };
+
+/** A declared physical group name -> palette key. Only real names are mapped; an unknown group
+ *  stays neutral. A "motor"/"source" tag is NOT a driver: nothing is fabricated from a tag. */
+function roleKind(name, part) {
+  const n = String(name || "").toLowerCase();
+  if (/driver|cone|diaphragm/.test(n)) return "driver";
+  if (/port|vent|duct/.test(n)) return "port";
+  if (/outer_?wall|cabinet|enclosure|exterior|^box\b/.test(n)) return "cabinet";
+  if (/horn|throat|flare|waveguide/.test(n)) return "horn";
+  return part === "box" ? "cabinet" : "horn";
+}
+
+/**
+ * Resolve the payload's role data to a per-triangle group index.
+ * Contract: groups[] + optional flat role_tris + optional groups_accurate.
+ * Returns {ok:false, reason} for the single-neutral-material fallback; never guesses.
+ */
+function resolveRoles(payload, part) {
+  const groups = Array.isArray(payload.groups)
+    ? payload.groups.filter(g => g && typeof g.name === "string") : [];
+  const nTri = Math.floor((Array.isArray(payload.tris) ? payload.tris.length : 0) / 3);
+  if (!groups.length) return { ok: false, groups, reason: "the payload carries no physical groups" };
+  if (payload.groups_accurate === false) {
+    return { ok: false, groups, reason: "the groups are marked inaccurate for this mesh" };
+  }
+  const roleTris = payload.role_tris;
+  if (!Array.isArray(roleTris) || roleTris.length !== nTri) {
+    return { ok: false, groups, reason: "the payload carries no per-triangle role index (role_tris)" };
+  }
+  const triGroup = new Int32Array(nTri);
+  for (let i = 0; i < nTri; i += 1) {
+    const v = roleTris[i];
+    if (!Number.isInteger(v) || v < 0 || v >= groups.length) {
+      return { ok: false, groups, reason: "a role index lies outside the declared group list" };
+    }
+    triGroup[i] = v;
+  }
+  return { ok: true, groups, triGroup, reason: null, part };
+}
+
+/** Split one payload into per-group geometries. Vertices are duplicated per group, so a role seam
+ *  never shares a normal; the cabinet role is emitted non-indexed (flat) so hard box edges stay
+ *  hard, while a curved role keeps its smoothed surface. */
+function splitByRole(THREE, payload, triGroup, groups, kindOf) {
+  const V = payload.verts, T = payload.tris;
+  const nTri = triGroup.length;
+  const buckets = groups.map(() => []);
+  for (let t = 0; t < nTri; t += 1) buckets[triGroup[t]].push(t);
+  const out = [];
+  for (let g = 0; g < groups.length; g += 1) {
+    const tris = buckets[g];
+    if (!tris.length) continue;
+    const kind = kindOf(groups[g], g);
+    const flat = !!ROLE_STYLE[kind].flat;
+    const remap = new Map();
+    const pos = [], idx = [];
+    for (const t of tris) {
+      for (let k = 0; k < 3; k += 1) {
+        const vi = T[t * 3 + k];
+        const x = V[vi * 3], y = V[vi * 3 + 1], z = V[vi * 3 + 2];
+        if (flat) { pos.push(x, y, z); continue; }
+        let ni = remap.get(vi);
+        if (ni === undefined) {
+          ni = pos.length / 3;
+          remap.set(vi, ni);
+          pos.push(x, y, z);
+        }
+        idx.push(ni);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    if (!flat) geo.setIndex(idx);
+    geo.computeVertexNormals();
+    geo.computeBoundingBox();
+    out.push({ group: groups[g], kind, geo, triangles: tris.length });
+  }
+  return out;
+}
+
+function roleMaterial(THREE, kind) {
+  const s = ROLE_STYLE[kind] || ROLE_STYLE.neutral;
+  return new THREE.MeshStandardMaterial({
+    color: new THREE.Color(s.hex), roughness: s.roughness, metalness: s.metalness,
+    side: THREE.DoubleSide, flatShading: !!s.flat,
+    // Coincident mesh-net lines must win the depth test against this surface.
+    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+  });
+}
+
+/** Longest triangle edge in the payload, in mm (a true fact of the displayed mesh). */
+function longestEdgeMm(payload) {
+  const V = payload.verts, T = payload.tris;
+  if (!V || !T || T.length < 3) return null;
+  let best = 0;
+  for (let t = 0; t + 2 < T.length; t += 3) {
+    for (let k = 0; k < 3; k += 1) {
+      const a = T[t + k] * 3, b = T[t + ((k + 1) % 3)] * 3;
+      const dx = V[a] - V[b], dy = V[a + 1] - V[b + 1], dz = V[a + 2] - V[b + 2];
+      const d = dx * dx + dy * dy + dz * dz;
+      if (d > best) best = d;
+    }
+  }
+  return Math.sqrt(best);
+}
+
+function concatFloat32(list) {
+  const total = list.reduce((n, a) => n + a.length, 0);
+  const out = new Float32Array(total);
+  let o = 0;
+  for (const a of list) { out.set(a, o); o += a.length; }
+  return out;
+}
+
+// View presets: three orthographic engineering directions plus the fitted isometric default.
+// Front looks along −z (the mouth faces +z), side along −x, top along −y with −z as "up" on screen.
+const VIEW_DIRS = {
+  iso:   { dir: [1.0, 0.7, 1.45], up: [0, 1, 0], ortho: false },
+  front: { dir: [0, 0, 1], up: [0, 1, 0], ortho: true },
+  side:  { dir: [1, 0, 0], up: [0, 1, 0], ortho: true },
+  top:   { dir: [0, 1, 0], up: [0, 0, -1], ortho: true },
+};
+
 /** Build the static 3-D viewer. Throws (so mountHw3D can fall back) on any load/build failure. */
 async function build3d(host, key, opts, isDisposed) {
   host.innerHTML = `<p class="muted" role="status">Loading 3-D geometry…</p>`;
@@ -136,35 +292,49 @@ async function build3d(host, key, opts, isDisposed) {
   stage.setAttribute("role", "img");
   stage.setAttribute("aria-label",
     "3-D view of the staged box and horn in millimetres. Drag to orbit, scroll to zoom. " +
-    "The clearance measurement is drawn as a coloured line. Buttons set box opacity, horn " +
-    "visibility and the starting camera; a menu sets the mesh net colour.");
+    "Physical roles are drawn with distinct materials when the mesh declares them. Buttons set " +
+    "the view, cabinet opacity, part visibility and the mesh net; a menu sets the mesh net colour.");
   const decimated = [box.decimated && "box", horn.decimated && "horn"].filter(Boolean);
   host.innerHTML = `
     <div class="hw3d-controls" role="group" aria-label="3-D view controls">
-      <span class="hw3d-control-label">Box opacity</span>
-      ${[0.15, 0.45, 0.85].map(o =>
-        `<button type="button" class="btn btn-sm" data-hw3d-opacity="${o}" aria-pressed="${o === 0.45}"
-          aria-label="Box opacity ${Math.round(o * 100)} percent">${Math.round(o * 100)}%</button>`).join("")}
+      <span class="hw3d-control-label">View</span>
+      <button type="button" class="btn btn-sm" data-hw3d-view="iso" aria-pressed="true"
+        title="Fitted isometric view">Iso</button>
+      <button type="button" class="btn btn-sm" data-hw3d-view="front" aria-pressed="false"
+        title="Orthographic front (looking along −z; the mouth faces +z)">Front</button>
+      <button type="button" class="btn btn-sm" data-hw3d-view="side" aria-pressed="false"
+        title="Orthographic side (looking along −x)">Side</button>
+      <button type="button" class="btn btn-sm" data-hw3d-view="top" aria-pressed="false"
+        title="Orthographic top (looking down −y)">Top</button>
+      <button type="button" class="btn btn-sm" data-hw3d-reset
+        title="Refit the assembly bounding box and restore the isometric view">Reset fit</button>
+      <span class="hw3d-control-label">Cabinet</span>
+      ${[1, 0.85, 0.45, 0.15].map(o =>
+        `<button type="button" class="btn btn-sm" data-hw3d-opacity="${o}" aria-pressed="${o === 1}"
+          title="${o === 1 ? "Opaque cabinet (default)" : `Ghost / x-ray cabinet at ${Math.round(o * 100)}%`}"
+          aria-label="Cabinet opacity ${Math.round(o * 100)} percent">${o === 1 ? "Opaque" : `${Math.round(o * 100)}%`}</button>`).join("")}
       <button type="button" class="btn btn-sm" data-hw3d-horn aria-pressed="true"
         title="Show or hide the horn mesh">Horn</button>
+      <span data-hw3d-role-toggles></span>
       <label class="hw3d-control-label" for="hw3d-mesh-sel">Mesh</label>
       <select id="hw3d-mesh-sel" data-hw3d-mesh aria-label="Mesh net colour"
-        title="Triangle net over the horn: off, white, black or gray"
+        title="Triangle net over both parts: off, white, black or gray"
         style="font-family:var(--f-mono);font-size:0.78rem;background:var(--surface,#fff);color:var(--ink,#222);border:1px solid var(--rule,#ccc);border-radius:4px;padding:1px 4px">
         <option value="off">off</option>
         <option value="white">white</option>
         <option value="black">black</option>
         <option value="gray">gray</option>
       </select>
-      <button type="button" class="btn btn-sm" data-hw3d-reset
-        title="Restore the starting camera">Reset view</button>
-      <button type="button" class="btn btn-sm" disabled
-        title="data_hw does not return probe positions, so no probe markers are drawn">probe positions not recorded</button>
     </div>
     <div class="hw3d-stage-host"></div>
     <p class="hw3d-note">box ${esc(count(box.triangle_count))} triangles · horn ${esc(count(horn.triangle_count))} triangles
       ${decimated.length ? `· decimated for display (${esc(decimated.join(", "))}, 60 k cap)` : ""}
-      · frame: Boundary Lab project · units: mm</p>`;
+      · longest edge: box ${esc(num(longestEdgeMm(box), 1))} mm / horn ${esc(num(longestEdgeMm(horn), 1))} mm
+      · λ(1 kHz) 343 mm · frame: Boundary Lab project · units: mm</p>
+    <p class="hw3d-note hw3d-roles-note" data-hw3d-roles-note hidden></p>
+    <p class="hw3d-note">Clearance is the bounding-box <b>lower bound</b> measured between the two
+      bboxes — never a true physical clearance. Support, driver mounting and a motor are not
+      modelled and are not drawn.</p>`;
   const stageHost = host.querySelector(".hw3d-stage-host");
   stageHost.appendChild(stage);
 
@@ -181,29 +351,64 @@ async function build3d(host, key, opts, isDisposed) {
     return g;
   };
   const boxGeo = geo(box), hornGeo = geo(horn);
-  const boxMat = new THREE.MeshStandardMaterial({
-    color: tokenColor(THREE, "--muted", "#8fa3ad"), roughness: 0.65, metalness: 0.02,
-    transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide,
-  });
-  const hornMat = new THREE.MeshStandardMaterial({
-    color: tokenColor(THREE, "--accent", "#0d6e7a"), roughness: 0.45, metalness: 0.04,
-    side: THREE.DoubleSide,
-    // Pushed a hair back (depth only, no visual shift) so the coincident mesh-edge lines win the
-    // depth test and the shaded surface still reads as one solid body under them.
-    polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2,
-  });
-  const boxMesh = new THREE.Mesh(boxGeo, boxMat);
-  const hornMesh = new THREE.Mesh(hornGeo, hornMat);
-  boxMesh.renderOrder = 1;
-  scene.add(boxMesh, hornMesh);
 
-  // Triangle net of the horn: depth-tested (so it lies on the visible teal solid, not through it),
-  // anti-aliased fat lines from the shared factory, colour/opacity from the shared look-extra mode.
-  // The surface's polygonOffset makes the coincident lines win; renderOrder 3 draws them after the
-  // surface and the translucent box. This scene's copy only — no preference is written here.
-  const meshEdgeGeo = buildMeshEdgeGeometry(hornGeo);
+  // ── roles: one material per declared physical group, or one neutral material per part ──
+  const cabinetMats = [];              // the materials the opacity presets drive
+  const hornMeshes = [];
+  const roleMeshes = [];               // {part, kind, meshes:[], group}
+  const roleNotes = [];
+  const baseGeos = [boxGeo, hornGeo];
+  const roleKinds = new Map();         // kind -> {label, count}
+
+  function noteRole(kind) {
+    const s = ROLE_STYLE[kind] || ROLE_STYLE.neutral;
+    const cur = roleKinds.get(kind) || { label: s.label, count: 0 };
+    cur.count += 1;
+    roleKinds.set(kind, cur);
+  }
+
+  for (const [partName, payload, baseGeo] of [["box", box, boxGeo], ["horn", horn, hornGeo]]) {
+    const rr = resolveRoles(payload, partName);
+    if (!rr.ok) {
+      roleNotes.push(`${partName}: ${rr.reason}`);
+      const mat = roleMaterial(THREE, "neutral");
+      noteRole("neutral");
+      const mesh = new THREE.Mesh(baseGeo, mat);
+      scene.add(mesh);
+      roleMeshes.push({ part: partName, kind: "neutral", meshes: [mesh], geo: baseGeo });
+      if (partName === "box") cabinetMats.push(mat);
+      if (partName === "horn") hornMeshes.push(mesh);
+      continue;
+    }
+    const slices = splitByRole(THREE, payload, rr.triGroup, rr.groups,
+      (g) => roleKind(g.name, partName));
+    for (const s of slices) {
+      const mat = roleMaterial(THREE, s.kind);
+      noteRole(s.kind);
+      const mesh = new THREE.Mesh(s.geo, mat);
+      mesh.userData.hwRole = { part: partName, kind: s.kind, group: s.group.name };
+      scene.add(mesh);
+      roleMeshes.push({ part: partName, kind: s.kind, meshes: [mesh], geo: s.geo, group: s.group.name });
+      if (s.kind === "cabinet") cabinetMats.push(mat);
+      if (partName === "horn") hornMeshes.push(mesh);
+    }
+  }
+  if (!cabinetMats.length) {
+    // No box role resolved: keep the opacity control meaningful on a neutral box.
+    for (const r of roleMeshes) if (r.part === "box") cabinetMats.push(r.meshes[0].material);
+  }
+
+  // ── mesh net over both parts: one merged edge buffer, one draw object ──
+  const edgeGeos = [];
+  const edgeArrs = [];
+  for (const src of baseGeos) {
+    const eg = buildMeshEdgeGeometry(src);
+    edgeGeos.push(eg);
+    const arr = eg.getAttribute("position") ? eg.getAttribute("position").array : null;
+    if (arr && arr.length) edgeArrs.push(arr);
+  }
   const meshNet = await createMeshNet();
-  meshNet.setPositions(meshEdgeGeo.getAttribute("position").array);
+  meshNet.setPositions(concatFloat32(edgeArrs));
   scene.add(meshNet.object);
   const meshSel = host.querySelector("select[data-hw3d-mesh]");
   meshSel.value = loadLookExtras().mesh;              // initial state follows the shared setting
@@ -276,13 +481,14 @@ async function build3d(host, key, opts, isDisposed) {
     : isViolation ? tokenColor(THREE, "--bad", "#b23a3a")
     : tokenColor(THREE, "--warn", "#8a5414");
   const colorClass = isPass ? "pass" : isViolation ? "violation" : "warn";
-  const labelText = isPass
-    ? `gap ${num(recordGapMm == null ? cg.gap : recordGapMm, 1)} mm (bbox lower bound)`
-    : isViolation
-      ? `${status} · overlap ${num(overlapMm, 1)} mm (bbox)`
+  // Every wording names the lower bound; none claims a true physical clearance.
+  const labelText = isViolation
+    ? `bbox overlap ${num(overlapMm, 1)} mm · lower bound`
+    : isPass
+      ? `bbox gap ${num(recordGapMm == null ? cg.gap : recordGapMm, 1)} mm · lower bound`
       : isUnproven
-        ? `${status} · bbox gap ${num(cg.gap, 1)} mm`
-        : "clearance not checked";
+        ? `${status} · bbox gap ${num(cg.gap, 1)} mm · lower bound`
+        : `clearance not checked · bbox gap ${num(cg.gap, 1)} mm`;
   const lineGeo = new THREE.BufferGeometry();
   lineGeo.setAttribute("position", new THREE.Float32BufferAttribute([
     cg.pBox[0], cg.pBox[1], cg.pBox[2], cg.pHorn[0], cg.pHorn[1], cg.pHorn[2],
@@ -331,7 +537,7 @@ async function build3d(host, key, opts, isDisposed) {
   const clearMid = new THREE.Vector3(
     (cg.pBox[0] + cg.pHorn[0]) / 2, (cg.pBox[1] + cg.pHorn[1]) / 2, (cg.pBox[2] + cg.pHorn[2]) / 2);
 
-  // Renderer + camera framed to both bboxes. All distances are mm.
+  // Renderer + cameras. Distances are mm; the assembly bbox is the target and the fit source.
   const w = stage.clientWidth || 640, h = stage.clientHeight || 420;
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -340,18 +546,61 @@ async function build3d(host, key, opts, isDisposed) {
   renderer.domElement.tabIndex = 0;
   renderer.domElement.setAttribute("role", "img");
   renderer.domElement.setAttribute("aria-label",
-    "Interactive 3-D view of the box and horn in millimetres. Use the controls above for box opacity, horn visibility, mesh net colour and reset.");
+    "Interactive 3-D view of the box and horn in millimetres. Use the controls above for view, cabinet opacity, part visibility, mesh net colour and reset.");
   stage.appendChild(renderer.domElement);
 
-  const camera = new THREE.PerspectiveCamera(45, w / h, Math.max(0.1, maxDim / 1000), maxDim * 100);
-  const home = new THREE.Vector3(center.x + maxDim * 1.15, center.y + maxDim * 0.75, center.z + maxDim * 1.5);
-  camera.position.copy(home);
-  camera.lookAt(center);
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.copy(center);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-  controls.update();
+  const R = 0.5 * Math.hypot(u.size[0], u.size[1], u.size[2]) || maxDim * 0.5;
+  const fitH = () => R * 1.1;
+  const persp = new THREE.PerspectiveCamera(45, w / h, Math.max(0.1, maxDim / 500), maxDim * 50);
+  const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, -maxDim * 20, maxDim * 20);
+  let camera = persp;
+  const setOrthoFrustum = aspect => {
+    const hh = fitH(), hw = hh * Math.max(0.05, aspect);
+    ortho.left = -hw; ortho.right = hw; ortho.top = hh; ortho.bottom = -hh;
+    ortho.near = -maxDim * 20; ortho.far = maxDim * 20;
+    ortho.updateProjectionMatrix();
+  };
+  const perspDistance = aspect => {
+    const vfov = 45 * Math.PI / 180;
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * Math.max(0.05, aspect));
+    return R / Math.sin(Math.min(vfov, hfov) / 2) * 1.04;
+  };
+  const makeControls = cam => {
+    const c = new OrbitControls(cam, renderer.domElement);
+    c.target.copy(center);
+    c.enableDamping = true;
+    c.dampingFactor = 0.08;
+    c.update();
+    return c;
+  };
+  let controls = makeControls(camera);
+
+  const placeView = name => {
+    const v = VIEW_DIRS[name] || VIEW_DIRS.iso;
+    const cam = v.ortho ? ortho : persp;
+    if (cam !== camera) {
+      controls.dispose();
+      camera = cam;
+      controls = makeControls(camera);
+    }
+    const aspect = Math.max(0.05, (stage.clientWidth || w) / Math.max(1, (stage.clientHeight || h)));
+    camera.up.set(v.up[0], v.up[1], v.up[2]);
+    if (v.ortho) {
+      setOrthoFrustum(aspect);
+      camera.position.copy(center).addScaledVector(new THREE.Vector3(...v.dir).normalize(), R * 4);
+      camera.zoom = 1;
+    } else {
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+      camera.position.copy(center)
+        .addScaledVector(new THREE.Vector3(...v.dir).normalize(), perspDistance(aspect));
+    }
+    camera.lookAt(center);
+    controls.target.copy(center);
+    controls.update();
+    host.querySelectorAll("button[data-hw3d-view]").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.hw3dView === name)));
+  };
 
   host._hw3dInfo = () => ({
     triangles: renderer.info.render.triangles,
@@ -360,11 +609,52 @@ async function build3d(host, key, opts, isDisposed) {
     calls: renderer.info.render.calls,
   });
 
-  // Overlays: a static unit/axes hint and two labels that are projected from world space each frame.
+  // Overlays: role/scale/orientation legend and two labels projected from world space each frame.
+  const legendItems = [...roleKinds.entries()].map(([kind, info]) =>
+    `<span style="display:inline-flex;align-items:center;gap:4px"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${ROLE_SWATCH[kind] || ROLE_SWATCH.neutral};border:1px solid rgba(0,0,0,0.25)"></i>${esc(info.label)}</span>`);
   const hud = document.createElement("div");
   hud.className = "hw3d-hud";
-  hud.innerHTML = `<span>grid 100 mm</span><span>100 mm bar</span><span>axes: x / y / z</span><span>units: mm</span>`;
+  hud.innerHTML = `${legendItems.join("")}
+    <span>orientation: x lateral · y vertical · z depth (front +z)</span>
+    <span>grid 100 mm · bar 100 mm · units mm</span>`;
   stage.appendChild(hud);
+
+  // Role notes: one neutral material + a visible reason when roles are unavailable.
+  const rolesNote = host.querySelector("[data-hw3d-roles-note]");
+  if (rolesNote) {
+    if (roleNotes.length) {
+      const decimatedRoles = roleNotes.some(t => /inaccurate|decimat/i.test(t));
+      rolesNote.hidden = false;
+      rolesNote.innerHTML = `${decimatedRoles ? "Roles unavailable (decimated)" : "Roles unavailable"}
+        — ${esc(roleNotes.join("; "))}. One neutral satin material is used for that part, so no
+        driver, port or motor is implied.`;
+    } else {
+      rolesNote.hidden = true;
+    }
+  }
+  // Separate visibility toggles for a declared driver / port role.
+  const roleToggleHost = host.querySelector("[data-hw3d-role-toggles]");
+  if (roleToggleHost) {
+    roleToggleHost.innerHTML = "";
+    for (const kind of ["driver", "port"]) {
+      const meshes = roleMeshes.filter(r => r.kind === kind).flatMap(r => r.meshes);
+      if (!meshes.length) continue;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-sm";
+      btn.dataset.hw3dRoleToggle = kind;
+      btn.setAttribute("aria-pressed", "true");
+      btn.textContent = ROLE_STYLE[kind].label;
+      btn.title = `Show or hide the declared ${ROLE_STYLE[kind].label.toLowerCase()} surface`;
+      btn.addEventListener("click", () => {
+        const on = !meshes.every(m => m.visible);
+        for (const m of meshes) m.visible = on;
+        btn.setAttribute("aria-pressed", String(on));
+      });
+      roleToggleHost.appendChild(btn);
+    }
+  }
+
   const clearLabel = document.createElement("div");
   clearLabel.className = `hw3d-clearance-label ${colorClass}`;
   clearLabel.textContent = labelText;
@@ -384,41 +674,55 @@ async function build3d(host, key, opts, isDisposed) {
     if (visible) el.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px)`;
   };
   const updateLabels = () => {
-    project(clearMid, clearLabel);
+    // The clearance chip lives in the reserved corner, never projected over the horn mouth.
+    clearLabel.style.display = "block";
+    clearLabel.style.transform = "translate(10px,10px)";
     project(barMid, scaleLabel);
   };
 
-  const ro = new ResizeObserver(entries => {
-    for (const e of entries) {
-      const nw = Math.max(1, Math.round(e.contentRect.width));
-      const nh = Math.max(1, Math.round(e.contentRect.height));
-      renderer.setSize(nw, nh);
-      meshNet.setSize(nw, nh);
-      camera.aspect = nw / nh;
-      camera.updateProjectionMatrix();
-      updateLabels();
-    }
-  });
+  const applySize = () => {
+    const nw = Math.max(1, Math.round(stage.clientWidth || w));
+    const nh = Math.max(1, Math.round(stage.clientHeight || h));
+    renderer.setSize(nw, nh);
+    meshNet.setSize(nw, nh);
+    const aspect = nw / nh;
+    persp.aspect = aspect;
+    persp.updateProjectionMatrix();
+    setOrthoFrustum(aspect);             // ortho zoom lives on camera.zoom, so this is a refit
+    updateLabels();
+  };
+  const ro = new ResizeObserver(() => applySize());
   ro.observe(stage);
 
-  // Toggles: box opacity (three pressed states), horn visible, reset view.
+  // Cabinet opacity presets: 100 % is the opaque default; 85/45/15 % are ghost / x-ray.
+  const setCabinetOpacity = o => {
+    const opaque = o >= 0.999;
+    const value = opaque ? 1 : Math.max(0.05, o);
+    for (const m of cabinetMats) {
+      m.transparent = !opaque;
+      m.opacity = value;
+      m.depthWrite = opaque || value >= 0.85;
+      m.needsUpdate = true;
+    }
+  };
   host.querySelectorAll("button[data-hw3d-opacity]").forEach(btn => btn.addEventListener("click", () => {
     const o = Number(btn.dataset.hw3dOpacity);
-    boxMat.opacity = isFinite(o) ? o : 0.45;
-    boxMat.transparent = true;
-    boxMat.needsUpdate = true;
+    setCabinetOpacity(isFinite(o) ? o : 1);
     host.querySelectorAll("button[data-hw3d-opacity]").forEach(b =>
       b.setAttribute("aria-pressed", String(b === btn)));
   }));
+  host.querySelectorAll("button[data-hw3d-view]").forEach(btn => btn.addEventListener("click", () => {
+    placeView(btn.dataset.hw3dView);
+    updateLabels();
+  }));
   host.querySelector("button[data-hw3d-horn]").addEventListener("click", e => {
-    hornMesh.visible = !hornMesh.visible;
-    e.currentTarget.setAttribute("aria-pressed", String(hornMesh.visible));
+    const on = !hornMeshes.every(m => m.visible);
+    for (const m of hornMeshes) m.visible = on;
+    e.currentTarget.setAttribute("aria-pressed", String(on));
   });
   meshSel.addEventListener("change", applyMeshNet);    // this scene only, no persistence
   host.querySelector("button[data-hw3d-reset]").addEventListener("click", () => {
-    camera.position.copy(home);
-    controls.target.copy(center);
-    controls.update();
+    placeView("iso");
     updateLabels();
   });
 
@@ -430,23 +734,28 @@ async function build3d(host, key, opts, isDisposed) {
     renderer.render(scene, camera);
   };
   tick();
-  const resizeNow = () => {
-    const nw = Math.max(1, Math.round(stage.clientWidth || w));
-    const nh = Math.max(1, Math.round(stage.clientHeight || h));
-    renderer.setSize(nw, nh);
-    meshNet.setSize(nw, nh);
-    camera.aspect = nw / nh;
-    camera.updateProjectionMatrix();
-  };
-  resizeNow();
+  applySize();
+  placeView("iso");
   updateLabels();
+
+  // A lost WebGL context must not leave a frozen canvas looping forever.
+  const onContextLost = e => {
+    e.preventDefault();
+    cancelAnimationFrame(raf);
+    raf = 0;
+    stage.insertAdjacentHTML("beforeend",
+      `<p class="hw3d-note" role="status" style="position:absolute;inset:auto 8px 8px 8px;background:var(--surface,#fff);color:var(--ink,#222);padding:6px 8px;border:1px solid var(--rule,#ccc);border-radius:6px">The WebGL context was lost; the 3-D view stopped. Reload the page to rebuild it.</p>`);
+  };
+  renderer.domElement.addEventListener("webglcontextlost", onContextLost, false);
 
   let disposed = false;
   const dispose = () => {
     if (disposed) return;
     disposed = true;
     cancelAnimationFrame(raf);
+    raf = 0;
     ro.disconnect();
+    renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
     controls.dispose();
     scene.traverse(obj => {
       if (!obj) return;
@@ -460,8 +769,9 @@ async function build3d(host, key, opts, isDisposed) {
         m.dispose();
       }
     });
-    releaseMeshEdgeGeometry(hornGeo);       // the positions source is not a scene child
-    meshEdgeGeo.dispose();
+    for (const eg of edgeGeos) { eg.dispose(); }        // cached edge geometries, disposed here
+    for (const src of baseGeos) { releaseMeshEdgeGeometry(src); src.dispose(); }
+    meshNet.dispose();
     renderer.dispose();
     if (renderer.forceContextLoss) renderer.forceContextLoss();
     if (renderer.domElement && renderer.domElement.parentNode) {

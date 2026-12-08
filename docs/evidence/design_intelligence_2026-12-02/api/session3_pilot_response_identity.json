@@ -1,0 +1,114 @@
+[
+  {
+    "category": 1,
+    "key": "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0",
+    "expected": "f563934774210f41",
+    "current": "f563934774210f41",
+    "match": true,
+    "mtime_ns": 1795201167182723900
+  },
+  {
+    "category": 2,
+    "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+    "expected": "150338413b5f64d1",
+    "current": "150338413b5f64d1",
+    "match": true,
+    "mtime_ns": 1795200913494455700
+  },
+  {
+    "category": 3,
+    "key": "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339",
+    "expected": "34674075cc5e958f",
+    "current": "34674075cc5e958f",
+    "match": true,
+    "mtime_ns": 1795200971304079600
+  },
+  {
+    "category": 4,
+    "key": "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+    "expected": "2a8c4b51e46622e0",
+    "current": "2a8c4b51e46622e0",
+    "match": true,
+    "mtime_ns": 1795510771649051600
+  },
+  {
+    "category": 4,
+    "key": "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7",
+    "expected": "2f58e577d86f270d",
+    "current": "2f58e577d86f270d",
+    "match": true,
+    "mtime_ns": 1795494238473943200
+  },
+  {
+    "category": 4,
+    "key": "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c",
+    "expected": "8d7104cb71daad15",
+    "current": "8d7104cb71daad15",
+    "match": true,
+    "mtime_ns": 1795511697934647900
+  },
+  {
+    "category": 6,
+    "key": "runs/20261129T003650Z-sculpt-relief/designs/483d32688c2f",
+    "expected": "f631d3c87895716e",
+    "current": "f631d3c87895716e",
+    "match": true,
+    "mtime_ns": 1795912667401541100
+  },
+  {
+    "category": 7,
+    "key": "runs/20261116T161157Z-turbo-0c9805/designs/00826f071b24",
+    "expected": "a6bc77dceadc4946",
+    "current": "a6bc77dceadc4946",
+    "match": true,
+    "mtime_ns": 1794848052128975700
+  },
+  {
+    "category": 8,
+    "key": "runs/20261022T223132Z-screen-ad2b6d/designs/0248b4e07553",
+    "expected": "34d5cd8a97aef922",
+    "current": "34d5cd8a97aef922",
+    "match": true,
+    "mtime_ns": 1792708436468368700
+  },
+  {
+    "category": 9,
+    "key": "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b",
+    "expected": "d4d7388e59382325",
+    "current": "d4d7388e59382325",
+    "match": true,
+    "mtime_ns": 1791932625391154100
+  },
+  {
+    "category": 10,
+    "key": "runs/20261114T102034Z-bo-3e3fa8/designs/29ebfa225ea2",
+    "expected": "5c35896b5def1285",
+    "current": "5c35896b5def1285",
+    "match": true,
+    "mtime_ns": 1794651816328041800
+  },
+  {
+    "category": 13,
+    "key": "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a",
+    "expected": "1378287fcb33548f",
+    "current": "1378287fcb33548f",
+    "match": true,
+    "mtime_ns": 1792927840305159400
+  },
+  {
+    "category": 14,
+    "key": "runs/20261013T204408Z-screen-6bdcbd/designs/bf573c342187",
+    "expected": "e808eb46eec228ba",
+    "current": "e808eb46eec228ba",
+    "match": true,
+    "mtime_ns": 1791924758824753600
+  },
+  {
+    "category": 15,
+    "key": "runs/ath_reference_2026-12-01/D254_A01_488_shell/designs/7cde3f089975",
+    "expected": "d098cfc8eda5b0f0",
+    "current": "d098cfc8eda5b0f0",
+    "match": true,
+    "mtime_ns": 1796098584713102400
+  }
+]

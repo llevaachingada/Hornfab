@@ -1,0 +1,15 @@
+night: home_qd_pilot_2026-12-02_held
+lane: gpu
+jobs:
+- id: home12_me
+  kind: search
+  config: examples/typologies/home_qd_2026-12-02/home12_transition_cma_me_s12001.yaml
+  mode: screen
+  budget: 24
+  timeout_s: 14400
+- id: home12_cma
+  kind: search
+  config: examples/typologies/home_qd_2026-12-02/home12_transition_cma_s12001.yaml
+  mode: screen
+  budget: 24
+  timeout_s: 14400

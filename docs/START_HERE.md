@@ -68,6 +68,8 @@ or heuristic across typologies.
 
 ## Current state
 
+New collaborator: read [COLLABORATOR_HANDOFF_2026-12-08](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md) first.
+
 For the 2026-12-02 repository integration pass, read the newest entries in
 [CONTINUITY](CONTINUITY.md) and [ISSUES](ISSUES.md) first: they list the published commits, the
 actual test commands/results, and the held (uncommitted) experimental items. Pre-December log

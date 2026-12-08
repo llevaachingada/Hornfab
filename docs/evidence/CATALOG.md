@@ -23,7 +23,7 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 ## Horn + woofer system
 
-- [docs/evidence/horn_woofer_system_2026-11-30/](horn_woofer_system_2026-11-30) — 2026-11-30 — research-mode workflow: calibration adapter (quality `APPROXIMATION`, no compression-driver motor model), two staged `StagePlanV1` assemblies, crossover study on recorded two-channel cases; no solve, no GPU.
+- [docs/evidence/horn_woofer_system_2026-11-30/](horn_woofer_system_2026-11-30) — 2026-11-30 — research-mode workflow: calibration adapter (quality `APPROXIMATION`, no compression-driver motor model), two staged `StagePlanV1` assemblies, crossover study on recorded two-channel cases; no solve, no GPU. **Superseded** by [`horn_woofer_correction_2026-12-01/`](horn_woofer_correction_2026-12-01/) and `docs/handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md` (the v1 0.377 dB headline is null-masked; raw is 21.76 dB).
 
 ## CD backbone
 
@@ -47,6 +47,8 @@ Companion catalogs: [research by topic](../research/README.md) ·
 - [docs/evidence/compact400_cont_2026-11-19/](compact400_cont_2026-11-19) — 2026-11-19 — Report-only XO diagnostics: Re z and per-unit-velocity levels; load_raw 0.000 for both fold and morph.
 
 ## BO studies and GUI
+
+- [docs/evidence/hw_directivity_fix_2026-12-03/](hw_directivity_fix_2026-12-03/README.md) — 2026-12-03 — HW Directivity first paint: study rows cached by file stamp, shared BL parse, parallel polar fetches; 5.5-6.1 s -> 1.15 s warm, 30/30 route×width×theme browser combinations, 0 new failing ids in the full suite.
 
 - [docs/evidence/cd_bo_cohort_2026-11-25/](cd_bo_cohort_2026-11-25) — 2026-11-25 — Predeclared four 100-valid CMA cohorts under v11 open115; builds and space preflight present; no results yet.
 - [docs/evidence/metric_bo_gui_2026-11-23/](metric_bo_gui_2026-11-23) — 2026-11-23 — C3 tests and rehearsal pass; metric canary remains HELD pending B4; held packages launch disabled.

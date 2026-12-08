@@ -1,0 +1,216 @@
+{
+  "steps": [
+    {
+      "name": "01_open",
+      "ms": 1614,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&family=FREEFORM&tier=verify&w_min=586.351&w_max=588.351&h_min=449.262&h_max=451.262&d_min=262.474&d_max=264.474&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0",
+      "ok": true
+    },
+    {
+      "name": "02_historical_unresolved",
+      "ms": 4602,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=historical",
+      "ok": true
+    },
+    {
+      "name": "03_selection_diagnosis",
+      "ms": 14695,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "04_contextual_precedents",
+      "ms": 13368,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "05_compare",
+      "ms": 1975,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "06_investigations",
+      "ms": 1364,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "07_plan_draft",
+      "ms": 13528,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "08_counterexample",
+      "ms": 993,
+      "url": "http://127.0.0.1:8800/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261124T084536Z-screen-2d02b3%2Fdesigns%2Fec561c920d47&tab=improve&goal=historical",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "http": [
+    [
+      "01_open",
+      "meta",
+      200
+    ],
+    [
+      "01_open",
+      "query",
+      200
+    ],
+    [
+      "01_open",
+      "mesh",
+      200
+    ],
+    [
+      "01_open",
+      "mesh",
+      200
+    ],
+    [
+      "01_open",
+      "obs",
+      200
+    ],
+    [
+      "02_historical_unresolved",
+      "mesh",
+      200
+    ],
+    [
+      "02_historical_unresolved",
+      "obs",
+      200
+    ],
+    [
+      "02_historical_unresolved",
+      "improve",
+      200
+    ],
+    [
+      "02_historical_unresolved",
+      "capabilities",
+      200
+    ],
+    [
+      "03_selection_diagnosis",
+      "obs",
+      200
+    ],
+    [
+      "03_selection_diagnosis",
+      "improve",
+      200
+    ],
+    [
+      "04_contextual_precedents",
+      "precedents",
+      200
+    ],
+    [
+      "05_compare",
+      "meta",
+      200
+    ],
+    [
+      "05_compare",
+      "query",
+      200
+    ],
+    [
+      "05_compare",
+      "obs",
+      200
+    ],
+    [
+      "05_compare",
+      "obs",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "obs",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "07_plan_draft",
+      "plan",
+      200
+    ],
+    [
+      "08_counterexample",
+      "obs",
+      200
+    ],
+    [
+      "08_counterexample",
+      "improve",
+      200
+    ]
+  ],
+  "searchCard": true,
+  "historical": "What this horn was optimised for\nMy search filters\nNo search filters in this link.\nCustom requirements\n\nband unknown\nH: not part of this goal\nV: not part of this goal\nobjective v11\nolder width measure\n\nIts own brief could not be resolved against this build; nothing on this page is judged against a brief. (build_scoring_view supports objective versions 1-9 only; this run is v11)\n\nbuild_scoring_view supports objective versions 1-9 only; this run is v11\n\n?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory\n\n0°\n45°\n90°\n135°\n180°\n500\n1k\n2k\n4k\n8k\n\n■ horizontal ■ vertical −6 dB width at each stored frequency (29 points, 300 Hz–8 kHz; lines only join samples). Shaded = the goal's corridor per plane, drawn straight between its anchors. Hollow markers = the lobe is wider than the cut, so the number is only a lower bound.\n\nShow numbers\nWhat to investigate\nNothing supported to try\n\nno observed finding has an evidence-bearing mechanism whose geometry role is carried by an operator with active or conditional authority\n\nEffect: not measured.\n\nEarlier experiments: none found for this operator.\n\nRoute: no supported way to build it.\n\nExpectation, not a result: not_measured.\n\nOrder key: evidence 0 · not measured · no supported way to build it · 0 against · 0 solves\n\nGeometry preview: this operator has no preview.\nExperiment plan: not supported for this operator.",
+  "compareCurves": 4,
+  "download": "plan-69325a6fee4b.json",
+  "counterexample": "What this horn was optimised for\nMy search filters\nNo search filters in this link.\nCustom requirements\n\nband unknown\nH: not part of this goal\nV: not part of this goal\nobjective v11\nolder width measure\n\nIts own brief could not be resolved against this build; nothing on this page is judged against a brief. (build_scoring_view supports objective versions 1-9 only; this run is v11)\n\nbuild_scoring_view supports objective versions 1-9 only; this run is v11\n\n?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory\n\n0°\n45°\n90°\n135°\n180°\n250\n500\n1k\n2k\n4k\n8k\n\n■ horizontal ■ vertical −6 dB width at each stored frequency (18 points, 250 Hz–8 kHz; lines only join samples). Shaded = the goal's corridor per plane, drawn straight between its anchors. Hollow markers = the lobe is wider than the cut, so the number is only a lower bound.\n\nShow numbers\nWhat to investigate\nNothing supported to try\n\nno observed finding has an evidence-bearing mechanism who",
+  "jobsEqual": true
+}

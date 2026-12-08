@@ -4,7 +4,12 @@
 
 [Product-size campaign policy](knowledge/SIZE_POLICY.md) - **CURRENT**: mandatory size5 launch policy and exceptions.
 
+[Six-hour discovery campaign](evidence/sixh_night_2026-12-02/README.md) - 2026-12-03 executed night (304 min, 33 jobs): FAV008 widened-box extension 4.5536 -> 3.6176 with verified design `099892745abd`, R-OSSE width-only 371->400 -> 5.6737 with the 1.3-1.6 kHz narrowing unchanged, RX V5 -> 9.3037 via shoulder relief; Home12/10 QD pilot and BO stayed held. **CURRENT**.
+[FAV008 roll v3 low-side arm](evidence/fav008_v3_2026-12-03/README.md) - 2026-12-03 predeclared falsifier (60 valid, 2566 s): opening `g_rho_v_mm` [12,28]->[6,28] on `fav008_roll_v3` produced no design below 13.2 mm and no J gain (best = seed 3.61756); `g_rho_v_mm` is the mouth-side V rim rollover radius; kernel floor rho_v > 3.0. **CURRENT**.
+
 [Targeted repository hardening](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) - historical audit and proposed implementation order. **REFERENCE**. Current patch: [CONTINUITY](CONTINUITY.md), [ISSUES](ISSUES.md); [BO geometry preflight](TOOLS.md#bo-identity-encoding-and-metric-bo). **CURRENT**.
+
+[Collaborator handoff 2026-12-08](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md) - start here: what works, setup, DI walkthrough, known limits. [Explorer data bundle](guides/EXPLORER_DATA_BUNDLE.md) · [finish plan](handoffs/HORNFAB_FINISH_AND_HANDOFF_PLAN_2026-12-08.md)
 
 [Universal scoring + canonical comparison](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md) - 2026-12-02/03: senior adjudication over the Explorer archive (canonical J covers 2 of 6 families), [hardening protocol](handoffs/universal_scoring_2026-12-02/07_SENIOR_HARDENING_AND_PILOT_PROTOCOL.md) H01-H08, and the [Gate 3 pilot results](handoffs/universal_scoring_2026-12-02/08_PILOT_RESULTS.md) (2 m and 10 m comparison columns, ledger agreement, sensitivity). Experimental 2 m brief: `examples/briefs/cd_v11_2026-12-02/compare_2m_90x90_700_hf5500_v11cd.yaml`. **CURRENT**.
 
@@ -22,6 +27,12 @@
 [Horn Explorer ADR + WP1 slice](plan/HORN_EXPLORER_ADR_2026-12-01.md) - 2026-12-01: snapshot read model over the V11 ledger, `#/explorer` GUI, CLI, benchmarks, ledger same-run verify drop (27 rows). **CURRENT**.
 [Horn Explorer pipeline plan](plan/HORN_EXPLORER_PIPELINE_PLAN_2026-12-02.md) - 2026-12-02: horn page, What next? (verify / refine / explore around / Bayesian draft), launchpad saves + lineage; evidence `evidence/horn_explorer_wp2_2026-12-02/README.md`
 [Horn Explorer read-only preflight](evidence/horn_explorer_preflight_2026-12-02/README.md) - 2026-12-02 audit: no Explorer route; 94 intra-run screen/verify tier collisions and 10 both-tier ledger hashes; exact catalog/replay/identity/GUI/metric/QD/Pareto/BO anchors. **CURRENT** (read before Explorer work).
+
+[Horn Explorer design intelligence](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) · [release plan and agent prompts](plan/design_intelligence_2026-12-02/09_SHIP_PLAN_AND_AGENT_PROMPTS.md) · [current gate evidence](evidence/design_intelligence_2026-12-02/g3_workflow/README.md). DI1–DI3 run locally. G3 remains open on Explorer query performance, reviewed controls and release isolation. DI4/5 are gated.
+[Local handoff readiness](handoffs/design_intelligence/HANDOFF_READINESS_2026-12-05.md) - scope, uncommitted work, data portability and publication blockers for the current checkout.
+[Session 4 G3 checkpoint](handoffs/design_intelligence/HANDOFF_03D_SESSION4_G3_2026-12-05.md) - current route measurements, isolated research reuse prototype, browser replay, and remaining prerequisite evidence.
+[Session 4 G3 refresh and archive audit](handoffs/design_intelligence/HANDOFF_03E_SESSION4_G3_REFRESH_2026-12-05.md) - integrated research reuse, verified 19-run/four-key authority refresh, and category-11 and matched-control findings.
+[Six-hour horn discovery night](handoffs/HORN_SIX_HOUR_DISCOVERY_NIGHT_2026-12-02.md) - **PROPOSED**: FAV008 bound pressure, compact Home12 QD/CMA, R-OSSE termination, RX V5, conditional BO/HF950; bounded queue plan, not a live queue or release.
 
 Look up a topic, then open its catalog. This file is an index, not a feed: the pre-2026-11-25
 newest-first feed is preserved verbatim at [history/INDEX_feed_through_2026-11-25.md](history/INDEX_feed_through_2026-11-25.md).
@@ -143,8 +154,9 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - HF16K (2026-12-01): [Track B screen 1](evidence/hf16k_trackb_screen_2026-12-01/README.md) (aperture law; 9.5-12 kHz waist event), [Track B CPU map](evidence/hf16k_trackb_feasibility_2026-12-01/README.md), [V5gd / constant-z revisit](evidence/hf16k_section_diag_law_2026-12-01/README.md), [entry sign test](evidence/hf16k_entry_2026-12-01/README.md), [source bracket WP2a](evidence/hf16k_src_2026-12-01/README.md), [Track A V-entry](evidence/hf16k_trackA_2026-12-01/README.md), [Track C lead](evidence/hf16k_trackC_2026-12-01/README.md), [Track D entry tangent (closed)](evidence/hf16k_trackD_2026-12-01/README.md), [symmetry-plane mesh failures](evidence/hf16k_symplane_mesh_2026-12-01/README.md), [full-band dense midband/loading check](evidence/hf16k_fb_dense_2026-12-01/README.md), [WP0 bracket replay + identity audit](evidence/hf16k_wp0_bracket_2026-12-01/README.md), [WP1 loading consequences](evidence/hf16k_wp1_loading_2026-12-01/README.md), [WP2 v4 kernel + policies](evidence/hf16k_wp2_v4_kernel_2026-12-01/README.md), [WP3 bounded solves](evidence/hf16k_wp3_v4_2026-12-01/README.md), [WP4 radial modal basis](evidence/hf16k_wp4_radial_basis_2026-12-02/README.md). **CURRENT**
 
 - [evidence/CATALOG.md](evidence/CATALOG.md) — one line per evidence folder, evidence document and committed queue copy. **CURRENT**
-- [Horn + woofer research-mode workflow](evidence/horn_woofer_system_2026-11-30/README.md) — calibration adapter, two staged assembly packets, crossover study; interface freeze [2026-11-30](handoffs/HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md). **CURRENT**
+- [Horn + woofer research-mode workflow](evidence/horn_woofer_system_2026-11-30/README.md) — historical v1 record (calibration adapter, two staged assembly packets, crossover study); headline is the null-masked diagnostic and is corrected in [the closeout](handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md). **SUPERSEDED** (interface freeze: [2026-11-30](handoffs/HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md)).
 - [HornFab native GUI redesign](evidence/hw_native_gui_redesign_2026-12-02/README.md) — G1 cabinet-bbox fix + regression, mesh role groups, complex polar payload, native role 3D, locked task-mode request builder; browser workflow evidence. **CURRENT**
+- [HW Directivity first paint](evidence/hw_directivity_fix_2026-12-03/README.md) — study-row stamp cache, shared BL parse, parallel polar fetches; 5.5-6.1 s -> 1.15 s warm, 30/30 browser combinations, 0 new full-suite failing ids. **CURRENT**
 - [Acoustic integrity: throat loading and driver coupling](evidence/throat_loading_coupling_2026-11-27/README.md) — WP0–WP4 + WP6 R0 evidence, 2026-11-27. **CURRENT**
 - [CD backbone](evidence/CATALOG.md#cd-backbone) — CD backbone. **CURRENT**
 - [Coverage, constancy and room fit](evidence/CATALOG.md#coverage-constancy-and-room-fit) — Coverage, constancy and room fit. **CURRENT**
@@ -277,3 +289,13 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [evidence/woofer_matched_directivity_2026-12-02/README.md](evidence/woofer_matched_directivity_2026-12-02/README.md) — CPU evidence bundle: archive-support census, raw identity/replay, `E_level`/`E_slope` study (indeterminate), target-profile compiler, one-request WP3 pre-registration. **CURRENT**
 - [handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md](handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md) — the 73-case December 2 inventory, grouped by root cause with owner decisions and verification gate. **CURRENT**
 - [guides/TEST_TARGETING_2026-12-01.md](guides/TEST_TARGETING_2026-12-01.md) — targeted/offline/native test modes, changed-path mapping, full-suite lock and pending owner amendment. **CURRENT**
+
+## Integration additions 2026-12-03
+
+- [evidence/horn_woofer_correction_2026-12-01/API_lane_a.md](evidence/horn_woofer_correction_2026-12-01/API_lane_a.md) — Lane A calibration scenarios: `RAW` refuses a sum, `spl_policy`/absolute-SPL policy, installed-asset identity tokens, scenario sensitivity; additive, legacy ids unchanged. **CURRENT**
+- [evidence/horn_woofer_correction_2026-12-01/API_lane_b.md](evidence/horn_woofer_correction_2026-12-01/API_lane_b.md) — Lane B `crossover_metrics_v2`: raw primary vs masked diagnostic, branch slopes, normalized directivity, admissibility tokens, new revision files beside untouched v1 reports. **CURRENT**
+- [evidence/horn_woofer_correction_2026-12-01/LANE_C_GEOMETRY_AUDIT.md](evidence/horn_woofer_correction_2026-12-01/LANE_C_GEOMETRY_AUDIT.md) — Lane C read-only geometry/evidence audit: stage packets, candidate↔case joins, geometric centres/axes, piston benchmark, driver A/B confound, mesh control, one bounded next experiment. **CURRENT**
+- [handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md](handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md) — authoritative correction: the 0.377 dB headline was null-masked (raw 21.76 dB), no case currently supports a winner. **CURRENT**
+- [handoffs/HORN_WOOFER_REMAINING_2026-12-02.md](handoffs/HORN_WOOFER_REMAINING_2026-12-02.md) — remaining integration gaps, product/science issues and the validation baseline the next agent must preserve. **CURRENT**
+- GUI modules (registered in `CODE_MAP.md`): `gui/data_hw_design.py` (design-first rows from recorded state only), `gui/data_hw_study.py` (bounded crossover-study browser/comparison), `gui/data_hw_calibration.py` (store-scoped calibration-record catalog, never the authority). **CURRENT**
+- Tests (hermetic, no solver/GPU): `tests/system/test_gui_hw_assembly.py`, `test_gui_hw_calibration.py`, `test_gui_hw_study.py`, `test_calibration_scenarios.py`, `test_crossover_metrics.py`. **CURRENT**

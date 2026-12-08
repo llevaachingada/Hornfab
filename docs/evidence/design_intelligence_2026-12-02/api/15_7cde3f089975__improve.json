@@ -1,0 +1,242 @@
+{
+  "http_status": 200,
+  "elapsed_ms": 95.8,
+  "body": {
+    "goal": {
+      "schema": "di-goal-ref-v1",
+      "kind": "historical_brief",
+      "status": "unresolved",
+      "source": {
+        "run_config": "runs/ath_reference_2026-12-01/D254_A01_488_shell/config.yaml",
+        "config_sha256": "bc2e0da18fc3dd5cf41c20a1855f14ac0390709712a2571332f91e3f016deb36",
+        "brief_name": "room_landscape_80x50_700_hf1440_v11cd",
+        "brief_sha256": null,
+        "objective_version": 11,
+        "scoring_view": "targets.scoring_view.build_scoring_view"
+      },
+      "band_hz": [
+        null,
+        null
+      ],
+      "coverage": {
+        "plane_h": {
+          "mode": "none",
+          "anchors": [],
+          "basis": "total_angle"
+        },
+        "plane_v": {
+          "mode": "none",
+          "anchors": [],
+          "basis": "total_angle"
+        },
+        "onset_hz": {
+          "h": null,
+          "v": null
+        },
+        "derivation": "unknown"
+      },
+      "di": {
+        "slope_target_db_per_dec": null,
+        "slope_tolerance": null,
+        "roughness_tolerance": null
+      },
+      "observation": {
+        "distance_m": null,
+        "width_basis_default": "legacy"
+      },
+      "mapping": {
+        "status": "unsupported",
+        "note": "build_scoring_view supports objective versions 1-9 only; this run is v11"
+      },
+      "notes": [
+        "build_scoring_view supports objective versions 1-9 only; this run is v11"
+      ],
+      "digest": "122cfc5a5fc1cf46f9b077333ab4765d891dd957631e020703d46c3265aa61ed"
+    },
+    "diagnosis": {
+      "schema": "di-diagnosis-v1",
+      "rulebook": "di-rules-v1",
+      "observation": {
+        "schema": "di-observation-ref-v1",
+        "generation": "20261202T041828Z-9eea76d0b9",
+        "snapshot_content_identity": "9eea76d0b9769b02d471a91d964735d87329b42cc86f97774539b5f6470de81c",
+        "key": "runs/ath_reference_2026-12-01/D254_A01_488_shell/designs/7cde3f089975",
+        "run": "runs/ath_reference_2026-12-01/D254_A01_488_shell",
+        "tier": "screen",
+        "family": "ath_reference",
+        "method": "unknown",
+        "design_hash": "7cde3f089975",
+        "physical_id": null,
+        "metrics_sha256": "980d5d21be185ec6c22de22cfc2fa67bcf7793cf106627182c67c497a8aca271",
+        "response_sha256": null,
+        "dup_of": null,
+        "resolved_from": null,
+        "physical_id_conflict": false,
+        "conventions": {
+          "conv_key": "2669c60ce0aa",
+          "distance_m": 2.0,
+          "source_motion": "normal",
+          "z_throat_convention": "exp(-i*omega*t); z = Z_specific/(rho*c); mass-like loading has Im < 0",
+          "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)"
+        },
+        "feature_status": "ok",
+        "digest": "42aee3176c30ab6c2f123b85b5719b57e4b30e3593fc2d35a0c442fc95528794"
+      },
+      "goal": {
+        "schema": "di-goal-ref-v1",
+        "kind": "historical_brief",
+        "status": "unresolved",
+        "source": {
+          "run_config": "runs/ath_reference_2026-12-01/D254_A01_488_shell/config.yaml",
+          "config_sha256": "bc2e0da18fc3dd5cf41c20a1855f14ac0390709712a2571332f91e3f016deb36",
+          "brief_name": "room_landscape_80x50_700_hf1440_v11cd",
+          "brief_sha256": null,
+          "objective_version": 11,
+          "scoring_view": "targets.scoring_view.build_scoring_view"
+        },
+        "band_hz": [
+          null,
+          null
+        ],
+        "coverage": {
+          "plane_h": {
+            "mode": "none",
+            "anchors": [],
+            "basis": "total_angle"
+          },
+          "plane_v": {
+            "mode": "none",
+            "anchors": [],
+            "basis": "total_angle"
+          },
+          "onset_hz": {
+            "h": null,
+            "v": null
+          },
+          "derivation": "unknown"
+        },
+        "di": {
+          "slope_target_db_per_dec": null,
+          "slope_tolerance": null,
+          "roughness_tolerance": null
+        },
+        "observation": {
+          "distance_m": null,
+          "width_basis_default": "legacy"
+        },
+        "mapping": {
+          "status": "unsupported",
+          "note": "build_scoring_view supports objective versions 1-9 only; this run is v11"
+        },
+        "notes": [
+          "build_scoring_view supports objective versions 1-9 only; this run is v11"
+        ],
+        "digest": "122cfc5a5fc1cf46f9b077333ab4765d891dd957631e020703d46c3265aa61ed"
+      },
+      "inputs": {
+        "curves": {
+          "grid": "addf0f077f2f2e8f",
+          "n_freqs": 18,
+          "f_min": 250.0,
+          "f_max": 8000.0
+        },
+        "width_basis": "main_lobe",
+        "width_basis_reason": "features ok",
+        "response_npz": {
+          "used": false,
+          "path": null
+        },
+        "max_gap_policy_oct": 0.5,
+        "source_radius": {
+          "mm": null,
+          "provenance": null,
+          "f_c_hz": null
+        }
+      },
+      "status": "insufficient_evidence",
+      "checks": [],
+      "findings": [],
+      "caveats": [
+        {
+          "code": "FIDELITY_SCREEN_ONLY",
+          "text": "coarser screen-fidelity solve; HF findings need a verify-fidelity repeat"
+        },
+        {
+          "code": "FINITE_RADIUS",
+          "text": "finite-radius pressure at 2 m; not far-field validated"
+        }
+      ],
+      "summary": {
+        "checks_possible": 0,
+        "checks_run": 0,
+        "observed": 0,
+        "not_observed": 0,
+        "incomplete": 0,
+        "unsupported": 0,
+        "conflict": 0,
+        "not_applicable": 0
+      },
+      "id": "diag-272342f6799c79ae"
+    },
+    "investigations": {
+      "schema": "di-investigations-v1",
+      "diagnosis": "diag-272342f6799c79ae",
+      "items": [
+        {
+          "type": "no_supported_action",
+          "addresses": [],
+          "mechanism_ids": [],
+          "operator": null,
+          "authority": {
+            "status": "not_computed"
+          },
+          "feasibility": {
+            "route": "not_supported",
+            "parent_seed_gate": null,
+            "size_policy": "unknown",
+            "feasible_unit_step": null,
+            "notes": []
+          },
+          "precedents": {
+            "by_grade": {
+              "P1": 0,
+              "P2": 0,
+              "P3": 0,
+              "P4": 0
+            },
+            "by_direction": {
+              "toward_target": 0,
+              "away_from_target": 0,
+              "mixed": 0,
+              "inconclusive": 0,
+              "not_measured": 0
+            }
+          },
+          "expected": {
+            "direction": "not_measured",
+            "tradeoffs": []
+          },
+          "contrary_count": 0,
+          "cost_class": "screen_solves:0",
+          "rank_key": {
+            "evidence": 0,
+            "precedent": null,
+            "authority": "not_computed",
+            "route": "not_supported",
+            "contrary": 0,
+            "cost": 0
+          },
+          "why": "no observed finding has an evidence-bearing mechanism whose geometry role is carried by an operator with active or conditional authority",
+          "actions": {
+            "precedents": false,
+            "preview": false,
+            "plan": false,
+            "draft": false
+          },
+          "id": "INV-9961eb96e08241ed"
+        }
+      ],
+      "omitted": []
+    }
+  }
+}

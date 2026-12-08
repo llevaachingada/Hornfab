@@ -1190,3 +1190,276 @@ def test_lineage_links_a_child_run_back_to_its_parent_horn(lp):
     (child / "run.json").write_text(json.dumps({"config_path": "examples/other.yaml"}))
     assert LP.lineage(root, fake, "runs/child-cma/designs/abc") is None
     assert LP.lineage(root, snap, key) is None             # the parent itself has no Explorer lineage
+
+
+# ------------------------------------------------------------------ P4: brief_override (C1)
+
+@pytest.fixture()
+def lp_with_brief(tmp_path):
+    """Like 'lp' but the run config carries an embedded brief (required for brief_override)."""
+    import yaml
+    from hornlab_search.config import load_brief, load_config
+    from hornlab_search.types import Design
+    repo_root = Path(__file__).parents[1]
+    cfg = load_config(repo_root / "examples/osse_baseline.yaml")
+    raw = json.loads(json.dumps(cfg.raw, default=str))
+    searched = [k for k, b in raw["bounds"].items()
+                if b.get("search", True) is not False and b["hi"] > b["lo"]]
+    params = dict(cfg.seed_params)
+    k0 = searched[0]
+    b0 = raw["bounds"][k0]
+    params[k0] = b0["lo"] + 0.3 * (b0["hi"] - b0["lo"])
+    h = Design(str(cfg.family), params).hash()[:12]
+    brief = {k: v for k, v in load_brief(repo_root / "examples/briefs/osse_75x45.yaml").items()
+             if k != "path"}
+    raw["brief"] = brief
+    root = tmp_path
+    _run(root, "runs/rl")
+    (root / "runs/rl/config.yaml").write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+    _design(root, "runs/rl", h, bw_h=[75.0] * 6, bw_v=[50.0] * 6, dims=(300.0, 200.0, 150.0))
+    (root / f"runs/rl/designs/{h}/design.json").write_text(
+        json.dumps({"family": cfg.family, "params": params}))
+    snap = Q.Snapshot(Path(B.build(root, None, Path("runs/explorer"), features=False)["path"]))
+    return root, snap, f"runs/rl/designs/{h}", h, k0, raw, brief
+
+
+def _constant_profile():
+    """A constant-directivity target profile (80x50) suitable for patching the osse_75x45 brief."""
+    from hornlab_search.explorer import target_profile as TP
+    return TP.constant_profile(plateaus_deg={"h": 80.0, "v": 50.0}, band_hz=(700.0, 5500.0))
+
+
+def test_brief_override_diff_included_in_draft_and_save(lp_with_brief):
+    """The diff is returned from build_draft, the patched brief is written at save time."""
+    from hornlab_search.explorer import launchpad as LP
+    import yaml
+    root, snap, key, h, k0, raw, brief = lp_with_brief
+    profile = _constant_profile()
+    d = LP.build_draft(root, snap, key, brief_override=profile)
+    assert d["ok"], d["checks"]
+    assert d["brief_override_error"] is None
+    assert isinstance(d["brief_override_diff"], dict)
+    # Coverage profile changed; score-identity keys untouched
+    diff = d["brief_override_diff"]
+    assert "coverage_profile" in diff["changed_target"]
+    # The patched brief is embedded: load the yaml and check the coverage_profile is present
+    embedded = yaml.safe_load(d["yaml"]).get("brief") or {}
+    assert "coverage_profile" in (embedded.get("target") or {})
+    # Save it
+    s = LP.save_draft(root, snap, key, brief_override=profile)
+    assert s["saved"].startswith("examples/explorer/")
+    # What was saved matches what was shown (yaml_sha256 invariant)
+    cfg_path = root / s["saved"]
+    import hashlib
+    assert hashlib.sha256(cfg_path.read_bytes()).hexdigest() == s["yaml_sha256"]
+    # The saved file, loaded the way a search loads it, scores the NEW target, not the old one
+    from hornlab_search.config import load_config
+    saved = load_config(cfg_path)
+    assert saved.target_raw["coverage_h_deg"] == 80.0 and saved.target_raw["coverage_v_deg"] == 50.0
+    assert saved.raw["target"] == saved.raw["brief"]["target"]
+    assert saved.raw["target"]["coverage_profile"] and saved.raw["weights"] == raw["weights"]
+    assert {"target.coverage_profile", "target.f0_hz"} <= {c["field"] for c in diff["changes"]}
+    assert all(c["old"] != c["new"] for c in diff["changes"])
+    # The source run's own config is untouched
+    assert yaml.safe_load((root / "runs/rl/config.yaml").read_text(encoding="utf-8"))["brief"] == brief
+    # The diff is preserved in the saved response
+    assert s["brief_override_diff"] == d["brief_override_diff"]
+
+
+def test_brief_override_unsupported_mapping_reported_not_silently_dropped(lp_with_brief):
+    """An unsupported mapping (main_lobe width_basis) produces a visible error, not a silent drop."""
+    from hornlab_search.explorer import launchpad as LP, target_profile as TP
+    root, snap, key, h, k0, raw, brief = lp_with_brief
+    profile = _constant_profile()
+    profile["width_basis"] = "main_lobe"      # not expressible in the brief contract
+    d = LP.build_draft(root, snap, key, brief_override=profile)
+    assert d["ok"] is False
+    assert d["brief_override_error"] is not None
+    assert d["brief_override_error"]["kind"] in ("unsupported_mapping", "profile_error")
+    assert "main_lobe" in d["brief_override_error"]["reason"]
+    # Checks carry the visible reason
+    bo_check = next((c for c in d["checks"] if c["id"] == "brief_override"), None)
+    assert bo_check is not None and bo_check["ok"] is False
+    assert "main_lobe" in bo_check["message"]
+    # The brief in the draft yaml is UNCHANGED (not silently patched)
+    import yaml
+    embedded = yaml.safe_load(d["yaml"]).get("brief") or {}
+    assert "coverage_profile" not in (embedded.get("target") or {}), (
+        "unsupported mapping must leave the embedded brief unchanged")
+
+
+def test_draft_without_brief_override_is_unchanged(lp):
+    """With no brief_override, brief_override_diff and brief_override_error are both None."""
+    from hornlab_search.explorer import launchpad as LP
+    root, snap, key, h, k0, raw = lp
+    d = LP.build_draft(root, snap, key)
+    assert d["brief_override_diff"] is None
+    assert d["brief_override_error"] is None
+    assert d["ok"], d["checks"]
+    assert all(c["id"] != "brief_override" for c in d["checks"])
+
+
+def test_save_mismatch_refused_with_typed_error(lp_with_brief):
+    """If the draft content changes between build and save, draft_sha256 catches the mismatch."""
+    from hornlab_search.explorer import launchpad as LP
+    root, snap, key, h, k0, raw, brief = lp_with_brief
+    profile = _constant_profile()
+    d = LP.build_draft(root, snap, key, brief_override=profile)
+    assert d["ok"]
+    good_sha = d["yaml_sha256"]
+    # Save with correct sha256 succeeds
+    LP.save_draft(root, snap, key, brief_override=profile, draft_sha256=good_sha)
+    # A second save (would overwrite) fails with LaunchpadError, not mismatch
+    with pytest.raises(LP.LaunchpadError, match="never overwritten"):
+        LP.save_draft(root, snap, key, brief_override=profile, draft_sha256=good_sha)
+    # Save with wrong sha256 is refused with a typed mismatch error BEFORE the overwrite check
+    with pytest.raises(LP.LaunchpadMismatchError, match="changed since it was shown"):
+        LP.save_draft(root, snap, key, brief_override=profile, draft_sha256="a" * 64)
+
+
+# Atlas: independent oracle over the existing public ranking, including all pages
+# on a tiny fixture. Production implementation does not paginate to rank.
+def test_observed_atlas_exact_rank_and_counts(repo):
+    from hornlab_search.design_intelligence.atlas import atlas
+    _,snap=_snap(repo)
+    p={"gen":snap.generation,"sort":"canonical_j","page_size":"1"}
+    before={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in repo.rglob("*") if x.is_file()}
+    a=atlas(snap,p)
+    q=Q.run_query(snap,{**p,"page_size":"200"})
+    cells={}
+    missing=outside=unmeasured=0
+    for row in q["rows"]:
+        if row["exclusion"] is not None:
+            unmeasured+=1;continue
+        d=row["dims_mm"]
+        if not d or not all(v is not None and v>0 for v in d[:2]):
+            missing+=1;continue
+        key=(int(d[0]//50),int(d[1]//50))
+        if max(key)>=24:
+            outside+=1;continue
+        cells.setdefault(key,[]).append(row)
+    assert a["counts"]["ranked"]==q["counts"]["ranked"]
+    assert a["counts"]["missing_dimensions"]==missing
+    assert a["counts"]["outside_display"]==outside
+    assert a["counts"]["unmeasured_excluded"]==unmeasured
+    assert a["counts"]["occupied_cells"]==len(cells)
+    assert a["counts"]["unobserved_cells"]+len(cells)==576
+    for c in a["cells"]:
+        rows=cells[(c["x"],c["y"])]
+        assert c["count"]==len(rows)
+        assert c["leader"]["key"]==rows[0]["key"]
+        assert c["leader"]["rank"]==rows[0]["rank"]
+        assert sum(c["methods"].values())==len(rows)
+    # Page and page-size do not affect the atlas.
+    assert atlas(snap,{**p,"page":"8","page_size":"4"})==a
+    after={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in repo.rglob("*") if x.is_file()}
+    assert before==after
+
+
+def test_observed_atlas_axes_filters_and_stale_refusal(repo):
+    from hornlab_search.design_intelligence.atlas import atlas
+    from hornlab_search.design_intelligence import contracts as C
+    _,snap=_snap(repo)
+    p={"gen":snap.generation,"sort":"width_mm","w_max":"500"}
+    a=atlas(snap,{**p,"atlas_x":"depth_mm","atlas_y":"height_mm","atlas_step":"25"})
+    assert a["axes"]["x"]=="depth_mm"
+    assert a["counts"]["ranked"]==Q.run_query(snap,p)["counts"]["ranked"]
+    assert all(c["leader"]["dims_mm"][0]<=500 for c in a["cells"])
+    for bad in ({"gen":"stale"},{"atlas_x":"height_mm"},{"atlas_step":"nan"},
+                {"atlas_step":"12"},{"show":"excluded"},{"atlas_x":"not_real"}):
+        with pytest.raises(C.DIError):
+            atlas(snap,{**p,**bad})
+    with pytest.raises(ValueError):
+        atlas(snap,{**p,"invented_query_field":"x"})
+
+
+def test_atlas_dispatch_and_missing_census(repo):
+    from hornlab_search.design_intelligence import http
+    _,snap=_snap(repo)
+    p={"gen":[snap.generation],"sort":["width_mm"]}
+    d=http.get(repo,snap,["atlas"],p)
+    assert d["schema"]=="di-observed-atlas-v1"
+    m=http.get(repo,snap,["model-readiness"],{"gen":[snap.generation]})
+    assert m["status"]=="unavailable" and m["model_enabled"] is False
+
+def test_atlas_members_exact_query_and_pagination(repo):
+    from hornlab_search.design_intelligence.atlas import atlas
+    from hornlab_search.design_intelligence import contracts as C
+    _,snap=_snap(repo)
+    p={"gen":snap.generation,"sort":"width_mm"}
+    a=atlas(snap,p)
+    c=max(a["cells"],key=lambda c:c["count"])
+    request={**p,"atlas_id":a["atlas_id"],"cell":f'{c["x"]},{c["y"]}'}
+    m=atlas(snap,request,members=True)
+    assert m["count"]==c["count"] and m["rows"][0]==c["leader"]
+    assert [r["rank"] for r in m["rows"]]==sorted(r["rank"] for r in m["rows"])
+    for change in ({"atlas_step":"100"},{"w_max":"450"},{"atlas_id":"0"*64},{"cell":"24,0"},{"member_page":"-1"}):
+        with pytest.raises(C.DIError):
+            atlas(snap,{**request,**change},members=True)
+    p2=atlas(snap,{**p,"page":"3","page_size":"2"})
+    assert p2["atlas_id"]==a["atlas_id"]
+
+
+def test_beamwidth_atlas_censored_and_cohort_support(farch):
+    from hornlab_search.design_intelligence.atlas import atlas
+    from hornlab_search.design_intelligence import contracts as C
+    root,snap,_=farch
+    # Explicitly register known convention values in this isolated snapshot fixture.
+    for v in snap.meta["conventions"].values():
+        v["conventions"]["source_motion"]="normal"
+        v["conventions"]["distance_m"]=10.0
+    p={"gen":snap.generation,"sort":"width_mm","atlas_mode":"beamwidth","band_lo":"1000","band_hi":"8000"}
+    # Fixture grid has one octave gaps. The conservative 0.5-octave policy refuses it.
+    a=atlas(snap,p)
+    assert a["status"]=="choose_cohort" and a["cells"]==[] and not a["cohorts"]
+    # Isolate the censoring test using a dense, supported frequency grid in memory.
+    gid,_=snap.row_grid[snap.by_key[FA]]
+    g=snap.grids[gid]
+    f=np.geomspace(1000,4000,len(g["freqs"]))
+    p["band_hi"]="4000"
+    g["freqs"]=f
+    for plane in ("h","v"):
+        g["ml_"+plane]=np.full((len(g["rows"]),len(f)),75.0)
+        g["ml_"+plane+"_cens"]=np.zeros((len(g["rows"]),len(f)))
+        _,pos=snap.row_grid[snap.by_key[FB]]
+        g["ml_"+plane+"_cens"][pos,:]=1.
+    a=atlas(snap,p)
+    assert a["status"]=="choose_cohort" and len(a["cohorts"])==1
+    assert a["cohorts"][0]["count"]==2
+    b=atlas(snap,{**p,"atlas_cohort":a["cohorts"][0]["id"]})
+    assert b["counts"]["plotted"]==2 and b["counts"]["missing_dimensions"]==1
+    assert b["axes"]["unit"]=="deg" and len(b["cells"])==1
+    c=b["cells"][0]
+    m=atlas(snap,{**p,"atlas_cohort":b["cohort"],"atlas_id":b["atlas_id"],"cell":f'{c["x"]},{c["y"]}'},members=True)
+    assert {r["key"] for r in m["rows"]}=={FA,FC}
+    assert all(r["atlas_values"]==pytest.approx([75,75]) for r in m["rows"])
+    with pytest.raises(C.DIError):
+        atlas(snap,{**p,"atlas_cohort":"0"*64})
+
+def test_recipe_gallery_real_ranking_and_member_oracle(repo):
+    from hornlab_search.design_intelligence import http
+    from hornlab_search.design_intelligence import neighborhoods as N
+    _,snap=_snap(repo)
+    # Add identical stored recipe records for repeated design hashes in this
+    # isolated archive only. No change to the real snapshot or its rank engine.
+    for o in snap.obs:
+        p=repo/o["key"]/"design.json"
+        if p.parent.is_dir():
+            p.write_text(json.dumps({"family":o["family"],"design_hash":o["design_hash"],
+                                     "params":{"test":1}}),encoding="utf-8")
+    before={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in repo.rglob("*") if x.is_file()}
+    p={"gen":snap.generation,"sort":"width_mm","dedup":"false"}
+    raw=Q.run_query(snap,{**p,"page_size":"200"})
+    a=http.get(repo,snap,["neighborhoods"],p)
+    observed=[]
+    for card in a["rows"]:
+        m=http.get(repo,snap,["neighborhood-members"],{**p,"group":card["group_id"],
+                   "grouping_hash":a["grouping_hash"]})
+        assert m["rows"][0]==card["representative"]
+        observed.extend(m["rows"])
+    assert len(observed)==a["counts"]["ranked"]==raw["counts"]["ranked"]
+    assert a["counts"]["multi_recipe_cards"]>0
+    assert [(r["key"],r["rank"],r["sort_value"]) for r in sorted(observed,key=lambda x:x["rank"])]==[
+        (r["key"],r["rank"],r["sort_value"]) for r in raw["rows"]]
+    assert http.get(repo,snap,["neighborhoods"],{**p,"page":"8","page_size":"2"})==a
+    assert before=={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in repo.rglob("*") if x.is_file()}

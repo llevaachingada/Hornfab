@@ -58,3 +58,20 @@ def test_changed_frozen_cohort_fails_before_prep(monkeypatch, tmp_path):
     monkeypatch.setattr(wrapper.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError("unexpected prep")))
     monkeypatch.setattr(wrapper.subprocess, "Popen", lambda *a, **k: (_ for _ in ()).throw(AssertionError("unexpected prep")))
     assert wrapper.main() == 2
+
+
+def test_execute_passes_gpu_lock_refuse_to_subprocess(monkeypatch, tmp_path):
+    """run_bo_arm passes HORNLAB_GPU_LOCK=refuse to the execution subprocess when unset."""
+    monkeypatch.setattr(wrapper, "REPO", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["wrapper", "--root", "arm", "--cohort", "new", "--config", "config.yaml",
+                                      "--refresh-cohort", "--policy", "turbo", "--seed", "7"])
+    monkeypatch.delenv("HORNLAB_GPU_LOCK", raising=False)
+    env_seen = {}
+    def capture_call(cmd, **kw):
+        env_seen.update(kw.get("env") or {})
+        return 0
+    monkeypatch.setattr(wrapper.subprocess, "call", capture_call)
+    result = {"preflight": {"status": "ok"}, "steps": {"training": "ok"}}
+    _fake_popen(monkeypatch, 0, [json.dumps(result) + "\n"])
+    assert wrapper.main() == 0
+    assert env_seen.get("HORNLAB_GPU_LOCK") == "refuse"

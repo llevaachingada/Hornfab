@@ -1,0 +1,14 @@
+{
+  "errors": [],
+  "precedentsExpanded": "true",
+  "precedentsClosed": true,
+  "planBytesEqual": true,
+  "planDigest": "69325a6fee4bae1913830bf611f7a6b8f6100e1b1d4d421db97eaba2172ff0e6",
+  "approval": {
+    "required": "owner",
+    "granted": false
+  },
+  "file": "docs/evidence/design_intelligence_2026-12-02/api/session3_final_plan-69325a6fee4b.json",
+  "planClosed": true,
+  "focusRestored": true
+}

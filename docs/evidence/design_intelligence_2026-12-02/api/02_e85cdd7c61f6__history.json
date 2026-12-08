@@ -1,0 +1,33 @@
+{
+  "http_status": 200,
+  "elapsed_ms": 98.8,
+  "body": {
+    "schema": "di-history-v1",
+    "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+    "index": {
+      "status": "ok",
+      "generation": "20261202T041828Z-9eea76d0b9",
+      "manifest_digest": "e6370d04f2c5b462a2a6fd806a3069ac0ab0911acc10e6b08bbec81ef0fda339"
+    },
+    "came_from": {
+      "launchpad": null,
+      "warm_start_sources": []
+    },
+    "descendants": [],
+    "same_geometry": [
+      {
+        "relationship": "fidelity_pair",
+        "key": "runs/20261120T075520Z-screen-a342b2/designs/e85cdd7c61f6",
+        "tier": "screen",
+        "solver_sha": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f"
+      },
+      {
+        "relationship": "fidelity_pair",
+        "key": "runs/20261123T211005Z-screen-cb8b69/designs/e85cdd7c61f6",
+        "tier": "screen",
+        "solver_sha": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f"
+      }
+    ],
+    "experiments": []
+  }
+}

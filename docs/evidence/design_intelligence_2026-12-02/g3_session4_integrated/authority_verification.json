@@ -1,0 +1,26 @@
+{
+  "manifest_digest": "486f7f1b34e0e7f028645240fa599363cbc47d12405144f7825da378d4b6bcf6",
+  "authority_digest": "9a3edf59f0965d77303cd98a0f721861387fc4b9db3c3a0d740c3bbebf485160",
+  "runs": 19,
+  "keys": 4,
+  "entries": {
+    "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a": {
+      "status": "refused",
+      "identical": true,
+      "reason": "ValueError: base point is not a legal record: record: cad_body: CAD bodies take their own route (contract \u00a79)"
+    },
+    "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6": {
+      "status": "ok",
+      "exact_identity": true
+    },
+    "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339": {
+      "status": "ok",
+      "exact_identity": true
+    },
+    "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0": {
+      "status": "ok",
+      "exact_identity": true
+    }
+  },
+  "builder_wall_s": 110.261
+}

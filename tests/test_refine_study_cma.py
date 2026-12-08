@@ -123,3 +123,29 @@ def test_low_hits_retries_and_refuses_at_floor(tmp_path, monkeypatch, clear_on, 
     clone = yaml.safe_load((tmp_path / "scratch" / "refined.yaml").read_text())
     assert clone["search"]["sigma0"] == expected_sigma
     assert any(c[1] == "search" for c in calls) == (expected_code == 0)
+
+
+def test_search_subprocess_has_gpu_lock_refuse_by_default(tmp_path, monkeypatch):
+    """refine_study_cma passes HORNLAB_GPU_LOCK=refuse to its search subprocess."""
+    study, _, config_path, _ = setup_study(tmp_path)
+    monkeypatch.delenv("HORNLAB_GPU_LOCK", raising=False)
+    env_seen = {}
+    def run(cmd, **kwargs):
+        env_seen.update(kwargs.get("env") or {})
+        return SimpleNamespace(returncode=0, stdout='{"warnings": []}', stderr="")
+    monkeypatch.setattr(tool.subprocess, "run", run)
+    assert tool.main(args(tmp_path, study, config_path)) == 0
+    assert env_seen.get("HORNLAB_GPU_LOCK") == "refuse"
+
+
+def test_search_subprocess_respects_explicit_gpu_lock(tmp_path, monkeypatch):
+    """An explicit HORNLAB_GPU_LOCK value is forwarded unchanged."""
+    study, _, config_path, _ = setup_study(tmp_path)
+    monkeypatch.setenv("HORNLAB_GPU_LOCK", "off")
+    env_seen = {}
+    def run(cmd, **kwargs):
+        env_seen.update(kwargs.get("env") or {})
+        return SimpleNamespace(returncode=0, stdout='{"warnings": []}', stderr="")
+    monkeypatch.setattr(tool.subprocess, "run", run)
+    assert tool.main(args(tmp_path, study, config_path)) == 0
+    assert env_seen.get("HORNLAB_GPU_LOCK") == "off"

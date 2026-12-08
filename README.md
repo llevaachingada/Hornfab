@@ -98,8 +98,9 @@ CPU lanes re-solve the same design, their scores typically agree to about 0.0001
 
 ## The workbench
 
-`hornlab-search gui` opens a local web app at `http://127.0.0.1:8765`. It reads the run archive
-directly, so everything ever solved is browsable, and browsing never starts a solve.
+`hornlab-search gui` opens a local web app at `http://127.0.0.1:8765`. It reads locally available
+run data; Explorer also needs a built snapshot. Private run archives and indexes do not come with
+a fresh Git checkout. Browsing does not start a solve.
 
 | | |
 |---|---|
@@ -173,7 +174,8 @@ if (-not (Test-Path .venv\Scripts\python.exe)) { py -3.12 -m venv .venv }
 
 Requires Python `>=3.11,<3.14`, a recent NVIDIA driver (the CUDA runtime is provisioned
 automatically) and Julia 1.12 via juliaup. Pinned dependency SHAs and measured machine numbers are
-in [`TOOLCHAIN.md`](TOOLCHAIN.md). New users: [beta quickstart](docs/guides/BETA_QUICKSTART.md).
+in [`TOOLCHAIN.md`](TOOLCHAIN.md). The [beta quickstart](docs/guides/BETA_QUICKSTART.md) is a
+historical workflow; use its setup section together with [current state](docs/ACTIVE_STATE.md).
 
 ## Commands
 
@@ -192,7 +194,9 @@ in [`TOOLCHAIN.md`](TOOLCHAIN.md). New users: [beta quickstart](docs/guides/BETA
 | `gpu-clean` | clear stale solver hosts and report VRAM |
 | `gui` | the local web workbench described above |
 
-Only one GPU job runs at a time: a second GPU command fails fast with `GPU busy: ...`.
+Run only one GPU solve at a time machine-wide. The lock defaults to `warn`, which does not refuse
+a second job. Set `$env:HORNLAB_GPU_LOCK="refuse"` for unattended work, measurements and
+checkpoints so a held lock stops the job.
 
 ## For collaborators
 
@@ -203,7 +207,8 @@ those go through pinned forks ([`docs/guides/FORKS.md`](docs/guides/FORKS.md)).
 - **Branch:** the default branch is `main`. Update with `git pull --ff-only origin main` from a
   clean checkout. Development branches can hold unfinished experiments; a published commit is not
   automatically a validated release.
-- **Where to start:** [`docs/START_HERE.md`](docs/START_HERE.md) routes tasks to files;
+- **Where to start:** [collaborator handoff](docs/handoffs/COLLABORATOR_HANDOFF_2026-12-08.md), then
+  [`docs/START_HERE.md`](docs/START_HERE.md) routes tasks to files;
   [`docs/ACTIVE_STATE.md`](docs/ACTIVE_STATE.md) is the dated status pointer;
   [`docs/INDEX.md`](docs/INDEX.md) catalogs the docs and [`docs/CODE_MAP.md`](docs/CODE_MAP.md) the
   modules. [`docs/reference/PARAMETERS.md`](docs/reference/PARAMETERS.md) and
@@ -214,7 +219,8 @@ those go through pinned forks ([`docs/guides/FORKS.md`](docs/guides/FORKS.md)).
 - **Data is separate from code.** Git carries source and curated evidence; raw simulation data
   (`dataset/`, `cache/`, `runs/`, `system_runs/`) does not travel with a pull. Preserve those
   folders when updating, and see the
-  [data runbook](docs/guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md) for snapshots.
+  [data runbook](docs/guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md) for snapshots. Explorer needs the
+  [Explorer data bundle](docs/guides/EXPLORER_DATA_BUNDLE.md).
 - **Evidence:** every measured claim has a dated write-up under [`docs/evidence/`](docs/evidence/).
 
 License: **AGPL-3.0-or-later**.

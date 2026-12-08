@@ -55,8 +55,10 @@ __all__ = [
     "POSE_SUBDIR",
     "SOLVE_PRESETS",
     "TRANSLATION_MM_LIMIT",
+    "REQUEST_MODES",
     "StageArgError",
     "authorization_state",
+    "build_request",
     "solve_argv",
     "solve_presets",
     "solve_request",
@@ -895,6 +897,7 @@ def _recorded_runs(store: str | Path) -> list[dict[str, Any]]:
         rows.append({
             "key": f"{path.parents[2].name}/{path.parents[1].name}",
             "frequencies_hz": freqs,
+            "excitation_port_ids": [str(v) for v in (manifest.get("excitation_port_ids") or [])],
             "elapsed_s": elapsed,
             "status": manifest.get("status"),
         })
@@ -1011,6 +1014,399 @@ def _recorded_probes(store: str | Path) -> list[dict[str, Any]]:
         if isinstance(probes, list) and probes:
             return [dict(p) for p in probes if isinstance(p, Mapping)]
     return []
+
+
+# --------------------------------------------------------------------------- request builder
+#
+# The GUI simulation dialog names a MODE, not a free-form frequency list.  Each mode reuses a
+# grid that some recorded run in this store already solved (``solve_presets`` reads those
+# manifests) and the probes a recorded ``smoke_request.json`` already declared.  When neither
+# exists the builder returns ``frequencies_hz: None`` and says why: it never synthesises a grid,
+# never claims support it cannot show, and never touches the solve authorization.
+
+#: The four GUI simulation modes ``build_request`` accepts.
+REQUEST_MODES = ("diagnostic_smoke", "crossover_development", "bass_alignment",
+                 "wideband_verification")
+
+#: mode -> the solve presets whose RECORDED grid that mode reuses, in order.
+_REQUEST_MODE_PRESETS: dict[str, tuple[str, ...]] = {
+    "diagnostic_smoke": ("smoke3",),
+    "crossover_development": ("wide25",),
+    "bass_alignment": ("lowband12",),
+    "wideband_verification": ("lowband12", "wide25"),
+}
+
+#: A requested frequency counts as recorded-supported within this absolute/relative tolerance.
+_FREQ_MATCH_HZ = 0.5
+_FREQ_MATCH_REL = 0.005
+
+
+def _hz_arg(value: Any, field: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise StageArgError(f"{field}: a frequency in Hz is required")
+    number = float(value)
+    if not math.isfinite(number) or number <= 0.0:
+        raise StageArgError(f"{field}: must be finite and > 0 Hz")
+    return number
+
+
+def _frequency_list(value: Any, field: str) -> list[float]:
+    """A caller's explicit grid: finite, > 0, unique, returned in ascending order."""
+    if not isinstance(value, (list, tuple)) or not value:
+        raise StageArgError(f"{field}: a non-empty list of frequencies in Hz is required")
+    numbers = [_hz_arg(item, field) for item in value]
+    ordered = sorted(numbers)
+    if any(abs(b - a) <= 1e-9 for a, b in zip(ordered, ordered[1:])):
+        raise StageArgError(f"{field}: frequencies must be unique")
+    return ordered
+
+
+def _band_arg(value: Any) -> list[float] | None:
+    if value in (None, ""):
+        return None
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise StageArgError("band_hz: two frequencies [lo, hi] in Hz are required")
+    lo = _hz_arg(value[0], "band_hz")
+    hi = _hz_arg(value[1], "band_hz")
+    if hi <= lo:
+        raise StageArgError(f"band_hz: hi {hi:g} Hz must be above lo {lo:g} Hz")
+    return [lo, hi]
+
+
+def _oct_step_arg(value: Any) -> float | None:
+    if value in (None, ""):
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise StageArgError("sample_step_oct: a positive fraction of an octave is required")
+    number = float(value)
+    if not math.isfinite(number) or number <= 0.0 or number > 12.0:
+        raise StageArgError("sample_step_oct: must be > 0 and <= 12 (octaves per step)")
+    return number
+
+
+def _budget_arg(value: Any) -> float | None:
+    if value in (None, ""):
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise StageArgError("time_budget_s: a positive number of seconds is required")
+    number = float(value)
+    if not math.isfinite(number) or number <= 0.0:
+        raise StageArgError("time_budget_s: must be finite and > 0 s")
+    return number
+
+
+def _source_ids_arg(value: Any, allowed: list[str] | None = None) -> list[str]:
+    """The excitation ports to drive: the reference ports, or one a recorded run names."""
+    ports = list(_REFERENCE_PORTS) if allowed is None else list(allowed)
+    if value in (None, "", ()):
+        return list(_REFERENCE_PORTS)
+    if not isinstance(value, (list, tuple)) or not value:
+        raise StageArgError("source_ids: a non-empty list of recorded excitation ports is required")
+    out: list[str] = []
+    for item in value:
+        if not isinstance(item, str) or not item.strip():
+            raise StageArgError("source_ids: every entry must be a non-empty string")
+        name = item.strip()
+        if name not in ports:
+            raise StageArgError(
+                f"source_ids: {name!r} is not a recorded excitation port; available: {ports}")
+        if name in out:
+            raise StageArgError(f"source_ids: {name!r} is listed twice")
+        out.append(name)
+    return out
+
+
+def _str_list_arg(value: Any, field: str) -> list[str]:
+    if not isinstance(value, (list, tuple)) or not value:
+        raise StageArgError(f"{field}: a non-empty list of strings is required")
+    out: list[str] = []
+    for item in value:
+        if not isinstance(item, str) or not item.strip():
+            raise StageArgError(f"{field}: every entry must be a non-empty string")
+        out.append(item.strip())
+    return out
+
+
+def _median(values: list[float]) -> float:
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[middle]
+    return 0.5 * (ordered[middle - 1] + ordered[middle])
+
+
+def _same_grid(recorded: Any, grid: list[float]) -> bool:
+    if not isinstance(recorded, (list, tuple)) or len(recorded) != len(grid) or not grid:
+        return False
+    return all(abs(float(a) - float(b)) <= max(_FREQ_MATCH_HZ, _FREQ_MATCH_REL * float(b))
+               for a, b in zip(recorded, grid))
+
+
+def _grid_estimate(grid: list[float] | None,
+                   runs: list[dict[str, Any]]) -> tuple[str, list[float]]:
+    """(estimate text, recorded elapsed seconds) for the EXACT grid in the request."""
+    if not grid:
+        return "estimate unavailable (no frequency grid)", []
+    matched = [r for r in runs if _same_grid(r.get("frequencies_hz"), grid)]
+    times = [float(r["elapsed_s"]) for r in matched if r.get("elapsed_s") is not None]
+    if not times:
+        return (f"estimate unavailable (no recorded run on this exact {len(grid)}-frequency "
+                "grid)"), []
+    keys = ", ".join(str(r["key"]) for r in matched)
+    if max(times) - min(times) < 1.0:
+        return f"about {min(times):.0f} s (recorded run: {keys})", times
+    return (f"about {min(times):.0f}-{max(times):.0f} s across {len(times)} recorded runs "
+            f"({keys})"), times
+
+
+def _coverage(grid: list[float] | None,
+              runs: list[dict[str, Any]]) -> tuple[list[float], list[float]]:
+    """(recorded-supported frequencies, requested frequencies with no recorded companion)."""
+    recorded = {float(f) for run in runs for f in (run.get("frequencies_hz") or [])}
+    supported: list[float] = []
+    missing: list[float] = []
+    for freq in grid or []:
+        tolerance = max(_FREQ_MATCH_HZ, _FREQ_MATCH_REL * freq)
+        if any(abs(other - freq) <= tolerance for other in recorded):
+            supported.append(freq)
+        else:
+            missing.append(freq)
+    return supported, missing
+
+
+def build_request(root: str | Path, store: str | Path, *, mode: str,
+                  frequencies_hz: Any = None, band_hz: Any = None,
+                  sample_step_oct: Any = None, exact_xo_hz: Any = None,
+                  observation_ids: Any = None, reference: Any = None,
+                  mesh_level: Any = None, source_ids: Any = None,
+                  backend: Any = None, time_budget_s: Any = None) -> dict[str, Any]:
+    """An explicit Boundary Lab request for one GUI simulation mode, plus its coverage.
+
+    ``mode`` is one of :data:`REQUEST_MODES`.  The request body uses the recorded request
+    overlay keys (``schema_version`` / ``frequencies_hz`` / ``excitation_port_ids`` /
+    ``include_project_observations`` / ``probes``) plus the backend/budget annotations the GUI
+    renders; the grid comes from a RECORDED run manifest through :func:`solve_presets` or from
+    the caller's explicit ``frequencies_hz``.  When no
+    recorded grid exists the request carries ``frequencies_hz: None`` and the warning says so:
+    the builder never synthesises a frequency grid, never inserts ``exact_xo_hz`` as a new
+    point, and never resamples to ``sample_step_oct``.
+
+    ``coverage`` separates what was requested from what a recorded run in this store already
+    contains; ``supported_frequencies`` is a coverage count, not a solvability or accuracy
+    claim.  ``authorization`` is a read-only snapshot of :func:`authorization_state` — this
+    function never records an authorization, launches anything or unlocks the GUI submit.
+
+    ``backend`` is accepted only as ``beat_cpu`` and is carried on the request as
+    ``request["backend"]`` (with ``request["time_budget_s"]``) because the GUI renders both
+    there.  ``observation_ids`` filters the probes a recorded ``smoke_request.json`` declared
+    (unknown ids are reported, never invented); ``source_ids`` must name a recorded excitation
+    port (the reference pair, or one a recorded run manifest declares).  ``reference`` and
+    ``mesh_level`` are recorded as notes because they are report/staging choices, not BL
+    request keys.  ``time_budget_s`` is compared with recorded run times, never enforced.
+    """
+    if mode not in REQUEST_MODES:
+        raise StageArgError(f"mode: must be one of {list(REQUEST_MODES)}")
+    if backend not in (None, "") and str(backend) != "beat_cpu":
+        raise StageArgError("backend: only beat_cpu is allowed for GUI system jobs")
+    st = _store(root, store)
+    runs = _recorded_runs(st)
+    caller_grid = (None if frequencies_hz in (None, "")
+                   else _frequency_list(frequencies_hz, "frequencies_hz"))
+    band = _band_arg(band_hz)
+    step = _oct_step_arg(sample_step_oct)
+    xo = None if exact_xo_hz in (None, "") else _hz_arg(exact_xo_hz, "exact_xo_hz")
+    budget = _budget_arg(time_budget_s)
+    recorded_ports = {port for run in runs for port in run.get("excitation_port_ids") or []}
+    ports = _source_ids_arg(source_ids, sorted(set(_REFERENCE_PORTS) | recorded_ports))
+    reference_label = None
+    if reference not in (None, ""):
+        if not isinstance(reference, str) or not reference.strip():
+            raise StageArgError("reference: a non-empty label is required")
+        reference_label = reference.strip()
+    mesh_label = None
+    if mesh_level not in (None, ""):
+        if not isinstance(mesh_level, str) or not mesh_level.strip():
+            raise StageArgError("mesh_level: a non-empty label is required")
+        mesh_label = mesh_level.strip()
+
+    notes: list[str] = ["backend beat_cpu (CPU solve only; never a GPU backend)"]
+    warnings: list[str] = []
+
+    # ---- the frequency grid: recorded run manifest, or the caller's own list --------------
+    presets = {p["id"]: p for p in solve_presets(root, st)["presets"]}
+    preset_ids = _REQUEST_MODE_PRESETS[mode]
+    recorded_ids = [pid for pid in preset_ids
+                    if (presets.get(pid) or {}).get("recorded_runs")]
+    for pid in preset_ids:
+        row = presets.get(pid) or {}
+        if row and not row.get("recorded_runs"):
+            notes.append(f"{pid}: frequencies_hz is {row.get('frequencies_source')!r} — a "
+                         "documented grid, not a recorded run; it is not used as a request grid")
+    grid: list[float] | None
+    source: str | None
+    if caller_grid is not None:
+        grid, source = list(caller_grid), "caller-supplied frequencies_hz"
+    elif recorded_ids:
+        grid = sorted({round(float(f), 6) for pid in recorded_ids
+                       for f in presets[pid]["frequencies_hz"] or []})
+        source = "recorded run grid (" + "; ".join(
+            f"{pid}: {', '.join(presets[pid]['recorded_runs'])}" for pid in recorded_ids) + ")"
+    else:
+        grid, source = None, None
+        warnings.append(
+            f"no recorded frequency grid for mode {mode!r}; the request carries no "
+            "frequencies_hz (no grid is synthesised)")
+
+    if grid is None and band is not None:
+        warnings.append(f"band_hz {band[0]:g}-{band[1]:g} Hz cannot be applied: the request has "
+                        "no recorded grid to filter")
+    if grid is not None and band is not None:
+        inside = [f for f in grid if band[0] <= f <= band[1]]
+        if not inside:
+            warnings.append(f"requested band {band[0]:g}-{band[1]:g} Hz contains none of the "
+                            f"{len(grid)} grid frequencies; no grid is invented")
+            grid = None
+        else:
+            if len(inside) != len(grid):
+                notes.append(f"grid restricted to the requested band {band[0]:g}-{band[1]:g} Hz "
+                             f"({len(inside)} of {len(grid)} points)")
+            grid = inside
+    if grid is not None and source is not None:
+        notes.append(f"frequency grid source: {source}")
+
+    if grid is not None and len(grid) > 1 and step is not None:
+        spacing = _median([math.log2(b / a) for a, b in zip(grid, grid[1:])])
+        if abs(spacing - step) > 0.30 * step:
+            warnings.append(
+                f"sample_step_oct {step:g} does not match the recorded grid's median spacing "
+                f"({spacing:.4f} oct); the recorded grid is used unchanged")
+        else:
+            notes.append(f"sample_step_oct {step:g} matches the recorded grid's spacing")
+
+    # ---- mode-specific checks, all against the documented preset bands --------------------
+    if xo is not None and grid:
+        # The crossover is a verification target, never a new grid point.
+        nearest = min(grid, key=lambda f: abs(f - xo))
+        if abs(nearest - xo) > max(_FREQ_MATCH_HZ, _FREQ_MATCH_REL * xo):
+            warnings.append(f"exact_xo_hz {xo:g} is not a requested frequency; the nearest "
+                            f"grid point is {nearest:g} Hz (no point is inserted)")
+        else:
+            notes.append(f"exact_xo_hz {xo:g} is on the requested grid ({nearest:g} Hz)")
+    if mode == "crossover_development" and xo is None:
+        warnings.append("crossover_development without exact_xo_hz: the request has no "
+                        "crossover target to verify")
+    elif mode == "bass_alignment":
+        low_lo, low_hi = _PRESET_META["lowband12"]["band_hz"]
+        if grid:
+            if max(grid) > low_hi + _FREQ_MATCH_HZ:
+                warnings.append(f"bass_alignment grid extends above the R3 band top "
+                                f"{low_hi:g} Hz")
+            if min(grid) > low_lo + _FREQ_MATCH_HZ:
+                warnings.append(f"bass_alignment grid starts above the R3 band bottom "
+                                f"{low_lo:g} Hz")
+        if xo is not None and xo > low_hi + _FREQ_MATCH_HZ:
+            warnings.append(f"exact_xo_hz {xo:g} is above the R3 band top {low_hi:g} Hz")
+        elif xo is None:
+            notes.append("bass_alignment without exact_xo_hz: the LF alignment is reported "
+                         "without a crossover target")
+    elif mode == "wideband_verification":
+        wide_lo = min(_PRESET_META[pid]["band_hz"][0] for pid in ("lowband12", "wide25"))
+        wide_hi = max(_PRESET_META[pid]["band_hz"][1] for pid in ("lowband12", "wide25"))
+        if grid:
+            if min(grid) > wide_lo + _FREQ_MATCH_HZ:
+                warnings.append(f"wideband grid starts at {min(grid):g} Hz, above the recorded "
+                                f"low-band bottom {wide_lo:g} Hz")
+            if max(grid) < wide_hi - _FREQ_MATCH_HZ:
+                warnings.append(f"wideband grid stops at {max(grid):g} Hz, below the recorded "
+                                f"wide-band top {wide_hi:g} Hz")
+    elif mode == "diagnostic_smoke" and grid and len(grid) > 8:
+        warnings.append(f"diagnostic_smoke with {len(grid)} frequencies is not a smoke request; "
+                        "the recorded smoke preset has 3")
+
+    # ---- probes: only what a recorded smoke request already declared ----------------------
+    recorded_probes = _recorded_probes(st)
+    probes: list[dict[str, Any]] = []
+    if observation_ids not in (None, ""):
+        wanted = _str_list_arg(observation_ids, "observation_ids")
+        by_id = {str(p["id"]): p for p in recorded_probes if p.get("id") is not None}
+        probes = [dict(by_id[name]) for name in wanted if name in by_id]
+        unknown = [name for name in wanted if name not in by_id]
+        if unknown:
+            warnings.append(f"observation_ids with no recorded probe: {unknown}; nothing is "
+                            "invented for them")
+        if not probes:
+            warnings.append("no requested observation is a recorded probe; probes omitted")
+        else:
+            notes.append(f"{len(probes)} probes selected from a recorded smoke_request.json")
+    elif recorded_probes:
+        probes = [dict(p) for p in recorded_probes]
+        notes.append(f"{len(probes)} probes reused from a recorded smoke_request.json")
+    else:
+        warnings.append("no recorded probe set in this store; the request carries no probes "
+                        "and BL project observations are the only angular data")
+
+    if reference_label is not None:
+        notes.append(f"reference label {reference_label!r} is recorded for the report; the BL "
+                     "request keys are unchanged")
+    if mesh_label is not None:
+        notes.append(f"mesh_level {mesh_label!r} does not change this request; mesh density is "
+                     "a staging choice (stage_options/stage_preview)")
+
+    # ---- coverage and estimate ------------------------------------------------------------
+    supported, missing = _coverage(grid, runs)
+    if grid is not None and mode == "wideband_verification" and missing:
+        notes.append(f"{len(missing)} of {len(grid)} requested frequencies have no recorded "
+                     "support in this store")
+    coverage = {
+        "requested_frequencies": None if grid is None else len(grid),
+        "supported_frequencies": len(supported),
+        "missing_frequencies": missing,
+        "notes": [
+            "support means a recorded run in this store already contains that frequency "
+            f"(within {_FREQ_MATCH_HZ:g} Hz or {_FREQ_MATCH_REL * 100:g}%); it is not a "
+            "solvability or accuracy claim",
+            *notes,
+        ],
+    }
+    estimate, times = _grid_estimate(grid, runs)
+    if budget is not None:
+        if times and budget < min(times):
+            warnings.append(f"time_budget_s {budget:g} is below the recorded run time "
+                            f"{min(times):.0f} s")
+        elif not times:
+            warnings.append(f"time_budget_s {budget:g} cannot be checked against a recorded run "
+                            "time for this grid")
+        estimate += f"; requested budget {budget:g} s"
+
+    request: dict[str, Any] = {
+        "schema_version": 1,
+        "frequencies_hz": None if grid is None else [float(f) for f in grid],
+        "excitation_port_ids": ports,
+        "include_project_observations": True,
+        # Request-level annotations the GUI renders (``hw.js`` builderHtml reads them here);
+        # they are not solver physics and the solve path never reads this dict back.
+        "backend": "beat_cpu",
+        "time_budget_s": budget,
+    }
+    if probes:
+        request["probes"] = probes
+
+    state = authorization_state(root)
+    return {
+        "mode": mode,
+        "request": request,
+        "coverage": coverage,
+        "estimate_text": estimate,
+        "warnings": warnings,
+        "authorization": {
+            "state": state,
+            "allowed": bool(state["allowed"]),
+            "submit_locked": not bool(state["allowed"]),
+            "note": ("build_request assembles a request only; it never records an "
+                     "authorization, launches a solve or unlocks the GUI submit (owner "
+                     "decision 6 stays the gate)"),
+        },
+    }
 
 
 def write_solve_request(case_dir: str | Path, preset: str, *, root: str | Path = ".",

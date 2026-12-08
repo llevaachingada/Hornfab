@@ -1,0 +1,8 @@
+{
+ "kind": "cd_backbone",
+ "control": {"design_hash": "e32ca4607424"},
+ "arms": [
+  {"experiment_id": "rolled:bb_h050", "role": "treatment", "design_hash": "111111111111"}
+ ],
+ "notes": ["neutral parity: the saved verify mesh is the byte-identical control"]
+}

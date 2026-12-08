@@ -1,0 +1,356 @@
+{
+  "scope_runs": 19,
+  "tried": [
+    {
+      "key": "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/ec561c920d47",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261124T035657Z-screen-11ff99/designs/622f8752ace7",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/86144f4da13c",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261129T003650Z-sculpt-relief/designs/483d32688c2f",
+      "version": null,
+      "status": "unresolved"
+    },
+    {
+      "key": "runs/20261116T161157Z-turbo-0c9805/designs/00826f071b24",
+      "version": 7,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261022T223132Z-screen-ad2b6d/designs/0248b4e07553",
+      "version": 1,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/0008188abb5b",
+      "version": 1,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261114T102034Z-bo-3e3fa8/designs/29ebfa225ea2",
+      "version": 7,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a",
+      "version": 1,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261013T204408Z-screen-6bdcbd/designs/bf573c342187",
+      "version": 1,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/ath_reference_2026-12-01/D254_A01_488_shell/designs/7cde3f089975",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261124T035657Z-screen-11ff99/designs/001c14ddea8e",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/0175b5066f4d",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261202T015015Z-screen-5edd2c/designs/f739cb277093",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261202T015334Z-screen-5ed425/designs/a6e645ef0c0b",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261202T015710Z-screen-653dc3/designs/c9de66591ad8",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261202T020048Z-screen-a79f2e/designs/63d871326be6",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261202T020405Z-screen-6c17ca/designs/28751f8797e2",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261202T020725Z-screen-e7f3ec/designs/4cf7e5ef7cde",
+      "version": 11,
+      "status": "resolved"
+    },
+    {
+      "key": "runs/20261202T021042Z-screen-06a76f/designs/a5b28b96004b",
+      "version": 11,
+      "status": "resolved"
+    }
+  ],
+  "cases": [
+    {
+      "key": "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0",
+      "version": 11,
+      "status": "resolved",
+      "config_sha_verified": true,
+      "anchors_equal": true,
+      "onsets_equal": true,
+      "goal": {
+        "schema": "di-goal-ref-v1",
+        "kind": "historical_brief",
+        "status": "resolved",
+        "source": {
+          "run_config": "runs/20261120T185832Z-verify-e5de4a/config.yaml",
+          "config_sha256": "424d6d4d04016c446bfd1844f6ddcafa5cc0fb428aaf39abb0e7c9f91ad93ff5",
+          "brief_name": "room_landscape_80x50_700_hf1440_v11cd",
+          "brief_sha256": null,
+          "objective_version": 11,
+          "scoring_view": "targets.scoring_view.build_scoring_view"
+        },
+        "band_hz": [
+          350.0,
+          8000.0
+        ],
+        "coverage": {
+          "plane_h": {
+            "mode": "corridor",
+            "anchors": [
+              [
+                700.0,
+                80.0,
+                60.0,
+                90.0
+              ],
+              [
+                8000.0,
+                80.0,
+                60.0,
+                90.0
+              ]
+            ],
+            "basis": "total_angle"
+          },
+          "plane_v": {
+            "mode": "corridor",
+            "anchors": [
+              [
+                1000.0,
+                50.0,
+                40.0,
+                60.0
+              ],
+              [
+                8000.0,
+                50.0,
+                40.0,
+                60.0
+              ]
+            ],
+            "basis": "total_angle"
+          },
+          "onset_hz": {
+            "h": 700.0,
+            "v": 1000.0
+          },
+          "derivation": "profile_corridor"
+        },
+        "di": {
+          "slope_target_db_per_dec": 0.0,
+          "slope_tolerance": null,
+          "roughness_tolerance": 1.0
+        },
+        "loading": {
+          "z_min": 0.5,
+          "band_hz": [
+            700.0,
+            5600.0
+          ]
+        },
+        "observation": {
+          "distance_m": 10.0,
+          "width_basis_default": "main_lobe"
+        },
+        "mapping": {
+          "status": "historical_exact",
+          "note": "targets are the run's own scored targets"
+        },
+        "notes": [
+          "Coverage is TOTAL included angle (KH-011).",
+          "Historical diagnosis uses the stored observation bins, not a recomputed objective score.",
+          "Below-onset one-sided scoring is not a DI corridor violation; Objective CD/polar ripple terms are not diagnosed here."
+        ],
+        "digest": "f4482564c8a8bad2fd9e99b8decde5c20af05b414c38b906743b8132eb54723e"
+      }
+    },
+    {
+      "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+      "version": 11,
+      "status": "resolved",
+      "config_sha_verified": true,
+      "anchors_equal": true,
+      "onsets_equal": true,
+      "goal": {
+        "schema": "di-goal-ref-v1",
+        "kind": "historical_brief",
+        "status": "resolved",
+        "source": {
+          "run_config": "runs/20261120T185416Z-verify-9d392f/config.yaml",
+          "config_sha256": "532970577e9e6594b70ba704186c6d9dce8e887c7d0da66840a7855643909ffc",
+          "brief_name": "room_landscape_80x50_700_hf1440_v11cd",
+          "brief_sha256": null,
+          "objective_version": 11,
+          "scoring_view": "targets.scoring_view.build_scoring_view"
+        },
+        "band_hz": [
+          350.0,
+          8000.0
+        ],
+        "coverage": {
+          "plane_h": {
+            "mode": "corridor",
+            "anchors": [
+              [
+                700.0,
+                80.0,
+                60.0,
+                90.0
+              ],
+              [
+                8000.0,
+                80.0,
+                60.0,
+                90.0
+              ]
+            ],
+            "basis": "total_angle"
+          },
+          "plane_v": {
+            "mode": "corridor",
+            "anchors": [
+              [
+                1000.0,
+                50.0,
+                40.0,
+                60.0
+              ],
+              [
+                8000.0,
+                50.0,
+                40.0,
+                60.0
+              ]
+            ],
+            "basis": "total_angle"
+          },
+          "onset_hz": {
+            "h": 700.0,
+            "v": 1000.0
+          },
+          "derivation": "profile_corridor"
+        },
+        "di": {
+          "slope_target_db_per_dec": 0.0,
+          "slope_tolerance": null,
+          "roughness_tolerance": 1.0
+        },
+        "loading": {
+          "z_min": 0.5,
+          "band_hz": [
+            700.0,
+            5600.0
+          ]
+        },
+        "observation": {
+          "distance_m": 10.0,
+          "width_basis_default": "main_lobe"
+        },
+        "mapping": {
+          "status": "historical_exact",
+          "note": "targets are the run's own scored targets"
+        },
+        "notes": [
+          "Coverage is TOTAL included angle (KH-011).",
+          "Historical diagnosis uses the stored observation bins, not a recomputed objective score.",
+          "Below-onset one-sided scoring is not a DI corridor violation; Objective CD/polar ripple terms are not diagnosed here."
+        ],
+        "digest": "912576d45353cff112d066047e363eee4cf934bf679237d31ae8c3c5e3e47f8e"
+      }
+    }
+  ],
+  "manifest_review": [
+    {
+      "kind": "hf16k_wp3",
+      "status": null,
+      "reason": null,
+      "detail": null,
+      "control": {
+        "run": "runs/20261202T015015Z-screen-5edd2c"
+      },
+      "arms_count": 6
+    },
+    {
+      "kind": "directional_campaign_ledger",
+      "status": "refused",
+      "reason": "no_explicit_control",
+      "detail": "no_explicit_control: the ledger records parent_id labels only (e.g. E6_replay), not a run/design identity; author a reviewed control block before P1",
+      "control": null,
+      "arms_count": 0
+    },
+    {
+      "kind": "termination_overlay",
+      "status": "refused",
+      "reason": "no_explicit_control",
+      "detail": "no_explicit_control: geometry.json names host designs but no verify run; a reviewed control block is required (the overlay was held at the geometry gate, so there is no treatment pair)",
+      "control": null,
+      "arms_count": 0
+    },
+    {
+      "kind": "cd_backbone",
+      "status": null,
+      "reason": null,
+      "detail": null,
+      "control": {
+        "design_hash": "e32ca4607424"
+      },
+      "arms_count": 0
+    },
+    {
+      "kind": "ath_native_transfer",
+      "status": "refused",
+      "reason": "no_explicit_control",
+      "detail": "no_explicit_control: the invalid_mounting runs have no recorded valid-control pairing; author the control identity from the ATH reference table before P1",
+      "control": null,
+      "arms_count": 0
+    }
+  ]
+}

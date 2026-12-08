@@ -1,0 +1,27 @@
+{
+  "http_status": 200,
+  "elapsed_ms": 77.0,
+  "body": {
+    "schema": "di-history-v1",
+    "key": "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339",
+    "index": {
+      "status": "ok",
+      "generation": "20261202T041828Z-9eea76d0b9",
+      "manifest_digest": "e6370d04f2c5b462a2a6fd806a3069ac0ab0911acc10e6b08bbec81ef0fda339"
+    },
+    "came_from": {
+      "launchpad": null,
+      "warm_start_sources": []
+    },
+    "descendants": [],
+    "same_geometry": [
+      {
+        "relationship": "fidelity_pair",
+        "key": "runs/20261120T072543Z-screen-a8074a/designs/68001408e339",
+        "tier": "screen",
+        "solver_sha": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f"
+      }
+    ],
+    "experiments": []
+  }
+}

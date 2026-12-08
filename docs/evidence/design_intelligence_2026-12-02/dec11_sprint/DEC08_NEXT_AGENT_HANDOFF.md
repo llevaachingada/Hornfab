@@ -1,0 +1,35 @@
+# HornFab DI continuation handoff | December 8, 2026
+
+CORE PARTIAL / STRETCH HELD / G3 HOLD. This is a checkpoint, not release approval.
+
+## Resume from actual state
+Canonical checkout C:/Users/hunte/Hrns/hornlab-search; branch hornfab-all-2026-11-18; HEAD 6a2d449d7f61adb7100fc9c416247139696a2cf0. Read AGENTS.md and docs/handoffs/HORNFAB_DI_WEEK_SPRINT_2026-12-07.md, then its controlling docs. TASK_LEDGER.md in this directory is updated. dec08_checkpoint_identity.json records exact relevant source/static bytes and old authority manifest. Existing source modifications are uncommitted and must be preserved. Do not claim this is a full dirty-tree backup. Prior delegation smoke failures remain; no actual parallel AI workers credited. Use one parent, at most three disjoint writers only after ownership checks. No worktrees, new dependencies, lock-file changes, port 8765 changes, real saves, native meshes, solves, queue launches, Git mutations or historical rewrites. Existing staged state must be checked before new work.
+
+## Receipts
+- S00 verified and preserved in local commit 6a2d449d.
+- S01 exact config and inherited brief bytes, version-2 index refusal of v1, installed-provider and interpreter hashing, pre/post builder drift check: prior source/test changes preserved. Prior runtime and archive probes in this directory. Whole-package hash remains conservative. No proof of dependency closure.
+- S01 lookup benchmark s01_lookup_timing_dec08.py/log/exit: 1.523 s initial identity; 3.004/2.985/3.058 s accepted synthetic loader; 0.0136 s existing index refusal. Uses actual host and snapshot with an empty-knob synthetic v2 record under a temporary root. Not a refresh, not proof of live index eligibility or actual public GET performance.
+- S02 public admission/recovery fixture prior 22 passes. Corrected archive probe s02_exact_archive_reconciled_dec08.py/json/exit=0: six candidate treatments and control; all exact rows present, frequency list/backend/tier equal, zero human-approved pairs. cv50 4cf7e5ef7cde; cv100 a5b28b96004b. Review actual field presence and control equivalence; never infer unknown equality from absent fields.
+- S03 dec08_browser/preview.log and recipe.log, screenshots and exact source_hashes.txt: 3/3 preview-only real pilots, recipe member Compare/navigation, no unexpected POSTs or job change. refusal.log: three exact explicit goals preserved, zero admitted knob plans, invalid operator/outside bounds/CAD/missing parent rejected 400, stale generation 404. This refusal script uses browser HTTP transport; not a complete rendered UI plan/check proof.
+- dec08_combined.log/xml/exit=0: 671 passed in 102.40s; dec08_js.log/exit=0: 1 passed, 57 render calls, 17 functions, zero fetches. Not a source-freeze or full baseline. Both lanes idle before and after. No physical jobs or production restart.
+
+## First actionable task: finish S01, before requesting refresh
+Treat complete input dependency coverage and lookup latency as distinct acceptance problems. Keep package-wide hash until proven safe. Trace the authority computation boundary starting at _host_uncached and compute_authority, including config inheritance, seed replay, generator dispatch and sensitivity/record helpers. Existing static probes traverse too much of the package and runtime capture misses native dependencies. Do not merely exclude GUI filenames or trust sys.modules. Design an isolated dependency boundary (prefer a small geometry-only seam and explicitly validated dependency manifest) so unrelated HTTP/GUI edits cannot invalidate the authority. Recheck dynamic import/registry/resource coverage, interpreter/stdlib/native payload, environment and newly shadowing modules. Test source and resource addition/removal/change, exact config/brief drift, native payload drift, GUI/HTTP mutation stability and reproducibility in clean processes. If closure is not defensible, leave the old broad scope and refuse the release.
+
+Investigate lookup overhead with serial measurements: isolate snapshot read/hash, manifest parse/digest, authority artifact decode/digest, local config and package bytes, and runtime-provider payload rehash. Current lookup validates all of these on use. Avoid unsound TTL or mtime-only cache; a content identity cache is valid only with a defensible immutable runtime/source boundary and explicit invalidation contract. Test mutation before/after computation and after lookup, plus worker restart, if proposing a cache. Do not amend historical timing gates or claim an optimization before measuring. Repeat the temporary lookup probe and full route benchmark after changes; compare the actual gate criteria in DI 09. Keep all prior failed evidence. No S05 authority refresh while S01 incomplete.
+
+## Independent offline work
+S02: review the exact archive receipt against WP3 control packet; obtain named human signoff, not fabricated. Preserve missing source/mounting/convergence evidence. S03: finish synthetic UI plan/config-check fixture with public handlers, malformed response and stale plan, remesh refusal, rapid navigation, keyboard, 390/1440 and both themes. Use private loopback server, allowlist only read-only/preview/check POSTs, never save or launch. Existing browser scripts are reproducible starting points. No real admitted plans until authorized S05. Use exact pilot generation and keys from sprint; don't count scratch previews as admission.
+
+## Verification commands
+From canonical repo in PowerShell:
+```powershell
+$env:OMP_NUM_THREADS='1'; $env:OPENBLAS_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'; $env:NUMEXPR_NUM_THREADS='1'; $env:VECLIB_MAXIMUM_THREADS='1'
+$tests=@(Get-ChildItem tests/test_di_*.py | ForEach-Object {$_.FullName})+@('tests/test_di5_experiment_setup.py')+@(Get-ChildItem tests/test_config*.py | ForEach-Object {$_.FullName})+@('tests/test_explorer.py','tests/test_scoring_view.py','tests/test_scoring_view_profiles.py','tests/test_research_provenance.py')
+.venv/Scripts/python.exe -m pytest $tests -m 'not slow and not gpu and not crosscheck and not native' -p no:cacheprovider -o addopts='' -q
+node --test tests/explorer_improve.mjs
+```
+Use new receipt filenames (JUnit, stdout/stderr, exit) and exact source/static identity. Recheck writer ownership, lanes, actual git state. The broader S04/S07 selection in DI 09 and sprint still applies.
+
+## Approval boundaries
+S04 freeze only after S01-03 acceptance; then request separate owner GO for exact prior 19-run/four-key refresh. Preserve CAD refusal; check three current-source records. S06 three real public Improve -> plan -> preview -> experiment-check journeys; no save. S07 adjudicate all 14 G3 rows, including known Explorer p95 regression and outstanding full baseline/human review. S08 native mesh and S09 real save are separately authorized stretch gates. No deployment/push without distinct permission. No BEM/GPU solves. Do not launch an experiment or imply this checkpoint completes the sprint.

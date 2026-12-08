@@ -1,5 +1,21 @@
 # Next development round: priorities (after the beta)
 
+## Current backlog (2026-12-08). Start here
+
+Setup and status: [collaborator handoff](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md). Everything below this section is
+older and kept for background.
+
+| # | Work | Needs |
+|---|---|---|
+| 1 | **DI evidence:** review the six candidate control pairs ([packet](evidence/design_intelligence_2026-12-02/control_review/WP3_REVIEW_PACKET_2026-12-05.md)) | A person |
+| 2 | **DI7 pilot:** run saved experiments to get the first controlled pairs ([proposal](handoffs/design_intelligence/DI7_PILOT_PROPOSAL_2026-12-05.md)). DI6 models come after | GPU approval |
+| 3 | **Universal scoring:** choose the 2 m comparison profile, then run the bounded replay ([adjudication](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md)) | Owner choice |
+| 4 | **Horn shortlist** of 12-20 candidates, then the matched benchmark ([roadmap](handoffs/HORNFAB_PRODUCT_COMPLETION_ROADMAP_2026-12-07.md) Wave 2) | Owner choice, GPU |
+| 5 | **Horn + woofer:** one measured 1-inch driver transfer, and the L1 1250-1600 Hz mesh check ([remaining work](handoffs/HORN_WOOFER_REMAINING_2026-12-02.md)) | Measurement, GPU |
+| 6 | **Prototype and measurement** (roadmap Wave 3) | Hardware |
+| 7 | **Old draft PRs 75, 77, 78, 79:** all conflict with `main`; 75 and 77 hold unique work | Review before closing |
+| 8 | **GUI polish and speed:** plan result lost on resize or theme change; Explorer search tail | Nothing |
+
 > **Routing amendment, 2026-11-17:** this document mixes historical worktree routing with current
 > priorities. Work happens in the canonical checkout `C:/Users/hunte/Hrns/hornlab-search` (owner
 > amendment 2026-11-12 in `AGENTS.md`). Worktree paths below are provenance; do not use them to

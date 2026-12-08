@@ -1,5 +1,6 @@
 """Production adapters with real durable registry and instrumented pipeline boundary."""
 from datetime import datetime, timezone, timedelta
+import importlib.util
 import json
 from types import SimpleNamespace
 
@@ -246,7 +247,12 @@ def test_replay_configuration_and_policy_code_are_bound_before_dispatch(tmp_path
     assert 'objective/replay.py' in status['detail']
 
 
-@pytest.mark.parametrize('pins_status', ['current', 'missing', 'changed'])
+# 'current' compares the cohort's measured pins with the INSTALLED hornlab_beat_bem (absent in CI).
+# Not `requires_beat`: that would move this pure-CPU check into the `native` category.
+@pytest.mark.parametrize('pins_status', [
+    pytest.param('current', marks=pytest.mark.skipif(
+        importlib.util.find_spec('hornlab_beat_bem') is None, reason='no installed solver pin to compare')),
+    'missing', 'changed'])
 def test_execution_requires_current_measured_cohort_dependencies(tmp_path, monkeypatch, pins_status):
     service, package, _ = _prepared(tmp_path, monkeypatch)
     import sys

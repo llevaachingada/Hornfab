@@ -75,6 +75,11 @@ jobs:
         # deps, ~5 min) to save at most half of the test wall clock -- more runner-minutes, not
         # fewer. Shard only when the test wall clock itself exceeds ~10 min (measured, from the
         # artifact below), not before.
+        env:
+          # Replay tests compare J bit for bit. The last digit depends on the BLAS/numpy CPU kernel, and GitHub
+          # hands out different CPUs, so pin the AVX2 kernels the frozen values reproduce on (2026-12-08).
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: "X86_V4 AVX512_ICL AVX512_SPR"
         run: |
           mkdir -p reports
           python -m pytest -m "not slow and not gpu and not crosscheck and not native" -n 2 --dist loadscope \
