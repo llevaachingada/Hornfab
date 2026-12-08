@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-08 - Design Intelligence preview release and collaborator handoff
+
+- DONE: live knob doses, experiment save, Launchpad `brief_override` (closes the 2026-12-02 patched-brief seam items),
+  dose rounding, the CI failures of run 47012788098, and the Explorer data bundle tool.
+- SUPERSEDED: every DI latency item below. The owner waived speed as a gate on 2026-12-08.
+- OPEN (owner): where to host the Explorer data bundle; GitHub invite for the collaborator; draft PRs 75, 77, 78, 79.
+- OPEN (DI): no reviewed controlled pairs, retrieval recall 0.17 against 0.80, no runnable remesh-noise arm.
+- Ordered backlog: [NEXT_DEV_PRIORITIES](NEXT_DEV_PRIORITIES.md).
+
 ## 2026-12-03 (late) - Design Intelligence DI3b partial checkpoint (G3 NOT PASSED)
 
 - DONE: live Improve/History tabs and selection-goal archive workflow; byte-preserving plan export, same-panel request guard and single fresh report in precedents. Targeted tests 460/460; 14 pilots and 24 automated viewport/theme route checks. [HANDOFF_03](handoffs/design_intelligence/HANDOFF_03_2026-12-03.md).

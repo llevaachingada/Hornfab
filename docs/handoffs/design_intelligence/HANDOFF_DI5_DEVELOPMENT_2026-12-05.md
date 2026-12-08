@@ -1,5 +1,7 @@
 # DI5 development continuation — 2026-12-05
 
+> **Superseded 2026-12-08** by [COLLABORATOR_HANDOFF_2026-12-08.md](../COLLABORATOR_HANDOFF_2026-12-08.md). Kept as background.
+
 Owner direction: prioritize functional GUI/UX and continue Astra slice 7 development without converting the failed G3 release gate into a pass. Original release restrictions remain: no GPU/mesh/solve/jobs, production restart, index refresh, or push while baseline is red.
 
 ## Implemented

@@ -1,5 +1,7 @@
 # HANDOFF_03C resume - 2026-12-05
 
+> **Superseded 2026-12-08** by [COLLABORATOR_HANDOFF_2026-12-08.md](../COLLABORATOR_HANDOFF_2026-12-08.md). Kept as background.
+
 **G3 NOT PASSED. Implementation and authorized bounded refresh completed locally. No stage, commit or push; DI4/DI5 remain held, DI6 thresholds not met.**
 
 ## Scope and implementation

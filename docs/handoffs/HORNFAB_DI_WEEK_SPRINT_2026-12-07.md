@@ -1,5 +1,7 @@
 # HornFab Design Intelligence delivery sprint | December 7-11, 2026
 
+> **Superseded 2026-12-08** by [COLLABORATOR_HANDOFF_2026-12-08.md](COLLABORATOR_HANDOFF_2026-12-08.md). Kept as background.
+
 Status: proposed implementation sprint for owner adoption. Friday December 11 is a target, not a promise or permission to execute. Four working days Tue-Fri remain. This is the execution slice of HORNFAB_PRODUCT_COMPLETION_ROADMAP_2026-12-07.md Wave 0, not a replacement scientific spec. AGENTS.md, dated owner amendments, frozen contracts and current acceptance rules prevail. Parent may advance independent offline work while approvals are pending. No release-policy waiver, native mesh, GPU solve, refresh, commit, publication or production restart is authorized by this document alone.
 
 ## 1. Friday deliverable

@@ -1,5 +1,26 @@
 # CONTINUITY
 
+## 2026-12-08 - Design Intelligence preview release, target profiles, CI repair, collaborator handoff
+
+- **Owner decisions (2026-12-08):** responses under about a minute are fine, so speed is not a release gate (G3 row 11
+  waived). DI ships as a preview; G3 rows 6 (reviewed pairs) and 7 (retrieval recall) stay open and are not marked
+  passed. CPU mesh dry-runs are allowed, with no GPU. Machine-local or Windows-float tests may be gated if they still
+  run unchanged on the owner's PC. Plan: [finish and handoff](handoffs/HORNFAB_FINISH_AND_HANDOFF_PLAN_2026-12-08.md).
+- **Knob authority is computed live.** `POST /api/explorer/di/authority` computes one horn's table and keeps it in
+  memory, bound to the config bytes. GET routes never compute. The saved table, `authority_runtime.py` and
+  `build-index --authority-keys` are removed; old indexes still load. Removed tests covered only that saved table:
+  `test_di_authority_runtime.py`, five in `test_di_precedents.py`, one in `test_di_operators.py`.
+- **Experiments can be saved.** `POST /api/explorer/di/experiment-save` needs the approval digest, meshes every arm on
+  the CPU, then writes to `examples/explorer/`. Any preview warning keeps an arm preview-only. Nothing launches.
+- **Pilot results:** tables match the 2026-12-08 reference digests (8, 18, 9 knobs; 7, 19 and 51 s). All five suggested
+  plans on the three horns passed check, mesh and save. Rebuilt parent meshes are byte-identical to the archive. The
+  CAD pilot refuses with `cad_body`. One full journey was also clicked through in the GUI on a private port.
+- **Fixed on the way:** suggested doses were rounded up past the search box and then refused; they now round toward zero.
+- **Target profiles in Launchpad.** A draft accepts `brief_override` (`hornlab-woofer-target-v1`), shows old and new
+  values, and refuses a save that differs from what was shown. The scored top-level target changes with the brief.
+- **CI:** the 16 failures of run 47012788098 are fixed or gated on a confirmed cause.
+- **Data:** `tools/data/explorer_bundle.py` packs the Explorer snapshot, DI index and pilot runs (72 MB). Not uploaded.
+
 ## 2026-12-03 (late) - Design Intelligence DI3b partial checkpoint; G3 not passed
 
 - DI1/DI2/DI3b implementation and Improve/History live wiring, on generation `20261202T041828Z-9eea76d0b9`. Browser selection-goal workflow on FAV-001 (4140768780f0): archived findings, 10 P4 unmeasured analogies, Compare, unapproved draft plan. No causal or historical-v11 claim.

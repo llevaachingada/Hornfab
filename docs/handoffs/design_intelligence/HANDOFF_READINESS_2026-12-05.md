@@ -1,5 +1,7 @@
 # Local checkout handoff readiness — 2026-12-05
 
+> **Superseded 2026-12-08** by [COLLABORATOR_HANDOFF_2026-12-08.md](../COLLABORATOR_HANDOFF_2026-12-08.md). Kept as background.
+
 This is a handoff of **unfinished local work**, not a release certification. Canonical checkout:
 `C:/Users/hunte/Hrns/hornlab-search`; observed branch `hornfab-all-2026-11-18`, HEAD `755f4706`.
 Verify Git, live processes and queue state again before acting. Another checkout receives only
