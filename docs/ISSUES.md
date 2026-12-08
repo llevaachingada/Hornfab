@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-08 (evening)
+
+- DONE: horn-page Bayesian studies, 12-inch beam model, Bayesian engine check in `doctor`.
+- OPEN: finish the GUI and API route audit; run the 13 preregistered GPU solves.
+- OPEN: the local Explorer snapshot was rebuilt; the data bundle still holds the Dec 2 one. Repack before sharing.
+
 ## 2026-12-08 - Design Intelligence preview release and collaborator handoff
 
 - DONE: live knob doses, experiment save, Launchpad `brief_override` (closes the 2026-12-02 patched-brief seam items),

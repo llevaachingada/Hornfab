@@ -83,7 +83,10 @@ def test_measurement_records_are_sourced_and_support_the_piston_model():
         data, c = Q.load_measurements(ROOT, path.stem), cone(path.stem)
         hz = data["beam_check"]["minus3db_30deg_hz"]
         level = 20 * math.log10(abs(piston_directivity(hz, math.sqrt(c.sd_m2 / math.pi), 30.0)))
-        assert level == pytest.approx(-3.0, abs=0.6), path.stem
+        if c.sd_cm2 < 460:                      # 10-inch: the ideal piston holds
+            assert level == pytest.approx(-3.0, abs=0.6), path.stem
+        a = Q.beam_model(c, data)["radius_m"]   # every woofer: its own lab point is reproduced
+        assert 20 * math.log10(abs(piston_directivity(hz, a, 30.0))) == pytest.approx(-3.0, abs=0.05)
     limited, info = Q.with_measured_excursion(cone("faitalpro_10pr330"), Q.load_measurements(ROOT, "faitalpro_10pr330"))
     assert limited.xmax_mm == pytest.approx(4.99) and info["published_mm"] == 7.37
     kept, _ = Q.with_measured_excursion(cone("bc_10nw76"), Q.load_measurements(ROOT, "bc_10nw76"))
@@ -106,3 +109,20 @@ def test_options_work_without_explorer_data(tmp_path):
     assert out["horns"] == [] and "EXPLORER_DATA_BUNDLE" in out["notes"][-1]
     with pytest.raises(ValueError, match="unknown woofer"):
         hw_quick(tmp_path, {"woofer": ["../secrets"]})
+
+
+def test_twelve_inch_cones_use_the_lab_average_not_the_ideal_piston():
+    twelve, ten = Q.beam_model(cone("faitalpro_12pr300"), None), Q.beam_model(cone(), None)
+    assert ten["basis"] == "ideal piston" and ten["factor"] == 1.0
+    assert twelve["basis"].startswith("average") and 0.65 < twelve["factor"] < 0.72
+    level = 20 * math.log10(abs(piston_directivity(930.0, twelve["radius_m"], 30.0)))
+    assert level == pytest.approx(-3.0, abs=0.3)
+
+
+def test_every_library_woofer_loads_and_is_self_consistent():
+    for path in TS.glob("*.yaml"):
+        c = cone(path.stem)
+        cms = 1.0 / ((2 * math.pi * c.fs_hz) ** 2 * c.mms_kg)
+        vas_l = 1.2 * 343.0 ** 2 * c.sd_m2 ** 2 * cms * 1e3
+        # 10NMB420 is discontinued and its maker page is gone; its published Vas disagrees by 16%.
+        assert vas_l == pytest.approx(float(c.raw["vas_l"]), rel=0.17 if path.stem == "eighteensound_10nmb420" else 0.05), path.stem

@@ -58,7 +58,7 @@ export function resultHtml(d) {
       </div>${s.cautions.length ? `<ul class="alert warn">${s.cautions.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}` : ""}
       ${m.good_hz.length ? `<p class="hint">Passes driver limit, loading and beam match: ${m.good_hz.map(r => `${r[0]}–${r[1]} Hz`).join(", ")}. Lower usually means a taller listening window.</p>` : ""}
     </section>
-    <section class="card">${chartSvg(c.freqs_hz, [{name: "horn horizontal", y: c.horn_h_deg, color: "var(--accent)"}, {name: "horn vertical", y: c.horn_v_deg, color: "var(--accent)", dash: "5 3"}, {name: "woofer (ideal piston)", y: c.woofer_deg, color: "var(--cat-2)"}],
+    <section class="card">${chartSvg(c.freqs_hz, [{name: "horn horizontal", y: c.horn_h_deg, color: "var(--accent)"}, {name: "horn vertical", y: c.horn_v_deg, color: "var(--accent)", dash: "5 3"}, {name: `woofer (${m.woofer_beam.basis})`, y: c.woofer_deg, color: "var(--cat-2)"}],
       {label: "Beam width at −6 dB", unit: "degrees", lo: 0, hi: 180, marks: s ? [{hz: s.hz, text: `${s.hz} Hz`}] : []})}</section>
     <section class="card"><h3>Bass: ${esc(d.woofer.name)} in ${num(b.volume_l, "L")} ${esc(b.kind)}</h3>
       ${chartSvg(b.curve.freqs_hz, [{name: "at 2.83 V", y: b.curve.spl_2v83_db, color: "var(--accent)"}, {name: "maximum", y: b.curve.spl_max_db, color: "var(--cat-2)"}],

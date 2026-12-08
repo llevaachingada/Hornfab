@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-08 (evening) - Bayesian horn-page path repaired, 12-inch woofer model, portability
+
+- **"Let the model propose" never worked:** its studies looked for the setup in the wrong folder, and renaming the task
+  orphaned every solve of it. It now keeps the original task and builds its own training data. Checked through the server
+  app: 219 solves found, study created in 31 s, analysis and proposal completed. v4/v7 tasks with at least 100 solves
+  qualify; v10/v11 tasks need a registered task and briefs that meet the size rules.
+- **12-inch woofers:** three lab tests put the 30-degree -3 dB point at 900-1000 Hz, about 30% below an ideal piston. Quick
+  two-way now uses that. Added B&C 12NDL88, 12PE32, 12MH32 and FaitalPRO 12PR310. 18 of 19 woofers' T/S agree within 5%.
+- **Portability:** `doctor` reports the Bayesian engine; `.venv-bayes` or `HORNLAB_STUDY_PYTHON` selects it. Night queue
+  scripts default to their own checkout.
+- **Not run:** the full suite on this commit, and the 13 preregistered GPU solves. The GUI route audit was stopped early.
+
 ## 2026-12-08 (afternoon) - Quick two-way page, DI on found horns, woofer lab data, old PRs closed
 
 - **Quick two-way** (`#/hw/quick`, `system/quick_two_way.py`, `gui/data_hw_quick.py`): solved horn + library woofer + box.

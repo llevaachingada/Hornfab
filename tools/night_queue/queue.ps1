@@ -32,8 +32,9 @@ param(
     [string]$Admission = "",                             # optional: admission packet JSON passed to every runner
     [switch]$DryRun,                                     # print each night's plan instead of solving
     [string]$Log = "runs\nights\queue.log",
-    [string]$Repo = "C:\Users\hunte\Hrns\hornlab-search"
+    [string]$Repo = ""                                    # default: this checkout
 )
+if (-not $Repo) { $Repo = Split-Path (Split-Path $PSScriptRoot) }
 Set-Location $Repo
 # Unattended: a held GPU lock must stop a job, not just warn (AGENTS.md). An explicit value wins.
 if (-not $env:HORNLAB_GPU_LOCK) { $env:HORNLAB_GPU_LOCK = "refuse" }

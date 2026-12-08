@@ -21,12 +21,27 @@ from .package import verify_package
 from .service import DraftAttemptJournal
 
 
+STUDY_ENGINE_MODULES = ('torch', 'botorch', 'gpytorch', 'hornlab_mesher')
+
+
 def study_interpreter(root):
-    """Prefer the current interpreter, otherwise the sanctioned isolated bayes env."""
-    if all(importlib.util.find_spec(name) is not None for name in ('torch', 'botorch', 'gpytorch', 'hornlab_mesher')):
+    """The Python that runs Bayesian study workers.
+
+    In order: ``HORNLAB_STUDY_PYTHON``; this interpreter when it has the engine; ``.venv-bayes`` in
+    the checkout; the owner's original isolated environment. With none of them this interpreter is
+    returned and callers report the missing engine.
+    """
+    chosen = os.environ.get('HORNLAB_STUDY_PYTHON')
+    if chosen:
+        return Path(chosen)         # an explicit but wrong path must fail loudly, not fall through
+    if all(importlib.util.find_spec(name) is not None for name in STUDY_ENGINE_MODULES):
         return Path(sys.executable)
-    candidate = Path(root).resolve().parent / 'oc-wt' / 'bo-study' / 'bayes-venv' / 'Scripts' / 'python.exe'
-    return candidate if candidate.is_file() else Path(sys.executable)
+    root = Path(root).resolve()
+    for venv in (root / '.venv-bayes', root.parent / 'oc-wt' / 'bo-study' / 'bayes-venv'):
+        for candidate in (venv / 'Scripts' / 'python.exe', venv / 'bin' / 'python'):
+            if candidate.is_file():
+                return candidate
+    return Path(sys.executable)
 
 
 def _json(service, study_id, kind):

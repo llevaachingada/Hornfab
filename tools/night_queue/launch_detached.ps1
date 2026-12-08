@@ -14,8 +14,9 @@ Example:
 param(
     [Parameter(Mandatory = $true)][string]$Script,
     [string]$ScriptArgs = "",
-    [string]$Repo = "C:\Users\hunte\Hrns\hornlab-search"
+    [string]$Repo = ""                                    # default: this checkout
 )
+if (-not $Repo) { $Repo = Split-Path (Split-Path $PSScriptRoot) }
 $full = if ([System.IO.Path]::IsPathRooted($Script)) { $Script } else { Join-Path $Repo $Script }
 if (-not (Test-Path $full)) { Write-Error "script not found: $full"; exit 2 }
 $cmd = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$full`" $ScriptArgs"

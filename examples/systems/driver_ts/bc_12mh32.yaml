@@ -1,0 +1,19 @@
+# Maker page read 2026-12-08, 8-ohm version. Published values only.
+name: B&C 12MH32
+kind: cone
+re_ohm: 5.2
+le_mh: 0.83
+bl_tm: 22.3
+sd_cm2: 522
+xmax_mm: 5.0
+p_aes_w: 400
+fs_hz: 53
+qms: 7.2
+mms_g: 54
+vas_l: 63
+cutout_mm: 282
+depth_mm: 133
+frame_od_mm: 316
+sens_db_2v83: 101
+source: "https://www.bcspeakers.com/en/products/lf-driver/12/8/12MH32"
+notes: "p_aes_w is the published nominal rating, not program power. Qes 0.20, Qts 0.19; bolt circle 296 mm; flange 12 mm."

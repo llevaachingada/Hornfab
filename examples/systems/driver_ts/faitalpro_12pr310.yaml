@@ -1,0 +1,22 @@
+# Maker page read 2026-12-08, 8-ohm version. Published values only.
+name: FaitalPRO 12PR310
+kind: cone
+re_ohm: 5.4
+le_mh: 0.61
+bl_tm: 14.4
+sd_cm2: 533
+xmax_mm: 4.92
+p_aes_w: 300
+fs_hz: 54
+qms: 11.6
+mms_g: 46.9
+mmd_g: 33.0
+cms_mm_per_n: 0.19
+rms_kg_s: 1.4
+vas_l: 73.5
+cutout_mm: 282
+depth_mm: 135
+frame_od_mm: 316
+sens_db_2v83: 99
+source: "https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101050130"
+notes: "p_aes_w is the published nominal rating, not program power. Qes 0.41, Qts 0.40; Xmax is (winding - gap)/2 + gap/3; bolt circle 298.5 mm; flange 12 mm."

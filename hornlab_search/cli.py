@@ -258,6 +258,23 @@ class Doctor:
         self.run("gpu-hygiene", fn)
 
 
+    def check_bayes_engine(self):
+        """Informational: Bayesian studies are optional, so a missing engine is never a failure."""
+        def fn():
+            from hornlab_search.studies.production import STUDY_ENGINE_MODULES, study_interpreter
+            python = study_interpreter(REPO)
+            code = f"import importlib.util as u; print(*[n for n in {STUDY_ENGINE_MODULES!r} if u.find_spec(n) is None])"
+            try:
+                probe = subprocess.run([str(python), "-c", code], capture_output=True, text=True, timeout=30)
+                missing = probe.stdout.split() if probe.returncode == 0 else ["a working interpreter"]
+            except (OSError, subprocess.TimeoutExpired):
+                missing = ["a working interpreter"]
+            if not missing:
+                return True, f"ready ({python})"
+            return True, (f"not installed, so Bayesian studies are off (missing {', '.join(missing)} in {python}); "
+                          "see docs/guides/BAYESIAN_STUDIES_RUNBOOK.md")
+        self.run("bayes-engine", fn)
+
     def check_disk_space(self):
         """Report free GB for the drives holding runs/, cache/, dataset/."""
         def fn():
@@ -300,6 +317,7 @@ def _cmd_doctor() -> int:
     d.check_configs()
     d.check_roundtrip()
     d.check_gpu_hygiene()
+    d.check_bayes_engine()
     d.check_disk_space()
     any_fail = False
     for label, ok, reason in d.results:

@@ -485,7 +485,9 @@ def _resolve_input(root, value, default: Path | None, label: str) -> Path:
     else:
         path = Path(str(value))
         if not path.is_absolute():
-            path = Path(root) / path
+            # A horn-page study names its setup relative to the checkout (examples/explorer/...).
+            in_study = Path(root) / path
+            path = in_study if in_study.exists() or not (REPO_ROOT / path).exists() else REPO_ROOT / path
     path = path.resolve()
     if not _inside(path, _allowed_roots(root)):
         raise Unavailable(

@@ -865,6 +865,7 @@ class App:
             from ..explorer import launchpad as LP
             b = body or {}
             spec = LP.study_spec(self.root, str(b.get("saved") or ""), policy=str(b.get("policy") or "turbo"))
+            spec["source"] = LP.study_data(self.root, str(b.get("saved") or ""))
             import hashlib as _hl
             # deterministic: the same saved setup + policy can never create two studies (double click)
             idem = str(b.get("idempotency_key") or "") or "explorer-" + _hl.sha256(

@@ -139,6 +139,47 @@ def _identity_exclusion(shard, row, entry, reason, detail) -> dict:
             'source': {'shard': shard, 'row': row}}
 
 
+def compatible_groups(cfg, dataset, *, pool=None, run_ids=None):
+    """``(groups, excluded)``: successful screen records of this exact task, by physical identity."""
+    dataset = Path(dataset).resolve()
+    pool_names = set(pool['names']) if pool else {cfg.name}
+    groups = {}
+    excluded = Counter()
+    for shard, row, meta, _ in iter_dataset_rows(dataset):
+        if catalog._config_name(meta) not in pool_names:
+            if pool:
+                excluded['unrelated_or_missing_config'] += 1
+            continue
+        if pool and (meta.get('config_name') != catalog._config_name(meta)
+                     or (meta.get('provenance') or {}).get('config') != meta.get('config_name')):
+            excluded['source_config_provenance_mismatch'] += 1
+            continue
+        solve = catalog._solve_block(meta)
+        if (meta.get('ok') is not True or meta.get('objective_version') != cfg.objective_version
+                or solve.get('mode') != 'screen' or solve.get('backend') != cfg.solve.backend):
+            excluded['failed_or_incompatible_version_backend_fidelity'] += 1
+            continue
+        entry = catalog._record_entry(dataset, {'shard': shard, 'name': f'shard-{shard:04d}.jsonl'},
+                                      {'row': row, 'meta': meta, 'line': row + 1, 'offset': None},
+                                      index_entry=None)
+        if run_ids is not None and entry.get('run_id') not in run_ids:
+            excluded['other_runs'] += 1
+            continue
+        # bo.data joins catalog locators by the explicit dataset root's name.
+        entry['source']['root'] = dataset.name
+        prov = entry['provenance']
+        key = (entry['dependency_hash'], entry['grid_hash'], prov.get('brief_hash'),
+               entry['task_identity'])
+        groups.setdefault(key, []).append((shard, row, meta, entry))
+    return groups, excluded
+
+
+def available(config, dataset) -> int:
+    """Size of the group :func:`prepare` would train on (0 when there is none). Replays nothing."""
+    groups, _ = compatible_groups(load_config(config), dataset)
+    return max(map(len, groups.values()), default=0)
+
+
 def prepare(config, dataset, out, *, limit=256, run_ids=None,
             allow_unranked_replay=False, expected_score_identity=None,
             expected_brief_hash=None):
@@ -171,36 +212,8 @@ def prepare(config, dataset, out, *, limit=256, run_ids=None,
     if out == dataset or dataset in out.parents:
         raise ValueError('output must be outside the source dataset')
     cfg = load_config(config)
-    pool_names = set(pool['names']) if pool else {cfg.name}
     brief = replay.brief_from_config(config)
-    groups = {}
-    excluded = Counter()
-    for shard, row, meta, _ in iter_dataset_rows(dataset):
-        if catalog._config_name(meta) not in pool_names:
-            if pool:
-                excluded['unrelated_or_missing_config'] += 1
-            continue
-        if pool and (meta.get('config_name') != catalog._config_name(meta)
-                     or (meta.get('provenance') or {}).get('config') != meta.get('config_name')):
-            excluded['source_config_provenance_mismatch'] += 1
-            continue
-        solve = catalog._solve_block(meta)
-        if (meta.get('ok') is not True or meta.get('objective_version') != cfg.objective_version
-                or solve.get('mode') != 'screen' or solve.get('backend') != cfg.solve.backend):
-            excluded['failed_or_incompatible_version_backend_fidelity'] += 1
-            continue
-        entry = catalog._record_entry(dataset, {'shard': shard, 'name': f'shard-{shard:04d}.jsonl'},
-                                      {'row': row, 'meta': meta, 'line': row + 1, 'offset': None},
-                                      index_entry=None)
-        if run_ids is not None and entry.get('run_id') not in run_ids:
-            excluded['other_runs'] += 1
-            continue
-        # bo.data joins catalog locators by the explicit dataset root's name.
-        entry['source']['root'] = dataset.name
-        prov = entry['provenance']
-        key = (entry['dependency_hash'], entry['grid_hash'], prov.get('brief_hash'),
-               entry['task_identity'])
-        groups.setdefault(key, []).append((shard, row, meta, entry))
+    groups, excluded = compatible_groups(cfg, dataset, pool=pool, run_ids=run_ids)
     if not groups:
         raise ValueError('no successful screen records for the selected task/backend/version')
     key = sorted(groups, key=lambda k: (-len(groups[k]), str(k)))[0]
