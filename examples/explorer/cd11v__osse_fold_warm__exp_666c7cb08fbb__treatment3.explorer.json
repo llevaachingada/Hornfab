@@ -1,0 +1,23 @@
+{
+  "arm_index": 3,
+  "arm_role": "treatment",
+  "brief": "examples/explorer/cd11v__osse_fold_warm__exp_666c7cb08fbb__treatment3.brief.yaml",
+  "brief_sha256": "6e888f3a39e3f14e62f39032b3ba5c77630a97cd23b9e672db9be7d0102b1770",
+  "child_design_hash": "33c53f3e9a8e",
+  "config": "examples/explorer/cd11v__osse_fold_warm__exp_666c7cb08fbb__treatment3.yaml",
+  "created_utc": "2026-12-08T19:49:39+00:00",
+  "generation": "20261202T041828Z-9eea76d0b9",
+  "manifest": "cd11v__osse_fold_warm__exp_666c7cb08fbb.experiment.json",
+  "operator": {
+    "id": "knob:k",
+    "params_change": {
+      "k": 2.8125334852
+    },
+    "version": "op-v1"
+  },
+  "parent_design_hash": "68001408e339",
+  "parent_key": "runs/20261120T185520Z-verify-fec2a6/designs/68001408e339",
+  "plan_digest": "666c7cb08fbbaabdf06b0a820d0f03e06a7f2c0c52b4d618296447ab91671027",
+  "schema": "horn_explorer_launchpad_v2",
+  "yaml_sha256": "d514214d9a13b854082f2b2c6284f40d2ad223baa837f97288fcb72d1ec25305"
+}

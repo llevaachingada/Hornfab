@@ -9,7 +9,7 @@
 
 [Targeted repository hardening](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) - historical audit and proposed implementation order. **REFERENCE**. Current patch: [CONTINUITY](CONTINUITY.md), [ISSUES](ISSUES.md); [BO geometry preflight](TOOLS.md#bo-identity-encoding-and-metric-bo). **CURRENT**.
 
-[Collaborator handoff 2026-12-08](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md) - start here: what works, setup, DI walkthrough, known limits. [Explorer data bundle](guides/EXPLORER_DATA_BUNDLE.md) · [finish plan](handoffs/HORNFAB_FINISH_AND_HANDOFF_PLAN_2026-12-08.md)
+[Collaborator handoff 2026-12-08](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md) - start here: what works, setup, DI walkthrough, known limits. [Explorer data bundle](guides/EXPLORER_DATA_BUNDLE.md) · [user testing guide](guides/USER_TESTING_2026-12-08.md) · [woofer research](research/woofer_measurements_2026-12-08/SOURCES.md) · [finish plan](handoffs/HORNFAB_FINISH_AND_HANDOFF_PLAN_2026-12-08.md)
 
 [Universal scoring + canonical comparison](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md) - 2026-12-02/03: senior adjudication over the Explorer archive (canonical J covers 2 of 6 families), [hardening protocol](handoffs/universal_scoring_2026-12-02/07_SENIOR_HARDENING_AND_PILOT_PROTOCOL.md) H01-H08, and the [Gate 3 pilot results](handoffs/universal_scoring_2026-12-02/08_PILOT_RESULTS.md) (2 m and 10 m comparison columns, ledger agreement, sensitivity). Experimental 2 m brief: `examples/briefs/cd_v11_2026-12-02/compare_2m_90x90_700_hf5500_v11cd.yaml`. **CURRENT**.
 

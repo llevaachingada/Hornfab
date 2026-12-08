@@ -25,8 +25,11 @@ it; without it the status is ``not_computed`` and nothing expensive runs on a GE
 
 from __future__ import annotations
 
+import copy
+import hashlib
 import math
 import threading
+from dataclasses import replace
 from pathlib import Path
 
 from .contracts import DIError, KNOB_ROLES as KNOB_ROLES_VOCAB, KNOB_ROLES_VOCAB as ROLES_VERSION
@@ -312,7 +315,7 @@ def _host_uncached(snap, root, obs_ref: dict) -> dict:
     row = _row(snap, obs_ref)
     key = row["key"]
     try:
-        o, cfg_file, _ddir, _design = L._source(Path(root), snap, key)
+        _o, cfg_file, _ddir, design = L._source(Path(root), snap, key)
     except (L.LaunchpadError, FileNotFoundError, OSError) as exc:
         return {"ok": False, "row": row, "status": "not_supported", "code": "no_source_config",
                 "reason": str(exc)[:300], "key": key}
@@ -341,6 +344,15 @@ def _host_uncached(snap, root, obs_ref: dict) -> dict:
         return {"ok": False, "row": row, "status": "not_supported", "code": "seed_unavailable",
                 "reason": f"{type(exc).__name__}: {str(exc)[:260]}", "key": key}
     gate = seed_hash[:len(h)] == h if h else False
+    if h and not gate:
+        # A horn a search FOUND is not its config's seed. Start from its stored parameters, the way
+        # Launchpad's Refine does (06 section 1.3). Only an exact hash match is accepted.
+        found = _found_horn(cfg, design, h)
+        if found is not None:
+            cfg, space, seed_hash = found
+            gate = True
+            design_file = (_ddir / "design.json").absolute()
+            config_inputs[design_file] = hashlib.sha256(design_file.read_bytes()).hexdigest()
     record_ok, record_reason, mouth_height = False, None, None
     if gate:
         try:
@@ -357,6 +369,38 @@ def _host_uncached(snap, root, obs_ref: dict) -> dict:
             "_config_inputs": config_inputs,
             "seed_hash": seed_hash, "record_ok": record_ok, "record_reason": record_reason,
             "record_mouth_height_mm": mouth_height}
+
+
+def _found_horn(cfg, design: dict, design_hash: str):
+    """``(cfg, space, seed_hash)`` seeded with a stored design's own parameters, or None."""
+    from ..design.space import DesignSpace
+
+    gen = design.get("generator")
+    if cfg.generator and isinstance(gen, dict) and isinstance(gen.get("knobs"), dict):
+        seed = copy.deepcopy(gen["knobs"])
+    elif cfg.generator:
+        return None                 # params hold generated geometry, not this config's knobs
+    else:
+        seed = copy.deepcopy(design["params"])
+    raw = copy.deepcopy(cfg.raw)
+    raw["seed_params"] = copy.deepcopy(seed)
+    bounds = copy.deepcopy(dict(cfg.bounds_raw))
+    for key, b in bounds.items():
+        value = _fin(seed.get(key))
+        lo, hi = _fin((b or {}).get("lo")), _fin((b or {}).get("hi"))
+        if value is None or lo is None or hi is None:
+            continue
+        searched = b.get("search", True) is not False and hi > lo
+        if not searched and not lo <= value <= hi:      # a frozen knob must hold this horn's value
+            bounds[key] = {**b, "lo": value, "hi": value, "search": False}
+    raw["bounds"] = copy.deepcopy(bounds)
+    try:
+        new = replace(cfg, seed_params=seed, bounds_raw=bounds, raw=raw)
+        space = DesignSpace.from_config(new)
+        seed_hash = space.seed.hash()
+    except Exception:  # noqa: BLE001 - an unreproducible design keeps the typed seed refusal
+        return None
+    return (new, space, seed_hash) if seed_hash[:len(design_hash)] == design_hash else None
 
 
 def _catalog_typologies(family: str) -> list[str]:

@@ -501,8 +501,12 @@ assert.ok(Array.isArray(E.FIELDS), "FIELDS must be exported for the URL test");
   assert.ok(ready.includes('data-di-setup-save="abc123"') && ready.includes("saving does not run them"));
   const ask=E.authorityHtml({status:"not_computed",needed:true});
   assert.ok(ask.includes("data-di-authority-compute") && ask.includes("up to about a minute"));
-  for (const a of [undefined,{status:"computed"},{status:"refused"},{status:"not_computed",needed:false}])
-    assert.equal(E.authorityHtml(a),"");
+  const planned=[{actions:{plan:true}}];
+  for (const a of [undefined,{status:"computed"},{status:"not_computed",needed:false}])
+    assert.equal(E.authorityHtml(a,planned),"");
+  assert.ok(E.authorityHtml({status:"computed"},[]).includes("nothing to recommend"));
+  const no=E.authorityHtml({status:"refused",reason:"<b>cad_body"},[]);
+  assert.ok(no.includes("&lt;b&gt;cad_body") && !no.includes("data-di-authority-compute"));
   const plan=clone(PLAN); plan.route.supported=true;
   assert.ok(E.planHtml(plan,null,true).includes("omit the optional remesh-noise arm"));
   assert.ok(!E.planHtml(plan,null,true).includes("data-di-setup-check"));

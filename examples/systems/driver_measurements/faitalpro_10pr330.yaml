@@ -1,0 +1,24 @@
+# Values read from the article text on 2026-12-08, not from its graphs.
+schema: hornlab-woofer-measurements-v1
+driver_id: faitalpro_10pr330
+upper_crossover:
+  hz: 1750
+  reason: "3 dB down at 30 degrees; the reviewer suggests crossing over here or lower."
+  source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+excursion_10pct_mm:
+  value: 4.99
+  basis: "Klippel displacement limit for 10% distortion (the lower of motor and suspension)"
+  source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+beam_check:
+  minus3db_30deg_hz: 1750
+  source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+facts:
+  - text: "Response rises from 300 to 800 Hz, then falls about 4 dB towards a cone breakup near 3 kHz. Plan on EQ."
+    source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+    source_type: independent_lab
+  - text: "Two samples matched within 0.7 dB up to 2 kHz."
+    source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+    source_type: independent_lab
+  - text: "Dust cap 3.8 in (97 mm) across. Physical coil overhang 4.7 mm against a published Xmax of 7.37 mm."
+    source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+    source_type: independent_lab

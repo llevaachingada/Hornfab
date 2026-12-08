@@ -6,9 +6,13 @@
   dose rounding, the CI failures of run 47012788098, and the Explorer data bundle tool.
 - DONE: `verify` accepts `--size-policy-exception` (verify never enforced the policy). `queue.ps1` and the night
   wrappers default `HORNLAB_GPU_LOCK` to `refuse`; an explicit value still wins.
-- OPEN: resumed-run count mismatch (108 valid reported against 120 ndjson rows, `strict_draw_cap`). Not diagnosed.
+- EXPLAINED: resumed-run count mismatch. Cache replays after a resume count as draws, not as new valid results. No data lost.
 - SUPERSEDED: every DI latency item below. The owner waived speed as a gate on 2026-12-08.
-- OPEN (owner): where to host the Explorer data bundle; GitHub invite for the collaborator; draft PRs 75, 77, 78, 79.
+- OPEN (owner): where to host the Explorer data bundle; start the 13 preregistered knob-effect solves
+  (`docs/evidence/di7_first_pairs_2026-12-08/`). Old draft PRs are closed.
+- DONE: Quick two-way page with a bass view (closes the "no LF seat" items); DI accepts found horns.
+- OPEN (horn + woofer): no driver phase or acoustic-centre data exists publicly, so delay and summed response stay
+  unpredicted. The L1 1250-1600 Hz Boundary Lab mesh check is still not run.
 - OPEN (DI): no reviewed controlled pairs, retrieval recall 0.17 against 0.80, no runnable remesh-noise arm.
 - Ordered backlog: [NEXT_DEV_PRIORITIES](NEXT_DEV_PRIORITIES.md).
 

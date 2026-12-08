@@ -1,5 +1,22 @@
 # CONTINUITY
 
+## 2026-12-08 (afternoon) - Quick two-way page, DI on found horns, woofer lab data, old PRs closed
+
+- **Quick two-way** (`#/hw/quick`, `system/quick_two_way.py`, `gui/data_hw_quick.py`): solved horn + library woofer + box.
+  Shows beam match at the horn's -6 dB edge, loading, driver limit, vertical null, bass and a suggested crossover. CPU
+  only. It joins existing models and predicts no summed response, phase or delay.
+- **Woofer research:** `docs/research/woofer_measurements_2026-12-08/`. Three audioXpress lab tests were read and stored in
+  `examples/systems/driver_measurements/`. The ideal piston puts the 30-degree -3 dB point within 10% of all three.
+  Not found for any woofer: cone depth, surround width, phase or acoustic centre.
+- **DI accepts horns a search found**, not only a config's seed. It rebuilds them from stored parameters with the same
+  exact-hash gate. Before: 7 of 9 sampled horns refused as `parent_seed_mismatch`. After: 1 of 30, and no crashes.
+- **First knob-effect experiments are saved and preregistered, not run:** `docs/evidence/di7_first_pairs_2026-12-08/`,
+  13 screen solves with `tools/analysis/di_pair_runs.py`. They wait for the owner to start them.
+- **Resumed-run count explained:** after a resume, candidates of the interrupted generation come back as cache hits. They
+  count as draws, not as new valid results (run `a1df06`: 120 draws, 108 counted, 120 real solves). No data is lost.
+- PRs 75, 77, 78 and 79 closed as superseded; branches kept. Focused suites: 1410 passed, 11 skipped.
+- Testing guide: [USER_TESTING_2026-12-08](guides/USER_TESTING_2026-12-08.md).
+
 ## 2026-12-08 - Design Intelligence preview release, target profiles, CI repair, collaborator handoff
 
 - **Owner decisions (2026-12-08):** responses under about a minute are fine, so speed is not a release gate (G3 row 11

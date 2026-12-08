@@ -1115,6 +1115,7 @@ function nextHtml(o, L) {
       ? "This horn was only <b>screened</b> (a quick, coarser solve). Before investing in a new search, verifying it re-solves the same shape at higher fidelity."
       : "This horn has a <b>higher-fidelity verification</b> solve. A new search can refine the shape around it."}</p>
     <p>${screened && L.run_id ? `<button class="btn" id="hp-verify">Verify this horn…</button> ` : ""}
+       <a class="btn" href="#/hw/quick?${esc(new URLSearchParams({horn: o.key}))}" title="beam match, crossover and bass with a real woofer">Try with a woofer →</a>
        <button class="btn" id="hp-refine" title="CMA search: small steps around this exact shape"><b>Refine it…</b></button>
        <button class="btn" id="hp-explore" title="CMA-ME: deliberately varied shapes with different beam widths">Explore around it…</button>
        <button class="btn" id="hp-bayes" title="Bayesian optimisation: a model trained on every compatible solved horn proposes new shapes">Let the model propose…</button></p>

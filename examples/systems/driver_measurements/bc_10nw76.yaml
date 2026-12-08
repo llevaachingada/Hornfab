@@ -1,0 +1,27 @@
+# Values read from the article text on 2026-12-08, not from its graphs.
+schema: hornlab-woofer-measurements-v1
+driver_id: bc_10nw76
+upper_crossover:
+  hz: 1600
+  reason: "3 dB down at 30 degrees; the reviewer suggests crossing over here or lower."
+  source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+excursion_10pct_mm:
+  value: 11.3
+  basis: "Klippel displacement limit for 10% distortion (the lower of motor and suspension)"
+  source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+beam_check:
+  minus3db_30deg_hz: 1600
+  source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+facts:
+  - text: "On-axis response within 2 dB from 400 Hz to 2 kHz, with small cone breakup peaks at 2.3 and 3.2 kHz."
+    source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+    source_type: independent_lab
+  - text: "Third-harmonic distortion below 0.75% at 104 dB, 1 m."
+    source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+    source_type: independent_lab
+  - text: "Two samples matched within 1 dB up to 2 kHz."
+    source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+    source_type: independent_lab
+  - text: "Dust cap 3.5 in (89 mm) across. Physical coil overhang 4.25 mm against a published Xmax of 6.8 mm."
+    source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+    source_type: independent_lab
