@@ -1683,6 +1683,8 @@ def build_parser() -> argparse.ArgumentParser:
                         "backend (a --backend override without this flag gets its own run dir)")
     v.add_argument("--cma-seed", type=int, metavar="INT",
                    help="override search.seed (informational; verify does not run CMA)")
+    v.add_argument("--size-policy-exception", metavar="REASON",
+                   help="accepted for compatibility with run/search; not enforced by verify")
     rp = sub.add_parser("report", parents=[common], help="HTML report of a run directory")
     rp.add_argument("run_dir")
     rp.add_argument("--out")

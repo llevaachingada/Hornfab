@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -81,8 +82,11 @@ def main():
         return 3
     if args.prepare_only:
         return 0
+    _env = dict(os.environ)
+    _env.setdefault("HORNLAB_GPU_LOCK", "refuse")
     rc = subprocess.call([sys.executable, "-m", "hornlab_search.studies.cli", "run", "--root", args.root,
-                          "--package", "package.json", "--execute", "--project-root", str(REPO)], cwd=REPO)
+                          "--package", "package.json", "--execute", "--project-root", str(REPO)],
+                         cwd=REPO, env=_env)
     # 2026-11-19: mirror the study's solves into an ordinary run folder (hard links) so the GUI's
     # Runs / leaders / run page / compare and the render tools show BO arms exactly like CMA runs.
     # Best effort: a mirror failure never changes the arm's exit code.

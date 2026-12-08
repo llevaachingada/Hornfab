@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -157,7 +158,9 @@ def main(argv=None):
             return 2
         command = [str(CLI), "search", "--config", str(output), "--mode", "screen", "--budget",
                    str(args.budget), "--cma-seed", str(args.seed), "--runs-dir", str(Path(args.run_root).resolve())]
-        return subprocess.run(command, cwd=REPO, check=False).returncode
+        env = dict(os.environ)
+        env.setdefault("HORNLAB_GPU_LOCK", "refuse")
+        return subprocess.run(command, cwd=REPO, check=False, env=env).returncode
     except (OSError, ValueError, TypeError, json.JSONDecodeError, yaml.YAMLError) as exc:
         print(f"refusing CMA refinement: {exc}", file=sys.stderr, flush=True)
         return 2

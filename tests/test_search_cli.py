@@ -48,6 +48,13 @@ def test_no_arguments_and_bad_arguments_exit_2(capsys):
     assert run_cli("frobnicate") == 2
 
 
+def test_verify_accepts_size_policy_exception_flag(tmp_path, capsys):
+    """verify --size-policy-exception must be accepted by argparse (no exit 2 from bad-argument)."""
+    # The run dir is missing search.ndjson; verify exits 1 (not 2) meaning argparse passed.
+    rc = run_cli("verify", "--run", str(tmp_path), "--size-policy-exception", "test-reason")
+    assert rc == 1, f"expected exit 1 (verify FAILED: missing ndjson), got {rc}"
+
+
 def test_version_and_doctor_still_work(capsys):
     assert run_cli("version") == 0
     assert capsys.readouterr().out.strip() == "0.1.0"

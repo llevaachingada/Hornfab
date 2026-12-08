@@ -35,6 +35,8 @@ param(
     [string]$Repo = "C:\Users\hunte\Hrns\hornlab-search"
 )
 Set-Location $Repo
+# Unattended: a held GPU lock must stop a job, not just warn (AGENTS.md). An explicit value wins.
+if (-not $env:HORNLAB_GPU_LOCK) { $env:HORNLAB_GPU_LOCK = "refuse" }
 $admPath = ""
 if ($Admission) {
     $admPath = if ([System.IO.Path]::IsPathRooted($Admission)) { $Admission } else { Join-Path $Repo $Admission }

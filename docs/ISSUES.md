@@ -4,6 +4,9 @@
 
 - DONE: live knob doses, experiment save, Launchpad `brief_override` (closes the 2026-12-02 patched-brief seam items),
   dose rounding, the CI failures of run 47012788098, and the Explorer data bundle tool.
+- DONE: `verify` accepts `--size-policy-exception` (verify never enforced the policy). `queue.ps1` and the night
+  wrappers default `HORNLAB_GPU_LOCK` to `refuse`; an explicit value still wins.
+- OPEN: resumed-run count mismatch (108 valid reported against 120 ndjson rows, `strict_draw_cap`). Not diagnosed.
 - SUPERSEDED: every DI latency item below. The owner waived speed as a gate on 2026-12-08.
 - OPEN (owner): where to host the Explorer data bundle; GitHub invite for the collaborator; draft PRs 75, 77, 78, 79.
 - OPEN (DI): no reviewed controlled pairs, retrieval recall 0.17 against 0.80, no runnable remesh-noise arm.

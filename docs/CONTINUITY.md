@@ -18,7 +18,10 @@
 - **Fixed on the way:** suggested doses were rounded up past the search box and then refused; they now round toward zero.
 - **Target profiles in Launchpad.** A draft accepts `brief_override` (`hornlab-woofer-target-v1`), shows old and new
   values, and refuses a save that differs from what was shown. The scored top-level target changes with the brief.
-- **CI:** the 16 failures of run 47012788098 are fixed or gated on a confirmed cause.
+- **CI:** the 16 failures of run 47012788098 are fixed or gated on a confirmed cause. Bit-exact J replays also depend on
+  the runner's CPU kernel (reproduced locally with `OPENBLAS_CORETYPE`), so CI now pins the AVX2 kernels.
+- **Local suite:** 7252 passed, 58 failed, 4 errors, 39 skipped in the main venv. Every failure is a BO test without
+  BoTorch; all BO and study tests pass in `bayes-venv` (624 passed).
 - **Data:** `tools/data/explorer_bundle.py` packs the Explorer snapshot, DI index and pilot runs (72 MB). Not uploaded.
 
 ## 2026-12-03 (late) - Design Intelligence DI3b partial checkpoint; G3 not passed
