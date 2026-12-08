@@ -63,7 +63,7 @@ def _read(path: Path) -> dict[str, Any]:
 def _resolve(store: str | Path, file: str) -> Path:
     """The stored report named by a store-relative path, or a refusal."""
     text = str(file or "").strip().replace("\\", "/")
-    if not text or text.startswith("/") or ".." in Path(text).parts:
+    if not text or ".." in Path(text).parts:
         raise StudyBrowseError(f"study file {file!r} must be store-relative")
     root = Path(store).resolve()
     candidate = (root / text).resolve()

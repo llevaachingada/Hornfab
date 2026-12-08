@@ -10,6 +10,8 @@ Covers:
   * the --baseline path (router + queue): the ONLY allowed way to solve a parent's own baseline.
 Archived parents live under runs/ (git-ignored); a missing one skips its reproduction case.
 """
+from conftest import measured_on_windows
+
 import inspect
 import json
 from pathlib import Path
@@ -56,6 +58,7 @@ def _terms(**over):
 
 
 # ----------------------------------------------------------------------------- builder (T2)
+@measured_on_windows
 def test_load_parent_resolves_v2_and_v3_banks():
     v2, cfg2, m2 = tb.load_parent({"parent": _parent("RX10c")})
     v3, cfg3, m3 = tb.load_parent({"parent": _parent("E6_replay")})
@@ -75,6 +78,7 @@ def test_parent_grid_equality_check_rejects_a_foreign_archive():
         tb.load_parent({"parent": wrong})
 
 
+@measured_on_windows
 @pytest.mark.parametrize("case", list(CASES))
 def test_all_null_variant_reproduces_the_parent_mesh_sha(case, tmp_path):
     bank, archive = CASES[case]
@@ -118,7 +122,7 @@ def test_admission_keeps_the_e6_default(cfg):
 
 
 def test_admission_admits_a_v2_parent_baseline(cfg):
-    if not (PARENTS / "RX10c" / "case.json").exists():
+    if not (PARENTS / "RX10c" / "case.json").exists() or not (PARENTS / "RX10c" / "mesh" / "mesh.msh").exists():
         pytest.skip("parent baseline bank not built")
     sha = json.loads((PARENTS / "RX10c" / "case.json").read_text())["mesh_sha256"]
     mesh, record = runner.admission("RX10c", cfg, variant_root=PARENTS, mesh_hashes={"RX10c": sha},
