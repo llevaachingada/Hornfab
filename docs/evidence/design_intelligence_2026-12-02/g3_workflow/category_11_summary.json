@@ -1,0 +1,51 @@
+{
+  "key": "runs/20261025T112519Z-screen-c6b2d8/designs/50fef832c23a",
+  "goal_status": "resolved",
+  "geometry_capability": {
+    "status": "refused",
+    "scope": "geometry_record",
+    "code": "cad_body",
+    "message": "cad_body: CAD bodies take their own route (contract \u00a79)",
+    "source": "companion_index_descriptor"
+  },
+  "diagnosis_status": "findings_present",
+  "findings": [
+    {
+      "code": "COV_H_NO_TOLERANCE",
+      "status": "incomplete",
+      "reason": null,
+      "missing": [
+        "no_coverage_tolerance_in_goal"
+      ]
+    },
+    {
+      "code": "COV_V_NO_TOLERANCE",
+      "status": "incomplete",
+      "reason": null,
+      "missing": [
+        "no_coverage_tolerance_in_goal"
+      ]
+    },
+    {
+      "code": "LOBE_DETACHED_V",
+      "status": "observed",
+      "reason": null,
+      "missing": []
+    },
+    {
+      "code": "WIDTH_BASIS_DIVERGENCE",
+      "status": "observed",
+      "reason": null,
+      "missing": []
+    },
+    {
+      "code": "REZ_RIPPLE",
+      "status": "not_observed",
+      "reason": null,
+      "missing": []
+    }
+  ],
+  "investigation_status": null,
+  "omitted": [],
+  "cad_body_in_response": true
+}

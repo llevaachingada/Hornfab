@@ -1,0 +1,79 @@
+{
+  "steps": [
+    {
+      "name": "01_open",
+      "ms": 448,
+      "url": "http://127.0.0.1:52272/#/explorer?gen=20261202T041828Z-9eea76d0b9&family=FREEFORM&tier=verify&w_min=586.351&w_max=588.351&h_min=449.262&h_max=451.262&d_min=262.474&d_max=264.474&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0",
+      "ok": true
+    },
+    {
+      "name": "02_historical_resolved",
+      "ms": 2531,
+      "url": "http://127.0.0.1:52272/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=historical",
+      "ok": true
+    },
+    {
+      "name": "03_selection_diagnosis",
+      "ms": 1546,
+      "url": "http://127.0.0.1:52272/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "04_contextual_precedents",
+      "ms": 3206,
+      "url": "http://127.0.0.1:52272/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "05_compare",
+      "ms": 416,
+      "url": "http://127.0.0.1:52272/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "06_investigations",
+      "ms": 287,
+      "url": "http://127.0.0.1:52272/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "07_plan_draft",
+      "ms": 14775,
+      "url": "http://127.0.0.1:52272/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "08_counterexample",
+      "ms": 1406,
+      "url": "http://127.0.0.1:52272/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261129T003650Z-sculpt-relief%2Fdesigns%2F483d32688c2f&tab=improve&goal=historical",
+      "ok": true
+    }
+  ],
+  "all_steps_passed": true,
+  "errors": [],
+  "search_card": true,
+  "compare_curves": 4,
+  "jobs_equal": true,
+  "historical_status": "resolved",
+  "historical_version": 11,
+  "historical_findings": {
+    "checks_possible": 12,
+    "checks_run": 10,
+    "observed": 2,
+    "not_observed": 5,
+    "incomplete": 0,
+    "unsupported": 0,
+    "conflict": 0,
+    "not_applicable": 0
+  },
+  "plan_download_digest": "03daee044816411e9a77b8c6e849b874a8f08ada05ec470096f12beda5527c03",
+  "computed_digest": "03daee044816411e9a77b8c6e849b874a8f08ada05ec470096f12beda5527c03",
+  "digest_matches": true,
+  "download_equals_api": true,
+  "approval": {
+    "required": "owner",
+    "granted": false
+  },
+  "launch": "never_from_this_object",
+  "counterexample": "What this horn was optimised for\nMy search filters\nNo search filters in this link.\nCustom requirements\n\nband unknown\nH: not part of this goal\nV: not part of this goal\nolder width measure\n\nIts own brief could not be resolved against this build; nothing on this page is judged against a brief. (run config C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261129T003650Z-sculpt-relief\\config.yaml is missing or unreadable)\n\nrun config C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261129T003650Z-sculpt-relief\\config.yaml is missing or unreadable\n\n?\nNot enough to diagnose\n\u00b7 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat \u00b7 finite-radius pressure at 10 m; not far-field validated \u00b7 Evidence search: advisory\n\n0\u00b0\n45\u00b0\n90\u00b0\n135\u00b0\n180\u00b0\n250\n500\n1k\n2k\n4k\n8k\n\n\u25a0 horizontal \u25a0 vertical \u22126 dB width at each stored frequency (18 points, 250 Hz\u20138 kHz; lines only join samples). Shaded = the goal's corridor per plane, drawn straight between its anchors. Hollow markers = the lobe is wider than the cut, so the number is only a lower bound.\n\nShow numbers\nWhat to investigate\nNothi"
+}

@@ -100,6 +100,32 @@ def test_improve_cache_respects_and_validates_diagnosis_options(repo):
     service.clear_cache()
 
 
+def test_geometry_refusal_is_separate_from_acoustic_findings(repo, monkeypatch):
+    from types import SimpleNamespace
+    from hornlab_search.design_intelligence import diagnose, recommend
+
+    root, snap = repo
+    obs = refs.observation_ref(snap, CD_KEY)
+    goal = refs.goal_ref(root, snap, obs, kind="historical")
+    findings = [{"code": "LOBE_DETACHED_V", "status": "observed"},
+                {"code": "WIDTH_BASIS_DIVERGENCE", "status": "observed"}]
+    monkeypatch.setattr(diagnose, "diagnose", lambda *a, **kw: {"findings": findings})
+    monkeypatch.setattr(recommend, "investigations", lambda *a, **kw: {"items": []})
+    entry = {"status": "refused", "code": "cad_body", "message": "CAD body",
+             "design_hash": obs["design_hash"]}
+    index = SimpleNamespace(generation=snap.generation, descriptors={CD_KEY: entry})
+    report = service.improve(snap, root, obs, goal, _index=index)
+    assert report["diagnosis"]["findings"] == findings
+    assert report["geometry_capability"] == {
+        "status": "refused", "scope": "geometry_record", "code": "cad_body",
+        "message": "CAD body", "source": "companion_index_descriptor"}
+    entry["design_hash"] = "different"
+    assert service.improve(snap, root, obs, goal, _index=index)["geometry_capability"]["status"] == "not_computed"
+    assert service.improve(snap, root, obs, goal, _index=None)["geometry_capability"]["status"] == "not_computed"
+    index.descriptors[CD_KEY] = {"status": "ok", "design_hash": obs["design_hash"]}
+    assert service.improve(snap, root, obs, goal, _index=index)["geometry_capability"]["status"] == "ok"
+
+
 def test_cli_selection_goal_keeps_goal_fields_out_of_diagnosis_options(repo, monkeypatch, capsys):
     from hornlab_search.design_intelligence import __main__ as cli
 
@@ -246,7 +272,8 @@ def test_capabilities_payload(repo):
     assert caps["index"]["status"] == "missing"
     assert "build-index" in caps["index"]["build_command"]
     assert caps["routes"]["changed_child_run"] is False
-    assert caps["plan_post"] is True and caps["preview_post"] is False
+    assert caps["plan_post"] is True and caps["preview_post"] is True
+    assert caps["routes"]["changed_child_preview_only"] is True
     assert caps["research_index"]["status"] in ("ok", "missing", "stale")
 
 
@@ -274,7 +301,7 @@ def test_http_body_limits(repo):
     assert err.value.code == "nonfinite"
     with pytest.raises(C.DIError) as err:
         DIH.post(".", ["preview"], {})
-    assert err.value.code == "unsupported_route"
+    assert err.value.code == "bad_value"
 
 
 def test_http_get_is_read_only(repo):
@@ -314,3 +341,169 @@ def test_precedents_uses_one_fresh_improve_report(repo, monkeypatch):
     assert calls == [options]
     assert result["finding"] is finding
     assert result["operator_id"] == "knob:fixture"
+
+
+@pytest.mark.parametrize("by_inv", [True, False])
+@pytest.mark.parametrize("missing", [True, False])
+def test_precedents_pins_one_index_for_summary_and_detail(repo, monkeypatch, by_inv, missing):
+    from hornlab_search.design_intelligence import diagnose, recommend, precedents as P
+
+    root, snap = repo
+    obs = refs.observation_ref(snap, CD_KEY)
+    goal = refs.goal_ref(root, snap, obs, kind="historical")
+    f = {"id": "F-fixture"}
+    loads, summaries, details = [], [], []
+    def load(*args):
+        value = None if missing else object()
+        loads.append(value)
+        return value
+    def investigations(snap_, root_, diag, *, operators_fn, precedents_fn):
+        precedents_fn(snap_, root_, obs, finding=f, operator_id="knob:fixture")
+        return {"items": [{"id": "INV-fixture", "addresses": [f["id"]],
+                           "operator": {"id": "knob:fixture"}}]}
+    monkeypatch.setattr(service, "load_index", load)
+    monkeypatch.setattr(diagnose, "diagnose", lambda *a, **kw: {"findings": [f]})
+    monkeypatch.setattr(recommend, "investigations", investigations)
+    monkeypatch.setattr(P, "summary_for", lambda *a, **kw: summaries.append(kw["index"]))
+    monkeypatch.setattr(P, "precedents_for", lambda *a, **kw: details.append(kw["index"]))
+    fields = {"inv": "INV-fixture"} if by_inv else {"finding": f["id"], "operator_id": "knob:fixture"}
+
+    for _ in range(2):
+        service.precedents(snap, root, obs, goal, **fields)
+    assert len(loads) == len(summaries) == len(details) == 2
+    assert all(a is b is c for a, b, c in zip(loads, summaries, details))
+    if not missing:
+        assert loads[0] is not loads[1]
+
+
+def test_invalid_options_refused_before_companion_load(repo, monkeypatch):
+    root, snap = repo
+    obs = refs.observation_ref(snap, CD_KEY)
+    goal = refs.goal_ref(root, snap, obs, kind="historical")
+    def forbidden_load(*args):
+        pytest.fail("invalid request must not read companion index")
+    monkeypatch.setattr(service, "load_index", forbidden_load)
+    with pytest.raises(C.DIError) as err:
+        service.improve(snap, root, obs, goal, options={"width_basis": "invalid"})
+    assert err.value.code == "bad_value"
+    with pytest.raises(C.DIError) as err:
+        service.precedents(snap, root, obs, goal, inv="INV-fixture",
+                           options={"width_basis": "invalid"})
+    assert err.value.code == "bad_value"
+
+
+@pytest.mark.parametrize("version", [10, 11])
+def test_historical_new_goal_exact_knots_and_later_vertical_onset(repo, version):
+    import yaml
+    from test_scoring_view_profiles import V9_OBJECTIVE
+    from test_objective_v11 import _cd_block
+    root, snap = repo
+    cfg_path = root / "runs/r_cd/config.yaml"
+    cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+    cfg["objective"] = {**V9_OBJECTIVE, "version": version, "ripple_region": "preferred_edge"}
+    if version == 11:
+        cfg["objective"]["cd"] = _cd_block()
+    prof = cfg["target"]["coverage_profile"]
+    prof["h"].insert(1, {"hz": 1431, "preferred_deg": 74, "min_deg": 65, "max_deg": 85})
+    prof["v"][0]["hz"] = 1000
+    cfg["target"]["loaded_hi_hz"] = 5600
+    cfg_path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    obs = refs.observation_ref(snap, CD_KEY)
+    goal = refs.goal_ref(root, snap, obs, kind="historical")
+    assert goal["status"] == "resolved" and goal["source"]["objective_version"] == version
+    assert goal["coverage"]["onset_hz"] == {"h": 700.0, "v": 1000.0}
+    assert goal["coverage"]["plane_h"]["anchors"][1] == [1431.0, 74.0, 65.0, 85.0]
+    assert len(goal["coverage"]["plane_v"]["anchors"]) == 2
+    assert goal["coverage"]["plane_v"]["anchors"][0] == [1000.0, 50.0, 40.0, 60.0]
+    assert goal["loading"] == {"z_min": 0.5, "band_hz": [700.0, 5600.0]}
+    # Corrupt objective is unresolved, never silently projected to v9.
+    del cfg["objective"]["ripple_region"]
+    cfg_path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    assert refs.goal_ref(root, snap, obs, kind="historical")["status"] == "unresolved"
+
+
+def test_improve_reuses_p4_rank_only_within_current_request(repo, monkeypatch):
+    from types import SimpleNamespace
+    from hornlab_search.design_intelligence import diagnose, recommend, precedents as P
+    root, snap = repo
+    obs = refs.observation_ref(snap, CD_KEY)
+    goal = refs.goal_ref(root, snap, obs, kind="historical")
+    ranks, passed = [], []
+    def load(*args):
+        return SimpleNamespace(edges=[])
+    def rank(snap_, index, key):
+        value = ((), {"generation": len(ranks)})
+        ranks.append(value)
+        return value
+    def investigations(snap_, root_, diag, *, operators_fn, precedents_fn):
+        for k in range(3):
+            precedents_fn(snap_, root_, obs, finding={"id": str(k)}, operator_id="knob:fixture")
+        return {}
+    monkeypatch.setattr(service, "load_index", load)
+    monkeypatch.setattr(P, "_rank_p4_candidates", rank)
+    monkeypatch.setattr(P, "summary_for", lambda *a, **kw: passed.append(kw["_p4_candidates"]))
+    monkeypatch.setattr(diagnose, "diagnose", lambda *a, **kw: {})
+    monkeypatch.setattr(recommend, "investigations", investigations)
+    service.improve(snap, root, obs, goal)
+    service.improve(snap, root, obs, goal)
+    assert len(ranks) == 2 and passed == [ranks[0]] * 3 + [ranks[1]] * 3
+
+
+@pytest.mark.parametrize("route", ["preview", "preview-options"])
+@pytest.mark.parametrize("invalid", [None, "", "   ", 123, True])
+def test_preview_requires_explicit_generation(route, invalid, monkeypatch):
+    # Missing or malformed pins must never select CURRENT or call geometry.
+    def forbidden(*args, **kwargs):
+        pytest.fail("unvalidated generation reached snapshot loader")
+    monkeypatch.setattr(DIH, "_snapshot", forbidden)
+    body = {"key": CD_KEY, "gen": invalid}
+    if route == "preview":
+        body.update(op="knob:L_mm", dose=1)
+    with pytest.raises(C.DIError, match="pinned generation") as err:
+        DIH.post(".", [route], body)
+    assert err.value.code == "bad_value"
+    del body["gen"]
+    with pytest.raises(C.DIError, match="pinned generation"):
+        DIH.post(".", [route], body)
+
+
+@pytest.mark.parametrize("kind", ["selection", "explicit"])
+def test_plan_preserves_diagnosis_options_and_goal_roundtrip(repo, monkeypatch, kind):
+    from hornlab_search.explorer import experiment_setup as E
+    root,snap=repo
+    obs=refs.observation_ref(snap,CD_KEY)
+    fields={"band_lo":"700","band_hi":"8000","h_lo":"70","h_hi":"90",
+            "max_gap_oct":"0.2","width_basis":"legacy"}
+    goal=refs.goal_ref(root,snap,obs,kind=kind,params=fields)
+    assert refs.goal_options(goal)=={"max_gap_oct":0.2,"width_basis":"legacy"}
+    k,p=E._goal_request(goal)
+    assert C.canon(refs.goal_ref(root,snap,obs,kind=k,params=p))==C.canon(goal)
+    calls=[]
+    def improve(_snap,_root,_obs,g,*,options):
+        calls.append((g,options))
+        return {"ok":True}
+    def plan(_snap,_root,_obs,g,inv,*,doses,include_remesh_arm,options):
+        calls.append((g,options))
+        return {"ok":True}
+    monkeypatch.setattr(DIH,"_snapshot",lambda *a:snap)
+    monkeypatch.setattr(service,"improve",improve)
+    monkeypatch.setattr(service,"plan",plan)
+    DIH.get(root,snap,["improve"],{"gen":F.GEN,"key":CD_KEY,"goal":kind,**fields})
+    DIH.post(root,["plan"],{"gen":F.GEN,"key":CD_KEY,"inv":"fixture",
+                             "goal":{"kind":kind,**fields}})
+    assert calls[0]==calls[1]==(goal,{"max_gap_oct":0.2,"width_basis":"legacy"})
+
+
+def test_goal_default_basis_is_not_an_explicit_override(repo):
+    from hornlab_search.explorer import experiment_setup as E
+    root,snap=repo
+    obs=refs.observation_ref(snap,CD_KEY)
+    fields={"band_lo":700,"band_hi":8000,"h_lo":70,"h_hi":90}
+    goal=refs.goal_ref(root,snap,obs,kind="selection",params=fields)
+    assert refs.goal_options(goal)=={"max_gap_oct":0.5}
+    k,p=E._goal_request(goal)
+    assert "width_basis" not in p
+    assert C.canon(refs.goal_ref(root,snap,obs,kind=k,params=p))==C.canon(goal)
+    for params in ({**fields,"max_gap_oct":-1},{**fields,"width_basis":"invented"}):
+        with pytest.raises(C.DIError):
+            refs.goal_ref(root,snap,obs,kind="selection",params=params)

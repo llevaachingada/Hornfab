@@ -197,3 +197,74 @@ def test_target_dict_serialises_tuple_anchors_to_lists():
     view = _target_dict(_T())
     assert view["coverage_profile_h"] == [[700.0, 80.0, 70.0, 90.0], [8000.0, 43.5, 35.0, 52.0]]
     assert view["coverage_profile_v"] is None
+
+
+@pytest.mark.parametrize("version", [10, 11])
+@pytest.mark.parametrize("region", ["preferred_edge", "min_edge", "max_edge",
+                                   {"mode": "seat_zone_deg", "h_deg": 64.0, "v_deg": 38.0}])
+def test_new_profile_view_matches_registered_scoring_helpers(version, region):
+    import copy
+    from hornlab_search.targets.spec import Target
+    from hornlab_search.objective.scalar_v9 import _plane_anchors, _plane_onset, _profile_at
+    from hornlab_search.objective.scalar_v10 import V10Params, v10_inspected_total_deg
+    from hornlab_search.objective.scalar_v11 import V11Params
+    from test_objective_v11 import _cd_block
+
+    profile = copy.deepcopy(CORRIDOR_PROFILE)
+    profile["h"].insert(1, {"hz": 1431.0, "preferred_deg": 77.0, "min_deg": 65.0, "max_deg": 88.0})
+    profile["v"][0]["hz"] = 1000.0
+    raw = _brief_target(profile)
+    raw["loaded_hi_hz"] = 5600.0
+    objective = {**V9_OBJECTIVE, "version": version, "ripple_region": region,
+                 "cov_below_f0": "one_sided", "loaded_re_z": 0.7}
+    if version == 11:
+        objective["cd"] = _cd_block()
+    target = Target.from_dict(raw)
+    params = (V10Params if version == 10 else V11Params).from_block(objective)
+    view = build_scoring_view(raw, objective, {**WEIGHTS, "di": 99.0, "diag": 99.0}, version)
+    assert view["objective_version"] == version
+    assert view["coverage"]["below_mode"] == "one_sided"
+    assert view["di"]["level_db"] is None and not view["di"]["level_scored"]
+    assert not view["diag"]["scored"]
+    assert view["loading"] == {"z_min": 0.7, "band_hz": [700.0, 5600.0]}
+    assert view["ripple"]["region"] == params.ripple_region
+    for plane in ("h", "v"):
+        anchors = _plane_anchors(target, plane)
+        onset = _plane_onset(target, plane)
+        assert view["profile"]["anchors_" + plane] == [list(r) for r in anchors]
+        assert view["profile"]["onset_" + plane + "_hz"] == onset
+        assert view["coverage"][plane + "_lo_hz"] == onset
+        for i, f in enumerate(view["profile"]["freqs_hz"]):
+            assert view["ripple"][plane + "_total_deg"][i] == v10_inspected_total_deg(
+                target, plane, f, params.ripple_region)
+            actual = [view["profile"][plane + suffix][i] for suffix in ("_pref", "_min", "_max")]
+            if f < onset - 1e-9:
+                assert actual == [None, None, None]
+            else:
+                assert actual == list(_profile_at(anchors, f))
+    if version == 11:
+        assert view["cd"] == params.cd.to_block()
+    else:
+        assert "cd" not in view
+
+
+@pytest.mark.parametrize("version", [10, 11])
+def test_new_version_refuses_missing_or_invalid_blocks(version):
+    from test_objective_v11 import _cd_block
+    objective = {**V9_OBJECTIVE, "version": version, "ripple_region": "preferred_edge"}
+    if version == 11:
+        objective["cd"] = _cd_block()
+    raw = _brief_target(CORRIDOR_PROFILE)
+    assert build_scoring_view(raw, objective, WEIGHTS, version)
+    for key in ("ripple_region", "tolerances", *(("cd",) if version == 11 else ())):
+        bad = {k:v for k,v in objective.items() if k != key}
+        assert build_scoring_view(raw, bad, WEIGHTS, version) is None
+        assert score_window(raw, bad, version) is None
+    assert build_scoring_view(_brief_target(None), objective, WEIGHTS, version) is None
+    assert build_scoring_view(_brief_target(TARGET_PROFILE),
+                              {**objective, "ripple_region": "min_edge"}, WEIGHTS, version) is None
+    target_mode = build_scoring_view(_brief_target(TARGET_PROFILE), objective, WEIGHTS, version)
+    assert target_mode["profile"]["mode"] == "target"
+    assert target_mode["profile"]["anchors_h"] == [[1000.0, 80.0, None, None]]
+    disabled = build_scoring_view(raw, objective, {"load": 0, "di_roughness": 0}, version)
+    assert disabled["loading"] == {} and disabled["di"]["roughness_tolerance"] is None

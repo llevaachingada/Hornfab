@@ -28,7 +28,7 @@ from pathlib import Path
 from . import contracts as C
 
 GOAL_KINDS = ("historical", "selection", "explicit")
-_DI_ONLY_GOAL_FIELDS = ("di_slope", "di_slope_tol", "max_gap_oct", "width_basis")
+_DI_ONLY_GOAL_FIELDS = ("di_slope", "di_slope_tol")
 
 _HISTORICAL_SCORING_VIEW = "targets.scoring_view.build_scoring_view"
 
@@ -224,15 +224,22 @@ def _historical(root: Path, snap, obs_ref: dict) -> dict:
     if not isinstance(view, dict) or not isinstance(view.get("coverage"), dict):
         return _unresolved(
             "historical", source=source,
-            note=(f"build_scoring_view supports objective versions 1-9 only; this run is v{version}"
-                  if version > 9 else "build_scoring_view could not build this run's scoring view"),
+            note=f"build_scoring_view could not build this run's v{version} scoring view from captured inputs",
         )
     cov = view["coverage"]
     band = [_finite(cov.get("band_lo_hz")), _finite(cov.get("band_hi_hz"))]
     profile = view.get("profile") if isinstance(view.get("profile"), dict) else None
     if profile:
-        plane_h, plane_v = _plane_h_from_profile(profile), _plane_v_from_profile(profile)
-        derivation = "profile_corridor"
+        if version in (10, 11):
+            # Plotting samples are not the scorer's interpolation knots, and may have
+            # None below the later plane onset. Use the canonical exact anchors instead.
+            mode = profile["mode"]
+            plane_h = {"mode": mode, "anchors": profile["anchors_h"], "basis": "total_angle"}
+            plane_v = {"mode": mode, "anchors": profile["anchors_v"], "basis": "total_angle"}
+            derivation = "profile_corridor" if mode == "corridor" else "unknown"
+        else:
+            plane_h, plane_v = _plane_h_from_profile(profile), _plane_v_from_profile(profile)
+            derivation = "profile_corridor"
         onsets = {"h": _finite(profile.get("onset_h_hz")), "v": _finite(profile.get("onset_v_hz"))}
     else:
         h_deg, v_deg = _finite(cov.get("h_deg")), _finite(cov.get("v_deg"))
@@ -253,7 +260,10 @@ def _historical(root: Path, snap, obs_ref: dict) -> dict:
         solve = cfg.get("solve") if isinstance(cfg.get("solve"), dict) else {}
         distance = _finite(solve.get("distance_m"))
     loading = {}
-    if isinstance(objective, dict):
+    if version in (10, 11):
+        loading = view.get("loading") or {}
+        rough_tol = di.get("roughness_tolerance")
+    elif isinstance(objective, dict):
         z_min = _finite(objective.get("z_min"))
         if z_min is not None:
             loading = {"z_min": z_min, "band_hz": band}
@@ -276,6 +286,9 @@ def _historical(root: Path, snap, obs_ref: dict) -> dict:
         "mapping": {"status": "historical_exact", "note": "targets are the run's own scored targets"},
         "notes": [
             "Coverage is TOTAL included angle (KH-011).",
+            *(["Historical diagnosis uses the stored observation bins, not a recomputed objective score.",
+               "Below-onset one-sided scoring is not a DI corridor violation; Objective CD/polar ripple terms are not diagnosed here."]
+              if version in (10, 11) else []),
             *(["No registered coverage tolerance in this target-mode objective; coverage findings are incomplete."]
               if derivation == "unknown" else []),
         ],
@@ -326,8 +339,8 @@ def _selection(root: Path, snap, obs_ref: dict, params: dict, *, kind: str) -> d
                "slope_tolerance": _finite(di_tol), "roughness_tolerance": None},
         "loading": {"z_min": q.get("load_threshold"), "band_hz": band},
         "observation": {"distance_m": distance,
-                        "width_basis_default": params.get("width_basis")
-                        or ("main_lobe" if obs_ref.get("feature_status") == "ok" else "legacy")},
+                        "width_basis_default": (q["width_basis"] if params.get("width_basis") is not None
+                                                else ("main_lobe" if obs_ref.get("feature_status") == "ok" else "legacy"))},
         "mapping": {
             "status": "selection_only_not_an_objective" if kind == "selection"
             else "pending_universal_scoring_R4",
@@ -337,7 +350,8 @@ def _selection(root: Path, snap, obs_ref: dict, params: dict, *, kind: str) -> d
                      "universal-scoring R4 mapping gate lands"),
         },
         "notes": ["Coverage is TOTAL included angle (KH-011).",
-                  f"max_gap_oct={q.get('max_gap_oct') if q.get('max_gap_oct') is not None else 0.5}"],
+                  f"max_gap_oct={q.get('max_gap_oct') if q.get('max_gap_oct') is not None else 0.5}",
+                  *([f"width_basis_override={q['width_basis']}"] if params.get("width_basis") is not None else [])],
     }
     return C.make_goal_ref(goal)
 
@@ -350,3 +364,17 @@ def goal_ref(root: Path, snap, obs_ref: dict, *, kind: str = "historical",
     if kind == "historical":
         return _historical(Path(root), snap, obs_ref)
     return _selection(Path(root), snap, obs_ref, dict(params or {}), kind=kind)
+
+
+def goal_options(goal: dict) -> dict:
+    """Recover recorded selection/explicit diagnosis options without assuming an
+    automatic width basis was an explicit override. Historical goals stay exact."""
+    if goal.get("kind") not in ("selection", "explicit"):
+        return {}
+    options = {}
+    for note in goal.get("notes") or []:
+        if note.startswith("max_gap_oct="):
+            options["max_gap_oct"] = float(note.split("=", 1)[1])
+        elif note.startswith("width_basis_override="):
+            options["width_basis"] = note.split("=", 1)[1]
+    return options

@@ -1,0 +1,11 @@
+{
+  "old": {
+    "reason": "ValueError: base point is not a legal record: record: cad_body: CAD bodies take their own route (contract \u00a79)",
+    "status": "refused"
+  },
+  "new": {
+    "reason": "ValueError: base point is not a legal record: record: cad_body: CAD bodies take their own route (contract \u00a79)",
+    "status": "refused"
+  },
+  "identical": true
+}

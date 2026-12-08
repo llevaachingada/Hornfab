@@ -50,6 +50,10 @@ Usage::
 from __future__ import annotations
 
 import hashlib
+import copy
+from contextlib import contextmanager
+from contextvars import ContextVar
+from functools import lru_cache
 import json
 import os
 import re
@@ -230,6 +234,20 @@ def _read_text(path: Path) -> str | None:
         return None
 
 
+@lru_cache(maxsize=128)
+def _parse_yaml(text: str, loader):
+    return loader(text)
+
+
+def _load_yaml_text(text: str):
+    """Reuse small successful parses by exact text, without sharing mutable values."""
+    import yaml  # keep the module importable without PyYAML
+
+    if len(text) > 65536:
+        return yaml.safe_load(text)
+    return copy.deepcopy(_parse_yaml(text, yaml.safe_load))
+
+
 def parse_front_matter(text: str) -> tuple[dict | None, int]:
     """Return ``(front_matter_dict_or_None, first_body_line_1_based)``.
 
@@ -240,8 +258,7 @@ def parse_front_matter(text: str) -> tuple[dict | None, int]:
     if not m:
         return None, 1
     try:
-        import yaml  # local import: the index build must stay importable without PyYAML
-        data = yaml.safe_load(m.group(1))
+        data = _load_yaml_text(m.group(1))
     except Exception:  # malformed front matter is a doctor finding, not a crash
         return None, 1
     if not isinstance(data, dict):
@@ -1322,7 +1339,7 @@ def _rel(root: Path, path: Path) -> str:
         return _posix(path)
 
 
-def _db_meta_and_layers(db: Path) -> tuple[dict, dict[str, list[dict]], list[str]]:
+def _db_meta_and_layers(db: Path, *, connection=None, load_layers=True) -> tuple[dict, dict[str, list[dict]], list[str]]:
     """Open a DB read-only and read ``meta`` plus every frozen structured record.
 
     Never raises: a truncated, half-published or pre-frozen-corpus database is reported through
@@ -1332,7 +1349,7 @@ def _db_meta_and_layers(db: Path) -> tuple[dict, dict[str, list[dict]], list[str
                                      ("source", "claim", "concept", "metric", "route")}
     reasons: list[str] = []
     try:
-        conn = _connect(db)
+        conn = connection if connection is not None else _connect(db)
     except sqlite3.Error as exc:
         return {}, layers, [f"unopenable: {exc}"]
     try:
@@ -1342,17 +1359,18 @@ def _db_meta_and_layers(db: Path) -> tuple[dict, dict[str, list[dict]], list[str
         if missing:
             reasons.append("missing_tables:" + ",".join(missing))
         meta = _db_meta(conn)
-        if not missing:
+        if not missing and load_layers:
             for row in conn.execute("select layer, body from structured order by row_id"):
                 layers.setdefault(str(row["layer"]), []).append(json.loads(row["body"]))
-    except sqlite3.Error as exc:
+    except (sqlite3.Error, ValueError, TypeError) as exc:
         return {}, layers, [f"corrupt: {exc}"]
     finally:
-        conn.close()
+        if connection is None:
+            conn.close()
     return meta, layers, reasons
 
 
-def _index_info(db: Path, root: Path) -> dict:
+def _index_info(db: Path, root: Path, *, connection=None, load_layers=True) -> dict:
     """What a candidate index is, and whether it may be answered from."""
     db = Path(db)
     info: dict[str, Any] = {
@@ -1371,7 +1389,7 @@ def _index_info(db: Path, root: Path) -> dict:
     else:
         info["reasons"].append("missing_manifest")
 
-    meta, layers, reasons = _db_meta_and_layers(db)
+    meta, layers, reasons = _db_meta_and_layers(db, connection=connection, load_layers=load_layers)
     info["meta"], info["layers"] = meta, layers
     info["reasons"].extend(reasons)
     if meta.get("schema") != SCHEMA:
@@ -1399,7 +1417,7 @@ def _index_candidates(root: Path) -> list[dict]:
     return [_index_info(db, root) for db in sorted(d.glob("*.sqlite"))]
 
 
-def _latest_db(root: Path) -> dict | None:
+def _latest_db(root: Path, *, candidates=None) -> dict | None:
     """The newest index that may be answered from, or ``None``.
 
     A candidate is usable only when its manifest exists, parses, and matches the database
@@ -1407,12 +1425,37 @@ def _latest_db(root: Path) -> dict | None:
     recorded ``built_utc``, never by mtime alone; ``mode``/``commit`` travel with the result so
     callers can state what they are answering from.
     """
-    verified = [info for info in _index_candidates(root) if info["ok"]]
+    verified = [info for info in (_index_candidates(root) if candidates is None else candidates)
+                if info["ok"]]
     if not verified:
         return None
     verified.sort(key=lambda i: (str(i.get("built_utc") or ""),
                                  i["path"].stat().st_mtime, i["path"].name), reverse=True)
     return verified[0]
+
+
+def _batch_latest_db(root: Path) -> dict | None:
+    """Fully validate candidates in priority order, stopping at the first usable one.
+
+    The metadata-only pass is only a shortlist: structured JSON is always decoded for
+    the selected candidate, and a corrupt newer candidate cannot hide an older valid one.
+    Nothing is retained between requests. If metadata changes during selection, fall back
+    to the ordinary full scan.
+    """
+    d = root / DEFAULT_OUT_DIR
+    if not d.is_dir():
+        return None
+    shortlist = [_index_info(db, root, load_layers=False) for db in sorted(d.glob("*.sqlite"))]
+    shortlist = [item for item in shortlist if item["ok"]]
+    shortlist.sort(key=lambda i: (str(i.get("built_utc") or ""),
+                                  i["path"].stat().st_mtime, i["path"].name), reverse=True)
+    for partial in shortlist:
+        full = _index_info(partial["path"], root)
+        if full["ok"]:
+            if any(full[k] != partial[k] for k in ("meta", "manifest", "built_utc")):
+                return _latest_db(root)
+            return full
+    return None
 
 
 def _entry_matches(entry: dict, data: bytes) -> bool:
@@ -1449,6 +1492,58 @@ def _stale_detail(root: Path, manifest: dict | None) -> dict:
                + [{"path": p, "direction": "deleted"} for p in deleted])
     return {"stale": bool(changes), "added": added, "modified": modified, "deleted": deleted,
             "changes": changes, "tracked": len(entries)}
+
+
+# One attachment may issue several queries against the same frozen research corpus. The
+# batch is request-local, lazy and never survives a caller's with-block. A read transaction
+# pins structured rows, locators and FTS to one SQLite revision. Only pinned queries share
+# expansion paths. Live registry fallbacks rescan. No mtime/TTL cache or shared connection.
+_QUERY_BATCH = ContextVar("literature_query_batch", default=None)
+
+
+@contextmanager
+def query_batch(root: Path):
+    state = {"root": Path(root).resolve(), "connection": None}
+    token = _QUERY_BATCH.set(state)
+    try:
+        yield
+    finally:
+        try:
+            if state["connection"] is not None:
+                state["connection"].close()
+        finally:
+            _QUERY_BATCH.reset(token)
+
+
+def _query_selection(root: Path, db: Path | None):
+    """Return index/candidates/read connection/staleness; reuse only a pinned frozen revision."""
+    state = _QUERY_BATCH.get()
+    batch = state if db is None and state is not None and state["root"] == root else None
+    if batch is not None and batch["connection"] is not None:
+        return copy.deepcopy(batch["index"]), [], batch["connection"], copy.deepcopy(batch["stale"])
+    if db is not None:
+        return _index_info(Path(db), root), [], None, None
+    if batch is not None:
+        index = _batch_latest_db(root)
+        # Retain the complete diagnostics and live fallback when no candidate is usable.
+        candidates = _index_candidates(root) if index is None else []
+    else:
+        candidates = _index_candidates(root)
+        index = _latest_db(root, candidates=candidates)
+    if batch is None or index is None:
+        return index, candidates, None, None
+    conn = _connect(index["path"])
+    try:
+        conn.execute("BEGIN")
+        pinned = _index_info(index["path"], root, connection=conn)
+        if not pinned["ok"] or pinned != index:
+            raise ValueError("research index changed while opening request snapshot")
+        stale = _stale_detail(root, pinned["manifest"])
+    except BaseException:
+        conn.close()
+        raise
+    batch.update(connection=conn, index=pinned, stale=stale)
+    return copy.deepcopy(pinned), [], conn, copy.deepcopy(stale)
 
 
 def _fts_quote(text: str) -> str:
@@ -1556,18 +1651,19 @@ def _stamp(result: dict, started: float) -> dict:
 
 
 def _source_locators(root: Path, db_path: Path | None,
-                     sources: list[dict]) -> dict[str, dict]:
+                     sources: list[dict], *, connection=None) -> dict[str, dict]:
     """``source id -> {path, line}``: a locator the caller can actually open."""
     out: dict[str, dict] = {}
     if db_path is not None:
         try:
-            conn = _connect(db_path)
+            conn = connection if connection is not None else _connect(db_path)
             try:
                 for row in conn.execute(
                         "select record_id, path, line from records where layer='source'"):
                     out[str(row["record_id"])] = {"path": row["path"], "line": int(row["line"])}
             finally:
-                conn.close()
+                if connection is None:
+                    conn.close()
         except sqlite3.Error:
             out = {}
     if not out:
@@ -1664,16 +1760,14 @@ def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
         text=text, family=family, metric=metric, route=route, intent=intent)
     text = req.text
     warnings: list[str] = []
+    index, candidates, connection, batch_stale = _query_selection(root, db)
 
     if db is not None:
-        index = _index_info(Path(db), root)
         if not index["ok"]:
             warnings.append(
                 f"index {_rel(root, Path(db))} is not usable ({'; '.join(index['reasons'])}): "
                 "answers below come from the LIVE registry, not from a frozen build")
     else:
-        index = _latest_db(root)
-        candidates = _index_candidates(root)
         if index is None:
             if candidates:
                 warnings.append(
@@ -1701,8 +1795,9 @@ def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
         routes, _ = load_routes(root)
         db_path = None
 
-    stale = _stale_detail(root, index["manifest"]) if db_path is not None else {
-        "stale": False, "added": [], "modified": [], "deleted": [], "changes": [], "tracked": 0}
+    stale = batch_stale if batch_stale is not None else (
+        _stale_detail(root, index["manifest"]) if db_path is not None else {
+            "stale": False, "added": [], "modified": [], "deleted": [], "changes": [], "tracked": 0})
 
     result: dict[str, Any] = {
         "query": text, "request": req.to_dict(), "root_mode": index["mode"] if db_path is not None
@@ -1738,7 +1833,7 @@ def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
     by_id = {r["id"]: r for r in sources}
     claim_by_id = {c["id"]: c for c in claims}
     concept_by_id = {c["id"]: c for c in concepts}
-    locators = _source_locators(root, db_path, sources)
+    locators = _source_locators(root, db_path, sources, connection=connection)
     universe = family_universe(routes, claims, concepts)
     declared_all = sorted({*req.declared_families, *families_in_text(text, universe)})
     known_universe = set(universe)
@@ -1966,7 +2061,7 @@ def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
     code_rows: list[dict] = []
     passages: list[dict] = []
     if db_path is not None:
-        conn = _connect(db_path)
+        conn = connection if connection is not None else _connect(db_path)
         try:
             meta = index["meta"]
             if codes:
@@ -2053,7 +2148,8 @@ def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
                     "FTS5 unavailable at build time: exact/token fallback in use")
                 passages = _fallback_passages(conn, _query_terms(text))
         finally:
-            conn.close()
+            if connection is None:
+                conn.close()
     else:
         code_rows = _live_code_rows(root, sources, claims, concepts, metrics, routes, codes)
         # The live path resolves identifiers too: an index is a cache, not a prerequisite for
@@ -2157,7 +2253,7 @@ def query(text: str = "", *, root: Path, db: Path | None = None, limit: int = 8,
         everything = (result["required"] + result["recommended"] + result["contrary"]
                       + result["historical"])
         expanded, meta = _expansion_items(root, everything, _query_terms(text),
-                                          _corpus_paths(root))
+                                          _expansion_paths(root, connection))
         if meta.get("scanned"):
             result["expansion"] = meta
     # A claim's deciding document always leads the recommended bucket: "may I relabel this?" is
@@ -2457,6 +2553,16 @@ def _corpus_paths(root: Path) -> list[str]:
             if path.is_file() and path.suffix.lower() in CORPUS_SUFFIXES:
                 out.append(_posix(path.relative_to(root)))
     return out
+
+
+def _expansion_paths(root: Path, connection: sqlite3.Connection | None) -> list[str]:
+    """Enumerate paths once for queries on the same pinned request connection."""
+    batch = _QUERY_BATCH.get()
+    if connection is None or batch is None or batch["connection"] is not connection:
+        return _corpus_paths(root)
+    if "expansion_paths" not in batch:
+        batch["expansion_paths"] = _corpus_paths(root)
+    return batch["expansion_paths"]
 
 
 def _evidence_documents(claim: dict, root: Path, limit: int = 4) -> list[dict]:
@@ -2956,8 +3062,7 @@ def _bridge_load(root: Path) -> dict:
     ctx["summary"]["present"] = True
 
     try:
-        import yaml
-        data = yaml.safe_load(bridge_path.read_text(encoding="utf-8"))
+        data = _load_yaml_text(bridge_path.read_text(encoding="utf-8"))
     except Exception as exc:  # unparseable is a broken file, not an absent one
         ctx["errors"].append({"layer": "bridge", "kind": "bridge_unparseable", "path": BRIDGE_REL,
                               "detail": str(exc)})
@@ -3621,8 +3726,7 @@ def _load_derived_corrections(root: Path) -> tuple[list[dict], list[dict], list[
     if not path.is_file():
         return [], errors, warnings
     try:
-        import yaml
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = _load_yaml_text(path.read_text(encoding="utf-8"))
     except Exception as exc:
         errors.append({"layer": "derived", "kind": "derived_unparseable",
                        "path": DERIVED_CORRECTIONS_REL, "detail": str(exc)})

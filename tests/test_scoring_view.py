@@ -368,7 +368,11 @@ def test_di_summary_malformed_or_unsupported_returns_none():
     assert SV.di_summary(dict(TARGET, coverage_h_deg=None), {}, 7) is None
     assert SV.di_summary(TARGET, {}, 0) is None
     assert SV.di_summary(TARGET, {}, 9) is not None   # v9 registered 2026-11-17: level-less truth
-    assert SV.di_summary(TARGET, {}, 10) is None
+    # 10/11 extend v9 level-less DI semantics; an unregistered version still refuses.
+    for version in (10, 11):
+        assert SV.di_summary(TARGET, {"di": 9.0}, version)["level_db"] is None
+        assert not SV.di_summary(TARGET, {"di": 9.0}, version)["level_scored"]
+    assert SV.di_summary(TARGET, {}, 12) is None
     assert SV.di_summary(TARGET, {}, None) is None
 
 

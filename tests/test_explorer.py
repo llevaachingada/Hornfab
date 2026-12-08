@@ -1190,3 +1190,150 @@ def test_lineage_links_a_child_run_back_to_its_parent_horn(lp):
     (child / "run.json").write_text(json.dumps({"config_path": "examples/other.yaml"}))
     assert LP.lineage(root, fake, "runs/child-cma/designs/abc") is None
     assert LP.lineage(root, snap, key) is None             # the parent itself has no Explorer lineage
+
+# Atlas: independent oracle over the existing public ranking, including all pages
+# on a tiny fixture. Production implementation does not paginate to rank.
+def test_observed_atlas_exact_rank_and_counts(repo):
+    from hornlab_search.design_intelligence.atlas import atlas
+    _,snap=_snap(repo)
+    p={"gen":snap.generation,"sort":"canonical_j","page_size":"1"}
+    before={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in repo.rglob("*") if x.is_file()}
+    a=atlas(snap,p)
+    q=Q.run_query(snap,{**p,"page_size":"200"})
+    cells={}
+    missing=outside=unmeasured=0
+    for row in q["rows"]:
+        if row["exclusion"] is not None:
+            unmeasured+=1;continue
+        d=row["dims_mm"]
+        if not d or not all(v is not None and v>0 for v in d[:2]):
+            missing+=1;continue
+        key=(int(d[0]//50),int(d[1]//50))
+        if max(key)>=24:
+            outside+=1;continue
+        cells.setdefault(key,[]).append(row)
+    assert a["counts"]["ranked"]==q["counts"]["ranked"]
+    assert a["counts"]["missing_dimensions"]==missing
+    assert a["counts"]["outside_display"]==outside
+    assert a["counts"]["unmeasured_excluded"]==unmeasured
+    assert a["counts"]["occupied_cells"]==len(cells)
+    assert a["counts"]["unobserved_cells"]+len(cells)==576
+    for c in a["cells"]:
+        rows=cells[(c["x"],c["y"])]
+        assert c["count"]==len(rows)
+        assert c["leader"]["key"]==rows[0]["key"]
+        assert c["leader"]["rank"]==rows[0]["rank"]
+        assert sum(c["methods"].values())==len(rows)
+    # Page and page-size do not affect the atlas.
+    assert atlas(snap,{**p,"page":"8","page_size":"4"})==a
+    after={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in repo.rglob("*") if x.is_file()}
+    assert before==after
+
+
+def test_observed_atlas_axes_filters_and_stale_refusal(repo):
+    from hornlab_search.design_intelligence.atlas import atlas
+    from hornlab_search.design_intelligence import contracts as C
+    _,snap=_snap(repo)
+    p={"gen":snap.generation,"sort":"width_mm","w_max":"500"}
+    a=atlas(snap,{**p,"atlas_x":"depth_mm","atlas_y":"height_mm","atlas_step":"25"})
+    assert a["axes"]["x"]=="depth_mm"
+    assert a["counts"]["ranked"]==Q.run_query(snap,p)["counts"]["ranked"]
+    assert all(c["leader"]["dims_mm"][0]<=500 for c in a["cells"])
+    for bad in ({"gen":"stale"},{"atlas_x":"height_mm"},{"atlas_step":"nan"},
+                {"atlas_step":"12"},{"show":"excluded"},{"atlas_x":"not_real"}):
+        with pytest.raises(C.DIError):
+            atlas(snap,{**p,**bad})
+    with pytest.raises(ValueError):
+        atlas(snap,{**p,"invented_query_field":"x"})
+
+
+def test_atlas_dispatch_and_missing_census(repo):
+    from hornlab_search.design_intelligence import http
+    _,snap=_snap(repo)
+    p={"gen":[snap.generation],"sort":["width_mm"]}
+    d=http.get(repo,snap,["atlas"],p)
+    assert d["schema"]=="di-observed-atlas-v1"
+    m=http.get(repo,snap,["model-readiness"],{"gen":[snap.generation]})
+    assert m["status"]=="unavailable" and m["model_enabled"] is False
+
+def test_atlas_members_exact_query_and_pagination(repo):
+    from hornlab_search.design_intelligence.atlas import atlas
+    from hornlab_search.design_intelligence import contracts as C
+    _,snap=_snap(repo)
+    p={"gen":snap.generation,"sort":"width_mm"}
+    a=atlas(snap,p)
+    c=max(a["cells"],key=lambda c:c["count"])
+    request={**p,"atlas_id":a["atlas_id"],"cell":f'{c["x"]},{c["y"]}'}
+    m=atlas(snap,request,members=True)
+    assert m["count"]==c["count"] and m["rows"][0]==c["leader"]
+    assert [r["rank"] for r in m["rows"]]==sorted(r["rank"] for r in m["rows"])
+    for change in ({"atlas_step":"100"},{"w_max":"450"},{"atlas_id":"0"*64},{"cell":"24,0"},{"member_page":"-1"}):
+        with pytest.raises(C.DIError):
+            atlas(snap,{**request,**change},members=True)
+    p2=atlas(snap,{**p,"page":"3","page_size":"2"})
+    assert p2["atlas_id"]==a["atlas_id"]
+
+
+def test_beamwidth_atlas_censored_and_cohort_support(farch):
+    from hornlab_search.design_intelligence.atlas import atlas
+    from hornlab_search.design_intelligence import contracts as C
+    root,snap,_=farch
+    # Explicitly register known convention values in this isolated snapshot fixture.
+    for v in snap.meta["conventions"].values():
+        v["conventions"]["source_motion"]="normal"
+        v["conventions"]["distance_m"]=10.0
+    p={"gen":snap.generation,"sort":"width_mm","atlas_mode":"beamwidth","band_lo":"1000","band_hi":"8000"}
+    # Fixture grid has one octave gaps. The conservative 0.5-octave policy refuses it.
+    a=atlas(snap,p)
+    assert a["status"]=="choose_cohort" and a["cells"]==[] and not a["cohorts"]
+    # Isolate the censoring test using a dense, supported frequency grid in memory.
+    gid,_=snap.row_grid[snap.by_key[FA]]
+    g=snap.grids[gid]
+    f=np.geomspace(1000,4000,len(g["freqs"]))
+    p["band_hi"]="4000"
+    g["freqs"]=f
+    for plane in ("h","v"):
+        g["ml_"+plane]=np.full((len(g["rows"]),len(f)),75.0)
+        g["ml_"+plane+"_cens"]=np.zeros((len(g["rows"]),len(f)))
+        _,pos=snap.row_grid[snap.by_key[FB]]
+        g["ml_"+plane+"_cens"][pos,:]=1.
+    a=atlas(snap,p)
+    assert a["status"]=="choose_cohort" and len(a["cohorts"])==1
+    assert a["cohorts"][0]["count"]==2
+    b=atlas(snap,{**p,"atlas_cohort":a["cohorts"][0]["id"]})
+    assert b["counts"]["plotted"]==2 and b["counts"]["missing_dimensions"]==1
+    assert b["axes"]["unit"]=="deg" and len(b["cells"])==1
+    c=b["cells"][0]
+    m=atlas(snap,{**p,"atlas_cohort":b["cohort"],"atlas_id":b["atlas_id"],"cell":f'{c["x"]},{c["y"]}'},members=True)
+    assert {r["key"] for r in m["rows"]}=={FA,FC}
+    assert all(r["atlas_values"]==pytest.approx([75,75]) for r in m["rows"])
+    with pytest.raises(C.DIError):
+        atlas(snap,{**p,"atlas_cohort":"0"*64})
+
+def test_recipe_gallery_real_ranking_and_member_oracle(repo):
+    from hornlab_search.design_intelligence import http
+    from hornlab_search.design_intelligence import neighborhoods as N
+    _,snap=_snap(repo)
+    # Add identical stored recipe records for repeated design hashes in this
+    # isolated archive only. No change to the real snapshot or its rank engine.
+    for o in snap.obs:
+        p=repo/o["key"]/"design.json"
+        if p.parent.is_dir():
+            p.write_text(json.dumps({"family":o["family"],"design_hash":o["design_hash"],
+                                     "params":{"test":1}}),encoding="utf-8")
+    before={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in repo.rglob("*") if x.is_file()}
+    p={"gen":snap.generation,"sort":"width_mm","dedup":"false"}
+    raw=Q.run_query(snap,{**p,"page_size":"200"})
+    a=http.get(repo,snap,["neighborhoods"],p)
+    observed=[]
+    for card in a["rows"]:
+        m=http.get(repo,snap,["neighborhood-members"],{**p,"group":card["group_id"],
+                   "grouping_hash":a["grouping_hash"]})
+        assert m["rows"][0]==card["representative"]
+        observed.extend(m["rows"])
+    assert len(observed)==a["counts"]["ranked"]==raw["counts"]["ranked"]
+    assert a["counts"]["multi_recipe_cards"]>0
+    assert [(r["key"],r["rank"],r["sort_value"]) for r in sorted(observed,key=lambda x:x["rank"])]==[
+        (r["key"],r["rank"],r["sort_value"]) for r in raw["rows"]]
+    assert http.get(repo,snap,["neighborhoods"],{**p,"page":"8","page_size":"2"})==a
+    assert before=={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in repo.rglob("*") if x.is_file()}

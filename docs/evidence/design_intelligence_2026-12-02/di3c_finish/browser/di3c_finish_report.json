@@ -1,0 +1,216 @@
+{
+  "steps": [
+    {
+      "name": "01_open",
+      "ms": 913,
+      "url": "http://127.0.0.1:8813/#/explorer?gen=20261202T041828Z-9eea76d0b9&family=FREEFORM&tier=verify&w_min=586.351&w_max=588.351&h_min=449.262&h_max=451.262&d_min=262.474&d_max=264.474&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0",
+      "ok": true
+    },
+    {
+      "name": "02_historical_resolved",
+      "ms": 23753,
+      "url": "http://127.0.0.1:8813/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=historical",
+      "ok": true
+    },
+    {
+      "name": "03_selection_diagnosis",
+      "ms": 11945,
+      "url": "http://127.0.0.1:8813/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "04_contextual_precedents",
+      "ms": 6963,
+      "url": "http://127.0.0.1:8813/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "05_compare",
+      "ms": 1532,
+      "url": "http://127.0.0.1:8813/#/explorer?gen=20261202T041828Z-9eea76d0b9&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "06_investigations",
+      "ms": 1173,
+      "url": "http://127.0.0.1:8813/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "07_plan_draft",
+      "ms": 9385,
+      "url": "http://127.0.0.1:8813/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&tab=improve&goal=selection&band_lo=700&band_hi=8000&h_lo=70&h_hi=90&v_lo=40&v_hi=60",
+      "ok": true
+    },
+    {
+      "name": "08_counterexample",
+      "ms": 1475,
+      "url": "http://127.0.0.1:8813/#/explorer?gen=20261202T041828Z-9eea76d0b9&horn=runs%2F20261129T003650Z-sculpt-relief%2Fdesigns%2F483d32688c2f&tab=improve&goal=historical",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "http": [
+    [
+      "01_open",
+      "meta",
+      200
+    ],
+    [
+      "01_open",
+      "query",
+      200
+    ],
+    [
+      "01_open",
+      "mesh",
+      200
+    ],
+    [
+      "01_open",
+      "obs",
+      200
+    ],
+    [
+      "01_open",
+      "mesh",
+      200
+    ],
+    [
+      "02_historical_resolved",
+      "obs",
+      200
+    ],
+    [
+      "02_historical_resolved",
+      "mesh",
+      200
+    ],
+    [
+      "02_historical_resolved",
+      "capabilities",
+      200
+    ],
+    [
+      "02_historical_resolved",
+      "improve",
+      200
+    ],
+    [
+      "03_selection_diagnosis",
+      "obs",
+      200
+    ],
+    [
+      "03_selection_diagnosis",
+      "improve",
+      200
+    ],
+    [
+      "04_contextual_precedents",
+      "precedents",
+      200
+    ],
+    [
+      "05_compare",
+      "meta",
+      200
+    ],
+    [
+      "05_compare",
+      "query",
+      200
+    ],
+    [
+      "05_compare",
+      "obs",
+      200
+    ],
+    [
+      "05_compare",
+      "obs",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "05_compare",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "obs",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "06_investigations",
+      "mesh",
+      200
+    ],
+    [
+      "07_plan_draft",
+      "plan",
+      200
+    ],
+    [
+      "08_counterexample",
+      "obs",
+      200
+    ],
+    [
+      "08_counterexample",
+      "improve",
+      200
+    ]
+  ],
+  "searchCard": true,
+  "historical": "What this horn was optimised for\nMy search filters\nNo search filters in this link.\nCustom requirements\n\n350–8000 Hz\nH 60–90° total\nV 40–60° total\n10 m listening\nobjective v11\nmain-lobe width\nRe(z/ρc) ≥ 0.5\n\nThese are the targets of its own search brief (room_landscape_80x50_700_hf1440_v11cd). Not a new requirement. (targets are the run's own scored targets)\n\nCoverage is TOTAL included angle (KH-011). · Historical diagnosis uses the stored observation bins, not a recomputed objective score. · Below-onset one-sided scoring is not a DI corridor violation; Objective CD/polar ripple terms are not diagnosed here.\n\n◆\nFindings present\n◆ 2 observed\n○ 5 not seen\n· 10 of 12 checks ran\n\nCaveats: finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory\n\nWhat was checked (12)\n\n○\nNot seen in the checked range\nCOV_H_NO_VIOLATION\n\n782–8000 Hz · position not recorded\n\nworst 0° · mean 0° · 22 of 22 bins\n\nmain-lobe width · support: gaps ≤ 0.2 oct (limit 0.5 oct)\n\nMethod: acoustic_v2.0, 6 dB, R-COV\n\nShown on the chart\nPossible causes\n\n◆\nObserved in the simulation\nVertical coverage wider than target, 1.03–2.34 kHz\n\n1.03–2.34 kHz · bottom of the band\n\nworst 7° · mean 3.9° · 7 of 7 bins\n\nmain-lobe width · support: gaps ≤ 0.2 oct (limit 0.5 oct)\n\nMethod: acoustic_v2.0, 6 dB, R-COV\n\nShow on chart\nPossible causes\n\n○\nNot seen in the checked range\nDetached side lobe above −6 dB in the horizontal cut, 350–8000 Hz\n\n350–8000 Hz · position not recorded\n\n0 of 0 bins\n\nsupport: gaps ≤ 0.2 oct (limit 0.5 oct)\n\nMethod: R-LOBE\n\nShow on chart\nPossible causes\n\n○\nNot seen in the checked range\nDetached side lobe above −6 dB in the vertical cut, 350–8000 Hz\n\n350–8000 Hz · position not recorded\n\n0 of 0 bins\n\nsupport: gaps ≤ 0.2 oct (limit 0.5 oct)\n\nMethod: R-LOBE\n\nShow on chart\nPossible causes\n\n○\nNot seen in the checked range\nDI is rougher than the goal's tolerance\n\n394–8000 Hz · position not recorded\n\n27 of 27 bins\n\nsupport: gaps ≤ 0.2 oct (limit 0.5 oct)\n\nMethod: R-DI\n\nShow on chart\nPossible causes\n\n◆\nObserved in the simulation\nThroat loading below the goal's limit in 700–5600 Hz\n\n700–5600 Hz · position not recorded\n\nNo numbers recorded.\n\nsupport: gaps ≤ 0.2 oct (limit 0.5 oct)\n\nMethod: R-LOAD\n\nShow on chart\nPossible causes\n\n○\nNot seen in the checked range\nRipple in throat loading (a symptom; the cause is not known)\n\n350–8000 Hz · position not recorded\n\nNo numbers recorded.\n\nsupport: gaps ≤ 0.2 oct (limit 0.5 oct)\n\nMethod: R-RIPPLE\n\nShow on chart\nPossible causes\n\n0°\n45°\n90°\n135°\n180°\n500\n1k\n2k\n4k\n8k\n\n■ horizontal ■ vertical −6 dB width at each stored frequency (29 points, 300 Hz–8 kHz; lines only join samples). Shaded = the goal's corridor per plane, drawn straight between its anchors. Hollow markers = the lobe is wider than the cut, so the number is only a lower bound.\n\nShow numbers\nWhat to investigate\nChange one existing knob: depth (g_L_mm)\n\nAddresses: Vertical coverage wider than target, 1.03–2.34 kHz\n\nCauses considered: MECH_MOUTH_APERTURE\n\nDepth (rows) carries active geometric authority at this horn; 69.9984 mm RMS wall displacement per unit step; addressing COV_V_WIDE; 10 precedent(s) incl. P4.\n\nEffect: active, 70 mm RMS per unit (evaluated at the parent).\n\nEarlier experiments: 10 (P4 10) · directions: 10 not measured.\n\nRoute: can start a refine search from this horn. Legal step: +0.04 / -0.71 of its range.\n\nProposed doses: -3.64 mm, +3.09 mm (two-sided: no sign is assumed).\n\nExpectation, not a result: two-sided test (no sign is assumed).\n\nWatch for: KH-001 qualifies this mechanism (contradicts).\n\nOrder key: evidence 1 · analogy from another family · active · can start a refine search from this horn · 1 against · 3 solves\n\nEarlier experiments (10)\nDraft experiment plan\n\nGeometry preview: this operator has no preview.\nChange one existing knob: wall_angle_h (g_a_h_deg)\n\nAddresses: Vertical coverage wider than target, 1.03–2.34 kHz\n\nCauses considered: MECH_MOUTH_APERTURE\n\nHorizontal coverage half-angle (rows) carries active geometric authority at this horn; 18.4168 mm RMS wall displacement per unit step; addressing COV_V_WIDE; 10 precedent(s) incl. P4.\n\nEffect: active, 18.42 mm RMS per unit (evaluated at the parent).\n\nEarlier experiments: 10 (P4 10) · directions: 10 not measured.\n\nRoute: can start a refine search from this horn. Legal step: +0.07 / -0.27 of its range.\n\nProposed doses: -1.14°, +0.48° (two-sided: no sign is assumed).\n\nExpectation, not a result: two-sided test (no sign is assumed).\n\nWatch for: KH-001 qualifies this mechanism (contradicts).\n\nOrder key: evidence 1 · analogy from another family · active · can start a refine search from this horn · 1 against · 3 solves\n\nEarlier experiments (10)\nDraft experiment plan\n\nGeometry preview: this operator has no preview.\nChange one existing knob: wall_angle_v (g_a_v_deg)\n\nAddresses: Vertical coverage wider than target, 1.03–2.34 kHz\n\nCauses considered: MECH_MOUTH_APERTURE\n\nVertical coverage half-angle (rows) carries active geometric authority at this horn; 17.4982 mm RMS wall displacement per unit step; addressing COV_V_WIDE; 10 precedent(s) incl. P4.\n\nEffect: active, 17.5 mm RMS per unit (evaluated at the parent).\n\nEarlier experiments: 10 (P4 10) · directions: 10 not measured.\n\nRoute: can start a refine search from this horn. Legal step: +0.16 / -0.84 of its range.\n\nProposed doses: -1.37°, +1.24° (two-sided: no sign is assumed).\n\nExpectation, not a result: two-sided test (no sign is assumed).\n\nWatch for: KH-001 qualifies this mechanism (contradicts).\n\nOrder key: evidence 1 · analogy from another family · active · can start a refine search from this horn · 1 against · 3 solves\n\nEarlier experiments (10)\nDraft experiment plan\n\nGeometry preview: this operator has no preview.",
+  "compareCurves": 4,
+  "download": "plan-68b4785aed99.json",
+  "counterexample": "What this horn was optimised for\nMy search filters\nNo search filters in this link.\nCustom requirements\n\nband unknown\nH: not part of this goal\nV: not part of this goal\nolder width measure\n\nIts own brief could not be resolved against this build; nothing on this page is judged against a brief. (run config C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261129T003650Z-sculpt-relief\\config.yaml is missing or unreadable)\n\nrun config C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261129T003650Z-sculpt-relief\\config.yaml is missing or unreadable\n\n?\nNot enough to diagnose\n· 0 of 0 checks ran\n\nWe can't diagnose this horn against this goal: the goal could not be resolved for this build.\n\nCaveats: coarser screen-fidelity solve; HF findings need a verify-fidelity repeat · finite-radius pressure at 10 m; not far-field validated · Evidence search: advisory\n\n0°\n45°\n90°\n135°\n180°\n250\n500\n1k\n2k\n4k\n8k\n\n■ horizontal ■ vertical −6 dB width at each stored frequency (18 points, 250 Hz–8 kHz; lines only join samples). Shaded = the goal's corridor per plane, drawn straight between its anchors. Hollow markers = the lobe is wider than the cut, so the number is only a lower bound.\n\nShow numbers\nWhat to investigate\nNothi",
+  "jobsEqual": true
+}

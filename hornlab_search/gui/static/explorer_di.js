@@ -245,6 +245,17 @@ export function summaryHtml(diag, caps = null) {
   </section>`;
 }
 
+export function geometryCapabilityHtml(capability) {
+  if (capability?.status !== "refused") return "";
+  const explanation = capability.code === "cad_body"
+    ? "CAD body geometry cannot be represented by this geometry record."
+    : "This geometry record could not be produced.";
+  return `<section class="di-banner" aria-label="Geometry capability" role="note">
+    <p><b>Geometry record refused:</b> ${esc(explanation)} (${esc(capability.code || "unknown")}).
+      Acoustic findings above are based on the stored simulation and are assessed separately.</p>
+  </section>`;
+}
+
 function diFindingTitle(f) {
   const b = f?.band_hz;
   const load = f?.measure?.threshold != null ? diTrim(f.measure.threshold, 2) : "the goal's limit";
@@ -335,7 +346,7 @@ export function findingHtml(f, selected = false) {
   const title = diFindingTitle(f);
   return `<article class="di-finding${selected ? " di-finding-sel" : ""}" data-finding-id="${esc(f.id || "")}"
       data-status="${esc(f.status || "")}" data-plane="${esc(f.plane || "")}">
-    <div class="di-finding-head" tabindex="0" role="group" aria-label="${title}">
+    <div class="di-finding-head" tabindex="0" role="button" aria-label="${title}">
       <p class="di-finding-title">${statusPill(f.status)} <span>${title}</span></p>
       <p class="di-finding-where">${esc(diBand(f.band_hz))} · ${esc(DI_POSITION[f.position] || "position not recorded")}</p>
     </div>
@@ -588,13 +599,22 @@ export function precedentsHtml(set, q = null) {
       Negative and inconclusive rows are shown with the rest. Index: ${esc(set.index?.status || "not reported")}${set.index?.manifest_digest ? ` (${esc(String(set.index.manifest_digest).slice(0, 12))})` : ""}.</p>
     ${items.length ? `<div class="di-tblwrap"><table class="di-tbl">
       <thead><tr><th>grade</th><th>relation</th><th>pair</th><th>what changed</th><th>compatibility</th><th>outcome</th><th></th></tr></thead>
-      <tbody>${rows}</tbody></table></div>` : `<p class="di-help">No earlier experiments were found for this operator.</p>`}
+      <tbody>${rows}</tbody></table></div><div data-di-comparison tabindex="-1"></div>` : `<p class="di-help">No earlier experiments were found for this operator.</p>`}
     ${(set.excluded || []).length ? `<details class="di-hyp-group"><summary>Excluded pairs (${set.excluded.length})</summary>
       <ul class="di-hyps">${set.excluded.map(e => `<li>${esc(e.reason || "reason not recorded")} — ${e.n ?? "?"}</li>`).join("")}</ul></details>` : ""}
   </section>`;
 }
 
 // ---------------------------------------------------------------- DI4 geometry preview
+
+export function previewOptionsHtml(data) {
+  const ops = data.operators || [];
+  if (!ops.length) return '<p class="di-help">No eligible scalar search parameters for this parent.</p>';
+  return '<form data-di-geometry-form class="di-plan-editor"><p class="di-help">Unranked geometry inspection, not an acoustic recommendation. Change one registered parameter within its original bounds.</p>' +
+    '<label>Parameter <select name="op">' + ops.map(op => '<option value="' + esc(op.id) + '">' + esc(op.label) + ' (' + esc(op.id) + ')</option>').join("") + '</select></label>' +
+    '<p data-di-geometry-bounds class="di-help"></p><label>Signed dose <input name="dose" type="number" step="any" required></label> ' +
+    '<button type="submit" class="btn">Preview changed geometry</button></form><div data-di-geometry-output aria-live="polite"></div>';
+}
 
 export function geometryDiffHtml(preview) {
   if (!preview) return "";
@@ -608,8 +628,9 @@ export function geometryDiffHtml(preview) {
     const all = [...par, ...chi].filter(p => Array.isArray(p) && p.length >= 2);
     const xs = all.map(p => +p[0]), ys = all.map(p => +p[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const sx = v => P + (v - x0) / ((x1 - x0) || 1) * (W - 2 * P);
-    const sy = v => Hh - P - (v - y0) / ((y1 - y0) || 1) * (Hh - 2 * P);
+    const scale = Math.min((W - 2 * P) / ((x1 - x0) || 1), (Hh - 2 * P) / ((y1 - y0) || 1));
+    const sx = v => P + (v - x0) * scale;
+    const sy = v => Hh - P - (v - y0) * scale;
     const line = (pts, col, dash) => pts.length < 2
       ? pts.map(p => `<circle cx="${sx(+p[0]).toFixed(1)}" cy="${sy(+p[1]).toFixed(1)}" r="2.4" fill="${col}"/>`).join("")
       : `<polyline fill="none" stroke="${col}" stroke-width="1.6"${dash ? ` stroke-dasharray="${dash}"` : ""} points="${pts.map(p => `${sx(+p[0]).toFixed(1)},${sy(+p[1]).toFixed(1)}`).join(" ")}"/>`;
@@ -628,6 +649,9 @@ export function geometryDiffHtml(preview) {
   const validRows = Object.entries(validity).map(([k, v]) => `<li>${esc(k.replace(/_/g, " "))}: ${esc(String(v))}</li>`).join("");
   return `<section class="di-preview" aria-label="geometry preview">
     <p class="di-banner" role="note">Geometry preview only: not the mesh, not an acoustic result</p>
+    ${(preview.warnings || []).length ? '<p class="di-caveats"><b>Warnings:</b> ' + preview.warnings.map(esc).join(" · ") + '</p>' : ""}
+    ${preview.child?.design_hash ? '<p class="di-help">Parent: <span class="di-mono">' + esc(preview.parent?.design_hash || "?") + '</span> · Child: <span class="di-mono">' + esc(preview.child.design_hash) + '</span></p>' : ""}
+    ${preview.route?.gap ? '<p class="di-help">' + esc(preview.route.gap) + '</p>' : ""}
     <div class="di-prev-grid">
       <figure><figcaption class="di-help">Horizontal meridian (parent solid, child dashed)</figcaption>${svg("h")}</figure>
       <figure><figcaption class="di-help">Vertical meridian (parent solid, child dashed)</figcaption>${svg("v")}</figure>
@@ -638,13 +662,51 @@ export function geometryDiffHtml(preview) {
       <thead><tr><th>descriptor</th><th>change</th></tr></thead><tbody>${deltaRows}</tbody></table></div>` : ""}
     ${validRows ? `<ul class="di-hyps di-help">${validRows}</ul>` : ""}
     ${(preview.not_claimed || []).length ? `<p class="di-help">Not claimed: ${preview.not_claimed.map(esc).join(" · ")}.</p>` : ""}
-    ${(preview.warnings || []).length ? `<p class="di-caveats"><b>Warnings:</b> ${preview.warnings.map(esc).join(" · ")}</p>` : ""}
+
   </section>`;
 }
 
 // ---------------------------------------------------------------- experiment plan (draft only)
 
-export function planHtml(plan) {
+// The server is the authority for legal doses and plan identity.
+export function planEditorHtml(plan, investigation) {
+  const op = investigation?.operator || {};
+  const step = investigation?.feasibility?.feasible_unit_step || {};
+  if (!op.id?.startsWith("knob:") || op.id !== plan.operator?.id) return "";
+  if (!Number.isFinite(step.plus) || !Number.isFinite(step.minus) ||
+      !Array.isArray(op.source_span) || op.source_span.length !== 2 ||
+      !op.source_span.every(Number.isFinite) || op.source_span[1] <= op.source_span[0])
+    return '<p class="di-help">Custom doses unavailable: no verified feasible step and source span. The suggested draft remains unchanged.</p>';
+  const arms = (plan.arms || []).filter(a => a.role === "treatment");
+  const remesh = (plan.arms || []).some(a => a.role === "remesh_noise");
+  const unit = op.unit || "parameter units";
+  return '<form class="di-plan-editor" data-di-plan-editor>' +
+    '<h4>Edit treatment arms</h4><p class="di-help">Signed changes from the archived parent, not absolute values. Parent: ' +
+    esc(op.parent_value ?? "unknown") + ' ' + esc(unit) + '. Keep a two-sided test unless there is evidence for a one-sided test. The stored baseline and same-route control remain in the plan.</p>' +
+    '<p class="di-help">Suggested deltas: ' + esc((op.doses || []).join(", ")) + ' ' + esc(unit) +
+    '. The server checks the original search box, feasible steps and hard limits.</p>' +
+    '<div class="di-plan-actions">' + Array.from({length:4}, (_, i) =>
+      '<label class="di-help">Treatment ' + (i+1) + ' (' + esc(unit) + ') <input type="number" step="any" name="dose" value="' +
+      esc(arms[i]?.dose ?? "") + '" style="width:8em"></label>').join("") + '</div>' +
+    '<p><label><input type="checkbox" name="remesh"' + (remesh ? ' checked' : '') +
+    '> Include optional remesh-noise arm</label></p>' +
+    '<p class="di-help">Noise floor is unknown until calibrated. Removing the optional arm does not establish a noise floor.</p>' +
+    '<p class="di-plan-actions"><button type="submit" class="btn">Recalculate draft</button></p>' +
+    '<p class="di-help" data-di-plan-edit-status role="status">Downloads contain the last server-validated draft, not unsaved edits.</p></form>';
+}
+
+export function setupCheckHtml(data) {
+  const arms = data.arms || [];
+  return '<section class="di-inv"><h4>Configuration checks (scratch only)</h4><p class="di-banner">'+
+    esc(data.ready_to_save ? "Checks complete; publishing is not enabled in this build." : "Preview-only route. These configurations cannot be published or run.")+'</p>'+
+    '<p class="di-help">Approval digest: <span class="di-mono">'+esc(data.approval_digest || "?")+'</span></p>'+
+    arms.map(a=>'<details><summary>'+esc(a.role)+' · '+esc(a.name)+' · '+esc(a.design_hash)+'</summary><p>'+
+      Object.entries(a.checks || {}).map(([k,v])=>esc(k)+": "+(v===true?"pass":"not passed")).join(" · ")+'</p>'+
+      '<p>'+esc((a.warnings || []).join(" · "))+'</p><pre>'+esc(a.yaml || "")+'</pre></details>').join("")+
+    (data.notes || []).map(n=>'<p class="di-help">'+esc(n)+'</p>').join("")+'</section>';
+}
+
+export function planHtml(plan, investigation = null, setupCheck = false) {
   if (!plan || !plan.id) return "";
   const roleWords = {baseline_stored: "Stored baseline", same_route_control: "Same-route control",
                      treatment: "Treatment", remesh_noise: "Remesh noise"};
@@ -669,8 +731,13 @@ export function planHtml(plan) {
   const budget = plan.budget || {};
   const prov = plan.provenance || {};
   const hyp = plan.hypothesis || {};
+  const close = '<p><button type="button" class="btn" data-di-close-result>Close details</button></p>';
+  const scratchCheck = setupCheck && plan.operator?.id?.startsWith("knob:") &&
+    ["exact_parent_refine", "changed_child_run", "changed_child_preview_only"].includes(plan.route?.mode);
+  const hasRemesh = arms.some(a => a.role === "remesh_noise");
   return `<section class="di-plan" aria-label="experiment plan">
-    <h3 class="di-inv-head">Experiment plan (draft: nothing runs from this page)</h3>
+    <h3 class="di-inv-head" tabindex="-1">Experiment plan (draft: nothing runs from this page)</h3>
+    ${close}
     <p class="di-banner" role="note">Draft: nothing runs from this page</p>
     <p>Status: ${esc(String(plan.status || "draft").replace(/_/g, " "))} · plan <span class="di-mono">${esc(plan.id)}</span>
       · digest <span class="di-mono">${esc(String(plan.plan_digest || "not recorded").slice(0, 16))}</span></p>
@@ -682,6 +749,10 @@ export function planHtml(plan) {
     <h4>Arms</h4>
     <div class="di-tblwrap"><table class="di-tbl"><thead><tr><th>#</th><th>role</th><th>dose</th><th>parameter change</th><th>solves</th><th>identity</th></tr></thead>
       <tbody>${armRows}</tbody></table></div>
+    ${planEditorHtml(plan, investigation)}
+    ${scratchCheck ? (hasRemesh
+      ? '<p class="di-help">To check configurations, explicitly omit the optional remesh-noise arm and recalculate the draft. Its route is not validated; the noise floor remains unknown.</p>'
+      : '<p><button type="button" class="btn" data-di-setup-check>Check experiment configurations</button></p><div data-di-setup-result aria-live="polite"></div><p class="di-help">Scratch checks only. This does not approve, save or run an experiment.</p>') : ""}
     <h4>Held constant</h4>
     <p>${(plan.held_constant || []).map(h => `<span class="di-chip">${esc(h)}</span>`).join(" ") || "not recorded"}</p>
     <h4>Measurement</h4>
@@ -707,6 +778,7 @@ export function planHtml(plan) {
     </p>
     <p class="di-help">Approval required: ${esc(plan.approval?.required || "owner")}${plan.approval?.granted ? " (granted)" : " (not granted)"}.
       This object cannot launch anything.</p>
+    ${close}
   </section>`;
 }
 
@@ -721,7 +793,10 @@ export function historyHtml(h, q = null) {
   const descendants = Array.isArray(h.descendants) ? h.descendants : [];
   const same = Array.isArray(h.same_geometry) ? h.same_geometry : [];
   const experiments = Array.isArray(h.experiments) ? h.experiments : [];
-  const lpText = lp
+  const lpText = lp?.experiment_status
+    ? 'Experiment setup '+esc(lp.arm_role || "unknown role")+' · '+esc(lp.experiment_status)+' · '+esc(lp.observed_arm?.status || "unbound")+
+      (lp.observed_arm?.reason ? ' · '+esc(lp.observed_arm.reason) : ' · provenance only, not causal evidence')
+    : lp
     ? `A search started from ${lp.design_hash || lp.parent_key ? `horn ${esc(lp.design_hash || lp.parent_key)}'s page` : "another horn's page"}
        ${lp.setup ? `(setup <span class="di-mono">${esc(lp.setup)}</span>${lp.setup_changed ? ", edited after saving" : ""})` : ""}`
     : "";
@@ -755,7 +830,7 @@ export function historyHtml(h, q = null) {
       : `<p class="di-help">No other solve of this shape is recorded.</p>`}
     <h3 class="di-inv-head">Experiments this horn is part of</h3>
     ${experiments.length ? `<ul class="di-hyps">${experiments.map(e => `<li>${esc(e.role || "role not recorded")} · experiment ${esc(e.experiment_id || "not recorded")}
-      · <span class="di-mono">${esc(e.manifest || "")}</span>${e.href ? ` — <a href="${esc(e.href)}">evidence</a>` : ""}</li>`).join("")}</ul>`
+      · <span class="di-mono">${esc(e.manifest || "")}</span>${e.provenance_only ? ' · unreviewed setup provenance only; no matched-control claim' : ""}${e.other_key ? ' · <a href="'+esc(diHref(q,e.other_key,q?.get("gen")||null))+'">Open related horn</a>' : ""}${e.href ? ` — <a href="${esc(e.href)}">evidence</a>` : ""}</li>`).join("")}</ul>`
       : `<p class="di-help">No reviewed experiment lists this horn.</p>`}
     ${indexNote}
   </section>`;
@@ -798,12 +873,19 @@ export async function diFetch(path, signal, options = {}, preserveText = false) 
   // Do not reserialize plan numbers: JSON.stringify collapses 700.0 to 700.
   return preserveText ? {body, raw} : body;
 }
+
+export function missingExplorerGeneration(error, generation) {
+  if (error.status !== 404 || !generation) return false;
+  const message = `not found: Explorer generation ${generation} is no longer available`;
+  return error.message === message || error.message === `404 ${message}`;
+}
+
 function diNavigate(q, updates) {
   const p = new URLSearchParams(q);
   for (const [k, v] of Object.entries(updates)) v == null ? p.delete(k) : p.set(k, v);
   location.hash = "#/explorer?" + p.toString();
 }
-export function mountDI(host, q, detail) {
+export function mountDI(host, q, detail, renderAuxChart, showPairComparison = null) {
   const seq = ++diSeq, controller = new AbortController();
   diController = controller;
   const valid = () => seq === diSeq && host.isConnected && !controller.signal.aborted;
@@ -826,7 +908,7 @@ export function mountDI(host, q, detail) {
   }
   const fail = e => {
     if (!valid() || e.name === "AbortError") return;
-    if (e.status === 404 && q.get("gen")) {
+    if (missingExplorerGeneration(e, q.get("gen"))) {
       const p = new URLSearchParams(q); p.delete("gen");
       content.innerHTML = `<p class="di-banner" role="alert">This index generation is no longer available. <a href="#/explorer?${esc(p.toString())}">Open the current index</a></p>`;
     } else content.innerHTML = `<p class="di-note" role="alert">${esc(e.message)}</p>`;
@@ -862,14 +944,42 @@ export function mountDI(host, q, detail) {
       const diag = report.diagnosis || {}, findings = diag.findings || [];
       const items = report.investigations?.items || [], omitted = report.investigations?.omitted || [];
       let selected = findings[0] || null, activePlan = null, actionSeq = 0, resultTrigger = null;
-      content.innerHTML = `${goalBarHtml(report.goal, caps, q)}${(q.get("goal") === "explicit") ? goalFormHtml(q) : ""}${summaryHtml(diag, caps)}
+      content.innerHTML = `${goalBarHtml(report.goal, caps, q)}${(q.get("goal") === "explicit") ? goalFormHtml(q) : ""}${summaryHtml(diag, caps)}${geometryCapabilityHtml(report.geometry_capability)}
         <div class="di-grid"><div><div data-di-findings>${findings.map(f => findingHtml(f, f === selected)).join("")}</div></div>
         <div class="di-col-chart"><div data-di-chart></div><details><summary>Show numbers</summary><div data-di-numbers></div></details></div></div>
+        ${caps.preview_post && report.geometry_capability?.status !== "refused" ? '<section class="di-inv"><h3>Inspect a geometry change</h3><p class="di-help">Explore a single parameter without a mesh, solve, or acoustic prediction.</p><button type="button" class="btn" data-di-geometry-open>Load geometry parameters</button><div data-di-geometry-panel aria-live="polite"></div></section>' : ""}
         ${investigationsHtml(items, panelCaps, findings, omitted)}<div data-di-result aria-live="polite"></div>`;
+      const grid = content.querySelector(".di-grid");
+      const chart = grid.querySelector(".di-col-chart");
+      const mobile = window.matchMedia("(width < 760px)");
+      const singleColumn = window.matchMedia("(width < 1100px)");
+      const placeChart = () => {
+        const finding = grid.querySelector(".di-finding-sel");
+        if (mobile.matches && finding) {
+          if (chart.parentElement !== finding) finding.append(chart);
+        } else if (singleColumn.matches) {
+          if (grid.firstElementChild !== chart) grid.prepend(chart);
+        } else if (grid.lastElementChild !== chart) grid.append(chart);
+      };
+      for (const query of [mobile, singleColumn]) {
+        query.addEventListener("change", placeChart, {signal: controller.signal});
+      }
       const draw = () => {
-        content.querySelector("[data-di-chart]").innerHTML = diCurveSvg(detail.curves, report.goal, selected);
+        const metric = selected?.rule === "R-DI" ? "di"
+          : selected?.rule === "R-LOAD" || selected?.code === "REZ_RIPPLE" ? "loading" : null;
+        chart.querySelector("[data-di-chart]").innerHTML = metric
+          ? renderAuxChart(detail.curves, {metric, band: selected.band_hz, title: diFindingTitle(selected),
+              threshold: selected.measure?.threshold ?? report.goal?.loading?.z_min}) || `<p class="di-help">No stored ${metric === "di" ? "full-sphere DI" : "throat loading"} curve for this horn.</p>`
+          : diCurveSvg(detail.curves, report.goal, selected);
         content.querySelector("[data-di-numbers]").innerHTML = numbersTableHtml(selected) || `<p class="di-help">No per-frequency numbers recorded.</p>`;
-        content.querySelectorAll("[data-finding-id]").forEach(el => el.classList.toggle("di-finding-sel", el.dataset.findingId === selected?.id));
+        for (const card of grid.querySelectorAll("[data-finding-id]")) {
+          const active = card.dataset.findingId === selected?.id;
+          card.classList.toggle("di-finding-sel", active);
+          const button = card.querySelector("[data-di-show]");
+          button.setAttribute("aria-pressed", String(active));
+          button.textContent = active ? "Shown on the chart" : "Show on chart";
+        }
+        placeChart();
       };
       draw();
       content.addEventListener("change", e => {
@@ -895,7 +1005,100 @@ export function mountDI(host, q, detail) {
         resultTrigger = null;
       };
       const closeHtml = '<p><button type="button" class="btn" data-di-close-result>Close details</button></p>';
+      let geometryOptions = null, geometrySeq = 0;
+      const geometryPost = (route, extra = {}) => diFetch("/api/explorer/di/" + route, controller.signal,
+        {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({key,gen:q.get("gen"),...extra})});
+      const syncGeometryBounds = form => {
+        const op = geometryOptions?.operators.find(x => x.id === form.elements.op.value);
+        if (!op) return;
+        const dose = form.elements.dose;
+        dose.min = op.dose_min; dose.max = op.dose_max; dose.value = "";
+        form.querySelector("[data-di-geometry-bounds]").textContent = "Parent value: " + op.parent_value +
+          " " + (op.unit || "parameter units") + " · Original box dose range: " + op.dose_min.toPrecision(5) + " to " + op.dose_max.toPrecision(5);
+        ++geometrySeq;
+        content.querySelector("[data-di-geometry-output]").innerHTML = "";
+      };
+      content.addEventListener("change", e => {
+        if (e.target.matches("[data-di-geometry-form] select")) syncGeometryBounds(e.target.form);
+      });
+      content.addEventListener("submit", async e => {
+        const form = e.target.closest("[data-di-geometry-form]");
+        if (!form) return;
+        e.preventDefault();
+        const output = content.querySelector("[data-di-geometry-output]");
+        const dose = form.elements.dose.valueAsNumber;
+        if (!Number.isFinite(dose)) return;
+        const request = ++geometrySeq;
+        output.textContent = "Generating canonical surface records…";
+        try {
+          const result = await geometryPost("preview",{op:form.elements.op.value,dose});
+          if (valid() && request === geometrySeq) output.innerHTML = geometryDiffHtml(result);
+        } catch (err) {
+          if (valid() && request === geometrySeq && err.name !== "AbortError") output.textContent = err.message;
+        }
+      });
+      const fetchPlan = (inv, overrides = {}) => {
+        const goal = {kind: params.get("goal")};
+        for (const [k, v] of params) if (!["key", "gen", "goal"].includes(k)) goal[k.replace(/^g_/, "")] = v;
+        return diFetch("/api/explorer/di/plan", controller.signal, {method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({key, gen: q.get("gen"), goal, inv, ...overrides})}, true);
+      };
+      content.addEventListener("submit", async e => {
+        const form = e.target.closest("[data-di-plan-editor]");
+        if (!form) return;
+        e.preventDefault();
+        if (!activePlan) return;
+        const prior = activePlan;
+        const inv = items.find(i => i.id === prior.body.investigation);
+        if (!inv || inv.actions?.plan !== true || panelCaps.plan_post !== true) return;
+        const status = form.querySelector("[data-di-plan-edit-status]");
+        const inputs = new FormData(form);
+        const doses = inputs.getAll("dose").map(v => String(v).trim()).filter(Boolean).map(Number);
+        if (!doses.length || doses.length > 4 || doses.some(d => !Number.isFinite(d) || d === 0) ||
+            new Set(doses).size !== doses.length) {
+          status.textContent = "Enter 1–4 distinct, finite, non-zero treatment doses. The previous validated draft is unchanged.";
+          return;
+        }
+        const request = ++actionSeq;
+        const stillCurrent = () => valid() && request === actionSeq;
+        const submit = form.querySelector("button[type=submit]");
+        submit.disabled = true;
+        activePlan = null;
+        status.textContent = "Validating doses against the archived parent…";
+        try {
+          const revised = await fetchPlan(inv.id, {doses, include_remesh_arm: inputs.has("remesh")});
+          if (stillCurrent()) {
+            activePlan = revised;
+            content.querySelector("[data-di-result]").innerHTML = planHtml(revised.body, inv, report.experiment_setup_check === true);
+            content.querySelector("[data-di-result] .di-plan h3")?.focus();
+          }
+        } catch (err) {
+          if (stillCurrent() && err.name !== "AbortError") {
+            activePlan = prior;
+            status.textContent = "Revision refused: " + err.message + ". The previous validated draft is unchanged.";
+            submit.disabled = false;
+          }
+        }
+      });
       content.addEventListener("click", async e => {
+        const openGeometry = e.target.closest("[data-di-geometry-open]");
+        if (openGeometry) {
+          const panel = content.querySelector("[data-di-geometry-panel]");
+          const request = ++geometrySeq;
+          openGeometry.disabled = true; panel.textContent = "Resolving the exact archived parent…";
+          try {
+            const data = await geometryPost("preview-options");
+            if (valid() && request === geometrySeq) {
+              geometryOptions = data; panel.innerHTML = previewOptionsHtml(data);
+              const form = panel.querySelector("[data-di-geometry-form]");
+              if (form) syncGeometryBounds(form);
+            }
+          } catch (err) {
+            if (valid() && request === geometrySeq && err.name !== "AbortError") panel.textContent = err.message;
+          } finally { if (valid()) openGeometry.disabled = false; }
+          return;
+        }
         if (e.target.closest("[data-di-close-result]")) { closeResult(); return; }
         const show = e.target.closest("[data-di-show], .di-finding-head");
         if (show) { selectFinding(show.dataset.diShow || show.closest("[data-finding-id]").dataset.findingId); return; }
@@ -907,8 +1110,29 @@ export function mountDI(host, q, detail) {
         if (tray) {
           let set; try { set = new Set(JSON.parse(sessionStorage.getItem("hornlab.explorer.tray") || "[]")); } catch { set = new Set(); }
           const keys = [tray.dataset.diTray, tray.dataset.diTrayPartner].filter(Boolean);
-          if (new Set([...set, ...keys]).size > 6) { tray.textContent = "Compare holds at most 6 horns"; return; }
-          keys.forEach(k => set.add(k)); sessionStorage.setItem("hornlab.explorer.tray", JSON.stringify([...set])); tray.textContent = "Added to compare"; return;
+          if (new Set([...set, ...keys]).size > 6) {
+            tray.textContent = "Compare holds at most 6 horns; this pair can still be viewed below";
+          } else {
+            keys.forEach(k => set.add(k)); sessionStorage.setItem("hornlab.explorer.tray", JSON.stringify([...set])); tray.textContent = "Added to compare";
+          }
+          const output = tray.closest(".di-prec")?.querySelector("[data-di-comparison]");
+          if (output && keys.length === 2 && showPairComparison) showPairComparison(output, keys, q, controller.signal);
+          return;
+        }
+        const checkSetup = e.target.closest("[data-di-setup-check]");
+        if (checkSetup && activePlan) {
+          const prior = activePlan, request = ++actionSeq;
+          const result = content.querySelector("[data-di-setup-result]");
+          checkSetup.disabled = true; result.textContent = "Checking arm configurations against current authority…";
+          try {
+            const data = await diFetch("/api/explorer/di/experiment-check", controller.signal, {method:"POST",
+              headers:{"Content-Type":"application/json"},
+              body:'{"gen":'+JSON.stringify(q.get("gen"))+',"key":'+JSON.stringify(key)+',"plan":'+prior.raw+'}'});
+            if (valid() && request === actionSeq && activePlan === prior) result.innerHTML = setupCheckHtml(data);
+          } catch (err) {
+            if (valid() && request === actionSeq && activePlan === prior) result.textContent = "Setup refused: "+err.message;
+          } finally { if (valid() && activePlan === prior) checkSetup.disabled = false; }
+          return;
         }
         if (e.target.closest("[data-di-plan-download]") && activePlan) {
           const url = URL.createObjectURL(new Blob([activePlan.raw], {type: "application/json"}));
@@ -931,10 +1155,12 @@ export function mountDI(host, q, detail) {
             const data = await diFetch("/api/explorer/di/precedents?" + p, controller.signal);
             if (stillCurrent()) result.innerHTML = `<h3>Earlier experiments like this</h3>${precedentsHtml(data, q)}${closeHtml}`;
           } else {
-            const goal = {kind: params.get("goal")};
-            for (const [k, v] of params) if (!["key", "gen", "goal"].includes(k)) goal[k.replace(/^g_/, "")] = v;
-            const plan = await diFetch("/api/explorer/di/plan", controller.signal, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({key, gen: q.get("gen"), goal, inv: action.dataset.diPlan})}, true);
-            if (stillCurrent()) { activePlan = plan; result.innerHTML = planHtml(plan.body) + closeHtml; }
+            const plan = await fetchPlan(action.dataset.diPlan);
+            if (stillCurrent()) {
+              activePlan = plan;
+              result.innerHTML = planHtml(plan.body, items.find(i => i.id === action.dataset.diPlan), report.experiment_setup_check === true);
+              result.querySelector(".di-plan h3")?.focus();
+            }
           }
         } catch (err) { if (stillCurrent() && err.name !== "AbortError") result.innerHTML = `<p class="di-note">${esc(err.message)}</p>${closeHtml}`; }
       });

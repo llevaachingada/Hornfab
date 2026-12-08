@@ -309,3 +309,25 @@ def test_attach_on_empty_root_abstains(tmp_path):
     E.attach([finding], root=tmp_path, family="OSSE", precedents=[])
     ids = [h["mechanism_id"] for h in finding["hypotheses"]]
     assert ids == ["MECH_NUMERICAL_DISCRETIZATION", "MECH_UNKNOWN"]   # abstain: no evidence
+
+def test_frozen_advisory_claim_never_substitutes_live_text_or_upgrades_scope(tmp_path):
+    # The packet is frozen A; the exact live registry carries changed B.
+    claim_id = "KX-PACKET"
+    _write_claim(tmp_path, claim_id, "live", "supported_with_scope", "Live changed statement B.",
+                 "  families: [osse]\n  band_hz: [6000.0, 12000.0]")
+    frozen = {"kind": "claim", "id": claim_id, "path": "docs/knowledge/claims/kx-packet_fixture.md",
+              "line": 7, "status": "unreviewed", "statement": "Frozen statement A.",
+              "scope": {"families": ["osse"], "band_hz": [100.0, 200.0]},
+              "applicability": "applicable", "applicability_reason": "family matches"}
+    packet = {"index": {"manifest_sha256": "frozen-revision"}, "recommended": [frozen]}
+    items = E.evidence_for(_FINDING, "MECH_MOUTH_APERTURE", root=tmp_path, family="OSSE",
+                           precedents=[], _packet_data=packet)
+    item = next(i for i in items if i["ref"] == claim_id)
+    assert item["excerpt"] == "Frozen statement A."
+    assert item["version"] == "frozen-revision" and item["advisory"] is True
+    assert item["review"] == "unreviewed" and item["applicability"] == "does_not_apply"
+    assert item["scope_match"]["band"] is False
+    (tmp_path / frozen["path"]).unlink()
+    items = E.evidence_for(_FINDING, "MECH_MOUTH_APERTURE", root=tmp_path, family="OSSE",
+                           precedents=[], _packet_data=packet)
+    assert next(i for i in items if i["ref"] == claim_id) == item

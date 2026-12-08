@@ -1,0 +1,33 @@
+{
+  "head": "755f4706d48c6a25d686e31754eeb8bf6f8f0352",
+  "patch_sha256": "60c60ab7dba083f923fecabf84ffa08c9927e013c7d937a275c7f1489fdbbb17",
+  "patch_bytes": 51871,
+  "owned_paths": [
+    "hornlab_search/design_intelligence/evidence.py",
+    "hornlab_search/design_intelligence/precedents.py",
+    "hornlab_search/design_intelligence/refs.py",
+    "hornlab_search/design_intelligence/service.py",
+    "hornlab_search/research/literature.py",
+    "hornlab_search/targets/scoring_view.py",
+    "tests/test_di_evidence.py",
+    "tests/test_di_precedents.py",
+    "tests/test_di_service_api.py",
+    "tests/test_research_provenance.py",
+    "tests/test_scoring_view.py",
+    "tests/test_scoring_view_profiles.py"
+  ],
+  "source_sha256": {
+    "hornlab_search/design_intelligence/evidence.py": "3bb0974c2cfa317ff3abc5abc80be722b884dc82c0d7e01e92541d1dc65b7420",
+    "hornlab_search/design_intelligence/precedents.py": "a2c3d70327f91001e0e36c9e67b0d1415cab2e939357f68acab8dc08252ae13e",
+    "hornlab_search/design_intelligence/refs.py": "b01ab3fccd7cf582d7114f81d0953b4f65e9605f9b2194811b8f2b1931df7212",
+    "hornlab_search/design_intelligence/service.py": "de73d394a054aa6f60925155bae0c6e108ad949e5d84d0fa338be97be1333068",
+    "hornlab_search/research/literature.py": "71208c33b71be2c43928180ee01d2ca9e27f9f2704c2fe39a4bda1d06323f3fd",
+    "hornlab_search/targets/scoring_view.py": "7275d9861ec751f9b0eadfff6137f9bf82ced315493f1a0bba694d68f38b0c19",
+    "tests/test_di_evidence.py": "e46ecb71e6d705111af602f399f3bb0f08c87c0e56214b46e940582ef87e47fb",
+    "tests/test_di_precedents.py": "5a10f4c965229580f90e4c3bb8726b8d720305f159eebb33f36183a440b64fd4",
+    "tests/test_di_service_api.py": "ab913b8713d8d912486ea30f1948f09ef59b3bb2f51ffc7b031e97c6fe577d71",
+    "tests/test_research_provenance.py": "84f70cf377af013c613e878909fc0e97c21bb56c30321d418cb3d2f7481ecc64",
+    "tests/test_scoring_view.py": "72c0972a05cbfa4cf3b108ca7279999817f132e32bce33cdf5a2463a92c42ad6",
+    "tests/test_scoring_view_profiles.py": "693ba2333975cf182656d41f1e518cd74af7bbfa741acc3317db96d81b2ec6a8"
+  }
+}

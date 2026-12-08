@@ -1,0 +1,11 @@
+{
+  "errors": [],
+  "arrowFocus": "History",
+  "historySelected": true,
+  "improveSelected": true,
+  "findingFocus": {
+    "tag": "DIV",
+    "outline": "solid"
+  },
+  "pass": true
+}

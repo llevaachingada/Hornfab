@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "explicit": {
+    "band_hz": [
+      700,
+      6000
+    ],
+    "goal": "resolved",
+    "mapping": "pending_universal_scoring_R4"
+  },
+  "gatedButtonsAbsent": true,
+  "metricChartAndResponsivePlacement": true,
+  "planDownloadAndClipboardMatchApi": true,
+  "planFocusAndClose": true,
+  "missingHorn": true,
+  "staleGeneration": true
+}

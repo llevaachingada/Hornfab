@@ -374,14 +374,25 @@ def evidence_for(finding: dict, mechanism_id: str, *, root, family: str,
                 if kind == "claim":
                     if ("claim", str(rec.get("id"))) in exact_refs:
                         continue        # the verified exact-id item is the authoritative one
-                    claim = claims_by_id.get(str(rec.get("id")))
-                    if claim is None:
-                        continue
-                    item = _claim_item(claim, stance=stance, root=root, horn_family=horn_family,
+                    # A frozen packet's claim is the record whose manifest we cite.
+                    # Never substitute a live claim (which may be edited or deleted).
+                    # Exact-id items above deliberately use the live file and its own SHA.
+                    item = _claim_item(rec, stance=stance, root=root, horn_family=horn_family,
                                        finding_band=band, version=version, advisory=True)
                     if rec.get("applicability") is not None:
-                        item["applicability"] = mapped.get(str(rec["applicability"]), "unknown")
-                        item["applicability_reason"] = rec.get("applicability_reason")
+                        packet_scope = mapped.get(str(rec["applicability"]), "unknown")
+                        local_scope = item["applicability"]
+                        # The packet judges family scope; DI also checks band/source/mounting.
+                        # The weaker or contradictory result must never be promoted.
+                        if "does_not_apply" in (packet_scope, local_scope):
+                            item["applicability"] = "does_not_apply"
+                        elif packet_scope == local_scope == "applies":
+                            item["applicability"] = "applies"
+                        else:
+                            item["applicability"] = "unknown"
+                        item["applicability_reason"] = (
+                            f"DI: {item['applicability_reason']}; packet: "
+                            f"{rec.get('applicability_reason') or packet_scope}")
                     items.append(item)
                 elif kind == "passage":
                     items.append({
@@ -485,6 +496,12 @@ def attach(findings: list[dict], *, root, family: str, precedents: list | None =
     Order: applies, then unknown, then does_not_apply; inside a group by reviewed-supporting
     count (desc), then id. Never a likelihood.
     """
+    from ..research.literature import query_batch
+    with query_batch(Path(root)):
+        _attach_batch(findings, root=root, family=family, precedents=precedents)
+
+
+def _attach_batch(findings, *, root, family, precedents):
     claims = _claims(Path(root)) if findings else ([], [])
     for finding in findings:
         hypotheses = finding.get("hypotheses") or []

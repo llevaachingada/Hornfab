@@ -168,7 +168,9 @@ Reuse rather than copy: `esc`, `fmt`, `api`, `post`, `hornHref`, `curveSvg`/`aux
   keyboard: Enter or Space on the finding header.
 - **Verify first.** The button switches to the Overview tab and triggers the existing `#hp-verify` handler (no second
   implementation). If the horn has no run id, the button is absent and the text says why.
-- **Plan download.** `Blob` of `JSON.stringify(plan, null, 2)`; filename `plan-<first 12 of plan_digest>.json`.
+- **Plan download.** Preserve the original API response bytes in the JSON `Blob`; filename
+  `plan-<first 12 of plan_digest>.json`. The copy control uses the same response text. JSON
+  reserialization in the browser can change numeric tokens that contribute to the digest.
 - **Stale generation.** A 404 for `gen` shows a banner: "This index generation is no longer available. Open the
   current index" with a link that removes `gen` (never switch silently).
 - **Errors.** Show the server's message text; never a stack; keep the rest of the page usable.

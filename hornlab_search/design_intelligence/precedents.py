@@ -591,7 +591,7 @@ def _index_ok(index) -> bool:
 
 
 def precedents_for(snap, root, obs_ref: dict, *, finding: dict, operator_id: str | None,
-                   index) -> dict:
+                   index, _p4_candidates=None) -> dict:
     """The ``di-precedents-v1`` DTO for one finding (and optional operator)."""
     key = str((obs_ref or {}).get("key") or "")
     if key not in snap.by_key:
@@ -652,7 +652,7 @@ def precedents_for(snap, root, obs_ref: dict, *, finding: dict, operator_id: str
             source={"kind": "companion_index", "manifest": None}))
 
     # P4 cross-family analogies (computed on demand from the scoped descriptors)
-    p4 = _p4_items(snap, index, key, finding)
+    p4 = _p4_items(snap, index, key, finding, candidates=_p4_candidates)
     items.extend(p4["items"])
     excluded.update(p4["excluded"])
 
@@ -682,13 +682,11 @@ def precedents_for(snap, root, obs_ref: dict, *, finding: dict, operator_id: str
     })
 
 
-def _p4_items(snap, index, key: str, finding: dict) -> dict:
-    """Cross-family analogies by shared descriptors only (distance reported)."""
-    out = {"items": [], "excluded": Counter()}
+def _rank_p4_candidates(snap, index, key: str):
+    """Rank shared descriptors once per observation within a request, independent of finding."""
     desc = (getattr(index, "descriptors", None) or {}).get(key)
     if not desc or desc.get("status") != "ok":
-        out["excluded"]["P4: no descriptors for this horn"] += 1
-        return out
+        return (), {"P4: no descriptors for this horn": 1}
     row = snap.obs[snap.by_key[key]]
     family = row.get("family")
     scored = []
@@ -703,7 +701,14 @@ def _p4_items(snap, index, key: str, finding: dict) -> dict:
             continue
         scored.append((dist, other_key))
     scored.sort()
-    for dist, other_key in scored[:MAX_NEIGHBOURS]:
+    return tuple(scored[:MAX_NEIGHBOURS]), {}
+
+
+def _p4_items(snap, index, key: str, finding: dict, *, candidates=None) -> dict:
+    """Render finding-specific analogies from a request-local ranking (never causal)."""
+    ranked, excluded = _rank_p4_candidates(snap, index, key) if candidates is None else candidates
+    out = {"items": [], "excluded": Counter(excluded)}
+    for dist, other_key in ranked:
         out["items"].append(_precedent_item(
             relationship="cross_family_analogy", grade="P4",
             reference=key, changed=other_key, snap=snap, finding=finding,
@@ -736,9 +741,11 @@ def _descriptor_distance(a: dict, b: dict, index) -> float | None:
     return math.sqrt(total) if n else None
 
 
-def summary_for(snap, root, obs_ref: dict, *, finding: dict, operator_id: str, index) -> dict:
+def summary_for(snap, root, obs_ref: dict, *, finding: dict, operator_id: str, index,
+                _p4_candidates=None) -> dict:
     """Compact precedent counts used inside one investigation."""
-    dto = precedents_for(snap, root, obs_ref, finding=finding, operator_id=operator_id, index=index)
+    dto = precedents_for(snap, root, obs_ref, finding=finding, operator_id=operator_id,
+                         index=index, _p4_candidates=_p4_candidates)
     by_grade = {g: 0 for g in ("P1", "P2", "P3", "P4")}
     by_dir = {d: 0 for d in ("toward_target", "away_from_target", "mixed", "inconclusive",
                              "not_measured")}

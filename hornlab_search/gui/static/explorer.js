@@ -4,13 +4,26 @@
 // v2: full run archive (CMA, CMA-ME, Bayesian studies, verification, manual) + preference ranking.
 
 import { init3d, mirrorMesh } from "./view3d.js";
-import { diTabsHtml, mountDI, cancelDI } from "./explorer_di.js";
+import { diTabsHtml, mountDI, cancelDI, missingExplorerGeneration } from "./explorer_di.js";
 export * from "./explorer_di.js";
 
 const STYLE_ID = "explorer-style";
 const CSS = `
 .ex-grid{display:grid;grid-template-columns:minmax(270px,320px) minmax(0,1fr);gap:16px;align-items:start}
 .ex-grid>*{min-width:0}
+.ex-atlas-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:10px}
+.ex-atlas-layout>*{min-width:0}.ex-atlas-layout select{max-width:100%}
+.ex-atlas-members{display:grid;gap:5px;max-height:400px;overflow:auto}
+.ex-atlas-member{padding:6px;border:1px solid var(--rule);border-radius:4px;overflow-wrap:anywhere}
+.ex-recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px}
+.ex-recipe-card{min-width:0;padding:8px;border:1px solid var(--rule);border-radius:6px;overflow-wrap:anywhere}
+.ex-recipe-card p{margin:.25em 0}
+#ex-atlas-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex-atlas-grid{display:grid;gap:2px;max-width:560px}
+.ex-atlas-cell{display:block;aspect-ratio:1;min-width:0;border:1px solid var(--rule);border-radius:2px;padding:0;background:var(--viz-canvas)}
+.ex-atlas-hit{background:var(--accent-soft);color:var(--accent-strong);cursor:pointer;font-size:.65rem;line-height:1}
+.ex-atlas-hit:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:600px){.ex-atlas-layout{grid-template-columns:1fr}.ex-atlas-grid{gap:1px}.ex-atlas-hit{font-size:0}}
 @media (max-width:900px){.ex-grid{grid-template-columns:1fr}#ex-right{order:-1}}
 .ex-form fieldset{border:1px solid var(--rule);border-radius:6px;padding:8px 10px;margin:0 0 10px}
 .ex-form legend{font-weight:600;font-size:.85rem;color:var(--label);padding:0 4px}
@@ -129,13 +142,17 @@ const CSS = `
   .di-tbl td{border:0;padding:1px 0}
   .di-tbl td[data-label]::before{content:attr(data-label) ": ";color:var(--muted);font-size:.72rem}
 }
+@media (width < 760px){
+  .di-finding:not(.di-finding-sel)>:not(.di-finding-head){display:none}
+  .di-inv .di-finding-actions{flex-direction:column;align-items:stretch}
+}
 `;
 
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const fmt = (v, d = 2) => (v == null || !Number.isFinite(+v)) ? "—" : (+v).toFixed(d);
 
-async function api(path) {
-  const r = await fetch(path);
+async function api(path, signal) {
+  const r = await fetch(path, {signal});
   if (!r.ok) {
     let msg = r.status + "";
     try { msg += " " + ((await r.json()).error || ""); } catch { /* not JSON */ }
@@ -315,8 +332,8 @@ function curveSvg(c, q, extra = [], dashLabel = "compared horns") {
   const sx = v => L + (Math.log10(v) - a) / ((b - a) || 1) * (W - L - R);
   const ymax = 180, sy = v => H - B - Math.min(v, ymax) / ymax * (H - B - T);
   const poly = (f, ys, col, dash = "") => `<polyline fill="none" stroke="${col}" stroke-width="1.6"${dash ? ` stroke-dasharray="${dash}"` : ""} points="${f.map((x, i) =>
-    ys[i] == null ? "" : `${sx(x).toFixed(1)},${sy(ys[i]).toFixed(1)}`).join(" ")}"/>` +
-    f.map((x, i) => ys[i] == null ? "" : `<circle cx="${sx(x).toFixed(1)}" cy="${sy(ys[i]).toFixed(1)}" r="1.8" fill="${col}"/>`).join("");
+    ys?.[i] == null ? "" : `${sx(x).toFixed(1)},${sy(ys[i]).toFixed(1)}`).join(" ")}"/>` +
+    f.map((x, i) => ys?.[i] == null ? "" : `<circle cx="${sx(x).toFixed(1)}" cy="${sy(ys[i]).toFixed(1)}" r="1.8" fill="${col}"/>`).join("");
   const band = (lo, hi, col) => {
     const bl = +q.get("band_lo"), bh = +q.get("band_hi");
     if (q.get(lo) == null || q.get(lo) === "" || !bl || !bh) return "";
@@ -333,23 +350,65 @@ function curveSvg(c, q, extra = [], dashLabel = "compared horns") {
   return `<svg class="ex-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="stored horizontal and vertical beamwidth versus frequency">
     ${yt}${band("h_lo", "h_hi", "var(--cat-1)")}${band("v_lo", "v_hi", "var(--cat-2)")}
     ${poly(f, c.bw_h_deg, "var(--cat-1)")}${poly(f, c.bw_v_deg, "var(--cat-2)")}${others}${ticks}</svg>
-  <p class="ex-help"><span style="color:var(--cat-1)">■ H</span> <span style="color:var(--cat-2)">■ V</span> −6 dB width at each <b>stored</b> frequency (${f.length} points, ${fmt(f[0], 0)}–${fmt(f[f.length - 1], 0)} Hz; lines only join samples)${extra.length ? "; dashed = " + dashLabel : ""}. Shaded = your corridor.</p>`;
+  <p class="ex-help"><span style="color:var(--cat-1)">■ H</span> <span style="color:var(--cat-2)">■ V</span> −6 dB width at each <b>stored</b> frequency (${f.length} points, ${fmt(f[0], 0)}–${fmt(f[f.length - 1], 0)} Hz; lines only join samples)${extra.length ? "; dashed = " + dashLabel : ""}.${q.get("band_lo") && q.get("band_hi") && (q.get("h_lo") || q.get("v_lo")) ? " Shading shows your selection corridor." : ""}</p>`;
 }
 
-function auxSvg(c) {
+async function showPairComparison(host, keys, q, signal) {
+  const panel = document.createElement("section");
+  panel.setAttribute("aria-label", "Stored beamwidth comparison");
+  panel.textContent = "Loading stored curves…";
+  host.replaceChildren(panel);
+  host.focus();
+  try {
+    const pair = await Promise.all(keys.map(key => {
+      const params = new URLSearchParams({key});
+      if (q.get("gen")) params.set("gen", q.get("gen"));
+      return api("/api/explorer/obs?" + params, signal);
+    }));
+    if (!panel.isConnected || signal.aborted) return;
+    const hasWidth = d => d?.curves?.freqs_hz?.length &&
+      [d.curves.bw_h_deg, d.curves.bw_v_deg].some(values => values?.some(Number.isFinite));
+    if (pair.length !== 2 || !pair.every(hasWidth)) {
+      panel.textContent = "A pair comparison needs stored beamwidth samples for both horns.";
+      return;
+    }
+    const labels = pair.map(d => esc(d.observation.family) + " " + esc(d.observation.design_hash));
+    const corridor = q.get("goal") === "selection" ? q : new URLSearchParams();
+    panel.innerHTML = `<h4>Stored beamwidth comparison</h4><p>Solid: ${labels[0]}. Dashed: ${labels[1]}.</p>` +
+      curveSvg(pair[0].curves, corridor, [pair[1].curves], "second horn");
+  } catch (error) {
+    if (panel.isConnected && !signal.aborted) panel.textContent = "Could not load this pair. " + error.message;
+  }
+}
+
+export function auxSvg(c, finding = null) {
   if (!c || !c.freqs_hz || (!c.di_fullsphere_db && !c.re_z_throat)) return "";
   const W = 640, H = 170, L = 40, B = 24, T = 8, R = 40, f = c.freqs_hz, lf = f.map(Math.log10);
   const a = Math.min(...lf), b = Math.max(...lf), sx = v => L + (Math.log10(v) - a) / ((b - a) || 1) * (W - L - R);
-  const di = c.di_fullsphere_db || [], rz = c.re_z_throat || [];
+  const di = finding?.metric !== "loading" ? c.di_fullsphere_db || [] : [];
+  const rz = finding?.metric !== "di" ? c.re_z_throat || [] : [];
+  const showDI = !finding || di.some(Number.isFinite), showLoading = !finding || rz.some(Number.isFinite);
+  if (!showDI && !showLoading) return "";
   const dv = di.filter(v => v != null), d0 = Math.min(0, ...dv), d1 = Math.max(20, ...dv);
-  const syD = v => H - B - (v - d0) / ((d1 - d0) || 1) * (H - B - T), syZ = v => H - B - Math.min(Math.max(v, 0), 2) / 2 * (H - B - T);
+  const threshold = finding ? finding.threshold : 0.7;
+  const zValues = finding ? rz.filter(Number.isFinite) : [];
+  if (finding && Number.isFinite(threshold)) zValues.push(threshold);
+  const z0 = Math.min(0, ...zValues), z1 = Math.max(2, ...zValues);
+  const syD = v => H - B - (v - d0) / (d1 - d0) * (H - B - T);
+  const syZ = v => H - B - (Math.min(Math.max(v, z0), z1) - z0) / (z1 - z0) * (H - B - T);
   const line = (ys, sy, col) => `<polyline fill="none" stroke="${col}" stroke-width="1.5" points="${f.map((x, i) => ys[i] == null ? "" : `${sx(x).toFixed(1)},${sy(ys[i]).toFixed(1)}`).join(" ")}"/>`;
-  return `<svg class="ex-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="full-sphere DI and throat loading versus frequency">
-    <line x1="${L}" x2="${W - R}" y1="${syZ(0.7)}" y2="${syZ(0.7)}" stroke="var(--cat-3)" stroke-dasharray="3 3" stroke-width=".8"/>
-    ${line(di, syD, "var(--cat-1)")}${line(rz, syZ, "var(--cat-3)")}
-    <text x="4" y="${T + 10}" font-size="10" fill="var(--cat-1)">DI ${fmt(d0, 0)}–${fmt(d1, 0)} dB</text>
-    <text x="${W - R + 4}" y="${T + 10}" font-size="10" fill="var(--cat-3)">Re(z) 0–2</text></svg>
-  <p class="ex-help"><span style="color:var(--cat-1)">■ full-sphere DI</span> (sin θ quadrature) · <span style="color:var(--cat-3)">■ Re(z_throat)/ρc</span> with the 0.7 reference dashed. Stored frequencies only.</p>`;
+  const label = finding ? `${finding.metric === "di" ? "full-sphere DI" : "throat loading"} versus frequency; ${finding.title}`
+    : "full-sphere DI and throat loading versus frequency";
+  const band = finding?.band || [];
+  const x0 = Math.max(L, sx(Math.max(f[0], band[0]))), x1 = Math.min(W - R, sx(Math.min(f.at(-1), band[1])));
+  const marked = Number.isFinite(x0) && Number.isFinite(x1) && x0 <= x1;
+  const dashed = showLoading && Number.isFinite(threshold);
+  return `<svg class="ex-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+    ${marked ? `<rect x="${x0}" y="${T}" width="${Math.max(1, x1 - x0)}" height="${H - B - T}" fill="var(--accent)" opacity=".10"/>` : ""}
+    ${dashed ? `<line x1="${L}" x2="${W - R}" y1="${syZ(threshold)}" y2="${syZ(threshold)}" stroke="var(--cat-3)" stroke-dasharray="3 3" stroke-width=".8"/>` : ""}
+    ${showDI ? line(di, syD, "var(--cat-1)") + `<text x="4" y="${T + 10}" font-size="10" fill="var(--cat-1)">DI ${fmt(d0, 0)}–${fmt(d1, 0)} dB</text>` : ""}
+    ${showLoading ? line(rz, syZ, "var(--cat-3)") + `<text x="${W - R + 4}" y="${T + 10}" font-size="10" fill="var(--cat-3)">Re(z) ${z0}–${z1}</text>` : ""}</svg>
+  <p class="ex-help">${showDI ? '<span style="color:var(--cat-1)">■ full-sphere DI</span> (sin θ quadrature)' : ""}${showDI && showLoading ? " · " : ""}${showLoading ? '<span style="color:var(--cat-3)">■ Re(z_throat)/ρc</span>' : ""}${dashed ? ` with the ${threshold} reference dashed` : ""}. Stored frequencies only.</p>`;
 }
 
 export function hornHref(q, key) {
@@ -425,6 +484,84 @@ function summaryTable(rows, field, title) {
     </tbody></table></div></details>`;
 }
 
+export function observedAtlasHtml(a,q) {
+  const axis=a.axes, n=axis.n_bins, step=axis.step, unit=axis.unit;
+  const by=new Map(a.cells.map(c=>[c.x+","+c.y,c]));
+  let tiles="";
+  for(let y=n-1;y>=0;y--) for(let x=0;x<n;x++){
+    const c=by.get(x+","+y);
+    const label=axis.x_label+" "+x*step+"–"+(x+1)*step+" "+unit+", "+axis.y_label+" "+y*step+"–"+(y+1)*step+" "+unit;
+    tiles+=c?'<button type="button" class="ex-atlas-cell ex-atlas-hit" data-atlas-cell="'+x+','+y+'" aria-label="'+esc(label+', '+c.count+' observed, leader rank '+(c.leader.rank+1))+'" title="'+esc(label+', '+c.count+' observed')+'">·</button>':'<span class="ex-atlas-cell" aria-hidden="true"></span>';
+  }
+  const c=a.counts;
+  return '<p class="ex-help">'+esc(a.note)+'</p>'+
+    (a.band?'<p class="ex-help">Band '+esc(a.band.hz.join("–"))+' Hz · '+esc(a.band.basis)+' · maximum gap '+a.band.max_gap_oct+' octave. Same recorded convention, grid and tier; not a proof of identical mounting or source geometry.</p>':"")+
+    '<p><b>'+c.occupied_cells+'</b> occupied cells · '+c.plotted+' observed occurrences · '+c.unobserved_cells+' unobserved cells</p>'+
+    '<p class="ex-help">Excluded from display: '+c.missing_dimensions+' missing/unsupported axis evidence · '+c.outside_display+' outside grid · '+c.outside_cohort+' other cohorts · '+c.unmeasured_excluded+' without measured evidence. Ranking: '+esc(a.ranking.label)+'</p>'+
+    '<div class="ex-atlas-layout"><div><p class="ex-help">'+esc(axis.y_label)+' ↑ '+axis.range[1]+' '+unit+'</p><div class="ex-atlas-grid" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'+tiles+'</div>'+
+    '<p class="ex-help">'+esc(axis.x_label)+' → '+axis.range[1]+' '+unit+' · cell '+step+' '+unit+' × '+step+' '+unit+'</p></div>'+
+    '<div><label>Inspect cell <select data-atlas-select><option value="">Choose occupied cell</option>'+
+    a.cells.map(c=>'<option value="'+c.x+','+c.y+'">'+esc(axis.x_label+' '+c.x*step+'–'+(c.x+1)*step+' / '+axis.y_label+' '+c.y*step+'–'+(c.y+1)*step+' '+unit+' · '+c.count+' obs.')+'</option>').join("")+
+    '</select></label><div data-atlas-detail><p class="ex-help">Choose an occupied cell to inspect its best-ranked observed horn.</p></div></div></div>';
+}
+function atlasCellHtml(cell,q,axes){
+  const l=cell.leader;
+  return '<h4>'+esc(l.family || "?")+' · '+esc(l.design_hash)+'</h4><p>Archive rank '+(l.rank+1)+' · '+esc(l.method)+' · '+esc(l.tier)+'</p><p>'+
+    esc((l.dims_mm || []).map(v=>fmt(v,1)).join(" × "))+' mm · '+cell.count+' observations in cell</p>'+
+    '<p class="ex-help">Atlas coordinates: '+esc((l.atlas_values||[]).map(v=>fmt(v,2)).join(" × "))+' '+esc(axes.unit)+'</p>'+
+    '<p class="ex-help">Methods represented: '+Object.entries(cell.methods).map(([k,v])=>esc(k)+': '+v).join(" · ")+'</p>'+
+    '<p><a class="btn" href="'+esc(hornHref(q,l.key))+'">Open horn</a> <button class="btn" data-atlas-tray="'+esc(l.key)+'">Add to compare</button></p><div data-atlas-members aria-live="polite"><button class="btn" type="button" data-atlas-member-page="0">Browse all '+cell.count+' members</button></div>';
+}
+function atlasMembersHtml(d,q,axes){
+  return '<p class="ex-help">Members '+(d.page*d.page_size+1)+'–'+(d.page*d.page_size+d.rows.length)+' of '+d.count+' · original global rank</p>'+
+    '<div class="ex-atlas-members">'+d.rows.map(r=>'<div class="ex-atlas-member"><a href="'+esc(hornHref(q,r.key))+'">#'+(r.rank+1)+' · '+esc(r.family)+' · '+esc(r.design_hash)+'</a><p class="ex-help">'+esc(r.method)+' · '+esc(r.tier)+' · '+esc(r.atlas_values.map(v=>fmt(v,1)).join(" × "))+' '+esc(axes.unit)+' · rank value '+fmt(r.sort_value,3)+'</p><button type="button" class="btn" data-atlas-tray="'+esc(r.key)+'">Compare</button></div>').join("")+'</div>'+
+    '<p>'+(d.page>0?'<button type="button" class="btn" data-atlas-member-page="'+(d.page-1)+'">Previous</button> ':"")+
+    (d.has_more?'<button type="button" class="btn" data-atlas-member-page="'+(d.page+1)+'">Next</button>':"")+'</p>';
+}
+function atlasCohortHtml(data){
+  if(!data.cohorts.length)return '<p>No ranked observations have supported uncensored main-lobe widths with a known convention in this band.</p>';
+  return '<p class="ex-help">Choose one recorded cohort before plotting acoustic axes. Unknown convention, unsupported band and censored widths are excluded.</p><label>Convention / frequency grid / tier <select data-atlas-cohort><option value="">Choose cohort</option>'+
+    data.cohorts.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.distance_m+' m · '+c.source_motion+' · '+c.tier+' · grid '+c.grid+' · '+c.count+' observations')+'</option>').join("")+'</select></label>';
+}
+function atlasAbort(host){
+  host._atlasAbort?.abort();host._atlasAbort=new AbortController();return host._atlasAbort.signal;
+}
+function recipeCardsHtml(d,q){
+  const c=d.counts;
+  const row=r=>{
+    const x=r.representative;
+    return '<article class="ex-recipe-card"><p><b>#'+(x.rank+1)+' · '+esc(x.family||"?")+' · '+esc(x.design_hash)+'</b> · '+fmt(x.sort_value,3)+' '+esc(d.ranking.unit||"")+'</p><p class="ex-help">'+esc((x.dims_mm||[]).map(v=>fmt(v,1)).join(" × "))+' mm · '+esc(x.method)+' · '+esc(x.tier)+'</p>'+
+      '<p>'+r.count+' observation'+(r.count===1?"":"s")+' · '+r.n_recorded_contexts+' recorded response context'+(r.n_recorded_contexts===1?"":"s")+' · '+esc(Object.entries(r.tiers).map(([k,v])=>k+" "+v).join(" / "))+'</p>'+
+      (r.count>1?'<p class="ex-help">Identical archived recipe bytes; realized shape and acoustic equivalence not verified.</p>':"")+
+      '<a class="btn" href="'+esc(hornHref(q,x.key))+'">Open leader</a> <button class="btn" type="button" data-recipe-compare="'+esc(x.key)+'">Compare</button> '+(r.count>1?'<button class="btn" type="button" data-recipe-group="'+esc(r.group_id)+'">Inspect all '+r.count+' contexts</button><div data-recipe-members aria-live="polite"></div>':"")+'</article>';
+  };
+  return '<p class="ex-help">'+esc(d.note)+'</p><p><b>'+c.cards+'</b> cards / '+c.ranked+' ranked observations · '+c.multi_recipe_cards+' repeated-recipe cards · '+c.unranked+' eligible without rank value</p>'+
+    '<p class="ex-help">Record checks (cap '+d.artifact_cap+'): '+esc(Object.entries(d.record_checks).map(([k,v])=>k+': '+v).join(" · ")||"no repeated-hash candidates")+'</p>'+
+    '<div class="ex-recipe-grid">'+d.rows.map(row).join("")+'</div><div class="ex-pager">'+(d.page?'<button type="button" class="btn" data-recipe-page="'+(d.page-1)+'">Previous</button>':"")+
+    '<span>Page '+(d.page+1)+' of '+Math.max(1,Math.ceil(d.visible_cards/d.page_size))+'</span>'+(d.has_more?'<button type="button" class="btn" data-recipe-page="'+(d.page+1)+'">Next</button>':"")+'</div>';
+}
+function recipeMembersHtml(d,q){
+  return '<p class="ex-help">Original ranked observations, not equivalent acoustic responses.</p>'+d.rows.map(r=>{
+    const c=r.context||{};
+    return '<div class="ex-atlas-member"><a href="'+esc(hornHref(q,r.key))+'">#'+(r.rank+1)+' · '+esc(r.design_hash)+'</a><p class="ex-help">'+esc(r.run)+' · '+esc(r.method)+' · '+esc(c.tier)+' · '+fmt(c.distance_m,1)+' m · '+esc(c.source_motion||"source unknown")+' · grid '+esc(c.grid||"?")+'</p><p class="ex-help">Physical response '+esc(c.physical_id||"unknown")+' · solver '+esc((c.solver_sha||"?").slice(0,12))+'</p><button type="button" class="btn" data-recipe-compare="'+esc(r.key)+'">Compare</button></div>';
+  }).join("")+'<div class="ex-pager">'+(d.page?'<button type="button" class="btn" data-recipe-member-page="'+(d.page-1)+'">Previous</button>':"")+
+    '<span>Members '+(d.page*d.page_size+1)+'–'+(d.page*d.page_size+d.rows.length)+' / '+d.count+'</span>'+(d.has_more?'<button type="button" class="btn" data-recipe-member-page="'+(d.page+1)+'">Next</button>':"")+'</div>';
+}
+function atlasControlsHtml(){
+  const options=selected=>[["width_mm","Width"],["height_mm","Height"],["depth_mm","Depth"]].map(([k,v])=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+v+'</option>').join("");
+  return '<section class="card"><h3>Discover observed designs</h3><p class="ex-help">Explore the current filtered archive as physical-size cells, with the best-ranked horn in each cell. This is not an optimizer run or a similarity grouping.</p>'+
+    '<form id="ex-atlas-form"><label>Atlas <select name="atlas_mode"><option value="physical">Physical dimensions</option><option value="beamwidth">H/V beamwidth (same cohort)</option></select></label><label>Horizontal axis <select name="atlas_x">'+options("width_mm")+'</select></label> <label>Vertical axis <select name="atlas_y">'+options("height_mm")+'</select></label> <label>Cell size <select name="atlas_step"><option>25</option><option selected>50</option><option>100</option><option>200</option></select> mm</label> <button class="btn" type="submit">Show atlas</button></form><div id="ex-atlas-result" aria-live="polite"></div>'+
+    '<details id="ex-recipe-gallery"><summary>Recorded recipe cards (experimental)</summary><p class="ex-help">Group matching archived recipe records for browsing. All original results remain below. No approximate geometry grouping until calibration.</p><label>Show <select id="ex-recipe-filter"><option value="repeated">Repeated records only</option><option value="all">All recipe cards</option></select></label> <button class="btn" id="ex-recipe-show" type="button">Show recipe cards</button><div id="ex-recipe-result" aria-live="polite"></div></details>'+
+    '<details id="ex-model-readiness"><summary>Model evidence and eligibility (DI6)</summary><div data-model-status>Open to inspect the published census.</div></details></section>';
+}
+function modelReadinessHtml(d){
+  if(d.status!=="historical_census")return '<p>'+esc(d.note)+'</p>';
+  const f=d.funnel||{}, t=d.thresholds||{}, fw=t.forward_model||{}, dt=t.delta_model||{};
+  return '<p><b>No model enabled.</b> '+esc(d.note)+'</p><p class="ex-help">Generation '+esc(d.generation)+' · '+esc((d.scope||{}).mode||"unknown")+' scope</p>'+
+    '<p>Usable responses: '+esc(f.L2?.n ?? "?")+' · Independent compatible parent groups: '+esc(f.L6?.n ?? "?")+'</p>'+
+    '<p>Forward-model threshold: '+(fw.any_cohort_met===true?"met in published census":"not met")+'; delta-model threshold: '+(dt.any_operator_met===true?"met in published census":"not met")+'. Meeting a threshold is not model validation.</p>';
+}
+
 function resultsHtml(r, meta, q, selKey, tray) {
   const c = r.counts, rk = r.ranking;
   const funnel = `<ul class="ex-funnel">${r.funnel.map(s => `<li><b>${s.remaining}</b><span>${esc(s.stage)}</span></li>`).join("")}</ul>`;
@@ -468,6 +605,7 @@ function resultsHtml(r, meta, q, selKey, tray) {
         ${ranking}. <span class="muted">(${c.total.toLocaleString()} stored; ${c.excluded.toLocaleString()} don't fit, ${c.unknown.toLocaleString()} couldn't be checked because some data is missing${c.unranked_missing_sort_value ? `, ${c.unranked_missing_sort_value.toLocaleString()} lack the value used for sorting` : ""}.)</span></p>
       ${toggle}</div>
     ${relax}
+    ${q.get("show") && q.get("show") !== "ranked" ? "" : atlasControlsHtml()}
     ${r.comparability?.warnings?.length ? `<div class="card" role="note"><p class="ex-help" style="color:var(--warn)">⚠ Some of these horns were simulated with the listener at a different distance (2 m or 10 m); beam widths are close but not identical. Pick one distance under “Source, observation and loading” for a strict comparison.</p></div>` : ""}
     ${view === "cards" ? cardsHtml(r, q, tray) : `${showSel}
     <div class="tbl-wrap"><table class="compact ex-tbl"><thead><tr><th title="compare">⊕</th><th>#</th><th>Typology</th><th>method</th><th>${esc(rk.label)}</th><th>W×H×D mm</th>
@@ -596,6 +734,111 @@ export async function viewExplorer(root, query = "") {
   const render = () => {
     right.innerHTML = resultsHtml(r, meta, q, selKey, tray);
     const page = d => { const p = new URLSearchParams(q); p.set("page", String(+r.page + d)); go(p); };
+    const atlasForm=right.querySelector("#ex-atlas-form");
+    let atlasSeq=0;
+    const syncAtlasMode=()=>{
+      const acoustic=atlasForm.elements.atlas_mode.value==="beamwidth";
+      for(const name of ["atlas_x","atlas_y","atlas_step"])atlasForm.elements[name].disabled=acoustic;
+    };
+    atlasForm?.elements.atlas_mode.addEventListener("change",syncAtlasMode);
+    const loadAtlas=async (p)=>{
+      const id=++atlasSeq,host=right.querySelector("#ex-atlas-result"),signal=atlasAbort(host);
+      host.textContent="Reading pinned ranked archive…";
+      try{
+        const data=await api("/api/explorer/di/atlas?"+p,signal);
+        if(id!==atlasSeq||my!==_gen||!host.isConnected)return;
+        if(data.status==="choose_cohort"){
+          host.innerHTML=atlasCohortHtml(data);
+          host.querySelector("[data-atlas-cohort]")?.addEventListener("change",ev=>{
+            if(!ev.target.value)return;
+            const next=new URLSearchParams(p);next.set("atlas_cohort",ev.target.value);loadAtlas(next);
+          },{signal});
+          return;
+        }
+        host.innerHTML=(data.mode==="beamwidth"?'<p><button type="button" class="btn" data-atlas-change-cohort>Change acoustic cohort</button></p>':"")+observedAtlasHtml(data,q);
+        const select=host.querySelector("[data-atlas-select]");
+        let cellId=null, memberSeq=0;
+        const choose=cell=>{
+          const c=data.cells.find(c=>c.x+","+c.y===cell);
+          if(c){++memberSeq;cellId=cell;select.value=cell;host.querySelector("[data-atlas-detail]").innerHTML=atlasCellHtml(c,q,data.axes);}
+        };
+        select.addEventListener("change",()=>choose(select.value),{signal});
+        host.addEventListener("click",async ev=>{
+          if(!host.isConnected)return;
+          if(ev.target.closest("[data-atlas-change-cohort]")){
+            const next=new URLSearchParams(p);next.delete("atlas_cohort");loadAtlas(next);return;
+          }
+          const mp=ev.target.closest("[data-atlas-member-page]");
+          if(mp&&cellId){
+            const seq=++memberSeq,slot=host.querySelector("[data-atlas-members]");
+            const next=new URLSearchParams(p);next.set("atlas_id",data.atlas_id);next.set("cell",cellId);next.set("member_page",mp.dataset.atlasMemberPage);
+            slot.textContent="Loading ranked members…";
+            try{
+              const m=await api("/api/explorer/di/atlas-members?"+next,signal);
+              if(seq===memberSeq&&slot.isConnected&&!signal.aborted)slot.innerHTML=atlasMembersHtml(m,q,data.axes);
+            }catch(e){if(seq===memberSeq&&slot.isConnected&&!signal.aborted)slot.textContent="Members unavailable: "+e.message;}
+            return;
+          }
+          const b=ev.target.closest("[data-atlas-cell]");
+          if(b)choose(b.dataset.atlasCell);
+          const add=ev.target.closest("[data-atlas-tray]");
+          if(add){
+            if(tray.size>=6&&!tray.has(add.dataset.atlasTray)){add.textContent="Compare full";return;}
+            tray.add(add.dataset.atlasTray);saveTray(tray);renderTray();add.textContent="Added to compare";
+          }
+        },{signal});
+      }catch(e){if(id===atlasSeq&&my===_gen&&host.isConnected&&!signal.aborted)host.textContent="Atlas unavailable: "+e.message;}
+    };
+    atlasForm?.addEventListener("submit",ev=>{
+      ev.preventDefault();
+      const p=new URLSearchParams(serverQuery(q));
+      for(const [k,v] of new FormData(atlasForm))p.set(k,v);
+      loadAtlas(p);
+    });
+    const recipeHost=right.querySelector("#ex-recipe-result");
+    let recipeSeq=0;
+    const recipeParams=()=>new URLSearchParams(serverQuery(q));
+    const loadRecipes=async page=>{
+      const seq=++recipeSeq,signal=atlasAbort(recipeHost),p=recipeParams();
+      p.set("grouping","recorded_recipe");p.set("group_page",String(page));p.set("group_filter",right.querySelector("#ex-recipe-filter").value);
+      recipeHost.textContent="Checking bounded archived recipe records…";
+      try{
+        const d=await api("/api/explorer/di/neighborhoods?"+p,signal);
+        if(seq!==recipeSeq||my!==_gen||!recipeHost.isConnected||signal.aborted)return;
+        recipeHost.innerHTML=recipeCardsHtml(d,q);
+        recipeHost.addEventListener("click",async ev=>{
+          const pg=ev.target.closest("[data-recipe-page]");
+          if(pg){loadRecipes(Number(pg.dataset.recipePage));return;}
+          const compare=ev.target.closest("[data-recipe-compare]");
+          if(compare){
+            if(tray.size>=6&&!tray.has(compare.dataset.recipeCompare)){compare.textContent="Compare full";return;}
+            tray.add(compare.dataset.recipeCompare);saveTray(tray);renderTray();compare.textContent="Added";return;
+          }
+          const btn=ev.target.closest("[data-recipe-group],[data-recipe-member-page]");
+          if(!btn)return;
+          const card=btn.closest(".ex-recipe-card"),slot=card.querySelector("[data-recipe-members]");
+          const group=card.querySelector("[data-recipe-group]").dataset.recipeGroup;
+          const mp=btn.dataset.recipeMemberPage||"0",ticket=(slot._ticket||0)+1;slot._ticket=ticket;
+          const query=recipeParams();query.set("grouping","recorded_recipe");query.set("group",group);
+          query.set("grouping_hash",d.grouping_hash);query.set("member_page",mp);
+          slot.textContent="Loading contexts…";
+          try{
+            const m=await api("/api/explorer/di/neighborhood-members?"+query,signal);
+            if(slot.isConnected&&!signal.aborted&&seq===recipeSeq&&ticket===slot._ticket)slot.innerHTML=recipeMembersHtml(m,q);
+          }catch(e){if(slot.isConnected&&!signal.aborted&&ticket===slot._ticket)slot.textContent="Contexts unavailable: "+e.message;}
+        },{signal});
+      }catch(e){if(recipeHost.isConnected&&seq===recipeSeq&&!signal.aborted)recipeHost.textContent="Recipe cards unavailable: "+e.message;}
+    };
+    right.querySelector("#ex-recipe-show")?.addEventListener("click",()=>loadRecipes(0));
+    right.querySelector("#ex-recipe-filter")?.addEventListener("change",()=>loadRecipes(0));
+    const readiness=right.querySelector("#ex-model-readiness");
+    readiness?.addEventListener("toggle",async()=>{
+      const host=readiness.querySelector("[data-model-status]");
+      if(!readiness.open||host.dataset.loaded)return;
+      host.dataset.loaded="1";
+      try{const d=await api("/api/explorer/di/model-readiness?"+withGen({}));if(host.isConnected)host.innerHTML=modelReadinessHtml(d);}
+      catch(e){if(host.isConnected){host.textContent="Census unavailable: "+e.message;delete host.dataset.loaded;}}
+    });
     right.querySelector("#ex-prev")?.addEventListener("click", () => page(-1));
     right.querySelector("#ex-next")?.addEventListener("click", () => page(1));
     right.querySelector("#ex-show")?.addEventListener("change", ev => { const p = new URLSearchParams(q); p.set("show", ev.target.value); p.delete("page"); go(p); });
@@ -735,7 +978,7 @@ async function viewHorn(root, q) {
   try { d = await api("/api/explorer/obs?" + withGen({key})); }
   catch (e) {
     if (!host.isConnected) return;
-    if (e.status === 404 && q.get("gen")) {
+    if (missingExplorerGeneration(e, q.get("gen"))) {
       const current = new URLSearchParams(q); current.delete("gen");
       host.innerHTML = `<p class="di-banner" role="alert">This index generation is no longer available. <a href="#/explorer?${esc(current.toString())}">Open the current index</a></p>`;
     } else host.innerHTML = `<div class="card"><p><b>This horn is not in the current index.</b> ${esc(e.message)}</p></div>`;
@@ -748,7 +991,7 @@ async function viewHorn(root, q) {
   const activeTab = ["improve", "history"].includes(q.get("tab")) ? q.get("tab") : "overview";
   if (activeTab !== "overview") {
     host.innerHTML = `<header><h2>${esc(o.family || "Horn")} horn</h2><p class="muted">${esc(o.design_hash)}</p></header>${diTabsHtml(activeTab)}<div id="di-panel-${activeTab}" role="tabpanel" aria-labelledby="di-tab-${activeTab}" aria-live="polite"><h3 tabindex="-1">${activeTab === "improve" ? "Improve" : "History"}</h3><div data-di-content>Loading…</div></div>`;
-    mountDI(host, q, d);
+    mountDI(host, q, d, auxSvg, showPairComparison);
     return;
   }
   host.innerHTML = `
@@ -786,7 +1029,7 @@ async function viewHorn(root, q) {
     </section>`;
   load3d(host, "/api/explorer/mesh?" + withGen({key}));
   wireNext(host, o, L, q);
-  mountDI(host, q, d);
+  mountDI(host, q, d, auxSvg);
   const iso = host.querySelector("#hp-iso"), par = host.querySelector("#hp-params");
   if (!L.design_api) {
     iso.innerHTML = `<p class="muted">Polar maps need the run pages, which cannot address this folder.</p>`;

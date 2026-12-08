@@ -19,6 +19,8 @@ RULES = ("R-SUPPORT", "R-COV", "R-LOBE", "R-BASIS", "R-DI", "R-LOAD", "R-RIPPLE"
 _CACHE: dict[tuple, dict] = {}
 _CACHE_LOCK = threading.Lock()
 _CACHE_MAX = 256
+# None is a legitimate missing index. Distinguish it from a caller that has not loaded one.
+_INDEX_UNSET = object()
 
 
 # --------------------------------------------------------------------------- companion index
@@ -117,41 +119,77 @@ def capabilities(root, snap) -> dict:
         "goals": ["historical", "selection", "explicit"],
         "rules": list(RULES),
         "routes": {"exact_parent_refine": True, "changed_child_run": False,
-                   "changed_child_preview_only": False, "s8_hybrid_card": False},
+                   "changed_child_preview_only": True, "s8_hybrid_card": False},
         "index": index,
         "research_index": {**research_status(root), "retrieval": dict(RETRIEVAL)},
         "plan_post": True,
-        "preview_post": False,
+        "preview_post": True,
         "draft_from_plan": False,
     })
 
 
 # --------------------------------------------------------------------------- improve
 
-def improve(snap, root, obs_ref: dict, goal: dict, *, options: dict | None = None) -> dict:
-    """Diagnosis + ranked investigations for one pinned observation and one goal."""
+def improve(snap, root, obs_ref: dict, goal: dict, *, options: dict | None = None,
+            _index=_INDEX_UNSET) -> dict:
+    """Diagnosis + ranked investigations for one pinned observation and one goal.
+
+    ``_index`` is internal request-local reuse for precedents, never a HTTP field.
+    A missing index (None) is also pinned for the duration of that request.
+    """
     from .diagnose import diagnose, _check_options
     from . import operators
     from .recommend import investigations
 
-    index = load_index(root, snap.generation)
+    # Validate before any index I/O; share only a request-local companion object.
+    normalized_options = _check_options({**R.goal_options(goal), **_check_options(options)})
+    index = load_index(root, snap.generation) if _index is _INDEX_UNSET else _index
+
+    rankings = {}
 
     def summary(snap_, root_, obs_ref_, *, finding, operator_id):
         """Bind the index the frozen ``investigations`` signature does not carry."""
         from . import precedents as P
 
+        key = obs_ref_.get("key")
+        ranked = None
+        if P._index_ok(index) and key in snap_.by_key:
+            if key not in rankings:
+                rankings[key] = P._rank_p4_candidates(snap_, index, key)
+            ranked = rankings[key]
         return P.summary_for(snap_, root_, obs_ref_, finding=finding,
-                             operator_id=operator_id, index=index)
+                             operator_id=operator_id, index=index, _p4_candidates=ranked)
 
-    # Validate diagnosis options for every request before using them.
-    normalized_options = _check_options(options)
     # The result includes live claims and advisory research. Until their complete revision
     # is part of a verified cache key, returning a cached diagnosis could hide source edits.
     diag = diagnose(snap, root, obs_ref, goal, options=normalized_options)
     inv = investigations(snap, root, diag, operators_fn=operators.operators_for,
                          precedents_fn=summary)
-    payload = {"goal": goal, "diagnosis": diag, "investigations": inv}
+    payload = {"goal": goal, "diagnosis": diag, "investigations": inv,
+               "geometry_capability": _geometry_capability(index, snap, obs_ref),
+               "experiment_setup_check": True}
     return payload
+
+
+def _geometry_capability(index, snap, obs_ref: dict) -> dict:
+    """Expose the pinned descriptor refusal, without computing geometry on a GET.
+
+    An absent entry is not proof that geometry is supported or refused. The entry
+    belongs to the selected observation and its archived design, not the run seed.
+    """
+    unavailable = {"status": "not_computed", "scope": "geometry_record"}
+    key = obs_ref.get("key")
+    if index is None or getattr(index, "generation", None) != snap.generation:
+        return unavailable
+    entry = (getattr(index, "descriptors", None) or {}).get(key)
+    if not isinstance(entry, dict) or entry.get("design_hash") != obs_ref.get("design_hash"):
+        return unavailable
+    if entry.get("status") == "ok":
+        return {"status": "ok", "scope": "geometry_record", "source": "companion_index_descriptor"}
+    if entry.get("status") != "refused" or not entry.get("code"):
+        return unavailable
+    return {"status": "refused", "scope": "geometry_record", "code": entry["code"],
+            "message": entry.get("message"), "source": "companion_index_descriptor"}
 
 
 def _finding_by_id(diagnosis: dict, finding_id: str) -> dict:
@@ -173,13 +211,16 @@ def precedents(snap, root, obs_ref: dict, goal: dict, *, inv: str | None = None,
                options: dict | None = None) -> dict:
     """``di-precedents-v1`` for one investigation (or one finding + operator)."""
     from . import precedents as P
+    from .diagnose import _check_options
 
+    _check_options(options)
+    if not inv and not finding:
+        raise C.DIError("unknown_investigation", "precedents need an investigation or a finding")
     index = load_index(root, snap.generation)
-    diagnosis = None
     if inv:
         # Resolve both from one fresh report: repeated evidence retrieval is expensive
         # and could mix two different live research revisions within a single request.
-        payload = improve(snap, root, obs_ref, goal, options=options)
+        payload = improve(snap, root, obs_ref, goal, options=options, _index=index)
         diagnosis = payload["diagnosis"]
         item = _investigation_by_id(payload["investigations"], inv)
         finding_id = (item.get("addresses") or [None])[0]
@@ -187,12 +228,9 @@ def precedents(snap, root, obs_ref: dict, goal: dict, *, inv: str | None = None,
         if finding_id is None:
             raise C.DIError("unknown_investigation", f"investigation {inv!r} addresses no finding")
         f = _finding_by_id(diagnosis, finding_id)
-    elif finding:
-        if diagnosis is None:
-            diagnosis = improve(snap, root, obs_ref, goal, options=options)["diagnosis"]
-        f = _finding_by_id(diagnosis, finding)
     else:
-        raise C.DIError("unknown_investigation", "precedents need an investigation or a finding")
+        diagnosis = improve(snap, root, obs_ref, goal, options=options, _index=index)["diagnosis"]
+        f = _finding_by_id(diagnosis, finding)
     return P.precedents_for(snap, root, obs_ref, finding=f, operator_id=operator_id, index=index)
 
 
@@ -221,6 +259,19 @@ def plan(snap, root, obs_ref: dict, goal: dict, inv: str, *, doses=None,
 # --------------------------------------------------------------------------- DI4 preview
 
 def preview(snap, root, obs_ref: dict, operator_id: str, dose) -> dict:
-    """DI4 changed-child preview is not part of this build (typed refusal, never a guess)."""
-    raise C.DIError("unsupported_route",
-                    "DI4 geometry preview is not implemented in this build; the plan stays plan-only")
+    from .geometry_preview import preview as build_preview
+    return build_preview(snap, root, obs_ref, operator_id, dose)
+
+
+def model_readiness(root, snap):
+    """Display the published scoped census, without training or promoting a model."""
+    index = load_index(root, snap.generation)
+    census = getattr(index, "census", None) if index is not None else None
+    if not isinstance(census, dict) or census.get("generation") != snap.generation:
+        return {"status": "unavailable", "generation": snap.generation,
+                "model_enabled": False, "note": "No published matching census."}
+    return {"status": "historical_census", "generation": snap.generation,
+            "model_enabled": False, "index_manifest_digest": _index_digest(index),
+            "funnel": census.get("funnel"), "thresholds": census.get("thresholds"),
+            "notes": census.get("notes"), "scope": (index.manifest.get("inputs") or {}).get("scope"),
+            "note": "Published census only; no new training or current model validation."}

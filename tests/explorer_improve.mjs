@@ -88,6 +88,14 @@ const rendered = [];                      // every string a DI render function p
 const render = (label, html) => { rendered.push([label, String(html)]); return String(html); };
 const count = (html, re) => (String(html).match(re) || []).length;
 
+{
+  const html = render("geometryCapabilityHtml", E.geometryCapabilityHtml({status: "refused", code: "cad_body"}));
+  assert.ok(html.includes("CAD body geometry") && html.includes("cad_body"));
+  assert.ok(html.includes("Acoustic findings") && html.includes("separately"));
+  assert.equal(E.geometryCapabilityHtml({status: "not_computed"}), "");
+  assert.ok(!E.geometryCapabilityHtml({status: "refused", code: "<script>"}).includes("<script>"));
+}
+
 // ── 1. every render function is exported and callable ───────────────────────────────────────
 const RENDER_FNS = ["diTabsHtml", "goalBarHtml", "goalFormHtml", "summaryHtml", "findingHtml",
   "hypothesesHtml", "evidenceChipHtml", "diCurveSvg", "numbersTableHtml", "investigationHtml",
@@ -462,6 +470,47 @@ assert.ok(Array.isArray(E.FIELDS), "FIELDS must be exported for the URL test");
   assert.ok(!/\/api\/jobs/.test(html), "no job endpoint anywhere in a plan");
 }
 
+// Experiment editor uses only the plan's registered knob and admitted source steps.
+{
+  const plan = clone(PLAN);
+  const inv = {operator: {...plan.operator, id:"knob:g_a_v_deg", source_span:[20,40], parent_value:26.757, unit:"deg"},
+               feasibility:{feasible_unit_step:{plus:0.2,minus:0.15}}};
+  plan.operator = {...inv.operator};
+  const html = render("planEditorHtml", E.planEditorHtml(plan, inv));
+  assert.ok(html.includes("data-di-plan-editor") && html.includes("Recalculate draft"));
+  assert.equal(count(html, /name="dose"/g), 4);
+  assert.ok(html.includes("same-route control") && html.includes("last server-validated draft"));
+  assert.ok(html.includes('name="remesh" checked'));
+  assert.ok(!E.planEditorHtml(plan, {...inv, feasibility:{}}).includes("data-di-plan-editor"));
+  assert.equal(E.planEditorHtml(plan, {...inv,operator:{id:"edit:vertical_timing"}}), "");
+  assert.ok(E.planHtml(plan, inv).includes("Edit treatment arms"));
+  assert.ok(!html.includes("/api/jobs"));
+}
+
+// DI5 configuration checks show exact identities and the non-runnable state.
+{
+  const data={approval_digest:"abc123",ready_to_save:false,arms:[
+    {role:"same_route_control",name:"control",design_hash:"parent",checks:{seed_identity:true},yaml:"name: control"},
+    {role:"treatment",name:"child",design_hash:"child",checks:{seed_identity:true},warnings:["source_boundary_changed"],yaml:"<script>"}
+  ]};
+  const html=E.setupCheckHtml(data);
+  assert.ok(html.includes("cannot be published or run"));
+  assert.ok(html.includes("abc123") && html.includes("source_boundary_changed") && html.includes("seed_identity: pass"));
+  assert.ok(!html.includes("<script>") && !html.includes("data-di-setup-save"));
+  const plan=clone(PLAN); plan.route.supported=true;
+  assert.ok(E.planHtml(plan,null,true).includes("omit the optional remesh-noise arm"));
+  assert.ok(!E.planHtml(plan,null,true).includes("data-di-setup-check"));
+  plan.arms=plan.arms.filter(a=>a.role!=="remesh_noise");
+  assert.ok(E.planHtml(plan,null,true).includes("data-di-setup-check"));
+  assert.ok(!E.planHtml(plan,null,false).includes("data-di-setup-check"));
+  plan.route.supported=false;
+  // Geometry-only checks must be reachable without granting runnable capability.
+  assert.ok(E.planHtml(plan,null,true).includes("data-di-setup-check"));
+  assert.ok(!E.planHtml(plan,null,true).includes("data-di-setup-save"));
+  plan.route.mode="not_supported";
+  assert.ok(!E.planHtml(plan,null,true).includes("data-di-setup-check"));
+}
+
 // ── 16. history: sections, pinned links, index-missing state ──────────────────────────────
 {
   const html = render("historyHtml", E.historyHtml(HISTORY));
@@ -619,6 +668,29 @@ assert.ok(Array.isArray(E.FIELDS), "FIELDS must be exported for the URL test");
 assert.ok(E.findingHtml({...FINDING, code: "COV_V_NOT_APPLICABLE"}).includes("Vertical coverage is not part of this goal"));
 assert.ok(E.numbersTableHtml({band_hz: [1000, 2000], measure: {detached_bins: [{f_hz: 1500, peak_db: -3}]}}).includes("1.5 kHz"));
 assert.ok(E.numbersTableHtml({measure: {threshold: 0.7, worst: 0.3}}).includes("threshold"));
+
+{
+  const gen = "20261202T041828Z-9eea76d0b9";
+  const stale = `not found: Explorer generation ${gen} is no longer available`;
+  assert.equal(E.missingExplorerGeneration({status: 404, message: stale}, gen), true);
+  assert.equal(E.missingExplorerGeneration({status: 404, message: `404 ${stale}`}, gen), true);
+  assert.equal(E.missingExplorerGeneration({status: 404, message: `not found: no observation in generation ${gen}`}, gen), false);
+  assert.equal(E.missingExplorerGeneration({status: 404, message: stale}, null), false);
+  assert.equal(E.missingExplorerGeneration({status: 400, message: stale}, gen), false);
+}
+
+{
+  const curves = {freqs_hz: [700, 1400, 2800], di_fullsphere_db: [5, 7, 8], re_z_throat: [0.3, 0.5, 0.9]};
+  const loading = E.auxSvg(curves, {metric: "loading", band: [950, 2200], threshold: 0.5, title: "Loading deficit"});
+  const directivity = E.auxSvg(curves, {metric: "di", band: [950, 2200], title: "Directivity slope"});
+  assert.match(loading, /aria-label="throat loading versus frequency; Loading deficit"/);
+  assert.match(loading, /0.5 reference dashed/);
+  assert.match(loading, /<rect/);
+  assert.doesNotMatch(loading, /full-sphere DI/);
+  assert.match(directivity, /aria-label="full-sphere DI versus frequency; Directivity slope"/);
+  assert.doesNotMatch(directivity, /Re\(z\)|reference dashed/);
+  assert.equal(E.auxSvg({...curves, di_fullsphere_db: [null, null, null]}, {metric: "di"}), "");
+}
 
 console.log(`explorer improve GUI ok — ${rendered.length} render calls, ` +
   `${RENDER_FNS.length} render functions, 0 fetches`);

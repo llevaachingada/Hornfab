@@ -267,6 +267,10 @@ def edges(snap, root, *, manifests=None, hybrid_cards=None) -> list[dict]:
     # run-level edges (search descendants, warm starts): one read per distinct run
     stats = _run_stats(snap)
     runs = sorted({o["run"] for o in rows if o.get("run")})
+    rows_by_run = {}
+    for row in rows:
+        if row.get("run"):
+            rows_by_run.setdefault(row["run"], []).append(row)
     for run in runs:
         rj_path, rj = _run_json(root, run)
         st = stats.get(run, {"n_observations": 0, "n_measured": 0, "best": None})
@@ -279,6 +283,21 @@ def edges(snap, root, *, manifests=None, hybrid_cards=None) -> list[dict]:
                 side = cfg.with_name(cfg.stem + ".explorer.json")
                 if out_dir in cfg.parents and side.is_file():
                     meta = _read_json(side)
+                    if isinstance(meta, dict) and meta.get("schema") == "horn_explorer_launchpad_v2":
+                        from ..explorer.experiment_setup import bind_observed_arm
+                        for row in rows_by_run.get(run, []):
+                            binding=bind_observed_arm(root,snap,row,cfg,meta,rj)
+                            if binding["status"]!="bound_unreviewed":
+                                continue
+                            parent=rows[by_key[binding["parent_key"]]]
+                            out.append(_edge(row["key"], parent["key"], "controlled_arm",
+                                {"source":"launchpad_v2","path":binding["manifest"],"field":"arm_records"},
+                                {"family":"unknown","conv_key":"unknown","grid":"unknown","tier":"unknown",
+                                 "brief_sha":"unknown","mesh_policy":"unknown","solver_sha":"unknown"},
+                                experiment_id=binding["plan_digest"],role=binding["arm_role"],
+                                arm_index=binding["arm_index"],manifest=binding["manifest"],
+                                review="unreviewed",link_basis="planned_parent_not_matched_control",
+                                provenance_only=True))
                     if isinstance(meta, dict) and meta.get("schema") == "horn_explorer_launchpad_v1" \
                             and meta.get("parent_key"):
                         try:
@@ -466,8 +485,11 @@ def history(snap, root, obs_ref: dict, index) -> dict:
                                       "tier": other.get("tier"),
                                       "solver_sha": other.get("solver_sha")})
         if e["relationship"] == "controlled_arm" and key in (e["src"], e["dst"]):
-            experiments.append({"manifest": e.get("manifest"), "role": e.get("role"),
-                                "experiment_id": e.get("experiment_id")})
+            item={"manifest":e.get("manifest"),"role":e.get("role"),"experiment_id":e.get("experiment_id")}
+            if e.get("provenance_only"):
+                item.update(review="unreviewed",provenance_only=True,other_key=e["dst"] if e["src"]==key else e["src"],
+                            note="Bound setup and seed only; not a matched-control comparison.")
+            experiments.append(item)
     # deterministic, no duplicate same-geometry rows
     seen = set()
     uniq = []

@@ -1,9 +1,12 @@
 # Design Intelligence (DI) execution package: read me first
 
-**2026-12-02 evening reconciliation:** read the controlling specification's latest reconciliation first. It supersedes historical HEAD, suite counts, snapshot-integrity and target-profile assumptions in all nine execution documents. Reuse patch_brief/brief_diff, independently verify raw evidence on the old generation, and use the newly available specialist routing only if the backend has registered it. DI0 and all later gates are still pending; no procedure is evidence of implementation. The existing run-job and seed-hash gates remain binding.
-Date: 2026-12-02. Status: **PROPOSED, execution-ready for DI0-DI5 (CPU only)**. Nothing in this folder
-is implemented yet. Verified against HEAD `238f8b9dedcaa36e17706ed2112d720bda526b2e`, branch
-`hornfab-all-2026-11-18`.
+**Current checkpoint (2026-12-07).** DI0 passed. DI1–DI5 are implemented locally to varying degrees; G3 remains HOLD. DI4 is preview-only and DI5 scratch-check only (three hosts, seven scratch arms in the Dec 6 continuation); public knob plan admission, native validation and save remain gated. The bounded census meets neither DI6 threshold. See the [sprint ledger](../../evidence/design_intelligence_2026-12-02/dec11_sprint/TASK_LEDGER.md).
+[Implementation status](../HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md#12-implementation-status-maintained-by-the-parent-integrator) ·
+[Capability and limitation matrix](../../evidence/design_intelligence_2026-12-02/README.md#capability-and-limitation-matrix).
+
+The package was written on 2026-12-02 against `238f8b9dedcaa36e17706ed2112d720bda526b2e` on
+`hornfab-all-2026-11-18`. Use the controlling specification for current snapshot integrity, target
+profiles and test evidence. The existing run-job and seed-hash gates remain binding.
 
 This package is the **step-by-step execution form** of the controlling specification
 [`../HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md`](../HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md)
@@ -33,6 +36,8 @@ continue with the spec's rule. Do not invent a third rule.
 | [05_AGENT_C_GUI_BRIEF.md](05_AGENT_C_GUI_BRIEF.md) | Agent C: Improve and History tabs on the horn page | step 6 | - | - | **all** |
 | [06_DI4_DI5_AND_LATER.md](06_DI4_DI5_AND_LATER.md) | Changed-child preview, experiment drafts via the Launchpad, conditional DI6-DI9 | after gate G3 | after G3 | after G3 | after G3 |
 | [07_ACCEPTANCE_AND_DELIVERABLES.md](07_ACCEPTANCE_AND_DELIVERABLES.md) | Milestone demo script, evidence layout, report templates, final checklist | gates | own section | own section | own section |
+| [08_DESIGN_NEIGHBORHOODS_INTEGRATION.md](08_DESIGN_NEIGHBORHOODS_INTEGRATION.md) | Proposed separate integration after G3 | after G3 | - | - | - |
+| [09_SHIP_PLAN_AND_AGENT_PROMPTS.md](09_SHIP_PLAN_AND_AGENT_PROMPTS.md) | Current release decisions, independent agent assignments, cross-app verification and operator walkthrough | **current** | backend | evidence | browser |
 
 Each agent brief contains a "paste this prompt" block. The orchestrator gives an agent only its own brief
 plus the sections of `01` and `02` listed above.

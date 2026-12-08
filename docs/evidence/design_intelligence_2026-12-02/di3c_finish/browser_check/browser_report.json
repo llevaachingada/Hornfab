@@ -1,0 +1,582 @@
+{
+  "base": "http://127.0.0.1:8813",
+  "runs": [
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "FREEFORM horn",
+        "body_text_len": 293
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__390__light.png",
+      "first_tab": {
+        "tag": "INPUT",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "FREEFORM horn",
+        "body_text_len": 825
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0-gen-20261202T041828Z-9eea76d0b9-tab-history__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "OSSE horn",
+        "body_text_len": 289
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "OSSE horn",
+        "body_text_len": 821
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6-gen-20261202T041828Z-9eea76d0b9-tab-history__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "OSSE horn",
+        "body_text_len": 289
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 390,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "OSSE horn",
+        "body_text_len": 772
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339-gen-20261202T041828Z-9eea76d0b9-tab-history__390__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "FREEFORM horn",
+        "body_text_len": 399
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "FREEFORM horn",
+        "body_text_len": 931
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0-gen-20261202T041828Z-9eea76d0b9-tab-history__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "OSSE horn",
+        "body_text_len": 395
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "OSSE horn",
+        "body_text_len": 927
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6-gen-20261202T041828Z-9eea76d0b9-tab-history__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 1,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "OSSE horn",
+        "body_text_len": 4971
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__1440__light.png",
+      "first_tab": {
+        "tag": "INPUT",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 1440,
+      "theme": "light",
+      "url": "http://127.0.0.1:8813/?theme=light#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "OSSE horn",
+        "body_text_len": 878
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339-gen-20261202T041828Z-9eea76d0b9-tab-history__1440__light.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 1,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "FREEFORM horn",
+        "body_text_len": 6005
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__390__dark.png",
+      "first_tab": {
+        "tag": "INPUT",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "FREEFORM horn",
+        "body_text_len": 825
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0-gen-20261202T041828Z-9eea76d0b9-tab-history__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "OSSE horn",
+        "body_text_len": 289
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "OSSE horn",
+        "body_text_len": 821
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6-gen-20261202T041828Z-9eea76d0b9-tab-history__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "OSSE horn",
+        "body_text_len": 289
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 390,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "OSSE horn",
+        "body_text_len": 772
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339-gen-20261202T041828Z-9eea76d0b9-tab-history__390__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "FREEFORM horn",
+        "body_text_len": 399
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "FREEFORM horn",
+        "body_text_len": 776
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185832Z-verify-e5de4a%2Fdesigns%2F4140768780f0-gen-20261202T041828Z-9eea76d0b9-tab-history__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 1,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "OSSE horn",
+        "body_text_len": 5151
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__1440__dark.png",
+      "first_tab": {
+        "tag": "INPUT",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "OSSE horn",
+        "body_text_len": 772
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185416Z-verify-9d392f%2Fdesigns%2Fe85cdd7c61f6-gen-20261202T041828Z-9eea76d0b9-tab-history__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 1,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=improve&goal=historical",
+        "title": "OSSE horn",
+        "body_text_len": 5126
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339-gen-20261202T041828Z-9eea76d0b9-tab-improve-goal-historical__1440__dark.png",
+      "first_tab": {
+        "tag": "INPUT",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    },
+    {
+      "route": "/#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "width": 1440,
+      "theme": "dark",
+      "url": "http://127.0.0.1:8813/?theme=dark#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+      "console_errors": [],
+      "checks": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "charts": [],
+        "svg_total": 0,
+        "svg_missing_aria": 0,
+        "h1_count": 0,
+        "hash": "#/explorer?horn=runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339&gen=20261202T041828Z-9eea76d0b9&tab=history",
+        "title": "OSSE horn",
+        "body_text_len": 723
+      },
+      "screenshot": "scratch\\di_2026-12-05_finish\\browser_check\\explorer_horn-runs%2F20261120T185520Z-verify-fec2a6%2Fdesigns%2F68001408e339-gen-20261202T041828Z-9eea76d0b9-tab-history__1440__dark.png",
+      "first_tab": {
+        "tag": "A",
+        "id": ""
+      },
+      "reload_hash_ok": true
+    }
+  ],
+  "failures": []
+}

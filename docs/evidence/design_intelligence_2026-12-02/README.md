@@ -72,30 +72,32 @@ Blind required-id recall@5 6/35 = 0.1714; one forbidden leak; advisory only. Bur
 Prior continuation (not new controlled measurements): Improve cold 31.31/31.11/31.14 s vs <=3 s; freshness-corrected warm repeats 2.886/4.695 s vs <=1 s p95 target (not a p95). Earlier warm cached measurements superseded by freshness correction. Full fresh 3-cold/20-warm per route/pilot matrix incomplete. Existing Explorer query comparison unavailable: 8765 already serves DI, so cannot stand in for pre-DI baseline. [Prior timing evidence](perf/perf_final_2026-12-03.jsonl).
 
 ## Capability and limitation matrix
-| Capability | Status | Evidence | Known limitation |
-|---|---|---|---|
-| Pinned archived Improve | partial | FAV-001 selection; historical refusal | not every pilot opened in browser |
-| Historical v9+ profiles | partial | prior v9 API evidence | v10/v11 unresolved |
-| Pre-v9 historical targets | partial | prior pilot JSONs | no invented tolerance; incomplete when absent |
-| Selection/explicit goals | partial | selection FAV-001 browser | explicit not fully exercised this session; mapping pending |
-| Coverage/censoring/support | partial | selection JSON | finite radius, legacy basis on non-feature rows |
-| Detached lobes (cuts) | partial | earlier category 13 review | balloon lobe arrays absent |
-| DI slope/roughness | partial | previous focused tests | only with actual goal targets/tolerances |
-| Loading deficit/onset | partial | selection report | onset only with explicit goal limits |
-| Source-limit caveat | partial | prior diagnosis tests | requires recorded radius |
-| Evidence retrieval | partial | capabilities advisory | blind floor failed; scope unknown where missing |
-| Reverse lineage/descendants | partial | prior live History/API | sidecars and warm starts; browser pass incomplete |
-| P1 controlled precedents | unsupported in scope | corrected census | matched control not established |
-| P2 same-search pairs | unsupported in scope | corrected census | no admitted compatible pairs |
-| Geometric authority/doses | partial | selection investigations | geometry not acoustic effect; three pilot tables |
-| Record-edit operators | unsupported for execution | omitted list, capabilities | DI4 preview pending |
-| Experiment plans | partial | API/download, approval false | canonical digest discrepancy, no launch |
-| Changed-child preview | unsupported | capabilities false | DI4 not started |
-| Experiment setups via Launchpad | unsupported from DI | capabilities false | DI5 not started |
-| ML forward/delta models | unsupported in scoped census | L6=0 | thresholds unmet; no fleet conclusion |
+
+| Capability | Current checkout | Evidence and boundary |
+|---|---|---|
+| Pinned archived Improve | Works in the tested pilot scope | Archive keys and goals remain pinned. Missing inputs produce a refusal or incomplete findings. [Browser demo](g3_session4_integrated/verification.json) |
+| Historical v9+ profiles | Partial archive coverage | Prior v9 evidence, v10 fixtures, and two real v11 reconstructions. Real v10 validation remains open. [Scoring verification](../../handoffs/design_intelligence/HANDOFF_03C_RESUME_2026-12-05.md#real-archive-and-scientific-review) |
+| Pre-v9 historical targets | Works where the archive supplies the goal inputs | A missing historical tolerance yields incomplete coverage checks. [Multicell pilot](g3_session4_integrated/category_11_summary.json) |
+| Selection and explicit goals | Verified for diagnosis | Both goals were exercised in the browser. Conversion to a runnable brief remains pending R4. [Browser actions](ui_readiness/additional_flows.json) |
+| Coverage, censoring and support | Works with supported arrays | Finite observation radius and legacy width conventions are shown when applicable. [Browser demo](g3_session4_integrated/verification.json) |
+| Detached lobes | Works for stored cuts | The snapshot lacks full-balloon lobe arrays. [Multicell pilot](g3_session4_integrated/category_11_summary.json) |
+| DI slope and roughness | Conditional on targets and tolerances | Covered by the targeted diagnosis selection. [Test output](g3_session4_integrated/integration.log) |
+| Loading deficit and onset | Conditional on impedance and goal limits | Onset requires an explicit goal limit. [Test output](g3_session4_integrated/integration.log) |
+| Source-limit caveat | Conditional on source radius | Emits the caveat when the archive records the supporting input. [Test output](g3_session4_integrated/integration.log) |
+| Evidence retrieval | Advisory | Frozen blind recall@5 is 0.1714 with one forbidden leak. [Scientific review](../../handoffs/design_intelligence/HANDOFF_03C_RESUME_2026-12-05.md#real-archive-and-scientific-review) |
+| History, reverse lineage and descendants | Works where provenance exists | Results depend on captured sidecars and warm starts. Improve and History passed the current mobile/desktop and light/dark checks. [Browser matrix](ui_readiness/browser_matrix.json) |
+| Precedents and Compare | Contextual comparisons work inline | Both stored horns appear in the selected investigation. The 19-run scope admits zero compatible P1/P2 pairs. [Comparison](g3_workflow/pair_checks.json) · [census](g3_workflow/new_census.json) |
+| Geometric authority and doses | Partial | Three exact identities verified. On the private candidate the fourth CAD host exposes its typed refusal alongside two measured findings. [Workflow checkpoint](g3_workflow/README.md) |
+| Record-edit operators | Planned preview-only route | DI4 is gated. Record edits have no generic run path. [DI4 spec](../../plan/design_intelligence_2026-12-02/06_DI4_DI5_AND_LATER.md#1-di4---changed-child-geometry-preview-no-files-written) |
+| Experiment plan draft and download | Works in the tested scope | The download and browser copy handler preserved the API bytes, the exported digest verified, approval was false, and jobs were unchanged. [Browser actions](ui_readiness/additional_flows.json) |
+| Changed-child geometry preview | Gated | DI4 endpoint has an explicit unsupported response and the UI action is unavailable. [Implementation status](../../plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md#12-implementation-status-maintained-by-the-parent-integrator) |
+| Experiment setups from a DI plan | Gated | DI5 has no save flow yet. Existing exact-parent Refine remains available through its own Launchpad identity check. [DI5 spec](../../plan/design_intelligence_2026-12-02/06_DI4_DI5_AND_LATER.md) |
+| ML forward and delta models | Scoped threshold not met | No baseline or GUI model. The census covers 19 runs. [Census](g3_session4_integrated/new_census.json) |
+| GPU pilot, Discover and optional provider | Deferred | DI7 requires separate owner authorization after DI4/DI5. DI8/DI9 are later options. [Later work](../../plan/design_intelligence_2026-12-02/06_DI4_DI5_AND_LATER.md) |
+| Design Neighborhoods | Separate post-G3 proposal | The planning addendum keeps neighborhood UI and prospective provenance off the G3 critical path. [Addendum](../../plan/design_intelligence_2026-12-02/08_DESIGN_NEIGHBORHOODS_INTEGRATION.md) |
 
 ## Open items
-See HANDOFF_03, including scoring-view ownership, plan digest discrepancy, P1 controls, freshness-safe performance, complete browser/keyboard/race evidence, and explicit stop rule. No milestone commit or push.
+The [current adjudication](g3_workflow/README.md) and [ship plan](../../plan/design_intelligence_2026-12-02/09_SHIP_PLAN_AND_AGENT_PROMPTS.md) supersede the historical open-item lists below. Search p95, reviewed controlled comparisons, release ownership and deployment remain open. All four DI route budgets passed in the integrated check.
 
 ## Session 3 resumed - current checkpoint (supersedes earlier stop)
 
@@ -121,3 +123,77 @@ See HANDOFF_03, including scoring-view ownership, plan digest discrepancy, P1 co
 
 ### Pilot browser opens (historical goals, not all diagnosable)
 \r\n| Category | Design | Historical diagnosis status | Browser ms | Correct horn / errors |\r\n|---|---|---|---:|---|\r\n| 1 | 4140768780f0 | Not enough to diagnose | 3056 | True / 0 |\r\n| 2 | e85cdd7c61f6 | Not enough to diagnose | 326 | True / 0 |\r\n| 3 | 68001408e339 | Not enough to diagnose | 318 | True / 0 |\r\n| 4 | ec561c920d47 | Not enough to diagnose | 320 | True / 0 |\r\n| 4 | 622f8752ace7 | Not enough to diagnose | 323 | True / 0 |\r\n| 4 | 86144f4da13c | Not enough to diagnose | 325 | True / 0 |\r\n| 6 | 483d32688c2f | Not enough to diagnose | 325 | True / 0 |\r\n| 7 | 00826f071b24 | Nothing we could check shows a problem | 840 | True / 0 |\r\n| 8 | 0248b4e07553 | Findings present | 2367 | True / 0 |\r\n| 9 | 0008188abb5b | Nothing we could check shows a problem | 1861 | True / 0 |\r\n| 10 | 29ebfa225ea2 | Nothing we could check shows a problem | 845 | True / 0 |\r\n| 13 | 50fef832c23a | Findings present | 2888 | True / 0 |\r\n| 14 | bf573c342187 | Findings present | 3934 | True / 0 |\r\n| 15 | 7cde3f089975 | Not enough to diagnose | 207 | True / 0 |\r\n
+
+## 2026-12-05 revalidation (local evidence, not milestone release)
+
+See [HANDOFF_03 addendum](../../handoffs/design_intelligence/HANDOFF_03_ADDENDUM_2026-12-05.md) for the updated G3 matrix, owner decisions and exact terminal evidence. Parent real Chromium replay captured all 8 steps, zero console errors, with historical v11 correctly refused; 9/12 checks run against the explicit selection (4 observed, 3 not observed, 2 incomplete); ten unmeasured analogies, four compare polylines. [Fresh report](browser/dec05_owner_report.json), [plan](api/dec05_owner_plan-69325a6fee4b.json), [counterexample](browser/dec05_owner_demo_08_counterexample.png). Plan bytes and canonical digest verified, approval false, jobs hash equal. Agent C did not return a report and was stopped; manual review remains incomplete. Exact browser_check unavailable in pinned venv, no dependency change. Prior full timing matrix remains failed; no new controlled route matrix. Prior capability matrix remains applicable except that plan digest is now verified twice, and 14 actual pilot opens and 24 automated browser cases were recorded by the previous checkpoint. G3 remains NOT PASSED. No new commit/push.
+
+
+## 2026-12-05 DI3c stabilization attempt (local, patch held)
+
+[HANDOFF_03C](../../handoffs/design_intelligence/HANDOFF_03C_2026-12-05.md) records cumulative G3 adjudication. Exact Python313 browser_check now ran on the original private GUI: 24/24 passed, exit 0. Manual review and post-integration demo remain open. Parent's companion-index reuse patch passed 629 offline tests, exit 0, and canonical real-horn direct-finding parity; 110 artifact hash/mtime pairs matched. Package-wide authority identity invalidated on source edit, so patch preserved in scratch and only its two owned files restored. Restored-source probe recovered three precedent and two plan actions. No deployed source changes. Prior capability matrix remains applicable with plan digest already verified and baseline automated browser validation now complete; no new causal pairs, historical reconstruction, performance pass or retrieval promotion. No new commit/push. G3 NOT PASSED.
+
+## 2026-12-05 DI3c resume (local, source changes applied)
+[Handoff](../../handoffs/design_intelligence/HANDOFF_03C_RESUME_2026-12-05.md); [curated evidence](di3c_finish/). 718 selected tests pass, 104 historical/snapshot files unchanged, bounded 19-run/four-key refresh 96.777 s, 3 valid authority entries plus unchanged CAD refusal. Real v11 FAV-001 and OSSE target anchors/onsets verified; v10 fixtures only. 14/14 archived opens, 24/24 browser matrix and exact checker, 8/8 demo, keyboard retry and race pass; plan digest and jobs unchanged. [Route timing](di3c_finish/route_summary.json): warm p95 410/2529/2551/2659 ms History/Improve/Precedents/Plan, all cold-first budgets pass but three warm budgets fail. [Paired network query](di3c_finish/query_network_ab.json) manifest/query equal, -12.15% p95; [dispatcher](di3c_finish/query_ab.json) +12.16% retained. Census L5=L6=0, retrieval advisory. G3 NOT PASSED, DI4/5 held; no stage/commit/push.
+
+## Session 4 G3 recheck (2026-12-05)
+
+The checkout passed 377 targeted tests and the fresh eight-step browser replay. Its Improve warm
+p95 was 1280.047 ms against the 1000 ms budget. History, Precedents and Plan met their budgets.
+An isolated research reuse prototype reached 870.865 ms for Improve and preserved canonical
+payloads across three pilots. Integration requires a fresh bounded authority refresh. Category 11
+and reviewed matched controls remain unavailable in the pinned scope. G3 remains open and DI4/5
+are held.
+[Handoff](../../handoffs/design_intelligence/HANDOFF_03D_SESSION4_G3_2026-12-05.md) ·
+[checkout timings](g3_session4/route_summary.json) ·
+[prototype timings](g3_session4/prototype_route_summary.json) ·
+[browser verification](g3_session4/verification.json) ·
+[screenshots](g3_session4/browser/).
+
+## Session 4 authorized continuation (2026-12-05)
+
+The research optimization is integrated locally and the authorized 19-run/four-key authority
+refresh verified three exact identities and one identical CAD refusal. The validation selections
+passed 379 and 166 tests. All eight browser steps passed and all 104 inventoried archive files
+matched. Integrated warm p95 remained above budget for Improve (1773 ms) and Precedents (1892 ms).
+The archive audit located the category-11 multicell horn and six WP3 review candidates. Improve
+still omits the typed CAD refusal and none of the six candidates is admitted as a reviewed pair.
+The refreshed census meets neither ML threshold. G3 remains open.
+[Continuation](../../handoffs/design_intelligence/HANDOFF_03E_SESSION4_G3_REFRESH_2026-12-05.md) ·
+[authority check](g3_session4_integrated/authority_verification.json) ·
+[route summary](g3_session4_integrated/route_summary.json) ·
+[browser verification](g3_session4_integrated/verification.json).
+
+## UI readiness recheck (2026-12-05)
+
+Improve now selects the stored DI or loading chart for the relevant finding. On mobile the chart
+follows the expanded finding. On tablets it follows the summary. Plans focus their heading on open
+and provide close controls at both ends with focus restoration. Missing horns in an available
+generation get a distinct message from a missing generation.
+
+```text
+123 passed in 17.96s
+Jobs response byte-identical
+Pilots: 14 / 14
+Viewport/theme cases: 24 / 24
+```
+
+The private browser recheck covered both tabs, historical, selection and explicit goals, keyboard
+navigation, history navigation, delayed-response protection, mobile plan layout, and controls for
+missing horns and stale generations. The targeted browser checks exercised the loading chart,
+responsive placement, plan focus and close controls, and gated preview/save visibility. The plan
+download matched the API bytes and passed canonical digest verification. A browser-local clipboard
+stub confirmed that the copy handler supplies the same bytes. The DI chart has a rendering
+regression check. The existing exact-parent Launchpad regressions ran in the 123-test selection.
+The existing authority artifact reverified after the static UI edits. No verification job was triggered.
+[Browser matrix](ui_readiness/browser_matrix.json) ·
+[Additional browser actions](ui_readiness/additional_flows.json) ·
+[Authority recheck](ui_readiness/authority_after_ui.json) ·
+[Targeted tests](ui_readiness/ui_regression.log).
+
+G3 remains open. The integrated warm HTTP p95 misses are 1773 ms versus 1000 ms for Improve and
+1892 ms versus 1500 ms for Precedents. The exact CAD authority refusal still needs an Improve
+presentation, and the bounded scope admits no reviewed matched-control pairs. Real v10 archive
+coverage remains open. DI4/DI5, the GPU pilot, and later increments retain their gates. The scoped
+DI6 census does not justify an ML baseline. The full suite retains its red baseline status and
+the working tree still contains local unpublished changes. [G3 checkpoint](../../handoffs/design_intelligence/HANDOFF_03E_SESSION4_G3_REFRESH_2026-12-05.md).

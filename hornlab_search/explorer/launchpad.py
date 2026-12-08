@@ -396,6 +396,8 @@ def study_spec(root: Path, saved_config: str, *, policy: str = "turbo") -> dict:
     if not side.is_file():
         raise LaunchpadError("this setup has no Explorer lineage note; save it from a horn page first")
     meta = json.loads(side.read_text(encoding="utf-8"))
+    if meta.get("schema") == "horn_explorer_launchpad_v2":
+        raise LaunchpadError("controlled experiment arms are not Bayesian study setups; use the separate study workflow")
     if meta.get("yaml_sha256") != hashlib.sha256(cfg.read_bytes()).hexdigest():
         raise LaunchpadError("the saved setup changed after it was checked; prepare and save it again")
     if not meta.get("brief"):
@@ -425,7 +427,8 @@ def lineage(root: Path, snap, key: str) -> dict | None:
     if rj is None:
         return None
     try:
-        cp = json.loads(rj.read_text(encoding="utf-8")).get("config_path")
+        run_record = json.loads(rj.read_text(encoding="utf-8"))
+        cp = run_record.get("config_path")
     except (OSError, ValueError):
         return None
     if not isinstance(cp, str) or not cp:
@@ -440,6 +443,17 @@ def lineage(root: Path, snap, key: str) -> dict | None:
         meta = json.loads(side.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    from .experiment_setup import V2, inspect_set, bind_observed_arm
+    if meta.get("schema") == V2 and meta.get("parent_key"):
+        state = inspect_set(root, meta)
+        binding = bind_observed_arm(root, snap, snap.obs[i], cfg, meta, run_record)
+        return {"parent_key": meta["parent_key"], "design_hash": meta.get("parent_design_hash"),
+                "child_design_hash": meta.get("child_design_hash"), "setup": cfg.relative_to(root).as_posix(),
+                "generation": meta.get("generation"), "parent_in_snapshot": meta["parent_key"] in snap.by_key,
+                "setup_changed": state != "complete", "experiment_status": state,
+                "arm_role": meta.get("arm_role"), "plan_digest": meta.get("plan_digest"),
+                "observed_arm": binding,
+                "created_utc": meta.get("created_utc")}
     if meta.get("schema") != LAUNCHPAD_SCHEMA or not meta.get("parent_key"):
         return None
     changed = (not cfg.is_file()) or meta.get("yaml_sha256") != hashlib.sha256(cfg.read_bytes()).hexdigest()
@@ -447,3 +461,15 @@ def lineage(root: Path, snap, key: str) -> dict | None:
             "setup": cfg.relative_to(root).as_posix(), "generation": meta.get("generation"),
             "parent_in_snapshot": meta["parent_key"] in snap.by_key, "setup_changed": changed,
             "created_utc": meta.get("created_utc")}
+
+
+def build_experiment(root, snap, key, plan):
+    """Build checked DI5 arm drafts; no published files or jobs."""
+    from .experiment_setup import build_experiment as build
+    return build(root, snap, key, plan)
+
+
+def save_experiment(root, snap, key, plan, approve_digest):
+    """Rebuild and verify the exact approval before exclusive publication."""
+    from .experiment_setup import save_experiment as save
+    return save(root, snap, key, plan, approve_digest)

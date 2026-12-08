@@ -113,8 +113,18 @@ def get(root, snap, parts: list[str], q) -> dict:
     """Dispatch one GET under ``/api/explorer/di/`` (snapshot already pinned by the server)."""
     if not parts:
         raise FileNotFoundError("/api/explorer/di/")
-    params = _goal_params(q)
     route = parts[0]
+    if route in ("atlas", "atlas-members") and len(parts) == 1:
+        from .atlas import atlas
+        return atlas(snap, q, members=route == "atlas-members")
+    if route in ("neighborhoods","neighborhood-members") and len(parts) == 1:
+        from .neighborhoods import neighborhoods
+        return neighborhoods(root,snap,q,members=route=="neighborhood-members")
+    if route == "model-readiness" and len(parts) == 1:
+        if set(q or {}) != {"gen"} or _text(q,"gen") != snap.generation:
+            raise C.DIError("bad_value","exact pinned generation required")
+        return service.model_readiness(root,snap)
+    params = _goal_params(q)
     if route == "capabilities" and len(parts) == 1:
         return service.capabilities(root, snap)
     if route == "improve" and len(parts) == 1:
@@ -224,9 +234,36 @@ def post(root, parts: list[str], body) -> dict:
         snap = _snapshot(root, payload)
         obs = refs.observation_ref(snap, key)
         goal = _body_goal(root, snap, obs, payload)
+        raw_goal = payload.get("goal")
+        options = _options(raw_goal) if isinstance(raw_goal, dict) else {}
         return service.plan(snap, root, obs, goal, inv, doses=doses,
-                            include_remesh_arm=include_remesh)
-    if route == "preview" and len(parts) == 1:
-        raise C.DIError("unsupported_route",
-                        "DI4 geometry preview is not implemented in this build")
+                            include_remesh_arm=include_remesh, options=options)
+    if route == "experiment-check" and len(parts) == 1:
+        if set(payload) != {"gen","key","plan"} or not isinstance(payload["plan"],dict):
+            raise C.DIError("bad_value","pinned generation, key and complete plan required")
+        if not isinstance(payload["gen"],str) or not payload["gen"] or not isinstance(payload["key"],str):
+            raise C.DIError("bad_value","pinned generation and key required")
+        snap = _snapshot(root,payload)
+        from ..explorer import launchpad
+        result = launchpad.build_experiment(root,snap,payload["key"],payload["plan"])
+        # These are CPU-checked scratch drafts, not permission to publish or run.
+        return result
+    if route in ("preview", "preview-options") and len(parts) == 1:
+        allowed = {"gen", "key"} | ({"op", "dose"} if route == "preview" else set())
+        if set(payload) - allowed:
+            raise C.DIError("unknown_field", "unexpected preview field")
+        if not isinstance(payload.get("gen"), str) or not payload["gen"].strip():
+            raise C.DIError("bad_value", "pinned generation is required")
+        if not isinstance(payload.get("key"), str) or not payload["key"]:
+            raise C.DIError("bad_value", "key is required")
+        snap = _snapshot(root, payload)
+        obs = refs.observation_ref(snap, payload["key"])
+        if route == "preview-options":
+            from .geometry_preview import options
+            return options(snap, root, obs)
+        if not isinstance(payload.get("op"), str) or not payload["op"]:
+            raise C.DIError("unknown_operator", "op is required")
+        if isinstance(payload.get("dose"), bool):
+            raise C.DIError("bad_value", "dose must be a number")
+        return service.preview(snap, root, obs, payload["op"], _num(payload.get("dose"), "dose"))
     raise FileNotFoundError(f"/api/explorer/di/{'/'.join(parts)}")

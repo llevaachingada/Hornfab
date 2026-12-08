@@ -652,3 +652,30 @@ def test_descriptor_cache_does_not_share_observation_metadata(tmp_path):
         assert entry["observation_family"] == row.get("family")
         assert entry["grid"] == row.get("grid")
         assert entry["conv_key"] == (row.get("features") or {}).get("conv_key")
+
+
+def test_p4_precomputed_rank_preserves_order_and_finding_specific_output(monkeypatch):
+    keys = ["runs/a/designs/aaaaaaaaaaaa", "runs/b/designs/bbbbbbbbbbbb",
+            "runs/c/designs/cccccccccccc"]
+    snap = FakeSnap([_row(keys[0]), _row(keys[1], family="FREEFORM"),
+                     _row(keys[2], family="ICW")], {})
+    index = SimpleNamespace(descriptors={k: {"status": "ok", "shared": {"x": i},
+                                            "family": snap.obs[i]["family"]}
+                                         for i, k in enumerate(keys)})
+    calls = []
+    def distance(a, b, index):
+        calls.append(b["shared"]["x"])
+        return b["shared"]["x"] + 0.25
+    monkeypatch.setattr(P, "_descriptor_distance", distance)
+    monkeypatch.setattr(P, "_precedent_item", lambda **kw: {
+        "child": kw["changed"], "distance": kw["similarity"]["descriptor_distance"],
+        "finding": kw["finding"]["id"], "grade": kw["grade"]})
+    ranked = P._rank_p4_candidates(snap, index, keys[0])
+    assert calls == [1, 2]
+    first = P._p4_items(snap, index, keys[0], {"id":"first"}, candidates=ranked)
+    second = P._p4_items(snap, index, keys[0], {"id":"second"}, candidates=ranked)
+    assert calls == [1, 2]
+    assert first["items"] == [
+        {"child": keys[1], "distance": 1.25, "finding": "first", "grade": "P4"},
+        {"child": keys[2], "distance": 2.25, "finding": "first", "grade": "P4"}]
+    assert second == P._p4_items(snap, index, keys[0], {"id":"second"})

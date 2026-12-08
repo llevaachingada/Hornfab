@@ -932,7 +932,7 @@ def _comparability(snap: Snapshot, q: dict, ranked: np.ndarray) -> dict:
             "note": "source_motion 'normal' for responses predating the recorded field is inferred from code history"}
 
 
-def run_query(snap: Snapshot, params: dict) -> dict:
+def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
     t0 = time.perf_counter()
     q = normalize(params, snap)
     if q["gen"] is not None and q["gen"] != snap.generation:
@@ -959,6 +959,8 @@ def run_query(snap: Snapshot, params: dict) -> dict:
     keys = np.array([snap.obs[i]["key"] for i in ranked])
     order = np.lexsort((keys, direction * sv[ranked])) if ranked.size else np.array([], int)
     ranked = ranked[order]
+    if _rank_consumer is not None:
+        _rank_consumer(q, ranked, sv)
 
     pareto_mask = None
     scatter = None
