@@ -1,5 +1,7 @@
 # Docs index — topic catalog
 
+[Project site](index.html) - GitHub Pages landing page (served from `main:/docs`); images in `images/readme/`. Repository front page: `../README.md`.
+
 [Product-size campaign policy](knowledge/SIZE_POLICY.md) - **CURRENT**: mandatory size5 launch policy and exceptions.
 
 [Six-hour discovery campaign](evidence/sixh_night_2026-12-02/README.md) - 2026-12-03 executed night (304 min, 33 jobs): FAV008 widened-box extension 4.5536 -> 3.6176 with verified design `099892745abd`, R-OSSE width-only 371->400 -> 5.6737 with the 1.3-1.6 kHz narrowing unchanged, RX V5 -> 9.3037 via shoulder relief; Home12/10 QD pilot and BO stayed held. **CURRENT**.

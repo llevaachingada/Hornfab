@@ -156,6 +156,9 @@
 - OPEN: the backend process from 18:45 still serves the pre-config registry (`agents registered
   {"count":13}`, no `horn-*`). Ending that process and starting a new session is the only activation
   path; `liveConfigRefresh` reloads model profiles, not the agent registry.
+## 2026-12-03 - README / Pages refresh (docs only)
+
+- No issue opened, closed or changed; open items are as in the entries below.
 
 ## 2026-12-03 - specialist agents: runtime-only displayName rejection (fixed)
 
