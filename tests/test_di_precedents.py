@@ -531,79 +531,6 @@ def test_load_refuses_a_generation_mismatch_and_absent_is_none(tmp_path):
     assert err.value.code == "bad_value"
 
 
-def test_bounded_authority_persists_and_stale_inputs_abstain(tmp_path, monkeypatch):
-    from hornlab_search.design_intelligence import operators as O
-    gen = _write_grid_repo(tmp_path, extra_design=True)
-    keys = _keys_by_run(tmp_path, gen)["runs/r_grid"]
-    snap = Q.load_snapshot(tmp_path, generation=gen)
-    hosts = {k: O._host_uncached(snap, tmp_path, {"key": k}) for k in keys}
-    seed = next(k for k, h in hosts.items() if h.get("seed_gate"))
-    other = next(k for k, h in hosts.items() if not h.get("seed_gate"))
-    def fake_compute(space, cfg):
-        return {"schema": O.AUTHORITY_SCHEMA, "design_hash": space.seed.hash(),
-                "knobs": {"L_mm": {"status": "active", "rms_mm_per_unit": 2.0,
-                                     "feasible_unit": {"plus": 0.1, "minus": 0.1}}}}
-    monkeypatch.setattr(O, "compute_authority", fake_compute)
-    I.build(tmp_path, gen, runs=["runs/r_grid"], authority_keys=[seed, other],
-            workers=1, manifests=[])
-    O.clear_authority_cache()
-    host = O._host_uncached(snap, tmp_path, {"key": seed})
-    assert O.indexed_authority(snap, tmp_path, host)["knobs"]["L_mm"]["status"] == "active"
-    assert O.indexed_authority(snap, tmp_path, hosts[other]) is None
-    cat = O.catalog_for(snap, tmp_path, {"key": seed}, [])
-    assert cat["host"]["authority"] == "cached"
-    cfg = Path(host["cfg_file"])
-    cfg.write_text(cfg.read_text(encoding="utf-8") + "\n# changed\n", encoding="utf-8")
-    assert O.indexed_authority(snap, tmp_path, host) is None
-    O.clear_host_cache()
-    assert O.catalog_for(snap, tmp_path, {"key": seed}, [])["host"]["authority"] == "not_computed"
-
-
-def test_authority_scope_rejects_outside_index(tmp_path):
-    gen = _write_grid_repo(tmp_path, extra_run=True)
-    other = _keys_by_run(tmp_path, gen)["runs/r_other"][0]
-    with pytest.raises(C.DIError):
-        I.build(tmp_path, gen, runs=["runs/r_grid"], authority_keys=[other],
-                workers=1, manifests=[])
-
-
-def test_authority_artifact_tampering_abstains(tmp_path, monkeypatch):
-    from hornlab_search.design_intelligence import operators as O
-    import gzip
-    gen = _write_grid_repo(tmp_path)
-    key = _keys_by_run(tmp_path, gen)["runs/r_grid"][0]
-    snap = Q.load_snapshot(tmp_path, generation=gen)
-    monkeypatch.setattr(O, "compute_authority", lambda space, cfg: {
-        "schema": O.AUTHORITY_SCHEMA, "design_hash": space.seed.hash(), "knobs": {}})
-    I.build(tmp_path, gen, keys=[key], authority_keys=[key], workers=1, manifests=[])
-    host = O._host_uncached(snap, tmp_path, {"key": key})
-    assert O.indexed_authority(snap, tmp_path, host) is not None
-    path = tmp_path / "runs/explorer/di" / gen / "authority.json.gz"
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        data = json.load(f)
-    data["entries"][key]["table"]["knobs"]["forged"] = {"status": "active"}
-    with gzip.open(path, "wt", encoding="utf-8") as f:
-        json.dump(data, f)
-    assert O.indexed_authority(snap, tmp_path, host) is None
-
-
-def test_authority_build_refuses_inputs_changed_during_computation(tmp_path, monkeypatch):
-    import gzip
-    from hornlab_search.design_intelligence import operators as O
-
-    gen = _write_grid_repo(tmp_path)
-    key = _keys_by_run(tmp_path, gen)["runs/r_grid"][0]
-    fingerprints = iter(({"runtime": "before"}, {"runtime": "after"}))
-    monkeypatch.setattr(O, "authority_identity", lambda _host: next(fingerprints))
-    monkeypatch.setattr(O, "compute_authority", lambda space, cfg: {
-        "schema": O.AUTHORITY_SCHEMA, "design_hash": space.seed.hash(), "knobs": {}})
-    I.build(tmp_path, gen, keys=[key], authority_keys=[key], workers=1, manifests=[])
-    path = tmp_path / "runs/explorer/di" / gen / "authority.json.gz"
-    with gzip.open(path, "rt", encoding="utf-8") as stream:
-        entry = json.load(stream)["entries"][key]
-    assert entry == {"status": "refused", "reason": "ValueError: authority inputs changed during computation"}
-
-
 def test_failed_publish_restores_previous_index(tmp_path, monkeypatch):
     gen = _write_grid_repo(tmp_path)
     I.build(tmp_path, gen, families=["FREEFORM"], workers=1, manifests=[])
@@ -618,29 +545,6 @@ def test_failed_publish_restores_previous_index(tmp_path, monkeypatch):
     with pytest.raises(OSError, match="injected Windows"):
         I.build(tmp_path, gen, families=["FREEFORM"], workers=1, manifests=[], replace=True)
     assert (target / "MANIFEST.json").read_bytes() == before
-
-
-def test_authority_rejects_manifest_or_snapshot_drift(tmp_path, monkeypatch):
-    from hornlab_search.design_intelligence import operators as O
-    gen = _write_grid_repo(tmp_path)
-    key = _keys_by_run(tmp_path, gen)["runs/r_grid"][0]
-    snap = Q.load_snapshot(tmp_path, generation=gen)
-    monkeypatch.setattr(O, "compute_authority", lambda space, cfg: {
-        "schema": O.AUTHORITY_SCHEMA, "design_hash": space.seed.hash(), "knobs": {}})
-    I.build(tmp_path, gen, keys=[key], authority_keys=[key], workers=1, manifests=[])
-    host = O._host_uncached(snap, tmp_path, {"key": key})
-    assert O.indexed_authority(snap, tmp_path, host) is not None
-    manifest = tmp_path / "runs/explorer/di" / gen / "MANIFEST.json"
-    original = manifest.read_text(encoding="utf-8")
-    data = json.loads(original)
-    data["snapshot_content_identity"] = "forged"
-    manifest.write_text(json.dumps(data), encoding="utf-8")
-    assert O.indexed_authority(snap, tmp_path, host) is None
-    manifest.write_text(original, encoding="utf-8")
-    snapshot_path = Path(snap.path)
-    original_snapshot = snapshot_path.read_bytes()
-    snapshot_path.write_bytes(original_snapshot + b" ")
-    assert O.indexed_authority(snap, tmp_path, host) is None
 
 
 def test_p3_requires_known_matching_observation_cohort():

@@ -1,7 +1,7 @@
 """DI5 development core: exact-plan admission, CPU config checks, manifest-last publication.
 
 No launch path. A geometry-only DI4 result may be inspected/materialized in scratch,
-but cannot be published as an executable experiment.
+but is published only when every arm is admitted and passes a CPU mesh dry-run.
 """
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -10,6 +10,8 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
+import sys
 import tempfile
 import uuid
 
@@ -78,7 +80,7 @@ def _admit(root, snap, key, plan):
             raise C.DIError("stale_plan", "server regenerated a different plan")
         return obs, fresh
     except C.DIError as exc:
-        if exc.code == "stale_plan":
+        if exc.code in ("stale_plan", "authority_not_computed"):
             raise
         raise C.DIError("stale_plan", f"current authority cannot reproduce the plan: {exc}") from exc
     except (KeyError, TypeError, ValueError) as exc:
@@ -287,6 +289,36 @@ def _publish(root, d):
         staging.rmdir()
 
 
+def _mesh_dry_run(root, d):
+    """``run --dry-run`` for every arm, from the exact bytes to be saved. No solver, no job.
+
+    A child process per arm: gmsh needs a main thread and the GUI serves requests from workers.
+    """
+    from .launchpad import DRAFT_DIR
+    package_root = str(Path(__file__).resolve().parents[2])
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, (package_root, os.environ.get("PYTHONPATH")))),
+           "PYTHONIOENCODING": "utf-8"}
+    drafts = _within(root, DRAFT_DIR)
+    drafts.mkdir(parents=True, exist_ok=True)
+    results = []
+    with tempfile.TemporaryDirectory(prefix="di5-mesh-", dir=drafts) as tmp:
+        for a in d["arms"]:
+            path = Path(tmp)/(a["name"]+".yaml")
+            path.write_bytes(a["yaml"].encode("utf-8"))
+            (Path(tmp)/(a["name"]+".brief.yaml")).write_bytes(a["brief_yaml"].encode("utf-8"))
+            try:
+                done = subprocess.run([sys.executable, "-m", "hornlab_search.cli", "run", "--config", str(path), "--dry-run"],
+                                      cwd=root, env=env, capture_output=True, text=True,
+                                      encoding="utf-8", errors="replace", timeout=600)
+            except subprocess.TimeoutExpired as exc:
+                raise C.DIError("mesh_failed", f"{a['name']}: mesh dry-run exceeded 10 minutes") from exc
+            lines = [x.strip() for x in (done.stdout+"\n"+done.stderr).splitlines() if x.strip()]
+            if done.returncode != 0:
+                raise C.DIError("mesh_failed", f"{a['name']}: {' | '.join(lines[-2:])[:400]}")
+            results.append({"name": a["name"], "result": next((x for x in lines if x.startswith("dry-run OK")), "ok")})
+    return results
+
+
 def save_experiment(root, snap, key, plan, approve_digest):
     root=Path(root).resolve()
     d=build_experiment(root,snap,key,plan)
@@ -294,8 +326,9 @@ def save_experiment(root, snap, key, plan, approve_digest):
         raise C.DIError("stale_plan","approval digest differs from rebuilt arm bytes")
     if not d["ready_to_save"]:
         raise C.DIError("unsupported_route","geometry-only previews are not admitted runnable arms")
+    mesh = _mesh_dry_run(root,d)
     try:
-        return _publish(root,d)
+        return {**_publish(root,d),"mesh_dry_run":mesh}
     except FileExistsError as exc:
         raise C.DIError("stale_plan","experiment output already exists or is incomplete; nothing overwritten") from exc
 

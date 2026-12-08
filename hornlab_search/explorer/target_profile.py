@@ -26,8 +26,8 @@ Design rules taken from the handoff and the adjudication:
   ``system/piston.py`` benchmark (ideal rigid piston in an infinite baffle; explicitly not a
   driver measurement).
 
-The production objective, GUI, query and launchpad are deliberately untouched; the wiring gap is
-documented in ``docs/evidence/woofer_matched_directivity_2026-12-02/WP2_TARGET_PROFILE.md``.
+The production objective and query are deliberately untouched. Since 2026-12-08 the Launchpad accepts
+a profile as ``brief_override`` for one draft's own brief; the original scope is documented in ``docs/evidence/woofer_matched_directivity_2026-12-02/WP2_TARGET_PROFILE.md``.
 """
 from __future__ import annotations
 

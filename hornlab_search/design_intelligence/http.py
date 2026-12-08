@@ -5,7 +5,8 @@ The server calls :func:`get` for GET routes (the pinned snapshot is already load
 typed :class:`contracts.DIError` (mapped to HTTP 400 by ``gui/server.py``) or ``FileNotFoundError``
 (404). "Not enough data" is never an error: it is a typed status inside a 200 payload.
 
-Nothing here writes, solves, meshes or launches. Bodies are size-checked and every number must be
+Nothing here solves or launches. Only ``experiment-save`` meshes (CPU dry-run) and writes (configs
+under ``examples/explorer``), after the caller repeats the approval digest. Bodies are size-checked and every number must be
 finite before any service call.
 """
 
@@ -238,6 +239,12 @@ def post(root, parts: list[str], body) -> dict:
         options = _options(raw_goal) if isinstance(raw_goal, dict) else {}
         return service.plan(snap, root, obs, goal, inv, doses=doses,
                             include_remesh_arm=include_remesh, options=options)
+    if route == "authority" and len(parts) == 1:
+        if set(payload) != {"gen", "key"} or not all(
+                isinstance(payload[k], str) and payload[k] for k in ("gen", "key")):
+            raise C.DIError("bad_value", "pinned generation and key required")
+        snap = _snapshot(root, payload)
+        return service.compute_authority(snap, root, refs.observation_ref(snap, payload["key"]))
     if route == "experiment-check" and len(parts) == 1:
         if set(payload) != {"gen","key","plan"} or not isinstance(payload["plan"],dict):
             raise C.DIError("bad_value","pinned generation, key and complete plan required")
@@ -248,6 +255,16 @@ def post(root, parts: list[str], body) -> dict:
         result = launchpad.build_experiment(root,snap,payload["key"],payload["plan"])
         # These are CPU-checked scratch drafts, not permission to publish or run.
         return result
+    if route == "experiment-save" and len(parts) == 1:
+        if set(payload) != {"gen", "key", "plan", "approve_digest"} or not isinstance(payload["plan"], dict):
+            raise C.DIError("bad_value", "pinned generation, key, complete plan and approval digest required")
+        if not all(isinstance(payload[k], str) and payload[k] for k in ("gen", "key", "approve_digest")):
+            raise C.DIError("bad_value", "pinned generation, key and approval digest required")
+        snap = _snapshot(root, payload)
+        from ..explorer import launchpad
+        # Writes config files under examples/explorer only. Nothing is queued or launched.
+        return launchpad.save_experiment(root, snap, payload["key"], payload["plan"],
+                                         payload["approve_digest"])
     if route in ("preview", "preview-options") and len(parts) == 1:
         allowed = {"gen", "key"} | ({"op", "dose"} if route == "preview" else set())
         if set(payload) - allowed:

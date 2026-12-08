@@ -1124,6 +1124,17 @@ function nextHtml(o, L) {
   </section>`;
 }
 
+export function briefOverrideDiffHtml(d) {
+  if (d.brief_override_error)
+    return `<h4 style="margin:.6em 0 .1em">Target profile</h4><p style="color:var(--warn)">Not applied: ${esc(d.brief_override_error.reason)}</p>`;
+  if (!d.brief_override_diff) return "";
+  const show = v => v == null ? "not set" : typeof v === "object" ? JSON.stringify(v) : String(v);
+  return `<h4 style="margin:.6em 0 .1em">Target profile: what changes in this setup's brief</h4>
+    <table class="di-tbl"><thead><tr><th>field</th><th>now</th><th>new</th></tr></thead><tbody>${(d.brief_override_diff.changes || []).map(c =>
+      `<tr><td>${esc(c.field)}</td><td><code>${esc(show(c.old))}</code></td><td><code>${esc(show(c.new))}</code></td></tr>`).join("")}</tbody></table>
+    <p class="ex-help">Scores under the new target are not comparable with the original run's scores.</p>`;
+}
+
 function wireNext(host, o, L, q) {
   const box = host.querySelector("#hp-action");
   const launchBlock = (container, kind, args, label) => {
@@ -1164,19 +1175,23 @@ function wireNext(host, o, L, q) {
         `<option value="${v}"${v === "120" ? " selected" : ""}>${t}</option>`).join("")}</select></label>
       <details><summary class="ex-help">advanced</summary>
         <label>Step size (CMA sigma0, share of each range) <input type="number" step="0.01" min="0.01" max="0.5" value="0.15" data-sigma></label>
-        <label>Apply the standard size rules if the old brief predates them <input type="checkbox" checked data-size></label></details>
+        <label>Apply the standard size rules if the old brief predates them <input type="checkbox" checked data-size></label>
+        <label>Target profile (optional JSON, hornlab-woofer-target-v1) <input type="file" accept=".json" data-profile></label>
+        <span class="ex-help" data-profile-status role="status"></span></details>
       <p><button class="btn" data-prep><b>Prepare and check</b></button> <span class="muted">CPU only, about a second.</span></p>
       <div data-out></div></div>`;
     const card = box.querySelector(".card");
-    let draft = null;
+    let draft = null, profile = null, profileSeq = 0;
     const settings = () => ({key: o.key, gen: q.get("gen"), goal, policy: card.querySelector("[data-policy]")?.value || "turbo",
       range_frac: +card.querySelector("[data-range]").value,
       budget: +card.querySelector("[data-budget]").value, sigma0: +card.querySelector("[data-sigma]").value,
-      apply_size_policy: card.querySelector("[data-size]").checked});
+      apply_size_policy: card.querySelector("[data-size]").checked,
+      ...(profile ? {brief_override: profile} : {})});
     const out = card.querySelector("[data-out]");
     const render = d => {
       draft = d;
       out.innerHTML = `<h4 style="margin:.6em 0 .1em">2 · Checks</h4>${checksHtml(d)}
+        ${briefOverrideDiffHtml(d)}
         ${d.params.some(r => r.seed != null && r.lo != null) ? `<h4 style="margin:.6em 0 .1em">3 · Shape knobs</h4>${paramTableHtml(d)}
         <p><button class="btn" data-recheck>Re-check with my edits</button></p>` : ""}
         <details><summary class="ex-help">the new setup file (${esc(d.name)})</summary><pre style="max-height:260px;overflow:auto">${esc(d.yaml)}</pre></details>
@@ -1189,7 +1204,8 @@ function wireNext(host, o, L, q) {
         ev.target.disabled = true;
         const slot = out.querySelector("[data-saved]");
         try {
-          const s = await post("/api/explorer/save-draft", {...settings(), bounds: readOverrides(out, d)});
+          const s = await post("/api/explorer/save-draft", {...settings(), bounds: readOverrides(out, d),
+            ...(profile ? {draft_sha256: draft.yaml_sha256} : {})});
           slot.innerHTML = `<p>✅ Saved <code>${esc(s.saved)}</code> with its lineage note <code>${esc(s.lineage)}</code>. It also appears on the Launch page.</p>`;
           if (goal === "bayes") {
             const st = document.createElement("div"); slot.appendChild(st);
@@ -1211,10 +1227,31 @@ function wireNext(host, o, L, q) {
     };
     const run = async (extra = {}) => {
       out.innerHTML = `<p class="muted">Preparing…</p>`;
-      try { render(await post("/api/explorer/draft", {...settings(), ...extra})); }
+      const request = profileSeq;   // a profile chosen while this runs makes its draft stale
+      try {
+        const d = await post("/api/explorer/draft", {...settings(), ...extra});
+        if (request === profileSeq) render(d);
+      }
       catch (e) { out.innerHTML = `<p style="color:var(--warn)">Cannot prepare: ${esc(e.message)}</p>`; }
     };
     card.querySelector("[data-prep]").addEventListener("click", () => run());
+    card.querySelector("[data-profile]").addEventListener("change", async ev => {
+      const request = ++profileSeq, file = ev.target.files[0], status = card.querySelector("[data-profile-status]");
+      const prep = card.querySelector("[data-prep]");
+      profile = null; draft = null; out.innerHTML = ""; status.textContent = "";
+      if (!file) { prep.disabled = false; return; }
+      prep.disabled = true;
+      try {
+        const data = JSON.parse(await file.text());
+        if (request !== profileSeq) return;
+        if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("not a JSON object");
+        profile = data; prep.disabled = false;
+        status.textContent = `${file.name} will be applied. Prepare to see what changes.`;
+      } catch (e) {
+        if (request !== profileSeq) return;
+        status.textContent = `${file.name} cannot be used: ${e.message}. Choose another file, or clear it.`;
+      }
+    });
   };
   for (const [id, g] of [["#hp-refine", "refine"], ["#hp-explore", "explore"], ["#hp-bayes", "bayes"]])
     host.querySelector(id)?.addEventListener("click", () => openWizard(g));

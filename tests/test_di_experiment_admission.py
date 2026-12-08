@@ -84,7 +84,7 @@ def test_public_check_preserves_control_and_held_config(admission):
     result = admission.check(plan)
     assert result["plan_digest"] == plan["plan_digest"]
     assert result["plan"]["approval"]["granted"] is False
-    assert result["ready_to_save"] is False
+    assert result["ready_to_save"] is True
     assert [arm["role"] for arm in result["arms"]] == ["same_route_control", "treatment", "treatment"]
     assert result["arms"][0]["design_hash"] == admission.row["design_hash"]
     assert result["arms"][0]["params_change"] == {}
@@ -142,3 +142,83 @@ def test_public_check_rejects_rehashed_parent_goal_and_operator_changes(admissio
         admission.check(plan)
     assert changed_parent.value.code == "stale_plan"
     assert not (admission.root / "examples/explorer").exists()
+
+
+def _save(admission, plan, digest):
+    return http.post(admission.root, ["experiment-save"], {
+        "gen": admission.snap.generation, "key": admission.row["key"], "plan": plan,
+        "approve_digest": digest})
+
+
+def test_public_save_meshes_the_exact_arms_before_publishing(admission, monkeypatch):
+    plan = admission.plan([-4.0, 4.0])
+    checked = admission.check(plan)
+    seen, published = [], []
+
+    def run(argv, **kwargs):
+        config = Path(argv[argv.index("--config") + 1])
+        assert argv[-1] == "--dry-run" and "run" in argv
+        seen.append(config.read_bytes().decode("utf-8"))
+        assert load_config(config).name == config.stem
+        return SimpleNamespace(returncode=0, stdout="dry-run OK: no solver was launched", stderr="")
+
+    monkeypatch.setattr(experiment_setup.subprocess, "run", run)
+    monkeypatch.setattr(experiment_setup, "_publish",
+                        lambda _root, d: published.append(d) or {"manifest": "m", "files": []})
+    with pytest.raises(C.DIError, match="approval digest"):
+        _save(admission, plan, "wrong")
+    assert not seen and not published
+    result = _save(admission, plan, checked["approval_digest"])
+    assert seen == [a["yaml"] for a in checked["arms"]]
+    assert len(published) == 1 and len(result["mesh_dry_run"]) == 3
+
+
+def test_public_save_refuses_a_failed_mesh_and_a_warned_arm(admission, monkeypatch):
+    plan = admission.plan([4.0])
+    digest = admission.check(plan)["approval_digest"]
+    monkeypatch.setattr(experiment_setup.subprocess, "run", lambda *_a, **_k: SimpleNamespace(
+        returncode=1, stdout="dry-run FAILED: seed cannot be meshed", stderr=""))
+    with pytest.raises(C.DIError, match="cannot be meshed") as refused:
+        _save(admission, plan, digest)
+    assert refused.value.code == "mesh_failed"
+
+    real = experiment_setup.GP.preview
+
+    def warned(*args):
+        out = real(*args)
+        return out if args[-1] == 0 else {**out, "warnings": ["upstream_change_for_local_operator"]}
+
+    monkeypatch.setattr(experiment_setup.GP, "preview", warned)
+    monkeypatch.setattr(experiment_setup.subprocess, "run", lambda *_a, **_k: pytest.fail("meshed a preview-only arm"))
+    checked = admission.check(plan)
+    assert checked["ready_to_save"] is False
+    with pytest.raises(C.DIError, match="not admitted runnable"):
+        _save(admission, plan, checked["approval_digest"])
+
+
+def test_plan_without_knob_doses_is_a_typed_refusal(admission, monkeypatch):
+    plan = admission.plan([4.0])
+    report = service.improve(admission.snap, admission.root, plan["parent"], plan["goal"])
+    monkeypatch.setattr(service, "improve", lambda *_a, **_k: {
+        **report, "investigations": {"items": []},
+        "authority": {"status": "not_computed", "needed": True}})
+    for attempt in (lambda: admission.plan([4.0]), lambda: admission.check(plan)):
+        with pytest.raises(C.DIError, match="compute them") as refused:
+            attempt()
+        assert refused.value.code == "authority_not_computed"
+
+
+def test_authority_route_computes_only_for_a_pinned_horn(admission, monkeypatch):
+    from hornlab_search.design_intelligence import operators
+    calls = []
+    monkeypatch.setattr(operators, "compute_authority",
+                        lambda *_a: calls.append(1) or {"knobs": {"L_mm": {"status": "active"}}})
+    body = {"gen": admission.snap.generation, "key": admission.row["key"]}
+    for bad in ({"key": body["key"]}, {**body, "gen": ""}, {**body, "extra": 1}):
+        with pytest.raises(C.DIError):
+            http.post(admission.root, ["authority"], bad)
+    assert not calls
+    state = http.post(admission.root, ["authority"], body)
+    assert state["status"] == "computed" and state["knobs"] == 1
+    assert http.post(admission.root, ["authority"], body) == state and calls == [1]
+    operators.clear_authority_cache()

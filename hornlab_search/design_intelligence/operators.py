@@ -17,10 +17,10 @@ knob without a positively supported role stays ``unknown`` and can appear only i
 Geometric authority is measured at the parent point with
 ``geometry.sensitivity.jacobian`` (mm surface RMS per FULL knob range) and
 ``feasible_steps``. Thresholds are 02 section 4: ``< 0.05`` inactive, ``< 1.0`` weak, else
-active. It is a geometric statement, not acoustic sensitivity. D-11: the
-``authority``+``feasibility`` pair costs ~42.5 s cold (V-11), so the companion index computes
-it once per parent and :func:`operators_for` reads that cache; without the cache the status is
-``not_computed`` and nothing expensive runs on a GET.
+active. It is a geometric statement, not acoustic sensitivity. The table
+takes seconds to about a minute per horn, so it is computed only on an explicit request
+(:func:`ensure_authority`) and kept in this process's memory. :func:`operators_for` only reads
+it; without it the status is ``not_computed`` and nothing expensive runs on a GET.
 """
 
 from __future__ import annotations
@@ -33,14 +33,15 @@ from .contracts import DIError, KNOB_ROLES as KNOB_ROLES_VOCAB, KNOB_ROLES_VOCAB
 
 OPERATOR_VERSION = "op-v1"
 AUTHORITY_SCHEMA = "di-authority-v1"
-AUTHORITY_INDEX_SCHEMA = "di-index-authority-v2"
 DOSE_TARGET_RMS_MM = 3.0          # 02 section 4 default dose rule (owner-revisable)
 DOSE_UNIT_MIN = 0.02
 DOSE_UNIT_MAX = 0.25
 SIG_FIGS = 4
 
 _lock = threading.Lock()
-_AUTH: dict[tuple[str, str, str, str | None], dict] = {}
+_compute_lock = threading.Lock()
+_AUTH: dict[tuple[str, str, str], tuple[dict, str, dict]] = {}
+_AUTH_MAX = 64
 _HOST: dict[tuple[str, str, str], dict] = {}
 _HOST_MAX = 256
 
@@ -442,8 +443,8 @@ def _seed_value(space, key: str):
 def compute_authority(space, cfg, x0=None, *, feasible: bool = True) -> dict:
     """One Jacobian (+ feasible steps) at the parent point for every searched knob.
 
-    Expensive by design (V-11: 13.5 s Jacobian, 29 s feasible steps on the pilot); call it
-    from ``index_build`` or DI4, never from a GET.
+    Expensive by design (V-11: 13.5 s Jacobian, 29 s feasible steps on the pilot); never
+    call it from a GET.
     """
     import time
 
@@ -492,34 +493,6 @@ def compute_authority(space, cfg, x0=None, *, feasible: bool = True) -> dict:
             "axis": "surface RMS mm per FULL knob range (geometric, not acoustic)"}
 
 
-def _authority_cache_key(root, generation: str, key: str) -> tuple:
-    import hashlib
-    root = Path(root).resolve()
-    path = root / "runs/explorer/di" / str(generation) / "MANIFEST.json"
-    try:
-        manifest_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-    except OSError:
-        manifest_hash = None
-    return (str(root), str(generation), str(key), manifest_hash)
-
-
-def remember_authority(generation: str, key: str, table: dict, *, root) -> None:
-    cache_key = _authority_cache_key(root, generation, key)
-    with _lock:
-        _AUTH[cache_key] = table
-
-
-def cached_authority(generation: str, key: str, *, root) -> dict | None:
-    cache_key = _authority_cache_key(root, generation, key)
-    with _lock:
-        return _AUTH.get(cache_key)
-
-
-def clear_authority_cache() -> None:
-    with _lock:
-        _AUTH.clear()
-
-
 def _host_source_identity(host: dict) -> dict[Path, str | None]:
     import hashlib
 
@@ -532,86 +505,95 @@ def _host_source_identity(host: dict) -> dict[Path, str | None]:
     return current
 
 
-def authority_identity(host: dict) -> dict:
-    """Bind cached authority to the exact seed configuration and implementation."""
-    import hashlib
-    from .authority_runtime import runtime_identity
-
-    def sha(path):
-        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-    config_inputs = host["_config_inputs"]
-    if not config_inputs or config_inputs != _host_source_identity(host):
-        raise ValueError("configuration inputs changed since the authority host was loaded")
-    # Hash all Python sources in the package, including dirty files. The Jacobian can
-    # reach family generators and record/edit helpers indirectly; a narrow list is unsafe.
-    package = Path(__file__).resolve().parents[1]
-    code = hashlib.sha256()
-    for source in sorted(package.rglob("*.py")):
-        code.update(source.relative_to(package).as_posix().encode("utf-8"))
-        code.update(b"\0")
-        code.update(bytes.fromhex(sha(source)))
-    import importlib.metadata
-    import platform
-    import sys
-    versions = {}
-    for name in ("numpy", "scipy", "PyYAML", "hornlab-waveguide-mesher", "hornlab-beat-bem",
-                 "hornlab-bempp-bem", "hornlab-plots"):
-        try:
-            versions[name] = importlib.metadata.version(name)
-        except importlib.metadata.PackageNotFoundError:
-            versions[name] = None
-    return {"seed_hash": host["seed_hash"],
-            "config_inputs": {path.as_posix(): config_inputs[path] for path in sorted(config_inputs)},
-            "package_sources_sha256": code.hexdigest(), "python": platform.python_version(),
-            "python_executable_sha256": sha(sys.executable), "distribution_versions": versions,
-            "runtime": runtime_identity()}
+def _authority_key(snap, root, host: dict) -> tuple:
+    return (str(Path(root).resolve()), str(snap.generation), str(host["key"]))
 
 
-def indexed_authority(snap, root, host: dict) -> dict | None:
-    """Read only a validated, exact-parent authority artifact; old indexes abstain."""
-    import gzip
-    import json
-    from . import contracts as C
-    target = Path(root).resolve() / "runs/explorer/di" / str(snap.generation)
-    try:
-        manifest = json.loads((target / "MANIFEST.json").read_text(encoding="utf-8"))
-        if manifest.get("generation") != snap.generation or not host.get("seed_gate"):
-            return None
-        digest_payload = json.loads(json.dumps(manifest))
-        digest_payload.get("counts", {}).pop("descriptor_cache", None)
-        if manifest.get("manifest_digest") != C.digest(
-                digest_payload, _extra_exempt=("manifest_digest", "built_utc", "builder_argv", "wall_s", "rss_mb")):
-            return None
-        if manifest.get("snapshot_content_identity") != (snap.meta or {}).get("content_identity"):
-            return None
-        import hashlib
-        if hashlib.sha256(Path(snap.path).read_bytes()).hexdigest() != (manifest.get("inputs") or {}).get("snapshot_sha256"):
-            return None
-        with gzip.open(target / "authority.json.gz", "rt", encoding="utf-8") as f:
-            data = json.load(f)
-        expected = ((manifest.get("inputs") or {}).get("authority") or {}).get("digest")
-        if (not expected or data.get("schema") != AUTHORITY_INDEX_SCHEMA
-                or data.get("generation") != snap.generation or C.digest(data) != expected):
-            return None
-        entry = (data.get("entries") or {}).get(host["key"]) or {}
-        if entry.get("status") != "ok" or entry.get("identity") != authority_identity(host):
-            return None
-        table = entry.get("table") or {}
-        if table.get("schema") != AUTHORITY_SCHEMA or table.get("design_hash") != host["seed_hash"]:
-            return None
-        return table
-    except (OSError, ImportError, ValueError, TypeError, KeyError):
+def remember_authority(snap, root, host: dict, table: dict) -> None:
+    """Keep one table for this process, bound to the config bytes it was computed from."""
+    with _lock:
+        key = _authority_key(snap, root, host)
+        _AUTH.pop(key, None)
+        if len(_AUTH) >= _AUTH_MAX:
+            _AUTH.pop(next(iter(_AUTH)))
+        _AUTH[key] = (dict(host["_config_inputs"]), host["seed_hash"], table)
+
+
+def cached_authority(snap, root, host: dict) -> dict | None:
+    """The computed table for this exact host, or None. Never computes."""
+    with _lock:
+        hit = _AUTH.get(_authority_key(snap, root, host))
+    if hit is None or hit[0] != host.get("_config_inputs") or hit[1] != host.get("seed_hash"):
         return None
+    return hit[2]
+
+
+def clear_authority_cache() -> None:
+    with _lock:
+        _AUTH.clear()
+
+
+def authority_digest(table: dict) -> str:
+    """Content identity of a table; the wall-clock timings are not part of it."""
+    from . import contracts as C
+    return C.digest({k: v for k, v in table.items() if k != "timings_s"})
+
+
+def authority_refusal(host: dict) -> str | None:
+    """Why this horn can never get a table, or None when it can."""
+    if not host.get("ok"):
+        return str(host.get("reason") or host.get("status"))
+    if not host.get("seed_gate"):
+        return "parent_seed_mismatch"
+    if not host.get("record_ok"):
+        return str(host.get("record_reason") or "record_unavailable")
+    return None
+
+
+def authority_state(snap, root, obs_ref: dict) -> dict:
+    """``computed`` / ``not_computed`` / ``refused`` for one horn. Never computes."""
+    host = _host(snap, root, obs_ref)
+    reason = authority_refusal(host)
+    if reason is not None:
+        return {"status": "refused", "reason": reason}
+    table = cached_authority(snap, root, host)
+    if table is None:
+        return {"status": "not_computed"}
+    return {"status": "computed", "digest": authority_digest(table), "knobs": len(table["knobs"])}
+
+
+def ensure_authority(snap, root, obs_ref: dict) -> dict:
+    """Compute this horn's table on an explicit request and keep it in memory.
+
+    One computation runs at a time, so a second click waits and then reads the first result.
+    """
+    with _compute_lock:
+        host = _host(snap, root, obs_ref)
+        reason = authority_refusal(host)
+        if reason is not None:
+            return {"status": "refused", "reason": reason}
+        if cached_authority(snap, root, host) is None:
+            try:
+                table = compute_authority(host["space"], host["cfg"])
+            except Exception as exc:  # noqa: BLE001 - a refused parent is typed, not a crash
+                return {"status": "refused", "reason": f"{type(exc).__name__}: {str(exc)[:240]}"}
+            try:
+                changed = _host_source_identity(host) != host["_config_inputs"]
+            except OSError:
+                changed = True
+            if changed:
+                raise DIError("inputs_changed", "the run's config changed while knob doses were "
+                                                "being computed; compute them again")
+            remember_authority(snap, root, host, table)
+    return authority_state(snap, root, obs_ref)
 
 
 def authority(snap, root, obs_ref: dict, operator_id: str) -> dict:
     """Geometric authority of one operator at the parent point (02 section 4).
 
-    ``knob:<param>`` uses the cached index table when present; otherwise it computes the
-    Jacobian now (offline/DI4 path, ~13.5 s). ``edit:``/``xfam:``/``s8:`` return
-    ``not_computed`` with the reason.
+    ``knob:<param>`` reads the in-memory table, computing it when absent (offline path, up to
+    about a minute). ``edit:``/``xfam:``/``s8:`` return ``not_computed`` with the reason.
     """
-    key = str((obs_ref or {}).get("key") or "")
     if operator_id.startswith("edit:"):
         return {"status": "not_computed", "evaluated_at": "not_applicable",
                 "reason": "record-space edit: geometric authority is established by the DI4 "
@@ -622,21 +604,12 @@ def authority(snap, root, obs_ref: dict, operator_id: str) -> dict:
     if not operator_id.startswith("knob:"):
         raise DIError("unknown_operator", f"not a registered operator id: {operator_id!r}")
     knob = operator_id[len("knob:"):]
-    table = cached_authority(snap.generation, key, root=root)
+    state = ensure_authority(snap, root, obs_ref)
+    if state["status"] != "computed":
+        return {**state, "evaluated_at": "parent"}
+    table = cached_authority(snap, root, _host(snap, root, obs_ref))
     if table is None:
-        host = _host(snap, root, obs_ref)
-        if not host["ok"]:
-            return {"status": "not_computed", "evaluated_at": "parent",
-                    "reason": host.get("reason") or host.get("status")}
-        if not host.get("seed_gate"):
-            return {"status": "refused", "evaluated_at": "parent",
-                    "reason": "parent_seed_mismatch"}
-        try:
-            table = compute_authority(host["space"], host["cfg"])
-        except Exception as exc:  # noqa: BLE001 - a refused parent is typed, not a crash
-            return {"status": "refused", "evaluated_at": "parent",
-                    "reason": f"{type(exc).__name__}: {str(exc)[:240]}"}
-        remember_authority(snap.generation, key, table, root=root)
+        raise DIError("inputs_changed", "the run's config changed; compute knob doses again")
     entry = (table.get("knobs") or {}).get(knob)
     if entry is None:
         return {"status": "not_computed", "evaluated_at": "parent",
@@ -652,14 +625,19 @@ def authority(snap, root, obs_ref: dict, operator_id: str) -> dict:
 # --------------------------------------------------------------------------- dose rule
 
 def _sig4(v: float) -> float:
-    return float(f"{v:.{SIG_FIGS}g}")
+    """Four significant figures, rounded toward zero so a dose never leaves its limit."""
+    out = float(f"{v:.{SIG_FIGS}g}")
+    if abs(out) > abs(v):
+        step = 10.0 ** (math.floor(math.log10(abs(v))) - SIG_FIGS + 1)
+        out = float(f"{math.copysign(abs(out) - step, v):.{SIG_FIGS}g}")
+    return out
 
 
 def _dose_pair(space, x0, index: int, knob: str, authority_entry: dict | None) -> dict:
     """Two-sided doses in knob units per 02 section 4 (target 3 mm RMS wall displacement)."""
     out = {"doses": None, "dose_basis": None, "dose_unit": None, "reasons": []}
     if not authority_entry:
-        out["reasons"].append("authority not in the companion index (not_computed)")
+        out["reasons"].append("knob doses not computed yet")
         return out
     status = authority_entry.get("status")
     if status in ("inactive", "refused", "not_computed"):
@@ -720,10 +698,7 @@ def catalog_for(snap, root, obs_ref: dict, roles: list[str] | None = None) -> di
     space, cfg, row = host["space"], host["cfg"], host["row"]
     from ..geometry import sensitivity
     x0 = sensitivity.seed_unit(space)
-    table = indexed_authority(snap, root, host)
-    if table is None and not (Path(root).resolve() / "runs/explorer/di" /
-                              str(snap.generation) / "MANIFEST.json").is_file():
-        table = cached_authority(snap.generation, host["key"], root=root)
+    table = cached_authority(snap, root, host)
     auth_knobs = (table or {}).get("knobs") or {}
     family = host["family"]
     items, omitted = [], []
@@ -738,12 +713,18 @@ def catalog_for(snap, root, obs_ref: dict, roles: list[str] | None = None) -> di
         source_span = None if bound is None else [_fin(bound.lo), _fin(bound.hi)]
         entry = auth_knobs.get(knob)
         auth = ({"status": "not_computed", "rms_mm_per_unit": None, "evaluated_at": "parent",
-                 "reason": "authority not in the companion index"}
+                 "reason": "knob doses not computed yet"}
                 if entry is None else
                 {"status": entry["status"], "rms_mm_per_unit": entry.get("rms_mm_per_unit"),
                  "max_mm_per_unit": entry.get("max_mm_per_unit"),
                  "failed": entry.get("reason"), "evaluated_at": "parent"})
         dose = _dose_pair(space, x0, i, knob, entry)
+        if dose["doses"] and _fin(parent_value) is not None and any(
+                (meta["hard_lo"] is not None and parent_value + d < meta["hard_lo"])
+                or (meta["hard_hi"] is not None and parent_value + d > meta["hard_hi"])
+                for d in dose["doses"]):
+            dose.update(doses=None, dose_basis=None)
+            dose["reasons"].append("suggested dose leaves the documented hard limits: no dose")
         route = "exact_parent_refine" if host["seed_gate"] else "not_supported"
         feasibility = {
             "route": route,
@@ -813,5 +794,6 @@ def operators_for(snap, root, obs_ref: dict, roles: list[str]) -> list[dict]:
 
 __all__ = ["OPERATOR_VERSION", "AUTHORITY_SCHEMA", "DOSE_TARGET_RMS_MM", "KNOB_ROLES",
            "ROLE_EVIDENCE", "EDIT_OPERATORS", "role_for", "role_evidence", "knob_meta",
-           "compute_authority", "remember_authority", "cached_authority",
+           "compute_authority", "ensure_authority", "authority_state", "authority_digest",
+           "remember_authority", "cached_authority",
            "clear_authority_cache", "clear_host_cache", "authority", "catalog_for", "operators_for"]

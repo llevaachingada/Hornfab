@@ -118,7 +118,7 @@ def capabilities(root, snap) -> dict:
         "rulebook": C.RULEBOOK_VERSION,
         "goals": ["historical", "selection", "explicit"],
         "rules": list(RULES),
-        "routes": {"exact_parent_refine": True, "changed_child_run": False,
+        "routes": {"exact_parent_refine": True, "changed_child_run": True,
                    "changed_child_preview_only": True, "s8_hybrid_card": False},
         "index": index,
         "research_index": {**research_status(root), "retrieval": dict(RETRIEVAL)},
@@ -167,8 +167,18 @@ def improve(snap, root, obs_ref: dict, goal: dict, *, options: dict | None = Non
                          precedents_fn=summary)
     payload = {"goal": goal, "diagnosis": diag, "investigations": inv,
                "geometry_capability": _geometry_capability(index, snap, obs_ref),
+               "authority": _authority(snap, root, obs_ref, inv),
                "experiment_setup_check": True}
     return payload
+
+
+def _authority(snap, root, obs_ref: dict, inv: dict) -> dict:
+    """Knob-dose state for the GUI. ``needed``: computing could turn an omitted knob into a plan."""
+    from . import operators
+
+    state = operators.authority_state(snap, root, obs_ref)
+    return {**state, "needed": state["status"] == "not_computed" and any(
+        str(o.get("operator")).startswith("knob:") for o in inv.get("omitted") or [])}
 
 
 def _geometry_capability(index, snap, obs_ref: dict) -> dict:
@@ -251,9 +261,26 @@ def plan(snap, root, obs_ref: dict, goal: dict, inv: str, *, doses=None,
     from .plan import build_plan
 
     payload = improve(snap, root, obs_ref, goal, options=options)
-    item = _investigation_by_id(payload["investigations"], inv)
+    try:
+        item = _investigation_by_id(payload["investigations"], inv)
+    except C.DIError:
+        # Knob investigations exist only while this process holds the horn's table.
+        if (payload.get("authority") or {}).get("needed"):
+            raise C.DIError("authority_not_computed",
+                            "knob doses are not computed for this horn in this GUI session; "
+                            "compute them, then make the plan again") from None
+        raise
     return build_plan(snap, root, payload["diagnosis"], item, doses=doses,
                       include_remesh_arm=include_remesh_arm)
+
+
+# --------------------------------------------------------------------------- knob authority
+
+def compute_authority(snap, root, obs_ref: dict) -> dict:
+    """Compute one horn's knob doses in memory (explicit POST only; writes nothing)."""
+    from . import operators
+
+    return operators.ensure_authority(snap, root, obs_ref)
 
 
 # --------------------------------------------------------------------------- DI4 preview

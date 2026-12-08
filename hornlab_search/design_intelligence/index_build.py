@@ -454,7 +454,7 @@ def _p3_neighbours(descriptors: dict[str, dict], cohorts: dict[str, dict],
 # --------------------------------------------------------------------------- build
 
 def build(root, generation: str, *, families=None, replace: bool = False, workers: int = 4,
-          manifests=None, runs=None, keys=None, authority_keys=None) -> dict:
+          manifests=None, runs=None, keys=None) -> dict:
     """Build (or rebuild with ``replace``) the companion index for one generation.
 
     Scope: ``runs`` and/or ``keys`` bound the pass to those run directories and exact
@@ -484,8 +484,6 @@ def build(root, generation: str, *, families=None, replace: bool = False, worker
         from ..explorer import query as Q
         snap = Q.load_snapshot(root, generation=generation)
         bounded = bool(runs) or bool(keys)
-        if authority_keys and not bounded:
-            raise C.DIError("bad_value", "authority computation requires explicit runs or keys scope")
         if bounded:
             scope, pilots = set(), []
         else:
@@ -541,33 +539,6 @@ def build(root, generation: str, *, families=None, replace: bool = False, worker
                 cache_hits += int(was_cached)
                 computed += int(not was_cached)
         counts_desc = Counter(entry.get("status") for entry in desc.values())
-
-        # Geometric authority is deliberately bounded to explicitly named observations.
-        # Never infer it for a whole run/family or compute it on an HTTP request.
-        authority_entries = {}
-        for key in dict.fromkeys(authority_keys or []):
-            if key not in scope_keys:
-                raise C.DIError("bad_value", f"authority key outside index scope: {key}")
-            host = O._host_uncached(snap, root, {"key": key})
-            if not host.get("ok"):
-                authority_entries[key] = {"status": "refused", "reason": host.get("reason")}
-            elif not host.get("seed_gate"):
-                authority_entries[key] = {"status": "refused", "reason": "parent_seed_mismatch"}
-            elif not host.get("record_ok"):
-                authority_entries[key] = {"status": "refused",
-                                          "reason": host.get("record_reason") or "record_unavailable"}
-            else:
-                try:
-                    identity = O.authority_identity(host)
-                    table = O.compute_authority(host["space"], host["cfg"])
-                    if O.authority_identity(host) != identity:
-                        raise ValueError("authority inputs changed during computation")
-                    authority_entries[key] = {"status": "ok", "identity": identity, "table": table}
-                except Exception as exc:
-                    authority_entries[key] = {"status": "refused", "reason":
-                                              f"{type(exc).__name__}: {str(exc)[:200]}"}
-        authority_data = {"schema": O.AUTHORITY_INDEX_SCHEMA, "generation": generation,
-                          "entries": authority_entries}
 
         # 3. P2 mining from the same host resolution (unit coordinates)
         p2_rows: list[dict] = []
@@ -656,7 +627,6 @@ def build(root, generation: str, *, families=None, replace: bool = False, worker
                                "status": m.get("status") or "ok",
                                "reason": m.get("reason")} for m in manifest_inputs],
                 "descriptor_cache": {"path": CACHE_NAME, "entries": len(cache_entries)},
-                "authority": {"digest": C.digest(authority_data), "keys": list(authority_entries)},
                 "scope": scope_info,
             },
             "code": {
@@ -703,7 +673,6 @@ def build(root, generation: str, *, families=None, replace: bool = False, worker
         _write_gz_json(tmp / "descriptors.json.gz",
                        {"schema": "di-index-descriptors-v1", "descriptors": desc,
                         "cohorts": cohorts, "p3": p3})
-        _write_gz_json(tmp / "authority.json.gz", authority_data)
         _write_json(tmp / "census.json", index.census)
         _write_json(tmp / "MANIFEST.json", manifest)
         _fsync_dir(tmp)

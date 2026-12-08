@@ -1191,6 +1191,132 @@ def test_lineage_links_a_child_run_back_to_its_parent_horn(lp):
     assert LP.lineage(root, fake, "runs/child-cma/designs/abc") is None
     assert LP.lineage(root, snap, key) is None             # the parent itself has no Explorer lineage
 
+
+# ------------------------------------------------------------------ P4: brief_override (C1)
+
+@pytest.fixture()
+def lp_with_brief(tmp_path):
+    """Like 'lp' but the run config carries an embedded brief (required for brief_override)."""
+    import yaml
+    from hornlab_search.config import load_brief, load_config
+    from hornlab_search.types import Design
+    repo_root = Path(__file__).parents[1]
+    cfg = load_config(repo_root / "examples/osse_baseline.yaml")
+    raw = json.loads(json.dumps(cfg.raw, default=str))
+    searched = [k for k, b in raw["bounds"].items()
+                if b.get("search", True) is not False and b["hi"] > b["lo"]]
+    params = dict(cfg.seed_params)
+    k0 = searched[0]
+    b0 = raw["bounds"][k0]
+    params[k0] = b0["lo"] + 0.3 * (b0["hi"] - b0["lo"])
+    h = Design(str(cfg.family), params).hash()[:12]
+    brief = {k: v for k, v in load_brief(repo_root / "examples/briefs/osse_75x45.yaml").items()
+             if k != "path"}
+    raw["brief"] = brief
+    root = tmp_path
+    _run(root, "runs/rl")
+    (root / "runs/rl/config.yaml").write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+    _design(root, "runs/rl", h, bw_h=[75.0] * 6, bw_v=[50.0] * 6, dims=(300.0, 200.0, 150.0))
+    (root / f"runs/rl/designs/{h}/design.json").write_text(
+        json.dumps({"family": cfg.family, "params": params}))
+    snap = Q.Snapshot(Path(B.build(root, None, Path("runs/explorer"), features=False)["path"]))
+    return root, snap, f"runs/rl/designs/{h}", h, k0, raw, brief
+
+
+def _constant_profile():
+    """A constant-directivity target profile (80x50) suitable for patching the osse_75x45 brief."""
+    from hornlab_search.explorer import target_profile as TP
+    return TP.constant_profile(plateaus_deg={"h": 80.0, "v": 50.0}, band_hz=(700.0, 5500.0))
+
+
+def test_brief_override_diff_included_in_draft_and_save(lp_with_brief):
+    """The diff is returned from build_draft, the patched brief is written at save time."""
+    from hornlab_search.explorer import launchpad as LP
+    import yaml
+    root, snap, key, h, k0, raw, brief = lp_with_brief
+    profile = _constant_profile()
+    d = LP.build_draft(root, snap, key, brief_override=profile)
+    assert d["ok"], d["checks"]
+    assert d["brief_override_error"] is None
+    assert isinstance(d["brief_override_diff"], dict)
+    # Coverage profile changed; score-identity keys untouched
+    diff = d["brief_override_diff"]
+    assert "coverage_profile" in diff["changed_target"]
+    # The patched brief is embedded: load the yaml and check the coverage_profile is present
+    embedded = yaml.safe_load(d["yaml"]).get("brief") or {}
+    assert "coverage_profile" in (embedded.get("target") or {})
+    # Save it
+    s = LP.save_draft(root, snap, key, brief_override=profile)
+    assert s["saved"].startswith("examples/explorer/")
+    # What was saved matches what was shown (yaml_sha256 invariant)
+    cfg_path = root / s["saved"]
+    import hashlib
+    assert hashlib.sha256(cfg_path.read_bytes()).hexdigest() == s["yaml_sha256"]
+    # The saved file, loaded the way a search loads it, scores the NEW target, not the old one
+    from hornlab_search.config import load_config
+    saved = load_config(cfg_path)
+    assert saved.target_raw["coverage_h_deg"] == 80.0 and saved.target_raw["coverage_v_deg"] == 50.0
+    assert saved.raw["target"] == saved.raw["brief"]["target"]
+    assert saved.raw["target"]["coverage_profile"] and saved.raw["weights"] == raw["weights"]
+    assert {"target.coverage_profile", "target.f0_hz"} <= {c["field"] for c in diff["changes"]}
+    assert all(c["old"] != c["new"] for c in diff["changes"])
+    # The source run's own config is untouched
+    assert yaml.safe_load((root / "runs/rl/config.yaml").read_text(encoding="utf-8"))["brief"] == brief
+    # The diff is preserved in the saved response
+    assert s["brief_override_diff"] == d["brief_override_diff"]
+
+
+def test_brief_override_unsupported_mapping_reported_not_silently_dropped(lp_with_brief):
+    """An unsupported mapping (main_lobe width_basis) produces a visible error, not a silent drop."""
+    from hornlab_search.explorer import launchpad as LP, target_profile as TP
+    root, snap, key, h, k0, raw, brief = lp_with_brief
+    profile = _constant_profile()
+    profile["width_basis"] = "main_lobe"      # not expressible in the brief contract
+    d = LP.build_draft(root, snap, key, brief_override=profile)
+    assert d["ok"] is False
+    assert d["brief_override_error"] is not None
+    assert d["brief_override_error"]["kind"] in ("unsupported_mapping", "profile_error")
+    assert "main_lobe" in d["brief_override_error"]["reason"]
+    # Checks carry the visible reason
+    bo_check = next((c for c in d["checks"] if c["id"] == "brief_override"), None)
+    assert bo_check is not None and bo_check["ok"] is False
+    assert "main_lobe" in bo_check["message"]
+    # The brief in the draft yaml is UNCHANGED (not silently patched)
+    import yaml
+    embedded = yaml.safe_load(d["yaml"]).get("brief") or {}
+    assert "coverage_profile" not in (embedded.get("target") or {}), (
+        "unsupported mapping must leave the embedded brief unchanged")
+
+
+def test_draft_without_brief_override_is_unchanged(lp):
+    """With no brief_override, brief_override_diff and brief_override_error are both None."""
+    from hornlab_search.explorer import launchpad as LP
+    root, snap, key, h, k0, raw = lp
+    d = LP.build_draft(root, snap, key)
+    assert d["brief_override_diff"] is None
+    assert d["brief_override_error"] is None
+    assert d["ok"], d["checks"]
+    assert all(c["id"] != "brief_override" for c in d["checks"])
+
+
+def test_save_mismatch_refused_with_typed_error(lp_with_brief):
+    """If the draft content changes between build and save, draft_sha256 catches the mismatch."""
+    from hornlab_search.explorer import launchpad as LP
+    root, snap, key, h, k0, raw, brief = lp_with_brief
+    profile = _constant_profile()
+    d = LP.build_draft(root, snap, key, brief_override=profile)
+    assert d["ok"]
+    good_sha = d["yaml_sha256"]
+    # Save with correct sha256 succeeds
+    LP.save_draft(root, snap, key, brief_override=profile, draft_sha256=good_sha)
+    # A second save (would overwrite) fails with LaunchpadError, not mismatch
+    with pytest.raises(LP.LaunchpadError, match="never overwritten"):
+        LP.save_draft(root, snap, key, brief_override=profile, draft_sha256=good_sha)
+    # Save with wrong sha256 is refused with a typed mismatch error BEFORE the overwrite check
+    with pytest.raises(LP.LaunchpadMismatchError, match="changed since it was shown"):
+        LP.save_draft(root, snap, key, brief_override=profile, draft_sha256="a" * 64)
+
+
 # Atlas: independent oracle over the existing public ranking, including all pages
 # on a tiny fixture. Production implementation does not paginate to rank.
 def test_observed_atlas_exact_rank_and_counts(repo):

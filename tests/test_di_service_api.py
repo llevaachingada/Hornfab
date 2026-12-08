@@ -271,7 +271,7 @@ def test_capabilities_payload(repo):
     assert caps["goals"] == ["historical", "selection", "explicit"]
     assert caps["index"]["status"] == "missing"
     assert "build-index" in caps["index"]["build_command"]
-    assert caps["routes"]["changed_child_run"] is False
+    assert caps["routes"]["changed_child_run"] is True
     assert caps["plan_post"] is True and caps["preview_post"] is True
     assert caps["routes"]["changed_child_preview_only"] is True
     assert caps["research_index"]["status"] in ("ok", "missing", "stale")

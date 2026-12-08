@@ -114,10 +114,15 @@ def grid_repo(tmp_path_factory):
     space = DesignSpace.from_config(cfg)
     snap = _Snap([_row(key, "runs/r_grid", h)])
     table = O.compute_authority(space, cfg)
-    O.remember_authority(snap.generation, key, table, root=root)
+    O.remember_authority(snap, root, O._host(snap, root, {"key": key}), table)
     yield {"root": root, "snap": snap, "key": key, "hash": h, "cfg": cfg, "space": space,
            "table": table}
     O.clear_authority_cache()
+
+
+def _remember(repo):
+    host = O._host(repo["snap"], repo["root"], {"key": repo["key"]})
+    O.remember_authority(repo["snap"], repo["root"], host, repo["table"])
 
 
 @pytest.fixture(scope="module")
@@ -151,27 +156,27 @@ def test_authority_tracks_ancestor_and_effective_brief_bytes(tmp_path, monkeypat
     ref = {"key": key}
 
     host = O._host(snap, tmp_path, ref)
-    identity = O.authority_identity(host)
+    identity = host["_config_inputs"]
+    O.remember_authority(snap, tmp_path, host, {"knobs": {}})
     shadow = tmp_path / "briefs/brief.yaml"
-    assert identity["config_inputs"][shadow.as_posix()] is None
+    assert identity[shadow] is None
     for path in (cfg_path, base, brief, brief_base):
-        assert identity["config_inputs"][path.as_posix()]
+        assert identity[path]
     for path in (base, brief_base):
         path.write_bytes(path.read_bytes() + b"\n# source bytes changed\n")
-        with pytest.raises(ValueError, match="configuration inputs changed"):
-            O.authority_identity(host)
         host = O._host(snap, tmp_path, ref)
-        changed = O.authority_identity(host)
-        assert changed["config_inputs"][path.as_posix()] != identity["config_inputs"][path.as_posix()]
-        identity = changed
+        assert host["_config_inputs"][path] != identity[path]
+        assert O.cached_authority(snap, tmp_path, host) is None
+        O.remember_authority(snap, tmp_path, host, {"knobs": {}})
+        identity = host["_config_inputs"]
 
     shadow.parent.mkdir()
     shutil.copyfile(brief_base, shadow)
-    with pytest.raises(ValueError, match="configuration inputs changed"):
-        O.authority_identity(host)
-    shifted = O.authority_identity(O._host(snap, tmp_path, ref))
-    assert shifted["config_inputs"][shadow.as_posix()]
-    assert brief.as_posix() not in shifted["config_inputs"]
+    shifted = O._host(snap, tmp_path, ref)
+    assert O.cached_authority(snap, tmp_path, shifted) is None
+    assert shifted["_config_inputs"][shadow]
+    assert brief not in shifted["_config_inputs"]
+    O.clear_authority_cache()
 
 
 def test_authority_tracks_higher_priority_archive_tier_config(tmp_path, monkeypatch):
@@ -190,57 +195,25 @@ def test_authority_tracks_higher_priority_archive_tier_config(tmp_path, monkeypa
     shadow = cfg_path.parent / "screen/config.yaml"
     host = O._host(snap, tmp_path, ref)
     assert host["seed_gate"] and host["cfg_file"] == cfg_path
-    before = O.authority_identity(host)
-    assert before["config_inputs"][shadow.as_posix()] is None
+    before = host["_config_inputs"]
+    O.remember_authority(snap, tmp_path, host, {"knobs": {}})
+    assert before[shadow] is None
 
     shadow.write_bytes(cfg_path.read_bytes())
-    with pytest.raises(ValueError, match="configuration inputs changed"):
-        O.authority_identity(host)
     selected = O._host(snap, tmp_path, ref)
     assert selected["seed_gate"] and selected["cfg_file"] == shadow
-    after = O.authority_identity(selected)
-    assert after["config_inputs"][shadow.as_posix()]
-    assert cfg_path.as_posix() not in after["config_inputs"]
+    assert O.cached_authority(snap, tmp_path, selected) is None
+    after = selected["_config_inputs"]
+    assert after[shadow]
+    assert cfg_path not in after
     assert before != after
 
     shadow.unlink()
     restored = O._host(snap, tmp_path, ref)
     assert restored["seed_gate"] and restored["cfg_file"] == cfg_path
-    assert O.authority_identity(restored) == before
-
-
-def test_indexed_authority_refuses_legacy_schema_with_valid_digests(tmp_path, monkeypatch):
-    import gzip
-    import hashlib
-    from hornlab_search.design_intelligence import contracts as C
-
-    snap = _Snap([])
-    snap.path = tmp_path / "snapshot.json.gz"
-    snap.path.write_bytes(b"pinned snapshot")
-    snap.meta = {"content_identity": "snapshot-identity"}
-    target = tmp_path / "runs/explorer/di" / snap.generation
-    target.mkdir(parents=True)
-    host = {"seed_gate": True, "key": "parent", "seed_hash": "seed"}
-    identity = {"config_inputs": {}}
-    table = {"schema": O.AUTHORITY_SCHEMA, "design_hash": "seed", "knobs": {}}
-    monkeypatch.setattr(O, "authority_identity", lambda _: identity)
-    data = {"generation": snap.generation,
-            "entries": {"parent": {"status": "ok", "identity": identity, "table": table}}}
-
-    def write_authority(schema):
-        data["schema"] = schema
-        with gzip.open(target / "authority.json.gz", "wt", encoding="utf-8") as stream:
-            json.dump(data, stream)
-        manifest = {"generation": snap.generation, "snapshot_content_identity": "snapshot-identity",
-                    "inputs": {"snapshot_sha256": hashlib.sha256(snap.path.read_bytes()).hexdigest(),
-                               "authority": {"digest": C.digest(data)}}}
-        manifest["manifest_digest"] = C.digest(manifest)
-        (target / "MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
-
-    write_authority(O.AUTHORITY_INDEX_SCHEMA)
-    assert O.indexed_authority(snap, tmp_path, host) == table
-    write_authority("di-index-authority-v1")
-    assert O.indexed_authority(snap, tmp_path, host) is None
+    assert restored["_config_inputs"] == before
+    assert O.cached_authority(snap, tmp_path, restored) == {"knobs": {}}
+    O.clear_authority_cache()
 
 
 # --------------------------------------------------------------------------- descriptor tests
@@ -361,7 +334,7 @@ def test_inert_knob_is_inactive_and_omitted(grid_repo):
 def test_doses_inside_feasible_steps_and_run_span(grid_repo):
     cat = O.catalog_for(grid_repo["snap"], grid_repo["root"], {"key": grid_repo["key"]}, [])
     space = grid_repo["space"]
-    table = O.cached_authority(grid_repo["snap"].generation, grid_repo["key"], root=grid_repo["root"])
+    table = grid_repo["table"]
     for op in cat["items"]:
         if not op["id"].startswith("knob:") or not op["doses"]:
             continue
@@ -446,7 +419,7 @@ def test_authority_refusal_is_typed(grid_repo, monkeypatch):
     res = OPS.authority(grid_repo["snap"], grid_repo["root"], {"key": grid_repo["key"]},
                         "knob:L_mm")
     assert res["status"] == "refused" and "cad_body" in res["reason"]
-    OPS.remember_authority(grid_repo["snap"].generation, grid_repo["key"], grid_repo["table"], root=grid_repo["root"])
+    _remember(grid_repo)
 
 
 def test_refused_record_is_typed_with_the_reason_code(grid_repo, monkeypatch):
@@ -463,16 +436,82 @@ def test_refused_record_is_typed_with_the_reason_code(grid_repo, monkeypatch):
     O.clear_authority_cache()
     fresh = O.catalog_for(grid_repo["snap"], grid_repo["root"], {"key": grid_repo["key"]}, [])
     assert fresh["host"]["authority"] == "not_computed"
-    O.remember_authority(grid_repo["snap"].generation, grid_repo["key"], grid_repo["table"], root=grid_repo["root"])
+    monkeypatch.undo()
     O.clear_host_cache()
+    _remember(grid_repo)
 
 
-def test_authority_memory_cache_isolated_by_root_and_manifest(tmp_path):
-    root1, root2 = tmp_path / "one", tmp_path / "two"
-    O.remember_authority("gen", "key", {"id": 1}, root=root1)
-    assert O.cached_authority("gen", "key", root=root2) is None
-    manifest = root1 / "runs/explorer/di/gen/MANIFEST.json"
-    manifest.parent.mkdir(parents=True)
-    manifest.write_text("{}", encoding="utf-8")
-    assert O.cached_authority("gen", "key", root=root1) is None
+def test_table_is_isolated_by_root_and_horn_and_dropped_on_config_edit(grid_repo, tmp_path):
+    snap, root = grid_repo["snap"], grid_repo["root"]
+    host = O._host(snap, root, {"key": grid_repo["key"]})
+    assert O.cached_authority(snap, root, host) is grid_repo["table"]
+    assert O.cached_authority(snap, tmp_path, host) is None
+    assert O.cached_authority(snap, root, {**host, "key": "other"}) is None
+    assert O.cached_authority(snap, root, {**host, "_config_inputs": {}}) is None
+
+
+def test_reads_never_compute_and_a_double_click_computes_once(grid_repo, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+
+    snap, root, ref = grid_repo["snap"], grid_repo["root"], {"key": grid_repo["key"]}
+    calls, started, release = [], threading.Event(), threading.Event()
+
+    def slow(space, cfg):
+        calls.append(1)
+        started.set()
+        assert release.wait(10)
+        return grid_repo["table"]
+
+    monkeypatch.setattr(O, "compute_authority", slow)
     O.clear_authority_cache()
+    assert O.authority_state(snap, root, ref) == {"status": "not_computed"}
+    assert O.catalog_for(snap, root, ref, [])["host"]["authority"] == "not_computed"
+    assert calls == []
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(O.ensure_authority, snap, root, ref)
+        assert started.wait(10)
+        second = pool.submit(O.ensure_authority, snap, root, ref)
+        release.set()
+        assert first.result(20) == second.result(20)
+    assert calls == [1]
+    state = O.authority_state(snap, root, ref)
+    assert state["status"] == "computed"
+    assert state["digest"] == O.authority_digest({**grid_repo["table"], "timings_s": {"jacobian": 99}})
+
+
+def test_config_edit_during_compute_is_refused(tmp_path, monkeypatch):
+    cfg_path = _write_run_config(tmp_path, "r_grid", EXAMPLES / "typologies" / "grid_ellipse.yaml",
+                                 EXAMPLES / "briefs" / "axi_90x90_1in.yaml")
+    key, h, _ = _design_dir(tmp_path, "r_grid", cfg_path)
+    snap = _Snap([_row(key, "runs/r_grid", h)])
+
+    def edits(space, cfg):
+        cfg_path.write_bytes(cfg_path.read_bytes() + b"\n# edited\n")
+        return {"knobs": {}}
+
+    monkeypatch.setattr(O, "compute_authority", edits)
+    with pytest.raises(O.DIError) as err:
+        O.ensure_authority(snap, tmp_path, {"key": key})
+    assert err.value.code == "inputs_changed"
+    assert O.authority_state(snap, tmp_path, {"key": key}) == {"status": "not_computed"}
+
+
+def test_seed_mismatch_and_record_refusal_never_compute(grid_repo, monkeypatch):
+    monkeypatch.setattr(O, "compute_authority", lambda *_a: pytest.fail("computed a refused horn"))
+    host = O._host(grid_repo["snap"], grid_repo["root"], {"key": grid_repo["key"]})
+    for change, reason in (({"seed_gate": False}, "parent_seed_mismatch"),
+                           ({"record_ok": False, "record_reason": "cad_body"}, "cad_body")):
+        monkeypatch.setattr(O, "_host", lambda *_a, c=change: {**host, **c})
+        assert O.ensure_authority(grid_repo["snap"], grid_repo["root"], {}) == {
+            "status": "refused", "reason": reason}
+
+
+def test_rounded_dose_never_exceeds_its_limit():
+    # pilot 68001408e339 knob k: 0.0275365148 used to round up to 0.02754 and leave the box
+    assert O._sig4(0.0275365148) == 0.02753
+    assert O._sig4(-1.24277461) == -1.242
+    for v in (0.0275365148, 1.2427746, 9.9999999, 1.0, 3.5, 1e-7, 123456.0):
+        for x in (v, -v):
+            got = O._sig4(x)
+            assert abs(got) <= abs(x) and abs(got - x) <= abs(x) * 1.1e-3 and got * x > 0

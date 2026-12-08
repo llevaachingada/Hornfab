@@ -54,6 +54,11 @@ class LaunchpadError(ValueError):
     pass
 
 
+class LaunchpadMismatchError(LaunchpadError):
+    """The draft content changed between the shown draft and the save call."""
+    pass
+
+
 def _source(root: Path, snap, key: str) -> tuple[dict, Path, Path, dict]:
     i = snap.by_key.get(key)
     if i is None:
@@ -121,8 +126,20 @@ def bayes_eligibility(snap, family: str) -> dict:
 
 def build_draft(root: Path, snap, key: str, *, range_frac: float = 0.15, sigma0: float = 0.15,
                 budget: int = 120, bounds: dict | None = None, apply_size_policy: bool = True,
-                goal: str = "refine", policy: str = "turbo") -> dict:
-    """Draft + every check, nothing written outside ``runs/explorer/drafts``."""
+                goal: str = "refine", policy: str = "turbo",
+                brief_override: dict | None = None) -> dict:
+    """Draft + every check, nothing written outside ``runs/explorer/drafts``.
+
+    ``brief_override`` is an optional compiled target profile
+    (``hornlab-woofer-target-v1``) that patches the coverage intent of the
+    embedded brief.  The patched brief is written only into this draft's own
+    copy; the shared brief file and historical run briefs are never modified.
+    The result always includes ``brief_override_diff`` (the field-level diff) and
+    ``brief_override_error`` (a dict with ``kind`` and ``reason`` if the mapping
+    is unsupported, else ``None``).  Unsupported mappings are reported, never
+    silently dropped.  With no override both fields are ``None`` and output is
+    unchanged.
+    """
     if goal not in GOALS:
         raise LaunchpadError(f"goal must be one of {GOALS}")
     if goal == "bayes" and policy not in BAYES_POLICIES:
@@ -229,6 +246,42 @@ def build_draft(root: Path, snap, key: str, *, range_frac: float = 0.15, sigma0:
     if embedded is not None:
         raw["brief_file"] = f"{raw['name']}.brief.yaml"
 
+    # Apply target-profile override if provided (coverage intent only; never the shared brief file).
+    _brief_override_diff: dict | None = None
+    _brief_override_error: dict | None = None
+    if brief_override is not None:
+        from ..explorer import target_profile as _TP
+        _schema = _TP.TARGET_PROFILE_SCHEMA
+        if not isinstance(brief_override, dict) or brief_override.get("schema") != _schema:
+            _got = repr(brief_override.get("schema")) if isinstance(brief_override, dict) else type(brief_override).__name__
+            _brief_override_error = {
+                "kind": "invalid_profile",
+                "reason": f"brief_override must be a {_schema!r} dict (got schema {_got})",
+            }
+        elif embedded is None:
+            _brief_override_error = {
+                "kind": "no_embedded_brief",
+                "reason": "this run has no embedded brief; a target profile can only patch a brief "
+                          "that is already embedded in the run's config snapshot",
+            }
+        else:
+            try:
+                patched = _TP.patch_brief(embedded, brief_override, apply_size_policy=apply_size_policy)
+                _brief_override_diff = _TP.brief_diff(embedded, patched)
+                _brief_override_diff["changes"] = [
+                    {"field": f"{block}.{k}", "old": old.get(k), "new": new.get(k)}
+                    for block in ("target", "envelope")
+                    for old, new in [(embedded.get(block) or {}, patched.get(block) or {})]
+                    for k in sorted(set(old) | set(new)) if old.get(k) != new.get(k)]
+                # load_config replays an embedded brief as is and scores the TOP-LEVEL target,
+                # so the override must change both copies or the search keeps the old target.
+                raw["brief"] = patched
+                raw["target"] = json.loads(json.dumps(patched["target"]))
+            except _TP.MissingBriefKeyError as _exc:
+                _brief_override_error = {"kind": "unsupported_mapping", "reason": str(_exc)}
+            except _TP.TargetProfileError as _exc:
+                _brief_override_error = {"kind": "profile_error", "reason": str(_exc)}
+
     checks: list[dict] = []
 
     def check(cid, ok, msg):
@@ -251,7 +304,8 @@ def build_draft(root: Path, snap, key: str, *, range_frac: float = 0.15, sigma0:
         cfg = _load(raw)
     except Exception as exc:  # noqa: BLE001 - reported as a failed check
         check("loads", False, f"the draft does not load: {type(exc).__name__}: {exc}")
-        return _result(raw, table, checks, notes, o, cfg_path, family, None)
+        return _result(raw, table, checks, notes, o, cfg_path, family, None,
+                       _brief_override_diff, _brief_override_error)
     check("loads", True, "the draft loads with the same loader every search uses")
     size_note = None
     optimizer = policy if goal == "bayes" else None
@@ -298,10 +352,14 @@ def build_draft(root: Path, snap, key: str, *, range_frac: float = 0.15, sigma0:
     if goal == "bayes":
         el = bayes_eligibility(snap, family)
         check("bayes_data", el["ok"], el["note"])
+    if _brief_override_error is not None:
+        check("brief_override", False,
+              f"target profile override: {_brief_override_error['kind']}: {_brief_override_error['reason']}")
     n_search = sum(1 for r in table if r["search"])
     check("searched_knobs", n_search > 0, f"{n_search} knob(s) will be searched" if n_search else
           "no knob is searched; widen at least one range")
-    out = _result(raw, table, checks, notes, o, cfg_path, family, cfg)
+    out = _result(raw, table, checks, notes, o, cfg_path, family, cfg,
+                  _brief_override_diff, _brief_override_error)
     out.update(goal=goal, policy=policy if goal == "bayes" else None)
     return out
 
@@ -326,10 +384,13 @@ def _plain(c: dict) -> str | None:
         return "The horn's brief could not be saved in a form a study can read back exactly."
     if c["id"] == "bayes_data":
         return m
+    if c["id"] == "brief_override":
+        return m   # already plain language from the error dict
     return None
 
 
-def _result(raw, table, checks, notes, o, cfg_path, family, cfg) -> dict:
+def _result(raw, table, checks, notes, o, cfg_path, family, cfg,
+            brief_override_diff=None, brief_override_error=None) -> dict:
     for c in checks:
         c["plain"] = _plain(c)
     text = yaml.safe_dump(raw, sort_keys=False, allow_unicode=True)
@@ -341,13 +402,27 @@ def _result(raw, table, checks, notes, o, cfg_path, family, cfg) -> dict:
             "ok": all(c["ok"] for c in checks), "yaml": text,
             "brief_yaml": yaml.safe_dump(raw["brief"], sort_keys=False, allow_unicode=True)
             if isinstance(raw.get("brief"), dict) else None,
-            "yaml_sha256": hashlib.sha256(text.encode()).hexdigest()}
+            "yaml_sha256": hashlib.sha256(text.encode()).hexdigest(),
+            "brief_override_diff": brief_override_diff,
+            "brief_override_error": brief_override_error}
 
 
-def save_draft(root: Path, snap, key: str, **kw) -> dict:
-    """Re-run the draft and checks, then write the config + lineage sidecar (never overwrite)."""
+def save_draft(root: Path, snap, key: str, *, draft_sha256: str | None = None, **kw) -> dict:
+    """Re-run the draft and checks, then write the config + lineage sidecar (never overwrite).
+
+    ``draft_sha256`` is the ``yaml_sha256`` returned by a prior :func:`build_draft` call.  When
+    provided, the freshly rebuilt draft must produce the same hash; if any input (including
+    ``brief_override``) changed between the draft and this save, a :class:`LaunchpadMismatchError`
+    is raised.  Omit ``draft_sha256`` for the existing save-without-sha256 path (unchanged
+    behaviour).
+    """
     root = Path(root).resolve()
     d = build_draft(root, snap, key, **kw)
+    if draft_sha256 is not None and d["yaml_sha256"] != draft_sha256:
+        raise LaunchpadMismatchError(
+            f"the draft changed since it was shown: the config content differs from what was "
+            f"checked (expected sha256 {draft_sha256[:12]}…, got {d['yaml_sha256'][:12]}…). "
+            "Re-prepare the draft before saving.")
     if not d["ok"]:
         raise LaunchpadError("not saved: " + "; ".join(c["message"] for c in d["checks"] if not c["ok"]))
     out = root / OUT_DIR

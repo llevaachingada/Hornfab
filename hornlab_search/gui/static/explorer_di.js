@@ -256,6 +256,15 @@ export function geometryCapabilityHtml(capability) {
   </section>`;
 }
 
+// Knob doses live in the server's memory, so a restarted GUI asks for them again.
+export function authorityHtml(authority) {
+  if (authority?.status !== "not_computed" || !authority.needed) return "";
+  return `<section class="di-inv" data-di-authority><h3>Knob doses</h3>
+    <p class="di-help">Measure how far each knob moves this horn's wall, so a change can be planned. CPU only, up to about a minute. Nothing is solved or saved.</p>
+    <button type="button" class="btn" data-di-authority-compute>Compute knob doses</button>
+    <p class="di-help" data-di-authority-status role="status"></p></section>`;
+}
+
 function diFindingTitle(f) {
   const b = f?.band_hz;
   const load = f?.measure?.threshold != null ? diTrim(f.measure.threshold, 2) : "the goal's limit";
@@ -698,12 +707,14 @@ export function planEditorHtml(plan, investigation) {
 export function setupCheckHtml(data) {
   const arms = data.arms || [];
   return '<section class="di-inv"><h4>Configuration checks (scratch only)</h4><p class="di-banner">'+
-    esc(data.ready_to_save ? "Checks complete; publishing is not enabled in this build." : "Preview-only route. These configurations cannot be published or run.")+'</p>'+
+    esc(data.ready_to_save ? "Checks complete. These configurations can be saved; saving does not run them." : "Preview-only route. These configurations cannot be published or run.")+'</p>'+
     '<p class="di-help">Approval digest: <span class="di-mono">'+esc(data.approval_digest || "?")+'</span></p>'+
     arms.map(a=>'<details><summary>'+esc(a.role)+' · '+esc(a.name)+' · '+esc(a.design_hash)+'</summary><p>'+
       Object.entries(a.checks || {}).map(([k,v])=>esc(k)+": "+(v===true?"pass":"not passed")).join(" · ")+'</p>'+
       '<p>'+esc((a.warnings || []).join(" · "))+'</p><pre>'+esc(a.yaml || "")+'</pre></details>').join("")+
-    (data.notes || []).map(n=>'<p class="di-help">'+esc(n)+'</p>').join("")+'</section>';
+    (data.notes || []).map(n=>'<p class="di-help">'+esc(n)+'</p>').join("")+
+    (data.ready_to_save ? '<p><button type="button" class="btn" data-di-setup-save="'+esc(data.approval_digest || "")+'">Save experiment configurations</button></p>'+
+      '<p class="di-help" data-di-save-status role="status">Saving first meshes every arm on the CPU, then writes the files under examples/explorer.</p>' : "")+'</section>';
 }
 
 export function planHtml(plan, investigation = null, setupCheck = false) {
@@ -752,7 +763,7 @@ export function planHtml(plan, investigation = null, setupCheck = false) {
     ${planEditorHtml(plan, investigation)}
     ${scratchCheck ? (hasRemesh
       ? '<p class="di-help">To check configurations, explicitly omit the optional remesh-noise arm and recalculate the draft. Its route is not validated; the noise floor remains unknown.</p>'
-      : '<p><button type="button" class="btn" data-di-setup-check>Check experiment configurations</button></p><div data-di-setup-result aria-live="polite"></div><p class="di-help">Scratch checks only. This does not approve, save or run an experiment.</p>') : ""}
+      : '<p><button type="button" class="btn" data-di-setup-check>Check experiment configurations</button></p><div data-di-setup-result aria-live="polite"></div><p class="di-help">The check writes nothing permanent and runs no solver.</p>') : ""}
     <h4>Held constant</h4>
     <p>${(plan.held_constant || []).map(h => `<span class="di-chip">${esc(h)}</span>`).join(" ") || "not recorded"}</p>
     <h4>Measurement</h4>
@@ -948,7 +959,7 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
         <div class="di-grid"><div><div data-di-findings>${findings.map(f => findingHtml(f, f === selected)).join("")}</div></div>
         <div class="di-col-chart"><div data-di-chart></div><details><summary>Show numbers</summary><div data-di-numbers></div></details></div></div>
         ${caps.preview_post && report.geometry_capability?.status !== "refused" ? '<section class="di-inv"><h3>Inspect a geometry change</h3><p class="di-help">Explore a single parameter without a mesh, solve, or acoustic prediction.</p><button type="button" class="btn" data-di-geometry-open>Load geometry parameters</button><div data-di-geometry-panel aria-live="polite"></div></section>' : ""}
-        ${investigationsHtml(items, panelCaps, findings, omitted)}<div data-di-result aria-live="polite"></div>`;
+        ${authorityHtml(report.authority)}${investigationsHtml(items, panelCaps, findings, omitted)}<div data-di-result aria-live="polite"></div>`;
       const grid = content.querySelector(".di-grid");
       const chart = grid.querySelector(".di-col-chart");
       const mobile = window.matchMedia("(width < 760px)");
@@ -1119,6 +1130,44 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
           if (output && keys.length === 2 && showPairComparison) showPairComparison(output, keys, q, controller.signal);
           return;
         }
+        const compute = e.target.closest("[data-di-authority-compute]");
+        if (compute) {
+          const status = content.querySelector("[data-di-authority-status]");
+          compute.disabled = true; status.textContent = "Computing knob doses. This can take up to about a minute…";
+          try {
+            const state = await geometryPost("authority");
+            if (state.status === "computed") {
+              for (const k of [...diCache.keys()]) if (k.startsWith("improve|")) diCache.delete(k);
+              if (valid()) {
+                content.replaceWith(content.cloneNode(false));  // drops this mount's listeners
+                cancelDI();
+                mountDI(host, q, detail, renderAuxChart, showPairComparison);
+              }
+            } else if (valid()) status.textContent = "Knob doses are not available for this horn: " + (state.reason || "no reason given");
+          } catch (err) {
+            if (valid() && err.name !== "AbortError") { status.textContent = err.message; compute.disabled = false; }
+          }
+          return;
+        }
+        const saveSetup = e.target.closest("[data-di-setup-save]");
+        if (saveSetup && activePlan) {
+          if (!confirm("Save these experiment configurations under examples/explorer? Nothing will run.")) return;
+          const prior = activePlan, request = ++actionSeq;
+          const status = content.querySelector("[data-di-save-status]");
+          saveSetup.disabled = true; status.textContent = "Meshing every arm on the CPU, then saving…";
+          try {
+            const saved = await diFetch("/api/explorer/di/experiment-save", controller.signal, {method:"POST",
+              headers:{"Content-Type":"application/json"},
+              body:'{"gen":'+JSON.stringify(q.get("gen"))+',"key":'+JSON.stringify(key)+',"approve_digest":'+
+                JSON.stringify(saveSetup.dataset.diSetupSave)+',"plan":'+prior.raw+'}'});
+            if (valid() && request === actionSeq) status.textContent = "Saved " + saved.manifest + ". Nothing was launched.";
+          } catch (err) {
+            if (valid() && request === actionSeq && err.name !== "AbortError") {
+              status.textContent = "Save refused: " + err.message; saveSetup.disabled = false;
+            }
+          }
+          return;
+        }
         const checkSetup = e.target.closest("[data-di-setup-check]");
         if (checkSetup && activePlan) {
           const prior = activePlan, request = ++actionSeq;
@@ -1155,7 +1204,7 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
             const data = await diFetch("/api/explorer/di/precedents?" + p, controller.signal);
             if (stillCurrent()) result.innerHTML = `<h3>Earlier experiments like this</h3>${precedentsHtml(data, q)}${closeHtml}`;
           } else {
-            const plan = await fetchPlan(action.dataset.diPlan);
+            const plan = await fetchPlan(action.dataset.diPlan, {include_remesh_arm: false});
             if (stillCurrent()) {
               activePlan = plan;
               result.innerHTML = planHtml(plan.body, items.find(i => i.id === action.dataset.diPlan), report.experiment_setup_check === true);

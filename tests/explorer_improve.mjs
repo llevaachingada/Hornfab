@@ -497,6 +497,12 @@ assert.ok(Array.isArray(E.FIELDS), "FIELDS must be exported for the URL test");
   assert.ok(html.includes("cannot be published or run"));
   assert.ok(html.includes("abc123") && html.includes("source_boundary_changed") && html.includes("seed_identity: pass"));
   assert.ok(!html.includes("<script>") && !html.includes("data-di-setup-save"));
+  const ready=E.setupCheckHtml({...data,ready_to_save:true});
+  assert.ok(ready.includes('data-di-setup-save="abc123"') && ready.includes("saving does not run them"));
+  const ask=E.authorityHtml({status:"not_computed",needed:true});
+  assert.ok(ask.includes("data-di-authority-compute") && ask.includes("up to about a minute"));
+  for (const a of [undefined,{status:"computed"},{status:"refused"},{status:"not_computed",needed:false}])
+    assert.equal(E.authorityHtml(a),"");
   const plan=clone(PLAN); plan.route.supported=true;
   assert.ok(E.planHtml(plan,null,true).includes("omit the optional remesh-noise arm"));
   assert.ok(!E.planHtml(plan,null,true).includes("data-di-setup-check"));

@@ -107,7 +107,7 @@ def _validate_doses(operator: dict, feasibility: dict, doses) -> list[float]:
     plus, minus = _fin(fus.get("plus")), _fin(fus.get("minus"))
     if plus is None or minus is None:
         raise C.DIError("bad_value", "no feasible unit step is recorded for this operator "
-                                     "(companion index authority missing); caller doses are "
+                                     "(knob doses not computed); caller doses are "
                                      "refused, the operator's own doses remain usable")
     parent = _fin(operator.get("parent_value"))
     hard_lo, hard_hi = _fin(operator.get("hard_lo")), _fin(operator.get("hard_hi"))
@@ -257,6 +257,11 @@ def build_plan(snap, root, diagnosis: dict, investigation: dict, *, doses=None,
     except Exception:  # noqa: BLE001 - a missing index is a typed null in the provenance
         index_digest = None
 
+    authority_digest = None
+    if op_id.startswith("knob:"):
+        from . import operators
+        authority_digest = operators.authority_state(snap, root, obs_ref).get("digest")
+
     knob_label = op.get("label") or op_id or "the investigated change"
     statement = (f"Changing {knob_label} by {dose_list} moves {metric or 'the primary metric'} "
                  f"in {primary_band[0]:g}-{primary_band[1]:g} Hz"
@@ -296,6 +301,7 @@ def build_plan(snap, root, diagnosis: dict, investigation: dict, *, doses=None,
         "provenance": {"generation": snap.generation,
                        "snapshot_content_identity": obs_ref.get("snapshot_content_identity"),
                        "index_manifest_digest": index_digest,
+                       "authority_table_digest": authority_digest,
                        "code": {"rulebook": C.RULEBOOK_VERSION, "package_git_sha": None,
                                 "note": "git is never called on the DI path"}},
         "approval": {"required": "owner", "granted": False},

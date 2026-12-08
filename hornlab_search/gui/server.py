@@ -872,8 +872,11 @@ class App:
             from ..explorer import launchpad as LP, query as EX
             b = body or {}
             snap = EX.load_snapshot(self.root, generation=str(b.get("gen") or "") or None)
-            kw = {k: b[k] for k in ("range_frac", "sigma0", "budget", "bounds", "apply_size_policy", "goal", "policy")
+            kw = {k: b[k] for k in ("range_frac", "sigma0", "budget", "bounds", "apply_size_policy", "goal", "policy",
+                                    "brief_override")
                   if k in b}
+            if parts[1] == "save-draft" and "draft_sha256" in b:
+                kw["draft_sha256"] = b["draft_sha256"]
             fn = LP.save_draft if parts[1] == "save-draft" else LP.build_draft
             return fn(self.root, snap, str(b.get("key") or ""), **kw)
         if head == "favorites":

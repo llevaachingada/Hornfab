@@ -49,7 +49,6 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--families", default="")
     p.add_argument("--runs", default="", help="comma-separated run dirs to scope the build")
     p.add_argument("--keys", default="", help="comma-separated observation keys always included")
-    p.add_argument("--authority-keys", default="", help="comma-separated in-scope keys for bounded geometric authority")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--replace", action="store_true")
 
@@ -69,6 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--v-hi", type=float)
     p.add_argument("--max-gap-oct", type=float)
     p.add_argument("--load-threshold", type=float)
+    p.add_argument("--doses", action="store_true", help="compute knob doses first (up to about a minute)")
 
     p = sub.add_parser("history", help="lineage for one horn")
     p.add_argument("--gen", required=True)
@@ -93,9 +93,8 @@ def main(argv: list[str] | None = None) -> int:
             families = [f for f in str(args.families).split(",") if f] or None
             runs = [r for r in str(args.runs).split(",") if r] or None
             keys = [k for k in str(args.keys).split(",") if k] or None
-            authority_keys = [k for k in str(args.authority_keys).split(",") if k] or None
             out = index_build.build(root, args.gen, families=families, runs=runs, keys=keys,
-                                    authority_keys=authority_keys, replace=bool(args.replace),
+                                    replace=bool(args.replace),
                                     workers=max(1, int(args.workers)))
             _print(out)
             return 0
@@ -126,6 +125,8 @@ def main(argv: list[str] | None = None) -> int:
             obs = refs.observation_ref(snap, args.key)
             goal = _goal(root, snap, obs, args.goal, params)
             options = {k: params[k] for k in ("max_gap_oct",) if k in params}
+            if args.doses:
+                service.compute_authority(snap, root, obs)
             _print(service.improve(snap, root, obs, goal, options=options))
             return 0
         if args.cmd == "history":
@@ -135,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "plan":
             obs = refs.observation_ref(snap, args.key)
             goal = _goal(root, snap, obs, args.goal)
+            service.compute_authority(snap, root, obs)  # a fresh process holds no knob doses
             _print(service.plan(snap, root, obs, goal, args.inv))
             return 0
         if args.cmd == "demo":

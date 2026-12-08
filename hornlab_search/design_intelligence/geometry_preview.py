@@ -127,6 +127,9 @@ def preview(snap, root, obs, operator_id, dose):
         "validity":{"family_validate":"pass","hard_limits":"pass","inside_source_box":"pass",
                     "record":"ok","size_policy":"deferred_to_DI5"},
         "geometry":geometry,"warnings":warnings,
+        # 06 section 1.4: any warning forces preview-only. The mesh is checked at save time.
         "route":{"mode":"changed_child_preview_only","supported":True,
-                 "gap":"Development preview only; runnable setup, mesh and acoustic validation are not established."},
+                 "gap":"Preview only: the warnings above rule out a runnable experiment."} if warnings else
+                {"mode":"changed_child_run","supported":True,
+                 "gap":"Saving an experiment also needs a CPU mesh dry-run of every arm."},
         "not_claimed":["mesh parity","acoustic effect","manufacturability","product fit"]})
