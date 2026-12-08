@@ -1,0 +1,21 @@
+{
+  "arm_index": 1,
+  "arm_role": "same_route_control",
+  "brief": "examples/explorer/cd11v__crowe_x_osse_cd__exp_22b1f413c74b__same_route_control1.brief.yaml",
+  "brief_sha256": "6e888f3a39e3f14e62f39032b3ba5c77630a97cd23b9e672db9be7d0102b1770",
+  "child_design_hash": "4140768780f0",
+  "config": "examples/explorer/cd11v__crowe_x_osse_cd__exp_22b1f413c74b__same_route_control1.yaml",
+  "created_utc": "2026-12-08T19:51:19+00:00",
+  "generation": "20261202T041828Z-9eea76d0b9",
+  "manifest": "cd11v__crowe_x_osse_cd__exp_22b1f413c74b.experiment.json",
+  "operator": {
+    "id": "knob:g_a_v_deg",
+    "params_change": {},
+    "version": "op-v1"
+  },
+  "parent_design_hash": "4140768780f0",
+  "parent_key": "runs/20261120T185832Z-verify-e5de4a/designs/4140768780f0",
+  "plan_digest": "22b1f413c74be658fe89cc7552c098e4a47f06cbfa38eca1451ff85747ecd10f",
+  "schema": "horn_explorer_launchpad_v2",
+  "yaml_sha256": "59ac74520bbb13d2964475e6f58dbbf8d37eb91d9f7c483a0f08286a143632ed"
+}

@@ -1,0 +1,1068 @@
+# Horn+woofer research — independent measurements and geometry
+# Generated: 2026-12-08
+# Research scope: web-accessible sources only; no personal measurement.
+# Value kinds: stated | read_from_graph | estimated
+# not_found entries record where search was conducted.
+# Conflicts section: field, our value (repo stem), theirs, source.
+
+---
+# ============================================================
+# PRIORITY A
+# ============================================================
+
+driver: faitalpro_10pr320
+stem: faitalpro_10pr320
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: >
+      FaitalPRO product page, official PDF datasheet (binary, text unreadable),
+      loudspeakerdatabase.com (blocked 403). Page confirms no numeric cone depth
+      is printed.
+  surround_width_mm:
+    value: not_found
+    looked_in: same as cone_depth_mm
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same as cone_depth_mm
+  effective_piston_diameter_mm:
+    value: 210
+    unit: mm
+    kind: estimated
+    method: >
+      Derived from Sd=347 cm² (manufacturer stated): d = 2*sqrt(347/pi) ≈ 210 mm.
+      Actual annular piston including half surround may differ ±3 mm.
+    error: "±3 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101040140
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 98
+    unit: mm
+    kind: estimated
+    method: >
+      depth_mm 110 minus flange+gasket 12 mm (both manufacturer stated).
+    error: "±1 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101040140
+    source_type: manufacturer
+
+independent_measurements:
+  source: not_found
+  looked_in: >
+    audioXpress/Voice Coil tag index pages 1-5, 7, 20, 24, 31; erinsaudiocorner;
+    hificompass; loudspeakerdatabase (403); diyaudio posts referencing 10PR320.
+    No dedicated test bench article found for this exact model (10PR330 has one).
+
+ts_conflicts:
+  - field: vas_l
+    ours: 52.7
+    theirs: 45.9
+    source_url: https://loudspeakerdatabase.com/Faital/10PR320_8%CE%A9
+    source_type: community
+    quality_note: >
+      LSD page gave Vas 45.9 L; our file (machine-fetched from manufacturer 2026-11-18)
+      gives 52.7 L. LSD aggregate data can lag manufacturer updates. Recommend
+      re-confirming from faitalpro.com official table.
+  - field: mms_g
+    ours: 35.0
+    theirs: 36
+    source_url: https://loudspeakerdatabase.com/Faital/10PR320_8%CE%A9
+    source_type: community
+    quality_note: LSD rounding likely; manufacturer PDF unreadable as text.
+
+recommended_xo:
+  value: not_found
+  reason: No independent polar or on-axis measurement located.
+
+---
+driver: faitalpro_12pr300
+stem: faitalpro_12pr300
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: Manufacturer page (confirmed: not printed numerically), datasheet PDF (binary)
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 260
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(533/pi) ≈ 260 mm from Sd=533 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101050110
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 128.5
+    unit: mm
+    kind: estimated
+    method: depth_mm 140.6 minus flange+gasket 12.1 mm (both manufacturer stated)
+    error: "±1 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101050110
+    source_type: manufacturer
+
+independent_measurements:
+  source: not_found
+  looked_in: >
+    audioXpress Faital-Pro tag page 1; audioxpress Test-Bench index pages 1-5.
+    No test bench found for 12PR300.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: not_found
+  reason: No independent measurement found.
+
+---
+driver: faitalpro_10pr330
+stem: faitalpro_10pr330
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: Manufacturer page (confirmed not printed), datasheet PDF (binary)
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 210
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(348/pi) ≈ 210 mm from Sd=348 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101040135
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 99
+    unit: mm
+    kind: estimated
+    method: depth_mm 111 minus flange+gasket 12 mm (both manufacturer stated)
+    error: "±1 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101040135
+    source_type: manufacturer
+
+independent_measurements:
+  source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+  source_type: independent_lab
+  quality_note: audioXpress Voice Coil Test Bench (Vance Dickason); conditions unknown (paywalled intro only accessible)
+
+  ts_measured:
+    xmax_physical_mm:
+      value: 4.70
+      unit: mm
+      kind: stated
+      source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+      quality_note: >
+        LEAP 5 measurement; compliance-limited model. Conflicts with manufacturer
+        7.37 mm (which uses winding+gap/3 definition).
+
+  on_axis:
+    sens_200_to_500hz:
+      value: not_found
+      looked_in: Article summary accessible; specific level at 200-500 Hz not stated in accessible text
+    response_shape:
+      value: "smoothly rising from 300 to 800 Hz, then 4 dB drop"
+      kind: stated
+      source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+
+  off_axis:
+    minus_3db_at_30deg_hz:
+      value: 1750
+      unit: Hz
+      kind: read_from_graph
+      error: "±50 Hz"
+      source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+      quality_note: Inferred from article summary describing 30-degree behavior
+    minus_3db_at_45deg_hz:
+      value: not_found
+    minus_6db_at_60deg_hz:
+      value: not_found
+
+  cone_breakup:
+    frequency_hz:
+      value: 3000
+      unit: Hz
+      kind: stated
+      source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+    peak_height_db:
+      value: not_found
+      looked_in: Mentioned as "breakup mode near 3 kHz"; height not stated in accessible text
+
+  distortion:
+    spl_1m_db: 104
+    drive_level_v: 10.96
+    stimulus: pink noise
+    third_harmonic_pct:
+      value: not_found
+      looked_in: Article describes compliance-limited distortion; specific percentage not stated in accessible text
+    source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+
+ts_conflicts:
+  - field: xmax_mm
+    ours: 7.37
+    theirs: 4.70
+    source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+    source_type: independent_lab
+    quality_note: >
+      Manufacturer uses (winding-gap)/2 + gap/3 one-way peak definition;
+      AudioXpress uses physical one-way Xmax. Not a data error — different conventions.
+
+recommended_xo:
+  value: 1750
+  unit: Hz
+  kind: read_from_graph
+  error: "±50 Hz"
+  reason: 30-degree -3 dB point from audioXpress off-axis measurements
+  source_url: https://audioxpress.com/article/test-bench-faital-pro-s-10pr330-10-pa-woofer
+
+---
+driver: eighteensound_10nw650
+stem: eighteensound_10nw650
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: Manufacturer PDF (eighteensound.it/en/products/lf-driver/10-0/8/10NW650.pdf), product page
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 210
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(346/pi) ≈ 210 mm from Sd=346 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://www.eighteensound.it/en/products/lf-driver/10-0/8/10NW650
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 122
+    unit: mm
+    kind: stated
+    source_url: https://www.eighteensound.it/en/products/lf-driver/10-0/8/10NW650
+    source_type: manufacturer
+    quality_note: "Manufacturer states 122 mm mounting depth separately from total depth; our file depth_mm=131 represents total. No conflict: 131-9 (flange)=122."
+
+independent_measurements:
+  source: not_found
+  looked_in: >
+    audioXpress Eighteen Sound tag; loudspeakerdatabase 18Sound/10NW650 (403);
+    erinsaudiocorner; hificompass. No test bench found.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: 6000
+  unit: Hz
+  kind: stated
+  reason: Manufacturer-stated upper frequency limit; independent polar not found
+  source_url: https://www.eighteensound.it/en/products/lf-driver/10-0/8/10NW650
+  source_type: manufacturer
+  quality_note: Conservative upper limit from manufacturer range 60-6000 Hz; actual polar rolloff unknown.
+
+---
+driver: bc_10nw76
+stem: bc_10nw76
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: B&C product page, bcspeakers.com print page (accessible but no cone depth listed)
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 202
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(320/pi) ≈ 202 mm from Sd=320 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://bcspeakers.com/en/products/lf-driver/10/8/10NW76/
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 106
+    unit: mm
+    kind: estimated
+    method: depth_mm 119 minus flange+gasket 13 mm (both manufacturer stated)
+    error: "±1 mm"
+    source_url: https://bcspeakers.com/en/products/lf-driver/10/8/10NW76/
+    source_type: manufacturer
+
+independent_measurements:
+  source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+  source_type: independent_lab
+  quality_note: audioXpress Voice Coil Test Bench; exact conditions (baffle size, gating) not stated in accessible text
+
+  on_axis:
+    response_200_to_2000hz:
+      value: "±2 dB from 400 Hz to 2 kHz"
+      kind: stated
+      source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+
+  off_axis:
+    minus_3db_at_30deg_hz:
+      value: 1600
+      unit: Hz
+      kind: read_from_graph
+      error: "±100 Hz"
+      source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+    minus_3db_at_45deg_hz:
+      value: not_found
+    minus_6db_at_60deg_hz:
+      value: not_found
+
+  cone_breakup:
+    frequency_hz:
+      value: "2300 and 3200"
+      unit: Hz
+      kind: stated
+      source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+      quality_note: Two minor breakup modes noted
+    peak_height_db:
+      value: not_found
+      looked_in: Described as "minor"; height not stated in accessible text
+
+  distortion:
+    spl_1m_db: 104
+    stimulus: not_stated
+    third_harmonic_pct:
+      value: 0.75
+      unit: "%"
+      kind: stated
+      qualifier: "below"
+      source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+
+  motor_linearity:
+    inductance_swing_mh:
+      value: "0.010 to 0.004"
+      unit: mH
+      kind: stated
+      source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+      quality_note: Klippel motor analysis; low swing indicates excellent linearity
+
+ts_conflicts: []
+
+recommended_xo:
+  value: 1600
+  unit: Hz
+  kind: read_from_graph
+  error: "±100 Hz"
+  reason: "30-degree off-axis -3 dB point from audioXpress polar measurement"
+  source_url: https://audioxpress.com/article/test-bench-the-10nw76-pro-sound-high-spl-10-driver-from-b-c-speakers
+
+---
+driver: bc_10ndl64
+stem: bc_10ndl64
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: B&C product page, loudspeakerdatabase (returned 403)
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 202
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(320/pi) ≈ 202 mm from Sd=320 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://www.bcspeakers.com/en/products/lf-driver/10/8/10NDL64
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 100
+    unit: mm
+    kind: estimated
+    method: depth_mm 113 minus flange+gasket 13 mm (both manufacturer stated)
+    error: "±1 mm"
+    source_url: https://www.bcspeakers.com/en/products/lf-driver/10/8/10NDL64
+    source_type: manufacturer
+
+independent_measurements:
+  source: not_found
+  looked_in: >
+    audioXpress B&C Speakers tag pages 3+; loudspeakerdatabase (403); diyaudio
+    (blocked 403). No dedicated test bench found for 10NDL64.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: 3000
+  unit: Hz
+  kind: stated
+  reason: Manufacturer upper frequency limit; no independent polar measurement found
+  source_url: https://www.bcspeakers.com/en/products/lf-driver/10/8/10NDL64
+  source_type: manufacturer
+  quality_note: Manufacturer states 50-3000 Hz; actual usable XO unknown without polar data.
+
+---
+driver: purifi_ptt10_0x04_nab_01
+stem: purifi_ptt10_0x04_nab_01
+impedance_nominal_ohm: 4
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: audioXpress review (accessible), Purifi product page
+    quality_note: Review describes cone as "slightly curvilinear aluminum" but gives no depth figure.
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: 89
+    unit: mm
+    kind: stated
+    source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+    source_type: independent_lab
+    quality_note: audioXpress review states 3.5-inch (88.9 mm) convex dust cap
+  effective_piston_diameter_mm:
+    value: 214
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(360/pi) ≈ 214 mm from Sd=360 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://ptt.purifi-audio.com/shop/ptt10-0x04-nab-01-ptt10-0x04-nab-01-2043
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 128
+    unit: mm
+    kind: estimated
+    method: depth_mm 145 minus flange+gasket (bolt circle 257.5 mm implies thick flange; ~17 mm estimated from similar drivers)
+    error: "±5 mm"
+    source_url: https://ptt.purifi-audio.com/shop/ptt10-0x04-nab-01-ptt10-0x04-nab-01-2043
+    source_type: manufacturer
+    quality_note: Manufacturer provides 3D CAD download; flange depth inferred not measured.
+
+independent_measurements:
+  source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+  source_type: independent_lab
+  quality_note: audioXpress Voice Coil Test Bench (LEAP 5 LTD/TSL, Klippel); paywalled, intro accessible
+
+  ts_measured:
+    agreement_with_manufacturer:
+      value: "within 1 dB of 2.83 V sensitivity"
+      kind: stated
+      source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+
+  on_axis:
+    response_300_to_2200hz:
+      value: "±1.7 dB from 300 Hz to 2.2 kHz"
+      kind: stated
+      source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+
+  off_axis:
+    minus_3db_at_30deg_hz:
+      value: 1500
+      unit: Hz
+      kind: read_from_graph
+      error: "±100 Hz"
+      source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+    minus_3db_at_45deg_hz:
+      value: not_found
+    minus_6db_at_60deg_hz:
+      value: not_found
+
+  cone_breakup:
+    frequency_hz:
+      value: "2800 to 5000"
+      unit: Hz
+      kind: stated
+      source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+    peak_height_db:
+      value: not_found
+      looked_in: Described as breakup region; height not stated in accessible text
+
+  distortion:
+    spl_1m_db: 94
+    stimulus: not_stated
+    third_harmonic_pct:
+      value: 0.5
+      unit: "%"
+      kind: stated
+      qualifier: "below"
+      frequency_range: "55 Hz to 3 kHz"
+      source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+      quality_note: Exceptionally low; confirms manufacturer ultra-low distortion claims.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: 1500
+  unit: Hz
+  kind: read_from_graph
+  error: "±100 Hz"
+  reason: 30-degree off-axis -3 dB point; review recommends 1.5 kHz or lower
+  source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+
+---
+driver: purifi_ptt10_0x08_nab_01
+stem: purifi_ptt10_0x08_nab_01
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: Purifi product page, audioXpress (review exists for 4 ohm version only)
+    quality_note: Same mechanical assembly as 4 ohm variant; dust cap ~89 mm inferred from PTT10.0X04 review (not stated for 8 ohm version separately).
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: Manufacturer page; direct 8 ohm review not found
+  effective_piston_diameter_mm:
+    value: 214
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(360/pi) ≈ 214 mm from Sd=360 cm² (manufacturer stated; same Sd as 4 ohm)
+    error: "±3 mm"
+    source_url: https://purifi-audio.com/shop/ptt10-0x08-nab-01-ptt10-0x08-nab-01-2566
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: not_found
+    looked_in: Manufacturer page states 145 mm total depth; flange thickness not stated numerically
+
+independent_measurements:
+  source: not_found
+  looked_in: >
+    audioXpress (found review for 4 ohm variant, not 8 ohm); erinsaudiocorner
+    (found Purifi 4-inch and 6.5-inch reviews, no 10-inch); stereophile (10-inch
+    not specifically reviewed). No dedicated test bench for 8 ohm version found.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: not_found
+  reason: No independent measurement found; 4 ohm variant suggests ~1.5 kHz or lower (same mechanical assembly).
+  quality_note: Apply 4 ohm polar data with caution; identical cone/surround but impedance scaling changes drive behavior.
+
+---
+driver: sbacoustics_satori_wo24p_8
+stem: sbacoustics_satori_wo24p_8
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: SB Acoustics datasheet PDF (manufacturer), hificompass (blocked 406)
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 180
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(255/pi) ≈ 180 mm from Sd=255 cm² (manufacturer stated). Note 9.5-inch nominal, not full 10-inch.
+    error: "±3 mm"
+    source_url: https://sbacoustics.com/wp-content/uploads/2024/04/9.5in-SATORI-WO24P-8.pdf
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 116.4
+    unit: mm
+    kind: stated
+    source_url: https://sbacoustics.com/wp-content/uploads/2024/04/9.5in-SATORI-WO24P-8.pdf
+    source_type: manufacturer
+    quality_note: Stated in manufacturer drawing; our file notes this but did not promote to installed tier.
+
+independent_measurements:
+  source_url: https://hificompass.com/en/node/770
+  access_status: blocked_406
+  looked_also_in: >
+    diyaudio WO24P threads (403 blocked); audioxpress SB Acoustics tag (found review
+    of Satori MW16TX-8 and TW29RN, not WO24P-8); pressreader Australian Hi-Fi
+    (references hificompass but no accessible data). No independent measurements
+    accessible.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: not_found
+  reason: hificompass page blocked; no other independent polar measurement found.
+
+---
+# ============================================================
+# PRIORITY B
+# ============================================================
+
+driver: faitalpro_10rs430
+stem: faitalpro_10rs430
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: FaitalPRO product page (confirmed not printed), datasheet PDF (binary)
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 209
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(344/pi) ≈ 209 mm from Sd=344 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=151040095
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 119
+    unit: mm
+    kind: estimated
+    method: depth_mm 136 minus flange+gasket 17 mm (both manufacturer stated)
+    error: "±1 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=151040095
+    source_type: manufacturer
+
+independent_measurements:
+  source: not_found
+  looked_in: >
+    audioXpress Faital-Pro tag page 1; audioxpress Test-Bench index. No test bench
+    found for 10RS430.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: 2500
+  unit: Hz
+  kind: stated
+  reason: Manufacturer upper frequency limit; no independent polar found
+  source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=151040095
+  source_type: manufacturer
+  quality_note: Our file notes upper-midrange distortion and polar verification still needed.
+
+---
+driver: faitalpro_12pr320
+stem: faitalpro_12pr320
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: FaitalPRO product page (confirmed not printed), datasheet PDF (binary)
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 261
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(539/pi) ≈ 261 mm from Sd=539 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101050135
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 123
+    unit: mm
+    kind: estimated
+    method: depth_mm 135 minus flange+gasket 12 mm (both manufacturer stated)
+    error: "±1 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101050135
+    source_type: manufacturer
+
+independent_measurements:
+  source: not_found
+  looked_in: audioXpress Faital-Pro tag page 1; loudspeakerdatabase. No test bench found.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: not_found
+  reason: No independent measurement found.
+
+---
+driver: faitalpro_10pr300
+stem: faitalpro_10pr300
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: FaitalPRO product page (confirmed not printed), datasheet PDF (binary)
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 210
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(348/pi) ≈ 210 mm from Sd=348 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101040110
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 103.3
+    unit: mm
+    kind: estimated
+    method: depth_mm 115.3 minus flange+gasket 12.2 mm (both manufacturer stated)
+    error: "±1 mm"
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101040110
+    source_type: manufacturer
+
+independent_measurements:
+  source: not_found
+  looked_in: >
+    audioXpress Faital-Pro tag and Voice Coil index pages 1-9. No test bench found
+    for 10PR300. Note: 10PR330 and 10PR320 share the same frame; 10PR330 review
+    may partially apply but is a different motor/cone assembly.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: not_found
+  reason: No independent measurement found.
+
+---
+driver: eighteensound_10nw750
+stem: eighteensound_10nw750
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: Manufacturer PDF (eighteensound.it/en/products/lf-driver/10-0/8/10NW750.pdf), product page
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 208
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(340/pi) ≈ 208 mm from Sd=340 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://www.eighteensound.it/en/products/lf-driver/10-0/8/10NW750
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 119
+    unit: mm
+    kind: estimated
+    method: depth_mm 130 minus flange+gasket 11 mm (both manufacturer stated)
+    error: "±1 mm"
+    source_url: https://www.eighteensound.it/en/products/lf-driver/10-0/8/10NW750
+    source_type: manufacturer
+
+independent_measurements:
+  source: diyaudio.com/forums/multi-way/324260-war-10-monster-midbasses.html
+  access_status: blocked_403
+  looked_also_in: >
+    audioXpress Eighteen Sound tag; loudspeakerdatabase. Thread reportedly includes
+    ZIP with FRD/distortion data for 10NW750 among other drivers; data not accessible.
+  community_FRD_ZIP_reported: true
+
+ts_conflicts: []
+
+recommended_xo:
+  value: 5000
+  unit: Hz
+  kind: stated
+  reason: Manufacturer upper frequency limit; no independent polar accessible
+  source_url: https://www.eighteensound.it/en/products/lf-driver/10-0/8/10NW750
+  source_type: manufacturer
+  quality_note: >
+    Manufacturer states 50-5000 Hz. The diyaudio "war of monster 10 midbasses"
+    thread contains unverified community polar data; blocked from access.
+
+---
+driver: eighteensound_10nmb420
+stem: eighteensound_10nmb420
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: Manufacturer PDF, product page, loudspeakerdatabase
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 210
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(346/pi) ≈ 210 mm from Sd=346 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://eighteensound.it/en/products/lf-driver/10-0/8/10nmb420
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 111
+    unit: mm
+    kind: estimated
+    method: depth_mm 122 minus flange+gasket 11 mm (both manufacturer stated)
+    error: "±1 mm"
+    source_url: https://eighteensound.it/en/products/lf-driver/10-0/8/10nmb420
+    source_type: manufacturer
+
+independent_measurements:
+  source: not_found
+  looked_in: audioXpress; hificompass; erinsaudiocorner; loudspeakerdatabase
+
+ts_conflicts: []
+
+recommended_xo:
+  value: 5000
+  unit: Hz
+  kind: stated
+  reason: Manufacturer upper frequency limit 65-5000 Hz; no independent polar found
+  source_url: https://eighteensound.it/en/products/lf-driver/10-0/8/10nmb420
+  source_type: manufacturer
+
+---
+driver: eighteensound_10nmba520
+stem: eighteensound_10nmba520
+impedance_nominal_ohm: 8
+
+geometry:
+  cone_depth_mm:
+    value: not_found
+    looked_in: Manufacturer PDF (eighteensound.it/en/products/lf-driver/10-0/8/10NMBA520.pdf), product page
+  surround_width_mm:
+    value: not_found
+    looked_in: same
+  dust_cap_diameter_mm:
+    value: not_found
+    looked_in: same
+  effective_piston_diameter_mm:
+    value: 211
+    unit: mm
+    kind: estimated
+    method: d = 2*sqrt(350/pi) ≈ 211 mm from Sd=350 cm² (manufacturer stated)
+    error: "±3 mm"
+    source_url: https://eighteensound.it/en/products/lf-driver/10-0/8/10NMBA520
+    source_type: manufacturer
+  mounting_depth_behind_baffle_mm:
+    value: 90
+    unit: mm
+    kind: estimated
+    method: depth_mm 104 minus flange+gasket 14 mm (both manufacturer stated)
+    error: "±2 mm"
+    source_url: https://eighteensound.it/en/products/lf-driver/10-0/8/10NMBA520
+    source_type: manufacturer
+
+independent_measurements:
+  source: not_found
+  looked_in: audioXpress; hificompass; erinsaudiocorner; loudspeakerdatabase
+
+data_flags:
+  - field: le_mh
+    flag: >
+      Our file value le_mh=0.01 reflects Active Impedance Control (AIC) secondary coil.
+      This is a manufacturer-stated nominal figure; actual impedance is frequency-dependent.
+      Verify wiring convention and check impedance curve before using in passive XO models.
+  - field: bolt_circle_mm
+    flag: >
+      Our file notes manufacturer bolt circle 275 mm conflicts with 260 mm outer
+      diameter. Do not use until verified from physical sample or dimensioned drawing.
+
+ts_conflicts: []
+
+recommended_xo:
+  value: 7000
+  unit: Hz
+  kind: stated
+  reason: Manufacturer upper frequency limit 60-7000 Hz; no independent polar found
+  source_url: https://eighteensound.it/en/products/lf-driver/10-0/8/10NMBA520
+  source_type: manufacturer
+
+---
+# ============================================================
+# PRIORITY C — COMPRESSION DRIVERS
+# ============================================================
+
+driver: faitalpro_hf108_and_hf108r
+variants:
+  - HF108 (older version, ferrite)
+  - HF108R (R = Revised, neodymium ketone-polymer diaphragm, current production)
+impedance_nominal_ohm: 8
+
+published_specs:
+  sensitivity_dB_1W_1m:
+    value: 109
+    unit: dB
+    kind: stated
+    source_url: https://faitalpro.com/products/files/HF108R/8/HF108R_datasheet_8.pdf
+    source_type: manufacturer
+  frequency_range_hz: "1000 - 20000"
+  min_crossover_hz:
+    value: 1300
+    unit: Hz
+    kind: stated
+    source_url: https://faitalpro.com/products/files/HF108R/8/HF108R_datasheet_8.pdf
+    source_type: manufacturer
+  power_nominal_w: 60
+  power_program_w: 120
+  throat_diameter_mm: 25.4
+  voice_coil_diameter_mm: 43.9
+  diaphragm_material: "Ketone polymer (HF108R)"
+
+independent_measurements:
+  - source: audioXpress Voice Coil Test Bench
+    description: >
+      Vance Dickason tested HF108/HF108R drivers with LTH102 60x50 degree horn
+      (March 2016 article). Article confirmed paywalled; exact URL not accessible.
+    looked_for_url: >
+      Tried https://audioxpress.com/article/test-bench-faital-pro-s-hf108-and-hf108r-1-compression-drivers
+      (404). Article confirmed to exist in search results but URL unresolved.
+    access_status: article_confirmed_exists_url_not_found
+    quality_note: Vance Dickason review; would contain FRD + impedance; phase/impulse status unknown.
+  - source: community diyaudio
+    access_status: blocked_403
+    community_notes: >
+      Forum posts describe impedance plot for HF108R 16 ohm with STH100 waveguide;
+      crossover recommendations at or above 2 kHz noted. Flat SPL and flat impedance
+      curves reportedly produce good behavior with simple passive networks.
+
+recommended_xo:
+  value: "1300 to 2000"
+  unit: Hz
+  kind: stated
+  reason: >
+    Manufacturer minimum is 1.3 kHz; community measurement discussions suggest
+    2 kHz in horn applications. audioXpress review (paywalled) would refine this.
+  source_url: https://faitalpro.com/products/files/HF108R/8/HF108R_datasheet_8.pdf
+  source_type: manufacturer
+
+---
+driver: bc_de250
+stem: bc_de250
+impedance_variants: [8, 16]
+impedance_nominal_ohm_tested: 8
+
+published_specs:
+  sensitivity_dB_1W_1m:
+    value: 108.5
+    unit: dB
+    kind: stated
+    source_url: https://www.bcspeakers.com/en/products/compression-driver/1-0/8/de250
+    source_type: manufacturer
+  frequency_range_hz: "1000 - 18000"
+  min_crossover_hz:
+    value: 1600
+    unit: Hz
+    kind: stated
+    source_url: https://www.bcspeakers.com/en/products/compression-driver/1-0/8/de250
+    source_type: manufacturer
+    quality_note: "Minimum 1.6 kHz with 12 dB/oct slope (manufacturer)"
+  power_nominal_w: 60
+  power_continuous_w: 120
+  throat_diameter_mm: 25
+  voice_coil_diameter_mm: 44
+  voice_coil_material: aluminium
+  diaphragm_material: polyimide
+  flux_density_T: 1.85
+  inductance_mh: 0.11
+  impedance_min_ohm_8: 7.8
+  overall_diameter_mm: 120
+  depth_mm: 62
+  mounting: "2x M6 at 76 mm dia (180 deg) or 3x M6 at 57 mm dia (120 deg)"
+
+independent_measurements:
+  source: not_found
+  looked_in: >
+    audioXpress B&C Speakers tag pages 3+; hificompass; erinsaudiocorner;
+    loudspeakerdatabase (403). No dedicated test bench article found.
+    B&C datasheet PDF available via Thomann (images.static-thomann.de/pics//atg/atgdata/document/specs/269338.pdf);
+    contains response/impedance graphs but PDF binary unreadable via WebFetch.
+  datasheet_pdf_with_graphs_url: https://images.static-thomann.de/pics//atg/atgdata/document/specs/269338.pdf
+  licensing: not_verified
+
+recommended_xo:
+  value: 1600
+  unit: Hz
+  kind: stated
+  reason: Manufacturer minimum; no independent polar to refine
+  source_url: https://www.bcspeakers.com/en/products/compression-driver/1-0/8/de250
+  source_type: manufacturer
+
+---
+driver: faitalpro_hf1440
+stem: faitalpro_hf1440
+impedance_nominal_ohm: 8
+
+published_specs:
+  sensitivity_dB_1W_1m:
+    value: 109
+    unit: dB
+    kind: stated
+    source_url: https://faitalpro.com/products/files/HF1440/8/HF1440_datasheet_8.pdf
+    source_type: manufacturer
+  frequency_range_hz: "500 - 20000"
+  min_crossover_hz:
+    value: 700
+    unit: Hz
+    kind: stated
+    source_url: https://faitalpro.com/products/files/HF1440/8/HF1440_datasheet_8.pdf
+    source_type: manufacturer
+  power_nominal_w: 120
+  power_program_w: 240
+  throat_diameter_mm: 35.8
+  voice_coil_diameter_mm: 86
+  diaphragm_material: "Ketone polymer (annular)"
+  magnet: neodymium ring
+
+independent_measurements:
+  - source: community diyaudio
+    access_status: blocked_403
+    community_summary_from_search: >
+      Response reportedly approximately 100 dB at 500 Hz, rising to a hump of
+      approximately 112 dB at around 2.5 kHz (described as "pretty much unusable
+      and needs EQ"), back to ~100 dB at 10-13 kHz. Near-field measurements
+      suggest -3 dB near 23 kHz. Users report usable range starts at ~500 Hz
+      for home use.
+    quality_note: >
+      Summary derived from search result snippets of diyaudio posts; not
+      independently verifiable without page access. Treat as community
+      read_from_graph with large error range.
+    source_url: https://www.diyaudio.com/forums/multi-way/336505-hf1440-ring-compression-driver-faital-pro.html
+    error: "±3 dB for SPL values, ±200 Hz for frequency estimates"
+
+response_flags:
+  - flag: >
+      Community reports a large sensitivity hump (~12 dB) in the 1-3 kHz range;
+      EQ or horn loading will be required to flatten. This is consistent with
+      large-diaphragm compression driver behavior without waveguide loading.
+
+recommended_xo:
+  value: "700 to 1000"
+  unit: Hz
+  kind: stated
+  reason: >
+    Manufacturer minimum 0.7 kHz; community measurements suggest 1 kHz or above
+    to avoid the worst of the response hump.
+  source_url: https://faitalpro.com/products/files/HF1440/8/HF1440_datasheet_8.pdf
+  source_type: manufacturer

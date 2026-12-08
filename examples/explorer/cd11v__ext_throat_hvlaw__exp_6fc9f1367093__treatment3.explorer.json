@@ -1,0 +1,23 @@
+{
+  "arm_index": 3,
+  "arm_role": "treatment",
+  "brief": "examples/explorer/cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment3.brief.yaml",
+  "brief_sha256": "6e888f3a39e3f14e62f39032b3ba5c77630a97cd23b9e672db9be7d0102b1770",
+  "child_design_hash": "36529ca5170f",
+  "config": "examples/explorer/cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment3.yaml",
+  "created_utc": "2026-12-08T19:49:01+00:00",
+  "generation": "20261202T041828Z-9eea76d0b9",
+  "manifest": "cd11v__ext_throat_hvlaw__exp_6fc9f1367093.experiment.json",
+  "operator": {
+    "id": "knob:L_mm",
+    "params_change": {
+      "L_mm": 264.1263765953
+    },
+    "version": "op-v1"
+  },
+  "parent_design_hash": "e85cdd7c61f6",
+  "parent_key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+  "plan_digest": "6fc9f13670934905288438c9e74309edbd29b55b9065961eaed3c3d609af8369",
+  "schema": "horn_explorer_launchpad_v2",
+  "yaml_sha256": "c351f7b6bf95c8007a16bb9519933d6fc2194a0ed8c33d2ce5fee4fca82d5d88"
+}

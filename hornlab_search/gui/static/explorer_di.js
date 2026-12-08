@@ -257,8 +257,16 @@ export function geometryCapabilityHtml(capability) {
 }
 
 // Knob doses live in the server's memory, so a restarted GUI asks for them again.
-export function authorityHtml(authority) {
-  if (authority?.status !== "not_computed" || !authority.needed) return "";
+export function authorityHtml(authority, items = []) {
+  if (!authority) return "";
+  if (!authority.needed && !items.some(i => i.actions?.plan)) {
+    const why = authority.status === "refused"
+      ? `This horn's shape cannot be rebuilt from its stored setup (${esc(authority.reason || "no reason given")}), so knob changes cannot be planned.`
+      : "None of this horn's knobs has evidence behind it for these findings, so there is nothing to recommend.";
+    return `<section class="di-inv" data-di-no-plan><h3>No knob suggestion</h3><p class="di-help">${why}
+      ${authority.status === "refused" ? "The findings above still stand." : "You can still try any knob under “Inspect a geometry change”, or use Refine on the Overview tab."}</p></section>`;
+  }
+  if (authority.status !== "not_computed" || !authority.needed) return "";
   return `<section class="di-inv" data-di-authority><h3>Knob doses</h3>
     <p class="di-help">Measure how far each knob moves this horn's wall, so a change can be planned. CPU only, up to about a minute. Nothing is solved or saved.</p>
     <button type="button" class="btn" data-di-authority-compute>Compute knob doses</button>
@@ -959,7 +967,7 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
         <div class="di-grid"><div><div data-di-findings>${findings.map(f => findingHtml(f, f === selected)).join("")}</div></div>
         <div class="di-col-chart"><div data-di-chart></div><details><summary>Show numbers</summary><div data-di-numbers></div></details></div></div>
         ${caps.preview_post && report.geometry_capability?.status !== "refused" ? '<section class="di-inv"><h3>Inspect a geometry change</h3><p class="di-help">Explore a single parameter without a mesh, solve, or acoustic prediction.</p><button type="button" class="btn" data-di-geometry-open>Load geometry parameters</button><div data-di-geometry-panel aria-live="polite"></div></section>' : ""}
-        ${authorityHtml(report.authority)}${investigationsHtml(items, panelCaps, findings, omitted)}<div data-di-result aria-live="polite"></div>`;
+        ${authorityHtml(report.authority, items)}${investigationsHtml(items, panelCaps, findings, omitted)}<div data-di-result aria-live="polite"></div>`;
       const grid = content.querySelector(".di-grid");
       const chart = grid.querySelector(".di-col-chart");
       const mobile = window.matchMedia("(width < 760px)");

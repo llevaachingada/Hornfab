@@ -1,0 +1,360 @@
+{
+  "approval_digest": "1fcb2682312bfe46d9b91a85aea4860c625aea78b193fe0aa0be71865e8a3d02",
+  "arm_records": [
+    {
+      "design_hash": "e85cdd7c61f6",
+      "index": 1,
+      "name": "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__same_route_control1",
+      "resolved_config_digest": "c0d65586335db6bb57001aee2e7c73b82f602699f7ea010ce7f2d369e8c10a61",
+      "role": "same_route_control"
+    },
+    {
+      "design_hash": "f2f59e97a2bc",
+      "index": 2,
+      "name": "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment2",
+      "resolved_config_digest": "30d5dc510881d1306a1e9ea877690e902b92962ee757ac12923c32c4fa89fbf9",
+      "role": "treatment"
+    },
+    {
+      "design_hash": "36529ca5170f",
+      "index": 3,
+      "name": "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment3",
+      "resolved_config_digest": "84e6fd500bdfe194cc0c1e6c866e372b81989a77ce3524cdc7ff7e8d1b0fb663",
+      "role": "treatment"
+    }
+  ],
+  "created_utc": "2026-12-08T19:49:01+00:00",
+  "files": {
+    "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__same_route_control1.brief.yaml": "6e888f3a39e3f14e62f39032b3ba5c77630a97cd23b9e672db9be7d0102b1770",
+    "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__same_route_control1.explorer.json": "db503baabe5ac6cdfaf8cdd8071b3a461c7949cb2bbf78abc340cde00a6dc451",
+    "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__same_route_control1.yaml": "17ecbaa7681b3b497d12489a8008d9267ceb863c01d59e11393f302befc23dde",
+    "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment2.brief.yaml": "6e888f3a39e3f14e62f39032b3ba5c77630a97cd23b9e672db9be7d0102b1770",
+    "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment2.explorer.json": "7eb6bbd365c8e6ef5f38931cb136062504f2018a5a2bab434eabf5dee550637b",
+    "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment2.yaml": "166502ea6321fbcaea53dea6ab15d9331d92eea5eb23a25d8648bcab66b2bd0a",
+    "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment3.brief.yaml": "6e888f3a39e3f14e62f39032b3ba5c77630a97cd23b9e672db9be7d0102b1770",
+    "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment3.explorer.json": "b2059eab81f7ad6604c20a34a6d071cac4dbe38938a5b1a792975d4d49b53c3a",
+    "cd11v__ext_throat_hvlaw__exp_6fc9f1367093__treatment3.yaml": "c351f7b6bf95c8007a16bb9519933d6fc2194a0ed8c33d2ce5fee4fca82d5d88"
+  },
+  "parent": {
+    "conventions": {
+      "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "source_motion": "normal",
+      "z_throat_convention": "exp(-i*omega*t); z = Z_specific/(rho*c); mass-like loading has Im < 0"
+    },
+    "design_hash": "e85cdd7c61f6",
+    "digest": "2ba28095c90c0ab6e676fd8282adcf1481afd99f1c30a86ea8eb222cadfa9c98",
+    "dup_of": null,
+    "family": "OSSE",
+    "feature_status": "ok",
+    "generation": "20261202T041828Z-9eea76d0b9",
+    "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+    "method": "verification",
+    "metrics_sha256": "0dedfbffea7c9a86fe421884a06238f683fdedec49ddbde2143a59f5a3541510",
+    "physical_id": "9836ac789cf27ec3",
+    "physical_id_conflict": false,
+    "resolved_from": null,
+    "response_sha256": null,
+    "run": "runs/20261120T185416Z-verify-9d392f",
+    "schema": "di-observation-ref-v1",
+    "snapshot_content_identity": "9eea76d0b9769b02d471a91d964735d87329b42cc86f97774539b5f6470de81c",
+    "tier": "verify"
+  },
+  "plan": {
+    "acceptance": {
+      "margin": "max(2 x noise_floor, 1.0 deg)",
+      "noise_floor": null,
+      "noise_floor_source": "unknown"
+    },
+    "approval": {
+      "granted": false,
+      "required": "owner"
+    },
+    "arms": [
+      {
+        "identity": {
+          "design_hash": "e85cdd7c61f6",
+          "physical_id": "9836ac789cf27ec3"
+        },
+        "role": "baseline_stored",
+        "solve": false
+      },
+      {
+        "expected_design_hash": "e85cdd7c61f6",
+        "params_change": {},
+        "role": "same_route_control",
+        "solve": "only_if_route_differs"
+      },
+      {
+        "design_hash": "unknown_until_DI4",
+        "dose": -3.667,
+        "params_change": {
+          "L_mm": 256.7923765953
+        },
+        "role": "treatment"
+      },
+      {
+        "design_hash": "unknown_until_DI4",
+        "dose": 3.667,
+        "params_change": {
+          "L_mm": 264.1263765953
+        },
+        "role": "treatment"
+      }
+    ],
+    "budget": {
+      "basis": "median screen solve 36.870 s across 1 rows of runs/20261120T185416Z-verify-9d392f/search.ndjson; estimate = median x 2 arms",
+      "gpu_minutes_estimate": 1.2290035299995603,
+      "solves": 2
+    },
+    "created_utc": "2026-12-08T19:48:54Z",
+    "evidence": [
+      "KH-015",
+      "KH-004",
+      "KH-011",
+      "KH-017",
+      "KH-035"
+    ],
+    "fidelity": {
+      "screen": "all arms",
+      "verify": "control + the arm that moves most, separate approval"
+    },
+    "goal": {
+      "band_hz": [
+        350.0,
+        8000.0
+      ],
+      "coverage": {
+        "derivation": "profile_corridor",
+        "onset_hz": {
+          "h": 700.0,
+          "v": 1000.0
+        },
+        "plane_h": {
+          "anchors": [
+            [
+              700.0,
+              80.0,
+              60.0,
+              90.0
+            ],
+            [
+              8000.0,
+              80.0,
+              60.0,
+              90.0
+            ]
+          ],
+          "basis": "total_angle",
+          "mode": "corridor"
+        },
+        "plane_v": {
+          "anchors": [
+            [
+              1000.0,
+              50.0,
+              40.0,
+              60.0
+            ],
+            [
+              8000.0,
+              50.0,
+              40.0,
+              60.0
+            ]
+          ],
+          "basis": "total_angle",
+          "mode": "corridor"
+        }
+      },
+      "di": {
+        "roughness_tolerance": 1.0,
+        "slope_target_db_per_dec": 0.0,
+        "slope_tolerance": null
+      },
+      "digest": "912576d45353cff112d066047e363eee4cf934bf679237d31ae8c3c5e3e47f8e",
+      "kind": "historical_brief",
+      "loading": {
+        "band_hz": [
+          700.0,
+          5600.0
+        ],
+        "z_min": 0.5
+      },
+      "mapping": {
+        "note": "targets are the run's own scored targets",
+        "status": "historical_exact"
+      },
+      "notes": [
+        "Coverage is TOTAL included angle (KH-011).",
+        "Historical diagnosis uses the stored observation bins, not a recomputed objective score.",
+        "Below-onset one-sided scoring is not a DI corridor violation; Objective CD/polar ripple terms are not diagnosed here."
+      ],
+      "observation": {
+        "distance_m": 10.0,
+        "width_basis_default": "main_lobe"
+      },
+      "schema": "di-goal-ref-v1",
+      "source": {
+        "brief_name": "room_landscape_80x50_700_hf1440_v11cd",
+        "brief_sha256": null,
+        "config_sha256": "532970577e9e6594b70ba704186c6d9dce8e887c7d0da66840a7855643909ffc",
+        "objective_version": 11,
+        "run_config": "runs/20261120T185416Z-verify-9d392f/config.yaml",
+        "scoring_view": "targets.scoring_view.build_scoring_view"
+      },
+      "status": "resolved"
+    },
+    "held_constant": [
+      "source",
+      "mounting",
+      "mesh policy",
+      "frequency grid",
+      "brief",
+      "objective_version",
+      "observation_distance",
+      "solver_sha"
+    ],
+    "hypothesis": {
+      "falsifier": "No arm moves the band mean by more than the acceptance margin",
+      "mechanism_ids": [
+        "MECH_MOUTH_APERTURE"
+      ],
+      "predicted_direction": "unknown_sign",
+      "statement": "Changing knob:L_mm by [-3.667, 3.667] moves main_lobe_v_deg in 1027.68-1178.35 Hz",
+      "stopping_rule": "stop after the arms in this plan; no adaptive additions without a new plan digest"
+    },
+    "id": "plan-6fc9f13670934905",
+    "investigation": "INV-42b5f349d9a3c47d",
+    "launch": "never_from_this_object",
+    "measurement": {
+      "adverse": [
+        {
+          "band_hz": [
+            1027.68,
+            1178.35
+          ],
+          "metric": "main_lobe_h_deg"
+        },
+        {
+          "band_hz": [
+            513.84,
+            589.175
+          ],
+          "metric": "main_lobe_v_deg"
+        },
+        {
+          "band_hz": [
+            513.84,
+            589.175
+          ],
+          "metric": "main_lobe_h_deg"
+        },
+        {
+          "band_hz": [
+            350.0,
+            700.0
+          ],
+          "metric": "load_deficit"
+        },
+        {
+          "band_hz": [
+            1027.68,
+            1178.35
+          ],
+          "metric": "outside_peak_h_db"
+        },
+        {
+          "band_hz": [
+            1027.68,
+            1178.35
+          ],
+          "metric": "outside_peak_v_db"
+        }
+      ],
+      "primary": {
+        "band_hz": [
+          1027.68,
+          1178.35
+        ],
+        "metric": "main_lobe_v_deg",
+        "plane": "v",
+        "unit": "deg"
+      }
+    },
+    "operator": {
+      "dose_basis": "target 3 mm RMS wall displacement from the Jacobian (col_rms_mm 122.684 mm/unit); clipped to [0.02, min(feasible, 0.25)] unit steps",
+      "doses": [
+        -3.667,
+        3.667
+      ],
+      "family": "OSSE",
+      "hard_hi": null,
+      "hard_lo": null,
+      "id": "knob:L_mm",
+      "knob": "L_mm",
+      "parent_value": 260.4593765953,
+      "role": "depth",
+      "source_span": [
+        180.0,
+        330.0
+      ],
+      "unit": "mm",
+      "version": "op-v1"
+    },
+    "parent": {
+      "conventions": {
+        "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)",
+        "conv_key": "04050540f2f7",
+        "distance_m": 10.0,
+        "source_motion": "normal",
+        "z_throat_convention": "exp(-i*omega*t); z = Z_specific/(rho*c); mass-like loading has Im < 0"
+      },
+      "design_hash": "e85cdd7c61f6",
+      "digest": "2ba28095c90c0ab6e676fd8282adcf1481afd99f1c30a86ea8eb222cadfa9c98",
+      "dup_of": null,
+      "family": "OSSE",
+      "feature_status": "ok",
+      "generation": "20261202T041828Z-9eea76d0b9",
+      "key": "runs/20261120T185416Z-verify-9d392f/designs/e85cdd7c61f6",
+      "method": "verification",
+      "metrics_sha256": "0dedfbffea7c9a86fe421884a06238f683fdedec49ddbde2143a59f5a3541510",
+      "physical_id": "9836ac789cf27ec3",
+      "physical_id_conflict": false,
+      "resolved_from": null,
+      "response_sha256": null,
+      "run": "runs/20261120T185416Z-verify-9d392f",
+      "schema": "di-observation-ref-v1",
+      "snapshot_content_identity": "9eea76d0b9769b02d471a91d964735d87329b42cc86f97774539b5f6470de81c",
+      "tier": "verify"
+    },
+    "plan_digest": "6fc9f13670934905288438c9e74309edbd29b55b9065961eaed3c3d609af8369",
+    "provenance": {
+      "authority_table_digest": "e0db962121d5509329309d77041312778bf7da54b5aa66c8acf373d56124964a",
+      "code": {
+        "note": "git is never called on the DI path",
+        "package_git_sha": null,
+        "rulebook": "di-rules-v1"
+      },
+      "generation": "20261202T041828Z-9eea76d0b9",
+      "index_manifest_digest": "2928d8868883c68eb586f94f9cd50a9a36dcca4ede51902cdaf215f63523e7c0",
+      "snapshot_content_identity": "9eea76d0b9769b02d471a91d964735d87329b42cc86f97774539b5f6470de81c"
+    },
+    "route": {
+      "gap": null,
+      "mode": "exact_parent_refine",
+      "supported": true
+    },
+    "rulebook": "di-rules-v1",
+    "schema": "di-plan-v1",
+    "status": "draft_unapproved",
+    "unknowns": [
+      "sign of effect",
+      "noise floor",
+      "changed-child design hash (filled by the DI4 preview)"
+    ]
+  },
+  "plan_digest": "6fc9f13670934905288438c9e74309edbd29b55b9065961eaed3c3d609af8369",
+  "schema": "horn_explorer_experiment_v1"
+}

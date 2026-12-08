@@ -636,6 +636,12 @@ class App:
             except (TypeError, ValueError):
                 raise ValueError(f"limit must be an int, got {raw!r}") from None
             return NEW.hw_assets(self.root, self.system_store, limit=limit)
+        if sub == "quick" and len(parts) == 1:
+            from .data_hw_quick import hw_quick
+            return hw_quick(self.root, q)
+        if sub == "quick-options" and len(parts) == 1:
+            from .data_hw_quick import hw_quick_options
+            return hw_quick_options(self.root)
         if sub == "drivers" and len(parts) == 1:
             from . import data_hw_new as NEW
             return NEW.hw_drivers(self.root, self.system_store)

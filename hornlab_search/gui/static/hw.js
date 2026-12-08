@@ -536,7 +536,8 @@ export async function viewHwOverview(root) {
     })}
     <div class="run-toolbar">
       <div class="run-actions" style="flex-wrap:wrap">
-        <a class="btn primary btn-sm" href="#/hw/new">New system…</a>
+        <a class="btn primary btn-sm" href="#/hw/quick">Quick two-way check</a>
+        <a class="btn btn-sm" href="#/hw/new">New system…</a>
         <a class="btn btn-sm" href="#/hw/screens">Screens</a>
         <a class="btn btn-sm" href="#/hw/readiness">Readiness &amp; governance</a>
       </div>

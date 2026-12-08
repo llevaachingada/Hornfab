@@ -8,6 +8,7 @@ Start here. This replaces `COLLABORATOR_HANDOFF_2026-12-03.md` and the older Des
 - **Horn Explorer:** search the archive, compare horns, and draft a follow-up search from any horn with local files.
 - **Target profiles:** in a horn's Refine, Explore or Bayesian setup, open *advanced* and choose a
   `hornlab-woofer-target-v1` JSON file. The page shows every changed brief field before you save.
+- **Quick two-way:** pair any solved horn with a library woofer and a box, and see beam match, crossover and bass.
 - **DI, preview release:** diagnose a horn, see earlier experiments, plan a one-knob change, preview the shape,
   and save the experiment configs.
 
@@ -37,6 +38,8 @@ computer, read that as your own clone.
 The other pilots are `68001408e339` and `4140768780f0`. Horn `50fef832c23a` is a CAD body, and DI refuses it by design.
 
 After editing Python code, restart the GUI.
+
+Ready to try everything? Follow the [user testing guide](../guides/USER_TESTING_2026-12-08.md).
 
 ## Known limits of DI
 

@@ -1,0 +1,24 @@
+# Values read from the article text on 2026-12-08, not from its graphs.
+schema: hornlab-woofer-measurements-v1
+driver_id: purifi_ptt10_0x04_nab_01
+upper_crossover:
+  hz: 1500
+  reason: "3 dB down at 30 degrees; the reviewer suggests crossing over near here or lower."
+  source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+excursion_10pct_mm:
+  value: 10.2
+  basis: "Klippel displacement limit for 10% distortion (the lower of motor and suspension)"
+  source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+beam_check:
+  minus3db_30deg_hz: 1500
+  source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+facts:
+  - text: "On-axis response within 1.7 dB from 300 Hz to 2.2 kHz (1/6-octave smoothing), with cone breakup between 2.8 and 5 kHz."
+    source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+    source_type: independent_lab
+  - text: "Distortion was tested at 94 dB, not the 104 dB used for the pro woofers, so do not compare those figures directly."
+    source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+    source_type: independent_lab
+  - text: "Dust cap 3.5 in (89 mm) across. Published Xmax is 14.75 mm."
+    source_url: https://audioxpress.com/article/test-bench-purifi-audio-ptt10-0x04-nab-01-10-midbass-woofer
+    source_type: independent_lab

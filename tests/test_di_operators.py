@@ -515,3 +515,32 @@ def test_rounded_dose_never_exceeds_its_limit():
         for x in (v, -v):
             got = O._sig4(x)
             assert abs(got) <= abs(x) and abs(got - x) <= abs(x) * 1.1e-3 and got * x > 0
+
+
+def test_a_found_horn_is_rebuilt_from_its_stored_parameters(tmp_path):
+    """A design a search found (not the config seed) gets the same exact-hash gate as the seed."""
+    from hornlab_search.config import load_config
+    from hornlab_search.design.space import DesignSpace
+
+    cfg_path = _write_run_config(tmp_path, "r_grid", EXAMPLES / "typologies" / "grid_ellipse.yaml",
+                                 EXAMPLES / "briefs" / "axi_90x90_1in.yaml")
+    _key, seed, _ = _design_dir(tmp_path, "r_grid", cfg_path)
+    cfg = load_config(cfg_path)
+    knobs = {**cfg.seed_params, "L_mm": 170.0}
+    found = DesignSpace.from_config(O.replace(cfg, seed_params=knobs)).seed
+    assert found.hash() != seed
+    folder = tmp_path / "runs/r_grid/designs" / found.hash()
+    folder.mkdir()
+    stored = folder / "design.json"
+    stored.write_text(json.dumps({"params": found.params, "generator": {"knobs": knobs}}), encoding="utf-8")
+    key = f"runs/r_grid/designs/{found.hash()}"
+    snap = _Snap([_row(key, "runs/r_grid", found.hash())])
+    host = O._host(snap, tmp_path, {"key": key})
+    assert host["seed_gate"] and host["record_ok"] and host["seed_hash"] == found.hash()
+    assert host["cfg"].raw["seed_params"]["L_mm"] == 170.0 and cfg.seed_params["L_mm"] != 170.0
+    assert stored.absolute() in host["_config_inputs"]
+    # stored knobs that do not reproduce the hash are refused, never approximated
+    stored.write_text(json.dumps({"params": found.params, "generator": {"knobs": {**knobs, "L_mm": 171.0}}}),
+                      encoding="utf-8")
+    changed = O._host(snap, tmp_path, {"key": key})
+    assert changed["seed_gate"] is False and O.authority_refusal(changed) == "parent_seed_mismatch"
