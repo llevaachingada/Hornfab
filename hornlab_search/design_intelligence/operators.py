@@ -33,6 +33,7 @@ from .contracts import DIError, KNOB_ROLES as KNOB_ROLES_VOCAB, KNOB_ROLES_VOCAB
 
 OPERATOR_VERSION = "op-v1"
 AUTHORITY_SCHEMA = "di-authority-v1"
+AUTHORITY_INDEX_SCHEMA = "di-index-authority-v2"
 DOSE_TARGET_RMS_MM = 3.0          # 02 section 4 default dose rule (owner-revisable)
 DOSE_UNIT_MIN = 0.02
 DOSE_UNIT_MAX = 0.25
@@ -280,7 +281,7 @@ def _host(snap, root, obs_ref: dict) -> dict:
         hit = _HOST.get(cache_key_value)
     if hit is not None:
         try:
-            if hit.get("ok") and hit.get("_source_identity") == _host_source_identity(hit):
+            if hit.get("ok") and hit["_config_inputs"] == _host_source_identity(hit):
                 return hit
         except OSError:
             pass
@@ -288,11 +289,6 @@ def _host(snap, root, obs_ref: dict) -> dict:
         with _lock:
             _HOST.pop(cache_key_value, None)
     result = _host_uncached(snap, root, obs_ref)
-    if result.get("ok"):
-        try:
-            result["_source_identity"] = _host_source_identity(result)
-        except OSError:
-            return result
     if result.get("ok"):
         with _lock:
             if len(_HOST) >= _HOST_MAX:
@@ -319,8 +315,14 @@ def _host_uncached(snap, root, obs_ref: dict) -> dict:
     except (L.LaunchpadError, FileNotFoundError, OSError) as exc:
         return {"ok": False, "row": row, "status": "not_supported", "code": "no_source_config",
                 "reason": str(exc)[:300], "key": key}
+    config_inputs: dict[Path, str | None] = {}
+    # Launchpad may fall back to the parent run config for a tier directory.
+    # Bind the absent higher-priority candidate as well as the loaded bytes.
+    tier_config = _ddir.parent.parent / "config.yaml"
+    if cfg_file != tier_config:
+        config_inputs[tier_config.absolute()] = None
     try:
-        cfg = load_config(cfg_file)
+        cfg = load_config(cfg_file, input_hashes=config_inputs)
     except (ConfigError, OSError, ValueError) as exc:
         return {"ok": False, "row": row, "status": "not_supported", "code": "config_unreadable",
                 "reason": f"{type(exc).__name__}: {str(exc)[:260]}", "key": key,
@@ -351,6 +353,7 @@ def _host_uncached(snap, root, obs_ref: dict) -> dict:
             record_reason = f"{type(exc).__name__}: {str(exc)[:160]}"
     return {"ok": True, "row": row, "key": key, "cfg": cfg, "cfg_file": Path(cfg_file),
             "space": space, "family": str(cfg.family), "seed_gate": gate,
+            "_config_inputs": config_inputs,
             "seed_hash": seed_hash, "record_ok": record_ok, "record_reason": record_reason,
             "record_mouth_height_mm": mouth_height}
 
@@ -517,28 +520,28 @@ def clear_authority_cache() -> None:
         _AUTH.clear()
 
 
-def _host_source_identity(host: dict) -> tuple:
+def _host_source_identity(host: dict) -> dict[Path, str | None]:
     import hashlib
-    cfg_file = Path(host["cfg_file"])
-    brief = getattr(host["cfg"], "brief_file", None)
-    brief_path = Path(brief) if brief else None
-    if brief_path and not brief_path.is_absolute():
-        brief_path = cfg_file.parent / brief_path
-    brief_bytes = brief_path.read_bytes() if brief_path and brief_path.is_file() else b""
-    return (hashlib.sha256(cfg_file.read_bytes()).hexdigest(), hashlib.sha256(brief_bytes).hexdigest())
+
+    current = {}
+    for path, expected in host["_config_inputs"].items():
+        if expected is None and not path.exists():
+            current[path] = None
+        else:
+            current[path] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return current
 
 
 def authority_identity(host: dict) -> dict:
     """Bind cached authority to the exact seed configuration and implementation."""
     import hashlib
+    from .authority_runtime import runtime_identity
+
     def sha(path):
         return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-    cfg_file = Path(host["cfg_file"])
-    cfg = host["cfg"]
-    brief = getattr(cfg, "brief_file", None)
-    brief_path = Path(brief) if brief else None
-    if brief_path and not brief_path.is_absolute():
-        brief_path = cfg_file.parent / brief_path
+    config_inputs = host["_config_inputs"]
+    if not config_inputs or config_inputs != _host_source_identity(host):
+        raise ValueError("configuration inputs changed since the authority host was loaded")
     # Hash all Python sources in the package, including dirty files. The Jacobian can
     # reach family generators and record/edit helpers indirectly; a narrow list is unsafe.
     package = Path(__file__).resolve().parents[1]
@@ -551,16 +554,17 @@ def authority_identity(host: dict) -> dict:
     import platform
     import sys
     versions = {}
-    for name in ("numpy", "scipy", "PyYAML", "hornlab-mesher", "hornlab-beat-bem",
+    for name in ("numpy", "scipy", "PyYAML", "hornlab-waveguide-mesher", "hornlab-beat-bem",
                  "hornlab-bempp-bem", "hornlab-plots"):
         try:
             versions[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
             versions[name] = None
-    return {"seed_hash": host["seed_hash"], "config_sha256": sha(cfg_file),
-            "brief_sha256": sha(brief_path) if brief_path and brief_path.is_file() else None,
+    return {"seed_hash": host["seed_hash"],
+            "config_inputs": {path.as_posix(): config_inputs[path] for path in sorted(config_inputs)},
             "package_sources_sha256": code.hexdigest(), "python": platform.python_version(),
-            "python_executable_sha256": sha(sys.executable), "distribution_versions": versions}
+            "python_executable_sha256": sha(sys.executable), "distribution_versions": versions,
+            "runtime": runtime_identity()}
 
 
 def indexed_authority(snap, root, host: dict) -> dict | None:
@@ -586,7 +590,7 @@ def indexed_authority(snap, root, host: dict) -> dict | None:
         with gzip.open(target / "authority.json.gz", "rt", encoding="utf-8") as f:
             data = json.load(f)
         expected = ((manifest.get("inputs") or {}).get("authority") or {}).get("digest")
-        if (not expected or data.get("schema") != "di-index-authority-v1"
+        if (not expected or data.get("schema") != AUTHORITY_INDEX_SCHEMA
                 or data.get("generation") != snap.generation or C.digest(data) != expected):
             return None
         entry = (data.get("entries") or {}).get(host["key"]) or {}
@@ -596,7 +600,7 @@ def indexed_authority(snap, root, host: dict) -> dict | None:
         if table.get("schema") != AUTHORITY_SCHEMA or table.get("design_hash") != host["seed_hash"]:
             return None
         return table
-    except (OSError, ValueError, TypeError, KeyError):
+    except (OSError, ImportError, ValueError, TypeError, KeyError):
         return None
 
 

@@ -587,6 +587,23 @@ def test_authority_artifact_tampering_abstains(tmp_path, monkeypatch):
     assert O.indexed_authority(snap, tmp_path, host) is None
 
 
+def test_authority_build_refuses_inputs_changed_during_computation(tmp_path, monkeypatch):
+    import gzip
+    from hornlab_search.design_intelligence import operators as O
+
+    gen = _write_grid_repo(tmp_path)
+    key = _keys_by_run(tmp_path, gen)["runs/r_grid"][0]
+    fingerprints = iter(({"runtime": "before"}, {"runtime": "after"}))
+    monkeypatch.setattr(O, "authority_identity", lambda _host: next(fingerprints))
+    monkeypatch.setattr(O, "compute_authority", lambda space, cfg: {
+        "schema": O.AUTHORITY_SCHEMA, "design_hash": space.seed.hash(), "knobs": {}})
+    I.build(tmp_path, gen, keys=[key], authority_keys=[key], workers=1, manifests=[])
+    path = tmp_path / "runs/explorer/di" / gen / "authority.json.gz"
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        entry = json.load(stream)["entries"][key]
+    assert entry == {"status": "refused", "reason": "ValueError: authority inputs changed during computation"}
+
+
 def test_failed_publish_restores_previous_index(tmp_path, monkeypatch):
     gen = _write_grid_repo(tmp_path)
     I.build(tmp_path, gen, families=["FREEFORM"], workers=1, manifests=[])

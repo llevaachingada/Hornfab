@@ -212,13 +212,16 @@ MOUNTING_DEFAULT_MARGIN_MM = 25.0    # hornlab_mesher HornEnclosure.space_*_mm d
 MOUNTING_DEFAULT_EDGE_MM = 18.0      # hornlab_mesher HornEnclosure.edge_mm default
 
 
-def _resolve_path(p, *bases) -> Path:
+def _resolve_path(p, *bases, input_hashes: dict[Path, str | None] | None = None) -> Path:
     p = Path(p)
-    if p.is_absolute() or p.exists():
+    if p.is_absolute():
         return p
-    for b in bases:
-        if b is not None and (Path(b) / p).exists():
-            return Path(b) / p
+    for candidate in (p, *(Path(base) / p for base in bases if base is not None)):
+        if candidate.exists():
+            return candidate
+        if input_hashes is not None:
+            if input_hashes.setdefault(candidate.absolute(), None) is not None:
+                raise ConfigError(f"configuration input disappeared while loading: {candidate}")
     return p
 
 
@@ -233,7 +236,7 @@ def _deep_merge(base: dict, child: dict) -> dict:
     return out
 
 
-def _load_yaml_extends(path, _chain: tuple = ()):
+def _load_yaml_extends(path, _chain: tuple = (), *, input_hashes: dict[Path, str | None] | None = None):
     """Read a YAML file and resolve its ``extends:`` (a path or list of paths, relative to the
     file that names them) recursively. Bases merge in list order (later wins), then the file's
     own keys win over all bases. The ``extends`` key never survives, so a config written with
@@ -247,7 +250,13 @@ def _load_yaml_extends(path, _chain: tuple = ()):
         raise ConfigError(f"extends cycle: {show}")
     if _chain and not path.is_file():
         raise ConfigError(f"extends: file not found: {path} (chain: {show})")
-    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = path.read_bytes()
+    if input_hashes is not None:
+        digest = hashlib.sha256(data).hexdigest()
+        if input_hashes.setdefault(path.absolute(), digest) != digest:
+            raise ConfigError(f"configuration input changed while loading: {path}")
+    text = data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    raw = yaml.safe_load(text)
     if not isinstance(raw, dict):
         if _chain:
             raise ConfigError(f"extends: {path} top level must be a mapping (chain: {show})")
@@ -260,7 +269,7 @@ def _load_yaml_extends(path, _chain: tuple = ()):
         raise ConfigError(f"{path.name}: extends must be a path or a list of paths")
     merged: dict = {}
     for e in ext:
-        merged = _deep_merge(merged, _load_yaml_extends(path.parent / e, chain))
+        merged = _deep_merge(merged, _load_yaml_extends(path.parent / e, chain, input_hashes=input_hashes))
     return _deep_merge(merged, raw)
 
 
@@ -371,11 +380,11 @@ def _validate_envelope(env, where: str) -> None:
             raise ConfigError(str(exc)) from None
 
 
-def load_brief(path) -> dict:
+def load_brief(path, *, input_hashes: dict[Path, str | None] | None = None) -> dict:
     """A design brief: driver exit, size envelope, symmetry class, source cap, target and weights
     (docs/TYPOLOGY_PLAN.md s3). It makes J comparable across typologies. Raises ConfigError."""
     path = Path(path)
-    raw = _load_yaml_extends(path)
+    raw = _load_yaml_extends(path, input_hashes=input_hashes)
     where = f"brief {path.name}"
     if not isinstance(raw, dict):
         raise ConfigError(f"{where}: top level must be a mapping")
@@ -1507,8 +1516,8 @@ def _build(cls, section: dict, where: str, optional: tuple[str, ...] = ()):
     return cls(**kwargs)
 
 
-def load_config(path, *, brief=None, cma_seed: int | None = None,
-                backend: str | None = None) -> Config:
+def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str | None = None,
+                input_hashes: dict[Path, str | None] | None = None) -> Config:
     """YAML -> Config. ``brief`` (a path; or the config's own ``brief:`` key) replaces the target
     and weights with the brief's and records the brief in ``raw`` so ``config_sha`` covers it.
     ``cma_seed`` overrides ``search.seed``. A ``generator:`` block makes this a typology config
@@ -1517,9 +1526,12 @@ def load_config(path, *, brief=None, cma_seed: int | None = None,
     ``backend`` applies a CLI ``--backend`` override BEFORE validation and records it in ``raw`` so
     ``config_sha`` and the run snapshot match what actually ran. ``cuda_fused`` is CUDA-only and is
     dropped from ``raw`` when the effective backend is not ``beat_cuda`` (it must not survive an
-    override and then trip ``solve.beat._assert_cuda_fused_path`` at the first solve)."""
+    override and then trip ``solve.beat._assert_cuda_fused_path`` at the first solve).
+
+    If supplied, ``input_hashes`` receives the exact YAML file hashes and the absent paths
+    checked before selecting an external brief. An embedded brief is covered by its YAML."""
     path = Path(path)
-    raw = _load_yaml_extends(path)
+    raw = _load_yaml_extends(path, input_hashes=input_hashes)
     if not isinstance(raw, dict):
         raise ConfigError(f"{path}: top level must be a mapping")
     where = path.name
@@ -1548,14 +1560,15 @@ def load_config(path, *, brief=None, cma_seed: int | None = None,
     if raw.get("objective") is not None:
         obj_cfg = _validate_objective_block(raw["objective"], where)
     if brief_path is not None:
-        bp = _resolve_path(brief_path, path.parent, Path(__file__).resolve().parents[1])
+        bp = _resolve_path(brief_path, path.parent, Path(__file__).resolve().parents[1],
+                           input_hashes=input_hashes)
         if not Path(bp).exists():
             raise ConfigError(
                 f"{where}: brief_file {brief_path!r} could not be found; "
                 f"tried relative to config dir ({path.parent}) and repo root. "
                 f"Use an absolute path or a path relative to the config file."
             )
-        brief_d = load_brief(bp)
+        brief_d = load_brief(bp, input_hashes=input_hashes)
         raw["target"] = dict(brief_d["target"])
         raw["weights"] = dict(brief_d["weights"])
         raw["brief"] = {k: v for k, v in brief_d.items() if k != "path"}

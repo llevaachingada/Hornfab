@@ -553,15 +553,20 @@ def build(root, generation: str, *, families=None, replace: bool = False, worker
                 authority_entries[key] = {"status": "refused", "reason": host.get("reason")}
             elif not host.get("seed_gate"):
                 authority_entries[key] = {"status": "refused", "reason": "parent_seed_mismatch"}
+            elif not host.get("record_ok"):
+                authority_entries[key] = {"status": "refused",
+                                          "reason": host.get("record_reason") or "record_unavailable"}
             else:
                 try:
+                    identity = O.authority_identity(host)
                     table = O.compute_authority(host["space"], host["cfg"])
-                    authority_entries[key] = {"status": "ok", "identity": O.authority_identity(host),
-                                              "table": table}
+                    if O.authority_identity(host) != identity:
+                        raise ValueError("authority inputs changed during computation")
+                    authority_entries[key] = {"status": "ok", "identity": identity, "table": table}
                 except Exception as exc:
                     authority_entries[key] = {"status": "refused", "reason":
                                               f"{type(exc).__name__}: {str(exc)[:200]}"}
-        authority_data = {"schema": "di-index-authority-v1", "generation": generation,
+        authority_data = {"schema": O.AUTHORITY_INDEX_SCHEMA, "generation": generation,
                           "entries": authority_entries}
 
         # 3. P2 mining from the same host resolution (unit coordinates)

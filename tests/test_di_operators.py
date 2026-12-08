@@ -27,14 +27,15 @@ def test_host_cache_separates_roots_and_observations(tmp_path, monkeypatch):
     class Snapshot:
         generation = "same-generation"
 
-    from types import SimpleNamespace
+    from hashlib import sha256
+
     source = tmp_path / "config.yaml"
     source.write_text("initial", encoding="utf-8")
     calls = []
     def resolve(snap, root, obs):
         calls.append((root, obs["key"]))
         return {"ok": True, "root": str(root), "key": obs["key"],
-                "cfg_file": source, "cfg": SimpleNamespace(brief_file=None)}
+                "cfg_file": source, "_config_inputs": {source: sha256(source.read_bytes()).hexdigest()}}
 
     monkeypatch.setattr(O, "_host_uncached", resolve)
     O.clear_host_cache()
@@ -130,6 +131,116 @@ def rows_repo(tmp_path_factory):
     key, h, _ddir = _design_dir(root, "r_fav", cfg_path)
     snap = _Snap([_row(key, "runs/r_fav", h)])
     return {"root": root, "snap": snap, "key": key}
+
+
+def test_authority_tracks_ancestor_and_effective_brief_bytes(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    cfg_path = _write_run_config(
+        tmp_path, "r_grid", EXAMPLES / "typologies" / "grid_ellipse.yaml",
+        EXAMPLES / "briefs" / "axi_90x90_1in.yaml",
+    )
+    base = cfg_path.with_name("base.yaml")
+    cfg_path.replace(base)
+    cfg_path.write_text("extends: base.yaml\n", encoding="utf-8")
+    brief = cfg_path.parent / "briefs/brief.yaml"
+    brief_base = brief.with_name("base-brief.yaml")
+    brief.replace(brief_base)
+    brief.write_text("extends: base-brief.yaml\n", encoding="utf-8")
+    key, design_hash, _ = _design_dir(tmp_path, "r_grid", cfg_path)
+    snap = _Snap([_row(key, "runs/r_grid", design_hash)])
+    ref = {"key": key}
+
+    host = O._host(snap, tmp_path, ref)
+    identity = O.authority_identity(host)
+    shadow = tmp_path / "briefs/brief.yaml"
+    assert identity["config_inputs"][shadow.as_posix()] is None
+    for path in (cfg_path, base, brief, brief_base):
+        assert identity["config_inputs"][path.as_posix()]
+    for path in (base, brief_base):
+        path.write_bytes(path.read_bytes() + b"\n# source bytes changed\n")
+        with pytest.raises(ValueError, match="configuration inputs changed"):
+            O.authority_identity(host)
+        host = O._host(snap, tmp_path, ref)
+        changed = O.authority_identity(host)
+        assert changed["config_inputs"][path.as_posix()] != identity["config_inputs"][path.as_posix()]
+        identity = changed
+
+    shadow.parent.mkdir()
+    shutil.copyfile(brief_base, shadow)
+    with pytest.raises(ValueError, match="configuration inputs changed"):
+        O.authority_identity(host)
+    shifted = O.authority_identity(O._host(snap, tmp_path, ref))
+    assert shifted["config_inputs"][shadow.as_posix()]
+    assert brief.as_posix() not in shifted["config_inputs"]
+
+
+def test_authority_tracks_higher_priority_archive_tier_config(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    cfg_path = _write_run_config(
+        tmp_path, "r_grid", EXAMPLES / "typologies" / "grid_ellipse.yaml",
+        EXAMPLES / "briefs" / "axi_90x90_1in.yaml",
+    )
+    raw = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+    raw.pop("brief_file")
+    raw["brief"] = yaml.safe_load((cfg_path.parent / "briefs/brief.yaml").read_text(encoding="utf-8"))
+    cfg_path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    key, design_hash, _ = _design_dir(tmp_path, "r_grid/screen", cfg_path)
+    snap = _Snap([_row(key, "runs/r_grid/screen", design_hash)])
+    ref = {"key": key}
+    shadow = cfg_path.parent / "screen/config.yaml"
+    host = O._host(snap, tmp_path, ref)
+    assert host["seed_gate"] and host["cfg_file"] == cfg_path
+    before = O.authority_identity(host)
+    assert before["config_inputs"][shadow.as_posix()] is None
+
+    shadow.write_bytes(cfg_path.read_bytes())
+    with pytest.raises(ValueError, match="configuration inputs changed"):
+        O.authority_identity(host)
+    selected = O._host(snap, tmp_path, ref)
+    assert selected["seed_gate"] and selected["cfg_file"] == shadow
+    after = O.authority_identity(selected)
+    assert after["config_inputs"][shadow.as_posix()]
+    assert cfg_path.as_posix() not in after["config_inputs"]
+    assert before != after
+
+    shadow.unlink()
+    restored = O._host(snap, tmp_path, ref)
+    assert restored["seed_gate"] and restored["cfg_file"] == cfg_path
+    assert O.authority_identity(restored) == before
+
+
+def test_indexed_authority_refuses_legacy_schema_with_valid_digests(tmp_path, monkeypatch):
+    import gzip
+    import hashlib
+    from hornlab_search.design_intelligence import contracts as C
+
+    snap = _Snap([])
+    snap.path = tmp_path / "snapshot.json.gz"
+    snap.path.write_bytes(b"pinned snapshot")
+    snap.meta = {"content_identity": "snapshot-identity"}
+    target = tmp_path / "runs/explorer/di" / snap.generation
+    target.mkdir(parents=True)
+    host = {"seed_gate": True, "key": "parent", "seed_hash": "seed"}
+    identity = {"config_inputs": {}}
+    table = {"schema": O.AUTHORITY_SCHEMA, "design_hash": "seed", "knobs": {}}
+    monkeypatch.setattr(O, "authority_identity", lambda _: identity)
+    data = {"generation": snap.generation,
+            "entries": {"parent": {"status": "ok", "identity": identity, "table": table}}}
+
+    def write_authority(schema):
+        data["schema"] = schema
+        with gzip.open(target / "authority.json.gz", "wt", encoding="utf-8") as stream:
+            json.dump(data, stream)
+        manifest = {"generation": snap.generation, "snapshot_content_identity": "snapshot-identity",
+                    "inputs": {"snapshot_sha256": hashlib.sha256(snap.path.read_bytes()).hexdigest(),
+                               "authority": {"digest": C.digest(data)}}}
+        manifest["manifest_digest"] = C.digest(manifest)
+        (target / "MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    write_authority(O.AUTHORITY_INDEX_SCHEMA)
+    assert O.indexed_authority(snap, tmp_path, host) == table
+    write_authority("di-index-authority-v1")
+    assert O.indexed_authority(snap, tmp_path, host) is None
 
 
 # --------------------------------------------------------------------------- descriptor tests
