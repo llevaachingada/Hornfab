@@ -92,7 +92,7 @@ def _alternatives(root, ts: Path, curve: dict, box: dict, pairing: dict) -> list
         limit = (measured or {}).get("upper_crossover") or {}
         cone, _ = QT.with_measured_excursion(cone, measured)
         row = {"id": path.stem, "name": cone.name, "measured": measured is not None,
-               "suggested": QT.match(curve, cone, woofer_max_hz=limit.get("hz"), **pairing)["suggested"]}
+               "suggested": QT.match(curve, cone, woofer_max_hz=limit.get("hz"), beam=QT.beam_model(cone, measured), **pairing)["suggested"]}
         try:
             bass = QT.bass(cone, **box)
             row.update(f3_hz=bass["f3_hz"], max_40_db=bass["max_spl_db"]["40"])
@@ -135,7 +135,7 @@ def hw_quick(root, q: dict) -> dict:
                    "excursion": excursion, "power_w": cone.p_aes_w, "source_url": cone.source},
         "compression_driver": cd,
         "bass": QT.bass(cone, **box),
-        "match": QT.match(curve, cone, woofer_max_hz=limit.get("hz"), xo_hz=one("xo"), **pairing),
+        "match": QT.match(curve, cone, woofer_max_hz=limit.get("hz"), beam=QT.beam_model(cone, measured), xo_hz=one("xo"), **pairing),
         "alternatives": _alternatives(root, ts, curve, box, pairing) if one("all") else None,
         "levels": QT.level_start(cone, cd and cd["sensitivity_db"], cd and cd["ohm"]),
         "measurements": measured, "limits": list(QT.LIMITS),

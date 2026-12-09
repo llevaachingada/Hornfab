@@ -8,9 +8,21 @@ ownership of its selected solve lane.
 
 ## Environment
 
+**New computer:** create the engine once, then check it with `hornlab-search doctor` (`bayes-engine` should say ready).
+
+```powershell
+py -3.12 -m venv .venv-bayes
+```
+
+```powershell
+.venv-bayes\Scripts\python.exe -m pip install -e ".[bayes,dev]"
+```
+
+To use another interpreter, set `HORNLAB_STUDY_PYTHON` to its full path.
+
 The normal GUI/CMA interpreter remains `.venv/Scripts/python.exe`. Study workers
 prefer a current interpreter containing Torch, BoTorch, GPyTorch and the mesher;
-otherwise they select `../oc-wt/bo-study/bayes-venv/Scripts/python.exe`.
+otherwise they select `.venv-bayes` in the checkout, then the owner's `../oc-wt/bo-study/bayes-venv/Scripts/python.exe`.
 That isolated environment now contains the project's pinned HornLab dependencies.
 Rebuild it from the canonical checkout with its interpreter and
 `-m pip install -e ".[bayes,dev]"`. Never hand-edit installed packages.

@@ -1,4 +1,4 @@
-﻿"""Can our expression vocabulary represent ATH CORE's wall-angle law?
+"""Can our expression vocabulary represent ATH CORE's wall-angle law?
 
 CORE: a(p) = 5 + 35*sf(4,12,15,16,1,0.618,p) - 15*cos(p)^10, with the Gielis superformula
 sf(theta) = (|cos(m*theta/4)/a|^n2 + |sin(m*theta/4)/b|^n3)^(-1/n1).

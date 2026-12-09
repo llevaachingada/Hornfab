@@ -1,0 +1,328 @@
+{
+ "schema": "hornlab-di-pairs-v1",
+ "fidelity": "screen",
+ "remesh_noise": "not measured",
+ "review": "unreviewed",
+ "rows": [
+  {
+   "parent": "e85cdd7c61f6",
+   "knob": "L_mm",
+   "dose": -3.667,
+   "design": "f2f59e97a2bc",
+   "band_hz": [
+    1027.68,
+    1178.35
+   ],
+   "plane": "v",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 1,
+    "control": 66.913,
+    "treated": 67.854,
+    "change": 0.942
+   },
+   "other_plane": {
+    "status": "no_measurable_effect",
+    "points": 1,
+    "control": 62.076,
+    "treated": 62.123,
+    "change": 0.047
+   },
+   "loading": {
+    "status": "no_measurable_effect",
+    "points": 3,
+    "control": 1.122,
+    "treated": 1.121,
+    "change": -0.001
+   }
+  },
+  {
+   "parent": "e85cdd7c61f6",
+   "knob": "L_mm",
+   "dose": 3.667,
+   "design": "36529ca5170f",
+   "band_hz": [
+    1027.68,
+    1178.35
+   ],
+   "plane": "v",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 1,
+    "control": 66.913,
+    "treated": 66.018,
+    "change": -0.894
+   },
+   "other_plane": {
+    "status": "no_measurable_effect",
+    "points": 1,
+    "control": 62.076,
+    "treated": 62.013,
+    "change": -0.063
+   },
+   "loading": {
+    "status": "no_measurable_effect",
+    "points": 3,
+    "control": 1.122,
+    "treated": 1.122,
+    "change": -0.001
+   }
+  },
+  {
+   "parent": "68001408e339",
+   "knob": "k",
+   "dose": -0.1619,
+   "design": "1210beeb304a",
+   "band_hz": [
+    5000.0,
+    8000.0
+   ],
+   "plane": "h",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 2,
+    "control": 54.698,
+    "treated": 55.141,
+    "change": 0.443
+   },
+   "other_plane": {
+    "status": "no_measurable_effect",
+    "points": 2,
+    "control": 51.835,
+    "treated": 52.15,
+    "change": 0.315
+   },
+   "loading": {
+    "status": "measured",
+    "points": 3,
+    "control": 0.713,
+    "treated": 0.664,
+    "change": -0.049
+   }
+  },
+  {
+   "parent": "68001408e339",
+   "knob": "k",
+   "dose": 0.02753,
+   "design": "33c53f3e9a8e",
+   "band_hz": [
+    5000.0,
+    8000.0
+   ],
+   "plane": "h",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 2,
+    "control": 54.698,
+    "treated": 54.557,
+    "change": -0.141
+   },
+   "other_plane": {
+    "status": "no_measurable_effect",
+    "points": 2,
+    "control": 51.835,
+    "treated": 51.78,
+    "change": -0.055
+   },
+   "loading": {
+    "status": "no_measurable_effect",
+    "points": 3,
+    "control": 0.713,
+    "treated": 0.721,
+    "change": 0.008
+   }
+  },
+  {
+   "parent": "4140768780f0",
+   "knob": "g_L_mm",
+   "dose": -3.642,
+   "design": "8588e8e5d027",
+   "band_hz": [
+    1027.68,
+    2335.35
+   ],
+   "plane": "v",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 63.683,
+    "treated": 63.947,
+    "change": 0.264
+   },
+   "other_plane": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 75.522,
+    "treated": 75.445,
+    "change": -0.077
+   },
+   "loading": {
+    "status": "no_measurable_effect",
+    "points": 3,
+    "control": 0.113,
+    "treated": 0.113,
+    "change": -0.0
+   }
+  },
+  {
+   "parent": "4140768780f0",
+   "knob": "g_L_mm",
+   "dose": 3.085,
+   "design": "87b3bb94386e",
+   "band_hz": [
+    1027.68,
+    2335.35
+   ],
+   "plane": "v",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 63.683,
+    "treated": 63.477,
+    "change": -0.206
+   },
+   "other_plane": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 75.522,
+    "treated": 75.624,
+    "change": 0.102
+   },
+   "loading": {
+    "status": "no_measurable_effect",
+    "points": 3,
+    "control": 0.113,
+    "treated": 0.113,
+    "change": 0.0
+   }
+  },
+  {
+   "parent": "4140768780f0",
+   "knob": "g_a_h_deg",
+   "dose": -1.14,
+   "design": "58a50069e655",
+   "band_hz": [
+    1027.68,
+    2335.35
+   ],
+   "plane": "v",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 63.683,
+    "treated": 63.627,
+    "change": -0.056
+   },
+   "other_plane": {
+    "status": "measured",
+    "points": 4,
+    "control": 75.522,
+    "treated": 74.199,
+    "change": -1.323
+   },
+   "loading": {
+    "status": "no_measurable_effect",
+    "points": 3,
+    "control": 0.113,
+    "treated": 0.118,
+    "change": 0.005
+   }
+  },
+  {
+   "parent": "4140768780f0",
+   "knob": "g_a_h_deg",
+   "dose": 0.4787,
+   "design": "89a566b4266e",
+   "band_hz": [
+    1027.68,
+    2335.35
+   ],
+   "plane": "v",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 63.683,
+    "treated": 63.702,
+    "change": 0.019
+   },
+   "other_plane": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 75.522,
+    "treated": 76.155,
+    "change": 0.633
+   },
+   "loading": {
+    "status": "no_measurable_effect",
+    "points": 3,
+    "control": 0.113,
+    "treated": 0.111,
+    "change": -0.002
+   }
+  },
+  {
+   "parent": "4140768780f0",
+   "knob": "g_a_v_deg",
+   "dose": -1.371,
+   "design": "6944e5436f1d",
+   "band_hz": [
+    1027.68,
+    2335.35
+   ],
+   "plane": "v",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 63.683,
+    "treated": 63.861,
+    "change": 0.178
+   },
+   "other_plane": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 75.522,
+    "treated": 75.628,
+    "change": 0.106
+   },
+   "loading": {
+    "status": "no_measurable_effect",
+    "points": 3,
+    "control": 0.113,
+    "treated": 0.118,
+    "change": 0.005
+   }
+  },
+  {
+   "parent": "4140768780f0",
+   "knob": "g_a_v_deg",
+   "dose": 1.242,
+   "design": "e0389cc404a7",
+   "band_hz": [
+    1027.68,
+    2335.35
+   ],
+   "plane": "v",
+   "primary": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 63.683,
+    "treated": 63.72,
+    "change": 0.037
+   },
+   "other_plane": {
+    "status": "no_measurable_effect",
+    "points": 4,
+    "control": 75.522,
+    "treated": 75.456,
+    "change": -0.065
+   },
+   "loading": {
+    "status": "no_measurable_effect",
+    "points": 3,
+    "control": 0.113,
+    "treated": 0.109,
+    "change": -0.004
+   }
+  }
+ ]
+}

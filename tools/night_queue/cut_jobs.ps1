@@ -12,8 +12,9 @@ param(
     [Parameter(Mandatory = $true)][int]$WaitPid,
     [Parameter(Mandatory = $true)][string[]]$Match,
     [string]$Log = "runs\nights\cut_jobs.log",
-    [string]$Repo = "C:\Users\hunte\Hrns\hornlab-search"
+    [string]$Repo = ""                                    # default: this checkout
 )
+if (-not $Repo) { $Repo = Split-Path (Split-Path $PSScriptRoot) }
 Set-Location $Repo
 function Note($m) { "$(Get-Date -Format s) $m" | Out-File -FilePath (Join-Path $Repo $Log) -Append -Encoding utf8 }
 Note "cut_jobs start: wait pid $WaitPid; match $($Match -join ', ')"

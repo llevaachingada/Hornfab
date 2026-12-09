@@ -43,8 +43,8 @@ Ready to try everything? Follow the [user testing guide](../guides/USER_TESTING_
 
 ## Known limits of DI
 
-- **Suggestions are geometric, not proven acoustically.** The archive has zero controlled before/after pairs, so
-  no knob has a measured effect yet. Plans are two-sided tests for that reason.
+- **Suggested steps are too small.** In the first controlled tests 0 of 10 were measurable; at up to 4x the step 5 of 10 were
+  ([results](../evidence/di7b_larger_steps_2026-12-08/README.md)). Three horns, not yet reviewed.
 - **Literature lookup is advisory.** It missed its accuracy target in the blind test (recall 0.17 against 0.80).
 - **No noise-floor arm.** The optional remesh arm cannot be saved, so a plan's noise floor is unknown.
 - Gate G3 was not passed. The owner released DI as a preview on 2026-12-08, with rows 6 and 7 (reviewed pairs,
@@ -62,6 +62,10 @@ $env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1
 
 Install the `[bayes]`, `[qd]` and `[analysis]` extras as well, or the optimiser tests fail. Latest results are at
 the top of [CONTINUITY.md](../CONTINUITY.md).
+
+## Check the math
+
+Start with the [optimizer and applied-math audit](../evidence/math_audit_2026-12-08/README.md). Each answer has a command.
 
 ## What to do next
 

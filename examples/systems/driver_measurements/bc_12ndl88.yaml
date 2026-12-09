@@ -1,0 +1,21 @@
+# Values read from the article text on 2026-12-08, not from its graphs.
+schema: hornlab-woofer-measurements-v1
+driver_id: bc_12ndl88
+upper_crossover:
+  hz: 900
+  reason: "3 dB down at 30 degrees; the reviewer calls this a reasonable crossover frequency."
+  source_url: https://audioxpress.com/article/Test-Bench-B-C-Speakers-12NDL88-12-Woofer
+excursion_10pct_mm:
+  value: 6.2
+  basis: "Klippel displacement limit for 10% distortion (the lower of motor and suspension)"
+  source_url: https://audioxpress.com/article/Test-Bench-B-C-Speakers-12NDL88-12-Woofer
+beam_check:
+  minus3db_30deg_hz: 900
+  source_url: https://audioxpress.com/article/Test-Bench-B-C-Speakers-12NDL88-12-Woofer
+facts:
+  - text: "Smoothly rising response, within 2.5 dB from 400 Hz up to a small peak at 2.1 kHz."
+    source_url: https://audioxpress.com/article/Test-Bench-B-C-Speakers-12NDL88-12-Woofer
+    source_type: independent_lab
+  - text: "Dust cap 4.5 in (114 mm) across. Published Xmax is 8 mm."
+    source_url: https://audioxpress.com/article/Test-Bench-B-C-Speakers-12NDL88-12-Woofer
+    source_type: independent_lab

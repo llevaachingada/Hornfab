@@ -1,4 +1,4 @@
-﻿"""Mechanism studies on the authoritative surfaces (CPU only).
+"""Mechanism studies on the authoritative surfaces (CPU only).
 
 A. Tritonia-X slot vs the slot-disabled arm: is the slot a local notch, a delayed expansion, or an
    aperture rescale? Measured as ``dr(z, phi)`` on a common station grid, an exponent fit

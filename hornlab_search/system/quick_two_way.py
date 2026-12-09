@@ -39,9 +39,14 @@ CLOSE_DB, FAIR_DB = 2.0, 4.0
 #: Explorer's default loading threshold (Re z, normalised to rho c).
 LOAD_THRESHOLD = 0.7
 
+#: 12-inch cones narrow earlier than an ideal piston. Frequency of the 30-degree, -3 dB point, lab / piston:
+#: B&C 12NDL88 900 Hz, REDCATT 121XR-X8 900 Hz, B&C 12CXN88 1000 Hz (audioXpress Test Bench) against about
+#: 1360 Hz for Sd 522 cm2. Three 10-inch tests averaged within 10% and keep the ideal piston.
+TWELVE_INCH_SD_CM2 = (460.0, 620.0)
+TWELVE_INCH_FACTOR = (900.0 + 900.0 + 1000.0) / 3.0 / 1364.0
 LIMITS = (
-    "Woofer beam width is an ideal rigid piston. Lab tests of three 10-inch woofers put the 30-degree, -3 dB point "
-    "within 10% of it (1.5-1.75 kHz). Other sizes are untested, and it says nothing about cone breakup.",
+    "The woofer beam is an estimate. 10-inch: an ideal piston, within 10% of three lab tests. 12-inch: the same piston "
+    "shifted about 30% lower in frequency to match three lab tests. Neither shows cone breakup.",
     "Bass is a half-space box model with published T/S values. Room gain and baffle step are not included.",
     "No summed response, horn SPL, phase or delay is predicted. Set delay by measurement.",
 )
@@ -146,9 +151,28 @@ def _runs(grid: np.ndarray, mask: np.ndarray) -> list[list[int]]:
     return out
 
 
+def beam_model(cone: ConeDriver, measured: Mapping[str, Any] | None) -> dict:
+    """Effective piston radius for the woofer's beam, and where it comes from.
+
+    ``factor`` is measured / ideal frequency of the 30-degree, -3 dB point. Scaling the whole pattern by
+    one lab point is an approximation; it is far closer than the ideal piston for 12-inch cones.
+    """
+    radius = math.sqrt(cone.sd_m2 / math.pi)
+    # |2 J1(x)/x| = -3 dB at x = k a sin(30 deg) = 1.612
+    ideal = 1.612 * C_AIR / (math.pi * radius)
+    hz = ((measured or {}).get("beam_check") or {}).get("minus3db_30deg_hz")
+    if hz:
+        factor, basis = float(hz) / ideal, "this woofer's lab test"
+    elif TWELVE_INCH_SD_CM2[0] <= cone.sd_cm2 <= TWELVE_INCH_SD_CM2[1]:
+        factor, basis = TWELVE_INCH_FACTOR, "average of three 12-inch lab tests"
+    else:
+        factor, basis = 1.0, "ideal piston"
+    return {"radius_m": radius / factor, "factor": round(factor, 3), "basis": basis}
+
+
 def match(curve: Mapping[str, Any], cone: ConeDriver, *, mouth_height_mm: float | None,
           cd_min_hz: float | None = None, woofer_max_hz: float | None = None, xo_hz: Any = None,
-          load_threshold: Any = LOAD_THRESHOLD) -> dict:
+          load_threshold: Any = LOAD_THRESHOLD, beam: Mapping[str, Any] | None = None) -> dict:
     """Compare the two beams where the horn is 6 dB down, and suggest a crossover.
 
     ``edge_difference_db`` is the woofer's level at the horn's own -6 dB angle, plus 6 dB: 0 means
@@ -171,7 +195,8 @@ def match(curve: Mapping[str, Any], cone: ConeDriver, *, mouth_height_mm: float 
         raw = curve.get(f"bw_{plane}_deg") or []
         return _interp(f, raw, [x is None or x >= 180.0 for x in raw], grid)
     h, v, load = width("h"), width("v"), _interp(f, curve.get("re_z_throat"), None, grid)
-    radius = math.sqrt(cone.sd_m2 / math.pi)
+    beam = beam or beam_model(cone, None)
+    radius = float(beam["radius_m"])
     woofer = np.array([2.0 * first_minus6db_angle(x, radius) for x in grid])
     def edge(full_width: np.ndarray) -> np.ndarray:
         out = np.full(grid.shape, np.nan)
@@ -221,7 +246,8 @@ def match(curve: Mapping[str, Any], cone: ConeDriver, *, mouth_height_mm: float 
             out["vertical_null_deg"] = round(math.degrees(math.asin(s)), 1) if s <= 1.0 else None
         return out
 
-    return {"basis": "main_lobe" if main else "legacy_minus6db", "load_threshold": threshold,
+    return {"woofer_beam": {k: beam[k] for k in ("factor", "basis")},
+            "basis": "main_lobe" if main else "legacy_minus6db", "load_threshold": threshold,
             "limits_hz": {"compression_driver_min": cd_min_hz, "woofer_max": woofer_max_hz},
             "center_spacing_mm": None if spacing is None else round(spacing),
             "suggested": point(best), "closest_match": point(closest), "selected": point(pick),

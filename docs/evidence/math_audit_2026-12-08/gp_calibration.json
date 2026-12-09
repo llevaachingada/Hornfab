@@ -1,0 +1,372 @@
+{
+ "median": {
+  "production": {
+   "inside_95pct": 0.95,
+   "z_rms": 1.02,
+   "rank_corr": 0.81,
+   "error_vs_guessing_mean": 0.53
+  },
+  "noise": {
+   "inside_95pct": 1.0,
+   "z_rms": 0.69,
+   "rank_corr": 0.8,
+   "error_vs_guessing_mean": 0.53
+  },
+  "log": {
+   "inside_95pct": 0.95,
+   "z_rms": 1.04,
+   "rank_corr": 0.84,
+   "error_vs_guessing_mean": 0.5
+  }
+ },
+ "runs": [
+  {
+   "run": "20261030T111108Z-screen-377bbe",
+   "task": "atlas__ath_core",
+   "dimensions": 14,
+   "trained_on": 862,
+   "production": {
+    "inside_95pct": 0.95,
+    "z_rms": 1.01,
+    "rank_corr": 0.75,
+    "error_vs_guessing_mean": 0.75
+   },
+   "noise": {
+    "inside_95pct": 0.85,
+    "z_rms": 1.25,
+    "rank_corr": 0.71,
+    "error_vs_guessing_mean": 0.92
+   },
+   "log": {
+    "inside_95pct": 0.95,
+    "z_rms": 1.04,
+    "rank_corr": 0.77,
+    "error_vs_guessing_mean": 0.65
+   }
+  },
+  {
+   "run": "20261013T123136Z-screen-ca15be",
+   "task": "osse_baseline",
+   "dimensions": 9,
+   "trained_on": 843,
+   "production": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.8,
+    "rank_corr": 0.58,
+    "error_vs_guessing_mean": 0.85
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.32,
+    "rank_corr": 0.09,
+    "error_vs_guessing_mean": 1.44
+   },
+   "log": {
+    "inside_95pct": 0.95,
+    "z_rms": 1.08,
+    "rank_corr": 0.69,
+    "error_vs_guessing_mean": 0.68
+   }
+  },
+  {
+   "run": "20261030T170642Z-screen-fbab4f",
+   "task": "atlas__core_law",
+   "dimensions": 17,
+   "trained_on": 340,
+   "production": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.76,
+    "rank_corr": 0.71,
+    "error_vs_guessing_mean": 0.49
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.81,
+    "rank_corr": 0.7,
+    "error_vs_guessing_mean": 0.5
+   },
+   "log": {
+    "inside_95pct": 0.9,
+    "z_rms": 0.84,
+    "rank_corr": 0.86,
+    "error_vs_guessing_mean": 0.49
+   }
+  },
+  {
+   "run": "20261013T204408Z-screen-6bdcbd",
+   "task": "icw_termination",
+   "dimensions": 6,
+   "trained_on": 472,
+   "production": {
+    "inside_95pct": 0.25,
+    "z_rms": 4.89,
+    "rank_corr": 0.42,
+    "error_vs_guessing_mean": 0.86
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.62,
+    "rank_corr": 0.39,
+    "error_vs_guessing_mean": 0.73
+   },
+   "log": {
+    "inside_95pct": 0.65,
+    "z_rms": 3.3,
+    "rank_corr": 0.05,
+    "error_vs_guessing_mean": 0.95
+   }
+  },
+  {
+   "run": "20261013T234724Z-screen-ff569c",
+   "task": "freeform_hv",
+   "dimensions": 3,
+   "trained_on": 432,
+   "production": {
+    "inside_95pct": 0.0,
+    "z_rms": 22.09,
+    "rank_corr": 0.14,
+    "error_vs_guessing_mean": 0.96
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.29,
+    "rank_corr": -0.12,
+    "error_vs_guessing_mean": 1.03
+   },
+   "log": {
+    "inside_95pct": 0.3,
+    "z_rms": 4.11,
+    "rank_corr": 0.22,
+    "error_vs_guessing_mean": 0.96
+   }
+  },
+  {
+   "run": "20261014T025335Z-screen-852be3",
+   "task": "throat_adapter",
+   "dimensions": 5,
+   "trained_on": 240,
+   "production": {
+    "inside_95pct": 0.8,
+    "z_rms": 1.85,
+    "rank_corr": 0.81,
+    "error_vs_guessing_mean": 0.53
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.7,
+    "rank_corr": 0.97,
+    "error_vs_guessing_mean": 0.19
+   },
+   "log": {
+    "inside_95pct": 0.75,
+    "z_rms": 1.93,
+    "rank_corr": 0.75,
+    "error_vs_guessing_mean": 0.59
+   }
+  },
+  {
+   "run": "20261022T142919Z-screen-1db72d",
+   "task": "freeform_sculpt",
+   "dimensions": 11,
+   "trained_on": 275,
+   "production": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.71,
+    "rank_corr": 0.8,
+    "error_vs_guessing_mean": 0.62
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.79,
+    "rank_corr": 0.79,
+    "error_vs_guessing_mean": 0.56
+   },
+   "log": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.76,
+    "rank_corr": 0.88,
+    "error_vs_guessing_mean": 0.54
+   }
+  },
+  {
+   "run": "20261112T110126Z-screen-c414b1",
+   "task": "atlas__osse_ext_throat",
+   "dimensions": 6,
+   "trained_on": 168,
+   "production": {
+    "inside_95pct": 0.85,
+    "z_rms": 1.21,
+    "rank_corr": 0.99,
+    "error_vs_guessing_mean": 0.15
+   },
+   "noise": {
+    "inside_95pct": 0.8,
+    "z_rms": 1.1,
+    "rank_corr": 1.0,
+    "error_vs_guessing_mean": 0.17
+   },
+   "log": {
+    "inside_95pct": 0.95,
+    "z_rms": 1.03,
+    "rank_corr": 1.0,
+    "error_vs_guessing_mean": 0.1
+   }
+  },
+  {
+   "run": "20261114T015916Z-screen-db8e2f",
+   "task": "p80x60__ath_core_14in_home700_v7",
+   "dimensions": 15,
+   "trained_on": 248,
+   "production": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.36,
+    "rank_corr": 0.96,
+    "error_vs_guessing_mean": 0.3
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.65,
+    "rank_corr": 0.82,
+    "error_vs_guessing_mean": 0.44
+   },
+   "log": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.63,
+    "rank_corr": 0.95,
+    "error_vs_guessing_mean": 0.28
+   }
+  },
+  {
+   "run": "20261115T060011Z-screen-9e3528",
+   "task": "p80x60__ext_throat_hvlaw_cov_v7",
+   "dimensions": 9,
+   "trained_on": 187,
+   "production": {
+    "inside_95pct": 0.85,
+    "z_rms": 1.31,
+    "rank_corr": 0.58,
+    "error_vs_guessing_mean": 0.53
+   },
+   "noise": {
+    "inside_95pct": 0.95,
+    "z_rms": 1.01,
+    "rank_corr": 0.43,
+    "error_vs_guessing_mean": 0.58
+   },
+   "log": {
+    "inside_95pct": 0.9,
+    "z_rms": 1.42,
+    "rank_corr": 0.65,
+    "error_vs_guessing_mean": 0.51
+   }
+  },
+  {
+   "run": "20261023T060407Z-screen-1de7e7",
+   "task": "rosse_baseline",
+   "dimensions": 11,
+   "trained_on": 112,
+   "production": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.6,
+    "rank_corr": 0.84,
+    "error_vs_guessing_mean": 0.52
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.65,
+    "rank_corr": 0.86,
+    "error_vs_guessing_mean": 0.56
+   },
+   "log": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.84,
+    "rank_corr": 0.82,
+    "error_vs_guessing_mean": 0.49
+   }
+  },
+  {
+   "run": "20261113T163054Z-screen-51328c",
+   "task": "p80x60__osse_ext_throat_home700_v7",
+   "dimensions": 6,
+   "trained_on": 132,
+   "production": {
+    "inside_95pct": 0.95,
+    "z_rms": 1.03,
+    "rank_corr": 0.91,
+    "error_vs_guessing_mean": 0.27
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.64,
+    "rank_corr": 0.95,
+    "error_vs_guessing_mean": 0.21
+   },
+   "log": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.76,
+    "rank_corr": 0.96,
+    "error_vs_guessing_mean": 0.22
+   }
+  },
+  {
+   "run": "20261027T080844Z-screen-a645ff",
+   "task": "b2t__rosse_morph_v4",
+   "dimensions": 17,
+   "trained_on": 85,
+   "production": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.56,
+    "rank_corr": 0.97,
+    "error_vs_guessing_mean": 0.18
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.67,
+    "rank_corr": 0.95,
+    "error_vs_guessing_mean": 0.2
+   },
+   "log": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.85,
+    "rank_corr": 0.96,
+    "error_vs_guessing_mean": 0.25
+   }
+  },
+  {
+   "run": "20261117T091346Z-screen-517217",
+   "task": "hl__klangfilm_lame_curved_v1_c200",
+   "dimensions": 6,
+   "trained_on": 120,
+   "production": {
+    "inside_95pct": 0.85,
+    "z_rms": 1.5,
+    "rank_corr": 0.98,
+    "error_vs_guessing_mean": 0.14
+   },
+   "noise": {
+    "inside_95pct": 1.0,
+    "z_rms": 0.75,
+    "rank_corr": 0.98,
+    "error_vs_guessing_mean": 0.11
+   },
+   "log": {
+    "inside_95pct": 0.85,
+    "z_rms": 1.52,
+    "rank_corr": 0.98,
+    "error_vs_guessing_mean": 0.15
+   }
+  }
+ ],
+ "skipped": {
+  "20261030T064105Z-screen-1206a5": "ValueError: GeneratedSpace.normalize: design was not produced by this space (generator knobs cannot be recovered from geometry)",
+  "20261112T113047Z-screen-24053e": "ValueError: GeneratedSpace.normalize: design was not produced by this space (generator knobs cannot be recovered from geometry)",
+  "20261023T045549Z-screen-95bf12": "ValueError: GeneratedSpace.normalize: design was not produced by this space (generator knobs cannot be recovered from geometry)",
+  "20261116T090751Z-screen-37b115": "ValueError: GeneratedSpace.normalize: design was not produced by this space (generator knobs cannot be recovered from geometry)",
+  "20261126T023830Z-screen-8991b8": "ValueError: saved family recipe differs from configured task",
+  "20261115T162516Z-screen-e31b23": "ValueError: GeneratedSpace.normalize: design was not produced by this space (generator knobs cannot be recovered from geometry)",
+  "20261121T022620Z-screen-7d64e1": "ValueError: GeneratedSpace.normalize: design was not produced by this space (generator knobs cannot be recovered from geometry)",
+  "20261118T200653Z-screen-31495a": "ValueError: GeneratedSpace.normalize: design was not produced by this space (generator knobs cannot be recovered from geometry)",
+  "20261118T195131Z-screen-8cd85f": "ValueError: GeneratedSpace.normalize: design was not produced by this space (generator knobs cannot be recovered from geometry)",
+  "20261118T203926Z-screen-b0d36f": "GeometryInvalidError: generator seed is not a legal horn: unknown rows type 'crowe_panel' (known: ['salmon_elliptical', 'salmon_axisym', 'lecl"
+ }
+}

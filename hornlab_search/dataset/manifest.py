@@ -49,6 +49,10 @@ OBJECTIVE_LEGEND = {
     7: "v4 plus the combined loading-frequency penalty, constant-velocity flatness, the "
        "8 kHz one-sided floor and signed V coverage (2026-10-29; written as 5 on "
        "feat/hardened-plan-2026-10-29, renumbered 2026-11-12)",
+    9: "non-CD profile objective: frequency-dependent coverage corridors, envelope ripple, "
+       "detrended DI roughness, optional HF floor (2026-11-17)",
+    10: "v9 with an explicit, required ripple region (2026-11-18)",
+    11: "v10 plus the required constant-directivity matrix (2026-11-20)",
 }
 
 #: The relabel an older dataset needs before v5 and v7 rows can be compared.

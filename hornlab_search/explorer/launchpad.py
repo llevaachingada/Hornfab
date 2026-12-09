@@ -44,6 +44,7 @@ _NAME_OK = re.compile(r"[^A-Za-z0-9_.\-]+")
 #: searches (metric_composite_v1 / pareto have no validated size5 contract: AGENTS size policy).
 GOALS = ("refine", "explore", "bayes")
 BAYES_POLICIES = ("turbo", "scalar")
+COHORT_DIR = Path("runs/studies/cohorts")
 BAYES_MIN_ROWS = 100          # owner rule: BO only on families with >= 100 solved rows
 #: CMA-ME descriptors when the source run had none: the convention recorded by earlier CMA-ME runs
 #: (search/cma_me.py _DESCRIPTOR_FIELDS), 16 x 16 bins.
@@ -113,14 +114,33 @@ def _fin(x):
     return f if math.isfinite(f) else None
 
 
-def bayes_eligibility(snap, family: str) -> dict:
-    """Measured observations of this family in the Explorer (one per physical response)."""
-    n = sum(1 for o in snap.obs if str(o.get("family")) == str(family) and o.get("exclusion") is None
-            and o.get("dup_of") is None)
-    return {"family": family, "measured": n, "threshold": BAYES_MIN_ROWS, "ok": n >= BAYES_MIN_ROWS,
-            "note": ("enough solved horns of this family for a Bayesian model; the study's Data step still checks "
-                     "encoding and score compatibility before anything is proposed") if n >= BAYES_MIN_ROWS else
-                    (f"only {n} solved horns of this family; a Bayesian model needs at least {BAYES_MIN_ROWS}. "
+def _cohort_tool():
+    """``tools/`` is not an installed package; the GUI may start from any folder."""
+    import sys
+    repo = str(Path(__file__).resolve().parents[2])
+    if repo not in sys.path:
+        sys.path.append(repo)
+    from tools.analysis import study_cohort
+    return study_cohort
+
+
+def bayes_eligibility(root: Path, config: Path, cfg, brief: Path | None = None) -> dict:
+    """Can a study of this exact task be trained AND launched? Counts the dataset's own records.
+
+    A study learns only from solves of the same task (config name, objective, backend, brief, grid),
+    so a family-wide count says nothing about it.
+    """
+    from ..studies.production import objective_admission
+    available = _cohort_tool().available
+    refusal = objective_admission(cfg, {"config": str(config), "brief": str(brief or config)})
+    if refusal:
+        return {"measured": None, "threshold": BAYES_MIN_ROWS, "ok": False,
+                "note": f"Bayesian studies do not support this horn's scoring yet ({refusal}). Use Refine instead."}
+    dataset = Path(root) / "dataset"
+    n = available(config, dataset) if dataset.is_dir() else 0
+    return {"measured": n, "threshold": BAYES_MIN_ROWS, "ok": n >= BAYES_MIN_ROWS,
+            "note": f"{n} solves of this exact design task to learn from" if n >= BAYES_MIN_ROWS else
+                    (f"only {n} solves of this exact design task; a Bayesian model needs at least {BAYES_MIN_ROWS}. "
                      "Refine with CMA first.")}
 
 
@@ -243,8 +263,22 @@ def build_draft(root: Path, snap, key: str, *, range_frac: float = 0.15, sigma0:
     # config (brief_file) so a study task can name it explicitly: a missing brief path would make
     # the study builder fall back to an unrelated default brief.
     embedded = raw.get("brief") if isinstance(raw.get("brief"), dict) else None
+    stem = raw["name"]
+    if goal == "bayes":
+        # A study only trains on solves of the SAME task, so keep the task: its name, bounds and brief.
+        # The model's trust region does the narrowing; only the start point is this horn.
+        if brief_override is not None:
+            raise LaunchpadError("a target profile makes a new task with no solved horns; use Refine or Explore for it")
+        if overrides:
+            raise LaunchpadError("a Bayesian study keeps the original knob ranges; use Refine to change them")
+        raw["name"] = base
+        raw["bounds"] = copy.deepcopy(src_bounds)
+        apply_size_policy = False
+        for row in table:
+            row.update(lo=row["source_lo"], hi=row["source_hi"])
+        notes.append("the study keeps the original task and knob ranges, so it can learn from every solve of it")
     if embedded is not None:
-        raw["brief_file"] = f"{raw['name']}.brief.yaml"
+        raw["brief_file"] = f"{stem}.brief.yaml"
 
     # Apply target-profile override if provided (coverage intent only; never the shared brief file).
     _brief_override_diff: dict | None = None
@@ -294,7 +328,7 @@ def build_draft(root: Path, snap, key: str, *, range_frac: float = 0.15, sigma0:
     from ..search import campaign_size_policy as SP
     draft_dir = root / DRAFT_DIR
     draft_dir.mkdir(parents=True, exist_ok=True)
-    tmp = draft_dir / f"{raw['name']}.yaml"
+    tmp = draft_dir / f"{stem}.yaml"
 
     def _load(r):
         tmp.write_text(yaml.safe_dump(r, sort_keys=False, allow_unicode=True), encoding="utf-8")
@@ -329,7 +363,9 @@ def build_draft(root: Path, snap, key: str, *, range_frac: float = 0.15, sigma0:
             except Exception as exc2:  # noqa: BLE001
                 check("size_policy", False, f"size policy still refuses: {exc2}")
         else:
-            check("size_policy", False, f"size policy refuses this brief: {exc}")
+            check("size_policy", False, f"size policy refuses this brief: {exc}" if goal != "bayes" else
+                  "this horn's brief predates the current size rules, and a Bayesian study must keep the original brief; "
+                  "use Refine instead")
     try:
         space = DesignSpace.from_config(cfg)
         got = space.seed.hash()
@@ -350,7 +386,7 @@ def build_draft(root: Path, snap, key: str, *, range_frac: float = 0.15, sigma0:
         except Exception as exc:  # noqa: BLE001
             check("brief_file", False, f"the brief saved beside the setup does not load: {exc}")
     if goal == "bayes":
-        el = bayes_eligibility(snap, family)
+        el = bayes_eligibility(root, tmp, cfg, tmp.with_name(raw["brief_file"]) if embedded is not None else None)
         check("bayes_data", el["ok"], el["note"])
     if _brief_override_error is not None:
         check("brief_override", False,
@@ -360,7 +396,7 @@ def build_draft(root: Path, snap, key: str, *, range_frac: float = 0.15, sigma0:
           "no knob is searched; widen at least one range")
     out = _result(raw, table, checks, notes, o, cfg_path, family, cfg,
                   _brief_override_diff, _brief_override_error)
-    out.update(goal=goal, policy=policy if goal == "bayes" else None)
+    out.update(goal=goal, policy=policy if goal == "bayes" else None, name=stem)
     return out
 
 
@@ -378,6 +414,8 @@ def _plain(c: dict) -> str | None:
     if c["id"] == "searched_knobs":
         return ("Nothing would vary: the run this horn came from kept every shape knob fixed (a single "
                 "verification run). Open a horn from the search it was found in instead.")
+    if c["id"] == "size_policy" and "use Refine instead" in m:
+        return m[0].upper() + m[1:] + "."
     if c["id"] == "size_policy":
         return "The size rules required for new searches could not be satisfied for this horn's brief."
     if c["id"] == "brief_file":
@@ -477,12 +515,32 @@ def study_spec(root: Path, saved_config: str, *, policy: str = "turbo") -> dict:
         raise LaunchpadError("the saved setup changed after it was checked; prepare and save it again")
     if not meta.get("brief"):
         raise LaunchpadError("this setup has no saved brief; a study needs one explicitly")
+    if (meta.get("settings") or {}).get("goal") != "bayes":
+        raise LaunchpadError("this setup was saved for a search; choose \"Let the model propose\" on the horn page")
     return {"protocol": "bo-study-v1.1",
             "question": f"Bayesian {policy} study around horn {meta['design_hash']} ({meta['parent_key']})",
             "task": {"name": cfg.stem, "config": meta["config"], "brief": meta["brief"]},
             "policy": {"proposal_policy": policy},
             "explorer_lineage": {"parent_key": meta["parent_key"], "design_hash": meta["design_hash"],
                                  "generation": meta["generation"], "setup": meta["config"]}}
+
+
+def study_data(root: Path, saved_config: str) -> dict:
+    """Build (once) the training data for a saved Bayesian setup; returns the study ``source`` block.
+
+    CPU only: stored responses are re-scored with the task's own brief. About half a minute.
+    """
+    prepare = _cohort_tool().prepare
+    root = Path(root).resolve()
+    cfg = root / saved_config
+    out = root / COHORT_DIR / f"{cfg.stem}-{hashlib.sha256(cfg.read_bytes()).hexdigest()[:12]}"
+    done = out / "offline_scores.json"                  # prepare() writes it last
+    if not done.is_file():
+        try:
+            prepare(cfg, root / "dataset", out)
+        except ValueError as exc:
+            raise LaunchpadError(f"no training data for this setup: {exc}") from exc
+    return {"scores_json": str(done), "catalog_csv": str(out / "catalog.csv"), "dataset_root": str(root / "dataset")}
 
 
 def lineage(root: Path, snap, key: str) -> dict | None:

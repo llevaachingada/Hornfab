@@ -1,4 +1,4 @@
-﻿"""Emit the ATH CORE wall-angle law as a legal cos-series for the pinned importer.
+"""Emit the ATH CORE wall-angle law as a legal cos-series for the pinned importer.
 
 Derived artefact, not the author script: the horn coefficients (L, r0, a0, n, s, q, s1, s2,
 Morph) are the author's; only `a(p)` is replaced by a fitted cosine series because the importer

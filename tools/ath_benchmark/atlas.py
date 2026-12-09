@@ -1,4 +1,4 @@
-﻿"""Matched-scale geometry atlas for Ath references and native meshes.
+"""Matched-scale geometry atlas for Ath references and native meshes.
 
 Every case is reduced to wall triangles in millimetres in the Ath frame (throat z=0, +z out),
 then drawn on common axes:

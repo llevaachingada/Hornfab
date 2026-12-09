@@ -1,4 +1,4 @@
-﻿"""Adaptive continuation: promote a published metric refit into a child study.
+"""Adaptive continuation: promote a published metric refit into a child study.
 
 Uses the real Home v11 Fold canary registry (read-only copy) as the fixture: the child base
 artifact must be the parent's gen-2 refit artifact (182 rows), with the parent lineage recorded and

@@ -1079,12 +1079,13 @@ def test_explore_goal_is_cma_me_from_this_horn(lp):
     assert d["name"].endswith("__explore")
 
 
-def test_bayes_goal_needs_enough_family_data_and_an_allowed_policy(lp):
+def test_bayes_goal_needs_enough_task_data_and_an_allowed_policy(lp, monkeypatch):
     from hornlab_search.explorer import launchpad as LP
     root, snap, key, h, k0, raw = lp
     with pytest.raises(LP.LaunchpadError, match="not allowed for new searches"):
         LP.build_draft(root, snap, key, goal="bayes", policy="pareto")
-    d = LP.build_draft(root, snap, key, goal="bayes")         # the fixture has one OSSE horn
+    monkeypatch.setattr("hornlab_search.studies.production.objective_admission", lambda cfg, task: None)
+    d = LP.build_draft(root, snap, key, goal="bayes")         # the fixture has no dataset
     chk = {c["id"]: c for c in d["checks"]}
     assert chk["bayes_data"]["ok"] is False and "at least 100" in chk["bayes_data"]["message"]
     assert d["ok"] is False
@@ -1095,7 +1096,7 @@ def test_bayes_goal_needs_enough_family_data_and_an_allowed_policy(lp):
 def test_study_spec_refuses_setup_without_brief(lp, monkeypatch):
     from hornlab_search.explorer import launchpad as LP
     root, snap, key, h, k0, raw = lp
-    monkeypatch.setattr(LP, "BAYES_MIN_ROWS", 1)
+    monkeypatch.setattr(LP, "bayes_eligibility", lambda *_a: {"ok": True, "note": "fixture"})
     s = LP.save_draft(root, snap, key, goal="bayes")
     assert s["brief_saved"] is None
     with pytest.raises(LP.LaunchpadError, match="no saved brief"):
@@ -1112,7 +1113,7 @@ def test_study_spec_names_saved_config_and_brief_and_detects_edits(lp, monkeypat
     cfg["brief"] = brief
     (root / "runs/rl/config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
     snap = Q.Snapshot(Path(B.build(root, None, Path("runs/explorer"), features=False)["path"]))
-    monkeypatch.setattr(LP, "BAYES_MIN_ROWS", 1)
+    monkeypatch.setattr(LP, "bayes_eligibility", lambda *_a: {"ok": True, "note": "fixture"})
     d = LP.build_draft(root, snap, key, goal="bayes")
     assert {c["id"]: c["ok"] for c in d["checks"]}.get("brief_file") is True, d["checks"]
     s = LP.save_draft(root, snap, key, goal="bayes", policy="turbo")
@@ -1127,6 +1128,36 @@ def test_study_spec_names_saved_config_and_brief_and_detects_edits(lp, monkeypat
     p.write_bytes(p.read_bytes() + b"# edited" + bytes([10]))
     with pytest.raises(LP.LaunchpadError, match="changed after it was checked"):
         LP.study_spec(root, s["saved"])
+
+
+def test_bayes_setup_keeps_the_task_so_its_solves_can_train_it(lp_with_brief, monkeypatch):
+    """Renaming or narrowing the task would orphan every solve of it (found 2026-12-08)."""
+    import yaml
+    from hornlab_search.explorer import launchpad as LP
+    root, snap, key, h, k0, raw, brief = lp_with_brief
+    monkeypatch.setattr(LP, "bayes_eligibility", lambda *_a: {"ok": True, "note": "fixture"})
+    s = LP.save_draft(root, snap, key, goal="bayes")
+    saved = yaml.safe_load((root / s["saved"]).read_text(encoding="utf-8"))
+    assert s["saved"].endswith(f"__from_{h}__bayes.yaml") and saved["name"] == raw.get("name", "rl")
+    assert saved["bounds"] == raw["bounds"] and saved["brief"] == brief
+    with pytest.raises(LP.LaunchpadError, match="new task"):
+        LP.build_draft(root, snap, key, goal="bayes", brief_override=_constant_profile())
+    with pytest.raises(LP.LaunchpadError, match="original knob ranges"):
+        LP.build_draft(root, snap, key, goal="bayes", bounds={k0: {"search": False}})
+    refine = LP.save_draft(root, snap, key)
+    with pytest.raises(LP.LaunchpadError, match="saved for a search"):
+        LP.study_spec(root, refine["saved"])
+    with pytest.raises(LP.LaunchpadError, match="no training data"):
+        (root / "dataset").mkdir()
+        LP.study_data(root, s["saved"])
+
+
+def test_study_inputs_resolve_relative_to_the_checkout(tmp_path):
+    from hornlab_search.studies import builders as SB
+    got = SB._resolve_input(tmp_path, "examples/osse_baseline.yaml", None, "task config")
+    assert got == (SB.REPO_ROOT / "examples/osse_baseline.yaml").resolve()
+    with pytest.raises(Exception, match="outside the allowed"):
+        SB._resolve_input(tmp_path, "../../secrets.yaml", None, "task config")
 
 
 def test_generator_horn_starts_from_recorded_knobs_not_generated_geometry(tmp_path):

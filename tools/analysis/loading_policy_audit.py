@@ -1,4 +1,4 @@
-﻿"""WP4 loading-policy audit over stored runs (CPU only; no solve, mesher or GPU).
+"""WP4 loading-policy audit over stored runs (CPU only; no solve, mesher or GPU).
 
 The tool evaluates the frozen 16-row bb_h sweep manifest from
 ``docs/plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md`` section 2.4 plus a bounded set of other

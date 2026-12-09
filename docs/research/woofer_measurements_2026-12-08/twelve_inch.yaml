@@ -1,0 +1,244 @@
+# 12-inch woofer research — 2026-12-08
+# Part 1: Independent lab tests with -3 dB / 30° stated in text
+# Part 2: Manufacturer T/S data, maker page or datasheet, URL noted
+# Part 3: Verification of existing faitalpro_12pr300.yaml and faitalpro_12pr320.yaml
+# Values only as stated in source text; never read from graphs.
+
+# ---------------------------------------------------------------------------
+# PART 1 — Independent lab tests (audioXpress / Voice Coil Test Bench)
+# ---------------------------------------------------------------------------
+
+lab_tests:
+
+  - model: B&C 12NDL88
+    impedance_ohm: 8
+    source_url: "https://audioxpress.com/article/Test-Bench-B-C-Speakers-12NDL88-12-Woofer"
+    off_axis_3db_30deg_hz: 900
+    on_axis_flatness: "±2.5 dB, 400 Hz to 2.1 kHz"
+    cone_breakup_hz: 2100           # "small peak at 2.1 kHz" stated in text
+    klippel_xbl_10pct_mm: 6.4
+    klippel_xc_10pct_mm: 6.2
+    physical_xmax_mm: 8.0           # stated "8 mm"
+    published_xmax_mm: 8.0          # same as physical per article
+    dust_cap_diameter_in: 4.5       # stated "4.5\" diameter"
+    baffle_size: "15 × 14 in"
+    distortion_test_level_db: 104
+    distortion_mic_distance: "10 cm from driver"
+    sd_cm2: not_stated_in_text
+
+  - model: REDCATT 121XR-X8
+    impedance_ohm: 8
+    source_url: "https://audioxpress.com/article/test-bench-the-xr-x-pro-sound-woofer-from-redcatt"
+    off_axis_3db_30deg_hz: "about 900"    # stated "about 900Hz"
+    on_axis_flatness: "±2.1 dB, 200 Hz to 2 kHz (when rendered flat, rising response)"
+    cone_breakup_hz: 2300           # "minor 4 dB breakup mode peak at 2.3 kHz"
+    klippel_xbl_10pct_mm: 8.49
+    klippel_xc_10pct_mm: 10.17
+    physical_xmax_mm: 6.35
+    published_xmax_mm: not_stated_in_text
+    dust_cap_diameter_in: 4.25      # stated "4.25\" diameter"
+    baffle_size: "16 × 14 in"
+    distortion_test_level_db: 104
+    distortion_voltage_v: 9.2
+    sd_cm2: not_stated_in_text
+
+  - model: B&C 12CXN88
+    note: "coaxial driver — woofer section only measured here"
+    impedance_ohm: 8
+    source_url: "https://audioxpress.com/article/test-bench-b-c-speakers-pro-sound-12cxn88-12-coax-driver"
+    off_axis_3db_30deg_hz: 1000     # stated "-3 dB at 30° … occurs at 1 kHz"
+    on_axis_flatness: "±2.3 dB to 2.8 kHz (woofer section)"
+    cone_breakup_hz: not_stated_in_text
+    klippel_xbl_10pct_mm: 5.4
+    klippel_xc_10pct_mm: 5.1
+    physical_xmax_mm: 5.25
+    published_xmax_mm: not_stated_in_text
+    dust_cap_diameter_in: 4.5       # stated "4.5\" diameter"
+    baffle_size: "15 × 16 in"
+    distortion_test_level_db: 104
+    sd_cm2: not_stated_in_text
+
+# ---------------------------------------------------------------------------
+# PART 2 — Manufacturer T/S data for new 12-inch candidates
+# (excludes FaitalPRO 12PR300 and 12PR320 already in library)
+# Format follows faitalpro_12pr300.yaml; not_printed = value absent from page
+# ---------------------------------------------------------------------------
+
+candidates:
+
+  - name: B&C 12NDL88
+    impedance_ohm: 8
+    source_url: "https://www.bcspeakers.com/en/products/lf-driver/12-0/8/12ndl88"
+    re_ohm: 5
+    le_mh: 1.3
+    bl_tm: 19.9
+    sd_cm2: 522
+    xmax_mm: 8.0
+    xmax_definition: not_printed    # maker page does not state the definition
+    p_aes_w: not_printed            # page lists "1400 W Continuous program power" only
+    p_program_w: 1400
+    fs_hz: 51
+    qms: 5.0
+    qes: 0.29
+    qts: 0.27
+    mms_g: 71
+    mmd_g: not_printed
+    cms_mm_per_n: not_printed
+    vas_l: 52
+    rms_kg_s: not_printed
+    cutout_mm: 282
+    frame_od_mm: 315
+    depth_mm: 140
+    sens_db: 98                     # spec method not printed on page; nominal 8 ohm
+    sens_method: not_printed
+    recommended_box_l: 40           # "40 dm³ (1.41 ft³)" at 65 Hz tuning
+    notes: "neodymium; designed for high-SPL pro applications; has audioXpress Test Bench review"
+
+  - name: Eighteen Sound 12W750
+    impedance_ohm: 8
+    source_url: "https://www.eighteen-sound.com/en/products/lf-driver/12-0/8/12W750"
+    re_ohm: 5.2
+    le_mh: 0.95
+    bl_tm: 18.0
+    sd_cm2: 531
+    xmax_mm: 8.0
+    xmax_definition: not_printed
+    p_aes_w: not_printed            # page lists "1200 W continuous" with pink noise method
+    p_continuous_w: 1200
+    p_power_method: "2 hours continuous pink noise"
+    fs_hz: 49
+    qms: 7.0
+    qes: 0.3
+    qts: 0.28
+    mms_g: 57
+    mmd_g: not_printed
+    cms_mm_per_n: not_printed
+    vas_l: 73
+    rms_kg_s: not_printed
+    cutout_mm: 280
+    frame_od_mm: 310
+    depth_mm: 148
+    sens_db: 97
+    sens_method: "1W/1m"
+    recommended_box_l: 60           # "60.0 dm3 (2.12 ft3)" at 60 Hz tuning
+    notes: "ferrite; interleaved sandwich voice coil; 75 mm VC"
+
+  - name: B&C 12PE32
+    impedance_ohm: 8
+    source_url: "https://bcspeakers.com/en/products/lf-driver/12/8/12PE32"
+    re_ohm: 5.8
+    le_mh: 1.2
+    bl_tm: 19.1
+    sd_cm2: 522
+    xmax_mm: 2.8
+    xmax_definition: not_printed
+    p_aes_w: not_printed            # page lists "250 W nominal / 500 W continuous"
+    p_nominal_w: 250
+    p_continuous_w: 500
+    fs_hz: 51
+    qms: 7.6
+    qes: 0.19
+    qts: 0.18
+    mms_g: 37
+    mmd_g: not_printed
+    cms_mm_per_n: not_printed
+    vas_l: 101
+    rms_kg_s: not_printed
+    cutout_mm: 282
+    frame_od_mm: 315
+    depth_mm: 135
+    sens_db: 101
+    sens_method: not_printed        # assumed 1W/1m; not explicitly stated
+    recommended_box_l: 31           # "31 dm³ (1.1 ft³)" at 85 Hz tuning
+    notes: >
+      Very high sensitivity midbass; Xmax 2.8 mm is low — suitable for horn-loaded
+      or high-XO use where excursion demand is modest. Good match for large-horn two-way
+      where most bass SPL is handled by cabinet tuning.
+
+  - name: B&C 12MH32
+    impedance_ohm: 8
+    source_url: "https://bcspeakers.com/en/products/lf-driver/12/8/12MH32"
+    re_ohm: 5.2
+    le_mh: 0.83
+    bl_tm: 22.3
+    sd_cm2: 522
+    xmax_mm: 5.0
+    xmax_definition: not_printed
+    p_aes_w: not_printed            # page lists "400 W nominal / 800 W continuous"
+    p_nominal_w: 400
+    p_continuous_w: 800
+    fs_hz: 53
+    qms: 7.2
+    qes: 0.2
+    qts: 0.19
+    mms_g: 54
+    mmd_g: not_printed
+    cms_mm_per_n: not_printed
+    vas_l: 63
+    rms_kg_s: not_printed
+    cutout_mm: 282
+    frame_od_mm: 316
+    depth_mm: 133
+    sens_db: 101
+    sens_method: not_printed        # not explicitly stated on page
+    recommended_box_l: not_printed
+    notes: >
+      High-BL professional midbass; 101 dB sensitivity makes it excellent horn companion.
+      Low Qts (0.19) requires well-damped vented or horn-loaded bass loading.
+
+  - name: FaitalPRO 12PR310
+    impedance_ohm: 8
+    source_url: "https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101050130"
+    re_ohm: 5.4
+    le_mh: 0.61
+    bl_tm: 14.4
+    sd_cm2: 533
+    xmax_mm: 4.92
+    xmax_definition: "[(winding depth - magnetic gap depth)/2] + (magnetic gap depth/3)"
+    p_aes_w: not_printed
+    fs_hz: 54
+    qms: 11.6
+    qes: 0.41
+    qts: 0.40
+    mms_g: 46.9
+    mmd_g: 33.0
+    cms_mm_per_n: 0.19
+    vas_l: 73.5
+    rms_kg_s: 1.4
+    cutout_mm: 282
+    frame_od_mm: 316
+    depth_mm: 135
+    sens_db: 99
+    sens_method: "1W/1m"
+    recommended_box_l: not_printed
+    notes: >
+      Companion to 12PR300/320 family. Higher Qts (0.40) makes this more suited to
+      moderate-size reflex boxes than the 12PR300. Same Xmax definition as other PR-series.
+
+# ---------------------------------------------------------------------------
+# PART 3 — Verification of existing files vs maker pages (2026-12-08)
+# ---------------------------------------------------------------------------
+
+part3_verification:
+
+  - file: "examples/systems/driver_ts/faitalpro_12pr300.yaml"
+    maker_url_checked: "https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101050110"
+    result: MATCH
+    mismatches: []
+    notes: >
+      All numerical fields verified identical: Re 5.4, Le 0.42, Bl 14.1, Sd 533, Xmax 4.92,
+      Fs 50, Qms 9.9, Qes 0.37, Qts 0.36, Mms 43.4, Mmd 29.5, Cms 0.23, Vas 92.6, Rms 1.4,
+      cutout 283, OD 315.2, depth 140.6, AES 300 W. Sensitivity on page: 99 dB at 1W/1m;
+      YAML field is sens_db_2v83 = 99. For an 8-ohm driver, 1W/1m = 2.83V/1m (same measurement),
+      so this is not a data mismatch, though the field label implies 2.83V method and the page
+      labels it 1W/1m. No numerical mismatch.
+
+  - file: "examples/systems/driver_ts/faitalpro_12pr320.yaml"
+    maker_url_checked: "https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101050135"
+    result: MATCH
+    mismatches: []
+    notes: >
+      All numerical fields verified identical: Re 5.3, Le 0.67, Bl 13.5, Sd 539, Xmax 7.37,
+      Fs 42, Qms 7.8, Qes 0.39, Qts 0.37, Mms 51.4, Mmd 37.3, Cms 0.28, Vas 113.3, Rms 1.7,
+      cutout 282, OD 316, depth 135, AES 300 W, sensitivity 97 dB at 1W/1m.
+      Same sens label comment as 12PR300 above.

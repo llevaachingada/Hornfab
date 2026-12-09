@@ -1,4 +1,4 @@
-﻿"""E1 - synthetic adversarial tests for the v9 ripple-window semantics (senior directive Â§5).
+"""E1 - synthetic adversarial tests for the v9 ripple-window semantics (senior directive Â§5).
 
 NEW file only; imports the installed objective/metrics modules read-only and asserts their
 *measured* behaviour on synthetic cuts. No existing file is edited, so the legacy semantics stay

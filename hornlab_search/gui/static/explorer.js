@@ -1210,7 +1210,7 @@ function wireNext(host, o, L, q) {
           slot.innerHTML = `<p>✅ Saved <code>${esc(s.saved)}</code> with its lineage note <code>${esc(s.lineage)}</code>. It also appears on the Launch page.</p>`;
           if (goal === "bayes") {
             const st = document.createElement("div"); slot.appendChild(st);
-            st.innerHTML = `<p>Next: create the study. This only registers it; you then review its data, explanation and proposals in the study pages, and approve any solve there.</p>
+            st.innerHTML = `<p>Next: create the study. This gathers its training data (up to about a minute) and registers it; you then review its data, explanation and proposals in the study pages, and approve any solve there.</p>
               <button class="btn" data-study><b>Create the Bayesian study</b></button> <span data-sres></span>`;
             st.querySelector("[data-study]").addEventListener("click", async ev => {
               ev.target.disabled = true;
