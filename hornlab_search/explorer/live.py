@@ -59,7 +59,7 @@ from pathlib import Path
 LIVE_SCHEMA = "horn_explorer_live_v1"
 #: State-classification and dedup logic identity. A change here forces a deep re-read of every
 #: stored folder on the next sweep, because the stored rows were classified by the older rule.
-LIVE_LOGIC = "states-v1;dedup=physical_id+curves;band=<=900&>=7500;refusal-by-status-prefix"
+LIVE_LOGIC = "sig-v2;states-v1;dedup=physical_id+curves;band=<=900&>=7500;refusal-by-status-prefix"
 DB_NAME = "live.db"
 LOCK_NAME = "live.lock"
 #: Commit every this many occurrence upserts; a crash repeats at most one batch.
@@ -93,7 +93,7 @@ CREATE TABLE IF NOT EXISTS tiers (
 CREATE TABLE IF NOT EXISTS occurrences (
     key TEXT PRIMARY KEY, run TEXT, tier TEXT, design_hash TEXT,
     state TEXT NOT NULL, reason TEXT, base_state TEXT,
-    metrics_sha TEXT, sig TEXT, physical_id TEXT, response_digest TEXT, dup_of TEXT,
+    metrics_sha TEXT, sig TEXT, sig_deep TEXT, physical_id TEXT, response_digest TEXT, dup_of TEXT,
     response_conflict INTEGER NOT NULL DEFAULT 0,
     dims_json TEXT, scalars_json TEXT, curves_blob BLOB, grid TEXT,
     native_j REAL, n_dof INTEGER, has_response INTEGER, has_mesh INTEGER,
@@ -374,6 +374,10 @@ class LiveIndex:
         schema = self._get_meta("schema")
         if schema != LIVE_SCHEMA:
             raise LiveIndexError(f"{self.db} schema {schema!r}; delete it to rebuild as {LIVE_SCHEMA}")
+        cols = {r[1] for r in self.con.execute("PRAGMA table_info(occurrences)")}
+        for name in ("sig_deep",):
+            if name not in cols and writable:
+                self.con.execute(f"ALTER TABLE occurrences ADD COLUMN {name} TEXT")
 
     def close(self):
         if self.con is not None:
@@ -438,8 +442,8 @@ class LiveIndex:
         stored_tiers = {r[0]: dict(zip(TIER_COLS, r)) for r in
                         self.con.execute(f"SELECT {', '.join(TIER_COLS)} FROM tiers")}
         pending_keys = {r[0] for r in self.con.execute("SELECT key FROM occurrences WHERE state='pending'")}
-        known = {r[0]: (r[1], r[2], r[3]) for r in self.con.execute(
-            "SELECT key, sig, state, parse_failures FROM occurrences")}
+        known = {r[0]: (r[1], r[2], r[3], r[4]) for r in self.con.execute(
+            "SELECT key, sig, sig_deep, state, parse_failures FROM occurrences")}
         seen: set[str] = set()
         report = {"level": level, "tiers": 0, "new": 0, "changed": 0, "pending_checked": 0,
                   "removed": 0, "errors": 0, "skipped_tiers": 0}
@@ -482,10 +486,15 @@ class LiveIndex:
                 ddir = tier / "designs" / h
                 key = A._rel(self.root, ddir)
                 seen.add(key)
-                sig = _folder_sig(ddir, deep=deep)
+                sig = _folder_sig(ddir, deep=False)
                 prev = known.get(key)
                 force = key in pending_keys
-                if prev is not None and prev[0] == sig and not force and not deep:
+                prev_deep = prev[1] if prev else None
+                # The shallow signature notices a new or rewritten folder cheaply; the deep one
+                # notices an in-place metrics.json change on the daily sweep. A row without a deep
+                # signature has never been parsed in full.
+                deep_sig = _folder_sig(ddir, deep=True) if (deep or prev_deep is None or force) else prev_deep
+                if prev is not None and prev[0] == sig and prev_deep == deep_sig and not force:
                     continue
                 occ = A.read_occurrence(self.root, ddir, nd_rows.get(h))
                 state, reason = _base_state(occ, nd_rows.get(h), ddir, trow["run_status"])
@@ -493,7 +502,7 @@ class LiveIndex:
                 row = {
                     "key": key, "run": tier_root, "tier": tier_kind, "design_hash": h,
                     "state": state, "reason": reason, "base_state": state,
-                    "metrics_sha": occ.get("metrics_sha256"), "sig": sig,
+                    "metrics_sha": occ.get("metrics_sha256"), "sig": sig, "sig_deep": deep_sig,
                     "physical_id": occ.get("physical_id"),
                     "response_digest": _curve_digest(curves) if occ.get("metrics_ok") else None,
                     "dup_of": None, "response_conflict": 0,
@@ -511,7 +520,7 @@ class LiveIndex:
                 }
                 if prev is None:
                     report["new"] += 1
-                elif prev[0] != sig or prev[1] != state:
+                elif prev[0] != sig or prev[1] != deep_sig or prev[2] != state:
                     report["changed"] += 1
                 if force:
                     report["pending_checked"] += 1
@@ -551,9 +560,9 @@ class LiveIndex:
         # -1 marks "added by this sweep"; _bump_revision assigns the revision the content lands in.
         rev = -1
         cols = ("key", "run", "tier", "design_hash", "state", "reason", "base_state", "metrics_sha", "sig",
-                "physical_id", "response_digest", "dup_of", "response_conflict", "dims_json", "scalars_json",
-                "curves_blob", "grid", "native_j", "n_dof", "has_response", "has_mesh", "method", "family",
-                "brief_name", "driver_exit_radius_mm", "distance_m")
+                "sig_deep", "physical_id", "response_digest", "dup_of", "response_conflict", "dims_json",
+                "scalars_json", "curves_blob", "grid", "native_j", "n_dof", "has_response", "has_mesh",
+                "method", "family", "brief_name", "driver_exit_radius_mm", "distance_m")
         sql = (f"INSERT INTO occurrences ({', '.join(cols)}, parse_failures, added_revision, updated_revision, updated_utc) "
                f"VALUES ({', '.join('?' for _ in cols)}, 0, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET "
                + ", ".join(f"{c}=excluded.{c}" for c in cols if c != "key")
@@ -592,6 +601,7 @@ class LiveIndex:
         for key, pid, dig, state, _dup in rows:
             groups.setdefault(pid, []).append((key, dig, state))
         updates = []
+        conflicts: list[str] = []
         for pid, members in groups.items():
             if len(members) < 2:
                 continue
@@ -601,8 +611,7 @@ class LiveIndex:
             if len(sub) > 1:
                 # one physical id with different stored curves: show the disagreement on every
                 # member, but identical subgroups inside it still fold (build.py does the same).
-                for key, _dig, _st in members:
-                    self.con.execute("UPDATE occurrences SET response_conflict=1 WHERE key=?", (key,))
+                conflicts.extend(key for key, _dig, _st in members)
             for keys in sub.values():
                 if len(keys) < 2:
                     continue
@@ -611,9 +620,12 @@ class LiveIndex:
                     updates.append((head, key))
         self.con.execute("BEGIN")
         try:
+            self.con.execute("UPDATE occurrences SET response_conflict=0 WHERE response_conflict=1")
             self.con.execute("UPDATE occurrences SET dup_of=NULL, "
                              "state=CASE WHEN base_state='duplicate' THEN 'error' ELSE base_state END "
                              "WHERE state='duplicate'")
+            for key in conflicts:
+                self.con.execute("UPDATE occurrences SET response_conflict=1 WHERE key=?", (key,))
             for head, key in updates:
                 self.con.execute("UPDATE occurrences SET state='duplicate', dup_of=? WHERE key=?", (head, key))
             self.con.execute("COMMIT")
@@ -696,14 +708,14 @@ def _grid_of(curves: dict) -> str | None:
 
 # ------------------------------------------------------------------ live snapshot
 
-def available(root: Path, *, out_dir="runs/explorer") -> bool:
-    db = _db_path(Path(root), out_dir)
+def available(root: Path, *, out_dir="runs/explorer", db_path=None) -> bool:
+    db = Path(db_path) if db_path is not None else _db_path(Path(root), out_dir)
     return db.is_file()
 
 
-def revision(root: Path, *, out_dir="runs/explorer") -> int | None:
+def revision(root: Path, *, out_dir="runs/explorer", db_path=None) -> int | None:
     """Current live revision without materialising anything (read-only)."""
-    db = _db_path(Path(root), out_dir)
+    db = Path(db_path) if db_path is not None else _db_path(Path(root), out_dir)
     if not db.is_file():
         return None
     try:
@@ -727,9 +739,10 @@ class LiveView:
     ``status()`` ("12 new horns - show") and adopted on the next request after it is ready.
     """
 
-    def __init__(self, root: Path, *, out_dir="runs/explorer", refresh_every: float = 15.0):
+    def __init__(self, root: Path, *, out_dir="runs/explorer", db_path=None, refresh_every: float = 15.0):
         self.root = Path(root)
         self.out_dir = out_dir
+        self.db_path = db_path
         self.refresh_every = refresh_every
         self._lock = threading.Lock()
         self._snap = None
@@ -753,12 +766,12 @@ class LiveView:
                 return False
             self._busy = True
         try:
-            rev = revision(self.root, out_dir=self.out_dir)
+            rev = revision(self.root, out_dir=self.out_dir, db_path=self.db_path)
             if rev is None:
                 return False
             if rev == self._rev and self._snap is not None:
                 return False
-            snap = snapshot(self.root, out_dir=self.out_dir)
+            snap = snapshot(self.root, out_dir=self.out_dir, db_path=self.db_path)
             self._snap, self._rev = snap, rev
             self._error = None
             return True

@@ -12,6 +12,10 @@
 - **R8 fixed:** each occurrence now carries the brief name, driver exit radius, source cap,
   symmetry and solve distance read from the tier's `config.yaml`; the snapshot's empty brief field
   was a `run.json` artefact, not missing data.
+- **Coverage proved:** the live index holds every key the published generation has (0 missing) plus
+  the 64 DI solves that finished after it, so the page cannot lose a horn by switching to live rows.
+- **Two-level folder signature:** a 60 s sweep compares only the folder mtime (cheap); the daily
+  sweep also re-stats every evidence file, which is how an in-place `metrics.json` rewrite is caught.
 - **`query.Snapshot` can be built from state** (`Snapshot.from_state`), so ranking, cards and the
   home-goal steadiness sort run unchanged over live rows. The published-generation loader is
   untouched; a `gen` pin still refuses a missing generation.
@@ -22,6 +26,12 @@
   the GUI, goal briefs (`examples/explorer_goals.yaml`, equal H/V weight) and per-goal scoring are
   the next work package; cards/visuals are in the separate visuals worker. The indexer is started
   by the GUI as one detached below-normal-priority process unless `HORNLAB_EXPLORER_INDEXER=0`.
+- **Audit numbers re-checked independently** ([AUDIT_RECHECK](evidence/explorer_live_2026-12-08/AUDIT_RECHECK.md)):
+  the knee medians 1564/1198/1046 Hz and the 2.5 vs 0.5 dB ripple reproduce exactly; the spacing
+  figures are the *tight* 12-inch layout (the case geometry gives 34/30/27 at 900 Hz); the installed
+  12-inch cone is H 106/V 122 at 900 Hz over 11 cases; the box widening is +3..+16 degrees, not a
+  flat 5; `08_steadiness.py` uses a different knee rule (1763/2269 Hz) that must not be mixed with
+  10_height's.
 - **Running:** the overnight `audit_library_2026-12-08` GPU queue was still live; no GPU work was
   done for this branch and all edits are in `C:/Users/hunte/Hrns/hornfab-explorer`.
 

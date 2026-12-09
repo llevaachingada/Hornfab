@@ -7,6 +7,11 @@
   strip, accounting table and goal briefs remain.
 - OPEN: Explorer card pictures and isobar maps look poor; add the run page's charts (orchestrator handoff).
 - OPEN: the v11 steadiness term charges a beam wandering 45-55 degrees only 0.17 J ([home goal](evidence/home_goal_2026-12-08/README.md)).
+- OPEN: the 1.1 J tie margin has no measured value. A 98-pair screen/verify rerun gives p90 1.85
+  **degrees** of home-fit shift, which is not a J margin; measuring it is WP5 and needs GPU solves
+  ([recheck](evidence/explorer_live_2026-12-08/AUDIT_RECHECK.md)).
+- OPEN: spacing-null figures must say which layout they use (tight 12-inch vs the stored case):
+  2-3 degrees apart at 900 Hz.
 
 ## 2026-12-08 (night)
 

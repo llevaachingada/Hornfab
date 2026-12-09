@@ -252,3 +252,45 @@ def test_live_snapshot_serves_the_goal_ranking(tmp_path):
     keys = [r["key"] for r in out["rows"]]
     assert keys[0] == "runs/t1/designs/steady"
     assert "runs/t1/designs/wobble" in keys
+
+def test_live_view_adopts_one_new_revision(tmp_path):
+    """The server view keeps answering the held revision and adopts the next one once, on refresh."""
+    root = tmp_path / "repo"
+    _tier(root, "t1", _rows_for(["h1"]))
+    _design(root, "t1", "h1")
+    with _open(root, tmp_path) as idx:
+        idx.sweep(level="folders")
+    view = live.LiveView(root, db_path=tmp_path / "live.db")
+    assert view.current() == (None, None)
+    assert view.refresh() is True
+    snap, rev = view.current()
+    assert rev == 1 and len(snap.obs) == 1
+    assert view.refresh() is False            # same revision: no rebuild
+    assert view.current()[0] is snap          # the page keeps its object
+    _tier(root, "t2", _rows_for(["h2"]))
+    _design(root, "t2", "h2")
+    with _open(root, tmp_path) as idx:
+        idx.sweep(level="folders")
+    assert live.revision(root, db_path=tmp_path / "live.db") == 2
+    assert view.current()[1] == 1             # not adopted until the view refreshes
+    assert view.refresh() is True
+    snap2, rev2 = view.current()
+    assert rev2 == 2 and len(snap2.obs) == 2
+
+def test_deep_sweep_notices_an_in_place_metrics_change(tmp_path):
+    """A rewritten metrics.json with an unchanged folder mtime is caught by the daily deep sweep,
+    not by the 60 s folder sweep (that is the plan's measured trade-off)."""
+    root = tmp_path / "repo"
+    _tier(root, "t1", _rows_for(["h1"]))
+    _design(root, "t1", "h1")
+    q = "SELECT response_digest FROM occurrences WHERE key='runs/t1/designs/h1'"
+    with _open(root, tmp_path) as idx:
+        idx.sweep(level="full")
+        first = idx.con.execute(q).fetchone()[0]
+        _design(root, "t1", "h1", bh=[70.0] * len(FULL_FREQS))
+        rep = idx.sweep(level="folders")
+        assert idx.con.execute(q).fetchone()[0] == first
+        assert rep["changed"] == 0
+        rep = idx.sweep(level="full")
+        assert idx.con.execute(q).fetchone()[0] != first
+        assert rep["changed"] == 1
