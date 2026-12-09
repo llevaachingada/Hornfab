@@ -1,5 +1,39 @@
 # CONTINUITY
 
+## 2026-12-09 - GUI freeze after a code change fixed (branch `build-lane-2026-12-08`)
+
+- **No request rebuilds seed shapes any more.** `gui/data.py::list_configs` gained `defer=True` (the
+  server path): unknown configs answer at once with additive `seed_check: "checking"` and
+  `disabled: null`, and ONE single-flight child process (`python -m hornlab_search.gui.seed_check`)
+  fills the same memo and disk cache with the unchanged `_code_stamp` invalidation. A later poll
+  returns the finished `disabled` column; `defer=False` keeps the historical synchronous answer for
+  CLI tools and tests, so no existing caller changed.
+- **Acceptance measured on this machine:** a cold first `/api/configs` returned 1,385 names in
+  35.1 s (cold filesystem) while `/api/status` answered in **0.57-0.78 s**; two simultaneous
+  requests started exactly one child (one request dir; also asserted with a barrier + counted
+  fake); killing the child gave "seed-shape check stopped before finishing (exit code -1). Retry to
+  start a new check." with `seed_check: "error"` on each row, no spawn on a plain retry, and
+  `?retry=1` finished (`{'known': 1385}`, 170 disabled / 1215 runnable) with 5/5 random rows equal
+  to the in-process gate. The banner "Checking shapes: N saved configs…" is on Briefs, Typologies,
+  Quick launch and Compose.
+- **Contract:** both routes keep their JSON **array** bodies; new keys are `seed_check`
+  (`known`|`checking`|`error`), `seed_check_reason` (error only), and `disabled` is `null` while
+  unknown (never a guess). The plan's top-level `checking` key would have broken every array client,
+  so the top-level state lives on the new `GET /api/seed-check`.
+- **`design/generators/grid.py` deliberately untouched:** its file bytes feed `implementation_digest`
+  through `_sources()`, so the plan's "only if no digest moves" condition is false; the 1 GB
+  `_cross_row_min_distance` allocation is left for a change that can re-pin saved horns.
+- **Tests:** 684 GUI tests pass (36 `native` deselected), the new async state machine has 4 tests,
+  `compileall` and `node --check` clean.
+- **Browser sweep:** 92/92 pages painted real content at 1440/390 in light and dark; 0 sideways
+  scroll, 0 blank areas, 0 failed requests; the only console error is a pre-existing 404 for a
+  stored design without a mesh. Screenshots include two taken while the check ran.
+- **Applied the one-line race fix D handed back:** `viewBriefs` now returns if the route changed
+  while its listing loaded (`ROOT !== currentRoot()`), matching its neighbours.
+- **Open, flagged not fixed:** `/api/configs` still spends ~7 s in-process and 15-35 s cold HTTP
+  before names appear (YAML + catalog build, not the seed gate); a persistent metadata index keyed
+  by the same stamps would be needed for true instant names. Out of this plan's scope.
+
 ## 2026-12-09 - Buildable printable horns A (branch `build-lane-2026-12-08`)
 
 - **All 12 targets export: 11 favourites plus the 500 mm home horn `521ba24f0c73`.** Each is a valid,
@@ -22,8 +56,8 @@
   and HOME500 - every section has 0 open edges (manifold), signed volumes match the reported
   section volumes to float32 precision, section volume fractions 99.5-100.8 %, no self-intersection,
   open throat true. Nothing under `design/generators/`, `objective/` or `gui/` was touched.
-- **Committed vs regenerated:** all 124 STL (14.1 MB) and the HOME500 top-level STEP (14.3 MB) are
-  in git; the other 214 MB of STEP B-reps are not - regenerate with
+- **Committed vs regenerated:** all 124 STL (14.1 MB) are in git; no STEP is (214 MB of B-rep, and
+  the pre-commit gate blocks any file over 10 MB - the HOME500 STEP alone is 15 MB). Regenerate with
   `tools/cad/printable_horns_2026-12-08.py` (about two minutes) or `export-step --run ... --top 1`.
   [Evidence](evidence/printable_horns_2026-12-08/README.md), build note and rendered sheet included.
 - **Open question for the owner:** which 2-inch driver the no-hole plates (FAV-002/004/005 and

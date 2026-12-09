@@ -2,6 +2,10 @@
 
 ## 2026-12-09
 
+- DONE (branch `build-lane-2026-12-08`): the GUI freeze after a code change - seed shapes are
+  checked in one single-flight child; /api/status answers under 1 s while it runs; a crashed child
+  is reported and retryable. Names still take 15-35 s cold HTTP because of the catalog build; a
+  persistent config index is the next step if that matters.
 - DONE (branch `build-lane-2026-12-08`): 10 of 11 favourites were unprintable; all 12 targets now
   export as valid watertight solids with open throats, flanges where a driver is chosen, and
   bed-sized sections (inner surface p95 <= 0.028 mm from the solved mesh).

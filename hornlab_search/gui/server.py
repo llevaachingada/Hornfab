@@ -560,11 +560,17 @@ class App:
         if head == "archive" and len(parts) == 2:
             return D.run_archive(self.runs, parts[1])
         if head == "typologies":
-            return D.typologies(self.root, self.runs)
+            return D.typologies(self.root, self.runs, defer=True)
         if head == "leaders":
             return D.leaders(self.runs)
         if head == "configs":
-            return D.list_configs(self.root)
+            # Request path: never materialize a seed here. Names answer at once with
+            # seed_check "checking" while ONE child process fills the cache; ?retry=1 starts a
+            # new check after a crashed one. Top-level state: GET /api/seed-check.
+            return D.list_configs(self.root, defer=True,
+                                  retry=_q_bool(q, "retry", False) is True)
+        if head == "seed-check":
+            return D.seed_check_status()
         if head == "budget-hint":
             return self._budget_hint(q)
         if head == "catalog":
@@ -808,7 +814,8 @@ class App:
             except (TypeError, ValueError) as exc:
                 raise ValueError(f"n_knobs must be an int, got {n_raw!r}") from exc
         if n is None and cfg_path:
-            match = [c for c in D.list_configs(self.root) if c.get("path") == cfg_path]
+            # The n_knobs lookup needs no gate answer: defer keeps this request off the march.
+            match = [c for c in D.list_configs(self.root, defer=True) if c.get("path") == cfg_path]
             if not match:
                 raise ValueError(f"unknown config {cfg_path!r}")
             n = int(match[0].get("n_knobs") or 1)
