@@ -182,6 +182,32 @@ def _refusal(ev: Evaluation) -> bool:
     return error_kind(ev.error) in DETERMINISTIC_KINDS
 
 
+def _penalty_free_model():
+    """A pycma ``LQModel`` that never learns a penalty row as a measured objective value.
+
+    ``search.surrogate: lq`` (B.7) feeds every true evaluation into pycma's linear/quadratic
+    regression. A refusal (and any solver failure) is scored as the flat ``PENALTY_FAILED``
+    (1000), which is not a measurement of the design: fitting it makes the surrogate model a
+    refusal as if it were a real, finite objective value. The same predicate the model-seeding
+    loop already uses (``obj >= PENALTY_FAILED``) is applied on every ``add_data_row``, so the
+    model sees measured rows only. The flat penalty still reaches ``tell`` (B.4 termination
+    semantics are unchanged); only the regression is protected.
+    """
+    from cma.fitness_models import LQModel
+
+    class PenaltyFreeLQModel(LQModel):
+        def add_data_row(self, x, f, prune=True, force=False):
+            try:
+                value = float(f)
+            except (TypeError, ValueError):
+                return self
+            if not math.isfinite(value) or value >= PENALTY_FAILED:
+                return self
+            return super().add_data_row(x, f, prune=prune, force=force)
+
+    return PenaltyFreeLQModel()
+
+
 def budget_policy(cfg, budget=None) -> dict:
     """(mode, budget, attempts_cap) for this search invocation (shared by cma and cma_me).
 
@@ -1183,7 +1209,7 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
                     raise _BudgetOut()
                 return run_one(space.denormalize(np.asarray(x, dtype=float))).objective
 
-            surrogate = _fm.SurrogatePopulation(_eval_one)
+            surrogate = _fm.SurrogatePopulation(_eval_one, model=_penalty_free_model())
             seeded = 0
             for e in list(ctx.known.values()):          # warm the model from prior rows (B.1)
                 obj = getattr(e, "objective", None)

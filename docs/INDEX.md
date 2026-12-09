@@ -301,3 +301,5 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [handoffs/HORN_WOOFER_REMAINING_2026-12-02.md](handoffs/HORN_WOOFER_REMAINING_2026-12-02.md) — remaining integration gaps, product/science issues and the validation baseline the next agent must preserve. **CURRENT**
 - GUI modules (registered in `CODE_MAP.md`): `gui/data_hw_design.py` (design-first rows from recorded state only), `gui/data_hw_study.py` (bounded crossover-study browser/comparison), `gui/data_hw_calibration.py` (store-scoped calibration-record catalog, never the authority). **CURRENT**
 - Tests (hermetic, no solver/GPU): `tests/system/test_gui_hw_assembly.py`, `test_gui_hw_calibration.py`, `test_gui_hw_study.py`, `test_calibration_scenarios.py`, `test_crossover_metrics.py`. **CURRENT**
+
+[Small verified defects](evidence/small_defects_2026-12-08/README.md) - 2026-12-09: five confirmed defects fixed with one test each (evidence identity, opt-in lq model refusing penalty rows, on-axis notch guard, required vs achieved clearance, BOM handling); default CMA unchanged; packages pinned before the BOM fix refuse as "execution code changed". **CURRENT**.

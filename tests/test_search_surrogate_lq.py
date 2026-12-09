@@ -8,11 +8,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 import yaml
 
 from hornlab_search.config import ConfigError, load_config
 from hornlab_search.dataset.store import DatasetStore
+from hornlab_search.objective import PENALTY_FAILED, PENALTY_INVALID
 from hornlab_search.search import cma as cma_mod
 from hornlab_search.search.evaluate import read_ndjson
 from test_search_support import SyntheticBackend, fast_cfg, install_fakes
@@ -83,6 +85,36 @@ def test_surrogate_resume_seeds_the_model_from_prior_rows(tmp_path, smoke_cfg_pa
     assert rows[0]["ok"] is not None
     assert rj["surrogate"]["model_seeded"] >= n_first_rows
     assert best2 is not None
+
+
+def test_lq_model_never_learns_a_refusal_penalty():
+    """A refusal is J=PENALTY_INVALID (1000); it must not become a model data row."""
+    model = cma_mod._penalty_free_model()
+    model.add_data_row(np.array([0.1, 0.2]), PENALTY_INVALID)
+    model.add_data_row(np.array([0.3, 0.4]), PENALTY_FAILED)
+    model.add_data_row(np.array([0.5, 0.6]), float("nan"))
+    assert model.count == 0 and len(model.F) == 0
+    model.add_data_row(np.array([0.7, 0.8]), 1.25)
+    assert model.count == 1
+    assert list(model.F) == [1.25]
+
+
+def test_lq_search_excludes_refused_candidates_from_the_model(tmp_path, smoke_cfg_path,
+                                                              monkeypatch):
+    """An all-refusing box is scored 1000 and told, but the quadratic model stays empty."""
+    cfg = _lq_cfg(smoke_cfg_path, tmp_path, budget=14)
+    be = SyntheticBackend()
+    install_fakes(monkeypatch, be, invalid_if=lambda p: True)
+    rd = tmp_path / "r"
+    cma_mod.search(fast_cfg(cfg, budget=14), rd, "screen", backend=be, budget=14,
+                   store=DatasetStore(rd / "ds"))
+    rows = read_ndjson(rd / "search.ndjson")
+    penalties = [r for r in rows if not r["ok"]]
+    assert rows and len(penalties) == len(rows)          # every candidate was refused
+    assert {r["objective"] for r in penalties} == {PENALTY_INVALID}
+    rj = json.loads((rd / "run.json").read_text())
+    assert rj["surrogate"]["true_evaluations"] >= 1
+    assert rj["surrogate"]["model_size"] == 0            # no refusal entered the model
 
 
 @pytest.mark.parametrize("patch,match", [

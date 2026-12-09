@@ -2,6 +2,11 @@
 
 ## 2026-12-09
 
+- DONE (branch `build-lane-2026-12-08`): five small defects confirmed and fixed with tests
+  (evidence identity, lq-refusal model, on-axis notch guard, required vs achieved clearance, BOMs).
+- OPEN: study packages pinned before that commit now refuse ("execution code changed") because
+  `studies/package.py` is in EXECUTION_CODE_FILES. Truthful, but historical packages cannot be
+  re-validated until re-pinned.
 - DONE (branch `build-lane-2026-12-08`): clean-machine install workflow for Windows and macOS, one
   environment with BoTorch and ribs; README corrected.
 - OPEN: the install workflow has not run on GitHub yet. `gh workflow run` and the REST dispatch

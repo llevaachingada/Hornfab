@@ -129,7 +129,14 @@ def run_config(run_dir: Path) -> dict:
 
 
 def run_meta(run_dir: Path, cfg: dict | None = None) -> dict:
-    """``{brief, family, objective_version, mode}`` provenance of a run dir."""
+    """``{brief, config_name, brief_name, family, objective_version, mode}`` provenance of a run.
+
+    ``brief`` is the *recorded brief identity* (``config.brief.name``, else a
+    ``brief_name`` recorded at the run root), never the config name alone: two runs can share a
+    config name and be scored under different briefs, and treating them as the same task lets
+    one run's evidence speak for the other. ``brief_name`` is ``None`` on legacy runs that
+    recorded no brief; consumers fall back to ``config_name`` there (documented, not inferred).
+    """
     run_json = read_json(Path(run_dir) / "run.json") or {}
     cfg = cfg if cfg is not None else run_config(run_dir)
     rows = read_ndjson(Path(run_dir) / "search.ndjson")
@@ -144,14 +151,34 @@ def run_meta(run_dir: Path, cfg: dict | None = None) -> dict:
         if isinstance(m, str):
             modes[m] = modes.get(m, 0) + 1
     majority = lambda counts: (max(counts, key=counts.get) if counts else None)
+    brief_d = cfg.get("brief") if isinstance(cfg.get("brief"), dict) else {}
+    brief_name = brief_d.get("name") or run_json.get("brief_name")
+    config_name = run_json.get("config_name") or cfg.get("name")
+    version = run_json.get("objective_version")
+    if not isinstance(version, int):
+        version = majority(versions)
     return {
-        "brief": run_json.get("config_name") or cfg.get("name"),
+        "brief": brief_name or config_name,
+        "config_name": config_name,
+        "brief_name": brief_name,
         "family": fam,
-        "objective_version": majority(versions),
+        "objective_version": version,
         "mode": majority(modes),
         "cma_seed": run_json.get("cma_seed"),
         "has_rows": bool(rows),
     }
+
+
+def run_identity(run: dict) -> dict:
+    """Recorded task identity of a loaded run: ``{config_name, brief, objective_version}``.
+
+    This is what an evidence lookup must compare. ``brief`` may be ``None`` on a legacy run
+    that recorded no brief; callers keep the config-name fallback in that case.
+    """
+    meta = run.get("meta") or {}
+    return {"config_name": meta.get("config_name") or meta.get("brief"),
+            "brief": meta.get("brief_name"),
+            "objective_version": meta.get("objective_version")}
 
 
 def load_run(run_dir: Path) -> dict:

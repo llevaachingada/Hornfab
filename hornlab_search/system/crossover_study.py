@@ -257,6 +257,11 @@ NULL_DEPTH_DB = 15.0
 #: It must also be a local minimum this far below both stored neighbours (a monotonic LF
 #: roll-off such as a horn channel near the band edge is not a null).
 NULL_LOCAL_DIP_DB = 6.0
+#: The same local-dip rule applies to the on-axis reference of the normalized directivity: a
+#: shallow notch is not a real axis response, and dividing by it inflates every off-axis level at
+#: that frequency by the notch depth (a 7.7 dB notch passed the 60 dB band-max guard and made
+#: off-axis levels look like gains). A real axis response has no local minimum this deep.
+ON_AXIS_NOTCH_DIP_DB = NULL_LOCAL_DIP_DB
 #: How many stored samples on each side of a null are excluded from masked aggregates.
 NULL_BRACKET_SAMPLES = 1
 #: Null-masked in-band ripple above which a point is not *admissible* (it stays in the report).
@@ -1086,6 +1091,29 @@ def _admissibility(*, fc: float, band_hz: Sequence[float], xo_stats: Mapping[str
     }
 
 
+def _on_axis_notches(freqs: np.ndarray, reference_db: np.ndarray,
+                     mask: np.ndarray) -> list[dict[str, Any]]:
+    """Stored on-axis samples inside ``mask`` that are local notches, with their depth.
+
+    A sample this far below *both* stored neighbours (:data:`ON_AXIS_NOTCH_DIP_DB`) is a notch,
+    not a real axis response; the neighbours must themselves be finite. Edge samples have no
+    two-sided bracket and are never flagged here (the 60 dB band-max guard still covers them).
+    """
+    ref = np.asarray(reference_db, dtype=np.float64)
+    hits: list[dict[str, Any]] = []
+    for i in np.nonzero(mask)[0]:
+        if i <= 0 or i >= ref.size - 1:
+            continue
+        left, right, centre = ref[i - 1], ref[i + 1], ref[i]
+        if not (np.isfinite(left) and np.isfinite(right) and np.isfinite(centre)):
+            continue
+        depth = float(min(left, right) - centre)
+        if depth >= ON_AXIS_NOTCH_DIP_DB:
+            hits.append({"index": int(i), "frequency_hz": float(freqs[i]),
+                         "depth_db": depth})
+    return hits
+
+
 def _normalized_directivity(*, freqs: np.ndarray, totals_pa: Mapping[str, np.ndarray],
                             totals_db: Mapping[str, np.ndarray], on_axis_label: str,
                             window: Sequence[str], fc: float, band: np.ndarray,
@@ -1095,7 +1123,9 @@ def _normalized_directivity(*, freqs: np.ndarray, totals_pa: Mapping[str, np.nda
     Removing the on-axis frequency response at every frequency is what makes this a directivity
     measure: a globally tilted but perfectly omni response reports ~0 dB. A division by an on-axis
     null would invent directivity, so the transition is refused when the on-axis curve has a
-    spectral null inside either skirt window.
+    spectral null -- deep (:data:`ON_AXIS_NULL_DEPTH_DB`) or a shallow local *notch*
+    (:data:`ON_AXIS_NOTCH_DIP_DB`; a notch is not a real axis response) -- inside either skirt
+    window.
     """
     low_hz, high_hz = fc / 2.0, 2.0 * fc
     result: dict[str, Any] = {
@@ -1135,13 +1165,20 @@ def _normalized_directivity(*, freqs: np.ndarray, totals_pa: Mapping[str, np.nda
     if band_ref.size:
         null_mask = reference_db < (float(np.max(band_ref)) - ON_AXIS_NULL_DEPTH_DB)
         hits = [float(freqs[i]) for i in np.nonzero(null_mask & (low | high))[0]]
-        if hits:
-            result["on_axis_null"] = {"detected": True, "threshold_db": ON_AXIS_NULL_DEPTH_DB,
-                                      "frequencies_hz": hits}
+        notches = _on_axis_notches(freqs, reference_db, low | high)
+        if hits or notches:
+            result["on_axis_null"] = {
+                "detected": True,
+                "threshold_db": ON_AXIS_NULL_DEPTH_DB,
+                "notch_dip_db": ON_AXIS_NOTCH_DIP_DB,
+                "frequencies_hz": hits or [n["frequency_hz"] for n in notches],
+                "notches": notches,
+            }
             result["reason"] = DIRECTIVITY_ON_AXIS_NULL
             result["detail"] = (
-                "the on-axis response is at/near a null inside the skirt window; dividing by it "
-                "would invent directivity, so no normalized transition is reported")
+                "the on-axis response is a null or a local notch inside the skirt window; "
+                "dividing by it would invent directivity, so no normalized transition is "
+                "reported")
             return result
     denominator = np.maximum(reference, _DB_FLOOR)
     low_idx = np.nonzero(low)[0]

@@ -1,5 +1,31 @@
 # CONTINUITY
 
+## 2026-12-09 - Small verified defects G (branch `build-lane-2026-12-08`)
+
+- **Five items confirmed in code and fixed, one test each** (123 focused tests pass, 0 failed):
+  1. evidence identity: `run_meta` now records the real `brief.name` plus `config_name`, `links`
+     carries an identity, and `space_card.card_for` refuses a same-name/different-brief run (the
+     plan's wording "chosen by config name" was imprecise; the real gap was that no identity was
+     keyed at all).
+  2. `surrogate: lq` no longer learns a refusal (J=1000) as a measured value: a `PenaltyFreeLQModel`
+     drops non-finite and `>= PENALTY_FAILED` rows from the regression while the penalty still
+     reaches `tell`. **Default CMA is unchanged**: the model is constructed only inside the opt-in
+     `surrogate_mode == "lq"` branch.
+  3. a 7.7 dB on-axis notch no longer passes as the directivity reference: the module's existing
+     `NULL_LOCAL_DIP_DB = 6.0` local-dip rule is applied to the on-axis curve, and a notch refuses
+     as `DIRECTIVITY_ON_AXIS_NULL` instead of inflating every off-axis level.
+  4. `pose.clearance_mm` stays the required gap; a new `achieved_clearance_mm` records the measured
+     one (None when unmeasured, not in `geometry_payload`, so `geometry_id` is unchanged; old pose
+     files still load).
+  5. source BOMs removed from `search/evaluate.py` and `studies/package.py`; JSON reads use
+     `utf-8-sig` so a legacy BOM no longer drops the first NDJSON row or demotes an artifact;
+     writers stay plain UTF-8. `_rolled_rect_terminal_v1.py` untouched.
+- **Consequence to know before validating historical packages:** `studies/package.py` is in
+  `EXECUTION_CODE_FILES`, so packages pinned before this commit refuse with "execution code
+  changed". That is a truthful refusal, not a regression; no migration was added.
+- **Not covered here:** `tests/test_studies_package_metric_real.py` cannot run in this interpreter
+  (optional gpytorch missing), independent of these edits.
+
 ## 2026-12-09 - Clean-machine install workflow E (branch `build-lane-2026-12-08`)
 
 - **One manually started workflow now checks the documented install** on Windows and macOS:

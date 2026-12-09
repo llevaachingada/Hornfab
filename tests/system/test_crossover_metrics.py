@@ -270,6 +270,33 @@ def test_normalized_directivity_refuses_behind_an_on_axis_null() -> None:
     assert result["normalized_transition_db"] is None
 
 
+def test_normalized_directivity_refuses_a_shallow_notch_as_the_axis_reference() -> None:
+    """A 7.7 dB on-axis notch is not a real axis response (P0-4).
+
+    The old guard only rejected samples 60 dB below the band maximum, so this notch passed and
+    every off-axis level at that frequency was divided by the notch: it looked 7.7 dB louder
+    than the true directivity (a gain where the design has one). The local-dip rule now refuses.
+    """
+    freqs = np.geomspace(500.0, 2000.0, 61)
+    notch_depth_db = 7.7
+    on_axis = np.ones(freqs.shape, dtype=np.complex128)
+    on_axis[20] = 10.0 ** (-notch_depth_db / 20.0)   # inside the low skirt (500 .. 1000 Hz)
+    off_axis = np.full(freqs.shape, 0.5, dtype=np.complex128)   # a true -6.02 dB, flat
+    totals_pa, totals_db = _totals(freqs, {"on_axis": np.abs(on_axis),
+                                           "v+20": np.abs(off_axis)})
+    totals_pa["on_axis"] = on_axis[:, None]
+    band = np.ones(freqs.shape, dtype=bool)
+    result = X._normalized_directivity(
+        freqs=freqs, totals_pa=totals_pa, totals_db=totals_db, on_axis_label="on_axis",
+        window=["v+20"], fc=1000.0, band=band, excluded=np.zeros(freqs.shape, dtype=bool))
+    assert result["status"] == "UNAVAILABLE"
+    assert result["reason"] == X.DIRECTIVITY_ON_AXIS_NULL
+    assert result["on_axis_null"]["detected"] is True
+    assert result["on_axis_null"]["frequencies_hz"] == [pytest.approx(float(freqs[20]))]
+    assert result["on_axis_null"]["notches"][0]["depth_db"] == pytest.approx(notch_depth_db)
+    assert result["normalized_transition_db"] is None
+
+
 def test_directivity_without_an_off_axis_direction_is_explicitly_unavailable() -> None:
     freqs = np.geomspace(500.0, 2000.0, 21)
     totals_pa = {"on_axis": np.ones((freqs.size, 1), dtype=np.complex128)}
