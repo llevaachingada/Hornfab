@@ -15,6 +15,7 @@
 - DONE: Explorer opens on the owner's home goal, ranked by steadiness.
 - OPEN: Explorer card pictures and isobar maps look poor; add the run page's charts (orchestrator handoff).
 - OPEN: the scorer safety limit refuses a steadiness weight/tolerance ratio of 8 or more, so `proposed_home_two_way_steady.yaml` (32) cannot load.
+- OPEN: most v11 searches since Nov 20 used a wide corridor with no steadiness term ([reseed handoff](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md)).
 - OPEN: Explorer still reads a manual snapshot. First job in the [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md). Owner wants it live over every solve.
 - OPEN: math audit findings 3-6 ([report](evidence/math_audit_2026-12-08/README.md)).
 

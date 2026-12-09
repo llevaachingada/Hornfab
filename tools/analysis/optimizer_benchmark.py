@@ -8,9 +8,9 @@ method searches better.
 TuRBO uses the repository's own GP, acquisition and trust-region code. CMA-ES is pycma with the same
 box handling and redraw-on-refusal rule as ``search/cma.py``. Run it with the Bayesian environment:
 
-    <bayes python> tools/analysis/optimizer_benchmark.py arm    --problem ext_throat --rep 1 --arm cma
-    <bayes python> tools/analysis/optimizer_benchmark.py noise  --problem ext_throat
-    <bayes python> tools/analysis/optimizer_benchmark.py verify --problem ext_throat
+    <bayes python> tools/analysis/optimizer_benchmark.py arm    --problem fav008 --rep 1 --arm cma
+    <bayes python> tools/analysis/optimizer_benchmark.py noise  --problem fav008
+    <bayes python> tools/analysis/optimizer_benchmark.py verify --problem fav008
     <any python>   tools/analysis/optimizer_benchmark.py report
 
 ``noise`` solves 16 nearly identical horns along a short line: the scatter about a smooth curve is the
@@ -31,12 +31,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT / "runs" / "optimizer_benchmark_2026-12-08"
-PROBLEMS = {"ext_throat": "examples/typologies/cd_v11_2026-11-20/cd11__ext_throat_hvlaw.yaml",
+OUT = ROOT / "runs" / "optimizer_benchmark_home_goal_2026-12-08"
+#: The owner's goal: hold one constant angle, H 75-85 and V 45-55, 500 mm wide. The first arms used the old 60-90 corridor.
+BRIEF = ROOT / "examples/briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml"
+PROBLEMS = {"fav008": "examples/typologies/fav008_compact_xo1000_2026-11-29/fav008_roll_v2_size5_cont_s91354.yaml",
             "crowe_x": "examples/typologies/cd_v11_completion_2026-11-20/cd11c__crowe_x_osse_cd.yaml"}
 ARMS = ("sobol", "cma", "turbo")
 N_INIT, N_TOTAL, SIGMA0 = 20, 80, 0.2
-MAX_DRAWS = 6 * N_TOTAL
+MAX_DRAWS = 20 * N_TOTAL
 VERIFY_SPREAD = 8
 
 
@@ -52,7 +54,7 @@ class Problem:
         from hornlab_search.dataset.store import DatasetStore
         from hornlab_search.design.space import DesignSpace
         from hornlab_search.search import cma as search_cma
-        self.cfg = load_config(ROOT / PROBLEMS[name])
+        self.cfg = load_config(ROOT / PROBLEMS[name], brief=BRIEF)
         self.space = DesignSpace.from_config(self.cfg)
         self.d, self.mode, self.budget = len(search_cma.free_search_keys(self.cfg)), mode, budget
         self.store = DatasetStore(ROOT / "dataset")
@@ -152,7 +154,7 @@ def run_arm(name: str, rep: int, arm: str) -> None:
         print(f"{folder.name}: already done")
         return
     p, start = Problem(name, folder, cache=f"rep{rep}"), time.time()
-    points = sobol(p.d, 1000 + rep, 512)
+    points = sobol(p.d, 1000 + rep, 2048)
     used = 0
     try:
         while len(p.rows) < N_INIT:

@@ -25,6 +25,9 @@
   cards show angle and wobble. Not yet live: it still reads the snapshot.
 - **21:45:** benchmark `invalid_envelope` rows are expected (random oversize shapes, no solve). Its shared cache is now on. Added two 100-solve
   FAV-008 searches for the home goal. New brief `examples/briefs/home_two_way_2026-12-08/`: steadiness ratio 6, because the scorer refuses 8 or more.
+- **21:55:** the benchmark still used the old 60-90 corridor. All later searches in the night now use the home brief (FAV-008 and Crowe-X; results in
+  `runs/optimizer_benchmark_home_goal_2026-12-08`). Run-page beamwidth charts show angle and wobble and flag old-rule briefs.
+  Next campaign: [reseed handoff](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md).
 - **Handoff:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) covers the Explorer and build lane plans. The owner allowed the
   full-library scoring job; the job, the Explorer plan revision and the new card pictures and charts were stopped for usage limits and are in the handoff.
 - **Parallel build lane:** [plan for a separate session](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), in its own worktrees, including repository cleanup. Not started.
