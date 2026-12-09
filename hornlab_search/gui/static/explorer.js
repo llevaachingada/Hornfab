@@ -695,11 +695,42 @@ export function liveStripHtml(s) {
   return `<p class="ex-help" id="ex-live-line" role="status" title="${esc(acc)}"><span class="muted">${esc(liveAgoText(s.last_scan_utc))}</span>${newBit}${lagBit} · live revision ${s.revision ?? "?"} · <span class="muted">${esc(acc)}</span></p>`;
 }
 
+// The accounting table: every state the index can hold, its folder count, and the recorded reasons
+// behind it. This is the plan's "every solve accounted for" table; the reasons are the recorder's
+// own messages, never re-worded here.
+export function liveAccountingHtml(s) {
+  if (!s || s.available === false || !s.counts) return "";
+  const order = ["scorable", "band_short", "duplicate", "pending", "refused", "failed", "no_metrics", "error"];
+  const label = {
+    scorable: "can be scored for the 700 Hz-8 kHz goal",
+    band_short: "stored grid does not cover the band",
+    duplicate: "copy of a solve already counted",
+    pending: "solve still running (no metrics.json)",
+    refused: "refused before a solve (shape, envelope, mesh size)",
+    failed: "solve or worker failure",
+    no_metrics: "no metrics stored, no failure recorded",
+    error: "could not be read",
+  };
+  const rows = order.filter(k => (s.counts[k] || 0) > 0).map(k => {
+    const reasons = Object.entries((s.reasons || {})[k] || {})
+      .sort((a, b) => b[1] - a[1]).slice(0, 3)
+      .map(([r, n]) => `${n} x ${esc(r.length > 140 ? r.slice(0, 137) + "..." : r)}`).join("<br>");
+    return `<tr><td style="white-space:nowrap"><b>${esc(k)}</b></td><td style="text-align:right">${s.counts[k]}</td>`
+      + `<td>${esc(label[k] || "")}</td><td class="muted">${reasons}</td></tr>`;
+  }).join("");
+  return `<details class="ex-live-acc" style="margin:2px 0 10px"><summary class="ex-help">every solve accounted for (${s.folder_total} design folders)</summary>`
+    + `<table class="ex-help" style="border-collapse:collapse;width:100%">`
+    + `<thead><tr><th style="text-align:left">state</th><th>folders</th><th style="text-align:left">meaning</th><th style="text-align:left">recorded reasons (top 3)</th></tr></thead>`
+    + `<tbody>${rows}</tbody></table>`
+    + `<p class="ex-help muted">Scanned ${esc(liveAgoText(s.last_scan_utc))}; a folder moves between states only when its stored evidence changes.</p></details>`;
+}
+
 async function mountLiveStrip(host, q) {
   if (!host) return;
   if (q.get("gen")) { host.innerHTML = ""; return; }        // a pinned generation is not live
   try {
-    host.innerHTML = liveStripHtml(await api("/api/explorer/live"));
+    const s = await api("/api/explorer/live");
+    host.innerHTML = liveStripHtml(s) + liveAccountingHtml(s);
     const a = host.querySelector("#ex-live-show");
     if (a) a.addEventListener("click", ev => { ev.preventDefault(); location.reload(); });
   } catch (e) { host.innerHTML = ""; }

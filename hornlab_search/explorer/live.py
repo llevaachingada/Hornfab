@@ -136,6 +136,11 @@ def _sha_text(s: str) -> str:
 
 
 def _db_path(root: Path, out_dir) -> Path:
+    # ``HORNLAB_EXPLORER_DB`` lets a development GUI read a database kept outside the checkout
+    # (e.g. while a night run owns the main tree) without writing a derived file into it.
+    env = os.environ.get("HORNLAB_EXPLORER_DB")
+    if env:
+        return Path(env)
     out = Path(out_dir)
     out = (Path(root) / out) if not out.is_absolute() else out
     return out / DB_NAME

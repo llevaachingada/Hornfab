@@ -53,13 +53,20 @@
   1440 and 390 px in both themes under
   [explorer_visuals_2026-12-08](evidence/explorer_visuals_2026-12-08/README.md); run page unchanged;
   node harnesses pass.
-- **Live strip on the page:** "up to date N", "N new horns - show", "this page is N revisions
-  behind - refresh", and the state accounting in one line, fed by `/api/explorer/live`; display
-  only, never a ranking change. Pinned `gen` pages show no strip.
-- **Not yet done:** the accounting table as a full panel (the counts are in the strip) and per-goal
-  scoring in the index (the goals file exists, the brief is registered, nothing scores it yet). The
-  indexer is started by the GUI as one detached below-normal-priority process unless
-  `HORNLAB_EXPLORER_INDEXER=0`; `seal` publishes through the proven builder.
+- **Live strip and accounting on the page:** "up to date N", "N new horns - show", "this page is N
+  revisions behind - refresh", plus a collapsible "every solve accounted for" table with the state
+  counts and the recorder's top reasons, fed by `/api/explorer/live`; display only, never a ranking
+  change. A pinned `gen` page shows neither. `HORNLAB_EXPLORER_DB` lets a development GUI read a
+  database kept outside the checkout.
+- **Not yet done:** per-goal scoring in the index (the goals file exists, the brief is registered,
+  nothing scores it yet). The indexer is started by the GUI as one detached below-normal-priority
+  process unless `HORNLAB_EXPLORER_INDEXER=0`; `seal` publishes through the proven builder.
+- **Cross-lane conflict, not resolved here:** the main session's reseed campaign has its own home
+  brief family `examples/briefs/home_two_way_2026-12-08/` (tracked in the main checkout, not this
+  branch) with a different identity from ours: `band_lo_hz 350` vs 900 and constancy tolerance
+  0.165 vs 0.0625, so the same horn has a different home J under the two files (their jump costs
+  1.515 J, ours 8.000 J). `examples/explorer_goals.yaml` points at THIS branch's brief only. The
+  owner/main session must pick one identity before any J is compared across the two campaigns.
 - **Audit numbers re-checked independently** ([AUDIT_RECHECK](evidence/explorer_live_2026-12-08/AUDIT_RECHECK.md)):
   the knee medians 1564/1198/1046 Hz and the 2.5 vs 0.5 dB ripple reproduce exactly; the spacing
   figures are the *tight* 12-inch layout (the case geometry gives 34/30/27 at 900 Hz); the installed

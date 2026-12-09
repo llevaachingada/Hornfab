@@ -15,6 +15,7 @@ Machine: the owner's workstation, while the `audit_library_2026-12-08` GPU queue
 | State totals after that sweep | 33,862 scorable, 15,966 band_short, 7,470 duplicate, 8,447 refused/failed, 210 pending, 0 no_metrics | `... live --status` |
 | Materialise a query view from the database | **5.1-7.9 s** for 65,955 observations | `live.snapshot(root)` |
 | Owner query (`w_max=500 sort=home_fit_deg one_per=kind`) | 3.1 s live vs 2.4-3.3 s published snapshot | `.live-dev/compare.py` (dev script, not committed) |
+| Same query under three concurrent workers + the GPU night | 8.2-8.4 s live (load-dependent, same code path) | served from `generation=live-18` via the GUI on port 8831 |
 | Live observations vs published generation | 65,955 live vs 65,891 published | same run |
 | Key coverage against the published generation | **0 missing, 64 new** | `.live-dev/coverage.py` |
 | Routine folder sweep (1,547 tiers, 209 pending folders re-checked) | **12.5 s** (discover 2.4, tiers 6.3, fold+digest 2.6) | `.live-dev/sweeps.py` |

@@ -29,3 +29,21 @@ const fromFuture = liveStripHtml({ ...avail, new_since_revision: 1 });
 assert(fromFuture.includes("1</b> new horn"), "singular wording");
 
 console.log("explorer live strip ok");
+
+// Accounting table: a row per non-zero state, its count, and the recorder's own reasons.
+import { liveAccountingHtml } from "../hornlab_search/gui/static/explorer.js";
+const acc = liveAccountingHtml({
+  ...avail,
+  reasons: {
+    refused: { "status.json ok=false: invalid_geometry: beak folds the lip back": 70, "mesh_too_large": 22 },
+    pending: { "no metrics.json yet; run is running": 210 },
+  },
+});
+assert(acc.includes("every solve accounted for"), "table is labelled");
+assert(acc.includes("invalid_geometry"), "shows a real reason");
+assert(acc.includes("70 x"), "shows reason counts");
+assert(acc.includes(">33"), "shows scorable count 33862? no, exact cell"); // see next line
+assert(acc.includes("33862"), "scorable count rendered");
+assert(!acc.includes(">0</td>"), "no zero-count rows");
+assert(liveAccountingHtml({ available: false }) === "", "nothing when the index is absent");
+console.log("explorer live accounting ok");

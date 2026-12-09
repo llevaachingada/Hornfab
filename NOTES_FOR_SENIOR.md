@@ -2601,3 +2601,21 @@ Exact change, for the owner of objective/: strip it in replay.py:
 
 Not applied here: objective/ is not the Explorer lane and this moves stored score identities, so it
 needs the main session's decision and a re-pin check. Repro is the two lines above.
+
+## 2026-12-09 - Two "home" brief identities exist; do not compare their J
+The Explorer lane registered examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml
+(H 75-85 from 900 Hz, V 45-55 from 1600 Hz, cov_v_weight 1.0, constancy strict weight 2.0 tolerance
+0.0625, band 900-8000, envelope 500x390x300 soft) to match the owner's starting point in
+docs/evidence/home_goal_2026-12-08/README.md ("constancy weight 2, tolerance 0.0625, cov_v_weight 1,
+so a random 45-55 beam costs about 2.7 J").
+
+The main session's reseed campaign has a separate family
+examples/briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady{,_2in}.yaml with
+band_lo_hz 350 and constancy tolerance 0.165, which reports a 45/55 jump at ~1.5 J where the
+Explorer brief reports 8.0 J. Both cite the same owner words. They are different score identities:
+the same stored horn gets a different "home J" under each, and neither may be ranked against the
+other (AGENTS.md "J is not comparable across briefs").
+
+No file was changed across lanes. Decision needed from the owner/main session: keep one family
+(recommended: the owner's stated 0.0625 ratio, i.e. the home_goal_2026-12-08 file) or keep both and
+label every table with its brief path. Until then, Explorer goals point only at the home_goal file.
