@@ -2,6 +2,11 @@
 
 ## 2026-12-09
 
+- DONE (branch `build-lane-2026-12-08`): clean-machine install workflow for Windows and macOS, one
+  environment with BoTorch and ribs; README corrected.
+- OPEN: the install workflow has not run on GitHub yet; dispatch it and record the result.
+- OPEN: owner-specific absolute paths remain in product code and `tools/` (list in
+  `docs/evidence/install_check_2026-12-08/README.md`).
 - DONE (branch `build-lane-2026-12-08`): driver crossover study B - builder matrix per horn and
   driver, published/modelled/assumed marked. Absolute horn SPL is not validated.
 - OPEN: no 1.4-inch driver in the catalog publishes Xmax, so 700-900 Hz high-SPL survival is

@@ -1,5 +1,28 @@
 # CONTINUITY
 
+## 2026-12-09 - Clean-machine install workflow E (branch `build-lane-2026-12-08`)
+
+- **One manually started workflow now checks the documented install** on Windows and macOS:
+  `.github/workflows/install-check.yml` (workflow_dispatch only, Python 3.12, 50 min). It creates
+  the README environment (`.[dev,crosscheck,bayes,qd]`, ONE environment), imports numpy/scipy/torch/
+  BoTorch/GPyTorch/linear_operator/ribs/numba/sklearn/gmsh and the three HornLab packages, runs
+  `doctor` allowing only the `gpu` and `backend` failures (no NVIDIA GPU, no Julia on a runner),
+  loads a small Explorer fixture through the production query path, and runs a bounded five-test
+  offline selection.
+- **Extras decision: no conflict, one environment.** `bayes` (torch/botorch/gpytorch) and `qd`
+  (ribs) only share numpy/torch/scipy/scikit-learn and no pin disagrees; the owner's live `.venv`
+  already holds both stacks on the same numpy/scipy/torch. README install command updated to
+  `".[dev,crosscheck,bayes,qd]"` with a paragraph explaining the one-environment rule; `pyproject`
+  only gained a comment (no pin changed).
+- **Verified locally without installing anything:** workflow YAML parses with `on` as
+  workflow_dispatch and both runners; `doctor`'s `FAIL <label>` format matches the workflow's parser
+  (12 checks, so `PASS >= 9` holds); the Explorer fixture loads (9 observations, 8 ranked rows); the
+  bounded pytest selection is 5 passed. **The workflow itself has not run on GitHub yet.**
+- **Owner-specific absolute paths listed** in `docs/evidence/install_check_2026-12-08/README.md`
+  (product code and `tools/`, historical evidence excluded): `studies/production.py` bayes-venv
+  fallback, `dataset/manifest.py` machine name, `system/boundarylab/probe.py` home path, plus the
+  tools. Not fixed here; they need an owner decision on defaults.
+
 ## 2026-12-09 - Driver crossover study B (branch `build-lane-2026-12-08`)
 
 - **Which 1.4-inch driver survives a 700-900 Hz crossover is now tabulated** (report-only, no
