@@ -1,5 +1,13 @@
 # ISSUES
 
+## 2026-12-09
+
+- IN PROGRESS (branch `explorer-live-2026-12-08`): Explorer still reads a manual snapshot. A
+  derived live SQLite index now follows every solve and accounts for every folder; the GUI status
+  strip, accounting table and goal briefs remain.
+- OPEN: Explorer card pictures and isobar maps look poor; add the run page's charts (orchestrator handoff).
+- OPEN: the v11 steadiness term charges a beam wandering 45-55 degrees only 0.17 J ([home goal](evidence/home_goal_2026-12-08/README.md)).
+
 ## 2026-12-08 (night)
 
 - DONE: 13 DI solves and the 4x follow-up; `SCREEN_ONLY` winner; manifest labels for v9-v11.

@@ -1,5 +1,30 @@
 # CONTINUITY
 
+## 2026-12-09 - Explorer live index (branch `explorer-live-2026-12-08`)
+
+- **Explorer is live over every solve, server-side.** New `hornlab_search/explorer/live.py`: a
+  derived SQLite index under `runs/explorer/live.db` (WAL, one OS-locked writer, batched commits)
+  follows every `<tier>/designs/<hash>/` folder. States partition all 65,955 folders with a reason
+  each: scorable 33,862, band_short 15,966, duplicate 7,470, refused/failed 8,447, pending 210.
+  First full sweep 381 s; materialised query view 6.3 s; query latency at parity with the published
+  snapshot (3.1 s vs 2.4-3.3 s on the owner's 500 mm steadiness query). Source: read-only.
+  Evidence: [explorer_live_2026-12-08](evidence/explorer_live_2026-12-08/README.md).
+- **R8 fixed:** each occurrence now carries the brief name, driver exit radius, source cap,
+  symmetry and solve distance read from the tier's `config.yaml`; the snapshot's empty brief field
+  was a `run.json` artefact, not missing data.
+- **`query.Snapshot` can be built from state** (`Snapshot.from_state`), so ranking, cards and the
+  home-goal steadiness sort run unchanged over live rows. The published-generation loader is
+  untouched; a `gen` pin still refuses a missing generation.
+- **One writer, verified.** A second indexer is refused by an OS lock that a crash releases; a
+  second GUI only reads. `tests/test_explorer_live.py` kills the sweep at twenty different batch
+  points and every rebuild is identical to a clean build.
+- **Not yet done:** the in-page status strip ("up to date", "N new horns"), the accounting table in
+  the GUI, goal briefs (`examples/explorer_goals.yaml`, equal H/V weight) and per-goal scoring are
+  the next work package; cards/visuals are in the separate visuals worker. The indexer is started
+  by the GUI as one detached below-normal-priority process unless `HORNLAB_EXPLORER_INDEXER=0`.
+- **Running:** the overnight `audit_library_2026-12-08` GPU queue was still live; no GPU work was
+  done for this branch and all edits are in `C:/Users/hunte/Hrns/hornfab-explorer`.
+
 ## 2026-12-08 (night) - Full-range horn + woofer library, optimizer audit, DI knob effects
 
 - **Running:** detached night `audit_library_2026-12-08`, started 19:37, about 13-14 h. 4x DI steps (done), 22 full-range
