@@ -1,0 +1,85 @@
+{
+ "date_utc": "2026-12-09T02:32:51.322984+00:00",
+ "worktree": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane",
+ "worktree_git_head": "54e608c80e9253ded2c64a346fa833417bef7235",
+ "data_root": "C:\\Users\\hunte\\Hrns\\hornlab-search",
+ "data_root_git_head": "54e608c80e9253ded2c64a346fa833417bef7235",
+ "hornlab_search_file": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\hornlab_search\\__init__.py",
+ "model_files_sha256": {
+  "hornlab_search/driver/compression.py": "da374518761fe813527bf3b7888bef360e3cd0a57b92b14c4ca12584b4f44f8e",
+  "hornlab_search/metrics/loudness.py": "4aa1a671b1f91005a8375aa515e2b25a1b30e96c9ec4fbdfc362d5ac0d8dc4a9",
+  "hornlab_search/mesh/throat_check.py": "0c5ba130b975abe99fd458881bce630618b8576d839994907d5980bed3ed163d",
+  "hornlab_search/solve/cache.py": "39dab6403d7b46752aa9a101c18936c97bd28a3c2a7e3e40daff16c33c2c3306",
+  "tools/loudness_report.py": "4e6985f340f2500e618de5b9d2e29237646161e4b0819970e22558004bc90e7a"
+ },
+ "favourites": {
+  "FAV-001": {
+   "run": "20261120T084006Z-screen-fc4e18",
+   "design_hash": "4140768780f0",
+   "response_sha256": "e982f7d590d28df837aadee2875387b0c130d08951b0590648cbe8682c3b51cf",
+   "config_sha256": "3a073813c6ce6067c3369caab4383e384baaa4f0be1d55f7785d210edac25df6"
+  },
+  "FAV-003": {
+   "run": "20261120T205235Z-screen-f96805",
+   "design_hash": "c6f0d22ff2b0",
+   "response_sha256": "5db600c6c4083655df06cfb5f5583b355056d3045c6f448f0dee6048d3fc9d34",
+   "config_sha256": "179d9f42e8da50189b2e6c106c5d5e691be2bf2414c0fd19d36c145fa94fe7c1"
+  },
+  "FAV-006": {
+   "run": "20261125T185314Z-screen-5194ae",
+   "design_hash": "aa8c16949362",
+   "response_sha256": "cfe0dc5bfc6e8356e373fe16f078def0bf2f97a1e2bf0f57ba34aa358512a1b6",
+   "config_sha256": "67dc7b02665f8aa823332af1f8b78797bf9c4256c8440e4c64754473e205e71e"
+  },
+  "FAV-007": {
+   "run": "20261122T161653Z-screen-c963ef",
+   "design_hash": "ce14b43d58c8",
+   "response_sha256": "72b3c91345bca0991fedd427c2be2342b220155764bce6053a8c1cf686c1e53f",
+   "config_sha256": "76c9d89d25f243cb719964fb0d3f24c1d6551fda5ce268b0db73c0bf81d962f8"
+  },
+  "FAV-008": {
+   "run": "20261126T134417Z-screen-73885f",
+   "design_hash": "6a04b927cdaa",
+   "response_sha256": "00439b25dd01b2c6571f3c229af0fa625ab23105548c59b927306616c8687c83",
+   "config_sha256": "bfc4da575e40ab460a86bee0fa721fbcbb083fb33c1f0b67a1ea232afa37a12e"
+  },
+  "FAV-009": {
+   "run": "20261126T023830Z-screen-8991b8",
+   "design_hash": "ade407ab4ebf",
+   "response_sha256": "339a8bba6091f1e4ad7c84faef7813f4245e6c8e0dcd4a0f05c097b5c8edec73",
+   "config_sha256": "aa14f1c0acad49bfeba62b4bf4e68dd99914c9b2e51f509b2ae6c5c4dc4ba7e0"
+  },
+  "FAV-010": {
+   "run": "20261126T115134Z-screen-2f0c92",
+   "design_hash": "29362ea758c4",
+   "response_sha256": "f3a2c64d553f7ad634ae51eeead7f2b9443dc3aa941c1bef11947aa874d2efc4",
+   "config_sha256": "216b3842f00369f1da34347775fdc3c1f30c38a61aca5bb367ecb54011c87f84"
+  },
+  "FAV-011": {
+   "run": "20261201T014950Z-screen-a09307",
+   "design_hash": "359540d37d77",
+   "response_sha256": "089925081ee5962e23c5e9da58d618596996b03184ad56ce808015b7998a38a4",
+   "config_sha256": "6fb4b437a03656c71e54c22d7596bc97027def9807a3bc61a2a671a8f13d7aab"
+  }
+ },
+ "freq_grid": "stored 18-point 1/3-octave grid (250-8000 Hz); 700/800/900/1000 Hz are log-interpolated",
+ "counts": {
+  "favourites": 8,
+  "catalog_1p4_drivers": 6,
+  "bracket_members": {
+   "HF1440-8": 128,
+   "HF146-16": 128,
+   "DE1090TN-16": 128,
+   "ND1460A-16": 256,
+   "HD1480T-8": 256,
+   "CDX14-3050-8": 256
+  },
+  "model_corner_rows": 288,
+  "model_slope_rows": 576,
+  "model_builder_rows": 48,
+  "horn_difference_rows": 192,
+  "validation_rows": 48,
+  "sensitivity_rows": 6
+ },
+ "runtime_s": 27.12
+}

@@ -1,5 +1,25 @@
 # CONTINUITY
 
+## 2026-12-09 - Driver crossover study B (branch `build-lane-2026-12-08`)
+
+- **Which 1.4-inch driver survives a 700-900 Hz crossover is now tabulated** (report-only, no
+  solve): six catalog 1.4-inch drivers, eight favourite horns, published + modelled + assumed
+  marked per number. [Evidence](evidence/driver_crossover_2026-12-08/README.md); reproduce with
+  `reproduce.py --data-root C:/Users/hunte/Hrns/hornlab-search` (21 s, exit 0).
+- **Headline:** only the FaitalPRO HF1440-8 is rated to 700 Hz on published data; DE1090TN-16,
+  ND1460A-16 and HD1480T-8 are rated 800 Hz, HF146-16 900 Hz, CDX14 1000 Hz. Horn loading moves
+  the floor: only FAV-006/007 are loaded below 700 Hz; FAV-001/009 need ~930-995 Hz. **No 1.4-inch
+  driver here publishes Xmax**, so high-SPL survival cannot be certified; at rated power the 700 Hz
+  demand is ~0.35-0.39 mm peak. Differences between horns (~2 dB) are more reliable than absolute
+  level (~8 dB driver bracket).
+- **Honest gap:** no same-horn/tube SPL measurement was reproducible, so absolute SPL on a horn is
+  not validated; the only numeric check is the published ND1460A-8 free-air impedance (low-frequency
+  circuit -5 to -7 %, high-frequency -19 to -25 % because the model uses a plain `Le`).
+- **Conflicts recorded, not resolved:** ND1460A-16 min Z 10.0 Ω vs 2x the 8 Ω variant; HD1480T-8
+  table 800 Hz vs description 1.2 kHz; 35.0 mm 18 Sound exits do not fit the 36.0 mm throat mesh.
+- **Reproducibility checked by the orchestrator:** a second run produced byte-identical CSV/JSON
+  except `provenance.json` (timestamp/runtime). No file outside the evidence folder changed.
+
 ## 2026-12-08 (night) - Full-range horn + woofer library, optimizer audit, DI knob effects
 
 - **Running:** detached night `audit_library_2026-12-08`, started 19:37, about 13-14 h. 4x DI steps (done), 22 full-range

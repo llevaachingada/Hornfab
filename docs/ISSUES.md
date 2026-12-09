@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-09
+
+- DONE (branch `build-lane-2026-12-08`): driver crossover study B - builder matrix per horn and
+  driver, published/modelled/assumed marked. Absolute horn SPL is not validated.
+- OPEN: no 1.4-inch driver in the catalog publishes Xmax, so 700-900 Hz high-SPL survival is
+  undecided. An owner with a Klippel/PLT dataset or a meshed reference horn would close it.
+- OPEN: 35.0 mm 18 Sound exits vs the 36.0 mm throat mesh (0.5 mm radial step) - a build decision,
+  not a model error.
+
 ## 2026-12-08 (night)
 
 - DONE: 13 DI solves and the 4x follow-up; `SCREEN_ONLY` winner; manifest labels for v9-v11.
