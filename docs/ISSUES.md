@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-08 - Home reseed
+
+- The GitHub open-issue list was empty at the checkpoint.
+- DONE: [archive inventory, replay, and GPU admission checks](evidence/reseed_2026-12-08/README.md).
+- OPEN: full offline suite is red in the standard project venv, mostly in optional Bayesian metric paths. A GUI corridor assertion also failed. Owners: BO/studies and GUI lanes. [Terminal output](evidence/reseed_2026-12-08/offline_full.log.gz).
+- OPEN: establish a 500 mm-or-narrower design at 75–85° H and 45–55° V with at most 3° RMS in each plane on the finer grid. Owner: reseed campaign. Plan: [reseed handoff](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md).
+
 ## 2026-12-08 (night)
 
 - DONE: 13 DI solves and the 4x follow-up; `SCREEN_ONLY` winner; manifest labels for v9-v11.

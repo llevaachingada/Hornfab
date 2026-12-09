@@ -13,6 +13,7 @@ New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md)
 - **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md). It wins over older briefs.
 - **Next work:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md), covering the Explorer and build lane plans.
 - **Running:** night `audit_library_2026-12-08`, until about 10:00 on Dec 9. Do not edit search, solve, objective, bo, mesh or design code here.
+- **Next GPU night:** [home 80 × 50° reseed](evidence/reseed_2026-12-08/README.md). It waits for the audit runner, then searches six families under the strict-constancy brief. The night plan includes the paired CMA replicates, conditional TuRBO and finer-grid verification.
 - Everything below is older.
 
 ## Verify first (never trust this file alone)

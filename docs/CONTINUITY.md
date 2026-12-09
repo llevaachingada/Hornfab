@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-08 (night) - Home reseed after the running audit
+
+- **Status:** existing audit night remains active. A detached controller is waiting for its runner to finish. The reseed uses the 80 × 50° strict-constancy brief with equal H/V weight and a 2-inch sibling. See [reseed evidence](evidence/reseed_2026-12-08/README.md) and [current state](ACTIVE_STATE.md).
+- Audited 755 run folders. 644 configs had no active constancy. Replayed 85 of 98 selected Explorer responses completely under a matching driver brief.
+- Eight CMA configurations across six families passed policy and screen/verify mesh checks. The 21-job plan includes conditional TuRBO with 100 unique rows from one new CMA task, and finer-grid verification of the three best screen designs per family.
+- Reviewed rollover, mouth, RX/ATH throat and X-section research. Compatible, single-mechanism trials are staged in the [geometry follow-on](evidence/reseed_2026-12-08/GEOMETRY_FOLLOW_ON.md).
+
 ## 2026-12-08 (night) - Full-range horn + woofer library, optimizer audit, DI knob effects
 
 - **Running:** detached night `audit_library_2026-12-08`, started 19:37, about 13-14 h. 4x DI steps (done), 22 full-range

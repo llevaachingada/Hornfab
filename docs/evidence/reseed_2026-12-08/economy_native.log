@@ -1,0 +1,89 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# hornlab-search preflight
+
+### reseed_fav007_osse
+
+`examples/typologies/reseed_home_2026-12-08/fav007_osse.yaml`
+
+| item | value |
+| --- | --- |
+| family | OSSE |
+| searched keys | L_mm, a_deg, az_a_cos_amp, az_fold_h_deg, az_fold_v_deg, morph_height_mm, morph_width_mm |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | NO - seed matches a prior best (headroom by construction) |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.1; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | meshed (screen mesh + envelope); N=64; valid=64 refused=0; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 1; predicted valid evals 100; [none] |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `no_headroom` (examples/typologies/reseed_home_2026-12-08/fav007_osse.yaml): seed design hash ce14b43d58c8 EQUALS the prior best from runs\20261122T161653Z-screen-c963ef; the run starts at the old optimum and can only match it (2026-11-14 evidence)
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav007_osse.yaml): warm-start history is unusable: runs\20261122T161653Z-screen-c963ef: warm_start refuses objective version/brief mismatch (run v10 embedded brief 35e1bd901086, this config v11 embedded brief 10efc8ca411c; set search.warm_start.allow_cross_brief: true to override)
+
+Result: ok with 2 warning(s) (use --strict to refuse).
