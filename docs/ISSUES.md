@@ -2,9 +2,12 @@
 
 ## 2026-12-09
 
+- DONE: Explorer card pictures, isobar maps and the run page's charts on the horn page
+  (12 screenshots, 1440/390, both themes; renderer median 8-10 ms).
+- DONE: live strip ("up to date", "N new horns", "N revisions behind") fed by `/api/explorer/live`.
 - IN PROGRESS (branch `explorer-live-2026-12-08`): Explorer still reads a manual snapshot. A
-  derived live SQLite index now follows every solve and accounts for every folder; the GUI status
-  strip, accounting table and goal briefs remain.
+  derived live SQLite index now follows every solve and accounts for every folder; per-goal scoring
+  in the index remains.
 - OPEN: Explorer card pictures and isobar maps look poor; add the run page's charts (orchestrator handoff).
 - OPEN: the v11 steadiness term charges a beam wandering 45-55 degrees only 0.17 J ([home goal](evidence/home_goal_2026-12-08/README.md)).
   A stronger registered brief now exists (random 45-55 costs 2.556 J); no search has used it yet, and

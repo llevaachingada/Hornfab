@@ -41,10 +41,25 @@
   `raw["path"]`, so the same brief hashes `ce69cabf...` relatively and `ed9ffa56...` absolutely
   (two other `brief_hash` helpers strip `path`). Exact patch and repro in `NOTES_FOR_SENIOR.md`;
   objective/ is the main session's file.
-- **Not yet done:** the in-page status strip ("up to date", "N new horns"), the accounting table in
-  the GUI, goal briefs (`examples/explorer_goals.yaml`, equal H/V weight) and per-goal scoring are
-  the next work package; cards/visuals are in the separate visuals worker. The indexer is started
-  by the GUI as one detached below-normal-priority process unless `HORNLAB_EXPLORER_INDEXER=0`.
+- **Sweep cost after profiling: 12.5 s** for a routine folder sweep of 1,547 tiers (discover 2.4,
+  tiers 6.3, fold/digest 2.6) and **2.9 s** for an active sweep, down from 326-560 s. Two real
+  defects were found by cProfile, not guessed: PyYAML parsed every tier config before the reuse
+  check (270 s of a 300 s sweep), and a leftover unconditional design listing plus a full
+  `studies.sqlite3` glob ran on every cheap sweep.
+- **Explorer visuals shipped** (separate worker, gui/static only): software z-buffer card renderer
+  (smooth normals with crease split, dark bore/throat, mouth lip; renderer median 8-10 ms, p90
+  <= 14.7 ms), run-page isobar maps with a solved-frequency caption, and the run page's response /
+  DI / impedance / wall-section / score-term / balloon charts on the horn page. 12 screenshots at
+  1440 and 390 px in both themes under
+  [explorer_visuals_2026-12-08](evidence/explorer_visuals_2026-12-08/README.md); run page unchanged;
+  node harnesses pass.
+- **Live strip on the page:** "up to date N", "N new horns - show", "this page is N revisions
+  behind - refresh", and the state accounting in one line, fed by `/api/explorer/live`; display
+  only, never a ranking change. Pinned `gen` pages show no strip.
+- **Not yet done:** the accounting table as a full panel (the counts are in the strip) and per-goal
+  scoring in the index (the goals file exists, the brief is registered, nothing scores it yet). The
+  indexer is started by the GUI as one detached below-normal-priority process unless
+  `HORNLAB_EXPLORER_INDEXER=0`; `seal` publishes through the proven builder.
 - **Audit numbers re-checked independently** ([AUDIT_RECHECK](evidence/explorer_live_2026-12-08/AUDIT_RECHECK.md)):
   the knee medians 1564/1198/1046 Hz and the 2.5 vs 0.5 dB ripple reproduce exactly; the spacing
   figures are the *tight* 12-inch layout (the case geometry gives 34/30/27 at 900 Hz); the installed

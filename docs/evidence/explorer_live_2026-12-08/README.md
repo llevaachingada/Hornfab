@@ -17,10 +17,18 @@ Machine: the owner's workstation, while the `audit_library_2026-12-08` GPU queue
 | Owner query (`w_max=500 sort=home_fit_deg one_per=kind`) | 3.1 s live vs 2.4-3.3 s published snapshot | `.live-dev/compare.py` (dev script, not committed) |
 | Live observations vs published generation | 65,955 live vs 65,891 published | same run |
 | Key coverage against the published generation | **0 missing, 64 new** | `.live-dev/coverage.py` |
+| Routine folder sweep (1,547 tiers, 209 pending folders re-checked) | **12.5 s** (discover 2.4, tiers 6.3, fold+digest 2.6) | `.live-dev/sweeps.py` |
+| Active sweep (211 tiers touched in 30 min) | **2.9 s** | same |
 
 The 64 extra rows are the `di7_first_pairs` / DI solves that finished after the published generation
 was built, which is the point of the index. Every key in the published generation is present in the
 live index, so switching the page to live rows cannot hide a horn.
+
+Sweep cost was measured three times and two real defects were found by profiling rather than guessed
+at: PyYAML was parsing all 1,547 tier configs before the reuse check (270 s of a 300 s sweep), and a
+leftover unconditional design listing plus a full `studies.sqlite3` glob ran on every cheap sweep
+(326-560 s). After the fixes the same sweep is 12.5 s; the numbers above are after the fixes.
+
 
 The 64 extra rows are solves that finished after the published generation was built, which is the
 point of the index.
@@ -61,8 +69,7 @@ query served from the live state that ranks a constant beam above a wandering on
 ## Not measured
 
 - The per-sweep costs at the "active" (10 s) level while a solve is writing; the plan's
-  `04_live_cost.py` measured the components, this build only exercises them together.
-- Whether the in-GUI status strip and accounting table render correctly at 390 px (the card
+  `04_live_cost.py` measured the components, this build only exercises them together.- Whether the in-GUI status strip and accounting table render correctly at 390 px (the card
   visuals are a separate work package).
 - Sealing: implemented as the proven `build.build()` plus a recorded revision, not yet exercised
   while a DI experiment runs.

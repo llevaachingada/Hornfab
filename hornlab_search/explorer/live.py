@@ -67,7 +67,7 @@ BATCH = 100
 #: Tier table column order, shared by the reader and the row writer.
 TIER_COLS = ("tier_root", "run", "tier", "method", "method_source", "family", "objective_version",
              "brief_name", "config_name", "driver_exit_radius_mm", "source_cap", "symmetry",
-             "distance_m", "generator", "run_status", "config_sha", "updated_utc")
+             "distance_m", "generator", "run_status", "config_sha", "designs_mtime_ns", "updated_utc")
 #: A tier whose directory changed within this window is swept at the "active" level.
 ACTIVE_WINDOW_S = 1800
 #: A parse failure is retried this many sweeps before the row stays ``error``.
@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS tiers (
     tier_root TEXT PRIMARY KEY, run TEXT, tier TEXT, method TEXT, method_source TEXT,
     family TEXT, objective_version TEXT, brief_name TEXT, config_name TEXT,
     driver_exit_radius_mm REAL, source_cap TEXT, symmetry TEXT, distance_m REAL,
-    generator TEXT, run_status TEXT, config_sha TEXT, updated_utc TEXT
+    generator TEXT, run_status TEXT, config_sha TEXT, designs_mtime_ns INTEGER, updated_utc TEXT
 );
 CREATE TABLE IF NOT EXISTS occurrences (
     key TEXT PRIMARY KEY, run TEXT, tier TEXT, design_hash TEXT,
@@ -103,6 +103,7 @@ CREATE TABLE IF NOT EXISTS occurrences (
     updated_utc TEXT
 );
 CREATE INDEX IF NOT EXISTS occurrences_state ON occurrences(state);
+CREATE INDEX IF NOT EXISTS occurrences_run ON occurrences(run);
 CREATE INDEX IF NOT EXISTS occurrences_physical ON occurrences(physical_id);
 CREATE INDEX IF NOT EXISTS occurrences_grid ON occurrences(grid);
 """
@@ -217,6 +218,24 @@ def _tier_config(tier: Path) -> dict:
 
 
 def _tier_row(root: Path, tier: Path, ctx: dict, method: str, method_source: str, prev: dict | None = None) -> dict:
+    # The config digest decides reuse BEFORE the YAML parse: parsing every tier's config on every
+    # 60 s sweep was 270 s of a 300 s sweep (measured with cProfile, 2026-12-09).
+    cfg_sha = None
+    try:
+        cfg_sha = hashlib.sha256((tier / "config.yaml").read_bytes()).hexdigest()
+    except OSError:
+        pass
+    try:
+        dmt = (tier / "designs").stat().st_mtime_ns
+    except OSError:
+        dmt = None
+    if prev is not None and prev.get("config_sha") == cfg_sha \
+            and prev.get("run_status") == ctx.get("run_status") \
+            and prev.get("method") == method and prev.get("method_source") == method_source:
+        out = dict(prev)
+        out["designs_mtime_ns"] = dmt
+        out["updated_utc"] = _utc()
+        return out
     cfg = _tier_config(tier)
     brief = cfg.get("brief") if isinstance(cfg.get("brief"), dict) else {}
     target = cfg.get("target") if isinstance(cfg.get("target"), dict) else {}
@@ -227,17 +246,6 @@ def _tier_row(root: Path, tier: Path, ctx: dict, method: str, method_source: str
     radius = _fin(driver.get("exit_radius_mm"))
     if radius is None:
         radius = _fin(target.get("driver_exit_radius_mm"))
-    cfg_sha = None
-    try:
-        cfg_sha = hashlib.sha256((tier / "config.yaml").read_bytes()).hexdigest()
-    except OSError:
-        pass
-    if prev is not None and prev.get("config_sha") == cfg_sha \
-            and prev.get("run_status") == ctx.get("run_status") \
-            and prev.get("method") == method and prev.get("method_source") == method_source:
-        out = dict(prev)
-        out["updated_utc"] = _utc()
-        return out
     return {
         "tier_root": ctx["tier_root"], "run": ctx["tier_root"], "tier": ctx["tier"],
         "method": method, "method_source": method_source,
@@ -252,6 +260,7 @@ def _tier_row(root: Path, tier: Path, ctx: dict, method: str, method_source: str
         "generator": gen.get("name"),
         "run_status": ctx.get("run_status"),
         "config_sha": cfg_sha,
+        "designs_mtime_ns": dmt,
         "updated_utc": _utc(),
     }
 
@@ -378,6 +387,14 @@ class LiveIndex:
         for name in ("sig_deep",):
             if name not in cols and writable:
                 self.con.execute(f"ALTER TABLE occurrences ADD COLUMN {name} TEXT")
+        tcols = {r[1] for r in self.con.execute("PRAGMA table_info(tiers)")}
+        for name, typ in (("designs_mtime_ns", "INTEGER"),):
+            if name not in tcols and writable:
+                self.con.execute(f"ALTER TABLE tiers ADD COLUMN {name} {typ}")
+        if writable:
+            # per-tier key listing is the hot query of a cheap sweep; without this index SQLite
+            # scans the whole occurrence table once per tier
+            self.con.execute("CREATE INDEX IF NOT EXISTS occurrences_run ON occurrences(run)")
 
     def close(self):
         if self.con is not None:
@@ -417,6 +434,11 @@ class LiveIndex:
         from . import archive as A
 
         t0 = time.perf_counter()
+        phases: dict[str, float] = {}
+
+        def mark(name: str, start: float):
+            phases[name] = round(1000.0 * (time.perf_counter() - start), 1)
+
         now = time.time()
         deep = level == "full"
         if self._get_meta("logic") != LIVE_LOGIC:
@@ -424,24 +446,38 @@ class LiveIndex:
             self.con.execute("UPDATE occurrences SET sig=''")
             self._set_meta("logic", LIVE_LOGIC)
         tiers = A.discover_tiers(self.root, self.runs_dir)
-        regs = {}
-        # A study package's label comes from its registry; the registry is read once per
-        # folder/full sweep. An "active" sweep reuses the stored tier row, so it never opens a
-        # registry and never relabels a study between sweeps.
-        if level != "active":
-            for db in A.discover_registries(self.root, self.runs_dir):
-                regs[A._rel(self.root, db)] = A.read_registry(self.root, db)
+        mark("discover_ms", t0)
+        regs: dict[str, dict] = {}
         pkg_registry: dict[str, str] = {}
         study_policy: dict[str, str | None] = {}
-        for rid, reg in regs.items():
-            study_policy.update(reg["studies"])
-            for a in reg["attempts"]:
-                pkg = (a.get("package_id") or "")[:16]
-                pkg_registry.setdefault(pkg, rid)
+        regs_loaded = False
+
+        def load_registries():
+            nonlocal regs_loaded
+            if regs_loaded:
+                return
+            regs_loaded = True
+            for db in A.discover_registries(self.root, self.runs_dir):
+                rid = A._rel(self.root, db)
+                if rid in regs:
+                    continue
+                reg = regs[rid] = A.read_registry(self.root, db)
+                study_policy.update(reg["studies"])
+                for att in reg["attempts"]:
+                    pkg_registry.setdefault((att.get("package_id") or "")[:16], rid)
+
+        # A study package's label comes from its registry. The registry glob is expensive (33 s
+        # over the archive), so it runs on the daily full sweep and when a study-package tier is
+        # actually met - never on a routine folder sweep.
+        if deep:
+            load_registries()
 
         stored_tiers = {r[0]: dict(zip(TIER_COLS, r)) for r in
                         self.con.execute(f"SELECT {', '.join(TIER_COLS)} FROM tiers")}
         pending_keys = {r[0] for r in self.con.execute("SELECT key FROM occurrences WHERE state='pending'")}
+        pending_by_tier: dict[str, list[str]] = {}
+        for k in pending_keys:
+            pending_by_tier.setdefault(k.rsplit("/designs/", 1)[0], []).append(k)
         known = {r[0]: (r[1], r[2], r[3], r[4]) for r in self.con.execute(
             "SELECT key, sig, sig_deep, state, parse_failures FROM occurrences")}
         seen: set[str] = set()
@@ -449,6 +485,7 @@ class LiveIndex:
                   "removed": 0, "errors": 0, "skipped_tiers": 0}
         batch: list[dict] = []
         swept_tiers: list[dict] = []
+        t0_loop = time.perf_counter()
 
         for tier in tiers:
             try:
@@ -467,6 +504,8 @@ class LiveIndex:
                 method = trow["method"]
             else:
                 ctx = A._tier_context(self.root, tier)
+                if ctx.get("package_sha16") and prev_tier is None and not regs_loaded:
+                    load_registries()      # a never-seen study tier needs its registry label
                 if ctx["package_sha16"] and ctx["package_sha16"] in pkg_registry:
                     ctx["registry"] = pkg_registry[ctx["package_sha16"]]
                 reg_policy = study_policy.get(ctx["study_id"]) if ctx.get("study_id") else None
@@ -474,14 +513,41 @@ class LiveIndex:
                 trow = _tier_row(self.root, tier, ctx, method, method_source, prev_tier)
             swept_tiers.append(trow)
             tier_kind = trow["tier"]
-            try:
-                nd_rows = A._ndjson_index(tier)
-            except OSError:
-                nd_rows = {}
-            try:
-                dnames = sorted(e.name for e in os.scandir(tier / "designs") if e.is_dir())
-            except OSError:
-                dnames = []
+            # Cheap pass: when the tier's designs folder has not changed since the last folder
+            # sweep, its folder list cannot have changed (a new design directory moves the designs
+            # mtime). Only the tier's own pending folders are re-checked, by name, instead of
+            # walking every design in a run that is still solving. A file written inside an
+            # existing completed design directory is the daily deep sweep's job - the measured
+            # trade-off in the plan.
+            prev_dmt = prev_tier.get("designs_mtime_ns") if prev_tier else None
+            cheap = (not deep and prev_tier is not None and prev_dmt is not None
+                     and trow["designs_mtime_ns"] == prev_dmt)
+            nd_rows = None
+
+            def nd_row(h):
+                """The tier's search.ndjson is read only when a folder actually needs it."""
+                nonlocal nd_rows
+                if nd_rows is None:
+                    try:
+                        nd_rows = A._ndjson_index(tier)
+                    except OSError:
+                        nd_rows = {}
+                return nd_rows.get(h)
+
+            if cheap:
+                stored_keys = [r[0] for r in self.con.execute(
+                    "SELECT key FROM occurrences WHERE run=?", (tier_root,))]
+                seen.update(stored_keys)
+                report["skipped_listing"] = report.get("skipped_listing", 0) + 1
+                todo = pending_by_tier.get(tier_root, [])
+                dnames = sorted(k.rsplit("/designs/", 1)[1] for k in todo)
+                report["pending_checked"] += len(todo)
+            else:
+                try:
+                    dnames = sorted(e.name for e in os.scandir(tier / "designs") if e.is_dir())
+                except OSError:
+                    dnames = []
+                report["pending_checked"] += len(pending_by_tier.get(tier_root, ()))
             for h in dnames:
                 ddir = tier / "designs" / h
                 key = A._rel(self.root, ddir)
@@ -494,10 +560,11 @@ class LiveIndex:
                 # notices an in-place metrics.json change on the daily sweep. A row without a deep
                 # signature has never been parsed in full.
                 deep_sig = _folder_sig(ddir, deep=True) if (deep or prev_deep is None or force) else prev_deep
-                if prev is not None and prev[0] == sig and prev_deep == deep_sig and not force:
+                if prev is not None and prev[0] == sig and prev_deep == deep_sig:
                     continue
-                occ = A.read_occurrence(self.root, ddir, nd_rows.get(h))
-                state, reason = _base_state(occ, nd_rows.get(h), ddir, trow["run_status"])
+                nd = nd_row(h)
+                occ = A.read_occurrence(self.root, ddir, nd)
+                state, reason = _base_state(occ, nd, ddir, trow["run_status"])
                 curves = occ.get("curves") or {}
                 row = {
                     "key": key, "run": tier_root, "tier": tier_kind, "design_hash": h,
@@ -522,8 +589,6 @@ class LiveIndex:
                     report["new"] += 1
                 elif prev[0] != sig or prev[1] != deep_sig or prev[2] != state:
                     report["changed"] += 1
-                if force:
-                    report["pending_checked"] += 1
                 if state == "error":
                     report["errors"] += 1
                 batch.append(row)
@@ -537,6 +602,7 @@ class LiveIndex:
             self._upsert(batch, None)
         for trow in swept_tiers:
             self._upsert_tier(trow)
+        mark("tiers_ms", t0_loop)
 
         # removals: a folder that disappeared from a swept tier is dropped from the index. Only do
         # this on a full folder sweep of every tier, never on an "active" sweep which skipped tiers.
@@ -545,15 +611,23 @@ class LiveIndex:
                 self.con.execute("DELETE FROM occurrences WHERE key=?", (key,))
                 report["removed"] += 1
 
-        self._fold_duplicates()
-        revision = self._bump_revision()
+        # Folding and the content digest are only meaningful when a row actually moved. Skipping
+        # them keeps a quiet 60 s sweep to a stat/stat-only pass.
+        t_fold = time.perf_counter()
+        if report["new"] or report["changed"] or report["removed"]:
+            self._fold_duplicates()
+            revision = self._bump_revision()
+        else:
+            revision = self.revision()
+        mark("fold_and_revision_ms", t_fold)
         self._set_meta("last_scan_utc", _utc())
         self._set_meta("last_sweep_level", level)
         if level in ("folders", "full"):
             self._set_meta("last_folder_sweep_utc", _utc())
         if level == "full":
             self._set_meta("last_full_sweep_utc", _utc())
-        report.update({"revision": revision, "seconds": round(time.perf_counter() - t0, 2)})
+        report.update({"revision": revision, "seconds": round(time.perf_counter() - t0, 2),
+                       "timing_ms": phases})
         return report
 
     def _upsert(self, rows: list[dict], trow: dict | None):
