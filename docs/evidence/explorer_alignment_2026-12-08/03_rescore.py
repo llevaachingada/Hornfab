@@ -51,7 +51,7 @@ def work(paths):
     return out
 
 
-def run_parts(ids, paths, parts, *, processes, limit, save_every, fn=work, initializer=init):
+def run_parts(ids, paths, parts, *, processes, limit, save_every, fn=work, initializer=init, guard=lambda: None):
     """Score rows with no saved part yet, at most `limit`, saving every `save_every` rows. Returns (new, left)."""
     from concurrent.futures import FIRST_COMPLETED, wait
     parts.mkdir(parents=True, exist_ok=True)
@@ -66,13 +66,14 @@ def run_parts(ids, paths, parts, *, processes, limit, save_every, fn=work, initi
         fut = {ex.submit(fn, [p for _, p in ch]): ch for ch in chunks}
         while fut:
             for f in wait(fut, return_when=FIRST_COMPLETED)[0]:
+                if guard(): [x.cancel() for x in fut]; raise SystemExit('STOPPED by guard: ' + guard())
                 ch = fut.pop(f); save(ch, f.result()); new += len(ch); print(f"saved {new}/{len(now)}", flush=True)
     return new, len(todo) - new
 
 
 if __name__ == "__main__":
     import argparse, hashlib
-    ap = argparse.ArgumentParser(description="Resumable. HOLD 2026-12-08: do not run on the archive until the owner agrees.")
+    ap = argparse.ArgumentParser(description="Resumable. Older briefs; superseded by 12_full_score.py (owner goal).")
     ap.add_argument("--limit", type=int, required=True, help="most rows to score in this call")
     ap.add_argument("--processes", type=int, default=1, choices=(1, 2, 3, 4))
     ap.add_argument("--save-every", type=int, default=200)

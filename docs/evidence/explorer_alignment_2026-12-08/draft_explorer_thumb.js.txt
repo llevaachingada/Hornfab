@@ -1,0 +1,240 @@
+// explorer_thumb.js — hornlab-search GUI AGPL-3.0-or-later
+// Software renderer for horn thumbnail cards: z-buffer, smooth normals, good lighting.
+// No WebGL, no Three.js, just canvas 2D and typed arrays. Fast enough for dozens of cards.
+
+import { mirrorMesh } from "./view3d.js";
+
+/** Render a horn thumbnail on a 2D canvas with smooth shading and depth-based darkening.
+ *  Returns true if successful, false if no geometry. */
+export function renderHornThumb(canvas, m) {
+  const ctx = canvas.getContext("2d");
+  const { verts, tris } = mirrorMesh(m.verts || [], m.tris || [], m.quadrants);
+  const n = verts.length / 3;
+  if (!n) return false;
+
+  // Transform to view space (3/4 view: rotated yaw and pitch)
+  const yaw = -0.6, pitch = 0.38;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const P = new Float32Array(n * 3);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+
+  for (let i = 0; i < n; i++) {
+    const x = verts[3 * i], y = verts[3 * i + 1], z = verts[3 * i + 2];
+    // Rotate: yaw around vertical axis, then pitch
+    const xr = cy * x + sy * z, zr = -sy * x + cy * z;
+    const yr = cp * y - sp * zr, zz = sp * y + cp * zr;
+    P[3 * i] = xr;
+    P[3 * i + 1] = yr;
+    P[3 * i + 2] = zz;
+    if (xr < x0) x0 = xr; if (xr > x1) x1 = xr;
+    if (yr < y0) y0 = yr; if (yr > y1) y1 = yr;
+    if (zz < z0) z0 = zz; if (zz > z1) z1 = zz;
+  }
+
+  // Compute smooth vertex normals with crease handling (40 degree threshold)
+  const N = computeVertexNormals(verts, tris, P, n);
+
+  // Set up projection: fit to canvas with margin
+  const W = canvas.width, H = canvas.height;
+  const s = 0.9 * Math.min(W / ((x1 - x0) || 1), H / ((y1 - y0) || 1));
+  const ox = W / 2 - s * (x0 + x1) / 2;
+  const oy = H / 2 + s * (y0 + y1) / 2;
+
+  // Render directly
+  renderMeshToCanvas(ctx, P, tris, N, n, ox, oy, s, z0, z1, W, H);
+  return true;
+}
+
+/** Compute smooth vertex normals with crease detection.
+ *  Creases occur where adjacent faces make an angle > 40 degrees. */
+function computeVertexNormals(verts, tris, P, n) {
+  const N = new Float32Array(n * 3);
+  const faceNormals = new Float32Array((tris.length / 3) * 3);
+
+  // Compute flat face normals
+  const nt = tris.length / 3;
+  for (let t = 0; t < nt; t++) {
+    const a = tris[3 * t], b = tris[3 * t + 1], c = tris[3 * t + 2];
+    const ax = P[3 * a], ay = P[3 * a + 1], az = P[3 * a + 2];
+    const bx = P[3 * b], by = P[3 * b + 1], bz = P[3 * b + 2];
+    const cx = P[3 * c], cy = P[3 * c + 1], cz = P[3 * c + 2];
+    const ux = bx - ax, uy = by - ay, uz = bz - az;
+    const vx = cx - ax, vy = cy - ay, vz = cz - az;
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const len = Math.hypot(nx, ny, nz);
+    if (len > 0) {
+      nx /= len; ny /= len; nz /= len;
+    }
+    faceNormals[3 * t] = nx;
+    faceNormals[3 * t + 1] = ny;
+    faceNormals[3 * t + 2] = nz;
+  }
+
+  // Accumulate normals at each vertex, respecting creases
+  const vertexFaces = Array.from({ length: n }, () => []);
+  for (let t = 0; t < nt; t++) {
+    vertexFaces[tris[3 * t]].push(t);
+    vertexFaces[tris[3 * t + 1]].push(t);
+    vertexFaces[tris[3 * t + 2]].push(t);
+  }
+
+  const CREASE_THRESHOLD = Math.cos(40 * Math.PI / 180); // ~0.766
+  for (let i = 0; i < n; i++) {
+    const faces = vertexFaces[i];
+    let nx = 0, ny = 0, nz = 0;
+    if (faces.length > 0) {
+      // Start with the first face
+      let nnx = faceNormals[3 * faces[0]];
+      let nny = faceNormals[3 * faces[0] + 1];
+      let nnz = faceNormals[3 * faces[0] + 2];
+      nx += nnx; ny += nny; nz += nnz;
+
+      // Add neighboring faces if they don't form a crease
+      for (let j = 1; j < faces.length; j++) {
+        const f = faces[j];
+        const fnx = faceNormals[3 * f];
+        const fny = faceNormals[3 * f + 1];
+        const fnz = faceNormals[3 * f + 2];
+        const dot = nnx * fnx + nny * fny + nnz * fnz;
+        if (dot >= CREASE_THRESHOLD) {
+          nx += fnx; ny += fny; nz += fnz;
+          nnx = fnx; nny = fny; nnz = fnz;
+        }
+      }
+    }
+
+    // Normalize
+    const len = Math.hypot(nx, ny, nz);
+    if (len > 0) {
+      nx /= len; ny /= len; nz /= len;
+    }
+    N[3 * i] = nx;
+    N[3 * i + 1] = ny;
+    N[3 * i + 2] = nz;
+  }
+
+  return N;
+}
+
+/** Render mesh to canvas with z-buffer and Gouraud shading. */
+function renderMeshToCanvas(ctx, P, tris, N, n, ox, oy, s, z0, z1, W, H) {
+  const nt = tris.length / 3;
+
+  // Z-buffer
+  const zBuffer = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) zBuffer[i] = Infinity;
+
+  // Sort triangles by average depth (painter's algorithm as fallback)
+  const order = new Array(nt);
+  const depth = new Float32Array(nt);
+  for (let t = 0; t < nt; t++) {
+    order[t] = t;
+    const a = tris[3 * t], b = tris[3 * t + 1], c = tris[3 * t + 2];
+    depth[t] = (P[3 * a + 2] + P[3 * b + 2] + P[3 * c + 2]) / 3;
+  }
+  order.sort((a, b) => depth[a] - depth[b]);
+
+  // Clear
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "rgb(255, 255, 255)";
+  ctx.fillRect(0, 0, W, H);
+
+  // Lighting: key light from above-right, fill from below-left, rim from behind
+  const keyDir = normalize([1.2, 1.5, 0.8]);
+  const fillDir = normalize([-0.8, -0.3, -0.5]);
+  const rimDir = normalize([-1.0, 0.5, -1.5]);
+  const keyIntensity = 1.1;
+  const fillIntensity = 0.35;
+  const rimIntensity = 0.5;
+
+  // Render triangles
+  const imgData = ctx.createImageData(W, H);
+  const data = imgData.data;
+
+  for (const t of order) {
+    const a = tris[3 * t], b = tris[3 * t + 1], c = tris[3 * t + 2];
+    const ax = P[3 * a], ay = P[3 * a + 1], az = P[3 * a + 2];
+    const bx = P[3 * b], by = P[3 * b + 1], bz = P[3 * b + 2];
+    const cx = P[3 * c], cy = P[3 * c + 1], cz = P[3 * c + 2];
+
+    const sx0 = ox + s * ax, sy0 = oy - s * ay;
+    const sx1 = ox + s * bx, sy1 = oy - s * by;
+    const sx2 = ox + s * cx, sy2 = oy - s * cy;
+
+    // Compute triangle bounds
+    const minX = Math.max(0, Math.floor(Math.min(sx0, sx1, sx2)));
+    const maxX = Math.min(W - 1, Math.ceil(Math.max(sx0, sx1, sx2)));
+    const minY = Math.max(0, Math.floor(Math.min(sy0, sy1, sy2)));
+    const maxY = Math.min(H - 1, Math.ceil(Math.max(sy0, sy1, sy2)));
+
+    // Rasterize triangle
+    for (let py = minY; py <= maxY; py++) {
+      for (let px = minX; px <= maxX; px++) {
+        const bary = barycentric(px, py, sx0, sy0, sx1, sy1, sx2, sy2);
+        if (bary === null) continue;
+
+        const [u, v, w] = bary;
+        const pz = u * az + v * bz + w * cz;
+
+        const idx = py * W + px;
+        if (pz < zBuffer[idx]) {
+          zBuffer[idx] = pz;
+
+          // Interpolate normal
+          let nx = u * N[3 * a] + v * N[3 * b] + w * N[3 * c];
+          let ny = u * N[3 * a + 1] + v * N[3 * b + 1] + w * N[3 * c + 1];
+          let nz = u * N[3 * a + 2] + v * N[3 * b + 2] + w * N[3 * c + 2];
+          const nlen = Math.hypot(nx, ny, nz);
+          if (nlen > 0) {
+            nx /= nlen; ny /= nlen; nz /= nlen;
+          }
+
+          // Lighting
+          const key = Math.max(0, nx * keyDir[0] + ny * keyDir[1] + nz * keyDir[2]) * keyIntensity;
+          const fill = Math.max(0, nx * fillDir[0] + ny * fillDir[1] + nz * fillDir[2]) * fillIntensity;
+          const rim = Math.max(0, -(nx * rimDir[0] + ny * rimDir[1] + nz * rimDir[2])) * rimIntensity;
+
+          // Depth-based darkening (throat gets darker)
+          const depthFactor = 0.65 + 0.35 * Math.max(0, (pz - z0) / (z1 - z0 || 1));
+          const lit = (key + fill + rim) * depthFactor;
+
+          // Color: neutral horn with slight warmth
+          let r = 223, g = 228, b = 232;
+          r = Math.round(95 + (r - 95) * lit);
+          g = Math.round(100 + (g - 100) * lit);
+          b = Math.round(110 + (b - 110) * lit);
+
+          const pidx = idx * 4;
+          data[pidx] = r;
+          data[pidx + 1] = g;
+          data[pidx + 2] = b;
+          data[pidx + 3] = 255;
+        }
+      }
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+}
+
+/** Compute barycentric coordinates for point (px, py) in triangle. */
+function barycentric(px, py, x0, y0, x1, y1, x2, y2) {
+  const denom = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2);
+  if (Math.abs(denom) < 1e-6) return null;
+
+  const u = ((y1 - y2) * (px - x2) + (x2 - x1) * (py - y2)) / denom;
+  const v = ((y2 - y0) * (px - x2) + (x0 - x2) * (py - y2)) / denom;
+  const w = 1 - u - v;
+
+  if (u >= -0.001 && v >= -0.001 && w >= -0.001) {
+    return [u, v, w];
+  }
+  return null;
+}
+
+/** Normalize a 3D vector. */
+function normalize(v) {
+  const len = Math.hypot(v[0], v[1], v[2]);
+  return len > 0 ? [v[0] / len, v[1] / len, v[2] / len] : v;
+}

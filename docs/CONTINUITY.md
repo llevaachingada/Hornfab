@@ -24,7 +24,7 @@
 - **Explorer now opens on that goal:** sort `home_fit_deg` (H wobble + V wobble + any miss outside the window), `one_per=kind` folds near-copies,
   cards show angle and wobble. Not yet live: it still reads the snapshot.
 - **Handoff:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) covers the Explorer and build lane plans. The owner allowed the
-  full-library scoring job; the Explorer plan revision and new card pictures are in progress.
+  full-library scoring job; the job, the Explorer plan revision and the new card pictures and charts were stopped for usage limits and are in the handoff.
 - **Parallel build lane:** [plan for a separate session](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), in its own worktrees, including repository cleanup. Not started.
 
 ## 2026-12-08 (evening) - Bayesian horn-page path repaired, 12-inch woofer model, portability

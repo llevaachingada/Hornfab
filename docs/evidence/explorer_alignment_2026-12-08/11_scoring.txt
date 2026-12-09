@@ -1,0 +1,25 @@
+selected 261 | median weighted J by term, best 130: {'rip': 0.1, 'flat': 0.25, 'flat_cv': 0.27, 'load': 0.1, 'dislope': 0.0, 'di_roughness': 0.0, 'cd_lw': 0.36, 'cd_di_std': 0.34, 'cd_nacc': 0.24, 'offaxis_smooth': 0.74}
+same under the parent brief P (CD band from 900 Hz): {'rip': 0.11, 'flat': 0.25, 'flat_cv': 0.27, 'load': 0.1, 'dislope': 0.19, 'di_roughness': 0.22, 'cd_lw': 0.39, 'cd_di_std': 0.49, 'cd_nacc': 0.3, 'offaxis_smooth': 0.74}
+Spearman of each term with H wobble / V wobble / V width at 900 (all selected)
+  rip            N -0.19/+0.19/-0.59   P -0.19/+0.18/-0.58
+  flat           N -0.12/-0.03/-0.20   P -0.12/-0.03/-0.20
+  flat_cv        N -0.43/-0.18/-0.09   P -0.43/-0.18/-0.09
+  load           N -0.44/-0.00/-0.32   P -0.44/-0.00/-0.32
+  dislope        N +0.50/+0.35/+0.67   P +0.50/+0.35/+0.67
+  di_roughness   N +0.12/+0.37/-0.36   P +0.12/+0.37/-0.36
+  cd_lw          N +0.50/+0.68/-0.13   P +0.51/+0.67/-0.08
+  cd_di_std      N +0.68/+0.66/+0.28   P +0.69/+0.60/+0.49
+  cd_nacc        N +0.48/+0.76/-0.09   P +0.52/+0.81/+0.20
+  offaxis_smooth N +0.67/+0.64/+0.03   P +0.67/+0.64/+0.03
+weight test: ratio = constancy weight/tolerance. J of a 2.89 deg rms (random) plane = ratio*0.0835
+  parent P as written                rho(fit) 0.88 | top20: fit 7.1 H 75+-3.6 V 54+-2.8 load 0.57 loadJ 0.00 offaxis 0.74 lw 0.14 | in fit-top20 8
+  N ratio 4, V weight 1              rho(fit) 0.85 | top20: fit 7.1 H 74+-3.6 V 54+-2.7 load 0.57 loadJ 0.00 offaxis 0.75 lw 0.14 | in fit-top20 8
+  N ratio 8, V weight 1              rho(fit) 0.87 | top20: fit 7.1 H 74+-3.6 V 54+-2.7 load 0.57 loadJ 0.00 offaxis 0.76 lw 0.14 | in fit-top20 7
+  N ratio 16, V weight 1             rho(fit) 0.88 | top20: fit 7.1 H 74+-3.6 V 54+-2.7 load 0.57 loadJ 0.00 offaxis 0.76 lw 0.14 | in fit-top20 7
+  N ratio 32, V weight 1             rho(fit) 0.90 | top20: fit 7.2 H 74+-3.6 V 54+-2.7 load 0.58 loadJ 0.00 offaxis 0.77 lw 0.14 | in fit-top20 6
+  N ratio 64, V weight 1             rho(fit) 0.91 | top20: fit 7.2 H 74+-3.6 V 54+-2.7 load 0.58 loadJ 0.00 offaxis 0.77 lw 0.14 | in fit-top20 6
+spread (sd) over best 130: other terms 0.68 | constancy at ratio 8/16/32 [0.44, 0.88, 1.77]
+rest-of-v11 only (no constancy) vs fit: rho 0.65
+combine planes by sum: top-20 H wobble 3.6 V 2.9, worst plane max 4.2
+combine planes by rss: top-20 H wobble 3.5 V 3.5, worst plane max 4.2
+combine planes by max: top-20 H wobble 3.4 V 3.6, worst plane max 3.9

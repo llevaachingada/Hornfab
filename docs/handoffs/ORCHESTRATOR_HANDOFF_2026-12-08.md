@@ -22,7 +22,7 @@ word on what a good horn is, and it wins over any older plan or brief.
 |---|---|
 | Explorer opens on the goal, steadiness-first sort, near-copies folded | Done, `7188b223` |
 | Explorer live over every solve | **Not started. First job** |
-| Card pictures (`gui/static/explorer_thumb.js`) | See the newest CONTINUITY entry |
+| Card pictures and horn-page charts | **Not done.** See "Explorer visuals" below |
 | Horn + woofer library, 22 full-range GPU cases | Running overnight |
 | Matched CMA / TuRBO / random benchmark | Running overnight |
 | Design Intelligence | Works. Its steps are too small ([results](../evidence/di7b_larger_steps_2026-12-08/README.md)) |
@@ -54,13 +54,44 @@ Explorer, build lane, cleanup last.
 
 | Wave | Orchestrator | Workers |
 |---|---|---|
-| 1 | Explorer live index | A: buildable solid from FAV-001 · B: driver research · H 1-2: tag and inventory |
+| 1 | Explorer live index | A: buildable solid from FAV-001 · B: driver research · H 1-2: tag and inventory. Then Explorer visuals |
 | 2 | Explorer goals and full scoring | A: the other horns, flange, split · D: GUI freeze · H 3-5 |
 | 3 | Bayesian admission (C) | Explorer cards and driver-size lists · E: install check · H 6-7 |
 | 4 | Horn + woofer library in Explorer, final checks | F: data safety · G: small defects · D: browser sweep |
 
 This table replaces the one in the build plan. The plans hold the detail and acceptance tests. Three workers at a time, medium effort.
 A is the hardest worker task: give it to your strongest allowed worker and check its geometry yourself.
+
+## Explorer visuals (owner request, do in wave 1)
+
+The owner called the card pictures and the isobar maps terrible. A small worker can do this. Files: `gui/static/` only.
+
+1. **Card pictures.** `paintHorn` in `explorer.js` shows every facet and shades inside and outside alike. Draw a smooth solid horn with a
+   clear mouth, rim and dark throat: small software z-buffer, smooth normals with a crease split, supersampled. No WebGL per card.
+   Under 25 ms per card, drawn near the screen only, cached. An unfinished, unreviewed draft is
+   `docs/evidence/explorer_alignment_2026-12-08/draft_explorer_thumb.js.txt`; it failed on `OffscreenCanvas`.
+2. **Isobars.** Replace the blocky maps (`explorer.js`, about lines 940-975) with the run page's `isobarMap` from `charts.js`, as `app.js` uses it
+   (about lines 6640-6700). Rainbow 3 dB bands, thin hairline contours. Say how many frequencies were solved.
+3. **Every other chart** the run page shows for its best horn (`viewRunDetail` in `app.js`), where stored data supports it: response, DI, throat
+   impedance, polars, globe, wall section, score terms, 3D balloon. Reuse the code; do not show a curve twice.
+4. **Keep it fast.** Isobars first, the rest on scroll, the balloon on click, one data request per horn. Time the page before and after.
+
+**Accept:** screenshots of a screened, a verified and a study horn at 1440 and 390 px in both themes; no console errors; run page unchanged.
+
+## Explorer plan: finish these
+
+The Explorer planner was stopped for usage limits. Its plan text predates the owner's correction. These saved results have not been
+independently checked (`docs/evidence/explorer_alignment_2026-12-08/`, files 08-13):
+
+- **Mouth height sets the vertical knee:** median 1564 Hz at 280-320 mm, 1198 Hz at 380-400 mm, 1046 Hz at 430-455 mm.
+- **Spacing pulls the other way:** first vertical null at 900 Hz, tight 12-inch layout: 37 degrees at 300 mm, 32 at 390, 29 at 450.
+- **Installed 12-inch cone,** median of 10 cases: V 121 and H 106 degrees at 900 Hz, 73 and 74 at 1600. The box widens the horn's V by about 5 degrees at 900.
+- **Vertical ripple comes mostly from spacing and phase,** not beam mismatch: 2.5 dB in the real sum, 0.5 dB with phase dropped.
+- **A stronger steadiness weight barely changes the top 20 stored horns.** Better horns need new searches, not only new scoring.
+- **Full scoring:** 14,400 of 33,175 rows done, then stopped; the partial files are local. `12_full_score.py` resumes (owner approved, 3 processes).
+
+Still to write: the final brief (draft `proposed_home_two_way_steady.yaml`), the below-knee rule, the recommended mouth height, how driver size
+reaches the index, and a preregistered search plan for 500 mm horns under 3 degrees of wobble.
 
 ## Traps
 
