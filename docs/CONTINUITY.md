@@ -28,6 +28,7 @@
 - **21:55:** the benchmark still used the old 60-90 corridor. All later searches in the night now use the home brief (FAV-008 and Crowe-X; results in
   `runs/optimizer_benchmark_home_goal_2026-12-08`). Run-page beamwidth charts show angle and wobble and flag old-rule briefs.
   Next campaign: [reseed handoff](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md).
+- **Owner rule enforced:** new corridor searches without `objective.constancy` are refused (`require_constant_angle`); rule added to `AGENTS.md`.
 - **Handoff:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) covers the Explorer and build lane plans. The owner allowed the
   full-library scoring job; the job, the Explorer plan revision and the new card pictures and charts were stopped for usage limits and are in the handoff.
 - **Parallel build lane:** [plan for a separate session](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), in its own worktrees, including repository cleanup. Not started.
