@@ -17,7 +17,10 @@
 - **Verified locally without installing anything:** workflow YAML parses with `on` as
   workflow_dispatch and both runners; `doctor`'s `FAIL <label>` format matches the workflow's parser
   (12 checks, so `PASS >= 9` holds); the Explorer fixture loads (9 observations, 8 ranked rows); the
-  bounded pytest selection is 5 passed. **The workflow itself has not run on GitHub yet.**
+  bounded pytest selection is 5 passed. **The workflow itself has not run on GitHub yet:** both
+  `gh workflow run` and the REST dispatch refuse because the workflow is not on the default branch;
+  dispatch it from the Actions UI on this branch, or after merge. The PR-triggered CI and Docs
+  check do run on the branch.
 - **Owner-specific absolute paths listed** in `docs/evidence/install_check_2026-12-08/README.md`
   (product code and `tools/`, historical evidence excluded): `studies/production.py` bayes-venv
   fallback, `dataset/manifest.py` machine name, `system/boundarylab/probe.py` home path, plus the

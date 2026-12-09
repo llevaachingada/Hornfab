@@ -4,7 +4,10 @@
 
 - DONE (branch `build-lane-2026-12-08`): clean-machine install workflow for Windows and macOS, one
   environment with BoTorch and ribs; README corrected.
-- OPEN: the install workflow has not run on GitHub yet; dispatch it and record the result.
+- OPEN: the install workflow has not run on GitHub yet. `gh workflow run` and the REST dispatch
+  API both refuse because the workflow does not exist on the default branch; dispatch it from the
+  Actions UI on `build-lane-2026-12-08` (branch selector), or after merge. The ordinary CI and Docs
+  check do run on the branch (they are PR-triggered).
 - OPEN: owner-specific absolute paths remain in product code and `tools/` (list in
   `docs/evidence/install_check_2026-12-08/README.md`).
 - DONE (branch `build-lane-2026-12-08`): driver crossover study B - builder matrix per horn and
