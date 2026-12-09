@@ -1,4 +1,4 @@
-﻿"""B.1 (day 2026-11-12): ``search.warm_start`` â€” the CMA mean starts at the best valid design
+"""B.1 (day 2026-11-12): ``search.warm_start`` â€” the CMA mean starts at the best valid design
 (and sigma0 from the top-k median per-knob spread, clamped to [0.05, sigma0]) among the source
 runs; a version/family/knob mismatch is refused unless allow_cross_brief; run.json records the
 warm-start sources. Absent key = (None, None) = today's behaviour.

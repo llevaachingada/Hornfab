@@ -33,7 +33,8 @@ Write down anything confusing, wrong or slower than a minute, with the page addr
 | Shown | Based on | Trust |
 |---|---|---|
 | Horn beam and loading | BEM solve with an ideal driver | Good below about 11 kHz |
-| Woofer beam | Ideal piston, within 10% of three lab-tested 10-inch woofers | Good for 10-inch cones to about 1.6 kHz; other sizes untested |
+| Woofer beam, 10-inch | Ideal piston, within 10% of three lab-tested woofers | Good to about 1.6 kHz |
+| Woofer beam, 12-inch | The woofer's own lab test, or the average of three | Fair; only three tests exist |
 | Bass and maximum level | Datasheet T/S values; lab travel limits for three woofers | Good for comparing; expect a few dB of error |
 | Starting horn level | Datasheet sensitivities | Rough; adjust by ear or mic |
 | Delay and summed response | Not predicted | Needs a microphone at the finished speaker |

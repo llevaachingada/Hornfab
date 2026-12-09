@@ -1,4 +1,4 @@
-﻿"""Handoff §3.4 (2026-11-17): geometric link proposals carry the empirical links verdict.
+"""Handoff §3.4 (2026-11-17): geometric link proposals carry the empirical links verdict.
 
 ``space_card.recommend`` must attach ``data_agrees`` (true / false / unknown) to every link
 proposal and must not emit ``action: link`` when the ``links`` tool evidence disagrees.

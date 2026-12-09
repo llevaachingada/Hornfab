@@ -54,7 +54,8 @@ __all__ = [
 _NUMERIC_ALIASES = ("numeric_axes", "dominance_axes")
 _FEASIBILITY_ALIASES = ("feasibility", "bool_axes")
 _DIRECTION_ALIASES = ("axis_directions", "dominance_directions")
-_INELIGIBLE_PREFIXES = ("FAIL", "REFUSED", "BLOCKED", "PHASE_UNAVAILABLE")
+#: SCREEN_ONLY means a null was neither found nor ruled out, so it cannot name a winner either.
+_INELIGIBLE_PREFIXES = ("FAIL", "REFUSED", "BLOCKED", "PHASE_UNAVAILABLE", "SCREEN_ONLY")
 
 
 # --------------------------------------------------------------------------- helpers
@@ -372,7 +373,7 @@ def render_report(rows: list[dict],
     elif len(eligible) > 1:
         winner_status = "multiple eligible non-dominated rows; no sole winner"
     elif frontier:
-        winner_status = ("all non-dominated rows carry FAIL/REFUSED status; "
+        winner_status = ("all non-dominated rows carry an ineligible status (FAIL, REFUSED, SCREEN_ONLY, ...); "
                          "no sole winner (vertical/oblique null rows are excluded)")
 
     payload = {

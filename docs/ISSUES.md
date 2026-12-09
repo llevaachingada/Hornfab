@@ -1,5 +1,16 @@
 # ISSUES
 
+## 2026-12-08 (night)
+
+- DONE: 13 DI solves and the 4x follow-up; `SCREEN_ONLY` winner; manifest labels for v9-v11.
+- CLOSED: L1 1250-1600 Hz mesh check. The 1400 Hz feature is sound from inside the box leaving the port.
+- OPEN (after the night ends): after a code change, the first `/api/configs` or `/api/typologies` request can freeze the GUI
+  for over 90 s. Start with `_cross_row_min_distance` in `design/generators/grid.py`.
+- OPEN (after the night ends): BOMs in `search/evaluate.py`, `studies/package.py` and `_rolled_rect_terminal_v1.py`.
+- OPEN: DI's step limit is too tight and it can suggest a knob that does not act on the target plane.
+- OPEN: Explorer's default sort ranks ledger rows only, from a manual snapshot. Owner wants it live over every solve.
+- OPEN: math audit findings 3-6 ([report](evidence/math_audit_2026-12-08/README.md)).
+
 ## 2026-12-08 (evening)
 
 - DONE: horn-page Bayesian studies, 12-inch beam model, Bayesian engine check in `doctor`.

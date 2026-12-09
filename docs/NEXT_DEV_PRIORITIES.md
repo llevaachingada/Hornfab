@@ -8,10 +8,10 @@ older and kept for background.
 | # | Work | Needs |
 |---|---|---|
 | 1 | **DI evidence:** review the six candidate control pairs ([packet](evidence/design_intelligence_2026-12-02/control_review/WP3_REVIEW_PACKET_2026-12-05.md)) | A person |
-| 2 | **First knob effects:** run the 13 saved experiments ([plan](evidence/di7_first_pairs_2026-12-08/PREREGISTRATION.md)), then review the results as DI evidence | GPU, about 10-15 minutes |
+| 2 | **DI steps:** raise the step limit and match knobs to the target plane ([results](evidence/di7b_larger_steps_2026-12-08/README.md)) | Nothing |
 | 3 | **Universal scoring:** choose the 2 m comparison profile, then run the bounded replay ([adjudication](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md)) | Owner choice |
 | 4 | **Horn shortlist** of 12-20 candidates, then the matched benchmark ([roadmap](handoffs/HORNFAB_PRODUCT_COMPLETION_ROADMAP_2026-12-07.md) Wave 2) | Owner choice, GPU |
-| 5 | **Horn + woofer:** one measured 1-inch driver transfer, and the L1 1250-1600 Hz mesh check ([remaining work](handoffs/HORN_WOOFER_REMAINING_2026-12-02.md)) | Measurement, GPU |
+| 5 | **Horn + woofer library:** analyze the overnight cases (`tools/system/two_way_library.py`), then show them in the GUI; one measured 1-inch driver transfer | Night results; measurement |
 | 6 | **Prototype and measurement** (roadmap Wave 3) | Hardware |
 | 7 | **User testing:** collect feedback with the [guide](guides/USER_TESTING_2026-12-08.md) | Testers |
 | 8 | **GUI polish and speed:** plan result lost on resize or theme change; Explorer search tail | Nothing |

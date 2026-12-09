@@ -1,5 +1,23 @@
 # CONTINUITY
 
+## 2026-12-08 (night) - Full-range horn + woofer library, optimizer audit, DI knob effects
+
+- **Running:** detached night `audit_library_2026-12-08`, started 19:37, about 13-14 h. 4x DI steps (done), 22 full-range
+  horn + woofer cases, matched optimizer benchmark. Do not edit search, solve, objective, bo, mesh or design code until it ends.
+  Status: `tools/night_status.py`. Results: `runs/optimizer_benchmark_2026-12-08/report.json`, `system_runs/two_way_library/`.
+- **Horn + woofer now runs on fused CUDA** (`tools/system/two_way_library.py`). It was CPU-only by default, not by need. One
+  solve per horn, cabinet and cone size, 40 Hz-4 kHz, with throat, cone and port driven separately, so woofer motors and box
+  tunings can be computed later. A stored Boundary Lab case took 12.8 s here against 264 s on the CPU.
+- **The 1400 Hz feature is explained:** our cone and port fields reproduce Boundary Lab's result within 0.5%, and at 1400 Hz
+  most of it comes out of the port. It is undamped air inside the box. The L1 1250-1600 Hz check is no longer needed.
+- **DI:** 0 of 10 suggested changes were measurable; 5 of 10 were at up to 4x the step
+  ([results](evidence/di7b_larger_steps_2026-12-08/README.md)).
+- **Math audit:** [report](evidence/math_audit_2026-12-08/README.md). GP error bars are honest on 14 real searches, except
+  in nearly converged ones.
+- **Fixed:** a `SCREEN_ONLY` crossover row can no longer be named winner; dataset manifests label v9-v11; BOMs removed from
+  16 test and tool files.
+- **Explorer:** a senior audit is under way. Owner requirement: live, over the full library of solves.
+
 ## 2026-12-08 (evening) - Bayesian horn-page path repaired, 12-inch woofer model, portability
 
 - **"Let the model propose" never worked:** its studies looked for the setup in the wrong folder, and renaming the task
