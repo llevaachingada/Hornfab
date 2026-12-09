@@ -1,0 +1,18 @@
+{
+ "discover_tiers_s": 2.4999408000148833,
+ "n_tiers": 1544,
+ "stat_all_tiers_s": 0.37155819998588413,
+ "list_all_design_dirs_s": 0.8156807000050321,
+ "n_design_dirs": 65921,
+ "stat_all_metrics_json_s": 18.581062099983683,
+ "n_metrics_json": 57281,
+ "in_snapshot": 65891,
+ "dirs_not_in_snapshot": 30,
+ "example_new": [
+  "runs/di7_first_pairs_2026-12-08/cd11v__crowe_x_osse_cd__exp_22b1f413c74b__treatment2/20261209T002449Z-screen-a3985a/designs/6944e5436f1d",
+  "runs/di7_first_pairs_2026-12-08/cd11v__crowe_x_osse_cd__exp_22b1f413c74b__treatment3/20261209T002527Z-screen-601f8d/designs/e0389cc404a7",
+  "runs/di7_first_pairs_2026-12-08/cd11v__crowe_x_osse_cd__exp_3220666e73c0__treatment2/20261209T002332Z-screen-19acdf/designs/58a50069e655"
+ ],
+ "features_per_row_s": 0.01181387777776561,
+ "reload_whole_snapshot_s": 2.3266863000171725
+}
