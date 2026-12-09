@@ -1,5 +1,11 @@
 # Explorer alignment plan (2026-12-08)
 
+> **Owner correction, 20:50. Read [the home two-way goal](../evidence/home_goal_2026-12-08/README.md) first; it wins wherever this
+> plan differs.** Rank on how steady each plane is, then on whether its angle is inside the window. H and V count equally, width is
+> 500 mm at most, and vertical coverage below the knee follows the woofer. The 600 x 480 x 480 box, the half-weight V and
+> `proposed_home700_pm5.yaml` are superseded. WP1 and WP3 use the new goal. Decisions 1-3 in section 8 are answered.
+> The live-index design is unchanged.
+
 ## Summary
 
 **The Explorer disappoints because it asks the wrong question.** It opens on three questions whose default answers are "fits 50 x 30 cm", "about 90 x 50" and "even coverage". There is no 80 x 50 choice. Those answers return 19 near-copies of one 263 x 272 mm horn whose horizontal beam swings from 68 to 121 degrees. None of the 11 starred horns fits that size limit. Across all 64 possible answers, no starred horn reaches the top 100.

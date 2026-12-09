@@ -263,7 +263,8 @@ untracked part of `scratch/` in the main checkout are off limits.
 None blocks the start.
 
 1. **Print-bed size and material?** Default: 250 x 250 x 250 mm, PETG.
-2. **Which horn first?** Default: FAV-001.
+2. **Which horn first?** Develop on FAV-001, but it is 587 mm wide and the owner wants 500 mm or less. Default for the build note:
+   `521ba24f0c73` (500 x 390 x 289 mm, see the [home goal](../evidence/home_goal_2026-12-08/README.md)). Include it in the exports.
 3. **Which drive for backups?** Needed only to run the real backup in F.
 
 ## 8. Handback
