@@ -17,12 +17,14 @@
 - **Fixed:** a `SCREEN_ONLY` crossover row can no longer be named winner; dataset manifests label v9-v11; BOMs removed from
   16 test and tool files.
 - **Explorer:** audit done, [plan written](plan/EXPLORER_ALIGNMENT_PLAN_2026-12-08.md). Its default questions and a stale ledger
-  hide the good horns. Owner requirement: live, over the full library. Scoring the full library is paused: the job was
-  stopped, not by the main session, and waits for the owner.
+  hide the good horns. Owner requirement: live, over the full library. Scoring the full library was paused until the owner
+  allowed it at about 21:00.
 - **Home goal corrected by the owner:** [read this before ranking or scoring](evidence/home_goal_2026-12-08/README.md). Steadiness first, then
   angle within 5 degrees; H and V equal; 500 mm wide at most; V below the knee follows the woofer.
 - **Explorer now opens on that goal:** sort `home_fit_deg` (H wobble + V wobble + any miss outside the window), `one_per=kind` folds near-copies,
   cards show angle and wobble. Not yet live: it still reads the snapshot.
+- **Handoff:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) covers the Explorer and build lane plans. The owner allowed the
+  full-library scoring job; the Explorer plan revision and new card pictures are in progress.
 - **Parallel build lane:** [plan for a separate session](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), in its own worktrees, including repository cleanup. Not started.
 
 ## 2026-12-08 (evening) - Bayesian horn-page path repaired, 12-inch woofer model, portability

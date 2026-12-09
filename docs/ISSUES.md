@@ -13,7 +13,7 @@
 - OPEN: drive C is 97% full and holds the solve library (build lane F).
 - OPEN: DI's step limit is too tight and it can suggest a knob that does not act on the target plane.
 - DONE: Explorer opens on the owner's home goal, ranked by steadiness.
-- OPEN: Explorer still reads a manual snapshot. Owner wants it live over every solve.
+- OPEN: Explorer still reads a manual snapshot. First job in the [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md). Owner wants it live over every solve.
 - OPEN: math audit findings 3-6 ([report](evidence/math_audit_2026-12-08/README.md)).
 
 ## 2026-12-08 (evening)

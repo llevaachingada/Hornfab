@@ -1,6 +1,7 @@
 # Parallel build lane plan (2026-12-08)
 
-For an orchestrator in a separate session. It runs beside two other lanes and must not touch them.
+For an orchestrator in a separate session. **Start from the [orchestrator handoff](../handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md):** it adds the
+Explorer plan, and its file ownership, wave order and start prompt replace the ones here.
 
 ## Summary
 
@@ -274,12 +275,4 @@ changes needed in other lanes' files, and both PR links. Lead with the exported 
 
 ## 9. Prompt to start the session
 
-```text
-You are the orchestrator for HornFab's parallel build lane. Read C:/Users/hunte/Hrns/hornlab-search/AGENTS.md, then
-docs/plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md in that folder, and carry out the plan. I approve the two worktrees and branches
-it describes, pushing those branches and the pre-cleanup tag, opening two draft PRs, and up to three Sonnet subagents at a time at
-medium effort. On the cleanup branch you may remove or archive tracked files as work package H describes. Make all edits in the
-worktrees: an overnight GPU queue is importing code from the main folder. No GPU work. Do not merge, and delete nothing outside
-the worktrees. Start with wave 1, use the defaults for the open questions, and keep going through the waves without waiting for
-me unless you hit a stop condition in the plan.
-```
+Use the one in the [orchestrator handoff](../handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md#prompt-to-start-the-session).

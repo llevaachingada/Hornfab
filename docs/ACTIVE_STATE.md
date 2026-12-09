@@ -8,6 +8,13 @@ changes. Older dated state moved to [`docs/history/ACTIVE_STATE_history_2026-11.
 
 New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md); stock RD2 110% queue is refused until its policy is reconciled.
 
+## Now (2026-12-08, 21:00)
+
+- **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md). It wins over older briefs.
+- **Next work:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md), covering the Explorer and build lane plans.
+- **Running:** night `audit_library_2026-12-08`, until about 10:00 on Dec 9. Do not edit search, solve, objective, bo, mesh or design code here.
+- Everything below is older.
+
 ## Verify first (never trust this file alone)
 
 ```powershell
