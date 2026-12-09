@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-09
+
+- DONE (branch `repo-cleanup-2026-12-08`): inventory of all 8,896 tracked files before any move
+  (165 current / 552 history / 435 remove, removes only in `scratch/`).
+- OPEN: cleanup steps 3-7 not started - one short front door, reduce the open lists, archive the
+  finished plans/handoffs, remove the tracked scratch, audit the skills against real commands.
+- OPEN: 4 scratch fixture files are read by `tests/test_gui_views_analysis_m1.py:23` and must move
+  with that reader before any deletion.
+
 ## 2026-12-08 (night)
 
 - DONE: 13 DI solves and the 4x follow-up; `SCREEN_ONLY` winner; manifest labels for v9-v11.

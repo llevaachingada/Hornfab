@@ -299,3 +299,5 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [handoffs/HORN_WOOFER_REMAINING_2026-12-02.md](handoffs/HORN_WOOFER_REMAINING_2026-12-02.md) — remaining integration gaps, product/science issues and the validation baseline the next agent must preserve. **CURRENT**
 - GUI modules (registered in `CODE_MAP.md`): `gui/data_hw_design.py` (design-first rows from recorded state only), `gui/data_hw_study.py` (bounded crossover-study browser/comparison), `gui/data_hw_calibration.py` (store-scoped calibration-record catalog, never the authority). **CURRENT**
 - Tests (hermetic, no solver/GPU): `tests/system/test_gui_hw_assembly.py`, `test_gui_hw_calibration.py`, `test_gui_hw_study.py`, `test_calibration_scenarios.py`, `test_crossover_metrics.py`. **CURRENT**
+
+[Repository cleanup inventory](evidence/repo_cleanup_2026-12-08/SUMMARY.md) - 2026-12-09: all 8,896 tracked files sorted into current / history / remove before any move (1,152 rows); removes are only `scratch/` and root `scratch_*.json`; 4 move-first fixture rows name `tests/test_gui_views_analysis_m1.py:23`; `verify_inventory.py` re-checks coverage. **CURRENT**.
