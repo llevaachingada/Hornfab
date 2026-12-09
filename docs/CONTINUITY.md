@@ -21,6 +21,8 @@
   stopped, not by the main session, and waits for the owner.
 - **Home goal corrected by the owner:** [read this before ranking or scoring](evidence/home_goal_2026-12-08/README.md). Steadiness first, then
   angle within 5 degrees; H and V equal; 500 mm wide at most; V below the knee follows the woofer.
+- **Explorer now opens on that goal:** sort `home_fit_deg` (H wobble + V wobble + any miss outside the window), `one_per=kind` folds near-copies,
+  cards show angle and wobble. Not yet live: it still reads the snapshot.
 - **Parallel build lane:** [plan for a separate session](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), in its own worktrees, including repository cleanup. Not started.
 
 ## 2026-12-08 (evening) - Bayesian horn-page path repaired, 12-inch woofer model, portability

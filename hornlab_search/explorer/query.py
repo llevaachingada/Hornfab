@@ -57,6 +57,10 @@ _SCOPES_RECORDED = ("mounted_solve_domain", "freestanding_solve_domain")
 
 # key -> (label, unit, direction) ; direction +1 = smaller is better, -1 = larger is better.
 SORT_KEYS: dict[str, tuple[str, str, int]] = {
+    # owner's home two-way goal, docs/evidence/home_goal_2026-12-08/README.md
+    "home_fit_deg": ("Home two-way fit: H and V wobble, plus any miss outside 75-85 x 45-55", "deg", 1),
+    "h_wobble_deg": ("H wobble about the horn's own angle, 900 Hz-8 kHz", "deg rms", 1),
+    "v_wobble_deg": ("V wobble about the horn's own angle, 1.6-8 kHz", "deg rms", 1),
     "canonical_j": ("Home700 V11 canonical J (CPU replay; V11 ledger rows only)", "", 1),
     "brief_a_j_total": ("Home400A J incl. size cost (replay; ledger rows only)", "", 1),
     "brief_b_j_total": ("Home400B J incl. size cost (replay; ledger rows only)", "", 1),
@@ -94,10 +98,17 @@ _SCALAR_FIELDS = {"w_max", "h_max", "d_max", "w_min", "h_min", "d_min", "tier", 
                   "corridor_min_frac", "corridor_min_wfrac", "max_gap_oct", "require_endpoints",
                   "no_multilobe", "rank", "sort", "rho", "width_basis", "max_outside_db",
                   "max_balloon_outside_db", "load_threshold", "load_dwell", "load_onset_max", "conv",
-                  "distance", "source_motion", "px", "py", "page", "page_size", "show", "gen"}
+                  "distance", "source_motion", "px", "py", "page", "page_size", "show", "gen", "one_per"}
 _LIST_FIELDS = {"family", "method", "pref"}
 _ALLOWED = _SCALAR_FIELDS | _LIST_FIELDS
 _TRUE, _FALSE = ("1", "true", "yes", "on"), ("0", "false", "no", "off", "")
+
+
+#: Home goal: (plane, first Hz, lowest and highest allowed angle). Last stored bin may be a hair over 8 kHz.
+HOME_PLANES = (("h", 880.0, 75.0, 85.0), ("v", 1568.0, 45.0, 55.0))
+HOME_TOP_HZ = 8100.0
+#: ``one_per=kind`` folds a horn into a better one of the same family when size and both angles are this close.
+KIND_SIZE_MM, KIND_ANGLE_DEG = 15.0, 3.0
 
 
 class QueryError(ValueError):
@@ -148,6 +159,37 @@ class Snapshot:
         elif any(o.get("grid") for o in self.obs):
             raise FileNotFoundError(f"curve arrays {cpath.name} missing for generation {self.generation}")
         self._cols = self._columns()
+        self.home = self._home_goal()
+
+    def _home_goal(self) -> dict[str, np.ndarray]:
+        """Each plane's own angle (log-frequency mean) and wobble (rms about it), then the combined fit.
+
+        A constant 47 and a constant 50 score the same; a beam wandering between 45 and 55 does not.
+        Rows whose stored grid does not cover the bands stay NaN, so they are counted as unranked.
+        """
+        c = {k: np.full(len(self.obs), np.nan) for k in ("h_level", "v_level", "v_900")}
+        fit = np.zeros(len(self.obs))
+        for g in self.grids.values():
+            f, rows = np.asarray(g["freqs"], float), g["rows"].astype(int)
+            covered = f.min() <= 900.0 and f.max() >= 7500.0
+            for ax, lo_hz, lo, hi in HOME_PLANES:
+                use = (f >= lo_hz) & (f <= HOME_TOP_HZ)
+                if not covered or use.sum() < 5:
+                    fit[rows] = np.nan
+                    continue
+                x, w = np.log2(f[use]), np.zeros(int(use.sum()))
+                w[:-1] += np.diff(x) / 2
+                w[1:] += np.diff(x) / 2
+                w /= w.sum()
+                width = g[f"bw_{ax}"][:, use].astype(float)
+                level = width @ w
+                wobble = np.sqrt(((width - level[:, None]) ** 2) @ w)
+                c[f"{ax}_level"][rows], self._cols[f"{ax}_wobble_deg"][rows] = level, wobble
+                fit[rows] += wobble + np.maximum(0.0, lo - level) + np.maximum(0.0, level - hi)
+            if covered:
+                c["v_900"][rows] = g["bw_v"][:, int(np.argmin(np.abs(np.log(f / 900.0))))]
+        self._cols["home_fit_deg"][:] = np.where(np.isfinite(c["h_level"]), fit, np.nan)
+        return c
 
     def _columns(self) -> dict[str, np.ndarray]:
         n = len(self.obs)
@@ -408,6 +450,8 @@ def normalize(params: dict, snap: Snapshot) -> dict:
         if v is not None and SORT_KEYS[v][2] == 0:
             raise QueryError(f"{k} {v}: no inherent better direction, so Pareto dominance is undefined")
     q["px"], q["py"] = px, py
+    if one("one_per") not in (None, ""):          # absent = no key, so earlier query hashes are unchanged
+        q["one_per"] = _choice(one("one_per"), "one_per", ("kind",), None)
     q["page"] = _int(one("page"), "page", 0, 1e6, 0)
     q["page_size"] = _int(one("page_size"), "page_size", 1, MAX_PAGE, 50)
     q["show"] = _choice(one("show"), "show", ("ranked", "unknown", "excluded"), "ranked")
@@ -932,6 +976,20 @@ def _comparability(snap: Snapshot, q: dict, ranked: np.ndarray) -> dict:
             "note": "source_motion 'normal' for responses predating the recorded field is inferred from code history"}
 
 
+def _one_per_kind(snap: Snapshot, ranked: np.ndarray) -> np.ndarray:
+    """Keep the best-ranked horn of each kind. A horn without stored home angles is never folded."""
+    family = np.array([snap.obs[i].get("family") or "?" for i in ranked])
+    limit = np.array([KIND_SIZE_MM] * 3 + [KIND_ANGLE_DEG] * 2)
+    x = np.column_stack([snap._cols[k][ranked] for k in ("width_mm", "height_mm", "depth_mm")]
+                        + [snap.home[k][ranked] for k in ("h_level", "v_level")]) / limit if ranked.size else np.empty((0, 5))
+    open_, keep = np.ones(len(ranked), bool), []
+    for n in range(len(ranked)):
+        if open_[n]:
+            keep.append(n)
+            open_[n:] &= ~((np.abs(x[n:] - x[n]) <= 1.0).all(axis=1) & (family[n:] == family[n]))
+    return ranked[keep]
+
+
 def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
     t0 = time.perf_counter()
     q = normalize(params, snap)
@@ -959,6 +1017,10 @@ def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
     keys = np.array([snap.obs[i]["key"] for i in ranked])
     order = np.lexsort((keys, direction * sv[ranked])) if ranked.size else np.array([], int)
     ranked = ranked[order]
+    folded = 0
+    if q.get("one_per") == "kind":
+        kinds = _one_per_kind(snap, ranked)
+        folded, ranked = int(ranked.size - kinds.size), kinds
     if _rank_consumer is not None:
         _rank_consumer(q, ranked, sv)
 
@@ -984,6 +1046,10 @@ def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
                 e["corridor"] = {k: float(corr[k][i]) for k in _CORR_KEYS}
             elif int(i) in corr_reason:
                 e["corridor"] = {"status": "unknown", "reason": corr_reason[int(i)]}
+        if np.isfinite(snap._cols["home_fit_deg"][i]):
+            e["home"] = {"h_deg": float(snap.home["h_level"][i]), "h_wobble": float(snap._cols["h_wobble_deg"][i]),
+                         "v_deg": float(snap.home["v_level"][i]), "v_wobble": float(snap._cols["v_wobble_deg"][i]),
+                         "v_900_deg": float(snap.home["v_900"][i])}
         fv = {k: float(corr[k][i]) for k in _FEAT_KEYS if k in corr and np.isfinite(corr[k][i])}
         if "loading_status" in corr and corr["loading_status"][i] != "missing":
             fv["loading_status"] = str(corr["loading_status"][i])
@@ -1032,7 +1098,7 @@ def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
         "query": q, "query_hash": query_hash(q), "ranking": ranking,
         "corridor_policy": _corr_policy(q) if "frac" in corr else None,
         "counts": {"total": n, "eligible": int(eligible.size), "ranked": int(ranked.size),
-                   "unranked_missing_sort_value": int(unranked.size),
+                   "unranked_missing_sort_value": int(unranked.size), "folded_similar": folded,
                    "unknown": sum(len(v) for v in unknown.values()),
                    "excluded": sum(len(v) for v in excluded.values())},
         "funnel": funnel,

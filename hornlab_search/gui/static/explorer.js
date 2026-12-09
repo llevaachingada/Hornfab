@@ -164,7 +164,7 @@ async function api(path, signal) {
 export const FIELDS = ["w_max","h_max","d_max","w_min","h_min","d_min","family","method","tier","grade_max","evidence",
                 "cohort","dedup","size_basis","band_lo","band_hi","h_lo","h_hi","v_lo","v_hi","corridor_min_frac",
                 "corridor_min_wfrac","max_gap_oct","require_endpoints","no_multilobe","rank","sort","pref","rho",
-                "px","py","page","page_size","show","gen","width_basis","max_outside_db","max_balloon_outside_db",
+                "px","py","page","page_size","show","gen","one_per","width_basis","max_outside_db","max_balloon_outside_db",
                 "load_threshold","load_dwell","load_onset_max","conv","distance","source_motion","horn","view",
                 "tab","goal","inv","pr","g_band_lo","g_band_hi","g_h_lo","g_h_hi","g_v_lo","g_v_hi",
                 "g_max_gap_oct","g_width_basis","g_load_threshold","g_di_slope","g_di_slope_tol"];
@@ -175,7 +175,10 @@ const DI_UI_FIELDS = ["tab","goal","inv","pr","g_band_lo","g_band_hi","g_h_lo","
                       "g_max_gap_oct","g_width_basis","g_load_threshold","g_di_slope","g_di_slope_tol"];
 
 // Starting points only: every value lands in the form and stays editable. None is a universal score.
+const HOME_GOAL = "Home two-way 80×50";
 const PRESETS = {
+  // Steadiness first, then angle within 5°, H and V equal. docs/evidence/home_goal_2026-12-08/README.md
+  [HOME_GOAL]: {w_max: "500", sort: "home_fit_deg", one_per: "kind"},
   "Compact home": {w_max: "500", h_max: "300", band_lo: "1000", band_hi: "8000", h_lo: "60", h_hi: "100",
     v_lo: "40", v_hi: "70", width_basis: "main_lobe", max_outside_db: "-6", rank: "pref",
     pref: ["corridor_wfrac:1:0.05:2", "corridor_mean_dev:0:5:1", "depth_mm:250:50:1"]},
@@ -262,6 +265,7 @@ function formHtml(meta, q) {
     <label style="display:block">Discovery method <span class="ex-help">(none ticked = all)</span></label>
     <div class="ex-meth" role="group" aria-label="discovery method">${methHtml}</div>
     <label>Fold identical responses<input type="checkbox" name="dedup" value="1"${q.get("dedup") === "false" ? "" : " checked"}></label>
+    ${sel("one_per", "Similar horns", [["", "show all"], ["kind", "best of each kind"]], q.get("one_per"))}
   </fieldset>
   <fieldset><legend>How to sort</legend>
     ${sel("rank", "Rank by", [["sort", "by one value"], ["pref", "by how well it matches my targets"]], rank)}
@@ -617,7 +621,7 @@ function resultsHtml(r, meta, q, selKey, tray) {
     <details class="ex-more"><summary>More views and details (counts, trade-off chart, breakdowns, export)</summary>
 <div class="ex-counts">
       <span><b>${c.eligible}</b> eligible of ${c.total} stored observations</span>
-      <span>${c.unknown} unknown · ${c.excluded} excluded${c.unranked_missing_sort_value ? ` · ${c.unranked_missing_sort_value} lack a ranking value` : ""}</span>
+      <span>${c.unknown} unknown · ${c.excluded} excluded${c.unranked_missing_sort_value ? ` · ${c.unranked_missing_sort_value} lack a ranking value` : ""}${c.folded_similar ? ` · ${c.folded_similar} near-copies folded` : ""}</span>
       <span class="muted">snapshot ${esc(r.generation)} · query ${esc(r.query_hash)} · ${r.latency_ms} ms</span></div>
     <details><summary>Why this many? (filter funnel)</summary>${funnel}
       <p>${reasons(r.unknown_reasons, "warn")} ${reasons(r.excluded_reasons, "")}</p></details>
@@ -660,6 +664,9 @@ export async function viewExplorer(root, query = "") {
   const q = new URLSearchParams(query || "");
   for (const k of [...q.keys()]) if (!FIELDS.includes(k)) q.delete(k);
   if (q.get("horn")) return viewHorn(root, q);
+  const blank = ![...q.keys()].some(k => !["gen", "view", ...DI_UI_FIELDS].includes(k));
+  const guide = blank && q.get("view") === "guide";
+  if (blank && !guide) for (const [k, v] of Object.entries(PRESETS[HOME_GOAL])) q.set(k, v);      // open on the main goal
   root.innerHTML = `<header><h2 style="margin:.2em 0">Horn Explorer</h2>
     <p class="muted" style="margin:0 0 10px">Find horns that were already solved — by any optimizer, study or manual run — by real size and measured coverage. Browsing never starts a solve.</p></header>
     <div class="ex-grid"><div id="ex-left"><p class="muted">Loading…</p></div><div id="ex-right" aria-live="polite"></div></div>`;
@@ -671,7 +678,7 @@ export async function viewExplorer(root, query = "") {
     return;
   }
   const left = root.querySelector("#ex-left"), right = root.querySelector("#ex-right");
-  left.innerHTML = `<p><a class="btn" href="#/explorer">↺ Start over with 3 simple questions</a></p>` + formHtml(meta, q) + `<p class="ex-help">${meta.n_observations} observations · ${meta.n_proposals} study proposals · built ${esc(meta.built_utc)} · ${esc(meta.cohort)}</p>`;
+  left.innerHTML = `<p><a class="btn" href="#/explorer?view=guide">3 simple questions</a></p>` + formHtml(meta, q) + `<p class="ex-help">${meta.n_observations} observations · ${meta.n_proposals} study proposals · built ${esc(meta.built_utc)} · ${esc(meta.cohort)}</p>`;
   const go = p => { location.hash = "#/explorer" + (p.toString() ? "?" + p.toString() : ""); };
   const form = left.querySelector("#ex-form");
   form.addEventListener("submit", ev => { ev.preventDefault(); go(readForm(form)); });
@@ -691,7 +698,7 @@ export async function viewExplorer(root, query = "") {
     go(p);
   });
 
-  if (![...q.keys()].some(k => !["gen", "view", ...DI_UI_FIELDS].includes(k))) {
+  if (guide) {
     right.innerHTML = guidedHtml() + `<p class="ex-help">Prefer every setting? Use the full form (beside or below this), or pick one of the common goals there.</p>`;
     right.querySelector("#ex-guide-form").addEventListener("submit", ev => {
       ev.preventDefault();
@@ -1280,6 +1287,8 @@ const SHORT_METHOD = m => !m ? "origin unknown"
 
 function whyHtml(x) {
   const bits = [];
+  const g = x.home;
+  if (g) bits.push(`<b>H ${fmt(g.h_deg, 0)}° ± ${fmt(g.h_wobble, 1)}, V ${fmt(g.v_deg, 0)}° ± ${fmt(g.v_wobble, 1)}</b>`, `V opens to ${g.v_900_deg >= 180 ? "180° or more" : fmt(g.v_900_deg, 0) + "°"} at 900 Hz`);
   const d = x.dims_mm;
   if (d) bits.push(`${fmt(d[0] / 10, 0)} × ${fmt(d[1] / 10, 0)} cm mouth, ${fmt(d[2] / 10, 0)} cm deep`);
   const c = x.corridor;

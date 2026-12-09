@@ -3,6 +3,7 @@
 Design Intelligence release verification runs the real GUI dispatcher on private loopback ports. The [ship plan](plan/design_intelligence_2026-12-02/09_SHIP_PLAN_AND_AGENT_PROMPTS.md) maps route ownership, test commands and gates. The [candidate checkpoint](evidence/design_intelligence_2026-12-02/g3_workflow/README.md) links the replay drivers, artifacts and current deployment gap.
 
 Quick two-way (2026-12-08): `hornlab_search/system/quick_two_way.py` (model join), `gui/data_hw_quick.py` (`/api/hw/quick`), `gui/static/hw_quick.js`; knob-effect runner `tools/analysis/di_pair_runs.py`.
+Explorer home goal: `explorer/query.py::Snapshot._home_goal`, `_one_per_kind`; tests `tests/test_explorer_home_goal.py`.
 Full-range horn + woofer GPU library: `tools/system/two_way_library.py`. Optimizer audit: `tools/analysis/optimizer_benchmark.py`, `tools/analysis/gp_calibration.py`; tests `tests/test_two_way_library.py`.
 
 Horn Explorer (2026-12-01, WP1): `hornlab_search/explorer/{build,query,__main__}.py` (read-only snapshot under `runs/explorer/`, validated queries, corridor, 2-D skyline), `gui/static/explorer.js` (`#/explorer`), `/api/explorer/{meta,query,obs}` in `gui/server.py`; tests `tests/test_explorer.py`. ADR: [HORN_EXPLORER_ADR_2026-12-01](plan/HORN_EXPLORER_ADR_2026-12-01.md).
