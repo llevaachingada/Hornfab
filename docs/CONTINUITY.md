@@ -19,7 +19,7 @@
 - **Explorer:** audit done, [plan written](plan/EXPLORER_ALIGNMENT_PLAN_2026-12-08.md). Its default questions and a stale ledger
   hide the good horns. Owner requirement: live, over the full library. Scoring the full library is paused: the job was
   stopped, not by the main session, and waits for the owner.
-- **Parallel build lane:** [plan for a separate session](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), in its own worktree. Not started.
+- **Parallel build lane:** [plan for a separate session](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), in its own worktrees, including repository cleanup. Not started.
 
 ## 2026-12-08 (evening) - Bayesian horn-page path repaired, 12-inch woofer model, portability
 

@@ -16,9 +16,10 @@ collaborator or lose data.
 | D | GUI freeze after a code change | One page request can block the whole server for over 90 s | 1 day |
 | E | Clean-machine install check | CI tests Linux only; the README's install command leaves out BoTorch | 1 day |
 | F | Data safety | The drive is 97% full and holds the working copy of the solve library | 1 day |
-| G | Small verified defects and the senior-notes backlog | Cheap, and they mislead people | 1-2 days |
+| G | Small verified defects | Cheap, and they mislead people | 1 day |
+| H | Repository and document cleanup | Old plans, closed issues and scratch files mislead people and agents | 2-3 days |
 
-Start A, B and D together. If time is short, finish A.
+Start A, B, D and H together. H runs as its own worker lane and must not hold up the rest. If time is short, finish A.
 
 ## 1. The other lanes
 
@@ -32,7 +33,7 @@ If a fix needs one of those files, write the exact change in the handback. Do no
 ## 2. Work in a separate worktree
 
 Tonight's jobs import code live from `C:/Users/hunte/Hrns/hornlab-search`. **An edit there can change or break a running
-experiment.** The owner starting this lane is the approval for one worktree that `AGENTS.md` asks for.
+experiment.** The owner starting this lane is the approval that `AGENTS.md` asks for before adding worktrees.
 
 ```powershell
 git -C C:/Users/hunte/Hrns/hornlab-search fetch origin
@@ -46,8 +47,10 @@ git -C C:/Users/hunte/Hrns/hornlab-search worktree add C:/Users/hunte/Hrns/hornf
   environment is installed against the main checkout, so first prove which copy loads:
   `python -c "import hornlab_search; print(hornlab_search.__file__)"`.
 - **Data:** `runs/`, `dataset/` and `system_runs/` exist only in the main checkout. Read them by absolute path. Never write there.
-- **Git:** only the orchestrator commits, only on `build-lane-2026-12-08`. Open a draft PR against `main`. Do not merge it: the
-  main session merges after the queue ends and PR 84 is in. Every push updates `docs/CONTINUITY.md` and `docs/ISSUES.md`.
+- **Cleanup (H) gets a second worktree,** so large moves never mix with code changes:
+  `git -C C:/Users/hunte/Hrns/hornlab-search worktree add C:/Users/hunte/Hrns/hornfab-cleanup -b repo-cleanup-2026-12-08 origin/hornfab-all-2026-11-18`
+- **Git:** only the orchestrator commits, only on those two branches. Open one draft PR for each against `main`. Do not merge
+  them: the main session merges after the queue ends, cleanup last. Every push updates `docs/CONTINUITY.md` and `docs/ISSUES.md`.
 
 ## 3. Rules while the queue runs (until about 10:00 on Dec 9)
 
@@ -171,7 +174,7 @@ reported as not covered.
 
 **Accept:** the restore rehearsal matches checksums, and the owner gets one page: what is at risk, one command, what it needs.
 
-### G. Small defects and the notes backlog
+### G. Small defects
 
 Confirm each in code first. One small commit per item, with a test.
 
@@ -183,18 +186,64 @@ Confirm each in code first. One small commit per item, with a test.
 | `pose.clearance_mm` is the required gap, not the achieved one. Add a clear field; keep the old one for readers | `system/assembly_pose.py` |
 | Byte-order marks | `search/evaluate.py`, `studies/package.py`. Leave `_rolled_rect_terminal_v1.py` unless its digest is proven unused |
 
-Then cut `NOTES_FOR_SENIOR.md` (2,581 lines) down to a short list of open items, each checked against the code and linked to
-its original text, and move the rest unchanged to `docs/history/`. A test or tool may read the file, so search for uses first.
+### H. Repository and document cleanup
+
+**Goal.** A new developer or agent finds what is true now within a few pages, and never acts on an old plan.
+
+**Measured on Dec 8** (8,873 tracked files, 868 MB)
+
+| Clutter | Size |
+|---|---|
+| `scratch/` is gitignored but still tracked | 706 files, 52 MB |
+| `scratch_*.json` in the root | 6 files |
+| `docs/handoffs/`, `docs/plan/`, `docs/queue/`, mostly finished or replaced | 368 files |
+| `NOTES_FOR_SENIOR.md`; `docs/NEXT_DEV_PRIORITIES.md`, where only the first section is current | 2,581 and 587 lines |
+| `docs/ACTIVE_STATE.md`, read first by agents, "last checked 2026-11-30" | 124 lines |
+| Remote branches | about 76 |
+
+**Steps, in this order**
+1. **Save a way back.** Tag the starting commit `pre-cleanup-2026-12-08` and push the tag.
+2. **Sort before touching anything.** Write `docs/evidence/repo_cleanup_2026-12-08/INVENTORY.csv`: path, class (current, history
+   or remove), reason, and who refers to it. Search code, tests, workflows, skills, docs links and hash manifests.
+3. **Fix the front door.** One short path: README, then the collaborator handoff, then one current-state page and one backlog.
+   Rewrite `ACTIVE_STATE.md` and `NEXT_DEV_PRIORITIES.md` to what is open today. Keep `AGENTS.md` rules and owner amendments
+   word for word; list any that contradict each other for the owner.
+4. **Reduce the open lists.** Check every open item in `ISSUES.md` and `NOTES_FOR_SENIOR.md` against the code. Keep the ones still
+   open, each linked to its original text. Move the old text unchanged to `docs/history/`.
+5. **Retire finished plans and handoffs** to `docs/archive/2026-12/` with `git mv`. Put one line at the top saying what replaced
+   each, and repair links. If it is unclear whether a plan is finished, keep it and list it.
+6. **Remove scratch.** Delete tracked `scratch/` and root `scratch_*.json` files that nothing uses. Where a test or tool reads one,
+   move it to `tests/fixtures/` or `docs/data/` and update the reader. Known readers: `tests/test_bo_data.py`,
+   `tests/test_tools_analysis_parameter_study.py`, `tests/test_brief_truth_replay.py`, `gui/data.py`. 279 documents mention
+   `scratch/`; for a deleted file, point readers to the tag.
+7. **Check the skills.** `.agents/skills` and `.claude/skills` must describe commands and files that exist.
+
+**Keep in place:** evidence, research, the knowledge hub, preregistrations, negative results, favorites, every brief and
+config (saved horns refer to them by path), `docs/plan/00`-`09` (binding contracts), history, and anything in a hash manifest.
+
+**List for the owner, do not do:** deleting remote branches; moving the large evidence and render images (about 540 MB) out of
+git; rewriting git history; deleting untracked or ignored files on this computer. `runs/`, `dataset/`, `system_runs/` and the
+untracked part of `scratch/` in the main checkout are off limits.
+
+**Accept**
+- Every removed or moved file is in the inventory, and nothing in the repository still points at a missing file.
+- The offline suite has no new failures against the base commit, and the collected test count has not dropped.
+- `hornlab-search doctor`, the docs workflow and the GUI start still work from a fresh clone of the branch.
+- Every config's design hash and generator digest is unchanged.
+- A worker with no context, given only the README, correctly answers: what is the current goal, what is open, what is
+  running, where do I start, and which plan is active?
 
 ## 5. Order and workers
 
-| Wave | Orchestrator | Worker 1 | Worker 2 |
-|---|---|---|---|
-| 1 | A: solid from the grid, on FAV-001 | B: driver research | D: GUI freeze |
-| 2 | A: the other ten, flange, split | E: install workflow | F: inventory and rehearsal |
-| 3 | C: Bayesian admission | D: browser sweep | G: small defects |
+| Wave | Orchestrator | Worker 1 | Worker 2 | Worker 3 (cleanup worktree) |
+|---|---|---|---|---|
+| 1 | A: solid from the grid, on FAV-001 | B: driver research | D: GUI freeze | H 1-2: tag, inventory |
+| 2 | A: the other ten, flange, split | E: install workflow | F: inventory and rehearsal | H 3-5: front door, open lists, old plans |
+| 3 | C: Bayesian admission | D: browser sweep | G: small defects | H 6-7: scratch, skills |
 
-- Two workers at a time, medium effort, never two on the same files. The orchestrator keeps A and C, the hardest parts.
+- Three workers at a time, medium effort, never two on the same files. The orchestrator keeps A and C, the hardest parts.
+- Review H's inventory before any file is moved or removed. A wrong "nobody uses this" is the main risk.
+- H does not edit the two Dec 8 plans, the Dec 8 evidence folders or the new top entries in the logs.
 - Give each worker a short scope, exact files and an output file to append to. Long contexts have killed workers here.
 - Check each result yourself before calling it done. Workers do no git.
 - Run the offline suite once per wave, not per worker, and compare failures with a run on the base commit.
@@ -220,15 +269,16 @@ None blocks the start.
 ## 8. Handback
 
 Write `docs/handoffs/PARALLEL_BUILD_LANE_HANDBACK.md`: per package, what works, the command that proves it, what failed,
-changes needed in other lanes' files, and the PR link. Lead with the exported horns.
+changes needed in other lanes' files, and both PR links. Lead with the exported horns.
 
 ## 9. Prompt to start the session
 
 ```text
 You are the orchestrator for HornFab's parallel build lane. Read C:/Users/hunte/Hrns/hornlab-search/AGENTS.md, then
-docs/plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md in that folder, and carry out the plan. I approve the one worktree and branch
-it describes, pushing that branch, opening a draft PR, and up to two Sonnet subagents at a time at medium effort. Make all edits
-in the worktree: an overnight GPU queue is importing code from the main folder. No GPU work. Do not merge. Start with wave 1,
-use the defaults for the open questions, and keep going through the waves without waiting for me unless you hit a stop
-condition in the plan.
+docs/plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md in that folder, and carry out the plan. I approve the two worktrees and branches
+it describes, pushing those branches and the pre-cleanup tag, opening two draft PRs, and up to three Sonnet subagents at a time at
+medium effort. On the cleanup branch you may remove or archive tracked files as work package H describes. Make all edits in the
+worktrees: an overnight GPU queue is importing code from the main folder. No GPU work. Do not merge, and delete nothing outside
+the worktrees. Start with wave 1, use the defaults for the open questions, and keep going through the waves without waiting for
+me unless you hit a stop condition in the plan.
 ```

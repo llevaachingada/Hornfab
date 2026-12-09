@@ -8,6 +8,7 @@
   for over 90 s. Start with `_cross_row_min_distance` in `design/generators/grid.py`.
 - OPEN (after the night ends): BOMs in `search/evaluate.py`, `studies/package.py` and `_rolled_rect_terminal_v1.py`.
 - OPEN: STEP export refuses point-grid horns, so 10 of 11 favorites cannot be printed ([build lane](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md) A).
+- OPEN: old plans, scratch files and stale entry pages mislead readers (build lane H).
 - OPEN: drive C is 97% full and holds the solve library (build lane F).
 - OPEN: DI's step limit is too tight and it can suggest a knob that does not act on the target plane.
 - OPEN: Explorer's default sort ranks ledger rows only, from a manual snapshot. Owner wants it live over every solve.
