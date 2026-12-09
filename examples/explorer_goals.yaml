@@ -1,0 +1,95 @@
+# examples/explorer_goals.yaml
+#
+# Explorer goals: a goal names an ordinary v11 brief plus a driver class and an observation
+# distance. Nothing here is scored by itself and no objective version is added; the brief path
+# carries the whole score identity. Written 2026-12-08 with
+# examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml.
+#
+# Schema hornfab-explorer-goals-v1 (minimal; document any new key here before using it):
+#   id                       stable ASCII id; never reuse for a different meaning
+#   label                    human text for the page
+#   brief                    brief YAML path relative to the repo root (the score identity)
+#   driver_class             "1in" | "1.4in" | "2in" | "any"
+#   driver_exit_radius_mm    null for "any"; else {min_exclusive, max_inclusive} in mm,
+#                            tested against the occurrence's recorded value
+#   distance_m               observation distance; 10 m is the default, 2 m is a separate list
+#   aggregate                true = corpus statistics only; never a ranked candidate list
+#   default                  true on the goal the page opens on
+#
+# Rules (binding):
+#   * J is NEVER compared across briefs. Every goal below points at the same brief, so J is
+#     comparable between goals at the same distance; it is still not a like-for-like build
+#     comparison across driver sizes (a 2-inch horn is a different device).
+#   * Resolve `brief` to ONE canonical ABSOLUTE path before load_brief_context. load_brief
+#     currently returns raw["path"] = str(path) and brief_hash hashes it (config.py:436), so a
+#     relative and an absolute path to the same file give different score_ids (measured:
+#     ce69cabf8c99eff4 vs ed9ffa565b27b852). Until that is fixed, the path form is part of the
+#     identity.
+#   * The driver class is the occurrence's `driver_exit_radius_mm` recorded from that run's
+#     config.yaml (hornlab_search/explorer/live.py:227-229, :248; brief.driver.exit_radius_mm,
+#     falling back to target.driver_exit_radius_mm). A missing value is class `unknown`; it
+#     is excluded from the three class lists and counted separately in the aggregate. Never
+#     infer a class from the horn or brief name.
+#   * Radius boundaries 15.0 / 22.0 mm sit between the recorded nominal exits (12.7 = 1 in,
+#     17.0-18.0 = 1.4 in, 25.4 = 2 in); no recorded brief lies within 1 mm of a boundary.
+#   * A *search* for a driver class other than the brief's own 18.0 mm exit needs its own brief
+#     copy with driver.exit_radius_mm changed. That is a different brief_hash and a different
+#     J/BO identity. Scoring a stored horn of another class under the home brief is a
+#     comparison, not a search ready to launch.
+#   * "any" means no driver filter (owner 2026-12-08, README item 7): include every radius,
+#     including null, for counts, medians and DI distributions. Use it for aggregate/DI
+#     analysis, never to nominate a buildable horn.
+#   * Distances are listed separately (section 5.1 of the Explorer plan); never pool 2 m and
+#     10 m rows in one ranked list.
+schema: hornfab-explorer-goals-v1
+updated_on: 2026-12-08
+default_goal: home_14in_10m
+goals:
+- id: home_14in_10m
+  label: Home two-way 80 x 50, 900 Hz, 500 mm (1.4 in)
+  brief: examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml
+  driver_class: 1.4in
+  driver_exit_radius_mm:
+    min_exclusive: 15.0
+    max_inclusive: 22.0
+  distance_m: 10.0
+  aggregate: false
+  default: true
+- id: home_1in_10m
+  label: Home two-way 80 x 50, 900 Hz, 500 mm (1 in)
+  brief: examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml
+  driver_class: 1in
+  driver_exit_radius_mm:
+    min_exclusive: 0.0
+    max_inclusive: 15.0
+  distance_m: 10.0
+  aggregate: false
+  default: false
+- id: home_2in_10m
+  label: Home two-way 80 x 50, 900 Hz, 500 mm (2 in)
+  brief: examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml
+  driver_class: 2in
+  driver_exit_radius_mm:
+    min_exclusive: 22.0
+    max_inclusive: 30.0
+  distance_m: 10.0
+  aggregate: false
+  default: false
+- id: all_drivers_10m
+  label: All driver sizes, 10 m (corpus and DI aggregate)
+  brief: examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml
+  driver_class: any
+  driver_exit_radius_mm: null
+  distance_m: 10.0
+  aggregate: true
+  default: false
+- id: home_14in_2m
+  label: Home two-way 80 x 50, 900 Hz, 500 mm (1.4 in), 2 m
+  brief: examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml
+  driver_class: 1.4in
+  driver_exit_radius_mm:
+    min_exclusive: 15.0
+    max_inclusive: 22.0
+  distance_m: 2.0
+  aggregate: false
+  default: false

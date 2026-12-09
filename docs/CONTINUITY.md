@@ -22,6 +22,25 @@
 - **One writer, verified.** A second indexer is refused by an OS lock that a crash releases; a
   second GUI only reads. `tests/test_explorer_live.py` kills the sweep at twenty different batch
   points and every rebuild is identical to a clean build.
+- **Final home brief registered** (`examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml`):
+  H 75-85 from 900 Hz, V 45-55 from 1600 Hz, equal H/V weight, strict constancy (weight 2,
+  tolerance 0.0625), 500 x 390 x 300 mm soft envelope. Owners table reproduced (0.17/0.33/0.50/1.00);
+  under the registered brief a random 45-55 V beam costs 2.556 J and a jumping one 8.000 J
+  ([rules and reasons](evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md)).
+- **Below-knee rule made testable** (BK-1 scored: V >= 45 deg below 1600 is free, narrowing charged;
+  BK-2/BK-3 reported). **Finding: none of the best 500 mm horns follows the woofer below the knee**
+  (V at 900 is 10-20 deg too narrow vs the installed cone's -52..-66 deg/oct); expressing BK-3 needs
+  a new objective term, so it is reported, not coded.
+- **Recommended mouth height 390 mm** (knee 1198 Hz, null at 900 Hz 32 deg tight layout); 300-330 mm
+  only if the woofer match outranks CD range.
+- **Driver routing decided:** 1/1.4/2-inch lists by recorded `driver_exit_radius_mm`, "any" is an
+  aggregate only, 2 m and 10 m never pooled ([explorer_goals.yaml](examples/explorer_goals.yaml)).
+- **Preregistered 500 mm wobble search** (150 valid, family `fav008_roll_v2`, sigma0 deferred to the
+  preflight sweep): [plan](plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md). Nothing launched.
+- **Identity defect found and reported, not fixed:** `objective/replay.py::Brief.brief_hash` hashes
+  `raw["path"]`, so the same brief hashes `ce69cabf...` relatively and `ed9ffa56...` absolutely
+  (two other `brief_hash` helpers strip `path`). Exact patch and repro in `NOTES_FOR_SENIOR.md`;
+  objective/ is the main session's file.
 - **Not yet done:** the in-page status strip ("up to date", "N new horns"), the accounting table in
   the GUI, goal briefs (`examples/explorer_goals.yaml`, equal H/V weight) and per-goal scoring are
   the next work package; cards/visuals are in the separate visuals worker. The indexer is started

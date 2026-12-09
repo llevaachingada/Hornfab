@@ -7,6 +7,12 @@
   strip, accounting table and goal briefs remain.
 - OPEN: Explorer card pictures and isobar maps look poor; add the run page's charts (orchestrator handoff).
 - OPEN: the v11 steadiness term charges a beam wandering 45-55 degrees only 0.17 J ([home goal](evidence/home_goal_2026-12-08/README.md)).
+  A stronger registered brief now exists (random 45-55 costs 2.556 J); no search has used it yet, and
+  J is not comparable with any stored run.
+- OPEN: below-knee woofer matching is not expressible in v11. The best 500 mm horns are 10-20 deg too
+  narrow at 900 Hz vs the installed cone; a new objective term would be needed (stopped, reported).
+- OPEN: `objective/replay.py` brief_hash includes the file path, so relative and absolute paths give
+  different score identities. Exact patch in `NOTES_FOR_SENIOR.md`; owner of objective/ decides.
 - OPEN: the 1.1 J tie margin has no measured value. A 98-pair screen/verify rerun gives p90 1.85
   **degrees** of home-fit shift, which is not a J margin; measuring it is WP5 and needs GPU solves
   ([recheck](evidence/explorer_live_2026-12-08/AUDIT_RECHECK.md)).

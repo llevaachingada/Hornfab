@@ -15,6 +15,8 @@
 
 [Explorer live index](evidence/explorer_live_2026-12-08/README.md) - 2026-12-09: derived SQLite index over every `runs/` design folder (`explorer/live.py`), state accounting with a reason per folder, one OS-locked writer, 20-point kill test, measured 381 s first sweep / 6.3 s view; brief identity from `config.yaml` (R8). **CURRENT**.
 
+[Final home brief and rules](evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md) - 2026-12-09: registered `examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml` (H 900, V 1600, equal weight, strict constancy 2/0.0625, 500x390x300 soft), below-knee rules BK-1..3, mouth height 390 mm, driver-class routing, [goals file](examples/explorer_goals.yaml), and the [500 mm wobble preregistration](plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md). **CURRENT**; no run has used the brief yet.
+
 [Directional-sculpt program plan](plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md) — owner brief 2026-11-29 mapped to phases, parents P1–P6, campaigns A–E, ledger and ticket list; [orchestrator runbook](research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md) — how to run one throat wave.
 [HF 10 kHz screen proposal](plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) — owner decision: 10 kHz screen as a new v11 brief variant + HF band floor (detection is not demotion).
 [RX free-standing research + continuation review](research/typologies/rx_freestanding_2026-11-28/START_HERE.md) — AudioHorn RX target, cross-wavefront research, field-diagnostics spec, 2026-11-28 continuation order (05_).
