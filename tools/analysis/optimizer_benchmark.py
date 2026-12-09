@@ -56,9 +56,15 @@ class Problem:
         self.space = DesignSpace.from_config(self.cfg)
         self.d, self.mode, self.budget = len(search_cma.free_search_keys(self.cfg)), mode, budget
         self.store = DatasetStore(ROOT / "dataset")
+        # The Bayesian environment has no bempp, and an unknown SHA turns the shared solve cache off.
+        # These solves use beat_cuda only, so say "not installed" and let the arms share their first horns.
+        from hornlab_search.search.evaluate import collect_lib_shas
+        shas = collect_lib_shas()
+        if shas.get("hornlab_bempp_bem") == "unknown":
+            shas["hornlab_bempp_bem"] = "not-installed"
         self.run_dir, self.backend, self.ctx = search_cma._prepare(
             self.cfg, folder, mode, None, self.store, OUT / "cache" / name / cache, 0.0, "optimizer_benchmark",
-            ROOT / PROBLEMS[name], None)
+            ROOT / PROBLEMS[name], shas)
         self.rows: list[dict] = []
         self.draws = self.failures = 0
 

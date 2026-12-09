@@ -23,6 +23,8 @@
   angle within 5 degrees; H and V equal; 500 mm wide at most; V below the knee follows the woofer.
 - **Explorer now opens on that goal:** sort `home_fit_deg` (H wobble + V wobble + any miss outside the window), `one_per=kind` folds near-copies,
   cards show angle and wobble. Not yet live: it still reads the snapshot.
+- **21:45:** benchmark `invalid_envelope` rows are expected (random oversize shapes, no solve). Its shared cache is now on. Added two 100-solve
+  FAV-008 searches for the home goal. New brief `examples/briefs/home_two_way_2026-12-08/`: steadiness ratio 6, because the scorer refuses 8 or more.
 - **Handoff:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) covers the Explorer and build lane plans. The owner allowed the
   full-library scoring job; the job, the Explorer plan revision and the new card pictures and charts were stopped for usage limits and are in the handoff.
 - **Parallel build lane:** [plan for a separate session](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), in its own worktrees, including repository cleanup. Not started.

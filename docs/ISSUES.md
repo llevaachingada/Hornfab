@@ -14,6 +14,7 @@
 - OPEN: DI's step limit is too tight and it can suggest a knob that does not act on the target plane.
 - DONE: Explorer opens on the owner's home goal, ranked by steadiness.
 - OPEN: Explorer card pictures and isobar maps look poor; add the run page's charts (orchestrator handoff).
+- OPEN: the scorer safety limit refuses a steadiness weight/tolerance ratio of 8 or more, so `proposed_home_two_way_steady.yaml` (32) cannot load.
 - OPEN: Explorer still reads a manual snapshot. First job in the [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md). Owner wants it live over every solve.
 - OPEN: math audit findings 3-6 ([report](evidence/math_audit_2026-12-08/README.md)).
 
