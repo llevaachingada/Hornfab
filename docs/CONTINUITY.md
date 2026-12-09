@@ -1,5 +1,35 @@
 # CONTINUITY
 
+## 2026-12-09 - Buildable printable horns A (branch `build-lane-2026-12-08`)
+
+- **All 12 targets export: 11 favourites plus the 500 mm home horn `521ba24f0c73`.** Each is a valid,
+  watertight, non-self-intersecting solid with an open throat (measured axis clearance 18.000 or
+  25.400 mm as appropriate), a rear flange where a driver was chosen, and sections for a
+  250 x 250 x 250 mm bed. Min wall 2.07-2.77 mm at the 3 mm solver wall; wall can be thickened
+  without moving the inner surface (`--wall-mm`).
+- **The inner surface matches the solved mesh far inside the target:** p95 0.006-0.028 mm and max
+  0.027-0.081 mm across the twelve (target 0.2 / 0.5 mm). Method: 0.02 mm tessellation of the
+  exported inner face, exact point-triangle distance from the solved inner-wall patch.
+- **New `mesh/export_solid.py`** builds the part from the generator's own point grid (outer loft
+  minus inner loft with annular throat and mouth faces), mirrors quarter/half grids, adds an
+  optional flange, and splits for the bed. `export-step` gained the grid branch; the formula path
+  is byte-unchanged and FAV-007 still exports through it.
+- **Defects found and fixed on the way:** a flat flange face exactly at the throat plane left an
+  OCC self-intersecting sliver (0.1 mm gasket recess); `BRepExtrema` stalls on 17k-pole B-spline
+  faces, so measurement uses tessellation + exact point-triangle distance (method floor documented,
+  target unchanged).
+- **Independently spot-checked by the orchestrator:** parsed the section STLs of FAV-001, FAV-008
+  and HOME500 - every section has 0 open edges (manifold), signed volumes match the reported
+  section volumes to float32 precision, section volume fractions 99.5-100.8 %, no self-intersection,
+  open throat true. Nothing under `design/generators/`, `objective/` or `gui/` was touched.
+- **Committed vs regenerated:** all 124 STL (14.1 MB) and the HOME500 top-level STEP (14.3 MB) are
+  in git; the other 214 MB of STEP B-reps are not - regenerate with
+  `tools/cad/printable_horns_2026-12-08.py` (about two minutes) or `export-step --run ... --top 1`.
+  [Evidence](evidence/printable_horns_2026-12-08/README.md), build note and rendered sheet included.
+- **Open question for the owner:** which 2-inch driver the no-hole plates (FAV-002/004/005 and
+  HOME500) should be drilled for. The 118 mm OD plate is sized to the common 102 mm PCD; the hole
+  pattern was not invented. **Not claimed:** a printed horn measures like the simulation.
+
 ## 2026-12-09 - Small verified defects G (branch `build-lane-2026-12-08`)
 
 - **Five items confirmed in code and fixed, one test each** (123 focused tests pass, 0 failed):

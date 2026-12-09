@@ -1447,13 +1447,14 @@ def _cmd_export_step(args) -> int:
     the top N distinct successful designs of a run, or the seed of a config. No solver."""
     from hornlab_search.config import load_config, mesh_spec
     from hornlab_search.mesh.build import export_step
+    from hornlab_search.mesh.export_solid import export_grid_design, is_grid_design
     from hornlab_search.search.evaluate import read_ndjson
     from hornlab_search.types import Design
     if bool(args.run) == bool(args.config):
         print("export-step FAILED: give exactly one of --run or --config")
         return 1
+    run_dir = Path(args.run) if args.run else None
     if args.run:
-        run_dir = Path(args.run)
         rows = read_ndjson(run_dir / "search.ndjson") if (run_dir / "search.ndjson").exists() else []
         if not (run_dir / "config.yaml").exists() or not rows:
             print(f"export-step FAILED: {run_dir} has no config.yaml / search.ndjson")
@@ -1478,9 +1479,29 @@ def _cmd_export_step(args) -> int:
     ms = mesh_spec(args.mode, cfg)
     bad = 0
     for tag, h, fam, params, J in picks:
-        out = out_dir / f"{cfg.name}_{tag}_{h}.step"
+        name = f"{cfg.name}_{tag}_{h}"
+        out = out_dir / f"{name}.step"
+        design = Design(fam, dict(params))
         try:
-            path, info = export_step(Design(fam, dict(params)), ms, cfg, out)
+            if is_grid_design(design):
+                # A point-grid horn has no formula geometry; export the generator's own
+                # point grid as a printable solid (mesh/export_solid.py).  The formula
+                # path below is untouched and still owns every non-GRID design.
+                mesh_path = (run_dir / "designs" / h / "mesh.msh"
+                             if run_dir is not None else None)
+                rep = export_grid_design(
+                    design, cfg, out_dir, stem=name, wall_mm=args.wall_mm,
+                    bed_mm=args.bed_mm, mesh_path=mesh_path)
+                dev = rep.get("deviation") or {}
+                p95 = dev.get("p95_mm")
+                vmax = dev.get("max_mm")
+                dtxt = ("dev n/a" if p95 is None else
+                        f"dev p95 {p95:.3f}/max {vmax:.3f} mm")
+                print(f"  {tag:6s} {h}  grid  volume {rep['volume_mm3'] / 1e6:.2f} L  "
+                      f"min wall {rep['min_wall_mm']:.2f} mm  {dtxt}  "
+                      f"{len(rep['sections'])} sections  {rep['paths']['step']}")
+                continue
+            path, info = export_step(design, ms, cfg, out)
         except Exception as exc:  # noqa: BLE001 - report per design, keep going
             bad += 1
             print(f"  {tag:6s} {h}  FAILED: {type(exc).__name__}: {str(exc).splitlines()[0][:80]}")
@@ -1746,6 +1767,12 @@ def build_parser() -> argparse.ArgumentParser:
     xs.add_argument("--mode", choices=("screen", "verify", "final", "finalist"), default="screen",
                     help="fidelity tier used for the mesh (default screen; finalist = the "
                          "config-resolved wide tier)")
+    xs.add_argument("--wall-mm", type=float, default=None,
+                    help="GRID horns: outer wall thickness in mm (default: the design's wall); "
+                         "regenerates only the outer shell, the inner surface never moves")
+    xs.add_argument("--bed-mm", type=float, default=250.0,
+                    help="GRID horns: print-bed size in mm for glued sections (default 250; "
+                         "0 disables sectioning)")
     xs.add_argument("--out", help="output directory (default <run>/step or step/<config name>)")
     sg = sub.add_parser("surrogate", parents=[common], help="phase 2 stage A: train / propose / round")
     sg.add_argument("action", choices=("train", "propose", "round"))

@@ -303,3 +303,5 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - Tests (hermetic, no solver/GPU): `tests/system/test_gui_hw_assembly.py`, `test_gui_hw_calibration.py`, `test_gui_hw_study.py`, `test_calibration_scenarios.py`, `test_crossover_metrics.py`. **CURRENT**
 
 [Small verified defects](evidence/small_defects_2026-12-08/README.md) - 2026-12-09: five confirmed defects fixed with one test each (evidence identity, opt-in lq model refusing penalty rows, on-axis notch guard, required vs achieved clearance, BOM handling); default CMA unchanged; packages pinned before the BOM fix refuse as "execution code changed". **CURRENT**.
+
+[Printable favourite horns](evidence/printable_horns_2026-12-08/README.md) - 2026-12-09: all 11 favourites plus the 500 mm home horn export as buildable STEP/STL (valid, watertight, open throat, flange, bed-sized sections; inner surface p95 <= 0.028 mm vs the solved mesh); `mesh/export_solid.py`, `export-step` grid branch; 124 STL committed, STEP B-reps regenerate in about two minutes. **CURRENT**.

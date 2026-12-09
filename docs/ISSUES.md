@@ -2,6 +2,12 @@
 
 ## 2026-12-09
 
+- DONE (branch `build-lane-2026-12-08`): 10 of 11 favourites were unprintable; all 12 targets now
+  export as valid watertight solids with open throats, flanges where a driver is chosen, and
+  bed-sized sections (inner surface p95 <= 0.028 mm from the solved mesh).
+- OPEN: which 2-inch driver the FAV-002/004/005 and HOME500 no-hole plates should be drilled for.
+- OPEN: a printed horn's acoustic result is not claimed to match the simulation; no print-and-measure
+  check has been done.
 - DONE (branch `build-lane-2026-12-08`): five small defects confirmed and fixed with tests
   (evidence identity, lq-refusal model, on-axis notch guard, required vs achieved clearance, BOMs).
 - OPEN: study packages pinned before that commit now refuse ("execution code changed") because
