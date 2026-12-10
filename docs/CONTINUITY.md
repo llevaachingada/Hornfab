@@ -15,8 +15,12 @@
   arm and its parent are one training task. A different brief or different bounds still refuses,
   with a test. Owner should be aware; this is the line to revert if start points must be separate.
 - **Tests:** new `tests/test_studies_v11_bayes_admission.py` 6 passed; focused registry/package
-  set 72 passed, 5 skipped; v4/v7 set 20 passed, 6 skipped; launchpad subset 16 passed. The local
-  venv has no `gpytorch`, so the engine-present branch is proved by CI, not here.
+  set 72 passed, 5 skipped; v4/v7 set 20 passed, 6 skipped; launchpad subset 16 passed.
+- **CI reconcile:** the first push (`c655b5fc`) failed only the two proposal-status assertions
+  because the CI venv has the pinned `gpytorch`: the same real gate returns status `unavailable` /
+  `legal_pool_required` there, not `capability_missing`. The tests now accept either typed status
+  and assert its reason; no assertion was widened to accept a proposal. Re-checked locally
+  (engine-absent): 6 passed in 81.63 s.
 - **Evidence:** [bayes_admission_2026-12-09](evidence/bayes_admission_2026-12-09/README.md).
 - **Still open:** package/dry run for every v11 size5 task (needs `bo/` closed-surface work); three
   eligible tasks remain unregistered (two `fav008_roll_v2_size5_*` without a size5 brief file, and

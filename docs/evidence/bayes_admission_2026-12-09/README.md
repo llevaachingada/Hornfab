@@ -93,6 +93,8 @@ invocations.
 - Three further eligible tasks are not registered: two `fav008_roll_v2_size5_*` (no size5 brief file
   exists) and `favl_pm5_size` (its `osse_rollback` rows cannot be re-encoded by
   `bo.data.build_native_training_set` after a restart).
-- CI installs the pinned `gpytorch`; the local venv does not, so the engine-present branch of the
-  proposal test is only proved by CI, not here.
+- CI installs the pinned `gpytorch` and proved the engine-present branch: the same pool gate returns
+  `unavailable` / `legal_pool_required` there, not `capability_missing`. The tests accept both typed
+  statuses and assert the reason; the first CI run on `c655b5fc` failed only those two assertions.
+  Locally (engine-absent) the file is 6 passed in 81.63 s after the fix.
 - No real solve, no GPU, no dry-run launch; nothing here says Bayesian beats CMA.

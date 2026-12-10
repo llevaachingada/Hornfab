@@ -215,11 +215,15 @@ def test_two_v11_families_pass_admission_cohort_and_the_study_chain(tmp_path):
             assert capability["engine_reason"] == "capability_missing"
         proposal = builders.build_proposal(handle["service"], handle["sid"], root=root,
                                            spec=handle["spec"], policy="scalar")
-        assert proposal["status"] in {"ok", "capability_missing", "pool_exhausted"}
+        # Engine-present (CI) returns the typed pool refusal as ``unavailable``; engine-absent
+        # returns ``capability_missing``. Both are the same real gate, never a proposal.
+        assert proposal["status"] in {"ok", "capability_missing", "pool_exhausted", "unavailable"}
         if proposal["status"] == "capability_missing":
             assert proposal["reason"] in {"capability_missing", "legal_pool_required"}
         elif proposal["status"] == "pool_exhausted":
             assert proposal["reason"] == "pool_exhausted"
+        elif proposal["status"] == "unavailable":
+            assert proposal["reason"] in {"legal_pool_required", "pool_exhausted"}
     assert len(families) == 2
 
 
@@ -238,7 +242,9 @@ def test_v11_package_is_blocked_by_the_real_candidate_pool_gate(tmp_path):
         builders._load_pool(None, {}, task["config"], root=root, seed=0)
     proposal = builders.build_proposal(handle["service"], handle["sid"], root=root,
                                        spec=handle["spec"], policy="scalar")
-    assert proposal["status"] in {"capability_missing", "pool_exhausted"}
+    assert proposal["status"] in {"capability_missing", "pool_exhausted", "unavailable"}
+    if proposal["status"] == "unavailable":
+        assert proposal["reason"] in {"legal_pool_required", "pool_exhausted"}
     with pytest.raises(Unavailable, match="proposal artifact is"):
         prepare_run_package(handle["service"], handle["sid"], lane="cpu",
                             deadline="2099-01-01T00:00:00Z", idempotency_key="blocked")
