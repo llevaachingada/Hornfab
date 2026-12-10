@@ -13,6 +13,7 @@ import json
 import logging
 import mimetypes
 import os
+import sqlite3
 import threading
 import traceback
 import webbrowser
@@ -89,21 +90,27 @@ class App:
         # does not pay the load while competing with other startup requests. Read-only; a missing
         # snapshot is simply skipped (the page shows its own "build it" state).
         def _warm_explorer(root=self.root):
+            # The live index does not depend on a published generation: start it first so a
+            # checkout with live rows but no sealed snapshot still has a live view.
+            try:
+                from ..explorer import live as _EXLIVE
+                # Live index: one detached indexer process (below normal priority) keeps the
+                # derived database fresh; this process only reads it and materialises one view
+                # per revision.
+                if "PYTEST_CURRENT_TEST" not in os.environ:
+                    _EXLIVE.spawn_indexer(root)
+                self._live_view = _EXLIVE.LiveView(root).start()
+                self._live_view.refresh()
+            except Exception:  # noqa: BLE001 - warming is an optimisation, never a startup failure
+                pass
             try:
                 from ..explorer import query as _EXQ
-                from ..explorer import live as _EXLIVE
                 _EXQ.load_snapshot(root)
                 # the launchpad's first draft otherwise imports the generator stack (scipy) under load
                 from ..explorer import launchpad as _EXL  # noqa: F401
                 from .. import config as _cfg  # noqa: F401
                 from ..design import generators as _gen, space as _space  # noqa: F401
                 from ..search import campaign_size_policy as _sp  # noqa: F401
-                # Live index: one detached indexer process (below normal priority) keeps the derived
-                # database fresh; this process only reads it and materialises one view per revision.
-                if "PYTEST_CURRENT_TEST" not in os.environ:
-                    _EXLIVE.spawn_indexer(root)
-                self._live_view = _EXLIVE.LiveView(root).start()
-                self._live_view.refresh()
             except Exception:  # noqa: BLE001 - warming is an optimisation, never a startup failure
                 pass
         threading.Thread(target=_warm_explorer, name="explorer-warm", daemon=True).start()
@@ -329,7 +336,13 @@ class App:
                 if not EXLIVE.available(self.root):
                     return {"available": False, "reason": "no live index yet",
                             "indexer_running": False}
-                idx = EXLIVE.LiveIndex(self.root).open(writable=False)
+                try:
+                    idx = EXLIVE.LiveIndex(self.root).open(writable=False)
+                except (sqlite3.Error, EXLIVE.LiveIndexError) as exc:
+                    # A crashed or half-written database must degrade to the published
+                    # generation, not blank the page: report it and let the indexer rebuild.
+                    return {"available": False, "reason": f"live index unreadable: {exc}",
+                            "indexer_running": False}
                 try:
                     st = idx.status(since_revision=_q_int(q, "since", -1) if _q_str(q, "since", "") else None)
                 finally:

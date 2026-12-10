@@ -754,6 +754,7 @@ class LiveIndex:
             "last_full_sweep_utc": self._get_meta("last_full_sweep_utc"),
             "sealed_generation": self._get_meta("sealed_generation"),
             "sealed_utc": self._get_meta("sealed_utc"),
+            "sealed_revision": self._get_meta("sealed_revision"),
             "folder_total": acc["total"], "counts": acc["counts"], "reasons": acc["reasons"],
         }
         if since_revision is not None:
@@ -824,8 +825,9 @@ class LiveView:
         self.db_path = db_path
         self.refresh_every = refresh_every
         self._lock = threading.Lock()
-        self._snap = None
-        self._rev: int | None = None
+        # One attribute, not two: a reader must never observe a new snapshot beside the old
+        # revision (or the reverse). ``_view`` is the whole published pair.
+        self._view: tuple[object, int] | None = None
         self._error: str | None = None
         self._thread: threading.Thread | None = None
         self._stop = threading.Event()
@@ -833,7 +835,8 @@ class LiveView:
 
     def current(self):
         """(snapshot, revision) or (None, None) before the first materialisation."""
-        return self._snap, self._rev
+        view = self._view
+        return view if view is not None else (None, None)
 
     def error(self):
         return self._error
@@ -848,10 +851,11 @@ class LiveView:
             rev = revision(self.root, out_dir=self.out_dir, db_path=self.db_path)
             if rev is None:
                 return False
-            if rev == self._rev and self._snap is not None:
+            view = self._view
+            if view is not None and rev == view[1]:
                 return False
             snap = snapshot(self.root, out_dir=self.out_dir, db_path=self.db_path)
-            self._snap, self._rev = snap, rev
+            self._view = (snap, rev)
             self._error = None
             return True
         except Exception as exc:  # noqa: BLE001 - a failed refresh keeps the last good view

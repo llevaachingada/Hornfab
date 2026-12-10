@@ -5,8 +5,12 @@ builder's own snapshot tests live in ``test_explorer.py``.
 """
 from __future__ import annotations
 
+import contextlib
 import json
+import socket
 import sqlite3
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -294,3 +298,203 @@ def test_deep_sweep_notices_an_in_place_metrics_change(tmp_path):
         rep = idx.sweep(level="full")
         assert idx.con.execute(q).fetchone()[0] != first
         assert rep["changed"] == 1
+
+
+# ------------------------------------------------------------------ hardening (2026-12-09)
+# The plan's hardening list: the live route over HTTP (ready, deferred, crashed/index-less), a
+# single-flight LiveView that never publishes half a view, seal() through the published reader and
+# the DI companion index, and schema/logic migration on a populated database.
+
+
+def _get(url):
+    import urllib.error
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=30) as resp:
+            return resp.status, json.loads(resp.read() or b"null")
+    except urllib.error.HTTPError as exc:
+        return exc.code, json.loads(exc.read() or b"null")
+
+
+@contextlib.contextmanager
+def _api(root):
+    """A real loopback GUI server: the Explorer live route is exercised over HTTP, not mocked."""
+    from http.server import ThreadingHTTPServer
+
+    from hornlab_search.gui.server import App, make_handler
+
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    app = App(root)
+    httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app, port))
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{port}", app
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+        if app._live_view is not None:
+            app._live_view.stop()
+
+
+def test_live_route_covers_ready_deferred_and_crashed_index(tmp_path):
+    root = tmp_path / "repo"
+    _tier(root, "t1", _rows_for(["h1"]))
+    _design(root, "t1", "h1")
+    # The server reads the default runs/explorer/live.db, not a private test path.
+    with _open(root, root / "runs" / "explorer") as idx:
+        idx.sweep(level="full")
+        rev = idx.revision()
+
+    with _api(root) as (base, app):
+        deadline = time.time() + 30
+        while time.time() < deadline and (app._live_view is None
+                                          or app._live_view.current()[1] is None):
+            time.sleep(0.02)
+        code, body = _get(base + "/api/explorer/live")
+        assert code == 200 and body["available"] is True
+        assert body["folder_total"] == 1 and body["counts"]["scorable"] == 1
+        assert body["revision"] == rev
+        assert body["view_revision"] == rev          # the ready view announces its revision
+
+        # Deferred: the index is ready but this view has not materialised. The route must report
+        # the database truth and a null view, and a query must fall through to the published
+        # generation (here: none, so an honest 404) rather than serve an empty live result.
+        app._live_view.stop()
+        app._live_view = live.LiveView(root)
+        code, body = _get(base + "/api/explorer/live")
+        assert code == 200 and body["available"] is True
+        assert body["view_revision"] is None and body["view_error"] is None
+        assert _get(base + "/api/explorer/query?page_size=5")[0] == 404
+
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    with _api(empty) as (base, _app):
+        code, body = _get(base + "/api/explorer/live")
+        assert code == 200 and body["available"] is False
+        assert "no live index" in body["reason"]
+
+    bad = tmp_path / "bad"
+    (bad / "runs" / "explorer").mkdir(parents=True)
+    (bad / "runs" / "explorer" / "live.db").write_bytes(b"not a sqlite database")
+    with _api(bad) as (base, _app):
+        code, body = _get(base + "/api/explorer/live")
+        assert code == 200 and body["available"] is False
+        assert "unreadable" in body["reason"]
+
+
+def test_live_view_is_single_flight_and_publishes_whole(tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    _tier(root, "t1", _rows_for(["h1"]))
+    _design(root, "t1", "h1")
+    with _open(root, tmp_path) as idx:
+        idx.sweep(level="full")
+
+    view = live.LiveView(root, db_path=tmp_path / "live.db")
+    entered, gate = threading.Event(), threading.Event()
+    calls = {"n": 0}
+    real = live.snapshot
+
+    def blocking(*a, **k):
+        calls["n"] += 1
+        entered.set()
+        assert gate.wait(30)
+        return real(*a, **k)
+
+    monkeypatch.setattr(live, "snapshot", blocking)
+    results = []
+
+    def worker():
+        results.append(view.refresh())
+
+    threads = [threading.Thread(target=worker) for _ in range(8)]
+    for t in threads:
+        t.start()
+    assert entered.wait(30)
+    deadline = time.time() + 30
+    while time.time() < deadline and len(results) < 7:
+        time.sleep(0.01)
+    assert len(results) == 7, "the other refreshers must return while one materialisation is in flight"
+    assert view.current() == (None, None), "nothing is published before the snapshot is whole"
+    gate.set()
+    for t in threads:
+        t.join(30)
+    assert calls["n"] == 1, "exactly one materialisation"
+    assert results.count(True) == 1
+    snap, rev = view.current()
+    assert rev == 1 and snap.generation == f"live-{rev}" and len(snap.obs) == 1
+
+
+def test_seal_round_trip_through_the_reader_and_di_index(tmp_path):
+    from hornlab_search.design_intelligence import index_build
+    from hornlab_search.explorer import query
+
+    root = tmp_path / "repo"
+    _tier(root, "t1", _rows_for(["h1"]))
+    _design(root, "t1", "h1")
+    out = root / "runs" / "explorer"
+    with _open(root, tmp_path) as idx:
+        idx.sweep(level="full")
+        man = idx.seal(ledger_dir=None, out_dir=out)
+        st = idx.status()
+        assert st["sealed_generation"] == man["generation"]
+        assert st["sealed_revision"] == str(idx.revision())
+
+    snap = query.load_snapshot(root, generation=man["generation"])
+    assert snap.generation == man["generation"] and len(snap.obs) == 1
+    di = index_build.build(root, man["generation"], workers=1)
+    assert di["generation"] == man["generation"]
+    assert di["counts"]["occurrences"] == 1
+
+    ro = live.LiveIndex(root, db_path=tmp_path / "live.db").open(writable=False)
+    try:
+        assert ro.status()["sealed_generation"] == man["generation"]
+    finally:
+        ro.close()
+
+
+def test_logic_bump_forces_a_full_reread_and_keeps_content(tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    _tier(root, "t1", _rows_for(["h1", "h2"]))
+    _design(root, "t1", "h1")
+    _design(root, "t1", "h2")
+    with _open(root, tmp_path) as idx:
+        idx.sweep(level="full")
+        rev = idx.revision()
+    before = _content(tmp_path / "live.db")
+
+    monkeypatch.setattr(live, "LIVE_LOGIC", live.LIVE_LOGIC + ";test-bump")
+    with _open(root, tmp_path) as idx:
+        rep = idx.sweep(level="folders")
+        assert rep["changed"] == 2                  # every row was re-read under the new rule
+        assert rep["revision"] == rev               # same content: no new revision
+        assert idx._get_meta("logic") == live.LIVE_LOGIC
+    assert _content(tmp_path / "live.db") == before
+
+
+def test_schema_adds_missing_columns_on_a_populated_db(tmp_path):
+    root = tmp_path / "repo"
+    _tier(root, "t1", _rows_for(["h1"]))
+    _design(root, "t1", "h1")
+    with _open(root, tmp_path) as idx:
+        idx.sweep(level="full")
+    before = _content(tmp_path / "live.db")
+
+    con = sqlite3.connect(str(tmp_path / "live.db"))
+    try:
+        con.execute("ALTER TABLE occurrences DROP COLUMN sig_deep")
+        con.execute("ALTER TABLE tiers DROP COLUMN designs_mtime_ns")
+        con.commit()
+    finally:
+        con.close()
+
+    with _open(root, tmp_path) as idx:
+        cols = {r[1] for r in idx.con.execute("PRAGMA table_info(occurrences)")}
+        tcols = {r[1] for r in idx.con.execute("PRAGMA table_info(tiers)")}
+        assert "sig_deep" in cols and "designs_mtime_ns" in tcols
+        idx.sweep(level="full")
+        assert idx.accounting()["counts"]["scorable"] == 1
+    assert _content(tmp_path / "live.db") == before

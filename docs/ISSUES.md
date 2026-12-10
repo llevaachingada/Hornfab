@@ -5,9 +5,18 @@
 - DONE: Explorer card pictures, isobar maps and the run page's charts on the horn page
   (12 screenshots, 1440/390, both themes; renderer median 8-10 ms).
 - DONE: live strip ("up to date", "N new horns", "N revisions behind") fed by `/api/explorer/live`.
+- DONE (2026-12-09): live-index hardening — `/api/explorer/live` HTTP tests (ready, deferred,
+  index-less, crashed DB), `LiveView` single-flight and whole-pair publish, `seal()` → published
+  reader → DI companion-index round trip, logic-bump re-read and schema-column migration. 179-test
+  Explorer verification set green.
+  Evidence: [explorer_live_2026-12-08/HARDENING_2026-12-09](evidence/explorer_live_2026-12-08/HARDENING_2026-12-09.md).
+- FIXED: the CI-only `tests/test_targets.py` failure — `examples/explorer_goals.yaml` is a goals list
+  (`hornfab-explorer-goals-v1`), not a brief; it is excluded from the brief round-trip
+  parametrization beside `protected_lanes.yaml` / `score_identities.yaml`.
 - IN PROGRESS (branch `explorer-live-2026-12-08`): Explorer still reads a manual snapshot. A
   derived live SQLite index now follows every solve and accounts for every folder; per-goal scoring
-  in the index remains.
+  in the index remains (WP3; the first full scoring run needs the owner's go-ahead and an idle
+  queue).
 - DONE: successor orchestrator handoff written, indexed and linked from the build-lane handback.
 - OPEN: successor orchestrator handoff (heads are the verified work commits; later commits are handoff text) at `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` carries
   the finish/expand/harden plan and the owner decisions; WP3/WP4/WP5/WP6 are not started.

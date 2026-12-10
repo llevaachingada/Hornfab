@@ -1,5 +1,30 @@
 # CONTINUITY
 
+## 2026-12-09 (evening) - Explorer live-index hardening; the CI-only goals-file failure fixed
+
+- **Status:** branch `explorer-live-2026-12-08`, worktree `hornfab-explorer`; 179-test Explorer
+  verification set green (174 before + 5 new) and `tests/test_targets.py` 49 passed after the fix.
+  No GPU; the reseed night held the GPU lock throughout, so no full-archive sweep was run here.
+- **Full offline suite (local):** 7247 passed, 58 failed, 91 skipped, 4 errors in 490.84 s. Every
+  failure is the known environment-only missing-`gpytorch` BoTorch set (`capability_missing`); CI on
+  the previous head failed only the goals-file test below, and no file touched by this pass is in
+  the failure list. Nothing was installed to change the result.
+- `LiveView` now publishes `(snapshot, revision)` as one attribute, so a reader cannot pair a new
+  snapshot with an old revision. `status()` adds the recorded `sealed_revision`.
+- `/api/explorer/live` degrades on an unreadable or crashed database (`available: false` with the
+  reason) instead of returning a 500, and the GUI warm-up starts the live index/view before the
+  published generation, so a checkout with live rows but no sealed snapshot still has a live view.
+- New tests: HTTP route (ready/deferred/index-less/crashed), LiveView single-flight and whole
+  publish, `seal()` -> published reader -> DI companion index, a `LIVE_LOGIC` bump re-read, and a
+  schema-column migration on a populated DB. Evidence:
+  [HARDENING_2026-12-09](evidence/explorer_live_2026-12-08/HARDENING_2026-12-09.md).
+- **CI reconciled:** the previous head failed only
+  `test_from_dict_round_trips_example_targets[explorer_goals.yaml]` with `KeyError: 'target'`;
+  `examples/explorer_goals.yaml` is a goals list (`hornfab-explorer-goals-v1`), not a brief, and is
+  now excluded from that parametrization beside the other non-brief examples YAMLs.
+- **Not done:** WP3 per-goal J (needs the owner's go-ahead and an idle queue), WP4/WP5/WP6; no
+  real-archive perf re-measure; no merge.
+
 ## 2026-12-09 - Successor orchestrator handoff written (branch `explorer-live-2026-12-08`)
 
 - **`docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md`** carries the next session: reading order,
