@@ -2,6 +2,8 @@
 
 ## Current backlog (2026-12-08). Start here
 
+**First: the [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md)** (live Explorer, printable horns, cleanup). The table below is the longer list.
+
 Setup and status: [collaborator handoff](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md). Everything below this section is
 older and kept for background.
 

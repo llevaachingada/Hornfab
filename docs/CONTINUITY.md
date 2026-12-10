@@ -1,5 +1,45 @@
 # CONTINUITY
 
+## 2026-12-10 (later) - evidence and research artifacts committed for handoff
+
+- Added the waveguide RFC, the integrated Opus Rev2 dossier/plan/WP7a/oracle, the archive scoring
+  audit, the AudioHorn follow-on, the Home extension/next/integrated evidence, the reseed
+  logs/configs and the 2-inch brief. Docs/evidence/examples only; no runtime code change.
+- Queue at commit: the audiohorn follow-on (`long_roll24`) is live; these files are a snapshot.
+- Branch state: canonical `0d1e30f6` plus this docs commit; Explorer and the build lane carry the
+  W0-W3/WP7a implementation slices. Merge/reconciliation is the next step.
+
+## 2026-12-10 - infrastructure regression adjudication: P0 revert, capability lanes, provenance
+
+- **P0 generator identity (actual regression, reverted).** `23ccca8b` changed the report-only `_cross_row_min_distance` in `design/generators/grid.py`, which is hashed by `cd_backbone_rows_family.implementation_digest()`; the `rows_bb_v1` digest moved `3c0e0079…` → `e339ec0a…` and 32 saved designs carrying `3c0e…` were no longer accepted. `grid.py` was restored from `a0d75877`; the digest is again `3c0e…` and accepted. Inventory: 1117 `rows_bb_v1` designs — 871 `3ce85c…` + 14 `344c386e…` (parity-backed), 32 `3c0e…` (restored), 200 `d6fb8c…` (pre-existing `beak_v1` parent-rows gap, not from this pass). No fingerprint was whitelisted and no provenance check weakened. Re-applying the optimisation requires `tools/geometry/rows_bb_replay_parity.py --write-allowlist` on an idle queue.
+- **D1 interpreter architecture (no install).** Production `.venv` unchanged. Sanctioned `bayes-venv`: numpy 2.5.4, scipy 1.18.1, torch 2.14.1+cpu, botorch 0.18.1, gpytorch 1.15.2, cma 4.5.0; no numba/ribs. Production has numba 0.68.0, llvmlite 0.50.0, ribs 0.12.0. The default dry-run would add numba 0.68.1; the production-matching pin is numba 0.68.0. Pinned additive wheel set + SHA-256, pre/post inventories, backend/thread capture and rollback (no-op, nothing installed) are recorded in `docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`; artifacts under `runs/junit/`. No third environment, no backend change, no optimizer switch.
+- **D2 capability lanes (implemented).** `tests/conftest.py::optional_capability` + `tests/test_capability_gate.py`: a reduced-capability lane skips with the capability name; `HORNLAB_REQUIRE_CAPABILITIES=1` makes a missing mandatory capability FAIL. Measured on `bayes-venv`: 5 skips/exit 0 reduced, 5 failures/exit 1 required; main `.venv` runs them.
+- **D3 scientific provenance (verified).** `tests/test_metric_policy_provenance.py` proves the 2026-11-12 evidence payloads self-verify from their own bytes, a frozen v4 policy with a stale `scalar_v8` digest still measures identically, and tampered bytes with an old wrapper hash return typed `capability_missing`. v8 no longer advertises `oa_excess_raw`; v7 and frozen v1 schema unchanged. `search/evaluate.py` differs from `HEAD~` only by its three BOM bytes.
+- **D4 integration (targeted verified; offline compared).** Production-lane complete offline suite on the reverted tree: **7410 cases, 58 failures + 4 errors = 62 bad, 40 skipped, 7308 passed, 614.2 s, exit 1**, peak RAM 100% / CPU 82% / Python WS 14.43 GB. Exact ID comparison vs `runs/junit/baseline_2026-12-01.xml`: **0 new failing IDs, 14 resolved**; all 62 remaining are the known BoTorch-capability group absent from `.venv`. Native category collected **323** tests; execution is separately authorized and queue-idle gated. Targeted set (cancel routing/GPU ownership guard, corridor caption, provenance, v8, cache audit, pin refusal, capability gate, grid/replay, QD) passed 141/141, exit 0. No active campaign was interrupted; the `home_extension` night remained live.
+- **Release posture:** verified fixes = P0 revert, D2 gate, D3 provenance, targeted D4, docs/archival. Unresolved compatibility = 200-design `d6fb8c…` gap; P0 optimisation re-application. Environment limitation = unified fully provisioned lane not installed (D1) and native not executed. Actual regression = the `23ccca8b` grid digest change, now reverted. No merge into `main`.
+
+## 2026-12-09 - integrated Opus architecture review deposited (review only)
+
+- [Revision 2 dossier and reference oracle](handoffs/acoustic_intelligence_2026-12-09/README.md) added to the working tree. Consolidates V12, Astra and system-placement research. HAL oracle self-test: seven synthetic fixtures, 12/12 intentional output mutations rejected; no production integration or new acoustic solves.
+- Owner design intent: jointly optimize relative vertical spacing and signed depth for low required acoustic alignment delay subject to mechanical/acoustic feasibility; protect through production-path regression and CI. WP7a is a review assignment, not approval to edit active runtime or dispatch jobs.
+
+## 2026-12-09 - test-infra button-up: BOM, v8 diagnostic, cancel route, grid memory, interpreter decision
+
+- Closed the remaining December 2 infra items against the newer HEAD (`a0d75877`), not the stale handoff. Four focused lanes, CPU-only with the five thread caps while the GPU reseed night was live. No full suite was launched: the night holds the lane, so the last integrated run (`runs/junit/integrated_2026-12-02.xml`) plus focused coverage is the evidence; re-run the integrated suite before a merge claim.
+- **BOM (fixed):** `hornlab_search/search/evaluate.py` lost only its 3 BOM bytes (`old[3:] == new`), unblocking `git_gate` and the AST-based cache audit. **v8 diagnostic (fixed):** `oa_excess_raw` is no longer declared by v8 (v8 has no H12 knob; it was always `NAN_TERM_FILL`); v8 stays unregistered, v7 unchanged, and the weighted/no-load/default invariants are asserted. **Pin refusal (clarified, not relaxed):** the real-package error now names the offending library and the `[crosscheck]`/explicit-pins remedy; `_HEX40 or _HEX64` acceptance is unchanged.
+- **Solve-design cancel (wired):** `StudySolveDesignJobs.cancel()` was already ledger-only; the server now routes a bare `job_id` through `owns_job`, refuses an id present in both ledgers with 409, keeps CPU cancel (ownership + confirmed-child terminate) unchanged, and never signals a solve child. 32 focused tests pass.
+- **Grid memory (fixed):** `_cross_row_min_distance` is now blockwise and bit-identical; N=6664 temporary drops 1065.8 MB → 23.0 MB, sampled peak RSS 1799.7 MB → 69.5 MB, median wall 1.55 s → 0.85 s. 162 grid tests pass.
+- **QD portability:** `tests/test_rolled_family_workers.py` now uses the repo-standard `pytest.importorskip("ribs")` on the QD branches only; `bayes-venv` exits 0 with 5 skips, main `.venv` still runs them. The plain CMA branch remains ungated.
+- **Interpreter decision (owner action):** `ribs==0.12.0` dry-run inside `bayes-venv` is additive only (no numpy/scipy/torch change; numba 0.68 supports Python 3.12/NumPy 2.5). Recommended: `pip install ribs==0.12.0` in that venv, or a `.[bayes,qd,dev]` validation env. No dependency was installed in this pass. Full record: `docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`.
+- Note for provenance: `scalar_v8.py` is hashed into `bo.metrics.freeze_metric_policy` code identity, so **future** frozen policies get a new `code_sha256`; old payloads still self-verify and mixed cohorts refuse. No historical row was rewritten.
+
+## 2026-12-08 (night) - Home reseed after the running audit
+
+- **Status:** existing audit night remains active. A detached controller is waiting for its runner to finish. The reseed uses the 80 × 50° strict-constancy brief with equal H/V weight and a 2-inch sibling. See [reseed evidence](evidence/reseed_2026-12-08/README.md) and [current state](ACTIVE_STATE.md).
+- Audited 755 run folders. 644 configs had no active constancy. Replayed 85 of 98 selected Explorer responses completely under a matching driver brief.
+- Eight CMA configurations across six families passed policy and screen/verify mesh checks. The 21-job plan includes conditional TuRBO with 100 unique rows from one new CMA task, and finer-grid verification of the three best screen designs per family.
+- Reviewed rollover, mouth, RX/ATH throat and X-section research. Compatible, single-mechanism trials are staged in the [geometry follow-on](evidence/reseed_2026-12-08/GEOMETRY_FOLLOW_ON.md).
+
 ## 2026-12-08 (night) - Full-range horn + woofer library, optimizer audit, DI knob effects
 
 - **Running:** detached night `audit_library_2026-12-08`, started 19:37, about 13-14 h. 4x DI steps (done), 22 full-range
@@ -16,7 +56,22 @@
   in nearly converged ones.
 - **Fixed:** a `SCREEN_ONLY` crossover row can no longer be named winner; dataset manifests label v9-v11; BOMs removed from
   16 test and tool files.
-- **Explorer:** a senior audit is under way. Owner requirement: live, over the full library of solves.
+- **Explorer:** audit done, [plan written](plan/EXPLORER_ALIGNMENT_PLAN_2026-12-08.md). Its default questions and a stale ledger
+  hide the good horns. Owner requirement: live, over the full library. Scoring the full library was paused until the owner
+  allowed it at about 21:00.
+- **Home goal corrected by the owner:** [read this before ranking or scoring](evidence/home_goal_2026-12-08/README.md). Steadiness first, then
+  angle within 5 degrees; H and V equal; 500 mm wide at most; V below the knee follows the woofer.
+- **Explorer now opens on that goal:** sort `home_fit_deg` (H wobble + V wobble + any miss outside the window), `one_per=kind` folds near-copies,
+  cards show angle and wobble. Not yet live: it still reads the snapshot.
+- **21:45:** benchmark `invalid_envelope` rows are expected (random oversize shapes, no solve). Its shared cache is now on. Added two 100-solve
+  FAV-008 searches for the home goal. New brief `examples/briefs/home_two_way_2026-12-08/`: steadiness ratio 6, because the scorer refuses 8 or more.
+- **21:55:** the benchmark still used the old 60-90 corridor. All later searches in the night now use the home brief (FAV-008 and Crowe-X; results in
+  `runs/optimizer_benchmark_home_goal_2026-12-08`). Run-page beamwidth charts show angle and wobble and flag old-rule briefs.
+  Next campaign: [reseed handoff](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md).
+- **Owner rule enforced:** new corridor searches without `objective.constancy` are refused (`require_constant_angle`); rule added to `AGENTS.md`.
+- **Handoff:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) covers the Explorer and build lane plans. The owner allowed the
+  full-library scoring job; the job, the Explorer plan revision and the new card pictures and charts were stopped for usage limits and are in the handoff.
+- **Parallel build lane:** [plan for a separate session](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), in its own worktrees, including repository cleanup. Not started.
 
 ## 2026-12-08 (evening) - Bayesian horn-page path repaired, 12-inch woofer model, portability
 

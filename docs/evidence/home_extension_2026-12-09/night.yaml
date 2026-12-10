@@ -1,0 +1,48 @@
+night: home_extension_2026-12-09
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.5
+jobs:
+- id: cma_dimple
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/dimple.yaml
+  mode: screen
+  budget: 300
+  timeout_s: 14800
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_xwaist
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/xwaist.yaml
+  mode: screen
+  budget: 300
+  timeout_s: 13400
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_roll
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/roll.yaml
+  mode: screen
+  budget: 200
+  timeout_s: 11500
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_apex
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/apex.yaml
+  mode: screen
+  budget: 250
+  timeout_s: 7900
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_beak
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/beak.yaml
+  mode: screen
+  budget: 300
+  timeout_s: 6400
+  env:
+    HORNLAB_GPU_LOCK: refuse

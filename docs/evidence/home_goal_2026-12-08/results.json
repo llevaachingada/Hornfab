@@ -1,0 +1,479 @@
+{
+ "scorer": {
+  "V constant 50": {
+   "steadiness_J": 0.0,
+   "coverage_J": 0.0
+  },
+  "V constant 46": {
+   "steadiness_J": 0.0,
+   "coverage_J": 0.0
+  },
+  "V random 45-55": {
+   "steadiness_J": 0.166,
+   "coverage_J": 0.0
+  },
+  "V jumps 45/55": {
+   "steadiness_J": 0.5,
+   "coverage_J": 0.0
+  },
+  "H random 75-85": {
+   "steadiness_J": 0.327,
+   "coverage_J": 0.0
+  },
+  "H jumps 75/85": {
+   "steadiness_J": 1.0,
+   "coverage_J": 0.0
+  }
+ },
+ "library": {
+  "with_band_and_size": 33760,
+  "width_500_or_less": 18185,
+  "width<=500, wobble<=2 deg": {
+   "H only": 0,
+   "H and V above 1000 Hz": 0,
+   "H and V above 1250 Hz": 0,
+   "H and V above 1600 Hz": 0,
+   "H and V above 2000 Hz": 0
+  },
+  "width<=500, wobble<=3 deg": {
+   "H only": 41,
+   "H and V above 1000 Hz": 0,
+   "H and V above 1250 Hz": 0,
+   "H and V above 1600 Hz": 0,
+   "H and V above 2000 Hz": 0
+  },
+  "width<=500, wobble<=4 deg": {
+   "H only": 287,
+   "H and V above 1000 Hz": 0,
+   "H and V above 1250 Hz": 2,
+   "H and V above 1600 Hz": 22,
+   "H and V above 2000 Hz": 49
+  },
+  "width<=600, wobble<=2 deg": {
+   "H only": 24,
+   "H and V above 1000 Hz": 0,
+   "H and V above 1250 Hz": 0,
+   "H and V above 1600 Hz": 0,
+   "H and V above 2000 Hz": 1
+  },
+  "width<=600, wobble<=3 deg": {
+   "H only": 176,
+   "H and V above 1000 Hz": 0,
+   "H and V above 1250 Hz": 24,
+   "H and V above 1600 Hz": 27,
+   "H and V above 2000 Hz": 32
+  },
+  "width<=600, wobble<=4 deg": {
+   "H only": 760,
+   "H and V above 1000 Hz": 82,
+   "H and V above 1250 Hz": 167,
+   "H and V above 1600 Hz": 188,
+   "H and V above 2000 Hz": 230
+  }
+ },
+ "best_500mm_one_per_run": [
+  {
+   "design": "48a606bb82e8",
+   "family": "FREEFORM",
+   "size_mm": [
+    400,
+    330,
+    251
+   ],
+   "H": "76 +-3.6",
+   "V_above_1600": "54 +-2.8",
+   "V_at_900": 108,
+   "load_800_1100": 0.55,
+   "miss": 6.4,
+   "run": "runs/20261203T041103Z-screen-c874b4"
+  },
+  {
+   "design": "9df2eed7d038",
+   "family": "FREEFORM",
+   "size_mm": [
+    500,
+    390,
+    292
+   ],
+   "H": "82 +-2.7",
+   "V_above_1600": "53 +-3.8",
+   "V_at_900": 92,
+   "load_800_1100": 0.47,
+   "miss": 6.6,
+   "run": "runs/20261203T043221Z-screen-7d4f19"
+  },
+  {
+   "design": "a28ca5519000",
+   "family": "FREEFORM",
+   "size_mm": [
+    400,
+    330,
+    253
+   ],
+   "H": "76 +-3.8",
+   "V_above_1600": "54 +-2.9",
+   "V_at_900": 107,
+   "load_800_1100": 0.57,
+   "miss": 6.7,
+   "run": "runs/20261203T021314Z-screen-9f0467"
+  },
+  {
+   "design": "c428ea5e7e6a",
+   "family": "FREEFORM",
+   "size_mm": [
+    500,
+    390,
+    282
+   ],
+   "H": "79 +-3.1",
+   "V_above_1600": "55 +-3.6",
+   "V_at_900": 91,
+   "load_800_1100": 0.52,
+   "miss": 6.7,
+   "run": "runs/20261203T023110Z-screen-a1df06"
+  },
+  {
+   "design": "93bb1523c4e8",
+   "family": "FREEFORM",
+   "size_mm": [
+    500,
+    390,
+    282
+   ],
+   "H": "79 +-3.1",
+   "V_above_1600": "55 +-3.6",
+   "V_at_900": 91,
+   "load_800_1100": 0.52,
+   "miss": 6.7,
+   "run": "runs/20261203T014617Z-screen-474295"
+  },
+  {
+   "design": "93bb1523c4e8",
+   "family": "FREEFORM",
+   "size_mm": [
+    500,
+    390,
+    282
+   ],
+   "H": "79 +-3.1",
+   "V_above_1600": "55 +-3.6",
+   "V_at_900": 91,
+   "load_800_1100": 0.52,
+   "miss": 6.7,
+   "run": "runs/20261130T131616Z-screen-333db9"
+  },
+  {
+   "design": "770578deb98f",
+   "family": "FREEFORM",
+   "size_mm": [
+    360,
+    337,
+    258
+   ],
+   "H": "77 +-4.0",
+   "V_above_1600": "53 +-2.8",
+   "V_at_900": 110,
+   "load_800_1100": 0.5,
+   "miss": 6.8,
+   "run": "runs/20261201T061614Z-screen-b6d293"
+  },
+  {
+   "design": "6bb9fa649900",
+   "family": "FREEFORM",
+   "size_mm": [
+    371,
+    344,
+    256
+   ],
+   "H": "75 +-3.9",
+   "V_above_1600": "54 +-2.9",
+   "V_at_900": 106,
+   "load_800_1100": 0.56,
+   "miss": 6.8,
+   "run": "runs/20261201T070202Z-screen-8ff202"
+  },
+  {
+   "design": "2da0cbb3b279",
+   "family": "FREEFORM",
+   "size_mm": [
+    385,
+    330,
+    251
+   ],
+   "H": "75 +-4.2",
+   "V_above_1600": "54 +-2.8",
+   "V_at_900": 108,
+   "load_800_1100": 0.56,
+   "miss": 7.0,
+   "run": "runs/20261203T021227Z-screen-9988cf"
+  },
+  {
+   "design": "521ba24f0c73",
+   "family": "FREEFORM",
+   "size_mm": [
+    500,
+    390,
+    289
+   ],
+   "H": "80 +-2.9",
+   "V_above_1600": "56 +-3.3",
+   "V_at_900": 89,
+   "load_800_1100": 0.78,
+   "miss": 7.3,
+   "run": "runs/20261203T051114Z-screen-b0be29"
+  },
+  {
+   "design": "d1736a842784",
+   "family": "FREEFORM",
+   "size_mm": [
+    500,
+    390,
+    291
+   ],
+   "H": "77 +-3.4",
+   "V_above_1600": "56 +-3.1",
+   "V_at_900": 89,
+   "load_800_1100": 0.83,
+   "miss": 7.4,
+   "run": "runs/20261203T062058Z-screen-ceef57"
+  },
+  {
+   "design": "e429c35af866",
+   "family": "FREEFORM",
+   "size_mm": [
+    371,
+    344,
+    257
+   ],
+   "H": "75 +-4.4",
+   "V_above_1600": "53 +-2.7",
+   "V_at_900": 110,
+   "load_800_1100": 0.56,
+   "miss": 7.4,
+   "run": "runs/20261201T025310Z-screen-2cee88"
+  },
+  {
+   "design": "fe4c45e1dbcc",
+   "family": "FREEFORM",
+   "size_mm": [
+    371,
+    330,
+    250
+   ],
+   "H": "75 +-4.7",
+   "V_above_1600": "54 +-2.8",
+   "V_at_900": 110,
+   "load_800_1100": 0.54,
+   "miss": 7.5,
+   "run": "runs/20261201T065511Z-screen-89f7e9"
+  },
+  {
+   "design": "f8bc5eae7809",
+   "family": "FREEFORM",
+   "size_mm": [
+    371,
+    344,
+    255
+   ],
+   "H": "76 +-4.7",
+   "V_above_1600": "55 +-2.9",
+   "V_at_900": 109,
+   "load_800_1100": 0.53,
+   "miss": 7.5,
+   "run": "runs/20261201T022901Z-screen-ec2548"
+  },
+  {
+   "design": "3002d3c7671e",
+   "family": "FREEFORM",
+   "size_mm": [
+    371,
+    330,
+    250
+   ],
+   "H": "75 +-5.0",
+   "V_above_1600": "54 +-2.3",
+   "V_at_900": 110,
+   "load_800_1100": 0.55,
+   "miss": 7.5,
+   "run": "runs/20261201T065830Z-screen-9ba533"
+  }
+ ],
+ "favorites": [
+  {
+   "id": "FAV-001",
+   "design": "4140768780f0",
+   "family": "FREEFORM",
+   "size_mm": [
+    587,
+    450,
+    263
+   ],
+   "H": "72 +-4.2",
+   "V_above_1600": "59 +-2.9",
+   "V_at_900": 74,
+   "load_800_1100": 0.38,
+   "miss": 14.1,
+   "run": "runs/20261120T185832Z-verify-e5de4a"
+  },
+  {
+   "id": "FAV-002",
+   "design": "7d60f705c030",
+   "family": "FREEFORM",
+   "size_mm": [
+    537,
+    454,
+    250
+   ],
+   "H": "67 +-4.2",
+   "V_above_1600": "57 +-4.2",
+   "V_at_900": 83,
+   "load_800_1100": 0.7,
+   "miss": 18.6,
+   "run": "runs/20261120T225416Z-screen-bdadec"
+  },
+  {
+   "id": "FAV-003",
+   "design": "c6f0d22ff2b0",
+   "family": "FREEFORM",
+   "size_mm": [
+    493,
+    430,
+    262
+   ],
+   "H": "65 +-4.1",
+   "V_above_1600": "58 +-2.4",
+   "V_at_900": 84,
+   "load_800_1100": 0.51,
+   "miss": 19.2,
+   "run": "runs/20261120T205235Z-screen-f96805"
+  },
+  {
+   "id": "FAV-004",
+   "design": "d5667867185e",
+   "family": "FREEFORM",
+   "size_mm": [
+    492,
+    442,
+    258
+   ],
+   "H": "63 +-2.7",
+   "V_above_1600": "57 +-1.1",
+   "V_at_900": 81,
+   "load_800_1100": 0.71,
+   "miss": 18.1,
+   "run": "runs/20261121T003823Z-screen-75c147"
+  },
+  {
+   "id": "FAV-005",
+   "design": "bd66cfff0b40",
+   "family": "FREEFORM",
+   "size_mm": [
+    548,
+    455,
+    267
+   ],
+   "H": "66 +-4.3",
+   "V_above_1600": "56 +-3.9",
+   "V_at_900": 80,
+   "load_800_1100": 0.72,
+   "miss": 17.9,
+   "run": "runs/20261121T011049Z-screen-0bc5aa"
+  },
+  {
+   "id": "FAV-006",
+   "design": "aa8c16949362",
+   "family": "FREEFORM",
+   "size_mm": [
+    598,
+    413,
+    252
+   ],
+   "H": "73 +-3.9",
+   "V_above_1600": "62 +-9.9",
+   "V_at_900": 106,
+   "load_800_1100": 1.02,
+   "miss": 22.8,
+   "run": "runs/20261125T185314Z-screen-5194ae"
+  },
+  {
+   "id": "FAV-007",
+   "design": "ce14b43d58c8",
+   "family": "OSSE",
+   "size_mm": [
+    389,
+    352,
+    301
+   ],
+   "H": "59 +-3.5",
+   "V_above_1600": "54 +-1.5",
+   "V_at_900": 92,
+   "load_800_1100": 1.51,
+   "miss": 20.8,
+   "run": "runs/20261122T161653Z-screen-c963ef"
+  },
+  {
+   "id": "FAV-008",
+   "design": "6a04b927cdaa",
+   "family": "FREEFORM",
+   "size_mm": [
+    575,
+    443,
+    395
+   ],
+   "H": "76 +-5.1",
+   "V_above_1600": "50 +-3.1",
+   "V_at_900": 77,
+   "load_800_1100": 0.57,
+   "miss": 8.2,
+   "run": "runs/20261126T134417Z-screen-73885f"
+  },
+  {
+   "id": "FAV-009",
+   "design": "ade407ab4ebf",
+   "family": "FREEFORM",
+   "size_mm": [
+    449,
+    319,
+    216
+   ],
+   "H": "72 +-4.6",
+   "V_above_1600": "52 +-4.0",
+   "V_at_900": 114,
+   "load_800_1100": 0.31,
+   "miss": 12.0,
+   "run": "runs/20261126T023830Z-screen-8991b8"
+  },
+  {
+   "id": "FAV-010",
+   "design": "29362ea758c4",
+   "family": "FREEFORM",
+   "size_mm": [
+    567,
+    436,
+    416
+   ],
+   "H": "77 +-4.4",
+   "V_above_1600": "50 +-3.6",
+   "V_at_900": 79,
+   "load_800_1100": 0.54,
+   "miss": 8.0,
+   "run": "runs/20261126T115134Z-screen-2f0c92"
+  },
+  {
+   "id": "FAV-011",
+   "design": "359540d37d77",
+   "family": "FREEFORM",
+   "size_mm": [
+    371,
+    344,
+    235
+   ],
+   "H": "72 +-4.3",
+   "V_above_1600": "56 +-2.8",
+   "V_at_900": 106,
+   "load_800_1100": 0.54,
+   "miss": 11.2,
+   "run": "runs/20261201T014950Z-screen-a09307"
+  }
+ ]
+}

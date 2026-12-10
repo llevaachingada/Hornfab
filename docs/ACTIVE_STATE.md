@@ -1,5 +1,7 @@
 # ACTIVE_STATE — current pointer
 
+2026-12-09 07:15 ET · [Home extension](evidence/home_extension_2026-12-09/night.yaml) controller 36288 waits on reseed controller 39520 behind the library audit. Five strict Home CMA jobs, 15 h summed caps. [Geometry checks](evidence/home_extension_2026-12-09/geometry.png). Check live status before dispatch.
+
 **This is a pointer, not authority.** It names where current state lives and what was verified when
 it was last written. If it disagrees with the tools below, the tools win.
 
@@ -7,6 +9,14 @@ Last checked **2026-11-30** (directional block; others 2026-11-25) in the canoni
 changes. Older dated state moved to [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
 
 New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md); stock RD2 110% queue is refused until its policy is reconciled.
+
+## Now (2026-12-08, 21:00)
+
+- **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md). It wins over older briefs.
+- **Next work:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md), covering the Explorer and build lane plans.
+- **Running:** night `audit_library_2026-12-08`, until about 10:00 on Dec 9. Do not edit search, solve, objective, bo, mesh or design code here.
+- **Next GPU night:** [home 80 × 50° reseed](evidence/reseed_2026-12-08/README.md). It waits for the audit runner, then searches six families under the strict-constancy brief. The night plan includes the paired CMA replicates, conditional TuRBO and finer-grid verification.
+- Everything below is older.
 
 ## Verify first (never trust this file alone)
 

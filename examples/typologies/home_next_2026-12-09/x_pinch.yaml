@@ -1,0 +1,117 @@
+name: load_x_pinch
+family: FREEFORM
+brief_file: brief_x.yaml
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+  rows:
+    type: directional_throat_v5gd
+    parent_grid:
+      name: grid
+      rows:
+        type: osse_rollback
+      n_phi: 49
+      n_s: 96
+      wall_thickness_mm: 3.0
+      span: quarter
+    parent_knobs:
+      g_L_mm: 211.4194355223
+      g_a_h_deg: 37.2072990218
+      g_a_v_deg: 24.3198923429
+      g_k: 1.0
+      g_n: 2.4191143946
+      g_q: 0.996
+      g_r_lip_mm: 24.5011030345
+      g_s: 0.3395312652
+      g_sf_ab: 0.8555671666
+      g_sf_amt: 0.1548694675
+      g_sf_m: 4.0
+      g_sf_n1: 1.8
+      g_sf_n2: 7.0
+      g_sf_start: 0.25
+      g_wrap_deg: 142.1187480322
+    parent_id: 5e4e2c19caca
+seed_params:
+  g_dt5_depth_frac: 0.23
+  g_dt5_waist_u: 0.082
+  g_dt5_onset_frac: 0.168498
+  g_dt5_hold_u: 0.055
+  g_dt5_recovery_frac: 0.233696
+  g_dt5_crest_radius_mm: 4.265962
+  g_dt5_shoulder_deg: 35.331291
+  g_dt5_diagonal_mm: -0.7
+  g_dt5_v_relief_mm: 0.515288
+  g_dt5_crest_growth: 0.488036
+bounds:
+  g_dt5_depth_frac:
+    lo: 0.23
+    hi: 0.23
+    search: false
+  g_dt5_waist_u:
+    lo: 0.082
+    hi: 0.082
+    search: false
+  g_dt5_onset_frac:
+    lo: 0.168498
+    hi: 0.168498
+    search: false
+  g_dt5_hold_u:
+    lo: 0.055
+    hi: 0.055
+    search: false
+  g_dt5_recovery_frac:
+    lo: 0.233696
+    hi: 0.233696
+    search: false
+  g_dt5_crest_radius_mm:
+    lo: 4.265962
+    hi: 4.265962
+    search: false
+  g_dt5_shoulder_deg:
+    lo: 35.331291
+    hi: 35.331291
+    search: false
+  g_dt5_diagonal_mm:
+    lo: -0.7
+    hi: -0.7
+    search: false
+  g_dt5_v_relief_mm:
+    lo: 0.515288
+    hi: 0.515288
+    search: false
+  g_dt5_crest_growth:
+    lo: 0.488036
+    hi: 0.488036
+    search: false
+mesh:
+  epw: 8.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.1
+  seed: 1234
+  budget: 50
+  popsize: null
+  tolfun: 0.001
+  infeasible_penalty: resample_strict
+  budget_counts: valid
+  max_attempts: 300
+  error_policy: retry_same_then_stop
+description: Matched loading trial on Crowe-X 5e4e2c19caca. Separate 75 x 55 comparison.

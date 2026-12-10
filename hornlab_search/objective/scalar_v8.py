@@ -80,7 +80,6 @@ from .scalar_v2 import (_cut_arrays, _on_axis_index, _plain_mean, _v2_flat_value
                         _v2_ripple_values, _weighted_mean, freq_weight_vector)
 from .scalar_v4 import _side_weight
 from .scalar_v7 import _first_crossing_hz, _flat_cv_term, _resolve_f11_hz
-from .scalar_v7 import V7_DIAGNOSTIC_KEYS
 from .terms import NAN_TERM_FILL, PENALTY_FAILED
 
 log = logging.getLogger("hornlab_search.objective.scalar_v8")
@@ -91,8 +90,13 @@ __all__ = ["objective_v8", "v8_raw_terms", "v8_gate_refusal", "V8Params", "V8_WE
 
 #: v4/v7's weighted terms minus ``load`` (a gate in v8) plus v4's distd/diag and v7's flat_cv.
 V8_WEIGHTED_KEYS = ("cov", "rip", "di", "dislope", "flat", "distd", "diag", "flat_cv")
-#: Loading-window diagnostics, same keys as v7's C1 (shared convention, read-only extras).
-V8_DIAGNOSTIC_KEYS = V7_DIAGNOSTIC_KEYS
+#: Loading-window diagnostics: v7's C1 block MINUS ``oa_excess_raw``. ``oa_excess_raw`` is v7's
+#: opt-in H12 off-axis-excess measurement (``objective.oa_excess_tol``, commit 4db14538); v8 has
+#: no H12 knob, so :func:`v8_raw_terms` could only ever leave that key at ``NAN_TERM_FILL`` --
+#: advertising it would claim a diagnostic v8 cannot measure. Spelled out rather than derived
+#: from ``V7_DIAGNOSTIC_KEYS`` so a future v7-only diagnostic cannot leak in unmeasured;
+#: ``tests/test_objective_v8.py`` pins the exact set.
+V8_DIAGNOSTIC_KEYS = ("lfp20_hz", "lfp50_hz", "rez_min_from_fx", "f11_hz", "loaded_hi_hz")
 #: Refusal flag stored with the terms (0.0 / 1.0, so the terms dict stays float-only).
 V8_EXTRA_KEYS = V8_DIAGNOSTIC_KEYS + ("gate_failed",)
 V8_ALL_KEYS = V8_WEIGHTED_KEYS + ("penalty", "total", "n_nan", "n_in_band", "di_estimated") \

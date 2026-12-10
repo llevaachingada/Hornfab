@@ -18,14 +18,36 @@ py -3.12 -m venv .venv-bayes
 .venv-bayes\Scripts\python.exe -m pip install -e ".[bayes,dev]"
 ```
 
+For a **single interpreter that can run the full validation suite**, add the
+quality-diversity extra as well:
+
+```powershell
+.venv-bayes\Scripts\python.exe -m pip install -e ".[bayes,qd,dev]"
+```
+
+`.[qd]` pins `ribs==0.12.0`; its `numba` dependency supports Python 3.12 and
+NumPy 2.5 (`numba 0.68.1` requires `numpy<2.6`). A `pip install --dry-run
+ribs==0.12.0` inside the owner's `bayes-venv` reported only additive packages
+(`ribs`, `numba`, `llvmlite`, `pandas`, `numpy-groupies`, `array-api-compat`,
+`sortedcontainers`) with **no numpy/scipy/torch change**. Existing environments
+can therefore be completed with `pip install ribs==0.12.0` instead of a rebuild.
+Verify both extras before claiming a green suite:
+
+```powershell
+python -c "import ribs, torch, botorch, gpytorch; print('ok')"
+```
+
 To use another interpreter, set `HORNLAB_STUDY_PYTHON` to its full path.
 
 The normal GUI/CMA interpreter remains `.venv/Scripts/python.exe`. Study workers
 prefer a current interpreter containing Torch, BoTorch, GPyTorch and the mesher;
 otherwise they select `.venv-bayes` in the checkout, then the owner's `../oc-wt/bo-study/bayes-venv/Scripts/python.exe`.
-That isolated environment now contains the project's pinned HornLab dependencies.
+That isolated environment contains the project's pinned HornLab dependencies.
 Rebuild it from the canonical checkout with its interpreter and
 `-m pip install -e ".[bayes,dev]"`. Never hand-edit installed packages.
+The main `.venv` carries `qd`/`ribs` but not BoTorch; the bayes environment carries
+BoTorch but not `ribs` until the command above is run. Test reports must name which
+interpreter produced them.
 
 Installed engine (measured 2026-11-15): `torch 2.14.1+cpu`, `botorch 0.18.1`,
 `gpytorch 1.15.2`, `linear_operator 0.6.1`, `ninja 1.13.2`. The main `.venv`

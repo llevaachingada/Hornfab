@@ -12,7 +12,9 @@ under pytest's default ``prepend`` import mode because it has no ``__init__.py``
 """
 from __future__ import annotations
 
+import importlib
 import importlib.util
+import os
 from pathlib import Path
 
 import numpy as np
@@ -80,6 +82,32 @@ def requires_local_path(*paths: str):
     missing = [p for p in paths if not (Path(p) if Path(p).is_absolute() else root / p).exists()]
     return pytest.mark.skipif(bool(missing),
                               reason=f"local data not in this checkout: {missing[0] if missing else ''}")
+
+
+# ------------------------------------------------------------------ capability lanes
+# Owner rule 2026-12-09: optional-capability skips are valid ONLY in an explicitly reduced-capability
+# lane. A fully provisioned integrated validation lane sets HORNLAB_REQUIRE_CAPABILITIES=1, and a
+# missing mandatory capability (ribs, BoTorch, ...) then FAILS the gate instead of skipping.
+REQUIRE_CAPABILITIES_ENV = "HORNLAB_REQUIRE_CAPABILITIES"
+
+
+def optional_capability(module: str, *, capability: str | None = None):
+    """Import an optional capability, or fail/skip according to the lane contract.
+
+    Unset ``HORNLAB_REQUIRE_CAPABILITIES``: historical reduced-lane behaviour (skip with the
+    module name). Set to ``"1"``: a missing capability is a failed validation gate.
+    """
+    label = capability or module
+    try:
+        return importlib.import_module(module)
+    except ImportError as exc:
+        if os.environ.get(REQUIRE_CAPABILITIES_ENV) == "1":
+            pytest.fail(
+                f"required capability {label!r} is missing ({exc}); this lane is required to be "
+                f"fully provisioned. Unset {REQUIRE_CAPABILITIES_ENV} only in a designated "
+                "reduced-capability lane."
+            )
+        pytest.skip(f"{label} not installed", allow_module_level=False)
 
 
 # ------------------------------------------------------------------ native category

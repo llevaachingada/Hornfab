@@ -2,6 +2,8 @@
 
 Start here. This replaces `COLLABORATOR_HANDOFF_2026-12-03.md` and the older Design Intelligence (DI) handoffs.
 
+Current work and plans: [orchestrator handoff](ORCHESTRATOR_HANDOFF_2026-12-08.md). What a good horn is: [home two-way goal](../evidence/home_goal_2026-12-08/README.md).
+
 ## What works
 
 - **Search, solve, verify and the GUI**, as described in the [README](../../README.md).

@@ -1,0 +1,30 @@
+knee = frequency where V is 10 deg wider than the horn's own angle. Designs with V 45-57, V wobble<=4.5, H wobble<=8
+mouth height | designs | knee 10/50/90% | knee*(angle+10)*height/1e3 median | free V at 800/900/1000/1100 median | V wobble best 5% 
+  280-320 | 59 | 1438/1564/1674 | 28303 | 106/97/88/81 | 2.0
+  320-350 | 288 | 1278/1476/1603 | 29892 | 102/93/85/78 | 2.1
+  350-380 | 402 | 1156/1265/1513 | 28843 | 94/85/77/71 | 1.8
+  380-400 | 632 | 1068/1198/1367 | 29306 | 90/81/73/67 | 2.1
+  400-430 | 1014 | 1016/1115/1259 | 28215 | 84/75/67/62 | 1.7
+  430-455 | 810 | 1001/1046/1244 | 27845 | 80/71/64/58 | 1.8
+  455-485 | 465 | 937/996/1138 | 28140 | 76/68/61/55 | 1.4
+
+spacing: mouth/2 + 20 mm gap + woofer centre 170 mm below the box top (12in case geometry). 'tight' = 157.5 frame + 10 + mouth/2; 10in tight = 130.5+10
+mouth | d case/tight12/tight10 | first null deg at 800/900/1000/1100 (case) | same, tight12 | level at +-10 deg at 900: case/tight12/tight10
+  300 | 340/318/290 | 39/34/30/27 | 42/37/33/29 | -1.1/-0.9/-0.8
+  340 | 360/338/310 | 37/32/28/26 | 39/34/31/28 | -1.2/-1.1/-0.9
+  390 | 385/362/336 | 34/30/26/24 | 36/32/28/25 | -1.4/-1.2/-1.0
+  430 | 405/382/356 | 32/28/25/23 | 34/30/27/24 | -1.5/-1.4/-1.2
+  450 | 415/392/366 | 31/27/24/22 | 33/29/26/23 | -1.6/-1.4/-1.2
+
+same installed fields: real sum vs coincident sum (phase dropped). rms residual about a log-f line, fc/2..2fc, dB; median over 12in cases
+  in25   real 2.48  coincident 0.51
+  30_45  real 2.77  coincident 0.95
+  DI     real 0.65  coincident 0.27
+  Elev -> coin30_45 [0.19, 0.43, 0.1, -0.36]
+  Esl -> coin30_45 [0.05, 0.58, 0.3, 0.07]
+  Elev -> coinDI [0.58, 0.35, 0.49, 0.9]
+  Esl -> coinDI [0.02, 0.39, 0.6, 0.56]
+  Elev -> real30_45 [-0.64, -0.49, -0.38, -0.27]
+  Esl -> real30_45 [-0.36, 0.71, 0.72, 0.15]
+  Elev -> realDI [0.45, 0.58, 0.52, 0.83]
+  Esl -> realDI [0.24, 0.12, 0.42, 0.33]

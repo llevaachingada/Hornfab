@@ -556,8 +556,9 @@ def run_campaign(
     brief = load_brief(brief_path)
     if tier != TIER_DRY_RUN:
         from types import SimpleNamespace
-        from .campaign_size_policy import require_new_campaign, report
+        from .campaign_size_policy import require_constant_angle, require_new_campaign, report
         cfg = SimpleNamespace(brief=brief, objective_version=int(brief.get("objective", {}).get("version", 1)))
+        require_constant_angle(cfg)
         print(report(require_new_campaign(cfg, exception=size_policy_exception), size_policy_exception))
     catalog = load_catalog(catalog_path)
     selected = resolve_families(families_spec, catalog)

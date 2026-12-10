@@ -1,0 +1,233 @@
+
+## DEFAULT: ranked 8221
+ 1 3.097 ec561c920d47 OSSE      708x475x408 | H 70 (62-73) in 1.00 | V 53 (44-59) in 1.00 | DIsd 0.39 sl 0.4 | Rez 0.89 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+ 2 3.185 622f8752ace7 OSSE      695x471x390 | H 73 (63-78) in 1.00 | V 55 (47-62) in 0.81 | DIsd 0.36 sl 0.8 | Rez 0.95 | 20261124T035657Z-screen-11ff99 room_landscape_80x50_700_hf1440_v11cd_open
+ 3 3.209 86144f4da13c OSSE      679x448x387 | H 70 (64-74) in 1.00 | V 53 (43-62) in 0.94 | DIsd 0.48 sl 0.8 | Rez 1.06 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+ 4 3.210 5f1b346ff871 OSSE      577x408x340 | H 69 (63-74) in 1.00 | V 56 (46-68) in 0.94 | DIsd 0.60 sl 1.1 | Rez 1.44 | 20261124T035657Z-screen-11ff99 room_landscape_80x50_700_hf1440_v11cd_open
+ 5 3.245 7cad9b600d10 OSSE      666x454x396 | H 71 (62-75) in 1.00 | V 54 (45-62) in 0.94 | DIsd 0.30 sl 0.4 | Rez 0.73 | 20261123T211005Z-screen-cb8b69 room_landscape_80x50_700_hf1440_v11cd_open
+ 6 3.254 626ebb95e21a OSSE      749x490x412 | H 71 (62-75) in 1.00 | V 53 (45-57) in 1.00 | DIsd 0.42 sl -0.2 | Rez 1.09 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+ 7 3.256 5fe4e1d2043f OSSE      742x473x388 | H 74 (67-78) in 1.00 | V 56 (48-61) in 0.87 | DIsd 0.40 sl 0.0 | Rez 1.22 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+ 8 3.261 ba66d734f184 OSSE      664x455x379 | H 69 (61-73) in 1.00 | V 53 (43-62) in 0.94 | DIsd 0.42 sl 0.8 | Rez 1.59 | 20261124T035657Z-screen-11ff99 room_landscape_80x50_700_hf1440_v11cd_open
+ 9 3.286 beba2d371510 OSSE      571x429x406 | H 61 (54-68) in 0.47 | V 49 (41-60) in 0.94 | DIsd 0.57 sl 1.1 | Rez 1.84 | 20261126T073756Z-screen-231a11 room_landscape_80x50_900_hf1440_v11cd_open11
+10 3.286 beba2d371510 OSSE      571x429x406 | H 61 (54-68) in 0.47 | V 49 (41-60) in 0.94 | DIsd 0.57 sl 1.1 | Rez 1.84 | 20261124T001003Z-screen-ec87fc room_landscape_80x50_900_hf1440_v11cd
+11 3.294 e85cdd7c61f6 OSSE      579x411x353 | H 67 (59-72) in 0.89 | V 54 (45-67) in 0.94 | DIsd 0.61 sl 0.7 | Rez 1.56 | 20261120T075520Z-screen-a342b2 room_landscape_80x50_700_hf1440_v11cd
+12 3.294 e85cdd7c61f6 OSSE      579x411x353 | H 67 (59-72) in 0.89 | V 54 (45-67) in 0.94 | DIsd 0.61 sl 0.7 | Rez 1.56 | 20261123T211005Z-screen-cb8b69 room_landscape_80x50_700_hf1440_v11cd_open
+13 3.308 5987a94e99c0 FREEFORM  720x608x418 | H 65 (60-73) in 1.00 | V 53 (48-61) in 0.81 | DIsd 0.28 sl 0.8 | Rez 0.61 | 20261122T232104Z-screen-2cc59b room_landscape_80x50_700_hf1440_v11cd_open
+14 3.318 f68bc9c81c2c OSSE      579x431x413 | H 61 (52-70) in 0.47 | V 49 (42-59) in 1.00 | DIsd 0.55 sl 1.5 | Rez 1.83 | 20261124T001003Z-screen-ec87fc room_landscape_80x50_900_hf1440_v11cd
+15 3.323 6cbc49fed927 OSSE      676x466x376 | H 71 (64-75) in 1.00 | V 55 (45-62) in 0.81 | DIsd 0.44 sl 0.8 | Rez 1.46 | 20261124T035657Z-screen-11ff99 room_landscape_80x50_700_hf1440_v11cd_open
+16 3.329 98e93a46da3b OSSE      582x395x347 | H 67 (60-70) in 1.00 | V 52 (43-71) in 0.94 | DIsd 0.76 sl 1.9 | Rez 1.36 | 20261120T075520Z-screen-a342b2 room_landscape_80x50_700_hf1440_v11cd
+17 3.335 27f2a71d376a OSSE      672x447x392 | H 70 (64-75) in 1.00 | V 53 (44-62) in 0.94 | DIsd 0.43 sl 0.4 | Rez 0.73 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+18 3.341 e85cdd7c61f6 OSSE      579x411x353 | H 68 (59-79) in 0.94 | V 54 (47-69) in 0.90 | DIsd 0.89 sl 1.5 | Rez 0.71 | 20261120T185416Z-verify-9d392f room_landscape_80x50_700_hf1440_v11cd
+19 3.341 198f8ea25a01 FREEFORM  727x584x420 | H 64 (59-70) in 0.67 | V 52 (49-59) in 1.00 | DIsd 0.30 sl 0.8 | Rez 0.62 | 20261122T232104Z-screen-2cc59b room_landscape_80x50_700_hf1440_v11cd_open
+20 3.348 20931e7b201b OSSE      676x417x374 | H 73 (64-78) in 1.00 | V 53 (46-65) in 0.94 | DIsd 0.43 sl 1.1 | Rez 1.15 | 20261123T211005Z-screen-cb8b69 room_landscape_80x50_700_hf1440_v11cd_open
+
+## Compact home: ranked 5815
+ 1 3.660 7c052c039612 OSSE      335x292x178 | H 70 (64-92) in 0.94 | V 61 (43-84) in 0.44 | DIsd 1.57 sl 5.1 | Rez 0.25 | 20261027T051600Z-screen-ed1da9 None
+ 2 3.661 9563ba75ac8b FREEFORM  460x268x180 | H 80 (67-91) in 0.89 | V 62 (54-88) in 0.44 | DIsd 0.74 sl 1.8 | Rez 0.21 | 20261027T092638Z-screen-7f072d None
+ 3 3.663 1f418113fe62 OSSE      342x292x195 | H 69 (63-90) in 1.00 | V 62 (41-84) in 0.31 | DIsd 1.66 sl 5.5 | Rez 0.39 | 20261027T051600Z-screen-ed1da9 None
+ 4 3.664 6b10217067f6 FREEFORM  440x264x194 | H 79 (63-93) in 0.78 | V 60 (52-87) in 0.69 | DIsd 0.88 sl 2.2 | Rez 0.24 | 20261027T092638Z-screen-7f072d None
+ 5 3.664 1f28f5941210 OSSE      335x291x196 | H 69 (62-91) in 0.94 | V 63 (46-84) in 0.31 | DIsd 1.63 sl 5.4 | Rez 0.45 | 20261027T051600Z-screen-ed1da9 None
+ 6 3.664 a2e8bd75eaa8 OSSE      335x292x197 | H 69 (62-91) in 0.94 | V 63 (52-83) in 0.31 | DIsd 1.29 sl 3.8 | Rez 0.52 | 20261027T050856Z-screen-f03753 None
+ 7 3.668 bdc16957d4f7 OSSE      478x295x219 | H 80 (60-95) in 0.92 | V 61 (51-86) in 0.56 | DIsd 1.14 sl 3.7 | Rez 0.42 | 20261118T172616Z-scalar-7738f3 None
+ 8 6.109 1fc891ec0ea2 OSSE      335x292x176 | H 73 (62-101) in 0.89 | V 64 (55-84) in 0.25 | DIsd 1.47 sl 2.7 | Rez 0.21 | 20261028T192635Z-screen-277591 None
+ 9 6.109 05ac50b4de59 OSSE      335x291x182 | H 70 (59-92) in 0.89 | V 63 (56-84) in 0.44 | DIsd 1.10 sl 2.9 | Rez 0.29 | 20261028T193802Z-screen-16a574 None
+10 6.110 c7cf3f3b3174 OSSE      335x291x181 | H 74 (64-92) in 0.89 | V 65 (58-84) in 0.38 | DIsd 1.41 sl 2.8 | Rez 0.23 | 20261027T051600Z-screen-ed1da9 None
+11 6.112 158f745e6ee9 OSSE      335x292x185 | H 72 (66-92) in 0.94 | V 62 (48-84) in 0.38 | DIsd 1.55 sl 3.8 | Rez 0.30 | 20261027T051600Z-screen-ed1da9 None
+12 6.130 57b2f9f0b1a8 FREEFORM  453x264x268 | H 74 (42-94) in 0.83 | V 57 (42-93) in 0.69 | DIsd 1.49 sl 4.7 | Rez 1.79 | 20261126T055209Z-screen-49a6c2 room_landscape_80x50_900_hf1440_v11cd_open11
+13 6.133 1d59b1060122 FREEFORM  456x262x283 | H 73 (44-93) in 0.83 | V 56 (43-92) in 0.75 | DIsd 1.60 sl 5.1 | Rez 1.71 | 20261126T053226Z-screen-8e286d room_landscape_80x50_900_hf1440_v11cd_open11
+14 6.133 da99448c9074 FREEFORM  396x296x291 | H 71 (49-90) in 0.89 | V 56 (45-85) in 0.75 | DIsd 1.36 sl 3.8 | Rez 1.95 | 20261126T053226Z-screen-8e286d room_landscape_80x50_900_hf1440_v11cd_open11
+15 6.134 bcae58d3d363 FREEFORM  487x269x290 | H 72 (43-91) in 0.83 | V 55 (41-90) in 0.75 | DIsd 1.47 sl 4.7 | Rez 1.44 | 20261120T085629Z-screen-90752f room_landscape_80x50_700_hf1440_v11cd
+16 6.134 b32220d09cca FREEFORM  392x296x300 | H 77 (52-91) in 0.89 | V 58 (44-84) in 0.62 | DIsd 1.34 sl 2.5 | Rez 2.04 | 20261126T053226Z-screen-8e286d room_landscape_80x50_900_hf1440_v11cd_open11
+17 6.135 78d62556cb7a FREEFORM  491x278x296 | H 72 (43-88) in 0.94 | V 55 (40-87) in 0.75 | DIsd 1.36 sl 4.3 | Rez 1.33 | 20261120T085629Z-screen-90752f room_landscape_80x50_700_hf1440_v11cd
+18 6.137 208280ad9c3b FREEFORM  497x287x308 | H 72 (44-87) in 0.94 | V 54 (43-86) in 0.75 | DIsd 1.40 sl 4.5 | Rez 1.28 | 20261126T053226Z-screen-8e286d room_landscape_80x50_900_hf1440_v11cd_open11
+19 8.505 bbaf76b2cfb8 FREEFORM  420x250x216 | H 74 (65-108) in 0.92 | V 63 (47-106) in 0.64 | DIsd 1.67 sl 5.2 | Rez 0.39 | 20261203T014542Z-screen-90ed8f None
+20 8.554 f7ac76375c6c OSSE      335x292x161 | H 74 (66-93) in 0.94 | V 63 (47-85) in 0.31 | DIsd 1.31 sl 3.9 | Rez 0.19 | 20261027T051600Z-screen-ed1da9 None
+
+## CD 90x50: ranked 33775
+ 1 3.687 294f44b9ff7d FREEFORM  567x436x416 | H 85 (65-90) in 0.92 | V 50 (44-59) in 1.00 | DIsd 0.34 sl 0.6 | Rez 0.47 | 20261130T235741Z-screen-b6c29d room_landscape_80x50_700_hf1440_v11cd_size5
+ 2 3.699 0d74864c61c2 FREEFORM  581x387x313 | H 82 (69-85) in 1.00 | V 54 (49-69) in 0.94 | DIsd 0.47 sl 1.3 | Rez 0.33 | 20261116T145634Z-screen-e4c778 None
+ 3 3.702 47f065e52486 FREEFORM  580x399x362 | H 85 (70-91) in 0.89 | V 52 (47-68) in 0.94 | DIsd 0.45 sl 1.3 | Rez 0.32 | 20261116T145634Z-screen-e4c778 None
+ 4 4.878 3b369ab055ac FREEFORM  575x392x412 | H 90 (72-100) in 0.36 | V 52 (44-70) in 0.94 | DIsd 0.73 sl 2.4 | Rez 0.35 | 20261116T145634Z-screen-e4c778 None
+ 5 6.141 0e653de34bc5 FREEFORM  586x408x343 | H 79 (66-84) in 1.00 | V 52 (48-64) in 0.94 | DIsd 0.39 sl 0.9 | Rez 0.34 | 20261116T150941Z-screen-0e777a None
+ 6 7.367 824ca446b44d FREEFORM  567x436x416 | H 80 (65-87) in 1.00 | V 50 (44-59) in 1.00 | DIsd 0.34 sl 0.7 | Rez 0.51 | 20261130T235600Z-screen-093200 room_landscape_80x50_700_hf1440_v11cd_size5
+ 7 7.372 0c315670870f FREEFORM  500x390x350 | H 87 (72-97) in 0.64 | V 56 (49-70) in 0.84 | DIsd 0.55 sl 1.2 | Rez 0.47 | 20261129T192452Z-screen-04bdb2 fav008_compact500_xo1000_v11cd_pm5const
+ 8 7.374 d69e9906b37b FREEFORM  572x420x341 | H 90 (72-97) in 0.39 | V 55 (49-65) in 0.84 | DIsd 0.42 sl 1.3 | Rez 0.28 | 20261116T150941Z-screen-0e777a None
+ 9 7.382 61fed0c11aa8 FREEFORM  550x377x346 | H 87 (72-92) in 0.64 | V 55 (47-74) in 0.84 | DIsd 0.55 sl 1.5 | Rez 0.37 | 20261116T093400Z-screen-56681d None
+10 8.591 261afb3f417b FREEFORM  500x436x416 | H 79 (63-89) in 1.00 | V 50 (42-61) in 0.94 | DIsd 0.46 sl 0.6 | Rez 0.52 | 20261201T000915Z-screen-5682dd room_landscape_80x50_700_hf1440_v11cd_size5
+11 8.604 158b00fa7ccf FREEFORM  565x376x260 | H 82 (70-86) in 1.00 | V 58 (52-70) in 0.81 | DIsd 0.52 sl 1.5 | Rez 0.30 | 20261116T150941Z-screen-0e777a None
+12 8.618 fd555bfa6cea FREEFORM  567x436x395 | H 91 (79-102) in 0.47 | V 55 (48-63) in 0.81 | DIsd 0.69 sl 2.2 | Rez 0.46 | 20261201T011511Z-screen-bfbb2a room_landscape_80x50_700_hf1440_v11cd_size5
+13 8.635 e85b8f206840 FREEFORM  624x242x226 | H 86 (61-96) in 0.61 | V 54 (42-93) in 0.81 | DIsd 0.78 sl 2.0 | Rez 0.33 | 20261030T064105Z-screen-1206a5 None
+14 8.637 f44565d60138 FREEFORM  567x436x425 | H 93 (82-114) in 0.47 | V 53 (47-66) in 0.94 | DIsd 0.96 sl 3.0 | Rez 0.44 | 20261201T011511Z-screen-bfbb2a room_landscape_80x50_700_hf1440_v11cd_size5
+15 9.811 8f75c699288c FREEFORM  563x413x350 | H 81 (67-89) in 1.00 | V 54 (47-64) in 0.84 | DIsd 0.44 sl 0.7 | Rez 0.39 | 20261116T093400Z-screen-56681d None
+16 9.813 3ed0e3578711 FREEFORM  559x418x312 | H 84 (69-91) in 0.86 | V 57 (52-63) in 0.84 | DIsd 0.44 sl 0.9 | Rez 0.34 | 20261119T162153Z-screen-d2b7d3 None
+17 9.817 9dd2e0b97ae6 FREEFORM  500x390x300 | H 85 (70-96) in 0.86 | V 57 (49-68) in 0.78 | DIsd 0.51 sl 1.0 | Rez 0.46 | 20261129T191954Z-screen-3512cf fav008_compact500_xo1000_v11cd_pm5const
+18 9.817 d7c4853ec480 FREEFORM  500x390x288 | H 84 (69-94) in 0.92 | V 58 (47-67) in 0.78 | DIsd 0.53 sl 1.0 | Rez 0.45 | 20261129T191817Z-screen-71ec93 fav008_compact500_xo1000_v11cd_pm5const
+19 9.819 eea8bd851f5a FREEFORM  500x390x349 | H 84 (68-94) in 0.86 | V 56 (49-70) in 0.78 | DIsd 0.54 sl 1.1 | Rez 0.49 | 20261129T192641Z-screen-a0ee9a fav008_compact500_xo1000_v11cd_pm5const
+20 9.827 3e76b749468c FREEFORM  573x396x322 | H 82 (70-87) in 1.00 | V 55 (48-68) in 0.84 | DIsd 0.53 sl 1.6 | Rez 0.39 | 20261117T044541Z-screen-ffe3dc None
+
+## Smooth narrowing: ranked 33760
+ 1 -0.020 389d982618d3 OSSE      283x208x 69 | H 95 (59-119) in 0.22 | V 92 (80-118) in 0.00 | DIsd 1.20 sl 3.0 | Rez 0.20 | 20261027T060142Z-screen-c64eb8 None
+ 2 -0.017 f5117bf47a7a FREEFORM  405x198x148 | H 80 (63-96) in 0.94 | V 67 (48-117) in 0.69 | DIsd 1.24 sl 3.0 | Rez 0.34 | 20261030T064105Z-screen-1206a5 None
+ 3 -0.009 6cccad520dc0 OSSE      336x292x 85 | H 102 (64-130) in 0.39 | V 101 (66-132) in 0.00 | DIsd 1.81 sl 3.0 | Rez 0.12 | 20261027T005852Z-screen-208e51 None
+ 4 -0.002 e5075d6e9a59 FREEFORM  398x285x142 | H 89 (71-107) in 0.44 | V 72 (50-90) in 0.19 | DIsd 1.24 sl 3.0 | Rez 0.18 | 20261025T193523Z-screen-a6128e None
+ 5 -0.001 485a05e8c697 OSSE      353x320x211 | H 81 (64-99) in 0.72 | V 76 (66-92) in 0.00 | DIsd 1.09 sl 3.0 | Rez 3.37 | 20261029T154307Z-screen-d98aba None
+ 6 0.000 95bc36a6930c FREEFORM  377x275x155 | H 79 (66-94) in 0.94 | V 71 (50-100) in 0.28 | DIsd 1.01 sl 3.0 | Rez 0.29 | 20261121T041719Z-screen-071d1b compact400_xo1000_w90x50_hf1440_v11cd
+ 7 0.003 a368853f0466 FREEFORM  687x272x155 | H 113 (89-121) in 0.06 | V 70 (61-88) in 0.00 | DIsd 1.09 sl 3.0 | Rez 0.15 | 20261027T092638Z-screen-7f072d None
+ 8 0.006 ff3fe267c6f7 FREEFORM  373x300x232 | H 79 (55-94) in 0.83 | V 67 (56-87) in 0.31 | DIsd 1.37 sl 3.0 | Rez 1.99 | 20261126T053226Z-screen-8e286d room_landscape_80x50_900_hf1440_v11cd_open11
+ 9 0.008 8908240c8fd8 OSSE      335x292x 83 | H 105 (66-134) in 0.17 | V 105 (69-136) in 0.00 | DIsd 1.84 sl 3.0 | Rez 0.12 | 20261027T050856Z-screen-f03753 None
+10 0.008 7f3bcd3fa93c OSSE      353x320x140 | H 104 (65-142) in 0.28 | V 100 (65-135) in 0.00 | DIsd 1.93 sl 3.0 | Rez 0.74 | 20261029T154307Z-screen-d98aba None
+11 0.015 bd293002d8e3 OSSE      353x320x159 | H 92 (61-127) in 0.58 | V 88 (63-115) in 0.00 | DIsd 1.51 sl 3.0 | Rez 0.91 | 20261029T154307Z-screen-d98aba None
+12 0.016 67c61c9b991c OSSE      332x300x176 | H 84 (68-103) in 0.64 | V 80 (69-92) in 0.00 | DIsd 1.13 sl 3.0 | Rez 1.82 | 20261112T110126Z-screen-c414b1 None
+13 0.016 61148e3d8023 FREEFORM  416x241x164 | H 75 (66-91) in 0.94 | V 63 (48-101) in 0.44 | DIsd 1.20 sl 3.0 | Rez 0.28 | 20261030T064105Z-screen-1206a5 None
+14 0.017 2fad763630cc OSSE      332x300x212 | H 77 (65-100) in 0.94 | V 71 (61-89) in 0.00 | DIsd 1.09 sl 3.0 | Rez 3.47 | 20261029T153033Z-screen-59708c None
+15 0.019 e80a29ce2d71 OSSE      353x292x171 | H 77 (66-90) in 1.00 | V 69 (51-86) in 0.19 | DIsd 1.02 sl 3.0 | Rez 0.28 | 20261027T051600Z-screen-ed1da9 None
+16 0.019 164e24b95b85 OSSE      337x294x138 | H 91 (57-116) in 0.56 | V 89 (60-114) in 0.06 | DIsd 1.70 sl 3.0 | Rez 0.29 | 20261028T193802Z-screen-16a574 None
+17 0.020 7a6f1cdea04c OSSE      332x300x221 | H 85 (62-106) in 0.58 | V 80 (63-92) in 0.00 | DIsd 1.23 sl 3.0 | Rez 0.87 | 20261112T110126Z-screen-c414b1 None
+18 0.037 f8fd3a048ddd OSSE      332x300x226 | H 83 (63-102) in 0.67 | V 77 (63-91) in 0.00 | DIsd 1.15 sl 3.0 | Rez 0.91 | 20261112T110126Z-screen-c414b1 None
+19 0.037 0c946d1002b8 OSSE      335x292x151 | H 80 (68-95) in 0.83 | V 74 (60-87) in 0.06 | DIsd 1.06 sl 3.0 | Rez 0.30 | 20261027T050320Z-screen-ced722 None
+20 0.039 3d66d9646b1b FREEFORM  373x344x166 | H 76 (69-95) in 0.94 | V 73 (52-91) in 0.19 | DIsd 0.93 sl 3.0 | Rez 0.32 | 20261121T041719Z-screen-071d1b compact400_xo1000_w90x50_hf1440_v11cd
+
+## Loading first: ranked 11963
+ 1 315.000 6def2dbf5623 OSSE      584x732x478 | H 69 (23-130) in 0.19 | V 63 (23-134) in 0.19 | DIsd 4.92 sl 17.0 | Rez 0.72 | 20261118T133922Z-scalar-9a1f8a None
+ 2 315.000 04a4f90d6cfc OSSE      491x505x492 | H 53 (38-72) in 0.17 | V 71 (34-116) in 0.47 | DIsd 2.25 sl 7.5 | Rez 0.89 | 20261126T143208Z-screen-6a3516 room_landscape_80x50_900_hf1440_v11cd_open11
+ 3 394.410 d8508621a241 OSSE      542x440x378 | H 58 (36-89) in 0.53 | V 53 (29-78) in 0.13 | DIsd 2.83 sl 8.9 | Rez 0.77 | 20261115T192554Z-pareto-e312cd/verify None
+ 4 400.000 4fe667d57499 OSSE      526x540x480 | H 60 (37-72) in 0.47 | V 61 (37-75) in 0.34 | DIsd 1.69 sl 4.2 | Rez 1.07 | 20261113T193536Z-screen-81c964 None
+ 5 400.000 4fe667d57499 OSSE      526x540x480 | H 60 (37-72) in 0.47 | V 61 (37-75) in 0.34 | DIsd 1.69 sl 4.2 | Rez 1.07 | 20261114T015916Z-screen-db8e2f None
+ 6 400.000 4d78aba446ad OSSE      575x603x449 | H 62 (37-91) in 0.36 | V 63 (39-88) in 0.41 | DIsd 2.26 sl 7.5 | Rez 0.97 | 20261115T020650Z-screen-22931c None
+ 7 400.000 ea147e01727f OSSE      485x325x390 | H 56 (43-75) in 0.28 | V 52 (33-82) in 0.56 | DIsd 1.91 sl 6.5 | Rez 1.23 | 20261115T152510Z-screen-a504f6 None
+ 8 400.000 947a15015142 OSSE      347x382x365 | H 57 (29-103) in 0.39 | V 57 (29-83) in 0.19 | DIsd 3.11 sl 10.6 | Rez 1.01 | 20261115T185505Z-scalar-9d248c None
+ 9 400.000 a01dc3a20775 OSSE      588x437x382 | H 57 (31-86) in 0.47 | V 52 (28-80) in 0.25 | DIsd 3.14 sl 10.7 | Rez 1.49 | 20261115T185505Z-scalar-9d248c None
+10 400.000 678e3c5b288b OSSE      591x449x379 | H 61 (30-92) in 0.25 | V 56 (28-96) in 0.25 | DIsd 3.33 sl 11.2 | Rez 1.30 | 20261115T192554Z-pareto-e312cd None
+11 400.000 d8508621a241 OSSE      542x440x378 | H 56 (36-79) in 0.47 | V 52 (29-76) in 0.19 | DIsd 2.78 sl 9.4 | Rez 1.19 | 20261115T192554Z-pareto-e312cd None
+12 400.000 3ca41ee6cad9 FREEFORM  582x403x385 | H 58 (32-77) in 0.53 | V 51 (31-70) in 0.31 | DIsd 2.47 sl 8.5 | Rez 1.04 | 20261116T035949Z-screen-3e49ce None
+13 400.000 baed8c1b59d6 OSSE      454x586x449 | H 56 (35-77) in 0.39 | V 62 (49-72) in 0.28 | DIsd 1.64 sl 5.6 | Rez 0.77 | 20261117T030613Z-scalar-e2f1f7 None
+14 400.000 59b00a7b2b42 OSSE      450x558x386 | H 60 (26-104) in 0.17 | V 58 (26-115) in 0.19 | DIsd 4.11 sl 13.9 | Rez 1.21 | 20261118T133922Z-scalar-9a1f8a None
+15 400.000 5cb08627ccc8 OSSE      428x549x403 | H 62 (34-87) in 0.53 | V 74 (43-91) in 0.19 | DIsd 1.94 sl 6.3 | Rez 0.96 | 20261118T133922Z-scalar-9a1f8a None
+16 400.000 91ab4c2b6f9b OSSE      570x562x447 | H 69 (44-84) in 0.75 | V 67 (44-83) in 0.28 | DIsd 1.43 sl 4.3 | Rez 0.72 | 20261118T133922Z-scalar-9a1f8a None
+17 400.000 217a486da552 OSSE      555x660x403 | H 65 (30-112) in 0.31 | V 66 (37-109) in 0.28 | DIsd 3.21 sl 10.9 | Rez 0.88 | 20261118T154018Z-scalar-a83a47 None
+18 400.000 4a1b6b81d6e4 FREEFORM  594x411x349 | H 61 (34-85) in 0.47 | V 55 (32-76) in 0.41 | DIsd 2.60 sl 9.0 | Rez 1.03 | 20261119T062638Z-screen-03ae3c None
+19 400.000 8a23ffa422a6 FREEFORM  533x367x354 | H 59 (34-78) in 0.53 | V 52 (32-77) in 0.47 | DIsd 2.42 sl 8.3 | Rez 0.98 | 20261119T062638Z-screen-03ae3c None
+20 400.000 a851ee9429f8 OSSE      380x380x359 | H 52 (34-76) in 0.36 | V 50 (34-64) in 0.44 | DIsd 2.08 sl 7.1 | Rez 1.42 | 20261119T230650Z-screen-903adc None
+
+## Home700 V11: ranked 8221
+ 1 3.097 ec561c920d47 OSSE      708x475x408 | H 70 (62-73) in 1.00 | V 53 (44-59) in 1.00 | DIsd 0.39 sl 0.4 | Rez 0.89 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+ 2 3.185 622f8752ace7 OSSE      695x471x390 | H 73 (63-78) in 1.00 | V 55 (47-62) in 0.81 | DIsd 0.36 sl 0.8 | Rez 0.95 | 20261124T035657Z-screen-11ff99 room_landscape_80x50_700_hf1440_v11cd_open
+ 3 3.209 86144f4da13c OSSE      679x448x387 | H 70 (64-74) in 1.00 | V 53 (43-62) in 0.94 | DIsd 0.48 sl 0.8 | Rez 1.06 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+ 4 3.210 5f1b346ff871 OSSE      577x408x340 | H 69 (63-74) in 1.00 | V 56 (46-68) in 0.94 | DIsd 0.60 sl 1.1 | Rez 1.44 | 20261124T035657Z-screen-11ff99 room_landscape_80x50_700_hf1440_v11cd_open
+ 5 3.245 7cad9b600d10 OSSE      666x454x396 | H 71 (62-75) in 1.00 | V 54 (45-62) in 0.94 | DIsd 0.30 sl 0.4 | Rez 0.73 | 20261123T211005Z-screen-cb8b69 room_landscape_80x50_700_hf1440_v11cd_open
+ 6 3.254 626ebb95e21a OSSE      749x490x412 | H 71 (62-75) in 1.00 | V 53 (45-57) in 1.00 | DIsd 0.42 sl -0.2 | Rez 1.09 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+ 7 3.256 5fe4e1d2043f OSSE      742x473x388 | H 74 (67-78) in 1.00 | V 56 (48-61) in 0.87 | DIsd 0.40 sl 0.0 | Rez 1.22 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+ 8 3.261 ba66d734f184 OSSE      664x455x379 | H 69 (61-73) in 1.00 | V 53 (43-62) in 0.94 | DIsd 0.42 sl 0.8 | Rez 1.59 | 20261124T035657Z-screen-11ff99 room_landscape_80x50_700_hf1440_v11cd_open
+ 9 3.286 beba2d371510 OSSE      571x429x406 | H 61 (54-68) in 0.47 | V 49 (41-60) in 0.94 | DIsd 0.57 sl 1.1 | Rez 1.84 | 20261126T073756Z-screen-231a11 room_landscape_80x50_900_hf1440_v11cd_open11
+10 3.286 beba2d371510 OSSE      571x429x406 | H 61 (54-68) in 0.47 | V 49 (41-60) in 0.94 | DIsd 0.57 sl 1.1 | Rez 1.84 | 20261124T001003Z-screen-ec87fc room_landscape_80x50_900_hf1440_v11cd
+11 3.294 e85cdd7c61f6 OSSE      579x411x353 | H 67 (59-72) in 0.89 | V 54 (45-67) in 0.94 | DIsd 0.61 sl 0.7 | Rez 1.56 | 20261120T075520Z-screen-a342b2 room_landscape_80x50_700_hf1440_v11cd
+12 3.294 e85cdd7c61f6 OSSE      579x411x353 | H 67 (59-72) in 0.89 | V 54 (45-67) in 0.94 | DIsd 0.61 sl 0.7 | Rez 1.56 | 20261123T211005Z-screen-cb8b69 room_landscape_80x50_700_hf1440_v11cd_open
+13 3.308 5987a94e99c0 FREEFORM  720x608x418 | H 65 (60-73) in 1.00 | V 53 (48-61) in 0.81 | DIsd 0.28 sl 0.8 | Rez 0.61 | 20261122T232104Z-screen-2cc59b room_landscape_80x50_700_hf1440_v11cd_open
+14 3.318 f68bc9c81c2c OSSE      579x431x413 | H 61 (52-70) in 0.47 | V 49 (42-59) in 1.00 | DIsd 0.55 sl 1.5 | Rez 1.83 | 20261124T001003Z-screen-ec87fc room_landscape_80x50_900_hf1440_v11cd
+15 3.323 6cbc49fed927 OSSE      676x466x376 | H 71 (64-75) in 1.00 | V 55 (45-62) in 0.81 | DIsd 0.44 sl 0.8 | Rez 1.46 | 20261124T035657Z-screen-11ff99 room_landscape_80x50_700_hf1440_v11cd_open
+16 3.329 98e93a46da3b OSSE      582x395x347 | H 67 (60-70) in 1.00 | V 52 (43-71) in 0.94 | DIsd 0.76 sl 1.9 | Rez 1.36 | 20261120T075520Z-screen-a342b2 room_landscape_80x50_700_hf1440_v11cd
+17 3.335 27f2a71d376a OSSE      672x447x392 | H 70 (64-75) in 1.00 | V 53 (44-62) in 0.94 | DIsd 0.43 sl 0.4 | Rez 0.73 | 20261124T084536Z-screen-2d02b3 room_landscape_80x50_700_hf1440_v11cd_open
+18 3.341 e85cdd7c61f6 OSSE      579x411x353 | H 68 (59-79) in 0.94 | V 54 (47-69) in 0.90 | DIsd 0.89 sl 1.5 | Rez 0.71 | 20261120T185416Z-verify-9d392f room_landscape_80x50_700_hf1440_v11cd
+19 3.341 198f8ea25a01 FREEFORM  727x584x420 | H 64 (59-70) in 0.67 | V 52 (49-59) in 1.00 | DIsd 0.30 sl 0.8 | Rez 0.62 | 20261122T232104Z-screen-2cc59b room_landscape_80x50_700_hf1440_v11cd_open
+20 3.348 20931e7b201b OSSE      676x417x374 | H 73 (64-78) in 1.00 | V 53 (46-65) in 0.94 | DIsd 0.43 sl 1.1 | Rez 1.15 | 20261123T211005Z-screen-cb8b69 room_landscape_80x50_700_hf1440_v11cd_open
+
+## sort brief_a: ranked 6409
+ 1 5.434 656d9f86e496 FREEFORM  371x344x251 | H 75 (66-96) in 0.94 | V 58 (48-85) in 0.81 | DIsd 1.13 sl 3.5 | Rez 0.55 | 20261201T023048Z-screen-73eec2 room_landscape_80x60_700_hf1440_v11cd_home40
+ 2 5.460 5c54310f27b4 FREEFORM  371x330x250 | H 75 (66-95) in 0.94 | V 58 (48-86) in 0.81 | DIsd 1.14 sl 3.5 | Rez 0.55 | 20261201T025228Z-screen-b86d37 room_landscape_80x60_700_hf1440_v11cd_home40
+ 3 5.463 7eb8383148c3 FREEFORM  371x344x249 | H 75 (67-97) in 0.94 | V 58 (48-86) in 0.69 | DIsd 1.16 sl 3.6 | Rez 0.55 | 20261201T025353Z-screen-2234ff room_landscape_80x60_700_hf1440_v11cd_home40
+ 4 5.524 870604763f87 FREEFORM  371x344x256 | H 75 (67-96) in 0.94 | V 58 (48-85) in 0.81 | DIsd 1.12 sl 3.5 | Rez 0.56 | 20261201T025437Z-screen-3c87b2 room_landscape_80x60_700_hf1440_v11cd_home40
+ 5 5.540 c2190e4022ef FREEFORM  371x344x243 | H 76 (66-95) in 0.94 | V 60 (49-84) in 0.75 | DIsd 1.05 sl 3.2 | Rez 0.52 | 20261201T022534Z-screen-20ca1e room_landscape_80x60_700_hf1440_v11cd_home40
+ 6 5.555 4e895c84c00b FREEFORM  371x330x243 | H 75 (67-96) in 0.94 | V 59 (48-88) in 0.81 | DIsd 1.19 sl 3.7 | Rez 0.53 | 20261201T025145Z-screen-7b62a0 room_landscape_80x60_700_hf1440_v11cd_home40
+ 7 5.581 8596e4472485 FREEFORM  371x344x238 | H 76 (67-97) in 0.94 | V 60 (49-85) in 0.81 | DIsd 1.09 sl 3.3 | Rez 0.50 | 20261201T015031Z-screen-c17f9c room_landscape_80x60_700_hf1440_v11cd_home40
+ 8 5.591 098d977dc794 FREEFORM  371x344x238 | H 69 (59-93) in 0.83 | V 59 (49-84) in 0.75 | DIsd 1.17 sl 3.2 | Rez 0.62 | 20261201T015507Z-screen-615c6a room_landscape_80x60_700_hf1440_v11cd_home40
+ 9 5.596 3ef8105d0431 FREEFORM  371x344x236 | H 76 (68-97) in 0.94 | V 60 (49-86) in 0.69 | DIsd 1.12 sl 3.5 | Rez 0.50 | 20261201T022627Z-screen-ed799f room_landscape_80x60_700_hf1440_v11cd_home40
+10 5.601 359540d37d77 FREEFORM  371x344x235 | H 74 (66-96) in 0.94 | V 60 (50-85) in 0.81 | DIsd 1.14 sl 3.5 | Rez 0.54 | 20261201T014950Z-screen-a09307 room_landscape_80x60_700_hf1440_v11cd_home40
+11 5.645 0af34bfddc64 FREEFORM  371x344x232 | H 71 (63-96) in 0.94 | V 60 (50-84) in 0.69 | DIsd 1.21 sl 3.7 | Rez 0.59 | rosse_v2_meshcheck_2026-11-30/runs/20261201T021513Z-screen-3e74ac room_landscape_80x60_700_hf1440_v11cd_home40
+12 5.659 0af34bfddc64 FREEFORM  371x344x232 | H 71 (63-96) in 0.94 | V 60 (50-84) in 0.69 | DIsd 1.21 sl 3.7 | Rez 0.59 | 20261201T003943Z-screen-1e93ab room_landscape_80x60_700_hf1440_v11cd_home40
+13 5.660 f8bc5eae7809 FREEFORM  371x344x255 | H 77 (67-98) in 0.94 | V 59 (49-86) in 0.81 | DIsd 1.11 sl 3.4 | Rez 0.53 | 20261201T022901Z-screen-ec2548 room_landscape_80x60_700_hf1440_v11cd_home40
+14 5.665 98dae9aca35a FREEFORM  371x344x258 | H 75 (65-95) in 0.94 | V 58 (48-84) in 0.81 | DIsd 1.09 sl 3.3 | Rez 0.57 | 20261201T025004Z-screen-e8ec5c room_landscape_80x60_700_hf1440_v11cd_home40
+15 5.684 2aa64874df34 FREEFORM  371x344x241 | H 76 (65-96) in 0.94 | V 59 (49-84) in 0.69 | DIsd 1.08 sl 3.1 | Rez 0.51 | 20261201T022717Z-screen-96be99 room_landscape_80x60_700_hf1440_v11cd_home40
+16 5.698 97d3bc05ddd7 FREEFORM  371x330x230 | H 76 (67-97) in 0.94 | V 60 (49-88) in 0.69 | DIsd 1.14 sl 3.5 | Rez 0.49 | 20261201T021927Z-screen-f0282e room_landscape_80x60_700_hf1440_v11cd_home40
+17 5.699 581d5eccee84 FREEFORM  371x344x232 | H 71 (63-95) in 0.94 | V 60 (50-83) in 0.81 | DIsd 1.13 sl 3.1 | Rez 0.50 | 20261201T022113Z-screen-76ee05 room_landscape_80x60_700_hf1440_v11cd_home40
+18 5.704 3e4817b0b432 FREEFORM  371x344x243 | H 74 (61-94) in 0.94 | V 59 (49-84) in 0.69 | DIsd 1.06 sl 2.9 | Rez 0.52 | 20261201T021739Z-screen-c7702e room_landscape_80x60_700_hf1440_v11cd_home40
+19 5.705 b0878e882e20 FREEFORM  371x330x227 | H 74 (67-96) in 0.94 | V 60 (49-87) in 0.69 | DIsd 1.19 sl 3.7 | Rez 0.52 | 20261201T015429Z-screen-341016 room_landscape_80x60_700_hf1440_v11cd_home40
+20 5.706 e60bd08587de FREEFORM  371x344x234 | H 76 (67-98) in 0.94 | V 60 (49-87) in 0.81 | DIsd 1.14 sl 3.5 | Rez 0.49 | 20261201T022445Z-screen-f1c331 room_landscape_80x60_700_hf1440_v11cd_home40
+
+## sort brief_b: ranked 6409
+ 1 5.448 656d9f86e496 FREEFORM  371x344x251 | H 75 (66-96) in 0.94 | V 58 (48-85) in 0.81 | DIsd 1.13 sl 3.5 | Rez 0.55 | 20261201T023048Z-screen-73eec2 room_landscape_80x60_700_hf1440_v11cd_home40
+ 2 5.472 5c54310f27b4 FREEFORM  371x330x250 | H 75 (66-95) in 0.94 | V 58 (48-86) in 0.81 | DIsd 1.14 sl 3.5 | Rez 0.55 | 20261201T025228Z-screen-b86d37 room_landscape_80x60_700_hf1440_v11cd_home40
+ 3 5.477 7eb8383148c3 FREEFORM  371x344x249 | H 75 (67-97) in 0.94 | V 58 (48-86) in 0.69 | DIsd 1.16 sl 3.6 | Rez 0.55 | 20261201T025353Z-screen-2234ff room_landscape_80x60_700_hf1440_v11cd_home40
+ 4 5.538 870604763f87 FREEFORM  371x344x256 | H 75 (67-96) in 0.94 | V 58 (48-85) in 0.81 | DIsd 1.12 sl 3.5 | Rez 0.56 | 20261201T025437Z-screen-3c87b2 room_landscape_80x60_700_hf1440_v11cd_home40
+ 5 5.552 c2190e4022ef FREEFORM  371x344x243 | H 76 (66-95) in 0.94 | V 60 (49-84) in 0.75 | DIsd 1.05 sl 3.2 | Rez 0.52 | 20261201T022534Z-screen-20ca1e room_landscape_80x60_700_hf1440_v11cd_home40
+ 6 5.568 4e895c84c00b FREEFORM  371x330x243 | H 75 (67-96) in 0.94 | V 59 (48-88) in 0.81 | DIsd 1.19 sl 3.7 | Rez 0.53 | 20261201T025145Z-screen-7b62a0 room_landscape_80x60_700_hf1440_v11cd_home40
+ 7 5.594 8596e4472485 FREEFORM  371x344x238 | H 76 (67-97) in 0.94 | V 60 (49-85) in 0.81 | DIsd 1.09 sl 3.3 | Rez 0.50 | 20261201T015031Z-screen-c17f9c room_landscape_80x60_700_hf1440_v11cd_home40
+ 8 5.604 098d977dc794 FREEFORM  371x344x238 | H 69 (59-93) in 0.83 | V 59 (49-84) in 0.75 | DIsd 1.17 sl 3.2 | Rez 0.62 | 20261201T015507Z-screen-615c6a room_landscape_80x60_700_hf1440_v11cd_home40
+ 9 5.610 3ef8105d0431 FREEFORM  371x344x236 | H 76 (68-97) in 0.94 | V 60 (49-86) in 0.69 | DIsd 1.12 sl 3.5 | Rez 0.50 | 20261201T022627Z-screen-ed799f room_landscape_80x60_700_hf1440_v11cd_home40
+10 5.614 359540d37d77 FREEFORM  371x344x235 | H 74 (66-96) in 0.94 | V 60 (50-85) in 0.81 | DIsd 1.14 sl 3.5 | Rez 0.54 | 20261201T014950Z-screen-a09307 room_landscape_80x60_700_hf1440_v11cd_home40
+11 5.657 0af34bfddc64 FREEFORM  371x344x232 | H 71 (63-96) in 0.94 | V 60 (50-84) in 0.69 | DIsd 1.21 sl 3.7 | Rez 0.59 | rosse_v2_meshcheck_2026-11-30/runs/20261201T021513Z-screen-3e74ac room_landscape_80x60_700_hf1440_v11cd_home40
+12 5.671 0af34bfddc64 FREEFORM  371x344x232 | H 71 (63-96) in 0.94 | V 60 (50-84) in 0.69 | DIsd 1.21 sl 3.7 | Rez 0.59 | 20261201T003943Z-screen-1e93ab room_landscape_80x60_700_hf1440_v11cd_home40
+13 5.673 f8bc5eae7809 FREEFORM  371x344x255 | H 77 (67-98) in 0.94 | V 59 (49-86) in 0.81 | DIsd 1.11 sl 3.4 | Rez 0.53 | 20261201T022901Z-screen-ec2548 room_landscape_80x60_700_hf1440_v11cd_home40
+14 5.679 98dae9aca35a FREEFORM  371x344x258 | H 75 (65-95) in 0.94 | V 58 (48-84) in 0.81 | DIsd 1.09 sl 3.3 | Rez 0.57 | 20261201T025004Z-screen-e8ec5c room_landscape_80x60_700_hf1440_v11cd_home40
+15 5.694 2aa64874df34 FREEFORM  371x344x241 | H 76 (65-96) in 0.94 | V 59 (49-84) in 0.69 | DIsd 1.08 sl 3.1 | Rez 0.51 | 20261201T022717Z-screen-96be99 room_landscape_80x60_700_hf1440_v11cd_home40
+16 5.711 97d3bc05ddd7 FREEFORM  371x330x230 | H 76 (67-97) in 0.94 | V 60 (49-88) in 0.69 | DIsd 1.14 sl 3.5 | Rez 0.49 | 20261201T021927Z-screen-f0282e room_landscape_80x60_700_hf1440_v11cd_home40
+17 5.716 581d5eccee84 FREEFORM  371x344x232 | H 71 (63-95) in 0.94 | V 60 (50-83) in 0.81 | DIsd 1.13 sl 3.1 | Rez 0.50 | 20261201T022113Z-screen-76ee05 room_landscape_80x60_700_hf1440_v11cd_home40
+18 5.717 b0878e882e20 FREEFORM  371x330x227 | H 74 (67-96) in 0.94 | V 60 (49-87) in 0.69 | DIsd 1.19 sl 3.7 | Rez 0.52 | 20261201T015429Z-screen-341016 room_landscape_80x60_700_hf1440_v11cd_home40
+19 5.717 3e4817b0b432 FREEFORM  371x344x243 | H 74 (61-94) in 0.94 | V 59 (49-84) in 0.69 | DIsd 1.06 sl 2.9 | Rez 0.52 | 20261201T021739Z-screen-c7702e room_landscape_80x60_700_hf1440_v11cd_home40
+20 5.718 e60bd08587de FREEFORM  371x344x234 | H 76 (67-98) in 0.94 | V 60 (49-87) in 0.81 | DIsd 1.14 sl 3.5 | Rez 0.49 | 20261201T022445Z-screen-f1c331 room_landscape_80x60_700_hf1440_v11cd_home40
+
+## sort DI slope: ranked 49681
+ 1 -24.443 50fef832c23a FREEFORM  346x218x300 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261025T112519Z-screen-c6b2d8 None
+ 2 -17.950 cd7ae2efee10 ICW       548x548x166 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261013T204408Z-screen-6bdcbd None
+ 3 -16.035 19bd41aff8a7 ICW       387x387x167 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T001217Z-screen-3a3d1f None
+ 4 -15.408 c7aa6780d9a2 ICW       461x461x166 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261013T204408Z-screen-6bdcbd None
+ 5 -15.352 38d966a847d1 FREEFORM  388x381x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T133154Z-screen-e740f2 None
+ 6 -15.148 d9899ef07a62 FREEFORM  318x318x181 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261022T213158Z-screen-047326 None
+ 7 -14.991 b9a3764204a4 FREEFORM  274x274x126 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261022T213158Z-screen-047326 None
+ 8 -14.552 8b0a167e1ae1 FREEFORM  378x395x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T151208Z-screen-3e726b None
+ 9 -13.687 12937cf12d9e FREEFORM  382x380x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T002321Z-screen-630671 None
+10 -13.418 0bffc555ba3f FREEFORM  403x399x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T154500Z-screen-6cb76d None
+11 -13.403 ab689c124215 FREEFORM  382x376x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T182756Z-screen-333023 None
+12 -13.209 4f64d8bbcce2 FREEFORM  400x375x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T154500Z-screen-6cb76d None
+13 -13.069 2afb691093d4 FREEFORM  395x352x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T002321Z-screen-630671 None
+14 -12.938 d0554c22adc2 FREEFORM  398x400x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T170728Z-screen-2b3556 None
+15 -12.892 9483a69de179 FREEFORM  399x374x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T152813Z-screen-67bc6e None
+16 -12.875 b9a3764204a4 FREEFORM  275x275x126 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T021641Z-screen-edaf45 None
+17 -12.852 cd7555f79118 FREEFORM  364x375x201 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T165046Z-screen-98ac02 None
+18 -12.793 e89475f467ac FREEFORM  346x346x174 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261022T213158Z-screen-047326 None
+19 -12.617 d9899ef07a62 FREEFORM  319x319x181 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T021641Z-screen-edaf45 None
+20 -12.571 e89475f467ac FREEFORM  347x347x174 | H nan (nan-nan) in nan | V nan (nan-nan) in nan | DIsd nan sl nan | Rez nan | 20261023T021641Z-screen-edaf45 None
+
+## sort f_load: ranked 45524
+ 1 315.000 6def2dbf5623 OSSE      584x732x478 | H 69 (23-130) in 0.19 | V 63 (23-134) in 0.19 | DIsd 4.92 sl 17.0 | Rez 0.72 | 20261118T133922Z-scalar-9a1f8a None
+ 2 315.000 04a4f90d6cfc OSSE      491x505x492 | H 53 (38-72) in 0.17 | V 71 (34-116) in 0.47 | DIsd 2.25 sl 7.5 | Rez 0.89 | 20261126T143208Z-screen-6a3516 room_landscape_80x50_900_hf1440_v11cd_open11
+ 3 394.410 d8508621a241 OSSE      542x440x378 | H 58 (36-89) in 0.53 | V 53 (29-78) in 0.13 | DIsd 2.83 sl 8.9 | Rez 0.77 | 20261115T192554Z-pareto-e312cd/verify None
+ 4 400.000 4fe667d57499 OSSE      526x540x480 | H 60 (37-72) in 0.47 | V 61 (37-75) in 0.34 | DIsd 1.69 sl 4.2 | Rez 1.07 | 20261113T193536Z-screen-81c964 None
+ 5 400.000 4fe667d57499 OSSE      526x540x480 | H 60 (37-72) in 0.47 | V 61 (37-75) in 0.34 | DIsd 1.69 sl 4.2 | Rez 1.07 | 20261114T015916Z-screen-db8e2f None
+ 6 400.000 4d78aba446ad OSSE      575x603x449 | H 62 (37-91) in 0.36 | V 63 (39-88) in 0.41 | DIsd 2.26 sl 7.5 | Rez 0.97 | 20261115T020650Z-screen-22931c None
+ 7 400.000 ea147e01727f OSSE      485x325x390 | H 56 (43-75) in 0.28 | V 52 (33-82) in 0.56 | DIsd 1.91 sl 6.5 | Rez 1.23 | 20261115T152510Z-screen-a504f6 None
+ 8 400.000 947a15015142 OSSE      347x382x365 | H 57 (29-103) in 0.39 | V 57 (29-83) in 0.19 | DIsd 3.11 sl 10.6 | Rez 1.01 | 20261115T185505Z-scalar-9d248c None
+ 9 400.000 a01dc3a20775 OSSE      588x437x382 | H 57 (31-86) in 0.47 | V 52 (28-80) in 0.25 | DIsd 3.14 sl 10.7 | Rez 1.49 | 20261115T185505Z-scalar-9d248c None
+10 400.000 678e3c5b288b OSSE      591x449x379 | H 61 (30-92) in 0.25 | V 56 (28-96) in 0.25 | DIsd 3.33 sl 11.2 | Rez 1.30 | 20261115T192554Z-pareto-e312cd None
+11 400.000 d8508621a241 OSSE      542x440x378 | H 56 (36-79) in 0.47 | V 52 (29-76) in 0.19 | DIsd 2.78 sl 9.4 | Rez 1.19 | 20261115T192554Z-pareto-e312cd None
+12 400.000 3ca41ee6cad9 FREEFORM  582x403x385 | H 58 (32-77) in 0.53 | V 51 (31-70) in 0.31 | DIsd 2.47 sl 8.5 | Rez 1.04 | 20261116T035949Z-screen-3e49ce None
+13 400.000 baed8c1b59d6 OSSE      454x586x449 | H 56 (35-77) in 0.39 | V 62 (49-72) in 0.28 | DIsd 1.64 sl 5.6 | Rez 0.77 | 20261117T030613Z-scalar-e2f1f7 None
+14 400.000 59b00a7b2b42 OSSE      450x558x386 | H 60 (26-104) in 0.17 | V 58 (26-115) in 0.19 | DIsd 4.11 sl 13.9 | Rez 1.21 | 20261118T133922Z-scalar-9a1f8a None
+15 400.000 5cb08627ccc8 OSSE      428x549x403 | H 62 (34-87) in 0.53 | V 74 (43-91) in 0.19 | DIsd 1.94 sl 6.3 | Rez 0.96 | 20261118T133922Z-scalar-9a1f8a None
+16 400.000 91ab4c2b6f9b OSSE      570x562x447 | H 69 (44-84) in 0.75 | V 67 (44-83) in 0.28 | DIsd 1.43 sl 4.3 | Rez 0.72 | 20261118T133922Z-scalar-9a1f8a None
+17 400.000 217a486da552 OSSE      555x660x403 | H 65 (30-112) in 0.31 | V 66 (37-109) in 0.28 | DIsd 3.21 sl 10.9 | Rez 0.88 | 20261118T154018Z-scalar-a83a47 None
+18 400.000 4a1b6b81d6e4 FREEFORM  594x411x349 | H 61 (34-85) in 0.47 | V 55 (32-76) in 0.41 | DIsd 2.60 sl 9.0 | Rez 1.03 | 20261119T062638Z-screen-03ae3c None
+19 400.000 8a23ffa422a6 FREEFORM  533x367x354 | H 59 (34-78) in 0.53 | V 52 (32-77) in 0.47 | DIsd 2.42 sl 8.3 | Rez 0.98 | 20261119T062638Z-screen-03ae3c None
+20 400.000 a851ee9429f8 OSSE      380x380x359 | H 52 (34-76) in 0.36 | V 50 (34-64) in 0.44 | DIsd 2.08 sl 7.1 | Rez 1.42 | 20261119T230650Z-screen-903adc None
+
+## FAVOURITES (measured)
+FAV-001 Crowe-X on OS-SE CD (v11 compl 4140768780f0 FREEFORM  587x450x263 | H 72 (68-78) in 1.00 | V 60 (57-67) in 0.59 | DIsd 0.43 sl 1.3 | Rez 0.33
+FAV-002 favL__2in_home (7d60f705c030)  7d60f705c030 FREEFORM  537x454x250 | H 67 (61-74) in 1.00 | V 59 (52-69) in 0.59 | DIsd 0.73 sl 2.5 | Rez 0.70
+FAV-003 fav__crowe_c500_xo900 (c6f0d22 c6f0d22ff2b0 FREEFORM  493x430x262 | H 66 (58-76) in 0.94 | V 59 (54-68) in 0.53 | DIsd 0.67 sl 2.1 | Rez 0.51
+FAV-004 favL__2in_c500 (d5667867185e)  d5667867185e FREEFORM  492x442x258 | H 64 (60-75) in 0.81 | V 58 (56-65) in 0.94 | DIsd 0.55 sl 1.1 | Rez 0.71
+FAV-005 favP1__split_2in (bd66cfff0b40 bd66cfff0b40 FREEFORM  548x455x267 | H 67 (60-73) in 1.00 | V 58 (51-66) in 0.59 | DIsd 0.62 sl 2.0 | Rez 0.72
+FAV-006 rolled_v3_s2 (aa8c16949362)    aa8c16949362 FREEFORM  598x413x252 | H 75 (65-97) in 0.94 | V 69 (47-107) in 0.34 | DIsd 1.26 sl 4.1 | Rez 1.02
+FAV-007 x_s2b_fold_open_b (ce14b43d58c ce14b43d58c8 OSSE      389x352x301 | H 61 (55-84) in 0.42 | V 56 (52-73) in 0.94 | DIsd 1.03 sl 2.1 | Rez 2.01
+FAV-008 sculpted_beak_r4 (6a04b927cdaa 6a04b927cdaa FREEFORM  575x443x395 | H 74 (61-83) in 1.00 | V 50 (46-58) in 1.00 | DIsd 0.46 sl 1.0 | Rez 0.57
+FAV-009 iwar_beak_pm5 (ade407ab4ebf)   ade407ab4ebf FREEFORM  449x319x216 | H 73 (64-92) in 0.94 | V 58 (44-92) in 0.81 | DIsd 1.25 sl 2.9 | Rez 0.31
+FAV-010 sculpted_sweep_r3 (29362ea758c 29362ea758c4 FREEFORM  567x436x416 | H 76 (64-83) in 1.00 | V 50 (44-59) in 1.00 | DIsd 0.40 sl 0.9 | Rez 0.54
+FAV-011 rd2c_B_y01 (359540d37d77)      359540d37d77 FREEFORM  371x344x235 | H 74 (66-96) in 0.94 | V 60 (50-85) in 0.81 | DIsd 1.14 sl 3.5 | Rez 0.54

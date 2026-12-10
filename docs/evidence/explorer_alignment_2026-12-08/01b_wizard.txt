@@ -1,0 +1,84 @@
+small   wide   even      n=  413 designs_in_top20=20 runs= 8 266x187x99   H 84 sd 17 V 78 sd 21 DIslope 5.5 DIsd 1.96 Rez 0.26 favs_in_top100=0 favs_listed=0
+small   wide   small     n=  413 designs_in_top20=20 runs= 7 241x185x95   H 88 sd 20 V 78 sd 23 DIslope 6.2 DIsd 2.25 Rez 0.22 favs_in_top100=0 favs_listed=0
+small   wide   load      n=  413 designs_in_top20=20 runs= 8 209x186x121  H 84 sd 27 V 73 sd 25 DIslope 7.9 DIsd 2.55 Rez 0.50 favs_in_top100=0 favs_listed=0
+small   wide   narrowing n=  413 designs_in_top20=20 runs= 6 261x188x94   H 86 sd 17 V 78 sd 21 DIslope 4.7 DIsd 1.89 Rez 0.23 favs_in_top100=0 favs_listed=0
+small   std    even      n=  413 designs_in_top20=20 runs= 7 272x192x109  H 83 sd 17 V 74 sd 20 DIslope 5.8 DIsd 1.98 Rez 0.38 favs_in_top100=0 favs_listed=0
+small   std    small     n=  413 designs_in_top20=20 runs= 8 118x144x74   H 102 sd 42 V 91 sd 32 DIslope 10.4 DIsd 3.05 Rez 0.08 favs_in_top100=0 favs_listed=0
+small   std    load      n=  413 designs_in_top20=20 runs= 5 262x180x172  H 66 sd 21 V 69 sd 24 DIslope 10.0 DIsd 2.92 Rez 0.80 favs_in_top100=0 favs_listed=0
+small   std    narrowing n=  413 designs_in_top20=20 runs= 6 246x189x79   H 90 sd 16 V 86 sd 15 DIslope 4.0 DIsd 1.66 Rez 0.19 favs_in_top100=0 favs_listed=0
+small   narrow even      n=  413 designs_in_top20=20 runs=10 284x186x156  H 72 sd 21 V 65 sd 26 DIslope 10.2 DIsd 2.98 Rez 0.75 favs_in_top100=0 favs_listed=0
+small   narrow small     n=  413 designs_in_top20=20 runs=10 278x183x153  H 73 sd 22 V 68 sd 28 DIslope 10.2 DIsd 2.98 Rez 0.79 favs_in_top100=0 favs_listed=0
+small   narrow load      n=  413 designs_in_top20=20 runs= 9 268x186x161  H 72 sd 22 V 65 sd 24 DIslope 9.6 DIsd 2.84 Rez 0.83 favs_in_top100=0 favs_listed=0
+small   narrow narrowing n=  413 designs_in_top20=20 runs= 8 265x190x101  H 85 sd 17 V 78 sd 22 DIslope 4.1 DIsd 2.02 Rez 0.28 favs_in_top100=0 favs_listed=0
+small   any    even      n=  854 designs_in_top20=17 runs= 7 109x110x62   H 112 sd 45 V 98 sd 39 DIslope 12.4 DIsd 3.58 Rez 0.05 favs_in_top100=0 favs_listed=0
+small   any    small     n=  854 designs_in_top20=17 runs= 7 109x110x62   H 112 sd 45 V 98 sd 39 DIslope 12.4 DIsd 3.58 Rez 0.05 favs_in_top100=0 favs_listed=0
+small   any    load      n=  832 designs_in_top20=20 runs= 5 260x180x188  H 66 sd 21 V 65 sd 24 DIslope 10.0 DIsd 2.93 Rez 0.81 favs_in_top100=0 favs_listed=0
+small   any    narrowing n=  434 designs_in_top20=20 runs= 4 246x188x79   H 90 sd 16 V 86 sd 15 DIslope 4.0 DIsd 1.66 Rez 0.20 favs_in_top100=0 favs_listed=0
+compact wide   even      n= 5815 designs_in_top20=20 runs= 6 409x259x175  H 88 sd 9 V 66 sd 11 DIslope 2.8 DIsd 0.99 Rez 0.23 favs_in_top100=0 favs_listed=0
+compact wide   small     n= 5815 designs_in_top20=20 runs= 3 406x230x139  H 87 sd 9 V 70 sd 14 DIslope 2.7 DIsd 1.06 Rez 0.25 favs_in_top100=0 favs_listed=0
+compact wide   load      n= 5814 designs_in_top20=20 runs= 8 468x280x232  H 78 sd 12 V 61 sd 10 DIslope 5.2 DIsd 1.60 Rez 0.65 favs_in_top100=0 favs_listed=0
+compact wide   narrowing n= 5815 designs_in_top20=20 runs= 6 406x259x179  H 86 sd 8 V 66 sd 13 DIslope 3.0 DIsd 1.09 Rez 0.27 favs_in_top100=0 favs_listed=0
+compact std    even      n= 5815 designs_in_top20=20 runs= 2 263x272x218  H 89 sd 11 V 55 sd 12 DIslope 3.6 DIsd 1.48 Rez 1.13 favs_in_top100=0 favs_listed=0
+    13d6070a4f54 FREEFORM  346x293x246 | H 85 (67-102) in 0.64 | V 56 (44-98) in 0.81 | DIsd 1.19 sl 2.6 | Rez 0.29
+    294428751a84 FREEFORM  263x272x218 | H 89 (69-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.51 sl 3.6 | Rez 1.15
+    1253fe8203c1 FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.48 sl 3.6 | Rez 1.13
+    eee479ea444d FREEFORM  263x272x218 | H 89 (68-121) in 0.60 | V 55 (44-91) in 0.81 | DIsd 1.49 sl 3.6 | Rez 1.13
+    d0ceec95d58c FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.48 sl 3.6 | Rez 1.12
+    e7dc5ff3cfe8 FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.48 sl 3.6 | Rez 1.13
+    6e3822bed279 FREEFORM  263x272x218 | H 89 (68-121) in 0.60 | V 55 (44-91) in 0.81 | DIsd 1.48 sl 3.6 | Rez 1.14
+    d3b3b0fa0a4d FREEFORM  263x272x218 | H 89 (68-121) in 0.63 | V 55 (44-91) in 0.81 | DIsd 1.48 sl 3.6 | Rez 1.13
+    40975f6cbfa0 FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.47 sl 3.6 | Rez 1.12
+    5f2456ec318a FREEFORM  263x272x218 | H 89 (68-120) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.47 sl 3.6 | Rez 1.14
+    4209805fb898 FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.48 sl 3.6 | Rez 1.13
+    ee7b32dc69dc FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.48 sl 3.6 | Rez 1.12
+    78692fc4633a FREEFORM  263x272x218 | H 89 (68-121) in 0.63 | V 55 (44-91) in 0.81 | DIsd 1.49 sl 3.6 | Rez 1.14
+    d8a45eda95f6 FREEFORM  263x272x218 | H 89 (68-121) in 0.68 | V 55 (44-91) in 0.81 | DIsd 1.48 sl 3.6 | Rez 1.13
+    7b460d233955 FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.47 sl 3.6 | Rez 1.13
+    2e53631bc942 FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.47 sl 3.6 | Rez 1.12
+    a16a977b7544 FREEFORM  263x272x218 | H 89 (68-120) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.46 sl 3.5 | Rez 1.12
+    95e66cd331cc FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.47 sl 3.6 | Rez 1.13
+    3693cf3721a8 FREEFORM  263x272x218 | H 89 (68-120) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.47 sl 3.6 | Rez 1.12
+    5a1c535d6439 FREEFORM  263x272x218 | H 89 (68-121) in 0.65 | V 55 (44-91) in 0.81 | DIsd 1.47 sl 3.6 | Rez 1.11
+compact std    small     n= 5815 designs_in_top20=20 runs= 2 263x272x218  H 89 sd 11 V 55 sd 12 DIslope 3.6 DIsd 1.47 Rez 1.13 favs_in_top100=0 favs_listed=0
+compact std    load      n= 5814 designs_in_top20=20 runs= 8 411x292x209  H 77 sd 8 V 58 sd 19 DIslope 6.2 DIsd 1.87 Rez 0.59 favs_in_top100=0 favs_listed=0
+compact std    narrowing n= 5815 designs_in_top20=20 runs= 2 263x272x218  H 89 sd 11 V 55 sd 12 DIslope 3.6 DIsd 1.46 Rez 1.12 favs_in_top100=0 favs_listed=0
+compact narrow even      n= 5815 designs_in_top20=19 runs=12 462x270x297  H 61 sd 8 V 50 sd 15 DIslope 5.5 DIsd 1.79 Rez 0.85 favs_in_top100=0 favs_listed=0
+compact narrow small     n= 5815 designs_in_top20=20 runs= 6 370x213x208  H 62 sd 11 V 56 sd 21 DIslope 6.0 DIsd 2.13 Rez 0.36 favs_in_top100=0 favs_listed=0
+compact narrow load      n= 5814 designs_in_top20=18 runs=11 462x266x297  H 61 sd 8 V 50 sd 15 DIslope 5.6 DIsd 1.81 Rez 0.85 favs_in_top100=0 favs_listed=0
+compact narrow narrowing n= 5815 designs_in_top20=20 runs= 9 414x272x282  H 60 sd 7 V 52 sd 14 DIslope 4.4 DIsd 1.59 Rez 1.03 favs_in_top100=0 favs_listed=0
+compact any    even      n=11074 designs_in_top20=17 runs= 7 109x110x62   H 112 sd 45 V 98 sd 39 DIslope 12.4 DIsd 3.58 Rez 0.05 favs_in_top100=0 favs_listed=0
+compact any    small     n=11074 designs_in_top20=17 runs= 7 109x110x62   H 112 sd 45 V 98 sd 39 DIslope 12.4 DIsd 3.58 Rez 0.05 favs_in_top100=0 favs_listed=0
+compact any    load      n=10957 designs_in_top20=20 runs= 5 335x279x292  H 57 sd 15 V 52 sd 13 DIslope 7.5 DIsd 2.35 Rez 0.96 favs_in_top100=0 favs_listed=0
+compact any    narrowing n= 5973 designs_in_top20=20 runs=15 375x292x168  H 78 sd 9 V 67 sd 11 DIslope 3.0 DIsd 1.25 Rez 0.36 favs_in_top100=0 favs_listed=0
+medium  wide   even      n=17552 designs_in_top20=20 runs= 6 575x376x239  H 86 sd 4 V 62 sd 5 DIslope 1.5 DIsd 0.53 Rez 0.26 favs_in_top100=0 favs_listed=3
+medium  wide   small     n=17552 designs_in_top20=20 runs= 3 409x218x140  H 86 sd 9 V 68 sd 15 DIslope 2.8 DIsd 1.07 Rez 0.26 favs_in_top100=0 favs_listed=3
+medium  wide   load      n=17546 designs_in_top20=20 runs= 4 500x390x286  H 81 sd 4 V 60 sd 5 DIslope 0.9 DIsd 0.61 Rez 0.77 favs_in_top100=0 favs_listed=3
+medium  wide   narrowing n=17552 designs_in_top20=20 runs= 6 565x367x234  H 84 sd 4 V 62 sd 5 DIslope 1.9 DIsd 0.60 Rez 0.28 favs_in_top100=0 favs_listed=3
+medium  std    even      n=17552 designs_in_top20=20 runs=14 569x389x297  H 82 sd 5 V 56 sd 5 DIslope 1.2 DIsd 0.53 Rez 0.38 favs_in_top100=0 favs_listed=3
+medium  std    small     n=17552 designs_in_top20=20 runs= 2 263x272x218  H 89 sd 11 V 55 sd 12 DIslope 3.6 DIsd 1.47 Rez 1.13 favs_in_top100=0 favs_listed=3
+medium  std    load      n=17546 designs_in_top20=20 runs= 9 500x390x286  H 81 sd 4 V 58 sd 5 DIslope 1.9 DIsd 0.70 Rez 0.78 favs_in_top100=0 favs_listed=3
+medium  std    narrowing n=17552 designs_in_top20=20 runs=12 539x378x290  H 84 sd 6 V 56 sd 6 DIslope 1.6 DIsd 0.55 Rez 0.33 favs_in_top100=0 favs_listed=3
+medium  narrow even      n=17552 designs_in_top20=20 runs= 8 549x390x410  H 59 sd 4 V 47 sd 6 DIslope 1.5 DIsd 0.77 Rez 1.70 favs_in_top100=0 favs_listed=3
+medium  narrow small     n=17552 designs_in_top20=20 runs= 6 370x213x208  H 62 sd 11 V 56 sd 21 DIslope 6.0 DIsd 2.13 Rez 0.36 favs_in_top100=0 favs_listed=3
+medium  narrow load      n=17546 designs_in_top20=20 runs= 8 548x389x409  H 59 sd 4 V 47 sd 6 DIslope 1.5 DIsd 0.77 Rez 1.70 favs_in_top100=0 favs_listed=3
+medium  narrow narrowing n=17552 designs_in_top20=20 runs=12 542x376x381  H 60 sd 5 V 48 sd 8 DIslope 2.5 DIsd 1.02 Rez 1.31 favs_in_top100=0 favs_listed=3
+medium  any    even      n=29540 designs_in_top20=17 runs= 7 109x110x62   H 112 sd 45 V 98 sd 39 DIslope 12.4 DIsd 3.58 Rez 0.05 favs_in_top100=0 favs_listed=3
+medium  any    small     n=29540 designs_in_top20=17 runs= 7 109x110x62   H 112 sd 45 V 98 sd 39 DIslope 12.4 DIsd 3.58 Rez 0.05 favs_in_top100=0 favs_listed=3
+medium  any    load      n=29336 designs_in_top20=20 runs=14 399x380x362  H 57 sd 12 V 53 sd 11 DIslope 7.1 DIsd 2.08 Rez 1.23 favs_in_top100=0 favs_listed=3
+medium  any    narrowing n=18150 designs_in_top20=20 runs=19 402x334x274  H 67 sd 9 V 56 sd 9 DIslope 3.0 DIsd 1.16 Rez 0.81 favs_in_top100=0 favs_listed=3
+any     wide   even      n=32549 designs_in_top20=20 runs= 6 577x378x241  H 86 sd 4 V 62 sd 4 DIslope 1.4 DIsd 0.48 Rez 0.26 favs_in_top100=0 favs_listed=11
+any     wide   small     n=32534 designs_in_top20=20 runs= 3 409x218x140  H 86 sd 9 V 68 sd 15 DIslope 2.8 DIsd 1.07 Rez 0.26 favs_in_top100=0 favs_listed=11
+any     wide   load      n=32535 designs_in_top20=20 runs= 5 500x390x286  H 81 sd 4 V 60 sd 5 DIslope 0.9 DIsd 0.61 Rez 0.77 favs_in_top100=0 favs_listed=11
+any     wide   narrowing n=32549 designs_in_top20=20 runs= 7 569x359x234  H 84 sd 4 V 61 sd 5 DIslope 2.1 DIsd 0.64 Rez 0.29 favs_in_top100=0 favs_listed=11
+any     std    even      n=32549 designs_in_top20=20 runs=14 567x398x348  H 84 sd 6 V 55 sd 5 DIslope 1.2 DIsd 0.52 Rez 0.39 favs_in_top100=0 favs_listed=11
+any     std    small     n=32534 designs_in_top20=20 runs= 2 263x272x218  H 89 sd 11 V 55 sd 12 DIslope 3.6 DIsd 1.47 Rez 1.13 favs_in_top100=0 favs_listed=11
+any     std    load      n=32535 designs_in_top20=20 runs= 9 500x390x288  H 81 sd 4 V 58 sd 5 DIslope 1.9 DIsd 0.70 Rez 0.78 favs_in_top100=0 favs_listed=11
+any     std    narrowing n=32549 designs_in_top20=20 runs=12 573x394x349  H 85 sd 6 V 55 sd 5 DIslope 1.6 DIsd 0.55 Rez 0.39 favs_in_top100=0 favs_listed=11
+any     narrow even      n=32549 designs_in_top20=20 runs= 9 581x453x453  H 57 sd 5 V 46 sd 3 DIslope 0.6 DIsd 0.60 Rez 1.58 favs_in_top100=0 favs_listed=11
+any     narrow small     n=32534 designs_in_top20=20 runs= 6 370x213x208  H 62 sd 11 V 56 sd 21 DIslope 6.0 DIsd 2.13 Rez 0.36 favs_in_top100=0 favs_listed=11
+any     narrow load      n=32535 designs_in_top20=19 runs= 8 580x429x449  H 57 sd 5 V 45 sd 4 DIslope 1.1 DIsd 0.68 Rez 1.57 favs_in_top100=0 favs_listed=11
+any     narrow narrowing n=32549 designs_in_top20=18 runs= 7 589x430x461  H 56 sd 5 V 44 sd 5 DIslope 2.0 DIsd 0.71 Rez 1.58 favs_in_top100=0 favs_listed=11
+any     any    even      n=49681 designs_in_top20=17 runs= 7 109x110x62   H 112 sd 45 V 98 sd 39 DIslope 12.4 DIsd 3.58 Rez 0.05 favs_in_top100=0 favs_listed=11
+any     any    small     n=49681 designs_in_top20=17 runs= 7 109x110x62   H 112 sd 45 V 98 sd 39 DIslope 12.4 DIsd 3.58 Rez 0.05 favs_in_top100=0 favs_listed=11
+any     any    load      n=49439 designs_in_top20=18 runs=14 537x477x388  H 59 sd 17 V 57 sd 15 DIslope 8.4 DIsd 2.45 Rez 1.02 favs_in_top100=0 favs_listed=11
+any     any    narrowing n=33775 designs_in_top20=20 runs=18 512x385x296  H 66 sd 8 V 56 sd 9 DIslope 3.0 DIsd 1.11 Rez 0.65 favs_in_top100=0 favs_listed=11

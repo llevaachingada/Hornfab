@@ -1,6 +1,10 @@
 # Test-failure handoff for a senior agent — 2026-12-02
 
-**Status:** READ-ONLY HANDOFF. No fix has been applied to any failing test, source or contract.
+**Status:** CLOSED 2026-12-09 — retained as historical triage. All 73 IDs were removed by the
+2026-12-02/09 remediation; the surviving release posture (P0 generator-digest revert, capability
+lanes, interpreter limits) is in
+[`docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`](../../handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md).
+Original status line follows: READ-ONLY HANDOFF. No fix had been applied at the time of writing.
 **Evidence:** `runs/junit/final_2026-12-02.xml` (6928 cases, 73 bad, 39 skipped, 6816 passed,
 wall 503.9 s at `-n 6` with caps), `runs/junit/final_2026-12-02.log`. Serial reproduction:
 `runs/junit/failure_traces.txt`; extraction script `runs/junit/failure_detail.py`.

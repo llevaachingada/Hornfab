@@ -1,6 +1,10 @@
 # Test-suite efficiency review — measured burden and low-risk reductions (2026-11-12)
 
-**Status:** PROPOSAL (owner decides; nothing in this document was applied). **Author:** day-plan orchestration
+**Status (2026-12-09): HISTORICAL / CLOSED.** The applicable recommendations were implemented or
+superseded by the 2026-11-13 optimization and the 2026-12-01/02/09 test-infrastructure passes; the
+current policy is `docs/guides/TEST_TARGETING_2026-12-01.md` and
+`docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`. Retained as measurement/provenance.
+Original status follows: PROPOSAL (owner decides). **Author:** day-plan orchestration
 session, senior research pass. **Related:** `docs/CONTINUITY.md` 2026-11-12 entries, `docs/ISSUES.md`
 2026-11-12 block, `NOTES_FOR_SENIOR.md` 2026-11-12 block, `.github/workflows/ci.yml`,
 `docs/plans`/day plan `IMPLEMENTATION_PLAN_2026-11-12_DAY.md` section 0 rule 3.

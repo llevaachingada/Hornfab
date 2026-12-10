@@ -1,0 +1,29 @@
+eligible 49696 | support 700-8k 33775 | of those outside ledger 25554 | no 700-8k support 15921
+strict(H70-90,V.9,sd1) rows 31 designs 26 in ledger 22 outside 9 at 2 m 0 loaded>=0.5 24 | ids rows with obj ver {'4': 0, '7': 3, '10': 0, '11': 28, 'None': 0}
+loose(H65-95,V.8,sd1.2) rows 502 designs 478 in ledger 187 outside 315 at 2 m 2 loaded>=0.5 281 | ids rows with obj ver {'4': 2, '7': 174, '10': 0, '11': 326, 'None': 0}
+tight(H72-88,V.9,sd1) rows 23 designs 18 in ledger 17 outside 6 at 2 m 0 loaded>=0.5 19 | ids rows with obj ver {'4': 0, '7': 2, '10': 0, '11': 21, 'None': 0}
+coverage part of H700pm5: of the best 100/500 rows in the library, outside the ledger: 41 201
+H top 20 configs {'fav010_p01_q01': 1, 'fav010_p01_q10': 1, 'fav010_mrnp05': 1, 'fav010_p01_q07': 1, 'fav010_p01_q03': 1, 'fav010_p01_q08': 1, 'fav010_p01_q05': 1, 'fav010_p01_q02': 1, 'mc_mrnp01__e12': 1, 'fav010_p01_q04': 1, 'fav010_mrnp01': 1, 'fav010_p01_q06': 1, 'fav010_v2p_cma_s99': 7, 'fav010_mrnp02': 1}
+C top 20 configs {'osse_morph_r1': 1, 'favP1__split_2in': 1, 'favL__2in_c500': 1, 'cd11c__ext_throat_hvlaw': 2, 'home_ext_throat_v11_open': 11, 'photo_osse_morph_xo900_v11': 2, 'favL__2in_home': 1, 'r3_fav': 1}
+C distinct groups 882 favourite's group rank {'FAV-001': 66, 'FAV-002': 1, 'FAV-003': 1, 'FAV-004': 1, 'FAV-005': 2, 'FAV-006': 198, 'FAV-007': 81, 'FAV-008': 75, 'FAV-009': 286, 'FAV-010': 36, 'FAV-011': 216}
+H distinct groups 882 favourite's group rank {'FAV-001': 25, 'FAV-002': 66, 'FAV-003': 66, 'FAV-004': 66, 'FAV-005': 56, 'FAV-006': 115, 'FAV-007': 221, 'FAV-008': 8, 'FAV-009': 123, 'FAV-010': 1, 'FAV-011': 86}
+per-brief native best: brief | J | rank C | rank H | H,V mean
+  compact400_xo1000_80x50_hf1440_v11cd_open                      3.05  1289  1913  66/53 sl 2.0
+  compact400_xo1000_80x50_hf1440_v11cd_open_pm5const_2026-11-27  8.30  3491  1377  70/58 sl 1.1
+  compact400_xo1000_w90x50_hf1440_v11cd                          3.29  4377  2463  73/68 sl 2.5
+  compact500_xo900_80x50_hf1440_v11cd                            2.16   848  2264  63/57 sl 1.2
+  compact500_xo900_80x50_hf1440_v11cd_open                       1.71    87  7171  70/54 sl 0.7
+  compact500_xo900_80x50_hf2in_v11cd                             1.89     1  1381  64/58 sl 1.1
+  fav008_compact500_xo1000_v11cd_pm5const                        3.84   894   392  74/50 sl 1.0
+  room_landscape_80x50_700_hf1440_v11cd                          3.29    14   536  67/54 sl 0.7
+  room_landscape_80x50_700_hf1440_v11cd_open                     3.10     4  4538  70/53 sl 0.4
+  room_landscape_80x50_700_hf1440_v11cd_size5                    3.71   170     1  78/51 sl 1.4
+  room_landscape_80x50_700_hf2in_v11cd                           2.79     2   903  67/58 sl 2.0
+  room_landscape_80x50_900_hf1440_v11cd                          2.90    13  2784  61/49 sl 1.1
+  room_landscape_80x50_900_hf1440_v11cd_open115                  2.00   346    61  79/52 sl 0.9
+  room_landscape_80x50_900_hf1440_v11cd_open115_pm5const_size5   2.54   256    85  78/50 sl 0.9
+  room_landscape_80x50_900_hf1440_v11cd_sculpted_cma             2.07   452   217  75/49 sl 0.9
+  room_landscape_80x60_700_hf1440_v11cd_home400B                 5.14  2564  1173  74/57 sl 3.4
+  room_w90x50_700_hf1440_v11cd                                   5.32  2763  1447  85/67 sl 1.9
+  room_w90x50_700_hf1440_v11cd_open                              4.76  1896   857  77/65 sl 1.5
+  room_w90x60_700_hf1440_v11cd                                   5.35  2965  1780  85/70 sl 1.3

@@ -1,0 +1,118 @@
+name: home_extension_xwaist
+family: FREEFORM
+description: True horizontal waist and recovery, rounded shoulders, outward vertical
+  relief. V5gd on compact X rollback 9c5bef58145a
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+  rows:
+    type: directional_throat_v5gd
+    parent_grid:
+      name: grid
+      rows:
+        type: osse_rollback
+      n_phi: 49
+      n_s: 96
+      wall_thickness_mm: 3.0
+      span: quarter
+    parent_knobs:
+      g_L_mm: 203.7412050692
+      g_a_h_deg: 38.3649110561
+      g_a_v_deg: 24.6001300812
+      g_k: 1.0
+      g_n: 3.1549925329
+      g_q: 0.996
+      g_r_lip_mm: 12.0765579771
+      g_s: 0.3366239644
+      g_sf_ab: 0.700115251
+      g_sf_amt: 0.3380692293
+      g_sf_m: 4.0
+      g_sf_n1: 1.8
+      g_sf_n2: 7.0
+      g_sf_start: 0.25
+      g_wrap_deg: 133.1286714226
+    parent_id: 9c5bef58145a
+seed_params:
+  g_dt5_depth_frac: 0.23
+  g_dt5_waist_u: 0.082
+  g_dt5_onset_frac: 0.168498
+  g_dt5_hold_u: 0.055
+  g_dt5_recovery_frac: 0.233696
+  g_dt5_crest_radius_mm: 4.265962
+  g_dt5_shoulder_deg: 35.331291
+  g_dt5_diagonal_mm: -0.7
+  g_dt5_v_relief_mm: 0.515288
+  g_dt5_crest_growth: 0.488036
+bounds:
+  g_dt5_depth_frac:
+    lo: 0.22
+    hi: 0.255
+    search: true
+  g_dt5_waist_u:
+    lo: 0.074
+    hi: 0.088
+    search: true
+  g_dt5_onset_frac:
+    lo: 0.1
+    hi: 0.32
+    search: true
+  g_dt5_hold_u:
+    lo: 0.048
+    hi: 0.065
+    search: true
+  g_dt5_recovery_frac:
+    lo: 0.2
+    hi: 0.45
+    search: true
+  g_dt5_crest_radius_mm:
+    lo: 3.175
+    hi: 6.5
+    search: true
+  g_dt5_shoulder_deg:
+    lo: 31
+    hi: 42
+    search: true
+  g_dt5_diagonal_mm:
+    lo: -1.25
+    hi: 0.2
+    search: true
+  g_dt5_v_relief_mm:
+    lo: 0.3
+    hi: 1.2
+    search: true
+  g_dt5_crest_growth:
+    lo: 0
+    hi: 1.1
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24500
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  infeasible_penalty: resample_strict
+  popsize: null
+  tolfun: 0.0
+  budget: 300
+  max_attempts: 630
+  sigma0: 0.09
+  seed: 120905
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml

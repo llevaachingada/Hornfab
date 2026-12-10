@@ -1,0 +1,112 @@
+name: reseed_fav009_beak
+family: FREEFORM
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+description: December 8 home reseed from stored design ade407ab4ebf in 20261126T023830Z-screen-8991b8.
+generator:
+  n_phi: 15
+  n_s: 32
+  wall_thickness_mm: 3.0
+  name: grid
+  rows:
+    type: beak_v1
+    parent_rows:
+      type: rows_bb_v1
+      parent_rows:
+        type: iwata_ar
+  seed_policy: explicit
+seed_params:
+  g_T: 1.4040424492
+  g_ar_m: 1.4099485952
+  g_ar_p: 4.1015083698
+  g_fc_hz: 459.2638269562
+  g_stop_deg: 118.97109377
+  g_bb_v: 0.0057324821
+  g_bb_throat_frac: 0.2994633505
+  g_bb_h: 0.984989642
+  g_bb_rollin_frac: 0.1606565937
+  g_rb_start_frac: 0.674722402
+  g_rb_d_mm: -8.6420396333
+  g_rb_v_mm: 29.2309215489
+  g_rb_h_mm: -12.5527066723
+bounds:
+  g_T:
+    lo: 1.2
+    hi: 1.6
+    search: true
+  g_ar_m:
+    lo: 1.19
+    hi: 1.6
+    search: true
+  g_ar_p:
+    lo: 4.1015083698
+    hi: 4.1015083698
+    search: false
+  g_fc_hz:
+    lo: 395
+    hi: 535
+    search: true
+  g_stop_deg:
+    lo: 106
+    hi: 128
+    search: true
+  g_bb_v:
+    lo: 0
+    hi: 0.24
+    search: true
+  g_bb_throat_frac:
+    lo: 0.2994633505
+    hi: 0.2994633505
+    search: false
+  g_bb_h:
+    lo: 0.72
+    hi: 1.0
+    search: true
+  g_bb_rollin_frac:
+    lo: 0.1606565937
+    hi: 0.1606565937
+    search: false
+  g_rb_start_frac:
+    lo: 0.674722402
+    hi: 0.674722402
+    search: false
+  g_rb_d_mm:
+    lo: -8.6420396333
+    hi: -8.6420396333
+    search: false
+  g_rb_v_mm:
+    lo: 16
+    hi: 42
+    search: true
+  g_rb_h_mm:
+    lo: -25
+    hi: 3
+    search: true
+mesh:
+  dof_cap_final: 24000
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_per_triangle: 0.51
+  epw: 6.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 100
+  budget_counts: valid
+  max_attempts: 230
+  sigma0: 0.1
+  seed: 120803
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
