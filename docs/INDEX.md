@@ -303,3 +303,5 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [handoffs/HORN_WOOFER_REMAINING_2026-12-02.md](handoffs/HORN_WOOFER_REMAINING_2026-12-02.md) — remaining integration gaps, product/science issues and the validation baseline the next agent must preserve. **CURRENT**
 - GUI modules (registered in `CODE_MAP.md`): `gui/data_hw_design.py` (design-first rows from recorded state only), `gui/data_hw_study.py` (bounded crossover-study browser/comparison), `gui/data_hw_calibration.py` (store-scoped calibration-record catalog, never the authority). **CURRENT**
 - Tests (hermetic, no solver/GPU): `tests/system/test_gui_hw_assembly.py`, `test_gui_hw_calibration.py`, `test_gui_hw_study.py`, `test_calibration_scenarios.py`, `test_crossover_metrics.py`. **CURRENT**
+
+[**Orchestrator handoff 2026-12-09**](handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md) - successor plan: verified state of all three lanes, exact verification commands, remaining work packages with their acceptance tests (WP3/WP4/WP5/WP6, C, F, H 3-7, E dispatch), expand/harden list, four-wave parallel plan, owner decisions, skill table and start prompt. **CURRENT**.

@@ -1,5 +1,19 @@
 # CONTINUITY
 
+## 2026-12-09 - Successor orchestrator handoff written (branch `explorer-live-2026-12-08`)
+
+- **`docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md`** carries the next session: reading order,
+  non-negotiable rules, the verified state of all three branches, exact verification commands, the
+  remaining work packages with their frozen acceptance tests (WP3 scoring, WP4 groups/ties, WP5 tie
+  margin, WP6 two-way intake, C admission, F data safety, H 3-7, E dispatch), an expand/harden list,
+  a four-wave parallel plan, the owner decisions still open, the skill/grounding table, a definition
+  of done and a ready start prompt.
+- **Current heads at handoff:** Explorer `4909a87d`, build lane `35bf9b3f`, cleanup `ea59bb29`;
+  tag `pre-cleanup-2026-12-08` -> `54e608c8`; draft PRs #86/#87/#88. No merge.
+- **Open conflicts restated there:** the two home-brief identities (band 900/tolerance 0.0625 vs
+  band 350/0.165), `objective/replay.py` path-dependent brief hash, old study packages refusing after
+  the BOM fix, the untracked STEP B-reps, and the owner-only cleanup list.
+
 ## 2026-12-09 - Explorer live index (branch `explorer-live-2026-12-08`)
 
 - **Explorer is live over every solve, server-side.** New `hornlab_search/explorer/live.py`: a
