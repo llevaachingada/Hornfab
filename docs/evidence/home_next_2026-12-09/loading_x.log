@@ -1,0 +1,32 @@
+| config | ok | dofs / cap | mouth W x H mm | depth mm | envelope | driver coupling | note |
+|---|---|---|---|---|---|---|---|
+
+
+| x_control | yes | 4535 / 24000 | 496 x 354 | 215 | fits (exploration) | round, matches the exit |  |
+
+
+| x_exit50 | yes | 4711 / 24000 | 499 x 358 | 215 | fits (exploration) | round, matches the exit |  |
+
+
+| x_kv15 | yes | 4445 / 24000 | 496 x 342 | 215 | fits (exploration) | round, matches the exit |  |
+
+
+| x_kv2 | yes | 4409 / 24000 | 496 x 332 | 215 | fits (exploration) | round, matches the exit |  |
+
+
+| x_kv3 | yes | 4329 / 24000 | 496 x 319 | 215 | fits (exploration) | round, matches the exit |  |
+
+
+| x_long | yes | 4907 / 24000 | 517 x 367 | 225 | fits (exploration) | round, matches the exit |  |
+
+
+| x_neutral | yes | 4535 / 24000 | 496 x 354 | 215 | fits (exploration) | round, matches the exit |  |
+
+
+| x_pinch | yes | 4703 / 24000 | 496 x 354 | 215 | fits (exploration) | round, matches the exit |  |
+
+
+| x_recovery | yes | 4698 / 24000 | 496 x 354 | 215 | fits (exploration) | round, matches the exit |  |
+
+
+| x_short | yes | 4215 / 24000 | 476 x 340 | 205 | fits (exploration) | round, matches the exit |  |

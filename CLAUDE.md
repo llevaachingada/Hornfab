@@ -4,6 +4,8 @@ Project instructions live in [`AGENTS.md`](AGENTS.md); where this file conflicts
 
 For new v11+ campaigns, the mandatory [size policy](docs/knowledge/SIZE_POLICY.md) in AGENTS.md supersedes historical hard-envelope guidance.
 
+**OWNER RULE:** a horn holds ONE constant angle; "within 5 degrees" is where that angle may sit, not a range to wander in. See AGENTS.md.
+
 ## Acoustic scope (keep: `tests/agent_bench/cases/case_16.yaml` reads this file)
 
 Before acoustic, geometry, scoring or optimization decisions, read

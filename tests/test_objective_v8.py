@@ -11,6 +11,8 @@ here:
   defaults (``V8_MEASURED_TOLERANCES`` / ``V8Params.for_class``) are the only shipped numbers;
 * loading / f11 / round-throat are HARD REFUSALS (the 1e3 failure penalty, ``gate_failed`` = 1),
   never weights: ``load`` is not a v8 term at all;
+* the diagnostics v8 stores are exactly the ones a v8 path can measure: v7's loading-window block
+  minus ``oa_excess_raw`` (v7's H12 opt-in, which v8 has no knob for);
 * the raws of zero-weight terms (distd / diag / flat_cv) are still measured (the tolerance
   calibration and any re-weighting need the real values);
 * determinism: the same inputs give byte-identical terms, and the scorer never raises.
@@ -101,18 +103,39 @@ def test_v8_key_set_is_v4_minus_load_plus_the_extras():
     assert V8_DEFAULT_WEIGHTS == {"cov": 1.0, "rip": 1.0, "di": 0.3, "dislope": 0.5, "flat": 0.5,
                                   "distd": 0.0, "diag": 0.0, "flat_cv": 0.0}
     assert "load" not in V8_ALL_KEYS and "load" not in V8_DEFAULT_WEIGHTS
-    # The stored key set is v8's weighted terms plus the header keys plus the C1 diagnostic
-    # block it shares with v7 by design (``V8_DIAGNOSTIC_KEYS = V7_DIAGNOSTIC_KEYS``) plus
-    # the refusal flag. ``oa_excess_raw`` joined v7's C1 block in commit 4db14538 (2026-11-16,
-    # H12 opt-in off-axis excess, ``objective.oa_excess_tol``): it is a read-only diagnostic,
-    # never a weight, and under v8 it stays unmeasured (v8 has no H12 knob), so the v4-minus-
-    # load relation above is untouched. Both halves are pinned: the inheritance AND the exact
-    # diagnostic set, so no further key can leak in silently.
+    # The stored key set is v8's weighted terms plus the header keys plus its diagnostic block
+    # plus the refusal flag. The diagnostic block is v7's C1 block MINUS ``oa_excess_raw``:
+    # that key joined v7 in commit 4db14538 as the H12 opt-in off-axis excess, and v8 has no
+    # H12 knob, so inheriting it would advertise a diagnostic v8 can never measure
+    # (``v8_raw_terms`` leaves it at NAN_TERM_FILL). Both halves are pinned: the exact
+    # v7-minus-one relation AND the exact diagnostic set, so no key can leak in silently.
     assert set(V8_DIAGNOSTIC_KEYS) == {"lfp20_hz", "lfp50_hz", "rez_min_from_fx", "f11_hz",
-                                      "loaded_hi_hz", "oa_excess_raw"}
+                                      "loaded_hi_hz"}
+    assert V8_DIAGNOSTIC_KEYS == tuple(k for k in V7_DIAGNOSTIC_KEYS if k != "oa_excess_raw")
     assert set(V8_ALL_KEYS) == set(V8_WEIGHTED_KEYS) | {
         "penalty", "total", "n_nan", "n_in_band", "di_estimated", "gate_failed"
-    } | set(V7_DIAGNOSTIC_KEYS)
+    } | (set(V7_DIAGNOSTIC_KEYS) - {"oa_excess_raw"})
+
+
+def test_every_stored_v8_diagnostic_is_measurable():
+    """v8 must not advertise a diagnostic it can never measure.
+
+    ``oa_excess_raw`` is v7's H12 opt-in measurement (commit 4db14538).  v8 has no H12 knob, so
+    :func:`v8_raw_terms` can only ever leave that key at ``NAN_TERM_FILL``; carrying it would be
+    a stored "measurement" that never happens.  A loading-scored target exercises every
+    diagnostic v8 does keep, and each one comes back a real finite number.
+    """
+    t = _target(f0_hz=600.0, band_hi_hz=8000.0, z_min=0.7)
+    f = np.array([300.0, 600.0, 1200.0, 2400.0, 5584.0, 8000.0])
+    m = _metrics(f, t, z=[0.60, 0.62, 0.65, 0.70, 0.55, 0.29], scalars={"f11_hz": 5584.0})
+    j, terms = objective_v8(m, None, True, t, None, _params())
+    assert terms["gate_failed"] == 0.0 and j < 1.0
+    assert "oa_excess_raw" not in terms
+    assert "oa_excess_raw" not in V8_DIAGNOSTIC_KEYS
+    assert set(terms) == set(V8_ALL_KEYS)
+    for key in V8_DIAGNOSTIC_KEYS:
+        assert key in terms, key
+        assert math.isfinite(float(terms[key])) and terms[key] != NAN_TERM_FILL, key
 
 
 def test_params_require_every_tolerance_and_reject_bad_values():

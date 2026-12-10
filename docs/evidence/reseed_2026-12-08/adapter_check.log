@@ -1,0 +1,14 @@
+C:\Users\hunte\Hrns\oc-wt\bo-study\bayes-venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+C:\Users\hunte\Hrns\oc-wt\bo-study\bayes-venv\Lib\site-packages\gpytorch\models\exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+  warnings.warn(
+fav004_2in d5667867185e round trip and explicit brief parity OK
+fav007_osse ce14b43d58c8 round trip and explicit brief parity OK
+fav009_beak cc7a9b721a99 round trip and explicit brief parity OK
+fav010_dir_finish f881b9963ad1 round trip and explicit brief parity OK
+fav010_meridians_a b78e366a45d7 round trip and explicit brief parity OK
+fav010_meridians_b b78e366a45d7 round trip and explicit brief parity OK
+rosse_dir_a 48a606bb82e8 round trip and explicit brief parity OK
+rosse_dir_b 770578deb98f round trip and explicit brief parity OK
+Strict constancy J: constant 46=0.000, constant 50=0.000, alternating 45/55=1.515
+CPU-only TuRBO proposed a finite vector from 100 synthetic same-space rows

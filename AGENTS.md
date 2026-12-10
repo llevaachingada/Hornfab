@@ -20,6 +20,16 @@ intentionally non-CD horns. New construction/objective priorities: `hornlab-typo
 4. When two sources conflict, the newer dated owner amendment wins; record it in
    `NOTES_FOR_SENIOR.md` instead of improvising a third rule.
 
+## OWNER RULE: one constant angle (2026-11-25, restated 2026-12-08). Do not regress this
+
+**A horn must hold ONE constant beam angle.** "Within 5 degrees" says where that one angle may sit (H 75-85, V 45-55 for 80 x 50). It does
+**not** mean any width in the range is fine. Constant 47 = constant 50. Wandering between 45 and 55 is a much worse horn. H and V count equally.
+
+- Every new search, ranking, brief, seed choice and report follows this. Report each plane's angle **and** wobble.
+- A corridor without `objective.constancy` breaks the rule. `hornlab-search search` refuses it. Never weaken that check or its tests.
+- The old corridor rule is allowed only when the owner asks for it in the current conversation. Older briefs, plans and scores are not permission.
+- Full goal: `docs/evidence/home_goal_2026-12-08/README.md`.
+
 ## One consolidated checkout (owner amendment 2026-11-12)
 
 Work only in `C:/Users/hunte/Hrns/hornlab-search`; no worktrees or private copies unless the owner
@@ -129,6 +139,27 @@ modules). The standard full offline run deselects `native`; it is never deleted 
 still runs in its own category before checkpoints/releases and when diagnosing those areas.
 This supersedes the 2026-11-13 "everything in one fast lane" decision; it separates categories,
 it does not weaken or remove any assertion.
+
+**Owner adjudication 2026-12-09 — capability lanes and interpreter identity.** Optional-capability
+skips are valid only in an explicitly reduced-capability lane. A fully provisioned integrated
+validation lane sets `HORNLAB_REQUIRE_CAPABILITIES=1`; a missing mandatory capability (for example
+`ribs` or BoTorch) then FAILS the gate, it does not skip. `tests/conftest.py::optional_capability`
+implements that contract and `tests/test_capability_gate.py` pins both behaviours. The canonical
+matrix is production `.venv` (mesher/CAD/`ribs`, no BoTorch) and the sanctioned
+`bayes-venv` (Torch/BoTorch/GPyTorch); do not create a third dependency architecture. Name the
+interpreter and imported checkout in every validation report. Provisioning `[qd]` into the Bayesian
+runtime requires the recorded dependency/rollback evidence in
+[`docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`](docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md);
+a pip dry run alone is not numerical-equivalence evidence.
+
+**Generator replay identity.** `rows_bb_v1` (and other family) implementation digests hash the
+generator source files. Editing `design/generators/grid.py` (or its hashed siblings) changes the
+digest and can orphan saved recipes. An older digest is accepted ONLY through
+`rows_bb_v1_replay_allowlist.json`, written solely by
+`tools/geometry/rows_bb_replay_parity.py --write-allowlist` after every saved design with that digest
+rebuilds byte-identically. Never manually whitelist a digest or weaken the provenance check. The
+2026-12-09 adjudication reverted a report-only grid memory change to restore the accepted `3c0e…`
+digest; re-apply any such optimisation only with a fresh native parity run on an idle queue.
 
 ```powershell
 $env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1"; $env:NUMEXPR_NUM_THREADS="1"; $env:VECLIB_MAXIMUM_THREADS="1"

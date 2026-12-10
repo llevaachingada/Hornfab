@@ -746,11 +746,13 @@ def _search_body(args, argv, d) -> int:
     if why:
         print(why)
         return 2
-    from hornlab_search.search.campaign_size_policy import require_new_campaign, require_resume_policy, report
+    from hornlab_search.search.campaign_size_policy import (require_constant_angle, require_new_campaign,
+                                                            require_resume_policy, report)
     reason = getattr(args, "size_policy_exception", None)
     if args.resume:
         require_resume_policy(cfg, run_dir)
     else:
+        require_constant_angle(cfg)
         print(report(require_new_campaign(cfg, exception=reason), reason))
         run_dir = rundir.new_run_dir(d["runs"], args.mode)
     try:

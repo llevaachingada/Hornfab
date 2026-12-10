@@ -9,6 +9,7 @@ from ..objective.size_penalty import soft_penalty_block
 BASELINE = {"weight": 1.0, "tolerance": 0.05}
 BASELINE_CAP = 1.30
 BASELINE_SANITY_MM = 1200.0
+CORRIDOR_OVERRIDE = "HORNLAB_OWNER_ALLOWS_WANDERING_BEAM"
 
 
 def describe(cfg):
@@ -40,6 +41,29 @@ def require_new_campaign(cfg, *, exception=None, optimizer=None):
                           "use --size-policy-exception REASON only for an owner-approved "
                           f"experiment. Resolved policy: {json.dumps(info, sort_keys=True)}")
     return info
+
+
+def require_constant_angle(cfg):
+    """OWNER RULE (2026-11-25, repeated 2026-12-08): a horn must hold ONE constant angle inside the window.
+
+    A coverage corridor alone charges nothing for a beam that wanders inside it. Every new search with a
+    corridor therefore needs ``objective.constancy``. Do not remove or weaken this: see AGENTS.md.
+    """
+    import os
+    profile = ((getattr(cfg, "target_raw", None) or {}).get("coverage_profile") or {})
+    if cfg.objective_version < 9 or profile.get("mode") != "corridor":
+        return
+    constancy = (getattr(cfg, "objective_params", None) or {}).get("constancy") or {}
+    if float(constancy.get("weight") or 0) > 0:
+        return
+    reason = os.environ.get(CORRIDOR_OVERRIDE, "").strip()
+    if reason:
+        print(f"WARNING: searching with the wandering-beam corridor rule. Owner's stated reason: {reason}")
+        return
+    raise ConfigError("OWNER RULE: this brief accepts any beam width inside its corridor, so a wandering beam scores like a "
+                      "constant one. Add objective.constancy, or use --brief examples/briefs/home_two_way_2026-12-08/"
+                      "home_two_way_80x50_xo900_w500_steady.yaml. Only if the owner asked for the corridor rule in this "
+                      f"conversation, set {CORRIDOR_OVERRIDE} to their words.")
 
 
 def require_resume_policy(cfg, run_dir):

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import json
 import re
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -281,3 +283,150 @@ def test_failed_verify_never_advertises_a_finished_run(tmp_path):
     assert f"{sid}/abc12345" not in ledger["solves"]
     view = study_solves(results, study_id=sid, runs_root=tmp_path / "runs", ledger=ledger)
     assert view["rows"][0]["verify_run_id"] is None
+
+
+# ---------------------------------------------------------------- cancel routing
+
+
+def _app_with_bridge(service, tmp_path, bridge):
+    from hornlab_search.gui.server import App
+    app = App(tmp_path, runs=tmp_path / "runs", study_service=service)
+    app._study_solve_jobs_by_root[service.store.root.resolve()] = bridge
+    return app
+
+
+def _wait_until(predicate, timeout=5.0):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if predicate():
+            return True
+        time.sleep(0.01)
+    return predicate()
+
+
+def test_cancel_routes_solve_design_to_the_ledger_and_is_idempotent(tmp_path):
+    service, sid = _study(tmp_path)
+    _attach(service, sid, "results", _results())
+    calls, started, gate = [], threading.Event(), threading.Event()
+
+    def parked(run_dir, design_hash, env):
+        started.set()
+        assert gate.wait(5), "test gate was never released"
+        return _fake_runner(calls)(run_dir, design_hash, env)
+
+    bridge = _job(service, tmp_path, gpu_busy=lambda: None, runner=parked)
+    app = _app_with_bridge(service, tmp_path, bridge)
+
+    job = bridge.submit(sid, _request())
+    assert started.wait(5), "the worker never reached the executor"
+    job = read_solve_ledger(service.store.root)["jobs"][job["job_id"]]
+    assert job["run_id"], "the worker must prepare its run before the child starts"
+
+    # No 'kind' hint: the pre-existing client body must still find the solve ledger.
+    cancelled = app.post(f"/api/studies/{sid}/cancel",
+                         {"job_id": job["job_id"], "idempotency_key": "c1"})
+    assert cancelled["status"] == "interrupted"
+    again = app.post(f"/api/studies/{sid}/cancel",
+                     {"job_id": job["job_id"], "idempotency_key": "c2"})
+    assert again["status"] == "interrupted"
+
+    gate.set()      # the child finishes normally; the GUI never signals it
+    run_dir = tmp_path / "runs" / job["run_id"]
+    assert _wait_until(lambda: [c[1] for c in calls] == ["abc12345"]), calls
+    assert (run_dir / "designs" / "abc12345" / "metrics.json").is_file(), "child was not killed"
+    assert f"{sid}/abc12345" not in read_solve_ledger(service.store.root)["solves"]
+
+
+def test_cancel_accepts_a_solve_design_kind_hint(tmp_path):
+    service, sid = _study(tmp_path)
+    _attach(service, sid, "results", _results())
+    bridge = _job(service, tmp_path, gpu_busy=lambda: None, synchronous=True,
+                  runner=_fake_runner())
+    app = _app_with_bridge(service, tmp_path, bridge)
+    job = bridge.submit(sid, _request())
+    assert job["status"] == "complete"
+    out = app.post(f"/api/studies/{sid}/cancel",
+                   {"job_id": job["job_id"], "idempotency_key": "c1", "kind": "solve_design"})
+    assert out["status"] == "complete"          # terminal solve view, not a CPU 404
+
+
+def test_duplicate_cancel_of_a_finished_solve_does_not_error(tmp_path):
+    service, sid = _study(tmp_path)
+    _attach(service, sid, "results", _results())
+    bridge = _job(service, tmp_path, gpu_busy=lambda: None, synchronous=True,
+                  runner=_fake_runner())
+    app = _app_with_bridge(service, tmp_path, bridge)
+    job = bridge.submit(sid, _request())
+    assert job["status"] == "complete"
+
+    first = app.post(f"/api/studies/{sid}/cancel",
+                     {"job_id": job["job_id"], "idempotency_key": "c1"})
+    second = app.post(f"/api/studies/{sid}/cancel",
+                      {"job_id": job["job_id"], "idempotency_key": "c2"})
+    assert first == second and first["status"] == "complete"
+
+
+def test_cancel_unknown_job_id_refuses_a_typed_404(tmp_path):
+    service, sid = _study(tmp_path)
+    _attach(service, sid, "results", _results())
+    bridge = _job(service, tmp_path, gpu_busy=lambda: None, synchronous=True,
+                  runner=_fake_runner())
+    app = _app_with_bridge(service, tmp_path, bridge)
+    with pytest.raises(Exception) as exc:
+        app.post(f"/api/studies/{sid}/cancel",
+                 {"job_id": "deadbeefdeadbeef", "idempotency_key": "c1"})
+    assert getattr(exc.value, "http_status",
+                   getattr(exc.value, "status_code", None)) == 404
+
+
+def test_cancel_refuses_an_id_claimed_by_both_ledgers(tmp_path, monkeypatch):
+    service, sid = _study(tmp_path)
+    _attach(service, sid, "results", _results())
+    bridge = _job(service, tmp_path, gpu_busy=lambda: None, synchronous=True,
+                  runner=_fake_runner())
+    app = _app_with_bridge(service, tmp_path, bridge)
+    job = bridge.submit(sid, _request())
+
+    # Make the CPU registry claim the same id: the route must refuse, not guess.
+    # Patch at class level: the study index may resolve its own service instance.
+    monkeypatch.setattr(StudyService, "get_cpu_job",
+                        lambda self, study_id, job_id: {"id": job_id, "status": "running"})
+    with pytest.raises(StudyJobError) as exc:
+        app.post(f"/api/studies/{sid}/cancel",
+                 {"job_id": job["job_id"], "idempotency_key": "c1"})
+    assert exc.value.http_status == 409 and "refuse to guess" in str(exc.value)
+
+
+def test_cancel_routes_cpu_job_and_still_terminates_the_owned_child(tmp_path):
+    service, sid = _study(tmp_path)
+    app = _app_with_bridge(service, tmp_path,
+                           _job(service, tmp_path, gpu_busy=lambda: None,
+                                runner=_fake_runner()))
+    seen = []
+
+    class FakeCpuBridge:
+        _gui_reconciled = True
+
+        def cancel(self, study_id, payload):
+            seen.append((study_id, payload))
+            return {"status": "interrupted", "job_id": payload["job_id"]}
+
+    class FakeProcess:
+        def __init__(self):
+            self.terminated = False
+
+        def poll(self):
+            return None
+
+        def terminate(self):
+            self.terminated = True
+
+    app._study_jobs_by_root[service.store.root.resolve()] = FakeCpuBridge()
+    process = FakeProcess()
+    app._study_processes["cpu-1"] = process
+
+    out = app.post(f"/api/studies/{sid}/cancel",
+                   {"job_id": "cpu-1", "idempotency_key": "c1"})
+    assert out["status"] == "interrupted"
+    assert seen == [(sid, {"job_id": "cpu-1", "idempotency_key": "c1"})]
+    assert process.terminated is True

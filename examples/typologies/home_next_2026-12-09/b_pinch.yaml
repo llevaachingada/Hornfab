@@ -1,0 +1,115 @@
+name: next_b_pinch
+family: FREEFORM
+brief_file: brief.yaml
+description: Home strict continuation of 20261209T204746Z-screen-fad467 / 292200a5570a.
+generator:
+  name: grid
+  seed_policy: explicit
+  n_phi: 49
+  n_s: 96
+  span: quarter
+  size_policy: report_only
+  wall_thickness_mm: 3.0
+  rows:
+    type: sculpted_rosse_dir_v2p_throat_v1
+    parent_spec:
+      wall_thickness_mm: 3.0
+      span: quarter
+      n_phi: 49
+      n_s: 96
+      rows:
+        body:
+          angle_deg:
+            d: 28.0
+            h: 37.5
+            v: 20.0
+          apex_radius:
+            d: 0.2820232949
+            h: 0.2820232949
+            v: 0.2820232949
+          apex_shift:
+            d: 0.85
+            h: 0.85
+            v: 0.85
+          bend:
+            d: 0.0002388511
+            h: 0.0002388511
+            v: 0.0002388511
+          exponent: 6.9356460581
+          height_mm: 442.9517420413
+          k: 2.4794610419
+          q: 3.0
+          tmax: 0.9669894771
+          width_mm: 575.4637409703
+        finish_start:
+          d: 0.76
+          h: 0.76
+          v: 0.76
+        type: sculpted_rosse_dir_v2p
+        parent_id: FAV-010
+        schema: sculpted-rosse-dir-v2p
+        implementation_sha256: 880554ca5e61415e680d88221e7ef81b4df536d74842556674500e879e1a24a0
+        driver:
+          radius_mm: 18.0
+          angle_deg: 2.0
+          cap: auto
+      size_policy: report_only
+      knobs:
+        g_angle_d_deg: 23.7199815072
+        g_angle_h_deg: 38.4845209758
+        g_angle_v_deg: 27.2245062925
+        g_apex_radius: 0.4069866653
+        g_apex_radius_v: 0.3332323392
+        g_apex_shift: 0.7400533437
+        g_apex_shift_v: 0.7473381403
+        g_exponent: 4.8257936083
+        g_height_mm: 340.5496756593
+        g_k: 3.276623899
+        g_q: 2.2721191965
+        g_tmax: 0.9770332426
+        g_width_mm: 429.2874390084
+    terms:
+      h_waist:
+        knots_mm:
+        - 14.0
+        - 22.0
+        - 50.0
+        radius_mm: 17.5
+        curvature_per_mm: 0.008
+        end_offset_mm: 0.0
+seed_params:
+  g_dst_h_radius_mm: 17.5
+bounds:
+  g_dst_h_radius_mm:
+    lo: 17.5
+    hi: 17.5
+    search: false
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 165
+  budget_counts: valid
+  max_attempts: 460
+  sigma0: 0.08
+  seed: 912101
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop

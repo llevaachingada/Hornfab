@@ -1,5 +1,49 @@
 # ISSUES
 
+## 2026-12-10 (later)
+
+- DONE: evidence and research artifacts committed for collaborator handoff (RFC, Opus Rev2
+  dossier/plan/WP7a/oracle, archive scoring audit, AudioHorn follow-on, Home extension/next/
+  integrated evidence, reseed logs/configs, 2-inch brief). Docs/evidence/examples only; no
+  runtime change. Queue was live at commit; the files are a snapshot.
+
+## 2026-12-10 - infrastructure regression adjudication
+
+- CLOSED (P0 regression): `23ccca8b`'s grid memory change moved the `rows_bb_v1` digest and orphaned 32 saved `3c0e…` designs. `grid.py` is restored; digest `3c0e…` is current and accepted. No whitelist was added.
+- OPEN (P0 re-apply): the report-only optimisation may return only after a fresh `rows_bb_replay_parity --write-allowlist` run on an idle queue proves every saved `3c0e…` design rebuilds byte-identically. Do not edit hashed generator files before that.
+- OPEN (pre-existing, not this pass): 200 `rows_bb_v1` parent rows under `beak_v1` carry digest `d6fb8c…`, which is neither current nor allow-listed. Needs a parity decision; do not fold into the reverted optimisation.
+- OPEN (owner, D1): provisioning the `[qd]` capability into the sanctioned `bayes-venv` is NOT done. Parity/rollback evidence is recorded (production-matching numba 0.68.0; additive wheel hashes; pre-install freeze; no-op rollback). It still needs an idle queue and explicit go-ahead; no third environment.
+- CLOSED (D2): `HORNLAB_REQUIRE_CAPABILITIES=1` makes missing mandatory capabilities a failed gate; reduced lanes still skip. Five QD skips are no longer the only behaviour.
+- CLOSED (D3): historical metric-policy payloads self-verify; stale source digests remain valid payloads; tampering is a typed refusal. v8/v7 identities preserved.
+- OPEN (verification): native category (323 collected) not executed — separately authorized/queue-idle. Unified fully provisioned offline suite not run (environment limitation above).
+- NOTE (resource): the production-lane 6-worker offline suite peaked at 100% RAM / 14.43 GB Python working set. Do not add workers; serialise heavy lanes.
+- NOTE (provenance): editing `scalar_v8.py` changes `freeze_metric_policy` `code_sha256` for future freezes; historical payloads still self-verify and mixed cohorts refuse.
+
+## 2026-12-09 - integrated architecture review
+
+- OPEN (WP7a): unify system placement paths; replace absolute horn height / fixed depth proxies with collision-safe relative spacing and calibrated acoustic-delay optimization, with explicit support and mandatory production-path regression. [Review dossier and oracle](handoffs/acoustic_intelligence_2026-12-09/README.md). Existing historical and fixed-pose assemblies remain controls, not qualified optimized products. Review/architecture first; no production fix or GPU dispatch authorized.
+
+## 2026-12-09 - test-infra button-up
+
+- CLOSED (BOM): `hornlab_search/search/evaluate.py` no longer carries a UTF-8 BOM; only the three BOM bytes changed. The stale 2026-12-02 OPEN line is resolved.
+- CLOSED (v8 diagnostic): `oa_excess_raw` is no longer in `V8_DIAGNOSTIC_KEYS`/`V8_ALL_KEYS`; v8 is unregistered and cannot measure H12. v7 is unchanged.
+- CLOSED (cancel route): the study cancel branch now routes `solve_design` by ledger ownership (`owns_job`), refuses an id present in both ledgers with 409, and never signals the solve child. CPU cancel is unchanged.
+- CLOSED (grid memory): `_cross_row_min_distance` is blockwise and bit-identical; 1.07 GB temporary and 1.80 GB sampled RSS become 23 MB and 70 MB.
+- CLOSED (QD portability): `test_rolled_family_workers.py` uses `pytest.importorskip("ribs")` on QD branches; bayes-only interpreters skip 5, main `.venv` runs them.
+- CLOSED (pin error): the real-package refusal names the library and the `[crosscheck]`/explicit-pins remedy; acceptance is unchanged.
+- CLOSED (OBJECTIVE_LEGEND): 9/10/11 entries are present at HEAD; the stale 2026-12-02 line needed no code change.
+- OPEN (owner, D1): choose single-interpreter provisioning (`pip install ribs==0.12.0` into `bayes-venv`, or a `.[bayes,qd,dev]` validation env) versus two complementary reported lanes. Dry-run evidence is additive only. No install was performed.
+- NOTE (provenance): editing `scalar_v8.py` changes `freeze_metric_policy` `code_sha256` for **future** freezes; old payloads self-verify, mixed cohorts refuse. No historical row changed.
+- NOTE (verification): the integrated full suite was not re-run while the GPU reseed night was live; run it before merging. Focused evidence for every changed path is recorded in the 2026-12-09 CONTINUITY entry.
+
+## 2026-12-08 - Home reseed
+
+- The GitHub open-issue list was empty at the checkpoint.
+- DONE: [archive inventory, replay, and GPU admission checks](evidence/reseed_2026-12-08/README.md).
+- OPEN: full offline suite is red in the standard project venv, mostly in optional Bayesian metric paths. A GUI corridor assertion also failed. Owners: BO/studies and GUI lanes. [Terminal output](evidence/reseed_2026-12-08/offline_full.log.gz).
+- OPEN: establish a 500 mm-or-narrower design at 75–85° H and 45–55° V with at most 3° RMS in each plane on the finer grid. Owner: reseed campaign. Plan: [reseed handoff](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md).
+
+
 ## 2026-12-10
 
 - DONE: W1/W2 research kernel — `metrics/home_measurement.py` + `search/fitness_transform.py`;
@@ -100,6 +144,9 @@
 - OPEN: DI's step limit is too tight and it can suggest a knob that does not act on the target plane.
 - DONE: Explorer opens on the owner's home goal, ranked by steadiness.
 - OPEN: Explorer card pictures and isobar maps look poor; add the run page's charts (orchestrator handoff).
+- OPEN: the scorer safety limit refuses a steadiness weight/tolerance ratio of 8 or more, so `proposed_home_two_way_steady.yaml` (32) cannot load.
+- OPEN: most v11 searches since Nov 20 used a wide corridor with no steadiness term ([reseed handoff](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md)).
+- DONE: one-constant-angle rule enforced for `search` and `campaign`. OPEN: same check for BO study launch; Explorer Refine should offer the home brief.
 - OPEN: Explorer still reads a manual snapshot. First job in the [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md). Owner wants it live over every solve.
 - OPEN: math audit findings 3-6 ([report](evidence/math_audit_2026-12-08/README.md)).
 

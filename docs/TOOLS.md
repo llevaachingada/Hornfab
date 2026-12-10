@@ -354,3 +354,22 @@ Kept for provenance. **Do not start here.** The four dead bench tools carry an e
 ---
 
 Inventory provenance: `docs/handoffs/repo_findability_2026-11-25/inventory/I4_tools.csv` (I4 report: `docs/handoffs/repo_findability_2026-11-25/reports/I4.md`). CODE_MAP additions for the 45 paths I4 found missing are in `docs/CODE_MAP.md`.
+
+## Test validation and capability lanes
+
+| Command | What it does | GPU | Source |
+|---|---|---|---|
+| `.venv\Scripts\python.exe tools/agent/verify_validation_env.py --json runs/junit/validation_env.json` | Verify the interpreter, canonical checkout, versions and minimal functionality of NumPy/SciPy/Torch/BoTorch/GPyTorch/Numba/ribs/CMA. Exit 0 only when all required capabilities work. | n | [`tools/agent/verify_validation_env.py`](../tools/agent/verify_validation_env.py) |
+| `.venv\Scripts\python.exe tools/agent/test_runner.py --target <core|gui|mesh|search|research|native>` | Targeted or native test slice with the mandatory thread caps; `--mapped` maps changed paths to tests; `--full` is the exclusive-locked offline suite. | n | [`tools/agent/test_runner.py`](../tools/agent/test_runner.py) |
+| `HORNLAB_REQUIRE_CAPABILITIES=1 <interpreter> -m pytest ...` | Fully provisioned validation lane: a missing mandatory optional capability fails the gate instead of skipping. Reduced-capability lanes omit it. | n | [`tests/conftest.py`](../tests/conftest.py), [`tests/test_capability_gate.py`](../tests/test_capability_gate.py) |
+
+Interpreter matrix and provisioning/rollback evidence: [`docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`](handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md). Lanes and mapping: [`docs/guides/TEST_TARGETING_2026-12-01.md`](guides/TEST_TARGETING_2026-12-01.md).
+
+## Generator replay identity
+
+| Command | What it does | GPU | Source |
+|---|---|---|---|
+| `.venv\Scripts\python.exe -B -m tools.geometry.rows_bb_replay_parity [--limit N]` | Rebuild every saved `rows_bb_v1` design at the current checkout and compare meshes byte-for-byte. Read-only unless `--write-allowlist` is passed. | n | [`tools/geometry/rows_bb_replay_parity.py`](../tools/geometry/rows_bb_replay_parity.py) |
+| `.venv\Scripts\python.exe -B -m tools.geometry.rows_bb_replay_parity --write-allowlist` | Add only digests whose every saved design rebuilds identically. Never removes entries; never manually whitelist a digest. | n | same |
+
+`rows_bb_v1` digests hash `design/generators/grid.py` and its siblings. Do not edit those files for performance or style without a fresh parity run on an idle queue; the 2026-12-09 adjudication reverted a report-only grid change that had orphaned saved designs.

@@ -1,0 +1,875 @@
+night: home_extension_2026-12-09
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.5
+jobs:
+- id: cma_dimple
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/dimple.yaml
+  mode: screen
+  budget: 300
+  timeout_s: 14800
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_xwaist
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/xwaist.yaml
+  mode: screen
+  budget: 300
+  timeout_s: 13400
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_roll
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/roll.yaml
+  mode: screen
+  budget: 200
+  timeout_s: 11500
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_apex
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/apex.yaml
+  mode: screen
+  budget: 250
+  timeout_s: 7900
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_beak
+  kind: search
+  config: examples/typologies/home_extension_2026-12-09/beak.yaml
+  mode: screen
+  budget: 300
+  timeout_s: 6400
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_baseline_a
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_baseline_a
+  - '200'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_baseline_a
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/a.yaml
+  - --mode
+  - verify
+  timeout_s: 900
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_baseline_b
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_baseline_b
+  - '200'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_baseline_b
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/b.yaml
+  - --mode
+  - verify
+  timeout_s: 900
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_roll_verify
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_roll_verify
+  - '250'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_roll_verify
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_integrated_2026-12-10/roll_verify.yaml
+  - --mode
+  - verify
+  timeout_s: 900
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_pair_a_neutral
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_pair_a_neutral
+  - '200'
+  - ig_baseline_a
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_pair_a_neutral
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/a_neutral.yaml
+  - --mode
+  - screen
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_pair_a_pinch
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_pair_a_pinch
+  - '200'
+  - ig_baseline_a
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_pair_a_pinch
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/a_pinch.yaml
+  - --mode
+  - screen
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_pair_a_long
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_pair_a_long
+  - '200'
+  - ig_baseline_a
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_pair_a_long
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/a_long.yaml
+  - --mode
+  - screen
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_pair_b_neutral
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_pair_b_neutral
+  - '200'
+  - ig_baseline_b
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_pair_b_neutral
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/b_neutral.yaml
+  - --mode
+  - screen
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_pair_b_pinch
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_pair_b_pinch
+  - '200'
+  - ig_baseline_b
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_pair_b_pinch
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/b_pinch.yaml
+  - --mode
+  - screen
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_pair_b_long
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_pair_b_long
+  - '200'
+  - ig_baseline_b
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_pair_b_long
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/b_long.yaml
+  - --mode
+  - screen
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_fixed_a_10in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_fixed_a_10in
+  - '350'
+  - ig_baseline_a
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_fixed_a_10in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-A
+  - 10in
+  timeout_s: 1100
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_fixed_a_12in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_fixed_a_12in
+  - '350'
+  - ig_baseline_a
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_fixed_a_12in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-A
+  - 12in
+  timeout_s: 1100
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_fixed_b_10in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_fixed_b_10in
+  - '350'
+  - ig_baseline_b
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_fixed_b_10in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-B
+  - 10in
+  timeout_s: 1100
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_fixed_b_12in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_fixed_b_12in
+  - '350'
+  - ig_baseline_b
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_fixed_b_12in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-B
+  - 12in
+  timeout_s: 1100
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_cma_a
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - cma_a
+  - '1680'
+  - ig_baseline_a
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_a
+  kind: search
+  config: examples/typologies/home_next_2026-12-09/a.yaml
+  budget: 185
+  mode: screen
+  timeout_s: 10000
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+  watchdog:
+    no_gain_valid: 0
+    stall_valid: 0
+    min_attempts: 50
+    refusal_max: 0.45
+- id: ig_guard_ig_promote_a
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_promote_a
+  - '250'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_promote_a
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - promote
+  - a
+  timeout_s: 1500
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_cma_b
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - cma_b
+  - '1520'
+  - ig_baseline_b
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_b
+  kind: search
+  config: examples/typologies/home_next_2026-12-09/b.yaml
+  budget: 165
+  mode: screen
+  timeout_s: 9000
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+  watchdog:
+    no_gain_valid: 0
+    stall_valid: 0
+    min_attempts: 50
+    refusal_max: 0.45
+- id: ig_guard_ig_promote_b
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_promote_b
+  - '250'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_promote_b
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - promote
+  - b
+  timeout_s: 1500
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_audio_control
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_audio_control
+  - '200'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_audio_control
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/control.yaml
+  - --mode
+  - screen
+  timeout_s: 600
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_audio_long
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_audio_long
+  - '200'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_audio_long
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/long.yaml
+  - --mode
+  - screen
+  timeout_s: 600
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_audio_roll24_only
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_audio_roll24_only
+  - '200'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_audio_roll24_only
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/roll24_only.yaml
+  - --mode
+  - screen
+  timeout_s: 600
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_audio_long_roll24
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_audio_long_roll24
+  - '200'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_audio_long_roll24
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/long_roll24.yaml
+  - --mode
+  - screen
+  timeout_s: 600
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_audio_long_roll32
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_audio_long_roll32
+  - '200'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_audio_long_roll32
+  kind: command
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/long_roll32.yaml
+  - --mode
+  - screen
+  timeout_s: 600
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_cma_finish
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - cma_finish
+  - '1040'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_finish
+  kind: search
+  config: examples/typologies/home_next_2026-12-09/finish.yaml
+  budget: 105
+  mode: screen
+  timeout_s: 6500
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+  watchdog:
+    no_gain_valid: 0
+    stall_valid: 0
+    min_attempts: 50
+    refusal_max: 0.45
+- id: ig_guard_ig_promote_finish
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_promote_finish
+  - '250'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_promote_finish
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - promote
+  - finish
+  timeout_s: 1500
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_guard_ig_readout
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - gate
+  - ig_readout
+  - '30'
+  timeout_s: 45
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: ig_readout
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_integrated_2026-12-10/campaign.py
+  - readout
+  timeout_s: 120
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse

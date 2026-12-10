@@ -1,0 +1,25 @@
+# hornlab-search preflight
+
+### next_b
+
+`examples/typologies/home_next_2026-12-09/b.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_angle_d_deg, g_angle_h_deg, g_angle_v_deg, g_apex_radius, g_apex_radius_v, g_apex_shift, g_apex_shift_v, g_height_mm, g_width_mm |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash 292200a5570a differs from prior best |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.08; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=64 refused=0; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 1; predicted valid evals 165; [none] |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `history_unusable` (examples/typologies/home_next_2026-12-09/b.yaml): generator history is unusable: fewer than 2 usable prior rows (0)
+- WARN `history_unusable` (examples/typologies/home_next_2026-12-09/b.yaml): warm-start history is unusable: runs\20261209T204746Z-screen-fad467: warm_start refuses knob-name mismatch (run ['g_angle_d_deg', 'g_angle_h_deg', 'g_angle_v_deg', 'g_apex_shift', 'g_apex_shift_v', 'g_height_mm', 'g_width_mm'] vs this config ['g_angle_d_deg', 'g_angle_h_deg', 'g_angle_v_deg', 'g_apex_radius', 'g_apex_radius_v', 'g_apex_shift', 'g_apex_shift_v', 'g_height_mm', 'g_width_mm'] � the SAME searched knobs are required)
+
+Result: ok with 2 warning(s) (use --strict to refuse).

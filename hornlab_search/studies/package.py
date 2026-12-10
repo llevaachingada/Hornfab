@@ -905,7 +905,14 @@ def prepare_real_metric_package(service, study_id, *, approvals_record, budget_p
         # shadowing/externally pinned dependency may legitimately be a 64-hex sha256.  Anything
         # else (notably the literal ``unknown``) is not a pin.
         if not (_is_hex(value, _HEX40) or _is_hex(value, _HEX64)):
-            raise StudyError(f'dependency pin {key!r} is not a 40-hex git SHA or 64-hex sha256')
+            raise StudyError(
+                f'dependency pin {key!r} is {value!r}, which cannot be pinned: it is not a '
+                '40-hex git SHA or 64-hex sha256. collect_lib_shas() reports \'unknown\' when a '
+                'HornLab package exposes no direct_url.json git commit -- typically because the '
+                'optional crosscheck extra (e.g. hornlab_bempp_bem) is not installed. Install '
+                'the optional crosscheck extra in the pinned venv so the pin records the real '
+                'commit, or pass explicit dependency_pins with the committed 40-hex SHAs (a '
+                '64-hex sha256 is accepted for an externally pinned dependency).')
 
     frozen = _verify_real_metric_bindings(service, study_id, revision, approvals, caps)
     resolved = _real_resolved_config(

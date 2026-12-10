@@ -1,8 +1,20 @@
 # Docs index — topic catalog
 
+[Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.
+
+[Home archive scoring review and implementation handoff](evidence/archive_rescore_audit_2026-12-08/SCORING_REVIEW.md#implementation-handoff) — measurement rules, replay checks, score history and calibration.
+
 [Project site](index.html) - GitHub Pages landing page (served from `main:/docs`); images in `images/readme/`. Repository front page: `../README.md`.
 
 [Product-size campaign policy](knowledge/SIZE_POLICY.md) - **CURRENT**: mandatory size5 launch policy and exceptions.
+
+[Waveguide optimization RFC](architecture_rfc_waveguide_opt.md) - 2026-12-09 research RFC: observed architecture, bottleneck evidence, multimodal research and decision gates. Research extension only; no solver/backend change.
+[WP7a placement regression plan](handoffs/acoustic_intelligence_2026-12-09/WP7A_PLACEMENT_REGRESSION_PLAN.md) and the [independent oracle](handoffs/acoustic_intelligence_2026-12-09/hornfab_placement_regression_oracle.py) - geometry-first placement, clearance/phase gates and mutation fixtures; design-only until owner approval.
+[AudioHorn continuous throat/return follow-on](evidence/audiohorn_followon_2026-12-09/README.md) - HELD pilot: continuous throat, long return and roll variants; geometry checks only, no acoustic verification.
+[Home extension campaign](evidence/home_extension_2026-12-09/night.yaml) and [Home next snapshot](evidence/home_next_2026-12-09/SNAPSHOT.md) - 2026-12-09/10 Home arms and stored-bin measurements; fixed-pose controls, not product winners.
+[Home integrated 2026-12-10](evidence/home_integrated_2026-12-10/README.md) - current integrated Home evidence snapshot.
+
+[Home 80 × 50° reseed campaign](evidence/reseed_2026-12-08/README.md) — archive audit, Explorer replay, mesh views, and follow-on GPU night under the strict-constancy brief.
 
 [W1/W2 home measurement and rank transform](../hornlab_search/metrics/home_measurement.py) - 2026-12-10: pure research kernel (`metrics/home_measurement.py`) and product/optimizer rank split (`search/fitness_transform.py`); connected main-lobe width, raw support/gap checks, clipped log-frequency trapezoid mean/RMS, typed censored/missing/unsupported statuses, equal-plane worst-RMS ordering; no production wiring, no V12 version. **CURRENT**.
 
@@ -19,7 +31,7 @@
 
 [Targeted repository hardening](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) - historical audit and proposed implementation order. **REFERENCE**. Current patch: [CONTINUITY](CONTINUITY.md), [ISSUES](ISSUES.md); [BO geometry preflight](TOOLS.md#bo-identity-encoding-and-metric-bo). **CURRENT**.
 
-[**Orchestrator handoff 2026-12-08**](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) - current work and who owns it. [Collaborator handoff 2026-12-08](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md) - start here: what works, setup, DI walkthrough, known limits. [Explorer data bundle](guides/EXPLORER_DATA_BUNDLE.md) · [user testing guide](guides/USER_TESTING_2026-12-08.md) · [woofer research](research/woofer_measurements_2026-12-08/SOURCES.md) · [finish plan](handoffs/HORNFAB_FINISH_AND_HANDOFF_PLAN_2026-12-08.md) · [**home two-way goal**](evidence/home_goal_2026-12-08/README.md) · [Explorer alignment plan](plan/EXPLORER_ALIGNMENT_PLAN_2026-12-08.md) · [parallel build lane plan](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md) · [math audit](evidence/math_audit_2026-12-08/README.md) · [DI knob effects](evidence/di7b_larger_steps_2026-12-08/README.md)
+[**Reseed with correct scoring**](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md) · [**Orchestrator handoff 2026-12-08**](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) - current work and who owns it. [Collaborator handoff 2026-12-08](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md) - start here: what works, setup, DI walkthrough, known limits. [Explorer data bundle](guides/EXPLORER_DATA_BUNDLE.md) · [user testing guide](guides/USER_TESTING_2026-12-08.md) · [woofer research](research/woofer_measurements_2026-12-08/SOURCES.md) · [finish plan](handoffs/HORNFAB_FINISH_AND_HANDOFF_PLAN_2026-12-08.md) · [**home two-way goal**](evidence/home_goal_2026-12-08/README.md) · [Explorer alignment plan](plan/EXPLORER_ALIGNMENT_PLAN_2026-12-08.md) · [parallel build lane plan](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md) · [math audit](evidence/math_audit_2026-12-08/README.md) · [DI knob effects](evidence/di7b_larger_steps_2026-12-08/README.md)
 
 [Universal scoring + canonical comparison](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md) - 2026-12-02/03: senior adjudication over the Explorer archive (canonical J covers 2 of 6 families), [hardening protocol](handoffs/universal_scoring_2026-12-02/07_SENIOR_HARDENING_AND_PILOT_PROTOCOL.md) H01-H08, and the [Gate 3 pilot results](handoffs/universal_scoring_2026-12-02/08_PILOT_RESULTS.md) (2 m and 10 m comparison columns, ledger agreement, sensitivity). Experimental 2 m brief: `examples/briefs/cd_v11_2026-12-02/compare_2m_90x90_700_hf5500_v11cd.yaml`. **CURRENT**.
 
@@ -223,13 +235,11 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 ## GUI
 
 - [TOOLS: render and report](TOOLS.md#render-and-report) — render and report, including `hornlab-search gui`. **CURRENT**
-- [Research: BO studies and the BoTorch GUI](research/README.md#bo-studies-and-the-botorch-gui) — BO studies and the BoTorch GUI. **CURRENT**
 - [Evidence: BO studies and GUI](evidence/CATALOG.md#bo-studies-and-gui) — BO studies and GUI. **CURRENT**
 - [CODE_MAP.md](CODE_MAP.md) — module map, including the GUI and system UI modules. **CURRENT**
 
 ## Data/archive
 
-- [TOOLS: data and archive](TOOLS.md#data-and-archive) — data and archive exports. **CURRENT**
 - [top_designs/README.md](top_designs/README.md) — top GPU-solved designs, by typology and score set. **CURRENT**
 - [system_data/README.md](system_data/README.md) — system data export (HORN + VENTED-WOOFER). **CURRENT**
 - [history/manifest.json](history/manifest.json) — rotation manifest: archived CONTINUITY/ISSUES sources, entry counts and sha256. **CURRENT**
@@ -297,7 +307,7 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - New brief/typology generations under `examples/briefs/**` and `examples/typologies/**` are experimental; 453/515 new v11 configs are refused by `campaign_size_policy` and require an owner-recorded exception before launch. See `docs/ISSUES.md` 2026-12-02 geometry/BO entry.
 - [handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md](handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md) — governing plan for woofer-matched directivity and installed-system optimization (WP0-WP4); CPU-only until an owner GO. **CURRENT**
 - [evidence/woofer_matched_directivity_2026-12-02/README.md](evidence/woofer_matched_directivity_2026-12-02/README.md) — CPU evidence bundle: archive-support census, raw identity/replay, `E_level`/`E_slope` study (indeterminate), target-profile compiler, one-request WP3 pre-registration. **CURRENT**
-- [handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md](handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md) — the 73-case December 2 inventory, grouped by root cause with owner decisions and verification gate. **CURRENT**
+- [archive/2026-12/TEST_FAILURES_HANDOFF_2026-12-02.md](archive/2026-12/TEST_FAILURES_HANDOFF_2026-12-02.md) — the 73-case December 2 inventory, grouped by root cause with owner decisions and verification gate. **CLOSED 2026-12-09** (all 73 removed; retained as history).
 - [guides/TEST_TARGETING_2026-12-01.md](guides/TEST_TARGETING_2026-12-01.md) — targeted/offline/native test modes, changed-path mapping, full-suite lock and pending owner amendment. **CURRENT**
 
 ## Integration additions 2026-12-03
@@ -309,6 +319,12 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [handoffs/HORN_WOOFER_REMAINING_2026-12-02.md](handoffs/HORN_WOOFER_REMAINING_2026-12-02.md) — remaining integration gaps, product/science issues and the validation baseline the next agent must preserve. **CURRENT**
 - GUI modules (registered in `CODE_MAP.md`): `gui/data_hw_design.py` (design-first rows from recorded state only), `gui/data_hw_study.py` (bounded crossover-study browser/comparison), `gui/data_hw_calibration.py` (store-scoped calibration-record catalog, never the authority). **CURRENT**
 - Tests (hermetic, no solver/GPU): `tests/system/test_gui_hw_assembly.py`, `test_gui_hw_calibration.py`, `test_gui_hw_study.py`, `test_calibration_scenarios.py`, `test_crossover_metrics.py`. **CURRENT**
+
+## Test-infrastructure decisions 2026-12-09
+
+- [handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md](handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md) — owner decisions for interpreter provisioning, BOM, v8 diagnostic, dependency pins, solve-design cancel, grid memory and native/CI policy, with external evidence and exact commands; updated with the 2026-12-09/10 P0 revert, capability lanes, wheel hashes and provenance proof. **CURRENT**
+- [handoffs/acoustic_intelligence_2026-12-09/TEST_INFRA_REGRESSION_REVIEW_2026-12-10.md](handoffs/acoustic_intelligence_2026-12-09/TEST_INFRA_REGRESSION_REVIEW_2026-12-10.md) — read-only reconciliation of the infrastructure adjudication with the Rev 2 dossier and the Nov 29/Dec 2/Bayesian-freeze decisions. **CURRENT**
+- [guides/BAYESIAN_STUDIES_RUNBOOK.md](guides/BAYESIAN_STUDIES_RUNBOOK.md) — interpreter environment, `.[bayes,qd,dev]` validation option and the fused-kernel notes. **CURRENT**
 
 [Small verified defects](evidence/small_defects_2026-12-08/README.md) - 2026-12-09: five confirmed defects fixed with one test each (evidence identity, opt-in lq model refusing penalty rows, on-axis notch guard, required vs achieved clearance, BOM handling); default CMA unchanged; packages pinned before the BOM fix refuse as "execution code changed". **CURRENT**.
 

@@ -1,0 +1,24 @@
+fav008 stock CMA 100 median s 58.0 eligible 4
+J [4.503, 4.369, 4.088, 4.026, 3.56] J best at 98
+compact 5d54097ab3b3 58 [499.98, 389.99, 287.24, 79.66, 3.98, 54.0, 3.74]
+crowe_x rep1_cma 80 median s 19.2 eligible 2
+J [7.356, 5.972, 5.578, 4.874] J best at 72
+compact 9c5bef58145a 0 [487.98, 295.09, 206.98, 78.56, 11.06, 48.35, 10.56]
+crowe_x rep1_sobol 80 median s 24.1 eligible 2
+J [7.356, 6.615, 6.615, 6.342] J best at 66
+compact 9c5bef58145a 0 [487.98, 295.09, 206.98, 78.56, 11.06, 48.35, 10.56]
+crowe_x rep1_turbo 80 median s 20.6 eligible 2
+J [7.356, 5.723, 4.781, 4.601] J best at 79
+compact 9c5bef58145a 0 [487.98, 295.09, 206.98, 78.56, 11.06, 48.35, 10.56]
+fav008 rep1_cma 80 median s 48.8 eligible 41
+J [5.112, 4.609, 4.609, 4.556] J best at 74
+compact 434327469e4e 37 [499.98, 389.95, 276.13, 80.74, 3.09, 53.43, 3.15]
+fav008 rep1_sobol 80 median s 48.7 eligible 20
+J [5.112, 5.112, 5.112, 5.112] J best at 5
+compact ffe776cb18ff 4 [499.97, 389.96, 272.87, 80.58, 3.41, 53.63, 3.21]
+fav008 rep1_turbo 80 median s 49.0 eligible 46
+J [5.112, 5.049, 4.574, 3.649] J best at 71
+compact a5c89d73cba7 69 [499.99, 389.99, 300.62, 76.89, 3.24, 50.38, 3.22]
+fav008 rep2_sobol 59 median s 49.3 eligible 15
+J [5.428, 5.428] J best at 15
+compact 9d274166d2db 36 [499.96, 389.97, 270.58, 77.11, 5.64, 52.15, 3.81]

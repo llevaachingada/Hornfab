@@ -1,0 +1,142 @@
+name: home_extension_dimple
+family: FREEFORM
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+description: True horizontal waist and recovery, rounded shoulders, outward vertical
+  relief. V5 on E6, s72 seed.
+generator:
+  name: grid
+  span: quarter
+  wall_thickness_mm: 3.0
+  seed_policy: explicit
+  size_policy: report_only
+  rows:
+    type: directional_throat_v5
+    parent_spec:
+      r0: 18.0
+      wall_thickness_mm: 3.0
+      n_phi: 49
+      n_core: 140
+      n_ret: 40
+      station_gamma: 1.35
+      join_deg: 72.0
+      entry:
+        length_mm: 8.0
+        angle_deg: 2.0
+      front_plane: 204.0
+      return:
+        rho_mm: 32.0
+        end_deg: 205.0
+        blend_mm: 12.0
+      laws:
+        R:
+          superellipse:
+            a: 184.8197
+            b: 124.3211
+            n: 6.0
+        a:
+          anchors:
+          - 30.0
+          - 29.0
+          - 28.5
+          - 22.0
+          - 20.0
+          lobes:
+          - psi_deg: 0.0
+            amp: -3.0
+            width_deg: 7.0
+          - psi_deg: 45.0
+            amp: 2.0
+            width_deg: 9.0
+        a0:
+          value: 8.0
+          pinch:
+            amp: 26.199186
+            pow: 8.0
+            axis: h
+        k: 1.5
+        q: 3.0
+        r: 0.25
+        m: 0.9
+        b: 0.2
+    parent_id: E6_replay
+seed_params:
+  g_dt5_depth_frac: 0.1
+  g_dt5_waist_u: 0.14
+  g_dt5_onset_frac: 0.4
+  g_dt5_hold_u: 0.04
+  g_dt5_recovery_frac: 0.5
+  g_dt5_crest_radius_mm: 4.0
+  g_dt5_shoulder_deg: 38.0
+  g_dt5_diagonal_mm: -2.0
+  g_dt5_v_relief_mm: 1.0
+  g_dt5_crest_growth: 0.0
+bounds:
+  g_dt5_depth_frac:
+    lo: 0.05
+    hi: 0.17
+    search: true
+  g_dt5_waist_u:
+    lo: 0.11
+    hi: 0.21
+    search: true
+  g_dt5_onset_frac:
+    lo: 0.18
+    hi: 0.55
+    search: true
+  g_dt5_hold_u:
+    lo: 0.018
+    hi: 0.075
+    search: true
+  g_dt5_recovery_frac:
+    lo: 0.28
+    hi: 0.68
+    search: true
+  g_dt5_crest_radius_mm:
+    lo: 3.175
+    hi: 6.5
+    search: true
+  g_dt5_shoulder_deg:
+    lo: 33
+    hi: 43
+    search: true
+  g_dt5_diagonal_mm:
+    lo: -2.6
+    hi: 0.2
+    search: true
+  g_dt5_v_relief_mm:
+    lo: 0.3
+    hi: 1.5
+    search: true
+  g_dt5_crest_growth:
+    lo: 0
+    hi: 1.1
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  infeasible_penalty: resample_strict
+  popsize: null
+  tolfun: 0.0
+  budget: 300
+  max_attempts: 630
+  sigma0: 0.09
+  seed: 120904

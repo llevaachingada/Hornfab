@@ -25,6 +25,9 @@ or heuristic across typologies.
 | Find evidence for a family | [evidence/CATALOG.md](evidence/CATALOG.md) |
 | Find the current research answer | [research/README.md](research/README.md) |
 | Retrieve a grounded research packet | `python -m hornlab_search.research literature query "…"` — advisory only; the blind run failed its recall floor. [Phase 3 result](handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md) |
+| Validate a change / choose a test lane | [guides/TEST_TARGETING_2026-12-01.md](guides/TEST_TARGETING_2026-12-01.md) + [TOOLS: test validation](TOOLS.md#test-validation-and-capability-lanes) |
+| Replay a saved recipe after a generator edit | [TOOLS: generator replay identity](TOOLS.md#generator-replay-identity) + `tools/geometry/rows_bb_replay_parity.py` |
+| Find the canonical validation interpreter / provisioning state | [handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md](handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md) |
 | Find a tool or exact command | [TOOLS.md](TOOLS.md) |
 | Find the code behind a concept | [CODE_MAP.md](CODE_MAP.md) |
 | Find a guide or a dated handoff | [INDEX.md](INDEX.md) sections “Guides” and “Handoffs” |
