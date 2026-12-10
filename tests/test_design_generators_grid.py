@@ -267,10 +267,7 @@ def test_cross_row_min_distance_inf_semantics_are_preserved():
     assert G._cross_row_min_distance(np.zeros((3, 2, 3)), 2) == math.inf
 
 
-def test_cross_row_min_distance_is_bit_identical_at_6664_points():
-    # 8 * 833 = 6664 points -> multiple row blocks at the bounded-memory default.
-    rng = np.random.default_rng(1234)
-    grid = rng.normal(scale=100.0, size=(8, 833, 3))
-    assert grid.shape[0] * grid.shape[1] == 6664
-    assert G._cross_row_min_distance(grid, 0) == \
-        _reference_cross_row_min_distance(grid, 0)
+# The 6664-point blockwise case was removed with the 2026-12-09 revert: the accepted `3c0e...`
+# implementation is the full broadcast, and re-running it at N=6664 allocates ~1 GB. Any future
+# bounded-memory optimisation must be reintroduced only with a fresh replay-parity allowlist entry,
+# and it can carry its own large-N test at that point.

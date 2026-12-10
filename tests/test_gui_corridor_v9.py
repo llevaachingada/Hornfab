@@ -357,7 +357,13 @@ def test_app_wires_the_profile_corridor_payload():
     assert "corridorBand" in src and "corridor-band" in charts
     assert '"corridor max"' in src and '"corridor min"' in src
     assert 'style: "preferred"' in src and 'style === "preferred" ? "1 2"' in charts
-    assert "Shaded: the scored corridor (min..max). Dotted: preferred line (not penalized inside the corridor)." in src
+    # The caption is gated on the brief's steadiness term (owner rule 2026-12-09): a brief WITH
+    # constancy must say wobble costs points inside the corridor; a brief WITHOUT it must carry the
+    # explicit OLD RULE warning. Pin both, so neither branch can silently disappear.
+    assert ("Shaded: allowed angles. The horn must hold one constant angle in there; "
+            "wobble costs points even inside it.") in src
+    assert ("Shaded: the scored corridor. OLD RULE: this brief has no steadiness term, "
+            "so beam width can wander inside the corridor without a coverage penalty.") in src
     assert "hf floor ${fdv}° (w ${hf.weight})" in src
     # isobar/globe wiring + legend keys
     assert "corridorEdgeCurves" in src and "corridorEdgeCurves" in charts

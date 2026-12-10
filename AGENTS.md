@@ -140,6 +140,27 @@ still runs in its own category before checkpoints/releases and when diagnosing t
 This supersedes the 2026-11-13 "everything in one fast lane" decision; it separates categories,
 it does not weaken or remove any assertion.
 
+**Owner adjudication 2026-12-09 — capability lanes and interpreter identity.** Optional-capability
+skips are valid only in an explicitly reduced-capability lane. A fully provisioned integrated
+validation lane sets `HORNLAB_REQUIRE_CAPABILITIES=1`; a missing mandatory capability (for example
+`ribs` or BoTorch) then FAILS the gate, it does not skip. `tests/conftest.py::optional_capability`
+implements that contract and `tests/test_capability_gate.py` pins both behaviours. The canonical
+matrix is production `.venv` (mesher/CAD/`ribs`, no BoTorch) and the sanctioned
+`bayes-venv` (Torch/BoTorch/GPyTorch); do not create a third dependency architecture. Name the
+interpreter and imported checkout in every validation report. Provisioning `[qd]` into the Bayesian
+runtime requires the recorded dependency/rollback evidence in
+[`docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`](docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md);
+a pip dry run alone is not numerical-equivalence evidence.
+
+**Generator replay identity.** `rows_bb_v1` (and other family) implementation digests hash the
+generator source files. Editing `design/generators/grid.py` (or its hashed siblings) changes the
+digest and can orphan saved recipes. An older digest is accepted ONLY through
+`rows_bb_v1_replay_allowlist.json`, written solely by
+`tools/geometry/rows_bb_replay_parity.py --write-allowlist` after every saved design with that digest
+rebuilds byte-identically. Never manually whitelist a digest or weaken the provenance check. The
+2026-12-09 adjudication reverted a report-only grid memory change to restore the accepted `3c0e…`
+digest; re-apply any such optimisation only with a fresh native parity run on an idle queue.
+
 ```powershell
 $env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1"; $env:NUMEXPR_NUM_THREADS="1"; $env:VECLIB_MAXIMUM_THREADS="1"
 .venv\Scripts\python.exe -m pytest -m "not slow and not gpu and not crosscheck and not native" -n 6 --dist loadscope -p no:cacheprovider

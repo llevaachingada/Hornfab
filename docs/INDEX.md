@@ -1,5 +1,7 @@
 # Docs index — topic catalog
 
+[Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.
+
 [Home archive scoring review and implementation handoff](evidence/archive_rescore_audit_2026-12-08/SCORING_REVIEW.md#implementation-handoff) — measurement rules, replay checks, score history and calibration.
 
 [Project site](index.html) - GitHub Pages landing page (served from `main:/docs`); images in `images/readme/`. Repository front page: `../README.md`.
@@ -291,7 +293,7 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - New brief/typology generations under `examples/briefs/**` and `examples/typologies/**` are experimental; 453/515 new v11 configs are refused by `campaign_size_policy` and require an owner-recorded exception before launch. See `docs/ISSUES.md` 2026-12-02 geometry/BO entry.
 - [handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md](handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md) — governing plan for woofer-matched directivity and installed-system optimization (WP0-WP4); CPU-only until an owner GO. **CURRENT**
 - [evidence/woofer_matched_directivity_2026-12-02/README.md](evidence/woofer_matched_directivity_2026-12-02/README.md) — CPU evidence bundle: archive-support census, raw identity/replay, `E_level`/`E_slope` study (indeterminate), target-profile compiler, one-request WP3 pre-registration. **CURRENT**
-- [handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md](handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md) — the 73-case December 2 inventory, grouped by root cause with owner decisions and verification gate. **CURRENT**
+- [archive/2026-12/TEST_FAILURES_HANDOFF_2026-12-02.md](archive/2026-12/TEST_FAILURES_HANDOFF_2026-12-02.md) — the 73-case December 2 inventory, grouped by root cause with owner decisions and verification gate. **CLOSED 2026-12-09** (all 73 removed; retained as history).
 - [guides/TEST_TARGETING_2026-12-01.md](guides/TEST_TARGETING_2026-12-01.md) — targeted/offline/native test modes, changed-path mapping, full-suite lock and pending owner amendment. **CURRENT**
 
 ## Integration additions 2026-12-03
@@ -306,5 +308,6 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 
 ## Test-infrastructure decisions 2026-12-09
 
-- [handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md](handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md) — owner decisions for interpreter provisioning, BOM, v8 diagnostic, dependency pins, solve-design cancel, grid memory and native/CI policy, with external evidence and exact commands. **CURRENT**
+- [handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md](handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md) — owner decisions for interpreter provisioning, BOM, v8 diagnostic, dependency pins, solve-design cancel, grid memory and native/CI policy, with external evidence and exact commands; updated with the 2026-12-09/10 P0 revert, capability lanes, wheel hashes and provenance proof. **CURRENT**
+- [handoffs/acoustic_intelligence_2026-12-09/TEST_INFRA_REGRESSION_REVIEW_2026-12-10.md](handoffs/acoustic_intelligence_2026-12-09/TEST_INFRA_REGRESSION_REVIEW_2026-12-10.md) — read-only reconciliation of the infrastructure adjudication with the Rev 2 dossier and the Nov 29/Dec 2/Bayesian-freeze decisions. **CURRENT**
 - [guides/BAYESIAN_STUDIES_RUNBOOK.md](guides/BAYESIAN_STUDIES_RUNBOOK.md) — interpreter environment, `.[bayes,qd,dev]` validation option and the fused-kernel notes. **CURRENT**

@@ -15,8 +15,9 @@ were running; every check below is CPU-only and focused, with the five thread ca
 - `runs/junit/rolled_failure_traces.txt` — `ModuleNotFoundError: No module named 'ribs'`.
 - `runs/junit/ribs_dryrun_report.json` — `pip install --dry-run ribs==0.12.0` inside `bayes-venv`.
 - `runs/junit/failure_traces.txt` — serial reproduction of the 20 non-BoTorch failures.
-- `docs/handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md` — the corrected 73-case inventory
-  (62 BoTorch-capability + 11 other; `test_studies_metric_recovery` = 5, not 6).
+- `docs/archive/2026-12/TEST_FAILURES_HANDOFF_2026-12-02.md` — the corrected 73-case inventory
+  (62 BoTorch-capability + 11 other; `test_studies_metric_recovery` = 5, not 6), closed
+  2026-12-09.
 
 ## Decisions
 
@@ -127,3 +128,33 @@ $env:NUMEXPR_NUM_THREADS="1"; $env:VECLIB_MAXIMUM_THREADS="1"
 2. Keep `[crosscheck]` or explicit `dependency_pins` for any real metric-package preparation.
 3. Do not merge on a green claim while the chosen lane is unprovisioned; paste the interpreter and
    counters next to every suite result.
+
+## 2026-12-09 adjudication update (P0 + D1-D4)
+
+### P0 — generator identity (ACTUAL REGRESSION; REVERTED)
+- `23ccca8b` changed `grid.py`'s report-only `_cross_row_min_distance`, which is one of the files hashed by `cd_backbone_rows_family.implementation_digest()`. The digest moved `3c0e0079…` → `e339ec0a…`; `accepted_digests()` no longer contained `3c0e…`.
+- Inventory of `rows_bb_v1` designs in `runs/` (1117 total): 871 at `3ce85c42…` (parity-backed), 14 at `344c386e…` (parity-backed), **32 at `3c0e0079…` (orphaned by this change)**, and 200 at `d6fb8c3a…` (pre-existing `beak_v1` parent-rows gap, present before this pass).
+- Action: restored `hornlab_search/design/generators/grid.py` from `a0d75877`; current digest is again `3c0e0079…` and accepted. No fingerprint was whitelisted and no provenance check was weakened. The 195 historical parity designs remain accepted.
+- Re-application condition: a fresh `tools/geometry/rows_bb_replay_parity.py --write-allowlist` run on an idle queue proving every saved `3c0e…` design still rebuilds byte-identically under the optimised code. The running `home_extension` night makes that impossible now.
+
+### D1 — interpreter architecture (NO INSTALL)
+- Production `.venv` unchanged: numpy 2.5.4, scipy 1.18.1, torch 2.14.1+cpu, numba 0.68.0, llvmlite 0.50.0, ribs 0.12.0, cma 4.5.0.
+- Sanctioned `bayes-venv`: Python 3.12.10, numpy 2.5.4, scipy 1.18.1, torch 2.14.1+cpu, botorch 0.18.1, gpytorch 1.15.2, linear_operator 0.6.1, cma 4.5.0; no numba/ribs. Import provenance verified to the canonical checkout.
+- Dry-run default would add `numba 0.68.1`; production parity prefers **`numba 0.68.0`** (both support Python 3.12 / NumPy 2.5). Pinned additive set: ribs 0.12.0, numba 0.68.0, llvmlite 0.50.0, pandas 3.1.2, numpy-groupies 0.17.0, sortedcontainers 2.4.0, array-api-compat 1.16.0.
+- Wheel SHA-256 captured in `runs/junit/wheels_2026-12-09/` (ribs `ed2b7d0a…`), numba 0.68.1 comparison wheel in `runs/junit/wheels_compare_2026-12-09/`. Pre-install freeze: `runs/junit/bayes_inventory_pre_2026-12-09.txt`; pre-verifier report: `runs/junit/validation_env_bayes_pre_2026-12-09.json`.
+- Backend/thread capture: `runs/junit/backend_bayes_2026-12-09.txt` (numpy/scipy SciPy-OpenBLAS, torch CPU, one thread under the caps).
+- Rollback: no install occurred, so rollback is no-op. If later approved, the recorded pre-install freeze plus a targeted uninstall of the seven additive packages restores the current environment; no core package is upgraded.
+- No third environment, no backend selection change, no automatic optimizer switch.
+
+### D2 — capability lanes (IMPLEMENTED)
+- `tests/conftest.py::optional_capability` + `tests/test_capability_gate.py`: reduced lane (env unset) skips with the capability name; required lane (`HORNLAB_REQUIRE_CAPABILITIES=1`) **fails** with a typed message. The five QD tests use this helper.
+- Measured: `bayes-venv` reduced lane = 5 skips, exit 0; required lane = 5 failures, exit 1; main `.venv` = all pass.
+
+### D3 — scientific provenance (VERIFIED)
+- `tests/test_metric_policy_provenance.py`: the 2026-11-12 evidence payloads self-verify from their own bytes; a frozen v4 policy with a stale `scalar_v8` digest still measures identically; tampered bytes with an old wrapper hash return typed `capability_missing` (not an exception).
+- v8 diagnostic: `oa_excess_raw` removed from v8 (unregistered, no H12 knob); v7 unchanged; `tests/test_objective_v8.py` green.
+- BOM: `search/evaluate.py` differs from `HEAD~` only by the three BOM bytes (`old[3:] == new`); cache audit and package pin tests green.
+
+### D4 — integration (TARGETED VERIFIED; unified suite pending)
+- Targeted set green (141 passed, exit 0): solve-design cancel + safety guard, corridor caption, metric-policy provenance, objective v8, cache audit, package pin refusal, capability gate, grid family, replay allowlist, rolled workers.
+- Complete offline production-lane suite and native category are recorded in the next CONTINUITY entry; native execution remains separately authorised and queue-idle gated.

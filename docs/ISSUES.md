@@ -1,5 +1,21 @@
 # ISSUES
 
+## 2026-12-10 - infrastructure regression adjudication
+
+- CLOSED (P0 regression): `23ccca8b`'s grid memory change moved the `rows_bb_v1` digest and orphaned 32 saved `3c0e…` designs. `grid.py` is restored; digest `3c0e…` is current and accepted. No whitelist was added.
+- OPEN (P0 re-apply): the report-only optimisation may return only after a fresh `rows_bb_replay_parity --write-allowlist` run on an idle queue proves every saved `3c0e…` design rebuilds byte-identically. Do not edit hashed generator files before that.
+- OPEN (pre-existing, not this pass): 200 `rows_bb_v1` parent rows under `beak_v1` carry digest `d6fb8c…`, which is neither current nor allow-listed. Needs a parity decision; do not fold into the reverted optimisation.
+- OPEN (owner, D1): provisioning the `[qd]` capability into the sanctioned `bayes-venv` is NOT done. Parity/rollback evidence is recorded (production-matching numba 0.68.0; additive wheel hashes; pre-install freeze; no-op rollback). It still needs an idle queue and explicit go-ahead; no third environment.
+- CLOSED (D2): `HORNLAB_REQUIRE_CAPABILITIES=1` makes missing mandatory capabilities a failed gate; reduced lanes still skip. Five QD skips are no longer the only behaviour.
+- CLOSED (D3): historical metric-policy payloads self-verify; stale source digests remain valid payloads; tampering is a typed refusal. v8/v7 identities preserved.
+- OPEN (verification): native category (323 collected) not executed — separately authorized/queue-idle. Unified fully provisioned offline suite not run (environment limitation above).
+- NOTE (resource): the production-lane 6-worker offline suite peaked at 100% RAM / 14.43 GB Python working set. Do not add workers; serialise heavy lanes.
+- NOTE (provenance): editing `scalar_v8.py` changes `freeze_metric_policy` `code_sha256` for future freezes; historical payloads still self-verify and mixed cohorts refuse.
+
+## 2026-12-09 - integrated architecture review
+
+- OPEN (WP7a): unify system placement paths; replace absolute horn height / fixed depth proxies with collision-safe relative spacing and calibrated acoustic-delay optimization, with explicit support and mandatory production-path regression. [Review dossier and oracle](handoffs/acoustic_intelligence_2026-12-09/README.md). Existing historical and fixed-pose assemblies remain controls, not qualified optimized products. Review/architecture first; no production fix or GPU dispatch authorized.
+
 ## 2026-12-09 - test-infra button-up
 
 - CLOSED (BOM): `hornlab_search/search/evaluate.py` no longer carries a UTF-8 BOM; only the three BOM bytes changed. The stale 2026-12-02 OPEN line is resolved.

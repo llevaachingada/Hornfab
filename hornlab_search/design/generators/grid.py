@@ -1679,59 +1679,24 @@ def _truncate_arc(x, y, fraction: float) -> tuple[np.ndarray, np.ndarray]:
             np.concatenate((np.asarray(y[: j + 1], dtype=float), [ye])))
 
 
-# Report-only distance sweep: bound the ``(block_pts, block_pts, 3)`` temporary of
-# one row-block pair.  The old full broadcast allocated ``N x N x 3`` float64
-# (~1.07 GB at N = 6664); this caps each pair's delta array at
-# ``sqrt(budget / 3) ** 2 * 3`` float64 cells (~24 MB).  Element budget is in
-# float64 cells of one pair's ``delta``.
-_CROSS_ROW_BLOCK_ELEMS = 3_000_000
-
-
 def _cross_row_min_distance(grid: np.ndarray, min_station: int) -> float:
     """Report-only min distance between points of DIFFERENT rows (mm).
 
     Rows share the throat by construction, so the metric excludes the first
     ``min_station`` stations (10-25 % of the arc) where the fan necessarily converges.
     Its scope is stated in the meta: it is NOT a refusal criterion.
-
-    Evaluated row-blockwise over unordered row-block pairs (plus cross-row pairs
-    inside one block).  Every pair of points of different rows is subtracted and
-    L2-normed with the same element-wise ``subtract`` + ``norm`` as the old full
-    ``N x N`` broadcast, so the returned minimum is bit-identical while the peak
-    temporary is ``O(block_pts**2)`` (<= ``O(N**2)``) instead of the full matrix.
     """
     g = np.asarray(grid, dtype=float)
-    n_rows = int(g.shape[0])
-    if n_rows < 2:
+    if g.shape[0] < 2:
         return math.inf
-    block_all = g[:, min_station:, :]
-    n_sta = int(block_all.shape[1])
-    if n_sta == 0:
+    pts = g[:, min_station:, :].reshape(-1, 3)
+    rows = np.repeat(np.arange(g.shape[0]), g.shape[1] - min_station)
+    delta = pts[:, None, :] - pts[None, :, :]
+    dist = np.linalg.norm(delta, axis=-1)
+    cross = rows[:, None] != rows[None, :]
+    if not np.any(cross):
         return math.inf
-    block_pts_max = max(1, math.isqrt(_CROSS_ROW_BLOCK_ELEMS // 3))
-    rows_per_chunk = max(1, block_pts_max // n_sta)
-    best = math.inf
-    for start in range(0, n_rows, rows_per_chunk):
-        stop = min(start + rows_per_chunk, n_rows)
-        a = block_all[start:stop].reshape(-1, 3)
-        # Cross-block pairs: disjoint row ranges, so every pair is cross-row.
-        for b0 in range(stop, n_rows, rows_per_chunk):
-            b1 = min(b0 + rows_per_chunk, n_rows)
-            b = block_all[b0:b1].reshape(-1, 3)
-            dist = np.linalg.norm(a[:, None, :] - b[None, :, :], axis=-1)
-            v = float(np.min(dist))
-            if v < best:
-                best = v
-        # Pairs inside this block: keep only DIFFERENT rows (min_station exclusion).
-        if stop - start >= 2:
-            a_rows = np.repeat(np.arange(start, stop), n_sta)
-            dist = np.linalg.norm(a[:, None, :] - a[None, :, :], axis=-1)
-            cross = a_rows[:, None] != a_rows[None, :]
-            if np.any(cross):
-                v = float(np.min(dist[cross]))
-                if v < best:
-                    best = v
-    return best
+    return float(np.min(dist[cross]))
 
 
 def _build_rows_grid(profiles_xy: list[tuple[np.ndarray, np.ndarray]], phis: np.ndarray,
