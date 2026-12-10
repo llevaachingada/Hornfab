@@ -429,6 +429,26 @@
 - **Reproducibility checked by the orchestrator:** a second run produced byte-identical CSV/JSON
   except `provenance.json` (timestamp/runtime). No file outside the evidence folder changed.
 
+
+## 2026-12-09 - Repository cleanup inventory (branch `repo-cleanup-2026-12-08`)
+
+- **Step 2 done: the sort, before anything moves.** `docs/evidence/repo_cleanup_2026-12-08/INVENTORY.csv`
+  has 1,152 rows covering all 8,896 tracked files: 165 current (750.5 MB), 552 history (72.4 MB),
+  435 remove (7.9 MB). `SUMMARY.md` lists counts, the 20 riskiest calls, the unproven lists and the
+  keep list; `build_inventory.py` regenerates it and `verify_inventory.py` re-checks it.
+- **Only scratch is scheduled for removal.** Every `remove` row is under `scratch/` or a root
+  `scratch_*.json`. No doc, plan, handoff, queue spec, evidence file, research note, knowledge
+  entry, brief, config or `docs/plan/00`-`09` file is `remove`. Nothing was moved or deleted.
+- **Four rows are move-first:** `scratch/bo_m0/s10/fixtures/{full,degraded}/{parameter_study,source_fidelity}.json`
+  are read by `tests/test_gui_views_analysis_m1.py:23`; the reader must move to `tests/fixtures/`
+  in the same change as the files, or the suite fails.
+- **Orchestrator review (independent):** coverage 8,896/8,896 with 0 uncovered; 0 removes outside
+  scratch; 0 removes of examples/evidence/research/knowledge; `docs/plan/00`-`09` all `current`;
+  the 4 move-first rows found. Re-check: `python docs/evidence/repo_cleanup_2026-12-08/verify_inventory.py`.
+- **Not started, deliberately:** steps 3-7 (front door, open lists, archiving old plans, scratch
+  removal, skills audit) and every remote-branch/metadata item the plan reserves for the owner.
+  The tag `pre-cleanup-2026-12-08` (54e608c8) is pushed as the way back.
+
 ## 2026-12-08 (night) - Full-range horn + woofer library, optimizer audit, DI knob effects
 
 - **Running:** detached night `audit_library_2026-12-08`, started 19:37, about 13-14 h. 4x DI steps (done), 22 full-range
