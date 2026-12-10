@@ -10,6 +10,7 @@
   of done and a ready start prompt.
 - **Current heads at handoff:** Explorer `4909a87d`, build lane `35bf9b3f`, cleanup `ea59bb29`;
   tag `pre-cleanup-2026-12-08` -> `54e608c8`; draft PRs #86/#87/#88. No merge.
+- **Handoff edits after the first push:** heads are labelled verified work commits (any later commit is handoff text), and the build-lane handback is named as a path with its branch so the reading order has no dangling link before merge.
 - **Open conflicts restated there:** the two home-brief identities (band 900/tolerance 0.0625 vs
   band 350/0.165), `objective/replay.py` path-dependent brief hash, old study packages refusing after
   the BOM fix, the untracked STEP B-reps, and the owner-only cleanup list.
