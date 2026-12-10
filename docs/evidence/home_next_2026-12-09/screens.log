@@ -1,0 +1,11 @@
+| config | ok | dofs / cap | mouth W x H mm | depth mm | envelope | driver coupling | note |
+|---|---|---|---|---|---|---|---|
+
+
+| a | yes | 4308 / 24000 | 455 x 314 | 273 | fits (exploration) | round, matches the exit |  |
+
+
+| b | yes | 4582 / 24000 | 429 x 341 | 273 | fits (exploration) | round, matches the exit |  |
+
+
+| finish | yes | 5125 / 24000 | 492 x 360 | 277 | fits (exploration) | round, matches the exit |  |

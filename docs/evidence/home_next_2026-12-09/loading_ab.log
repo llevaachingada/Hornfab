@@ -1,0 +1,20 @@
+| config | ok | dofs / cap | mouth W x H mm | depth mm | envelope | driver coupling | note |
+|---|---|---|---|---|---|---|---|
+
+
+| a_long | yes | 4360 / 24000 | 455 x 314 | 273 | fits (exploration) | round, matches the exit |  |
+
+
+| a_neutral | yes | 4308 / 24000 | 455 x 314 | 273 | fits (exploration) | round, matches the exit |  |
+
+
+| a_pinch | yes | 4362 / 24000 | 455 x 314 | 273 | fits (exploration) | round, matches the exit |  |
+
+
+| b_long | yes | 4708 / 24000 | 429 x 341 | 273 | fits (exploration) | round, matches the exit |  |
+
+
+| b_neutral | yes | 4582 / 24000 | 429 x 341 | 273 | fits (exploration) | round, matches the exit |  |
+
+
+| b_pinch | yes | 4711 / 24000 | 429 x 341 | 273 | fits (exploration) | round, matches the exit |  |

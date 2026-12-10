@@ -1,0 +1,26 @@
+# hornlab-search preflight
+
+### home_extension_xwaist
+
+`examples/typologies/home_extension_2026-12-09/xwaist.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_dt5_crest_growth, g_dt5_crest_radius_mm, g_dt5_depth_frac, g_dt5_diagonal_mm, g_dt5_hold_u, g_dt5_onset_frac, g_dt5_recovery_frac, g_dt5_shoulder_deg, g_dt5_v_relief_mm, g_dt5_waist_u |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | not checked (no --from-runs) |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.09; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=55 refused=9; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 0.859375; predicted valid evals 257.812; [invalid_geometry=9] |
+| graded penalty | resample_strict; sampled refusals 9; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `history_unusable` (examples/typologies/home_extension_2026-12-09/xwaist.yaml): generator history is unusable: fewer than 2 usable prior rows (0)
+- WARN `history_unusable` (examples/typologies/home_extension_2026-12-09/xwaist.yaml): warm-start history is unusable: runs\optimizer_benchmark_home_goal_2026-12-08\crowe_x\rep1_cma: warm_start refuses knob-name mismatch (run ['g_L_mm', 'g_a_h_deg', 'g_a_v_deg', 'g_n', 'g_r_lip_mm', 'g_s', 'g_sf_ab', 'g_sf_amt', 'g_wrap_deg'] vs this config ['g_dt5_crest_growth', 'g_dt5_crest_radius_mm', 'g_dt5_depth_frac', 'g_dt5_diagonal_mm', 'g_dt5_hold_u', 'g_dt5_onset_frac', 'g_dt5_recovery_frac', 'g_dt5_shoulder_deg', 'g_dt5_v_relief_mm', 'g_dt5_waist_u'] � the SAME searched knobs are required)
+- WARN `refusals` (examples/typologies/home_extension_2026-12-09/xwaist.yaml): 9/64 sampled designs were refused [invalid_geometry=9]; valid fraction 0.859375, predicted valid evals 257.812 of 300; uniform box sample (an upper bound away from the seed; CMA concentrates near it); 2026-11-14 had 22-36% refusals; geometry-only sees pre-mesh refusals only
+
+Result: ok with 3 warning(s) (use --strict to refuse).

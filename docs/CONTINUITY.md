@@ -1,5 +1,14 @@
 # CONTINUITY
 
+## 2026-12-10 (later) - evidence and research artifacts committed for handoff
+
+- Added the waveguide RFC, the integrated Opus Rev2 dossier/plan/WP7a/oracle, the archive scoring
+  audit, the AudioHorn follow-on, the Home extension/next/integrated evidence, the reseed
+  logs/configs and the 2-inch brief. Docs/evidence/examples only; no runtime code change.
+- Queue at commit: the audiohorn follow-on (`long_roll24`) is live; these files are a snapshot.
+- Branch state: canonical `0d1e30f6` plus this docs commit; Explorer and the build lane carry the
+  W0-W3/WP7a implementation slices. Merge/reconciliation is the next step.
+
 ## 2026-12-10 - infrastructure regression adjudication: P0 revert, capability lanes, provenance
 
 - **P0 generator identity (actual regression, reverted).** `23ccca8b` changed the report-only `_cross_row_min_distance` in `design/generators/grid.py`, which is hashed by `cd_backbone_rows_family.implementation_digest()`; the `rows_bb_v1` digest moved `3c0e0079…` → `e339ec0a…` and 32 saved designs carrying `3c0e…` were no longer accepted. `grid.py` was restored from `a0d75877`; the digest is again `3c0e…` and accepted. Inventory: 1117 `rows_bb_v1` designs — 871 `3ce85c…` + 14 `344c386e…` (parity-backed), 32 `3c0e…` (restored), 200 `d6fb8c…` (pre-existing `beak_v1` parent-rows gap, not from this pass). No fingerprint was whitelisted and no provenance check weakened. Re-applying the optimisation requires `tools/geometry/rows_bb_replay_parity.py --write-allowlist` on an idle queue.

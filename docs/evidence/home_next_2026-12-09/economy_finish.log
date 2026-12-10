@@ -1,0 +1,24 @@
+# hornlab-search preflight
+
+### next_finish
+
+`examples/typologies/home_next_2026-12-09/finish.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_angle_d_deg, g_angle_h_deg, g_angle_v_deg, g_finish_start, g_h_setback_mm, g_height_mm, g_width_mm |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash f9f50032c50d differs from prior best |
+| history | mean J 3.96658; mean hash 0e9aa608d60b; sigma0 0.07; spread 0.311449; sources 1 |
+| sigma / hits | config 0.07; recommended 0.07; spread 0.311449; expected hits 96.21 (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=59 refused=5; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 0.921875; predicted valid evals 96.7969; [invalid_geometry=5] |
+| graded penalty | resample_strict; sampled refusals 5; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `refusals` (examples/typologies/home_next_2026-12-09/finish.yaml): 5/64 sampled designs were refused [invalid_geometry=5]; valid fraction 0.921875, predicted valid evals 96.7969 of 105; uniform box sample (an upper bound away from the seed; CMA concentrates near it); 2026-11-14 had 22-36% refusals; geometry-only sees pre-mesh refusals only
+
+Result: ok with 1 warning(s) (use --strict to refuse).

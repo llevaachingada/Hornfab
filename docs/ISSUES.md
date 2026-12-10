@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-10 (later)
+
+- DONE: evidence and research artifacts committed for collaborator handoff (RFC, Opus Rev2
+  dossier/plan/WP7a/oracle, archive scoring audit, AudioHorn follow-on, Home extension/next/
+  integrated evidence, reseed logs/configs, 2-inch brief). Docs/evidence/examples only; no
+  runtime change. Queue was live at commit; the files are a snapshot.
+
 ## 2026-12-10 - infrastructure regression adjudication
 
 - CLOSED (P0 regression): `23ccca8b`'s grid memory change moved the `rows_bb_v1` digest and orphaned 32 saved `3c0e…` designs. `grid.py` is restored; digest `3c0e…` is current and accepted. No whitelist was added.

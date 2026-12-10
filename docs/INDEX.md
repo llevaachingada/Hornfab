@@ -8,6 +8,12 @@
 
 [Product-size campaign policy](knowledge/SIZE_POLICY.md) - **CURRENT**: mandatory size5 launch policy and exceptions.
 
+[Waveguide optimization RFC](architecture_rfc_waveguide_opt.md) - 2026-12-09 research RFC: observed architecture, bottleneck evidence, multimodal research and decision gates. Research extension only; no solver/backend change.
+[WP7a placement regression plan](handoffs/acoustic_intelligence_2026-12-09/WP7A_PLACEMENT_REGRESSION_PLAN.md) and the [independent oracle](handoffs/acoustic_intelligence_2026-12-09/hornfab_placement_regression_oracle.py) - geometry-first placement, clearance/phase gates and mutation fixtures; design-only until owner approval.
+[AudioHorn continuous throat/return follow-on](evidence/audiohorn_followon_2026-12-09/README.md) - HELD pilot: continuous throat, long return and roll variants; geometry checks only, no acoustic verification.
+[Home extension campaign](evidence/home_extension_2026-12-09/night.yaml) and [Home next snapshot](evidence/home_next_2026-12-09/SNAPSHOT.md) - 2026-12-09/10 Home arms and stored-bin measurements; fixed-pose controls, not product winners.
+[Home integrated 2026-12-10](evidence/home_integrated_2026-12-10/README.md) - current integrated Home evidence snapshot.
+
 [Home 80 × 50° reseed campaign](evidence/reseed_2026-12-08/README.md) — archive audit, Explorer replay, mesh views, and follow-on GPU night under the strict-constancy brief.
 
 [Six-hour discovery campaign](evidence/sixh_night_2026-12-02/README.md) - 2026-12-03 executed night (304 min, 33 jobs): FAV008 widened-box extension 4.5536 -> 3.6176 with verified design `099892745abd`, R-OSSE width-only 371->400 -> 5.6737 with the 1.3-1.6 kHz narrowing unchanged, RX V5 -> 9.3037 via shoulder relief; Home12/10 QD pilot and BO stayed held. **CURRENT**.
