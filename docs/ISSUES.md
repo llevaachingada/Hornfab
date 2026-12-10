@@ -4,15 +4,23 @@
 
 - PARTIAL: C (Bayesian admission) — registration/identity gaps are closed and proven on two v11
   families, but package/dry run still refuse at the real `bo/` pool gate ("generated rows family has
-  no BO surface capability"). Closing it needs `bo/` closed-surface work. Evidence:
-  [bayes_admission_2026-12-09](evidence/bayes_admission_2026-12-09/README.md). Owner: next BO pass.
+  no BO surface capability"). Owner decision 4 authorizes a staged `beak_v1` provider pilot after
+  its strict usable-data census; the gate must not be weakened. Evidence:
+  [bayes_admission_2026-12-09](evidence/bayes_admission_2026-12-09/README.md).
+- FIXED (owner adjudication): derived task identity now keeps fixed parameter values
+  (`search: false` pins), `search.links`, normalized bounds and the rest of the feasible space;
+  only the starting coordinates of searched knobs and optimizer treatment are excluded. Tests:
+  active-coordinate start, treatment, two pinned values, added link, changed link scale, brief and
+  bound.
 - OPEN: three v11 size5 tasks stay unregistered — two `fav008_roll_v2_size5_*` (no size5 brief file)
   and `favl_pm5_size` (`osse_rollback` rows cannot be re-encoded after a restart).
-- OPEN: derived task identity now excludes `seed_params` (matches the catalog's `task_identity`);
-  a different brief or bounds still refuses. Owner should confirm start points are not separate
-  tasks.
 - OPEN: F (data safety) is not started. The finish plan is
   `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` on `explorer-live-2026-12-08` until merged.
+- OWNER DECISIONS (2026-12-09) affecting this lane: WP3 is authorized for offline implementation,
+  synthetic fixtures and a bounded archive-replay pilot only (no full backfill or publication);
+  the BO provider pilot may begin with `beak_v1` if the census supports it; PRs #85-89 reconcile
+  and the corridor-caption fix wait for queue quiescence; install workflow must use a valid
+  GitHub trigger; backup/restore verification precedes destructive cleanup.
 - DONE (branch `build-lane-2026-12-08`): the GUI freeze after a code change - seed shapes are
   checked in one single-flight child; /api/status answers under 1 s while it runs; a crashed child
   is reported and retryable. Names still take 15-35 s cold HTTP because of the catalog build; a

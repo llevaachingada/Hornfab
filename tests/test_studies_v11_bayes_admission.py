@@ -336,30 +336,69 @@ def test_oversize_brief_is_still_refused(tmp_path):
         LP.save_draft(root, snap, key, goal="bayes", policy="scalar")
 
 
-def test_task_identity_ignores_the_start_point_but_not_the_brief_or_bounds(tmp_path):
-    """The bookkeeping fixes this work package relies on, pinned without widening identity."""
+def test_task_identity_keeps_the_space_and_drops_only_start_and_treatment(tmp_path):
+    """Owner 2026-12-09: start coordinates and optimizer treatment are not identity; fixed
+    values, parameter links and every other change to the feasible space are.
+
+    The previous Klangfilm case changed a *fixed* parameter (``search: false``, lo == hi), which
+    is not a different starting point.  These cases are nondegenerate: an active coordinate moves
+    inside its own range; a fixed value is pinned and then changed; a link is added and then its
+    scale is changed.
+    """
     cfg = load_config(builders.KLANGFILM_PM5_CONFIG)
     raw = json.loads(json.dumps(cfg.raw, default=str))
-    base = tmp_path / "base.yaml"
-    base.write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
 
+    def ident(name, payload):
+        path = tmp_path / f"{name}.yaml"
+        path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+        return builders._task_identity_hash(path)
+
+    base = ident("base", raw)
+    active = next(k for k, b in raw["bounds"].items()
+                  if b.get("search", True) is not False and k in raw["seed_params"]
+                  and float(b["hi"]) > float(b["lo"]))
+    lo, hi = float(raw["bounds"][active]["lo"]), float(raw["bounds"][active]["hi"])
+
+    # 1. a different start along an ACTIVE coordinate (inside its own range) is the same task
     start = json.loads(json.dumps(raw))
-    first = sorted(start["seed_params"])[0]
-    bound = start["bounds"][first]
-    start["seed_params"][first] = float(bound["lo"]) + 0.01 * (float(bound["hi"]) - float(bound["lo"]))
-    start_path = tmp_path / "start.yaml"
-    start_path.write_text(yaml.safe_dump(start, sort_keys=False), encoding="utf-8")
-    assert builders._task_identity_hash(base) == builders._task_identity_hash(start_path)
+    start["seed_params"][active] = lo + 0.5 * (hi - lo)
+    assert ident("start", start) == base
 
+    # 2. optimizer treatment alone (budget, RNG seed) is not the task
+    treat = json.loads(json.dumps(raw))
+    treat["search"]["budget"] = int(treat["search"]["budget"]) + 25
+    treat["search"]["seed"] = int(treat["search"]["seed"]) + 7
+    assert ident("treatment", treat) == base
+
+    # 3. a fixed parameter's value is part of the feasible space
+    pin = lo + 0.25 * (hi - lo)
+    fixed_a = json.loads(json.dumps(raw))
+    fixed_a["bounds"][active] = {"lo": pin, "hi": pin, "search": False}
+    fixed_a["seed_params"][active] = pin
+    pin2 = lo + 0.75 * (hi - lo)
+    fixed_b = json.loads(json.dumps(fixed_a))
+    fixed_b["bounds"][active] = {"lo": pin2, "hi": pin2, "search": False}
+    fixed_b["seed_params"][active] = pin2
+    ha = ident("fixed_a", fixed_a)
+    hb = ident("fixed_b", fixed_b)
+    assert ha != hb, "a different fixed parameter value must change the task"
+    assert ha != base, "removing a searched coordinate must change the task"
+
+    # 4. a parameter link changes the mapping into the feasible space
+    parent = next(k for k, b in raw["bounds"].items()
+                  if k != active and b.get("search", True) is not False)
+    linked = json.loads(json.dumps(raw))
+    linked["search"]["links"] = {active: {"from": parent}}
+    hl = ident("linked", linked)
+    assert hl != base, "a parameter link must change the task"
+    linked2 = json.loads(json.dumps(linked))
+    linked2["search"]["links"][active]["scale"] = 2.0
+    assert ident("linked_scale", linked2) != hl, "a changed link must change the task"
+
+    # 5. the brief and a bound change still change the task (the old boundary checks)
     brief = json.loads(json.dumps(raw))
     brief["brief"]["envelope"]["max_mouth_w_mm"] = 480.0
-    brief_path = tmp_path / "brief.yaml"
-    brief_path.write_text(yaml.safe_dump(brief, sort_keys=False), encoding="utf-8")
-    assert builders._task_identity_hash(base) != builders._task_identity_hash(brief_path)
-
-    bounds = json.loads(json.dumps(raw))
-    knob = next(k for k, b in bounds["bounds"].items() if b.get("search") is not False)
-    bounds["bounds"][knob]["hi"] = float(bounds["bounds"][knob]["hi"]) + 1.0
-    bounds_path = tmp_path / "bounds.yaml"
-    bounds_path.write_text(yaml.safe_dump(bounds, sort_keys=False), encoding="utf-8")
-    assert builders._task_identity_hash(base) != builders._task_identity_hash(bounds_path)
+    assert ident("brief", brief) != base
+    narrowed = json.loads(json.dumps(raw))
+    narrowed["bounds"][active]["hi"] = lo + 0.9 * (hi - lo)
+    assert ident("bounds", narrowed) != base

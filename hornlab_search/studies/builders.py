@@ -362,25 +362,64 @@ def _brief_file_sha256(config_path) -> str:
 def _task_identity(config_path) -> dict:
     """Canonical NON-search task identity of a resolved config.
 
-    A matched-benchmark arm is a copy of a registered task config with only its ``search``
-    treatment (and descriptive metadata) changed.  The brief is compared by resolved content
-    hash, never by the ``brief_file`` spelling; the remaining task fields (target, objective,
-    weights, bounds, mesh, solve, generator/grid...) must be identical.
+    A matched-benchmark arm or an Explorer "start at this horn" draft may differ in optimizer
+    *treatment* (algorithm, budget, seed, restarts, surrogate, warm start, gates) and in the
+    **starting coordinates of searched knobs**.  Neither changes the optimization problem, so
+    neither is identity.
 
-    ``seed_params`` is the recorded START POINT (the Explorer's "start at this horn" draft sets
-    it to one solved horn's knobs), not part of the task's cohort identity: the dataset's own
-    ``task_identity`` is built from family/brief/target/objective only, so a start arm and its
-    parent are one task for training.
+    Everything that changes the feasible space or the physics remains identity: family, the
+    normalized bounds (including ``search: False`` pins), fixed parameter values, parameter
+    links (``search.links``), the generator/shape law, mesh, solve, mounting, grid, target,
+    objective, weights and the resolved brief content.  The seed is the *resolved* seed with
+    only the searched coordinates removed, so a missing active knob filled with its bound
+    midpoint and the same knob written out explicitly are one identity.
     """
+    import copy
+
     from hornlab_search.config import load_config
+    from hornlab_search.design.space import DesignSpace
 
     cfg = load_config(config_path)
     raw = dict(cfg.raw or {})
-    for key in ("brief", "brief_file", "description", "name", "search", "seed_params"):
+    search = getattr(cfg, "search", None)
+    links = getattr(search, "links", None) if search is not None else None
+    for key in ("brief", "brief_file", "description", "name", "search", "seed_params", "bounds"):
         raw.pop(key, None)
-    return {"objective_version": int(cfg.objective_version),
-            "brief_sha256": _brief_file_sha256(config_path),
-            "task": raw}
+    # Normalize textual spellings (absent ``search``/``log`` keys, key order) to the space the
+    # loader actually builds, so a formatting change is not a new task.
+    bounds = {str(k): {"lo": float(b["lo"]), "hi": float(b["hi"]),
+                       "search": bool(b.get("search", True)),
+                       "log": bool(b.get("log", False))}
+              for k, b in (cfg.bounds_raw or {}).items()}
+    space = DesignSpace.from_config(cfg)
+    fixed_seed = copy.deepcopy(getattr(space, "seed_knobs", space.seed.params))
+    for key in space.keys():
+        _drop_setting(fixed_seed, key)
+    identity = {"objective_version": int(cfg.objective_version),
+                "brief_sha256": _brief_file_sha256(config_path),
+                "bounds": bounds,
+                "fixed_seed": fixed_seed,
+                "task": raw}
+    if links:
+        identity["links"] = links
+    return identity
+
+
+def _drop_setting(params: dict, key: str) -> None:
+    """Remove one searched coordinate from a seed mapping; fixed settings stay."""
+    if not isinstance(params, dict):
+        return
+    if key in params:
+        params.pop(key)
+        return
+    parts = key.split(".")
+    cur = params
+    for part in parts[:-1]:
+        if not isinstance(cur, dict) or part not in cur:
+            return
+        cur = cur[part]
+    if isinstance(cur, dict):
+        cur.pop(parts[-1], None)
 
 
 def _task_identity_hash(config_path) -> str:
@@ -395,11 +434,11 @@ def registered_task_match(objective_version, config, brief):
     Returns ``{"entry": <registry entry>, "basis": "exact_path"|"derived_task_identity"}`` or
     ``None``.  The derived basis exists for the controlled matched-benchmark orchestrator (one
     arm config per treatment) and for the Explorer's "start at this horn" draft.  It never admits
-    a different brief, objective version, bounds, target, objective, weights, mesh, solve or
-    family: only ``search``, the recorded start point ``seed_params`` and descriptive metadata may
-    differ.  v4/v7 keep their historical blanket admission in
-    :func:`hornlab_search.studies.production.objective_admission`; this helper is used for the
-    opt-in v10/v11 registry only.
+    a different brief, objective version, bounds, target, objective, weights, mesh, solve,
+    parameter link, fixed setting or family: only optimizer treatment, the starting coordinates
+    of searched knobs, and descriptive metadata may differ.  v4/v7 keep their historical blanket
+    admission in :func:`hornlab_search.studies.production.objective_admission`; this helper is
+    used for the opt-in v10/v11 registry only.
     """
     exact = registered_task_for(objective_version, config, brief)
     if exact is not None:

@@ -1,5 +1,23 @@
 # CONTINUITY
 
+## 2026-12-09 (owner adjudication) - task identity keeps fixed values, links and the feasible space
+
+- **Owner decision 1 applied.** Starting coordinates of searched knobs and optimizer treatment are
+  not identity. Fixed parameter values (`search: false` pins), `search.links`, normalized bounds,
+  family, generator/shape law, mesh, solve, mounting, grid and the resolved brief content ARE
+  identity. `_task_identity` now resolves the `DesignSpace` and removes only the searched
+  coordinates from the resolved seed; a start arm and its parent remain one training task, and a
+  re-serialised or re-spelled config no longer changes identity.
+- **Tests replaced** by `test_task_identity_keeps_the_space_and_drops_only_start_and_treatment`:
+  a nondegenerate active-coordinate start (middle of its own range) is the same task; budget/RNG
+  seed treatment is the same; two different pinned values differ; an added parameter link and a
+  changed link scale differ; a brief change and a narrowed bound differ. The old Klangfilm case
+  changed a fixed parameter with identical bounds and proved nothing.
+- **Verified:** new file 6 passed in 165.88 s (project venv) and 182.68 s (existing gpytorch
+  1.15.2 / botorch 0.18.1 venv); focused registry/package set 72 passed, 5 skipped in 13.21 s.
+- **Not changed:** package/dry run still stop at the real BO pool gate; no `bo/` work here.
+  Owner decision 4 authorizes a staged `beak_v1` provider pilot after its strict census.
+
 ## 2026-12-09 - Bayesian admission: registration closed, package blocked by the real BO pool gate
 
 - **Status:** branch `build-lane-2026-12-08`, work package C is **partial**. Registration and

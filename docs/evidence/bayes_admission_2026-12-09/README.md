@@ -72,18 +72,27 @@ $ pytest tests/test_explorer.py -k "launchpad or draft or bayes or study or line
 The worker's own runs reported the same counts (6 / 72+5 / 20+6 / 16); both runs are independent
 invocations.
 
-## Identity change — owner awareness
+## Identity change — owner adjudication 2026-12-09
 
-- Admission now hashes the **resolved** brief payload, not the bytes of the file a config points at.
+- Admission hashes the **resolved** brief payload, not the bytes of the file a config points at.
   A launchpad draft writes its own re-serialised brief copy; byte hashing refused that unchanged
   task. Any field that changes the task (target, weights, objective, envelope, driver, grid,
   mounting) still changes the hash.
-- `seed_params` is the recorded start point, not cohort identity. Excluding it is required for a
-  horn-page "start at this horn" draft to match its parent task; the dataset's catalog
-  `task_identity` already excludes it. The test pins that a different brief or different bounds
-  still refuse (`test_task_identity_ignores_the_start_point_but_not_the_brief_or_bounds`).
-- Neither change is a new threshold, objective, or frozen-contract edit. If the owner wants start
-  points to be separate tasks, this is the line to revert.
+- Task identity now resolves the `DesignSpace` and removes only the **starting coordinates of
+  searched knobs** from the resolved seed. Fixed parameter values (`search: false` pins), the
+  normalized bounds, `search.links`, family, generator/shape law, mesh, solve, mounting, grid and
+  the brief remain identity. Optimizer treatment (algorithm, budget, RNG seed, restarts, surrogate,
+  warm start, gates) is not identity.
+- This corrects the earlier over-broad exclusion of the whole `seed_params` and `search` blocks.
+  The dataset's catalog `task_identity` also excludes the start point, so a start arm and its
+  parent are one training task; but a changed fixed value or a changed link is a different
+  feasible space and is refused.
+- Tests (`test_task_identity_keeps_the_space_and_drops_only_start_and_treatment`): a
+  nondegenerate active-coordinate start inside its own range is the same task; changing budget/RNG
+  seed treatment is the same; two different pinned values differ; adding a link and changing its
+  scale differ; changing the brief and narrowing a bound differ. The earlier Klangfilm case
+  changed a fixed parameter with identical bounds and proved nothing.
+- Neither change is a new threshold, objective, or frozen-contract edit.
 
 ## Still open
 
