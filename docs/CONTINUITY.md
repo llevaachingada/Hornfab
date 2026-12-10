@@ -41,6 +41,167 @@
 - Reviewed rollover, mouth, RX/ATH throat and X-section research. Compatible, single-mechanism trials are staged in the [geometry follow-on](evidence/reseed_2026-12-08/GEOMETRY_FOLLOW_ON.md).
 
 
+## 2026-12-10 - W3 score-evidence identity module (branch `explorer-live-2026-12-08`)
+
+- **Bounded W3 slice implemented.** New `hornlab_search/explorer/score_evidence.py` (995 lines) and
+  `tests/test_explorer_score_evidence.py` (19 tests). It defines the versioned score profile
+  (`score-profile-v1`, resolved v11 weights including nested CD terms, target, brief, envelope,
+  support/measurement policy revisions and a source-hashed scorer manifest), the artifact identity
+  (`content_digest` + immutable `response_sha256` + tier/design/grid/dims context), strict tier
+  selection, per-term evidence support and admission, target-box size correction exactly once,
+  retained native IDs, and the release validation/pin/rollback contract.
+- **Validation:** `19 passed in 0.75 s` (focused, project interpreter). No DB, archive, GUI,
+  production migration, GPU or native work.
+- **Not wired:** the live Explorer DB/index, the GUI, and C's study store do not consume the module
+  yet. `SUPPORT_POLICY_REVISION = "explorer-support-v1"` is a declared placeholder until W1's
+  `home_measurement.py` freezes the real revision.
+- **Next executable:** W1 support-policy revision, then wire `build_profile`/`build_result` into the
+  W3 score store and the existing live-index migration; do not publish or backfill before the
+  acceptance gates.
+
+## 2026-12-10 - Consolidated integration handoff and release ledger (branch `explorer-live-2026-12-08`)
+
+- **Status:** docs-only. New `docs/handoffs/INTEGRATION_HANDOFF_2026-12-10.md` reconciles the
+  December 9 specialist conversations into the existing W0-W10 / WP7a / WP12 / build-lane A-H /
+  Explorer / C / R-SOLVER ledger. No code, GPU, dependency, install or merge change.
+- **Live state recorded:** canonical `23ccca8b` dirty with the staged `grid.py` revert; extension
+  night `home_extension_2026-12-09` live (`cma_roll`); Explorer `db71fc1a`, build lane `815d47c5`,
+  cleanup `ea59bb29` all CI green; PR #85/#89 red on the corridor caption.
+- **P0 release block:** `rows_bb_v1` digest `e339ec0a…` is not in the replay allowlist; the 195
+  top-level parity designs were proven under `3c0e0079…`; 32 nested `beak_v1` parents carry
+  `3c0e…` and 200 `iwar_beak_pm5` parents carry `d6fb8c3a…` (never allowlisted). The staged revert
+  is a candidate remediation, not release proof. Campaign import provenance: `grid.py` mtime
+  23:43 ET vs `cma_roll` start 23:17 ET, so `cma_roll` imported the optimization and later
+  `apex`/`beak` will import the revert.
+- **Validation:** ADR-D2 capability gate fails 5/13 correctly in the no-ribs bayes lane; package
+  metric tests 12 passed in the BoTorch lane; targeted grid/v8/rolled/corridor 75 passed and the
+  only failures were package tests on missing `gpytorch`. No fully provisioned local lane; CI is.
+- **Owner decisions:** TEST-D1 interpreter, P0 remediation path, beak cohort, WP7a policy, W1/W3
+  schema, W4 replay authorization, F deletion/relocation, E install trigger.
+- **Not done:** native parity, wrapper-level parity, full offline/native baseline comparison, PR
+  reconciliation, merge.
+- **Checkpoint 2026-12-10:** the ledger now carries verified status and commits for the release
+  candidate (`0d1e30f6`), W0 nested parity tooling (`779d0832`), the beak census negative
+  (`54bbd0b6`), W1/W2 (`2b4bfd25`) and W3 (`16eac251`); native parity, the `d6fb…` wrapper
+  identity and the W1/W3 seam remain open.
+
+## 2026-12-09 (evening) - Explorer live-index hardening; the CI-only goals-file failure fixed
+
+- **Status:** branch `explorer-live-2026-12-08`, worktree `hornfab-explorer`; 179-test Explorer
+  verification set green (174 before + 5 new) and `tests/test_targets.py` 49 passed after the fix.
+  No GPU; the reseed night held the GPU lock throughout, so no full-archive sweep was run here.
+- **Full offline suite (local):** 7247 passed, 58 failed, 91 skipped, 4 errors in 490.84 s. Every
+  failure is the known environment-only missing-`gpytorch` BoTorch set (`capability_missing`); CI on
+  the previous head failed only the goals-file test below, and no file touched by this pass is in
+  the failure list. Nothing was installed to change the result.
+- `LiveView` now publishes `(snapshot, revision)` as one attribute, so a reader cannot pair a new
+  snapshot with an old revision. `status()` adds the recorded `sealed_revision`.
+- `/api/explorer/live` degrades on an unreadable or crashed database (`available: false` with the
+  reason) instead of returning a 500, and the GUI warm-up starts the live index/view before the
+  published generation, so a checkout with live rows but no sealed snapshot still has a live view.
+- New tests: HTTP route (ready/deferred/index-less/crashed), LiveView single-flight and whole
+  publish, `seal()` -> published reader -> DI companion index, a `LIVE_LOGIC` bump re-read, and a
+  schema-column migration on a populated DB. Evidence:
+  [HARDENING_2026-12-09](evidence/explorer_live_2026-12-08/HARDENING_2026-12-09.md).
+- **CI reconciled:** the previous head failed only
+  `test_from_dict_round_trips_example_targets[explorer_goals.yaml]` with `KeyError: 'target'`;
+  `examples/explorer_goals.yaml` is a goals list (`hornfab-explorer-goals-v1`), not a brief, and is
+  now excluded from that parametrization beside the other non-brief examples YAMLs.
+- **Not done:** WP3 per-goal J (needs the owner's go-ahead and an idle queue), WP4/WP5/WP6; no
+  real-archive perf re-measure; no merge.
+
+## 2026-12-09 - Successor orchestrator handoff written (branch `explorer-live-2026-12-08`)
+
+- **`docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md`** carries the next session: reading order,
+  non-negotiable rules, the verified state of all three branches, exact verification commands, the
+  remaining work packages with their frozen acceptance tests (WP3 scoring, WP4 groups/ties, WP5 tie
+  margin, WP6 two-way intake, C admission, F data safety, H 3-7, E dispatch), an expand/harden list,
+  a four-wave parallel plan, the owner decisions still open, the skill/grounding table, a definition
+  of done and a ready start prompt.
+- **Current heads at handoff:** Explorer `4909a87d`, build lane `35bf9b3f`, cleanup `ea59bb29`;
+  tag `pre-cleanup-2026-12-08` -> `54e608c8`; draft PRs #86/#87/#88. No merge.
+- **Handoff edits after the first push:** heads are labelled verified work commits (any later commit is handoff text), and the build-lane handback is named as a path with its branch so the reading order has no dangling link before merge.
+- **Open conflicts restated there:** the two home-brief identities (band 900/tolerance 0.0625 vs
+  band 350/0.165), `objective/replay.py` path-dependent brief hash, old study packages refusing after
+  the BOM fix, the untracked STEP B-reps, and the owner-only cleanup list.
+
+## 2026-12-09 - Explorer live index (branch `explorer-live-2026-12-08`)
+
+- **Explorer is live over every solve, server-side.** New `hornlab_search/explorer/live.py`: a
+  derived SQLite index under `runs/explorer/live.db` (WAL, one OS-locked writer, batched commits)
+  follows every `<tier>/designs/<hash>/` folder. States partition all 65,955 folders with a reason
+  each: scorable 33,862, band_short 15,966, duplicate 7,470, refused/failed 8,447, pending 210.
+  First full sweep 381 s; materialised query view 6.3 s; query latency at parity with the published
+  snapshot (3.1 s vs 2.4-3.3 s on the owner's 500 mm steadiness query). Source: read-only.
+  Evidence: [explorer_live_2026-12-08](evidence/explorer_live_2026-12-08/README.md).
+- **R8 fixed:** each occurrence now carries the brief name, driver exit radius, source cap,
+  symmetry and solve distance read from the tier's `config.yaml`; the snapshot's empty brief field
+  was a `run.json` artefact, not missing data.
+- **Coverage proved:** the live index holds every key the published generation has (0 missing) plus
+  the 64 DI solves that finished after it, so the page cannot lose a horn by switching to live rows.
+- **Two-level folder signature:** a 60 s sweep compares only the folder mtime (cheap); the daily
+  sweep also re-stats every evidence file, which is how an in-place `metrics.json` rewrite is caught.
+- **`query.Snapshot` can be built from state** (`Snapshot.from_state`), so ranking, cards and the
+  home-goal steadiness sort run unchanged over live rows. The published-generation loader is
+  untouched; a `gen` pin still refuses a missing generation.
+- **One writer, verified.** A second indexer is refused by an OS lock that a crash releases; a
+  second GUI only reads. `tests/test_explorer_live.py` kills the sweep at twenty different batch
+  points and every rebuild is identical to a clean build.
+- **Final home brief registered** (`examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml`):
+  H 75-85 from 900 Hz, V 45-55 from 1600 Hz, equal H/V weight, strict constancy (weight 2,
+  tolerance 0.0625), 500 x 390 x 300 mm soft envelope. Owners table reproduced (0.17/0.33/0.50/1.00);
+  under the registered brief a random 45-55 V beam costs 2.556 J and a jumping one 8.000 J
+  ([rules and reasons](evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md)).
+- **Below-knee rule made testable** (BK-1 scored: V >= 45 deg below 1600 is free, narrowing charged;
+  BK-2/BK-3 reported). **Finding: none of the best 500 mm horns follows the woofer below the knee**
+  (V at 900 is 10-20 deg too narrow vs the installed cone's -52..-66 deg/oct); expressing BK-3 needs
+  a new objective term, so it is reported, not coded.
+- **Recommended mouth height 390 mm** (knee 1198 Hz, null at 900 Hz 32 deg tight layout); 300-330 mm
+  only if the woofer match outranks CD range.
+- **Driver routing decided:** 1/1.4/2-inch lists by recorded `driver_exit_radius_mm`, "any" is an
+  aggregate only, 2 m and 10 m never pooled ([explorer_goals.yaml](examples/explorer_goals.yaml)).
+- **Preregistered 500 mm wobble search** (150 valid, family `fav008_roll_v2`, sigma0 deferred to the
+  preflight sweep): [plan](plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md). Nothing launched.
+- **Identity defect found and reported, not fixed:** `objective/replay.py::Brief.brief_hash` hashes
+  `raw["path"]`, so the same brief hashes `ce69cabf...` relatively and `ed9ffa56...` absolutely
+  (two other `brief_hash` helpers strip `path`). Exact patch and repro in `NOTES_FOR_SENIOR.md`;
+  objective/ is the main session's file.
+- **Sweep cost after profiling: 12.5 s** for a routine folder sweep of 1,547 tiers (discover 2.4,
+  tiers 6.3, fold/digest 2.6) and **2.9 s** for an active sweep, down from 326-560 s. Two real
+  defects were found by cProfile, not guessed: PyYAML parsed every tier config before the reuse
+  check (270 s of a 300 s sweep), and a leftover unconditional design listing plus a full
+  `studies.sqlite3` glob ran on every cheap sweep.
+- **Explorer visuals shipped** (separate worker, gui/static only): software z-buffer card renderer
+  (smooth normals with crease split, dark bore/throat, mouth lip; renderer median 8-10 ms, p90
+  <= 14.7 ms), run-page isobar maps with a solved-frequency caption, and the run page's response /
+  DI / impedance / wall-section / score-term / balloon charts on the horn page. 12 screenshots at
+  1440 and 390 px in both themes under
+  [explorer_visuals_2026-12-08](evidence/explorer_visuals_2026-12-08/README.md); run page unchanged;
+  node harnesses pass.
+- **Live strip and accounting on the page:** "up to date N", "N new horns - show", "this page is N
+  revisions behind - refresh", plus a collapsible "every solve accounted for" table with the state
+  counts and the recorder's top reasons, fed by `/api/explorer/live`; display only, never a ranking
+  change. A pinned `gen` page shows neither. `HORNLAB_EXPLORER_DB` lets a development GUI read a
+  database kept outside the checkout.
+- **Not yet done:** per-goal scoring in the index (the goals file exists, the brief is registered,
+  nothing scores it yet). The indexer is started by the GUI as one detached below-normal-priority
+  process unless `HORNLAB_EXPLORER_INDEXER=0`; `seal` publishes through the proven builder.
+- **Cross-lane conflict, not resolved here:** the main session's reseed campaign has its own home
+  brief family `examples/briefs/home_two_way_2026-12-08/` (tracked in the main checkout, not this
+  branch) with a different identity from ours: `band_lo_hz 350` vs 900 and constancy tolerance
+  0.165 vs 0.0625, so the same horn has a different home J under the two files (their jump costs
+  1.515 J, ours 8.000 J). `examples/explorer_goals.yaml` points at THIS branch's brief only. The
+  owner/main session must pick one identity before any J is compared across the two campaigns.
+- **Audit numbers re-checked independently** ([AUDIT_RECHECK](evidence/explorer_live_2026-12-08/AUDIT_RECHECK.md)):
+  the knee medians 1564/1198/1046 Hz and the 2.5 vs 0.5 dB ripple reproduce exactly; the spacing
+  figures are the *tight* 12-inch layout (the case geometry gives 34/30/27 at 900 Hz); the installed
+  12-inch cone is H 106/V 122 at 900 Hz over 11 cases; the box widening is +3..+16 degrees, not a
+  flat 5; `08_steadiness.py` uses a different knee rule (1763/2269 Hz) that must not be mixed with
+  10_height's.
+- **Running:** the overnight `audit_library_2026-12-08` GPU queue was still live; no GPU work was
+  done for this branch and all edits are in `C:/Users/hunte/Hrns/hornfab-explorer`.
+
+
 ## 2026-12-10 - W0 nested parity tooling and WP7a oracle harness
 
 - **W0-PARITY (tooling complete, native run gated).** `tools/geometry/rows_bb_replay_parity.py`

@@ -46,6 +46,74 @@
 
 ## 2026-12-10
 
+- CHECKPOINT: the consolidated ledger now records verified release-candidate (`0d1e30f6`), W0
+  nested parity tooling (`779d0832`), beak census negative (`54bbd0b6`), W1/W2 (`2b4bfd25`) and W3
+  (`16eac251`) status. Next: native nested parity/allowlist, W1/W3 seam, WP7a gate wiring.
+- DONE: W3 score-evidence identity bounded slice. `explorer/score_evidence.py` defines the
+  versioned profile, artifact identity, tier selection, per-term support/admission, target-box
+  correction once, retained native IDs and the release validate/pin/rollback contract; 19 tests
+  pass. No DB/GUI wiring, no migration, no backfill.
+- OPEN: wire `build_profile`/`build_result` into the W3 score store and the existing live-index
+  migration; replace the `SUPPORT_POLICY_REVISION` placeholder with W1's frozen revision. Owner
+  approval for the schema migration is still required.
+- DONE: consolidated integration handoff and work ledger written at
+  [INTEGRATION_HANDOFF_2026-12-10](handoffs/INTEGRATION_HANDOFF_2026-12-10.md); it reconciles the
+  Dec 9 specialist work into existing W0-W10/WP7a/WP12/A-H/Explorer/C/R-SOLVER IDs and resolves the
+  kernel-location, profile, D-numbering, grid-memory, campaign-provenance, cohort, enclosure,
+  optimizer and fixed-pose contradictions.
+- OPEN (release-blocking): `23ccca8b` is not release-qualified. `rows_bb_v1` `e339ec0a…` has no
+  parity allowlist entry; the 195 top-level designs were proven under `3c0e0079…`; the staged
+  revert is a candidate, not proof. Native parity waits for queue quiescence and authorization.
+- OPEN (release-blocking): wrapper-level parity. 32 `reseed_fav009_beak` parents carry `3c0e…`
+  (refused under HEAD, current under the revert) and 200 `iwar_beak_pm5` parents carry
+  `d6fb8c3a…` (never allowlisted; reconstruction mismatch). `study_cohort` selects the 200-row
+  `d6fb…` group and the strict cohort is zero-encodable; do not force the 100-row accepted group.
+- OPEN (release-blocking): campaign import provenance is mixed. `grid.py` mtime 23:43 ET,
+  `cma_roll` started 23:17 ET, so it imported the optimization; `apex`/`beak` will import the
+  revert. Record the implementation digest per run; do not edit runtime mid-campaign.
+- OPEN: validation is complementary, not fully qualified. ADR-D2 gate verified (5 failed, 13
+  passed in the no-ribs lane), package tests 12 passed in the BoTorch lane, targeted 75 passed with
+  only environment failures. Native category, cancellation-routing independent run and exact
+  baseline comparison remain.
+- OPEN: PR #85/#89 fail only the corridor caption; the fix is in the canonical working tree,
+  uncommitted. Reconcile after quiescence; no merge.
+- OWNER DECISIONS: TEST-D1 interpreter; P0 remediation (revert for release vs native parity);
+  beak cohort; WP7a policy/keep-outs; W1/W3 schema; W4 replay; F backup/deletion; E install.
+
+## 2026-12-09
+
+- DONE: Explorer card pictures, isobar maps and the run page's charts on the horn page
+  (12 screenshots, 1440/390, both themes; renderer median 8-10 ms).
+- DONE: live strip ("up to date", "N new horns", "N revisions behind") fed by `/api/explorer/live`.
+- DONE (2026-12-09): live-index hardening — `/api/explorer/live` HTTP tests (ready, deferred,
+  index-less, crashed DB), `LiveView` single-flight and whole-pair publish, `seal()` → published
+  reader → DI companion-index round trip, logic-bump re-read and schema-column migration. 179-test
+  Explorer verification set green.
+  Evidence: [explorer_live_2026-12-08/HARDENING_2026-12-09](evidence/explorer_live_2026-12-08/HARDENING_2026-12-09.md).
+- FIXED: the CI-only `tests/test_targets.py` failure — `examples/explorer_goals.yaml` is a goals list
+  (`hornfab-explorer-goals-v1`), not a brief; it is excluded from the brief round-trip
+  parametrization beside `protected_lanes.yaml` / `score_identities.yaml`.
+- IN PROGRESS (branch `explorer-live-2026-12-08`): Explorer still reads a manual snapshot. A
+  derived live SQLite index now follows every solve and accounts for every folder; per-goal scoring
+  in the index remains (WP3; the first full scoring run needs the owner's go-ahead and an idle
+  queue).
+- DONE: successor orchestrator handoff written, indexed and linked from the build-lane handback.
+- OPEN: successor orchestrator handoff (heads are the verified work commits; later commits are handoff text) at `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` carries
+  the finish/expand/harden plan and the owner decisions; WP3/WP4/WP5/WP6 are not started.
+- OPEN: the v11 steadiness term charges a beam wandering 45-55 degrees only 0.17 J ([home goal](evidence/home_goal_2026-12-08/README.md)).
+  A stronger registered brief now exists (random 45-55 costs 2.556 J); no search has used it yet, and
+  J is not comparable with any stored run.
+- OPEN: below-knee woofer matching is not expressible in v11. The best 500 mm horns are 10-20 deg too
+  narrow at 900 Hz vs the installed cone; a new objective term would be needed (stopped, reported).
+- OPEN: `objective/replay.py` brief_hash includes the file path, so relative and absolute paths give
+  different score identities. Exact patch in `NOTES_FOR_SENIOR.md`; owner of objective/ decides.
+- OPEN: the 1.1 J tie margin has no measured value. A 98-pair screen/verify rerun gives p90 1.85
+  **degrees** of home-fit shift, which is not a J margin; measuring it is WP5 and needs GPU solves
+  ([recheck](evidence/explorer_live_2026-12-08/AUDIT_RECHECK.md)).
+- OPEN: spacing-null figures must say which layout they use (tight 12-inch vs the stored case):
+  2-3 degrees apart at 900 Hz.
+
+
 - DONE: W1/W2 research kernel — `metrics/home_measurement.py` + `search/fitness_transform.py`;
   72 focused tests pass (including the frozen beamwidth helper). No production wiring.
 - OPEN (scientific headline): connected main-lobe width is implemented as the measured value with
@@ -79,7 +147,7 @@
 - OPEN (owner): TEST-D1 `[qd]` provisioning remains uninstalled; parity/rollback evidence is
   recorded.
 
-## 2026-12-09
+## 2026-12-09 (continued)
 
 - PARTIAL: C (Bayesian admission) — registration/identity gaps are closed and proven on two v11
   families, but package/dry run still refuse at the real `bo/` pool gate ("generated rows family has

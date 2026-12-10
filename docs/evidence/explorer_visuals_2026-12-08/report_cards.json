@@ -1,0 +1,98 @@
+[
+  {
+    "name": "cards_1440_light",
+    "url": "http://127.0.0.1:8830/?theme=light#/explorer",
+    "console": [
+      "error Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8830/favicon.ico"
+    ],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 10112,
+    "waitNow": 10266.40000000596,
+    "eval": {
+      "painted": 12,
+      "ms": [
+        15.4,
+        29.2,
+        24.4,
+        85,
+        29.6,
+        8,
+        7.5,
+        7.9,
+        8.4,
+        7.7,
+        10.6,
+        8.3
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\cards_1440_light.png"
+  },
+  {
+    "name": "cards_1440_dark",
+    "url": "http://127.0.0.1:8830/?theme=dark#/explorer",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 9911,
+    "waitNow": 10132.90000000596,
+    "eval": {
+      "painted": 12,
+      "ms": [
+        28.1,
+        11.8,
+        97.5,
+        18.8,
+        10,
+        9.5,
+        11.6,
+        15.5,
+        11.5,
+        11.3,
+        11.6,
+        26.7
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\cards_1440_dark.png"
+  },
+  {
+    "name": "cards_390_light",
+    "url": "http://127.0.0.1:8830/?theme=light#/explorer",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 11882,
+    "waitNow": 12120.299999982119,
+    "eval": {
+      "painted": 3,
+      "ms": [
+        112.7,
+        28.9,
+        15.8
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\cards_390_light.png"
+  },
+  {
+    "name": "cards_390_dark",
+    "url": "http://127.0.0.1:8830/?theme=dark#/explorer",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 12258,
+    "waitNow": 12574.199999988079,
+    "eval": {
+      "painted": 3,
+      "ms": [
+        88.2,
+        15.8,
+        25.6
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\cards_390_dark.png"
+  }
+]

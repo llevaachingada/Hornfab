@@ -122,6 +122,42 @@ class Snapshot:
         self.path = Path(path)
         with gzip.open(self.path, "rt", encoding="utf-8") as fh:
             snap = json.load(fh)
+        cpath = self.path.with_name(self.path.name.replace(".json.gz", ".curves.npz"))
+        expected = snap.get("curves_sha256")
+        grids: dict[str, dict] | None = None
+        verified: bool | None = None
+        if cpath.is_file():
+            if expected:
+                # The arrays are the ranked data; a mismatch means the published generation can no
+                # longer be trusted, so refuse rather than silently re-rank (H08).
+                actual = hashlib.sha256(cpath.read_bytes()).hexdigest()
+                if actual != expected:
+                    raise QueryError(
+                        f"curve arrays for generation {snap.get('generation')} "
+                        f"do not match the manifest (expected {expected[:16]}, found {actual[:16]})")
+                verified = True
+            with np.load(cpath) as z:
+                grids = {gid: {k.split("__", 1)[1]: z[k] for k in z.files if k.startswith(gid + "__")}
+                         for gid in {k.split("__")[0] for k in z.files}}
+        elif any(o.get("grid") for o in snap.get("observations") or []):
+            raise FileNotFoundError(f"curve arrays {cpath.name} missing for generation {snap.get('generation')}")
+        self._init(snap, grids=grids, curves_verified=verified)
+
+    @classmethod
+    def from_state(cls, snap: dict, grids: dict[str, dict] | None = None) -> "Snapshot":
+        """A Snapshot over an in-memory state (the live index) with no file on disk.
+
+        ``snap`` has the published-snapshot shape (observations, proposals, tiers, generation, ...).
+        Curves arrive as the same per-grid arrays the ``.curves.npz`` file holds. There is no
+        published file to verify, so ``path`` is None and ``curves_verified`` is None - callers that
+        demand a pinned generation must keep reading the published snapshot instead.
+        """
+        self = cls.__new__(cls)
+        self.path = None
+        self._init(snap, grids=grids, curves_verified=None)
+        return self
+
+    def _init(self, snap: dict, *, grids: dict[str, dict] | None, curves_verified: bool | None) -> None:
         self.meta = {k: v for k, v in snap.items() if k not in ("observations", "proposals", "tiers")}
         self.tiers = snap.get("tiers") or []
         self.generation = snap["generation"]
@@ -135,29 +171,13 @@ class Snapshot:
         self.methods = sorted({o.get("method") or "unknown" for o in self.obs})
         self.distances = sorted({(o.get("features") or {}).get("distance_m") for o in self.obs}
                                 - {None})
-        self.grids: dict[str, dict] = {}
-        self.row_grid: dict[int, tuple[str, int]] = {}
-        cpath = self.path.with_name(self.path.name.replace(".json.gz", ".curves.npz"))
-        expected = snap.get("curves_sha256")
-        self.curves_verified: bool | None = None
-        if cpath.is_file():
-            if expected:
-                # The arrays are the ranked data; a mismatch means the published generation can no
-                # longer be trusted, so refuse rather than silently re-rank (H08).
-                actual = hashlib.sha256(cpath.read_bytes()).hexdigest()
-                if actual != expected:
-                    raise QueryError(
-                        f"curve arrays for generation {self.generation} do not match the manifest "
-                        f"(expected {expected[:16]}, found {actual[:16]})")
-                self.curves_verified = True
-            with np.load(cpath) as z:
-                for gid in {k.split("__")[0] for k in z.files}:
-                    g = {k.split("__", 1)[1]: z[k] for k in z.files if k.startswith(gid + "__")}
-                    self.grids[gid] = g
-                    for pos, i in enumerate(g["rows"].tolist()):
-                        self.row_grid[int(i)] = (gid, pos)
-        elif any(o.get("grid") for o in self.obs):
-            raise FileNotFoundError(f"curve arrays {cpath.name} missing for generation {self.generation}")
+        self.curves_verified: bool | None = curves_verified
+        self.grids = {}
+        self.row_grid = {}
+        for gid, g in (grids or {}).items():
+            self.grids[gid] = g
+            for pos, i in enumerate(g["rows"].tolist()):
+                self.row_grid[int(i)] = (gid, pos)
         self._cols = self._columns()
         self.home = self._home_goal()
 

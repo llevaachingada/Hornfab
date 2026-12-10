@@ -36,6 +36,15 @@ def main(argv=None) -> int:
     b.add_argument("--no-ledger", action="store_true", help="archive only, no V11 score overlay")
     b.add_argument("--no-mesh-backfill", action="store_true", help="skip mesh.msh size recovery")
     sub.add_parser("status")
+    lv = sub.add_parser("live", help="incremental live index (WP2): sweep, serve, status or seal")
+    lv.add_argument("--once", action="store_true", help="one folder sweep (default)")
+    lv.add_argument("--serve", action="store_true", help="sweep until stopped: active/10 s, folders/60 s, full/day")
+    lv.add_argument("--status", action="store_true", help="print the state table from the database")
+    lv.add_argument("--seal", action="store_true", help="publish an immutable generation from the sources")
+    lv.add_argument("--sweeps", type=int, default=None, help="stop after N sweeps (serve only)")
+    lv.add_argument("--db", default=None, help="database path (default: <root>/runs/explorer/live.db)")
+    lv.add_argument("--since", type=int, default=None, help="count rows added after this revision")
+    lv.add_argument("--root", default=argparse.SUPPRESS, help="repo root (default: cwd)")
     pp = sub.add_parser("proposals", help="recorded study proposals (never observations)")
     pp.add_argument("pairs", nargs="*")
     qp = sub.add_parser("query")
@@ -45,6 +54,30 @@ def main(argv=None) -> int:
     dp.add_argument("key")
     a = ap.parse_args(argv)
     root = Path(a.root).resolve()
+    if a.cmd == "live":
+        from . import live as LV
+        db = Path(a.db) if a.db else None
+        if a.status:
+            idx = LV.LiveIndex(root, db_path=db).open(writable=False)
+            try:
+                print(json.dumps(idx.status(since_revision=a.since), indent=1, default=str))
+            finally:
+                idx.close()
+            return 0
+        if a.serve:
+            reports = LV.run_forever(root, db_path=db, stop_after=a.sweeps)
+            print(json.dumps(reports, indent=1, default=str))
+            return 0
+        idx = LV.LiveIndex(root, db_path=db).open()
+        try:
+            if a.seal:
+                print(json.dumps(idx.seal(), indent=1, default=str))
+            else:
+                print(json.dumps(idx.sweep(level="folders"), indent=1, default=str))
+                print(json.dumps(idx.accounting(), indent=1, default=str))
+        finally:
+            idx.close()
+        return 0
     if a.cmd == "build":
         man = build(root, None if a.no_ledger else Path(a.ledger), Path(a.out), limit=a.limit,
                     mesh_backfill=not a.no_mesh_backfill,

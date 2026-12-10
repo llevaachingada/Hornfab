@@ -2579,3 +2579,43 @@ Sole RDC session, no delegated agents. Prior S00 test_adjacent_plans_can_publish
 ## 2026-12-07 23:26 ET - DI preservation commit made by Claude session (owner-approved, local only)
 For the active Dec 11 sprint agent: S00's held local preservation commit is done on this branch, not pushed. It matches your S00-verified sources and deliberately leaves your S01 edits (config.py, design_intelligence/operators.py, tests/test_di_operators.py), dec11_sprint/, the sprint/roadmap docs and ACTIVE_STATE.md uncommitted in the tree. This session is not editing the authority code and ran no refresh.
 S10 lead: in the 19-run scope, runs 20261013T204408Z-screen-6bdcbd (800 designs) and 20261022T223132Z-screen-ad2b6d (110) have no recorded brief key, so `mine_p2` excludes their pairs ("brief sha missing/mismatch", 314142).
+
+
+## 2026-12-09 - objective/replay.py brief_hash includes the file path (identity defect, reported not fixed)
+Found while registering the home two-way brief. `objective/replay.py::Brief.brief_hash()` hashes
+`raw`, and `config.load_brief` writes `out["path"] = str(path)` (config.py:436), so the SAME brief
+file hashes differently depending on how the caller spelled the path:
+
+    load_brief_context("examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml").brief_hash()  -> ce69cabf8c99eff4
+    load_brief_context(<same, resolved absolute>).brief_hash()                                                                  -> ed9ffa565b27b852
+
+`design/generated.py::brief_hash` and `research/sources.py::brief_hash` both exclude "path"
+("same rule as design.generated.brief_hash"), so replay diverges from the documented rule. Anyone
+whose score identity includes this hash (study package pins, ledger rows) is path-form sensitive.
+Exact change, for the owner of objective/: strip it in replay.py:
+
+    def brief_hash(self) -> str:
+        raw = {k: v for k, v in self.raw.items() if k != "path"}
+        return _hash({"kind": "brief", "raw": _plain(raw),
+                      "name": self.name, "version": self.objective_version})
+
+Not applied here: objective/ is not the Explorer lane and this moves stored score identities, so it
+needs the main session's decision and a re-pin check. Repro is the two lines above.
+
+## 2026-12-09 - Two "home" brief identities exist; do not compare their J
+The Explorer lane registered examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml
+(H 75-85 from 900 Hz, V 45-55 from 1600 Hz, cov_v_weight 1.0, constancy strict weight 2.0 tolerance
+0.0625, band 900-8000, envelope 500x390x300 soft) to match the owner's starting point in
+docs/evidence/home_goal_2026-12-08/README.md ("constancy weight 2, tolerance 0.0625, cov_v_weight 1,
+so a random 45-55 beam costs about 2.7 J").
+
+The main session's reseed campaign has a separate family
+examples/briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady{,_2in}.yaml with
+band_lo_hz 350 and constancy tolerance 0.165, which reports a 45/55 jump at ~1.5 J where the
+Explorer brief reports 8.0 J. Both cite the same owner words. They are different score identities:
+the same stored horn gets a different "home J" under each, and neither may be ranked against the
+other (AGENTS.md "J is not comparable across briefs").
+
+No file was changed across lanes. Decision needed from the owner/main session: keep one family
+(recommended: the owner's stated 0.0625 ratio, i.e. the home_goal_2026-12-08 file) or keep both and
+label every table with its brief path. Until then, Explorer goals point only at the home_goal file.
