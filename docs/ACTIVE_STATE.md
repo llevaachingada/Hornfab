@@ -13,7 +13,8 @@ New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md)
 ## Now (2026-12-10, 18:40 ET)
 
 - **Plan:** [close-out plan](plan/closeout_2026-12-10/00_README.md) - decisions D-01..D-20 made; Phase 0 (record truth) is next, then identity/provenance, validation, measurement contract, placement, optimizer repair, data safety.
-- **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md). Screening leaders `04d3561b8b20` and `8cebebf89fe7` ([readout](evidence/home_integrated_2026-12-10/READOUT.md)) await finer-grid verification (D-16).
+- **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md) met at verify tier under W1: `04d3561b8b20` worst-plane RMS 2.18 deg, 479 mm wide ([W1 readout](evidence/refill_home_2026-12-11/W1_READOUT.md)). Search J tracks W1 only loosely; V12-A research fitness is D-21.
+- **Queue:** `refill_home_2026-12-11` staged, **not launched**; held for review against a parallel next-round plan ([07](plan/closeout_2026-12-10/07_GPU_QUEUE_REFILL.md)).
 - **Last night:** `home_extension_2026-12-09` finished 2026-12-10 11:59 ET, exit 1; dimple/X-waist/roll stopped on bound pins; TuRBO arms failed at 0 evals (D-17).
 - **Identity:** `rows_bb_v1` digest `3c0e...` current and accepted; the grid memory optimisation stays reverted (D-02).
 - Everything below is older.

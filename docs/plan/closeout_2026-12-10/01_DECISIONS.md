@@ -245,6 +245,10 @@ new CMA campaigns (07), the brief is chosen by a CPU re-score predicate: re-scor
 leaders under both briefs; use the home-goal brief unless it ranks a leader with larger W1
 worst-plane RMS above one with smaller RMS more often than the reseed brief does. Record the
 choice in the night README. J is never compared across the two.
+**Outcome 2026-12-10:** the predicate favours the home-goal brief (Spearman with W1 0.57/0.70 vs
+0.47/0.58), but the mandatory size-policy admission refuses it for search (an all-unmeasurable
+design scores J 1225 > half the refusal penalty). New arms use the reseed brief until D-21 gives a
+search-safe, W1-aligned fitness.
 
 ## D-15 - `brief_hash` path sensitivity
 
@@ -257,9 +261,10 @@ relative/absolute equality (repro in NOTES_FOR_SENIOR 2026-12-09).
 **Decision.** The ISSUES goal (<= 500 mm wide, H 75-85, V 45-55, <= 3 deg RMS per plane on the
 finer grid) has screening candidates: `cma_a` `04d3561b8b20` (479 x 317 x 275 mm, H 77.47 +/- 1.77,
 V 50.55 +/- 1.73), `cma_b` `8cebebf89fe7` (444 x 312 x 279, H 76.13 +/- 1.79, V 49.94 +/- 1.66),
-baseline A `d22f9a6d46cd`. These are stored-grid screening diagnostics, not results. The first
-arm of the next GPU queue (07) re-solves them on the verify grid and measures them with W1.
-Promotion rule R-10.
+baseline A `d22f9a6d46cd`. **Update 2026-12-10 19:30:** the `ig_promote_*` jobs had already re-solved them at the verify
+tier; measured with W1 the goal is **met**: `04d3561b8b20` worst-plane RMS 2.18 deg (H 77.46 +/-
+1.77, V 50.85 +/- 2.18), then `d22f9a6d46cd` 2.21, `cd7f1fa3199c` 2.40 (table in `07`). Still
+simulated, ideal-source, unbaffled; the product claim waits for G3 wiring and a render review.
 
 ## D-17 - Zero-eval GPU failures must refuse at dry-run
 
@@ -288,3 +293,36 @@ margin equal to the observed screen-vs-verify RMS shift at the 90th percentile o
 note (12-inch cone about 100 x 118 deg at 900 Hz versus about 90 deg V for the 500 mm horns) is
 reported per candidate in the 07 readout as a diagnostic, not scored. Directivity matching at
 crossover is the accepted practitioner aim [E28], but no repo objective encodes it yet.
+
+## D-21 - V12-A scorer: integrate as a research fitness through its own gates, starting now on CPU
+
+**Facts.** No V12 scorer exists in code (no `scalar_v12`, no `versions.py` entry, no branch); V12-A is
+the proposal in `docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md`
+(section 5, Appendix A): seven terms (BW 3, seat 1.5, edge 1, shape 1.5, axial 1.5, load 1, DI 0.5)
+and gates G0-G6. Its A1 BW term (worst-plane + symmetric RMS about the own mean, H 900-8k,
+V 1600-8k) is what W1 already computes. Measured 2026-12-10: the current search J ranks rows only
+loosely like W1 (Spearman 0.47-0.70), and a strong-steadiness brief is refused by the size-policy
+admission.
+
+**Decision.** Integrate V12-A as a **research search fitness**, not a production objective version:
+1. Phase 3 first (W1/W3 identities derived, G3).
+2. New Phase 3b (runbook 3.5): implement V12-A A1 (from W1) and A6 load as a bounded research
+   objective behind the `home-v1` profile, with an explicit per-term bound so the size-policy
+   admission accepts it (fixes the refusal above by construction, not by loosening the gate).
+3. G0/G1 fixtures and G2 replay on the archived Home rows (CPU): acceptance = its ranking tracks W1
+   (Spearman >= 0.9 on held-out runs, pre-registered in a committed file before computing).
+4. G5 matched optimizer pilot as a GPU arm: identical start, knobs, bounds, budget and seed under
+   (a) reseed-brief v11 J and (b) V12-A research fitness; compare W1 outcomes, not J.
+5. No `versions.py` entry and no production default until G3/G5 pass and the owner approves.
+
+**Why.** Optimising a fitness that disagrees with the contract metric wastes GPU time (cma_a
+improved J but not W1). The Rev2 dossier already specifies the gates; this plan only orders them.
+
+## D-22 - Smaller woofers (8-inch, dual 6-inch): deferred, recorded
+
+**Decision.** Not in this close-out and not in the refill queue. Entry criteria: the 10/12-inch
+Home pairing has a WP7a-placed, phase-aligned, verified candidate (G4 + the D-16 product claim).
+Then open a scoped study: woofer directivity near the crossover (an 8-inch cone beams later than a
+12-inch, widening the mismatch with a ~90 deg V horn at 900 Hz; a vertical dual-6 pair narrows
+vertical dispersion near the crossover, which may match better), crossover range, cabinet size.
+Owner note 2026-12-10: wait "until we have the 10 and 12 [inch] stuff dialed in".

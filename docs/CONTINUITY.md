@@ -1,5 +1,24 @@
 # CONTINUITY
 
+## 2026-12-10 (evening) - Home goal met at verify tier under W1; refill queue staged, NOT launched
+
+- **W1 readout** (CPU, `HOME_POLICY_V1`, first connected -6 dB width) of the verify-tier responses
+  the `ig_promote_*` jobs already produced: `04d3561b8b20` 479 x 317 x 275 mm, H 77.46 +/- 1.77,
+  V 50.85 +/- 2.18, worst-plane RMS **2.18 deg**; `d22f9a6d46cd` 2.21; `cd7f1fa3199c` 2.40;
+  `63e75b9a7af8` 2.43; `8cebebf89fe7` 2.52; `d029476d576b` 2.85. The ISSUES goal (<= 500 mm,
+  windows, <= 3 deg per plane on the finer grid) is met in simulation (ideal source, unbaffled).
+- **Fitness misalignment:** Spearman(J, W1 worst RMS) 0.47 (cma_a) / 0.58 (cma_b); 0.57 / 0.70 after
+  an offline re-score under the home-goal brief. cma_a's best W1 by thirds 2.04 -> 2.13 -> 2.10; its
+  J winner beats its own seed by 0.03 deg. Resumes not staged.
+- **Refusals recorded:** the home-goal brief fails size-policy admission for search (J 1225 > half
+  the refusal penalty); every v2f `g_roundover_mm` > 0 on `d029476d576b` fails the meridian guard.
+- **Staged, not launched (owner hold for a parallel plan review):** `runs/nights/refill_home_2026-12-11.yaml`
+  - `hyb_ab` / `hyb_ba` knob-union hybrids (11 free, reseed brief, 150 evals each) + verify top 3 +
+  W1 readout; size5 admission, shape check, geometry preflight 64/64 and dry-run exit 0. Evidence
+  `docs/evidence/refill_home_2026-12-11/`; plan `07_GPU_QUEUE_REFILL.md`.
+- **New decisions:** D-21 V12-A integrated as a gated research fitness (no V12 code existed; A1 = W1;
+  Phase 3b); D-22 8-inch / dual 6-inch woofers deferred until the 10/12-inch pairing is dialled in.
+
 ## 2026-12-10 (close-out) - senior decisions made and hardened into an executable plan
 
 - **Status:** docs only. The owner asked for the senior decision packet's owner questions to be

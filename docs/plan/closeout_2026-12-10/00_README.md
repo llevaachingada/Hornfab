@@ -17,13 +17,13 @@ handoffs. Where this package and a newer dated owner amendment disagree, the ame
 | File | Use |
 |---|---|
 | `00_README.md` | This page: scope, status, what the orchestrator may and may not do |
-| [`01_DECISIONS.md`](01_DECISIONS.md) | D-01..D-20: decision, why (repo + sources), predicates, stop rules |
+| [`01_DECISIONS.md`](01_DECISIONS.md) | D-01..D-22: decision, why (repo + sources), predicates, stop rules |
 | [`02_RUNBOOK.md`](02_RUNBOOK.md) | Phases 0-8: steps, exact commands, expected results, gates |
 | [`03_SCIENCE_RULEBOOK.md`](03_SCIENCE_RULEBOOK.md) | R-01..R-16: acoustic, numerical, statistical and geometry rules |
 | [`04_AGENT_BRIEFS.md`](04_AGENT_BRIEFS.md) | One paste-ready prompt per worker, with the skills each must load |
 | [`05_ACCEPTANCE_TEMPLATES.md`](05_ACCEPTANCE_TEMPLATES.md) | Checkpoint formats |
 | [`06_SOURCES.md`](06_SOURCES.md) | External sources with access levels; what each does and does not establish |
-| [`07_GPU_QUEUE_REFILL.md`](07_GPU_QUEUE_REFILL.md) | Next GPU queue: verification of leaders, seeds and hybrids (staged, not launched) |
+| [`07_GPU_QUEUE_REFILL.md`](07_GPU_QUEUE_REFILL.md) | Next GPU queue: W1 readout of the leaders, J-vs-W1 finding, staged hybrid arms (NOT launched; held for review) |
 
 ## Authority granted by this plan (owner request, 2026-12-10)
 
@@ -51,7 +51,7 @@ move; merges into `main`; Hugging Face uploads; package installs; production obj
 | 4 Placement and enclosure | G4 | Not started. Phase-seed sign defect confirmed in code |
 | 5 Optimizer repair | G5 | Not started. Both TuRBO failure messages located |
 | 6 Data and install | G6 | Not started |
-| 7 Product path | G7 | Queue refill being researched (07) |
+| 7 Product path | G7 | Goal met at verify tier under W1 (`04d3561b8b20`, 2.18 deg); refill staged and held for review (07); V12-A path D-21 |
 | 8 Release | - | PRs per phase; merges owner-reserved |
 
 ## Verified at authoring (2026-12-10, 18:30 ET, canonical checkout)

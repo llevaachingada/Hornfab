@@ -1,0 +1,57 @@
+night: refill_home_2026-12-11
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.5
+jobs:
+- id: hyb_ab
+  kind: search
+  config: examples/typologies/home_refill_2026-12-11/hyb_ab.yaml
+  budget: 150
+  mode: screen
+  timeout_s: 10800
+  env: &id001
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: verify_hyb_ab
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - hyb_ab
+  - --top
+  - '3'
+  timeout_s: 2400
+  env: *id001
+- id: hyb_ba
+  kind: search
+  config: examples/typologies/home_refill_2026-12-11/hyb_ba.yaml
+  budget: 150
+  mode: screen
+  timeout_s: 10800
+  env: *id001
+- id: verify_hyb_ba
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - hyb_ba
+  - --top
+  - '3'
+  timeout_s: 2400
+  env: *id001
+- id: w1_readout
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/w1_readout.py
+  timeout_s: 900
+  env: *id001

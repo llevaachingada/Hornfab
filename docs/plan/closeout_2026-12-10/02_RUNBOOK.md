@@ -241,6 +241,15 @@ section (or the home goal README) that the canonical Home score identity is
 **Gate G3:** policy-digest movement tests green; path-free hash test green; WP3 parity pasted;
 no change to `versions.py` or any production default (`git diff main -- hornlab_search/objective/versions.py` empty).
 
+**3.5 Phase 3b - V12-A research fitness (D-21).** Who: Agent M plus Agent O. Skills:
+`hornlab-acoustic-grounding`, `hornlab-brief-scoring`, `hornlab-search-economy`,
+`hornlab-typology-research` (new objective priority). Steps: (1) pre-register the G2 acceptance
+(Spearman with W1 >= 0.9 on held-out runs) in a committed file; (2) implement A1 (from W1) and A6 as a
+bounded research objective behind `home-v1`; prove `campaign_size_policy` admits a config using it;
+(3) G0/G1 fixtures from the Rev2 dossier section 6.2; (4) G2 replay on the Dec 9-10 Home rows
+(CPU); (5) stage, do not launch, a G5 matched pilot (reseed J vs V12-A from identical starts).
+No `versions.py` entry.
+
 ---
 
 ## Phase 4 - Placement and enclosure (CPU; GPU only via a staged night)

@@ -1,5 +1,19 @@
 # ISSUES
 
+## 2026-12-10 (evening) - Home goal and refill queue
+
+- DONE (simulation): Home goal met at verify tier under W1 - `04d3561b8b20` worst-plane RMS 2.18 deg,
+  479 mm wide. Product claim still needs G3 wiring, a render review and WP7a placement.
+- OPEN (D-21): search J tracks W1 only loosely (Spearman 0.47-0.70). V12-A research fitness via
+  Phase 3b; pre-registered G2 acceptance first.
+- OPEN: the home-goal brief is refused by size-policy admission for search (J 1225 > 1000). Do not
+  loosen the gate; D-21 supplies a bounded fitness.
+- OPEN: v2f `g_roundover_mm` unusable on `d029476d576b` (meridian guard for every value > 0);
+  mouth termination goes through D-07 `aperture_blend_mm`.
+- HELD (owner): `refill_home_2026-12-11` staged (5 jobs), not launched, pending review against a
+  parallel next-round plan.
+- DEFERRED (D-22): 8-inch / dual 6-inch woofer study until the 10/12-inch pairing is dialled in.
+
 ## 2026-12-10 (close-out plan)
 
 - DONE: senior decision packet decided; executable plan at
