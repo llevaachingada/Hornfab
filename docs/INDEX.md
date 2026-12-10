@@ -1,4 +1,4 @@
-# Docs index — topic catalog
+﻿# Docs index â€” topic catalog
 
 [Project site](index.html) - GitHub Pages landing page (served from `main:/docs`); images in `images/readme/`. Repository front page: `../README.md`.
 
@@ -11,32 +11,32 @@
 
 [**Consolidated integration handoff 2026-12-10**](handoffs/INTEGRATION_HANDOFF_2026-12-10.md) - one work ledger for the Dec 9 specialist reconciliation: P0 generator parity/release block, D1-D4 validation, W1-W6 scoring, WP7a/WP12 system, optimizer/Bayesian, geometry/enclosure, R-SOLVER, data preservation; contradictions resolved; owner decisions and sequencing. **CURRENT**.
 
-[**Orchestrator handoff 2026-12-08**](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) - current work and who owns it. [Collaborator handoff 2026-12-08](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md) - start here: what works, setup, DI walkthrough, known limits. [Explorer data bundle](guides/EXPLORER_DATA_BUNDLE.md) · [user testing guide](guides/USER_TESTING_2026-12-08.md) · [woofer research](research/woofer_measurements_2026-12-08/SOURCES.md) · [finish plan](handoffs/HORNFAB_FINISH_AND_HANDOFF_PLAN_2026-12-08.md) · [**home two-way goal**](evidence/home_goal_2026-12-08/README.md) · [Explorer alignment plan](plan/EXPLORER_ALIGNMENT_PLAN_2026-12-08.md) · [parallel build lane plan](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md) · [math audit](evidence/math_audit_2026-12-08/README.md) · [DI knob effects](evidence/di7b_larger_steps_2026-12-08/README.md)
+[**Orchestrator handoff 2026-12-08**](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md) - current work and who owns it. [Collaborator handoff 2026-12-08](handoffs/COLLABORATOR_HANDOFF_2026-12-08.md) - start here: what works, setup, DI walkthrough, known limits. [Explorer data bundle](guides/EXPLORER_DATA_BUNDLE.md) Â· [user testing guide](guides/USER_TESTING_2026-12-08.md) Â· [woofer research](research/woofer_measurements_2026-12-08/SOURCES.md) Â· [finish plan](handoffs/HORNFAB_FINISH_AND_HANDOFF_PLAN_2026-12-08.md) Â· [**home two-way goal**](evidence/home_goal_2026-12-08/README.md) Â· [Explorer alignment plan](plan/EXPLORER_ALIGNMENT_PLAN_2026-12-08.md) Â· [parallel build lane plan](plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md) Â· [math audit](evidence/math_audit_2026-12-08/README.md) Â· [DI knob effects](evidence/di7b_larger_steps_2026-12-08/README.md)
 
 [Universal scoring + canonical comparison](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md) - 2026-12-02/03: senior adjudication over the Explorer archive (canonical J covers 2 of 6 families), [hardening protocol](handoffs/universal_scoring_2026-12-02/07_SENIOR_HARDENING_AND_PILOT_PROTOCOL.md) H01-H08, and the [Gate 3 pilot results](handoffs/universal_scoring_2026-12-02/08_PILOT_RESULTS.md) (2 m and 10 m comparison columns, ledger agreement, sensitivity). Experimental 2 m brief: `examples/briefs/cd_v11_2026-12-02/compare_2m_90x90_700_hf5500_v11cd.yaml`. **CURRENT**.
 
 [Explorer live index](evidence/explorer_live_2026-12-08/README.md) - 2026-12-09: derived SQLite index over every `runs/` design folder (`explorer/live.py`), state accounting with a reason per folder, one OS-locked writer, 20-point kill test, measured 12.5 s routine sweep / 2.9 s active sweep / 6.3 s view; brief identity from `config.yaml` (R8); live strip on the page. **CURRENT**.
-[W3 score-evidence identity](explorer/score_evidence.py) - 2026-12-10: versioned `score-profile-v1` identity (resolved weights, brief, envelope, support/measurement policy, scorer manifest), artifact identity (content + response + tier/design/grid/dims), strict tier selection, per-term support/admission, one-time target-box correction, retained native IDs, release validate/pin/rollback; 19 tests. Not yet wired to the live DB or GUI. **CURRENT**.
+[W3 score-evidence identity](../hornlab_search/explorer/score_evidence.py) - 2026-12-10: versioned `score-profile-v1` identity (resolved weights, brief, envelope, support/measurement policy, scorer manifest), artifact identity (content + response + tier/design/grid/dims), strict tier selection, per-term support/admission, one-time target-box correction, retained native IDs, release validate/pin/rollback; 19 tests. Not yet wired to the live DB or GUI. **CURRENT**.
 [Explorer live-index hardening](evidence/explorer_live_2026-12-08/HARDENING_2026-12-09.md) - 2026-12-09: HTTP tests for the live route (ready/deferred/index-less/crashed), atomic `LiveView` publish + single flight, `seal()` through the published reader and the DI companion index, logic/schema migration; 179-test verification set green; WP3 per-goal J still open. **CURRENT**.
 
 [Final home brief and rules](evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md) - 2026-12-09: registered `examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml` (H 900, V 1600, equal weight, strict constancy 2/0.0625, 500x390x300 soft), below-knee rules BK-1..3, mouth height 390 mm, driver-class routing, [goals file](examples/explorer_goals.yaml), and the [500 mm wobble preregistration](plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md). **CURRENT**; no run has used the brief yet.
 
-[Directional-sculpt program plan](plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md) — owner brief 2026-11-29 mapped to phases, parents P1–P6, campaigns A–E, ledger and ticket list; [orchestrator runbook](research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md) — how to run one throat wave.
-[HF 10 kHz screen proposal](plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) — owner decision: 10 kHz screen as a new v11 brief variant + HF band floor (detection is not demotion).
-[RX free-standing research + continuation review](research/typologies/rx_freestanding_2026-11-28/START_HERE.md) — AudioHorn RX target, cross-wavefront research, field-diagnostics spec, 2026-11-28 continuation order (05_).
-[Sculpted-throat senior integration review](research/typologies/sculpted_throat_2026-11-25/04_SENIOR_INTEGRATION_REVIEW_2026-11-28.md) — what of the throat-sculpt workstream is integrated, the complete pilot verdict, the rows_bb_v1 digest coupling.
-[ATH reference benchmark](research/typologies/ath_reference_benchmark_2026-11-30/11_EXACT_REPLICATION_AND_ACOUSTIC_BENCHMARK.md) — authenticated Ath 2025-08 reference bank, corrected parity tooling, ABEC M1/M2 cross-solver, v11-scored reference screens, M Rev2 extension sweep; [handoff](research/typologies/ath_reference_benchmark_2026-11-30/notes/HANDOFF_2026-12-01.md). **CURRENT**
+[Directional-sculpt program plan](plan/DIRECTIONAL_SCULPT_PROGRAM_PLAN_2026-11-29.md) â€” owner brief 2026-11-29 mapped to phases, parents P1â€“P6, campaigns Aâ€“E, ledger and ticket list; [orchestrator runbook](research/typologies/rx_freestanding_2026-11-28/06_ORCHESTRATOR_RUNBOOK.md) â€” how to run one throat wave.
+[HF 10 kHz screen proposal](plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md) â€” owner decision: 10 kHz screen as a new v11 brief variant + HF band floor (detection is not demotion).
+[RX free-standing research + continuation review](research/typologies/rx_freestanding_2026-11-28/START_HERE.md) â€” AudioHorn RX target, cross-wavefront research, field-diagnostics spec, 2026-11-28 continuation order (05_).
+[Sculpted-throat senior integration review](research/typologies/sculpted_throat_2026-11-25/04_SENIOR_INTEGRATION_REVIEW_2026-11-28.md) â€” what of the throat-sculpt workstream is integrated, the complete pilot verdict, the rows_bb_v1 digest coupling.
+[ATH reference benchmark](research/typologies/ath_reference_benchmark_2026-11-30/11_EXACT_REPLICATION_AND_ACOUSTIC_BENCHMARK.md) â€” authenticated Ath 2025-08 reference bank, corrected parity tooling, ABEC M1/M2 cross-solver, v11-scored reference screens, M Rev2 extension sweep; [handoff](research/typologies/ath_reference_benchmark_2026-11-30/notes/HANDOFF_2026-12-01.md). **CURRENT**
 
 [ATH geometry intelligence + native transfer](research/typologies/ath_reference_benchmark_2026-11-30/13_GEOMETRY_INTELLIGENCE_AND_NATIVE_TRANSFER.md) - corrected production-v11 reference scorecard, completed CAD bank, measured atlas, inverse OSSE fits, mechanism A-E evidence, native transfer variants; tooling in `tools/ath_benchmark/{import_cad_surface,geom_atlas,fit_osse_reference,mechanism_study,score_reference_runs}.py`. **LATEST**
 
-[HF16K throat mechanisms](research/typologies/hf16k_throat_mechanisms_2026-12-01/README.md) — driver-exit HOM model (KH-017), modal bracket (KH-018), and Peavey/Hughes QT construction (KH-019); wave A source recovery, three mechanisms toward 16 kHz control; **continue from [08 senior-cycle checkpoint](research/typologies/hf16k_throat_mechanisms_2026-12-01/08_SENIOR_CYCLE_CHECKPOINT_2026-12-01.md)** (WP0 bracket replay, WP1 loading, WP2 spec, WP3 pre-registration; p65/p60 provisional finalists; claims KH-017..044). [07 handoff](research/typologies/hf16k_throat_mechanisms_2026-12-01/07_HANDOFF_2026-12-01_PM.md) = results table, commands, run identities. **CURRENT**
+[HF16K throat mechanisms](research/typologies/hf16k_throat_mechanisms_2026-12-01/README.md) â€” driver-exit HOM model (KH-017), modal bracket (KH-018), and Peavey/Hughes QT construction (KH-019); wave A source recovery, three mechanisms toward 16 kHz control; **continue from [08 senior-cycle checkpoint](research/typologies/hf16k_throat_mechanisms_2026-12-01/08_SENIOR_CYCLE_CHECKPOINT_2026-12-01.md)** (WP0 bracket replay, WP1 loading, WP2 spec, WP3 pre-registration; p65/p60 provisional finalists; claims KH-017..044). [07 handoff](research/typologies/hf16k_throat_mechanisms_2026-12-01/07_HANDOFF_2026-12-01_PM.md) = results table, commands, run identities. **CURRENT**
 
 [CD backbone hardening](evidence/cd_backbone_hardening_2026-11-28/README.md) - sculpt acceptance checks over 27 backbone designs, loading-window robustness, digest guards, staged 2-12 kHz diagnostic.
 [Horn Explorer ADR + WP1 slice](plan/HORN_EXPLORER_ADR_2026-12-01.md) - 2026-12-01: snapshot read model over the V11 ledger, `#/explorer` GUI, CLI, benchmarks, ledger same-run verify drop (27 rows). **CURRENT**.
 [Horn Explorer pipeline plan](plan/HORN_EXPLORER_PIPELINE_PLAN_2026-12-02.md) - 2026-12-02: horn page, What next? (verify / refine / explore around / Bayesian draft), launchpad saves + lineage; evidence `evidence/horn_explorer_wp2_2026-12-02/README.md`
 [Horn Explorer read-only preflight](evidence/horn_explorer_preflight_2026-12-02/README.md) - 2026-12-02 audit: no Explorer route; 94 intra-run screen/verify tier collisions and 10 both-tier ledger hashes; exact catalog/replay/identity/GUI/metric/QD/Pareto/BO anchors. **CURRENT** (read before Explorer work).
 
-[Horn Explorer design intelligence](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) · [release plan and agent prompts](plan/design_intelligence_2026-12-02/09_SHIP_PLAN_AND_AGENT_PROMPTS.md) · [current gate evidence](evidence/design_intelligence_2026-12-02/g3_workflow/README.md). DI1–DI3 run locally. G3 remains open on Explorer query performance, reviewed controls and release isolation. DI4/5 are gated.
+[Horn Explorer design intelligence](plan/HORN_EXPLORER_DESIGN_INTELLIGENCE_2026-12-02.md) Â· [release plan and agent prompts](plan/design_intelligence_2026-12-02/09_SHIP_PLAN_AND_AGENT_PROMPTS.md) Â· [current gate evidence](evidence/design_intelligence_2026-12-02/g3_workflow/README.md). DI1â€“DI3 run locally. G3 remains open on Explorer query performance, reviewed controls and release isolation. DI4/5 are gated.
 [Local handoff readiness](handoffs/design_intelligence/HANDOFF_READINESS_2026-12-05.md) - scope, uncommitted work, data portability and publication blockers for the current checkout.
 [Session 4 G3 checkpoint](handoffs/design_intelligence/HANDOFF_03D_SESSION4_G3_2026-12-05.md) - current route measurements, isolated research reuse prototype, browser replay, and remaining prerequisite evidence.
 [Session 4 G3 refresh and archive audit](handoffs/design_intelligence/HANDOFF_03E_SESSION4_G3_REFRESH_2026-12-05.md) - integrated research reuse, verified 19-run/four-key authority refresh, and category-11 and matched-control findings.
@@ -51,89 +51,89 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 
 ## Start
 
-- [START_HERE.md](START_HERE.md) — task, then the first file to open. **CURRENT**
-- [ACTIVE_STATE.md](ACTIVE_STATE.md) — current pointer: canonical checkout, active queues, how to verify. **CURRENT**
-- [../AGENTS.md](../AGENTS.md) — binding rules for every agent, precedence and routing. **CURRENT**
-- [../CONTRIBUTING.md](../CONTRIBUTING.md) — commit and PR rules. **CURRENT**
-- [CODE_MAP.md](CODE_MAP.md) — module and config-folder map. **CURRENT**
-- [CONTINUITY.md](CONTINUITY.md) — living log, newest entry first (read the first 60–80 lines only). **CURRENT**
-- [ISSUES.md](ISSUES.md) — open work, newest first (read the first 60–80 lines only). **CURRENT**
-- [NEXT_DEV_PRIORITIES.md](NEXT_DEV_PRIORITIES.md) — next development round: priorities (after the beta). **CURRENT**
-- [../NOTES_FOR_SENIOR.md](../NOTES_FOR_SENIOR.md) — append-only senior notes (read the last 60 lines only). **CURRENT**
-- [Plan 13 — acoustic integrity](plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md) — WP0–WP4 + WP6 R0 execution plan; CPU-only, frozen scope. **CURRENT**
+- [START_HERE.md](START_HERE.md) â€” task, then the first file to open. **CURRENT**
+- [ACTIVE_STATE.md](ACTIVE_STATE.md) â€” current pointer: canonical checkout, active queues, how to verify. **CURRENT**
+- [../AGENTS.md](../AGENTS.md) â€” binding rules for every agent, precedence and routing. **CURRENT**
+- [../CONTRIBUTING.md](../CONTRIBUTING.md) â€” commit and PR rules. **CURRENT**
+- [CODE_MAP.md](CODE_MAP.md) â€” module and config-folder map. **CURRENT**
+- [CONTINUITY.md](CONTINUITY.md) â€” living log, newest entry first (read the first 60â€“80 lines only). **CURRENT**
+- [ISSUES.md](ISSUES.md) â€” open work, newest first (read the first 60â€“80 lines only). **CURRENT**
+- [NEXT_DEV_PRIORITIES.md](NEXT_DEV_PRIORITIES.md) â€” next development round: priorities (after the beta). **CURRENT**
+- [../NOTES_FOR_SENIOR.md](../NOTES_FOR_SENIOR.md) â€” append-only senior notes (read the last 60 lines only). **CURRENT**
+- [Plan 13 â€” acoustic integrity](plan/13_ACOUSTIC_INTEGRITY_2026-11-27.md) â€” WP0â€“WP4 + WP6 R0 execution plan; CPU-only, frozen scope. **CURRENT**
 
 ## Acoustic knowledge
 
-- [knowledge/README.md](knowledge/README.md) — canonical navigation and applicability guidance for acoustic, geometry, scoring and optimization decisions. **CURRENT**
-- [knowledge/SOURCES.md](knowledge/SOURCES.md) — source catalog. **CURRENT**
+- [knowledge/README.md](knowledge/README.md) â€” canonical navigation and applicability guidance for acoustic, geometry, scoring and optimization decisions. **CURRENT**
+- [knowledge/SOURCES.md](knowledge/SOURCES.md) â€” source catalog. **CURRENT**
 - [knowledge/sources.yaml](knowledge/sources.yaml) - source metadata. **CURRENT**
 - [knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md](knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md) - research-basis schema freeze: work records, claims, concepts, routes, retrieval CLI. **CURRENT**
 - [knowledge/vocabulary.yaml](knowledge/vocabulary.yaml) - concept vocabulary: aliases, provenance and forbidden equivalences. **CURRENT**
 - [knowledge/metrics.yaml](knowledge/metrics.yaml) - metric identity map (code symbol, objective versions, role, failure mode; linkage only). **CURRENT**
 - [knowledge/research_routes.yaml](knowledge/research_routes.yaml) - applicability routes: required/contrary sources, code anchors, uncovered gaps. **CURRENT**
-- [knowledge/claims/KH-001_keele_mouth_heuristic.md](knowledge/claims/KH-001_keele_mouth_heuristic.md) — Keele mouth sizing is not universal. **CURRENT**
-- [knowledge/contracts/README.md](knowledge/contracts/README.md) — scientific construction contracts (WP-K0 drafts, 2026-11-18). **REFERENCE**
-- [knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md](knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md) — throat-region H/V control audit (read-only), 2026-11-18. **REFERENCE**
-- [knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md](knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md) — agent science benchmark: specification (WP-K1, draft 2026-11-18). **REFERENCE**
-- [knowledge/AGENT_SMOKE_SET_2026-12-02.md](knowledge/AGENT_SMOKE_SET_2026-12-02.md) — nine independently authored specialist-dispatch smoke cases; authored, not run. **REFERENCE**
-- [tests/fixtures/runs_minimal/README.md](../tests/fixtures/runs_minimal/README.md) — hash-locked minimal `runs/` fixture bundle (100 files, 21.77 MiB) for offline tests and fresh clones; root `conftest.py` installs it only when absent. **CURRENT**
-- [handoffs/COLLABORATOR_HANDOFF_2026-12-03.md](handoffs/COLLABORATOR_HANDOFF_2026-12-03.md) — clone/setup/test commands and the explicit red-CI notice for the collaborator pulling `main`. **CURRENT**
-- [tests/agent_bench/research_blind_v1.README.md](../tests/agent_bench/research_blind_v1.README.md) — blind retrieval benchmark v1 protocol, frozen key; run once 2026-12-02 and FAILED the predeclared recall floor, pilot burned — never re-run v1 as blind. **REFERENCE**
-- [handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md](handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md) — Phase 3 implementation, exact validation and the negative blind result, with independent-review disposition. **CURRENT**
-- [research/source_acquisition_2026-12-01/SOURCE_ACQUISITION.md](research/source_acquisition_2026-12-01/SOURCE_ACQUISITION.md) — legally acquired primary sources: hashes, rights, access level and reviewed scope. **CURRENT**
-- [knowledge/derived/DERIVED_CORRECTIONS.yaml](knowledge/derived/DERIVED_CORRECTIONS.yaml) — label corrections derived from immutable artifacts (`min_re_z_from_900` floor 880 Hz, realised 896.28 Hz). **CURRENT**
-- [knowledge/imported/HornFab_Research_Knowledge_Base_2026-11-16.md](knowledge/imported/HornFab_Research_Knowledge_Base_2026-11-16.md) — HornFab: consolidated horn research and source library (imported verbatim). **REFERENCE**
-- [knowledge/templates/typology.md](knowledge/templates/typology.md) — family-card template. **REFERENCE**
-- [knowledge/templates/claim.md](knowledge/templates/claim.md) — claim template. **REFERENCE**
+- [knowledge/claims/KH-001_keele_mouth_heuristic.md](knowledge/claims/KH-001_keele_mouth_heuristic.md) â€” Keele mouth sizing is not universal. **CURRENT**
+- [knowledge/contracts/README.md](knowledge/contracts/README.md) â€” scientific construction contracts (WP-K0 drafts, 2026-11-18). **REFERENCE**
+- [knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md](knowledge/THROAT_HV_CONTROL_AUDIT_2026-11-18.md) â€” throat-region H/V control audit (read-only), 2026-11-18. **REFERENCE**
+- [knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md](knowledge/AGENT_BENCHMARK_SPEC_2026-11-18.md) â€” agent science benchmark: specification (WP-K1, draft 2026-11-18). **REFERENCE**
+- [knowledge/AGENT_SMOKE_SET_2026-12-02.md](knowledge/AGENT_SMOKE_SET_2026-12-02.md) â€” nine independently authored specialist-dispatch smoke cases; authored, not run. **REFERENCE**
+- [tests/fixtures/runs_minimal/README.md](../tests/fixtures/runs_minimal/README.md) â€” hash-locked minimal `runs/` fixture bundle (100 files, 21.77 MiB) for offline tests and fresh clones; root `conftest.py` installs it only when absent. **CURRENT**
+- [handoffs/COLLABORATOR_HANDOFF_2026-12-03.md](handoffs/COLLABORATOR_HANDOFF_2026-12-03.md) â€” clone/setup/test commands and the explicit red-CI notice for the collaborator pulling `main`. **CURRENT**
+- [tests/agent_bench/research_blind_v1.README.md](../tests/agent_bench/research_blind_v1.README.md) â€” blind retrieval benchmark v1 protocol, frozen key; run once 2026-12-02 and FAILED the predeclared recall floor, pilot burned â€” never re-run v1 as blind. **REFERENCE**
+- [handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md](handoffs/research_basis_2026-12-01/06_IMPLEMENTATION_AND_VALIDATION_2026-12-01.md) â€” Phase 3 implementation, exact validation and the negative blind result, with independent-review disposition. **CURRENT**
+- [research/source_acquisition_2026-12-01/SOURCE_ACQUISITION.md](research/source_acquisition_2026-12-01/SOURCE_ACQUISITION.md) â€” legally acquired primary sources: hashes, rights, access level and reviewed scope. **CURRENT**
+- [knowledge/derived/DERIVED_CORRECTIONS.yaml](knowledge/derived/DERIVED_CORRECTIONS.yaml) â€” label corrections derived from immutable artifacts (`min_re_z_from_900` floor 880 Hz, realised 896.28 Hz). **CURRENT**
+- [knowledge/imported/HornFab_Research_Knowledge_Base_2026-11-16.md](knowledge/imported/HornFab_Research_Knowledge_Base_2026-11-16.md) â€” HornFab: consolidated horn research and source library (imported verbatim). **REFERENCE**
+- [knowledge/templates/typology.md](knowledge/templates/typology.md) â€” family-card template. **REFERENCE**
+- [knowledge/templates/claim.md](knowledge/templates/claim.md) â€” claim template. **REFERENCE**
 
 ## Scoring & briefs
 
-- [knowledge/SCORING_REFERENCE.md](knowledge/SCORING_REFERENCE.md) — scoring reference (objective v1–v11). **CURRENT**
-- [Research: scoring, objectives and acoustic truth](research/README.md#scoring-objectives-and-acoustic-truth) — scoring, objectives and acoustic truth. **CURRENT**
-- [TOOLS: re-score and replay](TOOLS.md#re-score-and-replay) — re-score and replay stored designs without a solver. **CURRENT**
-- [TOOLS: check a config or shape](TOOLS.md#check-a-config-or-shape) — check a config or shape before spending GPU time. **CURRENT**
+- [knowledge/SCORING_REFERENCE.md](knowledge/SCORING_REFERENCE.md) â€” scoring reference (objective v1â€“v11). **CURRENT**
+- [Research: scoring, objectives and acoustic truth](research/README.md#scoring-objectives-and-acoustic-truth) â€” scoring, objectives and acoustic truth. **CURRENT**
+- [TOOLS: re-score and replay](TOOLS.md#re-score-and-replay) â€” re-score and replay stored designs without a solver. **CURRENT**
+- [TOOLS: check a config or shape](TOOLS.md#check-a-config-or-shape) â€” check a config or shape before spending GPU time. **CURRENT**
 
 ## Families
 
-- [knowledge/FAMILY_LAWS.md](knowledge/FAMILY_LAWS.md) — FAMILY_LAWS — joint validity laws across generator families. **CURRENT**
-- [biradial.md](knowledge/typologies/biradial.md) — Biradial. **REFERENCE**
-- [cd_backbone.md](knowledge/typologies/cd_backbone.md) — CD wall-angle backbone (returned-lip hybrids). **CURRENT**
-- [classical.md](knowledge/typologies/classical.md) — Classical profiles: conical, exponential, tractrix. **REFERENCE**
-- [experimental_morphs.md](knowledge/typologies/experimental_morphs.md) — Experimental morphs and reconstructions. **REFERENCE**
-- [favl_canonical.md](knowledge/typologies/favl_canonical.md) — favL / `osse_rollback` (FAV-001 canonical). **CURRENT**
-- [klangfilm_lame.md](knowledge/typologies/klangfilm_lame.md) — Klangfilm–Lamé. **CURRENT**
-- [lecleach_iwata.md](knowledge/typologies/lecleach_iwata.md) — Le Cléac'h / JMLC and Iwata: provisional family note. **REFERENCE**
-- [meh.md](knowledge/typologies/meh.md) — Multiple-entry horns (MEH). **REFERENCE**
-- [multicell.md](knowledge/typologies/multicell.md) — Multicell. **REFERENCE**
-- [osse_ath.md](knowledge/typologies/osse_ath.md) — OS-SE / ATH. **REFERENCE**
-- [rim_beak.md](knowledge/typologies/rim_beak.md) — Rim beak (freestanding mouth). **CURRENT**
-- [rolled.md](knowledge/typologies/rolled.md) — Rolled family (rolled rectangle / Crowe-section relief). **CURRENT**
-- [salmon.md](knowledge/typologies/salmon.md) — Salmon / hyperbolic expansion. **REFERENCE**
-- [sculpted_rosse_crowe.md](knowledge/typologies/sculpted_rosse_crowe.md) — Sculpted R-OSSE meridians / Crowe-inspired sections. **CURRENT**
-- [throat_sculpt.md](knowledge/typologies/throat_sculpt.md) — Throat sculpt (directional throat constriction / angular slot). **REFERENCE**
-- [directional_sculpt_rx.md](knowledge/typologies/directional_sculpt_rx.md) — RX-style free-standing directional sculpt (per-azimuth R-OSSE laws, outward V relief, rounded return): construction, matched screens, mesh convergence, 4–12 kHz sweep, lessons for HF throat sculpts. **REFERENCE**
-- [BLD-landscape parents (T1)](evidence/directional_sculpt_bld_landscape_2026-11-29/README.md) — L0–L4 BLD parent bank + authority report (L0 = R4_entry byte-identical; coupled constriction–coverage law is the missing element). **CURRENT**
-- [Throat wave 1](evidence/directional_sculpt_throat_bank_2026-11-29_wave1/README.md) — 8 variants: all V-channel arms carry the 8482 Hz neck node (fail G1,G3,G4,G5); `H_only_r10p5` node-free, fails only G3 by 0.1°; 0 CANDIDATE. **CURRENT**
-- [Directional parent baselines](../examples/typologies/directional_parents_2026-11-29/parents.yaml) — P1 E6_replay / P5 RX10c / P6 RX28_E6 parent baseline bank (multi-parent infra, `tests/test_directional_multiparent.py`). **CURRENT**
-- [Directional-throat BO readiness](evidence/directional_throat_bo_readiness_2026-11-29/README.md) — CMA→BO intake gates on saved rows; blockers B1 (config-scoped cohort) + B2 (no family pool sampler), minimal fixes proposed. **CURRENT**
-- [16 kHz tier proposal](plan/HF16K_TIER_PROPOSAL_2026-11-29.md) — owner decision: DOF cap, solve identity and the 8–16 kHz 1/12-octave list for a half-model 16 kHz tier; CPU mesh table incl. refusals (`scratch/hf16k_tier_2026-11-29/`). **CURRENT**
+- [knowledge/FAMILY_LAWS.md](knowledge/FAMILY_LAWS.md) â€” FAMILY_LAWS â€” joint validity laws across generator families. **CURRENT**
+- [biradial.md](knowledge/typologies/biradial.md) â€” Biradial. **REFERENCE**
+- [cd_backbone.md](knowledge/typologies/cd_backbone.md) â€” CD wall-angle backbone (returned-lip hybrids). **CURRENT**
+- [classical.md](knowledge/typologies/classical.md) â€” Classical profiles: conical, exponential, tractrix. **REFERENCE**
+- [experimental_morphs.md](knowledge/typologies/experimental_morphs.md) â€” Experimental morphs and reconstructions. **REFERENCE**
+- [favl_canonical.md](knowledge/typologies/favl_canonical.md) â€” favL / `osse_rollback` (FAV-001 canonical). **CURRENT**
+- [klangfilm_lame.md](knowledge/typologies/klangfilm_lame.md) â€” Klangfilmâ€“LamÃ©. **CURRENT**
+- [lecleach_iwata.md](knowledge/typologies/lecleach_iwata.md) â€” Le ClÃ©ac'h / JMLC and Iwata: provisional family note. **REFERENCE**
+- [meh.md](knowledge/typologies/meh.md) â€” Multiple-entry horns (MEH). **REFERENCE**
+- [multicell.md](knowledge/typologies/multicell.md) â€” Multicell. **REFERENCE**
+- [osse_ath.md](knowledge/typologies/osse_ath.md) â€” OS-SE / ATH. **REFERENCE**
+- [rim_beak.md](knowledge/typologies/rim_beak.md) â€” Rim beak (freestanding mouth). **CURRENT**
+- [rolled.md](knowledge/typologies/rolled.md) â€” Rolled family (rolled rectangle / Crowe-section relief). **CURRENT**
+- [salmon.md](knowledge/typologies/salmon.md) â€” Salmon / hyperbolic expansion. **REFERENCE**
+- [sculpted_rosse_crowe.md](knowledge/typologies/sculpted_rosse_crowe.md) â€” Sculpted R-OSSE meridians / Crowe-inspired sections. **CURRENT**
+- [throat_sculpt.md](knowledge/typologies/throat_sculpt.md) â€” Throat sculpt (directional throat constriction / angular slot). **REFERENCE**
+- [directional_sculpt_rx.md](knowledge/typologies/directional_sculpt_rx.md) â€” RX-style free-standing directional sculpt (per-azimuth R-OSSE laws, outward V relief, rounded return): construction, matched screens, mesh convergence, 4â€“12 kHz sweep, lessons for HF throat sculpts. **REFERENCE**
+- [BLD-landscape parents (T1)](evidence/directional_sculpt_bld_landscape_2026-11-29/README.md) â€” L0â€“L4 BLD parent bank + authority report (L0 = R4_entry byte-identical; coupled constrictionâ€“coverage law is the missing element). **CURRENT**
+- [Throat wave 1](evidence/directional_sculpt_throat_bank_2026-11-29_wave1/README.md) â€” 8 variants: all V-channel arms carry the 8482 Hz neck node (fail G1,G3,G4,G5); `H_only_r10p5` node-free, fails only G3 by 0.1Â°; 0 CANDIDATE. **CURRENT**
+- [Directional parent baselines](../examples/typologies/directional_parents_2026-11-29/parents.yaml) â€” P1 E6_replay / P5 RX10c / P6 RX28_E6 parent baseline bank (multi-parent infra, `tests/test_directional_multiparent.py`). **CURRENT**
+- [Directional-throat BO readiness](evidence/directional_throat_bo_readiness_2026-11-29/README.md) â€” CMAâ†’BO intake gates on saved rows; blockers B1 (config-scoped cohort) + B2 (no family pool sampler), minimal fixes proposed. **CURRENT**
+- [16 kHz tier proposal](plan/HF16K_TIER_PROPOSAL_2026-11-29.md) â€” owner decision: DOF cap, solve identity and the 8â€“16 kHz 1/12-octave list for a half-model 16 kHz tier; CPU mesh table incl. refusals (`scratch/hf16k_tier_2026-11-29/`). **CURRENT**
 
 ## Search & BO
 
-- [TOOLS: plan a search](TOOLS.md#plan-a-search) — plan a search, check headroom and run CMA-ES. **CURRENT**
-- [TOOLS: BO identity, encoding and metric-BO](TOOLS.md#bo-identity-encoding-and-metric-bo) — BO identity, encoding and metric-BO. **CURRENT**
-- [Research: search math, optimizers and refusals](research/README.md#search-math-optimizers-and-refusals) — search math, optimizers and refusals. **CURRENT**
-- [Research: BO studies and the BoTorch GUI](research/README.md#bo-studies-and-the-botorch-gui) — BO studies and the BoTorch GUI. **CURRENT**
-- [.claude/skills/hornlab-search-economy/SKILL.md](../.claude/skills/hornlab-search-economy/SKILL.md) — prove a run has somewhere to go before spending GPU time; BO identity and snapped starts. **CURRENT**
-- [.claude/skills/hornlab-generator-family/SKILL.md](../.claude/skills/hornlab-generator-family/SKILL.md) — generator identity: implementation digest, new-module registration, CRLF byte edits. **CURRENT**
+- [TOOLS: plan a search](TOOLS.md#plan-a-search) â€” plan a search, check headroom and run CMA-ES. **CURRENT**
+- [TOOLS: BO identity, encoding and metric-BO](TOOLS.md#bo-identity-encoding-and-metric-bo) â€” BO identity, encoding and metric-BO. **CURRENT**
+- [Research: search math, optimizers and refusals](research/README.md#search-math-optimizers-and-refusals) â€” search math, optimizers and refusals. **CURRENT**
+- [Research: BO studies and the BoTorch GUI](research/README.md#bo-studies-and-the-botorch-gui) â€” BO studies and the BoTorch GUI. **CURRENT**
+- [.claude/skills/hornlab-search-economy/SKILL.md](../.claude/skills/hornlab-search-economy/SKILL.md) â€” prove a run has somewhere to go before spending GPU time; BO identity and snapped starts. **CURRENT**
+- [.claude/skills/hornlab-generator-family/SKILL.md](../.claude/skills/hornlab-generator-family/SKILL.md) â€” generator identity: implementation digest, new-module registration, CRLF byte edits. **CURRENT**
 
 ## Nights/GPU
 
-- [queue/README.md](queue/README.md) — nights and the queue directory: live vs committed copies, splice, operating rules. **CURRENT**
-- [TOOLS: queue and monitor a night](TOOLS.md#queue-and-monitor-a-night) — queue and monitor a night. **CURRENT**
-- [Evidence: campaigns, nights and artifacts](evidence/CATALOG.md#campaigns-nights-and-artifacts) — campaigns, nights and artifacts. **CURRENT**
-- [.claude/skills/hornlab-night-queue/SKILL.md](../.claude/skills/hornlab-night-queue/SKILL.md) — unattended GPU solve queues: watchdog keys, exit 75, live-night splice. **CURRENT**
-- [.claude/skills/hornlab-gpu-job/SKILL.md](../.claude/skills/hornlab-gpu-job/SKILL.md) — single GPU job mechanics: hygiene, log capture, verified shutdown. **CURRENT**
+- [queue/README.md](queue/README.md) â€” nights and the queue directory: live vs committed copies, splice, operating rules. **CURRENT**
+- [TOOLS: queue and monitor a night](TOOLS.md#queue-and-monitor-a-night) â€” queue and monitor a night. **CURRENT**
+- [Evidence: campaigns, nights and artifacts](evidence/CATALOG.md#campaigns-nights-and-artifacts) â€” campaigns, nights and artifacts. **CURRENT**
+- [.claude/skills/hornlab-night-queue/SKILL.md](../.claude/skills/hornlab-night-queue/SKILL.md) â€” unattended GPU solve queues: watchdog keys, exit 75, live-night splice. **CURRENT**
+- [.claude/skills/hornlab-gpu-job/SKILL.md](../.claude/skills/hornlab-gpu-job/SKILL.md) â€” single GPU job mechanics: hygiene, log capture, verified shutdown. **CURRENT**
 
 ## Agent routing & specialist skills
 
@@ -141,171 +141,172 @@ Project-scoped specialists live in `.opencode/oh-my-opencode-slim.json` (`horn-a
 `horn-geometry`, `horn-optimization`, `horn-systems`, `horn-research`, `horn-verifier`); the installed
 plugin's `doctor` must exit 0 or the whole project layer is ignored.
 
-- [.claude/skills/hornlab-research-routing/SKILL.md](../.claude/skills/hornlab-research-routing/SKILL.md) — task-triggered grounding: canonical IDs, routes, claims, contrary evidence; retrieval is advisory. **CURRENT**
-- [.claude/skills/hornlab-acoustic-integrity/SKILL.md](../.claude/skills/hornlab-acoustic-integrity/SKILL.md) — source/units/mesh/sampling/censoring integrity before trusting a number. **CURRENT**
-- [.claude/skills/hornlab-system-integration/SKILL.md](../.claude/skills/hornlab-system-integration/SKILL.md) — driver/cabinet/crossover/phase and installed-vs-isolated system claims. **CURRENT**
-- [.claude/skills/hornlab-archive-selection/SKILL.md](../.claude/skills/hornlab-archive-selection/SKILL.md) — archive ranking, identity/digests and cross-version refusal. **CURRENT**
-- [.claude/skills/hornlab-test-targeting/SKILL.md](../.claude/skills/hornlab-test-targeting/SKILL.md) — focused changed-path tests, category markers, no weakened gates. **CURRENT**
+- [.claude/skills/hornlab-research-routing/SKILL.md](../.claude/skills/hornlab-research-routing/SKILL.md) â€” task-triggered grounding: canonical IDs, routes, claims, contrary evidence; retrieval is advisory. **CURRENT**
+- [.claude/skills/hornlab-acoustic-integrity/SKILL.md](../.claude/skills/hornlab-acoustic-integrity/SKILL.md) â€” source/units/mesh/sampling/censoring integrity before trusting a number. **CURRENT**
+- [.claude/skills/hornlab-system-integration/SKILL.md](../.claude/skills/hornlab-system-integration/SKILL.md) â€” driver/cabinet/crossover/phase and installed-vs-isolated system claims. **CURRENT**
+- [.claude/skills/hornlab-archive-selection/SKILL.md](../.claude/skills/hornlab-archive-selection/SKILL.md) â€” archive ranking, identity/digests and cross-version refusal. **CURRENT**
+- [.claude/skills/hornlab-test-targeting/SKILL.md](../.claude/skills/hornlab-test-targeting/SKILL.md) â€” focused changed-path tests, category markers, no weakened gates. **CURRENT**
 
 ## Tools
 
-- [TOOLS.md](TOOLS.md) — tools — a task-first catalog of every live entry point. **CURRENT**
-- [TOOLS: check a config or shape](TOOLS.md#check-a-config-or-shape) — check a config or shape. **CURRENT**
-- [TOOLS: analyse a cohort](TOOLS.md#analyse-a-cohort) — analyse a cohort: knob effects, sensitivity, convergence. **CURRENT**
-- [TOOLS: verify and compare](TOOLS.md#verify-and-compare) — verify and compare. **CURRENT**
-- [TOOLS: render and report](TOOLS.md#render-and-report) — render and report. **CURRENT**
-- [TOOLS: data and archive](TOOLS.md#data-and-archive) — data and archive exports. **CURRENT**
-- [TOOLS: historical tools](TOOLS.md#historical-tools) — dead and one-off tools kept for provenance. **HISTORICAL**
+- [TOOLS.md](TOOLS.md) â€” tools â€” a task-first catalog of every live entry point. **CURRENT**
+- [TOOLS: check a config or shape](TOOLS.md#check-a-config-or-shape) â€” check a config or shape. **CURRENT**
+- [TOOLS: analyse a cohort](TOOLS.md#analyse-a-cohort) â€” analyse a cohort: knob effects, sensitivity, convergence. **CURRENT**
+- [TOOLS: verify and compare](TOOLS.md#verify-and-compare) â€” verify and compare. **CURRENT**
+- [TOOLS: render and report](TOOLS.md#render-and-report) â€” render and report. **CURRENT**
+- [TOOLS: data and archive](TOOLS.md#data-and-archive) â€” data and archive exports. **CURRENT**
+- [TOOLS: historical tools](TOOLS.md#historical-tools) â€” dead and one-off tools kept for provenance. **HISTORICAL**
 
 ## Evidence by family
 
 - HF16K (2026-12-01): [Track B screen 1](evidence/hf16k_trackb_screen_2026-12-01/README.md) (aperture law; 9.5-12 kHz waist event), [Track B CPU map](evidence/hf16k_trackb_feasibility_2026-12-01/README.md), [V5gd / constant-z revisit](evidence/hf16k_section_diag_law_2026-12-01/README.md), [entry sign test](evidence/hf16k_entry_2026-12-01/README.md), [source bracket WP2a](evidence/hf16k_src_2026-12-01/README.md), [Track A V-entry](evidence/hf16k_trackA_2026-12-01/README.md), [Track C lead](evidence/hf16k_trackC_2026-12-01/README.md), [Track D entry tangent (closed)](evidence/hf16k_trackD_2026-12-01/README.md), [symmetry-plane mesh failures](evidence/hf16k_symplane_mesh_2026-12-01/README.md), [full-band dense midband/loading check](evidence/hf16k_fb_dense_2026-12-01/README.md), [WP0 bracket replay + identity audit](evidence/hf16k_wp0_bracket_2026-12-01/README.md), [WP1 loading consequences](evidence/hf16k_wp1_loading_2026-12-01/README.md), [WP2 v4 kernel + policies](evidence/hf16k_wp2_v4_kernel_2026-12-01/README.md), [WP3 bounded solves](evidence/hf16k_wp3_v4_2026-12-01/README.md), [WP4 radial modal basis](evidence/hf16k_wp4_radial_basis_2026-12-02/README.md). **CURRENT**
 
-- [evidence/CATALOG.md](evidence/CATALOG.md) — one line per evidence folder, evidence document and committed queue copy. **CURRENT**
-- [Horn + woofer research-mode workflow](evidence/horn_woofer_system_2026-11-30/README.md) — historical v1 record (calibration adapter, two staged assembly packets, crossover study); headline is the null-masked diagnostic and is corrected in [the closeout](handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md). **SUPERSEDED** (interface freeze: [2026-11-30](handoffs/HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md)).
-- [HornFab native GUI redesign](evidence/hw_native_gui_redesign_2026-12-02/README.md) — G1 cabinet-bbox fix + regression, mesh role groups, complex polar payload, native role 3D, locked task-mode request builder; browser workflow evidence. **CURRENT**
-- [HW Directivity first paint](evidence/hw_directivity_fix_2026-12-03/README.md) — study-row stamp cache, shared BL parse, parallel polar fetches; 5.5-6.1 s -> 1.15 s warm, 30/30 browser combinations, 0 new full-suite failing ids. **CURRENT**
-- [Acoustic integrity: throat loading and driver coupling](evidence/throat_loading_coupling_2026-11-27/README.md) — WP0–WP4 + WP6 R0 evidence, 2026-11-27. **CURRENT**
-- [CD backbone](evidence/CATALOG.md#cd-backbone) — CD backbone. **CURRENT**
-- [Coverage, constancy and room fit](evidence/CATALOG.md#coverage-constancy-and-room-fit) — Coverage, constancy and room fit. **CURRENT**
-- [Compact 400, favL and size policy](evidence/CATALOG.md#compact-400-favl-and-size-policy) — Compact 400, favL and size policy. **CURRENT**
-- [BO studies and GUI](evidence/CATALOG.md#bo-studies-and-gui) — BO studies and GUI. **CURRENT**
-- [Rolled and Klangfilm-Lame families](evidence/CATALOG.md#rolled-and-klangfilm-lame-families) — Rolled and Klangfilm-Lame families. **CURRENT**
-- [Sculpted / R-OSSE, ripple and HF](evidence/CATALOG.md#sculpted--rosse-ripple-and-hf) — Sculpted / R-OSSE, ripple and HF. **CURRENT**
-- [System, mounting, measurement and MEH](evidence/CATALOG.md#system-mounting-measurement-and-meh) — System, mounting, measurement and MEH. **CURRENT**
-- [Mesh, frequency and termination policy](evidence/CATALOG.md#mesh-frequency-and-termination-policy) — Mesh, frequency and termination policy. **CURRENT**
-- [Scoring and objective versions](evidence/CATALOG.md#scoring-and-objective-versions) — Scoring and objective versions. **CURRENT**
-- [Search, cohorts and verification](evidence/CATALOG.md#search-cohorts-and-verification) — Search, cohorts and verification. **CURRENT**
-- [Typologies and geometry authority](evidence/CATALOG.md#typologies-and-geometry-authority) — Typologies and geometry authority. **CURRENT**
-- [Crowe typology and geometry truth](evidence/CATALOG.md#crowe-typology-and-geometry-truth) — Crowe typology and geometry truth. **CURRENT**
-- [Solver, compute and benchmarking](evidence/CATALOG.md#solver-compute-and-benchmarking) — Solver, compute and benchmarking. **CURRENT**
-- [Committed queue configs](evidence/CATALOG.md#committed-queue-configs) — Committed queue configs. **CURRENT**
+- [evidence/CATALOG.md](evidence/CATALOG.md) â€” one line per evidence folder, evidence document and committed queue copy. **CURRENT**
+- [Horn + woofer research-mode workflow](evidence/horn_woofer_system_2026-11-30/README.md) â€” historical v1 record (calibration adapter, two staged assembly packets, crossover study); headline is the null-masked diagnostic and is corrected in [the closeout](handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md). **SUPERSEDED** (interface freeze: [2026-11-30](handoffs/HORN_WOOFER_INTERFACE_FREEZE_2026-11-30.md)).
+- [HornFab native GUI redesign](evidence/hw_native_gui_redesign_2026-12-02/README.md) â€” G1 cabinet-bbox fix + regression, mesh role groups, complex polar payload, native role 3D, locked task-mode request builder; browser workflow evidence. **CURRENT**
+- [HW Directivity first paint](evidence/hw_directivity_fix_2026-12-03/README.md) â€” study-row stamp cache, shared BL parse, parallel polar fetches; 5.5-6.1 s -> 1.15 s warm, 30/30 browser combinations, 0 new full-suite failing ids. **CURRENT**
+- [Acoustic integrity: throat loading and driver coupling](evidence/throat_loading_coupling_2026-11-27/README.md) â€” WP0â€“WP4 + WP6 R0 evidence, 2026-11-27. **CURRENT**
+- [CD backbone](evidence/CATALOG.md#cd-backbone) â€” CD backbone. **CURRENT**
+- [Coverage, constancy and room fit](evidence/CATALOG.md#coverage-constancy-and-room-fit) â€” Coverage, constancy and room fit. **CURRENT**
+- [Compact 400, favL and size policy](evidence/CATALOG.md#compact-400-favl-and-size-policy) â€” Compact 400, favL and size policy. **CURRENT**
+- [BO studies and GUI](evidence/CATALOG.md#bo-studies-and-gui) â€” BO studies and GUI. **CURRENT**
+- [Rolled and Klangfilm-Lame families](evidence/CATALOG.md#rolled-and-klangfilm-lame-families) â€” Rolled and Klangfilm-Lame families. **CURRENT**
+- [Sculpted / R-OSSE, ripple and HF](evidence/CATALOG.md#sculpted--rosse-ripple-and-hf) â€” Sculpted / R-OSSE, ripple and HF. **CURRENT**
+- [System, mounting, measurement and MEH](evidence/CATALOG.md#system-mounting-measurement-and-meh) â€” System, mounting, measurement and MEH. **CURRENT**
+- [Mesh, frequency and termination policy](evidence/CATALOG.md#mesh-frequency-and-termination-policy) â€” Mesh, frequency and termination policy. **CURRENT**
+- [Scoring and objective versions](evidence/CATALOG.md#scoring-and-objective-versions) â€” Scoring and objective versions. **CURRENT**
+- [Search, cohorts and verification](evidence/CATALOG.md#search-cohorts-and-verification) â€” Search, cohorts and verification. **CURRENT**
+- [Typologies and geometry authority](evidence/CATALOG.md#typologies-and-geometry-authority) â€” Typologies and geometry authority. **CURRENT**
+- [Crowe typology and geometry truth](evidence/CATALOG.md#crowe-typology-and-geometry-truth) â€” Crowe typology and geometry truth. **CURRENT**
+- [Solver, compute and benchmarking](evidence/CATALOG.md#solver-compute-and-benchmarking) â€” Solver, compute and benchmarking. **CURRENT**
+- [Committed queue configs](evidence/CATALOG.md#committed-queue-configs) â€” Committed queue configs. **CURRENT**
 
 ## Research by topic
 
-- [research/README.md](research/README.md) — research by topic: current dossier first, superseded and negative results after. **CURRENT**
-- [Scoring, objectives and acoustic truth](research/README.md#scoring-objectives-and-acoustic-truth) — Scoring, objectives and acoustic truth. **CURRENT**
-- [Search math, optimizers and refusals](research/README.md#search-math-optimizers-and-refusals) — Search math, optimizers and refusals. **CURRENT**
-- [BO studies and the BoTorch GUI](research/README.md#bo-studies-and-the-botorch-gui) — BO studies and the BoTorch GUI. **CURRENT**
-- [Data, GA and compute allocation](research/README.md#data-ga-and-compute-allocation) — Data, GA and compute allocation. **CURRENT**
-- [Queue planning, campaigns and evidence indexes](research/README.md#queue-planning-campaigns-and-evidence-indexes) — Queue planning, campaigns and evidence indexes. **CURRENT**
-- [Typologies, geometry and published seeds](research/README.md#typologies-geometry-and-published-seeds) — Typologies, geometry and published seeds. **CURRENT**
-- [Drivers and source modelling](research/README.md#drivers-and-source-modelling) — Drivers and source modelling. **CURRENT**
-- [Solver, compute and test suite](research/README.md#solver-compute-and-test-suite) — Solver, compute and test suite. **CURRENT**
-- [Acoustic physics, room and system](research/README.md#acoustic-physics-room-and-system) — Acoustic physics, room and system. **CURRENT**
-- [Integration and research indexes](research/README.md#integration-and-research-indexes) — Integration and research indexes. **CURRENT**
-- [research_view_2026-11-27/README.md](research/research_view_2026-11-27/README.md) — M1 read-only research snapshot (frozen manifest, cohort inventory, score attribution, findings); ADR + handback. **CURRENT**
+- [research/README.md](research/README.md) â€” research by topic: current dossier first, superseded and negative results after. **CURRENT**
+- [Scoring, objectives and acoustic truth](research/README.md#scoring-objectives-and-acoustic-truth) â€” Scoring, objectives and acoustic truth. **CURRENT**
+- [Search math, optimizers and refusals](research/README.md#search-math-optimizers-and-refusals) â€” Search math, optimizers and refusals. **CURRENT**
+- [BO studies and the BoTorch GUI](research/README.md#bo-studies-and-the-botorch-gui) â€” BO studies and the BoTorch GUI. **CURRENT**
+- [Data, GA and compute allocation](research/README.md#data-ga-and-compute-allocation) â€” Data, GA and compute allocation. **CURRENT**
+- [Queue planning, campaigns and evidence indexes](research/README.md#queue-planning-campaigns-and-evidence-indexes) â€” Queue planning, campaigns and evidence indexes. **CURRENT**
+- [Typologies, geometry and published seeds](research/README.md#typologies-geometry-and-published-seeds) â€” Typologies, geometry and published seeds. **CURRENT**
+- [Drivers and source modelling](research/README.md#drivers-and-source-modelling) â€” Drivers and source modelling. **CURRENT**
+- [Solver, compute and test suite](research/README.md#solver-compute-and-test-suite) â€” Solver, compute and test suite. **CURRENT**
+- [Acoustic physics, room and system](research/README.md#acoustic-physics-room-and-system) â€” Acoustic physics, room and system. **CURRENT**
+- [Integration and research indexes](research/README.md#integration-and-research-indexes) â€” Integration and research indexes. **CURRENT**
+- [research_view_2026-11-27/README.md](research/research_view_2026-11-27/README.md) â€” M1 read-only research snapshot (frozen manifest, cohort inventory, score attribution, findings); ADR + handback. **CURRENT**
 
 ## Guides
 
-- [AGENT_BOOTSTRAP_CONTAINER.md](guides/AGENT_BOOTSTRAP_CONTAINER.md) — Agent bootstrap for the `Hrns` umbrella workspace. **CURRENT**
-- [BAYESIAN_STUDIES_RUNBOOK.md](guides/BAYESIAN_STUDIES_RUNBOOK.md) — Bayesian design studies. **CURRENT**
-- [BETA_QUICKSTART.md](guides/BETA_QUICKSTART.md) — Beta quickstart: from a target to a printable horn. **REFERENCE**
-- [BRIEF_AND_SCORING_GUIDE_2026-10-25.md](guides/BRIEF_AND_SCORING_GUIDE_2026-10-25.md) — Brief and scoring guide — the S1a driver pass (2026-10-25). **REFERENCE**
-- [CLOUD_GPU_RUNBOOK.md](guides/CLOUD_GPU_RUNBOOK.md) — Cloud GPU runbook (RunPod-first). **CURRENT**
-- [COLLABORATOR_PULL_RUNBOOK_2026-11-02.md](guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md) — Runbook: pull the campaign solves (agent-executable, 2026-11-02). **CURRENT**
-- [DRIVER_MODEL.md](guides/DRIVER_MODEL.md) — Horn loudness and the compression-driver model (P12, 2026-10-27). **CURRENT**
-- [FORKS.md](guides/FORKS.md) — Forks of Magnus's packages: how we change the solver or mesher. **CURRENT**
+- [AGENT_BOOTSTRAP_CONTAINER.md](guides/AGENT_BOOTSTRAP_CONTAINER.md) â€” Agent bootstrap for the `Hrns` umbrella workspace. **CURRENT**
+- [BAYESIAN_STUDIES_RUNBOOK.md](guides/BAYESIAN_STUDIES_RUNBOOK.md) â€” Bayesian design studies. **CURRENT**
+- [BETA_QUICKSTART.md](guides/BETA_QUICKSTART.md) â€” Beta quickstart: from a target to a printable horn. **REFERENCE**
+- [BRIEF_AND_SCORING_GUIDE_2026-10-25.md](guides/BRIEF_AND_SCORING_GUIDE_2026-10-25.md) â€” Brief and scoring guide â€” the S1a driver pass (2026-10-25). **REFERENCE**
+- [CLOUD_GPU_RUNBOOK.md](guides/CLOUD_GPU_RUNBOOK.md) â€” Cloud GPU runbook (RunPod-first). **CURRENT**
+- [COLLABORATOR_PULL_RUNBOOK_2026-11-02.md](guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md) â€” Runbook: pull the campaign solves (agent-executable, 2026-11-02). **CURRENT**
+- [DRIVER_MODEL.md](guides/DRIVER_MODEL.md) â€” Horn loudness and the compression-driver model (P12, 2026-10-27). **CURRENT**
+- [FORKS.md](guides/FORKS.md) â€” Forks of Magnus's packages: how we change the solver or mesher. **CURRENT**
 
 ## Handoffs
 
-- [HANDBACK_CLOUD_2026-11-18.md](handoffs/HANDBACK_CLOUD_2026-11-18.md) — HANDBACK (cloud senior, 2026-11-18): G1-G6 done; what the local orchestrator runs next. **REFERENCE**
-- [HANDBACK_LOCAL_2026-11-18.md](handoffs/HANDBACK_LOCAL_2026-11-18.md) — HANDBACK (local orchestrator, 2026-11-18 late evening): the Fable GPU chain landed — what the senior needs. **REFERENCE**
-- [HANDOFF_2026-11-18.md](handoffs/HANDOFF_2026-11-18.md) — HANDOFF 2026-11-18: everything is on ONE branch, `hornfab-all-2026-11-18`. **REFERENCE**
-- [HANDOFF_COLLABORATOR_2026-11-14.md](handoffs/HANDOFF_COLLABORATOR_2026-11-14.md) — Collaborator handoff, 2026-11-14: what was built, with the optimization side first. **REFERENCE**
-- [HANDOFF_ROLLED_TERMINAL_2026-11-20.md](handoffs/HANDOFF_ROLLED_TERMINAL_2026-11-20.md) — HANDOFF — rolled H terminal / rollback geometry, width 500 + yellow C. **REFERENCE**
-- [HANDOFF_SYSTEM_CLOSEOUT_2026-11-21.md](handoffs/HANDOFF_SYSTEM_CLOSEOUT_2026-11-21.md) — Horn + woofer system closeout — senior handoff (2026-11-21). **REFERENCE**
-- [HORN_WOOFER_SYSTEM_HANDBOOK_2026-11-19.md](handoffs/HORN_WOOFER_SYSTEM_HANDBOOK_2026-11-19.md) — HornLab + Horn/Woofer System — Complete Senior Handoff Handbook. **REFERENCE**
-- [REPO_FINDABILITY_HANDOFF_2026-11-25.md](handoffs/REPO_FINDABILITY_HANDOFF_2026-11-25.md) — Senior handoff: make existing tools, research and evidence findable (2026-11-25). **CURRENT**
+- [HANDBACK_CLOUD_2026-11-18.md](handoffs/HANDBACK_CLOUD_2026-11-18.md) â€” HANDBACK (cloud senior, 2026-11-18): G1-G6 done; what the local orchestrator runs next. **REFERENCE**
+- [HANDBACK_LOCAL_2026-11-18.md](handoffs/HANDBACK_LOCAL_2026-11-18.md) â€” HANDBACK (local orchestrator, 2026-11-18 late evening): the Fable GPU chain landed â€” what the senior needs. **REFERENCE**
+- [HANDOFF_2026-11-18.md](handoffs/HANDOFF_2026-11-18.md) â€” HANDOFF 2026-11-18: everything is on ONE branch, `hornfab-all-2026-11-18`. **REFERENCE**
+- [HANDOFF_COLLABORATOR_2026-11-14.md](handoffs/HANDOFF_COLLABORATOR_2026-11-14.md) â€” Collaborator handoff, 2026-11-14: what was built, with the optimization side first. **REFERENCE**
+- [HANDOFF_ROLLED_TERMINAL_2026-11-20.md](handoffs/HANDOFF_ROLLED_TERMINAL_2026-11-20.md) â€” HANDOFF â€” rolled H terminal / rollback geometry, width 500 + yellow C. **REFERENCE**
+- [HANDOFF_SYSTEM_CLOSEOUT_2026-11-21.md](handoffs/HANDOFF_SYSTEM_CLOSEOUT_2026-11-21.md) â€” Horn + woofer system closeout â€” senior handoff (2026-11-21). **REFERENCE**
+- [HORN_WOOFER_SYSTEM_HANDBOOK_2026-11-19.md](handoffs/HORN_WOOFER_SYSTEM_HANDBOOK_2026-11-19.md) â€” HornLab + Horn/Woofer System â€” Complete Senior Handoff Handbook. **REFERENCE**
+- [REPO_FINDABILITY_HANDOFF_2026-11-25.md](handoffs/REPO_FINDABILITY_HANDOFF_2026-11-25.md) â€” Senior handoff: make existing tools, research and evidence findable (2026-11-25). **CURRENT**
 
 ## GUI
 
-- [TOOLS: render and report](TOOLS.md#render-and-report) — render and report, including `hornlab-search gui`. **CURRENT**
-- [Research: BO studies and the BoTorch GUI](research/README.md#bo-studies-and-the-botorch-gui) — BO studies and the BoTorch GUI. **CURRENT**
-- [Evidence: BO studies and GUI](evidence/CATALOG.md#bo-studies-and-gui) — BO studies and GUI. **CURRENT**
-- [CODE_MAP.md](CODE_MAP.md) — module map, including the GUI and system UI modules. **CURRENT**
+- [TOOLS: render and report](TOOLS.md#render-and-report) â€” render and report, including `hornlab-search gui`. **CURRENT**
+- [Research: BO studies and the BoTorch GUI](research/README.md#bo-studies-and-the-botorch-gui) â€” BO studies and the BoTorch GUI. **CURRENT**
+- [Evidence: BO studies and GUI](evidence/CATALOG.md#bo-studies-and-gui) â€” BO studies and GUI. **CURRENT**
+- [CODE_MAP.md](CODE_MAP.md) â€” module map, including the GUI and system UI modules. **CURRENT**
 
 ## Data/archive
 
-- [TOOLS: data and archive](TOOLS.md#data-and-archive) — data and archive exports. **CURRENT**
-- [top_designs/README.md](top_designs/README.md) — top GPU-solved designs, by typology and score set. **CURRENT**
-- [system_data/README.md](system_data/README.md) — system data export (HORN + VENTED-WOOFER). **CURRENT**
-- [history/manifest.json](history/manifest.json) — rotation manifest: archived CONTINUITY/ISSUES sources, entry counts and sha256. **CURRENT**
-- [archive/2026-12/ARCHIVE_MANIFEST.md](archive/2026-12/ARCHIVE_MANIFEST.md) — 2026-12 bulk-data/cache archive manifest (bytes + SHA-256; files retained locally, targeted ignores). **REFERENCE**
-- [Evidence: infrastructure, provenance and releases](evidence/CATALOG.md#infrastructure-provenance-and-releases) — infrastructure, provenance and releases. **CURRENT**
+- [TOOLS: data and archive](TOOLS.md#data-and-archive) â€” data and archive exports. **CURRENT**
+- [top_designs/README.md](top_designs/README.md) â€” top GPU-solved designs, by typology and score set. **CURRENT**
+- [system_data/README.md](system_data/README.md) â€” system data export (HORN + VENTED-WOOFER). **CURRENT**
+- [history/manifest.json](history/manifest.json) â€” rotation manifest: archived CONTINUITY/ISSUES sources, entry counts and sha256. **CURRENT**
+- [archive/2026-12/ARCHIVE_MANIFEST.md](archive/2026-12/ARCHIVE_MANIFEST.md) â€” 2026-12 bulk-data/cache archive manifest (bytes + SHA-256; files retained locally, targeted ignores). **REFERENCE**
+- [Evidence: infrastructure, provenance and releases](evidence/CATALOG.md#infrastructure-provenance-and-releases) â€” infrastructure, provenance and releases. **CURRENT**
 
 ## Historical
 
-- [history/INDEX_feed_through_2026-11-25.md](history/INDEX_feed_through_2026-11-25.md) — Docs index (the pre-rewrite newest-first feed, copied verbatim). **HISTORICAL**
-- [CONTINUITY_2026-10-12_2026-10-22.md](history/CONTINUITY_2026-10-12_2026-10-22.md) — CONTINUITY 2026-10-12 to 2026-10-22. **HISTORICAL**
-- [CONTINUITY_2026-10-23_2026-10-31.md](history/CONTINUITY_2026-10-23_2026-10-31.md) — CONTINUITY 2026-10-23 to 2026-10-31. **HISTORICAL**
-- [ISSUES_closed.md](history/ISSUES_closed.md) — Closed GitHub issues (#1-#11). **HISTORICAL**
-- [NOTES_FOR_SENIOR_resolved.md](history/NOTES_FOR_SENIOR_resolved.md) — NOTES FOR SENIOR - resolved blocks. **HISTORICAL**
-- [AGENTS_historical_2026-11.md](history/AGENTS_historical_2026-11.md) — AGENTS / CLAUDE historical material (moved 2026-11-25). **HISTORICAL**
-- [ACTIVE_STATE_history_2026-11.md](history/ACTIVE_STATE_history_2026-11.md) — ACTIVE_STATE — current pointer. **HISTORICAL**
+- [history/INDEX_feed_through_2026-11-25.md](history/INDEX_feed_through_2026-11-25.md) â€” Docs index (the pre-rewrite newest-first feed, copied verbatim). **HISTORICAL**
+- [CONTINUITY_2026-10-12_2026-10-22.md](history/CONTINUITY_2026-10-12_2026-10-22.md) â€” CONTINUITY 2026-10-12 to 2026-10-22. **HISTORICAL**
+- [CONTINUITY_2026-10-23_2026-10-31.md](history/CONTINUITY_2026-10-23_2026-10-31.md) â€” CONTINUITY 2026-10-23 to 2026-10-31. **HISTORICAL**
+- [ISSUES_closed.md](history/ISSUES_closed.md) â€” Closed GitHub issues (#1-#11). **HISTORICAL**
+- [NOTES_FOR_SENIOR_resolved.md](history/NOTES_FOR_SENIOR_resolved.md) â€” NOTES FOR SENIOR - resolved blocks. **HISTORICAL**
+- [AGENTS_historical_2026-11.md](history/AGENTS_historical_2026-11.md) â€” AGENTS / CLAUDE historical material (moved 2026-11-25). **HISTORICAL**
+- [ACTIVE_STATE_history_2026-11.md](history/ACTIVE_STATE_history_2026-11.md) â€” ACTIVE_STATE â€” current pointer. **HISTORICAL**
 
-**Archive 2026-10** — superseded plans, handoffs and reports (23 files).
+**Archive 2026-10** â€” superseded plans, handoffs and reports (23 files).
 
-- [BETA_SESSION_PLAN.md](archive/2026-10/BETA_SESSION_PLAN.md) — Beta session plan (2026-10-23, refreshed for the GUI). **HISTORICAL**
-- [BL_LEARNINGS_IMPLEMENTATION.md](archive/2026-10/BL_LEARNINGS_IMPLEMENTATION.md) — Learning from Boundary Lab 0.5.0: implemented items and plan for the rest. **HISTORICAL**
-- [BOUNDARY_LAB_0.5_RESEARCH.md](archive/2026-10/BOUNDARY_LAB_0.5_RESEARCH.md) — Boundary Lab 0.5.0: research findings for hornlab-search. **REFERENCE**
-- [BOUNDARY_LAB_INTEGRATION_PLAN.md](archive/2026-10/BOUNDARY_LAB_INTEGRATION_PLAN.md) — Boundary Lab 0.5.0 integration plan for hornlab-search. **REFERENCE**
-- [CLOUD_GPU_REPORT.md](archive/2026-10/CLOUD_GPU_REPORT.md) — Cloud GPU rental for hornlab-search: research and analysis. **REFERENCE**
-- [CONE_SOURCE_MODEL_PLAN_2026-10-29.md](archive/2026-10/CONE_SOURCE_MODEL_PLAN_2026-10-29.md) — Cone source model plan — non-uniform cone velocity for the `cone_plughorn` mid. **HISTORICAL**
-- [DATA_CONSOLIDATION_PLAN_2026-10-29.md](archive/2026-10/DATA_CONSOLIDATION_PLAN_2026-10-29.md) — Data consolidation plan — 2026-10-29. **HISTORICAL**
-- [DATA_CONSOLIDATION_RESULT_2026-10-30.md](archive/2026-10/DATA_CONSOLIDATION_RESULT_2026-10-30.md) — Data consolidation — result, 2026-10-30. **HISTORICAL**
-- [GUI_CONTRAST_PLAN.md](archive/2026-10/GUI_CONTRAST_PLAN.md) — GUI contrast & form-visibility plan (proposed, 2026-10-24). **HISTORICAL**
-- [GUI_INTEGRATION_PLAN_2026-10-25.md](archive/2026-10/GUI_INTEGRATION_PLAN_2026-10-25.md) — GUI integration plan — planning pass (proposed, 2026-10-25). **HISTORICAL**
-- [GUI_PLAN.md](archive/2026-10/GUI_PLAN.md) — Local web GUI for hornlab-search (plan, 2026-10-23). **HISTORICAL**
-- [HANDOFF_BETA.md](archive/2026-10/HANDOFF_BETA.md) — HANDOFF: hornlab-search beta-readiness pass. **HISTORICAL**
-- [HANDOFF_BRIEF_DESIGN_2026-10-24.md](archive/2026-10/HANDOFF_BRIEF_DESIGN_2026-10-24.md) — HANDOFF — Brief design & baseline-settings pass (owner goals → real briefs). **HISTORICAL**
-- [HANDOFF_COLLABORATOR_2026-10-27.md](archive/2026-10/HANDOFF_COLLABORATOR_2026-10-27.md) — Handoff for the collaborator: pulling the repo and finding the optimization data. **SUPERSEDED**
-- [HANDOFF_NEXT_RUNS_2026-10-30.md](archive/2026-10/HANDOFF_NEXT_RUNS_2026-10-30.md) — Handoff: next runs after the 2026-10-30 coverage atlas. **SUPERSEDED**
-- [HIGH_FREQUENCY_OPTIONS.md](archive/2026-10/HIGH_FREQUENCY_OPTIONS.md) — Reaching 12 kHz on the 8 GB card: options and evidence. **REFERENCE**
-- [IMPLEMENTATION_PLAN_2026-10-27.md](archive/2026-10/IMPLEMENTATION_PLAN_2026-10-27.md) — Implementation plan, 2026-10-27: after the campaign smoke night. **HISTORICAL**
-- [SENIOR_ARCHITECTURE_REPORT_2026-10-22.md](archive/2026-10/SENIOR_ARCHITECTURE_REPORT_2026-10-22.md) — Senior architecture report, 2026-10-22: where hornlab-search sits, and what to do next. **HISTORICAL**
-- [SENIOR_REVIEW_2026-10-14.md](archive/2026-10/SENIOR_REVIEW_2026-10-14.md) — Senior review, 2026-10-14: PR #12 (`claude/wave-3-implementation-review-2dk4qe`). **HISTORICAL**
-- [SOLVE_CAMPAIGN_PLAN_2026-10-26.md](archive/2026-10/SOLVE_CAMPAIGN_PLAN_2026-10-26.md) — Solve campaign plan v2 — 2026-10-26 (hardened rewrite). **HISTORICAL**
-- [SWARM_PLAN_2026-10-30.md](archive/2026-10/SWARM_PLAN_2026-10-30.md) — Swarm implementation plan — 2026-10-30 (runs while night `n2_gapfill_2026-10-30` is live). **HISTORICAL**
-- [TYPOLOGY_BASELINE_SETTINGS_2026-10-25.md](archive/2026-10/TYPOLOGY_BASELINE_SETTINGS_2026-10-25.md) — Per-typology baseline settings (Phase D) — 2026-10-25. **REFERENCE**
-- [TYPOLOGY_PLAN.md](archive/2026-10/TYPOLOGY_PLAN.md) — Typology plan v2: classical horns, Magnus's families, hybrids, and family selection. **HISTORICAL**
+- [BETA_SESSION_PLAN.md](archive/2026-10/BETA_SESSION_PLAN.md) â€” Beta session plan (2026-10-23, refreshed for the GUI). **HISTORICAL**
+- [BL_LEARNINGS_IMPLEMENTATION.md](archive/2026-10/BL_LEARNINGS_IMPLEMENTATION.md) â€” Learning from Boundary Lab 0.5.0: implemented items and plan for the rest. **HISTORICAL**
+- [BOUNDARY_LAB_0.5_RESEARCH.md](archive/2026-10/BOUNDARY_LAB_0.5_RESEARCH.md) â€” Boundary Lab 0.5.0: research findings for hornlab-search. **REFERENCE**
+- [BOUNDARY_LAB_INTEGRATION_PLAN.md](archive/2026-10/BOUNDARY_LAB_INTEGRATION_PLAN.md) â€” Boundary Lab 0.5.0 integration plan for hornlab-search. **REFERENCE**
+- [CLOUD_GPU_REPORT.md](archive/2026-10/CLOUD_GPU_REPORT.md) â€” Cloud GPU rental for hornlab-search: research and analysis. **REFERENCE**
+- [CONE_SOURCE_MODEL_PLAN_2026-10-29.md](archive/2026-10/CONE_SOURCE_MODEL_PLAN_2026-10-29.md) â€” Cone source model plan â€” non-uniform cone velocity for the `cone_plughorn` mid. **HISTORICAL**
+- [DATA_CONSOLIDATION_PLAN_2026-10-29.md](archive/2026-10/DATA_CONSOLIDATION_PLAN_2026-10-29.md) â€” Data consolidation plan â€” 2026-10-29. **HISTORICAL**
+- [DATA_CONSOLIDATION_RESULT_2026-10-30.md](archive/2026-10/DATA_CONSOLIDATION_RESULT_2026-10-30.md) â€” Data consolidation â€” result, 2026-10-30. **HISTORICAL**
+- [GUI_CONTRAST_PLAN.md](archive/2026-10/GUI_CONTRAST_PLAN.md) â€” GUI contrast & form-visibility plan (proposed, 2026-10-24). **HISTORICAL**
+- [GUI_INTEGRATION_PLAN_2026-10-25.md](archive/2026-10/GUI_INTEGRATION_PLAN_2026-10-25.md) â€” GUI integration plan â€” planning pass (proposed, 2026-10-25). **HISTORICAL**
+- [GUI_PLAN.md](archive/2026-10/GUI_PLAN.md) â€” Local web GUI for hornlab-search (plan, 2026-10-23). **HISTORICAL**
+- [HANDOFF_BETA.md](archive/2026-10/HANDOFF_BETA.md) â€” HANDOFF: hornlab-search beta-readiness pass. **HISTORICAL**
+- [HANDOFF_BRIEF_DESIGN_2026-10-24.md](archive/2026-10/HANDOFF_BRIEF_DESIGN_2026-10-24.md) â€” HANDOFF â€” Brief design & baseline-settings pass (owner goals â†’ real briefs). **HISTORICAL**
+- [HANDOFF_COLLABORATOR_2026-10-27.md](archive/2026-10/HANDOFF_COLLABORATOR_2026-10-27.md) â€” Handoff for the collaborator: pulling the repo and finding the optimization data. **SUPERSEDED**
+- [HANDOFF_NEXT_RUNS_2026-10-30.md](archive/2026-10/HANDOFF_NEXT_RUNS_2026-10-30.md) â€” Handoff: next runs after the 2026-10-30 coverage atlas. **SUPERSEDED**
+- [HIGH_FREQUENCY_OPTIONS.md](archive/2026-10/HIGH_FREQUENCY_OPTIONS.md) â€” Reaching 12 kHz on the 8 GB card: options and evidence. **REFERENCE**
+- [IMPLEMENTATION_PLAN_2026-10-27.md](archive/2026-10/IMPLEMENTATION_PLAN_2026-10-27.md) â€” Implementation plan, 2026-10-27: after the campaign smoke night. **HISTORICAL**
+- [SENIOR_ARCHITECTURE_REPORT_2026-10-22.md](archive/2026-10/SENIOR_ARCHITECTURE_REPORT_2026-10-22.md) â€” Senior architecture report, 2026-10-22: where hornlab-search sits, and what to do next. **HISTORICAL**
+- [SENIOR_REVIEW_2026-10-14.md](archive/2026-10/SENIOR_REVIEW_2026-10-14.md) â€” Senior review, 2026-10-14: PR #12 (`claude/wave-3-implementation-review-2dk4qe`). **HISTORICAL**
+- [SOLVE_CAMPAIGN_PLAN_2026-10-26.md](archive/2026-10/SOLVE_CAMPAIGN_PLAN_2026-10-26.md) â€” Solve campaign plan v2 â€” 2026-10-26 (hardened rewrite). **HISTORICAL**
+- [SWARM_PLAN_2026-10-30.md](archive/2026-10/SWARM_PLAN_2026-10-30.md) â€” Swarm implementation plan â€” 2026-10-30 (runs while night `n2_gapfill_2026-10-30` is live). **HISTORICAL**
+- [TYPOLOGY_BASELINE_SETTINGS_2026-10-25.md](archive/2026-10/TYPOLOGY_BASELINE_SETTINGS_2026-10-25.md) â€” Per-typology baseline settings (Phase D) â€” 2026-10-25. **REFERENCE**
+- [TYPOLOGY_PLAN.md](archive/2026-10/TYPOLOGY_PLAN.md) â€” Typology plan v2: classical horns, Magnus's families, hybrids, and family selection. **HISTORICAL**
 
-**Archive 2026-11** — superseded plans, handoffs and reports (13 files).
+**Archive 2026-11** â€” superseded plans, handoffs and reports (13 files).
 
-- [AGENT_ORCHESTRATION_REVIEW_2026-11-16.md](archive/2026-11/AGENT_ORCHESTRATION_REVIEW_2026-11-16.md) — Hornlab/HornFab — Agent Orchestration Performance Review. **HISTORICAL**
-- [GUI_HANDOFF_2026-11-12.md](archive/2026-11/GUI_HANDOFF_2026-11-12.md) — GUI verify-view + UX pass: handoff (2026-11-12, 16:00 EST). **HISTORICAL**
-- [GUI_UX_PASS_2026-11-14.md](archive/2026-11/GUI_UX_PASS_2026-11-14.md) — GUI / data-viz pass — 2026-11-14. **HISTORICAL**
-- [GUI_VERIFY_ACCEPTANCE_2026-11-12.md](archive/2026-11/GUI_VERIFY_ACCEPTANCE_2026-11-12.md) — GUI verify-view + UX pass — live acceptance (2026-11-12). **HISTORICAL**
-- [GUI_VERIFY_VIEW_PLAN_2026-11-12.md](archive/2026-11/GUI_VERIFY_VIEW_PLAN_2026-11-12.md) — GUI verify view + whole-GUI UX hardening — implementation plan (2026-11-12, v2). **HISTORICAL**
-- [HANDOFF_ANALYSIS_PAGE_2026-11-12.md](archive/2026-11/HANDOFF_ANALYSIS_PAGE_2026-11-12.md) — Work order — make the GUI Analysis page a real visual report (2026-11-12). **HISTORICAL**
-- [HANDOFF_S8_S7_GUI_2026-11-13.md](archive/2026-11/HANDOFF_S8_S7_GUI_2026-11-13.md) — Handoff — GUI architecture and planning for the S8 discovery and S7 surrogate-validation tools (2026-11-13). **HISTORICAL**
-- [HORNFAB_SENIOR_DECISION_2026-11-19.md](archive/2026-11/HORNFAB_SENIOR_DECISION_2026-11-19.md) — HornFab — Senior Engineering Decision and Next-Stage Plan. **REFERENCE**
-- [IMPLEMENTATION_PLAN_2026-11-12_DAY.md](archive/2026-11/IMPLEMENTATION_PLAN_2026-11-12_DAY.md) — Implementation plan, 2026-11-12 day: hardening and search improvements while the GPU + CPU lanes run. **HISTORICAL**
-- [LOCAL_AGENT_PROMPT_2026-11-18.md](archive/2026-11/LOCAL_AGENT_PROMPT_2026-11-18.md) — LOCAL AGENT PROMPT — finish the Fable plan (written by the cloud senior, 2026-11-18). **HISTORICAL**
-- [LOG_ARCHIVAL_PROPOSAL_2026-11-17.md](archive/2026-11/LOG_ARCHIVAL_PROPOSAL_2026-11-17.md) — Proposal — bounded living logs (rotation + manifest). **REFERENCE**
-- [OPENCODE_HANDOFF_2026-11-12.md](archive/2026-11/OPENCODE_HANDOFF_2026-11-12.md) — OpenCode orchestrator handoff, night of 2026-11-12. **HISTORICAL**
-- [SENIOR_PLAN_2026-11-12.md](archive/2026-11/SENIOR_PLAN_2026-11-12.md) — Senior plan, 2026-11-12: one main, one truth, then speed and the GUI. **HISTORICAL**
+- [AGENT_ORCHESTRATION_REVIEW_2026-11-16.md](archive/2026-11/AGENT_ORCHESTRATION_REVIEW_2026-11-16.md) â€” Hornlab/HornFab â€” Agent Orchestration Performance Review. **HISTORICAL**
+- [GUI_HANDOFF_2026-11-12.md](archive/2026-11/GUI_HANDOFF_2026-11-12.md) â€” GUI verify-view + UX pass: handoff (2026-11-12, 16:00 EST). **HISTORICAL**
+- [GUI_UX_PASS_2026-11-14.md](archive/2026-11/GUI_UX_PASS_2026-11-14.md) â€” GUI / data-viz pass â€” 2026-11-14. **HISTORICAL**
+- [GUI_VERIFY_ACCEPTANCE_2026-11-12.md](archive/2026-11/GUI_VERIFY_ACCEPTANCE_2026-11-12.md) â€” GUI verify-view + UX pass â€” live acceptance (2026-11-12). **HISTORICAL**
+- [GUI_VERIFY_VIEW_PLAN_2026-11-12.md](archive/2026-11/GUI_VERIFY_VIEW_PLAN_2026-11-12.md) â€” GUI verify view + whole-GUI UX hardening â€” implementation plan (2026-11-12, v2). **HISTORICAL**
+- [HANDOFF_ANALYSIS_PAGE_2026-11-12.md](archive/2026-11/HANDOFF_ANALYSIS_PAGE_2026-11-12.md) â€” Work order â€” make the GUI Analysis page a real visual report (2026-11-12). **HISTORICAL**
+- [HANDOFF_S8_S7_GUI_2026-11-13.md](archive/2026-11/HANDOFF_S8_S7_GUI_2026-11-13.md) â€” Handoff â€” GUI architecture and planning for the S8 discovery and S7 surrogate-validation tools (2026-11-13). **HISTORICAL**
+- [HORNFAB_SENIOR_DECISION_2026-11-19.md](archive/2026-11/HORNFAB_SENIOR_DECISION_2026-11-19.md) â€” HornFab â€” Senior Engineering Decision and Next-Stage Plan. **REFERENCE**
+- [IMPLEMENTATION_PLAN_2026-11-12_DAY.md](archive/2026-11/IMPLEMENTATION_PLAN_2026-11-12_DAY.md) â€” Implementation plan, 2026-11-12 day: hardening and search improvements while the GPU + CPU lanes run. **HISTORICAL**
+- [LOCAL_AGENT_PROMPT_2026-11-18.md](archive/2026-11/LOCAL_AGENT_PROMPT_2026-11-18.md) â€” LOCAL AGENT PROMPT â€” finish the Fable plan (written by the cloud senior, 2026-11-18). **HISTORICAL**
+- [LOG_ARCHIVAL_PROPOSAL_2026-11-17.md](archive/2026-11/LOG_ARCHIVAL_PROPOSAL_2026-11-17.md) â€” Proposal â€” bounded living logs (rotation + manifest). **REFERENCE**
+- [OPENCODE_HANDOFF_2026-11-12.md](archive/2026-11/OPENCODE_HANDOFF_2026-11-12.md) â€” OpenCode orchestrator handoff, night of 2026-11-12. **HISTORICAL**
+- [SENIOR_PLAN_2026-11-12.md](archive/2026-11/SENIOR_PLAN_2026-11-12.md) â€” Senior plan, 2026-11-12: one main, one truth, then speed and the GUI. **HISTORICAL**
 
-- [archive/2026-11-14/README.md](archive/2026-11-14/README.md) — batch not moved; these files now live under docs/guides, docs/handoffs, docs/archive/2026-10 and docs/archive/2026-11. **HISTORICAL**
+- [archive/2026-11-14/README.md](archive/2026-11-14/README.md) â€” batch not moved; these files now live under docs/guides, docs/handoffs, docs/archive/2026-10 and docs/archive/2026-11. **HISTORICAL**
 
 ## Integration additions 2026-12-02
 
 - Generator families added this pass: `directional_parent{,_v4}_family`, `directional_throat_v{3,4,5,5g,5gd}_family`, `fav008_roll_family`, `sculpted_rosse_dir_v2{,_v2f,_v2p_entry,_v2p_midbody,_v2p_throat}_family`, `sculpted_rosse_throat_family`; registry and digest handling in `hornlab_search/design/generators/family_registry.py`.
 - Additive search contracts (documentation addendum required, frozen contract unchanged): `hornlab_search/bo/surface_contract.py`, `config_pool.py`, `tools/bo_compare/preflight_geometry.py`, `tools/analysis/study_cohort.py`.
 - New brief/typology generations under `examples/briefs/**` and `examples/typologies/**` are experimental; 453/515 new v11 configs are refused by `campaign_size_policy` and require an owner-recorded exception before launch. See `docs/ISSUES.md` 2026-12-02 geometry/BO entry.
-- [handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md](handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md) — governing plan for woofer-matched directivity and installed-system optimization (WP0-WP4); CPU-only until an owner GO. **CURRENT**
-- [evidence/woofer_matched_directivity_2026-12-02/README.md](evidence/woofer_matched_directivity_2026-12-02/README.md) — CPU evidence bundle: archive-support census, raw identity/replay, `E_level`/`E_slope` study (indeterminate), target-profile compiler, one-request WP3 pre-registration. **CURRENT**
-- [handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md](handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md) — the 73-case December 2 inventory, grouped by root cause with owner decisions and verification gate. **CURRENT**
-- [guides/TEST_TARGETING_2026-12-01.md](guides/TEST_TARGETING_2026-12-01.md) — targeted/offline/native test modes, changed-path mapping, full-suite lock and pending owner amendment. **CURRENT**
+- [handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md](handoffs/HORN_WOOFER_MATCHED_DIRECTIVITY_PLAN_2026-12-02.md) â€” governing plan for woofer-matched directivity and installed-system optimization (WP0-WP4); CPU-only until an owner GO. **CURRENT**
+- [evidence/woofer_matched_directivity_2026-12-02/README.md](evidence/woofer_matched_directivity_2026-12-02/README.md) â€” CPU evidence bundle: archive-support census, raw identity/replay, `E_level`/`E_slope` study (indeterminate), target-profile compiler, one-request WP3 pre-registration. **CURRENT**
+- [handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md](handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md) â€” the 73-case December 2 inventory, grouped by root cause with owner decisions and verification gate. **CURRENT**
+- [guides/TEST_TARGETING_2026-12-01.md](guides/TEST_TARGETING_2026-12-01.md) â€” targeted/offline/native test modes, changed-path mapping, full-suite lock and pending owner amendment. **CURRENT**
 
 ## Integration additions 2026-12-03
 
-- [evidence/horn_woofer_correction_2026-12-01/API_lane_a.md](evidence/horn_woofer_correction_2026-12-01/API_lane_a.md) — Lane A calibration scenarios: `RAW` refuses a sum, `spl_policy`/absolute-SPL policy, installed-asset identity tokens, scenario sensitivity; additive, legacy ids unchanged. **CURRENT**
-- [evidence/horn_woofer_correction_2026-12-01/API_lane_b.md](evidence/horn_woofer_correction_2026-12-01/API_lane_b.md) — Lane B `crossover_metrics_v2`: raw primary vs masked diagnostic, branch slopes, normalized directivity, admissibility tokens, new revision files beside untouched v1 reports. **CURRENT**
-- [evidence/horn_woofer_correction_2026-12-01/LANE_C_GEOMETRY_AUDIT.md](evidence/horn_woofer_correction_2026-12-01/LANE_C_GEOMETRY_AUDIT.md) — Lane C read-only geometry/evidence audit: stage packets, candidate↔case joins, geometric centres/axes, piston benchmark, driver A/B confound, mesh control, one bounded next experiment. **CURRENT**
-- [handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md](handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md) — authoritative correction: the 0.377 dB headline was null-masked (raw 21.76 dB), no case currently supports a winner. **CURRENT**
-- [handoffs/HORN_WOOFER_REMAINING_2026-12-02.md](handoffs/HORN_WOOFER_REMAINING_2026-12-02.md) — remaining integration gaps, product/science issues and the validation baseline the next agent must preserve. **CURRENT**
+- [evidence/horn_woofer_correction_2026-12-01/API_lane_a.md](evidence/horn_woofer_correction_2026-12-01/API_lane_a.md) â€” Lane A calibration scenarios: `RAW` refuses a sum, `spl_policy`/absolute-SPL policy, installed-asset identity tokens, scenario sensitivity; additive, legacy ids unchanged. **CURRENT**
+- [evidence/horn_woofer_correction_2026-12-01/API_lane_b.md](evidence/horn_woofer_correction_2026-12-01/API_lane_b.md) â€” Lane B `crossover_metrics_v2`: raw primary vs masked diagnostic, branch slopes, normalized directivity, admissibility tokens, new revision files beside untouched v1 reports. **CURRENT**
+- [evidence/horn_woofer_correction_2026-12-01/LANE_C_GEOMETRY_AUDIT.md](evidence/horn_woofer_correction_2026-12-01/LANE_C_GEOMETRY_AUDIT.md) â€” Lane C read-only geometry/evidence audit: stage packets, candidateâ†”case joins, geometric centres/axes, piston benchmark, driver A/B confound, mesh control, one bounded next experiment. **CURRENT**
+- [handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md](handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md) â€” authoritative correction: the 0.377 dB headline was null-masked (raw 21.76 dB), no case currently supports a winner. **CURRENT**
+- [handoffs/HORN_WOOFER_REMAINING_2026-12-02.md](handoffs/HORN_WOOFER_REMAINING_2026-12-02.md) â€” remaining integration gaps, product/science issues and the validation baseline the next agent must preserve. **CURRENT**
 - GUI modules (registered in `CODE_MAP.md`): `gui/data_hw_design.py` (design-first rows from recorded state only), `gui/data_hw_study.py` (bounded crossover-study browser/comparison), `gui/data_hw_calibration.py` (store-scoped calibration-record catalog, never the authority). **CURRENT**
 - Tests (hermetic, no solver/GPU): `tests/system/test_gui_hw_assembly.py`, `test_gui_hw_calibration.py`, `test_gui_hw_study.py`, `test_calibration_scenarios.py`, `test_crossover_metrics.py`. **CURRENT**
 
 [**Orchestrator handoff 2026-12-09**](handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md) - successor plan: verified state of all three lanes, exact verification commands, remaining work packages with their acceptance tests (WP3/WP4/WP5/WP6, C, F, H 3-7, E dispatch), expand/harden list, four-wave parallel plan, owner decisions, skill table and start prompt. **CURRENT**.
+
