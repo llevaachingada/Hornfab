@@ -39,6 +39,10 @@
   schema, W4 replay authorization, F deletion/relocation, E install trigger.
 - **Not done:** native parity, wrapper-level parity, full offline/native baseline comparison, PR
   reconciliation, merge.
+- **Checkpoint 2026-12-10:** the ledger now carries verified status and commits for the release
+  candidate (`0d1e30f6`), W0 nested parity tooling (`779d0832`), the beak census negative
+  (`54bbd0b6`), W1/W2 (`2b4bfd25`) and W3 (`16eac251`); native parity, the `d6fb…` wrapper
+  identity and the W1/W3 seam remain open.
 
 ## 2026-12-09 (evening) - Explorer live-index hardening; the CI-only goals-file failure fixed
 

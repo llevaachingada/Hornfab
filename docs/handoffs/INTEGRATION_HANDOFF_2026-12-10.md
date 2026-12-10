@@ -143,6 +143,22 @@ Classes: **RB** release-blocking, **CP** critical path, **PR** parallel research
 | **WP6** | Two-way intake | Not started; coordinate WP7a | Atomic case.json; acceleration conversion; separate table; hand-checked case | **PR** |
 | **W3/W6** | Score ledger/DI views | See W3/W6 above | Preserve pinned generations and DI evidence dependencies | **CP** |
 
+### 2026-12-10 checkpoint status (supersedes the status cells above)
+
+| Item | Now (verified) | Evidence / commit |
+|---|---|---|
+| **Release candidate** | Canonical `d804e0b2` reverts the grid memory change; `0d1e30f6` docs; PR #85 CI + Docs **success**. `3c0e…` is current and accepted. | canonical `0d1e30f6` |
+| **W0-PARITY** | Parity tool extended to wrapper/nested parents, `--runs-root` and read-only `--inventory`; canonical inventory **1117** designs (195 top-level + 922 `beak_v1`; 871 `3ce85c…`, 14 `344c…`, 32 `3c0e…`, 200 `d6fb…`, 0 ambiguous); 5 tests pass. Native `--write-allowlist` remains gated. | build `779d0832`, evidence `rows_bb_replay_2026-12-10` |
+| **W0-NESTED** | Wrapper coverage exists; 200 `d6fb…` remain unproven. The accepted 100-row `iwar_beak_pm5` cohort is **not** encodable: both `3ce85c…` and `d6fb…` groups re-materialise to a different recorded design hash (`b0ef6e6d3ba3`/`24f2c40a1687` → `364907608d2`). Wrapper recipe/version identity fix required; do not force the cohort. | build `54bbd0b6`; Bayes evidence |
+| **W1** | `metrics/home_measurement.py` implemented: resolved Home policy, connected first crossings, raw support/gap checks, clipped log-frequency trapezoid mean/RMS/miss, typed statuses, equal-plane worst-RMS order; 72 focused tests (with W2 and the frozen beamwidth helper). Not wired. | build `2b4bfd25` |
+| **W2** | `search/fitness_transform.py` implemented: product admission/order and bounded search fitness separate; no objective version/default scale. Same 72 tests. | build `2b4bfd25` |
+| **W3** | `explorer/score_evidence.py` implemented: profile/artifact identity, tier selection, per-term support/admission, size correction once, native IDs, release validate/pin/rollback; 19 tests. Not wired; `SUPPORT_POLICY_REVISION` is a placeholder. | Explorer `16eac251`, docs `e413a4da` |
+| **WP7a** | Independent oracle vendored with source SHA; `--self-test`, mutation-rejection and support-admission tests pass (4). No production placement or gate wiring. | build `779d0832` |
+| **C** | Registration/identity fixed; package/dry-run still blocked by `_load_pool`; census negative as above. Provider pilot not qualified. | build `815d47c5`, `54bbd0b6` |
+| **Validation** | ADR-D2 gate verified (5 failed/13 passed in the no-ribs lane); ADR-D3 package tests 12 passed in BoTorch lane; targeted grid/v8/rolled/corridor 75 passed with only `capability_missing` failures. Native and a fully provisioned unified lane remain gated. | canonical `d804e0b2`, `0d1e30f6` |
+
+**Open seams:** W3's support-policy placeholder → W1 `HOME_POLICY_V1`/`measurement_profile_id`; WP7a fixture path vs plan path; connected vs outermost headline width; native nested parity; `d6fb…` wrapper identity; no production/DB/GUI wiring.
+
 ## 3. Recommended sequencing (critical path, not a new roadmap)
 
 **Critical product path:**

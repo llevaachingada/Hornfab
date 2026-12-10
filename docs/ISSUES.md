@@ -2,6 +2,9 @@
 
 ## 2026-12-10
 
+- CHECKPOINT: the consolidated ledger now records verified release-candidate (`0d1e30f6`), W0
+  nested parity tooling (`779d0832`), beak census negative (`54bbd0b6`), W1/W2 (`2b4bfd25`) and W3
+  (`16eac251`) status. Next: native nested parity/allowlist, W1/W3 seam, WP7a gate wiring.
 - DONE: W3 score-evidence identity bounded slice. `explorer/score_evidence.py` defines the
   versioned profile, artifact identity, tier selection, per-term support/admission, target-box
   correction once, retained native IDs and the release validate/pin/rollback contract; 19 tests
