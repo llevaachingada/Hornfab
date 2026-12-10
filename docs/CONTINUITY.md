@@ -18,9 +18,11 @@
   set 72 passed, 5 skipped; v4/v7 set 20 passed, 6 skipped; launchpad subset 16 passed.
 - **CI reconcile:** the first push (`c655b5fc`) failed only the two proposal-status assertions
   because the CI venv has the pinned `gpytorch`: the same real gate returns status `unavailable` /
-  `legal_pool_required` there, not `capability_missing`. The tests now accept either typed status
-  and assert its reason; no assertion was widened to accept a proposal. Re-checked locally
-  (engine-absent): 6 passed in 81.63 s.
+  `legal_pool_required` there, not `capability_missing`. The second push then hit
+  `flat_training_response` before the pool gate because every fixture row carried identical
+  synthetic cuts; the fixture now tilts each row's pattern (0.2 dB per row), and the same 6 tests
+  pass in an existing local venv with gpytorch 1.15.2 / botorch 0.18.1 (76.53 s) as well as in the
+  engine-less project venv (82.35 s). No assertion was widened to accept a proposal.
 - **Evidence:** [bayes_admission_2026-12-09](evidence/bayes_admission_2026-12-09/README.md).
 - **Still open:** package/dry run for every v11 size5 task (needs `bo/` closed-surface work); three
   eligible tasks remain unregistered (two `fav008_roll_v2_size5_*` without a size5 brief file, and

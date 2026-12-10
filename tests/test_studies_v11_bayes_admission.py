@@ -64,9 +64,18 @@ COHORT_ROWS = 100          # the owner's Bayes data minimum (launchpad.BAYES_MIN
 REPLAY_ROWS = 30           # >= the v11 selector's n_min (max(16, 2*(d+1))) for these spaces
 
 
-def _arrays_and_brief(config_path: Path):
+def _arrays_and_brief(config_path: Path, *, tilt_db: float = 0.0):
     brief = replay.brief_from_config(config_path)
     response = make_fake_response()
+    if tilt_db:
+        # A per-row pattern tilt: identical rows would make the training response exactly flat,
+        # which the real model refuses (flat_training_response) before the pool gate.  The tilt
+        # is a fixture device, not a claim about a horn.
+        response = dataclasses.replace(
+            response,
+            spl_h_db=response.spl_h_db + tilt_db * (response.h_angles_deg / 90.0),
+            spl_v_db=response.spl_v_db - 0.5 * tilt_db * (response.v_angles_deg / 90.0),
+        )
     metrics = compute_metrics(response, brief.target)
     arrays = replay._arrays_from_response(response)
     arrays.update({k: np.asarray(getattr(metrics, k)) for k in
@@ -86,7 +95,7 @@ def _write_dataset(dataset: Path, config_path: Path, *, rows: int, replay_rows: 
     """
     cfg = load_config(config_path)
     space = DesignSpace.from_config(cfg)
-    brief, arrays = _arrays_and_brief(config_path)
+    brief, base_arrays = _arrays_and_brief(config_path)
     n_keys = len(space.keys())
     designs = [space.denormalize(np.full(n_keys, 0.42 + 0.16 * (i / (replay_rows - 1))))
                for i in range(replay_rows)]
@@ -117,13 +126,14 @@ def _write_dataset(dataset: Path, config_path: Path, *, rows: int, replay_rows: 
             "params": design.params,
             "provenance": provenance,
             "solve": {"mode": "screen", "backend": cfg.solve.backend,
-                      "freqs_hz": [float(f) for f in arrays["freqs_hz"]]},
+                      "freqs_hz": [float(f) for f in base_arrays["freqs_hz"]]},
             "lib_shas": {"hornlab_beat_bem": "a", "hornlab_mesher": "m",
                          "hornlab_plots": "p", "hornlab_search": "s"},
         }
         lines.append(json.dumps(meta) + "\n")
         if replayable:
-            np.savez(dataset / "shard-0000" / f"rec-{i:04d}.npz", **arrays)
+            _, row_arrays = _arrays_and_brief(config_path, tilt_db=0.2 * i)
+            np.savez(dataset / "shard-0000" / f"rec-{i:04d}.npz", **row_arrays)
     dataset.mkdir(parents=True, exist_ok=True)
     (dataset / "shard-0000.jsonl").write_text("".join(lines), encoding="utf-8")
 

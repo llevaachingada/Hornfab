@@ -93,8 +93,10 @@ invocations.
 - Three further eligible tasks are not registered: two `fav008_roll_v2_size5_*` (no size5 brief file
   exists) and `favl_pm5_size` (its `osse_rollback` rows cannot be re-encoded by
   `bo.data.build_native_training_set` after a restart).
-- CI installs the pinned `gpytorch` and proved the engine-present branch: the same pool gate returns
-  `unavailable` / `legal_pool_required` there, not `capability_missing`. The tests accept both typed
-  statuses and assert the reason; the first CI run on `c655b5fc` failed only those two assertions.
-  Locally (engine-absent) the file is 6 passed in 81.63 s after the fix.
+- CI installs the pinned `gpytorch`; the first CI runs exposed two fixture/compatibility issues that
+  are now fixed: the real gate returns `unavailable` / `legal_pool_required` there (not
+  `capability_missing`), and identical fixture rows hit `flat_training_response` before the pool
+  gate. The fixture now tilts each row's synthetic pattern. Verified in an existing local venv with
+  gpytorch 1.15.2 / botorch 0.18.1: 6 passed in 76.53 s; engine-less project venv: 6 passed in
+  82.35 s. The final CI run on the fixed head is the remaining confirmation.
 - No real solve, no GPU, no dry-run launch; nothing here says Bayesian beats CMA.
