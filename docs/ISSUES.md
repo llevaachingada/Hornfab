@@ -2,6 +2,13 @@
 
 ## 2026-12-10
 
+- DONE: W3 score-evidence identity bounded slice. `explorer/score_evidence.py` defines the
+  versioned profile, artifact identity, tier selection, per-term support/admission, target-box
+  correction once, retained native IDs and the release validate/pin/rollback contract; 19 tests
+  pass. No DB/GUI wiring, no migration, no backfill.
+- OPEN: wire `build_profile`/`build_result` into the W3 score store and the existing live-index
+  migration; replace the `SUPPORT_POLICY_REVISION` placeholder with W1's frozen revision. Owner
+  approval for the schema migration is still required.
 - DONE: consolidated integration handoff and work ledger written at
   [INTEGRATION_HANDOFF_2026-12-10](handoffs/INTEGRATION_HANDOFF_2026-12-10.md); it reconciles the
   Dec 9 specialist work into existing W0-W10/WP7a/WP12/A-H/Explorer/C/R-SOLVER IDs and resolves the

@@ -1,5 +1,23 @@
 # CONTINUITY
 
+## 2026-12-10 - W3 score-evidence identity module (branch `explorer-live-2026-12-08`)
+
+- **Bounded W3 slice implemented.** New `hornlab_search/explorer/score_evidence.py` (995 lines) and
+  `tests/test_explorer_score_evidence.py` (19 tests). It defines the versioned score profile
+  (`score-profile-v1`, resolved v11 weights including nested CD terms, target, brief, envelope,
+  support/measurement policy revisions and a source-hashed scorer manifest), the artifact identity
+  (`content_digest` + immutable `response_sha256` + tier/design/grid/dims context), strict tier
+  selection, per-term evidence support and admission, target-box size correction exactly once,
+  retained native IDs, and the release validation/pin/rollback contract.
+- **Validation:** `19 passed in 0.75 s` (focused, project interpreter). No DB, archive, GUI,
+  production migration, GPU or native work.
+- **Not wired:** the live Explorer DB/index, the GUI, and C's study store do not consume the module
+  yet. `SUPPORT_POLICY_REVISION = "explorer-support-v1"` is a declared placeholder until W1's
+  `home_measurement.py` freezes the real revision.
+- **Next executable:** W1 support-policy revision, then wire `build_profile`/`build_result` into the
+  W3 score store and the existing live-index migration; do not publish or backfill before the
+  acceptance gates.
+
 ## 2026-12-10 - Consolidated integration handoff and release ledger (branch `explorer-live-2026-12-08`)
 
 - **Status:** docs-only. New `docs/handoffs/INTEGRATION_HANDOFF_2026-12-10.md` reconciles the
