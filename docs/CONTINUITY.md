@@ -1,5 +1,14 @@
 # CONTINUITY
 
+## 2026-12-09 - Successor handoff pointer (branch `build-lane-2026-12-08`)
+
+- **The finish/expand/harden plan is `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md`** on
+  `explorer-live-2026-12-08` (which merges first). The handback in this branch now starts with that
+  pointer; it keeps the per-package record of what shipped here (A, B, D, E, G).
+- **Still open in this lane:** C (Bayesian admission for v10/v11), F (data-safety inventory and
+  restore rehearsal), and the install workflow dispatch from the Actions UI. H steps 3-7 are in the
+  cleanup lane. Nothing new was built in this commit.
+
 ## 2026-12-09 - GUI freeze after a code change fixed (branch `build-lane-2026-12-08`)
 
 - **No request rebuilds seed shapes any more.** `gui/data.py::list_configs` gained `defer=True` (the

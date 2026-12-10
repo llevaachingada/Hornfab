@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- OPEN: C (Bayesian admission) and F (data safety) are not started; the finish plan is
+  `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` on `explorer-live-2026-12-08` until merged.
 - DONE (branch `build-lane-2026-12-08`): the GUI freeze after a code change - seed shapes are
   checked in one single-flight child; /api/status answers under 1 s while it runs; a crashed child
   is reported and retryable. Names still take 15-35 s cold HTTP because of the catalog build; a

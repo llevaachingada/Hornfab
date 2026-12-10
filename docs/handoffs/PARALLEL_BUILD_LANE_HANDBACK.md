@@ -1,5 +1,10 @@
 # Parallel build lane + Explorer handback (2026-12-08)
 
+> **Successor plan:** the finish/expand/harden work is carried by
+> `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` on `explorer-live-2026-12-08` (merges first).
+> It lists the remaining packages (C, F, H 3-7, the install-workflow dispatch) and the owner
+> decisions. This file records what each package shipped.
+
 Owner-approved worktrees and branches, one draft PR each, no merges. Every push updated
 `docs/CONTINUITY.md` and `docs/ISSUES.md` in the same commit. No GPU work was run for any of this;
 the overnight queue `audit_library_2026-12-08` held the GPU lock throughout.
