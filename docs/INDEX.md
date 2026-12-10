@@ -35,6 +35,8 @@
 
 [**Consolidated integration handoff 2026-12-10**](handoffs/INTEGRATION_HANDOFF_2026-12-10.md) - one work ledger for the Dec 9 specialist reconciliation: P0 generator parity/release block, D1-D4 validation, W1-W6 scoring, WP7a/WP12 system, optimizer/Bayesian, geometry/enclosure, R-SOLVER, data preservation; contradictions resolved; owner decisions and sequencing. **CURRENT**.
 
+[**Senior decision packet 2026-12-10**](handoffs/SENIOR_DECISION_PACKET_2026-12-10.md) - post-merge close-out handoff for independent verification: verified state, decision register D-01-D-12 with recommendations, external research and access levels, senior review checklist S-01-S-12, and the remaining-work skeleton. **CURRENT / DECISION-PENDING**.
+
 [Universal scoring + canonical comparison](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md) - 2026-12-02/03: senior adjudication over the Explorer archive (canonical J covers 2 of 6 families), [hardening protocol](handoffs/universal_scoring_2026-12-02/07_SENIOR_HARDENING_AND_PILOT_PROTOCOL.md) H01-H08, and the [Gate 3 pilot results](handoffs/universal_scoring_2026-12-02/08_PILOT_RESULTS.md) (2 m and 10 m comparison columns, ledger agreement, sensitivity). Experimental 2 m brief: `examples/briefs/cd_v11_2026-12-02/compare_2m_90x90_700_hf5500_v11cd.yaml`. **CURRENT**.
 
 [Explorer live index](evidence/explorer_live_2026-12-08/README.md) - 2026-12-09: derived SQLite index over every `runs/` design folder (`explorer/live.py`), state accounting with a reason per folder, one OS-locked writer, 20-point kill test, measured 12.5 s routine sweep / 2.9 s active sweep / 6.3 s view; brief identity from `config.yaml` (R8); live strip on the page. **CURRENT**.
