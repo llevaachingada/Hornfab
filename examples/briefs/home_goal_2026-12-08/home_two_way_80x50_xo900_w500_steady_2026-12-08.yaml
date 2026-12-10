@@ -1,0 +1,152 @@
+# 2026-12-08: the owner's home two-way goal (docs/evidence/home_goal_2026-12-08/README.md).
+# Supersedes the unregistered drafts proposed_home_two_way_steady.yaml and
+# proposed_home700_pm5.yaml. Decisions, sources and the below-knee rule:
+# docs/evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md.
+# Schema copied field for field from the parent
+# home_xo900_2026-11-20/room_landscape_80x50_900_hf1440_v11cd_open115_pm5const_size5_2026-11-25.yaml.
+name: home_two_way_80x50_xo900_w500_steady_2026-12-08
+description: '(objective v11) Owner goal 2026-12-08: each plane holds one constant angle;
+  that angle may sit anywhere in H 75-85 / V 45-55; H and V count equally; mouth at most
+  500 mm wide, height a policy trade (390 mm reference); V is free to widen below 1600 Hz
+  but may not narrow under 45 degrees. H is judged 900-8000 Hz, V 1600-8000 Hz. NEW
+  J/BO IDENTITY: constancy strict weight 2.0 tolerance 0.0625 (ratio 32 per plane: a
+  2.89 deg rms plane costs 2.67 J, 5 deg rms 8.0 J), cov_v_weight 1.0, V anchor 1600 Hz
+  (parent 1000), scored band 900-8000 Hz (parent 350), CD band 1600-8000 Hz (parent 900),
+  dislope/di_roughness weights 0 because the CD block owns DI (evidence:
+  docs/evidence/explorer_alignment_2026-12-08/11_scoring.txt lines 8-9). J is NOT
+  comparable to the parent, either 2026-12-08 draft, or canonical_j. SIZE: soft cost past
+  500 x 390 x 300 mm, (((max W/500, H/390, D/300) - 1) / 0.05)^2; 5 % over = +1.0 J, 10 %
+  = +4.0 J; candidate ceiling 1.30x = 650 x 507 x 390 mm under SIZE_POLICY. NEW J/BO
+  IDENTITY.'
+driver:
+  exit_angle_deg: 2.0
+  exit_radius_mm: 18.0
+envelope:
+  max_depth_mm: 300.0
+  max_mouth_h_mm: 390.0
+  max_mouth_w_mm: 500.0
+  enforce: false
+  max_utilization: 1.3
+  sanity_max_mm: 1200.0
+  soft_penalty:
+    weight: 1.0
+    tolerance: 0.05
+symmetry: hv
+source:
+  cap: auto
+target:
+  band_hi_hz: 8000.0
+  band_lo_hz: 900.0
+  coverage_h_deg: 80.0
+  coverage_profile:
+    h:
+    - hz: 900
+      max_deg: 85
+      min_deg: 75
+      preferred_deg: 80
+    - hz: 8000
+      max_deg: 85
+      min_deg: 75
+      preferred_deg: 80
+    interpolation: log_frequency
+    mode: corridor
+    v:
+    - hz: 1600
+      max_deg: 55
+      min_deg: 45
+      preferred_deg: 50
+    - hz: 8000
+      max_deg: 55
+      min_deg: 45
+      preferred_deg: 50
+  coverage_v_deg: 50.0
+  coverage_v_down_deg: null
+  coverage_v_up_deg: null
+  di_slope_target: 0.0
+  di_target_db: null
+  driver_exit_radius_mm: null
+  f0_hz: 900.0
+  f0_v_hz: 1600.0
+  loaded_hi_hz: 5600.0
+  z_min: 0.5
+weights:
+  cov_profile: 1.0
+  di_roughness: 0.0
+  dislope: 0.0
+  flat: 0.5
+  flat_cv: 0.5
+  load: 1.0
+  rip: 0.5
+grid:
+  verify_points_per_octave: 6
+  screen_extra_hz:
+  - 250
+  - 315
+  - 400
+  - 900
+  - 1200
+  - 1550
+  - 1600
+  - 2000
+  - 2573
+  - 3311
+  - 4260
+  - 5500
+  - 7000
+objective:
+  cov_below_f0: one_sided
+  cov_narrow_ratio: 2.0
+  cov_v_weight: 1.0
+  flat_band: scored
+  lfp_crossover_ratio: 1.6
+  lfp_re_z: 0.2
+  loaded_re_z: 0.5
+  tolerances:
+    cov_profile: 3.0
+    di_roughness: 1.0
+    dislope: 9.0
+    flat: 1.5
+    flat_cv: 1.5
+    load: 0.3
+    rip: 1.0
+  version: 11
+  ripple_region: preferred_edge
+  cd:
+    band_hz:
+    - 1600.0
+    - 8000.0
+    window_h_deg: 30.0
+    window_v_deg: 10.0
+    lw:
+      weight: 1.5
+      tolerance_db: 1.5
+    di_std:
+      weight: 0.75
+      tolerance_db: 1.0
+    nacc:
+      weight: 0.75
+      tolerance: 0.02
+    offaxis:
+      weight: 1.0
+      tolerance_db: 1.0
+      reference: band_mean
+      band_hz:
+      - 2500.0
+      - 8000.0
+      angles_h_deg:
+      - -40
+      - -30
+      - 30
+      - 40
+      angles_v_deg:
+      - -25
+      - -10
+      - 10
+      - 25
+    report:
+      omega: true
+      contour: false
+  constancy:
+    mode: strict
+    weight: 2.0
+    tolerance: 0.0625

@@ -13,6 +13,7 @@ import json
 import logging
 import mimetypes
 import os
+import sqlite3
 import threading
 import traceback
 import webbrowser
@@ -84,10 +85,24 @@ class App:
         self.analysis_dir = (Path(analysis_dir) if analysis_dir is not None
                              else self.runs / "analysis").resolve()
         self.jobs = JobManager(self.root, self.runs, system_root=self.system_store)
+        self._live_view = None
         # Horn Explorer: load the published snapshot in the background so the first Explorer visit
         # does not pay the load while competing with other startup requests. Read-only; a missing
         # snapshot is simply skipped (the page shows its own "build it" state).
         def _warm_explorer(root=self.root):
+            # The live index does not depend on a published generation: start it first so a
+            # checkout with live rows but no sealed snapshot still has a live view.
+            try:
+                from ..explorer import live as _EXLIVE
+                # Live index: one detached indexer process (below normal priority) keeps the
+                # derived database fresh; this process only reads it and materialises one view
+                # per revision.
+                if "PYTEST_CURRENT_TEST" not in os.environ:
+                    _EXLIVE.spawn_indexer(root)
+                self._live_view = _EXLIVE.LiveView(root).start()
+                self._live_view.refresh()
+            except Exception:  # noqa: BLE001 - warming is an optimisation, never a startup failure
+                pass
             try:
                 from ..explorer import query as _EXQ
                 _EXQ.load_snapshot(root)
@@ -363,13 +378,40 @@ class App:
         if head == "explorer":
             # Horn Explorer (read-only snapshot under runs/explorer; no solver import, no job).
             # A `gen` query parameter pins EVERY route to one published generation; there is no
-            # silent fallback to CURRENT when that generation is gone (404 instead).
+            # silent fallback to CURRENT when that generation is gone (404 instead). Without a pin
+            # the page reads the live index when it has a ready view, else the published generation.
             from ..explorer import query as EX
-            snap = EX.load_snapshot(self.root, generation=_q_str(q, "gen", "") or None)
+            from ..explorer import live as EXLIVE
+            pinned = _q_str(q, "gen", "") or None
+            if parts == ["explorer", "live"]:
+                if not EXLIVE.available(self.root):
+                    return {"available": False, "reason": "no live index yet",
+                            "indexer_running": False}
+                try:
+                    idx = EXLIVE.LiveIndex(self.root).open(writable=False)
+                except (sqlite3.Error, EXLIVE.LiveIndexError) as exc:
+                    # A crashed or half-written database must degrade to the published
+                    # generation, not blank the page: report it and let the indexer rebuild.
+                    return {"available": False, "reason": f"live index unreadable: {exc}",
+                            "indexer_running": False}
+                try:
+                    st = idx.status(since_revision=_q_int(q, "since", -1) if _q_str(q, "since", "") else None)
+                finally:
+                    idx.close()
+                st["available"] = True
+                st["view_revision"] = self._live_view.current()[1] if self._live_view else None
+                st["view_error"] = self._live_view.error() if self._live_view else None
+                return st
             if parts[:2] == ["explorer", "di"]:
                 # Design Intelligence: read-only diagnosis/evidence/lineage under the same pin.
+                # It always needs a published generation (a live row has no sealed cohort).
                 from ..design_intelligence import http as DIH
-                return DIH.get(self.root, snap, parts[2:], q)
+                return DIH.get(self.root, EX.load_snapshot(self.root, generation=pinned), parts[2:], q)
+            snap = None
+            if pinned is None and self._live_view is not None:
+                snap = self._live_view.current()[0]
+            if snap is None:
+                snap = EX.load_snapshot(self.root, generation=pinned)
             if parts == ["explorer", "meta"]:
                 return EX.meta(snap)
             if parts == ["explorer", "query"]:
