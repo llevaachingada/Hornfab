@@ -15,6 +15,11 @@
   code, no gate wiring yet.
 - **Tests:** W0 tooling **5 passed in 0.37 s**; WP7a harness **4 passed in 0.20 s**. No native,
   GPU, install, archive write, campaign edit or merge.
+- **C census (negative qualification):** `iwar_beak_pm5` has 300 compatible rows, but both the 100
+  `3ce85c…` and 200 `d6fb…` groups re-materialise to a different recorded design hash
+  (`b0ef6e6d3ba3`/`24f2c40a1687` → `364907608d2`). The accepted 100-row cohort is **not** usable;
+  an explicit selection cannot be qualified until the `beak_v1` wrapper recipe/version identity is
+  fixed. Do not force the cohort or replay stored J.
 - **Next executable:** on an idle queue with native authorization, run
   `python -B -m tools.geometry.rows_bb_replay_parity --write-allowlist` in the canonical checkout.
   It must prove the 195 top-level and 922 wrapper designs; `d6fb…` is added only if every design is

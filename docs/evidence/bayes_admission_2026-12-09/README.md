@@ -94,6 +94,33 @@ invocations.
   changed a fixed parameter with identical bounds and proved nothing.
 - Neither change is a new threshold, objective, or frozen-contract edit.
 
+## 2026-12-10 census qualification (the accepted 100-row cohort is not yet usable)
+
+The handoff asked whether an explicit selection of the accepted 100-row `iwar_beak_pm5` group is
+qualified. The answer is **no**:
+
+```text
+run 20261126T023830Z-screen-8991b8: 100 rows parent 3ce85c… (allow-listed),
+                                    200 rows parent d6fb8c… (never allow-listed),
+                                     18 rows with no parent digest (other exclusions)
+study_cohort.available = 300; selected group = the 200-row d6fb group; typed refusal.
+```
+
+Both digest groups fail the same way at strict intake: the saved recipe re-materialises to a
+different **design hash** than the recorded one. Examples:
+
+```text
+s0101:r0201 parent 3ce85c…  recorded b0ef6e6d3ba3 -> re-materialised 364907608d2
+s0106:r0317 parent d6fb…    recorded 24f2c40a1687 -> re-materialised 364907608d2
+```
+
+The same re-materialised hash across the two parent digests is the useful clue: the current
+`beak_v1` wrapper geometry is deterministic, but its historical `design_hash` identity is not
+reproduced by today's wrapper. This is a wrapper-identity/reconstruction gap, not a digest
+allow-list gap; adding `d6fb…` to the allow-list alone will not make the cohort encodable. Do not
+force the cohort, lower the 100-row threshold, or replay stored J without a ranked selection.
+Qualifying the 100-row group needs a wrapper-level recipe/version identity fix first.
+
 ## Still open
 
 - **Package and dry run for every v11 size5 task** stop at `_load_pool`: no registered BO closed

@@ -2,6 +2,12 @@
 
 ## 2026-12-10
 
+- OPEN (C): the accepted 100-row `iwar_beak_pm5` cohort is **not** usable yet. Both the 100
+  `3ce85c…` rows and the 200 `d6fb…` rows re-materialise to a different recorded design hash
+  (e.g. recorded `b0ef6e6d3ba3` / `24f2c40a1687` → `364907608d2`), so strict intake refuses both.
+  Adding `d6fb…` to the allow-list alone will not fix it; a wrapper (`beak_v1`) recipe/version
+  identity fix is required before an explicit 100-row selection can be qualified. Do not force the
+  cohort or replay stored J.
 - DONE: W0 nested parity tooling — `rows_bb_replay_parity` covers wrapper parents, accepts
   `--runs-root`, reports ambiguous multi-digest designs, and has a read-only `--inventory`.
   Canonical inventory: 1117 designs (195 top-level + 922 `beak_v1`); 871 `3ce85c…`, 14 `344c…`,
