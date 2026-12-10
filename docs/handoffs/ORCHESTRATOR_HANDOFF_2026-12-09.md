@@ -9,8 +9,8 @@ Read in this order, no more at first:
 
 1. `AGENTS.md` (rules, precedence, owner amendments).
 2. This file.
-3. [PARALLEL_BUILD_LANE_HANDBACK](PARALLEL_BUILD_LANE_HANDBACK.md) — per-package results,
-   commands, PR links (on `build-lane-2026-12-08`).
+3. `docs/handoffs/PARALLEL_BUILD_LANE_HANDBACK.md` (on `build-lane-2026-12-08`; the Explorer
+   branch does not carry it until merge) — per-package results, commands, PR links.
 4. `docs/evidence/home_goal_2026-12-08/README.md` — the owner's goal; it wins over older plans.
 5. The two plans: [EXPLORER_ALIGNMENT_PLAN_2026-12-08](../plan/EXPLORER_ALIGNMENT_PLAN_2026-12-08.md)
    and [PARALLEL_BUILD_LANE_PLAN_2026-12-08](../plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md). Treat
