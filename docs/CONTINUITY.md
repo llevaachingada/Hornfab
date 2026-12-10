@@ -1,5 +1,22 @@
 # CONTINUITY
 
+## 2026-12-09 - test-infra button-up: BOM, v8 diagnostic, cancel route, grid memory, interpreter decision
+
+- Closed the remaining December 2 infra items against the newer HEAD (`a0d75877`), not the stale handoff. Four focused lanes, CPU-only with the five thread caps while the GPU reseed night was live. No full suite was launched: the night holds the lane, so the last integrated run (`runs/junit/integrated_2026-12-02.xml`) plus focused coverage is the evidence; re-run the integrated suite before a merge claim.
+- **BOM (fixed):** `hornlab_search/search/evaluate.py` lost only its 3 BOM bytes (`old[3:] == new`), unblocking `git_gate` and the AST-based cache audit. **v8 diagnostic (fixed):** `oa_excess_raw` is no longer declared by v8 (v8 has no H12 knob; it was always `NAN_TERM_FILL`); v8 stays unregistered, v7 unchanged, and the weighted/no-load/default invariants are asserted. **Pin refusal (clarified, not relaxed):** the real-package error now names the offending library and the `[crosscheck]`/explicit-pins remedy; `_HEX40 or _HEX64` acceptance is unchanged.
+- **Solve-design cancel (wired):** `StudySolveDesignJobs.cancel()` was already ledger-only; the server now routes a bare `job_id` through `owns_job`, refuses an id present in both ledgers with 409, keeps CPU cancel (ownership + confirmed-child terminate) unchanged, and never signals a solve child. 32 focused tests pass.
+- **Grid memory (fixed):** `_cross_row_min_distance` is now blockwise and bit-identical; N=6664 temporary drops 1065.8 MB → 23.0 MB, sampled peak RSS 1799.7 MB → 69.5 MB, median wall 1.55 s → 0.85 s. 162 grid tests pass.
+- **QD portability:** `tests/test_rolled_family_workers.py` now uses the repo-standard `pytest.importorskip("ribs")` on the QD branches only; `bayes-venv` exits 0 with 5 skips, main `.venv` still runs them. The plain CMA branch remains ungated.
+- **Interpreter decision (owner action):** `ribs==0.12.0` dry-run inside `bayes-venv` is additive only (no numpy/scipy/torch change; numba 0.68 supports Python 3.12/NumPy 2.5). Recommended: `pip install ribs==0.12.0` in that venv, or a `.[bayes,qd,dev]` validation env. No dependency was installed in this pass. Full record: `docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`.
+- Note for provenance: `scalar_v8.py` is hashed into `bo.metrics.freeze_metric_policy` code identity, so **future** frozen policies get a new `code_sha256`; old payloads still self-verify and mixed cohorts refuse. No historical row was rewritten.
+
+## 2026-12-08 (night) - Home reseed after the running audit
+
+- **Status:** existing audit night remains active. A detached controller is waiting for its runner to finish. The reseed uses the 80 × 50° strict-constancy brief with equal H/V weight and a 2-inch sibling. See [reseed evidence](evidence/reseed_2026-12-08/README.md) and [current state](ACTIVE_STATE.md).
+- Audited 755 run folders. 644 configs had no active constancy. Replayed 85 of 98 selected Explorer responses completely under a matching driver brief.
+- Eight CMA configurations across six families passed policy and screen/verify mesh checks. The 21-job plan includes conditional TuRBO with 100 unique rows from one new CMA task, and finer-grid verification of the three best screen designs per family.
+- Reviewed rollover, mouth, RX/ATH throat and X-section research. Compatible, single-mechanism trials are staged in the [geometry follow-on](evidence/reseed_2026-12-08/GEOMETRY_FOLLOW_ON.md).
+
 ## 2026-12-08 (night) - Full-range horn + woofer library, optimizer audit, DI knob effects
 
 - **Running:** detached night `audit_library_2026-12-08`, started 19:37, about 13-14 h. 4x DI steps (done), 22 full-range

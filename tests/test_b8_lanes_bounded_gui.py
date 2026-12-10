@@ -149,6 +149,22 @@ def test_study_executor_adapter_has_no_host_cleanup_or_kill_paths():
     assert 'CREATE_NO_WINDOW' in text
 
 
+def test_solve_design_cancel_is_ledger_only_with_no_process_signal_path():
+    """The owner rule: a cancelled solve is a ledger transition, never a terminated child.
+
+    The verify child holds the GPU lane; the GUI must let it finish and release.  This pins
+    the cancellation method (and the lookup the server routes through) against acquiring any
+    signal/kill/cleanup path, and keeps the whole study-jobs module free of them.
+    """
+    import inspect
+    cancel_src = inspect.getsource(StudySolveDesignJobs.cancel)
+    assert [t for t in FORBIDDEN_HOST_SIGNALS if t in cancel_src] == []
+    owns_src = inspect.getsource(StudySolveDesignJobs.owns_job)
+    assert [t for t in FORBIDDEN_HOST_SIGNALS if t in owns_src] == []
+    text = (ROOT / 'hornlab_search/gui/study_jobs.py').read_text(encoding='utf-8')
+    assert [t for t in FORBIDDEN_CLEANUP if t in text] == []
+
+
 def _study_registry(tmp_path):
     """A real study registry with one measured physical observation for DESIGN."""
     service = StudyService(tmp_path / 'registry')

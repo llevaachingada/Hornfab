@@ -1,5 +1,25 @@
 # ISSUES
 
+## 2026-12-09 - test-infra button-up
+
+- CLOSED (BOM): `hornlab_search/search/evaluate.py` no longer carries a UTF-8 BOM; only the three BOM bytes changed. The stale 2026-12-02 OPEN line is resolved.
+- CLOSED (v8 diagnostic): `oa_excess_raw` is no longer in `V8_DIAGNOSTIC_KEYS`/`V8_ALL_KEYS`; v8 is unregistered and cannot measure H12. v7 is unchanged.
+- CLOSED (cancel route): the study cancel branch now routes `solve_design` by ledger ownership (`owns_job`), refuses an id present in both ledgers with 409, and never signals the solve child. CPU cancel is unchanged.
+- CLOSED (grid memory): `_cross_row_min_distance` is blockwise and bit-identical; 1.07 GB temporary and 1.80 GB sampled RSS become 23 MB and 70 MB.
+- CLOSED (QD portability): `test_rolled_family_workers.py` uses `pytest.importorskip("ribs")` on QD branches; bayes-only interpreters skip 5, main `.venv` runs them.
+- CLOSED (pin error): the real-package refusal names the library and the `[crosscheck]`/explicit-pins remedy; acceptance is unchanged.
+- CLOSED (OBJECTIVE_LEGEND): 9/10/11 entries are present at HEAD; the stale 2026-12-02 line needed no code change.
+- OPEN (owner, D1): choose single-interpreter provisioning (`pip install ribs==0.12.0` into `bayes-venv`, or a `.[bayes,qd,dev]` validation env) versus two complementary reported lanes. Dry-run evidence is additive only. No install was performed.
+- NOTE (provenance): editing `scalar_v8.py` changes `freeze_metric_policy` `code_sha256` for **future** freezes; old payloads self-verify, mixed cohorts refuse. No historical row changed.
+- NOTE (verification): the integrated full suite was not re-run while the GPU reseed night was live; run it before merging. Focused evidence for every changed path is recorded in the 2026-12-09 CONTINUITY entry.
+
+## 2026-12-08 - Home reseed
+
+- The GitHub open-issue list was empty at the checkpoint.
+- DONE: [archive inventory, replay, and GPU admission checks](evidence/reseed_2026-12-08/README.md).
+- OPEN: full offline suite is red in the standard project venv, mostly in optional Bayesian metric paths. A GUI corridor assertion also failed. Owners: BO/studies and GUI lanes. [Terminal output](evidence/reseed_2026-12-08/offline_full.log.gz).
+- OPEN: establish a 500 mm-or-narrower design at 75–85° H and 45–55° V with at most 3° RMS in each plane on the finer grid. Owner: reseed campaign. Plan: [reseed handoff](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md).
+
 ## 2026-12-08 (night)
 
 - DONE: 13 DI solves and the 4x follow-up; `SCREEN_ONLY` winner; manifest labels for v9-v11.

@@ -1,9 +1,12 @@
 # Code map
 
+[Planned Explorer score history](evidence/archive_rescore_audit_2026-12-08/SCORING_REVIEW.md#implementation-handoff) maps replay and size evidence to versioned Home measurements, persistent results and read-only queries.
+
 Design Intelligence release verification runs the real GUI dispatcher on private loopback ports. The [ship plan](plan/design_intelligence_2026-12-02/09_SHIP_PLAN_AND_AGENT_PROMPTS.md) maps route ownership, test commands and gates. The [candidate checkpoint](evidence/design_intelligence_2026-12-02/g3_workflow/README.md) links the replay drivers, artifacts and current deployment gap.
 
 Quick two-way (2026-12-08): `hornlab_search/system/quick_two_way.py` (model join), `gui/data_hw_quick.py` (`/api/hw/quick`), `gui/static/hw_quick.js`; knob-effect runner `tools/analysis/di_pair_runs.py`.
 Explorer home goal: `explorer/query.py::Snapshot._home_goal`, `_one_per_kind`; tests `tests/test_explorer_home_goal.py`.
+Home reseed campaign: [evidence and scripts](evidence/reseed_2026-12-08/README.md). `follow_on.py` takes fresh stock CMA output through the existing benchmark TuRBO arm, verifies the three top measured designs, and writes the family readout.
 Full-range horn + woofer GPU library: `tools/system/two_way_library.py`. Optimizer audit: `tools/analysis/optimizer_benchmark.py`, `tools/analysis/gp_calibration.py`; tests `tests/test_two_way_library.py`.
 
 Horn Explorer (2026-12-01, WP1): `hornlab_search/explorer/{build,query,__main__}.py` (read-only snapshot under `runs/explorer/`, validated queries, corridor, 2-D skyline), `gui/static/explorer.js` (`#/explorer`), `/api/explorer/{meta,query,obs}` in `gui/server.py`; tests `tests/test_explorer.py`. ADR: [HORN_EXPLORER_ADR_2026-12-01](plan/HORN_EXPLORER_ADR_2026-12-01.md).
@@ -478,3 +481,11 @@ bempp_cpu) â†’ `metrics` (beamwidth, ripple, DI, impedance) â†’ `objec
 
 - Horn + woofer correction tests (hermetic; no solver, mesher, GPU, Boundary Lab import or network): `tests/system/test_gui_hw_assembly.py` (pose/mesh allow-list, stage-plan join, per-case workflow ladder; rejects a hand-written pose identity), `tests/system/test_gui_hw_calibration.py` (catalogue admission by the case's own response, refusal, band narrowing), `tests/system/test_gui_hw_study.py` (bounded summary/detail/curve/Pareto views and the compare verdict), `tests/system/test_calibration_scenarios.py` (scenario labels survive `to_dict`/`from_dict` and `calibration_id`, `RAW` refuses a sum, installed-asset identity, deterministic relative-only sensitivity, byte-identical input arrays), `tests/system/test_crossover_metrics.py` (raw vs masked regression values, SIMULATED branch slopes, normalized directivity, sparse-window refusals, EQ cap visibility, null-detector sign/selection, byte-identical rerun).
 - Horn + woofer correction evidence (2026-12-01, additive; historic reports untouched): `docs/evidence/horn_woofer_correction_2026-12-01/API_lane_a.md` (calibration scenario vocabulary, `spl_policy`, installed-asset tokens), `API_lane_b.md` (`crossover_metrics_v2` keys, revision-file identity, v1 fallback), `LANE_C_GEOMETRY_AUDIT.md` (stage packets, candidate↔case joins, geometric centres/axes, independent piston benchmark, driver A/B confound, mesh-control evidence, one bounded next experiment). Interpretation and numerics: `docs/handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md`; remaining work: `docs/handoffs/HORN_WOOFER_REMAINING_2026-12-02.md`.
+
+## Test-infrastructure button-up (2026-12-09)
+
+- `hornlab_search/search/evaluate.py`: UTF-8 BOM removed (cache/audit and git gate); `_compute` producer coverage retained.
+- `hornlab_search/objective/scalar_v8.py`: v8 diagnostic block excludes `oa_excess_raw` (H12 is v7-only; v8 stays unregistered).
+- `hornlab_search/gui/study_jobs.py` / `server.py`: `SolveDesignJobs.owns_job` and the study-cancel router; solve cancel is ledger-only, CPU cancel keeps ownership + confirmed-child terminate.
+- `hornlab_search/design/generators/grid.py`: `_cross_row_min_distance` blockwise, bit-identical, bounded memory.
+- `tests/test_rolled_family_workers.py`: QD branches gated with `pytest.importorskip("ribs")`; plain CMA remains ungated.

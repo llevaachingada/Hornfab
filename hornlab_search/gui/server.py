@@ -268,6 +268,57 @@ class App:
                 self._study_solve_jobs_by_root[root] = bridge
             return bridge
 
+    def _cancel_study_job(self, service, study_id: str, body: dict):
+        """Route a cancel to the ledger that owns ``job_id`` -- never guess.
+
+        A ``kind`` hint (``solve_design`` or an analyze/propose/diagnose kind), when the
+        client sends one, is authoritative.  The pre-existing client body carries only
+        ``{job_id, idempotency_key}``, so without a hint the durable solve ledger is
+        consulted first: a ``solve_design`` job lives only there, which makes it
+        unambiguous.  Everything else stays a CPU job and keeps its registry ownership
+        validation and its confirmed queued/running child terminate.  An id present in
+        both ledgers is refused as a conflict rather than resolved by guesswork.
+        """
+        from .study_jobs import KINDS, SOLVE_DESIGN_KIND, StudyJobError
+        if not isinstance(body, dict):
+            raise StudyJobError("invalid_input", "invalid cancel request fields", 400)
+        job_id = body.get("job_id")
+        hint = body.get("kind")
+        if hint is not None and (not isinstance(hint, str)
+                                 or (hint != SOLVE_DESIGN_KIND and hint not in KINDS)):
+            raise StudyJobError("invalid_input", "unknown job kind in cancel request", 400)
+        solve = self._study_solve_jobs(service)
+        cancel_body = {"job_id": job_id, "idempotency_key": body.get("idempotency_key")}
+        if hint == SOLVE_DESIGN_KIND:
+            # Ledger-only: the verify child owns the GPU lane and is never signalled.
+            return solve.cancel(study_id, cancel_body)
+        if hint in KINDS:
+            return self._cancel_cpu_job(service, study_id, job_id, body)
+        if solve.owns_job(study_id, job_id):
+            if self._cpu_job_exists(service, study_id, job_id):
+                raise StudyJobError(
+                    "conflict", "job id is both a solve and a CPU job; refuse to guess", 409)
+            return solve.cancel(study_id, cancel_body)
+        return self._cancel_cpu_job(service, study_id, job_id, body)
+
+    def _cancel_cpu_job(self, service, study_id: str, job_id, body: dict):
+        # The registry validates ownership before our tracked child is touched.
+        result = self._study_cpu_bridge(service, reconcile=True).cancel(study_id, {
+            "job_id": job_id, "idempotency_key": body.get("idempotency_key")})
+        process = self._study_processes.get(job_id)
+        if process is not None and process.poll() is None:
+            process.terminate()
+        return result
+
+    @staticmethod
+    def _cpu_job_exists(service, study_id: str, job_id) -> bool:
+        from hornlab_search.studies.schema import NotFound
+        try:
+            service.get_cpu_job(study_id, job_id)
+            return True
+        except NotFound:
+            return False
+
     # GET routes return (status, json-able) ; raise FileNotFoundError / ValueError for 404 / 400
     def get(self, path: str, q: dict) -> object:
         """Single-flight wrapper: identical concurrent GETs share ONE computation.
@@ -960,14 +1011,9 @@ class App:
             if len(parts) == 3 and parts[2] == "launch":
                 return self._study_run_bridge(service).launch(parts[1], body)
             if len(parts) == 3 and parts[2] == "cancel":
-                if body.get("job_id"):
-                    # Validate ownership in the registry before touching our child process.
-                    result = self._study_cpu_bridge(service, reconcile=True).cancel(parts[1], {
-                        "job_id": body["job_id"], "idempotency_key": body.get("idempotency_key")})
-                    process = self._study_processes.get(body["job_id"])
-                    if process is not None and process.poll() is None:
-                        process.terminate()
-                    return result
+                if isinstance(body, dict) and body.get("job_id"):
+                    # Route by ledger ownership; solve_design is ledger-only (no kill).
+                    return self._cancel_study_job(service, parts[1], body)
                 return self._study_run_bridge(service).cancel(parts[1], body)
             if len(parts) == 3 and parts[2] == "jobs":
                 if isinstance(body, dict) and body.get("kind") == "solve_design":

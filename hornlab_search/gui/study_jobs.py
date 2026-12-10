@@ -832,6 +832,17 @@ class StudySolveDesignJobs:
         return settled[0]
 
     # ---- cancellation
+    def owns_job(self, study_id, job_id) -> bool:
+        """True when ``job_id`` is a solve job this ledger holds for ``study_id``.
+
+        The server routes a bare ``{job_id, idempotency_key}`` cancel (the pre-existing
+        client body) through this lookup instead of guessing: a ``solve_design`` job lives
+        only in this durable ledger, never in the CPU job registry.  A pure read -- it
+        creates nothing and validates nothing about the id shape.
+        """
+        job = (self._ledger().get("jobs") or {}).get(job_id)
+        return isinstance(job, dict) and job.get("study_id") == study_id
+
     def cancel(self, study_id, payload) -> dict:
         """Idempotently mark an owned solve job interrupted; never signals a process.
 

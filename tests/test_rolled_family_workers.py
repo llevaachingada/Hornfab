@@ -54,6 +54,10 @@ def test_execution_refuses_missing_or_changed_family_input(tmp_path, monkeypatch
 def test_search_evaluator_resolves_same_geometry_in_fresh_process(tmp_path, monkeypatch, algorithm,
                                                                     config_path):
     """Exercise both real search loops with a fake evaluator, without a GPU or mesher."""
+    if algorithm != "cma":
+        # Same environment gate as test_search_cma_me.py / test_search_qd_failure_isolation.py:
+        # the QD loops import ribs. The plain CMA case still runs without the optional [qd] extra.
+        pytest.importorskip("ribs", reason="ribs not installed")
     cfg = load_config(config_path)
     qd = {"descriptor_h": "mean_bw_h_deg", "descriptor_v": "mean_bw_v_deg",
           "bins_h": 4, "bins_v": 4}
@@ -185,6 +189,7 @@ def test_only_explicit_historical_surface_hashes_seed_exclusions_on_resume():
 
 
 def test_legacy_cma_mae_emitter_remains_unbounded(smoke_cfg, tmp_path, monkeypatch):
+    pytest.importorskip("ribs", reason="ribs not installed")
     import ribs.emitters
     from test_search_cma_me import knob_eval, qd_block, two_knob_cfg
 
