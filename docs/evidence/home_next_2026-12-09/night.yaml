@@ -1,0 +1,413 @@
+night: home_next_2026-12-09
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  refusal_max: 0.45
+  min_attempts: 50
+jobs:
+- id: pair_x_control
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/x_control.yaml
+  - --mode
+  - screen
+- id: pair_x_kv15
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/x_kv15.yaml
+  - --mode
+  - screen
+- id: pair_x_kv2
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/x_kv2.yaml
+  - --mode
+  - screen
+- id: pair_x_kv3
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/x_kv3.yaml
+  - --mode
+  - screen
+- id: pair_x_pinch
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/x_pinch.yaml
+  - --mode
+  - screen
+- id: pair_x_recovery
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/x_recovery.yaml
+  - --mode
+  - screen
+- id: pair_x_exit50
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/x_exit50.yaml
+  - --mode
+  - screen
+  - --cache-dir
+  - runs/nights/home_next_2026-12-09/exit50_cache
+  - --dataset-dir
+  - runs/nights/home_next_2026-12-09/exit50_dataset
+- id: pair_x_short
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/x_short.yaml
+  - --mode
+  - screen
+- id: pair_x_long
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/x_long.yaml
+  - --mode
+  - screen
+- id: pair_a_neutral
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/a_neutral.yaml
+  - --mode
+  - screen
+- id: pair_a_pinch
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/a_pinch.yaml
+  - --mode
+  - screen
+- id: pair_a_long
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/a_long.yaml
+  - --mode
+  - screen
+- id: pair_b_neutral
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/b_neutral.yaml
+  - --mode
+  - screen
+- id: pair_b_pinch
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/b_pinch.yaml
+  - --mode
+  - screen
+- id: pair_b_long
+  kind: command
+  timeout_s: 200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/home_next_2026-12-09/b_long.yaml
+  - --mode
+  - screen
+- id: installed_X_12in
+  kind: command
+  timeout_s: 1100
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-X
+  - 12in
+- id: installed_X_10in
+  kind: command
+  timeout_s: 1100
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-X
+  - 10in
+- id: installed_A_12in
+  kind: command
+  timeout_s: 1100
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-A
+  - 12in
+- id: installed_A_10in
+  kind: command
+  timeout_s: 1100
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-A
+  - 10in
+- id: installed_B_12in
+  kind: command
+  timeout_s: 1100
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-B
+  - 12in
+- id: installed_B_10in
+  kind: command
+  timeout_s: 1100
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/installed.py
+  - solve
+  - HOME-B
+  - 10in
+- id: cma_a
+  kind: search
+  config: examples/typologies/home_next_2026-12-09/a.yaml
+  budget: 185
+  mode: screen
+  timeout_s: 5600
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+- id: cma_b
+  kind: search
+  config: examples/typologies/home_next_2026-12-09/b.yaml
+  budget: 165
+  mode: screen
+  timeout_s: 5100
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+- id: cma_finish
+  kind: search
+  config: examples/typologies/home_next_2026-12-09/finish.yaml
+  budget: 105
+  mode: screen
+  timeout_s: 3900
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+- id: bo
+  kind: command
+  timeout_s: 3300
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/refine.py
+  - bo
+- id: verify_a
+  kind: command
+  timeout_s: 500
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/refine.py
+  - a
+- id: verify_b
+  kind: command
+  timeout_s: 500
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/refine.py
+  - b
+- id: verify_finish
+  kind: command
+  timeout_s: 500
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/refine.py
+  - finish
+- id: readout
+  kind: command
+  timeout_s: 90
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/home_next_2026-12-09/readout.py

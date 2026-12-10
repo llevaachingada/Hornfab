@@ -50,6 +50,7 @@ LIVE_ROOT_FILES = {
     "docs/TOOLS.md",
     "docs/index.html",
     "docs/.nojekyll",
+    "docs/architecture_rfc_waveguide_opt.md",
     "docs/plan/README.md",
 }
 

@@ -36,7 +36,7 @@ bayes = [
   "linear_operator==0.6.1",
   # BoTorch's fused qLogEHVI JIT kernel needs ninja on PATH (plus MSVC cl.exe inside a
   # Developer Command Prompt on Windows). Without it the pure-Python path is still correct,
-  # just ~3x slower; see docs/BAYESIAN_STUDIES_RUNBOOK.md "Fused qLogEHVI kernel".
+  # just ~3x slower; see docs/guides/BAYESIAN_STUDIES_RUNBOOK.md "Fused qLogEHVI kernel".
   "ninja>=1.11",
 ]
 # WP11b CMA-ME atlas. The PyPI distribution is `ribs` (`import ribs`); `pyribs` is an alias that

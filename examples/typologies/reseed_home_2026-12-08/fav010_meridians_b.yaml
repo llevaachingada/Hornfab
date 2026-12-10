@@ -1,0 +1,86 @@
+name: reseed_fav010_meridians_b
+family: FREEFORM
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+description: December 8 home reseed from stored design 29362ea758c4 in 20261126T115134Z-screen-2f0c92.
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_meridians_v1
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_aperture_scale: 0.868
+  g_diagonal_delta_deg: 1.23371897
+  g_sweep: 0.2461607089
+bounds:
+  g_aperture_scale:
+    lo: 0.79
+    hi: 1.03
+    search: true
+  g_diagonal_delta_deg:
+    lo: -5.5
+    hi: 6.0
+    search: true
+  g_sweep:
+    lo: -0.55
+    hi: 0.95
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 6.0
+  quadrants: '1'
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 100
+  budget_counts: valid
+  max_attempts: 230
+  sigma0: 0.1
+  seed: 120805
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop

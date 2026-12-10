@@ -1,0 +1,4 @@
+25/120 {'observations': 25, 'strict_home:complete': 20, 'historical_comparison:complete': 20, 'strict_home:unsupported_grid': 5, 'historical_comparison:unsupported_grid': 5}
+50/120 {'observations': 48, 'strict_home:complete': 42, 'historical_comparison:complete': 42, 'strict_home:unsupported_grid': 6, 'historical_comparison:unsupported_grid': 6, 'observation_error': 2}
+75/120 {'observations': 73, 'strict_home:complete': 66, 'historical_comparison:complete': 66, 'strict_home:unsupported_grid': 7, 'historical_comparison:unsupported_grid': 7, 'observation_error': 2}
+100/120 {'observations': 98, 'strict_home:complete': 86, 'historical_comparison:complete': 86, 'strict_home:unsupported_grid': 12, 'historical_comparison:unsupported_grid': 12, 'observation_error': 2}

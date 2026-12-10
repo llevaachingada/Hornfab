@@ -43,6 +43,18 @@ Read `CLAUDE.md` first, then `docs/CONTINUITY.md`. The plan in `docs/plan/` is t
   when diagnosing meshing/CAD/solve areas and before checkpoints or releases, and paste its counts
   next to the offline ones. Owner direction 2026-12-01 supersedes the 2026-11-13 "one fast lane"
   decision: this is a category separation; no assertion is weakened.
+- **Capability lanes (owner adjudication 2026-12-09).** A reduced-capability lane may skip an
+  absent optional dependency. A fully provisioned integrated validation lane must set
+  `HORNLAB_REQUIRE_CAPABILITIES=1`; missing `ribs`/BoTorch then FAILS the gate
+  (`tests/conftest.py::optional_capability`, pinned by `tests/test_capability_gate.py`). Verify the
+  interpreter first with `tools/agent/verify_validation_env.py`, and report the interpreter,
+  imported checkout, versions and thread caps with every suite result. Do not create a third
+  dependency architecture; the matrix is production `.venv` and the sanctioned `bayes-venv`.
+- **Generator replay identity.** `design/generators/grid.py` and its hashed siblings feed the
+  `rows_bb_v1` implementation digest. Do not edit them for performance or style without a fresh
+  `tools/geometry/rows_bb_replay_parity.py --write-allowlist` run on an idle queue. Never manually
+  whitelist a digest or bypass `_check_recipe`; the 2026-12-09 adjudication reverted a report-only
+  grid change that had orphaned 32 saved designs.
 - **Never** use `-n auto`, drop the thread caps, or run two full suites at once. Only one full
   suite runs machine-wide, regardless of how many agents are active.
 - GPU/mesher checkpoints are unchanged and stay out of both offline modes: `pytest -m "gpu"` runs

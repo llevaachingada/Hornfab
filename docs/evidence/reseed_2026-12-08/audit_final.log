@@ -1,0 +1,3 @@
+runs 755 valid_records 11801 home_covered 11721 home_coverage_gap 80 missing_size 0
+constancy {'no': 644, 'yes': 106, 'unknown': 5} no_ndjson 3 malformed 0
+output C:\Users\hunte\Hrns\hornlab-search\docs\evidence\reseed_2026-12-08\audit.csv

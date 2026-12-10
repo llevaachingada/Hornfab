@@ -218,3 +218,56 @@ def test_quarter_requires_at_least_13_phi_rows():
 def test_unknown_typology_propagates_generator_error():
     with pytest.raises(registry.GeneratorError, match="unknown typology"):
         G.grid_points(spec(profile_h={"type": "bogus"}), knobs(), BRIEF)
+
+
+# ------------------------------------------------ report-only cross-row metric (bounded memory)
+
+
+def _reference_cross_row_min_distance(grid: np.ndarray, min_station: int) -> float:
+    """The old full-broadcast implementation, kept as the bit-exactness oracle.
+
+    This is the exact code that allocated ``N x N x 3`` (~1.07 GB at N = 6664); it
+    is here only for small/medium oracle comparisons and one N ~ 6664 case.
+    """
+    g = np.asarray(grid, dtype=float)
+    if g.shape[0] < 2:
+        return math.inf
+    pts = g[:, min_station:, :].reshape(-1, 3)
+    rows = np.repeat(np.arange(g.shape[0]), g.shape[1] - min_station)
+    delta = pts[:, None, :] - pts[None, :, :]
+    dist = np.linalg.norm(delta, axis=-1)
+    cross = rows[:, None] != rows[None, :]
+    if not np.any(cross):
+        return math.inf
+    return float(np.min(dist[cross]))
+
+
+@pytest.mark.parametrize("seed", [0, 1, 2, 3])
+def test_cross_row_min_distance_is_bit_identical_to_old_broadcast(seed):
+    rng = np.random.default_rng(seed)
+    grid = rng.normal(scale=100.0, size=(7, 9, 3))
+    for min_station in (0, 1, 4):
+        assert G._cross_row_min_distance(grid, min_station) == \
+            _reference_cross_row_min_distance(grid, min_station)
+
+
+def test_cross_row_min_distance_handles_duplicate_points_exactly():
+    grid = np.zeros((4, 6, 3))
+    grid[1, :, 0] = 1.0                       # nearest different-row pair at exactly 1 mm
+    grid[2] = grid[0]                         # rows 0 and 2 are duplicates
+    grid[3, 2, :] = grid[0, 0, :]             # a cross-row coincident point (distance 0)
+    assert G._cross_row_min_distance(grid, 1) == 0.0
+    assert G._cross_row_min_distance(grid, 1) == \
+        _reference_cross_row_min_distance(grid, 1)
+
+
+def test_cross_row_min_distance_inf_semantics_are_preserved():
+    assert G._cross_row_min_distance(np.zeros((1, 6, 3)), 1) == math.inf
+    # min_station consumes every station -> no points, no cross pairs
+    assert G._cross_row_min_distance(np.zeros((3, 2, 3)), 2) == math.inf
+
+
+# The 6664-point blockwise case was removed with the 2026-12-09 revert: the accepted `3c0e...`
+# implementation is the full broadcast, and re-running it at N=6664 allocates ~1 GB. Any future
+# bounded-memory optimisation must be reintroduced only with a fresh replay-parity allowlist entry,
+# and it can carry its own large-N test at that point.

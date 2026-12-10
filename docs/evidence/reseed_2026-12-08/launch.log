@@ -1,0 +1,3 @@
+launched pid 39520 at 2026-12-08T22:04:09: powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\hunte\Hrns\hornlab-search\tools\night_queue\queue.ps1" -Nights reseed_home_2026-12-08 -WaitPid 23264 -WaitMatch audit_library -Log runs/nights/queue_reseed_home_2026-12-08.log
+2026-12-08T22:04:10 queue start (pid 39520): reseed_home_2026-12-08; cutoff ; wait pid 23264
+69541F39FCC0D1640A68BEC918F2F55106C454CA51DD9A109A4829C838EB0785

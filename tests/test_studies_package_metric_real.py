@@ -375,3 +375,67 @@ def test_dependency_pins_accept_archived_git_shas_and_refuse_unknown(tmp_path, m
         with pytest.raises(StudyError, match='dependency pin'):
             _prepare(git_stages, record, git_root, dependency_pins=pins,
                      idempotency_key='bad-' + mutation)
+
+
+def test_unpinnable_dependency_refusal_names_the_library_and_the_remedy(tmp_path):
+    """The refusal names the library that cannot be pinned and says how to fix it.
+
+    ``collect_lib_shas()`` returns ``'unknown'`` for a HornLab package that exposes no
+    ``direct_url.json`` git commit -- typically the optional ``hornlab_bempp_bem`` crosscheck
+    extra not installed.  The refusal must name that library and the remedy, and it must stay a
+    refusal: the pin is neither filtered out nor accepted.
+
+    The dependency-pin gate runs before any metric training artifact is read or fitted, so this
+    uses a real study plus a structurally valid approval record and needs no BoTorch fit (the
+    pinned ``.venv`` has no optional GP engine).
+    """
+    service, sid = _study(tmp_path)
+    record = {
+        'schema': METRIC_APPROVALS_SCHEMA,
+        'status': 'HELD_PENDING_PARENT_RELEASE',
+        'profile': 'metric-canary-8x2',
+        'task_identity': TASK_IDENTITY,
+        'artifact_sha256': 'c' * 64,
+        'screen_cap': 8,
+        'verify_cap': 2,
+        'refit_every': 4,
+        'lane': 'gpu',
+        'identity': dict(DEEP_TASK),
+    }
+    path = tmp_path / 'approvals' / 'canary.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(record), encoding='utf-8')
+    pins = {
+        'hornlab_mesher': '55da4f46d662d8dcd7a9f94a609eeea4009fcd62',
+        'hornlab_beat_bem': '38e5b1f8ca840ebf6351c54611a08fedb1a0750f',
+        'hornlab_bempp_bem': 'unknown',       # the optional crosscheck extra is absent
+        'hornlab_plots': '9e4a6d0dd2ccb6e735dd00233dccccb50d12ed44',
+    }
+
+    def attempt(dependency_pins, key):
+        return prepare_real_metric_package(
+            service, sid, approvals_record='approvals/canary.json',
+            budget_profile='metric-canary-8x2', lane='gpu', deadline=FUTURE_DEADLINE,
+            dependency_pins=dependency_pins, idempotency_key=key, approvals_root=tmp_path)
+
+    with pytest.raises(StudyError) as excinfo:
+        attempt(pins, 'bad')
+    message = str(excinfo.value)
+    assert 'hornlab_bempp_bem' in message          # the offending library is named
+    assert "'unknown'" in message                  # the offending value is quoted
+    assert 'crosscheck' in message                 # remedy 1: install the optional extra
+    assert 'dependency_pins' in message            # remedy 2: pass explicit valid pins
+    # Nothing was published and the same pin is still refused on a retry: the gate neither
+    # filters the bad pin out nor accepts it.
+    assert service.get_artifact_metadata(sid, package_mod.PACKAGE_KIND)['status'] == 'missing'
+    with pytest.raises(StudyError, match='hornlab_bempp_bem'):
+        attempt(pins, 'bad-again')
+    # The acceptance rule is unchanged: real digests pass the pin gate (the study has no metric
+    # training bindings, so the next, later check refuses it -- never the pin gate).
+    accepted_pins = (
+        dict(pins, hornlab_bempp_bem='8e6910602ece9abb2e9ce0db7a637f4bedf17f53'),
+        {key: hashlib.sha256(key.encode()).hexdigest() for key in pins})
+    for index, accepted in enumerate(accepted_pins):
+        with pytest.raises((StudyError, Unavailable)) as later:
+            attempt(accepted, f'accepted-{index}')
+        assert 'dependency pin' not in str(later.value)

@@ -1,0 +1,88 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# hornlab-search preflight
+
+### home_extension_roll
+
+`examples/typologies/home_extension_2026-12-09/roll.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_h_entry_frac, g_h_exit_frac, g_join_d_mm, g_join_h_mm, g_join_v_mm, g_rho_v_mm, g_v_angle_deg, g_v_entry_frac |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash 434327469e4e differs from prior best |
+| history | mean J 3.56019; mean hash cc2df68522be; sigma0 0.07; spread 0.149717; sources 1 |
+| sigma / hits | config 0.07; recommended 0.07; spread 0.149717; expected hits 51.50 (min 3) |
+| sampling | meshed (screen mesh + envelope); N=64; valid=64 refused=0; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 1; predicted valid evals 260; [none] |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### WARN / HARD
+
+No WARN/HARD findings.
+
+Result: ok.

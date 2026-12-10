@@ -44,4 +44,23 @@ def _install_fixtures() -> int:
     return installed
 
 
+def _assert_canonical_checkout() -> None:
+    """Every test run must import THIS checkout, not a sibling worktree or an installed copy.
+
+    The owner's 2026-12-09 validation rule: a report is only meaningful when the interpreter and
+    the imported package are the canonical tree. Fail loudly instead of silently testing another
+    checkout (``oc-wt``, a fork, or a non-editable install).
+    """
+    import hornlab_search
+
+    imported = Path(hornlab_search.__file__).resolve()
+    repo = _REPO.resolve()
+    if repo not in imported.parents:
+        raise RuntimeError(
+            f"hornlab_search was imported from {imported}, not the canonical checkout {repo}. "
+            "Run with the canonical checkout as cwd/PYTHONPATH, or install it editable there."
+        )
+
+
 _install_fixtures()
+_assert_canonical_checkout()

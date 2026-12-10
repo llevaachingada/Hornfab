@@ -6,11 +6,11 @@ Worker H, plan step 2 (`docs/plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md`). Noth
 
 | class | rows | MB | meaning |
 |---|---:|---:|---|
-| current | 165 | 750.5 | keep exactly where it is (live reader/contract/config/bulk tree) |
-| history | 552 | 72.4 | keep, but retire to docs/archive/2026-12 or repoint before removal |
-| remove | 435 | 7.9 | plan can delete once any reader is moved; tag pre-cleanup-2026-12-08 is the way back |
+| current | 165 | 756.0 | keep exactly where it is (live reader/contract/config/bulk tree) |
+| history | 558 | 72.7 | keep, but retire to docs/archive/2026-12 or repoint before removal |
+| remove | 437 | 7.9 | plan can delete once any reader is moved; tag pre-cleanup-2026-12-08 is the way back |
 
-Rows: 1152 (1125 file rows, 27 whole-directory rows). Tracked at build: 8896 files; candidate set 1125. Missing on disk: 0.
+Rows: 1160 (1133 file rows, 27 whole-directory rows). Tracked at build: 9066 files; candidate set 1133. Missing on disk: 0.
 
 Class rule: a file read by a test/tool/config/skill/workflow/hash manifest is never `remove`; documentation-only references make a scratch file `history`, not `remove`. Therefore **no doc, plan, handoff, queue spec, evidence file or config is classed `remove`** — the only removes are `scratch/` and root `scratch_*.json`. `remove-with-reader` rows are class `remove` and name the reader they must move with (plan step 6).
 
@@ -138,7 +138,7 @@ The empty search is the same query used for the whole inventory: `rg --json --hi
   - `scratch/fable_architecture/space_cards/proposals/rf__section_axial_home_smooth_v8/rf__section_axial_home_smooth_v8__space_v1.report.json`
   - `scratch/fable_architecture/space_cards/proposals/rf__section_axial_home_v7/rf__section_axial_home_v7__space_v1.report.json`
 
-255 removes have a non-unique stem (e.g. `results.json`/`results.md`, `links.json`/`links.md`, generic `.log`), so no stem token could be used; only their full path was searched. A bare-stem mention could not be attributed to one of these, so they remain unproven. Grouped by stem:
+257 removes have a non-unique stem (e.g. `results.json`/`results.md`, `links.json`/`links.md`, generic `.log`), so no stem token could be used; only their full path was searched. A bare-stem mention could not be attributed to one of these, so they remain unproven. Grouped by stem:
 
 - `20261114T015916Z-screen-db8e2f` (1): `scratch/fable_architecture/space_cards/20261114T015916Z-screen-db8e2f.md`
 - `20261114T220720Z-screen-88d19c` (1): `scratch/fable_architecture/space_cards/20261114T220720Z-screen-88d19c.md`
@@ -177,6 +177,7 @@ The empty search is the same query used for the whole inventory: `rg --json --hi
 - `generated_geometry` (2): `scratch/fable_architecture/.x4/generated_geometry.log`, `scratch/fable_architecture/.x4/generated_geometry.py`
 - `generated_geometry_extra` (2): `scratch/fable_architecture/.x4/generated_geometry_extra.log`, `scratch/fable_architecture/.x4/generated_geometry_extra.py`
 - `generated_geometry_fifth` (2): `scratch/fable_architecture/.x4/generated_geometry_fifth.log`, `scratch/fable_architecture/.x4/generated_geometry_fifth.py`
+- `geometry` (2): `scratch/fable_architecture/.x4/geometry.log`, `scratch/fable_architecture/.x4/geometry.py`
 - `geometry_fifth` (2): `scratch/fable_architecture/.x4/geometry_fifth.log`, `scratch/fable_architecture/.x4/geometry_fifth.py`
 - `head_error` (2): `scratch/fable_architecture/.a3/head_error.json`, `scratch/fable_architecture/.a3/head_error.log`
 - `hl__ath_core_petal_hvlaw_v7` (1): `scratch/fable_architecture/space_cards/hl__ath_core_petal_hvlaw_v7.md`
@@ -322,8 +323,8 @@ General caveat: a tool can build a path at run time from parts (`REPO / "scratch
 
 ## Judgement calls and assumptions
 
-1. A code/docstring **citation** of a doc or scratch path counts as a blocker (`current`), not as proof of a runtime read. This errs toward keeping files: it is why 25 plan files, 11 handoffs and 64 queue files are `current` rather than `history`.
-2. Citations from one scratch file to another count as documentation, so 261 fable-architecture files are `history`. They can be deleted as a cluster once the 12 `current` fable files are rehomed; deleting the cluster alone would orphan only scratch-internal links.
+1. A code/docstring **citation** of a doc or scratch path counts as a blocker (`current`), not as proof of a runtime read. This errs toward keeping files: it is why 25 plan files, 10 handoffs and 64 queue files are `current` rather than `history`.
+2. Citations from one scratch file to another count as documentation, so 259 fable-architecture files are `history`. They can be deleted as a cluster once the 12 `current` fable files are rehomed; deleting the cluster alone would orphan only scratch-internal links.
 3. Root `scratch_*.json` are `remove` even though one stale findability inventory mentions them: an inventory row is not a reader. They are the only non-`scratch/` removes.
 4. The four test readers named in the plan point at untracked local scratch and are `skipif`-guarded. The tracked fixture reader the plan missed is listed below and is the only `remove` that will break the suite if moved without its test.
 5. Queue files hashed by `docs/research/typologies/audit_2026-11-15/manifest.json` are `current` because the plan says anything in a hash manifest stays.
@@ -348,4 +349,4 @@ rg --json --hidden --no-ignore -F -f docs/evidence/repo_cleanup_2026-12-08/_buck
 
 The scan reads the working tree, which was clean apart from this output directory (`git status`: only `?? docs/evidence/repo_cleanup_2026-12-08/` and one ignored `tools/agent/__pycache__/`). It does not read untracked `runs/`, `dataset/`, `system_runs/` or `.venv`; those are off limits per the plan.
 
-Machine-readable detail: `references.json` (every reference, every row) and `INVENTORY.csv` (1152 rows).
+Machine-readable detail: `references.json` (every reference, every row) and `INVENTORY.csv` (1160 rows).

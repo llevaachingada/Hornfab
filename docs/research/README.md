@@ -83,8 +83,8 @@ Negative result:
 
 ## Solver, compute and test suite
 
-- [docs/research/TEST_SUITE_OPTIMIZATION_2026-11-13.md](TEST_SUITE_OPTIMIZATION_2026-11-13.md) — 2026-11-13 — 41 tests (1.1%) carry 57% of test time; target 18 min to 2-3 min with every test still running.
-- [docs/research/TEST_SUITE_EFFICIENCY_2026-11-12.md](TEST_SUITE_EFFICIENCY_2026-11-12.md) — 2026-11-12 — Tests are healthy; execution topology is wasteful, and fixing it is worth a 5-7x reduction.
+- [docs/research/TEST_SUITE_OPTIMIZATION_2026-11-13.md](TEST_SUITE_OPTIMIZATION_2026-11-13.md) — 2026-11-13 — 41 tests (1.1%) carry 57% of test time; target 18 min to 2-3 min with every test still running. **HISTORICAL/CLOSED 2026-12-09**: implemented/superseded; current policy in TEST_TARGETING + TEST_INFRA_OWNER_DECISIONS.
+- [docs/research/TEST_SUITE_EFFICIENCY_2026-11-12.md](TEST_SUITE_EFFICIENCY_2026-11-12.md) — 2026-11-12 — Tests are healthy; execution topology is wasteful, and fixing it is worth a 5-7x reduction. **HISTORICAL/CLOSED 2026-12-09**: implemented/superseded; current policy in TEST_TARGETING + TEST_INFRA_OWNER_DECISIONS.
 - [docs/research/MATRIX_FREE_GPU_GMRES_FMM_2026-10-29.md](MATRIX_FREE_GPU_GMRES_FMM_2026-10-29.md) — 2026-10-29 — At 5-6k dofs nothing is a 2x except quadrature order; port the existing order selector to CUDA before new solvers.
 - [docs/research/CPU_SECOND_LANE_HARDENING_2026-10-28.md](CPU_SECOND_LANE_HARDENING_2026-10-28.md) — 2026-10-28 — About 1.5-1.7x more searches per night; the risk is cleanup code, not the solver.
 

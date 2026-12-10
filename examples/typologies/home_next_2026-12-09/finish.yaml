@@ -1,0 +1,148 @@
+name: next_finish
+family: FREEFORM
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+description: Home strict continuation of 20261209T230747Z-screen-cc188d / f9f50032c50d.
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_dir_v2f
+    parent_id: FAV-010
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_angle_d_deg: 30.3831314506
+  g_angle_h_deg: 39.0299932436
+  g_angle_v_deg: 24.2102139869
+  g_apex_radius: 0.2820232949
+  g_apex_shift: 0.85
+  g_exponent: 6.9356460581
+  g_finish_start: 0.6501529572
+  g_h_setback_mm: 31.0778775155
+  g_height_mm: 360.4521944895
+  g_k: 2.4794610419
+  g_q: 3.0
+  g_roundover_mm: 0.0
+  g_tmax: 0.9669894771
+  g_v_projection_mm: 0.0
+  g_width_mm: 491.5693754497
+bounds:
+  g_angle_d_deg:
+    lo: 21
+    hi: 33
+    search: true
+  g_angle_h_deg:
+    lo: 35
+    hi: 46
+    search: true
+  g_angle_v_deg:
+    lo: 20
+    hi: 31
+    search: true
+  g_apex_radius:
+    lo: 0.2820232949
+    hi: 0.2820232949
+    search: false
+  g_apex_shift:
+    lo: 0.85
+    hi: 0.85
+    search: false
+  g_exponent:
+    lo: 6.9356460581
+    hi: 6.9356460581
+    search: false
+  g_finish_start:
+    lo: 0.59
+    hi: 0.735
+    search: true
+  g_h_setback_mm:
+    lo: 16
+    hi: 43
+    search: true
+  g_height_mm:
+    lo: 312
+    hi: 387
+    search: true
+  g_k:
+    lo: 2.4794610419
+    hi: 2.4794610419
+    search: false
+  g_q:
+    lo: 3.0
+    hi: 3.0
+    search: false
+  g_roundover_mm:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_tmax:
+    lo: 0.9669894771
+    hi: 0.9669894771
+    search: false
+  g_v_projection_mm:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_width_mm:
+    lo: 435
+    hi: 520
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 105
+  budget_counts: valid
+  max_attempts: 460
+  sigma0: 0.07
+  seed: 912102
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop

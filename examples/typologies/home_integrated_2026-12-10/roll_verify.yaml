@@ -1,0 +1,85 @@
+name: integrated_roll_verify
+family: FREEFORM
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+description: Verify FAV008 v2 screen diagnostic leader a6ea1d432463; same legal family,
+  source and EPW.
+generator:
+  n_phi: 73
+  n_s: 257
+  name: grid
+  rows:
+    type: fav008_roll_v2
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_h_entry_frac: 0.3017842493
+  g_h_exit_frac: 0.4545101394
+  g_join_d_mm: 230.0977086887
+  g_join_h_mm: 171.9800114493
+  g_join_v_mm: 264.672298883
+  g_rho_v_mm: 24.5274156903
+  g_v_angle_deg: 45.8894884385
+  g_v_entry_frac: 0.2594705799
+bounds:
+  g_h_entry_frac:
+    hi: 0.62
+    lo: 0.15
+    search: true
+  g_h_exit_frac:
+    hi: 0.62
+    lo: 0.18
+    search: true
+  g_join_d_mm:
+    hi: 270.0
+    lo: 230.0
+    search: true
+  g_join_h_mm:
+    hi: 215.0
+    lo: 165.0
+    search: true
+  g_join_v_mm:
+    hi: 282.0
+    lo: 245.0
+    search: true
+  g_rho_v_mm:
+    hi: 28.0
+    lo: 12.0
+    search: true
+  g_v_angle_deg:
+    hi: 60.0
+    lo: 40.0
+    search: true
+  g_v_entry_frac:
+    hi: 0.55
+    lo: 0.18
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 8900
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 7.0
+  quadrants: '1'
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  budget: 260
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  infeasible_penalty: resample_strict
+  max_attempts: 520
+  popsize: 10
+  seed: 120901
+  sigma0: 0.07
+  tolfun: 0.0
