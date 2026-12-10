@@ -1,5 +1,26 @@
 # ISSUES
 
+## 2026-12-10
+
+- DONE: W0 nested parity tooling — `rows_bb_replay_parity` covers wrapper parents, accepts
+  `--runs-root`, reports ambiguous multi-digest designs, and has a read-only `--inventory`.
+  Canonical inventory: 1117 designs (195 top-level + 922 `beak_v1`); 871 `3ce85c…`, 14 `344c…`,
+  32 `3c0e…`, 200 `d6fb…`. Tests 5 passed. Evidence:
+  [rows_bb_replay_2026-12-10](evidence/rows_bb_replay_2026-12-10/README.md).
+- OPEN (release-blocking): native nested parity has not run. `--write-allowlist` waits for an idle
+  queue and explicit native authorization; it may add `d6fb…` only if every design rebuilds
+  byte-identically. No manual allowlist edit.
+- OPEN: 200 `d6fb8c3a…` nested `beak_v1` parents remain unproven; 32 `3c0e…` are current after the
+  release revert. The 100-row accepted `iwar_beak_pm5` cohort is qualified only if an explicit
+  selection is implemented without weakening the group gate.
+- DONE: WP7a regression first slice — vendored oracle (source SHA `d8e6cffa…`) + 4 focused tests
+  (`--self-test`, mutation rejection, support-admission fixture). No production placement or gate
+  wiring yet.
+- OPEN: WP7a path/gate decision — the plan names `tests/system/oracles/placement_oracle_v1.py`;
+  the assignment used `tests/system/fixtures/placement/`. Alias or amend the plan at integration.
+- OPEN (owner): TEST-D1 `[qd]` provisioning remains uninstalled; parity/rollback evidence is
+  recorded.
+
 ## 2026-12-09
 
 - PARTIAL: C (Bayesian admission) — registration/identity gaps are closed and proven on two v11

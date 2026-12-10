@@ -1,5 +1,25 @@
 # CONTINUITY
 
+## 2026-12-10 - W0 nested parity tooling and WP7a oracle harness
+
+- **W0-PARITY (tooling complete, native run gated).** `tools/geometry/rows_bb_replay_parity.py`
+  now scans nested wrapper parents (`beak_v1`), collects every `rows_bb_v1` digest, reports
+  multi-digest designs as ambiguous, accepts `--runs-root`, and adds a read-only `--inventory`
+  path that never imports the mesher. Canonical inventory: **1117 designs** — 195 top-level
+  `rows_bb_v1` + 922 `beak_v1`; digests 871 `3ce85c…` + 14 `344c…` + 32 `3c0e…` + 200 `d6fb…`,
+  0 ambiguous. No digest was allow-listed and no provenance check was weakened.
+- **WP7a regression harness (first slice).** The delivered independent oracle is vendored at
+  `tests/system/fixtures/placement/hornfab_placement_regression_oracle.py` with its source path and
+  SHA-256; the body is byte-identical to `d8e6cffa…3863`. `tests/system/test_placement_oracle.py`
+  runs `--self-test` and a mutation-rejection case: **4 passed in 0.20 s**. No production placement
+  code, no gate wiring yet.
+- **Tests:** W0 tooling **5 passed in 0.37 s**; WP7a harness **4 passed in 0.20 s**. No native,
+  GPU, install, archive write, campaign edit or merge.
+- **Next executable:** on an idle queue with native authorization, run
+  `python -B -m tools.geometry.rows_bb_replay_parity --write-allowlist` in the canonical checkout.
+  It must prove the 195 top-level and 922 wrapper designs; `d6fb…` is added only if every design is
+  byte-identical. The `3c0e…` group is current after the release revert.
+
 ## 2026-12-09 (owner adjudication) - task identity keeps fixed values, links and the feasible space
 
 - **Owner decision 1 applied.** Starting coordinates of searched knobs and optimizer treatment are
