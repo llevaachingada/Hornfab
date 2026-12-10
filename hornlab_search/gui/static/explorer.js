@@ -5,6 +5,7 @@
 
 import { init3d, mirrorMesh } from "./view3d.js";
 import { diTabsHtml, mountDI, cancelDI, missingExplorerGeneration } from "./explorer_di.js";
+import { NS, chart, fixedRange, AXES, isobarMap, isobarLegendHtml, globePlot, wallSection, css } from "./charts.js";
 export * from "./explorer_di.js";
 
 const STYLE_ID = "explorer-style";
@@ -53,6 +54,16 @@ const CSS = `
 @media (max-width:900px){.ex-hp-top{grid-template-columns:1fr}}
 .ex-3d-big{height:clamp(320px,52vh,560px)!important}
 .ex-hp-isogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:8px}
+.ex-hp-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:6px}
+.ex-hp-fig{min-width:0}
+.ex-hp-fig h4{margin:.1em 0 .25em;font-size:.86rem;font-weight:600}
+.ex-hp-fig svg{width:100%;height:auto;display:block;min-height:140px}
+.ex-hp-fig p{margin:.2em 0 0}
+.ex-term{display:grid;grid-template-columns:8.2em minmax(40px,1fr) 4.2em;gap:8px;align-items:center;font-size:.8rem;margin:3px 0}
+.ex-term-name{color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-term-track{height:8px;border-radius:2px;background:var(--viz-canvas);overflow:hidden}
+.ex-term-track i{display:block;height:100%;background:var(--accent);opacity:.8}
+.ex-term-val{font-family:var(--f-mono);text-align:right}
 .ex-hp-params{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 14px;font-size:.82rem}
 #hp section.card{margin:10px 0}
 .ex-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0}
@@ -656,6 +667,75 @@ const saveTray = t => sessionStorage.setItem(TRAY_KEY, JSON.stringify([...t].sli
 
 let _gen = 0;
 
+function liveAgoText(iso) {
+  if (!iso) return "not scanned yet";
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return "not scanned yet";
+  const s = Math.max(0, Math.round((Date.now() - t) / 1000));
+  const rel = s < 90 ? `${s} s ago` : s < 5400 ? `${Math.round(s / 60)} min ago` : `${(s / 3600).toFixed(1)} h ago`;
+  return `up to date ${rel}`;
+}
+
+// Live index strip: every folder in exactly one state, with the count of horns found since the
+// revision the page is showing. Display only; it never changes a query or a ranking.
+export function liveStripHtml(s) {
+  if (!s) return "";
+  if (s.available === false) {
+    return `<p class="ex-help" id="ex-live-line" role="status">Live index not running (${esc(s.reason || "not built yet")}). Showing the last published generation.</p>`;
+  }
+  const c = s.counts || {};
+  const bad = Number(c.refused || 0) + Number(c.failed || 0);
+  const acc = `scorable ${c.scorable ?? "?"} · band-short ${c.band_short ?? "?"} · duplicate ${c.duplicate ?? "?"} · refused/failed ${bad} · pending ${c.pending ?? "?"} of ${s.folder_total ?? "?"} folders`;
+  const n = s.new_since_revision;
+  const newBit = (typeof n === "number" && n > 0)
+    ? ` · <b>${n}</b> new horn${n === 1 ? "" : "s"} — <a href="#" id="ex-live-show">show</a>` : "";
+  const lag = (typeof s.revision === "number" && typeof s.view_revision === "number") ? s.revision - s.view_revision : null;
+  const lagBit = (lag != null && lag > 0)
+    ? ` · this page is ${lag} revision${lag === 1 ? "" : "s"} behind — <a href="#" id="ex-live-show">refresh</a>` : "";
+  return `<p class="ex-help" id="ex-live-line" role="status" title="${esc(acc)}"><span class="muted">${esc(liveAgoText(s.last_scan_utc))}</span>${newBit}${lagBit} · live revision ${s.revision ?? "?"} · <span class="muted">${esc(acc)}</span></p>`;
+}
+
+// The accounting table: every state the index can hold, its folder count, and the recorded reasons
+// behind it. This is the plan's "every solve accounted for" table; the reasons are the recorder's
+// own messages, never re-worded here.
+export function liveAccountingHtml(s) {
+  if (!s || s.available === false || !s.counts) return "";
+  const order = ["scorable", "band_short", "duplicate", "pending", "refused", "failed", "no_metrics", "error"];
+  const label = {
+    scorable: "can be scored for the 700 Hz-8 kHz goal",
+    band_short: "stored grid does not cover the band",
+    duplicate: "copy of a solve already counted",
+    pending: "solve still running (no metrics.json)",
+    refused: "refused before a solve (shape, envelope, mesh size)",
+    failed: "solve or worker failure",
+    no_metrics: "no metrics stored, no failure recorded",
+    error: "could not be read",
+  };
+  const rows = order.filter(k => (s.counts[k] || 0) > 0).map(k => {
+    const reasons = Object.entries((s.reasons || {})[k] || {})
+      .sort((a, b) => b[1] - a[1]).slice(0, 3)
+      .map(([r, n]) => `${n} x ${esc(r.length > 140 ? r.slice(0, 137) + "..." : r)}`).join("<br>");
+    return `<tr><td style="white-space:nowrap"><b>${esc(k)}</b></td><td style="text-align:right">${s.counts[k]}</td>`
+      + `<td>${esc(label[k] || "")}</td><td class="muted">${reasons}</td></tr>`;
+  }).join("");
+  return `<details class="ex-live-acc" style="margin:2px 0 10px"><summary class="ex-help">every solve accounted for (${s.folder_total} design folders)</summary>`
+    + `<table class="ex-help" style="border-collapse:collapse;width:100%">`
+    + `<thead><tr><th style="text-align:left">state</th><th>folders</th><th style="text-align:left">meaning</th><th style="text-align:left">recorded reasons (top 3)</th></tr></thead>`
+    + `<tbody>${rows}</tbody></table>`
+    + `<p class="ex-help muted">Scanned ${esc(liveAgoText(s.last_scan_utc))}; a folder moves between states only when its stored evidence changes.</p></details>`;
+}
+
+async function mountLiveStrip(host, q) {
+  if (!host) return;
+  if (q.get("gen")) { host.innerHTML = ""; return; }        // a pinned generation is not live
+  try {
+    const s = await api("/api/explorer/live");
+    host.innerHTML = liveStripHtml(s) + liveAccountingHtml(s);
+    const a = host.querySelector("#ex-live-show");
+    if (a) a.addEventListener("click", ev => { ev.preventDefault(); location.reload(); });
+  } catch (e) { host.innerHTML = ""; }
+}
+
 export async function viewExplorer(root, query = "") {
   cancelDI();
   if (!document.getElementById(STYLE_ID)) {
@@ -669,6 +749,7 @@ export async function viewExplorer(root, query = "") {
   if (blank && !guide) for (const [k, v] of Object.entries(PRESETS[HOME_GOAL])) q.set(k, v);      // open on the main goal
   root.innerHTML = `<header><h2 style="margin:.2em 0">Horn Explorer</h2>
     <p class="muted" style="margin:0 0 10px">Find horns that were already solved — by any optimizer, study or manual run — by real size and measured coverage. Browsing never starts a solve.</p></header>
+    <div id="ex-live"></div>
     <div class="ex-grid"><div id="ex-left"><p class="muted">Loading…</p></div><div id="ex-right" aria-live="polite"></div></div>`;
   let meta;
   try { meta = await api("/api/explorer/meta" + (q.get("gen") ? "?gen=" + encodeURIComponent(q.get("gen")) : "")); }
@@ -678,6 +759,7 @@ export async function viewExplorer(root, query = "") {
     return;
   }
   const left = root.querySelector("#ex-left"), right = root.querySelector("#ex-right");
+  mountLiveStrip(root.querySelector("#ex-live"), q);
   left.innerHTML = `<p><a class="btn" href="#/explorer?view=guide">3 simple questions</a></p>` + formHtml(meta, q) + `<p class="ex-help">${meta.n_observations} observations · ${meta.n_proposals} study proposals · built ${esc(meta.built_utc)} · ${esc(meta.cohort)}</p>`;
   const go = p => { location.hash = "#/explorer" + (p.toString() ? "?" + p.toString() : ""); };
   const form = left.querySelector("#ex-form");
@@ -740,6 +822,7 @@ export async function viewExplorer(root, query = "") {
   };
   const render = () => {
     right.innerHTML = resultsHtml(r, meta, q, selKey, tray);
+    exMark("list-rendered");
     const page = d => { const p = new URLSearchParams(q); p.set("page", String(+r.page + d)); go(p); };
     const atlasForm=right.querySelector("#ex-atlas-form");
     let atlasSeq=0;
@@ -937,40 +1020,209 @@ function glanceHtml(o, c) {
   return `<ul style="margin:.3em 0 0 1.1em;padding:0;line-height:1.5">${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
 }
 
-// Isobar map: frequency across, angle up; rainbow 3 dB bands (red = on-axis level), thin, no halos.
-function isobarSvg(freqs, angles, polar, title) {
-  if (!freqs?.length || !angles?.length || !polar?.length) return "";
-  const W = 380, H = 220, L = 34, B = 22, T = 16, R = 6;
-  const lf = freqs.map(Math.log10), a = lf[0], b = lf[lf.length - 1];
-  const sx = v => L + (v - a) / ((b - a) || 1) * (W - L - R);
-  const amin = angles[0], amax = angles[angles.length - 1];
-  const sy = v => T + (amax - v) / ((amax - amin) || 1) * (H - B - T);
-  const edges = lf.map((v, i) => [i ? (lf[i - 1] + v) / 2 : v, i < lf.length - 1 ? (v + lf[i + 1]) / 2 : v]);
-  const color = v => {
-    if (v == null || !Number.isFinite(v)) return "var(--rule)";
-    const band = Math.min(9, Math.floor(-Math.min(v, 0) / 3));
-    return `hsl(${band * 26}, 85%, ${band >= 8 ? 30 : 50}%)`;
-  };
-  const da = Math.abs(angles[1] - angles[0]) / 2;
-  let cells = "";
-  for (let i = 0; i < freqs.length; i++) {
-    const x0 = sx(edges[i][0]), x1 = sx(edges[i][1]);
-    for (let j = 0; j < angles.length; j++) {
-      const y0 = sy(angles[j] + da), y1 = sy(angles[j] - da);
-      cells += `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${Math.max(0.5, x1 - x0).toFixed(1)}" height="${(y1 - y0 + 0.8).toFixed(1)}" fill="${color(polar[i][j])}"/>`;
-    }
-  }
-  const ticks = [500, 1000, 2000, 4000, 8000, 16000].filter(t => Math.log10(t) >= a && Math.log10(t) <= b)
-    .map(t => `<text x="${sx(Math.log10(t))}" y="${H - 6}" font-size="9" text-anchor="middle" fill="var(--label)">${t >= 1000 ? t / 1000 + "k" : t}</text>`).join("");
-  const yt = [-90, -45, 0, 45, 90].filter(v => v >= amin && v <= amax)
-    .map(v => `<text x="${L - 3}" y="${sy(v) + 3}" font-size="9" text-anchor="end" fill="var(--label)">${v}°</text><line x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--surface)" stroke-width=".4" opacity=".6"/>`).join("");
-  return `<figure style="margin:0"><svg class="ex-svg" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-label="${esc(title)} isobar map">
-    <text x="${L}" y="11" font-size="10" fill="var(--label)">${esc(title)}</text>${cells}${yt}${ticks}</svg></figure>`;
+// ── Horn-page charts ─────────────────────────────────────────────────────────────────────────────
+// The run page's own readers (charts.js) drive every figure, fed by ONE design payload per horn:
+// isobar maps first (this block), then the remaining charts when their section scrolls into view.
+const TERM_WORDS = { cov: "Coverage", rip: "Ripple", di: "Directivity", dislope: "DI slope",
+                     flat: "Flatness", load: "Loading", penalty: "Penalty" };
+
+function exMark(name) { try { performance.mark("explorer:" + name); } catch { /* no performance API */ } }
+
+function chartFail(svg, text) {
+  if (!svg) return;
+  const p = document.createElement("p");
+  p.className = "muted";
+  p.textContent = text;
+  svg.replaceWith(p);
 }
 
-function isobarLegend() {
-  const sw = [...Array(10)].map((_, k) => `<span style="display:inline-block;width:14px;height:10px;background:hsl(${k * 26},85%,${k >= 8 ? 30 : 50}%)"></span>`).join("");
-  return `<p class="ex-help">${sw} level relative to on-axis, 3 dB per colour: red 0 to −3 dB … blue below −24 dB. Stored frequencies only.</p>`;
+function stepTicks(lo, hi, step) {
+  const t = [];
+  for (let v = lo; v <= hi + 1e-9; v += step) t.push(+v.toFixed(4));
+  return t;
+}
+
+/** Directivity maps: rectangular isobars, half globe and (when a balloon is stored) full globe. */
+function mountHornMaps(host, dp, c) {
+  const hostEl = host.querySelector("#hp-iso");
+  const legEl = host.querySelector("#hp-iso-legend");
+  const capEl = host.querySelector("#hp-iso-cap");
+  if (!hostEl) return;
+  const freqs = dp.freqs || c?.freqs_hz || [];
+  const angles = dp.angles || [];
+  const H = dp.polar_h, V = dp.polar_v;
+  const has360 = Array.isArray(dp.polar_h360) && Array.isArray(dp.angles360) && dp.polar_h360.length > 1;
+  if (!freqs.length || !angles.length || (!H && !V)) {
+    hostEl.innerHTML = `<p class="muted">No stored polar cuts for this horn.</p>`;
+    return;
+  }
+  const anyOver = [H, V, dp.polar_h360, dp.polar_v360].some(rows => Array.isArray(rows) &&
+    rows.some(r => Array.isArray(r) && r.some(v => v != null && v > 1)));
+  if (legEl) legEl.innerHTML = isobarLegendHtml({ over: anyOver });
+
+  let view = "rect";
+  try { const v = localStorage.getItem("hl.exIsoView"); if (v === "globe" || v === "globe360") view = v; } catch { /* storage blocked */ }
+  if (view === "globe360" && !has360) view = "rect";
+  const btns = [...host.querySelectorAll("[data-isoview]")];
+
+  const draw = () => {
+    hostEl.classList.toggle("iso-globes", view !== "rect");
+    hostEl.innerHTML = "";
+    const specs = view === "globe360"
+      ? [["Horizontal · full globe", dp.polar_h360, dp.angles360], ["Vertical · full globe", dp.polar_v360, dp.angles360]]
+      : [["Horizontal", H, angles], ["Vertical", V, angles]];
+    for (const [title, rows, ang] of specs) {
+      if (!rows || !ang) continue;
+      const wrap = document.createElement("div");
+      wrap.className = "map";
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("class", "polar");
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", title + " isobar map");
+      wrap.appendChild(svg);
+      hostEl.appendChild(wrap);
+      if (view === "rect") isobarMap(svg, rows, ang, freqs, { title, H: 280, legend: false });
+      else globePlot(svg, rows, ang, freqs, { title, H: 320, legend: false });
+    }
+    if (capEl) {
+      const f0 = freqs[0], f1 = freqs[freqs.length - 1];
+      capEl.textContent = "Level relative to on-axis, in 3 dB colour bands; thin white lines every 3 dB and the " +
+        "heavier line is the −6 dB beamwidth edge. " + freqs.length + " frequencies were solved (" +
+        fmt(f0, 0) + " Hz to " + (f1 >= 1000 ? fmt(f1 / 1000, 1) + " kHz" : fmt(f1, 0) + " Hz") +
+        "); the map is interpolated between them, and angular interpolation cannot recover unsampled lobes.";
+    }
+    for (const b of btns) b.setAttribute("aria-pressed", String(b.dataset.isoview === view));
+  };
+
+  for (const b of btns) {
+    b.disabled = b.dataset.isoview === "globe360" && !has360;
+    if (b.disabled) b.title = "No stored full-sphere balloon for this horn";
+    b.onclick = () => {
+      if (b.disabled) return;
+      view = b.dataset.isoview;
+      try { localStorage.setItem("hl.exIsoView", view); } catch { /* storage blocked */ }
+      draw();
+    };
+  }
+  draw();
+}
+
+/** On-axis response: stored curve, mean removed, fixed dB range that only expands to fit the data. */
+function drawResponseChart(svg, dp) {
+  const f = dp.freqs || [], v = dp.on_axis || [];
+  if (!svg) return;
+  if (f.length < 2 || !v.some(Number.isFinite)) return chartFail(svg, "No on-axis response stored for this horn.");
+  const range = fixedRange(AXES.onAxis, v.filter(Number.isFinite));
+  chart(svg, {
+    xlog: true, xlim: [f[0], f[f.length - 1]], ylim: [range.lo, range.hi],
+    yticks: stepTicks(range.lo, range.hi, AXES.onAxis.major), xlabel: "Hz", ylabel: "dB",
+    refLines: [{ y: 0, label: "0 dB" }],
+    series: [{ pts: f.map((x, i) => [x, v[i] ?? null]), color: css("--best"), w: 2 }],
+    markers: true, ariaLabel: "On-axis response, mean removed, versus frequency",
+  });
+}
+
+/** Directivity index, with its source stated (full-sphere or a cuts estimate). */
+function drawDiChart(svg, dp) {
+  const f = dp.freqs || [], v = dp.di || [];
+  if (!svg) return;
+  if (f.length < 2 || !v.some(Number.isFinite)) return chartFail(svg, "No directivity index stored for this horn.");
+  const range = fixedRange(AXES.di, v.filter(Number.isFinite));
+  chart(svg, {
+    xlog: true, xlim: [f[0], f[f.length - 1]], ylim: [range.lo, range.hi],
+    yticks: stepTicks(range.lo, range.hi, AXES.di.major), xlabel: "Hz", ylabel: "dB",
+    series: [{ pts: f.map((x, i) => [x, v[i] ?? null]), color: css("--best"), w: 2 }],
+    markers: true, ariaLabel: "Directivity index versus frequency",
+  });
+  const cap = svg.closest(".ex-hp-fig")?.querySelector("[data-di-cap]");
+  if (cap) cap.textContent = dp.di_source === "balloon"
+    ? "Full-sphere DI at each solved frequency."
+    : "DI estimated from the stored cuts — not a full-sphere measurement; read the shape, not the absolute level.";
+}
+
+/** Throat impedance: resistance and reactance (−Im z), normalised to ρc like the run page. */
+function drawZChart(svg, dp) {
+  const f = dp.freqs || [], re = dp.z_re || [], im = dp.z_im || [];
+  if (!svg) return;
+  const react = im.map(x => x == null ? null : -x);
+  if (f.length < 2 || !re.some(Number.isFinite)) return chartFail(svg, "No throat impedance stored for this horn.");
+  const vals = [...re, ...react].filter(Number.isFinite);
+  const range = fixedRange(AXES.zrho, vals);
+  const lo = Math.min(range.lo, 0);
+  chart(svg, {
+    xlog: true, xlim: [f[0], f[f.length - 1]], ylim: [lo, range.hi],
+    yticks: stepTicks(lo, range.hi, AXES.zrho.major), xlabel: "Hz", ylabel: "× ρc",
+    refLines: [{ y: 1, label: "1 ρc" }, { y: 0.7, label: "0.7 ρc" }],
+    hlines: [{ y: 0, color: css("--label") }],
+    series: [
+      { pts: f.map((x, i) => [x, re[i] ?? null]), color: css("--best"), w: 2 },
+      { pts: f.map((x, i) => [x, react[i] ?? null]), color: css("--best"), w: 1.6, dash: true },
+    ],
+    markers: true, ariaLabel: "Throat impedance normalised to rho c",
+  });
+}
+
+function drawWallChart(svg, dp) {
+  if (!svg) return;
+  const prof = dp.profile;
+  if (!prof || (!prof.h?.length && !prof.v?.length)) return chartFail(svg, "No wall cross-section stored for this horn.");
+  wallSection(svg, [{ profile: prof, color: css("--best"), filled: true }], { H: 280, split: true });
+}
+
+/** Exact stored score terms (raw J units); other row values are kept behind a disclosure. */
+function drawTerms(hostEl, dp) {
+  if (!hostEl) return;
+  const terms = dp.row?.terms;
+  if (!terms || typeof terms !== "object") {
+    hostEl.innerHTML = `<p class="muted">No stored score terms for this horn (study packages do not carry the search row).</p>`;
+    return;
+  }
+  const skip = new Set(["total", "n_nan", "n_in_band", "di_estimated", "term_semantics"]);
+  const order = ["cov", "rip", "di", "dislope", "flat", "load", "penalty"];
+  const numeric = Object.keys(terms).filter(k => !skip.has(k) && Number.isFinite(+terms[k]));
+  const primary = order.filter(k => numeric.includes(k));
+  const other = numeric.filter(k => !order.includes(k));
+  if (!primary.length && !other.length) { hostEl.innerHTML = `<p class="muted">No numeric score terms for this horn.</p>`; return; }
+  const shown = primary.length ? primary : other;
+  const vmax = Math.max(...shown.map(k => Math.abs(+terms[k])), 1e-9);
+  const rows = shown.map(k => {
+    const v = +terms[k], pct = Math.max(1, Math.min(100, Math.abs(v) / vmax * 100));
+    return `<div class="ex-term"><span class="ex-term-name" title="${esc(k)}">${esc(TERM_WORDS[k] || k)}</span>` +
+      `<span class="ex-term-track"><i style="width:${pct.toFixed(1)}%"></i></span>` +
+      `<span class="ex-term-val">${fmt(v, 3)}</span></div>`;
+  }).join("");
+  const extras = primary.length && other.length
+    ? `<details style="margin-top:6px"><summary class="ex-help">${other.length} other stored row values (not necessarily scored terms)</summary>
+       <div class="tbl-wrap"><table class="compact"><tbody>${other.map(k => `<tr><td class="mono">${esc(k)}</td><td class="num">${fmt(+terms[k], 3)}</td></tr>`).join("")}</tbody></table></div></details>`
+    : "";
+  hostEl.innerHTML = rows + extras;
+}
+
+/** Draw the remaining charts only when their section is near the viewport (isobars come first). */
+function mountHornCharts(host, dp) {
+  const draw = {
+    axis: () => drawResponseChart(host.querySelector('[data-exchart="axis"] svg'), dp),
+    di: () => drawDiChart(host.querySelector('[data-exchart="di"] svg'), dp),
+    z: () => drawZChart(host.querySelector('[data-exchart="z"] svg'), dp),
+    wall: () => drawWallChart(host.querySelector('[data-exchart="wall"] svg'), dp),
+    terms: () => drawTerms(host.querySelector('[data-exchart="terms"] [data-terms]'), dp),
+  };
+  const figs = [...host.querySelectorAll("[data-exchart]")];
+  const used = new Set();
+  const run = el => {
+    const k = el.dataset.exchart;
+    if (used.has(k) || !draw[k]) return;
+    used.add(k);
+    try { draw[k](); } catch (e) {
+      el.insertAdjacentHTML("beforeend", `<p class="muted">Chart unavailable: ${esc(e.message)}</p>`);
+    }
+    exMark("chart-" + k);
+  };
+  if (!("IntersectionObserver" in window)) { figs.forEach(run); return; }
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
+  }, { rootMargin: "300px" });
+  figs.forEach(f => io.observe(f));
 }
 
 async function viewHorn(root, q) {
@@ -1011,10 +1263,42 @@ async function viewHorn(root, q) {
         <p class="ex-help ex-3d-note">Drag to orbit, scroll to zoom.</p></div>
       <section class="card"><h3 style="margin:.1em 0">At a glance</h3>${glanceHtml(o, c)}</section>
     </div>
+    <section class="card" id="hp-maps-card">
+      <div class="fig-head"><h3 style="margin:.1em 0">Directivity (isobars)</h3>
+        <div class="seg-toggle" role="group" aria-label="Directivity view">
+          <button type="button" data-isoview="rect" aria-pressed="true">Rectangular</button>
+          <button type="button" data-isoview="globe" aria-pressed="false">Globe</button>
+          <button type="button" data-isoview="globe360" aria-pressed="false">Full globe</button>
+        </div></div>
+      <div id="hp-iso-legend"></div>
+      <div id="hp-iso" class="maps iso-maps"><p class="muted">Loading polar maps…</p></div>
+      <p class="ex-help" id="hp-iso-cap"></p>
+    </section>
+    <section class="card" id="hp-fallback" hidden></section>
     <section class="card"><h3 style="margin:.1em 0">Coverage</h3>
       ${curveSvg(c, q, c?.main_lobe_h_deg ? [{freqs_hz: c.freqs_hz, bw_h_deg: c.main_lobe_h_deg, bw_v_deg: c.main_lobe_v_deg}] : [], "main-lobe width")}
-      <div id="hp-iso" class="ex-hp-iso"><p class="muted">Loading polar maps…</p></div></section>
-    <section class="card"><h3 style="margin:.1em 0">Directivity and loading</h3>${auxSvg(c) || `<p class="muted">Not derived for this horn.</p>`}</section>
+    </section>
+    <section class="card"><h3 style="margin:.1em 0">Directivity and loading</h3>
+      <p class="ex-help" style="margin:.1em 0 .4em">On-axis response, directivity index and throat impedance from the same stored solve.</p>
+      <div class="ex-hp-charts">
+        <div class="ex-hp-fig" data-exchart="axis"><h4>On-axis response (mean removed)</h4>
+          <svg class="ex-svg" role="img" aria-label="On-axis response versus frequency"></svg>
+          <p class="ex-help">Stored response, mean removed; markers at solved frequencies.</p></div>
+        <div class="ex-hp-fig" data-exchart="di"><h4>Directivity index</h4>
+          <svg class="ex-svg" role="img" aria-label="Directivity index versus frequency"></svg>
+          <p class="ex-help" data-di-cap>Stored DI at each solved frequency.</p></div>
+        <div class="ex-hp-fig" data-exchart="z"><h4>Throat impedance (× ρc)</h4>
+          <svg class="ex-svg" role="img" aria-label="Throat impedance versus frequency"></svg>
+          <p class="ex-help">Resistance near 1 = good loading; dashed = reactance (−Im z).</p></div>
+      </div>
+    </section>
+    <section class="card" data-exchart="wall"><h3 style="margin:.1em 0">Wall cross-section</h3>
+      <svg class="ex-svg" role="img" aria-label="Wall cross-section, horizontal and vertical cuts"></svg>
+      <p class="ex-help">Horizontal and vertical cuts through the solved mesh, same mm scale, throat at the bottom. Interior = sound bore.</p>
+    </section>
+    <section class="card" data-exchart="terms"><h3 style="margin:.1em 0">Score terms</h3><div data-terms><p class="muted">Loading…</p></div>
+      <p class="ex-help">Exact stored term values for this horn (J units; lower is better). Weights and the weighted breakdown stay on the run page.</p>
+    </section>
     <section class="card"><h3 style="margin:.1em 0">Shape parameters</h3><div id="hp-params"><p class="muted">Loading…</p></div></section>
     <section class="card"><h3 style="margin:.1em 0">Where it came from</h3><dl class="ex-kv">
       ${kv("Found by", esc(METHOD_WORDS(o.method)))}
@@ -1029,8 +1313,9 @@ async function viewHorn(root, q) {
     ${nextHtml(o, L)}
     <section class="card"><h3 style="margin:.1em 0">Open in the full analysis</h3>
       ${L.run_id ? `<p><a class="btn" href="${esc(L.run)}" title="every horn of that search, its history and verification">The search it came from →</a>
-        ${L.balloon ? `<a class="btn" href="${esc(L.balloon)}" title="full-sphere radiation of this horn">Balloon view of this horn →</a>` : ""}
+        ${L.balloon ? `<a class="btn" href="${esc(L.balloon)}" title="the stored full-sphere radiation of this horn in 3D">3D balloon of this horn →</a>` : ""}
         ${L.studies?.length ? L.studies.map(s => `<a class="btn" href="${esc(s.href)}">Study horns →</a>`).join(" ") : ""}</p>
+        ${L.balloon ? `<p class="ex-help">The balloon opens on click; nothing 3D is loaded here.</p>` : `<p class="ex-help">A 3D balloon is stored for search-run horns; this is a verify-tier re-check, so the run page's balloon shows the run's best design instead.</p>`}
         ${L.note ? `<p class="ex-help">${esc(L.note)}</p>` : ""}`
         : `<p class="muted">${esc(L.note || "No run page can show this horn.")}</p>`}
     </section>`;
@@ -1038,23 +1323,44 @@ async function viewHorn(root, q) {
   wireNext(host, o, L, q);
   mountDI(host, q, d, auxSvg);
   const iso = host.querySelector("#hp-iso"), par = host.querySelector("#hp-params");
+  const showFallback = () => {
+    const fb = host.querySelector("#hp-fallback"), a = auxSvg(c);
+    if (fb && a) { fb.hidden = false; fb.innerHTML = `<h3 style="margin:.1em 0">Directivity and loading</h3>${a}`; }
+  };
   if (!L.design_api) {
     iso.innerHTML = `<p class="muted">Polar maps need the run pages, which cannot address this folder.</p>`;
     par.innerHTML = `<p class="muted">Parameters need the run pages, which cannot address this folder.</p>`;
+    for (const fig of host.querySelectorAll("[data-exchart]"))
+      fig.insertAdjacentHTML("beforeend", `<p class="muted">Charts need the run pages, which cannot address this folder.</p>`);
+    showFallback();
     return;
   }
   try {
+    // One request feeds every chart on this page: the run page's own design payload.
     const dp = await api(L.design_api);
     if (!iso.isConnected) return;
-    const fq = dp.freqs || c?.freqs_hz;
-    iso.innerHTML = `<div class="ex-hp-isogrid">${isobarSvg(fq, dp.angles, dp.polar_h, "Horizontal")}${isobarSvg(fq, dp.angles, dp.polar_v, "Vertical")}</div>${isobarLegend()}`;
+    mountHornMaps(host, dp, c);
+    exMark("hp-isobars");
     const p = dp.params || {};
     const keys = Object.keys(p).sort();
-    par.innerHTML = keys.length ? `<div class="ex-hp-params">${keys.map(k => `<div><span class="muted">${esc(k)}</span> <b>${typeof p[k] === "number" ? fmt(p[k], Math.abs(p[k]) >= 100 ? 1 : 3) : esc(JSON.stringify(p[k]))}</b></div>`).join("")}</div>
+    par.innerHTML = keys.length ? `<div class="ex-hp-params">${keys.map(k => {
+      const val = p[k];
+      const txt = typeof val === "number" ? fmt(val, Math.abs(val) >= 100 ? 1 : 3)
+        : typeof val === "string" ? esc(val)
+        : typeof val === "boolean" ? String(val)
+        : Array.isArray(val) ? `${val.length} values`
+        : val && typeof val === "object" ? `${Object.keys(val).length} keys`
+        : esc(JSON.stringify(val));
+      const tip = val && typeof val === "object" ? ` title="${esc(JSON.stringify(val).slice(0, 300))}"` : "";
+      return `<div${tip}><span class="muted">${esc(k)}</span> <b>${txt}</b></div>`;
+    }).join("")}</div>
       <p class="ex-help">The generator's own parameter values for this exact horn (${esc(o.family || "")}${dp.profile?.kind ? ", " + esc(dp.profile.kind) + " profile" : ""}).</p>` : `<p class="muted">No parameters recorded.</p>`;
+    exMark("hp-params");
+    mountHornCharts(host, dp);
   } catch (e) {
     if (iso.isConnected) iso.innerHTML = `<p class="muted">Polar maps unavailable: ${esc(e.message)}</p>`;
     if (par.isConnected) par.innerHTML = `<p class="muted">Parameters unavailable: ${esc(e.message)}</p>`;
+    showFallback();
   }
 }
 
@@ -1315,60 +1621,414 @@ function cardsHtml(r, q, tray) {
       </div></article>`).join("")}</div>`;
 }
 
-// Static horn picture on a 2D canvas: painter's algorithm, lambert shading, 3/4 view. No WebGL, so
-// dozens of cards cost nothing beyond the (small, decimated) mesh fetch.
-function paintHorn(canvas, m) {
+// ── Card pictures ────────────────────────────────────────────────────────────────────────────────
+// A small software rasteriser, no WebGL: z-buffer, smooth normals split at 40° creases, two-sided
+// shading and a depth cue that keeps the mouth bright and the throat dark. Rendered at 1.5× the CSS
+// box and cached, so each card costs one mesh request and one paint; wireCards() paints only cards
+// near the viewport and reuses the mesh payload if the same horn is shown again.
+const THUMB_W = 420, THUMB_H = 263;
+const THUMB_CACHE_MAX = 300;
+const _thumbCache = new Map();      // "gen|key" -> offscreen canvas
+const _meshCache = new Map();       // "gen|key" -> /api/explorer/mesh payload
+const _thumbPerf = { count: 0, totalMs: 0, maxMs: 0, lastMs: 0, hits: 0 };
+if (typeof window !== "undefined") window.__explorerThumbPerf = _thumbPerf;
+
+function thumbCachePut(key, canvas) {  if (!key) return;
+  if (_thumbCache.size >= THUMB_CACHE_MAX) _thumbCache.delete(_thumbCache.keys().next().value);
+  const copy = document.createElement("canvas");
+  copy.width = canvas.width; copy.height = canvas.height;
+  copy.getContext("2d").drawImage(canvas, 0, 0);
+  _thumbCache.set(key, copy);
+}
+
+let _thumbScratch = null;
+function thumbScratch(W, H, ctx) {
+  if (!_thumbScratch || _thumbScratch.W !== W || _thumbScratch.H !== H) {
+    _thumbScratch = {
+      W, H,
+      zbufO: new Float32Array(W * H),
+      zbufI: new Float32Array(W * H),
+      cls: new Uint8Array(W * H),
+      img: ctx.createImageData(W, H),
+    };
+  }
+  const s = _thumbScratch;
+  s.zbufO.fill(-Infinity); s.zbufI.fill(-Infinity); s.cls.fill(0); s.img.data.fill(0);
+  return s;
+}
+
+// Geometry scratch, reused across every card: allocating these per card produced a GC pause that
+// showed up as an occasional 40-80 ms card. Sized well above the preview cap (6000 tris/quarter).
+const MAXT = 30000, MAXV = 32000;
+const _geom = {
+  P: new Float32Array(MAXV * 3), D: new Float32Array(MAXV),
+  fn: new Float32Array(MAXT * 3), cn: new Float32Array(MAXT * 9),
+  vdeg: new Int32Array(MAXV + 2), voff: new Int32Array(MAXV), vadj: new Int32Array(MAXT * 3),
+  fdeg: new Int32Array(MAXT + 2), foff: new Int32Array(MAXT), fadj: new Int32Array(MAXT * 3),
+  oriented: new Uint8Array(MAXT), queue: new Int32Array(MAXT), members: new Int32Array(MAXT),
+  innerFace: new Uint8Array(MAXT),
+  pairKey: new Float64Array(MAXT), pairA: new Int32Array(MAXT), pairB: new Int32Array(MAXT),
+  edgeFirst: new Map(), pairedKey: new Set(),
+};
+function geomScratch(nt, nv) {
+  if (nt > MAXT || nv > MAXV) return null;
+  const g = _geom;
+  g.vdeg.fill(0, 0, nv + 1);
+  g.fdeg.fill(0, 0, nt + 1);
+  g.oriented.fill(0, 0, nt);
+  g.innerFace.fill(0, 0, nt);
+  g.edgeFirst.clear(); g.pairedKey.clear();
+  return g;
+}
+
+// One tiny synthetic mesh warms the rasteriser's code paths, so the first real card does not pay the
+// interpreter/JIT cost (that first-call spike is what pushed a card over budget).
+let _thumbWarm = false;
+function warmThumbs() {
+  if (_thumbWarm) return;
+  _thumbWarm = true;
+  try {
+    const c = document.createElement("canvas");
+    if (!c.getContext("2d")) return;
+    const NU = 28, NV = 18, verts = [], tris = [];
+    for (let j = 0; j <= NV; j++) {
+      const th = Math.PI * j / NV, st = Math.sin(th), ct = Math.cos(th);
+      for (let i = 0; i <= NU; i++) {
+        const ph = 2 * Math.PI * i / NU;
+        verts.push(0.5 * st * Math.cos(ph), 0.5 * ct, 0.5 * st * Math.sin(ph));
+      }
+    }
+    for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) {
+      const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1;
+      tris.push(a, b, d, a, d, c);
+    }
+    paintHorn(c, { verts, tris, quadrants: "1234" }, null);
+  } catch { /* a thumbnail must never break the page */ }
+}
+
+export function paintHorn(canvas, m, cacheKey) {
+  const t0 = (typeof performance !== "undefined" ? performance.now() : Date.now());
   const ctx = canvas.getContext("2d");
-  const {verts, tris} = mirrorMesh(m.verts || [], m.tris || [], m.quadrants);
-  const n = verts.length / 3;
-  if (!n) return false;
-  const yaw = -0.6, pitch = 0.38, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const P = new Float32Array(n * 3);
-  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  if (!ctx) return false;
+  const cached = cacheKey ? _thumbCache.get(cacheKey) : null;
+  if (cached) {
+    if (canvas.width !== cached.width || canvas.height !== cached.height) {
+      canvas.width = cached.width; canvas.height = cached.height;
+    }
+    ctx.drawImage(cached, 0, 0);
+    _thumbPerf.hits += 1; _thumbPerf.lastMs = 0;
+    canvas.dataset.ms = "cached";
+    return true;
+  }
+  const { verts, tris } = mirrorMesh(m.verts || [], m.tris || [], m.quadrants);
+  const n = verts.length / 3, nt = Math.floor(tris.length / 3);
+  if (!n || !nt) return false;
+  const G = geomScratch(nt, n);
+  if (!G) return false;
+
+  // Camera basis: a 3/4 view from the mouth side (+z) so the bore, the lip and the throat read
+  // clearly. right/up/forward are orthonormal; depth grows toward the camera.
+  const yaw = 0.62, pitch = 0.34;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const rX = cy, rZ = -sy;                        // right
+  const uX = -sy * sp, uY = cp, uZ = -cy * sp;    // up
+  const fX = sy * cp, fY = sp, fZ = cy * cp;      // toward the camera
+  const P = G.P, D = G.D;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0m = Infinity, z1m = -Infinity;
   for (let i = 0; i < n; i++) {
-    const x = verts[3 * i], y = verts[3 * i + 1], z = verts[3 * i + 2];
-    const xr = cy * x + sy * z, zr = -sy * x + cy * z;
-    const yr = cp * y - sp * zr, zz = sp * y + cp * zr;
-    P[3 * i] = xr; P[3 * i + 1] = yr; P[3 * i + 2] = zz;
-    if (xr < x0) x0 = xr; if (xr > x1) x1 = xr; if (yr < y0) y0 = yr; if (yr > y1) y1 = yr;
+    const vx = verts[3 * i], vy = verts[3 * i + 1], vz = verts[3 * i + 2];
+    if (vz < z0m) z0m = vz; if (vz > z1m) z1m = vz;
+    const X = rX * vx + rZ * vz;
+    const Y = uX * vx + uY * vy + uZ * vz;
+    P[3 * i] = X;
+    P[3 * i + 1] = Y;
+    P[3 * i + 2] = fX * vx + fY * vy + fZ * vz;    // view depth, larger = nearer
+    if (X < x0) x0 = X; if (X > x1) x1 = X;
+    if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
   }
-  const W = canvas.width, H = canvas.height, s = 0.9 * Math.min(W / ((x1 - x0) || 1), H / ((y1 - y0) || 1));
-  const ox = W / 2 - s * (x0 + x1) / 2, oy = H / 2 + s * (y0 + y1) / 2;
-  const nt = tris.length / 3, order = new Array(nt), depth = new Float32Array(nt);
+  const dzSpan = (z1m - z0m) || 1;
+  for (let i = 0; i < n; i++) D[i] = (verts[3 * i + 2] - z0m) / dzSpan;
+
+  // Face normals, then per-corner normals: neighbouring faces are averaged only when they sit within
+  // 40° of this face, so the mouth lip and the outer shell stay crisp while the bore reads smooth.
+  // The stored mesh does not guarantee a consistent winding, so first make each connected surface
+  // locally consistent (BFS across shared edges), then split at real creases.
+  const fn = G.fn;
   for (let t = 0; t < nt; t++) {
-    order[t] = t;
-    depth[t] = P[3 * tris[3 * t] + 2] + P[3 * tris[3 * t + 1] + 2] + P[3 * tris[3 * t + 2] + 2];
-  }
-  order.sort((a, b) => depth[a] - depth[b]);
-  ctx.clearRect(0, 0, W, H);
-  const L = [0.35, 0.55, 0.76];
-  for (const t of order) {
     const a = 3 * tris[3 * t], b = 3 * tris[3 * t + 1], c = 3 * tris[3 * t + 2];
     const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2];
-    const vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
-    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-    const nl = Math.hypot(nx, ny, nz) || 1;
-    const lam = Math.abs((nx * L[0] + ny * L[1] + nz * L[2]) / nl);
-    const g = Math.round(95 + 140 * lam);
-    ctx.fillStyle = ctx.strokeStyle = `rgb(${g},${g + 4},${g + 10})`;
-    ctx.beginPath();
-    ctx.moveTo(ox + s * P[a], oy - s * P[a + 1]);
-    ctx.lineTo(ox + s * P[b], oy - s * P[b + 1]);
-    ctx.lineTo(ox + s * P[c], oy - s * P[c + 1]);
-    ctx.closePath(); ctx.fill(); ctx.lineWidth = 0.4; ctx.stroke();
+    const wx = P[c] - P[a], wy = P[c + 1] - P[a + 1], wz = P[c + 2] - P[a + 2];
+    let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+    const l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+    fn[3 * t] = nx / l; fn[3 * t + 1] = ny / l; fn[3 * t + 2] = nz / l;
   }
+  // Shared edges: one Map of edge key -> first face, plus flat pair lists (no per-edge arrays).
+  const edgeFirst = G.edgeFirst, pairedKey = G.pairedKey;
+  const pairKey = G.pairKey, pairA = G.pairA, pairB = G.pairB;
+  let np = 0;
+  for (let t = 0; t < nt; t++) {
+    const a = tris[3 * t], b = tris[3 * t + 1], c = tris[3 * t + 2];
+    const e0 = a, e1 = b, e2 = c;
+    for (let e = 0; e < 3; e++) {
+      const u = e === 0 ? e0 : e === 1 ? e1 : e2;
+      const v = e === 0 ? e1 : e === 1 ? e2 : e0;
+      const key = u < v ? u * 4294967296 + v : v * 4294967296 + u;
+      const f0 = edgeFirst.get(key);
+      if (f0 === undefined) edgeFirst.set(key, t);
+      else { pairKey[np] = key; pairA[np] = f0; pairB[np] = t; np++; pairedKey.add(key); }
+    }
+  }
+  const fdeg = G.fdeg;
+  for (let i = 0; i < np; i++) { fdeg[pairA[i] + 1]++; fdeg[pairB[i] + 1]++; }
+  for (let i = 0; i < nt; i++) fdeg[i + 1] += fdeg[i];
+  const fadj = G.fadj;
+  const ffill = G.foff; ffill.set(fdeg.subarray(0, nt));
+  for (let i = 0; i < np; i++) { fadj[ffill[pairA[i]]++] = pairB[i]; fadj[ffill[pairB[i]]++] = pairA[i]; }
+  const oriented = G.oriented, queue = G.queue, members = G.members;
+  for (let s = 0; s < nt; s++) {
+    if (oriented[s]) continue;
+    let nm = 0;
+    oriented[s] = 1;
+    let qh = 0, qt = 0; queue[qt++] = s;
+    while (qh < qt) {
+      const f = queue[qh++]; members[nm++] = f;
+      for (let j = fdeg[f]; j < fdeg[f + 1]; j++) {
+        const g = fadj[j];
+        if (oriented[g]) continue;
+        oriented[g] = 1;
+        if (fn[3 * f] * fn[3 * g] + fn[3 * f + 1] * fn[3 * g + 1] + fn[3 * f + 2] * fn[3 * g + 2] < 0) {
+          fn[3 * g] = -fn[3 * g]; fn[3 * g + 1] = -fn[3 * g + 1]; fn[3 * g + 2] = -fn[3 * g + 2];
+        }
+        queue[qt++] = g;
+      }
+    }
+    // Orient the whole surface outward. The mesh is closed except at the mouth/back, so the signed
+    // volume of the component is the reliable test (a known outward winding gives a positive sum).
+    let vol = 0;
+    for (let mi = 0; mi < nm; mi++) {
+      const f = members[mi];
+      const a = 3 * tris[3 * f], b = 3 * tris[3 * f + 1], c = 3 * tris[3 * f + 2];
+      const ax = verts[a], ay = verts[a + 1], az = verts[a + 2];
+      const bx = verts[b], by = verts[b + 1], bz = verts[b + 2];
+      const cx = verts[c], cy = verts[c + 1], cz = verts[c + 2];
+      vol += ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx);
+    }
+    if (vol < 0) for (let mi = 0; mi < nm; mi++) {
+      const f = members[mi];
+      fn[3 * f] = -fn[3 * f]; fn[3 * f + 1] = -fn[3 * f + 1]; fn[3 * f + 2] = -fn[3 * f + 2];
+    }
+  }
+  // Classify faces by which side of the wall they are: normals pointing away from the horn axis are
+  // the outer shell, normals pointing toward it are the bore. The bore is tinted darker.
+  const innerFace = G.innerFace;
+  for (let t = 0; t < nt; t++) {
+    const a = 3 * tris[3 * t], b = 3 * tris[3 * t + 1], c = 3 * tris[3 * t + 2];
+    const cx = (verts[a] + verts[b] + verts[c]) / 3, cy = (verts[a + 1] + verts[b + 1] + verts[c + 1]) / 3;
+    const rr = Math.sqrt(cx * cx + cy * cy) || 1, rx = cx / rr, ry = cy / rr;
+    const vrx = rX * rx, vry = uX * rx + uY * ry, vrz = fX * rx + fY * ry;
+    innerFace[t] = (fn[3 * t] * vrx + fn[3 * t + 1] * vry + fn[3 * t + 2] * vrz) < -0.12 ? 1 : 0;
+  }
+  const vdeg = G.vdeg;
+  for (let i = 0; i < tris.length; i++) vdeg[tris[i] + 1] += 1;
+  for (let i = 0; i < n; i++) vdeg[i + 1] += vdeg[i];
+  const vadj = G.vadj;
+  const vfill = G.voff; vfill.set(vdeg.subarray(0, n));
+  for (let t = 0; t < nt; t++) {
+    vadj[vfill[tris[3 * t]]++] = t;
+    vadj[vfill[tris[3 * t + 1]]++] = t;
+    vadj[vfill[tris[3 * t + 2]]++] = t;
+  }
+  const CREASE = Math.cos(40 * Math.PI / 180);
+  const cn = G.cn;
+  for (let t = 0; t < nt; t++) {
+    const fx = fn[3 * t], fy = fn[3 * t + 1], fz = fn[3 * t + 2];
+    for (let k = 0; k < 3; k++) {
+      const vi = tris[3 * t + k];
+      let sx = 0, syy = 0, sz = 0;
+      for (let j = vdeg[vi]; j < vdeg[vi + 1]; j++) {
+        const f = vadj[j];
+        const gx = fn[3 * f], gy = fn[3 * f + 1], gz = fn[3 * f + 2];
+        if (gx * fx + gy * fy + gz * fz >= CREASE) { sx += gx; syy += gy; sz += gz; }
+      }
+      const l = Math.sqrt(sx * sx + syy * syy + sz * sz) || 1;
+      const o = t * 9 + k * 3;
+      cn[o] = sx / l; cn[o + 1] = syy / l; cn[o + 2] = sz / l;
+    }
+  }
+
+  // Orthographic fit with a small margin; the backing store is supersampled by the CSS downscale.
+  const W = THUMB_W, H = THUMB_H;
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  const s = 0.9 * Math.min(W / ((x1 - x0) || 1), H / ((y1 - y0) || 1));
+  const ox = W / 2 - s * (x0 + x1) / 2, oy = H / 2 + s * (y0 + y1) / 2;
+
+  const s0 = thumbScratch(W, H, ctx);
+  const zbufO = s0.zbufO, zbufI = s0.zbufI, cls = s0.cls;
+  const img = s0.img;
+  const out = img.data;
+  const sx = [0, 0, 0], syv = [0, 0, 0], szv = [0, 0, 0], sd = [0, 0, 0];
+  const nx3 = [0, 0, 0], ny3 = [0, 0, 0], nz3 = [0, 0, 0];
+  const A = [0, 0, 0, 0, 0], B = [0, 0, 0, 0, 0];   // z, nx, ny, nz, dz along the left/right edge
+  const lerp = (v, ia, ib, t) => v[ia] + (v[ib] - v[ia]) * t;
+  const attrs = (dst, ia, ib, t) => {
+    dst[0] = lerp(szv, ia, ib, t);
+    dst[1] = lerp(nx3, ia, ib, t);
+    dst[2] = lerp(ny3, ia, ib, t);
+    dst[3] = lerp(nz3, ia, ib, t);
+    dst[4] = lerp(sd, ia, ib, t);
+  };
+  // view-space light: upper front-left key (toward the camera), thin rim on grazing normals
+  const LX = -0.45, LY = 0.55, LZ = 0.70;
+
+  for (let t = 0; t < nt; t++) {
+    for (let k = 0; k < 3; k++) {
+      const vi = tris[3 * t + k], o = t * 9 + k * 3;
+      sx[k] = ox + s * P[3 * vi];
+      syv[k] = oy - s * P[3 * vi + 1];
+      szv[k] = P[3 * vi + 2];
+      sd[k] = D[vi];
+      nx3[k] = cn[o]; ny3[k] = cn[o + 1]; nz3[k] = cn[o + 2];
+    }
+    let i0 = 0, i1 = 1, i2 = 2;
+    if (syv[i0] > syv[i1]) { const q = i0; i0 = i1; i1 = q; }
+    if (syv[i1] > syv[i2]) { const q = i1; i1 = i2; i2 = q; }
+    if (syv[i0] > syv[i1]) { const q = i0; i0 = i1; i1 = q; }
+    if (syv[i2] - syv[i0] < 0.05) continue;
+    const yA = Math.max(0, Math.ceil(syv[i0] - 0.5));
+    const yB = Math.min(H - 1, Math.floor(syv[i2] - 0.5));
+    if (yB < yA) continue;
+    const dy02 = syv[i2] - syv[i0], dy01 = syv[i1] - syv[i0], dy12 = syv[i2] - syv[i1];
+    for (let y = yA; y <= yB; y++) {
+      const yc = y + 0.5;
+      const t02 = (yc - syv[i0]) / dy02;
+      const x02 = sx[i0] + (sx[i2] - sx[i0]) * t02;
+      let xl, xr;
+      if (yc < syv[i1]) {
+        const t01 = dy01 > 1e-9 ? (yc - syv[i0]) / dy01 : 0;
+        xl = sx[i0] + (sx[i1] - sx[i0]) * t01;
+        attrs(A, i0, i1, t01); attrs(B, i0, i2, t02);
+        xr = x02;
+      } else {
+        const t12 = dy12 > 1e-9 ? (yc - syv[i1]) / dy12 : 0;
+        xl = sx[i1] + (sx[i2] - sx[i1]) * t12;
+        attrs(A, i1, i2, t12); attrs(B, i0, i2, t02);
+        xr = x02;
+      }
+      if (xl > xr) {
+        let q = xl; xl = xr; xr = q;
+        for (let m = 0; m < 5; m++) { q = A[m]; A[m] = B[m]; B[m] = q; }
+      }
+      const xA = Math.max(0, Math.ceil(xl - 0.5));
+      const xB = Math.min(W - 1, Math.floor(xr - 0.5));
+      if (xB < xA || xr - xl < 1e-6) continue;
+      const inv = 1 / (xr - xl), row = y * W;
+      for (let x = xA; x <= xB; x++) {
+        const u = (x + 0.5 - xl) * inv;
+        const z = A[0] + (B[0] - A[0]) * u;
+        const idx = row + x;
+        const inner = innerFace[t];
+        // Outer shell always paints over the bore: the two wall layers are only millimetres apart
+        // on these solved meshes, so a plain z-buffer speckles where decimation makes them cross.
+        if (inner) {
+          if (cls[idx] === 2 || z <= zbufI[idx]) continue;
+          zbufI[idx] = z; cls[idx] = 1;
+        } else {
+          if (z <= zbufO[idx]) continue;
+          zbufO[idx] = z; cls[idx] = 2;
+        }
+        let nx = A[1] + (B[1] - A[1]) * u;
+        let ny = A[2] + (B[2] - A[2]) * u;
+        let nz = A[3] + (B[3] - A[3]) * u;
+        const nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+        nx /= nl; ny /= nl; nz /= nl;
+        if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }     // two-sided shading
+        const diff = Math.max(0, nx * LX + ny * LY + nz * LZ);
+        const grav = 1 - Math.min(1, Math.abs(nz));
+        const rim = grav * grav * grav * Math.max(0, nx * 0.85 + ny * 0.35) * 0.45;
+        const dz = A[4] + (B[4] - A[4]) * u;
+        const dzc = dz < 0 ? 0 : dz > 1 ? 1 : dz;
+        const throat = 0.34 + 0.66 * dzc;
+        let lit = (0.30 + 0.84 * diff + rim) * throat;
+        if (lit > 1.30) lit = 1.30;
+        const o = idx * 4;
+        if (inner) {
+          out[o] = Math.min(255, 116 * lit + 12);
+          out[o + 1] = Math.min(255, 124 * lit + 13);
+          out[o + 2] = Math.min(255, 132 * lit + 14);
+        } else {
+          out[o] = Math.min(255, 214 * lit);
+          out[o + 1] = Math.min(255, 220 * lit);
+          out[o + 2] = Math.min(255, 227 * lit);
+        }
+        out[o + 3] = 255;
+      }
+    }
+  }
+  ctx.clearRect(0, 0, W, H);
+  ctx.putImageData(img, 0, 0);
+
+  // Crisp open edges and the mouth lip: the stored mesh is closed (outer shell + bore), so the lip
+  // is a fold rather than an open boundary. Stroking it defines the mouth; the bore stays dark.
+  const seam = 1.5e-3;
+  const zspan = (z1m - z0m) || 1;
+  const cosFold = Math.cos(65 * Math.PI / 180);
+  ctx.beginPath();
+  const addEdge = key => {
+    const u = Math.floor(key / 4294967296), v = key - u * 4294967296;
+    const ux0 = verts[3 * u], uy0 = verts[3 * u + 1], vx0 = verts[3 * v], vy0 = verts[3 * v + 1];
+    if ((Math.abs(ux0) < seam && Math.abs(vx0) < seam) || (Math.abs(uy0) < seam && Math.abs(vy0) < seam)) return;
+    const x0p = ox + s * P[3 * u], y0p = oy - s * P[3 * u + 1];
+    const x1p = ox + s * P[3 * v], y1p = oy - s * P[3 * v + 1];
+    const mx = Math.round((x0p + x1p) / 2), my = Math.round((y0p + y1p) / 2);
+    if (mx < 0 || mx >= W || my < 0 || my >= H) return;
+    const md = (P[3 * u + 2] + P[3 * v + 2]) / 2;
+    const cover = Math.max(zbufO[my * W + mx], zbufI[my * W + mx]);
+    if (cover > -Infinity && md + 4e-3 < cover) return;     // hidden behind the near wall
+    ctx.moveTo(x0p, y0p); ctx.lineTo(x1p, y1p);
+  };
+  for (const key of edgeFirst.keys()) if (!pairedKey.has(key)) addEdge(key);
+  for (let i = 0; i < np; i++) {
+    const key = pairKey[i];
+    const u = Math.floor(key / 4294967296), v = key - u * 4294967296;
+    if (verts[3 * u + 2] > z1m - 0.02 * zspan && verts[3 * v + 2] > z1m - 0.02 * zspan) {
+      const f = pairA[i], g = pairB[i];
+      if (fn[3 * f] * fn[3 * g] + fn[3 * f + 1] * fn[3 * g + 1] + fn[3 * f + 2] * fn[3 * g + 2] < cosFold) addEdge(key);
+    }
+  }
+  ctx.strokeStyle = "rgba(24,30,36,0.50)";
+  ctx.lineWidth = 1.1;
+  ctx.lineJoin = "round";
+  ctx.stroke();
+
+  thumbCachePut(cacheKey, canvas);
+
+  const ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0;
+  _thumbPerf.count += 1; _thumbPerf.totalMs += ms; _thumbPerf.maxMs = Math.max(_thumbPerf.maxMs, ms);
+  _thumbPerf.lastMs = ms;
+  canvas.dataset.ms = ms.toFixed(1);
   return true;
 }
 
 function wireCards(right, q) {
   const gen = q.get("gen");
+  warmThumbs();
   const load = async cv => {
     if (cv.dataset.done) return;
     cv.dataset.done = "1";
+    const key = cv.dataset.thumb;
+    const cacheKey = `${gen || ""}|${key}`;
     try {
-      const u = new URLSearchParams({key: cv.dataset.thumb, tris: "1500"}); if (gen) u.set("gen", gen);
-      const m = await api("/api/explorer/mesh?" + u.toString());
-      if (cv.isConnected && !paintHorn(cv, m)) cv.replaceWith(Object.assign(document.createElement("div"), {className: "ex-thumb ex-nothumb", textContent: "no picture"}));
+      let m = _meshCache.get(cacheKey);
+      if (!m) {
+        const u = new URLSearchParams({key, tris: "1400"}); if (gen) u.set("gen", gen);
+        m = await api("/api/explorer/mesh?" + u.toString());
+        if (_meshCache.size >= THUMB_CACHE_MAX) _meshCache.delete(_meshCache.keys().next().value);
+        _meshCache.set(cacheKey, m);
+      }
+      if (!cv.isConnected) return;
+      let ok = false;
+      try { ok = paintHorn(cv, m, cacheKey); } catch { ok = false; }
+      if (!ok) cv.replaceWith(Object.assign(document.createElement("div"), {className: "ex-thumb ex-nothumb", textContent: "no picture"}));
     } catch { if (cv.isConnected) cv.replaceWith(Object.assign(document.createElement("div"), {className: "ex-thumb ex-nothumb", textContent: "no stored mesh"})); }
   };
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {

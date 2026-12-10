@@ -44,7 +44,162 @@
 - OPEN: establish a 500 mm-or-narrower design at 75–85° H and 45–55° V with at most 3° RMS in each plane on the finer grid. Owner: reseed campaign. Plan: [reseed handoff](handoffs/RESEED_CORRECT_SCORING_HANDOFF_2026-12-08.md).
 
 
+## 2026-12-10
+
+- CHECKPOINT: the consolidated ledger now records verified release-candidate (`0d1e30f6`), W0
+  nested parity tooling (`779d0832`), beak census negative (`54bbd0b6`), W1/W2 (`2b4bfd25`) and W3
+  (`16eac251`) status. Next: native nested parity/allowlist, W1/W3 seam, WP7a gate wiring.
+- DONE: W3 score-evidence identity bounded slice. `explorer/score_evidence.py` defines the
+  versioned profile, artifact identity, tier selection, per-term support/admission, target-box
+  correction once, retained native IDs and the release validate/pin/rollback contract; 19 tests
+  pass. No DB/GUI wiring, no migration, no backfill.
+- OPEN: wire `build_profile`/`build_result` into the W3 score store and the existing live-index
+  migration; replace the `SUPPORT_POLICY_REVISION` placeholder with W1's frozen revision. Owner
+  approval for the schema migration is still required.
+- DONE: consolidated integration handoff and work ledger written at
+  [INTEGRATION_HANDOFF_2026-12-10](handoffs/INTEGRATION_HANDOFF_2026-12-10.md); it reconciles the
+  Dec 9 specialist work into existing W0-W10/WP7a/WP12/A-H/Explorer/C/R-SOLVER IDs and resolves the
+  kernel-location, profile, D-numbering, grid-memory, campaign-provenance, cohort, enclosure,
+  optimizer and fixed-pose contradictions.
+- OPEN (release-blocking): `23ccca8b` is not release-qualified. `rows_bb_v1` `e339ec0a…` has no
+  parity allowlist entry; the 195 top-level designs were proven under `3c0e0079…`; the staged
+  revert is a candidate, not proof. Native parity waits for queue quiescence and authorization.
+- OPEN (release-blocking): wrapper-level parity. 32 `reseed_fav009_beak` parents carry `3c0e…`
+  (refused under HEAD, current under the revert) and 200 `iwar_beak_pm5` parents carry
+  `d6fb8c3a…` (never allowlisted; reconstruction mismatch). `study_cohort` selects the 200-row
+  `d6fb…` group and the strict cohort is zero-encodable; do not force the 100-row accepted group.
+- OPEN (release-blocking): campaign import provenance is mixed. `grid.py` mtime 23:43 ET,
+  `cma_roll` started 23:17 ET, so it imported the optimization; `apex`/`beak` will import the
+  revert. Record the implementation digest per run; do not edit runtime mid-campaign.
+- OPEN: validation is complementary, not fully qualified. ADR-D2 gate verified (5 failed, 13
+  passed in the no-ribs lane), package tests 12 passed in the BoTorch lane, targeted 75 passed with
+  only environment failures. Native category, cancellation-routing independent run and exact
+  baseline comparison remain.
+- OPEN: PR #85/#89 fail only the corridor caption; the fix is in the canonical working tree,
+  uncommitted. Reconcile after quiescence; no merge.
+- OWNER DECISIONS: TEST-D1 interpreter; P0 remediation (revert for release vs native parity);
+  beak cohort; WP7a policy/keep-outs; W1/W3 schema; W4 replay; F backup/deletion; E install.
+
 ## 2026-12-09
+
+- DONE: Explorer card pictures, isobar maps and the run page's charts on the horn page
+  (12 screenshots, 1440/390, both themes; renderer median 8-10 ms).
+- DONE: live strip ("up to date", "N new horns", "N revisions behind") fed by `/api/explorer/live`.
+- DONE (2026-12-09): live-index hardening — `/api/explorer/live` HTTP tests (ready, deferred,
+  index-less, crashed DB), `LiveView` single-flight and whole-pair publish, `seal()` → published
+  reader → DI companion-index round trip, logic-bump re-read and schema-column migration. 179-test
+  Explorer verification set green.
+  Evidence: [explorer_live_2026-12-08/HARDENING_2026-12-09](evidence/explorer_live_2026-12-08/HARDENING_2026-12-09.md).
+- FIXED: the CI-only `tests/test_targets.py` failure — `examples/explorer_goals.yaml` is a goals list
+  (`hornfab-explorer-goals-v1`), not a brief; it is excluded from the brief round-trip
+  parametrization beside `protected_lanes.yaml` / `score_identities.yaml`.
+- IN PROGRESS (branch `explorer-live-2026-12-08`): Explorer still reads a manual snapshot. A
+  derived live SQLite index now follows every solve and accounts for every folder; per-goal scoring
+  in the index remains (WP3; the first full scoring run needs the owner's go-ahead and an idle
+  queue).
+- DONE: successor orchestrator handoff written, indexed and linked from the build-lane handback.
+- OPEN: successor orchestrator handoff (heads are the verified work commits; later commits are handoff text) at `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` carries
+  the finish/expand/harden plan and the owner decisions; WP3/WP4/WP5/WP6 are not started.
+- OPEN: the v11 steadiness term charges a beam wandering 45-55 degrees only 0.17 J ([home goal](evidence/home_goal_2026-12-08/README.md)).
+  A stronger registered brief now exists (random 45-55 costs 2.556 J); no search has used it yet, and
+  J is not comparable with any stored run.
+- OPEN: below-knee woofer matching is not expressible in v11. The best 500 mm horns are 10-20 deg too
+  narrow at 900 Hz vs the installed cone; a new objective term would be needed (stopped, reported).
+- OPEN: `objective/replay.py` brief_hash includes the file path, so relative and absolute paths give
+  different score identities. Exact patch in `NOTES_FOR_SENIOR.md`; owner of objective/ decides.
+- OPEN: the 1.1 J tie margin has no measured value. A 98-pair screen/verify rerun gives p90 1.85
+  **degrees** of home-fit shift, which is not a J margin; measuring it is WP5 and needs GPU solves
+  ([recheck](evidence/explorer_live_2026-12-08/AUDIT_RECHECK.md)).
+- OPEN: spacing-null figures must say which layout they use (tight 12-inch vs the stored case):
+  2-3 degrees apart at 900 Hz.
+
+
+- DONE: W1/W2 research kernel — `metrics/home_measurement.py` + `search/fitness_transform.py`;
+  72 focused tests pass (including the frozen beamwidth helper). No production wiring.
+- OPEN (scientific headline): connected main-lobe width is implemented as the measured value with
+  outermost width as a per-bin diagnostic; SCORING_REVIEW A says outermost. Product admission
+  refuses multilobe rows. Owner/integrator must confirm the Explorer/ledger headline.
+- OPEN (shared seam): W3's `SUPPORT_POLICY_REVISION = "explorer-support-v1"` is a placeholder;
+  replace it with W1's `HOME_POLICY_V1` / `measurement_profile_id` when branching/merging, and pin
+  the island-count/tie display choices.
+- OPEN (C): the accepted 100-row `iwar_beak_pm5` cohort is **not** usable yet. Both the 100
+  `3ce85c…` rows and the 200 `d6fb…` rows re-materialise to a different recorded design hash
+  (e.g. recorded `b0ef6e6d3ba3` / `24f2c40a1687` → `364907608d2`), so strict intake refuses both.
+  Adding `d6fb…` to the allow-list alone will not fix it; a wrapper (`beak_v1`) recipe/version
+  identity fix is required before an explicit 100-row selection can be qualified. Do not force the
+  cohort or replay stored J.
+- DONE: W0 nested parity tooling — `rows_bb_replay_parity` covers wrapper parents, accepts
+  `--runs-root`, reports ambiguous multi-digest designs, and has a read-only `--inventory`.
+  Canonical inventory: 1117 designs (195 top-level + 922 `beak_v1`); 871 `3ce85c…`, 14 `344c…`,
+  32 `3c0e…`, 200 `d6fb…`. Tests 5 passed. Evidence:
+  [rows_bb_replay_2026-12-10](evidence/rows_bb_replay_2026-12-10/README.md).
+- OPEN (release-blocking): native nested parity has not run. `--write-allowlist` waits for an idle
+  queue and explicit native authorization; it may add `d6fb…` only if every design rebuilds
+  byte-identically. No manual allowlist edit.
+- OPEN: 200 `d6fb8c3a…` nested `beak_v1` parents remain unproven; 32 `3c0e…` are current after the
+  release revert. The 100-row accepted `iwar_beak_pm5` cohort is qualified only if an explicit
+  selection is implemented without weakening the group gate.
+- DONE: WP7a regression first slice — vendored oracle (source SHA `d8e6cffa…`) + 4 focused tests
+  (`--self-test`, mutation rejection, support-admission fixture). No production placement or gate
+  wiring yet.
+- OPEN: WP7a path/gate decision — the plan names `tests/system/oracles/placement_oracle_v1.py`;
+  the assignment used `tests/system/fixtures/placement/`. Alias or amend the plan at integration.
+- OPEN (owner): TEST-D1 `[qd]` provisioning remains uninstalled; parity/rollback evidence is
+  recorded.
+
+## 2026-12-09 (continued)
+
+- PARTIAL: C (Bayesian admission) — registration/identity gaps are closed and proven on two v11
+  families, but package/dry run still refuse at the real `bo/` pool gate ("generated rows family has
+  no BO surface capability"). Owner decision 4 authorizes a staged `beak_v1` provider pilot after
+  its strict usable-data census; the gate must not be weakened. Evidence:
+  [bayes_admission_2026-12-09](evidence/bayes_admission_2026-12-09/README.md).
+- FIXED (owner adjudication): derived task identity now keeps fixed parameter values
+  (`search: false` pins), `search.links`, normalized bounds and the rest of the feasible space;
+  only the starting coordinates of searched knobs and optimizer treatment are excluded. Tests:
+  active-coordinate start, treatment, two pinned values, added link, changed link scale, brief and
+  bound.
+- OPEN: three v11 size5 tasks stay unregistered — two `fav008_roll_v2_size5_*` (no size5 brief file)
+  and `favl_pm5_size` (`osse_rollback` rows cannot be re-encoded after a restart).
+- OPEN: F (data safety) is not started. The finish plan is
+  `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` on `explorer-live-2026-12-08` until merged.
+- OWNER DECISIONS (2026-12-09) affecting this lane: WP3 is authorized for offline implementation,
+  synthetic fixtures and a bounded archive-replay pilot only (no full backfill or publication);
+  the BO provider pilot may begin with `beak_v1` if the census supports it; PRs #85-89 reconcile
+  and the corridor-caption fix wait for queue quiescence; install workflow must use a valid
+  GitHub trigger; backup/restore verification precedes destructive cleanup.
+- DONE (branch `build-lane-2026-12-08`): the GUI freeze after a code change - seed shapes are
+  checked in one single-flight child; /api/status answers under 1 s while it runs; a crashed child
+  is reported and retryable. Names still take 15-35 s cold HTTP because of the catalog build; a
+  persistent config index is the next step if that matters.
+- DONE (branch `build-lane-2026-12-08`): 10 of 11 favourites were unprintable; all 12 targets now
+  export as valid watertight solids with open throats, flanges where a driver is chosen, and
+  bed-sized sections (inner surface p95 <= 0.028 mm from the solved mesh).
+- OPEN: which 2-inch driver the FAV-002/004/005 and HOME500 no-hole plates should be drilled for.
+- OPEN: a printed horn's acoustic result is not claimed to match the simulation; no print-and-measure
+  check has been done.
+- DONE (branch `build-lane-2026-12-08`): five small defects confirmed and fixed with tests
+  (evidence identity, lq-refusal model, on-axis notch guard, required vs achieved clearance, BOMs).
+- OPEN: study packages pinned before that commit now refuse ("execution code changed") because
+  `studies/package.py` is in EXECUTION_CODE_FILES. Truthful, but historical packages cannot be
+  re-validated until re-pinned.
+- DONE (branch `build-lane-2026-12-08`): clean-machine install workflow for Windows and macOS, one
+  environment with BoTorch and ribs; README corrected.
+- OPEN: the install workflow has not run on GitHub yet. `gh workflow run` and the REST dispatch
+  API both refuse because the workflow does not exist on the default branch; dispatch it from the
+  Actions UI on `build-lane-2026-12-08` (branch selector), or after merge. The ordinary CI and Docs
+  check do run on the branch (they are PR-triggered).
+- OPEN: owner-specific absolute paths remain in product code and `tools/` (list in
+  `docs/evidence/install_check_2026-12-08/README.md`).
+- DONE (branch `build-lane-2026-12-08`): driver crossover study B - builder matrix per horn and
+  driver, published/modelled/assumed marked. Absolute horn SPL is not validated.
+- OPEN: no 1.4-inch driver in the catalog publishes Xmax, so 700-900 Hz high-SPL survival is
+  undecided. An owner with a Klippel/PLT dataset or a meshed reference horn would close it.
+- OPEN: 35.0 mm 18 Sound exits vs the 36.0 mm throat mesh (0.5 mm radial step) - a build decision,
+  not a model error.
+
+
+## 2026-12-09 (continued 2)
 
 - DONE (branch `repo-cleanup-2026-12-08`): inventory of all 8,896 tracked files before any move
   (165 current / 552 history / 435 remove, removes only in `scratch/`).

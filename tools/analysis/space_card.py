@@ -9,7 +9,9 @@ For each config, CPU only (records, no mesh, no solve), from ``hornlab_search.ge
    slice -> re-bound proposals), feasible step from the seed toward each bound, the linear
    envelope-margin constraint (WP 5.4), and the predicted bad-candidate rate per sigma0.
 3. **Data** (optional ``--run``): the existing ``walls`` and ``links`` tools' verdicts from a real
-   search, so geometric and empirical evidence are shown side by side (X4's agreement gate).
+   search, so geometric and empirical evidence are shown side by side (X4's agreement gate). The
+   run is used only when its recorded ``(config_name, brief.name, objective_version)`` identity
+   matches the card's config; a run under another brief is refused, not silently reused.
 4. **Recommendations**, each with the evidence that produced it. NOTHING is applied: a person or
    the orchestrator edits the config after reading the card (ADR D6).
 
@@ -36,6 +38,41 @@ for p in (REPO, REPO / "tools" / "analysis"):
 
 SIGMA_BAD_MAX = 0.15     # a sigma0 is "safe" when its predicted bad rate is at most this
 MIN_LINK_ROWS = 10       # senior F8: never claim data agreement/disagreement for n < 10
+
+
+def _card_identity(cfg) -> dict:
+    """Recorded task identity a space card may claim: ``{config_name, brief, objective_version}``."""
+    brief = getattr(cfg, "brief", None)
+    brief_name = brief.get("name") if isinstance(brief, dict) else None
+    version = getattr(cfg, "objective_version", None)
+    return {"config_name": getattr(cfg, "name", None), "brief": brief_name,
+            "objective_version": int(version) if isinstance(version, int) else None}
+
+
+def _identity_mismatch(evidence_identity: dict | None, card_identity: dict) -> str | None:
+    """Why a run's recorded identity cannot speak for this config, or ``None`` when it can.
+
+    A known config-name, brief-name or objective-version difference is a mismatch. A field the
+    legacy run never recorded (``None``) is not evidence of a match, but it is also not proof of
+    a mismatch, so it keeps the pre-existing fallback instead of rejecting every old run.
+    """
+    ev = evidence_identity or {}
+    if ev.get("config_name") and card_identity.get("config_name") \
+            and ev["config_name"] != card_identity["config_name"]:
+        return f"run config {ev['config_name']!r} != card config {card_identity['config_name']!r}"
+    if ev.get("brief") and card_identity.get("brief") and ev["brief"] != card_identity["brief"]:
+        return f"run brief {ev['brief']!r} != card brief {card_identity['brief']!r}"
+    if ev.get("objective_version") and card_identity.get("objective_version") \
+            and int(ev["objective_version"]) != int(card_identity["objective_version"]):
+        return (f"run objective v{ev['objective_version']} != card objective "
+                f"v{card_identity['objective_version']}")
+    return None
+
+
+def _evidence_mismatch(run: Path, cfg) -> str | None:
+    """The identity mismatch between ``run`` and ``cfg``, or ``None`` when the run may be used."""
+    from _common import load_run, run_identity
+    return _identity_mismatch(run_identity(load_run(Path(run))), _card_identity(cfg))
 
 
 def _data_evidence(run: Path | None) -> dict:
@@ -190,10 +227,19 @@ def card_for(config: Path, *, run: Path | None, points: int, box_n: int, sigma_n
     box = S.box_feasibility(space, cfg, n=box_n)
     sigma = S.sigma_refusal_curve(space, cfg, n=sigma_n)
     margin = S.margin_model(space, cfg, n=max(box_n, len(space.keys()) + 8))
+    if run is None:
+        data = {}
+    else:
+        try:
+            mismatch = _evidence_mismatch(Path(run), cfg)
+        except Exception:  # noqa: BLE001 - an unreadable run is reported by _data_evidence
+            mismatch = None
+        data = ({"note": f"evidence run not used: {mismatch}"} if mismatch
+                else _data_evidence(run))
     card = {"config": str(config), "name": cfg.name, "family": cfg.family,
             "generator": bool(getattr(cfg, "generator", None)), "keys": geo["keys"],
             "geometry": geo, "box": box, "sigma": sigma, "margin_model": margin,
-            "data": _data_evidence(run)}
+            "data": data}
     card["recommendations"] = recommend(geo, box, sigma, margin, card["data"])
     return card
 

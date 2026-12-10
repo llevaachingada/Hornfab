@@ -141,6 +141,27 @@ def test_seated_overhang_drops_below_the_top_line_and_still_passes(frustum: Path
     assert pose.silhouette["front_view_x_overlap_mm"] == pytest.approx(300.0, abs=1e-9)
 
 
+def test_required_and_achieved_clearance_are_distinct(frustum: Path) -> None:
+    """``clearance_mm`` is the policy requirement; ``achieved_clearance_mm`` is the real gap."""
+    pose = AP.resolve_pose(frustum, cabinet=CABINET, layout=AP.LAYOUT_SEATED_OVERHANG,
+                           dz_mm=0.0, clearance_mm=3.0)
+    assert pose.clearance_mm == pytest.approx(3.0)             # required
+    assert pose.achieved_clearance_mm == pytest.approx(3.0)    # achieved at the derived minimum
+    # A higher dy buys more actual gap while the requirement stays 3.0 mm.
+    roomy = AP.resolve_pose(frustum, cabinet=CABINET, layout=AP.LAYOUT_SEATED_OVERHANG,
+                            dz_mm=0.0, dy_mm=300.0, clearance_mm=3.0)
+    assert roomy.clearance_mm == pytest.approx(3.0)
+    assert roomy.achieved_clearance_mm == pytest.approx(30.0, abs=1e-6)
+    # Both survive the JSON round-trip; an older pose file without the field still loads.
+    again = AP.AssemblyPose.from_dict(json.loads(json.dumps(roomy.to_dict())))
+    assert again.achieved_clearance_mm == pytest.approx(30.0, abs=1e-6)
+    legacy = roomy.to_dict()
+    legacy.pop("achieved_clearance_mm")
+    old = AP.AssemblyPose.from_dict(legacy)
+    assert old.achieved_clearance_mm is None
+    assert old.clearance_mm == pytest.approx(3.0)
+
+
 def test_manual_drop_into_the_box_is_refused(frustum: Path) -> None:
     with pytest.raises(AP.PlacementIllegal, match="not legal"):
         AP.resolve_pose(frustum, cabinet=CABINET, layout=AP.LAYOUT_SEATED_OVERHANG,

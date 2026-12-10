@@ -1,0 +1,568 @@
+[
+  {
+    "name": "screened_1440_light",
+    "url": "http://127.0.0.1:8830/?theme=light#/explorer?horn=runs/20261013T053716Z-screen-d627d9/designs/8443a5763be5",
+    "console": [
+      "error Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8830/favicon.ico"
+    ],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 880,
+    "waitNow": 1063.0999999940395,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 1440,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1006
+        ],
+        [
+          "explorer:hp-params",
+          1007
+        ],
+        [
+          "explorer:chart-axis",
+          1190
+        ],
+        [
+          "explorer:chart-di",
+          1193
+        ],
+        [
+          "explorer:chart-z",
+          1194
+        ],
+        [
+          "explorer:chart-wall",
+          1323
+        ],
+        [
+          "explorer:chart-terms",
+          1324
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\screened_1440_light.png"
+  },
+  {
+    "name": "verified_1440_light",
+    "url": "http://127.0.0.1:8830/?theme=light#/explorer?horn=runs/20261023T195001Z-verify-0f395c/designs/59f57bc457cb",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 1596,
+    "waitNow": 1685.699999988079,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 1440,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1678
+        ],
+        [
+          "explorer:hp-params",
+          1678
+        ],
+        [
+          "explorer:chart-axis",
+          1810
+        ],
+        [
+          "explorer:chart-di",
+          1811
+        ],
+        [
+          "explorer:chart-z",
+          1812
+        ],
+        [
+          "explorer:chart-wall",
+          1943
+        ],
+        [
+          "explorer:chart-terms",
+          1944
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\verified_1440_light.png"
+  },
+  {
+    "name": "study_1440_light",
+    "url": "http://127.0.0.1:8830/?theme=light#/explorer?horn=runs/20261115T040014Z-scalar-f269f2/designs/04afad1c2269",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 1611,
+    "waitNow": 1711.3999999761581,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 1440,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1668
+        ],
+        [
+          "explorer:hp-params",
+          1668
+        ],
+        [
+          "explorer:chart-axis",
+          1845
+        ],
+        [
+          "explorer:chart-di",
+          1846
+        ],
+        [
+          "explorer:chart-z",
+          1848
+        ],
+        [
+          "explorer:chart-wall",
+          1945
+        ],
+        [
+          "explorer:chart-terms",
+          1946
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\study_1440_light.png"
+  },
+  {
+    "name": "screened_390_light",
+    "url": "http://127.0.0.1:8830/?theme=light#/explorer?horn=runs/20261013T053716Z-screen-d627d9/designs/8443a5763be5",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 1347,
+    "waitNow": 1531.5999999940395,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 390,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1483
+        ],
+        [
+          "explorer:hp-params",
+          1483
+        ],
+        [
+          "explorer:chart-axis",
+          1899
+        ],
+        [
+          "explorer:chart-di",
+          1999
+        ],
+        [
+          "explorer:chart-z",
+          2132
+        ],
+        [
+          "explorer:chart-wall",
+          2135
+        ],
+        [
+          "explorer:chart-terms",
+          2232
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\screened_390_light.png"
+  },
+  {
+    "name": "verified_390_light",
+    "url": "http://127.0.0.1:8830/?theme=light#/explorer?horn=runs/20261023T195001Z-verify-0f395c/designs/59f57bc457cb",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 1187,
+    "waitNow": 1330,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 390,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1231
+        ],
+        [
+          "explorer:hp-params",
+          1232
+        ],
+        [
+          "explorer:chart-axis",
+          1797
+        ],
+        [
+          "explorer:chart-di",
+          1798
+        ],
+        [
+          "explorer:chart-z",
+          1800
+        ],
+        [
+          "explorer:chart-wall",
+          1931
+        ],
+        [
+          "explorer:chart-terms",
+          2030
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\verified_390_light.png"
+  },
+  {
+    "name": "study_390_light",
+    "url": "http://127.0.0.1:8830/?theme=light#/explorer?horn=runs/20261115T040014Z-scalar-f269f2/designs/04afad1c2269",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 1430,
+    "waitNow": 1600.699999988079,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 390,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1501
+        ],
+        [
+          "explorer:hp-params",
+          1501
+        ],
+        [
+          "explorer:chart-axis",
+          2095
+        ],
+        [
+          "explorer:chart-di",
+          2096
+        ],
+        [
+          "explorer:chart-z",
+          2097
+        ],
+        [
+          "explorer:chart-wall",
+          2195
+        ],
+        [
+          "explorer:chart-terms",
+          2327
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\study_390_light.png"
+  },
+  {
+    "name": "screened_1440_dark",
+    "url": "http://127.0.0.1:8830/?theme=dark#/explorer?horn=runs/20261013T053716Z-screen-d627d9/designs/8443a5763be5",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 1423,
+    "waitNow": 1544.7999999821186,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 1440,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1480
+        ],
+        [
+          "explorer:hp-params",
+          1480
+        ],
+        [
+          "explorer:chart-axis",
+          1675
+        ],
+        [
+          "explorer:chart-di",
+          1677
+        ],
+        [
+          "explorer:chart-z",
+          1679
+        ],
+        [
+          "explorer:chart-wall",
+          1791
+        ],
+        [
+          "explorer:chart-terms",
+          1792
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\screened_1440_dark.png"
+  },
+  {
+    "name": "verified_1440_dark",
+    "url": "http://127.0.0.1:8830/?theme=dark#/explorer?horn=runs/20261023T195001Z-verify-0f395c/designs/59f57bc457cb",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 1051,
+    "waitNow": 1171.5,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 1440,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1144
+        ],
+        [
+          "explorer:hp-params",
+          1144
+        ],
+        [
+          "explorer:chart-axis",
+          1302
+        ],
+        [
+          "explorer:chart-di",
+          1304
+        ],
+        [
+          "explorer:chart-z",
+          1306
+        ],
+        [
+          "explorer:chart-wall",
+          1436
+        ],
+        [
+          "explorer:chart-terms",
+          1437
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\verified_1440_dark.png"
+  },
+  {
+    "name": "study_1440_dark",
+    "url": "http://127.0.0.1:8830/?theme=dark#/explorer?horn=runs/20261115T040014Z-scalar-f269f2/designs/04afad1c2269",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 1367,
+    "waitNow": 1514.699999988079,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 1440,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1461
+        ],
+        [
+          "explorer:hp-params",
+          1461
+        ],
+        [
+          "explorer:chart-axis",
+          1646
+        ],
+        [
+          "explorer:chart-di",
+          1649
+        ],
+        [
+          "explorer:chart-z",
+          1651
+        ],
+        [
+          "explorer:chart-wall",
+          1780
+        ],
+        [
+          "explorer:chart-terms",
+          1781
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\study_1440_dark.png"
+  },
+  {
+    "name": "screened_390_dark",
+    "url": "http://127.0.0.1:8830/?theme=dark#/explorer?horn=runs/20261013T053716Z-screen-d627d9/designs/8443a5763be5",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 982,
+    "waitNow": 1106.699999988079,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 390,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1096
+        ],
+        [
+          "explorer:hp-params",
+          1096
+        ],
+        [
+          "explorer:chart-axis",
+          1486
+        ],
+        [
+          "explorer:chart-di",
+          1585
+        ],
+        [
+          "explorer:chart-z",
+          1718
+        ],
+        [
+          "explorer:chart-wall",
+          1723
+        ],
+        [
+          "explorer:chart-terms",
+          1835
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\screened_390_dark.png"
+  },
+  {
+    "name": "verified_390_dark",
+    "url": "http://127.0.0.1:8830/?theme=dark#/explorer?horn=runs/20261023T195001Z-verify-0f395c/designs/59f57bc457cb",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 861,
+    "waitNow": 1088.199999988079,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 390,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          1035
+        ],
+        [
+          "explorer:hp-params",
+          1035
+        ],
+        [
+          "explorer:chart-axis",
+          1593
+        ],
+        [
+          "explorer:chart-di",
+          1595
+        ],
+        [
+          "explorer:chart-z",
+          1596
+        ],
+        [
+          "explorer:chart-wall",
+          1694
+        ],
+        [
+          "explorer:chart-terms",
+          1826
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\verified_390_dark.png"
+  },
+  {
+    "name": "study_390_dark",
+    "url": "http://127.0.0.1:8830/?theme=dark#/explorer?horn=runs/20261115T040014Z-scalar-f269f2/designs/04afad1c2269",
+    "console": [],
+    "errors": [],
+    "ok": true,
+    "waitMet": true,
+    "waitMsActual": 2450,
+    "waitNow": 2564.0999999940395,
+    "eval": {
+      "iso": 2,
+      "terms": 7,
+      "charts": 6,
+      "scrollW": 390,
+      "marks": [
+        [
+          "explorer:hp-isobars",
+          2554
+        ],
+        [
+          "explorer:hp-params",
+          2555
+        ],
+        [
+          "explorer:chart-axis",
+          3030
+        ],
+        [
+          "explorer:chart-di",
+          3033
+        ],
+        [
+          "explorer:chart-z",
+          3035
+        ],
+        [
+          "explorer:chart-wall",
+          3164
+        ],
+        [
+          "explorer:chart-terms",
+          3263
+        ]
+      ]
+    },
+    "file": "C:\\Users\\hunte\\Hrns\\hornfab-explorer\\docs\\evidence\\explorer_visuals_2026-12-08\\study_390_dark.png"
+  }
+]

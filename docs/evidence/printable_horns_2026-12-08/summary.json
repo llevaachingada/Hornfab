@@ -1,0 +1,2581 @@
+{
+ "schema": "printable_horns_2026-12-08-v1",
+ "favourites": [
+  {
+   "design_hash": "4140768780f0",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -293.67577014819153,
+    -225.130960223031,
+    -8.1,
+    293.67577014819153,
+    225.130960223031,
+    260.47683334956344
+   ],
+   "volume_mm3": 1023951.0526893646,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.346223259829835,
+   "flange": {
+    "brief": "room_landscape_80x50_700_hf1440_v11cd",
+    "driver": "FaitalPRO HF1440",
+    "source": "https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185",
+    "exit_diameter_mm": 35.8,
+    "bore_radius_mm": 18.0,
+    "bolt_circle_mm": 102.0,
+    "hole_count": 4,
+    "hole_diameter_mm": 6.6,
+    "thread": "M6",
+    "reason": null,
+    "front_recess_mm": 0.1
+   },
+   "n_triangles_mesh": 8702,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261120T084006Z-screen-fc4e18\\designs\\4140768780f0\\mesh.msh",
+    "n": 2539,
+    "n_mesh_vertices": 4487,
+    "n_mesh_triangles": 8702,
+    "patch_triangles": 4866,
+    "patch_area_mm2": 79606.80725541798,
+    "patch_median_distance_to_inner_mm": 0.004793590528096239,
+    "patch_median_distance_to_outer_mm": 2.997574568501747,
+    "p50_mm": 0.0048861895848769776,
+    "p95_mm": 0.026039901956354295,
+    "max_mm": 0.05077185922729777,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      97.89192326723162,
+      -1.0000000088817842e-07,
+      122.92698397826342,
+      293.67577014819153,
+      219.32961497357408,
+      260.47683334956344
+     ],
+     "volume_mm3": 135173.87756238488,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      97.89192326723162,
+      -1.0000000088817842e-07,
+      121.60423491129043,
+      101.69245911103219,
+      22.911017945686606,
+      126.18841677478174
+     ],
+     "volume_mm3": 106.02009190669969,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      97.89192326723159,
+      -219.32961497357408,
+      122.9269839782634,
+      293.67577014819153,
+      1.0000000088817842e-07,
+      260.47683334956344
+     ],
+     "volume_mm3": 135173.87756139383,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      97.89192326723159,
+      -22.91101794568665,
+      121.60423491129045,
+      101.69245911103219,
+      1.0000000088817842e-07,
+      126.18841677478174
+     ],
+     "volume_mm3": 106.0200919066988,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -97.89192348273053,
+      -1e-07,
+      126.18841657478173,
+      97.89192348273053,
+      225.13096022303094,
+      260.47683334956344
+     ],
+     "volume_mm3": 129493.78360348685,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      -97.8919234827305,
+      -1.0000000440872847e-07,
+      -8.100000099999999,
+      97.8919234827305,
+      77.26095427848341,
+      126.18841677478174
+     ],
+     "volume_mm3": 111547.66570968735,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -97.89192348273053,
+      -225.13096022303094,
+      126.18841657478173,
+      97.89192348273053,
+      1.0000000088817842e-07,
+      260.47683334956344
+     ],
+     "volume_mm3": 129493.78360226007,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -97.8919234827305,
+      -77.26095427848341,
+      -8.100000099999999,
+      97.8919234827305,
+      1.0000000762954956e-07,
+      126.18841677478174
+     ],
+     "volume_mm3": 111547.66570831115,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec07.stl"
+    },
+    {
+     "index": 8,
+     "bbox_mm": [
+      -293.67577014819153,
+      -1.0000000088817842e-07,
+      122.92698397826342,
+      -97.89192326723162,
+      219.32961497357408,
+      260.47683334956344
+     ],
+     "volume_mm3": 135173.8775600898,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec08.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec08.stl"
+    },
+    {
+     "index": 9,
+     "bbox_mm": [
+      -101.6924591110322,
+      -1.0000000088817842e-07,
+      121.60423491129043,
+      -97.89192326723162,
+      22.911017945686606,
+      126.18841677478174
+     ],
+     "volume_mm3": 106.02009186316536,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec09.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec09.stl"
+    },
+    {
+     "index": 10,
+     "bbox_mm": [
+      -293.67577014819153,
+      -219.32961497357408,
+      122.9269839782634,
+      -97.8919232672316,
+      1.0000000088817842e-07,
+      260.47683334956344
+     ],
+     "volume_mm3": 135173.87755909844,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec10.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec10.stl"
+    },
+    {
+     "index": 11,
+     "bbox_mm": [
+      -101.69245911103219,
+      -22.91101794568665,
+      121.60423491129045,
+      -97.8919232672316,
+      1.0000000088817842e-07,
+      126.18841677478174
+     ],
+     "volume_mm3": 106.02009186316474,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec11.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0_sec11.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-001_4140768780f0.stl"
+   },
+   "open_throat_mm": 17.999847756538287,
+   "throat_radius_mm": 18.0,
+   "open_throat": true,
+   "section_volume_mm3": 1023202.4892342521,
+   "section_volume_fraction": 0.9992689460564091,
+   "bed_mm": 250.0,
+   "id": "FAV-001",
+   "title": "Crowe-X on OS-SE CD",
+   "run": "20261120T084006Z-screen-fc4e18",
+   "exported": true,
+   "seconds": 66.0
+  },
+  {
+   "design_hash": "7d60f705c030",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -268.36587702925897,
+    -227.0438012861313,
+    -8.1,
+    268.36587702925897,
+    227.0438012861313,
+    247.23509445190493
+   ],
+   "volume_mm3": 958786.0213279302,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.5268761293798256,
+   "flange": {
+    "brief": "room_landscape_80x50_700_hf2in_v11cd",
+    "driver": null,
+    "source": null,
+    "exit_diameter_mm": null,
+    "bore_radius_mm": 25.399999999999995,
+    "bolt_circle_mm": null,
+    "hole_count": 0,
+    "hole_diameter_mm": null,
+    "thread": null,
+    "reason": "the brief names no specific driver, so no published bolt pattern applies; exported with a flange plate and no bolt holes",
+    "front_recess_mm": 0.1,
+    "plate_outer_diameter_mm": 118.0
+   },
+   "n_triangles_mesh": 8211,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261120T225416Z-screen-bdadec\\designs\\7d60f705c030\\mesh.msh",
+    "n": 2346,
+    "n_mesh_vertices": 4239,
+    "n_mesh_triangles": 8211,
+    "patch_triangles": 4487,
+    "patch_area_mm2": 75604.275110665,
+    "patch_median_distance_to_inner_mm": 0.004948131335285604,
+    "patch_median_distance_to_outer_mm": 2.9927949203250437,
+    "p50_mm": 0.00421258770590267,
+    "p95_mm": 0.02483982680963777,
+    "max_mm": 0.04644241384936784,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      28.19591381195868,
+      -1e-07,
+      119.54596505913389,
+      268.36587702925897,
+      220.51750961742124,
+      247.20810670126863
+     ],
+     "volume_mm3": 128442.29338785226,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      89.45529219819514,
+      -1e-07,
+      114.33658528604371,
+      93.25005450891773,
+      22.893907106065853,
+      119.56754732595249
+     ],
+     "volume_mm3": 120.6037513980401,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      28.19591381195859,
+      -220.51750961742133,
+      119.54596505913389,
+      268.36587702925897,
+      1e-07,
+      247.20810670126863
+     ],
+     "volume_mm3": 128442.29338893236,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      89.45529219819517,
+      -22.893907106065793,
+      114.33658528604371,
+      93.25005450891773,
+      1.0000000088817842e-07,
+      119.56754732595249
+     ],
+     "volume_mm3": 120.60375139803713,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -89.45529247703766,
+      3.325484888275932,
+      119.56754712595247,
+      89.45529247703769,
+      227.0438012861313,
+      247.23509445190496
+     ],
+     "volume_mm3": 123532.07842623827,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      -89.45529247703766,
+      -1.0000001445083222e-07,
+      -8.100000099999999,
+      89.45529247703769,
+      76.00927685652691,
+      119.56754732595248
+     ],
+     "volume_mm3": 99030.05993789957,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -89.45529247703764,
+      -227.0438012861313,
+      119.56754712595247,
+      89.45529247703772,
+      -3.3254848882758066,
+      247.23509445190496
+     ],
+     "volume_mm3": 123532.07842705867,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -89.45529247703764,
+      -76.00927685652691,
+      -8.100000099999999,
+      89.45529247703772,
+      1.0000000722541611e-07,
+      119.56754732595248
+     ],
+     "volume_mm3": 99030.0599381974,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec07.stl"
+    },
+    {
+     "index": 8,
+     "bbox_mm": [
+      -268.36587702925897,
+      -1e-07,
+      119.54596505913388,
+      -28.195913811958675,
+      220.51750961742118,
+      247.20810670126863
+     ],
+     "volume_mm3": 128442.29339093762,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec08.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec08.stl"
+    },
+    {
+     "index": 9,
+     "bbox_mm": [
+      -93.25005450891773,
+      -1e-07,
+      114.3365852860437,
+      -89.45529219819502,
+      22.89390710606616,
+      119.56754732595249
+     ],
+     "volume_mm3": 120.60375144156541,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec09.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec09.stl"
+    },
+    {
+     "index": 10,
+     "bbox_mm": [
+      -268.36587702925897,
+      -220.51750961742144,
+      119.54596505913388,
+      -28.195913811958587,
+      1e-07,
+      247.20810670126866
+     ],
+     "volume_mm3": 128442.29339085461,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec10.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec10.stl"
+    },
+    {
+     "index": 11,
+     "bbox_mm": [
+      -93.25005450891773,
+      -22.893907106065896,
+      114.3365852860437,
+      -89.45529219819512,
+      1.0000000088817842e-07,
+      119.56754732595249
+     ],
+     "volume_mm3": 120.60375144156426,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec11.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030_sec11.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-002_7d60f705c030.stl"
+   },
+   "open_throat_mm": 25.399761997590364,
+   "throat_radius_mm": 25.399999999999995,
+   "open_throat": true,
+   "section_volume_mm3": 959375.86529365,
+   "section_volume_fraction": 1.0006151987540481,
+   "bed_mm": 250.0,
+   "id": "FAV-002",
+   "title": "favL 2in home",
+   "run": "20261120T225416Z-screen-bdadec",
+   "exported": true,
+   "seconds": 80.5
+  },
+  {
+   "design_hash": "c6f0d22ff2b0",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -246.70170296550984,
+    -214.9049039989248,
+    -8.1,
+    246.70170296550984,
+    214.9049039989248,
+    258.8918009811941
+   ],
+   "volume_mm3": 895184.3400178563,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.4960843275884597,
+   "flange": {
+    "brief": "compact500_xo900_80x50_hf1440_v11cd",
+    "driver": "FaitalPRO HF1440",
+    "source": "https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185",
+    "exit_diameter_mm": 35.8,
+    "bore_radius_mm": 18.0,
+    "bolt_circle_mm": 102.0,
+    "hole_count": 4,
+    "hole_diameter_mm": 6.6,
+    "thread": "M6",
+    "reason": null,
+    "front_recess_mm": 0.1
+   },
+   "n_triangles_mesh": 7345,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261120T205235Z-screen-f96805\\designs\\c6f0d22ff2b0\\mesh.msh",
+    "n": 2125,
+    "n_mesh_vertices": 3804,
+    "n_mesh_triangles": 7345,
+    "patch_triangles": 4051,
+    "patch_area_mm2": 68629.09203488744,
+    "patch_median_distance_to_inner_mm": 0.004976051407435423,
+    "patch_median_distance_to_outer_mm": 2.9953217239346177,
+    "p50_mm": 0.004490494631811892,
+    "p95_mm": 0.02642582566134143,
+    "max_mm": 0.05055030988287026,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      -1e-07,
+      -1e-07,
+      115.00956206087963,
+      246.70170296550984,
+      214.9049039989248,
+      258.8918009811941
+     ],
+     "volume_mm3": 173729.5786025378,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      -1.0000000044581226e-07,
+      -1.0000000440872847e-07,
+      -8.100000099999999,
+      81.71583585787114,
+      72.38364161562973,
+      125.39590059059707
+     ],
+     "volume_mm3": 49908.19928809534,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      -1e-07,
+      -214.9049039989248,
+      115.00956206087962,
+      246.70170296550984,
+      1e-07,
+      258.8918009811941
+     ],
+     "volume_mm3": 173729.57860228658,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      -1.0000001144432434e-07,
+      -72.38364161562973,
+      -8.100000099999999,
+      81.71583585787114,
+      1.0000000040413344e-07,
+      125.39590059059705
+     ],
+     "volume_mm3": 49908.19928761323,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -246.70170296550984,
+      -1e-07,
+      115.00956206087963,
+      1e-07,
+      214.9049039989248,
+      258.8918009811941
+     ],
+     "volume_mm3": 173727.57087137812,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      -81.71583585787114,
+      -1e-07,
+      -8.100000099999999,
+      1.0000000381477478e-07,
+      72.38364161562973,
+      125.39590059059707
+     ],
+     "volume_mm3": 49904.20514966801,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -246.70170296550984,
+      -214.9049039989248,
+      115.00956206087962,
+      1e-07,
+      1e-07,
+      258.8918009811941
+     ],
+     "volume_mm3": 173727.57087144163,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -81.71583585787114,
+      -72.38364161562973,
+      -8.100000099999999,
+      1.0000000035923225e-07,
+      1.0000000762954956e-07,
+      125.39590059059705
+     ],
+     "volume_mm3": 49904.205149820904,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0_sec07.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-003_c6f0d22ff2b0.stl"
+   },
+   "open_throat_mm": 17.999765036611198,
+   "throat_radius_mm": 18.0,
+   "open_throat": true,
+   "section_volume_mm3": 894539.1078228416,
+   "section_volume_fraction": 0.9992792186299843,
+   "bed_mm": 250.0,
+   "id": "FAV-003",
+   "title": "crowe c500 xo900",
+   "run": "20261120T205235Z-screen-f96805",
+   "exported": true,
+   "seconds": 61.9
+  },
+  {
+   "design_hash": "d5667867185e",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -245.78579973261623,
+    -221.248310963013,
+    -8.1,
+    245.78579973261623,
+    221.248310963013,
+    255.44744066278145
+   ],
+   "volume_mm3": 901881.6061533659,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.477959178994795,
+   "flange": {
+    "brief": "compact500_xo900_80x50_hf2in_v11cd",
+    "driver": null,
+    "source": null,
+    "exit_diameter_mm": null,
+    "bore_radius_mm": 25.399999999999995,
+    "bolt_circle_mm": null,
+    "hole_count": 0,
+    "hole_diameter_mm": null,
+    "thread": null,
+    "reason": "the brief names no specific driver, so no published bolt pattern applies; exported with a flange plate and no bolt holes",
+    "front_recess_mm": 0.1,
+    "plate_outer_diameter_mm": 118.0
+   },
+   "n_triangles_mesh": 7800,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261121T003823Z-screen-75c147\\designs\\d5667867185e\\mesh.msh",
+    "n": 2277,
+    "n_mesh_vertices": 4031,
+    "n_mesh_triangles": 7800,
+    "patch_triangles": 4352,
+    "patch_area_mm2": 70291.78838556938,
+    "patch_median_distance_to_inner_mm": 0.003607057800363592,
+    "patch_median_distance_to_outer_mm": 2.9964399887583326,
+    "p50_mm": 0.004541474262528954,
+    "p95_mm": 0.023374050635793012,
+    "max_mm": 0.043866585237727886,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      -1.0000000088817842e-07,
+      -1e-07,
+      112.28064454435278,
+      245.78579973261623,
+      221.248310963013,
+      255.44744066278145
+     ],
+     "volume_mm3": 172776.6298496878,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      -1.0000000088817842e-07,
+      -1.0000001445083222e-07,
+      -8.100000099999999,
+      91.07043723389353,
+      84.7845250663702,
+      123.67372043139076
+     ],
+     "volume_mm3": 51969.722540687886,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      -1.0000000088817842e-07,
+      -221.248310963013,
+      112.28064454435281,
+      245.78579973261623,
+      1e-07,
+      255.44744066278145
+     ],
+     "volume_mm3": 172776.6298493534,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      -1.0000001083812416e-07,
+      -84.7845250663702,
+      -8.100000099999999,
+      91.07043723389353,
+      1e-07,
+      123.67372043139076
+     ],
+     "volume_mm3": 51969.72254017386,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -245.78579973261623,
+      -1e-07,
+      112.28064454435281,
+      1e-07,
+      221.248310963013,
+      255.44744066278145
+     ],
+     "volume_mm3": 172775.0343185934,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      -91.07043723389353,
+      -1e-07,
+      -8.100000099999999,
+      1.0000000361270805e-07,
+      84.7845250663702,
+      123.67372043139076
+     ],
+     "volume_mm3": 51966.986861996564,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -245.78579973261623,
+      -221.248310963013,
+      112.2806445443528,
+      1e-07,
+      1e-07,
+      255.44744066278145
+     ],
+     "volume_mm3": 172775.03431853454,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -91.07043723389353,
+      -84.7845250663702,
+      -8.100000099999999,
+      1e-07,
+      1.0000000722541611e-07,
+      123.67372043139076
+     ],
+     "volume_mm3": 51966.98686183284,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e_sec07.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-004_d5667867185e.stl"
+   },
+   "open_throat_mm": 25.39968583387071,
+   "throat_radius_mm": 25.399999999999995,
+   "open_throat": true,
+   "section_volume_mm3": 898976.7471408603,
+   "section_volume_fraction": 0.9967791126987331,
+   "bed_mm": 250.0,
+   "id": "FAV-004",
+   "title": "favL 2in c500",
+   "run": "20261121T003823Z-screen-75c147",
+   "exported": true,
+   "seconds": 81.5
+  },
+  {
+   "design_hash": "bd66cfff0b40",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -273.9488965441218,
+    -227.70830940106254,
+    -8.1,
+    273.9488965441218,
+    227.70830940106254,
+    264.16964487788937
+   ],
+   "volume_mm3": 1018591.8961384192,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.35603719440875,
+   "flange": {
+    "brief": "room_landscape_80x50_700_hf2in_v11cd",
+    "driver": null,
+    "source": null,
+    "exit_diameter_mm": null,
+    "bore_radius_mm": 25.399999999999995,
+    "bolt_circle_mm": null,
+    "hole_count": 0,
+    "hole_diameter_mm": null,
+    "thread": null,
+    "reason": "the brief names no specific driver, so no published bolt pattern applies; exported with a flange plate and no bolt holes",
+    "front_recess_mm": 0.1,
+    "plate_outer_diameter_mm": 118.0
+   },
+   "n_triangles_mesh": 8814,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261121T011049Z-screen-0bc5aa\\designs\\bd66cfff0b40\\mesh.msh",
+    "n": 2553,
+    "n_mesh_vertices": 4545,
+    "n_mesh_triangles": 8814,
+    "patch_triangles": 4892,
+    "patch_area_mm2": 80445.7715287106,
+    "patch_median_distance_to_inner_mm": 0.003923777863746779,
+    "patch_median_distance_to_outer_mm": 2.9880131544519424,
+    "p50_mm": 0.004729011627231849,
+    "p95_mm": 0.028154500908513513,
+    "max_mm": 0.05578070268931865,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      91.3162987401468,
+      -1e-07,
+      125.53856948400521,
+      273.94889654412174,
+      223.4650374338511,
+      264.16964487788937
+     ],
+     "volume_mm3": 138027.48060762195,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      91.3162987401468,
+      -1e-07,
+      118.6324391988876,
+      98.12756389338568,
+      31.125675182628644,
+      128.03482253894472
+     ],
+     "volume_mm3": 454.15210714141733,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      91.3162987401468,
+      -223.4650374338511,
+      125.53856948400528,
+      273.94889654412174,
+      1e-07,
+      264.16964487788937
+     ],
+     "volume_mm3": 138027.48060813244,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      91.3162987401468,
+      -31.125675182628566,
+      118.6324391988876,
+      98.12756389338568,
+      1e-07,
+      128.03482253894472
+     ],
+     "volume_mm3": 454.15210714141415,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -91.31629895171388,
+      20.628297530903218,
+      128.0348223389447,
+      91.31629895171392,
+      227.70830940106254,
+      264.1629254281175
+     ],
+     "volume_mm3": 124916.18122376705,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      -91.31629895171388,
+      -1.0000001445083222e-07,
+      -8.100000099999999,
+      91.31629895171392,
+      79.13509903440873,
+      128.0348225389447
+     ],
+     "volume_mm3": 105079.87088513408,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -91.31629895171392,
+      -227.70830940106254,
+      128.0348223389447,
+      91.31629895171396,
+      -20.628297530903264,
+      264.1629254281175
+     ],
+     "volume_mm3": 124916.1812219801,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -91.31629895171392,
+      -79.13509903440873,
+      -8.100000099999999,
+      91.31629895171396,
+      1.0000000722541611e-07,
+      128.0348225389447
+     ],
+     "volume_mm3": 105079.87088599261,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec07.stl"
+    },
+    {
+     "index": 8,
+     "bbox_mm": [
+      -273.94889654412174,
+      -1e-07,
+      125.53856948400524,
+      -91.3162987401468,
+      223.4650374338511,
+      264.16964487788937
+     ],
+     "volume_mm3": 138027.48058173922,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec08.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec08.stl"
+    },
+    {
+     "index": 9,
+     "bbox_mm": [
+      -98.12756389338568,
+      -1e-07,
+      118.63243919888758,
+      -91.3162987401468,
+      31.12567518262873,
+      128.03482253894472
+     ],
+     "volume_mm3": 454.15210612193505,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec09.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec09.stl"
+    },
+    {
+     "index": 10,
+     "bbox_mm": [
+      -273.94889654412174,
+      -223.4650374338511,
+      125.53856948400522,
+      -91.31629874014676,
+      1e-07,
+      264.16964487788937
+     ],
+     "volume_mm3": 138027.48058059113,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec10.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec10.stl"
+    },
+    {
+     "index": 11,
+     "bbox_mm": [
+      -98.12756389338568,
+      -31.12567518262862,
+      118.63243919888757,
+      -91.31629874014676,
+      1e-07,
+      128.03482253894472
+     ],
+     "volume_mm3": 454.1521061218728,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec11.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40_sec11.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-005_bd66cfff0b40.stl"
+   },
+   "open_throat_mm": 25.39960412671035,
+   "throat_radius_mm": 25.399999999999995,
+   "open_throat": true,
+   "section_volume_mm3": 1013918.6350214853,
+   "section_volume_fraction": 0.9954120377997796,
+   "bed_mm": 250.0,
+   "id": "FAV-005",
+   "title": "favP1 split 2in",
+   "run": "20261121T011049Z-screen-0bc5aa",
+   "exported": true,
+   "seconds": 61.5
+  },
+  {
+   "design_hash": "aa8c16949362",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -298.95380186741846,
+    -206.67364788799787,
+    -8.1,
+    298.95380186741846,
+    206.67364788799787,
+    248.74852501699388
+   ],
+   "volume_mm3": 1121545.8904280858,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.1275395888988773,
+   "flange": {
+    "brief": "room_landscape_80x50_900_hf1440_v11cd_open115",
+    "driver": "FaitalPRO HF1440",
+    "source": "https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185",
+    "exit_diameter_mm": 35.8,
+    "bore_radius_mm": 18.0,
+    "bolt_circle_mm": 102.0,
+    "hole_count": 4,
+    "hole_diameter_mm": 6.6,
+    "thread": "M6",
+    "reason": null,
+    "front_recess_mm": 0.1
+   },
+   "n_triangles_mesh": 8954,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261125T185314Z-screen-5194ae\\designs\\aa8c16949362\\mesh.msh",
+    "n": 3039,
+    "n_mesh_vertices": 4616,
+    "n_mesh_triangles": 8954,
+    "patch_triangles": 5847,
+    "patch_area_mm2": 92291.615087029,
+    "patch_median_distance_to_inner_mm": 0.003122123026997574,
+    "patch_median_distance_to_outer_mm": 2.978561090382975,
+    "p50_mm": 0.0026573812076504054,
+    "p95_mm": 0.012398103178367658,
+    "max_mm": 0.04989359881754553,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      30.28941572621724,
+      -1e-07,
+      156.36587934393043,
+      298.95380186741846,
+      206.67322184161733,
+      248.74852501699388
+     ],
+     "volume_mm3": 164967.7743940351,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      30.289415726217175,
+      -206.67322184161716,
+      156.36587934393054,
+      298.95380186741846,
+      1e-07,
+      248.74852501699388
+     ],
+     "volume_mm3": 164967.77439530846,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      -99.65126738913952,
+      -1e-07,
+      120.32426240849695,
+      99.65126738913946,
+      206.67364788799787,
+      228.76595181560546
+     ],
+     "volume_mm3": 150347.39205413166,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      -73.08029429193984,
+      -1.0000000440872847e-07,
+      -8.100000099999999,
+      73.0802942919399,
+      62.3000001,
+      120.32426260849697
+     ],
+     "volume_mm3": 84875.8867441593,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -99.65126738913952,
+      -206.67364788799787,
+      120.32426240849695,
+      99.65126738913946,
+      1e-07,
+      228.76595181560546
+     ],
+     "volume_mm3": 150347.39206022932,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      -73.08029429193981,
+      -62.3000001,
+      -8.100000099999999,
+      73.08029429193954,
+      1.0000000762954956e-07,
+      120.32426260849697
+     ],
+     "volume_mm3": 84875.88674415402,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -298.95380186741846,
+      -1e-07,
+      156.3658793439306,
+      -30.28941572621719,
+      206.67322184161733,
+      248.74852501699388
+     ],
+     "volume_mm3": 164967.77439407376,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -298.95380186741846,
+      -206.67322184161736,
+      156.3658793439306,
+      -30.2894157262172,
+      1e-07,
+      248.74852501699388
+     ],
+     "volume_mm3": 164967.77438952192,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362_sec07.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-006_aa8c16949362.stl"
+   },
+   "open_throat_mm": 17.999966188886155,
+   "throat_radius_mm": 18.0,
+   "open_throat": true,
+   "section_volume_mm3": 1130317.6551756135,
+   "section_volume_fraction": 1.0078211376122823,
+   "bed_mm": 250.0,
+   "id": "FAV-006",
+   "title": "rolled_v3_s2",
+   "run": "20261125T185314Z-screen-5194ae",
+   "exported": true,
+   "seconds": 301.0
+  },
+  {
+   "design_hash": "6a04b927cdaa",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -287.7318706393181,
+    -221.47587112174682,
+    -8.1,
+    287.7318706393181,
+    221.47587112174682,
+    392.35270325844346
+   ],
+   "volume_mm3": 1167104.321355133,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.068061140763984,
+   "flange": {
+    "brief": "room_landscape_80x50_900_hf1440_v11cd_open115",
+    "driver": "FaitalPRO HF1440",
+    "source": "https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185",
+    "exit_diameter_mm": 35.8,
+    "bore_radius_mm": 18.0,
+    "bolt_circle_mm": 102.0,
+    "hole_count": 4,
+    "hole_diameter_mm": 6.6,
+    "thread": "M6",
+    "reason": null,
+    "front_recess_mm": 0.1
+   },
+   "n_triangles_mesh": 11386,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261126T134417Z-screen-73885f\\designs\\6a04b927cdaa\\mesh.msh",
+    "n": 3343,
+    "n_mesh_vertices": 5852,
+    "n_mesh_triangles": 11386,
+    "patch_triangles": 6439,
+    "patch_area_mm2": 100625.22656775944,
+    "patch_median_distance_to_inner_mm": 0.0031926877913558264,
+    "patch_median_distance_to_outer_mm": 2.7652975396326145,
+    "p50_mm": 0.0029159735649735433,
+    "p95_mm": 0.011417077893572927,
+    "max_mm": 0.03575701799422343,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      95.91062344643933,
+      -1e-07,
+      192.12635152922175,
+      287.7318706393181,
+      221.46019916100195,
+      381.2474478264734
+     ],
+     "volume_mm3": 138057.2181777134,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      95.91062344643935,
+      -1e-07,
+      122.33384464436978,
+      171.06878672223047,
+      70.78995620078618,
+      192.1263517292218
+     ],
+     "volume_mm3": 15601.155463867022,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      95.91062344643933,
+      -221.46019916100195,
+      192.12635152922167,
+      287.7318706393181,
+      1e-07,
+      381.24744782647343
+     ],
+     "volume_mm3": 138057.21818157224,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      95.91062344643935,
+      -70.78995620078605,
+      122.33384464436978,
+      171.06878672223047,
+      1.0000000088817842e-07,
+      192.12635172922177
+     ],
+     "volume_mm3": 15601.15546388069,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -95.9106236484896,
+      67.77675213620797,
+      192.12635152922175,
+      95.91062364848952,
+      221.4758711217468,
+      392.35270325844346
+     ],
+     "volume_mm3": 140780.92472215107,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      -95.9106236484896,
+      -1.0000000440872847e-07,
+      -8.100000099999999,
+      95.91062364848952,
+      76.41106002939674,
+      192.12635172922182
+     ],
+     "volume_mm3": 133413.47571195968,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -95.91062364848973,
+      -221.4758711217468,
+      192.12635152922167,
+      95.91062364848963,
+      -67.77675213620793,
+      392.35270325844346
+     ],
+     "volume_mm3": 140780.9247253865,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -95.91062364848973,
+      -76.41106002939675,
+      -8.100000099999999,
+      95.91062364848963,
+      1.0000000762954956e-07,
+      192.12635172922177
+     ],
+     "volume_mm3": 133413.47571179728,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec07.stl"
+    },
+    {
+     "index": 8,
+     "bbox_mm": [
+      -287.7318706393181,
+      -1e-07,
+      192.12635152922175,
+      -95.91062344643936,
+      221.46019916100195,
+      381.2474478264735
+     ],
+     "volume_mm3": 138051.38030077034,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec08.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec08.stl"
+    },
+    {
+     "index": 9,
+     "bbox_mm": [
+      -171.06878672223047,
+      -1e-07,
+      122.33384464436979,
+      -95.91062344643939,
+      70.78995620078584,
+      192.12635172922182
+     ],
+     "volume_mm3": 15598.760653071377,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec09.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec09.stl"
+    },
+    {
+     "index": 10,
+     "bbox_mm": [
+      -287.7318706393181,
+      -221.46019916100195,
+      192.12635152922172,
+      -95.91062344643936,
+      1e-07,
+      381.24744782647343
+     ],
+     "volume_mm3": 138051.38030664643,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec10.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec10.stl"
+    },
+    {
+     "index": 11,
+     "bbox_mm": [
+      -171.06878672223047,
+      -70.78995620078585,
+      122.3338446443698,
+      -95.91062344643939,
+      1.0000000088817842e-07,
+      192.12635172922174
+     ],
+     "volume_mm3": 15598.760653073641,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec11.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa_sec11.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-008_6a04b927cdaa.stl"
+   },
+   "open_throat_mm": 17.999988735994382,
+   "throat_radius_mm": 18.0,
+   "open_throat": true,
+   "section_volume_mm3": 1163005.8300718896,
+   "section_volume_fraction": 0.9964883248153132,
+   "bed_mm": 250.0,
+   "id": "FAV-008",
+   "title": "sculpted_beak_r4",
+   "run": "20261126T134417Z-screen-73885f",
+   "exported": true,
+   "seconds": 149.9
+  },
+  {
+   "design_hash": "ade407ab4ebf",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -224.7089921873308,
+    -159.3733339593852,
+    -8.1,
+    224.7089921873308,
+    159.3733339593852,
+    212.55067417795806
+   ],
+   "volume_mm3": 541553.8293580721,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.7737028706818956,
+   "flange": {
+    "brief": "room_landscape_80x50_900_hf1440_v11cd_open115_pm5const_size5",
+    "driver": "FaitalPRO HF1440",
+    "source": "https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185",
+    "exit_diameter_mm": 35.8,
+    "bore_radius_mm": 18.0,
+    "bolt_circle_mm": 102.0,
+    "hole_count": 4,
+    "hole_diameter_mm": 6.6,
+    "thread": "M6",
+    "reason": null,
+    "front_recess_mm": 0.1
+   },
+   "n_triangles_mesh": 3500,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261126T023830Z-screen-8991b8\\designs\\ade407ab4ebf\\mesh.msh",
+    "n": 1312,
+    "n_mesh_vertices": 1840,
+    "n_mesh_triangles": 3500,
+    "patch_triangles": 2467,
+    "patch_area_mm2": 38698.3630233234,
+    "patch_median_distance_to_inner_mm": 0.002425799349495373,
+    "patch_median_distance_to_outer_mm": 2.983694238278851,
+    "p50_mm": 0.0025083075503032357,
+    "p95_mm": 0.022728382877340865,
+    "max_mm": 0.08094483032868913,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      -1.0000000041433961e-07,
+      -1.0000001421085471e-07,
+      -8.100000099999999,
+      224.7089921873308,
+      159.3733339593852,
+      212.55067417795806
+     ],
+     "volume_mm3": 135375.72837944058,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      -1.0000001144432434e-07,
+      -159.3733339593852,
+      -8.100000099999999,
+      224.7089921873308,
+      1.0000001421085471e-07,
+      212.55067417795806
+     ],
+     "volume_mm3": 135375.72837944058,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      -224.7089921873308,
+      -1.0000001421085471e-07,
+      -8.100000099999999,
+      1.0000000381477478e-07,
+      159.3733339593852,
+      212.55067417795806
+     ],
+     "volume_mm3": 135376.07032813918,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      -224.7089921873308,
+      -159.3733339593852,
+      -8.100000099999999,
+      1.0000000035923225e-07,
+      1.0000001421085471e-07,
+      212.55067417795806
+     ],
+     "volume_mm3": 135376.07032813923,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf_sec03.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-009_ade407ab4ebf.stl"
+   },
+   "open_throat_mm": 17.99989764394508,
+   "throat_radius_mm": 18.0,
+   "open_throat": true,
+   "section_volume_mm3": 541503.5974151596,
+   "section_volume_fraction": 0.9999072447830862,
+   "bed_mm": 250.0,
+   "id": "FAV-009",
+   "title": "iwar_beak_pm5",
+   "run": "20261126T023830Z-screen-8991b8",
+   "exported": true,
+   "seconds": 29.7
+  },
+  {
+   "design_hash": "29362ea758c4",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -283.45875711999724,
+    -218.18672718069323,
+    -8.1,
+    283.45875711999724,
+    218.18672718069323,
+    413.4128994027949
+   ],
+   "volume_mm3": 1134447.1962384186,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.182178749059249,
+   "flange": {
+    "brief": "room_landscape_80x50_900_hf1440_v11cd_open115",
+    "driver": "FaitalPRO HF1440",
+    "source": "https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185",
+    "exit_diameter_mm": 35.8,
+    "bore_radius_mm": 18.0,
+    "bolt_circle_mm": 102.0,
+    "hole_count": 4,
+    "hole_diameter_mm": 6.6,
+    "thread": "M6",
+    "reason": null,
+    "front_recess_mm": 0.1
+   },
+   "n_triangles_mesh": 11153,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261126T115134Z-screen-2f0c92\\designs\\29362ea758c4\\mesh.msh",
+    "n": 3276,
+    "n_mesh_vertices": 5736,
+    "n_mesh_triangles": 11153,
+    "patch_triangles": 6305,
+    "patch_area_mm2": 98065.30424482182,
+    "patch_median_distance_to_inner_mm": 0.002044037279108863,
+    "patch_median_distance_to_outer_mm": 2.6950302213122117,
+    "p50_mm": 0.0026219257894943204,
+    "p95_mm": 0.009602434354386773,
+    "max_mm": 0.03475039787476619,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      94.48625226295661,
+      -1.0000000088817842e-07,
+      202.65644960139744,
+      283.45875711999724,
+      218.17128847134762,
+      380.5167598957087
+     ],
+     "volume_mm3": 125058.66024872781,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      94.48625226295661,
+      -1.0000000088817842e-07,
+      120.06177597077584,
+      186.92815295809874,
+      83.03752889213645,
+      202.65644980139749
+     ],
+     "volume_mm3": 22681.6706901875,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      94.48625226295644,
+      -218.17128847134762,
+      202.65644960139744,
+      283.45875711999724,
+      1e-07,
+      380.5167598957087
+     ],
+     "volume_mm3": 125058.66024898108,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      94.48625226295644,
+      -83.03752889213719,
+      120.06177597077584,
+      186.92815295809876,
+      1.000000004440892e-07,
+      202.65644980139749
+     ],
+     "volume_mm3": 22681.67069025801,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -94.4862524733324,
+      71.0900970523507,
+      202.65644960139744,
+      94.48625247333246,
+      218.18672718069323,
+      413.4128994027949
+     ],
+     "volume_mm3": 131038.4250735513,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      -94.4862524733324,
+      -1.0000000440872847e-07,
+      -8.100000099999999,
+      94.48625247333243,
+      85.55338859960959,
+      202.65644980139749
+     ],
+     "volume_mm3": 138913.62158342992,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -94.4862524733324,
+      -218.18672718069323,
+      202.65644960139744,
+      94.48625247333246,
+      -71.0900970523507,
+      413.4128994027949
+     ],
+     "volume_mm3": 131038.4250732704,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -94.4862524733324,
+      -85.55338859960959,
+      -8.100000099999999,
+      94.48625247333243,
+      1.0000000762954956e-07,
+      202.65644980139749
+     ],
+     "volume_mm3": 138913.62158329217,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec07.stl"
+    },
+    {
+     "index": 8,
+     "bbox_mm": [
+      -283.45875711999724,
+      -1.0000000088817842e-07,
+      202.65644960139744,
+      -94.48625226295624,
+      218.17128847134762,
+      380.5167598957087
+     ],
+     "volume_mm3": 125062.78708249108,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec08.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec08.stl"
+    },
+    {
+     "index": 9,
+     "bbox_mm": [
+      -186.92815295809876,
+      -1.0000000088817842e-07,
+      120.06177597077584,
+      -94.48625226295624,
+      83.03752889213807,
+      202.65644980139749
+     ],
+     "volume_mm3": 22683.954936126247,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec09.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec09.stl"
+    },
+    {
+     "index": 10,
+     "bbox_mm": [
+      -283.45875711999724,
+      -218.17128847134762,
+      202.65644960139747,
+      -94.48625226295638,
+      1e-07,
+      380.5167598957087
+     ],
+     "volume_mm3": 125062.78708221596,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec10.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec10.stl"
+    },
+    {
+     "index": 11,
+     "bbox_mm": [
+      -186.92815295809876,
+      -83.0375288921372,
+      120.06177597077584,
+      -94.48625226295638,
+      1.000000004440892e-07,
+      202.65644980139749
+     ],
+     "volume_mm3": 22683.954936064387,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec11.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4_sec11.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-010_29362ea758c4.stl"
+   },
+   "open_throat_mm": 17.99998885216115,
+   "throat_radius_mm": 18.0,
+   "open_throat": true,
+   "section_volume_mm3": 1130878.239228596,
+   "section_volume_fraction": 0.9968540122258167,
+   "bed_mm": 250.0,
+   "id": "FAV-010",
+   "title": "sculpted_sweep_r3",
+   "run": "20261126T115134Z-screen-2f0c92",
+   "exported": true,
+   "seconds": 155.7
+  },
+  {
+   "design_hash": "359540d37d77",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -185.28148591034764,
+    -172.14085377339757,
+    -8.1,
+    185.28148591034764,
+    172.14085377339757,
+    232.2524676237426
+   ],
+   "volume_mm3": 563757.9722178758,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.5079052853118737,
+   "flange": {
+    "brief": "room_landscape_80x60_700_hf1440_v11cd_home400B",
+    "driver": "FaitalPRO HF1440",
+    "source": "https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502020185",
+    "exit_diameter_mm": 35.8,
+    "bore_radius_mm": 18.0,
+    "bolt_circle_mm": 102.0,
+    "hole_count": 4,
+    "hole_diameter_mm": 6.6,
+    "thread": "M6",
+    "reason": null,
+    "front_recess_mm": 0.1
+   },
+   "n_triangles_mesh": 6465,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261201T014950Z-screen-a09307\\designs\\359540d37d77\\mesh.msh",
+    "n": 2386,
+    "n_mesh_vertices": 3350,
+    "n_mesh_triangles": 6465,
+    "patch_triangles": 4561,
+    "patch_area_mm2": 42254.0376364537,
+    "patch_median_distance_to_inner_mm": 0.002073059689997001,
+    "patch_median_distance_to_outer_mm": 2.9048785878562846,
+    "p50_mm": 0.0021222156737745416,
+    "p95_mm": 0.006437153938060801,
+    "max_mm": 0.027124289998561053,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      -1.0000000041433961e-07,
+      -1.0000000440872847e-07,
+      -8.100000099999999,
+      185.28148591034764,
+      172.14085377339757,
+      232.2524676237426
+     ],
+     "volume_mm3": 140938.22575560337,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      -1.0000001144432434e-07,
+      -172.14085377339757,
+      -8.100000099999999,
+      185.28148591034764,
+      1.0000000266453525e-07,
+      232.2524676237426
+     ],
+     "volume_mm3": 140938.2257556022,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      -185.28148591034764,
+      -1.0000000266453525e-07,
+      -8.100000099999999,
+      1.0000000381477478e-07,
+      172.14085377339757,
+      232.2524676237426
+     ],
+     "volume_mm3": 140938.42490422737,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      -185.28148591034764,
+      -172.14085377339757,
+      -8.100000099999999,
+      1.0000000035923225e-07,
+      1.0000000762954956e-07,
+      232.2524676237426
+     ],
+     "volume_mm3": 140938.42490422731,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77_sec03.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-011_359540d37d77.stl"
+   },
+   "open_throat_mm": 17.99999386305965,
+   "throat_radius_mm": 18.0,
+   "open_throat": true,
+   "section_volume_mm3": 563753.3013196603,
+   "section_volume_fraction": 0.9999917147101315,
+   "bed_mm": 250.0,
+   "id": "FAV-011",
+   "title": "rd2c_B_y01",
+   "run": "20261201T014950Z-screen-a09307",
+   "exported": true,
+   "seconds": 92.6
+  },
+  {
+   "design_hash": "521ba24f0c73",
+   "family": "FREEFORM",
+   "span": "quarter",
+   "wall_mm": 3.0,
+   "bbox_mm": [
+    -249.99033125440843,
+    -194.99625096340475,
+    -8.1,
+    249.99033125440843,
+    194.99625096340475,
+    286.15430032864145
+   ],
+   "volume_mm3": 918300.9151483258,
+   "valid": true,
+   "watertight": true,
+   "solids": 1,
+   "self_intersection": false,
+   "min_wall_mm": 2.3450801441454625,
+   "flange": {
+    "brief": "fav008_compact500_xo1000_v11cd_pm5const",
+    "driver": null,
+    "source": null,
+    "exit_diameter_mm": null,
+    "bore_radius_mm": 18.0,
+    "bolt_circle_mm": null,
+    "hole_count": 0,
+    "hole_diameter_mm": null,
+    "thread": null,
+    "reason": "the brief names no specific driver, so no published bolt pattern applies; exported with a flange plate and no bolt holes",
+    "front_recess_mm": 0.1,
+    "plate_outer_diameter_mm": 118.0
+   },
+   "n_triangles_mesh": 10909,
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261203T051114Z-screen-b0be29\\designs\\521ba24f0c73\\mesh.msh",
+    "n": 3069,
+    "n_mesh_vertices": 5603,
+    "n_mesh_triangles": 10909,
+    "patch_triangles": 5899,
+    "patch_area_mm2": 76597.8427399002,
+    "patch_median_distance_to_inner_mm": 0.001752777674351543,
+    "patch_median_distance_to_outer_mm": 2.8164016049103893,
+    "p50_mm": 0.0014707450490375226,
+    "p95_mm": 0.008549142325469513,
+    "max_mm": 0.04086191903960949,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported inner sheet",
+    "method": "0.02 mm tessellation of the exported inner face; exact point-triangle distance"
+   },
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      -1.000000004440892e-07,
+      -1e-07,
+      109.25296979542676,
+      249.99033125440843,
+      194.99625096329743,
+      286.15430032864
+     ],
+     "volume_mm3": 173881.47562951688,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      -1.000000004440892e-07,
+      -1.0000001445083222e-07,
+      -8.100000099999999,
+      122.89376693298867,
+      70.77606769070138,
+      139.02715026432074
+     ],
+     "volume_mm3": 51892.959732223535,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      243.90064608532674,
+      -1e-07,
+      112.9446502903058,
+      249.99033125440843,
+      72.65943237993356,
+      139.02715026432074
+     ],
+     "volume_mm3": 3637.008744549067,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      -1.000000004440892e-07,
+      -194.99625096329743,
+      109.25296979542678,
+      249.99033125440843,
+      1e-07,
+      286.15430032864
+     ],
+     "volume_mm3": 173881.47562960885,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -1.0000001083812416e-07,
+      -70.77606769070138,
+      -8.100000099999999,
+      122.89376693298868,
+      1e-07,
+      139.02715026432074
+     ],
+     "volume_mm3": 51892.959732440184,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      243.90064608532674,
+      -72.65943237993356,
+      112.9446502903058,
+      249.99033125440843,
+      1e-07,
+      139.02715026432074
+     ],
+     "volume_mm3": 3637.0087445485756,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -249.99033125440843,
+      -1e-07,
+      109.25296979542675,
+      1e-07,
+      194.99625096329743,
+      286.15430032864
+     ],
+     "volume_mm3": 173879.9392491479,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -122.89376693298867,
+      -1e-07,
+      -8.100000099999999,
+      1.0000000361270805e-07,
+      70.77606769070138,
+      139.02715026432074
+     ],
+     "volume_mm3": 51885.08550834619,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec07.stl"
+    },
+    {
+     "index": 8,
+     "bbox_mm": [
+      -249.99033125440843,
+      -1e-07,
+      112.9446502903058,
+      -243.90064608532674,
+      72.65943237993356,
+      139.02715026432074
+     ],
+     "volume_mm3": 3637.021864648549,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec08.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec08.stl"
+    },
+    {
+     "index": 9,
+     "bbox_mm": [
+      -249.99033125440843,
+      -194.99625096329743,
+      109.2529697954268,
+      1e-07,
+      1e-07,
+      286.15430032864
+     ],
+     "volume_mm3": 173879.93924925663,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec09.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec09.stl"
+    },
+    {
+     "index": 10,
+     "bbox_mm": [
+      -122.89376693298868,
+      -70.77606769070138,
+      -8.100000099999999,
+      1e-07,
+      1.0000000722541611e-07,
+      139.02715026432074
+     ],
+     "volume_mm3": 51885.08550856965,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec10.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec10.stl"
+    },
+    {
+     "index": 11,
+     "bbox_mm": [
+      -249.99033125440843,
+      -72.65943237993356,
+      112.9446502903058,
+      -243.90064608532674,
+      1e-07,
+      139.02715026432074
+     ],
+     "volume_mm3": 3637.0218646488875,
+     "valid": true,
+     "watertight": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec11.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73_sec11.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\HOME500_521ba24f0c73.stl"
+   },
+   "open_throat_mm": 17.99999846371865,
+   "throat_radius_mm": 18.0,
+   "open_throat": true,
+   "section_volume_mm3": 917626.9814575049,
+   "section_volume_fraction": 0.9992661080047904,
+   "bed_mm": 250.0,
+   "id": "HOME500",
+   "title": "fav008 compact 500",
+   "run": "20261203T051114Z-screen-b0be29",
+   "exported": true,
+   "seconds": 267.9
+  },
+  {
+   "id": "FAV-007",
+   "design_hash": "ce14b43d58c8",
+   "title": "x_s2b_fold_open_b",
+   "run": "20261122T161653Z-screen-c963ef",
+   "exported": true,
+   "family": "OSSE",
+   "path": "formula (mesh.build.export_step)",
+   "valid": true,
+   "solids": 1,
+   "watertight": true,
+   "self_intersection": false,
+   "volume_mm3": 1234227.960411971,
+   "bbox_mm": [
+    -194.31566939525533,
+    -175.94304794478919,
+    -6.000000100000001,
+    194.31566939533144,
+    175.94304794486771,
+    294.62073274858005
+   ],
+   "min_wall_mm": null,
+   "wall_note": "formula path: the mesher owns the shell; this lane did not re-derive or change it, so its thickness is not re-measured",
+   "flange": null,
+   "flange_note": "formula path has no driver flange (outside this lane's scope)",
+   "sections": [
+    {
+     "index": 0,
+     "bbox_mm": [
+      -9.999999644728632e-08,
+      -1.0000002207764721e-07,
+      144.0272065336803,
+      194.31566939533144,
+      175.94304794486771,
+      294.62073274858
+     ],
+     "volume_mm3": 258167.81797576524,
+     "valid": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec00.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec00.stl"
+    },
+    {
+     "index": 1,
+     "bbox_mm": [
+      -9.999999889781788e-08,
+      -1.0000001128945168e-07,
+      -6.0000001,
+      63.70663339518697,
+      66.48495521489689,
+      144.31036642429004
+     ],
+     "volume_mm3": 50958.554371750535,
+     "valid": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec01.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec01.stl"
+    },
+    {
+     "index": 2,
+     "bbox_mm": [
+      -1.0000003206948792e-07,
+      -175.94304794478919,
+      144.02720653190838,
+      194.31566939533144,
+      1.0003925038072338e-07,
+      294.62073274858
+     ],
+     "volume_mm3": 258918.360985566,
+     "valid": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec02.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec02.stl"
+    },
+    {
+     "index": 3,
+     "bbox_mm": [
+      -1.00000011261042e-07,
+      -66.48495519715696,
+      -6.0000001,
+      63.706633395391016,
+      1.0003925038072338e-07,
+      144.31036642429004
+     ],
+     "volume_mm3": 51862.22082507509,
+     "valid": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec03.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec03.stl"
+    },
+    {
+     "index": 4,
+     "bbox_mm": [
+      -194.3156693952553,
+      -9.999999305077458e-08,
+      144.02720653190838,
+      1.000380566689273e-07,
+      175.9430479448677,
+      294.62073274858
+     ],
+     "volume_mm3": 257992.9823899892,
+     "valid": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec04.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec04.stl"
+    },
+    {
+     "index": 5,
+     "bbox_mm": [
+      -63.70663339538618,
+      -9.999999779563575e-08,
+      -6.0000001,
+      1.000380566689273e-07,
+      66.48495519716319,
+      144.31036642429004
+     ],
+     "volume_mm3": 50753.83788838977,
+     "valid": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec05.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec05.stl"
+    },
+    {
+     "index": 6,
+     "bbox_mm": [
+      -194.31566939525527,
+      -175.94304794478916,
+      144.0272065336803,
+      1.000380566689273e-07,
+      1.0003925038072338e-07,
+      294.62073274858
+     ],
+     "volume_mm3": 258136.48092847416,
+     "valid": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec06.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec06.stl"
+    },
+    {
+     "index": 7,
+     "bbox_mm": [
+      -63.70663339518211,
+      -66.48495521489174,
+      -6.0000001,
+      1.000380566689273e-07,
+      1.0003925038072338e-07,
+      144.31036642429004
+     ],
+     "volume_mm3": 50928.23253407136,
+     "valid": true,
+     "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec07.step",
+     "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8_sec07.stl"
+    }
+   ],
+   "paths": {
+    "step": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8.step",
+    "stl": "C:\\Users\\hunte\\Hrns\\hornfab-build-lane\\docs\\evidence\\printable_horns_2026-12-08\\FAV-007_ce14b43d58c8.stl"
+   },
+   "deviation": {
+    "mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261122T161653Z-screen-c963ef\\designs\\ce14b43d58c8\\mesh.msh",
+    "n": 1757,
+    "n_mesh_vertices": 2462,
+    "n_mesh_triangles": 4695,
+    "patch_triangles": 3320,
+    "patch_area_mm2": 50719.17413305433,
+    "patch_max_radius_mm": 249.2914575607998,
+    "p50_mm": 0.003361242295355438,
+    "p95_mm": 0.010956784772313844,
+    "max_mm": 0.03870862786857245,
+    "within_target": true,
+    "direction": "solved-mesh inner-wall patch vertices -> exported solid",
+    "method": "0.05 mm tessellation of the exported solid; exact point-triangle distance"
+   },
+   "section_volume_mm3": 1237718.4878990813,
+   "section_volume_fraction": 1.0028281059893873,
+   "bed_mm": 250.0,
+   "seconds": 200.2
+  }
+ ]
+}

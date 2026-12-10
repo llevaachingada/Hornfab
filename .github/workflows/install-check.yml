@@ -1,0 +1,148 @@
+name: Install check (manual)
+
+# Plan E "Clean-machine install" (docs/plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md), 2026-12-08.
+#
+# Manually started only. This is not part of the push/PR gate (that is ci.yml): it checks the
+# DOCUMENTED install on a clean Windows and macOS machine. A fresh runner has no runs/, no Julia
+# and no NVIDIA GPU, so BEM/Julia solving is out of scope by design. What it does prove:
+#
+#   1. the README command installs the solver stack, BoTorch and ribs into ONE environment;
+#   2. `hornlab-search doctor` is clean apart from the two environment checks that need a GPU
+#      (gpu, backend) -- those two are allowed and every other failure fails the job;
+#   3. a small Explorer snapshot written under a temp dir loads through the production
+#      explorer.query path (the 72 MB owner-held bundle in docs/guides/EXPLORER_DATA_BUNDLE.md is
+#      not in git, and tools/data/explorer_bundle.py unpack needs an existing runs/ tree);
+#   4. a bounded offline test selection passes (not the full suite, no solver, no GPU).
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: install-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install-check:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        python: ["3.12"]
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Create the documented environment and install the documented extras
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv .venv
+          if [ -f .venv/Scripts/python.exe ]; then
+            PY=.venv/Scripts/python.exe
+          else
+            PY=.venv/bin/python
+          fi
+          echo "PY=$PY" >> "$GITHUB_ENV"
+          "$PY" -m pip install --upgrade pip
+          # README "Install and first run": ONE environment, dev + crosscheck + bayes + qd.
+          "$PY" -m pip install -e ".[dev,crosscheck,bayes,qd]"
+
+      - name: Optional stacks import in the same interpreter
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$PY" - <<'PY'
+          import importlib.metadata as md
+          import sys
+
+          names = {
+              "numpy": "numpy", "scipy": "scipy", "torch": "torch", "botorch": "botorch",
+              "gpytorch": "gpytorch", "linear_operator": "linear_operator", "ribs": "ribs",
+              "numba": "numba", "sklearn": "scikit-learn", "gmsh": "gmsh",
+              "hornlab_mesher": "hornlab-waveguide-mesher",
+              "hornlab_beat_bem": "hornlab-beat-bem",
+              "hornlab_plots": "hornlab-plots",
+          }
+          for module, dist in names.items():
+              __import__(module)
+              print(f"{module} {md.version(dist)}")
+          if sys.version_info[:2] != (3, 12):
+              raise SystemExit(f"expected Python 3.12, got {sys.version.split()[0]}")
+          print("one-environment import check OK")
+          PY
+
+      - name: Doctor (gpu and backend failures are the only allowed ones)
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          "$PY" -m hornlab_search.cli doctor 2>&1 | tee doctor.txt
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "doctor exit status: $rc"
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 1 ]; then
+            echo "doctor did not finish (exit $rc)"
+            exit 1
+          fi
+          "$PY" - <<'PY'
+          text = open("doctor.txt", encoding="utf-8").read()
+          fails = {line.split()[1] for line in text.splitlines() if line.startswith("FAIL")}
+          allowed = {"gpu", "backend"}          # no NVIDIA GPU and no Julia/BEAT on a hosted runner
+          print("doctor failures:", sorted(fails))
+          if "doctor " not in text:
+              raise SystemExit("doctor printed no summary line:\n" + text)
+          if fails - allowed:
+              raise SystemExit(f"unexpected doctor failure(s): {sorted(fails - allowed)}\n{text}")
+          if text.count("PASS") < 9:
+              raise SystemExit("doctor ran too few passing checks:\n" + text)
+          print("doctor OK: GPU/backend are the only failures")
+          PY
+
+      - name: Load a small Explorer snapshot (fixture, no runs/)
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$PY" - <<'PY'
+          import sys
+          import tempfile
+          from pathlib import Path
+
+          sys.path.insert(0, "tests")
+          from di_fixtures import di_repo
+          from hornlab_search.explorer import query as Q
+
+          with tempfile.TemporaryDirectory() as td:
+              root, snap = di_repo(Path(td))
+              meta = Q.meta(snap)
+              assert meta["n_observations"] == 9, meta["n_observations"]
+              page = Q.run_query(snap, {"sort": "width_mm", "page_size": "200"})
+              assert page["rows"], "query returned no rows"
+              print("explorer snapshot", snap.generation, "loaded:",
+                    meta["n_observations"], "observations,", len(page["rows"]), "ranked rows")
+          PY
+
+      - name: Bounded offline test set
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$PY" -m pytest tests/test_explorer.py \
+            -m "not slow and not gpu and not crosscheck and not native" \
+            -k "query_path_imports_no_solver or sort_exact or pinned_generation or empty_archive or manifest_reproduces" \
+            -p no:cacheprovider -q

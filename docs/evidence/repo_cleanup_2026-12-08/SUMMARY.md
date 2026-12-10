@@ -6,11 +6,11 @@ Worker H, plan step 2 (`docs/plan/PARALLEL_BUILD_LANE_PLAN_2026-12-08.md`). Noth
 
 | class | rows | MB | meaning |
 |---|---:|---:|---|
-| current | 165 | 756.0 | keep exactly where it is (live reader/contract/config/bulk tree) |
-| history | 558 | 72.7 | keep, but retire to docs/archive/2026-12 or repoint before removal |
+| current | 167 | 789.4 | keep exactly where it is (live reader/contract/config/bulk tree) |
+| history | 560 | 72.7 | keep, but retire to docs/archive/2026-12 or repoint before removal |
 | remove | 437 | 7.9 | plan can delete once any reader is moved; tag pre-cleanup-2026-12-08 is the way back |
 
-Rows: 1160 (1133 file rows, 27 whole-directory rows). Tracked at build: 9066 files; candidate set 1133. Missing on disk: 0.
+Rows: 1164 (1137 file rows, 27 whole-directory rows). Tracked at build: 9368 files; candidate set 1137. Missing on disk: 0.
 
 Class rule: a file read by a test/tool/config/skill/workflow/hash manifest is never `remove`; documentation-only references make a scratch file `history`, not `remove`. Therefore **no doc, plan, handoff, queue spec, evidence file or config is classed `remove`** — the only removes are `scratch/` and root `scratch_*.json`. `remove-with-reader` rows are class `remove` and name the reader they must move with (plan step 6).
 
@@ -323,7 +323,7 @@ General caveat: a tool can build a path at run time from parts (`REPO / "scratch
 
 ## Judgement calls and assumptions
 
-1. A code/docstring **citation** of a doc or scratch path counts as a blocker (`current`), not as proof of a runtime read. This errs toward keeping files: it is why 25 plan files, 10 handoffs and 64 queue files are `current` rather than `history`.
+1. A code/docstring **citation** of a doc or scratch path counts as a blocker (`current`), not as proof of a runtime read. This errs toward keeping files: it is why 25 plan files, 12 handoffs and 64 queue files are `current` rather than `history`.
 2. Citations from one scratch file to another count as documentation, so 259 fable-architecture files are `history`. They can be deleted as a cluster once the 12 `current` fable files are rehomed; deleting the cluster alone would orphan only scratch-internal links.
 3. Root `scratch_*.json` are `remove` even though one stale findability inventory mentions them: an inventory row is not a reader. They are the only non-`scratch/` removes.
 4. The four test readers named in the plan point at untracked local scratch and are `skipif`-guarded. The tracked fixture reader the plan missed is listed below and is the only `remove` that will break the suite if moved without its test.
@@ -349,4 +349,4 @@ rg --json --hidden --no-ignore -F -f docs/evidence/repo_cleanup_2026-12-08/_buck
 
 The scan reads the working tree, which was clean apart from this output directory (`git status`: only `?? docs/evidence/repo_cleanup_2026-12-08/` and one ignored `tools/agent/__pycache__/`). It does not read untracked `runs/`, `dataset/`, `system_runs/` or `.venv`; those are off limits per the plan.
 
-Machine-readable detail: `references.json` (every reference, every row) and `INVENTORY.csv` (1160 rows).
+Machine-readable detail: `references.json` (every reference, every row) and `INVENTORY.csv` (1164 rows).

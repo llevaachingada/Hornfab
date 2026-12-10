@@ -91,9 +91,13 @@ def test_feasibility_note_says_whether_it_fits():
                                          # score_identities.yaml is the GUI Overview score registry
                                          # (schema: score_identities_v1, defaults+identities), not a brief;
                                          # tests/test_gui_overview*.py read it as that schema.
+                                         # explorer_goals.yaml is the Explorer goals list
+                                         # (schema: hornfab-explorer-goals-v1), not a brief; each goal points
+                                         # at a brief, it carries no target block.
                                          if p.name not in ("catalog.yaml", "catalog.gui.yaml",
                                                            "protected_lanes.yaml",
-                                                           "score_identities.yaml")]
+                                                           "score_identities.yaml",
+                                                           "explorer_goals.yaml")]
                                         + list((EXAMPLES / "briefs").glob("*.yaml"))), ids=lambda p: p.name)
 def test_from_dict_round_trips_example_targets(path):
     # every search config AND every design brief carries a target block

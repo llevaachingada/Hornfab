@@ -18,8 +18,8 @@ from pathlib import Path
 
 import numpy as np
 
-from _common import (add_out_arg, fail, load_run, knobs_shared, params_flat, spearman,
-                     top_decile, valid_rows, write_report)
+from _common import (add_out_arg, fail, load_run, knobs_shared, params_flat, run_identity,
+                     spearman, top_decile, valid_rows, write_report)
 
 TOOL = "links"
 RHO_MIN = 0.6          # pairs below this never get a proposal
@@ -47,6 +47,9 @@ def analyse_run(run_dir: Path) -> dict:
     run = load_run(Path(run_dir))
     top = top_decile(run["rows"])
     out: dict = {"run_dir": str(run["run_dir"]), "family": run["meta"]["family"],
+                 # The recorded task identity, so a consumer keys evidence on the brief/objective
+                 # and the config name, never on the name alone (two briefs can share a config).
+                 "identity": run_identity(run),
                  "top_decile_n": len(top) if top else 0,
                  "pairs": [], "cma_directions": [], "proposed_links": []}
     if not top or len(top) < MIN_TOP_ROWS:

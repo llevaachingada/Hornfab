@@ -14,6 +14,8 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
+import threading
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -2516,6 +2518,10 @@ def _config_seed_materializes(p: Path) -> bool:
     The old heuristic keyed on ``"lecleach" in p.stem``; lecleach is now a verified,
     live generator, so a name substring is simply wrong.  A config whose seed cannot be
     materialized is the only thing the GUI should grey out.
+
+    This runs the REAL generator march (rows kinds are brentq loops), so the GUI request path
+    must never call it: ``list_configs(..., defer=True)`` runs exactly this function in ONE
+    child process (:mod:`hornlab_search.gui.seed_check`) instead.
     """
     try:
         from hornlab_search.config import load_config
@@ -2630,6 +2636,214 @@ def _seed_disk_flush() -> None:
         pass
 
 
+# ----------------------------------------------- seed-shape check (ONE child process)
+#
+# After a code change every disk entry misses, so the honest gate would re-materialize every
+# config seed inside the server process. Measured 2026-12-08: the rows kinds are brentq loops,
+# the whole set costs >90 s of CPU, and ThreadingHTTPServer cannot answer any other page while
+# that request holds the GIL. The GUI request path therefore NEVER marches: ``list_configs``
+# reports each config's state at once and starts ONE child process
+# (:mod:`hornlab_search.gui.seed_check`) that fills the same memo/disk cache, so a later poll
+# returns the finished answer and every other request answers meanwhile.
+#
+# Additive API keys (existing keys keep their meaning; see ``list_configs``):
+#   * ``seed_check``: "known" | "checking" | "error" (per config row, and per typologies row).
+#   * ``seed_check_reason``: only on "error" -- the child's failure message.
+#   * ``GET /api/seed-check`` is the top-level state: ``/api/configs`` and ``/api/typologies``
+#     keep their JSON array bodies (clients iterate them), so the top-level ``checking`` flag
+#     and its reason live on this additive sibling route (``seed_check_status``).
+
+#: How long ONE child check may run before it is killed and reported as a retryable error. The
+#: measured cold cost is ~0.5 s/config, so the default leaves a wide margin; override with
+#: HORNLAB_GUI_SEED_CHECK_TIMEOUT.
+_SEED_CHECK_TIMEOUT_S = float(os.environ.get("HORNLAB_GUI_SEED_CHECK_TIMEOUT", "900"))
+
+#: Single-flight state for the ONE child check (one GUI process -> one check). ``proc`` is a
+#: Popen while it runs; ``keys`` maps the request's item id back to the memo key; ``error`` is
+#: {"message", "at"} after a crash/kill and stays until an explicit retry starts a new check.
+_SEED_CHECK: dict[str, Any] = {"proc": None, "result": None, "stderr": None, "workdir": None,
+                               "started": None, "pending": 0, "keys": {}, "error": None,
+                               "finished": None}
+_SEED_CHECK_LOCK = threading.RLock()
+
+
+def _iso_utc(t: float | None) -> str | None:
+    return None if t is None else time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+
+
+def _seed_check_start(items: list[dict]) -> dict[str, Any]:
+    """Spawn the ONE child check; return its handle (``proc``/``result``/``stderr``/``workdir``).
+
+    Module-level and tiny on purpose: the caller holds :data:`_SEED_CHECK_LOCK`, so this must
+    never wait, and tests replace it with a counted fake to assert the single-flight guard.
+    """
+    work = Path(tempfile.mkdtemp(prefix="hornlab-seed-check-"))
+    req, res, err = work / "request.json", work / "result.json", work / "stderr.log"
+    req.write_text(json.dumps({"items": items}), encoding="utf-8")
+    pkg_root = Path(__file__).resolve().parents[1]
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(pkg_root.parent) + (
+        os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    # No pipes: a pipe nobody drains can block the child; stderr lands in a file for the message.
+    with open(err, "wb") as errf:
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "hornlab_search.gui.seed_check", str(req), str(res)],
+            cwd=str(pkg_root.parent), env=env, stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL, stderr=errf, close_fds=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return {"proc": proc, "result": res, "stderr": err, "workdir": work}
+
+
+def _seed_check_cleanup_locked() -> None:
+    """Drop a finished child's handle and its temp files. Caller holds the lock."""
+    import shutil
+    st = _SEED_CHECK
+    work = st.get("workdir")
+    st.update({"proc": None, "result": None, "stderr": None, "workdir": None, "keys": {}})
+    if work is not None:
+        try:
+            shutil.rmtree(work, ignore_errors=True)
+        except OSError:
+            pass
+
+
+def _seed_check_apply_locked(result: Path, pending: int) -> None:
+    """Copy a finished child's answers into the memo + disk cache. Caller holds the lock."""
+    data = json.loads(Path(result).read_text(encoding="utf-8"))
+    rows = data.get("results") if isinstance(data, dict) else None
+    if not isinstance(rows, list) or len(rows) != pending:
+        got = len(rows) if isinstance(rows, list) else 0
+        raise ValueError(f"child checked {got} of {pending} config(s)")
+    for item_id, disabled in rows:
+        key = _SEED_CHECK["keys"].get(int(item_id))
+        if key is None:
+            raise ValueError(f"child returned unknown item id {item_id!r}")
+        _SEED_GATE_CACHE[key] = bool(disabled)
+        if key[0] is not None:
+            _seed_disk_put(key, bool(disabled))
+    _seed_disk_flush()
+
+
+def _seed_check_poll_locked(now: float | None = None) -> None:
+    """Apply a finished child's answer, or record its failure. Never waits. Caller holds the lock."""
+    st = _SEED_CHECK
+    proc = st.get("proc")
+    if proc is None:
+        return
+    now = time.time() if now is None else now
+    rc = proc.poll()
+    if rc is None:
+        if now - float(st.get("started") or now) <= _SEED_CHECK_TIMEOUT_S:
+            return
+        try:
+            proc.kill()
+            proc.wait(timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            pass
+        st["error"] = {"message": (f"seed-shape check did not finish within "
+                                   f"{_SEED_CHECK_TIMEOUT_S:.0f} s and was killed; retry to start "
+                                   "a new check"), "at": now}
+        _seed_check_cleanup_locked()
+        return
+    try:
+        proc.wait(timeout=0)          # reap the handle; poll() already set the exit code
+    except (OSError, subprocess.SubprocessError):
+        pass
+    if rc != 0:
+        # stderr is shared with the generators' own warnings ("bounds.morph_target is a
+        # CATEGORICAL key ..."), so only quote lines that look like an actual failure; a killed
+        # process (no traceback) gets a plain, retryable sentence instead of a warning dump.
+        tail = ""
+        try:
+            lines = Path(st["stderr"]).read_text(encoding="utf-8", errors="replace").splitlines()
+            bad = [x.strip() for x in lines
+                   if re.search(r"(Traceback|Error|Exception|error:|raise |assert)", x)]
+            tail = " | ".join(bad[-3:])[:400]
+        except (OSError, TypeError):
+            pass
+        code = rc - 2 ** 32 if rc > 2 ** 31 else rc      # Windows reports a killed process as -1
+        st["error"] = {"message": (f"seed-shape check stopped before finishing (exit code {code})"
+                                   + (f": {tail}" if tail else "")
+                                   + ". Retry to start a new check."), "at": now}
+        _seed_check_cleanup_locked()
+        return
+    try:
+        _seed_check_apply_locked(st["result"], int(st["pending"]))
+        st["error"] = None
+        st["finished"] = now
+    except Exception as exc:  # noqa: BLE001 - an unusable answer is a reportable, retryable state
+        st["error"] = {"message": f"seed-shape check finished but its answer was unusable: {exc}",
+                       "at": now}
+    finally:
+        _seed_check_cleanup_locked()
+
+
+def _seed_check_maybe_start_locked(pending: list[tuple[tuple, Path]], *, retry: bool) -> None:
+    """Start the ONE check for ``pending`` unless one runs (single-flight) or a failure waits
+    for an explicit retry. Caller holds :data:`_SEED_CHECK_LOCK`."""
+    _seed_check_poll_locked()
+    st = _SEED_CHECK
+    if st.get("proc") is not None:
+        return
+    if st.get("error") is not None and not retry:
+        return
+    if not pending:
+        return
+    st.update({"error": None, "finished": None, "started": time.time(), "pending": len(pending),
+               "keys": {i: key for i, (key, _p) in enumerate(pending)}})
+    try:
+        st.update(_seed_check_start([{"id": i, "path": str(p)}
+                                     for i, (_key, p) in enumerate(pending)]))
+    except Exception as exc:  # noqa: BLE001 - a failed spawn is a clear, retryable error too
+        st["error"] = {"message": f"could not start the seed-shape check: {type(exc).__name__}: {exc}",
+                       "at": time.time()}
+        _seed_check_cleanup_locked()
+
+
+def seed_check_status() -> dict:
+    """Top-level state of the ONE seed-shape check (additive ``GET /api/seed-check``).
+
+    ``/api/configs`` and ``/api/typologies`` keep their JSON array bodies (existing clients
+    iterate them), so the top-level ``checking`` flag, its ``reason`` and any ``error`` message
+    live here; every row also carries its own ``seed_check`` status.
+    """
+    with _SEED_CHECK_LOCK:
+        _seed_check_poll_locked()
+        st = _SEED_CHECK
+        running = st.get("proc") is not None
+        err = st.get("error")
+        started = st.get("started")
+        reason = None
+        if running:
+            reason = (f"checking {int(st['pending'])} saved config shape(s) in one child process "
+                      f"(started {_iso_utc(started)}); pages answer from the cache meanwhile")
+        elif err:
+            reason = err.get("message")
+        return clean({
+            "checking": running, "reason": reason,
+            "pending": int(st["pending"]) if running else 0,
+            "started_utc": _iso_utc(started) if running else None,
+            "elapsed_s": round(time.time() - float(started), 1) if running and started else None,
+            "timeout_s": _SEED_CHECK_TIMEOUT_S,
+            "error": err.get("message") if err else None,
+            "error_at_utc": _iso_utc(err.get("at")) if err else None,
+            "finished_utc": _iso_utc(st.get("finished")),
+        })
+
+
+def _seed_check_reset() -> None:
+    """Drop the in-memory check state (a new GUI process starts empty; tests use this)."""
+    with _SEED_CHECK_LOCK:
+        proc = _SEED_CHECK.get("proc")
+        if proc is not None and proc.poll() is None:
+            try:
+                proc.kill()
+            except OSError:
+                pass
+        _seed_check_cleanup_locked()
+        _SEED_CHECK.update({"started": None, "pending": 0, "error": None, "finished": None})
+
+
 def _file_stamp(p: Path | None) -> tuple | None:
     if p is None:
         return None
@@ -2689,11 +2903,37 @@ def _config_name_index(root: Path) -> list[dict]:
     return out
 
 
-def list_configs(root: Path) -> list[dict]:
-    """Every runnable config under examples/ (not briefs, not the catalog), with its catalog entry."""
+def list_configs(root: Path, *, defer: bool = False, retry: bool = False) -> list[dict]:
+    """Every runnable config under examples/ (not briefs, not the catalog), with its catalog entry.
+
+    Additive keys (2026-12-08 GUI freeze fix; every existing key keeps its meaning):
+
+    * ``seed_check`` -- ``"known"`` | ``"checking"`` | ``"error"``: the honest seed gate's state
+      for this one config.
+    * ``seed_check_reason`` -- present only on ``"error"``: the child's failure message.
+    * ``disabled`` -- the finished answer (bool) when ``seed_check == "known"``; ``None`` while
+      the answer is unknown (never a guess).
+
+    ``defer=True`` is the GUI server's request path: it NEVER materializes a seed in this
+    process. Unknown configs come back at once as ``checking`` and ONE child process
+    (:mod:`hornlab_search.gui.seed_check`, single-flight) fills the memo + disk cache; a later
+    call returns the finished ``disabled`` column. A crashed or killed child leaves
+    ``seed_check == "error"`` with the message until ``retry=True`` starts a new check (a plain
+    retry-less call never spawns a crash loop).
+
+    ``defer=False`` (CLI tools and tests) keeps the historical synchronous answer, so no caller
+    that wants the gate in-line is forced through the server machinery.
+    """
+    if defer:
+        # Apply a finished child BEFORE reading the cache: otherwise a completed check whose
+        # results were never polled would look like fresh work and start a duplicate.
+        with _SEED_CHECK_LOCK:
+            _seed_check_poll_locked()
     cat = {e.get("config"): e for e in catalog(root)}
     ex = root / "examples"
     out = []
+    pending: list[tuple[tuple, Path]] = []
+    unknown: list[dict] = []
     for p in _config_files(root):
         try:
             raw = _yaml_load(p.read_text(encoding="utf-8-sig")) or {}
@@ -2706,13 +2946,20 @@ def list_configs(root: Path) -> list[dict]:
         # Memoized on the config+brief stamps -- the march is the refresh's whole cost.
         key = _seed_gate_key(p, raw, root)
         disabled = _SEED_GATE_CACHE.get(key)
+        status = "known"
         if disabled is None:
             disabled = _seed_disk_get(key) if key[0] is not None else None
             if disabled is None:
-                disabled = not _config_seed_materializes(p)
-                if key[0] is not None:
-                    _seed_disk_put(key, disabled)
-            _SEED_GATE_CACHE[key] = disabled
+                if defer:
+                    status = "checking"      # provisional: fixed to the check's state below
+                else:
+                    disabled = not _config_seed_materializes(p)
+                    if key[0] is not None:
+                        _seed_disk_put(key, disabled)
+            if disabled is not None:
+                _SEED_GATE_CACHE[key] = disabled
+            elif defer:
+                pending.append((key, p))
         entry = clean({
             "path": p.relative_to(root).as_posix(), "name": raw.get("name") or p.stem,
             "family": raw.get("family"), "generator": isinstance(raw.get("generator"), dict),
@@ -2723,7 +2970,10 @@ def list_configs(root: Path) -> list[dict]:
             "gcurve_capable": gcurve_capable(raw),
             "morph_searched": any(str(k).startswith("morph_") and isinstance(b, dict)
                                   and b.get("search", True) for k, b in bounds.items()),
-            "disabled": disabled})
+            "disabled": disabled,
+            "seed_check": status})
+        if status == "checking":
+            unknown.append(entry)
         # Additive, honest passthrough for the Compose wizard's hybrid views: the config's REAL
         # generator block (splice/blend/grid shapes exactly as yaml.safe_load yields) and the seed
         # geometry it previews from. Absent when the yaml has none -- never fabricated.
@@ -2736,6 +2986,22 @@ def list_configs(root: Path) -> list[dict]:
         if bounds:              # the sandbox's fallback when the param catalog has no entry yet
             entry["bounds"] = clean(bounds)
         out.append(entry)
+    if defer and unknown:
+        with _SEED_CHECK_LOCK:
+            _seed_check_maybe_start_locked(pending, retry=retry)
+            running = _SEED_CHECK.get("proc") is not None
+            err = _SEED_CHECK.get("error")
+        if running:
+            state = "checking"
+        else:
+            # A start that neither runs nor left an error means the pending set was consumed by
+            # a concurrent call; report the honest retryable state instead of a silent "known".
+            state = "error"
+            err = err or {"message": "seed-shape check did not start; retry to run it"}
+        for entry in unknown:
+            entry["seed_check"] = state
+            if state == "error":
+                entry["seed_check_reason"] = (err or {}).get("message")
     _seed_disk_flush()
     return out
 
@@ -2926,18 +3192,20 @@ def leaders(runs: Path, snap: _Snapshot | None = None) -> list[dict]:
 # ---------------------------------------------------------------------------- typologies
 
 
-def typologies(root: Path, runs: Path, snap: _Snapshot | None = None) -> list[dict]:
+def typologies(root: Path, runs: Path, snap: _Snapshot | None = None, *,
+               defer: bool = False) -> list[dict]:
     """Every catalog family (classical, hybrid, Magnus-native, legacy) with: parameter count, brief
     compatibility (the CLI's own ``campaign.is_compatible``), the budgets a campaign would give it
     (``campaign.budget_for_tier``), and its best result in the latest campaign of the strongest tier per
     brief, with the best design's size and wall cross-section.
 
     One snapshot for the whole call; the per-campaign details keep their curve payloads (the
-    profiles are part of this view)."""
+    profiles are part of this view). ``defer`` is forwarded to :func:`list_configs` (the server's
+    non-blocking seed check); each row also carries the config's ``seed_check`` status."""
     from hornlab_search.search.campaign import budget_for_tier, is_compatible
     snap = snap if snap is not None else _snapshot(runs, root)
     briefs = snap.briefs()
-    configs = list_configs(root)
+    configs = list_configs(root, defer=defer)
     cfgs = {c["catalog_name"]: c for c in configs if c.get("catalog_name")}
     # GUI-only bridge cells are not catalogued (the stock CLI cannot load them), so resolve
     # their config row by its own name; the catalog name still wins when both exist.
@@ -2992,6 +3260,9 @@ def typologies(root: Path, runs: Path, snap: _Snapshot | None = None) -> list[di
             "name": e.get("name"), "group": e.get("group"), "symmetry": e.get("symmetry"),
             "description": e.get("description"), "config": cfg.get("path"), "n_knobs": k,
             "disabled": bool(cfg.get("disabled")),
+            # Additive: the config's seed-gate state ("known"/"checking"/"error") so the card
+            # list can say "checking shapes" instead of guessing disabled while the child runs.
+            "seed_check": cfg.get("seed_check") or "known",
             "preview_only": str((((cfg.get("generator_block") or {}).get("rows")) or {}).get("type") or "") in _BRIDGE_ROWS,
             "morph_capable": bool(cfg.get("morph_capable")),
             "morph_searched": bool(cfg.get("morph_searched")),

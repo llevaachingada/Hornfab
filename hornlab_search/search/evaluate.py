@@ -736,12 +736,16 @@ def append_ndjson(path: Path, row: dict) -> None:
 
 
 def read_ndjson(path: Path) -> list[dict]:
-    """Every parseable line; a torn final line (hard kill) is skipped."""
+    """Every parseable line; a torn final line (hard kill) is skipped.
+
+    ``utf-8-sig`` so a file carrying a legacy UTF-8 BOM still yields its first row (a plain
+    utf-8 decode leaves U+FEFF, which makes that row unparseable and silently drops it).
+    """
     rows = []
     p = Path(path)
     if not p.exists():
         return rows
-    for i, line in enumerate(p.read_bytes().decode("utf-8", errors="replace").splitlines()):
+    for i, line in enumerate(p.read_bytes().decode("utf-8-sig", errors="replace").splitlines()):
         line = line.strip()
         if not line:
             continue
@@ -788,7 +792,7 @@ def _grid_info(mesh_dir: Path) -> tuple[float | None, dict]:
     seg = {"angular_segments": 64, "length_segments": 32}
     cad = False
     try:
-        meta = json.loads((Path(mesh_dir) / "mesh_meta.json").read_text(encoding="utf-8"))
+        meta = json.loads((Path(mesh_dir) / "mesh_meta.json").read_text(encoding="utf-8-sig"))
         area = float(meta["summary"]["area_m2"])
         cad = isinstance(meta.get("cad"), dict)
         if not cad:
@@ -811,7 +815,7 @@ def _cad_info(mesh_dir: Path) -> dict | None:
     face inventory); the full meta remains on disk beside the mesh.
     """
     try:
-        meta = json.loads((Path(mesh_dir) / "mesh_meta.json").read_text(encoding="utf-8"))
+        meta = json.loads((Path(mesh_dir) / "mesh_meta.json").read_text(encoding="utf-8-sig"))
     except Exception as exc:  # noqa: BLE001
         log.debug("no mesh_meta.json in %s: %s", mesh_dir, exc)
         return None
@@ -828,7 +832,7 @@ def _cad_meta(mesh_dir: Path) -> dict | None:
     (port area, neck, repair log) and the recipe it was built from, which are too large for a
     per-row echo but are exactly what the inner network optimiser consumes (C9/C12)."""
     try:
-        meta = json.loads((Path(mesh_dir) / "mesh_meta.json").read_text(encoding="utf-8"))
+        meta = json.loads((Path(mesh_dir) / "mesh_meta.json").read_text(encoding="utf-8-sig"))
     except Exception as exc:  # noqa: BLE001
         log.debug("no mesh_meta.json in %s: %s", mesh_dir, exc)
         return None
@@ -839,7 +843,7 @@ def _cad_meta(mesh_dir: Path) -> dict | None:
 def _mid_ports_meta(mesh_dir: Path) -> dict | None:
     """``mesh_meta.json["mid_ports"]`` from the OSSE mesher-fork path, or None."""
     try:
-        meta = json.loads((Path(mesh_dir) / "mesh_meta.json").read_text(encoding="utf-8"))
+        meta = json.loads((Path(mesh_dir) / "mesh_meta.json").read_text(encoding="utf-8-sig"))
     except Exception as exc:  # noqa: BLE001
         log.debug("no mesh_meta.json in %s: %s", mesh_dir, exc)
         return None
@@ -1684,7 +1688,7 @@ def _compute(design, cfg, mode, mspec, sspec, key, design_dir, backend, ctx, st)
     marker = _failure_marker(ctx, key)
     if marker is not None and marker.exists():
         try:
-            rec = json.loads(marker.read_text(encoding="utf-8"))
+            rec = json.loads(marker.read_text(encoding="utf-8-sig"))
             # a marker is only valid for the library versions that produced it (a mesher fix must
             # not keep replaying an old geometry failure) AND for the brief that produced its
             # verdict (the envelope comes from the brief: a different brief must re-evaluate)

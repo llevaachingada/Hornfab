@@ -167,10 +167,18 @@ the scoring explained in [`docs/knowledge/SCORING_REFERENCE.md`](docs/knowledge/
 ```powershell
 # From the repository root; create the environment only if missing.
 if (-not (Test-Path .venv\Scripts\python.exe)) { py -3.12 -m venv .venv }
-.\.venv\Scripts\python.exe -m pip install -e ".[dev,crosscheck]"
+# One environment: solver stack + dev tools + bempp cross-check + BoTorch + ribs.
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,crosscheck,bayes,qd]"
 .\.venv\Scripts\hornlab-search.exe doctor
 .\.venv\Scripts\hornlab-search.exe gui
 ```
+
+`bayes` (torch, BoTorch, GPyTorch) and `qd` (`ribs`) install side by side in that one environment;
+they are not alternative setups. `ribs` 0.12 needs numpy 2.x, which the declared
+`numpy>=1.26,<3` range allows, and no pinned dependency disagrees with another. `cad` (build123d)
+and `analysis` (scikit-learn) stay optional extras; scikit-learn also arrives with `ribs` and
+GPyTorch. The manually started `Install check (manual)` workflow runs this same command in a fresh
+checkout on Windows and macOS.
 
 Requires Python `>=3.11,<3.14`, a recent NVIDIA driver (the CUDA runtime is provisioned
 automatically) and Julia 1.12 via juliaup. Pinned dependency SHAs and measured machine numbers are
