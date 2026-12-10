@@ -1,0 +1,216 @@
+{
+ "schema": "hornfab_driver_crossover_evidence_v1",
+ "date": "2026-12-08",
+ "status": "REPORT-ONLY; no new solve; no search/objective change",
+ "bracket_source": "tools/analysis/xo_loading_report.py BRACKET (2026-11-19 Gate A), extended with Re/Le",
+ "common": {
+  "sd_cm2": {
+   "range": [
+    30.0,
+    45.0
+   ],
+   "central": 37.5,
+   "grade": "assumed",
+   "basis": "no maker publishes this for any 1.4-inch driver checked; Gate A 1.4-inch bracket"
+  },
+  "mmd_g": {
+   "range": [
+    1.5,
+    3.0
+   ],
+   "central": 2.25,
+   "grade": "assumed",
+   "basis": "no maker publishes this for any 1.4-inch driver checked; Gate A 1.4-inch bracket"
+  },
+  "qms": {
+   "range": [
+    2.0,
+    5.0
+   ],
+   "central": 3.5,
+   "grade": "assumed",
+   "basis": "no maker publishes this for any 1.4-inch driver checked; Gate A 1.4-inch bracket"
+  },
+  "front_chamber_cm3": {
+   "range": [
+    0.0,
+    3.0
+   ],
+   "central": 1.5,
+   "grade": "assumed",
+   "basis": "no maker publishes this for any 1.4-inch driver checked; Gate A 1.4-inch bracket"
+  }
+ },
+ "drivers": {
+  "HF1440-8": {
+   "nominal_ohm": 8.0,
+   "power_aes_w": 120.0,
+   "min_crossover_hz": 700.0,
+   "min_crossover_alt_hz": null,
+   "re_ohm": [
+    6.8,
+    6.8
+   ],
+   "re_grade": "published (Re 6.8 ohm)",
+   "le_mh": [
+    0.02,
+    0.1
+   ],
+   "le_grade": "assumed (no Le published)",
+   "bl_tm": [
+    12.0,
+    18.0
+   ],
+   "bl_grade": "assumed (no Bl published; Gate A range)",
+   "fs_hz": [
+    600.0,
+    750.0
+   ],
+   "fs_grade": "assumed (constrained by the published impedance peak ~750 Hz; curve condition not separately stated, response curve is on LTH142)"
+  },
+  "HF146-16": {
+   "nominal_ohm": 16.0,
+   "power_aes_w": 80.0,
+   "min_crossover_hz": 900.0,
+   "min_crossover_alt_hz": null,
+   "re_ohm": [
+    11.0,
+    11.0
+   ],
+   "re_grade": "published (Re 11 ohm)",
+   "le_mh": [
+    0.02,
+    0.1
+   ],
+   "le_grade": "assumed (no Le published)",
+   "bl_tm": [
+    12.0,
+    18.0
+   ],
+   "bl_grade": "assumed (no Bl published; Gate A range)",
+   "fs_hz": [
+    450.0,
+    550.0
+   ],
+   "fs_grade": "assumed (constrained by the published impedance peak ~500 Hz; curve condition not separately stated, response curve is on LTH142)"
+  },
+  "DE1090TN-16": {
+   "nominal_ohm": 16.0,
+   "power_aes_w": 120.0,
+   "min_crossover_hz": 800.0,
+   "min_crossover_alt_hz": null,
+   "re_ohm": [
+    8.0,
+    13.6
+   ],
+   "re_grade": "assumed (16 ohm Re not published; range 0.5-0.85x nominal)",
+   "le_mh": [
+    0.18,
+    0.18
+   ],
+   "le_grade": "published (Le 0.18 mH)",
+   "bl_tm": [
+    12.0,
+    18.0
+   ],
+   "bl_grade": "assumed (no Bl published; Gate A range)",
+   "fs_hz": [
+    450.0,
+    700.0
+   ],
+   "fs_grade": "assumed (no published free-air curve for the 16 ohm variant)"
+  },
+  "ND1460A-16": {
+   "nominal_ohm": 16.0,
+   "power_aes_w": 80.0,
+   "min_crossover_hz": 800.0,
+   "min_crossover_alt_hz": null,
+   "re_ohm": [
+    6.5,
+    9.9
+   ],
+   "re_grade": "assumed (16 ohm Re not published; bounded by published min Z 10.0 ohm)",
+   "le_mh": [
+    0.12,
+    0.25
+   ],
+   "le_grade": "assumed (8 ohm Le 124 uH published; 16 ohm not published)",
+   "bl_tm": [
+    12.0,
+    18.0
+   ],
+   "bl_grade": "assumed (8 ohm Bl 13.5 published; not the 16 ohm variant)",
+   "fs_hz": [
+    600.0,
+    700.0
+   ],
+   "fs_grade": "assumed (constrained by the older 8 ohm free-air peak ~650-700 Hz)"
+  },
+  "HD1480T-8": {
+   "nominal_ohm": 8.0,
+   "power_aes_w": 100.0,
+   "min_crossover_hz": 800.0,
+   "min_crossover_alt_hz": 1200.0,
+   "re_ohm": [
+    4.8,
+    7.5
+   ],
+   "re_grade": "assumed (Re not published; bounded by published min Z 8.0 ohm)",
+   "le_mh": [
+    0.02,
+    0.1
+   ],
+   "le_grade": "assumed (no Le published)",
+   "bl_tm": [
+    12.0,
+    18.0
+   ],
+   "bl_grade": "assumed (no Bl published; Gate A range)",
+   "fs_hz": [
+    450.0,
+    700.0
+   ],
+   "fs_grade": "assumed (no published free-air curve)"
+  },
+  "CDX14-3050-8": {
+   "nominal_ohm": 8.0,
+   "power_aes_w": 75.0,
+   "min_crossover_hz": 1000.0,
+   "min_crossover_alt_hz": null,
+   "re_ohm": [
+    4.8,
+    6.8
+   ],
+   "re_grade": "assumed (Re not published; 0.6-0.85x nominal)",
+   "le_mh": [
+    0.02,
+    0.1
+   ],
+   "le_grade": "assumed (no Le published)",
+   "bl_tm": [
+    12.0,
+    18.0
+   ],
+   "bl_grade": "assumed (no Bl published; Gate A range)",
+   "fs_hz": [
+    450.0,
+    650.0
+   ],
+   "fs_grade": "assumed (PWT impedance curve peak is broad ~400-500 Hz; not numeric)"
+  }
+ },
+ "crossover": {
+  "primary": "12 dB/oct (2nd-order Butterworth)",
+  "alternative": "24 dB/oct (4th-order Butterworth)",
+  "why": "the maker minimum-crossover conditions specify 12 dB/oct or higher; 12 dB/oct is the least selective (conservative) case. At the corner both orders are -3.01 dB; the difference appears below the corner.",
+  "implementation": "ideal voltage Butterworth magnitude applied to the 1 W drive; no impedance interaction, no phase summation"
+ },
+ "levels": {
+  "drive": "1 W into nominal impedance (2.83 V for 8 ohm, 4 V for 16 ohm)",
+  "reference_distance": "1 m by 1/r extrapolation from the stored 10 m pressure",
+  "pressure": "stored p_h per unit normal acceleration, axis column, magnitude only",
+  "no_phase_centre": true,
+  "no_woofer": true,
+  "no_cabinet": true
+ }
+}

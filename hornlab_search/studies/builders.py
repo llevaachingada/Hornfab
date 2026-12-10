@@ -161,6 +161,27 @@ DT_A_HONLY_BRIEF = (
     REPO_ROOT / "examples" / "briefs" / "cd_v11_2026-11-20" / "room_landscape_80x50_700_hf1440_v11cd.yaml")
 DT_A_HONLY_OBJECTIVE_VERSION = 11
 
+# HOME XO900 2-inch PM5-constant campaign (registered 2026-12-09).  Three v11 tasks of the
+# cd_pm5const_2026-11-25 campaign, each with its own generator family, a standard size5 brief and
+# at least 100 compatible screen solves in the canonical dataset (study_cohort.available: 300,
+# 150 and 114).  Version 11 stays opt-in: registration admits only these exact task identities;
+# the identity, size-policy and >=100-solve data minimum are unchanged.  (The campaign's
+# favl_pm5_size task is eligible too but its osse_rollback rows cannot be re-encoded by
+# bo.data.build_native_training_set after a restart, so it is not registered until that real
+# intake gap is closed.)
+PM5CONST_BRIEF = (
+    REPO_ROOT / "examples" / "briefs" / "home_xo900_2026-11-20"
+    / "room_landscape_80x50_900_hf1440_v11cd_open115_pm5const_size5_2026-11-25.yaml")
+IWAR_BEAK_PM5_TASK_NAME = "iwar_beak_pm5__home900_v11cd"
+IWAR_BEAK_PM5_CONFIG = (
+    REPO_ROOT / "examples" / "typologies" / "cd_pm5const_2026-11-25" / "iwar_beak_pm5.yaml")
+KLANGFILM_PM5_TASK_NAME = "klangfilm_pm5__home900_v11cd"
+KLANGFILM_PM5_CONFIG = (
+    REPO_ROOT / "examples" / "typologies" / "cd_pm5const_2026-11-25" / "klangfilm_pm5.yaml")
+ROLLED_PM5_TASK_NAME = "rolled_pm5__home900_v11cd"
+ROLLED_PM5_CONFIG = (
+    REPO_ROOT / "examples" / "typologies" / "cd_pm5const_2026-11-25" / "rolled_pm5.yaml")
+
 # Task registry: maps every accepted task name to its (config, brief, objective_version).
 # A task in this registry may be used by _read_task as a named task; a name absent from
 # this registry is refused.  The M0 contract is frozen; registry additions do NOT alter it.
@@ -229,6 +250,21 @@ _TASK_REGISTRY: dict[str, dict] = {
         "brief": DT_A_HONLY_BRIEF,
         "objective_version": DT_A_HONLY_OBJECTIVE_VERSION,
     },
+    IWAR_BEAK_PM5_TASK_NAME: {
+        "config": IWAR_BEAK_PM5_CONFIG,
+        "brief": PM5CONST_BRIEF,
+        "objective_version": 11,
+    },
+    KLANGFILM_PM5_TASK_NAME: {
+        "config": KLANGFILM_PM5_CONFIG,
+        "brief": PM5CONST_BRIEF,
+        "objective_version": 11,
+    },
+    ROLLED_PM5_TASK_NAME: {
+        "config": ROLLED_PM5_CONFIG,
+        "brief": PM5CONST_BRIEF,
+        "objective_version": 11,
+    },
 }
 
 SNAPSHOT_SCHEMA = "study-snapshot-v1"
@@ -255,6 +291,9 @@ _ALLOWED_TASK_NAMES = {
     HOME_V10_TASK_NAME,
     HOME900_V11CD_TASK_NAME,
     DT_A_HONLY_TASK_NAME,
+    IWAR_BEAK_PM5_TASK_NAME, IWAR_BEAK_PM5_CONFIG.stem,
+    KLANGFILM_PM5_TASK_NAME, KLANGFILM_PM5_CONFIG.stem,
+    ROLLED_PM5_TASK_NAME, ROLLED_PM5_CONFIG.stem,
 }
 
 
@@ -292,53 +331,95 @@ def registered_task_for(objective_version, config, brief):
     return None
 
 
+def _brief_content_sha256(brief) -> str:
+    """Location- and formatting-independent identity of a **resolved** brief.
+
+    The same resolved brief reaches a task from a brief file, from a run snapshot's embedded
+    copy, or from a launchpad draft's own copy (a re-serialised YAML file).  Raw file bytes differ
+    between those spellings for one unchanged task, so identity is the canonical payload of the
+    resolved brief with loader metadata removed; any field that changes the task (target,
+    weights, objective block, envelope, driver, grid, mounting...) changes the hash.
+    """
+    payload = {k: v for k, v in dict(brief or {}).items() if k not in ("path", "config", "brief")}
+    text = json.dumps(payload, sort_keys=True, default=str, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def _brief_file_sha256(config_path) -> str:
-    """sha256 of the resolved brief FILE that a config points at.
+    """sha256 of the resolved brief a config is actually scored with.
 
     ``Brief.brief_hash()`` folds loader metadata (the config/brief paths) and is therefore not
     location-independent for two configs that resolve the same brief.  The matched-arm admission
-    needs the brief's content identity, so hash the resolved file bytes (or the embedded brief
-    payload with loader metadata removed when no ``brief_file`` exists).
+    needs the brief's content identity, whether the config carries an embedded brief (a run
+    snapshot) or a ``brief_file`` (a source config), so both are resolved through ``load_config``
+    and hashed as the canonical resolved payload.
     """
     from hornlab_search.config import load_config
 
-    cfg = load_config(config_path)
-    raw = cfg.raw or {}
-    brief_file = raw.get("brief_file")
-    if brief_file:
-        path = Path(str(brief_file))
-        if not path.is_absolute():
-            path = Path(config_path).resolve().parent / path
-        if path.is_file():
-            return _sha256_file(path)
-    from hornlab_search.objective.replay import brief_from_config
-
-    brief = brief_from_config(config_path)
-    payload = {k: v for k, v in (brief.raw or {}).items()
-               if k not in ("path", "config", "brief")}
-    payload["name"] = brief.name
-    payload["version"] = brief.objective_version
-    text = json.dumps(payload, sort_keys=True, default=str, separators=(",", ":"))
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return _brief_content_sha256(load_config(config_path).brief or {})
 
 
 def _task_identity(config_path) -> dict:
     """Canonical NON-search task identity of a resolved config.
 
-    A matched-benchmark arm is a copy of a registered task config with only its ``search``
-    treatment (and descriptive metadata) changed.  The brief is compared by resolved file
-    content hash, never by the ``brief_file`` spelling; the remaining task fields (target,
-    objective, weights, bounds, mesh, solve, seed, generator/grid...) must be identical.
+    A matched-benchmark arm or an Explorer "start at this horn" draft may differ in optimizer
+    *treatment* (algorithm, budget, seed, restarts, surrogate, warm start, gates) and in the
+    **starting coordinates of searched knobs**.  Neither changes the optimization problem, so
+    neither is identity.
+
+    Everything that changes the feasible space or the physics remains identity: family, the
+    normalized bounds (including ``search: False`` pins), fixed parameter values, parameter
+    links (``search.links``), the generator/shape law, mesh, solve, mounting, grid, target,
+    objective, weights and the resolved brief content.  The seed is the *resolved* seed with
+    only the searched coordinates removed, so a missing active knob filled with its bound
+    midpoint and the same knob written out explicitly are one identity.
     """
+    import copy
+
     from hornlab_search.config import load_config
+    from hornlab_search.design.space import DesignSpace
 
     cfg = load_config(config_path)
     raw = dict(cfg.raw or {})
-    for key in ("brief", "brief_file", "description", "name", "search"):
+    search = getattr(cfg, "search", None)
+    links = getattr(search, "links", None) if search is not None else None
+    for key in ("brief", "brief_file", "description", "name", "search", "seed_params", "bounds"):
         raw.pop(key, None)
-    return {"objective_version": int(cfg.objective_version),
-            "brief_sha256": _brief_file_sha256(config_path),
-            "task": raw}
+    # Normalize textual spellings (absent ``search``/``log`` keys, key order) to the space the
+    # loader actually builds, so a formatting change is not a new task.
+    bounds = {str(k): {"lo": float(b["lo"]), "hi": float(b["hi"]),
+                       "search": bool(b.get("search", True)),
+                       "log": bool(b.get("log", False))}
+              for k, b in (cfg.bounds_raw or {}).items()}
+    space = DesignSpace.from_config(cfg)
+    fixed_seed = copy.deepcopy(getattr(space, "seed_knobs", space.seed.params))
+    for key in space.keys():
+        _drop_setting(fixed_seed, key)
+    identity = {"objective_version": int(cfg.objective_version),
+                "brief_sha256": _brief_file_sha256(config_path),
+                "bounds": bounds,
+                "fixed_seed": fixed_seed,
+                "task": raw}
+    if links:
+        identity["links"] = links
+    return identity
+
+
+def _drop_setting(params: dict, key: str) -> None:
+    """Remove one searched coordinate from a seed mapping; fixed settings stay."""
+    if not isinstance(params, dict):
+        return
+    if key in params:
+        params.pop(key)
+        return
+    parts = key.split(".")
+    cur = params
+    for part in parts[:-1]:
+        if not isinstance(cur, dict) or part not in cur:
+            return
+        cur = cur[part]
+    if isinstance(cur, dict):
+        cur.pop(parts[-1], None)
 
 
 def _task_identity_hash(config_path) -> str:
@@ -351,10 +432,11 @@ def registered_task_match(objective_version, config, brief):
     """Admission match: exact registered path first, then an unchanged task identity.
 
     Returns ``{"entry": <registry entry>, "basis": "exact_path"|"derived_task_identity"}`` or
-    ``None``.  The derived basis exists for the controlled matched-benchmark orchestrator, which
-    writes one arm config per treatment under an output directory.  It never admits a different
-    brief, objective version, bounds, target, objective, weights, mesh, solve, family or seed:
-    only ``search`` and descriptive metadata may differ.  v4/v7 keep their historical blanket
+    ``None``.  The derived basis exists for the controlled matched-benchmark orchestrator (one
+    arm config per treatment) and for the Explorer's "start at this horn" draft.  It never admits
+    a different brief, objective version, bounds, target, objective, weights, mesh, solve,
+    parameter link, fixed setting or family: only optimizer treatment, the starting coordinates
+    of searched knobs, and descriptive metadata may differ.  v4/v7 keep their historical blanket
     admission in :func:`hornlab_search.studies.production.objective_admission`; this helper is
     used for the opt-in v10/v11 registry only.
     """
@@ -369,12 +451,17 @@ def registered_task_match(objective_version, config, brief):
         return None
 
     def _brief_sha(path) -> str | None:
+        """Resolved brief content hash; the file spelling/formatting must not decide identity."""
         p = Path(str(path))
         candidates = [p] if p.is_absolute() else [Path(config).resolve().parent / p, p,
                                                   REPO_ROOT / p]
+        from hornlab_search.config import load_brief
         for candidate in candidates:
             if candidate.is_file():
-                return _sha256_file(candidate)
+                try:
+                    return _brief_content_sha256(load_brief(candidate))
+                except (OSError, TypeError, ValueError, KeyError):
+                    return None
         return None
 
     for entry in _TASK_REGISTRY.values():

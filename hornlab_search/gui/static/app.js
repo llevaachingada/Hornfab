@@ -152,6 +152,68 @@ async function post(path, body) {
   return j;
 }
 
+// ── Seed-shape check (ONE child process; gui/data.py::list_configs(defer=True)) ──────────────
+/** Count the rows whose honest seed gate has no finished answer yet. Additive API keys:
+ *  seed_check "checking" (the ONE child check is resolving it) / "error" (it crashed; retryable). */
+function seedCheckPending(xs) {
+  const list = xs || [];
+  return {
+    checking: list.filter(x => x.seed_check === "checking").length,
+    failed: list.filter(x => x.seed_check === "error").length,
+    reason: (list.find(x => x.seed_check === "error") || {}).seed_check_reason || "",
+  };
+}
+
+/** Banner HTML for the seed-shape check; "" when every row already has its finished answer. */
+function seedCheckNoteHtml(xs) {
+  const p = seedCheckPending(xs);
+  if (p.checking) {
+    return `<div class="hint" role="status">Checking shapes: ${p.checking} saved config${p.checking === 1 ? "" : "s"} — names are shown now; the disabled marks fill in when the check finishes.</div>`;
+  }
+  if (p.failed) {
+    return `<div class="alert warn" role="alert">The saved-config shape check failed: ${esc(p.reason || "unknown error")} <button type="button" class="btn" id="seed-check-retry">Retry</button></div>`;
+  }
+  return "";
+}
+
+/** Wire a seed banner: Retry starts a NEW check; while one runs, poll /api/seed-check until it
+ *  ends, then clear the banner and call ``onDone`` (the page's own refresh) or say how to update.
+ *  Polling stops silently when the host detached (the user navigated away). */
+function wireSeedCheck(hostId, xs, onDone) {
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  const retry = document.getElementById("seed-check-retry");
+  if (retry) retry.onclick = async () => {
+    retry.disabled = true;
+    try { await api("/api/configs?retry=1"); }
+    catch (e) { retry.disabled = false; showToast("Could not retry: " + e.message, "error"); return; }
+    host.innerHTML = `<div class="hint" role="status">Checking shapes again in one child process — names stay visible.</div>`;
+    wireSeedCheck(hostId, [{ seed_check: "checking", seed_check_reason: "" }], onDone);
+  };
+  const p = seedCheckPending(xs);
+  if (!p.checking) return;
+  let ticks = 0;
+  const tick = async () => {
+    if (!host.isConnected || ticks++ > 400) return;     // detached, or ~10 min: stop quietly
+    let st = null;
+    try { st = await api("/api/seed-check"); } catch (e) { /* transient: keep polling */ }
+    if (!host.isConnected) return;
+    if (!st || !st.checking) {
+      if (st && st.error) {                            // the retry crashed too: say so, re-arm Retry
+        host.innerHTML = seedCheckNoteHtml([{ seed_check: "error", seed_check_reason: st.error }]);
+        wireSeedCheck(hostId, [{ seed_check: "error", seed_check_reason: st.error }], onDone);
+        return;
+      }
+      host.innerHTML = "";
+      if (onDone) onDone();
+      else host.innerHTML = `<div class="hint" role="status">Shape check finished — reload this page to update the disabled marks.</div>`;
+      return;
+    }
+    setTimeout(tick, 1500);
+  };
+  setTimeout(tick, 1200);
+}
+
 // ── Routing ────────────────────────────────────────────────────────
 
 // The view container is REPLACED on every navigation: a slow view that finishes after the user has
@@ -8233,6 +8295,7 @@ async function viewBriefs() {
       api("/api/configs").catch(() => []),   // the typology picker; its absence must not kill the page
     ]);
   } catch (e) { ROOT.innerHTML = errBanner(e.message); return; }
+  if (ROOT !== currentRoot()) return;   // the user navigated away while the listing loaded
 
   if (!briefs.length) {
     ROOT.innerHTML = `<div class="stack" style="gap:20px">
@@ -8258,6 +8321,7 @@ async function viewBriefs() {
 
   ROOT.innerHTML = `
     <div class="stack" style="gap:24px">
+      <div id="briefs-seed-check">${seedCheckNoteHtml(configs)}</div>
       <div>
         <div class="eyebrow">Briefs &amp; families</div>
         <h2>Briefs</h2>
@@ -8275,6 +8339,7 @@ async function viewBriefs() {
       <div id="brief-detail"></div>
     </div>`;
 
+  wireSeedCheck("briefs-seed-check", configs, null);
   const listEl = document.getElementById("briefs-list");
   // Grouped by where the brief came from (your own first, then shipped, then dated sets newest
   // first), each group alphabetical; the filter narrows by name or source as you type.
@@ -8818,6 +8883,7 @@ async function viewCompose() {
 
   ROOT.innerHTML = `
     <div class="stack" style="gap:24px">
+      <div id="cmp-seed-check">${seedCheckNoteHtml(configs)}</div>
       <div>
         <div class="eyebrow">New run</div>
         <h2>Compose a run</h2>
@@ -9339,6 +9405,9 @@ async function viewCompose() {
   };
 
   renderShapes();
+  // Cold cache: names rendered now; the ONE child check fills the disabled column. No re-render
+  // here (it would clobber an open seed panel) — the banner says when it finished.
+  wireSeedCheck("cmp-seed-check", configs, null);
   refreshBriefStatus();
   refreshRunMode();
 }
@@ -9363,14 +9432,16 @@ async function viewLaunch() {
   // Render the form now; the typology list (slow on a cold server) fills in when it arrives.
   // If the user already started filling the form, never re-render under them: offer a link instead.
   renderLaunch(briefs, jobs, configs, statusData, []);
-  const note = document.createElement("div");
-  note.className = "hint"; note.id = "launch-typs-loading"; note.setAttribute("role", "status");
-  note.textContent = "Loading the horn-family list for campaigns… (the rest of this page is ready)";
-  ROOT.prepend(note);
   let touched = false;
   const touch = () => { touched = true; };
   ROOT.addEventListener("input", touch, { once: true });
   ROOT.addEventListener("change", touch, { once: true });
+  // Cold cache: names already rendered above; the ONE child check fills the disabled column.
+  wireSeedCheck("launch-seed-check", configs, () => { if (!touched) viewLaunch(); });
+  const note = document.createElement("div");
+  note.className = "hint"; note.id = "launch-typs-loading"; note.setAttribute("role", "status");
+  note.textContent = "Loading the horn-family list for campaigns… (the rest of this page is ready)";
+  ROOT.prepend(note);
   const typs = await api("/api/typologies").catch(() => null);
   if (ROOT !== currentRoot()) return;
   const n = document.getElementById("launch-typs-loading");
@@ -9420,6 +9491,7 @@ function renderLaunch(briefs, jobs, configs, statusData, typs = []) {
 
   ROOT.innerHTML = `
     <div class="stack" style="gap:24px">
+      <div id="launch-seed-check">${seedCheckNoteHtml(configs)}</div>
       <div>
         <div class="eyebrow">New run</div>
         <h2>Quick launch</h2>
@@ -9984,6 +10056,7 @@ async function viewTypologies() {
   const groups = {};
   for (const t of typs) (groups[t.group] = groups[t.group] || []).push(t);
   ROOT.innerHTML = `<div class="stack" style="gap:26px">
+    <div id="typ-seed-check">${seedCheckNoteHtml(typs)}</div>
     <div>
       <div class="eyebrow">Horn families</div>
       <h2>Typologies</h2>
@@ -9995,6 +10068,7 @@ async function viewTypologies() {
         <div class="typ-grid">${list.map(t => typCard(t, briefs)).join("")}</div>
       </section>`).join("")}
   </div>`;
+  wireSeedCheck("typ-seed-check", typs, () => viewTypologies());
   requestAnimationFrame(() => {
     ROOT.querySelectorAll("svg.typ-prof").forEach(sv => {
       const t = typs.find(x => x.name === sv.dataset.name);

@@ -16,8 +16,18 @@
 
 [Home 80 × 50° reseed campaign](evidence/reseed_2026-12-08/README.md) — archive audit, Explorer replay, mesh views, and follow-on GPU night under the strict-constancy brief.
 
+[W1/W2 home measurement and rank transform](../hornlab_search/metrics/home_measurement.py) - 2026-12-10: pure research kernel (`metrics/home_measurement.py`) and product/optimizer rank split (`search/fitness_transform.py`); connected main-lobe width, raw support/gap checks, clipped log-frequency trapezoid mean/RMS, typed censored/missing/unsupported statuses, equal-plane worst-RMS ordering; no production wiring, no V12 version. **CURRENT**.
+
+[rows_bb_v1 nested parity inventory](evidence/rows_bb_replay_2026-12-10/README.md) - 2026-12-10: parity tool extended to wrapper (`beak_v1`) parents and `--runs-root`; canonical inventory 1117 designs (195 top-level + 922 wrapper; 871 `3ce85c…`, 14 `344c…`, 32 `3c0e…`, 200 `d6fb…`); native `--write-allowlist` gated. **CURRENT**.
+
 [Six-hour discovery campaign](evidence/sixh_night_2026-12-02/README.md) - 2026-12-03 executed night (304 min, 33 jobs): FAV008 widened-box extension 4.5536 -> 3.6176 with verified design `099892745abd`, R-OSSE width-only 371->400 -> 5.6737 with the 1.3-1.6 kHz narrowing unchanged, RX V5 -> 9.3037 via shoulder relief; Home12/10 QD pilot and BO stayed held. **CURRENT**.
 [FAV008 roll v3 low-side arm](evidence/fav008_v3_2026-12-03/README.md) - 2026-12-03 predeclared falsifier (60 valid, 2566 s): opening `g_rho_v_mm` [12,28]->[6,28] on `fav008_roll_v3` produced no design below 13.2 mm and no J gain (best = seed 3.61756); `g_rho_v_mm` is the mouth-side V rim rollover radius; kernel floor rho_v > 3.0. **CURRENT**.
+
+[1.4-inch drivers for a 700-900 Hz crossover](evidence/driver_crossover_2026-12-08/README.md) - 2026-12-09: six catalog drivers x eight favourite horns; builder matrix of lowest sensible crossover, every number marked published / modelled / assumed; no 1.4-inch Xmax published, absolute horn SPL not validated. Reproduce: `evidence/driver_crossover_2026-12-08/reproduce.py`. **CURRENT**.
+
+[GUI freeze: seed-shape check in one child process](evidence/gui_freeze_2026-12-08/README.md) - 2026-12-09: `/api/configs` and `/api/typologies` no longer materialize seeds in the request thread (single-flight child, additive `seed_check` per row + `/api/seed-check`); cold `/api/status` 0.57-0.78 s while the check ran, one check for two simultaneous requests, crash/retry proven; 23-page browser sweep at 1440/390 light+dark (0 sideways, 0 blank), one data-404 finding. Reproduce: `evidence/gui_freeze_2026-12-08/sweep.mjs`. **CURRENT**.
+
+[Bayesian admission for v11](evidence/bayes_admission_2026-12-09/README.md) - 2026-12-09: three v11 size5 tasks registered (300/150/114 compatible solves), resolved-brief identity and `seed_params` boundary pinned, 99-solve/mixed-brief/oversize-brief refusals kept; package/dry run still blocked by the real BO surface gate. **CURRENT**.
 
 [Targeted repository hardening](handoffs/directional_sculpt_2026-11-29/12_TARGETED_REPO_HARDENING_2026-11-30.md) - historical audit and proposed implementation order. **REFERENCE**. Current patch: [CONTINUITY](CONTINUITY.md), [ISSUES](ISSUES.md); [BO geometry preflight](TOOLS.md#bo-identity-encoding-and-metric-bo). **CURRENT**.
 
@@ -244,6 +254,16 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [archive/2026-12/ARCHIVE_MANIFEST.md](archive/2026-12/ARCHIVE_MANIFEST.md) â€” 2026-12 bulk-data/cache archive manifest (bytes + SHA-256; files retained locally, targeted ignores). **REFERENCE**
 - [Evidence: infrastructure, provenance and releases](evidence/CATALOG.md#infrastructure-provenance-and-releases) â€” infrastructure, provenance and releases. **CURRENT**
 
+- [TOOLS: render and report](TOOLS.md#render-and-report) — render and report, including `hornlab-search gui`. **CURRENT**
+- [Evidence: BO studies and GUI](evidence/CATALOG.md#bo-studies-and-gui) — BO studies and GUI. **CURRENT**
+- [CODE_MAP.md](CODE_MAP.md) — module map, including the GUI and system UI modules. **CURRENT**
+
+- [top_designs/README.md](top_designs/README.md) — top GPU-solved designs, by typology and score set. **CURRENT**
+- [system_data/README.md](system_data/README.md) — system data export (HORN + VENTED-WOOFER). **CURRENT**
+- [history/manifest.json](history/manifest.json) — rotation manifest: archived CONTINUITY/ISSUES sources, entry counts and sha256. **CURRENT**
+- [archive/2026-12/ARCHIVE_MANIFEST.md](archive/2026-12/ARCHIVE_MANIFEST.md) — 2026-12 bulk-data/cache archive manifest (bytes + SHA-256; files retained locally, targeted ignores). **REFERENCE**
+- [Evidence: infrastructure, provenance and releases](evidence/CATALOG.md#infrastructure-provenance-and-releases) — infrastructure, provenance and releases. **CURRENT**
+
 ## Historical
 
 - [history/INDEX_feed_through_2026-11-25.md](history/INDEX_feed_through_2026-11-25.md) â€” Docs index (the pre-rewrite newest-first feed, copied verbatim). **HISTORICAL**
@@ -331,3 +351,8 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 
 [**Orchestrator handoff 2026-12-09**](handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md) - successor plan: verified state of all three lanes, exact verification commands, remaining work packages with their acceptance tests (WP3/WP4/WP5/WP6, C, F, H 3-7, E dispatch), expand/harden list, four-wave parallel plan, owner decisions, skill table and start prompt. **CURRENT**.
 
+[Small verified defects](evidence/small_defects_2026-12-08/README.md) - 2026-12-09: five confirmed defects fixed with one test each (evidence identity, opt-in lq model refusing penalty rows, on-axis notch guard, required vs achieved clearance, BOM handling); default CMA unchanged; packages pinned before the BOM fix refuse as "execution code changed". **CURRENT**.
+
+[Printable favourite horns](evidence/printable_horns_2026-12-08/README.md) - 2026-12-09: all 11 favourites plus the 500 mm home horn export as buildable STEP/STL (valid, watertight, open throat, flange, bed-sized sections; inner surface p95 <= 0.028 mm vs the solved mesh); `mesh/export_solid.py`, `export-step` grid branch; 124 STL committed, STEP B-reps regenerate in about two minutes. **CURRENT**.
+
+[GUI freeze fix](evidence/gui_freeze_2026-12-08/README.md) - 2026-12-09: seed-shape check moved to one single-flight child (`gui/seed_check.py`), additive `seed_check` keys, `/api/status` under 1 s while it runs, crashed child retryable; 92/92 pages swept at 1440/390 in both themes. **CURRENT**.

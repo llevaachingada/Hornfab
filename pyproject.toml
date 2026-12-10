@@ -29,6 +29,10 @@ surrogate = ["torch>=2.2"]
 # bo-study-v1.1 advisory Bayesian engine (B3/M2). Optional and lazily imported; the normal GUI/CMA
 # startup must work when this extra is absent. The sanctioned offline engine is the isolated
 # bayes-venv recorded in docs/research/bo_study/PARENT_M0_FREEZE.md section 6.
+# `bayes` and `qd` are NOT alternatives: the README command and .github/workflows/install-check.yml
+# install dev+crosscheck+bayes+qd into ONE environment. They share numpy (ribs 0.12 needs
+# numpy>=2.0, inside `numpy>=1.26,<3`), torch (botorch 0.18.1 needs >=2.4), scipy and
+# scikit-learn, and no pin here disagrees with another.
 bayes = [
   "torch>=2.2",
   "botorch==0.18.1",

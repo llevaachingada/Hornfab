@@ -1,0 +1,60 @@
+[
+  {
+    "page": "typologies",
+    "route": "/#/typologies",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "docStatus": null,
+    "ready": true,
+    "sideways": false,
+    "blank": false,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badStatuses": [],
+    "metrics": {
+      "title": "hornlab-search",
+      "hash": "#/typologies",
+      "viewTextLen": 25083,
+      "viewSample": "Checking shapes: 62 saved configs — names are shown now; the disabled marks fill in when the check finishes.\nHORN FAMILIES\nTypologies\n\nEvery family the search c",
+      "hasVisual": false,
+      "innerWidth": 1440,
+      "scrollWidth": 1425,
+      "scrollHeight": 11834,
+      "bodyBg": "rgb(244, 246, 247)",
+      "theme": "",
+      "prefersDark": false
+    },
+    "navError": null,
+    "screenshot": "shots/typologies_light_1440.png"
+  },
+  {
+    "page": "launch",
+    "route": "/#/launch",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "docStatus": null,
+    "ready": true,
+    "sideways": false,
+    "blank": false,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badStatuses": [],
+    "metrics": {
+      "title": "hornlab-search",
+      "hash": "#/launch",
+      "viewTextLen": 5045,
+      "viewSample": "Loading the horn-family list for campaigns… (the rest of this page is ready)\nChecking shapes: 1385 saved configs — names are shown now; the disabled marks fill ",
+      "hasVisual": true,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "bodyBg": "rgb(244, 246, 247)",
+      "theme": "",
+      "prefersDark": false
+    },
+    "navError": null,
+    "screenshot": "shots/launch_light_1440.png"
+  }
+]

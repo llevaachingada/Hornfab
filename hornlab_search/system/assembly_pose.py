@@ -89,7 +89,13 @@ class AssemblyPose:
     translation_mm: tuple[float, float, float]
     transform_m: tuple[tuple[float, float, float, float], ...]
     support: str
+    #: The *required* minimum gap from the declared policy (the ``clearance_mm`` argument).
     clearance_mm: float
+    #: The *achieved* horn-to-cabinet distance from the exact collision test, in millimetres
+    #: (``None`` when the test could not measure one). It is a lower bound when
+    #: ``clearance["distance_exact"]`` is false. ``clearance_mm`` is the requirement, never the
+    #: measured result: read this field for "how much gap did the pose actually get?".
+    achieved_clearance_mm: float | None
     horn_mesh_path: str
     horn_mesh_sha256: str
     horn_design_hash: str
@@ -134,6 +140,7 @@ class AssemblyPose:
             "transform_m": [list(row) for row in self.transform_m],
             "support": self.support,
             "clearance_mm": self.clearance_mm,
+            "achieved_clearance_mm": self.achieved_clearance_mm,
             "horn_mesh_path": _pose_path_text(self.horn_mesh_path),
             "horn_mesh_sha256": self.horn_mesh_sha256,
             "horn_design_hash": self.horn_design_hash,
@@ -158,6 +165,9 @@ class AssemblyPose:
                             float(data["translation_mm"][2])),
             transform_m=tuple(tuple(float(v) for v in row) for row in data["transform_m"]),  # type: ignore[arg-type]
             support=str(data["support"]), clearance_mm=float(data["clearance_mm"]),
+            # older pose files predate the achieved field; it is derived evidence, never identity
+            achieved_clearance_mm=(None if data.get("achieved_clearance_mm") is None
+                                   else float(data["achieved_clearance_mm"])),
             horn_mesh_path=str(data["horn_mesh_path"]),
             horn_mesh_sha256=str(data["horn_mesh_sha256"]),
             horn_design_hash=str(data.get("horn_design_hash") or ""),
@@ -399,7 +409,10 @@ def resolve_pose(
     pose = AssemblyPose(
         layout=layout, dx_mm=float(dx_mm), dy_mm=dy_value, dz_mm=float(dz_mm),
         translation_mm=translation, transform_m=transform, support=support,
-        clearance_mm=gap, horn_mesh_path=str(path.resolve()), horn_mesh_sha256=horn_sha,
+        clearance_mm=gap,
+        achieved_clearance_mm=(None if report.min_distance_m is None
+                               else float(report.min_distance_m) * 1e3),
+        horn_mesh_path=str(path.resolve()), horn_mesh_sha256=horn_sha,
         horn_design_hash=str(horn_design_hash), horn_bbox_mm=tuple(bbox_mm),
         horn_world_bbox_mm=tuple(world_bbox),  # type: ignore[arg-type]
         cabinet_dims_mm=(dims["external_width_mm"], dims["external_height_mm"],

@@ -201,6 +201,234 @@
 - **Running:** the overnight `audit_library_2026-12-08` GPU queue was still live; no GPU work was
   done for this branch and all edits are in `C:/Users/hunte/Hrns/hornfab-explorer`.
 
+
+## 2026-12-10 - W0 nested parity tooling and WP7a oracle harness
+
+- **W0-PARITY (tooling complete, native run gated).** `tools/geometry/rows_bb_replay_parity.py`
+  now scans nested wrapper parents (`beak_v1`), collects every `rows_bb_v1` digest, reports
+  multi-digest designs as ambiguous, accepts `--runs-root`, and adds a read-only `--inventory`
+  path that never imports the mesher. Canonical inventory: **1117 designs** — 195 top-level
+  `rows_bb_v1` + 922 `beak_v1`; digests 871 `3ce85c…` + 14 `344c…` + 32 `3c0e…` + 200 `d6fb…`,
+  0 ambiguous. No digest was allow-listed and no provenance check was weakened.
+- **WP7a regression harness (first slice).** The delivered independent oracle is vendored at
+  `tests/system/fixtures/placement/hornfab_placement_regression_oracle.py` with its source path and
+  SHA-256; the body is byte-identical to `d8e6cffa…3863`. `tests/system/test_placement_oracle.py`
+  runs `--self-test` and a mutation-rejection case: **4 passed in 0.20 s**. No production placement
+  code, no gate wiring yet.
+- **Tests:** W0 tooling **5 passed in 0.37 s**; WP7a harness **4 passed in 0.20 s**. No native,
+  GPU, install, archive write, campaign edit or merge.
+- **W1/W2 (research kernel, not wired).** New `metrics/home_measurement.py` and
+  `search/fitness_transform.py`: resolved Home policy, signed connected first crossings, raw
+  support/gap checks, clipped log-frequency trapezoid mean/RMS/miss, typed statuses, equal-plane
+  worst-RMS order; product admission and bounded search fitness kept separate. Focused
+  `tests/metrics/test_home_measurement.py` + `tests/test_search_fitness_transform.py` +
+  `tests/test_metrics_beamwidth.py`: **72 passed in 0.89 s**. No production objective, version,
+  DB, Explorer, BO or GPU wiring.
+- **Open scientific choice:** SCORING_REVIEW A says multi-lobe cases retain outermost width; the
+  Opus plan §2.2 says connected main lobe with islands counted. Implemented connected width as the
+  measured value with outermost retained as a per-bin diagnostic; product admission refuses
+  multilobe rows. The integrator/owner must confirm which value the Explorer/ledger headline uses.
+- **C census (negative qualification):** `iwar_beak_pm5` has 300 compatible rows, but both the 100
+  `3ce85c…` and 200 `d6fb…` groups re-materialise to a different recorded design hash
+  (`b0ef6e6d3ba3`/`24f2c40a1687` → `364907608d2`). The accepted 100-row cohort is **not** usable;
+  an explicit selection cannot be qualified until the `beak_v1` wrapper recipe/version identity is
+  fixed. Do not force the cohort or replay stored J.
+- **Next executable:** on an idle queue with native authorization, run
+  `python -B -m tools.geometry.rows_bb_replay_parity --write-allowlist` in the canonical checkout.
+  It must prove the 195 top-level and 922 wrapper designs; `d6fb…` is added only if every design is
+  byte-identical. The `3c0e…` group is current after the release revert.
+
+## 2026-12-09 (owner adjudication) - task identity keeps fixed values, links and the feasible space
+
+- **Owner decision 1 applied.** Starting coordinates of searched knobs and optimizer treatment are
+  not identity. Fixed parameter values (`search: false` pins), `search.links`, normalized bounds,
+  family, generator/shape law, mesh, solve, mounting, grid and the resolved brief content ARE
+  identity. `_task_identity` now resolves the `DesignSpace` and removes only the searched
+  coordinates from the resolved seed; a start arm and its parent remain one training task, and a
+  re-serialised or re-spelled config no longer changes identity.
+- **Tests replaced** by `test_task_identity_keeps_the_space_and_drops_only_start_and_treatment`:
+  a nondegenerate active-coordinate start (middle of its own range) is the same task; budget/RNG
+  seed treatment is the same; two different pinned values differ; an added parameter link and a
+  changed link scale differ; a brief change and a narrowed bound differ. The old Klangfilm case
+  changed a fixed parameter with identical bounds and proved nothing.
+- **Verified:** new file 6 passed in 165.88 s (project venv) and 182.68 s (existing gpytorch
+  1.15.2 / botorch 0.18.1 venv); focused registry/package set 72 passed, 5 skipped in 13.21 s.
+- **Not changed:** package/dry run still stop at the real BO pool gate; no `bo/` work here.
+  Owner decision 4 authorizes a staged `beak_v1` provider pilot after its strict census.
+
+## 2026-12-09 - Bayesian admission: registration closed, package blocked by the real BO pool gate
+
+- **Status:** branch `build-lane-2026-12-08`, work package C is **partial**. Registration and
+  identity gaps are closed and proven on two v11 families; package and dry run still refuse at a
+  real `bo/` capability gate (`_load_pool`: "generated rows family has no BO surface capability").
+  No GPU, no solve, no launch.
+- **Registered:** `iwar_beak_pm5__home900_v11cd`, `klangfilm_pm5__home900_v11cd`,
+  `rolled_pm5__home900_v11cd` against the existing size5 brief; `study_cohort.available` on the
+  canonical dataset gives 300 / 150 / 114 compatible solves.
+- **Identity:** admission now hashes the resolved brief payload instead of the pointed-at file
+  bytes (a draft's re-serialised copy was refused), and `seed_params` is excluded from derived
+  task identity — the catalog's own `task_identity` already excludes it, so a "start at this horn"
+  arm and its parent are one training task. A different brief or different bounds still refuses,
+  with a test. Owner should be aware; this is the line to revert if start points must be separate.
+- **Tests:** new `tests/test_studies_v11_bayes_admission.py` 6 passed; focused registry/package
+  set 72 passed, 5 skipped; v4/v7 set 20 passed, 6 skipped; launchpad subset 16 passed.
+- **CI reconcile:** the first push (`c655b5fc`) failed only the two proposal-status assertions
+  because the CI venv has the pinned `gpytorch`: the same real gate returns status `unavailable` /
+  `legal_pool_required` there, not `capability_missing`. The second push then hit
+  `flat_training_response` before the pool gate because every fixture row carried identical
+  synthetic cuts; the fixture now tilts each row's pattern (0.2 dB per row), and the same 6 tests
+  pass in an existing local venv with gpytorch 1.15.2 / botorch 0.18.1 (76.53 s) as well as in the
+  engine-less project venv (82.35 s). No assertion was widened to accept a proposal.
+- **Evidence:** [bayes_admission_2026-12-09](evidence/bayes_admission_2026-12-09/README.md).
+- **Still open:** package/dry run for every v11 size5 task (needs `bo/` closed-surface work); three
+  eligible tasks remain unregistered (two `fav008_roll_v2_size5_*` without a size5 brief file, and
+  `favl_pm5_size`, whose `osse_rollback` rows cannot be re-encoded after a restart); F is untouched.
+
+## 2026-12-09 - Successor handoff pointer (branch `build-lane-2026-12-08`)
+
+- **The finish/expand/harden plan is `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md`** on
+  `explorer-live-2026-12-08` (which merges first). The handback in this branch now starts with that
+  pointer; it keeps the per-package record of what shipped here (A, B, D, E, G).
+- **Still open in this lane:** C (Bayesian admission for v10/v11), F (data-safety inventory and
+  restore rehearsal), and the install workflow dispatch from the Actions UI. H steps 3-7 are in the
+  cleanup lane. Nothing new was built in this commit.
+
+## 2026-12-09 - GUI freeze after a code change fixed (branch `build-lane-2026-12-08`)
+
+- **No request rebuilds seed shapes any more.** `gui/data.py::list_configs` gained `defer=True` (the
+  server path): unknown configs answer at once with additive `seed_check: "checking"` and
+  `disabled: null`, and ONE single-flight child process (`python -m hornlab_search.gui.seed_check`)
+  fills the same memo and disk cache with the unchanged `_code_stamp` invalidation. A later poll
+  returns the finished `disabled` column; `defer=False` keeps the historical synchronous answer for
+  CLI tools and tests, so no existing caller changed.
+- **Acceptance measured on this machine:** a cold first `/api/configs` returned 1,385 names in
+  35.1 s (cold filesystem) while `/api/status` answered in **0.57-0.78 s**; two simultaneous
+  requests started exactly one child (one request dir; also asserted with a barrier + counted
+  fake); killing the child gave "seed-shape check stopped before finishing (exit code -1). Retry to
+  start a new check." with `seed_check: "error"` on each row, no spawn on a plain retry, and
+  `?retry=1` finished (`{'known': 1385}`, 170 disabled / 1215 runnable) with 5/5 random rows equal
+  to the in-process gate. The banner "Checking shapes: N saved configs…" is on Briefs, Typologies,
+  Quick launch and Compose.
+- **Contract:** both routes keep their JSON **array** bodies; new keys are `seed_check`
+  (`known`|`checking`|`error`), `seed_check_reason` (error only), and `disabled` is `null` while
+  unknown (never a guess). The plan's top-level `checking` key would have broken every array client,
+  so the top-level state lives on the new `GET /api/seed-check`.
+- **`design/generators/grid.py` deliberately untouched:** its file bytes feed `implementation_digest`
+  through `_sources()`, so the plan's "only if no digest moves" condition is false; the 1 GB
+  `_cross_row_min_distance` allocation is left for a change that can re-pin saved horns.
+- **Tests:** 684 GUI tests pass (36 `native` deselected), the new async state machine has 4 tests,
+  `compileall` and `node --check` clean.
+- **Browser sweep:** 92/92 pages painted real content at 1440/390 in light and dark; 0 sideways
+  scroll, 0 blank areas, 0 failed requests; the only console error is a pre-existing 404 for a
+  stored design without a mesh. Screenshots include two taken while the check ran.
+- **Applied the one-line race fix D handed back:** `viewBriefs` now returns if the route changed
+  while its listing loaded (`ROOT !== currentRoot()`), matching its neighbours.
+- **Open, flagged not fixed:** `/api/configs` still spends ~7 s in-process and 15-35 s cold HTTP
+  before names appear (YAML + catalog build, not the seed gate); a persistent metadata index keyed
+  by the same stamps would be needed for true instant names. Out of this plan's scope.
+
+## 2026-12-09 - Buildable printable horns A (branch `build-lane-2026-12-08`)
+
+- **All 12 targets export: 11 favourites plus the 500 mm home horn `521ba24f0c73`.** Each is a valid,
+  watertight, non-self-intersecting solid with an open throat (measured axis clearance 18.000 or
+  25.400 mm as appropriate), a rear flange where a driver was chosen, and sections for a
+  250 x 250 x 250 mm bed. Min wall 2.07-2.77 mm at the 3 mm solver wall; wall can be thickened
+  without moving the inner surface (`--wall-mm`).
+- **The inner surface matches the solved mesh far inside the target:** p95 0.006-0.028 mm and max
+  0.027-0.081 mm across the twelve (target 0.2 / 0.5 mm). Method: 0.02 mm tessellation of the
+  exported inner face, exact point-triangle distance from the solved inner-wall patch.
+- **New `mesh/export_solid.py`** builds the part from the generator's own point grid (outer loft
+  minus inner loft with annular throat and mouth faces), mirrors quarter/half grids, adds an
+  optional flange, and splits for the bed. `export-step` gained the grid branch; the formula path
+  is byte-unchanged and FAV-007 still exports through it.
+- **Defects found and fixed on the way:** a flat flange face exactly at the throat plane left an
+  OCC self-intersecting sliver (0.1 mm gasket recess); `BRepExtrema` stalls on 17k-pole B-spline
+  faces, so measurement uses tessellation + exact point-triangle distance (method floor documented,
+  target unchanged).
+- **Independently spot-checked by the orchestrator:** parsed the section STLs of FAV-001, FAV-008
+  and HOME500 - every section has 0 open edges (manifold), signed volumes match the reported
+  section volumes to float32 precision, section volume fractions 99.5-100.8 %, no self-intersection,
+  open throat true. Nothing under `design/generators/`, `objective/` or `gui/` was touched.
+- **Committed vs regenerated:** all 124 STL (14.1 MB) are in git; no STEP is (214 MB of B-rep, and
+  the pre-commit gate blocks any file over 10 MB - the HOME500 STEP alone is 15 MB). Regenerate with
+  `tools/cad/printable_horns_2026-12-08.py` (about two minutes) or `export-step --run ... --top 1`.
+  [Evidence](evidence/printable_horns_2026-12-08/README.md), build note and rendered sheet included.
+- **Open question for the owner:** which 2-inch driver the no-hole plates (FAV-002/004/005 and
+  HOME500) should be drilled for. The 118 mm OD plate is sized to the common 102 mm PCD; the hole
+  pattern was not invented. **Not claimed:** a printed horn measures like the simulation.
+
+## 2026-12-09 - Small verified defects G (branch `build-lane-2026-12-08`)
+
+- **Five items confirmed in code and fixed, one test each** (123 focused tests pass, 0 failed):
+  1. evidence identity: `run_meta` now records the real `brief.name` plus `config_name`, `links`
+     carries an identity, and `space_card.card_for` refuses a same-name/different-brief run (the
+     plan's wording "chosen by config name" was imprecise; the real gap was that no identity was
+     keyed at all).
+  2. `surrogate: lq` no longer learns a refusal (J=1000) as a measured value: a `PenaltyFreeLQModel`
+     drops non-finite and `>= PENALTY_FAILED` rows from the regression while the penalty still
+     reaches `tell`. **Default CMA is unchanged**: the model is constructed only inside the opt-in
+     `surrogate_mode == "lq"` branch.
+  3. a 7.7 dB on-axis notch no longer passes as the directivity reference: the module's existing
+     `NULL_LOCAL_DIP_DB = 6.0` local-dip rule is applied to the on-axis curve, and a notch refuses
+     as `DIRECTIVITY_ON_AXIS_NULL` instead of inflating every off-axis level.
+  4. `pose.clearance_mm` stays the required gap; a new `achieved_clearance_mm` records the measured
+     one (None when unmeasured, not in `geometry_payload`, so `geometry_id` is unchanged; old pose
+     files still load).
+  5. source BOMs removed from `search/evaluate.py` and `studies/package.py`; JSON reads use
+     `utf-8-sig` so a legacy BOM no longer drops the first NDJSON row or demotes an artifact;
+     writers stay plain UTF-8. `_rolled_rect_terminal_v1.py` untouched.
+- **Consequence to know before validating historical packages:** `studies/package.py` is in
+  `EXECUTION_CODE_FILES`, so packages pinned before this commit refuse with "execution code
+  changed". That is a truthful refusal, not a regression; no migration was added.
+- **Not covered here:** `tests/test_studies_package_metric_real.py` cannot run in this interpreter
+  (optional gpytorch missing), independent of these edits.
+
+## 2026-12-09 - Clean-machine install workflow E (branch `build-lane-2026-12-08`)
+
+- **One manually started workflow now checks the documented install** on Windows and macOS:
+  `.github/workflows/install-check.yml` (workflow_dispatch only, Python 3.12, 50 min). It creates
+  the README environment (`.[dev,crosscheck,bayes,qd]`, ONE environment), imports numpy/scipy/torch/
+  BoTorch/GPyTorch/linear_operator/ribs/numba/sklearn/gmsh and the three HornLab packages, runs
+  `doctor` allowing only the `gpu` and `backend` failures (no NVIDIA GPU, no Julia on a runner),
+  loads a small Explorer fixture through the production query path, and runs a bounded five-test
+  offline selection.
+- **Extras decision: no conflict, one environment.** `bayes` (torch/botorch/gpytorch) and `qd`
+  (ribs) only share numpy/torch/scipy/scikit-learn and no pin disagrees; the owner's live `.venv`
+  already holds both stacks on the same numpy/scipy/torch. README install command updated to
+  `".[dev,crosscheck,bayes,qd]"` with a paragraph explaining the one-environment rule; `pyproject`
+  only gained a comment (no pin changed).
+- **Verified locally without installing anything:** workflow YAML parses with `on` as
+  workflow_dispatch and both runners; `doctor`'s `FAIL <label>` format matches the workflow's parser
+  (12 checks, so `PASS >= 9` holds); the Explorer fixture loads (9 observations, 8 ranked rows); the
+  bounded pytest selection is 5 passed. **The workflow itself has not run on GitHub yet:** both
+  `gh workflow run` and the REST dispatch refuse because the workflow is not on the default branch;
+  dispatch it from the Actions UI on this branch, or after merge. The PR-triggered CI and Docs
+  check do run on the branch.
+- **Owner-specific absolute paths listed** in `docs/evidence/install_check_2026-12-08/README.md`
+  (product code and `tools/`, historical evidence excluded): `studies/production.py` bayes-venv
+  fallback, `dataset/manifest.py` machine name, `system/boundarylab/probe.py` home path, plus the
+  tools. Not fixed here; they need an owner decision on defaults.
+
+## 2026-12-09 - Driver crossover study B (branch `build-lane-2026-12-08`)
+
+- **Which 1.4-inch driver survives a 700-900 Hz crossover is now tabulated** (report-only, no
+  solve): six catalog 1.4-inch drivers, eight favourite horns, published + modelled + assumed
+  marked per number. [Evidence](evidence/driver_crossover_2026-12-08/README.md); reproduce with
+  `reproduce.py --data-root C:/Users/hunte/Hrns/hornlab-search` (21 s, exit 0).
+- **Headline:** only the FaitalPRO HF1440-8 is rated to 700 Hz on published data; DE1090TN-16,
+  ND1460A-16 and HD1480T-8 are rated 800 Hz, HF146-16 900 Hz, CDX14 1000 Hz. Horn loading moves
+  the floor: only FAV-006/007 are loaded below 700 Hz; FAV-001/009 need ~930-995 Hz. **No 1.4-inch
+  driver here publishes Xmax**, so high-SPL survival cannot be certified; at rated power the 700 Hz
+  demand is ~0.35-0.39 mm peak. Differences between horns (~2 dB) are more reliable than absolute
+  level (~8 dB driver bracket).
+- **Honest gap:** no same-horn/tube SPL measurement was reproducible, so absolute SPL on a horn is
+  not validated; the only numeric check is the published ND1460A-8 free-air impedance (low-frequency
+  circuit -5 to -7 %, high-frequency -19 to -25 % because the model uses a plain `Le`).
+- **Conflicts recorded, not resolved:** ND1460A-16 min Z 10.0 Ω vs 2x the 8 Ω variant; HD1480T-8
+  table 800 Hz vs description 1.2 kHz; 35.0 mm 18 Sound exits do not fit the 36.0 mm throat mesh.
+- **Reproducibility checked by the orchestrator:** a second run produced byte-identical CSV/JSON
+  except `provenance.json` (timestamp/runtime). No file outside the evidence folder changed.
+
 ## 2026-12-08 (night) - Full-range horn + woofer library, optimizer audit, DI knob effects
 
 - **Running:** detached night `audit_library_2026-12-08`, started 19:37, about 13-14 h. 4x DI steps (done), 22 full-range

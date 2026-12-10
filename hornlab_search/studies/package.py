@@ -52,6 +52,18 @@ def repo_root() -> Path:
     """The canonical source checkout; approvals records are resolved relative to it."""
     return Path(__file__).resolve().parents[2]
 
+
+def _json_bytes(blob: bytes):
+    """Parse a stored JSON artifact, accepting a legacy UTF-8 BOM.
+
+    Packages and artifacts are written as plain UTF-8 (``canonical(...).encode('utf-8')``), but
+    early tooling could leave a BOM on a file. ``utf-8-sig`` strips it when present and is
+    byte-identical to ``utf-8`` otherwise; plain ``utf-8`` would leave U+FEFF and every
+    ``json.loads`` of that artifact would fail (silently demoting a recorded policy to the
+    default).
+    """
+    return json.loads(bytes(blob).decode('utf-8-sig'))
+
 #: Frozen baseline budget from protocol bo-study-v1.1 section 4.  A prepared
 #: package must carry exactly these caps; callers cannot widen or shrink them.
 EXECUTION_BUDGET = {
@@ -286,7 +298,7 @@ def _proposal_identity(service, study_id, revision, spec):
         try:
             proposal = service.store.read_artifact(sha)
             try:
-                payload = json.loads(proposal.decode('utf-8'))
+                payload = _json_bytes(proposal)
             except (UnicodeDecodeError, ValueError):
                 payload = None
             if isinstance(payload, dict):
@@ -511,7 +523,7 @@ def _validate_proposal_payload(raw):
     a reviewable initial proposal.
     """
     try:
-        payload = json.loads(raw.decode('utf-8'))
+        payload = _json_bytes(raw)
     except (UnicodeDecodeError, ValueError) as exc:
         raise Unavailable('current proposal artifact is not JSON') from exc
     if not isinstance(payload, dict):
@@ -627,12 +639,12 @@ def prepare_run_package(service, study_id, *, expected_revision=None, lane='cpu'
         'artifacts': artifacts,
         'status_note': STATUS_NOTE,
     }
-    proposal = json.loads(service.store.read_artifact(artifacts['proposal']).decode('utf-8'))
+    proposal = _json_bytes(service.store.read_artifact(artifacts['proposal']))
     candidate_policy = proposal.get('candidate_policy') if isinstance(proposal, dict) else None
     if candidate_policy is not None:
-        snapshot = json.loads(service.store.read_artifact(artifacts['snapshot']).decode('utf-8'))
+        snapshot = _json_bytes(service.store.read_artifact(artifacts['snapshot']))
         pool_sha = _current_artifact(service, study_id, revision, 'pool')
-        pool = json.loads(service.store.read_artifact(pool_sha).decode('utf-8'))
+        pool = _json_bytes(service.store.read_artifact(pool_sha))
         from hornlab_search.config import load_config
         body['candidate_policy'] = candidate_policy
         verify_candidate_policy(body, load_config(snapshot['task']['config']), pool=pool)
@@ -688,7 +700,7 @@ def _verify_offline_metric_bindings(service, study_id, revision, body):
             binding.get('manifest_sha256') != manifest_sha):
         raise Unavailable('offline metric training binding mismatch')
     try:
-        manifest = json.loads(service.store.read_artifact(manifest_sha).decode('utf-8'))
+        manifest = _json_bytes(service.store.read_artifact(manifest_sha))
         source = manifest['offline_intake']
         if manifest.get('synthetic') is not False or manifest.get('no_backend_calls') is not True:
             raise ValueError('manifest is not real-data offline intake')
@@ -721,7 +733,7 @@ def prepare_real_data_offline_metric_package(service, study_id, **kwargs):
     revision = service.get_study(study_id)['revision']
     manifest_sha = _current_artifact(service, study_id, revision, 'metric_training_manifest')
     try:
-        manifest = json.loads(service.store.read_artifact(manifest_sha).decode('utf-8'))
+        manifest = _json_bytes(service.store.read_artifact(manifest_sha))
         source = manifest['offline_intake']
     except (KeyError, ValueError, UnicodeError) as exc:
         raise Unavailable('offline intake provenance unavailable') from exc
@@ -741,8 +753,8 @@ def _real_resolved_config(service, study_id, revision, *, lane, budget_profile, 
                           approvals_record, overrides=None):
     """Pin the exact preparation/worker context that the package authorizes."""
     study = service.get_study(study_id)
-    snapshot = json.loads(service.store.read_artifact(
-        _current_artifact(service, study_id, revision, 'snapshot')).decode('utf-8'))
+    snapshot = _json_bytes(service.store.read_artifact(
+        _current_artifact(service, study_id, revision, 'snapshot')))
     task = snapshot.get('task') or {}
     source = (study.get('spec') or {}).get('source') or {}
     pythonpath = [entry for entry in os.environ.get('PYTHONPATH', '').split(os.pathsep) if entry]
@@ -799,7 +811,7 @@ def _verify_real_metric_bindings(service, study_id, revision, approvals, caps):
             or binding.get('manifest_sha256') != manifest_sha):
         raise Unavailable('real metric training binding mismatch')
     try:
-        manifest = json.loads(service.store.read_artifact(manifest_sha).decode('utf-8'))
+        manifest = _json_bytes(service.store.read_artifact(manifest_sha))
         source = manifest['offline_intake']
         if manifest.get('synthetic') is not False or manifest.get('no_backend_calls') is not True:
             raise ValueError('manifest is not measured offline intake')
