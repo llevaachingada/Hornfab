@@ -1,0 +1,27 @@
+{
+  "package_pins": {
+    "hornlab_mesher": "55da4f46d662d8dcd7a9f94a609eeea4009fcd62",
+    "hornlab_beat_bem": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f",
+    "hornlab_bempp_bem": "8e6910602ece9abb2e9ce0db7a637f4bedf17f53",
+    "hornlab_plots": "9e4a6d0dd2ccb6e735dd00233dccccb50d12ed44",
+    "hornlab_search": "a0d758777eeaa6f24450aa95b251df6c96bcca8d"
+  },
+  "results": [
+    {
+      "path": "examples/typologies/home_next_2026-12-09/b.yaml",
+      "config": "next_b",
+      "provider_route": "unsupported",
+      "reason": "point-grid kind has no registered BO surface provider",
+      "status": "unsupported",
+      "seed_status": "untested",
+      "pool_status": "untested",
+      "pool_requested": 2,
+      "pool_generated": 0,
+      "seed_number": 0,
+      "mesh": "untested",
+      "acoustics": "untested",
+      "study_lifecycle": "untested",
+      "elapsed_s": 0.002997
+    }
+  ]
+}

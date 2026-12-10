@@ -1,0 +1,69 @@
+night: audiohorn_followon_pilot_2026-12-09
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.45
+jobs:
+- id: control
+  kind: command
+  timeout_s: 600
+  env: &id001
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/control.yaml
+  - --mode
+  - screen
+- id: long
+  kind: command
+  timeout_s: 600
+  env: *id001
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/long.yaml
+  - --mode
+  - screen
+- id: roll24_only
+  kind: command
+  timeout_s: 600
+  env: *id001
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/roll24_only.yaml
+  - --mode
+  - screen
+- id: long_roll24
+  kind: command
+  timeout_s: 600
+  env: *id001
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/long_roll24.yaml
+  - --mode
+  - screen
+- id: long_roll32
+  kind: command
+  timeout_s: 600
+  env: *id001
+  argv:
+  - .venv/Scripts/hornlab-search.exe
+  - run
+  - --config
+  - examples/typologies/audiohorn_followon_2026-12-09/long_roll32.yaml
+  - --mode
+  - screen

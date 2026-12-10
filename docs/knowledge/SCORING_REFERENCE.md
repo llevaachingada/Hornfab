@@ -1,5 +1,7 @@
 # Scoring reference (objective v1–v11)
 
+> **OWNER RULE:** one constant angle, not anything inside a corridor. New corridor searches need `objective.constancy`. See `AGENTS.md`.
+
 Queryable reference for the scalar objective. **Source of truth for versions is
 `hornlab_search/objective/versions.py`**, not `AGENTS.md` (its one-line version list predates
 v9–v11 and is stale). Lower J is better.

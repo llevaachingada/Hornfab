@@ -1,0 +1,26 @@
+# hornlab-search preflight
+
+### home_extension_dimple
+
+`examples/typologies/home_extension_2026-12-09/dimple.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_dt5_crest_growth, g_dt5_crest_radius_mm, g_dt5_depth_frac, g_dt5_diagonal_mm, g_dt5_hold_u, g_dt5_onset_frac, g_dt5_recovery_frac, g_dt5_shoulder_deg, g_dt5_v_relief_mm, g_dt5_waist_u |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash cfb8969d7422 differs from prior best |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.09; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=63 refused=1; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 0.984375; predicted valid evals 295.312; [invalid_geometry=1] |
+| graded penalty | resample_strict; sampled refusals 1; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `history_unusable` (examples/typologies/home_extension_2026-12-09/dimple.yaml): generator history is unusable: runs\20261203T041103Z-screen-c874b4 has objective version 11 and embedded brief c32502373fc7, this config has version 11 and embedded brief 10efc8ca411c or brief '../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml'
+- WARN `history_unusable` (examples/typologies/home_extension_2026-12-09/dimple.yaml): warm-start history is unusable: runs\20261203T041103Z-screen-c874b4: warm_start refuses objective version/brief mismatch (run v11 embedded brief c32502373fc7, this config v11 embedded brief 10efc8ca411c; set search.warm_start.allow_cross_brief: true to override)
+- WARN `refusals` (examples/typologies/home_extension_2026-12-09/dimple.yaml): 1/64 sampled designs were refused [invalid_geometry=1]; valid fraction 0.984375, predicted valid evals 295.312 of 300; uniform box sample (an upper bound away from the seed; CMA concentrates near it); 2026-11-14 had 22-36% refusals; geometry-only sees pre-mesh refusals only
+
+Result: ok with 3 warning(s) (use --strict to refuse).

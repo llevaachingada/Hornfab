@@ -1,0 +1,103 @@
+# hornlab-search preflight
+
+### reseed_fav009_beak
+
+`examples/typologies/reseed_home_2026-12-08/fav009_beak.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_T, g_ar_m, g_bb_h, g_bb_v, g_fc_hz, g_rb_h_mm, g_rb_v_mm, g_stop_deg |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash cc7a9b721a99 differs from prior best |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.1; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=60 refused=4; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 0.9375; predicted valid evals 93.75; [invalid_geometry=4] |
+| graded penalty | resample_strict; sampled refusals 4; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav009_beak.yaml): generator history is unusable: runs\20261126T023830Z-screen-8991b8 has objective version 11 and embedded brief 007c0f4de32a, this config has version 11 and embedded brief 10efc8ca411c or brief '../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml'
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav009_beak.yaml): warm-start history is unusable: runs\20261126T023830Z-screen-8991b8: warm_start refuses objective version/brief mismatch (run v11 embedded brief 007c0f4de32a, this config v11 embedded brief 10efc8ca411c; set search.warm_start.allow_cross_brief: true to override)
+- WARN `refusals` (examples/typologies/reseed_home_2026-12-08/fav009_beak.yaml): 4/64 sampled designs were refused [invalid_geometry=4]; valid fraction 0.9375, predicted valid evals 93.75 of 100; uniform box sample (an upper bound away from the seed; CMA concentrates near it); 2026-11-14 had 22-36% refusals; geometry-only sees pre-mesh refusals only
+
+Result: ok with 3 warning(s) (use --strict to refuse).
+exit=0
+# hornlab-search preflight
+
+### reseed_fav010_meridians_a
+
+`examples/typologies/reseed_home_2026-12-08/fav010_meridians_a.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_aperture_scale, g_diagonal_delta_deg, g_sweep |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash b78e366a45d7 differs from prior best |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.1; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=64 refused=0; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 1; predicted valid evals 100; [none] |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav010_meridians_a.yaml): generator history is unusable: runs\20261126T115134Z-screen-2f0c92 has objective version 11 and embedded brief 47057793af7f, this config has version 11 and embedded brief 10efc8ca411c or brief '../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml'
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav010_meridians_a.yaml): warm-start history is unusable: runs\20261126T115134Z-screen-2f0c92: warm_start refuses objective version/brief mismatch (run v11 embedded brief 47057793af7f, this config v11 embedded brief 10efc8ca411c; set search.warm_start.allow_cross_brief: true to override)
+
+Result: ok with 2 warning(s) (use --strict to refuse).
+exit=0
+# hornlab-search preflight
+
+### reseed_fav010_meridians_b
+
+`examples/typologies/reseed_home_2026-12-08/fav010_meridians_b.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_aperture_scale, g_diagonal_delta_deg, g_sweep |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash b78e366a45d7 differs from prior best |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.1; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=64 refused=0; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 1; predicted valid evals 100; [none] |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav010_meridians_b.yaml): generator history is unusable: runs\20261126T115134Z-screen-2f0c92 has objective version 11 and embedded brief 47057793af7f, this config has version 11 and embedded brief 10efc8ca411c or brief '../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml'
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav010_meridians_b.yaml): warm-start history is unusable: runs\20261126T115134Z-screen-2f0c92: warm_start refuses objective version/brief mismatch (run v11 embedded brief 47057793af7f, this config v11 embedded brief 10efc8ca411c; set search.warm_start.allow_cross_brief: true to override)
+
+Result: ok with 2 warning(s) (use --strict to refuse).
+exit=0
+# hornlab-search preflight
+
+### reseed_rosse_rect
+
+`examples/typologies/reseed_home_2026-12-08/rosse_rect.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_a_h_deg, g_a_v_deg, g_height_mm, g_k, g_r, g_width_mm |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | not checked (no --from-runs) |
+| history | no_history |
+| sigma / hits | config 0.1; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | not sampled (--samples 0) |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### WARN / HARD
+
+- HARD `space_build_failed` (examples/typologies/reseed_home_2026-12-08/rosse_rect.yaml): DesignSpace.from_config failed: GeometryInvalidError: generator seed is not a legal horn: unknown rows type 'rosse_rect' (known: ['salmon_elliptical', 'salmon_axisym', 'lecleach', 'iwata_ar', 'toroidal_rollback', 'lecleach_mod', 'lecleach_ar', 'lecleach_asym', 'osse_rollback'])
+
+Result: HARD (1 hard fault(s)) - do not spend a night.
+exit=1

@@ -1,7 +1,11 @@
 # Test-suite optimization plan — measured 2026-11-13 (senior pass)
 
-**Status:** PLAN. Owner-gated. **Nothing in this document has been applied** — no test deleted, no
-assertion touched, no CI edit, no dependency added.
+**Status (2026-12-09): HISTORICAL / CLOSED.** The applicable phases were implemented or superseded
+by the 2026-12-01/02/09 test-infrastructure passes; the current policy is
+`docs/guides/TEST_TARGETING_2026-12-01.md` and
+`docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`. Retained as measurement/provenance.
+Original status follows: PLAN, owner-gated; nothing had been applied at the time of writing — no
+test deleted, no assertion touched, no CI edit, no dependency added.
 **Supersedes the "next step" of** `docs/research/TEST_SUITE_EFFICIENCY_2026-11-12.md` (its R1–R8 are
 still correct and still unapplied; this pass re-measures, finds where the seconds actually live, and
 makes parallelism — not deletion — the primary lever).

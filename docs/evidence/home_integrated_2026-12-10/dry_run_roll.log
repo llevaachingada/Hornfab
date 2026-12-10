@@ -1,0 +1,131 @@
+night: home_extension_2026-12-09 lane=gpu (55 job(s))
+  1. cma_dimple [search] timeout=14800s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_extension_2026-12-09/dimple.yaml --budget 300 --mode screen
+  2. cma_xwaist [search] timeout=13400s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_extension_2026-12-09/xwaist.yaml --budget 300 --mode screen
+  3. cma_roll [search] timeout=11500s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_extension_2026-12-09/roll.yaml --budget 200 --mode screen
+  4. cma_apex [search] timeout=7900s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_extension_2026-12-09/apex.yaml --budget 250 --mode screen
+  5. cma_beak [search] timeout=6400s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_extension_2026-12-09/beak.yaml --budget 300 --mode screen
+  6. ig_guard_ig_baseline_a [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_baseline_a 200
+  7. ig_baseline_a [command] timeout=900s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/home_next_2026-12-09/a.yaml --mode verify
+  8. ig_guard_ig_baseline_b [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_baseline_b 200
+  9. ig_baseline_b [command] timeout=900s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/home_next_2026-12-09/b.yaml --mode verify
+  10. ig_guard_ig_roll_verify [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_roll_verify 250
+  11. ig_roll_verify [command] timeout=900s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/home_integrated_2026-12-10/roll_verify.yaml --mode verify
+  12. ig_guard_ig_pair_a_neutral [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_pair_a_neutral 200 ig_baseline_a
+  13. ig_pair_a_neutral [command] timeout=300s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/home_next_2026-12-09/a_neutral.yaml --mode screen
+  14. ig_guard_ig_pair_a_pinch [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_pair_a_pinch 200 ig_baseline_a
+  15. ig_pair_a_pinch [command] timeout=300s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/home_next_2026-12-09/a_pinch.yaml --mode screen
+  16. ig_guard_ig_pair_a_long [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_pair_a_long 200 ig_baseline_a
+  17. ig_pair_a_long [command] timeout=300s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/home_next_2026-12-09/a_long.yaml --mode screen
+  18. ig_guard_ig_pair_b_neutral [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_pair_b_neutral 200 ig_baseline_b
+  19. ig_pair_b_neutral [command] timeout=300s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/home_next_2026-12-09/b_neutral.yaml --mode screen
+  20. ig_guard_ig_pair_b_pinch [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_pair_b_pinch 200 ig_baseline_b
+  21. ig_pair_b_pinch [command] timeout=300s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/home_next_2026-12-09/b_pinch.yaml --mode screen
+  22. ig_guard_ig_pair_b_long [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_pair_b_long 200 ig_baseline_b
+  23. ig_pair_b_long [command] timeout=300s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/home_next_2026-12-09/b_long.yaml --mode screen
+  24. ig_guard_ig_fixed_a_10in [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_fixed_a_10in 350 ig_baseline_a
+  25. ig_fixed_a_10in [command] timeout=1100s
+     argv: .venv/Scripts/python.exe docs/evidence/home_next_2026-12-09/installed.py solve HOME-A 10in
+  26. ig_guard_ig_fixed_a_12in [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_fixed_a_12in 350 ig_baseline_a
+  27. ig_fixed_a_12in [command] timeout=1100s
+     argv: .venv/Scripts/python.exe docs/evidence/home_next_2026-12-09/installed.py solve HOME-A 12in
+  28. ig_guard_ig_fixed_b_10in [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_fixed_b_10in 350 ig_baseline_b
+  29. ig_fixed_b_10in [command] timeout=1100s
+     argv: .venv/Scripts/python.exe docs/evidence/home_next_2026-12-09/installed.py solve HOME-B 10in
+  30. ig_guard_ig_fixed_b_12in [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_fixed_b_12in 350 ig_baseline_b
+  31. ig_fixed_b_12in [command] timeout=1100s
+     argv: .venv/Scripts/python.exe docs/evidence/home_next_2026-12-09/installed.py solve HOME-B 12in
+  32. ig_guard_cma_a [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate cma_a 1680 ig_baseline_a
+  33. cma_a [search] timeout=10000s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_next_2026-12-09/a.yaml --budget 185 --mode screen
+  34. ig_guard_ig_promote_a [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_promote_a 250
+  35. ig_promote_a [command] timeout=1500s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py promote a
+  36. ig_guard_cma_b [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate cma_b 1520 ig_baseline_b
+  37. cma_b [search] timeout=9000s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_next_2026-12-09/b.yaml --budget 165 --mode screen
+  38. ig_guard_ig_promote_b [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_promote_b 250
+  39. ig_promote_b [command] timeout=1500s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py promote b
+  40. ig_guard_ig_audio_control [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_audio_control 200
+  41. ig_audio_control [command] timeout=600s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/audiohorn_followon_2026-12-09/control.yaml --mode screen
+  42. ig_guard_ig_audio_long [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_audio_long 200
+  43. ig_audio_long [command] timeout=600s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/audiohorn_followon_2026-12-09/long.yaml --mode screen
+  44. ig_guard_ig_audio_roll24_only [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_audio_roll24_only 200
+  45. ig_audio_roll24_only [command] timeout=600s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/audiohorn_followon_2026-12-09/roll24_only.yaml --mode screen
+  46. ig_guard_ig_audio_long_roll24 [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_audio_long_roll24 200
+  47. ig_audio_long_roll24 [command] timeout=600s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/audiohorn_followon_2026-12-09/long_roll24.yaml --mode screen
+  48. ig_guard_ig_audio_long_roll32 [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_audio_long_roll32 200
+  49. ig_audio_long_roll32 [command] timeout=600s
+     argv: .venv/Scripts/hornlab-search.exe run --config examples/typologies/audiohorn_followon_2026-12-09/long_roll32.yaml --mode screen
+  50. ig_guard_cma_finish [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate cma_finish 1040
+  51. cma_finish [search] timeout=6500s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_next_2026-12-09/finish.yaml --budget 105 --mode screen
+  52. ig_guard_ig_promote_finish [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_promote_finish 250
+  53. ig_promote_finish [command] timeout=1500s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py promote finish
+  54. ig_guard_ig_readout [command] timeout=45s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py gate ig_readout 30
+  55. ig_readout [command] timeout=120s
+     argv: .venv/Scripts/python.exe docs/evidence/home_integrated_2026-12-10/campaign.py readout
+  job cma_dimple: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "caa79761cba946ff93433f3b342a51df53460cda1a03765451903f1790cbbd3d", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job cma_xwaist: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "caa79761cba946ff93433f3b342a51df53460cda1a03765451903f1790cbbd3d", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job cma_roll: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "caa79761cba946ff93433f3b342a51df53460cda1a03765451903f1790cbbd3d", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job cma_apex: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "caa79761cba946ff93433f3b342a51df53460cda1a03765451903f1790cbbd3d", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job cma_beak: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "caa79761cba946ff93433f3b342a51df53460cda1a03765451903f1790cbbd3d", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_pair_a_neutral: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "loading_home", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "59d1704146f2f97d0017a6664a3bb389085299b02d0abd6e3ea48b81729a392a", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_pair_a_pinch: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "loading_home", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "59d1704146f2f97d0017a6664a3bb389085299b02d0abd6e3ea48b81729a392a", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_pair_a_long: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "loading_home", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "59d1704146f2f97d0017a6664a3bb389085299b02d0abd6e3ea48b81729a392a", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_pair_b_neutral: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "loading_home", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "59d1704146f2f97d0017a6664a3bb389085299b02d0abd6e3ea48b81729a392a", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_pair_b_pinch: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "loading_home", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "59d1704146f2f97d0017a6664a3bb389085299b02d0abd6e3ea48b81729a392a", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_pair_b_long: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "loading_home", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "59d1704146f2f97d0017a6664a3bb389085299b02d0abd6e3ea48b81729a392a", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job cma_a: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "f915b501669fe72b0101b408fadbc92b58250ce9663a036f5a60f50bfcbf7466", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job cma_b: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "f915b501669fe72b0101b408fadbc92b58250ce9663a036f5a60f50bfcbf7466", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_audio_control: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "bfab66f1098eb8476fcc5680e6cad474b187a14e1d5fa41f7a45c94d5b70c15f", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_audio_long: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "bfab66f1098eb8476fcc5680e6cad474b187a14e1d5fa41f7a45c94d5b70c15f", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_audio_roll24_only: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "bfab66f1098eb8476fcc5680e6cad474b187a14e1d5fa41f7a45c94d5b70c15f", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_audio_long_roll24: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "bfab66f1098eb8476fcc5680e6cad474b187a14e1d5fa41f7a45c94d5b70c15f", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job ig_audio_long_roll32: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "bfab66f1098eb8476fcc5680e6cad474b187a14e1d5fa41f7a45c94d5b70c15f", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job cma_finish: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "f915b501669fe72b0101b408fadbc92b58250ce9663a036f5a60f50bfcbf7466", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+

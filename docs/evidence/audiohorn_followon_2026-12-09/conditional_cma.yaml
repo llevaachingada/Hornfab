@@ -1,0 +1,28 @@
+night: audiohorn_followon_conditional_cma_2026-12-09
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.45
+jobs:
+- id: cma_long
+  kind: search
+  config: examples/typologies/audiohorn_followon_2026-12-09/cma_long.yaml
+  mode: screen
+  budget: 60
+  timeout_s: 4200
+  env: &id001
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+- id: cma_long_roll24
+  kind: search
+  config: examples/typologies/audiohorn_followon_2026-12-09/cma_long_roll24.yaml
+  mode: screen
+  budget: 60
+  timeout_s: 4200
+  env: *id001

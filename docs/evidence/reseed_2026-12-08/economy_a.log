@@ -1,0 +1,110 @@
+# hornlab-search preflight
+
+### reseed_rosse_dir_a
+
+`examples/typologies/reseed_home_2026-12-08/rosse_dir_a.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_angle_d_deg, g_angle_h_deg, g_angle_v_deg, g_apex_shift, g_apex_shift_v, g_height_mm, g_width_mm |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash 48a606bb82e8 differs from prior best |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.1; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=60 refused=4; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 0.9375; predicted valid evals 93.75; [invalid_geometry=4] |
+| graded penalty | resample_strict; sampled refusals 4; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/rosse_dir_a.yaml): generator history is unusable: runs\20261203T041103Z-screen-c874b4 has objective version 11 and embedded brief c32502373fc7, this config has version 11 and embedded brief 10efc8ca411c or brief '../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml'
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/rosse_dir_a.yaml): warm-start history is unusable: runs\20261203T041103Z-screen-c874b4: warm_start refuses objective version/brief mismatch (run v11 embedded brief c32502373fc7, this config v11 embedded brief 10efc8ca411c; set search.warm_start.allow_cross_brief: true to override)
+- WARN `refusals` (examples/typologies/reseed_home_2026-12-08/rosse_dir_a.yaml): 4/64 sampled designs were refused [invalid_geometry=4]; valid fraction 0.9375, predicted valid evals 93.75 of 100; uniform box sample (an upper bound away from the seed; CMA concentrates near it); 2026-11-14 had 22-36% refusals; geometry-only sees pre-mesh refusals only
+
+Result: ok with 3 warning(s) (use --strict to refuse).
+exit=0
+# hornlab-search preflight
+
+### reseed_rosse_dir_b
+
+`examples/typologies/reseed_home_2026-12-08/rosse_dir_b.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_angle_d_deg, g_angle_h_deg, g_angle_v_deg, g_apex_shift, g_apex_shift_v, g_height_mm, g_width_mm |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash 770578deb98f differs from prior best |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.1; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=59 refused=5; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 0.921875; predicted valid evals 92.1875; [invalid_geometry=5] |
+| graded penalty | resample_strict; sampled refusals 5; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/rosse_dir_b.yaml): generator history is unusable: runs\20261201T061614Z-screen-b6d293 has objective version 11 and embedded brief c32502373fc7, this config has version 11 and embedded brief 10efc8ca411c or brief '../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml'
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/rosse_dir_b.yaml): warm-start history is unusable: runs\20261201T061614Z-screen-b6d293: warm_start refuses objective version/brief mismatch (run v11 embedded brief c32502373fc7, this config v11 embedded brief 10efc8ca411c; set search.warm_start.allow_cross_brief: true to override)
+- WARN `refusals` (examples/typologies/reseed_home_2026-12-08/rosse_dir_b.yaml): 5/64 sampled designs were refused [invalid_geometry=5]; valid fraction 0.921875, predicted valid evals 92.1875 of 100; uniform box sample (an upper bound away from the seed; CMA concentrates near it); 2026-11-14 had 22-36% refusals; geometry-only sees pre-mesh refusals only
+
+Result: ok with 3 warning(s) (use --strict to refuse).
+exit=0
+# hornlab-search preflight
+
+### reseed_fav004_2in
+
+`examples/typologies/reseed_home_2026-12-08/fav004_2in.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_L_mm, g_a_h_deg, g_a_v_deg, g_k, g_sf_amt, g_throat_hv_ratio, g_wrap_deg |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash d5667867185e differs from prior best |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.1; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=64 refused=0; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 1; predicted valid evals 100; [none] |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav004_2in.yaml): generator history is unusable: runs\20261121T003823Z-screen-75c147 has objective version 11 and embedded brief 1a57d4ab6269, this config has version 11 and embedded brief 083487f7f7e4 or brief '../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady_2in.yaml'
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav004_2in.yaml): warm-start history is unusable: runs\20261121T003823Z-screen-75c147: warm_start refuses objective version/brief mismatch (run v11 embedded brief 1a57d4ab6269, this config v11 embedded brief 083487f7f7e4; set search.warm_start.allow_cross_brief: true to override)
+
+Result: ok with 2 warning(s) (use --strict to refuse).
+exit=0
+# hornlab-search preflight
+
+### reseed_fav007_osse
+
+`examples/typologies/reseed_home_2026-12-08/fav007_osse.yaml`
+
+| item | value |
+| --- | --- |
+| family | OSSE |
+| searched keys | L_mm, a_deg, az_a_cos_amp, az_fold_h_deg, az_fold_v_deg, morph_height_mm, morph_width_mm |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | NO - seed matches a prior best (headroom by construction) |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.1; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=0 refused=0 unvalidated=64; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction n/a; predicted valid evals n/a; [none] |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `no_headroom` (examples/typologies/reseed_home_2026-12-08/fav007_osse.yaml): seed design hash ce14b43d58c8 EQUALS the prior best from runs\20261122T161653Z-screen-c963ef; the run starts at the old optimum and can only match it (2026-11-14 evidence)
+- WARN `history_unusable` (examples/typologies/reseed_home_2026-12-08/fav007_osse.yaml): warm-start history is unusable: runs\20261122T161653Z-screen-c963ef: warm_start refuses objective version/brief mismatch (run v10 embedded brief 35e1bd901086, this config v11 embedded brief 10efc8ca411c; set search.warm_start.allow_cross_brief: true to override)
+
+### INFO
+
+- `geometry_only_unvalidated` (examples/typologies/reseed_home_2026-12-08/fav007_osse.yaml): 64/64 native samples were not validated by --geometry-only (no pre-mesh generator check exists for native families)
+
+Result: ok with 2 warning(s) (use --strict to refuse).
+exit=0

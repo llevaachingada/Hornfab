@@ -95,6 +95,22 @@ to the offline counts. This supersedes the 2026-11-13 "everything in one fast la
 profile" decision: 2026-12-01 owner direction is that native work is a separate category. The `slow`
 marker remains legacy; `native` is the category, not a skip.
 
+### Interpreter matrix (2026-12-09)
+
+The suite is only green relative to an interpreter. Name the interpreter and its extras in every
+report. The two sanctioned environments are complementary:
+
+| Interpreter | Has | Lacks | Use |
+|---|---|---|---|
+| `.venv/Scripts/python.exe` | production deps, mesher/CAD, `ribs` (`[qd]`) | BoTorch/GPyTorch | standard offline + `native` |
+| `oc-wt/bo-study/bayes-venv/Scripts/python.exe` | `torch 2.14.1+cpu`, `botorch 0.18.1`, `gpytorch 1.15.2` | `ribs` | real metric/BoTorch tests |
+
+`tests/test_rolled_family_workers.py` uses `pytest.importorskip("ribs")` on its QD branches, so a
+bayes-only interpreter skips those five cases instead of failing; the main `.venv` still runs them.
+To use one interpreter for both, install `ribs==0.12.0` into the bayes environment (additive only
+per the recorded dry-run) or create a `.[bayes,qd,dev]` validation env. Exact commands and the
+owner decision: `docs/handoffs/TEST_INFRA_OWNER_DECISIONS_2026-12-09.md`.
+
 `--mapped` prints `NATIVE` when the changed paths are native-only (`hornlab_search/mesh/**`,
 `tools/cad/**`), and prints the native command plus the offline pipeline tests for real-solve code
 (`hornlab_search/solve/**`). It still prints `FULL` for shared core and the other fallback paths.

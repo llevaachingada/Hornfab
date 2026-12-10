@@ -6704,6 +6704,18 @@ async function viewRunDetail(id) {
 
   // ── Beamwidth H/V small multiples (C6) ──────────────────────────────────────────────────────
   function drawBwCharts() {
+    // Owner goal: the horn must hold ONE constant angle. Say whether this brief scores that, and how steady the best is.
+    const steady = !!(d.objective && d.objective.constancy);
+    function holds(plane) {
+      const lo = scoreLoFor(plane), key = plane === "v" ? "bw_v" : "bw_h", on = sv && sv.profile;
+      const pref = on ? on[plane === "v" ? "v_pref" : "h_pref"] : null;
+      const from = Array.isArray(pref) ? on.freqs_hz[pref.findIndex(v => v != null)] : lo;
+      const pts = (F || []).map((f, i) => [f, (B[key] || [])[i]]).filter(([f, v]) => v != null && f >= (from || 0) * 0.98 && f <= xlim[1] * 1.01);
+      if (pts.length < 4) return "";
+      const x = pts.map(q => Math.log2(q[0])), w = x.map((v, i) => ((x[i + 1] ?? v) - (x[i - 1] ?? v)) / 2), W = w.reduce((a, b) => a + b, 0);
+      const mean = pts.reduce((a, q, i) => a + w[i] * q[1], 0) / W, sd = Math.sqrt(pts.reduce((a, q, i) => a + w[i] * (q[1] - mean) ** 2, 0) / W);
+      return `Best horn averages ${mean.toFixed(0)}° and wobbles ±${sd.toFixed(1)}° from ${Math.round(pts[0][0])} Hz up.`;
+    }
     const th = t.coverage_h_deg, tv = t.coverage_v_deg;
     // Caption text: the historical wording for runs without the additive payload; the truthful
     // scored-target wording (P0) whenever scoring_view is present.  Old runs render unchanged.
@@ -6718,7 +6730,9 @@ async function viewRunDetail(id) {
       const profileCaption = sv && sv.profile;
       if (profileCaption) {
         // v9: the corridor IS the scored region; the ±10 % guide is not drawn at all.
-        parts.push("Shaded: the scored corridor (min..max). Dotted: preferred line (not penalized inside the corridor).");
+        parts.unshift(holds(plane));
+        parts.push(steady ? "Shaded: allowed angles. The horn must hold one constant angle in there; wobble costs points even inside it."
+                          : "Shaded: the scored corridor. OLD RULE: this brief has no steadiness term, so beam width can wander inside the corridor without a coverage penalty.");
       } else if (tgtDeg != null) {
         parts.push("Dotted line: scored coverage target (constant; drawn only where cov scores). Shaded ±10%: visual guide, NOT the scoring tolerance.");
       }
@@ -6779,7 +6793,7 @@ async function viewRunDetail(id) {
         if (top.length >= 2) corridorBand = { top, bottom, color: css("--best"), opacity: 0.10 };
         pushRef(pMax, "corridor max", { dash: "4 3" });     // scored upper edge
         pushRef(pMin, "corridor min", { dash: "4 3" });     // scored lower edge
-        pushRef(pPref, "preferred — not penalized inside corridor", { style: "preferred" });
+        pushRef(pPref, steady ? "target centre — any constant angle in the band is fine" : "old rule — no coverage penalty inside corridor", { style: "preferred" });
         // Explicit v9 HF floor: its own weighted term, always labelled with its weight.
         const hf = d.objective && d.objective.hf_floor ? d.objective.hf_floor : null;
         if (hf) {

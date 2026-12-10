@@ -1,0 +1,22 @@
+dimple {'waist_z_mm': 31.52, 'waist_center_z_mm': 35.44, 'waist_radius_mm': 10.53088025126795, 'waist_u': 0.14, 'parent_h_radius_at_waist_mm': 11.700978056964388, 'controlling_h_radius_mm': 11.700978056964388, 'controlling_neck_z_mm': 31.52, 'depth_frac': 0.1, 'constriction_mm': 1.1700978056964377, 'onset_z_mm': 17.398592, 'hold_end_z_mm': 39.36, 'recovery_end_z_mm': 121.67999999999999, 'rounding_end_z_mm': 115.79999999999998, 'parent_lobe_z_mm': 115.79999999999998, 'core_span_mm': 195.99999999999997, 'crest_radius_mm': 4.0, 'crest_growth': 0.0, 'crest_exact_span_mm': [31.52, 39.36], 'crest_arc_half_angle_deg': 35.0, 'crest_polar_support_deg': 11.522477349013384, 'shoulder_deg': 38.0, 'shoulder_arc_mm': 6.984344273679193, 'diagonal_mm': -2.0, 'v_relief_mm': 1.0}
+g_dt5_depth_frac max displacement mm 0.129303
+g_dt5_waist_u max displacement mm 0.509958
+g_dt5_onset_frac max displacement mm 0.113841
+g_dt5_hold_u max displacement mm 0.141246
+g_dt5_recovery_frac max displacement mm 0.552813
+g_dt5_crest_radius_mm max displacement mm 0.30139
+g_dt5_shoulder_deg max displacement mm 0.210575
+g_dt5_diagonal_mm max displacement mm 0.122042
+g_dt5_v_relief_mm max displacement mm 0.072
+g_dt5_crest_growth max displacement mm 0.114278
+xwaist {'waist_z_mm': 14.347926451140683, 'waist_center_z_mm': 19.856089186540885, 'waist_radius_mm': 16.71561278294401, 'waist_u': 0.082, 'parent_h_radius_at_waist_mm': 21.708588029797415, 'controlling_h_radius_mm': 21.708588029797415, 'controlling_neck_z_mm': 14.347926451140683, 'depth_frac': 0.23, 'constriction_mm': 4.992975246853405, 'onset_z_mm': 5.2692640415321215, 'hold_end_z_mm': 25.364251921941086, 'recovery_end_z_mm': 67.04728103336154, 'rounding_end_z_mm': 67.04728103336154, 'parent_lobe_z_mm': 14.448074864511597, 'core_span_mm': 200.29682674182556, 'crest_radius_mm': 4.265962, 'crest_growth': 0.488036, 'crest_exact_span_mm': [14.347926451140683, 25.364251921941086], 'crest_arc_half_angle_deg': 35.0, 'crest_polar_support_deg': 7.965306930790161, 'shoulder_deg': 35.331291, 'shoulder_arc_mm': 10.307638442071756, 'diagonal_mm': -0.7, 'v_relief_mm': 0.515288, 'shape_diagnostics': ['lobe_enters_shoulder z_lobe=14.4', 'section_reversal z=7.8 new=False deeper=True', 'section_reversal z=9.1 new=False deeper=True', 'section_reversal z=10.4 new=False deeper=True', 'section_reversal z=11.7 new=False deeper=True', 'section_reversal z=13.0 new=False deeper=True']}
+g_dt5_depth_frac max displacement mm 0.05607
+g_dt5_waist_u max displacement mm 0.139684
+g_dt5_onset_frac max displacement mm 0.048679
+g_dt5_hold_u max displacement mm 0.12484
+g_dt5_recovery_frac max displacement mm 1.431869
+g_dt5_crest_radius_mm max displacement mm 0.13698
+g_dt5_shoulder_deg max displacement mm 0.144157
+g_dt5_diagonal_mm max displacement mm 0.0632
+g_dt5_v_relief_mm max displacement mm 0.054
+g_dt5_crest_growth max displacement mm 0.0637

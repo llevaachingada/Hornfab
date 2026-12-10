@@ -1,0 +1,308 @@
+night: reseed_home_2026-12-08
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  refusal_max: 0.6
+  min_attempts: 50
+jobs:
+- id: cma_rosse_dir_a
+  kind: search
+  config: examples/typologies/reseed_home_2026-12-08/rosse_dir_a.yaml
+  timeout_s: 3000
+  budget: 100
+  mode: screen
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_rosse_dir_b
+  kind: search
+  config: examples/typologies/reseed_home_2026-12-08/rosse_dir_b.yaml
+  timeout_s: 3300
+  budget: 100
+  mode: screen
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_fav010_meridians_a
+  kind: search
+  config: examples/typologies/reseed_home_2026-12-08/fav010_meridians_a.yaml
+  timeout_s: 3600
+  budget: 100
+  mode: screen
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_fav010_meridians_b
+  kind: search
+  config: examples/typologies/reseed_home_2026-12-08/fav010_meridians_b.yaml
+  timeout_s: 3600
+  budget: 100
+  mode: screen
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_fav004_2in
+  kind: search
+  config: examples/typologies/reseed_home_2026-12-08/fav004_2in.yaml
+  timeout_s: 3000
+  budget: 100
+  mode: screen
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_fav009_beak
+  kind: search
+  config: examples/typologies/reseed_home_2026-12-08/fav009_beak.yaml
+  timeout_s: 1800
+  budget: 100
+  mode: screen
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_fav007_osse
+  kind: search
+  config: examples/typologies/reseed_home_2026-12-08/fav007_osse.yaml
+  timeout_s: 1650
+  budget: 100
+  mode: screen
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: cma_fav010_dir_finish
+  kind: search
+  config: examples/typologies/reseed_home_2026-12-08/fav010_dir_finish.yaml
+  timeout_s: 6200
+  budget: 100
+  mode: screen
+  env:
+    HORNLAB_GPU_LOCK: refuse
+- id: turbo_rosse_dir
+  kind: command
+  timeout_s: 3400
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - turbo
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - rosse_dir
+  - --cma
+  - rosse_dir_a
+  - rosse_dir_b
+- id: verify_rosse_dir
+  kind: command
+  timeout_s: 850
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - verify
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - rosse_dir
+  - --cma
+  - rosse_dir_a
+  - rosse_dir_b
+- id: turbo_fav010_meridians
+  kind: command
+  timeout_s: 4200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - turbo
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav010_meridians
+  - --cma
+  - fav010_meridians_a
+  - fav010_meridians_b
+- id: verify_fav010_meridians
+  kind: command
+  timeout_s: 850
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - verify
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav010_meridians
+  - --cma
+  - fav010_meridians_a
+  - fav010_meridians_b
+- id: turbo_fav004_2in
+  kind: command
+  timeout_s: 3300
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - turbo
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav004_2in
+  - --cma
+  - fav004_2in
+- id: verify_fav004_2in
+  kind: command
+  timeout_s: 850
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - verify
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav004_2in
+  - --cma
+  - fav004_2in
+- id: turbo_fav009_beak
+  kind: command
+  timeout_s: 2300
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - turbo
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav009_beak
+  - --cma
+  - fav009_beak
+- id: verify_fav009_beak
+  kind: command
+  timeout_s: 850
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - verify
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav009_beak
+  - --cma
+  - fav009_beak
+- id: turbo_fav007_osse
+  kind: command
+  timeout_s: 2000
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - turbo
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav007_osse
+  - --cma
+  - fav007_osse
+- id: verify_fav007_osse
+  kind: command
+  timeout_s: 850
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - verify
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav007_osse
+  - --cma
+  - fav007_osse
+- id: turbo_fav010_dir_finish
+  kind: command
+  timeout_s: 6200
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - turbo
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav010_dir_finish
+  - --cma
+  - fav010_dir_finish
+- id: verify_fav010_dir_finish
+  kind: command
+  timeout_s: 850
+  env:
+    HORNLAB_GPU_LOCK: refuse
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - verify
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - fav010_dir_finish
+  - --cma
+  - fav010_dir_finish
+- id: reseed_readout
+  kind: command
+  timeout_s: 60
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/reseed_2026-12-08/follow_on.py
+  - report
+  - --night
+  - reseed_home_2026-12-08
+  - --family
+  - rosse_dir
+  - fav010_meridians
+  - fav004_2in
+  - fav009_beak
+  - fav007_osse
+  - fav010_dir_finish
