@@ -8,7 +8,7 @@
 - IN PROGRESS (branch `explorer-live-2026-12-08`): Explorer still reads a manual snapshot. A
   derived live SQLite index now follows every solve and accounts for every folder; per-goal scoring
   in the index remains.
-- OPEN: successor orchestrator handoff at `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` carries
+- OPEN: successor orchestrator handoff (heads are the verified work commits; later commits are handoff text) at `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` carries
   the finish/expand/harden plan and the owner decisions; WP3/WP4/WP5/WP6 are not started.
 - OPEN: the v11 steadiness term charges a beam wandering 45-55 degrees only 0.17 J ([home goal](evidence/home_goal_2026-12-08/README.md)).
   A stronger registered brief now exists (random 45-55 costs 2.556 J); no search has used it yet, and

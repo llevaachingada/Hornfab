@@ -52,9 +52,10 @@ Read in this order, no more at first:
 
 ## 1. State at handoff
 
-Branches, heads and draft PRs (all pushed, none merged):
+Branches, heads and draft PRs (all pushed, none merged). Heads are the **verified work commits**;
+any later commit on these branches is handoff or docs text only — check `git log` for the tip:
 
-| Lane | Worktree | Branch | HEAD at handoff | Draft PR |
+| Lane | Worktree | Branch | Verified head | Draft PR |
 |---|---|---|---|---|
 | Explorer | `hornfab-explorer` | `explorer-live-2026-12-08` | `4909a87d` | #86 |
 | Build lane | `hornfab-build-lane` | `build-lane-2026-12-08` | `35bf9b3f` | #87 |
