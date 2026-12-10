@@ -1,0 +1,290 @@
+# 01 - Decisions (D-01..D-20), decided 2026-12-10
+
+Each decision is final for this close-out unless a newer dated owner amendment in AGENTS.md says
+otherwise. Format: **Decision**, **Why** (repo facts + sources from `06_SOURCES.md`; access
+levels there), **Predicates / stop rules** (what the executor checks), **Owner-reserved** (what
+still needs a yes at the moment of action). Packet IDs D-01..D-12 are kept; D-13..D-20 are new
+items found in ISSUES, NOTES_FOR_SENIOR and the run logs.
+
+---
+
+## D-01 - Worktrees: freeze as provenance (packet option B)
+
+**Decision.** Keep `hornfab-build-lane`, `hornfab-cleanup`, `hornfab-explorer` and the Claude
+worktree `hungry-sinoussi-4bc609` frozen and read-only. Canonical checkout is the only working
+tree. No new worktrees.
+
+**Why.** AGENTS one-checkout amendment (2026-11-12); the build lane holds 124 intentional
+untracked STEP files; F (D-09) forbids deletion before backup proof.
+
+**Predicates.** Runbook 0.5 writes each worktree's untracked/ignored list. A worktree becomes
+*eligible* for removal only when (a) its branch is contained in `main`, (b) every untracked file
+is either in the F manifest with a matched restore or listed as disposable.
+
+**Owner-reserved.** The removal itself.
+
+## D-02 - Generator identity: permanent revert (option A)
+
+**Decision.** `3c0e0079...` is the `rows_bb_v1` release identity. The blockwise
+`_cross_row_min_distance` memory optimisation is **not** re-applied to `grid.py`. Rule: a
+performance-only change must never edit a digest-hashed generator file; it ships as a new,
+separately versioned module (own digest, own parity evidence) or not at all. ISSUES "P0 re-apply"
+closes as WONTFIX.
+
+**Why.** The edit orphaned 32 saved designs although it was report-only (CONTINUITY 2026-12-10);
+no acoustic objective needs it (peak RSS matters only for N in the thousands). Reproducible-builds
+practice treats source + environment + instructions as the identity and bit-for-bit rebuild as
+the proof [E1, E2].
+
+**Predicates.** `git diff a0d75877 HEAD -- hornlab_search/design/generators/grid.py` empty;
+digest printed and `True` (runbook 0.2). The parity rebuild (1.2) is still run because it proves
+the wrapper population, not to re-apply anything. `--write-allowlist` is allowed only through the
+tool and only when every design of a digest is byte-identical.
+
+## D-03 - `beak_v1` / `iwar_beak_pm5`: bounded repair, typed refusal as fallback
+
+**Decision.** Investigate for one session (two attempts). The census evidence shows two rows with
+different recorded hashes and different parent digests re-materialising to the **same** hash
+(`b0ef6e6d3ba3` and `24f2c40a1687` -> `364907608d2`, `docs/evidence/bayes_admission_2026-12-09/README.md`).
+Distinct CMA rows collapsing to one geometry is the signature of a reconstruction that drops the
+row's parameters, so the first hypothesis is an intake bug, not an identity change.
+
+**Predicates (runbook 1.4).**
+1. Collapse test on 10 rows per group. If distinct `x` -> one hash: fix the reconstruction with a
+   failing test first; the `design_hash` definition is untouched; re-run the census.
+2. If rows stay distinct but mismatch: diff the hash-input dicts. Fields added/renamed after the
+   run => typed refusal `beak_v1_identity_drift`; C does not use this cohort.
+3. Never force the 100-row group, lower the 100-row minimum, or allowlist a wrapper digest.
+
+**Why.** Selection of an evaluation set because it is available, after seeing it, biases the
+result [E3]; a group that cannot be reconstructed is not ignorably missing [E4].
+
+**Note.** `364907608d2` has 11 hex characters where the others have 12; check whether the record
+was truncated when the evidence was written before treating the collapse as proven.
+
+## D-04 - Validation lanes: keep two complementary lanes; prove coverage by union
+
+**Decision.** Keep production `.venv` and the sanctioned `bayes-venv` (AGENTS adjudication
+2026-12-09). The release validation gate is met by **union coverage**: every collected test ID
+passes in at least one lane, and every non-pass in the other lane is a `capability_missing`-class
+skip/failure. A new tool `tools/agent/lane_coverage.py` enforces this. No install, no third
+environment.
+
+**Why.** No mandatory test needs `ribs` and BoTorch in one process (none was found in the
+2026-12-09/10 failure lists: the 62 production failures are all the BoTorch group). The union rule
+turns the ledger's "one fully provisioned lane" requirement into a checkable predicate without a
+dependency change. Hermetic-environment practice requires the environment to be recorded, not
+that it be single [E1, E5].
+
+**Predicates.** Runbook 2.2-2.5. Revisit (owner) only if a test needing both capabilities appears
+or `install-check.yml` (D-10) proves one environment resolves and the owner wants one lane.
+
+**Owner-reserved.** Any package install (including `ribs` into `bayes-venv`).
+
+## D-05 - Measurement contract: derive identities, AES-style beamwidth, V band from 1600 Hz
+
+**Decision.**
+1. **Headline beamwidth** = the angle between the first -6 dB crossing on each side of the
+   reference (on-axis) direction at that frequency, crossings interpolated linearly in dB versus
+   angle (W1 `first_connected_signed_side`). This is the AES-5id-style definition [E6] and the one
+   Klippel publishes [E19]. The outermost -6 dB width and the side-lobe island count stay as
+   **diagnostics** (W1 already reports both). The "largest 6 dB envelope" reading [E7] is not
+   used for ranking.
+2. Every reported beamwidth carries: plane, frequency grid (points per octave), angular step,
+   smoothing (none for stored BEM cuts), definition id, and island flag (AES-5id asks for the
+   resolution and range to be stated [E6]).
+3. **Bands.** H 900-8000 Hz, V 1600-8000 Hz, windows H 75-85 deg, V 45-55 deg (HOME_POLICY_V1),
+   approved. The V start is the owner's goal (home goal README: "V above 1600 Hz"; below the knee V
+   widens to match the woofer). It is also consistent with the Keele mouth-size heuristic for the
+   actual leaders: f ~ 25 000 / (50 deg x h_m) gives 1.45-1.60 kHz for the 313-344 mm mouth
+   heights in the 2026-12-10 readout [E20, KH-001]. KH-001's scope applies: this is an empirical CD
+   heuristic, not a hard limit, and never a refusal rule.
+4. **Identity.** W3 `measurement_policy` = `measurement_profile_id(HOME_POLICY_V1)`; a new
+   `support_policy_id()` derived from the support fields (min_bins, max_gap_oct, boundary rule) per
+   plane; no free literal strings. Comments and paths never move a digest.
+5. **Wiring** only behind the Explorer profile selector `home-v1`; no `versions.py` entry; no
+   production objective default changes.
+
+**Why.** The home-goal library table used *outermost* widths; mixing definitions would rank a
+side-lobed horn as wide and steady. A ranking contract must name its definition [E7].
+Lesson: the 0.17 J steadiness cost let wandering beams tie constant ones; W1/W2 rank by worst-plane
+RMS first, which matches the OWNER RULE.
+
+**Predicates.** Runbook 3.1-3.3 tests; `git diff main -- hornlab_search/objective/versions.py` empty.
+
+## D-06 - WP7a placement: repair then integrate (option B) with policy v1 fixed here
+
+**Decision.** Implement `exact_triangle_box_v2`, keep-outs, support/COM and excursion predicates
+(F1-F4), driver/woofer/clearance/support in the v2 geometry id, hermetic fixtures, tests first.
+Integrate only after G4. **Placement policy v1** (`geometry_first_placement_v1`; every value is in
+the policy digest, so changing one makes a new id):
+
+| Parameter | v1 value | Basis |
+|---|---|---|
+| `c_req` minimum solid clearance | 3.0 mm | existing oracle/plan value; print tolerance. If the near-gap BEM study (WP7a risk list) disagrees, v2 raises it |
+| Cone keep-out | cylinder, radius = woofer frame outer radius, from z=0 to (one-way Xmech, else 1.5 x Xmax) + surround height + `c_req` | no horn solid over a moving cone; driver record supplies values; missing => `UNPROVEN` |
+| Port keep-out | v1 supports `port: none` or rear port only; a front port => `UNPROVEN` | Home A/B controls omit the port; no grounded keep-out size exists |
+| Aperture keep-out | no solid inside the mouth aperture prism anywhere in front of the mouth plane | physical: nothing may sit in the radiated aperture |
+| Forward projection `P_fwd` | 0 mm (mouth plane flush or recessed) | orthogonal cabinet only; every existing control is flush; forward projection adds an untested diffraction edge [E11] |
+| Support model | `seated_contact` with a declared spacer/cradle solid inside F1; `bracket_modeled` allowed; others research-only | WP7a plan section 2.2 |
+| COM margin | projected COM inside the contact polygon with >= 20% of the polygon half-width in X and Z | engineering statics practice [E21, citation]; conservative for a top-heavy stack |
+| Mass source | compression-driver mass from its datasheet record; horn mass = CAD solid volume x declared material density; missing => `support_unverified` | no invented constants |
+| eps margins / tie-break | not used for selection until the same-case refinement study calibrates them; hard predicates only | WP7a OPEN list |
+| Fixtures | vendor ~3 MB dedea434 + cabinet fixtures; if their tests import no mesher they run in the standard offline suite (CI) | removes the gitignored `system_runs/` skip |
+| Woofer-seed default | unchanged until G4 and an owner merge | |
+| Six staged A/B/X flush jobs | remain fixed-pose controls | |
+
+**Acoustic spacing rule.** Report vertical acoustic-centre spacing in wavelengths at the crossover
+and the first in-phase null angle `asin(c / (2 d f_c))`. At f_c = 900 Hz, lambda = 381 mm; the
+Home fixed-pose spacings 308-360 mm are 0.81-0.94 lambda, inside the common "<= 1 lambda" rule
+[E22, E23 practitioner/encyclopedic], and give nulls near 33-38 deg, matching the home-goal note.
+
+**Phase sign.** Contract: `phi = arg(Q_h conj(Q_w))`, tau > 0 => horn leads => horn delayed,
+matching `DspPoint.relative_delay_ms`. The seed `_phase_alignment_seed` uses `arg(w) - arg(h)`:
+fix with a sign test; then reproduce the reported 2.8% scale error before changing anything else
+(check acceleration-vs-velocity `-i omega` applied to one channel only).
+
+**Why.** The v1 "exact" check misses box-edge/vertex-through-face contacts (WP7a repro). Correct
+convex-pair distance needs all vertex-face, face-vertex and edge-edge feature pairs; the 13-axis
+separating-axis test is the standard exact overlap test [E24]. Boundary proximity changes
+radiation [E10].
+
+## D-07 - WP12 aperture-to-baffle blend: new key `aperture_blend_mm` (option A)
+
+**Decision.** Add `mounting.aperture_blend_mm` (mm, >= 0, default 0.0 = today's junction). It is
+distinct from `edge_mm` (cabinet perimeter rounding). Standalone rectangular HF module first,
+orthogonal cabinet only, `plan_type 1` only. The parent adds this dated amendment to AGENTS.md
+before code (rule 3 requires a sanctioned key name):
+
+> **Owner amendment 2026-12-10 (close-out plan):** `mounting.aperture_blend_mm` is a sanctioned
+> brief key: the radius in mm of the mouth-to-baffle blend, >= 0, default 0 (unchanged geometry),
+> distinct from `edge_mm`; `plan_type 1` only. Adding it does not change any stored identity at 0.
+
+**Study values.** 0, 25 and 50 mm. Practitioner rule: a mouth roll-back radius near lambda/4 at
+the lowest controlled frequency [E25, experiential]; lambda/4 is 54 mm at 1.6 kHz and 95 mm at
+900 Hz. 50 mm is the largest value that stays plausible inside the 500 mm width budget. No acoustic
+claim until a matched BEM A/B (same mesh density, source, grid) on two Home leaders.
+
+**Why.** Geddes treats the mouth termination as where most horns fail and separate from the
+waveguide law [E12, E25]; enclosure edges are part of the radiated field [E11]. No published
+sizing law exists, so the parameter is studied, not assumed.
+
+**Predicates.** `aperture_blend_mm: 0` mesh byte-identical to today; mesh-check 25/50 mm with
+`hornlab-shape-check`; the solve is a 07 queue arm, not part of WP12 code.
+
+## D-08 - W4 archive pilot after D-05; V12 research only
+
+**Decision.** Authorise a CPU-only W4 pilot after G3: >= 20 matched designs per goal/profile,
+margin frozen in a committed file before any winner is read, 90% holdout inside the margin, no
+backfill, no cross-profile J. V12 gets no `versions.py` entry.
+
+**Why.** Separate selection from evaluation and pre-declare margins [E3, E14].
+
+## D-09 - F: verify now, delete never in this plan
+
+**Decision.** Read-only SHA-256 manifests (BagIt-style [E26]) for the four staging folders, a
+<= 500 MB restore rehearsal into an empty scratch folder, hash comparison, one-page summary. Use
+`tools/hf_sync.py pull` for the restore side if the data lives on the Hub; no new sync framework.
+
+**Why.** Tested restore, not backup existence, is the control objective [E15]; fixity needs a
+manifest [E16, E26]. C: has 81 GB free (8%) at authoring; the rehearsal stops under 20 GB free.
+
+**Owner-reserved.** Any deletion, move or upload.
+
+## D-10 - E: dispatch `install-check.yml` on `main` now
+
+**Decision.** `gh workflow run install-check.yml --ref main`; record URL, outcome, versions and the
+allowed doctor failures (`gpu`, `backend` only). Failures are fixed on a branch; the workflow is
+never weakened. It is not solver or numerical-equivalence evidence.
+
+**Why.** `workflow_dispatch` only receives events for workflows on the default branch [E17].
+
+## D-11 - Run provenance: sidecar `provenance.json`, one entry per start/resume
+
+**Decision.** Keep `run.json` keys unchanged (contract section 14 lists its content); write
+`provenance.json` beside it with schema `hornfab-run-provenance-v1` and a `starts` list (fields in
+Agent R's brief: HEAD, branch, dirty flag, porcelain hash, dirty paths, import path, interpreter,
+generator-tree hash, family digest, config sha, path-free brief hash). Resume appends an entry,
+because the code can change between resumes. `23ccca8b` and `0d1e30f6`/`118fae69` cohorts are
+non-poolable for rows-family statistics.
+
+**Why.** Experiment-tracking practice records commit and dirty state per run [E27]; provenance
+vocabularies model run (activity), code (entity) and agent separately [E18]. The 2026-12-09 night
+showed that one night can import two implementations.
+
+## D-12 - Documentation truth: done in the plan commit, maintained per phase
+
+**Decision.** The plan commit refreshes ACTIVE_STATE, adds a superseding status note to the
+integration ledger, CONTINUITY and ISSUES. Each later phase commit updates the README status table,
+CONTINUITY and ISSUES (push rule).
+
+---
+
+## D-13 - OpenCode preset (S-13): owner choice, file left untouched until then
+
+**Facts.** Working-tree `.opencode/oh-my-opencode-slim.json` sets `preset: deepseek-flash` and adds
+that preset; the umbrella mirror matches it except for a canonical-root prefix in six specialist
+prompts (umbrella-specific, acceptable); `doctor` exits 0; AGENTS.md still names `opencode-go-max`.
+
+**Decision.** Not decided by this plan: it is the owner's runtime routing. Ask once (runbook 0.4).
+If adopted: commit the file and update the AGENTS.md routing line in one commit. If not: restore
+from HEAD.
+
+## D-14 - Home evidence and Home brief identity
+
+**D-14a.** Commit the finished `docs/evidence/home_integrated_2026-12-10/READOUT.md` and
+`gate_receipts.jsonl` unchanged (runbook 0.3): the night is finished and the files are evidence.
+
+**D-14b.** Two Home briefs exist with the same owner words: the reseed family
+`examples/briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml` (steadiness
+tolerance 0.165, band from 350 Hz; used by **every** Dec 9-10 CMA campaign) and the Explorer goal
+`examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml`
+(tolerance 0.0625, steadiness weight 2, equal H/V; a random 45-55 beam costs about 2.6-2.7 J).
+**Ranking and promotion across campaigns use W1 measurements (brief-independent), never J.** For
+new CMA campaigns (07), the brief is chosen by a CPU re-score predicate: re-score the stored Home
+leaders under both briefs; use the home-goal brief unless it ranks a leader with larger W1
+worst-plane RMS above one with smaller RMS more often than the reseed brief does. Record the
+choice in the night README. J is never compared across the two.
+
+## D-15 - `brief_hash` path sensitivity
+
+**Decision.** Do not edit the legacy `objective/replay.py::Brief.brief_hash()` (it pins stored
+identities). Add a path-free `brief_content_hash()`; W3 and the provenance sidecar use it; test
+relative/absolute equality (repro in NOTES_FOR_SENIOR 2026-12-09).
+
+## D-16 - Product goal: verify the Home leaders on the finer grid first
+
+**Decision.** The ISSUES goal (<= 500 mm wide, H 75-85, V 45-55, <= 3 deg RMS per plane on the
+finer grid) has screening candidates: `cma_a` `04d3561b8b20` (479 x 317 x 275 mm, H 77.47 +/- 1.77,
+V 50.55 +/- 1.73), `cma_b` `8cebebf89fe7` (444 x 312 x 279, H 76.13 +/- 1.79, V 49.94 +/- 1.66),
+baseline A `d22f9a6d46cd`. These are stored-grid screening diagnostics, not results. The first
+arm of the next GPU queue (07) re-solves them on the verify grid and measures them with W1.
+Promotion rule R-10.
+
+## D-17 - Zero-eval GPU failures must refuse at dry-run
+
+**Decision.** (a) `GeneratedSpace.normalize: design was not produced by this space`: a warm start
+that cannot be normalised into a generated space is a **preflight refusal**, never a queued GPU
+job. (b) `GP fit failed: ModelFittingError`: log fit inputs (n, dims, duplicates, y scale);
+standardise outputs and allow one bounded retry; otherwise a typed refusal. No TuRBO arm is
+re-queued before (a) and (b) are tested on CPU.
+
+## D-18 - Bound pinning is not convergence; do not widen illegal boxes
+
+**Decision.** The dimple (`g_dt5_crest_growth` low 0), X-waist (`g_dt5_recovery_frac` low 0.2) and
+roll (`join_d` low 230, a hard family limit) arms stopped on bound pins. These families are
+closed for this goal unless a new versioned mechanism passes `hornlab-typology-research`. The roll
+v2/v3 limit is not widened in place.
+
+## D-19 - Tie margin
+
+**Decision.** No J tie margin is used for promotion. Ties are decided on W1 worst-plane RMS with a
+margin equal to the observed screen-vs-verify RMS shift at the 90th percentile of matched pairs
+(measured, D-16 arm), frozen before winners are read (WP5).
+
+## D-20 - Below-knee woofer matching
+
+**Decision.** Research only (W5/V12). Not in this close-out's scoring. The home goal's woofer
+note (12-inch cone about 100 x 118 deg at 900 Hz versus about 90 deg V for the 500 mm horns) is
+reported per candidate in the 07 readout as a diagnostic, not scored. Directivity matching at
+crossover is the accepted practitioner aim [E28], but no repo objective encodes it yet.

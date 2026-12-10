@@ -1,5 +1,10 @@
 # Senior decision packet - HornFab integration close-out (2026-12-10)
 
+> **Decided 2026-12-10.** The owner asked for these decisions to be made and hardened; they are in
+> [`docs/plan/closeout_2026-12-10/`](../plan/closeout_2026-12-10/00_README.md) (D-01..D-20, runbook,
+> rulebook, agent briefs). This packet remains the facts record. Errata: the packet commit is
+> `58b5a5a5` (rebased), not `dee050b8`; the checklist runs S-01..S-13.
+
 **Purpose.** This is the handoff for independent verification and decision. It contains:
 (1) the repository state verified at authoring time, (2) the open decisions with options and a
 recommendation each, (3) the external research that grounds them, (4) the items that need senior

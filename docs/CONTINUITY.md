@@ -1,5 +1,31 @@
 # CONTINUITY
 
+## 2026-12-10 (close-out) - senior decisions made and hardened into an executable plan
+
+- **Status:** docs only. The owner asked for the senior decision packet's owner questions to be
+  decided and turned into a plan a lower-reasoning orchestrator can run to completion. New package
+  [`docs/plan/closeout_2026-12-10/`](plan/closeout_2026-12-10/00_README.md): D-01..D-20 decided
+  with repo and external grounding, Phase 0-8 runbook with exact commands and gates, science
+  rulebook R-01..R-16, paste-ready agent briefs naming the skills each agent loads, acceptance
+  templates, sources with access levels (E1-E33; a Sonnet web-research pass, claims re-checked).
+- **Key decisions:** permanent `grid.py` revert (`3c0e...` is the identity; performance changes ship
+  as new versioned modules); `beak_v1` cohort = bounded repair (distinct rows collapse to one
+  re-materialised hash, so first suspect the intake reconstruction) with typed refusal fallback;
+  two validation lanes proved by union coverage (`tools/agent/lane_coverage.py`, to write); W1
+  first-connected -6 dB width is the headline (outermost = diagnostic), V band from 1600 Hz
+  approved, W3 policy ids derived from W1; WP7a placement policy v1 values fixed; new
+  `mounting.aperture_blend_mm` key via a dated amendment; run provenance sidecar `provenance.json`;
+  F verify-only; install-check dispatch; ranking across campaigns by W1, never J.
+- **Verified at authoring:** digest `3c0e0079...` accepted; lanes free, no running job;
+  `home_extension_2026-12-09` finished 11:59 ET exit 1; TuRBO failures are `GP fit failed:
+  ModelFittingError` and `GeneratedSpace.normalize: design was not produced by this space`;
+  `_phase_alignment_seed` sign is opposite to the WP7a/DspPoint contract; OpenCode preset in the
+  working tree is `deepseek-flash` (doctor exit 0), contradicting AGENTS.md (owner choice, D-13).
+- Updated: ACTIVE_STATE pointer, INDEX, integration-ledger post-merge status note, packet header
+  (decided + errata: commit `58b5a5a5`, checklist S-01..S-13). No code, GPU, install or deletion.
+- **Next:** Phase 0 steps 0.3-0.5, then Phase 1; the GPU queue refill (`07_GPU_QUEUE_REFILL.md`) is
+  researched and staged next, not launched.
+
 ## 2026-12-10 (later) - evidence and research artifacts committed for handoff
 
 - Added the waveguide RFC, the integrated Opus Rev2 dossier/plan/WP7a/oracle, the archive scoring

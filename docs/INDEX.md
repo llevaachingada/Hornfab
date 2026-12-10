@@ -35,7 +35,9 @@
 
 [**Consolidated integration handoff 2026-12-10**](handoffs/INTEGRATION_HANDOFF_2026-12-10.md) - one work ledger for the Dec 9 specialist reconciliation: P0 generator parity/release block, D1-D4 validation, W1-W6 scoring, WP7a/WP12 system, optimizer/Bayesian, geometry/enclosure, R-SOLVER, data preservation; contradictions resolved; owner decisions and sequencing. **CURRENT**.
 
-[**Senior decision packet 2026-12-10**](handoffs/SENIOR_DECISION_PACKET_2026-12-10.md) - post-merge close-out handoff for independent verification: verified state, decision register D-01-D-12 with recommendations, external research and access levels, senior review checklist S-01-S-12, and the remaining-work skeleton. **CURRENT / DECISION-PENDING**.
+[**Senior decision packet 2026-12-10**](handoffs/SENIOR_DECISION_PACKET_2026-12-10.md) - post-merge close-out handoff for independent verification: verified state, decision register D-01-D-12 with recommendations, external research and access levels, senior review checklist S-01-S-12, and the remaining-work skeleton. **DECIDED** by the close-out plan below.
+
+[**Close-out implementation plan 2026-12-10**](plan/closeout_2026-12-10/00_README.md) - decisions D-01..D-20 baked in (with repo + external grounding), phased runbook with exact commands and gates, science rulebook R-01..R-16, paste-ready agent briefs with the skills each loads, acceptance templates, sources with access levels, and the GPU queue refill. **CURRENT**.
 
 [Universal scoring + canonical comparison](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md) - 2026-12-02/03: senior adjudication over the Explorer archive (canonical J covers 2 of 6 families), [hardening protocol](handoffs/universal_scoring_2026-12-02/07_SENIOR_HARDENING_AND_PILOT_PROTOCOL.md) H01-H08, and the [Gate 3 pilot results](handoffs/universal_scoring_2026-12-02/08_PILOT_RESULTS.md) (2 m and 10 m comparison columns, ledger agreement, sensitivity). Experimental 2 m brief: `examples/briefs/cd_v11_2026-12-02/compare_2m_90x90_700_hf5500_v11cd.yaml`. **CURRENT**.
 

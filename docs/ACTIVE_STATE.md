@@ -1,21 +1,21 @@
 # ACTIVE_STATE — current pointer
 
-2026-12-09 07:15 ET · [Home extension](evidence/home_extension_2026-12-09/night.yaml) controller 36288 waits on reseed controller 39520 behind the library audit. Five strict Home CMA jobs, 15 h summed caps. [Geometry checks](evidence/home_extension_2026-12-09/geometry.png). Check live status before dispatch.
+2026-12-10 18:40 ET · **No night running** (GPU and CPU lanes free). `main` = `e8869c4f` (PRs #85-#88 merged). Work proceeds by the [close-out plan](plan/closeout_2026-12-10/00_README.md); the next GPU queue is staged by its `07_GPU_QUEUE_REFILL.md` and launched only on the owner's yes.
 
 **This is a pointer, not authority.** It names where current state lives and what was verified when
 it was last written. If it disagrees with the tools below, the tools win.
 
-Last checked **2026-11-30** (directional block; others 2026-11-25) in the canonical checkout, branch `hornfab-all-2026-11-18` with local
-changes. Older dated state moved to [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
+Last checked **2026-12-10** (Now block) in the canonical checkout on `docs/senior-decision-packet-2026-12-10` over `main`
+`e8869c4f`; older blocks below were checked 2026-11-25..2026-12-08. Older dated state moved to [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
 
 New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md); stock RD2 110% queue is refused until its policy is reconciled.
 
-## Now (2026-12-08, 21:00)
+## Now (2026-12-10, 18:40 ET)
 
-- **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md). It wins over older briefs.
-- **Next work:** [orchestrator handoff](handoffs/ORCHESTRATOR_HANDOFF_2026-12-08.md), covering the Explorer and build lane plans.
-- **Running:** night `audit_library_2026-12-08`, until about 10:00 on Dec 9. Do not edit search, solve, objective, bo, mesh or design code here.
-- **Next GPU night:** [home 80 × 50° reseed](evidence/reseed_2026-12-08/README.md). It waits for the audit runner, then searches six families under the strict-constancy brief. The night plan includes the paired CMA replicates, conditional TuRBO and finer-grid verification.
+- **Plan:** [close-out plan](plan/closeout_2026-12-10/00_README.md) - decisions D-01..D-20 made; Phase 0 (record truth) is next, then identity/provenance, validation, measurement contract, placement, optimizer repair, data safety.
+- **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md). Screening leaders `04d3561b8b20` and `8cebebf89fe7` ([readout](evidence/home_integrated_2026-12-10/READOUT.md)) await finer-grid verification (D-16).
+- **Last night:** `home_extension_2026-12-09` finished 2026-12-10 11:59 ET, exit 1; dimple/X-waist/roll stopped on bound pins; TuRBO arms failed at 0 evals (D-17).
+- **Identity:** `rows_bb_v1` digest `3c0e...` current and accepted; the grid memory optimisation stays reverted (D-02).
 - Everything below is older.
 
 ## Verify first (never trust this file alone)

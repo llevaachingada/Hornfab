@@ -1,5 +1,25 @@
 # ISSUES
 
+## 2026-12-10 (close-out plan)
+
+- DONE: senior decision packet decided; executable plan at
+  [`plan/closeout_2026-12-10/`](plan/closeout_2026-12-10/00_README.md). The 2026-12-10 "OWNER
+  DECISIONS" list (TEST-D1, P0 remediation, beak cohort, WP7a policy, W1/W3 schema, W4, F, E) is
+  answered there (D-01..D-12); new items D-13..D-20.
+- WONTFIX (D-02): re-applying the `grid.py` memory optimisation in place. A future optimisation
+  ships as a new versioned module with its own parity evidence.
+- OPEN (Phase 1, D-03): `beak_v1` re-materialisation; collapse test first. Owner: Agent B.
+- OPEN (Phase 1, D-11): per-run `provenance.json` sidecar. Owner: Agent R.
+- OPEN (Phase 2, D-04/D-10): `lane_coverage.py`; dispatch `install-check.yml`. Owner: Agent V.
+- OPEN (Phase 3, D-05/D-15): derive W3 policy ids from W1; path-free `brief_content_hash()`.
+- OPEN (Phase 4, D-06/D-07): WP7a v2 clearance + policy v1; `_phase_alignment_seed` sign defect
+  (confirmed in code); `aperture_blend_mm` amendment then key.
+- OPEN (Phase 5, D-17): TuRBO zero-eval failures must refuse at dry-run.
+- OPEN (owner, D-13): OpenCode preset `deepseek-flash` in the working tree vs AGENTS.md `opencode-go-max`.
+- OPEN (D-16): finer-grid verification of Home leaders `04d3561b8b20`, `8cebebf89fe7`,
+  `d22f9a6d46cd`; queue refill staged next, launch on owner yes.
+- GitHub open issues: none at authoring (`gh pr list` shows no open PRs).
+
 ## 2026-12-10 (later)
 
 - DONE: evidence and research artifacts committed for collaborator handoff (RFC, Opus Rev2

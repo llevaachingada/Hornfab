@@ -20,3 +20,6 @@
 {"job": "ig_audio_roll24_only", "free_bytes": 14854885376, "reserve_mib": 200, "reason": null, "status": "admitted"}
 {"job": "ig_audio_long_roll24", "free_bytes": 14847561728, "reserve_mib": 200, "reason": null, "status": "admitted"}
 {"job": "ig_audio_long_roll32", "free_bytes": 14826348544, "reserve_mib": 200, "reason": null, "status": "admitted"}
+{"job": "cma_finish", "free_bytes": 14805520384, "reserve_mib": 1040, "reason": null, "status": "admitted"}
+{"job": "ig_promote_finish", "free_bytes": 91249242112, "reserve_mib": 250, "reason": null, "status": "admitted"}
+{"job": "ig_readout", "free_bytes": 91234295808, "reserve_mib": 30, "reason": null, "status": "admitted"}
