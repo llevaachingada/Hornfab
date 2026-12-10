@@ -15,6 +15,17 @@
   code, no gate wiring yet.
 - **Tests:** W0 tooling **5 passed in 0.37 s**; WP7a harness **4 passed in 0.20 s**. No native,
   GPU, install, archive write, campaign edit or merge.
+- **W1/W2 (research kernel, not wired).** New `metrics/home_measurement.py` and
+  `search/fitness_transform.py`: resolved Home policy, signed connected first crossings, raw
+  support/gap checks, clipped log-frequency trapezoid mean/RMS/miss, typed statuses, equal-plane
+  worst-RMS order; product admission and bounded search fitness kept separate. Focused
+  `tests/metrics/test_home_measurement.py` + `tests/test_search_fitness_transform.py` +
+  `tests/test_metrics_beamwidth.py`: **72 passed in 0.89 s**. No production objective, version,
+  DB, Explorer, BO or GPU wiring.
+- **Open scientific choice:** SCORING_REVIEW A says multi-lobe cases retain outermost width; the
+  Opus plan §2.2 says connected main lobe with islands counted. Implemented connected width as the
+  measured value with outermost retained as a per-bin diagnostic; product admission refuses
+  multilobe rows. The integrator/owner must confirm which value the Explorer/ledger headline uses.
 - **C census (negative qualification):** `iwar_beak_pm5` has 300 compatible rows, but both the 100
   `3ce85c…` and 200 `d6fb…` groups re-materialise to a different recorded design hash
   (`b0ef6e6d3ba3`/`24f2c40a1687` → `364907608d2`). The accepted 100-row cohort is **not** usable;

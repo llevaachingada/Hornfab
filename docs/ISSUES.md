@@ -2,6 +2,14 @@
 
 ## 2026-12-10
 
+- DONE: W1/W2 research kernel — `metrics/home_measurement.py` + `search/fitness_transform.py`;
+  72 focused tests pass (including the frozen beamwidth helper). No production wiring.
+- OPEN (scientific headline): connected main-lobe width is implemented as the measured value with
+  outermost width as a per-bin diagnostic; SCORING_REVIEW A says outermost. Product admission
+  refuses multilobe rows. Owner/integrator must confirm the Explorer/ledger headline.
+- OPEN (shared seam): W3's `SUPPORT_POLICY_REVISION = "explorer-support-v1"` is a placeholder;
+  replace it with W1's `HOME_POLICY_V1` / `measurement_profile_id` when branching/merging, and pin
+  the island-count/tie display choices.
 - OPEN (C): the accepted 100-row `iwar_beak_pm5` cohort is **not** usable yet. Both the 100
   `3ce85c…` rows and the 200 `d6fb…` rows re-materialise to a different recorded design hash
   (e.g. recorded `b0ef6e6d3ba3` / `24f2c40a1687` → `364907608d2`), so strict intake refuses both.
