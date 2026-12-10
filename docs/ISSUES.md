@@ -1,5 +1,31 @@
 # ISSUES
 
+## 2026-12-10
+
+- DONE: consolidated integration handoff and work ledger written at
+  [INTEGRATION_HANDOFF_2026-12-10](handoffs/INTEGRATION_HANDOFF_2026-12-10.md); it reconciles the
+  Dec 9 specialist work into existing W0-W10/WP7a/WP12/A-H/Explorer/C/R-SOLVER IDs and resolves the
+  kernel-location, profile, D-numbering, grid-memory, campaign-provenance, cohort, enclosure,
+  optimizer and fixed-pose contradictions.
+- OPEN (release-blocking): `23ccca8b` is not release-qualified. `rows_bb_v1` `e339ec0a…` has no
+  parity allowlist entry; the 195 top-level designs were proven under `3c0e0079…`; the staged
+  revert is a candidate, not proof. Native parity waits for queue quiescence and authorization.
+- OPEN (release-blocking): wrapper-level parity. 32 `reseed_fav009_beak` parents carry `3c0e…`
+  (refused under HEAD, current under the revert) and 200 `iwar_beak_pm5` parents carry
+  `d6fb8c3a…` (never allowlisted; reconstruction mismatch). `study_cohort` selects the 200-row
+  `d6fb…` group and the strict cohort is zero-encodable; do not force the 100-row accepted group.
+- OPEN (release-blocking): campaign import provenance is mixed. `grid.py` mtime 23:43 ET,
+  `cma_roll` started 23:17 ET, so it imported the optimization; `apex`/`beak` will import the
+  revert. Record the implementation digest per run; do not edit runtime mid-campaign.
+- OPEN: validation is complementary, not fully qualified. ADR-D2 gate verified (5 failed, 13
+  passed in the no-ribs lane), package tests 12 passed in the BoTorch lane, targeted 75 passed with
+  only environment failures. Native category, cancellation-routing independent run and exact
+  baseline comparison remain.
+- OPEN: PR #85/#89 fail only the corridor caption; the fix is in the canonical working tree,
+  uncommitted. Reconcile after quiescence; no merge.
+- OWNER DECISIONS: TEST-D1 interpreter; P0 remediation (revert for release vs native parity);
+  beak cohort; WP7a policy/keep-outs; W1/W3 schema; W4 replay; F backup/deletion; E install.
+
 ## 2026-12-09
 
 - DONE: Explorer card pictures, isobar maps and the run page's charts on the horn page

@@ -1,5 +1,27 @@
 # CONTINUITY
 
+## 2026-12-10 - Consolidated integration handoff and release ledger (branch `explorer-live-2026-12-08`)
+
+- **Status:** docs-only. New `docs/handoffs/INTEGRATION_HANDOFF_2026-12-10.md` reconciles the
+  December 9 specialist conversations into the existing W0-W10 / WP7a / WP12 / build-lane A-H /
+  Explorer / C / R-SOLVER ledger. No code, GPU, dependency, install or merge change.
+- **Live state recorded:** canonical `23ccca8b` dirty with the staged `grid.py` revert; extension
+  night `home_extension_2026-12-09` live (`cma_roll`); Explorer `db71fc1a`, build lane `815d47c5`,
+  cleanup `ea59bb29` all CI green; PR #85/#89 red on the corridor caption.
+- **P0 release block:** `rows_bb_v1` digest `e339ec0a…` is not in the replay allowlist; the 195
+  top-level parity designs were proven under `3c0e0079…`; 32 nested `beak_v1` parents carry
+  `3c0e…` and 200 `iwar_beak_pm5` parents carry `d6fb8c3a…` (never allowlisted). The staged revert
+  is a candidate remediation, not release proof. Campaign import provenance: `grid.py` mtime
+  23:43 ET vs `cma_roll` start 23:17 ET, so `cma_roll` imported the optimization and later
+  `apex`/`beak` will import the revert.
+- **Validation:** ADR-D2 capability gate fails 5/13 correctly in the no-ribs bayes lane; package
+  metric tests 12 passed in the BoTorch lane; targeted grid/v8/rolled/corridor 75 passed and the
+  only failures were package tests on missing `gpytorch`. No fully provisioned local lane; CI is.
+- **Owner decisions:** TEST-D1 interpreter, P0 remediation path, beak cohort, WP7a policy, W1/W3
+  schema, W4 replay authorization, F deletion/relocation, E install trigger.
+- **Not done:** native parity, wrapper-level parity, full offline/native baseline comparison, PR
+  reconciliation, merge.
+
 ## 2026-12-09 (evening) - Explorer live-index hardening; the CI-only goals-file failure fixed
 
 - **Status:** branch `explorer-live-2026-12-08`, worktree `hornfab-explorer`; 179-test Explorer
