@@ -1,5 +1,27 @@
 # CONTINUITY
 
+## 2026-12-09 - Bayesian admission: registration closed, package blocked by the real BO pool gate
+
+- **Status:** branch `build-lane-2026-12-08`, work package C is **partial**. Registration and
+  identity gaps are closed and proven on two v11 families; package and dry run still refuse at a
+  real `bo/` capability gate (`_load_pool`: "generated rows family has no BO surface capability").
+  No GPU, no solve, no launch.
+- **Registered:** `iwar_beak_pm5__home900_v11cd`, `klangfilm_pm5__home900_v11cd`,
+  `rolled_pm5__home900_v11cd` against the existing size5 brief; `study_cohort.available` on the
+  canonical dataset gives 300 / 150 / 114 compatible solves.
+- **Identity:** admission now hashes the resolved brief payload instead of the pointed-at file
+  bytes (a draft's re-serialised copy was refused), and `seed_params` is excluded from derived
+  task identity — the catalog's own `task_identity` already excludes it, so a "start at this horn"
+  arm and its parent are one training task. A different brief or different bounds still refuses,
+  with a test. Owner should be aware; this is the line to revert if start points must be separate.
+- **Tests:** new `tests/test_studies_v11_bayes_admission.py` 6 passed; focused registry/package
+  set 72 passed, 5 skipped; v4/v7 set 20 passed, 6 skipped; launchpad subset 16 passed. The local
+  venv has no `gpytorch`, so the engine-present branch is proved by CI, not here.
+- **Evidence:** [bayes_admission_2026-12-09](evidence/bayes_admission_2026-12-09/README.md).
+- **Still open:** package/dry run for every v11 size5 task (needs `bo/` closed-surface work); three
+  eligible tasks remain unregistered (two `fav008_roll_v2_size5_*` without a size5 brief file, and
+  `favl_pm5_size`, whose `osse_rollback` rows cannot be re-encoded after a restart); F is untouched.
+
 ## 2026-12-09 - Successor handoff pointer (branch `build-lane-2026-12-08`)
 
 - **The finish/expand/harden plan is `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md`** on

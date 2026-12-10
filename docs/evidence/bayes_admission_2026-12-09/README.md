@@ -1,0 +1,98 @@
+# Bayesian admission for v11 — 2026-12-09 (build-lane work package C)
+
+**Partial.** Registration and identity gaps are closed and proven on two v11 families. Package and
+dry run are still refused by a real `bo/` capability gate, which the handoff puts out of scope; the
+gate is recorded below with its exact refusal. No GPU, no solve, no git mutation by the worker.
+
+## What changed
+
+| Path | Change |
+|---|---|
+| `hornlab_search/studies/builders.py` | Registers `iwar_beak_pm5__home900_v11cd`, `klangfilm_pm5__home900_v11cd`, `rolled_pm5__home900_v11cd` against the existing size5 brief. Resolved-brief content hash replaces raw file-byte hashing for admission. `seed_params` is excluded from derived task identity. |
+| `tests/test_studies_v11_bayes_admission.py` | New: the two-family chain, the package gate, the three unchanged refusals (99 solves, mixed brief, oversize brief), and the identity boundary. |
+
+`explorer/launchpad.py` needed no change: it already calls `studies.production.objective_admission`.
+
+## Refusal surface (horn page to package)
+
+| Gate | Class | Action |
+|---|---|---|
+| size5 baseline required for a bayes draft | real owner safety | unchanged; oversize brief test |
+| objective version not in {4,7,10,11} | real opt-in | unchanged |
+| v11 task absent from `_TASK_REGISTRY` | registration gap | **closed** for the three tasks |
+| draft brief copy hashed by raw file bytes | bookkeeping | **closed**: resolved brief payload hash |
+| `seed_params` treated as task identity | bookkeeping | **closed**: excluded; the catalog's own `task_identity` (`dataset/catalog_identity.py:162`) is family/brief/brief_hash/target/version only, so a start arm and its parent are one training task |
+| config/brief version disagreement, unfreezable v11 policy | real identity safety | unchanged |
+| fewer than 100 compatible solves | real owner minimum | unchanged; 99-solve test |
+| mixed brief / version / pin cohort | real cohort safety | unchanged; mixed-brief test |
+| generated-rows family with no BO closed surface | real `bo/` capability gate | **not closed**; `_load_pool` raises `generated rows family has no BO surface capability`, so package/dry run refuse the typed proposal |
+
+## Proof
+
+Two different generator families, both on the size5 brief, with the canonical dataset counts
+(`study_cohort.available`, read-only):
+
+```text
+iwar_beak_pm5.yaml -> 300 compatible solves (beak_v1)
+klangfilm_pm5.yaml -> 150 compatible solves (klangfilm_lame_hv_core)
+rolled_pm5.yaml    -> 114 compatible solves (registered, not the two-family proof)
+```
+
+The test fixture uses real configs/briefs and a 100-row fixture dataset (30 replayable records; the
+rest are compatible but refused at strict intake because they carry no generator recipe). It drives
+Explorer draft -> save -> cohort -> snapshot -> training -> analysis (`bo-physical-metric-v11/1`) and
+asserts the proposal **data** gate is `ok`. It does not fake a solver or a candidate pool.
+
+## Commands and output
+
+Interpreter `C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\python.exe`, `PYTHONPATH` = this
+worktree, from `C:\Users\hunte\Hrns\hornfab-build-lane`:
+
+```text
+$ pytest tests/test_studies_v11_bayes_admission.py -o addopts="" -q -p no:cacheprovider
+6 passed in 79.74s (0:01:19)
+
+$ pytest tests/test_studies_production_versions.py tests/test_studies_registry_b1.py `
+    tests/test_study_builders.py tests/test_studies_package_b2.py tests/test_study_package_gate.py `
+    tests/test_bo_prepare_study_cli.py tests/test_study_api_m3.py tests/test_studies_b5_integration.py `
+    tests/test_directional_throat_bo_intake.py tests/test_study_gui_production.py `
+    -o addopts="" -q -p no:cacheprovider
+72 passed, 5 skipped in 13.23s
+
+$ pytest tests/test_replay_v7_study.py tests/test_bo_pareto_production.py `
+    tests/test_bo_native_policy_gate.py tests/test_directional_throat_bo_intake.py `
+    -o addopts="" -q -p no:cacheprovider
+20 passed, 6 skipped in 5.57s
+
+$ pytest tests/test_explorer.py -k "launchpad or draft or bayes or study or lineage or save or lp" `
+    -o addopts="" -q -p no:cacheprovider
+16 passed, 90 deselected in 1.82s
+```
+
+The worker's own runs reported the same counts (6 / 72+5 / 20+6 / 16); both runs are independent
+invocations.
+
+## Identity change — owner awareness
+
+- Admission now hashes the **resolved** brief payload, not the bytes of the file a config points at.
+  A launchpad draft writes its own re-serialised brief copy; byte hashing refused that unchanged
+  task. Any field that changes the task (target, weights, objective, envelope, driver, grid,
+  mounting) still changes the hash.
+- `seed_params` is the recorded start point, not cohort identity. Excluding it is required for a
+  horn-page "start at this horn" draft to match its parent task; the dataset's catalog
+  `task_identity` already excludes it. The test pins that a different brief or different bounds
+  still refuse (`test_task_identity_ignores_the_start_point_but_not_the_brief_or_bounds`).
+- Neither change is a new threshold, objective, or frozen-contract edit. If the owner wants start
+  points to be separate tasks, this is the line to revert.
+
+## Still open
+
+- **Package and dry run for every v11 size5 task** stop at `_load_pool`: no registered BO closed
+  surface for `beak_v1`, `klangfilm_lame_hv_core` or `rolled_family_rect_bb_v1` (or
+  `pool_exhausted`). Closing that is `bo/` work; acceptance #1 stays partial until it lands.
+- Three further eligible tasks are not registered: two `fav008_roll_v2_size5_*` (no size5 brief file
+  exists) and `favl_pm5_size` (its `osse_rollback` rows cannot be re-encoded by
+  `bo.data.build_native_training_set` after a restart).
+- CI installs the pinned `gpytorch`; the local venv does not, so the engine-present branch of the
+  proposal test is only proved by CI, not here.
+- No real solve, no GPU, no dry-run launch; nothing here says Bayesian beats CMA.

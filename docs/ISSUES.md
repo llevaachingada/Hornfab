@@ -2,7 +2,16 @@
 
 ## 2026-12-09
 
-- OPEN: C (Bayesian admission) and F (data safety) are not started; the finish plan is
+- PARTIAL: C (Bayesian admission) — registration/identity gaps are closed and proven on two v11
+  families, but package/dry run still refuse at the real `bo/` pool gate ("generated rows family has
+  no BO surface capability"). Closing it needs `bo/` closed-surface work. Evidence:
+  [bayes_admission_2026-12-09](evidence/bayes_admission_2026-12-09/README.md). Owner: next BO pass.
+- OPEN: three v11 size5 tasks stay unregistered — two `fav008_roll_v2_size5_*` (no size5 brief file)
+  and `favl_pm5_size` (`osse_rollback` rows cannot be re-encoded after a restart).
+- OPEN: derived task identity now excludes `seed_params` (matches the catalog's `task_identity`);
+  a different brief or bounds still refuses. Owner should confirm start points are not separate
+  tasks.
+- OPEN: F (data safety) is not started. The finish plan is
   `docs/handoffs/ORCHESTRATOR_HANDOFF_2026-12-09.md` on `explorer-live-2026-12-08` until merged.
 - DONE (branch `build-lane-2026-12-08`): the GUI freeze after a code change - seed shapes are
   checked in one single-flight child; /api/status answers under 1 s while it runs; a crashed child
