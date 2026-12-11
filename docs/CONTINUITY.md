@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-10 (19:20 ET) - Home campaign LAUNCHED (owner yes)
+
+- `campaign_home_2026-12-11_p1..p4` launched 19:20 ET, controller pid 22700, log `runs/nights/queue_campaign_home_2026-12-11.log`; pre-launch lanes free, VRAM 1146 MiB. First jobs: disk gate (admitted), `s4_probe` (scorer end-to-end) then `g_s4`.
+- Code freeze on imported `hornlab_search/` while it runs; code agent continues tests/docs and Q1-Q3, splice HF/source/TuRBO items after.
+- CODE_MAP: `search/home_fitness.py`; INDEX: campaign manifest; ACTIVE_STATE: live night.
+
 ## 2026-12-10 (20:00 ET) - 4-night Home campaign staged for sign-off (NOT launched)
 
 - `docs/evidence/campaign_home_2026-12-11/MANIFEST.md`: nights p1-p4 (~3.5-4 days), upgraded scorer on

@@ -1,6 +1,6 @@
 # ACTIVE_STATE — current pointer
 
-2026-12-10 18:40 ET · **No night running** (GPU and CPU lanes free). `main` = `e8869c4f` (PRs #85-#88 merged). Work proceeds by the [close-out plan](plan/closeout_2026-12-10/00_README.md); the next GPU queue is staged by its `07_GPU_QUEUE_REFILL.md` and launched only on the owner's yes.
+2026-12-10 19:20 ET · **Night LIVE:** `campaign_home_2026-12-11_p1..p4` (controller pid 22700, ~3.5-4 days) - [manifest](evidence/campaign_home_2026-12-11/MANIFEST.md). Pause: `New-Item runs\nights\<night>\PAUSE`. **No edits to imported `hornlab_search/` code while it runs.** Plan: [close-out](plan/closeout_2026-12-10/00_README.md).
 
 **This is a pointer, not authority.** It names where current state lives and what was verified when
 it was last written. If it disagrees with the tools below, the tools win.
@@ -14,7 +14,7 @@ New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md)
 
 - **Plan:** [close-out plan](plan/closeout_2026-12-10/00_README.md) - decisions D-01..D-20 made; Phase 0 (record truth) is next, then identity/provenance, validation, measurement contract, placement, optimizer repair, data safety.
 - **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md) met at verify tier under W1: `04d3561b8b20` worst-plane RMS 2.18 deg, 479 mm wide ([W1 readout](evidence/refill_home_2026-12-11/W1_READOUT.md)). Search J tracks W1 only loosely; V12-A research fitness is D-21.
-- **Queue:** `refill_home_2026-12-11` staged, **not launched**; held for review against a parallel next-round plan ([07](plan/closeout_2026-12-10/07_GPU_QUEUE_REFILL.md)).
+- **Queue:** `campaign_home_2026-12-11` LIVE since 19:20 ET (supersedes the refill night in 07).
 - **Last night:** `home_extension_2026-12-09` finished 2026-12-10 11:59 ET, exit 1; dimple/X-waist/roll stopped on bound pins; TuRBO arms failed at 0 evals (D-17).
 - **Identity:** `rows_bb_v1` digest `3c0e...` current and accepted; the grid memory optimisation stays reverted (D-02).
 - Everything below is older.

@@ -1,5 +1,10 @@
 # ISSUES
 
+## 2026-12-10 (19:20 ET) - campaign live
+
+- LIVE: `campaign_home_2026-12-11` (owner launched). Check `gate_receipts.jsonl` for `g_s4` first.
+- OPEN: splice HF 4-16 kHz / source-alpha jobs and any repaired TuRBO arms into unstarted nights after the code agent's Q1-Q3.
+
 ## 2026-12-10 (20:00 ET) - campaign staged
 
 - HELD (owner sign-off): `campaign_home_2026-12-11_p1..p4` staged, dry-run exit 0, not launched.

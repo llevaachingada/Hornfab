@@ -37,7 +37,9 @@
 
 [**Senior decision packet 2026-12-10**](handoffs/SENIOR_DECISION_PACKET_2026-12-10.md) - post-merge close-out handoff for independent verification: verified state, decision register D-01-D-12 with recommendations, external research and access levels, senior review checklist S-01-S-12, and the remaining-work skeleton. **DECIDED** by the close-out plan below.
 
-[**Close-out implementation plan 2026-12-10**](plan/closeout_2026-12-10/00_README.md) - decisions D-01..D-20 baked in (with repo + external grounding), phased runbook with exact commands and gates, science rulebook R-01..R-16, paste-ready agent briefs with the skills each loads, acceptance templates, sources with access levels, and the GPU queue refill. **CURRENT**.
+[**Close-out implementation plan 2026-12-10**](plan/closeout_2026-12-10/00_README.md) - decisions D-01..D-22 baked in (Phase S upgraded scorer first; `08_CODE_AGENT_HANDOFF.md` for the code agent) (with repo + external grounding), phased runbook with exact commands and gates, science rulebook R-01..R-16, paste-ready agent briefs with the skills each loads, acceptance templates, sources with access levels, and the GPU queue refill. **CURRENT**.
+
+[**Home campaign 2026-12-11 (LIVE, 4 nights)**](evidence/campaign_home_2026-12-11/MANIFEST.md) - launched 2026-12-10 19:20 ET: upgraded scorer, sub-420/sub-400 priority, Crowe neck, CMA-ME, TuRBO, compact Crowe-X/biradial/V2A, horn+woofer installed controls; gates, pause/stop, readouts.
 
 [Home refill night 2026-12-11 (staged, not launched)](evidence/refill_home_2026-12-11/README.md) - W1 readout of the verify-tier Home leaders (goal met: `04d3561b8b20` 2.18 deg), J-vs-W1 alignment (Spearman 0.47-0.70), two hybrid arms with preflight and dry-run; held for review against a parallel plan.
 
