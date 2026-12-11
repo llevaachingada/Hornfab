@@ -16,6 +16,13 @@ GPU campaign in the **same checkout** at the same time. Read this page first, th
 
 ## Your work, in order
 
+**Queue-critical first (the GPU campaign waits on these; tell the owner when each lands):**
+- Q1. S.3 full offline suite (below, item 1).
+- Q2. Runbook 1.5 run-provenance sidecar (`provenance.json`), so the campaign records its code state.
+- Q3. Runbook 5.1 / D-17: make both TuRBO failure modes refuse at dry-run (no TuRBO arm is queued until then).
+Everything else (Phases 0-6) follows in runbook order. Keep each change small and tested; no edits to
+imported `hornlab_search/` code once the owner launches the night.
+
 1. **S.3** full offline suite: `.venv\Scripts\python.exe tools/agent/test_runner.py --full --junit runs\junit\closeout_S3_full.xml`;
    compare failing IDs with `runs/junit/baseline_2026-12-01.xml`. 0 new failures required. A new
    failure in `search/home_fitness.py`, `config.py` or `evaluate.py` is yours to fix (tests first).
