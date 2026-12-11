@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-11 (14:20 ET) - HF speed A2/A1 delivered: profiles, hf_report, objective guards
+
+- **Status:** `research/hf-speed-2026-12-11`; new `hornlab_search/search/hf_profiles.py`, `hornlab_search/metrics/hf_report.py`, `tools/hf/objective_guards.py` + their tests. Focused validation **80 passed, 1 skipped** (JUnit 81 tests, 0 failures; the skip is the pre-existing local-`runs/` gate in `tests/test_home_fitness_support.py:381`, absent in the worktree, not weakened). No GPU/solve/mesh.
+- **A1 audit (CPU, read-only canonical runs):** 180 runs since 2026-12-09, 107 with a dominant term > 40 %, 17 with a scored regression > 10 %, 153 not assessable (single-row/short arms). Evidence: [GUARDS.md](evidence/hf_speed_2026-12-11/laneA/GUARDS.md); full per-generation JSON under gitignored `research_runs/.../guards/`.
+- **Notes:** `hf_report.compute(legacy_resp, hf_resp, profile, *, throat_radius_m=None)` keeps the fixed 3-arg call; without a radius `above_cuton_frac` is typed `not_assessable`. DI mirrors the production equal-weight balloon caveat (pre-existing; no stored identity changes).
+- **Next:** A-2 A3/A4/A5; then A6 E0 (CPU) and the A7 GPU window when the owner opens it.
+
 ## 2026-12-11 (13:55 ET) - HF speed A0 environment proof landed
 
 - **Status:** `tools/hf/research_env.py` + `tests/test_hf_research_env.py` on `research/hf-speed-2026-12-11`; **11 passed, 0 failed, 0 skipped** (JUnit, BLAS caps = 1). No GPU, no solve, no queue/night change.

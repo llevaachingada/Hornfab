@@ -1,5 +1,13 @@
 # ISSUES
 
+## 2026-12-11 - HF speed A2/A1 delivered; A-2 in progress
+
+- DONE (A2): `hf_profiles.py` (ext/audit/rough drafts, pinned off-grid points, content ids) and `metrics/hf_report.py` (`hf_report_v1`, reuses the existing W1 kernel, typed statuses); pinned by tests.
+- DONE (A1): `tools/hf/objective_guards.py`; canonical-run audit 180 runs / 107 dominant / 17 regression / 153 not assessable; summary+offenders in `docs/evidence/hf_speed_2026-12-11/laneA/GUARDS.md`.
+- SKIP (pre-existing, environmental): `tests/test_home_fitness_support.py:381` needs the local `runs/` archive, absent in the worktree; the test is not weakened or removed.
+- OPEN (A-2): A3 band solver/audit CLI (cohort schema + M4 `config_path`), A4 `--f-max-hz`, A5 quadrature bench.
+- OPEN (A6): E0 mesh-only sizing after A3; rule E0 and M4 quarter-refusal check pending.
+
 ## 2026-12-11 - HF speed A0 landed; A-1/A-2 dispatched
 
 - DONE (A0): `tools/hf/research_env.py` guard + 11 offline tests; canonical roots/lock enforced; dry provenance written (`research_runs/hf_speed_2026-12-11/laneA/WP0/env/`).
