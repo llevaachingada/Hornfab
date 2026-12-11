@@ -1,9 +1,9 @@
-# Home campaign 2026-12-11 - successor manifest (STAGED, NOT LAUNCHED)
+# Home campaign 2026-12-11 - successor manifest (LAUNCHED 2026-12-11 02:36 ET)
 
 Continuation of the original P1-P4 campaign after the repair-first closeout
 (`docs/plan/closeout_2026-12-10/11_QUEUE_RESUME_HANDOFF.md` and the ACTIVE reduced section of
-`12_WATCHDOG_AND_SEARCH_EVIDENCE_2026-12-11.md`). Owner authorization for the actual launch is
-required; nothing here launches a job.
+`12_WATCHDOG_AND_SEARCH_EVIDENCE_2026-12-11.md`). Owner authorized the restart in the agent session;
+the launch receipt is recorded in section 4. This document is the launch record, not a request.
 
 ## 1. Scope and identity
 
@@ -73,7 +73,7 @@ starts if desired.
 - Real P1 readout (C2): 106 screen observations, 76 W1-eligible; 10 verify, 10 eligible; F/J/W1
   separated; no artifact writes.
 
-## 4. Launch (owner only)
+## 4. Launch (owner-authorized; executed)
 
 ```powershell
 cd C:/Users/hunte/Hrns/hornlab-search
@@ -82,12 +82,23 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\night_queue\launch_det
   -ScriptArgs "-Nights campaign_home_2026-12-11_r2,campaign_home_2026-12-11_r3,campaign_home_2026-12-11_r4 -Log runs\nights\queue_campaign_home_2026-12-11_successor.log"
 ```
 
-- The stale `runs/.gpu.lock` (pid 39788, dead) is taken over by the documented launch path; it is
-  not removed by hand. Old PAUSE files stay in the p1..p4 directories; the successor nights have
-  none.
+**Launched 2026-12-11 02:36:13 ET, controller pid 35932**, runtime code `9b2259c0` (launch receipt
+`444831ef`; provenance `git_head 9b2259c0`, non-search GUI dirt only).
+`runs/nights/queue_campaign_home_2026-12-11_successor.log` records `starting
+campaign_home_2026-12-11_r2`; `g_r2_disk` admitted (93.42 GiB), `g_r2_req` admitted (30/30/32 valid),
+`n420_d5f6_fit_c2` resumed (`--resume runs/20261211T003653Z-screen-b5551e --budget 153`); first new
+row `n=30` design `d1c88f079a6e` objective `1.1961` (not cached). The stale lock (pid 39788) was
+taken over by the documented path and now names the live resume.
+
+- The stale `runs/.gpu.lock` is taken over by the documented launch path; it is never removed by hand.
+  Old PAUSE files stay in the p1..p4 directories; the successor nights have none.
 - Freeze imported code and the campaign config/spec set until the queue completes or an integrity
   incident requires a pause.
 - Pause: `New-Item runs\nights\<current night>\PAUSE`; stop: `New-Item ...\STOP`.
+- Known setup-window limitation (OPEN in ISSUES): a resume rewrites the strict artifact with
+  `last_generation: null` until its first completed tell, so a hard kill inside that window makes
+  `resume_latest --check` refuse that arm (typed hold, not silent corruption). The exact one-line
+  repair is recorded in ISSUES; it must land before the next campaign restart.
 
 ## 5. Backlog (not release blockers)
 

@@ -6,6 +6,7 @@
 - Gates admitted: disk 93.42 GiB; `requires` on the P1 pair + 748a (30/30/32 valid, coherent checkpoints, run-id pins).
 - First resume `n420_d5f6_fit_c2` (`--resume runs/20261211T003653Z-screen-b5551e --budget 153`); the stale lock pid 39788 was taken over by the documented path and now names the live resume; first new row n=30 design `d1c88f079a6e`, objective 1.1961, not cached. GPU 1711/8188 MiB, 100% during the solve.
 - Runtime frozen: no imported-code or campaign-config edits until the queue completes or an integrity incident requires a pause. Old p1..p4 PAUSE files remain; successor nights have none.
+- Known setup-window limitation (OPEN, ISSUES has the exact fix): a resume writes `last_generation: null` until its first completed tell; a hard kill inside that window is a typed hold, not silent corruption. The live b5551e job completed its first tell (told 33, generation 3, `last_generation` present). The 189-row rosse cohort claim reproduces with the exact command recorded in ISSUES.
 
 ## 2026-12-11 - Campaign closeout repair: scoring support, strict continuity, TuRBO/CMA-ME, gates and successor (CPU-only)
 
