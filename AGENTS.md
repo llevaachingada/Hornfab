@@ -200,8 +200,9 @@ scripts clear their workers; a crash/OOM counts only after it reproduces clean (
 
 ## Agent routing and skills
 
-All agents use `opencode-go-max` in `.opencode/oh-my-opencode-slim.json` (mirror
-`Hrns/.opencode/oh-my-opencode-slim.json`; keep the preset blocks identical). Background concurrency
+All agents use the project preset `ollama-cloud-flash` (models `ollama-cloud/deepseek-v4.1-flash`) in
+`.opencode/oh-my-opencode-slim.json` (mirror `Hrns/.opencode/oh-my-opencode-slim.json`; keep the
+preset blocks identical; owner decision D-13, 2026-12-10: adopted over `opencode-go-max`). Background concurrency
 is not a config key on this plugin version (native lifecycle); the hard cap here is 3 concurrent
 writers, and one GPU solve at a time. The project config is only active when the installed plugin's
 own validator passes: `node "$env:USERPROFILE\.cache\opencode\packages\oh-my-opencode-slim@3.0.8\node_modules\oh-my-opencode-slim\dist\cli\index.js" doctor`

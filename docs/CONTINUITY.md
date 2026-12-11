@@ -1,5 +1,15 @@
 # CONTINUITY
 
+## 2026-12-10 (20:05 ET) - D-13 adopted: project preset `ollama-cloud-flash`
+
+- Owner answered D-13: adopt the working-tree preset. Committed `.opencode/oh-my-opencode-slim.json`
+  (preset `ollama-cloud-flash`, models `ollama-cloud/deepseek-v4.1-flash`; preset blocks byte-identical
+  to the umbrella mirror) and updated the AGENTS.md "Agent routing" line. Plugin validator `doctor`
+  exits 0 and reports `[preset] ollama-cloud-flash ✓` for both project layers.
+- The umbrella mirror `C:/Users/hunte/Hrns/.opencode/oh-my-opencode-slim.json` already contains the
+  same preset blocks; that umbrella directory is a git repo with no commits yet (`.opencode/` is
+  untracked there), so nothing was committed in it.
+
 ## 2026-12-10 (19:58 ET) - Parity 100 % identical; d6fb8c allow-listed by the tool; Phase 6 premise broken
 
 - **1.2 parity rebuild (D-02, S-02):** 1148 designs, 1185 s, exit 0. `identical` every design with a saved mesh; `different 0`, `failed 0`, `ambiguous 0`; 6 `no_mesh` records. Per digest: 344c386e 14/14, 3ce85c 865/871 (+6 no_mesh), d6fb8c 200/200, 3c0e 63/63. Evidence `docs/evidence/closeout_2026-12-10/phase1_parity.md` (log is UTF-16).
