@@ -1,0 +1,142 @@
+# v2p compact W400 single-design seed baseline (zero free dimensions, budget=1).
+# Same seed geometry as v2p_compact_w400_cma; all bounds frozen at the seed values.
+# Run with `hornlab-search run --config <this file> --mode screen`; never `search`.
+# This is an improvement-over-seed reference, not a bound-attribution arm.
+name: v2p_compact_w400_control
+family: FREEFORM
+description: 'sculpted_rosse_dir_v2p compact sub-400 mm single-design seed baseline; zero free dimensions; budget 1; run with hornlab-search run --config <yaml> --mode screen, never search; improvement-over-seed reference, not a bound-attribution arm.'
+brief_file: ../briefs/home_two_way_80x50_xo900_w400_v1.yaml
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_dir_v2p
+    parent_id: FAV-010
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_angle_d_deg: 23.8493177296
+  g_angle_h_deg: 37.6326825083
+  g_angle_v_deg: 25.2997923357
+  g_apex_radius: 0.4015688295
+  g_apex_radius_v: 0.2950324585
+  g_apex_shift: 0.7723888579
+  g_apex_shift_v: 0.7789016052
+  g_exponent: 4.8257936083
+  g_height_mm: 312.3732955335
+  g_k: 3.276623899
+  g_q: 2.2721191965
+  g_tmax: 0.9770332426
+  g_width_mm: 395.0
+bounds:
+  g_angle_d_deg:
+    lo: 23.8493177296
+    hi: 23.8493177296
+    search: false
+  g_angle_h_deg:
+    lo: 37.6326825083
+    hi: 37.6326825083
+    search: false
+  g_angle_v_deg:
+    lo: 25.2997923357
+    hi: 25.2997923357
+    search: false
+  g_apex_radius:
+    lo: 0.4015688295
+    hi: 0.4015688295
+    search: false
+  g_apex_radius_v:
+    lo: 0.2950324585
+    hi: 0.2950324585
+    search: false
+  g_apex_shift:
+    lo: 0.7723888579
+    hi: 0.7723888579
+    search: false
+  g_apex_shift_v:
+    lo: 0.7789016052
+    hi: 0.7789016052
+    search: false
+  g_exponent:
+    lo: 4.8257936083
+    hi: 4.8257936083
+    search: false
+  g_height_mm:
+    lo: 312.3732955335
+    hi: 312.3732955335
+    search: false
+  g_k:
+    lo: 3.276623899
+    hi: 3.276623899
+    search: false
+  g_q:
+    lo: 2.2721191965
+    hi: 2.2721191965
+    search: false
+  g_tmax:
+    lo: 0.9770332426
+    hi: 0.9770332426
+    search: false
+  g_width_mm:
+    lo: 395.0
+    hi: 395.0
+    search: false
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 1
+  budget_counts: valid
+  max_attempts: 5
+  sigma0: 0.0001
+  seed: 121010
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop

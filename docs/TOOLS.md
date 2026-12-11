@@ -20,7 +20,7 @@
 
 | Task | Exact command | GPU | Source |
 |---|---|---|---|
-| Is this search config worth GPU time? | `.venv\Scripts\python.exe tools/search_preflight.py CONFIG [CONFIG ...] [--samples N] [--json]` — exit 1 on hard faults; add `--strict` to promote warnings | n | [`tools/search_preflight.py`](../tools/search_preflight.py) |
+| Is this search config worth GPU time? | `.venv\Scripts\python.exe tools/search_preflight.py CONFIG [CONFIG ...] [--samples N] [--json]` — CONFIG may be a shell-style glob (`*`, `?`, `[]`) expanded when the literal path does not exist; reports `job_kind`/`pair_kind`; every requested path is reported, a load failure exits 2 while the valid configs are still analyzed; exit 1 on hard faults, `--strict` promotes warnings | n | [`tools/search_preflight.py`](../tools/search_preflight.py) |
 | Does the seed mesh, fit the cap/envelope and couple to the driver? | `.venv\Scripts\python.exe tools/shape_check.py examples/typologies/<folder>/*.yaml [--brief examples/briefs/<brief>.yaml] [--save-mesh <dir>]` | n | [`tools/shape_check.py`](../tools/shape_check.py) |
 | Validate a night file without starting it | `.venv\Scripts\python.exe tools/run_campaign_night.py --night runs/nights/<night>.yaml --dry-run` | n | [`tools/run_campaign_night.py`](../tools/run_campaign_night.py) |
 | What is the night doing right now? | `.venv\Scripts\python.exe tools/night_status.py [--since-hours 24] [--top 6]` | n | [`tools/night_status.py`](../tools/night_status.py) |
@@ -70,7 +70,7 @@ The tables below are the complete live inventory. Descriptions are the tools' ow
 | `.venv\Scripts\python.exe tools/measure_fused_ceiling.py --mouth-res 3.0 --throat-res 1.5 --flag on` | Single-shot VRAM-ceiling measurement for the WP15 fused CUDA path. | y | [`tools/measure_fused_ceiling.py`](../tools/measure_fused_ceiling.py) |
 | `.venv\Scripts\python.exe tools/night_queue/resolve_warm_runs.py examples/typologies/scout40_2026-11-19 [--check]` | Resolve ``@design:<hash>`` warm-start placeholders to real run dirs, then check every warm start. | n | [`tools/night_queue/resolve_warm_runs.py`](../tools/night_queue/resolve_warm_runs.py) |
 | `.venv\Scripts\python.exe tools/run_staged_search.py [--base ...]` | Equal-budget staged (macro → shape → joint polish) vs joint CMA-ES A/B harness. | y | [`tools/run_staged_search.py`](../tools/run_staged_search.py) |
-| `.venv\Scripts\python.exe tools/search_preflight.py CONFIG [CONFIG ...]` | will this search config produce new in-basin hits, or is its best J its seed? | n | [`tools/search_preflight.py`](../tools/search_preflight.py) |
+| `.venv\Scripts\python.exe tools/search_preflight.py CONFIG [CONFIG ...]` | will this search config produce new in-basin hits, or is its best J its seed? CONFIG may be a shell-style glob (`*`, `?`, `[]`) expanded when the literal path does not exist; every requested artifact is reported (path + error on a load failure, which exits 2) and the valid configs are still analyzed | n | [`tools/search_preflight.py`](../tools/search_preflight.py) |
 | `hornlab-search doctor` | is this checkout's stack installed, pinned and healthy? | n | [`hornlab_search/cli.py`](../hornlab_search/cli.py) |
 | `hornlab-search version` | what version is installed and which fork SHAs does it expect? | n | [`hornlab_search/cli.py`](../hornlab_search/cli.py) |
 | `hornlab-search run --config <yaml> [--mode screen] [--dry-run]` | evaluate one seed config once (dry-run = mesh+estimate, no solve) | y | [`hornlab_search/cli.py`](../hornlab_search/cli.py) |

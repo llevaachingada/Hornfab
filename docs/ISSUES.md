@@ -1,5 +1,15 @@
 # ISSUES
 
+## 2026-12-11 - W400 close-out: identity/preflight/geometry landed; release holds
+
+- DONE: D-15 path-free brief content identity (`brief_content_hash`, source provenance, inline-brief handling); legacy `Brief.brief_hash`, 12-char catalog hashes and score identity preserved. 180 focused tests, ruff clean, independent verifier PASS.
+- DONE: preflight A/B identity completeness (seed design hash, full generator block, no-brief target/weights, fitness/warm-start/restarts/sigma/popsize, more solver fields), malformed-YAML load failure (exit 2), actual routing verified (zero-dim `search` refused; `kind: command` `run` admitted).
+- DONE: W400 packet (9 configs + 3 follow-ons), geometry report, follow-on report, successor mapping, inactive 9-job queue; 12/12 size policy and preflight exit 0; no mesh/GPU.
+- OPEN (owner): budget ruling — v2p 160 vs the 15–30 trial; W400 100/100/100 vs 120/120/80; hyb 185/165 vs staged 150.
+- OPEN (owner): D-21 W400-J vs W500-F successor identity; V2A hold/isolate; ATH legacy cohort.
+- OPEN (integrator): full-mesh preflight/DOF for `v2p_broad` and `crowe_x_expanded`; stale `runs/.gpu.lock` pid 39788 (no live process, not removed); tracked-vs-scratch W400 brief path.
+- Handoff: [W400_CLOSEOUT_HANDOFF_2026-12-11](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md). Ledger: [D15_AND_PREFLIGHT_LEDGER](evidence/closeout_2026-12-10/D15_AND_PREFLIGHT_LEDGER_2026-12-10.md).
+
 ## 2026-12-10 (20:15 ET) - Phase 4.1-4.5 done; G1 verified
 
 - CLOSED (G1): independent verifier PASS on 1.1-1.6; reconciliation of F2/F4 done, F1 recorded OPEN (latent parity-tool ambiguity), F3/F5/F6 wording tightened.

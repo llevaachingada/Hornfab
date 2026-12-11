@@ -296,6 +296,29 @@ def _brief_content_hash(cfg) -> tuple[str | None, str | None]:
         sort_keys=True, separators=(",", ":"), ensure_ascii=False)), None
 
 
+def _brief_source(cfg) -> dict:
+    """Source location / source-file bytes identity, separate from the content hash (D-15)."""
+    brief = getattr(cfg, "brief", None)
+    raw = brief if isinstance(brief, dict) else getattr(brief, "raw", None)
+    try:
+        from ..objective.replay import brief_source_provenance as canonical
+    except Exception:  # noqa: BLE001 - additive helper; older trees have no source split
+        canonical = None
+    if canonical is not None:
+        for arg in (brief, raw):
+            if arg is None:
+                continue
+            try:
+                value = canonical(arg)
+            except Exception:  # noqa: BLE001
+                continue
+            if isinstance(value, dict):
+                return value
+    path = raw.get("path") if isinstance(raw, dict) else None
+    return {"path": path, "sha256": None,
+            "reason": "canonical helper unavailable" if path else "config has no resolved brief"}
+
+
 def write_run_provenance(run_dir: Path, cfg, *, event: str, root: Path | None = None) -> dict | None:
     """Append one provenance entry per start or resume to ``<run_dir>/provenance.json`` (D-11).
 
@@ -322,6 +345,7 @@ def write_run_provenance(run_dir: Path, cfg, *, event: str, root: Path | None = 
         tree_hash, tree_reason = _generators_tree_sha256(repo)
         family_digest, family_reason = _family_digest(cfg)
         brief_hash, brief_reason = _brief_content_hash(cfg)
+        brief_source = _brief_source(cfg)
         entry = {
             "utc": utc_now(),
             "event": str(event),
@@ -341,6 +365,10 @@ def write_run_provenance(run_dir: Path, cfg, *, event: str, root: Path | None = 
             "config_sha": config_sha(getattr(cfg, "raw", {}) or {}),
             "brief_content_hash": brief_hash,
             "brief_content_hash_reason": brief_reason,
+            "brief_content_hash_schema": "brief-content-v1",
+            "brief_source_path": brief_source.get("path"),
+            "brief_source_sha256": brief_source.get("sha256"),
+            "brief_source_reason": brief_source.get("reason"),
         }
         if git_errors:
             entry["git_error"] = "; ".join(f"{name}: {reason}"

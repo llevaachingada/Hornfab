@@ -2684,3 +2684,45 @@ rule in a future population. Today multi_digest_designs = 0, so the d6fb8c 200/2
 unaffected. Not changed in this pass (the tool already produced committed evidence). Smallest repair
 when approved: require _inventory(designs)["multi_digest_designs"] == 0 in the allowlist branch (or
 attribute each ambiguous design to each of its digests) plus a two-digest fixture test.
+
+## 2026-12-10 (code agent, Phase 3.2 / D-15) - brief content identity landed additively
+
+`objective/replay.py` now exports `brief_content_hash(brief)` (schema `brief-content-v1`) and
+`brief_source_provenance(brief)`. `Brief.content_hash()` is the method form. The payload is the
+fully resolved brief (inherited `extends` included) minus loader metadata `path`/`config`; it is
+stable under relative vs absolute spelling, a copy at another location, and mapping key order.
+
+Compatibility decision: NO historical identity moved.
+- `Brief.brief_hash()` is unchanged and stays the legacy score identity (still path-inclusive;
+  pinned `ce69cabf8c99eff4` for the relative home_goal w500 brief in tests).
+- `design.generated.brief_hash` and `research.sources.brief_hash` keep their 12-char legacy rule.
+- `campaign_size_policy.describe` keeps `resolved_brief_sha256` bit-for-bit (now labelled
+  `resolved_brief_sha256_schema: legacy-path-inclusive-v1`) and adds `brief_content_hash`,
+  `brief_content_hash_schema`, `brief_source_path`, `brief_source_sha256` beside it.
+- `rundir.write_run_provenance` adds `brief_content_hash_schema` plus the source fields. Follow-up
+  correction (same day): the payload now extracts `objective.version` from the resolved block, so a
+  resolved `Brief` and its raw dict hash identically. New values differ from the first
+  day's dict fallback; recorded historical files are untouched and no legacy field was removed.
+New cohort/BO/study work should use `brief_content_hash`; no stored score/design/solve/BO identity
+was rewritten. Tests: `tests/test_brief_content_identity.py`.
+
+Resume hazard (same day): existing runs/*/provenance.json entries carry the pre-correction fallback
+value under brief_content_hash; new entries use the canonical value and add brief_content_hash_schema.
+A resumed run mixes both under one key. Historical files are not rewritten; readers must key on the
+schema field, not assume one scheme per file.
+
+2026-12-11 CPU workflow acceleration: Explorer regression fixture blocked twice by AttributeError locating discover_tiers for monkeypatch (live.A then explorer.build). Explorer optimization remains unvalidated; do not deploy until fixture is corrected and focused checks pass. No live service was restarted.
+
+## 2026-12-11 - W400 close-out packet, holds and next-agent handoff
+
+Landed: D-15 path-free brief content identity (additive; legacy fields untouched), preflight A/B
+identity completeness + malformed-YAML load failures, the W400 geometry packet (9 configs + 3
+follow-ons), the W400/W500 successor mapping, and the workflow prompt/skill updates. 180 focused
+tests pass; ruff clean; independent verifier PASS. No GPU, mesh, solve or launch.
+
+Owner/integrator holds (full detail in docs/handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md):
+budget ruling (v2p 160 vs 15-30 trial; 100/100/100 vs 120/120/80; hyb 185/165 vs 150); D-21
+W400-J vs W500-F successor identity (do not edit J configs into F in place); V2A hold/isolate;
+full-mesh preflight for v2p_broad and crowe_x_expanded; ATH legacy cohort; stale runs/.gpu.lock
+pid 39788 (not live, not removed); tracked-vs-scratch W400 brief path. No successor queue YAML was
+created (P3-only would duplicate the staged F campaign; W400-J/W500-F would mix identities).

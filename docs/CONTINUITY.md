@@ -1,5 +1,14 @@
 # CONTINUITY
 
+## 2026-12-11 - W400 close-out: D-15 identity, preflight hardening, geometry packet (CPU-only)
+
+- **Status:** branch `task/closeout-scorer-queue-2026-12-10`, HEAD `be6b5eb4` + this commit; 180 focused tests pass; `ruff` clean; no GPU/solve/mesh/launch. Independent `horn-verifier` PASS after two audit rounds.
+- **D-15:** `objective/replay.py` adds path-free `brief_content_hash` (`brief-content-v1`), source-file provenance and inline-brief handling; `rundir`/`campaign_size_policy` add the field additively; legacy `Brief.brief_hash`, the 12-char catalog hashes and score identity are untouched. 13-config Brief==dict matrix; the historical-provenance resume hazard is documented in `NOTES_FOR_SENIOR.md`.
+- **Preflight:** seed-design hash + full generator-block hash, no-brief target/weights, `fitness`, warm-start/restarts, sigma/popsize/tolfun and more solver fields; malformed YAML is a reported load failure (exit 2); the four live control/CMA pairs remain `seed_baseline`.
+- **Geometry:** nine W400 configs + three follow-ons (`v2p_broad`, `crowe_x_expanded`, ATH `s1/s2` research-only); 12/12 size policy and preflight exit 0; seed hashes unchanged; follow-ons geometry-only (v2p 81/15, crowe_x 96/0, ATH 96/0 via `resolve_geometry`).
+- **Mapping:** `scratch/closeout_queue_2026-12-10/geometry/SUCCESSOR_QUEUE_MAPPING_2026-12-10.md` splits W400-J from W500-F and P3 carry-over; no successor YAML (would duplicate P3 or mix identities). The V2A non-CD reference is diagnostic-only.
+- **Holds:** budget ruling, D-21 J/F successor decision, V2A hold/isolate, full-mesh for the two new arms, ATH cohort, stale GPU lock pid 39788 (not removed), tracked-vs-scratch brief path. Handoff: [W400 close-out](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md); ledger: [D-15/preflight](evidence/closeout_2026-12-10/D15_AND_PREFLIGHT_LEDGER_2026-12-10.md).
+
 ## 2026-12-10 (21:40 ET) - Phase 4.1-4.5 complete (WP7a placement); gate G1 verified PASS
 
 - **Phase 4.1-4.5 (D-06, R-12..R-15; Agent S):** tests first, then `exact_triangle_box_v2` added

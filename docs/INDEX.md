@@ -2,6 +2,10 @@
 
 [Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.
 
+[W400 close-out handoff (2026-12-11)](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md) - **NEXT-AGENT ENTRY POINT**: state, evidence, decisions and release holds for the W400/D-15 packet.
+
+[D-15 / preflight ledger (2026-12-10)](evidence/closeout_2026-12-10/D15_AND_PREFLIGHT_LEDGER_2026-12-10.md) - brief content identity, preflight A/B hardening, command log and artifact hashes.
+
 [Home archive scoring review and implementation handoff](evidence/archive_rescore_audit_2026-12-08/SCORING_REVIEW.md#implementation-handoff) — measurement rules, replay checks, score history and calibration.
 
 [Project site](index.html) - GitHub Pages landing page (served from `main:/docs`); images in `images/readme/`. Repository front page: `../README.md`.

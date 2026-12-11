@@ -15,12 +15,25 @@ Run this before spending a night:
 
     .venv\\Scripts\\python.exe tools/search_preflight.py CONFIG [CONFIG ...]
 
+A CONFIG argument may be a shell-style glob (``*``, ``?``, ``[]``): when the literal path does
+not exist the gate expands it itself (sorted matches, argument order preserved), so the same
+command works in a shell that does not expand globs (PowerShell, a night YAML). Every requested
+artifact is reported; a config that fails to load is listed with its path and error and the
+remaining configs are still analyzed.
+
+Every report carries ``job_kind``: ``seed_baseline`` when the config has zero free dimensions
+after ``search.links`` (a single design evaluated with ``hornlab-search run``) and
+``optimization`` otherwise. ``--ab`` additionally classifies the pair in ``ab.pair_kind``
+(``seed_baseline`` / ``seed_variance_replication`` / ``cross_family_benchmark`` /
+``cross_brief_diagnostic`` / ``matched_ab`` / ``unmatched``) and warns on every non-matched pair.
+
 Default ``--samples 0`` builds no mesh (the history/seed/sigma checks are still exact).
 ``--samples N`` samples the normalized box through the real validator (mesh + envelope) and
 reports the refusal tally. ``--geometry-only`` runs only the generated-design pre-mesh
 ``_generator_error`` check and never imports/uses gmsh.
 
-Exit codes: 0 normally, 1 on HARD faults, 1 on warnings only with ``--strict``, 2 on usage.
+Exit codes: 0 normally, 1 on HARD faults, 1 on warnings only with ``--strict``, 2 on a load
+failure (a config that is missing, unreadable or malformed YAML) or usage.
 ``--json`` prints one machine-readable object instead of the markdown tables.
 """
 from __future__ import annotations
@@ -28,6 +41,8 @@ from __future__ import annotations
 import argparse
 import copy
 import dataclasses
+import glob
+import hashlib
 import json
 import math
 import sys
@@ -37,6 +52,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import yaml
 
 # Running ``tools/search_preflight.py`` puts ``tools/`` on sys.path, not the repo root. The
 # package is normally installed editable, but the gate must also work from a bare checkout.
@@ -45,8 +61,9 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from hornlab_search.config import ConfigError, load_config, mesh_spec  # noqa: E402
-from hornlab_search.design.families import param_get  # noqa: E402
+from hornlab_search.design.families import mounting_key, param_get  # noqa: E402
 from hornlab_search.design.space import Bound, DesignSpace  # noqa: E402
+from hornlab_search.objective.replay import brief_content_hash  # noqa: E402
 from hornlab_search.search import warmstart  # noqa: E402
 
 #: A prior top-k is "inactive" on a key when its normalized values span less than this.
@@ -199,24 +216,297 @@ def _fmt(v) -> str:
     return str(v)
 
 
-def _brief_identity(cfg) -> str:
-    """Stable identity of the brief an arm was scored under."""
+def _write_stream(stream, text: str) -> None:
+    """Write a report/failure line even when the stream encoding cannot represent it.
+
+    A malformed-YAML message quotes the offending source line, and a config path/name may
+    carry characters the Windows console (cp1252/cp437) cannot encode. The load failure must
+    still be REPORTED, not crash the reporter. Normal (encodable) output is byte-identical.
+    """
+    try:
+        stream.write(text)
+    except UnicodeEncodeError:
+        encoding = getattr(stream, "encoding", None) or "utf-8"
+        safe = text.encode(encoding, errors="backslashreplace").decode(encoding,
+                                                                         errors="replace")
+        stream.write(safe)
+    stream.flush()
+
+
+def _brief_content(cfg) -> tuple[str | None, str | None]:
+    """Location-independent content identity of the resolved brief, or (None, why).
+
+    The human brief NAME is display only: two briefs can share ``name:`` and differ in
+    content, and the same brief resolves from different paths. ``replay.brief_content_hash``
+    is the one canonical rule (D-15); this tool never re-implements it.
+    """
+    brief = getattr(cfg, "brief", None)
+    if brief is None:
+        return None, "no brief applied: target/weights come from the config itself"
+    if not isinstance(brief, dict):
+        return None, f"brief is {type(brief).__name__}, not a mapping"
+    try:
+        return brief_content_hash(brief), None
+    except Exception as exc:  # noqa: BLE001 - identity is reported, never a crash
+        return None, f"brief_content_hash failed: {type(exc).__name__}: {exc}"
+
+
+def _brief_name(cfg) -> str | None:
+    """The human brief name (display only, never an identity input)."""
     brief = getattr(cfg, "brief", None)
     if isinstance(brief, dict) and brief.get("name"):
-        return f"brief:{brief['name']}"
-    raw = getattr(cfg, "raw", None) or {}
-    return str(raw.get("brief_file") or "none")
+        return str(brief["name"])
+    return None
+
+
+def _float_or_none(value):
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _canonical_json_hash(value) -> tuple[str | None, str | None]:
+    """sha256 of a canonical (sorted-key) JSON rendering, or (None, why).
+
+    Used for the FULL generator block: the family implementation digest is null for several
+    real routes (``osse_rollback``, ``record_body``, native typology blocks), so span / n_phi /
+    n_s / wall_thickness and inline recipe changes would otherwise be invisible identity.
+    """
+    try:
+        blob = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str,
+                          allow_nan=False)
+    except (TypeError, ValueError) as exc:  # allow_nan=False refuses NaN/inf identity
+        return None, f"canonical json failed: {type(exc).__name__}: {exc}"
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest(), None
+
+
+def _seed_identity_value(value):
+    """One searched seed value as a JSON-plain identity token (harmonic knobs are lists)."""
+    if isinstance(value, (list, tuple)):
+        return [float(x) for x in value]
+    number = _float_or_none(value)
+    return number if number is not None else str(value)
+
+
+def _free_search_keys(cfg) -> tuple[list[str] | None, str | None]:
+    """The CMA vector keys (searched bounds minus ``search.links``), or (None, why).
+
+    Production has exactly one rule for "how many dimensions does this search have":
+    ``hornlab_search.search.cma.free_search_keys``. Imported lazily so the gate still runs
+    where pycma is absent; a failure is reported as an unknown dimension count, never guessed
+    from the raw bounds (which would count linked-away knobs).
+    """
+    try:
+        from hornlab_search.search.cma import free_search_keys
+    except Exception as exc:  # noqa: BLE001 - report, do not crash
+        return None, f"cma.free_search_keys unavailable: {type(exc).__name__}: {exc}"
+    try:
+        return list(free_search_keys(cfg)), None
+    except Exception as exc:  # noqa: BLE001 - a broken box is reported by the space check
+        return None, f"cma.free_search_keys failed: {type(exc).__name__}: {exc}"
+
+
+def _family_implementation_digest(gen: dict) -> tuple[str | None, str | None]:
+    """The matching registry family's ``implementation_digest()``, or (None, why).
+
+    Uses the existing generator registry (``generated_space_families``) exactly as the BO
+    cohort fingerprint does; a family module without the digest (e.g. ``record_body``, whose
+    identity lives in the saved points) or a native typology block yields null + a reason.
+    """
+    try:
+        from hornlab_search.design.generators.family_registry import generated_space_families
+        families = generated_space_families()
+    except Exception as exc:  # noqa: BLE001 - registry import is best effort here
+        return None, f"family registry unavailable: {type(exc).__name__}: {exc}"
+    for family in families:
+        is_spec = getattr(family, "is_family_spec", None)
+        try:
+            matched = bool(is_spec(gen)) if callable(is_spec) else False
+        except Exception:  # noqa: BLE001 - a probe must never crash the gate
+            matched = False
+        if not matched:
+            continue
+        digest = getattr(family, "implementation_digest", None)
+        if not callable(digest):
+            return None, f"{family.__name__} exposes no implementation_digest"
+        try:
+            return str(digest()), None
+        except Exception as exc:  # noqa: BLE001 - report, do not crash
+            return None, (f"{family.__name__}.implementation_digest() failed: "
+                          f"{type(exc).__name__}: {exc}")
+    return None, "no registry family matches generator.rows.type"
+
+
+def _generator_identity(cfg) -> dict:
+    """The actual design generator, not just the family literal (FREEFORM hides both)."""
+    gen = getattr(cfg, "generator", None)
+    if not isinstance(gen, dict):
+        return {"family": str(cfg.family), "name": None, "rows_type": None,
+                "block_hash": None,
+                "block_hash_reason": "native family: no generator block",
+                "implementation_digest": None,
+                "digest_reason": "native family: no generator block"}
+    rows = gen.get("rows") if isinstance(gen.get("rows"), dict) else {}
+    block_hash, block_reason = _canonical_json_hash(gen)
+    digest, reason = _family_implementation_digest(gen)
+    return {"family": str(cfg.family), "name": gen.get("name"),
+            "rows_type": rows.get("type"),
+            "block_hash": block_hash, "block_hash_reason": block_reason,
+            "implementation_digest": digest, "digest_reason": reason}
+
+
+def _physical_source_identity(cfg) -> dict:
+    """Driver exit, source cap and the resolved mounting block (the physical boundary)."""
+    brief = getattr(cfg, "brief", None)
+    brief = brief if isinstance(brief, dict) else {}
+    driver = brief.get("driver") if isinstance(brief.get("driver"), dict) else {}
+    source = brief.get("source") if isinstance(brief.get("source"), dict) else {}
+    cap = source.get("cap")
+    mounting = getattr(cfg, "mounting", None)
+    return {
+        "driver": {
+            "exit_radius_mm": _float_or_none(driver.get("exit_radius_mm")),
+            "exit_angle_deg": _float_or_none(driver.get("exit_angle_deg")),
+        },
+        "source_cap": str(cap) if isinstance(cap, str) else _float_or_none(cap),
+        "mounting": None if not isinstance(mounting, dict) else mounting_key(mounting),
+    }
+
+
+def _solver_identity(cfg) -> dict:
+    """Mesh/solve fidelity: the resolved caps and observation/solve settings."""
+    mesh, solve = cfg.mesh, cfg.solve
+    return {
+        "mesh_epw": float(mesh.epw),
+        "quadrants": str(mesh.quadrants),
+        "dof_caps": {mode: int(mesh.dof_cap(mode))
+                     for mode in ("screen", "verify", "final", "finalist")},
+        "dof_per_triangle": float(mesh.dof_per_triangle),
+        "backend": str(solve.backend),
+        "balloon_points_screen": int(solve.balloon_points_screen),
+        "balloon_points_verify": int(solve.balloon_points_verify),
+        "angle_count": int(solve.angle_count),
+        "distance_m": float(solve.distance_m),
+        "gmres_tol": float(solve.gmres_tol),
+        "cuda_fused": bool(getattr(solve, "cuda_fused", False)),
+        "timeout_s": float(solve.timeout_s),
+    }
+
+
+def _start_identity(cfg) -> dict:
+    """Starting conditions: the seed vector of the SEARCHED keys plus warm-start presence."""
+    seed: dict = {}
+    for key in sorted(_searched_bounds(cfg)):
+        try:
+            seed[key] = _seed_identity_value(_seed_value(cfg, key))
+        except Exception:  # noqa: BLE001 - a missing seed value is itself identity
+            seed[key] = "<missing>"
+    return {"seed": seed, "warm_start": bool(getattr(cfg.search, "warm_start", None))}
+
+
+def _seed_design_identity(cfg) -> dict:
+    """The real eval-0 design hash (pinned values, generator recipe and all), or null + why.
+
+    WHY: the seed VECTOR above only covers searched keys. A pinned value change, a generator
+    block edit (span / n_phi / n_s / wall_thickness / inline rows) or a recipe change does not
+    move that vector, yet it changes the design that is actually evaluated.
+    """
+    try:
+        return {"seed_design_hash": DesignSpace.from_config(cfg).seed.hash(),
+                "seed_design_hash_reason": None}
+    except Exception as exc:  # noqa: BLE001 - reported, never a crash (space check is separate)
+        return {"seed_design_hash": None,
+                "seed_design_hash_reason": f"DesignSpace.from_config failed: "
+                                           f"{type(exc).__name__}: {exc}"}
+
+
+def _optimizer_identity(cfg) -> dict:
+    search = cfg.search
+    popsize = getattr(search, "popsize", None)
+    return {
+        "algorithm": str(search.algorithm),
+        "restarts": getattr(search, "restarts", None),
+        "fitness": str(getattr(search, "fitness", "") or ""),
+        "warm_start": getattr(search, "warm_start", None),
+        "sigma0": float(search.sigma0),
+        "popsize": None if popsize is None else int(popsize),
+        "tolfun": float(search.tolfun),
+        "infeasible_penalty": str(getattr(search, "infeasible_penalty", "flat")),
+    }
+
+
+def _budget_identity(cfg) -> dict:
+    search = cfg.search
+    attempts = getattr(search, "max_attempts", None)
+    return {
+        "budget": int(search.budget),
+        "budget_counts": str(getattr(search, "budget_counts", "new")),
+        "max_attempts": None if attempts is None else int(attempts),
+    }
 
 
 def _arm_identity(cfg) -> dict:
-    """The fields the A/B gate requires to match for a fair matched pair."""
-    return {
-        "brief": _brief_identity(cfg),
-        "family": cfg.family,
+    """Everything that must match for a fair matched pair (bounds are the treatment axis).
+
+    Deliberately excludes ``search.seed``: that is the seed-variance axis the pair classifier
+    checks separately. The brief enters as CONTENT, not as a name or a path. When there is no
+    brief the config's own target/weights ARE the scoring identity and are carried explicitly.
+    """
+    content, _reason = _brief_content(cfg)
+    identity = {
+        "brief_content": content,
         "objective_version": int(getattr(cfg, "objective_version", 1)),
-        "budget": int(cfg.search.budget),
-        "backend": str(cfg.solve.backend),
+        "family": str(cfg.family),
+        "generator": _generator_identity(cfg),
+        "source": _physical_source_identity(cfg),
+        "solver": _solver_identity(cfg),
+        "start": _start_identity(cfg),
+        "optimizer": _optimizer_identity(cfg),
+        "budget": _budget_identity(cfg),
+        **_seed_design_identity(cfg),
     }
+    if getattr(cfg, "brief", None) is None:
+        identity["target"] = cfg.target_raw
+        identity["weights"] = cfg.weights
+    return identity
+
+
+def _flatten_identity(value, prefix: str = "") -> dict:
+    """Nested identity -> {dotted.field: leaf}; nested lists stay leaves."""
+    out: dict = {}
+    if isinstance(value, dict):
+        for key in sorted(value):
+            label = f"{prefix}.{key}" if prefix else str(key)
+            out.update(_flatten_identity(value[key], label))
+        return out
+    out[prefix] = value
+    return out
+
+
+def _identity_unmatched(mine: dict, theirs: dict) -> dict:
+    """Dotted field -> [self value, other value] for every field that differs."""
+    a, b = _flatten_identity(mine), _flatten_identity(theirs)
+    return {key: [a.get(key), b.get(key)] for key in sorted(set(a) | set(b))
+            if a.get(key) != b.get(key)}
+
+
+def _identity_value_text(value) -> str:
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, sort_keys=True, default=str)
+    return repr(value)
+
+
+def _describe_unmatched(unmatched: dict, limit: int = 8) -> str:
+    items = list(unmatched.items())
+    parts = [f"{key}: {_identity_value_text(a)} != {_identity_value_text(b)}"
+             for key, (a, b) in items[:limit]]
+    if len(items) > limit:
+        parts.append(f"+{len(items) - limit} more")
+    return "; ".join(parts)
 
 
 def _changed_bound_keys(cfg, other) -> list[str]:
@@ -350,12 +640,18 @@ def _finding(severity: str, code: str, message: str, config_path: str) -> dict:
 
 
 def _new_report(cfg, path: str) -> dict:
+    content, content_reason = _brief_content(cfg)
     return {
         "path": path,
         "name": cfg.name,
         "family": cfg.family,
         "generator": None if not getattr(cfg, "generator", None)
         else (cfg.generator or {}).get("name"),
+        "brief": {"name": _brief_name(cfg), "content_hash": content,
+                  "reason": content_reason},
+        "job_kind": None,
+        "job_kind_reason": None,
+        "free_search_keys": None,
         "searched_keys": [],
         "seed_outside_box": [],
         "seed_key_missing": [],
@@ -369,6 +665,68 @@ def _new_report(cfg, path: str) -> dict:
         "ab": None,
         "findings": [],
     }
+
+
+# ------------------------------------------------------------------ job kind (single vs search)
+
+
+def _declared_search_intent(cfg) -> list[str]:
+    """Keys that only make sense for a SEARCH, on a config production refuses as zero-dim.
+
+    ``budget_counts`` / ``max_attempts`` / ``infeasible_penalty`` are deliberately absent:
+    every legitimate single-design control config carries the same budget policy block.
+    """
+    search = cfg.search
+    reasons: list[str] = []
+    if int(search.budget) > 1:
+        reasons.append(f"search.budget {int(search.budget)} > 1")
+    if getattr(search, "restarts", None):
+        reasons.append("search.restarts configured")
+    if getattr(search, "qd", None):
+        reasons.append("search.qd configured")
+    if getattr(search, "surrogate", None):
+        reasons.append("search.surrogate configured")
+    if getattr(search, "warm_start", None):
+        reasons.append("search.warm_start configured")
+    if int(getattr(search, "pipeline_prefetch", 0) or 0) > 0:
+        reasons.append("search.pipeline_prefetch > 0")
+    return reasons
+
+
+def _check_job_kind(cfg, path: str, report: dict) -> None:
+    """Single design vs optimization, from the production, links-aware dimension count.
+
+    WHY: a fully pinned config is a legitimate ``hornlab-search run`` task, but
+    ``hornlab-search search`` refuses it before any solve (pycma is asked to start from
+    ``x0=[]``). The gate must say which route the config belongs to, and a zero-dimension
+    config that still asks for a search (budget > 1, restarts, ...) must fail, not slip
+    through as "a night with no warnings".
+    """
+    keys, reason = _free_search_keys(cfg)
+    report["free_search_keys"] = keys
+    if keys is None:
+        report["job_kind"] = None
+        report["job_kind_reason"] = reason
+        return
+    report["job_kind"] = "seed_baseline" if not keys else "optimization"
+    if keys:
+        return
+    report["findings"].append(_finding(
+        "INFO", "seed_baseline",
+        f"zero free dimensions after search.links (searched bounds minus links): this is a "
+        f"single design, not an optimization. Production route: `hornlab-search run --config "
+        f"{path} --mode screen` (finalist: --mode finalist); `hornlab-search search` REFUSES "
+        f"this config (zero dimensions, so CMA-ES would start from x0=[] and pycma crashes).",
+        path))
+    intent = _declared_search_intent(cfg)
+    if intent:
+        report["findings"].append(_finding(
+            "HARD", "single_design_search_budget",
+            f"zero free dimensions but the config declares a search intent "
+            f"({', '.join(intent)}); production `hornlab-search search` refuses a "
+            f"zero-dimension config before any solve (pycma x0=[]). Use `hornlab-search run "
+            f"--config {path} --mode screen` for one design, or free at least one dimension.",
+            path))
 
 
 # ------------------------------------------------------------------ checks
@@ -950,6 +1308,67 @@ def _added_regions(cfg, other, key: str, rows, path: str) -> list[dict]:
     return regions
 
 
+#: One warning code per non-matched pair kind (never suppress a legitimate unmatched warning).
+_AB_WARN_CODES = {
+    "seed_baseline": "ab_seed_baseline",
+    "seed_variance_replication": "ab_seed_variance",
+    "cross_family_benchmark": "ab_cross_family",
+    "cross_brief_diagnostic": "ab_cross_brief",
+    "unmatched": "ab_unmatched",
+}
+_AB_KIND_NOTES = {
+    "seed_baseline": ("one arm has zero free dimensions after search.links (a single design, "
+                      "not an optimization), so a J difference cannot be attributed to the "
+                      "changed bounds"),
+    "seed_variance_replication": ("identical task identity and searched bounds; only "
+                                  "search.seed differs (a seed-variance replication, not an "
+                                  "A/B treatment)"),
+    "cross_family_benchmark": ("generator identity differs (a cross-typology benchmark, not an "
+                               "A/B treatment); a J difference cannot be attributed to the "
+                               "changed bounds"),
+    "cross_brief_diagnostic": ("brief content differs (a cross-brief diagnostic); J is only "
+                               "comparable inside one brief content identity"),
+    "unmatched": ("arms are not a matched pair; a J difference cannot be attributed to the "
+                  "changed bounds"),
+}
+
+
+def _classify_pair(cfg, other, mine: dict, theirs: dict, unmatched: dict, changed: list[str],
+                   free_self, free_other) -> tuple[str, str]:
+    """(pair_kind, detail) in the fixed precedence the A/B gate documents.
+
+    ``seed_baseline`` first: a single design beside a search is never an A/B, whatever else
+    differs. Then the two legitimate same-identity designs (seed replication / matched A/B),
+    then the two named non-A/B comparisons, then an honest ``unmatched``.
+    """
+    if (free_self is not None and not free_self) or (free_other is not None and not free_other):
+        a = "unknown" if free_self is None else str(len(free_self))
+        b = "unknown" if free_other is None else str(len(free_other))
+        return "seed_baseline", f"free dimensions after search.links: self={a}, other={b}"
+    complete = free_self is not None and free_other is not None
+    seed_differs = int(cfg.search.seed) != int(other.search.seed)
+    if complete and mine == theirs and not changed and seed_differs:
+        return "seed_variance_replication", (
+            f"search.seed {int(cfg.search.seed)} != {int(other.search.seed)}")
+    if mine["generator"] != theirs["generator"]:
+        generator_diff = _identity_unmatched({"generator": mine["generator"]},
+                                             {"generator": theirs["generator"]})
+        return "cross_family_benchmark", _describe_unmatched(generator_diff)
+    if mine["brief_content"] != theirs["brief_content"]:
+        a, b = mine["brief_content"], theirs["brief_content"]
+        detail = (f"brief content {(str(a)[:12] if a else 'unavailable')} != "
+                  f"{(str(b)[:12] if b else 'unavailable')} "
+                  f"(names {_brief_name(cfg)!r} vs {_brief_name(other)!r})")
+        source_diff = _identity_unmatched({"source": mine["source"]},
+                                          {"source": theirs["source"]})
+        if source_diff:
+            detail += f"; physical source differs: {_describe_unmatched(source_diff)}"
+        return "cross_brief_diagnostic", detail
+    if complete and mine == theirs and int(cfg.search.budget) == int(other.search.budget):
+        return "matched_ab", ""
+    return "unmatched", _describe_unmatched(unmatched)
+
+
 def _check_ab(cfg, other, path: str, report: dict, space, from_runs, top_k: int) -> None:
     """Check 7: is this a matched A/B arm, and do the changed knobs actually move?
 
@@ -966,28 +1385,34 @@ def _check_ab(cfg, other, path: str, report: dict, space, from_runs, top_k: int)
     changed = _changed_bound_keys(cfg, other)
     mine = _arm_identity(cfg)
     theirs = _arm_identity(other)
-    unmatched = {
-        field: [mine[field], theirs[field]]
-        for field in mine
-        if mine[field] != theirs[field]
-    }
+    unmatched = _identity_unmatched(mine, theirs)
+    free_self = report.get("free_search_keys")
+    free_other, free_other_reason = _free_search_keys(other)
+    other_kind = (None if free_other is None
+                  else ("seed_baseline" if not free_other else "optimization"))
+    kind, detail = _classify_pair(cfg, other, mine, theirs, unmatched, changed,
+                                  free_self, free_other)
     info = {
         "other": str(getattr(other, "_preflight_path", "(other)")),
+        "pair_kind": kind,
+        "job_kind": [report.get("job_kind"), other_kind],
+        "free_dimensions": [None if free_self is None else len(free_self),
+                            None if free_other is None else len(free_other)],
+        "other_free_dimensions_reason": free_other_reason,
         "changed_keys": changed,
         "unmatched": unmatched,
+        "identity": {"self": mine, "other": theirs},
         "inactive_keys": {},
         "added_regions": {},
         "binding_keys": {},
         "all_changed_inactive": None,
     }
     report["ab"] = info
-    if unmatched:
-        detail = ", ".join(f"{k}: {v[0]!r} != {v[1]!r}" for k, v in unmatched.items())
-        report["findings"].append(_finding(
-            "WARN", "ab_unmatched",
-            f"arms are not a matched pair ({detail}); a J difference cannot be attributed "
-            f"to the changed bounds",
-            path))
+    if kind != "matched_ab":
+        message = _AB_KIND_NOTES[kind]
+        if detail:
+            message = f"{message}; {detail}"
+        report["findings"].append(_finding("WARN", _AB_WARN_CODES[kind], message, path))
     if not changed:
         return
     if not from_runs or space is None:
@@ -1156,6 +1581,7 @@ def _check_directivity(cfg, path: str, report: dict) -> None:
 def _analyze(cfg, path: str, args, other, prior_bests) -> dict:
     report = _new_report(cfg, path)
     report["searched_keys"] = sorted(_searched_bounds(cfg))
+    _check_job_kind(cfg, path, report)
     _check_seed(cfg, path, report)
     _check_directivity(cfg, path, report)
     try:
@@ -1173,7 +1599,11 @@ def _analyze(cfg, path: str, args, other, prior_bests) -> dict:
     _sample(cfg, path, report, space, args.samples, args.seed, args.geometry_only)
     sampling = report.get("sampling") or {}
     refusal_fraction = sampling.get("refusal_fraction")
-    dims = len(space.keys()) if space is not None else 0
+    # Dimensions for the expected-hits estimate are the LINKS-AWARE CMA vector size, not the
+    # raw searched-bound count (a linked-away knob is not a dimension the optimizer samples).
+    free_keys = report.get("free_search_keys")
+    dims = (len(free_keys) if free_keys is not None
+            else (len(space.keys()) if space is not None else 0))
     _check_sigma(cfg, path, report, record, dims, refusal_fraction,
                  args.min_expected_hits)
     _check_graded(cfg, path, report)
@@ -1207,6 +1637,23 @@ def _table(report: dict) -> list[str]:
     if report.get("generator"):
         family += f" (generator: {report['generator']})"
     row("family", family)
+    free_keys = report.get("free_search_keys")
+    if report.get("job_kind"):
+        job = report["job_kind"]
+        if free_keys is not None:
+            job += f" ({len(free_keys)} free dimension(s) after search.links)"
+    else:
+        job = f"unknown ({report.get('job_kind_reason') or 'dimension count unavailable'})"
+    row("job", job)
+    brief_info = report.get("brief") or {}
+    content = brief_info.get("content_hash")
+    if content:
+        row("brief", f"{brief_info.get('name') or '(unnamed)'}; content {content[:12]}...")
+    elif brief_info.get("name"):
+        reason = brief_info.get("reason") or "content unavailable"
+        row("brief", f"{brief_info['name']}; {reason}")
+    else:
+        row("brief", "none (target/weights come from the config)")
     row("searched keys", ", ".join(report["searched_keys"]) or "(none)")
     outside = report.get("seed_outside_box") or []
     row("seed in box", "NO - " + "; ".join(
@@ -1260,7 +1707,13 @@ def _table(report: dict) -> list[str]:
                               f"invalid_envelope {graded.get('invalid_envelope')}")
     if ab:
         changed = ", ".join(ab.get("changed_keys") or []) or "none"
-        row(f"A/B vs {ab.get('other')}", f"changed searched bound keys: {changed}")
+        dims = ab.get("free_dimensions") or [None, None]
+        row(f"A/B vs {ab.get('other')}",
+            f"pair_kind: {ab.get('pair_kind')}; "
+            f"free dimensions self/other: "
+            f"{'unknown' if dims[0] is None else dims[0]}/"
+            f"{'unknown' if dims[1] is None else dims[1]}; "
+            f"changed searched bound keys: {changed}")
         if ab.get("all_changed_inactive"):
             row("A/B activity", "WARN: every changed key is pinned/inactive in the prior top-k")
         binding = ab.get("binding_keys") or {}
@@ -1282,10 +1735,18 @@ def _table(report: dict) -> list[str]:
     return lines
 
 
-def _render_markdown(reports: list[dict], strict: bool) -> str:
+def _render_markdown(reports: list[dict], strict: bool,
+                     failures: list[dict] | None = None) -> str:
+    failures = list(failures or [])
     lines: list[str] = ["# hornlab-search preflight", ""]
     for report in reports:
         lines.extend(_table(report))
+        lines.append("")
+    if failures:
+        lines.append("### load failures")
+        lines.append("")
+        for failure in failures:
+            lines.append(f"- FAILED `{failure['path']}`: {failure['error']}")
         lines.append("")
     lines.append("### WARN / HARD")
     lines.append("")
@@ -1308,7 +1769,14 @@ def _render_markdown(reports: list[dict], strict: bool) -> str:
     lines.append("")
     hards = [f for f in findings if f["severity"] == "HARD"]
     warns = [f for f in findings if f["severity"] == "WARN"]
-    if hards:
+    if failures:
+        detail = [f"{len(failures)} artifact(s) failed to load"]
+        if hards:
+            detail.append(f"{len(hards)} HARD finding(s)")
+        if warns:
+            detail.append(f"{len(warns)} warning(s)")
+        lines.append(f"Result: exit 2 - {'; '.join(detail)}. Do not spend a night.")
+    elif hards:
         lines.append(f"Result: HARD ({len(hards)} hard fault(s)) - do not spend a night.")
     elif warns and strict:
         lines.append(f"Result: WARN ({len(warns)} warning(s)) and --strict - refusing.")
@@ -1325,9 +1793,13 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="search_preflight.py",
         description="Pre-flight gate for a hornlab-search run: seed, history, sigma, "
-                    "refusals and A/B matching.")
+                    "refusals, job kind and A/B matching. A CONFIG argument may be a "
+                    "shell-style glob (*, ?, []) when the literal path does not exist; every "
+                    "requested artifact is reported and a load failure exits 2.")
     parser.add_argument("configs", nargs="+", metavar="CONFIG",
-                        help="one or more config YAMLs")
+                        help="one or more config YAMLs; shell-style globs (*, ?, []) are "
+                             "expanded internally (sorted, argument order preserved) when the "
+                             "literal path does not exist")
     parser.add_argument("--brief", metavar="PATH", default=None,
                         help="brief to apply (same as load_config --brief)")
     parser.add_argument("--from-runs", nargs="+", default=None, metavar="RUN_DIR",
@@ -1337,7 +1809,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--geometry-only", action="store_true",
                         help="sample only the generated-design _generator_error (no gmsh)")
     parser.add_argument("--ab", metavar="OTHER_CONFIG", default=None,
-                        help="compare every CONFIG with this other arm")
+                        help="compare every CONFIG with this other arm (one config path)")
     parser.add_argument("--top-k", type=int, default=10, metavar="K",
                         help="prior top-k rows for spread/activity (default 10)")
     parser.add_argument("--min-expected-hits", type=float, default=3.0, metavar="H",
@@ -1345,10 +1817,30 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=int, default=0, metavar="S",
                         help="deterministic sampling RNG seed (default 0)")
     parser.add_argument("--json", action="store_true",
-                        help="print one JSON object instead of markdown")
+                        help="print one JSON object instead of markdown; includes an "
+                             "'artifacts' entry per requested path (ok/failed) and "
+                             "'load_failures' with path + error")
     parser.add_argument("--strict", action="store_true",
                         help="exit 1 on warnings as well as hard faults")
     return parser
+
+
+def _expand_artifact(arg: str) -> list[str]:
+    """Expand one documented shell-style glob when its literal path does not exist.
+
+    A literal path is taken as given (even when it contains glob characters). Otherwise the
+    pattern is expanded relative to the current directory and SORTED, so a given argument
+    order stays reproducible. A pattern with no match is returned unchanged: it is then
+    reported as a load failure (path + error), never silently dropped.
+    """
+    try:
+        if Path(arg).exists():
+            return [arg]
+    except OSError:
+        return [arg]
+    if not glob.has_magic(arg):
+        return [arg]
+    return sorted(glob.glob(arg)) or [arg]
 
 
 def main(argv=None) -> int:
@@ -1361,42 +1853,64 @@ def main(argv=None) -> int:
     if args.min_expected_hits <= 0:
         parser.error("--min-expected-hits must be > 0")
 
-    configs = []
-    for path in args.configs:
-        try:
-            configs.append((path, load_config(path, brief=args.brief)))
-        except (ConfigError, OSError) as exc:
-            print(f"error: {path}: {exc}", file=sys.stderr)
-            return 2
+    configs: list[tuple[str, Any]] = []
+    artifacts: list[dict] = []
+    failures: list[dict] = []
+
+    def _record_failure(path: str, exc: BaseException) -> None:
+        message = f"{type(exc).__name__}: {exc}"
+        failures.append({"path": path, "error": message})
+        artifacts.append({"path": path, "status": "failed", "error": message})
+        _write_stream(sys.stderr, f"error: {path}: {exc}\n")
+
+    for pattern in args.configs:
+        for path in _expand_artifact(pattern):
+            try:
+                cfg = load_config(path, brief=args.brief)
+            except (ConfigError, OSError, yaml.YAMLError) as exc:
+                _record_failure(path, exc)
+                continue
+            configs.append((path, cfg))
+            artifacts.append({"path": path, "status": "ok", "error": None})
     other = None
     if args.ab:
-        try:
-            other = load_config(args.ab, brief=args.brief)
-            # A presentation-only attribute; Config is a dataclass and stays untouched.
-            setattr(other, "_preflight_path", args.ab)
-        except (ConfigError, OSError) as exc:
-            print(f"error: {args.ab}: {exc}", file=sys.stderr)
-            return 2
+        expanded = _expand_artifact(args.ab)
+        if len(expanded) != 1:
+            _record_failure(args.ab, ConfigError(
+                f"glob matched {len(expanded)} file(s); --ab needs exactly one config"))
+        else:
+            ab_path = expanded[0]
+            try:
+                other = load_config(ab_path, brief=args.brief)
+                # A presentation-only attribute; Config is a dataclass and stays untouched.
+                setattr(other, "_preflight_path", ab_path)
+                artifacts.append({"path": ab_path, "status": "ok", "error": None})
+            except (ConfigError, OSError, yaml.YAMLError) as exc:
+                _record_failure(ab_path, exc)
 
     prior_bests = _prior_bests(args.from_runs)
     reports = [_analyze(cfg, path, args, other, prior_bests) for path, cfg in configs]
     findings = [f for r in reports for f in r["findings"]]
     hards = [f for f in findings if f["severity"] == "HARD"]
     warns = [f for f in findings if f["severity"] == "WARN"]
-    exit_code = 1 if (hards or (warns and args.strict)) else 0
+    # A requested artifact that could not be loaded is exit 2 even beside HARD findings:
+    # the run was not fully analyzed, so the gate reports that instead of a finding-only code.
+    exit_code = 2 if failures else (1 if (hards or (warns and args.strict)) else 0)
 
     if args.json:
         payload = {
             "strict": bool(args.strict),
             "exit_code": exit_code,
+            "artifacts": artifacts,
+            "load_failures": failures,
             "configs": reports,
             "hards": hards,
             "warnings": warns,
             "infos": [f for f in findings if f["severity"] == "INFO"],
         }
-        print(json.dumps(payload, indent=2, default=str))
+        _write_stream(sys.stdout, json.dumps(payload, indent=2, default=str) + "\n")
     else:
-        print(_render_markdown(reports, args.strict), end="")
+        _write_stream(sys.stdout, _render_markdown(reports, args.strict, failures))
     return exit_code
 
 
