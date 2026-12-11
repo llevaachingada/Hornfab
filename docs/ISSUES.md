@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-11 - Scientific AI Rev 5.2/5.3: results and open owner decisions (research only)
+
+- DONE (research): representation, replay, PySR, TabPFN and geometry-mechanism evidence recorded in the [handoff](handoffs/HORNFAB_SCIENTIFIC_AI_REV53_2026-12-11.md); no production/GPU/queue edit; scratch paths are local provenance.
+- OPEN (owner): authorize the 10-candidate FAV008 C1 screen package and a GPU window (`scratch/scientific_ai_rev3_2026-12-10/08_rev53/D_package/PACKAGE_MANIFEST.json`). 10/10 preflight OK, ~15 min screen. Do not launch without the campaign orchestrator.
+- OPEN (research): the Crowe load form needs a third independent campaign root; the FAV008 H/V alignment term is unconfirmed out-of-fold; fd61 is a distribution shift, not a validation fold.
+- STOP: compact descriptor representation as a replacement for native knobs (MAE 1.07-3.22x worse); TabICL; Shinka; long PySR arms without an external wall cap.
+
 ## 2026-12-11 - Horn+woofer block staged after r2; record corrections
 
 - STAGED: `campaign_home_2026-12-11_system8` between r2 and r3 (controller 24536); 12 GPU solves + J1 tool check + J8 CPU readout; plan/gates in `docs/evidence/sys_block_2026-12-11/`. Owner-directed ~8 h block; research-grade only.

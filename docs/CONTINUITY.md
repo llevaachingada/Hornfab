@@ -1,5 +1,16 @@
 # CONTINUITY
 
+## 2026-12-11 (research join) - Scientific AI Rev 5.2/5.3: geometry discoveries, dispositions, ready package
+
+- **Status:** research-only scratch programme complete; no production module/config/queue/lock, no GPU solve, no sealed rep3 row. Scratch is git-ignored; the durable summary is [Scientific AI Rev 5.2/5.3 handoff](handoffs/HORNFAB_SCIENTIFIC_AI_REV53_2026-12-11.md). No production code was added, so CODE_MAP is unchanged; INDEX gets this one handoff line.
+- **Representation (decisive):** native generator knobs vs the frozen F1/F2/F3 ratios, same rows/folds: FAV008 H-RMS GP MAE 0.630 vs 1.962 (R2 0.881 vs -0.109); Crowe LOAD 0.0268 vs 0.1054 (0.939 vs 0.164). A compact 8-9 descriptor set loses 1.07-3.22x MAE and is not a literal shared vector.
+- **PySR on native knobs:** FAV008 leave-one-root-out structures put an interior `g_h_exit_frac` optimum at 0.3949/0.3941 (1-D quadratic check 0.380/0.403/0.424); fold equations test MAE 1.698/1.784 vs quadratic ridge 0.798/0.946. Crowe form `1.354/(g_n-g_s)^4 + 0.0476*(g_a_h+g_a_v) - 2.624`, per-fold refit R2 0.908/0.883, MAE 0.0372/0.0354; better than linear ridge (0.047/0.052), close to quadratic (0.028/0.021).
+- **Replay:** the pre-registered isotropic GP loses to random (+0.0848/+0.0854 deg simple regret; 34/68 flat steps); a healthy Matern/ARD GP gives -0.0923 deg / -0.0239 AUC (2/2/0, 4 paired units) - kernel health, not an information limit.
+- **TabPFN:** native knobs are a tie on FAV008 (0.4938 vs GP 0.4975 MAE) and a win on Crowe-X (0.0139 vs 0.0203) at ~0.19 s/row; offline only. Production GP is ARD Matern-5/2 with one MLL attempt; a bound-pinned flat fit would still pass finite-only gates - report-only diagnostics proposed, no rewrite.
+- **Dispositions:** FAV h_exit/h_entry optima CONTINUE; H/V alignment DEFER (unconfirmed); Crowe form CONTINUE (third root needed); descriptors STOP as replacement; C1 coupled transition CONTINUE; C2 body/termination hybrid DEFER (recipe ready); C3 area/aspect DEFER; TabICL/Shinka STOP.
+- **Ready package:** `scratch/scientific_ai_rev3_2026-12-10/08_rev53/D_package/` - 10 screen candidates (2 parents x 2x2 h_exit/v_entry + centre) + 2 archived controls; 10/10 dry-run preflight OK (5,295-5,552 dofs, cap 8,900). Not launched; owner authorization and GPU window required. 2-4 verify solves only if the screen shows a clear, consistent improvement.
+- **Holds:** D-package authorization/window, a third Crowe root, production GP diagnostics. No ranking or production adoption is proposed.
+
 ## 2026-12-11 (03:07 ET) - Owner-directed horn+woofer block staged and queued after r2
 
 - **Research first:** `docs/evidence/sys_block_2026-12-11/{PLAN.md, PREREGISTRATION.md}`. State: no admissible system winner (all crossover cases `admissible_rows: []`), ideal-piston woofer, no measured two-way, no real driver model. The block is research-grade system characterization and model prioritization, **not** speaker optimization or a build claim.

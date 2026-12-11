@@ -6,6 +6,8 @@
 
 [W400 close-out handoff (2026-12-11)](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md) - **NEXT-AGENT ENTRY POINT**: state, evidence, decisions and release holds for the W400/D-15 packet.
 
+[Scientific AI Rev 5.2/5.3 handoff (2026-12-11)](handoffs/HORNFAB_SCIENTIFIC_AI_REV53_2026-12-11.md) - **RESEARCH COMPLETE**: native-knob representation, PySR geometry discoveries, GP-health replay, TabPFN comparison and a preflighted 10-candidate FAV008 package; no production/GPU change.
+
 [D-15 / preflight ledger (2026-12-10)](evidence/closeout_2026-12-10/D15_AND_PREFLIGHT_LEDGER_2026-12-10.md) - brief content identity, preflight A/B hardening, command log and artifact hashes.
 
 [Home archive scoring review and implementation handoff](evidence/archive_rescore_audit_2026-12-08/SCORING_REVIEW.md#implementation-handoff) — measurement rules, replay checks, score history and calibration.
