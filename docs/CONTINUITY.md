@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-11 (13:45 ET) - HF speed two-lane research branch opened (docs + plan only)
+
+- **Status:** worktree `.claude/worktrees/hf-research`, branch `research/hf-speed-2026-12-11` from `c5160e14`. This commit carries the controlling two-lane plan, the HF18K acceleration plan, the broadband solver/search architecture dossier, the HF18K orchestrator handoff and the two lane orchestrator handoffs; no code, no GPU work, no queue or night changes.
+- **Plan:** Lane A (BEM HF audit, rough pass, HELIOS-style objective guards, BEAT speed bench) with A-1/A-2 writers; Lane B (HELIOS study + capped FDTD spike) with B-1. Science/thresholds unchanged from HF18K; the two-lane plan supersedes only sequencing/staffing.
+- **GPU:** live queue untouched; every future GPU command passes the canonical runs root and `HORNLAB_GPU_LOCK=refuse`. `research_runs/`, `.venv-fdtd/` and `third_party_readonly/` are ignored in the worktree.
+- **Next:** A0 environment proof, then A-1/A-2 dispatch; GPU windows wait for the owner (W-1).
+
 ## 2026-12-11 (03:07 ET) - Owner-directed horn+woofer block staged and queued after r2
 
 - **Research first:** `docs/evidence/sys_block_2026-12-11/{PLAN.md, PREREGISTRATION.md}`. State: no admissible system winner (all crossover cases `admissible_rows: []`), ideal-piston woofer, no measured two-way, no real driver model. The block is research-grade system characterization and model prioritization, **not** speaker optimization or a build claim.

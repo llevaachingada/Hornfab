@@ -1,5 +1,13 @@
 # ISSUES
 
+## 2026-12-11 - HF speed two-lane research branch opened
+
+- OPEN (owner, W-1): GPU windows ≈ 3 h (A7), ≈ 2 h (A10), ≈ 1 h (B4). This branch does not pause, reorder or edit the live queue/nights.
+- OPEN (owner, O-2/O-3): HF fitness rule and `home_w1_hf_v1` sanction — needed only before production use, not for this plan.
+- OPEN (owner, O-6/O-8): quadrature key / BEAT fork work — only after Gate G-S evidence.
+- STAGED (research): Lane A/B implementation on `research/hf-speed-2026-12-11` in `.claude/worktrees/hf-research`; canonical checkout unchanged. Lane B commit requests arrive via `docs/evidence/hf_speed_2026-12-11/laneB/COMMIT_REQUESTS.md`.
+- OPEN (integrator): before the first A7/A10 GPU job, confirm `gpulock._lock_path(<canonical runs>)` prints `runs/.gpu.lock`; the worktree's own `runs/` is never used.
+
 ## 2026-12-11 - Horn+woofer block staged after r2; record corrections
 
 - STAGED: `campaign_home_2026-12-11_system8` between r2 and r3 (controller 24536); 12 GPU solves + J1 tool check + J8 CPU readout; plan/gates in `docs/evidence/sys_block_2026-12-11/`. Owner-directed ~8 h block; research-grade only.

@@ -1,5 +1,12 @@
 # Docs index â€” topic catalog
 
+[HornFab HF speed two-lane plan (2026-12-11)](plan/HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md) - **CONTROLLING PLAN (research worktree)**: Lane A BEM HF audit/rough pass/guards/speed bench and Lane B HELIOS study + capped FDTD spike; thresholds from HF18K.
+[HornFab 18 kHz acceleration plan (2026-12-11)](plan/HORNFAB_HF18K_ACCELERATION_PLAN_2026-12-11.md) - **PLAN**: HF ladder on existing BEAT, EPW rules, gates G-V/G-B/G-C, rough-pass addendum §13.
+[Broadband solver and search architecture research (2026-12-11)](plan/HORNFAB_BROADBAND_SOLVER_AND_SEARCH_ARCHITECTURE_RESEARCH_2026-12-11.md) - research dossier behind the HF18K plan.
+[HF18K orchestrator handoff (2026-12-11)](handoffs/HORNFAB_HF18K_ORCHESTRATOR_HANDOFF_2026-12-11.md) - single-lane execution handoff; sequencing superseded by the two-lane plan.
+[HF speed Lane A orchestrator handoff (2026-12-11)](handoffs/HF_SPEED_LANE_A_ORCHESTRATOR_2026-12-11.md) - **RUNBOOK**: BEM HF audit, rough pass, guards, speed bench.
+[HF speed Lane B orchestrator handoff (2026-12-11)](handoffs/HF_SPEED_LANE_B_ORCHESTRATOR_2026-12-11.md) - **RUNBOOK**: HELIOS study and capped FDTD spike.
+
 [Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.
 
 [Successor manifest (2026-12-11)](evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md) - **STAGED, NOT LAUNCHED**: repaired P1-P4 continuation (`r2`/`r3`/`r4`), compensated caps, holds and admission receipts.
