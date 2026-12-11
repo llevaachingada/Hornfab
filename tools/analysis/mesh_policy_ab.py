@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -68,7 +69,14 @@ def _arm_name(factor: float, epw_mult: float) -> str:
     return f"rear{factor:g}_epw{epw_mult:g}"
 
 
-def run_arm(cfg, design: Design, factor: float, epw_mult: float, out_dir: Path) -> dict:
+def run_arm(cfg, design: Design, factor: float, epw_mult: float, out_dir: Path, *,
+            f_max_hz: float | None = None) -> dict:
+    """Build one mesh arm.  ``f_max_hz`` (default None) overrides ONLY the arm's MeshSpec top.
+
+    None keeps today's spec byte-identical (the mode grid's own top).  A positive value lets the
+    HF rough-pass workflow re-mesh the legacy ≤ 8 kHz band at its real top (WP-3/WP-R); it never
+    touches the solved frequency grid, solver or cache identity.
+    """
     mesh_cfg = replace(
         cfg.mesh,
         rear_res_factor=float(factor),
@@ -76,6 +84,11 @@ def run_arm(cfg, design: Design, factor: float, epw_mult: float, out_dir: Path) 
     )
     cfg_arm = replace(cfg, mesh=mesh_cfg)
     spec = mesh_spec("screen", cfg_arm)
+    if f_max_hz is not None:
+        value = float(f_max_hz)
+        if not (math.isfinite(value) and value > 0.0):
+            raise ValueError(f"--f-max-hz must be positive finite, got {f_max_hz!r}")
+        spec = replace(spec, f_max_hz=value)
     arm_dir = out_dir / _arm_name(factor, epw_mult)
     result = mesh_build.build_mesh(design, spec, cfg_arm, arm_dir, mode="screen")
     report = region_audit.build_report(arm_dir, epw=spec.epw, fmax=spec.f_max_hz,
@@ -159,6 +172,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", required=True, help="scratch output directory")
     ap.add_argument("--arms", default="1.0:1,1.5:1,2.0:1,1.5:1.5",
                     help="comma list FACTOR:EPW_MULTIPLIER (default M0..M3)")
+    ap.add_argument("--f-max-hz", type=float, default=None,
+                    help="override the arm MeshSpec.f_max_hz (default: the mode grid top, "
+                         "byte-identical to today)")
     args = ap.parse_args(argv)
 
     run = Path(args.run).resolve()
@@ -171,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
     for factor, epw_mult in _parse_arms(args.arms):
         print(f"building {run.name}/{args.design} arm {_arm_name(factor, epw_mult)} ...",
               flush=True)
-        arm = run_arm(cfg, design, factor, epw_mult, out_dir)
+        arm = run_arm(cfg, design, factor, epw_mult, out_dir, f_max_hz=args.f_max_hz)
         arms.append(arm)
         print(f"  {arm['n_triangles']} triangles, {arm['n_vertices']} vertices, "
               f"{arm['mesh_seconds']:.2f} s", flush=True)

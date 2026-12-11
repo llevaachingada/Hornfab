@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-11 (14:50 ET) - HF speed A3/A4/A5 delivered: band solver, audit CLI, f-max flag, quadrature bench
+
+- **Status:** `research/hf-speed-2026-12-11`; new `hornlab_search/search/hf_extension.py`, `tools/hf/hf_band_audit.py`, `tools/bench/beat_quadrature_bench.py`; `--f-max-hz` added to `tools/analysis/mesh_policy_ab.py`/`mesh_acoustic_ab.py` (default None = byte-identical). Focused validation **72 passed, 0 skipped** (A-2 slice); combined A0+A1+A2 slice **163 passed, 1 skipped** (the pre-existing worktree local-`runs/` gate). No GPU solve.
+- **Band specs:** per-band `MeshSpec` cap = `max(run cap, HF_BAND_DOF_MAX 23,000-derived)`; band builds use `mode=None` so the inferred cap is the band ceiling, not the run's screen cap. Seam B@12699.21 on the band-B mesh; legacy band read, never re-solved; typed statuses; canonical cache/lock; archive `config_path`/`brief_path` cohort exceptions.
+- **Next:** A6 E0 table (CPU) with the fixed CLI; then A7 GPU window 1 when the owner opens it.
+
 ## 2026-12-11 (14:20 ET) - HF speed A2/A1 delivered: profiles, hf_report, objective guards
 
 - **Status:** `research/hf-speed-2026-12-11`; new `hornlab_search/search/hf_profiles.py`, `hornlab_search/metrics/hf_report.py`, `tools/hf/objective_guards.py` + their tests. Focused validation **80 passed, 1 skipped** (JUnit 81 tests, 0 failures; the skip is the pre-existing local-`runs/` gate in `tests/test_home_fitness_support.py:381`, absent in the worktree, not weakened). No GPU/solve/mesh.

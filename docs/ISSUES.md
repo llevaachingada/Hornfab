@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-11 - HF speed A3/A4/A5 delivered; E0 applied
+
+- DONE (A3): `hf_extension.py` + `hf_band_audit.py` (ext/audit/rough_full, EPW ladder, dry-run mesh/DOF/mesh-fidelity, canonical cache/lock, typed statuses, archive `config_path`/`brief_path`).
+- DONE (A4): `--f-max-hz` on `mesh_policy_ab.py`/`mesh_acoustic_ab.py`, default byte-identical.
+- DONE (A5): `tools/bench/beat_quadrature_bench.py`; far-pair entry error is an explicitly labelled aggregate proxy because the installed BEAT API exposes no assembled matrix entries (S3 per-entry bar needs a fork/API or owner acceptance).
+- OPEN (A6, CPU in progress): cohort + E0 table with the fixed CLI.
+- OPEN (A7, owner W-1): ≈3 GPU-h window; every job canonical runs root + `HORNLAB_GPU_LOCK=refuse`; no night/queue change.
+- OPEN (A8): bempp cross-solve after A7 resolves `EPW_A/B/REF`; free RAM ≥ 16 GiB, quiet machine, not during Lane B B3.
+
 ## 2026-12-11 - HF speed A2/A1 delivered; A-2 in progress
 
 - DONE (A2): `hf_profiles.py` (ext/audit/rough drafts, pinned off-grid points, content ids) and `metrics/hf_report.py` (`hf_report_v1`, reuses the existing W1 kernel, typed statuses); pinned by tests.

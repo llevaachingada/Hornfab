@@ -158,6 +158,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--timeout-s", type=float, default=3600.0)
     ap.add_argument("--julia-threads", type=int, default=4,
                     help="CPU-lane Julia threads (leave cores for the GPU lane)")
+    ap.add_argument("--f-max-hz", type=float, default=None,
+                    help="override every arm's MeshSpec.f_max_hz (default: the mode grid top, "
+                         "byte-identical to today; WP-R uses this for the ≤ 8 kHz rough re-mesh)")
     args = ap.parse_args(argv)
 
     run = Path(args.run).resolve()
@@ -174,7 +177,8 @@ def main(argv: list[str] | None = None) -> int:
     for factor, epw_mult in policy._parse_arms(args.arms):
         name = policy._arm_name(factor, epw_mult)
         print(f"=== arm {name}: mesh", flush=True)
-        arm = policy.run_arm(cfg0, design, factor, epw_mult, out_dir / "mesh")
+        arm = policy.run_arm(cfg0, design, factor, epw_mult, out_dir / "mesh",
+                             f_max_hz=args.f_max_hz)
         cfg = load_config(run / "config.yaml", backend=args.backend, brief=args.brief)
         solve_raw = cfg.raw.setdefault("solve", {})
         if args.screen_grid_profile:
