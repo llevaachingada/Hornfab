@@ -1,6 +1,7 @@
 # Docs index â€” topic catalog
 
 [HF speed A0 environment proof (2026-12-11)](evidence/hf_speed_2026-12-11/laneA/A0_ENV.md) - worktree import guard, canonical runs/cache roots, canonical GPU lock and dry provenance bytes.
+[HELIOS senior study (2026-12-11)](research/HELIOS_SENIOR_STUDY_2026-12-11.md) - B0 read-only dissection of the licence-free clone; nothing executed or copied, ideas-only input to the FDTD spike.
 [HF speed A1 objective guards (2026-12-11)](evidence/hf_speed_2026-12-11/laneA/GUARDS.md) - dominant-term, scored-regression and held-out-drift audit over 180 canonical runs since 2026-12-09.
 [HornFab HF speed two-lane plan (2026-12-11)](plan/HORNFAB_HF_SPEED_TWO_LANE_PLAN_2026-12-11.md) - **CONTROLLING PLAN (research worktree)**: Lane A BEM HF audit/rough pass/guards/speed bench and Lane B HELIOS study + capped FDTD spike; thresholds from HF18K.
 [HornFab 18 kHz acceleration plan (2026-12-11)](plan/HORNFAB_HF18K_ACCELERATION_PLAN_2026-12-11.md) - **PLAN**: HF ladder on existing BEAT, EPW rules, gates G-V/G-B/G-C, rough-pass addendum §13.

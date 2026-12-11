@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-11 - Lane B B0 committed
+
+- DONE (B0): HELIOS senior study (843 lines), read-only; nothing executed, no code copied; licence null recorded. Commit-request ledger updated.
+- OPEN (Lane B): B1 isolated `.venv-fdtd`, B2 adapters, then F-0 CPU proof.
+- OPEN (Lane A): A6 E0 evidence commit; A7 waits for the owner GPU window (W-1).
+
 ## 2026-12-11 - HF speed A3/A4/A5 delivered; E0 applied
 
 - DONE (A3): `hf_extension.py` + `hf_band_audit.py` (ext/audit/rough_full, EPW ladder, dry-run mesh/DOF/mesh-fidelity, canonical cache/lock, typed statuses, archive `config_path`/`brief_path`).

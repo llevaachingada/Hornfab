@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-11 (14:55 ET) - Lane B B0: HELIOS senior study committed
+
+- **Status:** `docs/research/HELIOS_SENIOR_STUDY_2026-12-11.md` (843 lines) on `research/hf-speed-2026-12-11`; read-only dissection of the licence-free clone at `3aff1b0c…`, nothing executed and no code/formula copied. Docs-only; no executable test applies (Lane B's listed check reproduced: 843 lines; the path was untracked before this commit).
+- **Ownership:** Lane B file, committed by the Lane A parent integrator at Lane B's request; `docs/evidence/hf_speed_2026-12-11/laneB/COMMIT_REQUESTS.md` is marked DONE.
+- **Next:** Lane B B1 environment / B2 adapters; Lane A A6 E0 evidence and A7 per its lane.
+
 ## 2026-12-11 (14:50 ET) - HF speed A3/A4/A5 delivered: band solver, audit CLI, f-max flag, quadrature bench
 
 - **Status:** `research/hf-speed-2026-12-11`; new `hornlab_search/search/hf_extension.py`, `tools/hf/hf_band_audit.py`, `tools/bench/beat_quadrature_bench.py`; `--f-max-hz` added to `tools/analysis/mesh_policy_ab.py`/`mesh_acoustic_ab.py` (default None = byte-identical). Focused validation **72 passed, 0 skipped** (A-2 slice); combined A0+A1+A2 slice **163 passed, 1 skipped** (the pre-existing worktree local-`runs/` gate). No GPU solve.
