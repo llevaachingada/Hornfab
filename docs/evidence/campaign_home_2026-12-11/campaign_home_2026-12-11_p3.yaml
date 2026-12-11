@@ -76,6 +76,24 @@ jobs:
   - '2'
   timeout_s: 2400
   env: *id001
+- id: v2a_fit
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/v2a_fit.yaml
+  budget: 80
+  mode: screen
+  timeout_s: 6000
+  env: *id001
+- id: verify_v2a_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - v2a_fit
+  - --top
+  - '2'
+  timeout_s: 2400
+  env: *id001
 - id: hyb_ba_fit
   kind: search
   config: examples/typologies/campaign_home_2026-12-11/hyb_ba_fit.yaml

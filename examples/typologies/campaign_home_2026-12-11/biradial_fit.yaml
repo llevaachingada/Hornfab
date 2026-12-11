@@ -1,5 +1,7 @@
 name: biradial_fit
 family: FREEFORM
+description: Compact patent biradial (c>=0 coupled bounds) sub-400 lineage; upgraded
+  scorer.
 brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
 generator:
   name: typology
@@ -12,11 +14,11 @@ generator:
   mouth: superellipse
   seed_policy: explicit
 seed_params:
-  L_mm: 255.0
-  h_a_deg: 36.0
-  v_a_deg: 22.5
-  h_rm_mm: 280.0
-  v_rm_mm: 175.0
+  L_mm: 175.0
+  h_a_deg: 35.0
+  v_a_deg: 22.0
+  h_rm_mm: 182.0
+  v_rm_mm: 155.0
   h_n: 5.0
   v_n: 5.0
   h_throat_blend_mm: 25.0
@@ -24,20 +26,20 @@ seed_params:
   mouth_exponent: 3.0
 bounds:
   L_mm:
-    lo: 220.0
-    hi: 320.0
+    lo: 140.0
+    hi: 200.0
   h_a_deg:
-    lo: 32.0
-    hi: 37.0
+    lo: 30.0
+    hi: 38.0
   v_a_deg:
     lo: 18.0
-    hi: 24.0
+    hi: 28.0
   h_rm_mm:
-    lo: 260.0
-    hi: 292.0
+    lo: 175.0
+    hi: 190.0
   v_rm_mm:
-    lo: 162.0
-    hi: 230.0
+    lo: 130.0
+    hi: 180.0
   h_n:
     lo: 3.0
     hi: 7.0
@@ -68,18 +70,20 @@ solve:
   distance_m: 10.0
   angle_count: 73
   balloon: true
-  balloon_points_screen: 512
-  balloon_points_verify: 1024
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
   gmres_tol: 1.0e-05
   timeout_s: 900
   cuda_fused: true
 search:
   algorithm: cma
-  sigma0: 0.2
+  sigma0: 0.15
   seed: 912251
-  budget: 96
+  budget: 100
   popsize: null
-  tolfun: 0.001
-  infeasible_penalty: graded
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  budget_counts: valid
+  max_attempts: 300
+  error_policy: retry_same_then_stop
   fitness: home_w1_v1
-description: Patent-law biradial lineage, upgraded scorer (refusals resampled strictly).

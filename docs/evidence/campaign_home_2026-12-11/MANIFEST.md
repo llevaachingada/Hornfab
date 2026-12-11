@@ -12,7 +12,7 @@ pilot, which keeps the handoff's embedded W400 study brief (single solves, judge
 |---|---|---|---|
 | `campaign_home_2026-12-11_p1` | ~14 h | disk gate; **G-S4** one-solve scorer end-to-end + gate; verify the 10 best sub-420 screen designs (none verified before); **G-S5** matched pilot: `n420_d5f6_fit` vs `n420_d5f6_v11` (same start/knobs/seed, 80 valid each); 12 native Crowe-neck screens (A395/B395, r14 = deliberate area-dip diagnostics); `n400_748a_fit` (width 350-400) and `n420_2964_fit` (second basin), 80 valid each; W1 readout | disk |
 | `campaign_home_2026-12-11_p2` | ~18 h | chunk 2 of all four narrow arms to 160 valid (resume, same run dir); verify top 3 each; **TuRBO** follow-on from the narrow CMA rows (self-holds unless >=100 rows and >=0.5 deg gain); **CMA-ME** 8x8 H/V beamwidth map on the sub-420 space, 150 evals; readout | disk + P1 arms usable |
-| `campaign_home_2026-12-11_p3` | ~18 h | 500-class hybrids `hyb_ab_fit`, `hyb_ba_fit` (150 each); **Crowe-X** (benchmark config) 120; **patent biradial** 120; verify each; **horn+woofer**: W1 leaders `04d3561b8b20` (479 mm) and `d5f665f17c37` (415 mm) staged and solved in 10- and 12-inch cabinets (fixed-pose controls, not WP7a placement); readout | disk |
+| `campaign_home_2026-12-11_p3` | ~20 h | 500-class hybrids `hyb_ab_fit`, `hyb_ba_fit` (150 each); compact sub-400 lineages from the geometry review: **Crowe-X** (osse_rollback, ~346 mm seed) 120, **patent biradial** (portrait, c>=0 coupled bounds, ~364 mm) 120, **Crowe V2A** (4 keys, ~375 mm) 80; verify each; **horn+woofer**: W1 leaders `04d3561b8b20` (479 mm) and `d5f665f17c37` (415 mm) staged and solved in 10- and 12-inch cabinets (fixed-pose controls, not WP7a placement); readout | disk |
 | `campaign_home_2026-12-11_p4` | ~13 h | only if a narrow arm beat its seed by >= 0.10 deg W1 (frozen): chunk 3 to 260 valid; TuRBO round 2; final verify; readout | disk + `any_improved` |
 
 Narrow arms (sub-420 / sub-400, owner priority, about half the search time): `n420_d5f6_*` from
@@ -38,6 +38,14 @@ width within 1 mm); 11 free knobs (k, q, H/V apex radii added to the 7 already s
    (resample_strict is CMA-only). Neither is a default; compare against CMA at equal valid budget.
 8. HF (4-16 kHz) and source-alpha brackets are **not** staged: their mechanics review was stopped.
    Add them after this campaign, or splice them into P3 once a config is confirmed.
+
+## Geometry review (verified claims, `scratch/closeout_queue_2026-12-10/geometry/GEOMETRY_REVIEW_2026-12-10.md`)
+
+Verified: biradial needs c >= 0 (L <= ~237 mm at 36 deg, <= ~191 mm at 42 deg for a 190 mm mouth radius), so its
+bounds are coupled; V2A has exactly 4 searchable keys; osse_rollback wrap cap 200 deg; canonical_record_v2 cannot
+search the probe's window coordinates. Refuted: native OSSE s1/s2 are not searchable in the staged ATH configs
+(no ATH search arm). All 30 handoff configs mesh; none exceeds 400 mm. W400 brief recorded at
+`examples/briefs/home_w400_2026-12-11/` (not used by this campaign: width bounds contain size).
 
 ## Checks run (receipts in this folder)
 

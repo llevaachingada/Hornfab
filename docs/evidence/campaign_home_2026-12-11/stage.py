@@ -193,12 +193,12 @@ def stage_later(p1: str) -> None:
                          desc="500-class hybrid (04d3 + apex radii) on the upgraded scorer.")
     hyb_ba = generic_arm(ROOT / "examples/typologies/home_refill_2026-12-11/hyb_ba.yaml", "hyb_ba_fit", seed=912232,
                          desc="500-class hybrid (cd7f + k/q) on the upgraded scorer.")
-    crowe = generic_arm(ROOT / "runs/optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep1_cma/config.yaml",
-                        "crowe_x_fit", seed=912241,
-                        desc="Crowe-X (osse_rollback, FAV-001 lineage) from the matched-benchmark config, upgraded scorer.")
-    birad = generic_arm(ROOT / "examples/typologies/home_landscape_2026-11-15/hl__biradial_es_style_v7.yaml",
-                        "biradial_fit", seed=912251,
-                        desc="Patent-law biradial lineage, upgraded scorer (refusals resampled strictly).")
+    crowe = generic_arm(ROOT / "scratch/closeout_queue_2026-12-10/geometry/configs/crowe_x_compact_w400_cma.yaml", "crowe_x_fit", seed=912241,
+                        desc="Compact Crowe-X (osse_rollback) sub-400 lineage from the geometry review; upgraded scorer.")
+    birad = generic_arm(ROOT / "scratch/closeout_queue_2026-12-10/geometry/configs/biradial_compact_portrait_w400_cma.yaml", "biradial_fit", seed=912251,
+                        desc="Compact patent biradial (c>=0 coupled bounds) sub-400 lineage; upgraded scorer.")
+    v2a = generic_arm(ROOT / "scratch/closeout_queue_2026-12-10/geometry/configs/crowe_v2a_compact_w400_cma.yaml", "v2a_fit", seed=912261,
+                      desc="Compact Crowe V2A area/aspect (4 keys) sub-400 research lineage; upgraded scorer.")
     jobs2 = [
         gate("g_p2_disk", "disk", p2, "20"),
         gate("g_p2_req", "requires", p2, p1, "n420_d5f6_fit_c1", "n420_d5f6_v11_c1"),
@@ -231,6 +231,8 @@ def stage_later(p1: str) -> None:
         job_cmd("verify_crowe_x_fit", [PY, PROMOTE, "--config-name", "crowe_x_fit", "--top", "2"], 2400),
         job_search("biradial_fit", birad, 120, 9000),
         job_cmd("verify_biradial_fit", [PY, PROMOTE, "--config-name", "biradial_fit", "--top", "2"], 2400),
+        job_search("v2a_fit", v2a, 80, 6000),
+        job_cmd("verify_v2a_fit", [PY, PROMOTE, "--config-name", "v2a_fit", "--top", "2"], 2400),
         job_search("hyb_ba_fit", hyb_ba, 150, 10800),
         job_cmd("verify_hyb_ba_fit", [PY, PROMOTE, "--config-name", "hyb_ba_fit", "--top", "3"], 2400),
         *inst_jobs,
