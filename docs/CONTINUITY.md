@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-11 (03:07 ET) - Owner-directed horn+woofer block staged and queued after r2
+
+- **Research first:** `docs/evidence/sys_block_2026-12-11/{PLAN.md, PREREGISTRATION.md}`. State: no admissible system winner (all crossover cases `admissible_rows: []`), ideal-piston woofer, no measured two-way, no real driver model. The block is research-grade system characterization and model prioritization, **not** speaker optimization or a build claim.
+- **Adapters:** `library_leaders.py` (leader -> library case, EPW=8, frozen J6 poses, identity/ambiguity refusals, `--run-name`) and `library_overlay.py` (one accel->velocity conversion, raw DSP sum, `sin(theta)` balloon weights, J8 `readout`). 28 block tests + 148 existing system tests pass; no GPU.
+- **Free matched 10/12 diagnostic (CPU, pre-registered):** 22 EPW=6 cases, 132 width rows, 44 E_level rows, 44 raw sums, 0 refusals. Every row `fixed_pose_control`, `absolute_spl=false`, D-20 diagnostic only; 900 Hz H cone width 10in 107.7-138.5 deg vs 12in 99.8-124.4 deg. No winner.
+- **Queue:** controller swapped 35932 -> 24536 at 03:07 ET (controller-only stop; r2 runner 3700 preserved), order `r2 -> system8 -> r3 -> r4`; `system8` dry-run exit 0. The four installed fixed-pose leader cases moved from r3 into system8 J2 (no duplicate spend). J3 deferred (horn-identity confound); J5 runs pinned exactly. Live r2 unchanged.
+
 ## 2026-12-11 (02:36 ET) - Successor r2 LIVE (owner-authorized restart)
 
 - Controller pid 35932 detached; `runs/nights/queue_campaign_home_2026-12-11_successor.log` shows `starting campaign_home_2026-12-11_r2`; chain r2 -> r3 -> r4.

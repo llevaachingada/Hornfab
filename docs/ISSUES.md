@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-11 - Horn+woofer block staged after r2; record corrections
+
+- STAGED: `campaign_home_2026-12-11_system8` between r2 and r3 (controller 24536); 12 GPU solves + J1 tool check + J8 CPU readout; plan/gates in `docs/evidence/sys_block_2026-12-11/`. Owner-directed ~8 h block; research-grade only.
+- OPEN (deferred): J3 mesh bracket is DEFERRED - the planned FAV-011 EPW=8 vs LEAD-500 EPW=6 pair is a horn-identity confound and neither case exists; cross-EPW comparisons are refused until a same-horn EPW=6/EPW=8 pair exists (needs a case-key extension).
+- CORRECTION (record, no source rewrite): `CONTINUITY.md` 1400 Hz "undamped air inside the box" cannot be claimed from the library - `tools/system/two_way_library.py` has no air inside the box and the 0.5 % per-surface agreement cannot establish a box-air mechanism.
+- CORRECTION (stale issue): `ISSUES.md` line 410 says `SCREEN_ONLY` is winner-eligible; `system/score.py:57-58` (commit 8d35d550) makes it ineligible. The issue is stale.
+- CORRECTION (identity): the 22 existing library cases are EPW=6; the leader cases are mixed-EPW (horn EPW=8, cabinet EPW=6). Do not compare across EPW without J3.
+- CORRECTION (weights): the library balloon is theta-major and not equal-area; `system/balloon_metrics.py` defaults to equal-area Fibonacci weights. Use direction-derived `sin(theta)` weights (the block overlay does); a fix in `balloon_metrics` needs its own review.
+
 ## 2026-12-11 - Campaign closeout repair landed; successor staged (not launched)
 
 - DONE: Q-F support audit (127/127 P1 responses supported; the defect is latent) with additive typed support keys and an exact replay pin; `home_w1_v1` unchanged (D-25).

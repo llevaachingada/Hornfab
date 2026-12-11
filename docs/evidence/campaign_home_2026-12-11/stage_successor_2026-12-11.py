@@ -19,6 +19,7 @@ after reviewing the manifest; it refuses to overwrite an existing r2/r3/r4 night
 """
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -32,7 +33,8 @@ GATE = "docs/evidence/campaign_home_2026-12-11/gate.py"
 READOUT = "docs/evidence/campaign_home_2026-12-11/readout.py"
 PROMOTE = "docs/evidence/refill_home_2026-12-11/promote_latest.py"
 TURBO = "docs/evidence/campaign_home_2026-12-11/turbo_follow.py"
-INSTALLED = "docs/evidence/campaign_home_2026-12-11/installed_campaign.py"
+LEADS = "docs/evidence/sys_block_2026-12-11/library_leaders.py"
+OVERLAY = "docs/evidence/sys_block_2026-12-11/library_overlay.py"
 PROTECTED = "docs/evidence/campaign_home_2026-12-11/protected_lanes_successor_2026-12-11.yaml"
 BAYES = "C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe"
 CFG = "examples/typologies/campaign_home_2026-12-11"
@@ -47,6 +49,7 @@ ENV = {
 }
 
 WATCHDOG = {"no_gain_valid": 0, "stall_valid": 0, "min_attempts": 50, "refusal_max": 0.5}
+FORCE = False
 
 #: The four narrow arms: config stem, pinned run id, authorized physical cap 160, uncharged tail.
 #: Tail order per B1 replay: b5551e 7, 24eb2d 7, 0b19f9 9, c0ec91 9 (evaluated-but-untold rows).
@@ -81,7 +84,8 @@ def verify(job_id: str, night: str, source_job: str, top: int, timeout: int = 24
                timeout)
 
 
-def night(name: str, jobs: list[dict], *, protected: bool = False) -> Path:
+def night(name: str, jobs: list[dict], *, protected: bool = False, force: bool | None = None) -> Path:
+    force = FORCE if force is None else force
     body: dict = {"night": name, "lane": "gpu"}
     if protected:
         body["protected_lanes"] = PROTECTED
@@ -89,8 +93,10 @@ def night(name: str, jobs: list[dict], *, protected: bool = False) -> Path:
     body["jobs"] = jobs
     text = yaml.safe_dump(body, sort_keys=False)
     target = NIGHTS / f"{name}.yaml"
-    if target.exists():
-        raise SystemExit(f"refusing to overwrite existing night {target}")
+    if target.exists() and not force:
+        raise SystemExit(f"refusing to overwrite existing night {target} (use --force)")
+    if force and (NIGHTS / name / "summary.jsonl").is_file():
+        raise SystemExit(f"refusing to overwrite STARTED night {name}: summary.jsonl exists")
     NIGHTS.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8", newline="\n")
     (HERE / f"{name}.yaml").write_text(text, encoding="utf-8", newline="\n")
@@ -131,13 +137,43 @@ def r3() -> None:
     for config, cap, timeout, top in arms:
         jobs.append(search(config, config, cap, timeout))
         jobs.append(verify(f"verify_{config}", "campaign_home_2026-12-11_r3", config, top))
-    for leader, prefix in (("LEAD-500", "LEAD-500"), ("LEAD-420", "LEAD-420")):
-        for size in ("12in", "10in"):
-            jobs.append(cmd(f"stage_{prefix}_{size}",
-                            [PY, INSTALLED, "stage", leader, size], 1800))
-            jobs.append(cmd(f"inst_{prefix}_{size}", [PY, INSTALLED, "solve", leader, size], 1500))
+    # The four installed fixed-pose leader cases moved to the system8 block (J2), not duplicated.
     jobs.append(cmd("readout_r3", [PY, READOUT, "campaign_home_2026-12-11_r3"], 1800))
     night("campaign_home_2026-12-11_r3", jobs)
+
+
+def sys8() -> None:
+    """Owner-directed ~8 h combined horn+woofer block (docs/evidence/sys_block_2026-12-11/PLAN.md)."""
+    library = "system_runs/campaign_home_2026-12-11_epw8/cases"
+    leaders = [("LEAD-500", "12in"), ("LEAD-500", "10in"),
+               ("LEAD-420", "12in"), ("LEAD-420", "10in")]
+    j2_cases = [f"{library}/{name}__{box}" for name, box in leaders]
+    j5_cases = [f"{library}/W1-2__12in", f"{library}/W1-3__12in"]
+    poses = [(25.0, 0.0), (50.0, 0.0), (100.0, 0.0), (0.0, 50.0), (50.0, 50.0)]
+    j6_cases = [f"{library}/LEAD-500__12in__pose_x{dx:g}_y{dy:g}" for dx, dy in poses]
+    jobs = [
+        gate("g_sys_disk", "disk", "campaign_home_2026-12-11_system8", "20"),
+        cmd("j1_compare_bl", [PY, "tools/system/two_way_library.py", "compare-bl",
+                              "--bl-case",
+                              "system_runs/system/hf_assemblies_2026-12-01/20261201T054239Z-assembly-64500-dedea434"],
+            2400),
+    ]
+    for name, box in leaders:
+        jobs.append(cmd(f"j2_{name}_{box}", [PY, LEADS, "solve", "--leader", name, "--box", box], 2400))
+    jobs.append(cmd("j4_repeat_lead500_12in",
+                    [PY, LEADS, "--library-root", "system_runs/sys_block_2026-12-11/repeat",
+                     "solve", "--leader", "LEAD-500", "--box", "12in"], 2400))
+    jobs.append(cmd("j5_w1_2", [PY, LEADS, "additional", "--entry", "W1-2", "--box", "12in",
+                                "--run-name", "20261210T071704Z-verify-cde65f", "--solve"], 2400))
+    jobs.append(cmd("j5_w1_3", [PY, LEADS, "additional", "--entry", "W1-3", "--box", "12in",
+                                "--run-name", "20261210T110453Z-screen-4b1fea", "--solve"], 2400))
+    jobs.append(cmd("j6_pose_sweep", [PY, LEADS, "pose-sweep", "--leader", "LEAD-500",
+                                      "--box", "12in", "--solve"], 9000))
+    j8_argv = [PY, OVERLAY, "readout", "--out", "docs/evidence/sys_block_2026-12-11/readout.md"]
+    for case in j2_cases + j5_cases + j6_cases:
+        j8_argv += ["--case-dir", case]
+    jobs.append(cmd("j8_readout", j8_argv, 1800))
+    night("campaign_home_2026-12-11_system8", jobs)
 
 
 def r4() -> None:
@@ -172,11 +208,18 @@ def r4() -> None:
 
 
 def main() -> int:
-    r2()
-    r3()
-    r4()
-    print("staged campaign_home_2026-12-11_r2/r3/r4 (no launch)")
-    for name in ("r2", "r3", "r4"):
+    global FORCE
+    ap = argparse.ArgumentParser(description="stage the Home campaign successor (no launch)")
+    ap.add_argument("--only", action="append", choices=("r2", "r3", "r4", "system8"), default=None)
+    ap.add_argument("--force", action="store_true", help="rewrite a not-yet-started night")
+    args = ap.parse_args()
+    FORCE = bool(args.force)
+    targets = args.only or ["r2", "r3", "r4", "system8"]
+    dispatch = {"r2": r2, "r3": r3, "r4": r4, "system8": sys8}
+    for name in targets:
+        dispatch[name]()
+    print(f"staged {', '.join(targets)} (no launch)")
+    for name in targets:
         p = NIGHTS / f"campaign_home_2026-12-11_{name}.yaml"
         print(f"  {p.relative_to(ROOT).as_posix()}")
     return 0

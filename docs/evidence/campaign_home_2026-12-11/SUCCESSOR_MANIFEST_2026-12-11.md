@@ -31,10 +31,13 @@ starts if desired.
 
 ## 2. Nights (staged under `runs/nights/`, copies beside this file)
 
+Queue order (live since 03:07 ET): `r2 -> system8 -> r3 -> r4`.
+
 | Night | Jobs | Gate |
 |---|---|---|
 | `campaign_home_2026-12-11_r2` | disk; `requires` p1 pair + 748a (`--min-valid 30`, run-id pins); four strict resumes; four W1 verifies; TuRBO narrow; CMA-ME W1 150; readout | disk + P1 usable |
-| `campaign_home_2026-12-11_r3` | disk; hybrid 150 x2, Crowe-X 120, biradial 120; W1 verifies; eight fixed-pose installed controls; readout | disk |
+| `campaign_home_2026-12-11_system8` | owner-directed ~8 h combined horn+woofer block (J1 compare-bl, J2 four installed leader cases at EPW=8, J4 repeat, J5 two W1 horns, J6 six-point pose sweep, J8 CPU readout); plan and gates in `docs/evidence/sys_block_2026-12-11/PLAN.md` + `PREREGISTRATION.md` | disk 20 GiB; 8 h hard stop |
+| `campaign_home_2026-12-11_r3` | disk; hybrid 150 x2, Crowe-X 120, biradial 120; W1 verifies; readout (the four installed fixed-pose cases moved to `system8` J2, not duplicated) | disk |
 | `campaign_home_2026-12-11_r4` | disk; frozen `any_improved` 0.10 screen gate; three narrow extensions to 249; TuRBO round 2; final verifies; readout | disk + P4 gate |
 
 - Bo/QD identity: the CMA-ME arm runs the new opt-in W1 descriptor config
@@ -92,6 +95,12 @@ taken over by the documented path and now names the live resume.
 
 - The stale `runs/.gpu.lock` is taken over by the documented launch path; it is never removed by hand.
   Old PAUSE files stay in the p1..p4 directories; the successor nights have none.
+- **Queue swap 2026-12-11 03:07 ET:** the old controller (pid 35932) was stopped **controller-only**
+  (its r2 runner pid 3700 was left alive and continued solving); the new controller (pid 24536) was
+  launched with the order `r2, system8, r3, r4` and `-WaitPid 3700 -WaitMatch run_campaign_night`.
+  The runner skips completed job ids from `queue_state.json`, so r2 is not re-run. The system block
+  (owner-directed ~8 h horn+woofer) therefore starts after r2 and before r3; the four installed
+  fixed-pose leader cases were moved from r3 into system8 J2, not duplicated.
 - Freeze imported code and the campaign config/spec set until the queue completes or an integrity
   incident requires a pause.
 - Pause: `New-Item runs\nights\<current night>\PAUSE`; stop: `New-Item ...\STOP`.
