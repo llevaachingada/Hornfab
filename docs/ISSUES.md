@@ -7,6 +7,7 @@
 - OPEN (4.6/G4): `mounting.aperture_blend_mm` (D-07) blocked while the campaign runs (edits `config.py` + mesher adapter). G4 stays open.
 - OPEN (owner, WP7a lane): `tests/system/test_assembly_pose.py` vendored-fixture one-line patch is in `NOTES_FOR_SENIOR.md`.
 - DONE (G1 reconciliation): probe copies run from their committed path, `phase0_state.txt` holds the real 0.2 bytes, F3/F5/F6 wording tightened in the evidence files.
+- DONE (D-11 first use): 17 live `provenance.json` entries; only the 19:20 `s4_probe` carries search-code dirty paths (the Q2 sidecar edits were uncommitted at its start); every later job is search-pure (`system/` dirt only), so the campaign's search implementation is one state.
 
 ## 2026-12-10 (20:05 ET) - D-13 preset adopted
 

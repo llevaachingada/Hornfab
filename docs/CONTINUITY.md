@@ -1,6 +1,6 @@
 # CONTINUITY
 
-## 2026-12-10 (20:15 ET) - Phase 4.1-4.5 complete (WP7a placement); gate G1 verified PASS
+## 2026-12-10 (21:40 ET) - Phase 4.1-4.5 complete (WP7a placement); gate G1 verified PASS
 
 - **Phase 4.1-4.5 (D-06, R-12..R-15; Agent S):** tests first, then `exact_triangle_box_v2` added
   additively to `system/boundarylab/collision.py` (v1 byte-identical), new `system/placement/**`
@@ -20,10 +20,15 @@
   transcript (F4), and the latent parity-tool ambiguity gap is recorded as OPEN with its exact repair
   (F1). F3/F5/F6 wording tightened in the evidence files.
 - **4.6 blocked** (edits `config.py`/mesher adapter; campaign live); G4 stays open until it lands.
+- **First live sidecar cohort audit (D-11 in use):** 17 `provenance.json` entries so far. The 19:20 ET
+  `s4_probe` records `M hornlab_search/search/cma.py` + `M hornlab_search/search/rundir.py` (the Q2
+  edits were uncommitted when it started) — the only job with search-code dirty paths; Q2 adds only
+  the sidecar write, not scoring. Every later job is search-pure (dirty paths are `system/` only, which
+  the search does not import), so the campaign's search implementation is one state.
 - Also in the follow-up commit: the G1 reconciliation artifacts themselves (runnable probe copies,
   the real phase-0 output bytes, tightened wording in `beak_identity.md`/`cohorts.md`).
 
-## 2026-12-10 (20:05 ET) - D-13 adopted: project preset `ollama-cloud-flash`
+## 2026-12-10 (21:38 ET) - D-13 adopted: project preset `ollama-cloud-flash`
 
 - Owner answered D-13: adopt the working-tree preset. Committed `.opencode/oh-my-opencode-slim.json`
   (preset `ollama-cloud-flash`, models `ollama-cloud/deepseek-v4.1-flash`; preset blocks byte-identical
