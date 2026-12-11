@@ -24,6 +24,7 @@ handoffs. Where this package and a newer dated owner amendment disagree, the ame
 | [`05_ACCEPTANCE_TEMPLATES.md`](05_ACCEPTANCE_TEMPLATES.md) | Checkpoint formats |
 | [`06_SOURCES.md`](06_SOURCES.md) | External sources with access levels; what each does and does not establish |
 | [`07_GPU_QUEUE_REFILL.md`](07_GPU_QUEUE_REFILL.md) | Next GPU queue: W1 readout of the leaders, J-vs-W1 finding, staged hybrid arms (NOT launched; held for review) |
+| [`08_CODE_AGENT_HANDOFF.md`](08_CODE_AGENT_HANDOFF.md) | **Start here if you are the code agent:** state, order of work, file ownership, two-agent git rules, no runtime edits during a night |
 
 ## Authority granted by this plan (owner request, 2026-12-10)
 
@@ -44,6 +45,7 @@ move; merges into `main`; Hugging Face uploads; package installs; production obj
 
 | Phase | Gate | Status (2026-12-10 authoring) |
 |---|---|---|
+| S Upgraded Home scorer (D-21) | G-S0..S5 | S.1-S.2 done (8 unit tests, CPU gates, 335 targeted tests); full suite and GPU gates S4/S5 open |
 | 0 Record truth | G0 | Plan, ACTIVE_STATE, ledger note, CONTINUITY, ISSUES and the Home integrated readout committed; 0.2, 0.4, 0.5 open |
 | 1 Identity and provenance | G1 | Not started. Digest `3c0e...` current and accepted (verified) |
 | 2 Validation | G2 | Not started. `install-check.yml` never run |

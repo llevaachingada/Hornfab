@@ -294,29 +294,40 @@ note (12-inch cone about 100 x 118 deg at 900 Hz versus about 90 deg V for the 5
 reported per candidate in the 07 readout as a diagnostic, not scored. Directivity matching at
 crossover is the accepted practitioner aim [E28], but no repo objective encodes it yet.
 
-## D-21 - V12-A scorer: integrate as a research fitness through its own gates, starting now on CPU
+## D-21 - Upgraded Home search scorer: W1-based research fitness, BEFORE the next GPU queue (Phase S)
 
-**Facts.** No V12 scorer exists in code (no `scalar_v12`, no `versions.py` entry, no branch); V12-A is
-the proposal in `docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md`
-(section 5, Appendix A): seven terms (BW 3, seat 1.5, edge 1, shape 1.5, axial 1.5, load 1, DI 0.5)
-and gates G0-G6. Its A1 BW term (worst-plane + symmetric RMS about the own mean, H 900-8k,
-V 1600-8k) is what W1 already computes. Measured 2026-12-10: the current search J ranks rows only
-loosely like W1 (Spearman 0.47-0.70), and a strong-steadiness brief is refused by the size-policy
-admission.
+**Facts.** No V12 code existed. V12-A (Rev2 dossier section 5, Appendix A) proposes seven terms; its
+A1 beamwidth term is what W1 measures. Measured 2026-12-10: stored v11 J tracks W1 only loosely
+(Spearman 0.47 cma_a / 0.58 cma_b) and cma_a improved J but not W1; the strong-steadiness home-goal
+brief is refused by size-policy admission (J 1225). On the eight verify-tier leaders the other
+V12-A terms barely discriminate: load deficit 0 for all, DI std 0.13-0.25 dB, detrended axial
+0.57-1.06 dB (the raw axial tilt of about -6 dB/oct is the unit-acceleration drive, not the horn).
+V12-A's perceptual sources (Olive 2004, Toole 2006, Toole & Olive 1988, Udawalpola & Berggren
+2007) are cited in the dossier but not recorded in `docs/knowledge/sources.yaml`; Sridhar et al.
+2019 is `excerpt_seen` only; the balloon lobe/DI code has open defects (dossier R03-R05).
 
-**Decision.** Integrate V12-A as a **research search fitness**, not a production objective version:
-1. Phase 3 first (W1/W3 identities derived, G3).
-2. New Phase 3b (runbook 3.5): implement V12-A A1 (from W1) and A6 load as a bounded research
-   objective behind the `home-v1` profile, with an explicit per-term bound so the size-policy
-   admission accepts it (fixes the refusal above by construction, not by loosening the gate).
-3. G0/G1 fixtures and G2 replay on the archived Home rows (CPU): acceptance = its ranking tracks W1
-   (Spearman >= 0.9 on held-out runs, pre-registered in a committed file before computing).
-4. G5 matched optimizer pilot as a GPU arm: identical start, knobs, bounds, budget and seed under
-   (a) reseed-brief v11 J and (b) V12-A research fitness; compare W1 outcomes, not J.
-5. No `versions.py` entry and no production default until G3/G5 pass and the owner approves.
-
-**Why.** Optimising a fitness that disagrees with the contract metric wastes GPU time (cma_a
-improved J but not W1). The Rev2 dossier already specifies the gates; this plan only orders them.
+**Decision (owner yes, 2026-12-10).** Integrate the narrow, evidenced part now, as Phase S, and run
+every new Home search on it:
+1. Opt-in `search.fitness: home_w1_v1` (new module `search/home_fitness.py`; dated AGENTS.md
+   amendment sanctions the key). F = A1 + LOAD/3 + MISS + size5, capped at 500; unmeasurable 700;
+   failures keep 1000. v11 J (with size5) stays in `terms["J_v11"]`. No `versions.py` entry, no
+   default change.
+2. Load is a hinge (zero for every current leader), as V12-A's A6 with weight BW 3 : load 1.
+3. Seat, edge, shape, DI and axial flatness stay finalist diagnostics until R03-R05 are fixed and
+   their sources are recorded (R9).
+4. **Acceptance (corrected; "Spearman with W1" would be circular):**
+   - G-S0 unit/ordering tests: `tests/test_home_fitness.py` 8/8 [done].
+   - G-S1 screen->verify stability on the five verify-tier leaders: max |dF| 0.011 (about 0.03 deg
+     RMS), Kendall tau 0.8 (one swap of near-ties) [done, `docs/evidence/closeout_scorer_2026-12-10/`].
+   - G-S2 admission: `campaign_size_policy` admits a config with the key [done].
+   - G-S3 targeted regression: 335 passed, 0 failed, 0 skipped [done]; full offline suite before merge.
+   - G-S4 end-to-end on GPU: first queue job is a one-solve `run` with the key; `terms` must carry
+     `J_v11`, `fit_*`, `w1_*` and `objective == min(fit_raw, 500)`.
+   - G-S5 matched pilot: identical start/knobs/bounds/seed/budget, v11 J vs `home_w1_v1`; winners
+     compared on verify-tier W1, not J. This decides whether `home_w1_v1` becomes the default
+     for Home searches (owner).
+5. Known risk: `objective` in run rows and dataset records holds F for these runs (identity differs
+   via `config_sha`); readers must use `terms.J_v11` for J. Never rank F against J.
 
 ## D-22 - Smaller woofers (8-inch, dual 6-inch): deferred, recorded
 

@@ -98,6 +98,32 @@ satisfied on each pushed commit (CONTINUITY + ISSUES touched).
 
 ---
 
+## Phase S - Upgraded Home scorer (D-21). Gate for every new Home GPU search
+
+**Who:** Agent M (measurement) + Agent O (optimizer). **Skills:** `hornlab-acoustic-grounding`,
+`hornlab-brief-scoring`, `hornlab-search-economy`, `hornlab-test-targeting`.
+
+**S.1 Implementation (DONE 2026-12-10, branch `task/closeout-scorer-queue-2026-12-10`).**
+`hornlab_search/search/home_fitness.py`; `search.fitness` parse in `config.py`; 8-line opt-in hook in
+`search/evaluate.py` after the size5 block; `tests/test_home_fitness.py`; AGENTS.md amendment.
+
+**S.2 CPU gates (DONE).** Re-run to re-verify:
+
+```powershell
+.venv\Scripts\python.exe -m pytest tests/test_home_fitness.py -q -p no:cacheprovider
+Get-Content docs\evidence\closeout_scorer_2026-12-10\phase_s_cpu_gates.txt
+```
+
+**S.3 Full offline suite** (core files changed): `tools/agent/test_runner.py --full` on an idle
+machine; compare failing IDs with `runs/junit/baseline_2026-12-01.xml` (0 new failures required).
+
+**S.4 GPU gates G-S4/G-S5** are the first jobs of the next queue (see `07_GPU_QUEUE_REFILL.md`).
+
+**Rule from here on:** every new Home CMA / CMA-ME search config sets `search.fitness: home_w1_v1`
+unless it is the matched v11 control of G-S5. Report `terms.J_v11` beside F; never rank F against J.
+
+---
+
 ## Phase 1 - Identity and provenance (CPU; native mesher only on an idle queue)
 
 **1.1 D-02 permanent revert, recorded.** Who: parent. Add to `docs/knowledge/` nothing new; close
@@ -241,14 +267,8 @@ section (or the home goal README) that the canonical Home score identity is
 **Gate G3:** policy-digest movement tests green; path-free hash test green; WP3 parity pasted;
 no change to `versions.py` or any production default (`git diff main -- hornlab_search/objective/versions.py` empty).
 
-**3.5 Phase 3b - V12-A research fitness (D-21).** Who: Agent M plus Agent O. Skills:
-`hornlab-acoustic-grounding`, `hornlab-brief-scoring`, `hornlab-search-economy`,
-`hornlab-typology-research` (new objective priority). Steps: (1) pre-register the G2 acceptance
-(Spearman with W1 >= 0.9 on held-out runs) in a committed file; (2) implement A1 (from W1) and A6 as a
-bounded research objective behind `home-v1`; prove `campaign_size_policy` admits a config using it;
-(3) G0/G1 fixtures from the Rev2 dossier section 6.2; (4) G2 replay on the Dec 9-10 Home rows
-(CPU); (5) stage, do not launch, a G5 matched pilot (reseed J vs V12-A from identical starts).
-No `versions.py` entry.
+**3.5** The V12-A beamwidth/load fitness moved to **Phase S** (before any GPU queue). Phase 3 keeps
+the remaining V12-A terms as finalist diagnostics only (D-21 item 3).
 
 ---
 

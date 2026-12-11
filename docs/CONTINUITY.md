@@ -1,5 +1,19 @@
 # CONTINUITY
 
+## 2026-12-10 (19:10 ET) - Phase S upgraded Home scorer; plan split between a code agent and the queue agent
+
+- **Phase S (D-21, owner yes):** opt-in `search.fitness: home_w1_v1` (`search/home_fitness.py`;
+  config parse; evaluator hook after size5). F = W1 A1 + load hinge/3 + angle miss + size5, capped
+  500; unmeasurable 700; failures 1000; v11 J kept in `terms.J_v11`. No objective version.
+  AGENTS.md owner amendment sanctions the key (and `mounting.aperture_blend_mm`).
+- **Evidence:** 8 unit tests; screen->verify |dF| <= 0.011 on five verify leaders; Spearman(F, W1)
+  0.96 vs 0.47 for J on cma_a; size-policy admits it; targeted 335 passed / 0 failed / 0 skipped.
+  Full offline suite (S.3) and GPU gates S4/S5 open.
+- **Plan:** Phase S placed before any GPU queue; D-21 rewritten (corrected, non-circular acceptance);
+  `08_CODE_AGENT_HANDOFF.md` hands phases S.3 and 0-6 to a second local agent with file ownership,
+  two-agent git rules and a no-runtime-edits-during-a-night rule. Queue work continues separately
+  (campaign gate script `docs/evidence/campaign_home_2026-12-11/gate.py`).
+
 ## 2026-12-10 (evening) - Home goal met at verify tier under W1; refill queue staged, NOT launched
 
 - **W1 readout** (CPU, `HOME_POLICY_V1`, first connected -6 dB width) of the verify-tier responses

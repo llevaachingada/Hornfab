@@ -30,6 +30,13 @@ intentionally non-CD horns. New construction/objective priorities: `hornlab-typo
 - The old corridor rule is allowed only when the owner asks for it in the current conversation. Older briefs, plans and scores are not permission.
 - Full goal: `docs/evidence/home_goal_2026-12-08/README.md`.
 
+## Owner amendment 2026-12-10: Home research search fitness
+
+`search.fitness: home_w1_v1` is a sanctioned config key (close-out plan D-21): CMA/CMA-ME optimise
+the W1-based Home fitness (`search/home_fitness.py`) while the v11 J stays in `terms.J_v11`. Opt-in
+only; no objective version; never rank it against J. `mounting.aperture_blend_mm` (D-07) is
+sanctioned the same way when Phase 4.6 lands.
+
 ## One consolidated checkout (owner amendment 2026-11-12)
 
 Work only in `C:/Users/hunte/Hrns/hornlab-search`; no worktrees or private copies unless the owner

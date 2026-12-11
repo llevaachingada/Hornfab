@@ -1,5 +1,13 @@
 # ISSUES
 
+## 2026-12-10 (19:10 ET) - Phase S and two-agent split
+
+- DONE: Phase S.1/S.2 (`search.fitness: home_w1_v1`), targeted tests 335/0/0.
+- OPEN (code agent): S.3 full offline suite (core files changed); then runbook phases 0-6.
+- OPEN (queue agent): campaign 2026-12-11 manifest, YAML, preflight and dry-run for owner sign-off;
+  its first GPU jobs are G-S4 (end-to-end) and G-S5 (matched v11 vs fitness pilot).
+- RULE: no edits to imported `hornlab_search/` code while a night runs (08 handoff).
+
 ## 2026-12-10 (evening) - Home goal and refill queue
 
 - DONE (simulation): Home goal met at verify tier under W1 - `04d3561b8b20` worst-plane RMS 2.18 deg,

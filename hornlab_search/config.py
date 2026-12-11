@@ -172,6 +172,10 @@ class SearchSettings:
     record_gate: str = ""              # WP 3.3 (2026-11-17): '' (default, today) | 'shadow'
                                        # (record margin + agreement row keys) | 'resample'
                                        # (outside-record candidates replaced before evaluation)
+    fitness: str = ""                  # close-out D-21 (2026-12-10): '' (default: optimise the
+                                       # objective J) | 'home_w1_v1' (research Home fitness from
+                                       # the W1 measurement, search/home_fitness.py; J kept as
+                                       # terms['J_v11'])
 
 
 @dataclass
@@ -1691,7 +1695,7 @@ def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str |
     search = _build(SearchSettings, _require(raw, "search", where), f"{where}:search",
                     optional=("popsize", "infeasible_penalty", "restarts", "qd", "pipeline_prefetch",
                               "budget_counts", "max_attempts", "links", "warm_start",
-                              "surrogate", "error_policy", "record_gate"))
+                              "surrogate", "error_policy", "record_gate", "fitness"))
     if "popsize" not in raw["search"]:
         search.popsize = None
     if "budget_counts" not in raw["search"]:
@@ -1731,6 +1735,11 @@ def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str |
         raise ConfigError(f"{where}: search.record_gate: resample is only supported with "
                           f"search.algorithm: cma (got {search.algorithm!r})")
     search.record_gate = gate
+    fitness = "" if search.fitness is None else str(search.fitness).strip()
+    if fitness not in ("", "home_w1_v1"):
+        raise ConfigError(f"{where}: search.fitness must be 'home_w1_v1' (or empty/absent), "
+                          f"got {search.fitness!r}")
+    search.fitness = fitness
     search.budget_counts = _validate_budget_counts(search.budget_counts, f"{where}:search")
     search.max_attempts = _validate_max_attempts(search.max_attempts, f"{where}:search")
     if "links" not in raw["search"]:
