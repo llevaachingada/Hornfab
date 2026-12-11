@@ -2631,3 +2631,15 @@ docs/evidence/closeout_2026-12-10/beak_identity.md. Note: 3ce85c... is allow-lis
 100-row group's geometry is expected to rebuild byte-identically; only the digest label differs.
 An owner decision could later authorise carrying the recorded wrapper block through recipe rebuilds,
 but that is not in this plan and changes stored identity semantics.
+
+## 2026-12-10 (code agent, Phase 6) - the four .hf_stage_hunter folders are empty
+
+Measured 19:35 ET: C:/Users/hunte/Hrns/.hf_stage_hunter, _20261114, _20261128_solve and
+_20261128_text each hold zero files (Force-checked), last written 2026-12-10 09:23-09:24 ET, i.e.
+before the close-out plan was authored. No staging tars exist in the umbrella directory. This pass
+deleted, moved and uploaded nothing. The public HF dataset chingadalleva/hornlab-search-data still
+holds labs/hunter-4060/{manifest,text,solve,dataset} tars; the manifest tar restored byte-identically
+(dataset/MANIFEST.json sha256 96950827...). A full content restore is > 500 MB per tar, so it is an
+owner decision: accept the Hub as the backup of record (retiring D-09's empty-staging premise) or
+authorise tools/hf_sync.py pull --lab hunter-4060 --into dataset_ext/hunter-4060. Summary:
+docs/evidence/closeout_2026-12-10/F_SUMMARY.md.

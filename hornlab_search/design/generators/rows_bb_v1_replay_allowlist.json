@@ -2,7 +2,7 @@
  "accepted": {
   "344c386ea472cc15c39576939e44bfe7fea8281985fa9a86a27f7e7e47fe9e08": {
    "checked_against_digest": "3c0e0079b926fcf4cebccc890a2bbf6c4fe4780c92a7a1b69b1b68cbd96e03e3",
-   "date": "2026-11-29",
+   "date": "2026-12-10",
    "evidence": "docs/evidence/rows_bb_replay_2026-11-29/parity.json",
    "n_identical": 14,
    "n_without_saved_mesh": 0,
@@ -10,9 +10,17 @@
   },
   "3ce85c423949e196a6abf7b5da29360fe7aac8baffed0c4c3d94b4405fb19607": {
    "checked_against_digest": "3c0e0079b926fcf4cebccc890a2bbf6c4fe4780c92a7a1b69b1b68cbd96e03e3",
-   "date": "2026-11-29",
+   "date": "2026-12-10",
    "evidence": "docs/evidence/rows_bb_replay_2026-11-29/parity.json",
-   "n_identical": 181,
+   "n_identical": 865,
+   "n_without_saved_mesh": 6,
+   "parity": "all_meshes_identical"
+  },
+  "d6fb8c3a1154be443ddde791e381e3280ae67cecb7675b757cb5c7dfc1355ea1": {
+   "checked_against_digest": "3c0e0079b926fcf4cebccc890a2bbf6c4fe4780c92a7a1b69b1b68cbd96e03e3",
+   "date": "2026-12-10",
+   "evidence": "docs/evidence/rows_bb_replay_2026-11-29/parity.json",
+   "n_identical": 200,
    "n_without_saved_mesh": 0,
    "parity": "all_meshes_identical"
   }

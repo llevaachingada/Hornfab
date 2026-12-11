@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-10 (19:58 ET) - Parity 100 % identical; d6fb8c allow-listed by the tool; Phase 6 premise broken
+
+- **1.2 parity rebuild (D-02, S-02):** 1148 designs, 1185 s, exit 0. `identical` every design with a saved mesh; `different 0`, `failed 0`, `ambiguous 0`; 6 `no_mesh` records. Per digest: 344c386e 14/14, 3ce85c 865/871 (+6 no_mesh), d6fb8c 200/200, 3c0e 63/63. Evidence `docs/evidence/closeout_2026-12-10/phase1_parity.md` (log is UTF-16).
+- **1.3 allowlist:** condition met (every d6fb8c design identical) -> `--write-allowlist` run; tool added `d6fb8c3a1154be44…` (200 identical) and refreshed the counts/dates of `344c386e…` and `3ce85c…`. Hand edits: none. The generator digest stays `3c0e…`; the beak census still refuses (`beak_v1_identity_drift`), so C stays closed.
+- **Phase 6 finding (D-09):** the four `C:/Users/hunte/Hrns/.hf_stage_hunter*` folders are already **empty** (0 files, Force-checked; last write 09:23-09:24 ET, before the plan was authored). This pass deleted/moved/uploaded nothing. The public HF dataset still holds `labs/hunter-4060/{manifest,text,solve,dataset}` tars; `manifest-000.tar` restored with `dataset/MANIFEST.json` byte-identical (sha256 `96950827…`). A full content restore (1.9-2.2 GB per tar) is an owner decision. `F_SUMMARY.md`, `f_manifests/` (zero-line manifests).
+- Phase 4 (WP7a placement) delegated to `horn-systems`; it is editing `system/boundarylab/collision.py`, `system/crossover_study.py` and `tests/system/test_clearance.py` in its own scope (not part of this commit).
+
 ## 2026-12-10 (19:40 ET) - Code agent: S.3 green, Q2 provenance sidecar, phases 0-2.2 recorded
 
 - **S.3 (D-21 G-S3):** full offline suite `runs/junit/closeout_S3_full.xml`: 7440 passed / 58 failed / 40 skipped / 4 errors in 574 s; ID-level vs `baseline_2026-12-01.xml`: **0 new failures**, 13 baseline failures now pass. The 62 non-pass IDs are the BoTorch/gpytorch capability group for the bayes lane (D-04); one new capability skip (`two_way_library[turbo]`). Evidence `docs/evidence/closeout_2026-12-10/S3_full_suite.md`.

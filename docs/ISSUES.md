@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-10 (19:58 ET) - parity and Phase 6 status
+
+- CLOSED (1.2/1.3): parity rebuild 100 % identical (different 0, failed 0, ambiguous 0; 6 no_mesh); `--write-allowlist` added `d6fb8c…` (200/200) through the tool. Generator digest unchanged; beak cohort still refused (D-03).
+- CLOSED (Phase 6 as specified): the four `.hf_stage_hunter*` staging folders are empty (last write 09:23-09:24 ET), so their manifests are zero-line; the HF backup manifest restores byte-identically. A >500 MB content rehearsal is an owner decision (`F_SUMMARY.md`).
+- OPEN (owner, D-09): accept the Hub as the backup of record or authorise `hf_sync.py pull --lab hunter-4060 --into dataset_ext/hunter-4060`.
+- OPEN (Phase 4): WP7a placement in progress (horn-systems); native checks deferred while the campaign holds the GPU/idle rule.
+
 ## 2026-12-10 (code agent, 19:40 ET) - close-out code status after S.3/Q2
 
 - CLOSED (S.3): full offline suite 0 new failures vs baseline; 13 baseline failures now pass; the residual 62 IDs are the BoTorch/gpytorch capability group for the bayes lane.
