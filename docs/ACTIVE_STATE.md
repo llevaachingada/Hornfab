@@ -1,12 +1,12 @@
 # ACTIVE_STATE — current pointer
 
-2026-12-11 (03:07 ET) · **Night LIVE:** `campaign_home_2026-12-11_r2` (controller pid 24536; chain r2 -> system8 -> r3 -> r4) - [manifest](evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md). Pause: `New-Item runs\nights\<night>\PAUSE`. **No edits to imported `hornlab_search/` code, campaign configs or the successor YAMLs while it runs.** Plan: [close-out](plan/closeout_2026-12-10/00_README.md), [11 resume](plan/closeout_2026-12-10/11_QUEUE_RESUME_HANDOFF.md), [12 ACTIVE reduced repair](plan/closeout_2026-12-10/12_WATCHDOG_AND_SEARCH_EVIDENCE_2026-12-11.md), [system block](evidence/sys_block_2026-12-11/PLAN.md).
+2026-12-11 (19:05 ET) · **Rev 6.2 campaign LIVE (Lane A):** Queue 1 launched from frozen runtime `hornlab-runtime-rev6a`; night `runs/nights/rev6_queue1_2026-12-12.yaml` - [plan](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) · [state](evidence/campaign_rev6_2026-12-12/STATE_W0.md) · [runtime proof](evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md). Pause: `New-Item runs\nights\rev6_queue1_2026-12-12\PAUSE`. **Do not edit `hornlab-runtime-rev6a`; do not touch `runs/.gpu.lock`.** Prior campaign pointer (successor DONE, `r4` held): [manifest](evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md). Close-out plan: [close-out](plan/closeout_2026-12-10/00_README.md), [11 resume](plan/closeout_2026-12-10/11_QUEUE_RESUME_HANDOFF.md), [12 reduced repair](plan/closeout_2026-12-10/12_WATCHDOG_AND_SEARCH_EVIDENCE_2026-12-11.md), [system block](evidence/sys_block_2026-12-11/PLAN.md), [freeform audit](research/typologies/freeform_hybrid_portfolio_2026-12-11.md).
 
 **This is a pointer, not authority.** It names where current state lives and what was verified when
 it was last written. If it disagrees with the tools below, the tools win.
 
-Last checked **2026-12-11** in the canonical checkout on `task/closeout-scorer-queue-2026-12-10`
-over `4d4371c1` + the closeout repair pass (older blocks below checked 2026-11-25..2026-12-10).
+Last checked **2026-12-11** in the canonical checkout on `task/rev55-sci-2026-12-11`
+over `1118023c` (Rev 6.2 campaign start; the older line below named `task/closeout-scorer-queue-2026-12-10`).
 Older dated state: [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
 
 New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md); stock RD2 110% queue is refused until its policy is reconciled.
@@ -15,8 +15,8 @@ New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md)
 
 - **Repair pass (CPU-only, no launch):** Q-F support (latent, 127/127 supported) + additive typed load/size support; strict continuity proven on all four narrow runs and a resume-only generation-counter fix; TuRBO durable benchmark journal + strict cohort admission; CMA-ME opt-in W1 descriptor identity; typed gates/pinned resume/lane coverage/F-J labels/W1 readout/promotion; runner protected-advisory polling fix. Focused validation 346+236+180 production-lane tests (0 failed; 6 BoTorch capability skips) + 64 bayes-lane tests.
 - **P1 readout:** 106 screen observations / 76 W1-eligible; 10 verify / 10 eligible. Matched v11 control improved eligible W1 2.75 -> 2.53; the F arms are seed-dominated at 30-32 valid (G-S5 open, not a verdict).
-- **Successor (LIVE since 02:36 ET):** `r2` narrow resumes to 160 physical (compensated caps 153/153/151/151) + TuRBO/CMA-ME-W1; `system8` owner-directed ~8 h combined horn+woofer block (12 solves: installed leaders, two W1 horns, six-pose sweep; J1 tool check + J8 readout; see [PLAN](evidence/sys_block_2026-12-11/PLAN.md)); `r3` compact/hybrid arms (installed controls moved to system8); `r4` conditional on the frozen 0.10 deg gate. V2A, W400-J and ATH held. Queue swapped at 03:07 ET (controller 24536, runner 3700 preserved); all night dry-runs exit 0.
-- **GPU:** `r2` solving since 02:36 ET (baseline 1250 MiB; 1711 MiB and 100% observed during the first resume solve); one controller/one solve; no stale lock. Pause with `runs\nights\<night>\PAUSE` (holds before the next job).
+- **Successor DONE:** `r2` done (best verify W1 `d18619ed243c` 2.376; matched v11 control best verify J `c0c68e441525` 1.8416); `system8` done (J1-J8, installed/system, no winner); `v12diag` done (frozen 947-design replay, no promotion; A2/A4 `COARSE_GRID`); `r3` stopped after the `hyb_ba` verify — **verified `4086770a3c43` W1 1.8907, F 0.6289, J 1.9591**, best J `7b8c0a55d1f3` 1.9538, control J 1.8416. `freeform_hybrid_2026-12-11` finished exit 1: both searches 0 W1-eligible (osse F 3.237, biradial F 4.454), both verifies refused, readout 80 observations / 0 eligible. `r4` held out of the controller. V2A, W400-J and ATH held.
+- **GPU:** idle at 938 MiB / 0%; no lock, no controller/runner. The queue is complete. Pause with `runs\nights\<night>\PAUSE` only if a night is relaunched.
 - Everything below is older.
 
 ## Verify first (never trust this file alone)

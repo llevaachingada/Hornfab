@@ -43,6 +43,13 @@ sanctioned the same way when Phase 4.6 lands.
 blend, >= 0, default 0 (unchanged geometry), distinct from `edge_mm`; `plan_type 1` only. Adding it
 does not change any stored identity at 0.
 
+## Owner amendment 2026-12-11: Rev 6.2 whole-loudspeaker campaign
+
+The owner delegated the Rev 6 decisions; they are recorded in `docs/plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md` §11.
+Sanctioned for this campaign: `search.fitness: speaker_v1` (opt-in, not an objective version, never ranked against J or F); the brief
+`compact355_80x50_xo900_c12_v1`; and read-only detached runtime worktrees `hornlab-runtime-rev6*`, used only by the GPU queue. The one-constant-angle rule,
+size policy and frozen contracts are unchanged.
+
 ## One consolidated checkout (owner amendment 2026-11-12)
 
 Work only in `C:/Users/hunte/Hrns/hornlab-search`; no worktrees or private copies unless the owner

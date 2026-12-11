@@ -4,7 +4,11 @@
 
 [Signed body sculpting study](evidence/fold_study_2026-12-10/README.md) - **PROVISIONAL / RESEARCH ONLY**: 100 completed screen solves, W1 replay, regional radiation and complex-loading proxy, source audit, additional parent candidates; [KH-045](knowledge/claims/KH-045_signed_body_sculpt_screen_tradeoff.md). No new solve or production ranking.
 
+[Rev 6.2 whole-loudspeaker campaign (2026-12-11)](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) - **LIVE**: Queue 1 launched from the frozen runtime `hornlab-runtime-rev6a`; state [STATE_W0](evidence/campaign_rev6_2026-12-12/STATE_W0.md), runtime proof [REV6_RUNTIME_PROOF](evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md), queue script [rev6_installed.py](evidence/campaign_rev6_2026-12-12/queue/rev6_installed.py); §11 decisions resolved by the owner.
+
 [Successor manifest (2026-12-11)](evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md) - **STAGED, NOT LAUNCHED**: repaired P1-P4 continuation (`r2`/`r3`/`r4`), compensated caps, holds and admission receipts.
+
+[Home queue audit + senior plan (2026-12-11)](evidence/queue_audit_2026-12-11/SENIOR_PLAN_2026-12-11.md) - **REVIEW-READY**: per-run audit, winning `hyb_ba` geometry, freeform/system/literature grounding, ranked next experiments; `r4` held.
 
 [W400 close-out handoff (2026-12-11)](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md) - **NEXT-AGENT ENTRY POINT**: state, evidence, decisions and release holds for the W400/D-15 packet.
 
