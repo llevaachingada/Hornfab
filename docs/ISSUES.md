@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-11 - HF speed A0 landed; A-1/A-2 dispatched
+
+- DONE (A0): `tools/hf/research_env.py` guard + 11 offline tests; canonical roots/lock enforced; dry provenance written (`research_runs/hf_speed_2026-12-11/laneA/WP0/env/`).
+- OPEN (Lane A, in progress): A2/A1 (A-1) and A3/A4/A5 (A-2); integration order A2 before A3; A6 after A3.
+- OPEN (owner, W-1): GPU windows ≈ 3 h (A7), ≈ 2 h (A10), ≈ 1 h (B4). No GPU job starts while the live queue holds `runs/.gpu.lock`.
+- OPEN (owner, O-2/O-3, O-6/O-8): unchanged from the branch-open entry below.
+
 ## 2026-12-11 - HF speed two-lane research branch opened
 
 - OPEN (owner, W-1): GPU windows ≈ 3 h (A7), ≈ 2 h (A10), ≈ 1 h (B4). This branch does not pause, reorder or edit the live queue/nights.

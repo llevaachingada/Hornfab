@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-11 (13:55 ET) - HF speed A0 environment proof landed
+
+- **Status:** `tools/hf/research_env.py` + `tests/test_hf_research_env.py` on `research/hf-speed-2026-12-11`; **11 passed, 0 failed, 0 skipped** (JUnit, BLAS caps = 1). No GPU, no solve, no queue/night change.
+- **Guard:** `assert_worktree_import` proves the imported `hornlab_search` is the worktree copy; `gpu_job` refuses unless `HORNLAB_GPU_LOCK=refuse` and always wraps the canonical `runs/.gpu.lock`; `write_provenance` records HEAD, dirty-diff sha256, `lib_shas`, interpreter, BLAS caps, argv and UTC start/end.
+- **Receipt:** [A0_ENV.md](evidence/hf_speed_2026-12-11/laneA/A0_ENV.md) with pasted bytes; dry provenance at `research_runs/hf_speed_2026-12-11/laneA/WP0/env/` (gitignored).
+- **Next:** A-1 (A2 profiles/report, A1 guards) and A-2 (A3 band solver/audit CLI, A4 `--f-max-hz`, A5 quadrature bench) dispatched in parallel; A6 after A3.
+
 ## 2026-12-11 (13:45 ET) - HF speed two-lane research branch opened (docs + plan only)
 
 - **Status:** worktree `.claude/worktrees/hf-research`, branch `research/hf-speed-2026-12-11` from `c5160e14`. This commit carries the controlling two-lane plan, the HF18K acceleration plan, the broadband solver/search architecture dossier, the HF18K orchestrator handoff and the two lane orchestrator handoffs; no code, no GPU work, no queue or night changes.
