@@ -18,7 +18,14 @@ from hornlab_search.design.generated import materialize
 from hornlab_search.design.space import DesignSpace
 from hornlab_search.types import Design
 
-ROOT = Path(__file__).resolve().parents[2]
+def _repo_root(start: Path) -> Path:
+    for candidate in (start, *start.parents):
+        if (candidate / "hornlab_search" / "__init__.py").is_file() and (candidate / "dataset").is_dir():
+            return candidate
+    raise SystemExit("repo root (with hornlab_search/ and dataset/) not found from " + str(start))
+
+
+ROOT = _repo_root(Path(__file__).resolve())
 DATASET = ROOT / "dataset"
 
 

@@ -11,7 +11,14 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+def _repo_root(start: Path) -> Path:
+    for candidate in (start, *start.parents):
+        if (candidate / "hornlab_search" / "__init__.py").is_file() and (candidate / "dataset").is_dir():
+            return candidate
+    raise SystemExit("repo root (with hornlab_search/ and dataset/) not found from " + str(start))
+
+
+ROOT = _repo_root(Path(__file__).resolve())
 RUNS = ROOT / "runs"
 START = datetime(2026, 12, 9, 20, 0, tzinfo=timezone.utc)
 END = datetime(2026, 12, 11, 0, 0, tzinfo=timezone.utc)

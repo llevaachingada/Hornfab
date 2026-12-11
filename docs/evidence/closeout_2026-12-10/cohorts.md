@@ -12,7 +12,7 @@ runs parsed: 130 (unreadable: 0)
 == hornlab_search sha 23ccca8b6078  runs 3
 ```
 
-| `lib_shas.hornlab_search` | runs | rows_bb digest seen in first rows | status |
+| `lib_shas.hornlab_search` | runs | rows_bb digest seen in a first-rows sample | status |
 |---|---|---|---|
 | `118fae69341f` | 102 | `3c0e0079b926...` | **non-poolable** (D-11) |
 | `0d1e30f6e393` | 17 | `3c0e0079b926...` | **non-poolable** (D-11) |
@@ -21,8 +21,10 @@ runs parsed: 130 (unreadable: 0)
 
 Rule applied (D-11 and R-05): `23ccca8b`, `0d1e30f6` and `118fae69` rows are **never** pooled into
 any rows-family statistic with each other or with other cohorts. A rows-family statistic names the
-`hornlab_search` SHA and the generator digest of every contributing run. The `a0d75877` group is
-listed because it falls in the window; it is not a poolable label.
+`hornlab_search` SHA and the generator digest of every contributing run. The digest column above is a
+first-rows sample (up to the first 40 rows of one run per group), not a distribution; it is
+consistent with the labels but the definitive check is `provenance.json` from now on. The `a0d75877`
+group is listed because it falls in the window; it is not a poolable label.
 
 The 3 `23ccca8b` runs are `20261210T031103Z-screen-a40838` (home_extension_dimple),
 `20261210T034712Z-screen-b81d1d` (home_extension_xwaist) and `20261210T041749Z-screen-89b33a`

@@ -1,63 +1,73 @@
-﻿**********************
-Windows PowerShell transcript start
-Start time: 20261210190620
-Username: HAL\hunte
-RunAs User: HAL\hunte
-Configuration Name: 
-Machine: HAL (Microsoft Windows NT 10.0.26300.0)
-Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -NoLogo -NoProfile -NonInteractive -Command cd C:/Users/hunte/Hrns/hornlab-search
-New-Item -ItemType Directory -Force docs\evidence\closeout_2026-12-10 | Out-Null
-Start-Transcript -Path docs\evidence\closeout_2026-12-10\phase0_state.txt -Force | Out-Null
-"=== 0.1 repo health ==="
-.venv\Scripts\python.exe tools/agent/repo_health.py
-"=== 0.1 git status / log / worktrees ==="
-git status --porcelain
-git log --oneline -5
-git worktree list
-"=== 0.2 digest ==="
+﻿Phase 0.1-0.2 - session start and packet-fact re-verification (2026-12-10)
+Interpreter: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\python.exe
+Checkout: C:/Users/hunte/Hrns/hornlab-search   Branch: task/closeout-scorer-queue-2026-12-10
+
+=== 0.1 repo_health.py ===
+repo health (tools/agent/repo_health.py):
+  OK   hooks     git hooks active (.githooks)
+  WARN checkout  canonical checkout; extra worktrees: 4 (C:/Users/hunte/Hrns/hornfab-build-lane, C:/Users/hunte/Hrns/hornfab-cleanup, C:/Users/hunte/Hrns/hornfab-explorer, C:/Users/hunte/Hrns/hornlab-search/.claude/worktrees/hungry-sinoussi-4bc609)
+  WARN unsaved   1 tracked files changed, oldest edit 0.2 h ago
+  OK   untracked 1 untracked paths
+  OK   branch    on task/closeout-scorer-queue-2026-12-10; vs origin: 0 ahead, 0 behind (last fetch)
+  OK   skills    shared skills mirror in sync
+  OK   agents_md AGENTS.md 15.6 KiB (Codex reads at most 32 KiB)
+
+=== 0.1 git status --porcelain; git log --oneline -5; git worktree list ===
+ M .opencode/oh-my-opencode-slim.json
+?? docs/evidence/closeout_2026-12-10/
+03a1992f feat(search): opt-in W1-based Home research fitness (Phase S) and code-agent handoff
+37a4d51e docs(plan): stage the Home refill queue from a W1 readout of recent nights
+972f2e12 docs(plan): decide the senior packet and harden it into the close-out plan
+58b5a5a5 docs(handoff): add the senior decision packet for the 2026-12-10 close-out
+e8869c4f Merge pull request #88 from llevaachingada/repo-cleanup-2026-12-08
+C:/Users/hunte/Hrns/hornlab-search                                           03a1992f [task/closeout-scorer-queue-2026-12-10]
+C:/Users/hunte/Hrns/hornfab-build-lane                                       4247f1c6 [build-lane-2026-12-08]
+C:/Users/hunte/Hrns/hornfab-cleanup                                          8c3a85ee [repo-cleanup-2026-12-08]
+C:/Users/hunte/Hrns/hornfab-explorer                                         e64b66e4 [explorer-live-2026-12-08]
+C:/Users/hunte/Hrns/hornlab-search/.claude/worktrees/hungry-sinoussi-4bc609  af910ad5 [claude/hungry-sinoussi-4bc609]
+
+=== 0.2 implementation digest and acceptance (S-01) ===
 .venv\Scripts\python.exe -B -c "from hornlab_search.design.generators import cd_backbone_rows_family as f; d=f.implementation_digest(); print(d); print(d in f.accepted_digests())"
-"=== 0.2 inventory ==="
+3c0e0079b926fcf4cebccc890a2bbf6c4fe4780c92a7a1b69b1b68cbd96e03e3
+True
+
+=== 0.2 replay inventory (S-02) ===
 .venv\Scripts\python.exe -B -m tools.geometry.rows_bb_replay_parity --inventory
-"=== 0.2 grid diff vs a0d75877 ==="
+{
+ "by_kind": {
+  "beak_v1": 953,
+  "rows_bb_v1": 195
+ },
+ "by_rows_bb_digest": {
+  "344c386ea472cc15c39576939e44bfe7fea8281985fa9a86a27f7e7e47fe9e08": 14,
+  "3c0e0079b926fcf4cebccc890a2bbf6c4fe4780c92a7a1b69b1b68cbd96e03e3": 63,
+  "3ce85c423949e196a6abf7b5da29360fe7aac8baffed0c4c3d94b4405fb19607": 871,
+  "d6fb8c3a1154be443ddde791e381e3280ae67cecb7675b757cb5c7dfc1355ea1": 200
+ },
+ "designs": 1148,
+ "multi_digest_designs": 0
+}
+
+=== 0.2 grid.py diff a0d75877..HEAD (D-02 predicate) ===
 git diff a0d75877 HEAD -- hornlab_search/design/generators/grid.py
-"(end diff)"
-"=== 0.2 gh pr list ==="
+(no output)
+
+=== 0.2 GitHub state ===
 gh pr list --state all --limit 6
-"=== 0.2 gh run list ==="
+89	Reseed home horns with strict 80 x 50 constancy	task/08-home-reseed-2026-12-08	CLOSED	2026-12-09T03:08:12Z
+88	Repo cleanup: inventory, front door, archive old plans (draft)	repo-cleanup-2026-12-08	MERGED	2026-12-09T02:04:25Z
+87	Build lane: printable horns, drivers, GUI freeze, defects (draft)	build-lane-2026-12-08	MERGED	2026-12-09T02:04:23Z
+86	Explorer: live index, home goal ranking, visuals (draft)	explorer-live-2026-12-08	MERGED	2026-12-09T02:04:21Z
+85	Explorer opens on the home goal; Explorer and build lane plans	hornfab-all-2026-11-18	MERGED	2026-12-09T01:09:44Z
+84	Bayesian studies repaired, horn + woofer GPU library, math audit	hornfab-all-2026-11-18	MERGED	2026-12-08T23:30:37Z
+
 gh run list --branch main --limit 3
-"=== timestamp ==="
-Get-Date -Format o
-Stop-Transcript | Out-Null
-Process ID: 13800
-PSVersion: 5.1.26100.9818
-PSEdition: Desktop
-PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
-BuildVersion: 10.0.26100.9818
-CLRVersion: 4.0.30319.42000
-WSManStackVersion: 3.0
-PSRemotingProtocolVersion: 2.3
-SerializationVersion: 1.1.0.1
-**********************
-=== 0.1 repo health ===
+completed	success	pages build and deployment	pages-build-deployment	main	dynamic	48569207017	8m40s	2026-12-10T14:33:21Z
+completed	success	Merge pull request #88 from llevaachingada/repo-cleanup-2026-12-08	Docs check	main	push	48569207681	1m4s	2026-12-10T14:33:21Z
+completed	success	Merge pull request #87 from llevaachingada/build-lane-2026-12-08	Docs check	main	push	48567252629	1m25s	2026-12-10T14:23:47Z
 
-=== 0.1 git status / log / worktrees ===
-
-
-
-=== 0.2 digest ===
-
-=== 0.2 inventory ===
-
-=== 0.2 grid diff vs a0d75877 ===
-
-(end diff)
-=== 0.2 gh pr list ===
-
-=== 0.2 gh run list ===
-
-=== timestamp ===
+=== 0.2 timestamp of this verification ===
 2026-12-10T19:07:21.2693159-05:00
-**********************
-Windows PowerShell transcript end
-End time: 20261210190721
-**********************
+
+Result: digest `3c0e...` accepted; 1148 designs with `multi_digest_designs: 0`; grid diff empty;
+#85-#88 MERGED, #89 CLOSED. Matches the plan's expected values.

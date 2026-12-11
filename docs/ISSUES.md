@@ -6,6 +6,7 @@
 - DONE (Phase 4.1-4.5 / D-06): exact clearance v2 additive (v1 frozen), placement policy v1 record, F1-F4 predicates with witnesses, deterministic frontier, vendored fixtures (clearance skips gone), phase-seed sign fixed (diagnostic). 62 focused + 97 adjacent tests pass; mutation 8/8 killed.
 - OPEN (4.6/G4): `mounting.aperture_blend_mm` (D-07) blocked while the campaign runs (edits `config.py` + mesher adapter). G4 stays open.
 - OPEN (owner, WP7a lane): `tests/system/test_assembly_pose.py` vendored-fixture one-line patch is in `NOTES_FOR_SENIOR.md`.
+- DONE (G1 reconciliation): probe copies run from their committed path, `phase0_state.txt` holds the real 0.2 bytes, F3/F5/F6 wording tightened in the evidence files.
 
 ## 2026-12-10 (20:05 ET) - D-13 preset adopted
 

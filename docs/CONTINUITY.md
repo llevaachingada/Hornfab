@@ -20,6 +20,8 @@
   transcript (F4), and the latent parity-tool ambiguity gap is recorded as OPEN with its exact repair
   (F1). F3/F5/F6 wording tightened in the evidence files.
 - **4.6 blocked** (edits `config.py`/mesher adapter; campaign live); G4 stays open until it lands.
+- Also in the follow-up commit: the G1 reconciliation artifacts themselves (runnable probe copies,
+  the real phase-0 output bytes, tightened wording in `beak_identity.md`/`cohorts.md`).
 
 ## 2026-12-10 (20:05 ET) - D-13 adopted: project preset `ollama-cloud-flash`
 

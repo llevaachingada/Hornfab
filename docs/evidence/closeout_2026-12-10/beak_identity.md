@@ -91,7 +91,9 @@ legal horn`: rim-beak order / envelope), consistent with the 2026-12-09 census q
 
 ## Outcome (D-03)
 
-**Typed refusal `beak_v1_identity_drift`.** The predicates decide it:
+**Typed refusal `beak_v1_identity_drift`.** `beak_v1_identity_drift` is the documentary label for
+this outcome; the operative refusals in the tree are the strict-intake `GeneratorRecipeError` and the
+closed BO surface (`_load_pool`). The predicates decide it:
 
 1. Collapse test: failed to find a collapse (201 distinct `x` -> 200 distinct rebuilt hashes; 0
    collapsed). There is no dropped-row-parameter reconstruction bug to repair, so predicate 1's
@@ -100,7 +102,9 @@ legal horn`: rim-beak order / envelope), consistent with the 2026-12-09 census q
    whose value is the historical parent implementation digest. Reproducing the recorded hash would
    require rewriting that field in the rebuilt params, i.e. redefining stored identity - forbidden
    by D-03 ("Never redefine `design_hash`") and D-02.
-3. C admission therefore stays closed on this cohort (`_load_pool` unchanged); this cohort is not
+3. C admission therefore stays closed on this cohort; the `_load_pool` text is unchanged against
+   the D-02 baseline `a0d75877` (its generated-rows surface refusal predates that commit), so this
+   investigation neither opened nor closed that path. This cohort is not
    used. Nothing was allow-listed, no threshold was lowered and no design hash was redefined.
 
 Note for the owner (also in `NOTES_FOR_SENIOR.md`): `3ce85c…` is the allow-listed digest, so the
