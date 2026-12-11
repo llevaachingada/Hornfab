@@ -1,5 +1,17 @@
 # ISSUES
 
+## 2026-12-10 (code agent, 19:40 ET) - close-out code status after S.3/Q2
+
+- CLOSED (S.3): full offline suite 0 new failures vs baseline; 13 baseline failures now pass; the residual 62 IDs are the BoTorch/gpytorch capability group for the bayes lane.
+- CLOSED (Q2/D-11): provenance sidecar (`provenance.json`, one entry per start/resume) + 13 tests + `--target search` green.
+- CLOSED (1.1): P0 re-apply WONTFIX (D-02).
+- CLOSED (1.4/D-03): typed refusal `beak_v1_identity_drift`; C admission stays closed.
+- DONE (1.6): cohort file; 118fae69 / 0d1e30f6 / 23ccca8b non-poolable (D-11).
+- DONE (2.1): install-check run 48679533370 success on both OS; doctor backend+gpu only.
+- OPEN (1.2): native parity rebuild running; allowlist untouched so far.
+- OPEN (2.3-2.6): full suite in both lanes + native category wait for an idle machine (campaign live).
+- OPEN (Phase 4.4): `tests/system/test_clearance.py` skips on the missing gitignored `system_runs/` fixture; routed to the WP7a hermetic-fixture work.
+
 ## 2026-12-10 (19:20 ET) - campaign live
 
 - LIVE: `campaign_home_2026-12-11` (owner launched). Check `gate_receipts.jsonl` for `g_s4` first.

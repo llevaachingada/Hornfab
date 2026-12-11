@@ -45,10 +45,10 @@ move; merges into `main`; Hugging Face uploads; package installs; production obj
 
 | Phase | Gate | Status (2026-12-10 authoring) |
 |---|---|---|
-| S Upgraded Home scorer (D-21) | G-S0..S5 | S.1-S.2 done (8 unit tests, CPU gates, 335 targeted tests); full suite and GPU gates S4/S5 open |
-| 0 Record truth | G0 | Plan, ACTIVE_STATE, ledger note, CONTINUITY, ISSUES and the Home integrated readout committed; 0.2, 0.4, 0.5 open |
-| 1 Identity and provenance | G1 | Not started. Digest `3c0e...` current and accepted (verified) |
-| 2 Validation | G2 | Not started. `install-check.yml` never run |
+| S Upgraded Home scorer (D-21) | G-S0..S5 | S.1-S.3 done (8 unit tests, CPU gates, 335 targeted tests, full suite 0 new failures vs baseline); GPU gates S4/S5 are the campaign's first jobs |
+| 0 Record truth | G0 | 0.2 and 0.5 done (`phase0_state.txt`, `worktrees.txt`); 0.3 done in the plan commit; 0.4 owner-reserved (preset left untouched) |
+| 1 Identity and provenance | G1 | 1.1 closed WONTFIX; 1.4 typed refusal `beak_v1_identity_drift`; 1.5 provenance sidecar + 13 tests; 1.6 cohorts written; 1.2 parity rebuild running; 1.3 pending its result. Digest `3c0e...` current and accepted (verified) |
+| 2 Validation | G2 | 2.1 install-check success (macOS+Windows, run 48679533370); 2.2 `lane_coverage.py` + 9 tests; 2.3-2.6 wait for an idle machine |
 | 3 Acoustic contract | G3 | Not started. W1/W2/W3 on `main`, unwired |
 | 4 Placement and enclosure | G4 | Not started. Phase-seed sign defect confirmed in code |
 | 5 Optimizer repair | G5 | Not started. Both TuRBO failure messages located |

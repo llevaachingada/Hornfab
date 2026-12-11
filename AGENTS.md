@@ -37,6 +37,12 @@ the W1-based Home fitness (`search/home_fitness.py`) while the v11 J stays in `t
 only; no objective version; never rank it against J. `mounting.aperture_blend_mm` (D-07) is
 sanctioned the same way when Phase 4.6 lands.
 
+## Owner amendment 2026-12-10 (close-out plan): `mounting.aperture_blend_mm`
+
+`mounting.aperture_blend_mm` is a sanctioned brief key: the radius in mm of the mouth-to-baffle
+blend, >= 0, default 0 (unchanged geometry), distinct from `edge_mm`; `plan_type 1` only. Adding it
+does not change any stored identity at 0.
+
 ## One consolidated checkout (owner amendment 2026-11-12)
 
 Work only in `C:/Users/hunte/Hrns/hornlab-search`; no worktrees or private copies unless the owner

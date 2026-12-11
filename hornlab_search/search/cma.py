@@ -482,6 +482,8 @@ def _prepare(cfg, run_dir: Path, mode: str, backend, store, cache_dir, trace_fra
         base.pop("started_utc")
         base["resumes"] = resumes
         rundir.update_run_json(run_dir, **base)
+    # D-11 (2026-12-10): one provenance entry per start/resume, beside run.json (keys unchanged).
+    rundir.write_run_provenance(run_dir, cfg, event="start" if first else "resume")
     return run_dir, backend, ctx
 
 

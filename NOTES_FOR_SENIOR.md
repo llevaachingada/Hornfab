@@ -2619,3 +2619,15 @@ other (AGENTS.md "J is not comparable across briefs").
 No file was changed across lanes. Decision needed from the owner/main session: keep one family
 (recommended: the owner's stated 0.0625 ratio, i.e. the home_goal_2026-12-08 file) or keep both and
 label every table with its brief path. Until then, Explorer goals point only at the home_goal file.
+
+## 2026-12-10 (code agent, Phase 1.4) - beak_v1 identity: typed refusal beak_v1_identity_drift
+
+D-03 predicates decide it: 201 distinct row knob vectors re-materialise to 200 distinct rebuilt
+designs (0 collapsed), so no row parameters are dropped; the only recorded-vs-rebuilt hash-input
+difference is params.grid.rows.parent_rows.implementation_sha256 (historical 3ce85c... /
+d6fb8c... vs today's accepted 3c0e...). Reproducing the recorded hashes would require rewriting
+that wrapper field (a new identity rule), so the cohort is refused and C stays closed. Evidence:
+docs/evidence/closeout_2026-12-10/beak_identity.md. Note: 3ce85c... is allow-listed, so that
+100-row group's geometry is expected to rebuild byte-identically; only the digest label differs.
+An owner decision could later authorise carrying the recorded wrapper block through recipe rebuilds,
+but that is not in this plan and changes stored identity semantics.

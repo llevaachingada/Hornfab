@@ -5,18 +5,18 @@
 **This is a pointer, not authority.** It names where current state lives and what was verified when
 it was last written. If it disagrees with the tools below, the tools win.
 
-Last checked **2026-12-10** (Now block) in the canonical checkout on `docs/senior-decision-packet-2026-12-10` over `main`
-`e8869c4f`; older blocks below were checked 2026-11-25..2026-12-08. Older dated state moved to [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
+Last checked **2026-12-10 (19:35 ET)** in the canonical checkout on `task/closeout-scorer-queue-2026-12-10`
+over `03a1992f` (campaign from 19:20 ET; older blocks below checked 2026-11-25..2026-12-08). Older dated state moved to [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
 
 New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md); stock RD2 110% queue is refused until its policy is reconciled.
 
-## Now (2026-12-10, 18:40 ET)
+## Now (2026-12-10, 19:35 ET)
 
-- **Plan:** [close-out plan](plan/closeout_2026-12-10/00_README.md) - decisions D-01..D-20 made; Phase 0 (record truth) is next, then identity/provenance, validation, measurement contract, placement, optimizer repair, data safety.
+- **Plan / code agent:** [close-out plan](plan/closeout_2026-12-10/00_README.md) D-01..D-22. S.3 full offline suite **green vs baseline** (0 new failures); Phase 0 verified; Q2 `provenance.json` sidecar landed (D-11); 1.4 beak typed refusal `beak_v1_identity_drift`; 1.6 cohorts; 2.1 install check success (both OS). 1.2 native parity rebuild running.
 - **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md) met at verify tier under W1: `04d3561b8b20` worst-plane RMS 2.18 deg, 479 mm wide ([W1 readout](evidence/refill_home_2026-12-11/W1_READOUT.md)). Search J tracks W1 only loosely; V12-A research fitness is D-21.
-- **Queue:** `campaign_home_2026-12-11` LIVE since 19:20 ET (supersedes the refill night in 07).
+- **Queue:** `campaign_home_2026-12-11` LIVE since 19:20 ET (supersedes the refill night in 07); paused at 19:22 ET for one code commit (provenance sidecar), then resumed.
 - **Last night:** `home_extension_2026-12-09` finished 2026-12-10 11:59 ET, exit 1; dimple/X-waist/roll stopped on bound pins; TuRBO arms failed at 0 evals (D-17).
-- **Identity:** `rows_bb_v1` digest `3c0e...` current and accepted; the grid memory optimisation stays reverted (D-02).
+- **Identity:** `rows_bb_v1` digest `3c0e...` current and accepted; the grid memory optimisation stays reverted (D-02). Run provenance is recorded per start in `provenance.json`.
 - Everything below is older.
 
 ## Verify first (never trust this file alone)

@@ -1,5 +1,18 @@
 # CONTINUITY
 
+## 2026-12-10 (19:40 ET) - Code agent: S.3 green, Q2 provenance sidecar, phases 0-2.2 recorded
+
+- **S.3 (D-21 G-S3):** full offline suite `runs/junit/closeout_S3_full.xml`: 7440 passed / 58 failed / 40 skipped / 4 errors in 574 s; ID-level vs `baseline_2026-12-01.xml`: **0 new failures**, 13 baseline failures now pass. The 62 non-pass IDs are the BoTorch/gpytorch capability group for the bayes lane (D-04); one new capability skip (`two_way_library[turbo]`). Evidence `docs/evidence/closeout_2026-12-10/S3_full_suite.md`.
+- **Phase 0:** 0.2 digest `3c0e0079...` + True; inventory 1148 designs, multi_digest 0; grid diff empty; PRs #85-88 MERGED, #89 CLOSED. 0.5 worktree inventory written (build lane 124 untracked STEP; cleanup/explorer clean; hungry-sinoussi branch not in main). 1.1 ISSUES P0 re-apply closed WONTFIX (D-02).
+- **Q2 (D-11) provenance sidecar:** `rundir.write_run_provenance()` -> `<run_dir>/provenance.json` (`hornfab-run-provenance-v1`, one entry per start/resume: git head/branch/dirty/porcelain sha/scoped dirty paths, import path, interpreter, generators-tree sha256, family digest, config sha, path-free brief hash; best effort, never raises). Wired at `cma._prepare`, the CLI verify new-run block and `gui.study_jobs.prepare_verify_run`; `run.json` keys unchanged. 13 new tests; `--target search` 1182 passed / 47 failed / 27 skipped / 4 errors in 649 s, all 51 non-passes the pre-existing BoTorch capability group (51 in the same 128 files in S3; 18/18 captured IDs match; full-suite rerun is Phase 2.3).
+- **1.4 (D-03):** beak_v1 strict intake: 201 distinct knob vectors -> 200 distinct rebuilt designs (0 collapsed); the only recorded-vs-rebuilt diff is `params.grid.rows.parent_rows.implementation_sha256` (historical 3ce85c/d6fb vs today 3c0e) -> typed refusal `beak_v1_identity_drift`; C stays closed. Evidence `docs/evidence/closeout_2026-12-10/beak_identity.md`.
+- **1.6:** 130 runs in 2026-12-09T20:00Z..2026-12-10T23:59Z; 118fae69 (102), 0d1e30f6 (17), 23ccca8b (3), a0d75877 (8); the first three non-poolable per D-11. `cohorts.md`.
+- **2.1:** install-check.yml run 48679533370 **success** on macOS + Windows (3m10s); doctor 12 checks, 2 failed = backend + gpu (the allowed set); versions in `phase2_install_check.md`.
+- **2.2:** `tools/agent/lane_coverage.py` (union coverage, capability/env-gate classes, `--routed ID=ISSUE`) + 9 synthetic-XML tests; the two real full-suite lanes wait for an idle machine.
+- **1.2** native parity rebuild running (`parity_rebuild.log`); allowlist write only if every design is identical.
+- Campaign paused by owner at 19:22 ET (`runs/nights/campaign_home_2026-12-11_p1/PAUSE`) so this commit is the single code state the campaign resumes on; PAUSE removed after the push.
+- Also in this commit: the D-07 `mounting.aperture_blend_mm` owner amendment in AGENTS.md (Phase 4.6 precondition; sanctioned key, default 0 unchanged).
+
 ## 2026-12-10 (19:20 ET) - Home campaign LAUNCHED (owner yes)
 
 - `campaign_home_2026-12-11_p1..p4` launched 19:20 ET, controller pid 22700, log `runs/nights/queue_campaign_home_2026-12-11.log`; pre-launch lanes free, VRAM 1146 MiB. First jobs: disk gate (admitted), `s4_probe` (scorer end-to-end) then `g_s4`.
