@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-11 (02:36 ET) - Successor r2 LIVE (owner-authorized restart)
+
+- Controller pid 35932 detached; `runs/nights/queue_campaign_home_2026-12-11_successor.log` shows `starting campaign_home_2026-12-11_r2`; chain r2 -> r3 -> r4.
+- Gates admitted: disk 93.42 GiB; `requires` on the P1 pair + 748a (30/30/32 valid, coherent checkpoints, run-id pins).
+- First resume `n420_d5f6_fit_c2` (`--resume runs/20261211T003653Z-screen-b5551e --budget 153`); the stale lock pid 39788 was taken over by the documented path and now names the live resume; first new row n=30 design `d1c88f079a6e`, objective 1.1961, not cached. GPU 1711/8188 MiB, 100% during the solve.
+- Runtime frozen: no imported-code or campaign-config edits until the queue completes or an integrity incident requires a pause. Old p1..p4 PAUSE files remain; successor nights have none.
+
 ## 2026-12-11 - Campaign closeout repair: scoring support, strict continuity, TuRBO/CMA-ME, gates and successor (CPU-only)
 
 - **Status:** branch `task/closeout-scorer-queue-2026-12-10`, HEAD `4d4371c1` + this commit. Focused validation: 346 + 236 + 180 production-lane tests (0 failed; 6 BoTorch capability skips in the production lane) and 64 in the sanctioned bayes lane (0 skipped); four strict-resume checks, P1 gate admission and three night dry-runs exit 0. No GPU/solve/mesh/launch; the stale lock was not touched. Owner authorization for restart still required.
