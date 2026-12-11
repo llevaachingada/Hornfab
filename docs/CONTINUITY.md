@@ -1,5 +1,26 @@
 # CONTINUITY
 
+## 2026-12-10 (20:15 ET) - Phase 4.1-4.5 complete (WP7a placement); gate G1 verified PASS
+
+- **Phase 4.1-4.5 (D-06, R-12..R-15; Agent S):** tests first, then `exact_triangle_box_v2` added
+  additively to `system/boundarylab/collision.py` (v1 byte-identical), new `system/placement/**`
+  (policy v1 record, F1-F4 predicates with witnesses, deterministic frontier), the phase-seed sign
+  fixed to `arg(horn) - arg(woofer)` (diagnostic; not a stored identity), ~1.3 MB vendored fixtures,
+  and `docs/evidence/placement_frontier_2026-12-10/`. Focused `tests/system/placement` +
+  `tests/system/test_clearance.py`: **62 passed, 0 failed, 0 skipped** (junit
+  `placement_phase4_reconcile.xml`); adjacent system suites 97 passed; mutation harness **8/8 killed**.
+  Clearance tests no longer skip on the gitignored `system_runs/`. Two findings recorded in
+  `NOTES_FOR_SENIOR.md`: a v1 edge-witness defect (v1 frozen; v2 corrects it) and a
+  `test_assembly_pose.py` vendored-fixture patch for its owner.
+- **Gate G1 verified PASS** by the independent verifier from primary artifacts: 1.1 revert recorded,
+  1.2 parity log + bounded re-run identical, 1.3 allowlist tool-authorship proven byte-for-byte,
+  1.4 refusal reproduced, 1.5 13/13 provenance tests, 1.6 cohort counts reproduced. Findings
+  reconciled here: the committed beak probes now find the repo root from their own location
+  (verifier F2), `phase0_state.txt` now carries the real 0.2 bytes instead of a command-less
+  transcript (F4), and the latent parity-tool ambiguity gap is recorded as OPEN with its exact repair
+  (F1). F3/F5/F6 wording tightened in the evidence files.
+- **4.6 blocked** (edits `config.py`/mesher adapter; campaign live); G4 stays open until it lands.
+
 ## 2026-12-10 (20:05 ET) - D-13 adopted: project preset `ollama-cloud-flash`
 
 - Owner answered D-13: adopt the working-tree preset. Committed `.opencode/oh-my-opencode-slim.json`

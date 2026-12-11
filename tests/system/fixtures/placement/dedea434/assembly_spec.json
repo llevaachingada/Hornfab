@@ -1,0 +1,262 @@
+{
+  "case_dir": "system_runs\\system\\hf_assemblies_2026-12-01\\20261201T054239Z-assembly-64500-dedea434",
+  "case_name": "horn_assembly",
+  "configuration": {
+    "symmetry_config": {
+      "mode": "off"
+    }
+  },
+  "document_id": "vented",
+  "document_name": "vented",
+  "expectations": {
+    "interior_tetrahedra_min": 100,
+    "mmd_kg": 0.035,
+    "motion_axis": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "horn": {
+    "mesh_path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\system\\ref_case\\horn_full\\lecleach_rollback_1in_v6_9e02db06ecc3\\mesh.msh",
+    "mesh_role": "full_domain",
+    "name": "horn",
+    "scale_factor": 1.0,
+    "source_group": "SD1D1001",
+    "translation_mm": [
+      0.0,
+      328.674157,
+      13.0
+    ]
+  },
+  "mesh_name": "vented",
+  "overrides": {
+    "cap_diameter_m": 0.05,
+    "cone_depth_m": 0.04,
+    "depth_m": 0.42,
+    "detail_size_m": 0.009,
+    "driver_diameter_m": 0.26050655986823856,
+    "driver_y_m": 0.098,
+    "height_m": 0.62,
+    "mesh_size_m": 0.03,
+    "port_area_m2": 0.002827433388,
+    "port_length_m": 0.22,
+    "port_nfr": 0.12,
+    "port_roundover_m": 0.008,
+    "port_wall_m": 0.003,
+    "port_y_m": -0.13,
+    "surround_width_m": 0.012,
+    "wall_m": 0.018,
+    "width_m": 0.42
+  },
+  "pose": {
+    "cabinet_bbox_mm": [
+      -210.0,
+      -310.0,
+      -420.0,
+      210.0,
+      310.0,
+      0.0
+    ],
+    "cabinet_dims_mm": [
+      420.0,
+      620.0,
+      420.0
+    ],
+    "cabinet_sha256": "72d995426953b554",
+    "clearance": {
+      "aabb_gap_m": 0.009999999999999998,
+      "bounds": "exact triangle-vs-box distance for BL's rectangular vented enclosure; distance_exact=False means min_distance_m is a lower bound at the search cutoff (still enough to prove PASS when it is >= min_gap_m)",
+      "detail": {
+        "cabinet_box": {
+          "hi_m": [
+            0.21,
+            0.31,
+            0.0
+          ],
+          "lo_m": [
+            -0.21,
+            -0.31,
+            -0.42
+          ],
+          "size_m": [
+            0.42,
+            0.62,
+            0.42
+          ]
+        },
+        "cutoff_m": 0.05,
+        "extra_solids": [
+          {
+            "hi_m": [
+              0.1576,
+              0.2556,
+              0.0
+            ],
+            "lo_m": [
+              -0.1576,
+              -0.059599999999999986,
+              -0.1406
+            ],
+            "size_m": [
+              0.3152,
+              0.3152,
+              0.1406
+            ]
+          }
+        ],
+        "horn_bbox_m": [
+          [
+            -0.1166727878710462,
+            0.2120013691289538,
+            0.009999999999999998
+          ],
+          [
+            0.1166727878710462,
+            0.44534694487104615,
+            0.15287388726248882
+          ]
+        ],
+        "triangles_tested": 886
+      },
+      "distance_exact": true,
+      "intersecting": false,
+      "kind": "horn_box_clearance_v1",
+      "method": "exact_triangle_box_v1",
+      "min_distance_m": 0.010440306440626853,
+      "min_gap_m": 0.003,
+      "nested": null,
+      "status": "PASS",
+      "witness_box_m": [
+        -2.520596726843255e-18,
+        0.31,
+        0.0
+      ],
+      "witness_horn_m": [
+        -2.520596726843255e-18,
+        0.31299999976236575,
+        0.009999999999999998
+      ]
+    },
+    "clearance_mm": 3.0,
+    "detail": {
+      "cabinet_inputs": {
+        "external_depth_mm": 420.0,
+        "external_height_mm": 620.0,
+        "external_width_mm": 420.0
+      },
+      "driver_frame": {
+        "center_y_mm": 98.0,
+        "depth_behind_baffle_mm": 140.6,
+        "frame_od_mm": 315.2
+      },
+      "geometry_payload": {
+        "cabinet_sha256": "72d995426953b554",
+        "clearance_mm": 3.0,
+        "horn_design_hash": "f04827bc5973",
+        "horn_mesh_sha256": "9b4057c27ba72779dc07bbf4a50f910ea9223fb982f0071cb0fb3139cf49815d",
+        "layout": "seated_overhang",
+        "translation_mm": [
+          0.0,
+          328.674157,
+          13.0
+        ]
+      },
+      "source_frame": "horn throat near z=0, mouth at +z, axis on x=y=0"
+    },
+    "dx_mm": 0.0,
+    "dy_mm": 328.674157,
+    "dz_mm": 13.0,
+    "geometry_id": "e103801d9faca608",
+    "horn_bbox_mm": [
+      -116.6727878710462,
+      -116.6727878710462,
+      -3.000000000000001,
+      116.6727878710462,
+      116.6727878710462,
+      139.8738872624888
+    ],
+    "horn_design_hash": "f04827bc5973",
+    "horn_mesh_path": "system_runs/system/ref_case/horn_full/lecleach_rollback_1in_v6_9e02db06ecc3/mesh.msh",
+    "horn_mesh_sha256": "9b4057c27ba72779dc07bbf4a50f910ea9223fb982f0071cb0fb3139cf49815d",
+    "horn_world_bbox_mm": [
+      -116.6727878710462,
+      212.0013691289538,
+      9.999999999999998,
+      116.6727878710462,
+      445.34694487104616,
+      152.87388726248884
+    ],
+    "kind": "horn_cabinet_pose_v1",
+    "layout": "seated_overhang",
+    "legal": true,
+    "silhouette": {
+      "front_view_area_mm2": 22867.546942541067,
+      "front_view_x_overlap_mm": 233.3455757420924,
+      "front_view_y_overlap_mm": 97.9986308710462,
+      "mouth_lower_lip_below_top_mm": 97.9986308710462,
+      "projection_overlap_is_not_a_collision": true
+    },
+    "support": "unmodeled_cantilever",
+    "transform_m": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.32867415699999997
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.013
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation_mm": [
+      0.0,
+      328.674157,
+      13.0
+    ]
+  },
+  "preferences": {
+    "freq_count": 3,
+    "freq_max_hz": 100.0,
+    "freq_min_hz": 30.0,
+    "observation_distance_m": 2.0,
+    "polar_angle_step_deg": 90.0
+  },
+  "provider_id": "blab.vented_enclosure",
+  "provider_root": "C:\\Users\\hunte\\Github\\boundary-lab\\geometry_providers",
+  "runner_version": "v1",
+  "source": {
+    "cap_diameter_m": 0.05,
+    "cone_depth_m": 0.04,
+    "depth_m": 0.42,
+    "detail_size_m": 0.009,
+    "driver_diameter_m": 0.26050655986823856,
+    "driver_y_m": 0.098,
+    "height_m": 0.62,
+    "mesh_size_m": 0.03,
+    "port_area_m2": 0.002827433388,
+    "port_length_m": 0.22,
+    "port_nfr": 0.12,
+    "port_roundover_m": 0.008,
+    "port_wall_m": 0.003,
+    "port_y_m": -0.13,
+    "surround_width_m": 0.012,
+    "wall_m": 0.018,
+    "width_m": 0.42
+  }
+}

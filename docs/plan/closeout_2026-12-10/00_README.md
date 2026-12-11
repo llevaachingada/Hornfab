@@ -50,7 +50,7 @@ move; merges into `main`; Hugging Face uploads; package installs; production obj
 | 1 Identity and provenance | G1 | 1.1 closed WONTFIX; 1.2 parity 100 % identical (different/failed/ambiguous 0; 6 no_mesh); 1.3 allowlist tool-written, `d6fb8c…` added; 1.4 typed refusal `beak_v1_identity_drift`; 1.5 provenance sidecar + 13 tests; 1.6 cohorts written. Digest `3c0e...` current and accepted (verified) |
 | 2 Validation | G2 | 2.1 install-check success (macOS+Windows, run 48679533370); 2.2 `lane_coverage.py` + 9 tests; 2.3-2.6 wait for an idle machine |
 | 3 Acoustic contract | G3 | Not started. W1/W2/W3 on `main`, unwired |
-| 4 Placement and enclosure | G4 | Not started. Phase-seed sign defect confirmed in code |
+| 4 Placement and enclosure | G4 | 4.1-4.5 done (v2 additive, policy v1 record, F1-F4 with witnesses, vendored fixtures, frontier; 62 focused + 97 adjacent tests, mutation 8/8); 4.6 (D-07) blocked while the campaign runs |
 | 5 Optimizer repair | G5 | Not started. Both TuRBO failure messages located |
 | 6 Data and install | G6 | Not started |
 | 7 Product path | G7 | Goal met at verify tier under W1 (`04d3561b8b20`, 2.18 deg); refill staged and held for review (07); V12-A path D-21 |

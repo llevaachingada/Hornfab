@@ -2643,3 +2643,44 @@ holds labs/hunter-4060/{manifest,text,solve,dataset} tars; the manifest tar rest
 owner decision: accept the Hub as the backup of record (retiring D-09's empty-staging premise) or
 authorise tools/hf_sync.py pull --lab hunter-4060 --into dataset_ext/hunter-4060. Summary:
 docs/evidence/closeout_2026-12-10/F_SUMMARY.md.
+
+## 2026-12-11 (Agent S, Phase 4.1-4.5) - placement: non-owned patches and findings
+
+1. **Non-owned patch (tests/system/test_assembly_pose.py): make the real-horn tests CI-visible
+   through the vendored fixture.** The two real-geometry tests still gate on
+   `_REAL_HORN = ... / "system_runs" / "system" / "ref_case"...` and skip on a clean clone. WP7a
+   section 6.1 says existing tests switch their mesh source to the vendored fixture. Exact patch:
+
+   ```diff
+   -_REAL_HORN = Path(__file__).resolve().parents[2] / "system_runs" / "system" / "ref_case" / (
+   -    "horn_full/lecleach_rollback_1in_v6_9e02db06ecc3/mesh.msh")
+   +_REAL_HORN = Path(__file__).resolve().parents[0] / "fixtures" / "placement" / "dedea434" / "mesh.msh"
+   ```
+   The fixture is the byte-identical dedea434 mesh (sha256 9b4057c2...), already committed by this
+   phase. Owner: system-test lane. Not applied here because test_assembly_pose.py is outside the
+   Agent S ownership list.
+
+2. **v1 collision defect (recorded, v1 frozen).** `boundarylab/collision.py::_closest_segment_segment`
+   returns `p2 + d2 * s` for the second witness instead of `p2 + d2 * t`, so v1's edge-to-edge term
+   can overstate a gap (e.g. 3.000 mm reported where the exact gap is 2.725 mm on dedea434 dz=0,
+   320x500x360 cabinet). v1 stays byte-identical for replay; v2 (`exact_triangle_box_v2`) computes its
+   own edge term with the corrected helper. If a future replay needs the v1 *value* to change, that is a
+   new method id, not an edit. Evidence: docs/evidence/placement_frontier_2026-12-10/README.md.
+
+3. **test_runner mapping gap.** `tools/agent/test_runner.py --mapped` has no `system` or `placement`
+   target yet (WP7a 7a-7 owns that wiring). Mapping `boundarylab/collision.py` currently falls back to
+   the GUI subsystem and `.opencode/oh-my-opencode-slim.json` forces FULL, which is why this phase's
+   validation used the focused `tests/system/placement` suite plus `tests/system/test_clearance.py`
+   (62 tests) rather than a full run. The live campaign forbids native/BEM tests in this window.
+
+## 2026-12-10 (code agent, gate G1 reconciliation) - parity tool ambiguity gap (latent)
+
+Independent verifier finding F1: tools/geometry/rows_bb_replay_parity.py gives a multi-digest
+design the verdict ambiguous_rows_bb_digest WITHOUT a digest key (around lines 153-157) and the
+summary skips rows without a digest (around lines 195-199). So summary[digest].ambiguous can never be
+non-zero, n excludes ambiguous designs, and the --write-allowlist condition cannot see a digest that
+is also carried by a multi-digest design - which would violate D-02's "every design of a digest"
+rule in a future population. Today multi_digest_designs = 0, so the d6fb8c 200/200 allowlist entry is
+unaffected. Not changed in this pass (the tool already produced committed evidence). Smallest repair
+when approved: require _inventory(designs)["multi_digest_designs"] == 0 in the allowlist branch (or
+attribute each ambiguous design to each of its digests) plus a two-digest fixture test.

@@ -1,0 +1,62 @@
+{
+  "case_dir": "C:\\Users\\hunte\\Hrns\\hornlab-woofer-system-wt\\system_runs\\system\\bl_ref_case\\20261118T231100Z-assembly-62864-f62bf799",
+  "case_name": "horn_assembly",
+  "configuration": {
+    "symmetry_config": {
+      "mode": "off"
+    }
+  },
+  "document_id": "vented",
+  "document_name": "vented",
+  "expectations": {
+    "interior_tetrahedra_min": 100,
+    "mmd_kg": 0.035,
+    "motion_axis": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "horn": {
+    "mesh_path": "C:\\Users\\hunte\\Hrns\\hornlab-woofer-system-wt\\system_runs\\system\\ref_case\\horn_full\\lecleach_rollback_1in_v6_9e02db06ecc3\\mesh.msh",
+    "mesh_role": "full_domain",
+    "name": "horn",
+    "scale_factor": 1.0,
+    "source_group": "SD1D1001",
+    "translation_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "mesh_name": "vented",
+  "preferences": {
+    "freq_count": 3,
+    "freq_max_hz": 100.0,
+    "freq_min_hz": 30.0,
+    "observation_distance_m": 2.0,
+    "polar_angle_step_deg": 90.0
+  },
+  "provider_id": "blab.vented_enclosure",
+  "provider_root": "C:\\Users\\hunte\\Github\\boundary-lab\\geometry_providers",
+  "runner_version": "v1",
+  "source": {
+    "cap_diameter_m": 0.05,
+    "cone_depth_m": 0.04,
+    "depth_m": 0.36,
+    "detail_size_m": 0.012,
+    "driver_diameter_m": 0.2,
+    "driver_y_m": 0.1,
+    "height_m": 0.5,
+    "mesh_size_m": 0.04,
+    "port_area_m2": 0.002827433388,
+    "port_length_m": 0.22,
+    "port_nfr": 0.12,
+    "port_roundover_m": 0.008,
+    "port_wall_m": 0.003,
+    "port_y_m": -0.13,
+    "surround_width_m": 0.012,
+    "wall_m": 0.018,
+    "width_m": 0.32
+  }
+}
