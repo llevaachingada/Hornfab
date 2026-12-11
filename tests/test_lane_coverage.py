@@ -38,33 +38,43 @@ def test_capability_skip_in_one_lane_and_pass_in_the_other_is_covered(tmp_path, 
     ])
     bayes = _write(tmp_path, "bayes", [("t", "a", "passed", ""), ("t", "b", "passed", "")])
     assert lane_coverage.main([str(prod), str(bayes)]) == 0
-    assert "PASS (union coverage" in capsys.readouterr().out
+    assert "PASS (every union test ID actually passed" in capsys.readouterr().out
 
 
-def test_failure_in_one_lane_is_covered_by_a_pass_in_the_other(tmp_path):
+def test_failure_in_one_lane_is_not_erased_by_a_pass_in_the_other(tmp_path, capsys):
     prod = _write(tmp_path, "prod", [("t", "a", "failed", "boom")])
     bayes = _write(tmp_path, "bayes", [("t", "a", "passed", "")])
-    assert lane_coverage.main([str(prod), str(bayes)]) == 0
+    assert lane_coverage.main([str(prod), str(bayes)]) == 1
+    out = capsys.readouterr().out
+    assert "FAIL       t::a" in out
+    assert "PASS (union coverage" not in out
 
 
 def test_failure_in_both_lanes_fails_the_gate(tmp_path, capsys):
     prod = _write(tmp_path, "prod", [("t", "a", "failed", "boom")])
     bayes = _write(tmp_path, "bayes", [("t", "a", "error", "boom")])
     assert lane_coverage.main([str(prod), str(bayes)]) == 1
-    assert "FAIL BOTH  t::a" in capsys.readouterr().out
+    assert "FAIL       t::a" in capsys.readouterr().out
 
 
-def test_capability_skip_in_both_lanes_is_accepted(tmp_path):
+def test_capability_skip_in_both_lanes_is_not_coverage(tmp_path, capsys):
     prod = _write(tmp_path, "prod", [("t", "a", "skipped", "could not import 'botorch'")])
     bayes = _write(tmp_path, "bayes", [("t", "a", "skipped", "could not import 'botorch'")])
-    assert lane_coverage.main([str(prod), str(bayes)]) == 0
+    assert lane_coverage.main([str(prod), str(bayes)]) == 2
+    out = capsys.readouterr().out
+    assert "EXCLUDED   t::a" in out and "capability skip in both lanes" in out
+    # An explicit route is an exception, never a green pass.
+    assert lane_coverage.main([str(prod), str(bayes), "--routed", "t::a=ISSUE-1"]) == 0
 
 
-def test_explicit_env_gate_skip_is_accepted(tmp_path):
+def test_explicit_env_gate_in_both_lanes_is_not_coverage(tmp_path, capsys):
     message = "real Boundary Lab workflow gated off (set HORNLAB_BL_REAL_TESTS=1)"
     prod = _write(tmp_path, "prod", [("t", "a", "skipped", message)])
     bayes = _write(tmp_path, "bayes", [("t", "a", "skipped", message)])
-    assert lane_coverage.main([str(prod), str(bayes)]) == 0
+    assert lane_coverage.main([str(prod), str(bayes)]) == 2
+    out = capsys.readouterr().out
+    assert "EXCLUDED   t::a" in out and "environment gate in both lanes" in out
+    assert lane_coverage.main([str(prod), str(bayes), "--routed", "t::a=ISSUE-2"]) == 0
 
 
 def test_residual_skip_in_both_lanes_is_unresolved_then_routable(tmp_path, capsys):

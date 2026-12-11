@@ -1066,7 +1066,11 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
                 es.logger.add()
             except Exception:  # noqa: BLE001 - cma's own logging is optional
                 pass
-            gen += 1
+            if not gen_replaying:
+                # Only a generation told for the FIRST time advances the counter: a replayed
+                # generation is already counted in ``boundary`` (resuming used to add it again, so
+                # ``generation``/``pending.generation`` doubled on every resume).
+                gen += 1
             log.info("strict generation %d: best overall %s (%d draws, %d told, stop %r)", gen,
                      None if state["best"] is None else round(state["best"].objective, 4),
                      ss["draws"], ss["told"], ss["stop_reason"])

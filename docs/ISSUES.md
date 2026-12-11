@@ -1,5 +1,16 @@
 # ISSUES
 
+## 2026-12-11 - Campaign closeout repair landed; successor staged (not launched)
+
+- DONE: Q-F support audit (127/127 P1 responses supported; the defect is latent) with additive typed support keys and an exact replay pin; `home_w1_v1` unchanged (D-25).
+- DONE: strict continuity proven on the four real narrow runs (stored `spec_sha`, 0-dispatch replay, bit-identical pending vectors); resume-only `generation` double-advance fixed; paid-work tails 7/7/9/9 and cap compensation 153/153/151/151 recorded (D-24).
+- DONE: TuRBO durable benchmark journal (pre-evaluation exact x, idempotent recovery), strict cohort admission (normalize refusal, identity/dedup/constant/nonfinite, exact vs reconstructed) and one bounded fit retry; archived rosse cohort 189 rows fits on reconstructed coordinates.
+- DONE: CMA-ME opt-in W1 descriptor identity `cma-me-archive-v4-w1`; legacy v3 archives unchanged; mixed/swapped pairs refused.
+- DONE: typed gate receipts (actual valid rows, 0/75/124 classes, identity pins), explicit pinned `resume_latest --check`, strict lane coverage, F/J labels, W1 readout with solved-mesh size, explicit W1 promotion + native control, canonical W1 `turbo_follow`.
+- DONE: runner protected-advisory keeps polling (a later refusal storm still stops), NaN/Inf is a refusal, scoped protected lanes for the four narrow configs only.
+- STAGED (owner authorization required): `campaign_home_2026-12-11_r2/r3/r4`; manifest `docs/evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md`; V2A / W400-J / ATH held; P4 conditional on the frozen 0.10 deg gate.
+- OPEN (backlog, nonblocking): controller policy v2 (docs/plan/closeout_2026-12-10/12 historical section); strict `identity.lib_shas {}` is vacuous for historical artifacts; strict tail reconciliation needs an additive artifact field (no historical rewrite); `home_w1_v1` is not registered in `SCORING_REFERENCE.md`/`metrics.yaml`; the TuRBO queue arm remains conditional on the >=100-row / 0.5 deg W1 gate at execution.
+
 ## 2026-12-11 - W400 close-out: identity/preflight/geometry landed; release holds
 
 - DONE: D-15 path-free brief content identity (`brief_content_hash`, source provenance, inline-brief handling); legacy `Brief.brief_hash`, 12-char catalog hashes and score identity preserved. 180 focused tests, ruff clean, independent verifier PASS.

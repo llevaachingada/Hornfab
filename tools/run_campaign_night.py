@@ -175,7 +175,11 @@ def watchdog_verdict(records: list[dict], cfg: dict, bounds: dict | None = None)
     """Pure decision on a search's rows so far; returns a reason string to stop, else None."""
     def bad(r):
         obj = r.get("objective")
-        return (not r.get("ok")) or not isinstance(obj, (int, float)) or obj >= 900
+        try:
+            value = float(obj)
+        except (TypeError, ValueError):
+            return True
+        return (not r.get("ok")) or not math.isfinite(value) or value >= 900
     attempts = len(records)
     if attempts >= cfg["min_attempts"]:
         window = records[-int(cfg["refusal_window"]):] if cfg["refusal_window"] else records
@@ -1500,6 +1504,7 @@ class NightRunner:
         wd_next = time.monotonic() + self.watchdog_poll_s
         wd_run: Path | None = None
         wd_reason: str | None = None
+        wd_advised: set[str] = set()
         wd_base = 0
         argv_s = [str(a) for a in job.argv]
         if wd_cfg is not None and "--resume" in argv_s:
@@ -1561,10 +1566,13 @@ class NightRunner:
                         # Owner C5 (resolved 2026-11-18, R11): protection blocks J-based stops
                         # (no gain / bound-pinned / stalled) only; a refusal storm still stops
                         # a protected lane, because it means the config is broken, not slow.
-                        log.write(f"\n=== WATCHDOG ADVISORY (protected lane) {wd_reason}; "
-                                  f"NOT stopping job {job.id}; the owner decides\n")
-                        log.flush()
-                        wd_cfg = None                  # advise once; never kill a protected lane
+                        # Advisory only: keep polling so the refusal/timeout guards stay armed,
+                        # and deduplicate the message so a standing pin cannot spam the log.
+                        if wd_reason not in wd_advised:
+                            wd_advised.add(wd_reason)
+                            log.write(f"\n=== WATCHDOG ADVISORY (protected lane) {wd_reason}; "
+                                      f"NOT stopping job {job.id}; the owner decides\n")
+                            log.flush()
                         wd_reason = None
                     if wd_reason:
                         log.write(f"\n=== WATCHDOG {wd_reason}; stopping job {job.id} (pid {proc.pid})\n"

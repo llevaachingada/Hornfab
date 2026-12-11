@@ -1,5 +1,16 @@
 # CONTINUITY
 
+## 2026-12-11 - Campaign closeout repair: scoring support, strict continuity, TuRBO/CMA-ME, gates and successor (CPU-only)
+
+- **Status:** branch `task/closeout-scorer-queue-2026-12-10`, HEAD `4d4371c1` + this commit. Focused validation: 346 + 236 + 180 production-lane tests (0 failed; 6 BoTorch capability skips in the production lane) and 64 in the sanctioned bayes lane (0 skipped); four strict-resume checks, P1 gate admission and three night dry-runs exit 0. No GPU/solve/mesh/launch; the stale lock was not touched. Owner authorization for restart still required.
+- **A (scoring):** Q-F is latent, not material - 127/127 P1 responses have full in-band impedance support, load 0, rank delta 0 on the 85 F rows. `home_w1_v1` semantics frozen; additive `fit_load_status`/`fit_size_status` support keys and an exact replay test (17) pin it. D-25.
+- **B1 (continuity):** all four narrow runs are strictly resumable at HEAD (stored `spec_sha` reproduced, 0-dispatch replay, bit-identical pending-generation vectors). Fixed a resume-only `generation` double-advance (one guarded line) that would have refused the next chunk; bounded paid-work tails 7/7/9/9 recorded and compensated at staging (153/153/151/151 -> 160 physical). D-24.
+- **B2 (TuRBO):** production `b5-journal-v2` verified (no defect); benchmark now journals exact x before evaluation with idempotent recovery; `bo/cohort.py` strict typed admission (normalize refusal, identity/dedup/constant/nonfinite, exact vs reconstructed) and one bounded fit retry. Archived rosse cohort 189 rows fits on reconstructed coordinates (the original crash is not byte-reproduced). `turbo_follow` consumes the admission and holds typed below 100 rows.
+- **B3 (CMA-ME):** opt-in `cma-me-archive-v4-w1` (W1 H 75-85 / V 45-55, 1 deg cells) added; legacy v3 archives byte-compatible; mixed/swapped pairs refused. New `qd_n420_d5f6_w1.yaml` (150 valid) admitted.
+- **C (orchestration):** gate receipts use actual valid unique rows and typed 0/75/124 classes; `resume_latest` requires an explicit pinned run (`--check`, no dispatch); lane coverage rejects double skips and pass+error; `night_status` labels F vs J; readout uses solved-mesh `size_feasibility` and support; promotion builds an explicit W1 candidate list plus native control; `turbo_follow` uses canonical W1. **Runner:** a protected advisory keeps polling (a later refusal storm still stops), NaN/Inf is a refusal, and the scoped protected-lanes file covers the four narrow configs only.
+- **Successor:** `runs/nights/campaign_home_2026-12-11_r2/r3/r4.yaml`, manifest `docs/evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md`. r2 narrow continuation + verified resumes + TuRBO/CMA-ME W1; r3 compact/hybrids + fixed-pose installed controls; r4 conditional on the frozen 0.10 deg gate. V2A, W400-J and ATH held. No launch.
+- **Backlog:** controller policy v2 (doc 12 historical section), strict `lib_shas {}` weakness, additive tail-reconciliation field, `home_w1_v1` knowledge registration. See ISSUES.
+
 ## 2026-12-11 - W400 close-out: D-15 identity, preflight hardening, geometry packet (CPU-only)
 
 - **Status:** branch `task/closeout-scorer-queue-2026-12-10`, HEAD `be6b5eb4` + this commit; 180 focused tests pass; `ruff` clean; no GPU/solve/mesh/launch. Independent `horn-verifier` PASS after two audit rounds.

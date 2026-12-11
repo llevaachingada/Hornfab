@@ -1,0 +1,2 @@
+{"night": "campaign_home_2026-12-11_p1", "check": "disk", "status": "admitted", "reason": null, "free_gib": 78.69}
+{"night": "campaign_home_2026-12-11_p1", "check": "fitness_e2e", "status": "admitted", "reason": null, "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T002017Z-screen-ad8ae2", "objective": 0.6848509653375331, "J_v11": 2.0026190772373136}

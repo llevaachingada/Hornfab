@@ -337,3 +337,118 @@ Then open a scoped study: woofer directivity near the crossover (an 8-inch cone 
 12-inch, widening the mismatch with a ~90 deg V horn at 900 Hz; a vertical dual-6 pair narrows
 vertical dispersion near the crossover, which may match better), crossover range, cabinet size.
 Owner note 2026-12-10: wait "until we have the 10 and 12 [inch] stuff dialed in".
+
+## D-23 - W400 packet vs the original P1-P4 successor: separate cohort, no jobs carried, optional arms deferred
+
+**Facts (verified 2026-12-11, HEAD 4d4371c1).** The W400 packet is a v11-J cohort over brief content
+`7d952879…`; the staged P3 campaign is a W500-F cohort over `d5f27c72…` and the matched v11 control is
+W500-J. The W400 compact arms and the P3 compact arms have the same generator block, bounds, seed
+params and seed design hashes (`fc403b07466a`, `56aeac1d883a`, `ec6090705597`); only name, brief,
+fitness and RNG seed differ, so they are one physical question under two score identities, not two
+independent searches. The two follow-ons (`v2p_broad`, `crowe_x_expanded`) have geometry-only evidence
+(81/15, 96/0) and no full-mesh/DOF result; `v2p` has no P3 counterpart. The scratch and tracked W400
+briefs are byte-identical (`sha256 1889ee16d456…` file bytes; content hash `7d952879…`). The four
+P1-P4 night caps in `docs/evidence/campaign_home_2026-12-11/MANIFEST.md` are the owner-signed caps.
+
+**Decision (parent, 2026-12-11; launch still needs owner authorization).**
+1. The W400 J cohort stays separate and inactive. Its queue is not edited or activated, and no J is
+   ranked or pooled against W500 F/J.
+2. No W400 job is carried into the successor. The compact physical questions are already represented
+   by the P3 F arms; running the W400 duplicates would double-spend one physical question. The W400
+   packet's contribution to the successor is the compact-family geometry review, the tracked brief
+   path, and the deferred v2p option - not jobs.
+3. `v2p_broad_w400_cma` and `crowe_x_expanded_w400_cma` are deferred optional arms. Entry
+   prerequisite: full native mesh/DOF preflight (`search_preflight --samples 96`, no
+   `--geometry-only`) plus explicit native-work authorization. They are not staged and are not a
+   release blocker.
+4. Any future W400 work uses the tracked path
+   `examples/briefs/home_w400_2026-12-11/home_two_way_80x50_xo900_w400_v1.yaml`; the scratch copy is
+   provenance only. Changing a `brief_file` path changes the strict-resume `spec_sha` even when the
+   content hash is unchanged, so existing lineages keep their original path.
+5. Budgets: retain the owner-authorized MANIFEST caps (hybrids 150 each, Crowe-X 120, biradial 120,
+   narrow 80 -> 160 -> 260, V2A 80, TuRBO/QD as staged). Do not adopt the W400 proposal numbers
+   (v2p 160, 100/100/100/100) and do not average them with the staged caps. Any different budget is a
+   proposal that needs its own authorization, recorded as proposed-not-authorized.
+6. V2A is held as a non-CD hypothesis: no in-window archived design and no compatible CD comparison.
+   It is not a successor search arm; the W400 non-CD reference stays diagnostic-only.
+7. ATH (`ath_native_s1s2_research`, objective v4, native OSSE) stays research-only and is not a Home
+   arm; it is not rankable against W400/W500 Home J.
+
+## D-24 - P1 exit-75 cause, strict-resume compatibility and the narrow continuation
+
+**Facts (parent-measured 2026-12-11, CPU-only, HEAD 4d4371c1).**
+1. All three exit-75 stops are the night watchdog's `bound-pinned` verdict: 3 of the top 6 rows sit at
+   the high limit of `g_width_mm` ([360,420] for the d5f6 pair, [350,400] for 748a). They are not
+   crashes, not convergence, and not an orderly pause. The fourth run (`n420_2964_fit`) was killed by
+   the pause at 21 unique `ok` rows with `strict_state` `valid=11 told=11`, i.e. a 10-row partially
+   evaluated current generation.
+2. Strict resume identity is compatible across the D-15 commit: re-resolving each of the four configs
+   today reproduces the stored `identity.spec_sha` exactly (`9f0bc65bc56b`, `fd280fae61e1`,
+   `a83667248e93`, `2e2f8e86fe89`), same protocol (`strict-cma-v1`), same code marker
+   (`hornlab_search.search.cma/strict/1`), same seed. D15 changed `rundir.py`/`replay.py`
+   additively (provenance only), not `cma.py`, the fitness kernel or the objective.
+3. The checkpoint is coherent for the partial generation: `valid` counts new valid work (cached
+   designs are free). b5551e: 30 rows = 22 new + 8 cached; 24eb2d: 30 rows = 11 new + 19 cached
+   (12 of them cross-run); c0ec91: 21 rows = 11 new, 9 evaluated-but-untold, 1 mesh-only slot.
+   `run.json` was left `status: running` because the processes were killed before the final update;
+   the strict artifact, not `run.json`, is the resume authority.
+4. B1 replay (temp copies, 0 dispatches): an external kill drops the `pending` block, so the 9
+   untold rows replay from the memo for free but never count as valid. Reaching the counter cap 80
+   therefore performs a true physical 89/89/87/87 valid evaluations - a bounded 7-9 row overshoot.
+   The strict path also double-advanced `generation` on resume, which would have made the C1
+   coherence check refuse the next chunk; B1 repaired it with one guarded `gen += 1`
+   (proposal/tell/refusal behaviour pinned unchanged, 110 strict tests pass).
+5. Preliminary G-S5 signal, not a verdict: at 22-32 new valid (about 2-3 CMA generations) both
+   `home_w1_v1` arms are seed-dominated (best eligible W1 2.7505 and 3.1492, i.e. their seeds), while
+   the matched v11 control improved eligible W1 from 2.75 to 2.529. Three generations is far too
+   short to decide the scorer; the authorized 160 chunk is what makes G-S5 meaningful.
+
+**Decision (parent, 2026-12-11; launch still needs owner authorization).**
+1. Diagnosis recorded: bound pin, expected for a deliberate compact width target. Do not widen the
+   box (D-18), do not delete the watchdog, do not add `pin_ignore`, do not weaken any guard.
+2. Continue the four narrow arms to the owner-authorized P2 cumulative cap of 160 valid (P1 cap 80
+   for the interrupted arm first), exact strict resume on the pinned run dirs:
+   `20261211T003653Z-screen-b5551e`, `20261211T011003Z-screen-24eb2d`,
+   `20261211T015220Z-screen-0b19f9`, `20261211T022459Z-screen-c0ec91`. Same config, same seed, same
+   run directory, no `--allow-config-change`, no warm-seeded replacement.
+3. Count all prior unique valid work against the lineage cap; the resume is a cumulative extension,
+   not a new budget. No arm gets more than its authorized cap.
+4. P4 (260) stays conditional on the frozen `any_improved` 0.10 deg screen rule. A pin verdict at 160
+   is information for that gate, not an automatic extension.
+5. G-S5 remains open until the 160 chunk and a verify-tier comparison exist. `home_w1_v1` stays
+   opt-in and is not promoted to default on this evidence.
+6. Scoped protection (doc 12 ACTIVE item 1): the four narrow config stems are listed in the
+   successor-only `docs/evidence/campaign_home_2026-12-11/protected_lanes_successor_2026-12-11.yaml`.
+   For those jobs a J-based verdict (bound-pinned / no-gain / stalled) is advisory; refusal storms,
+   timeouts, solver/resource guards and every other hard limit still stop. No global protection
+   change, no `pin_ignore`, no box widening, no watchdog disable. The runner's protected branch no
+   longer disables later polling after the first advisory (small fix, regression pinned).
+7. Cap compensation (doc 12 ACTIVE item 4): the P2 extension passes the authorized physical cap
+   minus the proven uncharged tail, i.e. 153 / 153 / 151 / 151 for the 160 target (tails 7 / 7 / 9 /
+   9 for d5f6_fit / d5f6_v11 / 748a / 2964). Both the authorized cap and the offset are recorded in
+   the manifest; the compensation is recomputed from actual charged work at every later extension.
+   No optimizer identity or cap check is weakened and no historical record is rewritten.
+
+## D-25 - Q-F load/size support: latent only, typed guard added, `home_w1_v1` semantics frozen
+
+**Facts (A1 replay of the real P1 cohort, 2026-12-11, HEAD 4d4371c1 + A1 patch).** 127 stored
+responses across 17 runs, all `complete_score`: `z_throat` present 127/127, 15/15 finite in-band
+900-5600 Hz samples each, min Re z 0.593479-0.969422 (every row above the 0.5 hinge), computed load
+deficit exactly 0 everywhere, size support valid 127/127, no non-finite size, 0 saturated F rows. On
+the 85 recorded-F rows, dropping the load term changes 0 ranks (worst |delta| 0, Spearman 1.0). The
+Q-F early returns for missing z / no finite in-band sample and the arithmetic (not log-weighted) RMS
+are therefore never taken on this cohort and cannot affect it.
+
+**Decision (parent, 2026-12-11).**
+1. No row is held and `home_w1_v1` numeric semantics stay frozen; no versioned fitness and no
+   backfill. The Q-F defect is latent, not material, for the admitted campaign.
+2. Additive typed support keys (`fit_load_status`, `fit_load_n_band`, `fit_load_n_finite`,
+   `fit_load_min_re_z`, `fit_load_support_reason`, `fit_size_status`, `fit_size_support_reason`) are
+   the guard; they never change the numeric value or a pre-existing key. Replay equality on all 127
+   saved responses is the pin.
+3. The consumer boundary enforces the guard: readout/promote/gate must treat a non-`valid` load or
+   size support as not-eligible / typed-unknown, never as a real zero. `home_w1_v1` itself is not
+   changed, so strict resume identity is unaffected.
+4. Documentation drift recorded, not expanded here: `home_w1_v1` and the 900-5600 Hz load profile are
+   not registered in `SCORING_REFERENCE.md`/`metrics.yaml`; the authority remains `HOME_POLICY_V1`,
+   the resolved brief and `search/home_fitness.py` (D-21).

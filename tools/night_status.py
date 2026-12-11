@@ -15,8 +15,9 @@ Two lanes (2026-11-12): each lane's lock file is ``runs/.gpu.lock`` / ``runs/.cp
 ``runs/nights/queue_*.log``; both are shown here. A lane is STALLED (ALERT) when its running job's
 run dir has a ``search.ndjson`` whose newest row is older than 30 minutes.
 
-J is comparable only WITHIN a brief (each brief has its own target and weights): the "best" table
-groups by brief.
+J is comparable only WITHIN a brief and one score identity (native ``J_v*`` or the opt-in
+``home_w1_v1`` F). The "best" table groups by the canonical path-free brief-content hash and the
+score identity and never compares across those cohorts; an F value is never printed as J.
 
 Row truth (C1, 2026-11-17): a ``## Nights`` row reports what the job itself did. New rows carry
 the runner's ``rows_window``/``best_J_window``/``bo_progress`` and are preferred; old rows are
@@ -94,12 +95,123 @@ def _rows(nd: Path) -> list[dict]:
     return out
 
 
-def _brief_of(run_dir: Path) -> str:
+# ------------------------------------------------------------------ score identity (C2, 2026-11-17)
+
+#: The opt-in Home research fitness. Its value is F, never J; the v11 value stays in terms.J_v11.
+FITNESS_ID_HOME = "home_w1_v1"
+
+
+def _finite(value) -> float | None:
     try:
-        rj = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
-        return ((rj.get("config") or {}).get("brief") or {}).get("name") or "?"
+        value = float(value)
+    except (TypeError, ValueError):
+        return None
+    return value if value == value and abs(value) != float("inf") else None
+
+
+def _read_json(path: Path, default=None):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return "?"
+        return default
+
+
+def brief_identity(run_dir: Path) -> dict:
+    """Canonical path-free brief-content identity for one run dir.
+
+    Uses the D-15 canonical helper on the stored resolved brief. Older provenance entries were
+    written before the 2026-12-10 content-hash correction and carry a historical fallback under
+    ``brief_content_hash`` (D15 ledger); that fallback is used only when the canonical helper is
+    unavailable and is labelled ``provenance-historical``. The run directory is never modified.
+    """
+    out = {"brief_content_hash": None, "brief_name": "?", "brief_hash_scheme": None,
+           "brief_identity_reason": None}
+    meta = _read_json(Path(run_dir) / "run.json", {}) or {}
+    if not meta and Path(run_dir).name == "verify":
+        meta = _read_json(Path(run_dir).parent / "run.json", {}) or {}
+    brief = (meta.get("config") or {}).get("brief") if isinstance(meta, dict) else None
+    if isinstance(brief, dict):
+        out["brief_name"] = brief.get("name") or "?"
+        try:
+            from hornlab_search.objective.replay import brief_content_hash
+            value = brief_content_hash(brief)
+        except Exception as exc:  # noqa: BLE001 - additive display identity; never blocks status
+            out["brief_identity_reason"] = f"canonical helper failed: {type(exc).__name__}: {exc}"
+        else:
+            if isinstance(value, str) and value:
+                out["brief_content_hash"] = value
+                out["brief_hash_scheme"] = "brief-content-v1"
+    if not out["brief_content_hash"]:
+        prov = _read_json(Path(run_dir) / "provenance.json", {}) or {}
+        starts = prov.get("starts") if isinstance(prov, dict) else None
+        for entry in (starts or []):
+            if isinstance(entry, dict) and entry.get("brief_content_hash"):
+                out["brief_content_hash"] = str(entry["brief_content_hash"])
+                out["brief_hash_scheme"] = "provenance-historical"
+                out["brief_identity_reason"] = (
+                    "historical provenance fallback; canonical content hash unavailable")
+                break
+    return out
+
+
+def score_identity(rows: list[dict]) -> dict:
+    """Classify one run's ok rows as native J or opt-in F; mixed is never compared."""
+    ok = [r for r in rows if isinstance(r, dict) and r.get("ok")]
+    fitness = set()
+    for row in ok:
+        terms = row.get("terms") or {}
+        value = terms.get("fitness_id") if isinstance(terms, dict) else None
+        if value:
+            fitness.add(str(value))
+    versions = {row.get("objective_version") for row in ok
+                if row.get("objective_version") is not None}
+    if fitness == {FITNESS_ID_HOME}:
+        return {"score_label": "F", "fitness_id": FITNESS_ID_HOME, "reason": ""}
+    if not fitness:
+        if len(versions) == 1:
+            return {"score_label": f"J_v{next(iter(versions))}", "fitness_id": None,
+                    "reason": ""}
+        if not versions:
+            return {"score_label": "J", "fitness_id": None,
+                    "reason": "no fitness identity; treated as legacy native J"}
+        return {"score_label": "J_mixed_versions", "fitness_id": None,
+                "reason": "mixed native objective versions; not comparable"}
+    return {"score_label": "mixed", "fitness_id": "+".join(sorted(fitness)),
+            "reason": "mixed fitness identities in one run; not comparable"}
+
+
+def best_scores(rows: list[dict]) -> dict:
+    """Best F and native J, separately, from one run's rows (never one in the other's field)."""
+    ok = [r for r in rows if isinstance(r, dict) and r.get("ok")]
+    identity = score_identity(ok)
+    label = identity["score_label"]
+    if label == "mixed" or label.startswith("J_mixed"):
+        return {"score_label": label, "fitness_id": identity["fitness_id"],
+                "best_F": None, "best_J": None, "best_display": None,
+                "score_identity_reason": identity["reason"]}
+    if label == "F":
+        best_f_row = min((r for r in ok if (r.get("terms") or {}).get("fitness_id") == FITNESS_ID_HOME
+                          and _finite(r.get("objective")) is not None),
+                         key=lambda r: (_finite(r.get("objective")), r.get("n", 0)),
+                         default=None)
+        best_j_row = min((r for r in ok if _finite((r.get("terms") or {}).get("J_v11")) is not None),
+                         key=lambda r: (_finite((r.get("terms") or {}).get("J_v11")), r.get("n", 0)),
+                         default=None)
+        best_f = _finite(best_f_row.get("objective")) if best_f_row else None
+        best_j = _finite((best_j_row.get("terms") or {}).get("J_v11")) if best_j_row else None
+        return {"score_label": "F", "fitness_id": FITNESS_ID_HOME,
+                "best_F": best_f, "best_J": best_j, "best_display": best_f,
+                "best_design_hash": (best_f_row or {}).get("design_hash"),
+                "best_n": (best_f_row or {}).get("n"),
+                "score_identity_reason": identity["reason"]}
+    best_row = min((r for r in ok if _finite(r.get("objective")) is not None),
+                   key=lambda r: (_finite(r.get("objective")), r.get("n", 0)), default=None)
+    best_j = _finite(best_row.get("objective")) if best_row else None
+    return {"score_label": label, "fitness_id": identity["fitness_id"],
+            "best_F": None, "best_J": best_j, "best_display": best_j,
+            "best_design_hash": (best_row or {}).get("design_hash"),
+            "best_n": (best_row or {}).get("n"),
+            "score_identity_reason": identity["reason"]}
 
 
 def lane_of_argv(argv: str) -> str:
@@ -275,23 +387,75 @@ def _bo_truth(progress: dict, source: str) -> dict:
             "detail": (f"BO screen {progress.get('screen_calls')} "
                        f"verify {progress.get('verify_calls')} "
                        f"observations {progress.get('observations')}"),
-            "run_dir": progress.get("root")}
+            "run_dir": progress.get("root"), "score_label": "J", "fitness_id": None,
+            "best_F": None, "best_display": best,
+            "score_identity_reason": "BO package progress records native J"}
+
+
+def _score_fields(scores: dict) -> dict:
+    return {
+        "score_label": scores.get("score_label", "J"),
+        "fitness_id": scores.get("fitness_id"),
+        "best_F": scores.get("best_F"),
+        "best_J": scores.get("best_J"),
+        "best_display": scores.get("best_display"),
+        "score_identity_reason": scores.get("score_identity_reason", ""),
+    }
+
+
+def _row_identity(row: dict) -> dict:
+    """Fallback when a summary row has no readable run dir: only an explicit fitness id is safe."""
+    terms = row.get("terms") if isinstance(row.get("terms"), dict) else {}
+    value = row.get("fitness_id") or terms.get("fitness_id")
+    if value == FITNESS_ID_HOME:
+        return {"score_label": "F", "fitness_id": FITNESS_ID_HOME, "reason": ""}
+    return {"score_label": "J", "fitness_id": None,
+            "reason": "no run rows; legacy native J assumed"}
+
+
+def _summary_scores(row: dict, run_dir: Path | None, window: list[dict],
+                    all_rows: list[dict] | None = None) -> dict:
+    """Score identity for a summary row; the job's recorded best stays the display value."""
+    value = _finite(row.get("best_J_window", row.get("best_J")))
+    identity = score_identity(window or all_rows or []) if (window or all_rows) else _row_identity(row)
+    label = identity["score_label"]
+    if label == "F":
+        native = [v for v in (_finite((r.get("terms") or {}).get("J_v11"))
+                              for r in window if isinstance(r, dict)) if v is not None]
+        return {"score_label": "F", "fitness_id": FITNESS_ID_HOME,
+                "best_F": value, "best_J": min(native) if native else None,
+                "best_display": value, "score_identity_reason": identity["reason"]}
+    if label == "mixed" or label.startswith("J_mixed"):
+        return {"score_label": label, "fitness_id": identity["fitness_id"],
+                "best_F": None, "best_J": None, "best_display": None,
+                "score_identity_reason": identity["reason"]}
+    return {"score_label": label, "fitness_id": identity["fitness_id"],
+            "best_F": None, "best_J": value, "best_display": value,
+            "score_identity_reason": identity["reason"]}
 
 
 def job_truth(row: dict, night_dir: Path, repo_root: Path) -> dict:
     """What one summary row really did: ``{"evals", "best_J", "source", "detail", "run_dir"}``.
 
     ``evals`` is an int, or ``"unknown"`` for a resumed job whose real rows exist in the run dir
-    but cannot be attributed to the recorded window.
+    but cannot be attributed to the recorded window. ``best_J`` is always a native J value;
+    the opt-in ``home_w1_v1`` fitness value is reported separately as ``best_F`` and
+    ``best_display``, never in the J field.
     """
     bo = row.get("bo_progress")
     if isinstance(bo, dict):
         return _bo_truth(bo, "summary")
     if row.get("rows_window") is not None:
         detail = f"window {row.get('rows_window')} rows, valid {row.get('valid_rows_window')}"
-        return {"evals": row.get("rows_window"),
-                "best_J": row.get("best_J_window", row.get("best_J")),
-                "source": "summary", "detail": detail, "run_dir": row.get("run_dir")}
+        run_dir = Path(row["run_dir"]) if row.get("run_dir") else None
+        window: list[dict] = []
+        rows: list[dict] = []
+        if run_dir is not None and (run_dir / "search.ndjson").is_file():
+            rows = _rows(run_dir / "search.ndjson")
+            window = _rows_in_window(rows, row.get("start"), row.get("end"))
+        scores = _summary_scores(row, run_dir, window, rows)
+        return {"evals": row.get("rows_window"), "source": "summary", "detail": detail,
+                "run_dir": row.get("run_dir"), **_score_fields(scores)}
 
     log_text = _job_log_text(night_dir, row.get("id"))
     argv = _argv_from_log(log_text)
@@ -301,7 +465,10 @@ def job_truth(row: dict, night_dir: Path, repo_root: Path) -> dict:
         if progress is not None:
             return _bo_truth(progress, "package progress")
         return {"evals": "unknown", "best_J": "unknown", "source": "none",
-                "detail": "BO study root unreadable", "run_dir": None}
+                "detail": "BO study root unreadable", "run_dir": None,
+                "score_label": "J", "fitness_id": None, "best_F": None,
+                "best_display": "unknown",
+                "score_identity_reason": "BO study root unreadable"}
 
     run_dir = Path(row["run_dir"]) if row.get("run_dir") else None
     resumed_dir = _run_dir_from_argv(argv, repo_root=repo_root)
@@ -318,31 +485,57 @@ def job_truth(row: dict, night_dir: Path, repo_root: Path) -> dict:
         rows = _rows(ndjson)
         window = _rows_in_window(rows, row.get("start"), row.get("end"))
         if window:
-            best, counts = _summarize_ndjson(window)
-            return {"evals": len(window), "best_J": best, "source": "run dir window",
-                    "detail": f"window {len(window)}/{total} rows, valid {counts['ok']}",
-                    "run_dir": str(run_dir)}
+            scores = best_scores(window)
+            return {"evals": len(window), "source": "run dir window",
+                    "detail": f"window {len(window)}/{total} rows, valid "
+                              f"{_summarize_ndjson(window)[1]['ok']}",
+                    "run_dir": str(run_dir), **_score_fields(scores)}
         if total:
             if resumed:
                 return {"evals": "unknown", "best_J": "unknown", "source": "run dir",
                         "detail": f"{total} rows in run dir, none attributable to the recorded window",
-                        "run_dir": str(run_dir)}
-            best, counts = _summarize_ndjson(rows)
-            return {"evals": total, "best_J": best, "source": "run dir",
-                    "detail": f"{total} rows (no attributable window)", "run_dir": str(run_dir)}
+                        "run_dir": str(run_dir), "score_label": "J", "fitness_id": None,
+                        "best_F": None, "best_display": "unknown",
+                        "score_identity_reason": "rows exist but are not attributable"}
+            scores = best_scores(rows)
+            return {"evals": total, "source": "run dir",
+                    "detail": f"{total} rows (no attributable window)", "run_dir": str(run_dir),
+                    **_score_fields(scores)}
     if resumed:
         return {"evals": "unknown", "best_J": "unknown", "source": "none",
-                "detail": "resumed job but no readable run dir", "run_dir": None}
-    return {"evals": 0, "best_J": None, "source": "none", "detail": "", "run_dir": None}
+                "detail": "resumed job but no readable run dir", "run_dir": None,
+                "score_label": "J", "fitness_id": None, "best_F": None,
+                "best_display": "unknown",
+                "score_identity_reason": "no readable run dir"}
+    return {"evals": 0, "best_J": None, "source": "none", "detail": "", "run_dir": None,
+            "score_label": "J", "fitness_id": None, "best_F": None, "best_display": None,
+            "score_identity_reason": "no run dir"}
+
+
+def _format_score(value) -> str:
+    return "unknown" if value is None else f"{float(value):.6g}"
 
 
 def format_summary_row(row: dict, truth: dict) -> str:
-    """One ``## Nights`` line in the historical shape, with the measured detail appended."""
+    """One ``## Nights`` line in the historical shape, with the measured detail appended.
+
+    Native and legacy rows keep ``best J``. A ``home_w1_v1`` row prints ``best F`` and, when the
+    native value is available, a separate ``native best J``; F is never labelled J.
+    """
     note = "" if row.get("exit_code") == 0 else (
         f"  <- exit {row.get('exit_code')}: {str(row.get('note'))[:60]}")
     detail = f" ({truth['detail']})" if truth.get("detail") else ""
     minutes = round((row.get("seconds") or 0) / 60)
-    return (f"    {row['id']}: best J {truth['best_J']}, {truth['evals']} evals, "
+    label = truth.get("score_label", "J")
+    if label == "F":
+        score_text = f"best F {_format_score(truth.get('best_F'))} (home_w1_v1)"
+        if truth.get("best_J") is not None:
+            score_text += f", native best J {_format_score(truth.get('best_J'))}"
+    elif label == "mixed" or label.startswith("J_mixed"):
+        score_text = "best score mixed (fitness/version identities not comparable)"
+    else:
+        score_text = f"best J {truth.get('best_J')}"
+    return (f"    {row['id']}: {score_text}, {truth['evals']} evals, "
             f"{minutes} min{detail}{note}")
 
 
@@ -388,7 +581,7 @@ def main(argv=None) -> int:
                 print("  " + line.lstrip("﻿"))
             print()
 
-    best: dict[str, list] = {}
+    best: dict[tuple[str, str], list] = {}
     print("## Nights")
     for d in sorted((p for p in nights_dir.iterdir() if p.is_dir() and p.stat().st_mtime >= cutoff),
                     key=lambda p: p.stat().st_mtime):
@@ -403,9 +596,18 @@ def main(argv=None) -> int:
             resolved = truth.get("run_dir") or j.get("run_dir")
             rd = Path(resolved) if resolved else None
             if rd and (rd / "search.ndjson").exists():
-                for r in _rows(rd / "search.ndjson"):
-                    if r.get("ok"):
-                        best.setdefault(_brief_of(rd), []).append((float(r["objective"]), j["id"], r["design_hash"], rd.name))
+                rows = _rows(rd / "search.ndjson")
+                info = brief_identity(rd)
+                scores = best_scores(rows)
+                label = scores.get("score_label", "J")
+                if scores.get("best_display") is not None and label not in ("mixed",) \
+                        and not str(label).startswith("J_mixed"):
+                    key = (info["brief_content_hash"] or f"unknown-brief:{rd.name}",
+                           str(label))
+                    best.setdefault(key, []).append(
+                        (float(scores["best_display"]), j["id"],
+                         scores.get("best_design_hash") or "?", rd.name,
+                         label, info.get("brief_name") or "?"))
     print()
 
     print("## Running now (search processes)")
@@ -420,25 +622,40 @@ def main(argv=None) -> int:
         prog = ""
         if newest and (newest / "search.ndjson").exists():
             rs = _rows(newest / "search.ndjson")
-            ok = [float(r["objective"]) for r in rs if r.get("ok")]
-            prog = f" - {newest.name}: {len(rs)} evals, best J {min(ok):.3f}" if ok else f" - {newest.name}: {len(rs)} evals"
-            for r in rs:
-                if r.get("ok"):
-                    best.setdefault(_brief_of(newest), []).append((float(r["objective"]), "running", r["design_hash"], newest.name))
+            scores = best_scores(rs)
+            label = scores.get("score_label", "J")
+            shown = scores.get("best_display")
+            if shown is None:
+                prog = f" - {newest.name}: {len(rs)} evals, best {label} unknown"
+            elif label == "F":
+                prog = f" - {newest.name}: {len(rs)} evals, best F {float(shown):.3f}"
+            else:
+                prog = f" - {newest.name}: {len(rs)} evals, best J {float(shown):.3f}"
+            if shown is not None and label not in ("mixed",) and not str(label).startswith("J_mixed"):
+                info = brief_identity(newest)
+                key = (info["brief_content_hash"] or f"unknown-brief:{newest.name}", str(label))
+                best.setdefault(key, []).append(
+                    (float(shown), "running", scores.get("best_design_hash") or "?",
+                     newest.name, label, info.get("brief_name") or "?"))
         print(f"  {target}{prog}")
     print()
 
-    print(f"## Best designs per brief (top {args.top}; J comparable only within a brief)")
-    for brief, items in sorted(best.items()):
+    print(f"## Best designs per brief/fitness cohort (top {args.top}; "
+          f"not comparable across cohorts)")
+    for (brief_hash, label), items in sorted(best.items()):
         seen, rows = set(), []
-        for J, job, h, rd in sorted(items):
-            if h in seen:
+        brief_name = "?"
+        hash_text = brief_hash if ":" in brief_hash else brief_hash[:12]
+        for score, job, design_hash, rd_name, item_label, name in sorted(items):
+            brief_name = name
+            if design_hash in seen:
                 continue
-            seen.add(h)
-            rows.append(f"    {J:7.3f}  {job:38s} {h}  runs/{rd}")
+            seen.add(design_hash)
+            rows.append(f"    {score:7.3f}  {job:38s} {design_hash}  runs/{rd_name}")
             if len(rows) >= args.top:
                 break
-        print(f"- {brief}")
+        print(f"- brief {hash_text} ({brief_name}) | {label} "
+              f"(comparable only within this cohort)")
         print("\n".join(rows))
     return 0
 

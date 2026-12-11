@@ -19,7 +19,9 @@ W1 = ``metrics.home_measurement`` with ``HOME_POLICY_V1`` (first connected -6 dB
 V 1600-8000 Hz, log-frequency trapezoid mean/RMS about the horn's own angle). Ordering guarantees:
 every valid measurement scores <= FITNESS_CAP (500) < UNMEASURED_FITNESS (700) < the evaluator's
 failure penalty (1000), so a solved-but-unmeasurable horn never beats a measured one and never
-ties a failure. The raw value and a saturation flag are stored.
+ties a failure. The raw value and a saturation flag are stored. Additive ``fit_load_status`` /
+``fit_load_n_*`` / ``fit_load_min_re_z`` / ``fit_size_status`` keys report typed input support;
+they never change the numeric value or any pre-existing key, so ``home_w1_v1`` keeps its identity.
 """
 from __future__ import annotations
 
@@ -69,6 +71,19 @@ def home_w1_fitness(resp, size_penalty: float = 0.0) -> tuple[float, dict]:
                         v_freqs_hz=resp.freqs_hz, v_angles_deg=resp.v_angles_deg, v_spl_db=resp.spl_v_db,
                         policy=hm.HOME_POLICY_V1)
     terms: dict = {"fitness_id": FITNESS_ID, "w1_profile_id": m.policy_id, "w1_status": m.status}
+    support = hm.fit_input_support(
+        resp.freqs_hz, getattr(resp, "z_throat", None), size_penalty,
+        band_lo_hz=LOAD_BAND_HZ[0], band_hi_hz=LOAD_BAND_HZ[1],
+    )
+    terms.update({
+        "fit_load_status": support.load_status,
+        "fit_load_n_band": support.load_n_band_bins,
+        "fit_load_n_finite": support.load_n_finite,
+        "fit_load_min_re_z": support.load_min_re_z,
+        "fit_load_support_reason": support.load_reason,
+        "fit_size_status": support.size_status,
+        "fit_size_support_reason": support.size_reason,
+    })
     for name, plane in (("h", m.h), ("v", m.v)):
         terms[f"w1_{name}_status"] = plane.status
         terms[f"w1_{name}_mean_deg"] = _finite(plane.mean.value) if plane.status == hm.STATUS_VALID else None

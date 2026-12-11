@@ -1,22 +1,22 @@
 # ACTIVE_STATE — current pointer
 
-2026-12-10 19:20 ET · **Night LIVE:** `campaign_home_2026-12-11_p1..p4` (controller pid 22700, ~3.5-4 days) - [manifest](evidence/campaign_home_2026-12-11/MANIFEST.md). Pause: `New-Item runs\nights\<night>\PAUSE`. **No edits to imported `hornlab_search/` code while it runs.** Plan: [close-out](plan/closeout_2026-12-10/00_README.md).
+2026-12-11 · **Queue PAUSED; successor staged, NOT launched.** Old `p1..p4` PAUSE files intact; `runs/.gpu.lock` still names dead pid 39788 (the documented launch path takes it over; never delete by hand). Successor: `campaign_home_2026-12-11_r2/r3/r4` - [manifest](evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md). Plan: [close-out](plan/closeout_2026-12-10/00_README.md), [11 resume](plan/closeout_2026-12-10/11_QUEUE_RESUME_HANDOFF.md), [12 ACTIVE reduced repair](plan/closeout_2026-12-10/12_WATCHDOG_AND_SEARCH_EVIDENCE_2026-12-11.md).
 
 **This is a pointer, not authority.** It names where current state lives and what was verified when
 it was last written. If it disagrees with the tools below, the tools win.
 
-Last checked **2026-12-10 (19:35 ET)** in the canonical checkout on `task/closeout-scorer-queue-2026-12-10`
-over `03a1992f` (campaign from 19:20 ET; older blocks below checked 2026-11-25..2026-12-08). Older dated state moved to [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
+Last checked **2026-12-11** in the canonical checkout on `task/closeout-scorer-queue-2026-12-10`
+over `4d4371c1` + the closeout repair pass (older blocks below checked 2026-11-25..2026-12-10).
+Older dated state: [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
 
 New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md); stock RD2 110% queue is refused until its policy is reconciled.
 
-## Now (2026-12-10, 19:35 ET)
+## Now (2026-12-11)
 
-- **Plan / code agent:** [close-out plan](plan/closeout_2026-12-10/00_README.md) D-01..D-22. S.3 full offline suite **green vs baseline** (0 new failures); Phase 0 verified; Q2 `provenance.json` sidecar landed (D-11); 1.4 beak typed refusal `beak_v1_identity_drift`; 1.6 cohorts; 2.1 install check success (both OS). 1.2 native parity rebuild running.
-- **Goal:** [home two-way goal](evidence/home_goal_2026-12-08/README.md) met at verify tier under W1: `04d3561b8b20` worst-plane RMS 2.18 deg, 479 mm wide ([W1 readout](evidence/refill_home_2026-12-11/W1_READOUT.md)). Search J tracks W1 only loosely; V12-A research fitness is D-21.
-- **Queue:** `campaign_home_2026-12-11` LIVE since 19:20 ET (supersedes the refill night in 07); paused at 19:22 ET for one code commit (provenance sidecar), then resumed.
-- **Last night:** `home_extension_2026-12-09` finished 2026-12-10 11:59 ET, exit 1; dimple/X-waist/roll stopped on bound pins; TuRBO arms failed at 0 evals (D-17).
-- **Identity:** `rows_bb_v1` digest `3c0e...` current and accepted; the grid memory optimisation stays reverted (D-02). Run provenance is recorded per start in `provenance.json`.
+- **Repair pass (CPU-only, no launch):** Q-F support (latent, 127/127 supported) + additive typed load/size support; strict continuity proven on all four narrow runs and a resume-only generation-counter fix; TuRBO durable benchmark journal + strict cohort admission; CMA-ME opt-in W1 descriptor identity; typed gates/pinned resume/lane coverage/F-J labels/W1 readout/promotion; runner protected-advisory polling fix. Focused validation 346+236+180 production-lane tests (0 failed; 6 BoTorch capability skips) + 64 bayes-lane tests.
+- **P1 readout:** 106 screen observations / 76 W1-eligible; 10 verify / 10 eligible. Matched v11 control improved eligible W1 2.75 -> 2.53; the F arms are seed-dominated at 30-32 valid (G-S5 open, not a verdict).
+- **Successor (staged, owner authorization required):** `r2` narrow resumes to 160 physical (compensated caps 153/153/151/151) + TuRBO/CMA-ME-W1; `r3` compact/hybrid arms + fixed-pose installed controls; `r4` conditional on the frozen 0.10 deg gate. V2A, W400-J and ATH held. All three nights dry-run exit 0.
+- **GPU:** idle desktop baseline ~1.2 GiB used; GUI/Explorer alive; no controller, runner, julia or solver. Stale lock untouched; GPU/CPU lanes free.
 - Everything below is older.
 
 ## Verify first (never trust this file alone)
