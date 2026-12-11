@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-11 (15:05 ET) - A6 cohort + E0 mesh sizing landed
+
+- **Status:** 30-design cohort (4 C-M + 26 C-B) and the four E0 dry-run ladders; CPU only, no solver/GPU. All four sets exit 0 (typed per-band refusals are design results); E0 wall ≈ 14.2 CPU-min.
+- **Rule E0:** 0/26 C-B over 23,000 DOF at EPW 7 band B and 0/26 plane-guard refusals → rear-2.0 arm **not fired**; no M1/T-N1 evidence. M4 quarter accepted at EPW 6 (band A 10,318 / band B 20,282 DOF); M4 band B is geometry-refused at EPW 7 (C-M caveat recorded for A7/A10).
+- **Evidence:** [A6_COHORT.md](evidence/hf_speed_2026-12-11/laneA/A6_COHORT.md), [A6_E0.md](evidence/hf_speed_2026-12-11/laneA/A6_E0.md); full per-design table under gitignored `research_runs/.../E0/E0_TABLE.md`.
+- **Next:** A7 GPU window 1 (owner W-1): re-check `night_status`, verify the canonical lock path, and never take a live holder's lock.
+
 ## 2026-12-11 (14:55 ET) - Lane B B0: HELIOS senior study committed
 
 - **Status:** `docs/research/HELIOS_SENIOR_STUDY_2026-12-11.md` (843 lines) on `research/hf-speed-2026-12-11`; read-only dissection of the licence-free clone at `3aff1b0c…`, nothing executed and no code/formula copied. Docs-only; no executable test applies (Lane B's listed check reproduced: 843 lines; the path was untracked before this commit).

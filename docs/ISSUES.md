@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-11 - A6 cohort + E0 complete
+
+- DONE (A6): cohort.json (30 designs: 4 C-M + 26 C-B) and four E0 ladders; rule E0 not fired; M4 quarter accepted at EPW 6; M4 band B geometry-refused at EPW 7 (recorded).
+- OPEN (A7, owner W-1): ≈3 GPU-h window. Before the first job: `night_status`, canonical `runs/.gpu.lock` path check, VRAM baseline; no night/queue change; `HORNLAB_GPU_LOCK=refuse`.
+- OPEN (A8): bempp cross-solve after A7 resolves `EPW_A/B/REF`; free RAM ≥ 16 GiB, quiet machine, not during Lane B B3.
+
 ## 2026-12-11 - Lane B B0 committed
 
 - DONE (B0): HELIOS senior study (843 lines), read-only; nothing executed, no code copied; licence null recorded. Commit-request ledger updated.
