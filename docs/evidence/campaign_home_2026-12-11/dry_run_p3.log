@@ -1,0 +1,41 @@
+night: campaign_home_2026-12-11_p3 lane=gpu (18 job(s))
+  1. g_p3_disk [command] timeout=900s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/gate.py disk campaign_home_2026-12-11_p3 20
+  2. hyb_ab_fit [search] timeout=10800s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/campaign_home_2026-12-11/hyb_ab_fit.yaml --budget 150 --mode screen
+  3. verify_hyb_ab_fit [command] timeout=2400s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/promote_latest.py --config-name hyb_ab_fit --top 3
+  4. crowe_x_fit [search] timeout=9000s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/campaign_home_2026-12-11/crowe_x_fit.yaml --budget 120 --mode screen
+  5. verify_crowe_x_fit [command] timeout=2400s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/promote_latest.py --config-name crowe_x_fit --top 2
+  6. biradial_fit [search] timeout=9000s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/campaign_home_2026-12-11/biradial_fit.yaml --budget 120 --mode screen
+  7. verify_biradial_fit [command] timeout=2400s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/promote_latest.py --config-name biradial_fit --top 2
+  8. hyb_ba_fit [search] timeout=10800s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/campaign_home_2026-12-11/hyb_ba_fit.yaml --budget 150 --mode screen
+  9. verify_hyb_ba_fit [command] timeout=2400s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/promote_latest.py --config-name hyb_ba_fit --top 3
+  10. stage_LEAD-500 [command] timeout=1800s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/installed_campaign.py stage LEAD-500 12in
+  11. inst_LEAD-500_12in [command] timeout=1500s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/installed_campaign.py solve LEAD-500 12in
+  12. stage_LEAD-500_10 [command] timeout=1800s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/installed_campaign.py stage LEAD-500 10in
+  13. inst_LEAD-500_10in [command] timeout=1500s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/installed_campaign.py solve LEAD-500 10in
+  14. stage_LEAD-420 [command] timeout=1800s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/installed_campaign.py stage LEAD-420 12in
+  15. inst_LEAD-420_12in [command] timeout=1500s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/installed_campaign.py solve LEAD-420 12in
+  16. stage_LEAD-420_10 [command] timeout=1800s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/installed_campaign.py stage LEAD-420 10in
+  17. inst_LEAD-420_10in [command] timeout=1500s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/installed_campaign.py solve LEAD-420 10in
+  18. readout_p3 [command] timeout=1800s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/readout.py campaign_home_2026-12-11_p3
+  job hyb_ab_fit: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "c8f24af499f3adfacd826a979a5b3d77e7568ff2845c5f3f7acf9542d81a60c3", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job crowe_x_fit: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "c6a7b59f4f44b99a1b8817a90d02ce18a6a8b76705b8cb18e6b1aeea9b860a3d", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job biradial_fit: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "c8f24af499f3adfacd826a979a5b3d77e7568ff2845c5f3f7acf9542d81a60c3", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job hyb_ba_fit: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "c8f24af499f3adfacd826a979a5b3d77e7568ff2845c5f3f7acf9542d81a60c3", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}

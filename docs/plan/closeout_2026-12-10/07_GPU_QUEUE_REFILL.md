@@ -1,5 +1,7 @@
 # 07 - GPU queue refill (staged proposal, NOT launched)
 
+> **Superseded 2026-12-10 20:00 by the 4-night campaign** [`docs/evidence/campaign_home_2026-12-11/MANIFEST.md`](../../evidence/campaign_home_2026-12-11/MANIFEST.md) (upgraded scorer, sub-420 priority, Crowe neck, CMA-ME, TuRBO, horn+woofer). The refill night below is not to be launched.
+
 **Status (2026-12-10 19:30 ET).** Researched from the last three nights' runs and staged as
 `runs/nights/refill_home_2026-12-11.yaml` (5 jobs, dry-run exit 0). **Not launched.** The owner
 asked to hold the queue until a parallel next-round plan from another agent has been reviewed

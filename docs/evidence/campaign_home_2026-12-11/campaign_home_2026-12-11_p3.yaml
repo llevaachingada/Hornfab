@@ -1,0 +1,184 @@
+night: campaign_home_2026-12-11_p3
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.5
+jobs:
+- id: g_p3_disk
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/gate.py
+  - disk
+  - campaign_home_2026-12-11_p3
+  - '20'
+  timeout_s: 900
+  env: &id001
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: hyb_ab_fit
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/hyb_ab_fit.yaml
+  budget: 150
+  mode: screen
+  timeout_s: 10800
+  env: *id001
+- id: verify_hyb_ab_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - hyb_ab_fit
+  - --top
+  - '3'
+  timeout_s: 2400
+  env: *id001
+- id: crowe_x_fit
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/crowe_x_fit.yaml
+  budget: 120
+  mode: screen
+  timeout_s: 9000
+  env: *id001
+- id: verify_crowe_x_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - crowe_x_fit
+  - --top
+  - '2'
+  timeout_s: 2400
+  env: *id001
+- id: biradial_fit
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/biradial_fit.yaml
+  budget: 120
+  mode: screen
+  timeout_s: 9000
+  env: *id001
+- id: verify_biradial_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - biradial_fit
+  - --top
+  - '2'
+  timeout_s: 2400
+  env: *id001
+- id: hyb_ba_fit
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/hyb_ba_fit.yaml
+  budget: 150
+  mode: screen
+  timeout_s: 10800
+  env: *id001
+- id: verify_hyb_ba_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - hyb_ba_fit
+  - --top
+  - '3'
+  timeout_s: 2400
+  env: *id001
+- id: stage_LEAD-500
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/installed_campaign.py
+  - stage
+  - LEAD-500
+  - 12in
+  timeout_s: 1800
+  env: *id001
+- id: inst_LEAD-500_12in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/installed_campaign.py
+  - solve
+  - LEAD-500
+  - 12in
+  timeout_s: 1500
+  env: *id001
+- id: stage_LEAD-500_10
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/installed_campaign.py
+  - stage
+  - LEAD-500
+  - 10in
+  timeout_s: 1800
+  env: *id001
+- id: inst_LEAD-500_10in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/installed_campaign.py
+  - solve
+  - LEAD-500
+  - 10in
+  timeout_s: 1500
+  env: *id001
+- id: stage_LEAD-420
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/installed_campaign.py
+  - stage
+  - LEAD-420
+  - 12in
+  timeout_s: 1800
+  env: *id001
+- id: inst_LEAD-420_12in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/installed_campaign.py
+  - solve
+  - LEAD-420
+  - 12in
+  timeout_s: 1500
+  env: *id001
+- id: stage_LEAD-420_10
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/installed_campaign.py
+  - stage
+  - LEAD-420
+  - 10in
+  timeout_s: 1800
+  env: *id001
+- id: inst_LEAD-420_10in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/installed_campaign.py
+  - solve
+  - LEAD-420
+  - 10in
+  timeout_s: 1500
+  env: *id001
+- id: readout_p3
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/readout.py
+  - campaign_home_2026-12-11_p3
+  timeout_s: 1800
+  env: *id001

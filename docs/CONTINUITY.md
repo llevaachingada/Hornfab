@@ -1,5 +1,15 @@
 # CONTINUITY
 
+## 2026-12-10 (20:00 ET) - 4-night Home campaign staged for sign-off (NOT launched)
+
+- `docs/evidence/campaign_home_2026-12-11/MANIFEST.md`: nights p1-p4 (~3.5-4 days), upgraded scorer on
+  every new search, ~half the search time on sub-420/sub-400 arms, matched v11-vs-fitness pilot,
+  Crowe-neck pilot, CMA-ME, TuRBO, Crowe-X, biradial, 500-class hybrids, horn+woofer installed controls.
+  Pausable (chunked resumes + PAUSE file). Dry-run exit 0 for all four; size admission all pass.
+- Archive W1 scan (22,538 solves): no sub-400 design <= 3 deg; best <=420 is 2.75 deg; V 45-60 or H 70-85
+  windows add nothing at <=420 mm; the H plane limits narrow horns. HF/source brackets not staged.
+- Refill night (07) superseded.
+
 ## 2026-12-10 (19:10 ET) - Phase S upgraded Home scorer; plan split between a code agent and the queue agent
 
 - **Phase S (D-21, owner yes):** opt-in `search.fitness: home_w1_v1` (`search/home_fitness.py`;

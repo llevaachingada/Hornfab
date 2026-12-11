@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-10 (20:00 ET) - campaign staged
+
+- HELD (owner sign-off): `campaign_home_2026-12-11_p1..p4` staged, dry-run exit 0, not launched.
+- OPEN: HF 4-16 kHz and source-alpha bracket jobs not staged (mechanics review stopped).
+- OPEN (code agent Q1-Q3): full suite, provenance sidecar, TuRBO dry-run refusals - ideally before launch.
+
 ## 2026-12-10 (19:10 ET) - Phase S and two-agent split
 
 - DONE: Phase S.1/S.2 (`search.fitness: home_w1_v1`), targeted tests 335/0/0.
@@ -52,7 +58,7 @@
 ## 2026-12-10 - infrastructure regression adjudication
 
 - CLOSED (P0 regression): `23ccca8b`'s grid memory change moved the `rows_bb_v1` digest and orphaned 32 saved `3c0e…` designs. `grid.py` is restored; digest `3c0e…` is current and accepted. No whitelist was added.
-- OPEN (P0 re-apply): the report-only optimisation may return only after a fresh `rows_bb_replay_parity --write-allowlist` run on an idle queue proves every saved `3c0e…` design rebuilds byte-identically. Do not edit hashed generator files before that.
+- WONTFIX (D-02, 2026-12-10): the report-only optimisation does not return in place. Rule: a performance-only change must never edit a digest-hashed generator file; it ships as a new, separately versioned module (own digest, own parity evidence) or not at all. The 1.2 parity rebuild still proves the saved population; it is not a re-apply gate.
 - OPEN (pre-existing, not this pass): 200 `rows_bb_v1` parent rows under `beak_v1` carry digest `d6fb8c…`, which is neither current nor allow-listed. Needs a parity decision; do not fold into the reverted optimisation.
 - OPEN (owner, D1): provisioning the `[qd]` capability into the sanctioned `bayes-venv` is NOT done. Parity/rollback evidence is recorded (production-matching numba 0.68.0; additive wheel hashes; pre-install freeze; no-op rollback). It still needs an idle queue and explicit go-ahead; no third environment.
 - CLOSED (D2): `HORNLAB_REQUIRE_CAPABILITIES=1` makes missing mandatory capabilities a failed gate; reduced lanes still skip. Five QD skips are no longer the only behaviour.

@@ -1,0 +1,410 @@
+name: n420_2964_fit
+family: FREEFORM
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+description: Sub-420 CMA on the upgraded scorer from the next_b basin 296434a0914f
+  (W1 2.88, 419 mm); second independent narrow basin.
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_dir_v2p
+    parent_id: FAV-010
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_angle_d_deg: 24.5204587925
+  g_angle_h_deg: 37.8144748674
+  g_angle_v_deg: 26.3767716046
+  g_apex_radius: 0.4111741068
+  g_apex_radius_v: 0.3186136607
+  g_apex_shift: 0.7496006426
+  g_apex_shift_v: 0.743505549
+  g_exponent: 4.8257936083
+  g_height_mm: 337.7908908642
+  g_k: 3.276623899
+  g_q: 2.2721191965
+  g_tmax: 0.9770332426
+  g_width_mm: 419.3456433339
+bounds:
+  g_angle_d_deg:
+    lo: 21
+    hi: 33
+    search: true
+  g_angle_h_deg:
+    lo: 35
+    hi: 46
+    search: true
+  g_angle_v_deg:
+    lo: 20
+    hi: 31
+    search: true
+  g_apex_radius:
+    lo: 0.29
+    hi: 0.46
+    search: true
+  g_apex_radius_v:
+    lo: 0.28
+    hi: 0.39
+    search: true
+  g_apex_shift:
+    lo: 0.7
+    hi: 0.855
+    search: true
+  g_apex_shift_v:
+    lo: 0.7
+    hi: 0.89
+    search: true
+  g_exponent:
+    lo: 4.8257936083
+    hi: 4.8257936083
+    search: false
+  g_height_mm:
+    lo: 295.0
+    hi: 375.0
+    search: true
+  g_k:
+    lo: 3.1
+    hi: 4.05
+    search: true
+  g_q:
+    lo: 1.9
+    hi: 2.85
+    search: true
+  g_tmax:
+    lo: 0.9770332426
+    hi: 0.9770332426
+    search: false
+  g_width_mm:
+    lo: 360
+    hi: 420
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 165
+  budget_counts: valid
+  max_attempts: 460
+  sigma0: 0.1
+  seed: 912213
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_v1
+target:
+  band_hi_hz: 8000.0
+  band_lo_hz: 350.0
+  coverage_h_deg: 80.0
+  coverage_profile:
+    h:
+    - hz: 900
+      max_deg: 85
+      min_deg: 75
+      preferred_deg: 80
+    - hz: 8000
+      max_deg: 85
+      min_deg: 75
+      preferred_deg: 80
+    interpolation: log_frequency
+    mode: corridor
+    v:
+    - hz: 1600
+      max_deg: 55
+      min_deg: 45
+      preferred_deg: 50
+    - hz: 8000
+      max_deg: 55
+      min_deg: 45
+      preferred_deg: 50
+  coverage_v_deg: 50.0
+  coverage_v_down_deg: null
+  coverage_v_up_deg: null
+  di_slope_target: 0.0
+  di_target_db: null
+  driver_exit_radius_mm: null
+  f0_hz: 900.0
+  f0_v_hz: 900.0
+  loaded_hi_hz: 5600.0
+  z_min: 0.5
+weights:
+  cov_profile: 1.0
+  di_roughness: 0.0
+  dislope: 0.0
+  flat: 0.5
+  flat_cv: 0.5
+  load: 1.0
+  rip: 0.5
+brief:
+  name: home_two_way_80x50_xo900_w500_steady
+  description: 'Owner home goal 2026-12-08: one constant angle per plane inside H
+    75-85 / V 45-55, H and V equal, 500 mm wide, XO 900; V free to widen below 1600
+    Hz. Steadiness is the strongest weight the scorer safety limit accepts.'
+  driver:
+    exit_angle_deg: 2.0
+    exit_radius_mm: 18.0
+  envelope:
+    max_depth_mm: 300.0
+    max_mouth_h_mm: 390.0
+    max_mouth_w_mm: 500.0
+    enforce: false
+    max_utilization: 1.3
+    sanity_max_mm: 1200.0
+    soft_penalty:
+      weight: 1.0
+      tolerance: 0.05
+  symmetry: hv
+  source:
+    cap: auto
+  target:
+    band_hi_hz: 8000.0
+    band_lo_hz: 350.0
+    coverage_h_deg: 80.0
+    coverage_profile:
+      h:
+      - hz: 900
+        max_deg: 85
+        min_deg: 75
+        preferred_deg: 80
+      - hz: 8000
+        max_deg: 85
+        min_deg: 75
+        preferred_deg: 80
+      interpolation: log_frequency
+      mode: corridor
+      v:
+      - hz: 1600
+        max_deg: 55
+        min_deg: 45
+        preferred_deg: 50
+      - hz: 8000
+        max_deg: 55
+        min_deg: 45
+        preferred_deg: 50
+    coverage_v_deg: 50.0
+    coverage_v_down_deg: null
+    coverage_v_up_deg: null
+    di_slope_target: 0.0
+    di_target_db: null
+    driver_exit_radius_mm: null
+    f0_hz: 900.0
+    f0_v_hz: 900.0
+    loaded_hi_hz: 5600.0
+    z_min: 0.5
+  weights:
+    cov_profile: 1.0
+    di_roughness: 0.0
+    dislope: 0.0
+    flat: 0.5
+    flat_cv: 0.5
+    load: 1.0
+    rip: 0.5
+  grid:
+    verify_points_per_octave: 6
+    screen_extra_hz:
+    - 250
+    - 315
+    - 400
+    - 900
+    - 1200
+    - 1550
+    - 2000
+    - 2573
+    - 3311
+    - 4260
+    - 5500
+    - 7000
+  objective:
+    cov_below_f0: one_sided
+    cov_narrow_ratio: 2.0
+    cov_v_weight: 1.0
+    flat_band: scored
+    lfp_crossover_ratio: 1.6
+    lfp_re_z: 0.2
+    loaded_re_z: 0.5
+    tolerances:
+      cov_profile: 3.0
+      di_roughness: 1.0
+      dislope: 9.0
+      flat: 1.5
+      flat_cv: 1.5
+      load: 0.3
+      rip: 1.0
+    version: 11
+    ripple_region: preferred_edge
+    cd:
+      band_hz:
+      - 1600.0
+      - 8000.0
+      window_h_deg: 30.0
+      window_v_deg: 10.0
+      lw:
+        weight: 1.5
+        tolerance_db: 1.5
+      di_std:
+        weight: 0.75
+        tolerance_db: 1.0
+      nacc:
+        weight: 0.75
+        tolerance: 0.02
+      offaxis:
+        weight: 1.0
+        tolerance_db: 1.0
+        reference: band_mean
+        band_hz:
+        - 2500.0
+        - 8000.0
+        angles_h_deg:
+        - -40
+        - -30
+        - 30
+        - 40
+        angles_v_deg:
+        - -25
+        - -10
+        - 10
+        - 25
+      report:
+        omega: true
+        contour: false
+    constancy:
+      mode: strict
+      weight: 1.0
+      tolerance: 0.165
+objective:
+  cov_below_f0: one_sided
+  cov_narrow_ratio: 2.0
+  cov_v_weight: 1.0
+  flat_band: scored
+  lfp_crossover_ratio: 1.6
+  lfp_re_z: 0.2
+  loaded_re_z: 0.5
+  tolerances:
+    cov_profile: 3.0
+    di_roughness: 1.0
+    dislope: 9.0
+    flat: 1.5
+    flat_cv: 1.5
+    load: 0.3
+    rip: 1.0
+  version: 11
+  ripple_region: preferred_edge
+  cd:
+    band_hz:
+    - 1600.0
+    - 8000.0
+    window_h_deg: 30.0
+    window_v_deg: 10.0
+    lw:
+      weight: 1.5
+      tolerance_db: 1.5
+    di_std:
+      weight: 0.75
+      tolerance_db: 1.0
+    nacc:
+      weight: 0.75
+      tolerance: 0.02
+    offaxis:
+      weight: 1.0
+      tolerance_db: 1.0
+      reference: band_mean
+      band_hz:
+      - 2500.0
+      - 8000.0
+      angles_h_deg:
+      - -40
+      - -30
+      - 30
+      - 40
+      angles_v_deg:
+      - -25
+      - -10
+      - 10
+      - 25
+    report:
+      omega: true
+      contour: false
+  constancy:
+    mode: strict
+    weight: 1.0
+    tolerance: 0.165
+grid:
+  verify_points_per_octave: 6
+  screen_extra_hz:
+  - 250
+  - 315
+  - 400
+  - 900
+  - 1200
+  - 1550
+  - 2000
+  - 2573
+  - 3311
+  - 4260
+  - 5500
+  - 7000
+feasibility:
+  rule: d = KEELE_K / (f0 * coverage) mm (KEELE_K = 25,400 m-deg-Hz)
+  f0_hz: 900.0
+  required_mouth_w_mm: 352.77777777777777
+  required_mouth_h_mm: 564.4444444444445
+  envelope_mouth_w_mm: 500.0
+  envelope_mouth_h_mm: 390.0
+  held_coverage_w_deg: 56.44444444444444
+  held_coverage_v_deg: 72.36467236467236
+  feasible_w: true
+  feasible_v: false
+  f0_v_hz: 900.0
+  screen_freqs_below_f0: 3
+  screen_freqs_total: 12
+  verify_freqs_below_f0: 9
+  verify_freqs_total: 25
+  derivation:
+  - knob: '-'
+    note: 'seed_policy explicit: derivation skipped'
