@@ -2,6 +2,8 @@
 
 [Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.
 
+[Signed body sculpting study](evidence/fold_study_2026-12-10/README.md) - **PROVISIONAL / RESEARCH ONLY**: 100 completed screen solves, W1 replay, regional radiation and complex-loading proxy, source audit, additional parent candidates; [KH-045](knowledge/claims/KH-045_signed_body_sculpt_screen_tradeoff.md). No new solve or production ranking.
+
 [Successor manifest (2026-12-11)](evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md) - **STAGED, NOT LAUNCHED**: repaired P1-P4 continuation (`r2`/`r3`/`r4`), compensated caps, holds and admission receipts.
 
 [W400 close-out handoff (2026-12-11)](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md) - **NEXT-AGENT ENTRY POINT**: state, evidence, decisions and release holds for the W400/D-15 packet.
@@ -151,6 +153,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [sculpted_rosse_crowe.md](knowledge/typologies/sculpted_rosse_crowe.md) â€” Sculpted R-OSSE meridians / Crowe-inspired sections. **CURRENT**
 - [throat_sculpt.md](knowledge/typologies/throat_sculpt.md) â€” Throat sculpt (directional throat constriction / angular slot). **REFERENCE**
 - [directional_sculpt_rx.md](knowledge/typologies/directional_sculpt_rx.md) â€” RX-style free-standing directional sculpt (per-azimuth R-OSSE laws, outward V relief, rounded return): construction, matched screens, mesh convergence, 4â€“12 kHz sweep, lessons for HF throat sculpts. **REFERENCE**
+- [Sculpted R-OSSE OS-SE termination term research](knowledge/typologies/SCULPTED_ROSSE_OSSE_TERM_RESEARCH_2026-12-11.md) — Rev 5.5 prepared composition (v2p body + per-plane OS-SE rollout term): source table, construction math, checkable prototype properties, registration plan. **PREPARED (not registered)**
 - [BLD-landscape parents (T1)](evidence/directional_sculpt_bld_landscape_2026-11-29/README.md) â€” L0â€“L4 BLD parent bank + authority report (L0 = R4_entry byte-identical; coupled constrictionâ€“coverage law is the missing element). **CURRENT**
 - [Throat wave 1](evidence/directional_sculpt_throat_bank_2026-11-29_wave1/README.md) â€” 8 variants: all V-channel arms carry the 8482 Hz neck node (fail G1,G3,G4,G5); `H_only_r10p5` node-free, fails only G3 by 0.1Â°; 0 CANDIDATE. **CURRENT**
 - [Directional parent baselines](../examples/typologies/directional_parents_2026-11-29/parents.yaml) â€” P1 E6_replay / P5 RX10c / P6 RX28_E6 parent baseline bank (multi-parent infra, `tests/test_directional_multiparent.py`). **CURRENT**

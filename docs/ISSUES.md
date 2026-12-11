@@ -1,11 +1,30 @@
 # ISSUES
 
+## 2026-12-11 - Scientific AI Rev 5.5: append night ran; measured outcomes and remaining opens (research)
+
+- DONE (research): 21/21 append-night solves OK (16:57-17:13 UTC, ~16 min GPU); results and predeclared contrast outcomes in [results](evidence/rev55_append_2026-12-11/RESULTS_2026-12-11.md); status-handoff [ship doc](handoffs/HORNFAB_REV55_STATUS_AND_SHIP_2026-12-11.md). No production/queue/lock edit; freeze honored; composition C registration package prepared but not applied.
+- RESOLVED (measured): the Crowe gap-vs-separate question - (g_n, g_s) stay separate axes (same gap 2.348: n=2.70 → 0.3241 vs (2.58, 0.232) → 0.3606; Δ 0.037 ≈ 1.1x fold MAE). Direction and n<2 degradation confirmed by dose.
+- OPEN (owner): verify-stage promotion for rows_bb backbone hybrids (bb_h065_v000 / bb_h100_v000, screen J 8.69/7.71 vs control 12.24, legacy v11cd brief); one FAV008 centre solve (D-package) to close the h_exit program; a higher-n Crowe dose batch (n 2.9-3.2 at parent s, archived bounds).
+- OPEN (research): the s_v split path is not a no-op (neutral 0.3243 vs archived parent 0.396 measured load at a 38-dof mesh delta) - compare kernel paths at source level when idle before further s_v doses; composition C registration (checklist `scratch/scientific_ai_rev5_5_2026-12-11/06_registration/`) may proceed now that the freeze has lifted (applies only after its tests pass).
+- STOP/DEFER: ShinkaEvolve (PoC, corrected, NO MARGIN - revisit only after the grammar expands); TabICL usage; raw-unit ARD-GP fits (normalize to unit cube - protocol fix recorded); further v2p rollback-depth doses (leader is at the interior optimum).
+
 ## 2026-12-11 - Scientific AI Rev 5.2/5.3: results and open owner decisions (research only)
 
 - DONE (research): representation, replay, PySR, TabPFN and geometry-mechanism evidence recorded in the [handoff](handoffs/HORNFAB_SCIENTIFIC_AI_REV53_2026-12-11.md); no production/GPU/queue edit; scratch paths are local provenance.
 - OPEN (owner): authorize the 10-candidate FAV008 C1 screen package and a GPU window (`scratch/scientific_ai_rev3_2026-12-10/08_rev53/D_package/PACKAGE_MANIFEST.json`). 10/10 preflight OK, ~15 min screen. Do not launch without the campaign orchestrator.
 - OPEN (research): the Crowe load form needs a third independent campaign root; the FAV008 H/V alignment term is unconfirmed out-of-fold; fd61 is a distribution shift, not a validation fold.
 - STOP: compact descriptor representation as a replacement for native knobs (MAE 1.07-3.22x worse); TabICL; Shinka; long PySR arms without an external wall cap.
+
+## 2026-12-11 - r2 successor: TuRBO and CMA-ME W1 arms failed on typed defects
+
+- FIXED (tool, not imported by the solve): `tools/analysis/optimizer_benchmark.py:371` now guards `if BRIEF is not None and BRIEF.is_file()`. `turbo_follow.py::problem` intentionally sets `bench.BRIEF = None` because the pinned config embeds its resolved brief, so r2 `turbo_narrow` died with `AttributeError: 'NoneType' object has no attribute 'is_file'`. The fix is one line; r4 `turbo_round2` can proceed. The r2 TuRBO job was not rerun.
+- OPEN (imported code, freeze): r2 `qd_n420_d5f6_w1` aborted 28 s in with `TypeError: type str doesn't define __round__ method`, from `cma_me.py:1440` (`{k: round(v, 4) for k, v in seed_ev.terms.items()}`); the W1 `terms` dict contains string fields (e.g. `w1_status`, `fit_load_status`). Partial run `runs/20261211T124014Z-screen-2f6350` (seed only) is retained. After the queue: round only numeric values (or use a helper), add a regression that a W1 seed term dict with strings logs without raising, then rerun the QD arm in a later night. Do not edit imported code during the freeze and do not rerun the arm now.
+
+## 2026-12-11 - V12-A diagnostic: source/readout limits recorded before results
+
+- OPEN (balloon resolution): the Home campaign stores a 23x45 theta-major balloon (~8 deg, NOT equal-area; `sphere_weights` already applies sin(theta)). This is adequate for A1/A3/A5 (dense 2.5 deg cuts) but marginal for A2 seat (+/-10 deg V) and A4 detached-lobe topology. Stored `p_balloon` cannot be upsampled honestly; a same-design dense re-solve (`balloon_points_verify: 4096` -> 45x91) is the only valid fix and creates a new response identity. The 12 single-row 45x91 neck runs are a different experiment, not a ranking cohort. A decimation test (45x91 -> theta[::2], phi[::2][:45]; phi step 7.912 deg vs the true coarse 8 deg, so near but not an exact 23x45 replica) is being added before any GPU spend. Do not change the live campaign's 1024 config.
+- CORRECTION (sources): V12-A perceptual grounding is weaker than the dossier implies. Olive 2004 Part II supports the 70-speaker/19-test preference model and the direct-vs-sound-power sentence, not A2's +/-30 H/10 V listening-window framing (the local model uses on-axis and predicted-in-room NBD). Part II is AES 117th paper 6190, not the 116th; Part I is 116th/Berlin/preprint 6113. The "Olive 2015 70-speaker study" is a conflation with 2004. The 14/44/44 direct/early/late split is from a secondary Acoustic Frontiers summary, not Toole 2006 or Toole & Olive 1988. Toole 2006 does not support a room curve or a "wide coverage sounds spacious" claim. Sridhar 2019 remains `excerpt_seen` (no local PDF/hash); A2 is related to but not M2. Udawalpola & Berggren is one 2007/2008 record (DOI 10.1002/nme.2132), and its Re(z) threshold/band is a V12 extrapolation.
+- STAGED (research-only): `docs/evidence/v12_diag_2026-12-11/PREREGISTRATION.md` freezes the cohort, support rules and promotion gate. The replay is CPU-only and must not edit imported scoring code, campaign configs or night YAMLs. No V12 version is registered; A2-A7 stay diagnostics under D-21 item 3.
 
 ## 2026-12-11 - Horn+woofer block staged after r2; record corrections
 
