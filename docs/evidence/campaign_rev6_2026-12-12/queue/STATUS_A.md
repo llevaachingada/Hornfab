@@ -52,12 +52,27 @@ six new files and its signal:
 - `shape_check`: 5350–5508 dofs of 8900, mouth 500 x 390 mm, depth 265–274 mm, round coupling;
 - `search_preflight` (no mesh): seed in box for all four, 8 free dimensions, `Result: ok`.
 
-## Staging night for the next runtime copy
+## Queue 2 pre-validation (not committed — no LAND signal yet)
 
-`runs/nights/rev6_queue1c_2026-12-12.yaml` is written and its dry-run exits 0 (11 jobs): identity pin +
-disk gate, a marked splice point for B's CONFIGS jobs, then the eight `segment_top4` installed solves,
-then the end identity gate. It runs only after `hornlab-runtime-rev6c` is built, proven and chained
-behind the live runner with `-WaitPid`.
+`examples/typologies/campaign_rev6_2026-12-12/spk12{h_7b8c,l_0523}.yaml` exist (untracked, 20:19) and
+pass every A-side check, so Queue 2 can launch as soon as B passes S1/S2/S3 and S sends `LAND`:
+
+- load `search.fitness: speaker_v1` (the new allowlist), `budget: 60`, seeds `7b8c0a55d1f3` and
+  `0523bad3409d` exactly as `S4_speaker_lineages.md` specifies;
+- height bounds 250–340 mm, 13 and 9 free controls, everything else copied from the feeder;
+- `campaign_size_policy` rc=0 for both; `shape_check` 4468 and 4723 dofs of 24000, round coupling,
+  envelope fits; `search_preflight` seed in box, `Result: ok`.
+
+`SPK-12C`/`SPK-10C` stay blocked until a compact horn has a speaker score (needs CL-1/CL-3 results and
+S2). Queue 2 will pin `HORNLAB_SPEAKER_BOX` per job (12in for H/L, 10in for 10C) and record it in each
+receipt, per protocol §8.
+
+## Staging night for the current runtime copy — DONE, chained
+
+`runs/nights/rev6_queue1c_2026-12-12.yaml` is written and its dry-run exits 0 (21 jobs): identity pin +
+disk gate, the ten G1 fav008 screens (CONFIGS v1) spliced at the marked point, then the eight
+`segment_top4` installed solves, then the end identity gate. `hornlab-runtime-rev6c` @ `50fcbcce` is
+built, its import resolves to itself, and waiter pid 29444 is chained with `-WaitPid 33544`.
 
 ## Ready work staged for the next batch (no idle GPU)
 `queue/segment_top4.json` holds the §5 fallback list: the top 4 distinct horns by F from each finished
