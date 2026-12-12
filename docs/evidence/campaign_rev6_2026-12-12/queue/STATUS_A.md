@@ -14,11 +14,16 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
 - `CONFIG_ALLOWLIST`: **DONE v1** — `hornlab_search/config.py` now accepts `search.fitness: speaker_v1`;
   test `tests/test_rev6_runtime_fitness.py` (5 new + 10 existing pass, 0 failures). Main checkout only;
   the frozen runtime copies do not contain it (they do not need it: the smoke runs from the checkout).
-- `SMOKE_RUN`: **BLOCKED v1** — the `config.py` blocker S named is cleared; waiting for `PARITY_TOOL`
-  READY (fixed version) and `SMOKE` READY, then Lane A runs S's exact smoke command + one kill/resume
-  in one pause (protocol §3.A.3).
-- `QUEUE2`: **BLOCKED v1** — `science/STATUS_B.md` has S1 PENDING, S2 PENDING, S3 FAIL. No landing, no
-  new runtime copy, no Queue 2.
+- `SMOKE_RUN`: **ARMED v2** — `queue/pause_and_run.ps1` is running: it waits for the armed pause, runs
+  S's two parity runs (tool v2) and then the smoke + one kill/resume with
+  `queue/smoke_kill_resume.ps1` (S's exact command, kills only its own tree, `gpu-clean`, resume), and
+  always removes the PAUSE afterwards. Output: `queue/pause_session_2026-12-12.out`, parity stdout in
+  `queue/parity/*.v2.out`.
+- `QUEUE2`: **BLOCKED v1** — B has **S2 PASS v2** (score `speaker_l_spk_v2`, grid `g28_5dd2b042`,
+  kappa 0.49933954412631865 / `2fbd08b5547c2a89`); S1 PENDING (needs the v2 parity rerun) and S3 FAIL
+  (needs the smoke + kill/resume now in flight). Also needs a signal naming the SPK-12H/12L configs:
+  `examples/typologies/campaign_rev6_2026-12-12/spk12{h_7b8c,l_0523}.yaml` exist untracked and no
+  CONFIGS/LAND list names them, so they cannot be committed or frozen into a runtime copy yet.
 - `SEGMENT_HL1`: **DONE v1** — `runs/20261211T144842Z-screen-f95f7c`, 150 → 250 rows (+99 valid, 0
   refusals), best worst-plane W1 **1.7914°** (was 1.901/1.912 at the leaders), segment-2 Δ 0.1015°,
   4 new W1 cells. Stop reason: `WATCHDOG bound-pinned: 3/6 of the top 6 sit at the low limit of g_k
