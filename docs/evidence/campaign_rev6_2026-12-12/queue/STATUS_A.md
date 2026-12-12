@@ -1,99 +1,82 @@
-# STATUS_A — Lane A (GPU queue, runtime, Git, integration)
+# STATUS_A — Lane A (GPU queue, runtime copies, Git, integration)
 
-Updated: 2026-12-11 20:16 ET. Owner protocol 2026-12-11 20:00 governs; it overrides the plan where they differ.
+Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
 
-## Done
+## SIGNALS
 
-- **Queue 1 (rev6a, `hornlab-runtime-rev6a` @ `ff6ccbc3`, night `runs/nights/rev6_queue1_2026-12-12.yaml`):**
-  11 of 18 installed solves complete (12 in box), each 4.7–8.7 min, `exit 0`, peaks 3.4–3.9 GB.
-  `i1_12in_ffef21b39989` was solving when the PAUSE was created at 20:14 ET; HL-1 resume has not started.
-- **PAUSE armed** on the live night (`runs/nights/rev6_queue1_2026-12-12/PAUSE`); the running job is not
-  killed, and the rev6b waiter stays blocked while the rev6a runner is alive.
-- **rev6b ready** (`hornlab-runtime-rev6b` @ `e8f56a14`, night `rev6_queue1b_2026-12-12.yaml`, waiter pid
-  34804 `-WaitPid 15900`): items 4-5 = HL-3, HL-2, CL-1, CL-2, CL-3, 200 valid each, then **B's 10 M-A
-  verify solves** (appended 20:25 ET, dry-run exit 0, 19 jobs), plus identity pin and disk gates. Starts
-  only when the rev6a runner exits; the PAUSE holds it.
-- **M-A configs A-validated and committed** (`examples/typologies/campaign_rev6_2026-12-12/mechanisms/`,
-  `ma_{7b8c,ffef}_{centre,pp,pm,mp,mm}.yaml`): `campaign_size_policy` 0/10 failures, `shape_check` all pass
-  (3771-4644 dofs of 24000, matched aperture per parent, round coupling). M-B is closed (B's generator
-  refusal at the pinned dose; kept in `science/refused/`).
-- **R1-R4 landed** (typed seed logging, GRID wall analysis, stale-runner truth, append-only reload + identity
-  pin); **R5 (b) BLOCKED** by the conservative valid under-count (163 draws for a 160-cap extension; first
-  160 vectors identical) - fallback = fixed-cap child segments. Focused receipt 257 tests / 256 pass; the one
-  failure is a pre-existing repo-count constant (`test_home_fitness_support.py`, 669 != 127) reproduced in the
-  pristine worktree.
-- **Plan §3.2-3.3 recorded** per owner: horn delay locked to on-axis phase alignment at fc, no free delay in
-  the fitness; kappa recomputed after the in-phase re-score and frozen again; an unmeasured H or V angle is
-  refused.
+- `PARITY_RUN`: **DONE v1** — `speaker/parity/FAV-001__12in.json`, `speaker/parity/LEAD-500__12in.json`.
+  Both exit 0, full-model sha MATCH, both `all_pass=False` (tool v1; S is fixing the frequency
+  interpolation, protocol §3.S.1). Stdout: `queue/parity/*.out`.
+- `CONFIG_ALLOWLIST`: **DONE v1** — `hornlab_search/config.py` now accepts `search.fitness: speaker_v1`;
+  test `tests/test_rev6_runtime_fitness.py` (5 new + 10 existing pass, 0 failures). Main checkout only;
+  the frozen runtime copies do not contain it (they do not need it: the smoke runs from the checkout).
+- `SMOKE_RUN`: **BLOCKED v1** — the `config.py` blocker S named is cleared; waiting for `PARITY_TOOL`
+  READY (fixed version) and `SMOKE` READY, then Lane A runs S's exact smoke command + one kill/resume
+  in one pause (protocol §3.A.3).
+- `QUEUE2`: **BLOCKED v1** — `science/STATUS_B.md` has S1 PENDING, S2 PENDING, S3 FAIL. No landing, no
+  new runtime copy, no Queue 2.
+- `SEGMENT_HL1`: **DONE v1** — `runs/20261211T144842Z-screen-f95f7c`, 150 → 250 rows (+99 valid, 0
+  refusals), best worst-plane W1 **1.7914°** (was 1.901/1.912 at the leaders), segment-2 Δ 0.1015°,
+  4 new W1 cells. Stop reason: `WATCHDOG bound-pinned: 3/6 of the top 6 sit at the low limit of g_k
+  [3.1, 4.05]`. Closed (see DECISIONS A-2).
+- `SEGMENT_HL3`: **DONE v1** — `runs/20261212T031637Z-screen-c326f5`, killed on the owner instruction
+  after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
+- `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
 
-## Blocked / waiting
+## Queue now
 
-- **Parity solves (owner item 2): DONE** — both exit 0, both `all_pass=False`; see the table below.
-  Queue resumed 20:27:31 on `05fe`; no PAUSE file and no lock left by Lane A.
-- **No speaker ranking or day-0 loop** until `science/STATUS_B.md` says S2 PASS (owner item 5, latest).
-- **Queue 2 not prepared** until `science/STATUS_B.md` says PASS for S1, S2 and S3 (owner item 8, latest).
+`rev6_queue1b_2026-12-12` (runtime `hornlab-runtime-rev6b` @ `e8f56a14`) is live: `cl1_ffef` running
+(200 valid), then `cl3_a6b3` (200), then the end identity gate. `hl3_child_0523` was stopped (exit 1,
+23.1 min, results kept) and the runner moved on; `hl2_child_7b8c`, `cl2_05fe` and all ten `ma_*` jobs
+are removed from the plan. Reload evidence (`runs/overnight/queue_rev6_queue1b_2026-12-12.log`):
 
-## Parity solves (owner item 2) — DONE 20:27 ET
+```
+2026-12-11T22:39:41 RELOAD night file changed; order now: q1b_identity, q1b_gate, q1b_disk, hl3_child_0523, cl1_ffef, cl3_a6b3, q1b_identity_end
+2026-12-11T22:39:41 START cl1_ffef
+```
 
-Both run from the main checkout, one at a time, `HORNLAB_GPU_LOCK=refuse`, queue paused and GPU lock free.
+No `RELOAD REFUSED` and no `RELOAD FAILED`. The stale lock from the stopped search was taken over
+automatically (`STALE LOCK TAKEN OVER: ... holder pid 37484 is gone`); nothing was deleted by hand.
+Both CL jobs carry a per-job `watchdog.pin_ignore` listing every searched control, so a bound warning
+cannot kill an improving run.
 
-| case | exit | wall s | half solve s | half mesh | full-rebuild sha | comparison |
-|---|---:|---:|---:|---|---|---|
-| `FAV-001__12in` (horn EPW 6, run `20261120T084006Z-screen-fc4e18`/`4140768780f0`) | 0 | 181.7 | 129.2 | 8245 nodes / 16129 tris, quadrants 14, symmetry yz | `cd0c0867ef594ee8` = stored → MATCH | **all_pass=False** |
-| `LEAD-500__12in` (horn EPW 8, run `20261210T081511Z-screen-cb8e6f`/`04d3561b8b20`) | 0 | 126.9 | 115.9 | 8017 nodes / 15685 tris, quadrants 14, symmetry yz | `2eb5f2e6f447183c` = stored → MATCH | **all_pass=False** |
+Queue 1 GPU time so far: **≈2.4 h** (18 installed solves 4.7–9.1 min + HL-1 56.7 min + HL-3 23.1 min),
+plus 5.1 min of parity solves measured inside pauses (charged separately, not to the 120 h).
 
-Measured error (summary JSON: `speaker/parity/{FAV-001__12in,LEAD-500__12in}.json`; stdout:
-`queue/parity/*.out`):
+## Read at this check-in
 
-- `FAV-001__12in`: on-axis 2.234–2.546 dB (worst at 2000/4000 Hz), RMS60 1.993–2.457 dB, beamwidth
-  1.29–26.13°.
-- `LEAD-500__12in`: on-axis 2.314–2.517 dB, RMS60 2.004–2.459 dB, beamwidth 1.03–16.10°.
+- `speaker/STATUS_S.md` (20:54): S1 CPU PASS, parity accuracy untested (A's runs); S2 **v2 ready for B**
+  (50 scored, 1 refused: `bc883f25e3f6__12in`, 2 m vs 10 m frame); κ frozen `0.28099136850555656`
+  digest `5e7e3918b2af3287` (LOO 0.2711–0.4526); S3 PASS on CPU, smoke blocked only by `config.py`.
+  v2 re-score: 800 vs 900 EPW6 median +0.136 → +0.021; SYS-18 nulls 3→17 (EPW6) and 7→24 (EPW8), so
+  L_spk alone must never promote; F does not predict L_spk (ρ +0.01 EPW6, +0.13 EPW8).
+- `science/STATUS_B.md` (20:31): S1 PENDING, S2 PENDING, S3 FAIL; the wider-delay recommendation and
+  the F-predicts-speaker conclusion are withdrawn; M-B closed; M-A approved with the depth confound
+  reported.
 
-Both cases fail the S1 acceptance numbers (≤0.3 dB on-axis per driver, ≤0.5 dB RMS within ±60°,
-≤1.5° beamwidth) by roughly 5–8× on the level terms, with a *systematic* signature: the same
-~2.3–2.5 dB on-axis error and the same worst frequencies (2 kHz for tag 2, 4 kHz for tags 3–4) on
-both mesh policies. The full-model rebuild sha matched in both cases, so the stored reference and the
-half mesh are the same geometry — the disagreement is in the half-model solve or the comparison, not
-in the identity gate. Lane A records the numbers; diagnosis belongs to Lane S / Lane B.
+## RESUME (if this chat is lost)
 
-PAUSE removed at 20:27:31; queue resumed on `i1_12in_05fe12484ab9` (12th of 13 12-inch solves), so the
-13-solve set S needs for the kappa freeze completes after `a6b3`.
+1. Check `runs/nights/rev6_queue1b_2026-12-12/queue_state.json`; if `cl1_ffef`/`cl3_a6b3` are done,
+   read their summary rows and checkpoint with
+   `checkpoint.py runs/<run> --segment 100` (Home) and record under SEGMENT_CL1 / SEGMENT_CL3.
+2. Keep the GPU busy per protocol §5: ready configs → compact seed check (B's list) → full-model
+   installed solves of each finished segment's top 4 (by F; not ranked as speakers until S2 PASS).
+3. Watch `speaker/STATUS_S.md` for `PARITY_TOOL` READY; at the next job boundary pause, run S's parity,
+   then smoke + kill/resume if both READY, resume the queue, record results here.
+4. Queue 2 only on `science/STATUS_B.md` PASS for S1, S2, S3 (then land S's LAND files, new runtime
+   copy, §7.2 order, ≥50 % new-geometry hours, `HORNLAB_SPEAKER_BOX` pinned per job).
 
-**Leftover host (reported, not killed — owner rule):** the parity tool left an idle Julia host behind
-(pid 24144, created 20:22:12, worker dir in `%TEMP%`, so lane-scoped `gpu-clean` does not see it; the next
-job's pre-hygiene reported "no project Julia/BEAT processes found" at 1589 MiB baseline). It holds
-≈0.4 GB VRAM and no solve. Lane S should shut its host down on exit; Lane A will not kill it.
+## DECISIONS
 
-## Read at 20:20 ET — `speaker/STATUS_S.md` (2026-12-11 20:20)
-
-S is executing the owner delay decision: in-phase selection per fc (new score id), re-score of every stored
-case, unfreeze + recompute kappa `cfdf60a43df3eaaf`, refuse an unmeasured H/V mean before the solve, and
-installed mesh sha256 in the cache identity. `science/STATUS_B.md` is still absent.
-
-S's dependencies on Lane A, mapped to this queue:
-
-| S item | needs from A | state |
-|---|---|---|
-| 3 kappa final freeze | A's **13 x 12-inch** Queue-1 solves finished | 11/13 solved (10 done + `ffef` running when paused); `05fe` and `a6b3` are the next two jobs after the resume |
-| 8 smoke + kill/resume | the two S1 parity solves to exist and pass in `speaker/parity/` | Lane A runs them at this pause |
-| 6 `5f97` switch | half-model error from parity | follows from the parity summaries |
-
-## Needs from Lane S (`speaker/STATUS_S.md`)
-
-1. The smoke-run command + an explicit `READY` line (item 6); Lane A will pause between jobs, run it, do one
-   kill/resume of that smoke run only, then resume.
-2. Nothing else: `tools/system/speaker_solve_parity.py`, `speaker_solve.py`, `speaker_score.py` are present
-   and unmodified by Lane A.
-
-## Needs from Lane B (`science/STATUS_B.md` — absent)
-
-1. PASS/FAIL for S1, S2, S3 (gates Queue 2).
-2. No new horn configs needed for now: B1 (HL-2/3, CL-1/2/3) is already queued; M-A's 10 configs are
-   present and will be appended after CL-3 (M-B closed per `science/B4_MECHANISM_PREREG.md`).
-
-## Next actions (Lane A)
-
-1. Pause confirmed -> two parity solves -> remove only that PAUSE file -> confirm resume -> record here.
-2. At the rev6a/rev6b boundary: append B's 10 M-A verify solves after CL-3 (`--mode verify`,
-   `HORNLAB_GPU_LOCK=refuse`, one fresh process each) and keep the night append-only.
-3. Keep >= 24 h of ready work; check `STATUS_S.md`/`STATUS_B.md` at every check-in.
+- **A-1 (2026-12-12, protocol §3.2):** removed `hl2_child_7b8c`, `cl2_05fe` and all `ma_*` jobs from
+  the pending plan; stopped `hl3_child_0523` (only its own process tree, after editing the plan so
+  the runner moved to `cl1_ffef`); kept `cl1_ffef`, `cl3_a6b3` and the end gate. Bound warnings can
+  no longer kill either CL job (per-job `pin_ignore` = every searched control).
+- **A-2 (plan §4a rule 2):** HL-1 is closed for polishing even though its checkpoint decision reads
+  CONTINUE (4 new cells): Home `sculpted_rosse_dir_v2p` with existing controls is closed, and the
+  bound-pinned `g_k` stop would recur. Its 1.7914° best is kept as a Home parent candidate for Queue 2.
+- **A-3 (protocol §3.2 + §4):** M-A's ten verify solves are not queued (owner: no M-A now); the
+  configs stay committed and unused.
+- **A-4 (protocol §5, dry queue):** if both CL jobs end before new work lands, the next GPU work is
+  the compact seed check list from B, then full-model installed solves of the finished segments' top 4
+  by F (not ranked as speakers until S2 PASS).

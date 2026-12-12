@@ -1760,9 +1760,11 @@ def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str |
                           f"search.algorithm: cma (got {search.algorithm!r})")
     search.record_gate = gate
     fitness = "" if search.fitness is None else str(search.fitness).strip()
-    if fitness not in ("", "home_w1_v1"):
-        raise ConfigError(f"{where}: search.fitness must be 'home_w1_v1' (or empty/absent), "
-                          f"got {search.fitness!r}")
+    # Rev 6.2 owner decision (OD-8): speaker_v1 is a sanctioned opt-in research fitness. It is not an
+    # objective version and is never ranked against J or F; the allowlist is the only gate here.
+    if fitness not in ("", "home_w1_v1", "speaker_v1"):
+        raise ConfigError(f"{where}: search.fitness must be 'home_w1_v1', 'speaker_v1' "
+                          f"(or empty/absent), got {search.fitness!r}")
     search.fitness = fitness
     search.budget_counts = _validate_budget_counts(search.budget_counts, f"{where}:search")
     search.max_attempts = _validate_max_attempts(search.max_attempts, f"{where}:search")
