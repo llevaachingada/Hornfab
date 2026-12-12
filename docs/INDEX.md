@@ -142,6 +142,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 
 - [knowledge/FAMILY_LAWS.md](knowledge/FAMILY_LAWS.md) â€” FAMILY_LAWS â€” joint validity laws across generator families. **CURRENT**
 - [biradial.md](knowledge/typologies/biradial.md) â€” Biradial. **REFERENCE**
+ - [BIRADIAL_IDENTITY_2026-12-12.md](knowledge/typologies/BIRADIAL_IDENTITY_2026-12-12.md) - Biradial identity register: construction test, approved aliases, rejected claims. **CURRENT**
 - [cd_backbone.md](knowledge/typologies/cd_backbone.md) â€” CD wall-angle backbone (returned-lip hybrids). **CURRENT**
 - [classical.md](knowledge/typologies/classical.md) â€” Classical profiles: conical, exponential, tractrix. **REFERENCE**
 - [experimental_morphs.md](knowledge/typologies/experimental_morphs.md) â€” Experimental morphs and reconstructions. **REFERENCE**
