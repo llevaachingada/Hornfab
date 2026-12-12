@@ -28,14 +28,10 @@ Updated: 2026-12-11 20:16 ET. Owner protocol 2026-12-11 20:00 governs; it overri
 
 ## Blocked / waiting
 
-- **Parity solves (owner item 2):** waiting for the ffef solve to end and `queue_state.json` to say `paused`
-  with a free GPU lock, then running, one at a time, from the main checkout:
-  - `.venv\Scripts\python.exe tools/system/speaker_solve_parity.py run --case FAV-001__12in`
-  - `.venv\Scripts\python.exe tools/system/speaker_solve_parity.py run --case LEAD-500__12in`
-  (tool present, 20 KB, written 19:16.) Results and seconds per solve will be recorded here.
-- **No speaker ranking / day-0 loop** until `speaker/STATUS_S.md` says the in-phase re-score is done and
-  `science/STATUS_B.md` says S2 PASS (owner item 5).
-- **Queue 2 not prepared** until `science/STATUS_B.md` says PASS for S1, S2 and S3 (owner item 9).
+- **Parity solves (owner item 2): DONE** — both exit 0, both `all_pass=False`; see the table below.
+  Queue resumed 20:27:31 on `05fe`; no PAUSE file and no lock left by Lane A.
+- **No speaker ranking or day-0 loop** until `science/STATUS_B.md` says S2 PASS (owner item 5, latest).
+- **Queue 2 not prepared** until `science/STATUS_B.md` says PASS for S1, S2 and S3 (owner item 8, latest).
 
 ## Parity solves (owner item 2) — DONE 20:27 ET
 
@@ -44,7 +40,7 @@ Both run from the main checkout, one at a time, `HORNLAB_GPU_LOCK=refuse`, queue
 | case | exit | wall s | half solve s | half mesh | full-rebuild sha | comparison |
 |---|---:|---:|---:|---|---|---|
 | `FAV-001__12in` (horn EPW 6, run `20261120T084006Z-screen-fc4e18`/`4140768780f0`) | 0 | 181.7 | 129.2 | 8245 nodes / 16129 tris, quadrants 14, symmetry yz | `cd0c0867ef594ee8` = stored → MATCH | **all_pass=False** |
-| `LEAD-500__12in` (horn EPW 8, run `20261210T081511Z-screen-cb8e6b`/`04d3561b8b20`) | 0 | 126.9 | 115.9 | 8017 nodes / 15685 tris, quadrants 14, symmetry yz | `2eb5f2e6f447183c` = stored → MATCH | **all_pass=False** |
+| `LEAD-500__12in` (horn EPW 8, run `20261210T081511Z-screen-cb8e6f`/`04d3561b8b20`) | 0 | 126.9 | 115.9 | 8017 nodes / 15685 tris, quadrants 14, symmetry yz | `2eb5f2e6f447183c` = stored → MATCH | **all_pass=False** |
 
 Measured error (summary JSON: `speaker/parity/{FAV-001__12in,LEAD-500__12in}.json`; stdout:
 `queue/parity/*.out`):
