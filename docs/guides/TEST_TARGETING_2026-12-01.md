@@ -39,10 +39,14 @@ nothing, creates nothing, and still refuses a held `--full` lock.
 
 | Mode | pytest shape | When |
 |---|---|---|
-| `--target NAME` | offline selection `not slow and not gpu and not crosscheck and not native`, **no `-n`**, `--durations=10`, named files | every edit, every ordinary commit |
+| `--target NAME` | offline selection `not slow and not gpu and not crosscheck and not native`, serial by default; explicit `--workers 2..4` adds `-n N --dist loadscope`, `--durations=10`, named files | every edit, every ordinary commit |
 | `--target native` | `-m "native"`, **no `-n`**, `--durations=10`, marker-selected | meshing/CAD/real-solve diagnosis and checkpoints (separate category) |
 | `--full` | offline selection, `-n 6 --dist loadscope`, `--durations=25`, JUnit XML in `runs/junit/`, exclusive lock | once per merge batch, before `main`; before checkpoints |
 | `--mapped` | no pytest; prints test files, `NATIVE` or `FULL`, and the exact command | deciding which of the above applies |
+
+Offline targeted and mapped selections accept `--workers 1..4`; native remains serial. A parallel
+target refuses a live full-suite holder (dry-run reports it without running). Mapped FULL prints the
+locking runner command, with six workers by default or the explicitly requested full worker count.
 
 `--full` takes `runs/.locks/test_runner_full.lock` (gitignored). A second `--full`, including a
 `--dry-run` refusal check, exits **3** while the holder PID is alive. A lock whose PID is gone (or
