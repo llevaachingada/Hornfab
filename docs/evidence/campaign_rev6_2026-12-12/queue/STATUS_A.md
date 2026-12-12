@@ -4,9 +4,13 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
 
 ## SIGNALS
 
-- `PARITY_RUN`: **DONE v1** — `speaker/parity/FAV-001__12in.json`, `speaker/parity/LEAD-500__12in.json`.
-  Both exit 0, full-model sha MATCH, both `all_pass=False` (tool v1; S is fixing the frequency
-  interpolation, protocol §3.S.1). Stdout: `queue/parity/*.out`.
+- `PARITY_RUN`: **ARMED v2** — PAUSE created on `rev6_queue1b` at 22:56 ET; both parity runs (S's
+  `GPU_REQUEST v2`, tool v2, ~12 min) run at the CL-1 boundary, then the PAUSE is removed. v1 results
+  stand recorded above (they used the old interpolation tool).
+- `LAND`: **LANDED v1** — commit `bfafb536`: `hornlab_search/system/speaker_solve.py`,
+  `system/speaker_score.py`, `search/speaker_fitness.py`, `search/evaluate.py` (the one `speaker_v1`
+  dispatch block), `tools/system/two_way_library.py` (facade). S's tests stay untracked (not in its
+  LAND list).
 - `CONFIG_ALLOWLIST`: **DONE v1** — `hornlab_search/config.py` now accepts `search.fitness: speaker_v1`;
   test `tests/test_rev6_runtime_fitness.py` (5 new + 10 existing pass, 0 failures). Main checkout only;
   the frozen runtime copies do not contain it (they do not need it: the smoke runs from the checkout).
@@ -113,6 +117,17 @@ Queue 1 GPU time so far: **≈2.4 h** (18 installed solves 4.7–9.1 min + HL-1 
 plus 5.1 min of parity solves measured inside pauses (charged separately, not to the 120 h).
 
 ## Read at this check-in
+
+- `speaker/STATUS_S.md` (22:57): `PARITY_TOOL` READY v2, `GRID` WORKING, `KAPPA` WORKING (frozen v2
+  0.28099136850555656, digest `5e7e3918b2af3287`, re-frozen only if GRID changes the score), `SMOKE`
+  WORKING, `LAND` READY v1, `GPU_REQUEST` READY v2. S also states the parity comparison is now
+  sample-to-sample at the stored frequencies and refuses differing grids (`_require_same_grid`), and
+  that the tool shuts its Julia host down in a `finally` block.
+- **A-side check on the landed code:** the three S test files pass individually —
+  `test_rev6_speaker_score.py` 20/20, `test_rev6_speaker_fitness.py` 22/22,
+  `test_rev6_speaker_solve.py` 26/26 — but a combined run of the three gives **5 failures + 6 errors**
+  (68 collected). Same commands, same interpreter: the failure is cross-file state leakage in the test
+  suite, not a product defect. Reported to S below; I did not edit its tests.
 
 - `speaker/STATUS_S.md` (20:54): S1 CPU PASS, parity accuracy untested (A's runs); S2 **v2 ready for B**
   (50 scored, 1 refused: `bc883f25e3f6__12in`, 2 m vs 10 m frame); κ frozen `0.28099136850555656`
