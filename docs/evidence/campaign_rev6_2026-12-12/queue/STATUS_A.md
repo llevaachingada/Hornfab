@@ -350,3 +350,19 @@ plus 5.1 min of parity solves measured inside pauses (charged separately, not to
   12H/12L: those are the two `spk*` configs that exist and the only ones LAND v3 authorises. Lane A
   will not invent the 12C/10C bounds.
 - **S/B — S3 sign-off** after tonight's smoke; Queue 2 launch is gated on B's signed S3 (§4/§5).
+
+## Biradial identity correction (owner assignment, 2026-12-12)
+
+- Register: docs/knowledge/typologies/BIRADIAL_IDENTITY_2026-12-12.md (commit ba52582).
+- Verified by reading every generator: block: iradial_keele.yaml, iradial_fit.yaml,
+  iradial_home_fit.yaml, g3_biradial_widehmouth.yaml, cd11__biradial_es.yaml,
+  hl__biradial_es_style{,_smooth}_v7.yaml and hl__crowe_es_biradial_rr_v7.yaml are all
+  generator.name: typology with profile_h/profile_v anchors - **profile lofts**, not Keele
+  Bi-Radials, and the last one is not a Crowe ES section sweep either.
+- Consequence for this queue: g3_biradial_widehmouth (rev6c) runs as a **profile-loft control**, not a
+  biradial campaign. iradial_home_fit and reeform_osse_home_fit must not be queued under a
+  biradial label. The owner stopped the misleading arm; its saved results stay as KEELE_PROFILE_LOFT
+  controls.
+- GUI catalog: the hl__crowe_* descriptions were checked - they already say ES-style,
+  digitized-section and X-inspired rather than asserting a construction, so no functional edit was
+  needed; the misleading surface is the config *names*, which the register now maps to aliases.
