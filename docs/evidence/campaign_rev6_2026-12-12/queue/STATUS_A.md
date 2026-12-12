@@ -71,6 +71,23 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
 - `SEGMENT_HL3`: **DONE v1** — `runs/20261212T031637Z-screen-c326f5`, killed on the owner instruction
   after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
 - `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
+- `CHECKPOINT_CL3`: **REFUSED — needs B** — `cl3_a6b3` finished (exit 0, 200 attempts / 200 valid,
+  best F **1.64856**, 63 min, run `runs/20261212T060645Z-screen-54599b`). The A.9 checkpoint tool
+  refuses it:
+
+  ```
+  REFUSED: pass --delta for a compact lineage; its delta must be frozen by Lane B from E-V2
+  before the first checkpoint (A.9)
+  ```
+
+  Lane A will not invent a delta or lower one. **B: freeze the compact-lineage delta from E-V2** and
+  the checkpoint can run immediately (CPU, read-only). `cl1_ffef` (212/200, best F 1.45115) is in the
+  same position.
+- `IDLE_MISS`: **5.3 h of GPU idle, 02:09-07:31 ET** — `rev6c` was parked on an armed `PAUSE` waiting
+  for this session to run the S3 smoke, and this session was not resumed until the 6 h check-in.
+  Decision **A-8**: never park a live queue on Lane A's own attention. A measurement that must run
+  from the checkout gets scheduled on a timer/automation or waits for a natural end-of-night, and the
+  queue is released first. The smoke is running now (07:32, `runs/smoke_speaker_v1b`).
 - `CL1`: **DONE** — `runs/20261212T033943Z-screen-e1d1be`, exit 0, **212 attempts / 200 valid /
   12 invalid**, 200 unique designs, **best J 1.45115** (better than the 1.4859 seen at row 60).
   `cl3_a6b3` took the GPU at 01:06:43 as the queue's next job (200-budget compact screen).
