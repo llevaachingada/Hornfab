@@ -27,6 +27,22 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
   after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
 - `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
 
+### §4b eligibility scan (CPU, read-only; run identity, not a score comparison)
+
+| config | run | unique valid | trigger | EPW | free keys | brief |
+|---|---|---:|---:|---:|---:|---|
+| `biradial_fit` | `20261211T142129Z-screen-fcaaa2` | 120 | 24 | **6.0** | 8 | Home |
+| `freeform_osse_home_fit` | `20261211T160728Z-screen-b0a825` | 40 | 24 | 8.0 | 8 | Home |
+| `biradial_home_fit` | `20261211T162622Z-screen-d7304f` | 40 (+120 queued as G3) | 21 | 8.0 | 7 | Home |
+| `cl1_ffef` | `20261212T033943Z-screen-e1d1be` | 60 and rising | 21 | 8.0 | 7 | Compact c12 |
+
+All four are past their trigger. **They are not one pool:** `biradial_fit` is EPW 6 while
+`biradial_home_fit` is EPW 8, so those two lineages must never be trained together (§4b identity rule).
+`g3_osse_rollback_wideh_narrowv` and `g4_v2p_wall_seed` have no rows yet. When `BO_TOOL` passes review,
+the first arms are `biradial_home_fit` and `freeform_osse_home_fit` (both EPW 8, distinct types); the
+biradial CMA resume already queued in rev6c is 120 further solves, so §4b's 60/60 comparison must
+account for that rather than adding a second CMA arm.
+
 ## Queue 1 item 6 — compact seed check QUEUED (B's exact list)
 
 `selection/COMPACT_SEED_CHECK.md` gives six single-design screen configs
