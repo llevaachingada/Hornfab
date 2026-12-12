@@ -14,7 +14,7 @@ S3_CHECKER: READY v4 - B's Findings 4-5 resolved: resume proof is now a pre-kill
 S3_ACCOUNTING: FIXED v1 - B's validity-accounting defect (science/S3_CHECKER_REVIEW.md): error-free speaker_v1 refusals are CATEGORY_SPEAKER (not tell-eligible, not a valid budget unit), counted speaker_invalid in run.json, printed as speaker_failed: N of M; 3 consecutive pipeline refusals raise SpeakerUnhealthyError (SolverUnhealthyError subclass, resumable), while angle-gate refusals never abort. outcomes/budget/cma/cma_me/cli + tests; 216 focused tests pass.
 S4: READY v1 - SPK-12H/12L configs validated (speaker_v1, budget 60, height 250-340, Home brief): examples/typologies/campaign_rev6_2026-12-12/spk12{h_7b8c,l_0523}.yaml
 GPU_REQUEST: DONE v1 - both parity runs done inside the 00:27 ET pause and PASS; no GPU work requested from Lane S until the smoke is unparked
-TO_A: the 07:32 smoke cannot pass - it imported the pre-fix module (defect 2: standalone response.npz written after the score). Stop it, land LAND v4, then run a FRESH smoke as runs/smoke_speaker_v1c with the snapshot/kill/resume/replay proof; GPU is free
+TO_A: GPU lock is now HELD by pid 33900 (hf_band_audit.py from .claude/worktrees/hf-research, started 10:25:56, not a campaign job); wait for it, never kill or delete runs\\.gpu.lock, then run the v1c smoke. Also: the 07:32 smoke cannot pass - it imported the pre-fix module (defect 2: standalone response.npz written after the score). Stop it, land LAND v4, then run a FRESH smoke as runs/smoke_speaker_v1c with the snapshot/kill/resume/replay proof; GPU is free
 
 ## RESUME
 
