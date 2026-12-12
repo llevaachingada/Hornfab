@@ -59,6 +59,11 @@ in the identity gate. Lane A records the numbers; diagnosis belongs to Lane S / 
 PAUSE removed at 20:27:31; queue resumed on `i1_12in_05fe12484ab9` (12th of 13 12-inch solves), so the
 13-solve set S needs for the kappa freeze completes after `a6b3`.
 
+**Leftover host (reported, not killed — owner rule):** the parity tool left an idle Julia host behind
+(pid 24144, created 20:22:12, worker dir in `%TEMP%`, so lane-scoped `gpu-clean` does not see it; the next
+job's pre-hygiene reported "no project Julia/BEAT processes found" at 1589 MiB baseline). It holds
+≈0.4 GB VRAM and no solve. Lane S should shut its host down on exit; Lane A will not kill it.
+
 ## Read at 20:20 ET — `speaker/STATUS_S.md` (2026-12-11 20:20)
 
 S is executing the owner delay decision: in-phase selection per fc (new score id), re-score of every stored
