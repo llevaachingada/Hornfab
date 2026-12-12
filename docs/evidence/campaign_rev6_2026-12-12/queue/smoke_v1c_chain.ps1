@@ -35,6 +35,9 @@ while ((Get-Date) -lt $deadline) {
 }
 if ($hf.Count -gt 0 -or (Test-Path runs\.gpu.lock)) {
     "TIMEOUT after $WaitMinutes min; hf procs=$($hf.Count) lock=$(Test-Path runs\.gpu.lock)" | Tee-Object -FilePath $log -Append
+    # Never leave the campaign GPU parked while a foreign job holds it: release the queue instead.
+    $pause = "runs\nights\rev6_queue1c_2026-12-12\PAUSE"
+    if (Test-Path $pause) { Remove-Item $pause -Force; "PAUSE removed on timeout; rev6c continues" | Tee-Object -FilePath $log -Append }
     exit 1
 }
 
