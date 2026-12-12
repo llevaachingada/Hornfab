@@ -4,11 +4,13 @@ Protocol 2026-12-11 (lanes/PROTOCOL.md) governs. ASCII only.
 
 ## SIGNALS
 
-PARITY_TOOL: READY v2 - tools/system/speaker_solve_parity.py; see GPU_REQUEST below
+PARITY_TOOL: READY v3 - v2 parity PASS on both mesh policies (on-axis 0.010/0.009 dB, RMS60 0.019/0.013 dB, beamwidth 0.160/0.170 deg, dL_spk 0.0000/-0.0001, same fc+slope); S1 numbers below; B to review
 GRID: READY v1 - keep 28 (g28_5dd2b042); evidence speaker/grid_choice.json + grid_cause.json; see GRID below
 KAPPA: READY v3 - 0.49933954412631865 fitted on the SEARCH grid (digest 2fbd08b5547c2a89; LOO 0.3827-0.6661); B's one-line blocker fixed (kappa_status derives the grid id and the LOO from the record), digest unchanged
-SMOKE: READY v2 - config.py acceptlist DONE (A, CONFIG_ALLOWLIST v1); smoke config validated by campaign_size_policy (0 failures after the allowlist); commands below
+SMOKE: BLOCKED v3 - the first smoke run (runs/smoke_speaker_v1/20261212T054310Z-screen-75010c) is INVALID: every candidate returned score_failed "solver_meta.angle_convention does not declare the H/V planes" because the in-loop case record omitted solver_meta. FIXED and tested here; the half-model fields are unaffected but the two cached cases lack the meta and will re-solve. RESTART the smoke after this landing as a FRESH run directory (do NOT --resume the invalid run: its cached rows are 1000-point penalties); do not read that run. Commands below are unchanged except --runs-dir runs\smoke_speaker_v1b.
 LAND: READY v2 - A's bfafb536 landed speaker_fitness.py BEFORE the grid/kappa/model edits, so a second land is needed; exact files below
+BO_TOOL: READY v1 - tools/analysis/rev6_bo_follow.py + tests/test_rev6_bo_follow.py (12 passed in 17.7 s); round-trip 0.000e+00 for fav008_roll_v2, osse_rollback, biradial, v2p, native v2 OSSE; dry runs on two real runs; B to review before A lands
+S4: READY v1 - SPK-12H/12L configs validated (speaker_v1, budget 60, height 250-340, Home brief): examples/typologies/campaign_rev6_2026-12-12/spk12{h_7b8c,l_0523}.yaml
 GPU_REQUEST: READY v2 - two parity runs, one fresh process each, ~12 min total (see below)
 
 ## RESUME
@@ -46,7 +48,23 @@ Results: `docs/evidence/campaign_rev6_2026-12-12/speaker/parity/{FAV-001__12in,L
 plus the stdout lines (the tool prints every failing channel/plane). Do not run the smoke in the
 same pause until I have read these: the smoke's grid identity depends on the GRID signal.
 
-## SMOKE (for A) - READY, unblocked (config.py allowlist landed)
+Note for A (no action needed unless the timing changes): the armed pause sits behind `cl1_ffef`,
+which had 120 of 200 valid rows at 00:04 ET, ~1.9 rows/min, so ~43 min left and it should finish
+inside the pause script's 01:18 deadline. I do not recommend interrupting it. If it does overrun the
+deadline, stopping that search (A's own process, results kept) is cheaper than losing another hour:
+the parity gates S1 and therefore Queue 2, while CL-1 is one compact lineage.
+
+## Fallback armed (protocol §5, if parity fails at identical frequencies)
+
+`HORNLAB_SPEAKER_HALF=0` switches the in-loop installed solve to the FULL model with no code change:
+the same fitness, the same score, the same cache, with `model: "full"` in the cache identity and in
+every candidate's terms. Cost per candidate rises from the half model's ~25 % of a stored full solve
+to a full solve (~250-450 s at 12-22k unknowns over the 28-sample grid), so the smoke's budget 10
+would take roughly an hour; protocol §5's "fewer candidates" is then `--budget 4`. The smoke command
+with the fallback is the same with `$env:HORNLAB_SPEAKER_HALF="0"` added.
+
+
+## SMOKE (for A) - commands (state is in SIGNALS: BLOCKED v3 until a fresh run)
 
 Preflight already run here: `campaign_size_policy --config spk_smoke_10.yaml` passes (0 failures) and
 `load_config` reads `fitness='speaker_v1' budget=10 algorithm=cma quadrants=1 epw=8.0`.
@@ -92,6 +110,14 @@ are new. Exact set for the second land:
 - `tests/test_rev6_speaker_solve.py`, `tests/test_rev6_speaker_score.py`,
   `tests/test_rev6_speaker_fitness.py`, `tests/test_rev6_speaker_parity_compare.py` (74 tests total)
 - `docs/evidence/campaign_rev6_2026-12-12/speaker/**`
+- `tools/analysis/rev6_bo_follow.py`, `tools/analysis/rev6_bo_follow_roundtrip.json`,
+  `tests/test_rev6_bo_follow.py` (BO follow-up adapter, protocol §4b; **B reviews before A lands
+  it**: `PYTHONPATH` must point at the checkout when running its tests, and it must import
+  `hornlab_search` from the runtime copy when A runs it)
+- `examples/typologies/campaign_rev6_2026-12-12/spk12h_7b8c.yaml` and `spk12l_0523.yaml` (S4
+  speaker-lineage configs: `fitness: speaker_v1`, budget 60, `g_height_mm` 250-340, Home brief
+  content sha16 f289e93c4d5e76ea; both validated by `campaign_size_policy`). They sit in Lane B's
+  directory but are Lane S's S4 work order; B may comment, A may commit them for Queue 2.
 
 Nothing else. `tools/analysis/rev6_bo_follow.py` is not in LAND yet; it will come as its own signal
 after B reviews it.
@@ -149,6 +175,71 @@ the intended 0.5. Fitted where the optimiser optimises: `kappa * IQR(F) = 0.5 * 
 0.075074`. Leave-one-out 0.383-0.666 (span 0.28, 13 rows): do not quote kappa beyond that. Evidence
 `kappa_calibration_search_grid.json`.
 
+
+
+## BO_TOOL (protocol §4b) - READY v1
+
+`tools/analysis/rev6_bo_follow.py`. Trigger `max(20, 3 x searched controls)` (24/33/60), refuses
+below it with one line; identity on brief, score id, grid, mesh/solve spec, source, fidelity, ordered
+searched keys, generator spec, links, pinned values; bounds are NOT identity (earlier solves inside
+the new bounds are reused, outside are typed refusals). Every admitted row is encoded from its own
+recorded knobs and accepted only if the decoded design hash equals the stored one.
+
+- CPU round trip: **0.000e+00 max unit error** for `fav008_roll_v2`, `osse_rollback`, biradial,
+  `sculpted_rosse_dir_v2p` and native v2 `OSSE` (3 real designs each, hashes in
+  `rev6_bo_follow_roundtrip.json`). **Nothing is left on CMA.**
+- Dry runs: `fav008_roll_v2` run `20261203T023110Z-screen-a1df06` -> 120/120 rows, 8 controls,
+  trigger 24 PASS, fit 3.2 s, propose 1.9 s, GPU idle 11.8 % at batch 1. `osse_rollback` run
+  `20261028T150022Z-screen-c19113` -> 39 rows (1 typed `row_not_ok invalid_envelope`), 9 controls,
+  trigger 27 PASS, idle 14.2 % at batch 1. Keep `--batch 1` (rows already capped at 256).
+- Resume without duplicate: 2 proposals issued, resume with no new rows issued none and refitted
+  nothing (2.13 s total).
+- Proposals are written to the existing `BenchmarkJournal` (`proposal_journal.jsonl`); A dispatches
+  `journal.recover().unresolved` and must not re-journal the same index through `Problem.solve`.
+- Frozen-code contradiction, worked around without touching `bo/**`: `turbo.propose_turbo` cannot
+  publish point-grid/CAD designs because `bo.data.materialize_geometry` refuses them; the adapter
+  runs the same TuRBO step `optimizer_benchmark.run_turbo` uses (the arm that produced §4b's 3/3
+  evidence). Stated in the module docstring.
+- First cohort proof costs ~126 s for 120 designs (generator re-materialisation); the state cache
+  makes resumes 1.4 s. Native `search.links` runs are refused (not one of the five target types).
+
+## SMOKE fix, proven on the real smoke fields
+
+The invalid run's own fields were scored to prove the fix is sufficient (copy + the solver's own
+`angle_convention` / `balloon_layout` restored, no re-solve):
+
+```
+score OK: speaker_l_spk_v2  l_spk 2.9251  fc 800.0 LR2  delay 0.5385 ms
+grid g28_5dd2b042  epw 8.0
+```
+
+So the in-loop path now produces a real `speaker_v1` value; the seed (`7b8c0a55d1f3`) scores 2.9251 on
+the 28-sample grid against 2.9231 on the stored 51-sample grid, which is the grid shift, not an error.
+Two regression tests pin it: the in-loop record carries `solver_meta`, and a case without it is
+re-solved rather than scored into a penalty.
+
+## S1 parity v2 (sample to sample) - **PASS, both mesh policies**
+
+51/51 samples, no interpolation, one fresh process per case, balloon saved, host shut down.
+
+| case | policy | half mesh | on-axis max | RMS60 max | beamwidth max | all_pass | L_spk full -> half | fc / slope | half solve |
+|---|---|---:|---:|---:|---:|---|---|---|---:|
+| FAV-001__12in | horn EPW 6 | 8245 / 16129 | **0.010 dB** | 0.019 dB | 0.160 deg | **True** | 2.9206 -> 2.9206 (d -0.0000) | 900 / LR2 same | 214.8 s @ 51 |
+| LEAD-500__12in | horn EPW 8 | 8017 / 15685 | **0.009 dB** | 0.013 dB | 0.170 deg | **True** | 2.9954 -> 2.9954 (d -0.0001) | 800 / LR2 same | 189.9 s @ 51 |
+
+Limits were not touched (0.3 dB on-axis per driver, 0.5 dB RMS within +-60 deg, 1.5 deg beamwidth).
+The half model reproduces the full solve to a hundredth of a dB and the score to 1e-4; the v1 failure
+was entirely the complex interpolation, as the protocol diagnosed. Full/half time ratio 2.03 and 2.06
+at the same 51 frequencies.
+
+**Measured half-model error:** `dL_spk = 0.000` with the same fc and slope on both cases, so the tie
+margin is `max(0.05, 0.000) = 0.05`. The grid-thinning error is separate (GRID section: one horn moves
+0.2) and is why segment tops are re-solved on the full grid before promotion.
+
+**Seconds per candidate:** 190-215 s for the half model at 51 frequencies; at the 28-frequency search
+grid that scales to roughly 105-120 s of solve plus the CPU rebuild (~20-40 s) and the score (~2 s),
+i.e. about 2-3 min per gated candidate. That is inside S1's "up to 3 min per candidate: run it on
+every gated candidate" branch, so no candidate needs to be skipped.
 
 
 ## B review support (S-ready questions 1-3), from `b_review_support.py`

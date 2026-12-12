@@ -18,10 +18,18 @@ param(
     [int]$ResumeTimeoutS = 3600
 )
 $ErrorActionPreference = "Stop"
-Set-Location (Split-Path (Split-Path (Split-Path $PSScriptRoot)))
+# <repo>\docs\evidence\<campaign>\queue -> <repo> is FOUR levels up, not three.
+$repo = Split-Path (Split-Path (Split-Path (Split-Path $PSScriptRoot)))
+if (-not (Test-Path (Join-Path $repo "pyproject.toml"))) {
+    throw "repo root not found from $PSScriptRoot (resolved '$repo'; no pyproject.toml there)"
+}
+Set-Location $repo
 $env:OMP_NUM_THREADS = "1"; $env:OPENBLAS_NUM_THREADS = "1"; $env:MKL_NUM_THREADS = "1"
 $env:NUMEXPR_NUM_THREADS = "1"; $env:VECLIB_MAXIMUM_THREADS = "1"
 $env:HORNLAB_GPU_LOCK = "refuse"; $env:HORNLAB_SPEAKER_BOX = "12in"
+# Pin the lane (see pause_and_run.ps1): no HORNLAB_BEAT_WORKER_DIR means the all-hosts shutdown
+# sweep, which can force-kill another lane's host.
+$env:HORNLAB_BEAT_WORKER_DIR = Join-Path $repo "runs\lanes\gpu\workers"
 $py = ".venv\Scripts\python.exe"
 
 if (Test-Path runs\.gpu.lock) { "GPU BUSY: runs\.gpu.lock exists; refusing"; exit 3 }

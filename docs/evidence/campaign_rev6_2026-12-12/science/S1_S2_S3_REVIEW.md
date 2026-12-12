@@ -19,12 +19,13 @@ Reviewed files: `hornlab_search/system/speaker_solve.py`, `hornlab_search/system
 
 | Work order | Verdict | Basis |
 |---|---|---|
-| S1 fast installed half model | **PENDING** | CPU identity PASS (full mesh sha match, clean half cut); GPU accuracy and seconds NOT TESTED |
-| S2 speaker score | **PENDING** | §3.2 math PASS, 28 tests, independent replay; re-score pending S's on-axis phase-alignment change |
-| S3 in-loop `speaker_v1` | **FAIL** | kappa cohort, smoke run, kill/resume and cache mesh identity are not acceptable |
+| S1 fast installed half model | **PASS v2** | v2 parity sample-to-sample at the 51 stored frequencies; FAV-001 0.010/0.019/0.160, LEAD-500 0.009/0.013/0.170; re-derived by Lane B |
+| S2 speaker score | **PASS v2** | `S2_REVIEW.md`; grid `g28_5dd2b042`, kappa 0.4993395 / `2fbd08b5547c2a89` |
+| S3 in-loop `speaker_v1` | **FAIL v3** | first smoke invalid (missing `solver_meta.angle_convention`); fixed but not re-run |
 
-**Sign-off: S1 = PENDING, S2 = PENDING, S3 = FAIL.** Queue 2 can use S2 to *rank* stored cases
-only with the delay caveat printed; it must not optimise `speaker_v1` until S3's items are closed.
+**Sign-off: S1 = PASS, S2 = PASS, S3 = FAIL.** Queue 2 waits only on a valid S3 smoke and one
+kill/resume; S2 may rank stored cases now, with the SYS-18 warning and without promoting on `L_spk`
+alone.
 
 Owner decisions of 2026-12-12 that supersede parts of this review:
 
@@ -68,10 +69,23 @@ horn half: free edges |x|=0, non-manifold=0; min triangle quality 0.132/0.158
   deviation across three independent channels at the same frequencies is more consistent with a
   reference/comparison artefact than with three simultaneous physics errors, but that is a
   hypothesis, not a diagnosis.
-  **Verdict: S1 acoustic acceptance FAIL as run; cause not isolated.** The clean test is to re-solve
-  the full model on the *same 28 frequencies* (one extra full solve per case) and compare exact
-  bins, or to compare only the 2 exact hits and declare the rest unsupported. Do not attribute this
-  to the half model or to the comparison until that is done.
+  **Verdict: S1 PASS v2.** The v2 tool (`speaker_solve_parity.py`, schema v2) solved the half
+  model at the **51 stored full-solve frequencies** and refused any grid mismatch
+  (`_require_same_grid`); both cases report `all_pass: true`, `sample_to_sample: true`:
+
+  | case | on-axis max | RMS60 max | beamwidth max | dL_spk | fc/slope vs full |
+  |---|---:|---:|---:|---:|---|
+  | FAV-001__12in (EPW6) | 0.010 dB | 0.019 dB | 0.160 deg | 0.0000 | same |
+  | LEAD-500__12in (EPW8) | 0.009 dB | 0.013 dB | 0.170 deg | -0.0001 | same |
+
+  Lane B re-derived FAV-001 independently from the stored full and half fields: on-axis 0.009519 dB
+  (tag 4), RMS60 0.019466 dB, beamwidth 0.1604 deg - the JSON's values, far inside the pinned
+  0.3 / 0.5 / 1.5 limits. The full-model rebuild sha matches both cases (`full_sha_match: true`).
+  Speed: 214.8 / 189.9 s half solve at 51 frequencies (215/190 wall); the search model remains the
+  28-frequency half at 116-129 s/candidate measured in v1, so the "up to 3 min" tier stands.
+- **Lane B re-ran the CPU audit 2026-12-12** (same command, same checkout): FAV-001 and LEAD-500
+  full rebuild shas still MATCH the stored meshes byte-for-byte, half ratio 1.967x each, half free
+  edges all on x=0, non-manifold 0.
 - **Measured speed (same JSON):** 129.2 s/candidate (FAV-001, EPW6) and 115.9 s/candidate
   (LEAD-500, EPW8), process wall 174.0 / 121.2 s. That is the plan's "up to 3 min" tier, not a
   seconds-per-candidate engine. The half model is ~1.97x fewer unknowns; the wall-time gain over
@@ -177,13 +191,29 @@ items, not on the two fixed ones.
   angle gate, one row per horn, leave-one-out range, recorded list hash) is the right one; it waits
   on S2 v2 and A's 12-inch solves. Until it lands, `speaker_v1` must not steer a lineage.
 
+## S3 first smoke (2026-12-12) - INVALID, rerun required
+
+The first real 10-candidate smoke (`runs/smoke_speaker_v1/20261212T054310Z-screen-75010c`) scored
+every candidate `score_failed` with `"solver_meta.angle_convention does not declare the H/V
+planes"`: the in-loop installed case record omitted `solver_meta`. S fixed the record after the run
+and re-tested; the half-model fields are unaffected, but the two cached cases lack the meta and will
+re-solve. **Do not read that run as S3 evidence.** The kill/resume mechanics in the same pause ran
+(kill at rows=2, `gpu-clean` clean, zero partial field files, resume started), but on an invalid
+score they prove nothing about the cache-hit/no-resolve rule.
+
+S3 PASS requires, on the fixed build: a fresh 10-candidate smoke finishing with 10 `ok` rows and
+real `speaker/<hash>/fields.npz` caches, then one kill/resume that re-scores the finished rows from
+cache (`speaker_cache: "hit"`, no new solve) and never treats a partial as solved.
+
 ## What Lane A can use now, and what it must not
 
-- **Can:** rank stored cases with S2 `L_spk` for the day-0 loop, with the delay caveat printed and
-  the SYS-18 crossover-null warning respected (10 FAIL at the selected point, 27 SCREEN_ONLY).
-- **Must not:** launch Queue 2 / optimise `speaker_v1` before S2 v2 + the κ re-freeze + the smoke.
-- **Needs a GPU slot (A):** the two S1 half-vs-full parity solves (in flight per `STATUS_S.md`),
-  then the 10-candidate S3 smoke and one kill/resume once `config.py` allows `speaker_v1`.
+- **Can:** use S2 `L_spk` (S2 PASS v2, grid `g28_5dd2b042`, kappa 0.4993395) for the day-0 loop,
+  with the SYS-18 warning printed (42 FAIL / 7 SCREEN_ONLY of 49) and without promoting on `L_spk`
+  alone; land the BO adapter (B PASS) and run its 3-solve smoke.
+- **Must not:** launch Queue 2 until a valid S3 smoke/kill-resume passes; rank across v1/v2 scores,
+  grids or kappa values; pool `biradial_fit` (EPW 6) with the EPW 8 lineages.
+- **State:** S1 PASS v2 (parity sample-to-sample), S2 PASS v2, S3 FAIL v3 (invalid first smoke,
+  rerun pending).
 
 ## Negative results, stated plainly
 

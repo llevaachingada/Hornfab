@@ -1,11 +1,14 @@
 # S2 review - `speaker_l_spk_v2` (owner in-phase delay rule)
 
 Lane B, 2026-12-12. Reviews `speaker/S2_readout_v2.md`, `speaker/cases_v2/*.json`,
-`hornlab_search/search/speaker_fitness.py` and `kappa_calibration_v2.json`. CPU only; no solver.
-The v1 review is superseded and its numbers must not be reused.
+`hornlab_search/search/speaker_fitness.py`, `kappa_calibration_v2.json` and the search-grid kappa
+`kappa_calibration_search_grid.json`. CPU only; no solver. The v1 review is superseded and its
+numbers must not be reused.
 
-**Verdict: S2 stays PENDING.** The score, re-score, cycle rule and kappa are internally coherent
-and reproduce; the gate is `GRID`, which is not READY (PROTOCOL S item 3). No PASS is claimed.
+**Verdict: S2 PASS v2** for `speaker_l_spk_v2` on grid `g28_5dd2b042`, kappa
+0.49933954412631865 / digest `2fbd08b5547c2a89`. S fixed the one provenance-string defect (KAPPA
+READY v3, digest unchanged). Any later change to the score logic, the grid or the kappa returns S2
+to PENDING (PROTOCOL §2).
 
 ## What the score does (verified in the code and one case)
 
@@ -30,6 +33,9 @@ not the nominal fc at four fc values:
 | 1200 | 1198.65 | 0.02 rad |
 
 No case has a residual larger than 2 deg, so the alignment target is met where it is claimed.
+S's own `b_review_support.py` reports the same on the five owner-named cases: residual 0 to
+7.4e-3 rad (<= 0.42 deg) and cycle n = 0 in all five; the only non-zero residual is FAV-001 at the
+897.97 Hz sample. That is independent corroboration of sections 1-2.
 
 ## 2. Cycle choice
 
@@ -47,7 +53,8 @@ Recounted from the 50 case files (repeat excluded): **42 FAIL and 7 SCREEN_ONLY,
 (EPW6 17/5, EPW8 25/2). This is worse than v1 (10 FAIL / 27 SCREEN_ONLY on 37 independent cases).
 The in-phase on-axis rule concentrates energy on-axis and does **not** remove vertical/oblique
 crossover nulls. `L_spk` alone must never promote a speaker, and the SYS-18 status must be printed
-with every candidate.
+with every candidate. S's five-case table shows the same signature: V +/-40 deg nulls of 12.9-34.7
+dB with on-axis ripple 0.9-2.5 dB (FAV-001 8.51 dB at 900 Hz).
 
 ## 4. Re-scored results and identity
 
@@ -63,19 +70,36 @@ with every candidate.
 
 ## 5. Kappa
 
-Re-derived independently from the 13 case files:
+The freeze was re-done on the **search grid** (28 installed samples, grid id `g28_5dd2b042`), because
+`speaker_v1` adds `kappa * F` to the search-grid `L_spk`; fitting on full-grid `L_spk` would leave F
+at 0.28 of L_spk's spread. Re-derived independently from `kappa_calibration_search_grid.json`:
 
 | quantity | recorded | re-derived |
 |---|---:|---:|
-| IQR(L_spk) | 0.08449175510432294 | 0.08449175510432294 |
+| IQR(L_spk, search grid) | 0.15014722587605345 | 0.15014722587605345 |
 | IQR(F) | 0.15034581943511216 | 0.15034581943511216 |
-| kappa = 0.5*IQR(L)/IQR(F) | 0.28099136850555656 | 0.28099136850555656 |
-| leave-one-out min / max | 0.271096 / 0.452596 | 0.271096 / 0.452596 |
+| kappa = 0.5*IQR(L)/IQR(F) | 0.49933954412631865 | 0.49933954412631865 |
+| leave-one-out min / max | 0.382704 / 0.666145 | 0.382704 / 0.666145 |
 
-The 13 calibration rows are 13 distinct design hashes (one row per horn), Home brief, 12-inch,
-horn EPW 8, centred pose. This is the cohort the owner asked for and it is no longer contaminated
-by pose duplicates. The leave-one-out span is 0.18 of kappa; the value is frozen but its resolution
-is coarse, and that limitation is part of the record.
+`hornlab_search/search/speaker_fitness.py` declares the same value (`KAPPA_IS_FROZEN = True`, digest
+`2fbd08b5547c2a89`), and the cache identity carries `grid_id = installed_grid_id()` =
+`g28_5dd2b042`, so a score cannot be reused across grids. The 13 rows are the same 13 distinct
+design hashes (one per horn), Home brief, 12-inch, horn EPW 8, centred pose. The old 0.280991
+(full-grid) is superseded, not comparable.
+
+Two provenance defects, both in display text rather than in the score logic or the frozen numbers:
+
+1. `KAPPA_STATUS` still says "leave-one-out kappa 0.271-0.453" - the old freeze's range; the frozen
+   record's own LOO is 0.3827-0.6661, and the string does not name the fitted grid. Fix the string
+   only (it is not part of the digest-covered record, so the freeze does not move); then S2 can be
+   signed.
+2. the frozen record's `fitted_on_grid` text is "installed search grid (28 samples; emulated from
+   stored fields)" rather than `g28_5dd2b042`. The id is in the score/cache identity, so the
+   "never compare across grids" rule is enforced; do not edit the digest-covered record during the
+   campaign to add it (PROTOCOL §4). Record the id in `KAPPA_STATUS`/evidence instead.
+
+The leave-one-out span is 0.28 of kappa; the value is frozen but its resolution is coarse, and that
+remains part of the record.
 
 ## 6. F vs L_spk after the re-score
 
@@ -85,15 +109,17 @@ statement. It is reported, not concluded: F is a horn-only `home_w1_v1` fitness,
 speaker metric, the samples are small, and the EPW8 set adds seven queue designs with no v1
 reference. The day-0 loop ranks on `L_spk`; F is not a speaker predictor in this sample.
 
-## 7. Why this is not a PASS
+## 7. PASS scope
 
-`GRID` is not READY. S's work item 3 (thin the 51-point library grid to the fewest frequencies
-that keep every case's fc/slope shift within 0.05 of the common shift) is not finished, so the
-v2 score is still measured on the 28-frequency installed grid and the grid id is not in the score
-or cache identity. Signing S2 now would allow Queue 2 to compare scores across a grid change
-(PROTOCOL §4: never compare scores across frequency grids, score ids, mesh policies or kappa).
-When `GRID` is READY this review is re-run against the new readout; the checks above are the
-template.
+`GRID` is READY v1 (keep 28 solve frequencies, id `g28_5dd2b042`; no densification meets the 0.05
+criterion, so the "keep 28 and re-solve the top candidates on the full grid" branch applies), and
+the id is in the score/cache identity. S's KAPPA READY v3 now derives the grid id and the LOO
+0.3827-0.6661 from the frozen record (`kappa_status()`), with the digest unchanged.
+
+**S2 PASS v2 covers `speaker_l_spk_v2` on grid `g28_5dd2b042` with kappa 0.49933954412631865 /
+digest `2fbd08b5547c2a89`.** A later change to the score logic, the grid or the kappa returns S2 to
+PENDING (PROTOCOL §2). The S2 PASS does not cover S1 (parity), S3 (smoke/kill-resume) or the BO
+adapter.
 
 ## Limits
 

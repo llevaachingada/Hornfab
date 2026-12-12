@@ -11,8 +11,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 import time
 from pathlib import Path
+
+#: Status files may carry non-ASCII characters (arrows, degree signs) while the Windows console is
+#: cp1252; a print must never abort the wait loop.  Replacing unencodable characters keeps the
+#: protocol's "CHANGED / TIMEOUT / STOP" contract intact.
+try:
+    sys.stdout.reconfigure(errors="replace")
+except Exception:  # pragma: no cover - older interpreters have no reconfigure
+    pass
 
 REPO = Path(__file__).resolve().parents[4]
 STATUS = {"A": "queue/STATUS_A.md", "S": "speaker/STATUS_S.md", "B": "science/STATUS_B.md"}
@@ -24,9 +33,17 @@ def snapshot(lane: str, campaign: Path, nights: Path) -> dict[str, str]:
     files.append(campaign / "lanes" / "PROTOCOL.md")
     for path in files:
         try:
-            seen[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+            raw = path.read_bytes()
         except OSError:
             seen[str(path)] = "missing"
+            continue
+        if path.suffix == ".md":
+            # News is the SIGNALS section, not the lane's running log: hashing the whole file made
+            # the loop wake on every log edit with identical signals.  Fall back to the whole file
+            # when a status has no SIGNALS section.
+            news = "\n".join(signals(path))
+            raw = news.encode("utf-8") if news else raw
+        seen[str(path)] = hashlib.sha256(raw).hexdigest()
     if lane == "A":
         for path in sorted(nights.glob("rev6*/queue_state.json")):
             try:

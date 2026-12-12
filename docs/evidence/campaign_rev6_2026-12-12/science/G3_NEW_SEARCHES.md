@@ -42,7 +42,7 @@ region:
 | `g_wrap_deg` | 120 fixed | **100-165** | the 2.0 deg near misses use wrap 154.8-156.6 |
 | `g_sf_amt` | 0 fixed | **0-0.25** | the same near misses use 0.152 |
 | `g_sf_ab` | 1.0 fixed | **0.65-1.0** | the same near misses use 0.70-0.81 |
-| `g_L_mm` | 200-240 | **200-215** | winners 206-211; keeps the box under the 650 mm mesh limit |
+| `g_L_mm` | 200-240 | **200-220** | winners 206-211; the parent seed at 220 must stay in its own box (A preflight HARD, fixed), and most of the box stays under the 650 mm mesh limit |
 | `g_n` | 1.9-2.7 | **1.8-3.2** | winners 2.7-3.1 |
 | `g_r_lip_mm` | 12-24 | **10-26** | winners ~21 |
 | `g_k` / `g_s` | 0.95-1.30 / 0.28-0.50 | **0.8-1.6 / 0.2-0.55** | approved §8.1 range |
@@ -59,8 +59,9 @@ Preflight run 2026-12-12:
   61b1 -> 482 x 357 x 214, 9d49 -> 510 x 342 x 210 (G2 stored 509.9 x 341.9 x 209.8). This is
   why the bound changes are the right levers, not a guess.
 - Shape-check of the box min corner: PASS, 360 x 243 x 204. Box max corner (all knobs at max):
-  654 x 397 x 218, 3.7 mm over the 650 mm mesh limit; `resample_strict` refuses that rare corner
-  and it is the only part of the box outside the envelope.
+  667 x 405 x 223, 17 mm over the 650 mm mesh limit; `resample_strict` refuses that rare corner
+  and it is the only part of the box outside the envelope. `search_preflight --samples 32` on the
+  final box: 32/32 valid, seed in box, result ok.
 - `campaign_size_policy --config`: exit 0. `run --dry-run`: OK, 4411 dofs, estimate 47 s/candidate,
   160 evaluations ~126 min plus a 30 s cold start (TOOLCHAIN estimate, not a measurement).
 
