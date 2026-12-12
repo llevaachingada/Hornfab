@@ -1,5 +1,29 @@
 # CONTINUITY
 
+## 2026-12-12 01:30 ET (Rev 6.2 Lane A check-in) — S3 is the only gate left for Queue 2
+
+- **Status:** campaign live and busy. `rev6b` on its last job (`cl3_a6b3`, compact 200-budget screen,
+  started 01:06, best F 1.678 at 77 rows); `rev6c` (29 jobs) armed behind it on `-WaitPid` and held by
+  an armed `PAUSE` so the S3 smoke can run at that boundary. GPU 1699 MiB / 45 % / 69 °C, thermal
+  slowdown Not Active; disk 72.7 GB free; ≈3.6 GPU-hours used in the 6 h window.
+- **Verdicts:** B — **S1 PASS v2**, **S2 PASS v2**, **S3 FAIL v3**, **BO_TOOL PASS v2**
+  (`rev6_bo_follow.py` sha `c9561330da59775f`; arms need a 3-solve smoke + one resume). S — SMOKE
+  BLOCKED v5 (owner parked it), S3_CHECKER READY v4, LAND READY v3.
+- **Landed:** `8499b4b9` (parity v2 evidence, both cases `all_pass true`), `32c570ef`
+  (`speaker/smoke_check.py` + selftest `SELF TEST PASS`, STATUS_S v5). LAND v3's module content was
+  already in HEAD via `0059df74`; verified rather than re-committed. 89/89 focused tests pass.
+- **Improved:** CL-1 closed at 212 attempts / 200 valid, **best F 1.45115**; S1 parity sample-to-sample
+  both PASS; the SPK-12H/12L configs are tracked, so **Queue 2 is gated on S3 alone**.
+- **Stopped:** `hl3_child_0523` (exit 1, 23.1 min, results kept) and smoke v2 (owner instruction at
+  8/10; every row `score_failed`, `J = 1000.0`, invalid). No lock was deleted — the runner took over
+  the stale one.
+- **Next:** at the `rev6b`→`rev6c` boundary run the smoke from the main checkout (`runs/smoke_speaker_v1b`,
+  budget 10, `HORNLAB_SPEAKER_BOX=12in`), resume it at budget 12 for the resume proof, verify with
+  `smoke_check.py`, hand S3 to B, then launch Queue 2 and release `rev6c`.
+- **Decisions:** A-6 the smoke must run from the main checkout (a frozen copy's `-m` import would
+  shadow the fix); A-7 `rev6c` parks rather than starting, because a ~30 min hold is cheaper than an
+  8 h delay to Queue 2.
+
 ## 2026-12-12 (integrator cleanup + handoff batch) - all work committed, PR #90 open into main
 
 - **Status:** cleanup and handoff batch complete. Branch `task/rev55-sci-2026-12-11` pushed with 58 commits ahead of `origin/main`; PR #90 open into `main` targeting contributor who will import down from main. All files committed including large v12_diag readout.json files (15.6 MB + 48.8 MB, per user directive overriding 10 MB gate). Targeted validation green: 101 pytest passed in 27.35s, node --test on 4 .mjs files all pass, node --check on 5 static JS files exit 0, compileall exit 0.
