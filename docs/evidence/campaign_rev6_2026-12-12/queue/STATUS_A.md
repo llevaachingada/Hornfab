@@ -27,6 +27,21 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
   after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
 - `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
 
+## G3 GPU_REQUEST v1 — biradial queued, osse_rollback REFUSED (needs B)
+
+`science/G3_NEW_SEARCHES.md` asks for two jobs. Result:
+
+- **Accepted and queued** (rev6c, position 13): `g3_biradial_resume` — resume
+  `runs/20261211T162622Z-screen-d7304f` with `examples/typologies/campaign_home_2026-12-11/biradial_home_fit.yaml`,
+  `budget: 160` (120 more candidates, ~65 min). Same controls/bounds, so §4a rule 3 says resume; the
+  strict-resume identity gate will refuse at runtime if the config does not match. `campaign_size_policy`
+  rc=0, run holds 40 valid rows.
+- **Refused, not queued**: `g3_osse_rollback_wideh_narrowv.yaml`. `search_preflight` returns
+  **HARD** — `seed in box: NO - g_L_mm=220 outside [200, 215]` (every other knob is in box). The seed
+  cannot satisfy its own bounds, so the first evaluate would refuse or clip. Lane A does not invent a
+  bound change. **Needs from B:** either raise `g_L_mm` hi to 220, or move the seed's `g_L_mm` into
+  200–215 (B's own winners sit at 206–211), then signal the config again.
+
 ## Protocol §4b watch (Bayesian follow-up)
 
 Trigger changed 2026-12-11: **max(20, 3 × searched controls)** unique valid solves with the same horn
