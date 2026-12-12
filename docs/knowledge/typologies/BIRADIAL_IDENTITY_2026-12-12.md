@@ -65,9 +65,18 @@ Before a config is named in a queue or a brief: read its `generator:` block, not
 file name asserts a construction and the generator block cannot produce it, the queue text must use
 the alias above and the run's identity stays whatever the generator wrote.
 
-## What would earn the real name
+## What earned the real name (2026-12-12)
 
-A `KEELE_SWEEP_GAP` kind would need: per-pair local frames, a sweep surface about a declared axis, a
-numerical intersection/trim against the second pair, a connector patch, mouth congruence assertions,
-and a replay test against the patent exemplar (H/V 80/36°, W=H=780 mm, L=815.1 mm, throat Ø48.8 mm,
-gap 18 mm at 516 mm, exponents 5.5/4). Until that exists, no config may carry the name.
+`KEELE_SWEEP_GAP` now exists: `_keele_sweep_v1.py` + `keele_sweep_family.py` (registered as
+`keele_sweep_family`), with per-pair local frames, a declared sweep surface about vertex `P`, a numerical
+intersection and trim against the second pair, a connector with its own area progression (1870 -> 7497 mm^2,
+monotonic), an axial gap and mouth congruence assertions. It reproduces the patent exemplar before any
+scaling (V c 2.2826e-10 vs 2.2847e-10; y(516) 208.241 mm vs 208.2; end wall 39.330 vs 39.35 deg; gap 18 mm at
+516 mm; mouth 780x780; trim residual below 3e-12 mm), and its tests refuse a profile loft - including the
+shipped `biradial_keele.yaml` - when the name is claimed for it.
+
+Still open before it is a product horn: the patent prose and Fig. 3 read the H pair plus connector as the swept
+surface, while the implemented form sweeps the V meridian and intersects the H local law; the pair-role
+assignment is the main unresolved ambiguity. There is no rollback or freestanding termination yet, the square
+mouth uses a declared C0 flat lip beyond `z = L` rather than the patent's cylindrical trim, and no acoustic
+claim of any kind has been made.
