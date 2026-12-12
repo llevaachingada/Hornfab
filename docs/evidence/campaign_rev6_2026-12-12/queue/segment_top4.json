@@ -1,0 +1,15 @@
+{
+ "schema": "rev6-segment-top4-v1",
+ "basis": "Protocol §5 dry-queue fallback: full-model installed solves of the top 4 distinct horns of each finished segment, ranked by F only and never as speakers until S2 PASS.",
+ "source": "docs/evidence/campaign_rev6_2026-12-12/queue/STATUS_A.md (SEGMENT_HL1, SEGMENT_HL3)",
+ "cases": [
+  {"segment": "HL-1", "run": "20261211T144842Z-screen-f95f7c", "design_hash": "e914a2d42736", "J": 0.5896, "w1_worst_rms_deg": 1.791, "w1_h_mean_deg": 76.4, "w1_v_mean_deg": 50.3, "box": "12in"},
+  {"segment": "HL-1", "run": "20261211T144842Z-screen-f95f7c", "design_hash": "0e53d881a4a2", "J": 0.5997, "w1_worst_rms_deg": 1.824, "w1_h_mean_deg": 76.5, "w1_v_mean_deg": 51.0, "box": "12in"},
+  {"segment": "HL-1", "run": "20261211T144842Z-screen-f95f7c", "design_hash": "2ce83d8cfd0d", "J": 0.6078, "w1_worst_rms_deg": 1.842, "w1_h_mean_deg": 76.8, "w1_v_mean_deg": 50.2, "box": "12in"},
+  {"segment": "HL-1", "run": "20261211T144842Z-screen-f95f7c", "design_hash": "ad0f100fd1c8", "J": 0.6079, "w1_worst_rms_deg": 1.832, "w1_h_mean_deg": 77.4, "w1_v_mean_deg": 50.4, "box": "12in"},
+  {"segment": "HL-3", "run": "20261212T031637Z-screen-c326f5", "design_hash": "d3c79e648fd3", "J": 0.7345, "w1_worst_rms_deg": 2.235, "w1_h_mean_deg": 76.8, "w1_v_mean_deg": 48.5, "box": "12in"},
+  {"segment": "HL-3", "run": "20261212T031637Z-screen-c326f5", "design_hash": "6fb3054c3a3f", "J": 0.7525, "w1_worst_rms_deg": 2.286, "w1_h_mean_deg": 82.6, "w1_v_mean_deg": 49.9, "box": "12in"},
+  {"segment": "HL-3", "run": "20261212T031637Z-screen-c326f5", "design_hash": "29c776e4f4f4", "J": 0.7751, "w1_worst_rms_deg": 2.335, "w1_h_mean_deg": 78.8, "w1_v_mean_deg": 48.8, "box": "12in"},
+  {"segment": "HL-3", "run": "20261212T031637Z-screen-c326f5", "design_hash": "5fe365795748", "J": 0.7799, "w1_worst_rms_deg": 2.387, "w1_h_mean_deg": 78.8, "w1_v_mean_deg": 50.4, "box": "12in"}
+ ]
+}

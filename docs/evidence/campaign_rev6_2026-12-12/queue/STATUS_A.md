@@ -23,6 +23,17 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
   after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
 - `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
 
+## Ready work staged for the next batch (no idle GPU)
+
+`queue/segment_top4.json` holds the §5 fallback list: the top 4 distinct horns by F from each finished
+segment (HL-1: `e914a2d42736`, `0e53d881a4a2`, `2ce83d8cfd0d`, `ad0f100fd1c8`; HL-3: `d3c79e648fd3`,
+`6fb3054c3a3f`, `29c776e4f4f4`, `5fe365795748`), each W1-valid and inside both angle windows, to be
+installed-solved at 12 in. They are not ranked as speakers until S2 PASS. `rev6_installed.py` now takes
+`--run <basename>` so an arbitrary saved design can be solved without touching the frozen Queue-1 table
+(verified CPU-side: `verify --design-hash e914a2d42736 --run 20261211T144842Z-screen-f95f7c` resolves
+the pair and reports `CASE_RECORD_MISSING`, i.e. not staged yet). These go in the next runtime copy
+together with B's `CONFIGS`, batched as protocol §3.A.2 asks.
+
 ## Queue now
 
 `rev6_queue1b_2026-12-12` (runtime `hornlab-runtime-rev6b` @ `e8f56a14`) is live: `cl1_ffef` running

@@ -98,8 +98,18 @@ def _table(box: str) -> tuple[tuple[str, str], ...]:
     raise ValueError(f"box must be 10in or 12in, got {box!r}")
 
 
-def entry_for(design_hash: str, box: str):
+def entry_for(design_hash: str, box: str, run_hint: str | None = None):
     leaders = _load_leaders()
+    if run_hint:
+        # Protocol §5 fallback: a finished segment's top-4 design is solved as an installed case even
+        # though it is not in the frozen Queue-1 table. The (run, hash) pair is explicit, so the
+        # identity check below is the same recipe gate every queued design gets.
+        resolved = leaders.resolve_run_design(
+            leaders.RUNS_ROOT, run_hint, design_hash, verify_recipe=True)
+        entry = leaders.library_entry(
+            design_hash, resolved.run_name, design_hash, box,
+            library_root=LIBRARY_ROOT, base_library_root=BASE_LIBRARY_ROOT)
+        return entry, resolved
     for want, run_name in _table(box):
         if want != design_hash:
             continue
@@ -109,7 +119,8 @@ def entry_for(design_hash: str, box: str):
             design_hash, resolved.run_name, design_hash, box,
             library_root=LIBRARY_ROOT, base_library_root=BASE_LIBRARY_ROOT)
         return entry, resolved
-    raise KeyError(f"{design_hash} is not in the frozen Queue-1 {box} table")
+    raise KeyError(f"{design_hash} is not in the frozen Queue-1 {box} table (pass --run to solve "
+                   f"an arbitrary saved design)")
 
 
 def _cmd_list(args: argparse.Namespace) -> int:
@@ -123,7 +134,7 @@ def _cmd_list(args: argparse.Namespace) -> int:
 
 
 def _cmd_verify(args: argparse.Namespace) -> int:
-    entry, resolved = entry_for(args.design_hash, args.box)
+    entry, resolved = entry_for(args.design_hash, args.box, args.run)
     leaders = _load_leaders()
     lib = leaders._library_module()
     case_dir = entry.case_dir_for((0.0, 0.0))
@@ -136,7 +147,7 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 
 def _cmd_solve(args: argparse.Namespace) -> int:
     import_guard = assert_runtime_imports()
-    entry, resolved = entry_for(args.design_hash, args.box)
+    entry, resolved = entry_for(args.design_hash, args.box, args.run)
     leaders = _load_leaders()
     result = leaders.solve_case(entry, (0.0, 0.0))
     result["imported"] = str(import_guard)
@@ -154,10 +165,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_verify = sub.add_parser("verify")
     p_verify.add_argument("--design-hash", required=True)
     p_verify.add_argument("--box", choices=("10in", "12in"), required=True)
+    p_verify.add_argument("--run", default=None, help="exact run basename for an arbitrary saved design")
     p_verify.set_defaults(func=_cmd_verify)
     p_solve = sub.add_parser("solve")
     p_solve.add_argument("--design-hash", required=True)
     p_solve.add_argument("--box", choices=("10in", "12in"), required=True)
+    p_solve.add_argument("--run", default=None, help="exact run basename for an arbitrary saved design")
     p_solve.set_defaults(func=_cmd_solve)
     args = parser.parse_args(argv)
     return int(args.func(args))
