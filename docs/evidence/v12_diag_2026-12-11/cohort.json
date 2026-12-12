@@ -1,0 +1,15 @@
+{
+  "description": "V12-A diagnostic main cohort (frozen 2026-12-11; no score-based selection)",
+  "runs": [
+    {"path": "runs/20261210T081511Z-screen-cb8e6f", "label": "p1_screen_a"},
+    {"path": "runs/20261210T110453Z-screen-4b1fea", "label": "p1_screen_b"},
+    {"path": "runs/20261211T003653Z-screen-b5551e", "label": "r2_fit"},
+    {"path": "runs/20261211T011003Z-screen-24eb2d", "label": "r2_v11_control"},
+    {"path": "runs/20261211T015220Z-screen-0b19f9", "label": "r2_748a_fit"},
+    {"path": "runs/20261211T022459Z-screen-c0ec91", "label": "r2_2964_fit"},
+    {"path": "runs/20261211T002017Z-screen-ad8ae2", "label": "p1_pair"},
+    {"path": "runs/20261210T071704Z-verify-cde65f", "label": "verify_anchor_w1_2"},
+    {"path": "runs/20261210T071840Z-verify-b1292e", "label": "verify_anchor_b1292e"},
+    {"path": "runs/20261210T072022Z-verify-dd7591", "label": "verify_anchor_dd7591"}
+  ]
+}
