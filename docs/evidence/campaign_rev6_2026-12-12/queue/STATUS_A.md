@@ -92,7 +92,53 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
   12 invalid**, 200 unique designs, **best J 1.45115** (better than the 1.4859 seen at row 60).
   `cl3_a6b3` took the GPU at 01:06:43 as the queue's next job (200-budget compact screen).
 
-### TO S — defect report (blocks S3 and both Queue-2 segments)
+### SMOKE v1b — S3 FAIL again, new cause: the score needs a standalone horn response
+
+Ran at 07:32-08:12 ET from the main checkout on the free GPU, S's exact command, fresh dir
+`runs/smoke_speaker_v1b/20261212T123200Z-screen-a734ae`, `--budget 10`, box `12in`,
+`HORNLAB_GPU_LOCK=refuse`. Exit 0, 19 rows, 10 new evaluations, 273.5 s GPU, 29.7 s/candidate.
+
+```text
+  budget counts: valid, 10 valid of 10 budget, 0 refusals free, attempts 10/560
+  seed J=3.238  best J=3.238 (did NOT improve on the seed); stop: budget
+```
+
+That headline is misleading. Per row:
+
+| rows | `speaker_status` | `l_spk` | objective |
+|---|---|---|---|
+| n=0 (seed `7b8c0a55d1f3`) | `solved` | 2.9141 | 3.238 |
+| n=1-14, 16-18 | `score_failed` | `None` | 1000.0 |
+| n=15 | `angle_gate_failed` | `None` | 1000.0 |
+
+Every failure is the same, verbatim from `search.ndjson`:
+
+```
+UnsupportedCurve('no standalone horn response (response.npz + metrics.json) for design <hash>')
+```
+
+The seed is the only design that has a **standalone horn response on disk** (it was solved in an
+earlier installed-solve run), and it is the only row that scores. The in-loop path builds and solves
+the **installed** case only, so a brand-new CMA candidate can never satisfy the score's requirement.
+S's own acceptance checker agrees:
+
+```
+SMOKE CHECK: FAIL (73 problems)
+```
+
+**Second, separate defect — the run calls this success.** `budget_counts` reports "valid, 10 valid of
+10 budget" and the CLI prints `search OK`, while 9 of 10 new candidates carry the `UNSOLVED_VALUE`
+sentinel. `ok=True` is set on the row even when the speaker term failed, so `valid` is counted from
+the row, not from the objective. Any `speaker_v1` campaign would burn its whole budget on 1000.0 and
+report a clean finish. Both fixes are S's (fitness/score wiring, and the validity counter).
+
+Consequence: **S3 stays FAIL**, Queue 2 stays parked, and the BO arms stay parked (B's condition was a
+3-solve smoke plus one resume; three solved candidates do not exist yet).
+
+### TO S — defect 1 (FIXED, kept for the record): missing `solver_meta`
+
+Superseded by the smoke v1b finding above; the `solver_meta` fix in `0059df74` is confirmed working —
+the seed row now scores (`l_spk` 2.9141) where it used to raise `UnsupportedCurve('solver_meta.…')`.
 
 `speaker_solve.py` writes `case.json` with no `solver_meta`, but `speaker_score.py` requires
 `solver_meta.angle_convention` to declare the H/V planes. Every freshly solved case therefore raises
