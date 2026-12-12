@@ -1,0 +1,29 @@
+{
+ "parent": {
+  "mouth_w_mm": 479.16938952039885,
+  "mouth_h_mm": 317.0799829782959,
+  "x_span_mm": 271.84308161381927,
+  "sampled_clearance_mm": 11.868341823925995,
+  "construction_label": "sculpted-rosse-dir-v2p"
+ },
+ "zero_parity_inner": true,
+ "zero_parity_outer": true,
+ "nonzero": {
+  "max_inner_delta_mm": 2.9847427732165173,
+  "changed_samples": 1670,
+  "source_ring_equal": true,
+  "mouth_equal": [
+   true,
+   true
+  ],
+  "h_plane_max_delta_mm": 2.9847427732165173,
+  "v_plane_max_delta_mm": 1.994145442857537,
+  "meta": {
+   "mouth_w_mm": 479.16938952039885,
+   "mouth_h_mm": 317.0799829782959,
+   "x_span_mm": 271.84308161381927,
+   "sampled_clearance_mm": 11.868341823925995,
+   "construction_label": "sculpted-rosse-dir-v2p-wall-v1"
+  }
+ }
+}

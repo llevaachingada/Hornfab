@@ -1,0 +1,90 @@
+{
+ "anchors": [
+  {
+   "case": "FAV-001__12in",
+   "status": "ok",
+   "fc_hz": 800.0,
+   "tau_mod_ms": 0.5658455696648098,
+   "group_delay_ms": 0.85862465111723,
+   "cycle_k": 0,
+   "delay_ms": 0.5658455696648098,
+   "phase_mod_deg": 162.96352406346523
+  },
+  {
+   "case": "LEAD-420__12in",
+   "status": "ok",
+   "fc_hz": 800.0,
+   "tau_mod_ms": 0.5522209497600974,
+   "group_delay_ms": 0.9852640286834202,
+   "cycle_k": 0,
+   "delay_ms": 0.5522209497600974,
+   "phase_mod_deg": 159.03963353090805
+  },
+  {
+   "case": "7b8c0a55d1f3__12in",
+   "status": "ok",
+   "fc_hz": 800.0,
+   "tau_mod_ms": 0.537405344985408,
+   "group_delay_ms": 0.9612162769138844,
+   "cycle_k": 0,
+   "delay_ms": 0.537405344985408,
+   "phase_mod_deg": 154.7727393557975
+  },
+  {
+   "case": "HOME-B__10in",
+   "status": "ok",
+   "fc_hz": 800.0,
+   "tau_mod_ms": 0.5386038872495073,
+   "group_delay_ms": 0.8893123337301546,
+   "cycle_k": 0,
+   "delay_ms": 0.5386038872495073,
+   "phase_mod_deg": 155.1179195278581
+  },
+  {
+   "case": "FAV-010__12in",
+   "status": "ok",
+   "fc_hz": 800.0,
+   "tau_mod_ms": -0.27590515094207607,
+   "group_delay_ms": 1.3548621260442801,
+   "cycle_k": 1,
+   "delay_ms": 0.974094849057924,
+   "phase_mod_deg": -79.4606834713179
+  }
+ ],
+ "synthetic": {
+  "synth_0.55": {
+   "status": "ok",
+   "fc_hz": 800.0,
+   "tau_mod_ms": 0.5479019633867103,
+   "group_delay_ms": 0.5500000000000062,
+   "cycle_k": 0,
+   "delay_ms": 0.5479019633867103,
+   "phase_mod_deg": 157.79576545537256
+  },
+  "synth_0.97": {
+   "status": "ok",
+   "fc_hz": 800.0,
+   "tau_mod_ms": -0.28348292001772357,
+   "group_delay_ms": 0.9700000000000057,
+   "cycle_k": 1,
+   "delay_ms": 0.9665170799822764,
+   "phase_mod_deg": -81.6430809651044
+  },
+  "synth_1.8": {
+   "status": "ok",
+   "fc_hz": 800.0,
+   "tau_mod_ms": 0.5442541290703871,
+   "group_delay_ms": 1.8000000000000043,
+   "cycle_k": 1,
+   "delay_ms": 1.794254129070387,
+   "phase_mod_deg": 156.74518917227147
+  }
+ },
+ "expected_owner_ms": {
+  "FAV-001__12in": 0.55,
+  "LEAD-420__12in": 0.55,
+  "7b8c0a55d1f3__12in": 0.55,
+  "HOME-B__10in": 0.55,
+  "FAV-010__12in": 0.97
+ }
+}

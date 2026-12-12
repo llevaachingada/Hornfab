@@ -9,7 +9,7 @@ description: 'G3 Arm A (2026-12-12): Home-size osse_rollback body/termination, r
   n 2.7-3.1, s 0.33-0.35, r_lip 21) define the region this box must reach: lowering a_v
   alone does not narrow the realised V (the archived V 54 designs use a_v 27.1), so the
   box keeps the approved V range 20-28 and extends wrap and sf_ab to the measured region.
-  Bounds: L 200-215, a_h 34-40, a_v 20-28, k 0.8-1.6, s 0.2-0.55, n 1.8-3.2, r_lip 10-26,
+  Bounds: L 200-220, a_h 34-40, a_v 20-28, k 0.8-1.6, s 0.2-0.55, n 1.8-3.2, r_lip 10-26,
   wrap 100-165, sf_ab 0.65-1.0, sf_amt 0-0.25, sf_m 4, q 0.996 fixed. Seed is the Home-scaled
   FAV-001 cousin parent. LABELED HYPOTHESIS-SHAPE EXPERIMENT, not a Crowe/ATH replica.
   New identity: bounds changed, so this is a new run, not a resume of the 2026-12-11 run.
@@ -44,7 +44,7 @@ seed_params:
 bounds:
   g_L_mm:
     lo: 200.0
-    hi: 215.0
+    hi: 220.0
     search: true
   g_a_h_deg:
     lo: 34.0
