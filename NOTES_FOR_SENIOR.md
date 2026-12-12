@@ -2751,3 +2751,125 @@ junction), `assert 669 == 127`.
 Not weakened, not skipped, not edited (file is outside Lane A's write scope). Suggested fix for the
 owner: assert the replay equality over the cohort that is present, or pin an explicit file list,
 instead of a repository-count constant.
+
+## 2026-12-11 (19:55 ET) - HF speed Lane B: FDTD spike CLOSED, F-0 failed (source/mirror); no GPU run
+
+Lane B (research/hf-speed-2026-12-11 worktree) closed B3/F-0 with the measured reason; B4 GPU
+spike was not run (F-0 failed first; Lane A window-1 references absent, GPU held by the home
+queue). Full evidence: docs/evidence/hf_speed_2026-12-11/laneB/{cpu_proof/README.md,REPORT.md}.
+- The box->unfold->representation chain is exact on a synthetic monopole (-0.04..-0.09 dB level,
+  0.03-0.29 dB spread at 3.15-8 kHz), so the failure is the k-Wave source/mirror.
+- Full-domain pulsating sphere at PPW 4 (a=20 mm, ka<=3): clean monopole pattern (0.08-1.24 dB
+  spread) but level 1.3-3.6 dB below the discrete-flux monopole and +0.2..+6.5 dB above the exact
+  pulsating-sphere solution; the 0.5 dB bar is missed under both conventions.
+- Quarter-domain mirror case: 132.6 Pa source/slab spike (vs 0.299 Pa full) because smooth_rho0
+  bleeds a 1000:1 slab into the on-plane source; two fixes attempted (source-plane air criterion,
+  Fortran-row remap), stopped on rule 8. The 0.3 dB mirror bar is not assessable.
+- The M1 throat piston only meets the air-density criterion after a 3-5 node axial shift
+  (z=5-22 mm), i.e. no longer the settled throat-plane source; wall-density 100x/1000x has
+  11.1/109.2 Pa source spikes, so that decision is not assessable either.
+- Two adapter silent killers worth remembering for any future FDTD: (1) k-Wave u_mask rows are
+  Fortran order (matlab_find flattens order=F), while np.argwhere is C order; (2) smooth_rho0 +
+  1000:1 wall + a source at/near the wall injects into high-density nodes.
+- Voxelization passes (M1/M4 convex-hull leak check); M1's 3 mm wall is 2.10-3.26x volume at
+  PPW 4-8 (sub-cell representation, recorded); M4 at PPW 8 is 1.011 (within 2%). Sensor I/O
+  dominates wall time: 335 s for a 19^3 sphere (1,178 points), 848 s for M1 PPW 4 (15,210
+  points), and a PPW 6 27^3 sphere did not finish inside a 50-minute cap; F-4 must budget it.
+No canonical file changed except this append; no GPU job, queue, lock or cache was touched.
+## 2026-12-12  S2  Plan section 3.2 item 5 "extra delay within +/-0.25 ms" has no nominal (measured)
+
+S2 implemented the only neutral default (nominal 0.0, residual -0.25/0/+0.25 ms). The parent
+follow-up measured the truncation with `system.speaker_score.delay_sweep`
+(docs/evidence/campaign_rev6_2026-12-12/speaker/{delay_sweep.py,delay_sweep.json}; section
+"Delay-grid truncation: measured" in S2_readout.md).
+
+Measured (6 cases, both mesh policies and both boxes, at the fc/slope each score selected;
+-2.0..+2.0 ms in 0.05 ms steps):
+- Truncation penalty (selected edge vs interior minimum) +0.000..+0.504 L_spk. Interior
+  minima: FAV-009__10in +0.15 (1.617 vs 1.874), FAV-001__12in +0.90 (2.166 vs 2.255),
+  FAV-010__12in +1.35 (3.929 vs 4.433), HOME-B__10in +0.25 (2.210, penalty 0),
+  LEAD-420__12in +0.90 (2.371 vs 2.475), 7b8c0a55d1f3__12in +0.85 (2.483 vs 2.621).
+- 4/6 optima lie outside +/-0.25 ms; 5/6 are not one of the three pinned samples (the 0.25 ms
+  step is also coarse: FAV-009's optimum is +0.15).
+- The penalty exceeds the runner-up delta in 4/6 measured cases (FAV-009, FAV-010, LEAD-420,
+  7b8c), so the selected fc/slope/delay can change, not only L_spk.
+- Joint fc x slope x delay on FAV-001__12in: 800 Hz still wins with delay free (2.166 @ +0.90
+  vs 900 Hz 2.197 @ +0.90, gap +0.031), but the fixed-grid median gap in readout (a) was
+  +0.136, so the fc margin depends on the delay grid.
+
+Unaffected: curve/EQ/loss definitions, driver normalisation, the >4 kHz splice, the SYS-18
+detector, and every existing default score (nominal 0.0 reproduced byte-identically by
+tests/test_rev6_speaker_score.py::test_stored_case_json_reproduces_at_default; 13 tests pass
+locally).
+
+Would move if a nominal or wider/finer grid is adopted: the selected delay; the selected
+fc/slope where the penalty exceeds the runner-up gap; the corresponding L_spk, runner-up
+deltas and SYS-18 status at the selected point; and the readout's (a)/(b)/(e) aggregates to the
+extent their selected points move. Re-score all 38 with
+`score_case(..., delay_centre_ms=..., delay_offsets_ms=...)` before freezing kappa or accepting
+S3. The API is additive and defaults to the current behaviour.
+
+Recommendation: state the nominal from the geometric throat-to-cone path difference (the
+acoustic phase centre is not measured; it is an assumption) and search at least +/-0.5 ms
+around it with steps of at most 0.05 ms; until the nominal is agreed, widen to at least
++/-1.5 ms with the same step. Do not keep the 3-point +/-0.25 ms grid.
+
+## 2026-12-12  Queue pause driver: repo-root resolution and PS 5.1 stderr (parent integrator)
+
+Rule 5 note: I edited two Lane A-owned scripts under
+`docs/evidence/campaign_rev6_2026-12-12/queue/`. Exact changes, so Lane A can reconcile or revert:
+
+1. `pause_and_run.ps1` and `smoke_kill_resume.ps1`: `Set-Location (Split-Path (Split-Path (Split-Path
+   $PSScriptRoot)))` resolved to `<repo>\docs` because the scripts sit four levels down
+   (`docs\evidence\<campaign>\queue`). Every relative path then missed (`runs\nights\...` absent,
+   `runs\.gpu.lock` absent, `.venv\Scripts\python.exe` absent, `spk_smoke_10.yaml` absent). Now four
+   splits plus a `pyproject.toml` guard that throws instead of waiting silently.
+   Evidence: the armed driver started 23:18:20 local with `-WaitMinutes 120` and its log held only the
+   first line; `Split-Path`x3 -> `<repo>\docs`; `<repo>\docs\runs` does not exist. After the fix the
+   same script with `-WaitMinutes 0` prints `state=running` where it previously could only print
+   `state=absent`.
+2. `pause_and_run.ps1`: `$ErrorActionPreference = "Stop"` plus `& $py ... 2>&1 | Tee-Object` made the
+   first stderr line of the python tool a terminating ErrorRecord, so the session aborted before the
+   smoke and before PAUSE was removed - the queue stayed parked. Native calls now run under
+   `Continue` with `$LASTEXITCODE` deciding, and the body is wrapped in try/catch/finally so PAUSE is
+   always removed, which is what the script header already promised.
+
+Both files parse with 0 errors; neither has been run end to end yet.
+
+## 2026-12-12  STATUS_B.md has two mechanical breaks (Lane B-owned; not edited)
+
+- line 37: `...selection/COMPACT_SEED_CHECK.mdGPU_REQUEST: G3 + G4 READY v1 ...` - a lost newline that
+  swallows the GPU_REQUEST header.
+- line 198: `+ the 120 queued);` at column 0 inside a paragraph - renders as a stray bullet.
+Both are in the uncommitted working copy, so Lane B can fix them in its next write.
+
+## 2026-12-12  Two environment traps that produce false "product failures"
+
+- Bare `python` (system 3.13) fails 10 of the speaker tests: no `meshio`, and a `site-packages\tools`
+  package shadows this repo's `tools` namespace (`ModuleNotFoundError: tools.analysis`). The same files
+  pass 71/71 in `.venv`. Any validation report must name the interpreter.
+- `tools/analysis/rev6_bo_follow.py --time-fit` can only run in `../oc-wt/bo-study/bayes-venv`: `.venv`
+  has torch 2.14.1+cpu but no botorch/gpytorch. That venv is outside the canonical checkout, so the
+  4b BO PASS is not reproducible from this tree if it is cleaned up.
+
+## 2026-12-12  Parity/smoke shutdown swept every lane (addendum to the queue-script entry above)
+
+`speaker_solve_parity.py` calls `worker.shutdown()` with no lane pinned. With
+`HORNLAB_BEAT_WORKER_DIR` unset, `lane_from_env()` returns None and `worker.shutdown` falls back to
+its documented "historical all-hosts" behaviour (`hornlab_search/solve/worker.py:549-563`), so a
+parity run beside a live queue considers every BEAT host on the machine and force-kills survivors.
+Observed on the FAV-001 v2 run at 00:38: the tool logged `worker shutdown warning: BEAT host
+process(es) still alive after release: [33544, 34024, 34804, 37840]` and force-killed a tree in the
+same function. Those four pids are the live `hornlab-runtime-rev6b` queue chain (runner venv, runner
+interpreter, launch_rev6.ps1, its conhost); they survived, and the parity result itself is unaffected
+(all_pass=True). Fix applied to both queue scripts: `HORNLAB_BEAT_WORKER_DIR` is now pinned to
+`<repo>\runs\lanes\gpu\workers` next to `HORNLAB_GPU_LOCK`, matching what the queue's own jobs set.
+
+## 2026-12-12 01:05 ET (integrator sweep) - exact corrections requested for Lane A STATUS_A
+
+Independent audit (2026-12-12 ~00:20 ET) vs disk, for Lane A to apply in STATUS_A (integrator did not edit lane-owned file per rule 5):
+1. rev6c pin: STATUS_A claimed `50fcbcce`; `git -C hornlab-runtime-rev6c rev-parse --short HEAD` returned `7ec2ef91`, and `g4_v2p_wall_seed.yaml` does not exist at `50fcbcce`. Re-pin to the true hash and re-run the CPU-only night dry-run at that hash before chain hand-over.
+2. STATUS_A header timestamp "2026-12-12 22:45 ET" was ~23 h in the future at audit time; correct to the actual write time.
+3. Record the osse_rollback revalidation (Lane B): preflight re-run after hi 215->220 edit, and an explicit seed==hi decision.
+4. Record the parity exit-code gate defect (exit 0 on all_pass=False) as an S-lane open with the thresholds untouched.
+Pause-driver cwd/stderr defects were fixed by the owning lane and relaunched ~00:33 ET; no integrator relaunch was made.

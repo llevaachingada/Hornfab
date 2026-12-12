@@ -5,8 +5,9 @@
 **This is a pointer, not authority.** It names where current state lives and what was verified when
 it was last written. If it disagrees with the tools below, the tools win.
 
-Last checked **2026-12-11** in the canonical checkout on `task/rev55-sci-2026-12-11`
-over `1118023c` (Rev 6.2 campaign start; the older line below named `task/closeout-scorer-queue-2026-12-10`).
+Last checked **2026-12-12 01:05 ET** in the canonical checkout on `task/rev55-sci-2026-12-11`
+(integrator all-branch sweep; HEAD at sweep start `8499b4b9`). The older line below named
+`task/closeout-scorer-queue-2026-12-10`; the 2026-12-11 line named `1118023c`.
 Older dated state: [`docs/history/ACTIVE_STATE_history_2026-11.md`](history/ACTIVE_STATE_history_2026-11.md).
 
 New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md); stock RD2 110% queue is refused until its policy is reconciled.
@@ -16,7 +17,7 @@ New v11+ scored campaigns: mandatory [size5 admission](knowledge/SIZE_POLICY.md)
 - **Repair pass (CPU-only, no launch):** Q-F support (latent, 127/127 supported) + additive typed load/size support; strict continuity proven on all four narrow runs and a resume-only generation-counter fix; TuRBO durable benchmark journal + strict cohort admission; CMA-ME opt-in W1 descriptor identity; typed gates/pinned resume/lane coverage/F-J labels/W1 readout/promotion; runner protected-advisory polling fix. Focused validation 346+236+180 production-lane tests (0 failed; 6 BoTorch capability skips) + 64 bayes-lane tests.
 - **P1 readout:** 106 screen observations / 76 W1-eligible; 10 verify / 10 eligible. Matched v11 control improved eligible W1 2.75 -> 2.53; the F arms are seed-dominated at 30-32 valid (G-S5 open, not a verdict).
 - **Successor DONE:** `r2` done (best verify W1 `d18619ed243c` 2.376; matched v11 control best verify J `c0c68e441525` 1.8416); `system8` done (J1-J8, installed/system, no winner); `v12diag` done (frozen 947-design replay, no promotion; A2/A4 `COARSE_GRID`); `r3` stopped after the `hyb_ba` verify — **verified `4086770a3c43` W1 1.8907, F 0.6289, J 1.9591**, best J `7b8c0a55d1f3` 1.9538, control J 1.8416. `freeform_hybrid_2026-12-11` finished exit 1: both searches 0 W1-eligible (osse F 3.237, biradial F 4.454), both verifies refused, readout 80 observations / 0 eligible. `r4` held out of the controller. V2A, W400-J and ATH held.
-- **GPU:** idle at 938 MiB / 0%; no lock, no controller/runner. The queue is complete. Pause with `runs\nights\<night>\PAUSE` only if a night is relaunched.
+- **GPU (2026-12-12 01:04 ET check):** Rev 6 Queue 1b **paused inside Lane A's pause session** (`runs/nights/rev6_queue1b_2026-12-12/queue_state.json` = `paused`, PAUSE present, `runs/.gpu.lock` held by the session's parity/smoke work); parity v2 both all_pass, smoke v2 FAILS S3 (fresh-solve `solver_meta` refusal) so **Queue 2 stays blocked**. The rev6c waiter is chained on the queue1b runner. Do not touch the lock or PAUSE file - the session driver owns both. (This bullet supersedes the stale 2026-12-11 "GPU idle / queue complete" line, which described the pre-Rev6 successor state; successor outcomes are recorded in the bullet above.)
 - Everything below is older.
 
 ## Verify first (never trust this file alone)
