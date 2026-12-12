@@ -4,9 +4,42 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
 
 ## SIGNALS
 
-- `PARITY_RUN`: **ARMED v2** — PAUSE created on `rev6_queue1b` at 22:56 ET; both parity runs (S's
-  `GPU_REQUEST v2`, tool v2, ~12 min) run at the CL-1 boundary, then the PAUSE is removed. v1 results
-  stand recorded above (they used the old interpolation tool).
+- `PARITY_RUN`: **DONE v2** — both cases re-run with tool v2 inside the 00:27 ET pause, one fresh
+  process each, `HORNLAB_GPU_LOCK=refuse`, main checkout. JSON: `speaker/parity/*.json` (finished
+  05:38:03Z / 05:43:02Z), stdout `queue/parity/*.v2.out`.
+
+  | case | all_pass | `dL_spk` | `d_fc` | on-axis max | rms60 max | beamwidth max | samples |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | `FAV-001__12in` | **true** | −8.170e−06 | 0.0 | 1.636e−04 dB | 5.474e−04 dB | 0.0021° | 51 |
+  | `LEAD-500__12in` | **true** | −5.558e−05 | 0.0 | 3.498e−04 dB | 5.043e−04 dB | 0.0055° | 51 |
+
+  This is the S1 evidence (half vs stored full, same case, sample-to-sample). The earlier
+  `BEAT host pid … survived shutdown_workers(); killing its tree` line from the tool's shutdown path
+  is expected and did not affect the result.
+- `SMOKE_RUN`: **DONE v2 — FAIL (a real bug, not a flat score)** — `runs/smoke_speaker_v1/20261212T054310Z-screen-75010c`,
+  S's exact command, killed mid-run and resumed by `queue/smoke_kill_resume.ps1`. Kill/resume itself
+  worked: the resume appended to the **same** run dir (7 rows at the resume check, still climbing).
+  But **7/7 valid rows are `speaker_status: score_failed`** and therefore `objective = 1000.0`
+  (`speaker_fitness.UNSOLVED_VALUE`); `speaker_l_spk` is `None` on every row. Reason, verbatim from
+  `search.ndjson`:
+
+  ```
+  UnsupportedCurve('solver_meta.angle_convention does not declare the H/V planes')
+  ```
+
+  Root cause on disk: `speaker/<hash>/case.json` has **no `solver_meta` key at all** (`keys: schema,
+  horn, design_hash, title, box, box_parameters, horn_translation_m, frame_origin_m, cone_center_m,
+  port_center_m, mesh, f_max_hz, elements_per_wavelength, cabinet_mesh_path, cabinet_mesh_sha256,
+  cabinet_epw, cabinet_snap_m, half, quadrants, symmetry_plane, status, seconds, dofs, distance_m,
+  frequencies, tag_areas_m2, drive`), and `mesh_meta.json` only carries tags/half/quadrants/
+  symmetry_plane. v2 parity passed because it scores the **stored library full model**, which does
+  declare the convention; a freshly solved half model writes no `solver_meta`, so the score refuses it.
+  `terms.total` / `J_v11` are still computed (e.g. 2.2001) but unused, because the speaker term is
+  marked failed.
+  Useful numbers from the run: the speaker solve **does** run and cache (`speaker_cache: solved`,
+  8443 dofs, 28 frequencies, 116 s per case at box `12in`) — so the per-candidate installed cost is
+  ~2 min once the score accepts it.
+  **Not fixable by Lane A** (S owns `speaker_solve.py`/`speaker_score.py`). See the `TO S` block below.
 - `LAND`: **LANDED v1** — commit `bfafb536`: `hornlab_search/system/speaker_solve.py`,
   `system/speaker_score.py`, `search/speaker_fitness.py`, `search/evaluate.py` (the one `speaker_v1`
   dispatch block), `tools/system/two_way_library.py` (facade). S's tests stay untracked (not in its
@@ -19,11 +52,12 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
   `queue/smoke_kill_resume.ps1` (S's exact command, kills only its own tree, `gpu-clean`, resume), and
   always removes the PAUSE afterwards. Output: `queue/pause_session_2026-12-12.out`, parity stdout in
   `queue/parity/*.v2.out`.
-- `QUEUE2`: **BLOCKED v1** — B has **S2 PASS v2** (score `speaker_l_spk_v2`, grid `g28_5dd2b042`,
-  kappa 0.49933954412631865 / `2fbd08b5547c2a89`); S1 PENDING (needs the v2 parity rerun) and S3 FAIL
-  (needs the smoke + kill/resume now in flight). Also needs a signal naming the SPK-12H/12L configs:
-  `examples/typologies/campaign_rev6_2026-12-12/spk12{h_7b8c,l_0523}.yaml` exist untracked and no
-  CONFIGS/LAND list names them, so they cannot be committed or frozen into a runtime copy yet.
+- `QUEUE2`: **STILL BLOCKED v2** — S2 **PASS v2** (B); **S1 evidence ready** (parity v2 above, both
+  `all_pass true` — waiting on B to rule it PASS); **S3 = FAIL** with a concrete defect (smoke v2 above),
+  not a missing test. Launching Queue 2 now would produce 60 identical `1000.0` rows per segment, so it
+  stays unlaunched. The separate blocker also stands: no signal names
+  `examples/typologies/campaign_rev6_2026-12-12/spk12{h_7b8c,l_0523}.yaml`, so they cannot be committed
+  or frozen into a runtime copy yet.
 - `SEGMENT_HL1`: **DONE v1** — `runs/20261211T144842Z-screen-f95f7c`, 150 → 250 rows (+99 valid, 0
   refusals), best worst-plane W1 **1.7914°** (was 1.901/1.912 at the leaders), segment-2 Δ 0.1015°,
   4 new W1 cells. Stop reason: `WATCHDOG bound-pinned: 3/6 of the top 6 sit at the low limit of g_k
@@ -31,6 +65,27 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
 - `SEGMENT_HL3`: **DONE v1** — `runs/20261212T031637Z-screen-c326f5`, killed on the owner instruction
   after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
 - `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
+
+### TO S — defect report (blocks S3 and both Queue-2 segments)
+
+`speaker_solve.py` writes `case.json` with no `solver_meta`, but `speaker_score.py` requires
+`solver_meta.angle_convention` to declare the H/V planes. Every freshly solved case therefore raises
+`UnsupportedCurve('solver_meta.angle_convention does not declare the H/V planes')`, the speaker term is
+`score_failed`, and `speaker_fitness` returns `UNSOLVED_VALUE` (1000.0). Repro, from the main checkout:
+
+```powershell
+# run dir already on disk, no GPU needed to read it:
+#   runs/smoke_speaker_v1/20261212T054310Z-screen-75010c
+# 1) every row is score_failed with J = 1000.0
+.venv\Scripts\python.exe -c "import json;p='runs/smoke_speaker_v1/20261212T054310Z-screen-75010c/search.ndjson';[print(r['n'],r['objective'],r['terms']['speaker_status'],r['terms']['speaker_reason']) for r in map(json.loads,open(p,encoding='utf-8'))]"
+# 2) the solved case has no solver_meta at all
+.venv\Scripts\python.exe -c "import json;print(list(json.load(open('runs/smoke_speaker_v1/20261212T054310Z-screen-75010c/speaker/39e7679fef9e/case.json',encoding='utf-8'))))"
+```
+
+Two ways out, S's call: have `speaker_solve.py` write the `solver_meta.angle_convention` declaration it
+used (preferred — the information exists at solve time), or make `speaker_score.py` accept the
+half-model case on the convention it actually used. Lane A will not patch either module. The kill/resume
+half of S3 is already demonstrated; only the score handoff is missing.
 
 ### §4b eligibility scan (CPU, read-only; run identity, not a score comparison)
 
