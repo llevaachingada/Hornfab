@@ -293,3 +293,14 @@ plus 5.1 min of parity solves measured inside pauses (charged separately, not to
 - **A-4 (protocol §5, dry queue):** if both CL jobs end before new work lands, the next GPU work is
   the compact seed check list from B, then full-model installed solves of the finished segments' top 4
   by F (not ranked as speakers until S2 PASS).
+
+## Work requests (Lane A cannot author these; no invented bounds, deltas or thresholds)
+
+- **B — compact-lineage delta.** `cl1_ffef` and `cl3_a6b3` both finished and their A.9 checkpoint is
+  refused until B freezes the delta from E-V2. Two finished segments are therefore unreviewed.
+- **B — G1 follow-up.** `rev6c` runs B's ten `fav008_roll_v2` screens at budget 1. If any should be
+  promoted to a real search, B authors the bounds/budget; A will not scale a screen by eye.
+- **S — SPK-12C / SPK-10C configs.** Queue 2 as ordered (12H/12L/12C/10C) can only be authored for
+  12H/12L: those are the two `spk*` configs that exist and the only ones LAND v3 authorises. Lane A
+  will not invent the 12C/10C bounds.
+- **S/B — S3 sign-off** after tonight's smoke; Queue 2 launch is gated on B's signed S3 (§4/§5).
