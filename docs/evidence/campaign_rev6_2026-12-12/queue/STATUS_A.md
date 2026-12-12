@@ -40,6 +40,12 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
   8443 dofs, 28 frequencies, 116 s per case at box `12in`) — so the per-candidate installed cost is
   ~2 min once the score accepts it.
   **Not fixable by Lane A** (S owns `speaker_solve.py`/`speaker_score.py`). See the `TO S` block below.
+  **Owner instruction at 01:05 ET: skip it and advance the queue.** The resume tree was stopped at
+  **8/10** candidates (every one `score_failed`, `J = 1000.0`), so the verdict is unchanged and two
+  more identical rows would add nothing. The pause driver had already exited without removing
+  `PAUSE`; Lane A removed only that file at 01:06:30 and the runner resumed on its own — it took over
+  the stale lock left by the killed pid 37236 (`STALE LOCK TAKEN OVER`, no manual lock deletion) and
+  started the next job with a fresh lock (pid 11056).
 - `LAND`: **LANDED v1** — commit `bfafb536`: `hornlab_search/system/speaker_solve.py`,
   `system/speaker_score.py`, `search/speaker_fitness.py`, `search/evaluate.py` (the one `speaker_v1`
   dispatch block), `tools/system/two_way_library.py` (facade). S's tests stay untracked (not in its
@@ -65,6 +71,9 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
 - `SEGMENT_HL3`: **DONE v1** — `runs/20261212T031637Z-screen-c326f5`, killed on the owner instruction
   after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
 - `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
+- `CL1`: **DONE** — `runs/20261212T033943Z-screen-e1d1be`, exit 0, **212 attempts / 200 valid /
+  12 invalid**, 200 unique designs, **best J 1.45115** (better than the 1.4859 seen at row 60).
+  `cl3_a6b3` took the GPU at 01:06:43 as the queue's next job (200-budget compact screen).
 
 ### TO S — defect report (blocks S3 and both Queue-2 segments)
 
