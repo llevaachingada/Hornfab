@@ -27,20 +27,17 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
   after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
 - `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
 
-## G3 GPU_REQUEST v1 — biradial queued, osse_rollback REFUSED (needs B)
+## G3/G4 GPU_REQUEST — G4 accepted, biradial accepted, osse_rollback refused (needs B)
 
-`science/G3_NEW_SEARCHES.md` asks for two jobs. Result:
+| request | decision | evidence |
+|---|---|---|
+| G4 `g4_v2p_wall_seed` (CONFIGS v2) | **QUEUED** (rev6c, position 14, budget 260 ≈ 208 min) | after my registry line: shape_check PASS 4462/24000 dofs, 479×317×275, round coupling; preflight 21 free dims, seed in box, no WARN/HARD; size policy rc=0; `sigma0 0.075`; B's family test 7/7 |
+| G3 biradial resume | **QUEUED** (rev6c, position 13, budget 160) | `campaign_size_policy` rc=0, run holds 40 valid rows, config identical to the run (strict resume verifies) |
+| G3 `g3_osse_rollback_wideh_narrowv` | **REFUSED — needs B** | `search_preflight` HARD: `seed in box: NO - g_L_mm=220 outside [200, 215]`; every other knob in box. B must raise the hi bound to 220 or move the seed's `g_L_mm` into 200–215 |
 
-- **Accepted and queued** (rev6c, position 13): `g3_biradial_resume` — resume
-  `runs/20261211T162622Z-screen-d7304f` with `examples/typologies/campaign_home_2026-12-11/biradial_home_fit.yaml`,
-  `budget: 160` (120 more candidates, ~65 min). Same controls/bounds, so §4a rule 3 says resume; the
-  strict-resume identity gate will refuse at runtime if the config does not match. `campaign_size_policy`
-  rc=0, run holds 40 valid rows.
-- **Refused, not queued**: `g3_osse_rollback_wideh_narrowv.yaml`. `search_preflight` returns
-  **HARD** — `seed in box: NO - g_L_mm=220 outside [200, 215]` (every other knob is in box). The seed
-  cannot satisfy its own bounds, so the first evaluate would refuse or clip. Lane A does not invent a
-  bound change. **Needs from B:** either raise `g_L_mm` hi to 220, or move the seed's `g_L_mm` into
-  200–215 (B's own winners sit at 206–211), then signal the config again.
+G4 needed my one-line `family_registry._added()` edit: without it the grid route validated the v2p
+rows block and the seed was refused (`unknown key(s) ['body','finish_start','parent_id']`). With the
+line, all checks pass. `sculpted_rosse_dir_v2p_wall_family.KIND = sculpted_rosse_dir_v2p_wall_v1`.
 
 ## Protocol §4b watch (Bayesian follow-up)
 
