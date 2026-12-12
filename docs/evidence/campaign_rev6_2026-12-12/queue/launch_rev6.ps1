@@ -20,7 +20,11 @@ here and not in the calling shell.
 param(
     [Parameter(Mandatory = $true)][string]$Nights,
     [string]$Log = "runs\nights\queue_rev6.log",
-    [string]$Runtime = "C:\Users\hunte\Hrns\hornlab-runtime-rev6a"
+    [string]$Runtime = "C:\Users\hunte\Hrns\hornlab-runtime-rev6a",
+    # A hand-off between two frozen copies: wait for the previous runner to exit before starting,
+    # so the GPU never has two controllers and no time is lost. Both must be given together.
+    [int]$WaitPid = 0,
+    [string]$WaitMatch = ""
 )
 $ErrorActionPreference = "Stop"
 $entry = Join-Path $Runtime "hornlab_search\__init__.py"
@@ -28,5 +32,11 @@ if (-not (Test-Path $entry)) { Write-Error "runtime copy missing: $entry"; exit 
 $env:PYTHONPATH = $Runtime
 $env:HORNLAB_GPU_LOCK = "refuse"
 Set-Location $Runtime
-& (Join-Path $Runtime "tools\night_queue\queue.ps1") -Nights $Nights -Log $Log -Repo $Runtime
+$queueArgs = @{ Nights = $Nights; Log = $Log; Repo = $Runtime }
+if ($WaitPid -gt 0) {
+    if (-not $WaitMatch) { Write-Error "-WaitPid needs -WaitMatch"; exit 2 }
+    $queueArgs.WaitPid = $WaitPid
+    $queueArgs.WaitMatch = $WaitMatch
+}
+& (Join-Path $Runtime "tools\night_queue\queue.ps1") @queueArgs
 exit $LASTEXITCODE
