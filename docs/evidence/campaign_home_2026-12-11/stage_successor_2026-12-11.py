@@ -132,8 +132,7 @@ def r2() -> None:
 
 def r3() -> None:
     jobs = [gate("g_r3_disk", "disk", "campaign_home_2026-12-11_r3", "20")]
-    arms = (("hyb_ab_fit", 150, 10800, 3), ("crowe_x_fit", 120, 9000, 2),
-            ("biradial_fit", 120, 9000, 2), ("hyb_ba_fit", 150, 10800, 3))
+    arms = (("crowe_x_fit", 120, 9000, 2), ("biradial_fit", 120, 9000, 2))
     for config, cap, timeout, top in arms:
         jobs.append(search(config, config, cap, timeout))
         jobs.append(verify(f"verify_{config}", "campaign_home_2026-12-11_r3", config, top))

@@ -1,5 +1,7 @@
 # 08 - Handoff to the code agent (2026-12-10, 19:10 ET)
 
+**SUPERSEDED EXECUTION ORDER:** Start with `10_SENIOR_QUEUE_RELEASE_AND_V12_VERIFICATION.md` (bounded queue release, three parallel lanes). This file is historical context; do not repeat completed phases or dispatch full V12/placement work. Governing owner decisions and contracts remain binding.
+
 You run the **code phases** of this plan. A second agent (the queue agent) keeps working on the
 GPU campaign in the **same checkout** at the same time. Read this page first, then `00_README.md`,
 `AGENTS.md`, and only the runbook phases you take.

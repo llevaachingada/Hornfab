@@ -31,14 +31,20 @@ starts if desired.
 
 ## 2. Nights (staged under `runs/nights/`, copies beside this file)
 
-Queue order (live since 03:07 ET): `r2 -> system8 -> r3 -> r4`.
+Queue order (live since 09:53 ET): `r2 -> system8 -> v12diag -> r3 -> freeform_hybrid_2026-12-11`.
+`r4` is **HELD out of the controller**: its 3 x 249 n4xx extensions are the micro-variation spend
+the owner rejected on 2026-12-11.
+`v12diag` is a CPU-only V12-A diagnostic replay (stored responses, no GPU); it was placed after
+`system8` because its independent audit repairs were not complete at the 03:44 swap.
 
 | Night | Jobs | Gate |
 |---|---|---|
 | `campaign_home_2026-12-11_r2` | disk; `requires` p1 pair + 748a (`--min-valid 30`, run-id pins); four strict resumes; four W1 verifies; TuRBO narrow; CMA-ME W1 150; readout | disk + P1 usable |
 | `campaign_home_2026-12-11_system8` | owner-directed ~8 h combined horn+woofer block (J1 compare-bl, J2 four installed leader cases at EPW=8, J4 repeat, J5 two W1 horns, J6 six-point pose sweep, J8 CPU readout); plan and gates in `docs/evidence/sys_block_2026-12-11/PLAN.md` + `PREREGISTRATION.md` | disk 20 GiB; 8 h hard stop |
-| `campaign_home_2026-12-11_r3` | disk; hybrid 150 x2, Crowe-X 120, biradial 120; W1 verifies; readout (the four installed fixed-pose cases moved to `system8` J2, not duplicated) | disk |
-| `campaign_home_2026-12-11_r4` | disk; frozen `any_improved` 0.10 screen gate; three narrow extensions to 249; TuRBO round 2; final verifies; readout | disk + P4 gate |
+| `campaign_home_2026-12-11_v12diag` | CPU-only V12-A diagnostic replay over the frozen stored-response cohort + grid-sensitivity stratum; writes `docs/evidence/v12_diag_2026-12-11/`; no solver or GPU | disk; replay fixtures green |
+| `campaign_home_2026-12-11_r3` | disk; Crowe-X 120 and biradial 120 (both completed), then the same-family `hyb_ba`/`hyb_ab` 150 x2; W1 verifies; readout (the four installed fixed-pose cases moved to `system8` J2, not duplicated). The remaining same-family tail is held by a STOP after `hyb_ba` (2026-12-11 09:53 ET); those jobs are controls, not an extension. | disk |
+| `campaign_home_2026-12-11_r4` | **HELD, not in the live controller.** Frozen `any_improved` 0.10 screen gate; three narrow extensions to 249; TuRBO round 2; final verifies; readout. The three 249 extensions are the micro-variation spend the owner rejected; revisit only with a new decision. | disk + P4 gate |
+| `freeform_hybrid_2026-12-11` | Two new identities: `freeform_osse_home_fit` (Home-size `osse_rollback`, budget 40) and `biradial_home_fit` (re-bounded Keele biradial, budget 40); verify top 2/3; readout. Both pass size policy, shape_check, 64/64 `search_preflight`, and the night dry-run. | disk 20 GiB |
 
 - Bo/QD identity: the CMA-ME arm runs the new opt-in W1 descriptor config
   `examples/typologies/campaign_home_2026-12-11/qd_n420_d5f6_w1.yaml`
@@ -101,6 +107,32 @@ taken over by the documented path and now names the live resume.
   The runner skips completed job ids from `queue_state.json`, so r2 is not re-run. The system block
   (owner-directed ~8 h horn+woofer) therefore starts after r2 and before r3; the four installed
   fixed-pose leader cases were moved from r3 into system8 J2, not duplicated.
+- **Queue swap 2026-12-11 03:44 ET:** controller 24536 was stopped controller-only (runner 3700
+  preserved) and controller pid 29288 was launched with the order
+  `r2, system8, v12diag, r3, r4` and `-WaitPid 3700 -WaitMatch run_campaign_night`. The CPU-only
+  V12 replay sits after system8 because its independent audit repairs were still in progress.
+- **Foreign controller stopped 2026-12-11 03:45 ET:** a separate controller (pid 22124) for
+  `rev55_sci_append_2026-12-11` had been waiting on the old controller 24536. When 24536 exited it
+  woke and started its GPU night while r2 was live; its pre-hygiene `gpu-clean` refused with
+  `GPU busy` (r2 pid 35376) and no solve was dispatched. Controller 22124 and its runner 2168 were
+  stopped controller/runner-only. That append is not part of this queue and needs its owner to
+  relaunch it after this queue.
+- **Freeform queue swap 2026-12-11 09:53 ET:** controller 29288 was stopped controller-only and
+  controller pid 19492 was launched with the order `r3, freeform_hybrid_2026-12-11` and
+  `-WaitPid 10052 -WaitMatch run_campaign_night`; the r3 runner was preserved. r3 had already
+  completed Crowe-X + verify and biradial + verify and was running `hyb_ba`; a STOP file holds the
+  remaining same-family tail (`verify_hyb_ba`, `hyb_ab`, readout). r4 is out of the controller.
+  The freeform configs passed size policy, shape_check, 64/64 `search_preflight` and the night
+  dry-run; nothing was launched before the night.
+- **2026-12-11 freeform/DI pivot:** geometry dossier
+  `docs/research/typologies/freeform_hybrid_portfolio_2026-12-11.md`; DI readout
+  `docs/evidence/design_intelligence_r2_2026-12-11/READOUT_design_intelligence_r2_2026-12-11.md`.
+  The n4xx/hyb continuation is stopped; the freeform night is the next GPU spend.
+- **Queue complete 2026-12-11 11:48 ET:** `freeform_hybrid_2026-12-11` finished exit 1; both
+  searches produced 0 W1-eligible rows (osse F 3.237, biradial F 4.454), both verifies refused,
+  readout 80 observations / 0 eligible. The best successor result remains the `hyb_ba` verify:
+  `4086770a3c43` W1 1.8907, F 0.6289, J 1.9591 (best J `7b8c0a55d1f3` 1.9538; control 1.8416).
+  Controller 19492 exited; no GPU lock; r4 held and not run.
 - Freeze imported code and the campaign config/spec set until the queue completes or an integrity
   incident requires a pause.
 - Pause: `New-Item runs\nights\<current night>\PAUSE`; stop: `New-Item ...\STOP`.

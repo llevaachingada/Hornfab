@@ -22,38 +22,6 @@ jobs:
     NUMEXPR_NUM_THREADS: '1'
     VECLIB_MAXIMUM_THREADS: '1'
     HORNLAB_GPU_LOCK: refuse
-- id: hyb_ab_fit
-  kind: search
-  config: examples/typologies/campaign_home_2026-12-11/hyb_ab_fit.yaml
-  budget: 150
-  mode: screen
-  timeout_s: 10800
-  env:
-    OMP_NUM_THREADS: '1'
-    OPENBLAS_NUM_THREADS: '1'
-    MKL_NUM_THREADS: '1'
-    NUMEXPR_NUM_THREADS: '1'
-    VECLIB_MAXIMUM_THREADS: '1'
-    HORNLAB_GPU_LOCK: refuse
-- id: verify_hyb_ab_fit
-  kind: command
-  argv:
-  - .venv/Scripts/python.exe
-  - docs/evidence/refill_home_2026-12-11/promote_latest.py
-  - --summary
-  - campaign_home_2026-12-11_r3
-  - --job
-  - hyb_ab_fit
-  - --top
-  - '3'
-  timeout_s: 2400
-  env:
-    OMP_NUM_THREADS: '1'
-    OPENBLAS_NUM_THREADS: '1'
-    MKL_NUM_THREADS: '1'
-    NUMEXPR_NUM_THREADS: '1'
-    VECLIB_MAXIMUM_THREADS: '1'
-    HORNLAB_GPU_LOCK: refuse
 - id: crowe_x_fit
   kind: search
   config: examples/typologies/campaign_home_2026-12-11/crowe_x_fit.yaml
@@ -140,6 +108,38 @@ jobs:
   - campaign_home_2026-12-11_r3
   - --job
   - hyb_ba_fit
+  - --top
+  - '3'
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: hyb_ab_fit
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/hyb_ab_fit.yaml
+  budget: 150
+  mode: screen
+  timeout_s: 10800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: verify_hyb_ab_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --summary
+  - campaign_home_2026-12-11_r3
+  - --job
+  - hyb_ab_fit
   - --top
   - '3'
   timeout_s: 2400
