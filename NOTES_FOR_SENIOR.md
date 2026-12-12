@@ -2726,3 +2726,28 @@ W400-J vs W500-F successor identity (do not edit J configs into F in place); V2A
 full-mesh preflight for v2p_broad and crowe_x_expanded; ATH legacy cohort; stale runs/.gpu.lock
 pid 39788 (not live, not removed); tracked-vs-scratch W400 brief path. No successor queue YAML was
 created (P3-only would duplicate the staged F campaign; W400-J/W500-F would mix identities).
+
+## 2026-12-11 - Freeform-hybrid geometry audit (parent action)
+
+Dossier: docs/research/typologies/freeform_hybrid_portfolio_2026-12-11.md (read-only audit; no code/queue edit).
+- Confirmed: n420_d5f6, n400_748a, n420_2964, hyb_ab, hyb_ba are all grid/sculpted_rosse_dir_v2p; crowe_x is osse_rollback; biradial is typology/biradial. The n4xx seeds are 4.6-8.3% normalized distance apart; the compact seeds sit at 0.909/0.992/0.989 of the width upper bound; 11/13 knobs are searched, g_exponent/g_tmax are frozen.
+- Defects: finish_start is parsed but never used (a fresh Finish() with zero amplitudes is passed); parent_id FAV-010 is a lineage label, not the immediate parent; Crowe-X is a labelled OS-SE hybrid, not Crowe CAD; biradial is partial Keele (per-plane law, superellipse mouth, our 25 mm throat blend).
+- Stop the n4xx/hyb continuation. Keep the first Crowe-X/biradial 120 runs as learning. Ranked next: Home-size osse_rollback; re-bounded Keele biradial; v2p termination/rollback bracket; FAV008 2x2 h_exit/v_entry. No launch, no imported code edit, no running-YAML edit.
+
+
+## 2026-12-11 - Home-system / compact horn / WCGO research-basis preservation (parent integration requested)
+Owner requested durable research memory, including WHY, from the Compact Home, crossover and WCGO handoffs plus Rev5.5/6. New canonical reading entry: docs/research/home_system_synthesis_2026-12-11/README.md. Original crossover handoff copied verbatim from Downloads; independent Rev55 review copied from scratch; 60-horn derived CSV, dashboard and audit output preserved under docs/evidence/home_system_synthesis_2026-12-11/. SHA256 equality verified for all five copies. New scoped claim KH-046_home_crossover_match_vs_spacing_screen.md is UNREVIEWED, not a new design law or score. Existing compact/WCGO/Rev6 handoffs referenced in place. Exact parent-owned catalog/knowledge hub entries, route extensions, source registry rules, review gates and no-rebuild boundary are in docs/research/home_system_synthesis_2026-12-11/REGISTRY_INTEGRATION.md. Please reconcile and apply those in the parent documentation integration; do not re-ingest all sources, duplicate registries or promote source access levels. Shared dirty catalogs/routes not changed by this lane. No Git mutation, solver, code, production objective, queue or cache/index rebuild. Archival source and evidence files are untracked until parent integrates; do not clean them.
+
+## 2026-12-11 (19:30 ET) - Rev 6.2 Lane A: pre-existing failure in tests/test_home_fitness_support.py (owner of that file to decide)
+
+`tests/test_home_fitness_support.py::test_replay_equality_on_all_saved_cohort_responses` fails on
+`assert len(_COHORT_RESPONSES) == 127` because the local `runs/` tree now yields 669 matching
+`response.npz` paths (the count grew with every campaign since the test was written). It is a
+data-count assertion on git-ignored `runs/`, not a replay-equality failure: the replay loop below it
+never runs.
+Proof it is not caused by the Rev 6 runtime fixes: the identical failure reproduces in the frozen
+`hornlab-runtime-rev6a` worktree (git HEAD `0f5c3f3f` code, no lane edits, only the shared `runs/`
+junction), `assert 669 == 127`.
+Not weakened, not skipped, not edited (file is outside Lane A's write scope). Suggested fix for the
+owner: assert the replay equality over the cohort that is present, or pin an explicit file list,
+instead of a repository-count constant.

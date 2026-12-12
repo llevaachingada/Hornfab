@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import logging
 import math
+import numbers
 import os
 import time
 from collections import Counter
@@ -51,6 +52,32 @@ from .evaluate import (DETERMINISTIC_KINDS, collect_lib_shas, error_kind, evalua
                        read_ndjson)
 
 log = logging.getLogger("hornlab_search.search.cma")
+
+
+def _loggable_terms(terms) -> dict:
+    """A log-safe view of an objective ``terms`` dict -- LOGGING ONLY.
+
+    ``terms`` is typed: it carries text fields (``fitness_id``, ``w1_status``), numbers and
+    ``None`` on a refusal. The seed log used ``round(v, 4)`` on every value, which raised on the
+    first text field AFTER the seed had already been recorded. Numbers keep exactly the old
+    rounding; non-finite numbers become the strings ``"nan"``/``"inf"`` so ``%s`` stays readable;
+    other objects fall back to ``repr``. ``bool`` is checked before ``Number`` (it is an ``int``
+    subclass) so ``True`` stays ``True``. Never mutates or replaces ``terms`` itself.
+    """
+    out = {}
+    for key, value in terms.items():
+        if isinstance(value, bool) or value is None or isinstance(value, str):
+            out[key] = value
+        elif isinstance(value, numbers.Number):
+            number = float(value)
+            if math.isfinite(number):
+                out[key] = round(number, 4)
+            else:
+                out[key] = "nan" if math.isnan(number) else ("inf" if number > 0 else "-inf")
+        else:
+            out[key] = repr(value)
+    return out
+
 
 EVALS_PER_PROJECTION = (1000, 10000)
 
@@ -1086,7 +1113,7 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
         seed_ev = run_one(space.seed)
         state["seed_ev"] = seed_ev
         log.info("seed J=%.4f terms=%s", seed_ev.objective,
-                 {k: round(v, 4) for k, v in seed_ev.terms.items()})
+                 _loggable_terms(seed_ev.terms))
         cap = int(max_evals) if max_evals else None
 
         def exhausted() -> bool:

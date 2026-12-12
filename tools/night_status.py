@@ -15,6 +15,15 @@ Two lanes (2026-11-12): each lane's lock file is ``runs/.gpu.lock`` / ``runs/.cp
 ``runs/nights/queue_*.log``; both are shown here. A lane is STALLED (ALERT) when its running job's
 run dir has a ``search.ndjson`` whose newest row is older than 30 minutes.
 
+Running-job truth (WO-R3, 2026-12-11): a queue log's open START is not proof a job runs. A job is
+reported running only when all three hold — the log has a START with no matching END, the night's
+``runs/nights/<night>/queue_state.json`` names it ``"running"``, and the lane lock is HELD by a
+live pid whose ``start_time`` is that job's own acquisition (not an earlier or later job's lock).
+Anything else prints ``STALE (<reason>)`` (``no_lock``, ``dead_pid``, ``no_start``,
+``state_not_running``, ``start_with_end``, ``lock_for_other_job``), is never counted as running and
+never raises the newest-row ALERT.
+
+
 J is comparable only WITHIN a brief and one score identity (native ``J_v*`` or the opt-in
 ``home_w1_v1`` F). The "best" table groups by the canonical path-free brief-content hash and the
 score identity and never compares across those cohorts; an F value is never printed as J.
@@ -33,6 +42,7 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -46,6 +56,38 @@ QUEUE_LOG_FRESH_S = 24 * 3600.0
 
 #: lane -> its lock file under ``runs/`` (same mapping as search/gpulock.LANE_LOCK_FILES).
 LOCK_FILES = {"gpu": ".gpu.lock", "cpu": ".cpu.lane.lock"}
+
+# WO-R3 (2026-12-11): an open START line is not proof that a job runs. A job is reported running
+# only when the queue log has a START with no matching END, the night's ``queue_state.json``
+# names it ``"running"``, AND its lane lock is held by a live pid. Otherwise it is reported
+# ``STALE (<reason>)`` with one of these tokens, is never counted as running and never raises the
+# newest-row ALERT (a dead night's phantom job used to alert for hours).
+STALE_NO_LOCK = "no_lock"
+STALE_DEAD_PID = "dead_pid"
+STALE_NO_START = "no_start"
+STALE_STATE_NOT_RUNNING = "state_not_running"
+STALE_START_WITH_END = "start_with_end"
+STALE_LOCK_FOR_OTHER_JOB = "lock_for_other_job"
+
+STALE_DETAILS = {
+    STALE_NO_LOCK: "lane lock free",
+    STALE_DEAD_PID: "lock pid not alive",
+    STALE_NO_START: "queue log has no START",
+    STALE_STATE_NOT_RUNNING: "queue_state.json does not name it running",
+    STALE_START_WITH_END: "queue log START has a matching END",
+    STALE_LOCK_FOR_OTHER_JOB: "lock start_time is not this job's START",
+}
+
+#: A lane lock acquired this much BEFORE a job's START cannot be that job's lock (an earlier job's
+#: lock, still on disk). Lock ``start_time`` is its acquisition time; the queue log's START is
+#: written when the runner launches the job, seconds earlier in the normal case.
+LOCK_START_TOLERANCE_S = 120.0
+
+#: A lane lock acquired this much AFTER a job's START cannot be that job's lock either (a later
+#: job's lock, e.g. another night's). The runner's pre-hygiene waits at most ``LOCK_WAIT_S``
+#: (300 s in tools/run_campaign_night.py) for the lane to clear plus one ``gpu-clean`` before the
+#: child acquires the lock, so the legitimate lag is bounded well under this 15 min allowance.
+LOCK_START_AFTER_S = 900.0
 
 
 def _load_runner_helpers():
@@ -286,15 +328,109 @@ def lock_status(lane: str, runs_root: Path, *, alive_fn=None) -> dict:
             "pid": pid, "alive": alive}
 
 
-def scan_running_jobs(runs_root: Path, repo_root: Path, *, now: float | None = None,
-                      queue_log_fresh_s: float | None = QUEUE_LOG_FRESH_S) -> list[dict]:
-    """Every lane's currently running job, with its run dir row count and newest-row age.
+def night_queue_state(runs_root: Path, night: str) -> dict | None:
+    """The night's ``queue_state.json`` ledger, or ``None`` when it is absent/unreadable.
 
-    Rows come from the run dir's ``search.ndjson``; the newest-row age is the file's mtime
-    relative to ``now`` (``None`` when there is no run dir or no ndjson yet). Queue logs older
-    than ``queue_log_fresh_s`` hold no running job (abandoned night) and are skipped.
+    ``None`` means "no ledger was written" (nights before the ledger existed); it is not itself
+    evidence that a job is or is not running.
+    """
+    data = _read_json(Path(runs_root) / "nights" / night / "queue_state.json")
+    return data if isinstance(data, dict) else None
+
+
+def queue_events(text: str) -> dict[str, dict]:
+    """Per job id, the LAST START and END lines a queue log holds: ``{"started","ended","argv"}``.
+
+    A later START clears ``ended`` (a re-run re-opens the job), matching ``parse_queue_log``.
+    """
+    out: dict[str, dict] = {}
+    for line in (text or "").splitlines():
+        line = line.lstrip("\ufeff")
+        start = _QUEUE_START_RE.match(line)
+        end = _QUEUE_END_RE.match(line)
+        if start:
+            record = out.setdefault(start.group(2), {"started": None, "ended": None, "argv": ""})
+            record.update(started=start.group(1), ended=None, argv=start.group(3).strip())
+        elif end:
+            record = out.setdefault(end.group(2), {"started": None, "ended": None, "argv": ""})
+            record["ended"] = end.group(1)
+    return out
+
+
+def _stamp_epoch(value) -> float | None:
+    """Epoch seconds for an ISO stamp (queue log START, lock ``start_time``), or ``None``."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        return datetime.fromisoformat(text).timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def lock_belongs_to_job(lock: dict | None, job_started: str | None) -> bool | None:
+    """Does the held lane lock record prove it was taken by THIS job? ``None`` = cannot tell.
+
+    ``runs/.gpu.lock`` is written when the solve acquires it (``start_time`` is that acquisition
+    moment), while the queue log's START is written when the runner launches the job: seconds
+    apart for the job's own lock. A lock acquired more than ``LOCK_START_TOLERANCE_S`` before the
+    job's START (an older job's lock) or more than ``LOCK_START_AFTER_S`` after it (a later job's
+    lock, e.g. another night's) therefore belongs to a different job. ``None`` when the record
+    carries no parseable ``start_time`` (older lock format) or when the stamps are unusable — the
+    lock then proves nothing either way, and the three-condition rule stands unchanged.
+    """
+    record = (lock or {}).get("record") or {}
+    lock_epoch = _stamp_epoch(record.get("start_time"))
+    job_epoch = _stamp_epoch(job_started)
+    if lock_epoch is None or job_epoch is None:
+        return None
+    return job_epoch - LOCK_START_TOLERANCE_S <= lock_epoch <= job_epoch + LOCK_START_AFTER_S
+
+
+def running_verdict(job_id: str, *, events: dict | None, state: dict | None,
+                    lock: dict | None, job_started: str | None = None) -> dict:
+    """WO-R3: is one in-flight queue-log job really running? ``{"running", "reason"}``.
+
+    Running requires all three: a START with no matching END (``events``), the night's
+    ``queue_state.json`` naming this id ``"running"`` (``state``), and the lane lock held by a
+    live pid (``lock``) that the record shows was taken by this job (``job_started`` — see
+    :func:`lock_belongs_to_job`; an unparseable/absent lock ``start_time`` proves nothing and does
+    not change the three-condition result). A ``None`` ``events`` means the queue log never
+    mentions the id, and a ``None`` ``state`` means the night wrote no ledger (not evidence either
+    way, so it does not by itself make a job stale); a ``None`` ``lock`` means the lane is unknown,
+    so lock truth cannot be checked and the job is not counted as running.
+    """
+    if events is None or not events.get("started"):
+        return {"running": False, "reason": STALE_NO_START}
+    if events.get("ended"):
+        return {"running": False, "reason": STALE_START_WITH_END}
+    if state is not None and state.get("running") != job_id:
+        return {"running": False, "reason": STALE_STATE_NOT_RUNNING}
+    if lock is None:
+        return {"running": False, "reason": STALE_NO_LOCK}
+    if not lock.get("held"):
+        return {"running": False, "reason": STALE_NO_LOCK}
+    if lock.get("pid") is None or lock.get("alive") is not True:
+        return {"running": False, "reason": STALE_DEAD_PID}
+    if lock_belongs_to_job(lock, job_started or events.get("started")) is False:
+        return {"running": False, "reason": STALE_LOCK_FOR_OTHER_JOB}
+    return {"running": True, "reason": ""}
+
+
+def scan_jobs(runs_root: Path, repo_root: Path, *, now: float | None = None,
+              queue_log_fresh_s: float | None = QUEUE_LOG_FRESH_S,
+              alive_fn=None) -> list[dict]:
+    """Every job a night's queue log or ledger claims is in flight, with a WO-R3 verdict.
+
+    Each entry carries ``running`` (bool) and ``stale_reason`` (``""`` when running, otherwise a
+    ``STALE_*`` token). Rows come from the run dir's ``search.ndjson``; the newest-row age is the
+    file's mtime relative to ``now`` (``None`` when there is no run dir or no ndjson yet). Queue
+    logs older than ``queue_log_fresh_s`` hold no running job (abandoned night) and are skipped.
     """
     now = time.time() if now is None else float(now)
+    locks = {lane: lock_status(lane, runs_root, alive_fn=alive_fn) for lane in LOCK_FILES}
     jobs: list[dict] = []
     for night, queue_log in night_queue_logs(runs_root):
         if queue_log_fresh_s is not None and now - queue_log.stat().st_mtime > queue_log_fresh_s:
@@ -303,8 +439,23 @@ def scan_running_jobs(runs_root: Path, repo_root: Path, *, now: float | None = N
             text = queue_log.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        for entry in parse_queue_log(text):
-            job_log = Path(runs_root) / "nights" / night / f"{entry['id']}.log"
+        state = night_queue_state(runs_root, night)
+        events = queue_events(text)
+        candidates: dict[str, dict] = {entry["id"]: entry for entry in parse_queue_log(text)}
+        claimed = (state or {}).get("running")
+        if isinstance(claimed, str) and claimed and claimed not in candidates:
+            # A ledger claim whose queue log line is closed (or missing): still report its
+            # verdict instead of silently dropping it from the readout.
+            known = events.get(claimed) or {}
+            candidates[claimed] = {"id": claimed, "argv": known.get("argv", ""),
+                                   "started": known.get("started"), "ended": None, "exit": None}
+        for job_id, entry in candidates.items():
+            argv = entry.get("argv") or ""
+            lane = lane_of_argv(argv) if argv else None
+            verdict = running_verdict(job_id, events=events.get(job_id), state=state,
+                                      lock=locks.get(lane) if lane in locks else None,
+                                      job_started=entry.get("started"))
+            job_log = Path(runs_root) / "nights" / night / f"{job_id}.log"
             job_text = (job_log.read_text(encoding="utf-8", errors="replace")
                         if job_log.exists() else "")
             run_dir = _parse_run_dir(job_text, repo_root=repo_root)
@@ -316,27 +467,66 @@ def scan_running_jobs(runs_root: Path, repo_root: Path, *, now: float | None = N
             if ndjson is not None and ndjson.exists():
                 newest_age = max(0.0, now - ndjson.stat().st_mtime)
             jobs.append({
-                "lane": lane_of_argv(entry["argv"]),
+                "lane": lane,
                 "night": night,
-                "id": entry["id"],
-                "argv": entry["argv"],
-                "started": entry["started"],
+                "id": job_id,
+                "argv": argv,
+                "started": entry.get("started"),
                 "run_dir": None if run_dir is None else str(run_dir),
                 "rows": _count_evals(ndjson) if ndjson is not None else 0,
                 "newest_age_s": newest_age,
+                "running": verdict["running"],
+                "stale_reason": verdict["reason"],
             })
     return jobs
 
 
+def scan_running_jobs(runs_root: Path, repo_root: Path, *, now: float | None = None,
+                      queue_log_fresh_s: float | None = QUEUE_LOG_FRESH_S,
+                      alive_fn=None) -> list[dict]:
+    """Only the jobs that pass the WO-R3 three-condition test (see :func:`running_verdict`)."""
+    return [job for job in scan_jobs(runs_root, repo_root, now=now,
+                                     queue_log_fresh_s=queue_log_fresh_s, alive_fn=alive_fn)
+            if job["running"]]
+
+
+def _age_text(job: dict) -> str:
+    age = job["newest_age_s"]
+    return "n/a" if age is None else f"{age / 60:.0f} min old"
+
+
+def _running_line(job: dict) -> str:
+    run_text = job["run_dir"] or "(run dir not parsed yet)"
+    return (f"  - running job {job['id']} (night {job['night']}, since {job['started']}): "
+            f"{run_text} - {job['rows']} rows, newest {_age_text(job)}")
+
+
+def stale_line(job: dict) -> str:
+    """One phantom job's readout line: ``STALE (<token>)`` plus what the job last did."""
+    reason = job.get("stale_reason") or "unknown"
+    detail = STALE_DETAILS.get(reason, "")
+    tail = f"; {detail}" if detail else ""
+    run_text = job["run_dir"] or "(run dir not parsed yet)"
+    return (f"  - STALE ({reason}) job {job['id']} (night {job['night']}, since "
+            f"{job['started'] or '?'}): {run_text} - {job['rows']} rows, newest "
+            f"{_age_text(job)}{tail}")
+
+
 def build_lane_report(runs_root: Path, repo_root: Path, *, now: float | None = None,
                       alive_fn=None) -> list[str]:
-    """The rendered two-lane section (D.1), including ALERT lines."""
+    """The rendered two-lane section (D.1), including ALERT lines.
+
+    A job that fails the WO-R3 three-condition test is printed as ``STALE (<reason>)`` and never
+    as running, so it cannot raise the newest-row ALERT (2026-12-11: a finished night's phantom
+    job alerted for 11 h while the lane lock was free).
+    """
     now = time.time() if now is None else float(now)
     lines = ["## Lanes"]
-    jobs = scan_running_jobs(runs_root, repo_root, now=now)
+    jobs = scan_jobs(runs_root, repo_root, now=now, alive_fn=alive_fn)
     for lane in ("gpu", "cpu"):
         lock = lock_status(lane, runs_root, alive_fn=alive_fn)
         lane_jobs = [job for job in jobs if job["lane"] == lane]
+        running = [job for job in lane_jobs if job["running"]]
         if lock["held"]:
             record = lock["record"] or {}
             state = "live holder" if lock["alive"] else "STALE holder (pid gone; take over)"
@@ -347,18 +537,22 @@ def build_lane_report(runs_root: Path, repo_root: Path, *, now: float | None = N
                          f"({state}): {user} running \"{command}\" since {since}")
         else:
             lines.append(f"- lane {lane}: lock {lock['path']} free")
-        if not lane_jobs:
+        if not running:
             lines.append("  - running job: none")
-        for job in lane_jobs:
+        for job in running:
             age = job["newest_age_s"]
-            age_text = "n/a" if age is None else f"{age / 60:.0f} min old"
             run_text = job["run_dir"] or "(run dir not parsed yet)"
-            lines.append(f"  - running job {job['id']} (night {job['night']}, since "
-                         f"{job['started']}): {run_text} - {job['rows']} rows, newest {age_text}")
+            lines.append(_running_line(job))
             if age is not None and age > NEWEST_ROW_ALERT_S:
                 lines.append(f"  - ALERT lane {lane}: newest row is {age / 60:.0f} min old "
                              f"(> {NEWEST_ROW_ALERT_S / 60:.0f}) while job {job['id']} runs; "
                              f"check the lane's hosts and {run_text}/search.ndjson")
+        for job in lane_jobs:
+            if not job["running"]:
+                lines.append(stale_line(job))
+    for job in jobs:
+        if job["lane"] not in LOCK_FILES:
+            lines.append(stale_line(job))
     return lines
 
 
