@@ -1,0 +1,121 @@
+bounds:
+  g_rho_v_mm:
+    lo: 12.0
+    hi: 28.0
+    search: true
+  g_join_h_mm:
+    lo: 165.0
+    hi: 215.0
+    search: true
+  g_join_v_mm:
+    lo: 245.0
+    hi: 282.0
+    search: true
+  g_join_d_mm:
+    lo: 230.0
+    hi: 270.0
+    search: true
+  g_h_entry_frac:
+    lo: 0.15
+    hi: 0.62
+    search: true
+  g_h_exit_frac:
+    lo: 0.18
+    hi: 0.62
+    search: true
+  g_v_angle_deg:
+    lo: 40.0
+    hi: 60.0
+    search: true
+  g_v_entry_frac:
+    lo: 0.18
+    hi: 0.55
+    search: true
+brief_file: ../../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+description: 'Rev 6.2 G1 Arm D screen, parent A, ve049: g_h_exit_frac=0.395, g_v_entry_frac=0.490;
+  all other knobs at the parent centre. One screen solve under the current Home steady
+  brief; not a search.'
+family: FREEFORM
+generator:
+  name: grid
+  seed_policy: explicit
+  rows:
+    type: fav008_roll_v2
+  span: quarter
+  wall_thickness_mm: 3.0
+  n_phi: 73
+  n_s: 257
+  size_policy: report_only
+grid:
+  verify_points_per_octave: 6
+  screen_extra_hz:
+  - 250
+  - 315
+  - 400
+  - 900
+  - 1200
+  - 1550
+  - 2000
+  - 2573
+  - 3311
+  - 4260
+  - 5500
+  - 7000
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 8900
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 7.0
+  quadrants: '1'
+name: fav008_A_ve049_hx0.395_ve0.490
+search:
+  algorithm: cma
+  popsize: null
+  budget: 1
+  budget_counts: valid
+  max_attempts: 1
+  sigma0: 0.05
+  seed: 620121
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_v1
+seed_params:
+  g_h_entry_frac: 0.3848062712
+  g_h_exit_frac: 0.395
+  g_join_d_mm: 242.3273411446
+  g_join_h_mm: 202.6504765489
+  g_join_v_mm: 260.3016345873
+  g_rho_v_mm: 24.6383327885
+  g_v_angle_deg: 49.8350217582
+  g_v_entry_frac: 0.49
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+feasibility:
+  rule: d = KEELE_K / (f0 * coverage) mm (KEELE_K = 25,400 m-deg-Hz)
+  f0_hz: 900.0
+  required_mouth_w_mm: 352.77777777777777
+  required_mouth_h_mm: 564.4444444444445
+  envelope_mouth_w_mm: 500.0
+  envelope_mouth_h_mm: 390.0
+  held_coverage_w_deg: 56.44444444444444
+  held_coverage_v_deg: 72.36467236467236
+  feasible_w: true
+  feasible_v: false
+  f0_v_hz: 900.0
+  screen_freqs_below_f0: 3
+  screen_freqs_total: 12
+  verify_freqs_below_f0: 9
+  verify_freqs_total: 25
+  derivation:
+  - knob: '-'
+    note: 'seed_policy explicit: derivation skipped'
