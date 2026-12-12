@@ -1029,6 +1029,11 @@ STOP_HYGIENE_FAILED = "pre_hygiene_failed"
 STOP_TRACEBACK = "crash_traceback"
 STOP_ERROR_LINE = "error_message"
 STOP_UNEXPLAINED = "exit_nonzero_no_cause"
+#: WO-R4.5: a verify that refuses because nothing eligible is left is a typed refusal, not a crash.
+#: The plan's phrase "no eligible design" has no literal message in this codebase; the two real
+#: refusals that mean it are matched below (and the rest keep their own typed class).
+STOP_REFUSED_NO_ELIGIBLE = "refused_no_eligible"
+STOP_REFUSED = "refused"
 
 _ERROR_LINE_MARKERS = ("Error:", "error:", "FAILED", "refused:", "Exception", "RuntimeError")
 
@@ -1062,6 +1067,10 @@ def classify_stop_reason(exit_code: int, timed_out: bool, status: str,
         return STOP_LAUNCH_FAILED
     if "Traceback (most recent call last)" in text:
         return STOP_TRACEBACK
+    if "have no ok row" in text or "no successful evaluation" in text:
+        return STOP_REFUSED_NO_ELIGIBLE
+    if int(exit_code) == 2 and "REFUSED" in text:
+        return STOP_REFUSED
     if any(marker in text for marker in _ERROR_LINE_MARKERS):
         return STOP_ERROR_LINE
     return STOP_UNEXPLAINED
@@ -1826,8 +1835,39 @@ PAUSE_FILE = "PAUSE"
 STOP_FILE = "STOP"
 
 
+def _reload_guard_refusal(current: NightPlan, fresh: NightPlan, *, done: list[str],
+                          running: str | None) -> str | None:
+    """WO-R4: append-only reload. Returns why the edit must be refused, or ``None``.
+
+    A job id that is already ``done`` or ``running`` may not change its definition, may not be
+    removed, and may not be reordered past a pending job it preceded. Pending jobs stay free:
+    they may be appended, removed, reordered or edited (the operator's live-queue lever).
+    """
+    old = {job.id: job for job in current.jobs}
+    new = {job.id: job for job in fresh.jobs}
+    protected = [jid for jid in list(done) + ([running] if running else []) if jid in old]
+    for jid in protected:
+        if jid not in new:
+            return f"job {jid} already finished or running was removed"
+        if new[jid] != old[jid]:
+            return (f"job {jid} already finished or running changed its definition "
+                    "(an append-only queue never edits a started or finished job)")
+    pos_old = {job.id: i for i, job in enumerate(current.jobs)}
+    pos_new = {job.id: i for i, job in enumerate(fresh.jobs)}
+    for jid in protected:
+        if jid not in pos_new:
+            continue
+        for pending in (job.id for job in current.jobs if job.id not in protected):
+            if pending not in pos_new:
+                continue
+            if pos_old[jid] < pos_old[pending] and pos_new[jid] > pos_new[pending]:
+                return f"job {jid} already finished or running was reordered after pending job {pending}"
+    return None
+
+
 def _reload_plan(current: NightPlan, *, repo_root: Path, queue_log: Path,
-                 last_error: list) -> NightPlan:
+                 last_error: list, done: list[str] | None = None,
+                 running: str | None = None) -> NightPlan:
     """Re-read ``current.path``; on any problem keep ``current`` and log once per distinct error."""
     try:
         fresh = load_night(current.path, repo_root=repo_root)
@@ -1839,6 +1879,13 @@ def _reload_plan(current: NightPlan, *, repo_root: Path, queue_log: Path,
         message = str(exc)
         if not last_error or last_error[0] != message:
             write_queue_line(queue_log, f"RELOAD FAILED (keeping previous plan): {message}")
+            last_error[:] = [message]
+        return current
+    refusal = _reload_guard_refusal(current, fresh, done=list(done or []), running=running)
+    if refusal is not None:
+        message = f"append-only: {refusal}"
+        if not last_error or last_error[0] != message:
+            write_queue_line(queue_log, f"RELOAD REFUSED (keeping previous plan): {message}")
             last_error[:] = [message]
         return current
     if last_error:
@@ -1983,7 +2030,7 @@ def run_night(plan: NightPlan, *, dry_run: bool = False, only: str | None = None
         while True:
             if live:
                 current = _reload_plan(current, repo_root=root, queue_log=queue_log,
-                                       last_error=reload_error)
+                                       last_error=reload_error, done=done)
                 paused_logged = False
                 while ((night_dir / PAUSE_FILE).exists() or current.pause) and not (
                         (night_dir / STOP_FILE).exists() or current.stop):
@@ -1993,7 +2040,7 @@ def run_night(plan: NightPlan, *, dry_run: bool = False, only: str | None = None
                         paused_logged = True
                     time.sleep(poll)
                     current = _reload_plan(current, repo_root=root, queue_log=queue_log,
-                                           last_error=reload_error)
+                                           last_error=reload_error, done=done)
                 if paused_logged:
                     write_queue_line(queue_log, "RESUMED")
                 if (night_dir / STOP_FILE).exists() or current.stop:
