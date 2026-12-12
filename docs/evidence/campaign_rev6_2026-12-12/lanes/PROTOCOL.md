@@ -17,6 +17,7 @@ Every lane repeats this until its exit condition in §7:
 - Set the shell tool's own timeout above the wait. If the tool cuts it off, use the longest wait that works. A cut-off wait loses nothing.
 - `TIMEOUT` is normal. Wait again. **Do not end your turn because you are waiting, finished one task, or have something to report.** Reports go in the status file.
 - After a context compaction, re-read this file and your own status file.
+- If the wait reports this file as CHANGED, re-read all of it before continuing.
 - The owner can stop all lanes by creating `lanes/STOP`.
 
 ## 2. Status files and signals
@@ -36,6 +37,7 @@ date, what was decided, which rule here it used
 | Lane | Signal | Values |
 |---|---|---|
 | S | `PARITY_TOOL`, `GRID`, `KAPPA`, `SMOKE`, `LAND` | READY / WORKING / BLOCKED. `LAND` lists the exact files A may commit |
+| S | `BO_TOOL` | READY / WORKING / BLOCKED, with exact commands |
 | S, B | `GPU_REQUEST` | exact commands, expected minutes, where results go |
 | A | `PARITY_RUN`, `SMOKE_RUN`, `CONFIG_ALLOWLIST`, `QUEUE2`, `SEGMENT_<id>` | DONE / RUNNING / FAILED, with result path |
 | B | `S1`, `S2`, `S3` | PASS / FAIL / PENDING, naming the S version reviewed |
@@ -52,6 +54,7 @@ A PASS covers only the version it names. If S changes reviewed code, that item r
 3. Frequency grid. Thinning 16 stored 12-inch EPW 8 cases from 51 to 29 samples kept fc and slope in 16/16, Spearman 0.985. Thirteen cases shift -0.009 to -0.095, but `05fe12484ab9` +0.102, `9398657f75fe` +0.145 and `e3225da2241d` +0.117. Find the cause, then the fewest added frequencies that bring every case, 10-inch included, within 0.05 of the common shift. If solve time grows 30 % or less, use that grid. Otherwise keep 28 for searching and re-solve each segment's top candidates on the full grid. Put the grid id in the score and cache identity.
 4. Recompute and freeze kappa if the grid changed. Then write the smoke and kill/resume commands.
 5. Add a full-model option for the in-loop solve. It is the fallback in §5.
+6. Build the Bayesian follow-up tool in §4b. Start it once `PARITY_TOOL` is READY, whenever you would otherwise wait.
 
 **A**
 1. Keep the queue running. Add `speaker_v1` to the `search.fitness` allowlist in `hornlab_search/config.py` (near line 1763) in the main checkout, with a test. Never edit a runtime copy.
@@ -62,13 +65,15 @@ A PASS covers only the version it names. If S changes reviewed code, that item r
    - New configs and modules do not exist in a frozen runtime copy, and adding files to one breaks its identity gate. For B's work, commit it, build and prove a new copy, and chain a new night behind the live runner with `-WaitPid`. Batch changes so this happens rarely.
    - New horn families must be listed in `design/generators/family_registry.py`. You own that one-line edit; make it when B's `CONFIGS` signal asks for it.
 3. When `PARITY_TOOL` is READY, pause at the next job boundary and run it. If it passes and `SMOKE` is READY, run the smoke and one kill/resume in the same pause. Otherwise resume the queue and run the smoke at a later boundary.
-4. Commit only files listed in a `LAND` or `CONFIGS` signal, plus your own. Leave every other dirty file alone, including the GUI work.
+4. Watch each search's valid-solve count. When one reaches the §4b trigger and `BO_TOOL` has passed review, queue the matched BO and CMA arms.
+5. Commit only files listed in a `LAND` or `CONFIGS` signal, plus your own. Leave every other dirty file alone, including the GUI work.
 
 **B**
 1. Review S2 v2: phase error at fc, cycle choice, pre-EQ dip, changed results, kappa cohort. Do not sign PASS until `GRID` is READY and checked.
 2. **New geometry.** Work in this order: G1 first, because it feeds the GPU; then the S2 review; then G2-G4. No HL-1 child and no M-A.
 3. Supply the compact seed-check list for Queue 1 item 6, with at most one seed per root and different horn types first.
-4. Review S1 on the identical-frequency rerun, then S3 on the smoke and kill/resume. Re-derive at least one number yourself in each review.
+4. Review `BO_TOOL` against §4b. This never holds up S1-S3.
+5. Review S1 on the identical-frequency rerun, then S3 on the smoke and kill/resume. Re-derive at least one number yourself in each review.
 
 ## 4. Standing rules for the speaker search
 
@@ -105,6 +110,32 @@ A PASS covers only the version it names. If S changes reviewed code, that item r
 **No deadlock.** A new horn enters Queue 2 once its mean angles pass the speaker gate; it does not need to beat the Home wobble leaders first. If none qualifies yet, Queue 2 keeps running on the best speaker lineages and rule 7's split waits. Record it.
 
 If G1 is not ready when the GPU frees up, use CL-1, CL-3, the seed check or installed solves. Do not fall back to polishing Home v2p.
+
+---
+
+## 4b. Bayesian follow-up after CMA (all horn types and the speaker search)
+
+This replaces the plan's §10 line that left BO out. `bo/**` itself stays unedited.
+
+**Why.** In the project's matched benchmark (`runs/optimizer_benchmark_home_goal_2026-12-08/report.json`: same 20 starting solves, 80 total), TuRBO beat CMA in 3/3 repeats on `fav008_roll_v2` and 3/3 on Crowe-X. That is short-run evidence on the older J score, so confirm it on ours.
+
+**Trigger.** A search has at least 100 unique valid solves with the same horn type, controls, bounds, brief, score, frequency grid and mesh. This is the owner's threshold. Below it, CMA continues.
+- Count every valid solve, including horns that miss an angle window. The score already penalizes misses, and the model must learn from them.
+- Never pool different scores, grids or bounds to reach 100. Old solves count only if their stored response can be re-scored exactly under the current score and solve settings.
+- Not for horn types closed in §4a, unless they have new controls.
+
+**What runs.** The first time a horn type reaches the trigger, run 60 valid TuRBO solves trained on its data **and** resume its CMA run for 60 more. Same score, same budget. Whichever improves the best score more per GPU hour gets that lineage's next hours; a tie inside the solve noise goes to CMA. Verify winners as usual. Do the same for a speaker lineage at 100 speaker solves.
+
+**Order.** First eligible are expected to be CL-1 and CL-3, then the G1 and G3 types, then G4, then speaker lineages.
+
+**Tool (S).** `docs/evidence/campaign_home_2026-12-11/turbo_follow.py` cannot do this. It accepts only horns already inside both angle windows and also needs a 0.5 degree gain over an in-window seed. Existing biradial and `osse_rollback` searches have 0 such horns, so it would hold forever. It has also never completed a Home-score run.
+- Write a new adapter, `tools/analysis/rev6_bo_follow.py`, that reuses `bo/cohort.py` admission, the repository TuRBO code and the solve journal. Keep strict identity checks; drop the in-window and 0.5 degree gates.
+- It must run in the Bayesian environment named in `docs/guides/BAYESIAN_STUDIES_RUNBOOK.md`, import `hornlab_search` from the runtime copy, resume after a stop, and refuse below 100 rows with a clear reason.
+- Prove on the CPU that stored designs convert to search coordinates and back for `fav008_roll_v2`, `osse_rollback`, biradial, v2p and native v2. If a type cannot convert, name it and leave it on CMA.
+- Measure fitting time per proposal. A dry run of the old tool on 250 rows took over 100 seconds. If fitting leaves the GPU idle for more than about 20 % of the time, propose small batches or cap the training rows at the 256 the code already allows or fewer.
+- B reviews it. A lands it with the pending one-line `BRIEF is not None` fix in `tools/analysis/optimizer_benchmark.py`, then runs a 3-solve smoke before the first real arm.
+
+**BO never blocks the queue.** If the tool is late, refuses or fails twice, record why and let CMA continue.
 
 ---
 

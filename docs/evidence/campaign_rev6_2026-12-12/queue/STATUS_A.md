@@ -23,8 +23,33 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
   after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
 - `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
 
-## Ready work staged for the next batch (no idle GPU)
+## Protocol §4b watch (Bayesian follow-up)
 
+`BO_TOOL` is S's (protocol §3.S.6, §4b); nothing queued until it passes B's review. Trigger = **100
+unique valid solves** for one horn type with the same controls, bounds, brief, score, frequency grid and
+mesh. Watch order: CL-1 and CL-3 first (§4b "Order"). Current: `cl1_ffef` 13 unique valid (best J
+1.6768, seed 1.6982), run `20261212T033943Z-screen-e1d1be`; `cl3_a6b3` pending. When a lineage hits
+100 and `BO_TOOL` is reviewed, queue 60 valid TuRBO trained on its data **and** resume its CMA for 60
+more, same score and budget; the better one per GPU hour gets the lineage's next hours.
+
+## G1 pre-validation (B's CONFIGS not yet signalled)
+
+The four existing Arm-D configs `examples/typologies/rev55_append_2026-12-11/c1x_{A,B}_hx{0.300,0.490}_ve0.395.yaml`
+are already on the current Home brief and pass every A-side check, so the CONFIGS cycle only needs B's
+six new files and its signal:
+
+- `campaign_size_policy`: all four `rc=0`, brief content `d5f27c726b67`;
+- `shape_check`: 5350–5508 dofs of 8900, mouth 500 x 390 mm, depth 265–274 mm, round coupling;
+- `search_preflight` (no mesh): seed in box for all four, 8 free dimensions, `Result: ok`.
+
+## Staging night for the next runtime copy
+
+`runs/nights/rev6_queue1c_2026-12-12.yaml` is written and its dry-run exits 0 (11 jobs): identity pin +
+disk gate, a marked splice point for B's CONFIGS jobs, then the eight `segment_top4` installed solves,
+then the end identity gate. It runs only after `hornlab-runtime-rev6c` is built, proven and chained
+behind the live runner with `-WaitPid`.
+
+## Ready work staged for the next batch (no idle GPU)
 `queue/segment_top4.json` holds the §5 fallback list: the top 4 distinct horns by F from each finished
 segment (HL-1: `e914a2d42736`, `0e53d881a4a2`, `2ce83d8cfd0d`, `ad0f100fd1c8`; HL-3: `d3c79e648fd3`,
 `6fb3054c3a3f`, `29c776e4f4f4`, `5fe365795748`), each W1-valid and inside both angle windows, to be
