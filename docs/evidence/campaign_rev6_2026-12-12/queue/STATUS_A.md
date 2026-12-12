@@ -366,3 +366,43 @@ plus 5.1 min of parity solves measured inside pauses (charged separately, not to
 - GUI catalog: the hl__crowe_* descriptions were checked - they already say ES-style,
   digitized-section and X-inspired rather than asserting a construction, so no functional edit was
   needed; the misleading surface is the config *names*, which the register now maps to aliases.
+
+## Correction to the identity note above (2026-12-12 11:05 ET)
+
+`g3_biradial_widehmouth.yaml` is **not** in the queue - it is a Lane B artifact, committed now, unused.
+The rev6c job called `g3_biradial_resume` is something else and it matters: it runs
+`examples/typologies/campaign_home_2026-12-11/biradial_home_fit.yaml` at budget 160. **That is the
+stopped misleading arm**, and it ran for 74.7 min before the pause: 116 valid of 160, stop
+`strict_draw_cap` (attempts 117/120). Lane A queued it because B's GPU_REQUEST v1 asked for "one
+biradial resume", before the owner's 2026-12-12 stop. No continuation is queued and the lineage must not
+be resumed again as a biradial campaign; its results stay as `KEELE_PROFILE_LOFT` controls.
+
+## Lands this pass
+
+- `1c7d93bf` S's LAND v5 remainder: `cli.py` prints `speaker_failed N of M`, plus the two budget/outcome
+  tests. 77/77 pass. The file was still being written when the earlier landing ran.
+- `9cdb8346` `throat_transition.py` + 7 tests: quintic Hermite transition with a virtual-throat shift
+  and an explicit curvature ceiling that **raises rather than clamps**. Fixed endpoints raise
+  (H overshoot 11.244 deg at 0.0916/mm); a 15 mm shift gives zero overshoot, monotone radius and C2 at
+  both joins with max |kappa| 0.0288 (H) / 0.0195 (V) per mm. No dispatch, default or import change.
+- `118f84e1` B's outstanding evidence (S3 checker review, E-V2 spec, G1 star, G3 segment, CL-1/CL-3
+  segments, BO arm plan, build set, g3 config).
+- Queue file (untracked by design, `runs/` is gitignored): rev6c now has **30 jobs** - job 3 after the
+  gates is `e_v2_compact`, B's four verify solves on CL-1 leaders, which unblocks both A.9 checkpoints.
+
+## Candidate recovery inventory (read-only, `scratch/biradial_recovery_2026-12-12/`)
+
+- **Exact current brief and fitness, no re-score needed:** `a184d65832d5` (F 2.712, epw 6),
+  `08ab973b5fff` (F 2.865, epw 8), `9754c9605795` (F 4.454, epw 8). The first two are the strongest
+  existing compact/loft geometries with current-compatible evidence.
+- **Re-scorable from the stored response** (350-8000 Hz, same 18 mm/2 deg source, freestanding):
+  `22365b569be9`, `eb9cd62fbc3f`, `f33608ac93e6`, `bdfccef158d3`, `4140768780f0`, `6ea3cf894010`,
+  `c6f0d22ff2b0`, `aa8c16949362`, `83e9a487a1e1`.
+- **Not comparable:** `free_roll28` (5 bins, stops at 4 kHz), `free_roll18` (never solved),
+  `rf__rect_radial_wide_v7` (mesh only), FAV-002/004/005 (25.4 mm source vs the current 18 mm).
+- **Handoff corrections:** `hl__crowe_es_biradial_rr_v7` was run (`20261119T205913Z-screen-dc4693`, best
+  `83e9a487a1e1`, Hypex planes) - the old queue comment "never run" is stale. All three stopped designs
+  carry no sweep/gap/intersection parameter at all.
+- **Identity correction that affects our own evidence:** the brief sha16 `f289e93c4d5e76ea` used earlier
+  in this campaign is the **raw file sha256**; the canonical D-15 brief-content identity of the same
+  file is `d5f27c726b673de9`. Both are recorded in the inventory so they are never conflated again.
