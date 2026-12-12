@@ -37,6 +37,32 @@ Updated: 2026-12-11 20:16 ET. Owner protocol 2026-12-11 20:00 governs; it overri
   `science/STATUS_B.md` says S2 PASS (owner item 5).
 - **Queue 2 not prepared** until `science/STATUS_B.md` says PASS for S1, S2 and S3 (owner item 9).
 
+## Parity solves (owner item 2) — DONE 20:27 ET
+
+Both run from the main checkout, one at a time, `HORNLAB_GPU_LOCK=refuse`, queue paused and GPU lock free.
+
+| case | exit | wall s | half solve s | half mesh | full-rebuild sha | comparison |
+|---|---:|---:|---:|---|---|---|
+| `FAV-001__12in` (horn EPW 6, run `20261120T084006Z-screen-fc4e18`/`4140768780f0`) | 0 | 181.7 | 129.2 | 8245 nodes / 16129 tris, quadrants 14, symmetry yz | `cd0c0867ef594ee8` = stored → MATCH | **all_pass=False** |
+| `LEAD-500__12in` (horn EPW 8, run `20261210T081511Z-screen-cb8e6b`/`04d3561b8b20`) | 0 | 126.9 | 115.9 | 8017 nodes / 15685 tris, quadrants 14, symmetry yz | `2eb5f2e6f447183c` = stored → MATCH | **all_pass=False** |
+
+Measured error (summary JSON: `speaker/parity/{FAV-001__12in,LEAD-500__12in}.json`; stdout:
+`queue/parity/*.out`):
+
+- `FAV-001__12in`: on-axis 2.234–2.546 dB (worst at 2000/4000 Hz), RMS60 1.993–2.457 dB, beamwidth
+  1.29–26.13°.
+- `LEAD-500__12in`: on-axis 2.314–2.517 dB, RMS60 2.004–2.459 dB, beamwidth 1.03–16.10°.
+
+Both cases fail the S1 acceptance numbers (≤0.3 dB on-axis per driver, ≤0.5 dB RMS within ±60°,
+≤1.5° beamwidth) by roughly 5–8× on the level terms, with a *systematic* signature: the same
+~2.3–2.5 dB on-axis error and the same worst frequencies (2 kHz for tag 2, 4 kHz for tags 3–4) on
+both mesh policies. The full-model rebuild sha matched in both cases, so the stored reference and the
+half mesh are the same geometry — the disagreement is in the half-model solve or the comparison, not
+in the identity gate. Lane A records the numbers; diagnosis belongs to Lane S / Lane B.
+
+PAUSE removed at 20:27:31; queue resumed on `i1_12in_05fe12484ab9` (12th of 13 12-inch solves), so the
+13-solve set S needs for the kappa freeze completes after `a6b3`.
+
 ## Read at 20:20 ET — `speaker/STATUS_S.md` (2026-12-11 20:20)
 
 S is executing the owner delay decision: in-phase selection per fc (new score id), re-score of every stored
