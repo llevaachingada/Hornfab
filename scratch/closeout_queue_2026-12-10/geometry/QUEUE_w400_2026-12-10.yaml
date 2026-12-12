@@ -1,0 +1,83 @@
+# QUEUE SPEC ONLY -- NOT ACTIVE. 2026-12-10 close-out geometry queue (W400 family + V2A non-CD reference).
+# Do not launch without owner sign-off. Nothing here was started; this file is validated with
+#   .venv\Scripts\python.exe tools/run_campaign_night.py --night <this file> --dry-run
+# Budgets are the four CMA configs' own search budgets (v2p 160 per the 2026-12-10 code directive).
+# `watchdog: false` is set on the four exploration searches on purpose: the production default
+# no_gain/stall/pin/refusal stops are documented (docs/TOOLS.md) to cut exploration campaigns far
+# below their nominal budget. The five `run` jobs are not watched by the runner.
+# The four search jobs pin their config's resolved brief path through `brief:`; the five command
+# jobs rely on their config's own `brief_file` (same resolved paths, listed below).
+#
+# PAIR CLASSIFICATION (do not relabel in a report):
+#   * v2p_compact_w400_cma, crowe_x_compact_w400_cma, biradial_compact_portrait_w400_cma and
+#     crowe_v2a_compact_w400_cma are INDEPENDENT OPTIMIZATION ARMS: different generators, boxes,
+#     seeds and search identities. They are not a matched A/B design.
+#   * the four *_control command jobs are SEED_BASELINE single-design runs (budget: 1, bounds frozen).
+#     They are NOT matched A/B arms; compare "improvement over seed" only, never as a paired arm.
+#   * crowe_v2a_compact_w400_noncd_ref is a CROSS-BRIEF DIAGNOSTIC. Its brief is objective v7 non-CD;
+#     the eight W400 configs use the strict-CD v11 brief. They are different score identities: compare
+#     only common physical measurements (W/H/D, measured coverage, DI, loading), NEVER raw J.
+#
+# Resolved brief_file paths (exactly as each config resolves them):
+#   v2p / crowe_x / biradial / crowe_v2a / four controls:
+#     scratch/closeout_queue_2026-12-10/geometry/briefs/home_two_way_80x50_xo900_w400_v1.yaml
+#   crowe_v2a_compact_w400_noncd_ref:
+#     scratch/closeout_queue_2026-12-10/geometry/briefs/home_two_way_80x50_room700_noncd_ref.yaml
+night: closeout_w400_2026-12-10
+lane: gpu
+jobs:
+# --- seed_baseline single-design runs first (cheap neutral point; not matched A/B arms) --------
+- id: v2p_compact_w400_control
+  kind: command
+  env: {HORNLAB_GPU_LOCK: refuse}
+  argv: [.venv/Scripts/hornlab-search.exe, run, --config, scratch/closeout_queue_2026-12-10/geometry/configs/v2p_compact_w400_control.yaml, --mode, screen]
+- id: crowe_x_compact_w400_control
+  kind: command
+  env: {HORNLAB_GPU_LOCK: refuse}
+  argv: [.venv/Scripts/hornlab-search.exe, run, --config, scratch/closeout_queue_2026-12-10/geometry/configs/crowe_x_compact_w400_control.yaml, --mode, screen]
+- id: biradial_compact_portrait_w400_control
+  kind: command
+  env: {HORNLAB_GPU_LOCK: refuse}
+  argv: [.venv/Scripts/hornlab-search.exe, run, --config, scratch/closeout_queue_2026-12-10/geometry/configs/biradial_compact_portrait_w400_control.yaml, --mode, screen]
+- id: crowe_v2a_compact_w400_control
+  kind: command
+  env: {HORNLAB_GPU_LOCK: refuse}
+  argv: [.venv/Scripts/hornlab-search.exe, run, --config, scratch/closeout_queue_2026-12-10/geometry/configs/crowe_v2a_compact_w400_control.yaml, --mode, screen]
+# --- cross-brief diagnostic (objective v7 non-CD; never rank its J against the W400 brief) ----
+- id: crowe_v2a_compact_w400_noncd_ref
+  kind: command
+  env: {HORNLAB_GPU_LOCK: refuse}
+  argv: [.venv/Scripts/hornlab-search.exe, run, --config, scratch/closeout_queue_2026-12-10/geometry/configs/crowe_v2a_compact_w400_noncd_ref.yaml, --mode, screen]
+# --- independent optimization arms (not a matched A/B design) ---------------------------------
+- id: v2p_compact_w400_cma
+  kind: search
+  mode: screen
+  budget: 160
+  watchdog: false
+  config: scratch/closeout_queue_2026-12-10/geometry/configs/v2p_compact_w400_cma.yaml
+  brief: scratch/closeout_queue_2026-12-10/geometry/briefs/home_two_way_80x50_xo900_w400_v1.yaml
+  env: {HORNLAB_GPU_LOCK: refuse}
+- id: crowe_x_compact_w400_cma
+  kind: search
+  mode: screen
+  budget: 100
+  watchdog: false
+  config: scratch/closeout_queue_2026-12-10/geometry/configs/crowe_x_compact_w400_cma.yaml
+  brief: scratch/closeout_queue_2026-12-10/geometry/briefs/home_two_way_80x50_xo900_w400_v1.yaml
+  env: {HORNLAB_GPU_LOCK: refuse}
+- id: biradial_compact_portrait_w400_cma
+  kind: search
+  mode: screen
+  budget: 100
+  watchdog: false
+  config: scratch/closeout_queue_2026-12-10/geometry/configs/biradial_compact_portrait_w400_cma.yaml
+  brief: scratch/closeout_queue_2026-12-10/geometry/briefs/home_two_way_80x50_xo900_w400_v1.yaml
+  env: {HORNLAB_GPU_LOCK: refuse}
+- id: crowe_v2a_compact_w400_cma
+  kind: search
+  mode: screen
+  budget: 100
+  watchdog: false
+  config: scratch/closeout_queue_2026-12-10/geometry/configs/crowe_v2a_compact_w400_cma.yaml
+  brief: scratch/closeout_queue_2026-12-10/geometry/briefs/home_two_way_80x50_xo900_w400_v1.yaml
+  env: {HORNLAB_GPU_LOCK: refuse}

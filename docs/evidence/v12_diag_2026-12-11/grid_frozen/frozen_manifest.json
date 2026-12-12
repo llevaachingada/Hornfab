@@ -1,0 +1,106 @@
+{
+  "schema": "v12_frozen_manifest.v1",
+  "source_manifest": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\v12_diag_2026-12-11\\grid_sensitivity.json",
+  "frozen_utc": "2026-12-11T08:53:39Z",
+  "source_runs": [
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013215Z-screen-07c25c",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013344Z-screen-8a646a",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013521Z-screen-31309e",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013703Z-screen-65dd69",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013856Z-screen-e2a689",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014048Z-screen-d921a8",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014213Z-screen-b75ba6",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014352Z-screen-2709d2",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014532Z-screen-d67d15",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014717Z-screen-23be51",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014902Z-screen-5e0490",
+    "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T015045Z-screen-5467b1"
+  ],
+  "expected_count": 12,
+  "responses": [
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013215Z-screen-07c25c\\designs\\4aeb12ac3967\\response.npz",
+      "sha256": "da0c47d9dfd8261e7310c9d02ce1930ab8ab5d05b287b450747cd3204b319ebd",
+      "run_label": "neck_01",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013215Z-screen-07c25c",
+      "design_hash": "4aeb12ac3967"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013344Z-screen-8a646a\\designs\\dd4dcdfd507e\\response.npz",
+      "sha256": "1b38915747ac090a04a7500b1bc3599058ecc52490c63c9316e76c89213d35bc",
+      "run_label": "neck_02",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013344Z-screen-8a646a",
+      "design_hash": "dd4dcdfd507e"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013521Z-screen-31309e\\designs\\ef7bced7d883\\response.npz",
+      "sha256": "7757c4f3148ca12fb386c41d49a1e63cf191edc43bb42bdf41a7dadd1e2089e5",
+      "run_label": "neck_03",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013521Z-screen-31309e",
+      "design_hash": "ef7bced7d883"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013703Z-screen-65dd69\\designs\\95bcb68425e2\\response.npz",
+      "sha256": "7c1af03d41289ade2627cc89aa4c7748c98c798bf76213d6fdcaad5844c4311c",
+      "run_label": "neck_04",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013703Z-screen-65dd69",
+      "design_hash": "95bcb68425e2"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013856Z-screen-e2a689\\designs\\491e31b2f9b2\\response.npz",
+      "sha256": "e2981991279567558f3570d75d57c7e5b97f722d6242f6aae9a98e8b03fa92ab",
+      "run_label": "neck_05",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T013856Z-screen-e2a689",
+      "design_hash": "491e31b2f9b2"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014048Z-screen-d921a8\\designs\\7aa1ffb55a07\\response.npz",
+      "sha256": "270016e6c8daef7e05569761b1e1e58c6831906336da3825f3b7075f0ffbbfb1",
+      "run_label": "neck_06",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014048Z-screen-d921a8",
+      "design_hash": "7aa1ffb55a07"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014213Z-screen-b75ba6\\designs\\81a44acc02dd\\response.npz",
+      "sha256": "c77228c0ee3ab854009d8aea4b625098367b07299dedf5d47bb205f9e8cb7957",
+      "run_label": "neck_07",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014213Z-screen-b75ba6",
+      "design_hash": "81a44acc02dd"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014352Z-screen-2709d2\\designs\\17c48dc2e794\\response.npz",
+      "sha256": "eabc867947c5322c3ef28fed782b3c2c6e9fbd29d0eeca4e8e9fd6ee8b992314",
+      "run_label": "neck_08",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014352Z-screen-2709d2",
+      "design_hash": "17c48dc2e794"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014532Z-screen-d67d15\\designs\\987f53c6e9e8\\response.npz",
+      "sha256": "c552e14546125ddeb5c5f297749036bd65c9356be11b096461faa60192550199",
+      "run_label": "neck_09",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014532Z-screen-d67d15",
+      "design_hash": "987f53c6e9e8"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014717Z-screen-23be51\\designs\\2870baf962da\\response.npz",
+      "sha256": "b0d2939365418d7d23d3808877013f45dc7160e33c32289590eaa6a8b2c70781",
+      "run_label": "neck_10",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014717Z-screen-23be51",
+      "design_hash": "2870baf962da"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014902Z-screen-5e0490\\designs\\b1a2c5d0e204\\response.npz",
+      "sha256": "e023002114f367494cb9fcc662e4bf2ccdeaac9e2da58e9599e663d5c1cd7e0a",
+      "run_label": "neck_11",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T014902Z-screen-5e0490",
+      "design_hash": "b1a2c5d0e204"
+    },
+    {
+      "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T015045Z-screen-5467b1\\designs\\3f98f93672b6\\response.npz",
+      "sha256": "dfa3027479272bcc89f04e792dacd5b3e9500a9d6dfd32c5da9f97bb8f5aff0f",
+      "run_label": "neck_12",
+      "run_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261211T015045Z-screen-5467b1",
+      "design_hash": "3f98f93672b6"
+    }
+  ]
+}

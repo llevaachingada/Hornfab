@@ -1,0 +1,68 @@
+# Patent biradial compact landscape W400 single-design seed baseline (zero free dimensions, budget=1).
+# Same seed geometry as biradial_compact_portrait_w400_cma; all bounds frozen at the seed values.
+# The seed is landscape (364 W x 310 H); the file name retains the historical "portrait" label.
+# Run with `hornlab-search run --config <this file> --mode screen`; never `search`.
+# This is an improvement-over-seed reference, not a bound-attribution arm.
+name: biradial_compact_landscape_w400_control
+family: FREEFORM
+description: 'Keele biradial US4308932A compact landscape W400 single-design seed baseline; seed 364 W x 310 H; zero free dimensions; budget 1; file name retains historical portrait label; run with hornlab-search run --config <yaml> --mode screen, never search; improvement-over-seed reference, not a bound-attribution arm.'
+brief_file: ../briefs/home_two_way_80x50_xo900_w400_v1.yaml
+generator:
+  name: typology
+  profile_h: {type: biradial}
+  profile_v: {type: biradial}
+  n_anchors: 16
+  max_wall_deg: 80.0
+  mouth: superellipse
+  seed_policy: explicit
+seed_params:
+  L_mm: 175.0
+  h_a_deg: 35.0
+  v_a_deg: 22.0
+  h_rm_mm: 182.0
+  v_rm_mm: 155.0
+  h_n: 5.0
+  v_n: 5.0
+  h_throat_blend_mm: 25.0
+  v_throat_blend_mm: 25.0
+  mouth_exponent: 3.0
+bounds:
+  L_mm: {lo: 175.0, hi: 175.0, search: false}
+  h_a_deg: {lo: 35.0, hi: 35.0, search: false}
+  v_a_deg: {lo: 22.0, hi: 22.0, search: false}
+  h_rm_mm: {lo: 182.0, hi: 182.0, search: false}
+  v_rm_mm: {lo: 155.0, hi: 155.0, search: false}
+  h_n: {lo: 5.0, hi: 5.0, search: false}
+  v_n: {lo: 5.0, hi: 5.0, search: false}
+  h_throat_blend_mm: {lo: 25.0, hi: 25.0, search: false}
+  v_throat_blend_mm: {lo: 25.0, hi: 25.0, search: false}
+  mouth_exponent: {lo: 3.0, hi: 3.0, search: false}
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.0001
+  seed: 121012
+  budget: 1
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  budget_counts: valid
+  max_attempts: 5
+  error_policy: retry_same_then_stop

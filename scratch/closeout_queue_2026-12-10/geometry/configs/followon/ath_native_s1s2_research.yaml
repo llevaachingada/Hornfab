@@ -1,0 +1,177 @@
+# RESEARCH-ONLY native ATH OSSE throat-stretch arm (geometry specialist follow-on, 2026-12-10).
+# Base: examples/typologies/campaign_2026-10-26_v4/native__ath_core_v4.yaml (family: OSSE).
+# Seed: the v4 seed_params are unchanged. Legacy seed: r0 25.4, a0 1.2, L 260, a 24.2,
+#   n 6.75, s 0.715, q 0.996, k 1.0, exponent 2.0, aspect_ratio 1.0, s1 1.14, s2 0.025,
+#   morph_target 1, morph 397 x 397 mm, corner 16.5, exponent 4, rate 3, fixed 0,
+#   allow_shrinkage 1.
+# Brief: examples/briefs/campaign_2026-10-26_v4/native_ath_core_2in_v4.yaml (unchanged:
+#   50 x 50 target, band 300-8000 Hz, objective v4). The top-level target/weights/objective
+#   blocks below are copied verbatim from the v4 twin; load_config replaces the target with
+#   the brief_file target, so the resolved scoring is the legacy v4 brief, not the inline copy.
+# Mesh/solve: v4 fidelity unchanged: 2.0 m, 512 screen / 1024 verify balloon, 73 angles,
+#   epw 6, cap 12000, cuda_fused true.
+# SEARCHES ONLY the throat-stretch pair:
+#   s1 [1.0, 1.3] and s2 [0.015, 0.035] (historical CORE box), both search: true.
+#   Every other knob is pinned at the v4 seed (lo = hi = seed, search: false).
+# Mesher semantics (hornlab_search/design/params/knobs_native.py:209-236 and
+#   hornlab_mesher/throat_stretch.py:15-52, 103-132):
+#   x_stretched = x + s1 * degrees(atan(s2 * x)); s1 is mm/deg, s2 is 1/mm; the pair is
+#   active only when BOTH are nonzero (one zero leaves the axial map untouched).
+#   A nonzero slot_length_mm is refused with OSSE throat stretch; slot_length_mm is ABSENT
+#   here, which means the mesher default 0. throat_ext_length_mm / throat_ext_angle_deg are
+#   also absent = 0. No rotation is present.
+# RESEARCH-ONLY label: native OSSE has ONE wall angle a_deg (plus the fixed morph), so it
+#   cannot hold independent 80 deg H / 50 deg V plane angles. This arm studies the s1/s2
+#   throat-stretch mechanism under the prior ATH 50/50 brief; it is not a Home candidate.
+#   Its J (objective v4, legacy 300-8000 Hz brief, 2 m / 512 balloon) is NOT comparable with
+#   the 10 m W400 Home arms (objective v11, 80 x 50, 4096 balloon, strict constancy).
+# Budget 100 valid, max_attempts 250, sigma0 0.15 (v4 precedent; the same normalized step on
+#   the s1/s2 axes as the v4 arm, now with only those two axes free), distinct seed 121014.
+name: ath_native_s1s2_research
+family: OSSE
+brief_file: examples/briefs/campaign_2026-10-26_v4/native_ath_core_2in_v4.yaml
+seed_params:
+  r0_mm: 25.4
+  a0_deg: 1.2
+  L_mm: 260.0
+  a_deg: 24.2
+  n: 6.75
+  s: 0.715
+  q: 0.996
+  k: 1.0
+  exponent: 2.0
+  aspect_ratio: 1.0
+  s1: 1.14
+  s2: 0.025
+  morph_target: 1
+  morph_width_mm: 397.0
+  morph_height_mm: 397.0
+  morph_corner_mm: 16.5
+  morph_exponent: 4.0
+  morph_rate: 3.0
+  morph_fixed: 0.0
+  morph_allow_shrinkage: 1
+bounds:
+  r0_mm:
+    lo: 25.4
+    hi: 25.4
+    search: false
+  a0_deg:
+    lo: 1.2
+    hi: 1.2
+    search: false
+  L_mm:
+    lo: 260.0
+    hi: 260.0
+    search: false
+  a_deg:
+    lo: 24.2
+    hi: 24.2
+    search: false
+  n:
+    lo: 6.75
+    hi: 6.75
+    search: false
+  s:
+    lo: 0.715
+    hi: 0.715
+    search: false
+  q:
+    lo: 0.996
+    hi: 0.996
+    search: false
+  k:
+    lo: 1.0
+    hi: 1.0
+    search: false
+  exponent:
+    lo: 2.0
+    hi: 2.0
+    search: false
+  aspect_ratio:
+    lo: 1.0
+    hi: 1.0
+    search: false
+  s1:
+    lo: 1.0
+    hi: 1.3
+    search: true
+  s2:
+    lo: 0.015
+    hi: 0.035
+    search: true
+  morph_target:
+    lo: 1
+    hi: 1
+    search: false
+  morph_width_mm:
+    lo: 397.0
+    hi: 397.0
+    search: false
+  morph_height_mm:
+    lo: 397.0
+    hi: 397.0
+    search: false
+  morph_corner_mm:
+    lo: 16.5
+    hi: 16.5
+    search: false
+  morph_exponent:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  morph_rate:
+    lo: 3.0
+    hi: 3.0
+    search: false
+  morph_fixed:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  morph_allow_shrinkage:
+    lo: 1
+    hi: 1
+    search: false
+target:
+  coverage_h_deg: 50.0
+  coverage_v_deg: 50.0
+  band_lo_hz: 500.0
+  band_hi_hz: 5500.0
+  di_target_db: null
+  di_slope_target: 0.0
+  z_min: 0.0
+weights:
+  cov: 1.0
+  rip: 1.0
+  di: 0.3
+  dislope: 0.5
+  flat: 0.5
+  load: 0.0
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 12000
+  dof_cap_verify: 12000
+  dof_cap_final: 12000
+  dof_per_triangle: 0.51
+solve:
+  backend: beat_cuda
+  distance_m: 2.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.15
+  seed: 121014
+  budget: 100
+  budget_counts: valid
+  max_attempts: 250
+  popsize: null
+  tolfun: 0.001
+  infeasible_penalty: graded
+description: RESEARCH-ONLY native ATH OSSE s1/s2 throat-stretch study on the unchanged v4 CORE seed and legacy 50x50 300-8000 Hz brief; s1[1.0,1.3], s2[0.015,0.035], all other knobs pinned; NOT comparable with the 10 m W400 Home arms.

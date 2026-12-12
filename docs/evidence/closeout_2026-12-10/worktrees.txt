@@ -1,0 +1,51 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261210190724
+Username: HAL\hunte
+RunAs User: HAL\hunte
+Configuration Name: 
+Machine: HAL (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -NoLogo -NoProfile -NonInteractive -Command cd C:/Users/hunte/Hrns/hornlab-search
+Start-Transcript -Path docs\evidence\closeout_2026-12-10\worktrees.txt -Force | Out-Null
+foreach ($w in "C:/Users/hunte/Hrns/hornfab-build-lane","C:/Users/hunte/Hrns/hornfab-cleanup","C:/Users/hunte/Hrns/hornfab-explorer","C:/Users/hunte/Hrns/hornlab-search/.claude/worktrees/hungry-sinoussi-4bc609") { "== $w"; git -C $w status --porcelain; git -C $w clean -nd; git -C $w log --oneline -1; git branch -a --contains (git -C $w rev-parse HEAD) | Select-String "main" }
+Stop-Transcript | Out-Null
+Process ID: 19440
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== C:/Users/hunte/Hrns/hornfab-build-lane
+
+
+
+
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+== C:/Users/hunte/Hrns/hornfab-cleanup
+
+
+
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+== C:/Users/hunte/Hrns/hornfab-explorer
+
+
+
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+== C:/Users/hunte/Hrns/hornlab-search/.claude/worktrees/hungry-sinoussi-4bc609
+
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261210190725
+**********************

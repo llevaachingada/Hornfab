@@ -1026,6 +1026,8 @@ def _verify_body(args, argv, d) -> int:
             "verify_of": {"run": str(run_dir.resolve()), "top": len(top),
                           "brief": str(brief) if brief else None, "backend": cfg.solve.backend},
             "status": "running", "started_utc": rundir.utc_now(), "dataset_dir": str(store.root)})
+        # D-11 (2026-12-10): the sidecar, never a run.json key.
+        rundir.write_run_provenance(vdir, cfg, event="verify")
     worker.warm(backend)
     ctx = make_context(cfg, store, cache_dir=d["cache"], trace_fraction=args.trace_fraction,
                        ndjson=vdir / "search.ndjson")

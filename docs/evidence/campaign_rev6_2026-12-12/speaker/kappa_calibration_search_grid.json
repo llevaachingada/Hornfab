@@ -1,0 +1,135 @@
+{
+ "kappa": 0.49933954412631865,
+ "old_full_grid": {
+  "case_list_sha16": "da386a738ae2ff22",
+  "iqr_l_spk": 0.08449175510432294,
+  "kappa": 0.28099136850555656
+ },
+ "record": {
+  "calibration_cases": [
+   "0523bad3409d__12in",
+   "4086770a3c43__12in",
+   "5f97d52b0b2d__12in",
+   "7b8c0a55d1f3__12in",
+   "8cebebf89fe7__12in",
+   "HOME-B__12in",
+   "LEAD-420__12in",
+   "LEAD-500__12in",
+   "W1-2__12in",
+   "W1-3__12in",
+   "c0c68e441525__12in",
+   "d18619ed243c__12in",
+   "ffef21b39989__12in"
+  ],
+  "case_list_sha16": "da386a738ae2ff22",
+  "cohort": "Home brief, 12-inch box, horn EPW 8, centred pose, W1 measured and inside the gate",
+  "evidence": "docs/evidence/campaign_rev6_2026-12-12/speaker/{grid_choice.json,cases_v2/*.json}",
+  "fitness_id": "home_w1_v1",
+  "formula": "kappa = 0.5 * IQR(L_spk) / IQR(F), both on the SEARCH grid",
+  "frozen_utc_rev6_v2_search_grid": "2026-12-12",
+  "grid_id": "see grid_choice.json",
+  "grid_samples_emulated": 29,
+  "iqr_f": 0.15034581943511216,
+  "iqr_l_spk": 0.15014722587605345,
+  "iqr_l_spk_full_grid": 0.08449175510432294,
+  "kappa_leave_one_out_max": 0.6661451006882168,
+  "kappa_leave_one_out_min": 0.38270358848781555,
+  "n_cases": 13,
+  "note": "Fitted on the grid the optimiser optimises, because L_spk in speaker_v1 is the search-grid L_spk. Fitting on full-grid L_spk would leave F at 0.28 of L_spk's spread instead of 0.5. Search-grid L_spk is emulated from stored fields; see the module docstring for the one-sample edge approximation.",
+  "score_id": "speaker_l_spk_v2"
+ },
+ "record_sha16": "d87015df86b7ed69",
+ "rows": [
+  {
+   "case": "0523bad3409d__12in",
+   "f": 0.7571390522336356,
+   "l_spk_full": 3.1652077016287232,
+   "l_spk_search_grid": 3.0887751126322094,
+   "residual": -0.012787495900363322
+  },
+  {
+   "case": "4086770a3c43__12in",
+   "f": 0.6288988680390233,
+   "l_spk_full": 2.927570264061342,
+   "l_spk_search_grid": 2.8759057346387964,
+   "residual": 0.011980563673605005
+  },
+  {
+   "case": "5f97d52b0b2d__12in",
+   "f": 0.6307800289409755,
+   "l_spk_full": 2.8502557677138047,
+   "l_spk_search_grid": 2.7907609188491267,
+   "residual": 0.0041502442314724775
+  },
+  {
+   "case": "7b8c0a55d1f3__12in",
+   "f": 0.6372195444700733,
+   "l_spk_full": 2.923068602029052,
+   "l_spk_search_grid": 2.8618158838120293,
+   "residual": 0.00239237487912769
+  },
+  {
+   "case": "8cebebf89fe7__12in",
+   "f": 0.7755540395222609,
+   "l_spk_full": 2.926819684875208,
+   "l_spk_search_grid": 2.9024379426660496,
+   "residual": 0.039263350886991955
+  },
+  {
+   "case": "HOME-B__12in",
+   "f": 0.9004969960131584,
+   "l_spk_full": 2.9043224088843926,
+   "l_spk_search_grid": 2.8598292375599232,
+   "residual": 0.019151921771681124
+  },
+  {
+   "case": "LEAD-420__12in",
+   "f": 0.8539431608241871,
+   "l_spk_full": 2.893080688732395,
+   "l_spk_search_grid": 2.796087202476905,
+   "residual": -0.03334839315933946
+  },
+  {
+   "case": "LEAD-500__12in",
+   "f": 0.6848509653375331,
+   "l_spk_full": 2.9954251929545634,
+   "l_spk_search_grid": 2.928368764388531,
+   "residual": -0.0034113354698819265
+  },
+  {
+   "case": "W1-2__12in",
+   "f": 0.7165904970289034,
+   "l_spk_full": 2.843078508957019,
+   "l_spk_search_grid": 2.752290716789996,
+   "residual": -0.0271426990708723
+  },
+  {
+   "case": "W1-3__12in",
+   "f": 0.7637651418290747,
+   "l_spk_full": 2.9936899904721934,
+   "l_spk_search_grid": 2.982982968973735,
+   "residual": 0.05293807159769193
+  },
+  {
+   "case": "c0c68e441525__12in",
+   "f": 0.8351967847726453,
+   "l_spk_full": 2.8167397028376957,
+   "l_spk_search_grid": 2.7452966582672014,
+   "residual": -0.007797951474343812
+  },
+  {
+   "case": "d18619ed243c__12in",
+   "f": 0.7773610020689758,
+   "l_spk_full": 2.768987333076394,
+   "l_spk_search_grid": 2.702949865101116,
+   "residual": -0.00239237487912769
+  },
+  {
+   "case": "ffef21b39989__12in",
+   "f": 1.468691042371064,
+   "l_spk_full": 2.730194822027898,
+   "l_spk_search_grid": 2.6607137360672173,
+   "residual": -0.005835992864530404
+  }
+ ]
+}

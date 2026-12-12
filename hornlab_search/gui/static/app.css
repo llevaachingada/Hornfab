@@ -1489,6 +1489,32 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select { min-hei
 .study-obs-chip { display:inline-block; margin-left:8px; padding:0 8px; border:1px solid var(--rule); border-radius:999px; font-size:0.72rem; line-height:1.7; white-space:nowrap; vertical-align:1px; }
 .study-obs-measured { color:var(--accent); border-color:var(--accent); }
 .study-obs-notlaunched, .study-obs-unknown { color:var(--muted); }
+/* Stage 1 monitor list: fixed columns keep status/worker evidence visible instead of letting
+   long study names push every useful column off-screen. */
+.study-monitor-table { width:100%; }
+.study-monitor-table th { white-space:normal; }
+.study-monitor-table th, .study-monitor-table td { vertical-align:top; overflow-wrap:anywhere; }
+.study-monitor-table .study-name { display:block; max-width:28ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.study-monitor-table .study-root-line { display:block; max-width:28ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:0.72rem; }
+.study-monitor-table .study-task { display:block; max-width:16ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.study-monitor-table td:nth-child(3) { max-width:24ch; }
+.study-status-detail { display:block; max-width:24ch; overflow-wrap:anywhere; font-size:0.74rem; }
+.study-calls-detail, .study-activity-detail { display:block; font-size:0.72rem; }
+.study-raw { margin-top:2px; font-size:0.72rem; }
+.study-raw summary { color:var(--label); cursor:pointer; }
+.study-legacy-form { display:grid; gap:10px; max-width:760px; }
+.study-legacy-form > label { display:grid; gap:4px; }
+.study-legacy-form fieldset { display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); }
+.study-legacy-form fieldset label { display:grid; gap:4px; }
+@media (max-width: 760px) {
+  .study-monitor-table thead { display:none; }
+  .study-monitor-table, .study-monitor-table tbody, .study-monitor-table tr, .study-monitor-table td { display:block; width:100%; }
+  .study-monitor-table tr { border-bottom:1px solid var(--rule); padding:8px 0; }
+  .study-monitor-table td { border:0; padding:2px 0; }
+  .study-monitor-table td::before { content:attr(data-label) ": "; color:var(--label); font-size:0.74rem; }
+  .study-monitor-table td:first-child::before { content:""; }
+  .study-monitor-table .study-name a, .study-monitor-table .study-root-line, .study-monitor-table .study-task { white-space:normal; }
+}
 .res-identity { font-size:0.72rem; letter-spacing:0.04em; color:var(--muted); margin:2px 0 4px; text-transform:uppercase; overflow-wrap:anywhere; }
 
 /* -- Horn + woofer pages (hw.js, P1) ------------------------------

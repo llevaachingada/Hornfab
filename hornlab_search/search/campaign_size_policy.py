@@ -13,14 +13,34 @@ CORRIDOR_OVERRIDE = "HORNLAB_OWNER_ALLOWS_WANDERING_BEAM"
 
 
 def describe(cfg):
+    """Resolved size-policy identity plus the brief identities, kept separate.
+
+    ``admission_id`` covers only the size admission policy (envelope + soft penalty).
+    ``resolved_brief_sha256`` is the legacy path-inclusive diagnostic and must not be used as a
+    content identity. ``brief_content_hash`` (Phase 3.2 / D-15) is the location-independent
+    identity of the fully resolved brief; ``brief_source_*`` records where it was read.
+    """
     brief = cfg.brief or {}
     policy = envelope_policy(brief)
     soft = soft_penalty_block(brief)
     payload = {"envelope": policy.as_dict(), "soft_penalty": soft}
     digest = hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    from ..objective.replay import (BRIEF_CONTENT_SCHEMA, brief_content_hash,
+                                    brief_source_provenance)
+    source = brief_source_provenance(brief)
     return {**payload, "admission_id": digest, "brief_name": brief.get("name"),
             "objective_version": cfg.objective_version,
-            "resolved_brief_sha256": hashlib.sha256(json.dumps(brief, sort_keys=True, default=str).encode()).hexdigest()}
+            # LEGACY, path-inclusive diagnostic (kept for existing evidence readers). It hashes the
+            # brief dict including its loader "path"; do not use it as a content identity.
+            "resolved_brief_sha256": hashlib.sha256(
+                json.dumps(brief, sort_keys=True, default=str).encode()).hexdigest(),
+            "resolved_brief_sha256_schema": "legacy-path-inclusive-v1",
+            # Corrections (Phase 3.2 / D-15), additive and location-independent.
+            "brief_content_hash": brief_content_hash(brief),
+            "brief_content_hash_schema": BRIEF_CONTENT_SCHEMA,
+            "brief_source_path": source.get("path"),
+            "brief_source_sha256": source.get("sha256"),
+            "brief_source_reason": source.get("reason")}
 
 
 def require_new_campaign(cfg, *, exception=None, optimizer=None):

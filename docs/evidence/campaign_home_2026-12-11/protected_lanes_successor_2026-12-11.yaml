@@ -1,0 +1,14 @@
+# Scoped protected lanes for the Home campaign successor only.
+#
+# Owner clarification 2026-12-11, doc 12 ACTIVE reduced campaign repair item 1
+# (docs/plan/closeout_2026-12-10/12_WATCHDOG_AND_SEARCH_EVIDENCE_2026-12-11.md).
+# These four narrow CMA configs deliberately cap width and need a fixed-budget comparison; a
+# J-based watchdog verdict (bound-pinned / no-gain / stalled) is ADVISORY for them, never a kill.
+# Refusal storms, timeouts, solver/resource guards and every other hard limit still stop the job.
+# The default examples/protected_lanes.yaml is unchanged and no other lane is covered.
+status: scoped-successor-2026-12-11
+lanes:
+  - {lane: n420_d5f6_fit, evidence: "D-24; doc 12 ACTIVE item 1"}
+  - {lane: n420_d5f6_v11, evidence: "D-24; doc 12 ACTIVE item 1 (matched v11 control)"}
+  - {lane: n400_748a_fit, evidence: "D-24; doc 12 ACTIVE item 1"}
+  - {lane: n420_2964_fit, evidence: "D-24; doc 12 ACTIVE item 1 (interrupted arm)"}

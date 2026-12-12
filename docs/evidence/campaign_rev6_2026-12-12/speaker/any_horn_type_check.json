@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "closed_except_on_plane": true,
+   "declared_generator_type": "",
+   "design_hash": "fbb195faa5db",
+   "family": "FREEFORM",
+   "fields_written": false,
+   "free_edge_max_abs_x": 0.0,
+   "free_edges": 361,
+   "half_mesh_sha256": "d983860d912416f5abce1faf9e8766cba318b0846014da196d09bb6f3b4367e4",
+   "horn_type": "fav008_roll_v2",
+   "min_x": 0.0,
+   "non_manifold_edges": 0,
+   "points": 8186,
+   "quadrants": "14",
+   "run": "20261203T023110Z-screen-a1df06",
+   "symmetry_plane": "yz",
+   "tags": {
+    "1": 15214,
+    "2": 38,
+    "3": 557,
+    "4": 198
+   },
+   "triangles": 16007,
+   "unknowns_half": 8186
+  },
+  {
+   "closed_except_on_plane": true,
+   "declared_generator_type": "",
+   "design_hash": "f1a8dc5f6762",
+   "family": "FREEFORM",
+   "fields_written": false,
+   "free_edge_max_abs_x": 0.0,
+   "free_edges": 367,
+   "half_mesh_sha256": "451c4f01a0efb968d5b56ee8e1fb924b1ce80984c31ddd39790bf91ffd967985",
+   "horn_type": "osse_rollback",
+   "min_x": 0.0,
+   "non_manifold_edges": 0,
+   "points": 9522,
+   "quadrants": "14",
+   "run": "20261028T150022Z-screen-c19113",
+   "symmetry_plane": "yz",
+   "tags": {
+    "1": 17882,
+    "2": 36,
+    "3": 557,
+    "4": 198
+   },
+   "triangles": 18673,
+   "unknowns_half": 9522
+  }
+ ]
+}

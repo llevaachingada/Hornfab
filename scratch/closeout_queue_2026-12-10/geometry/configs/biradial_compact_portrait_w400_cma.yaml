@@ -1,0 +1,75 @@
+# Patent biradial (US4308932A) compact landscape sub-400 CMA config (geometry specialist 2026-12-10).
+# Source: examples/typologies/home_landscape_2026-11-15/hl__biradial_es_style_v7.yaml (structure basis)
+# Coupling constraint: c = (rm - r0 - tan(a)*L) / L^n >= 0 requires rm >= r0 + tan(a)*L.
+# r0=18 mm; at a_H=38 deg, L=200 mm: needed h_rm >= 18 + tan(38)*200 = 174.3 mm → h_rm_lo=175 ✓.
+# At a_H=38, L=140: needed h_rm >= 18 + tan(38)*140 = 127 mm → h_rm_lo=175 comfortably satisfied ✓.
+# V plane: at a_V=28, L=200: needed v_rm >= 18 + tan(28)*200 = 124 mm → v_rm_lo=130 ✓.
+# h_rm [175,190] → outer W ≈ 2*190 = 380 mm at the analytic maximum (sub-400 ✓).
+# The seed mouth is landscape (364 W > 310 H); the file name retains the historical "portrait" label.
+# Bounds are unchanged; extreme corners (h_rm lo 175, v_rm hi 180) are not guaranteed landscape.
+# 8 active knobs: L_mm, h_a_deg, h_rm_mm, v_a_deg, v_rm_mm, h_n, v_n, mouth_exponent.
+# throat_blend=25 mm fixed (keeps round coupling plane per v7 fix).
+# Hard family limits: n in [2,8]; a in (0,89) deg; rm > r0=18 mm > 0; c >= 0 (couples rm/a/L).
+name: biradial_compact_landscape_w400_cma
+family: FREEFORM
+description: 'Keele biradial US4308932A compact landscape sub-400 mm CMA; seed 364 W x 310 H; file name retains historical portrait label; L140-200, h_a30-38, h_rm175-190, v_a18-28, v_rm130-180, n3-7, exponent2.2-5; c>=0 coupled.'
+brief_file: ../briefs/home_two_way_80x50_xo900_w400_v1.yaml
+generator:
+  name: typology
+  profile_h: {type: biradial}
+  profile_v: {type: biradial}
+  n_anchors: 16
+  max_wall_deg: 80.0
+  mouth: superellipse
+  seed_policy: explicit
+seed_params:
+  L_mm: 175.0
+  h_a_deg: 35.0
+  v_a_deg: 22.0
+  h_rm_mm: 182.0
+  v_rm_mm: 155.0
+  h_n: 5.0
+  v_n: 5.0
+  h_throat_blend_mm: 25.0
+  v_throat_blend_mm: 25.0
+  mouth_exponent: 3.0
+bounds:
+  L_mm: {lo: 140.0, hi: 200.0}
+  h_a_deg: {lo: 30.0, hi: 38.0}
+  v_a_deg: {lo: 18.0, hi: 28.0}
+  h_rm_mm: {lo: 175.0, hi: 190.0}
+  v_rm_mm: {lo: 130.0, hi: 180.0}
+  h_n: {lo: 3.0, hi: 7.0}
+  v_n: {lo: 3.0, hi: 7.0}
+  h_throat_blend_mm: {lo: 25.0, hi: 25.0, search: false}
+  v_throat_blend_mm: {lo: 25.0, hi: 25.0, search: false}
+  mouth_exponent: {lo: 2.2, hi: 5.0}
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.15
+  seed: 121012
+  budget: 100
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  budget_counts: valid
+  max_attempts: 300
+  error_policy: retry_same_then_stop

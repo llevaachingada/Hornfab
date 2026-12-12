@@ -101,6 +101,13 @@ Everything else is a report computed from the config and history, never a fixed 
 - Record the predicted best-at and first-improvement eval before launching; compare at readout.
 - No treatment without a control in the same lane, same seed, same budget, same objective
   version and brief.
+- A `budget: 1`, zero-free-dimension control is a **seed baseline**, not a matched optimization
+  arm. Evaluate it with `hornlab-search run --config <yaml> --mode screen` (night `kind: command`),
+  never `search`: production refuses `x0=[]`. `--ab` against it must warn, and that warning is true.
+- A/B claims require controlled scientific identity (same generator implementation, resolved brief
+  content, physical source/mounting, mesh/solve fidelity) and **equivalent evaluation budgets**. A
+  different brief, family, fidelity or budget is a benchmark/diagnostic, never an A/B.
+- Preflight success is not acoustic verification and not queue authorization.
 - State the expected refusal fraction and how it was measured (box sample or prior run).
 - Put the owner's priority first; a cutoff must never leave a treatment without its control.
 - Add `search.warm_start` when the seed came from a prior run of the same family:

@@ -1,0 +1,63 @@
+[hornlab-mesher] outer wall clearance wants 0.817 mm on 8 of 95 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 2.268 mm on 3 of 97 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 1.942 mm on 5 of 97 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 0.440 mm on 10 of 94 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 0.790 mm on 11 of 95 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 0.496 mm on 10 of 97 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 2.393 mm on 2 of 97 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 2.032 mm on 4 of 97 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 0.690 mm on 9 of 93 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 0.596 mm on 10 of 94 rings, finer than the 2.680 mm this build requests anywhere; holding at 2.680 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+| config | ok | dofs / cap | mouth W x H mm | depth mm | envelope | driver coupling | note |
+|---|---|---|---|---|---|---|---|
+
+
+| n400_748a_fit | yes | 4529 / 24000 | 400 x 343 | 289 | fits (exploration) | round, matches the exit |  |
+
+
+| n420_2964_fit | yes | 4302 / 24000 | 419 x 338 | 264 | fits (exploration) | round, matches the exit |  |
+
+
+| n420_d5f6_fit | yes | 4652 / 24000 | 415 x 342 | 286 | fits (exploration) | round, matches the exit |  |
+
+
+| n420_d5f6_v11 | yes | 4652 / 24000 | 415 x 342 | 286 | fits (exploration) | round, matches the exit |  |
+
+
+| a395_neck_z30_r14 | yes | 4917 / 24000 | 395 x 317 | 270 | fits (exploration) | round, matches the exit |  |
+
+
+| a395_neck_z30_r16 | yes | 4767 / 24000 | 395 x 317 | 270 | fits (exploration) | round, matches the exit |  |
+
+
+| a395_neck_z30_r18 | yes | 4288 / 24000 | 395 x 317 | 270 | fits (exploration) | round, matches the exit |  |
+
+
+| a395_neck_z35_r17 | yes | 4983 / 24000 | 395 x 317 | 270 | fits (exploration) | round, matches the exit |  |
+
+
+| a395_neck_z40_r16 | yes | 5284 / 24000 | 395 x 317 | 270 | fits (exploration) | round, matches the exit |  |
+
+
+| a395_neck_z45_r18 | yes | 5426 / 24000 | 395 x 317 | 270 | fits (exploration) | round, matches the exit |  |
+
+
+| b395_neck_z30_r14 | yes | 5120 / 24000 | 395 x 312 | 275 | fits (exploration) | round, matches the exit |  |
+
+
+| b395_neck_z30_r16 | yes | 4941 / 24000 | 395 x 312 | 275 | fits (exploration) | round, matches the exit |  |
+
+
+| b395_neck_z30_r18 | yes | 4479 / 24000 | 395 x 312 | 275 | fits (exploration) | round, matches the exit |  |
+
+
+| b395_neck_z35_r17 | yes | 5148 / 24000 | 395 x 312 | 275 | fits (exploration) | round, matches the exit |  |
+
+
+| b395_neck_z40_r16 | yes | 5532 / 24000 | 395 x 312 | 275 | fits (exploration) | round, matches the exit |  |
+
+
+| b395_neck_z45_r18 | yes | 5659 / 24000 | 395 x 312 | 275 | fits (exploration) | round, matches the exit |  |
+
+
+| s4_probe_04d3 | yes | 4462 / 24000 | 479 x 317 | 275 | fits (exploration) | round, matches the exit |  |

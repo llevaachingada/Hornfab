@@ -141,3 +141,6 @@ Crowe V2A:
 - **2026-12-01 result:** the mid-body mode does NOT move the 1.26-1.6 kHz H dip core (both windows, both bodies); it widens
   1.7-2.25 kHz at a 3-4 kHz cost. Full geometry map, mechanism effects, finalists and next steps:
   [handoff doc 19](../../research/typologies/rx_freestanding_2026-11-28/19_HANDOFF_COMPACT_ROSSE_MECHANISMS_2026-12-01.md).
+
+## Signed body sculpting (2026-12-10; provisional, not a family law)
+- [KH-045 (unreviewed)](../claims/KH-045_signed_body_sculpt_screen_tradeoff.md) and [five-parent evidence](../../evidence/fold_study_2026-12-10/README.md): 100 screen solves; A/B unbeaten on W1. Finish V out3 improves W1 worst RMS 3.39 -> 2.82 deg at in-window means; not verified. Inward loading/outward angular-consistency trade is a scoped paired observation, not proof of CWS or internal modes. Historical 118fae69 non-poolable cohort. [Source-use and next protocol](../../evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md). No new bounds, generator, or GPU authorization.

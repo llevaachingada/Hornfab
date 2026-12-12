@@ -1069,6 +1069,27 @@ def evaluate(design: Design, space, cfg, mode: str, run_dir, store, backend, *,
             ev = dataclasses.replace(
                 ev, objective=float(ev.objective) + extra["size_penalty"],
                 terms={**ev.terms, **extra, "J_acoustic": float(ev.objective)})
+    fitness_key = str(getattr(cfg.search, "fitness", "") or "")
+    if fitness_key and not kind and st.get("resp") is not None:
+        # Close-out D-21 (opt-in): the optimiser sees the W1-based Home research fitness; the v11 J
+        # (with any size5 penalty) is kept in terms. Failures keep their penalty J untouched.
+        from .home_fitness import home_w1_fitness
+
+        fit, fterms = home_w1_fitness(st["resp"], float(ev.terms.get("size_penalty", 0.0) or 0.0))
+        if fitness_key == "speaker_v1":
+            # Rev 6.2 §3.3 (OD-8, opt-in): speaker_v1 = L_spk + kappa*F, beside the Home branch.
+            # A gated/failed candidate returns UNSOLVED_VALUE with its own status terms.
+            from .speaker_fitness import speaker_terms_for
+
+            sfit, sterms = speaker_terms_for(
+                design, cfg, run_dir=run_dir, design_dir=design_dir, backend=backend,
+                f_value=float(fit), f_terms=fterms)
+            ev = dataclasses.replace(ev, objective=float(sfit),
+                                     terms={**ev.terms, **fterms, **sterms,
+                                            "J_v11": float(ev.objective), "F": float(fit)})
+        else:
+            ev = dataclasses.replace(ev, objective=float(fit),
+                                     terms={**ev.terms, **fterms, "J_v11": float(ev.objective)})
     if str(getattr(cfg.search, "record_gate", "") or "") == "shadow":
         # WP 3.3 (opt-in): annotate the row with the PRE-MESH record's worst envelope margin and
         # whether the record's inside/outside prediction agrees with the deterministic refusal.

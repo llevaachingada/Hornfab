@@ -70,6 +70,8 @@ __all__ = [
     "segment_box_distance",
     "triangle_surface_box_distance",
     "test_horn_box_clearance",
+    "triangle_surface_box_distance_v2",  # additive v2 (WP7a 4.2); v1 is frozen for replay
+    "exact_triangle_box_v2",
 ]
 
 CLEARANCE_PASS = "PASS"
@@ -498,6 +500,563 @@ def test_horn_box_clearance(horn: Surface, box: Box, *, min_gap_m: float,
                             f"{min_gap_m:.6g} m")
     return CollisionReport(
         status=status, method="exact_triangle_box_v1", min_gap_m=float(min_gap_m),
+        min_distance_m=dist if math.isfinite(dist) else None,
+        distance_exact=bool(result["exact"]), aabb_gap_m=float(result["aabb_gap_m"]),
+        intersecting=bool(result["intersecting"]), nested=nested,
+        witness_horn_m=result.get("witness_horn_m"),
+        witness_box_m=result.get("witness_box_m"), detail=detail)
+
+
+# --------------------------------------------------------------------------- exact v2 (additive)
+#
+# v1 above is the replayed, frozen method.  It tests only the triangle's own three edges
+# against the box; that misses the two remaining feature classes of a triangle-vs-convex-
+# polytope pair (WP7a root-cause row 6):
+#
+#   * a box vertex whose closest point is the interior of a triangle face;
+#   * a box edge that crosses, or comes closest to, a triangle interior while every
+#     triangle vertex is outside the box.
+#
+# v2 keeps v1's edge term byte-for-byte and adds exactly those two classes.  The exact
+# minimum over the union is the minimum over all vertex-face, edge-edge and face-vertex
+# feature pairs, so v2 is exact and never larger than v1 (R-14).
+
+_V2_EPS = 1e-15
+
+
+def _closest_point_segment(p: np.ndarray, a: np.ndarray) -> np.ndarray:
+    """Closest point to ``p`` on the segment ``a0-a1`` (rows); both arrays are (n,3)."""
+    start, end = a
+    d = end - start
+    denom = float(np.dot(d, d))
+    if denom <= _V2_EPS:
+        return np.array(start, copy=True)
+    t = float(np.dot(p - start, d) / denom)
+    t = min(1.0, max(0.0, t))
+    return start + t * d
+
+
+def _point_triangle_distance_vectorised(p: np.ndarray, triangles: np.ndarray) -> np.ndarray:
+    """Distance from one point to every triangle (T,3,3) -> (T,)."""
+    a = triangles[:, 0, :]
+    b = triangles[:, 1, :]
+    c = triangles[:, 2, :]
+    ab = b - a
+    ac = c - a
+    normal = np.cross(ab, ac)
+    norm = np.linalg.norm(normal, axis=1)
+    safe = norm > 1e-18
+    unit = np.zeros_like(normal)
+    unit[safe] = normal[safe] / norm[safe, None]
+    rel = p[None, :] - a
+    height = np.abs(np.einsum("ij,ij->i", rel, unit))
+    d00 = np.einsum("ij,ij->i", ab, ab)
+    d01 = np.einsum("ij,ij->i", ab, ac)
+    d11 = np.einsum("ij,ij->i", ac, ac)
+    d20 = np.einsum("ij,ij->i", rel, ab)
+    d21 = np.einsum("ij,ij->i", rel, ac)
+    denom = d00 * d11 - d01 * d01
+    good = denom > 1e-18
+    v = np.zeros_like(denom)
+    w = np.zeros_like(denom)
+    v[good] = (d11[good] * d20[good] - d01[good] * d21[good]) / denom[good]
+    w[good] = (d00[good] * d21[good] - d01[good] * d20[good]) / denom[good]
+    inside = safe & good & (v >= 0.0) & (w >= 0.0) & (v + w <= 1.0)
+    # Off-triangle: minimum over the three edges.  Vectorised per edge.
+    best = np.full(height.shape, np.inf)
+    for start, end in ((a, b), (b, c), (c, a)):
+        d = end - start
+        dd = np.einsum("ij,ij->i", d, d)
+        dd = np.where(dd > _V2_EPS, dd, 1.0)
+        t = np.clip(np.einsum("ij,ij->i", p[None, :] - start, d) / dd, 0.0, 1.0)
+        closest = start + t[:, None] * d
+        dist = np.linalg.norm(p[None, :] - closest, axis=1)
+        best = np.minimum(best, dist)
+    return np.where(inside, height, best)
+
+
+def _closest_point_on_triangles(p: np.ndarray, triangles: np.ndarray) -> np.ndarray:
+    """Closest point on each triangle to one point (T,3); used for the witness only."""
+    a = triangles[:, 0, :]
+    b = triangles[:, 1, :]
+    c = triangles[:, 2, :]
+    ab = b - a
+    ac = c - a
+    normal = np.cross(ab, ac)
+    norm = np.linalg.norm(normal, axis=1)
+    safe = norm > 1e-18
+    unit = np.zeros_like(normal)
+    unit[safe] = normal[safe] / norm[safe, None]
+    rel = p[None, :] - a
+    height = np.einsum("ij,ij->i", rel, unit)
+    d00 = np.einsum("ij,ij->i", ab, ab)
+    d01 = np.einsum("ij,ij->i", ab, ac)
+    d11 = np.einsum("ij,ij->i", ac, ac)
+    d20 = np.einsum("ij,ij->i", rel, ab)
+    d21 = np.einsum("ij,ij->i", rel, ac)
+    denom = d00 * d11 - d01 * d01
+    good = denom > 1e-18
+    v = np.zeros_like(denom)
+    w = np.zeros_like(denom)
+    v[good] = (d11[good] * d20[good] - d01[good] * d21[good]) / denom[good]
+    w[good] = (d00[good] * d21[good] - d01[good] * d20[good]) / denom[good]
+    inside = safe & good & (v >= 0.0) & (w >= 0.0) & (v + w <= 1.0)
+    projected = p[None, :] - height[:, None] * unit
+    best = np.array(projected, copy=True)
+    best_dist = np.where(inside, np.abs(height), np.inf)
+    for start, end in ((a, b), (b, c), (c, a)):
+        d = end - start
+        dd = np.einsum("ij,ij->i", d, d)
+        dd = np.where(dd > _V2_EPS, dd, 1.0)
+        t = np.clip(np.einsum("ij,ij->i", p[None, :] - start, d) / dd, 0.0, 1.0)
+        closest = start + t[:, None] * d
+        dist = np.linalg.norm(p[None, :] - closest, axis=1)
+        improve = (~inside) & (dist < best_dist)
+        best[improve] = closest[improve]
+        best_dist = np.where(improve, dist, best_dist)
+    return best
+
+
+def _segment_triangle_hit_or_distance(p: np.ndarray, q: np.ndarray,
+                                      triangles: np.ndarray,
+                                      *, tol: float = 1e-12
+                                      ) -> tuple[np.ndarray, np.ndarray]:
+    """Segment vs triangle: ``(hit, distance)`` for every triangle (both (T,)).
+
+    Exact feature decomposition: the two endpoints (point-triangle), the three
+    triangle edges (segment-segment), and the parallel case where an interior point of
+    the segment projects into the triangle interior (distance = plane distance).
+    """
+    a = triangles[:, 0, :]
+    b = triangles[:, 1, :]
+    c = triangles[:, 2, :]
+    ab = b - a
+    ac = c - a
+    normal = np.cross(ab, ac)
+    norm = np.linalg.norm(normal, axis=1)
+    safe = norm > 1e-18
+    unit = np.zeros_like(normal)
+    unit[safe] = normal[safe] / norm[safe, None]
+    d = q - p
+    dn = np.einsum("ij,j->i", unit, d)
+    scale = float(np.linalg.norm(d)) + 1e-30
+    plane_p = np.einsum("ij,ij->i", p[None, :] - a, unit)
+    plane_q = np.einsum("ij,ij->i", q[None, :] - a, unit)
+    transversal = np.abs(dn) > tol * scale
+
+    # Distances: endpoints to the triangle.
+    distance = np.minimum(_point_triangle_distance_vectorised(p, triangles),
+                          _point_triangle_distance_vectorised(q, triangles))
+    # Distances: segment to each triangle edge.
+    for start, end in ((a, b), (b, c), (c, a)):
+        c1, c2 = _closest_segment_segment_v2(
+            np.repeat(p[None, :], triangles.shape[0], axis=0),
+            np.repeat(q[None, :], triangles.shape[0], axis=0), start, end)
+        distance = np.minimum(distance, np.linalg.norm(c1 - c2, axis=1))
+
+    # Parallel case: the plane distance applies where the projected segment meets the
+    # triangle's projection.  A non-parallel segment's interior minimum is always at an
+    # endpoint or a triangle edge (convexity), so it needs no extra term.
+    parallel = safe & ~transversal
+    if bool(np.any(parallel)):
+        plane = np.where(parallel, np.minimum(np.abs(plane_p), np.abs(plane_q)), np.inf)
+        projected_p = p[None, :] - plane_p[:, None] * unit
+        projected_q = q[None, :] - plane_q[:, None] * unit
+        # Project to the dominant plane axis for the 2D interior test.
+        reference = int(np.argmax(np.abs(unit[np.argmax(parallel)])))
+        idx = [i for i in range(3) if i != reference]
+        count = a.shape[0]
+        pp = np.broadcast_to(projected_p[:, idx], (count, 2))
+        qq = np.broadcast_to(projected_q[:, idx], (count, 2))
+        aa, bb, cc = a[:, idx], b[:, idx], c[:, idx]
+        p_in = _point_in_triangles2(pp, aa, bb, cc)
+        q_in = _point_in_triangles2(qq, aa, bb, cc)
+        edge_hit = np.zeros_like(p_in)
+        for start, end in ((aa, bb), (bb, cc), (cc, aa)):
+            edge_hit |= _segments_intersect_2d(pp, qq, start, end)
+        inside_projection = p_in | q_in | edge_hit
+        distance = np.where(parallel & inside_projection, plane, distance)
+
+    # Hits: transversal crossing inside the triangle, or a coplanar (plane ~ 0) crossing.
+    hit = np.zeros(a.shape[0], dtype=bool)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t = np.where(transversal, -plane_p / np.where(dn == 0.0, 1.0, dn), 0.0)
+    in_segment = transversal & (t >= -tol) & (t <= 1.0 + tol)
+    hit_point = p[None, :] + np.where(in_segment, t, 0.0)[:, None] * d[None, :]
+    hit |= in_segment & _point_in_triangles(hit_point, a, b, c)
+    coplanar = safe & ~transversal & (np.abs(plane_p) <= tol * scale)
+    if bool(np.any(coplanar)):
+        reference = int(np.argmax(np.abs(unit[np.argmax(coplanar)])))
+        idx = [i for i in range(3) if i != reference]
+        count = a.shape[0]
+        pp = np.broadcast_to(p[idx], (count, 2))
+        qq = np.broadcast_to(q[idx], (count, 2))
+        aa, bb, cc = a[:, idx], b[:, idx], c[:, idx]
+        p_in = _point_in_triangles2(pp, aa, bb, cc)
+        q_in = _point_in_triangles2(qq, aa, bb, cc)
+        edge_hit = np.zeros_like(p_in)
+        for start, end in ((aa, bb), (bb, cc), (cc, aa)):
+            edge_hit |= _segments_intersect_2d(pp, qq, start, end)
+        hit |= coplanar & (p_in | q_in | edge_hit)
+    return hit, distance
+
+
+def _closest_segment_triangle_pair(p: np.ndarray, q: np.ndarray,
+                                   triangle: np.ndarray) -> tuple[np.ndarray, np.ndarray] | None:
+    """Best-effort closest (triangle point, segment point) pair, for the witness."""
+    a, b, c = triangle
+    best: tuple[np.ndarray, np.ndarray] | None = None
+    best_d = math.inf
+    for candidate in (p, q):
+        tri_point = _closest_point_on_triangles(candidate, triangle[None, :, :])[0]
+        dist = float(np.linalg.norm(candidate - tri_point))
+        if dist < best_d:
+            best, best_d = (tri_point, candidate), dist
+    for start, end in ((a, b), (b, c), (c, a)):
+        c1, c2 = _closest_segment_segment_v2(
+            p[None, :], q[None, :], start[None, :], end[None, :])
+        dist = float(np.linalg.norm(c1 - c2))
+        if dist < best_d:
+            best, best_d = (c2[0], c1[0]), dist
+    normal = np.cross(b - a, c - a)
+    norm = float(np.linalg.norm(normal))
+    if norm > 1e-18:
+        unit = normal / norm
+        plane_p = float(np.dot(p - a, unit))
+        plane_q = float(np.dot(q - a, unit))
+        if abs(float(np.dot(unit, q - p))) <= 1e-12 * (float(np.linalg.norm(q - p)) + 1e-30):
+            mid = 0.5 * (p + q)
+            tri_mid = _closest_point_on_triangles(mid, triangle[None, :, :])[0]
+            dist = float(np.linalg.norm(mid - tri_mid))
+            if dist < best_d:
+                best, best_d = (tri_mid, mid), dist
+    return best
+
+
+def _point_in_triangles(points: np.ndarray, a: np.ndarray, b: np.ndarray,
+                        c: np.ndarray) -> np.ndarray:
+    """Point-in-triangle for corresponding rows (T,3) using 3D barycentrics."""
+    v0 = b - a
+    v1 = c - a
+    v2 = points - a
+    d00 = np.einsum("ij,ij->i", v0, v0)
+    d01 = np.einsum("ij,ij->i", v0, v1)
+    d11 = np.einsum("ij,ij->i", v1, v1)
+    d20 = np.einsum("ij,ij->i", v2, v0)
+    d21 = np.einsum("ij,ij->i", v2, v1)
+    denom = d00 * d11 - d01 * d01
+    good = denom > 1e-18
+    v = np.zeros_like(denom)
+    w = np.zeros_like(denom)
+    v[good] = (d11[good] * d20[good] - d01[good] * d21[good]) / denom[good]
+    w[good] = (d00[good] * d21[good] - d01[good] * d20[good]) / denom[good]
+    return good & (v >= -1e-12) & (w >= -1e-12) & (v + w <= 1.0 + 1e-12)
+
+
+def _point_in_triangles2(p: np.ndarray, a: np.ndarray, b: np.ndarray,
+                         c: np.ndarray) -> np.ndarray:
+    """Broadcast 2D point-in-triangle: ``p`` (1,2) or (T,2) with triangle rows (T,2)."""
+    p = np.broadcast_to(p, a.shape)
+    cross = lambda u, v: u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]  # noqa: E731
+    d1 = cross(b - a, p - a)
+    d2 = cross(c - b, p - b)
+    d3 = cross(a - c, p - c)
+    neg = (d1 < -1e-12) | (d2 < -1e-12) | (d3 < -1e-12)
+    pos = (d1 > 1e-12) | (d2 > 1e-12) | (d3 > 1e-12)
+    return ~(neg & pos)
+
+
+def _segments_intersect_2d(p: np.ndarray, q: np.ndarray, a: np.ndarray,
+                           b: np.ndarray) -> np.ndarray:
+    """2D segment p-q vs a-b (all (T,2)); inclusive of touch."""
+    def cross(u, v):
+        return u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
+
+    r = q - p
+    s = b - a
+    denom = cross(r, s)
+    qp = a - p
+    t = cross(qp, s) / np.where(np.abs(denom) > 1e-18, denom, 1.0)
+    u = cross(qp, r) / np.where(np.abs(denom) > 1e-18, denom, 1.0)
+    return (np.abs(denom) > 1e-18) & (t >= -1e-12) & (t <= 1.0 + 1e-12) \
+        & (u >= -1e-12) & (u <= 1.0 + 1e-12)
+
+
+def _closest_segment_segment_v2(p1: np.ndarray, q1: np.ndarray, p2: np.ndarray,
+                                q2: np.ndarray, *, eps: float = 1e-15
+                                ) -> tuple[np.ndarray, np.ndarray]:
+    """Closest points between segments; the v2 copy fixes the second witness point.
+
+    The replayed v1 helper returns ``p2 + d2 * s`` (segment 1's parameter applied to
+    segment 2), so its edge-to-edge distance can be too large -- another false-PASS
+    source found while building v2.  v1 is frozen for replay; v2 must be exact, so it
+    carries the corrected return (``t``) and its own edge term.
+    """
+    d1, d2 = q1 - p1, q2 - p2
+    r = p1 - p2
+    a = np.einsum("ij,ij->i", d1, d1)
+    e = np.einsum("ij,ij->i", d2, d2)
+    f = np.einsum("ij,ij->i", d2, r)
+    c = np.einsum("ij,ij->i", d1, r)
+    b = np.einsum("ij,ij->i", d1, d2)
+
+    degen_a = a <= eps
+    degen_e = e <= eps
+    normal = ~degen_a & ~degen_e
+    denom = a * e - b * b
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        s = np.where(np.abs(denom) > eps,
+                     np.clip((b * f - c * e) / np.where(denom == 0.0, 1.0, denom), 0.0, 1.0),
+                     0.0)
+        t = np.where(normal & (e > eps),
+                     (b * s + f) / np.where(e == 0.0, 1.0, e), 0.0)
+    low = normal & (t < 0.0)
+    high = normal & (t > 1.0)
+    t = np.where(low, 0.0, np.where(high, 1.0, t))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        s_low = np.clip(-c / np.where(a == 0.0, 1.0, a), 0.0, 1.0)
+        s_high = np.clip((b - c) / np.where(a == 0.0, 1.0, a), 0.0, 1.0)
+    s = np.where(low, s_low, np.where(high, s_high, s))
+    s = np.where(degen_a, 0.0, s)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t = np.where(degen_a & ~degen_e,
+                     np.clip(f / np.where(e == 0.0, 1.0, e), 0.0, 1.0), t)
+    t = np.where(degen_a & degen_e, 0.0, t)
+    return p1 + d1 * s[:, None], p2 + d2 * t[:, None]
+
+
+def _segment_box_distance_v2(p: np.ndarray, q: np.ndarray, box: Box, *,
+                             box_edges: tuple[np.ndarray, np.ndarray] | None = None
+                             ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Exact segment-vs-box distance using the corrected segment-segment helper."""
+    lo = np.asarray(box.lo)
+    hi = np.asarray(box.hi)
+    ep, eq = box_edges if box_edges is not None else _box_edges(lo, hi)
+    n = p.shape[0]
+    best = np.full(n, np.inf)
+    ws = np.zeros((n, 3))
+    wb = np.zeros((n, 3))
+
+    def offer(d: np.ndarray, ps: np.ndarray, pb: np.ndarray) -> None:
+        nonlocal best, ws, wb
+        m = d < best
+        if np.any(m):
+            best = np.where(m, d, best)
+            ws[m] = ps[m]
+            wb[m] = pb[m]
+
+    for end in (p, q):
+        clamped = np.clip(end, lo, hi)
+        offer(_point_box_distance(end, lo, hi), end, clamped)
+    for index in range(ep.shape[0]):
+        c_seg, c_edge = _closest_segment_segment_v2(
+            p, q, np.repeat(ep[index][None, :], n, axis=0),
+            np.repeat(eq[index][None, :], n, axis=0))
+        offer(np.linalg.norm(c_seg - c_edge, axis=1), c_seg, c_edge)
+    intersects = _segment_box_intersects(p, q, lo, hi)
+    best = np.where(intersects, 0.0, best)
+    ws = np.where(intersects[:, None], p, ws)
+    wb = np.where(intersects[:, None], p, wb)
+    return best, ws, wb, intersects
+
+
+def triangle_surface_box_distance_v2(surface: Surface, box: Box, *,
+                                     cutoff_m: float = 0.05) -> dict[str, Any]:
+    """Exact minimum distance between a triangle surface and a solid box (v2).
+
+    v2 computes all four feature classes itself (the frozen v1 edge helper is not
+    reused, because its second witness uses the wrong segment parameter):
+
+    * triangle vertex / edge against the box (point-to-box and segment-to-box);
+    * box vertex against the triangle face (point-to-triangle);
+    * box edge against the triangle face (crossing, coplanar, and parallel-distance).
+
+    Same result schema as :func:`triangle_surface_box_distance` plus ``method``.
+    """
+    if not (math.isfinite(cutoff_m) and cutoff_m > 0.0):
+        raise ValueError(f"cutoff_m must be positive and finite, got {cutoff_m!r}")
+    lo = np.asarray(box.lo)
+    hi = np.asarray(box.hi)
+    pts = surface.points
+    tris = surface.triangles
+    tri_lo = pts[tris].min(axis=1) - cutoff_m
+    tri_hi = pts[tris].max(axis=1) + cutoff_m
+    keep = np.all((tri_hi >= lo) & (tri_lo <= hi), axis=1)
+    idx = np.nonzero(keep)[0]
+
+    hull_lo, hull_hi = surface.bounds
+    aabb_gap = float(np.linalg.norm(np.maximum.reduce(
+        [lo - hull_hi, hull_lo - hi, np.zeros(3)])))
+
+    if idx.size == 0:
+        return {"min_distance_m": float(cutoff_m), "exact": False, "intersecting": False,
+                "aabb_gap_m": aabb_gap, "witness_horn_m": None, "witness_box_m": None,
+                "triangles_tested": 0, "method": "exact_triangle_box_v2"}
+
+    triangles = pts[tris[idx]]
+    best = math.inf
+    witness: tuple[np.ndarray, np.ndarray] | None = None
+    intersecting = False
+    box_edges = _box_edges(lo, hi)
+
+    edges = ((0, 1), (1, 2), (2, 0))
+    for (i, j) in edges:
+        p = pts[tris[idx, i]]
+        q = pts[tris[idx, j]]
+        d, ws, wb, hit = _segment_box_distance_v2(p, q, box, box_edges=box_edges)
+        if np.any(hit):
+            intersecting = True
+            k = int(np.nonzero(hit)[0][0])
+            best = 0.0
+            witness = (ws[k], wb[k])
+            break
+        k = int(np.argmin(d))
+        if float(d[k]) < best:
+            best = float(d[k])
+            witness = (ws[k], wb[k])
+
+    # Box vertices vs triangle faces.
+    corners = np.array([[x, y, z] for x in (lo[0], hi[0])
+                        for y in (lo[1], hi[1]) for z in (lo[2], hi[2])],
+                       dtype=np.float64)
+    for corner in corners:
+        dist = _point_triangle_distance_vectorised(corner, triangles)
+        k = int(np.argmin(dist))
+        d = float(dist[k])
+        if d < best:
+            best = d
+            witness = (np.asarray(_closest_point_on_triangles(corner, triangles)[k]),
+                       corner)
+        if d <= 1e-12:
+            intersecting = True
+    # Box edges vs the triangle interior (crossing or parallel-distance).
+    ep, eq = box_edges
+    for edge in range(ep.shape[0]):
+        hit, distance = _segment_triangle_hit_or_distance(ep[edge], eq[edge], triangles)
+        if bool(np.any(hit)):
+            k = int(np.nonzero(hit)[0][0])
+            best = 0.0
+            intersecting = True
+            point = _segment_triangle_intersection_point(ep[edge], eq[edge], triangles[k])
+            witness = (None if point is None else np.asarray(point),
+                       None if point is None else np.asarray(point))
+            break
+        k = int(np.argmin(distance))
+        d = float(distance[k])
+        if d < best:
+            best = d
+            kk = int(np.argmin(distance))
+            proj = _closest_segment_triangle_pair(ep[edge], eq[edge], triangles[kk])
+            witness = (None if proj is None else proj[0], None if proj is None else proj[1])
+
+    exact = bool(best < cutoff_m)
+    return {
+        "min_distance_m": float(best) if math.isfinite(best) else float(cutoff_m),
+        "exact": bool(exact and math.isfinite(best)),
+        "intersecting": bool(intersecting or (math.isfinite(best) and best <= 1e-12)),
+        "aabb_gap_m": aabb_gap,
+        "witness_horn_m": None if witness is None or witness[0] is None
+        else tuple(float(v) for v in witness[0]),
+        "witness_box_m": None if witness is None or witness[1] is None
+        else tuple(float(v) for v in witness[1]),
+        "triangles_tested": int(idx.size),
+        "method": "exact_triangle_box_v2",
+    }
+
+
+
+def _segment_triangle_intersection_point(p: np.ndarray, q: np.ndarray,
+                                          triangle: np.ndarray) -> np.ndarray | None:
+    """A point on segment p-q and the triangle, for the witness (best effort)."""
+    a, b, c = triangle
+    normal = np.cross(b - a, c - a)
+    norm = float(np.linalg.norm(normal))
+    d = q - p
+    if norm <= 1e-18:
+        return None
+    unit = normal / norm
+    dn = float(np.dot(unit, d))
+    if abs(dn) > 1e-15:
+        t = -float(np.dot(p - a, unit)) / dn
+        if -1e-12 <= t <= 1.0 + 1e-12:
+            return p + min(1.0, max(0.0, t)) * d
+    # Coplanar: return the closest of the segment endpoints/edge midpoints.
+    best = None
+    best_d = math.inf
+    for candidate in (p, q):
+        closest = _closest_point_on_triangles(candidate, triangle[None, :, :])[0]
+        dist = float(np.linalg.norm(candidate - closest))
+        if dist < best_d:
+            best, best_d = closest, dist
+    return best
+
+
+def exact_triangle_box_v2(horn: Surface, box: Box, *, min_gap_m: float,
+                          cutoff_m: float = 0.05,
+                          compiled_exterior: Surface | None = None,
+                          extra_solids: Iterable[Box] = ()) -> CollisionReport:
+    """PASS / VIOLATION / UNPROVEN for the placed horn against the cabinet solid (v2).
+
+    Byte-identical decision rules to :func:`test_horn_box_clearance`; the only change is
+    the exact distance function (:func:`triangle_surface_box_distance_v2`).
+    """
+    if not (math.isfinite(min_gap_m) and min_gap_m > 0.0):
+        raise ValueError(f"min_gap_m must be positive and finite, got {min_gap_m!r}")
+    cutoff = max(float(cutoff_m), 4.0 * min_gap_m)
+    detail: dict[str, Any] = {"cutoff_m": cutoff}
+    if compiled_exterior is not None:
+        ok, why = _verify_box_matches_surface(box, compiled_exterior)
+        detail["compiled_exterior_matches_box"] = ok
+        if not ok:
+            detail["reason"] = why
+            return CollisionReport(
+                status=CLEARANCE_UNPROVEN, method="exact_triangle_box_v2",
+                min_gap_m=float(min_gap_m), min_distance_m=None, distance_exact=False,
+                aabb_gap_m=math.nan, intersecting=False, nested=None,
+                witness_horn_m=None, witness_box_m=None, detail=detail)
+
+    solids = [("cabinet", box)] + [(f"extra_solid_{i}", solid)
+                                   for i, solid in enumerate(extra_solids)]
+    inside_counts: dict[str, int] = {}
+    for name, solid in solids:
+        count = int(np.count_nonzero(points_inside_box(horn.points, solid)))
+        if count:
+            inside_counts[name] = count
+    nested = None
+    if inside_counts:
+        nested = "; ".join(f"{count}_horn_vertices_inside_{name}"
+                           for name, count in inside_counts.items())
+    result = triangle_surface_box_distance_v2(horn, box, cutoff_m=cutoff)
+    dist = float(result["min_distance_m"])
+    for _name, solid in solids[1:]:
+        other = triangle_surface_box_distance_v2(horn, solid, cutoff_m=cutoff)
+        if float(other["min_distance_m"]) < dist:
+            result = other
+            dist = float(other["min_distance_m"])
+    detail.update({
+        "triangles_tested": int(result.get("triangles_tested") or 0),
+        "horn_bbox_m": [list(map(float, horn.bounds[0])), list(map(float, horn.bounds[1]))],
+        "cabinet_box": box.to_dict(),
+        "extra_solids": [solid.to_dict() for _name, solid in solids[1:]],
+    })
+    if nested is not None:
+        status = CLEARANCE_VIOLATION
+        detail["reason"] = f"horn geometry inside the cabinet solid ({nested})"
+    elif bool(result["intersecting"]):
+        status = CLEARANCE_VIOLATION
+        detail["reason"] = "horn surface touches or penetrates the cabinet solid"
+    elif dist + _DIST_EPS_M >= min_gap_m:
+        status = CLEARANCE_PASS
+    elif not bool(result["exact"]):
+        status = CLEARANCE_UNPROVEN
+        detail["reason"] = "distance is only a lower bound below the required minimum"
+    else:
+        status = CLEARANCE_VIOLATION
+        detail["reason"] = (f"minimum surface distance {dist:.6g} m < required "
+                            f"{min_gap_m:.6g} m")
+    return CollisionReport(
+        status=status, method="exact_triangle_box_v2", min_gap_m=float(min_gap_m),
         min_distance_m=dist if math.isfinite(dist) else None,
         distance_exact=bool(result["exact"]), aabb_gap_m=float(result["aabb_gap_m"]),
         intersecting=bool(result["intersecting"]), nested=nested,

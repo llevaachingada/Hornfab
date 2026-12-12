@@ -2,6 +2,20 @@
 
 [Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.
 
+[Signed body sculpting study](evidence/fold_study_2026-12-10/README.md) - **PROVISIONAL / RESEARCH ONLY**: 100 completed screen solves, W1 replay, regional radiation and complex-loading proxy, source audit, additional parent candidates; [KH-045](knowledge/claims/KH-045_signed_body_sculpt_screen_tradeoff.md). No new solve or production ranking.
+
+[Rev 6.2 whole-loudspeaker campaign (2026-12-11)](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) - **LIVE**: Queue 1 launched from the frozen runtime `hornlab-runtime-rev6a`; state [STATE_W0](evidence/campaign_rev6_2026-12-12/STATE_W0.md), runtime proof [REV6_RUNTIME_PROOF](evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md), queue script [rev6_installed.py](evidence/campaign_rev6_2026-12-12/queue/rev6_installed.py); §11 decisions resolved by the owner.
+
+[Successor manifest (2026-12-11)](evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md) - **STAGED, NOT LAUNCHED**: repaired P1-P4 continuation (`r2`/`r3`/`r4`), compensated caps, holds and admission receipts.
+
+[Home queue audit + senior plan (2026-12-11)](evidence/queue_audit_2026-12-11/SENIOR_PLAN_2026-12-11.md) - **REVIEW-READY**: per-run audit, winning `hyb_ba` geometry, freeform/system/literature grounding, ranked next experiments; `r4` held.
+
+[W400 close-out handoff (2026-12-11)](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md) - **NEXT-AGENT ENTRY POINT**: state, evidence, decisions and release holds for the W400/D-15 packet.
+
+[Scientific AI Rev 5.2/5.3 handoff (2026-12-11)](handoffs/HORNFAB_SCIENTIFIC_AI_REV53_2026-12-11.md) - **RESEARCH COMPLETE**: native-knob representation, PySR geometry discoveries, GP-health replay, TabPFN comparison and a preflighted 10-candidate FAV008 package; no production/GPU change.
+
+[D-15 / preflight ledger (2026-12-10)](evidence/closeout_2026-12-10/D15_AND_PREFLIGHT_LEDGER_2026-12-10.md) - brief content identity, preflight A/B hardening, command log and artifact hashes.
+
 [Home archive scoring review and implementation handoff](evidence/archive_rescore_audit_2026-12-08/SCORING_REVIEW.md#implementation-handoff) — measurement rules, replay checks, score history and calibration.
 
 [Project site](index.html) - GitHub Pages landing page (served from `main:/docs`); images in `images/readme/`. Repository front page: `../README.md`.
@@ -35,10 +49,19 @@
 
 [**Consolidated integration handoff 2026-12-10**](handoffs/INTEGRATION_HANDOFF_2026-12-10.md) - one work ledger for the Dec 9 specialist reconciliation: P0 generator parity/release block, D1-D4 validation, W1-W6 scoring, WP7a/WP12 system, optimizer/Bayesian, geometry/enclosure, R-SOLVER, data preservation; contradictions resolved; owner decisions and sequencing. **CURRENT**.
 
+[**Senior decision packet 2026-12-10**](handoffs/SENIOR_DECISION_PACKET_2026-12-10.md) - post-merge close-out handoff for independent verification: verified state, decision register D-01-D-12 with recommendations, external research and access levels, senior review checklist S-01-S-12, and the remaining-work skeleton. **DECIDED** by the close-out plan below.
+
+[**Close-out implementation plan 2026-12-10**](plan/closeout_2026-12-10/00_README.md) - decisions D-01..D-22 baked in (Phase S upgraded scorer first; `08_CODE_AGENT_HANDOFF.md` for the code agent) (with repo + external grounding), phased runbook with exact commands and gates, science rulebook R-01..R-16, paste-ready agent briefs with the skills each loads, acceptance templates, sources with access levels, and the GPU queue refill. **CURRENT**.
+
+[**Home campaign 2026-12-11 (LIVE, 4 nights)**](evidence/campaign_home_2026-12-11/MANIFEST.md) - launched 2026-12-10 19:20 ET: upgraded scorer, sub-420/sub-400 priority, Crowe neck, CMA-ME, TuRBO, compact Crowe-X/biradial/V2A, horn+woofer installed controls; gates, pause/stop, readouts.
+
+[Home refill night 2026-12-11 (staged, not launched)](evidence/refill_home_2026-12-11/README.md) - W1 readout of the verify-tier Home leaders (goal met: `04d3561b8b20` 2.18 deg), J-vs-W1 alignment (Spearman 0.47-0.70), two hybrid arms with preflight and dry-run; held for review against a parallel plan.
+
 [Universal scoring + canonical comparison](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md) - 2026-12-02/03: senior adjudication over the Explorer archive (canonical J covers 2 of 6 families), [hardening protocol](handoffs/universal_scoring_2026-12-02/07_SENIOR_HARDENING_AND_PILOT_PROTOCOL.md) H01-H08, and the [Gate 3 pilot results](handoffs/universal_scoring_2026-12-02/08_PILOT_RESULTS.md) (2 m and 10 m comparison columns, ledger agreement, sensitivity). Experimental 2 m brief: `examples/briefs/cd_v11_2026-12-02/compare_2m_90x90_700_hf5500_v11cd.yaml`. **CURRENT**.
 
 [Explorer live index](evidence/explorer_live_2026-12-08/README.md) - 2026-12-09: derived SQLite index over every `runs/` design folder (`explorer/live.py`), state accounting with a reason per folder, one OS-locked writer, 20-point kill test, measured 12.5 s routine sweep / 2.9 s active sweep / 6.3 s view; brief identity from `config.yaml` (R8); live strip on the page. **CURRENT**.
 [W3 score-evidence identity](../hornlab_search/explorer/score_evidence.py) - 2026-12-10: versioned `score-profile-v1` identity (resolved weights, brief, envelope, support/measurement policy, scorer manifest), artifact identity (content + response + tier/design/grid/dims), strict tier selection, per-term support/admission, one-time target-box correction, retained native IDs, release validate/pin/rollback; 19 tests. Not yet wired to the live DB or GUI. **CURRENT**.
+[Close-out code pass 2026-12-10](evidence/closeout_2026-12-10/) - S.3 full offline suite (0 new failures vs baseline), Q2 `provenance.json` sidecar (D-11), `beak_v1` typed refusal (D-03), cohort labels, install-check success, lane union-coverage tool `tools/agent/lane_coverage.py` (D-04). **CURRENT**.
 [Explorer live-index hardening](evidence/explorer_live_2026-12-08/HARDENING_2026-12-09.md) - 2026-12-09: HTTP tests for the live route (ready/deferred/index-less/crashed), atomic `LiveView` publish + single flight, `seal()` through the published reader and the DI companion index, logic/schema migration; 179-test verification set green; WP3 per-goal J still open. **CURRENT**.
 
 [Final home brief and rules](evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md) - 2026-12-09: registered `examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml` (H 900, V 1600, equal weight, strict constancy 2/0.0625, 500x390x300 soft), below-knee rules BK-1..3, mouth height 390 mm, driver-class routing, [goals file](examples/explorer_goals.yaml), and the [500 mm wobble preregistration](plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md). **CURRENT**; no run has used the brief yet.
@@ -134,6 +157,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [sculpted_rosse_crowe.md](knowledge/typologies/sculpted_rosse_crowe.md) â€” Sculpted R-OSSE meridians / Crowe-inspired sections. **CURRENT**
 - [throat_sculpt.md](knowledge/typologies/throat_sculpt.md) â€” Throat sculpt (directional throat constriction / angular slot). **REFERENCE**
 - [directional_sculpt_rx.md](knowledge/typologies/directional_sculpt_rx.md) â€” RX-style free-standing directional sculpt (per-azimuth R-OSSE laws, outward V relief, rounded return): construction, matched screens, mesh convergence, 4â€“12 kHz sweep, lessons for HF throat sculpts. **REFERENCE**
+- [Sculpted R-OSSE OS-SE termination term research](knowledge/typologies/SCULPTED_ROSSE_OSSE_TERM_RESEARCH_2026-12-11.md) — Rev 5.5 prepared composition (v2p body + per-plane OS-SE rollout term): source table, construction math, checkable prototype properties, registration plan. **PREPARED (not registered)**
 - [BLD-landscape parents (T1)](evidence/directional_sculpt_bld_landscape_2026-11-29/README.md) â€” L0â€“L4 BLD parent bank + authority report (L0 = R4_entry byte-identical; coupled constrictionâ€“coverage law is the missing element). **CURRENT**
 - [Throat wave 1](evidence/directional_sculpt_throat_bank_2026-11-29_wave1/README.md) â€” 8 variants: all V-channel arms carry the 8482 Hz neck node (fail G1,G3,G4,G5); `H_only_r10p5` node-free, fails only G3 by 0.1Â°; 0 CANDIDATE. **CURRENT**
 - [Directional parent baselines](../examples/typologies/directional_parents_2026-11-29/parents.yaml) â€” P1 E6_replay / P5 RX10c / P6 RX28_E6 parent baseline bank (multi-parent infra, `tests/test_directional_multiparent.py`). **CURRENT**
@@ -358,3 +382,8 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 [GUI freeze fix](evidence/gui_freeze_2026-12-08/README.md) - 2026-12-09: seed-shape check moved to one single-flight child (`gui/seed_check.py`), additive `seed_check` keys, `/api/status` under 1 s while it runs, crashed child retryable; 92/92 pages swept at 1440/390 in both themes. **CURRENT**.
 
 [Repository cleanup inventory](evidence/repo_cleanup_2026-12-08/SUMMARY.md) - 2026-12-09: all 8,896 tracked files sorted into current / history / remove before any move (1,152 rows); removes are only `scratch/` and root `scratch_*.json`; 4 move-first fixture rows name `tests/test_gui_views_analysis_m1.py:23`; `verify_inventory.py` re-checks coverage. **CURRENT**.
+
+## Integration additions 2026-12-11/12
+
+- [plan/HORNFAB_GUI_UNIFICATION_2026-12-10.md](plan/HORNFAB_GUI_UNIFICATION_2026-12-10.md) and [handoffs/HORNFAB_GUI_UNIFICATION_HANDOFF_2026-12-10.md](handoffs/HORNFAB_GUI_UNIFICATION_HANDOFF_2026-12-10.md) - GUI unification (studies / study-results / live surfaces); evidence [gui_unification_s1](evidence/gui_unification_s1_2026-12-10/README.md), [gui_unification_s2](evidence/gui_unification_s2_2026-12-11/README.md). **CURRENT**
+- 2026-12-10/11 plan set catalogued by the integrator sweep: [CPU workflow acceleration](plan/CPU_WORKFLOW_ACCELERATION_2026-12-10.md), [broadband solver + search architecture research](plan/HORNFAB_BROADBAND_SOLVER_AND_SEARCH_ARCHITECTURE_RESEARCH_2026-12-11.md), [Scientific AI architecture Rev 4](plan/HORNFAB_SCIENTIFIC_AI_ARCHITECTURE_REV4_2026-12-10.md) and [Rev 5.2](plan/HORNFAB_SCIENTIFIC_AI_ARCHITECTURE_REV5_2_2026-12-11.md) (superseded by the Rev 5.5 ship handoff), [Rev 6.0 superseded plan](plan/HORNFAB_REV6_0_SUPERSEDED_2026-12-11.md) (read Rev 6.2 instead), plus untracked-until-sweep handoffs [compact home + rolling campaign](handoffs/HORNFAB_COMPACT_HOME_AND_ROLLING_CAMPAIGN_HANDOFF_2026-12-11.md), [Rev6 Opus integration](handoffs/HORNFAB_REV6_OPUS_INTEGRATION_HANDOFF_2026-12-11.md) and [WCGO Rev5.5 senior addendum](handoffs/HORNFAB_WCGO_REV55_SENIOR_ARCHITECTURE_ADDENDUM_2026-12-11.md). Proposals/runbooks - none carries launch authority. **CURRENT**

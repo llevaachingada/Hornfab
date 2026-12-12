@@ -46,10 +46,14 @@ FINALIST_DOF_FACTOR = 2
 # dispatches on this value; anything else is refused at load time with a ``search.algorithm`` prefix.
 SEARCH_ALGORITHMS = ("cma", "cma_me")
 
-# WP11b: the descriptor functions shipped for CMA-ME quality-diversity runs. Each is the MEAN of a
-# MetricSet beamwidth over the in-band frequency indices (cfg.target.band_lo_hz..band_hi_hz),
-# NaN-safe. Names are part of the ``search.qd`` schema; extend here and in search/cma_me.py together.
-QD_DESCRIPTORS = ("mean_bw_h_deg", "mean_bw_v_deg")
+# WP11b: the descriptor functions shipped for CMA-ME quality-diversity runs. Names are part of the
+# ``search.qd`` schema; extend here and in search/cma_me.py together. Two archive identities exist:
+#   * ``mean_bw_h_deg`` / ``mean_bw_v_deg`` - the legacy MetricSet beamwidth means over the brief's
+#     in-band frequencies (NaN-safe), archived on the fixed 0-180 deg range;
+#   * ``w1_h_mean_deg`` / ``w1_v_mean_deg`` - the opt-in Home (HOME_POLICY_V1) log-frequency mean
+#     angle from the raw stored cuts, archived on the inclusive H 75-85 / V 45-55 deg range.
+# The pair selects the archive protocol; a mixed pair is refused by ``_validate_qd``.
+QD_DESCRIPTORS = ("mean_bw_h_deg", "mean_bw_v_deg", "w1_h_mean_deg", "w1_v_mean_deg")
 
 # WP4 (senior pass 2026-10-24): the verify grid's HF-density extension starts at 5 kHz — below
 # that the frozen 25-point verify grid is already dense enough for every measured epw decision.
@@ -172,6 +176,10 @@ class SearchSettings:
     record_gate: str = ""              # WP 3.3 (2026-11-17): '' (default, today) | 'shadow'
                                        # (record margin + agreement row keys) | 'resample'
                                        # (outside-record candidates replaced before evaluation)
+    fitness: str = ""                  # close-out D-21 (2026-12-10): '' (default: optimise the
+                                       # objective J) | 'home_w1_v1' (research Home fitness from
+                                       # the W1 measurement, search/home_fitness.py; J kept as
+                                       # terms['J_v11'])
 
 
 @dataclass
@@ -1000,6 +1008,14 @@ def _validate_qd(block, where: str) -> dict | None:
     solve-spec hash. Unknown sub-keys, unknown descriptor names and mis-typed bins are refused with
     a ``search.qd`` prefix so a YAML typo is never silent.
 
+    The descriptor pair selects ONE archive identity and must not be mixed: any pair drawn from
+    the legacy ``mean_bw_h_deg`` / ``mean_bw_v_deg`` names keeps the existing legacy archive
+    (protocol ``cma-me-archive-v3``, 0-180 deg ranges); the ordered pair
+    ``w1_h_mean_deg`` / ``w1_v_mean_deg`` selects the opt-in W1 Home archive (protocol
+    ``cma-me-archive-v4-w1``, inclusive H 75-85 / V 45-55 deg ranges). One legacy + one W1 name,
+    a swapped W1 pair or any other combination is refused here so a run can never be resumed under
+    a different descriptor identity by accident.
+
     B.8 (day 2026-11-12): the optional sub-block ``maes: {learning_rate, j_threshold}`` opts the
     CMA-ME run into CMA-MAE (Fontaine & Nikolaidis 2023): GridArchive(learning_rate in
     [0.01, 0.1], threshold_min = -j_threshold as the MAXIMISED objective), emitter ranker
@@ -1023,6 +1039,18 @@ def _validate_qd(block, where: str) -> dict | None:
         if not isinstance(v, str) or v not in QD_DESCRIPTORS:
             raise ConfigError(f"{where}: {key} must be one of {list(QD_DESCRIPTORS)}, got {v!r}")
         names[key] = v
+    legacy = {"mean_bw_h_deg", "mean_bw_v_deg"}
+    w1 = {"w1_h_mean_deg", "w1_v_mean_deg"}
+    h_name, v_name = names["descriptor_h"], names["descriptor_v"]
+    if h_name in legacy and v_name in legacy:
+        pass                                   # legacy pair: any H/V assignment stays legacy
+    elif (h_name, v_name) != ("w1_h_mean_deg", "w1_v_mean_deg"):
+        if (h_name in legacy) != (v_name in legacy) or (h_name in w1 or v_name in w1):
+            raise ConfigError(
+                f"{where}: mixed or mis-ordered descriptor identity "
+                f"({h_name!r}, {v_name!r}); use either the legacy pair "
+                f"('mean_bw_h_deg', 'mean_bw_v_deg') or the W1 pair "
+                f"('w1_h_mean_deg', 'w1_v_mean_deg'); the pair selects the archive protocol")
     out = dict(names)
     for key in ("bins_h", "bins_v"):
         if key not in block:
@@ -1691,7 +1719,7 @@ def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str |
     search = _build(SearchSettings, _require(raw, "search", where), f"{where}:search",
                     optional=("popsize", "infeasible_penalty", "restarts", "qd", "pipeline_prefetch",
                               "budget_counts", "max_attempts", "links", "warm_start",
-                              "surrogate", "error_policy", "record_gate"))
+                              "surrogate", "error_policy", "record_gate", "fitness"))
     if "popsize" not in raw["search"]:
         search.popsize = None
     if "budget_counts" not in raw["search"]:
@@ -1731,6 +1759,13 @@ def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str |
         raise ConfigError(f"{where}: search.record_gate: resample is only supported with "
                           f"search.algorithm: cma (got {search.algorithm!r})")
     search.record_gate = gate
+    fitness = "" if search.fitness is None else str(search.fitness).strip()
+    # Rev 6.2 owner decision (OD-8): speaker_v1 is a sanctioned opt-in research fitness. It is not an
+    # objective version and is never ranked against J or F; the allowlist is the only gate here.
+    if fitness not in ("", "home_w1_v1", "speaker_v1"):
+        raise ConfigError(f"{where}: search.fitness must be 'home_w1_v1', 'speaker_v1' "
+                          f"(or empty/absent), got {search.fitness!r}")
+    search.fitness = fitness
     search.budget_counts = _validate_budget_counts(search.budget_counts, f"{where}:search")
     search.max_attempts = _validate_max_attempts(search.max_attempts, f"{where}:search")
     if "links" not in raw["search"]:

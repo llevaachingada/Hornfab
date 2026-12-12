@@ -1,0 +1,123 @@
+# Crowe-X osse_rollback compact W400 single-design seed baseline (zero free dimensions, budget=1).
+# Same seed geometry as crowe_x_compact_w400_cma; all bounds frozen at the seed values.
+# Run with `hornlab-search run --config <this file> --mode screen`; never `search`.
+# This is an improvement-over-seed reference, not a bound-attribution arm.
+name: crowe_x_compact_w400_control
+family: FREEFORM
+description: 'osse_rollback Crowe-X compact W400 single-design seed baseline; zero free dimensions; budget 1; run with hornlab-search run --config <yaml> --mode screen, never search; improvement-over-seed reference, not a bound-attribution arm.'
+brief_file: ../briefs/home_two_way_80x50_xo900_w400_v1.yaml
+generator:
+  name: grid
+  rows:
+    type: osse_rollback
+  n_phi: 49
+  n_s: 96
+  wall_thickness_mm: 3.0
+  seed_policy: explicit
+  span: quarter
+seed_params:
+  g_L_mm: 180.0
+  g_a_h_deg: 38.0
+  g_a_v_deg: 24.0
+  g_k: 1.5
+  g_n: 4.0
+  g_q: 0.996
+  g_r_lip_mm: 12.0
+  g_s: 0.3
+  g_sf_ab: 1.0
+  g_sf_amt: 0.2
+  g_sf_m: 4.0
+  g_sf_n1: 2.0
+  g_sf_n2: 7.0
+  g_sf_start: 0.25
+  g_wrap_deg: 120.0
+bounds:
+  g_L_mm:
+    lo: 180.0
+    hi: 180.0
+    search: false
+  g_a_h_deg:
+    lo: 38.0
+    hi: 38.0
+    search: false
+  g_a_v_deg:
+    lo: 24.0
+    hi: 24.0
+    search: false
+  g_k:
+    lo: 1.5
+    hi: 1.5
+    search: false
+  g_n:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  g_q:
+    lo: 0.996
+    hi: 0.996
+    search: false
+  g_r_lip_mm:
+    lo: 12.0
+    hi: 12.0
+    search: false
+  g_s:
+    lo: 0.3
+    hi: 0.3
+    search: false
+  g_sf_ab:
+    lo: 1.0
+    hi: 1.0
+    search: false
+  g_sf_amt:
+    lo: 0.2
+    hi: 0.2
+    search: false
+  g_sf_m:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  g_sf_n1:
+    lo: 2.0
+    hi: 2.0
+    search: false
+  g_sf_n2:
+    lo: 7.0
+    hi: 7.0
+    search: false
+  g_sf_start:
+    lo: 0.25
+    hi: 0.25
+    search: false
+  g_wrap_deg:
+    lo: 120.0
+    hi: 120.0
+    search: false
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 1
+  budget_counts: valid
+  max_attempts: 5
+  sigma0: 0.0001
+  seed: 121011
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop

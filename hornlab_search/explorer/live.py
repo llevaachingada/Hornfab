@@ -481,8 +481,12 @@ class LiveIndex:
                         self.con.execute(f"SELECT {', '.join(TIER_COLS)} FROM tiers")}
         pending_keys = {r[0] for r in self.con.execute("SELECT key FROM occurrences WHERE state='pending'")}
         pending_by_tier: dict[str, list[str]] = {}
+        pending_ancestors: set[str] = set()
         for k in pending_keys:
             pending_by_tier.setdefault(k.rsplit("/designs/", 1)[0], []).append(k)
+            # Include nested tiers, preserving the old path-prefix check.
+            parts = k.split("/")
+            pending_ancestors.update("/".join(parts[:i]) for i in range(1, len(parts)))
         known = {r[0]: (r[1], r[2], r[3], r[4]) for r in self.con.execute(
             "SELECT key, sig, sig_deep, state, parse_failures FROM occurrences")}
         seen: set[str] = set()
@@ -499,7 +503,7 @@ class LiveIndex:
                 continue
             tier_root = A._rel(self.root, tier)
             active = level == "active"
-            if active and (now - tst) > ACTIVE_WINDOW_S and not any(k.startswith(tier_root + "/") for k in pending_keys):
+            if active and (now - tst) > ACTIVE_WINDOW_S and tier_root not in pending_ancestors:
                 report["skipped_tiers"] += 1
                 continue
             report["tiers"] += 1
@@ -516,7 +520,9 @@ class LiveIndex:
                 reg_policy = study_policy.get(ctx["study_id"]) if ctx.get("study_id") else None
                 method, method_source = A.classify_method(ctx, reg_policy)
                 trow = _tier_row(self.root, tier, ctx, method, method_source, prev_tier)
-            swept_tiers.append(trow)
+            # Active sweeps reuse stored metadata; other sweeps refresh its timestamp.
+            if not (active and prev_tier is not None and trow == prev_tier):
+                swept_tiers.append(trow)
             tier_kind = trow["tier"]
             # Cheap pass: when the tier's designs folder has not changed since the last folder
             # sweep, its folder list cannot have changed (a new design directory moves the designs

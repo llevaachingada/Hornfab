@@ -99,3 +99,6 @@ even though it is not folded into this module's `implementation_sha256` string.
 - The module's digest does not include the parent digest string; the parent identity is preserved
   only through `rows.parent_rows`. Confirm this is sufficient for the intended provenance before a
   published cohort.
+
+## Later signed body relief evidence (2026-12-10; provisional)
+[KH-045](../claims/KH-045_signed_body_sculpt_screen_tradeoff.md) and [fold study](../../evidence/fold_study_2026-12-10/README.md) include one beak parent 867787ea0441. H/V inward 6 mm improves legacy J 7.039 -> 6.323 and plane-wave reference mismatch, but H mean stays outside Home window; diagonal spectral RMS worsens. These are radial BODY edits on one already-beaked host, not verification of the axial rim-beak law. Earlier statements about absent BEM evidence describe the original drafting date. D-03 beak replay identity refusal remains binding; no promotion or bypass.

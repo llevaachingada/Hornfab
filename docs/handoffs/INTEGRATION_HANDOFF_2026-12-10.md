@@ -159,6 +159,14 @@ Classes: **RB** release-blocking, **CP** critical path, **PR** parallel research
 
 **Open seams:** W3's support-policy placeholder → W1 `HOME_POLICY_V1`/`measurement_profile_id`; WP7a fixture path vs plan path; connected vs outermost headline width; native nested parity; `d6fb…` wrapper identity; no production/DB/GUI wiring.
 
+### 2026-12-10 post-merge status (supersedes both status tables above)
+
+PRs #85-#88 merged into `main` (`e8869c4f`), #89 closed, main CI green; `d804e0b2` revert is release
+content and `3c0e...` is current and accepted. The `home_extension_2026-12-09` night finished
+(exit 1; TuRBO arms failed at 0 evals). Owner decisions in section 5 are **decided** in
+[`docs/plan/closeout_2026-12-10/01_DECISIONS.md`](../plan/closeout_2026-12-10/01_DECISIONS.md); work
+proceeds by its runbook. This ledger keeps its IDs and architecture.
+
 ## 3. Recommended sequencing (critical path, not a new roadmap)
 
 **Critical product path:**

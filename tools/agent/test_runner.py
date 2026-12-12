@@ -207,12 +207,17 @@ def cmdline(argv: list[str]) -> str:
     return subprocess.list2cmdline(argv)
 
 
-def targeted_argv(name: str, durations: int) -> list[str]:
+def offline_argv(files: list[str], durations: int, workers: int = 1) -> list[str]:
+    parallel = ["-n", str(workers), "--dist", "loadscope"] if workers > 1 else []
+    return [str(python_exe()), "-m", "pytest", "-m", SELECTION, *parallel,
+            "-p", "no:cacheprovider", f"--durations={durations}", *files]
+
+
+def targeted_argv(name: str, durations: int, workers: int = 1) -> list[str]:
     if TARGETS[name].get("marker"):
         return native_argv(durations)
     files, _missing = target_files(name)
-    return [str(python_exe()), "-m", "pytest", "-m", SELECTION,
-            "-p", "no:cacheprovider", f"--durations={durations}", *files]
+    return offline_argv(files, durations, workers)
 
 
 def native_argv(durations: int) -> list[str]:
@@ -427,7 +432,7 @@ def map_path(path: str) -> tuple[str, list[str], str]:
     return "full", [], "no mapping rule matched (conservative fallback)"
 
 
-def run_mapped(paths: list[str], durations: int) -> int:
+def run_mapped(paths: list[str], durations: int, workers: int | None = None) -> int:
     if not paths:
         if sys.stdin.isatty():
             print("test_runner: --mapped needs paths (arguments or stdin)", file=sys.stderr)
@@ -463,13 +468,22 @@ def run_mapped(paths: list[str], durations: int) -> int:
 
     print()
     if full_reasons:
-        junit = JUNIT_DIR / f"mapped_{junction_stamp()}.xml"
         print("FULL SUITE REQUIRED")
         for line in full_reasons:
             print(f"  - {line}")
         print()
-        print(f"command: {cmdline(full_argv(DEFAULT_WORKERS, 25, junit))}")
+        full_workers = workers if workers is not None else DEFAULT_WORKERS
+        if full_workers > WARN_WORKERS_ABOVE:
+            print(f"test_runner: warning: -n {full_workers} was measured slower than -n {DEFAULT_WORKERS} on this box", file=sys.stderr)
+        command = [str(python_exe()), str(ROOT / "tools/agent/test_runner.py"), "--full", "--workers", str(full_workers)]
+        print(f"command: {cmdline(command)}")
         return 0
+    if workers is not None and workers > 4:
+        print("test_runner: --workers must be <= 4 for mapped targeted tests", file=sys.stderr)
+        return 2
+    if native_paths and not ordered and workers is not None and workers > 1:
+        print("test_runner: native tests remain serial; --workers must be 1", file=sys.stderr)
+        return 2
     if native_paths:
         print("NATIVE CATEGORY REQUIRED")
         for path in native_paths:
@@ -481,8 +495,7 @@ def run_mapped(paths: list[str], durations: int) -> int:
             print(f"offline test files ({len(ordered)}):")
             for test in ordered:
                 print(f"  {test}")
-            argv = [str(python_exe()), "-m", "pytest", "-m", SELECTION,
-                    "-p", "no:cacheprovider", f"--durations={durations}", *ordered]
+            argv = offline_argv(ordered, durations, workers or 1)
             print(f"command: {cmdline(argv)}")
         return 0
     if not ordered:
@@ -493,8 +506,7 @@ def run_mapped(paths: list[str], durations: int) -> int:
     for test in ordered:
         print(f"  {test}")
     print()
-    argv = [str(python_exe()), "-m", "pytest", "-m", SELECTION,
-            "-p", "no:cacheprovider", f"--durations={durations}", *ordered]
+    argv = offline_argv(ordered, durations, workers or 1)
     print(f"command: {cmdline(argv)}")
     return 0
 
@@ -576,8 +588,8 @@ def main(argv: list[str] | None = None) -> int:
                       help="map changed paths to test files, or NATIVE/FULL; never runs pytest")
     parser.add_argument("--changed", nargs="*", metavar="PATH",
                         help="changed paths for --mapped (stdin when omitted)")
-    parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS,
-                        help=f"xdist workers for --full (default {DEFAULT_WORKERS}; 8 was measured slower)")
+    parser.add_argument("--workers", type=int, default=None,
+                        help="workers: full defaults to 6; targeted/mapped default to 1 (max 4); native is serial")
     parser.add_argument("--durations", type=int, default=None,
                         help="pytest --durations N (default 10 targeted, 25 full)")
     parser.add_argument("--junit", metavar="PATH",
@@ -589,6 +601,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--lock-status", action="store_true",
                         help="show the full-suite lock holder and exit")
     args = parser.parse_args(argv)
+
+    if args.workers is not None and args.workers < 1:
+        parser.error("--workers must be >= 1")
 
     if args.lock_status:
         lock = read_lock()
@@ -609,13 +624,18 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--changed is only valid with --mapped")
         durations = args.durations if args.durations is not None else 10
         marker = TARGETS[args.target].get("marker")
+        workers = args.workers or 1
+        if marker and workers > 1:
+            parser.error("native tests remain serial; --workers must be 1")
+        if workers > 4:
+            parser.error("--workers must be <= 4 for targeted tests")
         files, missing = target_files(args.target)
         for pattern in missing:
             print(f"test_runner: warning: no tests match {pattern}", file=sys.stderr)
         if not files and not marker:
             print(f"test_runner: target {args.target} selects no files", file=sys.stderr)
             return 2
-        command = targeted_argv(args.target, durations)
+        command = targeted_argv(args.target, durations, workers)
         if marker:
             print(f"target: {args.target} (marker {marker!r}, run separately)")
         else:
@@ -624,14 +644,23 @@ def main(argv: list[str] | None = None) -> int:
             print(f"cwd: {ROOT}")
             print(f"env: {' '.join(f'{k}={v}' for k, v in THREAD_CAPS.items())}")
             print(f"command: {cmdline(command)}")
+            if workers > 1:
+                holder = live_holder()
+                if holder:
+                    print(f"test_runner: live full-suite holder; actual parallel run will refuse: {describe_lock(holder)}")
             return 0
+        if workers > 1:
+            holder = live_holder()
+            if holder:
+                print("test_runner: REFUSED: parallel targeted tests overlap a live full suite; use serial or defer.", file=sys.stderr)
+                print(f"  holder: {describe_lock(holder)}", file=sys.stderr)
+                return LOCK_EXIT
         return run(command, full=False, junit=None, top=durations)
 
     if args.full:
         if args.changed:
             parser.error("--changed is only valid with --mapped")
-        if args.workers < 1:
-            parser.error("--workers must be >= 1")
+        args.workers = args.workers or DEFAULT_WORKERS
         if args.workers > WARN_WORKERS_ABOVE:
             print(f"test_runner: warning: -n {args.workers} was measured slower than "
                   f"-n {DEFAULT_WORKERS} on this box", file=sys.stderr)
@@ -668,7 +697,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.mapped:
         durations = args.durations if args.durations is not None else 10
-        return run_mapped(args.changed or [], durations)
+        return run_mapped(args.changed or [], durations, args.workers)
 
     parser.error("one of --target, --full, --mapped or --lock-status is required")
     return 2

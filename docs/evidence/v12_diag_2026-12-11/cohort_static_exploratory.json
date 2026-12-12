@@ -1,0 +1,10 @@
+{
+  "description": "Exploratory static P1 subset only (NOT the preregistered cohort; r2 excluded). Labelled manifest_frozen=false by the CLI.",
+  "runs": [
+    {"path": "runs/20261210T081511Z-screen-cb8e6f", "label": "p1_screen_a"},
+    {"path": "runs/20261210T110453Z-screen-4b1fea", "label": "p1_screen_b"},
+    {"path": "runs/20261210T071704Z-verify-cde65f", "label": "verify_anchor_w1_2"},
+    {"path": "runs/20261210T071840Z-verify-b1292e", "label": "verify_anchor_b1292e"},
+    {"path": "runs/20261210T072022Z-verify-dd7591", "label": "verify_anchor_dd7591"}
+  ]
+}

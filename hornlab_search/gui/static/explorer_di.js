@@ -1,4 +1,4 @@
-import { esc, fmt, numIn, hornHref } from "./explorer.js";
+import { esc, fmt, numIn, hornHref, isLiveGeneration, mountPublishedSwitch, publishedSwitchHtml } from "./explorer.js";
 
 // ---------------------------------------------------------------- Design Intelligence (Improve / History)
 // Render-only layer for /api/explorer/di/*. Every number comes from the server; nothing here
@@ -812,7 +812,9 @@ export function historyHtml(h, q = null) {
   const descendants = Array.isArray(h.descendants) ? h.descendants : [];
   const same = Array.isArray(h.same_geometry) ? h.same_geometry : [];
   const experiments = Array.isArray(h.experiments) ? h.experiments : [];
-  const lpText = lp?.experiment_status
+  const lpText = lp?.status === "unavailable"
+    ? `Earlier search provenance unavailable${lp.reason ? `: ${esc(lp.reason)}` : "."}`
+    : lp?.experiment_status
     ? 'Experiment setup '+esc(lp.arm_role || "unknown role")+' · '+esc(lp.experiment_status)+' · '+esc(lp.observed_arm?.status || "unbound")+
       (lp.observed_arm?.reason ? ' · '+esc(lp.observed_arm.reason) : ' · provenance only, not causal evidence')
     : lp
@@ -828,7 +830,7 @@ export function historyHtml(h, q = null) {
     ${lpText || warm.length ? `<ul class="di-hyps">
       ${lpText ? `<li>${lpText} ${lp.parent_key ? `<a href="${esc(diHref(q, lp.parent_key, q?.get("gen") || null))}">Open</a>` : ""}</li>` : ""}
       ${warm.length ? `<li>Warm start from ${warm.length} earlier run${warm.length === 1 ? "" : "s"}
-        (${warm.reduce((t, w) => t + (w.design_hashes || []).length, 0)} designs):
+        (${warm.reduce((t, w) => t + (w.source_design_hashes || []).length, 0)} designs):
         ${warm.map(w => `<span class="di-mono">${esc(w.run || "run not recorded")}</span>`).join(", ")}</li>` : ""}
       </ul>` : `<p class="di-help">No earlier search or warm start is recorded for this horn.</p>`}
     <h3 class="di-inv-head">Searches started from this horn</h3>
@@ -841,16 +843,16 @@ export function historyHtml(h, q = null) {
         <td data-label="top horn in that run">${d.best_key ? `<a href="${esc(diHref(q, d.best_key, q?.get("gen") || null))}">Open</a>` : "not recorded"}</td>
         <td data-label="setup" class="di-mono">${esc(d.setup || "not recorded")}</td>
         <td data-label="setup edited?">${d.setup_changed === true ? "yes, edited after saving" : d.setup_changed === false ? "no" : "not recorded"}</td>
-      </tr>`).join("")}</tbody></table></div>` : `<p class="di-help">No search was started from this horn.</p>`}
+      </tr>`).join("")}</tbody></table></div>` : `<p class="di-help">${idx.status === "ok" ? "No search was started from this horn." : "Search descendants unavailable until the companion index is built."}</p>`}
     <h3 class="di-inv-head">Same shape, other solves</h3>
     ${same.length ? `<ul class="di-hyps">${same.map(s => `<li>${esc(DI_RELATION[s.relationship] || s.relationship || "not recorded")}
       ${s.tier ? `(${esc(s.tier)})` : ""}${s.solver_sha ? `, solver ${esc(String(s.solver_sha).slice(0, 10))}` : ""} —
       <a href="${esc(diHref(q, s.key || "", q?.get("gen") || null))}">Open</a></li>`).join("")}</ul>`
-      : `<p class="di-help">No other solve of this shape is recorded.</p>`}
+      : `<p class="di-help">${idx.status === "ok" ? "No other solve of this shape is recorded." : "Other solves unavailable until the companion index is built."}</p>`}
     <h3 class="di-inv-head">Experiments this horn is part of</h3>
     ${experiments.length ? `<ul class="di-hyps">${experiments.map(e => `<li>${esc(e.role || "role not recorded")} · experiment ${esc(e.experiment_id || "not recorded")}
       · <span class="di-mono">${esc(e.manifest || "")}</span>${e.provenance_only ? ' · unreviewed setup provenance only; no matched-control claim' : ""}${e.other_key ? ' · <a href="'+esc(diHref(q,e.other_key,q?.get("gen")||null))+'">Open related horn</a>' : ""}${e.href ? ` — <a href="${esc(e.href)}">evidence</a>` : ""}</li>`).join("")}</ul>`
-      : `<p class="di-help">No reviewed experiment lists this horn.</p>`}
+      : `<p class="di-help">${idx.status === "ok" ? "No reviewed experiment lists this horn." : "Experiments unavailable until the companion index is built."}</p>`}
     ${indexNote}
   </section>`;
 }
@@ -925,6 +927,12 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
     }
     return;
   }
+  if (isLiveGeneration(detail.generation)) {
+    content.innerHTML = `<p class="di-note">${tab === "history" ? "Related solves and experiments" : "Design findings and suggested checks"} use the published archive.</p>
+      <p>${publishedSwitchHtml("Check this horn in the published archive")}</p>`;
+    mountPublishedSwitch(content, q);
+    return;
+  }
   const fail = e => {
     if (!valid() || e.name === "AbortError") return;
     if (missingExplorerGeneration(e, q.get("gen"))) {
@@ -962,12 +970,19 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
       const panelCaps = {...caps, routes: {...caps.routes, exact_parent_refine: !!detail.links?.run_id && detail.observation?.tier !== "verify" && !!caps.routes?.exact_parent_refine}};
       const diag = report.diagnosis || {}, findings = diag.findings || [];
       const items = report.investigations?.items || [], omitted = report.investigations?.omitted || [];
-      let selected = findings[0] || null, activePlan = null, actionSeq = 0, resultTrigger = null;
+      const otherChecks = findings.filter(f => ["not_observed", "not_applicable"].includes(f.status));
+      const primary = findings.filter(f => !otherChecks.includes(f));
+      const geometryTools = caps.preview_post && report.geometry_capability?.status !== "refused"
+        ? '<section class="di-inv"><h3>Inspect a geometry change</h3><p class="di-help">Explore a single parameter without a mesh, solve, or acoustic prediction.</p><button type="button" class="btn" data-di-geometry-open>Load geometry parameters</button><div data-di-geometry-panel aria-live="polite"></div></section>' : "";
+      const advanced = geometryTools + authorityHtml(report.authority, items);
+      let selected = primary.find(f => f.status === "observed") || primary[0] || null;
+      let activePlan = null, actionSeq = 0, resultTrigger = null;
       content.innerHTML = `${goalBarHtml(report.goal, caps, q)}${(q.get("goal") === "explicit") ? goalFormHtml(q) : ""}${summaryHtml(diag, caps)}${geometryCapabilityHtml(report.geometry_capability)}
-        <div class="di-grid"><div><div data-di-findings>${findings.map(f => findingHtml(f, f === selected)).join("")}</div></div>
+        <div class="di-grid"><div><div data-di-findings>${primary.map(f => findingHtml(f, f === selected)).join("")}
+          ${otherChecks.length ? `<details class="di-checks"><summary>Other checks (${otherChecks.length})</summary>${otherChecks.map(f => findingHtml(f)).join("")}</details>` : ""}</div></div>
         <div class="di-col-chart"><div data-di-chart></div><details><summary>Show numbers</summary><div data-di-numbers></div></details></div></div>
-        ${caps.preview_post && report.geometry_capability?.status !== "refused" ? '<section class="di-inv"><h3>Inspect a geometry change</h3><p class="di-help">Explore a single parameter without a mesh, solve, or acoustic prediction.</p><button type="button" class="btn" data-di-geometry-open>Load geometry parameters</button><div data-di-geometry-panel aria-live="polite"></div></section>' : ""}
-        ${authorityHtml(report.authority, items)}${investigationsHtml(items, panelCaps, findings, omitted)}<div data-di-result aria-live="polite"></div>`;
+        ${investigationsHtml(items, panelCaps, findings, omitted)}<div data-di-result aria-live="polite"></div>
+        ${advanced ? `<details class="di-checks"><summary>Advanced geometry tools</summary>${advanced}</details>` : ""}`;
       const grid = content.querySelector(".di-grid");
       const chart = grid.querySelector(".di-col-chart");
       const mobile = window.matchMedia("(width < 760px)");

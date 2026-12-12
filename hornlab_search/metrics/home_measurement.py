@@ -41,8 +41,9 @@ __all__ = [
     "STATUS_FAILED", "STATUSES",
     "PlanePolicy", "HomePolicy", "HOME_POLICY_V1",
     "Quantity", "BandSupport", "PlaneMeasurement", "HomeMeasurement", "HomeOrderKey",
+    "FitInputSupport",
     "measure_plane", "measure_home", "measurement_profile_payload",
-    "measurement_profile_id", "measurement_order_key",
+    "measurement_profile_id", "measurement_order_key", "fit_input_support",
 ]
 
 STATUS_VALID = "valid"
@@ -245,6 +246,127 @@ class HomeMeasurement:
 
     def order_key(self, artifact_id: str = "") -> HomeOrderKey:
         return measurement_order_key(self, artifact_id=artifact_id)
+
+
+# ------------------------------------------------------------------ fit input support
+
+@dataclass(frozen=True)
+class FitInputSupport:
+    """Typed support for the two scalar inputs of the Home search fitness.
+
+    ``load_*`` describes the throat-load integral over the caller's stored grid;
+    ``size_*`` describes the caller-supplied soft size penalty.  Statuses reuse the
+    measurement taxonomy: absent input is ``missing``, malformed input is ``failed``,
+    and a grid that cannot support the full integral is ``unsupported``.  A load record
+    is ``valid`` only when at least one stored bin is in band and *every* stored
+    in-band Re(z_throat) sample is finite, so a missing or partially finite impedance
+    vector can never be read as a genuine zero deficit.  This is a completeness rule
+    over the stored grid, not a new acoustic threshold.
+    """
+
+    load_status: str
+    load_reason: str
+    load_band_lo_hz: float
+    load_band_hi_hz: float
+    load_n_band_bins: int
+    load_n_finite: int
+    load_min_re_z: float | None
+    size_status: str
+    size_reason: str
+    size_value: float | None
+
+
+def fit_input_support(freqs_hz, z_throat, size_penalty, *,
+                      band_lo_hz: float, band_hi_hz: float) -> FitInputSupport:
+    """Return typed load/size support for one candidate fitness evaluation.
+
+    The caller supplies the resolved load band (``fit_input_support`` owns no default
+    band) and the exact size penalty already used by the fitness.  This function never
+    raises on a malformed response: it returns a typed record whose status is one of
+    :data:`STATUSES`.  A non-valid status means the numeric fitness fallback must not be
+    read as evidence about the missing input.
+    """
+    lo = float(band_lo_hz)
+    hi = float(band_hi_hz)
+    if not (math.isfinite(lo) and math.isfinite(hi) and lo < hi):
+        raise ValueError("fit_input_support: band_lo_hz/band_hi_hz must be finite and increasing")
+
+    load_status = STATUS_VALID
+    load_reason = ""
+    n_band = 0
+    n_finite = 0
+    min_re: float | None = None
+
+    if z_throat is None:
+        load_status = STATUS_MISSING
+        load_reason = "no z_throat on the response"
+    else:
+        try:
+            f = np.asarray(freqs_hz, dtype=float)
+            z = np.asarray(z_throat)
+            re = np.asarray(np.real(z), dtype=float)
+        except (TypeError, ValueError, AttributeError) as exc:
+            load_status = STATUS_FAILED
+            load_reason = f"impedance input is not numeric: {exc}"
+        else:
+            if f.ndim != 1 or re.ndim != 1 or f.size != re.size:
+                load_status = STATUS_FAILED
+                load_reason = (
+                    f"freqs_hz and Re(z_throat) must be 1-D with equal length; got "
+                    f"{f.shape} and {re.shape}"
+                )
+            elif f.size == 0:
+                load_status = STATUS_MISSING
+                load_reason = "empty frequency/impedance input"
+            else:
+                band = (f >= lo) & (f <= hi)
+                n_band = int(band.sum())
+                if n_band == 0:
+                    load_status = STATUS_UNSUPPORTED
+                    load_reason = f"no stored frequency bin inside {lo:g}-{hi:g} Hz"
+                else:
+                    finite = np.isfinite(re[band])
+                    n_finite = int(finite.sum())
+                    if n_finite:
+                        min_re = float(re[band][finite].min())
+                    if n_finite == 0:
+                        load_status = STATUS_UNSUPPORTED
+                        load_reason = (
+                            f"no finite Re(z_throat) sample inside {lo:g}-{hi:g} Hz"
+                        )
+                    elif n_finite < n_band:
+                        load_status = STATUS_UNSUPPORTED
+                        load_reason = (
+                            f"{n_band - n_finite} of {n_band} in-band Re(z_throat) samples "
+                            f"are non-finite; full stored-grid support is required"
+                        )
+
+    size_status = STATUS_VALID
+    size_reason = ""
+    size_value: float | None = None
+    if size_penalty is None:
+        size_status = STATUS_MISSING
+        size_reason = "size_penalty is absent; fitness uses 0"
+    else:
+        try:
+            raw_size = float(size_penalty)
+        except (TypeError, ValueError):
+            size_status = STATUS_FAILED
+            size_reason = "size_penalty is not numeric; fitness uses 0"
+        else:
+            if not math.isfinite(raw_size):
+                size_status = STATUS_FAILED
+                size_reason = f"size_penalty {raw_size!r} is non-finite; fitness uses 0"
+            else:
+                size_value = float(raw_size)
+
+    return FitInputSupport(
+        load_status=load_status, load_reason=load_reason,
+        load_band_lo_hz=lo, load_band_hi_hz=hi,
+        load_n_band_bins=int(n_band), load_n_finite=int(n_finite),
+        load_min_re_z=min_re,
+        size_status=size_status, size_reason=size_reason, size_value=size_value,
+    )
 
 
 # ------------------------------------------------------------------ profile identity

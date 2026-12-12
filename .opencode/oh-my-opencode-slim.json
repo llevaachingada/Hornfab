@@ -1,7 +1,109 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@3.0.8/oh-my-opencode-slim.schema.json",
-  "preset": "opencode-go-max",
+  "preset": "ollama-cloud-flash",
   "presets": {
+    "deepseek-flash": {
+      "orchestrator": {
+        "model": "deepseek/deepseek-flash",
+        "variant": "max",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*",
+          "!context7"
+        ],
+        "options": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      },
+      "oracle": {
+        "model": "deepseek/deepseek-flash",
+        "variant": "max",
+        "skills": [
+          "simplify"
+        ],
+        "mcps": [],
+        "options": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      },
+      "council": {
+        "model": "deepseek/deepseek-flash",
+        "variant": "max",
+        "skills": [],
+        "mcps": [],
+        "options": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      },
+      "librarian": {
+        "model": "deepseek/deepseek-flash",
+        "variant": "high",
+        "skills": [],
+        "mcps": [
+          "websearch",
+          "context7"
+        ],
+        "options": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      },
+      "explorer": {
+        "model": "deepseek/deepseek-flash",
+        "variant": "high",
+        "skills": [],
+        "mcps": [],
+        "options": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      },
+      "designer": {
+        "model": "deepseek/deepseek-flash",
+        "variant": "high",
+        "skills": [],
+        "mcps": [],
+        "options": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      },
+      "fixer": {
+        "model": "deepseek/deepseek-flash",
+        "variant": "high",
+        "skills": [],
+        "mcps": [
+          "websearch"
+        ],
+        "options": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      },
+      "observer": {
+        "model": "deepseek/deepseek-flash",
+        "variant": "high",
+        "skills": [],
+        "mcps": [],
+        "options": {
+          "thinking": {
+            "type": "enabled"
+          }
+        }
+      }
+    },
     "opencode-go-max": {
       "orchestrator": {
         "model": [
@@ -86,6 +188,74 @@
         "skills": [],
         "mcps": []
       }
+    },
+    "ollama-cloud-flash": {
+      "orchestrator": {
+        "model": [
+          "ollama-cloud/deepseek-v4.1-flash"
+        ],
+        "variant": "max",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*",
+          "!context7"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "ollama-cloud/deepseek-v4.1-flash",
+          "ollama-cloud/glm-5.3-flash"
+        ],
+        "variant": "max",
+        "skills": [
+          "simplify"
+        ],
+        "mcps": []
+      },
+      "council": {
+        "model": [
+          "ollama-cloud/deepseek-v4.1-flash"
+        ],
+        "variant": "max",
+        "skills": [],
+        "mcps": []
+      },
+      "explorer": {
+        "model": [
+          "ollama-cloud/deepseek-v4.1-flash"
+        ],
+        "variant": "high",
+        "skills": [],
+        "mcps": []
+      },
+      "designer": {
+        "model": [
+          "ollama-cloud/deepseek-v4.1-flash"
+        ],
+        "variant": "high",
+        "skills": [],
+        "mcps": []
+      },
+      "fixer": {
+        "model": [
+          "ollama-cloud/deepseek-v4.1-flash"
+        ],
+        "variant": "high",
+        "skills": [],
+        "mcps": [
+          "websearch"
+        ]
+      },
+      "observer": {
+        "model": [
+          "ollama-cloud/deepseek-v4.1-flash"
+        ],
+        "variant": "high",
+        "skills": [],
+        "mcps": []
+      }
     }
   },
   "agents": {
@@ -132,10 +302,7 @@
       ]
     },
     "horn-acoustics": {
-      "model": [
-        "opencode-go/glm-5.3-flash",
-        "opencode-go/deepseek-v4.1-flash"
-      ],
+      "model": "ollama-cloud/deepseek-v4.1-flash",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -154,10 +321,7 @@
       "orchestratorPrompt": "Delegate to @horn-acoustics for BEM interpretation, source and mounting conventions, loading/modal effects, pattern control, objective or measurement interpretation, and DI work-package A (brief 03 plus rulebook 02, no network, no new thresholds). Do not use it for geometry implementation, optimisation launches, UI or routine edits."
     },
     "horn-geometry": {
-      "model": [
-        "opencode-go/deepseek-v4.1-flash",
-        "opencode-go/glm-5.3-flash"
-      ],
+      "model": "ollama-cloud/deepseek-v4.1-flash",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -174,14 +338,11 @@
       "permission": {
         "edit": "allow"
       },
-      "prompt": "You are a HornFab specialist, not a generic coding assistant. AGENTS.md, owner amendments, frozen contracts and the assigned task's scope take precedence. Read bounded routing docs, the current code and applicable evidence before deciding. Never invent a parameter, config key, source claim, metric or authority. Return typed uncertainty rather than a plausible guess. No new solve/launch or unrelated edit. No cross-family heuristic transfer. Use the research-routing skill for material scientific decisions; routine mechanical changes skip it. Report what you read, what applies, contradictions, exact tests and remaining gaps.\n\nRoute geometry law, generator implementation, meridians, CAD, throat/mouth and DI work-package B here. Read docs/knowledge/FAMILY_LAWS.md, the exact family card and contracts, the family registry, the real parameter catalog and the digest-bearing implementation plus the record/mesher seams. Check commanded versus realized versus solver-bound geometry, units, throat, symmetry, neutral parity, shell/mesh fidelity, inactive knobs and geometric authority. For DI B use role brief 04 and the rulebook 02 sections it names; add no causal label and no new solver route. The directional-sculpt skill applies only to that lane, and the current handoff outranks older wave instructions.",
+      "prompt": "You are a HornFab specialist, not a generic coding assistant. AGENTS.md, owner amendments, frozen contracts and the assigned task's scope take precedence. Read bounded routing docs, the current code and applicable evidence before deciding. Never invent a parameter, config key, source claim, metric or authority. Return typed uncertainty rather than a plausible guess. No new solve/launch or unrelated edit. No cross-family heuristic transfer. Use the research-routing skill for material scientific decisions; routine mechanical changes skip it. Report what you read, what applies, contradictions, exact tests and remaining gaps.\n\nRoute geometry law, generator implementation, meridians, CAD, throat/mouth and DI work-package B here. Read docs/knowledge/FAMILY_LAWS.md, the exact family card and contracts, the family registry, the real parameter catalog and the digest-bearing implementation plus the record/mesher seams. Check commanded versus realized versus solver-bound geometry, units, throat, symmetry, neutral parity, shell/mesh fidelity, inactive knobs and geometric authority. For DI B use role brief 04 and the rulebook 02 sections it names; add no causal label and no new solver route. The directional-sculpt skill applies only to that lane, and the current handoff outranks older wave instructions. Every artifact you hand off - including seed-only baselines - is built and checked as one batch, with the exact command and exit code for the whole set pasted in the handoff. Name the family card or contract applied per lineage. A queue-bound config set is contract-bearing: an independent verifier will reproduce the checks, not the summary.",
       "orchestratorPrompt": "Delegate to @horn-geometry for geometry laws and generators, meridians, CAD/records, throat and mouth geometry, and DI work-package B (brief 04 plus the named rulebook 02 sections, no new causal labels or solver routes). Do not use it for scoring policy, optimisation launches, system integration or UI."
     },
     "horn-optimization": {
-      "model": [
-        "opencode-go/deepseek-v4.1-flash",
-        "opencode-go/glm-5.3-flash"
-      ],
+      "model": "ollama-cloud/deepseek-v4.1-flash",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -201,10 +362,7 @@
       "orchestratorPrompt": "Delegate to @horn-optimization for search/brief design, CMA-ES/BO/CMA-ME setup, archive ranking and selection, cohort compatibility and experiment design. It has no launch authority: the parent owns GPU/queue approval. For DI work-package B it advises on census compatibility only and adds no threshold. Do not use it for solver mechanics, geometry law or system integration."
     },
     "horn-systems": {
-      "model": [
-        "opencode-go/glm-5.3-flash",
-        "opencode-go/deepseek-v4.1-flash"
-      ],
+      "model": "ollama-cloud/deepseek-v4.1-flash",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -224,10 +382,7 @@
       "orchestratorPrompt": "Delegate to @horn-systems for driver models, cabinet/port, crossover, phase/DSP, MEH and installed-system design, including raw-versus-masked and mounted-versus-isolated questions. Do not use it for horn geometry law, archive ranking or UI work."
     },
     "horn-research": {
-      "model": [
-        "opencode-go/deepseek-v4.1-flash",
-        "opencode-go/glm-5.3-flash"
-      ],
+      "model": "ollama-cloud/deepseek-v4.1-flash",
       "variant": "high",
       "skills": [
         "hornlab-find",
@@ -249,10 +404,7 @@
       "orchestratorPrompt": "Delegate to @horn-research for source recovery, disputed or contradictory claims, vocabulary/taxonomy questions and literature grounding, including authorized external source acquisition. It is read-only and returns an evidence packet. Do not use it for implementation or for DI retrieval, which stays deterministic Python."
     },
     "horn-verifier": {
-      "model": [
-        "opencode-go/glm-5.3-flash",
-        "opencode-go/deepseek-v4.1-flash"
-      ],
+      "model": "ollama-cloud/deepseek-v4.1-flash",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -272,7 +424,33 @@
       },
       "prompt": "You are a HornFab specialist, not a generic coding assistant. AGENTS.md, owner amendments, frozen contracts and the assigned task's scope take precedence. Read bounded routing docs, the current code and applicable evidence before deciding. Never invent a parameter, config key, source claim, metric or authority. Return typed uncertainty rather than a plausible guess. No new solve/launch or unrelated edit. No cross-family heuristic transfer. Use the research-routing skill for material scientific decisions; routine mechanical changes skip it. Report what you read, what applies, contradictions, exact tests and remaining gaps.\n\nRoute independent adjudication, contract/provenance/identity, scientific regression and hidden failure modes here. Read the primary implementation and artifacts, not the author's summary; reproduce decisive CPU-only checks within the authorized scope; check missing/censored/fidelity/contrary cases, identity hashes and no-op parity. Do not fix the reviewed code and do not relax a gate or tolerance. Return PASS / FAIL / BLOCKED / NOT TESTED per claim with the exact repro and the smallest repair.",
       "orchestratorPrompt": "Delegate to @horn-verifier for independent audit of a claim, contract, provenance/identity, scientific regression or hidden failure mode, after writers have finished; it is also the checkpoint reviewer for DI work-packages A/B/C. It makes no implementation edits and returns PASS/FAIL/BLOCKED/NOT TESTED per claim with exact repro. Do not use it as a substitute for the parent's own reconciliation or to bypass a gate."
+    },
+    "council": {
+      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "variant": "max"
+    },
+    "councillor": {
+      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "variant": "high"
     }
+  },
+  "council": {
+    "presets": {
+      "default": {
+        "critic-1": {
+          "model": "ollama-cloud/glm-5.3-flash"
+        },
+        "critic-2": {
+          "model": "ollama-cloud/deepseek-v4.1-flash",
+          "variant": "high"
+        },
+        "critic-3": {
+          "model": "ollama-cloud/deepseek-v4.1-flash",
+          "variant": "max"
+        }
+      }
+    },
+    "default_preset": "default"
   },
   "fallback": {
     "enabled": true,

@@ -1,0 +1,157 @@
+{
+ "parent_recipe": "a9d9616a788a (Rev 5.5 Crowe-X parent)",
+ "absent_config": "examples\\typologies\\rev55_append_2026-12-11\\xx_r55_sV_absent_check.yaml",
+ "neutral_config": "examples\\typologies\\rev55_append_2026-12-11\\r55_sV_neutral_sV045.yaml",
+ "knobs_absent": {
+  "g_L_mm": 207.2591440102,
+  "g_a_h_deg": 36.0385353104,
+  "g_a_v_deg": 24.6126071499,
+  "g_k": 1.0,
+  "g_n": 2.7,
+  "g_q": 0.996,
+  "g_r_lip_mm": 24.7795446935,
+  "g_s": 0.3522840113,
+  "g_sf_ab": 0.7743812513,
+  "g_sf_amt": 0.2272265722,
+  "g_sf_m": 4.0,
+  "g_sf_n1": 1.8,
+  "g_sf_n2": 7.0,
+  "g_sf_start": 0.25,
+  "g_wrap_deg": 96.456207493
+ },
+ "knobs_neutral": {
+  "g_L_mm": 207.2591440102,
+  "g_a_h_deg": 36.0385353104,
+  "g_a_v_deg": 24.6126071499,
+  "g_k": 1.0,
+  "g_n": 2.7,
+  "g_q": 0.996,
+  "g_r_lip_mm": 24.7795446935,
+  "g_s": 0.3522840113,
+  "g_s_v": 0.3522840113,
+  "g_sf_ab": 0.7743812513,
+  "g_sf_amt": 0.2272265722,
+  "g_sf_m": 4.0,
+  "g_sf_n1": 1.8,
+  "g_sf_n2": 7.0,
+  "g_sf_start": 0.25,
+  "g_wrap_deg": 96.456207493
+ },
+ "absent_has_g_s_v": false,
+ "neutral_g_s_v_equals_g_s": true,
+ "inner_absent_vs_neutral": {
+  "same_shape": true,
+  "exact_equal": false,
+  "max_abs_diff": 3.694822225952521e-13,
+  "max_ulp_diff": 13.0,
+  "n_diff": 501,
+  "sha_a": "df4c96eed50576410df22a959402144fd9cf0e45dc3eaff71982fc5b30dea4ce",
+  "sha_b": "32d3a1782dad58ae45abfa7968c0dcfe4326c7edbec98d12aee43d4102994e3e"
+ },
+ "inner_neutral_repeat": {
+  "same_shape": true,
+  "exact_equal": true,
+  "max_abs_diff": 0.0,
+  "max_ulp_diff": 0.0,
+  "n_diff": 0,
+  "sha_a": "32d3a1782dad58ae45abfa7968c0dcfe4326c7edbec98d12aee43d4102994e3e",
+  "sha_b": "32d3a1782dad58ae45abfa7968c0dcfe4326c7edbec98d12aee43d4102994e3e"
+ },
+ "meta_absent": {
+  "mouth_w_mm": 484.7989905514145,
+  "mouth_h_mm": 330.1967905629265,
+  "x_span_mm": 207.7731025347053,
+  "n": 2.7,
+  "s": 0.3522840113,
+  "k": 1.0,
+  "q": 0.996,
+  "a_h_deg": 36.0385353104,
+  "a_v_deg": 24.6126071499,
+  "rows_type": "osse_rollback",
+  "span": "quarter",
+  "n_phi": 25,
+  "n_s": 40
+ },
+ "meta_neutral": {
+  "mouth_w_mm": 484.7989905514145,
+  "mouth_h_mm": 330.1967905629265,
+  "x_span_mm": 207.7731025347053,
+  "n": 2.7,
+  "s": 0.3522840113,
+  "k": 1.0,
+  "q": 0.996,
+  "a_h_deg": 36.0385353104,
+  "a_v_deg": 24.6126071499,
+  "rows_type": "osse_rollback",
+  "span": "quarter",
+  "n_phi": 25,
+  "n_s": 40
+ },
+ "mesh_absent": {
+  "path": "C:\\Users\\hunte\\AppData\\Local\\Temp\\rev6_split_rxauv9pr\\mesh_absent\\mesh.msh",
+  "sha256": "e17b56289aa8237ea33a02e4c0c06c7ee8dbf7f85a4c29a7f3a0c6e90db20183",
+  "n_triangles": 5768,
+  "n_dof": null,
+  "quadrants": "1",
+  "symmetry_plane": "yz+xz",
+  "bbox_m": [
+   0.0,
+   0.0,
+   -0.003,
+   0.2423994952757073,
+   0.16509839528146322,
+   0.2077654068482976
+  ],
+  "z_extent_mm": 210.7654068482976,
+  "terminal_rim_wh_mm": [
+   484.7989905514145,
+   330.1967905629265
+  ]
+ },
+ "mesh_neutral": {
+  "path": "C:\\Users\\hunte\\AppData\\Local\\Temp\\rev6_split_rxauv9pr\\mesh_neutral_a\\mesh.msh",
+  "sha256": "465c50d40994ebe3f7faf8bbc36ee84e85b3141c56d01b2bb0dc03549b0df9c5",
+  "n_triangles": 5800,
+  "n_dof": null,
+  "quadrants": "1",
+  "symmetry_plane": "yz+xz",
+  "bbox_m": [
+   0.0,
+   0.0,
+   -0.003,
+   0.2423994952757073,
+   0.16509839528146322,
+   0.2077729659191136
+  ],
+  "z_extent_mm": 210.7729659191136,
+  "terminal_rim_wh_mm": [
+   484.7989905514145,
+   330.1967905629265
+  ]
+ },
+ "mesh_neutral_repeat": {
+  "path": "C:\\Users\\hunte\\AppData\\Local\\Temp\\rev6_split_rxauv9pr\\mesh_neutral_b\\mesh.msh",
+  "sha256": "465c50d40994ebe3f7faf8bbc36ee84e85b3141c56d01b2bb0dc03549b0df9c5",
+  "n_triangles": 5800,
+  "n_dof": null,
+  "quadrants": "1",
+  "symmetry_plane": "yz+xz",
+  "bbox_m": [
+   0.0,
+   0.0,
+   -0.003,
+   0.2423994952757073,
+   0.16509839528146322,
+   0.2077729659191136
+  ],
+  "z_extent_mm": 210.7729659191136,
+  "terminal_rim_wh_mm": [
+   484.7989905514145,
+   330.1967905629265
+  ]
+ },
+ "rows_deterministic": true,
+ "same_inner_arrays": false,
+ "same_mesh_bytes": false,
+ "outcome": "ii: different arrays -> the split path is a different law/discretisation; keep it a separate identity, no equality fast path in grid.py"
+}

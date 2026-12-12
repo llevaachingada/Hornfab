@@ -6,3 +6,5 @@
 - **Useful objectives:** Evaluate the intended coverage and its frequency variation, response smoothness, loading, and physical envelope for the actual mounting and source.
 - **Limits / wrong assumptions:** A rounded rectangular mouth alone does not establish the internal wavefront or performance. Morphing and termination choices affect geometry; do not confuse radial ATH variation with an axial displacement. No universal Keele or constant-directivity targets apply to every family or brief.
 - **Sources:** [Mesher typologies](../../research/typologies/MESHER_TYPOLOGIES.md), [ATH and rolled-family correction](../../research/typologies/ROLLED_FAMILY_MASTER_RESEARCH_2026-11-15.md).
+
+- **Provisional signed body relief evidence (2026-12-10):** [KH-045](../claims/KH-045_signed_body_sculpt_screen_tradeoff.md), [100-arm cohort](../../evidence/fold_study_2026-12-10/README.md). This tests derived R-OSSE/roll/beak hosts, not native OS-SE/ATH. Candidate native OSSE transfer requires exact native shell/source parity; do not assume a sign law or reinterpret an axial lip edit.

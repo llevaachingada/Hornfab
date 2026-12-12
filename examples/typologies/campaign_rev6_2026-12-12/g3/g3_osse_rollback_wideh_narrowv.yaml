@@ -1,0 +1,134 @@
+name: g3_osse_rollback_wideh_narrowv
+family: FREEFORM
+description: 'G3 Arm A (2026-12-12): Home-size osse_rollback body/termination, re-bounded
+  after the 2026-12-11 freeform-hybrid night (40 solves, 0 W1-eligible; realised H 70-74 /
+  V 54-63, best worst-plane wobble 3.49). Aim: a wider H and a narrower V beam. G2 replay
+  found archived osse_rollback designs at worst-plane 2.0 deg that miss only on the angle
+  window (H 71-73 / V 55-60), and two in-window benchmark designs at H 75.3 / V 54.2. Their
+  knobs (a_h 36.9-39.0, a_v 27.1, wrap 155-157, sf_amt 0.15, sf_ab 0.70-0.81, L 206-211,
+  n 2.7-3.1, s 0.33-0.35, r_lip 21) define the region this box must reach: lowering a_v
+  alone does not narrow the realised V (the archived V 54 designs use a_v 27.1), so the
+  box keeps the approved V range 20-28 and extends wrap and sf_ab to the measured region.
+  Bounds: L 200-220, a_h 34-40, a_v 20-28, k 0.8-1.6, s 0.2-0.55, n 1.8-3.2, r_lip 10-26,
+  wrap 100-165, sf_ab 0.65-1.0, sf_amt 0-0.25, sf_m 4, q 0.996 fixed. Seed is the Home-scaled
+  FAV-001 cousin parent. LABELED HYPOTHESIS-SHAPE EXPERIMENT, not a Crowe/ATH replica.
+  New identity: bounds changed, so this is a new run, not a resume of the 2026-12-11 run.
+  Size policy is the Home brief soft policy; the osse_rollback grid schema has no
+  generator.size_policy key.'
+brief_file: ../../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+generator:
+  name: grid
+  rows:
+    type: osse_rollback
+  n_phi: 49
+  n_s: 96
+  wall_thickness_mm: 3.0
+  seed_policy: explicit
+  span: quarter
+seed_params:
+  g_L_mm: 220.0
+  g_a_h_deg: 36.0
+  g_a_v_deg: 23.5
+  g_k: 1.05
+  g_n: 2.2
+  g_q: 0.996
+  g_r_lip_mm: 18.0
+  g_s: 0.38
+  g_sf_ab: 1.0
+  g_sf_amt: 0.0
+  g_sf_m: 4.0
+  g_sf_n1: 1.8
+  g_sf_n2: 7.0
+  g_sf_start: 0.25
+  g_wrap_deg: 110.0
+bounds:
+  g_L_mm:
+    lo: 200.0
+    hi: 220.0
+    search: true
+  g_a_h_deg:
+    lo: 34.0
+    hi: 40.0
+    search: true
+  g_a_v_deg:
+    lo: 20.0
+    hi: 28.0
+    search: true
+  g_k:
+    lo: 0.8
+    hi: 1.6
+    search: true
+  g_n:
+    lo: 1.8
+    hi: 3.2
+    search: true
+  g_q:
+    lo: 0.996
+    hi: 0.996
+    search: false
+  g_r_lip_mm:
+    lo: 10.0
+    hi: 26.0
+    search: true
+  g_s:
+    lo: 0.2
+    hi: 0.55
+    search: true
+  g_sf_ab:
+    lo: 0.65
+    hi: 1.0
+    search: true
+  g_sf_amt:
+    lo: 0.0
+    hi: 0.25
+    search: true
+  g_sf_m:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  g_sf_n1:
+    lo: 1.8
+    hi: 1.8
+    search: false
+  g_sf_n2:
+    lo: 7.0
+    hi: 7.0
+    search: false
+  g_sf_start:
+    lo: 0.25
+    hi: 0.25
+    search: false
+  g_wrap_deg:
+    lo: 100.0
+    hi: 165.0
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 160
+  budget_counts: valid
+  max_attempts: 400
+  sigma0: 0.10
+  seed: 912402
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_v1

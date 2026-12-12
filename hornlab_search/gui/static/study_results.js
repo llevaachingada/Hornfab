@@ -13,7 +13,7 @@ import { chart, catColor, fmt, isobarMap, logTicks, niceTicks, polarMap } from "
 import { init3d } from "./view3d.js";
 import { initBalloon3d } from "./balloon.js";
 import { addIdentityMarkers, designSpaceLimits, drawStudyCharts, paretoLimits } from "./study_charts.js";
-import { RESULT_PHASES } from "./studies.js";
+import { RESULT_PHASES, renderLearningWorkspace } from "./studies.js";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
 const HASH = /^[0-9a-f]{6,64}$/i;
@@ -28,6 +28,8 @@ const RESULT_TABS = [
   { id: "results", label: "Overview" },
   { id: "horns", label: "Horns" },
   { id: "explore", label: "Explore" },
+  { id: "learning", label: "Learning" },
+  { id: "setup", label: "Setup" },
 ];
 
 const esc = value => String(value ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -490,6 +492,81 @@ function oldPhaseLinks(state) {
     .join(" · ");
 }
 
+function monitorStateText(value) {
+  const state = String(value || "unknown");
+  const text = {
+    stale_running: "recorded running / worker not found",
+    running_unconfirmed: "recorded running / worker unconfirmed",
+    stopping: "stop requested",
+  }[state];
+  return text || label(state);
+}
+
+function monitorNotice(state) {
+  const monitor = state.study?.monitor;
+  if (!monitor || typeof monitor !== "object") return "";
+  const shape = String(monitor.state || monitor.status || "");
+  const worker = monitor.worker || {};
+  if (shape === "stale_running" || shape === "running_unconfirmed") {
+    return `<p role="status" class="alert warn"><strong>Recorded running; worker not confirmed.</strong> ${esc(monitor.status_detail || "No live worker evidence is recorded.")} Package <span class="mono">${esc(String(monitor.package?.id || "—").slice(0, 16))}</span>. This is recorded state, not proof the process is alive.</p>`;
+  }
+  if (shape === "terminal") {
+    return `<p class="alert info"><strong>Terminal:</strong> ${esc(label(String(monitor.raw_status || "unknown")))}. The registry records no completion timestamp.</p>`;
+  }
+  if (shape === "executing" && worker.state === "alive" && !worker.creation_identity) {
+    return `<p class="muted">Worker PID ${esc(worker.pid ?? "—")} is alive; its creation identity is not recorded, so liveness is PID-only.</p>`;
+  }
+  return "";
+}
+
+function mergedBo(state) {
+  const bo = value => value && typeof value === "object" ? value : {};
+  return {
+    ...bo(state.overview?.data?.bo),
+    ...bo(state.dataPanel?.data?.bo),
+    ...bo(state.learning?.execute?.data?.bo),
+    ...bo(state.learning?.explain?.data?.bo),
+  };
+}
+
+function renderLearning(state) {
+  if (state.loadingOverview && !state.learning) return loadingBlock("Loading recorded learning diagnostics…");
+  return renderLearningWorkspace({ bo: mergedBo(state) }, state.study, state.rootRef);
+}
+
+function renderSetup(state) {
+  const study = state.study || {};
+  const spec = study.spec && typeof study.spec === "object" ? study.spec : {};
+  const bo = mergedBo(state);
+  const run = bo.run && typeof bo.run === "object" ? bo.run : {};
+  const ds = bo.data_summary && typeof bo.data_summary === "object" ? bo.data_summary : {};
+  const policy = spec.policy && typeof spec.policy === "object" ? spec.policy : {};
+  const search = spec.search && typeof spec.search === "object" ? spec.search : {};
+  const training = ds.training && typeof ds.training === "object" ? ds.training : null;
+  const rows = [
+    ["Study", `${study.id || "—"} · revision ${study.revision ?? "—"}`],
+    ["Registry root", study.root_label || state.rootRef || "not resolved"],
+    ["Task", spec.task?.name || spec.task || "not recorded"],
+    ["Brief", spec.brief?.name || spec.brief || "not recorded"],
+    ["Proposal policy", policy.proposal_policy || policy.mode || "not recorded"],
+    ["Fitness", search.fitness || "native J (no separate fitness key recorded)"],
+    ["Cohort / fit", training
+      ? `${fmtNum(training.n, 0)} rows, min ${fmtNum(training.n_min, 0)}; ${Array.isArray(training.active_keys) ? training.active_keys.length : "—"} active keys`
+      : "not recorded"],
+    ["Bounds", spec.bounds ? JSON.stringify(spec.bounds) : "not recorded in the study spec"],
+    ["Fidelity / lane", run.lane || "not recorded"],
+    ["Budget", run.budget ? JSON.stringify(run.budget) : "not recorded"],
+    ["Pins", spec.pins || spec.pins_hash || "not recorded"],
+    ["Source", spec.source ? JSON.stringify(spec.source) : "not recorded"],
+  ].map(([key, value]) => `<tr><th>${esc(key)}</th><td class="mono">${esc(String(value))}</td></tr>`).join("");
+  return `<section class="study-setup" aria-label="Setup">
+    <h2>Setup and identity</h2>
+    <p class="muted">Immutable study spec, policy, cohort, budget and pins as recorded. This page does not launch, reconcile or mutate a run.</p>
+    <div class="tbl-wrap"><table><tbody>${rows}</tbody></table></div>
+    <details class="study-advanced"><summary>Raw study spec</summary><pre class="mono" style="white-space:pre-wrap">${esc(JSON.stringify(spec, null, 1))}</pre></details>
+  </section>`;
+}
+
 function renderShell(state) {
   const study = state.study || {};
   const title = study.name || study.question || study.spec?.question || "Study results";
@@ -497,16 +574,19 @@ function renderShell(state) {
   const tabs = RESULT_TABS.map(item => `<a role="tab" aria-selected="${item.id === state.tab ? "true" : "false"}"${item.id === state.tab ? ' aria-current="page"' : ""} href="${esc(tabUrl(state, item.id))}">${esc(item.label)}</a>`).join("");
   const body = state.tab === "horns" ? renderHorns(state)
     : state.tab === "explore" ? renderExplore(state)
-      : renderOverview(state);
+      : state.tab === "learning" ? renderLearning(state)
+        : state.tab === "setup" ? renderSetup(state)
+          : renderOverview(state);
   return `<section class="study-workspace res-workspace" aria-label="Study results workspace">
   <header>
     <p><a href="#/bayes/studies">Bayes</a> / Studies / <span class="muted">Results</span></p>
     ${identityStrip(state)}
     <h1>${esc(title)}</h1>
-    <p class="muted res-meta">${esc(study.status || "unknown")}${policy ? ` · ${esc(label(policy))}` : ""} · revision ${esc(study.revision ?? "—")}${state.rootRef ? ` · <span class="mono">${esc(study.root_label || state.rootRef)}</span>` : ""}</p>
+    <p class="muted res-meta">${esc(monitorStateText(study.status))}${policy ? ` · ${esc(label(policy))}` : ""} · revision ${esc(study.revision ?? "—")}${state.rootRef ? ` · <span class="mono">${esc(study.root_label || state.rootRef)}</span>` : ""}${study.generated_utc ? ` · snapshot ${esc(study.generated_utc)}` : ""}</p>
     <nav class="res-subtabs" role="tablist" aria-label="Results views">${tabs}</nav>
     <nav class="res-oldnav muted" aria-label="Authoring phases">${renderOldNavLabel(state)} ${oldPhaseLinks(state)}</nav>
   </header>
+  ${monitorNotice(state)}
   ${state.notice ? `<p role="status" class="alert info">${esc(state.notice)}</p>` : ""}
   ${state.error ? `<p role="alert" class="alert error">${esc(state.error)}</p>` : ""}
   ${body}
@@ -594,8 +674,13 @@ function renderOverview(state) {
     || (conv?.progress && typeof conv.progress === "object" ? conv.progress : null) || {};
   const counts = data.call_counts && typeof data.call_counts === "object" ? data.call_counts : {};
   const arms = Array.isArray(conv?.arms) ? conv.arms : [];
-  const bestVerify = minFinite(arms.map(arm => arm?.best_verify_j));
-  const bestScreen = minFinite(arms.map(arm => arm?.best_j));
+  const panelBestVerify = minFinite(arms.map(arm => arm?.best_verify_j));
+  const panelBestScreen = minFinite(arms.map(arm => arm?.best_j));
+  // The registry attempt journal can carry a recorded best J even when no results artifact was
+  // published.  It is the same canonical_replay value the list shows; label its source.
+  const monitorBest = state.study?.monitor?.counters?.best || {};
+  const bestVerify = panelBestVerify ?? num(monitorBest.verify?.j);
+  const bestScreen = panelBestScreen ?? num(monitorBest.screen?.j);
   const eta = conv?.eta && typeof conv.eta === "object" ? conv.eta : null;
   const etaTotal = eta ? [num(eta.screen_seconds), num(eta.verify_seconds)] : [null, null];
   const etaText = etaTotal.every(value => value != null) ? fmtDuration(etaTotal[0] + etaTotal[1]) : "—";
@@ -637,9 +722,9 @@ function renderOverview(state) {
     kpi("Band", ht.lo != null || ht.hi != null ? `${ht.lo != null ? fmtNum(ht.lo, 0) : "?"}–${ht.hi != null ? fmtNum(ht.hi, 0) : "?"} Hz` : "—",
       "scored band of the brief"),
     kpi("Best VERIFIED J", bestVerify == null ? "not yet verified" : fmtNum(bestVerify),
-      bestVerify == null ? "No verify-tier measurement is recorded." : "verify tier — the comparison endpoint"),
+      bestVerify == null ? "No verify-tier measurement is recorded." : panelBestVerify == null ? "verify tier — registry attempt journal; no results artifact" : "verify tier — the comparison endpoint"),
     kpi("Best SCREEN J", bestScreen == null ? "not yet measured" : fmtNum(bestScreen),
-      bestScreen == null ? "No screen-tier measurement is recorded." : "screen tier — never labelled verified"),
+      bestScreen == null ? "No screen-tier measurement is recorded." : panelBestScreen == null ? "screen tier — registry attempt journal; never labelled verified" : "screen tier — never labelled verified"),
     kpi("Screens used / total", `${usedScreens == null ? "—" : fmtNum(usedScreens, 0)} / ${totalScreens == null ? "—" : fmtNum(totalScreens, 0)}`,
       num(budget.attempts) != null ? `${fmtNum(budget.attempts, 0)} attempts budgeted` : ""),
     kpi("Verify used / total", `${usedVerify == null ? "—" : fmtNum(usedVerify, 0)} / ${totalVerify == null ? "—" : fmtNum(totalVerify, 0)}`,
@@ -660,7 +745,7 @@ function renderOverview(state) {
     ["Typology", ds?.typology || spec.typology || spec.task?.typology || "not recorded"],
     ["Policy", policyText(state.study) || "not recorded"],
     ["Solver / lane", run.lane || state.overview.data?.lane || "not recorded"],
-    ["Study state", state.study?.status || "unknown"],
+    ["Study state", monitorStateText(state.study?.status)],
     ["Root", state.rootRef ? `<span class="mono">${esc(state.study?.root_label || state.rootRef)}</span>` : "not resolved"],
   ].map(([key, value]) => `<dt>${esc(key)}</dt><dd>${value}</dd>`).join("");
   const comparison = `<p>Screen and verify are separate physical tiers. This page never promotes a screen J to "verified":
@@ -1536,11 +1621,21 @@ const selectionMemory = new Map();
 
 export function mountStudyResults(root, {
   studyId, tab = "results", query = "", api, rootId = null,
-  pollMs = DEFAULT_POLL_MS, onError = () => {},
+  pollMs = DEFAULT_POLL_MS, metaPollMs = null, onError = () => {},
 } = {}) {
   if (!root || !isId(studyId) || !RESULT_PHASES.includes(tab)) throw new Error("Invalid results mount");
-  if (!api || typeof api.getStudy !== "function" || typeof api.getPanel !== "function"
-    || typeof api.getObservations !== "function") throw new Error("Invalid results API");
+  if (!api || (typeof api.getStudy !== "function" && typeof api.getStudyMonitor !== "function")
+    || typeof api.getPanel !== "function" || typeof api.getObservations !== "function") throw new Error("Invalid results API");
+  const apiGetStudy = api.getStudy;
+  const getStudy = async (id, opts) => {
+    if (typeof api.getStudyMonitor === "function") {
+      try { return await api.getStudyMonitor(id, opts); }
+      catch (error) {
+        if (error?.status !== 404 && error?.status !== 405) throw error;
+      }
+    }
+    return apiGetStudy(id, opts);
+  };
   const params = new URLSearchParams(query || "");
   let rootRef = isId(rootId || "") ? rootId : (isId(params.get("root") || "") ? params.get("root") : null);
   const initial = {
@@ -1555,6 +1650,7 @@ export function mountStudyResults(root, {
     root, api, studyId, tab, rootRef, selection: null,
     study: null, studyHasPackage: false,
     overview: null, dataPanel: null, overviewError: null, loadingOverview: false,
+    learning: null,
     rows: [], total: 0, page: 1, localPage: 1, sort: "best_j", filter: "all", search: "",
     group: true, scanned: false, scanning: false, scanTruncated: false,
     loadingList: false, listError: null, listReason: null, listStatus: null, states: null,
@@ -1563,7 +1659,8 @@ export function mountStudyResults(root, {
     notice: "", error: "", busy: false, op: 0, focus: null,
   };
   if (selection) state.selection = selection;
-  let disposed = false, controller = null, timer = null, paint = 0;
+  let disposed = false, controller = null, metaController = null, timer = null, paint = 0;
+  let metaFailures = 0;
 
   const draw = () => {
     if (disposed) return;
@@ -1607,6 +1704,10 @@ export function mountStudyResults(root, {
     }
     if (state.tab === "explore") {
       try { drawExploreCharts(state); } catch (error) { onError(error); }
+      return;
+    }
+    if (state.tab === "learning") {
+      try { drawStudyCharts(root, state.learning?.execute || state.overview); } catch (error) { onError(error); }
     }
   }
 
@@ -1672,7 +1773,7 @@ export function mountStudyResults(root, {
   }
 
   async function refreshStudy() {
-    const result = await get(api.getStudy, [studyId, { root: rootRef, signal: controller?.signal }]);
+    const result = await get(getStudy, [studyId, { root: rootRef, signal: controller?.signal }]);
     if (!result.ok) {
       if (result.aborted) return false;
       state.error = "The study record could not be loaded.";
@@ -1802,6 +1903,37 @@ export function mountStudyResults(root, {
     } finally {
       if (!disposed && token === state.op) {
         state.loadingExplore = false;
+        draw();
+      }
+    }
+  }
+
+  async function refreshLearning() {
+    state.loadingOverview = true;
+    state.overviewError = null;
+    draw();
+    const token = ++state.op;
+    controller?.abort();
+    controller = new AbortController();
+    try {
+      const [explain, execute, dataPanel] = await Promise.all([
+        get(api.getPanel, [studyId, "explain", { root: rootRef, signal: controller.signal }]),
+        get(api.getPanel, [studyId, "execute", { root: rootRef, signal: controller.signal }]),
+        state.dataPanel ? Promise.resolve({ ok: true, payload: state.dataPanel })
+          : get(api.getPanel, [studyId, "data", { root: rootRef, signal: controller.signal }]),
+      ]);
+      if (disposed || token !== state.op) return;
+      state.learning = {
+        explain: explain.ok ? explain.payload : null,
+        execute: execute.ok ? execute.payload : null,
+      };
+      if (execute.ok) state.overview = execute.payload;
+      if (dataPanel?.ok) state.dataPanel = dataPanel.payload;
+      if (!explain.ok && !explain.aborted) { state.overviewError = explain.error; onError(explain.error); }
+      if (!execute.ok && !execute.aborted) { state.overviewError = execute.error; onError(execute.error); }
+    } finally {
+      if (!disposed && token === state.op) {
+        state.loadingOverview = false;
         draw();
       }
     }
@@ -2017,33 +2149,90 @@ export function mountStudyResults(root, {
   root.addEventListener("change", change);
   root.addEventListener("submit", submit);
 
+  const refreshTab = async () => {
+    if (tab === "horns") {
+      // Keep a user's full scan/search result stable; a page-only poll would replace it.
+      if (state.scanned || state.search.trim() || state.filter !== "all") return;
+      await refreshHorns();
+    } else if (tab === "explore") {
+      await refreshExplore();
+    } else if (tab === "learning") {
+      await refreshLearning();
+    } else {
+      await refreshOverview();
+    }
+  };
+
+  const scheduleMeta = () => {
+    if (disposed) return;
+    if (timer != null) clearTimeout(timer);
+    const base = Number.isFinite(metaPollMs) && metaPollMs > 0 ? Math.max(25, metaPollMs)
+      : Number.isFinite(pollMs) && pollMs > 0 ? Math.max(5000, pollMs) : 0;
+    if (!base) return;
+    const delay = metaFailures ? Math.min(60000, base * Math.pow(2, Math.min(metaFailures, 3))) : base;
+    timer = setTimeout(() => { void pollMetadata(); }, delay);
+  };
+
+  async function pollMetadata() {
+    if (disposed || state.busy) { scheduleMeta(); return; }
+    if (typeof document !== "undefined" && document.hidden) { scheduleMeta(); return; }
+    const previous = state.study;
+    const prevMonitor = previous?.monitor;
+    metaController?.abort(); metaController = new AbortController();
+    try {
+      const result = await get(getStudy,
+        [studyId, { root: rootRef, signal: metaController.signal }]);
+      if (disposed) return;
+      if (!result.ok) {
+        if (!result.aborted) {
+          metaFailures += 1;
+          state.notice = "Metadata refresh failed; showing the last successful snapshot.";
+          draw();
+        }
+        return;
+      }
+      const next = result.payload || {};
+      const revisionChanged = Boolean(previous && previous.revision !== next.revision);
+      const statusChanged = !previous || previous.status !== next.status;
+      const workerChanged = prevMonitor?.worker?.state !== next.monitor?.worker?.state;
+      const packageChanged = prevMonitor?.package?.status !== next.monitor?.package?.status;
+      state.study = next;
+      state.studyHasPackage = next.package_present === true || next.package != null;
+      if (!rootRef && isId(next.root || "")) rootRef = next.root;
+      metaFailures = 0;
+      const live = ["executing", "preparing", "queued", "running"].includes(String(next.status || ""));
+      if (revisionChanged) {
+        state.notice = "Study revision changed; reloading the current view.";
+        await refreshTab();
+      } else if (live && statusChanged) {
+        await refreshTab();
+      } else if (statusChanged || workerChanged || packageChanged) {
+        draw();
+      }
+    } catch (error) {
+      if (error?.name !== "AbortError") { metaFailures += 1; onError(error); }
+    } finally {
+      scheduleMeta();
+    }
+  }
+
   (async () => {
     if (!(await refreshStudy())) { draw(); return; }
     if (tab === "horns") await refreshHorns();
     else if (tab === "explore") await refreshExplore();
+    else if (tab === "learning") await refreshLearning();
     else await refreshOverview();
   })().catch(error => { if (error?.name !== "AbortError") { state.error = "The Results workspace could not be loaded."; onError(error); draw(); } });
 
-  if (Number.isFinite(pollMs) && pollMs > 0) {
-    timer = setInterval(() => {
-      if (disposed || state.busy) return;
-      const running = ["running", "queued"].includes(state.study?.status);
-      if (!running) return;
-      if (tab === "horns") {
-        // Keep a user's full scan/search result stable; a page-only poll would replace it.
-        if (state.scanned || state.search.trim() || state.filter !== "all") return;
-        void refreshHorns();
-      } else if (tab === "explore") { void refreshExplore(); }
-      else { void refreshOverview(); }
-    }, Math.max(5000, pollMs));
-  }
+  scheduleMeta();
 
   return () => {
     disposed = true;
     state.op += 1;
     clearTimeout(state.scanTimer);
     controller?.abort();
-    if (timer != null) clearInterval(timer);
+    metaController?.abort();
+    if (timer != null) clearTimeout(timer);
     disposeViewers();
     try {
       root.removeEventListener("click", click);

@@ -26,7 +26,9 @@ Read `CLAUDE.md` first, then `docs/CONTINUITY.md`. The plan in `docs/plan/` is t
 
 - **Ordinary commits and development-branch pushes:** run the targeted slice for what you changed.
   `.venv\Scripts\python.exe tools/agent/test_runner.py --target <core|gui|mesh|search|research>`
-  runs serially with the BLAS thread caps; `git diff --name-only | .venv\Scripts\python.exe
+  runs serially by default with the BLAS thread caps; add `--workers 2` or `3` for a substantial
+  offline slice when resources permit. Parallel targets refuse a live full-suite holder; native
+  remains serial. `git diff --name-only | .venv\Scripts\python.exe
   tools/agent/test_runner.py --mapped` prints the conservative test-file list for the change,
   `NATIVE` for native-only work, or `FULL` when the change reaches shared code. `--target list`
   lists the slices.

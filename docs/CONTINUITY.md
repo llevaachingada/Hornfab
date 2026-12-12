@@ -1,5 +1,249 @@
 # CONTINUITY
 
+## 2026-12-12 (integrator cleanup + handoff batch) - all work committed, PR #90 open into main
+
+- **Status:** cleanup and handoff batch complete. Branch `task/rev55-sci-2026-12-11` pushed with 58 commits ahead of `origin/main`; PR #90 open into `main` targeting contributor who will import down from main. All files committed including large v12_diag readout.json files (15.6 MB + 48.8 MB, per user directive overriding 10 MB gate). Targeted validation green: 101 pytest passed in 27.35s, node --test on 4 .mjs files all pass, node --check on 5 static JS files exit 0, compileall exit 0.
+
+- **Index/CODE_MAP coverage:** New INDEX lines added for ~15 new docs (gui_unification, v12_diag, rev6 handoffs, KH-046, etc.). New CODE_MAP lines added for run_union, study_monitor, v12_diagnostics, rev6 tools.
+
+- **CONVENTIONAL COMMITS:** 6 groups on `task/rev55-sci-2026-12-11`: feat(gui), feat(test), feat(metrics), feat(rev6), docs(rev6), docs(gui).
+
+- **Targeted tests only** (not full offline suite) passed before push.
+
+- **Umbrella mirror** `C:/Users/hunte/Hrns/.opencode/oh-my-opencode-slim.json` synced to match repo copy (pinned `:1017` model IDs); `doctor` exits 0.
+
+## 2026-12-12 (01:05 ET, integrator sweep) - all-branch close-out: Rev6 parity v2 PASS, smoke S3 FAIL, push-rule debt closed
+
+- **Status:** parent-integrator sweep across every branch/worktree at the owner's direction. Branch `task/rev55-sci-2026-12-11` (61 commits over `origin/main` at sweep start, no upstream) is pushed herewith together with this checkpoint; the `research/hf-speed-2026-12-11` dirty set is committed on its own branch in the same sweep and pushed. All other tracked branches were verified in sync with their upstreams after `git fetch` (2026-12-12 00:35 ET). Unmerged-but-pushed branches (no push gap; merge is a separate decision): `claude/hungry-sinoussi-4bc609`, `docs/readme-refresh`, `fix/targeted-bo-preflight-2026-11-30`, `research/hf-speed-2026-12-11`, `task/08-home-reseed-2026-12-08`. Frozen runtime copies `hornlab-runtime-rev6a/b/c` were clean and stayed read-only.
+- **Push-rule debt (recorded, not rewritten):** an independent audit verified that no commit after `0048b162` touched `CONTINUITY.md`, `ISSUES.md` or `ACTIVE_STATE.md`, yet the branch was about to be pushed. History was **not** rewritten (runtime pins and lane receipts cite commit hashes); this entry, the companion `ISSUES.md` section and the corrected `ACTIVE_STATE.md` close the debt in the pushing commit. Lanes other than the integrator should keep their own cluster commits but must not push without both logs in the same commit.
+- **Rev 6 measured updates since the 19:30 entry:** S2 PASS v2 stands (`speaker_fitness.py` kappa pinned, grid identity derived). S1 parity v1 FAIL (~2.3-2.5 dB on-axis, interpolation across 180-degree phase steps; shared samples agreed <=0.01 dB) was superseded by parity v2: commit `8499b4b9` records **both cases all_pass**. Smoke v2 then **FAILS S3**: `speaker_score` refuses every fresh solve because `case.json` has no `solver_meta`; S3 FAIL, Queue 2 stays blocked, SPK-12H/12L configs committed for the record only (no launch sign-off implied).
+- **Pause-driver defects found by audit, fixed by the owning lane:** `pause_and_run.ps1`/`smoke_kill_resume.ps1` resolved the repo root one level short (cwd landed in `docs\`) and a first relaunched session aborted on PS 5.1 stderr promotion, leaving the queue parked. Fixed on disk (four-level resolution + `pyproject.toml` guard; native calls under Continue inside try/finally so PAUSE is always removed on the step path) and relaunched ~00:33 ET; at the 01:04 check the queue was correctly `paused` inside the session. Residual: the wait window must exceed the longest job timeout (9000 s class) or the driver can time out before the boundary.
+- **Lanes committed their own clusters during the sweep** (not integrator-authored): GUI study monitor / run union (`a7b6d66f`), `test_runner --workers` (`ffd16a34`), STATUS_A parity/smoke record (`8499b4b9`). Remaining working-tree state deliberately **not** committed here, with reasons in `ISSUES.md` 2026-12-12: lane watcher state (`.seen_*.json`), live session `.out` logs still being appended, and the build-lane STEP B-reps.
+- **Build-lane STEPs:** `hornfab-build-lane` dirty entries are exclusively 124 untracked STEP files under `docs/evidence/printable_horns_2026-12-08/` (~229 MB in that folder). Per the existing INDEX precedent (STEP B-reps regenerate in ~2 minutes; STL committed), they stay uncommitted pending an owner storage/ignore decision - see `ISSUES.md`.
+- **Next:** Lane S/A closes the smoke `solver_meta` refusal; Lane A re-pins/verifies the rev6c runtime (audit found STATUS_A claiming `50fcbcce` vs disk `7ec2ef91`); Queue 2 remains gated on S1-S3 sign-off. No ranking or promotion is claimed by this sweep.
+
+## 2026-12-11 (19:30 ET, Rev 6.2 campaign start) - frozen runtime, Queue 1 live, R1-R5 fixed
+
+- **Status:** the Rev 6.2 whole-loudspeaker campaign is LIVE. Queue 1 runs from the frozen runtime
+  copy `hornlab-runtime-rev6a` (`ff6ccbc3`); a second frozen copy `hornlab-runtime-rev6b`
+  (`3884cd4b`) waits on the rev6a runner pid and starts Queue 1 items 4-5 automatically, so the GPU
+  never idles between copies and never has two controllers. §5.1 proof: [REV6_RUNTIME_PROOF](../evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md);
+  state: [STATE_W0](../evidence/campaign_rev6_2026-12-12/STATE_W0.md); check-in: [CHECKIN 19:30](../evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-11_1930.md).
+- **Measured:** installed solve p50 **8.6 min** (7b8c 8.7, 5f97 8.5), baseline 1222 MiB, peak
+  3585 MiB. Charge so far ≈0.5 h of the 120 h budget.
+- **Runtime fixes R1-R5 (main checkout, tests):** R1 typed seed logging (`_loggable_terms`, logging
+  only), R2 GRID wall analysis reads `params.grid.knobs` and reports unresolvable knobs instead of
+  dropping every grid knob, R3 stale-runner truth (three conditions + lock ownership; the 692-min
+  phantom is now `STALE (lock_for_other_job)` with no alert), R4 append-only night reload (done or
+  running jobs cannot be edited, removed or reordered past a pending job) + `gate.py identity --pin`,
+  R5 resume receipts where **(b) is BLOCKED** by the conservative valid-under-count (163 draws for a
+  160-cap extension, first 160 vectors identical) - fallback is fixed-cap child segments.
+- **Focused receipt:** 257 offline tests, 256 passed; the one failure
+  (`test_home_fitness_support.py::test_replay_equality_on_all_saved_cohort_responses`, `669 != 127`)
+  reproduces in the pristine runtime worktree and is a repository-count constant on git-ignored
+  `runs/`, not a replay failure. Recorded in NOTES_FOR_SENIOR; not weakened.
+- **Queue 1:** items 1-2 = 18 installed solves over the existing EPW 8 / EPW 6 system8 library
+  (12 in + 5 at 10 in), item 3 = HL-1 exact resume +150, items 4-5 = B1's HL-3/HL-2 and CL-1/2/3
+  (validated: size policy, shape_check, preflight 64 samples, seed parity, brief diff, solve-spec
+  equality). Items 6-8 (compact seed check, day-0 speaker loop, overflow) need B/S artifacts and are
+  spliced at the next check-in.
+- **Next:** check-in ~01:30 ET; Queue 2 (speaker search, 72 h) gates on B signing S1-S3.
+
+## 2026-12-11 (Scientific AI Rev 5.5) - hybrid compositions, append-night solves, discovery loop
+
+- **Status:** Rev 5.5 programme complete and shipped as docs/examples/evidence (branch `task/rev55-sci-2026-12-11`); the 21-job append night `rev55_sci_append_2026-12-11` ran unattended (16:57-17:13 UTC, 21/21 ok, peak ~1.37 GB) and its analysis is in evidence. No production module/config/queue/lock touched; `hornlab_search/` freeze honored throughout (registration package prepared in scratch, not applied). Handoff: [Rev 5.5 status and ship](handoffs/HORNFAB_REV55_STATUS_AND_SHIP_2026-12-11.md); results: [append-night results](evidence/rev55_append_2026-12-11/RESULTS_2026-12-11.md).
+- **Crowe termination (measured, resolves Rev 5.4's ambiguity):** C-direction CONFIRMED (load 0.306 at gap 2.55 → 0.589 at gap 1.41, monotone); C-gap REJECTED as pure-gap - at identical gap 2.348, n=2.70 gives 0.3241 vs (2.58, 0.232) 0.3606, so **(g_n, g_s) stay separate axes**; gap-quartic preferred over inverse-gap at the n<2 corner (0.589 measured vs 0.530 predicted). s_v per-plane split: more V-side flare improves load (0.3117 at s_v 0.45 vs neutral 0.3243 vs 0.3457 at 0.25); the split path itself is NOT a no-op (neutral 0.3243 vs archived absent-key parent 0.396) - path-scoped comparisons only.
+- **v2p rollback depth (measured):** at the W1 leader, deepening H is mildly worse (2.67 vs 1.77-class), deepening V clearly degrades V steadiness (4.14) and drifts the V angle, shallow falsifier degrades sharply (corridor miss). The leader already sits at the interior optimum - **composition A dose search closed, axis kept** for composition C registration.
+- **rows_bb_v1 hybrids (first cross-family screens):** control 12.24 → bb_h065 8.69 → bb_h100 7.71 (screen J, v11cd brief); V-backbone addition costs (+3.1). Candidates for verify-stage promotion: bb_h065/v000, bb_h100/v000.
+- **FAV008 axial:** both h_exit extremes (0.30/0.49) lose to their parents on both parents (6.20/5.57 vs 4.63; 10.49/7.19 vs 6.83) - consistent with the 0.38-0.42 interior optimum; the D-package centre cell remains the one unsolved confirm.
+- **Discovery tooling (reusable):** 1263-row v2p dataset assembled (seed-vs-eval knob bug fixed en route); ARD Matérn-5/2 GP LOAO MAE H 0.074°/V 0.053° (ridge2 0.158/0.116) after the unit-cube normalization fix - the raw-unit ARD fit silently pins (crowe screen self-check 0.199→0.046); loop scripts `discover_loop.py`/`analyze_group2.py` exercised end-to-end on real results; Composition-C dossier + pre-registration tests in scratch (mechanical once the freeze lifts - now lifted).
+- **ShinkaEvolve:** bounded grammar PoC, corrected protocol, two runs - NO MARGIN (equal best, guided mean slightly better only). Revisit only after composition C registration expands the grammar. TabICL STOP stands; SMT/SALib DEFER.
+- **Next:** composition C registration (checklist in scratch `06_registration/`), bb_h verify-stage promotion, the FAV008 centre solve, third-root Crowe dose (higher n at parent s).
+
+## 2026-12-11 (research join) - Scientific AI Rev 5.2/5.3: geometry discoveries, dispositions, ready package
+
+- **Status:** research-only scratch programme complete; no production module/config/queue/lock, no GPU solve, no sealed rep3 row. Scratch is git-ignored; the durable summary is [Scientific AI Rev 5.2/5.3 handoff](handoffs/HORNFAB_SCIENTIFIC_AI_REV53_2026-12-11.md). No production code was added, so CODE_MAP is unchanged; INDEX gets this one handoff line.
+- **Representation (decisive):** native generator knobs vs the frozen F1/F2/F3 ratios, same rows/folds: FAV008 H-RMS GP MAE 0.630 vs 1.962 (R2 0.881 vs -0.109); Crowe LOAD 0.0268 vs 0.1054 (0.939 vs 0.164). A compact 8-9 descriptor set loses 1.07-3.22x MAE and is not a literal shared vector.
+- **PySR on native knobs:** FAV008 leave-one-root-out structures put an interior `g_h_exit_frac` optimum at 0.3949/0.3941 (1-D quadratic check 0.380/0.403/0.424); fold equations test MAE 1.698/1.784 vs quadratic ridge 0.798/0.946. Crowe form `1.354/(g_n-g_s)^4 + 0.0476*(g_a_h+g_a_v) - 2.624`, per-fold refit R2 0.908/0.883, MAE 0.0372/0.0354; better than linear ridge (0.047/0.052), close to quadratic (0.028/0.021).
+- **Replay:** the pre-registered isotropic GP loses to random (+0.0848/+0.0854 deg simple regret; 34/68 flat steps); a healthy Matern/ARD GP gives -0.0923 deg / -0.0239 AUC (2/2/0, 4 paired units) - kernel health, not an information limit.
+- **TabPFN:** native knobs are a tie on FAV008 (0.4938 vs GP 0.4975 MAE) and a win on Crowe-X (0.0139 vs 0.0203) at ~0.19 s/row; offline only. Production GP is ARD Matern-5/2 with one MLL attempt; a bound-pinned flat fit would still pass finite-only gates - report-only diagnostics proposed, no rewrite.
+- **Dispositions:** FAV h_exit/h_entry optima CONTINUE; H/V alignment DEFER (unconfirmed); Crowe form CONTINUE (third root needed); descriptors STOP as replacement; C1 coupled transition CONTINUE; C2 body/termination hybrid DEFER (recipe ready); C3 area/aspect DEFER; TabICL/Shinka STOP.
+- **Ready package:** `scratch/scientific_ai_rev3_2026-12-10/08_rev53/D_package/` - 10 screen candidates (2 parents x 2x2 h_exit/v_entry + centre) + 2 archived controls; 10/10 dry-run preflight OK (5,295-5,552 dofs, cap 8,900). Not launched; owner authorization and GPU window required. 2-4 verify solves only if the screen shows a clear, consistent improvement.
+- **Holds:** D-package authorization/window, a third Crowe root, production GP diagnostics. No ranking or production adoption is proposed.
+
+## 2026-12-11 (03:07 ET) - Owner-directed horn+woofer block staged and queued after r2
+
+- **Research first:** `docs/evidence/sys_block_2026-12-11/{PLAN.md, PREREGISTRATION.md}`. State: no admissible system winner (all crossover cases `admissible_rows: []`), ideal-piston woofer, no measured two-way, no real driver model. The block is research-grade system characterization and model prioritization, **not** speaker optimization or a build claim.
+- **Adapters:** `library_leaders.py` (leader -> library case, EPW=8, frozen J6 poses, identity/ambiguity refusals, `--run-name`) and `library_overlay.py` (one accel->velocity conversion, raw DSP sum, `sin(theta)` balloon weights, J8 `readout`). 28 block tests + 148 existing system tests pass; no GPU.
+- **Free matched 10/12 diagnostic (CPU, pre-registered):** 22 EPW=6 cases, 132 width rows, 44 E_level rows, 44 raw sums, 0 refusals. Every row `fixed_pose_control`, `absolute_spl=false`, D-20 diagnostic only; 900 Hz H cone width 10in 107.7-138.5 deg vs 12in 99.8-124.4 deg. No winner.
+- **Queue:** controller swapped 35932 -> 24536 at 03:07 ET (controller-only stop; r2 runner 3700 preserved), order `r2 -> system8 -> r3 -> r4`; `system8` dry-run exit 0. The four installed fixed-pose leader cases moved from r3 into system8 J2 (no duplicate spend). J3 deferred (horn-identity confound); J5 runs pinned exactly. Live r2 unchanged.
+
+## 2026-12-11 (02:36 ET) - Successor r2 LIVE (owner-authorized restart)
+
+- Controller pid 35932 detached; `runs/nights/queue_campaign_home_2026-12-11_successor.log` shows `starting campaign_home_2026-12-11_r2`; chain r2 -> r3 -> r4.
+- Gates admitted: disk 93.42 GiB; `requires` on the P1 pair + 748a (30/30/32 valid, coherent checkpoints, run-id pins).
+- First resume `n420_d5f6_fit_c2` (`--resume runs/20261211T003653Z-screen-b5551e --budget 153`); the stale lock pid 39788 was taken over by the documented path and now names the live resume; first new row n=30 design `d1c88f079a6e`, objective 1.1961, not cached. GPU 1711/8188 MiB, 100% during the solve.
+- Runtime frozen: no imported-code or campaign-config edits until the queue completes or an integrity incident requires a pause. Old p1..p4 PAUSE files remain; successor nights have none.
+- Known setup-window limitation (OPEN, ISSUES has the exact fix): a resume writes `last_generation: null` until its first completed tell; a hard kill inside that window is a typed hold, not silent corruption. The live b5551e job completed its first tell (told 33, generation 3, `last_generation` present). The 189-row rosse cohort claim reproduces with the exact command recorded in ISSUES.
+
+## 2026-12-11 - Campaign closeout repair: scoring support, strict continuity, TuRBO/CMA-ME, gates and successor (CPU-only)
+
+- **Status:** branch `task/closeout-scorer-queue-2026-12-10`, HEAD `4d4371c1` + this commit. Focused validation: 346 + 236 + 180 production-lane tests (0 failed; 6 BoTorch capability skips in the production lane) and 64 in the sanctioned bayes lane (0 skipped); four strict-resume checks, P1 gate admission and three night dry-runs exit 0. No GPU/solve/mesh/launch; the stale lock was not touched. Owner authorization for restart still required.
+- **A (scoring):** Q-F is latent, not material - 127/127 P1 responses have full in-band impedance support, load 0, rank delta 0 on the 85 F rows. `home_w1_v1` semantics frozen; additive `fit_load_status`/`fit_size_status` support keys and an exact replay test (17) pin it. D-25.
+- **B1 (continuity):** all four narrow runs are strictly resumable at HEAD (stored `spec_sha` reproduced, 0-dispatch replay, bit-identical pending-generation vectors). Fixed a resume-only `generation` double-advance (one guarded line) that would have refused the next chunk; bounded paid-work tails 7/7/9/9 recorded and compensated at staging (153/153/151/151 -> 160 physical). D-24.
+- **B2 (TuRBO):** production `b5-journal-v2` verified (no defect); benchmark now journals exact x before evaluation with idempotent recovery; `bo/cohort.py` strict typed admission (normalize refusal, identity/dedup/constant/nonfinite, exact vs reconstructed) and one bounded fit retry. Archived rosse cohort 189 rows fits on reconstructed coordinates (the original crash is not byte-reproduced). `turbo_follow` consumes the admission and holds typed below 100 rows.
+- **B3 (CMA-ME):** opt-in `cma-me-archive-v4-w1` (W1 H 75-85 / V 45-55, 1 deg cells) added; legacy v3 archives byte-compatible; mixed/swapped pairs refused. New `qd_n420_d5f6_w1.yaml` (150 valid) admitted.
+- **C (orchestration):** gate receipts use actual valid unique rows and typed 0/75/124 classes; `resume_latest` requires an explicit pinned run (`--check`, no dispatch); lane coverage rejects double skips and pass+error; `night_status` labels F vs J; readout uses solved-mesh `size_feasibility` and support; promotion builds an explicit W1 candidate list plus native control; `turbo_follow` uses canonical W1. **Runner:** a protected advisory keeps polling (a later refusal storm still stops), NaN/Inf is a refusal, and the scoped protected-lanes file covers the four narrow configs only.
+- **Successor:** `runs/nights/campaign_home_2026-12-11_r2/r3/r4.yaml`, manifest `docs/evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md`. r2 narrow continuation + verified resumes + TuRBO/CMA-ME W1; r3 compact/hybrids + fixed-pose installed controls; r4 conditional on the frozen 0.10 deg gate. V2A, W400-J and ATH held. No launch.
+- **Backlog:** controller policy v2 (doc 12 historical section), strict `lib_shas {}` weakness, additive tail-reconciliation field, `home_w1_v1` knowledge registration. See ISSUES.
+
+## 2026-12-11 - W400 close-out: D-15 identity, preflight hardening, geometry packet (CPU-only)
+
+- **Status:** branch `task/closeout-scorer-queue-2026-12-10`, HEAD `be6b5eb4` + this commit; 180 focused tests pass; `ruff` clean; no GPU/solve/mesh/launch. Independent `horn-verifier` PASS after two audit rounds.
+- **D-15:** `objective/replay.py` adds path-free `brief_content_hash` (`brief-content-v1`), source-file provenance and inline-brief handling; `rundir`/`campaign_size_policy` add the field additively; legacy `Brief.brief_hash`, the 12-char catalog hashes and score identity are untouched. 13-config Brief==dict matrix; the historical-provenance resume hazard is documented in `NOTES_FOR_SENIOR.md`.
+- **Preflight:** seed-design hash + full generator-block hash, no-brief target/weights, `fitness`, warm-start/restarts, sigma/popsize/tolfun and more solver fields; malformed YAML is a reported load failure (exit 2); the four live control/CMA pairs remain `seed_baseline`.
+- **Geometry:** nine W400 configs + three follow-ons (`v2p_broad`, `crowe_x_expanded`, ATH `s1/s2` research-only); 12/12 size policy and preflight exit 0; seed hashes unchanged; follow-ons geometry-only (v2p 81/15, crowe_x 96/0, ATH 96/0 via `resolve_geometry`).
+- **Mapping:** `scratch/closeout_queue_2026-12-10/geometry/SUCCESSOR_QUEUE_MAPPING_2026-12-10.md` splits W400-J from W500-F and P3 carry-over; no successor YAML (would duplicate P3 or mix identities). The V2A non-CD reference is diagnostic-only.
+- **Holds:** budget ruling, D-21 J/F successor decision, V2A hold/isolate, full-mesh for the two new arms, ATH cohort, stale GPU lock pid 39788 (not removed), tracked-vs-scratch brief path. Handoff: [W400 close-out](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md); ledger: [D-15/preflight](evidence/closeout_2026-12-10/D15_AND_PREFLIGHT_LEDGER_2026-12-10.md).
+
+## 2026-12-10 (22:47 ET) - Signed fold study: provisional evidence preserved (CPU-only)
+- 100/100 screen responses, 45 paired contrasts, 5/5 parity; W1 profile 816cb3e56efdf5dd. A/B and roll unbeaten on W1, finish V out3 3.394 -> 2.821 deg (H 75.73 +/-2.82, V 50.11 +/-2.25). Only three modified arms beat their parent's W1 worst RMS with both mean angles in the window; all finish. This qualifies item 4 of 07_GPU_QUEUE_REFILL (leading A/B locally stable, not every parent).
+- Outward lower diagonal spectral RMS 41/45 and transition-region RMS 43/45; inward higher sampled minimum Re(z) and lower complex plane-wave reference mismatch 45/45. Dependent pairs, sparse 8 kHz screen, ideal source, no interior fields or causation, no universal geometry rule. Historical SHA 118fae69, no provenance sidecars, D-11 non-poolable; beak replay refusal unchanged.
+- Evidence [fold study](evidence/fold_study_2026-12-10/README.md), audit.py + audit.json (per-arm hashes), [literature/next experiment](evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md), [KH-045](knowledge/claims/KH-045_signed_body_sculpt_screen_tradeoff.md) unreviewed. Corrected Dong/Doc/Felix 2024 and verified Xiao et al. 2023 attribution without changing legacy source IDs. Cross-linked family cards and catalogs. Proposed area-preserving study and compact/diverse controls are HOLD, not staged. No GPU/mesh, queue, solver/scorer, contract or git mutation. Parent integrator to review shared docs before commit.
+
+## 2026-12-10 (21:40 ET) - Phase 4.1-4.5 complete (WP7a placement); gate G1 verified PASS
+
+- **Phase 4.1-4.5 (D-06, R-12..R-15; Agent S):** tests first, then `exact_triangle_box_v2` added
+  additively to `system/boundarylab/collision.py` (v1 byte-identical), new `system/placement/**`
+  (policy v1 record, F1-F4 predicates with witnesses, deterministic frontier), the phase-seed sign
+  fixed to `arg(horn) - arg(woofer)` (diagnostic; not a stored identity), ~1.3 MB vendored fixtures,
+  and `docs/evidence/placement_frontier_2026-12-10/`. Focused `tests/system/placement` +
+  `tests/system/test_clearance.py`: **62 passed, 0 failed, 0 skipped** (junit
+  `placement_phase4_reconcile.xml`); adjacent system suites 97 passed; mutation harness **8/8 killed**.
+  Clearance tests no longer skip on the gitignored `system_runs/`. Two findings recorded in
+  `NOTES_FOR_SENIOR.md`: a v1 edge-witness defect (v1 frozen; v2 corrects it) and a
+  `test_assembly_pose.py` vendored-fixture patch for its owner.
+- **Gate G1 verified PASS** by the independent verifier from primary artifacts: 1.1 revert recorded,
+  1.2 parity log + bounded re-run identical, 1.3 allowlist tool-authorship proven byte-for-byte,
+  1.4 refusal reproduced, 1.5 13/13 provenance tests, 1.6 cohort counts reproduced. Findings
+  reconciled here: the committed beak probes now find the repo root from their own location
+  (verifier F2), `phase0_state.txt` now carries the real 0.2 bytes instead of a command-less
+  transcript (F4), and the latent parity-tool ambiguity gap is recorded as OPEN with its exact repair
+  (F1). F3/F5/F6 wording tightened in the evidence files.
+- **4.6 blocked** (edits `config.py`/mesher adapter; campaign live); G4 stays open until it lands.
+- **First live sidecar cohort audit (D-11 in use):** 17 `provenance.json` entries so far. The 19:20 ET
+  `s4_probe` records `M hornlab_search/search/cma.py` + `M hornlab_search/search/rundir.py` (the Q2
+  edits were uncommitted when it started) — the only job with search-code dirty paths; Q2 adds only
+  the sidecar write, not scoring. Every later job is search-pure (dirty paths are `system/` only, which
+  the search does not import), so the campaign's search implementation is one state.
+- Also in the follow-up commit: the G1 reconciliation artifacts themselves (runnable probe copies,
+  the real phase-0 output bytes, tightened wording in `beak_identity.md`/`cohorts.md`).
+
+## 2026-12-10 (21:38 ET) - D-13 adopted: project preset `ollama-cloud-flash`
+
+- Owner answered D-13: adopt the working-tree preset. Committed `.opencode/oh-my-opencode-slim.json`
+  (preset `ollama-cloud-flash`, models `ollama-cloud/deepseek-v4.1-flash`; preset blocks byte-identical
+  to the umbrella mirror) and updated the AGENTS.md "Agent routing" line. Plugin validator `doctor`
+  exits 0 and reports `[preset] ollama-cloud-flash ✓` for both project layers.
+- The umbrella mirror `C:/Users/hunte/Hrns/.opencode/oh-my-opencode-slim.json` already contains the
+  same preset blocks; that umbrella directory is a git repo with no commits yet (`.opencode/` is
+  untracked there), so nothing was committed in it.
+
+## 2026-12-10 (19:58 ET) - Parity 100 % identical; d6fb8c allow-listed by the tool; Phase 6 premise broken
+
+- **1.2 parity rebuild (D-02, S-02):** 1148 designs, 1185 s, exit 0. `identical` every design with a saved mesh; `different 0`, `failed 0`, `ambiguous 0`; 6 `no_mesh` records. Per digest: 344c386e 14/14, 3ce85c 865/871 (+6 no_mesh), d6fb8c 200/200, 3c0e 63/63. Evidence `docs/evidence/closeout_2026-12-10/phase1_parity.md` (log is UTF-16).
+- **1.3 allowlist:** condition met (every d6fb8c design identical) -> `--write-allowlist` run; tool added `d6fb8c3a1154be44…` (200 identical) and refreshed the counts/dates of `344c386e…` and `3ce85c…`. Hand edits: none. The generator digest stays `3c0e…`; the beak census still refuses (`beak_v1_identity_drift`), so C stays closed.
+- **Phase 6 finding (D-09):** the four `C:/Users/hunte/Hrns/.hf_stage_hunter*` folders are already **empty** (0 files, Force-checked; last write 09:23-09:24 ET, before the plan was authored). This pass deleted/moved/uploaded nothing. The public HF dataset still holds `labs/hunter-4060/{manifest,text,solve,dataset}` tars; `manifest-000.tar` restored with `dataset/MANIFEST.json` byte-identical (sha256 `96950827…`). A full content restore (1.9-2.2 GB per tar) is an owner decision. `F_SUMMARY.md`, `f_manifests/` (zero-line manifests).
+- Phase 4 (WP7a placement) delegated to `horn-systems`; it is editing `system/boundarylab/collision.py`, `system/crossover_study.py` and `tests/system/test_clearance.py` in its own scope (not part of this commit).
+
+## 2026-12-10 (19:40 ET) - Code agent: S.3 green, Q2 provenance sidecar, phases 0-2.2 recorded
+
+- **S.3 (D-21 G-S3):** full offline suite `runs/junit/closeout_S3_full.xml`: 7440 passed / 58 failed / 40 skipped / 4 errors in 574 s; ID-level vs `baseline_2026-12-01.xml`: **0 new failures**, 13 baseline failures now pass. The 62 non-pass IDs are the BoTorch/gpytorch capability group for the bayes lane (D-04); one new capability skip (`two_way_library[turbo]`). Evidence `docs/evidence/closeout_2026-12-10/S3_full_suite.md`.
+- **Phase 0:** 0.2 digest `3c0e0079...` + True; inventory 1148 designs, multi_digest 0; grid diff empty; PRs #85-88 MERGED, #89 CLOSED. 0.5 worktree inventory written (build lane 124 untracked STEP; cleanup/explorer clean; hungry-sinoussi branch not in main). 1.1 ISSUES P0 re-apply closed WONTFIX (D-02).
+- **Q2 (D-11) provenance sidecar:** `rundir.write_run_provenance()` -> `<run_dir>/provenance.json` (`hornfab-run-provenance-v1`, one entry per start/resume: git head/branch/dirty/porcelain sha/scoped dirty paths, import path, interpreter, generators-tree sha256, family digest, config sha, path-free brief hash; best effort, never raises). Wired at `cma._prepare`, the CLI verify new-run block and `gui.study_jobs.prepare_verify_run`; `run.json` keys unchanged. 13 new tests; `--target search` 1182 passed / 47 failed / 27 skipped / 4 errors in 649 s, all 51 non-passes the pre-existing BoTorch capability group (51 in the same 128 files in S3; 18/18 captured IDs match; full-suite rerun is Phase 2.3).
+- **1.4 (D-03):** beak_v1 strict intake: 201 distinct knob vectors -> 200 distinct rebuilt designs (0 collapsed); the only recorded-vs-rebuilt diff is `params.grid.rows.parent_rows.implementation_sha256` (historical 3ce85c/d6fb vs today 3c0e) -> typed refusal `beak_v1_identity_drift`; C stays closed. Evidence `docs/evidence/closeout_2026-12-10/beak_identity.md`.
+- **1.6:** 130 runs in 2026-12-09T20:00Z..2026-12-10T23:59Z; 118fae69 (102), 0d1e30f6 (17), 23ccca8b (3), a0d75877 (8); the first three non-poolable per D-11. `cohorts.md`.
+- **2.1:** install-check.yml run 48679533370 **success** on macOS + Windows (3m10s); doctor 12 checks, 2 failed = backend + gpu (the allowed set); versions in `phase2_install_check.md`.
+- **2.2:** `tools/agent/lane_coverage.py` (union coverage, capability/env-gate classes, `--routed ID=ISSUE`) + 9 synthetic-XML tests; the two real full-suite lanes wait for an idle machine.
+- **1.2** native parity rebuild running (`parity_rebuild.log`); allowlist write only if every design is identical.
+- Campaign paused by owner at 19:22 ET (`runs/nights/campaign_home_2026-12-11_p1/PAUSE`) so this commit is the single code state the campaign resumes on; PAUSE removed after the push.
+- Also in this commit: the D-07 `mounting.aperture_blend_mm` owner amendment in AGENTS.md (Phase 4.6 precondition; sanctioned key, default 0 unchanged).
+
+## 2026-12-10 (19:20 ET) - Home campaign LAUNCHED (owner yes)
+
+- `campaign_home_2026-12-11_p1..p4` launched 19:20 ET, controller pid 22700, log `runs/nights/queue_campaign_home_2026-12-11.log`; pre-launch lanes free, VRAM 1146 MiB. First jobs: disk gate (admitted), `s4_probe` (scorer end-to-end) then `g_s4`.
+- Code freeze on imported `hornlab_search/` while it runs; code agent continues tests/docs and Q1-Q3, splice HF/source/TuRBO items after.
+- CODE_MAP: `search/home_fitness.py`; INDEX: campaign manifest; ACTIVE_STATE: live night.
+
+## 2026-12-10 (20:00 ET) - 4-night Home campaign staged for sign-off (NOT launched)
+
+- `docs/evidence/campaign_home_2026-12-11/MANIFEST.md`: nights p1-p4 (~3.5-4 days), upgraded scorer on
+  every new search, ~half the search time on sub-420/sub-400 arms, matched v11-vs-fitness pilot,
+  Crowe-neck pilot, CMA-ME, TuRBO, Crowe-X, biradial, 500-class hybrids, horn+woofer installed controls.
+  Pausable (chunked resumes + PAUSE file). Dry-run exit 0 for all four; size admission all pass.
+- Archive W1 scan (22,538 solves): no sub-400 design <= 3 deg; best <=420 is 2.75 deg; V 45-60 or H 70-85
+  windows add nothing at <=420 mm; the H plane limits narrow horns. HF/source brackets not staged.
+- Refill night (07) superseded.
+
+## 2026-12-10 (19:10 ET) - Phase S upgraded Home scorer; plan split between a code agent and the queue agent
+
+- **Phase S (D-21, owner yes):** opt-in `search.fitness: home_w1_v1` (`search/home_fitness.py`;
+  config parse; evaluator hook after size5). F = W1 A1 + load hinge/3 + angle miss + size5, capped
+  500; unmeasurable 700; failures 1000; v11 J kept in `terms.J_v11`. No objective version.
+  AGENTS.md owner amendment sanctions the key (and `mounting.aperture_blend_mm`).
+- **Evidence:** 8 unit tests; screen->verify |dF| <= 0.011 on five verify leaders; Spearman(F, W1)
+  0.96 vs 0.47 for J on cma_a; size-policy admits it; targeted 335 passed / 0 failed / 0 skipped.
+  Full offline suite (S.3) and GPU gates S4/S5 open.
+- **Plan:** Phase S placed before any GPU queue; D-21 rewritten (corrected, non-circular acceptance);
+  `08_CODE_AGENT_HANDOFF.md` hands phases S.3 and 0-6 to a second local agent with file ownership,
+  two-agent git rules and a no-runtime-edits-during-a-night rule. Queue work continues separately
+  (campaign gate script `docs/evidence/campaign_home_2026-12-11/gate.py`).
+
+## 2026-12-10 (evening) - Home goal met at verify tier under W1; refill queue staged, NOT launched
+
+- **W1 readout** (CPU, `HOME_POLICY_V1`, first connected -6 dB width) of the verify-tier responses
+  the `ig_promote_*` jobs already produced: `04d3561b8b20` 479 x 317 x 275 mm, H 77.46 +/- 1.77,
+  V 50.85 +/- 2.18, worst-plane RMS **2.18 deg**; `d22f9a6d46cd` 2.21; `cd7f1fa3199c` 2.40;
+  `63e75b9a7af8` 2.43; `8cebebf89fe7` 2.52; `d029476d576b` 2.85. The ISSUES goal (<= 500 mm,
+  windows, <= 3 deg per plane on the finer grid) is met in simulation (ideal source, unbaffled).
+- **Fitness misalignment:** Spearman(J, W1 worst RMS) 0.47 (cma_a) / 0.58 (cma_b); 0.57 / 0.70 after
+  an offline re-score under the home-goal brief. cma_a's best W1 by thirds 2.04 -> 2.13 -> 2.10; its
+  J winner beats its own seed by 0.03 deg. Resumes not staged.
+- **Refusals recorded:** the home-goal brief fails size-policy admission for search (J 1225 > half
+  the refusal penalty); every v2f `g_roundover_mm` > 0 on `d029476d576b` fails the meridian guard.
+- **Staged, not launched (owner hold for a parallel plan review):** `runs/nights/refill_home_2026-12-11.yaml`
+  - `hyb_ab` / `hyb_ba` knob-union hybrids (11 free, reseed brief, 150 evals each) + verify top 3 +
+  W1 readout; size5 admission, shape check, geometry preflight 64/64 and dry-run exit 0. Evidence
+  `docs/evidence/refill_home_2026-12-11/`; plan `07_GPU_QUEUE_REFILL.md`.
+- **New decisions:** D-21 V12-A integrated as a gated research fitness (no V12 code existed; A1 = W1;
+  Phase 3b); D-22 8-inch / dual 6-inch woofers deferred until the 10/12-inch pairing is dialled in.
+
+## 2026-12-10 (close-out) - senior decisions made and hardened into an executable plan
+
+- **Status:** docs only. The owner asked for the senior decision packet's owner questions to be
+  decided and turned into a plan a lower-reasoning orchestrator can run to completion. New package
+  [`docs/plan/closeout_2026-12-10/`](plan/closeout_2026-12-10/00_README.md): D-01..D-20 decided
+  with repo and external grounding, Phase 0-8 runbook with exact commands and gates, science
+  rulebook R-01..R-16, paste-ready agent briefs naming the skills each agent loads, acceptance
+  templates, sources with access levels (E1-E33; a Sonnet web-research pass, claims re-checked).
+- **Key decisions:** permanent `grid.py` revert (`3c0e...` is the identity; performance changes ship
+  as new versioned modules); `beak_v1` cohort = bounded repair (distinct rows collapse to one
+  re-materialised hash, so first suspect the intake reconstruction) with typed refusal fallback;
+  two validation lanes proved by union coverage (`tools/agent/lane_coverage.py`, to write); W1
+  first-connected -6 dB width is the headline (outermost = diagnostic), V band from 1600 Hz
+  approved, W3 policy ids derived from W1; WP7a placement policy v1 values fixed; new
+  `mounting.aperture_blend_mm` key via a dated amendment; run provenance sidecar `provenance.json`;
+  F verify-only; install-check dispatch; ranking across campaigns by W1, never J.
+- **Verified at authoring:** digest `3c0e0079...` accepted; lanes free, no running job;
+  `home_extension_2026-12-09` finished 11:59 ET exit 1; TuRBO failures are `GP fit failed:
+  ModelFittingError` and `GeneratedSpace.normalize: design was not produced by this space`;
+  `_phase_alignment_seed` sign is opposite to the WP7a/DspPoint contract; OpenCode preset in the
+  working tree is `deepseek-flash` (doctor exit 0), contradicting AGENTS.md (owner choice, D-13).
+- Updated: ACTIVE_STATE pointer, INDEX, integration-ledger post-merge status note, packet header
+  (decided + errata: commit `58b5a5a5`, checklist S-01..S-13). No code, GPU, install or deletion.
+- **Next:** Phase 0 steps 0.3-0.5, then Phase 1; the GPU queue refill (`07_GPU_QUEUE_REFILL.md`) is
+  researched and staged next, not launched.
+
 ## 2026-12-10 (later) - evidence and research artifacts committed for handoff
 
 - Added the waveguide RFC, the integrated Opus Rev2 dossier/plan/WP7a/oracle, the archive scoring

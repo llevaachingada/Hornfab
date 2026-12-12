@@ -1468,7 +1468,11 @@ def _phase_alignment_seed(*, freqs: np.ndarray, curve: _Curve, fc: float) -> dic
     woofer = complex(np.asarray(curve.fields[channels["woofer"]][index, 0], dtype=np.complex128))
     if abs(horn) <= 0.0 or abs(woofer) <= 0.0:
         return {"status": "UNAVAILABLE", "reason": "a channel is zero at the crossover sample"}
-    delta = math.atan2(woofer.imag, woofer.real) - math.atan2(horn.imag, horn.real)
+    # Contract sign (contracts.DspPoint, dsp.filter_bank): ``relative_delay_ms`` delays the
+    # HORN (positive = horn later) as exp(-j 2 pi f tau).  Under exp(+j omega t) a horn that
+    # LEADS by tau carries phase +2 pi f tau, so the seed is arg(horn) - arg(woofer).  The
+    # former arg(w) - arg(h) was the opposite sign (WP7a section 3.1 row 11 / D-06).
+    delta = math.atan2(horn.imag, horn.real) - math.atan2(woofer.imag, woofer.real)
     delta = (delta + math.pi) % (2.0 * math.pi) - math.pi
     delay_ms = math.degrees(delta) / (360.0 * float(fc)) * 1e3
     return {
@@ -1476,7 +1480,7 @@ def _phase_alignment_seed(*, freqs: np.ndarray, curve: _Curve, fc: float) -> dic
         "freq_hz": float(np.asarray(freqs, dtype=np.float64)[index]),
         "relative_delay_ms": float(delay_ms),
         "source": ("unfiltered calibrated channel phases at the stored sample nearest fc; a "
-                   "seed for where to look, not an optimum"),
+                   "seed for where to look, not an optimum; sign matches DspPoint"),
         "phase_deg_per_ms": float(360.0 * float(fc) * 1e-3),
     }
 

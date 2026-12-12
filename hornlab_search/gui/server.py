@@ -170,15 +170,25 @@ class App:
             if not match:
                 continue
             label = match.group(1).replace("\\", "/").strip("/")
-            # One registry, not the whole index: a night step names its own study root, and
-            # opening every registered root on a 10 s poll made the Status page crawl.
+            # Read the named registry directly (read-only SQLite).  The previous path built a
+            # StudyService, whose store constructor runs directory creation + migrations on a
+            # GET; the monitor never mutates.
             try:
-                _root_id, service = self._study_index().service_for_path(self.root / label)
-                study = service.list_studies(limit=1)[0]
+                from . import study_monitor as SM
+                rows = SM.studies_at_path(self._study_index(), self.root / label)
             except Exception:  # noqa: BLE001 - unknown/broken root: leave the step unlinked
                 continue
-            step["study_id"] = study.get("id")
-            step["study_label"] = study.get("name") or study.get("question") or study.get("id")
+            root_id = self._study_index().root_id_for(self.root / label)
+            step["study_root"] = root_id
+            if len(rows) == 1:
+                study = rows[0]
+                step["study_id"] = study.get("id")
+                step["study_label"] = study.get("name") or study.get("question") or study.get("id")
+            else:
+                # More than one study in this registry: do not pick the newest as a proxy for
+                # the exact job.  Link the registry with an explicit warning instead.
+                step["study_label"] = f"{len(rows)} studies in registry"
+                step["study_link_note"] = "exact study not recorded in the queue step"
         return payload
 
     def _study_run_bridge(self, service=None):
@@ -486,7 +496,19 @@ class App:
                              show_legacy=bool(_q_bool(q, "legacy", False)))
         if head == "studies":
             from .data_studies import build_study_view, study_summaries
+            from . import study_monitor as SM
             index = self._study_index()
+            if parts == ["studies", "monitor"]:
+                # Read-only census/monitor: direct mode=ro SQLite reads, no StudyService and no
+                # job bridge.  The legacy list below keeps its 1..50 contract for old consumers.
+                return SM.collect(
+                    index,
+                    limit=_q_int(q, "limit", SM.DEFAULT_PAGE),
+                    cursor=_q_int(q, "cursor", 0),
+                    force=bool(_q_bool(q, "refresh", False)),
+                )
+            if len(parts) == 3 and parts[2] == "monitor":
+                return SM.detail(index, parts[1], root_id=(q.get("root") or [None])[0])
             if len(parts) == 1:
                 return {"studies": study_summaries(index.list_studies(limit=50)),
                         "roots": [{"id": item["id"], "label": item["label"]}
@@ -606,6 +628,11 @@ class App:
                 return method_board_view(match["spec"], root=self.root, runs_root=self.runs,
                                          service_for=service_for)
         if head == "runs":
+            if len(parts) == 2 and parts[1] == "unified":
+                # Stage 2 read-only union: ordinary runs + unmirrored studies, exact package join.
+                from . import run_union as RU
+                return RU.annotate(D.list_runs(self.runs), self.runs, self._study_index(),
+                                   study_limit=_q_int(q, "study_limit", 200))
             return D.list_runs(self.runs)
         if head == "favorites":
             from . import favorites as FAV

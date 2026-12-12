@@ -30,6 +30,26 @@ intentionally non-CD horns. New construction/objective priorities: `hornlab-typo
 - The old corridor rule is allowed only when the owner asks for it in the current conversation. Older briefs, plans and scores are not permission.
 - Full goal: `docs/evidence/home_goal_2026-12-08/README.md`.
 
+## Owner amendment 2026-12-10: Home research search fitness
+
+`search.fitness: home_w1_v1` is a sanctioned config key (close-out plan D-21): CMA/CMA-ME optimise
+the W1-based Home fitness (`search/home_fitness.py`) while the v11 J stays in `terms.J_v11`. Opt-in
+only; no objective version; never rank it against J. `mounting.aperture_blend_mm` (D-07) is
+sanctioned the same way when Phase 4.6 lands.
+
+## Owner amendment 2026-12-10 (close-out plan): `mounting.aperture_blend_mm`
+
+`mounting.aperture_blend_mm` is a sanctioned brief key: the radius in mm of the mouth-to-baffle
+blend, >= 0, default 0 (unchanged geometry), distinct from `edge_mm`; `plan_type 1` only. Adding it
+does not change any stored identity at 0.
+
+## Owner amendment 2026-12-11: Rev 6.2 whole-loudspeaker campaign
+
+The owner delegated the Rev 6 decisions; they are recorded in `docs/plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md` §11.
+Sanctioned for this campaign: `search.fitness: speaker_v1` (opt-in, not an objective version, never ranked against J or F); the brief
+`compact355_80x50_xo900_c12_v1`; and read-only detached runtime worktrees `hornlab-runtime-rev6*`, used only by the GPU queue. The one-constant-angle rule,
+size policy and frozen contracts are unchanged.
+
 ## One consolidated checkout (owner amendment 2026-11-12)
 
 Work only in `C:/Users/hunte/Hrns/hornlab-search`; no worktrees or private copies unless the owner
@@ -187,8 +207,9 @@ scripts clear their workers; a crash/OOM counts only after it reproduces clean (
 
 ## Agent routing and skills
 
-All agents use `opencode-go-max` in `.opencode/oh-my-opencode-slim.json` (mirror
-`Hrns/.opencode/oh-my-opencode-slim.json`; keep the preset blocks identical). Background concurrency
+All agents use the project preset `ollama-cloud-flash` (models `ollama-cloud/deepseek-v4.1-flash`) in
+`.opencode/oh-my-opencode-slim.json` (mirror `Hrns/.opencode/oh-my-opencode-slim.json`; keep the
+preset blocks identical; owner decision D-13, 2026-12-10: adopted over `opencode-go-max`). Background concurrency
 is not a config key on this plugin version (native lifecycle); the hard cap here is 3 concurrent
 writers, and one GPU solve at a time. The project config is only active when the installed plugin's
 own validator passes: `node "$env:USERPROFILE\.cache\opencode\packages\oh-my-opencode-slim@3.0.8\node_modules\oh-my-opencode-slim\dist\cli\index.js" doctor`

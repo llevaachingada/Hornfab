@@ -1,0 +1,79 @@
+# PROPOSAL ONLY - not staged under runs/nights, not launched.
+#
+# Freeform-hybrid night for the Home 80x50 / XO900 brief. Two new config identities:
+#   examples/typologies/campaign_home_2026-12-11/freeform_osse_home_fit.yaml
+#   examples/typologies/campaign_home_2026-12-11/biradial_home_fit.yaml
+# Preflight evidence (commands + exit codes) is recorded in the handback; the live r3 night
+# and all existing configs/briefs/running YAMLs are untouched.
+night: freeform_hybrid_2026-12-11
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 40
+  refusal_max: 0.5
+jobs:
+- id: g_freeform_disk
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/gate.py
+  - disk
+  - freeform_hybrid_2026-12-11
+  - '20'
+  timeout_s: 900
+  env: &id001
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: freeform_osse_home_fit
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/freeform_osse_home_fit.yaml
+  budget: 40
+  mode: screen
+  timeout_s: 5400
+  env: *id001
+- id: verify_freeform_osse_home_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --summary
+  - freeform_hybrid_2026-12-11
+  - --job
+  - freeform_osse_home_fit
+  - --top
+  - '2'
+  timeout_s: 2400
+  env: *id001
+- id: biradial_home_fit
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/biradial_home_fit.yaml
+  budget: 40
+  mode: screen
+  timeout_s: 5400
+  env: *id001
+- id: verify_biradial_home_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --summary
+  - freeform_hybrid_2026-12-11
+  - --job
+  - biradial_home_fit
+  - --top
+  - '3'
+  timeout_s: 2400
+  env: *id001
+- id: readout_freeform
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/readout.py
+  - freeform_hybrid_2026-12-11
+  timeout_s: 1800
+  env: *id001
