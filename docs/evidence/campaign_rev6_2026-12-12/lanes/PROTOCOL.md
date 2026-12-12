@@ -119,18 +119,25 @@ This replaces the plan's §10 line that left BO out. `bo/**` itself stays unedit
 
 **Why.** In the project's matched benchmark (`runs/optimizer_benchmark_home_goal_2026-12-08/report.json`: same 20 starting solves, 80 total), TuRBO beat CMA in 3/3 repeats on `fav008_roll_v2` and 3/3 on Crowe-X. That is short-run evidence on the older J score, so confirm it on ours.
 
-**Trigger.** A search has at least 100 unique valid solves with the same horn type, controls, bounds, brief, score, frequency grid and mesh. This is the owner's threshold. Below it, CMA continues.
+**Trigger (changed 2026-12-11, replaces the 100-solve rule).** At least `max(20, 3 x searched controls)` unique valid solves with the same horn type, controls, brief, score, frequency grid and mesh. That is 24 for 8 controls, 33 for 11, 60 for 20. The benchmark above started BO from only 20 spread-out solves on 8 and 9 controls, so waiting for 100 had no support for these searches.
 - Count every valid solve, including horns that miss an angle window. The score already penalizes misses, and the model must learn from them.
-- Never pool different scores, grids or bounds to reach 100. Old solves count only if their stored response can be re-scored exactly under the current score and solve settings.
+- Changed bounds do not discard data. Reuse every earlier solve that lies inside the new bounds and matches the rest of the identity.
+- Never pool different scores, frequency grids, meshes or sets of controls. This limit stays: mixed data would teach the model wrong answers. Old solves count only if their stored response can be re-scored exactly under the current score and solve settings.
 - Not for horn types closed in §4a, unless they have new controls.
+- A minimum angle result or a minimum gain is never a condition for starting BO.
 
-**What runs.** The first time a horn type reaches the trigger, run 60 valid TuRBO solves trained on its data **and** resume its CMA run for 60 more. Same score, same budget. Whichever improves the best score more per GPU hour gets that lineage's next hours; a tie inside the solve noise goes to CMA. Verify winners as usual. Do the same for a speaker lineage at 100 speaker solves.
+**What runs.**
+- **New horn type or new controls:** start with a shared, spread-out set the size of the trigger, including the parent design. Then run 60 valid TuRBO solves and 60 valid CMA solves from that same set.
+- **Search already past the trigger:** let its current job finish, then run 60 TuRBO solves trained on its data and resume CMA for 60.
+- Same score and budget in both arms. Whichever improves the best score more per GPU hour gets that lineage's next hours; a tie inside the solve noise goes to CMA. Verify winners as usual.
+- Once BO has won on three horn types, use it by default after the spread-out start and stop paying for the CMA comparison. If CMA wins on three, do the reverse.
+- If TuRBO's search region collapses early, give the remaining solves to CMA from the best design.
 
-**Order.** First eligible are expected to be CL-1 and CL-3, then the G1 and G3 types, then G4, then speaker lineages.
+**Order.** These already have enough Home-score data, subject to the identity checks: `freeform_osse_home_fit` (40 solves), `biradial_home_fit` (40) and `biradial_fit` (120). Use them in B's G3 work before new CMA runs of those types. Then the G1 type, CL-1 and CL-3, G4, and each speaker lineage at its own trigger.
 
 **Tool (S).** `docs/evidence/campaign_home_2026-12-11/turbo_follow.py` cannot do this. It accepts only horns already inside both angle windows and also needs a 0.5 degree gain over an in-window seed. Existing biradial and `osse_rollback` searches have 0 such horns, so it would hold forever. It has also never completed a Home-score run.
-- Write a new adapter, `tools/analysis/rev6_bo_follow.py`, that reuses `bo/cohort.py` admission, the repository TuRBO code and the solve journal. Keep strict identity checks; drop the in-window and 0.5 degree gates.
-- It must run in the Bayesian environment named in `docs/guides/BAYESIAN_STUDIES_RUNBOOK.md`, import `hornlab_search` from the runtime copy, resume after a stop, and refuse below 100 rows with a clear reason.
+- Write a new adapter, `tools/analysis/rev6_bo_follow.py`, that reuses `bo/cohort.py` admission, the repository TuRBO code and the solve journal. Keep strict identity checks; drop the in-window, 0.5 degree and 100-row gates.
+- It must run in the Bayesian environment named in `docs/guides/BAYESIAN_STUDIES_RUNBOOK.md`, import `hornlab_search` from the runtime copy, resume after a stop, and refuse below the trigger with a clear reason. Pass the trigger as `min_rows`; the 100 in `bo/cohort.py` is only a default.
 - Prove on the CPU that stored designs convert to search coordinates and back for `fav008_roll_v2`, `osse_rollback`, biradial, v2p and native v2. If a type cannot convert, name it and leave it on CMA.
 - Measure fitting time per proposal. A dry run of the old tool on 250 rows took over 100 seconds. If fitting leaves the GPU idle for more than about 20 % of the time, propose small batches or cap the training rows at the 256 the code already allows or fewer.
 - B reviews it. A lands it with the pending one-line `BRIEF is not None` fix in `tools/analysis/optimizer_benchmark.py`, then runs a 3-solve smoke before the first real arm.

@@ -25,12 +25,22 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
 
 ## Protocol §4b watch (Bayesian follow-up)
 
-`BO_TOOL` is S's (protocol §3.S.6, §4b); nothing queued until it passes B's review. Trigger = **100
-unique valid solves** for one horn type with the same controls, bounds, brief, score, frequency grid and
-mesh. Watch order: CL-1 and CL-3 first (§4b "Order"). Current: `cl1_ffef` 13 unique valid (best J
-1.6768, seed 1.6982), run `20261212T033943Z-screen-e1d1be`; `cl3_a6b3` pending. When a lineage hits
-100 and `BO_TOOL` is reviewed, queue 60 valid TuRBO trained on its data **and** resume its CMA for 60
-more, same score and budget; the better one per GPU hour gets the lineage's next hours.
+Trigger changed 2026-12-11: **max(20, 3 × searched controls)** unique valid solves with the same horn
+type, controls, brief, score, frequency grid and mesh (24 for 8 controls, 33 for 11, 21 for 7). Changed
+bounds do not discard data (reuse earlier solves inside the new bounds and matching the rest of the
+identity); different scores/grids/meshes/control sets are never pooled; no angle or gain gate. `BO_TOOL`
+is S's (§3.S.6); B reviews it (§3.B.4); nothing is queued until then.
+
+| lineage | controls | trigger | current unique valid |
+|---|---:|---:|---|
+| `cl1_ffef` | 7 | 21 | 19 at 22:51, rising (best J 1.5813 vs seed 1.6982) |
+| `cl3_a6b3` | 11 | 33 | not started |
+| G1 `fav008_roll_v2` | 8 | 24 | 0 (10 screens queued in rev6c) |
+
+When `BO_TOOL` is reviewed: for a search already past the trigger, let its current job finish, then
+queue 60 valid TuRBO trained on its data **and** resume its CMA for 60, same score and budget; the
+better one per GPU hour gets the lineage's next hours. Existing eligible data (§4b order): 
+`freeform_osse_home_fit` (40), `biradial_home_fit` (40), `biradial_fit` (120).
 
 ## G1 pre-validation (B's CONFIGS not yet signalled)
 
