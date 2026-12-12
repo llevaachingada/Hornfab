@@ -1,5 +1,32 @@
 # CONTINUITY
 
+## 2026-12-11 (19:30 ET, Rev 6.2 campaign start) - frozen runtime, Queue 1 live, R1-R5 fixed
+
+- **Status:** the Rev 6.2 whole-loudspeaker campaign is LIVE. Queue 1 runs from the frozen runtime
+  copy `hornlab-runtime-rev6a` (`ff6ccbc3`); a second frozen copy `hornlab-runtime-rev6b`
+  (`3884cd4b`) waits on the rev6a runner pid and starts Queue 1 items 4-5 automatically, so the GPU
+  never idles between copies and never has two controllers. §5.1 proof: [REV6_RUNTIME_PROOF](../evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md);
+  state: [STATE_W0](../evidence/campaign_rev6_2026-12-12/STATE_W0.md); check-in: [CHECKIN 19:30](../evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-11_1930.md).
+- **Measured:** installed solve p50 **8.6 min** (7b8c 8.7, 5f97 8.5), baseline 1222 MiB, peak
+  3585 MiB. Charge so far ≈0.5 h of the 120 h budget.
+- **Runtime fixes R1-R5 (main checkout, tests):** R1 typed seed logging (`_loggable_terms`, logging
+  only), R2 GRID wall analysis reads `params.grid.knobs` and reports unresolvable knobs instead of
+  dropping every grid knob, R3 stale-runner truth (three conditions + lock ownership; the 692-min
+  phantom is now `STALE (lock_for_other_job)` with no alert), R4 append-only night reload (done or
+  running jobs cannot be edited, removed or reordered past a pending job) + `gate.py identity --pin`,
+  R5 resume receipts where **(b) is BLOCKED** by the conservative valid-under-count (163 draws for a
+  160-cap extension, first 160 vectors identical) - fallback is fixed-cap child segments.
+- **Focused receipt:** 257 offline tests, 256 passed; the one failure
+  (`test_home_fitness_support.py::test_replay_equality_on_all_saved_cohort_responses`, `669 != 127`)
+  reproduces in the pristine runtime worktree and is a repository-count constant on git-ignored
+  `runs/`, not a replay failure. Recorded in NOTES_FOR_SENIOR; not weakened.
+- **Queue 1:** items 1-2 = 18 installed solves over the existing EPW 8 / EPW 6 system8 library
+  (12 in + 5 at 10 in), item 3 = HL-1 exact resume +150, items 4-5 = B1's HL-3/HL-2 and CL-1/2/3
+  (validated: size policy, shape_check, preflight 64 samples, seed parity, brief diff, solve-spec
+  equality). Items 6-8 (compact seed check, day-0 speaker loop, overflow) need B/S artifacts and are
+  spliced at the next check-in.
+- **Next:** check-in ~01:30 ET; Queue 2 (speaker search, 72 h) gates on B signing S1-S3.
+
 ## 2026-12-11 (Scientific AI Rev 5.5) - hybrid compositions, append-night solves, discovery loop
 
 - **Status:** Rev 5.5 programme complete and shipped as docs/examples/evidence (branch `task/rev55-sci-2026-12-11`); the 21-job append night `rev55_sci_append_2026-12-11` ran unattended (16:57-17:13 UTC, 21/21 ok, peak ~1.37 GB) and its analysis is in evidence. No production module/config/queue/lock touched; `hornlab_search/` freeze honored throughout (registration package prepared in scratch, not applied). Handoff: [Rev 5.5 status and ship](handoffs/HORNFAB_REV55_STATUS_AND_SHIP_2026-12-11.md); results: [append-night results](evidence/rev55_append_2026-12-11/RESULTS_2026-12-11.md).
