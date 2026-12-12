@@ -1,0 +1,372 @@
+"""``speaker_v1`` (Rev 6.2 §3.3): frozen kappa, the angle gate, the cache, and the dispatch.
+
+CPU only.  The one test that touches a stored installed case re-scores an existing
+``system_runs`` field; it never solves and never needs a GPU.
+"""
+from __future__ import annotations
+
+import dataclasses
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from hornlab_search.search import speaker_fitness as sf
+from hornlab_search.search.gpulock import gpu_lock
+from hornlab_search.system.speaker_score import score_case
+from hornlab_search.system.speaker_solve import installed_grid_id
+
+from test_search_support import SyntheticBackend, fast_cfg, install_fakes
+
+REPO = Path(__file__).resolve().parents[1]
+STORED_CASE = REPO / "system_runs" / "two_way_library" / "cases" / "FAV-001__12in"
+
+
+# --------------------------------------------------------------------------- kappa
+
+def test_kappas_status_line_is_derived_and_current():
+    from hornlab_search.system.speaker_solve import installed_grid_id
+
+    text = sf.kappa_status()
+    assert installed_grid_id() in text          # the grid the optimiser sees
+    assert "speaker_l_spk_v2" in text
+    record = sf.kappa_record()
+    assert f"{record['kappa_leave_one_out_min']:.4f}" in text
+    assert f"{record['kappa_leave_one_out_max']:.4f}" in text
+    assert "0.271" not in text and "0.453" not in text      # the superseded full-grid range
+
+
+def test_kappa_is_recorded_and_its_freeze_state_is_explicit():
+    record = sf.kappa_record()
+    assert sf.KAPPA == pytest.approx(record["kappa"], abs=0.0)
+    assert record["n_cases"] == len(record["calibration_cases"]) == 13
+    # half the L_spk spread, by construction
+    assert 0.5 * record["iqr_l_spk"] == pytest.approx(sf.KAPPA * record["iqr_f"], rel=1e-5)
+    # Owner rule 2026-12-11 unfroze this value; a real freeze adds the v2 key and flips the flag.
+    assert sf.KAPPA_IS_FROZEN == ("frozen_utc_rev6_v2" in record)
+    assert sf.kappa_sha() == _PINNED_KAPPA_SHA
+
+
+#: sha256[:16] of the canonical kappa provenance record.  Changing kappa means changing this.
+_PINNED_KAPPA_SHA = "2fbd08b5547c2a89"
+
+
+def test_kappa_record_is_a_copy():
+    a = sf.kappa_record()
+    a["kappa"] = -1.0
+    assert sf.kappa_record()["kappa"] == sf.KAPPA
+
+
+def test_speaker_fitness_arithmetic_and_non_finite_refusal():
+    assert sf.speaker_fitness(2.0, 1.0) == pytest.approx(2.0 + sf.KAPPA)
+    with pytest.raises(ValueError):
+        sf.speaker_fitness(float("nan"), 1.0)
+    with pytest.raises(ValueError):
+        sf.speaker_fitness(1.0, float("inf"))
+
+
+# --------------------------------------------------------------------------- the gate
+
+def _cfg_with_target(coverage_h, coverage_v):
+    class _Cfg:
+        brief = {"target": {"coverage_h_deg": coverage_h, "coverage_v_deg": coverage_v}}
+        search = None
+    return _Cfg()
+
+
+def test_gate_passes_inside_the_window():
+    passed, terms = sf.angle_gate({"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
+                                 _cfg_with_target(80.0, 50.0))
+    assert passed and terms["speaker_gate_status"] == "passed"
+    assert terms["speaker_window_delta_h_deg"] == pytest.approx(0.0)
+
+
+def test_gate_boundary_is_strictly_greater_than_tolerance():
+    passed, terms = sf.angle_gate({"w1_h_mean_deg": 85.0, "w1_v_mean_deg": 45.0},
+                                 _cfg_with_target(80.0, 50.0))
+    assert passed, terms
+    passed, terms = sf.angle_gate({"w1_h_mean_deg": 85.01, "w1_v_mean_deg": 45.0},
+                                 _cfg_with_target(80.0, 50.0))
+    assert not passed and terms["speaker_gate_status"] == "failed"
+    assert "h_high" in terms["speaker_gate_reason"]
+
+
+def test_gate_fails_on_either_plane():
+    passed, terms = sf.angle_gate({"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 38.0},
+                                 _cfg_with_target(80.0, 50.0))
+    assert not passed and "v_low" in terms["speaker_gate_reason"]
+
+
+def test_gate_without_a_window_does_not_refuse_but_an_unmeasured_mean_does():
+    passed, terms = sf.angle_gate({"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
+                                 type("C", (), {"brief": None})())
+    assert passed and terms["speaker_gate_status"] == "unwindowed"
+    # Owner rule 2026-12-11: an unmeasured plane mean is refused before the solve.
+    passed, terms = sf.angle_gate({"w1_h_mean_deg": None, "w1_v_mean_deg": 50.0},
+                                 _cfg_with_target(80.0, 50.0))
+    assert not passed and terms["speaker_gate_status"] == "unmeasured"
+    passed, terms = sf.angle_gate({"w1_h_mean_deg": 80.0, "w1_v_mean_deg": None},
+                                 _cfg_with_target(80.0, 50.0))
+    assert not passed and terms["speaker_gate_status"] == "unmeasured"
+
+
+def test_gated_candidate_costs_unsolved_value_and_never_solves(monkeypatch):
+    from hornlab_search.system import speaker_solve
+
+    def boom(*a, **k):
+        raise AssertionError("the installed solve must not run for a gated-out horn")
+
+    monkeypatch.setattr(speaker_solve, "build_installed", boom)
+    monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
+    dummy = type("D", (), {"hash": lambda self: "0" * 12})()
+    value, terms = sf.speaker_terms_for(
+        dummy, object(), run_dir=Path("."), design_dir=Path("."), backend=None,
+        f_value=0.5, f_terms={"w1_h_mean_deg": 120.0, "w1_v_mean_deg": 50.0})
+    assert value == sf.UNSOLVED_VALUE
+    assert terms["speaker_status"] == "angle_gate_failed"
+    assert terms["speaker_l_spk"] is None
+
+
+# --------------------------------------------------------------------------- box selector
+
+def test_box_for_run_defaults_to_twelve_inch(monkeypatch):
+    monkeypatch.delenv(sf.BOX_ENV, raising=False)
+    assert sf.box_for_run(None) == "12in"
+
+
+def test_box_for_run_reads_the_env_and_refuses_an_unknown_box(monkeypatch):
+    monkeypatch.setenv(sf.BOX_ENV, "10in")
+    assert sf.box_for_run(None) == "10in"
+    monkeypatch.setenv(sf.BOX_ENV, "8in")
+    with pytest.raises(ValueError):
+        sf.box_for_run(None)
+
+
+# --------------------------------------------------------------------------- GPU-lock nesting
+
+def test_the_searches_own_lock_is_reentrant_for_the_in_loop_solve(tmp_path):
+    """evaluate() holds the lock; the nested in-loop solve must nest, not refuse."""
+    with gpu_lock("test outer", runs_root=tmp_path, policy="refuse"):
+        with gpu_lock("test inner (in-loop speaker solve)", runs_root=tmp_path, policy="refuse"):
+            pass
+    assert not (tmp_path / ".gpu.lock").exists()
+
+
+# --------------------------------------------------------------------------- cache / re-score
+
+@pytest.fixture
+def stored_speaker_case(tmp_path):
+    """A real stored field copied under a run dir, scored once, with the cache written."""
+    record = json.loads((STORED_CASE / "case.json").read_text(encoding="utf-8"))
+    design_hash = record["design_hash"]
+    case_dir = sf.speaker_case_dir(tmp_path, design_hash)
+    case_dir.mkdir(parents=True)
+    shutil.copyfile(STORED_CASE / "fields.npz", case_dir / "fields.npz")
+    shutil.copyfile(STORED_CASE / "case.json", case_dir / "case.json")
+    # The cache identity includes the installed mesh sha256; a synthetic mesh is enough here
+    # because this test exercises the cache, not the mesh.
+    (case_dir / "mesh.msh").write_bytes(b"synthetic installed mesh for the cache test\n")
+    mesh_sha = hashlib.sha256((case_dir / "mesh.msh").read_bytes()).hexdigest()
+    score = score_case(case_dir, horn_response=None)
+    (case_dir / "score.json").write_text(json.dumps({
+        "cache_schema": sf.CACHE_SCHEMA, "score_id": sf.SCORE_ID, "design_hash": design_hash,
+        "box": "12in", "n_frequencies": 28, "grid_id": installed_grid_id(), "model": "half", "score_frequencies": len(score.freqs_hz),
+        "mesh_sha256": mesh_sha, "seconds": 1.0, "dofs": 100,
+        "l_spk": float(score.l_spk), "terms": dict(score.terms),
+    }, default=str), encoding="utf-8")
+    return tmp_path, design_hash, score
+
+
+def test_a_cached_case_is_rescored_and_never_resolved(stored_speaker_case, monkeypatch):
+    from hornlab_search.system import speaker_solve
+
+    run_dir, design_hash, score = stored_speaker_case
+    monkeypatch.setattr(speaker_solve, "build_installed",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("must not build")))
+    monkeypatch.setattr(speaker_solve, "solve_installed",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("must not solve")))
+    monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
+    dummy = type("D", (), {"hash": lambda self: design_hash})()
+    value, terms = sf.speaker_terms_for(
+        dummy, object(), run_dir=run_dir, design_dir=STORED_CASE, backend=None,
+        f_value=0.5, f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0})
+    assert terms["speaker_cache"] == "hit"
+    assert terms["speaker_status"] == "solved"
+    assert terms["speaker_l_spk"] == pytest.approx(float(score.l_spk), abs=1e-9)
+    assert value == pytest.approx(float(score.l_spk) + sf.KAPPA * 0.5, abs=1e-9)
+
+
+def test_a_stale_cache_record_is_not_reused(stored_speaker_case):
+    run_dir, design_hash, _ = stored_speaker_case
+    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    record = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
+    for key, bad in (("box", "10in"), ("score_id", "other"), ("design_hash", "f" * 12)):
+        broken = dict(record, **{key: bad})
+        (case_dir / "score.json").write_text(json.dumps(broken), encoding="utf-8")
+        assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is None
+
+
+def test_a_killed_write_is_not_served_as_a_cache_hit(stored_speaker_case):
+    """A kill mid-solve leaves fields.partial.npz; that must never look like a solved case."""
+    run_dir, design_hash, _ = stored_speaker_case
+    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    (case_dir / "fields.npz").replace(case_dir / "fields.partial.npz")
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is None
+
+
+def test_grid_id_is_derived_from_the_values(monkeypatch):
+    from hornlab_search.system.speaker_solve import grid_id, installed_frequencies, installed_grid_id
+
+    freqs = installed_frequencies()
+    assert installed_grid_id() == grid_id(freqs)
+    assert installed_grid_id().startswith(f"g{len(freqs)}_")
+    changed = freqs.copy()
+    changed[5] = float(changed[5]) + 1.0
+    assert grid_id(changed) != installed_grid_id()
+    # order matters, and rounding at 1e-3 is the definition of the identity
+    assert grid_id(np.round(freqs, 3)) == installed_grid_id()
+
+
+def test_the_grid_is_part_of_the_cache_identity(stored_speaker_case):
+    run_dir, design_hash, _ = stored_speaker_case
+    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is not None
+    record = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
+    broken = dict(record, grid_id="g51_deadbeef")
+    (case_dir / "score.json").write_text(json.dumps(broken), encoding="utf-8")
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is None
+
+
+def test_the_in_loop_model_selector_refuses_an_unknown_value(monkeypatch):
+    monkeypatch.delenv(sf.MODEL_ENV, raising=False)
+    assert sf.use_half_model() is True
+    for raw, expect in (("1", True), ("half", True), ("0", False), ("full", False)):
+        monkeypatch.setenv(sf.MODEL_ENV, raw)
+        assert sf.use_half_model() is expect
+    monkeypatch.setenv(sf.MODEL_ENV, "sometimes")
+    with pytest.raises(ValueError):
+        sf.use_half_model()
+
+
+def test_the_model_is_part_of_the_cache_identity(stored_speaker_case):
+    run_dir, design_hash, _ = stored_speaker_case
+    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is not None
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "full") is None
+
+
+def test_a_superseded_score_definition_is_refused_by_the_guard(stored_speaker_case, monkeypatch):
+    """A stored field scored by an older definition must never be presented under the new id."""
+    run_dir, design_hash, _ = stored_speaker_case
+    # Force the scoring path; the valid cache skips the solve, which is exactly the case we want.
+    # Pretend the score module still produces v1 while the fitness expects v2.
+    class _Old:
+        l_spk = 2.0
+        terms = {"score_id": "speaker_l_spk_v1"}
+        freqs_hz = np.linspace(300.0, 8000.0, 20)
+        choice = type("C", (), {"xo_hz": 800.0, "crossover_type": "LR2",
+                                "relative_delay_ms": 0.0, "polarity_woofer": -1.0})()
+
+    monkeypatch.setattr(sf, "_score_stored", lambda case_dir, design_dir: _Old())
+    monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
+    dummy = type("D", (), {"hash": lambda self: design_hash})()
+    value, terms = sf.speaker_terms_for(
+        dummy, object(), run_dir=run_dir, design_dir=STORED_CASE, backend=None,
+        f_value=0.5, f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0})
+    assert value == sf.UNSOLVED_VALUE
+    assert terms["speaker_status"] == "score_id_mismatch"
+    assert terms["speaker_l_spk"] is None
+
+
+def test_changing_one_mesh_byte_invalidates_the_cache(stored_speaker_case):
+    """Owner rule 2026-12-11: the installed mesh sha256 is part of the cache identity."""
+    run_dir, design_hash, _ = stored_speaker_case
+    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is not None
+    with (case_dir / "mesh.msh").open("ab") as fh:
+        fh.write(b"x")
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is None
+    (case_dir / "mesh.msh").unlink()
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is None
+
+
+def test_speaker_terms_never_raise_on_a_broken_design(monkeypatch):
+    monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
+
+    class Bad:
+        def hash(self):
+            raise RuntimeError("generator exploded")
+
+    value, terms = sf.speaker_terms_for(
+        Bad(), object(), run_dir=Path("."), design_dir=Path("."), backend=None,
+        f_value=0.5, f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0})
+    assert value == sf.UNSOLVED_VALUE
+    assert terms["speaker_l_spk"] is None
+
+
+# --------------------------------------------------------------------------- dispatch
+
+def _run_eval(tmp_path, cfg, monkeypatch):
+    from hornlab_search.dataset.store import DatasetStore
+    from hornlab_search.search.evaluate import evaluate
+    from hornlab_search.design.space import DesignSpace
+
+    backend = SyntheticBackend()
+    install_fakes(monkeypatch, backend)
+    space = DesignSpace.from_config(cfg)
+    store = DatasetStore(tmp_path / "ds")
+    ev = evaluate(space.seed, space, cfg, "screen", tmp_path / "run", store, backend,
+                  ctx=None)
+    return ev
+
+
+def test_fitness_absent_never_enters_the_fitness_block(smoke_cfg, tmp_path, monkeypatch):
+    """With the key absent the speaker path is unreachable and no fitness key is written."""
+    from hornlab_search.search import speaker_fitness
+
+    monkeypatch.setattr(speaker_fitness, "speaker_terms_for", _never)
+    base = fast_cfg(smoke_cfg)
+    ev = _run_eval(tmp_path / "a", base, monkeypatch)
+    assert ev.error == ""
+    assert not any(k.startswith("speaker_") for k in ev.terms)
+    assert "J_v11" not in ev.terms and "fit_raw" not in ev.terms
+
+
+def test_home_w1_v1_keeps_its_own_branch_and_never_calls_speaker(smoke_cfg, tmp_path, monkeypatch):
+    """``home_w1_v1`` must behave exactly as before speaker_v1 existed."""
+    from hornlab_search.search import speaker_fitness
+    from hornlab_search.search.home_fitness import UNMEASURED_FITNESS
+
+    monkeypatch.setattr(speaker_fitness, "speaker_terms_for", _never)
+    home = fast_cfg(smoke_cfg, fitness="home_w1_v1")
+    ev = _run_eval(tmp_path / "b", home, monkeypatch)
+    # The synthetic response carries no valid W1 loading/angle measurement -> F is UNMEASURED.
+    assert ev.objective == UNMEASURED_FITNESS
+    assert ev.terms["fit_raw"] == UNMEASURED_FITNESS
+    assert ev.terms["fitness_id"] == "home_w1_v1"
+    assert not any(k.startswith("speaker_") for k in ev.terms)
+    assert "J_v11" in ev.terms
+
+
+def _never(*a, **k):
+    raise AssertionError("speaker code must not run for a non-speaker fitness key")
+
+
+def test_speaker_v1_gates_before_any_installed_solve(smoke_cfg, tmp_path, monkeypatch):
+    from hornlab_search.search import speaker_fitness
+
+    monkeypatch.setattr(speaker_fitness, "angle_gate",
+                        lambda f_terms, cfg: (False, {"speaker_gate_status": "failed",
+                                                      "speaker_gate_reason": "test gate"}))
+    from hornlab_search.system import speaker_solve
+
+    monkeypatch.setattr(speaker_solve, "build_installed",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("must not build")))
+    cfg = fast_cfg(smoke_cfg, fitness="speaker_v1")
+    ev = _run_eval(tmp_path / "c", cfg, monkeypatch)
+    assert ev.terms["speaker_status"] == "angle_gate_failed"
+    assert ev.objective == speaker_fitness.UNSOLVED_VALUE
+    assert ev.terms["J_v11"] is not None and ev.terms["F"] is not None

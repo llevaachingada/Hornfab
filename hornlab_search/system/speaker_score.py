@@ -1419,6 +1419,13 @@ def _score_v1_search(ctx, *, delay_centre_ms: float, delay_offsets_ms: Sequence[
     )
 
 
+def _grid_id(freqs_hz) -> str:
+    """The frequency-grid id (one definition: ``system/speaker_solve.grid_id``)."""
+    from .speaker_solve import grid_id
+
+    return grid_id(freqs_hz)
+
+
 def _installed_epw(case: Mapping[str, Any]) -> tuple[float | None, float | None, str | None]:
     """The horn EPW actually used, the raw case field, and a note when they disagree.
 
@@ -1621,6 +1628,9 @@ def _score_v2(ctx, *, report_700: bool) -> SpeakerScore:
         "installed_epw": installed_epw,
         "installed_epw_recorded": installed_epw_recorded,
         "installed_epw_note": installed_epw_note,
+        "installed_grid": {"id": _grid_id(inst["freqs"]),
+                           "n": int(len(inst["freqs"])),
+                           "hz": [round(float(f), 3) for f in inst["freqs"]]},
         "standalone_response": str(design_dir),
         "standalone_source": source,
         "standalone_run_tier": _run_tier(design_dir),

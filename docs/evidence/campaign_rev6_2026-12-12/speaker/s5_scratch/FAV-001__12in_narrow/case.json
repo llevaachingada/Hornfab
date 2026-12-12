@@ -1,0 +1,136 @@
+{
+ "schema": "hornlab-two-way-library-v1",
+ "horn": "FAV-001",
+ "design_hash": "4140768780f0",
+ "title": "FAV-001",
+ "box": "12in_narrow",
+ "box_parameters": {
+  "cap_diameter_m": 0.05,
+  "cone_depth_m": 0.04,
+  "depth_m": 0.42,
+  "height_m": 0.62,
+  "width_m": 0.372,
+  "wall_m": 0.018,
+  "port_area_m2": 0.002827433388,
+  "port_length_m": 0.22,
+  "port_nfr": 0.12,
+  "port_roundover_m": 0.008,
+  "port_wall_m": 0.003,
+  "port_y_m": -0.13,
+  "surround_width_m": 0.012,
+  "driver_diameter_m": 0.26050655986823856,
+  "driver_y_m": 0.14
+ },
+ "horn_translation_m": [
+  0.0,
+  0.5551309533613076,
+  -0.26047676022141175
+ ],
+ "frame_origin_m": [
+  0.0,
+  0.5551309533613076,
+  0.0
+ ],
+ "cone_center_m": [
+  0.0,
+  0.14,
+  0.0
+ ],
+ "port_center_m": [
+  0.0,
+  -0.13,
+  0.0
+ ],
+ "mesh": {
+  "points": 8078,
+  "triangles": 15735,
+  "tags": {
+   "1": 14944,
+   "2": 36,
+   "3": 557,
+   "4": 198
+  },
+  "half": true,
+  "quadrants": "14",
+  "symmetry_plane": "yz",
+  "snap_m": 0.004,
+  "edge_mm": {
+   "median": 12.24,
+   "p99": 16.16,
+   "max": 19.33
+  },
+  "bbox_m": [
+   0.0,
+   -0.31,
+   -0.42,
+   0.29368,
+   0.78026,
+   0.0
+  ],
+  "sha256": "44559dd1ebecc6fdcd49ad476ae8bebccd6521fe12bc49665683a5bd7ae303c8",
+  "horn_audit": {
+   "nodes": 3536,
+   "triangles": 6906,
+   "min_quality": 0.1322781541731806,
+   "p01_quality": 0.49683115892030216,
+   "area_m2": 0.3179450830791081,
+   "full_area_m2": null,
+   "area_error_pct": null,
+   "free_edges": 164,
+   "free_edge_max_abs_x": 0.0,
+   "non_manifold_edges": 0,
+   "boundary_nodes": 164,
+   "boundary_node_degree_two": true,
+   "symmetry_plane_nodes": 164,
+   "duplicate_symmetry_nodes": 0,
+   "x_min": 0.0,
+   "signed_volume_m3": 0.0005205674174003095
+  },
+  "cabinet_audit": {
+   "nodes": 4542,
+   "triangles": 8829,
+   "min_quality": 0.45241359157280103,
+   "p01_quality": 0.7219220092789758,
+   "area_m2": 0.6493658700259766,
+   "full_area_m2": 1.2987370641606852,
+   "area_error_pct": 0.00040994508272914937,
+   "free_edges": 253,
+   "free_edge_max_abs_x": 0.0,
+   "non_manifold_edges": 0,
+   "boundary_nodes": 253,
+   "boundary_node_degree_two": true,
+   "symmetry_plane_nodes": 253,
+   "duplicate_symmetry_nodes": 0,
+   "x_min": 0.0,
+   "signed_volume_m3": 0.0480738939458994
+  },
+  "merged_audit": {
+   "nodes": 8078,
+   "triangles": 15735,
+   "min_quality": 0.1322781541731806,
+   "p01_quality": 0.5049091823009383,
+   "area_m2": 0.9673109531050847,
+   "full_area_m2": null,
+   "area_error_pct": null,
+   "free_edges": 417,
+   "free_edge_max_abs_x": 0.0,
+   "non_manifold_edges": 0,
+   "boundary_nodes": 417,
+   "boundary_node_degree_two": true,
+   "symmetry_plane_nodes": 417,
+   "duplicate_symmetry_nodes": 0,
+   "x_min": 0.0,
+   "signed_volume_m3": 0.04859446136329972
+  }
+ },
+ "f_max_hz": 4000.0,
+ "elements_per_wavelength": 6.0,
+ "cabinet_mesh_path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\two_way_library\\cabinets\\12in_narrow\\exterior.msh",
+ "cabinet_mesh_sha256": "f7a36736949fc930203b6e7a78f840114dd822b94087abed490a2218d1362487",
+ "cabinet_epw": 6.0,
+ "cabinet_snap_m": 0.004,
+ "half": true,
+ "quadrants": "14",
+ "symmetry_plane": "yz",
+ "status": "built"
+}

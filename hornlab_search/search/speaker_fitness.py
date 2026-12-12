@@ -95,7 +95,7 @@ MODEL_ENV = "HORNLAB_SPEAKER_HALF"
 #: as a duplicate of LEAD-500__12in).  ``IQR`` is the linear-interpolated 25th-75th percentile spread.
 #: Do not edit a field without re-freezing the whole record and its test.
 KAPPA_PROVENANCE: dict = {
-    "formula": "kappa = 0.5 * IQR(L_spk) / IQR(F)",
+    "formula": "kappa = 0.5 * IQR(L_spk) / IQR(F), both on the SEARCH grid",
     # Literal, never the module constant: this record was calibrated on v2 scores.
     "score_id": "speaker_l_spk_v2",
     "fitness_id": "home_w1_v1",
@@ -107,25 +107,39 @@ KAPPA_PROVENANCE: dict = {
     ],
     "case_list_sha16": "da386a738ae2ff22",
     "n_cases": 13,
-    "iqr_l_spk": 0.08449175510432294,
+    "fitted_on_grid": "installed search grid (28 samples; emulated from stored fields)",
+    "iqr_l_spk": 0.15014722587605345,
     "iqr_f": 0.15034581943511216,
-    "kappa": 0.28099136850555656,
-    "kappa_leave_one_out_min": 0.2710955330563833,
-    "kappa_leave_one_out_max": 0.4525961086591796,
+    "iqr_l_spk_full_grid": 0.08449175510432294,
+    "kappa": 0.49933954412631865,
+    "kappa_leave_one_out_min": 0.38270358848781555,
+    "kappa_leave_one_out_max": 0.6661451006882168,
     "frozen_utc_rev6_v2": "2026-12-12",
-    "evidence": "docs/evidence/campaign_rev6_2026-12-12/speaker/cases_v2/*.json",
-    "note": ("Re-frozen under the owner rule 2026-12-11 (phase-aligned delay, score v2). One row per "
-             "horn. Leave-one-out span is 0.18 of kappa on 13 rows: the calibration is small and a "
-             "single case moves it, so never quote kappa beyond that resolution."),
+    "evidence": "docs/evidence/campaign_rev6_2026-12-12/speaker/{grid_choice.json,cases_v2/*.json}",
+    "note": ("Fitted on the grid the optimiser optimises, because the L_spk inside speaker_v1 is the "
+             "search-grid L_spk. Fitting on full-grid L_spk would leave F at 0.28 of L_spk's spread "
+             "instead of the intended 0.5. Leave-one-out span is 0.28 of kappa on 13 rows: the "
+             "calibration is small and one case moves it, so never quote kappa beyond that "
+             "resolution."),
 }
 
 KAPPA = float(KAPPA_PROVENANCE["kappa"])
 
-#: Frozen 2026-12-12 on the v2 score.  Kept as a module flag so every candidate row states whether
-#: the kappa it used was frozen; the test ties the flag to the presence of the freeze key.
+#: Frozen 2026-12-12 on the v2 score, fitted on the SEARCH grid.  The status string is DERIVED from
+#: the record and the live grid id so it cannot go stale again (B's S2 review, 2026-12-12: it quoted
+#: the old leave-one-out range and omitted the grid id).
 KAPPA_IS_FROZEN = True
-KAPPA_STATUS = ("frozen 2026-12-12 on speaker_l_spk_v2 (owner rule 2026-12-11); "
-                "leave-one-out kappa 0.271-0.453")
+
+
+def kappa_status() -> str:
+    """One line: what kappa is frozen on, which grid, and its leave-one-out resolution."""
+    from ..system.speaker_solve import installed_grid_id
+
+    record = KAPPA_PROVENANCE
+    return (f"frozen {record['frozen_utc_rev6_v2']} on {record['score_id']}, "
+            f"grid {installed_grid_id()} ({record['fitted_on_grid']}); "
+            f"leave-one-out kappa {record['kappa_leave_one_out_min']:.4f}-"
+            f"{record['kappa_leave_one_out_max']:.4f}")
 
 
 def kappa_record() -> dict:
@@ -276,7 +290,7 @@ def _cache_is_current(case_dir: Path, design_hash: str, box: str, model: str) ->
         record = json.loads(score_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    from ..system.speaker_solve import installed_frequencies
+    from ..system.speaker_solve import installed_frequencies, installed_grid_id
 
     expected = {
         "cache_schema": CACHE_SCHEMA,
@@ -284,6 +298,7 @@ def _cache_is_current(case_dir: Path, design_hash: str, box: str, model: str) ->
         "design_hash": str(design_hash),
         "box": str(box),
         "n_frequencies": int(installed_frequencies().size),
+        "grid_id": installed_grid_id(),
         "mesh_sha256": hashlib.sha256(mesh_path.read_bytes()).hexdigest(),
         "model": str(model),
     }
@@ -354,7 +369,7 @@ def speaker_terms_for(design, cfg, *, run_dir, design_dir, backend, f_value: flo
     """
     terms: dict = {"fitness_id": FITNESS_ID, "speaker_score_id": SCORE_ID,
                    "speaker_kappa": KAPPA, "speaker_kappa_sha": kappa_sha(),
-                   "speaker_kappa_frozen": KAPPA_IS_FROZEN, "speaker_kappa_status": KAPPA_STATUS,
+                   "speaker_kappa_frozen": KAPPA_IS_FROZEN, "speaker_kappa_status": kappa_status(),
                    "speaker_f_value": float(f_value)}
     passed, gate = angle_gate(f_terms, cfg)
     terms.update(gate)
@@ -438,11 +453,11 @@ def speaker_terms_for(design, cfg, *, run_dir, design_dir, backend, f_value: flo
         "speaker_delay_ms": float(getattr(choice, "relative_delay_ms", float("nan"))),
         "speaker_polarity_woofer": float(getattr(choice, "polarity_woofer", float("nan"))),
     })
-    from ..system.speaker_solve import installed_frequencies
-
+    from ..system.speaker_solve import installed_frequencies, installed_grid_id
     _write_atomic(case_dir / "score.json", json.dumps({
         "cache_schema": CACHE_SCHEMA, "score_id": SCORE_ID, "design_hash": design_hash,
         "box": box_name, "n_frequencies": int(installed_frequencies().size),
+        "grid_id": installed_grid_id(),
         "mesh_sha256": hashlib.sha256((case_dir / "mesh.msh").read_bytes()).hexdigest(),
         "model": model,
         "score_frequencies": int(len(score.freqs_hz)),
