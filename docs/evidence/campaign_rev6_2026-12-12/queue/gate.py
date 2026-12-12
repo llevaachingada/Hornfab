@@ -8,6 +8,9 @@ Subcommands:
   gate compares and fails closed. Identity = git HEAD, a dirty-tree digest of ``hornlab_search/**``
   (path + content), the installed BEAT/mesher package fingerprints and the toolchain snapshot.
 * ``state``    — read-only echo of the live-state inputs a check-in needs (no gate decision).
+* ``wait-lock`` — block until the GPU lock is free, then admit. Owner decision 2026-12-12: the
+  queue waits for a foreign job instead of failing its own jobs on ``GPU busy``. A stale lock
+  (dead holder pid) admits at once, because the runner takes it over itself.
 """
 from __future__ import annotations
 
@@ -17,6 +20,7 @@ import json
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -152,6 +156,32 @@ def _cmd_state(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_wait_lock(args: argparse.Namespace) -> int:
+    """Block until the GPU lock is free (or its holder is dead), up to --timeout-s."""
+    from hornlab_search.search.gpulock import _pid_alive, _read_lock
+
+    lock = ROOT / "runs" / ".gpu.lock"
+    deadline = time.monotonic() + float(args.timeout_s)
+    started = time.monotonic()
+    announced = False
+    while True:
+        if not lock.exists():
+            print(f"gpu lock free after {time.monotonic() - started:.0f} s")
+            return 0
+        data = _read_lock(lock) or {}
+        pid = int(data.get("pid") or 0)
+        if pid and not _pid_alive(pid):
+            print(f"gpu lock stale (holder pid {pid} is gone); admitting, the runner takes it over")
+            return 0
+        if not announced:
+            print(f"waiting for the GPU lock held by pid {pid}: {data.get('command', '')}")
+            announced = True
+        if time.monotonic() >= deadline:
+            print(f"GPU BUSY: lock still held by pid {pid} after {args.timeout_s} s")
+            return 1
+        time.sleep(float(args.poll_s))
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="action", required=True)
@@ -165,6 +195,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_identity.set_defaults(func=_cmd_identity)
     p_state = sub.add_parser("state")
     p_state.set_defaults(func=_cmd_state)
+    p_wait = sub.add_parser("wait-lock")
+    p_wait.add_argument("--timeout-s", type=float, default=21600.0)
+    p_wait.add_argument("--poll-s", type=float, default=30.0)
+    p_wait.set_defaults(func=_cmd_wait_lock)
     args = parser.parse_args(argv)
     return int(args.func(args))
 

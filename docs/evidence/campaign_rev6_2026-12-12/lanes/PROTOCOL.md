@@ -146,6 +146,13 @@ This replaces the plan's §10 line that left BO out. `bo/**` itself stays unedit
 
 ---
 
+## 4c. Paused work that restarts by itself
+
+`lanes/HF_CHECK.md` holds the high-frequency check of the top horns. **Lane A reads it at every check-in and after every Queue 2 segment,** and opens it when its conditions are met. No owner approval is needed. It must be DONE before anything is called ready to build, and before Lane A finishes under §7.
+Never leave the queue paused while waiting for another agent. Outside an open HF window, the longest wait is 45 minutes; then resume.
+
+---
+
 ## 5. If this happens, do this
 
 | Problem | Action |
@@ -156,7 +163,8 @@ This replaces the plan's §10 line that left BO out. `bo/**` itself stays unedit
 | Watchdog stops a search at a bound | Checkpoint. If still improving and §4a still allows it, B widens that bound once within the generator's valid range and A appends a child. If it pins again or the range is exhausted, close that lineage |
 | Search has no gain for two segments | Stop it and give the hours to the best lineage |
 | A job crashes or runs out of memory | Retry once after the normal clean-up. Second failure: skip it, record it, continue |
-| GPU lock held by something else | Wait and retry. Never kill it or delete the lock |
+| GPU lock held by something else | Wait and retry. Never kill it or delete the lock. **The queue waits for the lock; it is never left paused while waiting for another agent.** Every GPU night starts with `gate.py wait-lock` (owner decision 2026-12-12): if a foreign job holds the lock when a night is released, the first job blocks until it is free (or the holder is dead) instead of failing the next job on `GPU busy` |
+| A night is about to start while another agent holds the GPU | Leave the night released. Do not create `PAUSE` to "reserve" the GPU for Lane A's own measurement: a parked queue with a busy GPU is the worst state. Run the measurement at a later job boundary, or hand it to the queue as a job |
 | Controller gone, or PC slept or rebooted | A checks that no runner is alive, then resumes by plan App. A.10 |
 | Disk below 40 GB | A stops adding jobs and reports sizes. Below 30 GB, pause between jobs. Delete nothing |
 | A test failure that predates the change | Prove it on the untouched runtime copy, record it, continue |
