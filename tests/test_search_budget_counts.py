@@ -137,3 +137,36 @@ def test_default_run_json_has_no_strict_keys(smoke_cfg, tmp_path, monkeypatch):
     assert "strict" not in run_json
     assert "budget_counts" not in run_json
     assert not (tmp_path / "r" / "cma" / "strict_state.json").exists()
+
+
+def test_a_speaker_v1_failure_is_speaker_invalid_not_a_valid_budget_unit():
+    """Smoke 20261212T123200Z-screen-a734ae: 15 error-free 1000-point speaker rows reported
+    "10 valid of 10 budget" and a clean finish.  A refused whole-speaker score must not consume
+    the valid budget, and the count must show up in the block."""
+    import dataclasses
+
+    from hornlab_search.types import Design, Evaluation, SolveOutcome
+
+    failed = Evaluation(
+        design_hash="d", design=Design("OSSE", {}), mesh_hash="m", solve_hash="s",
+        objective=1000.0,
+        terms={"fitness_id": "speaker_v1", "speaker_status": "score_failed",
+               "speaker_reason": "no standalone horn response"},
+        metrics=None, mesh=None, outcome=SolveOutcome(True, None, 0.0, None, ""),
+        cached=False, error="")
+    solved = dataclasses.replace(
+        failed, objective=3.2,
+        terms={"fitness_id": "speaker_v1", "speaker_status": "solved", "speaker_l_spk": 2.9})
+    state = {"n_new": 0, "attempts": 0, "n_valid": 0, "n_refused_free": 0,
+             "n_speaker_invalid": 0}
+    cma_mod.budget_count(state, failed)
+    assert state["n_valid"] == 0 and state["n_speaker_invalid"] == 1
+    cma_mod.budget_count(state, solved)
+    assert state["n_valid"] == 1 and state["n_speaker_invalid"] == 1
+    block = cma_mod.budget_counts_block(state, {"mode": "valid", "budget": 10,
+                                                "attempts_cap": 40})
+    assert block["valid"] == 1 and block["speaker_invalid"] == 1
+    # A non-speaker run keeps the old key set.
+    state["n_speaker_invalid"] = 0
+    assert "speaker_invalid" not in cma_mod.budget_counts_block(
+        state, {"mode": "valid", "budget": 10, "attempts_cap": 40})
