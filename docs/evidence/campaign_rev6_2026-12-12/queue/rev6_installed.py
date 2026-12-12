@@ -103,9 +103,12 @@ def entry_for(design_hash: str, box: str, run_hint: str | None = None):
     if run_hint:
         # Protocol §5 fallback: a finished segment's top-4 design is solved as an installed case even
         # though it is not in the frozen Queue-1 table. The (run, hash) pair is explicit, so the
-        # identity check below is the same recipe gate every queued design gets.
+        # identity check below is the same recipe gate every queued design gets. `--run` may be a
+        # bare basename or a path (`runs/<basename>`) so the night dry-run can validate it; the
+        # resolver itself takes the exact basename only.
+        hint = str(run_hint).replace(chr(92), /).rstrip(/).rsplit(/, 1)[-1]
         resolved = leaders.resolve_run_design(
-            leaders.RUNS_ROOT, run_hint, design_hash, verify_recipe=True)
+            leaders.RUNS_ROOT, hint, design_hash, verify_recipe=True)
         entry = leaders.library_entry(
             design_hash, resolved.run_name, design_hash, box,
             library_root=LIBRARY_ROOT, base_library_root=BASE_LIBRARY_ROOT)
