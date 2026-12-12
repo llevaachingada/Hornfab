@@ -62,14 +62,22 @@ together with B's `CONFIGS`, batched as protocol §3.A.2 asks.
 ## Queue now
 
 `rev6_queue1b_2026-12-12` (runtime `hornlab-runtime-rev6b` @ `e8f56a14`) is live: `cl1_ffef` running
-(200 valid), then `cl3_a6b3` (200), then the end identity gate. `hl3_child_0523` was stopped (exit 1,
-23.1 min, results kept) and the runner moved on; `hl2_child_7b8c`, `cl2_05fe` and all ten `ma_*` jobs
-are removed from the plan. Reload evidence (`runs/overnight/queue_rev6_queue1b_2026-12-12.log`):
+(19 unique valid at 22:51, best J 1.5813 vs seed 1.6982), then `cl3_a6b3` (200), then the end identity
+gate. `hl3_child_0523` was stopped (exit 1, 23.1 min, results kept) and the runner moved on;
+`hl2_child_7b8c`, `cl2_05fe` and all ten `ma_*` jobs are removed from the plan. Reload evidence
+(`runs/overnight/queue_rev6_queue1b_2026-12-12.log`):
 
 ```
 2026-12-11T22:39:41 RELOAD night file changed; order now: q1b_identity, q1b_gate, q1b_disk, hl3_child_0523, cl1_ffef, cl3_a6b3, q1b_identity_end
 2026-12-11T22:39:41 START cl1_ffef
 ```
+
+**CONFIGS v1 acted on (B, 22:44):** committed `examples/typologies/campaign_rev6_2026-12-12/fav008_star/`
+(six new) with the existing four `rev55_append_2026-12-11/c1x_*`; new runtime copy
+`hornlab-runtime-rev6c` @ `50fcbcce` built, junctions made, import proven, dry-run of the next night
+exit 0 (21 jobs); waiter pid 29444 chained with `-WaitPid 33544 -WaitMatch rev6_queue1b`, so the ten G1
+screens start at the rev6b/rev6c boundary with no idle GPU. The ten jobs sit ahead of the segment
+top-4 installed solves (§3.4 new shapes first).
 
 No `RELOAD REFUSED` and no `RELOAD FAILED`. The stale lock from the stopped search was taken over
 automatically (`STALE LOCK TAKEN OVER: ... holder pid 37484 is gone`); nothing was deleted by hand.
