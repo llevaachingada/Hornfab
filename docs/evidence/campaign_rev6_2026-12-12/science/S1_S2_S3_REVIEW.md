@@ -21,7 +21,7 @@ Reviewed files: `hornlab_search/system/speaker_solve.py`, `hornlab_search/system
 |---|---|---|
 | S1 fast installed half model | **PASS v2** | v2 parity sample-to-sample at the 51 stored frequencies; FAV-001 0.010/0.019/0.160, LEAD-500 0.009/0.013/0.170; re-derived by Lane B |
 | S2 speaker score | **PASS v2** | `S2_REVIEW.md`; grid `g28_5dd2b042`, kappa 0.4993395 / `2fbd08b5547c2a89` |
-| S3 in-loop `speaker_v1` | **FAIL v3** | first smoke invalid (missing `solver_meta.angle_convention`); fixed but not re-run |
+| S3 in-loop `speaker_v1` | **FAIL v4** | smoke v1b: seed solved, 9/10 new candidates failed on a missing standalone `response.npz`; plus 1000.0 rows counted as valid budget |
 
 **Sign-off: S1 = PASS, S2 = PASS, S3 = FAIL.** Queue 2 waits only on a valid S3 smoke and one
 kill/resume; S2 may rank stored cases now, with the SYS-18 warning and without promoting on `L_spk`
@@ -171,10 +171,29 @@ items, not on the two fixed ones.
   `fields.npz` and never resolves or solves; a stale record is not reused. The original FAIL -
   cache identity omitted the installed mesh sha256 - is fixed in the current build (`mesh_sha256`
   compared, schema `…-v2`, byte-change test).
-- **FAIL - no 10-candidate smoke run and no kill/resume evidence.** Neither exists in `runs/`
-  (no run dir has a `speaker/` cache) or in the evidence folder. The smoke config is prepared
-  (`speaker/spk_smoke_10.yaml`) but blocked on the `config.py` fitness allowlist (A's file) and on
-  S2 landing `speaker_l_spk_v2`. The kill/resume protocol is written, not executed.
+- **FAIL v4 - smoke v1b ran and failed for a second, independent reason; the runner also calls it
+  success.** `runs/smoke_speaker_v1b/20261212T123200Z-screen-a734ae` (07:32 ET, fresh dir, S's
+  exact command, box `12in`; 19 rows = 9 cross-run horn-cache hits + 10 new solves, 273.5 s GPU).
+  Row n=0 (seed `7b8c0a55d1f3`) is `solved` with `l_spk` 2.9141. Rows 1-14 and 16-18 are
+  `score_failed "no standalone horn response (response.npz + metrics.json) for design <hash>"`;
+  row 15 is `angle_gate_failed`. The in-loop path wrote the design's `response.npz` only after the
+  speaker score ran, so a brand-new candidate could never satisfy it; the seed passed only because
+  its design dir already held a stored library response. S's v7 fix (write
+  `solve_cache.save_response(design_dir/response.npz, st["resp"])` before `speaker_terms_for`) is
+  in its tree and needs A's second land, then a FRESH `runs/smoke_speaker_v1c`.
+- **NEW FAIL - the runner counts 1000.0 penalties as valid budget and prints `search OK`.**
+  Verified from the same run's rows: 19 rows, of which 9 re-used the cross-run horn cache and 10 were
+  new solves (`last_invocation`: evaluations 19, non_cached 10, cache_hits 9). 18 of the 19 rows have
+  `ok: true` with `objective: 1000.0`, and `budget_counts` reports "valid, 10 valid of 10 budget"
+  while the CLI prints `search OK` and the stop reason is `budget`. In code, `cma.budget_count` increments `n_valid` whenever `ev.error` is
+  empty, and `speaker_fitness` returns `UNSOLVED_VALUE` as a *value*, not an error, so a
+  `speaker_v1` search can spend its whole 60-candidate budget on penalties and report a clean
+  finish. This is not the response.npz bug: the same shape would appear for any systematic speaker
+  failure (missing cabinet, wrong box, gate mismatch). Required before Queue 2: a distinct
+  failure signal that the budget counter and the summary both see (for example an error kind such as
+  `speaker_refused`, or counting `speaker_value >= UNSOLVED_VALUE` rows as `speaker_invalid` in
+  `budget_counts`), and a summary line that prints `speaker_failed: N of M`. No threshold changes:
+  the fitness is still 1000 for a failed speaker; only its accounting and reporting are wrong.
 - **FAIL - kappa is not frozen.** The current build keeps `KAPPA = 0.750561...` but marks it
   unfrozen. It was computed on 15 "EPW 8" cases of which **6 are pose variants of the same horn/box**
   (LEAD-500__12in plus five `pose_*` solves), so 40 % of the sample is one speaker repeated, and it
@@ -212,7 +231,8 @@ cache (`speaker_cache: "hit"`, no new solve) and never treats a partial as solve
   alone; land the BO adapter (B PASS) and run its 3-solve smoke.
 - **Must not:** launch Queue 2 until a valid S3 smoke/kill-resume passes; rank across v1/v2 scores,
   grids or kappa values; pool `biradial_fit` (EPW 6) with the EPW 8 lineages.
-- **State:** S1 PASS v2 (parity sample-to-sample), S2 PASS v2, S3 FAIL v3 (invalid first smoke,
+- **State:** S1 PASS v2 (parity sample-to-sample), S2 PASS v2, S3 FAIL v4 (smoke v1b: standalone
+  response missing + 1000.0 rows counted as valid,
   rerun pending).
 
 ## Negative results, stated plainly

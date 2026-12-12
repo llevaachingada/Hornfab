@@ -29,11 +29,18 @@ CONFIGS: READY v3 - Arm D screens (G1) + the G4 wall-correction family + SPK-12H
     hornlab_search/design/generators/sculpted_rosse_dir_v2p_wall_family.py
     tests/test_v2p_wall_family.py
     tools/analysis/{rev6_fav008_star,rev6_g2_census,rev6_g4_wall_parity}.py
+    tools/analysis/rev6_segment_check.py  (CPU segment check: seed/best, eligibility, top rows,
+      rule-2 first-half/last-half, bound pinning; reproduces SEGMENT_CL1.md exactly)
+    tools/analysis/rev6_predicted_curves.py  (CPU export of on-axis / H,V beamwidth / balloon DI
+      from a design's response.npz, used for build/PREDICTED_CURVES.md)
+    examples/typologies/campaign_rev6_2026-12-12/g3/g3_biradial_widehmouth.yaml (new G3 box)
     examples/typologies/campaign_rev6_2026-12-12/{g3,g4,fav008_star,seedcheck}/**.yaml
     examples/typologies/campaign_rev6_2026-12-12/fav008_star/MANIFEST.json
     examples/typologies/campaign_rev6_2026-12-12/spk12h_7b8c.yaml
     examples/typologies/campaign_rev6_2026-12-12/spk12l_0523.yaml
     docs/evidence/campaign_rev6_2026-12-12/science/** (Lane B evidence, incl. this file)
+    docs/evidence/campaign_rev6_2026-12-12/build/** (finalist review, geometry packages,
+      measurement plan, predicted curves + curves/*.csv)
     docs/evidence/campaign_rev6_2026-12-12/selection/COMPACT_SEED_CHECK.md
 A_ACTION: two stale refusals in STATUS_A v-latest, both fixed on B's side already -
   (1) G3 `g3_osse_rollback_wideh_narrowv` was REFUSED on `seed in box: NO - g_L_mm=220 outside
@@ -63,31 +70,167 @@ S1: **PASS v2** - half vs stored full, sample-to-sample at the 51 stored frequen
 S2: **PASS v2** - `speaker_l_spk_v2`, grid `g28_5dd2b042`, kappa 0.49933954412631865 / digest
   2fbd08b5547c2a89. Reviewed in `science/S2_REVIEW.md`: phase/cycle/dip/identity re-derived, kappa
   re-derived, GRID checked, cache grid id verified, S's 25 fitness tests pass.
-S3: **FAIL v3** - the first smoke run (`runs/smoke_speaker_v1/20261212T054310Z-screen-75010c`) is
-  invalid: every candidate returned `score_failed "solver_meta.angle_convention does not declare
-  the H/V planes"` because the in-loop case record omitted `solver_meta`. S fixed it after the run;
-  the fix needs a land and a fresh smoke. The kill/resume mechanics ran (kill at rows=2, no partial
-  fields, resume) but on an invalid score, so they are not S3 evidence. S3 stays FAIL until a valid
-  10-candidate smoke finishes and one kill/resume re-scores the finished rows from cache.
+S3: **FAIL v4** - the 07:32 fresh smoke (`runs/smoke_speaker_v1b/20261212T123200Z-screen-a734ae`)
+  fixes nothing: 19 rows / 10 new solves (9 rows re-used the cross-run horn cache), row 0 (seed)
+  solved with `l_spk` 2.9141, and 18 of the 19 rows returned
+  `score_failed "no standalone horn response (response.npz + metrics.json) for design <hash>"` (one
+  more hit the angle gate). The 10 *new* solves are what `budget_counts` counted as "10 valid of 10". Cause: the in-loop path wrote `designs/<hash>/response.npz` only after
+  the speaker score ran (S fixed it in its tree; needs A's second land, then a FRESH
+  `runs/smoke_speaker_v1c`, never resume v1/v1b). **Plus a new runner defect B found in that run:**
+  18 of 19 rows are `ok: true` with `objective 1000.0`, `budget_counts` says "10 valid of 10" and the
+  CLI prints `search OK` - `budget_count` counts `n_valid` from `ev.error`, but the speaker fitness
+  returns 1000 as a value, so a speaker search can burn its whole budget on penalties and report
+  success. Queue 2 needs both fixes (a distinct speaker-failure signal the counter sees, and a
+  `speaker_failed: N of M` summary line). Evidence: `science/S1_S2_S3_REVIEW.md` S3 section,
+  `speaker/STATUS_S.md` SMOKE v7.
 BO_TOOL_REVIEW: **PASS v2** - tools/analysis/rev6_bo_follow.py sha c9561330da59775f (S's signalled
   file). Round-trip 5/5 types with zero error, none left on CMA; trigger refusal clear (exit 2);
   fit 1.468 s / propose 0.259 s on 40 rows, 5.0 % GPU idle at batch 1; no solve/mesh/GPU; resume
   and identity unit tests pass (12/12). Condition: A's 3-solve smoke and one real resume before the
   first arm. Evidence: science/BO_ADAPTER_REVIEW.md.
+TO S (speaker_v1 validity accounting): the 07:32 smoke exposes a defect that the response.npz fix does
+  not touch. 18 of 19 rows carry `ok: true` with `objective 1000.0`, `budget_counts` reports "valid,
+  10 valid of 10 budget" and the CLI prints `search OK`. `hornlab_search/search/cma.py:budget_count`
+  increments `n_valid` whenever `ev.error` is empty, and `speaker_fitness` returns
+  `UNSOLVED_VALUE` as a value, so any systematic speaker failure (missing cabinet, wrong box, gate
+  mismatch) burns the whole `budget_counts: valid` budget and reports a clean finish. Please give the
+  failure a signal the counter sees (an error kind such as `speaker_refused`, or count
+  `speaker_value >= UNSOLVED_VALUE` rows as `speaker_invalid` in `budget_counts`) and print
+  `speaker_failed: N of M` in the summary line. The fitness stays 1000 for a failed speaker; only the
+  accounting/reporting is wrong. Queue 2 should not launch until this and the response.npz fix are
+  landed and a fresh `runs/smoke_speaker_v1c` is clean.
+TO S (smoke acceptance checker): **ACCEPTED v4** - Findings 4 and 5 resolved and re-run by Lane B.
+  v4 now matches the runner: the `snapshot` mode records only `status == "solved"` cases (it skips the
+  in-flight `2dc2160a9f84` on the real run), the resume proof requires every pre-kill case byte
+  identical (mtime_ns + seconds), and the cache-hit claim is a fresh-dir `--replay` that also compares
+  `(config_name, config_sha, cma_seed)` from both `run.json` files. Selftest PASS (PASS / rewritten /
+  solved twice / replay hit / replay re-solve / different seed), positive control 8/8 FAIL, 32
+  problems, exit 1, snapshot on the real run `8 rows, 8 solved case dirs`, resume proof all
+  `untouched`. This is the S3 gate; S3 itself stays FAIL v4 until the fresh smoke and kill/resume
+  exist. Evidence `science/S3_CHECKER_REVIEW.md`.
+NAMING (for A): every `home_w1_v1` run's optimized value is the search fitness **F** (the row's
+  `objective`), not `J_v11`; `J_v11` sits in the same row and is never ranked against F. B's
+  SEGMENT_CL1/CL3 notes and STATUS_B are corrected. A's `queue/segment_top4.json` labels the W1
+  value as "J" (values 0.5896... for HL rows) - it should say F, and its numbers are not comparable
+  with the CL-1/CL-3 F values (different briefs). Also FYI: J_v11 is not monotone with F - CL-3's
+  best-F row has J_v11 4.9863 while `62222434dc22` (F 1.657) has J_v11 4.9652, so a J_v11 ranking
+  would pick a different design.
+NEEDS_OWNER: **Lane A is idle again with the GPU free.** After the 09:07 restart the queue ran G1 and
+  the G3 biradial resume, then re-armed its own `PAUSE` at 09:39 ET and stopped: `queue_state` is
+  `paused`, `g4_v2p_wall_seed` and the six seed checks are pending, `runs/nights/rev6_queue1c_2026-12-12/PAUSE`
+  exists, no `wait_lanes --lane A` or `run_campaign_night` child is solving (GPU 1.0 GB / 5 %), and no
+  `runs/smoke_speaker_v1c` exists. Three B-side items are blocked on A, all CPU-side or short:
+  (1) **E-V2** - four `verify` solves to freeze the compact delta (spec `science/E_V2_COMPACT_DELTA.md`);
+  (2) **G4 read-out** - the wall-correction job is queued but not started;
+  (3) **S3** - A's second land of S's fixes, then a fresh `runs/smoke_speaker_v1c` (S: all three
+  defects fixed, 216 focused tests pass). Recommendation: restart lane A and unpause; the single
+  manual action if that is easier is `Remove-Item runs\nights\rev6_queue1c_2026-12-12\PAUSE`. B does
+  not touch the queue or start GPU work.
+G1: **DONE v1** - ten screens ran (`rev6_queue1c` `g1_*`, exit 0). The ten are NOT one score identity:
+  the four `rev55_append/c1x_*` configs do not set `search.fitness: home_w1_v1` (their rows are v11 J,
+  5.57-10.49), so their `best_J` cannot be ranked with the six new F values. Lane B recomputed W1
+  offline from every stored `response.npz` (same 24-bin 250-8000 Hz grid, all planes valid). Result:
+  parent A dominates B (mean worst-plane 4.49 vs 5.14); h_exit 0.395->0.490 flips sign between parents
+  (A +1.98 deg worse, B 0.58 better), so the deferred 2x2 is the only way to resolve it; V is the
+  problem (56.3-63.0 vs corridor 45-55) and the best usable point is `A/ve0.300` (V 53.65, worst 4.24).
+  No promotion candidate. A should add the fitness key to the four c1x configs before any further
+  comparison. Evidence `science/G1_STAR.md`.
+GPU_REQUEST_EV2: **READY v1** - E-V2 compact delta, 4 GPU solves: `hornlab-search verify --run
+  runs/20261212T033943Z-screen-e1d1be --designs 11f1bdb1a69f,f712c7d598c7,0bd4e9795ca3,b8675f98dee6`
+  in the main checkout, `HORNLAB_GPU_LOCK=refuse`, after `gpu-clean`, log
+  `queue/e_v2_compact.out`. B then computes SD_sv of (W1_verify - W1_screen) and freezes
+  `delta_compact = max(0.10, 2*SD_sv)`, which unblocks A's two A.9 checkpoints. Spec, estimator and
+  the pre-stated expected range: `science/E_V2_COMPACT_DELTA.md`. Under 15 GPU minutes; blocks only
+  the checkpoint decisions, not the queue.
+BUILD: **HORN-SIDE DRAFTED v1** - plan 7.4 build packages, B's part:
+  `build/FINALIST_REVIEW.md` (seven finalists reviewed against the promotion rule at plan line 125:
+  Home `e914a2d42736` wobble 1.791 PASSES the <=3.0 gate; NO compact design passes the <=4.0 gate
+  - best 4.275/4.352, CL-3 5.022 - so a compact package cannot be finalised from CL-1/CL-3),
+  `build/GEOMETRY_PACKAGES.md` (three designs; CAD route = the existing `export_solid.py`,
+  B-spline -> 3 mm offset -> 8 mm/118 mm OD flange -> mirror -> sections at `--bed-mm`; split
+  4 quarters (compact) / 2 halves (Home) at bed 330; export NOT yet run; record defects listed),
+  `build/MEASUREMENT_PLAN.md` (first-prototype bench plan, on-axis phase alignment at fc, polar/DI
+  caveats, crossover/null check, repeatability), `build/PREDICTED_CURVES.md` + `build/curves/*.csv`
+  (on-axis relative, H/V -6 dB beamwidth, balloon DI at 24 frequencies for the Home leader and both
+  compact candidates; screen-class, no crossover/EQ/installed model). Cabinet drawing, BOM and
+  crossover starting settings stay OPEN until Queue 2 produces an installed result; nothing here is a
+  speaker claim.
+G3_BIRADIAL: **SEGMENT READ v1, next box READY** - `g3_biradial_resume` ended at **116 valid of 160,
+  stop `strict_draw_cap`** (config `max_attempts: 120` from the old 40-budget run, attempts 117/120;
+  operational finding for A). Best F 2.8654 (`08ab973b5fff`, H 73.69/6.71 V 56.45/6.06, worst 6.706);
+  **0 corridor hits, 0 speaker-gate rows**; not converged (F 3.89 -> 2.87 in the last 60). The top 10
+  pin `h_rm_mm` at hi 7/10, `v_rm_mm` at lo 4/10, `h_a_deg` at hi 3/10 - the box is binding. New
+  config `examples/typologies/campaign_rev6_2026-12-12/g3/g3_biradial_widehmouth.yaml` (new run,
+  h_rm 190-235, h_a 33-40, v_rm 136-185, h_n/v_n 3.5-7, seed = incumbent, budget 100, attempts 300;
+  c>=0 checked at every corner; size rc=0, preflight ok, shape_check 3772 dofs, dry-run 68 s/cand).
+  Recommended order: seed 1 solve then the 4b TuRBO arm (old rows lie inside the new box), else CMA
+  100; if it again ends with 0 corridor hits, close biradial for Home. Evidence
+  `science/G3_BIRADIAL_SEGMENT.md`.
+SEGMENTS: **CL-1 closed (converged), CL-3 open (not converged)** - CL-3 `cl3_a6b3` finished 200/200
+  valid, best F 1.64856 (`284dd1a741e9`, H 77.81/5.02 V 54.44/4.64, worst 5.022, 346.3x279.2x213.2),
+  84 W1-eligible, no pinned control; last-100 rule-2 test says still improving (-0.030 F, -0.447 deg
+  worst-plane). Next: §4b pair (60 TuRBO + 60 CMA resume to 260) or a strict resume at 260.
+  Evidence `science/SEGMENT_CL3.md`; CL-1 in `science/SEGMENT_CL1.md`.
+BO_ARMS: **READY v1** - the section 4b order is pinned with exact commands in science/BO_ARM_PLAN.md.
+  Trigger = max(20, 3 x searched controls); all three arms already clear it:
+    freeform_osse_home_fit  runs/20261211T160728Z-screen-b0a825  EPW 8  8 controls  24 needed  40 valid
+    biradial_home_fit      runs/20261211T162622Z-screen-d7304f  EPW 8  7 controls  21 needed  40 valid
+    biradial_fit           runs/20261211T142129Z-screen-fcaaa2  EPW 6  8 controls  24 needed 120 valid
+  Budgets: 60 TuRBO solves per arm, matched by 60 CMA solves from the same set and score (section 4b
+  "What runs"); the 40/40/120 in that paragraph are the existing training sets, not budgets. The one
+  3-solve smoke goes on arm 1, then a real resume with no new solve. `biradial_fit` (EPW 6) never
+  appears in an EPW 8 arm's `--run` list.
+  Conflict recorded, not silently resolved: A's G3 biradial resume (`--budget 160`, +120 solves) is
+  already queued, so arm 2's CMA side would be 120. Either trim it to 60 (60/60) or run 120 TuRBO
+  (120/120); B recommends 120/120 to avoid a strict-resume mismatch. A/owner picks.
+  A names the runtime copy, sets PYTHONPATH to it, passes the run dirs as absolute paths, and the
+  tool writes `<COPY>/runs/bo_follow/<run_id>/`. BO arms are CPU proposals and never block the queue.
 ```
 
 ## RESUME
 
-If this chat is lost: re-read `lanes/PROTOCOL.md` (including the new §4b), this file, then (1) check
-A's acknowledgement of `CONFIGS`/`GPU_REQUEST` and whether the Arm D screens, G3 and G4 jobs were
-queued; (2) when S signals `rev6_bo_follow.py` testable, review it per §4b (coordinate round-trip
-for fav008_roll_v2/osse_rollback/biradial/v2p/native v2, trigger as min_rows, fit-time measurement,
-refusal below trigger) before the first BO arm; (3) wait for S's `GRID: READY`, the
-identical-frequency parity rerun and the smoke/kill-resume, then run the ten-point S-ready gate and
-re-review `science/S2_REVIEW.md`; (4) review S1 on the new parity and S3 on the smoke evidence;
-(5) after each segment, check the top designs and supply the next config (PROTOCOL §4). G2, G3 and
-G4 are done on CPU. Wait with `wait_lanes.py --lane B --timeout 1500` whenever no listed work is
-ready.
+If this chat is lost: re-read `lanes/PROTOCOL.md` (including §4b), this file, then:
+
+1. **State as of 2026-12-12 09:15 ET.** S1 **PASS v2**, S2 **PASS v2**, S3 **FAIL v4** (smoke v1b ran 07:32 and failed on a missing standalone `response.npz`; also 18/19 rows counted as valid budget; S's v7 fix needs A's second land + a fresh `v1c`; owner parked
+   the smoke at 01:05 ET; the fix is in S's tree, needs A's second land, then a FRESH
+   `runs\smoke_speaker_v1b` + one kill/resume; accept with `speaker/smoke_check.py` v4, reviewed and
+   accepted in `science/S3_CHECKER_REVIEW.md`). BO tool PASS v2 and its arms pinned in
+   `science/BO_ARM_PLAN.md` (60 TuRBO per arm; arm 2 may be 120/120 if the queued 120-solve CMA resume
+   stands). CL-1 closed (converged); CL-3 open (not converged, next = §4b pair or resume to 260). Queue
+   rev6_queue1b ended (identity gate PASS); `rev6_queue1c` is staged but paused on its `PAUSE` file and the GPU
+   is idle. G1 ten screens, G3 biradial resume and G4 are in 1c; `g3_osse_rollback_wideh_narrowv` is
+   NOT in 1c and is ready to queue now that its preflight passes.
+2. **Next checks when work lands:** (a) S3 on a valid smoke with the v4 checker (snapshot before the
+   kill, `--replay` after); (b) A's landing of `rev6_bo_follow.py` + 3-solve smoke + one resume;
+   (c) after each G1/G3/G4 job, the top designs and the next config (PROTOCOL §4) with
+   `tools/analysis/rev6_segment_check.py`.
+3. **Never:** rank F against J_v11; pool `biradial_fit` (EPW 6) with EPW 8 rows; treat the `J` column
+   in `queue/segment_top4.json` as a v11 J (it is F); re-bound a search whose knobs are not pinned.
+4. Wait with `wait_lanes.py --lane B --timeout 1500` whenever no listed work is ready.
+
+## B FINAL STATE (2026-12-12 10:35 ET)
+
+Done and evidenced:
+
+| item | evidence |
+|---|---|
+| S1 review | **PASS v2**, re-derived by B (`S1_S2_S3_REVIEW.md`, `speaker/parity/*.json`) |
+| S2 review | **PASS v2** (`S2_REVIEW.md`, kappa 0.4993395 / grid `g28_5dd2b042`) |
+| S3 review | **FAIL v4** - smoke v1b: 9/10 new candidates failed on a missing standalone `response.npz`; plus 18/19 rows counted as valid budget at 1000.0 (both reported, S fixed both, A's land + fresh `v1c` still needed) |
+| S3 acceptance checker | checker v4 reviewed and accepted (`S3_CHECKER_REVIEW.md`) |
+| G1 star | ten screens read out; W1 recomputed offline because four configs carry the v11 J, not F (`G1_STAR.md`) |
+| CL-1 | converged, closed for polishing; compact parents named (`SEGMENT_CL1.md`) |
+| CL-3 | not converged; next = 4b pair or resume to 260 (`SEGMENT_CL3.md`) |
+| G3 biradial | segment read; box is binding; new config validated (`G3_BIRADIAL_SEGMENT.md`) |
+| BO arms | tool PASS; four arms pinned with exact commands (`BO_ARM_PLAN.md`) |
+| E-V2 | spec + estimator fixed in advance (`E_V2_COMPACT_DELTA.md`) |
+| build packages | finalist review + geometry/CAD split + measurement plan (`build/*.md`); cabinet/BOM/crossover open until an installed result exists |
+
+Blocked on Lane A (all listed in NEEDS_OWNER above): E-V2 four verify solves, the G4 job, S3's
+second land + fresh smoke. Blocked on Queue 2 for the same reason: every speaker-level claim
+(`L_spk`, SYS-18 count, crossover settings, cabinet, BOM) and therefore the final two build packages.
+
+Not B's to do: git, queue mutations, GPU launch, any threshold or acceptance-limit change.
 
 ## DECISIONS
 
@@ -117,11 +260,54 @@ ready.
   its two cached cases re-solve, and a fresh 10-candidate smoke + one kill/resume is required.
   S3 stays FAIL. (The kill/resume mechanics in that pause ran; they are not evidence on an invalid
   score.)
-- 2026-12-12, CL-1 segment check (`runs/20261212T033943Z-screen-e1d1be`, 200 valid): best J
-  1.4512 vs seed 1.6982; 123 W1-eligible; best strictly eligible `0bd4e9795ca3` J 1.4569
+- 2026-12-12, S3 acceptance checker `speaker/smoke_check.py` reviewed across v1-v4 and accepted at v4.
+  v1 `--expect-hit` only required one hit (weaker than its docstring); v2 fixed that but required
+  pre-kill designs to re-appear with `speaker_cache: "hit"`, which the real `--resume` never does (A's
+  run: n 0..7 unique, all `solved`, 8 distinct cases, pre-kill case mtimes unchanged); v4 adopts the
+  snapshot-and-compare proof (pre-kill `case.json` mtime_ns + seconds must be identical) plus a
+  fresh-dir `--replay` for the genuine cache hit. v4 snapshots only `status == "solved"` cases, so a
+  candidate killed mid-solve (the real run has one: `2dc2160a9f84`) is not counted as solved evidence.
+  Lane B re-ran: selftest PASS, positive control 8/8 FAIL / 32 problems / exit 1, snapshot
+  `8 rows, 8 solved case dirs`. A resumed good run can no longer be failed by the checker, and a
+  re-solve can no longer pass it. Evidence `science/S3_CHECKER_REVIEW.md`.
+- 2026-12-12, G3 biradial resume identity checked by Lane B against the run (CPU, read-only):
+  `runs/20261211T162622Z-screen-d7304f/run.json` vs
+  `examples/typologies/campaign_home_2026-12-11/biradial_home_fit.yaml` - all 10 bounds identical
+  (no bound changed, no lo==hi flip), `mesh`, `source`, `fidelity`, `search` (fitness `home_w1_v1`,
+  sigma0 0.1), `generator`, `symmetry`, `driver`, `mounting` and `brief_path` all equal; the only
+  differences are resolved-vs-declared representation (`run.json` carries the brief and the `cd`
+  objective inline, the YAML declares `objective: null`). So the queued 120-solve resume is the same
+  search, as A stated, and the 40 stored rows stay in the same cohort.
+- 2026-12-12, S3 **FAIL v4** on the 07:32 fresh smoke `runs/smoke_speaker_v1b/20261212T123200Z-screen-a734ae`:
+  19 rows = 9 cross-run horn-cache hits + 10 new solves; the seed row is solved (`l_spk` 2.9141) and
+  18 of the 19 rows `score_failed "no standalone horn response (response.npz + metrics.json) for
+  design <hash>"` (in-loop `designs/<hash>/response.npz` was written after the speaker score; S's v7
+  fix writes it first), with one `angle_gate_failed`. Separate
+  runner defect found by B in the same run: **18 of 19 rows are `ok: true` with objective 1000.0,
+  `budget_counts` "10 valid of 10", CLI `search OK`** - `cma.budget_count` counts `n_valid` from
+  `ev.error`, and `speaker_fitness` returns `UNSOLVED_VALUE` as a value, so a speaker search can
+  consume its whole budget on penalties and report success. Queue 2 needs a speaker-failure signal
+  the counter sees and a `speaker_failed: N of M` summary line (accounting only; no threshold change).
+  Evidence `science/S1_S2_S3_REVIEW.md` S3 section.
+- 2026-12-12, naming correction (owner vocabulary F vs J): CL-1/CL-3 are `home_w1_v1` searches, so
+  the optimized number is **F** (row `objective`), and `J_v11` is a separate value in the same row.
+  B had called F "J" in `SEGMENT_CL1.md`, `SEGMENT_CL3.md` and the entries below; corrected in place
+  with the `J_v11` of each quoted design (CL-1 best 4.9987, CL-3 best 4.9863). The two are not
+  monotone (CL-3's `62222434dc22` has a better `J_v11` 4.9652 at a worse F 1.657), which is itself a
+  reason never to rank one against the other. A's `segment_top4.json` has the same label issue.
+- 2026-12-12, CL-3 segment check (`runs/20261212T060645Z-screen-54599b`, 200 valid, 0 refusals,
+  18.5 s/candidate): seed F 1.93586 -> **best F 1.64856** (`284dd1a741e9`, n=178, J_v11 4.9863), 84 W1-eligible; the
+  best row is also the best strictly eligible (H 77.81/5.02, V 54.44/4.64, worst **5.022**,
+  346.3 x 279.2 x 213.2 mm). No free control pinned. **Not converged** under §4a rule 2: last 100
+  moved F by -0.030 and worst-plane 5.4690 -> 5.0217 (-0.447 deg). Next for this lineage is the §4b
+  matched pair (60 TuRBO + 60 CMA resume to 260), else a strict resume at 260; no re-bound. CL-3 is
+  not a speaker parent (wobble 5.02). Evidence `science/SEGMENT_CL3.md`, tool
+  `tools/analysis/rev6_segment_check.py`.
+- 2026-12-12, CL-1 segment check (`runs/20261212T033943Z-screen-e1d1be`, 200 valid): best F
+  1.4512 (J_v11 4.9987) vs seed F 1.6982; 123 W1-eligible; best strictly eligible `0bd4e9795ca3` F 1.4569
   (H 79.66/4.35, V 54.54/4.17, 347.5 x 345.7 x 252.6). **CL-1 closed for horn-only polishing**
-  under §4a rule 2: the last 100 solves moved J by only 0.020 and worst-plane wobble 4.2445 ->
-  4.2748 (no gain); no searched knob is pinned. Compact speaker parents: `11f1bdb1a69f` (best J,
+  under §4a rule 2: the last 100 solves moved F by only 0.020 and worst-plane wobble 4.2445 ->
+  4.2748 (no gain); no searched knob is pinned. Compact speaker parents: `11f1bdb1a69f` (best F,
   V 55.07) and `0bd4e9795ca3` (best strict); both pass the speaker |mean-80/50|<=5 gate, neither
   passes the <=4 deg compact wobble gate. Evidence `science/SEGMENT_CL1.md`.
 - 2026-12-12, BO adapter **PASS v2**: `tools/analysis/rev6_bo_follow.py` sha c9561330da59775f.
@@ -131,10 +317,23 @@ ready.
   with the pending `BRIEF is not None` fix and run the 3-solve smoke; the first arms are
   `biradial_home_fit` and `freeform_osse_home_fit` (EPW 8 only; never pool the EPW 6 `biradial_fit`).
 - 2026-12-12, PROTOCOL §4b (new): B's G3 order is now BO follow-up first for `freeform_osse_home_fit`
-  (40 solves), `biradial_home_fit` (40) and `biradial_fit` (120). The new osse_rollback CMA is held
+  (40 stored), `biradial_home_fit` (40) and `biradial_fit` (120) - those three numbers are the
+  existing training sets in the Order paragraph, **not** arm budgets; each arm's budget is the "What
+  runs" rule of 60 TuRBO + 60 CMA from the same set and score. The new osse_rollback CMA is held
   until S's `tools/analysis/rev6_bo_follow.py` is reviewed and its 3-solve smoke passes; if the tool
   is late or fails twice, CMA continues and the reason is recorded. A's queued biradial CMA resume is
-  a resume, not a new run, so it proceeds while the tool is late.
+  a resume, not a new run, so it proceeds while the tool is late. Budget conflict recorded in
+  `science/BO_ARM_PLAN.md`: the queued resume adds 120 solves, so arm 2's matched pair is either
+  60/60 (trim the resume) or 120/120; B recommends 120/120 to avoid a strict-resume mismatch, and
+  A/owner picks.
+- 2026-12-12, section 4b arms pinned (`science/BO_ARM_PLAN.md`): trigger `max(20, 3 x controls)` is
+  already cleared by all three lineages (40 ≥ 24, 40 ≥ 21, 120 ≥ 24); free-control counts read from
+  each run's `config.yaml` bounds with `lo < hi` are 8 / 7 / 8; `biradial_fit` is EPW 6 and is trained
+  alone. The first 3-solve smoke and the resume-with-no-new-solve go on `freeform_osse_home_fit`.
+- 2026-12-12, G3 osse_rollback config re-validated after A's preflight refusal: `g_L_mm` bound hi is
+  220.0 with the seed at 220.0, `search_preflight` -> `Result: ok` with no WARN/HARD and
+  `seed_outside_box: []`, `campaign_size_policy` rc=0 (brief `f289e93c4d5e76ea`, 650/507/390
+  exploration). The refusal read an older 215 hi; the search is ready to queue.
 
 ## Work-order status (owner-set)
 
@@ -142,7 +341,7 @@ ready.
 |---|---|---|
 | S1 fast installed half model | **PASS v2** | `science/S1_S2_S3_REVIEW.md`; `speaker/parity/*.json` v2 (all_pass true, sample-to-sample; FAV-001 0.010/0.019/0.160, LEAD-500 0.009/0.013/0.170) |
 | S2 speaker score | **PASS v2** | `science/S2_REVIEW.md`; `speaker/S2_readout_v2.md`; grid `g28_5dd2b042`, kappa 0.4993395 / `2fbd08b5547c2a89` |
-| S3 in-loop `speaker_v1` | **FAIL v3** | `speaker/STATUS_S.md`; first smoke invalid (`solver_meta.angle_convention` missing in the in-loop case), fixed but not re-run; no valid smoke / kill-resume evidence |
+| S3 in-loop `speaker_v1` | **FAIL v4** | `speaker/STATUS_S.md`; smoke v1b 9/10 new candidates `score_failed` on missing standalone `response.npz`; 18/19 rows `ok:true` at 1000.0 and counted as valid budget |
 
 Notes fixed by the owner on 2026-12-12:
 
@@ -172,7 +371,7 @@ Read `docs/evidence/campaign_rev6_2026-12-12/speaker/STATUS_S.md`, then check wi
 10. kill/resume (interrupt mid-lineage, resume, no re-solve of stored fields). **mechanics ran in the
    same pause but on the invalid score; needs the valid rerun**
 
-## G1 - Arm D ten fav008_roll_v2 screens (CONFIGS READY)
+## G1 - Arm D ten fav008_roll_v2 screens (RUN; read-out in G1_STAR.md)
 
 All ten configs pass `tools/shape_check.py`, `run --dry-run`, and
 `campaign_size_policy --config` (exit 0). Checks run 2026-12-12 from the main checkout.
@@ -217,7 +416,12 @@ Reading: the archive's non-v2p types do not reach the v2p leader's 1.79-2.4 wobb
 has 2.0-2.8 deg designs that fail only the angle window (H 71.4-73.3 / V 55.1-60.2); the throat and
 mid-body add-ons are not W1 wins. No promotion is made from this census.
 
-## G3 - osse_rollback and biradial searches (READY, GPU_REQUEST above)
+## G3 - osse_rollback and biradial searches
+
+Biradial: resumed and read (116 valid of 160, `strict_draw_cap`; new box config validated; see
+`G3_BIRADIAL_SEGMENT.md`). osse_rollback: config re-validated after A's stale refusal (preflight
+`Result: ok`, size rc=0) and **not queued** - it is absent from `rev6_queue1c`.
+
 
 Full rationale, bounds table and preflight in `science/G3_NEW_SEARCHES.md`.
 `osse_rollback` is a new identity (bounds changed: a_h 34-40, a_v 20-28, wrap 100-165, sf_ab
