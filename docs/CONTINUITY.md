@@ -1,5 +1,25 @@
 # CONTINUITY
 
+## 2026-12-12 07:30 ET (Rev 6.2 Lane A check-in) — S3 fails again on a new cause; 5.4 h of GPU lost
+
+- **Status:** `rev6b` done (`cl1_ffef` 212/200 best F 1.45115; `cl3_a6b3` 200/200 best F 1.64856);
+  `rev6c` (29 jobs) running since 08:12 on `g1_a_centre`. `rev6_queue2` dry-run valid but gated on S3.
+- **S3:** the smoke v1b run (`runs/smoke_speaker_v1b/20261212T123200Z-screen-a734ae`) exits 0 and the
+  CLI prints `search OK` with "10 valid of 10 budget", but only the seed scores. 9 of 10 new
+  candidates are `score_failed` on `no standalone horn response (response.npz + metrics.json)`, and
+  one is `angle_gate_failed`; all carry `J = 1000.0`. `speaker/smoke_check.py` returns
+  `FAIL (73 problems)`. Second defect: `ok=True` and `valid` are counted from the row, not from the
+  objective, so a failed speaker term still counts as a valid evaluation.
+- **Lost time:** `rev6c` was parked on an armed `PAUSE` 02:09–08:12 waiting for Lane A's own attention
+  → **5.4 h GPU idle**, 1.3 GPU-hours busy in the 6 h window. Decision **A-8** forbids parking a live
+  queue on Lane A's attention; the queue is released before Lane A waits on anything.
+- **Blocked on others:** B owes the compact-lineage delta (two finished A.9 checkpoints REFUSED), the
+  G1 follow-up bounds, and the S3 sign-off; S owes the two S3 fixes and the SPK-12C/10C configs (only
+  12H/12L exist, so Queue 2 cannot be authored for 12C/10C without invented bounds).
+- **Next:** let `rev6c` run ~7–9 h; S fixes the score/validity wiring; then a 3-solve smoke satisfies
+  B's BO condition and a 10-candidate smoke plus one resume completes S3 → Queue 2 at a gapless
+  boundary.
+
 ## 2026-12-12 01:30 ET (Rev 6.2 Lane A check-in) — S3 is the only gate left for Queue 2
 
 - **Status:** campaign live and busy. `rev6b` on its last job (`cl3_a6b3`, compact 200-budget screen,
