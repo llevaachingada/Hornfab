@@ -18,7 +18,10 @@ param(
     [int]$ResumeTimeoutS = 7200
 )
 $ErrorActionPreference = "Continue"
-Set-Location (Split-Path (Split-Path (Split-Path $PSScriptRoot)))
+$repo = Split-Path (Split-Path (Split-Path (Split-Path $PSScriptRoot)))
+if (-not (Test-Path (Join-Path $repo "hornlab_search"))) { "BAD REPO ROOT: $repo"; exit 2 }
+Set-Location $repo
+"cwd $((Get-Location).Path)"
 $env:OMP_NUM_THREADS = "1"; $env:OPENBLAS_NUM_THREADS = "1"; $env:MKL_NUM_THREADS = "1"
 $env:NUMEXPR_NUM_THREADS = "1"; $env:VECLIB_MAXIMUM_THREADS = "1"
 $env:HORNLAB_GPU_LOCK = "refuse"; $env:HORNLAB_SPEAKER_BOX = "12in"
