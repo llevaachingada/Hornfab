@@ -315,15 +315,33 @@ plus 5.1 min of parity solves measured inside pauses (charged separately, not to
 
 ## RESUME (if this chat is lost)
 
-1. Check `runs/nights/rev6_queue1b_2026-12-12/queue_state.json`; if `cl1_ffef`/`cl3_a6b3` are done,
-   read their summary rows and checkpoint with
-   `checkpoint.py runs/<run> --segment 100` (Home) and record under SEGMENT_CL1 / SEGMENT_CL3.
-2. Keep the GPU busy per protocol §5: ready configs → compact seed check (B's list) → full-model
-   installed solves of each finished segment's top 4 (by F; not ranked as speakers until S2 PASS).
-3. Watch `speaker/STATUS_S.md` for `PARITY_TOOL` READY; at the next job boundary pause, run S's parity,
-   then smoke + kill/resume if both READY, resume the queue, record results here.
-4. Queue 2 only on `science/STATUS_B.md` PASS for S1, S2, S3 (then land S's LAND files, new runtime
-   copy, §7.2 order, ≥50 % new-geometry hours, `HORNLAB_SPEAKER_BOX` pinned per job).
+1. **Live queue.** `runs/nights/rev6_queue1c_2026-12-12/` (31 jobs; job 1 is `gate.py wait-lock`,
+   job 3 is B's `e_v2_compact`, then G1 screens, `g4_v2p_wall_seed`, 6 seed checks, 8 segment
+   installed solves, end gate). Read `queue_state.json` and the queue log before touching anything.
+   **Never leave the queue paused while another agent holds the GPU** (protocol §4c/§5).
+2. **GPU handover.** If a foreign job holds `runs/.gpu.lock`, do not kill it and do not delete the
+   lock: the night's `wait-lock` job blocks until it is free (or its holder is dead) instead of
+   failing. Outside an open HF window the longest Lane A waits is 45 minutes, then the queue runs.
+3. **S3.** Run `queue/smoke_v1c_chain.ps1` at a free GPU: fresh `runs/smoke_speaker_v1c`, snapshot,
+   kill at <=2 rows, `gpu-clean`, resume the same dir, `smoke_check --expect-hit --pre-kill`, then a
+   fresh-dir `--replay`. Record the row table here as `SMOKE_RUN DONE v3`. S3 passes only if B reviews
+   it PASS; it stays FAIL until then.
+4. **Queue 2.** `runs/nights/rev6_queue2_2026-12-12.yaml` (6 jobs: wait-lock, identity, disk,
+   SPK-12H 60, SPK-12L 60, identity end). Launch on B's S3 sign-off with no further approval.
+   Only 12H/12L exist; SPK-12C/10C need configs from S (never invent bounds).
+5. **High-frequency check - Lane A owns it, no owner approval needed.** Read
+   `lanes/HF_CHECK.md` at every check-in and after every Queue 2 segment. Open it (set `STATE: OPEN`)
+   at the first job boundary after **either** (a) Queue 2's first two segments have finished, or
+   (b) Queue 2 is still blocked and no approved Rev 6 GPU job is ready. If the HF chat does not write
+   `CLAIMED` within 15 minutes, Lane A runs the A10 commands itself, in the order listed. Hard limit
+   2.5 h from OPEN; then set `STATE: DONE` (or `BLOCKED`), remove the PAUSE and confirm the queue
+   resumed, even if A10 failed. It must be DONE before any horn or speaker is called ready to build.
+   Results above ~11.6 kHz assume an ideal driver and must say so. B reviews the result.
+6. **Checkpoints.** `checkpoint.py <run_dir> --segment 60 --compact --delta <frozen>` only after B
+   freezes the compact delta from the `e_v2_compact` verify output. Do not invent or lower a delta.
+   Home segments use `--segment 60` without `--compact`.
+7. **Landing.** Land only the files a LAND list names, and B's evidence as it appears; the parent
+   commits, nothing is pushed. `runs/` is gitignored, so night YAMLs are working-tree files only.
 
 ## DECISIONS
 
