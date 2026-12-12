@@ -7,11 +7,12 @@ Protocol 2026-12-11 (lanes/PROTOCOL.md) governs. ASCII only.
 PARITY_TOOL: READY v3 - v2 parity PASS on both mesh policies (on-axis 0.010/0.009 dB, RMS60 0.019/0.013 dB, beamwidth 0.160/0.170 deg, dL_spk 0.0000/-0.0001, same fc+slope); S1 numbers below; B to review
 GRID: READY v1 - keep 28 (g28_5dd2b042); evidence speaker/grid_choice.json + grid_cause.json; see GRID below
 KAPPA: READY v3 - 0.49933954412631865 fitted on the SEARCH grid (digest 2fbd08b5547c2a89; LOO 0.3827-0.6661); B's one-line blocker fixed (kappa_status derives the grid id and the LOO from the record), digest unchanged
-SMOKE: BLOCKED v3 - the first smoke run (runs/smoke_speaker_v1/20261212T054310Z-screen-75010c) is INVALID: every candidate returned score_failed "solver_meta.angle_convention does not declare the H/V planes" because the in-loop case record omitted solver_meta. FIXED and tested here; the half-model fields are unaffected but the two cached cases lack the meta and will re-solve. RESTART the smoke after this landing as a FRESH run directory (do NOT --resume the invalid run: its cached rows are 1000-point penalties); do not read that run. Commands below are unchanged except --runs-dir runs\smoke_speaker_v1b.
-LAND: READY v2 - A's bfafb536 landed speaker_fitness.py BEFORE the grid/kappa/model edits, so a second land is needed; exact files below
-BO_TOOL: READY v1 - tools/analysis/rev6_bo_follow.py + tests/test_rev6_bo_follow.py (12 passed in 17.7 s); round-trip 0.000e+00 for fav008_roll_v2, osse_rollback, biradial, v2p, native v2 OSSE; dry runs on two real runs; B to review before A lands
+SMOKE: BLOCKED v5 (A parked it on owner instruction) - owner directive at 01:05 ET: skip the smoke for now and advance the queue, so no new smoke process is expected yet. The defect is fixed and proven (see SMOKE fix below: l_spk 2.9251, fc 800 LR2, grid g28_5dd2b042, 89 focused tests pass), and speaker/smoke_check.py is the acceptance checker. When the queue step frees the GPU: FRESH process, FRESH run dir, do NOT --resume runs/smoke_speaker_v1/20261212T054310Z-screen-75010c (8/10 rows are 1000-point penalties; smoke_check prints that run 8/8 FAIL as a positive control). Commands are in the SMOKE section; add --runs-dir runs\smoke_speaker_v1b.
+LAND: READY v3 - A's bfafb536 landed speaker_fitness.py BEFORE the grid/kappa/model edits and the smoke fix, so a second land is needed; exact files below
+BO_TOOL: READY v1 - tools/analysis/rev6_bo_follow.py + tests/test_rev6_bo_follow.py (12 passed in 17.7 s); round-trip 0.000e+00 for fav008_roll_v2, osse_rollback, biradial, v2p, native v2 OSSE; dry runs on two real runs; B PASS v2 (sha c9561330da59775f), so A may land it with the set below
+S3_CHECKER: READY v4 - B's Findings 4-5 resolved: resume proof is now a pre-kill snapshot (case.json mtime_ns + seconds must be identical after the resume; ndjson prefix kept), because the runner never re-emits solved candidates; the cache hit is proved separately with --replay on a fresh dir (every design back as cache hit, same solve seconds). Row checks unchanged plus finite values, increasing rows, no hash twice. Selftest covers PASS / rewritten case / solved twice / replay hit / replay re-solve; positive control on the invalid run 8/8 FAIL, 32 problems, exit 1.
 S4: READY v1 - SPK-12H/12L configs validated (speaker_v1, budget 60, height 250-340, Home brief): examples/typologies/campaign_rev6_2026-12-12/spk12{h_7b8c,l_0523}.yaml
-GPU_REQUEST: READY v2 - two parity runs, one fresh process each, ~12 min total (see below)
+GPU_REQUEST: DONE v1 - both parity runs done inside the 00:27 ET pause and PASS; no GPU work requested from Lane S until the smoke is unparked
 
 ## RESUME
 
@@ -31,11 +32,15 @@ Next step if this chat is lost:
 2026-12-12, search grid: keep 28 samples (`g28_5dd2b042`). Measured: no addition set reaches every case within 0.05 of the common shift (28 -> 0.206 worst; +4 mids -> 0.134 with 9 cases over; +7 mids -> 0.127 with 3 over), because the shift is a roughness read (R_PIR) that densification moves rather than removes. The protocol's "solve time grows 30 % or less" branch therefore does not apply; the full-grid re-solve of each segment's top candidates before promotion (protocol §4) is the safeguard.
 2026-12-12, kappa grid: kappa is fitted on the grid the optimiser optimises (28), not on full-grid L_spk. IQR(L_spk) over the 13 calibration rows is 0.0845 on 51 samples and 0.1501 on 28, so a full-grid kappa would leave F at 0.28 of L_spk's spread instead of 0.5. Same rows, same score id.
 2026-12-12, shared helper: `lanes/wait_lanes.py` crashed on a non-ASCII character in another lane's status under the cp1252 console; stdout now reconfigures with `errors="replace"`. Behaviour and exit codes unchanged; it still writes only `lanes/.seen_<lane>.json`.
+2026-12-12, S3 resume proof: the runner does not re-emit solved candidates on `--resume`, so the proof is (a) every pre-kill `case.json` keeps its mtime_ns and `seconds` (nothing rewritten) and (b) a fresh-dir replay from the same config and seed returns every design with `speaker_cache: "hit"` and the same solve seconds. A re-emitted hit row is not required and a re-solve is not mistaken for a hit (`science/S3_CHECKER_REVIEW.md` Finding 4; `speaker/smoke_check.py` implements it with `snapshot`/`--pre-kill`/`--replay`).
 
-## GPU_REQUEST (for A)
+## GPU_REQUEST (for A) - DONE v1, no action left
 
-One pause, at a job boundary, GPU lock free, `HORNLAB_GPU_LOCK=refuse`. Two runs, in this order,
-each a FRESH process, each ~5-6 min (51 frequencies at ~8.0-8.2k dofs + CPU rebuild + score):
+Both parity cases ran inside the 00:27 ET pause, one fresh process each, and both PASS at identical
+frequencies (S1 table below). Results:
+`docs/evidence/campaign_rev6_2026-12-12/speaker/parity/{FAV-001__12in,LEAD-500__12in}.json`.
+No GPU work is requested from Lane S until the smoke is unparked; the commands below are the record
+of what was run.
 
 ```powershell
 cd C:\Users\hunte\Hrns\hornlab-search
@@ -43,16 +48,6 @@ $env:HORNLAB_GPU_LOCK="refuse"
 .venv\Scripts\python.exe tools\system\speaker_solve_parity.py run --case FAV-001__12in
 .venv\Scripts\python.exe tools\system\speaker_solve_parity.py run --case LEAD-500__12in
 ```
-
-Results: `docs/evidence/campaign_rev6_2026-12-12/speaker/parity/{FAV-001__12in,LEAD-500__12in}.json`
-plus the stdout lines (the tool prints every failing channel/plane). Do not run the smoke in the
-same pause until I have read these: the smoke's grid identity depends on the GRID signal.
-
-Note for A (no action needed unless the timing changes): the armed pause sits behind `cl1_ffef`,
-which had 120 of 200 valid rows at 00:04 ET, ~1.9 rows/min, so ~43 min left and it should finish
-inside the pause script's 01:18 deadline. I do not recommend interrupting it. If it does overrun the
-deadline, stopping that search (A's own process, results kept) is cheaper than losing another hour:
-the parity gates S1 and therefore Queue 2, while CL-1 is one compact lineage.
 
 ## Fallback armed (protocol §5, if parity fails at identical frequencies)
 
@@ -64,7 +59,7 @@ would take roughly an hour; protocol §5's "fewer candidates" is then `--budget 
 with the fallback is the same with `$env:HORNLAB_SPEAKER_HALF="0"` added.
 
 
-## SMOKE (for A) - commands (state is in SIGNALS: BLOCKED v3 until a fresh run)
+## SMOKE (for A) - commands (state is in SIGNALS: BLOCKED v5, parked by the owner until the queue frees the GPU)
 
 Preflight already run here: `campaign_size_policy --config spk_smoke_10.yaml` passes (0 failures) and
 `load_config` reads `fitness='speaker_v1' budget=10 algorithm=cma quadrants=1 epw=8.0`.
@@ -80,7 +75,7 @@ $env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1
 $env:HORNLAB_GPU_LOCK="refuse"; $env:HORNLAB_SPEAKER_BOX="12in"
 .venv\Scripts\python.exe -m hornlab_search.cli search `
   --config docs\evidence\campaign_rev6_2026-12-12\speaker\spk_smoke_10.yaml `
-  --runs-dir runs\smoke_speaker_v1 --budget 10
+  --runs-dir runs\smoke_speaker_v1b --budget 10
 ```
 
 Kill (Ctrl-C in the console, or `Stop-Process -Id <pid>`; never `taskkill /IM julia.exe`), then
@@ -88,19 +83,28 @@ Kill (Ctrl-C in the console, or `Stop-Process -Id <pid>`; never `taskkill /IM ju
 
 ```powershell
 $env:HORNLAB_GPU_LOCK="refuse"; $env:HORNLAB_SPEAKER_BOX="12in"
-.venv\Scripts\python.exe -m hornlab_search.cli search --resume runs\smoke_speaker_v1\<run_dir>
+.venv\Scripts\python.exe -m hornlab_search.cli search --resume runs\smoke_speaker_v1b\<run_dir>
 ```
 
 Resume proof: each finished candidate has `runs\<run_dir>\speaker\<design_hash>\{mesh.msh,case.json,
 fields.npz,score.json}`; a resume with an unchanged cache re-scores from `fields.npz` and does NOT
 re-solve (`speaker_cache: "hit"`). A kill during a solve leaves `fields.partial.npz`, never treated
-as solved (tested).
+as solved (tested). Verify the finished run with the acceptance checker (exit 0 = S3 row evidence):
 
-## LAND (LAND v2: what A may commit now)
+```powershell
+# before the kill
+.venv\Scripts\python.exe docs\evidence\campaign_rev6_2026-12-12\speaker\smoke_check.py snapshot `
+  --run runs\smoke_speaker_v1b\<run_dir> --out speaker\pre_kill.json
+# after the resume
+.venv\Scripts\python.exe docs\evidence\campaign_rev6_2026-12-12\speaker\smoke_check.py `
+  --run runs\smoke_speaker_v1b\<run_dir> --expect-hit <first row after the kill> --pre-kill speaker\pre_kill.json
+```
+
+## LAND (LAND v3: what A may commit now)
 
 A's `bfafb536` (LAND v1) committed `speaker_solve.py`, `speaker_score.py`, `speaker_fitness.py`,
-`evaluate.py` and the `two_way_library.py` facade. Three files have changed since, and two test files
-are new. Exact set for the second land:
+`evaluate.py` and the `two_way_library.py` facade. Three of those files and the fitness tests have
+changed since, and the parity tool, the smoke checker and the BO adapter are new. Exact set:
 
 - `hornlab_search/system/speaker_solve.py` (grid id helper; unchanged otherwise)
 - `hornlab_search/system/speaker_score.py` (installed grid id in the diagnostics; EPW label fix)
@@ -108,19 +112,21 @@ are new. Exact set for the second land:
   the cache identity, full-model selector, unmeasured-angle refusal)
 - `tools/system/speaker_solve_parity.py` (NEW: sample-to-sample comparison, balloon saved, host shutdown)
 - `tests/test_rev6_speaker_solve.py`, `tests/test_rev6_speaker_score.py`,
-  `tests/test_rev6_speaker_fitness.py`, `tests/test_rev6_speaker_parity_compare.py` (74 tests total)
-- `docs/evidence/campaign_rev6_2026-12-12/speaker/**`
+  `tests/test_rev6_speaker_fitness.py`, `tests/test_rev6_speaker_parity_compare.py` (89 tests total
+  with the BO file below; includes the two smoke-fix regressions)
+- `docs/evidence/campaign_rev6_2026-12-12/speaker/**` (including `smoke_check.py`, the S3 acceptance
+  checker: per-row status/cache/score-id/grid-id/solver_meta, `--expect-hit` + `--pre-kill` for the
+  resume proof; `smoke_check_selftest.py` proves both branches)
 - `tools/analysis/rev6_bo_follow.py`, `tools/analysis/rev6_bo_follow_roundtrip.json`,
-  `tests/test_rev6_bo_follow.py` (BO follow-up adapter, protocol §4b; **B reviews before A lands
-  it**: `PYTHONPATH` must point at the checkout when running its tests, and it must import
-  `hornlab_search` from the runtime copy when A runs it)
+  `tests/test_rev6_bo_follow.py` (BO follow-up adapter, protocol §4b; B **PASS v2** at sha
+  c9561330da59775f, so it may land with this set; `PYTHONPATH` must point at the checkout when
+  running its tests, and it must import `hornlab_search` from the runtime copy when A runs it)
 - `examples/typologies/campaign_rev6_2026-12-12/spk12h_7b8c.yaml` and `spk12l_0523.yaml` (S4
   speaker-lineage configs: `fitness: speaker_v1`, budget 60, `g_height_mm` 250-340, Home brief
   content sha16 f289e93c4d5e76ea; both validated by `campaign_size_policy`). They sit in Lane B's
   directory but are Lane S's S4 work order; B may comment, A may commit them for Queue 2.
 
-Nothing else. `tools/analysis/rev6_bo_follow.py` is not in LAND yet; it will come as its own signal
-after B reviews it.
+Nothing else. B's BO_TOOL verdict is now on STATUS_B (PASS v2, sha c9561330da59775f), so the adapter can land with this set.
 
 ## Done (evidence paths under speaker/)
 
@@ -216,7 +222,35 @@ grid g28_5dd2b042  epw 8.0
 So the in-loop path now produces a real `speaker_v1` value; the seed (`7b8c0a55d1f3`) scores 2.9251 on
 the 28-sample grid against 2.9231 on the stored 51-sample grid, which is the grid shift, not an error.
 Two regression tests pin it: the in-loop record carries `solver_meta`, and a case without it is
-re-solved rather than scored into a penalty.
+re-solved rather than scored into a penalty. The smoke process A armed at 00:43 ET started before this
+fix and still shows rows 0-7 as `score_failed` - expected, not a second bug; it re-imports nothing, so
+the smoke must be a fresh process. Focused CPU suite after the fix: 89 passed
+(`test_rev6_speaker_{solve,score,fitness,parity_compare}.py`, `test_rev6_bo_follow.py`).
+
+**Acceptance check for the S3 PASS evidence** (CPU, reads run artifacts, never solves):
+
+```
+# BEFORE the kill
+.venv\Scripts\python.exe docs\evidence\campaign_rev6_2026-12-12\speaker\smoke_check.py snapshot --run runs\<smoke run> --out <pre_kill.json>
+# after the smoke
+.venv\Scripts\python.exe docs\evidence\campaign_rev6_2026-12-12\speaker\smoke_check.py --run runs\<smoke run> --expect-hit <first row after the kill> --pre-kill <pre_kill.json>
+# cross-run cache proof (fresh dir, same config and seed)
+.venv\Scripts\python.exe docs\evidence\campaign_rev6_2026-12-12\speaker\smoke_check.py --run runs\<smoke run> --replay runs\<fresh replay dir>
+```
+
+Per row it requires `speaker_status: solved`, finite `speaker_l_spk`, `speaker_cache` in
+{solved, hit}, row numbers strictly increasing, no design hash solved twice, and that the row's case
+has `score.json` (live score id, grid id, model, design hash) and `case.json` with the H/V
+`solver_meta`. Resume proof (B's Finding 4, `science/S3_CHECKER_REVIEW.md`): the runner does not
+re-emit solved candidates, so the snapshot's `case.json` mtime_ns + `seconds` must be IDENTICAL after
+the resume (any rewrite is the failure the flag exists to catch), and the ndjson prefix must survive.
+The cross-run hit is proved separately by `--replay`: every design must come back `cache: hit` with
+the same `speaker_solve_seconds`, and the replay's `run.json` config name + config sha + cma seed must
+match the first run (printed either way). The snapshot includes only `status: solved` cases with a
+finite `seconds`, so a candidate killed mid-solve (which the resume legitimately completes) is never
+treated as solved evidence. `smoke_check_selftest.py` exercises PASS, rewritten case, solved twice,
+replay hit, replay re-solve and replay seed mismatch; positive control on the invalid run: snapshot
+8 rows / 8 solved cases with `2dc2160a9f84` skipped as in-flight, check 8/8 FAIL, 32 problems, exit 1.
 
 ## S1 parity v2 (sample to sample) - **PASS, both mesh policies**
 
