@@ -406,3 +406,19 @@ be resumed again as a biradial campaign; its results stay as `KEELE_PROFILE_LOFT
 - **Identity correction that affects our own evidence:** the brief sha16 `f289e93c4d5e76ea` used earlier
   in this campaign is the **raw file sha256**; the canonical D-15 brief-content identity of the same
   file is `d5f27c726b673de9`. Both are recorded in the inventory so they are never conflated again.
+
+## Owner directives outstanding (2026-12-12, Rev 6 has GPU priority)
+
+- **HF speed agent** (`.claude/worktrees/hf-research`, branch `research/hf-speed-2026-12-11`): finishing
+  one audit, up to 30 min, then yields. Its process and `runs\.gpu.lock` are not to be killed or deleted.
+- **Smoke first, then the PAUSE.** `queue/smoke_v1c_chain.ps1` (restarted 11:06:53, 45-minute wait) runs
+  the v1c smoke the moment the lock frees, then removes the rev6c `PAUSE`; if the lock is still not ours
+  at 11:52 it removes the `PAUSE` anyway. Either way the queue is never left paused.
+- **Queue waits, never fails.** `gate.py wait-lock` is now job 1 of both `rev6_queue1c` (31 jobs) and
+  `rev6_queue2` (6 jobs): it blocks until the lock is free or its holder is dead, up to 6 h, instead of
+  letting the first GPU job die on `GPU busy`. Protocol §5 updated (`f817ec0b`).
+- **Queue 2** launches as already approved as soon as B signs S3 - no new approval needed.
+- **NEEDS_OWNER trigger:** when Queue 2's **first two segments** finish, write
+  `NEEDS_OWNER: "open the 2-hour high-frequency check"` and **keep the queue running** until the owner
+  answers. Queue 2 is 12H then 12L; that means after `spk12l_0523_s1` completes (or the second segment
+  to finish, whichever order the night reaches), or earlier if a segment is cut short.
