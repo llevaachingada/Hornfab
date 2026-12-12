@@ -86,9 +86,10 @@ from . import rundir
 from . import links as links_mod
 from . import outcomes
 from . import warmstart
-from .cma import (MAX_CONSECUTIVE_SOLVE_FAILURES, SolverUnhealthyError, _detach, _prepare,
+from .cma import (MAX_CONSECUTIVE_SOLVE_FAILURES, MAX_CONSECUTIVE_SPEAKER_FAILURES,
+                  SolverUnhealthyError, SpeakerUnhealthyError, _detach, _prepare,
                   budget_count, budget_counts_block, budget_exhausted, budget_policy,
-                  summarize, summarize_rows)
+                  speaker_pipeline_failed, summarize, summarize_rows)
 from .evaluate import error_kind, evaluate, read_ndjson
 from .pipeline import CandidatePipeline
 
@@ -902,6 +903,16 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
                     f"Clear hosts (gpu-clean) and continue with --resume")
         elif not ev.cached:
             state["solve_fail_streak"] = 0
+        if not ev.cached and speaker_pipeline_failed(ev):
+            state["speaker_fail_streak"] = int(state.get("speaker_fail_streak", 0)) + 1
+            if state["speaker_fail_streak"] >= MAX_CONSECUTIVE_SPEAKER_FAILURES:
+                terms = ev.terms if isinstance(ev.terms, dict) else {}
+                raise SpeakerUnhealthyError(
+                    f"{state['speaker_fail_streak']} consecutive speaker_v1 refusals (last: "
+                    f"{str(terms.get('speaker_reason'))[:200]}); the whole-speaker pipeline is "
+                    f"unhealthy, not the designs. Fix it (run the smoke) and continue with --resume")
+        elif not ev.cached:
+            state["speaker_fail_streak"] = 0
         return ev, attempts, out
 
     def archive_payload(arc=None) -> dict:
@@ -1127,6 +1138,9 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
             cap_txt = "none" if bc["attempts_cap"] is None else str(bc["attempts_cap"])
             suffix = (f", valid {bc['valid']} (budget counts), refusals free {bc['refused_free']}"
                       f", attempts {bc['attempts']}/{cap_txt}")
+            failed = int(bc.get("speaker_invalid") or 0)
+            if failed:
+                suffix += f", speaker_failed {failed} of {bc['attempts']} attempts"
         log.info("CMA-ME %s: %d evaluations (%d new, %d cached), result archive %d/%d cells "
                  "(%.1f%% coverage), best J=%.4f, %d failures %s%s",
                  status, stats["evaluations"], stats["non_cached"], stats["cache_hits"],

@@ -1081,6 +1081,13 @@ def evaluate(design: Design, space, cfg, mode: str, run_dir, store, backend, *,
             # A gated/failed candidate returns UNSOLVED_VALUE with its own status terms.
             from .speaker_fitness import speaker_terms_for
 
+            # The speaker score splices the standalone horn response above the installed solve's
+            # top frequency, but _persist writes response.npz only AFTER this call.  Write the
+            # horn response now (same bytes _persist writes) so the score can never run without it;
+            # without this the seed (a stored library design) scores and every new candidate does
+            # not (smoke runs 20261212T054310Z-screen-75010c and 20261212T123200Z-screen-a734ae).
+            design_dir.mkdir(parents=True, exist_ok=True)
+            solve_cache.save_response(design_dir / "response.npz", st["resp"])
             sfit, sterms = speaker_terms_for(
                 design, cfg, run_dir=run_dir, design_dir=design_dir, backend=backend,
                 f_value=float(fit), f_terms=fterms)

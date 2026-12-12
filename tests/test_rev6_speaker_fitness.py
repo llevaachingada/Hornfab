@@ -295,6 +295,24 @@ def test_solve_and_store_writes_the_solver_meta_the_score_requires(tmp_path, mon
         assert "balloon_dirs" in z.files and "balloon_pressure" in z.files
 
 
+EARLY_DESIGN = REPO / "runs" / "20261120T084006Z-screen-fc4e18" / "designs" / "4140768780f0"
+
+
+def test_the_standalone_response_written_before_scoring_is_enough(stored_speaker_case, tmp_path):
+    """Regression (smoke 20261212T123200Z-screen-a734ae): evaluate.py writes response.npz before
+    the speaker score because _persist writes it only afterwards.  A new candidate therefore has
+    response.npz and NO metrics.json when it is scored; that must be enough."""
+    run_dir, design_hash, _ = stored_speaker_case
+    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    early = tmp_path / "early_design"
+    early.mkdir()
+    shutil.copyfile(EARLY_DESIGN / "response.npz", early / "response.npz")
+    assert not (early / "metrics.json").exists()
+    score = sf._score_stored(case_dir, early)
+    assert score.terms["score_id"] == sf.SCORE_ID
+    assert float(score.l_spk) > 0.0
+
+
 def test_a_case_record_without_solver_meta_is_not_reused(stored_speaker_case):
     """Regression (smoke 20261212T054310Z-screen-75010c): the score refuses a case whose
     solver_meta does not declare the H/V planes, so such a cache entry must be re-solved."""
@@ -426,3 +444,61 @@ def test_speaker_v1_gates_before_any_installed_solve(smoke_cfg, tmp_path, monkey
     assert ev.terms["speaker_status"] == "angle_gate_failed"
     assert ev.objective == speaker_fitness.UNSOLVED_VALUE
     assert ev.terms["J_v11"] is not None and ev.terms["F"] is not None
+
+
+def test_three_consecutive_speaker_refusals_stop_the_search_resumably(smoke_cfg, tmp_path,
+                                                                     monkeypatch):
+    """Smoke 20261212T123200Z-screen-a734ae: error-free 1000-point speaker rows counted as valid
+    and the run finished "clean" after 15 of them.  Now they are speaker_invalid and 3 in a row
+    abort the run (resumable), so a broken whole-speaker path cannot burn a queue slot."""
+    from hornlab_search.dataset.store import DatasetStore
+    from hornlab_search.search import cma as cma_mod
+    from hornlab_search.search import speaker_fitness
+    from hornlab_search.search.evaluate import read_ndjson
+    from test_search_support import LIBS
+
+    def refusing_terms(*a, **k):
+        return speaker_fitness.UNSOLVED_VALUE, {
+            "fitness_id": speaker_fitness.FITNESS_ID, "speaker_status": "score_failed",
+            "speaker_reason": "synthetic refusal", "speaker_l_spk": None}
+
+    monkeypatch.setattr(speaker_fitness, "speaker_terms_for", refusing_terms)
+    cfg = fast_cfg(smoke_cfg, fitness="speaker_v1", budget_counts="valid", max_attempts=9)
+    backend = SyntheticBackend()
+    install_fakes(monkeypatch, backend)
+    with pytest.raises(cma_mod.SpeakerUnhealthyError, match="consecutive speaker_v1 refusals"):
+        cma_mod.search(cfg, tmp_path / "r", "screen", backend=backend, budget=6,
+                       store=DatasetStore(tmp_path / "ds"), lib_shas=LIBS)
+    rows = read_ndjson(tmp_path / "r" / "search.ndjson")
+    assert 2 <= len(rows) <= cma_mod.MAX_CONSECUTIVE_SPEAKER_FAILURES + 1
+    assert all(r["objective"] == speaker_fitness.UNSOLVED_VALUE for r in rows)
+    meta = json.loads((tmp_path / "r" / "run.json").read_text(encoding="utf-8"))
+    assert meta["status"] == "aborted" and "SpeakerUnhealthyError" in meta["stop_reason"]
+    assert meta["budget_counts"]["valid"] == 0
+    assert meta["budget_counts"]["speaker_invalid"] >= cma_mod.MAX_CONSECUTIVE_SPEAKER_FAILURES
+
+
+def test_angle_gate_refusals_are_counted_but_never_abort_the_search(smoke_cfg, tmp_path,
+                                                                   monkeypatch):
+    """A horn outside the one-constant-angle window is a legitimate refusal, not a broken
+    pipeline: three (or nine) in a row must be counted speaker_invalid, not abort the run."""
+    from hornlab_search.dataset.store import DatasetStore
+    from hornlab_search.search import cma as cma_mod
+    from hornlab_search.search import speaker_fitness
+    from hornlab_search.search.evaluate import read_ndjson
+    from test_search_support import LIBS
+
+    monkeypatch.setattr(speaker_fitness, "angle_gate",
+                        lambda f_terms, cfg: (False, {"speaker_gate_status": "failed",
+                                                      "speaker_gate_reason": "synthetic"}))
+    cfg = fast_cfg(smoke_cfg, fitness="speaker_v1", budget_counts="valid", max_attempts=6)
+    backend = SyntheticBackend()
+    install_fakes(monkeypatch, backend)
+    cma_mod.search(cfg, tmp_path / "r", "screen", backend=backend, budget=3,
+                   store=DatasetStore(tmp_path / "ds"), lib_shas=LIBS)
+    rows = read_ndjson(tmp_path / "r" / "search.ndjson")
+    assert all(r["terms"]["speaker_status"] == "angle_gate_failed" for r in rows)
+    meta = json.loads((tmp_path / "r" / "run.json").read_text(encoding="utf-8"))
+    assert meta["status"] == "finished" and meta["stop_reason"] == "budget"
+    assert meta["budget_counts"]["valid"] == 0
+    assert meta["budget_counts"]["speaker_invalid"] == len(rows) == 6
