@@ -305,6 +305,16 @@ def _cache_is_current(case_dir: Path, design_hash: str, box: str, model: str) ->
     for key, value in expected.items():
         if record.get(key) != value:
             return None
+    # The score refuses a case whose solver_meta does not declare the H/V planes; a cache entry
+    # written before that field existed must be re-solved, not re-scored into a penalty.
+    case_path = case_dir / "case.json"
+    try:
+        case_record = json.loads(case_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    convention = str(dict(case_record.get("solver_meta") or {}).get("angle_convention", ""))
+    if "horizontal" not in convention or "vertical" not in convention:
+        return None
     return record
 
 
@@ -329,18 +339,27 @@ def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_h
         "balloon_dirs": response.balloon_dirs,
         "balloon_pressure": response.channel_sphere_pressure.astype(np.complex64),
         "impedance": response.impedance_matrix,
+        # The solver's own meta, so a cached field can still be audited after the solve process is
+        # gone (the score refuses a case whose solver_meta does not declare the H/V planes).
+        "meta": np.array(json.dumps({k: response.meta.get(k) for k in
+                                     ("cuda_fused", "source_motion", "spl_reference",
+                                      "angle_convention", "balloon_layout")})),
     }
     fields_tmp = case_dir / "fields.partial.npz"
     np.savez_compressed(fields_tmp, **arrays)
     fields_tmp.replace(case_dir / "fields.npz")
 
     record = dict(built.record)
-    record.update(status="solved", seconds=round(float(seconds), 1), dofs=int(response.n_dof or 0),
-                  distance_m=float(speaker_solve.DISTANCE_M),
-                  frequencies=int(len(response.freqs_hz)),
-                  tag_areas_m2={str(k): float(v) for k, v in (response.tag_areas_m2 or {}).items()},
-                  drive=("one surface at a time, unit axial ACCELERATION (solver basis); "
-                         "multiply by -i*omega for unit velocity"))
+    solver_meta = {k: response.meta.get(k) for k in
+                   ("cuda_fused", "source_motion", "spl_reference", "angle_convention",
+                    "balloon_layout")}
+    record.update({"status": "solved", "seconds": round(float(seconds), 1), "dofs": int(response.n_dof or 0),
+                   "distance_m": float(speaker_solve.DISTANCE_M),
+                   "frequencies": int(len(response.freqs_hz)),
+                   "tag_areas_m2": {str(k): float(v) for k, v in (response.tag_areas_m2 or {}).items()},
+                   "solver_meta": solver_meta,
+                   "drive": ("one surface at a time, unit axial ACCELERATION (solver basis); "
+                             "multiply by -i*omega for unit velocity")})
     _write_atomic(case_dir / "case.json", json.dumps(record, indent=1, default=str).encode())
     return {"case_dir": str(case_dir), "seconds": round(float(seconds), 1),
             "dofs": int(response.n_dof or 0), "n_frequencies": int(len(response.freqs_hz))}

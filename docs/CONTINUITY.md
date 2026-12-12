@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-12 (integrator cleanup + handoff batch) - all work committed, PR #90 open into main
+
+- **Status:** cleanup and handoff batch complete. Branch `task/rev55-sci-2026-12-11` pushed with 58 commits ahead of `origin/main`; PR #90 open into `main` targeting contributor who will import down from main. All files committed including large v12_diag readout.json files (15.6 MB + 48.8 MB, per user directive overriding 10 MB gate). Targeted validation green: 101 pytest passed in 27.35s, node --test on 4 .mjs files all pass, node --check on 5 static JS files exit 0, compileall exit 0.
+
+- **Index/CODE_MAP coverage:** New INDEX lines added for ~15 new docs (gui_unification, v12_diag, rev6 handoffs, KH-046, etc.). New CODE_MAP lines added for run_union, study_monitor, v12_diagnostics, rev6 tools.
+
+- **CONVENTIONAL COMMITS:** 6 groups on `task/rev55-sci-2026-12-11`: feat(gui), feat(test), feat(metrics), feat(rev6), docs(rev6), docs(gui).
+
+- **Targeted tests only** (not full offline suite) passed before push.
+
+- **Umbrella mirror** `C:/Users/hunte/Hrns/.opencode/oh-my-opencode-slim.json` synced to match repo copy (pinned `:1017` model IDs); `doctor` exits 0.
+
 ## 2026-12-12 (01:05 ET, integrator sweep) - all-branch close-out: Rev6 parity v2 PASS, smoke S3 FAIL, push-rule debt closed
 
 - **Status:** parent-integrator sweep across every branch/worktree at the owner's direction. Branch `task/rev55-sci-2026-12-11` (61 commits over `origin/main` at sweep start, no upstream) is pushed herewith together with this checkpoint; the `research/hf-speed-2026-12-11` dirty set is committed on its own branch in the same sweep and pushed. All other tracked branches were verified in sync with their upstreams after `git fetch` (2026-12-12 00:35 ET). Unmerged-but-pushed branches (no push gap; merge is a separate decision): `claude/hungry-sinoussi-4bc609`, `docs/readme-refresh`, `fix/targeted-bo-preflight-2026-11-30`, `research/hf-speed-2026-12-11`, `task/08-home-reseed-2026-12-08`. Frozen runtime copies `hornlab-runtime-rev6a/b/c` were clean and stayed read-only.

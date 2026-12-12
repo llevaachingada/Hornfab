@@ -1,5 +1,21 @@
 # ISSUES
 
+## 2026-12-12 (cleanup + handoff batch) - PR #90 open, all committed, CONTINUITY updated
+
+- **PR #90**: `task/rev55-sci-2026-12-11` pushed into `main` review; contributor will import down from `main`. Checkpoint output in PR body: 101 pytest passed in 27.35s, node checks, compileall. Targeted tests only (not full offline suite).
+
+- **CONTINUITY/ISSUES push rule compliance**: This commit touches both `docs/CONTINUITY.md` and `docs/ISSUES.md` in the same commit with dated entries.
+
+- **Large file commitment**: v12_diag readout.json files (15.6 MB + 48.8 MB) committed per user directive, overriding the 10 MB git gate.
+
+- **INDEX/CODE_MAP**: New lines added for ~15 new docs and new modules (run_union, study_monitor, v12_diagnostics, rev6 tools).
+
+- **Conventional commits**: 6 groups on `task/rev55-sci-2026-12-11`: feat(gui), feat(test), feat(metrics), feat(rev6), docs(rev6), docs(gui).
+
+- **Umbrella sync**: `C:/Users/hunte/Hrns/.opencode/oh-my-opencode-slim.json` mirrored to repo copy (pinned `:1017` model IDs); `doctor` exits 0.
+
+- **Open issues carried forward**: Lane S/A smoke refusal (solver_meta missing), Lane A rev6c runtime pin mismatch, Lane B seed bound revalidation, QD W1 TypeError under freeze, hornfab-build-lane STEP B-reps (~229 MB) uncommitted pending owner decision.
+
 ## 2026-12-12 - Integrator sweep + independent Rev6 audit: what is open, owned, and deliberately uncommitted
 
 - CLOSED (debt record): push-rule violation on `task/rev55-sci-2026-12-11` - audit verified 0 of the post-`0048b162` commits touched `CONTINUITY.md`/`ISSUES.md`/`ACTIVE_STATE.md` while the branch carried 61 unpushed commits. Not rewritten (runtime pins cite hashes); closed by the 2026-12-12 checkpoint entry + this section in the pushing commit. Owner: parent integrator.

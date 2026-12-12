@@ -368,7 +368,7 @@ class Problem:
         except (TypeError, ValueError):
             brief_content = None
         brief_file_sha = None
-        if BRIEF.is_file():
+        if BRIEF is not None and BRIEF.is_file():
             brief_file_sha = hashlib.sha256(BRIEF.read_bytes()).hexdigest()
         objective_version = int(self.cfg.objective_version)
         fitness = str(getattr(self.cfg.search, "fitness", "") or "")

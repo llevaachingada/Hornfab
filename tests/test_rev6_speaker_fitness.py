@@ -251,6 +251,62 @@ def test_the_in_loop_model_selector_refuses_an_unknown_value(monkeypatch):
         sf.use_half_model()
 
 
+def test_solve_and_store_writes_the_solver_meta_the_score_requires(tmp_path, monkeypatch):
+    """Regression for the first smoke run: the in-loop case must carry solver_meta."""
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from hornlab_search.system import speaker_solve as ss
+
+    class FakeResponse:
+        freqs_hz = np.array([300.0, 400.0])
+        h_angles_deg = np.linspace(-90.0, 90.0, 73)
+        channel_tags = np.array([2, 3, 4])
+        channel_pressure = np.zeros((2, 3, 2, 73), dtype=complex)
+        balloon_dirs = np.tile(np.array([0.0, 0.0, 1.0]), (8, 1))
+        channel_sphere_pressure = np.zeros((2, 3, 8), dtype=complex)
+        impedance_matrix = np.zeros((2, 3, 3), dtype=complex)
+        n_dof = 10
+        tag_areas_m2 = {2: 1.0}
+        meta = {
+            "angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, +Y on vertical",
+            "balloon_layout": "theta-major; theta 0..180 from +Z",
+            "cuda_fused": True, "source_motion": "axial", "spl_reference": "absolute dB",
+        }
+
+    mesh = tmp_path / "mesh.msh"
+    mesh.write_bytes(b"mesh")
+    built = SimpleNamespace(record={"design_hash": "a" * 12, "box": "12in"},
+                             mesh_path=mesh, info={"points": 10}, frame_origin_m=(0.0, 0.0, 0.0))
+    monkeypatch.setattr(ss, "build_installed", lambda *a, **k: built)
+    monkeypatch.setattr(ss, "solve_installed", lambda *a, **k: (FakeResponse(), 1.5))
+
+    case_dir = tmp_path / "case"
+    case_dir.mkdir(parents=True)          # build_installed creates it in the real path
+    sf._solve_and_store(None, None, case_dir=case_dir, box="12in", backend=None,
+                        design_hash="a" * 12, half=True)
+    case = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+    convention = str(case["solver_meta"]["angle_convention"])
+    assert "horizontal" in convention and "vertical" in convention
+    assert case["solver_meta"]["balloon_layout"].startswith("theta-major")
+    with np.load(case_dir / "fields.npz") as z:
+        assert "meta" in z.files and "solver_meta" not in z.files
+        assert "balloon_dirs" in z.files and "balloon_pressure" in z.files
+
+
+def test_a_case_record_without_solver_meta_is_not_reused(stored_speaker_case):
+    """Regression (smoke 20261212T054310Z-screen-75010c): the score refuses a case whose
+    solver_meta does not declare the H/V planes, so such a cache entry must be re-solved."""
+    run_dir, design_hash, _ = stored_speaker_case
+    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is not None
+    case = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+    case.pop("solver_meta", None)
+    (case_dir / "case.json").write_text(json.dumps(case), encoding="utf-8")
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is None
+
+
 def test_the_model_is_part_of_the_cache_identity(stored_speaker_case):
     run_dir, design_hash, _ = stored_speaker_case
     case_dir = sf.speaker_case_dir(run_dir, design_hash)
