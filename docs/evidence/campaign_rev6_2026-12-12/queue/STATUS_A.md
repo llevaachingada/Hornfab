@@ -27,6 +27,21 @@ Updated: 2026-12-12 22:45 ET. Governed by `lanes/PROTOCOL.md` (owner-approved).
   after 23.1 min, 36 valid rows, best worst-plane W1 2.2133°, one partial segment. Results kept, closed.
 - `WAIT`: RUNNING — `wait_lanes.py --lane A` foreground loop.
 
+## Queue 1 item 6 — compact seed check QUEUED (B's exact list)
+
+`selection/COMPACT_SEED_CHECK.md` gives six single-design screen configs
+(`examples/typologies/campaign_rev6_2026-12-12/seedcheck/`). A-validated: `campaign_size_policy`
+0/6 failures on the c12 brief (`890c15e6ddda`), `shape_check` PASS for all six with dimensions
+matching B's table to the millimetre (3822/3647/2841/3044/2485/2203 dofs; 353×345, 353×349, 338×276,
+331×317, 346×263, 340×292 mm). Queued in rev6c at positions 15–20, one fresh process each,
+`run --mode screen`, ~4 min total.
+
+## Committed from B's CONFIGS v2 file list (7ec2ef91)
+
+Family module + tests + registry line, `tools/analysis/{rev6_fav008_star,rev6_g2_census,rev6_g4_wall_parity}.py`,
+`examples/.../{g3,g4,fav008_star,seedcheck}` configs + MANIFEST, `science/**` evidence (incl.
+`STATUS_B.md`), `selection/COMPACT_SEED_CHECK.md`.
+
 ## G3/G4 GPU_REQUEST — G4 accepted, biradial accepted, osse_rollback refused (needs B)
 
 | request | decision | evidence |
