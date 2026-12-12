@@ -1,5 +1,26 @@
 # CONTINUITY
 
+## 2026-12-12 13:30 ET (Rev 6.2 Lane A check-in) - rev6c stopped; GPU on Roll V2 CMA; S3 unsigned
+
+- **Status:** `rev6c` is 16/31 with `STOP` at 12:22:58; 15 pending section 7.1 items 6-7 (6 compact
+  seedchecks, 8 installed segment solves, identity_end). No live Rev 6.2 night. The GPU lock
+  (pid 39540) is held by the owner-approved Roll V2 CMA (`roll_v2_80x60_cma32`, run
+  `20261212T181331Z-screen-fe7b79`), 4 rows at read, seed J 3.59288; 2409 MiB / 100 % / 79 C, no
+  thermal slowdown; 2 live Julia hosts; 67.6 GB free. Nothing was killed and no lock was deleted.
+- **S3 / Queue 2:** no signed S1-S3 review found. `STATUS_S.md` reports the checker/accounting
+  fixes ready, but the v1c smoke was invalidated by the G4 lock (0 new replay solves); Queue 2
+  remains parked.
+- **Checkpoints:** `g4_v2p_wall_seed` (run `20261212T170210Z-screen-b615db`) = **STOP**, delta
+  0.11 unchanged, segment 60 not reached (27 attempts, best W1 worst RMS 2.1435), no promotion.
+  `e_v2_compact` = **REFUSED** (no frozen compact delta; not invented or lowered).
+- **24 h test:** not met; only ~1-2 h of stopped items 6-7 are ready and no new B/S artifacts
+  (compact delta, G1 follow-up bounds, SPK-12C/10C, S3 sign-off) arrived.
+- **GPU accounting (12:31-18:32 Z):** Rev 6.2 1.86 h; owner geometry/Roll lane ~0.72 h; ~2.58 h busy
+  of 6.02 h. The 300 s HF gate wait was lock wait, not GPU.
+- **Next:** finish the Roll V2 CMA; re-queue the 8-16 kHz diagnostic after the lock; then the 8-arm
+  hybrid screen and v4 rect variants. B/S owe the compact delta and a clean S3 sign-off. The 15
+  stopped `rev6c` items must be pruned or deliberately revived by owner decision.
+
 ## 2026-12-12 07:30 ET (Rev 6.2 Lane A check-in) — S3 fails again on a new cause; 5.4 h of GPU lost
 
 - **Status:** `rev6b` done (`cl1_ffef` 212/200 best F 1.45115; `cl3_a6b3` 200/200 best F 1.64856);
