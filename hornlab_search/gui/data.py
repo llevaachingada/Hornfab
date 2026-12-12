@@ -401,6 +401,10 @@ def _run_summary(run_dir: Path, run_id: str | None = None) -> dict:
         # config's search.algorithm (cma, cma_me, ...).
         "algorithm": _run_algorithm(rj_sum, cfg),
         "source_study": rj_sum.get("source_study"),
+        "package_id": rj_sum.get("package_id"),
+        "study_id": rj_sum.get("study_id"),
+        "fitness": ((cfg.get("search") or {}).get("fitness")
+                    if isinstance(cfg.get("search"), dict) else None),
     })
     # A reference run's production score.json is authoritative for DISPLAY (owner direction
     # 2026-12-01 section 3): the stored solve-time metric row under-reported the DI/CD terms. The

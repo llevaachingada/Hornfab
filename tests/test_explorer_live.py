@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import socket
 import sqlite3
 import threading
@@ -222,6 +223,80 @@ def test_revision_changes_only_with_content(tmp_path):
         r3 = idx.sweep(level="folders")["revision"]
         assert r3 == r1 + 1
         assert idx.status(since_revision=r1)["new_since_revision"] == 1
+
+
+def test_active_pending_nested_prefix_and_unchanged_tier_writes(tmp_path, monkeypatch):
+    from hornlab_search.explorer import archive
+
+    root = tmp_path / "repo"
+    parent = _tier(root, "old", _rows_for(["complete"]))
+    nested = _tier(root, "old/verify", _rows_for(["pending"]), status="running")
+    unrelated = _tier(root, "oldish", _rows_for(["complete"]))
+    _design(root, "old", "complete")
+    pending = _design(root, "old/verify", "pending", metrics=False)
+    _design(root, "oldish", "complete")
+    monkeypatch.setattr(archive, "discover_tiers", lambda *_: [parent, nested, unrelated])
+    with _open(root, tmp_path) as idx:
+        idx.sweep(level="folders")
+        old = time.time() - live.ACTIVE_WINDOW_S - 10
+        for tier in (parent, nested, unrelated):
+            os.utime(tier, (old, old))
+        calls = []
+        real = idx._upsert_tier
+        monkeypatch.setattr(idx, "_upsert_tier", lambda row: (calls.append(row["tier_root"]), real(row))[1])
+        rev = idx.revision()
+        report = idx.sweep(level="active")
+        assert report["tiers"] == 2  # parent prefix and nested owner, not oldish
+        assert report["pending_checked"] == 1
+        assert calls == []
+        assert idx.revision() == rev
+        (pending / "metrics.json").write_text(json.dumps(_metrics(FULL_FREQS)), encoding="utf-8")
+        report = idx.sweep(level="active")
+        assert report["changed"] == 1
+        assert idx.con.execute("SELECT state FROM occurrences WHERE key=?",
+                               ("runs/old/verify/designs/pending",)).fetchone()[0] != "pending"
+
+
+def test_folder_sweep_refreshes_tier_and_discovers_new_design(tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    tier = _tier(root, "t1", _rows_for(["first"]))
+    _design(root, "t1", "first")
+    monkeypatch.setattr(live, "_utc", lambda: "2026-01-01T00:00:00Z")
+    with _open(root, tmp_path) as idx:
+        idx.sweep(level="folders")
+        before = idx.con.execute(
+            "SELECT config_sha, designs_mtime_ns FROM tiers WHERE tier_root='runs/t1'"
+        ).fetchone()
+        calls = []
+        real = idx._upsert_tier
+        monkeypatch.setattr(idx, "_upsert_tier", lambda row: (calls.append(row["tier_root"]), real(row))[1])
+        idx.sweep(level="active")
+        assert calls == []
+
+        run_path = tier / "run.json"
+        run = json.loads(run_path.read_text(encoding="utf-8"))
+        run.update(status="running", algorithm="cma")
+        run_path.write_text(json.dumps(run), encoding="utf-8")
+        config = tier / "config.yaml"
+        config.write_text(config.read_text(encoding="utf-8").replace("home_80x50_pm5", "updated_brief"),
+                          encoding="utf-8")
+        _design(root, "t1", "second")
+        designs = tier / "designs"
+        os.utime(designs, ns=(before[1] + 2_000_000_000, before[1] + 2_000_000_000))
+        monkeypatch.setattr(live, "_utc", lambda: "2026-01-02T00:00:00Z")
+        report = idx.sweep(level="folders")
+        row = idx.con.execute(
+            "SELECT run_status, brief_name, method, method_source, config_sha, designs_mtime_ns, updated_utc "
+            "FROM tiers WHERE tier_root='runs/t1'"
+        ).fetchone()
+        assert row[:4] == ("running", "updated_brief", "run_algorithm:cma", "run.json.algorithm")
+        assert row[4] != before[0]
+        assert row[5] == designs.stat().st_mtime_ns and row[5] != before[1]
+        assert row[6] == "2026-01-02T00:00:00Z"
+        assert calls == ["runs/t1"]
+        assert report["new"] == 1
+        assert idx.con.execute("SELECT state FROM occurrences WHERE key=?",
+                               ("runs/t1/designs/second",)).fetchone() is not None
 
 
 def test_brief_identity_comes_from_config_yaml(tmp_path):

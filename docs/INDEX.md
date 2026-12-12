@@ -382,3 +382,7 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 [GUI freeze fix](evidence/gui_freeze_2026-12-08/README.md) - 2026-12-09: seed-shape check moved to one single-flight child (`gui/seed_check.py`), additive `seed_check` keys, `/api/status` under 1 s while it runs, crashed child retryable; 92/92 pages swept at 1440/390 in both themes. **CURRENT**.
 
 [Repository cleanup inventory](evidence/repo_cleanup_2026-12-08/SUMMARY.md) - 2026-12-09: all 8,896 tracked files sorted into current / history / remove before any move (1,152 rows); removes are only `scratch/` and root `scratch_*.json`; 4 move-first fixture rows name `tests/test_gui_views_analysis_m1.py:23`; `verify_inventory.py` re-checks coverage. **CURRENT**.
+
+## Integration additions 2026-12-11/12
+
+- [plan/HORNFAB_GUI_UNIFICATION_2026-12-10.md](plan/HORNFAB_GUI_UNIFICATION_2026-12-10.md) and [handoffs/HORNFAB_GUI_UNIFICATION_HANDOFF_2026-12-10.md](handoffs/HORNFAB_GUI_UNIFICATION_HANDOFF_2026-12-10.md) - GUI unification (studies / study-results / live surfaces); evidence [gui_unification_s1](evidence/gui_unification_s1_2026-12-10/README.md), [gui_unification_s2](evidence/gui_unification_s2_2026-12-11/README.md). **CURRENT**

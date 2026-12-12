@@ -230,8 +230,14 @@ async function studyRequest(path, options = {}) {
 const studyQuery = root => root ? `?root=${encodeURIComponent(root)}` : "";
 const studyApi = {
   listStudies: ({signal}) => studyRequest("/api/studies", {signal}),
+  listStudyMonitor: ({limit = 50, cursor = 0, refresh = false, signal} = {}) => {
+    const params = new URLSearchParams({limit: String(limit), cursor: String(cursor)});
+    if (refresh) params.set("refresh", "1");
+    return studyRequest(`/api/studies/monitor?${params}`, {signal});
+  },
   createStudy: ({spec, key}, {signal}) => studyRequest("/api/studies", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({spec, idempotency_key:key}), signal}),
   getStudy: (id, {root, signal}) => studyRequest(`/api/studies/${encodeURIComponent(id)}${studyQuery(root)}`, {signal}),
+  getStudyMonitor: (id, {root, signal}) => studyRequest(`/api/studies/${encodeURIComponent(id)}/monitor${studyQuery(root)}`, {signal}),
   getPanel: (id, phase, {root, signal}) => studyRequest(`/api/studies/${encodeURIComponent(id)}/${encodeURIComponent(phase)}${studyQuery(root)}`, {signal}),
   getArtifact: (id, artifact, {root, signal}) => studyRequest(`/api/studies/${encodeURIComponent(id)}/artifacts/${encodeURIComponent(artifact)}${studyQuery(root)}`, {signal}),
   // P1 observation bridge (Lane A contract).  Read-only GETs; a missing endpoint/file surfaces
@@ -307,7 +313,7 @@ const ROUTES = [
   { re: /^#\/bayes\/study\/([^\/?#]+)(?:\?(.*))?$/, query: true,
     fn: m => { location.hash = studyLinkHash(m[1], null, m[2]); } },
   { re: /^#\/bayes\/studies$/,       fn: () => { disposeStudy = mountStudyList(ROOT, {api:studyApi, onCreated: s => { location.hash = `#/bayes/study/${encodeURIComponent(s.id)}/overview${s.root ? `?root=${encodeURIComponent(s.root)}` : ""}`; }}); } },
-  { re: /^#\/bayes\/study\/([^\/?#]+)\/(results|horns|explore)(?:\?(.*))?$/, query: true, fn: m => { const query = m[3] || ""; const root = new URLSearchParams(query).get("root"); disposeStudy = mountStudyResults(ROOT, {studyId:decodeURIComponent(m[1]), tab:m[2], query, api:studyApi, rootId:root, onError:error => console.error("study results", error)}); } },
+  { re: /^#\/bayes\/study\/([^\/?#]+)\/(results|horns|explore|learning|setup)(?:\?(.*))?$/, query: true, fn: m => { const query = m[3] || ""; const root = new URLSearchParams(query).get("root"); disposeStudy = mountStudyResults(ROOT, {studyId:decodeURIComponent(m[1]), tab:m[2], query, api:studyApi, rootId:root, onError:error => console.error("study results", error)}); } },
   { re: /^#\/bayes\/study\/([^\/?#]+)\/(live|overview|data|explain|propose|execute|decide)(?:\?(.*))?$/, query: true, fn: m => { const root = new URLSearchParams(m[3] || "").get("root"); const phase = m[2]; disposeStudy = mountStudy(ROOT, {studyId:decodeURIComponent(m[1]), phase, api:studyApi, rootId:root, drawCharts:drawStudyCharts, pollMs: phase === "live" ? 10000 : 5000, onError:error => console.error("study panel", error)}); } },
   { re: /^#\/bayes\/board$/,         fn: () => { disposeStudy = mountCompareMethods(ROOT, {api:comparisonApi}); } },
   { re: /^#\/overview(?:\?(.*))?$/,     query: true, fn: m => viewOverview(ROOT, m[1] || "") },
@@ -449,6 +455,23 @@ function betterPct(seed, best) {
   const p = (1 - best / seed) * 100;
   if (Math.abs(p) < 0.05) return "no change";
   return `${Math.abs(p).toFixed(0)} % ${p > 0 ? "better" : "worse"}`;
+}
+
+/** Runs-table "solves" cell: evaluations done, the run's recorded budget and what is left.
+ *  `n` counts every row of the run; an over-budget run says so instead of showing a negative
+ *  remainder.  A run with no recorded budget shows only the honest count — never an invented
+ *  target. */
+function solvesProgressHtml(r) {
+  const done = Number(r && r.n) || 0;
+  const budget = Number(r && r.budget);
+  const known = isFinite(budget) && budget > 0;
+  const left = known ? Math.max(0, budget - done) : null;
+  const over = known && done > budget;
+  const line = `${done.toLocaleString()}${known ? ` / ${budget.toLocaleString()}` : ` eval${done === 1 ? "" : "s"}`}`;
+  const sub = known
+    ? `<br><span class="mono muted" style="font-size:0.66rem" title="recorded budget minus evaluations already in this run">${over ? "over budget" : `${left.toLocaleString()} remaining`}</span>`
+    : "";
+  return line + sub;
 }
 
 /** Brief, non-blocking message in the corner (replaces alert()). */
@@ -2087,21 +2110,23 @@ async function viewCampaignDetail(id) {
 async function viewRunsList() {
   const ROOT = currentRoot();     // this view's own container (see route())
   skel();
-  let runs, status, studies, favs;
+  let runs, status, studies, favs, union;
   try {
-    // The night's open step and its studied arm belong on this page too: a BoTorch study is not a
-    // `<ts>-screen-*` run folder, so a Runs page built from /api/runs alone showed nothing at all
-    // while a study was solving. Both side calls are optional (an older server 404s).
-    [runs, status, studies, favs] = await Promise.all([
-      api("/api/runs"),
+    // Stage 2: one read-only union row per proven package.  The route falls back to the legacy
+    // /api/runs list when an older Python server is still serving the new static bundle.
+    [union, status, studies, favs] = await Promise.all([
+      api("/api/runs/unified?study_limit=200").catch(() => null),
       api("/api/status").catch(() => null),
-      api("/api/studies").catch(() => null),
+      api("/api/studies/monitor?limit=50").catch(() => api("/api/studies").catch(() => null)),
       api("/api/favorites").catch(() => null),
     ]);
+    if (Array.isArray(union)) runs = union;
+    else if (union && Array.isArray(union.rows)) runs = union.rows;
+    else runs = await api("/api/runs");
   }
   catch (e) { ROOT.innerHTML = errBanner(e.message); return; }
   if (ROOT !== currentRoot()) return;   // the user navigated away while this loaded
-  renderRunsList(runs, status, studies, favs);
+  renderRunsList(runs, status, studies, favs, Array.isArray(union) ? null : union);
 }
 
 /** Study ids the night is working on right now (from the annotated open queue steps). */
@@ -2110,9 +2135,13 @@ function openStepStudyIds(status) {
   const queues = (status && Array.isArray(status.queues) && status.queues.length)
     ? status.queues
     : (status && status.queue_log ? [status.queue_log] : []);
+  const key = (id, root) => `${root || ""}|${id}`;
   for (const q of queues) {
     const step = q && q.open_step;
-    if (step && step.study_id) ids.add(step.study_id);
+    if (step && step.study_id) {
+      if (step.study_root) ids.add(key(step.study_id, step.study_root));
+      else ids.add(step.study_id);   // older servers omit study_root
+    }
   }
   return ids;
 }
@@ -2121,14 +2150,19 @@ function openStepStudyIds(status) {
 function studiesOnNightHtml(studies, status) {
   const list = studies && Array.isArray(studies.studies) ? studies.studies : [];
   const runningIds = openStepStudyIds(status);
-  const running = list.filter(s => s && runningIds.has(s.id));
+  const running = list.filter(s => s && (runningIds.has(`${s.root || ""}|${s.id}`) || runningIds.has(s.id)));
+  const statePill = s => {
+    const state = String(s.status || s.state || "unknown");
+    const cls = state === "executing" ? "good" : state.startsWith("stale") || state.includes("unconfirmed") ? "warn" : "";
+    return pill(state.replace(/_/g, " "), cls);
+  };
   const rows = running.map(s => `<tr>
-      <td><a href="#/bayes/study/${encodeURIComponent(s.id)}/live">${esc(s.name || s.question || s.id)}</a></td>
+      <td><a href="#/bayes/study/${encodeURIComponent(s.id)}/live${s.root ? `?root=${encodeURIComponent(s.root)}` : ""}">${esc(s.name || s.question || s.id)}</a></td>
       <td class="mono">${esc(s.root_label || "")}</td>
       <td class="r">${esc(String(s.revision ?? ""))}</td>
-      <td>${pill("running", "good")}</td>
+      <td>${statePill(s)}</td>
     </tr>`).join("");
-  const total = list.length;
+  const total = studies && Number.isFinite(Number(studies.total)) ? Number(studies.total) : list.length;
   const pointer = `<p class="muted" style="font-size:0.82rem;margin:6px 0 0">A BoTorch study is its own entity (registry + package), not a <code>runs/&lt;ts&gt;-screen-*</code> folder, so completed studies stay on <a href="#/bayes/studies">Bayes → Studies</a>${total ? ` (${total} recorded)` : ""}.</p>`;
   return `<div class="card" style="min-width:0">
     <div class="eyebrow" style="margin-bottom:10px">BoTorch studies</div>
@@ -2137,20 +2171,25 @@ function studiesOnNightHtml(studies, status) {
   </div>`;
 }
 
-function renderRunsList(allRuns, status = null, studies = null, favs = null) {
+function renderRunsList(allRuns, status = null, studies = null, favs = null, union = null) {
   // Owner favorites (FAVORITES.yaml): a star on each run whose id or best design is starred.
   const favOf = r => favoriteForRun(favs, r.id, r.best_hash);
   const nFav = allRuns.filter(favOf).length;
   // Collect unique briefs and families for filter dropdowns
   const briefs = [...new Set(allRuns.map(r => r.brief).filter(Boolean))].sort();
   const families = [...new Set(allRuns.map(r => r.family).filter(Boolean))].sort();
+  const counts = union && union.counts ? union.counts : null;
+  const unionNote = counts
+    ? `<p class="muted" style="font-size:0.82rem">${esc(counts.joined)} mirrored solve(s) joined to their exact study package; ${esc(counts.unmirrored)} unmirrored study row(s); ${esc(counts.ambiguous)} ambiguous mirror(s) left uncollapsed${counts.studies_not_runs ? `; ${esc(counts.studies_not_runs)} draft/ready study record(s) stay on <a href="#/bayes/studies">Bayes → Studies</a>` : ""}.</p>`
+    : "";
 
   ROOT.innerHTML = `
     <div class="stack" style="gap:20px">
       <div>
         <div class="eyebrow">All runs</div>
         <h2>Runs</h2>
-        <p class="muted" style="font-size:0.85rem">Every search and verification. ${allRuns.length} total. Screen runs are fast first-pass searches; verify runs re-solve the best designs at higher resolution.</p>
+        <p class="muted" style="font-size:0.85rem">Every search, verification and study record. ${allRuns.length} rows. Screen runs are fast first-pass searches; verify runs re-solve the best designs at higher resolution; study rows are registry work without a mirrored run folder.</p>
+        ${unionNote}
         <div id="runs-version-banner"></div>
       </div>
       ${nightRunningCardHtml(status)}
@@ -2166,10 +2205,11 @@ function renderRunsList(allRuns, status = null, studies = null, favs = null) {
           ${families.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("")}
         </select>
         <select id="run-filter-mode" aria-label="filter by run mode">
-          <option value="">Screen + verify</option>
+          <option value="">Screen + verify + study</option>
           <option value="screen">Screen runs</option>
           <option value="verify">Verify runs</option>
           <option value="has_verify">Runs with verified designs</option>
+          <option value="study">Study registry rows</option>
         </select>
         <select id="run-filter-algo" aria-label="filter by optimizer">
           <option value="">All optimizers</option>
@@ -2191,10 +2231,11 @@ function renderRunsList(allRuns, status = null, studies = null, favs = null) {
       <div class="tbl-wrap">
         <table id="runs-table">
           <thead><tr>
-            <th>Started</th><th>Name</th><th>Family</th><th>Brief</th>
+            <th>Started</th><th>Name</th>
             <th class="r">${tip("J", "Score start → best")}</th>
             <th class="r">Change</th>
-            <th class="r">Evals</th>
+            <th class="r">Solves done / remaining</th>
+            <th>Family</th><th>Brief</th>
           </tr></thead>
           <tbody id="runs-tbody"></tbody>
         </table>
@@ -2221,14 +2262,24 @@ function renderRunsList(allRuns, status = null, studies = null, favs = null) {
              (r.family || "").toLowerCase().includes(q) ||
              (r.brief || "").toLowerCase().includes(q))
     );
-    // Version guard: a mixed-version table is grouped by objective definition, then sorted INSIDE
-    // each group, so a v4 J never outranks a v7 J on the same axis without the note saying so.
-    filtered = sortRunsForTable(filtered, sort);
-    // Live runs (a row written in the last 2 min) are pinned on top whatever the sort.
-    filtered = [...filtered.filter(runIsLive), ...filtered.filter(r => !runIsLive(r))];
+    // Stage 2 identity guard: a table that mixes J versions, F fitness, or score profiles must
+    // not rank across them.  Best-J sort is disabled (falls back to activity) and the banner says
+    // why; relative change stays per row only.
+    const identities = new Set(filtered.map(scoreIdentity));
+    const mixedIdentities = identities.size > 1;
+    const identityLabels = [...new Set(filtered.map(scoreIdentityLabel))];
+    const effectiveSort = sort === "best_j" && mixedIdentities ? "active" : sort;
+    if (sort === "best_j" && mixedIdentities) {
+      const sel = document.getElementById("run-sort");
+      if (sel) sel.value = "active";
+    }
+    filtered = sortRunsForTable(filtered, effectiveSort);
+    // Live runs/studies are pinned on top whatever the sort.
+    filtered = [...filtered.filter(rowIsLive), ...filtered.filter(r => !rowIsLive(r))];
 
     const banner = document.getElementById("runs-version-banner");
-    if (banner) banner.innerHTML = objectiveVersionBannerHtml(filtered);
+    if (banner) banner.innerHTML = objectiveVersionBannerHtml(filtered)
+      + (mixedIdentities ? `<div class="alert warn" role="note">This view mixes score/brief/fidelity identities (${identityLabels.slice(0, 8).map(esc).join(", ")}${identityLabels.length > 8 ? "…" : ""}). Best-J sorting is disabled; each row keeps its own labelled score and its own seed/best change.</div>` : "");
 
     const tbody = document.getElementById("runs-tbody");
     if (!filtered.length) {
@@ -2237,21 +2288,43 @@ function renderRunsList(allRuns, status = null, studies = null, favs = null) {
     }
 
     tbody.innerHTML = filtered.map(r => {
+      const isRunning = rowIsLive(r);
+      if (isStudyRow(r)) {
+        const state = String(r.status || r.state || "unknown");
+        const stateText = state.replace(/_/g, " ");
+        const href = r.study_href || `#/bayes/study/${encodeURIComponent(r.id)}/overview`;
+        const detail = r.status_detail ? `<br><span class="muted" style="font-size:0.72rem">${esc(r.status_detail)}</span>` : "";
+        return `<tr class="clickable" onclick="location.hash='${esc(href)}'" ${isRunning ? 'style="background:var(--accent-soft)"' : ""}>
+          <td class="muted mono" style="font-size:0.76rem;white-space:nowrap">${isRunning ? `<span class="live-dot" title="recorded executing/preparing">●</span> ` : "◎ "}study<br><span style="font-size:0.7rem">${esc(stateText)}</span></td>
+          <td><b>${brk(r.name)}</b> <span class="pill">study</span><br><span class="mono muted" style="font-size:0.72rem">${esc(r.study_root_label || r.study_root || "")}</span>${detail}
+            <br><span class="muted" style="font-size:0.72rem">${r.package_id ? `package ${esc(String(r.package_id).slice(0, 12))}…` : "no package"}${r.worker_state ? ` · worker ${esc(r.worker_state)}` : ""}</span></td>
+          <td class="r num"><span class="mono muted" style="font-size:0.68rem">${esc(scoreIdentityLabel(r))}</span><br>– → <b>${fmt(r.best_j)}</b>${r.best_verify_j != null ? `<br><span class="mono muted" style="font-size:0.66rem">verify ${fmt(r.best_verify_j)}</span>` : ""}</td>
+          <td class="r muted" title="A study row has no seed-run baseline; the monitor records calls, not a change percentage">—</td>
+          <td class="r">${Number(r.n || 0).toLocaleString()}<br><span class="mono muted" style="font-size:0.66rem">${Number(r.n_ok || 0).toLocaleString()} physical</span></td>
+          <td>${brk(r.family || "–")}</td>
+          <td>${brk(r.brief || "–")}</td>
+        </tr>`;
+      }
       const nf = r.n - r.n_ok;
       const ch = betterPct(r.seed_j, r.best_j);
       const chCls = ch.endsWith("better") ? "good-text" : "";
       const failPct = r.n > 0 ? ((nf / r.n) * 100).toFixed(0) + "%" : "–";
-      const isRunning = runIsLive(r);
       const flat = !isRunning && ch === "no change";
+      const studyLink = r.study_href
+        ? ` <a class="pill" href="${esc(r.study_href)}" onclick="event.stopPropagation();" title="${esc(r.study_detail || "Open the exact study registry record")}">Study</a>` : "";
+      const mirrorBadge = r.mirror_state === "unresolved"
+        ? ` <span class="pill warn" title="${esc(r.mirror_reason || "no matching package in the study census")}">mirror unresolved</span>`
+        : r.mirror_state === "ambiguous"
+          ? ` <span class="pill warn" title="More than one mirror matches this package; the row is not collapsed">mirror ambiguous</span>` : "";
       return `<tr class="clickable${flat ? " row-flat" : ""}" onclick="location.hash='#/run/${esc(r.id)}'" ${isRunning ? 'style="background:var(--accent-soft)"' : ""}>
         <td class="muted mono" style="font-size:0.76rem;white-space:nowrap">${isRunning ? `<span class="live-dot" title="rows written in the last 2 min">●</span> ` : "⏸ "}${timeSince(r.last || r.started)}<br><span style="font-size:0.7rem">started ${timeSince(r.started)}</span></td>
-        <td><b>${brk(r.name)}</b>${favoriteMarkHtml(favOf(r))} ${runModeBadgesHtml(r, isRunning)}<br><span class="mono muted" style="font-size:0.72rem">${brk(r.id)}</span>${runParentLineHtml(r)}
+        <td><b>${brk(r.name)}</b>${favoriteMarkHtml(favOf(r))} ${runModeBadgesHtml(r, isRunning)}${studyLink}${mirrorBadge}<br><span class="mono muted" style="font-size:0.72rem">${brk(r.id)}</span>${runParentLineHtml(r)}
           <br><span class="muted" style="font-size:0.72rem">${r.dims ? esc(dimStr(r.dims)) : "size –"} · ${nf > 0 ? `<span class="warn-text">${esc(failPct)} failed</span>` : "no failures"}</span></td>
+        <td class="r num"><span class="mono muted" style="font-size:0.68rem">${esc(scoreIdentityLabel(r))}</span><br>${r.seed_j != null && r.seed_j < 900 ? fmt(r.seed_j) : "–"} → <b>${fmt(r.best_j)}</b></td>
+        <td class="r ${chCls}">${ch}</td>
+        <td class="r">${solvesProgressHtml(r)}${r.resumed && r.session_n != null ? `<br><span class="mono muted" style="font-size:0.66rem" title="rows in the current session (resumed ×${r.n_resumes})">sess ${r.session_n.toLocaleString()}</span>` : ""}</td>
         <td>${brk(r.family || "–")}</td>
         <td>${brk(r.brief || "–")}</td>
-        <td class="r num"><span class="mono muted" style="font-size:0.68rem">${esc(jVersionLabel(r))}</span><br>${r.seed_j != null && r.seed_j < 900 ? fmt(r.seed_j) : "–"} → <b>${fmt(r.best_j)}</b></td>
-        <td class="r ${chCls}">${ch}</td>
-        <td class="r">${r.n.toLocaleString()}${r.resumed && r.session_n != null ? `<br><span class="mono muted" style="font-size:0.66rem" title="rows in the current session (resumed ×${r.n_resumes})">sess ${r.session_n.toLocaleString()}</span>` : ""}</td>
       </tr>`;
     }).join("");
   }
@@ -2287,7 +2360,14 @@ function runIsLive(r) {
 
 /** Mode filter: "" all, "screen", "verify", "has_verify" (inline verify folder or a linked verify run). */
 function runModeMatches(r, mode) {
+  if (isStudyRow(r)) {
+    if (mode === "" || mode === "study") return true;
+    if (mode === "screen") return r.best_j != null;
+    if (mode === "has_verify") return r.best_verify_j != null;
+    return false;
+  }
   if (!mode) return true;
+  if (mode === "study") return false;
   const isVerify = r.mode === "verify";
   if (mode === "verify") return isVerify;
   if (mode === "screen") return !isVerify;
@@ -2300,6 +2380,28 @@ function runModeMatches(r, mode) {
  *  mirror folders written by tools/night_queue/mirror_bo_studies.py (run.json ``algorithm``). */
 const OPTIMIZER_LABELS = { cma: "CMA-ES", cma_me: "CMA-ME", turbo: "TuRBO", scalar: "BO scalar",
                            pareto: "BO Pareto", bo: "BO" };
+
+/** Stage 2 score identity: F (home fitness) and J versions are never one axis.  Brief, source and
+ *  fidelity are part of the key, so a J from a different brief/fidelity is not ranked alongside. */
+function scoreIdentity(r) {
+  if (!r) return "unknown";
+  const base = r.score_key || (r.fitness ? `F:${r.fitness}` : `J:v${objectiveVersionOf(r)}`);
+  return [base, r.score_profile || r.algorithm || "", r.brief || "",
+          r.score_source || (r.source_study ? "mirror" : "run_folder"),
+          r.score_fidelity || r.mode || ""].join("|");
+}
+function scoreIdentityLabel(r) {
+  const base = r && r.score_label ? r.score_label
+    : (r && r.fitness ? `F ${r.fitness}` : jVersionLabel(r));
+  const bits = [base, r && r.brief ? String(r.brief) : null,
+    r && (r.score_fidelity || r.mode) ? String(r.score_fidelity || r.mode) : null].filter(Boolean);
+  return bits.join(" · ");
+}
+function isStudyRow(r) { return r && r.record_kind === "study"; }
+function rowIsLive(r) {
+  if (isStudyRow(r)) return ["executing", "preparing", "queued"].includes(String(r.status || ""));
+  return runIsLive(r);
+}
 const BO_ALGOS = new Set(["turbo", "scalar", "pareto", "bo"]);
 function optimizerLabel(a) { return OPTIMIZER_LABELS[a || "cma"] || String(a); }
 function isBoRun(r) { return BO_ALGOS.has(r && r.algorithm); }
@@ -6165,7 +6267,7 @@ export { runProvenanceGroup, renderProvenanceBadges, restartScheduleHtml, stepCh
 export { f0KpiHtml, mountingRankWarnHtml, seedDerivationHtml, objectiveVersionOptionsHtml,
          objectiveVersionOf, jVersionLabel, objectiveVersions, objectiveVersionBannerHtml,
          objectiveVersionCounts, verifyBlockHtml, sortRunsForTable, gateAuditHtml, J_VERSION_BANNER, gateAuditSplit, budgetKpi,
-         runIsLive, runModeMatches, runModeBadgesHtml, runParentLineHtml, laneChipsHtml, compareOptionsHtml, homeLeadersFilter, homeLeadersHtml, verificationCardHtml };
+         runIsLive, runModeMatches, runModeBadgesHtml, runParentLineHtml, laneChipsHtml, compareOptionsHtml, homeLeadersFilter, homeLeadersHtml, verificationCardHtml, betterPct, solvesProgressHtml };
 
 export { lanesPanelHtml, verdictChipHtml, eliteGateChips, elitesFilter, eliteHeadline,
          eliteConstraintLine, eliteThumbSvg, eliteThumbPlaceholder, eliteCountsText,

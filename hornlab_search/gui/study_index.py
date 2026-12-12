@@ -60,6 +60,10 @@ class StudyIndex:
     def _root_id(self, path: Path) -> str:
         return hashlib.sha256(self._rel(path).encode("utf-8")).hexdigest()[:8]
 
+    def root_id_for(self, path) -> str:
+        """Public hash id for a root path (same id the URL/route uses)."""
+        return self._root_id(Path(path))
+
     def _valid(self, path: Path) -> bool:
         try:
             resolved = path.resolve()

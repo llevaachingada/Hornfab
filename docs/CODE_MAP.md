@@ -500,3 +500,6 @@ bempp_cpu) â†’ `metrics` (beamwidth, ripple, DI, impedance) â†’ `objec
 - `hornlab_search/gui/study_jobs.py` / `server.py`: `SolveDesignJobs.owns_job` and the study-cancel router; solve cancel is ledger-only, CPU cancel keeps ownership + confirmed-child terminate.
 - `hornlab_search/design/generators/grid.py`: `_cross_row_min_distance` blockwise, bit-identical, bounded memory.
 - `tests/test_rolled_family_workers.py`: QD branches gated with `pytest.importorskip("ribs")`; plain CMA remains ungated.
+## Integration additions 2026-12-11/12
+
+- GUI unification / study monitor (2026-12-10/11): `hornlab_search/gui/study_monitor.py` (read-only worker/study monitor with typed truth, lifecycle tests), `hornlab_search/gui/run_union.py` (run-union view), `gui/static/studies.js` (second metadata poll `metaTimer` for draft/terminal transitions; dispose clears both timers), `study_results.js`, `explorer.js`/`explorer_di.js`, `gui/data.py`, `gui/server.py` routes; `hornlab_search/explorer/live.py` pending-ancestor tier check (nested pending keys no longer skip active tiers) and no-op sweep-row dedupe. Tests: `tests/test_gui_study_monitor*.py`, `test_gui_run_union.py`, `test_gui_study_stage2_lifecycle.py`, `tests/gui_study_*_lifecycle.mjs`, `tests/test_explorer_live.py`, `tests/explorer_{improve,live_strip}.mjs`.
