@@ -5,7 +5,9 @@
 - **Incident:** the server restart cancelled the owner Roll V2 CMA shell. Run
   `20261212T181331Z-screen-fe7b79` holds 13 rows, best still the seed **J 3.59288**; it used
   2,425.9 GPU s (0.67 h) and stopped writing at 2026-12-12T18:56:09Z. The lock (pid 39540) is
-  STALE, pid gone; it was not manually deleted. The resume will take it over through `gpu_lock`.
+  STALE, pid gone; it was not manually deleted. At 18:50:43 a live HF band audit (pid 19016,
+  `hf-research` worktree) took it over; the CMA resume was refused and an automation will retry
+  when the lock frees.
 - **GPU:** 1072 MiB, 37 %, 57 C, no thermal slowdown; no Julia; 90.3 GB free; no live Rev 6.2 night.
 - **Rev 6.2:** `rev6c` 16/31, STOP since 2026-12-12 12:22:58, 15 pending section 7.1 items 6-7.
   S3 is unsigned (no signed review; `STATUS_S.md` still lists it open), so Queue 2 stays parked.
