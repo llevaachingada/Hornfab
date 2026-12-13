@@ -1,5 +1,22 @@
 # CONTINUITY
 
+## 2026-12-13 18:45 ET (Rev 6.2 Lane A check-in) - server restart killed the CMA; 28.6 h idle
+
+- **Incident:** the server restart cancelled the owner Roll V2 CMA shell. Run
+  `20261212T181331Z-screen-fe7b79` holds 13 rows, best still the seed **J 3.59288**; it used
+  2,425.9 GPU s (0.67 h) and stopped writing at 2026-12-12T18:56:09Z. The lock (pid 39540) is
+  STALE, pid gone; it was not manually deleted. The resume will take it over through `gpu_lock`.
+- **GPU:** 1072 MiB, 37 %, 57 C, no thermal slowdown; no Julia; 90.3 GB free; no live Rev 6.2 night.
+- **Rev 6.2:** `rev6c` 16/31, STOP since 2026-12-12 12:22:58, 15 pending section 7.1 items 6-7.
+  S3 is unsigned (no signed review; `STATUS_S.md` still lists it open), so Queue 2 stays parked.
+  No new Rev 6.2 segment; the existing A.9 decisions stand (g4 STOP delta 0.11; e_v2_compact
+  REFUSED, no frozen delta). The 24 h section 7.1 test is not met; only the stopped 1-2 h items
+  are ready and no new B/S artifacts arrived.
+- **Current lane:** the v4 rect sweep (6 variants + neutral, all <= 500 mm) and the 20-job
+  HF+v4+hybrid night are ready; the night is dry-run valid (exit 0). No acoustic result in the
+  29 h window. Next: resume the CMA, then launch the 20-job night.
+- **Accounting:** 0.67 GPU-h busy of 29.3 h; ~28.6 h idle due to the dead CMA and stale lock.
+
 ## 2026-12-12 13:30 ET (Rev 6.2 Lane A check-in) - rev6c stopped; GPU on Roll V2 CMA; S3 unsigned
 
 - **Status:** `rev6c` is 16/31 with `STOP` at 12:22:58; 15 pending section 7.1 items 6-7 (6 compact
