@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-13 19:31 ET (Lane A delta) - GPU busy on the external HF audit; CMA still blocked
+
+- **Delta since 18:45:** no Rev 6.2 change. `rev6c` stopped 16/31; S3 unsigned (`STATUS_S.md`
+  unchanged since 2026-12-12 10:27); Queue 2 parked; no new run dirs; no segment finished, so the
+  A.9 decisions stand and delta was not lowered. No section 7.1 splice (no new B/S artifacts).
+- **GPU:** 5107 MiB, 100 %, 84 C, no thermal slowdown. Lock pid 11324 (`hf_band_audit.py`, cohort
+  `cohort_top5`, profile `audit`, out `audit_top5`) since 19:12:19; the research lane ran three
+  audit passes back to back (`ext_finalist` 18:50, `ext_priority` 18:52, `audit_top5` 19:12).
+  Julia pid 17904 belongs to that audit. Disk 86.7 GB free.
+- **CMA:** still 13 rows (best seed J 3.59288); resume refused while the audit holds the lock. The
+  `resume-roll-v2-cma` automation retries every 15 min and will not kill or delete anything.
+- **Accounting:** 18:50-19:31 was ~0.68 GPU-h of external research audit; 0 Rev 6.2 GPU-h and
+  0 CMA GPU-h. The 28.6 h idle stretch from the previous check-in is over.
+- **Next:** CMA when the lock frees, then the dry-run-valid 20-job HF+v4+hybrid night; S3 remains
+  the only Queue 2 gate.
+
 ## 2026-12-13 18:45 ET (Rev 6.2 Lane A check-in) - server restart killed the CMA; 28.6 h idle
 
 - **Incident:** the server restart cancelled the owner Roll V2 CMA shell. Run
