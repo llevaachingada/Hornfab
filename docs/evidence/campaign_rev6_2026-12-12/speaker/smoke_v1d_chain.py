@@ -103,11 +103,13 @@ def _live_lookalikes() -> list[str]:
         if not args:
             continue
         text = " ".join(args)
-        if any("run_campaign_night" in arg for arg in args):
+        is_night = any(Path(arg).name.lower() in ("run_campaign_night.py", "run_campaign_night")
+                       for arg in args)
+        if is_night:
             found.append(f"run_campaign_night pid {proc.info['pid']}: {text[:160]}")
             continue
-        is_cli = any("hornlab_search.cli" in arg
-                     or Path(arg).name.lower() in ("hornlab-search", "hornlab-search.exe")
+        is_cli = any(Path(arg).name.lower() in ("hornlab-search", "hornlab-search.exe")
+                     or arg.lower().endswith("hornlab_search.cli")
                      for arg in args)
         if is_cli and "search" in args:
             found.append(f"search pid {proc.info['pid']}: {text[:160]}")
