@@ -1,5 +1,22 @@
 # CONTINUITY
 
+## 2026-12-14 07:30 ET (Lane A 6 h check-in) - combined block done, BO/S3 reruns silently skipped then relaunched
+
+- **Combined block 14/14 exit 0** (01:35:55-02:38:11, 1.03 h): six compact seedchecks (F 1.6982,
+  1.9359, 2.0589, 3.1622, 8.6857, 26.839) and eight installed horn+woofer solves (6.5-7.3 min,
+  peak 4.6 GB) writing `system_runs/campaign_home_2026-12-11_epw8/cases/<hash>__12in/`. The cases
+  have no `score.json`; the S2 `L_spk` ranking is still owed (CPU).
+- **Queue trap found:** a failed job is `done` for its night name, so relaunching
+  `rev6_bo_arm1_smoke_2026-12-13` and `rev6_s3_smoke_2026-12-13` exited 0 in ~1 s without rerunning.
+  New names `..._2026-12-14` created and launched 07:32: BO pid 21924 (solving proposal 1), S3 v1d
+  pid 31984 waiting.
+- **GPU:** 1.03 h busy of the 6 h window; **4.97 h idle** because of the skipped reruns. Disk
+  74.1 GB; no Julia; lock free at read.
+- **Gates:** A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED); S3 unsigned, Queue 2
+  parked; 24 h section 7.1 not met; no new B/S artifacts.
+- **Next:** finish BO smoke + S3 v1d; score the 8 installed cases with S2; verify `933f443cba78`
+  and `v4_wrap220` at verify tier; Queue 2 only after B signs S3.
+
 ## 2026-12-14 01:30 ET (Lane A 6 h check-in) - owner night done, CMA J 3.5586, three defects stopped the tail
 
 - **GPU:** free, 0 %, 45 C, no Julia, 76.6 GB disk; no live night. Our work used 3.86 h of the 6 h
