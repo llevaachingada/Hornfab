@@ -502,3 +502,55 @@ def test_angle_gate_refusals_are_counted_but_never_abort_the_search(smoke_cfg, t
     assert meta["status"] == "finished" and meta["stop_reason"] == "budget"
     assert meta["budget_counts"]["valid"] == 0
     assert meta["budget_counts"]["speaker_invalid"] == len(rows) == 6
+
+
+def test_strict_resample_replaces_a_gate_refusal_instead_of_stopping(smoke_cfg, tmp_path,
+                                                                    monkeypatch):
+    """Queue 2 runs are strict.  A gate-failed design must be replaced like a geometry refusal,
+    not end the run with `strict_uneligible` (which is what the 11:47 smoke did on its first
+    out-of-window horn)."""
+    from hornlab_search.dataset.store import DatasetStore
+    from hornlab_search.search import cma as cma_mod
+    from hornlab_search.search import speaker_fitness
+    from hornlab_search.search.evaluate import read_ndjson
+    from test_search_support import LIBS
+
+    calls = {"n": 0}
+
+    def gate(f_terms, cfg):
+        calls["n"] += 1
+        if calls["n"] == 1:                     # the seed passes, later draws fail
+            return True, {"speaker_gate_status": "passed", "speaker_gate_reason": ""}
+        return False, {"speaker_gate_status": "failed", "speaker_gate_reason": "synthetic"}
+
+    from types import SimpleNamespace
+
+    choice = SimpleNamespace(xo_hz=800.0, crossover_type="LR2", relative_delay_ms=0.5,
+                             polarity_woofer=1.0)
+    fake_score = SimpleNamespace(terms={"score_id": speaker_fitness.SCORE_ID,
+                                        "l_spk_installed_only": 2.0},
+                                 l_spk=2.9, choice=choice, freqs_hz=[800.0])
+    monkeypatch.setattr(speaker_fitness, "angle_gate", gate)
+
+    def fake_solve(*a, **k):
+        case_dir = Path(k["case_dir"])
+        case_dir.mkdir(parents=True, exist_ok=True)
+        (case_dir / "mesh.msh").write_bytes(b"synthetic installed mesh\n")
+        return {"seconds": 1.0, "dofs": 100, "n_frequencies": 28}
+
+    monkeypatch.setattr(speaker_fitness, "_solve_and_store", fake_solve)
+    monkeypatch.setattr(speaker_fitness, "_score_stored", lambda *a, **k: fake_score)
+    cfg = fast_cfg(smoke_cfg, fitness="speaker_v1", budget_counts="valid",
+                   infeasible_penalty="resample_strict", max_attempts=200)
+    backend = SyntheticBackend()
+    install_fakes(monkeypatch, backend)
+    cma_mod.search(cfg, tmp_path / "r", "screen", backend=backend, budget=3,
+                   store=DatasetStore(tmp_path / "ds"), lib_shas=LIBS)
+    rows = read_ndjson(tmp_path / "r" / "search.ndjson")
+    statuses = [r["terms"]["speaker_status"] for r in rows]
+    assert statuses[0] == "solved" and statuses[1] == "angle_gate_failed"
+    assert len(rows) == 1 + cma_mod.STRICT_REPLACEMENTS + 1   # seed + initial + replacements
+    meta = json.loads((tmp_path / "r" / "run.json").read_text(encoding="utf-8"))
+    assert meta["stop_reason"] == "strict_refused_slot"
+    assert meta["budget_counts"]["valid"] == 1
+    assert meta["budget_counts"]["speaker_invalid"] == cma_mod.STRICT_REPLACEMENTS + 1

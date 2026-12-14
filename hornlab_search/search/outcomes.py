@@ -44,6 +44,11 @@ DETERMINISTIC_CATEGORIES = (CATEGORY_GEOMETRY, CATEGORY_ENVELOPE, CATEGORY_RESOU
 #: Infrastructure categories eligible for same-candidate retry then resumable stop.
 INFRASTRUCTURE_CATEGORIES = (CATEGORY_TRANSIENT, CATEGORY_METRIC, CATEGORY_UNKNOWN)
 
+#: Speaker statuses that are a measured design refusal (the horn's W1 angles sit outside the
+#: owner's one-constant-angle window).  The strict loop draws a replacement, exactly as it does
+#: for a geometry/envelope refusal; a pipeline failure (score/box/solve) still stops the run.
+SPEAKER_DESIGN_STATUSES = ("angle_gate_failed",)
+
 
 def _kind(error: str) -> str:
     """The evaluator kind token (``invalid_geometry: ...`` -> ``invalid_geometry``)."""
@@ -62,6 +67,10 @@ class Outcome:
     deterministic_refusal: bool
     infrastructure: bool
     retry_same_candidate: bool
+    #: A measured design refusal the strict loop should replace instead of telling a penalty
+    #: (a speaker_v1 angle-gate refusal); distinct from ``deterministic_refusal`` because the
+    #: backend WAS called and the campaign GPU accounting must keep counting it.
+    resample: bool = False
 
     @property
     def strict_tell_eligible(self) -> bool:
@@ -98,6 +107,7 @@ def classify(ev: Evaluation) -> Outcome:
                 error=f"speaker_refused: {speaker_status}",
                 complete=False, measured_gate=False, deterministic_refusal=False,
                 infrastructure=False, retry_same_candidate=False,
+                resample=str(speaker_status) in SPEAKER_DESIGN_STATUSES,
             )
         gate_failed = bool(terms.get("gate_failed"))
         # A hard-gate penalty is tell-eligible ONLY when the scorer explicitly records that the

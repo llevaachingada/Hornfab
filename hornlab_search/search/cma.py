@@ -449,10 +449,10 @@ def speaker_failed(ev: Evaluation) -> bool:
             and terms.get("speaker_status") not in (None, "solved"))
 
 
-#: Speaker statuses that are a legitimate design refusal, not evidence of a broken pipeline: the
-#: horn's measured W1 angles sit outside the owner's one-constant-angle window.  Three of these in
-#: a row must not abort a search.
-SPEAKER_DESIGN_REFUSALS = ("angle_gate_failed",)
+#: Speaker statuses that are a measured design refusal (the horn's W1 angles sit outside the
+#: owner's one-constant-angle window).  The strict loop draws a replacement, exactly as it does
+#: for a geometry/envelope refusal; a pipeline failure still stops the run.
+#: (defined once in :mod:`outcomes` as ``SPEAKER_DESIGN_STATUSES``)
 
 
 def speaker_pipeline_failed(ev: Evaluation) -> bool:
@@ -460,7 +460,7 @@ def speaker_pipeline_failed(ev: Evaluation) -> bool:
     if not speaker_failed(ev):
         return False
     terms = ev.terms if isinstance(ev.terms, dict) else {}
-    return str(terms.get("speaker_status")) not in SPEAKER_DESIGN_REFUSALS
+    return str(terms.get("speaker_status")) not in outcomes.SPEAKER_DESIGN_STATUSES
 
 
 def summarize(evals: list[Evaluation], wall_seconds: list[float]) -> dict:
@@ -1107,7 +1107,7 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
                     break
                 ev, out = strict_eval(space.denormalize(x))
                 slot_replacements: list[list[float]] = []
-                while resample_strict and out.deterministic_refusal:
+                while resample_strict and (out.deterministic_refusal or out.resample):
                     # Name the cap that actually fired (budget/max_evals/strict_draw_cap); only
                     # the per-slot replacement cap gets its own reason.
                     reason = _caps_hit(gen_replaying)

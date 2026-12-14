@@ -98,6 +98,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="snapshot written by the snapshot mode before the kill")
     ap.add_argument("--replay", type=Path, default=None,
                     help="fresh run dir replayed from the same config and seed (cache-hit proof)")
+    ap.add_argument("--min-solved", type=int, default=10,
+                    help="minimum number of solved rows a clean smoke needs (default 10)")
     args = ap.parse_args(argv)
 
     if args.mode == "snapshot":
@@ -113,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"run {run_dir.name}  rows {len(rows)}  live grid {grid_id}  score id {sf.SCORE_ID}")
     failures: list[str] = []
     solved_hashes: dict[str, int] = {}
+    refused = 0
     previous_n = None
 
     for row in rows:
@@ -132,6 +135,12 @@ def main(argv: list[str] | None = None) -> int:
             problems.append(f"row numbers not increasing ({previous_n} then {n})")
         else:
             previous_n = n
+        if status == "angle_gate_failed":
+            refused += 1
+            print(f"  n {n!s:>3}  refused  angle_gate_failed  "
+                  f"delta H {terms.get('speaker_window_delta_h_deg')} / "
+                  f"V {terms.get('speaker_window_delta_v_deg')}")
+            continue
         if status != "solved":
             problems.append(f"status {status!r}: {str(terms.get('speaker_reason'))[:200]}")
         if not _finite(l_spk):
@@ -179,6 +188,12 @@ def main(argv: list[str] | None = None) -> int:
         for problem in problems:
             print(f"        - {problem}")
             failures.append(f"n {n}: {problem}")
+
+    solved_count = sum(1 for r in rows
+                       if (r.get("terms") or {}).get("speaker_status") == "solved")
+    print(f"solved rows {solved_count}, gate refusals {refused}")
+    if solved_count < args.min_solved:
+        failures.append(f"only {solved_count} solved rows; a clean smoke needs {args.min_solved}")
 
     if args.pre_kill is not None:
         snap = json.loads(args.pre_kill.read_text(encoding="utf-8"))

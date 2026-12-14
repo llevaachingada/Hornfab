@@ -1,5 +1,31 @@
 # CONTINUITY
 
+## 2026-12-13 (Lane S) - S3 smoke: rows and resume PASS, replay pending a free GPU
+
+- **Smoke v1c** `runs/smoke_speaker_v1c/20261212T161357Z-screen-a5a42b` (config
+  `spk_smoke_10_speaker_v1`, sha `1af7d82d93bf`, seed 121201): 16 rows, **15 solved** (`l_spk`
+  2.7788-3.0842, fc 800, 100.7-136.0 s each) and one legitimate `angle_gate_failed` (delta H -5.74 /
+  V 1.19). `speaker/smoke_check.py` says `SMOKE CHECK: PASS` for the rows and the resume proof: both
+  pre-kill cases keep their `case.json` mtime and solve seconds (129.0 / 112.4 s).
+- **Replay pending:** `runs/smoke_speaker_v1c_replay/20261212T171750Z-screen-b62d67` (same config sha
+  and cma seed) stopped at its seed with `GpuBusyError` (the `g4_v2p_wall_seed` job held the lock), so
+  the cross-run cache-hit proof is not earned yet. Rerun it on a free GPU; nothing in the code failed.
+- **Strict-loop fix:** the gate refusal ended the smoke with `stop_reason: strict_uneligible`, i.e. one
+  out-of-window horn would end a Queue-2 search. `outcomes` now marks a gate refusal `resample=True`
+  (not `deterministic_refusal`, so GPU accounting still counts the backend call) and the strict loop
+  draws a replacement, like a geometry refusal. Pinned by
+  `test_strict_resample_replaces_a_gate_refusal_instead_of_stopping`.
+- **Earlier S3 fixes in the same lane** (already landed): in-loop `solver_meta`, the standalone
+  `designs/<hash>/response.npz` written before the score, and speaker validity accounting
+  (`speaker_invalid` is not a valid budget unit; `speaker_failed: N of M`; three consecutive pipeline
+  refusals abort resumably).
+- **State:** S1 PASS (B), S2 PASS (B), GRID/KAPPA/BO_TOOL/S4/S5 READY. Queue 2 waits on B's S3
+  signature after the replay. Focused suites: 217 passed (speaker + outcome + budget + cma/cma_me +
+  strict-resume + evaluate).
+- **Committed by this lane:** `outcomes.py`, `cma.py` (resample flag), the two smoke-check tools,
+  `tests/test_rev6_speaker_fitness.py` additions, `speaker/STATUS_S.md` and the plan status block.
+
+
 ## 2026-12-13 22:31 ET (queue extension) - combined horn+woofer block revived behind the CMA; BO blocked on its runner
 
 - **Owner question:** why were BO and horn+woofer work missing. Answer: the combined work was queued

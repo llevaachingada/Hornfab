@@ -1,5 +1,25 @@
 # ISSUES
 
+## 2026-12-13 (Lane S S3) - smoke rows PASS; replay pending; Queue 2 still gated on B
+
+- CLOSED (Lane S): the three S3 smoke defects. In-loop `case.json` now carries `solver_meta`;
+  `evaluate.py` writes the standalone `designs/<hash>/response.npz` before the score runs; and
+  error-free speaker refusals are `speaker_invalid`, not valid budget units (`speaker_failed: N of M`;
+  three consecutive pipeline refusals abort resumably).
+- CLOSED (Lane S): a strict-loop defect found by the same smoke - one speaker angle-gate refusal ended
+  the run as `strict_uneligible`. `outcomes` now marks it `resample=True` and the strict loop draws a
+  replacement (test pinned).
+- OPEN (Lane S, blocks S3 sign): the cross-run cache replay. `runs/smoke_speaker_v1c` rows and resume
+  proof PASS; the replay attempt `.../v1c_replay/20261212T171750Z-screen-b62d67` died at its seed with
+  `GpuBusyError` (external job held the lock). Rerun it on a free GPU and re-run `smoke_check.py
+  --replay`; no threshold or code change needed.
+- OPEN (Lane B): sign S3 after that replay. Queue 2 (SPK-12H/12L/12C/10C) stays parked until then.
+- OPEN (Lane A): land LAND v6 (the resample fix touches `outcomes.py` and `cma.py`; both are in the
+  land list in `speaker/STATUS_S.md`) before Queue 2.
+- NOTED: the `hf_band_audit` batch in `.claude/worktrees/hf-research` held `runs/.gpu.lock` through
+  several smoke attempts; campaign lanes must wait for it, never kill the holder or delete the lock.
+
+
 ## 2026-12-12 (cleanup + handoff batch) - PR #90 open, all committed, CONTINUITY updated
 
 - **PR #90**: `task/rev55-sci-2026-12-11` pushed into `main` review; contributor will import down from `main`. Checkpoint output in PR body: 101 pytest passed in 27.35s, node checks, compileall. Targeted tests only (not full offline suite).

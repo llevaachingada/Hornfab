@@ -7,8 +7,8 @@ Protocol 2026-12-11 (lanes/PROTOCOL.md) governs. ASCII only.
 PARITY_TOOL: READY v3 - v2 parity PASS on both mesh policies (on-axis 0.010/0.009 dB, RMS60 0.019/0.013 dB, beamwidth 0.160/0.170 deg, dL_spk 0.0000/-0.0001, same fc+slope); S1 numbers below; B to review
 GRID: READY v1 - keep 28 (g28_5dd2b042); evidence speaker/grid_choice.json + grid_cause.json; see GRID below
 KAPPA: READY v3 - 0.49933954412631865 fitted on the SEARCH grid (digest 2fbd08b5547c2a89; LOO 0.3827-0.6661); B's one-line blocker fixed (kappa_status derives the grid id and the LOO from the record), digest unchanged
-SMOKE: BLOCKED v8 - three real defects found by the two smoke runs, all fixed: (1) in-loop case record lacked solver_meta; (2) evaluate.py wrote the standalone horn response.npz only after the score; (3) error-free 1000-point speaker rows counted as valid budget units, so the 07:32 run reported "10 valid of 10" and finished clean. (3) is now speaker_invalid in the budget counters and the summary prints speaker_failed: N of M; 3 consecutive PIPELINE refusals abort the run resumably (angle-gate refusals are design refusals and never abort). Both 07:32 and 00:43 runs are invalid; restart FRESH as runs/smoke_speaker_v1c with the snapshot/kill/resume/replay proof. GPU free since 02:09.
-LAND: READY v5 - A's bfafb536 predates the grid/kappa/model edits, BOTH smoke fixes and the speaker validity accounting (solver_meta in the case record, standalone response.npz written before the score), so a second land is needed; exact files below
+SMOKE: WORKING v9 - the 11:47 fresh run runs/smoke_speaker_v1c/20261212T161357Z-screen-a5a42b passes the ROW and RESUME proof: 15 solved rows (l_spk 2.78-3.08, fc 800, 100-136 s each), one legitimate angle-gate refusal (n=15, delta H -5.74 / V 1.19), and both pre-kill cases untouched (129.0 s / 112.4 s, original mtime). Only the cross-run cache proof is missing: the replay run 20261212T171750Z-screen-b62d67 hit GpuBusyError at its seed (g4 wall job held the lock), so 0/15 designs replayed; rerun that replay on a free GPU and the checker with --replay. Also fixed a strict-loop defect the run exposed: a gate refusal now draws a replacement (new Outcome.resample) instead of stopping the run as strict_uneligible.
+LAND: READY v6 - A's bfafb536 predates the grid/kappa/model edits, BOTH smoke fixes, the speaker validity accounting and the strict gate-resample fix (solver_meta in the case record, standalone response.npz written before the score), so a second land is needed; exact files below
 BO_TOOL: READY v1 - tools/analysis/rev6_bo_follow.py + tests/test_rev6_bo_follow.py (12 passed in 17.7 s); round-trip 0.000e+00 for fav008_roll_v2, osse_rollback, biradial, v2p, native v2 OSSE; dry runs on two real runs; B PASS v2 (sha c9561330da59775f), so A may land it with the set below
 S3_CHECKER: READY v4 - B's Findings 4-5 resolved: resume proof is now a pre-kill snapshot (case.json mtime_ns + seconds must be identical after the resume; ndjson prefix kept), because the runner never re-emits solved candidates; the cache hit is proved separately with --replay on a fresh dir (every design back as cache hit, same solve seconds). Row checks unchanged plus finite values, increasing rows, no hash twice. Selftest covers PASS / rewritten case / solved twice / replay hit / replay re-solve; positive control on the invalid run 8/8 FAIL, 32 problems, exit 1.
 S3_ACCOUNTING: FIXED v1 - B's validity-accounting defect (science/S3_CHECKER_REVIEW.md): error-free speaker_v1 refusals are CATEGORY_SPEAKER (not tell-eligible, not a valid budget unit), counted speaker_invalid in run.json, printed as speaker_failed: N of M; 3 consecutive pipeline refusals raise SpeakerUnhealthyError (SolverUnhealthyError subclass, resumable), while angle-gate refusals never abort. outcomes/budget/cma/cma_me/cli + tests; 216 focused tests pass.
@@ -112,7 +112,7 @@ line and do not resume until it is fixed. The seed row (`7b8c0a55d1f3`) is expec
   --run runs\smoke_speaker_v1c\<run_dir> --expect-hit <first row after the kill> --pre-kill speaker\pre_kill.json
 ```
 
-## LAND (LAND v5: what A may commit now)
+## LAND (LAND v6: what A may commit now)
 
 A's `bfafb536` (LAND v1) committed `speaker_solve.py`, `speaker_score.py`, `speaker_fitness.py`,
 `evaluate.py` and the `two_way_library.py` facade. Those files and the fitness/score tests have
@@ -346,6 +346,25 @@ Tests: `test_speaker_v1_penalty_row_is_a_refusal_not_a_complete_score`,
 
 
 
+## SMOKE v1c (11:47) - rows and resume PASS, replay pending
+
+Run `runs/smoke_speaker_v1c/20261212T161357Z-screen-a5a42b` (config `spk_smoke_10_speaker_v1`, sha `1af7d82d93bf`, seed 121201), checker verbatim (no replay):
+
+```
+n 0-14 solved, l_spk 2.7788-3.0842, fc 800, secs 100.7-136.0
+n 15 refused angle_gate_failed  delta H -5.7420 / V 1.1877
+solved rows 15, gate refusals 1
+resume proof: snapshot has 2 rows and 2 case dirs
+  untouched 7b8c0a55d1f3 (129.0 s, original mtime)
+  untouched f32108df63cc (112.4 s, original mtime)
+resume proof: rows after the kill [2..15]; cache hits none (runner does not re-emit)
+SMOKE CHECK: PASS
+```
+
+The replay (`runs/smoke_speaker_v1c_replay/20261212T171750Z-screen-b62d67`, same config sha and cma seed) stopped at its seed with `GpuBusyError(... g4_v2p_wall_seed.yaml ... pid 29604 ...)` and `speaker_status: installed_solve_failed`, so the cross-run cache proof is NOT yet earned: rerun the replay when the GPU is free, then `smoke_check.py --run <v1c run> --replay <replay run>`. Nothing in the code failed; the lock was busy.
+
+The same run exposed a strict-loop defect: the gate refusal at n=15 ended it with `stop_reason: strict_uneligible`, i.e. one out-of-window horn would end a Queue-2 search. Fixed: `outcomes` marks a gate refusal with `resample=True` (and keeps `deterministic_refusal=False`, so the GPU accounting still counts the backend call), and the strict loop draws a replacement for it, exactly as for a geometry refusal. `test_strict_resample_replaces_a_gate_refusal_instead_of_stopping` pins it; the 217-test focused set passes.
+
 ## S1 parity v2 (sample to sample) - **PASS, both mesh policies**
 
 51/51 samples, no interpolation, one fresh process per case, balloon saved, host shut down.
@@ -394,10 +413,9 @@ FAV-010__12in                800 LR2  0.974    1.355  0  -4.896  +0.0e+00   12.8
 
 ## Open / waiting
 
-- S1, S2, KAPPA, GRID, BO_TOOL, S4 and S5 are B-PASS or READY. The only open S item is S3: A must
-  land LAND v5 (three smoke defects fixed: solver_meta, early standalone response.npz, speaker
-  validity accounting), then run a fresh 10-candidate smoke in `runs/smoke_speaker_v1c` plus the
-  snapshot/kill/resume/replay proof.
+- S1, S2, KAPPA, GRID, BO_TOOL, S4 and S5 are B-PASS or READY. S3 is one step from PASS: the v1c
+  run's rows and resume are PASS, the strict gate-resample fix is in, and only the GPU-busy replay
+  must be rerun (same config and seed, fresh dir) before B can sign.
 - Queue 2 launches when S1/S2/S3 PASS and A lands this LAND; nothing else from Lane S blocks it.
 - If the smoke's seed row differs from the proven seed score (l_spk 2.91-2.93, fc 800 LR2, delay
   ~0.54 ms on g28_5dd2b042), stop and compare the case bytes before any rerun. If the smoke aborts

@@ -79,7 +79,7 @@ def build(tmp: Path) -> tuple[Path, Path]:
 
 
 def call(run: Path, snap: Path | None = None, replay: Path | None = None) -> subprocess.CompletedProcess:
-    cmd = [sys.executable, str(CHECK), "--run", str(run)]
+    cmd = [sys.executable, str(CHECK), "--run", str(run), "--min-solved", "1"]
     if snap is not None:
         cmd += ["--expect-hit", "2", "--pre-kill", str(snap)]
     if replay is not None:
