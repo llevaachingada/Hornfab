@@ -192,7 +192,7 @@
     "ollama-cloud-flash": {
       "orchestrator": {
         "model": [
-          "ollama-cloud/deepseek-v4.1-flash"
+          "ollama-cloud/deepseek-v4.1-flash:1017"
         ],
         "variant": "max",
         "skills": [
@@ -205,7 +205,7 @@
       },
       "oracle": {
         "model": [
-          "ollama-cloud/deepseek-v4.1-flash",
+          "ollama-cloud/deepseek-v4.1-flash:1017",
           "ollama-cloud/glm-5.3-flash"
         ],
         "variant": "max",
@@ -216,7 +216,7 @@
       },
       "council": {
         "model": [
-          "ollama-cloud/deepseek-v4.1-flash"
+          "ollama-cloud/deepseek-v4.1-flash:1017"
         ],
         "variant": "max",
         "skills": [],
@@ -224,7 +224,7 @@
       },
       "explorer": {
         "model": [
-          "ollama-cloud/deepseek-v4.1-flash"
+          "ollama-cloud/deepseek-v4.1-flash:1017"
         ],
         "variant": "high",
         "skills": [],
@@ -232,7 +232,7 @@
       },
       "designer": {
         "model": [
-          "ollama-cloud/deepseek-v4.1-flash"
+          "ollama-cloud/deepseek-v4.1-flash:1017"
         ],
         "variant": "high",
         "skills": [],
@@ -240,7 +240,7 @@
       },
       "fixer": {
         "model": [
-          "ollama-cloud/deepseek-v4.1-flash"
+          "ollama-cloud/deepseek-v4.1-flash:1017"
         ],
         "variant": "high",
         "skills": [],
@@ -250,7 +250,7 @@
       },
       "observer": {
         "model": [
-          "ollama-cloud/deepseek-v4.1-flash"
+          "ollama-cloud/deepseek-v4.1-flash:1017"
         ],
         "variant": "high",
         "skills": [],
@@ -286,23 +286,40 @@
         "rbassist-pyside-design-system-refactor",
         "rbassist-pyside-gui-fixer",
         "rbassist-real-pyside-validation"
+      ],
+      "skills_add": [
+        "oh-my-opencode-slim",
+        "deepwork",
+        "reflect",
+        "simplify",
+        "codemap",
+        "worktrees",
+        "verification-planning",
+        "ai-estimates",
+        "deanchor",
+        "clonedeps",
+        "step-back"
       ]
     },
     "fixer": {
       "skills": [
         "hornlab-find",
         "hornlab-test-targeting",
-        "hornlab-evidence"
+        "hornlab-evidence",
+        "hornlab-acoustic-grounding",
+        "hornlab-generator-family",
+        "hornlab-shape-check"
       ]
     },
     "designer": {
       "skills": [
         "hornlab-find",
-        "hornlab-render"
+        "hornlab-render",
+        "hornlab-acoustic-grounding"
       ]
     },
     "horn-acoustics": {
-      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1017",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -321,7 +338,7 @@
       "orchestratorPrompt": "Delegate to @horn-acoustics for BEM interpretation, source and mounting conventions, loading/modal effects, pattern control, objective or measurement interpretation, and DI work-package A (brief 03 plus rulebook 02, no network, no new thresholds). Do not use it for geometry implementation, optimisation launches, UI or routine edits."
     },
     "horn-geometry": {
-      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1017",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -342,7 +359,7 @@
       "orchestratorPrompt": "Delegate to @horn-geometry for geometry laws and generators, meridians, CAD/records, throat and mouth geometry, and DI work-package B (brief 04 plus the named rulebook 02 sections, no new causal labels or solver routes). Do not use it for scoring policy, optimisation launches, system integration or UI."
     },
     "horn-optimization": {
-      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1017",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -362,7 +379,7 @@
       "orchestratorPrompt": "Delegate to @horn-optimization for search/brief design, CMA-ES/BO/CMA-ME setup, archive ranking and selection, cohort compatibility and experiment design. It has no launch authority: the parent owns GPU/queue approval. For DI work-package B it advises on census compatibility only and adds no threshold. Do not use it for solver mechanics, geometry law or system integration."
     },
     "horn-systems": {
-      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1017",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -382,7 +399,7 @@
       "orchestratorPrompt": "Delegate to @horn-systems for driver models, cabinet/port, crossover, phase/DSP, MEH and installed-system design, including raw-versus-masked and mounted-versus-isolated questions. Do not use it for horn geometry law, archive ranking or UI work."
     },
     "horn-research": {
-      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1017",
       "variant": "high",
       "skills": [
         "hornlab-find",
@@ -404,7 +421,7 @@
       "orchestratorPrompt": "Delegate to @horn-research for source recovery, disputed or contradictory claims, vocabulary/taxonomy questions and literature grounding, including authorized external source acquisition. It is read-only and returns an evidence packet. Do not use it for implementation or for DI retrieval, which stays deterministic Python."
     },
     "horn-verifier": {
-      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1017",
       "variant": "max",
       "skills": [
         "hornlab-find",
@@ -426,11 +443,11 @@
       "orchestratorPrompt": "Delegate to @horn-verifier for independent audit of a claim, contract, provenance/identity, scientific regression or hidden failure mode, after writers have finished; it is also the checkpoint reviewer for DI work-packages A/B/C. It makes no implementation edits and returns PASS/FAIL/BLOCKED/NOT TESTED per claim with exact repro. Do not use it as a substitute for the parent's own reconciliation or to bypass a gate."
     },
     "council": {
-      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1017",
       "variant": "max"
     },
     "councillor": {
-      "model": "ollama-cloud/deepseek-v4.1-flash",
+      "model": "ollama-cloud/deepseek-v4.1-flash:1017",
       "variant": "high"
     }
   },
@@ -441,11 +458,11 @@
           "model": "ollama-cloud/glm-5.3-flash"
         },
         "critic-2": {
-          "model": "ollama-cloud/deepseek-v4.1-flash",
+          "model": "ollama-cloud/deepseek-v4.1-flash:1017",
           "variant": "high"
         },
         "critic-3": {
-          "model": "ollama-cloud/deepseek-v4.1-flash",
+          "model": "ollama-cloud/deepseek-v4.1-flash:1017",
           "variant": "max"
         }
       }

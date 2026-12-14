@@ -5,6 +5,13 @@ description: Add or change a horn generator/typology implementation in hornlab-s
 
 # hornlab generator family
 
+## Before and after
+
+- **Before code:** find the parent type in `docs/knowledge/FAMILY_MAP.md`, read its card, source and settled negatives, and
+  its laws in `docs/knowledge/FAMILY_LAWS.md`. A new shape law needs `hornlab-typology-research` first.
+- **Same change as the code:** add the map row, the card entry (kind, module, knobs, ranges) and any joint law with its
+  enforcing `file:line`. `tests/test_family_map.py` fails without the row.
+
 ## The implementation digest (read this first)
 
 A saved recipe records `rows.schema` and `rows.implementation_sha256`; loading it re-hashes the family's

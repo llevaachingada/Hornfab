@@ -11,7 +11,8 @@ For new v11+ campaigns, the mandatory [size policy](docs/knowledge/SIZE_POLICY.m
 Before acoustic, geometry, scoring or optimization decisions, read
 [`docs/knowledge/README.md`](docs/knowledge/README.md) and the relevant family card; use
 `hornlab-acoustic-grounding` and `hornlab-typology-research`. A UI/copy-only change needs no acoustic
-review.
+review. To understand, change or create a horn type, start at
+[`docs/knowledge/FAMILY_MAP.md`](docs/knowledge/FAMILY_MAP.md).
 
 ## Start here
 

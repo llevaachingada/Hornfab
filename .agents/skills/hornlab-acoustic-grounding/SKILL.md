@@ -6,6 +6,8 @@ description: "Check typology applicability before acoustic, geometry, source/mou
 
 # Acoustic grounding
 
+Unsure which card applies? `docs/knowledge/FAMILY_MAP.md` lists every type in the code with its card and source.
+
 Read `docs/knowledge/README.md`, the relevant family card, and its existing dossier
 and correction header. This is a lightweight applicability check, not a mandate
 for new research, a full audit, extra GPU work or a new dossier.

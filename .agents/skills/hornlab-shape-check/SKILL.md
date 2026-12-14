@@ -8,7 +8,7 @@ description: Design or edit a horn geometry variant in hornlab-search (new confi
 
 ## Read the family's laws before choosing bounds
 
-Before writing any `bounds:`, open `docs/knowledge/FAMILY_LAWS.md` and the family card under
+Find the type in `docs/knowledge/FAMILY_MAP.md` first. Before writing any `bounds:`, open `docs/knowledge/FAMILY_LAWS.md` and the family card under
 `docs/knowledge/typologies/`, and read **all** of that family's joint validity laws — not only the one a
 refusal happened to name. A bound legal in isolation can be illegal against the seed's other values, and
 each violation surfaces as a separate refused eval. Examples in code: rolled axial relief ≤ 10 % of depth

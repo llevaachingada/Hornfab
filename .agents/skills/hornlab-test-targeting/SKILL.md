@@ -64,7 +64,7 @@ run a broad suite merely to validate a prompt or a docs change. If a test fails 
 capability is missing, that is a capability gap, not a pass:
 
 - optional BoTorch/gpytorch engine absent → `capability_missing` / `Unavailable` (see
-  `docs/handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md` §1);
+  `docs/archive/2026-12/TEST_FAILURES_HANDOFF_2026-12-02.md` §1);
 - `requires_ribs` in `tests/conftest.py` skips when the optional `[qd]` extra is not installed;
 - `pytest.importorskip` on torch/botorch/gpytorch marks the test unrun, never green.
 

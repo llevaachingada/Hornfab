@@ -27,7 +27,7 @@ a live job or historical configuration. Check again after any queue rewrite.
    its lifetime. Wall-clock deadlines inside waiters jump across sleep.
 3. **Never start a runner while another runs.** Every job's pre-hygiene KILLS `julia.exe`. Wait on the live
    runner (`-WaitPid <pid> -WaitMatch <text from its command line>`), never on a sleep. **Exception** once the
-   lane-aware runner is merged (`docs/OPENCODE_HANDOFF_2026-11-12.md` L1, `lane: cpu`, `.cpu.lane.lock`): ONE
+   lane-aware runner is merged (`docs/archive/2026-11/OPENCODE_HANDOFF_2026-11-12.md` L1, `lane: cpu`, `.cpu.lane.lock`): ONE
    `lane: gpu` and ONE `lane: cpu` runner may run together — only if `run_campaign_night.py` has no `taskkill /F /IM julia.exe`.
 4. **During a live night: no pytest solver tests, no GPU work, and no `hornlab-search run --dry-run`** (it calls
    `worker.install_handlers()` before the dry-run branch). Mesh checks: `tools/shape_check.py` (CPU, safe).
