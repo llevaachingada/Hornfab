@@ -1,5 +1,31 @@
 # CONTINUITY
 
+## 2026-12-13 22:31 ET (queue extension) - combined horn+woofer block revived behind the CMA; BO blocked on its runner
+
+- **Owner question:** why were BO and horn+woofer work missing. Answer: the combined work was queued
+  but stopped, and BO was never armed because its proposal runner does not exist.
+- **Revived:** removed `runs/nights/rev6_queue1c_2026-12-12/STOP` (placed 2026-12-12 12:22) and
+  relaunched the rev6c queue from the frozen `hornlab-runtime-rev6c` (dry-run exit 0). Its 15
+  pending jobs are section 7.1 items 6-7: 6 `seedcheck_*`, 8 installed `seg_*` horn+woofer solves,
+  `q1c_identity_end`. Detached controller pid **17640** waits on the Roll V2 CMA pid **30040**.
+- **Chained behind it:** the owner acoustic night `rev6_hf_v4_hybrid_2026-12-12` (dry-run exit 0)
+  via detached controller pid **32612**, `-WaitPid 17640 -WaitMatch launch_rev6.ps1`. Order is
+  CMA -> rev6c combined block -> 5 HF + 7 v4 + 8 hybrid.
+- **Shared state:** `hornlab-runtime-rev6c/runs` is a junction to
+  `hornlab-search/runs`, so the GPU lock and run outputs are one tree; the lock stays
+  machine-wide.
+- **BO:** `tools/analysis/rev6_bo_follow.py` is B PASS v2 and the four arms meet their triggers
+  (24/21/24/33 rows against 40/40/120/200), but the tool emits journal proposals only and no
+  consumer of `BenchmarkJournal.recover()` exists; `runs/bo_follow/` is empty and the 3-solve smoke
+  never ran. The missing piece is a runner adapter; the arms are horn-objective (F/J), not gated by S3.
+- **Horn+woofer / Queue 2:** S1 and S2 are PASS; S3 is FAIL. The fresh v1c smoke finished
+  2026-12-12 11:47 (16 rows, 4 non-cached, 4 speaker solves, 1 angle-gate refusal) but
+  `SMOKE CHECK: FAIL (20 problems)` - the replay run reproduced 0 of 15 designs (all MISSING).
+  No signed S3, so the 72 h SPK-12H/12L/12C/10C block stays parked. The plan budget for
+  whole-speaker work is 72 h of 120 h (60 %).
+- **Accounting:** this change adds ~1.2-2.7 h of queued combined work; queue now covers roughly
+  4-6 h after the CMA. No solve was started and nothing was killed.
+
 ## 2026-12-13 19:31 ET (Lane A delta) - GPU busy on the external HF audit; CMA still blocked
 
 - **Delta since 18:45:** no Rev 6.2 change. `rev6c` stopped 16/31; S3 unsigned (`STATUS_S.md`
