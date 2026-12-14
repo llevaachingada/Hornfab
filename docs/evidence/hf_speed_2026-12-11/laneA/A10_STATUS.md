@@ -24,6 +24,11 @@ lock pid 39540 dead, GPU idle). A10 claimed 18:52 ET, stopped at a design bounda
   orphaned BEAT host (11628, 26364), **0 `julia.exe`**, no `hf_band_audit`/memwatch process remains.
   `runs\.gpu.lock` still names dead pid 11324 — left in place per the never-delete rule; `gpu_lock`
   takes over a dead holder (verified earlier with dead pid 39540).
+- **Update 21:31 ET:** the lock was taken over by a live campaign search
+  (`hornlab-search search --config examples/typologies/rolled_family_2026-12-12/roll_v2_80x60_cma32.yaml
+  --mode screen --resume ...`, lock pid 30040, `julia.exe` host up) — i.e. the GPU went back to the
+  queue lane two minutes after this handoff. That is not a Lane A process; nothing was killed or
+  altered by Lane A after the handoff.
 
 ## Results (measured)
 
