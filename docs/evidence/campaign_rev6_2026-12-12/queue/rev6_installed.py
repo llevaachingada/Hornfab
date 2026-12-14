@@ -106,7 +106,7 @@ def entry_for(design_hash: str, box: str, run_hint: str | None = None):
         # identity check below is the same recipe gate every queued design gets. `--run` may be a
         # bare basename or a path (`runs/<basename>`) so the night dry-run can validate it; the
         # resolver itself takes the exact basename only.
-        hint = str(run_hint).replace(chr(92), /).rstrip(/).rsplit(/, 1)[-1]
+        hint = str(run_hint).replace(chr(92), "/").rstrip("/").rsplit("/", 1)[-1]
         resolved = leaders.resolve_run_design(
             leaders.RUNS_ROOT, hint, design_hash, verify_recipe=True)
         entry = leaders.library_entry(

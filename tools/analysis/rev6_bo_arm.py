@@ -341,25 +341,30 @@ def solve_arm(*, journal, run_dir, max_solves: int | None = None, dry_run: bool 
     import contextlib
 
     loaded = load_candidates(journal)
-    pending = loaded["pending"]
+    spec = resolve_run(run_dir)
+    existing = rows_by_design(spec.run_dir)
+    # A proposal that already has a row is resolved; it must not consume the --max budget.
+    all_pending = loaded["pending"]
+    pending = [record for record in all_pending
+               if not (isinstance(record.get("design_hash"), str)
+                       and record["design_hash"] in existing)]
+    already_solved = len(all_pending) - len(pending)
     if max_solves is not None:
         if int(max_solves) < 1:
             raise ArmRefusal(f"--max must be >= 1, got {max_solves}", kind="journal")
         pending = pending[:int(max_solves)]
-    spec = resolve_run(run_dir)
     if loaded["incomplete_tail"]:
         print_fn(f"rev6_bo_arm: WARNING {loaded['journal']} has an incomplete tail; the "
                  "proposal tool repairs it, the runner never writes the journal")
     print_fn(f"rev6_bo_arm: {spec.run_dir}: {len(loaded['pending'])} unresolved proposal(s), "
-             f"{len(pending)} candidate(s) this invocation; mode={spec.mode} "
-             f"dataset={spec.dataset_dir}")
+             f"{len(pending)} candidate(s) this invocation, {already_solved} already solved; "
+             f"mode={spec.mode} dataset={spec.dataset_dir}")
 
-    existing = rows_by_design(spec.run_dir)
     seen: set[str] = set()
     indices: set[int] = set()
     results: list[dict] = []
-    counts = {"candidates": len(pending), "solved": 0, "already_solved": 0, "refused": 0,
-              "dry_run": 0}
+    counts = {"candidates": len(pending), "solved": 0, "already_solved": already_solved,
+              "refused": 0, "dry_run": 0}
     exit_code = EXIT_OK
     session = None
     stack = contextlib.ExitStack()

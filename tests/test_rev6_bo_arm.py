@@ -366,6 +366,26 @@ def test_max_limits_the_invocation(tmp_path):
     assert len(session.calls) == 1 and len(read_ndjson(run_dir / "search.ndjson")) == 1
 
 
+def test_max_does_not_count_an_already_solved_proposal(tmp_path):
+    run_dir = _make_run(tmp_path)
+    spec = arm.resolve_run(run_dir)
+    journal = _journal_path(tmp_path)
+    first = _propose(journal, spec, index=0)
+    _propose(journal, spec, index=1)
+    append_ndjson(run_dir / "search.ndjson",
+                  {"n": 0, "design_hash": first["design"].hash(), "ok": True, "objective": 1.5})
+    session = FakeSession(spec)
+    report = arm.solve_arm(journal=journal, run_dir=run_dir, max_solves=1,
+                           session_factory=lambda _spec: session, print_fn=_quiet)
+    assert report["exit_code"] == 0
+    assert report["pending_total"] == 2 and report["counts"]["candidates"] == 1
+    assert report["counts"]["already_solved"] == 1
+    assert len(session.calls) == 1
+    rows = read_ndjson(run_dir / "search.ndjson")
+    assert len(rows) == 2
+    assert rows[-1]["design_hash"] != first["design"].hash()
+
+
 # --------------------------------------------------------------------------- identity + import
 
 

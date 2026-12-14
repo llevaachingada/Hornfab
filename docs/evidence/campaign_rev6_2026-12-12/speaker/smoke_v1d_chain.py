@@ -46,7 +46,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[4]
 THREAD_ENV = {
     "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
     "NUMEXPR_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1", "PYTHONUNBUFFERED": "1",
@@ -128,6 +128,9 @@ def _lock_holder() -> str | None:
 
 
 def preflight() -> int:
+    if not PY.is_file():
+        _say(f"preflight: interpreter missing: {PY}")
+        return EXIT_INFRA
     holder = _lock_holder()
     if holder:
         _say(holder)
