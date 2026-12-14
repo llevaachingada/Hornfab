@@ -1,8 +1,12 @@
 # Docs index â€” topic catalog
 
+[BO arm runner handoff (2026-12-13)](handoffs/BO_RUNNER_HANDOFF_2026-12-13.md) - **IMPLEMENTATION ENTRY POINT / NOT IMPLEMENTED**: the missing consumer of `rev6_bo_follow.py` journal proposals; owner approved building it now. Background, contract R1-R12, code map, four arms, open decisions, acceptance tests.
+
 [Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.
 
 [Signed body sculpting study](evidence/fold_study_2026-12-10/README.md) - **PROVISIONAL / RESEARCH ONLY**: 100 completed screen solves, W1 replay, regional radiation and complex-loading proxy, source audit, additional parent candidates; [KH-045](knowledge/claims/KH-045_signed_body_sculpt_screen_tradeoff.md). No new solve or production ranking.
+
+[Geometry review: compact 80x60 radial variants (2026-12-12)](evidence/geom_review_2026-12-12/GEOMETRY_EVIDENCE.md) - **GEOMETRY EVIDENCE / NO ACOUSTIC CLAIM**: signed H/V radial relief v2, independent H/V returns and depth, ES600 swept-panel v3 junction/diagonal diagnostic, throat area/curvature/fidelity, 420x240/470x270/495x310 seeds; 12-screen queue armed behind the live G4 solve.
 
 [Rev 6.2 whole-loudspeaker campaign (2026-12-11)](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) - **LIVE**: Queue 1 launched from the frozen runtime `hornlab-runtime-rev6a`; state [STATE_W0](evidence/campaign_rev6_2026-12-12/STATE_W0.md), runtime proof [REV6_RUNTIME_PROOF](evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md), queue script [rev6_installed.py](evidence/campaign_rev6_2026-12-12/queue/rev6_installed.py); §11 decisions resolved by the owner.
 
@@ -36,6 +40,7 @@
 
 [Six-hour discovery campaign](evidence/sixh_night_2026-12-02/README.md) - 2026-12-03 executed night (304 min, 33 jobs): FAV008 widened-box extension 4.5536 -> 3.6176 with verified design `099892745abd`, R-OSSE width-only 371->400 -> 5.6737 with the 1.3-1.6 kHz narrowing unchanged, RX V5 -> 9.3037 via shoulder relief; Home12/10 QD pilot and BO stayed held. **CURRENT**.
 [FAV008 roll v3 low-side arm](evidence/fav008_v3_2026-12-03/README.md) - 2026-12-03 predeclared falsifier (60 valid, 2566 s): opening `g_rho_v_mm` [12,28]->[6,28] on `fav008_roll_v3` produced no design below 13.2 mm and no J gain (best = seed 3.61756); `g_rho_v_mm` is the mouth-side V rim rollover radius; kernel floor rho_v > 3.0. **CURRENT**.
+[FAV008 roll v4 construction lane](knowledge/typologies/sculpted_rosse_crowe.md#fav008-roll-v4-2026-12-12-provisional-construction-lane) - 2026-12-12 **PROVISIONAL / CONSTRUCTION ONLY**: new versioned kernel+adapter opening the v2 frozen H/V return, wrap, wall-angle, entry/exit and mouth controls; the neutral seed is bit-identical to `fav008_roll_v2`; a measured outer width over 500 mm is refused; no acoustic claim, no search or GPU authorization. Rect sweep: [six one-knob configs + neutral](evidence/fav008_roll_v4_rect_sweep_2026-12-12/README.md) on actual epw-6 meshes — no axis-local beak, the plan sweep is inherited from the join depths, and a mouth-local azimuthal lip axial offset is the missing DOF. **CURRENT**.
 
 [1.4-inch drivers for a 700-900 Hz crossover](evidence/driver_crossover_2026-12-08/README.md) - 2026-12-09: six catalog drivers x eight favourite horns; builder matrix of lowest sensible crossover, every number marked published / modelled / assumed; no 1.4-inch Xmax published, absolute horn SPL not validated. Reproduce: `evidence/driver_crossover_2026-12-08/reproduce.py`. **CURRENT**.
 
@@ -140,6 +145,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 
 ## Families
 
+- [knowledge/FAMILY_MAP.md](knowledge/FAMILY_MAP.md): every horn type in the code, its card, its source and the steps to change it. **CURRENT**
 - [knowledge/FAMILY_LAWS.md](knowledge/FAMILY_LAWS.md) â€” FAMILY_LAWS â€” joint validity laws across generator families. **CURRENT**
 - [biradial.md](knowledge/typologies/biradial.md) â€” Biradial. **REFERENCE**
  - [BIRADIAL_IDENTITY_2026-12-12.md](knowledge/typologies/BIRADIAL_IDENTITY_2026-12-12.md) - Biradial identity register: construction test, approved aliases, rejected claims. **CURRENT**
@@ -388,3 +394,5 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 
 - [plan/HORNFAB_GUI_UNIFICATION_2026-12-10.md](plan/HORNFAB_GUI_UNIFICATION_2026-12-10.md) and [handoffs/HORNFAB_GUI_UNIFICATION_HANDOFF_2026-12-10.md](handoffs/HORNFAB_GUI_UNIFICATION_HANDOFF_2026-12-10.md) - GUI unification (studies / study-results / live surfaces); evidence [gui_unification_s1](evidence/gui_unification_s1_2026-12-10/README.md), [gui_unification_s2](evidence/gui_unification_s2_2026-12-11/README.md). **CURRENT**
 - 2026-12-10/11 plan set catalogued by the integrator sweep: [CPU workflow acceleration](plan/CPU_WORKFLOW_ACCELERATION_2026-12-10.md), [broadband solver + search architecture research](plan/HORNFAB_BROADBAND_SOLVER_AND_SEARCH_ARCHITECTURE_RESEARCH_2026-12-11.md), [Scientific AI architecture Rev 4](plan/HORNFAB_SCIENTIFIC_AI_ARCHITECTURE_REV4_2026-12-10.md) and [Rev 5.2](plan/HORNFAB_SCIENTIFIC_AI_ARCHITECTURE_REV5_2_2026-12-11.md) (superseded by the Rev 5.5 ship handoff), [Rev 6.0 superseded plan](plan/HORNFAB_REV6_0_SUPERSEDED_2026-12-11.md) (read Rev 6.2 instead), plus untracked-until-sweep handoffs [compact home + rolling campaign](handoffs/HORNFAB_COMPACT_HOME_AND_ROLLING_CAMPAIGN_HANDOFF_2026-12-11.md), [Rev6 Opus integration](handoffs/HORNFAB_REV6_OPUS_INTEGRATION_HANDOFF_2026-12-11.md) and [WCGO Rev5.5 senior addendum](handoffs/HORNFAB_WCGO_REV55_SENIOR_ARCHITECTURE_ADDENDUM_2026-12-11.md). Proposals/runbooks - none carries launch authority. **CURRENT**
+
+- [Fixed-horn system adjudication (2026-12-13)](plan/FIXED_HORN_SYSTEM_ADJUDICATION_2026-12-13.md) — CPU baseline, staged validation and release criteria. Planning only.
