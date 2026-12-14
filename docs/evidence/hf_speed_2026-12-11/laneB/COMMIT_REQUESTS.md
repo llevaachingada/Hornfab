@@ -102,3 +102,18 @@ The earlier B2 entry says 9 engine tests; the final tree has 11 (the sharp-refus
 the failing sharp-run test, and the off-axis/cluster geometry pin was added). The B3/B5 verdict
 is unchanged: CLOSED, now with the sharp-density, throat-plane-source and off-axis-mirror
 failures measured.
+---
+
+## 2026-12-12 - Lane B closeout (owner decision: stay CLOSED)
+
+Files (Lane B only):
+- `docs/evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md`
+
+Kind: docs-only. Doc check:
+```
+PS> (Get-Content docs\evidence\hf_speed_2026-12-11\laneB\CLOSEOUT_2026-12-12.md).Count
+101
+PS> git status --porcelain=v1 docs/evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md
+?? docs/evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md
+```
+Commit message: `docs(evidence): close the HF FDTD spike (Lane B CLOSED)`
