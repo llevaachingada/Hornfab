@@ -61,7 +61,7 @@ import json
 import math
 import os
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -500,6 +500,8 @@ class InventoryResult:
     skipped_dirs: int
     duplicates_collapsed: int
     assets: tuple[C.HornAsset, ...]
+    # Preserve exact run provenance even when identical physical solves collapse.
+    run_aliases: dict[tuple[str, str], tuple[str, ...]] = field(default_factory=dict)
 
     def quality_counts(self) -> dict[str, int]:
         counts = {name: 0 for name in _QUALITY_ORDER}
@@ -617,6 +619,7 @@ def inventory_runs(root: str | os.PathLike[str] | None = None,
 
     run_dirs = _run_dirs(runs_root, limit)
     seen: dict[str, C.HornAsset] = {}
+    aliases: dict[tuple[str, str], set[str]] = {}
     design_dirs_scanned = 0
     skipped = 0
     duplicates = 0
@@ -630,6 +633,7 @@ def inventory_runs(root: str | os.PathLike[str] | None = None,
                 skipped += 1
                 continue
             identity = str(asset.geometry.extra["identity"])
+            aliases.setdefault((asset.asset_id, asset.design_hash), set()).add(str(run_dir))
             previous = seen.get(identity)
             if previous is None:
                 seen[identity] = asset
@@ -646,4 +650,5 @@ def inventory_runs(root: str | os.PathLike[str] | None = None,
         skipped_dirs=skipped,
         duplicates_collapsed=duplicates,
         assets=assets,
+        run_aliases={key: tuple(sorted(paths)) for key, paths in aliases.items()},
     )
