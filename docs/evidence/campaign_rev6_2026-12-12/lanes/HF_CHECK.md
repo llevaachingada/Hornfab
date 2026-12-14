@@ -1,4 +1,4 @@
-STATE: WAITING
+STATE: DONE
 
 # High-frequency check: paused work that restarts by itself
 
@@ -32,4 +32,10 @@ If the A10 commands are missing or fail twice, set `BLOCKED`, resume the queue, 
 The remaining HF speed tests (A7 bench, A8 cross-check) wait until Rev 6 is finished. No push.
 
 ## Log
+
+OPEN 2026-12-13 18:52 ET — Lane A: rev6_queue1c finished 2026-12-12 12:23 exit 1; no queue controller; lock pid 39540 dead; no Julia host; GPU idle (VRAM 1065 MiB).
+CLAIMED 2026-12-13 18:52 ET — HF chat.
+DONE 2026-12-13 21:29 ET — A10 run. Home finalist `e914a2d42736`: **material failure** (H collapse, H rms 27.18°, V rms 9.57°). 21-design priority cohort: **21/21 material failures** (H rms 26.35–28.62°, V 9.23–11.79°, H collapse on every design). Dense audit at EPW_REF 8: 15/19 designs, **15/15 material failures**, 15/15 verdict agreement with ext, median Δrms −0.06° H / −0.18° V. Spend 2.56 GPU-h (+3.5 min over the 2.5 h limit: the design in flight at 21:22 finished 21:24:36), peak 4042 MiB, 0 spill, fused CUDA confirmed (`beat_cuda`, `cuda_fused`, `fused_cuda`, no fallback). Audit stopped at a design boundary on the owner's instruction; 4 designs remain (`A10/cohort_audit_remaining.json`, ~35 min, command in `GPU_COMMANDS.md` step 5). Not run: rough full-band / Gate R, A8, A7.7; results above ~11.6 kHz are ideal-source; EPW_REF 8 provisional. Receipt: `docs/evidence/hf_speed_2026-12-11/laneA/A10_STATUS.md`.
+HANDOFF 2026-12-13 21:29 ET — GPU free and clean: `gpu-clean` run, 0 `julia.exe`, no audit or memwatch process; `runs\.gpu.lock` still names dead pid 11324 and was left in place (never delete; dead holders are taken over). No PAUSE file exists for `rev6_queue1c`; the queue is **stopped** (`queue_state.json` state=stopped, 15 items pending: `seedcheck_*`, `seg_hl1_*`, `seg_hl3_*`, `q1c_identity_end`) because its controller exited 2026-12-12 12:23. Lane A must relaunch it — recipe in `A10_STATUS.md` §GPU handoff. Consequence for the gate's last build rule: **no horn from this cohort is ready to build on HF evidence**; all 21 fail above 8 kHz.
+RESUMED 2026-12-13 21:31 ET — the queue lane took the GPU with a live `hornlab-search search --config examples/typologies/rolled_family_2026-12-12/roll_v2_80x60_cma32.yaml --mode screen --resume ...` (lock pid 30040, `julia.exe` host up). Not a Lane A process; Lane A left it untouched.
 
