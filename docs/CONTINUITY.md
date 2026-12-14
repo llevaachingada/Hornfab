@@ -1,5 +1,32 @@
 # CONTINUITY
 
+## 2026-12-13 23:00 ET (queue restored + BO/S3 code landed) - five-stage chain, unplug caused no loss
+
+- **Unplug:** the detached WMI controllers and the Roll V2 CMA survived; a new row landed at
+  22:44:23 ET and the CMA sits at 31/32 rows (best still the seed J 3.59288). No restart was needed,
+  nothing was killed, no lock was deleted.
+- **Queue order (all detached, each waits on the previous):** CMA pid 30040 -> `rev6c` combined
+  block pid 17640 (6 seedchecks + 8 installed horn+woofer solves) -> owner night pid 32612
+  (5 HF + 7 v4 + 8 hybrid) -> BO arm-1 smoke pid 30148 -> S3 v1d smoke pid 35808.
+- **Correction to the Lane S entry below:** the v1c replay failure was not only GPU contention.
+  The in-loop speaker solve locked `<repo>/runs/.gpu.lock` while its search held
+  `<runs-dir>/.gpu.lock`, so a foreign holder became a scored design. Fixed in `91214442`
+  (in-loop solve nests under its own runs root) with two tests.
+- **Code landed:** `72ad7a76` `tools/analysis/rev6_bo_arm.py` (journal proposals -> real solves);
+  `5663450d` `tools/analysis/rev6_bo_arm_loop.py` (propose->solve cycles, no-solve resume proof);
+  `b07ffe42` cross-run speaker case cache (`<cache>/speaker_cases/<identity>/<hash>`, identity =
+  score+grid+box+model), so B's fresh-dir `--replay` cache-hit criterion is satisfiable.
+- **BO state:** arm-1 cohort proven on CPU (40 rows, 8 controls, trigger 24, fit 2.8 s), one
+  proposal `3119047b7448` issued, no-solve resume unchanged (journal sha stable), tests 38 passed.
+  The smoke night is dry-run valid; the real 3 solves run in the chain. The 60-solve arm follows
+  only after the smoke is clean.
+- **S3 state:** replay root cause fixed and documented; the fresh replay now hits the shared case
+  cache instead of re-solving. Tests 66 + 54 passed; checker self-test PASS; the v1d night is
+  dry-run valid and queued. Still open for B/owner: the `GpuBusyError` -> `CATEGORY_TRANSIENT`
+  classification proposal in NOTES_FOR_SENIOR (fix A removed the trigger, not the classification).
+- **Runs started before 2026-12-13** keep their per-run speaker cases and re-solve once; never
+  stale. The live rev6c runtime is frozen and unaffected by the main-checkout edits.
+
 ## 2026-12-13 (Lane S) - S3 smoke: rows and resume PASS, replay pending a free GPU
 
 - **Smoke v1c** `runs/smoke_speaker_v1c/20261212T161357Z-screen-a5a42b` (config
