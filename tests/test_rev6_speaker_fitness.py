@@ -208,7 +208,7 @@ def test_the_in_loop_solve_takes_the_runs_root_of_its_own_search(tmp_path, monke
     runs_root = tmp_path / "runs"
     run_dir = runs_root / "20261213T000000Z-screen-000001"
     (run_dir / "designs" / design_hash).mkdir(parents=True)
-    sf.speaker_case_dir(run_dir, design_hash).mkdir(parents=True)
+    _case(run_dir, design_hash).mkdir(parents=True)
     built = SimpleNamespace(record={"design_hash": design_hash, "box": "12in"},
                             mesh_path=tmp_path / "mesh.msh", info={"points": 10},
                             frame_origin_m=(0.0, 0.0, 0.0))
@@ -216,7 +216,7 @@ def test_the_in_loop_solve_takes_the_runs_root_of_its_own_search(tmp_path, monke
     monkeypatch.setattr(ss, "build_installed", lambda *a, **k: built)
     monkeypatch.setattr(ss, "solve_installed", fake_solve)
     # build_installed creates the case mesh in the real path; the fake build does not.
-    (sf.speaker_case_dir(run_dir, design_hash) / "mesh.msh").write_bytes(b"mesh")
+    (_case(run_dir, design_hash) / "mesh.msh").write_bytes(b"mesh")
     monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
     monkeypatch.setattr(sf, "_cache_is_current", lambda *a, **k: None)
     score = SimpleNamespace(l_spk=2.0, terms={"score_id": sf.SCORE_ID},
@@ -230,7 +230,8 @@ def test_the_in_loop_solve_takes_the_runs_root_of_its_own_search(tmp_path, monke
     value, terms = sf.speaker_terms_for(
         dummy, object(), run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
         backend=None, f_value=0.5,
-        f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0})
+        f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
+        cache_dir=_cache_dir(run_dir))
 
     assert terms["speaker_status"] == "solved", terms.get("speaker_reason")
     assert terms["speaker_l_spk"] == 2.0
@@ -259,12 +260,21 @@ def test_a_mismatched_lock_root_is_what_turned_busy_into_a_penalty(tmp_path, mon
 
 # --------------------------------------------------------------------------- cache / re-score
 
+def _cache_dir(root: Path) -> Path:
+    """The run's horn cache root; the speaker case cache is shared from here (2026-12-13)."""
+    return Path(root) / "cache"
+
+
+def _case(root: Path, design_hash: str, *, box: str = "12in", model: str = "half") -> Path:
+    return sf.speaker_case_dir(_cache_dir(root), design_hash, box=box, model=model)
+
+
 @pytest.fixture
 def stored_speaker_case(tmp_path):
-    """A real stored field copied under a run dir, scored once, with the cache written."""
+    """A real stored field copied into the shared case cache, scored once, with the cache written."""
     record = json.loads((STORED_CASE / "case.json").read_text(encoding="utf-8"))
     design_hash = record["design_hash"]
-    case_dir = sf.speaker_case_dir(tmp_path, design_hash)
+    case_dir = _case(tmp_path, design_hash)
     case_dir.mkdir(parents=True)
     shutil.copyfile(STORED_CASE / "fields.npz", case_dir / "fields.npz")
     shutil.copyfile(STORED_CASE / "case.json", case_dir / "case.json")
@@ -294,7 +304,8 @@ def test_a_cached_case_is_rescored_and_never_resolved(stored_speaker_case, monke
     dummy = type("D", (), {"hash": lambda self: design_hash})()
     value, terms = sf.speaker_terms_for(
         dummy, object(), run_dir=run_dir, design_dir=STORED_CASE, backend=None,
-        f_value=0.5, f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0})
+        f_value=0.5, f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
+        cache_dir=_cache_dir(run_dir))
     assert terms["speaker_cache"] == "hit"
     assert terms["speaker_status"] == "solved"
     assert terms["speaker_l_spk"] == pytest.approx(float(score.l_spk), abs=1e-9)
@@ -303,7 +314,7 @@ def test_a_cached_case_is_rescored_and_never_resolved(stored_speaker_case, monke
 
 def test_a_stale_cache_record_is_not_reused(stored_speaker_case):
     run_dir, design_hash, _ = stored_speaker_case
-    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    case_dir = _case(run_dir, design_hash)
     record = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
     for key, bad in (("box", "10in"), ("score_id", "other"), ("design_hash", "f" * 12)):
         broken = dict(record, **{key: bad})
@@ -314,7 +325,7 @@ def test_a_stale_cache_record_is_not_reused(stored_speaker_case):
 def test_a_killed_write_is_not_served_as_a_cache_hit(stored_speaker_case):
     """A kill mid-solve leaves fields.partial.npz; that must never look like a solved case."""
     run_dir, design_hash, _ = stored_speaker_case
-    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    case_dir = _case(run_dir, design_hash)
     (case_dir / "fields.npz").replace(case_dir / "fields.partial.npz")
     assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is None
 
@@ -334,7 +345,7 @@ def test_grid_id_is_derived_from_the_values(monkeypatch):
 
 def test_the_grid_is_part_of_the_cache_identity(stored_speaker_case):
     run_dir, design_hash, _ = stored_speaker_case
-    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    case_dir = _case(run_dir, design_hash)
     assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is not None
     record = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
     broken = dict(record, grid_id="g51_deadbeef")
@@ -405,7 +416,7 @@ def test_the_standalone_response_written_before_scoring_is_enough(stored_speaker
     the speaker score because _persist writes it only afterwards.  A new candidate therefore has
     response.npz and NO metrics.json when it is scored; that must be enough."""
     run_dir, design_hash, _ = stored_speaker_case
-    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    case_dir = _case(run_dir, design_hash)
     early = tmp_path / "early_design"
     early.mkdir()
     shutil.copyfile(EARLY_DESIGN / "response.npz", early / "response.npz")
@@ -419,7 +430,7 @@ def test_a_case_record_without_solver_meta_is_not_reused(stored_speaker_case):
     """Regression (smoke 20261212T054310Z-screen-75010c): the score refuses a case whose
     solver_meta does not declare the H/V planes, so such a cache entry must be re-solved."""
     run_dir, design_hash, _ = stored_speaker_case
-    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    case_dir = _case(run_dir, design_hash)
     assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is not None
     case = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
     case.pop("solver_meta", None)
@@ -429,9 +440,137 @@ def test_a_case_record_without_solver_meta_is_not_reused(stored_speaker_case):
 
 def test_the_model_is_part_of_the_cache_identity(stored_speaker_case):
     run_dir, design_hash, _ = stored_speaker_case
-    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    case_dir = _case(run_dir, design_hash)
     assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is not None
     assert sf._cache_is_current(case_dir, design_hash, "12in", "full") is None
+
+
+# --------------------------------------------------------------------------- cross-run case cache
+
+class _FakeResponse:
+    freqs_hz = np.array([300.0, 400.0])
+    h_angles_deg = np.linspace(-90.0, 90.0, 73)
+    channel_tags = np.array([2, 3, 4])
+    channel_pressure = np.zeros((2, 3, 2, 73), dtype=complex)
+    balloon_dirs = np.tile(np.array([0.0, 0.0, 1.0]), (8, 1))
+    channel_sphere_pressure = np.zeros((2, 3, 8), dtype=complex)
+    impedance_matrix = np.zeros((2, 3, 3), dtype=complex)
+    n_dof = 10
+    tag_areas_m2 = {2: 1.0}
+    meta = {"angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, "
+                                "+angle = +Y on vertical",
+            "balloon_layout": "theta-major; theta 0..180 from +Z", "cuda_fused": True,
+            "source_motion": "axial", "spl_reference": "absolute dB"}
+
+
+def _install_case_fakes(monkeypatch, seconds: float = 12.5):
+    """Fake build + solve + score that still write a real stored case; returns the solve counter."""
+    from types import SimpleNamespace
+
+    from hornlab_search.system import speaker_solve as ss
+
+    calls = {"solve": 0}
+
+    def build(design, cfg, box, case_dir, *, half=True, label=None):
+        case_dir = Path(case_dir)
+        case_dir.mkdir(parents=True, exist_ok=True)
+        (case_dir / "mesh.msh").write_bytes(b"synthetic installed mesh\n")
+        return SimpleNamespace(record={"design_hash": Path(case_dir).name,
+                                       "box": str(box), "model": "half" if half else "full"},
+                               mesh_path=case_dir / "mesh.msh", info={"points": 10},
+                               frame_origin_m=(0.0, 0.0, 0.0))
+
+    def solve(*args, **kwargs):
+        calls["solve"] += 1
+        return _FakeResponse(), seconds
+
+    def score(case_dir, design_dir):
+        return SimpleNamespace(l_spk=2.0, terms={"score_id": sf.SCORE_ID},
+                               freqs_hz=list(_FakeResponse.freqs_hz),
+                               choice=SimpleNamespace(xo_hz=800.0, crossover_type="LR2",
+                                                      relative_delay_ms=0.0,
+                                                      polarity_woofer=-1.0))
+
+    monkeypatch.setattr(ss, "build_installed", build)
+    monkeypatch.setattr(ss, "solve_installed", solve)
+    monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
+    monkeypatch.setattr(sf, "_score_stored", score)
+    monkeypatch.delenv(sf.MODEL_ENV, raising=False)
+    return calls
+
+
+def _terms_for(run_dir: Path, design_hash: str, cache_dir: Path, **kw):
+    dummy = type("D", (), {"hash": lambda self: design_hash})()
+    return sf.speaker_terms_for(
+        dummy, object(), run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
+        backend=None, f_value=0.5,
+        f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0}, cache_dir=cache_dir, **kw)
+
+
+def test_two_run_dirs_share_one_case_cache(tmp_path, monkeypatch):
+    """S3 replay criterion: a fresh run dir finds the case the first run left in the shared cache."""
+    calls = _install_case_fakes(monkeypatch, seconds=12.5)
+    cache_dir = tmp_path / "cache"
+    design_hash = "d" * 12
+    run_a = tmp_path / "runs" / "20261213T000000Z-screen-aaaaaa"
+    run_b = tmp_path / "runs" / "20261213T000100Z-screen-bbbbbb"
+    for run_dir in (run_a, run_b):
+        (run_dir / "designs" / design_hash).mkdir(parents=True)
+
+    value_a, terms_a = _terms_for(run_a, design_hash, cache_dir)
+    value_b, terms_b = _terms_for(run_b, design_hash, cache_dir)
+
+    assert terms_a["speaker_status"] == "solved" and terms_a["speaker_cache"] == "solved"
+    assert terms_b["speaker_status"] == "solved" and terms_b["speaker_cache"] == "hit"
+    assert terms_b["speaker_solve_seconds"] == terms_a["speaker_solve_seconds"] == 12.5
+    assert value_b == pytest.approx(value_a, abs=0.0)
+    assert calls["solve"] == 1, "the replay must not solve the design a second time"
+    # the case really is shared and it is not inside either run dir
+    assert Path(terms_b["speaker_case_dir"]) == _case(tmp_path, design_hash)
+    assert not str(terms_b["speaker_case_dir"]).startswith(str(run_b))
+
+
+@pytest.mark.parametrize("change", ["box", "model", "score_id", "grid_id"])
+def test_a_changed_identity_or_stored_record_resolves_again(tmp_path, monkeypatch, change):
+    """A different box/model/score/grid (or a tampered record) is a miss; never a stale hit."""
+    calls = _install_case_fakes(monkeypatch, seconds=12.5)
+    cache_dir = tmp_path / "cache"
+    design_hash = "e" * 12
+    run_dir = tmp_path / "runs" / "20261213T000000Z-screen-cccccc"
+    (run_dir / "designs" / design_hash).mkdir(parents=True)
+
+    _, terms = _terms_for(run_dir, design_hash, cache_dir)
+    assert terms["speaker_cache"] == "solved"
+    assert calls["solve"] == 1
+
+    if change == "box":
+        _, terms = _terms_for(run_dir, design_hash, cache_dir, box="10in")
+    elif change == "model":
+        monkeypatch.setenv(sf.MODEL_ENV, "full")
+        _, terms = _terms_for(run_dir, design_hash, cache_dir)
+    else:
+        case_dir = _case(tmp_path, design_hash)
+        record = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
+        bad = {"score_id": "speaker_l_spk_v1", "grid_id": "g99_deadbeef"}[change]
+        (case_dir / "score.json").write_text(json.dumps(dict(record, **{change: bad})),
+                                            encoding="utf-8")
+        # Same identity dir, stale record: the authority in _cache_is_current must miss.
+        _, terms = _terms_for(run_dir, design_hash, cache_dir)
+
+    assert terms["speaker_status"] == "solved"
+    assert terms["speaker_cache"] == "solved", f"{change} must re-solve, not hit"
+    assert calls["solve"] == 2, "exactly one extra solve: a miss, never a stale hit"
+
+
+def test_the_case_dir_ends_with_the_design_hash(tmp_path):
+    """smoke_check derives the design hash from case_dir.name; the identity is a parent dir."""
+    design_hash = "f" * 12
+    case_dir = sf.speaker_case_dir(tmp_path / "cache", design_hash, box="12in", model="half")
+    assert case_dir.name == design_hash
+    assert case_dir.parent.parent.name == sf.CASE_CACHE_SUBDIR == "speaker_cases"
+    assert case_dir.parent.name == sf.speaker_identity("12in", "half")
+    assert sf.speaker_identity("12in", "half") != sf.speaker_identity("10in", "half")
+    assert sf.speaker_identity("12in", "half") != sf.speaker_identity("12in", "full")
 
 
 def test_a_superseded_score_definition_is_refused_by_the_guard(stored_speaker_case, monkeypatch):
@@ -451,7 +590,8 @@ def test_a_superseded_score_definition_is_refused_by_the_guard(stored_speaker_ca
     dummy = type("D", (), {"hash": lambda self: design_hash})()
     value, terms = sf.speaker_terms_for(
         dummy, object(), run_dir=run_dir, design_dir=STORED_CASE, backend=None,
-        f_value=0.5, f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0})
+        f_value=0.5, f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
+        cache_dir=_cache_dir(run_dir))
     assert value == sf.UNSOLVED_VALUE
     assert terms["speaker_status"] == "score_id_mismatch"
     assert terms["speaker_l_spk"] is None
@@ -460,7 +600,7 @@ def test_a_superseded_score_definition_is_refused_by_the_guard(stored_speaker_ca
 def test_changing_one_mesh_byte_invalidates_the_cache(stored_speaker_case):
     """Owner rule 2026-12-11: the installed mesh sha256 is part of the cache identity."""
     run_dir, design_hash, _ = stored_speaker_case
-    case_dir = sf.speaker_case_dir(run_dir, design_hash)
+    case_dir = _case(run_dir, design_hash)
     assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is not None
     with (case_dir / "mesh.msh").open("ab") as fh:
         fh.write(b"x")
@@ -529,6 +669,33 @@ def test_home_w1_v1_keeps_its_own_branch_and_never_calls_speaker(smoke_cfg, tmp_
 
 def _never(*a, **k):
     raise AssertionError("speaker code must not run for a non-speaker fitness key")
+
+
+def test_evaluate_passes_the_context_cache_dir_to_the_speaker_case(smoke_cfg, tmp_path,
+                                                                   monkeypatch):
+    """The shared case root is the run's horn cache: evaluate must hand ctx.cache_dir over."""
+    from hornlab_search.dataset.store import DatasetStore
+    from hornlab_search.design.space import DesignSpace
+    from hornlab_search.search import speaker_fitness
+    from hornlab_search.search.evaluate import evaluate, make_context
+
+    seen: dict = {}
+
+    def capture(design, cfg, **kwargs):
+        seen.update(kwargs)
+        return 0.5, {"fitness_id": speaker_fitness.FITNESS_ID, "speaker_status": "solved"}
+
+    monkeypatch.setattr(speaker_fitness, "speaker_terms_for", capture)
+    cfg = fast_cfg(smoke_cfg, fitness="speaker_v1")
+    backend = SyntheticBackend()
+    install_fakes(monkeypatch, backend)
+    store = DatasetStore(tmp_path / "ds")
+    cache_dir = tmp_path / "horn_cache"
+    ctx = make_context(cfg, store, cache_dir=cache_dir)
+    space = DesignSpace.from_config(cfg)
+    evaluate(space.seed, space, cfg, "screen", tmp_path / "run", store, backend, ctx=ctx)
+    assert seen["cache_dir"] == cache_dir
+    assert seen["run_dir"] == tmp_path / "run"
 
 
 def test_speaker_v1_gates_before_any_installed_solve(smoke_cfg, tmp_path, monkeypatch):

@@ -1,8 +1,9 @@
 # S3 replay proof — root cause, fix, and the clean rerun (2026-12-13)
 
-Status: **diagnosed and fixed offline; the rerun is queued as a night job and has NOT run.** No GPU
-solve was started, no lock deleted, no process killed in this work. The GPU held the Roll V2 CMA
-chain throughout.
+Status: **diagnosed, fixed and re-queued offline; the rerun as a night job has NOT run.** No GPU
+solve was started, no lock deleted, no process killed, no `gpu-clean` invoked in this work. Cause B
+below was resolved on the same day by an owner decision (criterion kept, cross-run case cache
+implemented); the evidence note is not a substitute for the night's own output.
 
 Two independent causes, both real:
 
@@ -11,11 +12,12 @@ Two independent causes, both real:
   held `runs/smoke_speaker_v1c_replay/.gpu.lock`, refused on rev6c's holder, and the refusal was
   scored as a design (`installed_solve_failed`, J=1000) until CMA stopped with
   `strict_uneligible_seed`.
-- **B. the replay criterion itself is not implementable (open, needs B).** `smoke_check.py --replay`
-  demands `speaker_cache == "hit"` in a *fresh* run dir, but the speaker case cache is per run
-  (`speaker_fitness.speaker_case_dir(run_dir, hash) -> <run_dir>/speaker/<hash>`); a fresh dir
-  re-solves every design and reports `speaker_cache: "solved"`. Even with a free GPU the `--replay`
-  assertion can only fail. Fixing A alone would not have produced a passing proof.
+- **B. the replay criterion had no implementation behind it (RESOLVED 2026-12-13).** `smoke_check.py
+  --replay` demands `speaker_cache == "hit"` in a *fresh* run dir, but the speaker case cache was per
+  run (`speaker_case_dir(run_dir, hash) -> <run_dir>/speaker/<hash>`); a fresh dir re-solved every
+  design and reported `speaker_cache: "solved"`. Even with a free GPU the `--replay` assertion could
+  only fail. Decision: the criterion is kept as written and the missing cross-run cache was
+  implemented (see "Resolution" below).
 
 ## Evidence, quoted bytes
 
@@ -102,15 +104,11 @@ every design in a fresh replay dir, the solve runs, and the row records `speaker
 replay proves the cache; the selftest passes because it synthesises a replay dir that already
 contains case dirs.
 
-The two candidate rulings (both are B's call, one is a contract/implementation decision):
+The two candidate rulings originally put to B, of which the second was chosen (owner decision
+2026-12-13: keep the criterion, build the cache):
 
-1. **Restate the proof as determinism**: a fresh-dir replay must reproduce the same solved design set
-   and the same scores from the same config and seed, reporting the cache-hit count as data. This is
-   what `smoke_v1d_chain.py::compare_runs` measures; nothing about the pipeline changes.
-2. **Make the speaker case cache cross-run** (shared root keyed by design hash + box + grid + mesh
-   sha, e.g. under `system_runs` or a `--speaker-cache-dir`): then a fresh-dir replay really is a
-   re-score with `speaker_cache: "hit"` and the current `--replay` assertion becomes true. That is a
-   storage/contract change with its own tests, not a smoke-script edit.
+1. Restate the proof as determinism (the option the first version of this note recommended).
+2. **Make the speaker case cache cross-run** — chosen. See "Resolution" below.
 
 ## Fixes landed (all offline)
 
@@ -153,15 +151,43 @@ Dry-run (already validated, exit 0):
 
 It refuses (exit 3, `GPU busy`, nothing started, no row written) if any campaign runner or other
 search is live or `runs\.gpu.lock` exists. Expected output: main run ~15-16 rows and one legitimate
-angle-gate refusal, replay re-solving the same designs from a fresh process, `SMOKE CHECK: PASS` on
-the main run, and the cross-run line `cache hit 0, cache solved N` with
-`CROSS-RUN CRITERION PENDING B`.
+angle-gate refusal, a replay that re-scores every design from the shared case cache, and
+`SMOKE CHECK: PASS` including the `--replay` proof (`hit <design>: cache hit, same <seconds> s`).
 
-## What B must sign
+## Resolution (2026-12-13, later the same day): the cache moved, the criterion did not
 
-1. **The replay criterion** (Cause B): determinism-only (option 1), or a cross-run speaker cache
-   (option 2). Until then S3 has a passing rows/kill-resume proof (v1c, unchanged code path) and a
-   replay that can only be evidence, not a pass.
+Owner decision: keep B's criterion as written; build the missing cross-run speaker case cache.
+
+- `hornlab_search/search/speaker_fitness.py`: the installed case now lives at
+  `<cache-dir>/speaker_cases/<identity>/<design_hash>/`, where the identity is a 16-hex digest of
+  (cache schema, score id, installed grid id, box, model) and `<cache-dir>` is the run's horn cache
+  (`EvalContext.cache_dir` = `--cache-dir`, default `<repo>/cache`). `_case_cache_root` falls back to
+  the search's runs root when a one-off `evaluate()` has no context, so a replay on the same tree is
+  still a hit. The last path component stays the design hash (`smoke_check` reads `case_dir.name`).
+- `_cache_is_current` remains the only authority (cache schema, score id, design hash, box, grid,
+  n_frequencies, mesh sha256, solver_meta H/V convention): an identity-dir mismatch or a stale record
+  re-solves; a dir without a current `score.json` is a miss. Storage is still atomic
+  (`*.partial` + replace).
+- `hornlab_search/search/evaluate.py` passes `cache_dir=ctx.cache_dir` into `speaker_terms_for`.
+- `smoke_check.py`: the kill/resume snapshot and the resume lookup now resolve case dirs from the
+  rows' own `speaker_case_dir` (`_case_dirs`), with the old `<run_dir>/speaker` glob only as a
+  fallback for pre-2026-12-13 artifacts. Its selftest still passes both branches.
+- `smoke_v1d_chain.py` calls `smoke_check.py --run <main> --replay <replay>` again (MISSING /
+  RE-SOLVED / SECONDS CHANGED are hard failures), and bounds the replay with
+  `--max-evals <main run rows>`: cache hits never consume `--budget`, so without that cap the replay
+  would keep drawing past the proof it already holds and spend real solves.
+- Tests: `test_two_run_dirs_share_one_case_cache` (two run dirs, one solve call, second row `hit` with
+  identical seconds), `test_a_changed_identity_or_stored_record_resolves_again` (box / model /
+  score_id / grid_id each re-solve exactly once), `test_the_case_dir_ends_with_the_design_hash`,
+  and `test_evaluate_passes_the_context_cache_dir_to_the_speaker_case` (the wiring).
+
+A run started before this change keeps its cases under `<run_dir>/speaker/`; it is a miss and
+re-solves once. No stored evidence was moved or rewritten.
+
+## What B still must sign
+
+1. **The replay criterion** (Cause B): decided 2026-12-13 — kept as written; the cross-run cache is
+   implemented and the v1d night can now satisfy it.
 2. **One classification question, proposed not implemented** (see the 2026-12-13 block in
    `NOTES_FOR_SENIOR.md`): should a `GpuBusyError` during the in-loop speaker solve classify as
    `CATEGORY_TRANSIENT` (infrastructure stop / retry) instead of `CATEGORY_SPEAKER` (design refusal)?

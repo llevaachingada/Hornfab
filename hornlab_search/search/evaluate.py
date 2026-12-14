@@ -1090,7 +1090,7 @@ def evaluate(design: Design, space, cfg, mode: str, run_dir, store, backend, *,
             solve_cache.save_response(design_dir / "response.npz", st["resp"])
             sfit, sterms = speaker_terms_for(
                 design, cfg, run_dir=run_dir, design_dir=design_dir, backend=backend,
-                f_value=float(fit), f_terms=fterms)
+                f_value=float(fit), f_terms=fterms, cache_dir=ctx.cache_dir)
             ev = dataclasses.replace(ev, objective=float(sfit),
                                      terms={**ev.terms, **fterms, **sterms,
                                             "J_v11": float(ev.objective), "F": float(fit)})

@@ -30,10 +30,14 @@ the W1 plane mean (profile ``816cb3e56efdf5dd``) already computed by ``home_w1_f
 Cost and caching
 ----------------
 One half-model installed solve per *design* (S1, ``system/speaker_solve.py``), scored on CPU.
-The complex fields and the score are cached per design under ``<run_dir>/speaker/<design_hash>/``
-so a kill/resume re-scores without re-solving, and a crossover-only change re-scores from the
-stored field (§3.1).  The cache key covers the design hash, the installed mesh sha256, the
-installed frequency grid, the box and the score id.
+The complex fields and the score are cached per design under
+``<cache-dir>/speaker_cases/<identity>/<design_hash>/`` (identity = score id + installed grid + box
++ model).  The root is the run's horn cache, not the run directory, so a kill/resume *and* a
+fresh-dir replay of the same config and seed re-score without re-solving, and a crossover-only
+change re-scores from the stored field (§3.1).  The cache key covers the design hash, the installed
+mesh sha256, the installed frequency grid, the box and the score id.  A case under an old per-run
+``<run_dir>/speaker/`` root (any run before 2026-12-13) is a miss and re-solves once; nothing is ever
+served from a dir without a current ``score.json``.
 
 GPU lock
 --------
@@ -69,6 +73,7 @@ __all__ = [
     "kappa_sha",
     "speaker_case_dir",
     "speaker_fitness",
+    "speaker_identity",
     "speaker_terms_for",
 ]
 
@@ -265,8 +270,42 @@ def box_for_run(cfg=None) -> str:
     return value
 
 
-def speaker_case_dir(run_dir, design_hash: str) -> Path:
-    return Path(run_dir) / "speaker" / str(design_hash)
+CASE_CACHE_SUBDIR = "speaker_cases"
+
+
+def speaker_identity(box: str, model: str) -> str:
+    """Short digest of every non-design input of a stored case.
+
+    The case root is sharded by this digest so two searches that differ in score definition, grid,
+    box or model can never read each other's files.  It is a *sharding* key only:
+    :func:`_cache_is_current` stays the authority that decides whether a stored case may be served.
+    """
+    from ..system.speaker_solve import installed_grid_id
+
+    payload = {"cache_schema": CACHE_SCHEMA, "score_id": SCORE_ID, "grid_id": installed_grid_id(),
+               "box": str(box), "model": str(model)}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def speaker_case_dir(cache_root, design_hash: str, *, box: str, model: str) -> Path:
+    """``<cache root>/speaker_cases/<identity>/<design_hash>``.
+
+    The root is the run's horn cache (``--cache-dir``), not the run directory, so a *fresh-dir*
+    replay of the same config and seed re-scores from the stored cases instead of re-solving them
+    (S3 replay criterion, see ``S3_REPLAY_ROOT_CAUSE_2026-12-13.md``).  The **last** path component
+    is exactly the design hash: ``smoke_check.py`` derives it from ``case_dir.name``.
+    """
+    return Path(cache_root) / CASE_CACHE_SUBDIR / speaker_identity(box, model) / str(design_hash)
+
+
+def _case_cache_root(run_dir, cache_dir) -> Path:
+    """The shared case root: the run's horn cache when known, else the search's runs root.
+
+    ``cache_dir`` is ``EvalContext.cache_dir`` (the CLI's ``--cache-dir``, default ``<repo>/cache``).
+    A one-off ``evaluate()`` without a context has none; the runs root still gives one shared root
+    per search tree, which keeps a replay on that same tree a cache hit.
+    """
+    return Path(cache_dir) if cache_dir is not None else Path(run_dir).parent
 
 
 def _write_atomic(path: Path, payload: bytes) -> None:
@@ -399,12 +438,16 @@ def _score_stored(case_dir: Path, design_dir: Path) -> "object":
 
 
 def speaker_terms_for(design, cfg, *, run_dir, design_dir, backend, f_value: float,
-                      f_terms: dict, box: str | None = None) -> tuple[float, dict]:
+                      f_terms: dict, box: str | None = None,
+                      cache_dir=None) -> tuple[float, dict]:
     """Whole-speaker fitness for one solved candidate; never raises.
 
     Returns ``(value, terms)``.  ``value`` is ``UNSOLVED_VALUE`` whenever the horn is gated out,
     the installed solve fails, or the score cannot be computed — each with its own
     ``speaker_status``/``speaker_reason`` so a failure is never a silent zero.
+
+    ``cache_dir`` is the run's horn cache root (``EvalContext.cache_dir``); the stored installed
+    case lives there, shared across runs, so a fresh-dir replay hits instead of re-solving.
     """
     terms: dict = {"fitness_id": FITNESS_ID, "speaker_score_id": SCORE_ID,
                    "speaker_kappa": KAPPA, "speaker_kappa_sha": kappa_sha(),
@@ -438,7 +481,8 @@ def speaker_terms_for(design, cfg, *, run_dir, design_dir, backend, f_value: flo
         return UNSOLVED_VALUE, terms
     model = "half" if half else "full"
     terms["speaker_model"] = model
-    case_dir = speaker_case_dir(run_dir, design_hash)
+    case_dir = speaker_case_dir(_case_cache_root(run_dir, cache_dir), design_hash,
+                                box=box_name, model=model)
     terms["speaker_case_dir"] = str(case_dir)
 
     try:

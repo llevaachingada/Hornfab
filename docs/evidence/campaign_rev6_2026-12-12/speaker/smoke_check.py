@@ -62,18 +62,41 @@ def _finite(value) -> bool:
     return isinstance(value, (int, float)) and math.isfinite(float(value))
 
 
+def _case_dirs(run_dir: Path, rows: list[dict]) -> dict[str, Path]:
+    """design hash -> case directory, from the rows themselves (shared case cache, 2026-12-13).
+
+    Rows name their case dir in ``terms.speaker_case_dir``; the cache root is now the run's horn
+    cache, so nothing may be globbed from ``<run_dir>/speaker`` (that is only the pre-2026-12-13
+    layout, kept as a fallback for old artifacts).
+    """
+    found: dict[str, Path] = {}
+    for row in rows:
+        raw = str((row.get("terms") or {}).get("speaker_case_dir") or "")
+        if raw:
+            found.setdefault(Path(raw).name, Path(raw))
+    if not found:
+        found = {p.parent.name: p.parent for p in (run_dir / "speaker").glob("*/case.json")}
+    return found
+
+
 def _snapshot(run_dir: Path, out: Path) -> int:
     rows = _rows(run_dir / "search.ndjson")
     cases = {}
     skipped = []
-    for case_path in sorted((run_dir / "speaker").glob("*/case.json")):
-        record = json.loads(case_path.read_text(encoding="utf-8"))
+    for design_hash, case_dir in sorted(_case_dirs(run_dir, rows).items()):
+        case_path = case_dir / "case.json"
+        try:
+            record = json.loads(case_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            # A candidate killed mid-solve writes fields.partial.npz and no record yet.
+            skipped.append(design_hash)
+            continue
         if record.get("status") != "solved" or not _finite(record.get("seconds")):
             # A candidate killed mid-solve legitimately completes on the resume; it is not
             # solved evidence and must not be part of the untouched-case proof.
-            skipped.append(case_path.parent.name)
+            skipped.append(design_hash)
             continue
-        cases[case_path.parent.name] = {
+        cases[design_hash] = {
             "mtime_ns": case_path.stat().st_mtime_ns,
             "seconds": record.get("seconds"),
         }
@@ -200,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
         pre_cases = snap.get("cases") or {}
         pre_rows = int(snap.get("rows") or 0)
         print(f"resume proof: snapshot has {pre_rows} rows and {len(pre_cases)} case dirs")
-        current = {p.parent.name: p for p in (run_dir / "speaker").glob("*/case.json")}
+        current = {h: d / "case.json" for h, d in _case_dirs(run_dir, rows).items()}
         for design_hash, saved in sorted(pre_cases.items()):
             path = current.get(design_hash)
             if path is None:
