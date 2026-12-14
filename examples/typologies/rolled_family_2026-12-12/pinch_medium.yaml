@@ -1,0 +1,131 @@
+# Gentle ATH/AudioHorn-style H-PINCH pilot MEDIUM (owner 2026-12-12, corrected
+# waist_u semantics: AXIAL station fraction).  Same early placement as mild (waist_u
+# 0.12, onset 0.04, hold 0.08, recovery 0.55), depth 0.20, crest 10 mm, shoulder 35 deg,
+# V outward +2 mm.  REALIZED: H minimum 15.251 mm at z ~ 21.0 mm (sub-source), V 21.01 mm
+# at that z, A/A0 1.113 at the waist, A/A_hull 0.949, source occlusion 4.2 %, shell gap
+# 11.98 mm, H recovery wall angle 0.27 -> 21.65 deg with no drop (no kink).
+# H pinch only; NOT ATH CORE, NOT a JBL gap slot; no loading claim.
+name: pinch_medium
+family: FREEFORM
+brief_file: ../../briefs/home_goal_2026-12-08/home_two_way_80x60_xo900_w500_steady_2026-12-12.yaml
+generator:
+  name: grid
+  rows:
+    type: rolled_family_rect_pinch_v1
+    parent_grid:
+      name: grid
+      rows:
+        type: rolled_family_rect_v2
+        mode: smooth
+      span: quarter
+      n_phi: 65
+      n_s: 128
+      wall_thickness_mm: 3.0
+    parent_knobs:
+      g_width_mm: 470.0
+      g_height_mm: 270.0
+      g_depth_mm: 240.0
+      g_depth_h_ratio: 0.68
+      g_depth_v_ratio: 1.0
+      g_decay: 0.7
+      g_rect_exponent: 12.0
+      g_rect_turn_deg: 65.0
+      g_throat_turn_deg: 25.0
+      g_terminal_h_deg: 270.0
+      g_terminal_v_deg: 270.0
+      g_pucker_h_mm: 0.0
+      g_pucker_v_mm: 0.0
+      g_pucker_start_deg: 170.0
+      g_inward_h_mm: 0.0
+      g_inward_v_mm: 0.0
+      g_axial_h_mm: 0.0
+      g_axial_v_mm: 0.0
+      g_relief_start_s: 0.5
+      g_relief_peak_s: 0.8
+      g_relief_end_s: 0.96
+    parent_id: rect_v2_470x270_return270
+    source_end_mm: 6.0
+  seed_policy: explicit
+  span: quarter
+  n_phi: 65
+  n_s: 128
+  wall_thickness_mm: 3.0
+seed_params:
+  g_dt5_crest_growth: 0.0
+  g_dt5_crest_radius_mm: 10.0
+  g_dt5_depth_frac: 0.2
+  g_dt5_diagonal_mm: 0.0
+  g_dt5_hold_u: 0.08
+  g_dt5_onset_frac: 0.04
+  g_dt5_recovery_frac: 0.55
+  g_dt5_shoulder_deg: 35.0
+  g_dt5_v_relief_mm: 2.0
+  g_dt5_waist_u: 0.12
+bounds:
+  g_dt5_crest_growth:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_dt5_crest_radius_mm:
+    lo: 10.0
+    hi: 10.0
+    search: false
+  g_dt5_depth_frac:
+    lo: 0.2
+    hi: 0.2
+    search: false
+  g_dt5_diagonal_mm:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_dt5_hold_u:
+    lo: 0.08
+    hi: 0.08
+    search: false
+  g_dt5_onset_frac:
+    lo: 0.04
+    hi: 0.04
+    search: false
+  g_dt5_recovery_frac:
+    lo: 0.55
+    hi: 0.55
+    search: false
+  g_dt5_shoulder_deg:
+    lo: 35.0
+    hi: 35.0
+    search: false
+  g_dt5_v_relief_mm:
+    lo: 2.0
+    hi: 2.0
+    search: false
+  g_dt5_waist_u:
+    lo: 0.12
+    hi: 0.12
+    search: false
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 6000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.15
+  seed: 1234
+  budget: 1
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: flat
+description: 'pinch_medium: gentle ATH/AudioHorn-style H pinch just after the source over the 470 x 270 rolled v2 parent on the 80 H x 60 V / 900 Hz home brief; seed pilot, screen only, no loading claim'

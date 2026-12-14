@@ -1,0 +1,79 @@
+# V5d throat-pinch PARENT CONTROL, 2026-12-12 seed pilot.
+# EMPTY knobs: the adapter returns the registered rolled_family_rect_v2 parent inner
+# and outer grids bit-for-bit, with the parent's stations/turns.  This is the matched
+# control for the gentle H-pinch arms, not a CMA arm (zero free dimensions by design;
+# use shape_check/direct evaluation).  No loading claim.
+name: pinch_neutral
+family: FREEFORM
+brief_file: ../../briefs/home_goal_2026-12-08/home_two_way_80x60_xo900_w500_steady_2026-12-12.yaml
+generator:
+  name: grid
+  rows:
+    type: rolled_family_rect_pinch_v1
+    parent_grid:
+      name: grid
+      rows:
+        type: rolled_family_rect_v2
+        mode: smooth
+      span: quarter
+      n_phi: 65
+      n_s: 128
+      wall_thickness_mm: 3.0
+    parent_knobs:
+      g_width_mm: 470.0
+      g_height_mm: 270.0
+      g_depth_mm: 240.0
+      g_depth_h_ratio: 0.68
+      g_depth_v_ratio: 1.0
+      g_decay: 0.7
+      g_rect_exponent: 12.0
+      g_rect_turn_deg: 65.0
+      g_throat_turn_deg: 25.0
+      g_terminal_h_deg: 270.0
+      g_terminal_v_deg: 270.0
+      g_pucker_h_mm: 0.0
+      g_pucker_v_mm: 0.0
+      g_pucker_start_deg: 170.0
+      g_inward_h_mm: 0.0
+      g_inward_v_mm: 0.0
+      g_axial_h_mm: 0.0
+      g_axial_v_mm: 0.0
+      g_relief_start_s: 0.5
+      g_relief_peak_s: 0.8
+      g_relief_end_s: 0.96
+    parent_id: rect_v2_470x270_return270
+    source_end_mm: 6.0
+  seed_policy: explicit
+  span: quarter
+  n_phi: 65
+  n_s: 128
+  wall_thickness_mm: 3.0
+seed_params: {}
+bounds: {}
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 6000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.15
+  seed: 1234
+  budget: 1
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: flat
+description: 'pinch_neutral: ATH/AudioHorn-style gentle H pinch over the 470 x 270 rolled v2 parent on the 80 H x 60 V / 900 Hz home brief; seed pilot, screen only, no loading claim'

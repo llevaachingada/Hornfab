@@ -144,3 +144,53 @@ Crowe V2A:
 
 ## Signed body sculpting (2026-12-10; provisional, not a family law)
 - [KH-045 (unreviewed)](../claims/KH-045_signed_body_sculpt_screen_tradeoff.md) and [five-parent evidence](../../evidence/fold_study_2026-12-10/README.md): 100 screen solves; A/B unbeaten on W1. Finish V out3 improves W1 worst RMS 3.39 -> 2.82 deg at in-window means; not verified. Inward loading/outward angular-consistency trade is a scoped paired observation, not proof of CWS or internal modes. Historical 118fae69 non-poolable cohort. [Source-use and next protocol](../../evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md). No new bounds, generator, or GPU authorization.
+
+## FAV008 roll v4 (2026-12-12, provisional construction lane)
+
+`fav008_roll_v4` / `_fav008_roll_v4.py` is a new schema and a kernel **copy** of the frozen v1
+roll/body law (`_fav008_roll_v1.py`, `fav008_roll_v2_family.py` and `fav008_roll_v3_family.py` are
+untouched; their recipes and digests stay valid). It exposes the v2 frozen construction constants as
+bounded controls and keeps the eight v2 knobs in their v2 boxes:
+
+| Knob | Range | Neutral | Meaning |
+|---|---|---|---|
+| `g_rho_h_mm` | 25-80 | 50 | H return radius |
+| `g_rho_v_mm` | 12-28 | 17.9027966981 | V return radius (v2 knob) |
+| `g_join_h_mm` | 165-215 | 174.0236923534 | H join depth (v2 knob) |
+| `g_join_v_mm` | 245-282 | 273.4308379914 | V join depth (v2 knob) |
+| `g_join_d_mm` | 230-270 | 266.3041920265 | diagonal join depth (v2 knob) |
+| `g_rect_exponent` | 2-10 | 4.5 | superellipse (rectangularity) exponent |
+| `g_wrap_h_deg` | 180-240 | 200 | H terminal roll angle |
+| `g_wrap_v_deg` | 180-240 | 200 | V terminal roll angle |
+| `g_h_angle_deg` | 50-70 | 60 | H wall angle |
+| `g_v_angle_deg` | 40-60 | 48.4256087806 | V wall angle (v2 knob) |
+| `g_h_entry_frac` / `g_h_exit_frac` | .15-.62 / .18-.62 | .4789744031 / .5062656132 | H slope ramps (v2 knobs) |
+| `g_v_entry_frac` / `g_v_exit_frac` | .18-.55 / .18-.55 | .5316505187 / .30 | V slope ramps |
+| `g_mouth_w_mm` / `g_mouth_h_mm` | 450-510 / 330-450 | 500 / 390 | mouth semi-axes are half these |
+
+At the neutral defaults (the stored `roll_v2_500x390_80x60` best for the eight shared knobs) the
+sampled inner and outer surfaces are `assert_array_equal` to `fav008_roll_v2`;
+`tests/test_fav008_roll_v4.py` is the regression guard.
+
+- **Hard width admission:** the measured outer envelope `2*max x` of inner+outer must be
+  `<= 500.0 mm`; the adapter raises `GeneratorError` above it. The `g_mouth_w_mm` upper bound (510)
+  sits deliberately above the admission so the refusal is a measured geometric refusal, not a box
+  refusal. Height and depth remain soft trade-offs: no hard height/depth cap is applied.
+- **Policy note:** this width ceiling is an explicit owner-directed construction constraint for the
+  v4 lane, not the brief's soft product-size policy. Do not import it into another family and do not
+  treat it as a general product-box refusal.
+- **Joint laws (unchanged from v1):** the terminal angle must exceed the post-stretch roll-on
+  angle (`_fav008_roll_v4.py:17-19`); the signed return must keep a positive radial advance
+  (`:28-29`); the body slope must stay positive (`:40`); every core radius must stay positive
+  (`:62`); the sampled surface must pass `_check_surface` and the shell offset cell checks
+  (`fav008_roll_v4_family.py:57-62`). The new hard law is the measured width admission
+  (`fav008_roll_v4_family.py:63-66`).
+- **Neutral seed:** [fav008_roll_v4_neutral.yaml](../../../examples/typologies/rolled_family_2026-12-12/fav008_roll_v4_neutral.yaml).
+- **Rect-sweep evidence (2026-12-12):** [six one-knob configs + neutral, actual epw-6 meshes and views](../../evidence/fav008_roll_v4_rect_sweep_2026-12-12/README.md).
+  No axis-local forward beak; the strong plan sweep is inherited from `g_join_h/v/d`; the
+  exponent deepens the diagonal ridge but leaves the terminal axial profile unchanged; a
+  mouth-local azimuthal lip axial offset remains the missing degree of freedom.
+- **Provisional:** the new ranges are a phase-1 construction envelope bracketing the frozen v2
+  values, not a measured optimum; the one-constant-angle rule and the frozen contracts are
+  unchanged. This entry authorizes no search, mesh campaign or GPU work and claims no acoustic
+  improvement.

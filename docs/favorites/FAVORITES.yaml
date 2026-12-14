@@ -380,3 +380,76 @@ favorites:
     g_tmax: 0.92998
     g_width_mm: 370.562972
   status: active
+- id: FAV-012
+  added: '2026-12-12'
+  added_by: owner (GUI star)
+  title: rect_v2_470x270_return240 (2a01ac015629)
+  owner_note: Looks cool needs more work for sure
+  design_hash: 2a01ac015629
+  family: FREEFORM
+  generator: grid / rows.type rolled_family_rect_v2
+  config: examples/typologies/rolled_family_2026-12-12/rect_v2_470x270_return240.yaml
+  brief: examples/briefs/home_goal_2026-12-08/home_two_way_80x60_xo900_w500_steady_2026-12-12.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261212T172559Z-screen-bc681d
+      eval_no: 0
+      J: 96.44380045950963
+  gui: http://127.0.0.1:8765/#/run/20261212T172559Z-screen-bc681d
+  knobs:
+    g_axial_h_mm: 0.0
+    g_axial_v_mm: 0.0
+    g_decay: 0.7
+    g_depth_h_ratio: 0.68
+    g_depth_mm: 240.0
+    g_depth_v_ratio: 1.0
+    g_height_mm: 270.0
+    g_inward_h_mm: 0.0
+    g_inward_v_mm: 0.0
+    g_pucker_h_mm: 0.0
+    g_pucker_start_deg: 170.0
+    g_pucker_v_mm: 0.0
+    g_rect_exponent: 12.0
+    g_rect_turn_deg: 65.0
+    g_relief_end_s: 0.96
+    g_relief_peak_s: 0.8
+    g_relief_start_s: 0.5
+    g_terminal_h_deg: 240.0
+    g_terminal_v_deg: 270.0
+    g_throat_turn_deg: 25.0
+    g_width_mm: 470.0
+  status: active
+- id: FAV-013
+  added: '2026-12-14'
+  added_by: owner (GUI star)
+  title: hyb_ba_fit_best_hf16k (e914a2d42736)
+  owner_note: we gotta work on the high frequency directivity here We gotta work on the high frequency directivity
+    here
+  design_hash: e914a2d42736
+  family: FREEFORM
+  generator: grid / rows.type sculpted_rosse_dir_v2p
+  config: examples\typologies\home_hf16k_2026-12-14\hyb_ba_fit_best_hf16k.yaml
+  brief: examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_hf16k_diag_2026-12-14.yaml
+  objective: v11
+  runs:
+    verify:
+      run_dir: runs/20261214T164111Z-verify-a058b7
+      eval_no: 0
+      J: 0.5855556802804832
+  gui: http://127.0.0.1:8765/#/run/20261214T164111Z-verify-a058b7
+  knobs:
+    g_angle_d_deg: 23.196195
+    g_angle_h_deg: 36.930122
+    g_angle_v_deg: 25.133288
+    g_apex_radius: 0.430418
+    g_apex_radius_v: 0.311901
+    g_apex_shift: 0.785852
+    g_apex_shift_v: 0.795953
+    g_exponent: 4.825794
+    g_height_mm: 311.275407
+    g_k: 3.111887
+    g_q: 2.272981
+    g_tmax: 0.977033
+    g_width_mm: 465.843525
+  status: active

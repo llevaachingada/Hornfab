@@ -1,0 +1,88 @@
+name: roll_v2_80x60_cma32
+family: FREEFORM
+brief_file: ../../briefs/home_goal_2026-12-08/home_two_way_80x60_xo900_w500_steady_2026-12-12.yaml
+description: 'Targeted CMA on the proven fav008_roll_v2 roll parent (J 3.593 under
+  the 80 H x 60 V / 900 Hz brief). Free: V flare/turn and join knobs to flatten the
+  2.0/2.27/3.76 kHz V dips and lift H8 from 74.8; H entry/exit and depth join allowed
+  to co-adapt. Narrow box around the 2026-12-09 best, sigma0 0.12, 32 valid evals,
+  epw 12. Seed-only baseline reproduced under the current brief.'
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  n_phi: 73
+  n_s: 257
+  wall_thickness_mm: 3.0
+  size_policy: report_only
+  rows:
+    type: fav008_roll_v2
+seed_params:
+  g_rho_v_mm: 17.9027966981
+  g_join_h_mm: 174.0236923534
+  g_join_v_mm: 273.4308379914
+  g_join_d_mm: 266.3041920265
+  g_h_entry_frac: 0.4789744031
+  g_h_exit_frac: 0.5062656132
+  g_v_angle_deg: 48.4256087806
+  g_v_entry_frac: 0.5316505187
+bounds:
+  g_rho_v_mm:
+    lo: 14.0
+    hi: 22.0
+    search: true
+  g_join_h_mm:
+    lo: 168.0
+    hi: 182.0
+    search: true
+  g_join_v_mm:
+    lo: 264.0
+    hi: 282.0
+    search: true
+  g_join_d_mm:
+    lo: 258.0
+    hi: 269.0
+    search: true
+  g_h_entry_frac:
+    lo: 0.44
+    hi: 0.52
+    search: true
+  g_h_exit_frac:
+    lo: 0.47
+    hi: 0.55
+    search: true
+  g_v_angle_deg:
+    lo: 44.0
+    hi: 53.0
+    search: true
+  g_v_entry_frac:
+    lo: 0.49
+    hi: 0.55
+    search: true
+mesh:
+  epw: 12.0
+  quadrants: '1'
+  dof_cap_screen: 30000
+  dof_cap_verify: 60000
+  dof_cap_final: 60000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.12
+  seed: 2026121212
+  budget: 32
+  popsize: 8
+  tolfun: 0.0
+  infeasible_penalty: flat
+  budget_counts: valid
+  max_attempts: 96

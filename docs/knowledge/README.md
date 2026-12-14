@@ -45,6 +45,15 @@ not evidence and not an authorization.
 | MEH / multiple-entry | [Family card](typologies/meh.md) |
 | Derived morphs / rolled and experimental forms | [Family card](typologies/experimental_morphs.md) |
 | Directional sculpt, RX-style free-standing (HF throat sculpts) | [Family card](typologies/directional_sculpt_rx.md) |
+| Sculpted R-OSSE (v2p and add-ons), FAV-008, Crowe-inspired | [Family card](typologies/sculpted_rosse_crowe.md) |
+| favL / `osse_rollback` | [Family card](typologies/favl_canonical.md) |
+| Rolled rectangle and section | [Family card](typologies/rolled.md) |
+| CD backbone hybrids | [Family card](typologies/cd_backbone.md) |
+| Rim beak | [Family card](typologies/rim_beak.md) |
+| Klangfilm-Lamé | [Family card](typologies/klangfilm_lame.md) |
+| Throat sculpting | [Family card](typologies/throat_sculpt.md) |
+
+**Not sure which card, or adding/changing a type? Start at [FAMILY_MAP.md](FAMILY_MAP.md):** every type in the code, its card, its source and the steps to follow.
 
 Hybrid and new-law **construction contracts** (draft, 2026-11-18): [contracts/](contracts/README.md).
 

@@ -1,0 +1,143 @@
+# Owner decision D1 (2026-12-14). Evidence: docs/evidence/acoustic_audit_senior_review_2026-12-14/
+name: crowex_hf12k7_7432
+family: FREEFORM
+brief_file: ../../briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_hf12k7_2026-12-14.yaml
+description: HF-aware Crowe-X search from 7432736f593c (wobble 2.41 deg to 8 kHz, best stored 8-12.7 kHz
+  hold). Three parent knobs sat on the old bounds (g_sf_amt, g_sf_ab, g_wrap_deg); those bounds are widened
+  and g_k is freed for throat loading.
+generator:
+  name: grid
+  rows:
+    type: osse_rollback
+  n_phi: 49
+  n_s: 96
+  wall_thickness_mm: 3.0
+  seed_policy: explicit
+  span: quarter
+seed_params:
+  g_L_mm: 210.8600378841
+  g_a_h_deg: 38.0336424791
+  g_a_v_deg: 27.6439542703
+  g_k: 1.0
+  g_n: 2.9175221833
+  g_q: 0.996
+  g_r_lip_mm: 20.3901381825
+  g_s: 0.3548030707
+  g_sf_ab: 0.7095067976
+  g_sf_amt: 0.1504137657
+  g_sf_m: 4.0
+  g_sf_n1: 1.8
+  g_sf_n2: 7.0
+  g_sf_start: 0.25
+  g_wrap_deg: 157.1211036944
+bounds:
+  g_L_mm:
+    lo: 185
+    hi: 250
+  g_a_h_deg:
+    lo: 34
+    hi: 44
+  g_a_v_deg:
+    lo: 22
+    hi: 30
+  g_k:
+    lo: 0.9
+    hi: 1.3
+  g_n:
+    lo: 2.2
+    hi: 3.6
+  g_q:
+    lo: 0.996
+    hi: 0.996
+    search: false
+  g_r_lip_mm:
+    lo: 12
+    hi: 30
+  g_s:
+    lo: 0.22
+    hi: 0.46
+  g_sf_ab:
+    lo: 0.6
+    hi: 0.9
+  g_sf_amt:
+    lo: 0.0
+    hi: 0.3
+  g_sf_m:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  g_sf_n1:
+    lo: 1.8
+    hi: 1.8
+    search: false
+  g_sf_n2:
+    lo: 7.0
+    hi: 7.0
+    search: false
+  g_sf_start:
+    lo: 0.25
+    hi: 0.25
+    search: false
+  g_wrap_deg:
+    lo: 120
+    hi: 180
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  screen_grid:
+    freqs_hz:
+    - 250.0
+    - 315.0
+    - 400.0
+    - 500.0
+    - 642.79
+    - 826.37
+    - 900.0
+    - 1065.04
+    - 1200.0
+    - 1370.0
+    - 1550.0
+    - 1763.0
+    - 2000.0
+    - 2269.0
+    - 2573.0
+    - 2919.0
+    - 3311.0
+    - 3756.0
+    - 4260.0
+    - 4832.0
+    - 5500.0
+    - 6218.0
+    - 7000.0
+    - 8000.0
+    - 8979.7
+    - 10079.37
+    - 11313.71
+    - 12699.21
+search:
+  algorithm: cma
+  popsize: null
+  budget: 60
+  budget_counts: valid
+  max_attempts: 180
+  sigma0: 0.08
+  seed: 121471
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_12k7_v1

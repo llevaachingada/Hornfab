@@ -1,0 +1,84 @@
+name: roll_v3_500x390_80x60
+family: FREEFORM
+brief_file: ../../briefs/home_goal_2026-12-08/home_two_way_80x60_xo900_w500_steady_2026-12-12.yaml
+description: fav008_roll_v3 size5 seed re-scored on the 80 H x 60 V / 900 Hz 500 mm
+  steady brief at epw 12. Best knobs from run 20261203T072517Z-screen-f1d4f4; measured
+  H8 75.8 / V8 60.8. Seed-only, no tuning.
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  n_phi: 73
+  n_s: 257
+  wall_thickness_mm: 3.0
+  size_policy: report_only
+  rows:
+    type: fav008_roll_v3
+seed_params:
+  g_rho_v_mm: 13.2034293822
+  g_join_h_mm: 173.0386090048
+  g_join_v_mm: 264.7017914912
+  g_join_d_mm: 262.2289516702
+  g_h_entry_frac: 0.5129884072
+  g_h_exit_frac: 0.4966890179
+  g_v_angle_deg: 49.4879860201
+  g_v_entry_frac: 0.4643300846
+bounds:
+  g_rho_v_mm:
+    lo: 13.2034293822
+    hi: 13.2034293822
+    search: false
+  g_join_h_mm:
+    lo: 173.0386090048
+    hi: 173.0386090048
+    search: false
+  g_join_v_mm:
+    lo: 264.7017914912
+    hi: 264.7017914912
+    search: false
+  g_join_d_mm:
+    lo: 262.2289516702
+    hi: 262.2289516702
+    search: false
+  g_h_entry_frac:
+    lo: 0.5129884072
+    hi: 0.5129884072
+    search: false
+  g_h_exit_frac:
+    lo: 0.4966890179
+    hi: 0.4966890179
+    search: false
+  g_v_angle_deg:
+    lo: 49.4879860201
+    hi: 49.4879860201
+    search: false
+  g_v_entry_frac:
+    lo: 0.4643300846
+    hi: 0.4643300846
+    search: false
+mesh:
+  epw: 12.0
+  quadrants: '1'
+  dof_cap_screen: 30000
+  dof_cap_verify: 60000
+  dof_cap_final: 60000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+search:
+  algorithm: cma
+  sigma0: 0.15
+  seed: 1234
+  budget: 1
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: flat
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
