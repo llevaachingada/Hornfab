@@ -126,6 +126,21 @@ Writer order: A0 first (orchestrator). Then A-1 does A2 → A1 → A9, and A-2 d
 A2's interface `hf_report.compute(legacy_resp, hf_resp, profile)` is fixed now, so A3 codes
 against it in parallel. Integration order inside the worktree: A2 before A3.
 
+**Status 2026-12-13 (measured, A10 closed out).** A0-A7 executed; A8 and A7.7 still open.
+- **A7 done:** `EPW_A = 6`, `EPW_B = 6`; O1 keeps 73 angles, O2 requires 4096 balloon points;
+  6D dense audit gives material HF failures on M1/M2/M4 (H rms 27.97/30.73/22.75 deg, H collapse),
+  so the 8 pts/oct rule stays **provisional** (no 6 pts/oct comparator). Spend 0.972 GPU-h.
+- **A10 executed, stopped at 15/19 audit designs on the owner's instruction:**
+  finalist `e914a2d42736` and **21/21** priority-cohort designs are material HF failures;
+  Gate G-B failure rate 100 %, Spearman(`F_hf`, `fit_w1_v1`) 0.119 (n = 19) and the top 3 by
+  `F_hf` rank 6th/12th/16th by low-band fit → **`F_hf` is not a discriminator; HF stays a
+  pass/fail build gate.** 15/15 ext-vs-audit verdict agreement, median Δrms −0.06 deg H.
+  Spend 2.56 GPU-h (+3.5 min over cap, explained), peak 4042 MiB, 0 spill.
+  Evidence: [A10_STATUS](../evidence/hf_speed_2026-12-11/laneA/A10_STATUS.md).
+- **Gate R not run** (rough full-band did not fit the window) → `rough_full_v1` not earned.
+- **A11 open:** owner report + renders; four audit designs remain
+  (`A10/cohort_audit_remaining.json`, ~35 min). A8/6X still blocked on a quiet machine.
+
 **Gate R (restated from HF18K §13.2, unchanged):** on ≥ 20 cohort designs,
 Spearman(rough `F_hf`, resolved `F_hf`) ≥ 0.85; ≥ 4 of the resolved top 5 inside the rough
 top 10; recall of material HF failures 100 % on known collapses and ≥ 90 % overall; median

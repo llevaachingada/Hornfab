@@ -2726,3 +2726,18 @@ W400-J vs W500-F successor identity (do not edit J configs into F in place); V2A
 full-mesh preflight for v2p_broad and crowe_x_expanded; ATH legacy cohort; stale runs/.gpu.lock
 pid 39788 (not live, not removed); tracked-vs-scratch W400 brief path. No successor queue YAML was
 created (P3-only would duplicate the staged F campaign; W400-J/W500-F would mix identities).
+
+## 2026-12-12  task-05  runtime cuda_oom: beat_cuda CUDA out of memory
+What happened: RuntimeError('Out of GPU memory trying to allocate 298.023 MiB\nEffective GPU memory usage: 100.00% (7.996 GiB/7.996 GiB)\nMemory pool usage: 7.203 GiB (7.500 GiB reserved)\n') on C:\Users\hunte\Hrns\hornlab-search\.claude\worktrees\hf-research\research_runs\hf_speed_2026-12-11\laneA\A7\6m\bandA_epw6\04d3561b8b20\bands\A\mesh.msh (n_triangles=12202, n_dof=None, quadrants=1)
+What it means: the dof cap in TOOLCHAIN.md / the YAML is wrong for this GPU state (or a stale Julia host held VRAM; run solve.worker.clear_stale_hosts and re-test from a clean state before changing the cap, AGENTS.md hygiene rule 7).
+(Appended automatically by hornlab_search.solve.base.note_failure_for_senior.)
+
+## 2026-12-12  task-05  runtime cuda_oom: beat_cuda CUDA out of memory
+What happened: RuntimeError('Out of GPU memory trying to allocate 454.806 MiB\nEffective GPU memory usage: 100.00% (7.996 GiB/7.996 GiB)\nMemory pool usage: 7.053 GiB (7.500 GiB reserved)\n') on C:\Users\hunte\Hrns\hornlab-search\.claude\worktrees\hf-research\research_runs\hf_speed_2026-12-11\laneA\A7\6m\bandA_epw8\04d3561b8b20\bands\A\mesh.msh (n_triangles=21446, n_dof=None, quadrants=1)
+What it means: the dof cap in TOOLCHAIN.md / the YAML is wrong for this GPU state (or a stale Julia host held VRAM; run solve.worker.clear_stale_hosts and re-test from a clean state before changing the cap, AGENTS.md hygiene rule 7).
+(Appended automatically by hornlab_search.solve.base.note_failure_for_senior.)
+
+## 2026-12-12  task-05  runtime cuda_oom: beat_cuda CUDA out of memory
+What happened: RuntimeError('Out of GPU memory trying to allocate 2.106 GiB\nEffective GPU memory usage: 100.00% (7.996 GiB/7.996 GiB)\nMemory pool usage: 6.416 GiB (8.531 GiB reserved)\n') on C:\Users\hunte\Hrns\hornlab-search\.claude\worktrees\hf-research\research_runs\hf_speed_2026-12-11\laneA\A7\6m\bandA_epw10\04d3561b8b20\bands\A\mesh.msh (n_triangles=33382, n_dof=None, quadrants=1)
+What it means: the dof cap in TOOLCHAIN.md / the YAML is wrong for this GPU state (or a stale Julia host held VRAM; run solve.worker.clear_stale_hosts and re-test from a clean state before changing the cap, AGENTS.md hygiene rule 7).
+(Appended automatically by hornlab_search.solve.base.note_failure_for_senior.)

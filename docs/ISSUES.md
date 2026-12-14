@@ -1,5 +1,18 @@
 # ISSUES
 
+## 2026-12-13 - HF speed A10 done: all 21 designs fail above 8 kHz
+
+- DONE (A10): HF_CHECK-gated window, 18:52-21:24 ET. Finalist `e914a2d42736` material failure (H collapse, 27.18 deg H / 9.57 deg V); 21/21 priority cohort material failures; dense audit 15/15 failures, 15/15 agreement with ext. Gate G-B: 100 % failure, Spearman(`F_hf`, `fit_w1_v1`) 0.119 -> `F_hf` is not a usable ranker, HF stays a pass/fail gate. Evidence: `docs/evidence/hf_speed_2026-12-11/laneA/A10_STATUS.md`.
+- DONE (A7 tail): 6D dense audit combined (M1/M2/M4 material HF failures, H collapse; 8 pts/oct vs 6 pts/oct comparison NOT assessable). `hf_band_audit.py` cuda_fused propagation + mixed-cohort refusal fixed and tested.
+- OPEN (A10 tail, ~35 min): 4 unaudited designs (`NEW-03`, `NEW-07`, `NEW-10`, CB-extra `cd7f1fa3199c`) via `A10/cohort_audit_remaining.json`; does not change any verdict (all are ext failures).
+- OPEN (A8 / 6X): bempp cross-solve, Gate G-V incomplete; quiet machine, >=16 GiB free, not during a GPU job.
+- OPEN (A7.7): quadrature bench, Gate G-S not evaluated; OPEN (Gate R / rough full-band): `rough_full_v1` not earned.
+- OPEN (A11): one-page owner report (`REPORT.md`, G-B/G-S/6X verdicts, what to adopt) and renders of the top 5.
+- OPEN (owner decision O-2/O-3): HF fitness rule / `home_w1_hf_v1` sanction; the A10 result argues against an HF ranking term until the metric is re-checked.
+- OPEN (provisional): `EPW_REF 8`, the 8 pts/oct rule, and every reading above ~11.6 kHz (ideal source).
+- OPEN (queue owner): `rev6_queue1c` is stopped with 15 pending items; GPU is free and clean, relaunch recipe in `A10_STATUS.md`. No PAUSE file exists.
+- OPEN (provenance): the uniform H collapse across all 21 independent geometries is more consistent with a systematic band/metric property than 21 separate design flaws; needs an independent acoustic/verifier read before "HF fail" is treated as a shape verdict.
+
 ## 2026-12-11 - A6 cohort + E0 complete
 
 - DONE (A6): cohort.json (30 designs: 4 C-M + 26 C-B) and four E0 ladders; rule E0 not fired; M4 quarter accepted at EPW 6; M4 band B geometry-refused at EPW 7 (recorded).

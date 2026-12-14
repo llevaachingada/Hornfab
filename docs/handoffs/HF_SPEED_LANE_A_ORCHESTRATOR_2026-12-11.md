@@ -7,6 +7,14 @@
 ("HF18K"). You execute; you do not redesign. A real gap → `NOTES_FOR_SENIOR.md` (canonical
 checkout, append-only) and stop that line.
 
+**Status 2026-12-13: A10 is executed and closed out.** The gated window ran 18:52-21:24 ET:
+finalist + 21-design priority cohort (all material HF failures) + 15/19 dense audit designs,
+stopped at a design boundary on the owner's instruction. Receipt, Gate G-B numbers, the exact
+resume commands and the GPU/queue handoff are in
+[A10_STATUS](../evidence/hf_speed_2026-12-11/laneA/A10_STATUS.md); A7 closeout in
+[A7_STATUS](../evidence/hf_speed_2026-12-11/laneA/A7_STATUS.md). What remains of this runbook:
+A8/6X (quiet machine), A7.7 bench, Gate R/rough full-band, the four audit designs, and A11.
+
 ## 0. Session setup (every session, PowerShell)
 
 ```powershell
