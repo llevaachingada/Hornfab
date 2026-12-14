@@ -49,6 +49,8 @@ from typing import Any
 import numpy as np
 import pytest
 
+from conftest import requires_local_path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from hornlab_search.compare.hornfab_side import (  # noqa: E402
@@ -1016,6 +1018,7 @@ def test_the_frozen_grid_and_identity_checks_still_apply() -> None:
              token="CALIBRATION_OUT_OF_BAND")
 
 
+@requires_local_path("system_runs/system/calibrations")
 def test_legacy_stored_calibration_identities_are_unchanged() -> None:
     """Every stored record still reconstructs and hashes exactly as before the terminal path."""
     from hornlab_search.system import calibration as cal_mod
