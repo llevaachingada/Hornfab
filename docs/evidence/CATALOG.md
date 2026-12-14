@@ -81,6 +81,8 @@ Companion catalogs: [research by topic](../research/README.md) ·
 ## System, mounting, measurement and MEH
 
 - [docs/evidence/horn_over_cabinet_2026-11-22/](horn_over_cabinet_2026-11-22) — 2026-11-22 — One pose resolved, legal and CPU-solved at three placements; one pose refused for penetration; not calibrated.
+- [docs/evidence/freestanding_placement_2026-12-14/](freestanding_placement_2026-12-14) — 2026-12-14 — Owner freestanding-placement correction replayed on the stored Nov22 horn mesh: above/overhang/cone-overlap poses exact-clear (cone shadow diagnostic only), P2 frame penetration refused; sweep/support UNPROVEN, no solve.
+- [docs/evidence/freestanding_archive_pilot_2026-12-14/](freestanding_archive_pilot_2026-12-14) — 2026-12-14 — Reproducible freestanding archive pilot after P0 stage-packet verification (verified woofer frame in inspector, policy digest reconstruction): 2 evidence / 1 duplicate / 1 refused, 108 pairs, 9 unique assemblies, permutation-identical; fixture counts only, no acoustic claim.
 - [docs/evidence/system_evidence_2026-11-19/](system_evidence_2026-11-19) — 2026-11-19 — CPU BL cases run; wrong-port attempt retained; all single-mesh; 10 m vs 2 m max 1.38 dB.
 - [docs/evidence/anchor_st260_2026-11-18/](anchor_st260_2026-11-18) — 2026-11-18 — Config corrected to STL refit; no admissible measured build; ST260 not solved.
 - [docs/evidence/meh_2026-11-01/](meh_2026-11-01) — 2026-11-01 — Two winners: T2 screen/verify J 9.530/11.894; T1 13.228/14.512; mesh-limited top band.
@@ -142,6 +144,7 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 ## Typologies and geometry authority
 
+- [fav008_roll_v4 rect sweep](fav008_roll_v4_rect_sweep_2026-12-12/README.md) — 2026-12-12 — **GEOMETRY ONLY**: neutral + six one-knob v4 configs on actual epw-6 solver meshes; all actual widths ≤ 500 mm; no axis-local forward beak, the strong plan sweep is inherited from the join depths, the exponent deepens the diagonal ridge but leaves the terminal axial profile unchanged; a mouth-local azimuthal lip axial offset is the missing DOF. No acoustic claim.
 - [docs/evidence/wp43_b2_authority/](wp43_b2_authority) — 2026-11-18 — Only V terminal width passes (32.32 deg V) but costs +2.30 J; four others inert below 3 deg.
 - [docs/evidence/wp42_u3_biradial/](wp42_u3_biradial) — 2026-11-18 — PASS: max band delta 0.997 deg against the 1 deg bound; bandwidth check true.
 - [docs/evidence/SOLANA_WG_2026-11-01.md](SOLANA_WG_2026-11-01.md) — 2026-11-01 — Screen seed solves J 41.906 at 4,284 dofs; CD-only, qualitative guide comparison.

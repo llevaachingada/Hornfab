@@ -1,0 +1,132 @@
+{
+  "horn_mesh": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\system\\ref_case\\horn_full\\lecleach_rollback_1in_v6_9e02db06ecc3\\mesh.msh",
+  "cabinet_mm": [
+    320.0,
+    500.0,
+    360.0
+  ],
+  "driver": {
+    "frame_od_mm": 315.2,
+    "frame_depth_mm": 140.6,
+    "center_y_mm": 98.0,
+    "moving_diameter_proxy_mm": 260.5
+  },
+  "c_req_mm": 3.0,
+  "method": "exact_triangle_box_v2 + exact_triangle_prism_v1 (frame)",
+  "poses": [
+    {
+      "pose": "01_above_top_P1",
+      "png": "01_above_top_P1.png",
+      "translation_mm": [
+        0.0,
+        369.673,
+        0.0
+      ],
+      "cabinet_clearance_mm": 50.0,
+      "cabinet_intersecting": false,
+      "cabinet_exact": false,
+      "frame_clearance_mm": 50.0,
+      "frame_intersecting": false,
+      "frame_exact": false,
+      "cone_shadow": {
+        "overlap_area_mm2": 0.0,
+        "overlap_fraction": 0.0,
+        "cone_area_mm2": 53297.31571769169,
+        "radius_mode": "moving_diameter_area_equivalent_proxy",
+        "step_mm": 1.0,
+        "method": "scanline_union_projected_material_v1"
+      },
+      "min_z_mm_material_inside_cone_disc": null,
+      "verdict": "CLEAR",
+      "qualified_verdict": "CLEAR_CABINET_FRAME_ONLY__SWEEP_SUPPORT_UNPROVEN",
+      "note": "cone sweep (surround height + declared xmech) undeclared for 12PR300 in catalog geometry: sweep status UNPROVEN; cabinet and frame clearances above are exact"
+    },
+    {
+      "pose": "02_overhang_front_P2b",
+      "png": "02_overhang_front_P2b.png",
+      "translation_mm": [
+        0.0,
+        268.674,
+        13.0
+      ],
+      "cabinet_clearance_mm": 10.440261328095106,
+      "cabinet_intersecting": false,
+      "cabinet_exact": true,
+      "frame_clearance_mm": 9.999999999999996,
+      "frame_intersecting": false,
+      "frame_exact": true,
+      "cone_shadow": {
+        "overlap_area_mm2": 9361.166462401186,
+        "overlap_fraction": 0.1756404865112899,
+        "cone_area_mm2": 53297.31571769169,
+        "radius_mode": "moving_diameter_area_equivalent_proxy",
+        "step_mm": 1.0,
+        "method": "scanline_union_projected_material_v1",
+        "is_collision": false,
+        "note": "front-projection overlap is an acoustic diagnostic, not a mechanical collision"
+      },
+      "min_z_mm_material_inside_cone_disc": 101.62901437608944,
+      "verdict": "CLEAR",
+      "qualified_verdict": "CLEAR_CABINET_FRAME_ONLY__SWEEP_SUPPORT_UNPROVEN",
+      "note": "cone sweep (surround height + declared xmech) undeclared for 12PR300 in catalog geometry: sweep status UNPROVEN; cabinet and frame clearances above are exact"
+    },
+    {
+      "pose": "03_cone_overlap_clear_P3",
+      "png": "03_cone_overlap_clear_P3.png",
+      "translation_mm": [
+        0.0,
+        268.674,
+        40.0
+      ],
+      "cabinet_clearance_mm": 37.12140967957599,
+      "cabinet_intersecting": false,
+      "cabinet_exact": true,
+      "frame_clearance_mm": 36.99999999999999,
+      "frame_intersecting": false,
+      "frame_exact": true,
+      "cone_shadow": {
+        "overlap_area_mm2": 9361.166462401186,
+        "overlap_fraction": 0.1756404865112899,
+        "cone_area_mm2": 53297.31571769169,
+        "radius_mode": "moving_diameter_area_equivalent_proxy",
+        "step_mm": 1.0,
+        "method": "scanline_union_projected_material_v1",
+        "is_collision": false,
+        "note": "front-projection overlap is an acoustic diagnostic, not a mechanical collision"
+      },
+      "min_z_mm_material_inside_cone_disc": 128.62901437608946,
+      "verdict": "CLEAR",
+      "qualified_verdict": "CLEAR_CABINET_FRAME_ONLY__SWEEP_SUPPORT_UNPROVEN",
+      "note": "cone sweep (surround height + declared xmech) undeclared for 12PR300 in catalog geometry: sweep status UNPROVEN; cabinet and frame clearances above are exact"
+    },
+    {
+      "pose": "04_true_collision_refused_P2",
+      "png": "04_true_collision_refused_P2.png",
+      "translation_mm": [
+        0.0,
+        268.674,
+        0.0
+      ],
+      "cabinet_clearance_mm": 2.723938675534951,
+      "cabinet_intersecting": false,
+      "cabinet_exact": true,
+      "frame_clearance_mm": 0.0,
+      "frame_intersecting": true,
+      "frame_exact": true,
+      "cone_shadow": {
+        "overlap_area_mm2": 9361.166462401186,
+        "overlap_fraction": 0.1756404865112899,
+        "cone_area_mm2": 53297.31571769169,
+        "radius_mode": "moving_diameter_area_equivalent_proxy",
+        "step_mm": 1.0,
+        "method": "scanline_union_projected_material_v1",
+        "is_collision": false,
+        "note": "front-projection overlap is an acoustic diagnostic, not a mechanical collision"
+      },
+      "min_z_mm_material_inside_cone_disc": 88.62901437608946,
+      "verdict": "REFUSED",
+      "qualified_verdict": "REFUSED",
+      "note": "cone sweep (surround height + declared xmech) undeclared for 12PR300 in catalog geometry: sweep status UNPROVEN; cabinet and frame clearances above are exact"
+    }
+  ]
+}

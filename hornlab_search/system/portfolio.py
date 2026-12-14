@@ -8,7 +8,9 @@ Rules (master doc §6.2/§10.4 Stage 3):
   same box sample size, same crossover grid (via :func:`optimize.run_pilot`).
 * A second, independent screen approximation (plane-cuts -6 dB width, max of H/V planes)
   runs beside the balloon screen; disagreements are REPORTED rows, not silent corrections
-  (false-negative visibility). Nothing is deleted: rejected/lost candidates keep rows.
+  (false-negative visibility). Nothing is deleted silently: ineligible candidates, design-hash
+  duplicates and round-robin depth skips all keep reported lost rows with a reason (only the
+  round-robin depth tail is bounded, for report size).
 * Outputs are deterministic; reruns reproduce byte-identical reports and ids.
 """
 from __future__ import annotations
@@ -55,7 +57,8 @@ def select_diverse_assets(assets: Sequence[C.HornAsset], k: int = 6) -> tuple[tu
     """Round-robin over (family, brief) buckets, asset_id order inside each bucket.
 
     Deterministic; eligibility = complex-balloon-capable stored fields (the screens need them)
-    and a nonempty frequency axis. Rejections stay visible in ``rejected`` rows with reasons.
+    and a nonempty frequency axis. Rejections stay visible in ``rejected`` rows with reasons,
+    including a later candidate whose ``design_hash`` or ``asset_id`` was already selected.
     """
     eligible: dict[str, list[C.HornAsset]] = {}
     rejected: list[dict] = []
@@ -73,13 +76,25 @@ def select_diverse_assets(assets: Sequence[C.HornAsset], k: int = 6) -> tuple[tu
     buckets = sorted(eligible)
     chosen: list[C.HornAsset] = []
     taken: set[str] = set()
+    skipped: list[dict] = []     # design_hash / asset_id skips are lost rows, never silent
     idx = 0
     while len(chosen) < k and any(idx < len(eligible[b]) for b in buckets):
         for bucket in buckets:
             if idx < len(eligible[bucket]) and len(chosen) < k:
                 asset = eligible[bucket][idx]
-                bucket_ids = {a.design_hash for a in chosen}
-                if asset.design_hash in bucket_ids or asset.asset_id in taken:
+                chosen_by_design = {a.design_hash: a.asset_id for a in chosen}
+                if asset.design_hash in chosen_by_design:
+                    skipped.append({
+                        "asset_id": asset.asset_id,
+                        "reason": (f"design_hash {asset.design_hash} already selected "
+                                   f"(asset {chosen_by_design[asset.design_hash]})"),
+                        "family": asset.geometry.family})
+                    continue
+                if asset.asset_id in taken:
+                    skipped.append({
+                        "asset_id": asset.asset_id,
+                        "reason": f"duplicate asset_id already selected (round-robin depth {idx})",
+                        "family": asset.geometry.family})
                     continue
                 taken.add(asset.asset_id)
                 chosen.append(asset)
@@ -90,11 +105,14 @@ def select_diverse_assets(assets: Sequence[C.HornAsset], k: int = 6) -> tuple[tu
                 "freq_lo_hz": a.freqs_hz[0], "freq_hi_hz": a.freqs_hz[-1],
                 "n_freqs": len(a.freqs_hz), "quality": a.quality}
                for a in chosen]
-    return tuple(chosen), tuple(rejected + [
-        {"asset_id": a.asset_id,
-         "reason": f"bucket {_bucket(a)} already filled (round-robin depth {idx})",
-         "family": a.geometry.family}
-        for b in buckets for a in eligible[b][idx:]][:16])
+    # Eligibility rejects and design_hash/duplicate skips are never truncated; only the
+    # round-robin depth tail is bounded so a large inventory cannot flood the report.
+    lost = rejected + skipped
+    tail = [{"asset_id": a.asset_id,
+             "reason": f"bucket {_bucket(a)} already filled (round-robin depth {idx})",
+             "family": a.geometry.family}
+            for b in buckets for a in eligible[b][idx:]]
+    return tuple(chosen), tuple(lost + tail[:max(0, 16 - len(lost))])
 
 
 def cuts_beamwidth_by_xo(converted: Any, xo_points: Sequence[float]) -> dict[float, float | None]:
@@ -217,3 +235,124 @@ def run_portfolio(spec: C.SystemSpecV1, *,
         provenance.write_manifest(case, result.to_manifest_payload())
         result.meta["case_dir"] = str(case)
     return result
+
+
+def _preview_front(rows):
+    """Exact union frontier. Bound the quadratic NSGA workspace even on all ties."""
+    from ..search.nsga import fast_nondominated_sort
+
+    if not rows:
+        return []
+    values = np.asarray([row["axes"] for row in rows], dtype=float)
+    if not np.isfinite(values).all():
+        raise ValueError("unsupported axis in archive preview")
+    if len(rows) <= 512:
+        return [rows[i] for i in fast_nondominated_sort(values)[0]]
+    # Strict dominance is transitive. Both halves keep ties. The input ledger
+    # remains intact for controls even if a row leaves the front.
+    middle = len(rows) // 2
+    left, right = _preview_front(rows[:middle]), _preview_front(rows[middle:])
+
+    def survivors(a, b):
+        x = np.asarray([r["axes"] for r in a])
+        y = np.asarray([r["axes"] for r in b])
+        for start in range(0, len(x), 128):
+            block = x[start:start + 128]
+            dominated = np.zeros(len(block), dtype=bool)
+            for j in range(0, len(y), 512):
+                other = y[j:j + 512, None, :]
+                dominated |= ((other <= block).all(-1) & (other < block).any(-1)).any(0)
+            for i in np.flatnonzero(~dominated):
+                yield a[start + i]
+
+    return [*survivors(left, right), *survivors(right, left)]
+
+
+def preview_archive(root, observations, spec, *, drivers=None, limit=64, batch_size=3,
+                    checkpoints=None, progress=None, placement_profile=None):
+    """CPU-only 1–24 occurrence pilot. Caller-owned in-memory checkpoints only.
+
+    Each occurrence contains run/design and optionally asset_id. A frozen input
+    hash addresses the complete evidence, never a local top-k. Resume requires
+    re-reading the source. No row is authorized for installed use.
+    """
+    import time
+    from pathlib import Path
+    from . import fixed_preview as fixed, preview_identity as ids
+
+    if not 1 <= len(observations) <= 24 or type(batch_size) is not int or not 1 <= batch_size <= 24:
+        raise ValueError("expected 1–24 explicit observations and batch size 1–24")
+    if type(limit) is not int or not 1 <= limit <= 64:
+        raise ValueError("expected 1–64 quick samples per driver")
+    if any(not isinstance(x, dict) or set(x) not in ({"run", "design"}, {"run", "design", "asset_id"})
+           for x in observations):
+        raise ValueError("expected run/design occurrences")
+    # New archive pilots default to freestanding; explicit legacy_flush
+    # reproduces historical controls.  The profile is part of the frozen
+    # checkpoint identity below.
+    placement_profile = fixed._resolve_profile(placement_profile)
+    parsed = C.parse_system_spec_dict(spec)
+    if parsed.fidelity != "screen_only":
+        raise ValueError("archive preview requires screen_only")
+    fixed_spec = dict(spec, mode="fixed_horn")
+    base = Path(root) / "examples/systems"
+    catalog = fixed._catalog_snapshot(base, drivers)
+    recipe = fixed._recipe()
+    frozen, refused, evidence, cache = {}, [], {}, {}
+    chunks = {} if checkpoints is None else checkpoints
+    started = time.monotonic()
+    for item in observations:
+        try:
+            asset = ids.exact_asset(Path(root) / "runs", item["run"], item["design"], item.get("asset_id"))
+            frozen[ids.observation_digest(asset)] = (asset, dict(item, asset_id=asset.asset_id))
+        except (OSError, ValueError) as exc:
+            refused.append(dict(item, reason=str(exc)))
+    ordered = sorted(frozen)
+    for offset in range(0, len(ordered), batch_size):
+        for sha in ordered[offset:offset + batch_size]:
+            if time.monotonic() - started > 900:
+                raise TimeoutError("archive CPU pilot reached 15 minutes")
+            asset, item = frozen[sha]
+            key = ids.digest(["archive-preview-v1", recipe, sha, fixed_spec, catalog,
+                              limit, placement_profile])
+            if key in chunks:
+                if (not isinstance(chunks[key], tuple) or len(chunks[key]) != 2
+                        or not isinstance(chunks[key][1], dict)):
+                    raise ValueError("malformed archive checkpoint")
+                checksum, payload = chunks[key]
+                if (ids.digest([key, payload]) != checksum or payload.get("observation_sha256") != sha
+                        or payload.get("recipe_sha256") != recipe or payload.get("catalog") != catalog):
+                    raise ValueError("damaged archive checkpoint")
+            else:
+                try:
+                    payload = fixed._preview(root, dict(item, spec=fixed_spec, drivers=drivers),
+                                             quick=True, limit=limit, enclosure_cache=cache,
+                                             placement_profile=placement_profile)
+                except (OSError, ValueError) as exc:
+                    refused.append(dict(item, reason=str(exc)))
+                    continue
+                if payload["observation_sha256"] != sha or payload["catalog"] != catalog:
+                    raise ValueError("archive inputs changed")
+                chunks[key] = (ids.digest([key, payload]), payload)
+            evidence[sha] = payload
+        if progress:
+            progress(min(offset + batch_size, len(ordered)), len(ordered))
+    if recipe != fixed._recipe() or catalog != fixed._catalog_snapshot(base, drivers) or any(
+            ids.observation_digest(asset) != sha for sha, (asset, _) in frozen.items()):
+        raise ValueError("archive inputs changed")
+    groups = {}
+    for sha, out in evidence.items():
+        support = [[p, out["support"][p]["source"], out["support"][p]["angles_deg"]] for p in ("H", "V")]
+        for driver in out["drivers"]:
+            for xo in driver.get("crossovers", []):
+                group = ids.digest([out["brief_id"] or sha, out["target"], out["quality"], support,
+                                    xo["hz"], xo["band_hz"], bool(any(xo["null_fraction"]))])
+                for box in driver["boxes"]:
+                    b = box["box"]
+                    axes = [max(xo["h_db2"], xo["v_db2"]), box["pose"]["vertical_spacing_mm"],
+                            box["f3_hz"], b["external_width_mm"] * b["external_depth_mm"]]
+                    groups.setdefault(group, []).append(dict(observation=sha, driver=driver["driver_id"],
+                        placement=box["assembly_sha256"], hz=xo["hz"], axes=axes))
+    return dict(evidence=evidence, refused=sorted(refused, key=ids.digest),
+                duplicate_observations=len(observations) - len(refused) - len(evidence),
+                groups={k: dict(pairs=len(v), front=_preview_front(v)) for k, v in sorted(groups.items())})

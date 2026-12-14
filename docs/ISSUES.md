@@ -1,5 +1,28 @@
 # ISSUES
 
+## 2026-12-14 (freestanding placement + stage-packet verification) - integrated; S wiring open
+
+- CLOSED (parent integrator): freestanding placement default conflict. New
+  discovery requests default to `geometry_first_placement_freestanding_v1`
+  everywhere (preview/web/CLI/GUI/archive); legacy flush retained only for
+  explicitly selected controls and historical replay (digest unchanged).
+- CLOSED (system lane): stage inspector frame-free acceptance. `inspect_stage_plan`
+  now rebuilds the woofer frame from verified driver geometry + declared mounting
+  position and refuses packets without it; placement-policy digest is
+  reconstructed from values in both `StagePlanV1` and the inspector.
+- CLOSED (system lane): failed preview variants could become representatives.
+  FAIL variants are retained for research but excluded from representative
+  selection; UNPROVEN variants stay eligible with explicit qualification.
+- OPEN (lane S): production installed-evaluator integration (cache lookup,
+  dispatch guard, grants). Mock/e2e tests prove serialization and interface
+  compatibility only — not production wiring. Owner: S.
+- OPEN (system lane): excursion (xmech/surround) and support remain UNPROVEN for
+  catalog drivers; nothing may be promoted on placement geometry alone.
+  Inspector still requires horn and full-domain files to share one sha.
+- Plan reference: `docs/handoffs/SYSTEM_OPEN_ITEMS_EXECUTION_REAUDIT_2026-12-14.md`
+  P0/P1 items; evidence in `docs/evidence/freestanding_placement_2026-12-14/` and
+  `docs/evidence/freestanding_archive_pilot_2026-12-14/`.
+
 ## 2026-12-13 (Lane S S3) - smoke rows PASS; replay pending; Queue 2 still gated on B
 
 - CLOSED (Lane S): the three S3 smoke defects. In-loop `case.json` now carries `solver_meta`;

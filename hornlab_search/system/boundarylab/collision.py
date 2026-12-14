@@ -662,19 +662,26 @@ def _segment_triangle_hit_or_distance(p: np.ndarray, q: np.ndarray,
         plane = np.where(parallel, np.minimum(np.abs(plane_p), np.abs(plane_q)), np.inf)
         projected_p = p[None, :] - plane_p[:, None] * unit
         projected_q = q[None, :] - plane_q[:, None] * unit
-        # Project to the dominant plane axis for the 2D interior test.
-        reference = int(np.argmax(np.abs(unit[np.argmax(parallel)])))
-        idx = [i for i in range(3) if i != reference]
-        count = a.shape[0]
-        pp = np.broadcast_to(projected_p[:, idx], (count, 2))
-        qq = np.broadcast_to(projected_q[:, idx], (count, 2))
-        aa, bb, cc = a[:, idx], b[:, idx], c[:, idx]
-        p_in = _point_in_triangles2(pp, aa, bb, cc)
-        q_in = _point_in_triangles2(qq, aa, bb, cc)
-        edge_hit = np.zeros_like(p_in)
-        for start, end in ((aa, bb), (bb, cc), (cc, aa)):
-            edge_hit |= _segments_intersect_2d(pp, qq, start, end)
-        inside_projection = p_in | q_in | edge_hit
+        # Project to each triangle's OWN dominant plane axis for the 2D
+        # interior test.  (Using the first parallel triangle's axis for all
+        # rows mixes normals and can report a zero distance for a segment
+        # that merely shares a coordinate plane with a different face.)
+        dominant = np.argmax(np.abs(unit), axis=1)
+        inside_projection = np.zeros_like(parallel)
+        for reference in range(3):
+            rows = np.nonzero(parallel & (dominant == reference))[0]
+            if rows.size == 0:
+                continue
+            idx = [i for i in range(3) if i != reference]
+            pp = np.broadcast_to(projected_p[rows][:, idx], (rows.size, 2))
+            qq = np.broadcast_to(projected_q[rows][:, idx], (rows.size, 2))
+            aa, bb, cc = a[rows][:, idx], b[rows][:, idx], c[rows][:, idx]
+            p_in = _point_in_triangles2(pp, aa, bb, cc)
+            q_in = _point_in_triangles2(qq, aa, bb, cc)
+            edge_hit = np.zeros_like(p_in)
+            for start, end in ((aa, bb), (bb, cc), (cc, aa)):
+                edge_hit |= _segments_intersect_2d(pp, qq, start, end)
+            inside_projection[rows] = p_in | q_in | edge_hit
         distance = np.where(parallel & inside_projection, plane, distance)
 
     # Hits: transversal crossing inside the triangle, or a coplanar (plane ~ 0) crossing.
@@ -686,18 +693,22 @@ def _segment_triangle_hit_or_distance(p: np.ndarray, q: np.ndarray,
     hit |= in_segment & _point_in_triangles(hit_point, a, b, c)
     coplanar = safe & ~transversal & (np.abs(plane_p) <= tol * scale)
     if bool(np.any(coplanar)):
-        reference = int(np.argmax(np.abs(unit[np.argmax(coplanar)])))
-        idx = [i for i in range(3) if i != reference]
-        count = a.shape[0]
-        pp = np.broadcast_to(p[idx], (count, 2))
-        qq = np.broadcast_to(q[idx], (count, 2))
-        aa, bb, cc = a[:, idx], b[:, idx], c[:, idx]
-        p_in = _point_in_triangles2(pp, aa, bb, cc)
-        q_in = _point_in_triangles2(qq, aa, bb, cc)
-        edge_hit = np.zeros_like(p_in)
-        for start, end in ((aa, bb), (bb, cc), (cc, aa)):
-            edge_hit |= _segments_intersect_2d(pp, qq, start, end)
-        hit |= coplanar & (p_in | q_in | edge_hit)
+        # Per-triangle dominant axis (see the parallel case above).
+        dominant = np.argmax(np.abs(unit), axis=1)
+        for reference in range(3):
+            rows = np.nonzero(coplanar & (dominant == reference))[0]
+            if rows.size == 0:
+                continue
+            idx = [i for i in range(3) if i != reference]
+            pp = np.broadcast_to(p[idx], (rows.size, 2))
+            qq = np.broadcast_to(q[idx], (rows.size, 2))
+            aa, bb, cc = a[rows][:, idx], b[rows][:, idx], c[rows][:, idx]
+            p_in = _point_in_triangles2(pp, aa, bb, cc)
+            q_in = _point_in_triangles2(qq, aa, bb, cc)
+            edge_hit = np.zeros_like(p_in)
+            for start, end in ((aa, bb), (bb, cc), (cc, aa)):
+                edge_hit |= _segments_intersect_2d(pp, qq, start, end)
+            hit[rows] |= p_in | q_in | edge_hit
     return hit, distance
 
 

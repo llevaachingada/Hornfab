@@ -1,0 +1,102 @@
+{
+  "elapsed_s": 0.5,
+  "evidence_request_sha256": {
+    "14b1f42fe2bb988f07809734d3813d56adbfde3f51b5101689fa838aa065a102": "027f2848ccd0dcefe113b2c49cb74ccb13cf19444a64533c76f3e26d6fdf5800",
+    "869bb298f748fc96faf834e7ddb8a0accc889422bb53dcda3a498b3174fd7032": "b372483502c1b0ae5c25b4c5d9ddbf44ab3896ff99d1ec50cf3d8359d6bae9e8"
+  },
+  "legacy_control": {
+    "placement_profile": "legacy_flush",
+    "request_sha256": "3a1a04e0ea346e995867bc688039ace23433e0ddf5c48fc714ca689949ca4246"
+  },
+  "limit": 8,
+  "observations": [
+    {
+      "design": "abcdef123456",
+      "run": "old/fixture"
+    },
+    {
+      "design": "abcdef123456",
+      "run": "old/fixture2"
+    },
+    {
+      "design": "abcdef123456",
+      "run": "old/fixture"
+    },
+    {
+      "design": "abcdef123456",
+      "run": "missing/run"
+    }
+  ],
+  "placement_profile": "freestanding",
+  "profile": "freestanding (default for new requests)",
+  "recipe_sha256": "f00e8bc7069e72a02ebf4969bc311857b0eecc7e1f098fe861668651644035a3",
+  "reproducible_under_permutation": true,
+  "summary": {
+    "duplicate_observations": 1,
+    "evidence_observations": [
+      "14b1f42fe2bb988f07809734d3813d56adbfde3f51b5101689fa838aa065a102",
+      "869bb298f748fc96faf834e7ddb8a0accc889422bb53dcda3a498b3174fd7032"
+    ],
+    "front_rows_total": 36,
+    "group_pairs_total": 108,
+    "groups": {
+      "06590af521e8522a7dcab70ddc3e11a134d2f676bec1b444db0bb0432141487f": {
+        "front": 3,
+        "pairs": 9
+      },
+      "0b657aff657c06276cd9063c291e1049a1067426cfd542245b6a8ff82ed4829a": {
+        "front": 3,
+        "pairs": 9
+      },
+      "47b6bcf8bfeb464b90871d3adb991bb89ce23331f523a2667b7191c5b8d8f70f": {
+        "front": 3,
+        "pairs": 9
+      },
+      "58821507e96d2a595d0ed255df2153600fb33eaf17a060efe901a6650c26a27c": {
+        "front": 3,
+        "pairs": 9
+      },
+      "7475569e08e461de1fcc4354728c216a4cc3dd0906753d235b71f55b58feef56": {
+        "front": 3,
+        "pairs": 9
+      },
+      "956cdfecbfdf89575c47fa5b4db25e9735e8c011e35ff5f2b9302be1858b766f": {
+        "front": 3,
+        "pairs": 9
+      },
+      "a14b97ab03d3474a46ca9ef35a2debf441e9eb0bf4971ebca5ef5a932153d9bb": {
+        "front": 3,
+        "pairs": 9
+      },
+      "ba0d93887c6d4b0ee82fdfb7a178a64b7ba02c34a5ab3d47fc63b55599ff69f8": {
+        "front": 3,
+        "pairs": 9
+      },
+      "bad2539729f0a60546072b519efc123b634eac13d8bac7ca32912ebf9d390bd3": {
+        "front": 3,
+        "pairs": 9
+      },
+      "d672505b29929fbd782b6f66d60e3bc735bffc01ea83e5348ab3478638f33e88": {
+        "front": 3,
+        "pairs": 9
+      },
+      "d75ebaad3d81639d5709054754f8b4942a6e4a2f26c63b82b44ee914b2a0b002": {
+        "front": 3,
+        "pairs": 9
+      },
+      "d7c92ec5bcc76541deacfcd7e2921cdf13a2145cbc9cabeac9b72bd642068b57": {
+        "front": 3,
+        "pairs": 9
+      }
+    },
+    "refused": [
+      {
+        "design": "abcdef123456",
+        "reason": "exact run/design does not exist inside runs root",
+        "run": "missing/run"
+      }
+    ],
+    "unique_assemblies_all_boxes": 9,
+    "unique_front_assemblies": 3
+  }
+}

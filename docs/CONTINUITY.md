@@ -1,5 +1,37 @@
 # CONTINUITY
 
+## 2026-12-14 (freestanding placement + P0 stage-packet verification) - integrated, 219 passed
+
+- **Freestanding placement (owner correction) integrated end to end:** new
+  `geometry_first_placement_freestanding_v1` profile (legacy flush digest
+  `228a98ed82ca9e4a` preserved as explicit control); front-projection/AABB/cone
+  overlap is diagnostic only, finite 3-D sweep + exact cabinet/frame solids refuse.
+  Shared exact F2/F4 cone sweep, moving-radius mode, proxy excursion UNPROVEN,
+  cone-shadow diagnostic row, frontier explicit dy grid, driver-body-vs-world
+  checks. Render evidence on the stored Nov22 mesh:
+  `docs/evidence/freestanding_placement_2026-12-14/` (P1/P2b/P3 clear cabinet+frame
+  only, cone overlap 17.6 % at P2b with material z ≥ 101.6 mm; P2 refused).
+- **Defaults resolved by parent integrator:** freestanding is the default for NEW
+  discovery requests (fixed_preview `_resolve_profile`, web_preview, CLIs, GUI
+  `screen_argv`, archive pilot); legacy only when explicitly selected (historical
+  replay retains its policy). A concurrent lane's legacy-opt-in edit to
+  `fixed_preview.py` was reverted at those two sites and kept elsewhere.
+- **P0 stage-packet verification:** `inspect_stage_plan` now rebuilds the woofer
+  frame from independently verified driver geometry + declared mounting position
+  and refuses frame-free packets; placement policy is reconstructed from values
+  with digest verification in both `StagePlanV1` and the inspector (resealed
+  forgery tests included). Mechanically FAILed preview variants can no longer
+  become representatives (retained for research, UNPROVEN variants eligible).
+- **Archive pilot:** `docs/evidence/freestanding_archive_pilot_2026-12-14/` —
+  2 evidence / 1 duplicate / 1 refused, 108 pairs, 9 unique assemblies,
+  permutation-identical. Fixture counts only.
+- **Tests:** `219 passed in 97.53s`, EXIT=0 (fixed_preview, preview_identity,
+  stage_plan, stage_packet_verification, assembly_pose, gui_hw_new, placement/,
+  woofer_seed, freestanding_e2e; thread caps 1). No solves/meshing.
+- **Open:** production installed-evaluator wiring remains lane S (mock proves
+  serialization/interface only); excursion/support UNPROVEN for catalog drivers;
+  inspector still requires horn/full-domain files to share one sha.
+
 ## 2026-12-14 07:30 ET (Lane A 6 h check-in) - combined block done, BO/S3 reruns silently skipped then relaunched
 
 - **Combined block 14/14 exit 0** (01:35:55-02:38:11, 1.03 h): six compact seedchecks (F 1.6982,

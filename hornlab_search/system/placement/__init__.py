@@ -12,6 +12,7 @@ admission entrypoints are later WP7a packages (7a-4/7a-5).
 from hornlab_search.system.placement.contract import (
     DEFAULT_POLICY,
     FIXED_POSE_POLICY_ID,
+    FREESTANDING_POLICY_ID,
     PASS,
     PLACEMENT_POLICY_ID,
     UNPROVEN,
@@ -20,6 +21,8 @@ from hornlab_search.system.placement.contract import (
     PlacementPolicy,
     PlacementPolicyError,
     PredicateResult,
+    freestanding_policy,
+    policy_from_record,
 )
 from hornlab_search.system.placement.feasibility import (
     Cabinet,
@@ -27,11 +30,14 @@ from hornlab_search.system.placement.feasibility import (
     DriverGeometry,
     Prism,
     SupportGeometry,
+    cone_sweep_prism,
     evaluate_f1,
     evaluate_f2,
     evaluate_f3,
     evaluate_f4,
     mesh_volume_and_centroid,
+    prism_surface,
+    projected_cone_shadow,
     worst_status,
 )
 from hornlab_search.system.placement.frontier import (
@@ -46,6 +52,7 @@ from hornlab_search.system.placement.frontier import (
 __all__ = [
     "DEFAULT_POLICY",
     "FIXED_POSE_POLICY_ID",
+    "FREESTANDING_POLICY_ID",
     "PASS",
     "PLACEMENT_POLICY_ID",
     "UNPROVEN",
@@ -61,14 +68,19 @@ __all__ = [
     "PredicateResult",
     "Prism",
     "SupportGeometry",
+    "cone_sweep_prism",
     "dz_bounds",
     "evaluate_f1",
     "evaluate_f2",
     "evaluate_f3",
     "evaluate_f4",
     "fixed_pose_control",
+    "freestanding_policy",
+    "policy_from_record",
     "max_inradius_mm",
     "mesh_volume_and_centroid",
+    "prism_surface",
+    "projected_cone_shadow",
     "run_frontier",
     "worst_status",
 ]

@@ -56,6 +56,7 @@ from hornlab_search.system.boundarylab import collision
 __all__ = [
     "LAYOUT_ABOVE",
     "LAYOUT_SEATED_OVERHANG",
+    "LAYOUT_FREESTANDING",
     "PlacementIllegal",
     "AssemblyPose",
     "cabinet_box_mm",
@@ -71,7 +72,13 @@ _MAX_MOUNT_OFFSET_MM = 5000.0
 
 LAYOUT_ABOVE = "above"
 LAYOUT_SEATED_OVERHANG = "seated_overhang"
-_LAYOUTS = (LAYOUT_ABOVE, LAYOUT_SEATED_OVERHANG)
+#: Owner 2026-12-14: freestanding horn -- front-view overlap (cabinet and even
+#: the woofer cone) is not a collision; the exact 3-D cabinet check plus the
+#: exact frame-prism check decide.  ``dy_mm=None`` uses min_legal_dy as a
+#: seed only; when it returns ``None`` (all points forward) the whole-horn-
+#: above-top height is the seed candidate and support stays unmodeled.
+LAYOUT_FREESTANDING = "freestanding"
+_LAYOUTS = (LAYOUT_ABOVE, LAYOUT_SEATED_OVERHANG, LAYOUT_FREESTANDING)
 
 
 class PlacementIllegal(C.DataQualityError):
@@ -305,6 +312,7 @@ def resolve_pose(
     compiled_exterior: str | Path | None = None,
     driver_frame: Mapping[str, float] | None = None,
     cutoff_m: float = 0.05,
+    placement_policy: Mapping[str, Any] | None = None,
 ) -> AssemblyPose:
     """Resolve and validate the one authoritative horn-over-cabinet pose.
 
@@ -332,6 +340,18 @@ def resolve_pose(
     if dy_mm is None:
         if layout == LAYOUT_ABOVE:
             dy_value = dims["external_height_mm"] / 2.0 - float(pts_mm[:, 1].min()) + gap
+        elif layout == LAYOUT_FREESTANDING:
+            derived = min_legal_dy_mm(pts_mm, dz_mm=float(dz_mm), cabinet=dims,
+                                      clearance_mm=gap, dx_mm=float(dx_mm))
+            if derived is None:
+                # All horn points forward of the baffle: not a refusal.  Seed
+                # with the whole-horn-above-top height; the caller may pass an
+                # explicit dy for a hanging pose, and _support records the
+                # cantilever honestly.
+                dy_value = dims["external_height_mm"] / 2.0 \
+                    - float(pts_mm[:, 1].min()) + gap
+            else:
+                dy_value = derived
         else:
             derived = min_legal_dy_mm(pts_mm, dz_mm=float(dz_mm), cabinet=dims,
                                       clearance_mm=gap, dx_mm=float(dx_mm))
@@ -383,6 +403,39 @@ def resolve_pose(
         horn_surface, box, min_gap_m=gap / 1e3, cutoff_m=cutoff_m,
         compiled_exterior=exterior, extra_solids=extra_solids)
 
+    frame_prism_detail: dict[str, Any] = {}
+    if layout == LAYOUT_FREESTANDING and driver_frame:
+        # Exact frame solid (circumscribed prism), not the square AABB box in
+        # extra_solids: AABB frame overlap is broad-phase only and must not
+        # refuse a pose whose actual solids are separated.
+        from hornlab_search.system.placement.feasibility import (
+            Prism as _Prism, triangle_prism_distance as _tpd)
+        _radius = float(driver_frame["frame_od_mm"]) / 2.0
+        _depth = float(driver_frame["depth_behind_baffle_mm"])
+        _cy = float(driver_frame.get("center_y_mm", 0.0))
+        _cx = float(driver_frame.get("center_x_mm", 0.0))
+        _prism = _Prism(centre_xy_mm=(_cx, _cy), radius_mm=_radius,
+                        z0_mm=-_depth, z1_mm=0.0, label="woofer_frame_exact")
+        _info = _tpd(horn_surface, _prism, cutoff_m=max(cutoff_m, 0.05))
+        frame_prism_detail = {
+            "min_distance_mm": float(_info["min_distance_m"]) * 1e3,
+            "intersecting": bool(_info["intersecting"]),
+            "exact": bool(_info["exact"]),
+            "witness_horn_mm": None if _info.get("witness_horn_m") is None
+            else [float(v) * 1e3 for v in _info["witness_horn_m"]],
+            "witness_solid_mm": None if _info.get("witness_solid_m") is None
+            else [float(v) * 1e3 for v in _info["witness_solid_m"]],
+            "solid": _prism.to_dict(),
+        }
+        if bool(_info["intersecting"]) \
+                or float(_info["min_distance_m"]) * 1e3 < gap - 1e-9:
+            raise PlacementIllegal(
+                "freestanding pose violates exact woofer-frame clearance: "
+                f"min_distance_mm={frame_prism_detail['min_distance_mm']:.3f} "
+                f"required >= {gap:g} mm intersecting={_info['intersecting']} "
+                f"witness_horn_mm={frame_prism_detail['witness_horn_mm']} "
+                f"witness_solid_mm={frame_prism_detail['witness_solid_mm']}")
+
     world_lo = horn_surface.bounds[0] * 1e3
     world_hi = horn_surface.bounds[1] * 1e3
     world_bbox = (*world_lo.tolist(), *world_hi.tolist())
@@ -397,6 +450,21 @@ def resolve_pose(
     horn_sha = _file_sha(path)
     cab_sha = _cabinet_sha(dims["external_width_mm"], dims["external_height_mm"],
                             dims["external_depth_mm"])
+    # Placement-policy identity rides in the pose detail (and, when supplied,
+    # in the geometry payload) so staging/installed consumers can verify the
+    # exact pose was resolved under the declared policy.  Absent for
+    # historical callers: their geometry_id is unchanged.
+    policy_record = None
+    if placement_policy is not None:
+        policy_record = {
+            "id": str(placement_policy.get("id") or ""),
+            "digest": str(placement_policy.get("digest") or ""),
+            "kind": str(placement_policy.get("kind") or ""),
+            "values": placement_policy.get("values"),
+        }
+        if not policy_record["id"] or not policy_record["digest"]:
+            raise PlacementIllegal(
+                "placement_policy must carry id and digest (PlacementPolicy.to_dict())")
     geometry_payload = {
         "layout": layout,
         "translation_mm": [round(v, 9) for v in translation],
@@ -405,7 +473,17 @@ def resolve_pose(
         "cabinet_sha256": cab_sha,
         "clearance_mm": round(gap, 9),
     }
+    if policy_record is not None:
+        geometry_payload["placement_policy"] = policy_record
     geometry_id = C.assembly_geometry_id(geometry_payload)
+    _detail: dict[str, Any] = {"geometry_payload": geometry_payload,
+                               "cabinet_inputs": dict(dims),
+                               "frame_prism_exact": dict(frame_prism_detail)}
+    if policy_record is not None:
+        _detail["placement_policy"] = policy_record
+    _detail.update({
+                "driver_frame": None if not driver_frame else dict(driver_frame),
+                "source_frame": "horn throat near z=0, mouth at +z, axis on x=y=0"})
     pose = AssemblyPose(
         layout=layout, dx_mm=float(dx_mm), dy_mm=dy_value, dz_mm=float(dz_mm),
         translation_mm=translation, transform_m=transform, support=support,
@@ -419,10 +497,7 @@ def resolve_pose(
                          dims["external_depth_mm"]),
         cabinet_bbox_mm=cabinet_bbox, cabinet_sha256=cab_sha, silhouette=silhouette,
         clearance=report.to_dict(), geometry_id=geometry_id,
-        detail={"geometry_payload": geometry_payload,
-                "cabinet_inputs": dict(dims),
-                "driver_frame": None if not driver_frame else dict(driver_frame),
-                "source_frame": "horn throat near z=0, mouth at +z, axis on x=y=0"},
+        detail=_detail,
     )
     if not pose.legal:
         hint = ""

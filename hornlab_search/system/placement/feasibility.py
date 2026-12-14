@@ -41,6 +41,9 @@ __all__ = [
     "Prism",
     "mesh_volume_and_centroid",
     "triangle_prism_distance",
+    "prism_surface",
+    "cone_sweep_prism",
+    "projected_cone_shadow",
     "evaluate_f1",
     "evaluate_f2",
     "evaluate_f3",
@@ -266,6 +269,11 @@ class Prism:
 
     def point_distance_m(self, points: np.ndarray) -> np.ndarray:
         pts = np.asarray(points, dtype=float)
+        return np.linalg.norm(pts - self.closest_points_m(pts), axis=1)
+
+    def closest_points_m(self, points: np.ndarray) -> np.ndarray:
+        """Project onto the solid. Both polygon vertices and queries use local XY."""
+        pts = np.asarray(points, dtype=float)
         c = self.centre / 1e3
         r = self.radius_mm / 1e3
         xy = pts[:, :2] - c
@@ -275,8 +283,8 @@ class Prism:
         half = xy @ normals.T - r            # (n, sides); <= 0 inside
         inside2d = np.all(half <= 1e-15, axis=1)
         # 2D distance to the polygon boundary (only needed for outside points).
-        verts = np.column_stack([c[0] + self.circumradius_mm / 1e3 * np.cos(angles),
-                                 c[1] + self.circumradius_mm / 1e3 * np.sin(angles)])
+        verts = self.circumradius_mm / 1e3 * np.column_stack([np.cos(angles), np.sin(angles)])
+        nearest = xy.copy()
         best2 = np.full(pts.shape[0], np.inf)
         for i in range(self.sides):
             a = verts[i]
@@ -285,14 +293,18 @@ class Prism:
             dd = float(np.dot(d, d))
             t = np.clip(((xy - a) @ d) / dd, 0.0, 1.0)
             closest = a + t[:, None] * d
-            best2 = np.minimum(best2, np.linalg.norm(xy - closest, axis=1))
-        dist2 = np.where(inside2d, 0.0, best2)
-        z = pts[:, 2]
-        dz = np.maximum.reduce([np.full_like(z, self.z0_mm / 1e3) - z,
-                                np.zeros_like(z), z - self.z1_mm / 1e3])
-        return np.hypot(dist2, dz)
+            distances = np.linalg.norm(xy - closest, axis=1)
+            take = (distances < best2) & ~inside2d
+            nearest[take] = closest[take]
+            best2 = np.minimum(best2, distances)
+        return np.column_stack([nearest + c, np.clip(pts[:, 2], self.z0_mm / 1e3,
+                                                      self.z1_mm / 1e3)])
 
     def segment_intersects_m(self, p: np.ndarray, q: np.ndarray) -> np.ndarray:
+        return self._clip_segments(p, q)[0]
+
+    def _clip_segments(self, p: np.ndarray, q: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Clip t in [0, 1] against a*t <= b. Parallel inside edges add no bound."""
         p = np.asarray(p, dtype=float)
         q = np.asarray(q, dtype=float)
         d = q - p
@@ -311,8 +323,8 @@ class Prism:
             ok = ~(parallel & (b < 0.0))
             with np.errstate(divide="ignore", invalid="ignore"):
                 bound = b / np.where(parallel, 1.0, a)
-            t0 = np.where(ok & (a > 0.0), np.maximum(t0, bound), t0)
-            t1 = np.where(ok & (a < 0.0), np.minimum(t1, bound), t1)
+            t0 = np.where(~parallel & (a < 0.0), np.maximum(t0, bound), t0)
+            t1 = np.where(~parallel & (a > 0.0), np.minimum(t1, bound), t1)
             t0 = np.where(~ok, np.inf, t0)
         for axis, lo, hi in ((2, self.z0_mm / 1e3, self.z1_mm / 1e3),):
             da = d[:, axis]
@@ -322,9 +334,9 @@ class Prism:
             with np.errstate(divide="ignore", invalid="ignore"):
                 ta = (lo - pa) / np.where(parallel, 1.0, da)
                 tb = (hi - pa) / np.where(parallel, 1.0, da)
-            t0 = np.where(outside, np.inf, np.maximum(t0, np.minimum(ta, tb)))
-            t1 = np.where(outside, -np.inf, np.minimum(t1, np.maximum(ta, tb)))
-        return t1 >= t0
+            t0 = np.where(outside, np.inf, np.where(parallel, t0, np.maximum(t0, np.minimum(ta, tb))))
+            t1 = np.where(parallel, t1, np.minimum(t1, np.maximum(ta, tb)))
+        return t1 >= t0, t0
 
     def to_dict(self) -> dict[str, Any]:
         return {"kind": "placement_prism_v1", "label": self.label,
@@ -382,15 +394,15 @@ def _triangle_prism_distance(surface: collision.Surface, prism: Prism, *,
 
     # Triangle vertices -> prism.
     flat = triangles.reshape(-1, 3)
-    dist = prism.point_distance_m(flat).reshape(triangles.shape[0], 3)
+    nearest = prism.closest_points_m(flat)
+    dist = np.linalg.norm(flat - nearest, axis=1).reshape(triangles.shape[0], 3)
     per_tri = dist.min(axis=1)
     k = int(np.argmin(per_tri))
     d = float(per_tri[k])
     if d < best:
         best = d
         corner_index = int(np.argmin(dist[k]))
-        witness = (triangles[k, corner_index],
-                   np.clip(triangles[k, corner_index], lo, hi))
+        witness = (triangles[k, corner_index], nearest[3 * k + corner_index])
 
     # Triangle edges -> prism (endpoints, prism edges, crossing).
     verts = prism.vertices()
@@ -399,14 +411,7 @@ def _triangle_prism_distance(surface: collision.Surface, prism: Prism, *,
     for i, j in ((0, 1), (1, 2), (2, 0)):
         p = triangles[:, i, :]
         q = triangles[:, j, :]
-        # endpoint distances
-        dist = np.minimum(prism.point_distance_m(p), prism.point_distance_m(q))
-        k = int(np.argmin(dist))
-        if float(dist[k]) < best:
-            best = float(dist[k])
-            end = p[k] if float(prism.point_distance_m(p[[k]])[0]) <= float(
-                prism.point_distance_m(q[[k]])[0]) else q[k]
-            witness = (end, np.clip(end, lo, hi))
+        # All endpoint distances were evaluated in the vertex pass.
         # segment vs prism edges
         for a_i, b_i in prism_edges:
             c1, c2 = collision._closest_segment_segment_v2(
@@ -418,8 +423,11 @@ def _triangle_prism_distance(surface: collision.Surface, prism: Prism, *,
                 best = float(seg_dist[k])
                 witness = (c1[k], c2[k])
         # crossing
-        hit = prism.segment_intersects_m(p, q)
+        hit, entry = prism._clip_segments(p, q)
         if bool(np.any(hit)):
+            index = int(np.flatnonzero(hit)[0])
+            point = p[index] + entry[index] * (q[index] - p[index])
+            witness = (point, point)
             intersecting = True
             best = 0.0
             break
@@ -486,6 +494,176 @@ def _solid_distance(surface: collision.Surface, solid: Any, method: str,
     if isinstance(solid, Prism):
         return _triangle_prism_distance(surface, solid, cutoff_m=cutoff_m)
     raise C.DataQualityError(f"unsupported solid {type(solid)!r}")
+
+
+def prism_surface(prism: Prism) -> collision.Surface:
+    """Closed triangle surface of a :class:`Prism` solid (metres).
+
+    Used to check a solid that *moves with the horn* (the compression-driver
+    body) against cabinet / woofer-frame / support solids with the same exact
+    routines that check the horn itself.
+    """
+    verts = prism.vertices()  # lower ring then upper ring, metres
+    n = prism.sides
+    centre_lo = np.array([prism.centre[0] / 1e3, prism.centre[1] / 1e3,
+                          prism.z0_mm / 1e3])
+    centre_hi = centre_lo.copy()
+    centre_hi[2] = prism.z1_mm / 1e3
+    points = np.vstack([verts, centre_lo, centre_hi])
+    lo_c, hi_c = 2 * n, 2 * n + 1
+    tris: list[tuple[int, int, int]] = []
+    for i in range(n):
+        j = (i + 1) % n
+        tris.append((lo_c, j, i))            # bottom cap fan
+        tris.append((hi_c, n + i, n + j))    # top cap fan
+        tris.append((i, j, n + j))           # side quad
+        tris.append((i, n + j, n + i))
+    return collision.Surface(points=points,
+                             triangles=np.asarray(tris, dtype=np.int64),
+                             label=prism.label)
+
+
+def cone_sweep_prism(driver: DriverGeometry, *, y_w_mm: float,
+                     policy: PlacementPolicy) -> dict[str, Any]:
+    """The single finite cone-sweep solid shared by F2 and freestanding F4.
+
+    Finite by construction: ``z = 0`` to surround height + one-way excursion +
+    ``c_req``.  Projection (x/y) overlap with horn material *beyond* that finite
+    height is not a collision; there is no infinite radiation prism.
+
+    Radius: the freestanding ``moving_diameter`` mode uses the known moving
+    assembly diameter (the frame outer radius is only a conservative proxy);
+    unknown moving diameter stays UNPROVEN under that mode.  Excursion: the
+    legacy ``1.5 * Xmax`` fallback is a proxy, not a proven mechanical limit,
+    so the freestanding profile requires declared one-way ``xmech`` and
+    reports the proxy case as UNPROVEN instead of PASS.
+    """
+    freestanding = policy.profile == "freestanding"
+    if freestanding and policy.cone_keepout_radius == "moving_diameter":
+        if driver.moving_diameter_mm is None:
+            return {"prism": None, "status": UNPROVEN,
+                    "reason": "moving (radiating) diameter missing; frame outer "
+                              "radius is only a conservative proxy",
+                    "radius_mode": "moving_diameter"}
+        radius_mm = driver.moving_diameter_mm / 2.0
+        radius_mode = "moving_diameter"
+    else:
+        if driver.frame_radius_mm is None:
+            return {"prism": None, "status": UNPROVEN,
+                    "reason": "woofer frame outer diameter missing",
+                    "radius_mode": "woofer_frame_outer_radius"}
+        radius_mm = driver.frame_radius_mm
+        radius_mode = "woofer_frame_outer_radius"
+    excursion = driver.xmech_mm
+    excursion_source = "xmech"
+    if excursion is None and driver.xmax_mm is not None \
+            and not freestanding:
+        excursion = policy.cone_keepout_excursion_multiplier * driver.xmax_mm
+        excursion_source = "xmax_x1.5_proxy"
+    if excursion is None:
+        return {"prism": None, "status": UNPROVEN,
+                "reason": ("one-way excursion missing (declared xmech required; "
+                           "the 1.5*Xmax fallback is an unproven proxy)"
+                           if freestanding else "one-way Xmech/Xmax missing"),
+                "radius_mode": radius_mode,
+                "radius_mm": float(radius_mm)}
+    if driver.surround_height_mm is None:
+        return {"prism": None, "status": UNPROVEN,
+                "reason": "surround height missing",
+                "radius_mode": radius_mode, "radius_mm": float(radius_mm),
+                "excursion_mm": float(excursion),
+                "excursion_source": excursion_source,
+                "known_height_mm": float(excursion + policy.c_req_mm)}
+    height = excursion + driver.surround_height_mm + policy.c_req_mm
+    prism = Prism(centre_xy_mm=(0.0, float(y_w_mm)), radius_mm=float(radius_mm),
+                  z0_mm=0.0, z1_mm=float(height), label="cone_sweep")
+    return {"prism": prism, "status": PASS, "radius_mode": radius_mode,
+            "radius_mm": float(radius_mm), "excursion_mm": float(excursion),
+            "excursion_source": excursion_source,
+            "surround_height_mm": float(driver.surround_height_mm),
+            "height_mm": float(height)}
+
+
+def projected_cone_shadow(surface: collision.Surface, *, centre_xy_mm: tuple[float, float],
+                          radius_mm: float, radius_mode: str = "proxy_circle",
+                          step_mm: float = 2.0) -> dict[str, Any]:
+    """Front-view (orthographic x/y) overlap of horn *material* with a cone circle.
+
+    Diagnostic only: this never refuses a pose (owner 2026-12-14 -- shadowing is
+    decided by phase-correct installed acoustics, not a hard percentage).  The
+    projection uses the actual placed triangle material (not the filled mouth
+    aperture and not the horn AABB), integrated by deterministic scanlines and
+    unioned per scanline so overlapping triangles are not double-counted.
+    """
+    if not (radius_mm > 0.0):
+        raise C.DataQualityError(f"shadow radius must be > 0, got {radius_mm!r}")
+    if not (step_mm > 0.0):
+        raise C.DataQualityError(f"shadow step_mm must be > 0, got {step_mm!r}")
+    cx, cy = (float(centre_xy_mm[0]), float(centre_xy_mm[1]))
+    pts_mm = np.asarray(surface.points, dtype=float)[:, :2] * 1e3
+    tris = np.asarray(surface.triangles, dtype=np.int64)
+    if tris.size == 0:
+        return {"overlap_area_mm2": 0.0, "overlap_fraction": 0.0,
+                "cone_area_mm2": float(math.pi * radius_mm ** 2),
+                "radius_mode": radius_mode, "step_mm": float(step_mm),
+                "method": "scanline_union_projected_material_v1"}
+    tri_pts = pts_mm[tris]                                   # (T,3,2)
+    lo = tri_pts.min(axis=1)
+    hi = tri_pts.max(axis=1)
+    keep = ((hi[:, 0] >= cx - radius_mm) & (lo[:, 0] <= cx + radius_mm)
+            & (hi[:, 1] >= cy - radius_mm) & (lo[:, 1] <= cy + radius_mm))
+    tri_pts = tri_pts[keep]
+    circle_area = math.pi * radius_mm ** 2
+    if tri_pts.shape[0] == 0:
+        return {"overlap_area_mm2": 0.0, "overlap_fraction": 0.0,
+                "cone_area_mm2": float(circle_area), "radius_mode": radius_mode,
+                "step_mm": float(step_mm),
+                "method": "scanline_union_projected_material_v1"}
+    # All triangle edges (T*3, 2, 2), reused for every scanline.
+    edges = np.concatenate([tri_pts[:, [0, 1]], tri_pts[:, [1, 2]],
+                            tri_pts[:, [2, 0]]], axis=0)
+    tri_index = np.tile(np.arange(tri_pts.shape[0]), 3)
+    area = 0.0
+    ys = np.arange(cy - radius_mm + step_mm / 2.0, cy + radius_mm, step_mm)
+    for y in ys:
+        half = math.sqrt(max(0.0, radius_mm ** 2 - (y - cy) ** 2))
+        x_lo, x_hi = cx - half, cx + half
+        ya, yb = edges[:, 0, 1], edges[:, 1, 1]
+        crosses = ((ya - y) * (yb - y) < 0.0)
+        if not bool(np.any(crosses)):
+            continue
+        xa, xb = edges[crosses, 0, 0], edges[crosses, 1, 0]
+        t = (y - ya[crosses]) / (yb[crosses] - ya[crosses])
+        xs = xa + t * (xb - xa)
+        owners = tri_index[crosses]
+        intervals: list[tuple[float, float]] = []
+        for owner in np.unique(owners):
+            vals = xs[owners == owner]
+            a = max(float(vals.min()), x_lo)
+            b = min(float(vals.max()), x_hi)
+            if b > a:
+                intervals.append((a, b))
+        if not intervals:
+            continue
+        intervals.sort()
+        merged = 0.0
+        cur_a, cur_b = intervals[0]
+        for a, b in intervals[1:]:
+            if a <= cur_b:
+                cur_b = max(cur_b, b)
+            else:
+                merged += cur_b - cur_a
+                cur_a, cur_b = a, b
+        merged += cur_b - cur_a
+        area += merged * step_mm
+    return {"overlap_area_mm2": float(area),
+            "overlap_fraction": float(area / circle_area) if circle_area else 0.0,
+            "cone_area_mm2": float(circle_area), "radius_mode": radius_mode,
+            "step_mm": float(step_mm),
+            "method": "scanline_union_projected_material_v1",
+            "is_collision": False,
+            "note": "front-projection overlap is an acoustic diagnostic, "
+                    "not a mechanical collision"}
 
 
 # --------------------------------------------------------------------------- predicates
@@ -559,38 +737,63 @@ def evaluate_f2(surface: collision.Surface, *, cabinet: Cabinet, driver: DriverG
     rows: dict[str, Any] = {}
     statuses: list[str] = []
 
-    frame_r = driver.frame_radius_mm
-    excursion = driver.xmech_mm
-    if excursion is None and driver.xmax_mm is not None:
-        excursion = policy.cone_keepout_excursion_multiplier * driver.xmax_mm
-    if frame_r is None:
-        rows["cone_keepout"] = {"status": UNPROVEN, "reason": "woofer frame outer diameter missing"}
-    elif excursion is None:
-        rows["cone_keepout"] = {"status": UNPROVEN,
-                                "reason": "one-way Xmech/Xmax missing"}
-    elif driver.surround_height_mm is None:
-        rows["cone_keepout"] = {
-            "status": UNPROVEN, "reason": "surround height missing",
-            "known_height_mm": float(excursion + policy.c_req_mm)}
+    # Finite sweep shared with freestanding F4 (see cone_sweep_prism).  Legacy
+    # rows keep their v1 keys; freestanding rows add the radius/excursion modes
+    # and the separate cone-shadow diagnostic (never a refusal).
+    sweep = cone_sweep_prism(driver, y_w_mm=y_w_mm, policy=policy)
+    prism = sweep["prism"]
+    if prism is None:
+        row: dict[str, Any] = {"status": sweep["status"], "reason": sweep["reason"]}
+        for key in ("radius_mode", "radius_mm", "excursion_mm",
+                    "excursion_source", "known_height_mm"):
+            if key in sweep:
+                row[key] = sweep[key]
+        rows["cone_keepout"] = row
     else:
-        height = excursion + driver.surround_height_mm + policy.c_req_mm
-        prism = Prism(centre_xy_mm=(0.0, y_w_mm), radius_mm=frame_r,
-                      z0_mm=0.0, z1_mm=height, label="cone_keepout")
+        height = float(sweep["height_mm"])
         info = _triangle_prism_distance(surface, prism, cutoff_m=0.05)
         if bool(info["intersecting"]) or float(info["min_distance_m"]) <= _TOL_M:
             status = VIOLATION
         else:
             status = PASS
         rows["cone_keepout"] = {
-            "status": status, "height_mm": float(height),
-            "radius_mm": float(frame_r),
+            "status": status, "height_mm": height,
+            "radius_mm": float(sweep["radius_mm"]),
+            "radius_mode": sweep["radius_mode"],
+            "excursion_mm": float(sweep["excursion_mm"]),
+            "excursion_source": sweep["excursion_source"],
             "min_distance_mm": float(info["min_distance_m"] * 1e3),
             "intersecting": bool(info["intersecting"]),
             "witness_horn_mm": None if info.get("witness_horn_m") is None
             else [float(v) * 1e3 for v in info["witness_horn_m"]],
+            "witness_solid_mm": None if info.get("witness_solid_m") is None
+            else [float(v) * 1e3 for v in info["witness_solid_m"]],
             "solid": prism.to_dict(),
         }
     statuses.append(rows["cone_keepout"]["status"])
+
+    if policy.profile == "freestanding":
+        # Shadow is reported against the moving-cone silhouette when known,
+        # else the frame circle as an explicitly-labelled proxy.  It is a
+        # diagnostic row only and is never appended to ``statuses``.
+        if driver.moving_diameter_mm is not None:
+            shadow_radius = driver.moving_diameter_mm / 2.0
+            shadow_mode = "moving_diameter"
+        elif driver.frame_radius_mm is not None:
+            shadow_radius = driver.frame_radius_mm
+            shadow_mode = "woofer_frame_outer_radius_proxy"
+        else:
+            shadow_radius = None
+            shadow_mode = "unknown"
+        if shadow_radius is not None:
+            rows["cone_shadow"] = projected_cone_shadow(
+                surface, centre_xy_mm=(0.0, float(y_w_mm)),
+                radius_mm=float(shadow_radius), radius_mode=shadow_mode,
+                step_mm=2.0)
+        else:
+            rows["cone_shadow"] = {"status": UNPROVEN,
+                                   "reason": "no cone/frame radius known for shadow",
+                                   "is_collision": False}
 
     if driver.port_position in policy.port_positions_supported:
         rows["port_keepout"] = {"status": PASS,
@@ -774,7 +977,63 @@ def evaluate_f3(surface: collision.Surface, *, cabinet: Cabinet, driver: DriverG
 def evaluate_f4(surface: collision.Surface, *, driver: DriverGeometry,
                 dy_mm: float, dz_mm: float, y_w_mm: float,
                 policy: PlacementPolicy) -> PredicateResult:
-    """F4 driver safety: cone excursion + surround against the horn's lower surface."""
+    """F4 driver safety: cone excursion + surround against the horn's lower surface.
+
+    Freestanding: the *same* finite sweep prism as F2 (surround + excursion +
+    ``c_req``, exact triangle-vs-prism distance on the placed surface), so
+    F2/F4 cannot disagree and triangle interiors crossing the footprint are
+    caught even when every vertex lies outside it.  Legacy: the historical
+    vertex-only test, preserved for replay.
+    """
+    if policy.profile == "freestanding":
+        sweep = cone_sweep_prism(driver, y_w_mm=y_w_mm, policy=policy)
+        prism = sweep["prism"]
+        if prism is None:
+            measured = {k: sweep[k] for k in
+                        ("radius_mode", "radius_mm", "excursion_mm",
+                         "excursion_source", "known_height_mm") if k in sweep}
+            return PredicateResult(
+                predicate="F4_excursion", status=UNPROVEN, measured=measured,
+                witness={"reason": sweep["reason"],
+                         "cone_radius_mm": sweep.get("radius_mm")})
+        placed = collision.transform_surface(surface,
+                                             translation_mm=(0.0, float(dy_mm),
+                                                             float(dz_mm)))
+        info = _triangle_prism_distance(placed, prism, cutoff_m=0.05)
+        violating = bool(info["intersecting"]) \
+            or float(info["min_distance_m"]) <= _TOL_M
+        status = VIOLATION if violating else PASS
+        measured = {
+            "z_envelope_mm": float(sweep["height_mm"]),
+            "sweep_height_mm": float(sweep["height_mm"]),
+            "min_distance_mm": float(info["min_distance_m"] * 1e3),
+            "intersecting": bool(info["intersecting"]),
+            "exact": bool(info["exact"]),
+            "radius_mm": float(sweep["radius_mm"]),
+            "radius_mode": sweep["radius_mode"],
+            "excursion_mm": float(sweep["excursion_mm"]),
+            "excursion_source": sweep["excursion_source"],
+            "solid": prism.to_dict(),
+            "method": info.get("method"),
+            "shared_with_F2": True,
+        }
+        witness = {
+            "min_distance_mm": float(info["min_distance_m"] * 1e3),
+            "z_envelope_mm": float(sweep["height_mm"]),
+            "cone_radius_mm": float(sweep["radius_mm"]),
+            "witness_horn_mm": None if info.get("witness_horn_m") is None
+            else [float(v) * 1e3 for v in info["witness_horn_m"]],
+            "witness_solid_mm": None if info.get("witness_solid_m") is None
+            else [float(v) * 1e3 for v in info["witness_solid_m"]],
+            "reason": ("horn material inside the finite cone sweep "
+                       "(surround + excursion + c_req)"
+                       if violating else
+                       "horn material clear of the finite cone sweep; "
+                       "front-projection overlap alone is not a collision"),
+        }
+        return PredicateResult(predicate="F4_excursion", status=status,
+                               measured=measured, witness=witness,
+                               detail={"shared_sweep_prism": prism.to_dict()})
     if driver.frame_radius_mm is None:
         return PredicateResult(
             predicate="F4_excursion", status=UNPROVEN,

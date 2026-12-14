@@ -54,7 +54,17 @@ def max_inradius_mm(surface: collision.Surface) -> float:
 
 
 def dz_bounds(request: "FrontierRequest") -> tuple[float, float]:
-    """Signed depth bounds from the mesh and the declared rear extent (D-06 P_fwd=0)."""
+    """Signed depth bounds.
+
+    Legacy flush (D-06): mouth at ``forward_projection_mm``, rear at the
+    cabinet back plane.  Freestanding (owner 2026-12-14): the finite explicit
+    translation bounds carried by the policy (from the caller's existing
+    spec) -- no forced ``mouth_z <= 0``, no forced rear extent inside the
+    cabinet, and no larger magic projection number.
+    """
+    if request.policy.profile == "freestanding":
+        lo, hi = request.policy.dz_bounds_mm
+        return float(lo), float(hi)
     z = request.horn.points[:, 2] * 1e3
     z_max = float(z.max())
     z_min = float(z.min())
@@ -88,6 +98,10 @@ class FrontierRequest:
     include_compression: bool = True
     refine_dz: bool = True
     label: str = ""
+    #: Explicit sampled heights for the freestanding profile (bounded dy
+    #: sampling).  ``None`` derives the grid from ``policy.dy_bounds_mm``.
+    #: Legacy bisection ignores this field.
+    dy_mm: tuple[float, ...] | None = None
 
     def __post_init__(self) -> None:
         if self.clearance not in ("v1", "v2"):
@@ -129,6 +143,19 @@ class FrontierRequest:
     def dz_values(self) -> tuple[float, ...]:
         return self.dz_mm if self.dz_mm is not None else self.default_dz_grid()
 
+    def dy_values(self) -> tuple[float, ...]:
+        """Freestanding explicit dy grid (never the min_legal_dy gate)."""
+        if self.dy_mm is not None:
+            return tuple(float(v) for v in self.dy_mm)
+        if self.policy.profile != "freestanding":
+            raise C.DataQualityError("dy_values exists only for the freestanding profile")
+        lo, hi = (float(v) for v in self.policy.dy_bounds_mm)
+        step = float(self.policy.y_w_step_mm)
+        values = np.arange(lo, hi + 1e-9, step)
+        if values.size == 0 or abs(values[-1] - hi) > 1e-9:
+            values = np.append(values, hi)
+        return tuple(float(v) for v in values)
+
     # ------------------------------------------------------------------ solids
     def solids(self, *, dy_mm: float, dz_mm: float, y_w_mm: float
                ) -> tuple[list[tuple[str, Any, float]], list[tuple[str, str]]]:
@@ -156,6 +183,13 @@ class FrontierRequest:
                   or self.compression.body_length_mm is None):
                 missing.append(("compression_driver",
                                 "compression-driver body diameter/length missing"))
+            elif policy.profile == "freestanding":
+                # The driver body moves *with* the horn and mates to it by
+                # design, so horn-vs-own-driver is not a clearance predicate.
+                # _evaluate_pose checks the body prism against cabinet /
+                # woofer frame / support instead.  Missing dimensions above
+                # still record UNPROVEN.
+                pass
             else:
                 solids.append(("compression_driver", F.Prism(
                     centre_xy_mm=(0.0, dy_mm),
@@ -258,6 +292,44 @@ def _evaluate_pose(request: FrontierRequest, *, dy_mm: float, dz_mm: float,
                        dy_mm=dy_mm, dz_mm=dz_mm, y_w_mm=y_w_mm, policy=request.policy)
     f4 = F.evaluate_f4(request.horn, driver=request.driver, dy_mm=dy_mm, dz_mm=dz_mm,
                        y_w_mm=y_w_mm, policy=request.policy)
+    if request.policy.profile == "freestanding" and request.include_compression \
+            and request.compression is not None \
+            and request.compression.body_diameter_mm is not None \
+            and request.compression.body_length_mm is not None:
+        # Compression-driver body as a moving-with-horn solid, checked against
+        # cabinet / woofer frame / support (not against its own horn).
+        body = F.Prism(centre_xy_mm=(0.0, float(dy_mm)),
+                       radius_mm=float(request.compression.body_diameter_mm) / 2.0,
+                       z0_mm=float(dz_mm) - float(request.compression.body_length_mm),
+                       z1_mm=float(dz_mm), label="compression_driver_body")
+        body_solids: list[tuple[str, Any, float]] = []
+        for name, solid, gap_m in solids:
+            if name == "compression_driver":
+                continue
+            body_solids.append((f"compression_body_vs_{name}", solid, gap_m))
+        if body_solids:
+            body_f1 = F.evaluate_f1(F.prism_surface(body), body_solids,
+                                    method=request.clearance)
+            rows = dict(f1.measured.get("solids", {}))
+            rows.update(body_f1.measured.get("solids", {}))
+            status = F.worst_status((f1.status, body_f1.status))
+            witness = dict(f1.witness)
+            if body_f1.status == VIOLATION or (
+                    status == VIOLATION and body_f1.witness.get("worst_solid")):
+                witness = {"worst_solid": body_f1.witness.get("worst_solid"),
+                           "min_distance_mm": body_f1.witness.get("min_distance_mm"),
+                           "solid": body_f1.witness.get("worst_solid"),
+                           "witness_horn_mm": body_f1.witness.get("witness_horn_mm"),
+                           "witness_solid_mm": body_f1.witness.get("witness_solid_mm"),
+                           "horn_solid": dict(f1.witness)}
+            witness["compression_driver_body"] = {
+                "status": body_f1.status,
+                "solids": body_f1.measured.get("solids", {})}
+            f1 = PredicateResult(
+                predicate=f1.predicate, status=status,
+                measured={"solids": rows}, witness=witness,
+                detail={**dict(f1.detail),
+                        "compression_driver_body": body_f1.measured.get("solids", {})})
     return f1, f2, f3, f4, missing
 
 
@@ -386,7 +458,9 @@ def _pose_record(request: FrontierRequest, *, dy: float, dz: float, y_w: float,
         predicates={"F1": f1, "F2": f2, "F3": f3, "F4": f4},
         placement_status=status, refusal_reasons=tuple(reasons),
         monotone_check=dict(monotone),
-        frontier_refinement={"method": "coarse_to_fine_v1",
+        frontier_refinement={"method": ("freestanding_explicit_grid_v1"
+                                        if request.policy.profile == "freestanding"
+                                        else "coarse_to_fine_v1"),
                              "clearance_method": request.clearance},
         geometry_proxy=geometry_proxy)
 
@@ -414,7 +488,11 @@ def _evaluate_row(request: FrontierRequest, *, dz: float, y_w: float,
     f1, f2, f3, f4, missing = _evaluate_pose(request, dy_mm=dy, dz_mm=float(dz),
                                              y_w_mm=float(y_w))
     statuses = (f1.status, f2.status, f3.status, f4.status)
-    if VIOLATION in statuses or UNPROVEN in statuses:
+    # A measured VIOLATION is never relabelled proxy_only merely because some
+    # other solid is missing (owner 2026-12-14).
+    if VIOLATION in statuses:
+        status = "refused"
+    elif UNPROVEN in statuses:
         status = "proxy_only" if missing else "refused"
     else:
         status = "optimized_v1"
@@ -511,8 +589,62 @@ def _refine_dz_rows(request: FrontierRequest, rows: list[Mapping[str, Any]],
         "vertex_event_evaluations": events_used, "added_rows": len(added)}
 
 
+def _evaluate_freestanding_grid(
+        request: FrontierRequest) -> FrontierResult:
+    """Explicit bounded (dz, y_w, dy) sampling for the freestanding profile.
+
+    ``min_legal_dy_mm`` is a seed only here, never a gate: a pose whose horn
+    points all sit forward of the baffle (seed ``None``) is sampled like any
+    other, F1/F2/driver-body physical safety and F3 support stay separate,
+    F4 shares the exact F2 sweep, and multiple legal heights are preserved
+    (the minimum dy is not necessarily the acoustically best).
+    """
+    candidates: list[PlacementCandidateV1] = []
+    ledger: list[Mapping[str, Any]] = []
+    for dz in request.dz_values():
+        for y_w in request.y_w_values():
+            for dy in request.dy_values():
+                f1, f2, f3, f4, missing = _evaluate_pose(
+                    request, dy_mm=float(dy), dz_mm=float(dz), y_w_mm=float(y_w))
+                statuses = (f1.status, f2.status, f3.status, f4.status)
+                if VIOLATION in statuses:
+                    status = "refused"
+                elif UNPROVEN in statuses:
+                    status = "proxy_only"
+                else:
+                    status = "freestanding_legal"
+                monotone = {"status": "freestanding_explicit_grid",
+                            "dy_mm": float(dy), "dz_mm": float(dz),
+                            "seed_min_legal_dy_mm": assembly_pose.min_legal_dy_mm(
+                                request.horn.points * 1e3, dz_mm=float(dz),
+                                cabinet={"external_width_mm": request.cabinet.width_mm,
+                                         "external_height_mm": request.cabinet.height_mm,
+                                         "external_depth_mm": request.cabinet.depth_mm},
+                                clearance_mm=request.policy.c_req_mm)}
+                candidate = _pose_record(
+                    request, dy=float(dy), dz=float(dz), y_w=float(y_w), f1=f1, f2=f2,
+                    f3=f3, f4=f4, missing=missing, monotone=monotone, status=status)
+                candidates.append(candidate)
+                ledger.append({
+                    "dz_mm": float(dz), "y_w_mm": float(y_w), "dy_mm": float(dy),
+                    "s_y_mm": float(abs(dy - y_w)), "status": status,
+                    "predicates": {k: p.status for k, p in
+                                   (("F1", f1), ("F2", f2), ("F3", f3), ("F4", f4))},
+                    "pose_id": candidate.pose_id})
+    refinement = {"method": "freestanding_explicit_grid_v1",
+                  "coarse_rows": len(ledger),
+                  "feasible_rows": len(candidates),
+                  "infeasible_rows": sum(1 for r in ledger
+                                         if r["status"] == "refused"),
+                  "added_rows": 0}
+    return FrontierResult(request=request, candidates=tuple(candidates),
+                          ledger=tuple(ledger), refinement=refinement)
+
+
 def run_frontier(request: FrontierRequest) -> FrontierResult:
     """Run the deterministic coarse-to-fine frontier and keep the whole ledger."""
+    if request.policy.profile == "freestanding":
+        return _evaluate_freestanding_grid(request)
     max_inradius = max_inradius_mm(request.horn)
     candidates: list[PlacementCandidateV1] = []
     rows: list[Mapping[str, Any]] = []
@@ -552,6 +684,15 @@ def fixed_pose_control(request: FrontierRequest, *, dy_mm: float, dz_mm: float,
     max_inr = max_inradius_mm(request.horn)
     f1, f2, f3, f4, missing = _evaluate_pose(request, dy_mm=dy_mm, dz_mm=dz_mm,
                                              y_w_mm=y_w_mm)
+    if request.policy.profile == "freestanding":
+        # Same pose, same policy: a freestanding fixed pose must not be
+        # silently relabelled as the historical flush control by this layer.
+        return _pose_record(
+            request, dy=dy_mm, dz=dz_mm, y_w=y_w_mm, f1=f1, f2=f2, f3=f3, f4=f4,
+            missing=missing,
+            monotone={"status": "fixed_pose_freestanding",
+                      "max_inradius_mm": max_inr},
+            status="fixed_pose_control")
     candidate = _pose_record(
         request, dy=dy_mm, dz=dz_mm, y_w=y_w_mm, f1=f1, f2=f2, f3=f3, f4=f4,
         missing=missing,

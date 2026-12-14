@@ -9,6 +9,11 @@ Never generalize acoustic formulas, targets or heuristics across typologies with
 applicability; Keele mouth sizing is not a universal limit, and CD scoring is not imposed on
 intentionally non-CD horns. New construction/objective priorities: `hornlab-typology-research`.
 
+**Understanding, changing or creating a horn type:** start at
+[`docs/knowledge/FAMILY_MAP.md`](docs/knowledge/FAMILY_MAP.md). It lists every type in the code with its card,
+source and the skills to use in order. Check it for settled negatives before proposing a shape. A new or changed type
+is not done until its map row, card entry and laws are updated; `tests/test_family_map.py` enforces the row.
+
 ## Precedence (which instruction wins)
 
 1. Dated **owner amendments in this file** override older plan or handoff text.
@@ -49,6 +54,21 @@ The owner delegated the Rev 6 decisions; they are recorded in `docs/plan/HORNFAB
 Sanctioned for this campaign: `search.fitness: speaker_v1` (opt-in, not an objective version, never ranked against J or F); the brief
 `compact355_80x50_xo900_c12_v1`; and read-only detached runtime worktrees `hornlab-runtime-rev6*`, used only by the GPU queue. The one-constant-angle rule,
 size policy and frozen contracts are unchanged.
+
+## Owner amendment 2026-12-14: freestanding horn placement
+
+A freestanding horn is a separate object that may hang in front of the cabinet, below
+its top edge, and overlap the woofer cone in front projection. Two-dimensional overlap
+(front-view silhouette, AABB, or cabinet-envelope overlap) is **not** a collision and
+never an automatic refusal; acoustic shadowing is a diagnostic with no hard percentage
+limit and is decided by phase-correct installed acoustics. Only actual finite 3-D solid
+penetration, clearance below `c_req`, or interference with the moving cone/frame sweep
+refuses a pose. The legacy flush policy (`geometry_first_placement_v1`) is preserved as
+the historical control; the freestanding profile
+(`geometry_first_placement_freestanding_v1`, explicit spec translation bounds, no forced
+mouth flush and no forced rear extent inside the cabinet) is a separate versioned
+policy/digest. Unknown support/geometry/excursion stays UNPROVEN; this amendment does
+not promote unsupported placements or authorize new solves.
 
 ## One consolidated checkout (owner amendment 2026-11-12)
 
@@ -223,6 +243,7 @@ Skills (`.claude/skills/`): `hornlab-gpu-job`, `hornlab-night-queue`, `hornlab-e
 Domain specialists (project config, `agents.<id>`): `horn-acoustics`, `horn-geometry`,
 `horn-optimization`, `horn-systems`, `horn-research` (read-only) and `horn-verifier` (read-only).
 They are advisory routing plus explicit skills; they do not add scientific authority.
+Claude Code has `horn-geometry`, `horn-research` and `horn-verifier` in `.claude/agents/`.
 Umbrella sessions get the skills through `Hrns/.opencode/opencode.jsonc`; verify with
 `opencode debug skill`. If a skill is unavailable, move to the canonical checkout (see
 `docs/guides/AGENT_BOOTSTRAP_CONTAINER.md`).
