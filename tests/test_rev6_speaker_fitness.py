@@ -155,6 +155,108 @@ def test_the_searches_own_lock_is_reentrant_for_the_in_loop_solve(tmp_path):
     assert not (tmp_path / ".gpu.lock").exists()
 
 
+def _foreign_lock(root: Path, command: str) -> Path:
+    """A live-holder lock file written by something else: no HORNLAB_GPU_LOCK_OWNER in this
+    process, so the holder is foreign exactly as another lane's search looks to us."""
+    import os
+    from hornlab_search.search.gpulock import _lock_path
+    path = _lock_path(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"pid": os.getpid(), "user": "other-lane", "command": command,
+                                "start_time": "2026-12-12T12:02:10"}), encoding="utf-8")
+    return path
+
+
+def test_the_in_loop_solve_takes_the_runs_root_of_its_own_search(tmp_path, monkeypatch):
+    """Regression (smoke 20261212T171750Z-screen-b62d67): ``search --runs-dir runs/smoke_x``
+    locked ``runs/smoke_x/.gpu.lock`` while the in-loop installed solve fell back to the repo
+    root, hit rev6c's live holder, and turned an infrastructure refusal into a J=1000 design row
+    (``strict_uneligible_seed`` with 0 valid candidates).  The solve must nest under the search's
+    own root; a live lock at a *different* root must not cost the candidate its score.
+    """
+    from types import SimpleNamespace
+
+    from hornlab_search.system import speaker_solve as ss
+
+    class FakeResponse:
+        freqs_hz = np.array([300.0, 400.0])
+        h_angles_deg = np.linspace(-90.0, 90.0, 73)
+        channel_tags = np.array([2, 3, 4])
+        channel_pressure = np.zeros((2, 3, 2, 73), dtype=complex)
+        balloon_dirs = np.tile(np.array([0.0, 0.0, 1.0]), (8, 1))
+        channel_sphere_pressure = np.zeros((2, 3, 8), dtype=complex)
+        impedance_matrix = np.zeros((2, 3, 3), dtype=complex)
+        n_dof = 10
+        tag_areas_m2 = {2: 1.0}
+        meta = {"angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, "
+                                    "+angle = +Y on vertical",
+                "balloon_layout": "theta-major; theta 0..180 from +Z", "cuda_fused": True,
+                "source_motion": "axial", "spl_reference": "absolute dB"}
+
+    repo_runs = tmp_path / "repo_runs"          # stands in for <repo>/runs, held by another lane
+    foreign = _foreign_lock(repo_runs, "hornlab-search search --config g4_v2p_wall_seed.yaml (pid "
+                                       "of another lane)")
+
+    def fake_solve(*args, **kwargs):
+        # The real call is the lock + solve; keep the lock, fake only the GPU work.  ``None`` here
+        # is the old behaviour (solve_installed's repo default), which the fix must not use.
+        root = kwargs.get("runs_root") or repo_runs
+        with gpu_lock("fake in-loop installed solve", runs_root=root, policy="refuse"):
+            return FakeResponse(), 1.5
+
+    design_hash = "b" * 12
+    runs_root = tmp_path / "runs"
+    run_dir = runs_root / "20261213T000000Z-screen-000001"
+    (run_dir / "designs" / design_hash).mkdir(parents=True)
+    sf.speaker_case_dir(run_dir, design_hash).mkdir(parents=True)
+    built = SimpleNamespace(record={"design_hash": design_hash, "box": "12in"},
+                            mesh_path=tmp_path / "mesh.msh", info={"points": 10},
+                            frame_origin_m=(0.0, 0.0, 0.0))
+    (tmp_path / "mesh.msh").write_bytes(b"mesh")
+    monkeypatch.setattr(ss, "build_installed", lambda *a, **k: built)
+    monkeypatch.setattr(ss, "solve_installed", fake_solve)
+    # build_installed creates the case mesh in the real path; the fake build does not.
+    (sf.speaker_case_dir(run_dir, design_hash) / "mesh.msh").write_bytes(b"mesh")
+    monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
+    monkeypatch.setattr(sf, "_cache_is_current", lambda *a, **k: None)
+    score = SimpleNamespace(l_spk=2.0, terms={"score_id": sf.SCORE_ID},
+                            freqs_hz=list(FakeResponse.freqs_hz),
+                            choice=SimpleNamespace(xo_hz=800.0, crossover_type="LR2",
+                                                   relative_delay_ms=0.0, polarity_woofer=-1.0))
+    monkeypatch.setattr(sf, "_score_stored", lambda case_dir, design_dir: score)
+    monkeypatch.delenv("HORNLAB_GPU_LOCK_OWNER", raising=False)
+
+    dummy = type("D", (), {"hash": lambda self: design_hash})()
+    value, terms = sf.speaker_terms_for(
+        dummy, object(), run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
+        backend=None, f_value=0.5,
+        f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0})
+
+    assert terms["speaker_status"] == "solved", terms.get("speaker_reason")
+    assert terms["speaker_l_spk"] == 2.0
+    assert value == pytest.approx(2.0 + sf.KAPPA * 0.5, abs=1e-9)
+    assert sf._runs_root_of(run_dir) == runs_root
+    # the foreign holder is untouched: the fix nests under our own root, it never steals or
+    # deletes another lane's lock
+    holder = json.loads(foreign.read_text(encoding="utf-8"))
+    assert holder["command"].startswith("hornlab-search search --config g4")
+
+
+def test_a_mismatched_lock_root_is_what_turned_busy_into_a_penalty(tmp_path, monkeypatch):
+    """The failure mode itself, pinned: the OLD behaviour (repo-root lock) refuses a live foreign
+    holder and the candidate becomes UNSOLVED_VALUE.  Kept as the negative control for the fix
+    above; it documents why the runs root must travel with the candidate."""
+    from hornlab_search.search.gpulock import GpuBusyError
+
+    repo_runs = tmp_path / "repo_runs"
+    _foreign_lock(repo_runs, "another lane's search")
+    monkeypatch.delenv("HORNLAB_GPU_LOCK_OWNER", raising=False)
+    with pytest.raises(GpuBusyError):
+        with gpu_lock("old in-loop default (repo root)", runs_root=repo_runs, policy="refuse"):
+            pass
+
+
+
 # --------------------------------------------------------------------------- cache / re-score
 
 @pytest.fixture

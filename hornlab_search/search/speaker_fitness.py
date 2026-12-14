@@ -37,10 +37,13 @@ installed frequency grid, the box and the score id.
 
 GPU lock
 --------
-``evaluate()`` runs inside the search's own ``runs/.gpu.lock``.  ``gpu_lock`` advertises its
-holder through ``HORNLAB_GPU_LOCK_OWNER``, and a nested acquisition whose env pid matches the
-lock file's pid yields without touching the file — so the in-loop solve nests correctly under
-``policy="refuse"`` and still refuses a genuine collision with another lane.
+``evaluate()`` runs inside the search's own ``<runs root>/.gpu.lock`` (the root is the one the
+CLI took, i.e. ``--runs-dir``).  ``gpu_lock`` advertises its holder through
+``HORNLAB_GPU_LOCK_OWNER``, and a nested acquisition whose env pid matches the lock file's pid
+yields without touching the file - so the in-loop solve nests correctly under ``policy="refuse"``
+and still refuses a genuine collision with another lane.  The nested solve therefore takes the
+*same* root as the owning search (:func:`_runs_root_of`), never the repo default; a mismatch would
+turn a foreign GPU holder into a 1000-point "design" row.
 """
 from __future__ import annotations
 
@@ -318,9 +321,26 @@ def _cache_is_current(case_dir: Path, design_hash: str, box: str, model: str) ->
     return record
 
 
+def _runs_root_of(run_dir) -> Path:
+    """The runs root whose ``.gpu.lock`` the search that owns *run_dir* holds.
+
+    ``run_dir`` is always ``<runs root>/<run id>`` (``hornlab_search.search.rundir``), and the
+    CLI takes its lock at ``--runs-dir/.gpu.lock``.  The in-loop installed solve must nest under
+    that same lock: with a non-default ``--runs-dir`` it used to fall back to ``<repo>/runs``,
+    miss the reentrancy match and refuse against whatever held the repo lock (smoke
+    ``20261212T171750Z-screen-b62d67``: `GpuBusyError` -> ``installed_solve_failed`` ->
+    J=1000 -> ``strict_uneligible_seed``, no design row).
+    """
+    return Path(run_dir).parent
+
+
 def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_hash: str,
-                     half: bool = True) -> dict:
-    """Build + one installed solve + score, stored atomically; returns the cache record."""
+                     half: bool = True, runs_root: Path | str | None = None) -> dict:
+    """Build + one installed solve + score, stored atomically; returns the cache record.
+
+    ``runs_root`` is the lock root of the search that owns this candidate (see
+    :func:`_runs_root_of`); ``None`` keeps the standalone default (``<repo>/runs``).
+    """
     from ..system import speaker_solve, speaker_score
 
     built = speaker_solve.build_installed(design, cfg, box, case_dir, half=bool(half),
@@ -328,7 +348,7 @@ def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_h
     response, seconds = speaker_solve.solve_installed(
         built.mesh_path, built.info, speaker_solve.installed_frequencies(),
         built.frame_origin_m, speaker_solve.DISTANCE_M,
-        backend=backend, manage_worker=False)
+        backend=backend, manage_worker=False, runs_root=runs_root)
     if response.channel_pressure is None or response.channel_sphere_pressure is None:
         raise RuntimeError("the installed solve returned no per-tag complex fields")
     arrays = {
@@ -425,7 +445,8 @@ def speaker_terms_for(design, cfg, *, run_dir, design_dir, backend, f_value: flo
         stored = _cache_is_current(case_dir, design_hash, box_name, model)
         if stored is None:
             solved = _solve_and_store(design, cfg, case_dir=case_dir, box=box_name,
-                                      backend=backend, design_hash=design_hash, half=half)
+                                      backend=backend, design_hash=design_hash, half=half,
+                                      runs_root=_runs_root_of(run_dir))
             terms.update({"speaker_solve_seconds": solved["seconds"],
                           "speaker_solve_dofs": solved["dofs"],
                           "speaker_solve_frequencies": solved["n_frequencies"],

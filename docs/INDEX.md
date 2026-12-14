@@ -8,7 +8,7 @@
 
 [Geometry review: compact 80x60 radial variants (2026-12-12)](evidence/geom_review_2026-12-12/GEOMETRY_EVIDENCE.md) - **GEOMETRY EVIDENCE / NO ACOUSTIC CLAIM**: signed H/V radial relief v2, independent H/V returns and depth, ES600 swept-panel v3 junction/diagonal diagnostic, throat area/curvature/fidelity, 420x240/470x270/495x310 seeds; 12-screen queue armed behind the live G4 solve.
 
-[Rev 6.2 whole-loudspeaker campaign (2026-12-11)](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) - **LIVE**: Queue 1 launched from the frozen runtime `hornlab-runtime-rev6a`; state [STATE_W0](evidence/campaign_rev6_2026-12-12/STATE_W0.md), runtime proof [REV6_RUNTIME_PROOF](evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md), queue script [rev6_installed.py](evidence/campaign_rev6_2026-12-12/queue/rev6_installed.py); §11 decisions resolved by the owner.
+[Rev 6.2 whole-loudspeaker campaign (2026-12-11)](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) - **LIVE**: Queue 1 launched from the frozen runtime `hornlab-runtime-rev6a`; state [STATE_W0](evidence/campaign_rev6_2026-12-12/STATE_W0.md), runtime proof [REV6_RUNTIME_PROOF](evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md), queue script [rev6_installed.py](evidence/campaign_rev6_2026-12-12/queue/rev6_installed.py); S3 replay root cause + queued rerun [S3_REPLAY_ROOT_CAUSE](evidence/campaign_rev6_2026-12-12/speaker/S3_REPLAY_ROOT_CAUSE_2026-12-13.md); §11 decisions resolved by the owner.
 
 [Successor manifest (2026-12-11)](evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md) - **STAGED, NOT LAUNCHED**: repaired P1-P4 continuation (`r2`/`r3`/`r4`), compensated caps, holds and admission receipts.
 
