@@ -777,6 +777,9 @@ class App:
         if sub == "specs" and len(parts) == 1:
             from . import data_hw_new as NEW
             return NEW.hw_specs(self.root)
+        if sub == "spec" and len(parts) == 1:
+            from . import data_hw_new as NEW
+            return NEW.load_spec(self.root, (q.get("path") or [""])[0])
         if sub == "overview" and len(parts) == 1:
             return HW.hw_overview(self.root, self.system_store)
         if sub == "stage-options" and len(parts) == 1:

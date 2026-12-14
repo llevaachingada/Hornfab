@@ -231,6 +231,28 @@ def test_save_spec_refuses_an_invalid_spec_with_the_parser_message(tmp_path: Pat
         H.save_spec(tmp_path / "repo", "bad", doc)
 
 
+def test_load_spec_reopens_a_saved_user_spec(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    rel = H.save_spec(root, "my_spec", _spec_doc())
+    got = H.load_spec(root, rel)
+    assert got["source"] == rel and got["path"] == rel
+    assert got["spec"]["experiment_id"] == "two_way_80x50_700_pilot"
+    assert H.load_spec(root, "my_spec.yaml")["path"] == rel
+    assert set(got["spec"]) == set(H.hw_spec_defaults(REPO)["spec"])
+
+
+@pytest.mark.parametrize("path", [
+    "../escape.yaml", "a/b.yaml", "missing.yaml", "", "..", None, "bad space.yaml",
+])
+def test_load_spec_refuses_traversal_and_missing(tmp_path: Path, path) -> None:
+    root = tmp_path / "repo"
+    base = root / "examples" / "systems" / "user"
+    base.mkdir(parents=True, exist_ok=True)
+    (base / "ok.yaml").write_text("not: [valid\n", encoding="utf-8")
+    with pytest.raises((ValueError, FileNotFoundError)):
+        H.load_spec(root, path)
+
+
 # --------------------------------------------------------------------------- hw-screen argv
 
 

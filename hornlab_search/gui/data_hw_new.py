@@ -52,6 +52,7 @@ __all__ = [
     "hw_specs",
     "validate_spec",
     "save_spec",
+    "load_spec",
     "screen_argv",
 ]
 
@@ -409,6 +410,31 @@ def hw_specs(root: str | Path) -> dict:
             entry.update(ok=True, experiment_id=spec.experiment_id, error=None)
         specs.append(entry)
     return {"specs": specs, "notes": notes}
+
+
+def load_spec(root: str | Path, path: Any) -> dict:
+    """Read one saved user spec under ``examples/systems/user/`` through the frozen parser.
+
+    Accepts the repo-relative label returned by :func:`hw_specs` (or the bare file name).  Only a
+    file directly in the user dir with a validated name is readable; the result is the same
+    ``{"source", "path", "spec"}`` shape :func:`hw_spec_defaults` returns, so the guided wizard can
+    reopen a saved spec.  Read-only, never writes.
+    """
+    repo = _root(root)
+    base = (repo / USER_SPEC_DIR).resolve()
+    raw_path = str(path or "").strip()
+    name = raw_path.replace("\\", "/").split("/")[-1]
+    if not name or not _KEY_PART.fullmatch(Path(name).stem):
+        raise ValueError("spec must be a saved user spec under examples/systems/user/")
+    target = (base / name).resolve()
+    if target.parent != base:
+        raise ValueError("spec must be a saved user spec under examples/systems/user/")
+    if not target.is_file():
+        raise FileNotFoundError((USER_SPEC_DIR / name).as_posix())
+    raw = yaml.safe_load(target.read_text(encoding="utf-8")) or {}
+    spec = C.parse_system_spec_dict(raw)
+    rel = (USER_SPEC_DIR / name).as_posix()
+    return {"source": rel, "path": rel, "spec": _spec_dict(spec)}
 
 
 def validate_spec(payload: Mapping[str, Any]) -> dict:

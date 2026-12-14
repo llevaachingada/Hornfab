@@ -711,6 +711,7 @@ const fixedRequests = [];
 let fixedDeferred = null;
 
 const discoveryRequests = [];
+const specFetches = [];
 let discoveryDeferred = null;
 let discoveryError = null;
 const discoveryPayload = (n) => ({
@@ -1082,6 +1083,15 @@ async function fakeFetch(input, init = {}) {
   if (path === "/api/hw/drivers") return json(driversPayload());
   if (path === "/api/hw/spec-defaults") return json(specDefaultsPayload());
   if (path === "/api/hw/specs") return json(specsPayload());
+  if (path === "/api/hw/spec") {
+    const p = url.searchParams.get("path") || "";
+    specFetches.push(p);
+    if (p === "examples/systems/user/demo_spec.yaml") {
+      const spec = { ...specDefaultsPayload().spec, experiment_id: "demo_loaded_system" };
+      return json({ source: p, path: p, spec });
+    }
+    return json({ error: "saved spec not found" }, 404);
+  }
   if (path === "/api/jobs") return json([]);
   if (path.startsWith("/api/job/")) return json({ id: "job", status: "done", log_tail: [] });
   if (path === "/api/hw/compare-matrix") return json(matrixPayload());
@@ -1484,6 +1494,12 @@ function geometryAssert(host, tag) {
   name.value = "example"; name.dispatchEvent({type:"input",target:name});
   assert.equal(root.querySelector("#hwn-save").disabled, true);
   assert.ok(root.querySelector("#hwn-save-why").innerHTML.includes("read-only preview only"));
+  const loadBtn = root.querySelector(".hwn-load-spec");
+  assert.ok(loadBtn, "saved spec load button missing");
+  loadBtn.click();
+  await tick(8);
+  assert.equal(specFetches.at(-1), "examples/systems/user/demo_spec.yaml");
+  assert.ok(root.querySelector("#hwn-spec-source").innerHTML.includes("examples/systems/user/demo_spec.yaml"));
   disposeRoot(root);
 }
 console.log("hw GUI lifecycle ok");
@@ -1549,5 +1565,28 @@ console.log("hw GUI lifecycle ok");
   assert.ok(!root.querySelector("#hwd-report").innerHTML.includes("woofer_a"));
   assert.ok(root.querySelector("#hwd-status").textContent.includes("Cancelled"));
   assert.equal(fetchLog.filter(x => x.method === "POST" && x.path === "/api/jobs").length, jobsBefore);
+  disposeRoot(root);
+}
+// Archive discovery: saved user specs are selectable; cohort/front rows open the guided set-up.
+{
+  const {root, error} = await mountView("#/hw/discover", r => hwNew.viewHwDiscover(r));
+  assert.equal(error, null);
+  const sel = root.querySelector("#hwd-spec");
+  assert.ok(sel, "saved spec selector missing");
+  assert.ok(sel.querySelectorAll("option").some(o => o.getAttribute("value") === "examples/systems/user/demo_spec.yaml"));
+  sel.value = "examples/systems/user/demo_spec.yaml";
+  sel.dispatchEvent({type: "change", target: sel});
+  assert.ok(root.querySelector("#hwd-report").innerHTML.includes("Press Run discovery"));
+  const before = specFetches.length;
+  root.querySelector("#hwd-run").click();
+  await tick(8);
+  assert.equal(specFetches.length, before + 1);
+  assert.equal(specFetches.at(-1), "examples/systems/user/demo_spec.yaml");
+  assert.equal(discoveryRequests.at(-1).body.spec.experiment_id, "demo_loaded_system");
+  const report = root.querySelector("#hwd-report");
+  assert.ok(report.innerHTML.includes("hw/new?run=run_1"));
+  assert.ok(report.innerHTML.includes("Open this horn in the guided set-up"));
+  assert.ok(root.querySelector("#hwd-status").textContent.includes("examples/systems/user/demo_spec.yaml"));
+  assert.equal(fetchLog.filter(x => x.method === "POST" && x.path === "/api/jobs").length, 0);
   disposeRoot(root);
 }

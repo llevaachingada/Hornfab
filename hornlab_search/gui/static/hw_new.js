@@ -1336,10 +1336,37 @@ export async function viewHwNew(root, query = "") {
       <span class="pill ${s.ok ? "good" : "bad"}">${s.ok ? "valid" : "invalid"}</span>
       <span class="mono muted">${esc(s.path || "")}</span>
       ${s.experiment_id ? `<span class="muted">experiment: <code>${esc(s.experiment_id)}</code></span>` : ""}
-      ${s.ok ? `<a href="#/hw/launch?spec=${encodeURIComponent(s.path || "")}">Quick launch this spec →</a>` : ""}
+      ${s.ok ? `<button type="button" class="btn hwn-load-spec" data-path="${esc(s.path || "")}">Load into form</button>
+      <a href="#/hw/launch?spec=${encodeURIComponent(s.path || "")}">Quick launch this spec →</a>` : ""}
       ${!s.ok && s.error
         ? `<div class="alert error" role="alert" style="flex-basis:100%">${esc(s.error)}</div>` : ""}
     </div>`).join("") + note;
+    wireSpecLoadButtons();
+  }
+
+  function wireSpecLoadButtons() {
+    const host = stepBody.querySelector("#hwn-specs-list");
+    if (!host) return;
+    host.querySelectorAll(".hwn-load-spec").forEach(btn => btn.addEventListener("click", async () => {
+      const errHost = stepBody.querySelector("#hwn-save-error");
+      if (errHost) errHost.innerHTML = "";
+      btn.disabled = true;
+      try {
+        const loaded = await api("/api/hw/spec?path="
+          + encodeURIComponent(btn.getAttribute("data-path") || ""));
+        if (!state.spec || !stepBody.isConnected) return;
+        state.spec = loaded.spec;
+        state.savedPath = loaded.path;
+        state.savedSnapshot = JSON.stringify(loaded.spec);
+        state.validation = null;
+        state.specPath = null;
+        recomputeSpecPath();
+        renderStep3();
+      } catch (err) {
+        if (btn.isConnected) btn.disabled = false;
+        if (errHost) errHost.innerHTML = errBanner("Could not load the saved spec - " + err.message);
+      }
+    }));
   }
 
   async function refreshSpecs() {
@@ -1725,6 +1752,12 @@ export async function viewHwNew(root, query = "") {
       <h3 tabindex="-1" style="margin:0">4 · ${tip("hw_screen", "Screen")}</h3>
       <p class="hint" role="status">The screen is a fast CPU estimate. It narrows the field and never
         names a single winner; the numbers are estimates, not results.</p>
+      <p class="hint" role="status">This page does <b>Preview</b> (CPU screening of the current box
+        limits) and, after you save a spec, one authorized CPU <b>Screen</b> job. A screen is never
+        an installed solve. Recorded installed cases, readiness and comparisons are separate
+        read-only views: <a href="#/hw/cases">Cases</a>,
+        <a href="#/hw/compare">Compare</a>, <a href="#/hw/readiness">Readiness</a>; saved screen
+        results reopen under <a href="#/hw/screens">Screens</a>.</p>
       <dl class="hwn-summary">
         <dt>Horn</dt><dd>${a
           ? `${esc(a.name || a.asset_id)} · <span class="mono">${esc(a.asset_id)}</span>
@@ -2440,7 +2473,8 @@ const fmtFootprint = v => (v == null || !isFinite(Number(v))) ? MISSING
 function discoverSourceLabel(report, observation) {
   const source = (report.sources || {})[observation];
   if (!source) return `<span class="mono">${esc(String(observation || "").slice(0, 12))}...</span>`;
-  return `<span class="mono" title="${esc(source.observation_digest)}">${esc(source.run)}/${esc(source.design)}</span>`;
+  const href = `#/hw/new?run=${encodeURIComponent(source.run)}&design=${encodeURIComponent(source.design)}&step=2`;
+  return `<span class="mono" title="${esc(source.observation_digest)}"><a href="${esc(href)}" title="Open this horn in the guided set-up">${esc(source.run)}/${esc(source.design)}</a></span>`;
 }
 
 function discoverReportHtml(report) {
@@ -2473,7 +2507,7 @@ function discoverReportHtml(report) {
       <tbody>${observations.map((o, i) => `<tr>
         <td>${i + 1}</td><td class="mono">${esc(o.bucket)}</td><td>${esc(o.family)}</td>
         <td class="mono">${esc(o.brief_id)}</td>
-        <td class="mono">${esc(o.run)}/${esc(o.design)}</td>
+        <td class="mono"><a href="${esc(`#/hw/new?run=${encodeURIComponent(o.run)}&design=${encodeURIComponent(o.design)}&step=2`)}" title="Open this horn in the guided set-up">${esc(o.run)}/${esc(o.design)}</a></td>
         <td class="mono">${esc(o.asset_id)}</td><td>${esc(o.quality)}</td>
         <td class="mono">${fmtHz(o.freq_lo_hz)} - ${fmtHz(o.freq_hi_hz)}</td></tr>`).join("")}</tbody>
     </table></div></details>` : "";
@@ -2543,6 +2577,7 @@ export async function viewHwDiscover(root, query = "") {
   const fromUrl = Number(q.get("n"));
   const state = {
     n: DISCOVER_SIZES.includes(fromUrl) ? fromUrl : 12,
+    specPath: "",
     busy: false, report: null, error: null, note: null, controller: null,
   };
 
@@ -2551,9 +2586,10 @@ export async function viewHwDiscover(root, query = "") {
                  title: "Discover systems across the archive",
                  id: "read-only - no job dispatch" })}
     ${modeSwitchHtml("discover")}
-    <p class="hint">Scores a bounded, deterministic cohort of saved horns against the committed
-      screening spec: legal cabinet, pose and crossover hypotheses with their exact sources.
-      Nothing is launched, solved or written. Axes are screening numbers, not acoustic results.</p>
+    <p class="hint">Scores a bounded, deterministic cohort of saved horns against the screening
+      spec: legal cabinet, pose and crossover hypotheses with their exact sources. Every row links
+      to the guided set-up for the same saved horn. Nothing is launched, solved or written. Axes
+      are screening numbers, not acoustic results.</p>
     <div class="form-grid">
       <div class="form-label">Cohort size</div>
       <div class="pill-row" role="group" aria-label="Cohort size">
@@ -2561,10 +2597,18 @@ export async function viewHwDiscover(root, query = "") {
           aria-pressed="${state.n === n}">${n} horns</button>`).join("")}
       </div>
       <div class="form-label">Spec</div>
-      <p class="mono muted" style="margin:0;overflow-wrap:anywhere">
-        ${brk(specSource)} <span class="muted">- screening fidelity only${
-          savedSpecs.length ? ` - ${savedSpecs.length} saved user spec${savedSpecs.length === 1 ? "" : "s"}
-          not selectable here yet` : ""}</span></p>
+      ${savedSpecs.length
+        ? `<div class="stack" style="gap:4px">
+             <select id="hwd-spec" aria-label="Screening spec">
+               <option value="">Committed example - ${esc(specSource)}</option>
+               ${savedSpecs.map(s => `<option value="${esc(s.path || "")}">Saved: ${esc(s.name)}
+                 (${esc(s.path || "")})</option>`).join("")}
+             </select>
+             <p class="hint" style="margin:0">Screening fidelity only. A saved spec is read through
+               the frozen parser and is never modified by discovery.</p>
+           </div>`
+        : `<p class="mono muted" style="margin:0;overflow-wrap:anywhere">
+             ${brk(specSource)} <span class="muted">- screening fidelity only</span></p>`}
       <div class="form-label">Run</div>
       <div class="btn-row">
         <button type="button" class="btn" id="hwd-run">Run discovery</button>
@@ -2579,6 +2623,18 @@ export async function viewHwDiscover(root, query = "") {
   const cancelBtn = root.querySelector("#hwd-cancel");
   const statusEl = root.querySelector("#hwd-status");
   const reportEl = root.querySelector("#hwd-report");
+  const specEl = root.querySelector("#hwd-spec");
+  if (specEl) specEl.addEventListener("change", () => {
+    if (state.busy) return;
+    state.specPath = specEl.value || "";
+    state.report = null;
+    const chosen = savedSpecs.find(s => s.path === state.specPath);
+    state.note = state.specPath
+      ? `Screening spec set to saved ${chosen ? chosen.name : state.specPath}. Press Run discovery.`
+      : "Screening spec set to the committed example. Press Run discovery.";
+    statusEl.textContent = "Ready.";
+    renderReport();
+  });
 
   function setBusy(busy) {
     state.busy = busy;
@@ -2617,13 +2673,22 @@ export async function viewHwDiscover(root, query = "") {
     setBusy(true);
     statusEl.textContent = `Running a ${state.n}-horn cohort (bounded, quick screen)...`;
     try {
+      let activeSpec = spec;
+      let activeSource = specSource;
+      if (state.specPath) {
+        const loaded = await api("/api/hw/spec?path=" + encodeURIComponent(state.specPath));
+        if (controller.signal.aborted) return;
+        activeSpec = loaded.spec;
+        activeSource = loaded.source || state.specPath;
+      }
+      if (!activeSpec) throw new Error("No screening spec is available.");
       const payload = await apiPost("/api/hw/archive-discovery",
-        { n: state.n, spec }, controller.signal);
+        { n: state.n, spec: activeSpec }, controller.signal);
       if (controller.signal.aborted) return;   // late result after cancel: discarded
       state.report = payload;
       statusEl.textContent = `Done - ${state.report.counts.observations} observations, `
         + `${state.report.counts.groups} groups in ${num(state.report.timings.total_s, 1)} s.`
-        + " No job was created.";
+        + ` Spec: ${activeSource}. No job was created.`;
     } catch (err) {
       if (controller.signal.aborted) {
         state.note = "Cancelled - the server may finish its bounded CPU call, but no job was "
