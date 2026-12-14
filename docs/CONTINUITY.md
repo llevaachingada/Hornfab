@@ -1,5 +1,22 @@
 # CONTINUITY
 
+## 2026-12-14 01:30 ET (Lane A 6 h check-in) - owner night done, CMA J 3.5586, three defects stopped the tail
+
+- **GPU:** free, 0 %, 45 C, no Julia, 76.6 GB disk; no live night. Our work used 3.86 h of the 6 h
+  window (CMA 2.03 h, owner night 1.80 h, failed tail ~5 min).
+- **CMA final:** 45 rows, 9,473 GPU s, best **J 3.55855** `933f443cba78` (H 79.8/RMS 3.5, V 55.6/RMS
+  3.0, Re(z) 0.958, LFP20 545). Verify tier still owed.
+- **Owner night 20/20:** v4 `wrap220` **J 3.4900** (epw 12) beats neutral parity 3.59288; `rect6`
+  4.0906; other v4 controls 11-43. Hybrid 8 kHz: native ref 14.76, others 52-88; diagnostic only.
+  HF J values are report-only and not comparable.
+- **Three failures, all diagnosed:** (1) combined block - seedcheck argv `-m hornlab_search` (needs
+  `.cli`) and `rev6_installed.py:109` SyntaxError (lost `"/"` literals) in main and rev6c;
+  (2) BO smoke - runner `--max` slices before the already-solved skip; (3) S3 v1d -
+  `smoke_v1d_chain.py` `parents[3]` resolves to `docs`, so the `gpu-clean` interpreter is missing.
+- **Gates unchanged:** S3 unsigned, Queue 2 parked; A.9 g4 STOP / e_v2_compact REFUSED; 24 h
+  section 7.1 not met; no new B/S artifacts. Next: fix the three defects, rerun the combined block
+  from main, BO smoke and v1d, then verify the two best designs.
+
 ## 2026-12-13 23:00 ET (queue restored + BO/S3 code landed) - five-stage chain, unplug caused no loss
 
 - **Unplug:** the detached WMI controllers and the Roll V2 CMA survived; a new row landed at
