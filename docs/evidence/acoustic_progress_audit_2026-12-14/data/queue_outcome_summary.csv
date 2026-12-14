@@ -1,0 +1,10 @@
+outcome_class,n_jobs,gpu_hours,valid_rows,exit_codes_top3
+censored_live,5,0.0,0,:5
+done_scored,981,110.09,11335,0:981
+done_zero_eval,357,0.0,0,0:357
+failed,349,11.12,6676,75:211;1:99;3:16
+gated,3,0.0,0,2:2;1:1
+skipped_silent,34,0.0,0,:34
+stopped,42,0.0,0,:42
+unknown,1,0.0,0,0:1
+SUBSET gpu>0_and_valid_rows=0,66,40.52,0,0:63;75:2;1:1

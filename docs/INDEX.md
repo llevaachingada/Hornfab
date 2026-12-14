@@ -1,8 +1,14 @@
 # Docs index â€” topic catalog
 
+[Installed system readiness, phase audit, placement, validation gates and implementation assignments](plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md) (2026-12-14) — Proposed execution amendment and CPU evidence. No campaign change.
+
 [BO arm runner handoff (2026-12-13)](handoffs/BO_RUNNER_HANDOFF_2026-12-13.md) - **IMPLEMENTATION ENTRY POINT / NOT IMPLEMENTED**: the missing consumer of `rev6_bo_follow.py` journal proposals; owner approved building it now. Background, contract R1-R12, code map, four arms, open decisions, acceptance tests.
 
 [Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.
+
+[Fixed-preview controls and depth diagnosis (2026-12-14)](evidence/fixed_preview_controls_2026-12-14/README.md) - **REVIEW EVIDENCE, NO SELECTION CLAIM**: matched 80x50 controls vs the 80x60 mismatch asset; the legacy flush flag read zero for every asset because the spec could not express the required shift, not because of the brief; freestanding profile supersedes for freestanding, legacy flag preserved as the control; settled gate 428 passed / 3 skipped.
+
+[Stratified archive pilot (2026-12-14)](evidence/archive_pilot_2026-12-14/README.md) - **COUNTS ONLY, NO ACOUSTIC CLAIM**: explicit 12 then 24 observations on the freestanding profile, 16/4,410/654 and 20/8,946/968 groups/pairs/front rows, 407 evaluator files byte-identical across both runs, one-shot = incremental = permuted; historical 280/140 and 464/136/17 not reproduced.
 
 [Signed body sculpting study](evidence/fold_study_2026-12-10/README.md) - **PROVISIONAL / RESEARCH ONLY**: 100 completed screen solves, W1 replay, regional radiation and complex-loading proxy, source audit, additional parent candidates; [KH-045](knowledge/claims/KH-045_signed_body_sculpt_screen_tradeoff.md). No new solve or production ranking.
 

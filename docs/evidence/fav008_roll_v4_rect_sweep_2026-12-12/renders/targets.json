@@ -1,0 +1,44 @@
+{
+ "neutral": {
+  "label": "neutral",
+  "mesh": "docs\\evidence\\fav008_roll_v4_rect_sweep_2026-12-12\\meshes\\fav008_roll_v4_neutral\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ },
+ "rho_h30": {
+  "label": "rho_h30",
+  "mesh": "docs\\evidence\\fav008_roll_v4_rect_sweep_2026-12-12\\meshes\\fav008_roll_v4_rho_h30\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ },
+ "rho_h70": {
+  "label": "rho_h70",
+  "mesh": "docs\\evidence\\fav008_roll_v4_rect_sweep_2026-12-12\\meshes\\fav008_roll_v4_rho_h70\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ },
+ "rect6": {
+  "label": "rect6",
+  "mesh": "docs\\evidence\\fav008_roll_v4_rect_sweep_2026-12-12\\meshes\\fav008_roll_v4_rect6\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ },
+ "wrap220": {
+  "label": "wrap220",
+  "mesh": "docs\\evidence\\fav008_roll_v4_rect_sweep_2026-12-12\\meshes\\fav008_roll_v4_wrap220\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ },
+ "hangle70": {
+  "label": "hangle70",
+  "mesh": "docs\\evidence\\fav008_roll_v4_rect_sweep_2026-12-12\\meshes\\fav008_roll_v4_hangle70\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ },
+ "mouth330": {
+  "label": "mouth330",
+  "mesh": "docs\\evidence\\fav008_roll_v4_rect_sweep_2026-12-12\\meshes\\fav008_roll_v4_mouth330\\mesh.msh",
+  "run_dir": null,
+  "design_hash": null
+ }
+}

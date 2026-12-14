@@ -2873,3 +2873,104 @@ Independent audit (2026-12-12 ~00:20 ET) vs disk, for Lane A to apply in STATUS_
 3. Record the osse_rollback revalidation (Lane B): preflight re-run after hi 215->220 edit, and an explicit seed==hi decision.
 4. Record the parity exit-code gate defect (exit 0 on all_pass=False) as an S-lane open with the thresholds untouched.
 Pause-driver cwd/stderr defects were fixed by the owning lane and relaunched ~00:33 ET; no integrator relaunch was made.
+
+## 2026-12-12  S1 parity v2 landed (both cases PASS) and the S3 smoke found a scorer/fitness mismatch
+
+Parity, run at the stored full-solve frequencies with `_require_same_grid` (canonical repo, `.venv`,
+`HORNLAB_GPU_LOCK=refuse`, lane pinned):
+
+| case | policy | half dofs | half solve | dL_spk | on-axis | RMS60 | beamwidth | all_pass |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| FAV-001__12in | EPW 6 | 8245 | 214.8 s | -8.17e-06 | 0.00016 dB | 0.00055 dB | 0.0021 deg | True |
+| LEAD-500__12in | EPW 8 | 8017 | 189.9 s | -5.56e-05 | 0.009 dB | 0.013 dB | 0.170 deg | True |
+
+Both full rebuild shas match the stored meshes (cd0c0867ef594ee8 / 2eb5f2e6f447183c); half mesh free
+edges all on x=0, non-manifold 0 for both. Summaries: `speaker/parity/{FAV-001,LEAD-500}__12in.json`;
+console capture in `queue/parity/*.v2.out`. The v1 `all_pass=false` does not reproduce on either
+policy, which supports the review's "comparison artefact, not physics" hypothesis. Lane B still owns
+the S1 verdict in `science/S1_S2_S3_REVIEW.md`.
+
+Smoke (S3, `queue/smoke_kill_resume.ps1`, 12in box, `speaker_v1`, budget 10): kill/resume mechanics
+worked - killed at rows=2, 0 partial field files, resume continued to 8 rows, 9 speaker cases on
+disk, total wall 1346.9 s. **But every candidate went unscored**:
+
+    speaker score failed for <hash>: solver_meta.angle_convention does not declare the H/V planes
+
+cause: the in-loop `case.json` written by `_solve_and_store` had no `solver_meta` at all (status
+"solved", fields.present, `solver_meta` key absent), and `speaker_score.py:848-850` refuses a case
+without the H/V planes. Resume exited 1; `speaker_cache` hit/miss both 0.
+
+**That tree moved under the measurement.** `hornlab_search/search/speaker_fitness.py` was modified at
+00:51:35 local, mid-smoke, adding exactly the `solver_meta` persistence and a cache guard that
+invalidates entries lacking it (uncommitted, +25/-6). The resume process imported the module at
+00:47:56, before the edit, so the whole smoke ran pre-fix code. The smoke is therefore not S3
+evidence as it stands: it must be re-run on a frozen tree (GPU is busy with cl3_a6b3, so at the next
+pause). A live edit to an imported module during a measurement is a rule violation in its own right.
+
+Also broken in that script: `Start-Process -RedirectStandardOutput $env:TEMP\rev6_smoke_resume.out`
+produced a 0-byte file on both runs, so the exit-1 reason is not in the evidence; the row counts come
+from `search.ndjson` only.
+
+## 2026-12-13  rev6-s3  S3 replay: a GPU-lock refusal is scored as a design row (classification proposal)
+
+What I was doing: fixing the S3 replay proof so a fresh-dir replay can be trusted evidence (see
+`docs/evidence/campaign_rev6_2026-12-12/speaker/S3_REPLAY_ROOT_CAUSE_2026-12-13.md`).
+
+What happened (exact artifact): replay run
+`runs/smoke_speaker_v1c_replay/20261212T171750Z-screen-b62d67` carries one row with
+`"speaker_status": "installed_solve_failed"`, `"speaker_value": 1000.0` and
+
+    "speaker_reason": "GpuBusyError('GPU busy: hunte running \"hornlab-search search --config
+    examples/typologies/campaign_rev6_2026-12-12/g4/g4_v2p_wall_seed.yaml --budget 260 --mode screen\"
+    (pid 29604) since 2026-12-12T12:02:10')"
+
+plus `"stop_reason": "strict_uneligible_seed"` and `budget_counts.valid = 0, speaker_invalid = 1`. A
+busy GPU (another lane's live solve) became a design verdict on the seed.
+
+What I tried: (a) found and fixed the trigger - `speaker_fitness._solve_and_store` called
+`speaker_solve.solve_installed` without `runs_root`, so the in-loop solve locked `<repo>/runs` while
+its owning `search --runs-dir runs/<x>` held `runs/<x>/.gpu.lock`; it now passes
+`_runs_root_of(run_dir) = Path(run_dir).parent` and nests (test:
+`tests/test_rev6_speaker_fitness.py::test_the_in_loop_solve_takes_the_runs_root_of_its_own_search`).
+(b) stopped short of the classification change: `outcomes.classify` maps every non-solved
+`speaker_v1` row to `CATEGORY_SPEAKER` (`speaker_invalid`, `kind="speaker_refused"`), and `evaluate()`
+documents "NEVER raises (except MeshConsistencyError)". Both are existing contracts, so I did not
+change them.
+
+What I need decided: should a GPU-lock / backend-availability failure in the in-loop speaker solve be
+an infrastructure event rather than a design refusal - i.e. `CATEGORY_TRANSIENT` (strict seed ->
+`strict_infrastructure`, generation -> `retry_same_candidate`) instead of `CATEGORY_SPEAKER`, and/or a
+typed `GpuBusyError` that `evaluate()` lets out (amending the "never raises" contract)? Either changes
+`budget_counts.speaker_invalid` accounting and `SpeakerUnhealthyError` streaks, so it needs an owner
+ruling before implementation. Evidence chain, code cites and the smoke/night tooling are in the note
+above; the second, independent S3 question (a fresh-dir replay cannot produce `speaker_cache: "hit"`
+because the speaker case cache is per run) is written up there too.
+
+## 2026-12-13  rev6-s3b  S3 replay: cross-run speaker case cache landed (closes the second question)
+
+What I was doing: making B's `--replay` criterion satisfiable without amending it - a fresh-dir
+replay must return every first-run design with `speaker_cache: "hit"` and identical
+`speaker_solve_seconds`.
+
+What happened before (exact code fact): `speaker_fitness.speaker_case_dir(run_dir, hash)` stored the
+installed case under `<run_dir>/speaker/<hash>`, so a fresh run dir could never hit and
+`smoke_check.py --replay` could only report `RE-SOLVED`. The selftest had passed only because it
+synthesises a replay dir that already contains case dirs.
+
+What I did (owner decision: keep the criterion, build the cache): the case root is now
+`<cache-dir>/speaker_cases/<identity>/<design_hash>/`, identity = 16-hex digest of (cache schema,
+score id, installed grid id, box, model); `EvalContext.cache_dir` is threaded through evaluate;
+`_cache_is_current` remains the sole authority (stale or wrong-identity records re-solve, a dir
+without a current `score.json` is a miss); storage is still atomic; `smoke_check.py`'s kill/resume
+snapshot now resolves case dirs from the rows' `speaker_case_dir` (old per-run glob kept as a
+fallback); the v1d chain passes `--replay` again and bounds the replay with `--max-evals <main rows>`
+(cache hits never spend `--budget`, so the replay would otherwise draw past the proof and spend real
+solves). Tests: two run dirs share one case cache (one solve call, second row `hit`, same seconds),
+box/model/score_id/grid_id each re-solve exactly once, the case dir's last component is the design
+hash, and evaluate passes `ctx.cache_dir`. Note: `docs/evidence/campaign_rev6_2026-12-12/speaker/
+S3_REPLAY_ROOT_CAUSE_2026-12-13.md`, "Resolution".
+
+What I need decided: nothing for the replay criterion (closed). The earlier block's other item
+still stands: should a GPU-lock/backend-availability failure in the in-loop speaker solve classify
+as `CATEGORY_TRANSIENT` rather than `CATEGORY_SPEAKER`? Fix A removed the trigger; the
+classification gap is unchanged and still needs an owner ruling.

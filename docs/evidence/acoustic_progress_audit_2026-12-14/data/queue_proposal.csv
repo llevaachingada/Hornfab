@@ -1,0 +1,17 @@
+seq,tier,job_id,kind,target,n_solves,est_gpu_minutes,depends_on,entry_gate,abort_gate,deliverable,status
+1,T0,T0-1,verify_solve,"e914a2d42736;0e53d881a4a2;ad0f100fd1c8;2ce83d8cfd0d",4,3,"gpu_lock_free","gpu-clean run; VRAM baseline recorded; HORNLAB_GPU_LOCK=refuse","e914 worst > 2.6 deg -> stop Tier 1","verify-tier responses + metrics for the four Home finalists",PROPOSED-NOT-RUN
+2,T0,T0-2,installed_solve,"e914a2d42736__10in",1,8,"gpu_lock_free","T0-1 running or complete","SYS-18 crash/OOM -> rerun clean once; second failure stops tier","first 10-inch installed case of the acoustic winner",PROPOSED-NOT-RUN
+3,T0,T0-3,installed_solve,"4086770a3c43__10in",1,8,"T0-2","T0-2 complete","same as T0-2","10-inch installed case of the lowest-J Home design",PROPOSED-NOT-RUN
+4,T0,T0-4,installed_solve,"6fb3054c3a3f__10in",1,8,"T0-2","T0-2 complete","same as T0-2","test whether the best 12-inch L_spk survives the smaller cone",PROPOSED-NOT-RUN
+5,T0,T0-5,persist_scores,"8 recent 12-inch + 5 late 10-inch + new cases",0,0,"T0-2;T0-3;T0-4","score replay matches published values","mismatch > 0.0001 -> stop and report","score.json / cases_v2 artifacts on disk; installed_cases.csv extended",PROPOSED-NOT-RUN
+6,T1,T1-1,cma_runs,"3 x home_w1_v1 from e914, 250 evals each",750,390,"T0-1 gate; sigma sweep preflight","verify e914 <= 2.6 deg; sigma0 from CPU sweep (no sigma0 >= 0.25 with >8 free keys)","best after 100 evals worse than seed -> cancel; no extension to 500",3 run dirs with best.json + pair deltas vs seed F 0.5896,PROPOSED-NOT-RUN
+7,T1,T1-2,verify_solve,"top-4 of each T1-1 run",12,8,"T1-1","runs finished","verify best > screen best + 0.6 deg -> flag",verify-tier ranking for each new basin,PROPOSED-NOT-RUN
+8,T1,T1-3,installed_solve,"10-inch installed case for best of each T1-1 run",3,24,"T1-2","verify gate holds","SYS-18 WORSE than e914 12-inch -> report, do not iterate",L_spk for each new basin leader,PROPOSED-NOT-RUN
+9,T1,T1-4,attribution,"archive-only A/B on sigma0",0,0,"T1-1","all runs complete","-","which knob produced the gain; no new GPU",PROPOSED-NOT-RUN
+10,T2,T2-1,sys18_replay,"stored fields of the new 10-inch cases",0,0,"T0-2","fields.npz present","missing fields -> NOT TESTED, not pass","SYS-18 verdict per new case with exact cuts",PROPOSED-NOT-RUN
+11,T2,T2-2,xo_grid_replay,"a6b3a35c9367__10in stored fields",0,0,"T0-5","stored case JSON + fields","-","confirm 2.6378 across 5 fc x 3 slopes",PROPOSED-NOT-RUN
+12,T2,T2-3,installed_solve,"e914a2d42736__10in_narrow",1,8,"T0-2","10in_narrow box mesh available","same as T0-2","cabinet-width sensitivity of the vertical null",PROPOSED-NOT-RUN
+13,T2,T2-4,geometry_probe,"e914 aperture_blend_mm 3-point probe",3,3,"T0-2","D-07 key sanctioned; shape-check before queue","mesh refused or invalid -> stop","cheap diagnostic only; not a search",PROPOSED-NOT-RUN
+14,T3,T3-1,cma_runs,"2 x home_w1_v1 from distinct non-finalist seeds",500,312,"T1 complete","T1 shows basin not converged; seed variance design fixed in advance","abort as T1-1","seed-variance / A/B attribution",PROPOSED-NOT-RUN
+15,T3,T3-2,cma_run,"500 evals from best T1 design",500,258,"T1 complete","T1 produced a new incumbent","no improvement after 250 evals -> stop","deep single basin, last resort",PROPOSED-NOT-RUN
+16,T3,T3-3,geometry_research,"compact V-plane family change",0,0,"hornlab-typology-research decision","a different V law is proposed and validated on CPU","no GPU until research dossier exists","family decision, not another 200-eval search",BLOCKED-PENDING-RESEARCH

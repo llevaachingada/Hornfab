@@ -1,0 +1,13 @@
+order,stage,id,what,kind,exit_mm,size_mm,cost_s,cost_basis,question,decides
+1,A,S1,ddef6e303c05 HF band at source 8.0-11.3 kHz (=11.3-16 kHz at 1 inch),existing config + new frequency list,36 (read at 25.4),369x240x199,55,measured HF pass,Does the shallow horn hold to 12.7 kHz?,keep or drop ddef
+2,A,S2,4f9521493af3 one dense mesh/grid 635-11290 Hz source at EPW 8,existing config + new frequency list,36 (read at 25.4),400x308x286,200,ESTIMATE (not measured),Is the 1-inch result stable to mesh and grid?,similarity result becomes a verified reference
+3,A,X05,slow throat both planes + H 42 deg,configs/X05,25.4,537x309x214,100,measured factorial arm,Upper bound of Crowe-X loading,continue or stop Crowe-X at 1 inch
+4,A,X04,k_V 3 only,configs/X04,25.4,509x322x214,100,measured factorial arm,Does V enter 45-55 with H untouched?,vertical correction
+5,B,X02,1-inch source with 36 mm wall slopes,configs/X02,25.4,500x347x214,100,measured factorial arm,Source size or wall shape?,mechanism
+6,B,X03,36 mm source with 1-inch wall slopes,configs/X03,36,520x364x214,100,measured factorial arm,Source size or wall shape?,mechanism
+7,B,R01,R-OSSE rectangle 36 mm,configs/R01,36,500x360x234,100,assumed equal to factorial arm (similar dofs),Independent construction,exit effect general or Crowe-X only
+8,B,R02,same body 25.4 mm,configs/R02,25.4,500x360x236,100,assumed equal to factorial arm (similar dofs),Independent construction,exit effect general or Crowe-X only
+9,C,X06,shorter and lower with k_V 3,configs/X06,25.4,453x286x188,80,ESTIMATE (fewer dofs),Cost of cutting depth and height,compact Crowe-X
+10,C,X07,k_V 3 at 7 deg exit,configs/X07,25.4,512x332x214,100,measured factorial arm,Exit-angle interaction,driver choice
+11,C,N1,best Crowe-X combination from A/B,to be written after A/B,25.4,,100,measured factorial arm,,promotion
+12,C,N2,best R-OSSE follow-up from A/B,to be written after A/B,25.4,,100,measured factorial arm,,promotion

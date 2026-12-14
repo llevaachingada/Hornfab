@@ -1,0 +1,200 @@
+[
+ {
+  "bin": "baseline_pre_1114",
+  "runs": 738,
+  "runs_with_zero_ok": 41,
+  "rows": 55955,
+  "ok": 47221,
+  "not_ok": 8734,
+  "cached": 6176,
+  "solve_seconds": 818587.5,
+  "solve_hours": 227.39,
+  "gpu_hours_per_100_ok": 0.482,
+  "wall_hours": 2330.75,
+  "calendar_hours": null,
+  "gpu_busy_fraction": null,
+  "status": {
+   "finished": 695,
+   "running": 35,
+   "aborted": 8
+  },
+  "families": {
+   "FREEFORM": 436,
+   "OSSE": 257,
+   "R-OSSE": 38,
+   "ICW": 7
+  },
+  "modes": {
+   "screen": 650,
+   "verify": 88
+  },
+  "refusal_runs": 368,
+  "peak_vram_mb_max": 7510.0,
+  "gpu_utilization_est": 0.098
+ },
+ {
+  "bin": "m1_1114_1124",
+  "runs": 673,
+  "runs_with_zero_ok": 14,
+  "rows": 30243,
+  "ok": 26727,
+  "not_ok": 3516,
+  "cached": 817,
+  "solve_seconds": 757622.4,
+  "solve_hours": 210.45,
+  "gpu_hours_per_100_ok": 0.787,
+  "wall_hours": 1422.93,
+  "calendar_hours": 264.0,
+  "gpu_busy_fraction": 0.797,
+  "status": {
+   "finished": 352,
+   "cancelled": 3,
+   "pool_exhausted": 91,
+   "running": 224,
+   "infrastructure_failures": 3
+  },
+  "families": {
+   "FREEFORM": 324,
+   "OSSE": 237,
+   "?": 112
+  },
+  "modes": {
+   "screen": 573,
+   "verify": 100
+  },
+  "refusal_runs": 285,
+  "peak_vram_mb_max": 3982.0,
+  "gpu_utilization_est": 0.148
+ },
+ {
+  "bin": "m2_1125_1129",
+  "runs": 151,
+  "runs_with_zero_ok": 2,
+  "rows": 4595,
+  "ok": 4071,
+  "not_ok": 524,
+  "cached": 13,
+  "solve_seconds": 119126.5,
+  "solve_hours": 33.09,
+  "gpu_hours_per_100_ok": 0.813,
+  "wall_hours": 314.2,
+  "calendar_hours": 120.0,
+  "gpu_busy_fraction": 0.276,
+  "status": {
+   "finished": 116,
+   "running": 31,
+   "?": 4
+  },
+  "families": {
+   "FREEFORM": 140,
+   "OSSE": 7,
+   "?": 4
+  },
+  "modes": {
+   "verify": 40,
+   "screen": 111
+  },
+  "refusal_runs": 47,
+  "peak_vram_mb_max": 2766.0,
+  "gpu_utilization_est": 0.105
+ },
+ {
+  "bin": "w1_1130_1206",
+  "runs": 380,
+  "runs_with_zero_ok": 14,
+  "rows": 1536,
+  "ok": 1429,
+  "not_ok": 107,
+  "cached": 22,
+  "solve_seconds": 62683.3,
+  "solve_hours": 17.41,
+  "gpu_hours_per_100_ok": 1.218,
+  "wall_hours": 11.32,
+  "calendar_hours": 168.0,
+  "gpu_busy_fraction": 0.104,
+  "status": {
+   "running": 15,
+   "finished": 350,
+   "?": 15
+  },
+  "families": {
+   "FREEFORM": 348,
+   "OSSE": 17,
+   "?": 15
+  },
+  "modes": {
+   "screen": 364,
+   "verify": 1,
+   "reference": 15
+  },
+  "refusal_runs": 24,
+  "peak_vram_mb_max": 5128.0,
+  "gpu_utilization_est": 1.538
+ },
+ {
+  "bin": "w2_1207_cutoff",
+  "runs": 314,
+  "runs_with_zero_ok": 1,
+  "rows": 5404,
+  "ok": 5189,
+  "not_ok": 215,
+  "cached": 306,
+  "solve_seconds": 199647.4,
+  "solve_hours": 55.46,
+  "gpu_hours_per_100_ok": 1.069,
+  "wall_hours": 214.61,
+  "calendar_hours": 176.4,
+  "gpu_busy_fraction": 0.314,
+  "status": {
+   "finished": 247,
+   "running": 67
+  },
+  "families": {
+   "FREEFORM": 294,
+   "OSSE": 20
+  },
+  "modes": {
+   "screen": 289,
+   "verify": 25
+  },
+  "refusal_runs": 18,
+  "peak_vram_mb_max": 3440.0,
+  "gpu_utilization_est": 0.258
+ },
+ {
+  "bin": "month_1114_cutoff",
+  "runs": 1518,
+  "runs_with_zero_ok": 31,
+  "rows": 41778,
+  "ok": 37416,
+  "not_ok": 4362,
+  "cached": 1158,
+  "solve_seconds": 1139079.6,
+  "solve_hours": 316.41,
+  "gpu_hours_per_100_ok": 0.846,
+  "wall_hours": 1963.07,
+  "calendar_hours": 728.4,
+  "gpu_busy_fraction": 0.434,
+  "status": {
+   "finished": 1065,
+   "cancelled": 3,
+   "pool_exhausted": 91,
+   "running": 337,
+   "infrastructure_failures": 3,
+   "?": 19
+  },
+  "families": {
+   "FREEFORM": 1106,
+   "OSSE": 281,
+   "?": 131
+  },
+  "modes": {
+   "screen": 1337,
+   "verify": 166,
+   "reference": 15
+  },
+  "refusal_runs": 374,
+  "peak_vram_mb_max": 5128.0,
+  "gpu_utilization_est": 0.161
+ }
+]

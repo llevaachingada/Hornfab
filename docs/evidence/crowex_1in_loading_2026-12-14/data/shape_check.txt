@@ -1,0 +1,28 @@
+| config | ok | dofs / cap | mouth W x H mm | depth mm | envelope | driver coupling | note |
+|---|---|---|---|---|---|---|---|
+| R01_rosserect_r18 | NO | - | - x - | - | - | - | CONFIG ERROR: GeometryInvalidError: generator seed is not a legal horn: unknown rows type 'rosse_rect' (known: ['salmon_elliptical', 'salmon_axisym', 'lecleach', 'iwata_ar', 'toroidal_rollback', 'lecleach_mod', 'lecleach_ar', 'lecleach_ |
+| R02_rosserect_r12p7 | NO | - | - x - | - | - | - | CONFIG ERROR: GeometryInvalidError: generator seed is not a legal horn: unknown rows type 'rosse_rect' (known: ['salmon_elliptical', 'salmon_axisym', 'lecleach', 'iwata_ar', 'toroidal_rollback', 'lecleach_mod', 'lecleach_ar', 'lecleach_ |
+
+
+| X00_ctrl_r18 | yes | 6513 / 24000 | 511 x 356 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| X01_ctrl_r12p7 | yes | 6397 / 24000 | 509 x 354 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| X02_r12p7_wall36 | yes | 6132 / 24000 | 500 x 347 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| X03_r18_wall25 | yes | 6765 / 24000 | 520 x 364 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| X04_kv3 | yes | 6080 / 24000 | 509 x 322 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| X05_kh2_kv4_ah42 | yes | 6179 / 24000 | 537 x 309 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| X06_compact_L185 | yes | 4866 / 24000 | 453 x 286 | 188 | fits (exploration) | round, matches the exit |  |
+
+
+| X07_kv3_a7 | yes | 6177 / 24000 | 512 x 332 | 214 | fits (exploration) | round, matches the exit |  |

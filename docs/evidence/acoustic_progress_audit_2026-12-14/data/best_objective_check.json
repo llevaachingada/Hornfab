@@ -1,0 +1,56 @@
+{
+ "month_runs": 1496,
+ "with_best_json": 1221,
+ "with_both_bests": 989,
+ "run_json_stale_worse": 5,
+ "run_json_stale_worse_gt_0p01": 5,
+ "max_gap": 1.2663167268611744,
+ "best_json_without_matching_search_min": 0,
+ "examples": [
+  {
+   "run_id": "20261211T160728Z-screen-b0a825",
+   "fitness": "home_w1_v1",
+   "run_json_best_obj": 3.2373959876056997,
+   "best_json_obj": 1.9710792607445253,
+   "gap_run_minus_best": 1.2663167268611744,
+   "run_json_stale_worse": true,
+   "status": "running"
+  },
+  {
+   "run_id": "20261126T012130Z-screen-30b545",
+   "fitness": "",
+   "run_json_best_obj": 11.65455349043,
+   "best_json_obj": 11.400033869580685,
+   "gap_run_minus_best": 0.25451962084931523,
+   "run_json_stale_worse": true,
+   "status": "running"
+  },
+  {
+   "run_id": "20261119T181029Z-screen-c3b6c6",
+   "fitness": "",
+   "run_json_best_obj": 1.5769395108379058,
+   "best_json_obj": 1.3973034160771336,
+   "gap_run_minus_best": 0.17963609476077225,
+   "run_json_stale_worse": true,
+   "status": "running"
+  },
+  {
+   "run_id": "20261211T144842Z-screen-f95f7c",
+   "fitness": "home_w1_v1",
+   "run_json_best_obj": 0.6273630031835812,
+   "best_json_obj": 0.5895967549759342,
+   "gap_run_minus_best": 0.03776624820764696,
+   "run_json_stale_worse": true,
+   "status": "running"
+  },
+  {
+   "run_id": "20261120T202339Z-screen-e4b845",
+   "fitness": "",
+   "run_json_best_obj": 4.452702607525824,
+   "best_json_obj": 4.430452014181967,
+   "gap_run_minus_best": 0.022250593343856373,
+   "run_json_stale_worse": true,
+   "status": "running"
+  }
+ ]
+}

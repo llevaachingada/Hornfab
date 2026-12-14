@@ -1,0 +1,182 @@
+{
+  "ddef_1in": {
+    "source": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261209T230747Z-screen-cc188d\\designs\\ddef6e303c05\\mesh.msh",
+    "scale": 0.7055555555555555,
+    "mirrored": true,
+    "output": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hf_narrowing_designs_install_2026-12-14\\meshes\\ddef_1in.msh",
+    "n_points": 20596,
+    "n_triangles": 40016,
+    "bbox_min_mm": [
+      -184.45945386202976,
+      -119.75274854245339,
+      -2.116666666666667
+    ],
+    "bbox_max_mm": [
+      184.45945386202976,
+      119.75274854245339,
+      196.7541775935506
+    ],
+    "size_mm": [
+      368.9189077240595,
+      239.50549708490678,
+      198.87084426021727
+    ],
+    "sha256_16": "c8eae46ce0f49084",
+    "tag2_triangles": 380,
+    "tag2_radius_mm": 12.700001315704013,
+    "tag2_z_minmax_mm": [
+      0.0,
+      0.22167932458835682
+    ],
+    "tag2_area_mm2": 505.09452732872285,
+    "tag2_centroid_mm": [
+      1.3263033686025927e-15,
+      -9.627458989856407e-17,
+      0.08963991093549933
+    ]
+  },
+  "4f95_1in": {
+    "source": "C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261201T024417Z-screen-89002b\\designs\\4f9521493af3\\mesh.msh",
+    "scale": 0.7055555555555555,
+    "mirrored": true,
+    "output": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hf_narrowing_designs_install_2026-12-14\\meshes\\4f95_1in.msh",
+    "n_points": 31060,
+    "n_triangles": 60700,
+    "bbox_min_mm": [
+      -199.99590075358824,
+      -153.9428574394971,
+      -2.116666666666667
+    ],
+    "bbox_max_mm": [
+      199.99590075358824,
+      153.9428574394971,
+      283.71887634884206
+    ],
+    "size_mm": [
+      399.9918015071765,
+      307.8857148789942,
+      285.83554301550873
+    ],
+    "sha256_16": "fde50c33915a2fb4",
+    "tag2_triangles": 380,
+    "tag2_radius_mm": 12.700004665257206,
+    "tag2_z_minmax_mm": [
+      0.0,
+      0.22167932458835682
+    ],
+    "tag2_area_mm2": 505.0945452689184,
+    "tag2_centroid_mm": [
+      -1.1561742577162773e-15,
+      -1.731184116686958e-15,
+      0.0895731633898369
+    ]
+  },
+  "crowex_x04_1in": {
+    "source": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hf_narrowing_candidate_designs_2026-12-14\\meshes\\X04_kv3\\mesh.msh",
+    "scale": 1.0,
+    "mirrored": true,
+    "output": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hf_narrowing_designs_install_2026-12-14\\meshes\\crowex_x04_1in.msh",
+    "n_points": 24320,
+    "n_triangles": 47396,
+    "bbox_min_mm": [
+      -254.53312957769143,
+      -160.91384543540653,
+      -3.0
+    ],
+    "bbox_max_mm": [
+      254.53312957769143,
+      160.91384543540653,
+      211.1985734072917
+    ],
+    "size_mm": [
+      509.06625915538285,
+      321.82769087081306,
+      214.1985734072917
+    ],
+    "sha256_16": "8b15c08095cfa886",
+    "tag2_triangles": 268,
+    "tag2_radius_mm": 12.700002476819707,
+    "tag2_z_minmax_mm": [
+      0.0,
+      0.221679324588365
+    ],
+    "tag2_area_mm2": 504.2463047085437,
+    "tag2_centroid_mm": [
+      -1.0497931927279933e-15,
+      -1.1625226630880463e-16,
+      0.08959316727175592
+    ]
+  },
+  "crowex_x04_1in_quarter": {
+    "source": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hf_narrowing_candidate_designs_2026-12-14\\meshes\\X04_kv3\\mesh.msh",
+    "scale": 1.0,
+    "mirrored": false,
+    "output": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hf_narrowing_designs_install_2026-12-14\\meshes\\crowex_x04_1in_quarter.msh",
+    "n_points": 6080,
+    "n_triangles": 11849,
+    "bbox_min_mm": [
+      0.0,
+      0.0,
+      -3.0
+    ],
+    "bbox_max_mm": [
+      254.53312957769143,
+      160.91384543540653,
+      211.1985734072917
+    ],
+    "size_mm": [
+      254.53312957769143,
+      160.91384543540653,
+      214.1985734072917
+    ],
+    "sha256_16": "70a1df66ad1e6c76",
+    "tag2_triangles": 67,
+    "tag2_radius_mm": 12.700002476819707,
+    "tag2_z_minmax_mm": [
+      0.0,
+      0.221679324588365
+    ],
+    "tag2_area_mm2": 126.06157617713592,
+    "tag2_centroid_mm": [
+      5.376451922857388,
+      5.376452533155477,
+      0.08959316727175595
+    ]
+  },
+  "7432_36": {
+    "source": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\campaign_home_2026-12-11_epw8\\horns\\7432736f593c_7432736f593c\\mesh.msh",
+    "scale": 1.0,
+    "mirrored": false,
+    "output": "C:\\Users\\hunte\\Hrns\\hornlab-search\\docs\\evidence\\hf_narrowing_designs_install_2026-12-14\\meshes\\7432_36.msh",
+    "n_points": 6236,
+    "n_triangles": 12468,
+    "bbox_min_mm": [
+      -255.30894691324667,
+      -178.184326301248,
+      -3.0
+    ],
+    "bbox_max_mm": [
+      255.30894691324667,
+      178.184326301248,
+      211.1270456501962
+    ],
+    "size_mm": [
+      510.61789382649334,
+      356.368652602496,
+      214.1270456501962
+    ],
+    "sha256_16": "442f0db4153244fb",
+    "tag2_triangles": 104,
+    "tag2_radius_mm": 18.000000000000007,
+    "tag2_z_minmax_mm": [
+      0.0,
+      0.3141911687079073
+    ],
+    "tag2_area_mm2": 1006.50305515844,
+    "tag2_centroid_mm": [
+      -1.764879729173423e-16,
+      -1.189528937462887e-15,
+      0.126304735749739
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+# Audit command log — acoustic_progress_audit_2026-12-14
+# Snapshot: HEAD 080be154149b8df7e2dfcd45978aff7a1ed75d7f, branch task/rev55-sci-2026-12-11,
+# cutoff 2026-12-14T13:26:02Z (08:26:02 ET). Host Windows, project .venv (Python 3.12).
+#
+# NOTE ON PROVENANCE: this is the audit's own CPU-side command record, reconstructed from the
+# session transcript at delivery time. It is NOT a decoded run log and must not be cited as one.
+# Every command below was executed in this repository during the audit; exit codes are as reported
+# by PowerShell $LASTEXITCODE. The long inline `-c` probes are summarized by their purpose and
+# output table, not re-pasted byte-for-byte; the four that failed are recorded with their error.
+#
+# Standard environment for every Python invocation:
+#   $env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1";
+#   $env:NUMEXPR_NUM_THREADS="1"; $env:VECLIB_MAXIMUM_THREADS="1"; $env:HORNLAB_GPU_LOCK="refuse"
+# No GPU job, mesh, stage, BL service, queue write or production-code edit was performed.
+
+cd C:\Users\hunte\Hrns\hornlab-search
+
+# Snapshot / state (read-only)
+git rev-parse HEAD                                   -> 080be154149b8df7e2dfcd45978aff7a1ed75d7f (exit 0)
+git status --porcelain                               -> dirty worktree (expected; no commit made) (exit 0)
+Get-Content runs\.gpu.lock                           -> live holder pid 2980, --resume b0a825 (exit 0)
+
+# Core ledgers
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\census_runs.py
+    -> data/run_ledger.csv, data/run_census_summary.json (exit 0)
+.venv\Scripts\python.exe tools\analysis\rev6_w1_replay.py --scan
+    -> data/w1_replay/shortlist.json: 455 discovered, 451 valid, 52 eligible, 0 mismatches (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\dump_w1_replay.py
+    -> data/w1_replay_all.csv/.json, 455 rows / 384 unique designs (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\census_month.py
+    -> data/census_month.csv/.json (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\cohort_metrics.py
+    -> data/cohort_designs.csv, data/cohort_metrics.csv, data/plots/cohort_*.png (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\response_ledger.py
+    -> data/response_ledger.csv, data/unmatched_refusals.csv (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\physical_table.py
+    -> data/physical_comparison.csv (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\extract_row_terms.py
+    -> data/run_row_terms.csv (1714 rows, 11 runs) (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\mesh_tier_compare.py
+    -> data/tier_duplicates.csv (19 screen/verify pairs) (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\optimizer_efficacy.py
+    -> data/optimizer_efficacy.json (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\verify_recall.py
+    -> data/verify_recall.csv, data/verify_recall_summary.json (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\best_objective_check.py
+    -> data/best_objective_check.csv/.json: 5 stale run.json bests (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\parent_child_pairs.py
+    -> data/parent_child_pairs.csv: 1063 pairs (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\pareto_plots.py
+    -> data/plots/pareto_*.png, curves_*.png (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\constancy_profile.py
+    -> data/constancy_profile.csv (exit 0; first draft read a missing screen-tier 570c and was
+       corrected to verify tier; second run reproduced 4.02/2.61)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\candidate_ledger.py
+    -> data/candidate_ledger.csv: 24 rows (exit 0 after two fixes:
+       first run exit 1 TypeError: add() takes 0 positional arguments (local def add(**kw));
+       second run exit 1 ValueError: dict contains fields not in fieldnames: 'dims_note')
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\lineage_probe.py
+    -> data/lineage_probe.csv: 04d356 worst 2.143, cd7f1f 2.363, e914 1.791 (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\make_handoff_context.py
+    -> data/queue_outcome_summary.csv, data/bo_run_summary.csv (11 rows),
+       data/installed_cohort_summary.csv (64 rows) (exit 0)
+.venv\Scripts\python.exe docs\evidence\acoustic_progress_audit_2026-12-14\analysis\make_manifests.py
+    -> data/input_manifest.csv (31 rows, 0 missing), data/evidence_manifest.csv (73 files) (exit 0)
+
+# Spot-checks and inline probes (all exit 0 unless noted)
+- Score replay: speaker_score.score_case on the 8 recent 12-inch + 5 late 10-inch cases; every
+  published value reproduced to 4 dp; 1.5-2.2 s/case. (exit 0)
+- SYS-18 recompute on e914__12in: FAIL, worst 22.5 dB at v_p40. (exit 0)
+- best.json vs run.json: 1496 month runs, 1221 with best.json, 5 stale, max gap 1.266 (b0a825). (exit 0)
+- Run-status census: 1496 month runs, status finished 1058 / running 337 / pool_exhausted 91 /
+  '' 4 / cancelled 3 / infrastructure_failures 3. (exit 0)
+- Lock/run state at delivery: `runs/.gpu.lock` absent; b0a825 status finished, best 1.9711,
+  finished 08:56:46 local. Observed only; no lock or queue change. (exit 0)
+- Evaluation-bucket accounting: 827 runs of 1-2 ok evals = 15.75 GPU-h. (exit 0)
+- Tier timing: f95f7c screen median total 31.2 s (n=250), verify 36.8 s (n=4). (exit 0)
+- One inline probe failed: `-c` formatting ValueError: Unknown format code 'f' for object of type
+  'str' (printing a blank delta) -> rewritten with a safe formatter, exit 0. (exit 1 first time)
+- One inline probe failed: float(dict) TypeError reading status.seconds (it is a dict) -> fixed
+  to read seconds.total, exit 0. (exit 1 first time)
+
+# Final verification (run at delivery)
+.venv\Scripts\python.exe -m pytest tests\test_rev6_speaker_score.py -q -p no:cacheprovider
+    -> exit 0 (20 passed)
+.venv\Scripts\python.exe -m pytest tests\test_home_fitness_support.py -q -p no:cacheprovider
+    -> exit 1 (16 passed, 1 failed): test_replay_equality_on_all_saved_cohort_responses
+       asserts len(_COHORT_RESPONSES) == 127 but 669 responses are present; pre-existing
+       environment-size assertion, not fixed by this audit
+.venv\Scripts\python.exe -c "import csv; ..."  -> manifest re-hash comparison (exit 0)

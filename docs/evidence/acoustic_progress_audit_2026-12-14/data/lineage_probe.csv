@@ -1,0 +1,4 @@
+design_hash,path,status,profile_id,h_mean_deg,h_rms_deg,v_mean_deg,v_rms_deg,worst_rms_deg,source
+04d3561b8b20,runs/20261210T081511Z-screen-cb8e6f/designs/04d3561b8b20,valid,816cb3e56efdf5dd,77.47460056242015,1.7700254622062157,50.84087164229884,2.143469535455379,2.143469535455379,measure_home(HOME_POLICY_V1) on stored response.npz
+cd7f1fa3199c,runs/20261210T110453Z-screen-4b1fea/designs/cd7f1fa3199c,valid,816cb3e56efdf5dd,75.66836094692762,2.0666090395673535,49.07360397988423,2.3628915921924087,2.3628915921924087,measure_home(HOME_POLICY_V1) on stored response.npz
+e914a2d42736,runs/20261211T144842Z-screen-f95f7c/designs/e914a2d42736,valid,816cb3e56efdf5dd,76.3601292913376,1.7913577769110924,50.296157480716516,1.6998897378660702,1.7913577769110924,measure_home(HOME_POLICY_V1) on stored response.npz

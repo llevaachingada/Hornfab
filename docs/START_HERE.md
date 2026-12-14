@@ -16,6 +16,7 @@ or heuristic across typologies.
 | Understand scoring v1–v11 and score identities | [SCORING_REFERENCE.md](knowledge/SCORING_REFERENCE.md) |
 | Set coverage and avoid the corridor trap | [SCORING_REFERENCE §2](knowledge/SCORING_REFERENCE.md#2-coverage-modes) |
 | Author or change a brief | [SCORING_REFERENCE §2–§6](knowledge/SCORING_REFERENCE.md#2-coverage-modes) (the old brief guide is historical) |
+| Understand, change or create a horn type | [FAMILY_MAP.md](knowledge/FAMILY_MAP.md): every type, its card, its source, the steps |
 | Check family laws and knob ranges before bounds | [FAMILY_LAWS.md](knowledge/FAMILY_LAWS.md), then the [family cards](knowledge/typologies/) |
 | Check a shape/config before spending GPU time | [TOOLS: check a config or shape](TOOLS.md#check-a-config-or-shape) + [shape_check.py](../tools/shape_check.py) |
 | Plan or preflight a search | [TOOLS: plan a search](TOOLS.md#plan-a-search) + [search_preflight.py](../tools/search_preflight.py) |
