@@ -18,6 +18,8 @@
   land list in `speaker/STATUS_S.md`) before Queue 2.
 - NOTED: the `hf_band_audit` batch in `.claude/worktrees/hf-research` held `runs/.gpu.lock` through
   several smoke attempts; campaign lanes must wait for it, never kill the holder or delete the lock.
+- NOTED: plan section 6.S and `docs/ACTIVE_STATE.md` carry the same Lane S status; this push's two
+  commits both update CONTINUITY and ISSUES.
 
 
 ## 2026-12-12 (cleanup + handoff batch) - PR #90 open, all committed, CONTINUITY updated

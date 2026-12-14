@@ -195,7 +195,21 @@ with real output, and PASS/FAIL/NOT TESTED per item. A change lands after its re
 | S4 | Speaker lineage configs (§7.2) | handed to A |
 | S5 | After the first speaker results: cabinet width and woofer/horn position variants; a one-page feasibility note on a shallow woofer waveguide | variants queued |
 
-**If S1 is not fast enough:** up to 3 min per candidate, run it on every gated candidate. At 3–8 min, run it on the best quarter of each search segment and use
+**Status (2026-12-13, Lane S):** **S1 PASS** (B): half vs full solved sample-to-sample on both mesh
+policies - on-axis 0.010 / 0.009 dB, RMS60 0.019 / 0.013 dB, beamwidth 0.160 / 0.170 deg, dL_spk
+0.0000 / -0.0001 with the same fc and slope; 190-215 s per candidate at 51 frequencies. **S2 PASS**
+(B): `speaker_l_spk_v2`, search grid `g28_5dd2b042`, kappa `0.49933954412631865` (digest
+`2fbd08b5547c2a89`, leave-one-out 0.3827-0.6661). **S3 implemented**: a fresh 10-candidate smoke
+(`runs/smoke_speaker_v1c/20261212T161357Z-screen-a5a42b`) has 15 solved rows (l_spk 2.78-3.08, fc
+800), one legitimate angle-gate refusal, and an untouched-case kill/resume proof; the cross-run replay
+is pending a GPU-free rerun (the first attempt hit `GpuBusyError`). Three real defects were found and
+fixed on the way - in-loop `solver_meta`, the standalone `response.npz` written before the score, and
+the speaker validity accounting - plus a strict-loop fix so one gate refusal resamples instead of
+ending the search. **S4**: SPK-12H/12L configs validated. **S5**: cabinet-width variants and the
+woofer-waveguide feasibility note. Evidence: `docs/evidence/campaign_rev6_2026-12-12/speaker/`.
+Queue 2 waits on B's S3 signature.
+
+**If S1 is not fast enough:** up to 3 min per candidate, run it on every gated candidate. At 3-8 min, run it on the best quarter of each search segment and use
 the day-0 loop between segments. Never fall back to a narrow band.
 
 ### 6.B Lane B

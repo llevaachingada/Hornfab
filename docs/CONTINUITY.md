@@ -24,6 +24,8 @@
   strict-resume + evaluate).
 - **Committed by this lane:** `outcomes.py`, `cma.py` (resample flag), the two smoke-check tools,
   `tests/test_rev6_speaker_fitness.py` additions, `speaker/STATUS_S.md` and the plan status block.
+- **Pointers:** the plan section 6.S status block and `docs/ACTIVE_STATE.md` carry the same status;
+  this is the second commit of the same push, and both commits update CONTINUITY and ISSUES.
 
 
 ## 2026-12-13 22:31 ET (queue extension) - combined horn+woofer block revived behind the CMA; BO blocked on its runner
