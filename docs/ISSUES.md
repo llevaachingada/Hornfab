@@ -1,5 +1,35 @@
 # ISSUES
 
+## 2026-12-14 (repository integration pass) - tree reconciled and pushed; pose/fitness lane still open
+
+- CLOSED (integrator): the dirty working tree. 469 dirty paths grouped into seven reviewable
+  commits (agents/skills, generators, system modules, tools, campaign evidence, 2026-12-14
+  evidence/docs, test gate) plus the parallel lane's four commits, all validated before push.
+  Validation record: `docs/CONTINUITY.md` 2026-12-14 17:20 entry.
+- CLOSED (integrator): two new tests read gitignored `system_runs/` ungated. Both now use
+  `conftest.requires_local_path`; assertions unchanged, and the tests still run in full on the
+  owner's machine (`--rs` shows 0 skips there).
+- CLOSED (integrator): a UTF-8 BOM in `system/placement/preview.py` blocked the pre-commit gate;
+  the file is UTF-8 without BOM, matching HEAD.
+- OPEN (freestanding / Stage A lane): `speaker_solve.py`, `speaker_fitness.py`, `config.py`,
+  `types.py`, `evaluate.py`, `home_fitness.py`, `fixed_preview.py`, `gui/server.py`,
+  `gui/data_hw_new.py`, `gui/static/hw_new.js`, four speaker/fitness tests,
+  `system/installed_session.py` and `docs/evidence/crowex_1in_system_2026-12-14/` remain
+  uncommitted. Owner: freestanding pose-offset + driver-exit identity lane. Blocked only by that
+  lane still writing (edits at 17:01-17:15 on 2026-12-14); no contract question. The next
+  integration pass starts with `docs/evidence/crowex_1in_system_2026-12-14/HANDBACK.md`.
+- OPEN (test infra): `bayes-venv` is absent on this machine, so the BoTorch/BO lane is NOT TESTED
+  locally; CI installs `torch`/`botorch==0.18.1`/`gpytorch==1.15.2`, so those suites run there.
+  Report local validation as production `.venv` only.
+- OPEN (pre-existing CI risk, owners per file): ungated tests that read gitignored `system_runs/`
+  or `runs/` and therefore fail on a clean checkout -
+  `test_research_snapshot` (12), `test_clearance` (4), `test_rev6_bo_follow` (2),
+  `placement/test_exact_clearance_v2` (1), `test_rev6_speaker_score` (1),
+  `test_fixed_preview::test_pure_api_matches_cli_and_preserves_controls` (1). All are
+  pre-existing at the upstream base and were left untouched by this pass.
+- Plan reference: `docs/handoffs/SYSTEM_DISCOVERY_HANDBACK_2026-12-14.md` and
+  `docs/plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md`.
+
 ## 2026-12-14 (freestanding placement + stage-packet verification) - integrated; S wiring open
 
 - CLOSED (parent integrator): freestanding placement default conflict. New

@@ -1,5 +1,48 @@
 # CONTINUITY
 
+## 2026-12-14 17:20 ET (repository integration pass) - dirty tree reconciled; 14 commits; pose/fitness lane left uncommitted
+
+- **Starting state:** 469 dirty paths (60 tracked-modified + 409 untracked, expanded), branch
+  `task/rev55-sci-2026-12-11` 2 commits ahead of upstream with no lock, no GPU job and no
+  divergence (`0 2`).
+- **Committed in this pass (7, ordered by dependency):** `c6e60863` agent/skill/preset sync
+  (plugin `doctor` exit 0, preset mirror byte-identical); `6b34a07a` rolled-family rect v2 /
+  section v3 / pinch v1 / fav008 roll v4 generators with FAMILY_MAP and the typology cards;
+  `2209ee71` system port-end model, coupled-terminal contract, crossover alignment study,
+  installed work audit and `InventoryResult.run_aliases`; `0f752a74` rev6 lane analysis tools
+  and section-v3 diagnostics; `e174bb6e` Rev 6.2 campaign lane check-ins; `7254b896` eleven
+  2026-12-14 evidence packages plus handoffs/plans/briefs and the INDEX/CODE_MAP lines;
+  `d7b0a9a3` a fixture gate on the new stored-calibration identity test.
+- **Reconciled concurrent work:** a parallel lane committed `afc6e975` (deterministic archive
+  cohort + read-only discovery API), `349c74f2` (fixed-horn preview routes, discover page),
+  `934d4b70` (full-group Pareto oracle and row accounting) and `cf12ede2` (isolated UI
+  receipts) at 17:06. They are included in this push; validated here as 32 passed
+  (test_portfolio + test_fixed_preview), node GUI lifecycle 1/1, compileall 0.
+- **Fixes made while integrating:** removed a UTF-8 BOM from `system/placement/preview.py`
+  (the pre-commit gate rejects it; HEAD had none); gated
+  `tests/test_tools_analysis_rev6_b2_join.py` and the new stored-calibration identity test with
+  `conftest.requires_local_path` - both read gitignored `system_runs/` and would fail on a clean
+  CI checkout; assertions unchanged and the gate is inert where the data exists.
+- **Validation (production `.venv`, Python 3.12.10):** compileall `hornlab_search`/`tools`/`tests`
+  exit 0; every changed test file collects; per-group junit counters 59, 160 (+16 after the BOM
+  fix), 2, 14, 32, 38 with 0 failures and 0 skips; the pre-integration targeted run was 335
+  passed. `node --test tests/gui_hw_lifecycle.mjs` 1/1 pass. Full offline suite on an exported
+  copy of `7254b896`: 8327 tests, 68 failures, 25 errors, 101 skipped - 62 of those fail
+  identically in the real worktree (BoTorch/Bo studies lanes; `bayes-venv` is absent on this
+  machine) and 30 are export-only because gitignored `system_runs/`/`runs/` are absent from an
+  export; all remaining ungated cases in that set are pre-existing at the upstream base.
+- **Deliberately NOT committed (active lane, files written at 17:01-17:15):**
+  `system/speaker_solve.py`, `search/speaker_fitness.py`, `config.py`, `types.py`,
+  `search/evaluate.py`, `search/home_fitness.py`, `system/fixed_preview.py`,
+  `gui/server.py`, `gui/data_hw_new.py`, `gui/static/hw_new.js`,
+  `tests/test_rev6_speaker_solve.py`, `tests/test_rev6_speaker_fitness.py`,
+  `tests/test_driver_exit_cache_identity.py`, `tests/test_home_fitness_12k7.py`,
+  `system/installed_session.py` and `docs/evidence/crowex_1in_system_2026-12-14/`. They form
+  the freestanding pose-offset + driver-exit identity + Stage A installed-system lane. The
+  integrator does not snapshot a file an agent is still writing.
+- **Hygiene note:** `PR_BODY.md` (1078 B, repo root) is a stale artefact from an earlier session
+  claiming "58 commits ahead of origin/main, no upstream"; it is not content and stays untracked.
+
 ## 2026-12-14 13:30 ET (Lane A 6 h check-in) - BO smoke passes; S3 v1d stops on a BEAT connection reset
 
 - **BO arm-1 smoke exit 0** (07:32:41-07:35:00): 2 solved, 1 skipped (solved in the earlier
