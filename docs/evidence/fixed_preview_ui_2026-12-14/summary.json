@@ -1,0 +1,56 @@
+[
+  {
+    "base": "http://127.0.0.1:8799",
+    "serverPid": "23004",
+    "width": 390,
+    "drivers": 19,
+    "previewPosts": 3,
+    "jobPosts": 0,
+    "otherWrites": [
+      "/api/hw/fixed-asset"
+    ],
+    "errorStatus": 400,
+    "cancelClicked": true,
+    "overflow": {
+      "doc": 390,
+      "viewport": 390
+    },
+    "pageErrors": []
+  },
+  {
+    "base": "http://127.0.0.1:8799",
+    "serverPid": "23004",
+    "width": 768,
+    "drivers": 19,
+    "previewPosts": 3,
+    "jobPosts": 0,
+    "otherWrites": [
+      "/api/hw/fixed-asset"
+    ],
+    "errorStatus": 400,
+    "cancelClicked": true,
+    "overflow": {
+      "doc": 768,
+      "viewport": 768
+    },
+    "pageErrors": []
+  },
+  {
+    "base": "http://127.0.0.1:8799",
+    "serverPid": "23004",
+    "width": 1440,
+    "drivers": 19,
+    "previewPosts": 3,
+    "jobPosts": 0,
+    "otherWrites": [
+      "/api/hw/fixed-asset"
+    ],
+    "errorStatus": 400,
+    "cancelClicked": true,
+    "overflow": {
+      "doc": 1440,
+      "viewport": 1440
+    },
+    "pageErrors": []
+  }
+]
