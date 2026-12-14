@@ -32,7 +32,41 @@ compact verify run). So E-V2 must produce it.
   read-out), because the verify pass may not write the `w1_*` terms. Both use the same W1 policy
   (`816cb3e56efdf5dd`); the grids legitimately differ (that difference is part of screen->verify).
 
-## Estimator (fixed before the data are seen)
+## Result (measured 2026-12-12, read by Lane B 2026-12-13)
+
+Verify run: `rev6c/runs/20261212T033943Z-screen-e1d1be/verify` (`e_v2_compact`, exit 0, 4 rows,
+29-frequency verify grid).
+
+| design | screen W1 | verify W1 | d = verify - screen |
+|---|---:|---:|---:|
+| `11f1bdb1a69f` | 4.27482 | 4.24410 | **-0.0307** |
+| `f712c7d598c7` | 4.30735 | 4.18474 | **-0.1226** |
+| `0bd4e9795ca3` | 4.35229 | 4.23706 | **-0.1152** |
+| `b8675f98dee6` | 4.33146 | 4.21382 | **-0.1176** |
+
+mean d = -0.0965 deg, **SD_sv = 0.0440 deg**, 2 x SD = 0.0880 deg.
+
+**Frozen: `delta_compact = 0.10 deg`** (the plan's 0.10 floor binds; 2*SD = 0.088 < 0.10). Recorded
+here; compact lineages only; never lowered. It is not the Home 0.11. Two things not to over-read:
+the verify solve reads systematically ~0.10 deg *lower* wobble than the screen solve on all four
+designs (a fidelity bias, not a design change), and n = 4 puts roughly 35 % one-sigma uncertainty on
+SD, exactly as the Home measurement did.
+
+## Checkpoints run with the frozen delta (CPU, 2026-12-13)
+
+`checkpoint.py <run> --compact --delta 0.10`:
+
+| run | segments | delta_best | new W1 cells | refusal | decision |
+|---|---:|---:|---:|---:|---|
+| CL-1 `20261212T033943Z-screen-e1d1be` | 2 x 100 valid | 0.0514 | 1 | 0.99 % / 9.9 % | **CONTINUE** |
+| CL-3 `20261212T060645Z-screen-54599b` | 2 x 100 valid | 0.0000 | 4 | 0 % / 0 % | **CONTINUE** |
+
+Both CONTINUE on new W1 cells. That does not contradict section 4a's closure of CL-1 for *polling*:
+A.9 answers "has this lineage somewhere to go", 4a rule 2 answers "should the same shape get more
+solves". CL-1 stays closed for polishing under 4a; a compact lineage that wants more hours needs a
+new feature, and CL-3's CONTINUE comes from four new cells, not from a better score.
+
+## Estimator (fixed before the data were seen)
 
 For each design i: `d_i = worst_rms_verify,i - worst_rms_screen,i`.
 `SD_sv = sqrt(sum (d_i - mean(d))^2 / (n - 1))` with n = 4.

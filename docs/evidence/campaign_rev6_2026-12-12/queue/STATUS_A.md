@@ -440,3 +440,18 @@ be resumed again as a biradial campaign; its results stay as `KEELE_PROFILE_LOFT
   `NEEDS_OWNER: "open the 2-hour high-frequency check"` and **keep the queue running** until the owner
   answers. Queue 2 is 12H then 12L; that means after `spk12l_0523_s1` completes (or the second segment
   to finish, whichever order the night reaches), or earlier if a segment is cut short.
+
+## 2026-12-12 smoke v1c final (background chain)
+
+- 16 rows: 15 solved, row 15 ngle_gate_failed; checker FAIL (5 problems), so S3 stays FAIL.
+- The replay ran while g4_v2p_wall_seed held the GPU lock (pid 29604); it produced 0 new solves and 15 MISSING designs. That replay is not evidence.
+- The chain released rev6c; queue state is unning: g4_v2p_wall_seed, with e_v2_compact now done. Queue 2 stays blocked on S3.
+- Do not re-run the replay until the GPU is free; do not touch the live G4 process or its lock.
+
+## 2026-12-12 G4 skip / queue diversity
+
+- g4_v2p_wall_seed best was eval 0 (J 0.68485) after 27 rows; no improvement over the seed. Owner asked to stop optimizing this same family.
+- Killed only the G4 search tree and its BEAT worker; no other lane touched. Main and runtime GPU locks are absent.
+- Created STOP in hornlab-runtime-rev6c/runs/nights/rev6_queue1c_2026-12-12/ so the remaining 15 same-family jobs (6 seedchecks, 8 segment solves, end identity) do not run later. They are held, not deleted.
+- Started the diverse geometry screen uns/nights/rev6_geom_screen_2026-12-12.yaml: 6 rect v2 + 6 section v3 seeds on the new 80x60/900 brief. First solve is running.
+- The geometry queue originally used the nonexistent -m hornlab_search run; it now uses -m hornlab_search.cli run. The failed first attempt was stopped and its state removed before this relaunch.

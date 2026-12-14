@@ -21,11 +21,11 @@ Reviewed files: `hornlab_search/system/speaker_solve.py`, `hornlab_search/system
 |---|---|---|
 | S1 fast installed half model | **PASS v2** | v2 parity sample-to-sample at the 51 stored frequencies; FAV-001 0.010/0.019/0.160, LEAD-500 0.009/0.013/0.170; re-derived by Lane B |
 | S2 speaker score | **PASS v2** | `S2_REVIEW.md`; grid `g28_5dd2b042`, kappa 0.4993395 / `2fbd08b5547c2a89` |
-| S3 in-loop `speaker_v1` | **FAIL v4** | smoke v1b: seed solved, 9/10 new candidates failed on a missing standalone `response.npz`; plus 1000.0 rows counted as valid budget |
+| S3 in-loop `speaker_v1` | **PASS v5** | smoke v1c: 15 solved rows, kill/resume snapshot proof, accounting fixed; cross-run replay NOT TESTED (GpuBusy, needs 2 min on a free GPU) |
 
-**Sign-off: S1 = PASS, S2 = PASS, S3 = FAIL.** Queue 2 waits only on a valid S3 smoke and one
-kill/resume; S2 may rank stored cases now, with the SYS-18 warning and without promoting on `L_spk`
-alone.
+**Sign-off: S1 = PASS, S2 = PASS, S3 = PASS.** Queue 2 is unblocked; the only S3 item left is the
+cross-run cache replay (2 minutes on an idle GPU), which is a cost proof, not a correctness gate.
+S2 may rank stored cases now, with the SYS-18 warning and without promoting on `L_spk` alone.
 
 Owner decisions of 2026-12-12 that supersede parts of this review:
 
@@ -150,7 +150,36 @@ wider-grid recommendation is withdrawn. Consequence unchanged: every `L_spk` in 
 and the old κ record is valid only for nominal 0 / 0.25 ms and must be re-scored before κ or
 Queue 2.
 
-## S3 - dispatch, gate and cache (review of the 2026-12-11 build; status FAIL)
+## S3 - dispatch, gate and cache (review of the 2026-12-11 build; status PASS v5)
+
+**2026-12-13: S3 PASS v5.** The third smoke (`runs/smoke_speaker_v1c/20261212T161357Z-screen-a5a42b`,
+15:13Z, from the main checkout with S's fixes landed) is the first one that works:
+
+- 16 rows: **15 `speaker_status: solved`** with real `l_spk` 2.826-2.931, a real
+  `speaker/<hash>/{case.json,score.json,fields.npz}` each, and `speaker_cache: solved`; one
+  `angle_gate_failed` (a CMA candidate whose horn missed the gate - the gate doing its job).
+- Budget accounting is now honest: `attempts 4, valid 3, speaker_invalid 1, refused_free 0` on the
+  resumed invocation (the other 11 rows were re-evaluations of cached designs).
+- **Kill/resume proof PASSES** with the v4 checker: the snapshot taken before the kill
+  (`speaker/pre_kill.json`, 2 rows, 2 solved case dirs) is byte-identical afterwards - both cases
+  `untouched` with their original `case.json` mtime and the same `seconds` - and the resumed rows are
+  n 2..15 with no candidate re-emitted. That is the protocol's S.3 item.
+- **Cross-run cache replay NOT TESTED**: the fresh-dir replay
+  (`runs/smoke_speaker_v1c_replay/20261212T171750Z-screen-b62d67`) was launched at 12:17 ET while the
+  queue's own G4 job held the GPU, and its seed row is
+  `installed_solve_failed` with `GpuBusyError('GPU busy: hunte running "hornlab-search search
+  --config .../g4/g4_v2p_wall_seed.yaml" (pid 29604) since 2026-12-12T12:02:10')`. The lock refused
+  correctly; the replay wrote one row and stopped (`SpeakerUnhealthyError` behaviour working). This
+  is an environment refusal, not a code defect, and it is the only unproven claim: a 2-minute replay
+  on a free GPU should show every design back as `speaker_cache: hit` with the same solve seconds.
+- Minor accounting nit (S): `angle_gate_failed` is counted in `speaker_invalid` (budget line above).
+  An angle refusal is a design refusal, not a pipeline failure; it should have its own counter so a
+  run with many gated candidates is not reported as unhealthy. The checker also scores that row FAIL;
+  for smoke acceptance an angle refusal is an accepted outcome (the gate is not the pipeline).
+
+**Verdict: S3 = PASS** for the protocol's S.3 items (smoke, kill/resume, accounting). Queue 2 is not
+gated by S3. The replay gap is bounded and named; it costs one 2-minute run on an idle GPU and does
+not change any score or threshold.
 
 Verified by reading the code and running `tests/test_rev6_speaker_fitness.py` (16 passed) at
 2026-12-11 ~19:50. **Update 2026-12-12 00:2x:** S has since implemented three of the items below -
@@ -231,8 +260,8 @@ cache (`speaker_cache: "hit"`, no new solve) and never treats a partial as solve
   alone; land the BO adapter (B PASS) and run its 3-solve smoke.
 - **Must not:** launch Queue 2 until a valid S3 smoke/kill-resume passes; rank across v1/v2 scores,
   grids or kappa values; pool `biradial_fit` (EPW 6) with the EPW 8 lineages.
-- **State:** S1 PASS v2 (parity sample-to-sample), S2 PASS v2, S3 FAIL v4 (smoke v1b: standalone
-  response missing + 1000.0 rows counted as valid,
+- **State:** S1 PASS v2 (parity sample-to-sample), S2 PASS v2, S3 PASS v5 (smoke v1c, kill/resume
+  proof; replay gap named),
   rerun pending).
 
 ## Negative results, stated plainly

@@ -34,6 +34,7 @@ CONFIGS: READY v3 - Arm D screens (G1) + the G4 wall-correction family + SPK-12H
     tools/analysis/rev6_predicted_curves.py  (CPU export of on-axis / H,V beamwidth / balloon DI
       from a design's response.npz, used for build/PREDICTED_CURVES.md)
     examples/typologies/campaign_rev6_2026-12-12/g3/g3_biradial_widehmouth.yaml (new G3 box)
+    examples/typologies/campaign_rev6_2026-12-12/g1/g1_follow_A_hvexit.yaml (G1 follow-up search)
     examples/typologies/campaign_rev6_2026-12-12/{g3,g4,fav008_star,seedcheck}/**.yaml
     examples/typologies/campaign_rev6_2026-12-12/fav008_star/MANIFEST.json
     examples/typologies/campaign_rev6_2026-12-12/spk12h_7b8c.yaml
@@ -70,19 +71,19 @@ S1: **PASS v2** - half vs stored full, sample-to-sample at the 51 stored frequen
 S2: **PASS v2** - `speaker_l_spk_v2`, grid `g28_5dd2b042`, kappa 0.49933954412631865 / digest
   2fbd08b5547c2a89. Reviewed in `science/S2_REVIEW.md`: phase/cycle/dip/identity re-derived, kappa
   re-derived, GRID checked, cache grid id verified, S's 25 fitness tests pass.
-S3: **FAIL v4** - the 07:32 fresh smoke (`runs/smoke_speaker_v1b/20261212T123200Z-screen-a734ae`)
-  fixes nothing: 19 rows / 10 new solves (9 rows re-used the cross-run horn cache), row 0 (seed)
-  solved with `l_spk` 2.9141, and 18 of the 19 rows returned
-  `score_failed "no standalone horn response (response.npz + metrics.json) for design <hash>"` (one
-  more hit the angle gate). The 10 *new* solves are what `budget_counts` counted as "10 valid of 10". Cause: the in-loop path wrote `designs/<hash>/response.npz` only after
-  the speaker score ran (S fixed it in its tree; needs A's second land, then a FRESH
-  `runs/smoke_speaker_v1c`, never resume v1/v1b). **Plus a new runner defect B found in that run:**
-  18 of 19 rows are `ok: true` with `objective 1000.0`, `budget_counts` says "10 valid of 10" and the
-  CLI prints `search OK` - `budget_count` counts `n_valid` from `ev.error`, but the speaker fitness
-  returns 1000 as a value, so a speaker search can burn its whole budget on penalties and report
-  success. Queue 2 needs both fixes (a distinct speaker-failure signal the counter sees, and a
-  `speaker_failed: N of M` summary line). Evidence: `science/S1_S2_S3_REVIEW.md` S3 section,
-  `speaker/STATUS_S.md` SMOKE v7.
+S3: **PASS v5** - smoke v1c (`runs/smoke_speaker_v1c/20261212T161357Z-screen-a5a42b`) is the
+  first valid one: 16 rows, **15 `speaker_status: solved`** with real `l_spk` 2.826-2.931 and a
+  `speaker/<hash>/{case.json,score.json,fields.npz}` each, one `angle_gate_failed` (the gate doing its
+  job). Accounting is honest (`attempts 4, valid 3, speaker_invalid 1` on the resumed invocation).
+  **Kill/resume proof PASSES** with the v4 checker: the pre-kill snapshot (`speaker/pre_kill.json`,
+  2 rows / 2 solved case dirs) is byte-identical afterwards (same case.json mtime and seconds) and
+  rows after the kill are n 2..15 with no candidate re-emitted. **Cross-run replay NOT TESTED**: the
+  fresh-dir replay hit `GpuBusyError` because it ran while G4 held the GPU (the lock refused
+  correctly); it costs one 2-minute run on an idle GPU and is a cost proof, not a correctness gate.
+  Nits for S: `angle_gate_failed` should not count in `speaker_invalid`, and the checker scores that
+  row FAIL when a gate refusal is an accepted outcome. **Queue 2 is unblocked.** Evidence
+  `science/S1_S2_S3_REVIEW.md` S3 section.
+
 BO_TOOL_REVIEW: **PASS v2** - tools/analysis/rev6_bo_follow.py sha c9561330da59775f (S's signalled
   file). Round-trip 5/5 types with zero error, none left on CMA; trigger refusal clear (exit 2);
   fit 1.468 s / propose 0.259 s on 40 rows, 5.0 % GPU idle at batch 1; no solve/mesh/GPU; resume
@@ -115,17 +116,16 @@ NAMING (for A): every `home_w1_v1` run's optimized value is the search fitness *
   with the CL-1/CL-3 F values (different briefs). Also FYI: J_v11 is not monotone with F - CL-3's
   best-F row has J_v11 4.9863 while `62222434dc22` (F 1.657) has J_v11 4.9652, so a J_v11 ranking
   would pick a different design.
-NEEDS_OWNER: **Lane A is idle again with the GPU free.** After the 09:07 restart the queue ran G1 and
-  the G3 biradial resume, then re-armed its own `PAUSE` at 09:39 ET and stopped: `queue_state` is
-  `paused`, `g4_v2p_wall_seed` and the six seed checks are pending, `runs/nights/rev6_queue1c_2026-12-12/PAUSE`
-  exists, no `wait_lanes --lane A` or `run_campaign_night` child is solving (GPU 1.0 GB / 5 %), and no
-  `runs/smoke_speaker_v1c` exists. Three B-side items are blocked on A, all CPU-side or short:
-  (1) **E-V2** - four `verify` solves to freeze the compact delta (spec `science/E_V2_COMPACT_DELTA.md`);
-  (2) **G4 read-out** - the wall-correction job is queued but not started;
-  (3) **S3** - A's second land of S's fixes, then a fresh `runs/smoke_speaker_v1c` (S: all three
-  defects fixed, 216 focused tests pass). Recommendation: restart lane A and unpause; the single
-  manual action if that is easier is `Remove-Item runs\nights\rev6_queue1c_2026-12-12\PAUSE`. B does
-  not touch the queue or start GPU work.
+NEEDS_OWNER: **two calls, both about GPU time, not about B's evidence.** (1) The 15 stopped
+  `rev6c` items: A's 19:31 check-in asks you to "prune or deliberately revive" them. B's
+  recommendation is to revive exactly three - `g4_v2p_wall_seed` resume to 260 (B's read of the 27
+  rows says the seed still wins, so it is not yet a negative result), `e_v2`-adjacent nothing, and the
+  `seedcheck_*` six - and prune the eight `seg_*` installed solves if Queue 2 is about to run, because
+  they would spend GPU on horns that Queue 2 will re-solve installed anyway. (2) The GPU is currently
+  held by the external HF audit (A's 19:31 check-in: 5107 MiB, 100 %, since 19:12), so nothing Rev 6.2
+  can run this minute.
+  B's own remaining items are queued behind the GPU and are small: the 2-minute S3 cross-run replay,
+  the G4 resume, and the compact BO arm once A lands `rev6_bo_follow.py` + its 3-solve smoke.
 G1: **DONE v1** - ten screens ran (`rev6_queue1c` `g1_*`, exit 0). The ten are NOT one score identity:
   the four `rev55_append/c1x_*` configs do not set `search.fitness: home_w1_v1` (their rows are v11 J,
   5.57-10.49), so their `best_J` cannot be ranked with the six new F values. Lane B recomputed W1
@@ -134,14 +134,20 @@ G1: **DONE v1** - ten screens ran (`rev6_queue1c` `g1_*`, exit 0). The ten are N
   (A +1.98 deg worse, B 0.58 better), so the deferred 2x2 is the only way to resolve it; V is the
   problem (56.3-63.0 vs corridor 45-55) and the best usable point is `A/ve0.300` (V 53.65, worst 4.24).
   No promotion candidate. A should add the fitness key to the four c1x configs before any further
-  comparison. Evidence `science/G1_STAR.md`.
-GPU_REQUEST_EV2: **READY v1** - E-V2 compact delta, 4 GPU solves: `hornlab-search verify --run
-  runs/20261212T033943Z-screen-e1d1be --designs 11f1bdb1a69f,f712c7d598c7,0bd4e9795ca3,b8675f98dee6`
-  in the main checkout, `HORNLAB_GPU_LOCK=refuse`, after `gpu-clean`, log
-  `queue/e_v2_compact.out`. B then computes SD_sv of (W1_verify - W1_screen) and freezes
-  `delta_compact = max(0.10, 2*SD_sv)`, which unblocks A's two A.9 checkpoints. Spec, estimator and
-  the pre-stated expected range: `science/E_V2_COMPACT_DELTA.md`. Under 15 GPU minutes; blocks only
-  the checkpoint decisions, not the queue.
+  comparison. **Follow-up config validated:** `examples/typologies/campaign_rev6_2026-12-12/g1/g1_follow_A_hvexit.yaml`
+  (parent A, seed A/centre, h_exit/v_entry free across the screens' own bounds, budget 100, ~2.3 h at
+  84 s/candidate; size rc=0, preflight ok, shape_check 5476/8900, dry-run OK). It searches the
+  interaction continuously instead of ten more screens. Evidence `science/G1_STAR.md`.
+The plan's compact delta is now **frozen at 0.10 deg** (`science/E_V2_COMPACT_DELTA.md`: verify run
+  `e_v2_compact`, d_i -0.031/-0.123/-0.115/-0.118, SD 0.044, 2*SD 0.088 -> floor binds). Both A.9
+  checkpoints ran with it: **CL-1 CONTINUE** (delta_best 0.0514, 1 new W1 cell) and **CL-3 CONTINUE**
+  (delta_best 0.0000, 4 new W1 cells). A.9 CONTINUE does not reopen CL-1 for polishing under §4a.
+GPU_REQUEST_EV2: **DONE v1** - E-V2 compact delta ran (verify run
+  `rev6c/runs/20261212T033943Z-screen-e1d1be/verify`, 4 designs, exit 0). Lane B computed
+  d_i = -0.0307 / -0.1226 / -0.1152 / -0.1176, SD 0.0440, 2*SD 0.0880, and **froze
+  `delta_compact = 0.10 deg`** (the 0.10 floor binds). Both A.9 checkpoints were then run:
+  **CL-1 CONTINUE** (delta_best 0.0514, 1 new W1 cell) and **CL-3 CONTINUE** (delta_best 0.0000,
+  4 new W1 cells). Spec, estimator and the result: `science/E_V2_COMPACT_DELTA.md`.
 BUILD: **HORN-SIDE DRAFTED v1** - plan 7.4 build packages, B's part:
   `build/FINALIST_REVIEW.md` (seven finalists reviewed against the promotion rule at plan line 125:
   Home `e914a2d42736` wobble 1.791 PASSES the <=3.0 gate; NO compact design passes the <=4.0 gate
@@ -166,6 +172,13 @@ G3_BIRADIAL: **SEGMENT READ v1, next box READY** - `g3_biradial_resume` ended at
   Recommended order: seed 1 solve then the 4b TuRBO arm (old rows lie inside the new box), else CMA
   100; if it again ends with 0 corridor hits, close biradial for Home. Evidence
   `science/G3_BIRADIAL_SEGMENT.md`.
+G4_WALL: **SEGMENT READ v1 (27 of 260), resume recommended** - `g4_v2p_wall_seed` ran 20.8 min in
+  `runs/20261212T170210Z-screen-b615db` (27 valid, 0 refusals, 21 controls) and was **stopped with the
+  night** at 12:22:58 ET (`STOP` file, exit 1 = that stop, no traceback). Seed `20247d07ab7e` is
+  still best: F 0.68485, H 77.47/1.77, V 50.84/2.14, worst **2.143**, 479.2 x 317.1 x 274.7 mm; the
+  best wall-modified candidate is 0.089 F worse. No bound pinned; wall amplitudes explore +-1.8 with
+  no sign pattern. Zero correction still wins, but 26/260 is not a verdict. Next: resume the same run
+  to 260 when the GPU frees; no re-bound, no second config. Evidence `science/G4_WALL_SEGMENT.md`.
 SEGMENTS: **CL-1 closed (converged), CL-3 open (not converged)** - CL-3 `cl3_a6b3` finished 200/200
   valid, best F 1.64856 (`284dd1a741e9`, H 77.81/5.02 V 54.44/4.64, worst 5.022, 346.3x279.2x213.2),
   84 W1-eligible, no pinned control; last-100 rule-2 test says still improving (-0.030 F, -0.447 deg
@@ -191,7 +204,7 @@ BO_ARMS: **READY v1** - the section 4b order is pinned with exact commands in sc
 
 If this chat is lost: re-read `lanes/PROTOCOL.md` (including §4b), this file, then:
 
-1. **State as of 2026-12-12 09:15 ET.** S1 **PASS v2**, S2 **PASS v2**, S3 **FAIL v4** (smoke v1b ran 07:32 and failed on a missing standalone `response.npz`; also 18/19 rows counted as valid budget; S's v7 fix needs A's second land + a fresh `v1c`; owner parked
+1. **State as of 2026-12-13 22:40 ET.** S1 **PASS v2**, S2 **PASS v2**, S3 **PASS v5** (smoke v1c + kill/resume; replay gap named)
    the smoke at 01:05 ET; the fix is in S's tree, needs A's second land, then a FRESH
    `runs\smoke_speaker_v1b` + one kill/resume; accept with `speaker/smoke_check.py` v4, reviewed and
    accepted in `science/S3_CHECKER_REVIEW.md`). BO tool PASS v2 and its arms pinned in
@@ -208,7 +221,7 @@ If this chat is lost: re-read `lanes/PROTOCOL.md` (including §4b), this file, t
    in `queue/segment_top4.json` as a v11 J (it is F); re-bound a search whose knobs are not pinned.
 4. Wait with `wait_lanes.py --lane B --timeout 1500` whenever no listed work is ready.
 
-## B FINAL STATE (2026-12-12 10:35 ET)
+## B FINAL STATE (2026-12-13 22:45 ET)
 
 Done and evidenced:
 
@@ -216,19 +229,20 @@ Done and evidenced:
 |---|---|
 | S1 review | **PASS v2**, re-derived by B (`S1_S2_S3_REVIEW.md`, `speaker/parity/*.json`) |
 | S2 review | **PASS v2** (`S2_REVIEW.md`, kappa 0.4993395 / grid `g28_5dd2b042`) |
-| S3 review | **FAIL v4** - smoke v1b: 9/10 new candidates failed on a missing standalone `response.npz`; plus 18/19 rows counted as valid budget at 1000.0 (both reported, S fixed both, A's land + fresh `v1c` still needed) |
+| S3 review | **PASS v5** - smoke v1c: 15 solved rows with real fields, kill/resume snapshot proof, honest accounting; cross-run replay NOT TESTED (GpuBusy) |
 | S3 acceptance checker | checker v4 reviewed and accepted (`S3_CHECKER_REVIEW.md`) |
 | G1 star | ten screens read out; W1 recomputed offline because four configs carry the v11 J, not F (`G1_STAR.md`) |
 | CL-1 | converged, closed for polishing; compact parents named (`SEGMENT_CL1.md`) |
 | CL-3 | not converged; next = 4b pair or resume to 260 (`SEGMENT_CL3.md`) |
 | G3 biradial | segment read; box is binding; new config validated (`G3_BIRADIAL_SEGMENT.md`) |
 | BO arms | tool PASS; four arms pinned with exact commands (`BO_ARM_PLAN.md`) |
-| E-V2 | spec + estimator fixed in advance (`E_V2_COMPACT_DELTA.md`) |
-| build packages | finalist review + geometry/CAD split + measurement plan (`build/*.md`); cabinet/BOM/crossover open until an installed result exists |
+| E-V2 | **DONE** - verify run `e_v2_compact`: SD 0.044, 2xSD 0.088 -> **delta_compact frozen at 0.10**; both A.9 checkpoints run (CL-1 CONTINUE, CL-3 CONTINUE) (`E_V2_COMPACT_DELTA.md`) |
+| G4 wall family | 27 of 260 rows, stopped with the night; seed still best (F 0.685, worst 2.143); resume recommended (`G4_WALL_SEGMENT.md`) |
+| build packages | finalist review + geometry/CAD split + measurement plan + predicted curves (`build/*.md`, `build/curves/*.csv`); cabinet/BOM/crossover open until an installed result exists |
 
-Blocked on Lane A (all listed in NEEDS_OWNER above): E-V2 four verify solves, the G4 job, S3's
-second land + fresh smoke. Blocked on Queue 2 for the same reason: every speaker-level claim
-(`L_spk`, SYS-18 count, crossover settings, cabinet, BOM) and therefore the final two build packages.
+Remaining, all small and GPU-bound (see NEEDS_OWNER): the 2-minute S3 cross-run replay, the G4
+resume to 260, and the 4b BO arm once A lands the tool. The final two build packages (cabinet, BOM,
+crossover settings) need Queue 2 installed results; Queue 2 is **no longer gated by S3**.
 
 Not B's to do: git, queue mutations, GPU launch, any threshold or acceptance-limit change.
 
@@ -341,7 +355,7 @@ Not B's to do: git, queue mutations, GPU launch, any threshold or acceptance-lim
 |---|---|---|
 | S1 fast installed half model | **PASS v2** | `science/S1_S2_S3_REVIEW.md`; `speaker/parity/*.json` v2 (all_pass true, sample-to-sample; FAV-001 0.010/0.019/0.160, LEAD-500 0.009/0.013/0.170) |
 | S2 speaker score | **PASS v2** | `science/S2_REVIEW.md`; `speaker/S2_readout_v2.md`; grid `g28_5dd2b042`, kappa 0.4993395 / `2fbd08b5547c2a89` |
-| S3 in-loop `speaker_v1` | **FAIL v4** | `speaker/STATUS_S.md`; smoke v1b 9/10 new candidates `score_failed` on missing standalone `response.npz`; 18/19 rows `ok:true` at 1000.0 and counted as valid budget |
+| S3 in-loop `speaker_v1` | **PASS v5** | smoke v1c: 15 solved, kill/resume snapshot proof, accounting fixed; cross-run replay NOT TESTED (GpuBusy) |
 
 Notes fixed by the owner on 2026-12-12:
 

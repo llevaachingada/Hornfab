@@ -177,7 +177,7 @@ class ResolvedDesign:
 
 
 def resolve_run_design(runs_root: str | Path, run_name: str, design_hash: str,
-                       *, verify_recipe: bool = True) -> ResolvedDesign:
+                       *, verify_recipe: bool = True, allow_nested: bool = False) -> ResolvedDesign:
     """Resolve ``runs/<run_name>/designs/<design_hash>`` and verify the recorded identity.
 
     ``run_name`` is an exact basename: a path separator, glob or ``..`` is refused. The saved
@@ -185,7 +185,14 @@ def resolve_run_design(runs_root: str | Path, run_name: str, design_hash: str,
     reconstructed ``Design.hash()`` must agree (the same recipe gate ``discover_asset`` applies).
     """
     run = str(run_name)
-    if not run or run in (".", "..") or "/" in run or "\\" in run:
+    if allow_nested:
+        # Explicit opt-in (2026-12-14): smoke and benchmark runs live one or more levels below
+        # ``runs/``. Only a plain relative POSIX path whose every part is a literal name passes.
+        parts = run.split("/")
+        if any(not p or p in (".", "..") or any(c in p for c in "\\:*?[]") for p in parts):
+            raise DesignResolutionError(
+                f"run_name must be a literal path relative to the runs root, got {run_name!r}")
+    elif not run or run in (".", "..") or "/" in run or "\\" in run:
         raise DesignResolutionError(f"run_name must be one exact run-directory basename, got {run_name!r}")
     design_hash = validate_design_hash(design_hash)
     run_dir = Path(runs_root) / run

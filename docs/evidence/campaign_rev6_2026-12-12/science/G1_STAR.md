@@ -52,11 +52,23 @@ measurement on one grid.
 
 ## Consequences for the next step
 
-- The star does **not** produce a promotion candidate and does not reopen Home `fav008_roll_v2` -
-  `A/centre` (3.80) and `A/ve049` (3.79) are the only rows under 4 deg and both miss the V corridor.
-- If the owner wants the interaction resolved, the missing four cells are
+**G1 follow-up config (new, validated):** `examples/typologies/campaign_rev6_2026-12-12/g1/g1_follow_A_hvexit.yaml`
+- same `fav008_roll_v2` body, brief and mesh/solve as the screens, parent A, seed = A/centre
+  (0.395/0.395), eight body controls free with the screens' own bounds (`g_h_exit_frac` 0.18-0.62,
+  `g_v_entry_frac` 0.18-0.55), budget 100, `max_attempts` 300, sigma0 0.05, seed 620213.
+- This searches the h_exit x v_entry interaction **continuously** instead of adding ten more screens;
+  it is the cheaper way to answer point 2 above.
+- Validations from the main checkout 2026-12-13: `campaign_size_policy` rc=0 (brief `d5f27c726b67`),
+  `search_preflight` `Result: ok` (no WARN/HARD), `shape_check` 5476 dofs of 8900 / 500 x 390 mm /
+  274 mm depth / round coupling, `run --dry-run` OK (24 frequencies, 73 angles, 1024-point balloon,
+  estimated 84 s/candidate -> a 100-evaluation screen is ~2.3 h on the TOOLCHAIN M3 estimate).
+
+- The star does **not** produce a promotion candidate and does not reopen Home `fav008_roll_v2` for
+  plain polishing - `A/centre` (3.80) and `A/ve049` (3.79) are the only rows under 4 deg and both miss
+  the V corridor. The follow-up searches a control interaction, which is what section 4a asks for.
+- If the owner wants the discrete 2x2 instead, the missing cells are
   `A/0.300/0.300`, `A/0.300/0.490`, `A/0.490/0.300`, `A/0.490/0.490` (and the same for B); that is
-  the 14-screen full 2x2 already deferred.
+  the 14-screen full 2x2 already deferred, at ~75 s per screen.
 - **A-side correction:** the four `c1x_*` configs should carry `search.fitness: home_w1_v1` before
   any further screen is compared with the new ones, or their rows must be re-scored on W1 as done
   here. Their J (5.57-10.49) is not comparable with any F in this campaign.

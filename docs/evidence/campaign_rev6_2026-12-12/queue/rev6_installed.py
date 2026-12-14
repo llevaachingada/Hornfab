@@ -98,17 +98,29 @@ def _table(box: str) -> tuple[tuple[str, str], ...]:
     raise ValueError(f"box must be 10in or 12in, got {box!r}")
 
 
+def run_hint_under_runs(run_hint: str, runs_root: Path) -> str:
+    """``--run`` as a path relative to ``runs/``, keeping nested parents.
+
+    Accepts ``<run>``, ``runs/<run>``, ``runs/<group>/.../<run>`` or the absolute equivalent. The
+    parents used to be dropped, so a smoke or benchmark run could never be found.
+    """
+    hint = str(run_hint).replace(chr(92), "/").rstrip("/")
+    root = Path(runs_root).as_posix().rstrip("/") + "/"
+    if hint.lower().startswith(root.lower()):
+        return hint[len(root):]
+    return hint[len("runs/"):] if hint.startswith("runs/") else hint
+
+
 def entry_for(design_hash: str, box: str, run_hint: str | None = None):
     leaders = _load_leaders()
     if run_hint:
         # Protocol §5 fallback: a finished segment's top-4 design is solved as an installed case even
         # though it is not in the frozen Queue-1 table. The (run, hash) pair is explicit, so the
         # identity check below is the same recipe gate every queued design gets. `--run` may be a
-        # bare basename or a path (`runs/<basename>`) so the night dry-run can validate it; the
-        # resolver itself takes the exact basename only.
-        hint = str(run_hint).replace(chr(92), "/").rstrip("/").rsplit("/", 1)[-1]
+        # bare basename or a path (`runs/<basename>`) so the night dry-run can validate it.
+        hint = run_hint_under_runs(run_hint, leaders.RUNS_ROOT)
         resolved = leaders.resolve_run_design(
-            leaders.RUNS_ROOT, hint, design_hash, verify_recipe=True)
+            leaders.RUNS_ROOT, hint, design_hash, verify_recipe=True, allow_nested=True)
         entry = leaders.library_entry(
             design_hash, resolved.run_name, design_hash, box,
             library_root=LIBRARY_ROOT, base_library_root=BASE_LIBRARY_ROOT)
