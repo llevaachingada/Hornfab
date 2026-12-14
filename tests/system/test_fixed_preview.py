@@ -156,3 +156,47 @@ def test_global_front_keeps_ties_and_late_improvements():
                  dict(id=523, axes=[1, 2, 2, 2])])
     assert _preview_front(rows) == rows[-3:]
     assert _preview_front(rows[::-1]) == rows[-3:][::-1]
+
+
+def test_archive_front_matches_bruteforce_over_every_group_candidate(tmp_path, request_data):
+    """The pilot's one NOT TESTED item: intra-group fronts vs ALL candidate rows.
+
+    ``include_candidates=True`` exposes the exact rows each front was computed from, so
+    this compares the reducer's output against an independent O(N^2) non-dominated set
+    over every candidate of every group -- no bucket key and no axis list is rebuilt
+    here.  The three observations are identical copies, so their rows share one group
+    key per XO band and the front must span more than one source run.
+    """
+    from hornlab_search.system import portfolio
+
+    b = request_data
+    names = ["old/fixture", "other", "third"]
+    for name in names[1:]:
+        shutil.copytree(tmp_path / "runs" / b["run"], tmp_path / "runs" / name)
+    for name in names:
+        (tmp_path / "runs" / name / "run.json").write_text(
+            '{"family":"fixture","config":{"brief":{"name":"fixture_brief"}}}')
+    items = [dict(run=name, design=b["design"]) for name in names]
+    spec = dict(b["spec"], mode="horn_portfolio")
+    out = portfolio.preview_archive(tmp_path, items, spec, limit=8,
+                                    include_candidates=True)
+    assert not out["refused"], out["refused"]
+    assert len(out["evidence"]) == 3 and out["groups"]
+    seen = set()
+    for key, group in out["groups"].items():
+        assert group["pairs"] == len(group["candidates"]) > 0
+        # one group == one (brief, target, quality, support, XO band) key
+        assert len({row["hz"] for row in group["candidates"]}) == 1, key
+        assert len({row["observation"] for row in group["candidates"]}) >= 2, \
+            "identical observations must merge into one comparable group"
+        reference = portfolio.bruteset_front(group["candidates"])
+        assert {row["placement"] for row in reference} == \
+            {row["placement"] for row in group["front"]}, key
+        assert len(group["front"]) <= group["pairs"]
+        rows = {(row["observation"], row["placement"], row["hz"])
+                for row in group["candidates"]}
+        assert not (rows & seen), "a candidate row may belong to exactly one group"
+        seen |= rows
+    # no local top-k: the reported front is the front of the whole group, never a cap
+    assert all(len(group["front"]) == len(portfolio.bruteset_front(group["candidates"]))
+               for group in out["groups"].values())
