@@ -114,7 +114,7 @@ def backend(monkeypatch):
         return inner(design, mesh_spec, cfg, out_dir, **kw)
 
     monkeypatch.setattr(hf_extension, "build_mesh", build_mesh)
-    monkeypatch.setattr(audit, "_backend_for", lambda args: be)
+    monkeypatch.setattr(audit, "_backend_for", lambda args, **kw: be)
     monkeypatch.setattr(audit, "_warm", lambda b: None)
     return be
 
@@ -436,3 +436,26 @@ def test_missing_wp1_profile_module_is_a_usage_error(env, monkeypatch, tmp_path)
     out = tmp_path / "out"
     rc = audit.main(_args(env, out, "--profile", "ext", "--epw-a", "6", "--epw-b", "6"))
     assert rc == 2
+
+
+def test_backend_for_mirrors_cuda_fused(monkeypatch):
+    """The audit backend must inherit solve.cuda_fused, else it warms a non-fused host."""
+    import hornlab_search.solve.base as base
+
+    seen = {}
+
+    def fake_get_backend(name, **kwargs):
+        seen["name"] = name
+        seen["kwargs"] = kwargs
+        return object()
+
+    monkeypatch.setattr(base, "get_backend", fake_get_backend)
+    args = types.SimpleNamespace(backend="beat_cuda", timeout_s=12.5)
+    audit._backend_for(args, cuda_fused=True)
+    assert seen == {"name": "beat_cuda", "kwargs": {"timeout_s": 12.5, "cuda_fused": True}}
+    audit._backend_for(args, cuda_fused=False)
+    assert seen["kwargs"]["cuda_fused"] is False
+
+    args_cpu = types.SimpleNamespace(backend="bempp_cpu", timeout_s=12.5)
+    audit._backend_for(args_cpu, cuda_fused=True)
+    assert "cuda_fused" not in seen["kwargs"]

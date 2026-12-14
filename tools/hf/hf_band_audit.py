@@ -569,11 +569,19 @@ def _float_csv(raw) -> list[float] | None:
 # ------------------------------------------------------------------ backend / main
 
 
-def _backend_for(args):
-    """Backend factory kept as a module function so offline tests can inject a fake."""
+def _backend_for(args, *, cuda_fused: bool = False):
+    """Backend factory kept as a module function so offline tests can inject a fake.
+
+    ``cuda_fused`` must mirror ``cfg.solve.cuda_fused``: ``BeatBackend`` exports
+    ``HORNLAB_BEAT_FUSED_BM_CUDA`` before it warms the Julia host, and a host warmed on the
+    four-operator path is silently adopted later (the fused-path sanity check then refuses it).
+    """
     from hornlab_search.solve.base import get_backend
 
-    return get_backend(args.backend, timeout_s=args.timeout_s)
+    kwargs = {"timeout_s": args.timeout_s}
+    if args.backend == "beat_cuda":
+        kwargs["cuda_fused"] = bool(cuda_fused)
+    return get_backend(args.backend, **kwargs)
 
 
 def _profile_kind(args) -> str:
@@ -674,13 +682,23 @@ def _run(args) -> int:
 
     import contextlib
 
+    fused_flags: set[bool] = set()
+    if not args.dry_run and args.backend == "beat_cuda":
+        for job in jobs:
+            cfg = load_config(job.resolved_config_path(), brief=job.brief_path,
+                              backend=args.backend)
+            fused_flags.add(bool(getattr(cfg.solve, "cuda_fused", False)))
+        if len(fused_flags) > 1:
+            raise hf_extension.HfBandError(
+                "mixed solve.cuda_fused across the cohort; split it into one backend per flag")
+
     backend = None
     try:
         if not args.dry_run:
             with contextlib.ExitStack() as stack:
                 if args.backend == "beat_cuda":
                     _enter_gpu_lock(stack, args, cmd)
-                backend = _backend_for(args)
+                backend = _backend_for(args, cuda_fused=(True in fused_flags))
                 _warm(backend)
                 do_work(backend)
         else:
