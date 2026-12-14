@@ -1,5 +1,28 @@
 # CONTINUITY
 
+## 2026-12-14 13:30 ET (Lane A 6 h check-in) - BO smoke passes; S3 v1d stops on a BEAT connection reset
+
+- **BO arm-1 smoke exit 0** (07:32:41-07:35:00): 2 solved, 1 skipped (solved in the earlier
+  attempt), 0 refused, 0 pending; no-solve resume proof passed. The runner `--max` fix works.
+- **S3 v1d first attempt exit 4** (07:35:18-08:15:42): main smoke 17/20 solved, 2 angle-gate,
+  3 speaker-invalid; row 19 `ee96e8c39bd3` got `ConnectionResetError(10054)` from the BEAT worker,
+  was scored as `installed_solve_failed`, and the strict loop stopped (`strict_uneligible`); the
+  chain refused the checker and never ran the replay. Main run moved to
+  `runs/smoke_speaker_v1d_failed_20261214T123520Z` (not deleted).
+- **Classification gap is now the blocker:** an infrastructure failure (worker reset) is still a
+  design refusal and a penalty row. The NOTES_FOR_SENIOR proposal (GPU/worker failure ->
+  `CATEGORY_TRANSIENT`, strict seed -> `strict_infrastructure`, generation retries the same
+  candidate) is the next code change if the clean rerun repeats it.
+- **Chain fixes:** the preflight's `run_campaign_night` test was a substring match and a shell
+  containing that text blocked the smoke; now a basename match. A duplicate b/c controller
+  ping-pong ended by itself (no kill); the `..._d` night took the lock at 13:35:28.
+- **External GPU use:** `senior_firm_2026-12-14` ran 12:23-13:08 (16 jobs, exit 1) from another
+  lane; not Rev 6.2, no conflict with our lock.
+- **Accounting:** our GPU use 1.45 h of the 6 h window (S3 0.67 h, BO 0.03 h, external 0.75 h);
+  ~4.55 h idle. A.9 unchanged; S3 unsigned, Queue 2 parked; 24 h section 7.1 not met.
+- **Next:** finish the `..._d` v1d smoke; if it passes, B signs S3 and Queue 2 launches with
+  `-WaitPid`; if the reset repeats, implement the transient classification with a focused test.
+
 ## 2026-12-14 (freestanding placement + P0 stage-packet verification) - integrated, 219 passed
 
 - **Freestanding placement (owner correction) integrated end to end:** new
