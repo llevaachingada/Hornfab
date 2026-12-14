@@ -28,7 +28,8 @@ placements / 1,752 pairs / mouth 211.24 mm) live in
 | 768 | 19 | 3 | **0** | `/api/hw/fixed-asset` (read-only lookup) | HTTP 400 | yes | none | none |
 | 1440 | 19 | 3 | **0** | `/api/hw/fixed-asset` (read-only lookup) | HTTP 400 | yes | none | none |
 
-`summary.json` is the harness output verbatim (taken at the final slice bytes, 2026-12-14 14:45); `live-*.png` are the full-page screenshots;
+`summary.json` is the harness output verbatim (taken at the discovery-slice UI bytes
+`hw_new.js` `a6cfc51e...`, 2026-12-14 14:45); `live-*.png` are the full-page screenshots;
 `live_check.cjs` is the exact script (its Playwright import path is machine-local).
 
 ## What this establishes

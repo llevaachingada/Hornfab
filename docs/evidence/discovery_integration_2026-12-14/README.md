@@ -1,8 +1,11 @@
 # Discovery integration - clean-checkout verification (2026-12-14)
 
-Parent integration evidence for the discovery slice. Verified at committed HEAD
-**`cf12ede27ac102d0f55df63e58be15b69e5df94b`** (branch `task/rev55-sci-2026-12-11`) on a clean
-`git archive HEAD` tree, production `.venv`, not the working tree.
+Parent integration evidence for the discovery slice and the operator-workflow follow-up. Two clean
+`git archive` checks on the production `.venv` (not the working tree):
+
+- discovery chain at **`cf12ede2`**: `clean_*.txt` below;
+- after the operator-workflow commit (`7d54d3c3`): `workflow_*.txt` below. The later docs commit
+  changes no code.
 
 ## Commits in the chain (oldest first)
 
@@ -89,3 +92,30 @@ digests for the same run bytes (`f891387e...` vs the canonical `a5d270b2...`/`a2
 N=12 exact replay (`96fa5cbf...`) and N=24 equivalent fronts were reproduced in the canonical
 checkout; a replay from another path requires the population pinned by run/design/asset ids and
 will report every digest as drifted. Changing the digest would orphan the existing receipts.
+## Re-verification after the operator-workflow commit (`7d54d3c3`)
+
+`git archive 7d54d3c3` into a fresh temp tree, real-run fixture
+`runs/20261211T014352Z-screen-2709d2`, plus a saved user spec
+`examples/systems/user/demo_saved.yaml` (copy of the committed spec) for the new read endpoint.
+
+- Focused 13-module gate: **196 passed, 3 skipped** (`workflow_clean_pytest.txt`); node lifecycle
+  exit 0 (`workflow_clean_node.txt`).
+- Isolated server routes (`workflow_routes_part1.txt`, `workflow_routes_part2.txt`):
+
+```text
+GET  /api/hw/assets                     -> 200 assets 17
+GET  /api/hw/specs                      -> 200 ['examples/systems/user/demo_saved.yaml']
+GET  /api/hw/spec?path=examples/systems/user/demo_saved.yaml -> 200 source/path + parsed spec
+GET  /api/hw/spec?path=..               -> 400 spec must be a saved user spec under examples/systems/user/
+POST /api/hw/fixed-asset                -> 200 18faeb552bac87f9
+POST /api/hw/fixed-preview              -> 200 drivers 19
+POST /api/hw/archive-discovery (explicit -> 200 observations=1 groups=3 pairs=378 front_rows=93
+                                    unique_assemblies_global=31 refused=0
+POST /api/hw/archive-discovery cohort (only real run) -> 200 observations=1 groups=3 pairs=378
+                                    front_rows=93 unique_assemblies_global=31, sources=1
+```
+
+The `7d54d3c3` UI additions (saved-spec selector in Discover, Discover rows linking to the guided
+set-up, Load-into-form for saved specs, the step-4 Preview/Screen boundary note) are pinned by the
+node lifecycle harness. They have **not** yet been browser-checked on the live port 8765; that is
+the post-restart release gate (owner authorization required).

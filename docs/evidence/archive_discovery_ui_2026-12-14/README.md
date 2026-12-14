@@ -34,7 +34,8 @@ The captured response body also pins exact-source completeness: `sources` has ex
 `budget_s=120`, `scan_limit=200` — i.e. the public bounds of the current API, not an unbounded
 scan.
 
-`summary.json` is the harness output verbatim (taken at the final slice bytes, 2026-12-14 14:33); `discover-*.png` are the full-page screenshots;
+`summary.json` is the harness output verbatim (taken at the discovery-slice UI bytes
+`hw_new.js` `a6cfc51e...`, 2026-12-14 14:33); `discover-*.png` are the full-page screenshots;
 `live_check.cjs` is the exact script (its Playwright import path is machine-local).
 
 ## Contract this receipt pins
@@ -69,5 +70,8 @@ scan.
   tell whether it saw the same population.
 - Cancellation is **client-side**: the page aborts its fetch and discards a late payload; the
   server completes its bounded CPU call. No job or write results from an aborted request.
-- Saved user specs are not selectable in this page yet; it uses the committed example spec.
+- Saved user specs became selectable in the follow-up commit `7d54d3c3` (saved-spec selector,
+  `GET /api/hw/spec`); this browser receipt predates that and used the committed example spec. The
+  follow-up is covered by node lifecycle and clean-tree HTTP checks and needs the post-restart
+  live browser check.
 - No live restart of the owner's GUI. Activation is a restart of PID 10592 (owner decision).
