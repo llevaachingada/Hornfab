@@ -2,8 +2,13 @@
 
 2026-12-14. Author: CPU discovery lane (G1/G2/G7 -> A1/A2 in
 `docs/plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md` §7). Final bounded
-release pass completed; nothing here is committed, pushed or deployed. HEAD `080be154`, branch
-`task/rev55-sci-2026-12-11`, tree still concurrent.
+release pass completed. **Integration addendum (parent, later on 2026-12-14):** the discovery
+slice is now committed on `task/rev55-sci-2026-12-11` as `afc6e975` (API),
+`349c74f2` (GUI), `934d4b70` (oracle/runner/receipts) and `cf12ede2` (UI evidence); the two
+prerequisites this handback missed (`horn_assets.py` `run_aliases`, `bass_reference.py`
+`rectangular_boxes`) landed in another integrator's batch `2209ee71`. See the end of this file and
+`SYSTEM_INTEGRATION_STATUS_2026-12-14.md`. Statements below describing the tree as uncommitted are
+the historical lane report. HEAD `080be154` below was the pass start, not current HEAD.
 
 ## 1. Ownership and files touched in this slice
 
@@ -293,4 +298,30 @@ pytest and the GUI; a local `runs/` tree for any *real* archive preview (all tes
 own fixtures); Node plus the machine-local Playwright/Edge cache for the two browser checks. The
 pilot receipts additionally need the exact run directories named inside them, which is why
 `--from-receipt` pins the population instead of re-selecting from a changed inventory.
+
+## 11. Parent integration addendum (2026-12-14, after this handback)
+
+- **Prerequisite correction.** §10 said only `horn_assets.py` was needed; the independent CPU
+  verifier found both `horn_assets.py` (`run_aliases`, required by committed
+  `gui/data_hw_new.py:233`) and `bass_reference.py` (`rectangular_boxes`, required by committed
+  `fixed_preview.py:154`), plus `tests/system/test_rectangular_enclosure.py` and the
+  `test_horn_assets.py` alias test. Those landed in `2209ee71` (another integrator's mixed batch).
+  `placement/preview.py` and its test also landed there; `system/fixed_preview.py` (surface
+  predicate/predicate_run) remains uncommitted and is **not** required by the discovery routes
+  (clean-checkout verification passes without it).
+- **Commits.** `afc6e975` (portfolio API + tests, including the refusal-vs-drift fix found on the
+  populated clean-tree fixture), `349c74f2` (GUI routes/page + lifecycle), `934d4b70` (oracle test,
+  pilot runner, pinned receipts, spec comment bytes), `cf12ede2` (fixed-preview and discovery UI
+  receipts). Evidence and clean-tree verification: `docs/evidence/discovery_integration_2026-12-14/`
+  and `SYSTEM_INTEGRATION_STATUS_2026-12-14.md`.
+- **Clean checkout at `cf12ede2`** (`git archive HEAD` + real run
+  `runs/20261211T014352Z-screen-2709d2`): focused 13-module gate **188 passed, 3 skipped**; node
+  lifecycle exit 0; `/api/hw/assets` 200/17 assets, `/api/hw/fixed-asset` 200,
+  `/api/hw/fixed-preview` 200/19 drivers, `/api/hw/archive-discovery` cohort 200 with an honest
+  refusal on a mesh-less fixture run and 200 (1 observation / 3 groups / 378 pairs / 93 front rows
+  / 31 assemblies) with only the real run.
+- **Disclosed limitation.** `preview_identity.observation_digest` includes the resolved absolute
+  run path, so the archive receipts' digests are canonical-checkout bound; the N=12 exact replay
+  and N=24 equivalent-front result stand in the canonical checkout, while another path yields
+  different digests for the same bytes. No digest change was made (it would orphan the receipts).
 
