@@ -1039,6 +1039,17 @@ class App:
             # no solver and no Boundary Lab import happens here.
             from . import data_hw_screen as SW
             from . import data_hw_new as NEW
+            if parts == ["hw", "fixed-asset"]:
+                from ..system.fixed_preview import exact_row
+                return exact_row(self.root, body)
+            if parts == ["hw", "fixed-preview"]:
+                from ..system.fixed_preview import web_preview
+                return web_preview(self.root, body)
+            if parts == ["hw", "archive-discovery"]:
+                # Read-only archive discovery: deterministic cohort + bounded preview. No job,
+                # no write, no solver; single-flight inside portfolio.archive_discovery.
+                from ..system import portfolio as PF
+                return PF.archive_discovery(self.root, body or {})
             if len(parts) == 2 and parts[1] == "panel-fit":
                 return SW.panel_fit(body or {})
             if len(parts) == 3 and parts[1] == "spec" and parts[2] == "validate":

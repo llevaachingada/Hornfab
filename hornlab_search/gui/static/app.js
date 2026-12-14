@@ -20,7 +20,7 @@ import { mountCompareMethods } from "./compare_methods.js";
 import { viewHwCases, viewHwCase, viewHwReadiness, viewHwOverview } from "./hw.js";
 import { viewOverview } from "./overview.js";
 import { viewHwScreens, viewHwScreen } from "./hw_screen.js";
-import { viewHwNew, viewHwLaunch } from "./hw_new.js";
+import { viewHwNew, viewHwLaunch, viewHwDiscover } from "./hw_new.js";
 import { viewHwQuick } from "./hw_quick.js";
 import { viewHwCompare } from "./hw_compare.js";
 import { viewHwDsp } from "./hw_dsp.js";
@@ -333,6 +333,7 @@ const ROUTES = [
   { re: /^#\/hw\/quick(?:\?(.*))?$/,    query: true, fn: m => viewHwQuick(ROOT, m[1] || "") },
   { re: /^#\/hw\/new(?:\?(.*))?$/,      query: true, fn: m => viewHwNew(ROOT, m[1] || "") },
   { re: /^#\/hw\/launch(?:\?(.*))?$/,   query: true, fn: m => viewHwLaunch(ROOT, m[1] || "") },
+  { re: /^#\/hw\/discover(?:\?(.*))?$/, query: true, fn: m => viewHwDiscover(ROOT, m[1] || "") },
   { re: /^#\/hw\/compare(?:\?(.*))?$/,  query: true, fn: m => viewHwCompare(ROOT, m[1] || "") },
   { re: /^#\/hw\/case\/([^\/?#]+)\/([^\/?#]+)\/crossover(?:\?(.*))?$/, query: true,
     fn: m => viewHwDsp(ROOT, decodeURIComponent(m[1]), decodeURIComponent(m[2]), m[3] || "") },

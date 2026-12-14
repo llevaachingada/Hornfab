@@ -16,7 +16,7 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 // ── deterministic clock / timer tracking ─────────────────────────────────────────────────────
 const realSetTimeout = globalThis.setTimeout.bind(globalThis);
 const realClearTimeout = globalThis.clearTimeout.bind(globalThis);
-const pendingTimers = new Set();
+const pendingTimers = new Map();
 let timerSeq = 0;
 globalThis.setTimeout = (fn, ms, ...args) => {
   const id = ++timerSeq;
@@ -707,6 +707,52 @@ function liveObserverCount() {
 
 // ── deterministic fetch: contract-shaped, tiny, never a real store ─────────────────────────
 const fetchLog = [];
+const fixedRequests = [];
+let fixedDeferred = null;
+
+const discoveryRequests = [];
+let discoveryDeferred = null;
+let discoveryError = null;
+const discoveryPayload = (n) => ({
+  kind: "archive-discovery-v1",
+  cohort: {
+    policy: "archive_cohort_v1", policy_text: "round-robin over (family, brief)",
+    policy_sha256: "p".repeat(64), inventory_sha256: "i".repeat(64),
+    n, scan_limit: 200,
+    observations: [
+      { run: "run_1", design: "design_1", asset_id: "asset_1",
+        observation_digest: "obs_1", family: "FREEFORM", brief_id: "brief_a",
+        bucket: "FREEFORM|brief_a", quality: "MAGNITUDE_ONLY",
+        freq_lo_hz: 700, freq_hi_hz: 1300 },
+      { run: "run_2", design: "design_2", asset_id: "asset_2",
+        observation_digest: "obs_2", family: "OSSE", brief_id: "brief_b",
+        bucket: "OSSE|brief_b", quality: "MAGNITUDE_ONLY",
+        freq_lo_hz: 700, freq_hi_hz: 1300 },
+    ],
+  },
+  sources: {
+    obs_1: { run: "run_1", design: "design_1" },
+    obs_2: { run: "run_2", design: "design_2" },
+  },
+  groups: [{
+    key: "group_key_1", pairs: 12, front_rows: 2, unique_assemblies: 2,
+    front: [
+      { placement: "asm_1", driver: "woofer_a", hz: 900,
+        axes: [1.5, 300, 48, 140000], observation: "obs_1" },
+      { placement: "asm_2", driver: "woofer_b", hz: 800,
+        axes: [2.0, 320, 52, 150000], observation: "obs_2" },
+    ],
+  }],
+  refused: [{ run: "run_x", design: "design_x", reason: "no p_balloon field" }],
+  duplicate_observations: 0,
+  counts: { observations: n, groups: 1, pairs: 12, front_rows: 2,
+            unique_assemblies_global: 2, refused: 1 },
+  request: { n, limit: 8, batch_size: 3, budget_s: 120, scan_limit: 200,
+             placement_profile: "freestanding",
+             placement_policy_id: "geometry_first_placement_freestanding_v1" },
+  timings: { total_s: 4.2 },
+  notes: ["Screening axes only.", "No job is created; nothing is written; no solver call."],
+});
 const KEY_A = "bl_demo/20260101T000000Z-demo-case-0001-abcd1234";
 const KEY_B = "bl_demo/20260101T000000Z-demo-case-0002-abcd5678";
 const STUDY_ID = "0123456789abcdef";
@@ -997,6 +1043,30 @@ async function fakeFetch(input, init = {}) {
     text: async () => JSON.stringify(payload),
   });
 
+  if (method === "POST" && path === "/api/hw/fixed-asset") {
+    const body = JSON.parse(init.body);
+    if (body.run === "old_run" && body.design === "abcdef1234567890") {
+      return json({asset_id:"old_asset", design_hash:body.design, runs:[body.run],
+        preview_only:true, quality:"MAGNITUDE_ONLY", name:"Old exact horn"});
+    }
+    return json({error:"not found"}, 404);
+  }
+  if (method === "POST" && path === "/api/hw/fixed-preview") {
+    fixedRequests.push({ body: JSON.parse(init.body), signal: init.signal });
+    if (fixedDeferred) return await fixedDeferred;
+    return json({asset_id:"asset_a", quality:"MAGNITUDE_ONLY", brief_id:"demo",
+      request_sha256:"abc123", warnings:["Screen only"], drivers:[{driver_id:"woofer_a",
+        counts:{tested:12}, grid:{truncated:true}, reasons:{NO_FIT:3}, representative:{box:{external_width_mm:400,
+          external_height_mm:600, external_depth_mm:350, net_volume_l:70, derived_tuning_hz:40},
+          pose:{vertical_spacing_mm:330, mouth_z_mm:10}, f3_hz:48,
+          aes_probe_fits:false, xo:{hz:900,h_db2:1.2,v_db2:2.3,good_match:false,band_hz:[800,900,1000]}}}]});
+  }
+  if (method === "POST" && path === "/api/hw/archive-discovery") {
+    discoveryRequests.push({ body: JSON.parse(init.body), signal: init.signal });
+    if (discoveryDeferred) return await discoveryDeferred;
+    if (discoveryError) return json({ error: discoveryError }, 400);
+    return json(discoveryPayload(JSON.parse(init.body).n));
+  }
   if (method === "POST" && path === "/api/hw/dsp-preview") {
     dspServed = dspPayload();
     return json(dspServed);
@@ -1039,7 +1109,7 @@ const hw3d = await import(moduleUrl("../hornlab_search/gui/static/hw3d.js"));
 const EXPORTS = {
   "hw.js": [hw, ["viewHwOverview", "viewHwCases", "viewHwCase", "viewHwReadiness"]],
   "hw_screen.js": [hwScreen, ["viewHwScreens", "viewHwScreen"]],
-  "hw_new.js": [hwNew, ["viewHwNew", "viewHwLaunch"]],
+  "hw_new.js": [hwNew, ["viewHwNew", "viewHwLaunch", "viewHwDiscover"]],
   "hw_compare.js": [hwCompare, ["viewHwCompare"]],
   "hw_dsp.js": [hwDsp, ["viewHwDsp"]],
   "hw3d.js": [hw3d, ["mountHw3D"]],
@@ -1101,6 +1171,7 @@ const caseHash = key => "#/hw/case/" + String(key).split("/").map(encodeURICompo
     ["hw screen", "#/hw/screen/" + STUDY_ID, root => hwScreen.viewHwScreen(root, STUDY_ID), "Shortlist for"],
     ["hw new", "#/hw/new", root => hwNew.viewHwNew(root), "New system"],
     ["hw launch", "#/hw/launch", root => hwNew.viewHwLaunch(root), "Quick launch"],
+    ["hw discover", "#/hw/discover", root => hwNew.viewHwDiscover(root), "Archive discovery"],
     ["hw compare", "#/hw/compare", root => hwCompare.viewHwCompare(root, "a=" + encodeURIComponent(KEY_A) + "&b=" + encodeURIComponent(KEY_B)), "Compare"],
     ["hw compare matrix", "#/hw/compare?matrix=motor,box", root => hwCompare.viewHwCompare(root, "matrix=motor,box"), "2×2 matrix"],
     ["hw dsp", "#/hw/case/" + KEY_A + "/crossover", root => hwDsp.viewHwDsp(root, KEY_A.split("/")[0], KEY_A.split("/")[1]), "Crossover preview"],
@@ -1194,6 +1265,7 @@ const caseHash = key => "#/hw/case/" + String(key).split("/").map(encodeURICompo
     ["screen", "#/hw/screen/" + STUDY_ID, root => hwScreen.viewHwScreen(root, STUDY_ID)],
     ["new", "#/hw/new", root => hwNew.viewHwNew(root)],
     ["launch", "#/hw/launch", root => hwNew.viewHwLaunch(root)],
+    ["discover", "#/hw/discover", root => hwNew.viewHwDiscover(root)],
     ["compare", "#/hw/compare", root => hwCompare.viewHwCompare(root, "a=" + encodeURIComponent(KEY_A) + "&b=" + encodeURIComponent(KEY_B))],
     ["dsp", "#/hw/case/" + KEY_A + "/crossover", root => hwDsp.viewHwDsp(root, KEY_A.split("/")[0], KEY_A.split("/")[1])],
   ];
@@ -1352,4 +1424,130 @@ function geometryAssert(host, tag) {
   assert.equal(pendingTimers.size, 0, "unresolved exact link leaves no timer");
 }
 
+// Fixed preview is read-only, uses the exact run and the current spec, and ignores late results.
+{
+  const query = "design=abcdef1234567890&run=run_a&step=4";
+  const {root, error} = await mountView("#/hw/new?" + query, r => hwNew.viewHwNew(r, query));
+  assert.equal(error, null);
+  const run = root.querySelector("#hwn-fixed-run");
+  run.value = "run_a";
+  run.dispatchEvent({type:"change", target:run});
+  const start = root.querySelector("#hwn-fixed-start");
+  assert.equal(start.disabled, false);
+  const jobsBefore = fetchLog.filter(x => x.method === "POST" && x.path === "/api/jobs").length;
+  start.click();
+  await tick(5);
+  const sent = fixedRequests.at(-1).body;
+  assert.equal(sent.run, "run_a");
+  assert.equal(sent.design, "abcdef1234567890");
+  assert.equal(sent.asset_id, "asset_a");
+  assert.ok(sent.spec && sent.spec.cabinet);
+  assert.equal(Object.hasOwn(sent, "drivers"), false);
+  assert.equal(fetchLog.filter(x => x.method === "POST" && x.path === "/api/jobs").length, jobsBefore);
+  const results = root.querySelector("#hwn-fixed-results");
+  assert.ok(results.innerHTML.includes("woofer_a") && results.innerHTML.includes("NO_FIT"));
+  assert.ok(results.innerHTML.includes("not a ranked winner"));
+  assert.ok(results.innerHTML.includes("enclosure sample truncated"));
+  assert.ok(results.innerHTML.includes("fallback: no sampled match passed"));
+  assert.ok(results.innerHTML.includes("actual frequency samples") && results.innerHTML.includes("800 Hz"));
+  assert.ok(results.innerHTML.includes("does not pass") && results.innerHTML.includes("advisory"));
+
+  let release;
+  fixedDeferred = new Promise(resolve => { release = resolve; });
+  start.click();
+  assert.equal(root.querySelector("#hwn-fixed-cancel").hidden, false);
+  const signal = fixedRequests.at(-1).signal;
+  root.querySelector("#hwn-fixed-cancel").click();
+  assert.equal(signal.aborted, true);
+  release({ok:true, json: async () => ({drivers:[{driver_id:"stale_result"}]})});
+  fixedDeferred = null;
+  await tick(5);
+  assert.ok(!results.innerHTML.includes("stale_result"));
+  assert.equal(root.querySelector("#hwn-fixed-status").textContent, "Preview cancelled.");
+  disposeRoot(root);
+}
+{
+  const query = "design=abcdef1234567890&run=old_run&step=4";
+  const {root, error} = await mountView("#/hw/new?" + query, r => hwNew.viewHwNew(r, query));
+  assert.equal(error, null);
+  const run = root.querySelector("#hwn-fixed-run");
+  run.value = "old_run"; run.dispatchEvent({type:"change",target:run});
+  assert.equal(root.querySelector("#hwn-fixed-start").disabled, false);
+  assert.equal(root.querySelector("#hwn-launch").disabled, true);
+  assert.ok(root.querySelector("#hwn-launch-why").innerHTML.includes("read-only preview only"));
+  root.querySelector("#hwn-fixed-start").click(); await tick(5);
+  assert.equal(fixedRequests.at(-1).body.asset_id, "old_asset");
+  assert.equal(fixedRequests.at(-1).body.run, "old_run");
+  root.querySelector("#hwn-back").click();
+  await tick(5);
+  const name = root.querySelector("#hwn-save-name");
+  name.value = "example"; name.dispatchEvent({type:"input",target:name});
+  assert.equal(root.querySelector("#hwn-save").disabled, true);
+  assert.ok(root.querySelector("#hwn-save-why").innerHTML.includes("read-only preview only"));
+  disposeRoot(root);
+}
 console.log("hw GUI lifecycle ok");
+
+// Archive discovery is read-only: one bounded POST, exact cohort sources, zero job dispatch.
+{
+  const {root, error} = await mountView("#/hw/discover", r => hwNew.viewHwDiscover(r));
+  assert.equal(error, null);
+  assert.ok(root.innerHTML.includes("Archive discovery"));
+  assert.ok(root.innerHTML.includes("no job dispatch"));
+  const sizes = [...root.querySelectorAll(".hwd-size")];
+  assert.deepEqual(sizes.map(b => b.getAttribute("data-n")), ["8", "12", "24"]);
+  assert.equal(sizes[1].getAttribute("aria-pressed"), "true");
+  const jobsBefore = fetchLog.filter(x => x.method === "POST" && x.path === "/api/jobs").length;
+
+  root.querySelector("#hwd-run").click();
+  await tick(8);
+  const sent = discoveryRequests.at(-1).body;
+  assert.equal(sent.n, 12);
+  assert.ok(sent.spec && sent.spec.cabinet, "the committed spec is sent, not a path");
+  assert.equal(fetchLog.filter(x => x.method === "POST" && x.path === "/api/jobs").length, jobsBefore,
+    "discovery never posts a job");
+  const report = root.querySelector("#hwd-report");
+  assert.ok(report.innerHTML.includes("12 observations"));
+  assert.ok(report.innerHTML.includes("12 box/XO pairs"));
+  assert.ok(report.innerHTML.includes("run_1/design_1"));
+  assert.ok(report.innerHTML.includes("woofer_a") && report.innerHTML.includes("woofer_b"));
+  assert.ok(report.innerHTML.includes("140,000 mm²"));
+  assert.ok(report.innerHTML.includes("no p_balloon field"));
+  assert.ok(report.innerHTML.includes("No job is created"));
+  assert.ok(report.innerHTML.includes("policy pppppppppppppppp"));
+  assert.ok(root.querySelector("#hwd-status").textContent.includes("No job was created"));
+
+  // A different cohort size is a different request and clears the stale report.
+  sizes[2].click();
+  assert.equal(sizes[2].getAttribute("aria-pressed"), "true");
+  assert.ok(root.querySelector("#hwd-report").innerHTML.includes("Press Run discovery"));
+  root.querySelector("#hwd-run").click();
+  await tick(8);
+  assert.equal(discoveryRequests.at(-1).body.n, 24);
+
+  // Server refusal is shown as an error and still creates no job.
+  discoveryError = "cohort wants 24 distinct designs but the 12-asset window supplies 9";
+  sizes[0].click();
+  root.querySelector("#hwd-run").click();
+  await tick(8);
+  assert.ok(root.querySelector("#hwd-report").innerHTML.includes("supplies 9"));
+  assert.equal(fetchLog.filter(x => x.method === "POST" && x.path === "/api/jobs").length, jobsBefore);
+  discoveryError = null;
+
+  // Cancellation aborts the request and ignores a late payload.
+  let release;
+  discoveryDeferred = new Promise(resolve => { release = resolve; });
+  root.querySelector("#hwd-run").click();
+  await tick(2);
+  assert.equal(root.querySelector("#hwd-cancel").hidden, false);
+  const signal = discoveryRequests.at(-1).signal;
+  root.querySelector("#hwd-cancel").click();
+  assert.equal(signal.aborted, true);
+  release({ok: true, json: async () => discoveryPayload(8)});
+  discoveryDeferred = null;
+  await tick(8);
+  assert.ok(!root.querySelector("#hwd-report").innerHTML.includes("woofer_a"));
+  assert.ok(root.querySelector("#hwd-status").textContent.includes("Cancelled"));
+  assert.equal(fetchLog.filter(x => x.method === "POST" && x.path === "/api/jobs").length, jobsBefore);
+  disposeRoot(root);
+}
