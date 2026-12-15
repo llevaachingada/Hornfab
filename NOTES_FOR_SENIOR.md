@@ -2974,3 +2974,78 @@ What I need decided: nothing for the replay criterion (closed). The earlier bloc
 still stands: should a GPU-lock/backend-availability failure in the in-loop speaker solve classify
 as `CATEGORY_TRANSIENT` rather than `CATEGORY_SPEAKER`? Fix A removed the trigger; the
 classification gap is unchanged and still needs an owner ruling.
+
+---
+
+## 2026-12-14 17:15 - CONCURRENT WRITE COLLISION in hornlab_search/search/speaker_fitness.py (installed integration lead -> Campaign S / cache owner)
+
+**What happened.** The installed-system integration lane added the installed-pose discriminant to
+`speaker_identity` / `speaker_case_dir` / `_cache_is_current` / `verified_cache_request` /
+`speaker_terms_for` / `_solve_and_store` between 16:50 and 17:05. The cache owner's bounded
+driver-exit correction landed in the SAME functions at 17:06:49 (new `PHYSICAL_IDENTITY_SCHEMA`,
+`resolved_physical_inputs`, `physical_identity_digest`, `CACHE_SCHEMA` v3 + `LEGACY_CACHE_SCHEMA`
+v2, `_cache_is_current(..., expected_physical, expected_physical_identity, legacy)`). The two edits
+are now interleaved in one file.
+
+**Good news, verified by inspection at the new bytes:** the cache owner's version KEEPS the pose
+channel — `_identity_payload(box, model, pose_offset_mm=None, physical_identity=None)`,
+`speaker_case_dir(..., pose_offset_mm=..., physical_identity=...)`,
+`_cache_is_current(..., pose_offset_mm=...)`. Pose separation still holds:
+`speaker_identity("12in","full")` (nominal, key omitted) = `902290c684b8bb6d`;
+`speaker_identity("12in","full", pose_offset_mm=(0,-17,271.127))` = `c8aaff4253fda712`;
+explicit zeros give the nominal hash. So the two discriminants compose rather than conflict, and no
+stored record changes identity at the nominal placement.
+
+**Defect in the new bytes (cache owner's to fix, not edited here).** 26 of 53 tests in
+`tests/test_rev6_speaker_fitness.py` fail with
+`assert 'physical_identity_invalid' == 'verified_cache_blocked'`.
+Cause: `speaker_terms_for` resolves `resolved_physical_inputs(...)` at :1273 and returns
+`speaker_status="physical_identity_invalid"` on failure BEFORE the `verified_cache` guard is
+evaluated at :1294. Every guard test constructs a synthetic design that cannot resolve a full
+physical identity, so the guard's own blocker token is never reached. Suggested direction (owner's
+call): evaluate the guard first when `verified_cache is not None`, so a malformed/absent/changed
+guard reports its own `VERIFIED_CACHE_*` token, and resolve the physical identity only on the
+authorised path. Do not relax the guard tests to accept `physical_identity_invalid`.
+
+**Exact failing node IDs** (production .venv, `-m "not slow and not gpu and not crosscheck and not native"`,
+all in `tests/test_rev6_speaker_fitness.py`):
+`test_verified_cache_legacy_case_without_a_binding_is_a_miss_not_a_reuse`,
+`test_verified_cache_blocks_a_replay_miss`,
+`test_verified_cache_blocks_a_replay_of_an_unbound_case`,
+`test_verified_cache_blocks_stale_evidence`,
+`test_verified_cache_blocks_a_malformed_guard`,
+`test_verified_cache_blocks_an_unauthorized_request`,
+`test_verified_cache_blocks_a_changed_request`,
+`test_verified_cache_blocks_an_unverified_case`,
+`test_verified_cache_blocks_a_changed_physical_declaration`,
+`test_verified_cache_blocks_on_a_broken_guard_instead_of_raising`,
+`test_frozen_v2_scoring_is_unaffected_by_the_guard`, plus 15 more in the same module
+(26 failed, 27 passed).
+
+**Independent of the collision, green:** 87 passed across
+`tests/test_rev6_speaker_solve.py`, `tests/test_driver_exit_cache_identity.py`,
+`tests/system/test_alignment_study.py`, `tests/system/test_freestanding_e2e.py`,
+`tests/system/test_stage_plan.py`, `tests/system/test_preview_identity.py`,
+`tests/system/test_stage_packet_verification.py`.
+
+**What I need decided:** who finishes the guard ordering above. It is Campaign S's file under the
+readiness-plan ownership table; this lane will not edit that region.
+
+### 2026-12-14 17:40 - the collision above is CLOSED (same lane, resolution note; the block above is kept verbatim as the record of what was seen)
+
+The cache owner finished the verified-cache guard ordering before the evidence doc was finalised.
+At the settled bytes:
+
+    .venv\Scripts\python.exe -B -m pytest -o addopts="" -p no:cacheprovider -q --tb=no ^
+      -m "not slow and not gpu and not crosscheck and not native" tests/test_rev6_speaker_fitness.py
+    61 passed in 37.52s
+
+and the joint run over the pose/session, support-gate, solver, fitness, exit-identity, stage,
+preview, placement and discovery modules:
+
+    301 passed, 7 deselected in 88.16s (0:01:28)
+
+So both discriminants now live together in `search/speaker_fitness.py` with no failing node:
+`pose_offset_mm` (this lane) and `physical_identity` (cache owner). The nominal placement still adds
+no key to the identity payload, so no stored record changes identity; a non-nominal pose changes both
+the case directory and the verified request. No further decision is needed on the guard ordering.

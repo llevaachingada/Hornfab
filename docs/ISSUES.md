@@ -1,5 +1,31 @@
 # ISSUES
 
+## 2026-12-14 20:40 ET (parent integration pass 2) - ownership consolidated; candidates under review
+
+- OPEN (parent): integrate validated uncommitted candidates in dependency order: standalone
+  driver-exit cache fix + `home_w1_12k7_v1` (Claude: `types.py`, `config.py`,
+  `search/home_fitness.py`, `search/evaluate.py`, two tests); S's v3 physical-identity installed
+  cache + pose build + `system/installed_session.py` + `system/support_gate.py` with tests;
+  surface-predicate `fixed_preview.py` hunk; evidence packages and handoffs.
+- OPEN (parent): three installed-evaluator defects from senior review - (A) explicit 51-freq
+  reference grid selection/validation vs the 28-freq search default (stored 7432 control is
+  `g51_a7aba877`, `run_installed_session` hardcodes `g28_5dd2b042`); (B) session field reuse:
+  session writer emits `case.json` + `fields.npz` while the cache reader needs `score.json` +
+  producer manifest, so reopen/reuse must be proven with zero extra solver calls, separated
+  from derived scores; (C) `support_gate.py` has no production consumer and `angular_support`
+  on the stored 7432 case raises "the stored case carries no total field to test"; wire it to
+  the filtered complex sum with matching window/directions and never promote missing support.
+- OPEN (parent): end-to-end operator workflow in the GUI (Discover -> Select -> Configure ->
+  Preview -> Simulate installed -> Optimize -> Compare -> Save/reopen -> Export) on recorded
+  data and `installed_session`; verify on the running 8765 interface without launching
+  unintended jobs.
+- OPEN (Campaign S/A/Claude): R1 matched placement solve (`7432736f593c__12in`, 51 freq,
+  `pose_offset_mm=(0, -103, +80) mm`, frozen prediction) conditional on verified full-grid
+  control compatibility; Stage A stays held pending reviewed runtime exit fix.
+- LIVE: Queue 2 `spk12h_7b8c_s1` holds the GPU lock from `hornlab-runtime-rev6d`; preserve.
+- CLOSED (this pass, docs): pushed prior local commits `7d54d3c3`, `3afa8707`, `dd1df6b2` and
+  the two-lead decision record; current uncommitted candidates are under independent review.
+
 ## 2026-12-14 (repository integration pass) - tree reconciled and pushed; pose/fitness lane still open
 
 - CLOSED (integrator): the dirty working tree. 469 dirty paths grouped into seven reviewable

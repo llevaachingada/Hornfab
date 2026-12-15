@@ -1,5 +1,22 @@
 # CONTINUITY
 
+## 2026-12-14 20:40 ET (parent integration pass 2) - ownership consolidated; Queue 2 preserved
+
+- **Ownership.** Parent orchestrator took exclusive Git/integration ownership after S, the
+  driver-exit cache lane and the installed-session lane finished writing (last source edit
+  17:18). Queue 2 (`rev6_queue2_2026-12-12`, runtime `hornlab-runtime-rev6d`, `spk12h_7b8c_s1`
+  live) is untouched; one GPU solve machine-wide. The GUI on 8765 was restarted at 20:17 from
+  the canonical checkout (new routes respond) and is inspected, not killed.
+- **Pushed prior local commits:** `7d54d3c3` (saved specs/discovery to guided setup),
+  `3afa8707` (S3 attempt-d disposition + clean re-verification), `dd1df6b2` (Rev 6.2 19:30
+  check-in) and this docs commit carrying the two-lead decision record in the readiness plan.
+  Remote was `5059feb3`; `git fetch` showed no divergence.
+- **Next in this pass:** integrate the standalone driver-exit cache fix + 12.7 kHz fitness
+  (Claude), the v3 physical-identity installed cache + pose build (Campaign S) and the
+  installed session/support-gate candidates; then fix the three senior-review defects (51-freq
+  reference grid selection/validation, session field reuse vs derived score, support gate wired
+  to the filtered complex sum). Tracker: `docs/handoffs/SYSTEM_INTEGRATION_STATUS_2026-12-14.md`.
+
 ## 2026-12-14 19:30 ET (Lane A 6 h check-in) - S3 PASS; Queue 2 LIVE from rev6d
 
 - **S3 v1d PASS** (13:35-14:01, 0.44 h): main 31 evaluations, 28 solved, 3 angle-gate refusals,

@@ -86,6 +86,8 @@ All eight mesh at 4,866-6,765 dofs (cap 24,000), couple round and fit the explor
 | 1100 Hz | 36 | 3.27 | -10.3 dB | 0 |
 | 1200 Hz | 22 | 3.57 | -11.8 dB | 0 |
 
+**Correction, 17:10 ET.** These PASS counts use the alignment with the lowest L_spk. Choosing the alignment for the +/-20 deg window instead gives 30 / 12 / 0 / 0 / 0 passes of 33 cases at 800 / 900 / 1000 / 1100 / 1200 Hz, at some L_spk cost. See the [installation study](../crowex_1in_system_2026-12-14/README.md).
+
 With fixed delay, 35 of 37 cases at 1200 Hz read `SCREEN_ONLY`. That means on-axis ripple broke 3 dB; it is not a pass.
 
 Two equal sources aligned on axis give `20 log10 |cos(pi d sin20 f / c)|`, which tracks these medians at 1000-1200 Hz but is 1.5-2.5 dB optimistic at 800-900 Hz. Keeping it above -6 dB needs spacing of at most 371 mm at 900 Hz, 334 at 1000 and 279 at 1200. Applied to spacing = 190 mm + half the horn height (12-inch box), or 39 mm less (10-inch) **[estimate]**:
