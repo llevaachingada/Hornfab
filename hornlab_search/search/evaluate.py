@@ -1073,9 +1073,12 @@ def evaluate(design: Design, space, cfg, mode: str, run_dir, store, backend, *,
     if fitness_key and not kind and st.get("resp") is not None:
         # Close-out D-21 (opt-in): the optimiser sees the W1-based Home research fitness; the v11 J
         # (with any size5 penalty) is kept in terms. Failures keep their penalty J untouched.
-        from .home_fitness import home_w1_fitness
+        from .home_fitness import FITNESS_ID, POLICIES, home_w1_fitness
 
-        fit, fterms = home_w1_fitness(st["resp"], float(ev.terms.get("size_penalty", 0.0) or 0.0))
+        # speaker_v1's F is the unmodified home_w1_v1 value (kappa was calibrated on it).
+        fit, fterms = home_w1_fitness(
+            st["resp"], float(ev.terms.get("size_penalty", 0.0) or 0.0),
+            fitness_id=fitness_key if fitness_key in POLICIES else FITNESS_ID)
         if fitness_key == "speaker_v1":
             # Rev 6.2 §3.3 (OD-8, opt-in): speaker_v1 = L_spk + kappa*F, beside the Home branch.
             # A gated/failed candidate returns UNSOLVED_VALUE with its own status terms.

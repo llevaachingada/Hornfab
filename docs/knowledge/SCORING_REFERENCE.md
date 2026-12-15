@@ -2,6 +2,14 @@
 
 > **OWNER RULE:** one constant angle, not anything inside a corridor. New corridor searches need `objective.constancy`. See `AGENTS.md`.
 
+> **Home screening preference (2026-12-14).** Use approximately 5° RMS per plane as a guide for review.
+> Report both H/V means, both RMS values and their frequency bands. Keep the ±5° mean-angle allowance
+> distinct from RMS wobble. Neither 3° nor 3% is required, and 5° is no cutoff or audibility threshold.
+> For example, a smooth 4.2° result remains eligible. Inspect the polar curves and installed performance.
+> The 3° divisor in [Home fitness](../../hornlab_search/search/home_fitness.py) scales a continuous cost.
+> [Rev 6 replay](../../tools/analysis/rev6_w1_replay.py) labels belong to that campaign. Preserve both
+> when replaying earlier work. Apply the [owner amendment](../../AGENTS.md) to new shortlists.
+
 Queryable reference for the scalar objective. **Source of truth for versions is
 `hornlab_search/objective/versions.py`**, not `AGENTS.md` (its one-line version list predates
 v9–v11 and is stale). Lower J is better.

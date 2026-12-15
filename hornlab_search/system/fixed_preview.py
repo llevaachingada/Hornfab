@@ -17,7 +17,7 @@ import yaml
 from . import bass_reference as bass, compatibility, contracts as C, drivers
 from . import preview_identity as identity, woofer_seed as W
 from .placement.contract import FREESTANDING_POLICY_ID, PLACEMENT_POLICY_ID
-from .placement.preview import panel_pose
+from .placement.preview import SURFACE_PREDICATES, panel_pose
 
 _PLACEMENT_PROFILES = ("legacy_flush", "freestanding")
 #: Receipt label for each preview profile (the policy id string, never a made-up digest).
@@ -363,7 +363,13 @@ def _preview(root, body, *, quick, limit, enclosure_cache,
 
 def frontier_for_preview(root, body, driver_id, *, limit=64,
                          placement_profile=None):
-    """Inspect one illustrative pose. Never carry the broad-phase badge forward."""
+    """Inspect one illustrative pose. Never carry the broad-phase badge forward.
+
+    With a real surface the representative pose is also re-evaluated through
+    ``panel_pose`` (the wired preview path) and every returned pose carries the
+    independent ``surface_predicates`` body, so a pose evaluated on a surface has
+    its own per-predicate PASS/FAIL and a pose without one stays UNPROVEN.
+    """
     from ..mesh.build import read_msh_summary
     from .boundarylab.collision import surface_from_arrays
     from .placement.preview import inspect_frontier
@@ -411,11 +417,64 @@ def frontier_for_preview(root, body, driver_id, *, limit=64,
                               spec.assembly, policy=policy)
     if identity.observation_digest(asset) != result["observation_sha256"]:
         raise ValueError("source changed before frontier completed")
+    # Same pose, same policy, through the wired preview path: with a real surface
+    # panel_pose now returns independent per-predicate statuses instead of a bare
+    # UNPROVEN badge.  Without a surface this stays the envelope screen.
+    env = W.derive_horn_envelope(asset, search_root=Path(asset.response_path))
+    posed = panel_pose(env, entry.driver, C.BoxPoint(**rep["box"]), spec.assembly,
+                       profile=placement_profile,
+                       surface=(surface if placement_profile == "freestanding" else None),
+                       mesh_sha256=result["mesh_sha256"], design_hash=asset.design_hash)
     return _plain(dict(request_sha256=result["request_sha256"], driver_id=driver_id,
                        placement_profile=placement_profile,
                        placement_policy_id=_PLACEMENT_POLICY_IDS[placement_profile],
                        unresolved=["support", "port exit", "compression driver", "motion"],
-                       diagnostic=report))
+                       diagnostic=report, posed=posed))
+
+
+def predicate_run(root, body, *, limit=8, placement_profile=None):
+    """Per-predicate status counts for one run/design (deep, CPU only, bounded).
+
+    For each explicitly selected driver the representative pose is evaluated by the
+    frontier inspector and again through ``panel_pose`` on the stored surface.  The
+    counts are reported per independent predicate -- collision, clearance,
+    excursion, support, structural_stability, keepouts -- so a single merged badge
+    can never hide which predicate is unproven.  Nothing is solved, meshed or
+    written; ``unresolved`` names the solids that are absent (UNPROVEN, never PASS).
+    """
+    profile = _resolve_profile(placement_profile, body)
+    if profile != "freestanding":
+        raise ValueError("per-predicate surface counts need the freestanding profile")
+    drivers = list(body.get("drivers") or ())
+    if not drivers:
+        raise ValueError("select 1-19 drivers with --drivers for the predicate report")
+    rows = []
+    for driver_id in drivers:
+        deep = frontier_for_preview(root, body, driver_id, limit=limit,
+                                    placement_profile=profile)
+        diagnostic = deep.get("diagnostic") or {}
+        bodies = []
+        for row in [diagnostic.get("fixed")] + list(diagnostic.get("frontier") or ()):
+            if row and row.get("surface_predicates"):
+                bodies.append(row["surface_predicates"])
+        posed = deep.get("posed") or {}
+        if posed.get("surface_predicates"):
+            bodies.append(posed["surface_predicates"])
+        for variant in posed.get("variants") or ():
+            if variant.get("surface_predicates"):
+                bodies.append(variant["surface_predicates"])
+        counts = Counter()
+        for item in bodies:
+            for name, status in item["statuses"].items():
+                counts[f"{name}_{status.lower()}"] += 1
+        rows.append(dict(driver_id=driver_id, poses_evaluated=len(bodies),
+                         counts=dict(sorted(counts.items())),
+                         unresolved=sorted({solid for item in bodies
+                                            for solid in item["unresolved_solids"]}),
+                         status=(posed.get("surface_predicates") or {}).get("status")))
+    return dict(kind="surface_predicate_report_v1", run=body["run"], design=body["design"],
+                placement_profile=profile, limit=int(limit),
+                predicates=list(SURFACE_PREDICATES), drivers=rows)
 
 
 def exact_row(root, body):
@@ -454,10 +513,23 @@ def main():
                         help="freestanding (owner amendment 2026-12-14, default for "
                              "new requests) or legacy_flush (explicit historical "
                              "control/replay only)")
+    parser.add_argument("--predicates", action="store_true",
+                        help="deep CPU-only per-predicate surface status counts "
+                             "(implies reading the stored horn mesh)")
+    parser.add_argument("--scaling", action="store_true",
+                        help="append the bounded front-scaling table to --predicates")
     args = parser.parse_args()
     body = dict(run=args.run, design=args.design, spec=yaml.safe_load(args.spec.read_text(encoding="utf8")))
     if args.drivers:
         body["drivers"] = args.drivers
+    if args.predicates:
+        report = predicate_run(W.REPO_ROOT, body, limit=args.limit,
+                               placement_profile=args.placement_profile)
+        if args.scaling:
+            from .portfolio import front_scaling_table
+            report["scaling"] = front_scaling_table()
+        print(json.dumps(report, allow_nan=False))
+        return
     print(json.dumps(preview(W.REPO_ROOT, body, quick=not args.deep, limit=args.limit,
                              placement_profile=args.placement_profile), allow_nan=False))
 

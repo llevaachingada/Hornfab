@@ -48,6 +48,16 @@ yields without touching the file - so the in-loop solve nests correctly under ``
 and still refuses a genuine collision with another lane.  The nested solve therefore takes the
 *same* root as the owning search (:func:`_runs_root_of`), never the repo default; a mismatch would
 turn a foreign GPU holder into a 1000-point "design" row.
+
+Verified-cache guard (opt-in, default OFF)
+------------------------------------------
+``speaker_terms_for(..., verified_cache=<guard>)`` replaces the currency predicate with the
+verified one for that call: the stored case must be bound by
+``preview_identity.verified_installed_key`` to the grant's declared physical inputs and to the
+candidate's own request (design/box/model/score/grid).  Any refusal -- malformed grant, absent
+grant, changed request, replay miss, stale evidence, unverified case -- is a blocker row with
+zero solver calls, never a solve.  With ``verified_cache=None`` (every existing caller, and every
+authorized campaign path) this module behaves exactly as it did before the guard existed.
 """
 from __future__ import annotations
 
@@ -63,25 +73,48 @@ log = logging.getLogger("hornlab_search.search.speaker_fitness")
 
 __all__ = [
     "ANGLE_TOL_DEG",
+    "CACHE_SCHEMA",
     "FITNESS_ID",
     "KAPPA",
     "KAPPA_PROVENANCE",
+    "LEGACY_CACHE_SCHEMA",
+    "PHYSICAL_IDENTITY_SCHEMA",
+    "PRODUCER_MANIFEST_SCHEMA",
+    "PhysicalIdentityError",
     "UNSOLVED_VALUE",
     "angle_gate",
     "box_for_run",
     "kappa_record",
     "kappa_sha",
+    "legacy_speaker_case_dir",
+    "legacy_speaker_identity",
+    "physical_identity_digest",
+    "resolved_physical_inputs",
     "speaker_case_dir",
     "speaker_fitness",
     "speaker_identity",
     "speaker_terms_for",
+    "verified_cache_decision",
+    "verified_cache_request",
 ]
 
 FITNESS_ID = "speaker_v1"
 #: The score definition was amended by the owner on 2026-12-11: the delay is now the
 #: phase-alignment rule at fc (cycle nearest the 600-1600 Hz group-delay fit), not a search.
 SCORE_ID = "speaker_l_spk_v2"
-CACHE_SCHEMA = "hornlab-speaker-fitness-cache-v2"
+#: v3 adds an explicit canonical physical-input manifest and digest to every new record.
+CACHE_SCHEMA = "hornlab-speaker-fitness-cache-v3"
+#: Historical pre-manifest records.  **Never served automatically** (2026-12-14 independent
+#: audit): a v2 record cannot prove which driver exit produced it, so a legacy-compatible request
+#: must not be answered from it.  The bytes are preserved read-only; historical baselines are
+#: imported explicitly through ``system.installed_session.historical_field_record``.
+LEGACY_CACHE_SCHEMA = "hornlab-speaker-fitness-cache-v2"
+PHYSICAL_IDENTITY_SCHEMA = "hornlab-installed-physical-identity-v1"
+PRODUCER_MANIFEST_SCHEMA = "hornlab-installed-producer-manifest-v1"
+
+
+class PhysicalIdentityError(ValueError):
+    """The resolved physical inputs of an installed case are missing, malformed or ambiguous."""
 
 #: Plan §3.3: "more than 5 degrees outside either window".
 ANGLE_TOL_DEG = 5.0
@@ -273,38 +306,424 @@ def box_for_run(cfg=None) -> str:
 CASE_CACHE_SUBDIR = "speaker_cases"
 
 
-def speaker_identity(box: str, model: str) -> str:
-    """Short digest of every non-design input of a stored case.
+def _pose_key(pose_offset_mm) -> list[float] | str:
+    """Canonical ``[dx, dy, dz]`` mm for an installed pose offset, or ``"malformed"``.
 
-    The case root is sharded by this digest so two searches that differ in score definition, grid,
-    box or model can never read each other's files.  It is a *sharding* key only:
-    :func:`_cache_is_current` stays the authority that decides whether a stored case may be served.
+    One reader for both the identity payload and the stored-record comparison: a value that cannot
+    be normalised is never silently treated as the nominal placement.
     """
+    from ..system.speaker_solve import normalise_pose_offset
+
+    try:
+        return [float(v) for v in normalise_pose_offset(pose_offset_mm)]
+    except Exception:  # noqa: BLE001 - any unreadable offset is a refusal, not a default
+        return "malformed"
+
+
+def _canonical_digest(payload) -> str:
+    """Canonical lossless-JSON SHA-256 (the system layer's existing digest)."""
+    from ..system.preview_identity import digest
+
+    return digest(payload)
+
+
+def _plain_json(value, *, where: str):
+    """Finite, lossless JSON copy used in the physical manifest (tuples become lists)."""
+    try:
+        encoded = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":"))
+    except (TypeError, ValueError) as exc:
+        raise PhysicalIdentityError(f"{where} is not finite JSON: {exc}") from None
+    return json.loads(encoded)
+
+
+def _design_parts(design, *, design_hash: str | None = None):
+    """Return ``(design_hash, proxy, family, params_sha256)`` without re-implementing the hash."""
+    if design_hash is None and isinstance(design, str):
+        design_hash = design
+    if design_hash is None and design is not None and callable(getattr(design, "hash", None)):
+        design_hash = design.hash()
+    if not isinstance(design_hash, str) or not design_hash.strip():
+        raise PhysicalIdentityError("a design hash/identity is required")
+    design_hash = design_hash.strip()
+    family = getattr(design, "family", None)
+    family = family if isinstance(family, str) and family else None
+    params = getattr(design, "params", None)
+    params_sha = None
+    if isinstance(params, dict):
+        params_sha = _canonical_digest({"family": family, "params": _plain_json(
+            params, where="design.params")})
+    elif design is not None and not isinstance(design, str):
+        # A real Design has a params mapping; a hash-only test double is still explicit (None),
+        # never silently filled from the brief.
+        params_sha = None
+
+    class _HashOnlyDesign:
+        def __init__(self, h):
+            self._h = h
+
+        def hash(self):
+            return self._h
+
+    proxy = design if callable(getattr(design, "hash", None)) else _HashOnlyDesign(design_hash)
+    return design_hash, proxy, family, params_sha
+
+
+def resolved_physical_inputs(design, cfg, *, box: str, model: str,
+                             design_hash: str | None = None,
+                             pose_offset_mm=None, grid: str = "search",
+                             horn_epw: float | None = None,
+                             f_max_hz: float | None = None,
+                             placement: dict | None = None) -> dict:
+    """Canonical resolved physical inputs for one installed build (no mesh/solve).
+
+    Uses the authoritative resolved config/brief helpers (``config.resolved_driver_exit`` and
+    ``config.resolved_source_definition``), the canonical ``mesh_spec``/``mesh_cache_key``,
+    the real cabinet file digest, the installed build constants and ``speaker_solve``'s pose
+    normaliser.  Missing/malformed data raises :class:`PhysicalIdentityError`; a missing exit is
+    never treated as the legacy 18 mm / 2 deg exit.  Non-physical (score/DSP/target/search)
+    fields are deliberately excluded so a DSP-only change keeps the same physical fields.
+
+    ``grid`` names the explicit installed frequency grid (``"search"`` 28-pt default,
+    ``"full"`` 51-pt reference); the default reproduces the existing manifest bytes exactly.
+    ``horn_epw``/``f_max_hz`` bind the mesh policy actually used by the build when it differs
+    from the run's ``cfg.mesh.epw`` (the stored campaign cases use horn EPW 8).  ``placement``
+    binds a verified pose record; omitted, no placement key is added (historical identity).
+    """
+    from dataclasses import replace
+
+    from .. import config as config_mod
+    from ..system import speaker_solve
+
+    if model not in ("half", "full"):
+        raise PhysicalIdentityError(f"model must be 'half' or 'full', got {model!r}")
+    if not isinstance(box, str) or box not in speaker_solve.BOXES:
+        raise PhysicalIdentityError(f"unknown cabinet box {box!r}; known {sorted(speaker_solve.BOXES)}")
+    dhash, proxy, family, params_sha = _design_parts(design, design_hash=design_hash)
+    try:
+        driver_exit = config_mod.resolved_driver_exit(cfg)
+        source_def = config_mod.resolved_source_definition(cfg)
+    except Exception as exc:  # noqa: BLE001 - ConfigError and any malformed object
+        raise PhysicalIdentityError(str(exc)) from None
+    mesh_cfg = getattr(cfg, "mesh", None)
+    if mesh_cfg is None:
+        raise PhysicalIdentityError("resolved config lacks mesh settings")
+    try:
+        epw = float(mesh_cfg.epw if horn_epw is None else horn_epw)
+        if not (epw > 0.0):
+            raise ValueError("mesh.epw must be positive")
+        mesh_fmax = float(speaker_solve.F_MAX_HZ if f_max_hz is None else f_max_hz)
+        if not (mesh_fmax > 0.0):
+            raise ValueError("f_max_hz must be positive")
+        spec = replace(config_mod.mesh_spec("screen", cfg), epw=epw,
+                       f_max_hz=mesh_fmax, quadrants="1")
+        from ..mesh import build as mesh_build
+        mesh_key = mesh_build.mesh_cache_key(proxy, spec, cfg)
+        rear = float(mesh_build.rear_res_factor(cfg))
+        mounting = mesh_build.mounting_of(cfg)
+        if mounting is not None and not isinstance(mounting, dict):
+            raise ValueError("resolved brief mounting must be a mapping or None")
+        mounting = _plain_json(mounting, where="mounting") if mounting is not None else None
+    except PhysicalIdentityError:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        raise PhysicalIdentityError(f"cannot resolve mesh identity: {exc}") from None
+    if not (bool(spec.source_cap_mm) == bool(source_def["radius_mm"]) and
+            (source_def["radius_mm"] is None or
+             float(spec.source_cap_mm) == float(source_def["radius_mm"]))):
+        raise PhysicalIdentityError("mesh spec source cap disagrees with resolved brief source definition")
+
+    pose = _pose_key(pose_offset_mm)
+    if pose == "malformed":
+        raise PhysicalIdentityError(f"malformed pose offset {pose_offset_mm!r}")
+    if model == "half" and pose[0] != 0.0:
+        raise PhysicalIdentityError(
+            f"pose offset dx={pose[0]:g} mm is incompatible with the x=0 half model")
+
+    cabinet_rel = f"cabinets/{box}/exterior.msh"
+    cabinet_path = Path(speaker_solve.LIBRARY) / "cabinets" / box / "exterior.msh"
+    if not cabinet_path.is_file():
+        raise PhysicalIdentityError(f"cabinet mesh is missing for box {box!r}: {cabinet_path}")
+    cabinet_sha = hashlib.sha256(cabinet_path.read_bytes()).hexdigest()
+
+    try:
+        grid_values = speaker_solve.installed_grid_frequencies(grid)
+    except ValueError as exc:
+        raise PhysicalIdentityError(str(exc)) from None
+    freqs = [float(f) for f in grid_values]
+    grid_id = speaker_solve.grid_id(grid_values)
+    placement_payload = {
+        "profile": "legacy_separate_above_centered_v1",
+        "pose_offset_mm": list(pose),
+        "gap_m": float(speaker_solve.GAP_M),
+        "frame_origin_policy": getattr(speaker_solve, "FRAME_ORIGIN_FROZEN", "frozen_nominal"),
+        "reference": "horn centred on x=0; mouth plane at z=0; rim gap above cabinet top",
+    }
+    if placement is not None:
+        if not isinstance(placement, dict):
+            raise PhysicalIdentityError("placement must be a mapping when supplied")
+        placement_payload["verified_pose"] = _plain_json(
+            placement, where="placement.verified_pose")
+    half = model == "half"
+    return {
+        "schema": PHYSICAL_IDENTITY_SCHEMA,
+        "design": {"hash": dhash, "family": family, "params_sha256": params_sha},
+        "driver_exit": driver_exit,
+        "source": {
+            **source_def,
+            "source_motion": "axial",
+            "excitation_tags": [int(speaker_solve.THROAT), int(speaker_solve.CONE),
+                                int(speaker_solve.PORT)],
+            "drive": ("one surface at a time, unit axial ACCELERATION (solver basis); "
+                      "multiply by -i*omega for unit velocity"),
+        },
+        "geometry": {
+            "mesh_spec": {
+                "hash": spec.hash(),
+                "epw": float(spec.epw),
+                "f_max_hz": float(spec.f_max_hz),
+                "quadrants": str(spec.quadrants),
+                "max_triangles": int(spec.max_triangles),
+                "allow_large_mesh": bool(spec.allow_large_mesh),
+                "curvature_npts": float(spec.curvature_npts),
+                "source_cap_mm": float(spec.source_cap_mm),
+                "driver_exit": list(spec.driver_exit) if spec.driver_exit else None,
+            },
+            "mesh_cache_key": str(mesh_key),
+            "rear_res_factor": rear,
+            "mounting": mounting,
+            "effective_scale": 1.0,
+            "units": "metres (mesher scale_to_metres=True; solver mesh_scale=1.0)",
+        },
+        "placement": placement_payload,
+        "cabinet": {
+            "box": box,
+            "box_parameters": _plain_json(speaker_solve.BOXES[box], where="cabinet.box_parameters"),
+            "cabinet_mesh_relpath": cabinet_rel,
+            "cabinet_mesh_sha256": cabinet_sha,
+        },
+        "numerical": {
+            "model": model,
+            "half": half,
+            "quadrants": speaker_solve.HALF_QUADRANTS if half else "1234",
+            "symmetry_plane": speaker_solve.HALF_SYMMETRY_PLANE if half else None,
+            "cabinet_snap_m": float(speaker_solve.HALF_CABINET_SNAP_M) if half else None,
+            "grid_id": grid_id,
+            "n_frequencies": len(freqs),
+            "frequencies_hz": freqs,
+            "frequencies_sha256": _canonical_digest(freqs),
+            "solver": {
+                "backend": "beat_cuda",
+                "source_motion": "axial",
+                "cuda_fused": True,
+                "angle_count": 73,
+                "balloon_points": 2048,
+                "distance_m": float(speaker_solve.DISTANCE_M),
+                "gmres_tol": 1e-05,
+                "mesh_scale": 1.0,
+            },
+        },
+    }
+
+
+def physical_identity_digest(physical_inputs: dict) -> str:
+    """Full 64-hex SHA-256 digest of a canonical physical-input manifest."""
+    if not _physical_manifest_ok(physical_inputs):
+        raise PhysicalIdentityError("malformed physical-input manifest")
+    return _canonical_digest(physical_inputs)
+
+
+def _physical_manifest_ok(manifest) -> bool:
+    """Structural validation: a manifest missing/malformed fields is never a cache hit."""
+    if not isinstance(manifest, dict) or manifest.get("schema") != PHYSICAL_IDENTITY_SCHEMA:
+        return False
+    try:
+        design = manifest.get("design")
+        exit_ = manifest.get("driver_exit")
+        source = manifest.get("source")
+        geometry = manifest.get("geometry")
+        placement = manifest.get("placement")
+        cabinet = manifest.get("cabinet")
+        numerical = manifest.get("numerical")
+        if not all(isinstance(x, dict) for x in
+                   (design, exit_, source, geometry, placement, cabinet, numerical)):
+            return False
+        if not isinstance(design.get("hash"), str) or not design["hash"].strip():
+            return False
+        if exit_.get("status") != "resolved" and "radius_mm" not in exit_:
+            return False
+        r, a = exit_.get("radius_mm"), exit_.get("angle_deg")
+        if isinstance(r, bool) or not isinstance(r, (int, float)):
+            return False
+        if isinstance(a, bool) or not isinstance(a, (int, float)):
+            return False
+        if not (0.0 < float(r) < 100.0) or not (0.0 <= float(a) < 45.0):
+            return False
+        if not isinstance(exit_.get("legacy"), bool) or not isinstance(exit_.get("source"), str):
+            return False
+        if not isinstance(source.get("cap"), (str, int, float)) or isinstance(source.get("cap"), bool):
+            return False
+        if not isinstance(geometry.get("mesh_cache_key"), str) or not geometry["mesh_cache_key"]:
+            return False
+        if geometry.get("effective_scale") != 1.0:
+            return False
+        if not isinstance(geometry.get("mesh_spec"), dict):
+            return False
+        if not isinstance(placement.get("pose_offset_mm"), list) or len(placement["pose_offset_mm"]) != 3:
+            return False
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                   for v in placement["pose_offset_mm"]):
+            return False
+        if not isinstance(cabinet.get("box"), str) or not isinstance(cabinet.get("box_parameters"), dict):
+            return False
+        if not isinstance(cabinet.get("cabinet_mesh_sha256"), str) or len(cabinet["cabinet_mesh_sha256"]) != 64:
+            return False
+        if numerical.get("model") not in ("half", "full"):
+            return False
+        if not isinstance(numerical.get("grid_id"), str) or not numerical.get("grid_id"):
+            return False
+        if not isinstance(numerical.get("solver"), dict):
+            return False
+        freqs = numerical.get("frequencies_hz")
+        if not isinstance(freqs, list) or not freqs:
+            return False
+        if numerical.get("n_frequencies") != len(freqs):
+            return False
+        from ..system.speaker_solve import grid_id as _grid_id
+        if numerical.get("grid_id") != _grid_id(freqs):
+            return False
+        if "verified_pose" in placement and not isinstance(placement["verified_pose"], dict):
+            return False
+        # canonical JSON/finite check catches NaN/inf/None-alternatives
+        _canonical_digest(manifest)
+        return True
+    except Exception:  # noqa: BLE001 - any malformed manifest is a refusal
+        return False
+
+
+def _legacy_reuse_justified(physical_inputs: dict) -> bool:
+    """Whether a pre-manifest v2 record may be served for this explicit physical request.
+
+    Historical records cannot prove their driver exit.  They are reused read-only only for the
+    explicit legacy (18 mm, 2 deg) default source (auto cap, no mounting, 0 curvature, nominal
+    pose); any other request refuses legacy reuse and solves into a new physical identity dir.
+    """
+    if not _physical_manifest_ok(physical_inputs):
+        return False
     from ..system.speaker_solve import installed_grid_id
 
-    payload = {"cache_schema": CACHE_SCHEMA, "score_id": SCORE_ID, "grid_id": installed_grid_id(),
+    if physical_inputs["numerical"].get("grid_id") != installed_grid_id():
+        return False
+    exit_ = physical_inputs["driver_exit"]
+    source = physical_inputs["source"]
+    geo = physical_inputs["geometry"]
+    return (exit_.get("legacy") is True
+            and source.get("cap") == "auto" and source.get("radius_mm") is None
+            and geo.get("mounting") is None
+            and float(geo["mesh_spec"].get("curvature_npts", 0.0) or 0.0) == 0.0
+            and float(geo["mesh_spec"].get("source_cap_mm", 0.0) or 0.0) == 0.0
+            and physical_inputs["placement"].get("pose_offset_mm") == [0.0, 0.0, 0.0])
+
+
+def _identity_payload(box: str, model: str, pose_offset_mm=None,
+                      physical_identity: str | None = None,
+                      grid: str | None = None,
+                      physical_inputs: dict | None = None) -> dict:
+    """The sharding payload; non-nominal physical fields enter explicitly."""
+    from ..system.speaker_solve import installed_grid_id_for
+
+    if physical_inputs is not None and _physical_manifest_ok(physical_inputs):
+        grid_id = str(physical_inputs["numerical"]["grid_id"])
+    else:
+        grid_id = installed_grid_id_for(grid or "search")
+    payload = {"cache_schema": CACHE_SCHEMA, "score_id": SCORE_ID, "grid_id": grid_id,
                "box": str(box), "model": str(model)}
+    pose = _pose_key(pose_offset_mm)
+    if pose != [0.0, 0.0, 0.0]:
+        payload["pose_offset_mm"] = pose
+    payload["physical_identity"] = physical_identity if physical_identity else "unresolved"
+    return payload
+
+
+def _resolve_identity(design, cfg, *, box: str, model: str,
+                      design_hash: str | None = None, pose_offset_mm=None,
+                      physical_identity: str | None = None,
+                      physical_inputs: dict | None = None,
+                      grid: str = "search", horn_epw: float | None = None,
+                      f_max_hz: float | None = None,
+                      placement: dict | None = None):
+    if physical_identity is not None:
+        if not isinstance(physical_identity, str) or not physical_identity:
+            raise PhysicalIdentityError("physical identity must be a non-empty string")
+        return physical_identity
+    if physical_inputs is not None:
+        return physical_identity_digest(physical_inputs)
+    if cfg is not None:
+        manifest = resolved_physical_inputs(design, cfg, box=box, model=model,
+                                            design_hash=design_hash,
+                                            pose_offset_mm=pose_offset_mm, grid=grid,
+                                            horn_epw=horn_epw, f_max_hz=f_max_hz,
+                                            placement=placement)
+        return physical_identity_digest(manifest)
+    return None
+
+
+def speaker_identity(box: str, model: str, *, pose_offset_mm=None,
+                     physical_identity: str | None = None,
+                     physical_inputs: dict | None = None,
+                     cfg=None, design=None, design_hash: str | None = None,
+                     grid: str | None = None, horn_epw: float | None = None,
+                     f_max_hz: float | None = None,
+                     placement: dict | None = None) -> str:
+    """Short digest of every non-design input of a stored case (v3 physical identity)."""
+    if physical_identity is None:
+        physical_identity = _resolve_identity(
+            design, cfg, box=box, model=model, design_hash=design_hash,
+            pose_offset_mm=pose_offset_mm, physical_inputs=physical_inputs,
+            grid=grid or "search", horn_epw=horn_epw, f_max_hz=f_max_hz,
+            placement=placement)
+    payload = _identity_payload(box, model, pose_offset_mm, physical_identity,
+                                grid=grid, physical_inputs=physical_inputs)
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
 
-def speaker_case_dir(cache_root, design_hash: str, *, box: str, model: str) -> Path:
-    """``<cache root>/speaker_cases/<identity>/<design_hash>``.
+def legacy_speaker_identity(box: str, model: str) -> str:
+    """Historical v2 sharding digest (pre driver-exit / physical manifest)."""
+    from ..system.speaker_solve import installed_grid_id
 
-    The root is the run's horn cache (``--cache-dir``), not the run directory, so a *fresh-dir*
-    replay of the same config and seed re-scores from the stored cases instead of re-solving them
-    (S3 replay criterion, see ``S3_REPLAY_ROOT_CAUSE_2026-12-13.md``).  The **last** path component
-    is exactly the design hash: ``smoke_check.py`` derives it from ``case_dir.name``.
+    payload = {"cache_schema": LEGACY_CACHE_SCHEMA, "score_id": SCORE_ID,
+               "grid_id": installed_grid_id(), "box": str(box), "model": str(model)}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def speaker_case_dir(cache_root, design_hash: str, *, box: str, model: str,
+                     pose_offset_mm=None, physical_identity: str | None = None,
+                     physical_inputs: dict | None = None, cfg=None, design=None,
+                     grid: str | None = None, horn_epw: float | None = None,
+                     f_max_hz: float | None = None,
+                     placement: dict | None = None) -> Path:
+    """``<cache root>/speaker_cases/<physical identity>/<design_hash>``.
+
+    The **last** path component is exactly the design hash (smoke_check reads case_dir.name).
     """
-    return Path(cache_root) / CASE_CACHE_SUBDIR / speaker_identity(box, model) / str(design_hash)
+    if physical_identity is None:
+        physical_identity = _resolve_identity(
+            design, cfg, box=box, model=model, design_hash=design_hash,
+            pose_offset_mm=pose_offset_mm, physical_inputs=physical_inputs,
+            grid=grid or "search", horn_epw=horn_epw, f_max_hz=f_max_hz,
+            placement=placement)
+    ident = speaker_identity(box, model, pose_offset_mm=pose_offset_mm,
+                             physical_identity=physical_identity, grid=grid,
+                             physical_inputs=physical_inputs)
+    return Path(cache_root) / CASE_CACHE_SUBDIR / ident / str(design_hash)
+
+
+def legacy_speaker_case_dir(cache_root, design_hash: str, *, box: str, model: str) -> Path:
+    """Historical v2 root for read-only compatible legacy reuse (never written by v3)."""
+    return (Path(cache_root) / CASE_CACHE_SUBDIR / legacy_speaker_identity(box, model)
+            / str(design_hash))
 
 
 def _case_cache_root(run_dir, cache_dir) -> Path:
-    """The shared case root: the run's horn cache when known, else the search's runs root.
-
-    ``cache_dir`` is ``EvalContext.cache_dir`` (the CLI's ``--cache-dir``, default ``<repo>/cache``).
-    A one-off ``evaluate()`` without a context has none; the runs root still gives one shared root
-    per search tree, which keeps a replay on that same tree a cache hit.
-    """
     return Path(cache_dir) if cache_dir is not None else Path(run_dir).parent
 
 
@@ -315,12 +734,168 @@ def _write_atomic(path: Path, payload: bytes) -> None:
     tmp.replace(path)
 
 
-def _cache_is_current(case_dir: Path, design_hash: str, box: str, model: str) -> dict | None:
-    """The stored score for this design, or None when it is absent/stale.
+def _sha_file(path: Path) -> str | None:
+    try:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except OSError:
+        return None
 
-    The identity covers the design hash, the box, the installed frequency grid, the score id and
-    the **installed mesh sha256** (owner rule 2026-12-11): a case whose mesh bytes changed is never
-    served from an older score, even if the design hash and box still match.
+
+#: Absolute tolerance (Hz) for "this is the requested grid".  The grids are round decimal
+#: frequencies computed once and reused; 1e-6 Hz is far below any physical bandwidth and far above
+#: npz/JSON serialisation noise, so it accepts the same grid written twice and refuses a different
+#: one.  A matching *count* is never sufficient: 28 and 51 share neither values nor sampling.
+GRID_ATOL_HZ = 1e-6
+
+
+def _grid_problem(freqs, expected) -> str | None:
+    """``None`` when ``freqs`` is exactly the requested grid, else a one-line reason."""
+    got = np.asarray(freqs, dtype=float)
+    want = np.asarray(expected, dtype=float)
+    if got.ndim != 1 or want.ndim != 1 or got.size == 0 or got.shape != want.shape:
+        return (f"returned {got.size} frequencies for a requested {want.size}-point grid")
+    if not (np.all(np.isfinite(got)) and np.all(np.isfinite(want))):
+        return "the frequency vector is not finite"
+    if np.any(np.diff(got) <= 0.0):
+        return "the returned frequency vector is not strictly increasing (reordered or duplicated)"
+    if np.any(np.diff(want) <= 0.0):
+        return "the requested frequency vector is not strictly increasing"
+    if not np.allclose(got, want, rtol=0.0, atol=GRID_ATOL_HZ):
+        bad = int(np.argmax(np.abs(got - want)))
+        return (f"the returned grid differs from the requested grid "
+                f"(index {bad}: {float(got[bad])!r} vs {float(want[bad])!r})")
+    return None
+
+
+def _check_grid_vector(freqs, expected, *, where: str) -> np.ndarray:
+    """The returned frequency vector must be exactly the requested physical grid."""
+    problem = _grid_problem(freqs, expected)
+    if problem is not None:
+        raise PhysicalIdentityError(f"{where}: {problem}")
+    return np.asarray(freqs, dtype=float)
+
+
+def _check_field_arrays(*, freqs, angles, tags, pressure, balloon, where: str) -> tuple:
+    """Validate that the returned field arrays are dimensioned on the returned frequency vector."""
+    f = np.asarray(freqs, dtype=float)
+    a = np.asarray(angles, dtype=float)
+    t = np.asarray(tags).ravel()
+    pr = np.asarray(pressure)
+    bl = np.asarray(balloon)
+    if a.ndim != 1 or a.size < 3 or not np.all(np.isfinite(a)) or np.any(np.diff(a) <= 0.0):
+        raise PhysicalIdentityError(f"{where}: the returned angle grid is malformed")
+    if t.size == 0:
+        raise PhysicalIdentityError(f"{where}: the solve returned no excitation tags")
+    if pr.ndim != 4 or pr.shape[0] != f.size or pr.shape[1] != t.size or pr.shape[3] != a.size:
+        raise PhysicalIdentityError(
+            f"{where}: pressure shape {pr.shape} is inconsistent with {f.size} frequencies, "
+            f"{t.size} tags and {a.size} angles")
+    if bl.ndim != 3 or bl.shape[0] != f.size or bl.shape[1] != t.size:
+        raise PhysicalIdentityError(
+            f"{where}: balloon shape {bl.shape} is inconsistent with {f.size} frequencies and "
+            f"{t.size} tags")
+    if not (np.all(np.isfinite(pr)) and np.all(np.isfinite(bl))):
+        raise PhysicalIdentityError(f"{where}: the returned field arrays contain non-finite values")
+    return f, a, t, pr, bl
+
+
+def _case_matches_physical(case: dict, physical: dict, model: str, *, legacy: bool) -> bool:
+    """Compare the stored build record against the canonical resolved physical inputs."""
+    if not isinstance(case, dict) or case.get("status") != "solved":
+        return False
+    if str(case.get("design_hash") or "") != str(physical["design"]["hash"]):
+        return False
+    cabinet = physical["cabinet"]
+    if str(case.get("box") or "") != cabinet["box"]:
+        return False
+    try:
+        if _plain_json(case.get("box_parameters"), where="case.box_parameters") != cabinet["box_parameters"]:
+            return False
+    except Exception:  # noqa: BLE001
+        return False
+    if legacy:
+        # v2 records may predate the explicit cabinet/mesh fields; if present they must agree.
+        if case.get("cabinet_mesh_sha256") is not None and                 case.get("cabinet_mesh_sha256") != cabinet["cabinet_mesh_sha256"]:
+            return False
+        if case.get("elements_per_wavelength") is not None and                 float(case["elements_per_wavelength"]) != float(physical["geometry"]["mesh_spec"]["epw"]):
+            return False
+        if case.get("f_max_hz") is not None and                 float(case["f_max_hz"]) != float(physical["geometry"]["mesh_spec"]["f_max_hz"]):
+            return False
+        if case.get("distance_m") is not None and                 float(case["distance_m"]) != float(physical["numerical"]["solver"]["distance_m"]):
+            return False
+        if case.get("frequencies") is not None and \
+                int(case["frequencies"]) != int(physical["numerical"]["n_frequencies"]):
+            # A legacy record written on another grid is not this request's field.  The old
+            # 51/34 exemption let one grid satisfy a different requested grid; it is removed.
+            return False
+    else:
+        if case.get("cabinet_mesh_sha256") != cabinet["cabinet_mesh_sha256"]:
+            return False
+        if case.get("elements_per_wavelength") is None or                 float(case["elements_per_wavelength"]) != float(physical["geometry"]["mesh_spec"]["epw"]):
+            return False
+        if case.get("f_max_hz") is None or                 float(case["f_max_hz"]) != float(physical["geometry"]["mesh_spec"]["f_max_hz"]):
+            return False
+        if case.get("distance_m") is None or                 float(case["distance_m"]) != float(physical["numerical"]["solver"]["distance_m"]):
+            return False
+        if case.get("frequencies") is None or not isinstance(case["frequencies"], int) or \
+                int(case["frequencies"]) != int(physical["numerical"]["n_frequencies"]):
+            # The stored record must declare the requested grid size, not merely a positive count.
+            return False
+    half = model == "half"
+    if case.get("half") is not None and bool(case["half"]) != half:
+        return False
+    if not legacy and case.get("half") is None:
+        return False
+    for key, want in (("quadrants", physical["numerical"]["quadrants"]),
+                      ("symmetry_plane", physical["numerical"]["symmetry_plane"])):
+        if case.get(key) is not None and case.get(key) != want:
+            return False
+        if not legacy and case.get(key) != want:
+            return False
+    stored_pose = _pose_key(case.get("pose_offset_mm"))
+    if stored_pose == "malformed" or stored_pose != physical["placement"]["pose_offset_mm"]:
+        return False
+    expected_pose = physical["placement"].get("verified_pose")
+    if expected_pose is not None:
+        if not isinstance(case.get("pose"), dict):
+            return False
+        try:
+            if _plain_json(case.get("pose"), where="case.pose") != expected_pose:
+                return False
+        except Exception:  # noqa: BLE001 - any unreadable pose record is a refusal
+            return False
+    return True
+
+
+def _case_producer_manifest(case: dict, physical: dict, physical_identity: str) -> dict | None:
+    if not isinstance(case, dict):
+        return None
+    manifest = case.get("producer_manifest")
+    if not isinstance(manifest, dict):
+        return None
+    if manifest.get("schema") != PRODUCER_MANIFEST_SCHEMA:
+        return None
+    if manifest.get("physical_identity") != physical_identity:
+        return None
+    if manifest.get("physical_inputs") != physical:
+        return None
+    if manifest.get("design_hash") != physical["design"]["hash"]:
+        return None
+    return manifest
+
+
+def _cache_is_current(case_dir: Path, design_hash: str, box: str, model: str,
+                      *, pose_offset_mm=None, expected_physical=None,
+                      expected_physical_identity: str | None = None,
+                      legacy: bool = False) -> dict | None:
+    """The stored score for this design, or None when absent/stale/tampered/incompatible.
+
+    A v3 record must carry the exact canonical physical manifest and a producer manifest whose
+    recorded mesh/field hashes match the bytes on disk; the expected resolved physical inputs
+    (driver exit, source cap, mesh spec/cache key, cabinet, pose, numerical constants) are
+    compared when supplied.  A historical v2 record is served read-only only under explicit
+    legacy justification (``_legacy_reuse_justified``), never for a missing/malformed or
+    nonlegacy exit.
     """
     score_path = case_dir / "score.json"
     if not (score_path.is_file() and (case_dir / "fields.npz").is_file()):
@@ -330,34 +905,474 @@ def _cache_is_current(case_dir: Path, design_hash: str, box: str, model: str) ->
         return None
     try:
         record = json.loads(score_path.read_text(encoding="utf-8"))
+        case_record = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
+        return None
+    if not isinstance(record, dict) or not isinstance(case_record, dict):
         return None
     from ..system.speaker_solve import installed_frequencies, installed_grid_id
 
-    expected = {
-        "cache_schema": CACHE_SCHEMA,
+    if expected_physical is not None and _physical_manifest_ok(expected_physical):
+        exp_n_frequencies = int(expected_physical["numerical"]["n_frequencies"])
+        exp_grid_id = str(expected_physical["numerical"]["grid_id"])
+    else:
+        exp_n_frequencies = int(installed_frequencies().size)
+        exp_grid_id = installed_grid_id()
+    mesh_sha = _sha_file(mesh_path)
+    fields_sha = _sha_file(case_dir / "fields.npz")
+    if not mesh_sha or not fields_sha:
+        return None
+    expected_fields = {
         "score_id": SCORE_ID,
         "design_hash": str(design_hash),
         "box": str(box),
-        "n_frequencies": int(installed_frequencies().size),
-        "grid_id": installed_grid_id(),
-        "mesh_sha256": hashlib.sha256(mesh_path.read_bytes()).hexdigest(),
+        "n_frequencies": exp_n_frequencies,
+        "grid_id": exp_grid_id,
+        "mesh_sha256": mesh_sha,
         "model": str(model),
     }
-    for key, value in expected.items():
+    for key, value in expected_fields.items():
         if record.get(key) != value:
             return None
-    # The score refuses a case whose solver_meta does not declare the H/V planes; a cache entry
-    # written before that field existed must be re-solved, not re-scored into a penalty.
-    case_path = case_dir / "case.json"
+    # Read-boundary verification of the stored field bytes: the vector in fields.npz must be the
+    # requested grid (values, order and finiteness), and the arrays must be dimensioned on it.  A
+    # matching scalar count in score.json/case.json is never sufficient.
+    expected_freqs = np.asarray(
+        (expected_physical["numerical"]["frequencies_hz"]
+         if expected_physical is not None and _physical_manifest_ok(expected_physical)
+         else installed_frequencies()), dtype=float)
+    expected_tags = ([int(t) for t in expected_physical["source"]["excitation_tags"]]
+                     if expected_physical is not None and _physical_manifest_ok(expected_physical)
+                     else None)
     try:
-        case_record = json.loads(case_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+        with np.load(case_dir / "fields.npz", allow_pickle=False) as z:
+            field_freqs = np.asarray(z["freqs_hz"], dtype=float)
+            field_angles = np.asarray(z["angles_deg"], dtype=float)
+            field_tags = [int(t) for t in np.asarray(z["channel_tags"]).ravel()]
+            field_shape = tuple(int(v) for v in np.asarray(z["pressure"]).shape)
+            balloon_shape = tuple(int(v) for v in np.asarray(z["balloon_pressure"]).shape)
+    except Exception:  # noqa: BLE001 - unreadable fields are a miss
         return None
+    if _grid_problem(field_freqs, expected_freqs) is not None:
+        return None
+    if field_angles.ndim != 1 or field_angles.size < 3 or np.any(np.diff(field_angles) <= 0.0) \
+            or not np.any(np.abs(field_angles) <= 1e-9):
+        return None
+    if expected_tags is not None and field_tags != expected_tags:
+        return None
+    if len(field_shape) != 4 or field_shape[0] != field_freqs.size or \
+            field_shape[1] != len(field_tags) or field_shape[3] != field_angles.size:
+        return None
+    if len(balloon_shape) != 3 or balloon_shape[0] != field_freqs.size or \
+            balloon_shape[1] != len(field_tags):
+        return None
+    declared_solver = dict((expected_physical or {}).get("numerical", {}).get("solver") or {})
+    if declared_solver.get("angle_count") is not None and \
+            int(declared_solver["angle_count"]) != int(field_angles.size):
+        return None
+    if declared_solver.get("balloon_points") is not None and \
+            int(declared_solver["balloon_points"]) != int(balloon_shape[2]):
+        return None
+    requested_pose = _pose_key(pose_offset_mm)
+    stored_pose = _pose_key(record.get("pose_offset_mm"))
+    if "malformed" in (requested_pose, stored_pose) or requested_pose != stored_pose:
+        return None
+
+    schema = record.get("cache_schema")
+    if schema == LEGACY_CACHE_SCHEMA:
+        justified = legacy or (expected_physical is not None and
+                               _legacy_reuse_justified(expected_physical))
+        if not justified:
+            return None
+        if expected_physical is not None:
+            if not _physical_manifest_ok(expected_physical):
+                return None
+            if not _legacy_reuse_justified(expected_physical):
+                return None
+            if not _case_matches_physical(case_record, expected_physical, model, legacy=True):
+                return None
+        convention = str(dict(case_record.get("solver_meta") or {}).get("angle_convention", ""))
+        if "horizontal" not in convention or "vertical" not in convention:
+            return None
+        return record
+    if schema != CACHE_SCHEMA:
+        return None
+
+    stored_physical = record.get("physical_inputs")
+    stored_identity = record.get("physical_identity")
+    if not _physical_manifest_ok(stored_physical) or not isinstance(stored_identity, str):
+        return None
+    try:
+        computed_identity = _canonical_digest(stored_physical)
+    except Exception:  # noqa: BLE001
+        return None
+    if computed_identity != stored_identity:
+        return None
+    if expected_physical_identity is not None and stored_identity != expected_physical_identity:
+        return None
+    if expected_physical is not None:
+        if not _physical_manifest_ok(expected_physical):
+            return None
+        try:
+            if _canonical_digest(expected_physical) != stored_identity:
+                return None
+        except Exception:  # noqa: BLE001
+            return None
+        if stored_physical != _plain_json(expected_physical, where="expected physical inputs"):
+            return None
     convention = str(dict(case_record.get("solver_meta") or {}).get("angle_convention", ""))
     if "horizontal" not in convention or "vertical" not in convention:
         return None
+    if case_record.get("status") != "solved":
+        return None
+    if expected_physical is not None and not _case_matches_physical(case_record, expected_physical, model, legacy=False):
+        return None
+    if case_record.get("physical_identity") != stored_identity:
+        return None
+    if case_record.get("physical_inputs") != stored_physical:
+        return None
+    producer = _case_producer_manifest(case_record, stored_physical, stored_identity)
+    if producer is None:
+        return None
+    if producer.get("mesh_sha256") != mesh_sha or producer.get("fields_sha256") != fields_sha:
+        return None
+    if record.get("fields_sha256") is not None and record.get("fields_sha256") != fields_sha:
+        return None
     return record
+
+
+def fields_case_record(case_dir, design_hash: str, box: str, model: str, *,
+                       pose_offset_mm=None, expected_physical: dict | None = None,
+                       expected_physical_identity: str | None = None) -> dict | None:
+    """Validated physical **field** record for a solved case, or None.
+
+    The physical boundary is ``case.json`` + ``mesh.msh`` + ``fields.npz`` with a v3 producer
+    manifest.  It deliberately does **not** require ``score.json``: a score is a derived artifact
+    that can be recomputed from the fields with zero solver calls.  This is what a session uses
+    for reopen/reuse; the search cache (``_cache_is_current``) keeps its score-gated contract.
+
+    Every bound byte is checked: canonical manifest vs identity digest, expected physical
+    inputs, design/box/model/pose, producer manifest binding mesh and fields hashes, the actual
+    grid vector and source tags in ``fields.npz``, and finite array shapes.  Any tamper or
+    mismatch returns None (read-only; nothing is written, historical artifacts untouched).
+    """
+    case_dir = Path(case_dir)
+    case_path = case_dir / "case.json"
+    mesh_path = case_dir / "mesh.msh"
+    fields_path = case_dir / "fields.npz"
+    if not (case_path.is_file() and mesh_path.is_file() and fields_path.is_file()):
+        return None
+    if not isinstance(expected_physical, dict) or not _physical_manifest_ok(expected_physical):
+        return None
+    if pose_offset_mm is not None:
+        # The argument is only a convenience unless it agrees with the manifest it is meant to
+        # describe; an inconsistent pair must refuse rather than silently compare the manifest.
+        if _pose_key(pose_offset_mm) != expected_physical["placement"].get("pose_offset_mm"):
+            return None
+    try:
+        computed_identity = _canonical_digest(expected_physical)
+    except Exception:  # noqa: BLE001
+        return None
+    if expected_physical_identity is not None and expected_physical_identity != computed_identity:
+        return None
+    try:
+        case = json.loads(case_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(case, dict) or case.get("status") != "solved":
+        return None
+    if str(case.get("design_hash") or "") != str(design_hash) or str(case.get("box") or "") != str(box):
+        return None
+    if case.get("physical_identity") != computed_identity:
+        return None
+    stored_physical = case.get("physical_inputs")
+    if not _physical_manifest_ok(stored_physical):
+        return None
+    try:
+        if stored_physical != _plain_json(expected_physical, where="expected physical inputs"):
+            return None
+    except Exception:  # noqa: BLE001
+        return None
+    if not _case_matches_physical(case, expected_physical, model, legacy=False):
+        return None
+    mesh_sha = _sha_file(mesh_path)
+    fields_sha = _sha_file(fields_path)
+    if not mesh_sha or not fields_sha:
+        return None
+    mesh_record = case.get("mesh") if isinstance(case.get("mesh"), dict) else {}
+    if mesh_record.get("sha256") and mesh_record.get("sha256") != mesh_sha:
+        return None
+    producer = _case_producer_manifest(case, stored_physical, computed_identity)
+    if producer is None:
+        return None
+    if producer.get("mesh_sha256") != mesh_sha or producer.get("fields_sha256") != fields_sha:
+        return None
+    if case.get("fields_sha256") not in (None, fields_sha):
+        return None
+    expected_freqs = np.asarray(expected_physical["numerical"]["frequencies_hz"], dtype=float)
+    expected_tags = [int(t) for t in expected_physical["source"]["excitation_tags"]]
+    try:
+        with np.load(fields_path, allow_pickle=False) as z:
+            freqs = np.asarray(z["freqs_hz"], dtype=float)
+            angles = np.asarray(z["angles_deg"], dtype=float)
+            tags = [int(t) for t in np.asarray(z["channel_tags"]).ravel()]
+            pressure = np.asarray(z["pressure"])
+            balloon = np.asarray(z["balloon_pressure"])
+    except Exception:  # noqa: BLE001
+        return None
+    if freqs.ndim != 1 or freqs.shape != expected_freqs.shape or \
+            not np.allclose(freqs, expected_freqs, rtol=0.0, atol=1e-6):
+        return None
+    if angles.ndim != 1 or angles.size < 3 or np.any(np.diff(angles) <= 0.0) \
+            or not np.any(np.abs(angles) <= 1e-9):
+        return None
+    if tags != expected_tags:
+        return None
+    if pressure.ndim != 4 or pressure.shape != (freqs.size, len(tags), 2, angles.size):
+        return None
+    if balloon.ndim != 3 or balloon.shape[0] != freqs.size or balloon.shape[1] != len(tags):
+        return None
+    solver = dict(expected_physical["numerical"].get("solver") or {})
+    if solver.get("angle_count") is not None and int(solver["angle_count"]) != int(angles.size):
+        return None
+    if solver.get("balloon_points") is not None and int(solver["balloon_points"]) != int(balloon.shape[2]):
+        return None
+    if not (np.all(np.isfinite(pressure)) and np.all(np.isfinite(balloon))):
+        return None
+    solver_meta = dict(case.get("solver_meta") or {})
+    convention = str(solver_meta.get("angle_convention", ""))
+    if "horizontal" not in convention or "vertical" not in convention:
+        return None
+    return {
+        "case_dir": str(case_dir), "design_hash": str(design_hash), "box": str(box),
+        "model": str(model),
+        "pose_offset_mm": list(case.get("pose_offset_mm") or [0.0, 0.0, 0.0]),
+        "physical_identity": computed_identity, "physical_inputs": stored_physical,
+        "grid_id": str(expected_physical["numerical"]["grid_id"]),
+        "n_frequencies": int(freqs.size), "n_angles": int(angles.size),
+        "mesh_sha256": mesh_sha, "fields_sha256": fields_sha,
+        "seconds": case.get("seconds"), "dofs": case.get("dofs"),
+        "solver_meta": solver_meta, "producer_manifest": producer,
+        "score_present": (case_dir / "score.json").is_file(),
+    }
+
+
+# --------------------------------------------------------------------------- verified cache
+#
+# Opt-in route (B2 installed join, 2026-12-14).  ``speaker_terms_for(..., verified_cache=None)``
+# -- the default, and every authorized campaign call -- takes exactly the path above: the
+# ``_cache_is_current`` predicate with one solve on a miss.  Passing a ``verified_cache`` guard
+# switches that same function to the fail-closed predicate below.
+#
+# This is a cache predicate, not a second verifier: the case bytes are bound by the existing
+# inspector, ``preview_identity.verified_installed_key`` (the sibling evidence check for stage
+# packets is ``preview_identity.inspect_stage_plan``; it is not re-implemented here).  A guarded
+# replay never solves to discover whether evidence is good, and never serves a case whose bytes
+# changed after the binding was written.
+
+#: Schema of the binding stored next to a guarded ``score.json``.
+VERIFIED_CACHE_SCHEMA = "hornlab-speaker-verified-cache-v1"
+
+#: Blocker tokens.  Ledger vocabulary for this opt-in route only: not config keys, contract
+#: fields or units.
+VERIFIED_CACHE_MALFORMED = "VERIFIED_CACHE_MALFORMED"
+VERIFIED_CACHE_NO_GRANT = "VERIFIED_CACHE_NO_GRANT"
+VERIFIED_CACHE_REQUEST_CHANGED = "VERIFIED_CACHE_REQUEST_CHANGED"
+VERIFIED_CACHE_REPLAY_MISS = "VERIFIED_CACHE_REPLAY_MISS"
+VERIFIED_CACHE_STALE_EVIDENCE = "VERIFIED_CACHE_STALE_EVIDENCE"
+VERIFIED_CACHE_UNVERIFIED_CASE = "VERIFIED_CACHE_UNVERIFIED_CASE"
+
+#: The eleven physical discriminants ``preview_identity.verified_installed_key`` requires: the ten
+#: ``_REQUIRED_PHYSICS`` names plus the independently retained ``fields_sha256``.
+VERIFIED_CACHE_INPUT_KEYS: tuple[str, ...] = (
+    "geometry", "mesh", "boundary_conditions", "sources", "solver", "precision", "symmetry",
+    "frequencies", "observations", "basis", "fields_sha256",
+)
+
+
+def verified_cache_request(design_hash: str, box: str, model: str, *, pose_offset_mm=None,
+                           physical_identity: str | None = None,
+                           physical_inputs: dict | None = None,
+                           cfg=None, design=None,
+                           grid: str | None = None) -> dict:
+    """The request a verified-cache grant is bound to (design, box, model, score, grid, pose,
+    canonical physical identity).
+
+    A guard that names a different request cannot authorize this candidate's case directory.
+    ``physical_identity`` binds the resolved driver exit/source/mesh/cabinet/pose/numerical
+    manifest; a request without it cannot authorize a v3 physical case.
+    """
+    if physical_identity is None:
+        physical_identity = _resolve_identity(
+            design, cfg, box=box, model=model, design_hash=design_hash,
+            pose_offset_mm=pose_offset_mm, physical_inputs=physical_inputs,
+            grid=grid or "search")
+    payload = _identity_payload(box, model, pose_offset_mm, physical_identity,
+                                grid=grid, physical_inputs=physical_inputs)
+    payload["design_hash"] = str(design_hash)
+    return payload
+
+
+def _verified_inputs_sha(physical_inputs) -> str:
+    """SHA-256 of the sorted-key JSON declarations; detects a changed declaration set."""
+    payload = json.dumps(physical_inputs, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _verified_binding(case_dir: Path, *, design_hash: str, box: str, model: str,
+                      physical_inputs, authorized_by: str, pose_offset_mm=None,
+                      physical_identity: str | None = None) -> dict:
+    """Bind one stored case to its declared physical inputs with the existing inspector."""
+    from ..system.preview_identity import verified_installed_key
+
+    physical = dict(physical_inputs)
+    key = verified_installed_key(Path(case_dir), physical)
+    return {"schema": VERIFIED_CACHE_SCHEMA, "verified_key": key,
+            "physical_inputs_sha256": _verified_inputs_sha(physical),
+            "request": verified_cache_request(design_hash, box, model,
+                                              pose_offset_mm=pose_offset_mm,
+                                              physical_identity=physical_identity),
+            "authorized_by": str(authorized_by)}
+
+
+def verified_cache_decision(*, design_hash: str, box: str, model: str, case_dir,
+                            guard, pose_offset_mm=None,
+                            expected_physical: dict | None = None,
+                            expected_physical_identity: str | None = None,
+                            cfg=None, design=None) -> dict:
+    """Decide ``reuse`` / ``solve`` / ``blocked`` for one candidate; never solves or writes.
+
+    The guard must name this candidate's full request including the canonical physical identity
+    (resolved driver exit/geometry/source/cabinet/pose/numerical manifest).  A stored case must
+    carry the same producer manifest and matching bytes.  Rules unchanged otherwise: malformed
+    guard/missing keys -> MALFORMED; empty/absent authorized_by -> NO_GRANT; request differs ->
+    REQUEST_CHANGED; replay target missing/unbound -> REPLAY_MISS; stale/tampered case ->
+    STALE_EVIDENCE or UNVERIFIED_CASE.  Only an authorized no-case miss returns ``solve``.
+    """
+
+    def blocked(token: str, detail: str) -> dict:
+        return {"status": "blocked", "blocker": token, "detail": str(detail)[:800],
+                "verified_key": None}
+
+    from collections.abc import Mapping
+
+    if expected_physical is None and (cfg is not None or expected_physical_identity is not None):
+        if expected_physical is None and cfg is not None:
+            try:
+                expected_physical = resolved_physical_inputs(
+                    design, cfg, box=box, model=model, design_hash=design_hash,
+                    pose_offset_mm=pose_offset_mm)
+            except Exception as exc:  # noqa: BLE001
+                return blocked(VERIFIED_CACHE_MALFORMED,
+                               f"cannot resolve canonical physical inputs: {exc}")
+    if expected_physical is not None:
+        if not _physical_manifest_ok(expected_physical):
+            return blocked(VERIFIED_CACHE_MALFORMED, "canonical physical manifest is malformed")
+        try:
+            resolved_identity = _canonical_digest(expected_physical)
+        except Exception as exc:  # noqa: BLE001
+            return blocked(VERIFIED_CACHE_MALFORMED, f"canonical physical manifest invalid: {exc}")
+        if expected_physical_identity is not None and expected_physical_identity != resolved_identity:
+            return blocked(VERIFIED_CACHE_MALFORMED,
+                           "canonical physical identity disagrees with expected manifest")
+        expected_physical_identity = resolved_identity
+    if expected_physical_identity is None:
+        return blocked(VERIFIED_CACHE_MALFORMED,
+                       "canonical resolved physical identity is required for verified reuse")
+
+    if not isinstance(guard, Mapping):
+        return blocked(VERIFIED_CACHE_MALFORMED, "verified_cache guard must be a mapping")
+    missing = [name for name in ("authorized_by", "request", "physical_inputs")
+               if name not in guard]
+    if missing:
+        return blocked(VERIFIED_CACHE_MALFORMED, f"guard lacks {missing}")
+    authorized_by = guard.get("authorized_by")
+    if not isinstance(authorized_by, str) or not authorized_by.strip():
+        return blocked(VERIFIED_CACHE_NO_GRANT,
+                       "authorized_by is empty; reuse is never implied by a caller's intent")
+    expected = verified_cache_request(design_hash, box, model, pose_offset_mm=pose_offset_mm,
+                                      physical_identity=expected_physical_identity)
+    request = guard.get("request")
+    if not isinstance(request, Mapping) or dict(request) != expected:
+        return blocked(VERIFIED_CACHE_REQUEST_CHANGED,
+                       f"guard request {request!r} is not this candidate's {expected!r}")
+    physical = guard.get("physical_inputs")
+    if not isinstance(physical, Mapping):
+        return blocked(VERIFIED_CACHE_MALFORMED, "physical_inputs must be a mapping")
+    absent = [name for name in VERIFIED_CACHE_INPUT_KEYS if not physical.get(name)]
+    if absent:
+        return blocked(VERIFIED_CACHE_MALFORMED, f"physical_inputs lacks {absent}")
+    try:
+        inputs_sha = _verified_inputs_sha(dict(physical))
+    except (TypeError, ValueError) as exc:
+        return blocked(VERIFIED_CACHE_MALFORMED, f"physical_inputs are not lossless JSON: {exc}")
+
+    case_dir = Path(case_dir)
+    replay = guard.get("replay_case_dir")
+    if replay is not None and Path(replay).resolve() != case_dir.resolve():
+        return blocked(VERIFIED_CACHE_REQUEST_CHANGED,
+                       f"replay_case_dir {replay!r} is not this request's case {case_dir}")
+    if replay is not None and not case_dir.is_dir():
+        return blocked(VERIFIED_CACHE_REPLAY_MISS, f"no case directory at {case_dir}")
+    if not (case_dir / "score.json").is_file():
+        if replay is not None:
+            return blocked(VERIFIED_CACHE_REPLAY_MISS,
+                           "the replay target has no score.json (never scored)")
+        return {"status": "solve", "reason": "no scored case for this request",
+                "verified_key": None}
+
+    stored = _cache_is_current(case_dir, design_hash, box, model,
+                               pose_offset_mm=pose_offset_mm,
+                               expected_physical=expected_physical,
+                               expected_physical_identity=expected_physical_identity,
+                               legacy=False)
+    if stored is None:
+        try:
+            case_check = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            case_check = None
+        if not isinstance(case_check, dict) or case_check.get("status") != "solved":
+            return blocked(VERIFIED_CACHE_UNVERIFIED_CASE,
+                           "installed case is not a solved producer record")
+        return blocked(VERIFIED_CACHE_STALE_EVIDENCE,
+                       "stored score.json is not current for this request "
+                       "(design/grid/score/mesh/model/physical manifest)")
+    try:
+        record = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return blocked(VERIFIED_CACHE_UNVERIFIED_CASE, f"score.json is unreadable: {exc}")
+    if record.get("physical_identity") != expected_physical_identity:
+        return blocked(VERIFIED_CACHE_REQUEST_CHANGED,
+                       "the stored case was produced for another physical identity")
+    try:
+        key = _verified_binding(case_dir, design_hash=design_hash, box=box, model=model,
+                                physical_inputs=dict(physical),
+                                authorized_by=authorized_by,
+                                pose_offset_mm=pose_offset_mm,
+                                physical_identity=expected_physical_identity)["verified_key"]
+    except Exception as exc:  # noqa: BLE001 - every inspector refusal is a blocker
+        return blocked(VERIFIED_CACHE_UNVERIFIED_CASE, f"invalid installed evidence: {exc}")
+    binding = record.get("verified_cache")
+    if not isinstance(binding, Mapping):
+        if replay is not None:
+            return blocked(VERIFIED_CACHE_REPLAY_MISS,
+                           "the replay target carries no verified binding")
+        return {"status": "solve", "reason": "no verified binding recorded",
+                "verified_key": key}
+    if binding.get("schema") != VERIFIED_CACHE_SCHEMA:
+        return blocked(VERIFIED_CACHE_MALFORMED,
+                       f"binding schema {binding.get('schema')!r} is not {VERIFIED_CACHE_SCHEMA!r}")
+    if binding.get("verified_key") != key:
+        return blocked(VERIFIED_CACHE_STALE_EVIDENCE,
+                       "installed bytes or declared physical inputs changed since the binding")
+    if binding.get("physical_inputs_sha256") != inputs_sha:
+        return blocked(VERIFIED_CACHE_REQUEST_CHANGED,
+                       "the binding was written for different physical declarations")
+    if dict(binding.get("request") or {}) != expected:
+        return blocked(VERIFIED_CACHE_REQUEST_CHANGED,
+                       "the binding was written for another design/box/model/grid/pose/physical identity")
+    return {"status": "reuse", "record": stored, "verified_key": key,
+            "authorized_by": authorized_by.strip()}
 
 
 def _runs_root_of(run_dir) -> Path:
@@ -373,33 +1388,174 @@ def _runs_root_of(run_dir) -> Path:
     return Path(run_dir).parent
 
 
+def _producer_manifest(physical_inputs: dict, physical_identity: str, design_hash: str,
+                      mesh_sha256: str | None, fields_sha256: str | None) -> dict:
+    return {
+        "schema": PRODUCER_MANIFEST_SCHEMA,
+        "physical_identity": physical_identity,
+        "physical_inputs": physical_inputs,
+        "design_hash": str(design_hash),
+        "mesh_sha256": mesh_sha256,
+        "fields_sha256": fields_sha256,
+    }
+
+
 def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_hash: str,
-                     half: bool = True, runs_root: Path | str | None = None) -> dict:
+                     half: bool = True, runs_root: Path | str | None = None,
+                     pose_offset_mm=None, physical_inputs: dict | None = None,
+                     physical_identity: str | None = None, pose=None,
+                     horn_epw: float | None = None, f_max_hz: float | None = None,
+                     provenance: dict | None = None) -> dict:
     """Build + one installed solve + score, stored atomically; returns the cache record.
 
-    ``runs_root`` is the lock root of the search that owns this candidate (see
-    :func:`_runs_root_of`); ``None`` keeps the standalone default (``<repo>/runs``).
+    ``runs_root`` is the lock root of the search that owns this candidate.  When a canonical
+    physical manifest is supplied (the speaker_terms_for path) it is embedded in both the
+    producer manifest (case.json) and the cache record (score.json), binding exit/source/mesh/
+    cabinet/pose/numerical identity to the produced mesh and field bytes.  The solve frequency
+    vector is taken from the manifest's resolved grid (search 28-pt by default, full 51-pt for
+    reference work).  ``pose`` is a verified pose record converted by ``build_installed``;
+    ``provenance`` fields (for example ``leader_run``) are recorded on the case, never hashed
+    into the physical identity.
     """
     from ..system import speaker_solve, speaker_score
 
-    built = speaker_solve.build_installed(design, cfg, box, case_dir, half=bool(half),
-                                          label=f"speaker_v1 {design_hash}")
+    if physical_inputs is None and design is not None and cfg is not None:
+        physical_inputs = resolved_physical_inputs(
+            design, cfg, box=box, model="half" if half else "full",
+            design_hash=design_hash, pose_offset_mm=pose_offset_mm,
+            horn_epw=horn_epw, f_max_hz=f_max_hz)
+    if physical_inputs is not None and physical_identity is None:
+        physical_identity = physical_identity_digest(physical_inputs)
+    if physical_inputs is not None and not _physical_manifest_ok(physical_inputs):
+        raise PhysicalIdentityError("malformed physical-input manifest passed to solve")
+    if physical_inputs is not None:
+        freqs = np.asarray(physical_inputs["numerical"]["frequencies_hz"], dtype=float)
+        if speaker_solve.grid_id(freqs) != physical_inputs["numerical"]["grid_id"]:
+            raise PhysicalIdentityError("physical manifest grid_id does not match its frequencies")
+    else:
+        freqs = np.asarray(speaker_solve.installed_frequencies(), dtype=float)
+
+    build_kwargs: dict = {"half": bool(half), "label": f"speaker_v1 {design_hash}"}
+    if pose is not None:
+        build_kwargs["pose"] = pose
+    elif pose_offset_mm is not None:
+        build_kwargs["pose_offset_mm"] = pose_offset_mm
+    if horn_epw is not None:
+        build_kwargs["horn_epw"] = float(horn_epw)
+    if f_max_hz is not None:
+        build_kwargs["f_max_hz"] = float(f_max_hz)
+
+    def _check_built_pose(built) -> None:
+        if pose is None or physical_inputs is None:
+            return
+        recorded = [float(v) for v in (built.record.get("pose_offset_mm") or ())]
+        expected = [float(v) for v in physical_inputs["placement"]["pose_offset_mm"]]
+        if recorded != expected:
+            raise PhysicalIdentityError(
+                f"built pose offset {recorded} disagrees with the resolved physical manifest {expected}")
+
+    if physical_identity is None:
+        # Direct unit-test call without a resolved config: no manifest is fabricated.
+        built = speaker_solve.build_installed(design, cfg, box, case_dir, **build_kwargs)
+        _check_built_pose(built)
+        response, seconds = speaker_solve.solve_installed(
+            built.mesh_path, built.info, freqs,
+            built.frame_origin_m, speaker_solve.DISTANCE_M,
+            backend=backend, manage_worker=False, runs_root=runs_root)
+        if response.channel_pressure is None or response.channel_sphere_pressure is None:
+            raise RuntimeError("the installed solve returned no per-tag complex fields")
+        # Refuse to publish a field that is not on the requested grid, before any byte is written.
+        returned = _check_grid_vector(response.freqs_hz, freqs, where="solve_installed")
+        _check_field_arrays(freqs=returned, angles=response.h_angles_deg,
+                            tags=response.channel_tags, pressure=response.channel_pressure,
+                            balloon=response.channel_sphere_pressure, where="solve_installed")
+        fields_tmp = case_dir / "fields.partial.npz"
+        np.savez_compressed(fields_tmp, **{
+            "freqs_hz": returned, "angles_deg": response.h_angles_deg,
+            "channel_tags": np.asarray(response.channel_tags),
+            "pressure": response.channel_pressure.astype(np.complex64),
+            "balloon_dirs": response.balloon_dirs,
+            "balloon_pressure": response.channel_sphere_pressure.astype(np.complex64),
+            "impedance": response.impedance_matrix,
+            "meta": np.array(json.dumps({k: response.meta.get(k) for k in
+                ("cuda_fused", "source_motion", "spl_reference", "angle_convention", "balloon_layout")})),
+        })
+        fields_tmp.replace(case_dir / "fields.npz")
+        record = dict(built.record)
+        solver_meta = {k: response.meta.get(k) for k in
+                       ("cuda_fused", "source_motion", "spl_reference", "angle_convention",
+                        "balloon_layout")}
+        record.update({"status": "solved", "seconds": round(float(seconds), 1),
+                       "dofs": int(response.n_dof or 0),
+                       "distance_m": float(speaker_solve.DISTANCE_M),
+                       "frequencies": int(returned.size),
+                       # No canonical physical manifest was supplied, so this record must never
+                       # be served as a cache hit: mark it explicitly non-reusable.
+                       "reusable": False, "physical_identity": None,
+                       "tag_areas_m2": {str(k): float(v) for k, v in (response.tag_areas_m2 or {}).items()},
+                       "solver_meta": solver_meta,
+                       "drive": ("one surface at a time, unit axial ACCELERATION (solver basis); "
+                                 "multiply by -i*omega for unit velocity")})
+        _write_atomic(case_dir / "case.json", json.dumps(record, indent=1, default=str).encode())
+        return {"case_dir": str(case_dir), "seconds": round(float(seconds), 1),
+                "dofs": int(response.n_dof or 0), "n_frequencies": int(len(response.freqs_hz))}
+
+    # A verified physical field for this exact identity is never rebuilt or overwritten, even when
+    # the caller reached the solve path (for example because only the derived score was missing).
+    # The field is the expensive evidence; the score is recomputable.
+    existing_field = fields_case_record(
+        case_dir, design_hash, box, "half" if half else "full", pose_offset_mm=pose_offset_mm,
+        expected_physical=physical_inputs, expected_physical_identity=physical_identity)
+    if existing_field is not None:
+        raise PhysicalIdentityError(
+            f"a verified installed field case already exists at {case_dir}; reuse it instead of "
+            "rebuilding or re-solving it")
+    built = speaker_solve.build_installed(design, cfg, box, case_dir, **build_kwargs)
+    _check_built_pose(built)
+    # Stamp the requested identity on the build record *before* the solve.  An interrupted solve
+    # then leaves an unmistakable retryable CPU build ("status": "built" + this request's identity)
+    # instead of an anonymous directory the session would have to refuse forever.
+    try:
+        pending = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+        if isinstance(pending, dict) and pending.get("status") == "built":
+            pending.update({"physical_identity": physical_identity,
+                            "physical_inputs": physical_inputs,
+                            "grid_id": physical_inputs["numerical"]["grid_id"],
+                            "n_frequencies": int(freqs.size)})
+            _write_atomic(case_dir / "case.json", json.dumps(pending, indent=1, default=str).encode())
+    except (OSError, ValueError):
+        pass
     response, seconds = speaker_solve.solve_installed(
-        built.mesh_path, built.info, speaker_solve.installed_frequencies(),
+        built.mesh_path, built.info, freqs,
         built.frame_origin_m, speaker_solve.DISTANCE_M,
         backend=backend, manage_worker=False, runs_root=runs_root)
     if response.channel_pressure is None or response.channel_sphere_pressure is None:
         raise RuntimeError("the installed solve returned no per-tag complex fields")
+    # Refuse to publish a field that is not on the requested grid, before any byte is written.
+    returned = _check_grid_vector(response.freqs_hz, freqs, where="solve_installed")
+    _, returned_angles, _, _, returned_balloon = _check_field_arrays(
+        freqs=returned, angles=response.h_angles_deg,
+        tags=response.channel_tags, pressure=response.channel_pressure,
+        balloon=response.channel_sphere_pressure, where="solve_installed")
+    declared_solver = dict(physical_inputs["numerical"].get("solver") or {})
+    if declared_solver.get("angle_count") is not None and \
+            int(declared_solver["angle_count"]) != int(returned_angles.size):
+        raise PhysicalIdentityError(
+            f"solve_installed: the manifest declares {declared_solver['angle_count']} angles but "
+            f"the solve returned {returned_angles.size}")
+    if declared_solver.get("balloon_points") is not None and \
+            int(declared_solver["balloon_points"]) != int(returned_balloon.shape[2]):
+        raise PhysicalIdentityError(
+            f"solve_installed: the manifest declares {declared_solver['balloon_points']} balloon "
+            f"points but the solve returned {returned_balloon.shape[2]}")
     arrays = {
-        "freqs_hz": response.freqs_hz,
+        "freqs_hz": returned,
         "angles_deg": response.h_angles_deg,
         "channel_tags": np.asarray(response.channel_tags),
         "pressure": response.channel_pressure.astype(np.complex64),
         "balloon_dirs": response.balloon_dirs,
         "balloon_pressure": response.channel_sphere_pressure.astype(np.complex64),
         "impedance": response.impedance_matrix,
-        # The solver's own meta, so a cached field can still be audited after the solve process is
-        # gone (the score refuses a case whose solver_meta does not declare the H/V planes).
         "meta": np.array(json.dumps({k: response.meta.get(k) for k in
                                      ("cuda_fused", "source_motion", "spl_reference",
                                       "angle_convention", "balloon_layout")})),
@@ -407,6 +1563,8 @@ def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_h
     fields_tmp = case_dir / "fields.partial.npz"
     np.savez_compressed(fields_tmp, **arrays)
     fields_tmp.replace(case_dir / "fields.npz")
+    fields_sha = _sha_file(case_dir / "fields.npz")
+    mesh_sha = _sha_file(case_dir / "mesh.msh")
 
     record = dict(built.record)
     solver_meta = {k: response.meta.get(k) for k in
@@ -414,22 +1572,42 @@ def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_h
                     "balloon_layout")}
     record.update({"status": "solved", "seconds": round(float(seconds), 1), "dofs": int(response.n_dof or 0),
                    "distance_m": float(speaker_solve.DISTANCE_M),
-                   "frequencies": int(len(response.freqs_hz)),
+                   "frequencies": int(returned.size),
+                   "grid_id": physical_inputs["numerical"]["grid_id"],
+                   "n_frequencies": int(returned.size),
                    "tag_areas_m2": {str(k): float(v) for k, v in (response.tag_areas_m2 or {}).items()},
                    "solver_meta": solver_meta,
                    "drive": ("one surface at a time, unit axial ACCELERATION (solver basis); "
                              "multiply by -i*omega for unit velocity")})
+    # Complete canonical case fields when a test double supplied a minimal record; a real
+    # build_installed record already carries these and they are checked not to conflict.
+    record.setdefault("schema", speaker_solve.SCHEMA)
+    record.setdefault("box", box)
+    record.setdefault("box_parameters", _plain_json(speaker_solve.BOXES[box], where="box"))
+    record.setdefault("half", bool(half))
+    record.setdefault("quadrants", physical_inputs["numerical"]["quadrants"])
+    record.setdefault("symmetry_plane", physical_inputs["numerical"]["symmetry_plane"])
+    record.setdefault("cabinet_mesh_sha256", physical_inputs["cabinet"]["cabinet_mesh_sha256"])
+    record.setdefault("elements_per_wavelength", physical_inputs["geometry"]["mesh_spec"]["epw"])
+    record.setdefault("f_max_hz", physical_inputs["geometry"]["mesh_spec"]["f_max_hz"])
+    record.setdefault("pose_offset_mm", physical_inputs["placement"]["pose_offset_mm"])
+    record.setdefault("pose_source",
+                      "verified_pose" if pose is not None else
+                      ("manual_offset" if _pose_key(pose_offset_mm) != [0.0, 0.0, 0.0] else "nominal"))
+    for key, value in (provenance or {}).items():
+        record.setdefault(str(key), value)
+    record["fields_sha256"] = fields_sha
+    record["physical_identity"] = physical_identity
+    record["physical_inputs"] = physical_inputs
+    record["producer_manifest"] = _producer_manifest(
+        physical_inputs, physical_identity, design_hash, mesh_sha, fields_sha)
     _write_atomic(case_dir / "case.json", json.dumps(record, indent=1, default=str).encode())
     return {"case_dir": str(case_dir), "seconds": round(float(seconds), 1),
             "dofs": int(response.n_dof or 0), "n_frequencies": int(len(response.freqs_hz))}
 
 
 def _score_stored(case_dir: Path, design_dir: Path) -> "object":
-    """Score the stored field; re-scoring never calls the solver.
-
-    The standalone horn response is taken from the candidate's own design dir when it is there
-    (the in-loop case); otherwise the score module's own resolver finds it by design hash.
-    """
+    """Score the stored field; re-scoring never calls the solver."""
     from ..system import speaker_score
 
     design_dir = Path(design_dir)
@@ -439,15 +1617,17 @@ def _score_stored(case_dir: Path, design_dir: Path) -> "object":
 
 def speaker_terms_for(design, cfg, *, run_dir, design_dir, backend, f_value: float,
                       f_terms: dict, box: str | None = None,
-                      cache_dir=None) -> tuple[float, dict]:
+                      cache_dir=None, verified_cache=None,
+                      pose_offset_mm=None) -> tuple[float, dict]:
     """Whole-speaker fitness for one solved candidate; never raises.
 
-    Returns ``(value, terms)``.  ``value`` is ``UNSOLVED_VALUE`` whenever the horn is gated out,
-    the installed solve fails, or the score cannot be computed — each with its own
-    ``speaker_status``/``speaker_reason`` so a failure is never a silent zero.
-
-    ``cache_dir`` is the run's horn cache root (``EvalContext.cache_dir``); the stored installed
-    case lives there, shared across runs, so a fresh-dir replay hits instead of re-solving.
+    The cached case is addressed by the canonical physical identity (v3) derived from the
+    resolved config/design/box/model/pose; a missing/malformed exit or source identity is an
+    explicit refusal, never a legacy default.  A pre-manifest v2 case is **never** served
+    automatically: the requested configuration cannot prove which exit produced the stored
+    field.  Such a miss re-solves into this request's v3 identity and records
+    ``speaker_legacy_v2_refused``; the historical bytes stay readable through
+    ``installed_session.historical_field_record``.
     """
     terms: dict = {"fitness_id": FITNESS_ID, "speaker_score_id": SCORE_ID,
                    "speaker_kappa": KAPPA, "speaker_kappa_sha": kappa_sha(),
@@ -462,49 +1642,182 @@ def speaker_terms_for(design, cfg, *, run_dir, design_dir, backend, f_value: flo
 
     try:
         design_hash = design.hash()
-    except Exception as exc:  # noqa: BLE001 - a broken design is a penalty row, not a crash
+    except Exception as exc:  # noqa: BLE001
         terms.update({"speaker_status": "design_hash_failed", "speaker_reason": repr(exc)[:800],
                       "speaker_l_spk": None, "speaker_value": UNSOLVED_VALUE})
         return UNSOLVED_VALUE, terms
     try:
         box_name = box_for_run(cfg) if box is None else str(box)
-    except Exception as exc:  # noqa: BLE001 - a bad box selector is a candidate failure
+    except Exception as exc:  # noqa: BLE001
         terms.update({"speaker_status": "box_invalid", "speaker_reason": repr(exc),
                       "speaker_l_spk": None, "speaker_value": UNSOLVED_VALUE})
         return UNSOLVED_VALUE, terms
     terms["speaker_box"] = box_name
     try:
         half = use_half_model()
-    except Exception as exc:  # noqa: BLE001 - a bad model selector is a candidate failure
+    except Exception as exc:  # noqa: BLE001
         terms.update({"speaker_status": "model_invalid", "speaker_reason": repr(exc),
                       "speaker_l_spk": None, "speaker_value": UNSOLVED_VALUE})
         return UNSOLVED_VALUE, terms
     model = "half" if half else "full"
     terms["speaker_model"] = model
-    case_dir = speaker_case_dir(_case_cache_root(run_dir, cache_dir), design_hash,
-                                box=box_name, model=model)
-    terms["speaker_case_dir"] = str(case_dir)
-
+    if pose_offset_mm is not None:
+        terms["speaker_pose_offset_mm"] = _pose_key(pose_offset_mm)
     try:
-        stored = _cache_is_current(case_dir, design_hash, box_name, model)
-        if stored is None:
-            solved = _solve_and_store(design, cfg, case_dir=case_dir, box=box_name,
-                                      backend=backend, design_hash=design_hash, half=half,
-                                      runs_root=_runs_root_of(run_dir))
-            terms.update({"speaker_solve_seconds": solved["seconds"],
-                          "speaker_solve_dofs": solved["dofs"],
-                          "speaker_solve_frequencies": solved["n_frequencies"],
-                          "speaker_cache": "solved"})
-        else:
+        physical_inputs = resolved_physical_inputs(
+            design, cfg, box=box_name, model=model, design_hash=design_hash,
+            pose_offset_mm=pose_offset_mm)
+        physical_identity = physical_identity_digest(physical_inputs)
+    except Exception as exc:  # noqa: BLE001 - malformed/missing source identity is a refusal
+        terms.update({"speaker_status": "physical_identity_invalid",
+                      "speaker_reason": f"cannot resolve installed physical identity: {exc}"[:800],
+                      "speaker_l_spk": None, "speaker_value": UNSOLVED_VALUE})
+        return UNSOLVED_VALUE, terms
+    terms["speaker_physical_identity"] = physical_identity
+
+    cache_root = _case_cache_root(run_dir, cache_dir)
+    case_dir = speaker_case_dir(cache_root, design_hash, box=box_name, model=model,
+                                pose_offset_mm=pose_offset_mm,
+                                physical_identity=physical_identity)
+    legacy_dir = legacy_speaker_case_dir(cache_root, design_hash, box=box_name, model=model)
+    terms["speaker_case_dir"] = str(case_dir)
+    reused_current = False
+
+    binding: dict | None = None
+    if verified_cache is None:
+        try:
+            stored = None
+            if (case_dir / "score.json").is_file():
+                stored = _cache_is_current(
+                    case_dir, design_hash, box_name, model, pose_offset_mm=pose_offset_mm,
+                    expected_physical=physical_inputs,
+                    expected_physical_identity=physical_identity,
+                    legacy=False)
+            if stored is None and legacy_dir != case_dir and (legacy_dir / "score.json").is_file() \
+                    and _legacy_reuse_justified(physical_inputs):
+                # Ambiguous pre-manifest v2 bytes are never served automatically (2026-12-14
+                # audit): the record cannot prove which driver exit produced it, so an 18 mm / 2
+                # deg request could be answered with an alternate-exit field.  The requested
+                # configuration is not evidence about the producer.  Historical fields stay
+                # readable, explicitly, through installed_session.historical_field_record().
+                terms["speaker_legacy_cache_refused"] = str(legacy_dir)
+            if stored is None:
+                # A verified physical field without a derived score is still a hit: the score is
+                # recomputable from the fields with zero solver calls.  Only the BEM field needs a
+                # solve.
+                field_record = fields_case_record(
+                    case_dir, design_hash, box_name, model, pose_offset_mm=pose_offset_mm,
+                    expected_physical=physical_inputs,
+                    expected_physical_identity=physical_identity)
+                if field_record is not None:
+                    stored = {"seconds": field_record.get("seconds"),
+                              "dofs": field_record.get("dofs"),
+                              "n_frequencies": field_record.get("n_frequencies"),
+                              "fields_sha256": field_record.get("fields_sha256"),
+                              "score_present": field_record.get("score_present")}
+                    terms["speaker_field_reuse"] = True
+            if stored is None:
+                solved = _solve_and_store(
+                    design, cfg, case_dir=case_dir, box=box_name,
+                    backend=backend, design_hash=design_hash, half=half,
+                    pose_offset_mm=pose_offset_mm,
+                    physical_inputs=physical_inputs, physical_identity=physical_identity,
+                    runs_root=_runs_root_of(run_dir))
+                terms.update({"speaker_solve_seconds": solved["seconds"],
+                              "speaker_solve_dofs": solved["dofs"],
+                              "speaker_solve_frequencies": solved["n_frequencies"],
+                              "speaker_cache": "solved"})
+                if "speaker_legacy_cache_refused" in terms:
+                    # Visible, not silent: the miss re-solved into this request's v3 identity.
+                    terms["speaker_legacy_v2_refused"] = True
+            else:
+                reused_current = not terms.get("speaker_field_reuse", False)
+                terms.update({"speaker_solve_seconds": stored.get("seconds"),
+                              "speaker_solve_dofs": stored.get("dofs"),
+                              "speaker_solve_frequencies": stored.get("n_frequencies"),
+                              "speaker_cache": ("field_hit" if terms.get("speaker_field_reuse")
+                                                else "hit")})
+        except Exception as exc:  # noqa: BLE001
+            log.warning("speaker installed solve failed for %s: %s", design_hash, exc)
+            terms.update({"speaker_status": "installed_solve_failed", "speaker_reason": repr(exc)[:800],
+                          "speaker_l_spk": None, "speaker_value": UNSOLVED_VALUE})
+            return UNSOLVED_VALUE, terms
+    else:
+        try:
+            decision = verified_cache_decision(
+                design_hash=design_hash, box=box_name, model=model, case_dir=case_dir,
+                guard=verified_cache, pose_offset_mm=pose_offset_mm,
+                expected_physical=physical_inputs,
+                expected_physical_identity=physical_identity)
+        except Exception as exc:  # noqa: BLE001
+            decision = {"status": "blocked", "blocker": VERIFIED_CACHE_MALFORMED,
+                        "detail": f"guard evaluation failed: {exc!r}"[:800],
+                        "verified_key": None}
+        terms["speaker_verified_cache"] = decision["status"]
+        terms["speaker_verified_cache_key"] = decision.get("verified_key")
+        if decision["status"] == "blocked":
+            terms.update({"speaker_status": "verified_cache_blocked",
+                          "speaker_verified_cache_blocker": decision["blocker"],
+                          "speaker_reason": f"{decision['blocker']}: {decision['detail']}"[:800],
+                          "speaker_l_spk": None, "speaker_value": UNSOLVED_VALUE})
+            return UNSOLVED_VALUE, terms
+        if decision["status"] == "reuse":
+            stored = decision["record"]
+            reused_current = True
             terms.update({"speaker_solve_seconds": stored.get("seconds"),
                           "speaker_solve_dofs": stored.get("dofs"),
                           "speaker_solve_frequencies": stored.get("n_frequencies"),
-                          "speaker_cache": "hit"})
-    except Exception as exc:  # noqa: BLE001 - a failed solve is a penalty row, not a crash
-        log.warning("speaker installed solve failed for %s: %s", design_hash, exc)
-        terms.update({"speaker_status": "installed_solve_failed", "speaker_reason": repr(exc)[:800],
-                      "speaker_l_spk": None, "speaker_value": UNSOLVED_VALUE})
-        return UNSOLVED_VALUE, terms
+                          "speaker_cache": "verified_hit"})
+        else:
+            # A verified physical field without a score or binding is not a physical miss: derive
+            # the score from the stored field (zero solver calls) and write the binding.
+            field_record = fields_case_record(
+                case_dir, design_hash, box_name, model, pose_offset_mm=pose_offset_mm,
+                expected_physical=physical_inputs,
+                expected_physical_identity=physical_identity)
+            if field_record is not None:
+                reused_current = False
+                terms.update({"speaker_solve_seconds": field_record.get("seconds"),
+                              "speaker_solve_dofs": field_record.get("dofs"),
+                              "speaker_solve_frequencies": field_record.get("n_frequencies"),
+                              "speaker_verified_field_reuse": True,
+                              "speaker_cache": "verified_field_reuse"})
+            else:
+                try:
+                    solved = _solve_and_store(
+                        design, cfg, case_dir=case_dir, box=box_name,
+                        backend=backend, design_hash=design_hash, half=half,
+                        pose_offset_mm=pose_offset_mm,
+                        physical_inputs=physical_inputs, physical_identity=physical_identity,
+                        runs_root=_runs_root_of(run_dir))
+                except Exception as exc:  # noqa: BLE001
+                    log.warning("speaker installed solve failed for %s: %s", design_hash, exc)
+                    terms.update({"speaker_status": "installed_solve_failed",
+                                  "speaker_reason": repr(exc)[:800],
+                                  "speaker_l_spk": None, "speaker_value": UNSOLVED_VALUE})
+                    return UNSOLVED_VALUE, terms
+                terms.update({"speaker_solve_seconds": solved["seconds"],
+                              "speaker_solve_dofs": solved["dofs"],
+                              "speaker_solve_frequencies": solved["n_frequencies"],
+                              "speaker_cache": "verified_solved"})
+        try:
+            physical = dict(verified_cache["physical_inputs"])
+            physical["fields_sha256"] = hashlib.sha256(
+                (case_dir / "fields.npz").read_bytes()).hexdigest()
+            binding = _verified_binding(
+                case_dir, design_hash=design_hash, box=box_name, model=model,
+                physical_inputs=physical,
+                authorized_by=str(verified_cache["authorized_by"]),
+                pose_offset_mm=pose_offset_mm,
+                physical_identity=physical_identity)
+        except Exception as exc:  # noqa: BLE001
+            terms.update({"speaker_status": "verified_cache_blocked",
+                          "speaker_verified_cache_blocker": VERIFIED_CACHE_UNVERIFIED_CASE,
+                          "speaker_reason": f"{VERIFIED_CACHE_UNVERIFIED_CASE}: "
+                                            f"the case does not verify: {exc}"[:800],
+                          "speaker_l_spk": None, "speaker_value": UNSOLVED_VALUE})
+            return UNSOLVED_VALUE, terms
+        terms["speaker_verified_cache_key"] = binding["verified_key"]
 
     try:
         score = _score_stored(case_dir, design_dir)
@@ -516,8 +1829,6 @@ def speaker_terms_for(design, cfg, *, run_dir, design_dir, backend, f_value: flo
 
     produced = str(dict(score.terms).get("score_id", ""))
     if produced != SCORE_ID:
-        # Integrity guard (owner rule 2026-12-11): never present a superseded definition under
-        # the current id.  speaker_score.py must produce SCORE_ID before this fitness is usable.
         terms.update({"speaker_status": "score_id_mismatch", "speaker_l_spk": None,
                       "speaker_reason": f"score module produced {produced!r}, fitness expects {SCORE_ID!r}",
                       "speaker_value": UNSOLVED_VALUE})
@@ -537,16 +1848,36 @@ def speaker_terms_for(design, cfg, *, run_dir, design_dir, backend, f_value: flo
         "speaker_delay_ms": float(getattr(choice, "relative_delay_ms", float("nan"))),
         "speaker_polarity_woofer": float(getattr(choice, "polarity_woofer", float("nan"))),
     })
+    if reused_current:
+        # Preserve historical and current cache bytes: a hit is read-only (never rewrite cache data).
+        return value, terms
     from ..system.speaker_solve import installed_frequencies, installed_grid_id
-    _write_atomic(case_dir / "score.json", json.dumps({
+    mesh_sha = _sha_file(case_dir / "mesh.msh")
+    fields_sha = _sha_file(case_dir / "fields.npz")
+    case_payload = {}
+    try:
+        case_payload = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        case_payload = {}
+    cache_record = {
         "cache_schema": CACHE_SCHEMA, "score_id": SCORE_ID, "design_hash": design_hash,
         "box": box_name, "n_frequencies": int(installed_frequencies().size),
         "grid_id": installed_grid_id(),
-        "mesh_sha256": hashlib.sha256((case_dir / "mesh.msh").read_bytes()).hexdigest(),
+        "mesh_sha256": mesh_sha,
+        "fields_sha256": fields_sha,
         "model": model,
+        "pose_offset_mm": _pose_key(pose_offset_mm),
+        "physical_identity": physical_identity,
+        "physical_inputs": physical_inputs,
         "score_frequencies": int(len(score.freqs_hz)),
         "seconds": terms.get("speaker_solve_seconds"),
         "dofs": terms.get("speaker_solve_dofs"),
         "l_spk": l_spk, "terms": dict(score.terms),
-    }, indent=1, default=str).encode())
+    }
+    if isinstance(case_payload.get("producer_manifest"), dict):
+        cache_record["producer_manifest_sha256"] = _canonical_digest(case_payload["producer_manifest"])
+    if binding is not None:
+        cache_record["verified_cache"] = binding
+    _write_atomic(case_dir / "score.json", json.dumps(cache_record, indent=1,
+                                                      default=str).encode())
     return value, terms

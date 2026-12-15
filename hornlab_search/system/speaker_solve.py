@@ -51,11 +51,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
+import shutil
+import tempfile
 import time
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import TYPE_CHECKING, Callable
+from typing import TYPE_CHECKING, Callable, Mapping
 
 import numpy as np
 
@@ -100,6 +103,103 @@ BOXES["12in_narrow"] = dict(BOXES["12in"], width_m=0.372)
 BOXES["10in_narrow"] = dict(BOXES["10in"], width_m=0.345)
 
 _DESIGN_HASH_RE = re.compile(r"^[0-9a-f]{12}$")
+
+#: Pose offset ``(dx, dy, dz)`` in mm, **additive to the nominal flush placement**.
+#:
+#: The nominal placement is the historical one: mouth plane at ``z = 0``, rim ``GAP_M`` above the
+#: cabinet top, horn centred on ``x = 0``.  This is exactly the offset convention of the stored
+#: library cases (``library_leaders.py:705-706``: ``shift = nominal + (dx, dy, 0)``); the third
+#: value adds the forward/backward channel that convention never had.  Units are mm because the
+#: producers are mm (``system/assembly_pose.py``, ``system/placement/preview.py``); the conversion
+#: to metres happens exactly once, in :func:`build_installed`.
+POSE_OFFSET_KEYS: tuple[str, str, str] = ("dx_mm", "dy_mm", "dz_mm")
+
+#: A hard plausibility cap.  Beyond this an offset is a unit error, not a placement.
+POSE_OFFSET_MAX_MM = 5000.0
+
+#: Which observation frame a build used.  ``frozen_nominal`` keeps the acoustic origin where the
+#: flush control put it, so two poses are compared at one fixed seat; ``follows_horn`` would move
+#: the origin with the horn and is never selected implicitly.
+FRAME_ORIGIN_FROZEN = "frozen_nominal"
+
+
+def normalise_pose_offset(value) -> tuple[float, float, float]:
+    """``(dx, dy, dz)`` in mm from a 2- or 3-value offset, refusing everything else.
+
+    A 2-value offset is the historical stored ``pose_offset_mm`` and means ``(dx, dy, 0)``.  A
+    mapping may use :data:`POSE_OFFSET_KEYS`.  ``None`` means the nominal flush placement.  Nothing
+    is guessed: wrong lengths, non-finite values and metre-sized numbers are refused.
+    """
+    if value is None:
+        return (0.0, 0.0, 0.0)
+    if isinstance(value, Mapping):
+        values = tuple(value.get(key) for key in POSE_OFFSET_KEYS)
+        if any(v is None for v in values):
+            raise DesignResolutionError(f"pose offset mapping lacks {list(POSE_OFFSET_KEYS)}")
+        raw: tuple = values
+    else:
+        try:
+            raw = tuple(value)
+        except TypeError:
+            raise DesignResolutionError(
+                f"pose offset must be a 2/3-value sequence or a mapping, got {value!r}") from None
+        if len(raw) == 2:
+            raw = (raw[0], raw[1], 0.0)
+        if len(raw) != 3:
+            raise DesignResolutionError(
+                f"pose offset needs 2 or 3 values (dx, dy[, dz]) in mm, got {value!r}")
+    try:
+        offset = tuple(float(v) for v in raw)
+    except (TypeError, ValueError):
+        raise DesignResolutionError(f"pose offset is not numeric: {value!r}") from None
+    if not all(math.isfinite(v) for v in offset):
+        raise DesignResolutionError(f"pose offset must be finite, got {offset!r}")
+    if any(abs(v) > POSE_OFFSET_MAX_MM for v in offset):
+        raise DesignResolutionError(
+            f"pose offset {offset!r} mm exceeds {POSE_OFFSET_MAX_MM:g} mm; values look like metres")
+    return offset  # type: ignore[return-value]
+
+
+def pose_offset_from_assembly(pose, horn_points, box: str) -> tuple[float, float, float]:
+    """Express an absolute :mod:`assembly_pose` placement as this module's additive offset.
+
+    ``system/assembly_pose.py`` translates the **raw** horn mesh by ``(dx, dy, dz)`` mm and leaves
+    the z origin at the mesh's own frame; :func:`build_installed` translates the same raw mesh so
+    that the mouth plane lands at ``z = 0`` and the rim ``GAP_M`` above the cabinet top.  The two
+    frames therefore differ by exactly the nominal shift, which is recovered here from the rebuilt
+    horn points, never from a constant.  The result is a delta with the same physical meaning as a
+    stored ``pose_offset_mm``.
+    """
+    if box not in BOXES:
+        raise ValueError(f"box must be one of {sorted(BOXES)}, got {box!r}")
+    record = pose.to_dict() if hasattr(pose, "to_dict") else dict(pose)
+    if record.get("kind") not in (None, "horn_cabinet_pose_v1"):
+        raise DesignResolutionError(
+            f"pose record kind is {record.get('kind')!r}, not 'horn_cabinet_pose_v1'")
+    if record.get("legal") is not True:
+        raise DesignResolutionError(
+            "pose is not legal; a refused placement is never built. "
+            f"clearance status {record.get('clearance', {}).get('status') if isinstance(record.get('clearance'), Mapping) else None!r}")
+    clearance = record.get("clearance")
+    if not isinstance(clearance, Mapping) or clearance.get("status") != "PASS":
+        raise DesignResolutionError(
+            "pose carries no PASS clearance evidence; refusing to build an unproven placement")
+    absolute = normalise_pose_offset(record.get("translation_mm"))
+    points = np.asarray(horn_points, float)
+    if points.ndim != 2 or points.shape[1] != 3 or points.shape[0] == 0:
+        raise ValueError(f"horn points must be (n, 3) in metres, got {points.shape}")
+    z_max_mm = float(points[:, 2].max()) * 1e3
+    nominal_y_mm = (BOXES[box]["height_m"] / 2.0 + GAP_M) * 1e3 - float(points[:, 1].min()) * 1e3
+    delta = (absolute[0], absolute[1] - nominal_y_mm, absolute[2] + z_max_mm)
+    return normalise_pose_offset(delta)
+
+
+def nominal_translation_m(horn_points, box: str) -> tuple[float, float, float]:
+    """The historical flush translation in metres: mouth at ``z = 0``, rim ``GAP_M`` above the top."""
+    points = np.asarray(horn_points, float)
+    top = BOXES[box]["height_m"] / 2.0
+    return (0.0, top + GAP_M - float(points[:, 1].min()), -float(points[:, 2].max()))
+
 
 
 class DesignResolutionError(RuntimeError):
@@ -154,6 +254,30 @@ def grid_id(freqs_hz) -> str:
 def installed_grid_id() -> str:
     """The id of the current search-grade installed grid."""
     return grid_id(installed_frequencies())
+
+
+#: Named installed simulation grids.  Nothing is inferred from a stored record:
+#:
+#: * ``"search"`` -- the frozen 28-point search grid (:func:`installed_frequencies`,
+#:   ``g28_5dd2b042``); the default of every search and cache path, never changed here;
+#: * ``"full"`` -- the 51-point grid of the stored campaign/reference cases
+#:   (:func:`frequencies`, ``g51_a7aba877``); reference work requests it explicitly.
+INSTALLED_GRID_NAMES: tuple[str, ...] = ("search", "full")
+
+
+def installed_grid_frequencies(name: str = "search") -> np.ndarray:
+    """The frequency vector of a **named** installed grid; an unknown name is refused."""
+    grids = {"search": installed_frequencies, "full": frequencies}
+    key = str(name)
+    if key not in grids:
+        raise ValueError(
+            f"unknown installed frequency grid {name!r}; named grids: {list(INSTALLED_GRID_NAMES)}")
+    return grids[key]()
+
+
+def installed_grid_id_for(name: str = "search") -> str:
+    """The derived grid id of a named installed grid."""
+    return grid_id(installed_grid_frequencies(name))
 
 
 # --------------------------------------------------------------------------- favourites / mesh io
@@ -594,7 +718,8 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
                     half: bool = True, horn_epw: float | None = None, f_max_hz: float = F_MAX_HZ,
                     cabinet_path: str | Path | None = None, library: str | Path | None = None,
                     reference_mesh: str | Path | None = None, expected_hash: str | None = None,
-                    label: str | None = None) -> BuiltCase:
+                    label: str | None = None, pose=None,
+                    pose_offset_mm=None) -> BuiltCase:
     """Build any design's installed model (half by default) into ``out_dir``.
 
     The caller supplies a ``Design`` and its resolved ``Config`` (S3 has both in memory).  The
@@ -602,6 +727,25 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
     4 kHz with ``quadrants="1"``; the cabinet is the EPW 6 library cabinet.  ``half=True``
     produces the left-right half model; ``half=False`` is the stored full-model path, kept for
     hash parity checks.
+
+    Placement
+    ---------
+    Two ways to move the horn off the nominal flush position, and no third:
+
+    * ``pose`` -- a verified :class:`hornlab_search.system.assembly_pose.AssemblyPose` (or its
+      ``to_dict()``).  It must be legal and carry ``clearance.status == "PASS"``; the absolute
+      translation is converted with :func:`pose_offset_from_assembly`, so a placement the preview
+      refused can never be built by passing it here.
+    * ``pose_offset_mm`` -- a raw ``(dx, dy[, dz])`` mm delta from the nominal placement, for
+      research fixtures and the historical library cases.  It carries **no** clearance evidence
+      and the case record says so; a scoring consumer must refuse such a case for a placement
+      claim.
+
+    ``half=True`` refuses a lateral (``dx != 0``) offset: the half model is mirror-symmetric about
+    ``x = 0`` and a lateral move breaks that mirror.  Vertical and depth offsets keep it exactly.
+    ``frame_origin_m`` stays at the **nominal** position for both control and variant
+    (:data:`FRAME_ORIGIN_FROZEN`), so two poses are compared at one fixed seat instead of being
+    re-aimed silently.
     """
     if box not in BOXES:
         raise ValueError(f"box must be one of {sorted(BOXES)}, got {box!r}")
@@ -616,7 +760,32 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
     cabinet = Path(cabinet_path) if cabinet_path is not None else cabinet_mesh(box, library=lib)
     cp, ct, cg = read_mesh(cabinet)
     cabinet_sha = hashlib.sha256(cabinet.read_bytes()).hexdigest()
-    top = BOXES[box]["height_m"] / 2.0
+
+    # ---- placement -----------------------------------------------------------
+    # The horn mesh is rebuilt before the translation is chosen, in both models, because the
+    # nominal translation and the assembly->offset conversion are functions of the rebuilt points.
+    verified_pose: dict | None = None
+    if pose is not None and pose_offset_mm is not None:
+        raise DesignResolutionError(
+            "pass either a verified pose or a raw pose_offset_mm, not both; "
+            "the two carry different evidence")
+    if pose is not None:
+        verified_pose = pose.to_dict() if hasattr(pose, "to_dict") else dict(pose)
+        offset = pose_offset_from_assembly(
+            verified_pose,
+            _pose_points(design, cfg, out, epw, f_max_hz, reference_mesh=reference_mesh), box)
+        pose_source = "verified_pose"
+    elif pose_offset_mm is not None:
+        offset = normalise_pose_offset(pose_offset_mm)
+        pose_source = "manual_offset"
+    else:
+        offset = (0.0, 0.0, 0.0)
+        pose_source = "nominal"
+    if half and offset[0] != 0.0:
+        raise DesignResolutionError(
+            f"pose offset dx = {offset[0]:g} mm breaks the x = 0 mirror the half model relies on; "
+            "build the full model (half=False) or keep the horn on the centre plane")
+    offset_m = tuple(value / 1e3 for value in offset)
 
     if half:
         built = _build_horn_quarter(design, cfg, out, epw, f_max_hz)
@@ -628,36 +797,64 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
         hp, ht, hg = mirror_y(qp, qt, qg)
         chp, cht, chg = halve(cp, ct, cg)
         cabinet_audit = half_surface_audit(chp, cht, full_area_m2=float(triangle_area(cp, ct).sum()))
-        shift = [0.0, top + GAP_M - float(hp[:, 1].min()), -float(hp[:, 2].max())]
+        nominal = nominal_translation_m(hp, box)
+        shift = [nominal[i] + offset_m[i] for i in range(3)]
         info = merge_half(hp, ht, hg, chp, cht, chg, shift, out / "mesh.msh")
         info["cabinet_audit"] = cabinet_audit
-        record = {"schema": SCHEMA, "horn": label, "design_hash": computed_hash, "title": label or computed_hash,
-                  "box": box, "box_parameters": BOXES[box], "horn_translation_m": shift,
-                  "frame_origin_m": [0.0, shift[1], 0.0], "cone_center_m": [0.0, BOXES[box]["driver_y_m"], 0.0],
-                  "port_center_m": [0.0, BOXES[box]["port_y_m"], 0.0], "mesh": info,
-                  "f_max_hz": float(f_max_hz), "elements_per_wavelength": epw,
-                  "cabinet_mesh_path": str(cabinet), "cabinet_mesh_sha256": cabinet_sha,
-                  "cabinet_epw": EPW, "cabinet_snap_m": HALF_CABINET_SNAP_M,
-                  "half": True, "quadrants": HALF_QUADRANTS, "symmetry_plane": HALF_SYMMETRY_PLANE,
-                  "status": "built"}
         quadrants, symmetry, is_half = HALF_QUADRANTS, HALF_SYMMETRY_PLANE, True
     else:
         horn = _horn_full_from_design(design, cfg, out, epw, f_max_hz, reference_mesh=reference_mesh)
-        shift = [0.0, top + GAP_M - float(read_mesh(horn)[0][:, 1].min()), -float(read_mesh(horn)[0][:, 2].max())]
+        nominal = nominal_translation_m(read_mesh(horn)[0], box)
+        shift = [nominal[i] + offset_m[i] for i in range(3)]
         info = merge(horn, cabinet, shift, out / "mesh.msh")
-        record = {"schema": SCHEMA, "horn": label, "design_hash": computed_hash, "title": label or computed_hash,
-                  "box": box, "box_parameters": BOXES[box], "horn_translation_m": shift,
-                  "frame_origin_m": [0.0, shift[1], 0.0], "cone_center_m": [0.0, BOXES[box]["driver_y_m"], 0.0],
-                  "port_center_m": [0.0, BOXES[box]["port_y_m"], 0.0], "mesh": info,
-                  "f_max_hz": float(f_max_hz), "elements_per_wavelength": epw,
-                  "cabinet_mesh_path": str(cabinet), "cabinet_mesh_sha256": cabinet_sha,
-                  "half": False, "quadrants": "1234", "symmetry_plane": None, "status": "built"}
         quadrants, symmetry, is_half = "1234", None, False
+
+    record = {"schema": SCHEMA, "horn": label, "design_hash": computed_hash,
+              "title": label or computed_hash, "box": box, "box_parameters": BOXES[box],
+              "horn_translation_m": [float(v) for v in shift],
+              "horn_translation_nominal_m": [float(v) for v in nominal],
+              "pose_offset_mm": [float(v) for v in offset], "pose_source": pose_source,
+              "frame_origin_m": [0.0, float(nominal[1]), 0.0],
+              "frame_origin_policy": FRAME_ORIGIN_FROZEN,
+              "cone_center_m": [0.0, BOXES[box]["driver_y_m"], 0.0],
+              "port_center_m": [0.0, BOXES[box]["port_y_m"], 0.0], "mesh": info,
+              "f_max_hz": float(f_max_hz), "elements_per_wavelength": epw,
+              "cabinet_mesh_path": str(cabinet), "cabinet_mesh_sha256": cabinet_sha,
+              "cabinet_epw": EPW, "cabinet_snap_m": HALF_CABINET_SNAP_M,
+              "half": is_half, "quadrants": quadrants, "symmetry_plane": symmetry,
+              "status": "built"}
+    if verified_pose is not None:
+        record["pose"] = verified_pose
+        record["pose_geometry_id"] = verified_pose.get("geometry_id")
+        policy = (verified_pose.get("detail") or {}).get("placement_policy")
+        if isinstance(policy, Mapping):
+            record["placement_policy_id"] = policy.get("id")
+            record["placement_policy_digest"] = policy.get("digest")
+        clearance = verified_pose.get("clearance")
+        record["pose_clearance_status"] = clearance.get("status") if isinstance(clearance, Mapping) else None
+    if info.get("cabinet_audit") is not None:
+        record["cabinet_audit"] = info["cabinet_audit"]
 
     (out / "case.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
     return BuiltCase(case_dir=out, mesh_path=out / "mesh.msh", info=info, record=record,
                      half=is_half, quadrants=quadrants, symmetry_plane=symmetry,
-                     frame_origin_m=(0.0, float(shift[1]), 0.0))
+                     frame_origin_m=(0.0, float(nominal[1]), 0.0))
+
+
+def _pose_points(design: "Design", cfg: "Config", out: Path, epw: float, f_max_hz: float,
+                 *, reference_mesh: str | Path | None):
+    """The rebuilt **full** horn points in metres, for the assembly-frame conversion.
+
+    A verified pose was resolved against a full horn, so the conversion must use that same surface
+    even when the build itself is the half model.  The probe directory is discarded; only its
+    points are used.
+    """
+    probe = Path(tempfile.mkdtemp(prefix="pose_probe_", dir=str(out.parent)))
+    try:
+        horn = _horn_full_from_design(design, cfg, probe, epw, f_max_hz, reference_mesh=reference_mesh)
+        return read_mesh(horn)[0]
+    finally:
+        shutil.rmtree(probe, ignore_errors=True)
 
 
 # --------------------------------------------------------------------------- solve
@@ -796,6 +993,9 @@ class ResolvedCase:
     case_json: Path | None = None
     label: str | None = None
     cabinet_mesh: Path | None = None
+    pose_offset_mm: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    pose_source: str = "nominal"
+    declared_half: bool | None = None
 
 
 def _run_basename(run_dir: str | Path) -> str:
@@ -815,23 +1015,38 @@ def _scan_runs(runs_root: str | Path, design_hash: str) -> tuple[str, ...]:
 
 
 def _resolve_run_design(runs_root: Path, run_name: str, design_hash: str, *, case_json: Path | None = None,
-                        label: str | None = None, cabinet_mesh: Path | None = None) -> ResolvedCase:
+                        label: str | None = None, cabinet_mesh: Path | None = None,
+                        pose_offset_mm: tuple[float, float, float] = (0.0, 0.0, 0.0),
+                        pose_source: str = "nominal",
+                        declared_half: bool | None = None,
+                        allow_nested: bool = False) -> ResolvedCase:
     from ..config import load_config
     from ..system.horn_full_domain import discover_asset
     if not _DESIGN_HASH_RE.match(str(design_hash)):
         raise DesignResolutionError(f"design_hash must be 12 lowercase hex characters, got {design_hash!r}")
     run = str(run_name)
-    if not run or run in (".", "..") or "/" in run or "\\" in run:
+    if allow_nested:
+        # Opt-in, and the same rule the installed library already uses for the 7432/dd78 cases
+        # (``library_leaders.resolve_design(allow_nested=True)``): only a plain relative POSIX path
+        # whose every part is a literal name.  Traversal, absolute paths, drive letters and globs
+        # are refused before any file is touched.
+        parts = run.split("/")
+        if any(not p or p in (".", "..") or any(c in p for c in "\\:*?[]") for p in parts):
+            raise DesignResolutionError(
+                f"run_name must be a literal path relative to the runs root, got {run_name!r}")
+    elif not run or run in (".", "..") or "/" in run or "\\" in run:
         raise DesignResolutionError(f"run_name must be one exact run-directory basename, got {run_name!r}")
     asset = discover_asset(runs_root, run, str(design_hash))   # verifies the recipe against its hash
     cfg = load_config(asset.config_path)
     return ResolvedCase(design=asset.design, cfg=cfg, box="", design_hash=str(design_hash),
                         run_name=run, run_dir=asset.run_dir, design_dir=asset.design_dir,
                         stored_mesh=asset.mesh_path, case_json=case_json, label=label,
-                        cabinet_mesh=cabinet_mesh)
+                        cabinet_mesh=cabinet_mesh, pose_offset_mm=pose_offset_mm,
+                        pose_source=pose_source, declared_half=declared_half)
 
 
-def resolve_case(source, box: str | None = None, *, runs_root: str | Path | None = None) -> ResolvedCase:
+def resolve_case(source, box: str | None = None, *, runs_root: str | Path | None = None,
+                 allow_nested: bool = False) -> ResolvedCase:
     """Resolve any saved design to a :class:`ResolvedCase` for :func:`build_installed`.
 
     Accepted forms, all explicit (no plausible guessing):
@@ -848,7 +1063,8 @@ def resolve_case(source, box: str | None = None, *, runs_root: str | Path | None
         if len(source) != 2:
             raise DesignResolutionError(f"expected (run_dir, design_hash), got {source!r}")
         run_dir, design_hash = source
-        resolved = _resolve_run_design(root, _run_basename(run_dir), str(design_hash))
+        resolved = _resolve_run_design(root, _run_basename(run_dir), str(design_hash),
+                                       allow_nested=allow_nested)
     elif isinstance(source, (str, Path)) and Path(source).exists():
         path = Path(source)
         if path.is_dir():
@@ -861,16 +1077,20 @@ def resolve_case(source, box: str | None = None, *, runs_root: str | Path | None
         if not isinstance(record, dict):
             raise DesignResolutionError(f"{path} is not a JSON object")
         pose = record.get("pose_offset_mm")
+        pose_offset: tuple[float, float, float] = (0.0, 0.0, 0.0)
+        pose_source = "nominal"
         if pose is not None:
             try:
-                pose_values = tuple(float(v) for v in pose)
-            except (TypeError, ValueError):
-                raise DesignResolutionError(f"{path} has a malformed pose_offset_mm {pose!r}") from None
-            if pose_values != (0.0, 0.0):
+                pose_offset = normalise_pose_offset(pose)
+            except DesignResolutionError as exc:
+                raise DesignResolutionError(f"{path}: {exc}") from None
+            pose_source = str(record.get("pose_source") or "manual_offset")
+            # A stored posed case is only reproducible if its own record says which model it used;
+            # the half model cannot hold a lateral offset.
+            if record.get("half") and pose_offset[0] != 0.0:
                 raise DesignResolutionError(
-                    f"{path} records pose_offset_mm {pose_values}; build_installed only builds the "
-                    "centred (0, 0) pose. The left-right half model requires the horn on the x = 0 "
-                    "plane; a posed case needs the full model or its own declared symmetry.")
+                    f"{path} records a half model with pose_offset_mm {pose_offset}; the half model "
+                    "is mirror-symmetric about x = 0, so a lateral offset cannot be reproduced")
         design_hash = str(record.get("design_hash") or "")
         case_box = str(record.get("box") or "")
         if box is None:
@@ -896,15 +1116,19 @@ def resolve_case(source, box: str | None = None, *, runs_root: str | Path | None
         cabinet = record.get("cabinet_mesh_path")
         cabinet_path = Path(cabinet) if isinstance(cabinet, str) and Path(cabinet).is_file() else None
         resolved = _resolve_run_design(root, str(run_name), design_hash, case_json=path,
+                                       allow_nested=allow_nested,
                                        label=str(record.get("horn") or "") or None,
-                                       cabinet_mesh=cabinet_path)
+                                       cabinet_mesh=cabinet_path, pose_offset_mm=pose_offset,
+                                       pose_source=pose_source,
+                                       declared_half=record.get("half"))
     elif isinstance(source, str) and source in favorites():
         fav = favorites()[source]
         design_hash = str(fav["design_hash"])
         run_dir = fav.get("runs", {}).get("screen", {}).get("run_dir")
         if not run_dir:
             raise DesignResolutionError(f"favourite {source} has no screen run_dir")
-        resolved = _resolve_run_design(root, _run_basename(run_dir), design_hash, label=source)
+        resolved = _resolve_run_design(root, _run_basename(run_dir), design_hash, label=source,
+                                       allow_nested=allow_nested)
     elif isinstance(source, str) and _DESIGN_HASH_RE.match(source):
         candidates = _scan_runs(root, source)
         if not candidates:
@@ -912,7 +1136,7 @@ def resolve_case(source, box: str | None = None, *, runs_root: str | Path | None
         if len(candidates) > 1:
             raise AmbiguousDesignError(
                 f"design hash {source} is ambiguous: {list(candidates)}; pass (run_dir, design_hash)")
-        resolved = _resolve_run_design(root, candidates[0], source)
+        resolved = _resolve_run_design(root, candidates[0], source, allow_nested=allow_nested)
     else:
         raise DesignResolutionError(
             f"cannot resolve {source!r}: expected a FAVORITES id, (run_dir, design_hash), a case.json, "

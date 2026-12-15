@@ -1,0 +1,193 @@
+# DECISIONS (engineering lane)
+
+Append-only decision record of the engineering/integration lead. Each entry: id, date, request
+reference, disposition, rationale, owner of the work, evidence, next action. A later entry may
+supersede an earlier one by id; nothing here grants acoustic, hardware, fabrication or spend
+authority beyond what the owner already gave.
+
+---
+
+## D-ENG-01 — Driver catalog extension root accepted (answer to `REQUESTS/components_2026-12-14_initial.md` R1)
+
+**Date:** 2026-12-14 · **State:** ACCEPTED · **Owner:** Components (package) / Engineering (integration)
+
+New compression-driver records live in `drivers/catalog_extensions/` and are read by the **same**
+production schema (`hornfab_driver_catalog_v1`), the same `hornlab_search.driver.catalog.load_driver`
+parser and the same `validate_driver_spec` validator as `drivers/catalog/`. Conditions:
+
+1. **Cross-root duplicate refusal.** Any variant appearing in both roots is a hard error wherever the
+   two roots are combined. The component registry must refuse it explicitly, not resolve by load
+   order. (`load_catalog` already refuses duplicates inside one root; the combined reader is the
+   component package's job and is tested by it.)
+2. **Physical identity vs economics.** `drivers/market/` carries prices/availability under its own
+   schema (`hornfab_component_economics_v1`). No price, supplier or stock field may enter a physical
+   identity, a mesh hash, a field digest or a score. Economics is a selection filter only.
+3. **One runtime interface.** Engineering consumes one registry/selection entry point from
+   `hornlab_search/components/`; system/GUI code must not learn a second driver database or a second
+   parser. `tests/test_driver_catalog.py` and the 18-anchor production snapshot stay untouched.
+4. **Promotion is deliberate.** Moving a record into `drivers/catalog/` edits
+   `tests/test_driver_catalog.py:EXPECTED_VARIANTS` and is a parent decision with its own evidence.
+   Default answer here: **not requested, not done.**
+5. **Evidence.** Extension records carry published/repo-reported evidence grades only until a solve
+   or a measurement exists; no record may claim `new_solve` without the receipt.
+
+**Verified at decision time:** `load_catalog(Path('drivers/catalog'))` → 18 variants;
+`load_catalog(Path('drivers/catalog_extensions'))` → 6 variants (CDX1-1010-8, CDX1-1425-8,
+D2200Ph-8, D290Py-B-8, DE10-8, DE160-8); intersection empty. Both roots parse under production code
+from the canonical checkout.
+
+**Next action:** Components delivers `hornlab_search/components/` (registry + economics + enclosure +
+selection) and its tests; Engineering wires it into system/discovery/GUI and owns the INDEX/CODE_MAP
+lines.
+
+---
+
+## D-ENG-02 — Compact bands and the 80 Hz handoff (answer to `REQUESTS/components_2026-12-14_initial.md` R2)
+
+**Date:** 2026-12-14 · **State:** ACCEPTED AS EXPLORATORY · **Owner:** Components (study) / Acoustics (interpretation)
+
+1. The working **net internal volume** bands 8 in: 7–16 L, 10 in: 12–25 L, 12 in: 18–35 L are accepted
+   as *exploratory* search ranges, not product commitments and not a size policy. Net volume must be
+   reported with the displacement basis actually used (driver, bracing, port, horn intrusion); an
+   unresolved displacement is reported unresolved, never silently assumed.
+2. The system is a **two-way main with an external subwoofer**. The handoff near 80 Hz is an
+   **acoustic** transition: the main's high-pass and the sub's low-pass are judged on the summed
+   complex response at the listening positions, under the installed evidence level actually held.
+   An electrical high-pass at 80 Hz alone is **not** evidence of a correct acoustic handoff, and no
+   component study may present it as one.
+3. `tools/bassbox.py` defaults are inspected but not reused blindly; a compact helper with its own
+   explicit band must state where it differs and why.
+4. LF enclosure estimates stay a separate evidence class from installed BEM fields and from
+   calibrated physical prediction. No J, Home F, `L_spk` or enclosure estimate may be ranked against
+   each other.
+
+**Next action:** Components publishes the trade study with the net-volume basis and the reported
+difference from `bassbox` defaults; Acoustics owns the acoustic handoff interpretation.
+
+---
+
+## D-ENG-03 — R1 accepted as the next GPU experiment; identity first
+
+**Date:** 2026-12-14 · **State:** ACCEPTED, CONDITIONAL · **Owner:** Engineering (execution) / Claude (prediction comparison)
+
+Accept `REQUESTS/ACOUSTICS_2026-12-14T2045_R1-R3_placement_stageA.md` R1 exactly as written: one
+posed full-model solve of the stored 7432/12-inch control at `pose_offset_mm=(0.0,-103.0,+80.0)` on
+the named 51-point grid `g51_a7aba877`, frozen frame origin `(0,508.184,0)` mm, horn EPW 8, cabinet
+EPW 6. Conditions:
+
+- The stored control must still verify its mesh sha `b00ad0d549ba538c` before the pose is built; if
+  it does not, the experiment stops and the deviation is published.
+- The pose build must reproduce the request's landmark numbers (throat z −131.13 mm, mouth front
+  +80.00 mm, axis y 405.18 mm) and pass the request's clearance and cone-zone checks before any GPU
+  time is spent.
+- Execution happens once, from a frozen runtime that contains the pose/identity code, on a free GPU,
+  under `HORNLAB_GPU_LOCK=refuse`. No second control solve is spent if the stored control verifies.
+- Claude's frozen prediction is compared by Claude. Engineering returns `case.json`, `fields.npz`,
+  mesh sha and the physical identity digest only.
+
+**Next action:** CPU dry build + checks, then queue behind the live Queue 2 lock.
+
+---
+
+## D-ENG-04 — R3 software items are engineering work; no new gate
+
+**Date:** 2026-12-14 · **State:** ACCEPTED · **Owner:** Engineering
+
+- R3.1: score the four out-of-cohort cases
+  (`system_runs/home_next_2026-12-09_epw8/cases/{HOME-A,HOME-B}__{10in,12in}`) with the existing
+  reconcile/guarded rules. They share the control's 51-point `freqs_hz` vector exactly, so the
+  comparison is numerically matched; the receipt must say how the invocation was reconstructed.
+- R3.2: `installed_support_gate_v1` is wired into `alignment_study.sys18_with_gate` on the actual
+  filtered complex sum. A `PASS` from the old detector without adequate support reads
+  `INSUFFICIENT_SUPPORT`; a detected `FAIL` stays `FAIL`. No threshold, band or detector changes.
+
+**Next action:** publish raw verdicts to `docs/evidence/installed_integration_2026-12-14/` and to
+Claude's request file; Claude re-runs its section 3.1.
+
+---
+
+## D-ENG-05 — No competing runtime, no competing queue
+
+**Date:** 2026-12-14 · **State:** BINDING for this lane
+
+A new frozen runtime copy (`hornlab-runtime-rev6e`) may be created from a committed HEAD for
+measurement only, with the same junction layout as `rev6d`; it is not a development environment.
+Queue 2 keeps `rev6d`. Engineering never kills, pauses or renames another lane's job, never deletes
+`runs/.gpu.lock`, and runs at most one GPU solve machine-wide. A busy GPU does not block CPU
+integration.
+
+---
+
+## D-ENG-06 — Support gate v2: a covered no-dip may pass (answer to `ACOUSTICS_2026-12-14T2140_support_gate_never_passes.md`)
+
+**Date:** 2026-12-14 · **State:** ACCEPTED, SUPERSEDES the v1 PASS rule · **Owner:** Engineering
+
+The acoustics finding is correct: every installed detector reports ``proves_absence`` false, so the
+v1 rule made a supported PASS unreachable and every verdict became FAIL or INSUFFICIENT_SUPPORT.
+The readiness plan asks to "disallow unsupported PASS", not to require a detector self-declaration.
+
+`support_gate.GATE_ID` is now `installed_support_gate_v2`. A detector PASS is reported as PASS only
+when every required direction carries at least 3 finite, distinct in-band samples (the existing
+counts); the PASS carries an explicit coverage-qualified claim, the detector's own
+``proves_absence`` is recorded verbatim and never upgraded, a detected FAIL is always preserved, and
+`policy="v1"` reproduces the old rule for old reports. `alignment_study.sys18_with_gate` keeps the
+detector's exact band and direction map on the filtered complex sum.
+
+Not adopted: folding the 9-corner delay ±0.05 ms / gain ±0.5 dB tolerance into the gate. That is a
+stability sensitivity of a chosen setting, not a coverage property; it belongs in the comparison
+report as a reported sensitivity and veto axis.
+
+**Evidence:** `tests/system/test_support_gate.py`, `tests/system/test_alignment_study.py`,
+`docs/evidence/installed_integration_2026-12-14/` (raw verdicts to be appended after Claude's
+section 3.1 re-run).
+
+---
+
+## D-ENG-07 — Components handoff accepted; no promotion; PRV air-load caveat kept
+
+**Date:** 2026-12-14 · **State:** ACCEPTED · **Owner:** Components (package) / Engineering (integration)
+
+`hornlab_search/components/`, `tests/components/` (53 passed under engineering's lane),
+`drivers/catalog_extensions/` (6) and `drivers/market/` are integrated as a read-only selection and
+reporting surface. Never imported by search/solver/scoring/campaign/installed-session paths;
+`studies/*.json` never enters a score or archive. The production catalog stays exactly 18 anchors;
+no extension record is promoted (promotion remains a deliberate `EXPECTED_VARIANTS` edit with its
+own evidence). The two documentation lines are present in `docs/INDEX.md` and `docs/CODE_MAP.md`
+(verified, not duplicated).
+
+PRV 10W650A publishes a one-sided air-load convention while the frozen C7 mass model subtracts a
+two-sided load. Decision: keep the published `Mmd` and the declared caveat (option a). A per-record
+air-load basis would be a C8 schema revision with its own tests, not a quiet change to a frozen
+model.
+
+---
+
+## D-ENG-08 — Pre-manifest v2 fields are never served automatically; no installed cohort is affected
+
+**Date:** 2026-12-14 · **State:** BINDING · **Owner:** Engineering
+
+`speaker_terms_for` no longer serves a pre-manifest v2 case, whatever the requested configuration:
+the request cannot prove which driver exit produced the stored bytes (audit FAIL 2, both
+directions). A v2 miss re-solves into the request's v3 identity and records
+`speaker_legacy_v2_refused`; the historical bytes stay readable and are imported explicitly through
+`installed_session.historical_field_record`. A verified physical field without a derived score is
+reused as `field_hit` / `verified_field_reuse` with zero solver calls; `_solve_and_store` refuses to
+rebuild or re-solve a directory that already verifies as a physical field.
+
+Exposure (read-only inventory, `docs/evidence/identity_exposure_2026-12-14/`): 66 `system_runs` and
+72 cache fields all agree with their own declared grid; every run that produced or consumed the
+installed v2 cache is configured on the legacy 18/2 exit; no installed run used an alternate exit;
+the October collision rows are standalone horn caches, not installed cases. Minimal recomputation
+list: empty. No cohort invalidated, no historical solve repeated.
+
+---
+
+## D-ENG-09 — GPU order after Queue 2
+
+**Date:** 2026-12-14 · **State:** BINDING for this lane · **Owner:** Engineering (execution) / Claude (interpretation)
+
+Queue 2 (live, rev6d) → **R1** posed 7432 solve (≈8 min, full grid) → **R5** source 2×2 (2 × ≈100 s,
+needs the driver-exit fix in the executing runtime) → **R2** Stage A (≤15 min, its own gate) →
+**R6** compact 10-inch box solve (≈8 min, after R1's verdict). One solve machine-wide, from a frozen
+runtime built at this commit, `HORNLAB_GPU_LOCK=refuse`. R4 (half-span geometry route) is software
+work deferred until R1 shows shadowing.

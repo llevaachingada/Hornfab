@@ -1,5 +1,46 @@
 # CONTINUITY
 
+## 2026-12-14 23:05 ET (Engineering repair) - installed identity: audited defects closed, gate v2, exposure measured
+
+- **Scope.** Independent audits of the installed-system slice (HEAD `f0e4ab1c` plus working tree)
+  found two must-fix defects and four API risks. Both defects are fixed with regressions; the
+  support gate is now `installed_support_gate_v2`; a bounded read-only inventory shows no stored
+  installed case is affected. CPU only: no solve, no GPU, no queue change, no cache rewrite.
+- **Grid integrity.** `_solve_and_store` refuses any solver response whose frequency vector is not
+  exactly the requested manifest grid (length, finiteness, ordering, exact sampling within 1e-6 Hz)
+  and whose pressure/balloon arrays, angle count or balloon count disagree with it, before a byte is
+  written. `_cache_is_current` re-verifies the stored vector and shapes at the read boundary;
+  `_case_matches_physical` requires the exact requested count (the 51/34 legacy exemption is
+  removed). The two incompatible test fixtures were rebuilt on the requested grid; the guard was
+  not weakened. Evidence: `docs/evidence/identity_audit_2026-12-14/`.
+- **Legacy v2 ambiguity.** `speaker_terms_for` never serves a pre-manifest v2 case automatically in
+  either direction; a legacy-compatible miss re-solves into the request's v3 identity and records
+  `speaker_legacy_v2_refused`. Historical bytes stay readable through
+  `installed_session.historical_field_record`. A verified field without a derived score is reused
+  as `field_hit`/`verified_field_reuse` with zero solver calls; `_solve_and_store` refuses to
+  overwrite a verified field case.
+- **Support gate v2.** A detector PASS is reported as PASS only when every required direction
+  carries enough finite, distinct in-band samples; the PASS says it is a coverage-qualified reading,
+  the detector's own `proves_absence` is recorded and never upgraded, a detected FAIL is preserved,
+  and v1 stays addressable for old reports. Answers the acoustics finding of 21:40.
+- **Exposure.** `docs/evidence/identity_exposure_2026-12-14/`: 66 `system_runs` and 72 cache fields
+  all agree with their own declared grid; every run that produced or consumed the installed v2
+  cache used the legacy 18/2 exit; no installed run used an alternate exit; the audit CSV's
+  collision rows are October standalone horn caches. Minimal recomputation list: empty.
+- **Cohort closure (R3.1).** The four out-of-cohort cases
+  (`home_next_2026-12-09_epw8/{HOME-A,HOME-B}__{10in,12in}`) scored with the existing reconcile and
+  guarded rules on the identical 51-point vector: 10-inch passes the guarded rule at 900 Hz
+  (L 2.979/3.038), 12-inch does not. `docs/evidence/cohort_closure_2026-12-14/`.
+- **Components.** Handoff accepted: 53 tests re-run green in this checkout; INDEX/CODE_MAP lines
+  verified (already present); no extension record promoted; PRV air-load conflict kept as a declared
+  caveat (D-ENG-07).
+- **Receipts.** Speaker fitness + session + lifecycle + support gate + alignment: **138 passed**;
+  driver-exit identity, 12k7 fitness, solve, freestanding e2e, stage packet, nested run and
+  components: **115 passed** (production `.venv`, reduced-capability lane, `-p no:cacheprovider`).
+  Focused receipts, not a capability-matrix release.
+- **Owner amendment recorded.** Home beamwidth screening (≈5° RMS soft reference, no cutoff) added
+  to `AGENTS.md`; scoring-reference note added. Screening guidance only, no rescoring, no new runs.
+
 ## 2026-12-14 22:45 ET (Components lane delivery) - additive component library and compact enclosure study
 
 - **Scope.** Temporary Components lane (compact affordable active two-way main with an external

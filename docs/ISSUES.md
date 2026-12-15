@@ -1,5 +1,29 @@
 # ISSUES
 
+## 2026-12-14 23:05 ET (Engineering repair) - installed identity defects closed
+
+- CLOSED (Engineering): the grid-consistency guard was restored and strengthened (pre-write vector,
+  ordering, finiteness, dimension and declared-sampling checks; read-boundary re-verification; exact
+  count in `_case_matches_physical`). Negative regressions cover 51-for-28, 28-for-51, same-count
+  different values, reordered, duplicated, nonfinite, dimension mismatch, persisted mismatch and
+  refusal without a reusable artifact.
+- CLOSED (Engineering): reverse legacy-v2 cache ambiguity. Pre-manifest v2 cases are never served
+  automatically; historical fields stay importable read-only; a verified field without a score is
+  reused with zero solver calls and never rebuilt.
+- CLOSED (Engineering): support gate v2 - a densely supported no-dip may PASS as an explicitly
+  coverage-qualified reading; sparse data refuses; a detected FAIL is always preserved; v1 remains
+  addressable. Reported by the acoustics lane at 21:40.
+- OPEN (documented limitation): `solver_meta` / `drive` declarations are not part of the physical
+  identity digest. Numerically inert today (the scorer hard-codes its own basis); a UI that displays
+  them reads unverified provenance. Binding them needs a v4 manifest and a deliberate identity bump.
+- OPEN (documented limitation): `_cache_is_current` serves a self-consistent v3 record when a caller
+  supplies no expected physical inputs. No production caller does; `fields_case_record` always
+  requires them.
+- OPEN (GPU, queued): R1 posed solve, R5 source 2x2, R2 Stage A, R7 portfolio HF, R6 compact box.
+  None started; Queue 2 still holds the lock.
+- OPEN (owner decision): PRV 10W650A air-load convention - engineering keeps the published Mmd and
+  the declared caveat (D-ENG-07); a per-record basis would be a C8 schema revision.
+
 ## 2026-12-14 22:45 ET (Components lane) - additive component library delivered; unknowns recorded
 
 - CLOSED (Components): inventory/interface, affordable shortlist, six verified compression-driver

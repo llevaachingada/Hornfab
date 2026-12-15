@@ -1762,8 +1762,9 @@ def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str |
     fitness = "" if search.fitness is None else str(search.fitness).strip()
     # Rev 6.2 owner decision (OD-8): speaker_v1 is a sanctioned opt-in research fitness. It is not an
     # objective version and is never ranked against J or F; the allowlist is the only gate here.
-    if fitness not in ("", "home_w1_v1", "speaker_v1"):
-        raise ConfigError(f"{where}: search.fitness must be 'home_w1_v1', 'speaker_v1' "
+    # Owner gate 2026-12-14: home_w1_12k7_v1 is home_w1_v1 with both W1 bands judged to 12.7 kHz.
+    if fitness not in ("", "home_w1_v1", "home_w1_12k7_v1", "speaker_v1"):
+        raise ConfigError(f"{where}: search.fitness must be 'home_w1_v1', 'home_w1_12k7_v1', 'speaker_v1' "
                           f"(or empty/absent), got {search.fitness!r}")
     search.fitness = fitness
     search.budget_counts = _validate_budget_counts(search.budget_counts, f"{where}:search")
@@ -2180,7 +2181,82 @@ def mesh_spec(mode: Mode, cfg: Config) -> MeshSpec:
         allow_large_mesh=False,
         curvature_npts=float(getattr(cfg.mesh, "curvature_npts", 0.0) or 0.0),
         source_cap_mm=_brief_source_cap_mm(cfg),
+        driver_exit=_brief_driver_exit(cfg),
     )
+
+
+#: The exit every stored mesh hash was written for; only other exits enter the mesh identity.
+_LEGACY_DRIVER_EXIT = (18.0, 2.0)
+
+
+def resolved_driver_exit(cfg) -> dict:
+    """Canonical resolved driver exit from the loaded brief (never a silent legacy default).
+
+    Returns ``{"radius_mm", "angle_deg", "legacy", "source"}``. Raises :class:`ConfigError` when
+    the resolved config has no brief/driver exit or the numbers are missing, malformed, non-finite
+    or out of range.  A missing/malformed exit is NOT the legacy 18 mm / 2 deg exit.
+    """
+    brief = getattr(cfg, "brief", None)
+    if not isinstance(brief, dict):
+        raise ConfigError("resolved config has no brief; a driver exit is required for physical identity")
+    driver = brief.get("driver")
+    if not isinstance(driver, dict):
+        raise ConfigError("resolved brief lacks driver.exit_radius_mm/exit_angle_deg")
+    values = {}
+    for key in ("exit_radius_mm", "exit_angle_deg"):
+        raw = driver.get(key)
+        if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+            raise ConfigError(f"resolved brief driver.{key} must be a number, got {raw!r}")
+        value = float(raw)
+        if not math.isfinite(value):
+            raise ConfigError(f"resolved brief driver.{key} must be finite, got {raw!r}")
+        values[key] = round(value, 9)
+    radius, angle = values["exit_radius_mm"], values["exit_angle_deg"]
+    if not (0.0 < radius < 100.0) or not (0.0 <= angle < 45.0):
+        raise ConfigError(
+            f"resolved driver exit must have radius in (0, 100) mm and angle in [0, 45) deg; "
+            f"got radius={radius!r}, angle={angle!r}")
+    return {"status": "resolved", "radius_mm": radius, "angle_deg": angle,
+            "legacy": (radius, angle) == _LEGACY_DRIVER_EXIT,
+            "source": "brief.driver"}
+
+
+def resolved_source_definition(cfg) -> dict:
+    """Canonical resolved brief source cap from the loaded config (never guessed)."""
+    brief = getattr(cfg, "brief", None)
+    if not isinstance(brief, dict):
+        raise ConfigError("resolved config has no brief; a source definition is required for physical identity")
+    source = brief.get("source")
+    if source is None:
+        cap = "auto"
+    elif not isinstance(source, dict):
+        raise ConfigError("resolved brief source must be a mapping")
+    else:
+        cap = source.get("cap", "auto")
+    if cap == "auto" or cap is None:
+        return {"cap": "auto", "radius_mm": None, "source": "auto_angle"}
+    if isinstance(cap, bool) or not isinstance(cap, (int, float)):
+        raise ConfigError(f"resolved brief source.cap must be 'auto' or a positive radius, got {cap!r}")
+    radius = float(cap)
+    if not math.isfinite(radius) or radius <= 0.0:
+        raise ConfigError(f"resolved brief source.cap must be finite and positive, got {cap!r}")
+    return {"cap": round(radius, 9), "radius_mm": round(radius, 9), "source": "brief.source.cap"}
+
+
+def _brief_driver_exit(cfg) -> tuple[float, float] | None:
+    """``(exit_radius_mm, exit_angle_deg)`` from the brief, or None for the explicit legacy exit.
+
+    A config without any brief keeps the historical non-brief mesh hash (``None``); it is not a
+    claim that a missing brief exit is the legacy exit.  A brief whose driver exit is missing or
+    malformed raises :class:`ConfigError` instead of silently colliding with the legacy key.
+    """
+    brief = getattr(cfg, "brief", None)
+    if brief is None:
+        return None
+    exit_ = resolved_driver_exit(cfg)
+    if exit_["legacy"]:
+        return None
+    return (exit_["radius_mm"], exit_["angle_deg"])
 
 
 def _brief_source_cap_mm(cfg) -> float:
@@ -2191,11 +2267,10 @@ def _brief_source_cap_mm(cfg) -> float:
     value enters the hash, so the mesh and the solve cache cannot hand back the auto response.
     """
     brief = getattr(cfg, "brief", None)
-    cap = ((brief or {}).get("source") or {}).get("cap", "auto") if isinstance(brief, dict) else "auto"
-    if cap is None or isinstance(cap, bool) or not isinstance(cap, (int, float)):
+    if brief is None:
         return 0.0
-    radius = float(cap)
-    return radius if radius > 0.0 and np.isfinite(radius) else 0.0
+    info = resolved_source_definition(cfg)
+    return 0.0 if info["radius_mm"] is None else float(info["radius_mm"])
 
 
 def solve_spec(mode: Mode, cfg: Config) -> SolveSpec:

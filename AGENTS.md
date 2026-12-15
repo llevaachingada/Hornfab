@@ -35,6 +35,19 @@ is not done until its map row, card entry and laws are updated; `tests/test_fami
 - The old corridor rule is allowed only when the owner asks for it in the current conversation. Older briefs, plans and scores are not permission.
 - Full goal: `docs/evidence/home_goal_2026-12-08/README.md`.
 
+## Owner amendment 2026-12-14: Home beamwidth screening
+
+For new Home shortlists, use **about 5° RMS per plane as a soft reference**. Report H and V separately in
+degrees of full −6 dB beamwidth variation around each plane's own mean over the stated band. This is separate
+from the ±5° allowance on the mean angle above. Neither 3° nor 3% is required. Crossing 5° alone neither
+rejects nor qualifies a design. Keep promising tradeoffs visible and flag abrupt narrowing, lobes or nulls
+even at low RMS. Consider installed crossover performance, loading, size and cost before spending more solves
+on small reductions in wobble.
+
+Keep minimizing wobble continuously in CMA, BO and other optimizers. Preserve the existing scoring scales,
+historical campaign gates and replay identities. Do not import those gates into general candidate screening.
+See [Scoring reference](docs/knowledge/SCORING_REFERENCE.md).
+
 ## Owner amendment 2026-12-10: Home research search fitness
 
 `search.fitness: home_w1_v1` is a sanctioned config key (close-out plan D-21): CMA/CMA-ME optimise

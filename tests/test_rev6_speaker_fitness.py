@@ -9,20 +9,185 @@ import dataclasses
 import hashlib
 import json
 import shutil
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+from hornlab_search.config import load_config
 from hornlab_search.search import speaker_fitness as sf
 from hornlab_search.search.gpulock import gpu_lock
 from hornlab_search.system.speaker_score import score_case
-from hornlab_search.system.speaker_solve import installed_grid_id
+from hornlab_search.system.speaker_solve import installed_frequencies, installed_grid_id
 
 from test_search_support import SyntheticBackend, fast_cfg, install_fakes
 
 REPO = Path(__file__).resolve().parents[1]
 STORED_CASE = REPO / "system_runs" / "two_way_library" / "cases" / "FAV-001__12in"
+
+
+@lru_cache(maxsize=1)
+def _base_cfg_template():
+    return load_config(REPO / "examples" / "search_smoke.yaml")
+
+
+def _cfg(exit_r=18.0, exit_a=2.0, *, source_cap="auto", epw=None, mounting=None):
+    """A resolved config with a canonical brief driver/source for physical-identity tests."""
+    base = _base_cfg_template()
+    brief = {
+        "name": "speaker_test_brief",
+        "driver": {"exit_radius_mm": float(exit_r), "exit_angle_deg": float(exit_a),
+                   "throat_angle_policy": "pin"},
+        "source": {"cap": source_cap},
+        "target": {"coverage_h_deg": 80.0, "coverage_v_deg": 50.0},
+        "symmetry": "hv",
+        "envelope": {"max_mouth_w_mm": 500.0, "max_mouth_h_mm": 390.0,
+                     "max_depth_mm": 300.0, "enforce": False},
+    }
+    if epw is not None:
+        base = dataclasses.replace(base, mesh=dataclasses.replace(base.mesh, epw=float(epw)))
+    return dataclasses.replace(base, brief=brief, mounting=mounting)
+
+
+def _design(design_hash: str):
+    return type("D", (), {"hash": lambda self: design_hash})()
+
+
+def _manifest_for(design_hash: str, *, box="12in", model="half", cfg=None,
+                  pose_offset_mm=None):
+    cfg = _cfg() if cfg is None else cfg
+    design = _design(design_hash)
+    manifest = sf.resolved_physical_inputs(
+        design, cfg, box=box, model=model, design_hash=design_hash,
+        pose_offset_mm=pose_offset_mm)
+    return manifest, sf.physical_identity_digest(manifest), cfg, design
+
+
+def _interp_complex_axis0(arr, src_freqs, dst_freqs):
+    """Linear interpolation of a complex array along axis 0 in log-frequency (fixture only)."""
+    arr = np.asarray(arr)
+    src = np.log10(np.asarray(src_freqs, dtype=float))
+    dst = np.log10(np.asarray(dst_freqs, dtype=float))
+    flat = arr.reshape(arr.shape[0], -1)
+    out = np.empty((dst.size, flat.shape[1]), dtype=complex)
+    for j in range(flat.shape[1]):
+        column = flat[:, j]
+        out[:, j] = (np.interp(dst, src, column.real) + 1j * np.interp(dst, src, column.imag))
+    return out.reshape((dst.size,) + arr.shape[1:])
+
+
+def _fields_on_grid(case_dir: Path, manifest: dict, *, source_fields: Path | None = None,
+                    freqs=None, angles=None) -> np.ndarray:
+    """Write a coherent ``fields.npz`` on the *requested* physical grid.
+
+    The search grid is not a crop of the reference grid, so a fixture may not copy the stored
+    51-point arrays under a 28-point manifest.  With ``source_fields`` the stored arrays are
+    interpolated onto the requested grid (a fixture transform, never production behaviour); without
+    one, physically harmless synthetic arrays are written with the manifest's own tags.
+    """
+    case_dir = Path(case_dir)
+    wanted = np.asarray(installed_frequencies() if freqs is None else freqs, dtype=float)
+    tags = [int(t) for t in manifest["source"]["excitation_tags"]]
+    if source_fields is None:
+        angle_grid = np.linspace(-90.0, 90.0, 73) if angles is None else np.asarray(angles, float)
+        pressure = np.ones((wanted.size, len(tags), 2, angle_grid.size), dtype=complex)
+        balloon = np.ones((wanted.size, len(tags), 2048), dtype=complex)
+        dirs = np.tile(np.array([0.0, 0.0, 1.0]), (2048, 1)).astype(float)
+        impedance = np.zeros((wanted.size, len(tags), len(tags)), dtype=complex)
+    else:
+        with np.load(source_fields) as z:
+            src_freqs = np.asarray(z["freqs_hz"], dtype=float)
+            angle_grid = np.asarray(z["angles_deg"], dtype=float)
+            pressure = _interp_complex_axis0(np.asarray(z["pressure"]), src_freqs, wanted)
+            balloon = _interp_complex_axis0(np.asarray(z["balloon_pressure"]), src_freqs, wanted)
+            impedance = _interp_complex_axis0(np.asarray(z["impedance"]), src_freqs, wanted)
+            dirs = np.asarray(z["balloon_dirs"], dtype=float)
+    np.savez_compressed(
+        case_dir / "fields.npz", freqs_hz=wanted, angles_deg=np.asarray(angle_grid, float),
+        channel_tags=np.asarray(tags), pressure=pressure, balloon_dirs=dirs,
+        balloon_pressure=balloon, impedance=impedance,
+        meta=np.array(json.dumps({"cuda_fused": True, "source_motion": "axial",
+                                  "spl_reference": "absolute dB",
+                                  "angle_convention": "ascending -90..+90 deg; +angle = +X on "
+                                                      "horizontal, +Y on vertical",
+                                  "balloon_layout": "theta-major"})))
+    return wanted
+
+
+def _coherent_case(case_dir: Path, design_hash: str, *, manifest, identity, box="12in",
+                   model="half", mesh_bytes=b"synthetic installed mesh for the cache test\n",
+                   fields_source=None, base_case=None, pose_offset_mm=None,
+                   case_frequencies=None, field_frequencies=None):
+    """Write a coherent v3 case.json + producer manifest for a synthetic cache fixture.
+
+    The fields are written on the requested manifest grid by :func:`_fields_on_grid`; ``case_frequencies``
+    and ``field_frequencies`` are overrides for the negative fixture that deliberately declares a
+    different grid, never for a fixture that expects a hit.
+    """
+    case_dir = Path(case_dir)
+    case_dir.mkdir(parents=True, exist_ok=True)
+    if fields_source is None:
+        _fields_on_grid(case_dir, manifest, freqs=field_frequencies)
+    else:
+        _fields_on_grid(case_dir, manifest, source_fields=fields_source,
+                        freqs=field_frequencies)
+    (case_dir / "mesh.msh").write_bytes(mesh_bytes)
+    record = json.loads(Path(base_case).read_text(encoding="utf-8")) if base_case else {}
+    record.update({
+        "schema": record.get("schema", "hornlab-two-way-library-v1"),
+        "status": "solved", "design_hash": design_hash,
+        "box": box, "box_parameters": manifest["cabinet"]["box_parameters"],
+        "half": model == "half", "quadrants": manifest["numerical"]["quadrants"],
+        "symmetry_plane": manifest["numerical"]["symmetry_plane"],
+        "cabinet_mesh_sha256": manifest["cabinet"]["cabinet_mesh_sha256"],
+        "elements_per_wavelength": manifest["geometry"]["mesh_spec"]["epw"],
+        "f_max_hz": manifest["geometry"]["mesh_spec"]["f_max_hz"],
+        "distance_m": manifest["numerical"]["solver"]["distance_m"],
+        "frequencies": int(case_frequencies if case_frequencies is not None
+                           else manifest["numerical"]["n_frequencies"]),
+        "pose_offset_mm": manifest["placement"]["pose_offset_mm"],
+        "pose_source": "manual_offset" if manifest["placement"]["pose_offset_mm"] != [0.0, 0.0, 0.0] else "nominal",
+        "solver_meta": dict(record.get("solver_meta") or {
+            "angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, +Y on vertical",
+            "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)",
+            "cuda_fused": True, "source_motion": "axial", "spl_reference": "absolute dB"}),
+        "physical_identity": identity, "physical_inputs": manifest,
+    })
+    if isinstance(record.get("mesh"), dict):
+        record["mesh"] = dict(record["mesh"], sha256=hashlib.sha256(mesh_bytes).hexdigest())
+    else:
+        record["mesh"] = {"points": 10, "triangles": 20, "tags": {"1": 1, "2": 1, "3": 1, "4": 1},
+                          "sha256": hashlib.sha256(mesh_bytes).hexdigest()}
+    fields_sha = hashlib.sha256((case_dir / "fields.npz").read_bytes()).hexdigest()
+    record["producer_manifest"] = {
+        "schema": sf.PRODUCER_MANIFEST_SCHEMA, "physical_identity": identity,
+        "physical_inputs": manifest, "design_hash": design_hash,
+        "mesh_sha256": hashlib.sha256(mesh_bytes).hexdigest(),
+        "fields_sha256": fields_sha,
+    }
+    (case_dir / "case.json").write_text(json.dumps(record, default=str), encoding="utf-8")
+    return fields_sha
+
+
+def _score_payload(case_dir: Path, design_hash: str, *, manifest, identity, box="12in",
+                   model="half", pose_offset_mm=None, bound=False):
+    score = score_case(case_dir, horn_response=None)
+    payload = {
+        "cache_schema": sf.CACHE_SCHEMA, "score_id": sf.SCORE_ID,
+        "design_hash": design_hash, "box": box,
+        "n_frequencies": int(installed_frequencies().size),
+        "grid_id": installed_grid_id(), "model": model,
+        "score_frequencies": len(score.freqs_hz),
+        "mesh_sha256": hashlib.sha256((case_dir / "mesh.msh").read_bytes()).hexdigest(),
+        "fields_sha256": hashlib.sha256((case_dir / "fields.npz").read_bytes()).hexdigest(),
+        "pose_offset_mm": (manifest["placement"]["pose_offset_mm"]
+                           if pose_offset_mm is None else list(pose_offset_mm)),
+        "physical_identity": identity, "physical_inputs": manifest,
+        "seconds": 1.0, "dofs": 100, "l_spk": float(score.l_spk),
+        "terms": dict(score.terms),
+    }
+    return payload, score
 
 
 # --------------------------------------------------------------------------- kappa
@@ -178,31 +343,16 @@ def test_the_in_loop_solve_takes_the_runs_root_of_its_own_search(tmp_path, monke
 
     from hornlab_search.system import speaker_solve as ss
 
-    class FakeResponse:
-        freqs_hz = np.array([300.0, 400.0])
-        h_angles_deg = np.linspace(-90.0, 90.0, 73)
-        channel_tags = np.array([2, 3, 4])
-        channel_pressure = np.zeros((2, 3, 2, 73), dtype=complex)
-        balloon_dirs = np.tile(np.array([0.0, 0.0, 1.0]), (8, 1))
-        channel_sphere_pressure = np.zeros((2, 3, 8), dtype=complex)
-        impedance_matrix = np.zeros((2, 3, 3), dtype=complex)
-        n_dof = 10
-        tag_areas_m2 = {2: 1.0}
-        meta = {"angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, "
-                                    "+angle = +Y on vertical",
-                "balloon_layout": "theta-major; theta 0..180 from +Z", "cuda_fused": True,
-                "source_motion": "axial", "spl_reference": "absolute dB"}
-
     repo_runs = tmp_path / "repo_runs"          # stands in for <repo>/runs, held by another lane
     foreign = _foreign_lock(repo_runs, "hornlab-search search --config g4_v2p_wall_seed.yaml (pid "
                                        "of another lane)")
 
-    def fake_solve(*args, **kwargs):
+    def fake_solve(mesh_path, info, freqs, *args, **kwargs):
         # The real call is the lock + solve; keep the lock, fake only the GPU work.  ``None`` here
         # is the old behaviour (solve_installed's repo default), which the fix must not use.
         root = kwargs.get("runs_root") or repo_runs
         with gpu_lock("fake in-loop installed solve", runs_root=root, policy="refuse"):
-            return FakeResponse(), 1.5
+            return _fake_response(freqs), 1.5
 
     design_hash = "b" * 12
     runs_root = tmp_path / "runs"
@@ -220,7 +370,7 @@ def test_the_in_loop_solve_takes_the_runs_root_of_its_own_search(tmp_path, monke
     monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
     monkeypatch.setattr(sf, "_cache_is_current", lambda *a, **k: None)
     score = SimpleNamespace(l_spk=2.0, terms={"score_id": sf.SCORE_ID},
-                            freqs_hz=list(FakeResponse.freqs_hz),
+                            freqs_hz=list(installed_frequencies()),
                             choice=SimpleNamespace(xo_hz=800.0, crossover_type="LR2",
                                                    relative_delay_ms=0.0, polarity_woofer=-1.0))
     monkeypatch.setattr(sf, "_score_stored", lambda case_dir, design_dir: score)
@@ -228,7 +378,7 @@ def test_the_in_loop_solve_takes_the_runs_root_of_its_own_search(tmp_path, monke
 
     dummy = type("D", (), {"hash": lambda self: design_hash})()
     value, terms = sf.speaker_terms_for(
-        dummy, object(), run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
+        dummy, _cfg(), run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
         backend=None, f_value=0.5,
         f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
         cache_dir=_cache_dir(run_dir))
@@ -265,30 +415,32 @@ def _cache_dir(root: Path) -> Path:
     return Path(root) / "cache"
 
 
-def _case(root: Path, design_hash: str, *, box: str = "12in", model: str = "half") -> Path:
-    return sf.speaker_case_dir(_cache_dir(root), design_hash, box=box, model=model)
+def _case(root: Path, design_hash: str, *, box: str = "12in", model: str = "half",
+          cfg=None, design=None, pose_offset_mm=None) -> Path:
+    if cfg is None:
+        cfg = _cfg()
+    if design is None:
+        design = _design(design_hash)
+    manifest, identity, _, _ = _manifest_for(design_hash, box=box, model=model, cfg=cfg,
+                                            pose_offset_mm=pose_offset_mm)
+    return sf.speaker_case_dir(_cache_dir(root), design_hash, box=box, model=model,
+                               pose_offset_mm=pose_offset_mm, physical_identity=identity)
 
 
 @pytest.fixture
 def stored_speaker_case(tmp_path):
-    """A real stored field copied into the shared case cache, scored once, with the cache written."""
+    """A coherent v3 cached case carrying the canonical physical and producer manifests."""
     record = json.loads((STORED_CASE / "case.json").read_text(encoding="utf-8"))
     design_hash = record["design_hash"]
-    case_dir = _case(tmp_path, design_hash)
-    case_dir.mkdir(parents=True)
-    shutil.copyfile(STORED_CASE / "fields.npz", case_dir / "fields.npz")
-    shutil.copyfile(STORED_CASE / "case.json", case_dir / "case.json")
-    # The cache identity includes the installed mesh sha256; a synthetic mesh is enough here
-    # because this test exercises the cache, not the mesh.
-    (case_dir / "mesh.msh").write_bytes(b"synthetic installed mesh for the cache test\n")
-    mesh_sha = hashlib.sha256((case_dir / "mesh.msh").read_bytes()).hexdigest()
-    score = score_case(case_dir, horn_response=None)
-    (case_dir / "score.json").write_text(json.dumps({
-        "cache_schema": sf.CACHE_SCHEMA, "score_id": sf.SCORE_ID, "design_hash": design_hash,
-        "box": "12in", "n_frequencies": 28, "grid_id": installed_grid_id(), "model": "half", "score_frequencies": len(score.freqs_hz),
-        "mesh_sha256": mesh_sha, "seconds": 1.0, "dofs": 100,
-        "l_spk": float(score.l_spk), "terms": dict(score.terms),
-    }, default=str), encoding="utf-8")
+    manifest, identity, cfg, design = _manifest_for(design_hash)
+    case_dir = _case(tmp_path, design_hash, cfg=cfg, design=design)
+    mesh_bytes = b"synthetic installed mesh for the cache test\n"
+    _coherent_case(case_dir, design_hash, manifest=manifest, identity=identity,
+                   mesh_bytes=mesh_bytes,
+                   fields_source=STORED_CASE / "fields.npz",
+                   base_case=STORED_CASE / "case.json")
+    payload, score = _score_payload(case_dir, design_hash, manifest=manifest, identity=identity)
+    (case_dir / "score.json").write_text(json.dumps(payload, default=str), encoding="utf-8")
     return tmp_path, design_hash, score
 
 
@@ -303,7 +455,7 @@ def test_a_cached_case_is_rescored_and_never_resolved(stored_speaker_case, monke
     monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
     dummy = type("D", (), {"hash": lambda self: design_hash})()
     value, terms = sf.speaker_terms_for(
-        dummy, object(), run_dir=run_dir, design_dir=STORED_CASE, backend=None,
+        dummy, _cfg(), run_dir=run_dir, design_dir=STORED_CASE, backend=None,
         f_value=0.5, f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
         cache_dir=_cache_dir(run_dir))
     assert terms["speaker_cache"] == "hit"
@@ -373,20 +525,22 @@ def test_solve_and_store_writes_the_solver_meta_the_score_requires(tmp_path, mon
     from hornlab_search.system import speaker_solve as ss
 
     class FakeResponse:
-        freqs_hz = np.array([300.0, 400.0])
-        h_angles_deg = np.linspace(-90.0, 90.0, 73)
-        channel_tags = np.array([2, 3, 4])
-        channel_pressure = np.zeros((2, 3, 2, 73), dtype=complex)
-        balloon_dirs = np.tile(np.array([0.0, 0.0, 1.0]), (8, 1))
-        channel_sphere_pressure = np.zeros((2, 3, 8), dtype=complex)
-        impedance_matrix = np.zeros((2, 3, 3), dtype=complex)
-        n_dof = 10
-        tag_areas_m2 = {2: 1.0}
-        meta = {
-            "angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, +Y on vertical",
-            "balloon_layout": "theta-major; theta 0..180 from +Z",
-            "cuda_fused": True, "source_motion": "axial", "spl_reference": "absolute dB",
-        }
+        def __init__(self):
+            freqs = np.asarray(installed_frequencies(), dtype=float)
+            self.freqs_hz = freqs
+            self.h_angles_deg = np.linspace(-90.0, 90.0, 73)
+            self.channel_tags = np.array([2, 3, 4])
+            self.channel_pressure = np.ones((freqs.size, 3, 2, 73), dtype=complex)
+            self.balloon_dirs = np.tile(np.array([0.0, 0.0, 1.0]), (2048, 1))
+            self.channel_sphere_pressure = np.ones((freqs.size, 3, 2048), dtype=complex)
+            self.impedance_matrix = np.zeros((freqs.size, 3, 3), dtype=complex)
+            self.n_dof = 10
+            self.tag_areas_m2 = {2: 1.0}
+            self.meta = {
+                "angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, +Y on vertical",
+                "balloon_layout": "theta-major; theta 0..180 from +Z",
+                "cuda_fused": True, "source_motion": "axial", "spl_reference": "absolute dB",
+            }
 
     mesh = tmp_path / "mesh.msh"
     mesh.write_bytes(b"mesh")
@@ -447,20 +601,26 @@ def test_the_model_is_part_of_the_cache_identity(stored_speaker_case):
 
 # --------------------------------------------------------------------------- cross-run case cache
 
-class _FakeResponse:
-    freqs_hz = np.array([300.0, 400.0])
-    h_angles_deg = np.linspace(-90.0, 90.0, 73)
-    channel_tags = np.array([2, 3, 4])
-    channel_pressure = np.zeros((2, 3, 2, 73), dtype=complex)
-    balloon_dirs = np.tile(np.array([0.0, 0.0, 1.0]), (8, 1))
-    channel_sphere_pressure = np.zeros((2, 3, 8), dtype=complex)
-    impedance_matrix = np.zeros((2, 3, 3), dtype=complex)
-    n_dof = 10
-    tag_areas_m2 = {2: 1.0}
-    meta = {"angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, "
-                                "+angle = +Y on vertical",
-            "balloon_layout": "theta-major; theta 0..180 from +Z", "cuda_fused": True,
-            "source_motion": "axial", "spl_reference": "absolute dB"}
+def _fake_response(freqs):
+    """A fake solver response sized on the *requested* grid (not the 51-point reference grid)."""
+    from types import SimpleNamespace
+
+    freqs = np.asarray(freqs, dtype=float)
+    angles = np.linspace(-90.0, 90.0, 73)
+    tags = np.array([2, 3, 4])
+    return SimpleNamespace(
+        freqs_hz=freqs,
+        h_angles_deg=angles,
+        channel_tags=tags,
+        channel_pressure=np.ones((freqs.size, 3, 2, 73), dtype=complex),
+        balloon_dirs=np.tile(np.array([0.0, 0.0, 1.0]), (2048, 1)),
+        channel_sphere_pressure=np.ones((freqs.size, 3, 2048), dtype=complex),
+        impedance_matrix=np.zeros((freqs.size, 3, 3), dtype=complex),
+        n_dof=10, tag_areas_m2={2: 1.0},
+        meta={"angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, "
+                                  "+angle = +Y on vertical",
+              "balloon_layout": "theta-major; theta 0..180 from +Z", "cuda_fused": True,
+              "source_motion": "axial", "spl_reference": "absolute dB"})
 
 
 def _install_case_fakes(monkeypatch, seconds: float = 12.5):
@@ -471,7 +631,7 @@ def _install_case_fakes(monkeypatch, seconds: float = 12.5):
 
     calls = {"solve": 0}
 
-    def build(design, cfg, box, case_dir, *, half=True, label=None):
+    def build(design, cfg, box, case_dir, *, half=True, label=None, **kw):
         case_dir = Path(case_dir)
         case_dir.mkdir(parents=True, exist_ok=True)
         (case_dir / "mesh.msh").write_bytes(b"synthetic installed mesh\n")
@@ -480,13 +640,13 @@ def _install_case_fakes(monkeypatch, seconds: float = 12.5):
                                mesh_path=case_dir / "mesh.msh", info={"points": 10},
                                frame_origin_m=(0.0, 0.0, 0.0))
 
-    def solve(*args, **kwargs):
+    def solve(mesh_path, info, freqs, *args, **kwargs):
         calls["solve"] += 1
-        return _FakeResponse(), seconds
+        return _fake_response(freqs), seconds
 
     def score(case_dir, design_dir):
         return SimpleNamespace(l_spk=2.0, terms={"score_id": sf.SCORE_ID},
-                               freqs_hz=list(_FakeResponse.freqs_hz),
+                               freqs_hz=list(installed_frequencies()),
                                choice=SimpleNamespace(xo_hz=800.0, crossover_type="LR2",
                                                       relative_delay_ms=0.0,
                                                       polarity_woofer=-1.0))
@@ -500,9 +660,10 @@ def _install_case_fakes(monkeypatch, seconds: float = 12.5):
 
 
 def _terms_for(run_dir: Path, design_hash: str, cache_dir: Path, **kw):
-    dummy = type("D", (), {"hash": lambda self: design_hash})()
+    cfg = kw.pop("cfg", _cfg())
+    design = kw.pop("design", _design(design_hash))
     return sf.speaker_terms_for(
-        dummy, object(), run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
+        design, cfg, run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
         backend=None, f_value=0.5,
         f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0}, cache_dir=cache_dir, **kw)
 
@@ -545,21 +706,25 @@ def test_a_changed_identity_or_stored_record_resolves_again(tmp_path, monkeypatc
 
     if change == "box":
         _, terms = _terms_for(run_dir, design_hash, cache_dir, box="10in")
+        expected_cache, expected_solves = "solved", 2
     elif change == "model":
         monkeypatch.setenv(sf.MODEL_ENV, "full")
         _, terms = _terms_for(run_dir, design_hash, cache_dir)
+        expected_cache, expected_solves = "solved", 2
     else:
         case_dir = _case(tmp_path, design_hash)
         record = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
         bad = {"score_id": "speaker_l_spk_v1", "grid_id": "g99_deadbeef"}[change]
         (case_dir / "score.json").write_text(json.dumps(dict(record, **{change: bad})),
                                             encoding="utf-8")
-        # Same identity dir, stale record: the authority in _cache_is_current must miss.
+        # The field is still this request's verified physical case: the stale derived score is
+        # recomputed with zero solver calls (2026-12-14 audit R2), never re-solved.
         _, terms = _terms_for(run_dir, design_hash, cache_dir)
+        expected_cache, expected_solves = "field_hit", 1
 
     assert terms["speaker_status"] == "solved"
-    assert terms["speaker_cache"] == "solved", f"{change} must re-solve, not hit"
-    assert calls["solve"] == 2, "exactly one extra solve: a miss, never a stale hit"
+    assert terms["speaker_cache"] == expected_cache, f"{change} must not serve a stale record"
+    assert calls["solve"] == expected_solves, "never an extra solve for a verified field"
 
 
 def test_the_case_dir_ends_with_the_design_hash(tmp_path):
@@ -589,7 +754,7 @@ def test_a_superseded_score_definition_is_refused_by_the_guard(stored_speaker_ca
     monkeypatch.setattr(sf, "_windows", lambda cfg: {"h": 80.0, "v": 50.0})
     dummy = type("D", (), {"hash": lambda self: design_hash})()
     value, terms = sf.speaker_terms_for(
-        dummy, object(), run_dir=run_dir, design_dir=STORED_CASE, backend=None,
+        dummy, _cfg(), run_dir=run_dir, design_dir=STORED_CASE, backend=None,
         f_value=0.5, f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
         cache_dir=_cache_dir(run_dir))
     assert value == sf.UNSOLVED_VALUE
@@ -809,8 +974,9 @@ def test_strict_resample_replaces_a_gate_refusal_instead_of_stopping(smoke_cfg, 
 
     monkeypatch.setattr(speaker_fitness, "_solve_and_store", fake_solve)
     monkeypatch.setattr(speaker_fitness, "_score_stored", lambda *a, **k: fake_score)
-    cfg = fast_cfg(smoke_cfg, fitness="speaker_v1", budget_counts="valid",
-                   infeasible_penalty="resample_strict", max_attempts=200)
+    cfg = dataclasses.replace(fast_cfg(smoke_cfg, fitness="speaker_v1", budget_counts="valid",
+                                       infeasible_penalty="resample_strict", max_attempts=200),
+                              brief=_cfg().brief)
     backend = SyntheticBackend()
     install_fakes(monkeypatch, backend)
     cma_mod.search(cfg, tmp_path / "r", "screen", backend=backend, budget=3,
@@ -823,3 +989,982 @@ def test_strict_resample_replaces_a_gate_refusal_instead_of_stopping(smoke_cfg, 
     assert meta["stop_reason"] == "strict_refused_slot"
     assert meta["budget_counts"]["valid"] == 1
     assert meta["budget_counts"]["speaker_invalid"] == cma_mod.STRICT_REPLACEMENTS + 1
+
+
+# --------------------------------------------------------------------------- verified cache
+#
+# The opt-in B2 guard.  Every test here is CPU-only: the stored field is a real one copied into
+# the case cache, the builder/solver are dependency-injected spies, and subprocess/Popen plus the
+# in-loop solve boundary are tripwires.  No test starts a solver, a worker or a stage run.
+
+def _physical_inputs(case_dir: Path) -> dict:
+    """The eleven discriminants the inspector requires, with the true fields sha256."""
+    inputs = {name: f"declared {name}" for name in sf.VERIFIED_CACHE_INPUT_KEYS
+              if name != "fields_sha256"}
+    inputs["fields_sha256"] = hashlib.sha256(
+        (Path(case_dir) / "fields.npz").read_bytes()).hexdigest()
+    return inputs
+
+
+def _guard(design_hash: str, case_dir: Path, *, box: str = "12in", model: str = "half",
+           authorized_by: str = "owner:rev6-campaign", physical_identity=None, **over) -> dict:
+    if physical_identity is None:
+        case = json.loads((Path(case_dir) / "case.json").read_text(encoding="utf-8"))
+        physical_identity = case["physical_identity"]
+    guard = {"authorized_by": authorized_by,
+             "request": sf.verified_cache_request(design_hash, box, model,
+                                                  physical_identity=physical_identity),
+             "physical_inputs": _physical_inputs(case_dir)}
+    guard.update(over)
+    return guard
+
+
+def _write_score(case_dir: Path, design_hash: str, *, bound: bool) -> dict:
+    """Write the current score.json exactly as the guarded route does; return the payload."""
+    case = json.loads((Path(case_dir) / "case.json").read_text(encoding="utf-8"))
+    identity = case["physical_identity"]
+    manifest = case["physical_inputs"]
+    score = score_case(case_dir, horn_response=None)
+    fields_sha = hashlib.sha256((Path(case_dir) / "fields.npz").read_bytes()).hexdigest()
+    payload = {
+        "cache_schema": sf.CACHE_SCHEMA, "score_id": sf.SCORE_ID, "design_hash": design_hash,
+        "box": "12in", "n_frequencies": int(installed_frequencies().size),
+        "grid_id": installed_grid_id(), "model": "half",
+        "score_frequencies": len(score.freqs_hz),
+        "mesh_sha256": hashlib.sha256((Path(case_dir) / "mesh.msh").read_bytes()).hexdigest(),
+        "fields_sha256": fields_sha,
+        "pose_offset_mm": manifest["placement"]["pose_offset_mm"],
+        "physical_identity": identity, "physical_inputs": manifest,
+        "seconds": 1.0, "dofs": 100, "l_spk": float(score.l_spk),
+        "terms": dict(score.terms),
+    }
+    if bound:
+        payload["verified_cache"] = sf._verified_binding(
+            case_dir, design_hash=design_hash, box="12in", model="half",
+            physical_inputs=_physical_inputs(case_dir), authorized_by="owner:rev6-campaign",
+            physical_identity=identity)
+    (Path(case_dir) / "score.json").write_text(json.dumps(payload, default=str), encoding="utf-8")
+    return payload
+
+
+@pytest.fixture
+def verified_case(tmp_path):
+    """The real stored field in the shared cache, under the v3 producer manifest."""
+    source = json.loads((STORED_CASE / "case.json").read_text(encoding="utf-8"))
+    design_hash = source["design_hash"]
+    manifest, identity, cfg, design = _manifest_for(design_hash)
+    case_dir = _case(tmp_path, design_hash, cfg=cfg, design=design)
+    mesh = b"synthetic installed mesh for the verified-cache guard\n"
+    _coherent_case(case_dir, design_hash, manifest=manifest, identity=identity,
+                   mesh_bytes=mesh, fields_source=STORED_CASE / "fields.npz",
+                   base_case=STORED_CASE / "case.json")
+    return tmp_path, design_hash, case_dir
+
+
+def _vc_cfg():
+    return _cfg()
+
+
+def _vc_terms(run_dir: Path, design_hash: str, guard: dict):
+    dummy = _design(design_hash)
+    return sf.speaker_terms_for(
+        dummy, _vc_cfg(), run_dir=run_dir, design_dir=Path(run_dir) / "designs" / design_hash,
+        backend=None, f_value=0.5,
+        f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
+        cache_dir=_cache_dir(run_dir), verified_cache=guard)
+
+
+def _no_solver(monkeypatch) -> None:
+    """Tripwire every route from the guard to a builder, solver, in-loop store or process."""
+    import subprocess
+
+    from hornlab_search.system import speaker_solve
+
+    def boom(*a, **k):
+        raise AssertionError("the verified-cache route must not build/solve/spawn")
+
+    for name in ("run", "Popen", "call", "check_call", "check_output"):
+        monkeypatch.setattr(subprocess, name, boom)
+    monkeypatch.setattr(speaker_solve, "build_installed", boom)
+    monkeypatch.setattr(speaker_solve, "solve_installed", boom)
+    monkeypatch.setattr(sf, "_solve_and_store", boom)
+
+
+def _assert_blocked(value, terms, token: str) -> None:
+    assert value == sf.UNSOLVED_VALUE
+    assert terms["speaker_status"] == "verified_cache_blocked"
+    assert terms["speaker_verified_cache_blocker"] == token
+    assert terms["speaker_reason"].startswith(token + ":")
+    assert terms["speaker_l_spk"] is None
+    assert "speaker_value" in terms and terms["speaker_value"] == sf.UNSOLVED_VALUE
+
+
+def test_verified_cache_reuses_a_bound_case_with_zero_solver_calls(verified_case, monkeypatch):
+    """A verified, authorized, unchanged case is served from the cache: no builder, no solver."""
+    run_dir, design_hash, case_dir = verified_case
+    payload = _write_score(case_dir, design_hash, bound=True)
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash, _guard(design_hash, case_dir))
+
+    assert terms["speaker_status"] == "solved", terms
+    assert terms["speaker_cache"] == "verified_hit"
+    assert terms["speaker_verified_cache"] == "reuse"
+    assert terms["speaker_l_spk"] == pytest.approx(payload["l_spk"], abs=0.0)
+    assert value == pytest.approx(payload["l_spk"] + sf.KAPPA * 0.5, abs=0.0)
+
+
+def _stored_response(freqs=None):
+    """The stored complex field as a solver response **on the requested grid**.
+
+    The stored control is a 51-point reference field.  A fake solver must answer on the grid it was
+    asked for; the reference arrays are therefore interpolated onto ``freqs`` (a fixture transform,
+    never production behaviour).  Returning the 51-point arrays under a 28-point request is the
+    exact defect the 2026-12-14 audit closed.
+    """
+    from types import SimpleNamespace
+
+    wanted = np.asarray(installed_frequencies() if freqs is None else freqs, dtype=float)
+    with np.load(STORED_CASE / "fields.npz") as z:
+        src = np.asarray(z["freqs_hz"], dtype=float)
+        arrays = {
+            "pressure": _interp_complex_axis0(np.asarray(z["pressure"]), src, wanted),
+            "balloon_pressure": _interp_complex_axis0(np.asarray(z["balloon_pressure"]), src, wanted),
+            "impedance": _interp_complex_axis0(np.asarray(z["impedance"]), src, wanted),
+            "angles_deg": np.asarray(z["angles_deg"], dtype=float),
+            "channel_tags": np.asarray(z["channel_tags"]),
+            "balloon_dirs": np.asarray(z["balloon_dirs"], dtype=float),
+        }
+    payload = json.loads((STORED_CASE / "case.json").read_text(encoding="utf-8"))
+    return SimpleNamespace(
+        freqs_hz=wanted,
+        h_angles_deg=arrays["angles_deg"],
+        channel_tags=arrays["channel_tags"],
+        channel_pressure=arrays["pressure"],
+        balloon_dirs=arrays["balloon_dirs"],
+        channel_sphere_pressure=arrays["balloon_pressure"],
+        impedance_matrix=arrays["impedance"],
+        n_dof=100,
+        tag_areas_m2={int(tag): float(area) for tag, area in payload["tag_areas_m2"].items()},
+        meta=dict(payload["solver_meta"]),
+    )
+
+
+def _count_solver(monkeypatch) -> dict:
+    """Dependency-injected builder/solver spies that write a verifiable stored case."""
+    from types import SimpleNamespace
+
+    from hornlab_search.system import speaker_solve as ss
+
+    counts = {"build": 0, "solve": 0}
+
+    def build(design, cfg, box, case_dir, *, half=True, label=None, **kw):
+        counts["build"] += 1
+        case_dir = Path(case_dir)
+        case_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(STORED_CASE / "mesh.msh", case_dir / "mesh.msh")
+        case = json.loads((STORED_CASE / "case.json").read_text(encoding="utf-8"))
+        return SimpleNamespace(record=case, mesh_path=case_dir / "mesh.msh", info={"points": 10},
+                               frame_origin_m=(0.0, 0.0, 0.0))
+
+    def solve(mesh_path, info, freqs, *args, **kwargs):
+        counts["solve"] += 1
+        return _stored_response(freqs), 12.5
+
+    monkeypatch.setattr(ss, "build_installed", build)
+    monkeypatch.setattr(ss, "solve_installed", solve)
+    return counts
+
+
+def _fake_score():
+    from types import SimpleNamespace
+
+    return SimpleNamespace(
+        l_spk=2.0, terms={"score_id": sf.SCORE_ID, "l_spk_installed_only": 2.0},
+        freqs_hz=[100.0, 200.0],
+        choice=SimpleNamespace(xo_hz=800.0, crossover_type="LR2", relative_delay_ms=0.0,
+                               polarity_woofer=-1.0))
+
+
+def test_verified_cache_binds_a_scoreless_verified_field_without_solving(verified_case,
+                                                                          monkeypatch):
+    """A verified field without a score or binding is re-scored and bound: zero solver calls.
+
+    2026-12-14 audit R2: the field is the expensive evidence and a missing derived score is not a
+    physical miss.  Re-solving it would rewrite a fully verified case.
+    """
+    run_dir, design_hash, case_dir = verified_case
+    counts = _count_solver(monkeypatch)
+    monkeypatch.setattr(sf, "_score_stored", lambda *a, **k: _fake_score())
+
+    _, terms = _vc_terms(run_dir, design_hash, _guard(design_hash, case_dir))
+    assert terms["speaker_verified_cache"] == "solve"
+    assert terms["speaker_cache"] == "verified_field_reuse", terms
+    assert terms["speaker_verified_field_reuse"] is True
+    assert counts == {"build": 0, "solve": 0}, "a stored verified field must never be re-solved"
+    stored = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
+    assert "verified_cache" in stored
+    _, again = _vc_terms(run_dir, design_hash, _guard(design_hash, case_dir))
+    assert again["speaker_cache"] == "verified_hit"
+    assert counts == {"build": 0, "solve": 0}
+
+
+def test_verified_cache_legacy_case_without_a_binding_is_a_miss_not_a_reuse(verified_case,
+                                                                           monkeypatch):
+    """A score written before the guard existed is re-verified from the field and bound."""
+    run_dir, design_hash, case_dir = verified_case
+    _write_score(case_dir, design_hash, bound=False)
+    counts = _count_solver(monkeypatch)
+    monkeypatch.setattr(sf, "_score_stored", lambda *a, **k: _fake_score())
+
+    _, terms = _vc_terms(run_dir, design_hash, _guard(design_hash, case_dir))
+    assert terms["speaker_verified_cache"] == "solve"
+    assert terms["speaker_cache"] == "verified_field_reuse"
+    assert counts == {"build": 0, "solve": 0}
+    assert "verified_cache" in json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
+
+
+def test_verified_cache_blocks_a_replay_miss(verified_case, monkeypatch):
+    run_dir, design_hash, case_dir = verified_case
+    guard = _guard(design_hash, case_dir)
+    shutil.rmtree(case_dir)                      # the replay target is gone
+    guard["replay_case_dir"] = str(case_dir)
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash, guard)
+    _assert_blocked(value, terms, sf.VERIFIED_CACHE_REPLAY_MISS)
+
+
+def test_verified_cache_blocks_a_replay_of_an_unbound_case(verified_case, monkeypatch):
+    run_dir, design_hash, case_dir = verified_case
+    _write_score(case_dir, design_hash, bound=False)
+    guard = _guard(design_hash, case_dir)
+    guard["replay_case_dir"] = str(case_dir)
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash, guard)
+    _assert_blocked(value, terms, sf.VERIFIED_CACHE_REPLAY_MISS)
+
+
+def test_verified_cache_blocks_stale_evidence(verified_case, monkeypatch):
+    run_dir, design_hash, case_dir = verified_case
+    _write_score(case_dir, design_hash, bound=True)
+    with (case_dir / "mesh.msh").open("ab") as fh:      # one byte changes the installed mesh
+        fh.write(b"x")
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash, _guard(design_hash, case_dir))
+    _assert_blocked(value, terms, sf.VERIFIED_CACHE_STALE_EVIDENCE)
+
+
+def test_verified_cache_blocks_a_malformed_guard(verified_case, monkeypatch):
+    run_dir, design_hash, case_dir = verified_case
+    _write_score(case_dir, design_hash, bound=True)
+    guard = _guard(design_hash, case_dir)
+    del guard["physical_inputs"]
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash, guard)
+    _assert_blocked(value, terms, sf.VERIFIED_CACHE_MALFORMED)
+
+
+def test_verified_cache_blocks_an_unauthorized_request(verified_case, monkeypatch):
+    run_dir, design_hash, case_dir = verified_case
+    _write_score(case_dir, design_hash, bound=True)
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash,
+                             _guard(design_hash, case_dir, authorized_by="   "))
+    _assert_blocked(value, terms, sf.VERIFIED_CACHE_NO_GRANT)
+
+
+def test_verified_cache_blocks_a_changed_request(verified_case, monkeypatch):
+    run_dir, design_hash, case_dir = verified_case
+    _write_score(case_dir, design_hash, bound=True)
+    guard = _guard(design_hash, case_dir)
+    guard["request"] = sf.verified_cache_request("f" * 12, "12in", "half")
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash, guard)
+    _assert_blocked(value, terms, sf.VERIFIED_CACHE_REQUEST_CHANGED)
+
+
+def test_verified_cache_blocks_an_unverified_case(verified_case, monkeypatch):
+    run_dir, design_hash, case_dir = verified_case
+    _write_score(case_dir, design_hash, bound=True)
+    case = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+    case["status"] = "built"                    # claims to be current but not solved
+    (case_dir / "case.json").write_text(json.dumps(case), encoding="utf-8")
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash, _guard(design_hash, case_dir))
+    _assert_blocked(value, terms, sf.VERIFIED_CACHE_UNVERIFIED_CASE)
+
+
+def test_verified_cache_blocks_a_changed_physical_declaration(verified_case, monkeypatch):
+    """Same bytes, different declared basis: the binding no longer describes this case."""
+    run_dir, design_hash, case_dir = verified_case
+    _write_score(case_dir, design_hash, bound=True)
+    guard = _guard(design_hash, case_dir)
+    guard["physical_inputs"] = dict(guard["physical_inputs"], solver="declared something else")
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash, guard)
+    _assert_blocked(value, terms, sf.VERIFIED_CACHE_STALE_EVIDENCE)
+
+
+def test_verified_cache_blocks_on_a_broken_guard_instead_of_raising(verified_case, monkeypatch):
+    """A guard that cannot even be evaluated is a blocker row, never an exception."""
+    run_dir, design_hash, case_dir = verified_case
+    _write_score(case_dir, design_hash, bound=True)
+    guard = _guard(design_hash, case_dir)
+    guard["replay_case_dir"] = 12345             # not path-like: Path() raises
+    _no_solver(monkeypatch)
+
+    value, terms = _vc_terms(run_dir, design_hash, guard)
+    _assert_blocked(value, terms, sf.VERIFIED_CACHE_MALFORMED)
+
+
+def test_frozen_v2_scoring_is_unaffected_by_the_guard(verified_case, monkeypatch):
+    """The default path (no guard) still writes the v2 score and no verified-cache key at all."""
+    run_dir, design_hash, case_dir = verified_case
+    payload = _write_score(case_dir, design_hash, bound=False)
+    _no_solver(monkeypatch)
+
+    value, terms = _terms_for(run_dir, design_hash, _cache_dir(run_dir))   # default path
+
+    assert terms["speaker_status"] == "solved", terms
+    assert terms["speaker_cache"] == "hit"
+    assert terms["speaker_score_id"] == "speaker_l_spk_v2"
+    assert terms["speaker_l_spk"] == pytest.approx(payload["l_spk"], abs=0.0)
+    assert value == pytest.approx(payload["l_spk"] + sf.KAPPA * 0.5, abs=0.0)
+    assert not any(key.startswith("speaker_verified_cache") for key in terms)
+    written = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
+    assert "verified_cache" not in written
+    assert written["score_id"] == "speaker_l_spk_v2"
+
+
+# --------------------------------------------------------------------------- driver-exit physical cache identity
+# Required regression coverage (2026-12-14): changing the resolved driver exit must never return
+# an incompatible installed result; repeated identical physics hits; historical v2 reuse only
+# under explicit legacy justification; malformed/missing identity refuses without fallback.
+
+def _exit_sensitive_fakes(monkeypatch):
+    """CPU spies: build writes a mesh keyed by the resolved exit; score derives L_spk from it."""
+    from types import SimpleNamespace
+    from hornlab_search.system import speaker_solve as ss
+
+    calls = {"build": 0, "solve": 0}
+
+    def build(design, cfg, box, case_dir, *, half=True, label=None, **kw):
+        calls["build"] += 1
+        case_dir = Path(case_dir)
+        case_dir.mkdir(parents=True, exist_ok=True)
+        drv = (getattr(cfg, "brief", None) or {}).get("driver") or {}
+        tag = f"{drv.get('exit_radius_mm')}:{drv.get('exit_angle_deg')}:{box}:{half}:{kw.get('pose_offset_mm')}"
+        (case_dir / "mesh.msh").write_bytes(tag.encode())
+        return SimpleNamespace(record={"design_hash": Path(case_dir).name, "box": str(box)},
+                               mesh_path=case_dir / "mesh.msh", info={"points": 10},
+                               frame_origin_m=(0.0, 0.0, 0.0))
+
+    def solve(mesh_path, info, freqs, *args, **kwargs):
+        calls["solve"] += 1
+        return _fake_response(freqs), 2.5
+
+    def score(case_dir, design_dir):
+        manifest = json.loads((Path(case_dir) / "case.json").read_text(encoding="utf-8"))["physical_inputs"]
+        ex = manifest["driver_exit"]
+        l_spk = 1.0 + float(ex["radius_mm"]) / 10.0 + float(ex["angle_deg"]) / 100.0
+        return SimpleNamespace(l_spk=l_spk, terms={"score_id": sf.SCORE_ID,
+                                                   "l_spk_installed_only": l_spk},
+                               freqs_hz=list(installed_frequencies()),
+                               choice=SimpleNamespace(xo_hz=900.0, crossover_type="LR4",
+                                                      relative_delay_ms=0.0,
+                                                      polarity_woofer=1.0))
+
+    monkeypatch.setattr(ss, "build_installed", build)
+    monkeypatch.setattr(ss, "solve_installed", solve)
+    monkeypatch.setattr(sf, "_score_stored", score)
+    monkeypatch.delenv(sf.MODEL_ENV, raising=False)
+    return calls
+
+
+def test_driver_exit_change_cannot_reuse_installed_result(tmp_path, monkeypatch):
+    """The verified reproducer, fixed: three exits solve once each and never cross-hit."""
+    calls = _exit_sensitive_fakes(monkeypatch)
+    cache_dir = tmp_path / "cache"
+    design_hash = "abcdef123456"
+    design = _design(design_hash)
+    run_dir = tmp_path / "run"
+    (run_dir / "designs" / design_hash).mkdir(parents=True)
+    exits = [(18.0, 2.0), (12.7, 2.0), (12.7, 7.0)]
+    cfgs = {e: _cfg(*e) for e in exits}
+    manifests = {e: sf.resolved_physical_inputs(design, cfgs[e], box="12in", model="half",
+                                                 design_hash=design_hash) for e in exits}
+    digests = {e: sf.physical_identity_digest(m) for e, m in manifests.items()}
+    identities = {e: sf.speaker_identity("12in", "half", physical_identity=digests[e],
+                                         pose_offset_mm=None) for e in exits}
+    dirs = {e: sf.speaker_case_dir(cache_dir, design_hash, box="12in", model="half",
+                                   physical_identity=digests[e]) for e in exits}
+    assert len(set(digests.values())) == len(exits) == len(set(identities.values()))
+    assert len(set(str(p) for p in dirs.values())) == len(exits)
+    assert [manifests[e]["driver_exit"]["legacy"] for e in exits] == [True, False, False]
+
+    first = {}
+    for e in exits:
+        value, terms = sf.speaker_terms_for(
+            design, cfgs[e], run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
+            backend=None, f_value=0.5,
+            f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0}, cache_dir=cache_dir)
+        first[e] = (value, terms)
+        assert terms["speaker_status"] == "solved" and terms["speaker_cache"] == "solved"
+        assert terms["speaker_case_dir"] == str(dirs[e])
+        expected_l = 1.0 + e[0] / 10.0 + e[1] / 100.0
+        assert terms["speaker_l_spk"] == pytest.approx(expected_l)
+    assert calls == {"build": 3, "solve": 3}
+    # Repeat identical physical configuration: hit, no solver call, same result.
+    for e in exits:
+        value, terms = sf.speaker_terms_for(
+            design, cfgs[e], run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
+            backend=None, f_value=0.5,
+            f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0}, cache_dir=cache_dir)
+        assert terms["speaker_cache"] == "hit" and terms["speaker_status"] == "solved"
+        assert value == pytest.approx(first[e][0])
+    assert calls == {"build": 3, "solve": 3}
+
+
+def test_physical_input_manifest_binds_exit_source_geometry_cabinet_placement_numerical():
+    design_hash = "abcdef123456"
+    cfg = _cfg()
+    manifest = sf.resolved_physical_inputs(_design(design_hash), cfg, box="12in",
+                                           model="half", design_hash=design_hash)
+    assert manifest["schema"] == sf.PHYSICAL_IDENTITY_SCHEMA
+    assert manifest["driver_exit"]["radius_mm"] == 18.0
+    assert manifest["driver_exit"]["angle_deg"] == 2.0
+    assert manifest["driver_exit"]["legacy"] is True
+    assert manifest["source"]["cap"] == "auto" and manifest["source"]["source_motion"] == "axial"
+    assert manifest["geometry"]["effective_scale"] == 1.0
+    assert manifest["geometry"]["mesh_spec"]["epw"] == float(cfg.mesh.epw)
+    assert manifest["geometry"]["mesh_spec"]["f_max_hz"] == 4000.0
+    assert manifest["geometry"]["mesh_cache_key"]
+    assert manifest["cabinet"]["box"] == "12in"
+    assert manifest["cabinet"]["box_parameters"]["width_m"] == pytest.approx(0.42)
+    assert len(manifest["cabinet"]["cabinet_mesh_sha256"]) == 64
+    assert manifest["placement"]["pose_offset_mm"] == [0.0, 0.0, 0.0]
+    assert manifest["numerical"]["model"] == "half"
+    assert manifest["numerical"]["grid_id"] == installed_grid_id()
+    assert manifest["numerical"]["solver"]["mesh_scale"] == 1.0
+    assert manifest["numerical"]["solver"]["backend"] == "beat_cuda"
+
+    base_digest = sf.physical_identity_digest(manifest)
+    variants = {
+        "exit_radius": _cfg(12.7, 2.0),
+        "exit_angle": _cfg(18.0, 7.0),
+        "source_cap": _cfg(18.0, 2.0, source_cap=60.0),
+        "epw": _cfg(18.0, 2.0, epw=float(cfg.mesh.epw) + 1.0),
+    }
+    for label, variant in variants.items():
+        changed = sf.resolved_physical_inputs(_design(design_hash), variant, box="12in",
+                                               model="half", design_hash=design_hash)
+        assert sf.physical_identity_digest(changed) != base_digest, label
+    for change in ({"box": "10in"}, {"model": "full"},
+                   {"pose_offset_mm": (0.0, 5.0, 0.0)},
+                   {"design_hash": "123456abcdef"}):
+        kwargs = {"box": "12in", "model": "half", "design_hash": design_hash,
+                  "pose_offset_mm": None}
+        kwargs.update(change)
+        dh = kwargs["design_hash"]
+        changed = sf.resolved_physical_inputs(_design(dh), cfg, **kwargs)
+        assert sf.physical_identity_digest(changed) != base_digest, change
+
+
+def test_dsp_only_change_keeps_physical_identity_and_cache_hit(tmp_path, monkeypatch):
+    calls = _install_case_fakes(monkeypatch, seconds=7.5)
+    cache_dir = tmp_path / "cache"
+    design_hash = "c0ffee123456"
+    run_dir = tmp_path / "runs" / "20261214T000000Z-screen-dsp001"
+    (run_dir / "designs" / design_hash).mkdir(parents=True)
+    base_cfg = _cfg()
+    base_manifest = sf.resolved_physical_inputs(_design(design_hash), base_cfg, box="12in",
+                                                model="half", design_hash=design_hash)
+    base_digest = sf.physical_identity_digest(base_manifest)
+    value_a, terms_a = _terms_for(run_dir, design_hash, cache_dir, cfg=base_cfg)
+    assert terms_a["speaker_cache"] == "solved"
+
+    dsp_cfg = dataclasses.replace(
+        base_cfg,
+        weights={"cov_profile": 2.0, "flat": 1.0},
+        target_raw={"band_lo_hz": 350.0, "band_hi_hz": 8000.0},
+        search=dataclasses.replace(base_cfg.search, fitness="home_w1_v1"),
+        brief={**base_cfg.brief, "weights": {"cov_profile": 2.0},
+               "target": {**base_cfg.brief["target"], "band_hi_hz": 8000.0}})
+    dsp_manifest = sf.resolved_physical_inputs(_design(design_hash), dsp_cfg, box="12in",
+                                               model="half", design_hash=design_hash)
+    assert sf.physical_identity_digest(dsp_manifest) == base_digest
+    assert dsp_manifest == base_manifest
+    value_b, terms_b = _terms_for(run_dir, design_hash, cache_dir, cfg=dsp_cfg)
+    assert terms_b["speaker_cache"] == "hit" and terms_b["speaker_status"] == "solved"
+    assert value_b == pytest.approx(value_a, abs=0.0)
+    assert calls["solve"] == 1, "a DSP/scoring-only change must retain the compatible physical fields"
+
+
+def test_tampered_or_incompatible_manifests_fail_closed(tmp_path, monkeypatch):
+    calls = _install_case_fakes(monkeypatch, seconds=3.0)
+    cache_dir = tmp_path / "cache"
+    design_hash = "deadbeef0001"
+    run_dir = tmp_path / "runs" / "20261214T000000Z-screen-tamp01"
+    (run_dir / "designs" / design_hash).mkdir(parents=True)
+    cfg = _cfg()
+    manifest = sf.resolved_physical_inputs(_design(design_hash), cfg, box="12in",
+                                           model="half", design_hash=design_hash)
+    ident = sf.physical_identity_digest(manifest)
+    _terms_for(run_dir, design_hash, cache_dir, cfg=cfg)
+    case_dir = sf.speaker_case_dir(cache_dir, design_hash, box="12in", model="half",
+                                   physical_identity=ident)
+    assert calls["solve"] == 1
+
+    def changed(score_fn, case_fn):
+        score = json.loads((case_dir / "score.json").read_text(encoding="utf-8"))
+        case = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+        score_fn(score)
+        case_fn(case)
+        (case_dir / "score.json").write_text(json.dumps(score), encoding="utf-8")
+        (case_dir / "case.json").write_text(json.dumps(case), encoding="utf-8")
+
+    def reset():
+        # Rebuild from scratch by deleting and solving again.
+        shutil.rmtree(case_dir)
+        calls_before = calls["solve"]
+        _terms_for(run_dir, design_hash, cache_dir, cfg=cfg)
+        assert calls["solve"] == calls_before + 1
+
+    tamper = [
+        (lambda s: s["physical_inputs"]["driver_exit"].__setitem__("angle_deg", 7.0), lambda c: None),
+        (lambda s: s.__setitem__("physical_identity", "0" * 64), lambda c: None),
+        (lambda s: None, lambda c: c["producer_manifest"].__setitem__("fields_sha256", "0" * 64)),
+        (lambda s: None, lambda c: c["physical_inputs"]["cabinet"]["box_parameters"].__setitem__("width_m", 0.999)),
+        (lambda s: None, lambda c: c.__setitem__("physical_identity", "1" * 64)),
+        (lambda s: None, lambda c: c["producer_manifest"].__setitem__("mesh_sha256", "2" * 64)),
+    ]
+    for i, (score_fn, case_fn) in enumerate(tamper):
+        changed(score_fn, case_fn)
+        assert sf._cache_is_current(case_dir, design_hash, "12in", "half",
+                                    expected_physical=manifest,
+                                    expected_physical_identity=ident) is None, i
+        reset()
+
+
+def _write_legacy_v2_case(cache_dir: Path, design_hash: str, *, cfg, l_spk: float = 4.2):
+    """A pre-manifest v2 case in the historical legacy directory.
+
+    The v2 record has no driver-exit record at all, which is the point: ``cfg`` is the configuration
+    that *claims* to have produced it, and a test can write the same directory from an alternate
+    exit to reproduce the reverse collision.
+    """
+    manifest = sf.resolved_physical_inputs(_design(design_hash), cfg, box="12in",
+                                           model="half", design_hash=design_hash)
+    legacy_dir = sf.legacy_speaker_case_dir(cache_dir, design_hash, box="12in", model="half")
+    legacy_dir.mkdir(parents=True, exist_ok=True)
+    mesh = b"legacy v2 installed mesh\n"
+    (legacy_dir / "mesh.msh").write_bytes(mesh)
+    _fields_on_grid(legacy_dir, manifest)
+    fields = (legacy_dir / "fields.npz").read_bytes()
+    case = {
+        "schema": "hornlab-two-way-library-v1", "status": "solved",
+        "design_hash": design_hash, "box": "12in",
+        "box_parameters": manifest["cabinet"]["box_parameters"],
+        "cabinet_mesh_sha256": manifest["cabinet"]["cabinet_mesh_sha256"],
+        "elements_per_wavelength": manifest["geometry"]["mesh_spec"]["epw"],
+        "f_max_hz": manifest["geometry"]["mesh_spec"]["f_max_hz"],
+        "distance_m": manifest["numerical"]["solver"]["distance_m"],
+        "frequencies": int(manifest["numerical"]["n_frequencies"]),
+        "mesh": {"sha256": hashlib.sha256(mesh).hexdigest()},
+        "solver_meta": {
+            "angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, +Y on vertical",
+            "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)",
+            "cuda_fused": True, "source_motion": "axial", "spl_reference": "absolute dB"},
+    }
+    (legacy_dir / "case.json").write_text(json.dumps(case), encoding="utf-8")
+    score = {
+        "cache_schema": sf.LEGACY_CACHE_SCHEMA, "score_id": sf.SCORE_ID,
+        "design_hash": design_hash, "box": "12in",
+        "n_frequencies": int(installed_frequencies().size),
+        "grid_id": installed_grid_id(), "model": "half",
+        "score_frequencies": int(manifest["numerical"]["n_frequencies"]),
+        "mesh_sha256": hashlib.sha256(mesh).hexdigest(),
+        "fields_sha256": hashlib.sha256(fields).hexdigest(),
+        "seconds": 9.0, "dofs": 50, "l_spk": float(l_spk), "terms": {"score_id": sf.SCORE_ID},
+    }
+    (legacy_dir / "score.json").write_text(json.dumps(score), encoding="utf-8")
+    return legacy_dir
+
+
+def _fake_choice_score(l_spk=4.2):
+    from types import SimpleNamespace
+
+    return SimpleNamespace(l_spk=l_spk, terms={"score_id": sf.SCORE_ID,
+                                               "l_spk_installed_only": l_spk},
+                           freqs_hz=list(installed_frequencies()),
+                           choice=SimpleNamespace(xo_hz=900.0, crossover_type="LR4",
+                                                  relative_delay_ms=0.0, polarity_woofer=1.0))
+
+
+def test_ambiguous_legacy_v2_is_never_served_automatically(tmp_path, monkeypatch):
+    """2026-12-14 audit FAIL 2, both directions.
+
+    The requested configuration cannot prove which exit produced a pre-manifest v2 field, so an
+    18 mm / 2 deg request must never be answered from the shared legacy directory - even when that
+    directory was in fact produced by a 12.7 mm exit.  The automatic path re-solves into this
+    request's v3 identity; the historical bytes stay untouched; the explicit legacy predicate still
+    shows why the automatic refusal is required.
+    """
+    from types import SimpleNamespace
+    from hornlab_search.system import speaker_solve as ss
+
+    cache_dir = tmp_path / "cache"
+    design_hash = "1e6ac1234567"
+    run_dir = tmp_path / "run"
+    (run_dir / "designs" / design_hash).mkdir(parents=True)
+    legacy_cfg = _cfg()                                   # 18 mm / 2 deg request
+    alternate_cfg = _cfg(12.7, 2.0)                       # the exit that actually produced it
+    legacy_dir = _write_legacy_v2_case(cache_dir, design_hash, cfg=alternate_cfg)
+    original_score = (legacy_dir / "score.json").read_bytes()
+    original_fields = (legacy_dir / "fields.npz").read_bytes()
+
+    # The ambiguity is real: asked directly, the legacy predicate accepts this directory.
+    legacy_manifest = sf.resolved_physical_inputs(
+        _design(design_hash), legacy_cfg, box="12in", model="half", design_hash=design_hash)
+    assert sf._legacy_reuse_justified(legacy_manifest) is True
+    assert sf._cache_is_current(
+        legacy_dir, design_hash, "12in", "half", expected_physical=legacy_manifest,
+        expected_physical_identity=sf.physical_identity_digest(legacy_manifest),
+        legacy=True) is not None
+
+    monkeypatch.setattr(ss, "build_installed",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("no build expected")))
+    monkeypatch.setattr(ss, "solve_installed",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("no solve expected")))
+    monkeypatch.setattr(sf, "_score_stored", lambda *a, **k: _fake_choice_score(4.2))
+    solved_calls = {"n": 0}
+
+    def fake_store(design, cfg_, *, case_dir, box, backend, design_hash, half=True,
+                   runs_root=None, pose_offset_mm=None, physical_inputs=None,
+                   physical_identity=None):
+        solved_calls["n"] += 1
+        Path(case_dir).mkdir(parents=True, exist_ok=True)
+        (Path(case_dir) / "mesh.msh").write_bytes(b"new exit mesh")
+        (Path(case_dir) / "fields.npz").write_bytes(b"new exit fields")
+        return {"case_dir": str(case_dir), "seconds": 1.0, "dofs": 10, "n_frequencies": 28}
+
+    monkeypatch.setattr(sf, "_solve_and_store", fake_store)
+
+    value, terms = _terms_for(run_dir, design_hash, cache_dir, cfg=legacy_cfg)
+    assert terms["speaker_status"] == "solved"
+    assert terms["speaker_cache"] == "solved", "an ambiguous v2 record must never be a hit"
+    assert terms["speaker_legacy_v2_refused"] is True
+    assert terms["speaker_legacy_cache_refused"] == str(legacy_dir)
+    assert solved_calls["n"] == 1
+    assert terms["speaker_case_dir"] != str(legacy_dir)
+    assert (legacy_dir / "score.json").read_bytes() == original_score
+    assert (legacy_dir / "fields.npz").read_bytes() == original_fields
+
+    # The alternate exit solves into its own v3 identity directory: never the legacy one.
+    value2, terms2 = _terms_for(run_dir, design_hash, cache_dir, cfg=alternate_cfg)
+    assert terms2["speaker_status"] == "solved" and terms2["speaker_cache"] == "solved"
+    assert solved_calls["n"] == 2 and terms2["speaker_case_dir"] != str(legacy_dir)
+    assert (legacy_dir / "score.json").read_bytes() == original_score
+
+    # Malformed exit must refuse outright, never fall back to the legacy record or solve.
+    bad_cfg = dataclasses.replace(legacy_cfg, brief={**legacy_cfg.brief,
+                                                    "driver": {"exit_radius_mm": "bad", "exit_angle_deg": 2.0}})
+    value3, terms3 = _terms_for(run_dir, design_hash, cache_dir, cfg=bad_cfg)
+    assert value3 == sf.UNSOLVED_VALUE
+    assert terms3["speaker_status"] == "physical_identity_invalid"
+    assert solved_calls["n"] == 2
+    assert (legacy_dir / "score.json").read_bytes() == original_score
+
+
+def test_physical_scale_and_placement_changes_invalidate_reuse(tmp_path, monkeypatch):
+    calls = _install_case_fakes(monkeypatch, seconds=4.0)
+    cache_dir = tmp_path / "cache"
+    design_hash = "5ca1e1234567"
+    run_dir = tmp_path / "runs" / "20261214T000000Z-screen-scale1"
+    (run_dir / "designs" / design_hash).mkdir(parents=True)
+    base = _cfg()
+    _, terms0 = _terms_for(run_dir, design_hash, cache_dir, cfg=base)
+    assert terms0["speaker_cache"] == "solved" and calls["solve"] == 1
+    base_manifest = sf.resolved_physical_inputs(_design(design_hash), base, box="12in",
+                                                model="half", design_hash=design_hash)
+    base_id = sf.physical_identity_digest(base_manifest)
+
+    variants = [
+        ("epw", _cfg(18.0, 2.0, epw=float(base.mesh.epw) + 1.0), {}),
+        ("source_cap", _cfg(18.0, 2.0, source_cap=60.0), {}),
+        ("box", base, {"box": "10in"}),
+        ("pose", base, {"pose_offset_mm": (0.0, 5.0, 0.0)}),
+    ]
+    expected_solves = 1
+    for label, cfg_, kw in variants:
+        value, terms = _terms_for(run_dir, design_hash, cache_dir, cfg=cfg_, **kw)
+        expected_solves += 1
+        assert terms["speaker_cache"] == "solved", label
+        assert calls["solve"] == expected_solves, label
+        manifest = sf.resolved_physical_inputs(
+            _design(design_hash), cfg_, box=kw.get("box", "12in"),
+            model="half", design_hash=design_hash,
+            pose_offset_mm=kw.get("pose_offset_mm"))
+        assert sf.physical_identity_digest(manifest) != base_id, label
+
+
+def test_malformed_or_missing_source_identity_is_refused_without_fallback(tmp_path, monkeypatch):
+    cache_dir = tmp_path / "cache"
+    design_hash = "ab5e21234567"
+    run_dir = tmp_path / "run"
+    (run_dir / "designs" / design_hash).mkdir(parents=True)
+    base = _cfg()
+    _write_legacy_v2_case(cache_dir, design_hash, cfg=base)
+    solves = {"n": 0}
+
+    from hornlab_search.system import speaker_solve as ss
+    monkeypatch.setattr(ss, "build_installed",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("no build on refusal")))
+    monkeypatch.setattr(ss, "solve_installed",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("no solve on refusal")))
+    monkeypatch.setattr(sf, "_solve_and_store",
+                        lambda *a, **k: (solves.__setitem__("n", solves["n"] + 1),
+                                         (_ for _ in ()).throw(AssertionError("no solve on refusal")))[1])
+    bad_cfgs = [
+        dataclasses.replace(base, brief=None),
+        dataclasses.replace(base, brief={**base.brief, "driver": {"exit_radius_mm": 18.0}}),
+        dataclasses.replace(base, brief={**base.brief, "driver": {"exit_radius_mm": "18", "exit_angle_deg": 2.0}}),
+        dataclasses.replace(base, brief={**base.brief, "driver": {"exit_radius_mm": float("nan"), "exit_angle_deg": 2.0}}),
+        dataclasses.replace(base, brief={**base.brief, "driver": {"exit_radius_mm": 18.0, "exit_angle_deg": 2.0},
+                                         "source": {"cap": -1.0}}),
+    ]
+    for cfg_bad in bad_cfgs:
+        with pytest.raises(sf.PhysicalIdentityError):
+            sf.resolved_physical_inputs(_design(design_hash), cfg_bad, box="12in",
+                                        model="half", design_hash=design_hash)
+        with pytest.raises(sf.PhysicalIdentityError):
+            sf.speaker_identity("12in", "half", cfg=cfg_bad, design=_design(design_hash))
+        value, terms = _terms_for(run_dir, design_hash, cache_dir, cfg=cfg_bad)
+        assert value == sf.UNSOLVED_VALUE
+        assert terms["speaker_status"] == "physical_identity_invalid"
+    # malformed pose offset is also refused before any cache/solver path
+    value, terms = _terms_for(run_dir, design_hash, cache_dir, cfg=base,
+                              pose_offset_mm=(0.0, "up"))
+    assert value == sf.UNSOLVED_VALUE and terms["speaker_status"] == "physical_identity_invalid"
+    assert solves["n"] == 0
+
+
+def test_no_real_solver_is_called_during_cpu_cache_regression(stored_speaker_case, monkeypatch):
+    from hornlab_search.system import speaker_solve as ss
+
+    run_dir, design_hash, score = stored_speaker_case
+    monkeypatch.setattr(ss, "build_installed",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("no real build")))
+    monkeypatch.setattr(ss, "solve_installed",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("no real solve")))
+    value, terms = _terms_for(run_dir, design_hash, _cache_dir(run_dir))
+    assert terms["speaker_status"] == "solved" and terms["speaker_cache"] == "hit"
+    assert value == pytest.approx(float(score.l_spk) + sf.KAPPA * 0.5)
+
+
+# --------------------------------------------------------------------------- grid integrity (P0-A)
+#
+# 2026-12-14 independent audit FAIL 1: ``_solve_and_store`` published a 51-frequency reference
+# field under a requested 28-frequency physical identity, and ``_cache_is_current`` never read the
+# stored frequency vector.  These are the negative regressions: every one of them must refuse, and
+# a refusal must leave no reusable artifact behind.
+
+def _grid_fixture(tmp_path, *, request_grid="search", return_freqs=None, mutate=None):
+    """Build a fake solver that answers on ``return_freqs`` (default: the requested grid)."""
+    from types import SimpleNamespace
+
+    from hornlab_search.system import speaker_solve as ss
+    from hornlab_search.system.speaker_solve import installed_grid_frequencies
+
+    requested = np.asarray(installed_grid_frequencies(request_grid), dtype=float)
+    returned = np.asarray(requested if return_freqs is None else return_freqs, dtype=float)
+    response = _fake_response(returned)
+    if mutate is not None:
+        mutate(response)
+    state = {"requested": requested, "calls": 0}
+
+    def build(design, cfg, box, case_dir, *, half=True, label=None, **kw):
+        case_dir = Path(case_dir)
+        case_dir.mkdir(parents=True, exist_ok=True)
+        (case_dir / "mesh.msh").write_bytes(b"synthetic installed mesh\n")
+        return SimpleNamespace(record={"design_hash": Path(case_dir).name, "box": str(box),
+                                       "model": "half" if half else "full"},
+                               mesh_path=case_dir / "mesh.msh", info={"points": 10},
+                               frame_origin_m=(0.0, 0.0, 0.0))
+
+    def solve(mesh_path, info, freqs, *args, **kwargs):
+        state["calls"] += 1
+        state["asked"] = np.asarray(freqs, dtype=float)
+        return state["response"], 1.0
+
+    orig_build, orig_call = ss.build_installed, ss.solve_installed
+    ss.build_installed, ss.solve_installed = build, solve
+    state["response"] = response
+    return SimpleNamespace(state=state, restore=lambda: (
+        setattr(ss, "build_installed", orig_build), setattr(ss, "solve_installed", orig_call)))
+
+
+def test_a_reference_grid_answer_to_a_search_request_is_refused_without_publishing(
+        tmp_path, monkeypatch):
+    with np.load(STORED_CASE / "fields.npz") as z:
+        reference = np.asarray(z["freqs_hz"], dtype=float)
+    assert reference.size == 51
+    fixture = _grid_fixture(tmp_path, return_freqs=reference)
+    try:
+        case_dir = tmp_path / "case"
+        with pytest.raises(sf.PhysicalIdentityError) as err:
+            sf._solve_and_store(None, None, case_dir=case_dir, box="12in", backend=None,
+                                design_hash="a" * 12, half=True)
+    finally:
+        fixture.restore()
+    assert "51 frequencies" in str(err.value) and "28-point" in str(err.value)
+    assert fixture.state["asked"].size == 28
+    assert not (case_dir / "fields.npz").exists()
+    assert not (case_dir / "fields.partial.npz").exists()
+    if (case_dir / "case.json").exists():
+        record = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+        assert record.get("status") != "solved"
+        assert record.get("physical_identity") is None
+
+
+def test_a_search_grid_answer_to_a_reference_request_is_refused(tmp_path):
+    with np.load(STORED_CASE / "fields.npz") as z:
+        reference = np.asarray(z["freqs_hz"], dtype=float)
+    search = np.asarray(installed_frequencies(), dtype=float)
+    assert reference.size == 51 and search.size == 28
+    design_hash = "b" * 12
+    manifest = sf.resolved_physical_inputs(
+        _design(design_hash), _cfg(), box="12in", model="half", design_hash=design_hash,
+        grid="full")
+    assert manifest["numerical"]["n_frequencies"] == 51
+    fixture = _grid_fixture(tmp_path, request_grid="full", return_freqs=search)
+    try:
+        case_dir = tmp_path / "case"
+        with pytest.raises(sf.PhysicalIdentityError) as err:
+            sf._solve_and_store(None, None, case_dir=case_dir, box="12in", backend=None,
+                                design_hash=design_hash, half=True,
+                                physical_inputs=manifest,
+                                physical_identity=sf.physical_identity_digest(manifest))
+    finally:
+        fixture.restore()
+    assert "28 frequencies" in str(err.value) and "51-point" in str(err.value)
+    assert fixture.state["asked"].size == 51
+    assert not (case_dir / "fields.npz").exists()
+
+
+@pytest.mark.parametrize("label,tweaks", [
+    ("same_count_shifted", {"values": "shift"}),
+    ("reordered", {"order": "swap"}),
+    ("duplicated", {"values": "dup"}),
+    ("nonfinite", {"values": "nan"}),
+])
+def test_a_grid_that_is_not_the_requested_vector_is_refused(label, tweaks):
+    from hornlab_search.system.speaker_solve import installed_grid_frequencies
+
+    wanted = np.asarray(installed_grid_frequencies("search"), dtype=float)
+    got = wanted.copy()
+    if tweaks.get("values") == "shift":
+        got[7] = got[7] + 0.25
+    elif tweaks.get("values") == "dup":
+        got[7] = got[6]
+    elif tweaks.get("values") == "nan":
+        got[7] = np.nan
+    if tweaks.get("order") == "swap":
+        got[4], got[5] = got[5], got[4]
+    problem = sf._grid_problem(got, wanted)
+    assert problem is not None, label
+    with pytest.raises(sf.PhysicalIdentityError):
+        sf._check_grid_vector(got, wanted, where=label)
+    # A matching count alone never satisfies the guard.
+    assert got.size == wanted.size
+
+
+def test_field_arrays_dimensioned_on_another_grid_are_refused():
+    from hornlab_search.system.speaker_solve import installed_grid_frequencies
+
+    wanted = np.asarray(installed_grid_frequencies("search"), dtype=float)
+    with np.load(STORED_CASE / "fields.npz") as z:
+        reference = np.asarray(z["pressure"])          # 51 frequencies
+        reference_freqs = np.asarray(z["freqs_hz"], dtype=float)
+        angles = np.asarray(z["angles_deg"], dtype=float)
+    assert reference.shape[0] == 51
+    with pytest.raises(sf.PhysicalIdentityError):
+        sf._check_field_arrays(freqs=wanted, angles=angles, tags=[2, 3, 4],
+                               pressure=reference, balloon=reference[:, :, 0, :],
+                               where="fixture")
+    # The same arrays on their own grid are accepted: the guard is about consistency, not size.
+    sf._check_field_arrays(freqs=reference_freqs, angles=angles, tags=[2, 3, 4],
+                           pressure=reference, balloon=np.ones((reference.shape[0], 3, 2048)),
+                           where="fixture")
+
+
+def test_a_persisted_case_whose_fields_are_on_another_grid_is_not_served(tmp_path, monkeypatch):
+    """Both read boundaries refuse a case whose manifest says 28 but whose fields are 51."""
+    with np.load(STORED_CASE / "fields.npz") as z:
+        reference = np.asarray(z["freqs_hz"], dtype=float)
+    design_hash = "c" * 12
+    manifest, identity, cfg, design = _manifest_for(design_hash)
+    case_dir = _case(tmp_path, design_hash, cfg=cfg, design=design)
+    _coherent_case(case_dir, design_hash, manifest=manifest, identity=identity,
+                   fields_source=STORED_CASE / "fields.npz", field_frequencies=reference)
+    payload = {
+        "cache_schema": sf.CACHE_SCHEMA, "score_id": sf.SCORE_ID,
+        "design_hash": design_hash, "box": "12in",
+        "n_frequencies": int(installed_frequencies().size),
+        "grid_id": installed_grid_id(), "model": "half", "score_frequencies": 28,
+        "mesh_sha256": hashlib.sha256((case_dir / "mesh.msh").read_bytes()).hexdigest(),
+        "fields_sha256": hashlib.sha256((case_dir / "fields.npz").read_bytes()).hexdigest(),
+        "pose_offset_mm": manifest["placement"]["pose_offset_mm"],
+        "physical_identity": identity, "physical_inputs": manifest,
+        "seconds": 1.0, "dofs": 100, "l_spk": 2.0, "terms": {"score_id": sf.SCORE_ID},
+    }
+    (case_dir / "score.json").write_text(json.dumps(payload, default=str), encoding="utf-8")
+
+    assert sf._cache_is_current(case_dir, design_hash, "12in", "half") is None
+    assert sf.fields_case_record(case_dir, design_hash, "12in", "half",
+                                 expected_physical=manifest,
+                                 expected_physical_identity=identity) is None
+
+    # The scoring path must re-solve rather than serve the mismatched field.
+    calls = _install_case_fakes(monkeypatch, seconds=3.0)
+    run_dir = tmp_path / "runs" / "20261214T000000Z-screen-gridbad"
+    (run_dir / "designs" / design_hash).mkdir(parents=True)
+    _, terms = sf.speaker_terms_for(
+        design, cfg, run_dir=run_dir, design_dir=run_dir / "designs" / design_hash,
+        backend=None, f_value=0.5,
+        f_terms={"w1_h_mean_deg": 80.0, "w1_v_mean_deg": 50.0},
+        cache_dir=_cache_dir(run_dir))
+    assert terms["speaker_cache"] == "solved" and calls["solve"] == 1
+
+
+def test_a_refused_solve_leaves_no_reusable_artifact_and_a_retry_can_succeed(tmp_path):
+    with np.load(STORED_CASE / "fields.npz") as z:
+        reference = np.asarray(z["freqs_hz"], dtype=float)
+    good = _fake_response(np.asarray(installed_frequencies(), dtype=float))
+    case_dir = tmp_path / "case"
+    fixture = _grid_fixture(tmp_path, return_freqs=reference)
+    try:
+        with pytest.raises(sf.PhysicalIdentityError):
+            sf._solve_and_store(None, None, case_dir=case_dir, box="12in", backend=None,
+                                design_hash="d" * 12, half=True)
+        assert not (case_dir / "fields.npz").exists()
+        assert not (case_dir / "fields.partial.npz").exists()
+
+        # A later, correct answer on the requested grid publishes normally.
+        fixture.state["response"] = good
+        result = sf._solve_and_store(None, None, case_dir=case_dir, box="12in", backend=None,
+                                     design_hash="d" * 12, half=True)
+    finally:
+        fixture.restore()
+    assert fixture.state["calls"] == 2 and result["n_frequencies"] == 28
+    with np.load(case_dir / "fields.npz") as z:
+        assert np.array_equal(np.asarray(z["freqs_hz"], dtype=float),
+                              np.asarray(installed_frequencies(), dtype=float))

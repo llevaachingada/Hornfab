@@ -278,10 +278,39 @@ def test_resolver_accepts_unambiguous_bare_hash():
 
 
 @requires_local_path(str(CAMPAIGN / "cases" / "LEAD-500__12in__pose_x50_y0" / "case.json"))
-def test_resolver_refuses_a_posed_case():
+def test_resolver_carries_a_posed_case_instead_of_forcing_the_flush_build():
+    """2026-12-14: the stored pose is now reproducible, not a refusal.
+
+    The historical barrier refused every non-zero ``pose_offset_mm`` because ``build_installed``
+    only built the centred flush case.  That was a missing connection, not a physical limit, and a
+    resolver refusal is exactly how a legal pose gets silently replaced by the legacy placement.
+    The offset must now survive resolution so :func:`speaker_solve.build_installed` can consume it.
+    """
     posed = CAMPAIGN / "cases" / "LEAD-500__12in__pose_x50_y0" / "case.json"
-    with pytest.raises(ss.DesignResolutionError, match="pose"):
-        ss.resolve_case(posed, "12in")
+    resolved = ss.resolve_case(posed, "12in")
+    assert resolved.pose_offset_mm == (50.0, 0.0, 0.0)
+    assert resolved.pose_source == "manual_offset"   # provenance carried, never implied
+    # The library record omits a model declaration; the resolver reports that rather than
+    # inferring a half build from a file name.
+    assert resolved.declared_half is None
+
+
+def test_resolver_refuses_a_malformed_pose_offset(tmp_path):
+    record = {"design_hash": "0123456789ab", "box": "12in", "pose_offset_mm": [1.0, "up"]}
+    case = tmp_path / "case.json"
+    case.write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(ss.DesignResolutionError, match="pose offset"):
+        ss.resolve_case(case, "12in")
+
+
+def test_resolver_refuses_a_lateral_offset_on_a_half_model(tmp_path):
+    """The half model is mirror-symmetric about x = 0; an x offset cannot be reproduced."""
+    record = {"design_hash": "0123456789ab", "box": "12in", "half": True,
+              "pose_offset_mm": [25.0, 0.0, 0.0]}
+    case = tmp_path / "case.json"
+    case.write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(ss.DesignResolutionError, match="mirror"):
+        ss.resolve_case(case, "12in")
 
 
 def test_resolver_refuses_ambiguous_hash(tmp_path):

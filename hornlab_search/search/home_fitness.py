@@ -26,12 +26,30 @@ they never change the numeric value or any pre-existing key, so ``home_w1_v1`` k
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 
 import numpy as np
 
 from ..metrics import home_measurement as hm
 
 FITNESS_ID = "home_w1_v1"
+#: Owner gate 2026-12-14: one angle per plane must hold to 12.7 kHz. Same formula, weights and
+#: windows as ``home_w1_v1``; only the top of both W1 bands moves (8000 -> 12699.21 Hz, the HF
+#: audit's band-A edge). A different scale: never rank it against ``home_w1_v1``, J or L_spk.
+FITNESS_ID_12K7 = "home_w1_12k7_v1"
+BAND_HI_12K7_HZ = 12699.21
+HOME_POLICY_12K7 = replace(
+    hm.HOME_POLICY_V1,
+    h=replace(hm.HOME_POLICY_V1.h, band_hi_hz=BAND_HI_12K7_HZ),
+    v=replace(hm.HOME_POLICY_V1.v, band_hi_hz=BAND_HI_12K7_HZ),
+)
+HF_HOLD_MAX_DEG = 6.0             # provisional research threshold (owner, 2026-12-14), not a product gate
+HF_HOLD_POLICY = replace(
+    HOME_POLICY_12K7,
+    h=replace(HOME_POLICY_12K7.h, band_lo_hz=8000.0),
+    v=replace(HOME_POLICY_12K7.v, band_lo_hz=8000.0),
+)
+POLICIES = {FITNESS_ID: hm.HOME_POLICY_V1, FITNESS_ID_12K7: HOME_POLICY_12K7}
 FITNESS_CAP = 500.0
 UNMEASURED_FITNESS = 700.0
 LOAD_BAND_HZ = (900.0, 5600.0)
@@ -65,12 +83,45 @@ def load_deficit(freqs_hz, z_throat) -> tuple[float, float | None]:
     return float(value), float(re[band].min())
 
 
-def home_w1_fitness(resp, size_penalty: float = 0.0) -> tuple[float, dict]:
-    """``(fitness, terms)`` for one solved response. Never raises on a valid ``resp``."""
+def hf_hold(resp) -> dict:
+    """How far each plane strays above 8 kHz from the angle it established below 8 kHz.
+
+    Owner decision 2026-12-14 (D1): the reference is the ``home_w1_v1`` mean, not a mean refitted
+    to the high band, so a horn cannot pass by settling at a new, narrower angle. Log-frequency
+    RMS over 8-12.699 kHz. Reported, never part of the fitness value; ``hf_hold_pass`` applies the
+    provisional :data:`HF_HOLD_MAX_DEG` to both planes equally.
+    """
+    cut = dict(h_freqs_hz=resp.freqs_hz, h_angles_deg=resp.h_angles_deg, h_spl_db=resp.spl_h_db,
+               v_freqs_hz=resp.freqs_hz, v_angles_deg=resp.v_angles_deg, v_spl_db=resp.spl_v_db)
+    low = hm.measure_home(policy=hm.HOME_POLICY_V1, **cut)
+    top = hm.measure_home(policy=HF_HOLD_POLICY, **cut)
+    out: dict = {"hf_hold_status": top.status if top.status != hm.STATUS_VALID else low.status,
+                 "hf_hold_pass": None}
+    if out["hf_hold_status"] != hm.STATUS_VALID:
+        return out
+    worst = 0.0
+    for name in ("h", "v"):
+        steady = float(getattr(low, name).mean.value)
+        plane = getattr(top, name)
+        dev2 = float(plane.rms.value) ** 2 + (float(plane.mean.value) - steady) ** 2
+        out[f"hf_hold_{name}_steady_deg"] = steady
+        out[f"hf_hold_{name}_rms_deg"] = math.sqrt(dev2)
+        worst = max(worst, math.sqrt(dev2))
+    out["hf_hold_pass"] = worst <= HF_HOLD_MAX_DEG
+    return out
+
+
+def home_w1_fitness(resp, size_penalty: float = 0.0, *,
+                    fitness_id: str = FITNESS_ID) -> tuple[float, dict]:
+    """``(fitness, terms)`` for one solved response. Never raises on a valid ``resp``.
+
+    ``fitness_id`` selects the measurement band from :data:`POLICIES`. A response that stops below
+    the band is ``unsupported`` and scores :data:`UNMEASURED_FITNESS`; it is never extrapolated.
+    """
     m = hm.measure_home(h_freqs_hz=resp.freqs_hz, h_angles_deg=resp.h_angles_deg, h_spl_db=resp.spl_h_db,
                         v_freqs_hz=resp.freqs_hz, v_angles_deg=resp.v_angles_deg, v_spl_db=resp.spl_v_db,
-                        policy=hm.HOME_POLICY_V1)
-    terms: dict = {"fitness_id": FITNESS_ID, "w1_profile_id": m.policy_id, "w1_status": m.status}
+                        policy=POLICIES[fitness_id])
+    terms: dict = {"fitness_id": fitness_id, "w1_profile_id": m.policy_id, "w1_status": m.status}
     support = hm.fit_input_support(
         resp.freqs_hz, getattr(resp, "z_throat", None), size_penalty,
         band_lo_hz=LOAD_BAND_HZ[0], band_hi_hz=LOAD_BAND_HZ[1],
@@ -89,6 +140,8 @@ def home_w1_fitness(resp, size_penalty: float = 0.0) -> tuple[float, dict]:
         terms[f"w1_{name}_mean_deg"] = _finite(plane.mean.value) if plane.status == hm.STATUS_VALID else None
         terms[f"w1_{name}_rms_deg"] = _finite(plane.rms.value) if plane.status == hm.STATUS_VALID else None
         terms[f"w1_{name}_miss_deg"] = _finite(plane.miss.value) if plane.status == hm.STATUS_VALID else None
+    if fitness_id == FITNESS_ID_12K7:
+        terms.update(hf_hold(resp))
     size = _finite(size_penalty) or 0.0
     key = hm.measurement_order_key(m)
     if key.worst_plane_rms_deg is None:
