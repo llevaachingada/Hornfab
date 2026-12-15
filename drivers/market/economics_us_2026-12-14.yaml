@@ -1,0 +1,163 @@
+schema: hornfab_component_economics_v1
+currency: USD
+market: "US retail"
+retrieved_utc: "2026-12-14"
+# Companion economics data for the component library. Prices are NOT part of any acoustic
+# identity: a price change never changes a component_id, a DriverSpec, a T/S record or a score.
+# Every row names where the price came from and when it was observed. A null price is a recorded
+# unknown with a reason; it is never estimated from another model, a different impedance variant,
+# or a European listing.
+records:
+  - component_id: DE10-8
+    component_kind: compression_driver
+    price_usd: 62.10
+    availability: in_stock
+    retailer: Parts Express
+    sku: "294-600"
+    source_url: https://www.parts-express.com/B-C-DE10-8-1-Mylar-Horn-Compression-Driver-8-Ohm-2-Bolt-294-600
+    observed_utc: "2026-12-14"
+    evidence: retailer_search_snippet
+    price_unverified_reason: null
+    replacement_part: null
+    replacement_source_url: null
+    notes: "Listing snippet showed 'Your Price: $62.10, MSRP $103.50, In Stock'. Retailer page itself was not rendered in this session."
+
+  - component_id: DE160-8
+    component_kind: compression_driver
+    price_usd: 121.20
+    availability: unknown
+    retailer: US Speaker
+    sku: null
+    source_url: https://www.usspeaker.com/products/b-c-de160
+    observed_utc: "2026-12-14"
+    evidence: retailer_search_snippet
+    price_unverified_reason: null
+    replacement_part: null
+    replacement_source_url: null
+    notes: "Listing snippet showed 'Item Price: $121.20'; stock state not shown."
+
+  - component_id: DE250-8
+    component_kind: compression_driver
+    price_usd: 137.46
+    availability: unknown
+    retailer: Parts Express
+    sku: "294-605"
+    source_url: https://www.parts-express.com/B-C-DE250-8-1-Polyimide-Horn-Driver-8-Ohm-2-3-Bolt-294-605
+    observed_utc: "2026-12-14"
+    evidence: retailer_search_snippet
+    price_unverified_reason: null
+    replacement_part: null
+    replacement_source_url: null
+    notes: "Existing production anchor; price row added only so the Pareto price axis has a verified reference point."
+
+  - component_id: D2200Ph-8
+    component_kind: compression_driver
+    price_usd: 69.91
+    availability: in_stock
+    retailer: Parts Express
+    sku: "294-2802"
+    source_url: https://www.parts-express.com/PRV-Audio-D2200Ph-2-Phenolic-Compression-Driver-8-Ohm-4-Bolt-294-2802
+    observed_utc: "2026-12-14"
+    evidence: retailer_search_snippet
+    price_unverified_reason: null
+    replacement_part: null
+    replacement_source_url: null
+    notes: "The manufacturer's own store listed the same $69.91 (original $87.39) for a single unit on the same day."
+
+  - component_id: D290Py-B-8
+    component_kind: compression_driver
+    price_usd: 69.91
+    availability: in_stock
+    retailer: Parts Express
+    sku: "294-2833"
+    source_url: https://www.parts-express.com/PRV-Audio-D290Py-B-1-Polyimide-Horn-Driver-8-Ohm-2-3-Bolt-294-2833
+    observed_utc: "2026-12-14"
+    evidence: retailer_search_snippet
+    price_unverified_reason: null
+    replacement_part: null
+    replacement_source_url: null
+    notes: "The manufacturer's own store listed the same $69.91 (original $87.39) for a single unit on the same day."
+
+  - component_id: CDX1-1010-8
+    component_kind: compression_driver
+    price_usd: 52.50
+    availability: in_stock
+    retailer: Loudspeakers Plus
+    sku: null
+    source_url: https://www.loudspeakersplus.com/Celestion-CDX1-1010-p/celestion-cdx1-1010.htm
+    observed_utc: "2026-12-14"
+    evidence: retailer_search_snippet
+    price_unverified_reason: null
+    replacement_part: null
+    replacement_source_url: null
+    notes: "Snippet showed 'Our Price: $52.50' and usually ships in 24-48 h. Amplified Parts listed $45.00 for the same item on the same day; the higher observed US price is stored and the alternative is recorded here rather than averaged."
+
+  - component_id: CDX1-1425-8
+    component_kind: compression_driver
+    price_usd: null
+    availability: back_ordered
+    retailer: Parts Express
+    sku: "294-2132"
+    source_url: https://www.parts-express.com/Celestion-CDX1-1425-Neo-1-Compression-Driver-25W-294-2132
+    observed_utc: "2026-12-14"
+    evidence: retailer_listing
+    price_unverified_reason: "US listing was back-ordered with no numeric price in the retrieved listing; a European shop price (EUR 110.83) is not a US price and is not converted."
+    replacement_part: "T5503 diaphragm repair kit (8 ohm)"
+    replacement_source_url: https://celestion.com/product/cdx1-1425/
+    notes: "Diaphragm repair kit is published by the manufacturer. Price unknown is a recorded unknown, not zero."
+
+  - component_id: faitalpro_8pr155
+    component_kind: woofer
+    price_usd: null
+    availability: unknown
+    retailer: null
+    sku: null
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101030145
+    observed_utc: "2026-12-14"
+    evidence: manufacturer_store
+    price_unverified_reason: "No US retailer price for the 8 ohm 8PR155 was verified in this pass; the manufacturer page publishes no price."
+    replacement_part: "Recone kit R2004172 (8 ohm)"
+    replacement_source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101030145
+    notes: "Recone kit part number is published by the manufacturer."
+
+  - component_id: faitalpro_10rs430
+    component_kind: woofer
+    price_usd: 328.00
+    availability: in_stock
+    retailer: Parts Express
+    sku: "294-1338"
+    source_url: https://www.parts-express.com/FaitalPRO-10RS430-10-Professional-Woofer-8-Ohm-294-1338
+    observed_utc: "2026-12-14"
+    evidence: retailer_search_snippet
+    price_unverified_reason: null
+    replacement_part: null
+    replacement_source_url: null
+    notes: "Recorded as a premium-depth/low-Fs reference, not as an affordable option."
+
+  - component_id: faitalpro_10pr320
+    component_kind: woofer
+    price_usd: null
+    availability: unknown
+    retailer: null
+    sku: null
+    source_url: https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101040140
+    observed_utc: "2026-12-14"
+    evidence: manufacturer_store
+    price_unverified_reason: "The only US price found was $192.78 at Parts Express for the 16 ohm variant (294-1324). The catalog record is a single 8 ohm T/S entry, so a different impedance variant's price is not assigned to it."
+    replacement_part: null
+    replacement_source_url: null
+    notes: "Existing production reference. Impedance-variant price mixing is refused on purpose."
+
+  - component_id: prv_10w650a
+    component_kind: woofer
+    price_usd: 77.91
+    availability: in_stock
+    retailer: Parts Express
+    sku: "294-2725"
+    source_url: https://www.parts-express.com/PRV-Audio-10W650A-10-Alto-Series-Professional-Woofer-8-Ohm-294-2725
+    observed_utc: "2026-12-14"
+    evidence: retailer_search_snippet
+    price_unverified_reason: null
+    replacement_part: null
+    replacement_source_url: null
+    notes: "The manufacturer's own store listed $77.91 for a single unit on the same day."

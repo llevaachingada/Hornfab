@@ -1,0 +1,39 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: Celestion
+  model: CDX1-1010
+  variant: CDX1-1010-8
+  impedance_ohm: 8
+  architecture: unknown
+  source_url: https://celestion.com/product/cdx1-1010/
+  source_retrieved_utc: "2026-12-14"
+  source_revision: "manufacturer product page, retrieved 2026-12-14"
+  evidence_grade: published
+interface:
+  nominal_exit: "1 in"
+  actual_exit_diameter_mm: 25
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: "screw fitting, 35 mm (1.38 in) thread diameter (thread pitch not stated on the page)"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published: {}
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 2200
+  min_crossover_filter: "12 dB/oct"
+  min_crossover_condition: "Recommended min. crossover (12 dB/oct): 2200 Hz"
+  power_aes_w: 15
+  power_condition: "Power rating 15 W (2 h plane wave tube, continuous band-limited pink noise per AES, power calculated on minimum impedance); continuous power rating 30 W (manufacturer defines continuous as 3 dB above the AES rating)"
+  sensitivity_db: 107
+  sensitivity_condition: "1 W / 1 m on axis using typical horn, 2 pi anechoic environment"
+  frequency_range_hz: [1500, 20000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Ferrite motor, 25 mm CCAW voice coil, PETP film diaphragm and surround, 90 mm width, 52.8 mm depth, 0.8 kg. Screw-on fitting: only the 35 mm thread diameter is published, not the thread pitch. Diaphragm shape, phase-plug construction and exit angle are not published, so architecture stays unknown. No replacement diaphragm or repair kit is listed on the product page (unresolved, not assumed absent)."

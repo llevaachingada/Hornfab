@@ -1,5 +1,26 @@
 # ISSUES
 
+## 2026-12-14 22:45 ET (Components lane) - additive component library delivered; unknowns recorded
+
+- CLOSED (Components): inventory/interface, affordable shortlist, six verified compression-driver
+  extension records, compact NET-volume trade study, component selection helpers + CLI, parameter
+  tables for the acoustics lane. Evidence `docs/evidence/component_library_2026-12-14/`; receipts
+  53 passed (`tests/components`) and 149 passed (catalog-adjacent). No shared code, GPU, queue or
+  contract change.
+- OPEN (owner/measurement): no manufacturer publishes a half/full exit-angle convention, phase-plug
+  construction, terminal position/clearance or diaphragm area for the catalogued compression
+  drivers; no woofer record publishes Xmech, cone depth or surround height. Installed-tier
+  placement and absolute driver-loaded level stay refused until a drawing or measurement exists.
+- OPEN (owner/purchase): verified US prices exist for six compression records and PRV 10W650A only;
+  the rest are recorded unknown with a reason (no variant mixing, no currency conversion).
+- OPEN (Engineering decision): PRV 10W650A publishes Mms-Mmd four-sided apart under a one-sided air
+  load while the frozen C7 model subtracts two-sided; derived Qts 0.53 vs published 0.46. Recorded
+  in the record notes and `REQUESTS/components_2026-12-14T2225_parameter_tables.md` §5; convention
+  untouched.
+- OPEN (Engineering): the two `docs/INDEX.md` / `docs/CODE_MAP.md` lines are now added directly by
+  Components at the owner's instruction (2026-12-14); Engineering may keep or reword them, and still
+  owns whether any extension record is ever promoted into `drivers/catalog/`.
+
 ## 2026-12-14 20:40 ET (parent integration pass 2) - ownership consolidated; candidates under review
 
 - OPEN (parent): integrate validated uncommitted candidates in dependency order: standalone

@@ -1,0 +1,39 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: PRV Audio
+  model: D2200Ph
+  variant: D2200Ph-8
+  impedance_ohm: 8
+  architecture: unknown
+  source_url: https://prvaudio.com/products/d2200ph/
+  source_retrieved_utc: "2026-12-14"
+  source_revision: "manufacturer product page, retrieved 2026-12-14"
+  evidence_grade: published
+interface:
+  nominal_exit: "2 in"
+  actual_exit_diameter_mm: 50
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: "4 x M6 on 101.6 mm (4 in) bolt circle"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published: {}
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 800
+  min_crossover_filter: "12 dB/oct"
+  min_crossover_condition: "Recommended Hi Pass Crossover For Full Power Handling: 800 Hz 12 dB/oct; the same page also lists 650 Hz at 18 dB/oct"
+  power_aes_w: 100
+  power_condition: "Rated/nominal power handling 100 W under the manufacturer's own definition (2 h pink noise, 6 dB crest factor, 12 dB/oct band-pass within the usable range); continuous program 200 W; peak 360 W. The manufacturer does not label this figure 'AES'."
+  sensitivity_db: 107
+  sensitivity_condition: "Sensitivity 2.83 V at 1 m per the manufacturer; the measurement horn and environment are not stated on the product page"
+  frequency_range_hz: [800, 9000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Phenolic diaphragm, 2 in (51 mm) CCAW voice coil on Kapton former, 1.66 T ferrite motor, 133 mm overall diameter, 65.5 mm overall depth, 2.9 kg. Phase-plug construction and exit angle are not published, so architecture stays unknown. The manufacturer's -10 dB band is 800-9000 Hz, which restricts this driver to a midrange/two-way use whose HF band is supplied elsewhere; it is not a full-band HF candidate by the published data."

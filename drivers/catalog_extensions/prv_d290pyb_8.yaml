@@ -1,0 +1,39 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: PRV Audio
+  model: D290Py-B
+  variant: D290Py-B-8
+  impedance_ohm: 8
+  architecture: unknown
+  source_url: https://prvaudio.com/products/d290py-b/
+  source_retrieved_utc: "2026-12-14"
+  source_revision: "manufacturer product page, retrieved 2026-12-14"
+  evidence_grade: published
+interface:
+  nominal_exit: "1 in"
+  actual_exit_diameter_mm: 25.4
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: "2 x M6 on 76.2 mm (3 in) bolt circle + 3 x M6 on 61.1 mm (2.4 in) bolt circle"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published: {}
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 1000
+  min_crossover_filter: "12 dB/oct"
+  min_crossover_condition: "Recommended Hi Pass Crossover For Full Power Handling: 1000 Hz 12 dB/oct; the same page also lists 900 Hz at 18 dB/oct"
+  power_aes_w: 90
+  power_condition: "Nominal power handling 90 W under the manufacturer's own definition (2 h pink noise, 6 dB crest factor); continuous program 180 W; peak 360 W. The manufacturer does not label this figure 'AES'."
+  sensitivity_db: 109
+  sensitivity_condition: "Sensitivity 2.83 V at 1 m per the manufacturer; the measurement horn and environment are not stated on the product page"
+  frequency_range_hz: [650, 19000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Polyimide diaphragm and surround, 1.75 in (44.4 mm) CCAW voice coil on Kapton former, 1.88 T ferrite motor, 120 mm overall diameter, 64 mm overall depth, 2.05 kg. Bolt-on 2/3-pattern body; a screw-on variant D290Py-S is sold separately. Phase-plug construction and exit angle are not published, so architecture stays unknown. Cellspacing/terminal clearance and moving-mass data are not published."

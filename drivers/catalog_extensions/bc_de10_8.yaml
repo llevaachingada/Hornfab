@@ -1,0 +1,40 @@
+schema: hornfab_driver_catalog_v1
+identity:
+  manufacturer: B&C Speakers
+  model: DE10
+  variant: DE10-8
+  impedance_ohm: 8
+  architecture: unknown
+  source_url: https://www.bcspeakers.com/en/products/hf-driver/1/8/DE10
+  source_retrieved_utc: "2026-12-14"
+  source_revision: "manufacturer product page, retrieved 2026-12-14"
+  evidence_grade: published
+interface:
+  nominal_exit: "1 in"
+  actual_exit_diameter_mm: 25
+  exit_angle_deg: null
+  exit_angle_convention: unknown
+  adaptation_throat: unknown
+  adaptation_throat_length_mm: null
+  mounting: "2 x M5 180 deg on 76 mm (3 in) PCD"
+  reference_plane: "driver exit"
+  port_velocity_basis: unknown
+model:
+  published:
+    le_mh: 0.1
+  fitted: {}
+  assumed: {}
+  unavailable: [re_ohm, sd_cm2, mmd_g, fs_hz, cms_mm_per_n, qms, bl_tm]
+  p12_complete: false
+limits:
+  min_crossover_hz: 2500
+  min_crossover_filter: null
+  min_crossover_condition: "Recommended Crossover: 2.5 kHz (slope not stated on the product page)"
+  power_aes_w: 20
+  power_condition: "Nominal Power Handling 20 W; Continuous Power Handling 40 W (manufacturer defines continuous as 3 dB above nominal)"
+  sensitivity_db: 107
+  sensitivity_condition: "manufacturer sensitivity specification (measurement conditions not stated on the product page)"
+  frequency_range_hz: [1500, 18000]
+  xmax_mm: null
+  calibrated_validity_band_hz: null
+notes: "Mylar (polyester) diaphragm, 25 mm aluminium voice coil, 0.1 mH, 1.55 T, 90 mm overall diameter, 53 mm depth, 0.8 kg. Diaphragm shape, phase-plug construction and exit angle are not published, so architecture stays unknown. The 2.5 kHz recommended crossover limits this driver to upper-HF duty in a compact two-way."

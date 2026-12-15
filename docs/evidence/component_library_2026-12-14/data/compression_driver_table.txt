@@ -1,0 +1,26 @@
+﻿id                     kind               tier            price   XO Hz     dB  evid  missing
+---------------------------------------------------------------------------------------------
+2451H-8                compression_driver -                   -       -  111.0  0.64  exit_angle_convention,min_crossover,body_dimensions,price
+2451J-16               compression_driver -                   -       -  111.0  0.64  exit_angle_convention,min_crossover,body_dimensions,price
+4590-16                compression_driver -                   -     300  118.0  0.55  exit_angle_convention,adaptation_throat,power_rating,body_dimensions,price
+4590-8                 compression_driver -                   -     300  118.0  0.55  exit_angle_convention,adaptation_throat,power_rating,body_dimensions,price
+Axi2050-8              compression_driver -                   -       -  108.0  0.55  exit_angle_convention,adaptation_throat,min_crossover,body_dimensions,price
+CDX1-1010-8            compression_driver under_75        52.50    2200  107.0  0.82  exit_angle_convention,adaptation_throat
+CDX1-1412-8            compression_driver -                   -    2000  106.0  0.64  exit_angle_convention,adaptation_throat,body_dimensions,price
+CDX1-1425-8            compression_driver -                   -    2500  108.0  0.73  exit_angle_convention,adaptation_throat,price
+CDX14-3050-8           compression_driver -                   -    1000  106.5  0.64  exit_angle_convention,adaptation_throat,body_dimensions,price
+CDX20-3000-8           compression_driver -                   -     800  107.0  0.64  exit_angle_convention,adaptation_throat,body_dimensions,price
+D2200Ph-8              compression_driver under_75        69.91     800  107.0  0.82  exit_angle_convention,adaptation_throat
+D290Py-B-8             compression_driver under_75        69.91    1000  109.0  0.82  exit_angle_convention,adaptation_throat
+DE10-8                 compression_driver under_75        62.10    2500  107.0  0.82  exit_angle_convention,adaptation_throat
+DE1085TN-8             compression_driver -                   -     800  109.0  0.64  exit_angle_convention,adaptation_throat,body_dimensions,price
+DE1090TN-16            compression_driver -                   -     800  109.0  0.64  exit_angle_convention,adaptation_throat,body_dimensions,price
+DE160-8                compression_driver 75_to_125      121.20    2000  107.0  0.82  exit_angle_convention,adaptation_throat
+DE250-8                compression_driver 125_to_200     137.46    1600  108.5  0.82  exit_angle_convention,adaptation_throat
+HD1480T-8              compression_driver -                   -     800  109.0  0.55  exit_angle_convention,adaptation_throat,mounting,body_dimensions,price
+HF108-8                compression_driver -                   -    1300  109.0  0.82  exit_angle_convention,price
+HF1440-8               compression_driver -                   -     700  109.0  0.73  exit_angle_convention,body_dimensions,price
+HF146-16               compression_driver -                   -     900  109.0  0.73  exit_angle_convention,body_dimensions,price
+HF200-8                compression_driver -                   -     900  109.0  0.73  exit_angle_convention,body_dimensions,price
+HMF200-8               compression_driver -                   -     450  108.0  0.73  exit_angle_convention,body_dimensions,price
+ND1460A-16             compression_driver -                   -     800  110.0  0.55  exit_angle_convention,adaptation_throat,mounting,body_dimensions,price

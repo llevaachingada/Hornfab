@@ -1,0 +1,346 @@
+﻿{
+  "included": [
+    {
+      "component_id": "CDX1-1010-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "Celestion",
+      "model": "CDX1-1010",
+      "impedance_ohm": 8.0,
+      "price_usd": 52.5,
+      "price_tier": "under_75",
+      "availability": "in_stock",
+      "min_crossover_hz": 2200.0,
+      "sensitivity_db": 107.0,
+      "physical_size_mm": 90.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "00fc51fb3a1d3a69",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "screw fitting, 35 mm (1.38 in) thread diameter (thread pitch not stated on the page)",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "D2200Ph-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "PRV Audio",
+      "model": "D2200Ph",
+      "impedance_ohm": 8.0,
+      "price_usd": 69.91,
+      "price_tier": "under_75",
+      "availability": "in_stock",
+      "min_crossover_hz": 800.0,
+      "sensitivity_db": 107.0,
+      "physical_size_mm": 133.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "19b1bf7f8634bdf0",
+      "interface": {
+        "nominal_exit": "2 in",
+        "actual_exit_diameter_mm": 50.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "4 x M6 on 101.6 mm (4 in) bolt circle",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "D290Py-B-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "PRV Audio",
+      "model": "D290Py-B",
+      "impedance_ohm": 8.0,
+      "price_usd": 69.91,
+      "price_tier": "under_75",
+      "availability": "in_stock",
+      "min_crossover_hz": 1000.0,
+      "sensitivity_db": 109.0,
+      "physical_size_mm": 120.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "7f7a211b3e348af0",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.4,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "2 x M6 on 76.2 mm (3 in) bolt circle + 3 x M6 on 61.1 mm (2.4 in) bolt circle",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "DE10-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "B&C Speakers",
+      "model": "DE10",
+      "impedance_ohm": 8.0,
+      "price_usd": 62.1,
+      "price_tier": "under_75",
+      "availability": "in_stock",
+      "min_crossover_hz": 2500.0,
+      "sensitivity_db": 107.0,
+      "physical_size_mm": 90.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "94f81417d6622e6a",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "2 x M5 180 deg on 76 mm (3 in) PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    }
+  ],
+  "excluded": [
+    {
+      "component_id": "2451H-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "2451J-16",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "4590-16",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "4590-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "Axi2050-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "CDX1-1412-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "CDX1-1425-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "CDX14-3050-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "CDX20-3000-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "DE1085TN-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "DE1090TN-16",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "DE160-8",
+      "reasons": [
+        "price 121.20 USD exceeds ceiling 75.00 USD"
+      ]
+    },
+    {
+      "component_id": "DE250-8",
+      "reasons": [
+        "price 137.46 USD exceeds ceiling 75.00 USD"
+      ]
+    },
+    {
+      "component_id": "HD1480T-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "HF108-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "HF1440-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "HF146-16",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "HF200-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "HMF200-8",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "ND1460A-16",
+      "reasons": [
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "faitalpro_10pr300",
+      "reasons": [
+        "kind 'woofer' not requested",
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "faitalpro_10pr320",
+      "reasons": [
+        "kind 'woofer' not requested",
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "faitalpro_12pr300",
+      "reasons": [
+        "kind 'woofer' not requested",
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "faitalpro_12pr320",
+      "reasons": [
+        "kind 'woofer' not requested",
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "faitalpro_8pr155",
+      "reasons": [
+        "kind 'woofer' not requested",
+        "price unknown: cannot satisfy a price ceiling"
+      ]
+    },
+    {
+      "component_id": "prv_10w650a",
+      "reasons": [
+        "kind 'woofer' not requested",
+        "price 77.91 USD exceeds ceiling 75.00 USD"
+      ]
+    }
+  ],
+  "pareto": {
+    "objectives": [
+      {
+        "axis": "price_usd",
+        "direction": "min"
+      },
+      {
+        "axis": "min_crossover_hz",
+        "direction": "min"
+      },
+      {
+        "axis": "sensitivity_db",
+        "direction": "max"
+      }
+    ],
+    "front": [
+      "CDX1-1010-8",
+      "D2200Ph-8",
+      "D290Py-B-8"
+    ],
+    "dominated": [
+      {
+        "id": "DE10-8",
+        "by": [
+          "CDX1-1010-8"
+        ]
+      }
+    ],
+    "unknown": []
+  }
+}

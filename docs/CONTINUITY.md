@@ -1,5 +1,33 @@
 # CONTINUITY
 
+## 2026-12-14 22:45 ET (Components lane delivery) - additive component library and compact enclosure study
+
+- **Scope.** Temporary Components lane (compact affordable active two-way main with an external
+  subwoofer near 80 Hz) delivered, per the owner brief: inventory/interface, an early affordable
+  compression-driver shortlist, six verified catalog additions, a bounded CPU NET-volume trade
+  study, tested selection helpers and normalised parameter tables. Everything is additive: no
+  existing tracked file was modified by the lane, no GPU job, no launch, no queue change.
+- **Delivered paths.** `hornlab_search/components/` (companions, library, selection, enclosure,
+  CLI), `tests/components/` (53 tests), `drivers/catalog_extensions/` (D290Py-B-8, D2200Ph-8,
+  DE10-8, DE160-8, CDX1-1010-8, CDX1-1425-8; production schema/parser, duplicate refusal),
+  `drivers/market/` (dated US economics + published body mechanics companions),
+  `examples/systems/driver_ts|driver_geometry/{faitalpro_8pr155,prv_10w650a}.yaml`,
+  `docs/evidence/component_library_2026-12-14/`, `docs/coordination/installed_system/COMPONENTS.md`
+  and this lane's `REQUESTS/components_*.md`.
+- **Receipts.** `tests/components` **53 passed** (JUnit errors 0/failures 0/skipped 0/tests 53);
+  catalog-adjacent suites (`test_driver_catalog`, `test_bass_reference`, `test_woofer_seed`,
+  `test_bassbox`, `test_teninch_catalog_2026_12_01`) **149 passed in 82.25s**; `compileall` exit 0.
+  The production 18-anchor catalog and `DEFAULT_DRIVER_STEMS` are unchanged and still asserted.
+- **Decisions applied.** Engineering D-ENG-01 (extension root, one parser, no price in identity,
+  no promotion) and D-ENG-02 (exploratory NET bands, acoustic-only 80 Hz handoff, LF estimates kept
+  in their own evidence class) are respected. `bassbox` subwoofer defaults were audited and not
+  reused.
+- **Open, for the owning lanes.** Manufacturer drawings/measurements for exit-angle convention,
+  phase-plug construction, terminal position, CD diaphragm area, woofer Xmech and cone
+  depth/surround; most US prices; PRV 10W650A one-sided vs two-sided air-load convention (recorded,
+  not "fixed"); passive-radiator and port-noise models refused. Engineering remains sole owner of
+  the installed-system slice, the GPU queue and further commits to shared code.
+
 ## 2026-12-14 20:40 ET (parent integration pass 2) - ownership consolidated; Queue 2 preserved
 
 - **Ownership.** Parent orchestrator took exclusive Git/integration ownership after S, the

@@ -1,0 +1,8 @@
+﻿id                     kind               tier            price   XO Hz     dB  evid  missing
+---------------------------------------------------------------------------------------------
+faitalpro_10pr300      woofer             -                   -       -   98.0  0.90  price
+faitalpro_10pr320      woofer             -                   -       -   96.0  0.90  price
+faitalpro_12pr300      woofer             -                   -       -   99.0  0.90  price
+faitalpro_12pr320      woofer             -                   -       -   97.0  0.90  price
+faitalpro_8pr155       woofer             -                   -       -   97.0  0.90  price
+prv_10w650a            woofer             75_to_125       77.91       -   97.0  1.00  -
