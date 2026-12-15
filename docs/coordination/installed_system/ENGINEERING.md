@@ -106,8 +106,10 @@ recomputation list: **empty**.
 3. R1: CPU dry build + Claude's clearance/cone-zone checks on the exact posed assembly, then one GPU
    solve when the queue releases, then publish case paths/hashes/identity.
 4. R3.1 + R3.2 receipts to Claude; R7 after R5.
-5. GUI: expose `installed_session` (select → build → compare → save/reopen) with zero-solve reuse;
-   isolated server verification; no restart of the owner's 8765 server without authorization.
+5. GUI: installed-session **read API is live** (`gui/data_installed.py` +
+   `/api/hw/installed-{selection,case,compare}`, 8 backend tests green); the wizard panel that
+   consumes it is the next UI step. Isolated server verification; no restart of the owner's 8765
+   server without authorization.
 6. Compact installed-box route (R6) and the size-diverse pricing (R8) on CPU while the GPU queue runs.
 7. Audit discovery/shortlist/UI filters for inherited 3° wobble cutoffs (owner amendment).
 

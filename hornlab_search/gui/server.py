@@ -782,6 +782,15 @@ class App:
             return NEW.load_spec(self.root, (q.get("path") or [""])[0])
         if sub == "overview" and len(parts) == 1:
             return HW.hw_overview(self.root, self.system_store)
+        if sub == "installed-selection" and len(parts) == 1:
+            from . import data_installed as INS
+            return INS.installed_selection(self.root, q)
+        if sub == "installed-case" and len(parts) == 1:
+            from . import data_installed as INS
+            return INS.installed_case(self.root, q)
+        if sub == "installed-compare" and len(parts) == 1:
+            from . import data_installed as INS
+            return INS.installed_compare(self.root, q)
         if sub == "stage-options" and len(parts) == 1:
             from . import data_hw_stage as HWS
             return HWS.stage_options(self.root, self.system_store)
