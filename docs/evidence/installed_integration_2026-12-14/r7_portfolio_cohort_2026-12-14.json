@@ -1,0 +1,20 @@
+{
+ "schema": "hf18k_cohort_v1",
+ "designs": [
+  {
+   "label": "S4_f9e06",
+   "design_hash": "f9e06f122c15",
+   "source_run": "20261211T015220Z-screen-0b19f9"
+  },
+  {
+   "label": "S4alt_c9c87",
+   "design_hash": "c9c87b86c8b7",
+   "source_run": "20261209T204746Z-screen-fad467"
+  },
+  {
+   "label": "S5_b8675",
+   "design_hash": "b8675f98dee6",
+   "source_run": "20261212T033943Z-screen-e1d1be"
+  }
+ ]
+}

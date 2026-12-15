@@ -1,5 +1,29 @@
 # CONTINUITY
 
+## 2026-12-14 23:42 ET (Engineering) - HF jobs staged in the live chain
+
+- **Queue receipt.** The single controller (PID 33728, `queue_chain3_2026-12-14.log`) waits on the
+  live SPK-12L search PID 6472, then runs, in order:
+  1. **R1** posed 7432 solve, adjudication A, ~8 min;
+  2. **R5** S01 + S10, reconciled stop rule, ~8 min;
+  3. **R2 Stage A**: S1 HF band A, X04 (25.4 mm), X05 (25.4 mm), S2 (36 mm dense comparison),
+     expected ~10-15 min;
+  4. **R7**: three designs (`f9e06`, `c9c87`, `b8675`), bands A+B, ~5 min;
+  5. **HF16K calibration**: 9 designs A+B (~15 min; 3 band-B DOF refusals expected) and the
+     25.4 mm band-B-only aperture design (~1 min);
+  6. **12C f9e06** then **12C c9c87**, each 60 valid, ~2.5-3 h.
+  Predicted total after the current 12L segment: ~6.5-7 h. All jobs use `HORNLAB_GPU_LOCK=refuse`;
+  the HF jobs take the canonical lock through `research_env.gpu_job`; one solve machine-wide.
+- **Why not 24 h of ready work.** SPK-10C is blocked on the coded 10in box (0.5 mm frame land,
+  D-ENG-15); the 10C configs are not queued. R6 (compact 10in box) is the unblock path and is CPU
+  work, not yet implemented. R7/R2/HF16K are now ready and are included. The 30-40 design HF16K
+  archive enrichment remains a proposal, not queued. No duplicate seed-variance or 12H/12L resume is
+  queued.
+- **Evidence.** The durable queue template is
+  `docs/evidence/installed_integration_2026-12-14/spk_c_queue3_2026-12-14.yaml.template`; the R7
+  cohort is `r7_portfolio_cohort_2026-12-14.json`; the HF tool provenance/receipts are in
+  `HF_TOOL_INTEGRATION.md`.
+
 ## 2026-12-14 23:40 ET (Engineering) - HF band-audit integrated; installed GUI panel wired
 
 - **HF tool.** The HF band-audit subsystem was copied from the clean acoustics research worktree at

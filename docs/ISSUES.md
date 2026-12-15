@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-14 23:42 ET (Engineering) - HF jobs staged; 24h coverage short
+
+- LIVE: one chain waits on SPK-12L (PID 6472): R1 -> R5 -> R2 Stage A -> R7 -> HF16K calibration +
+  25.4 mm band-B -> 12C f9e06 -> 12C c9c87. Predicted ~6.5-7 h after the current segment.
+- BLOCKED (Engineering): SPK-10C on the coded 10in box (0.5 mm frame land); R6 compact box is the
+  unblock path and is not implemented. No 24 h of ready, nonduplicative GPU work exists without it.
+- READY (tooling): HF band audit, R7 and HF16K calibration; tests and dry-run receipts recorded.
 ## 2026-12-14 23:40 ET (Engineering) - HF tool integrated; GUI panel wired
 
 - READY (tooling): canonical HF band-audit subsystem (`tools/hf/hf_band_audit.py`, `hf_extension`,
