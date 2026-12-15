@@ -17,6 +17,8 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 | Interpreter | production `.venv/Scripts/python.exe`; Bayesian env `oc-wt/bo-study/bayes-venv` by absolute path only |
 | GPU lock | `runs/.gpu.lock` held by PID 6472, Queue 2 job `spk12l_0523_s1` since 20:49:56 ET (60-budget screen, rev6d). **Not mine to stop.** 50/60 rows at 22:42 ET |
 | R1 dispatch | **HELD** by D-ENG-10: waiter PID 28008 was stopped before the lock released; no GPU time spent; runner refuses on the cone-zone surface reading |
+| Queue 2 | `spk12h_7b8c_s1` ended watchdog exit 75 at 34 rows (best `9b473a72c747`, 3.011474); `spk12l_0523_s1` still running at 62 rows / 44 valid (best now `253d388a8d78`, **2.937924**, L_spk 2.4654, 7,932 dofs, 134 s) |
+| Next queue | `runs/nights/r5_source2x2_2026-12-14.yaml` staged from `hornlab-runtime-rev6f` (HEAD 3577434f); waits on the lock; S01 then S10. R7/R2 blocked on the missing canonical HF subsystem (D-ENG-12). |
 
 **Concurrent sessions.** Claude (acoustics) is actively writing `docs/evidence/reference_speaker_2026-12-14/`
 and `docs/evidence/crowex_1in_system_2026-12-14/`; Components has committed and is now producing
@@ -95,6 +97,22 @@ the 167.6 mm radius. Moving cone/surround clear by ≥ 12.5 mm, frame by ≥ 12.
 D-ENG-10 until the acoustics lane records the intended reading; the runner exits 2, no fields, no
 GPU time.
 
+### 3.5 HF tool provenance and the next queue
+
+The R7 and R2 Stage A templates name `tools/hf/hf_band_audit.py` and a `PYTHONPATH` into
+`.claude/worktrees/hf-research`. The canonical tree has no `tools/hf/`, and the HF subsystem
+(`hornlab_search/search/hf_extension.py`, `hf_profiles.py`, `metrics/hf_report.py`) exists only in
+that worktree. Those templates are **not executable from a clean frozen runtime**; they are not run
+from a dirty worktree (D-ENG-12). R7's native-band inventory is done (three designs with no stored
+>8 kHz evidence; `cc281` and `dd78` reused as native data), and its price is ~1–1.5 min band A or
+~3–5 min A+B plus meshing once the tool is canonical. R2 Stage A also needs the 25.4 mm vs 36 mm
+recipe distinction verified before any solve.
+
+P2 (SPK-10C/12C) is the highest-value fill and does not need the HF subsystem: it uses the
+canonical `speaker_v1` path. Queue 2's final 12L best is now `253d388a8d78` (speaker value 2.937924,
+L_spk 2.4654, 7,932 dofs, 134 s); the run is still counting valid rows, so the lock is not free yet.
+
+
 ## 4. Requests and decisions at this update
 
 | Item | Disposition |
@@ -103,13 +121,13 @@ GPU time.
 | Components R2 (compact bands, 80 Hz) | ACCEPTED AS EXPLORATORY (D-ENG-02); acoustic handoff confirmed |
 | Components §5 PRV air-load convention | keep published Mmd + declared caveat (D-ENG-07) |
 | Acoustics R1 (posed 7432 solve) | **HELD** on the cone-zone surface reading (D-ENG-10); build verified, no solve |
-| Acoustics R2 (Stage A) | ACCEPTED IN PRINCIPLE, own gate + runtime; tool/import provenance to review |
+| Acoustics R2 (Stage A) | **BLOCKED** on HF tool/import provenance (D-ENG-12); template names the worktree tool and PYTHONPATH |
 | Acoustics R3.1 (4-case cohort) | RUN by engineering — see `docs/evidence/cohort_closure_2026-12-14/` |
 | Acoustics R3.2 (support gate) | v2 delivered; Claude re-runs section 3.1 (D-ENG-06) |
-| Acoustics R5 (source 2×2) | ACCEPTED, first executable after Queue 2; S01 then S10 only if the S01 diagnostic passes |
+| Acoustics R5 (source 2×2) | **STAGED** in `runs/nights/r5_source2x2_2026-12-14.yaml`; S01 then S10 under the reconciled stop rule (D-ENG-12) |
 | Acoustics R6 (compact 10-inch box) | ACCEPTED IN PRINCIPLE; software change required |
 | Acoustics R4 (half-span route) | ACCEPTED, deferred; CPU preparation independent of R1 |
-| Acoustics R7 (portfolio HF pass) | ACCEPTED, four v4.1 horns; after R5, native bands inventory first |
+| Acoustics R7 (portfolio HF pass) | **BLOCKED** on HF tool/import provenance (D-ENG-12); three designs, native bands inventoried |
 | Acoustics R8 (size-diverse campaign) | PROPOSAL — engineering prices it; no launch without owner scope |
 | Owner 2026-12-14 wobble-screening amendment | documentation committed; no code cutoff introduced |
 

@@ -1,5 +1,24 @@
 # CONTINUITY
 
+## 2026-12-14 23:12 ET (Engineering) - R5 staged, R7/R2 blocked on HF tool provenance, 12L new leader
+
+- **Queue 2 final stretch.** SPK-12H ended by watchdog exit 75 at 34 rows (best `9b473a72c747`,
+  3.011474). SPK-12L is still counting valid rows; at 62 rows / 44 valid its best is now
+  `253d388a8d78`, speaker value **2.937924**, L_spk **2.4654**, 7,932 dofs, 134 s, size utilization
+  0.926, speaker gate passed. Not promoted; qualification is the acoustics lane's.
+- **R5 staged.** `runs/nights/r5_source2x2_2026-12-14.yaml` from frozen `hornlab-runtime-rev6f`
+  (HEAD 3577434f), waits on the live lock. S01 then S10 under Claude's reconciled stop rule
+  (abort only <=2 kHz fault; 2-8 kHz differences recorded). Resolved mesh specs
+  `53ce53fff20d`/`3a7756c22359`, exits 18/2 legacy and 18/14.5 non-legacy; S00/S11 read-only.
+- **R7/R2 blocked.** Their templates name `tools/hf/hf_band_audit.py` and a PYTHONPATH into
+  `.claude/worktrees/hf-research`; the canonical tree has no `tools/hf/` and no
+  `hf_extension`/`hf_profiles`/`hf_report`. They are not executable from a clean frozen runtime and
+  are not run from a dirty worktree (D-ENG-12). R7's inventory is done: three designs
+  (`f9e06f122c15`, `c9c87b86c8b7`, `b8675f98dee6`), none with stored >8 kHz; `cc281` and `dd78`
+  already have native A/B bands. Price ~1-1.5 min band A, ~3-5 min A+B, once the tool is canonical.
+- **Next.** Build SPK-10C/12C from qualified compact candidates (P2); R1 waits on the cone-zone
+  adjudication; no GPU is launched outside the one waiting R5 chain.
+
 ## 2026-12-14 22:58 ET (Engineering) - R1 build verified, solve held on the cone-zone surface reading
 
 - **R1 is held, not solved.** The posed build at `(0,-103,+80)` mm is exact and identity-verified

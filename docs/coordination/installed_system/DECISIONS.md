@@ -230,3 +230,33 @@ as the adjudication lands; no other job is delayed waiting for it. SPK-10C/12C a
 speaker continuations are the highest-value fill (P2) and are staged only after their own
 eligibility/preflight gates. One GPU solve machine-wide; `HORNLAB_GPU_LOCK=refuse`; no lock deletion.
 
+---
+
+## D-ENG-12 - R5 reconciled stop rule accepted; R7 reduced to three horns; R2/R7 blocked on HF tool provenance
+
+**Date:** 2026-12-14 - **State:** ACCEPTED for R5, BLOCKED for R2/R7 - **Owner:** Engineering
+
+**R5.** The acoustics lane's 22:50 reconciliation is accepted as the documented adjudication of the
+stricter rule: after S01, abort only if at or below 2 kHz the S01-vs-S00 difference exceeds 1 deg in
+H or V width or 0.02 in Re z. Differences between 2 and 8 kHz are recorded, not a stop; S10 runs.
+S00 and S11 stay read-only, no S11 re-solve. The queued night is
+`runs/nights/r5_source2x2_2026-12-14.yaml` from frozen `hornlab-runtime-rev6f` (HEAD 3577434f); the
+resolved mesh specs are `53ce53fff20d` (S01) and `3a7756c22359` (S10), and the resolved exits are
+18/2 legacy and 18/14.5 non-legacy. The configs/briefs are the acoustics lane's evidence files, read
+in place; no copy or promotion.
+
+**R7.** The 22:50/22:58 superseding request is the current definition: three designs
+(`f9e06f122c15`, `c9c87b86c8b7`, `b8675f98dee6`), band A and, if the DOF guard and cost allow, band B.
+`cc281ea5e199` is removed because it already has dense native A/B bands; `dd78be3866b6` already has
+A/B; `9dbd798a252a` is not independently needed. The `hf_inventory.csv` confirms none of the three
+has stored evidence above 8 kHz. This is not a reduction of the request without record: the removed
+designs are reused native data, not new solves.
+
+**Blocked.** Both R7 and R2 Stage A name `tools/hf/hf_band_audit.py` and a `PYTHONPATH` into
+`.claude/worktrees/hf-research`. The canonical tree has no `tools/hf/`, no
+`hornlab_search/search/hf_extension.py`, `hf_profiles.py` or `metrics/hf_report.py`; those exist only
+in the acoustics worktree. The template is not executable from a clean frozen runtime and is not run
+from a dirty worktree. Integrating the HF subsystem is a reviewed code change with its own tests and
+provenance record, not a queue job; it is the gating task for R7/R2 and is priced separately (band A
+~1-1.5 min, A+B ~3-5 min for the three R7 horns, once the tool is canonical).
+

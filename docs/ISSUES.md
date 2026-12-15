@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-14 23:12 ET (Engineering) - R5 staged; R7/R2 HF tool blocker
+
+- OPEN (GPU, staged): R5 source 2x2 `runs/nights/r5_source2x2_2026-12-14.yaml` waits on the live
+  Queue 2 lock; S01 then S10, reconciled stop rule D-ENG-12. Queue 2 SPK-12L is still counting valid
+  rows (best `253d388a8d78`, 2.937924, not promoted).
+- BLOCKED (Engineering): R7 portfolio HF and R2 Stage A. Both templates call the acoustics
+  worktree's `tools/hf/hf_band_audit.py` with a worktree PYTHONPATH; the canonical tree lacks the
+  HF subsystem. A reviewed integration with tests/provenance is required before either runs.
+- HELD (Engineering/Claude): R1 cone-zone adjudication; no solve, no fields.
 ## 2026-12-14 22:58 ET (Engineering) - R1 cone-zone hold
 
 - HELD (Engineering/Claude): R1 posed 7432 solve. The pose passes the 10 mm horn/cabinet and 25 mm
