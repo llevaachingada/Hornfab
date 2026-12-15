@@ -30,6 +30,7 @@ import pytest
 
 from conftest import requires_local_path, requires_mesher
 from hornlab_search.mesh.sizing import SYMMETRY_PLANE
+from hornlab_search.search import speaker_fitness as sf
 from hornlab_search.system import speaker_solve as ss
 
 REPO = Path(__file__).resolve().parents[1]
@@ -74,6 +75,39 @@ def _triangle_normals(points, tris):
 
 
 # --------------------------------------------------------------------------- half definition
+
+
+@requires_local_path(str(FAV_CASE / "case.json"), str(CABINETS["12in"]))
+def test_physical_identity_normalizes_pose_horn_mesh_path():
+    """The runtime-root spelling of the pose provenance path must not move the identity."""
+    r = ss.resolve_case(FAV_CASE / "case.json", "12in", allow_nested=True)
+    absolute = str(Path(r.stored_mesh).resolve())
+    root = Path(ss.ROOT / "system_runs").resolve().parent
+    relative = Path(absolute).relative_to(root).as_posix()
+    assert relative.startswith(("system_runs/", "runs/"))
+    pose_abs = {"horn_mesh_path": absolute, "translation_mm": [0.0, 0.0, 0.0]}
+    pose_rel = {"horn_mesh_path": relative, "translation_mm": [0.0, 0.0, 0.0]}
+    kwargs = dict(box="12in", model="full", design_hash=r.design_hash,
+                  grid="search")
+    pi_abs = sf.resolved_physical_inputs(r.design, r.cfg, placement=pose_abs, **kwargs)
+    pi_rel = sf.resolved_physical_inputs(r.design, r.cfg, placement=pose_rel, **kwargs)
+    assert pi_abs["placement"]["verified_pose"]["horn_mesh_path"] == relative
+    assert sf.physical_identity_digest(pi_abs) == sf.physical_identity_digest(pi_rel)
+
+
+def test_compact_10in_28L_box_parameters_are_pinned():
+    """R6 owner decision 2026-12-15: 300x470x320 external, 29.74 L net (not 28 L)."""
+    b = ss.BOXES["10in_28L"]
+    assert (b["width_m"], b["height_m"], b["depth_m"]) == (0.300, 0.470, 0.320)
+    assert b["wall_m"] == 0.018
+    assert b["driver_y_m"] == 0.0925
+    assert b["driver_diameter_m"] == pytest.approx(0.21019374919894776)
+    assert b["port_area_m2"] == pytest.approx(0.0076)
+    assert b["port_length_m"] == pytest.approx(0.180)
+    assert b["port_y_m"] == pytest.approx(-0.145)
+    # The historical box is untouched.
+    assert (ss.BOXES["10in"]["width_m"], ss.BOXES["10in"]["height_m"],
+            ss.BOXES["10in"]["depth_m"]) == (0.420, 0.620, 0.420)
 
 
 def test_half_quadrants_and_symmetry_come_from_sizing():

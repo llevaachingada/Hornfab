@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-15 00:45 ET (Engineering) - R1 identity-path recovery
+
+- FIXED: R1 `REFUSED_STORAGE` from rev6h was caused by the verified-pose `horn_mesh_path` spelling
+  in the physical identity (canonical `system_runs/...` e9bb vs runtime absolute db07). The
+  `_portable_pose_path` normalization preserves the old identity; 65 focused tests pass.
+- READY (GPU): fresh `_r1b` build e9bb, all gates pass; the existing authorized solve is scheduled
+  from rev6j in the live chain after the running 12C f9e06 and before c9c87.
 ## 2026-12-14 23:56 ET (Engineering) - R4 half-span route implemented
 
 - READY (CPU): `canonical_record_v2` half-span `row_span` route with byte-identical quarter path,

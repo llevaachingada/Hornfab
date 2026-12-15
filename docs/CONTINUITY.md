@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-15 00:45 ET (Engineering) - R1 identity path fixed; fresh `_r1b` rescheduled
+
+- **Cause.** The R1 night from `rev6h` refused the existing built case because the physical identity
+  hashed `placement.verified_pose.horn_mesh_path`: canonical `system_runs/...` gave `e9bb…`, the
+  frozen runtime's absolute `C:/.../system_runs/...` gave `db07…`. `_built_only_matches` correctly
+  refused to overwrite. A fresh build reproduced the exact one-field difference.
+- **Fix.** `speaker_fitness._portable_pose_path` normalizes absolute paths under the canonical
+  `system_runs`/`runs` junction to repo-relative POSIX; the old `e9bb…` identity is preserved and a
+  focused test pins absolute-vs-relative equality. 65 focused tests pass. No gate weakened.
+- **Recovery.** Fresh `_r1b` build is `e9bb…`, grid `g51_a7aba877`, 51 frequencies, pose
+  `(0,-103,+80)`, all checks PASS; receipt `data/r1_pose_qualification_r1b.json`. The original
+  `..._pose_dz80_dym103` build and the `_r1a` bug build are preserved. The existing authorized R1
+  solve is scheduled from `rev6j` in the live chain, after the running 12C f9e06 and before c9c87.
+- **Live.** SPK-12C f9e06 is running from rev6i (`20261215T052534Z-screen-a1f13c`, first eval
+  speaker 3.073538 / L_spk 2.602151). R2/R7/HF16K jobs completed in the same C night.
+
 ## 2026-12-14 23:56 ET (Engineering) - R4 half-span record route implemented (CPU)
 
 - `canonical_record_v2` accepts optional `rows["row_span"]`. Quarter stays byte-identical; half is

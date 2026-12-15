@@ -16,7 +16,7 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 | HEAD before this integration | `b328ad5c` (`feat(gui): read-only installed-session API`), in sync with origin; the R1 qualification patch is the next commit |
 | Interpreter | production `.venv/Scripts/python.exe`; Bayesian env `oc-wt/bo-study/bayes-venv` by absolute path only |
 | GPU lock | `runs/.gpu.lock` held by PID 6472, Queue 2 job `spk12l_0523_s1` since 20:49:56 ET (60-budget screen, rev6d). **Not mine to stop.** 50/60 rows at 22:42 ET |
-| R1 dispatch | **QUEUED** after adjudication A (D-ENG-14): the moving-sweep/frame gate passes (42.5075/42.1371 mm); the runner exits 0; the existing build/identity/grid is unchanged; the control is not re-solved |
+| R1 dispatch | **RECOVERED AND QUEUED** (D-ENG-17): the night's `REFUSED_STORAGE` was a runtime-root path spelling in the pose identity (`db07…` vs `e9bb…`); the fix normalizes it, the fresh `_r1b` build is `e9bb…` and all gates pass, and the solve is scheduled from `rev6j` in the live chain |
 | Queue 2 | `spk12h_7b8c_s1` ended watchdog exit 75 at 34 rows (best `9b473a72c747`, 3.011474); `spk12l_0523_s1` still counting valid rows (best `253d388a8d78`, **2.937924**, L_spk 2.4654, 7,932 dofs, 134 s) |
 | Next queue | one controller: **R1 → R5 S01/S10 → 12C f9e06 → 12C c9c87** from `rev6h`; 10C is blocked on the coded 10in box (0.5 mm frame land, D-ENG-15); R7/R2 blocked on the HF tool (D-ENG-12); R6 is the 10C unblock path. |
 

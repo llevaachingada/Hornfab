@@ -346,3 +346,27 @@ physical-identity parity, the priced acoustic parity solve (0.1 deg H/V, 0.005 R
 point arrays from Claude were used; no GPU or solve was run. The quarter route, every quarter
 record identity and all historical bytes are untouched.
 
+---
+
+## D-ENG-17 - R1 recovery: normalize the pose path in the physical identity
+
+**Date:** 2026-12-15 - **State:** FIXED, R1 RESCHEDULED - **Owner:** Engineering
+
+The R1 night from frozen `rev6h` exited 1 with `REFUSED_STORAGE` before solving. The existing
+built case was physically correct (`e9bb9e6e…246ca`, pose `(0,-103,+80)`, grid `g51_a7aba877`, 51
+frequencies, mesh `7c23abd6…e4d6`, no fields), but a fresh build from `rev6h` produced
+`db074b5a…4468`. The sole differing physical field was
+`placement.verified_pose.horn_mesh_path`: the canonical build records `system_runs/...`; the
+frozen runtime records the absolute `C:/.../system_runs/...` through the junction. The pose record
+is hashed into the identity, so `_built_only_matches` saw a different identity and refused to
+overwrite.
+
+`speaker_fitness._portable_pose_path` now normalizes an absolute path under either canonical
+`system_runs`/`runs` junction to its repository-relative POSIX spelling before the identity is
+hashed; paths outside both roots keep the absolute spelling, and `horn_mesh_sha256` remains the
+content authority. The old `e9bb…` identity is preserved; a focused absolute-vs-relative test is
+added. 65 focused tests pass. The fresh `_r1b` build is `e9bb…` with all checks PASS; the original
+built case and the `_r1a` bug build are preserved. The existing authorized R1 solve is scheduled
+from frozen `rev6j` in the live chain, in `_r1b`, after the running 12C f9e06 segment and before
+c9c87. No gate was weakened. Evidence: `R1_RECOVERY_2026-12-15.md`.
+

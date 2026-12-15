@@ -368,6 +368,36 @@ def _design_parts(design, *, design_hash: str | None = None):
     return design_hash, proxy, family, params_sha
 
 
+def _portable_pose_path(value) -> str:
+    """Stable identity spelling for a pose's provenance path.
+
+    The verified-pose record carries ``horn_mesh_path`` for provenance.  That spelling must not
+    change the physical identity when the same bytes are read from a frozen runtime whose
+    ``system_runs``/``runs`` junctions point at the canonical checkout: normalise an absolute path
+    under either canonical root to the repository-relative POSIX spelling.  Paths outside both
+    roots keep their absolute spelling (the mesh sha256 remains the content authority).
+    """
+    from ..system import speaker_solve
+
+    path = Path(str(value))
+    if not path.is_absolute():
+        return path.as_posix()
+    resolved = path.resolve()
+    roots: list[Path] = []
+    for name in ("system_runs", "runs"):
+        link = Path(speaker_solve.ROOT) / name
+        try:
+            roots.append(link.resolve().parent)
+        except OSError:
+            continue
+    for root in roots:
+        try:
+            return resolved.relative_to(root).as_posix()
+        except ValueError:
+            continue
+    return resolved.as_posix()
+
+
 def resolved_physical_inputs(design, cfg, *, box: str, model: str,
                              design_hash: str | None = None,
                              pose_offset_mm=None, grid: str = "search",
@@ -461,8 +491,10 @@ def resolved_physical_inputs(design, cfg, *, box: str, model: str,
     if placement is not None:
         if not isinstance(placement, dict):
             raise PhysicalIdentityError("placement must be a mapping when supplied")
-        placement_payload["verified_pose"] = _plain_json(
-            placement, where="placement.verified_pose")
+        pose_payload = _plain_json(placement, where="placement.verified_pose")
+        if isinstance(pose_payload, dict) and "horn_mesh_path" in pose_payload:
+            pose_payload["horn_mesh_path"] = _portable_pose_path(pose_payload["horn_mesh_path"])
+        placement_payload["verified_pose"] = pose_payload
     half = model == "half"
     return {
         "schema": PHYSICAL_IDENTITY_SCHEMA,

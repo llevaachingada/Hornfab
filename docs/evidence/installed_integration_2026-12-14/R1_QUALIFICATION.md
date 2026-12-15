@@ -1,5 +1,16 @@
 # R1 posed placement: qualification receipt and hold (2026-12-14)
 
+> **UPDATE 2026-12-15 00:45 ET — the R1 night from `rev6h` refused the existing case; root cause
+> found and fixed.** The physical identity hashed the verified-pose `horn_mesh_path` spelling:
+> canonical `system_runs/...` (`e9bb…`) versus the frozen runtime's absolute
+> `C:/.../system_runs/...` (`db07…`). `_built_only_matches` correctly refused to overwrite.
+> `speaker_fitness._portable_pose_path` now normalizes absolute paths under the canonical
+> `system_runs`/`runs` junction to repo-relative POSIX; the old `e9bb…` identity is preserved and
+> a focused test pins it. The fresh `_r1b` build has identity `e9bb…`, grid `g51_a7aba877`, 51
+> frequencies and all checks PASS; the existing authorized solve is scheduled from `rev6j` in the
+> live chain. The original built case and the `_r1a` bug build are preserved. Full cause:
+> `R1_RECOVERY_2026-12-15.md`.
+
 > **UPDATE 2026-12-14 23:45 ET — adjudication A received; R1 is unblocked.** The acoustics lane
 > (author of the cone-zone check) answered `engineering_2026-12-14T2258_r1_cone_zone_hold.md` with
 > **A**: the physical gate is the continuous surface inside the moving cone+surround radius and the

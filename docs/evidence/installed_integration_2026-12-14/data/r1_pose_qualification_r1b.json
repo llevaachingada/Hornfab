@@ -1,0 +1,169 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{
+ "case_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\campaign_home_2026-12-11_epw8\\cases\\7432736f593c__12in__pose_dz80_dym103_r1b\\case",
+ "pose_offset_mm": [
+  0.0,
+  -103.0,
+  80.0
+ ],
+ "translation_mm": [
+  0.0,
+  405.184,
+  -131.127
+ ],
+ "nominal_mm": [
+  0.0,
+  508.184,
+  -211.127
+ ],
+ "frame_origin_mm": [
+  0.0,
+  508.184,
+  0.0
+ ],
+ "observed_landmarks": {
+  "throat_z_mm": -131.127,
+  "mouth_front_mm": 80.0,
+  "axis_y_mm": 405.184
+ },
+ "expected_landmarks": {
+  "throat_z_mm": -131.13,
+  "mouth_front_mm": 80.0,
+  "axis_y_mm": 405.18
+ },
+ "mesh_sha256": "7c23abd6d12f19c39bd9c7df94ab7934e8c6c149b7e8a667dcb0a63838a1e4d6",
+ "mesh_differs_from_stored_control": true,
+ "placement_policy_id": "geometry_first_placement_freestanding_v1",
+ "placement_policy_digest": "21e4f37c7aac6255",
+ "pose_clearance_status": "PASS",
+ "mesh_bbox_mm": {
+  "min": [
+   -255.31,
+   -310.0,
+   -420.0
+  ],
+  "max": [
+   255.31,
+   583.37,
+   80.0
+  ]
+ },
+ "checks": {
+  "landmarks": true,
+  "mesh_differs": true,
+  "pose_exact": true,
+  "placement_policy_pass": true,
+  "axial_forward": true,
+  "horn_cabinet_10mm": true,
+  "hf1440_body_25mm": true,
+  "cone_sweep_30mm": true,
+  "frame_30mm": true,
+  "all": true
+ },
+ "request_checks": {
+  "horn_cabinet_10mm": {
+   "status": "PASS",
+   "min_distance_mm": 13.13750092180347,
+   "intersecting": false,
+   "required_mm": 10.0,
+   "method": "exact_triangle_box_v1",
+   "witness_horn_mm": [
+    0.0,
+    321.683,
+    6.009
+   ],
+   "witness_box_mm": [
+    0.0,
+    310.0,
+    0.0
+   ]
+  },
+  "hf1440_body_25mm": {
+   "status": "PASS",
+   "min_distance_mm": 33.184326301248014,
+   "intersecting": false,
+   "required_mm": 25.0,
+   "exact": true,
+   "solid": {
+    "kind": "placement_prism_v1",
+    "label": "hf1440_body",
+    "centre_xy_mm": [
+     0.0,
+     405.184326301248
+    ],
+    "radius_mm": 62.0,
+    "sides": 32,
+    "z0_mm": -236.12704565019624,
+    "z1_mm": -131.12704565019624,
+    "circumscribed_tolerance_mm": 0.29999148733130454
+   },
+   "model": "124 mm body diameter x 75 mm body + 30 mm terminals behind the throat",
+   "witness_box_mm": [
+    -6.106,
+    310.0,
+    -236.127
+   ]
+  },
+  "cone_sweep_30mm": {
+   "status": "PASS",
+   "surface_min_z_mm": 42.50754616918153,
+   "vertex_min_z_mm": 42.524486577190075,
+   "depth_mm": 30.0,
+   "radius_mm": 142.2532799341193,
+   "moving_radius_mm": 130.2532799341193,
+   "surround_mm": 12.0,
+   "centre_y_mm": 140.0,
+   "vertices_inside_volume": 0,
+   "method": "exact triangulated-surface minimum in the moving cone+surround cylinder",
+   "gate": "author adjudication A, 2026-12-14T2340"
+  },
+  "frame_30mm": {
+   "status": "PASS",
+   "surface_min_z_mm": 42.13709552266552,
+   "vertex_min_z_mm": 42.45703095703357,
+   "depth_mm": 30.0,
+   "radius_mm": 157.6,
+   "centre_y_mm": 140.0,
+   "gate": "author adjudication A, 2026-12-14T2340"
+  },
+  "static_margin_167_6": {
+   "diagnostic_only": true,
+   "surface_min_z_mm": 28.166861884933756,
+   "vertex_min_z_mm": 32.36447545975668,
+   "radius_mm": 167.6,
+   "centre_y_mm": 140.0,
+   "vertices_inside_disc": 564,
+   "note": "not a gate: the author's 167.6 mm radius is the 12PR300 frame radius plus a 10 mm static margin; front-view overlap here is shadowing, which R1 measures"
+  }
+ },
+ "build": {
+  "status": "verified_solver_input",
+  "grid_id": "g51_a7aba877",
+  "n_frequencies": 51,
+  "pose_offset_mm": [
+   0.0,
+   -103.0,
+   80.0
+  ],
+  "physical_identity": "e9bb9e6ee719d302c9596b208fc785befdd1c6be9d252de0cc0cf30891b246ca"
+ },
+ "selection_clearance": {
+  "status": "measured",
+  "at_least_mm": 13.137500921803483,
+  "cutoff_mm": 50.0,
+  "saturated": false
+ }
+}
