@@ -88,8 +88,8 @@ bounds:
     hi: 4.8257936083
     search: false
   g_height_mm:
-    lo: 305.0
-    hi: 375.0
+    lo: 250.0
+    hi: 340.0
     search: true
   g_k:
     lo: 3.276623899
@@ -104,8 +104,8 @@ bounds:
     hi: 0.9770332426
     search: false
   g_width_mm:
-    lo: 320.0
-    hi: 420.0
+    lo: 350.0
+    hi: 400.0
     search: true
 mesh:
   dof_cap_final: 8900

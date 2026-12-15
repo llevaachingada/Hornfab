@@ -17,9 +17,10 @@ Pre-solve evidence this script *can* prove on the built mesh:
 The three margins the request names are computed on the **separated** solids, not on the merged
 installed mesh: the stored horn mesh is the design surface, the cabinet is its declared box, and the
 HF1440 body is the request's 124 mm diameter x 75 mm body plus 30 mm terminals behind the throat.
-The cone-zone check is the request's cylinder (radius 167.6 mm about y = 140 mm, 0 to 30 mm in front
-of the baffle).  A vertex-only reading is reported next to the exact continuous-surface minimum;
-the gate uses the continuous surface, so a sliver between vertices cannot pass as a point check.
+The gate follows the author's 2026-12-14T2340 adjudication **A**: the continuous surface must keep
+30 mm in front of the baffle inside the moving cone+surround radius and inside the frame radius.
+The 167.6 mm radius (frame + 10 mm static margin) is reported as a diagnostic only; front-view
+overlap there is shadowing, which R1 measures, not penetration.
 
 ``--build-only`` stops after the checks (CPU only). A failed check exits 2 without solving.
 """
@@ -61,6 +62,10 @@ HF1440_BODY_LENGTH_MM = 75.0
 CONE_ZONE_RADIUS_MM = 167.6
 CONE_ZONE_CENTRE_Y_MM = 140.0
 CONE_ZONE_DEPTH_MM = 30.0
+#: 12PR300 frame OD / 2.  The request's 167.6 mm radius was this plus a 10 mm static margin;
+#: the author's 2026-12-14T2340 adjudication A makes the physical gates the moving cone+surround
+#: radius and the frame radius, with the 167.6 annulus a diagnostic only.
+FRAME_RADIUS_MM = 157.6
 
 
 def _horn_surface(record: dict, case_dir: Path | None = None):
@@ -137,6 +142,9 @@ def request_checks(record: dict, case_dir: Path | None = None) -> dict:
     box = collision.box_from_cabinet_mm(width_mm=float(box_params["width_m"]) * 1e3,
                                         height_mm=float(box_params["height_m"]) * 1e3,
                                         depth_mm=float(box_params["depth_m"]) * 1e3)
+    cone_y = float(box_params["driver_y_m"]) * 1e3
+    move_r = float(box_params["driver_diameter_m"]) * 1e3 / 2.0
+    surround_mm = float(box_params["surround_width_m"]) * 1e3
     out: dict = {}
 
     hit = collision.test_horn_box_clearance(horn, box, min_gap_m=HORN_CABINET_MIN_MM / 1e3,
@@ -174,24 +182,36 @@ def request_checks(record: dict, case_dir: Path | None = None) -> dict:
         else [round(float(v) * 1e3, 3) for v in body_hit["witness_box_m"]],
     }
 
-    z_min, extra = _surface_min_z_in_disc(pts, tris, radius_mm=CONE_ZONE_RADIUS_MM,
-                                          centre_y_mm=CONE_ZONE_CENTRE_Y_MM)
-    in_disc = (pts[:, 0] ** 2 + (pts[:, 1] - CONE_ZONE_CENTRE_Y_MM) ** 2) <= CONE_ZONE_RADIUS_MM ** 2
-    in_volume = in_disc & (pts[:, 2] >= 0.0) & (pts[:, 2] < CONE_ZONE_DEPTH_MM)
-    zone = F.Prism(centre_xy_mm=(0.0, CONE_ZONE_CENTRE_Y_MM), radius_mm=CONE_ZONE_RADIUS_MM,
-                   z0_mm=0.0, z1_mm=CONE_ZONE_DEPTH_MM, label="cone_zone_30mm")
-    poly = F.triangle_prism_distance(horn, zone, cutoff_m=0.06)
-    out["cone_zone_30mm"] = {
-        "status": "PASS" if (z_min is not None and z_min >= CONE_ZONE_DEPTH_MM) else "FAIL",
-        "surface_min_z_mm": z_min, "vertex_min_z_mm": extra.get("vertex_min_z_mm"),
-        "depth_mm": CONE_ZONE_DEPTH_MM, "radius_mm": CONE_ZONE_RADIUS_MM,
-        "centre_y_mm": CONE_ZONE_CENTRE_Y_MM,
-        "vertices_inside_disc": int(extra.get("vertices_inside_disc", 0)),
+    z_sweep, extra_sweep = _surface_min_z_in_disc(pts, tris, radius_mm=move_r + surround_mm,
+                                                  centre_y_mm=cone_y)
+    z_frame, extra_frame = _surface_min_z_in_disc(pts, tris, radius_mm=FRAME_RADIUS_MM,
+                                                  centre_y_mm=cone_y)
+    z_static, extra_static = _surface_min_z_in_disc(pts, tris, radius_mm=CONE_ZONE_RADIUS_MM,
+                                                    centre_y_mm=cone_y)
+    in_sweep = ((pts[:, 0] ** 2 + (pts[:, 1] - cone_y) ** 2) <= (move_r + surround_mm) ** 2)
+    in_volume = in_sweep & (pts[:, 2] >= 0.0) & (pts[:, 2] < CONE_ZONE_DEPTH_MM)
+    out["cone_sweep_30mm"] = {
+        "status": "PASS" if (z_sweep is not None and z_sweep >= CONE_ZONE_DEPTH_MM) else "FAIL",
+        "surface_min_z_mm": z_sweep, "vertex_min_z_mm": extra_sweep.get("vertex_min_z_mm"),
+        "depth_mm": CONE_ZONE_DEPTH_MM, "radius_mm": move_r + surround_mm,
+        "moving_radius_mm": move_r, "surround_mm": surround_mm, "centre_y_mm": cone_y,
         "vertices_inside_volume": int(in_volume.sum()),
-        "circumscribed_prism_intersecting": bool(poly.get("intersecting")),
-        "method": "exact triangulated-surface minimum in the true cylinder",
-        "note": ("vertex-only reading passes; the continuous surface reaches the 30 mm plane at "
-                 "the outer edge of the 167.6 mm radius - both numbers are published"),
+        "method": "exact triangulated-surface minimum in the moving cone+surround cylinder",
+        "gate": "author adjudication A, 2026-12-14T2340",
+    }
+    out["frame_30mm"] = {
+        "status": "PASS" if (z_frame is not None and z_frame >= CONE_ZONE_DEPTH_MM) else "FAIL",
+        "surface_min_z_mm": z_frame, "vertex_min_z_mm": extra_frame.get("vertex_min_z_mm"),
+        "depth_mm": CONE_ZONE_DEPTH_MM, "radius_mm": FRAME_RADIUS_MM,
+        "centre_y_mm": cone_y, "gate": "author adjudication A, 2026-12-14T2340",
+    }
+    out["static_margin_167_6"] = {
+        "diagnostic_only": True,
+        "surface_min_z_mm": z_static, "vertex_min_z_mm": extra_static.get("vertex_min_z_mm"),
+        "radius_mm": CONE_ZONE_RADIUS_MM, "centre_y_mm": cone_y,
+        "vertices_inside_disc": int(extra_static.get("vertices_inside_disc", 0)),
+        "note": ("not a gate: the author's 167.6 mm radius is the 12PR300 frame radius plus a "
+                 "10 mm static margin; front-view overlap here is shadowing, which R1 measures"),
     }
     return out
 
@@ -238,9 +258,11 @@ def checks(case_dir: Path) -> dict:
         out["request_checks"] = req
         c["horn_cabinet_10mm"] = req["horn_cabinet_10mm"]["status"] == "PASS"
         c["hf1440_body_25mm"] = req["hf1440_body_25mm"]["status"] == "PASS"
-        c["cone_zone_30mm"] = req["cone_zone_30mm"]["status"] == "PASS"
+        c["cone_sweep_30mm"] = req["cone_sweep_30mm"]["status"] == "PASS"
+        c["frame_30mm"] = req["frame_30mm"]["status"] == "PASS"
     else:
-        c["horn_cabinet_10mm"] = c["hf1440_body_25mm"] = c["cone_zone_30mm"] = False
+        for key in ("horn_cabinet_10mm", "hf1440_body_25mm", "cone_sweep_30mm", "frame_30mm"):
+            c[key] = False
         out["request_checks"] = {"not_run": "case record lacks box_parameters or horn_translation_m"}
     c["all"] = all(c.values())
     return out

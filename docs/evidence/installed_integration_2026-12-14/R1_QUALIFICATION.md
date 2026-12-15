@@ -1,5 +1,16 @@
 # R1 posed placement: qualification receipt and hold (2026-12-14)
 
+> **UPDATE 2026-12-14 23:45 ET — adjudication A received; R1 is unblocked.** The acoustics lane
+> (author of the cone-zone check) answered `engineering_2026-12-14T2258_r1_cone_zone_hold.md` with
+> **A**: the physical gate is the continuous surface inside the moving cone+surround radius and the
+> frame radius; the 167.6 mm radius is the frame radius + 10 mm static margin and is not a moving
+> boundary. On that rule the exact pose passes: moving cone+surround (R 142.253 mm) **42.5075 mm**
+> and frame (R 157.6 mm) **42.1371 mm** against the 30 mm envelope. The 167.6 mm surface minimum
+> **28.1669 mm** stays published as a diagnostic (shadowing, not penetration). The gate in
+> `tools/analysis/r1_pose_solve.py` now implements the adjudicated rule and exits 0; R1 is queued
+> from frozen `rev6h`. The sections below are the historical hold record and remain accurate for
+> the point/surface readings; the "why R1 is held" section is superseded by this adjudication.
+
 **Status: HELD — no GPU solve, no `fields.npz`.** The request's pre-solve cone-zone check is not
 met on the continuous surface. The R1 runner now computes all three request margins on separated
 solids and refuses the solve (exit 2); the queued waiter was stopped before Queue 2 released the

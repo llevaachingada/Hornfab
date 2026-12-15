@@ -1,5 +1,27 @@
 # CONTINUITY
 
+## 2026-12-14 23:50 ET (Engineering) - R1 unblocked by adjudication A; 10C blocked on the box; 12C queued
+
+- **R1.** The acoustics lane's 23:40 adjudication A makes the physical gate the continuous surface
+  inside the moving cone+surround radius (142.253 mm) and the frame radius (157.6 mm); the 167.6 mm
+  radius is the frame + 10 mm static margin and the 28.167 mm reading there is shadowing, not
+  penetration. The runner now measures 42.5075 mm and 42.1371 mm against the 30 mm envelope and
+  exits 0 on the existing build (`7c23abd6...e4d6`, identity `e9bb9e6e...246ca`, grid
+  `g51_a7aba877`). R1 is queued from `rev6h`; the control is not re-solved.
+- **10C blocked.** The independent geometry check finds the coded 420x620x420 `10in` box leaves
+  only **0.5 mm** of baffle land above the 10PR320 frame (261 mm OD at `driver_y=179`); the S5
+  note requires a height/`driver_y` fix before any 10-inch build package. The horn placement
+  itself passes; support F3 is UNPROVEN (10 mm gap, no spacer/COM). SPK-10C is not queued; the 10C
+  configs are kept for a corrected/new 10in box (R6). `b8675` is removed (seed height 343.67 >
+  the Home 340 bound; compact 345 box exceeded); `253d` is not queued (same 10in box blocker).
+- **12C queued.** The 12C placements are conditionally valid on the 12in box (12.4 mm frame land,
+  exact cabinet 10.000 mm, frame 22.400 mm, moving-cone 30 mm prism 67.255-82.379 mm); support F3
+  remains UNPROVEN. The C night is **12C f9e06 then 12C c9c87**, both 60-valid `speaker_v1`
+  segments, from `rev6h`, `HORNLAB_SPEAKER_BOX=12in`.
+- **Chain.** One controller: R1 -> R5 S01/S10 -> 12C f9e06 -> 12C c9c87, waiting on the live 12L
+  search. R7/R2 remain blocked on the HF tool; R6 is the 10C unblock path; R4 CPU prep recorded
+  (D-ENG-13). No competing solve.
+
 ## 2026-12-14 23:25 ET (Engineering) - seven SPK-10C/12C first segments staged
 
 - **Configs.** Seven committed `speaker_v1` first-segment configs under

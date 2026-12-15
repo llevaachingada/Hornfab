@@ -1,12 +1,13 @@
 night: spk_c_queue3_2026-12-14
 lane: gpu
 # Rev 6.2 speaker continuation, first 60-valid segments. New installed combinations:
-# 10C = 10PR320 (10in), 12C = 12PR300 (12in). Seeds are the qualified compact candidates
-# f9e06f122c15 / c9c87b86c8b7 / b8675f98dee6 and the current 12-inch speaker leader
-# 253d388a8d78 scored as a NEW 10-inch combination. No SPK-12H/12L resume is queued here.
-# Every segment is the established 60-valid first segment; the watchdog is the campaign
-# default (min_attempts 50, refusal_max 0.60, no gain/stall stops disabled). The configs are
-# the committed canonical files; the code/interpreter come from frozen runtime rev6g.
+# 12C = 12PR300 (12in). The 10C arms are NOT queued: the coded 10in box leaves only
+# 0.5 mm of frame land above the 10PR320 frame (S5 note: fix height/driver_y first), so
+# SPK-10C is blocked on a corrected/new 10in box, not on the horn. b8675 is not queued:
+# its seed height 343.67 mm is outside the Home 250-340 bound. The queued seeds are the
+# qualified compact f9e06f122c15 and the conditional alternate c9c87b86c8b7. No
+# SPK-12H/12L resume is queued. The watchdog is the campaign default. The configs are
+# the committed canonical files; the code/interpreter come from frozen runtime rev6h.
 watchdog:
   no_gain_valid: 0
   stall_valid: 0
@@ -26,43 +27,7 @@ jobs:
     NUMEXPR_NUM_THREADS: '1'
     VECLIB_MAXIMUM_THREADS: '1'
     HORNLAB_GPU_LOCK: refuse
-    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6g
-- id: spk10c_253d_s1
-  kind: search
-  config: examples/typologies/campaign_rev6_2026-12-12/spk10c_253d.yaml
-  budget: 60
-  mode: screen
-  timeout_s: 18000
-  env: &box10
-    OMP_NUM_THREADS: '1'
-    OPENBLAS_NUM_THREADS: '1'
-    MKL_NUM_THREADS: '1'
-    NUMEXPR_NUM_THREADS: '1'
-    VECLIB_MAXIMUM_THREADS: '1'
-    HORNLAB_GPU_LOCK: refuse
-    HORNLAB_SPEAKER_BOX: 10in
-    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6g
-- id: spk10c_f9e06_s1
-  kind: search
-  config: examples/typologies/campaign_rev6_2026-12-12/spk10c_f9e06.yaml
-  budget: 60
-  mode: screen
-  timeout_s: 18000
-  env: *box10
-- id: spk10c_c9c87_s1
-  kind: search
-  config: examples/typologies/campaign_rev6_2026-12-12/spk10c_c9c87.yaml
-  budget: 60
-  mode: screen
-  timeout_s: 18000
-  env: *box10
-- id: spk10c_b8675_s1
-  kind: search
-  config: examples/typologies/campaign_rev6_2026-12-12/spk10c_b8675.yaml
-  budget: 60
-  mode: screen
-  timeout_s: 18000
-  env: *box10
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6h
 - id: spk12c_f9e06_s1
   kind: search
   config: examples/typologies/campaign_rev6_2026-12-12/spk12c_f9e06.yaml
@@ -77,17 +42,10 @@ jobs:
     VECLIB_MAXIMUM_THREADS: '1'
     HORNLAB_GPU_LOCK: refuse
     HORNLAB_SPEAKER_BOX: 12in
-    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6g
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6h
 - id: spk12c_c9c87_s1
   kind: search
   config: examples/typologies/campaign_rev6_2026-12-12/spk12c_c9c87.yaml
-  budget: 60
-  mode: screen
-  timeout_s: 18000
-  env: *box12
-- id: spk12c_b8675_s1
-  kind: search
-  config: examples/typologies/campaign_rev6_2026-12-12/spk12c_b8675.yaml
   budget: 60
   mode: screen
   timeout_s: 18000

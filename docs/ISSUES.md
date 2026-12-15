@@ -1,5 +1,15 @@
 # ISSUES
 
+## 2026-12-14 23:50 ET (Engineering) - R1 unblocked; 10C blocked; 12C queued
+
+- READY (GPU): R1 posed 7432 solve under adjudication A (moving-sweep 42.5075 mm, frame 42.1371 mm
+  vs 30 mm; runner exits 0) and R5 S01/S10. Both are in the single chain after Queue 2.
+- READY (GPU): 12C f9e06 and 12C c9c87 first 60-valid speaker segments on `HORNLAB_SPEAKER_BOX=12in`.
+  Support F3 is UNPROVEN, so these are research measurements, not product claims.
+- BLOCKED (Engineering): SPK-10C on the coded 10in box - 0.5 mm frame land above the 10PR320 frame;
+  fix the box height/driver_y (R6) first. b8675 removed (height 343.67 > 340); 253d not queued
+  (same 10in box blocker).
+- BLOCKED (Engineering): R7/R2 HF tool/import provenance; no canonical `tools/hf` or HF subsystem.
 ## 2026-12-14 23:25 ET (Engineering) - SPK-10C/12C queue staged
 
 - READY (GPU): seven first 60-valid segments in `examples/typologies/campaign_rev6_2026-12-12/`

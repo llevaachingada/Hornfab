@@ -55,8 +55,9 @@
   "axial_forward": true,
   "horn_cabinet_10mm": true,
   "hf1440_body_25mm": true,
-  "cone_zone_30mm": false,
-  "all": false
+  "cone_sweep_30mm": true,
+  "frame_30mm": true,
+  "all": true
  },
  "request_checks": {
   "horn_cabinet_10mm": {
@@ -102,18 +103,36 @@
     -236.127
    ]
   },
-  "cone_zone_30mm": {
-   "status": "FAIL",
+  "cone_sweep_30mm": {
+   "status": "PASS",
+   "surface_min_z_mm": 42.50754616918153,
+   "vertex_min_z_mm": 42.524486577190075,
+   "depth_mm": 30.0,
+   "radius_mm": 142.2532799341193,
+   "moving_radius_mm": 130.2532799341193,
+   "surround_mm": 12.0,
+   "centre_y_mm": 140.0,
+   "vertices_inside_volume": 0,
+   "method": "exact triangulated-surface minimum in the moving cone+surround cylinder",
+   "gate": "author adjudication A, 2026-12-14T2340"
+  },
+  "frame_30mm": {
+   "status": "PASS",
+   "surface_min_z_mm": 42.13709552266552,
+   "vertex_min_z_mm": 42.45703095703357,
+   "depth_mm": 30.0,
+   "radius_mm": 157.6,
+   "centre_y_mm": 140.0,
+   "gate": "author adjudication A, 2026-12-14T2340"
+  },
+  "static_margin_167_6": {
+   "diagnostic_only": true,
    "surface_min_z_mm": 28.166861884933756,
    "vertex_min_z_mm": 32.36447545975668,
-   "depth_mm": 30.0,
    "radius_mm": 167.6,
    "centre_y_mm": 140.0,
    "vertices_inside_disc": 564,
-   "vertices_inside_volume": 0,
-   "circumscribed_prism_intersecting": true,
-   "method": "exact triangulated-surface minimum in the true cylinder",
-   "note": "vertex-only reading passes; the continuous surface reaches the 30 mm plane at the outer edge of the 167.6 mm radius - both numbers are published"
+   "note": "not a gate: the author's 167.6 mm radius is the 12PR300 frame radius plus a 10 mm static margin; front-view overlap here is shadowing, which R1 measures"
   }
  },
  "build": {

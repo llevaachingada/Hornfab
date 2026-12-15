@@ -16,9 +16,9 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 | HEAD before this integration | `b328ad5c` (`feat(gui): read-only installed-session API`), in sync with origin; the R1 qualification patch is the next commit |
 | Interpreter | production `.venv/Scripts/python.exe`; Bayesian env `oc-wt/bo-study/bayes-venv` by absolute path only |
 | GPU lock | `runs/.gpu.lock` held by PID 6472, Queue 2 job `spk12l_0523_s1` since 20:49:56 ET (60-budget screen, rev6d). **Not mine to stop.** 50/60 rows at 22:42 ET |
-| R1 dispatch | **HELD** by D-ENG-10: waiter PID 28008 was stopped before the lock released; no GPU time spent; runner refuses on the cone-zone surface reading |
-| Queue 2 | `spk12h_7b8c_s1` ended watchdog exit 75 at 34 rows (best `9b473a72c747`, 3.011474); `spk12l_0523_s1` still running at 62 rows / 44 valid (best now `253d388a8d78`, **2.937924**, L_spk 2.4654, 7,932 dofs, 134 s) |
-| Next queue | `runs/nights/r5_source2x2_2026-12-14.yaml` staged from `hornlab-runtime-rev6f` (HEAD 3577434f); waits on the lock; S01 then S10. R7/R2 blocked on the missing canonical HF subsystem (D-ENG-12). |
+| R1 dispatch | **QUEUED** after adjudication A (D-ENG-14): the moving-sweep/frame gate passes (42.5075/42.1371 mm); the runner exits 0; the existing build/identity/grid is unchanged; the control is not re-solved |
+| Queue 2 | `spk12h_7b8c_s1` ended watchdog exit 75 at 34 rows (best `9b473a72c747`, 3.011474); `spk12l_0523_s1` still counting valid rows (best `253d388a8d78`, **2.937924**, L_spk 2.4654, 7,932 dofs, 134 s) |
+| Next queue | one controller: **R1 → R5 S01/S10 → 12C f9e06 → 12C c9c87** from `rev6h`; 10C is blocked on the coded 10in box (0.5 mm frame land, D-ENG-15); R7/R2 blocked on the HF tool (D-ENG-12); R6 is the 10C unblock path. |
 
 **Concurrent sessions.** Claude (acoustics) is actively writing `docs/evidence/reference_speaker_2026-12-14/`
 and `docs/evidence/crowex_1in_system_2026-12-14/`; Components has committed and is now producing
@@ -91,11 +91,10 @@ and `data/r1_pose_qualification.json`. The posed build is exact: identity
 `(0, 508.184, 0)` mm, pose `(0, -103, +80)` mm, landmarks within 0.2 mm, posed mesh
 `7c23abd6…e4d6` ≠ control `b00ad0d5…6dd`, clearance PASS **13.1375 mm measured**. On separated
 solids: horn vs cabinet **13.1375 mm** (≥ 10), HF1440 body vs cabinet **33.1843 mm** (≥ 25).
-Cone zone: vertex min **32.3645 mm** (point reading passes; 0 vertices inside 0–30 mm), exact
-continuous surface min **28.1669 mm** — **1.8331 mm inside** the 30 mm depth at the outer edge of
-the 167.6 mm radius. Moving cone/surround clear by ≥ 12.5 mm, frame by ≥ 12.1 mm. R1 is held under
-D-ENG-10 until the acoustics lane records the intended reading; the runner exits 2, no fields, no
-GPU time.
+Cone zone: under the author's adjudication A (D-ENG-14) the gate is the continuous surface at the
+moving cone+surround radius (142.253 mm) and the frame radius (157.6 mm): measured **42.5075 mm**
+and **42.1371 mm**, both PASS vs 30 mm. The 167.6 mm static-margin diagnostic (surface 28.1669 mm,
+vertex 32.3645 mm) is shadowing, not penetration. The runner exits 0; R1 is queued from `rev6h`.
 
 ### 3.5 HF tool provenance and the next queue
 
@@ -108,9 +107,17 @@ from a dirty worktree (D-ENG-12). R7's native-band inventory is done (three desi
 ~3–5 min A+B plus meshing once the tool is canonical. R2 Stage A also needs the 25.4 mm vs 36 mm
 recipe distinction verified before any solve.
 
-P2 (SPK-10C/12C) is the highest-value fill and does not need the HF subsystem: it uses the
-canonical `speaker_v1` path. Queue 2's final 12L best is now `253d388a8d78` (speaker value 2.937924,
-L_spk 2.4654, 7,932 dofs, 134 s); the run is still counting valid rows, so the lock is not free yet.
+P2 (SPK-10C/12C) uses the canonical `speaker_v1` path, not the HF subsystem. The independent
+geometry check finds the coded `10in` box leaves only **0.5 mm** of baffle land above the 10PR320
+frame (261 mm OD at `driver_y=179`); the S5 note requires a height/`driver_y` fix before any
+10-inch build package. **SPK-10C is not queued** on that box (D-ENG-15); its horn placement passes,
+but the build package and support (F3 UNPROVEN) do not. The 10C configs are kept for a corrected/new
+10in box (R6). The 12C placements are conditionally valid on the 12in box (12.4 mm frame land,
+exact cabinet 10.000 mm, frame 22.400 mm, moving-cone 30 mm prism 67.255-82.379 mm); support remains
+UNPROVEN, so 12C is research measurement, not a product claim. The queued C night is **12C f9e06**
+then **12C c9c87**; b8675 is removed (height 343.67 mm > the Home 340 bound; compact box exceeded),
+and 253d is not queued (same 10in box blocker). Queue 2's 12L best is `253d388a8d78` (speaker value
+2.937924, L_spk 2.4654, 7,932 dofs, 134 s); the run is still counting valid rows.
 
 
 ## 4. Requests and decisions at this update
@@ -120,14 +127,15 @@ L_spk 2.4654, 7,932 dofs, 134 s); the run is still counting valid rows, so the l
 | Components R1 (extension root) | ACCEPTED (D-ENG-01); handoff integrated (D-ENG-07) |
 | Components R2 (compact bands, 80 Hz) | ACCEPTED AS EXPLORATORY (D-ENG-02); acoustic handoff confirmed |
 | Components §5 PRV air-load convention | keep published Mmd + declared caveat (D-ENG-07) |
-| Acoustics R1 (posed 7432 solve) | **HELD** on the cone-zone surface reading (D-ENG-10); build verified, no solve |
+| Acoustics R1 (posed 7432 solve) | **QUEUED** after adjudication A (D-ENG-14); build verified, exact gate passes, no control re-solve |
 | Acoustics R2 (Stage A) | **BLOCKED** on HF tool/import provenance (D-ENG-12); template names the worktree tool and PYTHONPATH |
 | Acoustics R3.1 (4-case cohort) | RUN by engineering — see `docs/evidence/cohort_closure_2026-12-14/` |
 | Acoustics R3.2 (support gate) | v2 delivered; Claude re-runs section 3.1 (D-ENG-06) |
 | Acoustics R5 (source 2×2) | **STAGED** in `runs/nights/r5_source2x2_2026-12-14.yaml`; S01 then S10 under the reconciled stop rule (D-ENG-12) |
-| Acoustics R6 (compact 10-inch box) | ACCEPTED IN PRINCIPLE; software change required |
-| Acoustics R4 (half-span route) | ACCEPTED, deferred; CPU preparation independent of R1 |
+| Acoustics R6 (compact 10-inch box) | ACCEPTED IN PRINCIPLE; **the unblock path for SPK-10C** (coded 10in box has 0.5 mm frame land, D-ENG-15) |
+| Acoustics R4 (half-span route) | CPU preparation recorded (D-ENG-13); GPU parity gated by the neutral oracle and R1 |
 | Acoustics R7 (portfolio HF pass) | **BLOCKED** on HF tool/import provenance (D-ENG-12); three designs, native bands inventoried |
+| P2 installed arms | **12C f9e06 + 12C c9c87 queued**; SPK-10C blocked on the coded 10in box; b8675 removed (height/box), 253d not queued |
 | Acoustics R8 (size-diverse campaign) | PROPOSAL — engineering prices it; no launch without owner scope |
 | Owner 2026-12-14 wobble-screening amendment | documentation committed; no code cutoff introduced |
 
@@ -136,13 +144,13 @@ L_spk 2.4654, 7,932 dofs, 134 s); the run is still counting valid rows, so the l
 1. Commit the R1 qualification gate, evidence, DECISIONS D-ENG-10/11 and coordination (CONTINUITY/ISSUES
    included).
 2. Publish the R1 adjudication request to the acoustics lane; hold only R1, not the queue.
-3. Queue 2 finishes `spk12l_0523_s1`; then a single detached chain: **R5 S01 → R5 S10 (only if the S01
-   diagnostic passes) → R2 Stage A (after provenance review) → R7 (four v4.1 horns) → R6 (after box
-   review)**, plus the P2 SPK-10C/12C segments once their eligibility/preflight is proven. Build a
-   new frozen runtime from the committed HEAD before the first non-Queue-2 job; never run from a dirty
-   tree.
-4. P2: verify the Queue 2 final candidates and build SPK-10C/12C configs (10PR320 / 12PR300, compact
-   briefs, speaker_v1, 60-candidate first segments); stage enough nonduplicative segments for ≈24 h.
+3. Queue 2 finishes `spk12l_0523_s1`; then a single controller: **R1 (adjudication A) → R5 S01/S10
+   → 12C f9e06 → 12C c9c87**, then R2 Stage A after provenance review, R7 after the HF tool, R6
+   after the 10in box. Build a new frozen runtime from the committed HEAD before the chain; never
+   run from a dirty tree.
+4. P2: SPK-10C is blocked on the coded 10in box (0.5 mm frame land; D-ENG-15); keep the 10C configs
+   for a corrected/new 10in box (R6). The 12C f9e06/c9c87 first segments are queued; b8675 is
+   removed, 253d not queued. Reassess continuation only after the half-model error is measured.
 5. GUI: the installed read API is live; build the wizard panel that consumes it and verify through an
    isolated server. No restart of the owner's 8765 server without authorization.
 6. R4 half-span record-route CPU preparation (D = 0 mirrored-quarter oracle, no GPU until R1 shadowing
@@ -152,9 +160,10 @@ L_spk 2.4654, 7,932 dofs, 134 s); the run is still counting valid rows, so the l
 
 ## 6. Outstanding authorization
 
-- GPU time: Queue 2 (running) → R5 (~3.3 min, S01 then S10 if the diagnostic passes) → R2 Stage A
-  (≤15 min) → R7 (~4 min) → R6 (~8 min); R1 (~8 min) is held by D-ENG-10 and has no reservation until
-  the adjudication lands. Owner-approved priorities; no new ceiling invented.
+- GPU time: Queue 2 (running) → R1 (~8 min, adjudication A) → R5 (~8 min, S01 then S10) → 12C
+  f9e06/c9c87 (~5-6 h) → R2 Stage A (≤15 min, after provenance) → R7 (~4 min, after the HF tool)
+  → R6 (~8 min, after the 10in box). 10C has no reservation until the box exists. Owner-approved
+  priorities; no new ceiling invented.
 - Promotion of an extension driver record into `drivers/catalog/` — not requested, refused as default.
 - GUI restart on 8765, fabrication/measurement claims, objective or fitness promotion — not authorized.
 - A size-diverse campaign launch (R8) — needs a priced plan and owner scope.

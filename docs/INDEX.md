@@ -403,6 +403,7 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 
 - [Fixed-horn system adjudication (2026-12-13)](plan/FIXED_HORN_SYSTEM_ADJUDICATION_2026-12-13.md) — CPU baseline, staged validation and release criteria. Planning only.
 
+- [R4 half-span record route preparation (2026-12-14)](evidence/installed_integration_2026-12-14/R4_HALF_SPAN_ROUTE_PREP.md) - existing half support, the quarter-only record gap and the bounded digest-gated route.
 - [R1 posed placement qualification (2026-12-14)](evidence/installed_integration_2026-12-14/R1_QUALIFICATION.md) - exact posed build, separated-solid 10/25 mm checks, and the cone-zone surface hold.
 - [Installed-identity audit and repair (2026-12-14)](evidence/identity_audit_2026-12-14/README.md) - two independent audits, the grid-integrity and reverse legacy-v2 defects, and the fix with negative regressions.
 - [Historical installed-identity exposure (2026-12-14)](evidence/identity_exposure_2026-12-14/README.md) - bounded read-only inventory: 66 + 72 fields agree with their grids, every installed producer is on the legacy exit, empty recomputation list.

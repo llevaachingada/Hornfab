@@ -260,3 +260,68 @@ from a dirty worktree. Integrating the HF subsystem is a reviewed code change wi
 provenance record, not a queue job; it is the gating task for R7/R2 and is priced separately (band A
 ~1-1.5 min, A+B ~3-5 min for the three R7 horns, once the tool is canonical).
 
+---
+
+## D-ENG-13 - R4 half-span route: CPU preparation authorized now, GPU parity gated
+
+**Date:** 2026-12-14 - **State:** ACCEPTED for CPU preparation - **Owner:** Engineering
+
+The owner's 2026-12-14 P3 direction makes asymmetric geometry a primary engineering priority and
+authorizes CPU route preparation independently of R1 shadowing. This supersedes only the
+*deferral of the software preparation* in D-ENG-09; it does not authorize a GPU parity or E1 solve.
+The existing `grid` generator already supports `span: half` (phi -90..+90, x >= 0, mirror yz,
+quadrants "14") and `grid_outer_points(..., half=True)`; the gap is `record_body.py`
+(`canonical_record_v2`), which is quarter-only. The bounded representation is an optional
+`rows["row_span"]`: absent/"quarter" is byte-identical to today; "half" is an explicit, digest-
+gated half record with the existing shell and the half-model source tag. Quarter records, their
+digests and historical bytes stay untouched. Validation: unit byte-parity/refusals, then a neutral
+D = 0 half-vs-quarter mesh/orientation/topology/driver-exit/identity parity, then a priced
+half-vs-quarter acoustic parity solve (0.1 deg H/V, 0.005 Re z) only after R1's shadowing verdict.
+No broad asymmetric optimizer, no promotion. Evidence:
+`docs/evidence/installed_integration_2026-12-14/R4_HALF_SPAN_ROUTE_PREP.md`.
+
+---
+
+## D-ENG-14 - R1 cone-zone adjudication A accepted; R1 unblocked and queued
+
+**Date:** 2026-12-14 - **State:** ACCEPTED, SUPERSEDES the D-ENG-10 hold - **Owner:** Claude (author)
+/ Engineering (execution)
+
+The acoustics lane's `ACOUSTICS_2026-12-14T2340_R1_cone_zone_adjudication_A.md` chooses **A**: the
+physical gate is the continuous separated surface at least 30 mm in front of the baffle inside the
+moving cone+surround radius and inside the frame radius. The 167.6 mm radius is the 12PR300 frame
+radius (157.6 mm) plus a 10 mm static margin; it is not a moving boundary, and front-view overlap
+there is shadowing, which R1 measures. Measured on the exact pose: moving cone+surround (R 142.253
+mm) **42.5075 mm**, frame (R 157.6 mm) **42.1371 mm**, both PASS; the 167.6 mm static diagnostic
+**28.1669 mm** is published but not a gate. The horn/cabinet 13.1375 mm and HF1440 body 33.1843 mm
+checks are unchanged; the body orientation is confirmed.
+
+The runner `tools/analysis/r1_pose_solve.py` implements the adjudicated gate and exits 0 on the
+existing build (`7c23abd6…e4d6`, identity `e9bb9e6e…246ca`, grid `g51_a7aba877`). R1 is queued from
+frozen `rev6h`; the stored control is not re-solved; Claude compares the frozen prediction. The
+mechanical items not modelled (terminal leads, mounting hardware, real driver body shape) stay
+UNRESOLVED in the R1 claim.
+
+---
+
+## D-ENG-15 - SPK-10C blocked on the coded 10-inch box; 12C is the conditionally ready installed arm
+
+**Date:** 2026-12-14 - **State:** BINDING for the current queue - **Owner:** Engineering
+
+The geometry lane's independent check (2026-12-14) finds the coded `10in` box is the 420 x 620 x 420
+mm reference rig, not the ~28 L product box. The 10PR320 frame (261 mm OD at `driver_y=179 mm`)
+leaves **0.5 mm** of baffle land to the 310 mm top; the repo's S5 note says the height or
+`driver_y` must be fixed before any 10-inch build package. The horn placement itself passes for all
+candidates, but the build package does not; support F3 is also UNPROVEN (10 mm air gap, no declared
+spacer/bracket/COM). SPK-10C is therefore **not queued** on the coded box. The 10C configs
+(`spk10c_f9e06`, `spk10c_c9c87`, `spk10c_253d`) are kept for a corrected/new 10in box (R6) only;
+`b8675` is removed (seed height 343.67 mm > the Home 340 bound; compact 345 box exceeded by
+3.43 mm).
+
+The 12C placements are conditionally valid on the coded 12-inch box: 12.4 mm frame land, exact
+horn/cabinet 10.000 mm, frame 22.400 mm, moving-cone 30 mm prism 67.255-82.379 mm, no penetration.
+Support F3 remains UNPROVEN, so 12C is a research measurement, not a product claim. The queued C
+night is **12C f9e06f122c15 then 12C c9c87b86c8b7**, both 60-valid `speaker_v1` segments from
+`rev6h`, `HORNLAB_SPEAKER_BOX=12in`. The 10C unblock path is R6 (compact 10in box) + the R1/R6
+pose question; no 10C GPU job until that box exists.
+
