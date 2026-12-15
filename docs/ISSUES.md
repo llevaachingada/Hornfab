@@ -1,5 +1,13 @@
 # ISSUES
 
+## 2026-12-14 23:25 ET (Engineering) - SPK-10C/12C queue staged
+
+- READY (GPU): seven first 60-valid segments in `examples/typologies/campaign_rev6_2026-12-12/`
+  (`spk10c_{253d,f9e06,c9c87,b8675}`, `spk12c_{f9e06,c9c87,b8675}`), preflight/size/seed-build
+  gates recorded in `docs/evidence/installed_integration_2026-12-14/`. Queue template
+  `spk_c_queue3_2026-12-14.yaml.template`; single chain after R5, ~20-24 h predicted.
+- LIVE: Queue 2 SPK-12L still counting valid rows (best `253d388a8d78`, 2.937924); R5 queue PID
+  30924 waits on the lock. No competing solve.
 ## 2026-12-14 23:12 ET (Engineering) - R5 staged; R7/R2 HF tool blocker
 
 - OPEN (GPU, staged): R5 source 2x2 `runs/nights/r5_source2x2_2026-12-14.yaml` waits on the live

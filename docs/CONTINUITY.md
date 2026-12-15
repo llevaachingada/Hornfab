@@ -1,5 +1,26 @@
 # CONTINUITY
 
+## 2026-12-14 23:25 ET (Engineering) - seven SPK-10C/12C first segments staged
+
+- **Configs.** Seven committed `speaker_v1` first-segment configs under
+  `examples/typologies/campaign_rev6_2026-12-12/`: 10C seeds `253d388a8d78` (current 12-inch
+  speaker leader, scored as a new 10-inch combination), `f9e06f122c15`, `c9c87b86c8b7`,
+  `b8675f98dee6`; 12C seeds `f9e06f122c15`, `c9c87b86c8b7`, `b8675f98dee6`. All driver exits are
+  18 mm / 2 deg (HF1440-compatible); all briefs are the Home 80x50 xo900 brief; boxes are
+  10PR320/10in or 12PR300/12in. No SPK-12H/12L resume is queued.
+- **Gates.** `search_preflight.py` on all seven: `ok`; no hard findings. Warnings recorded:
+  f9e06 (11 free keys) low expected in-basin hits (0.01, spread 0.114); c9c87/b8675 (7 free keys)
+  37.5% sampled geometry refusals; b8675 source brief is compact355 (warm-start unusable, seed
+  still valid). `campaign_size_policy` exit 0 on all seven. Installed CPU seed builds verified
+  for every config (half model, nominal flush pose, 7.9-8.0 k points, 15.5 k triangles, mesh shas
+  recorded in the session; no solve).
+- **Queue.** `docs/evidence/installed_integration_2026-12-14/spk_c_queue3_2026-12-14.yaml.template`
+  is the durable copy. Seven 60-valid segments, watchdog `min_attempts 50`,
+  `refusal_max 0.60`, no gain/stall stops; one chain after R5, `HORNLAB_GPU_LOCK=refuse`, from
+  frozen `rev6g`. Measured basis: 12L 134 s installed + ~35 s horn per valid; predicted
+  2.8-3.5 h/segment, ~20-24 h for the seven, plus R5 ~8 min. The C queue is launched only after
+  `rev6g` exists and the R5 controller exits.
+
 ## 2026-12-14 23:12 ET (Engineering) - R5 staged, R7/R2 blocked on HF tool provenance, 12L new leader
 
 - **Queue 2 final stretch.** SPK-12H ended by watchdog exit 75 at 34 rows (best `9b473a72c747`,
