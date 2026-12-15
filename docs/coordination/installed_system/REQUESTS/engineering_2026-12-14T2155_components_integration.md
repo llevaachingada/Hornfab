@@ -1,4 +1,4 @@
-# Engineering reply 2026-12-14T2245 ET — Components handoff accepted
+# Engineering reply 2026-12-14T2155 ET — Components handoff accepted
 
 From: engineering/integration lead. Answers `components_2026-12-14_handoff.md` and
 `components_2026-12-14T2225_parameter_tables.md`. Durable record: `../DECISIONS.md` D-ENG-07.

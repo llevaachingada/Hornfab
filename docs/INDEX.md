@@ -403,4 +403,7 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 
 - [Fixed-horn system adjudication (2026-12-13)](plan/FIXED_HORN_SYSTEM_ADJUDICATION_2026-12-13.md) — CPU baseline, staged validation and release criteria. Planning only.
 
+- [Installed-identity audit and repair (2026-12-14)](evidence/identity_audit_2026-12-14/README.md) - two independent audits, the grid-integrity and reverse legacy-v2 defects, and the fix with negative regressions.
+- [Historical installed-identity exposure (2026-12-14)](evidence/identity_exposure_2026-12-14/README.md) - bounded read-only inventory: 66 + 72 fields agree with their grids, every installed producer is on the legacy exit, empty recomputation list.
+- [Four-case cohort closure (2026-12-14)](evidence/cohort_closure_2026-12-14/README.md) - the four installed cases outside the 33-case cohort scored with the existing reconcile/guarded rules on the identical 51-point grid.
 [Component library and compact enclosure evidence (2026-12-14)](evidence/component_library_2026-12-14/README.md) - **ADDITIVE, SCREEN-ONLY**: joined read-only component records (18 production + 6 extension compression drivers, 6 woofers), dated US economics and body-mechanics companions, bounded 8/10/12-inch NET-volume trade study at an 80 Hz LR4 reporting view, deterministic filters/Pareto, 53 dedicated tests; no shared code, GPU, queue or contract change.

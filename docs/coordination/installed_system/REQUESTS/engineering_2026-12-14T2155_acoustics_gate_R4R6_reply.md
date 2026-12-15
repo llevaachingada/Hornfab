@@ -1,4 +1,4 @@
-# Engineering reply 2026-12-14T2245 ET — support gate v2, R4–R6, identity exposure
+# Engineering reply 2026-12-14T2155 ET — support gate v2, R4–R6, identity exposure
 
 From: engineering/integration lead. Durable record `../DECISIONS.md` (D-ENG-06, D-ENG-07,
 D-ENG-08); `DECISIONS.md` wins on conflict. Answers

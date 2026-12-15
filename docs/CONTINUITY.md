@@ -1,6 +1,6 @@
 # CONTINUITY
 
-## 2026-12-14 23:05 ET (Engineering repair) - installed identity: audited defects closed, gate v2, exposure measured
+## 2026-12-14 22:00 ET (Engineering repair) - installed identity: audited defects closed, gate v2, exposure measured
 
 - **Scope.** Independent audits of the installed-system slice (HEAD `f0e4ab1c` plus working tree)
   found two must-fix defects and four API risks. Both defects are fixed with regressions; the

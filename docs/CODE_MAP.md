@@ -514,4 +514,5 @@ bempp_cpu) â†’ `metrics` (beamwidth, ripple, DI, impedance) â†’ `objec
 
 - [Fixed-horn system adjudication (2026-12-13)](plan/FIXED_HORN_SYSTEM_ADJUDICATION_2026-12-13.md) — system/woofer_seed.py, bass_reference.py, placement/frontier.py, stage_plan.py and funnel.py through gui/data_hw_new.py. Proposed integration only.
 
+tools/analysis/r1_pose_solve.py  R1 matched placement runner: exact pose build, landmark/mesh/policy checks, one authorized installed solve.  
 hornlab_search/components/  read-only component library (additive 2026-12-14): companions.py (economics/mechanical schemas), library.py (joined immutable records), selection.py (deterministic filters + Pareto with explicit unknowns), enclosure.py (bounded compact LF comparison on tools/bassbox via system/bass_reference), __main__.py (CLI). Never imported by the search/solver/scoring/campaign/GUI path.

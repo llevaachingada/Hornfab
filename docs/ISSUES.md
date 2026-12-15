@@ -1,6 +1,6 @@
 # ISSUES
 
-## 2026-12-14 23:05 ET (Engineering repair) - installed identity defects closed
+## 2026-12-14 22:00 ET (Engineering repair) - installed identity defects closed
 
 - CLOSED (Engineering): the grid-consistency guard was restored and strengthened (pre-write vector,
   ordering, finiteness, dimension and declared-sampling checks; read-boundary re-verification; exact
