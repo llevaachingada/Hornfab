@@ -398,6 +398,28 @@ def _portable_pose_path(value) -> str:
     return resolved.as_posix()
 
 
+def _portable_stored_pose(value) -> dict | str:
+    """A stored ``case.pose`` record with the portable provenance spelling, or ``"malformed"``.
+
+    The case writer records the pose it actually consumed (the raw absolute ``horn_mesh_path``
+    the builder resolved), while the canonical physical inputs normalise that same field with
+    :func:`_portable_pose_path`.  Comparing the two records byte-for-byte therefore refused a
+    physically correct solved case whose bytes never changed (R1, 2026-12-15).  Normalise the
+    **read** side with the same function instead of exempting the field: every other key is
+    still compared exactly, a non-string path is refused, and the mesh content hash remains the
+    authority (the path spelling is provenance only).  The stored record is never mutated.
+    """
+    if not isinstance(value, dict):
+        return "malformed"
+    pose = dict(value)
+    if "horn_mesh_path" in pose:
+        raw = pose["horn_mesh_path"]
+        if not isinstance(raw, str) or not raw.strip():
+            return "malformed"
+        pose["horn_mesh_path"] = _portable_pose_path(raw)
+    return pose
+
+
 def resolved_physical_inputs(design, cfg, *, box: str, model: str,
                              design_hash: str | None = None,
                              pose_offset_mm=None, grid: str = "search",
@@ -889,10 +911,15 @@ def _case_matches_physical(case: dict, physical: dict, model: str, *, legacy: bo
         return False
     expected_pose = physical["placement"].get("verified_pose")
     if expected_pose is not None:
-        if not isinstance(case.get("pose"), dict):
+        # Read-boundary spelling: the stored pose keeps the absolute path the builder consumed;
+        # the manifest keeps the portable spelling.  Compare the normalised read side, never by
+        # exempting the key (a changed path still changes the comparison unless it resolves to
+        # the same repository-relative location).
+        stored_pose_record = _portable_stored_pose(case.get("pose"))
+        if stored_pose_record == "malformed":
             return False
         try:
-            if _plain_json(case.get("pose"), where="case.pose") != expected_pose:
+            if _plain_json(stored_pose_record, where="case.pose") != expected_pose:
                 return False
         except Exception:  # noqa: BLE001 - any unreadable pose record is a refusal
             return False

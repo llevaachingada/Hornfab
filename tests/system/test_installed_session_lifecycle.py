@@ -18,6 +18,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -86,6 +87,7 @@ class Env:
         self.builds = 0
         self.asked = None
         self.response = None
+        self.pose = None
         self.resolved = SimpleNamespace(
             design=self.design, cfg=self.cfg, cabinet_mesh=None, label=f"speaker_v1 {design_hash}",
             run_name=str(self.run_dir.name), run_dir=str(self.run_dir), stored_mesh=None,
@@ -115,6 +117,10 @@ class Env:
             "mesh": {"sha256": hashlib.sha256(
                 (case_dir / "mesh.msh").read_bytes()).hexdigest(), "points": 10, "triangles": 20},
         }
+        if kw.get("pose") is not None:
+            # The production builder records the verified pose it consumed verbatim (the raw
+            # absolute horn_mesh_path), which is exactly the spelling the reader must portabilise.
+            record["pose"] = dict(kw["pose"])
         (case_dir / "case.json").write_text(json.dumps(record), encoding="utf-8")
         return SimpleNamespace(record=record, mesh_path=case_dir / "mesh.msh",
                                 info={"points": 10}, frame_origin_m=(0.0, 0.0, 0.0))
@@ -292,6 +298,123 @@ def test_fields_case_record_refuses_a_tampered_or_incomplete_case(tmp_path, monk
     assert sf.fields_case_record(case_dir, env.design_hash, "12in", "full",
                                  expected_physical=manifest,
                                  expected_physical_identity=res["physical_identity"]) is None
+
+
+def _posed_selection(env: "Env", pose: dict, *, offset=(0.0, 0.0, 0.0)) -> "S.InstalledSelection":
+    """A production ``InstalledSelection`` carrying a verified pose record.
+
+    The real ``select_assembly`` resolves the pose against a native horn mesh; these lifecycle
+    fakes never build one, so the selection is constructed directly and the **reader** under test
+    is still the production one.
+    """
+    return S.InstalledSelection(
+        design_hash=env.design_hash, box="12in", model="full",
+        pose_offset_mm=tuple(float(v) for v in offset), pose_source="verified_pose",
+        pose=pose, geometry_id=None, placement_policy_id=None, placement_policy_digest=None,
+        clearance_status="PASS", support="seated_on_cabinet_top", horn_mesh_sha256=None,
+        cabinet_sha256=None,
+        design_source=f"runs/{env.run_dir.name}/designs/{env.design_hash}",
+        run_name=env.run_dir.name)
+
+
+def test_a_verified_pose_with_a_canonical_absolute_path_reopens_without_a_solve(
+        tmp_path, monkeypatch):
+    """R1 2026-12-15 read-boundary regression.
+
+    The case writer stores the absolute ``horn_mesh_path`` the builder consumed; the canonical
+    physical inputs store the portable repo-relative spelling of the same location. The reader
+    must accept that as one provenance identity (pre-fix: the freshly solved case did not verify)
+    and still refuse a changed pose, a changed path, changed mesh bytes and a wrong identity.
+    """
+    env = Env(tmp_path, monkeypatch)
+    root = tmp_path / "repo"
+    (root / "system_runs").mkdir(parents=True)
+    monkeypatch.setattr(ss, "ROOT", root)
+    abs_mesh = root / "system_runs" / "campaign" / "horns" / env.design_hash / "mesh.msh"
+    abs_mesh.parent.mkdir(parents=True)
+    abs_mesh.write_bytes(b"posed horn mesh\n")
+    pose = {"kind": "horn_cabinet_pose_v1", "dx_mm": 0.0, "dy_mm": 0.0, "dz_mm": 0.0,
+            "translation_mm": [0.0, 0.0, 0.0],
+            "horn_mesh_path": abs_mesh.as_posix(),
+            "horn_mesh_sha256": hashlib.sha256(abs_mesh.read_bytes()).hexdigest()}
+    sel = _posed_selection(env, pose)
+    res = S.run_installed_session(sel, out_dir=tmp_path / "case", source="dummy", mode="auto",
+                                  grid="full", authorized_by="owner:test")
+    assert res["status"] == "solved" and env.solves == 1
+    case_dir = Path(res["case_dir"])
+    record = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
+    assert record["pose"]["horn_mesh_path"] == abs_mesh.as_posix(), "writer bytes are unchanged"
+    manifest = record["physical_inputs"]
+    assert manifest["placement"]["verified_pose"]["horn_mesh_path"] == \
+        f"system_runs/campaign/horns/{env.design_hash}/mesh.msh"
+
+    def read(**kw):
+        return sf.fields_case_record(case_dir, env.design_hash, "12in", "full",
+                                     expected_physical=manifest,
+                                     expected_physical_identity=res["physical_identity"], **kw)
+
+    assert read() is not None
+    # A reopen of the same case reuses the stored field and never solves again.
+    again = S.run_installed_session(sel, out_dir=tmp_path / "case", source="dummy",
+                                    mode="reuse", grid="full")
+    assert again["status"] == "reused" and env.solves == 1
+
+    def rewrite(mutate) -> None:
+        rec = json.loads(json.dumps(record))
+        mutate(rec)
+        (case_dir / "case.json").write_text(json.dumps(rec), encoding="utf-8")
+
+    # A changed pose value is a different placement.
+    rewrite(lambda rec: rec["pose"].__setitem__("dy_mm", 5.0))
+    assert read() is None
+    # A different provenance path is not the same pose even though the key still exists.
+    rewrite(lambda rec: rec["pose"].__setitem__(
+        "horn_mesh_path", (root / "system_runs" / "campaign" / "horns" / "other" / "mesh.msh")
+        .as_posix()))
+    assert read() is None
+    # A non-string path is malformed, never coerced.
+    rewrite(lambda rec: rec["pose"].__setitem__("horn_mesh_path", 17))
+    assert read() is None
+    (case_dir / "case.json").write_text(json.dumps(record), encoding="utf-8")
+    assert read() is not None
+
+    # Changed content: the producer binding, not the path spelling, is the authority.
+    (case_dir / "mesh.msh").write_bytes(b"a different mesh\n")
+    assert read() is None
+    (case_dir / "mesh.msh").write_bytes(b"session lifecycle mesh\n")
+    assert read() is not None
+    # Wrong identity and a wrong requested offset both refuse.
+    assert sf.fields_case_record(case_dir, env.design_hash, "12in", "full",
+                                 expected_physical=manifest,
+                                 expected_physical_identity="0" * 64) is None
+    assert read(pose_offset_mm=(0.0, -103.0, 80.0)) is None
+
+
+def test_portable_pose_path_maps_relative_canonical_and_runtime_spellings(tmp_path, monkeypatch):
+    """The provenance spelling is keyed on the resolved location, not the separator/path form."""
+    root = tmp_path / "repo"
+    (root / "system_runs" / "campaign").mkdir(parents=True)
+    monkeypatch.setattr(ss, "ROOT", root)
+    mesh = root / "system_runs" / "campaign" / "mesh.msh"
+    mesh.write_bytes(b"m")
+    rel = "system_runs/campaign/mesh.msh"
+    assert sf._portable_pose_path(rel) == rel
+    assert sf._portable_pose_path(mesh.as_posix()) == rel
+    assert sf._portable_pose_path(mesh.as_posix().replace("/", "\\")) == rel
+    # A frozen runtime checkout whose system_runs junction points at the canonical tree is the
+    # same location (the mechanism this function exists for).
+    runtime = tmp_path / "runtime"
+    runtime.mkdir()
+    junction = runtime / "system_runs"
+    made = subprocess.run(["cmd", "/c", "mklink", "/J", str(junction),
+                           str(root / "system_runs")], capture_output=True, text=True)
+    assert made.returncode == 0, made.stdout + made.stderr
+    assert sf._portable_pose_path((junction / "campaign" / "mesh.msh").as_posix()) == rel
+    # A path outside both roots keeps a stable absolute spelling instead of being guessed.
+    outside = tmp_path / "elsewhere" / "mesh.msh"
+    outside.parent.mkdir()
+    outside.write_bytes(b"x")
+    assert sf._portable_pose_path(outside.as_posix()) == outside.resolve().as_posix()
 
 
 def test_historical_field_record_imports_read_only_and_refuses_a_bad_grid(tmp_path, monkeypatch):
