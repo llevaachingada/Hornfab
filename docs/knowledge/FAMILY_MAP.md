@@ -60,7 +60,7 @@ Source of truth: `hornlab_search/design/generators/family_registry.py`. Almost a
 | `klangfilm_lame_hv_cd` | [Klangfilm](typologies/klangfilm_lame.md) | H/V throat core, phase A | [dual Lamé](../research/typologies/DUAL_LAME_INTEGRATION_2026-11-16.md) |
 | `klangfilm_lame_hv_core` | [Klangfilm](typologies/klangfilm_lame.md) | monotone H/V slope core, phase B | [contract](contracts/klangfilm_lame_hv.md) |
 | `keele_sweep_v1` | [biradial](typologies/biradial.md) | Keele/JBL sweep construction. Not the same as `biradial` | [identity register](typologies/BIRADIAL_IDENTITY_2026-12-12.md) |
-| `canonical_record_v2` | [record route](typologies/experimental_morphs.md) | replays a stored point body; not a shape law and has no knobs | module docstring |
+| `canonical_record_v2` | [record route](typologies/experimental_morphs.md) | replays a stored point body; optional `row_span: "half"` (x >= 0, phi -90..+90, quadrants "14", span-bearing digest) was added 2026-12-14; quarter bytes/digest unchanged; not a shape law and has no knobs | module docstring |
 
 `lecleach_swept_hv.py` is also in the registry lists, but its own docstring says it is an experimental kernel and not a solver-ready generator. See [Le Cleac'h / Iwata](typologies/lecleach_iwata.md).
 

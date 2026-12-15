@@ -133,7 +133,7 @@ and 253d is not queued (same 10in box blocker). Queue 2's 12L best is `253d388a8
 | Acoustics R3.2 (support gate) | v2 delivered; Claude re-runs section 3.1 (D-ENG-06) |
 | Acoustics R5 (source 2×2) | **STAGED** in `runs/nights/r5_source2x2_2026-12-14.yaml`; S01 then S10 under the reconciled stop rule (D-ENG-12) |
 | Acoustics R6 (compact 10-inch box) | ACCEPTED IN PRINCIPLE; **the unblock path for SPK-10C** (coded 10in box has 0.5 mm frame land, D-ENG-15) |
-| Acoustics R4 (half-span route) | CPU preparation recorded (D-ENG-13); GPU parity gated by the neutral oracle and R1 |
+| Acoustics R4 (half-span route) | **CPU route implemented** (D-ENG-16, 43 tests); neutral D = 0 oracle and GPU parity still gated by R1 |
 | Acoustics R7 (portfolio HF pass) | **BLOCKED** on HF tool/import provenance (D-ENG-12); three designs, native bands inventoried |
 | P2 installed arms | **12C f9e06 + 12C c9c87 queued**; SPK-10C blocked on the coded 10in box; b8675 removed (height/box), 253d not queued |
 | Acoustics R8 (size-diverse campaign) | PROPOSAL — engineering prices it; no launch without owner scope |

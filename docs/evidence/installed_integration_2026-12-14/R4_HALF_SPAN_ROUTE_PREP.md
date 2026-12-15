@@ -1,8 +1,19 @@
 # R4 half-span record route: CPU preparation (2026-12-14)
 
-**Status: CPU preparation only — no GPU dispatch, no promotion.** This note records what already
+**Status: CPU ROUTE IMPLEMENTED — no GPU dispatch, no promotion.** This note records what already
 exists, the exact gap, and the bounded representation to implement next. It does not change a
 frozen contract or a stored quarter record.
+
+> **UPDATE 2026-12-14 23:55 ET — the route is implemented.** `record_body.py` now accepts optional
+> `rows["row_span"]`: absent/`"quarter"` is byte-identical to the historical path (same
+> `points_digest` input, same `spec_from_record` output, same meta); `"half"` is an explicit,
+> digest-gated x >= 0, phi -90..+90 record with both endpoint rows on x = 0, the grid outer shell
+> `grid_outer_points(..., half=True)`, and `quarter: False`/`row_span: "half"`/`symmetry_plane:
+> "yz"`/`quadrants: "14"` metadata. The digest includes the span, so quarter and half with the same
+> numbers do not collide. `tools/analysis/classify_recipes.py` classifies the half digest too.
+> Focused tests: `tests/test_design_record_body_half.py` + the record vt/beak/geometry/classifier
+> tests, **43 passed, exit 0**. The neutral D = 0 oracle and the acoustic parity solve are still
+> **not** done; no point arrays from Claude were used and no GPU was touched.
 
 ## 1. What already exists (inspected, do not duplicate)
 

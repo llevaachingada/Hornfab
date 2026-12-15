@@ -1,5 +1,10 @@
 # ISSUES
 
+## 2026-12-14 23:56 ET (Engineering) - R4 half-span route implemented
+
+- READY (CPU): `canonical_record_v2` half-span `row_span` route with byte-identical quarter path,
+  span-bearing digest, x>=0/endpoint checks, half grid shell and metadata; classifier updated;
+  43 focused tests pass. Neutral D = 0 oracle and acoustic parity remain gated; no GPU.
 ## 2026-12-14 23:42 ET (Engineering) - HF jobs staged; 24h coverage short
 
 - LIVE: one chain waits on SPK-12L (PID 6472): R1 -> R5 -> R2 Stage A -> R7 -> HF16K calibration +

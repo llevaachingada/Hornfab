@@ -1,5 +1,16 @@
 # CONTINUITY
 
+## 2026-12-14 23:56 ET (Engineering) - R4 half-span record route implemented (CPU)
+
+- `canonical_record_v2` accepts optional `rows["row_span"]`. Quarter stays byte-identical; half is
+  explicit and digest-gated (x >= 0, phi -90..+90, odd n_phi, endpoint rows on x = 0, grid outer
+  shell half, `quarter: False`/yz/14 meta). The digest includes the span; the classifier verifies
+  it. Tests: `tests/test_design_record_body_half.py` + record vt/beak/geometry/classifier = **43
+  passed, exit 0**. Family map row updated. No GPU, no mesh/solve, no point arrays from Claude.
+- The neutral D = 0 half-vs-quarter parity and the priced acoustic parity solve remain gated by
+  the R1 verdict; E1 remains after them. The GPU chain (R1 -> R5 -> R2/R7/HF16K -> 12C) is still
+  waiting on the live 12L search.
+
 ## 2026-12-14 23:42 ET (Engineering) - HF jobs staged in the live chain
 
 - **Queue receipt.** The single controller (PID 33728, `queue_chain3_2026-12-14.log`) waits on the

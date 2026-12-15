@@ -325,3 +325,24 @@ night is **12C f9e06f122c15 then 12C c9c87b86c8b7**, both 60-valid `speaker_v1` 
 `rev6h`, `HORNLAB_SPEAKER_BOX=12in`. The 10C unblock path is R6 (compact 10in box) + the R1/R6
 pose question; no 10C GPU job until that box exists.
 
+---
+
+## D-ENG-16 - R4 half-span record route implemented (CPU only)
+
+**Date:** 2026-12-14 - **State:** IMPLEMENTED, CPU only - **Owner:** Engineering
+
+`canonical_record_v2` now accepts optional `rows["row_span"]`. Absent/"quarter" is byte-identical
+to the historical quarter path (same `points_digest` input, same `spec_from_record` output, same
+meta); "half" is explicit and digest-gated: x >= 0, phi -90..+90, odd n_phi >= 3, both endpoint
+rows on x = 0, the grid outer shell `grid_outer_points(..., half=True)`, and
+`quarter: False`/`row_span: "half"`/`symmetry_plane: "yz"`/`quadrants: "14"` metadata. The digest
+includes the declared span, so a quarter and a half with the same numbers cannot collide. The
+classifier `tools/analysis/classify_recipes.py` verifies the half digest. Tests:
+`tests/test_design_record_body_half.py` plus the record vt/beak/geometry/classifier suite, **43
+passed, exit 0**.
+
+Not done and still gated: the neutral D = 0 half-vs-quarter mesh/orientation/topology/driver-exit/
+physical-identity parity, the priced acoustic parity solve (0.1 deg H/V, 0.005 Re z), and E1. No
+point arrays from Claude were used; no GPU or solve was run. The quarter route, every quarter
+record identity and all historical bytes are untouched.
+
