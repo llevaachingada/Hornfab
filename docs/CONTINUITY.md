@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-15 01:30 ET (Lane A 6 h check-in) - Queue 2 segments watchdog-stopped; external SPK-12C takes the GPU
+
+- **Queue 2 first two segments** (runtime rev6d): `spk12h_7b8c_s1` 34 valid in 77 min, in-loop best
+  3.0115, watchdog **bound-pinned** on `g_k` [3.1, 4.05] (3/6 top rows at the low limit; widen once
+  and requeue); `spk12l_0523_s1` 94 valid in 188 min, best 2.9379, watchdog **refusal rate 63 % >
+  60 %**. Night exit 1 at 23:58; identity pin + disk + identity_end passed.
+- **No Home segment**, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED). The g_k
+  widening and the spk12l close/continue decision are B's; no bounds were invented.
+- **External activity:** another lane launched `spk_c_queue3_2026-12-14` (SPK-12C) from runtime
+  `hornlab-runtime-rev6i` at 00:25; it held the shared lock at 01:31 (pid 22036, 36 rows, 100 %
+  GPU). `r1_pose_post_queue` crashed and `r5_source2x2` ran partial jobs; none are Lane A's.
+- **Accounting:** our Queue 2 4.42 h + external 1.12 h of the 6 h window; disk 53 GB (above the
+  30 GB gate). The 24 h ready-work test is not met by our queue alone.
+- **Next:** B widens g_k once for spk12h and rules on spk12l; let the external SPK-12C finish; then
+  splice SPK-10C and the G4 wall parent. Verify-tier solves for `933f443cba78`/`v4_wrap220` remain.
+
 ## 2026-12-15 01:05 ET (Engineering) - R7/2e92 verified; one-inch installed comparison requested
 
 - R7 three-design A+B is native `hf_ok`; 16 kHz f9e06 H42.6/V41.8, c9c87 H42.6/V41.6,
