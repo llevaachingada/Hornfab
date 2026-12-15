@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-15 08:00 ET (Lane A 6 h check-in) - external SPK-10C died; stale lock; Lane A queue empty
+
+- **External `spk_c_queue3` died mid-SPK-10C at ~04:23:** run
+  `hornlab-runtime-rev6k/runs/20261215T075608Z-screen-6247e2` has 78 rows, `run.json` still
+  `running`, and its lock (pid 14496) is stale. The controller and search process are gone. Nothing
+  was killed and the lock was not deleted; the next `gpu_lock` takes it over.
+- **Lane A queue empty:** B's one-time `g_k` widening for `spk12h` and the `spk12l` refusal-rate
+  decision have not arrived (`STATUS_B.md`/`STATUS_S.md` unchanged since 12-13). No bound was
+  invented; the 24 h ready-work test is not met.
+- **Accounting:** 0 h of Lane A GPU work in the window; external ~2.9 h (spk12c tail 1.2 h, r1 0.13,
+  r6 0.09, spk10c 1.45); ~3.7 h idle; disk 59.4 GB. No Home segment, so A.9 unchanged (g4 STOP
+  delta 0.11; e_v2_compact REFUSED).
+- **Next:** the external owner relaunches SPK-10C from the 78-row partial; B widens g_k once and
+  rules on spk12l; Lane A appends the child when the artifact exists. Verify-tier solves for
+  `933f443cba78`/`v4_wrap220` remain.
+
 ## 2026-12-15 01:30 ET (Lane A 6 h check-in) - Queue 2 segments watchdog-stopped; external SPK-12C takes the GPU
 
 - **Queue 2 first two segments** (runtime rev6d): `spk12h_7b8c_s1` 34 valid in 77 min, in-loop best
