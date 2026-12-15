@@ -1,0 +1,37 @@
+night: r1_pose_post_queue_2026-12-14
+lane: gpu
+# ONE command: the R1 matched placement solve of the stored 7432/12-inch control, after Queue 2
+# releases the GPU. Request: docs/coordination/installed_system/REQUESTS/
+# ACOUSTICS_2026-12-14T2045_R1-R3_placement_stageA.md. Pose (0,-103,+80) mm, full model,
+# horn EPW 8, cabinet EPW 6, grid "full" (g51_a7aba877), frozen frame origin.
+#
+# Pre-solve CPU build + landmark/pose/policy checks already passed and are recorded in
+# docs/evidence/installed_integration_2026-12-14/data/r1_pose_build_precheck.txt
+# (physical identity e9bb9e6ee719d302c9596b208fc785befdd1c6be9d252de0cc0cf30891b246ca).
+# This night runs from the frozen runtime hornlab-runtime-rev6e (HEAD 480a174f + this tool).
+jobs:
+- id: r1_wait_gpu
+  kind: command
+  argv: [.venv/Scripts/python.exe, docs/evidence/campaign_rev6_2026-12-12/queue/gate.py, wait-lock,
+         --timeout-s, '21600', --poll-s, '30']
+  timeout_s: 22200
+  env: &cpu_env
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r1_pose_full
+  kind: command
+  argv: [.venv/Scripts/python.exe, -B, tools/analysis/r1_pose_solve.py,
+         --out, system_runs/campaign_home_2026-12-11_epw8/cases/7432736f593c__12in__pose_dz80_dym103,
+         --authorized-by, owner:2026-12-14-r1-placement-request]
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
