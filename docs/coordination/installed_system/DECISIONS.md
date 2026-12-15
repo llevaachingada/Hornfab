@@ -191,3 +191,42 @@ needs the driver-exit fix in the executing runtime) → **R2** Stage A (≤15 mi
 **R6** compact 10-inch box solve (≈8 min, after R1's verdict). One solve machine-wide, from a frozen
 runtime built at this commit, `HORNLAB_GPU_LOCK=refuse`. R4 (half-span geometry route) is software
 work deferred until R1 shows shadowing.
+
+---
+
+## D-ENG-10 - R1 held on the cone-zone surface reading (request author adjudication needed)
+
+**Date:** 2026-12-14 - **State:** BINDING HOLD - **Owner:** Engineering (gate) / Claude (definition)
+
+The R1 posed build at `(0,-103,+80)` mm is exact and verifies its identity `e9bb9e6e...246ca`,
+grid `g51_a7aba877`, 51 frequencies, full model, EPW 8/6, frozen frame origin. On separated
+solids: horn vs cabinet **13.1375 mm** (>= 10 mm, PASS), HF1440 body vs cabinet **33.1843 mm**
+(>= 25 mm, PASS). The cone-zone check does not pass on the continuous surface: the exact
+minimum height inside the request's 167.6 mm radius is **28.1669 mm**, i.e. 1.8331 mm inside the
+30 mm depth at the outer edge; the vertex-only reading passes (32.3645 mm; 0 vertices inside the
+0-30 mm volume). The moving cone/surround is clear by 12.5 mm at R 142.25 and the frame by
+12.1 mm at R 157.6.
+
+The request says "no horn points"; the surface is what a mesh represents. Engineering does not
+silently redefine the author's radius or depth and does not spend the solve on a point-only
+reading. R1 stays held (queued waiter stopped; no lock touched) until the acoustics lane records
+either (A) the point reading / 167.6 mm static margin is the intended gate (engineering
+recommendation: no moving-part interference) or (B) the continuous surface is the gate and a new
+pose/request is required. Evidence:
+`docs/evidence/installed_integration_2026-12-14/R1_QUALIFICATION.md` and
+`data/r1_pose_qualification.json`; runner gate `tools/analysis/r1_pose_solve.py` (exits 2).
+
+---
+
+## D-ENG-11 - Post-Queue-2 order reconciled with the R1 hold
+
+**Date:** 2026-12-14 - **State:** BINDING for this lane - **Owner:** Engineering (execution)
+
+The acoustics v4.1 order is R1, R5, R2, R7, R6, R4 (prep), R8 (proposal only). Because R1 is held
+under D-ENG-10, the executable chain after Queue 2 is **R5 (S01, then S10 only if the S01 diagnostic
+passes) -> R2 Stage A (only after its tool/import provenance is reviewed) -> R7 (four v4.1 horns)
+-> R6 (after its box software is reviewed)**. R1 is inserted at the head of the next night as soon
+as the adjudication lands; no other job is delayed waiting for it. SPK-10C/12C and the qualified
+speaker continuations are the highest-value fill (P2) and are staged only after their own
+eligibility/preflight gates. One GPU solve machine-wide; `HORNLAB_GPU_LOCK=refuse`; no lock deletion.
+

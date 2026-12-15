@@ -14,14 +14,12 @@ Pre-solve evidence this script *can* prove on the built mesh:
 * the posed mesh differs from the stored control mesh (b00ad0d549ba538c);
 * the placement policy that admitted the pose reports PASS clearance (the policy's ``c_req``).
 
-Two of the request's margins can **not** be computed from this mesh and are reported as
-NOT TESTED, not as passes: the merged mesh carries a single exterior tag (1) for horn *and*
-cabinet, so "the horn clears the cabinet solid" and "the HF1440 body clears the cabinet" need a
-separated solid or a dimensioned drawing.  The geometric argument that replaces them is published
-with the result: the pose is a pure +80 mm axial translation with a -103 mm vertical drop and no
-lateral move, so every horn point and the driver body move 80 mm further from the baffle plane,
-i.e. no closer to the cabinet than in the stored flush control that the campaign already solved;
-the vertical drop is the component the placement policy's clearance test admits or refuses.
+The three margins the request names are computed on the **separated** solids, not on the merged
+installed mesh: the stored horn mesh is the design surface, the cabinet is its declared box, and the
+HF1440 body is the request's 124 mm diameter x 75 mm body plus 30 mm terminals behind the throat.
+The cone-zone check is the request's cylinder (radius 167.6 mm about y = 140 mm, 0 to 30 mm in front
+of the baffle).  A vertex-only reading is reported next to the exact continuous-surface minimum;
+the gate uses the continuous surface, so a sliver between vertices cannot pass as a point check.
 
 ``--build-only`` stops after the checks (CPU only). A failed check exits 2 without solving.
 """
@@ -54,6 +52,150 @@ def _bbox(p):
             "max": [round(float(v), 2) for v in p.max(axis=0)]}
 
 
+#: Request constants (ACOUSTICS_2026-12-14T2045_R1-R3_placement_stageA.md, "Checks before solving").
+HORN_CABINET_MIN_MM = 10.0
+HF1440_BODY_MIN_MM = 25.0
+HF1440_BODY_RADIUS_MM = 62.0          # 124 mm body diameter
+HF1440_TERMINALS_MM = 30.0
+HF1440_BODY_LENGTH_MM = 75.0
+CONE_ZONE_RADIUS_MM = 167.6
+CONE_ZONE_CENTRE_Y_MM = 140.0
+CONE_ZONE_DEPTH_MM = 30.0
+
+
+def _horn_surface(record: dict, case_dir: Path | None = None):
+    """The separated horn surface at the recorded world translation.
+
+    ``horn_full.msh`` next to the case is the posed-case export of the design surface in local
+    coordinates; the stored control record points at the same surface by path.  The cabinet is
+    never merged into this surface, so the request's horn-vs-cabinet and body checks are on
+    separated solids.
+    """
+    from hornlab_search.system.boundarylab import collision
+
+    candidates: list[Path] = []
+    if case_dir is not None:
+        candidates.append(case_dir / "horn_full.msh")
+    if record.get("horn_mesh_path"):
+        raw = Path(str(record["horn_mesh_path"]))
+        candidates.extend([raw, REPO / raw])
+    mesh = next((p for p in candidates if p.is_file()), None)
+    if mesh is None:
+        raise FileNotFoundError(f"no separated horn mesh for {record.get('horn')!r}")
+    translation = tuple(float(v) * 1e3 for v in record["horn_translation_m"])
+    return collision.transform_surface(collision.read_surface(mesh, label="horn"),
+                                       translation_mm=translation)
+
+
+def _surface_min_z_in_disc(points_mm: np.ndarray, triangles: np.ndarray, *, radius_mm: float,
+                           centre_y_mm: float) -> tuple[float | None, dict]:
+    """Exact minimum z of the triangulated surface inside a vertical cylinder.
+
+    Over a clipped triangle the surface height is affine, so its minimum is at a clipped-polygon
+    vertex: a triangle vertex inside the circle or an edge/circle intersection.  No sampling.
+    """
+    pts = np.asarray(points_mm, dtype=np.float64)
+    tris = np.asarray(triangles, dtype=np.int64)
+    r2 = float(radius_mm) ** 2
+    inside = (pts[:, 0] ** 2 + (pts[:, 1] - centre_y_mm) ** 2) <= r2
+    candidates = [float(v) for v in pts[inside, 2]]
+    for tri in tris:
+        p = pts[tri]
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            p0, p1 = p[a], p[b]
+            dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+            fx, fy = p0[0], p0[1] - centre_y_mm
+            aa = dx * dx + dy * dy
+            if aa <= 0.0:
+                continue
+            bb = 2.0 * (fx * dx + fy * dy)
+            cc = fx * fx + fy * fy - r2
+            disc = bb * bb - 4.0 * aa * cc
+            if disc < 0.0:
+                continue
+            sq = float(np.sqrt(disc))
+            for t in ((-bb - sq) / (2.0 * aa), (-bb + sq) / (2.0 * aa)):
+                if 0.0 <= t <= 1.0:
+                    candidates.append(float(p0[2] + t * (p1[2] - p0[2])))
+    if not candidates:
+        return None, {"vertices_inside_disc": int(inside.sum())}
+    value = float(min(candidates))
+    return value, {"vertices_inside_disc": int(inside.sum()),
+                   "vertex_min_z_mm": None if not bool(inside.any())
+                   else float(pts[inside, 2].min())}
+
+
+def request_checks(record: dict, case_dir: Path | None = None) -> dict:
+    """The three request margins on separated solids, with exact geometry."""
+    from hornlab_search.system.boundarylab import collision
+    from hornlab_search.system.placement import feasibility as F
+
+    horn = _horn_surface(record, case_dir)
+    pts = np.asarray(horn.points) * 1e3
+    tris = np.asarray(horn.triangles)
+    box_params = record["box_parameters"]
+    box = collision.box_from_cabinet_mm(width_mm=float(box_params["width_m"]) * 1e3,
+                                        height_mm=float(box_params["height_m"]) * 1e3,
+                                        depth_mm=float(box_params["depth_m"]) * 1e3)
+    out: dict = {}
+
+    hit = collision.test_horn_box_clearance(horn, box, min_gap_m=HORN_CABINET_MIN_MM / 1e3,
+                                            cutoff_m=0.05)
+    hit_d = hit.to_dict()
+    min_mm = None if hit.min_distance_m is None else float(hit.min_distance_m) * 1e3
+    out["horn_cabinet_10mm"] = {
+        "status": "PASS" if (min_mm is not None and min_mm >= HORN_CABINET_MIN_MM
+                             and not hit.intersecting) else "FAIL",
+        "min_distance_mm": min_mm, "intersecting": bool(hit.intersecting),
+        "required_mm": HORN_CABINET_MIN_MM, "method": hit_d.get("method"),
+        "witness_horn_mm": None if hit_d.get("witness_horn_m") is None
+        else [round(float(v) * 1e3, 3) for v in hit_d["witness_horn_m"]],
+        "witness_box_mm": None if hit_d.get("witness_box_m") is None
+        else [round(float(v) * 1e3, 3) for v in hit_d["witness_box_m"]],
+    }
+
+    translation = [float(v) * 1e3 for v in record["horn_translation_m"]]
+    throat_y, throat_z = translation[1], translation[2]
+    body = F.Prism(centre_xy_mm=(0.0, throat_y), radius_mm=HF1440_BODY_RADIUS_MM,
+                   z0_mm=throat_z - (HF1440_BODY_LENGTH_MM + HF1440_TERMINALS_MM),
+                   z1_mm=throat_z, label="hf1440_body")
+    body_surface = F.prism_surface(body)
+    body_hit = collision.triangle_surface_box_distance_v2(body_surface, box, cutoff_m=0.05)
+    body_mm = (None if body_hit.get("min_distance_m") is None
+               else float(body_hit["min_distance_m"]) * 1e3)
+    out["hf1440_body_25mm"] = {
+        "status": "PASS" if (body_mm is not None and body_mm >= HF1440_BODY_MIN_MM
+                             and not body_hit.get("intersecting")) else "FAIL",
+        "min_distance_mm": body_mm, "intersecting": bool(body_hit.get("intersecting")),
+        "required_mm": HF1440_BODY_MIN_MM, "exact": bool(body_hit.get("exact")),
+        "solid": body.to_dict(),
+        "model": "124 mm body diameter x 75 mm body + 30 mm terminals behind the throat",
+        "witness_box_mm": None if body_hit.get("witness_box_m") is None
+        else [round(float(v) * 1e3, 3) for v in body_hit["witness_box_m"]],
+    }
+
+    z_min, extra = _surface_min_z_in_disc(pts, tris, radius_mm=CONE_ZONE_RADIUS_MM,
+                                          centre_y_mm=CONE_ZONE_CENTRE_Y_MM)
+    in_disc = (pts[:, 0] ** 2 + (pts[:, 1] - CONE_ZONE_CENTRE_Y_MM) ** 2) <= CONE_ZONE_RADIUS_MM ** 2
+    in_volume = in_disc & (pts[:, 2] >= 0.0) & (pts[:, 2] < CONE_ZONE_DEPTH_MM)
+    zone = F.Prism(centre_xy_mm=(0.0, CONE_ZONE_CENTRE_Y_MM), radius_mm=CONE_ZONE_RADIUS_MM,
+                   z0_mm=0.0, z1_mm=CONE_ZONE_DEPTH_MM, label="cone_zone_30mm")
+    poly = F.triangle_prism_distance(horn, zone, cutoff_m=0.06)
+    out["cone_zone_30mm"] = {
+        "status": "PASS" if (z_min is not None and z_min >= CONE_ZONE_DEPTH_MM) else "FAIL",
+        "surface_min_z_mm": z_min, "vertex_min_z_mm": extra.get("vertex_min_z_mm"),
+        "depth_mm": CONE_ZONE_DEPTH_MM, "radius_mm": CONE_ZONE_RADIUS_MM,
+        "centre_y_mm": CONE_ZONE_CENTRE_Y_MM,
+        "vertices_inside_disc": int(extra.get("vertices_inside_disc", 0)),
+        "vertices_inside_volume": int(in_volume.sum()),
+        "circumscribed_prism_intersecting": bool(poly.get("intersecting")),
+        "method": "exact triangulated-surface minimum in the true cylinder",
+        "note": ("vertex-only reading passes; the continuous surface reaches the 30 mm plane at "
+                 "the outer edge of the 167.6 mm radius - both numbers are published"),
+    }
+    return out
+
+
 def checks(case_dir: Path) -> dict:
     record = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
     horn_pts, tris, tags = _parts(case_dir / "mesh.msh")
@@ -81,20 +223,6 @@ def checks(case_dir: Path) -> dict:
         "placement_policy_digest": record.get("placement_policy_digest"),
         "pose_clearance_status": clearance_status,
         "mesh_bbox_mm": _bbox(horn_pts),
-        "not_tested": {
-            "horn_to_cabinet_solid_10mm": "merged single exterior tag; needs separated solids",
-            "hf1440_body_25mm": "no dimensioned cabinet interior / driver solid in the installed mesh",
-            "cone_zone_30mm": "merged mesh; replaced by the axial-translation argument below",
-        },
-        "axial_argument": {
-            "dz_mm": offset[2] if len(offset) == 3 else None,
-            "dy_mm": offset[1] if len(offset) == 3 else None,
-            "dx_mm": offset[0] if len(offset) == 3 else None,
-            "statement": ("pure +dz axial translation with a vertical drop and no lateral move: every "
-                          "horn point and the driver body move dz further from the baffle plane, so "
-                          "axially no closer to the cabinet than the already-solved flush control; the "
-                          "vertical component is what the placement policy clearance test admits"),
-        },
         "checks": {},
     }
     c = out["checks"]
@@ -105,6 +233,15 @@ def checks(case_dir: Path) -> dict:
     c["pose_exact"] = offset == [POSE[0], POSE[1], POSE[2]]
     c["placement_policy_pass"] = str(clearance_status).upper() == "PASS"
     c["axial_forward"] = bool(len(offset) == 3 and offset[2] > 0 and offset[0] == 0.0)
+    if record.get("box_parameters") and record.get("horn_translation_m"):
+        req = request_checks(record, case_dir)
+        out["request_checks"] = req
+        c["horn_cabinet_10mm"] = req["horn_cabinet_10mm"]["status"] == "PASS"
+        c["hf1440_body_25mm"] = req["hf1440_body_25mm"]["status"] == "PASS"
+        c["cone_zone_30mm"] = req["cone_zone_30mm"]["status"] == "PASS"
+    else:
+        c["horn_cabinet_10mm"] = c["hf1440_body_25mm"] = c["cone_zone_30mm"] = False
+        out["request_checks"] = {"not_run": "case record lacks box_parameters or horn_translation_m"}
     c["all"] = all(c.values())
     return out
 

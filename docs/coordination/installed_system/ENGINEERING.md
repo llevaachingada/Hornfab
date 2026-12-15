@@ -5,7 +5,7 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 `REQUESTS/`; this file and `DECISIONS.md` are the durable engineering record.
 
 **State: ACTIVE — sole engineering, integration, Git and campaign orchestrator (owner confirmation 2026-12-14 21:5x ET)**
-**Last updated:** 2026-12-14 22:00 ET
+**Last updated:** 2026-12-14 22:55 ET
 
 ## 1. Live state
 
@@ -13,9 +13,10 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 |---|---|
 | Checkout | `C:/Users/hunte/Hrns/hornlab-search` (canonical; no development worktree) |
 | Branch | `task/rev55-sci-2026-12-11` |
-| HEAD before this integration | `3dd0879e` (`docs(components): record 1e79ffcc …`), in sync with origin |
+| HEAD before this integration | `b328ad5c` (`feat(gui): read-only installed-session API`), in sync with origin; the R1 qualification patch is the next commit |
 | Interpreter | production `.venv/Scripts/python.exe`; Bayesian env `oc-wt/bo-study/bayes-venv` by absolute path only |
-| GPU lock | `runs/.gpu.lock` held by PID 6472, Queue 2 job `spk12l_0523_s1` since 20:49:56 ET (60-budget screen, rev6d). Queue controller PIDs 23216/33100. **Not mine to stop.** |
+| GPU lock | `runs/.gpu.lock` held by PID 6472, Queue 2 job `spk12l_0523_s1` since 20:49:56 ET (60-budget screen, rev6d). **Not mine to stop.** 50/60 rows at 22:42 ET |
+| R1 dispatch | **HELD** by D-ENG-10: waiter PID 28008 was stopped before the lock released; no GPU time spent; runner refuses on the cone-zone surface reading |
 
 **Concurrent sessions.** Claude (acoustics) is actively writing `docs/evidence/reference_speaker_2026-12-14/`
 and `docs/evidence/crowex_1in_system_2026-12-14/`; Components has committed and is now producing
@@ -80,6 +81,20 @@ produced or consumed the installed v2 cache is on the legacy 18/2 exit; no insta
 alternate exit; the audit's collision rows are October standalone horn caches. Minimal
 recomputation list: **empty**.
 
+### 3.4 R1 qualification (P0, held)
+
+Full receipt: [`R1_QUALIFICATION.md`](../evidence/installed_integration_2026-12-14/R1_QUALIFICATION.md)
+and `data/r1_pose_qualification.json`. The posed build is exact: identity
+`e9bb9e6e…246ca`, grid `g51_a7aba877` (51 frequencies), full model, EPW 8/6, frame origin
+`(0, 508.184, 0)` mm, pose `(0, -103, +80)` mm, landmarks within 0.2 mm, posed mesh
+`7c23abd6…e4d6` ≠ control `b00ad0d5…6dd`, clearance PASS **13.1375 mm measured**. On separated
+solids: horn vs cabinet **13.1375 mm** (≥ 10), HF1440 body vs cabinet **33.1843 mm** (≥ 25).
+Cone zone: vertex min **32.3645 mm** (point reading passes; 0 vertices inside 0–30 mm), exact
+continuous surface min **28.1669 mm** — **1.8331 mm inside** the 30 mm depth at the outer edge of
+the 167.6 mm radius. Moving cone/surround clear by ≥ 12.5 mm, frame by ≥ 12.1 mm. R1 is held under
+D-ENG-10 until the acoustics lane records the intended reading; the runner exits 2, no fields, no
+GPU time.
+
 ## 4. Requests and decisions at this update
 
 | Item | Disposition |
@@ -87,36 +102,41 @@ recomputation list: **empty**.
 | Components R1 (extension root) | ACCEPTED (D-ENG-01); handoff integrated (D-ENG-07) |
 | Components R2 (compact bands, 80 Hz) | ACCEPTED AS EXPLORATORY (D-ENG-02); acoustic handoff confirmed |
 | Components §5 PRV air-load convention | keep published Mmd + declared caveat (D-ENG-07) |
-| Acoustics R1 (posed 7432 solve) | ACCEPTED, conditional (D-ENG-03), queued behind Queue 2 |
-| Acoustics R2 (Stage A) | ACCEPTED IN PRINCIPLE, own gate + runtime, queued (D-ENG-09) |
+| Acoustics R1 (posed 7432 solve) | **HELD** on the cone-zone surface reading (D-ENG-10); build verified, no solve |
+| Acoustics R2 (Stage A) | ACCEPTED IN PRINCIPLE, own gate + runtime; tool/import provenance to review |
 | Acoustics R3.1 (4-case cohort) | RUN by engineering — see `docs/evidence/cohort_closure_2026-12-14/` |
 | Acoustics R3.2 (support gate) | v2 delivered; Claude re-runs section 3.1 (D-ENG-06) |
-| Acoustics R5 (source 2×2) | ACCEPTED, after R1 (D-ENG-09) |
-| Acoustics R6 (compact 10-inch box) | ACCEPTED IN PRINCIPLE, after R1; software change required |
-| Acoustics R4 (half-span route) | ACCEPTED, deferred behind R1/R5 (software) |
-| Acoustics R7 (portfolio HF pass) | ACCEPTED, after R5 (≈3–4 GPU min) |
+| Acoustics R5 (source 2×2) | ACCEPTED, first executable after Queue 2; S01 then S10 only if the S01 diagnostic passes |
+| Acoustics R6 (compact 10-inch box) | ACCEPTED IN PRINCIPLE; software change required |
+| Acoustics R4 (half-span route) | ACCEPTED, deferred; CPU preparation independent of R1 |
+| Acoustics R7 (portfolio HF pass) | ACCEPTED, four v4.1 horns; after R5, native bands inventory first |
 | Acoustics R8 (size-diverse campaign) | PROPOSAL — engineering prices it; no launch without owner scope |
 | Owner 2026-12-14 wobble-screening amendment | documentation committed; no code cutoff introduced |
 
 ## 5. Next executable steps, in priority order
 
-1. Commit the repaired installed slice + coordination/evidence/docs (CONTINUITY/ISSUES included).
-2. Freeze runtime `rev6e` from that commit (worktree + `.venv`/`runs`/`system_runs`/`cache`/`dataset`
-   junctions), prove the import resolves to rev6e, dry-run the post-queue night (R1 → R5 → R2 → R7).
-3. R1: CPU dry build + Claude's clearance/cone-zone checks on the exact posed assembly, then one GPU
-   solve when the queue releases, then publish case paths/hashes/identity.
-4. R3.1 + R3.2 receipts to Claude; R7 after R5.
-5. GUI: installed-session **read API is live** (`gui/data_installed.py` +
-   `/api/hw/installed-{selection,case,compare}`, 8 backend tests green); the wizard panel that
-   consumes it is the next UI step. Isolated server verification; no restart of the owner's 8765
-   server without authorization.
-6. Compact installed-box route (R6) and the size-diverse pricing (R8) on CPU while the GPU queue runs.
-7. Audit discovery/shortlist/UI filters for inherited 3° wobble cutoffs (owner amendment).
+1. Commit the R1 qualification gate, evidence, DECISIONS D-ENG-10/11 and coordination (CONTINUITY/ISSUES
+   included).
+2. Publish the R1 adjudication request to the acoustics lane; hold only R1, not the queue.
+3. Queue 2 finishes `spk12l_0523_s1`; then a single detached chain: **R5 S01 → R5 S10 (only if the S01
+   diagnostic passes) → R2 Stage A (after provenance review) → R7 (four v4.1 horns) → R6 (after box
+   review)**, plus the P2 SPK-10C/12C segments once their eligibility/preflight is proven. Build a
+   new frozen runtime from the committed HEAD before the first non-Queue-2 job; never run from a dirty
+   tree.
+4. P2: verify the Queue 2 final candidates and build SPK-10C/12C configs (10PR320 / 12PR300, compact
+   briefs, speaker_v1, 60-candidate first segments); stage enough nonduplicative segments for ≈24 h.
+5. GUI: the installed read API is live; build the wizard panel that consumes it and verify through an
+   isolated server. No restart of the owner's 8765 server without authorization.
+6. R4 half-span record-route CPU preparation (D = 0 mirrored-quarter oracle, no GPU until R1 shadowing
+   is known); R6 compact-box software; R8 pricing only.
+7. Keep the R3.1/R3.2 receipts current for Claude; audit discovery/shortlist/UI filters for inherited
+   3° wobble cutoffs (owner amendment) — the earlier audit found none.
 
 ## 6. Outstanding authorization
 
-- GPU time: Queue 2 (running) → R1 (~8 min) → R5 (~3.3 min) → R2 Stage A (≤15 min) → R7 (~4 min) →
-  R6 (~8 min). Owner-approved priorities; no new ceiling invented.
+- GPU time: Queue 2 (running) → R5 (~3.3 min, S01 then S10 if the diagnostic passes) → R2 Stage A
+  (≤15 min) → R7 (~4 min) → R6 (~8 min); R1 (~8 min) is held by D-ENG-10 and has no reservation until
+  the adjudication lands. Owner-approved priorities; no new ceiling invented.
 - Promotion of an extension driver record into `drivers/catalog/` — not requested, refused as default.
 - GUI restart on 8765, fabrication/measurement claims, objective or fitness promotion — not authorized.
 - A size-diverse campaign launch (R8) — needs a priced plan and owner scope.

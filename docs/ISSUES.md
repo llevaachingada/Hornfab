@@ -1,5 +1,15 @@
 # ISSUES
 
+## 2026-12-14 22:58 ET (Engineering) - R1 cone-zone hold
+
+- HELD (Engineering/Claude): R1 posed 7432 solve. The pose passes the 10 mm horn/cabinet and 25 mm
+  HF1440-body checks on separated solids; the request's cone-zone check passes vertex-only (32.3645
+  mm) but the continuous surface is 1.8331 mm inside the 30 mm depth at the outer edge of the
+  167.6 mm radius. No solve, no fields; runner exits 2. Awaiting the acoustics lane's A/B
+  adjudication (`REQUESTS/engineering_2026-12-14T2258_r1_cone_zone_hold.md`).
+- OPEN (GPU, queued): R5 source 2x2 (S01 then S10 on the diagnostic), R2 Stage A (provenance
+  review first), R7 (four v4.1 horns, native-band inventory first), R6 (box review first). None
+  started; Queue 2 still holds the lock at 50/60 rows.
 ## 2026-12-14 22:00 ET (Engineering repair) - installed identity defects closed
 
 - CLOSED (Engineering): the grid-consistency guard was restored and strengthened (pre-write vector,

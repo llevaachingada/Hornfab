@@ -1,5 +1,25 @@
 # CONTINUITY
 
+## 2026-12-14 22:58 ET (Engineering) - R1 build verified, solve held on the cone-zone surface reading
+
+- **R1 is held, not solved.** The posed build at `(0,-103,+80)` mm is exact and identity-verified
+  (`e9bb9e6e…246ca`, grid `g51_a7aba877`, 51 frequencies, full model, EPW 8/6, frame origin
+  `(0,508.184,0)` mm, landmarks within 0.2 mm, posed mesh `7c23abd6…e4d6` ≠ control
+  `b00ad0d5…6dd`, clearance PASS 13.1375 mm). The detached waiter was stopped before Queue 2
+  released the lock; no GPU time was spent and Queue 2 was not touched.
+- **Separated-solid checks.** Horn vs cabinet 13.1375 mm (>= 10 mm, PASS); HF1440 body vs cabinet
+  33.1843 mm (>= 25 mm, PASS, 124 mm dia x 75 + 30 mm terminals). Cone zone: vertex min 32.3645 mm
+  (point reading passes; 0 vertices in 0-30 mm) but the exact continuous surface reaches 28.1669 mm
+  at the outer edge of the 167.6 mm radius (1.8331 mm inside 30 mm). Moving cone/surround clear by
+  >= 12.5 mm and frame by >= 12.1 mm.
+- **Gate and request.** `tools/analysis/r1_pose_solve.py` now computes all three checks and exits 2
+  on the surface reading; 3 focused tests pin the exact surface minimum. Adjudication request
+  `REQUESTS/engineering_2026-12-14T2258_r1_cone_zone_hold.md`; decisions D-ENG-10 (hold) and
+  D-ENG-11 (post-Queue-2 order). Evidence `docs/evidence/installed_integration_2026-12-14/`.
+- **Queue.** Queue 2 `spk12l_0523_s1` at 50/60 rows at 22:42 ET; after it, R5 S01 (then S10 only on
+  the S01 diagnostic), R2 Stage A after provenance review, R7 after native-band inventory, then the
+  P2 speaker segments. R1 goes to the head of the next night when the adjudication lands.
+
 ## 2026-12-14 22:00 ET (Engineering repair) - installed identity: audited defects closed, gate v2, exposure measured
 
 - **Scope.** Independent audits of the installed-system slice (HEAD `f0e4ab1c` plus working tree)
