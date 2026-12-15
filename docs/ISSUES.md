@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-14 23:40 ET (Engineering) - HF tool integrated; GUI panel wired
+
+- READY (tooling): canonical HF band-audit subsystem (`tools/hf/hf_band_audit.py`, `hf_extension`,
+  `hf_profiles`, `hf_report`, `research_env`, `objective_guards`) with 119 HF + 13 mesh/bench tests
+  passing. R7/R2 Stage A/HF16K can be scheduled under the owner's HF allocation.
+- READY (GUI): `#/hw/installed` read-only panel wired; isolated-server smoke on 8799 passed
+  (selection ok, pre-manifest REFUSED_STORAGE, static 200); owner 8765 untouched.
+- LIVE: one chain waits on the 12L search: R1 -> R5 -> 12C f9e06 -> 12C c9c87. SPK-10C still
+  blocked on the coded 10in box (0.5 mm frame land).
 ## 2026-12-14 23:50 ET (Engineering) - R1 unblocked; 10C blocked; 12C queued
 
 - READY (GPU): R1 posed 7432 solve under adjudication A (moving-sweep 42.5075 mm, frame 42.1371 mm

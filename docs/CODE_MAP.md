@@ -514,6 +514,10 @@ bempp_cpu) â†’ `metrics` (beamwidth, ripple, DI, impedance) â†’ `objec
 
 - [Fixed-horn system adjudication (2026-12-13)](plan/FIXED_HORN_SYSTEM_ADJUDICATION_2026-12-13.md) — system/woofer_seed.py, bass_reference.py, placement/frontier.py, stage_plan.py and funnel.py through gui/data_hw_new.py. Proposed integration only.
 
+gui/static/hw_installed.js  read-only Installed panel (#/hw/installed) over the three installed-session GETs: selection/case/compare cards, typed refusals, zero-solve reopen demo; no browser arithmetic, no invented plots, no solver.  
 gui/data_installed.py  read-only installed-session surface (`/api/hw/installed-selection`, `/installed-case`, `/installed-compare`): selection, physical-field validation and the baseline-vs-variant comparison; never builds, solves or dispatches.  
+tools/hf/hf_band_audit.py  HF band audit CLI: reads the stored legacy <=8 kHz response, plans/solves bands A/B under the canonical GPU lock, writes only under --out; integrated from the acoustics research worktree commit 7121bfab (A0-A5).  
+hornlab_search/search/hf_extension.py, hf_profiles.py, metrics/hf_report.py  HF band plan/solve, profile and report kernel (same provenance); no core solver/scoring/contract change.  
+tools/hf/research_env.py, tools/hf/objective_guards.py  GPU-lock/provenance guard and HF objective guards (same provenance).  
 tools/analysis/r1_pose_solve.py  R1 matched placement runner: exact pose build, landmark/mesh/policy checks, one authorized installed solve.  
 hornlab_search/components/  read-only component library (additive 2026-12-14): companions.py (economics/mechanical schemas), library.py (joined immutable records), selection.py (deterministic filters + Pareto with explicit unknowns), enclosure.py (bounded compact LF comparison on tools/bassbox via system/bass_reference), __main__.py (CLI). Never imported by the search/solver/scoring/campaign/GUI path.

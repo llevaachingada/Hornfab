@@ -1,5 +1,26 @@
 # CONTINUITY
 
+## 2026-12-14 23:40 ET (Engineering) - HF band-audit integrated; installed GUI panel wired
+
+- **HF tool.** The HF band-audit subsystem was copied from the clean acoustics research worktree at
+  `7121bfab` (code commits `28e6dcb4`, `f9ee0897`, `0d6a57ea`, `1fbb9a47`) into the canonical tree:
+  `tools/hf/{hf_band_audit,research_env,objective_guards}.py`, `hornlab_search/search/
+  {hf_extension,hf_profiles}.py`, `hornlab_search/metrics/hf_report.py`, plus its tests and the
+  mesh/bench diagnostics. Canonical production `.venv`, reduced lane: **119 passed** (HF tests) and
+  **13 passed** (mesh/bench tests), exit 0. The tool reads the legacy <=8 kHz response, solves HF
+  bands under the canonical GPU lock, writes only under `--out`, and never overwrites a source run
+  or archive response. R7/R2 Stage A/HF16K are no longer blocked on tool provenance.
+- **E0 sizing.** f9e06 band A: 5,563 dofs / 10,860 triangles / 2.58 s, `hf_ok`. The 9-design HF16K
+  calibration dry-run: 6 full A+B, 3 band-B DOF refusals (`7f8f6b`, `633fd6`, `1a98df`), and
+  `560560` refused on a grid-rows schema issue; all successful outputs written. Details in
+  `docs/evidence/installed_integration_2026-12-14/HF_TOOL_INTEGRATION.md`.
+- **GUI.** `gui/static/hw_installed.js` (new read-only Installed panel) + `app.js` import/route/
+  updateNav + `index.html` nav line. Node `--check` exit 0; isolated server on 8799: selection by
+  `case=` ok, pre-manifest control refused `REFUSED_STORAGE`, index/app/js 200; server stopped.
+  Owner port 8765 untouched. No fake plots: the panel says the committed API returns metadata.
+- **Chain.** The single controller waits on the live 12L search: R1 -> R5 -> 12C f9e06 -> 12C
+  c9c87. The HF jobs are staged next; 10C remains blocked on the 10in box (D-ENG-15).
+
 ## 2026-12-14 23:50 ET (Engineering) - R1 unblocked by adjudication A; 10C blocked on the box; 12C queued
 
 - **R1.** The acoustics lane's 23:40 adjudication A makes the physical gate the continuous surface

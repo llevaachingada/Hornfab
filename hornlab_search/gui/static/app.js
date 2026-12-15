@@ -21,6 +21,7 @@ import { viewHwCases, viewHwCase, viewHwReadiness, viewHwOverview } from "./hw.j
 import { viewOverview } from "./overview.js";
 import { viewHwScreens, viewHwScreen } from "./hw_screen.js";
 import { viewHwNew, viewHwLaunch, viewHwDiscover } from "./hw_new.js";
+import { viewInstalled } from "./hw_installed.js";
 import { viewHwQuick } from "./hw_quick.js";
 import { viewHwCompare } from "./hw_compare.js";
 import { viewHwDsp } from "./hw_dsp.js";
@@ -332,6 +333,7 @@ const ROUTES = [
   { re: /^#\/hw$/,                       fn: () => viewHwOverview(ROOT) },
   { re: /^#\/hw\/quick(?:\?(.*))?$/,    query: true, fn: m => viewHwQuick(ROOT, m[1] || "") },
   { re: /^#\/hw\/new(?:\?(.*))?$/,      query: true, fn: m => viewHwNew(ROOT, m[1] || "") },
+  { re: /^#\/hw\/installed(?:\?(.*))?$/, query: true, fn: m => viewInstalled(ROOT, m[1] || "") },
   { re: /^#\/hw\/launch(?:\?(.*))?$/,   query: true, fn: m => viewHwLaunch(ROOT, m[1] || "") },
   { re: /^#\/hw\/discover(?:\?(.*))?$/, query: true, fn: m => viewHwDiscover(ROOT, m[1] || "") },
   { re: /^#\/hw\/compare(?:\?(.*))?$/,  query: true, fn: m => viewHwCompare(ROOT, m[1] || "") },
@@ -415,6 +417,7 @@ function updateNav(hash) {
       (h === "#/hw" && hash === "#/hw") ||
       (h === "#/hw/quick" && hash.startsWith("#/hw/quick")) ||
       (h === "#/hw/new" && (hash === "#/hw/new" || hash === "#/hw/launch")) ||
+      (h === "#/hw/installed" && hash.startsWith("#/hw/installed")) ||
       (h === "#/hw/cases" && (hash === "#/hw/cases" || hash.startsWith("#/hw/case/") ||
                               hash.startsWith("#/hw/compare"))) ||
       (h === "#/hw/screens" && (hash === "#/hw/screens" || hash.startsWith("#/hw/screen/"))) ||
