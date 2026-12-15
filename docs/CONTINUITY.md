@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-15 01:05 ET (Engineering) - R7/2e92 verified; one-inch installed comparison requested
+
+- R7 three-design A+B is native `hf_ok`; 16 kHz f9e06 H42.6/V41.8, c9c87 H42.6/V41.6,
+  b8675 H43.0/V41.8. The 2e92 band-B-only aperture is `hf_ok` (12,457 DOF, 34.1 s,
+  throat_radius 12.7); its hf_report is not evaluated only because the band-B-only grid does not
+  bracket 8 kHz, so the raw band B and Claude's H74.9/V56.3 at 12.7 kHz / H69.3/V55.8 at 16 kHz are
+  the result. The one-inch installed comparison is now the requested research priority.
+- c9c87 is deferred behind R1/R6/10C; its 16 kHz is essentially the running f9e06's. The 12C f9e06
+  continues (first eval 3.073538 / L_spk 2.602151). 253d v2 2.937924 remains separate; v3 is a
+  proposal.
+- HF16K: 5 hf_ok, 3 band-B DOF refusals at the same EPW 6 (priced as same-EPW larger meshes) and
+  560560 as a grid-rows/config route (not acoustic). Per-design acceptance counts will be in every
+  queue summary. Evidence: HF_R7_APERTURE_2026-12-15.md.
+- Queue: running 12C f9e06; waiting R1 _r1b, R6, 10C 28L, c9c87. Actual coverage ~6.3 h after the
+  running segment, ~8.8 h total; not 24 h.
+
 ## 2026-12-15 01:00 ET (Engineering) - R1 recovery live; R6 10.5 mm/29.74 L; 10C 28L and 10in evidence
 
 - **R1.** The identity path fix is committed (`356de1a1`); the fresh `_r1b` build is `e9bb…`, grid

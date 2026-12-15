@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-15 01:05 ET (Engineering) - R7/one-inch and HF16K integrity
+
+- VERIFIED: R7 native 16 kHz (f9e06 42.6/41.8, c9c87 42.6/41.6, b8675 43.0/41.8) and the 2e92
+  one-inch band-B aperture (throat_radius 12.7; H69.3/V55.8 at 16 kHz). One-inch installed
+  comparison requested from Claude; c9c87 deferred; 12C f9e06 continues.
+- OPEN (priced): HF16K 560560 grid-rows/config route and the three same-EPW band-B DOF refusals;
+  no numerical limit weakened; no refusal recorded as an acoustic failure.
 ## 2026-12-15 01:00 ET (Engineering) - R1/R6/10C queue and evidence corrections
 
 - RECOVERED: R1 identity path spelling fixed; fresh `_r1b` e9bb, all gates PASS; solve inserted in

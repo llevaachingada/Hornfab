@@ -414,3 +414,22 @@ running f9e06 (H42.6 / V41.8), while the one-inch 2e92 aperture result is the ge
 architecture (H69.3 / V55.8 at 16 kHz). No live solve is interrupted; no speculative work replaces
 the queue.
 
+---
+
+## D-ENG-21 - R7 16 kHz and the 2e92 aperture verified; one-inch installed comparison is next
+
+**Date:** 2026-12-15 - **State:** ACCEPTED - **Owner:** Engineering (verification) / Claude (selection)
+
+The R7 three-design A+B run is native and `hf_ok` for every design: 16 kHz widths f9e06 H42.6/V41.8,
+c9c87 H42.6/V41.6, b8675 H43.0/V41.8; source run/design/mesh/DOF/seconds in each `RESULT.jsonl` and
+`hf_report.json`. The 2e92 band-B-only aperture run is `hf_ok` (12,457 DOF, 34.1 s,
+`throat_radius_mm=12.7`); its `hf_report` is not evaluated only because it does not bracket 8 kHz,
+so the raw band B response and Claude's H74.9/V56.3 at 12.7 kHz and H69.3/V55.8 at 16 kHz are the
+result. This is the first stored 25.4 mm / 2° architecture and the new HF priority. Engineering has
+asked Claude for the smallest supported installed comparison (proposal: the 2e92 on the 10in_28L
+compact box, full 51-freq g51, speaker_v1, exact 25.4 mm / 2° source). c9c87 is deferred behind
+R1/R6/10C; its 16 kHz values are essentially the running f9e06's, with no HF advantage. HF16K:
+560560 is a grid-rows/config route problem, not acoustic; the three band-B refusals are DOF/triangle
+caps at the same EPW 6, priced as same-EPW larger meshes; no numerical limit is weakened and no
+refusal is recorded as an acoustic failure. Evidence: `HF_R7_APERTURE_2026-12-15.md`.
+

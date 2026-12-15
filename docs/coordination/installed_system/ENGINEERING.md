@@ -42,6 +42,8 @@ engineering owner from that point.
 | **Proposed** | 253d v3 continuation on the 12in box (v2 2.937924 → v3) | ~3 |
 | **Proposed** | R6b pocketed/sloped top; 30-40 design HF16K archive enrichment | not launched |
 
+**HF/R7 (2026-12-15).** R7 native 16 kHz: f9e06 H42.6/V41.8, c9c87 H42.6/V41.6, b8675 H43.0/V41.8. The 2e92 one-inch aperture is H69.3/V55.8 at 16 kHz (`throat_radius 12.7`); the one-inch installed comparison is the next Claude-coordinated priority. c9c87 is deferred behind R1/R6/10C; 560560 and the three band-B DOF refusals are tool/config and same-EPW resource questions, not acoustic failures.
+
 Actual executable hours after the running segment: **≈6.3 h** (R1 + R6 + 10C + c9c87); total
 including the running f9e06 ≈8.8 h. This is not 24 h: the one-inch installed comparison, the
 253d v3 and the HF archive enrichment are not ready/authorized. No duplicate or refused work is
