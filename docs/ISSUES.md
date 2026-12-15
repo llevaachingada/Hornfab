@@ -1,5 +1,22 @@
 # ISSUES
 
+## 2026-12-15 08:55 ET (Engineering) — R1 reuse closed; 10C resume live; one-inch spacing study queued
+
+- CLOSED: R1 `_r1b` could not be reused (`fields_case_record` returned None on a physically correct
+  solved case). Fixed at the read boundary (`_portable_stored_pose`), verified with a zero-solve
+  reopen of the real case; no solve repeated. Receipt:
+  `REQUESTS/engineering_2026-12-15T0850_r1_receipt_gpu_recovery.md`; D-ENG-24.
+- RUNNING: 10C strict resume `20261215T075608Z-screen-6247e2` under `hornlab-runtime-rev6k`
+  (generation 4). No lock deleted, no job killed. 12C `20261215T052534Z-screen-a1f13c` stays
+  stopped at 79 rows (watchdog) and is not resumed.
+- QUEUED: X04/X06 band A+B HF reports; X04 220 mm installed spacing study (control, 220/+80,
+  220/+120) on `10in_28L`, g51, exit 25.4 mm keyed. Study allowances (10 mm box gap, 30 mm forward
+  zone, 25 mm body) are explicit study values; the actual 1-inch body/flange/support/excursion is
+  UNPROVEN.
+- OPEN (owner): the 220 mm study's three solves are in the authorized serial queue; the senior
+  handoff records them as endpoints, not a new allocation.
+
+
 ## 2026-12-15 08:15 ET (Components measurement lane) - evidence committed; RCF impedance and 8MBX51 catalog gap open
 
 - DELIVERED: `docs/research/compression_driver_measurements_2026-12-14/` - 155 acquisition

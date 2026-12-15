@@ -521,4 +521,5 @@ hornlab_search/search/hf_extension.py, hf_profiles.py, metrics/hf_report.py  HF 
 tools/hf/research_env.py, tools/hf/objective_guards.py  GPU-lock/provenance guard and HF objective guards (same provenance).  
 tools/analysis/r6_box_solve.py  R6 compact 10PR320 box runner: nominal full-model dd78 on 10in_28L, exact box/pose/grid checks, one authorized solve.  
 tools/analysis/r1_pose_solve.py  R1 matched placement runner: exact pose build, landmark/mesh/policy checks, one authorized installed solve.  
+tools/analysis/oneinch_installed_pair.py  One-inch installed spacing study: fixed axis-to-axis spacing, fore-aft projections from the built mesh, study gates, optional authorized g51 solves.  
 hornlab_search/components/  read-only component library (additive 2026-12-14): companions.py (economics/mechanical schemas), library.py (joined immutable records), selection.py (deterministic filters + Pareto with explicit unknowns), enclosure.py (bounded compact LF comparison on tools/bassbox via system/bass_reference), __main__.py (CLI). Never imported by the search/solver/scoring/campaign/GUI path.

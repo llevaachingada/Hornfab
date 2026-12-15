@@ -433,8 +433,6 @@ R1/R6/10C; its 16 kHz values are essentially the running f9e06's, with no HF adv
 caps at the same EPW 6, priced as same-EPW larger meshes; no numerical limit is weakened and no
 refusal is recorded as an acoustic failure. Evidence: `HF_R7_APERTURE_2026-12-15.md`.
 
----
-
 ## D-ENG-22 - One-inch 2e92 config proposed; HF16K price and R4 D=0 synthetic parity
 
 **Date:** 2026-12-15 - **State:** PROPOSED / CPU VERIFIED - **Owner:** Engineering / Claude
@@ -454,3 +452,46 @@ synthetic D = 0 quarter-to-half geometry/identity test (38 half/record tests pas
 neutral oracle still needs Claude's explicit parent arrays and the D=80 E1 construction, and the
 acoustic parity solve remains gated and priced.
 
+---
+
+## D-ENG-23 - Owner amendment 2026-12-15: vertical spacing first; 220 mm 10PR320 study
+
+**Date:** 2026-12-15 - **State:** BINDING owner amendment; study cases built, solves queued -
+**Owner:** owner (amendment), Engineering (integration)
+
+The owner fixed the order of the placement experiment: for new freestanding horn-over-woofer
+designs the **vertical axis-to-axis spacing** is set first from the intended crossover and listening
+window and held fixed while fore-aft positions (including overhang) are compared. Separation grows
+only by the smallest required amount when actual 3-D interference or required clearance excludes
+every allowed fore-aft position, and the limiting part and margin are reported. The present
+10PR320 900-1000 Hz study starts at **220 mm**. Historical flush controls and replay identities are
+preserved (`AGENTS.md`, amendment 2026-12-15; handoff
+`REQUESTS/senior_2026-12-15_spacing_first.md`).
+
+Implementation: `tools/analysis/oneinch_installed_pair.py` derives `translate_y = (driver_y +
+spacing) - throat_axis_local_y` and `translate_z = projection - max(local_z)` from the exact built
+mesh, then the additive offset through `pose_offset_from_assembly` (never a copied -103 mm). X04
+(25.4 mm exit) was built at 220 mm for foremost projections +80 and +120 plus the verified nominal
+control; the tool reproduces the handoff's own geometric numbers to <0.02 mm. The request's study
+allowances (10 mm box gap, 30 mm forward zone over the driver's frame radius 130.5 mm and the
+moving-cone radius 117.10 mm, 25 mm body gap) are explicit study values, not universal defaults;
+the pose policy's own `c_req` remains 3 mm. The actual 1-inch body, flange, studs, leads, support
+and excursion stay UNPROVEN.
+
+---
+
+## D-ENG-24 - R1 reuse: the stored pose path is normalised at the read boundary
+
+**Date:** 2026-12-15 - **State:** ACCEPTED / verified, tests pass - **Owner:** Engineering
+
+`fields_case_record` refused the solved R1 case (`e9bb9e6e…246ca`, 51 frequencies, 15542 DOFs,
+456.4 s) because the case writer stores the absolute `horn_mesh_path` the builder consumed while the
+canonical physical inputs store the portable repo-relative spelling (D-ENG-17). The comparison at
+`speaker_fitness._case_matches_physical` now normalises the **read** side of the stored pose with the
+same `_portable_pose_path` and still compares every other key exactly; a non-string/empty path is
+`malformed` and refused, a different location is a different pose, and the mesh content hash plus
+producer manifest remain the authority. There is no blanket exemption. The real case reopens
+through the production session (`mode="reuse"`) with zero solver calls, unchanged bytes and
+`fields_sha256 055703…6f29`. Focused regressions: pose-path equivalence (relative / canonical /
+runtime junction), changed pose value, changed path, non-string path, changed mesh content, wrong
+identity, wrong requested offset. No replacement solve.

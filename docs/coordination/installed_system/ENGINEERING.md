@@ -5,7 +5,7 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 `REQUESTS/`; this file and `DECISIONS.md` are the durable engineering record.
 
 **State: ACTIVE — sole engineering, integration, Git and campaign orchestrator (owner confirmation 2026-12-14 21:5x ET)**
-**Last updated:** 2026-12-15 01:00 ET
+**Last updated:** 2026-12-15 08:55 ET
 
 ## 1. Live state
 
@@ -15,10 +15,10 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 | Branch | `task/rev55-sci-2026-12-11` |
 | HEAD before this integration | `b328ad5c` (`feat(gui): read-only installed-session API`), in sync with origin; the R1 qualification patch is the next commit |
 | Interpreter | production `.venv/Scripts/python.exe`; Bayesian env `oc-wt/bo-study/bayes-venv` by absolute path only |
-| GPU lock | `runs/.gpu.lock` held by PID 6472, Queue 2 job `spk12l_0523_s1` since 20:49:56 ET (60-budget screen, rev6d). **Not mine to stop.** 50/60 rows at 22:42 ET |
-| R1 dispatch | **RECOVERED AND QUEUED** (D-ENG-17): the night's `REFUSED_STORAGE` was a runtime-root path spelling in the pose identity (`db07…` vs `e9bb…`); the fix normalizes it, the fresh `_r1b` build is `e9bb…` and all gates pass, and the solve is scheduled from `rev6j` in the live chain |
-| Queue 2 | `spk12h_7b8c_s1` ended watchdog exit 75 at 34 rows (best `9b473a72c747`, 3.011474); `spk12l_0523_s1` still counting valid rows (best `253d388a8d78`, **2.937924**, L_spk 2.4654, 7,932 dofs, 134 s) |
-| Next queue | one controller: **R1 → R5 S01/S10 → 12C f9e06 → 12C c9c87** from `rev6h`; 10C is blocked on the coded 10in box (0.5 mm frame land, D-ENG-15); R7/R2 blocked on the HF tool (D-ENG-12); R6 is the 10C unblock path. |
+| GPU lock | `runs/.gpu.lock` held by the resumed 10C strict search (pid 3392, since 08:27:14 ET), controller `queue.ps1` pid 17404 → night `spk_c_queue4_2026-12-15`. **Not to be stopped.** |
+| R1 dispatch | **SOLVED and REUSABLE** (D-ENG-24): `_r1b` identity `e9bb9e6e…246ca`, 51 frequencies, 15542 DOFs, 456.4 s; the read-boundary `horn_mesh_path` spelling is repaired and the case now reopens through the production session with **zero solver calls** (`fields_sha256 055703…6f29`, bytes unchanged). No replacement solve. |
+| Queue 2 | `spk12h_7b8c_s1` ended watchdog exit 75 at 34 rows (best `9b473a72c747`, 3.011474); `spk12l_0523_s1` ended at 94 rows (best `253d388a8d78`, **2.937924**, L_spk 2.4654). |
+| Next queue | one controller `spk_c_queue4_2026-12-15` from the frozen runtime `hornlab-runtime-rev6k`: 10C **strict resume** (running) → X04 band A+B → X06 band A+B → X04 220 mm installed spacing study (control + /+80 + /+120, 51-pt). |
 
 **Concurrent sessions.** Claude (acoustics) is actively writing `docs/evidence/reference_speaker_2026-12-14/`
 and `docs/evidence/crowex_1in_system_2026-12-14/`; Components has committed and is now producing
@@ -51,6 +51,32 @@ including the running f9e06 ≈8.8 h. This is not 24 h: the one-inch installed c
 253d v3 and the HF archive enrichment are not ready/authorized. No duplicate or refused work is
 counted. The C night is live-reloaded; R1/R6/10C are inserted after the running f9e06 and before
 c9c87.
+
+### 1.2 2026-12-15 08:55 ET — R1 reuse repaired, 10C resumed, one-inch spacing study built
+
+- **Owner amendment 2026-12-15 (spacing first)** is recorded in D-ENG-23 and in
+  `AGENTS.md`; the study handoff is `REQUESTS/senior_2026-12-15_spacing_first.md`.
+- **R1 reuse (D-ENG-24).** `fields_case_record` refused the solved case because the stored
+  `case.pose.horn_mesh_path` is absolute while the canonical manifest is repo-relative. The read
+  side now normalises with the existing `_portable_pose_path` before the exact pose comparison;
+  every other key, the mesh content, the producer manifest and malformed/non-string paths still
+  refuse. Proof and tests: `REQUESTS/engineering_2026-12-15T0850_r1_receipt_gpu_recovery.md`.
+- **GPU recovery.** The 10C run `20261215T075608Z-screen-6247e2` was interrupted at 04:23 ET by a
+  host power/sleep failure (Kernel-Power 41 at 07:59:55; no app error, no traceback, last write
+  04:23:34). It is resuming under `hornlab-runtime-rev6k` (the only tree whose `lib_shas` match),
+  strict identity accepted, committed draws replayed from the cache with no duplicate `design_hash`
+  row, generation 3 told, generation 4 running. No lock deleted, no job killed.
+- **One-inch discriminators.** X04 band B native through 17.96 kHz (`hf_ok`, 11,836 DOFs, 40.0 s,
+  peak 2801 MiB); X06 standalone solved (`20261215T132440Z-screen-dd01b1`, J 8.17565). Band A+B
+  report jobs are queued.
+- **X04 220 mm spacing study (built, queued).** `tools/analysis/oneinch_installed_pair.py`
+  reproduces the handoff transform and the handoff's own numbers: local throat axis y ≈ 0,
+  foremost local z 211.180 mm; at 220 mm spacing, +80 gives horn→box 12.584, frame 40.652 / cone
+  42.448 mm; +120 gives 31.809, 80.652 / 82.448 mm; nominal control 20.000 mm. Three build-only
+  cases now exist (control `3df315a9…`, 220/+80 `e980b283…`, 220/+120 `9f35cb20…`) and the three
+  51-point solves are queued. Study allowances (10 mm box gap, 30 mm forward zone, 25 mm body) are
+  the request's, not universal defaults; the actual 1-inch body/flange/support/excursion remains
+  UNPROVEN.
 
 ## 2. Inherited-work disposition (current bytes)
 

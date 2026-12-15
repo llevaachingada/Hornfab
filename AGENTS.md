@@ -83,6 +83,23 @@ mouth flush and no forced rear extent inside the cabinet) is a separate versione
 policy/digest. Unknown support/geometry/excursion stays UNPROVEN; this amendment does
 not promote unsupported placements or authorize new solves.
 
+## Owner amendment 2026-12-15: start with vertical driver spacing
+
+For new freestanding horn-over-woofer designs, set the **vertical axis-to-axis
+spacing** from the intended acoustic crossover and listening window first.
+Hold it fixed while testing fore–aft positions, including overhang. Compare
+shorter vertical mouths at the same spacing. Increase separation only by the
+smallest required amount once actual 3-D interference or required clearances
+exclude all allowed fore–aft positions at the target. Report the limiting
+part and clearance. Missing evidence stays UNPROVEN. Preserve historical
+flush controls and their replay identities.
+
+Start the present 10PR320, 900–1000 Hz study at **220 mm**. This is an
+experiment target, not a universal optimum or a guarantee against lobing.
+DSP can align arrival times on a reference axis. Check the combined response
+above and below that axis with installed fields at each physical placement.
+See the [implementation handoff and evidence](docs/coordination/installed_system/REQUESTS/senior_2026-12-15_spacing_first.md).
+
 ## One consolidated checkout (owner amendment 2026-11-12)
 
 Work only in `C:/Users/hunte/Hrns/hornlab-search`; no worktrees or private copies unless the owner

@@ -1,5 +1,36 @@
 # CONTINUITY
 
+## 2026-12-15 08:55 ET (Engineering) — R1 reuse repaired; GPU recovered; 220 mm one-inch study built
+
+- **R1 read-boundary repair (D-ENG-24).** `fields_case_record` refused the solved `_r1b` case
+  because the stored `case.pose.horn_mesh_path` is absolute while the canonical manifest is
+  repo-relative. `speaker_fitness._portable_stored_pose` now normalises the read side with the
+  existing `_portable_pose_path` before the exact comparison; every other key, mesh content,
+  producer manifest and malformed/non-string paths still refuse. The real case reopens through the
+  production session (`mode="reuse"`) with **zero solver calls**, identity `e9bb9e6e…246ca`,
+  `fields_sha256 055703…6f29`, bytes unchanged. No replacement solve.
+- **GPU recovery.** The 10C run `20261215T075608Z-screen-6247e2` is resuming from 78 rows under
+  `hornlab-runtime-rev6k` (fixed `lib_shas`). Strict identity accepted; committed draws replayed
+  from the cache with no duplicate `design_hash`; the interrupted candidate completed once;
+  generation 3 told, generation 4 running. Cause: host power/sleep failure (Kernel-Power 41 at
+  07:59:55, no app error, no traceback, last write 04:23:34), not a solver fault. Lock taken over
+  by the runner, never deleted; detached `queue.ps1` with keep-awake.
+- **One-inch discriminators.** X04 band B native through 17 959 Hz (`hf_ok`, 11 836 DOFs, 40.0 s,
+  peak 2801 MiB); X06 standalone `20261215T132440Z-screen-dd01b1` seed J 8.17565. Band A+B report
+  jobs queued.
+- **Owner amendment 2026-12-15 (spacing first) → D-ENG-23.** `tools/analysis/
+  oneinch_installed_pair.py` implements the handoff transform (`translate_y = driver_y + spacing −
+  throat_axis`, `translate_z = projection − max(local_z)`) and reproduces the handoff's own
+  numbers: at 220 mm spacing, +80 = 12.584 mm box gap, 40.652 / 42.448 mm forward; +120 = 31.809,
+  80.652 / 82.448; nominal control 20.000. Three build-only cases exist (`3df315a9…` control,
+  `e980b283…` 220/+80, `9f35cb20…` 220/+120) and the three g51 solves are queued in the serial
+  queue. Study allowances are the request's, not universal; the actual 1-inch body/flange/support/
+  excursion stays UNPROVEN.
+- Tests: 12 lifecycle tests pass (2 new pose-path regressions) and 108 pass across
+  `tests/test_rev6_speaker_fitness.py`, `tests/system/test_installed_session.py` and the lifecycle
+  module.
+
+
 ## 2026-12-15 08:15 ET (Components measurement lane) - driver measurement evidence committed; 800-1600 Hz matrix
 
 - Research package committed under `docs/research/compression_driver_measurements_2026-12-14/`:
