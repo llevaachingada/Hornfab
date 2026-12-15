@@ -13,6 +13,7 @@
   220/+120) on `10in_28L`, g51, exit 25.4 mm keyed. Study allowances (10 mm box gap, 30 mm forward
   zone, 25 mm body) are explicit study values; the actual 1-inch body/flange/support/excursion is
   UNPROVEN.
+- PLANNED (owner P1): R4 signed-y half through the installed builder (`quadrants "14"`, x-only mirror, no y-mirror, span metadata). Exact call sites and tests are in ENGINEERING §5.0; the neutral native parity build stays gated.
 - OPEN (owner): the 220 mm study's three solves are in the authorized serial queue; the senior
   handoff records them as endpoints, not a new allocation.
 

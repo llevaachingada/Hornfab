@@ -193,6 +193,35 @@ and 253d is not queued (same 10in box blocker). Queue 2's 12L best is `253d388a8
 
 ## 5. Next executable steps, in priority order
 
+0. **Current (2026-12-15 08:55 ET):** (a) let the 10C strict resume finish and report the final
+   leader against 12C; (b) let the queued X04/X06 band A+B and the X04 220 mm spacing study run;
+   (c) **R4 signed-y half wiring** — the next implementation block, plan below.
+
+   **R4 signed-y half → installed builder (owner P1).** The pieces already exist:
+   `grid.py` supports `rows.row_span: half` (phi −90…+90, x ≥ 0, quadrants `"14"`, signed y) and
+   `record_body.canonical_record_v2` digest-gates it; `speaker_solve.mirror_axis(points, tris,
+   tags, axis=0)` is the single-axis mirror the half model uses. The installed builder still forces
+   the quarter route:
+   * `speaker_solve._build_horn_quarter` (line ~601) hard-codes `quadrants="1"`. It must select
+     `quadrants="14"` and keep the half generator span when `cfg.raw["generator"]["rows"]` declares
+     `row_span: half` (read through one helper, never inferred from geometry).
+   * `build_installed` half path (line ~798): for a half-span design take the built half surface
+     **directly** (x ≥ 0, signed y) and do **not** call `mirror_y`; the domain assertion (line ~803)
+     must require only `x ≥ 0` for that span. Quarter designs keep the existing `mirror_y` route
+     byte-for-byte.
+   * `_horn_full_from_design` (line ~663): half-span designs expand with
+     `mirror_axis(..., axis=0)` (reflect x only); quarter designs keep `mirror_quarter`.
+   * `_pose_points` (line ~852) must use the same span branch so the verified pose is resolved
+     against the signed-y surface.
+   * Metadata: report `bbox_signed` extrema and `span_y_mm = max(y) − min(y)` while keeping the
+     existing centred envelope label; the current `2 × max|y|` hides the 17.6 mm height reduction
+     in the 7432 `F_dav-5` array (N 349.870, F_dav-5 332.302 both reported 349.870).
+   * Tests (CPU): monkeypatched mesher returning a synthetic signed-y half — assert quadrants `"14"`,
+     no y-mirror, full = x-mirror only, tags/shell unchanged, quarter path byte-identical; plus a
+     neutral D = 0 quarter-vs-half placement/identity parity. Native parity build and any acoustic
+     parity solve stay gated and priced (senior T0036 item 4).
+   * Do not regenerate `geometry_e1` / `geometry_e1_1in`; use the stored arrays as the input.
+
 1. Commit the R1 qualification gate, evidence, DECISIONS D-ENG-10/11 and coordination (CONTINUITY/ISSUES
    included).
 2. Publish the R1 adjudication request to the acoustics lane; hold only R1, not the queue.

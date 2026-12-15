@@ -26,6 +26,7 @@
   `e980b283…` 220/+80, `9f35cb20…` 220/+120) and the three g51 solves are queued in the serial
   queue. Study allowances are the request's, not universal; the actual 1-inch body/flange/support/
   excursion stays UNPROVEN.
+- R4 span metadata (owner P1 item): a signed-y half-span record now reports `mouth_h_mm = max(y) - min(y)` with `mouth_y_min_mm`/`mouth_y_max_mm`, and the centred envelope stays separately labelled (`mouth_h_centered_mm`). The quarter meta is byte-identical; the generic rows meta and any scoring input are untouched. The installed builder wiring (quadrants 14, x-only mirror, no y-mirror) is planned in ENGINEERING §5.0 with the exact call sites. 42 record/beak/vt/geometry/family-map tests pass.
 - Tests: 12 lifecycle tests pass (2 new pose-path regressions) and 108 pass across
   `tests/test_rev6_speaker_fitness.py`, `tests/system/test_installed_session.py` and the lifecycle
   module.

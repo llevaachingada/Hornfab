@@ -337,13 +337,21 @@ def resolve_grid(block, brief) -> dict:
     if not abs(angle) > 1e-9:
         raise GeneratorError(f"{KIND}: source_auto_angle_deg must be nonzero")
     if span == "half":
+        y = np.asarray(outer[:, :, 1], dtype=float)
+        y_min, y_max = float(y.min()), float(y.max())
         meta = {"quarter": False, "row_span": "half", "half_model": True, "span": "half",
                 "symmetry_plane": "yz", "quadrants": "14", "phi_span_deg": 180.0,
                 "phi_origin_deg": 0.0, "n_phi": int(inner.shape[0]),
                 "n_phi_quarter": int((inner.shape[0] + 1) // 2), "n_s": int(half_n_s),
                 "source_auto_angle_deg": angle,
                 "mouth_w_mm": float(2.0 * np.max(np.abs(outer[:, :, 0]))),
-                "mouth_h_mm": float(2.0 * np.max(np.abs(outer[:, :, 1]))),
+                # A signed-y half is not necessarily symmetric: report the ACTUAL vertical span
+                # (max - min) with its signed extrema, and keep the centred envelope separately
+                # labelled.  ``2 * max|y|`` alone hid a 17.6 mm height reduction in the 7432
+                # F_dav-5 array (N 349.870 vs F_dav-5 332.302 both reported 349.870).
+                "mouth_h_mm": float(y_max - y_min),
+                "mouth_y_min_mm": y_min, "mouth_y_max_mm": y_max,
+                "mouth_h_centered_mm": float(2.0 * np.max(np.abs(y))),
                 "x_span_mm": float(np.max(outer[:, :, 2])
                                    - min(0.0, float(np.min(outer[:, :, 2])))),
                 "record_digest": got, "host_digest": host_digest, "edit": edit,

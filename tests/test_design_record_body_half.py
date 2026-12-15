@@ -103,6 +103,28 @@ def test_half_record_resolves_with_half_meta_and_endpoint_rows_on_x0():
     RB.validate_grid_params(spec)
 
 
+def test_half_span_metadata_reports_the_actual_asymmetric_vertical_span():
+    """The owner's span rule: max(y) - min(y), signed extrema, centred envelope separate.
+
+    A lower-half-only reduction is the F_dav-5 case: ``2 * max|y|`` cannot see it, while the
+    actual span shrinks by exactly the reduction.
+    """
+    quarter = _frustum_quarter()
+    half = _half_from_quarter(quarter)
+    half[half.shape[0] // 2:, :, 1] *= 0.93          # lower half only (negative phi)
+    rec = _record(half)
+    spec = RB.spec_from_record(rec, wall_thickness_mm=WALL_MM,
+                               source_auto_angle_deg=ANGLE_DEG, row_span="half")
+    meta = RB.resolve_grid(spec, {})["meta"]
+    outer_y = RB.resolve_grid(spec, {})["outer_points"][:, :, 1]
+    y_min, y_max = float(np.min(outer_y)), float(np.max(outer_y))
+    assert meta["mouth_y_min_mm"] == pytest.approx(y_min)
+    assert meta["mouth_y_max_mm"] == pytest.approx(y_max)
+    assert meta["mouth_h_mm"] == pytest.approx(y_max - y_min)
+    assert meta["mouth_h_centered_mm"] == pytest.approx(2.0 * max(abs(y_min), abs(y_max)))
+    assert y_max - y_min < 2.0 * max(abs(y_min), abs(y_max)) - 1.0   # the reduction is visible
+
+
 @pytest.mark.parametrize("route", ["resolve", "validate"])
 def test_half_record_with_tampered_digest_is_refused(route):
     half = _half_from_quarter(_frustum_quarter())
