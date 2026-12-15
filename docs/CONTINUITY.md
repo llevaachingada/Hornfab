@@ -1,5 +1,20 @@
 # CONTINUITY
 
+## 2026-12-15 01:10 ET (Engineering) - one-inch config prepared; HF16K price; R4 D=0 synthetic
+
+- One-inch: `oneinch_2e92_10in28L` is a single-design speaker_v1 config for the stored 2e92
+  Crowe-X body on the 10in_28L compact 10PR320 box (29.74 L, 10.5 mm, 25.4 mm/2°). Preflight
+  (`seed_baseline`, run route) and size policy pass; proposed pending Claude's box/driver/crossover
+  confirmation. One solve, not a search.
+- HF16K: 560560 is a `rosse_rect`/grid-rows config route; the three band-B refusals are same-EPW 6
+  larger-mesh resource decisions, priced ~1.2-1.6× the normal band B (~10 min for three). No
+  numerical limit lowered; refusals stay unknown.
+- R4: synthetic D=0 quarter-to-half geometry/identity test added; 38 half/record tests pass. The
+  actual neutral oracle still needs Claude's explicit parent arrays and the D=80 E1; the acoustic
+  parity solve is priced and gated.
+- Live: 12C f9e06 running (21 rows at 01:00); R1 `_r1b`, R6, 10C 28L, c9c87 next. Actual coverage
+  after the running segment ≈6.3 h, not 24 h.
+
 ## 2026-12-15 08:00 ET (Lane A 6 h check-in) - external SPK-10C died; stale lock; Lane A queue empty
 
 - **External `spk_c_queue3` died mid-SPK-10C at ~04:23:** run

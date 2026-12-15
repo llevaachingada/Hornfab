@@ -2,6 +2,8 @@
 
 2026-12-15 (08:00 ET) — **Rev 6.2 Lane A check-in:** the other lane's `spk_c_queue3` **died mid-SPK-10C** at ~04:23 (78 rows, run still `running`, lock names dead pid 14496); GPU idle at 3 %, 612 MiB. No B `g_k` widening and no `spk12l` decision have arrived, so Lane A's queue is empty and the **24 h §7.1 test is not met**. Our GPU use 0 h in the window; external ~2.9 h; ~3.7 h idle. Stale lock left in place (next `gpu_lock` takes it over; not deleted, nothing killed). A.9 unchanged (g4 STOP, e_v2_compact REFUSED). [check-in 08:00](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-15_0800.md).
 
+2026-12-15 (01:10 ET) — One-inch: the smallest installed comparison is prepared as the single-design `oneinch_2e92_10in28L` (2e92 on 10in_28L, 10PR320, 25.4 mm/2°, speaker_v1); preflight/size pass, proposed pending Claude. HF16K: 560560 is a grid-rows/config route; the three band-B refusals are same-EPW larger-mesh resource pricing, no limit lowered. R4 synthetic D=0 quarter→half geometry/identity test passes; actual oracle needs Claude's arrays and D=80 E1. The live chain remains 12C f9e06 → R1 `_r1b` → R6 → 10C 28L → c9c87; the running f9e06 is not interrupted. Actual coverage after it is ≈6.3 h, not 24 h.
+
 2026-12-15 (01:00 ET) — **Installed integration and the 24 h continuation:** Queue 2 finished with
 watchdog exit 75 on both arms (12H best `9b473a72c747` 3.011474; 12L best `253d388a8d78` 2.937924,
 L_spk 2.465443, H84.17/2.85 V54.49/2.81; both v2 legacy, not pooled with v3). The live C night

@@ -170,6 +170,28 @@ def test_quarter_and_half_digests_do_not_collide_on_the_same_points():
         half_spec["rows"]["implementation_sha256"]
 
 
+def test_d0_half_from_quarter_preserves_the_quarter_surface():
+    """The neutral D = 0 half must reproduce the parent quarter surface, not a new shape."""
+    q = _frustum_quarter()
+    h = _half_from_quarter(q)
+    q_spec = RB.spec_from_record(_record(q), wall_thickness_mm=WALL_MM,
+                                 source_auto_angle_deg=ANGLE_DEG)
+    h_spec = RB.spec_from_record(_record(h), wall_thickness_mm=WALL_MM,
+                                 source_auto_angle_deg=ANGLE_DEG, row_span="half")
+    q_grid = RB.resolve_grid({"rows": q_spec["rows"], "wall_thickness_mm": WALL_MM}, {})
+    h_grid = RB.resolve_grid({"rows": h_spec["rows"], "wall_thickness_mm": WALL_MM}, {})
+    mid = q.shape[0] - 1
+    assert np.allclose(h_grid["inner_points"][mid:], q_grid["inner_points"])
+    assert np.allclose(h_grid["outer_points"][mid:], q_grid["outer_points"])
+    mirror = q_grid["inner_points"][1:] * np.array([1.0, -1.0, 1.0])
+    assert np.allclose(h_grid["inner_points"][:mid][::-1], mirror)
+    assert h_grid["meta"]["quarter"] is False
+    assert h_grid["meta"]["row_span"] == "half"
+    assert h_grid["meta"]["quadrants"] == "14"
+    assert q_grid["meta"]["quarter"] is True
+    assert RB.points_digest(h, row_span="half") != RB.points_digest(q)
+
+
 def test_unknown_row_span_is_refused():
     half = _half_from_quarter(_frustum_quarter())
     rec = _record(half)

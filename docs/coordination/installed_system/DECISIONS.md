@@ -433,3 +433,24 @@ R1/R6/10C; its 16 kHz values are essentially the running f9e06's, with no HF adv
 caps at the same EPW 6, priced as same-EPW larger meshes; no numerical limit is weakened and no
 refusal is recorded as an acoustic failure. Evidence: `HF_R7_APERTURE_2026-12-15.md`.
 
+---
+
+## D-ENG-22 - One-inch 2e92 config proposed; HF16K price and R4 D=0 synthetic parity
+
+**Date:** 2026-12-15 - **State:** PROPOSED / CPU VERIFIED - **Owner:** Engineering / Claude
+
+The smallest supported installed one-inch comparison is prepared as a **single-design**
+`speaker_v1` config: `examples/typologies/campaign_rev6_2026-12-12/oneinch_2e92_10in28L.yaml`, the
+stored `2e92fec2ee09` Crowe-X osse_rollback body on the `10in_28L` box (10PR320, 29.74 L, 10.5 mm
+land), exact 25.4 mm / 2° source from `home_hf12k7_exit_r12p7_a2`. Preflight (`seed_baseline`, run
+route) and size policy pass; it is **not queued** until Claude confirms the box/driver/crossover.
+When confirmed it is one installed solve, not a search.
+
+HF16K integrity is priced in `HF16K_INTEGRITY_2026-12-15.md`: `560560538705` is a
+`rosse_rect`/grid-rows config route (not a solver limit), and the three band-B DOF refusals
+(`7f8f6b`, `633fd6`, `1a98df`) are same-EPW 6 larger-mesh resource decisions (~1.2–1.6× the normal
+band B, ~10 min for three). No numerical limit is lowered; refusals stay unknown. R4 added the
+synthetic D = 0 quarter-to-half geometry/identity test (38 half/record tests pass); the actual
+neutral oracle still needs Claude's explicit parent arrays and the D=80 E1 construction, and the
+acoustic parity solve remains gated and priced.
+

@@ -1,5 +1,13 @@
 # ISSUES
 
+## 2026-12-15 01:10 ET (Engineering) - one-inch proposed, HF16K priced, R4 D=0 synthetic
+
+- READY/PROPOSED: `oneinch_2e92_10in28L` single-design speaker_v1 on 10in_28L; preflight/size pass;
+  one solve, pending Claude's exact box/driver/crossover confirmation.
+- PRICED/NOT LAUNCHED: HF16K 560560 grid-rows/config route and the three same-EPW larger-mesh
+  band-B refusals; no limit lowered.
+- CPU: R4 synthetic D=0 quarter->half geometry/identity test passes (38 record tests); actual
+  neutral oracle needs Claude arrays and D=80 E1.
 ## 2026-12-15 01:05 ET (Engineering) - R7/one-inch and HF16K integrity
 
 - VERIFIED: R7 native 16 kHz (f9e06 42.6/41.8, c9c87 42.6/41.6, b8675 43.0/41.8) and the 2e92
