@@ -1,8 +1,41 @@
 # Components lane status
 
-- **Last updated:** 2026-12-14 22:30 -05:00
+- **Last updated:** 2026-12-15 (measurement-evidence pass; component package unchanged)
 - **Committed:** `1e79ffcc` on `task/rev55-sci-2026-12-11`, pushed to origin (Components paths + docs only; no shared-code hunk, no evidence from another lane).
-- **Current state:** READY_FOR_INTEGRATION
+- **Current state:** READY_FOR_INTEGRATION (component package, unchanged)
+- **Measurement lane (2026-12-15):** EVIDENCE_READY — research-only acquisition and digitization;
+  no production file, catalog, GPU or Git change.
+
+## Measurement evidence pass 2026-12-15
+
+Root: `docs/research/compression_driver_measurements_2026-12-14/` (untracked research tree).
+
+Delivered:
+
+- `data/ACQUISITION_LEDGER.csv` — 155 acquisition attempts (153 stored) with URL, HTTP status,
+  SHA-256, category and a "private reference copy only" licence note.
+- `MEASUREMENT_CONDITIONS.md` — horn, level, distance, calibration and comparability for every
+  source; the four acoustic loads (PWT, WGP14-25, 90x60, 60x50) are kept separate.
+- `DIGITIZATION_METHOD.md` + per-source ledgers — method, axis calibration and validation. Voice
+  Coil impedance reproduces the printed extrema (6.99 vs 7.06 Ω at 4.73 kHz; 8.16–8.23 vs 8.36 Ω
+  at 8.7 kHz). The PRV axis ladders were confirmed by an independent vision pass.
+- `CROSSOVER_FEASIBILITY_MATRIX.md` — 800/900/1000/1200/1500/1600 Hz verdicts from published
+  minimum crossovers; lowest-rated here are Faital HF1440 (700 Hz), BMS 4550 (800 Hz) and 18 Sound
+  ND1460A (800 Hz); RCF CD350 stays UNKNOWN.
+- `SOURCE_MODEL_COMPARISON.md` — same-driver PWT vs horn adds ~+5.7 dB for both Celestion drivers;
+  Voice Coil 5530ND is 3.5 dB below the maker's 90x75 claim on a 60x50 horn. No universal scalar.
+- `MECHANICAL_INPUTS.md` — Faital woofer bolt circles/cutouts/depths/NET volumes verified from the
+  product pages; B&C 8MBX51 gaps resolved from the primary page.
+
+Digitized CSVs in `data/digitized/`: Voice Coil DH450-8 and 5530ND SPL + loaded/free impedance;
+FaitalPRO HF108, HF1440, HF146 SPL + impedance; Celestion CDX1-1720 and 1425 PWT/horn SPL +
+impedance; PRV D290Py-B SPL + impedance; RCF CD350 SPL (impedance withheld — the trace maps to
+2.4–27 Ω against the printed 6.5 Ω minimum).
+
+Not done: RCF CD350 acoustic PDF, BMS and 18 Sound datasheet plots are acquired and hashed but not
+digitized; no phase was reconstructed; no T/S fit; no price re-verification. Request with details:
+`REQUESTS/components_2026-12-15_measurement_evidence.md`.
+
 - **Assignment:** Temporary HornFab component-library and compact enclosure implementation lead
   (component catalog records, component-specific research evidence, isolated component adapters,
   compact enclosure CPU comparison helpers, dedicated tests). Supports compact affordable active

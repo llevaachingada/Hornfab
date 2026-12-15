@@ -1,0 +1,80 @@
+[
+  {
+    "dataset": "bcdh450_voicecoil_onaxis_fr",
+    "file": "bcdh450_voicecoil_onaxis_fr.csv",
+    "source_image": "sources\\cache\\audioxpress_bcdh450\\20241111070131_Figure4-BCSpeakers-DH450-8-driver.jpg",
+    "source_sha256": "03e25ce5feb0af39b828d7aee11bd89065a1404a47209740817505aee16729e0",
+    "x_cal": "log10f=2.590712+0.001538*px",
+    "y_cal": "dB=121.841680+-0.096931*px",
+    "points": 17,
+    "min_db": 81.66,
+    "min_at_hz": 500.0,
+    "max_db": 110.4,
+    "max_at_hz": 3251.7
+  },
+  {
+    "dataset": "bms5530nd_voicecoil_onaxis_fr",
+    "file": "bms5530nd_voicecoil_onaxis_fr.csv",
+    "source_image": "sources\\cache\\audioxpress_bms5530nd\\20200225174148_Figure2-BMS-5530.png",
+    "source_sha256": "3b777f60b45940958b5d018f723874bc691711950dfd10fcf4f2f30c62016f8c",
+    "x_cal": "log10f=2.572242+0.001824*px",
+    "y_cal": "dB=121.744750+-0.096931*px",
+    "points": 20,
+    "min_db": 84.09,
+    "min_at_hz": 500.0,
+    "max_db": 112.36,
+    "max_at_hz": 3484.7
+  },
+  {
+    "dataset": "bcdh450_voicecoil_impedance_loaded_or_solid",
+    "file": "bcdh450_voicecoil_impedance_loaded_or_solid.csv",
+    "source_image": "sources\\cache\\audioxpress_bcdh450\\20241111070110_Figure3-BCSpeakers-DH450-8-driver.jpg",
+    "source_sha256": "eb8db99df6d9b3c3b53c4c944615beda0c8d67388afd24b6031d2e2ae2146d32",
+    "x_cal": "log10f=0.767180+0.003326*px",
+    "y_cal": "log10ohm=2.680685+-0.003849*px",
+    "points": 44,
+    "min_ohm": 5.082,
+    "min_at_hz": 10.0,
+    "max_ohm": 27.003,
+    "max_at_hz": 844.7
+  },
+  {
+    "dataset": "bcdh450_voicecoil_impedance_free_or_blue",
+    "file": "bcdh450_voicecoil_impedance_free_or_blue.csv",
+    "source_image": "sources\\cache\\audioxpress_bcdh450\\20241111070110_Figure3-BCSpeakers-DH450-8-driver.jpg",
+    "source_sha256": "eb8db99df6d9b3c3b53c4c944615beda0c8d67388afd24b6031d2e2ae2146d32",
+    "x_cal": "log10f=0.767180+0.003326*px",
+    "y_cal": "log10ohm=2.680685+-0.003849*px",
+    "points": 44,
+    "min_ohm": 5.037,
+    "min_at_hz": 10.0,
+    "max_ohm": 71.565,
+    "max_at_hz": 1024.4
+  },
+  {
+    "dataset": "bms5530nd_voicecoil_impedance_loaded_or_solid",
+    "file": "bms5530nd_voicecoil_impedance_loaded_or_solid.csv",
+    "source_image": "sources\\cache\\audioxpress_bms5530nd\\20200225174147_Figure1-BMS-5530.png",
+    "source_sha256": "2cdf9e32e70d35dff031b43a2f22498668f66d206818c20a9ec50ae32ba4da3e",
+    "x_cal": "log10f=0.805643+0.003037*px",
+    "y_cal": "log10ohm=2.264829+-0.003329*px",
+    "points": 41,
+    "min_ohm": 5.624,
+    "min_at_hz": 10.0,
+    "max_ohm": 13.738,
+    "max_at_hz": 1398.5
+  },
+  {
+    "dataset": "bms5530nd_voicecoil_impedance_free_or_blue",
+    "file": "bms5530nd_voicecoil_impedance_free_or_blue.csv",
+    "source_image": "sources\\cache\\audioxpress_bms5530nd\\20200225174147_Figure1-BMS-5530.png",
+    "source_sha256": "2cdf9e32e70d35dff031b43a2f22498668f66d206818c20a9ec50ae32ba4da3e",
+    "x_cal": "log10f=0.805643+0.003037*px",
+    "y_cal": "log10ohm=2.264829+-0.003329*px",
+    "points": 41,
+    "min_ohm": 5.711,
+    "min_at_hz": 10.0,
+    "max_ohm": 25.944,
+    "max_at_hz": 1156.5
+  }
+]

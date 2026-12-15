@@ -1,0 +1,21 @@
+dataset,model,quantity,unit,frequency_hz,value,uncertainty,evidence_class,fixture
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,498.335,7.493,0.625,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,604.196,7.903,0.637,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,732.545,8.109,0.643,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,888.159,8.416,0.652,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,1076.83,8.93,0.668,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,1305.581,9.238,0.677,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,1582.925,9.653,0.69,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,1919.185,9.751,0.693,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,2326.876,9.648,0.689,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,2821.174,9.34,0.68,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,3420.474,8.886,0.667,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,4147.084,8.416,0.652,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,5028.047,8.109,0.643,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,6096.153,7.903,0.637,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,7391.156,7.903,0.637,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,8961.256,7.903,0.637,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,10864.891,8.109,0.643,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,13172.915,8.109,0.643,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,15971.231,8.416,0.652,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm
+celestion_cdx1_1425_pwt_z,CDX1-1425,impedance_ohm_magnitude,ohm,19363.993,8.416,0.652,digitized_plot,Celestion published PWT chart; right axis 0-70 ohm

@@ -1,0 +1,16 @@
+[
+  {
+    "dataset": "rcf_cd350_spl",
+    "source_pdf": "sources\\cache\\rcf_cd350\\cd350_profile_251526.pdf",
+    "source_pdf_sha256": "edf93e3f80fe29c80bcdb580ea2a40caf4330bf11dae43875a3387af19f7968a",
+    "rendered_png_sha256": "747096a6f3886f8d9db4c4a238afd730f85419fc21693a7734509b61cd2d96fe",
+    "x_cal": "log10f=0.955996+0.001747*px",
+    "y_cal": "value=188.200149+-0.059746*px",
+    "points": 21,
+    "value_range": [
+      81.524,
+      110.261
+    ],
+    "withheld": "impedance trace: maps to 2.4..27 ohm vs printed 6.5 ohm minimum; unresolved"
+  }
+]

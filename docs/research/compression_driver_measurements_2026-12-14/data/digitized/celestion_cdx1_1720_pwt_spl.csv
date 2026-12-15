@@ -1,0 +1,26 @@
+dataset,model,quantity,unit,frequency_hz,value,uncertainty,evidence_class,fixture
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,201.622,97.317,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,243.86,99.015,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,294.947,100.806,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,356.735,102.449,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,431.468,104.091,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,521.856,104.852,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,631.179,105.117,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,763.405,104.707,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,923.331,104.091,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,1116.76,103.886,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,1350.71,104.296,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,1633.671,104.296,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,1975.909,104.296,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,2389.842,104.501,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,2890.49,102.714,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,3496.02,102.859,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,4228.401,101.285,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,5114.21,100.806,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,6185.586,99.575,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,7481.406,98.899,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,9048.687,95.76,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,10944.298,91.979,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,13237.02,92.407,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,16010.046,91.932,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1720_pwt_spl,CDX1-1720,SPL_dB,dB,19363.993,85.0,0.8,digitized_plot,Celestion published PWT chart; see MEASUREMENT_CONDITIONS.md

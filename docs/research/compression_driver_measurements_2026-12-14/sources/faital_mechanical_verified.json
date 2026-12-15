@@ -1,0 +1,47 @@
+{
+  "8PR155": {
+    "Bolt Circle Diameter": "Bolt Circle Diameter 210 mm (8.27 in) Baffle Cutout Diameter 183 mm (7",
+    "Baffle Cutout Diameter": "Baffle Cutout Diameter 183 mm (7.20 in) Depth 98.5 mm (3.88 in) Flange",
+    "Depth": "Depth 98.5 mm (3.88 in) Flange and Gasket Thickness 10.8 mm (0.43 in)",
+    "NET Air Volume filled by Loudspeaker": "NET Air Volume filled by Loudspeaker 1.06 dm^3 (0.037 ft^3) Spider Pro",
+    "Overall Diameter": "Overall Diameter 223.7/207.9 mm (8.81/8.18 in) Bolt Circle Diameter 21",
+    "Xdamage": "Xdamage (5) 10.65 mm Mms 24.5 g Bl 13.4 N/A Le 0.41 mH Mmd 20.9 g Cms",
+    "Xmax": "Xmax (4) 3.57 mm Xdamage (5) 10.65 mm Mms 24.5 g Bl 13.4 N/A Le 0.41 m"
+  },
+  "10PR300": {
+    "Bolt Circle Diameter": "Bolt Circle Diameter 246 mm (9.69 in) Baffle Cutout Diameter 232 mm (9",
+    "Baffle Cutout Diameter": "Baffle Cutout Diameter 232 mm (9.13 in) Depth 115.3 mm (4.54 in) Flang",
+    "Depth": "Depth 115.3 mm (4.54 in) Flange and Gasket Thickness 12.2 mm (0.48 in)",
+    "NET Air Volume filled by Loudspeaker": "NET Air Volume filled by Loudspeaker 1.3 dm^3 (0.046 ft^3) Spider Prof",
+    "Overall Diameter": "Overall Diameter 261 mm (10.28 in) Bolt Circle Diameter 246 mm (9.69 i",
+    "Xdamage": "Xdamage (5) 14 mm Mms 28.2 g Bl 14.1 N/A Le 0.6 mH Mmd 20.0 g Cms 0.25",
+    "Xmax": "Xmax (4) 4.92 mm Xdamage (5) 14 mm Mms 28.2 g Bl 14.1 N/A Le 0.6 mH Mm"
+  },
+  "10PR320": {
+    "Bolt Circle Diameter": "Bolt Circle Diameter 246 mm (9.69 in) Baffle Cutout Diameter 230 mm (9",
+    "Baffle Cutout Diameter": "Baffle Cutout Diameter 230 mm (9.06 in) Depth 110 mm (4.33 in) Flange",
+    "Depth": "Depth 110 mm (4.33 in) Flange and Gasket Thickness 12 mm (0.47 in) Net",
+    "NET Air Volume filled by Loudspeaker": "NET Air Volume filled by Loudspeaker 1.3 dm^3 (0.046 ft^3) Spider Prof",
+    "Overall Diameter": "Overall Diameter 261 mm (10.28 in) Bolt Circle Diameter 246 mm (9.69 i",
+    "Xdamage": "Xdamage (5) 17 mm Mms 35.0 g Bl 13.5 N/A Le 0.57 mH Mmd 27.7 g Cms 0.3",
+    "Xmax": "Xmax (4) 7.37 mm Xdamage (5) 17 mm Mms 35.0 g Bl 13.5 N/A Le 0.57 mH M"
+  },
+  "12PR300": {
+    "Bolt Circle Diameter": "Bolt Circle Diameter 298.5 mm (11.75 in) Baffle Cutout Diameter 283 mm",
+    "Baffle Cutout Diameter": "Baffle Cutout Diameter 283 mm (11.14 in) Depth 140.6 mm (5.54 in) Flan",
+    "Depth": "Depth 140.6 mm (5.54 in) Flange and Gasket Thickness 12.1 mm (0.48 in)",
+    "NET Air Volume filled by Loudspeaker": "NET Air Volume filled by Loudspeaker 1.9 dm^3 (0.067 ft^3) Spider Prof",
+    "Overall Diameter": "Overall Diameter 315.2 mm (12.4 in) Bolt Circle Diameter 298.5 mm (11.",
+    "Xdamage": "Xdamage (5) 14 mm Mms 43.4 g Bl 14.1 N/A Le 0.42 mH Mmd 29.5 g Cms 0.2",
+    "Xmax": "Xmax (4) 4.92 mm Xdamage (5) 14 mm Mms 43.4 g Bl 14.1 N/A Le 0.42 mH M"
+  },
+  "12PR320": {
+    "Bolt Circle Diameter": "Bolt Circle Diameter 298.5 mm (11.75 in) Baffle Cutout Diameter 282 mm",
+    "Baffle Cutout Diameter": "Baffle Cutout Diameter 282 mm (11.10 in) Depth 135 mm (5.31 in) Flange",
+    "Depth": "Depth 135 mm (5.31 in) Flange and Gasket Thickness 12 mm (0.47 in) Net",
+    "NET Air Volume filled by Loudspeaker": "NET Air Volume filled by Loudspeaker 1.9 dm^3 (0.067 ft^3) Spider Prof",
+    "Overall Diameter": "Overall Diameter 316 mm (12.44 in) Bolt Circle Diameter 298.5 mm (11.7",
+    "Xdamage": "Xdamage (5) 17 mm Mms 51.4 g Bl 13.5 N/A Le 0.67 mH Mmd 37.3 g Cms 0.2",
+    "Xmax": "Xmax (4) 7.37 mm Xdamage (5) 17 mm Mms 51.4 g Bl 13.5 N/A Le 0.67 mH M"
+  }
+}

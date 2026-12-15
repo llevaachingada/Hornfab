@@ -1,5 +1,26 @@
 # CONTINUITY
 
+## 2026-12-15 08:15 ET (Components measurement lane) - driver measurement evidence committed; 800-1600 Hz matrix
+
+- Research package committed under `docs/research/compression_driver_measurements_2026-12-14/`:
+  docs, scripts, digitized CSVs and acquisition manifests. Third-party binaries and fetched HTML
+  (`sources/cache/`, `sources/pages/`) stay outside version control; every URL and SHA-256 is in
+  `data/ACQUISITION_LEDGER.csv`. CPU/public research only: no GPU, no production code, no catalog
+  edit, no solve.
+- Digitized and validated: Voice Coil DH450-8 and 5530ND SPL + loaded/free impedance (6.99 vs
+  7.06 ohm at 4.73 kHz; 8.16-8.23 vs 8.36 ohm at 8.7 kHz); Faital HF108/HF1440/HF146; Celestion
+  CDX1-1720/1425 PWT+horn; PRV D290Py-B; RCF CD350 SPL.
+- Matrix: 700/800 Hz group Faital HF1440 (700), BMS 4550 (800), 18 Sound ND1460A (800 @12 dB/oct,
+  XT1464); 1 kHz group BMS 5530ND, BMS 4552ND, PRV D290Py-B, B&C DH450-8; Celestion CDX1-1425
+  excluded (2.5 kHz); RCF CD350 minimum crossover still UNKNOWN.
+- RCF CD350 impedance withheld: the trace maps to 2.4-27 ohm against the printed 6.5 ohm minimum;
+  scale/identity unresolved, so no impedance CSV is emitted. 18 Sound conditions corrected
+  (ND1460A on XT1464, HD1050 on XT1086, both 1 W on rated impedance at 1 m on axis).
+- Component package unchanged, READY_FOR_INTEGRATION. Request:
+  `REQUESTS/components_2026-12-15_measurement_evidence.md`; open catalog gap on the frozen
+  `examples/drivers/bc_8mbx51.yaml` (page prints 60-4000 Hz; cutout 187, depth 93, bolt 210,
+  air volume 1.1 dm3, Xvar 8 missing).
+
 ## 2026-12-15 01:10 ET (Engineering) - one-inch config prepared; HF16K price; R4 D=0 synthetic
 
 - One-inch: `oneinch_2e92_10in28L` is a single-design speaker_v1 config for the stored 2e92

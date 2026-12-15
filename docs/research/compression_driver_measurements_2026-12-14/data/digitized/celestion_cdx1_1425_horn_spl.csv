@@ -1,0 +1,21 @@
+dataset,model,quantity,unit,frequency_hz,value,uncertainty,evidence_class,fixture
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,498.335,78.534,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,604.196,84.098,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,732.545,93.389,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,888.159,102.303,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,1076.83,101.973,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,1305.581,102.654,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,1582.925,103.27,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,1919.185,104.285,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,2326.876,105.117,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,2821.174,104.501,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,3420.474,104.501,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,4147.084,106.068,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,5028.047,105.938,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,6096.153,106.144,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,7391.156,104.685,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,8961.256,104.847,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,10864.891,102.956,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,13172.915,103.41,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,15971.231,102.006,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md
+celestion_cdx1_1425_horn_spl,CDX1-1425,SPL_dB,dB,19363.993,102.449,0.8,digitized_plot,Celestion published horn (model not printed) chart; see MEASUREMENT_CONDITIONS.md

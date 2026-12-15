@@ -1,0 +1,26 @@
+dataset,model,quantity,unit,frequency_hz,value,uncertainty,evidence_class,fixture
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,200.549,75.105,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,242.908,82.302,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,294.214,87.676,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,356.356,87.2,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,431.623,96.06,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,522.788,101.129,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,633.208,106.385,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,766.95,109.113,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,928.941,109.019,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,1125.146,109.301,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,1362.792,111.606,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,1650.633,112.206,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,1999.27,113.064,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,2421.544,113.252,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,2933.008,112.747,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,3552.5,110.477,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,4302.838,108.031,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,5211.658,107.796,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,6312.433,105.726,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,7645.707,103.951,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,9260.587,102.645,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,11216.553,99.8,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,13585.646,97.824,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,16455.124,98.353,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf1440_spl,HF1440,SPL_dB,dB,19930.677,96.037,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed

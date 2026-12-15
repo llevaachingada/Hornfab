@@ -2,6 +2,8 @@
 
 [Installed system readiness, phase audit, placement, validation gates and implementation assignments](plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md) (2026-12-14) — Proposed execution amendment and CPU evidence. No campaign change.
 
+[Compression-driver measurement evidence (2026-12-15)](research/compression_driver_measurements_2026-12-14/README.md) - **RESEARCH EVIDENCE / L1 ONLY**: 155 acquisition attempts (153 stored), digitized Voice Coil DH450-8/5530ND, Faital HF108/HF1440/HF146, Celestion CDX1-1720/1425, PRV D290Py-B and RCF CD350 SPL; same-driver PWT-vs-horn +5.7 dB; 800-1600 Hz crossover matrix; no phase reconstructed, RCF impedance withheld, no production change.
+
 [BO arm runner handoff (2026-12-13)](handoffs/BO_RUNNER_HANDOFF_2026-12-13.md) - **IMPLEMENTATION ENTRY POINT / NOT IMPLEMENTED**: the missing consumer of `rev6_bo_follow.py` journal proposals; owner approved building it now. Background, contract R1-R12, code map, four arms, open decisions, acceptance tests.
 
 [Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.

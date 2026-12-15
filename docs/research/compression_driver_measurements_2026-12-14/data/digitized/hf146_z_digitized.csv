@@ -1,0 +1,26 @@
+dataset,model,quantity,unit,frequency_hz,value,uncertainty,evidence_class,fixture
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,200.054,13.818,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,242.357,15.173,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,293.606,17.712,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,355.692,23.406,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,430.906,42.193,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,522.026,98.098,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,632.413,31.004,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,766.143,18.898,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,928.152,17.12,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,1124.419,20.57,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,1362.189,26.856,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,1650.238,19.593,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,1999.197,16.527,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,2421.948,19.085,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,2934.093,15.681,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,3554.537,14.58,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,4306.18,15.003,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,5216.765,15.681,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,6319.903,15.257,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,7656.31,15.596,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,9275.315,16.287,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,11236.674,17.628,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,13612.782,16.259,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,16491.343,16.189,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_impedance,HF146,impedance_ohm_magnitude,ohm,19978.604,16.697,0.923,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed

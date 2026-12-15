@@ -1,5 +1,19 @@
 # ISSUES
 
+## 2026-12-15 08:15 ET (Components measurement lane) - evidence committed; RCF impedance and 8MBX51 catalog gap open
+
+- DELIVERED: `docs/research/compression_driver_measurements_2026-12-14/` - 155 acquisition
+  attempts (153 stored), digitized Voice Coil DH450-8/5530ND, Faital HF108/HF1440/HF146,
+  Celestion CDX1-1720/1425, PRV D290Py-B, RCF CD350 SPL; crossover matrix and source-model
+  comparison. No GPU, production or catalog change.
+- OPEN: RCF CD350 minimum crossover is not published; its digitized impedance trace conflicts with
+  the printed 6.5 ohm minimum and is withheld.
+- OPEN (catalog, frozen): `examples/drivers/bc_8mbx51.yaml` note claims no frequency range; the
+  primary page prints 60-4000 Hz, and cutout 187 mm, depth 93 mm, bolt circle 210 mm, air volume
+  1.1 dm3, Xvar 8 mm are missing. Owner/Engineering only.
+- OPEN: BMS datasheet plots, 18 Sound chart panels and the Voice Coil distortion panels are
+  acquired but not digitized.
+
 ## 2026-12-15 01:10 ET (Engineering) - one-inch proposed, HF16K priced, R4 D=0 synthetic
 
 - READY/PROPOSED: `oneinch_2e92_10in28L` single-design speaker_v1 on 10in_28L; preflight/size pass;

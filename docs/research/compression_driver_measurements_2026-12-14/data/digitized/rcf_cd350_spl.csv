@@ -1,0 +1,22 @@
+dataset,model,quantity,unit,frequency_hz,value,uncertainty,evidence_class,fixture
+rcf_cd350_spl,CD350,SPL_dB,dB,429.27,81.524,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,518.691,87.594,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,626.738,95.612,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,757.292,103.583,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,915.042,107.4,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,1105.652,109.083,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,1335.967,110.261,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,1614.26,110.202,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,1950.522,109.634,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,2356.83,108.173,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,2847.776,107.588,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,3440.989,107.317,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,4157.773,105.302,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,5023.869,105.123,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,6070.379,105.08,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,7334.884,104.675,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,8862.796,103.247,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,10708.983,102.329,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,12939.745,100.367,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,15635.191,98.206,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed
+rcf_cd350_spl,CD350,SPL_dB,dB,18892.12,87.498,0.5,digitized_plot,RCF acoustic-measurement page; SPL 1 W/1 m axis; load/horn not printed

@@ -1,0 +1,65 @@
+                                                      HF108
+                                                  1” - 60W - 109 dB - 8Ω
+
+
+
+
+               Frequency response 0 degree
+120
+ dB
+110
+
+100
+
+ 90
+
+ 80
+
+ 70
+
+ 60
+
+ 50
+
+ 40
+
+ 30
+
+ 20
+   200   Hz   500          1K          2K    5K         10K           20K
+
+
+
+               Impedance
+150
+
+Ohm
+
+125
+
+
+
+100
+
+
+
+ 75
+
+
+
+ 50
+
+
+
+ 25
+
+
+
+  0
+   200   Hz   500          1K          2K    5K         10K           20K
+
+
+
+
+                                                        www.faitalpro.com
+
