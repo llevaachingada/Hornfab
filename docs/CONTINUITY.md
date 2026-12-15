@@ -22,6 +22,7 @@
   no promotion) and D-ENG-02 (exploratory NET bands, acoustic-only 80 Hz handoff, LF estimates kept
   in their own evidence class) are respected. `bassbox` subwoofer defaults were audited and not
   reused.
+- **Commit:** `1e79ffcc` on `task/rev55-sci-2026-12-11` (components, docs, extension data and evidence only; no shared-code hunk). Pushed to origin; the working tree keeps the other lanes' uncommitted slices untouched.
 - **Open, for the owning lanes.** Manufacturer drawings/measurements for exit-angle convention,
   phase-plug construction, terminal position, CD diaphragm area, woofer Xmech and cone
   depth/surround; most US prices; PRV 10W650A one-sided vs two-sided air-load convention (recorded,

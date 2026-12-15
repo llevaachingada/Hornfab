@@ -7,6 +7,7 @@
   tables for the acoustics lane. Evidence `docs/evidence/component_library_2026-12-14/`; receipts
   53 passed (`tests/components`) and 149 passed (catalog-adjacent). No shared code, GPU, queue or
   contract change.
+- CLOSED (Components, pushed): `1e79ffcc` carries the additive component library, six extension records, compact trade study and evidence; 53+149 tests green at commit time.
 - OPEN (owner/measurement): no manufacturer publishes a half/full exit-angle convention, phase-plug
   construction, terminal position/clearance or diaphragm area for the catalogued compression
   drivers; no woofer record publishes Xmech, cone depth or surround height. Installed-tier
