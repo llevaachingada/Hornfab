@@ -1,5 +1,27 @@
 # CONTINUITY
 
+## 2026-12-14 19:30 ET (Lane A 6 h check-in) - S3 PASS; Queue 2 LIVE from rev6d
+
+- **S3 v1d PASS** (13:35-14:01, 0.44 h): main 31 evaluations, 28 solved, 3 angle-gate refusals,
+  seed J 3.24901/best 3.08412; the fresh replay reproduced **11/11 first-run designs as
+  `speaker_cache: "hit"` with identical solve seconds**; `SMOKE CHECK: PASS`, checker exit 0. The
+  failed first-attempt main run is preserved at `runs/smoke_speaker_v1d_failed_20261214T123520Z`.
+- **B sign-off satisfied:** `science/S1_S2_S3_REVIEW.md` has S1/S2/S3 = PASS with the replay as the
+  only cost proof; v1d now supplies it.
+- **Queue 2 launched** 19:33 from the new frozen runtime `hornlab-runtime-rev6d` (git worktree at
+  HEAD `3afa8707`; `.venv`/`runs`/`system_runs`/`cache`/`dataset` junctions to main; import proof
+  resolves to rev6d; night dry-run exit 0). First job `spk12h_7b8c_s1` took the shared lock at
+  19:33:10; `spk12l_0523_s1` follows, 60 valid each, 12in box, `speaker_v1`.
+  - `rev6c` was not used: it predates the S3 fixes and its `rev6_installed.py` is corrupted; the
+    Queue 2 YAML itself calls for a current-HEAD copy.
+- **Accounting:** this window had 0.44 h of our GPU work and 5.56 h idle (the pass finished at
+  14:01; Queue 2 launched at 19:33). No external night in the window.
+- **Gates:** A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED). The 24 h section 7.1 test is
+  now met by the live 72 h Queue 2 block.
+- **Next:** checkpoint each 60-candidate segment; continue only if it beats the new-geometry
+  speakers; splice SPK-12C/10C and the G4 wall parent below the marked line; verify
+  `933f443cba78` and `v4_wrap220` at verify tier.
+
 ## 2026-12-14 17:20 ET (repository integration pass) - dirty tree reconciled; 14 commits; pose/fitness lane left uncommitted
 
 - **Starting state:** 469 dirty paths (60 tracked-modified + 409 untracked, expanded), branch
