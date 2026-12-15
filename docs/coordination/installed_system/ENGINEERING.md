@@ -5,7 +5,7 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 `REQUESTS/`; this file and `DECISIONS.md` are the durable engineering record.
 
 **State: ACTIVE — sole engineering, integration, Git and campaign orchestrator (owner confirmation 2026-12-14 21:5x ET)**
-**Last updated:** 2026-12-14 22:55 ET
+**Last updated:** 2026-12-15 01:00 ET
 
 ## 1. Live state
 
@@ -25,6 +25,28 @@ and `docs/evidence/crowex_1in_system_2026-12-14/`; Components has committed and 
 compression-driver measurement research. The previous engineering orchestrator resumed briefly,
 committed the components handoff (`1e79ffcc`, `3dd0879e`) and stopped permanently. I am the sole
 engineering owner from that point.
+
+### 1.1 2026-12-15 01:00 queue state (running/waiting/ready/blocked/proposed)
+
+| State | Work | Hours |
+|---|---|---:|
+| **Running** | SPK-12C f9e06, rev6i v3, 12in box; first eval speaker 3.073538 / L_spk 2.602151 | ~2.5 remaining |
+| **Waiting** | R1 `_r1b` e9bb, restored identity, rev6j | 0.15 |
+| **Waiting** | R6 dd78 full model on `10in_28L` (29.74 L, 10.5 mm), rev6k | 0.15 |
+| **Waiting** | SPK-10C f9e06 on `10in_28L` (60 valid), rev6k | ~3 |
+| **Waiting** | SPK-12C c9c87 (conditional filler), rev6i | ~3 |
+| **Ready** | R7 three-design A+B and HF16K calibration (already executed in the C night) | done |
+| **Blocked** | one-inch 2e92 installed comparison: needs Claude's smallest supported box/config | — |
+| **Blocked** | 560560 HF band: grid-rows/config route; 7f8f6b/633fd6/1a98df band-B DOF caps | price |
+| **Blocked** | R4 D = 0 half-vs-quarter: needs Claude's explicit arrays; GPU parity gated | — |
+| **Proposed** | 253d v3 continuation on the 12in box (v2 2.937924 → v3) | ~3 |
+| **Proposed** | R6b pocketed/sloped top; 30-40 design HF16K archive enrichment | not launched |
+
+Actual executable hours after the running segment: **≈6.3 h** (R1 + R6 + 10C + c9c87); total
+including the running f9e06 ≈8.8 h. This is not 24 h: the one-inch installed comparison, the
+253d v3 and the HF archive enrichment are not ready/authorized. No duplicate or refused work is
+counted. The C night is live-reloaded; R1/R6/10C are inserted after the running f9e06 and before
+c9c87.
 
 ## 2. Inherited-work disposition (current bytes)
 

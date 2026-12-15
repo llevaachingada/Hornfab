@@ -370,3 +370,47 @@ built case and the `_r1a` bug build are preserved. The existing authorized R1 so
 from frozen `rev6j` in the live chain, in `_r1b`, after the running 12C f9e06 segment and before
 c9c87. No gate was weakened. Evidence: `R1_RECOVERY_2026-12-15.md`.
 
+---
+
+## D-ENG-18 - dd78 10-inch evidence is real; keep it separate from the 12-inch v2 cache
+
+**Date:** 2026-12-15 - **State:** CORRECTED ATTRIBUTION - **Owner:** Engineering / Claude
+
+The prior eligibility handoff incorrectly said no 10-inch installed evidence existed. The stored
+case `system_runs/campaign_home_2026-12-11_epw8/cases/dd78be3866b6__10in` is a full-model,
+51-frequency, 16,401-DOF solved case (469.4 s, fields present). The independent canonical CPU replay
+through `modes.py` + `speaker_score` returns **L_spk 2.546322475481575**, **800 Hz LR2**, and
+**SCREEN_ONLY** under the fixed rule. It is a screening verdict, not a pass or a product claim.
+It is the matched nominal control for R6. The 12-inch half-model historical `speaker_v1` cache
+(`253d388a8d78`, 2.937924) and Claude's separate supported 800/850 LR4 evidence are different
+models/boxes and are never pooled with it. Evidence: `DD78_10IN_EVIDENCE_2026-12-15.md`.
+
+---
+
+## D-ENG-19 - R6 final box: 29.74 L, 10.5 mm land, round-equivalent port, full-model control
+
+**Date:** 2026-12-15 - **State:** ACCEPTED - **Owner:** owner decision + Engineering
+
+The compact box is 300 x 470 x 320 mm external, 18 mm walls, **29.74 L net** (not 28 L; labelled),
+with the latest amendment's **driver_y 94.0 mm = 141 mm below the top = 10.5 mm frame land** and
+the **+10 mm** horn-to-woofer spacing relative to the 620 mm control. The 76 cm2 port is the
+Boundary Lab **round equivalent** (180 mm, y = -145 mm); the true 220 x 34.5 mm slot and its end
+correction are unmodeled. The R6 arm is the **full-model** dd78 control at 51 frequencies
+(g51_a7aba877); the half model is a separate software check. The historical 420 x 620 x 420 `10in`
+box and the 0.0925 m/12 mm build are preserved. Support F3 stays UNPROVEN; no product claim.
+Evidence: `R6_BOX_FINAL_2026-12-15.md`; case
+`dd78be3866b6__10in_28L_land10p5c`, identity `0665e6a8…10d2`, mesh `f666ab92…8f4`.
+
+---
+
+## D-ENG-20 - c9c87 is deferred behind R1, R6 and the 10C compact box
+
+**Date:** 2026-12-15 - **State:** SCHEDULING DECISION - **Owner:** Engineering
+
+The running 12C f9e06 is not interrupted. The 10C f9e06 on the new `10in_28L` box is inserted before
+c9c87; R1 `_r1b` and the R6 box solve run before both. The c9c87 compact 12C is a conditional filler
+after the 10C, not a priority: its 16 kHz evidence is H42.6 / V41.6, essentially the same as the
+running f9e06 (H42.6 / V41.8), while the one-inch 2e92 aperture result is the genuinely different HF
+architecture (H69.3 / V55.8 at 16 kHz). No live solve is interrupted; no speculative work replaces
+the queue.
+

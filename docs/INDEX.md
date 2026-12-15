@@ -404,6 +404,9 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [Fixed-horn system adjudication (2026-12-13)](plan/FIXED_HORN_SYSTEM_ADJUDICATION_2026-12-13.md) — CPU baseline, staged validation and release criteria. Planning only.
 
 - [HF band-audit tool integration (2026-12-14)](evidence/installed_integration_2026-12-14/HF_TOOL_INTEGRATION.md) - provenance, reviewed imports, 119+13 tests, the R7/HF16K E0 dry-run receipts and the limits.
+- [R1 recovery: identity path fix (2026-12-15)](evidence/installed_integration_2026-12-14/R1_RECOVERY_2026-12-15.md) - the rev6h REFUSED_STORAGE cause, the normalization fix, and the fresh _r1b receipt.
+- [R6 final compact 10PR320 box (2026-12-15)](evidence/installed_integration_2026-12-14/R6_BOX_FINAL_2026-12-15.md) - 29.74 L, 10.5 mm land, round-equivalent port, full-model case/identity.
+- [dd78 10-inch installed evidence (2026-12-15)](evidence/installed_integration_2026-12-14/DD78_10IN_EVIDENCE_2026-12-15.md) - the real full 51-freq case, L_spk and SCREEN_ONLY, separate from the 12-inch v2 cache.
 - [R4 half-span record route preparation (2026-12-14)](evidence/installed_integration_2026-12-14/R4_HALF_SPAN_ROUTE_PREP.md) - existing half support, the quarter-only record gap and the bounded digest-gated route.
 - [R1 posed placement qualification (2026-12-14)](evidence/installed_integration_2026-12-14/R1_QUALIFICATION.md) - exact posed build, separated-solid 10/25 mm checks, and the cone-zone surface hold.
 - [Installed-identity audit and repair (2026-12-14)](evidence/identity_audit_2026-12-14/README.md) - two independent audits, the grid-integrity and reverse legacy-v2 defects, and the fix with negative regressions.

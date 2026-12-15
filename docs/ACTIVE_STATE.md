@@ -1,5 +1,20 @@
 # ACTIVE_STATE — current pointer
 
+2026-12-15 (01:00 ET) — **Installed integration and the 24 h continuation:** Queue 2 finished with
+watchdog exit 75 on both arms (12H best `9b473a72c747` 3.011474; 12L best `253d388a8d78` 2.937924,
+L_spk 2.465443, H84.17/2.85 V54.49/2.81; both v2 legacy, not pooled with v3). The live C night
+(`spk_c_queue3_2026-12-14`) is running SPK-12C f9e06 (rev6i v3, first eval 3.073538 / L_spk 2.602151)
+and will then run **R1 `_r1b`** (identity e9bb, recovered from the rev6h path-spelling refusal),
+**R6 dd78 full model on the 10in_28L box** (29.74 L, 10.5 mm land), **SPK-10C f9e06 on 10in_28L**,
+then the conditional 12C c9c87. Actual executable coverage after the running segment is ≈6.3 h;
+it is not 24 h. R1's `REFUSED_STORAGE` cause was the pose `horn_mesh_path` spelling in the physical
+identity (canonical relative e9bb vs runtime absolute db07); `_portable_pose_path` fixes it. dd78
+has a real full-model 51-frequency 10in case (L_spk 2.546322, 800 LR2, SCREEN_ONLY); the 12in half v2
+cache is separate. R7 native 16 kHz: f9e06 H42.6/V41.8, c9c87 H42.6/V41.6, b8675 H43.0/V41.8; the
+2e92 one-inch aperture is H69.3/V55.8 at 16 kHz (throat_radius 12.7), the new HF priority. Evidence:
+`docs/evidence/installed_integration_2026-12-14/` (R1 recovery, R6 final, DD78 10in, HF tool, queue
+template). Do not touch frozen runtime bytes or `runs/.gpu.lock`; one GPU solve machine-wide.
+
 2026-12-14 (19:30 ET) — **Rev 6.2 Lane A check-in — S3 PASS, Queue 2 LIVE:** S3 v1d clean rerun exit 0 — main 31 evals, **28 solved**, 3 angle-gate; replay **11/11 designs back as `speaker_cache: "hit"` with identical seconds**; `SMOKE CHECK: PASS`. B's sign-off (`S1=S2=S3=PASS`, replay a cost proof) is satisfied. **Queue 2 launched** at 19:33 from the new frozen runtime `hornlab-runtime-rev6d` (worktree at HEAD `3afa8707`; `.venv`/`runs`/`system_runs`/`cache`/`dataset` junctions; import proof resolves rev6d; dry-run 0): `spk12h_7b8c_s1` running, then `spk12l_0523_s1` (60 each, `speaker_v1`, 12in). Our GPU use in the window 0.44 h of 6 h; Queue 2 starts just after. A.9 unchanged (g4 STOP, e_v2_compact REFUSED); the 24 h §7.1 test is now met by the 72 h Queue 2 block. [check-in 19:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-14_1930.md).
 
 2026-12-13 (Lane S) - **S3 smoke rows PASS, replay pending:** `runs/smoke_speaker_v1c/20261212T161357Z-screen-a5a42b` has 15 solved rows (l_spk 2.78-3.08, fc 800) and an untouched-case kill/resume proof (`speaker/smoke_check.py` PASS); the cross-run replay hit `GpuBusyError` and must be rerun on a free GPU. The same run exposed a strict-loop defect (one angle-gate refusal ended the run), now fixed by a `resample` outcome. S1/S2 PASS; Queue 2 waits on B's S3 signature and A's LAND v6. Evidence: `evidence/campaign_rev6_2026-12-12/speaker/STATUS_S.md`.

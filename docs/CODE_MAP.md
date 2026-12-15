@@ -519,5 +519,6 @@ gui/data_installed.py  read-only installed-session surface (`/api/hw/installed-s
 tools/hf/hf_band_audit.py  HF band audit CLI: reads the stored legacy <=8 kHz response, plans/solves bands A/B under the canonical GPU lock, writes only under --out; integrated from the acoustics research worktree commit 7121bfab (A0-A5).  
 hornlab_search/search/hf_extension.py, hf_profiles.py, metrics/hf_report.py  HF band plan/solve, profile and report kernel (same provenance); no core solver/scoring/contract change.  
 tools/hf/research_env.py, tools/hf/objective_guards.py  GPU-lock/provenance guard and HF objective guards (same provenance).  
+tools/analysis/r6_box_solve.py  R6 compact 10PR320 box runner: nominal full-model dd78 on 10in_28L, exact box/pose/grid checks, one authorized solve.  
 tools/analysis/r1_pose_solve.py  R1 matched placement runner: exact pose build, landmark/mesh/policy checks, one authorized installed solve.  
 hornlab_search/components/  read-only component library (additive 2026-12-14): companions.py (economics/mechanical schemas), library.py (joined immutable records), selection.py (deterministic filters + Pareto with explicit unknowns), enclosure.py (bounded compact LF comparison on tools/bassbox via system/bass_reference), __main__.py (CLI). Never imported by the search/solver/scoring/campaign/GUI path.

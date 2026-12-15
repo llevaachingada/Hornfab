@@ -96,11 +96,11 @@ def test_physical_identity_normalizes_pose_horn_mesh_path():
 
 
 def test_compact_10in_28L_box_parameters_are_pinned():
-    """R6 owner decision 2026-12-15: 300x470x320 external, 29.74 L net (not 28 L)."""
+    """R6 owner amendment 2026-12-15: 300x470x320 external, 29.74 L net (not 28 L)."""
     b = ss.BOXES["10in_28L"]
     assert (b["width_m"], b["height_m"], b["depth_m"]) == (0.300, 0.470, 0.320)
     assert b["wall_m"] == 0.018
-    assert b["driver_y_m"] == 0.0925
+    assert b["driver_y_m"] == 0.0940
     assert b["driver_diameter_m"] == pytest.approx(0.21019374919894776)
     assert b["port_area_m2"] == pytest.approx(0.0076)
     assert b["port_length_m"] == pytest.approx(0.180)

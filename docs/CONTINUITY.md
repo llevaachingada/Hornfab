@@ -1,5 +1,28 @@
 # CONTINUITY
 
+## 2026-12-15 01:00 ET (Engineering) - R1 recovery live; R6 10.5 mm/29.74 L; 10C 28L and 10in evidence
+
+- **R1.** The identity path fix is committed (`356de1a1`); the fresh `_r1b` build is `e9bb…`, grid
+  g51, 51 frequencies, all gates PASS. The live C night now inserts the authorized R1 solve after
+  the running 12C f9e06 and before c9c87; the original case and the `_r1a` bug build are preserved.
+- **R6.** Final box 300×470×320, 29.74 L net (not 28), driver_y 94.0 mm (141 mm below top, 10.5 mm
+  land), 76 cm² round-equivalent port; full-model dd78 case
+  `dd78be3866b6__10in_28L_land10p5c` identity `0665e6a8…10d2`, mesh `f666ab92…8f4`; CPU checks pass.
+  The old 12 mm build is preserved; the historical 10in box is untouched. R6 solve is in the C
+  night after R1.
+- **10C.** `spk10c_f9e06_28L` (f9e06 on 10in_28L, 10PR320; 11 free keys; preflight ok; size ok) is
+  inserted after R6 and before c9c87. The coded old 10in box remains superseded for 10C.
+- **10-inch evidence.** dd78 10in is a full 51-freq solved case, L_spk 2.546322, 800 LR2,
+  SCREEN_ONLY; the 12in half v2 cache and Claude's 800/850 LR4 evidence are separate. Corrected
+  attribution; no pooling.
+- **HF.** R7 native 16 kHz f9e06 H42.6/V41.8, c9c87 H42.6/V41.6, b8675 H43.0/V41.8; the 2e92
+  one-inch aperture H69.3/V55.8 at 16 kHz, throat_radius 12.7. The one-inch installed comparison is
+  the next Claude coordination; 560560 and the three band-B DOF refusals are tool/config and
+  resource questions, not acoustic failures.
+- **Queue.** Running 12C f9e06; waiting R1/R6/10C/c9c87; c9c87 conditional behind the 10C. Actual
+  coverage ≈6.3 h after the running segment, ≈8.8 h total; not 24 h. No duplicate/refused work is
+  counted. Details in `ENGINEERING.md` §1.1.
+
 ## 2026-12-15 00:45 ET (Engineering) - R1 identity path fixed; fresh `_r1b` rescheduled
 
 - **Cause.** The R1 night from `rev6h` refused the existing built case because the physical identity

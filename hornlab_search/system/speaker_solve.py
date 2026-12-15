@@ -101,6 +101,14 @@ BOXES = {"12in": dict(_BOX, driver_diameter_m=0.26050655986823856, driver_y_m=0.
 #: 10in frame OD 261.0 mm: 345 - 2*18 - 261.0 = 48.0 mm total, 24.0 mm per side.
 BOXES["12in_narrow"] = dict(BOXES["12in"], width_m=0.372)
 BOXES["10in_narrow"] = dict(BOXES["10in"], width_m=0.345)
+#: R6 compact 10PR320 research box (owner 2026-12-15).  External 300 x 470 x 320 mm, 18 mm
+#: walls, driver_y 94.0 mm (141 mm below the top, 10.5 mm frame land), 76 cm2 round-equivalent
+#: port, 180 mm.  The net volume is **29.74 L**, not 28 L; the true 220 x 34.5 mm slot is not
+#: modelled by the BL provider (label it).  The historical `10in` box is unchanged.
+BOXES["10in_28L"] = dict(
+    BOXES["10in"], width_m=0.300, height_m=0.470, depth_m=0.320,
+    driver_y_m=0.0940, port_area_m2=0.0076, port_length_m=0.180,
+    port_nfr=0.0, port_roundover_m=0.008, port_wall_m=0.003, port_y_m=-0.145)
 
 _DESIGN_HASH_RE = re.compile(r"^[0-9a-f]{12}$")
 

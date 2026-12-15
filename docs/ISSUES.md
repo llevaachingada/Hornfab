@@ -1,5 +1,15 @@
 # ISSUES
 
+## 2026-12-15 01:00 ET (Engineering) - R1/R6/10C queue and evidence corrections
+
+- RECOVERED: R1 identity path spelling fixed; fresh `_r1b` e9bb, all gates PASS; solve inserted in
+  the live C night after the running 12C f9e06 and before c9c87.
+- READY (GPU): R6 dd78 full-model 10in_28L (29.74 L, 10.5 mm land) and SPK-10C f9e06 28L; both
+  inserted in the live C night. c9c87 remains conditional after the 10C.
+- CORRECTED: dd78 10in full 51-freq evidence (L_spk 2.546322, 800 LR2, SCREEN_ONLY) exists; it is
+  separate from the 12in half v2 cache. No pooling.
+- OPEN: one-inch 2e92 installed comparison needs Claude's smallest supported box/config; 560560
+  grid-rows and the three band-B DOF refusals need a tool/config review or priced larger mesh.
 ## 2026-12-15 00:45 ET (Engineering) - R1 identity-path recovery
 
 - FIXED: R1 `REFUSED_STORAGE` from rev6h was caused by the verified-pose `horn_mesh_path` spelling
