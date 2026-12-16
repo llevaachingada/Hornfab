@@ -1,0 +1,15 @@
+{
+ "canary_plan": "docs/evidence/metric_bo_restore_2026-12-16/c11_canary_plan.json",
+ "corrected_ordinary_v11_comparison": "docs/evidence/metric_bo_restore_2026-12-16/c7_benchmark_v2_summary.json",
+ "home_comparison": {
+  "exact_command": ".venv/../bayes-venv/Scripts/python.exe tools/analysis/metric_bo_home_benchmark.py --out runs/metric_bo_restore_2026-12-16/c11_home_benchmark.json",
+  "note": "background run exceeded session window; no result claimed",
+  "status": "NOT TESTED",
+  "tool": "tools/analysis/metric_bo_home_benchmark.py",
+  "tool_syntax_fixed": true
+ },
+ "note": "No promotion; existing archive results are correlated forward slates from single runs, not run-level validation.",
+ "predicted_size_comparison": "docs/evidence/metric_bo_restore_2026-12-16/c8_size_prediction_summary.json",
+ "schema": "metric-bo-c11-validation-summary-v1",
+ "status": "PARTIAL / NOT TESTED (Home comparison run not completed in this session)"
+}
