@@ -1,7 +1,11 @@
 # Docs index â€” topic catalog
 
+[GitHub collaborator publication register (2026-12-16)](handoffs/GIT_CONSOLIDATION_2026-12-16.md) - development snapshot, integration status, artifact retrieval and remaining validation gates.
+
 [Throat-loading scoring transition: senior implementation handoff (2026-12-16)](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) - **OWNER DIRECTION / PLANNED, NOT PROMOTED**: broadband complex mismatch, no new acoustic hard gates, corrected x18 physical frequencies, CPU replay, matched validation and post-promotion default/legacy policy. Mandatory reading for scoring and optimization work.
 
+
+[Reusable acoustic components — senior reconciliation and CPU evidence (2026-12-16)](evidence/component_assembly_2026-12-16/README.md) - **CPU IMPLEMENTATION + PAIRED DIAGNOSTIC, NO SOLVE**: upstream BL/Deploy/BEAT reuse map and corrected claims; CPU component engine/GUI panel/CLI; 10in_28L real preview refused (no independent cabinet field), labelled piston fallback; existing 12in BL pair and pose-shift diagnostics show missing installation physics; no score/objective change.
 
 [Horn + woofer GUI senior audit & code map (2026-12-16)](handoffs/HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md) - **AUDIT / SENIOR HANDOFF, NO CODE CHANGE**: every `#/hw*` view's controls, charts, button press-order, backend connectors, job kinds, disk stores and identity tokens; pure-horn ⇄ loudspeaker seams both ways; duplications, dead surfaces, decision gates 1–6, and a phased keep/merge/kill + unification plan for the senior agent. No solve/DSP authorization.
 
@@ -128,6 +132,10 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 ## Acoustic knowledge
 
 - [knowledge/README.md](knowledge/README.md) â€” canonical navigation and applicability guidance for acoustic, geometry, scoring and optimization decisions. **CURRENT**
+- [knowledge/typologies/throat_constriction.md](knowledge/typologies/throat_constriction.md) - how to build a true throat constriction, known wrong builds, evidence so far. **PROVISIONAL**
+- [knowledge/typologies/wide_horn_design_rules.md](knowledge/typologies/wide_horn_design_rules.md) - wide 80 x 50-60 horns: rules learned from 755 solved horns and Keele. **PROVISIONAL**
+- [knowledge/typologies/lean_parameters.md](knowledge/typologies/lean_parameters.md) - which knobs matter for wide R-OSSE horns, from 1,873 solves, and the ten-knob formula. **PROVISIONAL**
+- [knowledge/GEOMETRY_LOG.md](knowledge/GEOMETRY_LOG.md) - running log of horn shape choices and results; every geometry agent reads and adds to it. **CURRENT**
 - [knowledge/SOURCES.md](knowledge/SOURCES.md) â€” source catalog. **CURRENT**
 - [knowledge/sources.yaml](knowledge/sources.yaml) - source metadata. **CURRENT**
 - [knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md](knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md) - research-basis schema freeze: work records, claims, concepts, routes, retrieval CLI. **CURRENT**
@@ -429,3 +437,5 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 [Component library and compact enclosure evidence (2026-12-14)](evidence/component_library_2026-12-14/README.md) - **ADDITIVE, SCREEN-ONLY**: joined read-only component records (18 production + 6 extension compression drivers, 6 woofers), dated US economics and body-mechanics companions, bounded 8/10/12-inch NET-volume trade study at an 80 Hz LR4 reporting view, deterministic filters/Pareto, 53 dedicated tests; no shared code, GPU, queue or contract change.
 - [One-inch Crowe-X installed system study (2026-12-14)](evidence/crowex_1in_system_2026-12-14/README.md) - Stage A packet for the 1-inch horn in the box: X04 preferred over the near-equivalent `e_cx25_hv3`, horn position (forward and down) outweighs horn choice for the vertical null, 900 Hz retained because 1.0-1.2 kHz needs about 220-250 mm spacing; Stage A held, no solve.
 - [Reference speaker decision record and screening evidence (2026-12-14/15)](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md) - **RESEARCH RECORD**: v1-v7 acoustic decision record for the compact two-way (driver adjudication, directivity returns, robust-v2 selection grid, HF16K selection tranches, the 220 mm spacing study) with its configs, data and scripts. Entry point `DECISION_RECORD.md`; no folder README.
+
+- [P3 saddle and rollback sections](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md) A12. Local scripts in [reference speaker](evidence/reference_speaker_2026-12-14/scripts/) include nest21, nest21_pockets, render_nest21, rollback_sections, p3_saddle, p3_cma21, p3_dispatch, replay_signed_hf, replay_x08_fixed and recover_variants.

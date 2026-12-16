@@ -41,6 +41,10 @@ def main(argv=None) -> int:
     lv.add_argument("--serve", action="store_true", help="sweep until stopped: active/10 s, folders/60 s, full/day")
     lv.add_argument("--status", action="store_true", help="print the state table from the database")
     lv.add_argument("--seal", action="store_true", help="publish an immutable generation from the sources")
+    lv.add_argument("--backfill-features", action="store_true",
+                    help="derive response features for indexed rows that have a stored response and no blob")
+    lv.add_argument("--workers", type=int, default=4,
+                    help="feature derivation processes (backfill only; a pool starts above 500 rows)")
     lv.add_argument("--sweeps", type=int, default=None, help="stop after N sweeps (serve only)")
     lv.add_argument("--db", default=None, help="database path (default: <root>/runs/explorer/live.db)")
     lv.add_argument("--since", type=int, default=None, help="count rows added after this revision")
@@ -61,6 +65,13 @@ def main(argv=None) -> int:
             idx = LV.LiveIndex(root, db_path=db).open(writable=False)
             try:
                 print(json.dumps(idx.status(since_revision=a.since), indent=1, default=str))
+            finally:
+                idx.close()
+            return 0
+        if a.backfill_features:
+            idx = LV.LiveIndex(root, db_path=db).open()
+            try:
+                print(json.dumps(idx.backfill_features(workers=a.workers), indent=1, default=str))
             finally:
                 idx.close()
             return 0

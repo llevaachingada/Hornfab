@@ -123,6 +123,8 @@ Crowe V2A:
 - The native R-OSSE evaluator is an installed mesher dependency; the sculpted family is a
   hypothesis around it, not the archived reference.
 
+> **v2p is not a constricted throat** (2026-12-16): its walls only open. See [throat_constriction.md](throat_constriction.md).
+
 ## Compact R-OSSE v2p lineage: mesh default and overlay mechanisms (2026-12-01, owner-directed)
 
 - **Mesh default for this lineage: `mesh.rear_res_factor: 4.0`** (owner decision 2026-12-01). Evidence:
@@ -194,3 +196,6 @@ sampled inner and outer surfaces are `assert_array_equal` to `fav008_roll_v2`;
   values, not a measured optimum; the one-constant-angle rule and the frozen contracts are
   unchanged. This entry authorizes no search, mesh campaign or GPU work and claims no acoustic
   improvement.
+
+### P3 saddle, 2026-12-16
+Experimental `p3_saddle_21_v1` in [p3_saddle.py](../../evidence/reference_speaker_2026-12-14/scripts/p3_saddle.py) uses the archived 2376a1d5e4c5 quarter. Pre-pull V height 174-202 mm, hold 0-0.34, beak -9 to 5 mm from 0.68, distributed throat extension 0-30 mm. Reflect once then pull lower meridians at 0.55 for 220 mm spacing and 146.5 mm shaping radius. Only left-right symmetry. See decision A12 for scope.

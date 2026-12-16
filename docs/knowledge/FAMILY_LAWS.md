@@ -197,3 +197,6 @@ File: `hornlab_search/design/generators/_rim_beak_v1.py` (last changed `bee579a2
 
 `osse_rollback` is the exception: it lives inside the shared `grid.py` with no separate
 `implementation_digest()` (see [favl_canonical.md](typologies/favl_canonical.md)).
+
+### P3 signed saddle research adapter, 2026-12-16
+`p3_saddle_21_v1` applies quarter edits before reflection. [shape and validate_search_config](../evidence/reference_speaker_2026-12-14/scripts/p3_saddle.py) bind source ring and box, resolve_grid delegates to canonical half record with 3 mm wall and intact shell checks. Use quadrants 14. Never run quarter edits directly on the signed span.

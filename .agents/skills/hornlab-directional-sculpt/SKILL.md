@@ -34,6 +34,7 @@ Background and results: `docs/knowledge/typologies/directional_sculpt_rx.md` (re
   bayes-venv; a refusal = record + STOP AND ASK.
 
 ## Hard rules
+- Read `docs/knowledge/typologies/throat_constriction.md` and `docs/knowledge/GEOMETRY_LOG.md` before a wave; log each wave's choices and results there.
 - One GPU job at a time; `HORNLAB_GPU_LOCK=refuse` (the queue tool sets it); launch from PowerShell, never Git Bash.
 - Never re-solve E6_replay; never solve a duplicate mesh; never hand-copy hashes (the queue tool reads them).
 - V-side constrictions only as study-only arms (owner D-1): id prefix `STUDY_`, never an incumbent or RX candidate.

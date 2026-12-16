@@ -5,6 +5,12 @@ description: Design or edit a horn geometry variant in hornlab-search (new confi
 
 # hornlab shape check
 
+## Read and write the geometry log
+
+Read `docs/knowledge/GEOMETRY_LOG.md` first (throats: `docs/knowledge/typologies/throat_constriction.md`), add an entry for each new shape or hybrid, and
+update it with the solved result. Wide horns: `docs/knowledge/typologies/wide_horn_design_rules.md`; report the working mouth (wall at 60 degrees) beside the outer size. Report lip depth at side, corner and top, and look at a top-down render: size and side-cut checks alone
+missed 16 horns whose sides reached further forward than top and bottom (2026-12-16).
+
 ## Read the family's laws before choosing bounds
 
 Find the type in `docs/knowledge/FAMILY_MAP.md` first. Before writing any `bounds:`, open `docs/knowledge/FAMILY_LAWS.md` and the family card under

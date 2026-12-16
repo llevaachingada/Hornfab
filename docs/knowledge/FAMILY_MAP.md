@@ -12,6 +12,9 @@ This page is an index. It proves nothing about acoustics, and a card for a group
 | Change knob values or bounds | card + [FAMILY_LAWS.md](FAMILY_LAWS.md) → `hornlab-shape-check` → `hornlab-search-economy` |
 | Add a shape feature to a type | check the source for **settled negatives** first → `hornlab-typology-research` → `hornlab-generator-family` (new module, never edit the old one) → `hornlab-shape-check` |
 | Create a new type | `hornlab-typology-research` (dossier or citation) → `hornlab-generator-family` → register → add its row here, its card entry and its laws in the same change |
+| Choose which knobs to search | [lean parameters](typologies/lean_parameters.md): what each knob does, from 1,873 solved horns; limits are score costs, not refusals |
+| Design a wide 80 x 50-60 horn | [design rules from solved horns](typologies/wide_horn_design_rules.md): working mouth, top and bottom lead, side flare |
+| Change a throat, or make a hybrid | [throat constriction guide](typologies/throat_constriction.md) → [geometry log](GEOMETRY_LOG.md) (what was tried, what happened) → shape checks and renders → **add your own log entry**, and update it when the solve returns |
 | Choose search seeds | `hornlab-archive-selection`; score alone is not a reason |
 
 **OpenCode:** `horn-geometry` builds, `horn-research` finds sources, `horn-verifier` checks. **Claude Code:** agents with the same names in `.claude/agents/`.
@@ -82,10 +85,17 @@ Source of truth: `hornlab_search/design/generators/family_registry.py`. Almost a
 | `biradial` profile loft | [biradial](typologies/biradial.md) and its [identity register](typologies/BIRADIAL_IDENTITY_2026-12-12.md) |
 | multicell | [multicell](typologies/multicell.md) |
 | multiple-entry (MEH) | [MEH](typologies/meh.md) |
-| throat sculpting in general | [throat sculpt](typologies/throat_sculpt.md) |
+| throat sculpting in general | [throat constriction guide](typologies/throat_constriction.md) first, then [throat sculpt](typologies/throat_sculpt.md) |
+| `directional_wall_v1` (research module, not registered in production) | [throat constriction guide](typologies/throat_constriction.md) |
 
 ## Known gaps
 
 - `FAMILY_LAWS.md` covers only some types. If yours is missing, read the checks in its module; do not assume there are none.
 - "module docstring" means no separate dossier was found for that type.
 - BO: only `directional_throat_v4` has the closed-surface route. The campaign tool `tools/analysis/rev6_bo_follow.py` converts designs by another route; check it before saying a type cannot use BO.
+
+### Local research adapter, 2026-12-16
+
+| Type | Card | Evidence |
+|---|---|---|
+| `p3_saddle_21_v1` | [sculpted R-OSSE](typologies/sculpted_rosse_crowe.md) | [P3 saddle](../evidence/reference_speaker_2026-12-14/DECISION_RECORD.md), local registration only |

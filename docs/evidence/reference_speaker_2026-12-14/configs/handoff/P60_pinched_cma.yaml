@@ -1,0 +1,172 @@
+name: P60_pinched_cma
+family: FREEFORM
+brief_file: brief_handoff2_v60_x18.yaml
+description: Pinched-throat sculpted_rosse_dir_v2p 14ee2e80052b (20261215T075608Z-screen-6247e2)
+  solved as the exact 36 mm enlargement of a 1-inch horn (real size = lengths * 0.7056,
+  real Hz = Hz / 0.7056); 80 x 60, woofer clearance, woofer directivity and throat
+  loading scored softly.
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_dir_v2p
+    parent_id: FAV-010
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_angle_d_deg: 26.934773
+  g_angle_h_deg: 38.285254
+  g_angle_v_deg: 25.318109
+  g_apex_radius: 0.403198
+  g_apex_radius_v: 0.348965
+  g_apex_shift: 0.742003
+  g_apex_shift_v: 0.796934
+  g_exponent: 4.825794
+  g_height_mm: 322.633742
+  g_k: 3.346056
+  g_q: 2.148787
+  g_tmax: 0.977033
+  g_width_mm: 399.878168
+bounds:
+  g_angle_d_deg:
+    lo: 19.0
+    hi: 36.0
+    search: true
+  g_angle_h_deg:
+    lo: 32.0
+    hi: 49.0
+    search: true
+  g_angle_v_deg:
+    lo: 17.0
+    hi: 33.0
+    search: true
+  g_apex_radius:
+    lo: 0.26
+    hi: 0.5
+    search: true
+  g_apex_radius_v:
+    lo: 0.26
+    hi: 0.46
+    search: true
+  g_apex_shift:
+    lo: 0.686353
+    hi: 0.88
+    search: true
+  g_apex_shift_v:
+    lo: 0.67
+    hi: 0.856704
+    search: true
+  g_exponent:
+    lo: 4.825794
+    hi: 4.825794
+    search: false
+  g_height_mm:
+    lo: 241.975307
+    hi: 419.423865
+    search: true
+  g_k:
+    lo: 2.2
+    hi: 4.3
+    search: true
+  g_q:
+    lo: 1.8
+    hi: 3.0
+    search: true
+  g_tmax:
+    lo: 0.977033
+    hi: 0.977033
+    search: false
+  g_width_mm:
+    lo: 299.908626
+    hi: 519.841618
+    search: true
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  screen_grid:
+    freqs_hz:
+    - 176.39
+    - 222.25
+    - 282.22
+    - 352.78
+    - 453.52
+    - 583.05
+    - 635.0
+    - 751.44
+    - 846.67
+    - 966.61
+    - 1093.61
+    - 1243.89
+    - 1411.11
+    - 1600.91
+    - 1815.39
+    - 2059.52
+    - 2336.09
+    - 2650.07
+    - 3005.67
+    - 3409.24
+    - 3880.56
+    - 4387.14
+    - 4938.89
+    - 5644.44
+    - 6335.68
+    - 7111.56
+    - 7982.45
+    - 8960.0
+search:
+  algorithm: cma
+  popsize: null
+  budget: 275
+  budget_counts: valid
+  max_attempts: 1100
+  sigma0: 0.12
+  seed: 121622
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_handoff_12k7_r3v60_x18

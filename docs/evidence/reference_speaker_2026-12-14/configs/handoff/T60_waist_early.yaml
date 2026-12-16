@@ -1,0 +1,156 @@
+name: T60_waist_early
+family: FREEFORM
+brief_file: brief_handoff2_v60_x18_16k.yaml
+description: 'Body 70ec6e67d633 locked; horizontal throat waist at 25 mm (real 18
+  mm); free: waist radius and curvature. Exact 36 mm enlargement of a 1-inch horn.'
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+  n_phi: 49
+  n_s: 96
+  size_policy: report_only
+  rows:
+    type: sculpted_rosse_dir_v2p_throat_v1
+    schema: sculpted-rosse-dir-v2p-throat-v1
+    implementation_sha256: de668e4d515ccb2a9f94383e23eccc90e0f87eca53b4de6246453a9c96e438df
+    parent_spec:
+      rows:
+        body:
+          angle_deg:
+            d: 28.0
+            h: 37.5
+            v: 20.0
+          apex_radius:
+            d: 0.2820232949
+            h: 0.2820232949
+            v: 0.2820232949
+          apex_shift:
+            d: 0.85
+            h: 0.85
+            v: 0.85
+          bend:
+            d: 0.0002388511
+            h: 0.0002388511
+            v: 0.0002388511
+          exponent: 6.9356460581
+          height_mm: 442.9517420413
+          k: 2.4794610419
+          q: 3.0
+          tmax: 0.9669894771
+          width_mm: 575.4637409703
+        driver:
+          angle_deg: 2.0
+          cap: auto
+          radius_mm: 18.0
+        finish_start:
+          d: 0.76
+          h: 0.76
+          v: 0.76
+        implementation_sha256: 880554ca5e61415e680d88221e7ef81b4df536d74842556674500e879e1a24a0
+        parent_id: FAV-010
+        schema: sculpted-rosse-dir-v2p
+        type: sculpted_rosse_dir_v2p
+      knobs:
+        g_angle_d_deg: 28.5392095153
+        g_angle_h_deg: 37.7335603897
+        g_angle_v_deg: 23.0231885003
+        g_apex_radius: 0.3079472773
+        g_apex_radius_v: 0.371619914
+        g_apex_shift: 0.7303978268
+        g_apex_shift_v: 0.8415727094
+        g_exponent: 4.825794
+        g_height_mm: 319.0591840746
+        g_k: 2.9076267501
+        g_q: 2.5568626797
+        g_tmax: 0.977033
+        g_width_mm: 345.4130096004
+      span: quarter
+      wall_thickness_mm: 3.0
+      n_phi: 49
+      n_s: 96
+      size_policy: report_only
+    terms:
+      h_waist:
+        knots_mm:
+        - 10
+        - 25
+        - 60
+        radius_mm: 14.8
+        curvature_per_mm: 0.008
+        end_offset_mm: 0.0
+seed_params:
+  g_dst_h_radius_mm: 14.8
+  g_dst_h_curv_per_mm: 0.008
+bounds:
+  g_dst_h_radius_mm:
+    lo: 12.8
+    hi: 17.9
+    search: true
+  g_dst_h_curv_per_mm:
+    lo: 0.003
+    hi: 0.02
+    search: true
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  screen_grid:
+    freqs_hz:
+    - 176.39
+    - 222.25
+    - 282.22
+    - 352.78
+    - 453.52
+    - 583.05
+    - 635.0
+    - 751.44
+    - 846.67
+    - 966.61
+    - 1093.61
+    - 1243.89
+    - 1411.11
+    - 1600.91
+    - 1815.39
+    - 2059.52
+    - 2336.09
+    - 2650.07
+    - 3005.67
+    - 3409.24
+    - 3880.56
+    - 4387.14
+    - 4938.89
+    - 5644.44
+    - 6335.68
+    - 7111.56
+    - 7982.45
+    - 8960.0
+    - 10056.99
+    - 11288.89
+search:
+  algorithm: cma
+  popsize: null
+  budget: 18
+  budget_counts: valid
+  max_attempts: 400
+  sigma0: 0.2
+  seed: 121650
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_handoff_16k_r4v60_x18

@@ -1,6 +1,6 @@
 # Components lane status
 
-- **Last updated:** 2026-12-15 (measurement-evidence pass; component package unchanged)
+- **Last updated:** 2026-12-15 (X08 875/900 Hz LR8 driver check added; component package unchanged)
 - **Committed:** `1e79ffcc` on `task/rev55-sci-2026-12-11`, pushed to origin (Components paths + docs only; no shared-code hunk, no evidence from another lane).
 - **Current state:** READY_FOR_INTEGRATION (component package, unchanged)
 - **Measurement lane (2026-12-15):** EVIDENCE_READY — research-only acquisition and digitization;
@@ -8,7 +8,7 @@
 
 ## Measurement evidence pass 2026-12-15
 
-Root: `docs/research/compression_driver_measurements_2026-12-14/` (untracked research tree).
+Root: `docs/research/compression_driver_measurements_2026-12-14/` (committed `60726356`).
 
 Delivered:
 
@@ -32,9 +32,62 @@ FaitalPRO HF108, HF1440, HF146 SPL + impedance; Celestion CDX1-1720 and 1425 PWT
 impedance; PRV D290Py-B SPL + impedance; RCF CD350 SPL (impedance withheld — the trace maps to
 2.4–27 Ω against the printed 6.5 Ω minimum).
 
-Not done: RCF CD350 acoustic PDF, BMS and 18 Sound datasheet plots are acquired and hashed but not
-digitized; no phase was reconstructed; no T/S fit; no price re-verification. Request with details:
-`REQUESTS/components_2026-12-15_measurement_evidence.md`.
+Not done: BMS and 18 Sound datasheet chart panels, and the Voice Coil distortion panels, are
+acquired and hashed but not digitized. RCF CD350 SPL is digitized; its impedance trace is withheld
+(scale conflict above). No phase was reconstructed; no T/S fit; no price re-verification. Request
+with details: `REQUESTS/components_2026-12-15_measurement_evidence.md`. Evidence package committed
+and pushed as `60726356` (`docs/CONTINUITY.md`/`ISSUES.md`/`INDEX.md` updated in the same commit).
+
+## X08 driver check — 875/900 Hz at LR8 (senior handoff 2026-12-15T21:18)
+
+Scope: existing 25.4 mm evidence only; no purchase, no new acquisition, no catalog change. The
+proposed acoustic slope in the senior replay is **LR8** (48 dB/oct). That is steeper than every
+maker slope printed below (12–18 dB/oct), so a maker minimum written "@12 dB/oct" is conservative
+in thermal terms at LR8 — but the driver must still deliver at 875–900 Hz, where its horn-loaded
+response is already falling. The senior replay's horn gains (+3.71 dB at 875 Hz, +3.92 dB at
+900 Hz) are normalized ideal-source branch gains; for a real driver they stack on top of the
+driver's own low-band deficit, which is the headroom test below. Axis: horn axis 79 mm above the
+cabinet top, +80 mm foremost projection (freestanding; front-projection overlap with the cabinet
+is not penetration).
+
+| Candidate (25.4 mm unless noted) | Published minimum (slope) | SPL at 875 / 900 Hz (load, normalisation) | Deficit vs 2–4 kHz mean | Loaded Z at 875–900 | Power / sensitivity | Mounting (OD × depth, pattern) | 875 Hz | 900 Hz |
+|---|---|---|---|---|---|---|---|---|
+| **BMS 4550** | **800 Hz (slope not printed)** | not digitized — datasheet plots acquired, not extracted | unknown | not digitized | 80 W AES / 450 W peak; 113 dB (1 W/1 m, CD 90/75) | 123 × 52 mm; 2×M6 180° on 76.2 mm; 2.25 kg | CONDITIONAL | CONDITIONAL |
+| PRV D290Py-B | 1000 Hz @12; **900 Hz @18** | 104.4 / 104.6 dB (WGP14-25, 2.83 V/1 m) | −4.8 / −4.5 dB | ~10 Ω (benign) | 90 W nom. / 180 W prog.; 109 dB | 120 × 64 mm; 2/3×M6 on 76.2/61.1 mm | UNSUPPORTED (below 900 floor) | PLAUSIBLE |
+| BMS 5530ND | 1000 Hz (slope n/p) | 104.2 / 104.7 dB (LTH102 60×50, 2.83 V/1 m, Voice Coil) | −7.2 / −6.7 dB | 10.1–10.5 Ω (benign) | 80 W AES / 450 W peak; 113 dB on 90×75 | 72 × 35 mm; 3×M5 120° on 57.15 mm | EXPLORATORY (below rating) | EXPLORATORY (below rating) |
+| B&C DH450-8 | 1000 Hz, 2nd order+ | 100.5 / 101.3 dB (ME10v2 90×60, cutoff 1500 Hz, 2.83 V/1 m) | −9.0 / −8.2 dB | 23.5 / 20.8 Ω (near-vertical segment) | 80 W cont.; 109 dB | compact (see MECHANICAL_INPUTS.md) | UNSUPPORTED on ME10v2 evidence | UNSUPPORTED on ME10v2 evidence |
+| RCF CD350 | not published (range floor 1200 Hz) | 106.5 / 107.1 dB (load not printed, 1 W/1 m axis) | −1.2 dB | withheld (scale conflict) | 50 W AES; 108 dB | 102 × 50 mm; 4×M6 90°; **25 mm exit** | UNSUPPORTED | UNSUPPORTED |
+| Excluded: Faital HF108 (1300), 18 Sound HD1050 (1400 @12), Celestion CDX1-1720 (1500 @12), CDX1-1425 (2500 @12) | — | — | — | — | — | — | NO | NO |
+
+Headroom (deficit + senior normalized gain, i.e. drive above the driver's own passband needed at
+the crossover point): PRV ≈ 8.5 dB at 875 / 8.4 dB at 900; 5530ND ≈ 10.9 / 10.6 dB; DH450-8 ≈
+12.7 / 12.1 dB plus its impedance spike; BMS 4550 unknown. No candidate has a digitized
+max-output or distortion curve at 875–900 Hz at the required level — the Voice Coil distortion
+panels exist only at 104 dB/1 m and are not digitized — so every verdict here is L1 magnitude
+evidence, not mounted validation.
+
+Mounting at 79 mm axis height: flange radius 61.5 mm (4550), 60 mm (D290Py-B), 36 mm (5530ND)
+all stay above the cabinet-top plane in front projection, and at +80 mm foremost projection none
+penetrates the cabinet. The real interface is the X08 throat flange: the three patterns above
+(2×M6 180°, 2/3×M6, 3×M5 120°) differ, so at most one bolts on directly; the X08 pattern and any
+adapter are **unknown** in the evidence on file. Rearward depth (52 / 64 / 35 mm) and terminal
+clearance are likewise unrecorded against the X08 throat position. The BMS 4550 is also the
+heaviest (2.25 kg).
+
+**Strongest practical candidate: BMS 4550** — the only 25.4 mm driver here whose maker
+recommends 800 Hz, i.e. rated above both target frequencies, with 80 W AES / 450 W peak and
+113 dB sensitivity for headroom. PRV D290Py-B is the measured-evidence fallback at 900 Hz only
+(printed 900 Hz @18 dB/oct; LR8 is steeper; smallest measured deficit; benign impedance).
+
+Explicit unsupported points: BMS 4550 output and impedance **at 875–900 Hz** (rating only, no
+extracted curve); PRV at 875 Hz (below its printed floor); 5530ND and DH450-8 at both frequencies
+(below their 1000 Hz ratings, large measured deficits); RCF CD350 at both (no published minimum,
+withheld impedance, 25 mm vs 25.4 mm exit mismatch).
+
+Remaining uncertainties: X08 throat flange pattern/adapter and rear clearance; X08's own acoustic
+cutoff/loading at 875–900 (every deficit above is on a different horn); digitizing the already
+acquired BMS 4550 datasheet plots (CD 90/75 SPL, in-tube impedance) would close the cheapest gap
+and needs no new acquisition.
 
 - **Assignment:** Temporary HornFab component-library and compact enclosure implementation lead
   (component catalog records, component-specific research evidence, isolated component adapters,

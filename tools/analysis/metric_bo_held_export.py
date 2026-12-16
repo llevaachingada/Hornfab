@@ -15,6 +15,8 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "tools" / "analysis") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools" / "analysis"))
@@ -52,8 +54,22 @@ def main(argv=None) -> int:
             observation_id=str(row.get("physical_id") or ""),
             authority=AUTHORITY_SOLVED_MESH))
     table = build_cost_table(recs, soft_penalty=rows[0].get("soft_penalty"))
-    candidates = [{"candidate_id": row["physical_id"], "vector": row["vector"],
-                   "predicted_total": None} for row in rows[:int(args.max_candidates)]]
+    # research-only prediction proxy for the frozen candidate slate (explicitly labelled)
+    X = np.asarray([r["vector"] for r in rows], dtype=float)
+    y = np.asarray([r["total"] for r in rows], dtype=float)
+    A = np.column_stack([np.ones(len(rows)), X])
+    ridge = 1e-6 * np.eye(A.shape[1])
+    coeff = np.linalg.solve(A.T @ A + ridge, A.T @ y)
+    pred = A @ coeff
+    candidates = [{
+        "candidate_id": row["physical_id"], "vector": row["vector"],
+        "params": {"design_hash": row.get("design_hash")},
+        "predicted_total": float(pred[i]),
+        "predicted_acoustic_mean": float(pred[i]) - float(row.get("size_cost") or 0.0),
+        "size_cost": float(row.get("size_cost") or 0.0),
+        "acquisition": {"method": "ridge_research_proxy", "units": "predicted total proxy; "
+                        "not a solved result"},
+    } for i, row in enumerate(rows[:int(args.max_candidates)])]
     package = hp.build_held_package(
         cohort_identity={
             "manifest_identity_fields": manifest["identity_fields"],
@@ -68,7 +84,8 @@ def main(argv=None) -> int:
                             "component_schema": "v11-metric-components-v1"},
         candidates=candidates, config_hash=manifest["runs"][0]["config_sha"],
         provenance={"export": "tools/analysis/metric_bo_held_export.py",
-                    "refusals": manifest["refusals"]},
+                    "refusals": manifest["refusals"],
+                    "prediction_proxy": "ridge_research_proxy (explicitly not a GP/BEM result)"},
         policy_label=hp.POLICY_LABEL)
     dry = hp.dry_run(package)
     ex = hp.execute_held(package)

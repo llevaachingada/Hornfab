@@ -1,9 +1,16 @@
 # CONTINUITY
 
+## 2026-12-16 18:04 ET - Collaborator publication checkpoint (development snapshot; not release validated)
+
+Owner requested consolidated GitHub handoff. Snapshot of current canonical source, tests, configurations, geometry recipes, research, agent guidance and reviewed evidence; six previously local commits included. No solver or objective promotion, queue interruption, or runtime changes authorized. Remaining branches, CI and bulk artifacts tracked in [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
+
 ## 2026-12-16 17:31 ET - Throat-loading scoring transition (planned; not implemented or promoted)
 
 Owner directs a continuous broadband loading cost that accounts for resistance and reactance, no acoustic hard gates. Start at [senior implementation handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md). Current sanctioned scoring remains in force until explicit validated promotion; after promotion, use the adopted policy for applicable new work unless explicitly instructed otherwise. Historical replay, pinned resumes and control arms remain versioned. Reconcile the newly landed metric BO C4/C5 work before implementation. No GPU launch or default change authorized by this entry. See AGENTS.md owner amendment and [scoring reference](knowledge/SCORING_REFERENCE.md).
 
+
+## 2026-12-16 14:43 ET - Reference speaker P3
+Owner approved bounded CMA. Night p3_saddle21_20261216, run 20261216T194100Z-screen-fafb6c. Four valid screens at check, 100 budget plus three matched controls. Detached p3_dispatch.ps1 owns the v25 PAUSE and releases it on exit. Full confirmation and wall queue wait. [A12](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md) supersedes tip-flush placement. No parallel solve.
 
 ## 2026-12-16 09:30 ET (Installed GUI lane) — Horn+woofer GUI senior audit handoff written (docs-only, no code change)
 

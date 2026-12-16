@@ -51,7 +51,12 @@ not evidence and not an authorization.
 | CD backbone hybrids | [Family card](typologies/cd_backbone.md) |
 | Rim beak | [Family card](typologies/rim_beak.md) |
 | Klangfilm-Lamé | [Family card](typologies/klangfilm_lame.md) |
+| Wide 80 x 50-60 horns: design rules learned from our solved horns (provisional) | [Rules](typologies/wide_horn_design_rules.md) |
+| Fewer knobs, each with a measured job (provisional) | [Lean parameters](typologies/lean_parameters.md) |
+| Throat constriction: correct build, known wrong builds, evidence (provisional) | [Guide](typologies/throat_constriction.md) |
 | Throat sculpting | [Family card](typologies/throat_sculpt.md) |
+
+**Changing a shape or making a hybrid?** Read the [geometry log](GEOMETRY_LOG.md) first and add your choices and results to it.
 
 **Not sure which card, or adding/changing a type? Start at [FAMILY_MAP.md](FAMILY_MAP.md):** every type in the code, its card, its source and the steps to follow.
 

@@ -1,5 +1,9 @@
 # Contributing to hornlab-search
 
+## Publication checkpoint (owner amendment 2026-12-16)
+
+Follow [AGENTS.md](AGENTS.md#owner-publication-amendment-2026-12-16): every plan names the parent integrator and includes commit, push, remote-SHA verification and final dirty-file reconciliation before handback. WIP may be published on the development branch with explicit validation status; main still requires its release gates.
+
 Read `CLAUDE.md` first, then `docs/CONTINUITY.md`. The plan in `docs/plan/` is the spec;
 `docs/plan/01_CONTRACTS.md` is **frozen**.
 

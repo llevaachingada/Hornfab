@@ -7,6 +7,10 @@ description: Add or change a horn generator/typology implementation in hornlab-s
 
 ## Before and after
 
+- **Log it:** read `docs/knowledge/GEOMETRY_LOG.md` before a new shape law (throats: `docs/knowledge/typologies/throat_constriction.md` too) and add
+  an entry with choice, reason and checks; update it when the solve returns. Prefer knobs that each move one measurable property. See
+  `docs/knowledge/typologies/lean_parameters.md`; size and shape wishes are score costs, never refusals (owner, 2026-12-16).
+
 - **Before code:** find the parent type in `docs/knowledge/FAMILY_MAP.md`, read its card, source and settled negatives, and
   its laws in `docs/knowledge/FAMILY_LAWS.md`. A new shape law needs `hornlab-typology-research` first.
 - **Same change as the code:** add the map row, the card entry (kind, module, knobs, ranges) and any joint law with its

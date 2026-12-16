@@ -3049,3 +3049,30 @@ So both discriminants now live together in `search/speaker_fitness.py` with no f
 `pose_offset_mm` (this lane) and `physical_identity` (cache owner). The nominal placement still adds
 no key to the identity payload, so no stored record changes identity; a non-nominal pose changes both
 the case directory and the verified request. No further decision is needed on the guard ordering.
+
+### 2026-12-16 - component-preview audit follow-ups (read-only findings; parent did not edit other lanes' files)
+
+1. hornlab_search/system/installed_session.py:859-862 still emits a note saying stored installed
+   fields use exp(+iwt). lignment_study.propagation_sign_check on installed cases fits
+   exp(-iwt) (9-10 deg error vs 121-137 deg for the opposite convention) and
+   installed_replay.prepare_case conjugates once. Someone owning that file should retire or
+   correct the note (parent left the file untouched).
+2. Root LICENSE file is absent while pyproject.toml and README.md declare
+   AGPL-3.0-or-later. Owner/legal should add the AGPLv3 text before distribution. Attribution
+   and compatibility facts are recorded in docs/evidence/component_assembly_2026-12-16/README.md.
+3. New CPU component-preview engine, GUI panel, CLI and paired validation are additive in
+   system/component_assembly.py, gui/data_installed_preview.py, gui/static/hw_installed_preview.js
+   and system/cli.py; no solver/objective/score identity changed.
+
+### 2026-12-16 - phase-contract note and root license resolution (closeout)
+
+1. Verified the installed producer convention again: lignment_study.propagation_sign_check
+   on stored installed cases fits exp(-i omega t) (9-10 deg median error vs 121-137 deg for
+   exp(+i omega t)); installed_replay.prepare_case conjugates once. The conditional note in
+   installed_session.py was clarified to describe only the counter-observation case rather
+   than implying the normal case contradicts the producer.
+2. Root LICENSE now carries the unmodified official GNU AGPLv3 text (34,523 bytes; SHA-256
+    D96A4FF68AD6D4B6F1F30F713B18D5184912BA8DD389F86AA7710DB079ABCB0), matching the existing
+   AGPL-3.0-or-later declaration in pyproject.toml/README.md. GPLv3 upstream notices and
+   source obligations for Boundary Lab / BEAT-derived files remain unchanged; this is not a
+   relicensing of GPL-covered upstream parts and is not legal advice.

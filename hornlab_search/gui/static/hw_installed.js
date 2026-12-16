@@ -23,6 +23,7 @@
 import { tip } from "./glossary.js";
 import { chart } from "./charts.js";
 import { mountInstalled3D, sectionSvg } from "./hw_installed_visuals.js";
+import { mountComponentPreview } from "./hw_installed_preview.js";
 
 const MISSING = "—";
 const ROUTE = "#/hw/installed";
@@ -295,6 +296,7 @@ export async function viewInstalled(root, query = "") {
   }
 
   let previewTimer = null;
+  let previewCtl = null;   // additive "Component preview (CPU)" panel (hw_installed_preview.js)
   function schedulePreview(name) {
     const names = state.linkFilters ? ["A", "B"].filter(n => slots[n].ref) : [name];
     for (const n of names) {
@@ -306,6 +308,9 @@ export async function viewInstalled(root, query = "") {
     previewTimer = setTimeout(() => {
       if (state.disposed || !root.isConnected) return;
       for (const n of names) replaySlot(n, "preview");
+      // Additive: the isolated-field preview follows the same explicit edit (its own
+      // debounce/abort/digest). It never runs on page load, restore or a verified replay.
+      previewCtl?.pointChanged?.(names);
     }, 220);
   }
   function applyEdit(name, mutate, { record = true, rebuild = true } = {}) {
@@ -471,6 +476,9 @@ export async function viewInstalled(root, query = "") {
       <button type="button" class="btn btn-sm" data-hwi-pair="copyAB" ${!slots.A.ref || !slots.B.ref ? "disabled title=\"Both A and B are needed\"" : ""}>Copy filters A → B</button>
       <button type="button" class="btn btn-sm" data-hwi-pair="link" aria-pressed="${state.linkFilters}">Link filters ${state.linkFilters ? "on" : "off"}</button>
       <button type="button" class="btn btn-sm" data-hwi-pair="undo">Undo</button>`;
+    // Additive: keep the preview strip's slot/source label in step with the slots. It only
+    // re-reads; a request happens only if the operator already selected preview mode.
+    previewCtl?.sync?.();
   }
 
   // ── DSP rail ──
@@ -1017,6 +1025,7 @@ export async function viewInstalled(root, query = "") {
       <button type="button" class="btn btn-sm" id="hwi-export-json">Export settings (.json)</button>
       <button type="button" class="btn btn-sm" id="hwi-export-png">Export plot (.png)</button>
     </div>
+    <div id="hwi-preview-host"></div>
     <section id="hwi-library" class="hwi-card" ${state.libraryOpen ? "" : "hidden"} aria-label="Solved speaker library">
       <h3>Open solved speakers</h3>
       <p class="hint">Metadata first — opening a row verifies its stored field bytes before any acoustic use.
@@ -1153,6 +1162,54 @@ export async function viewInstalled(root, query = "") {
       <div id="hwi-build-summary"></div>
       <div id="hwi-build-monitor"></div>`;
     root.querySelector("#hwi-build-review")?.addEventListener("click", planBuild);
+    // Additive (component preview): a draft edit refreshes the preview. The panel debounces,
+    // coalesces and aborts its own requests; nothing here dispatches or edits a slot.
+    for (const sel of ["#hwi-build-src", "#hwi-build-run", "#hwi-build-design", "#hwi-build-box",
+                       "#hwi-build-model", "#hwi-build-grid", "#hwi-build-spacing",
+                       "#hwi-build-projection", 'input[name="hwi-placement"]']) {
+      root.querySelectorAll(sel).forEach(el => el.addEventListener("change", () => previewCtl?.draftChanged?.()));
+    }
+  }
+  // Additive (component preview): prefill the existing builder from a preview draft and run the
+  // existing review only. No job, no solve, no GPU; the operator still reviews and confirms.
+  function reviewPreviewDraft(draft) {
+    const panel = $("#hwi-build");
+    if (!panel || !draft || typeof draft !== "object")
+      return { ok: false, reason: "the New combination builder is not available" };
+    const placement = (draft.placement && typeof draft.placement === "object") ? draft.placement : { kind: "flush" };
+    if (placement.kind === "offset")
+      return { ok: false, reason: "an exact offset placement cannot be typed into this form; review it from the preview or as spacing/flush" };
+    const cloneRef = draft.clone_ref || "";
+    let srcKind = "cloneA";
+    if (cloneRef && cloneRef === slots.B.ref) srcKind = "cloneB";
+    else if (cloneRef && cloneRef !== slots.A.ref) {
+      if (draft.run && draft.design) srcKind = "run_design";
+      else return { ok: false, reason: "this draft clones a case that is not open as A or B; open it first, then review" };
+    } else if (!cloneRef && !(draft.run && draft.design)) {
+      return { ok: false, reason: "this draft's source cannot be typed into the builder form; open the occurrence as A or B first" };
+    }
+    if (srcKind === "cloneA" && !slots.A.ref) return { ok: false, reason: "pin the cloned case as A first, then review" };
+    if (srcKind === "cloneB" && !slots.B.ref) return { ok: false, reason: "open the cloned case as B first, then review" };
+    panel.hidden = false;
+    state.mode = "build";
+    syncUrl();
+    renderBuild();
+    const setVal = (sel, value) => { const el = $(sel); if (el && value != null) el.value = value; };
+    setVal("#hwi-build-src", srcKind);
+    if (srcKind === "run_design") { setVal("#hwi-build-run", draft.run); setVal("#hwi-build-design", draft.design); }
+    setVal("#hwi-build-box", draft.box);
+    setVal("#hwi-build-model", draft.model);
+    setVal("#hwi-build-grid", draft.grid);
+    const kind = placement.kind === "spacing" ? "spacing" : "flush";
+    const radio = root.querySelector(`input[name="hwi-placement"][value="${kind}"]`);
+    if (radio) radio.checked = true;
+    if (kind === "spacing") {
+      setVal("#hwi-build-spacing", placement.spacing_mm);
+      setVal("#hwi-build-projection", placement.projection_mm);
+    }
+    panel.scrollIntoView?.({ block: "nearest" });
+    planBuild();
+    return { ok: true };
   }
   async function planBuild() {
     const summaryHost = root.querySelector("#hwi-build-summary");
@@ -1456,6 +1513,39 @@ export async function viewInstalled(root, query = "") {
   if (state.libraryOpen) loadLibrary(false);
   if (state.mode === "build") { const b = $("#hwi-build"); if (b) { b.hidden = false; renderBuild(); } }
 
+  // Additive "Component preview (CPU)" panel. Mounting is inert: it paints the mode strip and
+  // the truth line only. Inventory/preview/fit/save requests exist only after an explicit user
+  // action, and it never sees a job, build or solve handle. Slot A's verified result is untouched.
+  previewCtl = mountComponentPreview($("#hwi-preview-host"), {
+    getSlotName: () => state.activeSlot,
+    getRef: () => slots[state.activeSlot].ref,
+    getPoint: () => clonePoint(slots[state.activeSlot].point),
+    getCaseExpected: () => {
+      const detail = slots[state.activeSlot].detail;
+      return detail?.ok
+        ? { physical_identity: detail.case?.physical_identity, fields_sha256: detail.case?.fields_sha256 }
+        : null;
+    },
+    getInstalledResult: () => (slots.A.lastResult
+      ? { ref: slots.A.ref, result: slots.A.lastResult, case: slots.A.detail?.case || null }
+      : null),
+    getDraft: () => {
+      const panel = $("#hwi-build");
+      if (!panel || panel.hidden) return null;
+      try { return buildDraftFromForm(); } catch (_) { return null; }
+    },
+    applyPoint: point => {
+      if (!point || typeof point !== "object") return;
+      const keep = ["xo_hz", "slope", "delay_channel", "delay_ms", "horn_gain_db",
+                    "woofer_polarity", "woofer_peq", "normalization"];
+      const clean = {};
+      for (const k of keep) if (point[k] !== undefined) clean[k] = point[k];
+      applyEdit(state.activeSlot, p => { Object.assign(p, clean); });
+    },
+    reviewDraft: draft => reviewPreviewDraft(draft),
+    log: noteLog,
+  });
+
   // Deep links: a/b refs open slots; legacy params prefill Technical details.
   const initial = [];
   if (legacy.a) initial.push(loadSlot("A", legacy.a));
@@ -1477,6 +1567,7 @@ export async function viewInstalled(root, query = "") {
 
   return () => {
     state.disposed = true;
+    previewCtl?.dispose?.();
     clearTimeout(previewTimer);
     for (const t of buildState.timers) clearInterval(t);
     buildState.timers.clear();

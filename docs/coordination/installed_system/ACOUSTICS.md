@@ -1,9 +1,11 @@
 # ACOUSTICS lane status (Claude)
 
 **State: ACTIVE**
-**Last updated:** 2026-12-15 09:17 ET (record v7, section A2 is current)
+**Last updated:** 2026-12-16 14:20 ET
 
-Owned by the acoustics lane only. Engineering owns `ENGINEERING.md` and `DECISIONS.md`; Components owns `COMPONENTS.md`. This lane's requests are `REQUESTS/ACOUSTICS_*.md`. CPU only: no GPU, Git, shared-code edits, purchases or fabrication.
+**Start here:** [handoff, 2026-12-16 14:20](../../evidence/reference_speaker_2026-12-14/HANDOFF_2026-12-16.md): owner's shape rules, results, next steps, commands.
+
+Owned by the acoustics lane only. Engineering owns `ENGINEERING.md` and `DECISIONS.md`; Components owns `COMPONENTS.md`. This lane's requests are `REQUESTS/ACOUSTICS_*.md`. GPU solves for this lane authorised by the owner 2026-12-16 (00:34, 01:22, 02:37). No Git, shared-code edits, purchases or fabrication.
 
 ## Assignment
 
@@ -15,6 +17,26 @@ A defensible shortlist of complete compact active two-way speakers (DSP, externa
 - `docs/evidence/reference_speaker_2026-12-14/` (single decision record `DECISION_RECORD.md`, snapshots v1-v3, `data/`, `scripts/`, `configs/`, `figures/`)
 - `docs/evidence/crowex_1in_system_2026-12-14/`, `crowex_1in_loading_2026-12-14/`, `acoustic_audit_senior_review_2026-12-14/`
 - Earlier shared-code hunks are Engineering's now; this lane does not edit them.
+
+## Session 2026-12-16 night — checkpoint 02:38 ET
+- **On the GPU now:** horn CMA with the woofer handoff, `runs/pinched_cma_2026-12-16/` (STATUS.md, PAUSE, STOP). Yields the GPU for 20 s between 55-horn chunks (about 40 min). Check-in 09:39 ET.
+- The earlier pull-up batch failed (GPU busy) and `speaker_loop` is stopped. Both are replaced by this run.
+- Request to Engineering: `REQUESTS/ACOUSTICS_2026-12-16_horizontal_handoff_and_search_stops.md`.
+
+## Session 2026-12-15 late evening — checkpoint 23:38 ET
+- X08 220/+70 is the symmetric lead (2.11 at 882 Hz, all strict gates pass). Asymmetric E1_D80 at +80 reaches 2.07. Record A4.
+- live48 searches stop at ineligible seeds; owner wants the 5° angle gate report-only in exploration (requests T2318, T2337).
+- Next solves requested: E1_D80 and D60_F3 at +70, then their standalone HF (`ACOUSTICS_2026-12-15T2338_asymmetric_X08_works_next_solves.md`).
+
+## Session 2026-12-15 evening — checkpoint 22:27 ET
+| Deliverable | Where | State |
+|---|---|---|
+| **X08 beats X04 at 220/+80** on the gates (900 Hz +0.22 against -0.19 dB) and overall at every crossing | record A3.1-A3.2; `scripts/xo220.py`, `gate220*.py`, `data/xo220/gate_table.csv` | done |
+| **Best overall crossover:** horn LR2 / woofer LR8. X08 at an actual 833 Hz: loss 2.08, passes every existing gate; at 882 Hz: 2.49 | `scripts/final220*.py`, `data/xo220/final_valid.csv`, `figures/xo220_overall.png` | done |
+| Main limit: the overhanging horn disturbs the woofer (X04 5.0, X08 4.1 dB rms); removing that is worth up to 1.0 in loss at 882 Hz | record A3.2 | done |
+| 220 mm prediction scored: 900 Hz for X04 **failed** | record A3.4 | done |
+| E1_D80 matched comparison specified with clearances, ceiling, prediction and falsifier | `REQUESTS/ACOUSTICS_2026-12-15T2227_x08_overall_crossover_and_next_solves.md` | requested, second |
+| X08 normal-position solve | same request | requested, **first** |
 
 ## Session 2026-12-15 morning — checkpoint 09:17 ET
 | Deliverable | Where | State |
@@ -70,11 +92,26 @@ A defensible shortlist of complete compact active two-way speakers (DSP, externa
 | dd78 10" evidence independently confirmed (2.546322475481575 under fixed 800 LR2 SCREEN_ONLY); 800/850 LR4 robustness retained separately | record | noted |
 
 ## NEXT (resume here after any compaction)
-1. X04 220 mm cases (`system_runs/campaign_home_2026-12-11_epw8/cases/40a696512195__10in_28L__spacing220_p80` / `_p120`, control `…__control_nominal`): check identity and the frozen sha, compare the woofer
-   and horn fields separately (as `r1_decompose.py`), same DSP then refined robust refit at 800/850/900/1000 (`x04_r1_bracket.fine`), signed V (`signed_v.py`).
-2. X08 standalone + bands A/B: compare with the prediction in T0916 section 6; pass → installed at 220 mm / +80.
-3. If woofer scattering blocks 1000 Hz: specify E1_D80 on the same body, pose and throat axis.
-4. Components: 1-inch driver evidence at 900-1000 Hz and body clearance at 220 mm.
+
+**2026-12-16 12:48 ET:** base is now the proven wide horn with ten knobs (DECISION_RECORD A11). N, T, P and fitted T10, L15, L16 solved. v25 is running again; `wall_night.py` then solves L01-L14, R1-R2 and W01-W31 once each. Next: ten-knob CMA if the owner agrees; fitted horn from the proven body; top octave.
+
+**2026-12-16 11:30 ET:** queue order behind v25: T01-T16 (designed from 755 solved wide horns), P1-P5 (proven wide horns to 16 kHz), L01-L16, R1-R2, W01-W31. One solve each, then reassess with the owner. Width free to 450 mm, soft. Rules: `docs/knowledge/typologies/wide_horn_design_rules.md`.
+
+**2026-12-16 10:54 ET, owner:** W01-W31 get ONE solve each, no knob test and no CMA.
+
+**2026-12-16 10:35 ET:** v25 queue still running (`runs/variants25_2026-12-16/`; do not pause it, owner). Behind it: the corrected W01-W31 set with 20 independent knobs (`runs/wall_law_2026-12-16/STATUS.md`, `KNOBS.md`; revised 10:50, 20 knobs, references R1 and R2 first; runner `scripts/wall_night.py`). When results arrive: compare R1 with R2, then W04 (no pinch), W07 (no lead), W27 (no blend) and W30-W31 (longer throat) with W01, then update `docs/knowledge/GEOMETRY_LOG.md` and KH-047. Details: DECISION_RECORD A10.
+- **A. Running:** 25 true-pinch variants, owner-approved 09:25 (record A9), `runs/variants25_2026-12-16/STATUS.md`. Next: extend the best 4-6 with many more solves, then full-model BEM and a 16 kHz solve of the trimmed shape.
+- **B. Long throat (owner, 16 Dec 08:59; queued, not urgent).** AudioHorn horns in the owner's photos have a much longer narrow throat than ours and are said to keep a wide pattern at high frequency. Question: how does a long throat keep about 80 x 50 up high?
+  - Working hypothesis [unverified]: the high-frequency angle is set by the width of the slot where the walls start to open, and by those walls, not by the length behind it. The length mostly adds loading lower down.
+  - Test, after A: the approved pinch with 0 / 25 / 50 mm (real size) of extra slowly opening narrow passage, same mouth and same slot width, solved to 16 kHz.
+  - Read: H and V to 16 kHz, Re z at 830-1200 Hz, impedance ripple, on-axis dips. Known risk: the 61 mm passage (36 mm scale) in Track C raised Re z at 1-2 kHz but also its ripple (0.04 to 0.21).
+  - Check their published data first (RX25 / RX28 are the 1-inch models); maker plots are not proof.
+00. **16 Dec 01:13:** pull-up batch (`scripts/pull_batch.sh`, 13 installed cases + standalones) queued detached; log `data/xo220/pull_batch.log`. After PULLDONE score `cases/pull_*` with the equal-budget search (each case has its own standalone in `runs/pull_*`), compare with X08 +70 arms and, on the 12-inch, with 7432 R1.
+0. **16 Dec:** +70 asymmetric solves done (record A5). Batch `owner_batch_2026-12-16.sh` running; outputs in `runs/analysis/owner_batch_2026-12-16/`. When BATCHDONE: treble of the asymmetric arms, then score X09 installed against X08 +70.
+1. E1_D80 / D60_F3 at 220/+70: run `scripts/asym_x08_search.py` (picks up solved `w48_9a4efec481a3__*` cases), compare with the frozen predictions in the newest request.
+2. Asymmetric standalone HF: check 12.7 and 16 kHz, signed vertical edges; replace the borrowed curve above 4 kHz.
+3. live48 arms once the gate is report-only: `final220_cases.py` on the top few per arm.
+4. Components: BMS 4550 low-band curves at 830-900 Hz.
 
 ## Completed in v4.1 (bounded closeout; no scoring work open)
 
@@ -102,13 +139,13 @@ Earlier: v1-v3 records, frozen R1 prediction (sha256 `eeb348d0...a37b`), 4-rule 
 
 ## Blockers
 
-None for CPU work. Waiting: X04 220 mm cases (queued behind the 10C search), then X08.
+None for CPU work. Waiting: X08 normal-position solve; half-span installed builder for E1_D80.
 
 ## Required inputs
 
 | From | Needed |
 |---|---|
-| Engineering | X04 220 mm cases; X08 standalone and bands; reference plane/area and complex source normalisation for L2 (`z_throat` convention itself is in response metadata) |
+| Engineering | X08 normal position; E1_D80 installed; reference plane/area and complex source normalisation for L2 (`z_throat` convention itself is in response metadata) |
 | Components | Driver PWT / impedance / distortion data in the order of request T2200; open woofer mechanical fields |
 
 ## Requests (priority R1, R5, R2, R7, R6, R4; R8 deferred)

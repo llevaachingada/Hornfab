@@ -36,7 +36,9 @@ def _ref_for(prefix: str) -> str:
 
 
 def test_library_finds_reference_cases_with_metadata_only():
-    out = LIB.installed_library(REPO, {"box": ["10in_28L"], "state": ["solved"], "limit": ["50"]})
+    # The live store has grown past 50 solved 10in_28L rows; request the documented max page
+    # so the four reference rows are all in the first page (assertions unchanged).
+    out = LIB.installed_library(REPO, {"box": ["10in_28L"], "state": ["solved"], "limit": ["200"]})
     assert out["ok"] is True
     by_prefix = {r["physical_identity"][:12]: r for r in out["rows"] if r["physical_identity"]}
     for prefix in ("3df315a92d14", "e980b2832663", "9f35cb20962b", "d3f60ab13142"):

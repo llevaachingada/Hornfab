@@ -1,0 +1,20 @@
+{
+  "P3 aligned": {
+    "spacing": 220,
+    "back_depths_mm": [
+      17.0,
+      17.0,
+      17.0
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.404570416208227
+      },
+      {
+        "projection": 17.0,
+        "sampled_gap_mm": 7.392897465784229
+      }
+    ]
+  }
+}

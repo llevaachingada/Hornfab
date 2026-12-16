@@ -36,6 +36,13 @@ Design (plan section 5.2):
 Scoring stays where it was: curves are stored per frequency grid and ranked by the existing query
 engine (:meth:`query.Snapshot.from_state`). Goal briefs and profiles are WP3.
 
+Response-derived features (features-v1: main-lobe width and censoring, detached-lobe level, DI,
+balloon lobes, Re(z_throat)) are derived from the stored ``response.npz`` with
+:func:`features.derive` and carried in ``features_blob``/``features_json``, so the live snapshot
+answers every published feature filter the same way the builder's generation does. Derivation is
+never done inside :func:`snapshot`: that path only decodes stored columns. ``backfill_features()``
+(or ``live --backfill-features``) fills rows indexed before the columns existed.
+
 ``seal()`` publishes an immutable generation with the proven builder (``build.build``) and records
 which revision it sealed. It re-reads the sources rather than copying the database, so the sealed
 generation is byte-for-byte what every reader already understands; the live index never has to
@@ -77,6 +84,19 @@ MAX_PARSE_FAILURES = 3
 #: 7.5 kHz (the last stored bin may be a hair over 8 kHz).
 BAND_MIN_HZ, BAND_MAX_HZ = 900.0, 7500.0
 STATES = ("scorable", "band_short", "duplicate", "no_metrics", "refused", "failed", "pending", "error")
+#: Response-derived arrays stored per occurrence, named exactly as the published generation's
+#: per-grid arrays (``build.FEATURE_ARRAYS``). ``fdi`` is ``features.derive``'s ``di``: the stored
+#: name avoids colliding with the curve column ``di`` (band DI). Order is part of the blob identity.
+FEATURE_ARRAYS = ("ml_h", "ml_v", "ml_h_cens", "ml_v_cens", "cut_out_h", "cut_out_v", "fdi", "lobe_out",
+                  "islands", "re_z")
+#: array name -> ``features.derive`` key (only where the names differ).
+_FEAT_SRC = {"fdi": "di"}
+#: The observation ``features`` block, field for field what ``build._derive_features`` writes.
+_OBS_FEATURE_KEYS = ("status", "schema", "method", "conv_key", "reasons", "balloon_grid",
+                     "loading_onset_hz", "loading_status", "distance_m", "source_motion_recorded",
+                     "source_motion", "source_motion_basis")
+#: Rows per derivation chunk, mirroring ``build._derive_features`` (250 files per worker task).
+FEATURE_CHUNK = 250
 #: ``status.json`` error prefixes that are cheap refusals (the shape or mesh was rejected before a
 #: solve), not solver failures. The prefix is the recorder's own envelope class, never invented here.
 _REFUSAL_PREFIXES = ("invalid_geometry", "invalid_envelope", "invalid_params", "mesh_too_large",
@@ -96,6 +116,7 @@ CREATE TABLE IF NOT EXISTS occurrences (
     metrics_sha TEXT, sig TEXT, sig_deep TEXT, physical_id TEXT, response_digest TEXT, dup_of TEXT,
     response_conflict INTEGER NOT NULL DEFAULT 0,
     dims_json TEXT, scalars_json TEXT, curves_blob BLOB, grid TEXT,
+    features_blob BLOB, features_json TEXT, features_sig TEXT,
     native_j REAL, n_dof INTEGER, has_response INTEGER, has_mesh INTEGER,
     method TEXT, family TEXT, brief_name TEXT, driver_exit_radius_mm REAL, distance_m REAL,
     parse_failures INTEGER NOT NULL DEFAULT 0,
@@ -353,6 +374,251 @@ def _decode_curves(blob) -> dict | None:
         return None
 
 
+# ------------------------------------------------------- response features (features-v1)
+#
+# The live index carries the same response-derived arrays as a published generation, so every
+# feature filter and ranking answers over live rows identically. Derivation is ``features.derive``
+# (read-only, zero BEM); only the *storage* lives here: a zlib-compressed float64 matrix with the
+# grid identity and the observation ``features`` block beside it in ``features_json``.
+#
+# ``snapshot()`` only decodes these columns - it never opens a response file or the archive.
+
+def _size_block(ddir: Path) -> dict | None:
+    """The archive size block for a folder read outside a sweep (backfill): scope re-read from disk.
+
+    Only ``scope`` is consulted by queries (``size_basis=recorded_scope``); the wording mirrors
+    ``archive.read_occurrence``'s block so a backfilled row and a swept row say the same thing.
+    """
+    from . import archive as A
+    meta = A._json(ddir / "mesh_meta.json")
+    status = A._json(ddir / "status.json")
+    if meta is None and status is None:
+        return None
+    scope, scope_src = A._scope(meta, status)
+    return {"scope": scope, "scope_source": scope_src, "reason": None,
+            "basis": "mirrored solve-domain bbox; not a manufacturing envelope or product fit"}
+
+
+def _feature_matrix(f: dict):
+    """``features.derive`` output as a (len(FEATURE_ARRAYS), n_freqs) float64 matrix, or None.
+
+    A missing/non-finite element is NaN, exactly the ``build.py`` ``vec()`` fallback; a derivation
+    that did not succeed has no matrix at all (no blob is stored). The values are bit-identical to
+    ``derive``'s lists because nothing is re-computed here.
+    """
+    import numpy as np
+    freqs = f.get("freqs") if f.get("status") == "ok" else None
+    if not isinstance(freqs, list) or not freqs:
+        return None
+    n = len(freqs)
+    m = np.full((len(FEATURE_ARRAYS), n), np.nan)
+    for i, k in enumerate(FEATURE_ARRAYS):
+        v = f.get(_FEAT_SRC.get(k, k))
+        if not isinstance(v, list) or len(v) != n:
+            continue
+        for j, x in enumerate(v):
+            try:
+                m[i, j] = float(x)
+            except (TypeError, ValueError):
+                pass                       # None / non-numeric stays NaN
+    return m
+
+
+def _encode_features(matrix) -> bytes | None:
+    """zlib over the little-endian float64 bytes (the same family as ``curves_blob``)."""
+    import numpy as np
+    if matrix is None:
+        return None
+    a = np.ascontiguousarray(np.asarray(matrix, dtype="<f8"))
+    if a.ndim != 2:
+        return None
+    return zlib.compress(a.tobytes(), 6)
+
+
+def _decode_features(blob, n_arrays: int, n_freqs: int):
+    """The inverse of :func:`_encode_features`; None when the bytes do not have that shape."""
+    import numpy as np
+    if not blob or n_arrays <= 0 or n_freqs <= 0:
+        return None
+    try:
+        raw = zlib.decompress(blob)
+    except zlib.error:
+        return None
+    if len(raw) != int(n_arrays) * int(n_freqs) * 8:
+        return None
+    return np.frombuffer(raw, dtype="<f8").reshape(int(n_arrays), int(n_freqs)).astype(float)
+
+
+def _load_json(text):
+    if not text:
+        return None
+    try:
+        v = json.loads(text)
+    except ValueError:
+        return None
+    return v if isinstance(v, dict) else None
+
+
+def _reusable_features(text) -> bool:
+    """True when a stored ``features_json`` was written by today's derivation.
+
+    ``build.py``'s occurrence cache trusts a stored derivation only when
+    ``f["schema"] == FEATURE_SCHEMA`` (build.py:232); the live row cache has the same obligation,
+    because a deep signature says the *files* did not change, not that the derivation code did. The
+    schema, the method version and the array set are all part of that identity: a row written by an
+    older implementation (or an unparseable block) is re-derived instead of silently reused.
+    """
+    from ..metrics.acoustic_v2 import METHOD_VERSION
+    from .features import FEATURE_SCHEMA
+    fj = _load_json(text)
+    if not isinstance(fj, dict):
+        return False
+    return (fj.get("schema") == FEATURE_SCHEMA
+            and fj.get("method") == METHOD_VERSION
+            and list(fj.get("arrays") or ()) == list(FEATURE_ARRAYS))
+
+
+def _features_meta(f: dict, *, size: dict | None, blob_sha: str | None = None) -> dict:
+    """``features_json``: grid identity for the blob, the obs ``features`` fields, and the size scope.
+
+    The size block is captured here (at derivation time) rather than read by ``snapshot()``: the
+    snapshot may only decode stored columns, and ``size_basis=recorded_scope`` must answer over live
+    rows the way it answers over a published generation. ``blob_sha`` binds the stored arrays into
+    the revision digest (``_bump_revision`` digests this JSON), so the page adopts new features.
+    """
+    ld = f.get("loading_default") or {}
+    conv = f.get("conventions") or {}
+    st = f.get("status", "missing")
+    sm = conv.get("source_motion")
+    freqs = f.get("freqs") if st == "ok" else None
+    reasons = list(f.get("reasons") or [])
+    if f.get("reason"):
+        reasons.append(f["reason"])
+    return {"v": 1,
+            "schema": f.get("schema"),
+            "arrays": list(FEATURE_ARRAYS),
+            "n_freqs": len(freqs) if isinstance(freqs, list) else 0,
+            "freqs_sha": _freqs_sha(freqs) if isinstance(freqs, list) and freqs else None,
+            "blob_sha": blob_sha,
+            "status": st, "method": f.get("method"), "conv_key": f.get("conv_key"),
+            "conventions": f.get("conventions"), "balloon_grid": f.get("balloon_grid"),
+            "reasons": reasons,
+            "loading_onset_hz": ld.get("onset_hz"), "loading_status": ld.get("status"),
+            "distance_m": conv.get("distance_m"),
+            "source_motion_recorded": sm,
+            "source_motion": sm or ("normal" if st == "ok" else None),
+            "source_motion_basis": "recorded" if sm else ("inferred_pre_wp5_default" if st == "ok" else None),
+            "size": dict(size) if isinstance(size, dict) and size else None}
+
+
+def _freqs_sha(freqs):
+    """The grid identity of a frequency list: the same ``archive.grid_id`` the curve grid uses."""
+    from .archive import grid_id
+    return grid_id(freqs)
+
+
+def derive_features(root: Path, rows: list[dict], *, workers: int = 1, progress=None) -> dict:
+    """Derive and store response features for occurrence rows **in place**.
+
+    Modelled on ``build._derive_features``: same applicability rule (a stored response, no refusal),
+    same 250-file chunks, same one-thread-per-worker environment before a pool is spawned. Each row
+    is a dict carrying ``key``, ``has_response``, ``sig_deep`` and optionally ``size``; the function
+    sets ``features_blob`` (None unless the derivation succeeded), ``features_json`` and
+    ``features_sig`` (the deep signature this derivation belongs to).
+
+    A derivation that refuses (missing/unreadable response) is a typed status, never an exception:
+    the row keeps its honest ``features_json`` and no blob, and the batch continues.
+    """
+    from .features import FEATURE_SCHEMA, derive_many
+    root = Path(root)
+    rep = {"derived": 0, "skipped": 0, "failed": 0, "status": {}}
+    todo: list[int] = []
+    for i, r in enumerate(rows):
+        r.setdefault("size", None)
+        if not r.get("has_response"):
+            r["features_blob"] = None
+            r["features_json"] = json.dumps(
+                {"v": 1, "schema": FEATURE_SCHEMA, "arrays": list(FEATURE_ARRAYS), "n_freqs": 0,
+                 "freqs_sha": None, "status": "missing_response", "method": None, "conv_key": None,
+                 "conventions": None, "balloon_grid": None,
+                 "reasons": ["no stored response.npz for this folder"],
+                 "loading_onset_hz": None, "loading_status": None, "distance_m": None,
+                 "source_motion_recorded": None, "source_motion": None, "source_motion_basis": None,
+                 "size": r["size"]}, sort_keys=True)
+            r["features_sig"] = None
+            rep["skipped"] += 1
+            continue
+        todo.append(i)
+    if not todo:
+        return rep
+    chunks = [todo[k:k + FEATURE_CHUNK] for k in range(0, len(todo), FEATURE_CHUNK)]
+    paths = [[str(root / rows[i]["key"] / "response.npz") for i in ch] for ch in chunks]
+
+    def take(ch, results):
+        for i, f in zip(ch, results):
+            r = rows[i]
+            f = f if isinstance(f, dict) else {"schema": FEATURE_SCHEMA, "status": "unreadable",
+                                               "reason": "derivation returned no result"}
+            st = f.get("status", "missing")
+            rep["status"][st] = rep["status"].get(st, 0) + 1
+            matrix = _feature_matrix(f)
+            r["features_blob"] = _encode_features(matrix)
+            r["features_json"] = json.dumps(
+                _features_meta(f, size=r.get("size"),
+                               blob_sha=(hashlib.sha256(r["features_blob"]).hexdigest()
+                                         if r["features_blob"] is not None else None)),
+                sort_keys=True, default=str)
+            r["features_sig"] = r.get("sig_deep") or ""
+            if r["features_blob"] is not None:
+                rep["derived"] += 1
+            else:
+                rep["failed"] += 1
+        if progress:
+            progress({"features_derived": rep["derived"], "of": len(todo)})
+
+    if workers and int(workers) > 1 and len(todo) > 500:
+        for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+            os.environ.setdefault(var, "1")
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=int(workers)) as ex:
+            for ch, res_ in zip(chunks, ex.map(derive_many, paths)):
+                take(ch, res_)
+    else:
+        for ch, ps in zip(chunks, paths):
+            take(ch, derive_many(ps))
+    return rep
+
+
+def _obs_features(fj: dict | None, *, has_response: bool) -> dict:
+    """The observation ``features`` block: build.py's field set, read from the stored JSON only.
+
+    A row with no stored derivation says so instead of pretending: ``missing_response`` when the
+    folder has no ``response.npz``, ``not_indexed`` when it does but this index has not derived it
+    yet. Both leave ``distance_m``/``source_motion`` unset, so a distance or source filter counts
+    the row as unknown - exactly how a published row without features behaves.
+    """
+    if isinstance(fj, dict):
+        return {k: fj.get(k) for k in _OBS_FEATURE_KEYS}
+    if not has_response:
+        reason = "no stored response.npz for this folder"
+        st = "missing_response"
+    else:
+        reason = "response features not derived for this row yet; run live --backfill-features"
+        st = "not_indexed"
+    return {"status": st, "schema": None, "method": None, "conv_key": None, "reasons": [reason],
+            "balloon_grid": None, "loading_onset_hz": None, "loading_status": None, "distance_m": None,
+            "source_motion_recorded": None, "source_motion": None, "source_motion_basis": None}
+
+
+def _feature_column(vec, n: int):
+    """One row of a grid array, NaN-filled to ``n`` bins when absent (``build.py``'s ``vec()``)."""
+    import numpy as np
+    out = np.full(int(n), np.nan)
+    if vec is not None and len(vec) == n:
+        out[:] = vec
+    return out
+
+
 # ------------------------------------------------------------------ the indexer
 
 class LiveIndex:
@@ -389,9 +655,10 @@ class LiveIndex:
         if schema != LIVE_SCHEMA:
             raise LiveIndexError(f"{self.db} schema {schema!r}; delete it to rebuild as {LIVE_SCHEMA}")
         cols = {r[1] for r in self.con.execute("PRAGMA table_info(occurrences)")}
-        for name in ("sig_deep",):
+        for name, typ in (("sig_deep", "TEXT"), ("features_blob", "BLOB"), ("features_json", "TEXT"),
+                          ("features_sig", "TEXT")):
             if name not in cols and writable:
-                self.con.execute(f"ALTER TABLE occurrences ADD COLUMN {name} TEXT")
+                self.con.execute(f"ALTER TABLE occurrences ADD COLUMN {name} {typ}")
         tcols = {r[1] for r in self.con.execute("PRAGMA table_info(tiers)")}
         for name, typ in (("designs_mtime_ns", "INTEGER"),):
             if name not in tcols and writable:
@@ -487,8 +754,8 @@ class LiveIndex:
             # Include nested tiers, preserving the old path-prefix check.
             parts = k.split("/")
             pending_ancestors.update("/".join(parts[:i]) for i in range(1, len(parts)))
-        known = {r[0]: (r[1], r[2], r[3], r[4]) for r in self.con.execute(
-            "SELECT key, sig, sig_deep, state, parse_failures FROM occurrences")}
+        known = {r[0]: (r[1], r[2], r[3], r[4], r[5]) for r in self.con.execute(
+            "SELECT key, sig, sig_deep, state, parse_failures, features_sig FROM occurrences")}
         seen: set[str] = set()
         report = {"level": level, "tiers": 0, "new": 0, "changed": 0, "pending_checked": 0,
                   "removed": 0, "errors": 0, "skipped_tiers": 0}
@@ -588,6 +855,7 @@ class LiveIndex:
                     "scalars_json": json.dumps(occ.get("scalars") or {}),
                     "curves_blob": _encode_curves(curves) if curves.get("freqs_hz") else None,
                     "grid": _grid_of(curves),
+                    "features_blob": None, "features_json": None, "features_sig": None,
                     "native_j": occ.get("native_j"), "n_dof": occ.get("n_dof"),
                     "has_response": int(bool(occ.get("has_response"))),
                     "has_mesh": int(bool(occ.get("has_mesh"))),
@@ -596,6 +864,26 @@ class LiveIndex:
                     "driver_exit_radius_mm": trow["driver_exit_radius_mm"],
                     "distance_m": trow["distance_m"],
                 }
+                # Response-derived features ride with the row (WP3+ parity): derived here for a new
+                # or changed folder whose stored derivation is not for this deep signature, exactly
+                # like build.py derives for the representative observations it is about to publish.
+                # A re-read that leaves the deep signature alone reuses the stored derivation *only*
+                # when it was written by today's derivation (same schema, method and array set), so a
+                # cheap folder sweep neither pays for unchanged responses nor keeps a stale one.
+                row["size"] = occ.get("size")
+                reused = False
+                if prev is not None and prev[4] == deep_sig and deep_sig:
+                    stored = self.con.execute(
+                        "SELECT features_blob, features_json, features_sig FROM occurrences "
+                        "WHERE key=?", (key,)).fetchone()
+                    if stored is not None and _reusable_features(stored[1]):
+                        (row["features_blob"], row["features_json"], row["features_sig"]) = stored
+                        reused = True
+                if not reused:
+                    frep = derive_features(self.root, [row], workers=1)
+                    report["features_derived"] = report.get("features_derived", 0) + frep["derived"]
+                    report["features_refused"] = report.get("features_refused", 0) + frep["failed"]
+                row.pop("size", None)
                 if prev is None:
                     report["new"] += 1
                 elif prev[0] != sig or prev[1] != deep_sig or prev[2] != state:
@@ -646,7 +934,8 @@ class LiveIndex:
         rev = -1
         cols = ("key", "run", "tier", "design_hash", "state", "reason", "base_state", "metrics_sha", "sig",
                 "sig_deep", "physical_id", "response_digest", "dup_of", "response_conflict", "dims_json",
-                "scalars_json", "curves_blob", "grid", "native_j", "n_dof", "has_response", "has_mesh",
+                "scalars_json", "curves_blob", "grid", "features_blob", "features_json", "features_sig",
+                "native_j", "n_dof", "has_response", "has_mesh",
                 "method", "family", "brief_name", "driver_exit_radius_mm", "distance_m")
         sql = (f"INSERT INTO occurrences ({', '.join(cols)}, parse_failures, added_revision, updated_revision, updated_utc) "
                f"VALUES ({', '.join('?' for _ in cols)}, 0, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET "
@@ -721,7 +1010,8 @@ class LiveIndex:
     def _bump_revision(self) -> int:
         rows = self.con.execute(
             "SELECT key, state, coalesce(dup_of,''), coalesce(metrics_sha,''), coalesce(dims_json,''), "
-            "coalesce(scalars_json,''), coalesce(native_j,''), coalesce(method,''), coalesce(brief_name,'') "
+            "coalesce(scalars_json,''), coalesce(native_j,''), coalesce(method,''), coalesce(brief_name,''), "
+            "coalesce(features_json,'') "
             "FROM occurrences ORDER BY key").fetchall()
         digest = _sha_text(repr(rows))
         if digest != self._get_meta("content_sha"):
@@ -736,6 +1026,64 @@ class LiveIndex:
             "added_revision=CASE WHEN added_revision<0 THEN ? ELSE added_revision END, "
             "updated_revision=CASE WHEN updated_revision<0 THEN ? ELSE updated_revision END", (rev, rev))
         return rev
+
+    # -- response features backfill --------------------------------------------------
+    def backfill_features(self, *, workers: int = 1, batch: int = BATCH, window: int = 1000,
+                          progress=None) -> dict:
+        """Derive response features for indexed rows that have a stored response and no blob.
+
+        The pre-WP3 database (and any row whose folder was never re-read) carries curves but no
+        response-derived arrays. This walks those rows in key order, derives with
+        :func:`derive_features` (``workers`` processes for bulk runs) and commits every ``batch``
+        rows, so an interrupted run resumes where it stopped.
+
+        The cursor is a keyset (``key > last``), not an offset: a response that refuses to derive
+        keeps a NULL blob for the next run but can never stall this one, and no row is visited twice.
+        """
+        rep = {"selected": 0, "derived": 0, "skipped": 0, "failed": 0, "batches": 0, "status": {}}
+        last = ""
+        span = max(int(batch), int(window))
+        while True:
+            rows = [dict(zip(("key", "has_response", "state", "dup_of", "sig_deep", "features_json"), r))
+                    for r in self.con.execute(
+                        "SELECT key, has_response, state, dup_of, sig_deep, features_json FROM occurrences "
+                        "WHERE features_blob IS NULL AND has_response=1 AND key > ? ORDER BY key LIMIT ?",
+                        (last, span)).fetchall()]
+            if not rows:
+                break
+            rep["selected"] += len(rows)
+            for r in rows:
+                # Keep a size block the sweep already captured; only a row that predates the
+                # features columns has to re-read its own folder for the scope.
+                fj = _load_json(r["features_json"])
+                size = fj.get("size") if isinstance(fj, dict) else None
+                r["size"] = size if isinstance(size, dict) else _size_block(self.root / r["key"])
+            sub = derive_features(self.root, rows, workers=workers, progress=progress)
+            for k in ("derived", "skipped", "failed"):
+                rep[k] += sub[k]
+            for name, n in (sub.get("status") or {}).items():
+                rep["status"][name] = rep["status"].get(name, 0) + n
+            for k in range(0, len(rows), int(batch)):
+                self._write_features(rows[k:k + int(batch)])
+                rep["batches"] += 1
+            if progress:
+                progress(rep)
+            last = rows[-1]["key"]
+        if rep["derived"]:
+            self._bump_revision()          # the derived features are content the page must adopt
+        return rep
+
+    def _write_features(self, rows: list[dict]):
+        self.con.execute("BEGIN")
+        try:
+            for r in rows:
+                self.con.execute(
+                    "UPDATE occurrences SET features_blob=?, features_json=?, features_sig=? WHERE key=?",
+                    (r.get("features_blob"), r.get("features_json"), r.get("features_sig"), r["key"]))
+            self.con.execute("COMMIT")
+        except Exception:
+            self.con.execute("ROLLBACK")
+            raise
 
     # -- accounting and status -----------------------------------------------------
     def accounting(self) -> dict:
@@ -940,21 +1288,34 @@ def snapshot(root: Path, *, out_dir="runs/explorer", db_path=None, include_ledge
                                      "source_cap, symmetry, distance_m, generator, run_status, config_sha "
                                      "FROM tiers ORDER BY tier_root")]
         ledger = _ledger_overlay(root, Path(out_dir_published)) if include_ledger else {}
+        # A database written before the features columns existed is still readable: the reader
+        # selects NULL for them instead of failing on an unknown column.
+        ocols = {r[1] for r in idx.con.execute("PRAGMA table_info(occurrences)")}
+        feat_cols = ("features_blob, features_json"
+                     if {"features_blob", "features_json"} <= ocols else "NULL, NULL")
         obs: list[dict] = []
         grids: dict[str, dict] = {}
+        conventions: dict = {}
         for r in idx.con.execute(
                 "SELECT key, run, tier, design_hash, state, reason, metrics_sha, physical_id, dup_of, "
                 "response_conflict, dims_json, scalars_json, curves_blob, grid, native_j, n_dof, "
-                "has_response, has_mesh, method, family, brief_name, driver_exit_radius_mm, distance_m "
-                "FROM occurrences ORDER BY key"):
+                "has_response, has_mesh, method, family, brief_name, driver_exit_radius_mm, distance_m, "
+                f"{feat_cols} FROM occurrences ORDER BY key"):
             (key, run, tier, h, state, reason, msha, pid, dup_of, conflict, dims_json, scalars_json,
              blob, gid, native_j, n_dof, has_resp, has_mesh, method, family, brief_name, radius,
-             distance) = r
+             distance, fblob, fjson) = r
             if state in ("pending", "failed", "refused", "error", "no_metrics"):
                 exclusion = state
             else:
                 exclusion = None
             curves = _decode_curves(blob) or {}
+            fj = _load_json(fjson)
+            # build.py's applicability rule (:224): a duplicate link and an excluded row carry no
+            # observation features at all - the published generation leaves them ``None``, which is
+            # what makes ``snap.distances`` and the distance/source/conv filters answer the same.
+            applicable = exclusion is None and dup_of is None
+            feats = _obs_features(fj, has_response=bool(has_resp)) if applicable else None
+            size = fj.get("size") if isinstance(fj, dict) else None
             i = len(obs)
             obs.append({
                 "key": key, "run": run, "design_hash": h, "tier": tier,
@@ -963,7 +1324,8 @@ def snapshot(root: Path, *, out_dir="runs/explorer", db_path=None, include_ledge
                 "has_response": bool(has_resp), "has_mesh": bool(has_mesh),
                 "dims_mm": json.loads(dims_json) if dims_json else None,
                 "dims_source": "recorded" if dims_json else None,
-                "size": {"scope": "unknown", "basis": "live index"},
+                "size": dict(size) if isinstance(size, dict) and size
+                        else {"scope": "unknown", "basis": "live index"},
                 "scalars": json.loads(scalars_json) if scalars_json else {},
                 "native_j": native_j, "n_dof": n_dof,
                 "exclusion": exclusion, "error": reason if exclusion else None,
@@ -971,8 +1333,7 @@ def snapshot(root: Path, *, out_dir="runs/explorer", db_path=None, include_ledge
                 "dup_of": dup_of, "dup_keys": [], "physical_id_conflict": bool(conflict),
                 "grid": gid, "solver_sha": None,
                 "brief_name": brief_name, "driver_exit_radius_mm": radius, "distance_m": distance,
-                "features": {"status": "not_indexed", "distance_m": distance,
-                             "reasons": ["live index stores curves; response features are WP3+"]},
+                "features": feats,
                 "live_state": state,
             })
             f = curves.get("freqs_hz")
@@ -982,16 +1343,43 @@ def snapshot(root: Path, *, out_dir="runs/explorer", db_path=None, include_ledge
             if g is None:
                 n = len(f)
                 g = grids[gid] = {"freqs": np.asarray([float(x) for x in f], float),
-                                  "rows": [], "bw_h": [], "bw_v": [], "di": []}
+                                  "rows": [], "bw_h": [], "bw_v": [], "di": [],
+                                  **{k: [] for k in FEATURE_ARRAYS}}
+            nf = len(g["freqs"])
             g["rows"].append(i)
             for name, src in (("bw_h", "bw_h_deg"), ("bw_v", "bw_v_deg"), ("di", "di_db")):
                 v = curves.get(src)
                 arr = (np.asarray([np.nan if x is None else float(x) for x in v], float)
-                       if isinstance(v, list) and len(v) == len(g["freqs"]) else np.full(len(g["freqs"]), np.nan))
+                       if isinstance(v, list) and len(v) == nf else np.full(nf, np.nan))
                 g[name].append(arr)
+            # Response-derived arrays: decode the stored blob. build.py's rule is mirrored exactly -
+            # a duplicate link, an excluded row or a derivation on another frequency grid contributes
+            # NaN bins, never values from a different measurement.
+            vec = None
+            if fblob and isinstance(fj, dict) and list(fj.get("arrays") or ()) == list(FEATURE_ARRAYS):
+                n_fr = int(fj.get("n_freqs") or 0)
+                if fj.get("freqs_sha") != gid or n_fr != nf:
+                    if applicable:
+                        feats["status"] = "grid_mismatch"
+                else:
+                    vec = _decode_features(fblob, len(FEATURE_ARRAYS), n_fr)
+                    if vec is None and applicable:
+                        feats["status"] = "unreadable"       # derive's own word for a bad payload
+            if not applicable:
+                vec = None
+            for row_i, name in enumerate(FEATURE_ARRAYS):
+                g[name].append(_feature_column(None if vec is None else vec[row_i], nf))
+            # meta["conventions"]: build.py keys its comparability table by conv_key over the
+            # applicable rows that derived successfully (build.py:277-280). query.normalize validates
+            # conv= against exactly this table, so a live generation that omitted it refused every
+            # conv query that a published generation accepts.
+            if applicable and isinstance(fj, dict) and fj.get("status") == "ok":
+                ck = fj.get("conv_key")
+                entry = conventions.setdefault(ck, {"conventions": fj.get("conventions"), "n": 0})
+                entry["n"] += 1
         for g in grids.values():
             g["rows"] = np.asarray(g["rows"], np.int64)
-            for k in ("bw_h", "bw_v", "di"):
+            for k in ("bw_h", "bw_v", "di", *FEATURE_ARRAYS):
                 g[k] = np.asarray(g[k], float)
         by_key = {o["key"]: o for o in obs}
         for o in obs:
@@ -1004,6 +1392,7 @@ def snapshot(root: Path, *, out_dir="runs/explorer", db_path=None, include_ledge
             "built_utc": idx._get_meta("last_scan_utc"), "cohort": "live_index",
             "sources": {"runs_dir": idx.runs_dir, "live_db": str(idx.db)},
             "scan_stats": {"live_revision": rev},
+            "conventions": conventions,
             "observations": obs, "proposals": [], "tiers": tiers,
         }
         return Snapshot.from_state(state, grids)

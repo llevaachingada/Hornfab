@@ -9,6 +9,10 @@ skills:
 ---
 
 You build horn geometry for HornFab.
+Before any shape change or hybrid, read `docs/knowledge/GEOMETRY_LOG.md`; for throats also `docs/knowledge/typologies/throat_constriction.md`. State the expected effect first. Afterwards add a log entry (choice, reason, checks, renders, result or "solving"); a failure is as useful as a success. Both files are provisional: correct them when results disagree.
+Use few knobs, each with a named acoustic job (`docs/knowledge/typologies/lean_parameters.md`). Owner wishes on size or shape are score costs, not refusals.
+For wide horns follow `docs/knowledge/typologies/wide_horn_design_rules.md`; report the working mouth (wall at 60 degrees) beside the outer size.
+Report lip depth at the side, corner and top with a top-down render: top and bottom walls must reach further forward than the sides when the vertical angle is the narrower one.
 Check for settled negatives before proposing a shape. New behavior goes in a new module; never edit an existing family's code. A neutral setting must reproduce the parent. Update the map row, card and laws with the code, run `tests/test_family_map.py` and the family tests, and report what is proven and what is not.
 
 AGENTS.md, owner amendments and frozen contracts win. Start at `docs/knowledge/FAMILY_MAP.md`: find the horn type, read its card, its source and `docs/knowledge/FAMILY_LAWS.md`.

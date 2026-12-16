@@ -1,5 +1,11 @@
 # Code map
 
+## Development snapshot additions (2026-12-16; validation pending)
+
+- QD archive selection: `hornlab_search/design_intelligence/qd_acoustics.py`, `qd_geometry.py`, `qd_portfolio.py`, `qd_selection.py`; tests `tests/test_di_qd_portfolio.py`.
+- Component assembly and installed preview: `hornlab_search/system/component_assembly.py`, `gui/data_installed_preview.py`, `gui/static/hw_installed_preview.js`, `tools/system/cabinet_reference.py`, `tools/system/component_assembly_check.py`; tests under `tests/system/`.
+- Explorer live: `hornlab_search/explorer/live.py`, `explorer/__main__.py`, `tests/test_explorer_live.py`. See [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
+
 ## Throat-loading scoring transition (2026-12-16; planned)
 
 [Senior handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md). Current legacy costs: `hornlab_search/objective/scalar_v7.py::_load_v7` (inherited v11), `search/home_fitness.py::load_deficit`, `search/evaluate.py` fitness dispatch; experimental R3/R4 and x18 mapping in `docs/evidence/reference_speaker_2026-12-14/scripts/handoff_cma.py`. Reuse `metrics/loading.py`, `metrics/reflection.py`, `objective/loading_policy.py`, `tools/analysis/xo_loading_report.py`, `driver/compression.py`; newer C4/C5: `search/home_fitness_composite.py`, `metrics/loading_labels.py`, `tools/analysis/loading_label_audit.py`, [metric BO restoration](evidence/metric_bo_restore_2026-12-16/README.md). C5 labels/constraints are research-only; do not turn them into acoustic gates. C4 excludes unsupported labels in training but retains legacy F; coordinate a new versioned component/identity rather than silently changing it. New objective not yet wired. At promotion update actual registered ID, dispatch, config, cache/resume identity, BO/CMA proposal/ranking paths, GUI/Explorer, default templates, tests and agent routing.
@@ -530,3 +536,9 @@ tools/analysis/oneinch_installed_pair.py  One-inch installed spacing study: fixe
 hornlab_search/system/alignment_refinement.py  Bounded CPU coarse+fine delay/gain refinement of installed alignment close misses on stored fields (senior 2026-12-15 grids, exact 25-point tolerance verification, nominal/worst/limiting reported separately; reporting only, no scoring change). Tests: `tests/system/test_alignment_refinement.py`.
 search.speaker_placement (config.py SearchSettings, opt-in)  Spacing-first placement for speaker_v1 evaluations: throat-ring-derived pose + pinned box through search/evaluate.py into speaker_terms_for; absent block is the legacy flush path byte-identical. Tests: placement section of `tests/test_rev6_speaker_fitness.py`.  
 hornlab_search/components/  read-only component library (additive 2026-12-14): companions.py (economics/mechanical schemas), library.py (joined immutable records), selection.py (deterministic filters + Pareto with explicit unknowns), enclosure.py (bounded compact LF comparison on tools/bassbox via system/bass_reference), __main__.py (CLI). Never imported by the search/solver/scoring/campaign/GUI path.
+
+- [P3 saddle and rollback sections](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md) A12. Local scripts in [reference speaker](evidence/reference_speaker_2026-12-14/scripts/) include nest21, nest21_pockets, render_nest21, rollback_sections, p3_saddle, p3_cma21, p3_dispatch, replay_signed_hf, replay_x08_fixed and recover_variants.
+
+system/component_assembly.py  CPU-only reusable acoustic component contract/inventory/evaluator (horn conversion, BL independent-cabinet import, nearest-direction + delay-compensated interpolation, exact receiver propagation, cuts-only refusal rules, cached coherent preview); no solver/GPU/job.
+gui/data_installed_preview.py  additive Installed preview routes (/api/hw/component-inventory, /api/hw/assembly-preview): typed missing-cabinet refusal + JSON-safe preview, zero solver/job reachability.
+gui/static/hw_installed_preview.js  additive Installed 'Component preview (CPU)' mode strip/panel; refusal/piston fallback or approximate preview; no new route or physics.

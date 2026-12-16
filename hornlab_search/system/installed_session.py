@@ -858,8 +858,9 @@ def _compare(control_case, variant_case, al, *, fcs=None) -> dict:
             }
     if b["phase_check"]["err_deg_exp_minus_iwt"] > b["phase_check"]["err_deg_exp_plus_iwt"]:
         out["notes"].append(
-            "phase: the stored field convention is exp(+iwt), which contradicts solve/phasor.py; "
-            "do not export a delay")
+            "phase: the stored fields fit exp(+iwt) rather than the producer's declared "
+            "exp(-iwt) (solve/phasor.py); do not export or apply a delay without re-checking "
+            "the producer convention")
     out["notes"].append(
         "a lower l_spk is better in this research convention; it is not a preference rating")
     out["notes"].append(

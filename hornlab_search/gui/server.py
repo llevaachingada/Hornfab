@@ -810,6 +810,15 @@ class App:
             from . import data_installed_plan as PLAN
             return PLAN.installed_receipt(self.root, self.runs,
                                           str((q.get("review_id") or [""])[0]))
+        if sub == "component-inventory" and len(parts) == 1:
+            from . import data_installed_preview as PREV
+            return PREV.component_inventory(self.root, q, runs_root=self.runs)
+        if sub == "installed-previews" and len(parts) == 1:
+            from . import data_installed_preview as PREV
+            return PREV.installed_previews(self.root, q, runs_root=self.runs)
+        if sub == "installed-preview" and len(parts) == 1:
+            from . import data_installed_preview as PREV
+            return PREV.installed_preview_get(self.root, q, runs_root=self.runs)
         if sub == "stage-options" and len(parts) == 1:
             from . import data_hw_stage as HWS
             return HWS.stage_options(self.root, self.system_store)
@@ -1125,6 +1134,18 @@ class App:
                 # Pure assembly review: resolve, identity, reuse candidates. No build/solve/dispatch.
                 from . import data_installed_plan as PLAN
                 return PLAN.installed_plan(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "assembly-preview"]:
+                # CPU-only isolated-component preview; refused when no independent cabinet field
+                # exists. Never dispatches a job, solver or GPU.
+                from . import data_installed_preview as PREV
+                return PREV.assembly_preview(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "assembly-fit"]:
+                # Bounded CPU preview candidate search; returns a candidate, never applies it.
+                from . import data_installed_preview as PREV
+                return PREV.assembly_fit(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-previews", "save"]:
+                from . import data_installed_preview as PREV
+                return PREV.installed_preview_save(self.root, body or {}, runs_root=self.runs)
             raise FileNotFoundError(path)
         if head == "studies":
             from hornlab_search.studies.schema import StudyError

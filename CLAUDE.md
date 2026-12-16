@@ -1,5 +1,9 @@
 # CLAUDE.md — hornlab-search
 
+## Publication checkpoint (owner amendment 2026-12-16)
+
+Follow [AGENTS.md](AGENTS.md#owner-publication-amendment-2026-12-16): every plan names the parent integrator and includes commit, push, remote-SHA verification and final dirty-file reconciliation before handback. WIP may be published on the development branch with explicit validation status; main still requires its release gates.
+
 **Scoring/optimization:** read the [owner throat-loading transition](AGENTS.md#owner-amendment-2026-12-16-throat-loading-scoring-transition) and [implementation handoff](docs/handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) before choosing a scoring policy. Current scoring remains in force until validated promotion; afterward use the adopted policy for applicable new work, with explicit legacy exceptions only.
 
 

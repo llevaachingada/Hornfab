@@ -116,6 +116,124 @@ def _cmd_list_assets(args: argparse.Namespace) -> int:
     return 0
 
 
+def _load_json_arg(text: str | None):
+    if not text:
+        return None
+    raw = Path(text[1:]).read_text(encoding="utf-8") if text.startswith("@") else text
+    return json.loads(raw)
+
+
+def _sanitize_cli_json(value):
+    """Recursively make a typed result JSON-safe (finite floats, no ndarray/complex)."""
+    import math
+
+    if isinstance(value, dict):
+        return {str(k): _sanitize_cli_json(v) for k, v in value.items()
+                if not str(k).startswith("_")}
+    if isinstance(value, (list, tuple)):
+        return [_sanitize_cli_json(v) for v in value]
+    if isinstance(value, bool) or value is None or isinstance(value, str):
+        return value
+    try:
+        if hasattr(value, "item") and not isinstance(value, (int, float)):
+            value = value.item()
+    except Exception:  # noqa: BLE001
+        return None
+    if isinstance(value, complex):
+        return None
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, int):
+        return value
+    return value
+
+
+def _cmd_component_inventory(args: argparse.Namespace) -> int:
+    """Metadata-only component eligibility (no solve; no NPZ pressure load)."""
+    from hornlab_search.system import component_assembly as CA
+
+    result = CA.inventory_components(
+        root=args.root, design_hash=args.design, case_dir=args.case_dir,
+        runs_root=args.runs_root, include_prototypes=bool(args.prototypes))
+    print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
+    if bool(getattr(args, "strict", False)) and not result.get("ok"):
+        return 1
+    return 0
+
+
+def _cmd_assembly_preview(args: argparse.Namespace) -> int:
+    """CPU-only coherent component preview or typed refusal; no solver/GPU/job."""
+    from hornlab_search.system import component_assembly as CA
+
+    point = _load_json_arg(args.point)
+    if getattr(args, "draft", None):
+        draft = _load_json_arg(args.draft)
+        if not isinstance(draft, dict):
+            raise SystemExit("--draft must decode to a JSON object")
+        result = CA.preview_for_draft(
+            root=args.root, draft=draft, point=point, detail=args.detail,
+            expected=_load_json_arg(args.expected), runs_root=args.runs_root)
+    elif args.case_dir:
+        kwargs = {"horn_translation_m": args.horn_translation_m}
+        if getattr(args, "cabinet_translation_m", None) is not None:
+            kwargs["cabinet_translation_m"] = args.cabinet_translation_m
+        result = CA.preview_for_case(
+            args.case_dir, point=point, detail=args.detail, root=args.root,
+            runs_root=args.runs_root, **kwargs)
+    else:
+        if not args.design:
+            raise SystemExit("assembly-preview needs --case-dir, --draft or --design")
+        inv = CA.inventory_components(
+            root=args.root, design_hash=args.design, runs_root=args.runs_root)
+        result = {
+            "ok": False,
+            "refusal": {
+                "code": "REFUSED_NO_SAVED_OCCURRENCE",
+                "message": "a coherent preview needs a saved case occurrence, a draft placement "
+                           "or a registered component pair bound to the exact design/box identity",
+                "remedy": "pass --case-dir or --draft; no preview is invented from a label alone",
+            },
+            "inventory": inv, "solver_called": False,
+        }
+    result = _sanitize_cli_json(result)
+    text = json.dumps(result, indent=2, sort_keys=True, allow_nan=False)
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+    print(text)
+    if bool(getattr(args, "strict", False)) and not result.get("ok"):
+        return 1
+    return 0
+
+
+def _cmd_assembly_fit(args: argparse.Namespace) -> int:
+    """Bounded CPU fit on a component preview (never applies; no solver/GPU/job)."""
+    from hornlab_search.system import component_assembly as CA
+
+    point = _load_json_arg(args.point)
+    if not args.case_dir:
+        raise SystemExit("assembly-fit needs --case-dir for a bound occurrence")
+    xo = None
+    if args.xo_candidates:
+        xo = [float(v) for v in str(args.xo_candidates).split(",") if v]
+    result = CA.fit_preview_for_case(
+        args.case_dir, point=point, budget=int(args.budget), root=args.root,
+        runs_root=args.runs_root, slopes=tuple(str(args.slopes).split(",")),
+        xo_candidates=xo, horn_translation_m=args.horn_translation_m,
+        cabinet_translation_m=args.cabinet_translation_m)
+    if isinstance(result, dict):
+        result.setdefault("solver_called", False)
+    result = _sanitize_cli_json(result)
+    text = json.dumps(result, indent=2, sort_keys=True, allow_nan=False)
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+    print(text)
+    if bool(getattr(args, "strict", False)) and not (isinstance(result, dict) and result.get("ok")):
+        return 1
+    return 0
+
+
 # --------------------------------------------------------------------------- reference workflow
 
 def _reference_error(exc: BaseException) -> int:
@@ -324,6 +442,59 @@ def main(argv: list[str] | None = None) -> int:
     p_assets.add_argument("--runs-root", default=None)
     p_assets.add_argument("--limit", type=int, default=40)
     p_assets.set_defaults(func=_cmd_list_assets)
+
+    p_ci = sub.add_parser(
+        "component-inventory",
+        help="component eligibility metadata (horn/cabinet artifacts; no solve or NPZ load)")
+    p_ci.add_argument("--design", default=None, help="horn design hash")
+    p_ci.add_argument("--case-dir", default=None, help="stored installed case directory")
+    p_ci.add_argument("--root", default=".", help="approved repository root")
+    p_ci.add_argument("--runs-root", default=None, help="saved-response root override")
+    p_ci.add_argument("--prototypes", action="store_true",
+                      help="include bounded prototype package listing")
+    p_ci.add_argument("--strict", action="store_true", help="exit nonzero when not ok")
+    p_ci.set_defaults(func=_cmd_component_inventory)
+
+    p_ap = sub.add_parser(
+        "assembly-preview",
+        help="CPU-only isolated-component coherent preview (typed refusal when cabinet field absent)")
+    p_ap.add_argument("--case-dir", default=None, help="stored installed case directory")
+    p_ap.add_argument("--design", default=None, help="horn design hash (inventory only without case)")
+    p_ap.add_argument("--draft", default=None,
+                      help="assembly draft JSON string or @file (clone_ref/run+design/design_hash, "
+                           "box, model, grid, placement)")
+    p_ap.add_argument("--expected", default=None,
+                      help="expected identity JSON string or @file (stale check)")
+    p_ap.add_argument("--point", default=None,
+                      help="DSP point JSON string or @file (default: installed_replay default)")
+    p_ap.add_argument("--detail", choices=("preview", "check"), default="preview")
+    p_ap.add_argument("--horn-translation-m", type=float, nargs=3, default=None,
+                      metavar=("X", "Y", "Z"), help="optional horn local-origin translation metres")
+    p_ap.add_argument("--cabinet-translation-m", type=float, nargs=3, default=None,
+                      metavar=("X", "Y", "Z"), help="optional explicit cabinet translation metres")
+    p_ap.add_argument("--root", default=".", help="approved repository root")
+    p_ap.add_argument("--runs-root", default=None, help="saved-response root override")
+    p_ap.add_argument("--out", default=None, metavar="JSON", help="also write the JSON result")
+    p_ap.add_argument("--strict", action="store_true", help="exit nonzero on a typed refusal")
+    p_ap.set_defaults(func=_cmd_assembly_preview)
+
+    p_af = sub.add_parser(
+        "assembly-fit",
+        help="bounded CPU fit search on an isolated-component preview (returns a candidate only)")
+    p_af.add_argument("--case-dir", required=True, help="stored installed case directory")
+    p_af.add_argument("--point", default=None, help="DSP point JSON string or @file")
+    p_af.add_argument("--budget", type=int, default=240)
+    p_af.add_argument("--slopes", default="LR2,LR4,LR8")
+    p_af.add_argument("--xo-candidates", default=None, help="comma-separated Hz list")
+    p_af.add_argument("--horn-translation-m", type=float, nargs=3, default=None,
+                      metavar=("X", "Y", "Z"))
+    p_af.add_argument("--cabinet-translation-m", type=float, nargs=3, default=None,
+                      metavar=("X", "Y", "Z"))
+    p_af.add_argument("--root", default=".", help="approved repository root")
+    p_af.add_argument("--runs-root", default=None, help="saved-response root override")
+    p_af.add_argument("--out", default=None, metavar="JSON")
+    p_af.add_argument("--strict", action="store_true", help="exit nonzero on a typed refusal")
+    p_af.set_defaults(func=_cmd_assembly_fit)
 
     p_funnel = sub.add_parser(
         "funnel", help="read-only screen -> BEM case funnel ledger (no solve, no DSP sum)")

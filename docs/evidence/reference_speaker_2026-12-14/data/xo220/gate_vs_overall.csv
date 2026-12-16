@@ -1,0 +1,813 @@
+case,budget,fc,gate_margin_table,fx,L_nom,L_mean,L_worst,zone_nom,zone_tol,sym_nom,sym_tol,sym_f,sym_deg,V-10,V+10,V-20,V+20,travel_mm,phase_at_fx,eq
+X04 220/+80,A,850,0.5629489948635165,831.1141654625101,3.6685230594431184,3.6921489747570466,3.960386419064304,3.536867201147235,4.409356336309206,3.765204742177751,4.5005191866606085,897.97,-20.0,-1.72,-1.76,-3.77,-3.54,0.03003182814063289,12.883564202599361,"<bound method Series.eq of case               X04 220/+80
+fc                         850
+budget                       A
+window                     own
+slope                      LR8
+margin                0.562949
+seed_spread                0.0
+official_pass             True
+limiting              vertical
+fx                  831.114165
+phase_fx             12.883564
+delay                 0.049928
+gain                  2.037195
+nom_seated            1.289459
+nom_ripple            2.047162
+nom_drop              4.385011
+w_seated               1.87031
+w_ripple              2.437051
+w_drop                5.437051
+drop_f                   800.0
+drop_deg                  20.0
+drop_pt            (0.05, 0.5)
+loss_f                 951.366
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1198.646
+ripple_fmin              800.0
+eq                          []
+Name: 10, dtype: object>"
+X04 220/+80,A,875,0.38145056365235686,846.1726964545891,3.6664532811156505,3.690331538613742,3.9598433799968484,3.6740086171253115,4.671850727256566,4.0892356831801155,4.844350775636258,951.366,-20.0,-1.73,-1.79,-4.09,-3.67,0.029043201556200555,13.538522059607061,"<bound method Series.eq of case               X04 220/+80
+fc                         875
+budget                       A
+window                     own
+slope                      LR8
+margin                0.381451
+seed_spread                0.0
+official_pass             True
+limiting                ripple
+fx                  846.172696
+phase_fx             13.538522
+delay                 0.056798
+gain                  3.712516
+nom_seated            1.455144
+nom_ripple             2.18242
+nom_drop              4.603298
+w_seated              2.051199
+w_ripple              2.618549
+w_drop                5.618549
+drop_f                  847.57
+drop_deg                  20.0
+drop_pt           (0.05, -0.5)
+loss_f                1007.937
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1198.646
+ripple_fmin              800.0
+eq                          []
+Name: 11, dtype: object>"
+X04 220/+80,A,900,-0.1888840513131198,862.2735609305976,3.6815900621255597,3.7036823481275007,3.9682495785140683,4.015450475874411,5.03678207394881,4.332475420292638,5.314009205530374,951.366,-20.0,-1.73,-1.86,-4.33,-4.02,0.028050689196323142,13.287497377383115,"<bound method Series.eq of case               X04 220/+80
+fc                         900
+budget                       A
+window                     own
+slope                      LR8
+margin               -0.188884
+seed_spread                0.0
+official_pass            False
+limiting              vertical
+fx                  862.273561
+phase_fx             13.287497
+delay                 0.068515
+gain                  3.919847
+nom_seated            1.642103
+nom_ripple            2.750055
+nom_drop               5.06941
+w_seated              2.285866
+w_ripple              3.188884
+w_drop                6.188884
+drop_f                  847.57
+drop_deg                  20.0
+drop_pt            (0.05, 0.5)
+loss_f                1007.937
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1269.921
+ripple_fmin              800.0
+eq                          []
+Name: 12, dtype: object>"
+X04 220/+80,A,910,-0.3418118575503115,867.430359845982,3.677384242383538,3.701066531953958,3.9706607481509786,4.1042434494857165,5.1248940610598375,4.403380399653917,5.455974599400135,951.366,-20.0,-1.73,-1.88,-4.4,-4.1,0.027714497836791984,13.399579787165031,"<bound method Series.eq of case               X04 220/+80
+fc                         910
+budget                       A
+window                     own
+slope                      LR8
+margin               -0.341812
+seed_spread                0.0
+official_pass            False
+limiting                ripple
+fx                   867.43036
+phase_fx              13.39958
+delay                 0.071608
+gain                  4.134541
+nom_seated            1.711173
+nom_ripple            2.878374
+nom_drop              5.193135
+w_seated              2.365283
+w_ripple              3.341812
+w_drop                6.341812
+drop_f                 951.366
+drop_deg                 -20.0
+drop_pt          (-0.05, -0.5)
+loss_f                1007.937
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1269.921
+ripple_fmin              800.0
+eq                          []
+Name: 13, dtype: object>"
+X04 220/+80,A,925,-0.7012444533771109,886.2424173399273,3.7743649461041984,3.7965918113024952,4.066114683052566,4.491618190380736,5.507870252344304,4.636642785959855,5.710571685731072,951.366,-20.0,-1.73,-1.96,-4.64,-4.49,0.02624413344637935,11.88672027000298,"<bound method Series.eq of case               X04 220/+80
+fc                         925
+budget                       A
+window                     own
+slope                      LR8
+margin               -0.701244
+seed_spread                0.0
+official_pass            False
+limiting              vertical
+fx                  886.242417
+phase_fx              11.88672
+delay                 0.088606
+gain                       4.5
+nom_seated            1.895262
+nom_ripple            2.406167
+nom_drop              5.451425
+w_seated              2.609789
+w_ripple              2.942807
+w_drop                6.701244
+drop_f                  847.57
+drop_deg                  20.0
+drop_pt            (0.05, 0.5)
+loss_f                1067.872
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1269.921
+ripple_fmin             847.57
+eq                          []
+Name: 14, dtype: object>"
+X04 220/+80,A,950,-1.0543154291402708,904.2715751030761,3.8292486031947166,3.848023046158333,4.118547117667437,4.78585857962673,5.803251898792988,5.001869325888447,6.191088230501768,1007.937,-20.0,-1.73,-2.01,-5.0,-4.79,0.025087778662751005,10.387063592488333,"<bound method Series.eq of case               X04 220/+80
+fc                         950
+budget                       A
+window                     own
+slope                      LR8
+margin               -1.054315
+seed_spread                0.0
+official_pass            False
+limiting              vertical
+fx                  904.271575
+phase_fx             10.387064
+delay                 0.105271
+gain                       4.5
+nom_seated            2.019646
+nom_ripple            2.477428
+nom_drop              5.756207
+w_seated              2.891835
+w_ripple               3.06929
+w_drop                7.054315
+drop_f                  847.57
+drop_deg                  20.0
+drop_pt            (0.05, 0.5)
+loss_f                1067.872
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1269.921
+ripple_fmin             847.57
+eq                          []
+Name: 15, dtype: object>"
+X04 220/+80,A,1000,-2.146970481559693,948.78303514407,4.00257092538622,4.0297288628030365,4.302015817838603,5.556793441108008,6.723148978060596,5.621380111834568,7.332879638392623,1067.872,-20.0,-1.74,-2.18,-5.62,-5.56,0.02186214239052449,7.462017615525178,"<bound method Series.eq of case               X04 220/+80
+fc                        1000
+budget                       A
+window                     own
+slope                      LR8
+margin                -2.14697
+seed_spread                0.0
+official_pass            False
+limiting              vertical
+fx                  948.783035
+phase_fx              7.462018
+delay                   0.1453
+gain                       4.5
+nom_seated            2.208434
+nom_ripple            2.756066
+nom_drop              6.676783
+w_seated              3.282718
+w_ripple              3.394942
+w_drop                 8.14697
+drop_f                  897.97
+drop_deg                  20.0
+drop_pt            (0.05, 0.5)
+loss_f                1131.371
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1345.434
+ripple_fmin             897.97
+eq                          []
+Name: 16, dtype: object>"
+X04 220/+80,B,850,1.7168157490156277,809.5847021318641,3.505304550707847,3.5249307804829173,3.7896456239395757,3.8707513709979176,4.827585801907298,3.8707513709979176,4.827585801907298,800.0,20.0,-1.71,-1.83,-3.13,-3.87,0.03100713333874236,2.394280218734573,"<bound method Series.eq of case                                                X04 220/+80
+fc                                                          850
+budget                                                        B
+window                                                      own
+slope                                                       LR8
+margin                                                 1.716816
+seed_spread                                            0.001682
+official_pass                                              True
+limiting                                               vertical
+fx                                                   809.584702
+phase_fx                                                2.39428
+delay                                                  0.072438
+gain                                                   4.497965
+nom_seated                                              0.86737
+nom_ripple                                              1.08236
+nom_drop                                               3.221007
+w_seated                                               1.283167
+w_ripple                                               1.283184
+w_drop                                                 4.283184
+drop_f                                                    800.0
+drop_deg                                                   20.0
+drop_pt                                             (0.05, 0.5)
+loss_f                                                  951.366
+loss_dir                                                   V-10
+loss_pt                                           (-0.05, -0.5)
+ripple_fmax                                               800.0
+ripple_fmin                                            1007.937
+eq               [(798.63, 3.43, 2.95), (1671.92, -3.87, 0.73)]
+Name: 24, dtype: object>"
+X04 220/+80,B,875,1.4081363102072002,839.1009053097944,3.6303709538705955,3.653848603316933,3.897932321531015,4.18370431647144,5.240476542092116,4.18370431647144,5.240476542092116,847.57,20.0,-1.72,-1.93,-3.54,-4.18,0.02891896160884906,2.7768311939902706,"<bound method Series.eq of case                                               X04 220/+80
+fc                                                         875
+budget                                                       B
+window                                                     own
+slope                                                      LR8
+margin                                                1.408136
+seed_spread                                           0.004446
+official_pass                                             True
+limiting                                                seated
+fx                                                  839.100905
+phase_fx                                              2.776831
+delay                                                  0.08821
+gain                                                  4.499387
+nom_seated                                            1.130853
+nom_ripple                                            1.340493
+nom_drop                                              3.617493
+w_seated                                              1.591864
+w_ripple                                              1.591864
+w_drop                                                4.591864
+drop_f                                                   800.0
+drop_deg                                                  20.0
+drop_pt                                            (0.05, 0.5)
+loss_f                                                1007.937
+loss_dir                                                  V-10
+loss_pt                                          (-0.05, -0.5)
+ripple_fmax                                              800.0
+ripple_fmin                                           1067.872
+eq               [(1669.15, -3.02, 2.69), (819.37, 3.95, 2.9)]
+Name: 25, dtype: object>"
+X04 220/+80,B,900,1.1935545421534037,856.9021341339563,3.6682813633526057,3.6889290785927358,3.9298980940591997,4.548109195157861,5.65052798969656,4.548109195157861,5.65052798969656,847.57,20.0,-1.73,-1.99,-3.76,-4.55,0.02790068980269999,3.090779329761304,"<bound method Series.eq of case                                           X04 220/+80
+fc                                                     900
+budget                                                   B
+window                                                 own
+slope                                                  LR8
+margin                                            1.193555
+seed_spread                                       0.002159
+official_pass                                         True
+limiting                                          vertical
+fx                                              856.902134
+phase_fx                                          3.090779
+delay                                             0.097931
+gain                                              4.499525
+nom_seated                                        1.309583
+nom_ripple                                        1.595827
+nom_drop                                          3.846709
+w_seated                                          1.806445
+w_ripple                                          1.806445
+w_drop                                            4.806445
+drop_f                                              847.57
+drop_deg                                              20.0
+drop_pt                                        (0.05, 0.5)
+loss_f                                            1007.937
+loss_dir                                              V-10
+loss_pt                                      (-0.05, -0.5)
+ripple_fmax                                         847.57
+ripple_fmin                                        672.717
+eq               [(805.25, 1.5, 1.98), (845.1, 3.68, 2.8)]
+Name: 26, dtype: object>"
+X04 220/+80,B,910,1.0708452305097889,864.0259751439676,3.6803555798781016,3.702200199148361,3.9491605006198256,4.649419730718112,5.751962379667538,4.649419730718112,5.751962379667538,847.57,20.0,-1.73,-2.01,-3.85,-4.65,0.027464809056054685,3.702074584745712,"<bound method Series.eq of case                                              X04 220/+80
+fc                                                        910
+budget                                                      B
+window                                                    own
+slope                                                     LR8
+margin                                               1.070845
+seed_spread                                          0.002103
+official_pass                                            True
+limiting                                               seated
+fx                                                 864.025975
+phase_fx                                             3.702075
+delay                                                0.100509
+gain                                                 4.499331
+nom_seated                                           1.393222
+nom_ripple                                           1.515731
+nom_drop                                             4.027321
+w_seated                                             1.929155
+w_ripple                                             1.929155
+w_drop                                               4.929154
+drop_f                                                 847.57
+drop_deg                                                 20.0
+drop_pt                                           (0.05, 0.5)
+loss_f                                               1067.872
+loss_dir                                                 V-10
+loss_pt                                         (-0.05, -0.5)
+ripple_fmax                                            847.57
+ripple_fmin                                          1131.371
+eq               [(1772.68, -3.95, 1.69), (846.03, 4.0, 3.0)]
+Name: 27, dtype: object>"
+X04 220/+80,B,925,0.7270626275262568,886.2425718288894,3.801197300859201,3.822504536771287,4.071841255530576,5.028404786531972,6.132638329271102,5.028404786531972,6.132638329271102,847.57,20.0,-1.73,-2.06,-4.25,-5.03,0.025840417498502948,3.1753699057150913,"<bound method Series.eq of case                                             X04 220/+80
+fc                                                       925
+budget                                                     B
+window                                                   own
+slope                                                    LR8
+margin                                              0.727063
+seed_spread                                         0.001318
+official_pass                                           True
+limiting                                            vertical
+fx                                                886.242572
+phase_fx                                             3.17537
+delay                                               0.115911
+gain                                                4.499984
+nom_seated                                           1.57969
+nom_ripple                                          2.102243
+nom_drop                                            4.074758
+w_seated                                            2.272937
+w_ripple                                            2.272937
+w_drop                                              5.272937
+drop_f                                                847.57
+drop_deg                                                20.0
+drop_pt                                          (0.05, 0.5)
+loss_f                                              1067.872
+loss_dir                                                V-10
+loss_pt                                        (-0.05, -0.5)
+ripple_fmax                                           847.57
+ripple_fmin                                          672.717
+eq               [(842.97, 3.82, 2.98), (960.89, 3.25, 1.6)]
+Name: 28, dtype: object>"
+X04 220/+80,B,950,0.4781178246167328,904.2761161975061,3.8530000900343198,3.871216957655552,4.124787389395481,5.229212170569118,6.321029118073158,5.229212170569118,6.321029118073158,847.57,20.0,-1.73,-2.13,-4.54,-5.23,0.02474497043783702,2.774961996093758,"<bound method Series.eq of case                                             X04 220/+80
+fc                                                       950
+budget                                                     B
+window                                                   own
+slope                                                    LR8
+margin                                              0.478118
+seed_spread                                         0.007615
+official_pass                                           True
+limiting                                              seated
+fx                                                904.276116
+phase_fx                                            2.774962
+delay                                               0.128657
+gain                                                4.499545
+nom_seated                                          1.695586
+nom_ripple                                          2.295224
+nom_drop                                            4.286044
+w_seated                                            2.521882
+w_ripple                                            2.521882
+w_drop                                              5.521881
+drop_f                                              1007.937
+drop_deg                                               -20.0
+drop_pt                                        (-0.05, -0.5)
+loss_f                                              1067.872
+loss_dir                                                V-10
+loss_pt                                        (-0.05, -0.5)
+ripple_fmax                                           847.57
+ripple_fmin                                         1198.646
+eq               [(845.07, 4.0, 2.99), (972.16, 3.27, 2.42)]
+Name: 29, dtype: object>"
+X04 220/+80,B,1000,-0.28446341258534247,948.7842432680701,4.025141282242448,4.04906440664472,4.294787215580259,6.133816897853678,7.423591552322573,6.133816897853678,7.423591552322573,897.97,20.0,-1.74,-2.33,-4.9,-6.13,0.021587407368930972,-1.4032110521243073,"<bound method Series.eq of case                                            X04 220/+80
+fc                                                     1000
+budget                                                    B
+window                                                  own
+slope                                                   LR8
+margin                                            -0.284463
+seed_spread                                        0.002676
+official_pass                                         False
+limiting                                           vertical
+fx                                               948.784243
+phase_fx                                          -1.403211
+delay                                              0.171255
+gain                                               4.499884
+nom_seated                                         1.772595
+nom_ripple                                         3.046731
+nom_drop                                           5.007109
+w_seated                                           2.760667
+w_ripple                                           3.284463
+w_drop                                             6.284463
+drop_f                                             1067.872
+drop_deg                                              -20.0
+drop_pt                                       (-0.05, -0.5)
+loss_f                                             1131.371
+loss_dir                                               V-10
+loss_pt                                       (-0.05, -0.5)
+ripple_fmax                                         951.366
+ripple_fmin                                         712.719
+eq               [(900.92, 3.99, 3.0), (989.88, 4.0, 2.57)]
+Name: 30, dtype: object>"
+X08 220/+80,A,850,0.911733971920512,842.7959475994052,3.3449083065795833,3.3686213276177597,3.663640677904548,3.435327511984321,4.437901434107165,3.7387725133491436,4.56100632736237,951.366,-20.0,-1.45,-1.56,-3.74,-3.44,0.03348821920500875,17.972670903457278,"<bound method Series.eq of case               X08 220/+80
+fc                         850
+budget                       A
+window                     own
+slope                      LR8
+margin                0.911734
+seed_spread                0.0
+official_pass             True
+limiting              vertical
+fx                  842.795948
+phase_fx             17.972671
+delay                 0.018897
+gain                  0.670603
+nom_seated            1.178003
+nom_ripple            1.682685
+nom_drop              4.112928
+w_seated                1.9129
+w_ripple              2.088266
+w_drop                5.088266
+drop_f                 951.366
+drop_deg                 -20.0
+drop_pt          (-0.05, -0.5)
+loss_f                 951.366
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1198.646
+ripple_fmin              800.0
+eq                          []
+Name: 17, dtype: object>"
+X08 220/+80,A,875,0.6297583161111344,858.044785134985,3.3652797427880445,3.387340808593662,3.679302960876767,3.6700123218399137,4.692706551982932,3.906171722254042,4.881270909587913,951.366,-20.0,-1.46,-1.63,-3.91,-3.67,0.032279841609852644,18.592010975510075,"<bound method Series.eq of case               X08 220/+80
+fc                         875
+budget                       A
+window                     own
+slope                      LR8
+margin                0.629758
+seed_spread                0.0
+official_pass             True
+limiting              vertical
+fx                  858.044785
+phase_fx             18.592011
+delay                 0.024706
+gain                  1.972885
+nom_seated            1.277975
+nom_ripple            1.907839
+nom_drop              4.362802
+w_seated              1.998934
+w_ripple              2.370242
+w_drop                5.370242
+drop_f                  847.57
+drop_deg                  20.0
+drop_pt           (0.05, -0.5)
+loss_f                 951.366
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1198.646
+ripple_fmin              800.0
+eq                          []
+Name: 18, dtype: object>"
+X08 220/+80,A,900,0.22300489729178175,875.6203472316392,3.3967876699667885,3.421759048415047,3.714715923923534,3.8697550332091684,4.884611927917421,4.0741585794523605,5.211505394609488,951.366,-20.0,-1.46,-1.68,-4.07,-3.87,0.031079180135591248,19.954272720924788,"<bound method Series.eq of case               X08 220/+80
+fc                         900
+budget                       A
+window                     own
+slope                      LR8
+margin                0.223005
+seed_spread                0.0
+official_pass             True
+limiting              vertical
+fx                  875.620347
+phase_fx             19.954273
+delay                 0.029324
+gain                   2.24808
+nom_seated            1.421232
+nom_ripple            2.291993
+nom_drop              4.685536
+w_seated              2.187524
+w_ripple              2.776995
+w_drop                5.776995
+drop_f                 951.366
+drop_deg                 -20.0
+drop_pt          (-0.05, -0.5)
+loss_f                1007.937
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1269.921
+ripple_fmin              800.0
+eq                          []
+Name: 19, dtype: object>"
+X08 220/+80,A,910,0.12448566502508918,882.1663664966204,3.4126660968372224,3.4382835871707176,3.734408077446661,3.9343036033628156,4.938792470197287,4.166327349305064,5.305322619025956,951.366,-20.0,-1.46,-1.71,-4.17,-3.93,0.030595063523907454,20.439604865119485,"<bound method Series.eq of case               X08 220/+80
+fc                         910
+budget                       A
+window                     own
+slope                      LR8
+margin                0.124486
+seed_spread                0.0
+official_pass             True
+limiting              vertical
+fx                  882.166366
+phase_fx             20.439605
+delay                 0.031067
+gain                  2.397939
+nom_seated            1.490964
+nom_ripple            2.369481
+nom_drop               4.76611
+w_seated              2.270553
+w_ripple              2.875514
+w_drop                5.875514
+drop_f                  847.57
+drop_deg                  20.0
+drop_pt            (0.05, 0.5)
+loss_f                1007.937
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1269.921
+ripple_fmin              800.0
+eq                          []
+Name: 20, dtype: object>"
+X08 220/+80,A,925,0.002554915018914805,900.7994265364393,3.461732947865688,3.4826724682936527,3.7827680634737284,4.138632504299734,5.110148659006381,4.543631415454187,5.585923749345722,1007.937,-20.0,-1.46,-1.81,-4.54,-4.14,0.029159522357571393,20.86460428712172,"<bound method Series.eq of case               X08 220/+80
+fc                         925
+budget                       A
+window                     own
+slope                      LR8
+margin                0.002555
+seed_spread            0.00036
+official_pass             True
+limiting              vertical
+fx                  900.799427
+phase_fx             20.864604
+delay                 0.038943
+gain                  2.516647
+nom_seated            1.655617
+nom_ripple            1.943865
+nom_drop              4.849545
+w_seated              2.432114
+w_ripple              2.467882
+w_drop                5.997445
+drop_f                 951.366
+drop_deg                 -20.0
+drop_pt          (-0.05, -0.5)
+loss_f                1007.937
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1269.921
+ripple_fmin              800.0
+eq                          []
+Name: 21, dtype: object>"
+X08 220/+80,A,950,-0.2055720267288832,909.4287561629923,3.4629182519143127,3.4818564823843845,3.789894782471917,4.17495485410541,5.131882133336445,4.738824487365846,5.921929953140951,1007.937,-20.0,-1.46,-1.84,-4.74,-4.17,0.02890127429849003,21.837047645053257,"<bound method Series.eq of case               X08 220/+80
+fc                         950
+budget                       A
+window                     own
+slope                      LR8
+margin               -0.205572
+seed_spread                0.0
+official_pass            False
+limiting              vertical
+fx                  909.428756
+phase_fx             21.837048
+delay                 0.040385
+gain                  3.589516
+nom_seated            1.755558
+nom_ripple            2.611384
+nom_drop               5.05747
+w_seated              2.580564
+w_ripple              3.205572
+w_drop                6.205572
+drop_f                1007.937
+drop_deg                 -20.0
+drop_pt          (-0.05, -0.5)
+loss_f                1067.872
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1269.921
+ripple_fmin              800.0
+eq                          []
+Name: 22, dtype: object>"
+X08 220/+80,A,1000,-0.9591576696337585,946.8329050592441,3.563542061157845,3.5809212303859255,3.8846844552597117,4.79611144256482,5.870881219541717,5.125897000681572,6.508934093266316,1007.937,-20.0,-1.47,-2.04,-5.13,-4.8,0.02621761624971776,19.24293545898452,"<bound method Series.eq of case               X08 220/+80
+fc                        1000
+budget                       A
+window                     own
+slope                      LR8
+margin               -0.959158
+seed_spread                0.0
+official_pass            False
+limiting              vertical
+fx                  946.832905
+phase_fx             19.242935
+delay                 0.066307
+gain                       4.5
+nom_seated             1.94434
+nom_ripple            3.177695
+nom_drop              5.756524
+w_seated              2.876978
+w_ripple              3.823463
+w_drop                6.959158
+drop_f                  897.97
+drop_deg                  20.0
+drop_pt            (0.05, 0.5)
+loss_f                1067.872
+loss_dir                  V-10
+loss_pt          (-0.05, -0.5)
+ripple_fmax           1345.434
+ripple_fmin              800.0
+eq                          []
+Name: 23, dtype: object>"
+X08 220/+80,B,850,1.8527123106802545,806.1840536913073,3.1312535677687032,3.1508749048873694,3.4302409601651616,3.6584541773491663,4.637400110359725,3.6584541773491663,4.637400110359725,800.0,20.0,-1.43,-1.63,-2.89,-3.66,0.03598027093634249,4.448134388423859,"<bound method Series.eq of case                                              X08 220/+80
+fc                                                        850
+budget                                                      B
+window                                                    own
+slope                                                     LR8
+margin                                               1.852712
+seed_spread                                          0.209384
+official_pass                                            True
+limiting                                               seated
+fx                                                 806.184054
+phase_fx                                             4.448134
+delay                                                0.046669
+gain                                                 4.379174
+nom_seated                                           0.662739
+nom_ripple                                           0.930149
+nom_drop                                             3.099832
+w_seated                                             1.147288
+w_ripple                                             1.147288
+w_drop                                               4.147288
+drop_f                                                  800.0
+drop_deg                                                 20.0
+drop_pt                                           (0.05, 0.5)
+loss_f                                                 897.97
+loss_dir                                                 V-10
+loss_pt                                         (-0.05, -0.5)
+ripple_fmax                                             800.0
+ripple_fmin                                            634.96
+eq               [(783.24, 3.04, 2.49), (1158.78, -4.0, 1.4)]
+Name: 31, dtype: object>"
+X08 220/+80,B,875,1.6767412712235945,832.4056561248235,3.2453970449321905,3.2630704038392118,3.5283987989063164,3.952383537772392,4.999450539424208,3.952383537772392,4.999450539424208,847.57,20.0,-1.44,-1.74,-3.14,-3.95,0.03346255262082306,6.264239884563306,"<bound method Series.eq of case                                                X08 220/+80
+fc                                                          875
+budget                                                        B
+window                                                      own
+slope                                                       LR8
+margin                                                 1.676741
+seed_spread                                            0.001425
+official_pass                                              True
+limiting                                               vertical
+fx                                                   832.405656
+phase_fx                                                6.26424
+delay                                                  0.052793
+gain                                                   4.499502
+nom_seated                                             0.793432
+nom_ripple                                              1.03928
+nom_drop                                               3.256171
+w_seated                                               1.323259
+w_ripple                                               1.323259
+w_drop                                                 4.323259
+drop_f                                                    800.0
+drop_deg                                                   20.0
+drop_pt                                             (0.05, 0.5)
+loss_f                                                  951.366
+loss_dir                                                   V-10
+loss_pt                                           (-0.05, -0.5)
+ripple_fmax                                              847.57
+ripple_fmin                                             672.717
+eq               [(821.96, 3.02, 2.97), (1151.79, -3.93, 1.27)]
+Name: 32, dtype: object>"
+X08 220/+80,B,900,1.5077119621487451,852.174322507546,3.2936889749583287,3.312650059437468,3.5771703733273013,4.204226142449169,5.293363796987367,4.204226142449169,5.293363796987367,847.57,20.0,-1.45,-1.78,-3.35,-4.2,0.03218197402947608,8.355919658368924,"<bound method Series.eq of case                                               X08 220/+80
+fc                                                         900
+budget                                                       B
+window                                                     own
+slope                                                      LR8
+margin                                                1.507712
+seed_spread                                           0.005397
+official_pass                                             True
+limiting                                              vertical
+fx                                                  852.174323
+phase_fx                                               8.35592
+delay                                                 0.055004
+gain                                                       4.5
+nom_seated                                            0.945442
+nom_ripple                                            1.240809
+nom_drop                                              3.396777
+w_seated                                              1.492288
+w_ripple                                              1.492287
+w_drop                                                4.492288
+drop_f                                                  847.57
+drop_deg                                                  20.0
+drop_pt                                           (0.05, 0.25)
+loss_f                                                1007.937
+loss_dir                                                  V-10
+loss_pt                                          (-0.05, -0.5)
+ripple_fmax                                             847.57
+ripple_fmin                                            672.717
+eq               [(828.97, 3.25, 2.91), (1233.25, -3.83, 1.2)]
+Name: 33, dtype: object>"
+X08 220/+80,B,910,1.4272774178744707,860.0974424538582,3.3118768891857346,3.3302719664584606,3.593460735382628,4.303619828521713,5.398592607522498,4.303619828521713,5.398592607522498,847.57,20.0,-1.45,-1.8,-3.42,-4.3,0.031662387381823746,9.017972352783813,"<bound method Series.eq of case                                                X08 220/+80
+fc                                                          910
+budget                                                        B
+window                                                      own
+slope                                                       LR8
+margin                                                 1.427277
+seed_spread                                            0.286602
+official_pass                                              True
+limiting                                                 seated
+fx                                                   860.097442
+phase_fx                                               9.017972
+delay                                                  0.056689
+gain                                                   4.499972
+nom_seated                                             1.006794
+nom_ripple                                             1.336322
+nom_drop                                               3.534512
+w_seated                                               1.572723
+w_ripple                                               1.572723
+w_drop                                                 4.572723
+drop_f                                                   847.57
+drop_deg                                                   20.0
+drop_pt                                             (0.05, 0.5)
+loss_f                                                 1007.937
+loss_dir                                                   V-10
+loss_pt                                           (-0.05, -0.5)
+ripple_fmax                                              847.57
+ripple_fmin                                            1131.371
+eq               [(829.65, 3.53, 2.92), (1273.21, -3.98, 1.02)]
+Name: 34, dtype: object>"
+X08 220/+80,B,925,1.2372056887299312,879.4844297765349,3.371396937741386,3.3941413694811233,3.665359149541233,4.502550289024012,5.579329857489064,4.502550289024012,5.579329857489064,847.57,20.0,-1.46,-1.89,-3.71,-4.5,0.03027524267889287,10.57308587690958,"<bound method Series.eq of case                                               X08 220/+80
+fc                                                         925
+budget                                                       B
+window                                                     own
+slope                                                      LR8
+margin                                                1.237206
+seed_spread                                           0.007787
+official_pass                                             True
+limiting                                              vertical
+fx                                                   879.48443
+phase_fx                                             10.573086
+delay                                                  0.06089
+gain                                                  4.499936
+nom_seated                                            1.162236
+nom_ripple                                            1.544932
+nom_drop                                              3.697182
+w_seated                                              1.762794
+w_ripple                                              1.762794
+w_drop                                                4.762794
+drop_f                                                  847.57
+drop_deg                                                  20.0
+drop_pt                                            (0.05, 0.5)
+loss_f                                                1007.937
+loss_dir                                                  V-10
+loss_pt                                          (-0.05, -0.5)
+ripple_fmax                                             897.97
+ripple_fmin                                            672.717
+eq               [(852.06, 3.66, 2.93), (1548.5, -3.88, 0.71)]
+Name: 35, dtype: object>"
+X08 220/+80,B,950,0.9821879919321823,899.3668298106661,3.4192986111959978,3.4381120121392326,3.722107683331391,4.645776059506476,5.690430916696437,4.645776059506476,5.690430916696437,847.57,20.0,-1.46,-1.96,-4.05,-4.65,0.029114799392886775,11.931148964689305,"<bound method Series.eq of case                                                X08 220/+80
+fc                                                          950
+budget                                                        B
+window                                                      own
+slope                                                       LR8
+margin                                                 0.982188
+seed_spread                                            0.030705
+official_pass                                              True
+limiting                                               vertical
+fx                                                    899.36683
+phase_fx                                              11.931149
+delay                                                  0.065795
+gain                                                        4.5
+nom_seated                                             1.318997
+nom_ripple                                             1.718593
+nom_drop                                                3.77888
+w_seated                                               2.017682
+w_ripple                                               2.017811
+w_drop                                                 5.017812
+drop_f                                                   847.57
+drop_deg                                                   20.0
+drop_pt                                             (0.05, 0.5)
+loss_f                                                 1067.872
+loss_dir                                                   V-10
+loss_pt                                           (-0.05, -0.5)
+ripple_fmax                                              897.97
+ripple_fmin                                             672.717
+eq               [(864.97, 3.81, 2.44), (1307.53, -2.57, 1.89)]
+Name: 36, dtype: object>"
+X08 220/+80,B,1000,0.37320547232250334,946.9049453537826,3.5830299397026075,3.5994391386720097,3.8876203431627214,5.238266780784597,6.370384715908654,5.238266780784597,6.370384715908654,897.97,20.0,-1.46,-2.18,-4.68,-5.24,0.025867012819553815,11.831057859589556,"<bound method Series.eq of case                                               X08 220/+80
+fc                                                        1000
+budget                                                       B
+window                                                     own
+slope                                                      LR8
+margin                                                0.373205
+seed_spread                                           0.004231
+official_pass                                             True
+limiting                                              vertical
+fx                                                  946.904945
+phase_fx                                             11.831058
+delay                                                 0.088083
+gain                                                  4.493774
+nom_seated                                             1.63843
+nom_ripple                                            2.375834
+nom_drop                                              4.409397
+w_seated                                              2.477259
+w_ripple                                              2.626795
+w_drop                                                5.626795
+drop_f                                                  847.57
+drop_deg                                                  20.0
+drop_pt                                            (0.05, 0.5)
+loss_f                                                1131.371
+loss_dir                                                  V-10
+loss_pt                                          (-0.05, -0.5)
+ripple_fmax                                            951.366
+ripple_fmin                                           1345.434
+eq               [(921.43, 4.0, 1.89), (1323.15, -3.08, 2.98)]
+Name: 37, dtype: object>"

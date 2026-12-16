@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-16 18:04 ET - GitHub publication / integration
+
+GitHub open issue list returned no items at preflight; preserve internal outstanding work below. PR [#90](https://github.com/llevaachingada/Hornfab/pull/90) has failed docs and test checks at preflight; snapshot is not release validated. Branch reconciliation, CI validation and external archive verification remain open; see [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
+
 ## 2026-12-16 17:31 ET - OPEN: broadband soft throat-loading policy
 
 See [senior handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md). Outstanding: scale-aware archive correction, signed impedance/source validity, new continuous objective and exact replay, BO/CMA integration, matched dense validation, and explicit promotion/default migration. No acoustic R/X/onset hard gates. Current scorer remains sanctioned until promotion; no silent legacy fallback afterward. No GPU launch or production change by this docs entry.

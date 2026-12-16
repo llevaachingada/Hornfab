@@ -1,5 +1,9 @@
 # AGENTS.md — hornlab-search
 
+## Owner publication amendment (2026-12-16)
+
+A completed implementation, research deliverable or handoff is not complete until its source, tests, configuration, durable evidence and routing updates are committed and pushed. Every implementation plan MUST name the parent integrator and include a publication checkpoint and final Git reconciliation. Subagents report exact changed paths, tests, blockers and ownership to that integrator; they do not independently mutate Git in the shared checkout. The integrator stages reviewed files, commits and pushes at each completed milestone and before handback; verify the remote SHA, and report any remaining dirty files or unpublished work explicitly. WIP may be published on the designated development branch with validation status clearly marked; do not claim release readiness or merge main before the required gates. Never allow unfinished tests to prevent safe preservation of reviewed work. No force-push, hook bypass, or destructive cleanup; preserve active runtime worktrees and solve data. Use the existing artifact store and checksummed manifests for oversized reproducibility assets.
+
 ## Acoustic knowledge before decisions
 
 Before acoustic, geometry, scoring or optimization decisions, read

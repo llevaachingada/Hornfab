@@ -1,5 +1,6 @@
 # Directional sculpt, RX-style free-standing horn (continuous directional flare, throat relief, rounded return)
 
+- **Throat work:** read [throat_constriction.md](throat_constriction.md) and the [geometry log](../GEOMETRY_LOG.md) first; log every shape change there.
 - **Status:** navigation summary and lessons, 2026-11-28. **LABELED HYPOTHESIS / screening evidence only.**
   - Historical 2026-11-28 status: not registered; no production optimizer exposure.
   - **Local checkout correction 2026-11-30 (not release status):** V1/V2 registered for CMA; V2 has completed real screen runs.

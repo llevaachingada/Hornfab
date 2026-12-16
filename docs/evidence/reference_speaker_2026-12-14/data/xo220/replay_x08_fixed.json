@@ -1,0 +1,224 @@
+{
+  "note": "Fixed E1 filters, same normalization. Each case uses its own installed vertical cuts and observation origin. Relative to its axis at each frequency. Ideal acceleration, no real-driver calibration or full-band synthesis.",
+  "filter_source": "E1 best valid target 900 row, asym_x08_p70.csv",
+  "filter": {
+    "fh": 910.2916063409905,
+    "fw": 1253.5588641781687,
+    "sh": "LR2",
+    "sw": "LR8",
+    "pol": -1.0,
+    "fref": 900.0,
+    "delay": -0.28734302993012595,
+    "gain": 6.06284643125897
+  },
+  "reference_crossing_hz": 882.3340941187193,
+  "frequency_samples_hz": [
+    448.985,
+    475.683,
+    503.968,
+    533.936,
+    565.685,
+    599.323,
+    634.96,
+    672.717,
+    712.719,
+    755.099,
+    800.0,
+    847.57,
+    897.97,
+    951.366,
+    1007.937,
+    1067.872,
+    1131.371,
+    1198.646,
+    1269.921,
+    1345.434,
+    1425.438,
+    1510.199,
+    1600.0,
+    1695.141
+  ],
+  "vertical_angles_deg": [
+    -90.0,
+    -87.5,
+    -85.0,
+    -82.5,
+    -80.0,
+    -77.5,
+    -75.0,
+    -72.5,
+    -70.0,
+    -67.5,
+    -65.0,
+    -62.5,
+    -60.0,
+    -57.5,
+    -55.0,
+    -52.5,
+    -50.0,
+    -47.5,
+    -45.0,
+    -42.5,
+    -40.0,
+    -37.5,
+    -35.0,
+    -32.5,
+    -30.0,
+    -27.5,
+    -25.0,
+    -22.5,
+    -20.0,
+    -17.5,
+    -15.0,
+    -12.5,
+    -10.0,
+    -7.5,
+    -5.0,
+    -2.5,
+    0.0,
+    2.5,
+    5.0,
+    7.5,
+    10.0,
+    12.5,
+    15.0,
+    17.5,
+    20.0,
+    22.5,
+    25.0,
+    27.5,
+    30.0,
+    32.5,
+    35.0,
+    37.5,
+    40.0,
+    42.5,
+    45.0,
+    47.5,
+    50.0,
+    52.5,
+    55.0,
+    57.5,
+    60.0,
+    62.5,
+    65.0,
+    67.5,
+    70.0,
+    72.5,
+    75.0,
+    77.5,
+    80.0,
+    82.5,
+    85.0,
+    87.5,
+    90.0
+  ],
+  "results": {
+    "baseline": {
+      "within_20": {
+        "relative_db": -5.243503508508552,
+        "frequency_hz": 1269.921,
+        "angle_deg": 20.0
+      },
+      "outside_20_to_90": {
+        "relative_db": -28.648655397267184,
+        "frequency_hz": 847.57,
+        "angle_deg": -65.0
+      },
+      "negative_20": {
+        "relative_db": -2.634794234190419,
+        "frequency_hz": 1131.371,
+        "angle_deg": -20.0
+      },
+      "positive_20": {
+        "relative_db": -5.243503508508552,
+        "frequency_hz": 1269.921,
+        "angle_deg": 20.0
+      },
+      "acoustic_crossing_hz": 851.1003142071089,
+      "worst_25_within_20": {
+        "relative_db": -6.447822504266352,
+        "frequency_hz": 847.57,
+        "angle_deg": 20.0,
+        "delay_ms": 0.05,
+        "gain_db": -0.5
+      }
+    },
+    "E1": {
+      "within_20": {
+        "relative_db": -5.0951904378473785,
+        "frequency_hz": 1269.921,
+        "angle_deg": 20.0
+      },
+      "outside_20_to_90": {
+        "relative_db": -31.250963611821852,
+        "frequency_hz": 897.97,
+        "angle_deg": -60.0
+      },
+      "negative_20": {
+        "relative_db": -2.6474029382093898,
+        "frequency_hz": 1269.921,
+        "angle_deg": -20.0
+      },
+      "positive_20": {
+        "relative_db": -5.0951904378473785,
+        "frequency_hz": 1269.921,
+        "angle_deg": 20.0
+      },
+      "acoustic_crossing_hz": 882.3340748969778,
+      "worst_25_within_20": {
+        "relative_db": -6.000000008509621,
+        "frequency_hz": 897.97,
+        "angle_deg": 20.0,
+        "delay_ms": 0.05,
+        "gain_db": -0.5
+      }
+    }
+  },
+  "sources": {
+    "baseline": {
+      "fields_sha256": "24faf703a2a807cd0e07c53d6b324ecbb203679dc69af9152edf85531dafb267",
+      "drive": "one surface at a time, unit axial ACCELERATION (solver basis); multiply by -i*omega for unit velocity",
+      "frame_origin_m": [
+        0.0,
+        0.40770871510346474,
+        0.0
+      ],
+      "horn_translation_m": [
+        0.0,
+        0.31400000000000006,
+        -0.12024576318433058
+      ],
+      "distance_m": 10.0,
+      "tag_areas_m2": {
+        "2": 0.0004938918385412658,
+        "3": 0.039112931990898984,
+        "4": 0.010254598656720796
+      },
+      "design_hash": "570524569ede",
+      "grid_id": "g51_a7aba877"
+    },
+    "E1": {
+      "fields_sha256": "2417c93f9e61d92bb2967ba3d4a7ff9bdc3dfc3171f4d30c86cf69a582f0e9d4",
+      "drive": "one surface at a time, unit axial ACCELERATION (solver basis); multiply by -i*omega for unit velocity",
+      "frame_origin_m": [
+        0.0,
+        0.4061503910797043,
+        0.0
+      ],
+      "horn_translation_m": [
+        0.0,
+        0.31400000000000006,
+        -0.1203343618319416
+      ],
+      "distance_m": 10.0,
+      "tag_areas_m2": {
+        "2": 0.000493873204460301,
+        "3": 0.03910963765304679,
+        "4": 0.0102545986567208
+      },
+      "design_hash": "9a4efec481a3",
+      "grid_id": "g51_a7aba877"
+    }
+  }
+}

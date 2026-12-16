@@ -1,0 +1,193 @@
+name: R2_ath_no_pinch
+family: FREEFORM
+brief_file: brief_handoff2_v60_x18_16k.yaml
+description: 'REFERENCE CONTROL: the same ATH body without the throat pinch'
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+  size_policy: report_only
+  rows:
+    type: directional_parent_v1
+    parent_spec:
+      r0: 18.0
+      wall_thickness_mm: 3.0
+      n_phi: 49
+      n_core: 140
+      n_ret: 40
+      station_gamma: 1.35
+      join_deg: 80.0
+      entry:
+        length_mm: 6.0
+        angle_deg: 2.0
+      return:
+        rho_mm:
+          anchors:
+          - 36.16
+          - 36.16
+          - 36.16
+          - 36.16
+          - 36.16
+        end_deg: 195.0
+        blend_mm: 12.0
+      laws:
+        R:
+          superellipse:
+            a: 200.0
+            b: 155.0
+            n: 2.0
+        a:
+          anchors:
+          - 40.0
+          - 37.0
+          - 31.9
+          - 27.55
+          - 25.0
+        a0:
+          anchors:
+          - 8.0
+          - 8.0
+          - 8.0
+          - 8.0
+          - 8.0
+          pinch:
+            amp: 30.106819443598397
+            pow: 4.0
+            axis: h
+        k: 2.5
+        q: 3.0
+        r: 0.25
+        m: 0.82
+        b: 0.29
+      slot:
+        depth_h_mm: 25.0
+        depth_v_mm: 0.0
+        recover_mm: 70.0
+        pow: 2.0
+        k: 1.0
+    parent_id: c2_p75h25
+seed_params:
+  g_dp_amp: 0.0
+  g_dp_a0: 8.0
+  g_dp_delay_h: 0.0
+  g_dp_delay_v: 0.0
+  g_dp_recover: 45.0
+  g_dp_a_h: 39.5
+  g_dp_a_d: 39.5
+  g_dp_a_v: 39.5
+  g_dp_k: 3.0
+  g_dp_q: 4.5
+  g_dp_rx: 184.25196850393704
+  g_dp_ry: 184.25196850393704
+  g_dp_ridge: 0.0
+  g_dp_corner: 0.0
+bounds:
+  g_dp_amp:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_dp_a0:
+    lo: 8.0
+    hi: 8.0
+    search: false
+  g_dp_delay_h:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_dp_delay_v:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_dp_recover:
+    lo: 45.0
+    hi: 45.0
+    search: false
+  g_dp_a_h:
+    lo: 38.5
+    hi: 40.5
+    search: true
+  g_dp_a_d:
+    lo: 39.5
+    hi: 39.5
+    search: false
+  g_dp_a_v:
+    lo: 38.5
+    hi: 40.5
+    search: true
+  g_dp_k:
+    lo: 3.0
+    hi: 3.0
+    search: false
+  g_dp_q:
+    lo: 4.5
+    hi: 4.5
+    search: false
+  g_dp_rx:
+    lo: 184.25196850393704
+    hi: 184.25196850393704
+    search: false
+  g_dp_ry:
+    lo: 184.25196850393704
+    hi: 184.25196850393704
+    search: false
+  g_dp_ridge:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_dp_corner:
+    lo: 0.0
+    hi: 0.0
+    search: false
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 4.0
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  screen_grid:
+    freqs_hz:
+    - 176.39
+    - 352.78
+    - 453.52
+    - 583.05
+    - 635.0
+    - 751.44
+    - 846.67
+    - 966.61
+    - 1093.61
+    - 1411.11
+    - 1600.91
+    - 1815.39
+    - 2336.09
+    - 3005.67
+    - 3880.56
+    - 4938.89
+    - 5644.44
+    - 6335.68
+    - 7982.45
+    - 8960.0
+search:
+  algorithm: cma
+  popsize: 6
+  budget: 1
+  budget_counts: valid
+  max_attempts: 40
+  sigma0: 0.2
+  seed: 121899
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_handoff_16k_r4v60_x18

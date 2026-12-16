@@ -54,3 +54,6 @@ supersedes: []
 # KH-046: angular match is not combined vertical coverage
 
 The scoped result motivates separate geometry-spacing and coherent system metrics. Near-axis success and H/V amplitude matching are not sufficient evidence for wide vertical coverage; lower horn height may help. It does not establish an optimal system or hard height limit. Four short Klangfilm controls deserve follow-up but lack demonstrated high-band CD quality and installed validation. Reuse the canonical W1, installed and crossover tools, rather than register this exploratory cost. Full WHY and next experiment: [home-system design rationale](../../research/home_system_synthesis_2026-12-11/README.md). No authorization.
+
+### 2026-12-16 scope note
+[Fixed-filter X08 replay](../../evidence/reference_speaker_2026-12-14/data/xo220/replay_x08_fixed.json) illustrates the importance of raw off-window nulls. This is a distinct ideal-source pair, not a revision to the earlier counts or review status.

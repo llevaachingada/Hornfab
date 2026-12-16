@@ -453,3 +453,61 @@ favorites:
     g_tmax: 0.977033
     g_width_mm: 465.843525
   status: active
+- id: FAV-014
+  added: '2026-12-16'
+  added_by: owner (GUI star)
+  title: X10_handoff_cma (8ba2b31adf10)
+  owner_note: Can we try making this a little smaller
+  design_hash: 8ba2b31adf10
+  family: FREEFORM
+  generator: grid / rows.type osse_rollback
+  config: C:\Users\hunte\Hrns\hornlab-search\docs\evidence\reference_speaker_2026-12-14\configs\handoff\X10_handoff_cma.yaml
+  brief: C:/Users/hunte/Hrns/hornlab-search/docs/evidence/reference_speaker_2026-12-14/configs/handoff/brief_handoff_r12p7_a2.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261216T072953Z-screen-b49d9c
+      eval_no: 28
+      J: 2.1992430183918916
+  gui: http://127.0.0.1:8765/#/run/20261216T072953Z-screen-b49d9c
+  knobs:
+    g_L_mm: 192.30242
+    g_a_h_deg: 42.950147
+    g_a_v_deg: 25.440007
+    g_k: 1.138122
+    g_k_v: 0.684612
+    g_n: 3.208985
+    g_q: 0.996
+    g_r_lip_mm: 22.683489
+    g_s: 0.310618
+    g_sf_ab: 0.709216
+    g_sf_amt: 0.070503
+    g_sf_m: 4.0
+    g_sf_n1: 1.8
+    g_sf_n2: 7.0
+    g_sf_start: 0.25
+    g_wrap_deg: 163.921048
+  status: active
+- id: FAV-015
+  added: '2026-12-16'
+  added_by: owner (GUI star)
+  title: p3_cma21 (878390e64689)
+  owner_note: Has the Hornwoofer kind of cut out let's give this more time on CMA
+  design_hash: 878390e64689
+  family: FREEFORM
+  generator: grid / rows.type p3_saddle_21_v1
+  config: runs/nest21_2026-12-16/p3_cma21.yaml
+  brief: runs/nest21_2026-12-16/p3_brief.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261216T194100Z-screen-fafb6c
+      eval_no: 25
+      J: 4.749510529151927
+  gui: http://127.0.0.1:8765/#/run/20261216T194100Z-screen-fafb6c
+  knobs:
+    g_beak_v_mm: 4.838708
+    g_r_throat: 19.799253
+    g_vt_hold: 0.011584
+    g_vt_mm: 180.022156
+  status: active

@@ -1,0 +1,13 @@
+"""Combined-speaker maps at an actual 882 Hz crossing: symmetric X08 at +80 and +70, and the two asymmetric arms at +80. Each with its own best equal-budget crossover."""
+from asym_x08_search import *; import matplotlib.pyplot as plt
+def pick(csv, n, fx=900): D = pd.read_csv(OUT/csv); D = D[(D["case"] == n) & (D.fx_target == fx) & (D.sym_tol <= 6.1) & (D.loss_w <= 6) & (abs(D.fx/fx-1) < .025)]; r = D.loc[D.L_mean.idxmin()]; return {k: r[k] for k in ("fh", "fw", "sh", "sw", "pol", "fref", "delay", "gain")}
+if __name__ == "__main__":
+    a = arms(); P = [("X08 symmetric, 80 mm forward", Best(str(MAIN["X08 220/+80"])), pick("reseed_controls.csv", "X08 220/+80")), ("X08 symmetric, 70 mm forward", Best(str(MAIN["X08 220/+70"])), pick("x08_poses.csv", "X08 220/+70")), ("X08 reshaped lower lip, 80 mm", Arm(str(a["X08 220/+80 E1_D80"])), pick("asym_x08.csv", "X08 220/+80 E1_D80")), ("X08 shallower lower half, 80 mm", Arm(str(a["X08 220/+80 F_dav-5"])), pick("asym_x08.csv", "X08 220/+80 F_dav-5"))]
+    fig, ax = plt.subplots(2, 4, figsize=(17, 7), constrained_layout=True, sharex=True)
+    for j, (lab, c, p) in enumerate(P):
+        h, w = c.filt(p, c.f); t = c.H*h[:, None]+c.W*w[:, None]; h0 = c.branches(p); fx = c.crossing(*h0, 882.); ok, g = c.official(p, fx); L, tt = c.L(p); print(lab, "L", round(tt.mean(), 3), "fx", round(fx), "strict gates", ok, g.round(2)); k = abs(c.deg) <= 60; m = 20*np.log10(abs(t[:, c.allv[k]])/abs(t[:, [c.on]]))
+        im = ax[0, j].pcolormesh(c.f, c.deg[k], np.clip(m, -24, 3).T, shading="nearest", cmap="turbo", vmin=-24, vmax=3); ax[0, j].contour(c.f, c.deg[k], m.T, levels=[-6], colors="w", linewidths=1.4); [ax[0, j].axhline(q, c="k", ls="--", lw=.7) for q in (-20, 20)]; ax[0, j].set_title(f"{lab}\nloss {tt.mean():.2f}, strict gates {'pass' if ok else 'miss'}", fontsize=10)
+        q = c.curves(p, np.zeros(1), np.zeros(1)); e = c.eq(q["lw"]); z = c.F <= 4100; pir = 10*np.log10(.12*10**(q["lw"]/10)+.44*10**(q["er"]/10)+.44*10**(q["sp"]/10)); b = np.mean((q["lw"]+e)[0][(c.F > 500) & (c.F < 4000)])
+        for y, l in ((q["on"], "on axis"), (q["lw"], "listening window"), (pir, "predicted in-room")): ax[1, j].plot(c.F[z], (y+e)[0][z]-b, label=l, lw=1.8)
+        ax[1, j].set_xscale("log"); ax[1, j].set_xlim(300, 4000); ax[1, j].set_ylim(-9, 4); ax[1, j].grid(alpha=.3); ax[1, j].set_xticks([300, 500, 1000, 2000, 4000]); ax[1, j].set_xticklabels(["300", "500", "1k", "2k", "4k"]); ax[1, j].minorticks_off(); ax[1, j].set_xlabel("Hz")
+    ax[0, 0].set_ylabel("vertical, deg (+ = up)"); ax[1, 0].set_ylabel("dB, after shared EQ"); ax[1, 0].legend(fontsize=9, loc="lower left"); fig.colorbar(im, ax=ax[0], label="dB re on-axis"); fig.savefig(OUT.parents[1]/"figures/asym_x08_882.png", dpi=100)

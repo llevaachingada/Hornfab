@@ -1,6 +1,6 @@
 # HornFab compact two-way: acoustic decision record
 
-**Version 7, 15 December 2026, 09:17 ET (R1 and R6 solved; one-inch overhang claim withdrawn; 220 mm spacing study).** Section A2 is current and overrides later sections where they differ. Snapshots: [v6](DECISION_RECORD_v6_2026-12-15T0100.md), [v5](DECISION_RECORD_v5_2026-12-14T2359.md), [v4.1](DECISION_RECORD_v4.1_2026-12-14T2235.md), [v4](DECISION_RECORD_v4_2026-12-14T2200.md).
+**Version 8, 15 December 2026, 22:27 ET (X04 and X08 solved at 220 mm; best overall crossover).** Section A10 is current, then A9, A8, A7, A6, A5, A4, then A3 and A2; they override later sections where they differ. Snapshots: [v7](DECISION_RECORD_v7_2026-12-15T0917.md), [v6](DECISION_RECORD_v6_2026-12-15T0100.md), [v5](DECISION_RECORD_v5_2026-12-14T2359.md), [v4.1](DECISION_RECORD_v4.1_2026-12-14T2235.md), [v4](DECISION_RECORD_v4_2026-12-14T2200.md).
 
 - **Coordination:** `docs/coordination/installed_system/ACOUSTICS.md`
 - **Requests:** `docs/coordination/installed_system/REQUESTS/ACOUSTICS_*.md`
@@ -19,7 +19,254 @@
 | [maker] | Manufacturer page |
 | [assumed] | Assumption |
 
-## A2. Current position (v7, 09:17 ET)
+## A12. 16 December, 14:43 ET. Align the rear of the rollback and screen the actual asymmetric horn
+
+Owner revision supersedes A11 tip-flush placement. Hold 220 mm for the 10-inch box. Cut the lower edge on axis and at 45 and 80 mm lateral offset. Check the whole return against the baffle before selecting projection. Keep the same horn for the pose comparison. No single universal offset.
+
+- [Section data](data/rollback_sections.json) and figures/section_*.png cover P3, T10, L15 and L16. Natural P3 needs +12 mm at centre and +23 across the central 160 mm. The older T10, L15 and L16 natural controls need +30, +34 and +33 respectively across that strip. Retain their historical spacings only for replay. Flattening the front changes the working walls.
+- [CMA seed](figures/section_P3_CMA_seed.png) versus [aligned return](figures/section_P3_aligned.png). b092a5fb77f2 shifts the lower rolled arcs as units to place their rear at the baffle at +17 mm. The transition changes late flare. The seed needs +23 mm. Cabinet meshes closed, sampled gap 7.39 mm aligned. Neither sealed, clearance-certified nor installed-solved. The cabinet cone tag reaches 105.1 mm radius, distinct from the 117.1 mm sweep proxy and 130.5 frame. No physical driver assumption. Independent fairing remains open because canonical half records regenerate the exterior. [DTU study](https://backend.orbit.dtu.dk/ws/portalfiles/portal/296069309/SMO_Manuscript_PRA_accepted_final_edit.pdf#page=22) supports testing diffraction, with no validation of this scallop.
+- [CPU geometry](data/nest21.csv). The old curl cut indexed minimum y, the last point on all three hosts. Three nominal cuts duplicated their parents byte for byte at mesh level. Exclude *_curl. Start at maximum z instead. Shortening the remaining lower arc by 35% gave the first sampled proud fit at 80 vs 90 mm P1, 40 vs 50 P3, 90 unchanged N19. Grid starts at 40 in 10 mm steps. Projected overlap is diagnostic. Earlier deep P1 saddle refused 6.648 mm vs 8 mm shell guard. P3 saddle reduces centre drop 91.45 to 73.58 mm, working height 141.54 to 132.32. Upper compensation recovers only 1.33 mm of that proxy. No acoustic inference.
+- [HF replay](data/replay_signed_hf.csv) and [fixed DSP](data/xo220/replay_x08_fixed.json). X08 E1 first-connected H 74.57 RMS 3.21 and V 52.60 RMS 1.91 deg across seven native 8-16 kHz bins, 68.03 x 49.67 at 16. X09 a40 H 71.55 RMS 5.20, V 48.75 RMS 2.89, mirrored V. At 220/+70 the same E1 filters give X08/E1 nominal raw worst within 20 degrees -5.24/-5.10 dB and 25-point worst -6.45/-6.00. Outside to 90 degrees -28.65/-31.25. Actual crossings 851/882 Hz. Filter gain 6.06 dB, ideal axial acceleration, 10 m, origins differ by 1.56 mm, no full-band or hardware claim. Reuse as LF comparison only.
+- [Recovered variants](data/recovered_variants.json). Four completed 19/20 jobs recovered offline, 48/48 slope rows eligible under historic selection. Missing a_h was a logging assumption. Historical P includes the untrimmed twin. Never promote from P or feed defaults for missing targets into a new search. Earlier pull_batch.log shows 13 installed GPU-busy refusals and 13 standalone exit 3.
+- Only live addition is runs/nights/p3_saddle21_20261216.yaml. P3 true-size half, 100 valid CMA budget then three one-shot controls, automatic release of the v25 pause. runs/20261216T194100Z-screen-fafb6c. EPW6, 25.4 mm, 2 degree auto cap, 10 m, yz only. Valid 21-point support to exactly 12699 Hz. home_p3_saddle_12699_w10_v1 uses R3 v60 with the 10-inch mismatch and exact endpoint, H 1500+ and V 2000+. Separate HF hold remains unsupported. No cross-score ranking. Seed ca9bd6251c35 H 77.34 RMS 9.12 V 63.57 RMS 12.68, min Re z 0.358 over the configured load band. Confirm high band, signed vertical, actual pose and combined field separately. No changes to shared production code.
+
+## A11. The proven wide horn becomes the base (2026-12-16 12:48 ET)
+
+- **Base:** `088231143735` at 1-inch size, 322 x 211 mm. H 75-78 from 1.5 to 10 kHz, V 48-52 from 3 to 10 kHz. Weak: top octave (H 62 at 12.7, 52 at 16 kHz) and loading (Re z 0.22 at 830 Hz).
+- **Ten knobs** instead of 21 (`docs/knowledge/typologies/lean_parameters.md`). Size and shape wishes are score costs, not refusals.
+- 30 mm longer throat: loading 0.60, angles kept to 10 kHz. Pinch: no wider top octave. Front edge squeezed to the owner's shape: H 92-138 degrees at 3-6 kHz.
+- Fitted horns sit flush in a pocket in the box (`scripts/recess.py`).
+- **Not started:** ten-knob optimizer run; fitted horn from the proven body.
+
+## A10. Corrected pinch horns: top and bottom lead, one knob per property (2026-12-16 10:35 ET)
+
+- **Owner correction:** 16 of the 25 v25 horns have the sides reaching further forward than top and bottom. That is backwards for a vertical angle narrower than the horizontal one. Their queue keeps running, as the owner asked.
+- **New wall law** `directional_wall_v1` (`scripts/wall_law_family.py`, in-process research module; no production file changed): 18 free knobs at first (20 after the revision), each a measurable property. Lead, waist, mouth size and depth are met exactly. 0 of 150 first-generation horns refused; 13 of 150 over the whole box, all by the new "sides must not lead" rule.
+- **Set:** W01-W25 (`scripts/wall_variants.py`, `figures/w25_symmetric.png`, `w25_asymmetric.png`). W04 (no pinch) and W07 (no lead) are controls.
+- **Queue:** `scripts/wall_night.py`, `runs/wall_law_2026-12-16/`. It waits for the v25 run and the full-model checks. Then: every design once; each knob nudged alone (`KNOBS.md`); woofer-fitted speakers; CMA for 80 x 60 and 80 x 50 to convergence; best horns as speakers. Rehearsed with fake solves; not yet run on the GPU. Deadline 19 Dec 12:00.
+- **Revised 10:50 ET, before any solve** (owner pointed to the ATH formulas; research pass done): ATH-type blend into the mouth, waist 17 mm instead of 12, turn rate capped as a knob, faster early top and bottom, throat length 0-45 mm. Now 20 knobs and 31 designs, with the real ATH BLD and its no-pinch twin solved first. Reasons and expectations: `docs/knowledge/GEOMETRY_LOG.md`.
+- **Owner, 10:54 ET:** low confidence in this set (too alike, unlike our best horns). One solve per design only; the knob test and optimizer stages described above are switched off (`SINGLE` in `wall_night.py`).
+- **Evidence so far is against the pinch:** horns 01-05 hold 57-65 degrees at 12.7 kHz; the unpinched `88a8041e88b8` holds 69. Not a matched comparison (KH-047).
+- Guide: `docs/knowledge/typologies/throat_constriction.md`. Log: `docs/knowledge/GEOMETRY_LOG.md`.
+
+## A9. 16 December, 09:44 ET: positions solved; 25 true-pinch variants queued
+
+**Positions** [solved, half model], 10-inch, tolerance-mean L at about 867 / 918 / 980 / 1078 / 1176 Hz (`runs/pinched_cma_2026-12-16/positions.ndjson`):
+
+| Speaker | 850 | 900 | 1000 | 1100 | 1200 target |
+|---|---|---|---|---|---|
+| X08 full pull-up, 220 mm | **1.47** | **1.68** | 1.94 | 3.13 | none |
+| `88a8041e88b8`, 220 mm | 1.74 | 1.74 | 1.76 | **1.80** | 3.58 |
+| `112940720ff8`, 205 mm | 1.64 | 1.69 | **1.72** | 1.81 | **2.38** |
+
+The small 60 deg horns beat X08 from 980 Hz up on the 10-inch. The 12-inch is weaker above 900 Hz (2.4-2.5 at 980). Moving the horn 20 mm further forward was worse for all three horns (by 0.04-0.14 at 980 Hz). 205, 220 and 235 mm are close; 1176 Hz is usable only at 205 mm (2.4-2.5). 16 of 16 position solves finished at 09:48. Full-model BEM of the two best is queued after the variants (`scripts/full_confirm.py`).
+
+**Owner, 09:25:** rectangular or superellipse mouths, corners pulled away, pinch running further into the sides, some lower edges shaped round the 10- or 12-inch; 25 variants, 5-10 optimizer solves each.
+
+**Construction** (`scripts/native_pinch.py`, `variant_geo.py`, `variants25.py`): everything is in the native wall law. Corner sweep and ridge length use the smooth even anchor law (a first version with corner lobes left a crease on the centre line and was dropped). Pinch strength is solved for a target throat width, mouth radii for a target size. All 25 build; crease ratio 0.32-0.39 (1/3 = smooth).
+
+| Variant | Size mm | Narrowest width mm, at | Steepest deg/mm (real part 1.8) | Forward mm |
+|---|---|---|---|---|
+| 01_real_throat | 264 x 222 x 121 | 10 at 27 | 1.42 |  |
+| 02_medium_throat | 263 x 222 x 122 | 14 at 25 | 1.25 |  |
+| 03_gentle_throat | 264 x 222 x 140 | 17 at 28 | 0.89 |  |
+| 04_fast_top_bottom | 263 x 224 x 119 | 11 at 26 | 1.48 |  |
+| 05_corners_far_back | 268 x 222 x 128 | 12 at 28 | 1.21 |  |
+| 06_crisp_rectangle | 268 x 218 x 127 | 12 at 28 | 1.20 |  |
+| 07_soft_superellipse | 263 x 224 x 126 | 12 at 28 | 1.20 |  |
+| 08_flat_front | 272 x 220 x 142 | 12 at 32 | 1.02 |  |
+| 09_ridge_to_mouth | 268 x 222 x 144 | 13 at 32 | 0.98 |  |
+| 10_ridge_flat_front | 275 x 220 x 165 | 13 at 35 | 0.85 |  |
+| 11_broad_ridge | 268 x 222 x 143 | 14 at 31 | 0.98 |  |
+| 12_broad_ridge_flat | 275 x 220 x 150 | 16 at 28 | 0.93 |  |
+| 13_best60_body | 248 x 226 x 126 | 13 at 25 | 1.35 |  |
+| 14_best50_body | 266 x 231 x 138 | 13 at 24 | 1.47 |  |
+| 15_fav013_body | 329 x 220 x 141 | 12 at 26 | 1.41 |  |
+| 16_fav011_pinch | 263 x 243 x 136 | 12 at 29 | 1.14 |  |
+| 17_fav010_rollback | 272 x 229 x 124 | 13 at 27 | 1.21 |  |
+| 18_asym10_best60 | 248 x 226 x 126 | 13 at 25 | 1.35 | 80 |
+| 19_asym10_real_throat | 268 x 228 x 123 | 10 at 27 | 1.39 | 80 |
+| 20_asym10_flat_ridge | 275 x 226 x 159 | 13 at 34 | 0.90 | 65 |
+| 21_asym10_fav013 | 329 x 228 x 141 | 12 at 26 | 1.41 | 85 |
+| 22_asym10_gentle | 265 x 240 x 141 | 16 at 28 | 0.94 | 85 |
+| 23_asym12_best60 | 255 x 232 x 130 | 13 at 25 | 1.34 | 75 |
+| 24_asym12_wide | 335 x 236 x 141 | 12 at 25 | 1.42 | 85 |
+| 25_asym12_ridge | 286 x 235 x 153 | 13 at 32 | 0.99 | 95 |
+
+**Queue** (`scripts/variants_night.py`, `runs/variants25_2026-12-16/`): 17 symmetric horns, seed + 7 solves, 3 knobs, to 16 kHz; 8 woofer-fitted horns, seed + 5 complete-speaker solves, knobs pinch, top/bottom angle, spacing; then the best 5 symmetric ones as speakers with both woofers.
+
+**Limits:** one CMA generation each, so this ranks starting shapes; it does not converge them. The horn-alone pattern above the installed solve's range comes from the untrimmed twin; a trimmed finalist needs its own 16 kHz solve.
+
+## A8. 16 December, 08:57 ET: the true throat constriction, measured
+
+**Correction to A7:** the `sculpted_rosse_dir_v2p` horns called "pinched" have **no constriction**. Their side walls only open (half-width 12.7, 16.2, 29.9 mm at 0, 20, 40 mm, real 1-inch size).
+
+**Reference measured** from `ST260-BLD-v1.step` (`scripts/throat_compare.py`): side half-width 12.7 -> 4.8 mm at 25 mm, back to 12.7 at 52 mm; top and bottom open at once; passage area never under 0.97 of the exit; steepest wall-angle change 1.8 deg/mm.
+
+**Why earlier recreations were wrong** (from the repo record): a local dent added to a finished horn that returns to it; an ellipse that bulges top and bottom, then stalls; an outward V channel, which carries an 8.5 kHz neck mode; and a flare delay, which makes an S-bend (16.9 deg/mm in Track C c2). The constriction belongs in the wall law: a negative side-wall start angle in the R-OSSE formula (KH-021, KH-023).
+
+**Track C at 1-inch scale** [similarity]: H 78 deg at 12.7 kHz and 68-71 at 16 kHz, but V is uneven (RMS 11 deg). Hand-set shapes, never optimised.
+
+**Options without the delay** (`scripts/pinch_options.py`, `geometry_pinch/options.json`, `figures/pinch_options_*.png`), geometry only, **awaiting owner approval, nothing solved:**
+
+| Option | Side half-width min | Steepest deg/mm | Size mm |
+|---|---|---|---|
+| A, closest to the real part | 5.2 at 27 | 1.43 | 248 x 228 x 119 |
+| B, long and gradual | 7.3 at 33 | 0.83 | 254 x 226 x 149 |
+| C, soft | 8.9 at 32 | 0.69 | 254 x 226 x 158 |
+| D, rectangular mouth | 5.2 at 30 | 1.16 | 265 x 210 x 142 |
+
+## A7. 16 December, 03:03 ET: pinched-throat horns replace Crowe-X as the search start
+
+**Owner, 02:43 and 02:51:** score mouth height toward the woofer and horizontal match to the woofer as soft penalties; try 60 deg vertical; improve throat loading, for example with pinched throats.
+
+**Clearance.** Horn centre to woofer frame: 89.5 mm (10-inch, 220 mm spacing, frame radius 130.5) and 92.4 mm (12-inch, 250 mm, 157.6). X08 reaches 153 mm below its centre. Same horn, 10-inch, 220 mm [solved]: J 2.56 untrimmed, 2.18 at 30 % pull, 1.96 at full pull (the lip cut also differs).
+
+**Woofer reference** (`data/handoff/woofer_h_ref.npz`): installed horizontal curves vary 0.1-0.3 dB rms between horns; 10- and 12-inch differ by 1.0 dB, so one mean reference serves both.
+
+**Score `home_handoff_12k7_r3v50` / `r3v60`** (`scripts/handoff_cma.py`): H constant from 1500 Hz, V from 2000 Hz; + rms(horn - woofer)/2 dB over 800-1500 Hz, 20-60 deg; + soft size cost, height free to 200 mm; throat-load deficit at 2/3 (was 1/3); guard against a ringing neck. V onset moved from 1600 to 2000 Hz because a 200-230 mm mouth cannot hold 50-60 deg lower. Weights are choices [assumed]; check them against the installed speaker.
+
+**Archive at 1-inch scale** [similarity], `data/handoff/scaled_replay.csv`, top of band about 11.3 kHz:
+
+| Horn | Score v50 / v60 arm | Size mm | H / V mean (RMS) | H at 900 | Mismatch dB | Re z 830 / 1000 / 1200 / 1500 |
+|---|---|---|---|---|---|---|
+| X08 [solved at size] | - | 481 x 305 | 78 (2.3) / 55 (4.3) | 75 | about 4.2-4.5 | .12 / .21 / .31 / .50 |
+| `dfd40d0bea35` | 2.66 | 305 x 226 | 82 (2.5) / 54 (3.1) | 107 | 1.6 | .20 / .32 / .55 / 1.02 |
+| `14ee2e80052b` | 2.68 (v60) | 282 x 228 | 80 (2.6) / 56 (3.2) | 109 | 1.6 | .19 / .30 / .48 / 1.00 |
+
+Loading is better above 1 kHz but still weak at 830 Hz for both. `klangfilm_lame_hv_core` holds Re z above 0.5 at this scale, with angle RMS near 9 deg.
+
+**Method.** The generator accepts only a 36 mm exit, so CMA solves the exact enlargement; each checked horn is rebuilt and solved at true 1-inch size to 12.7 kHz before the box and woofer are added. **Running:** `scripts/cma_night.py`, `runs/pinched_cma_2026-12-16/`, arms P50 and P60 in turns, 11 knobs each. The X10 search was stopped after its first chunk; its horns are kept.
+
+### A7.1 First complete speakers, 04:42 ET [solved at true 1-inch size, half model]
+
+Tolerance-mean L, lower is better, +-20 deg dip held near 6 dB (`scripts/higher_xo.py`, `data/handoff/higher_xo.csv`). Actual crossings differ by up to 4 % in the first two columns.
+
+| Speaker | 833-867 | 882-918 | 980 | 1078 Hz |
+|---|---|---|---|---|
+| X08, full pull-up, 10-inch | **1.47** | **1.68** | 1.94 | 3.13 |
+| `9f2a3abf1a1b` (266 x 232 mm), 10-inch | 1.88 | 1.87 | **1.93** | **2.06** |
+| same, 12-inch | 1.76 | 1.80 | 2.34 | no valid setting |
+
+- X08 is still better below about 900 Hz, they tie at 980, and the pinched horn is better at 1078. Its Re z is about .43 at 1065 Hz against .25.
+- One horn at one position (105 mm forward). The 4.0 to 1.0 dB better woofer match did **not** lower L below 1 kHz, so the weight of that term is not supported yet.
+- The speaker J (2.70 against 1.96) is not a fair comparison: its pattern penalty still judges V from 1600 Hz, which costs this horn 0.82 against 0.31.
+- At true size H narrows to 65 deg and V to 43 deg at 12.7 kHz. Top-octave hold needs more weight.
+- The searches run under a logged size-policy exception (owner request 02:43, soft mouth-height penalty).
+
+## A6. 16 December, 02:38 ET: the horn target was wrong below 1.5 kHz; real CMA started
+
+**Width mismatch at the crossover** [solved, installed X08 at 220/+70 and the 12-inch equivalent], -6 dB horizontal:
+
+| Hz | X08 | 10-inch | 12-inch |
+|---|---|---|---|
+| 898 | 77 | 173 | 141 |
+| 1068 | 73 | 144 | 114 |
+| 1345 | 77 | 97 | 91 |
+| 1510 | 84 | 90 | 78 |
+
+`home_w1_12k7_v1` holds one H angle from 900 Hz, so it penalises widening. The owner asked (02:04) for H to be free below about 1.2-1.5 kHz. New research target `home_handoff_12k7_r1` (`scripts/handoff_cma.py`, own process only): H constant from 1500 Hz, plus a mild cost when H is narrower than a floor rising from 75 deg at 1500 Hz to 110 deg at 900 Hz. **The floor and its weight are design choices [assumed], not yet validated against the installed speaker.** Replay of 38 stored horns (`data/handoff/replay.csv`): none holds about 80 x 50 and opens toward 900 Hz.
+
+**Search audit** (35 searches with 15+ rows since 8 December, `runs/analysis/search_history.json`): best found in the last quarter of the run in 24; median 7 evaluations per knob, against the repo's 25 (compare) and 100 (converge). 12C/10C: 31 of 79 and 46 of 114 rows got a flat 1000 and gave CMA nothing to learn from. Crowe-X had 30 evaluations; X08 had none (every knob pinned).
+
+**Running:** `scripts/cma_night.py`, 11 knobs, sigma 0.12, 40/40 sampled shapes legal; X10 (X08 seed), then X11 (430 x 295 mm compact seed). At least 275 horns, stop when the best gains under 1 % in 110, cap 1100. Each new best is solved installed on the 10-inch (half model). The random-mutation `speaker_loop` is stopped; its 8 speakers are kept. Best of them: X08 with full pull-up, J 1.96.
+
+**Correction to A5:** the hourglass horns score well installed, but their standalone angle is poor (RMS 13 deg H and V for the strong one, 9 for the medium one). They are not finalists.
+
+## A5. 16 December, 00:55 ET: asymmetric horn at +70; hourglass mouths
+
+| X08 at 220/+70, tolerance-mean `L_spk` | 784 | 833 | 882 | 980 Hz |
+|---|---|---|---|---|
+| symmetric | 1.67 | 1.89 | 2.11 | 2.73 |
+| E1_D80 | 1.51 | 1.72 | **1.90** | 2.37 |
+| D60_F3 | 1.49 | 1.73 | **1.90** | **2.36** |
+| F_dav-5 | **1.46** | **1.58** | 1.95 | 2.36 |
+
+
+- **The gains add, partly.** At 882 Hz: symmetric +80 2.48, +70 2.11, +70 with the reshaped lip **1.90**. Every asymmetric arm at +70 beats both the symmetric horn and the normal position at every crossover shown.
+- E1_D80 is the same horn with the last part of the lower curl removed (`figures/section_asym_hourglass.png`, `figures/render_speakers_asym_hourglass.png`).
+- **Hourglass mouths exist in the archive:** of 54,596 distinct meshes, 577 are pinched more than 10 % at the centre line (`data/hourglass/`). Closest compact match `96fbce12e4f8` (444 x 280 mm, 246 at the centre,
+  36 mm exit, 80 x 54, RMS 5.9 / 6.0). X08 becomes one through `g_sf_amt`: 0.40 gives 258 mm at the centre and 311 at the corners, against 305.
+- Treble and hourglass solves are running (`REQUESTS/ACOUSTICS_2026-12-16T0053_owner_run_batch_p70_and_hourglass.md`).
+
+## A4. Current position (23:38 ET): closer horn and asymmetric lip
+
+Same method and limits as A3. Tolerance-mean `L_spk`, lower is better.
+
+| X08 on `10in_28L` | 784 | 833 | 882 | 980 Hz |
+|---|---|---|---|---|
+| Normal position | **1.52** | 1.88 | 2.36 | none found |
+| 220 mm, +70, symmetric | 1.67 | 1.89 | 2.11 | 2.73 |
+| 220 mm, +80, symmetric (neutral half) | 1.89 | 2.07 | 2.48 | 3.23 |
+| 220 mm, +80, **E1_D80** (reshaped lip) | 1.74 | 1.98 | **2.07** | 2.49 |
+| 220 mm, +80, E1_D40 | 1.89 | 1.99 | 2.35 | 2.76 |
+| 220 mm, +80, F_dav-5 (shallower lower half) | 1.59 | 1.88 | 2.22 | 3.08 |
+| 220 mm, +80, D60_F3 (both) | 1.73 | **1.82** | 2.18 | **2.46** |
+
+- **X08 at 220/+70 replaces 220/+80 as the symmetric lead.** It passes every strict gate at 833 and 882 Hz. Closer is better at every crossover (+70, +80, +90). Box clearance is 11 mm.
+- **The normal position wins only below about 830 Hz;** at 833 it ties with +70. This answers A3.3 item 3.
+- **The asymmetric lower lip works.** E1_D80 gains 0.42 at 882 Hz and 0.74 at 980 Hz over the neutral at +80. The predictions of ≤ 0.2, and of no normal-position setting at 882 Hz, both failed.
+- **Unproven:** no asymmetric arm is solved above 4 kHz, and lip plus +70 has not been solved together. Both are requested (`REQUESTS/ACOUSTICS_2026-12-15T2338_asymmetric_X08_works_next_solves.md`).
+- **Owner direction, 23:34 ET:** the 5° mean-angle limit is an ideal and must not stop exploration (`REQUESTS/ACOUSTICS_2026-12-15T2337_OWNER_angle_gate_report_only.md`).
+- Data `data/xo220/` (`x08_nominal`, `x08_poses`, `asym_x08`, `reseed_controls`); figure `figures/asym_x08_882.png`.
+
+## A3. Current position (v8, 22:27 ET): best overall speaker at 220 mm
+
+Owner direction, 15 December: optimise for the best overall speaker, not strict adherence to gates. All [solved, 51 pt, ideal source]. Box `10in_28L`, 10PR320. Scripts `xo220.py` (gates),
+`overall220.py`, `best220.py`, `final220*.py`; data `data/xo220/`; figure `figures/xo220_overall.png`. The fast score equals `speaker_score._evaluate_point` to 1e-6, and the gate engine equals
+`robust_v2_gated` and the senior replay.
+
+### A3.1 X04 against X08, same gates, filters and tolerance (matched LR8, best of LR2/4/8)
+Margin in dB, worst of 25 points; positive passes. Own measurement window / one common window (601-1414 Hz).
+
+| Filter corner | X04 | X08 | Actual crossing X04 / X08 | Phase at crossing X04 / X08 |
+|---|---|---|---|---|
+| 850 Hz | +0.56 / +0.31 | **+0.91 / +0.64** | 831 / 843 Hz | 13° / 18° |
+| 875 | +0.38 / -0.05 | **+0.63 / +0.35** | 846 / 858 | 14° / 19° |
+| 900 | -0.19 / -0.44 | **+0.22 / +0.07** | 862 / 876 | 13° / 20° |
+| 925 | -0.70 / - | +0.00 / - | 886 / 901 | 12° / 21° |
+| 950 | -1.05 / -1.28 | -0.21 / -0.40 | 904 / 909 | 10° / 22° |
+| 1000 | -2.15 / -2.37 | -0.96 / -0.91 | 949 / 947 | 7° / 19° |
+
+Nominal seated loss / ripple / drop at 900 Hz: X04 1.64 / 2.75 / 5.07, X08 1.42 / 2.29 / 4.69. Limiting directions are +20° and -20° at 848-1008 Hz, nearly balanced. Seated loss is worst at -10°.
+X08's 900 Hz pass survives the common window; X04's 875 Hz pass does not. X08 also has the better 16 kHz pattern (68.3 x 49.6 against 62.3 x 40.6).
+
+### A3.2 Best overall crossover, equal budget for every speaker
+Independent horn and woofer corners and slopes, delay, gain and polarity. Loss = `L_spk` averaged over the 25 tolerance points with the EQ frozen; **lower is better**. The ±20° dip re on-axis at the same
+frequency is held ≤ 6 dB over tolerance, and incoherent settings (seated loss > 6 dB) are removed. "-" = none found.
+
+| Speaker | 784 Hz | 833 | 882 | 980 |
+|---|---|---|---|---|
+| **X08, 220/+80** | 1.90 | **2.08** | **2.49** | **3.23** |
+| X04, 220/+80 | 2.12 | 2.53 | 2.88 | 3.53 |
+| X04, 220/+120 | 2.96 | 3.15 | 3.33 | 4.32 |
+| X04, normal position (322 mm) | **1.69** | 2.09 | - | - |
+| dd78 on the same box (R6) | 1.85 | 2.28 | 2.65 | - |
+| dd78, large 10-inch box | 1.88 | 2.35 | 2.61 | - |
+| 7432, 12-inch, R1 pose | 2.21 | 2.53 | 3.66 | - |
+| *X04 220/+80 with an undisturbed woofer (ceiling, not a design)* | *1.53* | *1.63* | *1.89* | *2.13* |
+
+- **Almost every winner uses a gentle horn filter (LR2) and a steep woofer filter (LR8).** Matched LR8 at a similar crossing costs X08 about 0.9-1.3.
+- **X08 at 833 Hz passes all the existing gates as written** (1.51 / 2.35 / 5.86 against 3 / 3 / 6). At 882 Hz it misses the drop limit by 0.19 dB before EQ.
+- **Why the strict choice scores worse:** it leaves a step of about 5 dB in the in-room response near 800 Hz, because the disturbed woofer beams downward just below the crossover.
+- **Woofer disturbance** re the normal position, 700-1200 Hz, ±20° V: X04 5.0 dB rms, X08 4.1, X04 at +120 5.8. X04 loses 4-6 dB on axis and up to 8.7 dB at +20°; X08 loses about 4 dB on axis.
+- Driver travel stays small in this ideal model (≤ 0.14 mm peak at 100 dB, 1 m; assumed 16 cm² diaphragm). Distortion and output at 830-900 Hz are not modelled.
+
+### A3.3 Decisions
+1. **X08 replaces X04 as the one-inch lead.** X04 is kept as the matched parent for mechanism tests.
+2. Working crossover: horn LR2 with woofer LR8, actual crossing 830-880 Hz. 1000 Hz is not attractive at this pose for any horn tested.
+3. **Open question: is overhang worth it?** At ≤ 833 Hz X04 is better in the normal position. X08 has not been solved there, so it is the first requested solve.
+4. E1_D80 against neutral X04 is specified and second. Its expected gain is small, because it moves the lower edge only 1.5 mm. F_dav-5 (12.6 mm) is better aimed at the shadow.
+
+### A3.4 Predictions scored
+A2.3 said X04 would be robust at 900 Hz at both poses. **It is not.** The woofer change was 5.0 dB (+80) and 5.8 dB (+120), not the 3 dB carried over from R1. Horn fields can be translated;
+woofer fields under a horn cannot be transferred between poses either.
+
+### A3.5 Limits
+`L_spk` covers 300 Hz-8 kHz with ideal drivers, uses the standalone horn above 4 kHz and is not a listening-test rating. Ranking by it alone is unsafe: without a dip limit and a fixed crossing it chose
+600-700 Hz crossovers and hid 10-40 dB nulls (`score_only_*_REJECTED.csv`). Global optimality is not claimed; the X08 settings repeat within 0.001 over three seeds.
+
+## A2. Position at 09:17 ET (v7)
 
 Robust = all 25 delay/gain points (±0.05 ms, ±0.5 dB) keep the ±20° vertical drop ≤ 6 dB, seated ≥ -3 dB and ripple ≤ 3 dB, with support. Numbers are the worst corner in dB; "-" = no
 robust setting. Refined search (0.01 ms / 0.25 dB). Ideal source throughout: no driver response, distortion or unit spread.

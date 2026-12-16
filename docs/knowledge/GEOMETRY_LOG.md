@@ -1,0 +1,140 @@
+# Geometry log: what we changed, why, and what happened
+
+**Every agent that changes a horn shape or makes a hybrid adds an entry here, and updates it when the solve comes back.** Failures matter most.
+Read it before designing. It records choices and results; it is not proof. Newest first. Throat work: read [throat_constriction.md](typologies/throat_constriction.md) first.
+
+## Entry format
+
+```
+### YYYY-MM-DD short name - STATUS (designed / solving / worked / failed / unclear)
+- Who and parent: agent or lane; starting horn or family
+- Change and why: what moved, in mm and degrees; what it was meant to improve
+- Shape checks: waist, steepest deg/mm, area, lip depth side/corner/top, mesh; render path
+- Result: solved count, H and V angle and wobble, 12.7 and 16 kHz, loading, score id; run path
+- Verdict and next: what to keep, what to avoid, what is still unknown
+```
+
+Rules: state one expected effect **before** the solve. Change one idea at a time or include a matched control. Never write "worked" from renders or a seed-only solve. Mark the number of solves and whether the search converged. Correct old entries by adding a dated line.
+
+## Entries
+
+### 2026-12-16 P3 saddle and rear-aligned rollback - SOLVING
+- Parent 2376a1d5e4c5. Expect slower V opening and distributed length to improve loading. Check for lost midband control and steering. Actual asymmetric 10-inch saddle, 220 mm, no pinch. Seed 275 x 180 x 128 mm meshed. Lower roll moves forward or back independently of the upper edge in the aligned comparison. Expect less projection than rigid translation for the same exposed return. Acoustic effect unknown.
+- P1/P3/N19 pull, reduced roll, P3 upper compensation and fitted pocket variants, negative shell result and full paths in [A12](../evidence/reference_speaker_2026-12-14/DECISION_RECORD.md). [Section comparison](../evidence/reference_speaker_2026-12-14/figures/section_P3_aligned.png). Keep both natural and aligned controls. No claim of 16 kHz support from this screen.
+
+### 2026-12-16 14:16 N15-N20 ATH-style throat from the driver face - WORKED for loading, costs side width
+- Who and parent: Acoustics lead; proven horn P1 (`088231143735`), ten-knob module v3 (`rosse_lean_v3`, frozen `proven_family_v3_1aaf138f.py`).
+- Change and why: owner rejected the earlier throats, which ran "like a straight cylinder" and then pinched. Now the wall narrows **at the driver face** (20 degrees for a 17 mm waist; the real BLD 28), in one curve. `throat` stretches that curve over its first 80 mm instead of adding a tube. The pinch fades to nothing by 90 % of the depth, so no ridge reaches the side edge.
+- Shape checks: ridge 0-0.3 mm at 30-90 % of the depth (N20 1.9 at 30 %; the old pinched horn grew 10 -> 22). N16 half-width 12.7, 11.3, 9.6, 8.6, 8.5, 9.8 mm at 0, 6, 15, 25, 30, 40 mm. All mesh. `figures/lean_ath.png`.
+- Result, one solve each, score v50 (P1 = 6.84):
+
+| Horn | Change | Score | H 3-8 kHz | H 12.7 / 16 kHz | Re z 830 Hz | Top leads side |
+|---|---|---|---|---|---|---|
+| N15 | waist 17 mm | 9.86 | 88-94 | 67 / 46 | 0.24 | 31 mm |
+| N16 | + 25 mm throat | 10.31 | 84-91 | 61 / 56 | 0.60 | 31 |
+| N17 | + 45 mm throat | 11.07 | 81-89 | 56 / 44 | 2.03, resonant | 31 |
+| N18 | N16, corners part way back (`front` 0.4) | 15.45 | 89-100 | 58 / 53 | 0.49 | 31 |
+| N19 | N16, side angle 37.3 -> 32.3 | 8.81 | 79-83 | 60 / 52 | 0.76 | 8 |
+| N20 | N16, side angle -> 28.3 | **8.38** | 73-77 | 59 / 51 | 0.92 | **-15** |
+
+- Verdict: the long ATH-style throat gives the loading. Fading the pinch out early makes the side wall open faster afterwards, which widens H to about 90 degrees; a narrower side angle cures it, but pushes the side lips forward, against the owner's front-edge rule. No pinched version beats P1 or the plain longer throat (N04, 7.55, v1 module), and none widens the top octave.
+- Next: let the optimizer trade side angle, flare, waist, throat and front together (`lean_cma.py`, ready, waiting for the owner). Not solved: how to keep H near 80 **and** the sides back; try less width or later side flare, not `front`.
+
+### 2026-12-16 13:55 N11-N14 fading pinch, module v2 - MIXED
+- Change and why: owner wants the constriction to blend into a flat side wall before the left and right edges, and the sides set back.
+- Result: N11 (fading pinch, natural front) 9.37, H 86-92 degrees from 2.5 to 8 kHz. N12-N14 (`front` 1: corners pulled back) 53.9, 52.6, 39.9, H up to 126 degrees at 4 kHz.
+- Verdict: the fade is the right shape but needs a narrower side angle. Pulling only the corners back fails for the second time (first: N06-N10).
+- N13 and N14 still had a straight 20 mm tube before the pinch; replaced by N15-N20.
+
+### 2026-12-16 12:40 N01-N10, proven wide horn with ten knobs - five WORKED, five FAILED (one solve each)
+- Who and parent: Acoustics lead; `088231143735` (FAV-010 line) at 1-inch size, `rosse_lean_v1`. Reference P1 is the same horn unchanged: score 6.84, H 75-78 from 1.5 to 10 kHz, V 48-52 from 3 to 10 kHz, H 62 at 12.7 and 52 at 16 kHz, Re z 0.22 at 830 Hz.
+- **Longer throat, 30 mm (N04): worked.** Re z at 830 Hz 0.22 -> 0.60; angles within 3 degrees up to 10 kHz. Cost: H at 12.7 kHz 62 -> 56 and some throat resonance. Supports KH-049.
+- **Pinch (N01 17 mm, N02 21 mm, N03 13 mm): did not widen the top octave.** H at 12.7 kHz 62 -> 64, at 16 kHz 52 -> 42-43. Loading up to 0.31-0.37; H a few degrees wider at 2 kHz. Not worth it on this body so far.
+- Both together (N05): strong resonance, Re z 2.1 at 830 Hz. Worse than either alone.
+- **Front edge pulled to "top and bottom lead, corners back" (N06-N10): failed.** H widens to 92-138 degrees at 3-6 kHz, V to 70-90 at 4-5 kHz. The edge was moved by squeezing the corner walls along the axis (up to 50 mm), which opens them. This condemns that **method**, not the front edge itself: it needs narrower wall angles to go with it.
+- Scores (v50 unless noted): N01 7.5, N02 7.4, N03 7.8, N04 7.6, N05 8.9, N06 19.5, N07 28.5, N08 49.3, N09 83.4, N10 86.8 (v60).
+- Next: keep the proven body and its front edge; use throat length for loading; find another way to hold the top octave, the one clear weakness left.
+
+### 2026-12-16 12:30 Fitted horns, front flush with the box - WORKS, not yet better
+- T10 round the 10-inch, 205 mm between centres: loss 2.37 / 2.39 / 2.41 at 900 / 1000 / 1100 Hz with only the lip centres flush, **2.24 / 2.16 / 2.23 with the whole front edge flush**. L15 at 195 mm: 2.17 / 2.24 / 2.28 and 2.11 / 2.12 / 2.18.
+- Flattening the front edge of these horns cost nothing. The loss is unusually even across crossover frequency.
+- Still behind the best earlier speaker (1.69 / 1.72 / 1.81), but these use horns with the midrange fault of the T set. Repeat with a better horn.
+
+### 2026-12-16 12:10 T01-T15 solved once - MOSTLY FAILED, two promising
+- Score `home_handoff_16k_r4*_x18` (lower is better; v50 and v60 are different targets): T09 **7.0** (256 x 160, 60 degrees, no pinch), T15 **7.6** (380 x 178, 60 degrees, no pinch), T06 9.2, T03 9.4, T01 9.4, T04 9.5, T02 10.1, T11 11.5, T12 12.0, T05 12.5, T13 13.2, T07 15.2, T08 15.3, T14 19.6. For comparison the older pinched set reached 10.35 at best after 8 solves each.
+- Why: top and bottom walls were straight with a thin lip. Vertical collapses to 33-45 degrees at 4-6 kHz, then balloons; horizontal dips to about 60. Wobble 9-14 degrees against 2 for the proven horn.
+- Pinch, matched pairs: T06 beat T05 (9.2 / 12.5); T01 / T02, T03 / T04 and T12 / T13 were slightly better without it. No clear benefit yet. Its top octave stayed wider (59-75 against 50-59 degrees at 16 kHz).
+- Longer throat (T07): loading at 900 Hz 1.5, five times the others, but the worst top octave. Keele's rules to the letter (T08): vertical down to 25 degrees at 10 kHz.
+- Next: walls that keep opening, as in the proven horn. Base new work on it.
+
+### 2026-12-16 12:05 Fitted horns flush with the box - SOLVING
+- Owner: the trimmed horn must sit back, front flush with the box, and may cut into the box (moulded or printed top).
+- Built: `recess.py` gives the box a pocket shaped to the horn, open to the front; a 7 mm gap stands for the moulded joint. The rest of the speaker model is unchanged. Rebuilt plain box matches the library box (same volume, areas within 2 %).
+- Before: the same horns hung 70-80 mm in front of the woofer.
+- Limit: the gap is not a sealed joint, and no horn mounting or frame is modelled.
+
+### 2026-12-16 11:30 T01-T16 wide horns designed from our solved horns - WAITING (one solve each)
+- Who and parent: Acoustics lead; wall law `directional_wall_v1` in flat-walled mode, tuned against [what 755 solved wide horns show](typologies/wide_horn_design_rules.md).
+- Change and why: the owner found W01-W31 near square and much of L's width to be lip. Measured: L horns used only 45-70 % of their outer width and 73 % of their height. T horns use about 89 % of their height; the spare width is side flare on purpose, against midrange narrowing.
+- Pairs with and without the pinch: T01/T02, T03/T04, T05/T06, T12/T13. Width up to 450 mm (owner: soft limit): T11-T16.
+- Known flaw: T12-T16 (380-450 mm wide) have a slightly wavy front edge, worst on T14 and T16; the side walls cannot open far enough in that depth.
+- Knobs: 19-21 free per horn, each tested to move the wall. Dead ones are locked automatically (`wall_configs.py`, `dead`): depth when top and bottom are straight, pinch breadth without a pinch.
+- Expected: vertical wobble 4-6 degrees, better than L; pinch raises loading near 1 kHz; widths above about 330 mm add little.
+- Result: none yet. `runs/wall_law_2026-12-16/STATUS.md`.
+
+### 2026-12-16 11:05 L01-L16 landscape set and P1-P5 proven horns - WAITING (one solve each)
+- Change and why: owner wants lower, wider horns. 255-370 x 160-211 mm, corners swept back, top and bottom lead 7-28 mm.
+- Checks: the first version had a wavy top lip, because lip depth was set by angle round the axis; now set by position across the mouth.
+- P1-P5 are archived horns at exact 1-inch size, to see 11-16 kHz for the first time.
+- Result: none yet.
+
+### 2026-12-16 10:50 W01-W31 revised before solving: ATH blend, wider waist, longer throat - WAITING
+- Who and parent: Acoustics lead; revises the entry below. Nothing had been solved yet.
+- Change and why:
+  - **Blend.** Our walls went straight after the throat. The ATH wall keeps opening. New knob, 0 = even turn, 1 = ATH type; base 0.5. Control: W27.
+  - **Waist 12 -> 17 mm wide.** KH-024, KH-025 and KH-042 point to 17-20 mm. W02 and W26 keep the BLD's 9.6 mm. The search may now open to no pinch; before, it stopped at 19 mm.
+  - **Turn rate replaces opening length** as a knob, because a fixed length allowed bends up to 4.7 degrees per mm.
+  - **Top and bottom open faster early**, as on the ATH part. Control: W20.
+  - **Throat length** 0-45 mm is a knob. W30 and W31 test 25 and 50 mm.
+  - Two references go first: the real ATH BLD and the same body without its pinch.
+- Expected: R1 against R2 shows what the pinch does on the real part. W30 and W31 raise loading near 900 Hz with the same angles. The blend lowers wobble but may narrow the top octave slightly.
+- Shape checks: steepest 1.3-2.4 degrees per mm; all 31 mesh at search size, the 5 woofer-fitted ones also at true size.
+- **Owner, 10:54:** the variants look nearly identical and do not resemble our best solved horns; low confidence. Solve each **once** only; no knob test, no optimizer.
+- Lesson: one-change-at-a-time from an unproven base teaches little and looks like one horn. Start from solved best horns and make the differences visible.
+- Result: none yet.
+
+### 2026-12-16 10:30 W01-W25 wall-angle law, top and bottom lead - REPLACED before solving (see above)
+- Who and parent: Acoustics lead; new law `directional_wall_v1`, no parent horn.
+- Change and why: owner found the 25 earlier horns had the sides longer than top and bottom. Top and bottom now lead by 13-28 mm (W17, wide mouth: 7); throat narrows to 10-16 mm wide about 40 mm from the driver. Most variants change one idea; W04 has no pinch and W07 has no lead, as controls.
+- Shape checks: steepest about 1.4-1.9 degrees per mm (W05: 3.1, pinch close to the driver on purpose); passage area never below 1.01 of the driver exit; CPU mesh passes on the 14 checked at search size and the 5 woofer-fitted ones at true size. `figures/w25_symmetric.png`, `w25_asymmetric.png` in `docs/evidence/reference_speaker_2026-12-14/`.
+- Expected: steadier horizontal from 4 to 12.7 kHz than 01-05; better vertical hold from the longer walls.
+- Result: never solved in this form. Results of the revised set: `runs/wall_law_2026-12-16/STATUS.md`, `KNOBS.md`.
+
+### 2026-12-16 25 true-pinch horns on the R-OSSE law ("v25") - SOLVING, geometry flaw found
+- Change and why: BLD-style native pinch, rectangular mouths, corners opening faster.
+- Shape checks: smooth (0.85-1.48 degrees per mm), but **in 16 of 25 the sides reach 7-30 mm further forward than top and bottom**. Not noticed until the owner looked from above: only side-wall and size checks had been reported.
+- Result so far (8 solves each, not converged, score `home_handoff_16k_r4v60_x18`): 01 11.18, 02 11.36, 03 10.94, 04 11.72, 05 14.31, 06 11.71, 07 11.63. H (01-05) at 12.7 kHz 57-65 degrees, wobble 9-11; V 72-100 degrees at 16 kHz. A milder pinch (03) was slightly better than a strong one; corners swept far back with fast corner walls (05) was worst.
+- Verdict: worse up high than our unpinched horn. Unknown whether pinch, opening speed or body is to blame. Only 3 knobs were searched, too few to say what the family can do.
+
+### 2026-12-16 Pinch options A-D, first drafts - FAILED geometry, fixed
+- Gaussian corner lobes in the angle law folded the side-wall centre line; a strong side ridge choked the throat.
+- Keep: even cosine laws; solve the pinch strength for a target waist.
+
+### 2026-12-16 v2p horns described as "pinched" (P50, P60) - MISNAMED
+- The walls only open (12.7, 16.2, 29.9 mm at 0, 20, 40 mm). The "pinch" knob shapes the flare; it is not a constriction.
+- Result: still our best 1-inch horns, 319 and 527 solves, both converged. `88a8041e88b8`: H 76, V 56, wobble 3.7 / 4.0, H 69 at 12.7 kHz. None of 737 such horns holds H above 72 degrees at 12.7 kHz.
+
+### 2026-12-15/16 Lower edge trimmed round the woofer - WORKED for spacing, limited range
+- Change and why: pull the lower lip up to follow a 10- or 12-inch frame, bringing the centres closer.
+- Result: X08 speaker loss 1.47 / 1.68 / 1.94 / 3.13 at about 840 / 885 / 980 / 1080 Hz with the 10-inch. Pushing the horn 20 mm further forward made every case worse.
+- Next: full-model check of the best two (queued).
+
+### 2026-12-01 Track C (36 mm exit, pinch plus flare delay) - PARTLY WORKED, shape rejected
+- Result: H about 78 degrees at 12.7 kHz (scaled to 1-inch), but V wobble about 11 degrees.
+- The flare delay makes an S-bend of 16.95 degrees per mm; the owner rejected it as too steep. Do not reuse the delay.
+
+### 2026-11-25 to 12-01 Local waists and dents on finished horns - FAILED as BLD recreations
+- `throat_sculpt_v1`, `sculpted_rosse_dir_v2p_throat_v1`. See [throat_sculpt.md](typologies/throat_sculpt.md) and [what the operators actually do](../evidence/throat_sculpt_anatomy_2026-11-28/README.md).
+
+### Much longer throat (AudioHorn style) - QUEUED as W30 and W31
+- Owner question, 2026-12-16: how do long-throat horns hold about 80 x 50 up high? ATH's published test says length adds loading and leaves directivity alone (KH-049). AudioHorn gives no geometry.
