@@ -150,11 +150,13 @@ botorch 0.18.1, gpytorch 1.15.2, importing `hornlab_search` from the canonical c
 
 ## Commands and focused test results (final state)
 
-See the handback commit message and the terminal log captured in
-`runs/metric_bo_restore_2026-12-16/final_focused_tests.txt` (summary pasted in the commit body):
-production `.venv` focused tests for C1/C2/C5/C6-CPU and `bayes-venv` focused tests for C3/C4/C6-model,
-baseline tests above, plus the archived replay/audit commands. The full offline suite, `native` and
-`gpu` categories were not run (concurrent live GPU lane; dirty other-lane tree).
+Exact commands, terminal output, exit codes, artifact paths and SHA-256 are in
+[`test_results.md`](test_results.md): production `.venv` 65 passed (exit 0), sanctioned `bayes-venv`
+71 passed (exit 0), archived replay/audit/benchmark commands, plus the C0 baseline failures above.
+The full offline suite, `native` and `gpu` categories were not run (concurrent live GPU lane;
+dirty other-lane tree). Shared doc registration (`docs/INDEX.md`, `docs/CODE_MAP.md`,
+`docs/CONTINUITY.md`, `docs/ISSUES.md`) is pending parent integration because those files carry
+concurrent uncommitted changes from other lanes.
 
 ## Non-claims and remaining owner decisions
 
