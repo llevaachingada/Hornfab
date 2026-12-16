@@ -12,6 +12,7 @@ def _row(i, vec=None, comps=None, cost=0.0):
     c = [0.1 * (j + 1) + 0.01 * i for j in range(6)] if comps is None else comps
     return {"physical_id": f"p{i}", "vector": v, "vector_digest": f"d{i}",
             "acoustic_components": c, "size_cost": cost,
+            "created_utc": f"2026-12-10T00:{i // 60:02d}:{i % 60:02d}Z",
             "total": float(sum(c) + cost)}
 
 
@@ -23,7 +24,7 @@ def test_dedupe_drops_exact_duplicates_and_quarantines_conflicts():
     conflict["vector_digest"] = a["vector_digest"]
     out, info = mb.dedupe_rows([a, dup, conflict, _row(1)])
     assert [r["physical_id"] for r in out] == ["p1"]
-    assert info["conflicts"] == ["d0"]
+    assert "d0" in info["conflicts"] and "p0" in info["conflicts"]
     assert info["duplicates"] == ["d0"]
     out2, info2 = mb.dedupe_rows([a, dup, _row(1)])
     assert len(out2) == 2 and info2["duplicates"] == ["d0"] and info2["conflicts"] == []
@@ -31,7 +32,8 @@ def test_dedupe_drops_exact_duplicates_and_quarantines_conflicts():
 
 def test_make_slates_forward_chronological_and_disjoint():
     rows = [_row(i) for i in range(100)]
-    slates = mb.make_slates(rows, slate_size=20, min_train=20, n_slates=3)
+    shuffled = list(reversed(rows))  # arbitrary input order must not define chronology
+    slates = mb.make_slates(shuffled, slate_size=20, min_train=20, n_slates=3)
     assert len(slates) == 3
     seen_test = set()
     for s in slates:
@@ -40,10 +42,13 @@ def test_make_slates_forward_chronological_and_disjoint():
         ids = {r["physical_id"] for r in s["test"]}
         assert not (ids & seen_test)
         seen_test |= ids
-        # train is strictly earlier than test
+        assert s["train"][-1]["created_utc"] <= s["test"][0]["created_utc"]
         assert s["train"][-1]["physical_id"] != s["test"][0]["physical_id"]
     assert len(mb.make_slates(rows[:40], slate_size=20, min_train=20, n_slates=3)) == 1
     assert mb.make_slates(rows[:39], slate_size=20, min_train=20, n_slates=3) == []
+    with pytest.raises(ValueError):
+        mb.make_slates([{"physical_id": "x", "vector": np.array([0.1, 0.2])}],
+                       slate_size=1, min_train=1, n_slates=1)
 
 
 def test_slate_metrics_hand_computed():
@@ -100,10 +105,27 @@ def test_pilot_decision_not_tested_when_rows_or_slates_short():
 
 def test_pilot_decision_pass_and_hold_paths():
     slates = [_fake_slate(i, scalar_top3=3.0, comp_top3=3.0) for i in range(3)]
-    d = mb.pilot_decision(slates, training_rows_max=160)
+    d = mb.pilot_decision(slates, training_rows_max=160, independent_runs=2)
     assert d["status"] == "PASS_RESEARCH_ONLY"
     assert all(d["checks"].values())
+    assert d["validation_level"] == "independent_run_level"
     assert "no production adoption" in d["promotion"]
+    # correlated forward slates from a single run are labelled, not promoted as run-level
+    corr = mb.pilot_decision(slates, training_rows_max=160, independent_runs=1)
+    assert corr["status"] == "PASS_CORRELATED_SLATES_ONLY"
+    assert corr["validation_level"] == "correlated_forward_slates_single_run"
+    assert corr["independent_run_level_validated"] is False
+    # explicit tie on median paired regret requires a secondary benefit
+    tied = [_fake_slate(i, scalar_top3=3.0, comp_top3=3.0) for i in range(3)]
+    for s in tied:
+        s["methods"][mb.SIZE_AWARE_METHOD]["regret_at_3"] = \
+            s["methods"][mb.SCALAR_METHOD]["regret_at_3"]
+    no_sec = mb.pilot_decision(tied, training_rows_max=160, independent_runs=2,
+                               secondary_benefit=False)
+    assert no_sec["checks"]["median_paired_regret_improvement_or_tie_secondary"] is False
+    with_sec = mb.pilot_decision(tied, training_rows_max=160, independent_runs=2,
+                                 secondary_benefit=True)
+    assert with_sec["checks"]["median_paired_regret_improvement_or_tie_secondary"] is True
     # composite worse on 2 of 3 slates -> HOLD
     worse = [_fake_slate(0, scalar_top3=3.0, comp_top3=3.5),
              _fake_slate(1, scalar_top3=3.0, comp_top3=3.4),

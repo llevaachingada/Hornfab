@@ -53,46 +53,132 @@ def _canonical(obj) -> str:
 
 
 def dedupe_rows(rows: Iterable[Mapping]) -> tuple[list[dict], dict]:
-    """Drop exact duplicates, quarantine conflicting evidence, keep original order."""
-    out, seen = [], {}
+    """Deduplicate physical observations and detect conflicting encoded vectors.
+
+    Identity is tracked by both ``vector_digest`` and ``physical_id``: the same physical
+    observation appearing twice is a duplicate; the same encoded vector or physical ID with
+    different measurements is a conflict and all affected rows are quarantined.
+    """
+    out, by_vec, by_pid = [], {}, {}
     duplicates, conflicts = [], []
-    for row in rows:
-        key = str(row.get("vector_digest") or row.get("physical_id") or "")
-        sig = (
+    sig_of = {
+    }
+    def _sig(row):
+        return (
             tuple(round(float(v), 12) for v in (row.get("acoustic_components") or ())),
             None if row.get("size_cost") is None else round(float(row["size_cost"]), 12),
             None if row.get("total") is None else round(float(row["total"]), 12),
         )
-        if key in seen:
-            if seen[key] != sig:
-                conflicts.append(key)
-            else:
-                duplicates.append(key)
+    for row in rows:
+        vec = str(row.get("vector_digest") or "")
+        pid = str(row.get("physical_id") or "")
+        sig = _sig(row)
+        conflict = False
+        if vec and vec in by_vec and by_vec[vec] != sig:
+            conflicts.append(vec)
+            conflict = True
+        if pid and pid in by_pid and by_pid[pid] != sig:
+            conflicts.append(pid)
+            conflict = True
+        if vec and vec in by_vec and by_vec[vec] == sig:
+            duplicates.append(vec)
             continue
-        seen[key] = sig
+        if pid and pid in by_pid and by_pid[pid] == sig:
+            duplicates.append(pid)
+            continue
+        if conflict:
+            continue
+        if vec:
+            by_vec[vec] = sig
+        if pid:
+            by_pid[pid] = sig
         out.append(dict(row))
     if conflicts:
-        bad = set(conflicts)
+        bad_ids = set(conflicts)
+        bad_vecs = {r["vector_digest"] for r in rows if r.get("vector_digest") in bad_ids}
+        bad_pids = {r["physical_id"] for r in rows if r.get("physical_id") in bad_ids}
         out = [r for r in out
-               if str(r.get("vector_digest") or r.get("physical_id") or "") not in bad]
+               if r.get("vector_digest") not in bad_ids
+               and r.get("physical_id") not in bad_ids
+               and r.get("vector_digest") not in bad_vecs
+               and r.get("physical_id") not in bad_pids]
     return out, {"duplicates": sorted(set(duplicates)),
                  "conflicts": sorted(set(conflicts))}
 
 
+def _parse_utc(value) -> float:
+    from datetime import datetime
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("row has no created_utc; chronology cannot be assumed from order")
+    text = value.strip().replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError as exc:
+        raise ValueError(f"invalid created_utc {value!r}: {exc}") from exc
+    if dt.tzinfo is None:
+        raise ValueError(f"created_utc {value!r} is not timezone-aware")
+    return dt.timestamp()
+
+
+def sort_chronologically(rows: Sequence[Mapping]) -> list[dict]:
+    """Sort explicit ISO timestamps first; equal timestamps keep stable input order."""
+    decorated = []
+    for i, row in enumerate(rows):
+        ts = _parse_utc(row.get("created_utc"))
+        decorated.append((ts, i, dict(row)))
+    decorated.sort(key=lambda t: (t[0], t[1]))
+    return [r for _, _, r in decorated]
+
+
+def filter_near_duplicates(train: Sequence[Mapping], test: Sequence[Mapping], *,
+                           tol: float | None = None) -> tuple[list[dict], list[dict]]:
+    """Remove test rows within ``tol`` (inf-norm) of any training vector (leakage guard)."""
+    from .data import NEAR_DUPLICATE_TOL
+    limit = float(NEAR_DUPLICATE_TOL if tol is None else tol)
+    train_vecs = np.asarray([r["vector"] for r in train], dtype=float)
+    kept, removed = [], []
+    for row in test:
+        v = np.asarray(row["vector"], dtype=float)
+        if train_vecs.size:
+            dist = float(np.min(np.max(np.abs(train_vecs - v[None, :]), axis=1)))
+            if dist <= limit:
+                removed.append({"candidate_id": row.get("physical_id") or row.get("vector_digest"),
+                                "distance": dist})
+                continue
+        kept.append(dict(row))
+    return kept, removed
+
+
 def make_slates(rows: Sequence[Mapping], *, slate_size: int = SLATE_MIN_ROWS,
-                min_train: int = 40, n_slates: int = N_SLATES) -> list[dict]:
-    """Chronological forward slates with disjoint holdouts (entire rows never overlap)."""
+                min_train: int = 40, n_slates: int = N_SLATES,
+                near_duplicate_tol: float | None = None,
+                require_chronology: bool = True) -> list[dict]:
+    """Chronological forward slates with disjoint holdouts and leakage protection.
+
+    Rows are explicitly sorted by ``created_utc`` (missing/invalid timestamps refuse); test
+    rows within the near-duplicate tolerance of any training vector are removed and reported.
+    """
+    ordered = sort_chronologically(rows) if require_chronology else [dict(r) for r in rows]
     slates = []
     for s in range(int(n_slates)):
         start = int(min_train) + s * int(slate_size)
         stop = start + int(slate_size)
-        if stop > len(rows):
+        if stop > len(ordered):
             break
+        train = [dict(r) for r in ordered[:start]]
+        test_raw = [dict(r) for r in ordered[start:stop]]
+        test, removed = filter_near_duplicates(train, test_raw, tol=near_duplicate_tol)
+        if len(test) < int(slate_size):
+            # A slate with a leaked row is not silently enlarged; fewer rows are reported.
+            pass
         slates.append({
             "slate_index": s,
-            "train": [dict(r) for r in rows[:start]],
-            "test": [dict(r) for r in rows[start:stop]],
-            "n_train": start, "n_test": stop - start,
+            "train": train, "test": test,
+            "n_train": start, "n_test": len(test),
+            "requested_test": int(slate_size),
+            "leakage_removed": removed,
+            "chronology": [ordered[start]["created_utc"], ordered[stop - 1]["created_utc"]]
+            if ordered and start < len(ordered) else [],
         })
     return slates
 
@@ -113,29 +199,51 @@ def _pearson(x, y) -> float | None:
 
 
 def _rankdata(a):
+    """Average ranks with ties handled correctly (1-based ranks, scipy-compatible)."""
     arr = np.asarray(a, dtype=float)
-    order = arr.argsort(kind="mergesort")
-    ranks = np.empty_like(order, dtype=float)
-    ranks[order] = np.arange(arr.size, dtype=float)
+    order = np.argsort(arr, kind="mergesort")
+    sorted_vals = arr[order]
+    ranks = np.empty(arr.size, dtype=float)
+    i = 0
+    while i < arr.size:
+        j = i + 1
+        while j < arr.size and sorted_vals[j] == sorted_vals[i]:
+            j += 1
+        avg = 0.5 * (i + j - 1) + 1.0
+        ranks[order[i:j]] = avg
+        i = j
     return ranks
 
 
 def spearman(x, y) -> float | None:
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    if not (np.all(np.isfinite(x)) and np.all(np.isfinite(y))):
+        return None
     rx, ry = _rankdata(x), _rankdata(y)
     return _pearson(rx, ry)
 
 
 def slate_metrics(*, actual, scores, k_values=(1, 3, 5), predicted=None,
                   pred_sd=None) -> dict:
-    """Selection metrics on one ordered finite slate (lower actual is better)."""
+    """Selection metrics on one ordered finite slate (lower actual is better).
+
+    Nonfinite acquisition scores are never ranked: the method is reported invalid.
+    """
     act = np.asarray(actual, dtype=float)
     sc = np.asarray(scores, dtype=float)
     n = int(act.size)
     if n == 0:
-        return {"n": 0}
+        return {"n": 0, "valid": False, "reason": "empty_slate"}
+    bad_scores = int(np.count_nonzero(~np.isfinite(sc)))
+    bad_actual = int(np.count_nonzero(~np.isfinite(act)))
+    if bad_scores or bad_actual:
+        return {"n": n, "valid": False,
+                "reason": "nonfinite_scores" if bad_scores else "nonfinite_actual",
+                "nonfinite_scores": bad_scores, "nonfinite_actual": bad_actual}
     order = _rank_order(sc)
     best_actual = float(np.min(act))
-    metrics: dict = {"n": n, "best_actual": best_actual}
+    metrics: dict = {"n": n, "valid": True, "best_actual": best_actual}
     for k in k_values:
         kk = min(int(k), n)
         sel = act[order[:kk]]
@@ -151,7 +259,8 @@ def slate_metrics(*, actual, scores, k_values=(1, 3, 5), predicted=None,
     metrics["top1_actual"] = float(act[order[0]])
     rho = spearman(sc, -act)
     metrics["spearman_scores_vs_neg_actual"] = rho
-    metrics["nonfinite_scores"] = int(np.count_nonzero(~np.isfinite(sc)))
+    metrics["spearman_ties"] = bool(np.unique(sc).size < sc.size)
+    metrics["nonfinite_scores"] = 0
     if predicted is not None:
         pred = np.asarray(predicted, dtype=float)
         metrics["mae_predicted_vs_actual"] = float(np.mean(np.abs(pred - act)))
@@ -414,13 +523,108 @@ def evaluate_slate(train_rows: Sequence[Mapping], test_rows: Sequence[Mapping], 
     }
 
 
+MODELING_IDENTITY_FIELDS = (
+    "brief_content_hash", "objective_version", "fitness_id", "source", "mounting",
+    "family", "family_implementation", "active_keys", "encoding_transform",
+    "bounds_identity", "soft_penalty", "mesh_spec_hash", "solve_spec_hash",
+    "grid_signature", "fidelity", "mode", "library_pins")
+BOUNDS_ONLY_FIELDS = ("bounds_identity",)
+
+
+def compare_modeling_identity(a: Mapping, b: Mapping) -> list[str]:
+    """Fields on which two run contexts may not share one modelling cohort."""
+    mismatches = []
+    for field in MODELING_IDENTITY_FIELDS:
+        if field in BOUNDS_ONLY_FIELDS:
+            continue
+        if a.get(field) != b.get(field):
+            mismatches.append(field)
+    return mismatches
+
+
+def check_identity_group(identities: Sequence[Mapping], *,
+                         allow_reencode_bounds: bool = False) -> dict:
+    """Verify one compatible modelling identity; bounds-only differences need re-encoding."""
+    if not identities:
+        return {"compatible": False, "reason": "no_identities", "mismatches": [],
+                "reencode_required": False}
+    anchor = identities[0]
+    all_mismatches: dict = {}
+    bounds_differ = False
+    for i, other in enumerate(identities[1:], start=1):
+        mm = compare_modeling_identity(anchor, other)
+        if mm:
+            all_mismatches[f"run{i}"] = mm
+        if anchor.get("bounds_identity") != other.get("bounds_identity"):
+            bounds_differ = True
+    active_keys_equal = all(a.get("active_keys") == anchor.get("active_keys")
+                            for a in identities)
+    if all_mismatches:
+        return {"compatible": False, "reason": "modeling_identity_mismatch",
+                "mismatches": all_mismatches, "reencode_required": False}
+    if bounds_differ:
+        if allow_reencode_bounds and active_keys_equal:
+            return {"compatible": True, "reason": "bounds_differ_reencode_common_space",
+                    "mismatches": {}, "reencode_required": True,
+                    "anchor_bounds_identity": anchor.get("bounds_identity")}
+        return {"compatible": False, "reason": "bounds_identity_mismatch_no_reencode",
+                "mismatches": {"bounds_identity": ["differs"]}, "reencode_required": False}
+    return {"compatible": True, "reason": "exact_identity_match", "mismatches": {},
+            "reencode_required": False}
+
+
+def paired_regret_summary(slate_results: Sequence[Mapping], *, k: int = 3) -> dict:
+    """Median paired regret improvement (scalar - composite) across slates."""
+    paired = []
+    for s in slate_results:
+        sc = (s.get("methods") or {}).get(SCALAR_METHOD) or {}
+        sz = (s.get("methods") or {}).get(SIZE_AWARE_METHOD) or {}
+        if sc.get("status") == "ok" and sz.get("status") == "ok" and sc.get("valid", True) \
+                and sz.get("valid", True):
+            paired.append({"slate_index": s.get("slate_index"),
+                           "scalar_regret": float(sc.get(f"regret_at_{k}")),
+                           "composite_regret": float(sz.get(f"regret_at_{k}")),
+                           "improvement": float(sc.get(f"regret_at_{k}")
+                                                - sz.get(f"regret_at_{k}"))})
+    improvements = [p["improvement"] for p in paired]
+    return {
+        "schema": "metric-bo-paired-regret-v1", "k": int(k), "n_paired_slates": len(paired),
+        "per_slate": paired,
+        "median_paired_improvement": (float(np.median(improvements))
+                                      if improvements else None),
+        "wins": int(sum(1 for v in improvements if v > 1e-12)),
+        "ties": int(sum(1 for v in improvements if abs(v) <= 1e-12)),
+        "losses": int(sum(1 for v in improvements if v < -1e-12)),
+    }
+
+
+def training_size_sensitivity(slate_results_by_train: Mapping[int, Sequence[Mapping]]
+                              ) -> dict:
+    """Exploratory learning-curve table separated from formal cohort admission."""
+    rows = {}
+    for n_train in sorted(slate_results_by_train):
+        results = list(slate_results_by_train[n_train])
+        rows[str(n_train)] = {
+            "n_train": int(n_train),
+            "n_slates": len(results),
+            "aggregate": aggregate_results(results),
+            "paired_regret": paired_regret_summary(results),
+            "exploratory_only": True,
+        }
+    return {"schema": "metric-bo-training-size-sensitivity-v1",
+            "study_kind": "exploratory_training_size_sensitivity",
+            "formal_cohort_admission": False,
+            "rows": rows}
+
+
 def aggregate_results(slate_results: Sequence[Mapping]) -> dict:
     """Aggregate per-method metrics across slates (mean/median of finite values)."""
     agg: dict = {"slates": len(slate_results), "methods": {}}
     for method in METHODS:
         entries = [s["methods"][method] for s in slate_results
                    if s.get("status") == "ok" and method in s.get("methods", {})]
-        ok = [e for e in entries if e.get("status") == "ok" and e.get("n")]
+        ok = [e for e in entries if e.get("status") == "ok" and e.get("n")
+              and e.get("valid", True)]
         out: dict = {"n_slates": len(entries), "n_ok": len(ok)}
         if ok:
             keys = [k for k in ok[0] if k not in ("status", "scores", "predicted", "pred_sd",
@@ -438,8 +642,15 @@ def aggregate_results(slate_results: Sequence[Mapping]) -> dict:
 def pilot_decision(slate_results: Sequence[Mapping], *, training_rows_max: int,
                    preregistered_tolerance: float = PREREGISTERED_TOLERANCE,
                    fidelity_note: str = "exact same-fidelity comparison; no mixed screen/verify",
-                   parity_ok: bool = True) -> dict:
-    """Apply the provisional pilot decision rule; insufficient data is NOT TESTED."""
+                   parity_ok: bool = True, independent_runs: int | None = None,
+                   secondary_benefit: bool | None = None,
+                   study_kind: str = "exploratory_training_size_sensitivity") -> dict:
+    """Apply the provisional pilot decision rule; insufficient data is NOT TESTED.
+
+    Correlated forward slates from one run are never reported as independent run-level
+    validation.  ``secondary_benefit`` supports an explicit tie on median paired regret
+    improvement (e.g. better MAE/calibration or measured-size authority benefit).
+    """
     n_slates = len(slate_results)
     test_sizes = [int(s.get("n_test", 0)) for s in slate_results]
     reasons = []
@@ -448,6 +659,9 @@ def pilot_decision(slate_results: Sequence[Mapping], *, training_rows_max: int,
         and s["methods"].get(SCALAR_METHOD, {}).get("status") == "ok"
         and s["methods"].get(SIZE_AWARE_METHOD, {}).get("status") == "ok"
         and s["methods"].get(ACOUSTIC_METHOD, {}).get("status") == "ok"
+        and s["methods"].get(SCALAR_METHOD, {}).get("valid", True)
+        and s["methods"].get(SIZE_AWARE_METHOD, {}).get("valid", True)
+        and s["methods"].get(ACOUSTIC_METHOD, {}).get("valid", True)
         for s in slate_results)
     if not parity_ok:
         reasons.append("parity_or_identity_check_failed")
@@ -459,15 +673,20 @@ def pilot_decision(slate_results: Sequence[Mapping], *, training_rows_max: int,
         reasons.append(f"training_rows_below_{CONSERVATIVE_TRAIN_ROWS}")
     if not all_ok:
         reasons.append("method_fit_or_proposal_unavailable")
+    validation_level = ("independent_run_level" if independent_runs is not None
+                        and independent_runs >= 2 else "correlated_forward_slates_single_run")
     if reasons:
         return {"schema": DECISION_SCHEMA, "status": "NOT TESTED", "reasons": reasons,
                 "n_slates": n_slates, "test_sizes": test_sizes,
                 "training_rows_max": int(training_rows_max),
+                "study_kind": study_kind, "formal_cohort_admission": False,
+                "independent_runs": independent_runs,
+                "validation_level": validation_level,
+                "independent_run_level_validated": False,
                 "preregistered_tolerance": float(preregistered_tolerance),
                 "fidelity_note": fidelity_note, "promotion": "HOLD (not tested)"}
     no_worse = 0
     recall_ok = True
-    regret_improvement = False
     overhead_ok = True
     per_slate = []
     for s in slate_results:
@@ -478,8 +697,6 @@ def pilot_decision(slate_results: Sequence[Mapping], *, training_rows_max: int,
         recall_reg = float(sc["top_decile_recall"]) - float(sz["top_decile_recall"])
         if recall_reg > TOPDECILE_REGRESSION_LIMIT:
             recall_ok = False
-        if float(sz["regret_at_3"]) < float(sc["regret_at_3"]):
-            regret_improvement = True
         sc_time = float(sc.get("fit_s") or 0.0) + float(sc.get("proposal_s") or 0.0)
         sz_time = float(sz.get("fit_s") or 0.0) + float(sz.get("proposal_s") or 0.0)
         if sc_time > 0.0 and sz_time > CPU_OVERHEAD_LIMIT_RATIO * sc_time:
@@ -488,19 +705,45 @@ def pilot_decision(slate_results: Sequence[Mapping], *, training_rows_max: int,
                           "composite_top3_no_worse": bool(no_worse_here),
                           "top_decile_recall_regression": float(recall_reg),
                           "scalar_time_s": sc_time, "size_aware_time_s": sz_time})
+    paired = paired_regret_summary(slate_results, k=3)
+    median_imp = paired["median_paired_improvement"]
+    if secondary_benefit is None:
+        # derive a secondary benefit from posterior-mean MAE improvement if available
+        maes = []
+        for s in slate_results:
+            pm_c = (s.get("methods") or {}).get("composite_posterior_mean") or {}
+            pm_s = (s.get("methods") or {}).get("scalar_posterior_mean") or {}
+            if pm_c.get("mae_predicted_vs_actual") is not None \
+                    and pm_s.get("mae_predicted_vs_actual") is not None:
+                maes.append(float(pm_s["mae_predicted_vs_actual"])
+                            - float(pm_c["mae_predicted_vs_actual"]))
+        secondary_benefit = bool(maes and float(np.median(maes)) > 1e-12)
+    regret_criterion = bool(
+        (median_imp is not None and median_imp > 1e-12)
+        or (median_imp is not None and abs(median_imp) <= 1e-12 and secondary_benefit))
     best_slates = no_worse >= max(2, len(slate_results) - 1)
     checks = {
         "parity_and_recovery_ok": bool(parity_ok),
         "composite_top3_no_worse_at_least_2_of_3": bool(best_slates),
         "top_decile_recall_no_catastrophic_regression": bool(recall_ok),
-        "median_regret_improvement_or_tie": bool(regret_improvement),
+        "median_paired_regret_improvement_or_tie_secondary": bool(regret_criterion),
         "cpu_overhead_acceptable": bool(overhead_ok),
     }
     passed = all(checks.values())
+    if passed and validation_level != "independent_run_level":
+        status = "PASS_CORRELATED_SLATES_ONLY"
+    else:
+        status = "PASS_RESEARCH_ONLY" if passed else "HOLD"
     return {
         "schema": DECISION_SCHEMA,
-        "status": "PASS_RESEARCH_ONLY" if passed else "HOLD",
-        "checks": checks, "per_slate": per_slate,
+        "status": status,
+        "checks": checks, "per_slate": per_slate, "paired_regret": paired,
+        "secondary_benefit": bool(secondary_benefit),
+        "study_kind": study_kind, "formal_cohort_admission": False,
+        "independent_runs": independent_runs,
+        "validation_level": validation_level,
+        "independent_run_level_validated": bool(
+            passed and validation_level == "independent_run_level"),
         "preregistered_tolerance": float(preregistered_tolerance),
         "fidelity_note": fidelity_note,
         "promotion": ("research-only PASS; no production adoption without owner decision"
@@ -514,5 +757,7 @@ __all__ = [
     "CPU_OVERHEAD_LIMIT_RATIO", "METHODS", "SCALAR_METHOD", "ACOUSTIC_METHOD",
     "SIZE_AWARE_METHOD", "ScalarFit", "dedupe_rows", "make_slates", "spearman",
     "slate_metrics", "fit_scalar_gp", "evaluate_slate", "aggregate_results",
-    "pilot_decision",
+    "pilot_decision", "MODELING_IDENTITY_FIELDS", "compare_modeling_identity",
+    "check_identity_group", "sort_chronologically", "filter_near_duplicates",
+    "paired_regret_summary", "training_size_sensitivity",
 ]

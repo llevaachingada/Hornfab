@@ -97,17 +97,27 @@ def build_held_package(*, cohort_identity: Mapping, cost_table: CandidateCostTab
         raise TypeError("cost_table must be a CandidateCostTable")
     candidate_list = []
     for i, cand in enumerate(candidates):
-        vec = np.asarray(cand.get("vector"), dtype=np.float64)
+        if cand.get("vector") is None:
+            raise ValueError(f"candidate {i} must carry its normalised vector for reproduction")
+        vec = np.asarray(cand["vector"], dtype=np.float64).reshape(-1)
         hit = cost_table.lookup(vec)
         if not hit.ok:
             raise ValueError(f"candidate {cand.get('candidate_id', i)!r} has no exact cost: "
                              f"{hit.reason}")
+        if cand.get("predicted_total") is None:
+            raise ValueError(f"candidate {cand.get('candidate_id', i)!r} requires a "
+                             "predicted_total (None is not a reproducible proposal)")
         candidate_list.append({
             "candidate_id": str(cand.get("candidate_id", f"cand-{i:03d}")),
+            "vector": [float(v) for v in vec],
             "vector_digest": hit.record.vector_digest,
-            "predicted_total": (None if cand.get("predicted_total") is None
-                                else float(cand["predicted_total"])),
+            "params": copy.deepcopy(cand.get("params")),
+            "predicted_total": float(cand["predicted_total"]),
+            "predicted_acoustic_mean": (None if cand.get("predicted_acoustic_mean") is None
+                                        else float(cand["predicted_acoustic_mean"])),
             "size_cost": float(hit.record.cost),
+            "size_authority": hit.record.authority,
+            "acquisition": copy.deepcopy(cand.get("acquisition")),
         })
     # frozen deterministic order: predicted_total then candidate_id
     candidate_list.sort(key=lambda c: (c["predicted_total"] is None,
@@ -154,9 +164,34 @@ def verify_package(package: Mapping, *, current_code_hash: str | None = None) ->
     try:
         table = table_from_dict(package.get("cost_table") or {})
     except ValueError as exc:
-        return {"ok": False, "reason": "invalid_cost_table", "detail": str(exc)}
+        # Tampered/inconsistent table content never matches the frozen checksum.
+        return {"ok": False, "reason": "table_checksum_mismatch", "detail": str(exc)}
     if table.table_id != package.get("table_checksum"):
         return {"ok": False, "reason": "table_checksum_mismatch"}
+    by_digest = {r.vector_digest: r for r in table.records}
+    ids = [str(c.get("candidate_id")) for c in package.get("candidates") or ()]
+    if len(ids) != len(set(ids)):
+        return {"ok": False, "reason": "duplicate_candidate_id"}
+    for cand in package.get("candidates") or ():
+        digest = str(cand.get("vector_digest") or "")
+        if cand.get("vector") is None or cand.get("predicted_total") is None:
+            return {"ok": False, "reason": "candidate_not_reproducible",
+                    "detail": f"candidate {cand.get('candidate_id')!r} lacks vector or "
+                              f"predicted_total"}
+        try:
+            actual_digest = vector_digest(np.asarray(cand["vector"], dtype=np.float64))
+        except (TypeError, ValueError):
+            actual_digest = ""
+        if actual_digest != digest:
+            return {"ok": False, "reason": "candidate_vector_digest_mismatch"}
+        rec = by_digest.get(digest)
+        if rec is None or rec.cost is None:
+            return {"ok": False, "reason": "candidate_cost_table_mismatch",
+                    "detail": f"candidate {cand.get('candidate_id')!r} not bound to table"}
+        if cand.get("size_cost") is not None and abs(
+                float(cand["size_cost"]) - float(rec.cost)) > 1e-9 * max(1.0, abs(rec.cost)):
+            return {"ok": False, "reason": "candidate_cost_table_mismatch",
+                    "detail": f"candidate {cand.get('candidate_id')!r} cost differs from table"}
     if current_code_hash is not None and str(current_code_hash) != str(package.get("code_hash")):
         return {"ok": False, "reason": "stale_code_or_package"}
     return {"ok": True, "reason": "ok", "table_checksum": table.table_id}

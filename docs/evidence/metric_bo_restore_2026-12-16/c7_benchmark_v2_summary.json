@@ -1,0 +1,1425 @@
+{
+ "cohorts": [
+  {
+   "aggregate": {
+    "methods": {
+     "acoustic_only_composite_qlognei": {
+      "best_actual": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "best_at_1": {
+       "mean": 2.1778164236706914,
+       "median": 2.1773958767715094
+      },
+      "best_at_3": {
+       "mean": 2.14697567122204,
+       "median": 2.1340752173086517
+      },
+      "best_at_5": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "fit_s": {
+       "mean": 1.216743566673055,
+       "median": 1.1584427000052528
+      },
+      "median_actual_top1": {
+       "mean": 2.1778164236706914,
+       "median": 2.1773958767715094
+      },
+      "median_actual_top3": {
+       "mean": 2.1737296410053903,
+       "median": 2.161229536514012
+      },
+      "median_actual_top5": {
+       "mean": 2.166846064752693,
+       "median": 2.1594371099960536
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.11019513333546153,
+       "median": 0.10613359999842942
+      },
+      "regret_at_1": {
+       "mean": 0.06777429798529229,
+       "median": 0.0925222573459541
+      },
+      "regret_at_3": {
+       "mean": 0.03693354553664093,
+       "median": 0.014450287899578473
+      },
+      "regret_at_5": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.6507230255839822,
+       "median": 0.7090100111234705
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.1778164236706914,
+       "median": 2.1773958767715094
+      },
+      "top1_index": {
+       "mean": 17.333333333333332,
+       "median": 21.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.3333333333333333,
+       "median": 0.3333333333333333
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "composite_posterior_mean": {
+      "best_actual": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "best_at_1": {
+       "mean": 2.1622737543030275,
+       "median": 2.161229536514012
+      },
+      "best_at_3": {
+       "mean": 2.1148588883185915,
+       "median": 2.1256278282215684
+      },
+      "best_at_5": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "fit_s": {
+       "mean": 1.216743566673055,
+       "median": 1.1584427000052528
+      },
+      "interval_coverage_90": {
+       "mean": 0.7777777777777777,
+       "median": 0.9666666666666667
+      },
+      "interval_width_90_mean": {
+       "mean": 0.2153528539810596,
+       "median": 0.21791284524868315
+      },
+      "mae_predicted_vs_actual": {
+       "mean": 0.07153053592338658,
+       "median": 0.05245859571403943
+      },
+      "median_actual_top1": {
+       "mean": 2.1622737543030275,
+       "median": 2.161229536514012
+      },
+      "median_actual_top3": {
+       "mean": 2.161676278797041,
+       "median": 2.1594371099960536
+      },
+      "median_actual_top5": {
+       "mean": 2.164200404693915,
+       "median": 2.153510204556983
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "regret_at_1": {
+       "mean": 0.05223162861762809,
+       "median": 0.04160460710493874
+      },
+      "regret_at_3": {
+       "mean": 0.004816762633192824,
+       "median": 0.0
+      },
+      "regret_at_5": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.7822766036336671,
+       "median": 0.8954393770856508
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.1622737543030275,
+       "median": 2.161229536514012
+      },
+      "top1_index": {
+       "mean": 12.666666666666666,
+       "median": 9.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.4444444444444444,
+       "median": 0.3333333333333333
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "random": {
+      "best_actual": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "best_at_1": {
+       "mean": 2.2513418116149544,
+       "median": 2.278276170413444
+      },
+      "best_at_3": {
+       "mean": 2.1770449633522126,
+       "median": 2.1674412012953903
+      },
+      "best_at_5": {
+       "mean": 2.1741161535298494,
+       "median": 2.1674412012953903
+      },
+      "fit_s": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "median_actual_top1": {
+       "mean": 2.2513418116149544,
+       "median": 2.278276170413444
+      },
+      "median_actual_top3": {
+       "mean": 2.2636523106273256,
+       "median": 2.278276170413444
+      },
+      "median_actual_top5": {
+       "mean": 2.2809474132509546,
+       "median": 2.2388143236028357
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "regret_at_1": {
+       "mean": 0.1412996859295553,
+       "median": 0.18268023491445984
+      },
+      "regret_at_3": {
+       "mean": 0.06700283766681354,
+       "median": 0.05684189240377924
+      },
+      "regret_at_5": {
+       "mean": 0.06407402784445033,
+       "median": 0.04805546293668961
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": -0.05880608083055248,
+       "median": 0.0046718576195773085
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.2513418116149544,
+       "median": 2.278276170413444
+      },
+      "top1_index": {
+       "mean": 26.0,
+       "median": 26.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "scalar_posterior_mean": {
+      "best_actual": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "best_at_1": {
+       "mean": 2.1667840459539085,
+       "median": 2.161229536514012
+      },
+      "best_at_3": {
+       "mean": 2.1440780727893625,
+       "median": 2.1340752173086517
+      },
+      "best_at_5": {
+       "mean": 2.1211055316644587,
+       "median": 2.1256278282215684
+      },
+      "fit_s": {
+       "mean": 1.2021069333325916,
+       "median": 0.16854450000391807
+      },
+      "interval_coverage_90": {
+       "mean": 0.7666666666666666,
+       "median": 0.8
+      },
+      "interval_width_90_mean": {
+       "mean": 0.3002379722157198,
+       "median": 0.32841075062970815
+      },
+      "mae_predicted_vs_actual": {
+       "mean": 0.10166140691941801,
+       "median": 0.09686953576461352
+      },
+      "median_actual_top1": {
+       "mean": 2.1667840459539085,
+       "median": 2.161229536514012
+      },
+      "median_actual_top3": {
+       "mean": 2.1667840459539085,
+       "median": 2.161229536514012
+      },
+      "median_actual_top5": {
+       "mean": 2.1667840459539085,
+       "median": 2.161229536514012
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "regret_at_1": {
+       "mean": 0.05674192026850925,
+       "median": 0.04160460710493874
+      },
+      "regret_at_3": {
+       "mean": 0.03403594710396337,
+       "median": 0.032239213167292835
+      },
+      "regret_at_5": {
+       "mean": 0.011063405979059896,
+       "median": 0.014450287899578473
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.5807193177604746,
+       "median": 0.5777530589543938
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.1667840459539085,
+       "median": 2.161229536514012
+      },
+      "top1_index": {
+       "mean": 14.666666666666666,
+       "median": 9.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.2222222222222222,
+       "median": 0.3333333333333333
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "scalar_total_gp_qlognei": {
+      "best_actual": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "best_at_1": {
+       "mean": 2.168416903904466,
+       "median": 2.161229536514012
+      },
+      "best_at_3": {
+       "mean": 2.157722075611138,
+       "median": 2.1340752173086517
+      },
+      "best_at_5": {
+       "mean": 2.1395783117461318,
+       "median": 2.1340752173086517
+      },
+      "fit_s": {
+       "mean": 1.2021069333325916,
+       "median": 0.16854450000391807
+      },
+      "median_actual_top1": {
+       "mean": 2.168416903904466,
+       "median": 2.161229536514012
+      },
+      "median_actual_top3": {
+       "mean": 2.168416903904466,
+       "median": 2.161229536514012
+      },
+      "median_actual_top5": {
+       "mean": 2.1827979578439636,
+       "median": 2.204372698332504
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.03016300000308547,
+       "median": 0.028430899998056702
+      },
+      "regret_at_1": {
+       "mean": 0.058374778219067114,
+       "median": 0.04160460710493874
+      },
+      "regret_at_3": {
+       "mean": 0.04767994992573854,
+       "median": 0.032239213167292835
+      },
+      "regret_at_5": {
+       "mean": 0.029536186060732827,
+       "median": 0.018739930037601216
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.6166110493140526,
+       "median": 0.6088987764182424
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.168416903904466,
+       "median": 2.161229536514012
+      },
+      "top1_index": {
+       "mean": 17.666666666666668,
+       "median": 18.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.2222222222222222,
+       "median": 0.3333333333333333
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "size_aware_composite_qlognei": {
+      "best_actual": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "best_at_1": {
+       "mean": 2.1778164236706914,
+       "median": 2.1773958767715094
+      },
+      "best_at_3": {
+       "mean": 2.14697567122204,
+       "median": 2.1340752173086517
+      },
+      "best_at_5": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "fit_s": {
+       "mean": 1.216743566673055,
+       "median": 1.1584427000052528
+      },
+      "median_actual_top1": {
+       "mean": 2.1778164236706914,
+       "median": 2.1773958767715094
+      },
+      "median_actual_top3": {
+       "mean": 2.1737296410053903,
+       "median": 2.161229536514012
+      },
+      "median_actual_top5": {
+       "mean": 2.166846064752693,
+       "median": 2.1594371099960536
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.12583889999465706,
+       "median": 0.12829909998981748
+      },
+      "regret_at_1": {
+       "mean": 0.06777429798529229,
+       "median": 0.0925222573459541
+      },
+      "regret_at_3": {
+       "mean": 0.03693354553664093,
+       "median": 0.014450287899578473
+      },
+      "regret_at_5": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.6870596959584724,
+       "median": 0.7481646273637375
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.1778164236706914,
+       "median": 2.1773958767715094
+      },
+      "top1_index": {
+       "mean": 17.333333333333332,
+       "median": 21.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.3333333333333333,
+       "median": 0.3333333333333333
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "sobol": {
+      "best_actual": {
+       "mean": 2.110042125685399,
+       "median": 2.119624929409073
+      },
+      "best_at_1": {
+       "mean": 2.274638651379434,
+       "median": 2.281650704426548
+      },
+      "best_at_3": {
+       "mean": 2.15746956548492,
+       "median": 2.153510204556983
+      },
+      "best_at_5": {
+       "mean": 2.15746956548492,
+       "median": 2.153510204556983
+      },
+      "fit_s": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "median_actual_top1": {
+       "mean": 2.274638651379434,
+       "median": 2.281650704426548
+      },
+      "median_actual_top3": {
+       "mean": 2.274638651379434,
+       "median": 2.281650704426548
+      },
+      "median_actual_top5": {
+       "mean": 2.2990193082475407,
+       "median": 2.297317645222816
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "regret_at_1": {
+       "mean": 0.16459652569403507,
+       "median": 0.1967770850009929
+      },
+      "regret_at_3": {
+       "mean": 0.04742743979952113,
+       "median": 0.033885275147909955
+      },
+      "regret_at_5": {
+       "mean": 0.04742743979952113,
+       "median": 0.033885275147909955
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": -0.33570634037819796,
+       "median": -0.3472747497219132
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.274638651379434,
+       "median": 2.281650704426548
+      },
+      "top1_index": {
+       "mean": 8.0,
+       "median": 8.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.2222222222222222,
+       "median": 0.3333333333333333
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     }
+    },
+    "slates": 3
+   },
+   "chronology_validated": true,
+   "identity_check": {
+    "compatible": true,
+    "mismatches": {},
+    "reason": "exact_identity_match",
+    "reencode_required": false
+   },
+   "name": "next_a",
+   "pilot_decision": {
+    "fidelity_note": "exact same-fidelity archived screen slate; no mixed screen/verify",
+    "formal_cohort_admission": false,
+    "independent_run_level_validated": false,
+    "independent_runs": 1,
+    "n_slates": 3,
+    "preregistered_tolerance": 0.0,
+    "promotion": "HOLD (not tested)",
+    "reasons": [
+     "training_rows_below_150"
+    ],
+    "schema": "metric-bo-pilot-decision-v1",
+    "status": "NOT TESTED",
+    "study_kind": "exploratory_training_size_sensitivity",
+    "test_sizes": [
+     30,
+     30,
+     30
+    ],
+    "training_rows_max": 100,
+    "validation_level": "correlated_forward_slates_single_run"
+   },
+   "slates": [
+    {
+     "chronology": [
+      "2026-12-10T08:56:08Z",
+      "2026-12-10T09:25:43Z"
+     ],
+     "composite_fit_status": "ok",
+     "leakage_removed": [],
+     "n_test": 30,
+     "n_train": 40,
+     "scalar_fit_status": "ok",
+     "slate_index": 0
+    },
+    {
+     "chronology": [
+      "2026-12-10T09:26:44Z",
+      "2026-12-10T09:56:26Z"
+     ],
+     "composite_fit_status": "ok",
+     "leakage_removed": [],
+     "n_test": 30,
+     "n_train": 70,
+     "scalar_fit_status": "ok",
+     "slate_index": 1
+    },
+    {
+     "chronology": [
+      "2026-12-10T09:57:21Z",
+      "2026-12-10T10:27:10Z"
+     ],
+     "composite_fit_status": "ok",
+     "leakage_removed": [],
+     "n_test": 30,
+     "n_train": 100,
+     "scalar_fit_status": "ok",
+     "slate_index": 2
+    }
+   ],
+   "unique_rows": 163
+  },
+  {
+   "aggregate": {
+    "methods": {
+     "acoustic_only_composite_qlognei": {
+      "best_actual": {
+       "mean": 2.6322394518847694,
+       "median": 2.6388153803506715
+      },
+      "best_at_1": {
+       "mean": 2.7138183195473196,
+       "median": 2.726275596959572
+      },
+      "best_at_3": {
+       "mean": 2.678493195797305,
+       "median": 2.6703886100816705
+      },
+      "best_at_5": {
+       "mean": 2.678493195797305,
+       "median": 2.6703886100816705
+      },
+      "fit_s": {
+       "mean": 1.5106027666721882,
+       "median": 1.4767874000099255
+      },
+      "median_actual_top1": {
+       "mean": 2.7138183195473196,
+       "median": 2.726275596959572
+      },
+      "median_actual_top3": {
+       "mean": 2.746958963484199,
+       "median": 2.7303829443033374
+      },
+      "median_actual_top5": {
+       "mean": 2.7606463762547833,
+       "median": 2.7303829443033374
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.10343163333406362,
+       "median": 0.08862880000378937
+      },
+      "regret_at_1": {
+       "mean": 0.08157886766255047,
+       "median": 0.09156756395266585
+      },
+      "regret_at_3": {
+       "mean": 0.046253743912535374,
+       "median": 0.0
+      },
+      "regret_at_5": {
+       "mean": 0.046253743912535374,
+       "median": 0.0
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.6791991101223581,
+       "median": 0.7232480533926585
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.7138183195473196,
+       "median": 2.726275596959572
+      },
+      "top1_index": {
+       "mean": 15.666666666666666,
+       "median": 16.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.5555555555555555,
+       "median": 0.3333333333333333
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "composite_posterior_mean": {
+      "best_actual": {
+       "mean": 2.6322394518847694,
+       "median": 2.6388153803506715
+      },
+      "best_at_1": {
+       "mean": 2.7501118599997993,
+       "median": 2.726275596959572
+      },
+      "best_at_3": {
+       "mean": 2.678493195797305,
+       "median": 2.6703886100816705
+      },
+      "best_at_5": {
+       "mean": 2.6322394518847694,
+       "median": 2.6388153803506715
+      },
+      "fit_s": {
+       "mean": 1.5106027666721882,
+       "median": 1.4767874000099255
+      },
+      "interval_coverage_90": {
+       "mean": 0.7444444444444445,
+       "median": 0.8
+      },
+      "interval_width_90_mean": {
+       "mean": 0.5565973930101275,
+       "median": 0.607445637053907
+      },
+      "mae_predicted_vs_actual": {
+       "mean": 0.2181909525134165,
+       "median": 0.1919698648590621
+      },
+      "median_actual_top1": {
+       "mean": 2.7501118599997993,
+       "median": 2.726275596959572
+      },
+      "median_actual_top3": {
+       "mean": 2.738368475787233,
+       "median": 2.7303829443033374
+      },
+      "median_actual_top5": {
+       "mean": 2.752055888557816,
+       "median": 2.7303829443033374
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "regret_at_1": {
+       "mean": 0.11787240811502982,
+       "median": 0.13876123173760613
+      },
+      "regret_at_3": {
+       "mean": 0.046253743912535374,
+       "median": 0.0
+      },
+      "regret_at_5": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.8625139043381536,
+       "median": 0.8723025583982202
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.7501118599997993,
+       "median": 2.726275596959572
+      },
+      "top1_index": {
+       "mean": 21.333333333333332,
+       "median": 21.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.5555555555555555,
+       "median": 0.3333333333333333
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "random": {
+      "best_actual": {
+       "mean": 2.6322394518847694,
+       "median": 2.6388153803506715
+      },
+      "best_at_1": {
+       "mean": 3.5531718765451323,
+       "median": 3.243685473027245
+      },
+      "best_at_3": {
+       "mean": 2.90424733515538,
+       "median": 2.8392635656607754
+      },
+      "best_at_5": {
+       "mean": 2.8167825341465726,
+       "median": 2.8392635656607754
+      },
+      "fit_s": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "median_actual_top1": {
+       "mean": 3.5531718765451323,
+       "median": 3.243685473027245
+      },
+      "median_actual_top3": {
+       "mean": 3.2733280444962864,
+       "median": 3.243685473027245
+      },
+      "median_actual_top5": {
+       "mean": 3.2733280444962864,
+       "median": 3.243685473027245
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "regret_at_1": {
+       "mean": 0.9209324246603631,
+       "median": 0.6048700926765735
+      },
+      "regret_at_3": {
+       "mean": 0.2720078832706106,
+       "median": 0.2004481853101039
+      },
+      "regret_at_5": {
+       "mean": 0.18454308226180358,
+       "median": 0.2004481853101039
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": -0.14082313681868744,
+       "median": -0.04204671857619577
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 3.5531718765451323,
+       "median": 3.243685473027245
+      },
+      "top1_index": {
+       "mean": 26.0,
+       "median": 26.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "scalar_posterior_mean": {
+      "best_actual": {
+       "mean": 2.6322394518847694,
+       "median": 2.6388153803506715
+      },
+      "best_at_1": {
+       "mean": 2.922753102315788,
+       "median": 2.8296532295660617
+      },
+      "best_at_3": {
+       "mean": 2.8892459004080977,
+       "median": 2.7291316238429904
+      },
+      "best_at_5": {
+       "mean": 2.73576065795428,
+       "median": 2.7291316238429904
+      },
+      "fit_s": {
+       "mean": 0.29878823333031806,
+       "median": 0.3579357999988133
+      },
+      "interval_coverage_90": {
+       "mean": 0.8555555555555555,
+       "median": 0.8666666666666667
+      },
+      "interval_width_90_mean": {
+       "mean": 1.8075800174964367,
+       "median": 1.580459705096577
+      },
+      "mae_predicted_vs_actual": {
+       "mean": 0.4751250360735893,
+       "median": 0.3148261820225926
+      },
+      "median_actual_top1": {
+       "mean": 2.922753102315788,
+       "median": 2.8296532295660617
+      },
+      "median_actual_top3": {
+       "mean": 2.9620391536309723,
+       "median": 2.799926065679311
+      },
+      "median_actual_top5": {
+       "mean": 2.971948208259889,
+       "median": 2.8296532295660617
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "regret_at_1": {
+       "mean": 0.2905136504310189,
+       "median": 0.24213886434409604
+      },
+      "regret_at_3": {
+       "mean": 0.2570064485233285,
+       "median": 0.1416172586210247
+      },
+      "regret_at_5": {
+       "mean": 0.1035212060695107,
+       "median": 0.1416172586210247
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.5942157953281423,
+       "median": 0.7454949944382647
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.922753102315788,
+       "median": 2.8296532295660617
+      },
+      "top1_index": {
+       "mean": 9.666666666666666,
+       "median": 8.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.1111111111111111,
+       "median": 0.0
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "scalar_total_gp_qlognei": {
+      "best_actual": {
+       "mean": 2.6322394518847694,
+       "median": 2.6388153803506715
+      },
+      "best_at_1": {
+       "mean": 2.989569164085823,
+       "median": 2.8392635656607754
+      },
+      "best_at_3": {
+       "mean": 2.8892459004080977,
+       "median": 2.7291316238429904
+      },
+      "best_at_5": {
+       "mean": 2.8882938914469585,
+       "median": 2.726275596959572
+      },
+      "fit_s": {
+       "mean": 0.29878823333031806,
+       "median": 0.3579357999988133
+      },
+      "median_actual_top1": {
+       "mean": 2.989569164085823,
+       "median": 2.8392635656607754
+      },
+      "median_actual_top3": {
+       "mean": 3.5348355837561933,
+       "median": 2.8296532295660617
+      },
+      "median_actual_top5": {
+       "mean": 2.9620391536309723,
+       "median": 2.799926065679311
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.018587833333488863,
+       "median": 0.014369900003657676
+      },
+      "regret_at_1": {
+       "mean": 0.35732971220105353,
+       "median": 0.24213886434409604
+      },
+      "regret_at_3": {
+       "mean": 0.2570064485233285,
+       "median": 0.1416172586210247
+      },
+      "regret_at_5": {
+       "mean": 0.25605443956218893,
+       "median": 0.13876123173760613
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.38806080830552464,
+       "median": 0.48031145717463847
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.989569164085823,
+       "median": 2.8392635656607754
+      },
+      "top1_index": {
+       "mean": 12.333333333333334,
+       "median": 8.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.1111111111111111,
+       "median": 0.0
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "size_aware_composite_qlognei": {
+      "best_actual": {
+       "mean": 2.6322394518847694,
+       "median": 2.6388153803506715
+      },
+      "best_at_1": {
+       "mean": 2.7501118599997993,
+       "median": 2.726275596959572
+      },
+      "best_at_3": {
+       "mean": 2.678493195797305,
+       "median": 2.6703886100816705
+      },
+      "best_at_5": {
+       "mean": 2.678493195797305,
+       "median": 2.6703886100816705
+      },
+      "fit_s": {
+       "mean": 1.5106027666721882,
+       "median": 1.4767874000099255
+      },
+      "median_actual_top1": {
+       "mean": 2.7501118599997993,
+       "median": 2.726275596959572
+      },
+      "median_actual_top3": {
+       "mean": 2.746958963484199,
+       "median": 2.7303829443033374
+      },
+      "median_actual_top5": {
+       "mean": 2.7606463762547833,
+       "median": 2.7303829443033374
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.12334190000062033,
+       "median": 0.1114190999942366
+      },
+      "regret_at_1": {
+       "mean": 0.11787240811502982,
+       "median": 0.13876123173760613
+      },
+      "regret_at_3": {
+       "mean": 0.046253743912535374,
+       "median": 0.0
+      },
+      "regret_at_5": {
+       "mean": 0.046253743912535374,
+       "median": 0.0
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": 0.8266221727845755,
+       "median": 0.8113459399332592
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.7501118599997993,
+       "median": 2.726275596959572
+      },
+      "top1_index": {
+       "mean": 21.333333333333332,
+       "median": 21.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.5555555555555555,
+       "median": 0.3333333333333333
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     },
+     "sobol": {
+      "best_actual": {
+       "mean": 2.6322394518847694,
+       "median": 2.6388153803506715
+      },
+      "best_at_1": {
+       "mean": 2.966374167340389,
+       "median": 2.8144712745799345
+      },
+      "best_at_3": {
+       "mean": 2.872347870135411,
+       "median": 2.7848605304106018
+      },
+      "best_at_5": {
+       "mean": 2.872347870135411,
+       "median": 2.7848605304106018
+      },
+      "fit_s": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "median_actual_top1": {
+       "mean": 2.966374167340389,
+       "median": 2.8144712745799345
+      },
+      "median_actual_top3": {
+       "mean": 3.0222790229998435,
+       "median": 2.9525750973889657
+      },
+      "median_actual_top5": {
+       "mean": 3.03807851933959,
+       "median": 2.9999735864082044
+      },
+      "n": {
+       "mean": 30.0,
+       "median": 30.0
+      },
+      "n_ok": 3,
+      "n_slates": 3,
+      "nonfinite_scores": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "proposal_s": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "regret_at_1": {
+       "mean": 0.33413471545561996,
+       "median": 0.22695690935796886
+      },
+      "regret_at_3": {
+       "mean": 0.24010841825064158,
+       "median": 0.14604515005993024
+      },
+      "regret_at_5": {
+       "mean": 0.24010841825064158,
+       "median": 0.14604515005993024
+      },
+      "spearman_scores_vs_neg_actual": {
+       "mean": -0.0009640341119762733,
+       "median": -0.045606229143492764
+      },
+      "spearman_ties": {
+       "mean": 0.0,
+       "median": 0.0
+      },
+      "top1_actual": {
+       "mean": 2.966374167340389,
+       "median": 2.8144712745799345
+      },
+      "top1_index": {
+       "mean": 8.0,
+       "median": 8.0
+      },
+      "top_decile_n": {
+       "mean": 3.0,
+       "median": 3.0
+      },
+      "top_decile_recall": {
+       "mean": 0.1111111111111111,
+       "median": 0.0
+      },
+      "valid": {
+       "mean": 1.0,
+       "median": 1.0
+      }
+     }
+    },
+    "slates": 3
+   },
+   "chronology_validated": true,
+   "identity_check": {
+    "compatible": true,
+    "mismatches": {},
+    "reason": "exact_identity_match",
+    "reencode_required": false
+   },
+   "name": "n420_d5f6_v11",
+   "pilot_decision": {
+    "fidelity_note": "exact same-fidelity archived screen slate; no mixed screen/verify",
+    "formal_cohort_admission": false,
+    "independent_run_level_validated": false,
+    "independent_runs": 1,
+    "n_slates": 3,
+    "preregistered_tolerance": 0.0,
+    "promotion": "HOLD (not tested)",
+    "reasons": [
+     "training_rows_below_150"
+    ],
+    "schema": "metric-bo-pilot-decision-v1",
+    "status": "NOT TESTED",
+    "study_kind": "exploratory_training_size_sensitivity",
+    "test_sizes": [
+     30,
+     30,
+     30
+    ],
+    "training_rows_max": 100,
+    "validation_level": "correlated_forward_slates_single_run"
+   },
+   "slates": [
+    {
+     "chronology": [
+      "2026-12-11T09:08:36Z",
+      "2026-12-11T09:23:38Z"
+     ],
+     "composite_fit_status": "ok",
+     "leakage_removed": [],
+     "n_test": 30,
+     "n_train": 40,
+     "scalar_fit_status": "ok",
+     "slate_index": 0
+    },
+    {
+     "chronology": [
+      "2026-12-11T09:24:12Z",
+      "2026-12-11T09:39:34Z"
+     ],
+     "composite_fit_status": "ok",
+     "leakage_removed": [],
+     "n_test": 30,
+     "n_train": 70,
+     "scalar_fit_status": "ok",
+     "slate_index": 1
+    },
+    {
+     "chronology": [
+      "2026-12-11T09:40:10Z",
+      "2026-12-11T09:55:36Z"
+     ],
+     "composite_fit_status": "ok",
+     "leakage_removed": [],
+     "n_test": 30,
+     "n_train": 100,
+     "scalar_fit_status": "ok",
+     "slate_index": 2
+    }
+   ],
+   "unique_rows": 160
+  }
+ ],
+ "full_artifact": {
+  "path": "runs/metric_bo_restore_2026-12-16/benchmark_v2.json",
+  "sha256": "24cc9b8ed4db7ba40026d2b39711f605032345675c0baef5a3b2e9d22e632fb1"
+ },
+ "schema": "metric-bo-offline-benchmark-v2-summary"
+}

@@ -31,7 +31,8 @@ from .metric_size_parity import recompute_size_cost
 TABLE_SCHEMA = "metric-size5-candidate-cost-table-v1"
 AUTHORITY_SOLVED_MESH = "solved_mesh_bbox"
 AUTHORITY_SAMPLED_PROXY = "sampled_surface_descriptor"
-AUTHORITIES = (AUTHORITY_SOLVED_MESH, AUTHORITY_SAMPLED_PROXY)
+AUTHORITY_PREDICTED_SIZE = "predicted_size_gp"
+AUTHORITIES = (AUTHORITY_SOLVED_MESH, AUTHORITY_SAMPLED_PROXY, AUTHORITY_PREDICTED_SIZE)
 COST_BUDGET_BASE_S = 60.0
 COST_BUDGET_BEM_FRACTION = 0.10
 BOUNDARY_CLASSES = ("inside", "near_product_edge", "oversize", "near_ceiling", "unknown")
@@ -93,6 +94,48 @@ class CostRecord:
     def __post_init__(self):
         if self.authority not in AUTHORITIES:
             raise ValueError(f"unknown size authority {self.authority!r}")
+        if not self.vector_digest or not isinstance(self.vector_digest, str):
+            raise ValueError("cost record requires a vector digest")
+        for key in ("width_mm", "height_mm", "depth_mm", "utilization"):
+            value = getattr(self, key)
+            if value is not None:
+                if (isinstance(value, bool) or not isinstance(value, (int, float))
+                        or not math.isfinite(float(value)) or float(value) <= 0.0):
+                    raise ValueError(f"cost record {key} must be a finite positive number, "
+                                     f"got {value!r}")
+        if self.cost is not None:
+            if (isinstance(self.cost, bool) or not isinstance(self.cost, (int, float))
+                    or not math.isfinite(float(self.cost)) or float(self.cost) < 0.0):
+                raise ValueError(f"cost record cost must be finite and >= 0, got {self.cost!r}")
+        if self.soft_penalty is not None:
+            if not isinstance(self.soft_penalty, Mapping):
+                raise ValueError("soft_penalty must be a mapping")
+            try:
+                w = float(self.soft_penalty["weight"])
+                t = float(self.soft_penalty["tolerance"])
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"soft_penalty needs weight/tolerance: {exc}") from exc
+            if not (math.isfinite(w) and w > 0 and math.isfinite(t) and t > 0):
+                raise ValueError("soft_penalty weight/tolerance must be positive finite")
+        # Internal consistency: measured/predicted records with a cost must carry dimensions
+        # and utilization, and the cost must equal the canonical formula.
+        if self.cost is not None and self.authority == AUTHORITY_SOLVED_MESH:
+            if None in (self.width_mm, self.height_mm, self.depth_mm, self.utilization):
+                raise ValueError("solved-mesh size cost requires W/H/D and utilization")
+        if self.cost is not None and self.authority == AUTHORITY_PREDICTED_SIZE:
+            if self.utilization is None:
+                raise ValueError("predicted size cost requires predicted utilization")
+        if self.cost is not None:
+            if self.soft_penalty is None:
+                if float(self.cost) != 0.0:
+                    raise ValueError("non-zero cost requires a soft_penalty block")
+            elif self.utilization is not None:
+                over = max(0.0, float(self.utilization) - 1.0) / float(
+                    self.soft_penalty["tolerance"])
+                expected = float(self.soft_penalty["weight"]) * over * over
+                if abs(expected - float(self.cost)) > 1e-9 * max(1.0, abs(expected)):
+                    raise ValueError(f"cost {self.cost!r} disagrees with canonical formula "
+                                     f"{expected!r} for utilization {self.utilization!r}")
 
     @property
     def boundary_class(self) -> str:
@@ -199,7 +242,14 @@ class CandidateCostTable:
 
     def __post_init__(self):
         by_vector: dict[str, CostRecord] = {}
+        table_block = None if self.soft_penalty is None else {
+            "weight": float(self.soft_penalty["weight"]),
+            "tolerance": float(self.soft_penalty["tolerance"])}
         for rec in self.records:
+            if rec.soft_penalty != table_block:
+                raise ValueError(
+                    f"record policy/soft_penalty {rec.soft_penalty!r} disagrees with table "
+                    f"soft_penalty {table_block!r}")
             if rec.vector_digest in by_vector:
                 other = by_vector[rec.vector_digest]
                 if (other.cost, other.utilization, other.design_hash, other.mesh_hash,
@@ -211,14 +261,16 @@ class CandidateCostTable:
             else:
                 by_vector[rec.vector_digest] = rec
         object.__setattr__(self, "_by_vector", by_vector)
+        payload = {
+            "schema": self.schema, "soft_penalty": self.soft_penalty,
+            "records": [r.to_dict() for r in sorted(
+                by_vector.values(), key=lambda r: r.vector_digest)],
+        }
+        digest = hashlib.sha256(_canonical_json(payload).encode()).hexdigest()
+        if self.table_id and str(self.table_id) != digest:
+            raise ValueError("cost table_id does not match table content")
         if not self.table_id:
-            payload = {
-                "schema": self.schema, "soft_penalty": self.soft_penalty,
-                "records": [r.to_dict() for r in sorted(
-                    by_vector.values(), key=lambda r: r.vector_digest)],
-            }
-            object.__setattr__(self, "table_id",
-                               hashlib.sha256(_canonical_json(payload).encode()).hexdigest())
+            object.__setattr__(self, "table_id", digest)
 
     def __len__(self) -> int:
         return len(self._by_vector)
