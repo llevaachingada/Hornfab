@@ -791,6 +791,25 @@ class App:
         if sub == "installed-compare" and len(parts) == 1:
             from . import data_installed as INS
             return INS.installed_compare(self.root, q)
+        if sub == "installed-library" and len(parts) == 1:
+            from . import data_installed_library as LIB
+            return LIB.installed_library(self.root, q, runs_root=self.runs)
+        if sub == "installed-detail" and len(parts) == 1:
+            from . import data_installed_library as LIB
+            return LIB.installed_detail(self.root, q, runs_root=self.runs)
+        if sub == "installed-geometry" and len(parts) == 1:
+            from . import data_installed_geometry as GEO
+            return GEO.installed_geometry(self.root, q, runs_root=self.runs)
+        if sub == "installed-pairs" and len(parts) == 1:
+            from . import data_installed_library as LIB
+            return LIB.installed_pairs(self.root, q, runs_root=self.runs)
+        if sub == "installed-pair" and len(parts) == 1:
+            from . import data_installed_library as LIB
+            return LIB.installed_pair_get(self.root, q, runs_root=self.runs)
+        if sub == "installed-receipt" and len(parts) == 1:
+            from . import data_installed_plan as PLAN
+            return PLAN.installed_receipt(self.root, self.runs,
+                                          str((q.get("review_id") or [""])[0]))
         if sub == "stage-options" and len(parts) == 1:
             from . import data_hw_stage as HWS
             return HWS.stage_options(self.root, self.system_store)
@@ -1089,6 +1108,23 @@ class App:
                 # the translation was decided.  May materialise a content-addressed pose file.
                 from . import data_hw_stage as HWS
                 return HWS.stage_preview(self.root, self.system_store, body or {})
+            if parts == ["hw", "installed-pairs", "save"]:
+                # Named comparison save: identity-bound slots, atomic replace, revision check.
+                # Pure record write under <runs>/gui_installed/pairs — no solver, no job.
+                from . import data_installed_library as LIB
+                return LIB.installed_pair_save(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-replay"]:
+                # CPU-only DSP replay on a verified stored field; identity-bound, no solver/job.
+                from . import data_installed_replay as REP
+                return REP.installed_replay(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-fit"]:
+                # Bounded CPU fit search; returns a candidate for explicit Apply, never applies.
+                from . import data_installed_replay as REP
+                return REP.installed_fit(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-plan"]:
+                # Pure assembly review: resolve, identity, reuse candidates. No build/solve/dispatch.
+                from . import data_installed_plan as PLAN
+                return PLAN.installed_plan(self.root, body or {}, runs_root=self.runs)
             raise FileNotFoundError(path)
         if head == "studies":
             from hornlab_search.studies.schema import StudyError
@@ -1140,7 +1176,7 @@ class App:
             if head == "preview":                       # the exact command a launch would run (same validation)
                 kind = str(body.get("kind", ""))
                 args = body.get("args") or {}
-                if kind.startswith("hw-") or kind in ("overview-snapshot", "research-snapshot", "field-backfill"):
+                if kind.startswith("hw-") or kind == "installed-bem" or kind in ("overview-snapshot", "research-snapshot", "field-backfill"):
                     # These jobs run through a repo entry script, not the stock CLI; the preview
                     # must print the command that will really run (never a lie).
                     prev = self.jobs.preview(kind, args)
@@ -1151,7 +1187,21 @@ class App:
                 return {"command": "hornlab-search " + " ".join(_quote(x) for x in argv), "gpu": gpu,
                         "gpu_busy": self.jobs.gpu_busy() if gpu else None}
             if head == "jobs":
-                job = self.jobs.launch(str(body.get("kind", "")), body.get("args") or {})
+                kind = str(body.get("kind", ""))
+                args = body.get("args") or {}
+                if kind in ("installed-bem", "hw-installed-build"):
+                    # Re-check at the jobs route itself: a direct POST cannot bypass the
+                    # reviewed digest, the standing authorization, or approval-once.
+                    from . import data_installed_plan as PLAN
+                    PLAN.validate_review(self.root, self.runs,
+                                         str(args.get("review_id") or ""),
+                                         solve=(kind == "installed-bem"))
+                job = self.jobs.launch(kind, args)
+                if kind in ("installed-bem", "hw-installed-build"):
+                    from . import data_installed_plan as PLAN
+                    PLAN.stamp_job(self.runs, str(args.get("review_id") or ""), job.id)
+                    if kind == "installed-bem":
+                        PLAN.stamp_approval(self.runs, str(args.get("review_id") or ""), job.id)
                 return {"id": job.id, "status": job.status,
                         "position": self.jobs.queue_position(job)}
             if head == "job" and len(parts) == 3 and parts[2] == "cancel":

@@ -1,5 +1,23 @@
 # CONTINUITY
 
+## 2026-12-15 22:52 ET (Installed GUI lane) — installed-speaker workspace landed; live dispatch stays gated
+
+- **Slices A–F + parent wiring (handoff `INSTALLED_SPEAKER_GUI_IMPLEMENTATION_2026-12-15.md`):**
+  solved-speaker library/detail/geometry with opaque containment-checked refs and named
+  comparison saves (`gui/data_installed_library.py`, `data_installed_geometry.py`); CPU-only DSP
+  replay/fit (`system/installed_replay.py`, `gui/data_installed_replay.py`) conjugating the
+  producer field once with physical delay-channel mapping — all seven `settings.json` anchors
+  reproduce to <1e-6 dB; workspace + linked role-coloured 3-D/section/charts
+  (`static/hw_installed.js`, `hw_installed_visuals.js`); spacing-first plan reviews and deliberate
+  dispatch (`gui/data_installed_plan.py`, `tools/system/gui_installed_job.py`, kinds
+  `hw-installed-build` / `installed-bem` in `jobs.py`, approval-once + receipt-gated success).
+- **Validation:** focused suite 170 passed (installed GUI/session/alignment/stage/DSP/lifecycle);
+  isolated-instance HTTP walkthrough (library→detail→geometry→replay margin −0.193 = X04+80
+  anchor; BEM preview correctly refused without decision-6 authorization). No GPU solve run.
+- **Open:** in-app browser visual pass was environment-blocked (renderer crash incl. blank tab) —
+  owner eyeball via `hornlab-search gui` still needed; first live missing-case solve remains
+  approval-gated in the normal serial lane. Legacy hash links preserved under Technical details.
+
 ## 2026-12-15 22:45 ET (Engineering) — X08 nominal flush solved; E1 explicit-geometry seam next
 
 - X08 nominal on `10in_28L` solved into the already-built case (identity `9f696015…` unchanged,

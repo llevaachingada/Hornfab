@@ -406,6 +406,28 @@ class JobManager:
                 return HWN.screen_argv(self.root, a, system_root=self.system_root), False
             except HWN.ScreenArgError as exc:
                 raise JobError(str(exc)) from None
+        if kind == "hw-installed-build":
+            # CPU geometry preparation for one reviewed installed draft (slice E). Routed
+            # before the generic hw- entry below: its bridge is gui_installed_job.py, not
+            # the legacy hw-solve reference bridge. The plan layer re-validates the review.
+            from . import data_installed_plan as PLAN
+            try:
+                return PLAN.installed_build_argv(self.root, self.runs, a)
+            except ValueError as exc:
+                raise JobError(str(exc)) from None
+        if kind == "installed-bem":
+            # The one deliberate GPU solve. The name deliberately avoids the hw- prefix (the
+            # legacy hw-solve CPU reference job is untouched); authorization, review-digest
+            # and approval-once checks live in the plan layer so preview == launch. A busy
+            # GPU refuses here — a BEM request is never silently queued.
+            busy = self.gpu_busy()
+            if busy:
+                raise JobError(busy + " — the reviewed draft is kept; retry when the GPU is free")
+            from . import data_installed_plan as PLAN
+            try:
+                return PLAN.installed_bem_argv(self.root, self.runs, a)
+            except ValueError as exc:
+                raise JobError(str(exc)) from None
         if kind in ("hw-stage", "hw-validate", "hw-solve"):
             # P6: Boundary Lab actions (CPU only). The system data layer owns the whole validation
             # (allow-listed mesh, mesh-own groups, bounded translation, safe experiment id, preset
@@ -504,6 +526,9 @@ class JobManager:
         """The repo-relative entry script for a kind: every ``hw-*`` system job uses the same
         bridge (``tools/system/gui_system_job.py``); every other kind keeps the config-derived
         geometry bridge behaviour unchanged."""
+        if kind in ("hw-installed-build", "installed-bem"):
+            # Before the hw- prefix: these run the installed worker, never the legacy bridge.
+            return "tools/system/gui_installed_job.py"
         if str(kind).startswith("hw-"):
             return HW_ENTRY
         if kind == "overview-snapshot":
@@ -540,8 +565,14 @@ class JobManager:
         try:
             self.dir.mkdir(parents=True, exist_ok=True)
             fh = job.log.open("w", encoding="utf-8")
+            env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
+            if job.kind == "installed-bem":
+                # The installed session owns the actual GPU lock inside the child: refuse on
+                # contention and never inherit another lane's lock-owner identity.
+                env.pop("HORNLAB_GPU_LOCK_OWNER", None)
+                env["HORNLAB_GPU_LOCK"] = "refuse"
             kw = {"cwd": str(self.root), "stdout": fh, "stderr": subprocess.STDOUT, "stdin": subprocess.DEVNULL,
-                  "env": {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}}
+                  "env": env}
             if os.name == "nt":
                 kw["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
             else:
@@ -646,6 +677,12 @@ class JobManager:
                 # The UI's queued card/list is poll-driven: the job may have auto-started between
                 # the poll and the click. A queued-only cancel must never kill a running job.
                 raise JobError("this request already started — use its Stop control")
+            if job.kind == "installed-bem" and job.status == "running":
+                # Excluded from generic cancellation by design (handoff §7.7): killing here would
+                # kill shared workers and trigger gpu-clean against a live solve. The workspace
+                # offers "Stop watching"; the solve continues to its receipt.
+                raise JobError("installed BEM solves cannot be cancelled from Jobs — "
+                               "use Stop watching in the installed workspace; the solve continues")
             if job.status == "queued":
                 job.status, job.ended = "cancelled", _now()
                 self._save_meta(job)

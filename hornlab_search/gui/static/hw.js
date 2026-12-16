@@ -482,6 +482,10 @@ export async function viewHwOverview(root) {
     if (row.state === "solved") {
       links.push(`<a class="btn btn-sm" href="${caseHref(row.key)}/crossover" title="Crossover workbench">Crossover</a>`);
       links.push(`<a class="btn btn-sm" href="#/hw/compare?a=${encodeURIComponent(row.key)}" title="Compare this design">Compare</a>`);
+      const designMatch = String(row.key || "").match(/[0-9a-f]{12}/);
+      if (designMatch) {
+        links.push(`<a class="btn btn-sm" href="#/hw/installed?mode=library&horn=${designMatch[0]}" title="Open solved installed speakers for this horn">Open in Installed</a>`);
+      }
     }
     return `<tr data-key="${esc(row.key)}">
       <td class="hwp-design"><div class="hwp-design-cell">${figSvg(row)}<div>
@@ -537,6 +541,8 @@ export async function viewHwOverview(root) {
     <div class="run-toolbar">
       <div class="run-actions" style="flex-wrap:wrap">
         <a class="btn primary btn-sm" href="#/hw/quick">Quick two-way check</a>
+        <a class="btn btn-sm" href="#/hw/installed?mode=library">Open solved speakers</a>
+        <a class="btn btn-sm" href="#/hw/installed?mode=build">New combination</a>
         <a class="btn btn-sm" href="#/hw/new">New system…</a>
         <a class="btn btn-sm" href="#/hw/screens">Screens</a>
         <a class="btn btn-sm" href="#/hw/readiness">Readiness &amp; governance</a>

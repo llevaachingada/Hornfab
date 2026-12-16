@@ -1,5 +1,18 @@
 # ISSUES
 
+## 2026-12-15 22:52 ET (Installed GUI lane) — workspace landed; browser + live-dispatch verification open
+
+- DONE: installed-speaker GUI slices A–F + parent App/jobs wiring committed on
+  `task/rev55-sci-2026-12-11` (library, detail, placed-mesh geometry/section, CPU replay/fit
+  reproducing all seven reference anchors, A/B workspace, spacing-first plan/dispatch with
+  approval-once receipts). Focused tests 170 passed; legacy routes preserved.
+- OPEN (owner eyeball): real-browser visual pass of `#/hw/installed` — the in-app browser
+  renderer crashed in the implementing session (blank tab included); verify layout/3-D there.
+- OPEN (gated): first live missing-case installed BEM solve through the new dispatch path —
+  requires decision-6 GUI launch authorization; fake-executor lifecycle is test-covered, the
+  live lane is not yet exercised. Plan reference:
+  `docs/handoffs/INSTALLED_SPEAKER_GUI_IMPLEMENTATION_2026-12-15.md` §§7–8.
+
 ## 2026-12-15 22:45 ET (Engineering) — X08 nominal done; E1 seam in progress
 
 - DONE: X08 nominal flush control solved (`9f696015…`); strict-gate replay published to Acoustics.
