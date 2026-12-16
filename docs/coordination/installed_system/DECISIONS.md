@@ -568,3 +568,25 @@ raw/field disagreement. Band-split derivation uses the top-band mesh, which unde
 is the same mesh build as the single-mesh path. Focused tests: 124 passed (junitxml 124/0/0/0),
 independent audit PASS on all five claims; the verifier's box-pin and raw/field reader findings
 are repaired (the pinned box now reaches both the offset derivation and the installed build).
+
+## D-ENG-27 - R4 signed-y half route through the installed builder (CPU); native parity still gated
+
+**Date:** 2026-12-15 - **State:** IMPLEMENTED (CPU), native/acoustic parity NOT TESTED - **Owner:**
+Engineering
+
+`speaker_solve.declared_row_span(cfg)` is the single declaration reader (never inferred from
+geometry; precedence `generator.rows.row_span` → `generator.row_span` → `generator.span`, the
+spelling existing half configs use; conflicts/unknown tokens refuse naming the model asked for;
+absent = quarter). Declared-half designs build with quadrants `"14"`, take the signed-y half
+surface directly in the installed half path (no `mirror_y`, domain assert x ≥ 0 only), expand
+x-only via `mirror_axis(axis=0)` in `_horn_full_from_design` (inherited by `_pose_points`), and
+record `row_span`/`bbox_signed_m`/`span_y_mm` beside the unchanged centred envelope keys.
+Quarter records gain no keys and keep the byte-identical route (exact record key-set regression
+test). The cached library route `horn_mesh()` refuses a declared half explicitly rather than
+writing a mirrored artifact under the library. Tests: 39 non-native in
+`tests/test_rev6_speaker_solve.py` (synthetic signed-y half, quadrant selection, x-only expansion,
+quarter regression, D=0 synthetic parity — identical nominal translation/offset/frame origin);
+7 native mesher byte-identity pins deselected, not run. Still gated and not run: native
+half-vs-quarter parity build and the acoustic parity solve (T0036 item 4, priced). The
+`tools/system/two_way_library.py` facade does not re-export the new helper names (no functional
+need).

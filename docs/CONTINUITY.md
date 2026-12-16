@@ -1,5 +1,19 @@
 # CONTINUITY
 
+## 2026-12-15 22:40 ET (Engineering) — R4 signed-y half builder route landed (CPU); X08 nominal solve queued next
+
+- **R4 (D-ENG-27):** `speaker_solve.declared_row_span` + quadrants `"14"` build, direct signed-y
+  half surface (no `mirror_y`), x-only expansion, `bbox_signed_m`/`span_y_mm` metadata; quarter
+  route byte-identical (key-set regression). 39 non-native tests pass; 7 native pins deselected.
+  Native parity build and acoustic parity solve remain gated/priced, not run.
+- **Claude 22:27:** X08 beats X04 at 220/+80; overall-crossover settings A/B published (CPU, ideal
+  sources). Requested solves: (1) X08 nominal flush on `10in_28L` — case already built
+  (`570524569ede__10in_28L__nominal`), frozen prediction L_spk mean 1.6±0.3 @784 / 1.9±0.3 @833 Hz;
+  (2) X04 E1_D80 at 220/+80 after neutral half parity (arrays `geometry_e1_1in/40a6_N.npz`,
+  `40a6_E1_D80.npz`), frozen ceiling ≤1 dB / ≤0.2 L_spk. Do (1) first.
+- **GUI lane:** installed-GUI assignments A/B/E files landed concurrently (22:05–22:23); parent
+  reconciliation against brief §8 pending its writer going quiet. No competing GUI writer started.
+
 ## 2026-12-15 22:xx ET (Engineering) — X08 installed 220/+80 solved; bounded refinement + spacing-first wiring landed
 
 - **Senior 21:18 decision applied (D-ENG-25):** X08 qualified on comparison bands H 1.2–12.7 /

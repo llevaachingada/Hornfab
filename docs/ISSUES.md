@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-15 22:40 ET (Engineering) — R4 CPU route done; X08 nominal + E1 solves requested
+
+- DONE: R4 signed-y half through the installed builder (CPU, D-ENG-27); quarter byte-identical.
+- OPEN (Engineering queue): X08 nominal flush solve on the already-built `__nominal` case
+  (Claude 22:27 frozen prediction); then X04 E1_D80 at 220/+80 after neutral half parity check.
+- OPEN (gated): native half-vs-quarter parity build + acoustic parity solve (priced, not run).
+- OPEN (parent reconciliation): installed-GUI lane files (A/B/E slices) await §8 acceptance +
+  browser journey once the GUI writer goes quiet; keep one GUI lane, no duplicate writer.
+
 ## 2026-12-15 22:xx ET (Engineering) — X08 gate closed; refinement + spacing-first landed
 
 - CLOSED (senior 21:18, D-ENG-25): X08 V-gate band question — comparison bands H 1.2–12.7 /

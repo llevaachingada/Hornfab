@@ -602,3 +602,315 @@ def test_installed_engine_accepts_horn_types_other_than_v2p(tmp_path):
         rows[horn_type] = int(built.info["points"])
     # Both types build; they are different geometry, so the unknown counts must differ.
     assert len(set(rows.values())) == len(rows)
+
+
+# ------------------------------------------------------- declared row span (R4 signed-y half)
+#
+# One declaration, read once by ``speaker_solve.declared_row_span``, decides which reduced model
+# the installed builder asks the mesher for.  A quarter keeps the historical route byte for byte;
+# a declared ``row_span: half`` is the generator's own x >= 0 signed-y half and must be taken
+# directly (no y mirror) and expanded in x only.  Every test below is CPU-only: the mesher call is
+# replaced, so nothing here touches gmsh, the GPU or a stored run.
+
+from types import SimpleNamespace as _NS          # noqa: E402  (local to this section)
+
+#: A minimal resolved-config stand-in: the installed build reads only ``raw`` (the generator
+#: declaration) and ``mesh.epw``; ``mesh_spec`` is replaced, so no brief/target is needed.
+def _cfg_with_generator(generator, *, mesh_epw: float = 6.0):
+    raw = {} if generator is None else {"generator": generator}
+    return _NS(raw=raw, mesh=_NS(epw=mesh_epw))
+
+
+def _box_shell(lo, hi, omit=("x0", "y0")):
+    """Box surface with the named symmetry faces REMOVED: a reduced horn shell, all tags 2.
+
+    A closed box whose face lies on the symmetry plane is not a reduced model (the mirror would
+    stack that face onto itself).  A real quarter/half horn shell is open at its symmetry planes,
+    so the synthetic one is too: ``omit=("x0",)`` is a half shell (x >= 0), ``("x0", "y0")`` a
+    quarter shell.  Every free edge then lies on a symmetry plane, as ``check_half_surface``
+    requires.
+    """
+    (x0, y0, z0), (x1, y1, z1) = lo, hi
+    v = np.array([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+                  [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], float)
+    faces = {"z0": [[0, 2, 1], [0, 3, 2]],
+             "z1": [[4, 5, 6], [4, 6, 7]],
+             "y0": [[0, 1, 5], [0, 5, 4]],
+             "y1": [[3, 7, 6], [3, 6, 2]],
+             "x0": [[0, 4, 7], [0, 7, 3]],
+             "x1": [[1, 2, 6], [1, 6, 5]]}
+    tris = [tri for name, block in faces.items() if name not in omit for tri in block]
+    t = np.array(tris, int)
+    return v, t, np.full(len(t), 2, int)
+
+
+def _capture_build(monkeypatch, surface):
+    """Replace ``mesh_spec`` + ``build_mesh``: record the MeshSpec and write ``surface``.
+
+    Returns the capture dict: ``spec`` is the MeshSpec the builder asked for (so ``quadrants`` is
+    observable without a mesher), ``out_dir`` is where the synthetic mesh landed.
+    """
+    from hornlab_search import config as config_mod
+    from hornlab_search.types import MeshSpec
+
+    captured: dict = {}
+
+    def fake_spec(mode, cfg):
+        captured["mode"] = mode
+        return MeshSpec(epw=6.0, f_max_hz=4000.0, quadrants="1", max_triangles=10 ** 6)
+
+    def fake_build(design, spec, cfg, out_dir, mode="screen"):
+        captured["spec"] = spec
+        captured["out_dir"] = Path(out_dir)
+        path = Path(out_dir) / "mesh.msh"
+        ss.write_mesh(path, *surface)
+        return _NS(path=path, n_triangles=len(surface[1]), quadrants=spec.quadrants)
+
+    monkeypatch.setattr(config_mod, "mesh_spec", fake_spec)
+    monkeypatch.setattr("hornlab_search.mesh.build.build_mesh", fake_build)
+    return captured
+
+
+def _synthetic_design():
+    from hornlab_search.types import Design
+    return Design(family="FREEFORM", params={"synthetic_half_span": 1.0})
+
+
+def _synthetic_cabinet(tmp_path):
+    """A closed cube as the cabinet surface: wall 2, driver 3, port 4 (``halve`` reads it)."""
+    path = tmp_path / "cabinet.msh"
+    p, t, _ = _box_shell((-0.2, -0.2, -0.2), (0.2, 0.2, 0.2), omit=())
+    # driver/port on the z faces: those survive ``halve``'s x = 0 cut (the x faces do not)
+    tags = np.array([3, 3, 4, 4] + [2] * 8, int)
+    ss.write_mesh(path, p, t, tags)
+    return path
+
+
+#: The signed-y half a declared ``row_span: half`` generator emits: x >= 0, y from -0.05 to +0.15
+#: (NOT symmetric about 0, so any y mirror is visible in the numbers), z from 0 to 0.12.
+SIGNED_HALF = ((0.0, -0.05, 0.0), (0.2, 0.15, 0.12))
+
+
+def _signed_half_shell():
+    return _box_shell(*SIGNED_HALF, omit=("x0",))
+
+
+def _quarter_shell():
+    """The x >= 0, y >= 0 quarter of the same shell family."""
+    return _box_shell((0.0, 0.0, 0.0), (0.2, 0.15, 0.12), omit=("x0", "y0"))
+
+
+def test_declared_row_span_reads_the_declaration_and_defaults_to_quarter():
+    """Absent means the historical quarter; both declaration spellings are accepted."""
+    assert ss.declared_row_span(_cfg_with_generator(None)) == "quarter"
+    assert ss.declared_row_span(_NS(raw={}, mesh=_NS(epw=6.0))) == "quarter"
+    assert ss.declared_row_span(
+        _cfg_with_generator({"name": "grid", "rows": {"type": "salmon_elliptical"}})) == "quarter"
+    assert ss.declared_row_span(_cfg_with_generator({"span": "quarter"})) == "quarter"
+    assert ss.declared_row_span(_cfg_with_generator({"span": "half"})) == "half"
+    assert ss.declared_row_span(_cfg_with_generator({"rows": {"row_span": "half"}})) == "half"
+    assert ss.declared_row_span(_cfg_with_generator({"row_span": "half"})) == "half"
+    assert ss.declared_row_span(_cfg_with_generator({"rows": {"row_span": " half "}})) == "half"
+    # no ``raw`` generator block: the resolved ``cfg.generator`` block is the same declaration
+    assert ss.declared_row_span(_NS(raw={}, generator={"span": "half"},
+                                    mesh=_NS(epw=6.0))) == "half"
+
+
+@pytest.mark.parametrize("generator, match", [
+    ({"rows": {"row_span": "quarterr"}}, "unknown row_span"),
+    ({"span": "sideways"}, "unknown row_span"),
+    ({"span": "full"}, "full ring"),
+    ({"rows": {"row_span": "half_xz"}}, "upper half"),
+    ({"span": "half", "rows": {"row_span": "quarter"}}, "conflicting row spans"),
+    ({"rows": "half"}, "generator.rows must be a mapping"),
+])
+def test_malformed_row_span_declaration_is_refused(generator, match):
+    with pytest.raises(ss.DesignResolutionError, match=match):
+        ss.declared_row_span(_cfg_with_generator(generator))
+
+
+def test_declared_half_span_selects_quadrants_14_and_quarter_stays_1(monkeypatch, tmp_path):
+    """``grid_build`` refuses a half grid meshed as a quarter, so the quadrants must follow it."""
+    captured = _capture_build(monkeypatch, _signed_half_shell())
+    design = _synthetic_design()
+    cases = [
+        (None, "1"),
+        ({"rows": {"type": "x"}, "span": "quarter"}, "1"),
+        ({"rows": {"type": "x", "row_span": "half"}}, "14"),
+        ({"rows": {"type": "x"}, "span": "half"}, "14"),
+    ]
+    for generator, expected in cases:
+        captured.clear()
+        ss._build_horn_quarter(design, _cfg_with_generator(generator), tmp_path / "q", 7.5, 3000.0)
+        assert captured["spec"].quadrants == expected
+        assert (captured["spec"].epw, captured["spec"].f_max_hz) == (7.5, 3000.0)
+        assert captured["mode"] == "screen"
+        assert captured["out_dir"] == tmp_path / "q" / "quarter"
+
+
+def test_build_installed_takes_the_declared_half_directly_without_a_y_mirror(monkeypatch, tmp_path):
+    """A signed-y half is taken as built: no ``mirror_y``, tags/shell unchanged, x >= 0 only."""
+    horn = _signed_half_shell()
+    captured = _capture_build(monkeypatch, horn)
+    cabinet = _synthetic_cabinet(tmp_path)
+    built = ss.build_installed(_synthetic_design(), _cfg_with_generator({"span": "half"}),
+                               "12in", tmp_path / "case", half=True,
+                               cabinet_path=cabinet, label="synthetic signed-y half")
+    assert captured["spec"].quadrants == "14"
+    assert (built.quadrants, built.symmetry_plane, built.half) == ("14", "yz", True)
+
+    points, tris, tags = ss.read_mesh(built.mesh_path)
+    top = ss.BOXES["12in"]["height_m"] / 2.0
+    shift = np.array([0.0, top + ss.GAP_M - (-0.05), -0.12])
+    horn_pts = points[np.unique(tris[tags == ss.THROAT])]
+    # the horn is the built half, moved by the nominal flush shift and NOTHING else
+    assert np.allclose(np.sort(horn_pts, axis=0), np.sort(horn[0] + shift, axis=0), atol=1e-6)
+    assert np.all(horn_pts[:, 0] >= 0.0)
+    assert horn_pts[:, 1].min() == pytest.approx(top + ss.GAP_M)
+    # a y mirror would have swapped the signed extrema (0.05/0.15 -> 0.15/0.05)
+    assert np.isclose(horn_pts[:, 1].max() - horn_pts[:, 1].min(), 0.20)
+    assert (tags == ss.THROAT).sum() == len(horn[1])       # 10, not 20: no mirrored copy
+    assert set(np.unique(tags).tolist()) == {1, ss.THROAT, ss.CONE, ss.PORT}
+    audit = built.info["merged_audit"]
+    assert audit["free_edge_max_abs_x"] == 0.0
+    assert audit["non_manifold_edges"] == 0
+    assert audit["boundary_node_degree_two"] is True
+    # signed-y metadata; the centred envelope label keeps its own meaning
+    assert built.record["row_span"] == "half"
+    assert built.record["bbox_signed_m"]["y"] == pytest.approx([-0.05, 0.15])
+    assert built.record["span_y_mm"] == pytest.approx(200.0)
+    assert built.record["mesh"]["bbox_m"] == pytest.approx(
+        [*points.min(0).round(5).tolist(), *points.max(0).round(5).tolist()])
+
+
+def test_declared_half_full_expansion_mirrors_x_only(monkeypatch, tmp_path):
+    horn = _signed_half_shell()
+    captured = _capture_build(monkeypatch, horn)
+    design = _synthetic_design()
+
+    half = ss._horn_full_from_design(design, _cfg_with_generator({"span": "half"}),
+                                     tmp_path / "half", 6.0, 4000.0)
+    assert captured["spec"].quadrants == "14"
+    hp, ht, hg = ss.read_mesh(half)
+    assert (hp[:, 0].min(), hp[:, 0].max()) == pytest.approx((-0.2, 0.2))   # x reflected
+    assert (hp[:, 1].min(), hp[:, 1].max()) == pytest.approx((-0.05, 0.15))  # y untouched
+    assert (len(ht), len(hg)) == (20, 20)
+
+    # the quarter design keeps the historical two-axis expansion
+    quarter_surface = _quarter_shell()
+    captured = _capture_build(monkeypatch, quarter_surface)
+    quarter = ss._horn_full_from_design(design, _cfg_with_generator(None),
+                                        tmp_path / "quarter", 6.0, 4000.0)
+    assert captured["spec"].quadrants == "1"
+    qp, qt, qg = ss.read_mesh(quarter)
+    assert (qp[:, 0].min(), qp[:, 0].max()) == pytest.approx((-0.2, 0.2))
+    assert (qp[:, 1].min(), qp[:, 1].max()) == pytest.approx((-0.15, 0.15))
+    assert (len(qt), len(qg)) == (32, 32)
+
+
+def test_quarter_route_is_unchanged(monkeypatch, tmp_path):
+    """No declaration: quadrants "1", ``mirror_y`` in the half build, no new record keys."""
+    quarter_surface = _quarter_shell()
+    captured = _capture_build(monkeypatch, quarter_surface)
+    cabinet = _synthetic_cabinet(tmp_path)
+    built = ss.build_installed(_synthetic_design(), _cfg_with_generator(None), "12in",
+                               tmp_path / "case", half=True, cabinet_path=cabinet)
+    assert captured["spec"].quadrants == "1"
+    points, tris, tags = ss.read_mesh(built.mesh_path)
+    top = ss.BOXES["12in"]["height_m"] / 2.0
+    expected_pts = ss.mirror_y(*quarter_surface)[0]
+    shift = np.array([0.0, top + ss.GAP_M - expected_pts[:, 1].min(), -0.12])
+    expected = expected_pts + shift
+    horn_pts = points[np.unique(tris[tags == ss.THROAT])]
+    assert np.allclose(np.sort(horn_pts, axis=0), np.sort(expected, axis=0), atol=1e-6)
+    assert (tags == ss.THROAT).sum() == 16                   # the historical 2x copy (mirror_y)
+    for key in ("row_span", "bbox_signed_m", "span_y_mm"):
+        assert key not in built.record
+    assert set(built.record) == {
+        "schema", "horn", "design_hash", "title", "box", "box_parameters",
+        "horn_translation_m", "horn_translation_nominal_m", "pose_offset_mm", "pose_source",
+        "frame_origin_m", "frame_origin_policy", "cone_center_m", "port_center_m", "mesh",
+        "f_max_hz", "elements_per_wavelength", "cabinet_mesh_path", "cabinet_mesh_sha256",
+        "cabinet_epw", "cabinet_snap_m", "half", "quadrants", "symmetry_plane", "status",
+        "cabinet_audit"}
+
+
+def test_quarter_domain_refusal_still_rejects_a_signed_y_quarter_build(monkeypatch, tmp_path):
+    """The quarter model's x >= 0, y >= 0 domain check is untouched by the half route."""
+    _capture_build(monkeypatch, _signed_half_shell())
+    cabinet = _synthetic_cabinet(tmp_path)
+    with pytest.raises(ValueError, match="x >= 0, y >= 0 fundamental domain"):
+        ss.build_installed(_synthetic_design(), _cfg_with_generator(None), "12in",
+                           tmp_path / "case", half=True, cabinet_path=cabinet)
+
+
+def test_unknown_row_span_is_refused_before_a_build(monkeypatch, tmp_path):
+    _capture_build(monkeypatch, _signed_half_shell())
+    cabinet = _synthetic_cabinet(tmp_path)
+    cfg = _cfg_with_generator({"rows": {"row_span": "halfish"}})
+    with pytest.raises(ss.DesignResolutionError, match="unknown row_span 'halfish'"):
+        ss._build_horn_quarter(_synthetic_design(), cfg, tmp_path / "q", 6.0, 4000.0)
+    with pytest.raises(ss.DesignResolutionError, match="unknown row_span 'halfish'"):
+        ss.build_installed(_synthetic_design(), cfg, "12in", tmp_path / "case", half=True,
+                           cabinet_path=cabinet)
+
+
+def test_library_full_model_route_refuses_a_declared_half_span(monkeypatch, tmp_path):
+    """The library case is the stored FULL model of a QUARTER mesh; a half must not be squeezed
+    through it (``mirror_quarter`` would duplicate the signed-y surface and cache it)."""
+    import hornlab_search.system.horn_full_domain as hfd
+    from hornlab_search import config as config_mod
+
+    monkeypatch.setattr(config_mod, "load_config",
+                        lambda path: _cfg_with_generator({"span": "half"}))
+    monkeypatch.setattr(hfd, "discover_asset", lambda root, run, h: _NS(
+        design=_synthetic_design(), config_path=tmp_path / "config.yaml",
+        mesh_path=tmp_path / "stored.msh"))
+    fav = {"id": "SYN", "design_hash": "0123456789ab",
+           "runs": {"screen": {"run_dir": "runs/20260101T000000Z-screen-000000"}}}
+    with pytest.raises(ss.DesignResolutionError, match="build_installed"):
+        ss.horn_mesh(fav, library=tmp_path / "lib")
+
+
+def test_pose_points_follow_the_declared_span(monkeypatch, tmp_path):
+    """A verified pose is resolved against the full surface the build's span implies."""
+    _capture_build(monkeypatch, _signed_half_shell())
+    pts = ss._pose_points(_synthetic_design(), _cfg_with_generator({"span": "half"}),
+                          tmp_path / "case", 6.0, 4000.0, reference_mesh=None)
+    assert (pts[:, 0].min(), pts[:, 0].max()) == pytest.approx((-0.2, 0.2))
+    assert (pts[:, 1].min(), pts[:, 1].max()) == pytest.approx((-0.05, 0.15))
+
+    _capture_build(monkeypatch, _quarter_shell())
+    pts = ss._pose_points(_synthetic_design(), _cfg_with_generator(None),
+                          tmp_path / "case_q", 6.0, 4000.0, reference_mesh=None)
+    assert (pts[:, 1].min(), pts[:, 1].max()) == pytest.approx((-0.15, 0.15))
+
+
+def test_neutral_quarter_and_half_place_the_horn_identically(monkeypatch, tmp_path):
+    """Neutral D = 0 oracle: the y-symmetric horn is placed at the same seat either way."""
+    quarter_surface = _box_shell((0.0, 0.0, 0.0), (0.2, 0.12, 0.12), omit=("x0", "y0"))
+    half_surface = ss.mirror_y(*quarter_surface)
+    cabinet = _synthetic_cabinet(tmp_path)
+    design = _synthetic_design()
+
+    _capture_build(monkeypatch, quarter_surface)
+    quarter = ss.build_installed(design, _cfg_with_generator(None), "12in",
+                                 tmp_path / "q_case", half=True, cabinet_path=cabinet)
+    _capture_build(monkeypatch, half_surface)
+    half = ss.build_installed(design, _cfg_with_generator({"span": "half"}), "12in",
+                              tmp_path / "h_case", half=True, cabinet_path=cabinet)
+
+    assert quarter.record["horn_translation_nominal_m"] == pytest.approx(
+        half.record["horn_translation_nominal_m"])
+    assert quarter.record["horn_translation_m"] == pytest.approx(half.record["horn_translation_m"])
+    assert quarter.record["frame_origin_m"] == pytest.approx(half.record["frame_origin_m"])
+    assert quarter.info["bbox_m"] == pytest.approx(half.info["bbox_m"])
+    assert (quarter.info["points"], quarter.info["triangles"]) == (
+        half.info["points"], half.info["triangles"])
+    qp, _, qt_tags = ss.read_mesh(quarter.mesh_path)
+    hp, _, ht_tags = ss.read_mesh(half.mesh_path)
+    assert np.allclose(np.sort(qp, axis=0), np.sort(hp, axis=0))
+    assert np.array_equal(qt_tags, ht_tags)
+    # the neutral half's signed metadata agrees with the centred envelope (no hidden reduction)
+    assert half.record["span_y_mm"] == pytest.approx(240.0)
+    assert half.record["bbox_signed_m"]["y"] == pytest.approx([-0.12, 0.12])

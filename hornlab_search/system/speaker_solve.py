@@ -6,8 +6,10 @@ thin CLI/facade; the algorithms here are the stored full-model path, unchanged.
 
 Full model (``half=False``)
 ---------------------------
-A closed exterior surface: horn (quarter rebuilt by the normal mesher at ``epw`` + 4 kHz and
-mirrored on both symmetry planes) and cabinet (Boundary Lab's own generator).  Surface tags:
+A closed exterior surface: horn (fundamental-domain mesh rebuilt by the normal mesher at ``epw`` +
+4 kHz, then mirrored to the whole horn -- both planes for a quarter design, ``x`` only for a
+design whose generator declares ``row_span: half``) and cabinet (Boundary Lab's own generator).
+Surface tags:
 cabinet wall 2 -> 1, driver cone 3, port mouth 4, horn throat 2.  The horn sits on top of the
 box, centred, front edge at ``z = 0``, ``GAP_M = 0.020`` above the top.  The full path is
 byte-for-byte the stored one: :func:`merge` writes the same meshio gmsh22 file for the same
@@ -22,6 +24,11 @@ fundamental domain; read from the installed ``hornlab_beat_bem`` source, not gue
 * Horn half: the saved quarter mesh (``quadrants="1"``, the same rebuild route as today)
   mirrored in **y only** (:func:`mirror_y`).  Reusing the two-axis :func:`mirror_quarter` here
   would make a full horn, not a half.
+* Horn half of a design whose generator **declares** ``row_span: half``: the generator already
+  emits the x >= 0 signed-y half (phi -90..+90 deg, mirror plane ``yz``, quadrants ``"14"``), so
+  the built surface is taken **directly** -- no y mirror.  The declared span is read once by
+  :func:`declared_row_span`; it is never inferred from the geometry.  Absent or ``quarter``
+  keeps the historical quarter route above byte for byte.
 * Cabinet half: :func:`halve` is the recorded CPU prototype algorithm
   (``docs/evidence/queue_audit_2026-12-11/review_scripts/halve_cabinet_prototype.py``): snap
   nodes within 4 mm of ``x = 0`` onto the plane, split crossing triangles, keep ``x >= 0``.
@@ -598,13 +605,89 @@ def _library(library: str | Path | None) -> Path:
     return Path(library) if library is not None else LIBRARY
 
 
+#: Row spans the installed builder serves: the historical quarter and the signed-y half.
+ROW_SPANS = ("quarter", "half")
+#: Declared spans that are a DIFFERENT model; named so a refusal says what was asked for.
+_OTHER_ROW_SPANS = {
+    "half_xz": "the upper half (quadrants '12', mirror plane xz)",
+    "full": "the full ring (quadrants '1234', no symmetry plane)",
+}
+
+
+def declared_row_span(cfg: "Config | None") -> str:
+    """The generator's **declared** row span: ``"quarter"`` or ``"half"``.
+
+    One place reads the declaration, from the resolved config's generator block
+    (``cfg.raw["generator"]``): ``rows.row_span`` (the record surface that
+    ``record_body.canonical_record_v2`` writes) or the equivalent ``row_span`` / ``span`` key on
+    the generator block itself (``grid.py``'s own declaration, and the one every half config in
+    ``examples/`` uses; same precedence as ``design/recipe_meta.py``).  Absent means the
+    historical quarter.
+
+    Nothing here looks at the geometry: a reduced mesh is built from the span the config asked
+    for, so a quarter and a half of the same horn can never be confused.  Conflicting keys, an
+    unknown value, or ``half_xz`` / ``full`` raise :class:`DesignResolutionError` instead of
+    building a different model than the config declares.
+    """
+    gen = None
+    raw = getattr(cfg, "raw", None)
+    if isinstance(raw, Mapping):
+        gen = raw.get("generator")
+    if gen is None:
+        gen = getattr(cfg, "generator", None)
+    if gen is None:
+        return "quarter"
+    if not isinstance(gen, Mapping):
+        raise DesignResolutionError(
+            f"the generator block must be a mapping to declare a row span, got {type(gen).__name__}")
+    blocks: list[tuple[str, Mapping]] = []
+    rows = gen.get("rows")
+    if rows is not None:
+        if not isinstance(rows, Mapping):
+            raise DesignResolutionError(
+                f"generator.rows must be a mapping, got {type(rows).__name__}")
+        blocks.append(("generator.rows", rows))
+    blocks.append(("generator", gen))
+    declared: list[tuple[str, str]] = []
+    for where, block in blocks:
+        for key in ("row_span", "span"):
+            if block.get(key) is None:
+                continue
+            declared.append((f"{where}.{key}", str(block[key]).strip().lower()))
+    if not declared:
+        return "quarter"
+    values = {value for _, value in declared}
+    if len(values) > 1:
+        raise DesignResolutionError(
+            "the generator declares conflicting row spans: "
+            + ", ".join(f"{where}={value!r}" for where, value in declared))
+    span = values.pop()
+    if span in ROW_SPANS:
+        return span
+    if span in _OTHER_ROW_SPANS:
+        raise DesignResolutionError(
+            f"row_span {span!r} is {_OTHER_ROW_SPANS[span]}; the installed builder serves the "
+            "quarter (quadrants '1') and the signed-y half (quadrants '14', mirror plane yz) only")
+    raise DesignResolutionError(
+        f"unknown row_span {span!r} in the generator block; known {list(ROW_SPANS)} "
+        f"(and refused: {sorted(_OTHER_ROW_SPANS)})")
+
+
 def _build_horn_quarter(design: "Design", cfg: "Config", out_dir: Path, epw: float, f_max_hz: float):
-    """Rebuild the saved quarter mesh through the normal mesher route (quadrants='1')."""
+    """Rebuild the saved horn mesh through the normal mesher route.
+
+    ``quadrants="1"`` (the historical quarter) for a design that declares no row span or
+    ``quarter``.  A generator that declares ``row_span: half`` emits the x >= 0 signed-y half
+    itself and needs ``quadrants="14"``: ``mesh/grid_build.py`` refuses a half grid meshed as a
+    quarter (and the mesher's own quadrant check would pair it with the wrong solver flag).
+    """
     from dataclasses import replace
 
     from ..config import mesh_spec
     from ..mesh.build import build_mesh
-    spec = replace(mesh_spec("screen", cfg), epw=float(epw), f_max_hz=float(f_max_hz), quadrants="1")
+    quadrants = HALF_QUADRANTS if declared_row_span(cfg) == "half" else "1"
+    spec = replace(mesh_spec("screen", cfg), epw=float(epw), f_max_hz=float(f_max_hz),
+                   quadrants=quadrants)
     return build_mesh(design, spec, cfg, Path(out_dir) / "quarter", mode="screen")
 
 
@@ -633,6 +716,15 @@ def horn_mesh(fav: dict, *, library: str | Path | None = None, epw: float | None
     run = fav["runs"]["screen"]["run_dir"].replace(chr(92), "/").rstrip("/").rsplit("/", 1)[-1]
     asset = discover_asset(ROOT / "runs", run, fav["design_hash"])          # checks the recipe against its hash
     cfg = load_config(asset.config_path)
+    if declared_row_span(cfg) == "half":
+        # The library case is the stored FULL model of a QUARTER mesh (mirror_quarter).  A
+        # declared half span would be mirrored on both axes here into a wrong, duplicated
+        # surface -- and cached under the library path.  The half model is a solved case, not
+        # this library mesh: build_installed serves it.
+        raise DesignResolutionError(
+            "this design declares row_span: half; the library full-model route rebuilds the "
+            "quarter and mirrors both axes, so it cannot serve a signed-y half. "
+            "Use build_installed (the half model) instead")
     built = _build_horn_quarter(asset.design, cfg, folder, epw_v, fmax)
     _check_reference_bounds(read_mesh(Path(built.path))[0], asset.mesh_path)
     write_mesh(path, *mirror_quarter(*read_mesh(Path(built.path))))
@@ -662,12 +754,21 @@ def cabinet_mesh(box: str, *, library: str | Path | None = None, epw: float | No
 
 def _horn_full_from_design(design: "Design", cfg: "Config", out_dir: Path, epw: float,
                            f_max_hz: float, reference_mesh: str | Path | None = None) -> Path:
+    """The closed full horn from the rebuilt fundamental domain.
+
+    A quarter domain (the historical route) is mirrored in x AND y (:func:`mirror_quarter`); a
+    generator-declared signed-y half is already the full vertical extent and is mirrored in x
+    only (:func:`mirror_axis`, axis 0).
+    """
+    span = declared_row_span(cfg)
     built = _build_horn_quarter(design, cfg, out_dir, epw, f_max_hz)
     points, tris, tags = read_mesh(Path(built.path))
     if reference_mesh is not None:
         _check_reference_bounds(points, reference_mesh)
     path = Path(out_dir) / "horn_full.msh"
-    write_mesh(path, *mirror_quarter(points, tris, tags))
+    full = (mirror_axis(points, tris, tags, axis=0) if span == "half"
+            else mirror_quarter(points, tris, tags))
+    write_mesh(path, *full)
     return path
 
 
@@ -722,6 +823,26 @@ class BuiltCase:
         return dict(self.record)
 
 
+def _signed_span_metadata(points) -> dict:
+    """Signed-y span metadata for a declared half-span design.
+
+    ``span_y_mm`` is the ACTUAL vertical extent ``max(y) - min(y)`` of the rebuilt horn, with the
+    signed extrema kept separately.  A centred label (``2 * max|y|``, the historical envelope in
+    the record/grid meta) cannot see an asymmetric reduction; the 7432 ``F_dav-5`` array lost
+    17.6 mm that way (N 349.870 and F_dav-5 332.302 both reported 349.870).  Existing keys are
+    unchanged: this adds ``row_span``, ``bbox_signed_m`` and ``span_y_mm`` only.
+    """
+    p = np.asarray(points, float)
+    if p.ndim != 2 or p.shape[1] != 3 or p.shape[0] == 0:
+        raise ValueError(f"horn points must be (n, 3) in metres, got {p.shape}")
+    y = p[:, 1]
+    return {"row_span": "half",
+            "bbox_signed_m": {"x": [float(p[:, 0].min()), float(p[:, 0].max())],
+                              "y": [float(y.min()), float(y.max())],
+                              "z": [float(p[:, 2].min()), float(p[:, 2].max())]},
+            "span_y_mm": float((y.max() - y.min()) * 1e3)}
+
+
 def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Path, *,
                     half: bool = True, horn_epw: float | None = None, f_max_hz: float = F_MAX_HZ,
                     cabinet_path: str | Path | None = None, library: str | Path | None = None,
@@ -732,9 +853,13 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
 
     The caller supplies a ``Design`` and its resolved ``Config`` (S3 has both in memory).  The
     horn is rebuilt at ``horn_epw`` (default: ``cfg.mesh.epw``, i.e. the run's mesh policy) and
-    4 kHz with ``quadrants="1"``; the cabinet is the EPW 6 library cabinet.  ``half=True``
-    produces the left-right half model; ``half=False`` is the stored full-model path, kept for
-    hash parity checks.
+    4 kHz; the cabinet is the EPW 6 library cabinet.  ``half=True`` produces the left-right half
+    model; ``half=False`` is the stored full-model path, kept for hash parity checks.
+
+    The rebuilt horn domain is the one the design's generator **declares**
+    (:func:`declared_row_span`): a quarter (``quadrants="1"``, mirrored in x and y, the historical
+    route) or a signed-y half (``quadrants="14"``, taken directly -- no y mirror).  A declared
+    span is never inferred from the geometry.
 
     Placement
     ---------
@@ -796,13 +921,23 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
     offset_m = tuple(value / 1e3 for value in offset)
 
     if half:
+        span = declared_row_span(cfg)
         built = _build_horn_quarter(design, cfg, out, epw, f_max_hz)
         qp, qt, qg = read_mesh(Path(built.path))
         if reference_mesh is not None:
             _check_reference_bounds(qp, reference_mesh)
-        if qp[:, 0].min() < -1e-9 or qp[:, 1].min() < -1e-9:
-            raise ValueError("the rebuilt horn quarter is not in the x >= 0, y >= 0 fundamental domain")
-        hp, ht, hg = mirror_y(qp, qt, qg)
+        if span == "half":
+            # The generator built the signed-y half itself (x >= 0, phi -90..+90 deg): take it
+            # directly.  Mirroring it in y would fold a signed, asymmetric surface onto itself.
+            if qp[:, 0].min() < -1e-9:
+                raise ValueError("the rebuilt horn half is not in the x >= 0 fundamental domain")
+            hp, ht, hg = qp, qt, qg
+            span_meta = _signed_span_metadata(qp)
+        else:
+            if qp[:, 0].min() < -1e-9 or qp[:, 1].min() < -1e-9:
+                raise ValueError("the rebuilt horn quarter is not in the x >= 0, y >= 0 fundamental domain")
+            hp, ht, hg = mirror_y(qp, qt, qg)
+            span_meta = {}
         chp, cht, chg = halve(cp, ct, cg)
         cabinet_audit = half_surface_audit(chp, cht, full_area_m2=float(triangle_area(cp, ct).sum()))
         nominal = nominal_translation_m(hp, box)
@@ -812,7 +947,10 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
         quadrants, symmetry, is_half = HALF_QUADRANTS, HALF_SYMMETRY_PLANE, True
     else:
         horn = _horn_full_from_design(design, cfg, out, epw, f_max_hz, reference_mesh=reference_mesh)
-        nominal = nominal_translation_m(read_mesh(horn)[0], box)
+        horn_points = read_mesh(horn)[0]
+        span_meta = (_signed_span_metadata(horn_points)
+                     if declared_row_span(cfg) == "half" else {})
+        nominal = nominal_translation_m(horn_points, box)
         shift = [nominal[i] + offset_m[i] for i in range(3)]
         info = merge(horn, cabinet, shift, out / "mesh.msh")
         quadrants, symmetry, is_half = "1234", None, False
@@ -831,6 +969,10 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
               "cabinet_epw": EPW, "cabinet_snap_m": HALF_CABINET_SNAP_M,
               "half": is_half, "quadrants": quadrants, "symmetry_plane": symmetry,
               "status": "built"}
+    if span_meta:
+        # A declared half span reports its signed-y extrema and ACTUAL span; the centred
+        # envelope label (`mesh.bbox_m`, 2 * max|y|) keeps its existing meaning.
+        record.update(span_meta)
     if verified_pose is not None:
         record["pose"] = verified_pose
         record["pose_geometry_id"] = verified_pose.get("geometry_id")
@@ -854,8 +996,10 @@ def _pose_points(design: "Design", cfg: "Config", out: Path, epw: float, f_max_h
     """The rebuilt **full** horn points in metres, for the assembly-frame conversion.
 
     A verified pose was resolved against a full horn, so the conversion must use that same surface
-    even when the build itself is the half model.  The probe directory is discarded; only its
-    points are used.
+    even when the build itself is the half model.  The full surface comes from
+    :func:`_horn_full_from_design`, so it follows the same declared-span branch as the build: a
+    quarter design is mirrored on both axes, a declared signed-y half on ``x`` only.  The probe
+    directory is discarded; only its points are used.
     """
     probe = Path(tempfile.mkdtemp(prefix="pose_probe_", dir=str(out.parent)))
     try:
@@ -1161,8 +1305,9 @@ def resolve_case(source, box: str | None = None, *, runs_root: str | Path | None
 
 __all__ = [
     "SCHEMA", "LIBRARY", "THROAT", "CONE", "PORT", "F_MAX_HZ", "EPW", "C_AIR", "DISTANCE_M", "GAP_M",
-    "HALF_QUADRANTS", "HALF_SYMMETRY_PLANE", "HALF_CABINET_SNAP_M", "BOXES",
-    "frequencies", "installed_frequencies", "favorites", "read_mesh", "write_mesh", "signed_volume",
+    "HALF_QUADRANTS", "HALF_SYMMETRY_PLANE", "HALF_CABINET_SNAP_M", "BOXES", "ROW_SPANS",
+    "declared_row_span", "frequencies", "installed_frequencies", "favorites", "read_mesh",
+    "write_mesh", "signed_volume",
     "check_closed", "mirror_quarter", "mirror_axis", "mirror_y", "triangle_quality", "triangle_area",
     "halve", "half_surface_audit", "check_half_surface", "merge", "merge_half", "horn_mesh",
     "cabinet_mesh", "build", "build_installed", "BuiltCase", "mesh_result_from_info", "solve_installed",
