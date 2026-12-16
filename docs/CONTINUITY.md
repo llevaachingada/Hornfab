@@ -1,6 +1,22 @@
 # CONTINUITY
 
-## 2026-12-15 23:55 ET (Installed GUI lane) — installed workspace legibility pass (layout, library ranking, 3-D fit)
+## 2026-12-16 01:30 ET (Lane A check-in) - 17.5 h delta; Lane A idle, external lanes active
+
+- **Coverage gap:** no Lane A check-in between 2026-12-15 08:00 and this note (17.5 h); the 6 h
+  cadence was missed. No process killed, no lock deleted, no push.
+- **Lane A: 0 GPU-h.** Queue empty; B's `g_k` widening for `spk12h` and the `spk12l` refusal-rate
+  decision are still absent (`STATUS_B.md`/`STATUS_S.md` unchanged since 12-13). No bound invented;
+  the 24 h section 7.1 test is not met by Lane A.
+- **External lanes:** 10C strict resume closed 60/60 valid (114 rows, best `8fdd9e777ec8` 3.08246);
+  SPK-12C 79 rows; 62 woofer-live jobs; X04 220 mm installed study; X08 standalone H 82.72/V 74.00;
+  current `spk_fav011_12in` installed solve at 01:29 (`installed_case_solve.py`, pid 5376). The old
+  `spk10c` death was resumed by queue4; its stale entry is `lock_for_other_job`, nothing to kill.
+- **State:** GPU 1169 MiB / 6 % / 66 C; Julia 23468; disk 67.3 GB. No Home segment, so A.9 is
+  unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- **Next:** B's g_k/spk12l artifact; then Lane A appends the spk12h child. Verify-tier solves for
+  `933f443cba78` and `v4_wrap220` remain owed at the next free boundary.
+
+## 2026-12-15 23:55 ET (Installed GUI lane) - installed workspace legibility pass (layout, library ranking, 3-D fit)
 
 - Owner screenshots: library panel pushed the workspace below the fold, DSP rail scrolled away
   from charts, library rows read as hash gibberish with build-only duplicates interleaved, and
