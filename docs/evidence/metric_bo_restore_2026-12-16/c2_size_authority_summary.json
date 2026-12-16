@@ -1,0 +1,141 @@
+{
+ "budget": {
+  "allowed_cpu_s": 60.0,
+  "budget_rule": "max(60 s, 0.10 * expected BEM seconds)",
+  "elapsed_cpu_s": 650.7219990000012,
+  "expected_bem_seconds": null,
+  "within_budget": false
+ },
+ "full_artifact": {
+  "path": "runs/metric_bo_restore_2026-12-16/c2_size_authority.json",
+  "sha256": "56dba1338fa0882a64b5db03097ebc2257c70ea8bf359941bc65a986805402d9"
+ },
+ "groups": {
+  "FREEFORM|freestanding_solve_domain": {
+   "boundary": {
+    "classification_mismatch": 0,
+    "n_classified": 44,
+    "near_edge_or_above": 0,
+    "proxy_classes": {
+     "inside": 44
+    },
+    "solved_classes": {
+     "inside": 44
+    }
+   },
+   "cost": {
+    "abs_max": 0.0,
+    "abs_p50": 0.0,
+    "abs_p90": 0.0,
+    "mean_signed": 0.0,
+    "median_signed": 0.0,
+    "n": 44
+   },
+   "depth_mm": {
+    "abs_max": 2.8959097878082787,
+    "abs_p50": 2.877338132971005,
+    "abs_p90": 2.8938365924059752,
+    "mean_signed": -2.8766806585129503,
+    "median_signed": -2.877338132971005,
+    "n": 44
+   },
+   "height_mm": {
+    "abs_max": 0.09893038381159158,
+    "abs_p50": 0.017234453796106664,
+    "abs_p90": 0.06798930634399199,
+    "mean_signed": 0.024903193395222057,
+    "median_signed": 0.016546755530782775,
+    "n": 44
+   },
+   "n": 44,
+   "utilization": {
+    "abs_max": 7.652511149602859e-05,
+    "abs_p50": 1.8027181223290167e-05,
+    "abs_p90": 3.640429184921246e-05,
+    "mean_signed": -1.2997832935825812e-05,
+    "median_signed": -1.6008855416860257e-05,
+    "n": 44
+   },
+   "width_mm": {
+    "abs_max": 0.04591506689757807,
+    "abs_p50": 0.010816308734007407,
+    "abs_p90": 0.02184257510953103,
+    "mean_signed": -0.007798699761504612,
+    "median_signed": -0.009605313250119707,
+    "n": 44
+   }
+  }
+ },
+ "n_holdout_runs": 38,
+ "n_pairs": 44,
+ "note": "44 paired designs across 38 archived directional_throat_v4 runs; only that family has a registered closed-surface provider so no near-edge/oversize pair was available. Resolved-brief soft_penalty was absent in those runs; cost error is reported under the declared research baseline {weight:1.0, tolerance:0.05}. Actual scan+sampling CPU time 650.7 s exceeded the 60 s/shortlist research budget; per-pair median 2.24 s.",
+ "overall": {
+  "boundary": {
+   "classification_mismatch": 0,
+   "n_classified": 44,
+   "near_edge_or_above": 0,
+   "proxy_classes": {
+    "inside": 44
+   },
+   "solved_classes": {
+    "inside": 44
+   }
+  },
+  "cost": {
+   "abs_max": 0.0,
+   "abs_p50": 0.0,
+   "abs_p90": 0.0,
+   "mean_signed": 0.0,
+   "median_signed": 0.0,
+   "n": 44
+  },
+  "depth_mm": {
+   "abs_max": 2.8959097878082787,
+   "abs_p50": 2.877338132971005,
+   "abs_p90": 2.8938365924059752,
+   "mean_signed": -2.8766806585129503,
+   "median_signed": -2.877338132971005,
+   "n": 44
+  },
+  "height_mm": {
+   "abs_max": 0.09893038381159158,
+   "abs_p50": 0.017234453796106664,
+   "abs_p90": 0.06798930634399199,
+   "mean_signed": 0.024903193395222057,
+   "median_signed": 0.016546755530782775,
+   "n": 44
+  },
+  "n": 44,
+  "utilization": {
+   "abs_max": 7.652511149602859e-05,
+   "abs_p50": 1.8027181223290167e-05,
+   "abs_p90": 3.640429184921246e-05,
+   "mean_signed": -1.2997832935825812e-05,
+   "median_signed": -1.6008855416860257e-05,
+   "n": 44
+  },
+  "width_mm": {
+   "abs_max": 0.04591506689757807,
+   "abs_p50": 0.010816308734007407,
+   "abs_p90": 0.02184257510953103,
+   "mean_signed": -0.007798699761504612,
+   "median_signed": -0.009605313250119707,
+   "n": 44
+  }
+ },
+ "runs_scanned": 1900,
+ "sampled_descriptor_seconds": {
+  "max": 4.00028750000638,
+  "median": 2.2418736000108765,
+  "n": 44,
+  "total": 106.79188990002149
+ },
+ "schema": "metric-size5-c2-audit-v1",
+ "soft_sources": {
+  "research_baseline": 44
+ },
+ "unsupported_count": 10206,
+ "unsupported_reason_counts": {
+  "no registered closed-surface provider": 10206
+ }
+}
