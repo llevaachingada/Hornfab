@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-15 23:15 ET (Engineering) — explicit-geometry seam landed; E1 parity exact; solve queued behind live GPU job
+
+- **Seam:** identity-bound explicit point-grid geometry through `build_installed` /
+  `installed_session` (digest recomputed in-builder, `row_span` + `declared_span` bound in the
+  physical manifest; explicit span governs quadrants; absent ⇒ historical bytes). 220 focused
+  tests green across speaker_solve/fitness/session/refinement suites.
+- **Parity (CPU builds):** neutral explicit case `40a696512195__10in_28L__N_spacing220_p80`
+  identity `a316b71e…`, offset dy −101.918510 vs quarter case −101.918520; gates 12.568 /
+  42.442 / 40.510 mm vs quarter 12.584 / 42.448 / 40.652 — neutral equivalence holds, no neutral
+  solve spent. E1_D80 built case identity `4debae98…`, gates 12.696 / 56.357 / 40.578 mm
+  (Claude array checks 12.5 / 56.6 / 40.7). Throat axis taken from the grid ring (mesher centroid
+  biases +0.38 mm on half meshes).
+- **GPU:** E1 solve attempted 23:14 — refused, live search pid 15148 (`woofer_live48`, budget 32)
+  holds the GPU. Solve queued behind `gate.py wait-lock` (background); case stays `built`,
+  identity unchanged, no duplicate launched.
+
 ## 2026-12-15 22:52 ET (Installed GUI lane) — installed-speaker workspace landed; live dispatch stays gated
 
 - **Slices A–F + parent wiring (handoff `INSTALLED_SPEAKER_GUI_IMPLEMENTATION_2026-12-15.md`):**

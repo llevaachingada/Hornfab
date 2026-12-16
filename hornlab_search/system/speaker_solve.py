@@ -691,6 +691,201 @@ def _build_horn_quarter(design: "Design", cfg: "Config", out_dir: Path, epw: flo
     return build_mesh(design, spec, cfg, Path(out_dir) / "quarter", mode="screen")
 
 
+# ------------------------------------------------------------------ explicit geometry
+#
+# Some research geometries are stored as point-grid ARRAYS (the E1_D80 half-span surface), not as
+# a design recipe.  Rebuilding such a case through the recipe route would silently regenerate the
+# recipe's NEUTRAL surface, so the installed builder takes the arrays themselves and binds their
+# canonical content digest into the physical identity (``speaker_fitness``).  Units are
+# MILLIMETRES -- the ``inner_points``/``outer_points`` convention ``mesh/grid_build._resolve_grid``
+# uses (the mesher scales them with ``scale_to_metres=True``).
+
+#: Keys an explicit-geometry mapping must carry.  ``sha256`` is the caller's claim, never trusted.
+EXPLICIT_GEOMETRY_KEYS = ("inner_points", "meta", "wall_thickness_mm", "sha256")
+
+
+def explicit_geometry_digest(inner_points) -> str:
+    """Canonical content digest of an explicit inner grid.
+
+    SHA-256 of the little-endian float64 bytes of the C-ordered array, so the same numeric grid
+    hashes the same whether it arrived as nested lists, a float32 copy or a Fortran-ordered array.
+    This is the ONE definition: the builder, the physical identity and any evidence record use it.
+    """
+    try:
+        arr = np.ascontiguousarray(np.asarray(inner_points, dtype="<f8"))
+    except (TypeError, ValueError) as exc:
+        raise DesignResolutionError(
+            f"explicit geometry inner_points is not a numeric array: {exc}") from None
+    if arr.ndim != 3 or arr.shape[2] != 3 or min(arr.shape[0], arr.shape[1]) < 2:
+        raise DesignResolutionError(
+            "explicit geometry inner_points must be (n_phi, n_s + 1, 3) in millimetres, "
+            f"got {arr.shape}")
+    if not np.all(np.isfinite(arr)):
+        raise DesignResolutionError("explicit geometry inner_points contains non-finite values")
+    return hashlib.sha256(arr.tobytes()).hexdigest()
+
+
+def normalise_explicit_geometry(explicit: Mapping, *, declared_span: str | None = None) -> dict:
+    """Validate an explicit-geometry mapping; return its canonical form with the digest re-derived.
+
+    The supplied ``sha256`` is a **claim**: it must equal :func:`explicit_geometry_digest` of the
+    supplied ``inner_points`` or this refuses before any mesher call.  ``meta`` is the point-grid
+    meta (``rows_grid_points`` shape: ``row_span``/``half_model``/``source_auto_angle_deg``...) and
+    must agree with the arrays, which are the signed-y half (x >= 0, quadrants ``"14"``) or the
+    quarter.  Idempotent: a normalised mapping normalises to itself.
+
+    ``declared_span`` is the **recipe's** own declaration (:func:`declared_row_span`, ``None`` when
+    the caller has no config).  It is carried in the canonical form (and therefore in the identity
+    binding) as ``declared_span`` so a case built under one declaration cannot be served for the
+    other; it never overrides the arrays' span, which alone decides the quadrants.
+    """
+    if not isinstance(explicit, Mapping):
+        raise DesignResolutionError(
+            f"explicit_geometry must be a mapping, got {type(explicit).__name__}")
+    missing = [key for key in EXPLICIT_GEOMETRY_KEYS if key not in explicit]
+    if missing:
+        raise DesignResolutionError(
+            f"explicit_geometry is missing {missing}; it needs inner_points (n_phi, n_s + 1, 3 "
+            "millimetres), meta (the point-grid meta), wall_thickness_mm and sha256")
+    digest = explicit_geometry_digest(explicit["inner_points"])
+    inner = np.ascontiguousarray(np.asarray(explicit["inner_points"], dtype="<f8"))
+    claimed = str(explicit["sha256"] or "").strip().lower()
+    if claimed != digest:
+        raise DesignResolutionError(
+            f"explicit geometry sha256 {claimed or '<empty>'} is not the sha256 of the supplied "
+            f"inner_points ({digest}); the arrays and the declared hash disagree, refusing before "
+            "any mesher call")
+    meta = explicit["meta"]
+    if not isinstance(meta, Mapping):
+        raise DesignResolutionError(
+            f"explicit geometry meta must be a mapping, got {type(meta).__name__}")
+    meta = dict(meta)
+    span = str(meta.get("row_span") or meta.get("span") or "quarter").strip().lower()
+    if span not in ROW_SPANS:
+        raise DesignResolutionError(
+            f"explicit geometry declares row span {span!r}; the installed builder serves "
+            f"{list(ROW_SPANS)} only")
+    half_model = bool(meta.get("half_model", span == "half"))
+    if half_model != (span == "half"):
+        raise DesignResolutionError(
+            f"explicit geometry meta is inconsistent: row span {span!r} but half_model="
+            f"{half_model}")
+    meta["row_span"] = span
+    meta.setdefault("half_model", half_model)
+    if declared_span is None:
+        declared_span = explicit.get("declared_span")
+    if declared_span is not None:
+        declared_span = str(declared_span).strip().lower()
+        if declared_span not in ROW_SPANS:
+            raise DesignResolutionError(
+                f"the recipe's declared row span {declared_span!r} is not one of "
+                f"{list(ROW_SPANS)}")
+    try:
+        wall = float(explicit["wall_thickness_mm"])
+    except (TypeError, ValueError):
+        raise DesignResolutionError(
+            "explicit geometry wall_thickness_mm must be a number, got "
+            f"{explicit['wall_thickness_mm']!r}") from None
+    if not (math.isfinite(wall) and wall > 0.0):
+        raise DesignResolutionError(
+            f"explicit geometry wall_thickness_mm must be positive, got {wall!r}")
+    outer = explicit.get("outer_points")
+    if outer is not None:
+        try:
+            outer = np.ascontiguousarray(np.asarray(outer, dtype="<f8"))
+        except (TypeError, ValueError) as exc:
+            raise DesignResolutionError(
+                f"explicit geometry outer_points is not a numeric array: {exc}") from None
+        if outer.shape != inner.shape:
+            raise DesignResolutionError(
+                f"explicit geometry outer_points {outer.shape} must match inner_points "
+                f"{inner.shape}")
+        if not np.all(np.isfinite(outer)):
+            raise DesignResolutionError(
+                "explicit geometry outer_points contains non-finite values")
+    kind = str(explicit.get("kind") or "point_grid").strip()
+    if not kind:
+        raise DesignResolutionError("explicit geometry kind must be a non-empty string")
+    return {"inner_points": inner, "outer_points": outer, "meta": meta,
+            "wall_thickness_mm": wall, "sha256": digest, "kind": kind,
+            "shape": [int(v) for v in inner.shape], "span": span,
+            "declared_span": declared_span,
+            "outer_points_sha256": (None if outer is None
+                                    else hashlib.sha256(outer.tobytes()).hexdigest())}
+
+
+def explicit_geometry_binding(explicit: Mapping) -> dict:
+    """The hash-only binding of a NORMALISED explicit geometry (case record + physical identity).
+
+    No arrays: the content digest, the caller's kind label, the grid shape, the **surface** span
+    the arrays are and -- when the recipe that named them declared one -- that declaration.  The
+    surface span decides the quadrants; the declared span is what keeps a case built under a
+    quarter recipe from being served for a half-declared request (and the reverse), because both
+    are part of the byte-verified binding.  ``outer_points_sha256`` appears only when an outer
+    shell was supplied.
+    """
+    binding = {"sha256": str(explicit["sha256"]), "kind": str(explicit["kind"]),
+               "shape": [int(v) for v in explicit["shape"]], "row_span": str(explicit["span"])}
+    if explicit.get("declared_span") is not None:
+        binding["declared_span"] = str(explicit["declared_span"])
+    if explicit.get("outer_points_sha256"):
+        binding["outer_points_sha256"] = str(explicit["outer_points_sha256"])
+    return binding
+
+
+def _build_horn_explicit(explicit: Mapping, cfg: "Config", out_dir: Path, epw: float,
+                         f_max_hz: float):
+    """Mesh supplied point-grid arrays exactly as a declared recipe would be (no recipe rebuild).
+
+    ``grid_build.build_grid_mesh`` owns the mesher call and its guards.  The quadrants come from
+    the **arrays'** declared span (``"14"`` half, ``"1"`` quarter), never from the recipe: a stored
+    surface may be a different span than the recipe that names it (the X04 E1_D80 half under its
+    quarter-declared config).  The pairing is still never guessed -- ``grid_build`` itself refuses
+    a grid meshed with the wrong quadrants, and the identity binding records the recipe's
+    ``declared_span`` beside the arrays' ``row_span``.
+    """
+    from ..config import mesh_spec
+    from ..mesh import build as mesh_build
+    from ..mesh import grid_build
+
+    span = str(explicit["span"])
+    quadrants = HALF_QUADRANTS if span == "half" else "1"
+    spec = replace(mesh_spec("screen", cfg), epw=float(epw), f_max_hz=float(f_max_hz),
+                   quadrants=quadrants)
+    geometry = {"inner_points": explicit["inner_points"], "meta": dict(explicit["meta"]),
+                "wall_thickness_mm": float(explicit["wall_thickness_mm"])}
+    if explicit.get("outer_points") is not None:
+        geometry["outer_points"] = explicit["outer_points"]
+    target = Path(out_dir) / "quarter"
+    target.mkdir(parents=True, exist_ok=True)
+    return grid_build.build_grid_mesh(geometry, spec, target / "mesh.msh", cfg,
+                                      mode="screen", mounting=mesh_build.mounting_of(cfg))
+
+
+def _reduced_horn(design: "Design", cfg: "Config", out_dir: Path, epw: float, f_max_hz: float,
+                  *, explicit: Mapping | None = None):
+    """The reduced horn mesh this build asks for and the row span it is: ``(span, result)``.
+
+    ``explicit`` is a NORMALISED explicit geometry (arrays supplied by the caller); absent, the
+    recipe mesher route is taken exactly as before.  Both return the mesh result (``.path``).
+    """
+    if explicit is not None:
+        return str(explicit["span"]), _build_horn_explicit(explicit, cfg, Path(out_dir), epw,
+                                                           f_max_hz)
+    return declared_row_span(cfg), _build_horn_quarter(design, cfg, Path(out_dir), epw, f_max_hz)
+
+
+def _expand_horn_full(points, tris, tags, span: str):
+    """The closed full horn from one reduced surface.
+
+    A declared signed-y half is already the full vertical extent: mirror in ``x`` only.  A quarter
+    is mirrored on both axes, the historical route.
+    """
+    if span == "half":
+        return mirror_axis(points, tris, tags, axis=0)
+    return mirror_quarter(points, tris, tags)
+
+
 def _check_reference_bounds(points, reference_mesh: str | Path) -> float:
     """The rebuilt horn must not be a macroscopically different horn (2 mm, as today)."""
     stored = read_mesh(Path(reference_mesh))[0]
@@ -753,22 +948,23 @@ def cabinet_mesh(box: str, *, library: str | Path | None = None, epw: float | No
 
 
 def _horn_full_from_design(design: "Design", cfg: "Config", out_dir: Path, epw: float,
-                           f_max_hz: float, reference_mesh: str | Path | None = None) -> Path:
-    """The closed full horn from the rebuilt fundamental domain.
+                           f_max_hz: float, reference_mesh: str | Path | None = None,
+                           explicit_geometry: Mapping | None = None) -> Path:
+    """The closed full horn from the rebuilt (or supplied) fundamental domain.
 
     A quarter domain (the historical route) is mirrored in x AND y (:func:`mirror_quarter`); a
-    generator-declared signed-y half is already the full vertical extent and is mirrored in x
-    only (:func:`mirror_axis`, axis 0).
+    declared signed-y half is already the full vertical extent and is mirrored in x only
+    (:func:`_expand_horn_full`).  ``explicit_geometry`` supplies the reduced surface's arrays
+    instead of rebuilding them from the recipe; the expansion is the same branch.
     """
-    span = declared_row_span(cfg)
-    built = _build_horn_quarter(design, cfg, out_dir, epw, f_max_hz)
+    explicit = (None if explicit_geometry is None
+                else normalise_explicit_geometry(explicit_geometry))
+    span, built = _reduced_horn(design, cfg, out_dir, epw, f_max_hz, explicit=explicit)
     points, tris, tags = read_mesh(Path(built.path))
     if reference_mesh is not None:
         _check_reference_bounds(points, reference_mesh)
     path = Path(out_dir) / "horn_full.msh"
-    full = (mirror_axis(points, tris, tags, axis=0) if span == "half"
-            else mirror_quarter(points, tris, tags))
-    write_mesh(path, *full)
+    write_mesh(path, *_expand_horn_full(points, tris, tags, span))
     return path
 
 
@@ -848,7 +1044,7 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
                     cabinet_path: str | Path | None = None, library: str | Path | None = None,
                     reference_mesh: str | Path | None = None, expected_hash: str | None = None,
                     label: str | None = None, pose=None,
-                    pose_offset_mm=None) -> BuiltCase:
+                    pose_offset_mm=None, explicit_geometry: Mapping | None = None) -> BuiltCase:
     """Build any design's installed model (half by default) into ``out_dir``.
 
     The caller supplies a ``Design`` and its resolved ``Config`` (S3 has both in memory).  The
@@ -860,6 +1056,25 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
     (:func:`declared_row_span`): a quarter (``quadrants="1"``, mirrored in x and y, the historical
     route) or a signed-y half (``quadrants="14"``, taken directly -- no y mirror).  A declared
     span is never inferred from the geometry.
+
+    Explicit geometry
+    -----------------
+    ``explicit_geometry`` builds the horn from stored point-grid arrays instead of from the
+    design recipe (a recipe rebuild would silently regenerate the recipe's neutral surface).  The
+    mapping is ``{"inner_points": (n_phi, n_s + 1, 3) float MILLIMETRES, "meta": the point-grid
+    meta (``rows_grid_points`` shape), "wall_thickness_mm": float, "sha256": 64-hex,
+    "kind": label}`` with optional ``"outer_points"`` (same shape/units, replaces the derived
+    shell).  The caller's ``sha256`` is only a claim: it is compared with
+    :func:`explicit_geometry_digest` (SHA-256 of the C-ordered little-endian float64
+    ``inner_points`` bytes) and a mismatch refuses before any mesher call.
+
+    The **arrays'** declared span governs the quadrants and the symmetry expansion; the recipe's
+    own declaration is recorded beside it as ``declared_span`` (a stored surface may legitimately
+    be the half of a quarter-declared recipe).  A half array is taken directly (x >= 0, no y
+    mirror) and expanded in x only on the full path; a quarter array is mirrored in both axes.
+    The digest/kind/shape/``row_span``/``declared_span`` are recorded as ``case.json``'s
+    ``explicit_geometry``.  Absent => the historical build and its case record are byte-identical
+    (no new keys).
 
     Placement
     ---------
@@ -882,6 +1097,9 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
     """
     if box not in BOXES:
         raise ValueError(f"box must be one of {sorted(BOXES)}, got {box!r}")
+    explicit = (None if explicit_geometry is None
+                else normalise_explicit_geometry(
+                    explicit_geometry, declared_span=declared_row_span(cfg)))
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     computed_hash = design.hash()
@@ -906,7 +1124,8 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
         verified_pose = pose.to_dict() if hasattr(pose, "to_dict") else dict(pose)
         offset = pose_offset_from_assembly(
             verified_pose,
-            _pose_points(design, cfg, out, epw, f_max_hz, reference_mesh=reference_mesh), box)
+            _pose_points(design, cfg, out, epw, f_max_hz, reference_mesh=reference_mesh,
+                         explicit_geometry=explicit), box)
         pose_source = "verified_pose"
     elif pose_offset_mm is not None:
         offset = normalise_pose_offset(pose_offset_mm)
@@ -921,8 +1140,7 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
     offset_m = tuple(value / 1e3 for value in offset)
 
     if half:
-        span = declared_row_span(cfg)
-        built = _build_horn_quarter(design, cfg, out, epw, f_max_hz)
+        span, built = _reduced_horn(design, cfg, out, epw, f_max_hz, explicit=explicit)
         qp, qt, qg = read_mesh(Path(built.path))
         if reference_mesh is not None:
             _check_reference_bounds(qp, reference_mesh)
@@ -946,10 +1164,12 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
         info["cabinet_audit"] = cabinet_audit
         quadrants, symmetry, is_half = HALF_QUADRANTS, HALF_SYMMETRY_PLANE, True
     else:
-        horn = _horn_full_from_design(design, cfg, out, epw, f_max_hz, reference_mesh=reference_mesh)
+        horn = _horn_full_from_design(design, cfg, out, epw, f_max_hz,
+                                      reference_mesh=reference_mesh,
+                                      explicit_geometry=explicit)
         horn_points = read_mesh(horn)[0]
-        span_meta = (_signed_span_metadata(horn_points)
-                     if declared_row_span(cfg) == "half" else {})
+        span = explicit["span"] if explicit is not None else declared_row_span(cfg)
+        span_meta = (_signed_span_metadata(horn_points) if span == "half" else {})
         nominal = nominal_translation_m(horn_points, box)
         shift = [nominal[i] + offset_m[i] for i in range(3)]
         info = merge(horn, cabinet, shift, out / "mesh.msh")
@@ -973,6 +1193,10 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
         # A declared half span reports its signed-y extrema and ACTUAL span; the centred
         # envelope label (`mesh.bbox_m`, 2 * max|y|) keeps its existing meaning.
         record.update(span_meta)
+    if explicit is not None:
+        # The arrays, not the recipe, defined this surface: record the recomputed content digest
+        # (the caller's claim was verified above) and the declared kind/shape.  Absent => no key.
+        record["explicit_geometry"] = explicit_geometry_binding(explicit)
     if verified_pose is not None:
         record["pose"] = verified_pose
         record["pose_geometry_id"] = verified_pose.get("geometry_id")
@@ -992,18 +1216,21 @@ def build_installed(design: "Design", cfg: "Config", box: str, out_dir: str | Pa
 
 
 def _pose_points(design: "Design", cfg: "Config", out: Path, epw: float, f_max_hz: float,
-                 *, reference_mesh: str | Path | None):
+                 *, reference_mesh: str | Path | None, explicit_geometry: Mapping | None = None):
     """The rebuilt **full** horn points in metres, for the assembly-frame conversion.
 
     A verified pose was resolved against a full horn, so the conversion must use that same surface
     even when the build itself is the half model.  The full surface comes from
     :func:`_horn_full_from_design`, so it follows the same declared-span branch as the build: a
-    quarter design is mirrored on both axes, a declared signed-y half on ``x`` only.  The probe
+    quarter design is mirrored on both axes, a declared signed-y half on ``x`` only -- and an
+    explicit geometry is expanded from the supplied arrays, never from the recipe.  The probe
     directory is discarded; only its points are used.
     """
     probe = Path(tempfile.mkdtemp(prefix="pose_probe_", dir=str(out.parent)))
     try:
-        horn = _horn_full_from_design(design, cfg, probe, epw, f_max_hz, reference_mesh=reference_mesh)
+        horn = _horn_full_from_design(design, cfg, probe, epw, f_max_hz,
+                                      reference_mesh=reference_mesh,
+                                      explicit_geometry=explicit_geometry)
         return read_mesh(horn)[0]
     finally:
         shutil.rmtree(probe, ignore_errors=True)

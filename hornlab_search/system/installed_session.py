@@ -115,9 +115,13 @@ class InstalledSelection:
     run_name: str
     clearance: Mapping[str, Any] | None = None
     driver_frame_checked: bool = False
+    #: The horn's stored point-grid arrays (inner_points/metadata/sha256...), when this assembly is
+    #: built from explicit geometry rather than from the design recipe.  Kept off ``to_dict`` as
+    #: arrays: the record carries the hash-only binding instead.
+    explicit_geometry: Mapping[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             "kind": SESSION_SCHEMA, "design_hash": self.design_hash, "box": self.box,
             "model": self.model, "pose_offset_mm": list(self.pose_offset_mm),
             "pose_source": self.pose_source, "geometry_id": self.geometry_id,
@@ -129,6 +133,13 @@ class InstalledSelection:
             "horn_mesh_sha256": self.horn_mesh_sha256, "cabinet_sha256": self.cabinet_sha256,
             "design_source": self.design_source, "run_name": self.run_name,
         }
+        if self.explicit_geometry is not None:
+            from . import speaker_solve as ss
+
+            binding = ss.explicit_geometry_binding(
+                ss.normalise_explicit_geometry(self.explicit_geometry))
+            payload["explicit_geometry"] = binding
+        return payload
 
 
 #: The distance-search ceiling used by ``assembly_pose.resolve_pose(cutoff_m=...)``.  It matters:
@@ -184,7 +195,8 @@ def select_assembly(source, *, box: str, model: str = "full", pose_request: Mapp
                     pose_offset_mm=None, horn_mesh: str | Path | None = None, ranges=None,
                     runs_root: str | Path | None = None,
                     allow_nested: bool = True,
-                    driver_frame: Mapping[str, Any] | None = None) -> InstalledSelection:
+                    driver_frame: Mapping[str, Any] | None = None,
+                    explicit_geometry: Mapping[str, Any] | None = None) -> InstalledSelection:
     """Resolve one exact assembly to a pose this module can hand to the solver.
 
     ``source`` is any form :func:`speaker_solve.resolve_case` accepts.  Two ways to move the
@@ -202,6 +214,15 @@ def select_assembly(source, *, box: str, model: str = "full", pose_request: Mapp
     ``driver_frame`` (or ``pose_request["driver_frame"]``) adds the verified woofer frame solid
     to the clearance test and marks ``driver_frame_checked``.  Refusals, each with its own code,
     are raised before any mesh or solver work.
+
+    ``explicit_geometry`` names the horn's stored point-grid arrays instead of the design recipe
+    (the mapping ``build_installed`` takes).  It is validated here (content digest recomputed,
+    arrays' span declared) and carried on the selection; the physical identity then binds that
+    digest, the arrays' ``row_span`` and the recipe's ``declared_span``.  The arrays' span -- not
+    the recipe declaration -- decides the quadrants and symmetry.  A pose for such an assembly
+    must be resolved against **that** surface, so ``horn_mesh`` (the exported full surface of the
+    same arrays) is required whenever a pose is requested: the design's stored neutral mesh is
+    not the same horn.
     """
     from . import assembly_pose as AP
     from . import speaker_solve as ss
@@ -209,6 +230,13 @@ def select_assembly(source, *, box: str, model: str = "full", pose_request: Mapp
     if model not in ("half", "full"):
         raise SessionRefusal(REFUSED_ASYMMETRY, f"model {model!r} is not 'half' or 'full'",
                              "use 'full' for a lateral placement and 'half' otherwise")
+    explicit = None
+    if explicit_geometry is not None:
+        try:
+            explicit = ss.normalise_explicit_geometry(explicit_geometry)
+        except ss.DesignResolutionError as exc:
+            raise SessionRefusal(REFUSED_DESIGN, f"explicit geometry refused: {exc}",
+                                 "pass the stored arrays with their matching sha256 and meta") from None
     try:
         resolved = ss.resolve_case(source, box, runs_root=runs_root, allow_nested=allow_nested)
     except ss.DesignResolutionError as exc:
@@ -218,6 +246,14 @@ def select_assembly(source, *, box: str, model: str = "full", pose_request: Mapp
         raise SessionRefusal(REFUSED_CABINET,
                              f"the stored case is a {resolved.box} case, not {box}",
                              f"re-select with --box {resolved.box}")
+    if explicit is not None:
+        # Bind the RECIPE's declaration beside the arrays' own span (which decides the mesh).
+        try:
+            explicit = ss.normalise_explicit_geometry(
+                explicit, declared_span=ss.declared_row_span(resolved.cfg))
+        except ss.DesignResolutionError as exc:
+            raise SessionRefusal(REFUSED_DESIGN, f"explicit geometry refused: {exc}",
+                                 "check the config's generator row span") from None
 
     if pose_request and pose_offset_mm is not None:
         raise SessionRefusal(REFUSED_POSE_POLICY,
@@ -230,8 +266,14 @@ def select_assembly(source, *, box: str, model: str = "full", pose_request: Mapp
             pose=None, geometry_id=None, placement_policy_id=None, placement_policy_digest=None,
             clearance_status=None, support=None, horn_mesh_sha256=None, cabinet_sha256=None,
             design_source=f"runs/{resolved.run_name}/designs/{resolved.design_hash}",
-            run_name=resolved.run_name)
+            run_name=resolved.run_name, explicit_geometry=explicit)
 
+    if explicit is not None and horn_mesh is None:
+        raise SessionRefusal(
+            REFUSED_SOURCE_DATA,
+            "an explicit geometry must resolve its pose against that exact surface; the design's "
+            "stored mesh is the neutral recipe surface, not these arrays",
+            "pass horn_mesh with the full surface exported from the explicit arrays")
     pose_path = Path(horn_mesh) if horn_mesh is not None else resolved.stored_mesh
     if not pose_path.is_file():
         raise SessionRefusal(REFUSED_SOURCE_DATA,
@@ -297,7 +339,8 @@ def select_assembly(source, *, box: str, model: str = "full", pose_request: Mapp
         design_source=f"runs/{resolved.run_name}/designs/{resolved.design_hash}",
         run_name=resolved.run_name,
         clearance=clearance_reading(record),
-        driver_frame_checked=bool(request.get("driver_frame")))
+        driver_frame_checked=bool(request.get("driver_frame")),
+        explicit_geometry=explicit)
 
 
 # --------------------------------------------------------------------------- run
@@ -362,6 +405,10 @@ def run_installed_session(selection: InstalledSelection, *, out_dir: str | Path,
     is not required and nothing is rewritten on a hit.  A directory that already holds artifacts
     that do not verify for this exact request is refused, never overwritten.  A miss that would
     dispatch a GPU solve requires a non-empty ``authorized_by``.
+
+    A selection carrying ``explicit_geometry`` builds the horn from those arrays and binds their
+    content digest into the physical inputs, so the explicit case and the neutral recipe case of
+    the same design never share a directory or an identity; a selection without it is unchanged.
     """
     from ..search import speaker_fitness as sf
     from . import speaker_solve as ss
@@ -408,11 +455,13 @@ def run_installed_session(selection: InstalledSelection, *, out_dir: str | Path,
     except ss.DesignResolutionError as exc:
         raise SessionRefusal(REFUSED_POSE_POLICY, f"pose offset rejected: {exc}") from None
     placement = dict(selection.pose) if selection.pose is not None else None
+    explicit = selection.explicit_geometry
     try:
         physical_inputs = sf.resolved_physical_inputs(
             resolved.design, resolved.cfg, box=selection.box, model=selection.model,
             design_hash=selection.design_hash, pose_offset_mm=offset, grid=grid,
-            horn_epw=horn_epw, f_max_hz=f_max_hz, placement=placement)
+            horn_epw=horn_epw, f_max_hz=f_max_hz, placement=placement,
+            explicit_geometry=explicit)
         physical_identity = sf.physical_identity_digest(physical_inputs)
     except Exception as exc:  # noqa: BLE001 - missing/malformed physical data is a refusal
         raise SessionRefusal(REFUSED_SOURCE_DATA,
@@ -450,6 +499,8 @@ def run_installed_session(selection: InstalledSelection, *, out_dir: str | Path,
     built_here = False
     if not reused and mode == "build":
         build_kwargs: dict[str, Any] = {}
+        if explicit is not None:
+            build_kwargs["explicit_geometry"] = explicit
         if placement is not None:
             build_kwargs["pose"] = placement
         elif offset != (0.0, 0.0, 0.0):
@@ -486,7 +537,8 @@ def run_installed_session(selection: InstalledSelection, *, out_dir: str | Path,
                 physical_inputs=physical_inputs, physical_identity=physical_identity,
                 pose=placement, horn_epw=horn_epw, f_max_hz=f_max_hz,
                 provenance={"leader_run": resolved.run_name},
-                runs_root=_runs_root_for(resolved, runs_root))
+                runs_root=_runs_root_for(resolved, runs_root),
+                explicit_geometry=explicit)
         except Exception as exc:  # noqa: BLE001 - a solver failure is a typed refusal
             raise SessionRefusal(REFUSED_SOLVER, f"installed solve failed: {exc}",
                                  "check the GPU lane, then retry with mode='auto'") from None
@@ -526,6 +578,8 @@ def run_installed_session(selection: InstalledSelection, *, out_dir: str | Path,
         "geometry_id": record.get("pose_geometry_id"),
         "leader_run": record.get("leader_run"),
     }
+    if record.get("explicit_geometry") is not None:
+        result["explicit_geometry"] = record["explicit_geometry"]
     if mode == "build":
         result["status"] = "verified_solver_input"
         result["next"] = "one installed solve is required before any acoustic result exists"

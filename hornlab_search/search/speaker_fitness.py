@@ -627,7 +627,8 @@ def resolved_physical_inputs(design, cfg, *, box: str, model: str,
                              pose_offset_mm=None, grid: str = "search",
                              horn_epw: float | None = None,
                              f_max_hz: float | None = None,
-                             placement: dict | None = None) -> dict:
+                             placement: dict | None = None,
+                             explicit_geometry: dict | None = None) -> dict:
     """Canonical resolved physical inputs for one installed build (no mesh/solve).
 
     Uses the authoritative resolved config/brief helpers (``config.resolved_driver_exit`` and
@@ -642,6 +643,13 @@ def resolved_physical_inputs(design, cfg, *, box: str, model: str,
     ``horn_epw``/``f_max_hz`` bind the mesh policy actually used by the build when it differs
     from the run's ``cfg.mesh.epw`` (the stored campaign cases use horn EPW 8).  ``placement``
     binds a verified pose record; omitted, no placement key is added (historical identity).
+
+    ``explicit_geometry`` binds a build whose horn is the caller's stored point-grid arrays
+    rather than a recipe rebuild: its canonical content digest (recomputed by
+    ``speaker_solve.normalise_explicit_geometry``, never trusted) is the single added field
+    ``geometry["explicit_geometry"]``, which also records the arrays' ``row_span`` and the
+    recipe's ``declared_span`` so a case built under one declaration is never served for the
+    other.  Omitted => the payload is byte-identical to the historical manifest (no new keys).
     """
     from dataclasses import replace
 
@@ -652,6 +660,14 @@ def resolved_physical_inputs(design, cfg, *, box: str, model: str,
         raise PhysicalIdentityError(f"model must be 'half' or 'full', got {model!r}")
     if not isinstance(box, str) or box not in speaker_solve.BOXES:
         raise PhysicalIdentityError(f"unknown cabinet box {box!r}; known {sorted(speaker_solve.BOXES)}")
+    explicit = None
+    if explicit_geometry is not None:
+        try:
+            # The arrays' span governs the mesh; the recipe's declaration is bound beside it.
+            explicit = speaker_solve.normalise_explicit_geometry(
+                explicit_geometry, declared_span=speaker_solve.declared_row_span(cfg))
+        except Exception as exc:  # noqa: BLE001 - any refused explicit geometry is an identity refusal
+            raise PhysicalIdentityError(f"explicit geometry refused: {exc}") from None
     dhash, proxy, family, params_sha = _design_parts(design, design_hash=design_hash)
     try:
         driver_exit = config_mod.resolved_driver_exit(cfg)
@@ -668,6 +684,10 @@ def resolved_physical_inputs(design, cfg, *, box: str, model: str,
         mesh_fmax = float(speaker_solve.F_MAX_HZ if f_max_hz is None else f_max_hz)
         if not (mesh_fmax > 0.0):
             raise ValueError("f_max_hz must be positive")
+        # The explicit binding is the ONLY added field: the spec (and therefore the recipe mesh
+        # cache key) stays byte-identical to the neutral manifest, exactly as the declared-half
+        # recipe route already leaves it.  The build's own quadrants are bound by the arrays'
+        # span and recorded in ``numerical`` / ``geometry.explicit_geometry.row_span``.
         spec = replace(config_mod.mesh_spec("screen", cfg), epw=epw,
                        f_max_hz=mesh_fmax, quadrants="1")
         from ..mesh import build as mesh_build
@@ -720,7 +740,7 @@ def resolved_physical_inputs(design, cfg, *, box: str, model: str,
             pose_payload["horn_mesh_path"] = _portable_pose_path(pose_payload["horn_mesh_path"])
         placement_payload["verified_pose"] = pose_payload
     half = model == "half"
-    return {
+    manifest = {
         "schema": PHYSICAL_IDENTITY_SCHEMA,
         "design": {"hash": dhash, "family": family, "params_sha256": params_sha},
         "driver_exit": driver_exit,
@@ -779,6 +799,12 @@ def resolved_physical_inputs(design, cfg, *, box: str, model: str,
             },
         },
     }
+    if explicit is not None:
+        # Additive binding only: the content digest of the supplied arrays (recomputed above) is
+        # part of the identity, so an explicit build can never share a case with the neutral
+        # recipe build of the same design.  Absent => the historical bytes are unchanged.
+        manifest["geometry"]["explicit_geometry"] = speaker_solve.explicit_geometry_binding(explicit)
+    return manifest
 
 
 def physical_identity_digest(physical_inputs: dict) -> str:
@@ -824,6 +850,27 @@ def _physical_manifest_ok(manifest) -> bool:
             return False
         if not isinstance(geometry.get("mesh_spec"), dict):
             return False
+        if "explicit_geometry" in geometry:
+            # The explicit-geometry binding is hash-only: a missing/malformed digest, kind, shape
+            # or span means the manifest cannot describe the arrays it claims, so it is refused.
+            explicit = geometry["explicit_geometry"]
+            if not isinstance(explicit, dict):
+                return False
+            if not isinstance(explicit.get("sha256"), str) or len(explicit["sha256"]) != 64:
+                return False
+            if not isinstance(explicit.get("kind"), str) or not explicit["kind"].strip():
+                return False
+            shape = explicit.get("shape")
+            if not isinstance(shape, list) or len(shape) != 3 or not all(
+                    isinstance(v, int) and not isinstance(v, bool) and v > 0 for v in shape):
+                return False
+            if explicit.get("row_span") not in ("quarter", "half"):
+                return False
+            if explicit.get("declared_span") not in ("quarter", "half"):
+                return False
+            outer = explicit.get("outer_points_sha256")
+            if outer is not None and (not isinstance(outer, str) or len(outer) != 64):
+                return False
         if not isinstance(placement.get("pose_offset_mm"), list) or len(placement["pose_offset_mm"]) != 3:
             return False
         if not all(isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -875,6 +922,9 @@ def _legacy_reuse_justified(physical_inputs: dict) -> bool:
     return (exit_.get("legacy") is True
             and source.get("cap") == "auto" and source.get("radius_mm") is None
             and geo.get("mounting") is None
+            # An explicit-geometry request is a different surface from the historical case; a
+            # pre-manifest record never proves it, so it is never served for one.
+            and geo.get("explicit_geometry") is None
             and float(geo["mesh_spec"].get("curvature_npts", 0.0) or 0.0) == 0.0
             and float(geo["mesh_spec"].get("source_cap_mm", 0.0) or 0.0) == 0.0
             and physical_inputs["placement"].get("pose_offset_mm") == [0.0, 0.0, 0.0])
@@ -1107,6 +1157,16 @@ def _case_matches_physical(case: dict, physical: dict, model: str, *, legacy: bo
         if case.get(key) is not None and case.get(key) != want:
             return False
         if not legacy and case.get(key) != want:
+            return False
+    expected_explicit = physical["geometry"].get("explicit_geometry")
+    if expected_explicit is not None:
+        # The record's own binding must be exactly the manifest's: a case whose build recorded a
+        # different surface (or an edited digest) is not this request's field.
+        try:
+            if _plain_json(case.get("explicit_geometry"),
+                           where="case.explicit_geometry") != expected_explicit:
+                return False
+        except Exception:  # noqa: BLE001 - any unreadable binding is a refusal
             return False
     stored_pose = _pose_key(case.get("pose_offset_mm"))
     if stored_pose == "malformed" or stored_pose != physical["placement"]["pose_offset_mm"]:
@@ -1666,7 +1726,8 @@ def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_h
                      pose_offset_mm=None, physical_inputs: dict | None = None,
                      physical_identity: str | None = None, pose=None,
                      horn_epw: float | None = None, f_max_hz: float | None = None,
-                     provenance: dict | None = None) -> dict:
+                     provenance: dict | None = None,
+                     explicit_geometry: dict | None = None) -> dict:
     """Build + one installed solve + score, stored atomically; returns the cache record.
 
     ``runs_root`` is the lock root of the search that owns this candidate.  When a canonical
@@ -1676,7 +1737,9 @@ def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_h
     vector is taken from the manifest's resolved grid (search 28-pt by default, full 51-pt for
     reference work).  ``pose`` is a verified pose record converted by ``build_installed``;
     ``provenance`` fields (for example ``leader_run``) are recorded on the case, never hashed
-    into the physical identity.
+    into the physical identity.  ``explicit_geometry`` (optional) supplies the horn's point-grid
+    arrays to ``build_installed`` and, when the manifest is resolved here, the same binding the
+    identity then carries; absent, both paths are unchanged.
     """
     from ..system import speaker_solve, speaker_score
 
@@ -1684,7 +1747,7 @@ def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_h
         physical_inputs = resolved_physical_inputs(
             design, cfg, box=box, model="half" if half else "full",
             design_hash=design_hash, pose_offset_mm=pose_offset_mm,
-            horn_epw=horn_epw, f_max_hz=f_max_hz)
+            horn_epw=horn_epw, f_max_hz=f_max_hz, explicit_geometry=explicit_geometry)
     if physical_inputs is not None and physical_identity is None:
         physical_identity = physical_identity_digest(physical_inputs)
     if physical_inputs is not None and not _physical_manifest_ok(physical_inputs):
@@ -1697,6 +1760,8 @@ def _solve_and_store(design, cfg, *, case_dir: Path, box: str, backend, design_h
         freqs = np.asarray(speaker_solve.installed_frequencies(), dtype=float)
 
     build_kwargs: dict = {"half": bool(half), "label": f"speaker_v1 {design_hash}"}
+    if explicit_geometry is not None:
+        build_kwargs["explicit_geometry"] = explicit_geometry
     if pose is not None:
         build_kwargs["pose"] = pose
     elif pose_offset_mm is not None:

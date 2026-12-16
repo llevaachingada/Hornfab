@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-15 23:15 ET (Engineering) — E1 parity holds; solve waiting on live GPU job
+
+- DONE: explicit-geometry seam + neutral parity (no neutral solve needed); E1 case built
+  (`4debae98…`, gates PASS).
+- WAITING (GPU serial lane): E1_D80 half solve queued behind gate waiter; live holder is another
+  lane's `woofer_live48` search (pid 15148). No take-over, no second solve.
+- OPEN (Claude): falsifier test on E1 fields once solved (≥0.3 L_spk improvement at 882 Hz
+  means lip curl matters); frozen nominal prediction scoring still outstanding.
+
 ## 2026-12-15 22:52 ET (Installed GUI lane) — workspace landed; browser + live-dispatch verification open
 
 - DONE: installed-speaker GUI slices A–F + parent App/jobs wiring committed on

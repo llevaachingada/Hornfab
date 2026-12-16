@@ -2363,3 +2363,158 @@ def test_a_malformed_placement_block_is_a_refusal_not_a_flush_solve(smoke_cfg, t
     assert ev.terms["speaker_status"] == "speaker_placement_unsupported"
     assert "spacing_mm must be positive" in ev.terms["speaker_reason"]
     assert ev.objective == sf.UNSOLVED_VALUE
+
+
+# ------------------------------------------------- explicit geometry (stored point-grid arrays)
+#
+# A build from stored arrays (the E1_D80 surface) is a DIFFERENT physical case from the same
+# design's recipe rebuild, even when the two surfaces look similar.  The arrays' canonical content
+# digest is therefore part of the physical inputs, and it is the ONLY field an explicit manifest
+# adds: the neutral manifest must stay byte-identical.
+
+def _half_cfg(**kw):
+    """A resolved config whose generator declares the signed-y half (the E1 arrays' span)."""
+    cfg = _cfg(**kw)
+    return dataclasses.replace(cfg, raw={**(cfg.raw or {}), "generator": {"span": "half"}})
+
+
+def _explicit_half_grid(shift_mm: float = 0.0):
+    """(n_phi, n_s + 1, 3) MILLIMETRE point grid as a rows generator emits a half model."""
+    phi = np.linspace(-90.0, 90.0, 5)
+    s = np.linspace(0.0, 1.0, 3)
+    inner = np.zeros((phi.size, s.size, 3))
+    for i, p in enumerate(phi):
+        for j, t in enumerate(s):
+            inner[i, j] = (70.0 + 30.0 * t + float(shift_mm),
+                           (20.0 + 40.0 * t) * np.sin(np.radians(p)),
+                           120.0 * t)
+    return inner
+
+
+def _explicit_geometry(shift_mm: float = 0.0):
+    from hornlab_search.system import speaker_solve as ss
+
+    inner = _explicit_half_grid(shift_mm)
+    return {"inner_points": inner,
+            "meta": {"row_span": "half", "span": "half", "half_model": True, "quarter": False,
+                     "symmetry_plane": "yz", "source_auto_angle_deg": 22.5},
+            "wall_thickness_mm": 3.0, "kind": "e1_d80_half",
+            "sha256": ss.explicit_geometry_digest(inner)}
+
+
+def test_explicit_geometry_is_the_only_added_physical_input_and_changes_the_identity():
+    design_hash = "abcdef123456"
+    cfg = _half_cfg()
+    explicit = _explicit_geometry()
+    kwargs = dict(box="12in", model="half", design_hash=design_hash)
+    neutral = sf.resolved_physical_inputs(_design(design_hash), cfg, **kwargs)
+    bound = sf.resolved_physical_inputs(_design(design_hash), cfg, explicit_geometry=explicit,
+                                        **kwargs)
+    # absent => historical payload, no new key anywhere
+    assert "explicit_geometry" not in neutral["geometry"]
+    assert neutral["geometry"]["mesh_spec"]["quadrants"] == "1"
+    # present => ONE added field under geometry, carrying the recomputed digest
+    assert set(bound) == set(neutral)
+    assert set(bound["geometry"]) - set(neutral["geometry"]) == {"explicit_geometry"}
+    assert bound["geometry"]["explicit_geometry"] == {
+        "sha256": explicit["sha256"], "kind": "e1_d80_half", "shape": [5, 3, 3],
+        "row_span": "half", "declared_span": "half"}
+    assert {k: bound["geometry"][k] for k in neutral["geometry"]} == neutral["geometry"]
+    # the same design/box/pose on another surface cannot share the neutral identity
+    assert sf.physical_identity_digest(bound) != sf.physical_identity_digest(neutral)
+    other = sf.resolved_physical_inputs(_design(design_hash), cfg,
+                                        explicit_geometry=_explicit_geometry(shift_mm=1.0),
+                                        **kwargs)
+    assert sf.physical_identity_digest(other) != sf.physical_identity_digest(bound)
+
+
+def test_explicit_geometry_identity_refuses_a_tampered_digest():
+    design_hash = "abcdef123456"
+    cfg = _half_cfg()
+    tampered = dict(_explicit_geometry(), sha256="0" * 64)
+    with pytest.raises(sf.PhysicalIdentityError, match="explicit geometry refused"):
+        sf.resolved_physical_inputs(_design(design_hash), cfg, box="12in", model="half",
+                                    design_hash=design_hash, explicit_geometry=tampered)
+    inconsistent = _explicit_geometry()
+    inconsistent["meta"] = dict(inconsistent["meta"], row_span="quarter")   # half_model still True
+    with pytest.raises(sf.PhysicalIdentityError, match="half_model=True"):
+        sf.resolved_physical_inputs(_design(design_hash), cfg, box="12in", model="half",
+                                    design_hash=design_hash,
+                                    explicit_geometry=inconsistent)
+
+
+def test_the_recipe_declaration_is_bound_beside_the_arrays_span():
+    """The X04 shape: half arrays under a quarter-declared recipe are a distinct, bound case."""
+    design_hash = "abcdef123456"
+    explicit = _explicit_geometry()
+    half_declared = sf.resolved_physical_inputs(_design(design_hash), _half_cfg(), box="12in",
+                                                model="half", design_hash=design_hash,
+                                                explicit_geometry=explicit)
+    quarter_declared = sf.resolved_physical_inputs(_design(design_hash), _cfg(), box="12in",
+                                                   model="half", design_hash=design_hash,
+                                                   explicit_geometry=explicit)
+    for manifest, declared in ((half_declared, "half"), (quarter_declared, "quarter")):
+        binding = manifest["geometry"]["explicit_geometry"]
+        assert binding["row_span"] == "half"            # the ARRAYS govern the mesh
+        assert binding["declared_span"] == declared     # the recipe is recorded, not obeyed
+        assert binding["sha256"] == explicit["sha256"]
+    # Two declarations, two identities: a case built under one is never served for the other.
+    assert sf.physical_identity_digest(half_declared) != sf.physical_identity_digest(
+        quarter_declared)
+    only = {k for k in half_declared["geometry"]["explicit_geometry"]
+            if half_declared["geometry"]["explicit_geometry"][k]
+            != quarter_declared["geometry"]["explicit_geometry"][k]}
+    assert only == {"declared_span"}
+
+
+def test_fields_case_record_accepts_an_explicit_case_and_refuses_a_tampered_binding(tmp_path):
+    design_hash = "abcdef123456"
+    cfg = _half_cfg()
+    explicit = _explicit_geometry()
+    manifest = sf.resolved_physical_inputs(_design(design_hash), cfg, box="12in", model="half",
+                                           design_hash=design_hash,
+                                           explicit_geometry=explicit)
+    identity = sf.physical_identity_digest(manifest)
+    case_dir = tmp_path / "case"
+    _coherent_case(case_dir, design_hash, manifest=manifest, identity=identity)
+    case_path = case_dir / "case.json"
+    record = json.loads(case_path.read_text(encoding="utf-8"))
+    assert record["quadrants"] == "14" and record["symmetry_plane"] == "yz"
+    # the builder records the same hash-only binding in case.json (build_installed does this)
+    record["explicit_geometry"] = manifest["geometry"]["explicit_geometry"]
+    case_path.write_text(json.dumps(record, default=str), encoding="utf-8")
+    verified = sf.fields_case_record(case_dir, design_hash, "12in", "half",
+                                     expected_physical=manifest,
+                                     expected_physical_identity=identity)
+    assert verified is not None
+    assert verified["physical_inputs"]["geometry"]["explicit_geometry"]["sha256"] == \
+        explicit["sha256"]
+
+    # a different explicit surface on the same design/box/pose is a different case
+    other = sf.resolved_physical_inputs(_design(design_hash), cfg, box="12in", model="half",
+                                        design_hash=design_hash,
+                                        explicit_geometry=_explicit_geometry(shift_mm=1.0))
+    assert sf.fields_case_record(case_dir, design_hash, "12in", "half",
+                                 expected_physical=other,
+                                 expected_physical_identity=sf.physical_identity_digest(other)) is None
+    # the neutral recipe case is not this case either
+    neutral = sf.resolved_physical_inputs(_design(design_hash), cfg, box="12in", model="half",
+                                          design_hash=design_hash)
+    assert sf.fields_case_record(case_dir, design_hash, "12in", "half",
+                                 expected_physical=neutral,
+                                 expected_physical_identity=sf.physical_identity_digest(
+                                     neutral)) is None
+    # the same arrays requested under a DIFFERENT recipe declaration are a different case too
+    quarter_declared = sf.resolved_physical_inputs(
+        _design(design_hash), _cfg(), box="12in", model="half", design_hash=design_hash,
+        explicit_geometry=explicit)
+    assert quarter_declared["geometry"]["explicit_geometry"]["declared_span"] == "quarter"
+    assert sf.fields_case_record(
+        case_dir, design_hash, "12in", "half", expected_physical=quarter_declared,
+        expected_physical_identity=sf.physical_identity_digest(quarter_declared)) is None
+    # an edited case-side binding is a tamper, not a hit
+    record["explicit_geometry"] = dict(record["explicit_geometry"], sha256="f" * 64)
+    case_path.write_text(json.dumps(record, default=str), encoding="utf-8")
+    assert sf.fields_case_record(case_dir, design_hash, "12in", "half",
+                                 expected_physical=manifest,
+                                 expected_physical_identity=identity) is None

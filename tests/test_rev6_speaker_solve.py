@@ -914,3 +914,224 @@ def test_neutral_quarter_and_half_place_the_horn_identically(monkeypatch, tmp_pa
     # the neutral half's signed metadata agrees with the centred envelope (no hidden reduction)
     assert half.record["span_y_mm"] == pytest.approx(240.0)
     assert half.record["bbox_signed_m"]["y"] == pytest.approx([-0.12, 0.12])
+
+
+# ------------------------------------------------- explicit geometry (stored point-grid arrays)
+#
+# A research geometry stored as point-grid ARRAYS (the E1_D80 half surface) must build the
+# installed case from those arrays: rebuilding from the design recipe would silently regenerate
+# the recipe's neutral surface.  The arrays' canonical content digest is the identity binding.
+# CPU-only: ``grid_build.build_grid_mesh`` is replaced, so nothing here meshes.
+
+from hornlab_search.mesh import grid_build as _grid_build          # noqa: E402
+
+
+def _explicit_half_grid():
+    """A (n_phi, n_s + 1, 3) MILLIMETRE point grid shaped like a rows-generator half model."""
+    phi = np.linspace(-90.0, 90.0, 5)          # x >= 0, signed y (phi -90..+90 deg)
+    s = np.linspace(0.0, 1.0, 3)               # 3 axial rows = 2 cells
+    inner = np.zeros((phi.size, s.size, 3))
+    for i, p in enumerate(phi):
+        for j, t in enumerate(s):
+            inner[i, j] = (70.0 + 30.0 * t,
+                           (20.0 + 40.0 * t) * np.sin(np.radians(p)),
+                           120.0 * t)
+    return inner
+
+
+def _explicit_meta():
+    """The point-grid meta a rows generator emits for a signed-y half."""
+    return {"row_span": "half", "span": "half", "half_model": True, "quarter": False,
+            "symmetry_plane": "yz", "source_auto_angle_deg": 22.5}
+
+
+def _explicit_geometry(inner=None, *, kind="e1_d80_half", wall=3.0, meta=None, outer=None):
+    grid = _explicit_half_grid() if inner is None else np.asarray(inner, float)
+    geometry = {"inner_points": grid, "meta": dict(_explicit_meta() if meta is None else meta),
+                "wall_thickness_mm": float(wall), "kind": kind,
+                "sha256": ss.explicit_geometry_digest(grid)}
+    if outer is not None:
+        geometry["outer_points"] = np.asarray(outer, float)
+    return geometry
+
+
+def _recipe_mesher_bomb(*_a, **_k):
+    raise AssertionError("the recipe mesher route must not run for an explicit geometry")
+
+
+def _capture_grid_build(monkeypatch, surface):
+    """Replace ``mesh_spec`` + ``grid_build.build_grid_mesh``: record the request, write ``surface``.
+
+    ``build_mesh`` (the recipe route) is replaced by a bomb, so a build that fell back to the
+    recipe mesher fails loudly instead of quietly regenerating a neutral surface.
+    """
+    from hornlab_search import config as config_mod
+    from hornlab_search.types import MeshSpec
+
+    captured: dict = {}
+
+    def fake_spec(mode, cfg):
+        captured["spec_mode_arg"] = mode
+        return MeshSpec(epw=6.0, f_max_hz=4000.0, quadrants="1", max_triangles=10 ** 6)
+
+    def fake_grid(grid, mesh, out_path, cfg, *, mode=None, mounting=None):
+        captured["grid"] = grid
+        captured["spec"] = mesh
+        captured["out_path"] = Path(out_path)
+        captured["mode"] = mode
+        captured["mounting"] = mounting
+        Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+        ss.write_mesh(Path(out_path), *surface)
+        return _NS(path=Path(out_path), n_triangles=len(surface[1]), quadrants=mesh.quadrants)
+
+    monkeypatch.setattr(config_mod, "mesh_spec", fake_spec)
+    monkeypatch.setattr(_grid_build, "build_grid_mesh", fake_grid)
+    monkeypatch.setattr("hornlab_search.mesh.build.build_mesh", _recipe_mesher_bomb)
+    return captured
+
+
+def test_explicit_geometry_builds_from_the_arrays_and_binds_the_recomputed_digest(monkeypatch,
+                                                                                 tmp_path):
+    """The supplied arrays reach ``grid_build`` untouched; the recipe mesher is never called."""
+    explicit = _explicit_geometry()
+    captured = _capture_grid_build(monkeypatch, _signed_half_shell())
+    cabinet = _synthetic_cabinet(tmp_path)
+    built = ss.build_installed(_synthetic_design(), _cfg_with_generator({"span": "half"}),
+                               "12in", tmp_path / "case", half=True, cabinet_path=cabinet,
+                               explicit_geometry=explicit, label="synthetic explicit half")
+
+    assert np.array_equal(captured["grid"]["inner_points"], explicit["inner_points"])
+    assert captured["grid"]["meta"]["row_span"] == "half"
+    assert captured["grid"]["wall_thickness_mm"] == pytest.approx(3.0)
+    assert "outer_points" not in captured["grid"]          # derived by grid_build, not invented
+    assert (captured["spec"].quadrants, captured["spec"].epw, captured["spec"].f_max_hz) == (
+        "14", 6.0, 4000.0)
+    assert captured["mode"] == "screen"
+    assert captured["out_path"] == tmp_path / "case" / "quarter" / "mesh.msh"
+
+    # record binding: the recomputed digest, the caller's kind and the array shape
+    assert built.record["explicit_geometry"] == {
+        "sha256": ss.explicit_geometry_digest(explicit["inner_points"]),
+        "kind": "e1_d80_half", "shape": [5, 3, 3], "row_span": "half",
+        "declared_span": "half"}
+
+    # the half surface is taken DIRECTLY: one copy of the signed-y shell, no mirror_y
+    points, tris, tags = ss.read_mesh(built.mesh_path)
+    assert (built.quadrants, built.symmetry_plane, built.half) == ("14", "yz", True)
+    assert (tags == ss.THROAT).sum() == len(_signed_half_shell()[1])
+    horn_pts = points[np.unique(tris[tags == ss.THROAT])]
+    assert np.all(horn_pts[:, 0] >= 0.0)
+    top = ss.BOXES["12in"]["height_m"] / 2.0
+    shift_y = top + ss.GAP_M - (-0.05)                    # the nominal flush seat
+    assert (horn_pts[:, 1].min(), horn_pts[:, 1].max()) == pytest.approx(
+        (-0.05 + shift_y, 0.15 + shift_y))
+    assert built.record["span_y_mm"] == pytest.approx(200.0)
+
+
+def test_explicit_geometry_sha_mismatch_refuses_before_any_mesher_call(monkeypatch, tmp_path):
+    explicit = _explicit_geometry()
+    explicit["sha256"] = "0" * 64
+    captured = _capture_grid_build(monkeypatch, _signed_half_shell())
+    with pytest.raises(ss.DesignResolutionError, match="not the sha256 of the supplied"):
+        ss.build_installed(_synthetic_design(), _cfg_with_generator({"span": "half"}), "12in",
+                           tmp_path / "case", half=True,
+                           cabinet_path=_synthetic_cabinet(tmp_path),
+                           explicit_geometry=explicit)
+    assert captured == {}                                  # no grid build, no cabinet read
+    assert not (tmp_path / "case").exists()
+
+
+def test_explicit_geometry_requires_its_claimed_digest_and_shape():
+    explicit = _explicit_geometry()
+    del explicit["sha256"]
+    with pytest.raises(ss.DesignResolutionError, match="missing"):
+        ss.normalise_explicit_geometry(explicit)
+    assert ss.normalise_explicit_geometry(_explicit_geometry())["shape"] == [5, 3, 3]
+    with pytest.raises(ss.DesignResolutionError, match=r"n_phi, n_s \+ 1, 3"):
+        ss.explicit_geometry_digest(np.zeros((5, 3, 2)))
+
+
+@pytest.mark.parametrize("generator, declared, arrays_span, quadrants", [
+    # The X04 E1_D80 case: the stored arrays are the signed-y HALF under a quarter-declared
+    # recipe.  The arrays govern the mesh; the recipe declaration is recorded beside them.
+    ({"span": "quarter"}, "quarter", "half", "14"),
+    (None, "quarter", "half", "14"),
+    ({"span": "half"}, "half", "quarter", "1"),
+])
+def test_the_explicit_span_governs_quadrants_and_the_recipe_declaration_is_recorded(
+        monkeypatch, tmp_path, generator, declared, arrays_span, quadrants):
+    meta = dict(_explicit_meta())
+    surface = _signed_half_shell()
+    if arrays_span == "quarter":
+        meta.update({"row_span": "quarter", "span": "quarter", "half_model": False})
+        surface = _quarter_shell()
+    explicit = _explicit_geometry(meta=meta)
+    captured = _capture_grid_build(monkeypatch, surface)
+    built = ss.build_installed(_synthetic_design(), _cfg_with_generator(generator), "12in",
+                               tmp_path / "case", half=True,
+                               cabinet_path=_synthetic_cabinet(tmp_path),
+                               explicit_geometry=explicit)
+    # quadrants come from the ARRAYS (never from the recipe declaration)
+    assert captured["spec"].quadrants == quadrants
+    assert captured["grid"]["meta"]["row_span"] == arrays_span
+    binding = built.record["explicit_geometry"]
+    assert binding["row_span"] == arrays_span
+    assert binding["declared_span"] == declared
+    # the installed model is still the left-right half, and its solver flag follows it
+    assert (built.quadrants, built.symmetry_plane, built.half) == ("14", "yz", True)
+    if arrays_span == "half":
+        assert built.record["row_span"] == "half"
+        assert built.record["span_y_mm"] == pytest.approx(200.0)
+
+
+def test_explicit_geometry_meta_must_be_internally_consistent():
+    meta = dict(_explicit_meta(), row_span="quarter")      # half_model still True
+    with pytest.raises(ss.DesignResolutionError, match="half_model=True"):
+        ss.normalise_explicit_geometry(_explicit_geometry(meta=meta))
+    with pytest.raises(ss.DesignResolutionError, match="wall_thickness_mm must be positive"):
+        ss.normalise_explicit_geometry(_explicit_geometry(wall=0.0))
+    with pytest.raises(ss.DesignResolutionError, match="row span 'full'"):
+        ss.normalise_explicit_geometry(
+            _explicit_geometry(meta=dict(_explicit_meta(), row_span="full", span="full")))
+    # the recipe declaration is a recorded token, never a free string
+    with pytest.raises(ss.DesignResolutionError, match="declared row span 'sideways'"):
+        ss.normalise_explicit_geometry(_explicit_geometry(), declared_span="sideways")
+
+
+def test_explicit_geometry_digest_is_canonical_over_the_inner_bytes():
+    inner = _explicit_half_grid()
+    digest = ss.explicit_geometry_digest(inner)
+    assert digest == hashlib.sha256(
+        np.ascontiguousarray(inner, dtype="<f8").tobytes()).hexdigest()
+    # the same numbers hash the same however they are packed or typed
+    assert ss.explicit_geometry_digest(inner.tolist()) == digest
+    assert ss.explicit_geometry_digest(np.asfortranarray(inner)) == digest
+    f32 = inner.astype(np.float32)
+    assert ss.explicit_geometry_digest(np.asfortranarray(f32)) == ss.explicit_geometry_digest(f32)
+    moved = inner.copy()
+    moved[0, 0, 0] += 1e-6
+    assert ss.explicit_geometry_digest(moved) != digest
+
+
+def test_explicit_pose_points_expand_the_supplied_half_in_x_only(monkeypatch, tmp_path):
+    """A verified pose is resolved against the EXPLICIT full surface, same branch as the recipe."""
+    explicit = _explicit_geometry()
+    captured = _capture_grid_build(monkeypatch, _signed_half_shell())
+    pts = ss._pose_points(_synthetic_design(), _cfg_with_generator({"span": "half"}),
+                          tmp_path / "case", 6.0, 4000.0, reference_mesh=None,
+                          explicit_geometry=explicit)
+    assert np.array_equal(captured["grid"]["inner_points"], explicit["inner_points"])
+    assert (pts[:, 0].min(), pts[:, 0].max()) == pytest.approx((-0.2, 0.2))    # x reflected
+    assert (pts[:, 1].min(), pts[:, 1].max()) == pytest.approx((-0.05, 0.15))  # y untouched
+
+
+def test_explicit_full_expansion_reuses_the_declared_span_branch(monkeypatch, tmp_path):
+    _capture_grid_build(monkeypatch, _signed_half_shell())
+    full = ss._horn_full_from_design(_synthetic_design(), _cfg_with_generator({"span": "half"}),
+                                    tmp_path / "explicit", 6.0, 4000.0,
+                                    explicit_geometry=_explicit_geometry())
+    expected = ss._expand_horn_full(*_signed_half_shell(), "half")
+    ep, et, _ = ss.read_mesh(full)
+    assert np.allclose(np.sort(ep, axis=0), np.sort(expected[0], axis=0))
+    assert np.array_equal(et, expected[1])
+    assert (ep[:, 1].min(), ep[:, 1].max()) == pytest.approx((-0.05, 0.15))
