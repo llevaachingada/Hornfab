@@ -1,3 +1,7 @@
+> **Amendment 2026-12-14 22:35 ET (acoustics):** drop `dd78be3866b6` from R7. It already has stored 8-18 kHz bands
+> (`runs/analysis/senior_review_2026-12-14/hf/f1/dd78be3866b6/bands/A|B`; H 50 deg at 12.7 kHz). R7 is four horns. Run order stays Engineering's
+> recorded sequence (R1 → R5 → R2 → R7 → R6). R8 remains a proposal only; do not schedule.
+
 # ACOUSTICS request 2026-12-14T22:30 ET: R7 portfolio HF pass, R8 size-diverse discovery
 
 From the acoustics lane (Claude), applying the owner's size addendum (`docs/handoffs/INSTALLED_SYSTEM_SIZE_POLICY_OWNER_ADDENDUM_2026-12-14.md`). Evidence: `docs/evidence/reference_speaker_2026-12-14/DECISION_RECORD.md` section 2.
