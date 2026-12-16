@@ -1,0 +1,30 @@
+28 designs; 15 groups; 27 runs; max run share 0.04
+                group         hash                                      run  worst  h_mean  v_mean  rez_900_5600      W hf_evidence            installed  v_a20
+                 beak 2c313fc0707c           20261209T224138Z-screen-b9bc90   4.68   72.42   51.71          0.43 468.02        none                 none  15.63
+                 beak ea3089c5fa31           20261210T070823Z-screen-daa70b   5.04   71.27   51.27          0.47 456.03        none                 none  14.63
+        osse_rollback 7f8f6b53cf36           20261122T223153Z-screen-98b41d   3.44   75.18   54.18          0.80    NaN        none                 none   9.17
+        osse_rollback 4259b7673e63           20261125T233857Z-screen-244189   2.10   73.31   59.48          0.79 500.53        none                 none  14.94
+        osse_rollback 8c2311eca47f           20261126T004808Z-screen-d3037f   3.86   75.79   59.94          0.70 449.80        none                 none  18.42
+        osse_rollback a691ec8a6202           20261122T232104Z-screen-2cc59b   3.07   70.68   53.52          0.93    NaN        none                 none   7.57
+            klangfilm e3225da2241d           20261126T053226Z-screen-8e286d   6.72   74.56   53.30          0.88 394.98        none 51pt 12in robust@900   5.43
+               rolled 16d1b116ee4c optimizer_benchmark_home_goal_2026-12-08   3.08   79.67   54.61          0.96 499.97        none                 none   2.96
+               rolled b2d354d3d0f6           20261214T050951Z-screen-586226   3.17   79.91   56.24          0.96 499.98        none                 none   2.73
+       rolled_rect_bb 2a269fbccc61           20261126T012130Z-screen-30b545   6.95   71.89   57.09          0.95 651.28        none                 none   3.45
+          OSSE native 633fd6ee2f61           20261124T084536Z-screen-2d02b3   3.77   75.42   52.54          0.56    NaN        none                 none   4.86
+          OSSE native 71672f1a54d7           20261119T152446Z-screen-d98c8d   5.87   74.79   49.22          0.71    NaN        none                 none  10.18
+           rosse_rect 560560538705           20261116T145634Z-screen-e4c778   2.36   75.48   53.25          0.53    NaN        none                 none    NaN
+           rosse_rect c6843064e299           20261117T044541Z-screen-ffe3dc   4.32   74.84   46.93          1.03    NaN        none                 none    NaN
+            meridians 1a98dfdd578f           20261121T142221Z-screen-54497b   3.37   75.00   49.82          0.91    NaN        none                 none   4.83
+            meridians ccc60f071de0           20261126T041521Z-screen-eb2c41   4.16   78.74   48.88          0.91 567.20        none                 none   4.38
+            meridians acfaee51ab3e           20261126T134417Z-screen-73885f   3.80   72.24   48.31          0.91 575.46        none                 none   5.28
+                   v2 422be87fde36           20261212T060645Z-screen-54599b   4.84   78.16   56.40          0.51 346.06        none                 none   6.34
+                   v2 99cbf3fd8aca           20261201T000101Z-screen-b7e0fc   3.25   71.91   46.19          0.91 566.92        none                 none   5.05
+                   v2 294f44b9ff7d           20261130T235741Z-screen-b6c29d   5.15   85.25   49.48          0.90 566.92        none                 none   5.09
+                  v2f 429fb51658f1                                   nights   2.57   75.18   49.79          0.88 490.63        none                 none   6.21
+                  v2f fa3addc392d4           20261210T134650Z-screen-09bdbf   2.92   73.82   47.31          0.72 500.09        none                 none   5.31
+                  v2p d4f1f08cb472           20261211T022459Z-screen-c0ec91   2.39   75.14   52.81          0.91 417.20        none                 none   7.09
+                  v2p ba9d5f4c1d70           20261212T031637Z-screen-c326f5   2.21   73.78   48.62          0.92 471.59        none                 none   5.87
+          v2p_midbody a35f06dd73ee           20261201T134306Z-screen-7cf951   4.69   75.91   54.12          0.86 370.56        none                 none   5.81
+           v2p_throat 4d1a5a1a2bb0           20261201T065425Z-screen-8d5c70   5.48   76.30   54.09          0.90 370.56        none                 none   5.79
+             v2p_wall 20247d07ab7e           20261212T170210Z-screen-b615db   2.14   77.47   50.84          0.86 479.17        none                 none   6.15
+osse_rollback 25.4 mm 2e92fec2ee09                                      NaN    NaN     NaN     NaN           NaN    NaN         NaN                  NaN    NaN

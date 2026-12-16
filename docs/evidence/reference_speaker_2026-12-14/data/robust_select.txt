@@ -1,0 +1,16 @@
+        robust_pass   n     L  best_worst_median
+fc                                              
+800.0             6  33  3.19               6.20
+900.0             0  33   NaN               8.02
+1000.0            0  33   NaN               8.53
+{(800.0, 'LR4'): 6}
+                              case      fc  robust_pass  l_spk slope  worst_in_band  best_worst  candidates
+33              7432736f593c__12in   800.0        False    NaN   NaN            NaN        6.91          10
+34              7432736f593c__12in   900.0        False    NaN   NaN            NaN         NaN           0
+35              7432736f593c__12in  1000.0        False    NaN   NaN            NaN         NaN           0
+84              dd78be3866b6__10in   800.0         True   3.17   LR4           5.12        5.12           9
+85              dd78be3866b6__10in   900.0        False    NaN   NaN            NaN        6.81          13
+86              dd78be3866b6__10in  1000.0        False    NaN   NaN            NaN        8.60           3
+99   POSE:7432 (-103,+80) estimate   800.0         True   2.35   LR2           5.90        5.90          45
+100  POSE:7432 (-103,+80) estimate   900.0         True   3.21   LR8           5.41        5.41          30
+101  POSE:7432 (-103,+80) estimate  1000.0        False    NaN   NaN            NaN        6.67          18

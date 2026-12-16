@@ -1,0 +1,31 @@
+     raw_robust  gated_robust  demoted_rows  nominal_rows
+fc                                                       
+800          16            16             0           370
+850           5             5             0           110
+900           2             2             0            18
+950           1             1             0             4
+              case  fc  robust_gated slope    delay  gain    worst    l_spk   support
+0523bad3409d__10in 800          True   LR8 0.606937  0.25 4.671485 3.412214 SUPPORTED
+0523bad3409d__10in 850          True   LR8 0.629937  0.25 5.278467 3.418984 SUPPORTED
+0e53d881a4a2__12in 800          True   LR4 0.532254  1.25 5.757325 3.078044 SUPPORTED
+29c776e4f4f4__12in 800          True   LR4 0.568383  0.50 5.831734 3.176182 SUPPORTED
+2ce83d8cfd0d__12in 800          True   LR4 0.542817  1.25 5.739722 3.076211 SUPPORTED
+5fe365795748__12in 800          True   LR4 0.516962  0.50 5.832788 3.100758 SUPPORTED
+6fb3054c3a3f__12in 800          True   LR4 0.523092  0.25 5.818550 3.057100 SUPPORTED
+7b8c0a55d1f3__10in 800          True   LR4 0.552692 -0.50 5.011619 3.140191 SUPPORTED
+7b8c0a55d1f3__10in 850          True   LR8 0.554148  0.50 5.481777 3.340779 SUPPORTED
+9398657f75fe__12in 800          True   LR8 0.384626 -2.00 4.583862 4.596151 SUPPORTED
+9398657f75fe__12in 850          True   LR8 0.391400  1.25 4.520310 4.329335 SUPPORTED
+9398657f75fe__12in 900          True   LR8 0.410025  3.00 4.841715 4.290663 SUPPORTED
+9398657f75fe__12in 950          True   LR8 0.433863  4.50 5.384837 4.126511 SUPPORTED
+    LEAD-420__10in 800          True   LR4 0.565034  0.00 5.756344 3.086358 SUPPORTED
+    LEAD-500__10in 800          True   LR4 0.546054  0.00 4.973016 3.209006 SUPPORTED
+    LEAD-500__10in 850          True   LR8 0.547927  0.75 5.461406 3.426880 SUPPORTED
+    LEAD-500__12in 800          True   LR4 0.520211  1.50 5.808019 3.078919 SUPPORTED
+        W1-3__12in 800          True   LR4 0.562133  0.75 5.818825 3.121584 SUPPORTED
+a6b3a35c9367__10in 800          True   LR4 0.436784 -4.00 5.333772 3.566352 SUPPORTED
+ad0f100fd1c8__12in 800          True   LR4 0.532618  1.25 5.729134 3.077192 SUPPORTED
+dd78be3866b6__10in 800          True   LR4 0.505347 -1.50 5.053175 3.123313 SUPPORTED
+dd78be3866b6__10in 850          True   LR4 0.506132  0.50 5.399928 3.018804 SUPPORTED
+e3225da2241d__12in 900          True   LR8 0.621855  4.50 5.362308 3.841402 SUPPORTED
+e914a2d42736__12in 800          True   LR4 0.552036  1.25 5.754707 3.108672 SUPPORTED

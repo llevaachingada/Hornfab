@@ -1,0 +1,41 @@
+FaitalPRO 10PR320  sealed  12 L | 80-200 Hz natural ripple  7.5 dB, level at 80 re 150-300  -7.7 dB | max SPL 80/100 Hz 111.6/114.4 dB | fb None
+FaitalPRO 10PR320  sealed  18 L | 80-200 Hz natural ripple  6.4 dB, level at 80 re 150-300  -6.5 dB | max SPL 80/100 Hz 112.5/114.8 dB | fb None
+FaitalPRO 10PR320  sealed  25 L | 80-200 Hz natural ripple  5.8 dB, level at 80 re 150-300  -6.0 dB | max SPL 80/100 Hz 112.8/114.9 dB | fb None
+FaitalPRO 10PR320  sealed  35 L | 80-200 Hz natural ripple  5.5 dB, level at 80 re 150-300  -5.7 dB | max SPL 80/100 Hz 112.8/114.9 dB | fb None
+FaitalPRO 10PR320  sealed  45 L | 80-200 Hz natural ripple  5.4 dB, level at 80 re 150-300  -5.5 dB | max SPL 80/100 Hz 112.8/114.8 dB | fb None
+FaitalPRO 10PR320  vented  12 L | 80-200 Hz natural ripple  6.5 dB, level at 80 re 150-300  -6.6 dB | max SPL 80/100 Hz 113.5/116.4 dB | fb 61
+FaitalPRO 10PR320  vented  18 L | 80-200 Hz natural ripple  3.9 dB, level at 80 re 150-300  -4.0 dB | max SPL 80/100 Hz 113.8/118.2 dB | fb 69
+FaitalPRO 10PR320  vented  25 L | 80-200 Hz natural ripple  2.0 dB, level at 80 re 150-300  -2.1 dB | max SPL 80/100 Hz 113.3/119.1 dB | fb 71
+FaitalPRO 10PR320  vented  35 L | 80-200 Hz natural ripple  0.4 dB, level at 80 re 150-300  -0.5 dB | max SPL 80/100 Hz 113.3/119.2 dB | fb 71
+FaitalPRO 10PR320  vented  45 L | 80-200 Hz natural ripple  0.8 dB, level at 80 re 150-300  -0.6 dB | max SPL 80/100 Hz 115.4/118.6 dB | fb 63
+18 Sound 10NW650   sealed  12 L | 80-200 Hz natural ripple  8.1 dB, level at 80 re 150-300  -8.3 dB | max SPL 80/100 Hz 111.3/114.1 dB | fb None
+18 Sound 10NW650   sealed  18 L | 80-200 Hz natural ripple  7.1 dB, level at 80 re 150-300  -7.3 dB | max SPL 80/100 Hz 112.2/114.5 dB | fb None
+18 Sound 10NW650   sealed  25 L | 80-200 Hz natural ripple  6.6 dB, level at 80 re 150-300  -6.8 dB | max SPL 80/100 Hz 112.3/114.6 dB | fb None
+18 Sound 10NW650   sealed  35 L | 80-200 Hz natural ripple  6.3 dB, level at 80 re 150-300  -6.5 dB | max SPL 80/100 Hz 112.3/114.7 dB | fb None
+18 Sound 10NW650   sealed  45 L | 80-200 Hz natural ripple  6.1 dB, level at 80 re 150-300  -6.3 dB | max SPL 80/100 Hz 112.3/114.7 dB | fb None
+18 Sound 10NW650   vented  12 L | 80-200 Hz natural ripple  6.7 dB, level at 80 re 150-300  -6.8 dB | max SPL 80/100 Hz 113.7/116.4 dB | fb 65
+18 Sound 10NW650   vented  18 L | 80-200 Hz natural ripple  4.1 dB, level at 80 re 150-300  -4.3 dB | max SPL 80/100 Hz 113.3/118.2 dB | fb 71
+18 Sound 10NW650   vented  25 L | 80-200 Hz natural ripple  2.3 dB, level at 80 re 150-300  -2.5 dB | max SPL 80/100 Hz 112.8/118.7 dB | fb 73
+18 Sound 10NW650   vented  35 L | 80-200 Hz natural ripple  0.9 dB, level at 80 re 150-300  -1.1 dB | max SPL 80/100 Hz 113.3/119.2 dB | fb 71
+18 Sound 10NW650   vented  45 L | 80-200 Hz natural ripple  1.4 dB, level at 80 re 150-300  -1.4 dB | max SPL 80/100 Hz 115.4/118.4 dB | fb 63
+FaitalPRO 12PR300  sealed  12 L | 80-200 Hz natural ripple 11.4 dB, level at 80 re 150-300 -11.4 dB | max SPL 80/100 Hz 111.5/115.5 dB | fb None
+FaitalPRO 12PR300  sealed  18 L | 80-200 Hz natural ripple  8.5 dB, level at 80 re 150-300  -8.5 dB | max SPL 80/100 Hz 113.0/116.9 dB | fb None
+FaitalPRO 12PR300  sealed  25 L | 80-200 Hz natural ripple  6.7 dB, level at 80 re 150-300  -6.8 dB | max SPL 80/100 Hz 113.0/116.9 dB | fb None
+FaitalPRO 12PR300  sealed  35 L | 80-200 Hz natural ripple  5.6 dB, level at 80 re 150-300  -5.7 dB | max SPL 80/100 Hz 113.0/116.9 dB | fb None
+FaitalPRO 12PR300  sealed  45 L | 80-200 Hz natural ripple  5.1 dB, level at 80 re 150-300  -5.2 dB | max SPL 80/100 Hz 113.0/116.9 dB | fb None
+FaitalPRO 12PR300  vented  12 L | 80-200 Hz natural ripple 11.7 dB, level at 80 re 150-300 -11.7 dB | max SPL 80/100 Hz 111.6/115.7 dB | fb 45
+FaitalPRO 12PR300  vented  18 L | 80-200 Hz natural ripple  8.3 dB, level at 80 re 150-300  -8.4 dB | max SPL 80/100 Hz 114.4/118.0 dB | fb 45
+FaitalPRO 12PR300  vented  25 L | 80-200 Hz natural ripple  6.0 dB, level at 80 re 150-300  -6.0 dB | max SPL 80/100 Hz 116.7/119.7 dB | fb 57
+FaitalPRO 12PR300  vented  35 L | 80-200 Hz natural ripple  3.7 dB, level at 80 re 150-300  -3.8 dB | max SPL 80/100 Hz 118.8/121.0 dB | fb 63
+FaitalPRO 12PR300  vented  45 L | 80-200 Hz natural ripple  2.2 dB, level at 80 re 150-300  -2.3 dB | max SPL 80/100 Hz 118.1/121.6 dB | fb 67
+B&C 12NDL88        sealed  12 L | 80-200 Hz natural ripple  9.1 dB, level at 80 re 150-300  -9.3 dB | max SPL 80/100 Hz 114.9/117.8 dB | fb None
+B&C 12NDL88        sealed  18 L | 80-200 Hz natural ripple  7.9 dB, level at 80 re 150-300  -8.1 dB | max SPL 80/100 Hz 115.9/118.4 dB | fb None
+B&C 12NDL88        sealed  25 L | 80-200 Hz natural ripple  7.2 dB, level at 80 re 150-300  -7.4 dB | max SPL 80/100 Hz 116.4/118.7 dB | fb None
+B&C 12NDL88        sealed  35 L | 80-200 Hz natural ripple  6.8 dB, level at 80 re 150-300  -7.0 dB | max SPL 80/100 Hz 116.6/118.8 dB | fb None
+B&C 12NDL88        sealed  45 L | 80-200 Hz natural ripple  6.6 dB, level at 80 re 150-300  -6.8 dB | max SPL 80/100 Hz 116.8/118.8 dB | fb None
+B&C 12NDL88        vented  12 L | 80-200 Hz natural ripple  7.9 dB, level at 80 re 150-300  -8.1 dB | max SPL 80/100 Hz 117.0/119.9 dB | fb 65
+B&C 12NDL88        vented  18 L | 80-200 Hz natural ripple  5.3 dB, level at 80 re 150-300  -5.5 dB | max SPL 80/100 Hz 116.9/121.8 dB | fb 71
+B&C 12NDL88        vented  25 L | 80-200 Hz natural ripple  3.4 dB, level at 80 re 150-300  -3.6 dB | max SPL 80/100 Hz 116.4/122.2 dB | fb 73
+B&C 12NDL88        vented  35 L | 80-200 Hz natural ripple  1.8 dB, level at 80 re 150-300  -1.9 dB | max SPL 80/100 Hz 116.4/122.2 dB | fb 73
+B&C 12NDL88        vented  45 L | 80-200 Hz natural ripple  1.1 dB, level at 80 re 150-300  -1.0 dB | max SPL 80/100 Hz 116.9/122.7 dB | fb 71
+B&C 8MBX51 load failed ValueError("cone driver: missing required key(s) ['p_aes_w', 'cutout_mm', 'depth

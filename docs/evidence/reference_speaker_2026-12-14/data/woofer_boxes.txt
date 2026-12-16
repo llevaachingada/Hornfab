@@ -1,0 +1,10 @@
+
+FaitalPRO 12PR300: Fs 50 Qts 0.36 Vas 92.6 L Xmax 4.92 Sd 533 sens 99
+  net  55 L: F3  68.5 Hz (peak +0.2 dB) fb 59 Hz port 117 cm2 x 79 mm | max SPL 40 Hz 99.3 63 Hz 115.9 dB (limit xmax) | sens(100-300) 99.1
+  net  70 L: F3  61.7 Hz (peak +0.4 dB) fb 54 Hz port 117 cm2 x 67 mm | max SPL 40 Hz 102.2 63 Hz 117.4 dB (limit xmax) | sens(100-300) 99.0
+  net  85 L: F3  56.4 Hz (peak +0.5 dB) fb 52 Hz port 117 cm2 x 48 mm | max SPL 40 Hz 103.6 63 Hz 117.2 dB (limit xmax) | sens(100-300) 98.6
+
+FaitalPRO 10PR320: Fs 48 Qts 0.29 Vas 52.7 L Xmax 7.37 Sd 347 sens 96
+  net  30 L: F3  67.0 Hz (peak +0.8 dB) fb 59 Hz port 76 cm2 x 134 mm | max SPL 40 Hz 99.1 63 Hz 112.1 dB (limit xmax) | sens(100-300) 96.2
+  net  40 L: F3  59.0 Hz (peak +1.0 dB) fb 54 Hz port 76 cm2 x 111 mm | max SPL 40 Hz 101.7 63 Hz 113.7 dB (limit port) | sens(100-300) 96.1
+  net  55 L: F3  53.5 Hz (peak +1.0 dB) fb 55 Hz port 76 cm2 x 53 mm | max SPL 40 Hz 101.4 63 Hz 113.4 dB (limit xmax) | sens(100-300) 96.0

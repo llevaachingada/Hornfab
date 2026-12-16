@@ -1,0 +1,95 @@
+{
+ "schema": "hf18k_cohort_v1",
+ "designs": [
+  {
+   "label": "ea3089c5fa31",
+   "design_hash": "ea3089c5fa31",
+   "source_run": "20261210T070823Z-screen-daa70b"
+  },
+  {
+   "label": "4259b7673e63",
+   "design_hash": "4259b7673e63",
+   "source_run": "20261125T233857Z-screen-244189"
+  },
+  {
+   "label": "8c2311eca47f",
+   "design_hash": "8c2311eca47f",
+   "source_run": "20261126T004808Z-screen-d3037f"
+  },
+  {
+   "label": "a691ec8a6202",
+   "design_hash": "a691ec8a6202",
+   "source_run": "20261122T232104Z-screen-2cc59b"
+  },
+  {
+   "label": "b2d354d3d0f6",
+   "design_hash": "b2d354d3d0f6",
+   "source_run": "20261214T050951Z-screen-586226"
+  },
+  {
+   "label": "2a269fbccc61",
+   "design_hash": "2a269fbccc61",
+   "source_run": "20261126T012130Z-screen-30b545"
+  },
+  {
+   "label": "71672f1a54d7",
+   "design_hash": "71672f1a54d7",
+   "source_run": "20261119T152446Z-screen-d98c8d"
+  },
+  {
+   "label": "c6843064e299",
+   "design_hash": "c6843064e299",
+   "source_run": "20261117T044541Z-screen-ffe3dc"
+  },
+  {
+   "label": "ccc60f071de0",
+   "design_hash": "ccc60f071de0",
+   "source_run": "20261126T041521Z-screen-eb2c41"
+  },
+  {
+   "label": "acfaee51ab3e",
+   "design_hash": "acfaee51ab3e",
+   "source_run": "20261126T134417Z-screen-73885f"
+  },
+  {
+   "label": "422be87fde36",
+   "design_hash": "422be87fde36",
+   "source_run": "20261212T060645Z-screen-54599b"
+  },
+  {
+   "label": "99cbf3fd8aca",
+   "design_hash": "99cbf3fd8aca",
+   "source_run": "20261201T000101Z-screen-b7e0fc"
+  },
+  {
+   "label": "294f44b9ff7d",
+   "design_hash": "294f44b9ff7d",
+   "source_run": "20261130T235741Z-screen-b6c29d"
+  },
+  {
+   "label": "fa3addc392d4",
+   "design_hash": "fa3addc392d4",
+   "source_run": "20261210T134650Z-screen-09bdbf"
+  },
+  {
+   "label": "d4f1f08cb472",
+   "design_hash": "d4f1f08cb472",
+   "source_run": "20261211T022459Z-screen-c0ec91"
+  },
+  {
+   "label": "ba9d5f4c1d70",
+   "design_hash": "ba9d5f4c1d70",
+   "source_run": "20261212T031637Z-screen-c326f5"
+  },
+  {
+   "label": "a35f06dd73ee",
+   "design_hash": "a35f06dd73ee",
+   "source_run": "20261201T134306Z-screen-7cf951"
+  },
+  {
+   "label": "4d1a5a1a2bb0",
+   "design_hash": "4d1a5a1a2bb0",
+   "source_run": "20261201T065425Z-screen-8d5c70"
+  }
+ ]
+}

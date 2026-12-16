@@ -1,0 +1,88 @@
+        set  fc  n_nominal  robust  worst slope  best_nominal
+est nominal 800         35    True   5.40   LR4          3.81
+est nominal 850         24    True   5.96   LR4          4.50
+est nominal 900         14   False    NaN   NaN          5.17
+est nominal 950          6   False    NaN   NaN          5.57
+ est +10 mm 800         29    True   5.70   LR4          4.04
+ est +10 mm 850         16   False    NaN   NaN          4.76
+ est +10 mm 900         12   False    NaN   NaN          5.45
+ est +10 mm 950          1   False    NaN   NaN          5.84
+        set  fc  n_nominal  robust  worst slope  best_nominal
+est nominal 800         35    True   5.40   LR4          3.81
+est nominal 850         24    True   5.96   LR4          4.50
+est nominal 900         14   False    NaN   NaN          5.17
+est nominal 950          6   False    NaN   NaN          5.57
+ est +10 mm 800         29    True   5.70   LR4          4.04
+ est +10 mm 850         16   False    NaN   NaN          4.76
+ est +10 mm 900         12   False    NaN   NaN          5.45
+ est +10 mm 950          1   False    NaN   NaN          5.84
+        set  fc  n_nominal  robust  worst slope  best_nominal
+est nominal 800         35    True   5.40   LR4          3.81
+est nominal 850         24    True   5.96   LR4          4.50
+est nominal 900         14   False    NaN   NaN          5.17
+est nominal 950          6   False    NaN   NaN          5.57
+ est +10 mm 800         29    True   5.70   LR4          4.04
+ est +10 mm 850         16   False    NaN   NaN          4.76
+ est +10 mm 900         12   False    NaN   NaN          5.45
+ est +10 mm 950          1   False    NaN   NaN          5.84
+        set  fc  n_nominal  robust  worst slope  best_nominal
+est nominal 800         35    True   5.40   LR4          3.81
+est nominal 850         24    True   5.96   LR4          4.50
+est nominal 900         14   False    NaN   NaN          5.17
+est nominal 950          6   False    NaN   NaN          5.57
+ est +10 mm 800         29    True   5.70   LR4          4.04
+ est +10 mm 850         16   False    NaN   NaN          4.76
+ est +10 mm 900         12   False    NaN   NaN          5.45
+ est +10 mm 950          1   False    NaN   NaN          5.84
+        set  fc  n_nominal  robust  worst slope  best_nominal
+est nominal 800         35    True   5.40   LR4          3.81
+est nominal 850         24    True   5.96   LR4          4.50
+est nominal 900         14   False    NaN   NaN          5.17
+est nominal 950          6   False    NaN   NaN          5.57
+ est +10 mm 800         29    True   5.70   LR4          4.04
+ est +10 mm 850         16   False    NaN   NaN          4.76
+ est +10 mm 900         12   False    NaN   NaN          5.45
+ est +10 mm 950          1   False    NaN   NaN          5.84
+        set  fc  n_nominal  robust  worst slope  best_nominal
+est nominal 800         35    True   5.40   LR4          3.81
+est nominal 850         24    True   5.96   LR4          4.50
+est nominal 900         14   False    NaN   NaN          5.17
+est nominal 950          6   False    NaN   NaN          5.57
+ est +10 mm 800         29    True   5.70   LR4          4.04
+ est +10 mm 850         16   False    NaN   NaN          4.76
+ est +10 mm 900         12   False    NaN   NaN          5.45
+ est +10 mm 950          1   False    NaN   NaN          5.84
+        set  fc  n_nominal  robust  worst slope  best_nominal
+est nominal 800         35    True   5.40   LR4          3.81
+est nominal 850         24    True   5.96   LR4          4.50
+est nominal 900         14   False    NaN   NaN          5.17
+est nominal 950          6   False    NaN   NaN          5.57
+ est +10 mm 800         29    True   5.70   LR4          4.04
+ est +10 mm 850         16   False    NaN   NaN          4.76
+ est +10 mm 900         12   False    NaN   NaN          5.45
+ est +10 mm 950          1   False    NaN   NaN          5.84
+fc                         800   900
+case               dy_mm            
+7432736f593c__12in -60    5.09   NaN
+                   -40    5.63   NaN
+                   -30    5.92   NaN
+dd78be3866b6__10in -60    3.92  5.01
+                   -40    4.36  5.56
+                   -30    4.61  5.86
+                   -20    4.85   NaN
+                   -10    5.11   NaN
+                    0     5.40   NaN
+fc                        800   900   1000  1100
+case               dy_mm                        
+7432736f593c__12in -60    3.65  5.17   NaN   NaN
+                   -40    4.05  5.77   NaN   NaN
+                   -30    4.27   NaN   NaN   NaN
+                   -20    4.46   NaN   NaN   NaN
+                   -10    4.70   NaN   NaN   NaN
+                    0     4.96   NaN   NaN   NaN
+dd78be3866b6__10in -60    2.90  3.67  4.71  5.26
+                   -40    3.24  4.13  5.26  5.89
+                   -30    3.35  4.38  5.56   NaN
+                   -20    3.53  4.63  5.87   NaN
+                   -10    3.72  4.89   NaN   NaN
+                    0     3.81  5.17   NaN   NaN

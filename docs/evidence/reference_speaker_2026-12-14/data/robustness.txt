@@ -1,0 +1,4 @@
+800 Hz guarded pass 31/33 | still <=6 dB when chosen on 5-deg angles: 31 | chosen on half the frequencies: 20 | survives +/-0.05 ms and +/-0.5 dB: 0 (median worst 7.0 dB) | LR8 2
+   tolerance failures by slope: {'LR4': 25, 'LR2': 4, 'LR8': 2}
+900 Hz guarded pass 17/33 | still <=6 dB when chosen on 5-deg angles: 17 | chosen on half the frequencies: 10 | survives +/-0.05 ms and +/-0.5 dB: 0 (median worst 7.5 dB) | LR8 13
+   tolerance failures by slope: {'LR8': 13, 'LR4': 3, 'LR2': 1}

@@ -1,0 +1,4 @@
+case,throat_y,throat_z,lower_edge_y,front_z,z_min_cone,z_min_frame,min_r,box_clear
+7432 R1,405.2,-131.1,227.0,80.0,42.5,42.3,87.0,13.1
+X04 same axis (equal spacing),405.2,-131.1,244.3,80.1,42.5,42.5,104.3,26.5
+"X04 same offset (-103,+80)",387.9,-131.2,227.0,80.0,42.4,41.8,87.1,11.6

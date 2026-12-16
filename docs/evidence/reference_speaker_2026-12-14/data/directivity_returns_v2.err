@@ -1,0 +1,3 @@
+skip runs/smoke_speaker_v1d/20261214T123520Z-screen-6c9823/designs/84318028b75d FileNotFoundError(2, 'No such file or directory')
+C:\Users\hunte\Hrns\hornlab-search\docs\evidence\reference_speaker_2026-12-14\scripts\directivity_returns.py:74: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  D = pd.DataFrame(rows); D["max_step"] = D[["h_max_step", "v_max_step"]].max(1); D["pinch"] = D[["h_pinch", "v_pinch"]].max(1); D["color"] = (D.color_h + D.color_v)/2

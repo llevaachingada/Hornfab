@@ -1,0 +1,19 @@
+runs scanned with size knobs: 25 | knob-run pairs: 43
+pairs where >= half of the top-10% sit at a size bound: 8 (19%)
+                  n  at_hi  at_lo
+knob                             
+g_L_mm            1   0.00   0.50
+g_aperture_scale  2   0.00   0.83
+g_width_mm        4   0.65   0.00
+morph_width_mm    1   0.67   0.00
+                         name              knob      lo      hi     at_hi     at_lo     fitness
+4   reseed_fav010_meridians_a  g_aperture_scale    0.79    1.03  0.000000  1.000000         NaN
+5   reseed_fav010_meridians_b  g_aperture_scale    0.79    1.03  0.000000  0.666667         NaN
+6           reseed_fav004_2in            g_L_mm  221.00  292.00  0.000000  0.500000         NaN
+8          reseed_fav007_osse    morph_width_mm  320.00  460.00  0.666667  0.000000         NaN
+22              n420_d5f6_fit        g_width_mm  360.00  420.00  0.625000  0.000000  home_w1_v1
+24              n420_d5f6_v11        g_width_mm  360.00  420.00  0.705882  0.000000         NaN
+26              n400_748a_fit        g_width_mm  350.00  400.00  0.562500  0.000000  home_w1_v1
+28              n420_2964_fit        g_width_mm  360.00  420.00  0.687500  0.000000  home_w1_v1
+
+size penalty in top-10% rows: 300 | nonzero: 82 | median share of objective when nonzero: 0.025 | max util 1.0818092765477116

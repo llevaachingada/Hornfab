@@ -1,0 +1,19 @@
+LR4 80 Hz low-pass group delay: DC 5.627 ms (analytic 2*sqrt2/(2 pi fc)); at 40 Hz 6.62; at 80 Hz 5.63 ms
+
+main box F3 | strategy | sub delay ms | polarity | sum dev RMS dB | worst dip dB | max boost dB (40-200)
+   40 Hz | stacked      |  +3.90 | - | 0.38 | -1.04 | 0.0
+   40 Hz | acoustic-LR4 |  +1.05 | + | 0.32 | -1.05 | -0.0
+   50 Hz | stacked      |  +3.20 | - | 0.43 | -1.26 | 0.0
+   50 Hz | acoustic-LR4 |  +1.05 | + | 0.32 | -1.05 | -0.0
+   60 Hz | stacked      |  +2.40 | - | 0.62 | -1.37 | 0.0
+   60 Hz | acoustic-LR4 |  +1.05 | + | 0.32 | -1.05 | -0.0
+   70 Hz | stacked      |  +1.70 | - | 0.88 | -1.48 | 0.0
+   70 Hz | acoustic-LR4 |  +1.05 | + | 0.32 | -1.05 | -0.0
+   80 Hz | stacked      |  +6.90 | + | 1.17 | -1.91 | 0.0
+   80 Hz | acoustic-LR4 |  +1.05 | + | 0.32 | -1.05 | -0.0
+   90 Hz | stacked      |  +6.25 | + | 1.50 | -2.54 | 0.0
+   90 Hz | acoustic-LR4 |  +1.05 | + | 0.32 | -1.05 | 4.1
+  100 Hz | stacked      |  +5.65 | + | 1.89 | -3.28 | 0.0
+  100 Hz | acoustic-LR4 |  +1.05 | + | 0.32 | -1.05 | 7.7
+  110 Hz | stacked      |  +5.10 | + | 2.33 | -4.08 | 0.0
+  110 Hz | acoustic-LR4 |  +1.05 | + | 0.32 | -1.05 | 11.0

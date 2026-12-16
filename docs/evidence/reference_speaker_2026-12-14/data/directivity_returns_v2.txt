@@ -1,0 +1,30 @@
+self-test passed on runs/20261211T144842Z-screen-f95f7c/designs/16713c03c75b: LW shape (24,), DI curves invariant to a random common gain (sd 6 dB)
+horns 989 (runs 54); all curves finite: True; beamwidth sides censored at 90 deg: H 0, V 0
+
+medians by W1 worst-RMS bin:
+         erdi_ripple  erdi_peak  erdi_tilt  spdi_ripple  spdi_peak  lw_on_ripple  color  max_step  pinch    n
+bin                                                                                                          
+(0, 2]          0.21       0.40       0.56         0.14       0.29          0.14   0.36      8.67   2.68   81
+(2, 3]          0.19       0.39       0.57         0.14       0.30          0.13   0.35      9.67   2.09  160
+(3, 4]          0.14       0.30       0.49         0.14       0.31          0.18   0.45     13.81   2.60  160
+(4, 5]          0.13       0.26       0.59         0.13       0.32          0.16   0.46     16.41   1.69  160
+(5, 6]          0.15       0.29       0.52         0.14       0.31          0.22   0.46     15.86   2.47  141
+(6, 8]          0.11       0.23       0.52         0.12       0.29          0.26   0.52     17.22   2.59  127
+(8, 99]         0.08       0.18       0.68         0.15       0.27          0.31   0.53     24.56   2.40  160
+
+90th percentiles by bin:
+         erdi_ripple  erdi_peak  erdi_tilt  spdi_ripple  spdi_peak  lw_on_ripple  color  max_step  pinch
+bin                                                                                                     
+(0, 2]          0.22       0.42       0.57         0.15       0.31          0.14   0.38      9.81   3.17
+(2, 3]          0.22       0.42       0.60         0.18       0.36          0.15   0.43     12.23   3.62
+(3, 4]          0.19       0.41       0.62         0.19       0.42          0.26   0.51     16.54   5.71
+(4, 5]          0.20       0.40       0.66         0.18       0.42          0.25   0.54     17.85   5.66
+(5, 6]          0.18       0.40       0.69         0.19       0.41          0.34   0.60     23.18   5.01
+(6, 8]          0.20       0.39       0.70         0.21       0.42          0.45   0.66     22.83   5.45
+(8, 99]         0.13       0.30       0.81         0.21       0.45          0.44   0.68     36.32   4.14
+
+Spearman rho with ERDI ripple / SPDI ripple / ERDI peak, within W1-worst ranges:
+  0-3 deg n=241: w1_worst: -0.51 / +0.10 / -0.45; max_step: -0.02 / +0.35 / +0.07; pinch: +0.33 / +0.11 / +0.43; color: +0.30 / +0.46 / +0.26
+  3-5 deg n=320: w1_worst: -0.31 / -0.16 / -0.36; max_step: -0.40 / -0.05 / -0.38; pinch: -0.18 / -0.05 / -0.03; color: -0.11 / +0.25 / -0.02
+  5-8 deg n=268: w1_worst: -0.28 / -0.19 / -0.23; max_step: +0.04 / -0.05 / +0.10; pinch: -0.17 / -0.16 / -0.10; color: +0.09 / -0.00 / +0.13
+  0-8 deg n=829: w1_worst: -0.60 / -0.13 / -0.55; max_step: -0.56 / -0.08 / -0.50; pinch: -0.10 / -0.07 / -0.00; color: -0.31 / +0.11 / -0.25

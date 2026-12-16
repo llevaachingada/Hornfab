@@ -1,0 +1,71 @@
+      nominal  robust     worst         L
+fc                                       
+800        12      10  5.793561  2.923769
+850        12       0       NaN       NaN
+900        11       0       NaN       NaN
+950         3       0       NaN       NaN
+1000        0       0       NaN       NaN
+slope  LR4
+fc        
+800     10
+        hash   fc  robust slope  delay  gain  worst  best_nominal_drop  l_spk
+9b473a72c747  800    True   LR4   0.45  0.25   5.85               4.27   2.86
+9b473a72c747  850   False   NaN    NaN   NaN    NaN               4.78    NaN
+9b473a72c747  900   False   NaN    NaN   NaN    NaN               5.72    NaN
+9b473a72c747  950   False   NaN    NaN   NaN    NaN                NaN    NaN
+9b473a72c747 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+058aa1746879  800    True   LR4   0.43 -0.50   5.71               4.39   2.94
+058aa1746879  850   False   NaN    NaN   NaN    NaN               4.56    NaN
+058aa1746879  900   False   NaN    NaN   NaN    NaN               5.29    NaN
+058aa1746879  950   False   NaN    NaN   NaN    NaN               5.90    NaN
+058aa1746879 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+0ce545b64d2d  800    True   LR4   0.41 -0.50   5.76               4.42   3.00
+0ce545b64d2d  850   False   NaN    NaN   NaN    NaN               4.61    NaN
+0ce545b64d2d  900   False   NaN    NaN   NaN    NaN               5.36    NaN
+0ce545b64d2d  950   False   NaN    NaN   NaN    NaN               5.94    NaN
+0ce545b64d2d 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+d9b710c130a3  800    True   LR4   0.43  0.50   5.99               4.42   2.90
+d9b710c130a3  850   False   NaN    NaN   NaN    NaN               4.84    NaN
+d9b710c130a3  900   False   NaN    NaN   NaN    NaN               5.73    NaN
+d9b710c130a3  950   False   NaN    NaN   NaN    NaN                NaN    NaN
+d9b710c130a3 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+2605feb276bd  800    True   LR4   0.46  0.25   5.83               4.25   2.92
+2605feb276bd  850   False   NaN    NaN   NaN    NaN               4.84    NaN
+2605feb276bd  900   False   NaN    NaN   NaN    NaN               5.56    NaN
+2605feb276bd  950   False   NaN    NaN   NaN    NaN                NaN    NaN
+2605feb276bd 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+bb8cc73102d0  800   False   NaN    NaN   NaN    NaN               4.42    NaN
+bb8cc73102d0  850   False   NaN    NaN   NaN    NaN               5.12    NaN
+bb8cc73102d0  900   False   NaN    NaN   NaN    NaN                NaN    NaN
+bb8cc73102d0  950   False   NaN    NaN   NaN    NaN                NaN    NaN
+bb8cc73102d0 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+601a018d7572  800    True   LR4   0.43  0.00   5.69               4.38   2.97
+601a018d7572  850   False   NaN    NaN   NaN    NaN               4.71    NaN
+601a018d7572  900   False   NaN    NaN   NaN    NaN               5.60    NaN
+601a018d7572  950   False   NaN    NaN   NaN    NaN               6.00    NaN
+601a018d7572 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+b94e9e45504c  800   False   NaN    NaN   NaN    NaN               4.46    NaN
+b94e9e45504c  850   False   NaN    NaN   NaN    NaN               4.81    NaN
+b94e9e45504c  900   False   NaN    NaN   NaN    NaN               5.93    NaN
+b94e9e45504c  950   False   NaN    NaN   NaN    NaN                NaN    NaN
+b94e9e45504c 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+23e378ce3df7  800    True   LR4   0.46  0.25   5.74               4.16   2.94
+23e378ce3df7  850   False   NaN    NaN   NaN    NaN               4.75    NaN
+23e378ce3df7  900   False   NaN    NaN   NaN    NaN               5.48    NaN
+23e378ce3df7  950   False   NaN    NaN   NaN    NaN                NaN    NaN
+23e378ce3df7 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+7c8c181b3bda  800    True   LR4   0.48  0.50   5.88               4.37   2.92
+7c8c181b3bda  850   False   NaN    NaN   NaN    NaN               4.99    NaN
+7c8c181b3bda  900   False   NaN    NaN   NaN    NaN               5.68    NaN
+7c8c181b3bda  950   False   NaN    NaN   NaN    NaN                NaN    NaN
+7c8c181b3bda 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+a26140b6a80e  800    True   LR4   0.50  0.25   5.76               4.37   2.92
+a26140b6a80e  850   False   NaN    NaN   NaN    NaN               4.95    NaN
+a26140b6a80e  900   False   NaN    NaN   NaN    NaN               5.44    NaN
+a26140b6a80e  950   False   NaN    NaN   NaN    NaN                NaN    NaN
+a26140b6a80e 1000   False   NaN    NaN   NaN    NaN                NaN    NaN
+c94ac92c4541  800    True   LR4   0.49  0.75   5.88               4.38   2.89
+c94ac92c4541  850   False   NaN    NaN   NaN    NaN               4.93    NaN
+c94ac92c4541  900   False   NaN    NaN   NaN    NaN               5.75    NaN
+c94ac92c4541  950   False   NaN    NaN   NaN    NaN                NaN    NaN
+c94ac92c4541 1000   False   NaN    NaN   NaN    NaN                NaN    NaN

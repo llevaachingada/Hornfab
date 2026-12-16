@@ -1,0 +1,11 @@
+responses with sizes 10202
+V <= 55: size x frequency (mm*kHz) achieving it: 1st pct 480, 5th 541, quartile 663  (n 24841)
+V <= 60: size x frequency (mm*kHz) achieving it: 1st pct 465, 5th 498, quartile 627  (n 37476)
+H <= 85: size x frequency (mm*kHz) achieving it: 1st pct 357, 5th 398, quartile 541  (n 77110)
+H <= 90: size x frequency (mm*kHz) achieving it: 1st pct 336, 5th 370, quartile 520  (n 85244)
+  at 800 Hz: V<=55 needs height >= 677 mm (5th pct), H<=85 needs width >= 498 mm (5th pct)
+  at 900 Hz: V<=55 needs height >= 601 mm (5th pct), H<=85 needs width >= 442 mm (5th pct)
+  at 1000 Hz: V<=55 needs height >= 541 mm (5th pct), H<=85 needs width >= 398 mm (5th pct)
+  at 1200 Hz: V<=55 needs height >= 451 mm (5th pct), H<=85 needs width >= 332 mm (5th pct)
+  at 1600 Hz: V<=55 needs height >= 338 mm (5th pct), H<=85 needs width >= 249 mm (5th pct)
+  at 2000 Hz: V<=55 needs height >= 271 mm (5th pct), H<=85 needs width >= 199 mm (5th pct)

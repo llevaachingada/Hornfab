@@ -1,0 +1,22 @@
+pool 8318 unique horns (in-window 3113, near-window 5205); with >=16k evidence 39
+                                      n  in_win  best_worst  med_worst  best_rez   min_w hf16  runs
+kind                                                                                               
+sculpted_rosse_dir_v2p             1984    1454        1.79       3.12      0.93  345.92   29    81
+osse_rollback                      1108      54        2.00       4.93      1.03  348.62    2    47
+fav008_roll_v2                      906     267        2.99       4.16      0.97  499.95    2    16
+sculpted_rosse_meridians_v1         556     194        3.35       5.28      0.93  434.94    0    24
+rosse_rect                          461     260        1.96       5.26      1.03     NaN    0    12
+OSSE                                453      24        3.08       7.17      1.03  411.03    0    57
+sculpted_rosse_dir_v2f              313     116        2.39       3.09      0.91  419.60    0    14
+FREEFORM                            277      27        4.11       7.38      0.96  360.66    0    17
+sculpted_rosse_dir_v2               205      85        3.25       5.72      0.93  308.09    0    15
+canonical_record_v2                 103      56        2.14       4.56      0.96  444.01    0    95
+beak_v1                              76       0        4.68       5.55      0.97  360.51    0     5
+fav008_roll_v3                       52       0        3.06       3.61      0.97  499.96    1     2
+fav008_roll_v1                       36      25        3.69       5.09      0.97  499.97    0     1
+sculpted_rosse_dir_v2p_wall_v1       27      23        2.14       3.11      0.92  462.75    0     1
+sculpted_rosse_dir_v2p_throat_v1     21      18        2.10       5.02      0.90  370.56    3    21
+sculpted_rosse_dir_v2p_midbody_v1     9       9        4.69       5.20      0.86  370.56    0     9
+klangfilm_lame_hv_core                6       0        6.72       7.58      0.88  334.30    0     3
+rolled_family_rect_bb_v1              4       0        6.95       7.88      0.95  570.73    0     2
+fav008_roll_v4                        3       0        3.17       3.31      0.96  499.98    0     3

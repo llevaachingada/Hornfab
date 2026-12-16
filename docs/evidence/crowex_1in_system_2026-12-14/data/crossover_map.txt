@@ -1,0 +1,110 @@
+cross-horn validation, best +/-20 deg floor (dB), n cases 31
+   SYS-18 drop: bias -0.16 sd 0.35; verdict agrees 28/29  800: solved-feasible 29 est-feasible 30 both 29 median -3.7 / -3.5 bias +0.08 sd 0.28 max 0.61 rho 0.62
+   SYS-18 drop: bias +0.33 sd 0.31; verdict agrees 24/30  900: solved-feasible 31 est-feasible 30 both 30 median -4.8 / -5.4 bias -0.43 sd 0.25 max 0.82 rho 0.97
+   SYS-18 drop: bias +0.37 sd 0.42; verdict agrees 30/31  1000: solved-feasible 31 est-feasible 31 both 31 median -6.6 / -6.8 bias -0.09 sd 0.33 max 0.74 rho 0.90
+   SYS-18 drop: bias -1.18 sd 0.79; verdict agrees 30/30  1100: solved-feasible 30 est-feasible 31 both 30 median -9.8 / -8.1 bias +1.30 sd 0.78 max 2.56 rho 0.93
+   SYS-18 drop: bias +0.04 sd 0.60; verdict agrees 14/14  1200: solved-feasible 17 est-feasible 27 both 14 median -11.5 / -11.6 bias +0.04 sd 0.66 max 1.51 rho 0.86
+solved +50 mm pose [[('LEAD-500__12in__pose_x0_y50', 800.0, -5.122484227784566, -4.856233953768937, 6.265715613641433, 5.859651589024736), ('LEAD-500__12in__pose_x0_y50', 900.0, -6.70933145323265, -7.7628849447087696, 7.737483476327668, 8.895160667925367), ('LEAD-500__12in__pose_x0_y50', 1000.0, -10.001803346136155, -9.6922871623414, 10.97317392715324, 11.545640583774613), ('LEAD-500__12in__pose_x0_y50', 1100.0, nan, -12.833116735825667, None, 14.63298737052672), ('LEAD-500__12in__pose_x0_y50', 1200.0, nan, nan, None, None)]]
+
+best +/-20 deg floor (dB), '-' = no alignment meets seated -3 dB and 3 dB ripple
+fc                                                                        800.0   900.0   1000.0  1100.0  1200.0
+horn                  box  pose                            spacing cover                                        
+7432 (36 mm)          12in current rule (flush, 20 mm gap) 368     0.00      5.0     8.2     9.7    11.3     NaN
+                           0 mm forward, lowest            358     0.00      4.8     7.7     9.1    10.6    14.8
+                           40 mm forward, lowest           354     0.00      4.8     7.0     8.7    10.5    15.2
+                           60 mm forward, lowest           337     0.00      4.4     6.3     7.7     9.8    13.5
+                           80 mm forward, lowest           265     0.10      3.4     4.1     5.1     6.4     8.0
+                           120 mm forward, lowest          242     0.18      3.4     3.7     4.4     5.7     6.6
+                      10in current rule (flush, 20 mm gap) 329     0.00      4.5     6.1     7.4    10.1    12.6
+                           0 mm forward, lowest            319     0.00      4.3     5.7     7.0     9.4    11.7
+                           40 mm forward, lowest           319     0.00      4.1     5.5     6.7     9.4    12.4
+                           60 mm forward, lowest           310     0.00      3.9     5.4     6.2     8.5    11.4
+                           80 mm forward, lowest           236     0.16      2.9     3.5     4.1     5.0     6.6
+                           120 mm forward, lowest          211     0.29      2.8     3.0     4.2     4.2     5.2
+X01 1-in Crowe-X ctrl 12in current rule (flush, 20 mm gap) 367     0.00      5.0     8.2     9.7    11.3    16.4
+                           0 mm forward, lowest            357     0.00      4.8     7.8     9.1    10.5    14.9
+                           40 mm forward, lowest           354     0.00      4.8     7.1     8.8    10.7    15.4
+                           60 mm forward, lowest           338     0.00      4.5     6.4     7.8    10.0    13.8
+                           80 mm forward, lowest           264     0.10      3.5     4.2     5.2     6.5     8.1
+                           120 mm forward, lowest          242     0.19      3.4     3.7     4.4     5.7     6.7
+                      10in current rule (flush, 20 mm gap) 328     0.00      4.6     6.1     7.4    10.2    12.7
+                           0 mm forward, lowest            318     0.00      4.3     5.8     7.0     9.5    11.7
+                           40 mm forward, lowest           318     0.00      4.2     5.6     6.7     9.4    12.3
+                           60 mm forward, lowest           312     0.00      4.0     5.5     6.3     8.7    11.6
+                           80 mm forward, lowest           234     0.16      2.9     3.6     4.2     5.0     6.6
+                           120 mm forward, lowest          210     0.29      2.8     3.1     4.2     4.2     5.3
+4f95 scaled           12in current rule (flush, 20 mm gap) 344     0.00      4.9     7.2     8.6    10.4    13.4
+                           0 mm forward, lowest            334     0.00      4.6     6.8     8.2     9.7    12.4
+                           40 mm forward, lowest           334     0.00      4.8     6.6     7.9     9.4    13.1
+                           60 mm forward, lowest           334     0.00      4.9     6.5     7.9     9.5    13.5
+                           80 mm forward, lowest           332     0.00      4.9     6.5     8.0     9.7    13.6
+                           120 mm forward, lowest          294     0.00      4.2     5.5     6.8     8.2     9.6
+                      10in current rule (flush, 20 mm gap) 305     0.00      4.5     5.8     6.7     8.5    10.9
+                           0 mm forward, lowest            295     0.00      4.3     5.5     6.4     8.0    10.1
+                           40 mm forward, lowest           295     0.00      4.1     5.3     6.4     8.6    10.0
+                           60 mm forward, lowest           295     0.00      4.0     5.2     6.5     8.4     9.8
+                           80 mm forward, lowest           293     0.00      3.9     5.2     6.6     8.0     9.4
+                           120 mm forward, lowest          255     0.00      3.1     4.1     5.6     6.0     6.9
+ddef scaled           12in current rule (flush, 20 mm gap) 310     0.00      4.3     6.2     7.2     7.7    10.2
+                           0 mm forward, lowest            300     0.00      4.0     5.9     6.9     7.2     9.5
+                           40 mm forward, lowest           279     0.00      3.8     5.5     6.0     6.7     8.3
+                           60 mm forward, lowest           253     0.00      3.4     4.9     5.3     5.8     6.7
+                           80 mm forward, lowest           242     0.01      3.2     4.7     4.9     5.8     6.3
+                           120 mm forward, lowest          242     0.01      3.4     4.8     5.7     5.5     5.8
+                      10in current rule (flush, 20 mm gap) 271     0.00      3.9     5.2     5.7     7.1     7.8
+                           0 mm forward, lowest            261     0.00      3.7     5.0     5.5     6.7     7.2
+                           40 mm forward, lowest           251     0.00      3.5     4.6     5.1     5.9     6.3
+                           60 mm forward, lowest           220     0.00      3.0     4.0     5.0     5.0     4.8
+                           80 mm forward, lowest           206     0.04      2.7     3.7     4.6     4.6     4.2
+                           120 mm forward, lowest          202     0.06      2.6     3.5     4.4     4.3     4.1
+(above: SYS-18 worst drop, limit 6 dB; below: cancellation floor)
+fc                                                                        800.0   900.0   1000.0  1100.0  1200.0
+horn                  box  pose                            spacing cover                                        
+7432 (36 mm)          12in current rule (flush, 20 mm gap) 368     0.00     -4.0    -6.3    -7.7    -9.4     NaN
+                           0 mm forward, lowest            358     0.00     -3.8    -5.9    -7.2    -8.6   -12.9
+                           40 mm forward, lowest           354     0.00     -3.8    -5.5    -6.8    -8.8   -13.3
+                           60 mm forward, lowest           337     0.00     -3.5    -4.8    -5.8    -8.0   -11.6
+                           80 mm forward, lowest           265     0.10     -2.1    -2.8    -3.4    -4.7    -6.3
+                           120 mm forward, lowest          242     0.18     -1.9    -2.4    -3.1    -3.8    -4.8
+                      10in current rule (flush, 20 mm gap) 329     0.00     -3.6    -4.8    -5.4    -8.5   -11.4
+                           0 mm forward, lowest            319     0.00     -3.4    -4.5    -5.0    -7.8   -10.3
+                           40 mm forward, lowest           319     0.00     -3.2    -4.3    -4.7    -8.0   -10.8
+                           60 mm forward, lowest           310     0.00     -2.9    -3.9    -4.5    -7.1    -9.8
+                           80 mm forward, lowest           236     0.16     -1.6    -2.1    -2.8    -3.6    -5.0
+                           120 mm forward, lowest          211     0.29     -1.4    -1.5    -2.4    -2.5    -3.6
+X01 1-in Crowe-X ctrl 12in current rule (flush, 20 mm gap) 367     0.00     -4.0    -6.2    -7.7    -9.2   -14.2
+                           0 mm forward, lowest            357     0.00     -3.7    -5.8    -7.1    -8.5   -12.8
+                           40 mm forward, lowest           354     0.00     -3.7    -5.5    -6.8    -8.8   -13.3
+                           60 mm forward, lowest           338     0.00     -3.5    -4.8    -5.8    -8.2   -11.7
+                           80 mm forward, lowest           264     0.10     -2.1    -2.7    -3.4    -4.7    -6.2
+                           120 mm forward, lowest          242     0.19     -1.9    -2.4    -3.0    -3.7    -4.8
+                      10in current rule (flush, 20 mm gap) 328     0.00     -3.6    -4.8    -5.4    -8.4   -11.3
+                           0 mm forward, lowest            318     0.00     -3.4    -4.5    -5.0    -7.8   -10.2
+                           40 mm forward, lowest           318     0.00     -3.2    -4.3    -4.7    -7.8   -10.6
+                           60 mm forward, lowest           312     0.00     -3.0    -4.0    -4.5    -7.2    -9.9
+                           80 mm forward, lowest           234     0.16     -1.5    -2.0    -2.7    -3.5    -4.9
+                           120 mm forward, lowest          210     0.29     -1.3    -1.5    -2.3    -2.5    -3.6
+4f95 scaled           12in current rule (flush, 20 mm gap) 344     0.00     -3.7    -5.3    -6.5    -8.3   -11.2
+                           0 mm forward, lowest            334     0.00     -3.5    -5.0    -6.1    -7.6   -10.2
+                           40 mm forward, lowest           334     0.00     -3.5    -4.9    -6.0    -7.2   -10.9
+                           60 mm forward, lowest           334     0.00     -3.6    -4.9    -6.2    -7.5   -11.3
+                           80 mm forward, lowest           332     0.00     -3.7    -4.9    -6.3    -7.7   -11.4
+                           120 mm forward, lowest          294     0.00     -2.9    -4.0    -5.1    -6.2    -7.7
+                      10in current rule (flush, 20 mm gap) 305     0.00     -3.3    -4.1    -4.7    -6.7    -9.3
+                           0 mm forward, lowest            295     0.00     -3.0    -3.8    -4.4    -6.2    -8.5
+                           40 mm forward, lowest           295     0.00     -2.9    -3.6    -4.6    -6.7    -8.4
+                           60 mm forward, lowest           295     0.00     -2.8    -3.5    -4.8    -6.4    -8.1
+                           80 mm forward, lowest           293     0.00     -2.7    -3.4    -4.8    -6.1    -7.7
+                           120 mm forward, lowest          255     0.00     -2.0    -2.4    -3.6    -4.0    -5.2
+ddef scaled           12in current rule (flush, 20 mm gap) 310     0.00     -3.0    -4.1    -4.8    -6.1    -8.6
+                           0 mm forward, lowest            300     0.00     -2.7    -3.8    -4.5    -5.6    -7.8
+                           40 mm forward, lowest           279     0.00     -2.5    -3.4    -4.1    -5.1    -7.0
+                           60 mm forward, lowest           253     0.00     -2.1    -2.9    -3.4    -4.3    -5.3
+                           80 mm forward, lowest           242     0.01     -1.9    -2.7    -3.3    -3.8    -4.7
+                           120 mm forward, lowest          242     0.01     -2.1    -2.9    -3.3    -3.5    -4.4
+                      10in current rule (flush, 20 mm gap) 271     0.00     -2.5    -3.1    -3.7    -5.2    -6.7
+                           0 mm forward, lowest            261     0.00     -2.3    -2.8    -3.4    -4.8    -6.1
+                           40 mm forward, lowest           251     0.00     -2.0    -2.4    -3.3    -4.0    -5.2
+                           60 mm forward, lowest           220     0.00     -1.4    -1.8    -2.7    -2.9    -3.7
+                           80 mm forward, lowest           206     0.04     -1.2    -1.6    -2.3    -2.4    -3.1
+                           120 mm forward, lowest          202     0.06     -1.3    -1.6    -2.1    -2.5    -3.0

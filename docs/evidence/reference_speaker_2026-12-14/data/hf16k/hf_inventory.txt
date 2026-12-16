@@ -1,0 +1,19 @@
+generation: full.csv sha256 b41f5e9e8281372d; observations 2544; unique hashes 610; with >=12.7 kHz 100; with >=16 kHz 97
+                obs  hashes
+origin                     
+analysis         18      10
+full.csv        784     576
+research_runs   116      25
+runs           1626     588
+f9e06f122c15 NO HF EVIDENCE
+c9c87b86c8b7 NO HF EVIDENCE
+b8675f98dee6 NO HF EVIDENCE
+cc281ea5e199 {'n_obs': 4, 'fmax': 17959.39, 'has_12k7': True, 'has_16k': True, 'origins': 'research_runs'}
+dd78be3866b6 {'n_obs': 6, 'fmax': 17959.39, 'has_12k7': True, 'has_16k': True, 'origins': 'analysis,runs'}
+e914a2d42736 {'n_obs': 8, 'fmax': 17959.39, 'has_12k7': True, 'has_16k': True, 'origins': 'research_runs,runs'}
+9b473a72c747 NO HF EVIDENCE
+058aa1746879 NO HF EVIDENCE
+7432736f593c {'n_obs': 15, 'fmax': 17959.39, 'has_12k7': True, 'has_16k': True, 'origins': 'analysis,research_runs,runs'}
+4f9521493af3 {'n_obs': 6, 'fmax': 17959.39, 'has_12k7': True, 'has_16k': True, 'origins': 'analysis,runs'}
+9dbd798a252a NO HF EVIDENCE
+4086770a3c43 {'n_obs': 4, 'fmax': 17959.39, 'has_12k7': True, 'has_16k': True, 'origins': 'research_runs'}

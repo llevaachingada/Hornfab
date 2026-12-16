@@ -1,0 +1,57 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+X04 half height mm 160.9 flush throat z -211.2
+
+
+                         case  throat_y  throat_z  lower_edge_y  front_z  z_min_cone  z_min_frame  min_r  box_clear
+                      7432 R1     405.2    -131.1         227.0     80.0        42.5         42.3   87.0       13.1
+X04 same axis (equal spacing)     405.2    -131.1         244.3     80.1        42.5         42.5  104.3       26.5
+   X04 same offset (-103,+80)     387.9    -131.2         227.0     80.0        42.4         41.8   87.1       11.6
+                                        case   fc  n_nominal  n_rob  worst slope  delay  gain  best_nominal
+                                12in control  800         17      0    NaN   NaN    NaN   NaN         4.922
+                                12in control  850          3      0    NaN   NaN    NaN   NaN         5.826
+                                12in control  900          0      0    NaN   NaN    NaN   NaN           NaN
+                                12in control 1000          0      0    NaN   NaN    NaN   NaN           NaN
+                                   R1 solved  800        117     29  4.629   LR8  0.100  0.00         3.638
+                                   R1 solved  850         53      5  5.415   LR8  0.114  3.00         4.326
+                                   R1 solved  900         19      0    NaN   NaN    NaN   NaN         4.847
+                                   R1 solved 1000          0      0    NaN   NaN    NaN   NaN           NaN
+                                10in control  800         53     10  5.016   LR4  0.505 -1.25         3.675
+                                10in control  850         50      9  5.400   LR4  0.506  0.50         4.253
+                                10in control  900         26      0    NaN   NaN    NaN   NaN         4.654
+                                10in control 1000          0      0    NaN   NaN    NaN   NaN           NaN
+                                   R6 solved  800         49      0  5.627   LR4  0.512  0.25         4.388
+                                   R6 solved  850         37      0    NaN   NaN    NaN   NaN         4.706
+                                   R6 solved  900         14      0    NaN   NaN    NaN   NaN         5.132
+                                   R6 solved 1000          1      0    NaN   NaN    NaN   NaN         5.928
+     X04|same axis (equal spacing)|R1 woofer  800         93     14  4.964   LR4  0.080  1.50         3.820
+     X04|same axis (equal spacing)|R1 woofer  850         47      1  5.836   LR8  0.099  1.75         4.542
+     X04|same axis (equal spacing)|R1 woofer  900          6      0    NaN   NaN    NaN   NaN         5.247
+     X04|same axis (equal spacing)|R1 woofer 1000          0      0    NaN   NaN    NaN   NaN           NaN
+X04|same axis (equal spacing)|control woofer  800        174     61  4.036   LR4  0.138  1.50         3.344
+X04|same axis (equal spacing)|control woofer  850        117     26  4.753   LR4  0.144  2.50         3.558
+X04|same axis (equal spacing)|control woofer  900         79      8  5.365   LR4  0.153  3.00         3.893
+X04|same axis (equal spacing)|control woofer 1000         25      0    NaN   NaN    NaN   NaN         4.819
+        X04|same offset (-103,+80)|R1 woofer  800        129     30  4.424   LR8  0.070  0.25         3.525
+        X04|same offset (-103,+80)|R1 woofer  850         60      5  5.407   LR8  0.099  1.50         4.246
+        X04|same offset (-103,+80)|R1 woofer  900         29      0    NaN   NaN    NaN   NaN         4.872
+        X04|same offset (-103,+80)|R1 woofer 1000          0      0    NaN   NaN    NaN   NaN           NaN
+   X04|same offset (-103,+80)|control woofer  800        205     90  3.843   LR4  0.128  1.50         3.078
+   X04|same offset (-103,+80)|control woofer  850        156     50  4.323   LR4  0.144  2.50         3.353
+   X04|same offset (-103,+80)|control woofer  900        106     22  4.904   LR4  0.153  3.00         3.553
+   X04|same offset (-103,+80)|control woofer 1000         64      2  5.766   LR4  0.180  3.50         4.380

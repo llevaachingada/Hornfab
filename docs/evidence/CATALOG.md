@@ -356,3 +356,8 @@ Sixteen folders present in the checkout but absent from this catalog; recorded h
 
 - [campaign_rev6_2026-12-12/](campaign_rev6_2026-12-12/STATE_W0.md) - 2026-12-12 - Rev 6.2 whole-loudspeaker campaign: frozen runtime copies rev6a/b/c, Queue 1/1b/1c + staged Queue 2, lane status (A/B/S), parity v2 both all_pass, smoke v2 S3 FAIL (`solver_meta` refusal), Queue 2 blocked. Start at `STATE_W0.md` / `queue/STATUS_A.md`.
 - [campaign_home_2026-12-11/](campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md) - 2026-12-12 (catalogued in sweep) - Home successor r2/r3/r4 manifest and gate receipts; r2 done, r3 stopped after hyb_ba verify, r4 held out of the controller; r2/r3/freeform readouts alongside.
+
+## Integration pass 2026-12-15 - newly catalogued evidence folders
+
+- [crowex_1in_system_2026-12-14/](crowex_1in_system_2026-12-14/README.md) - 1-inch Crowe-X in the box: Stage A packet, X04 preferred over the near-equivalent `e_cx25_hv3`, horn position outweighing horn choice for the vertical null, and the crossover-spacing cost. Stage A held; no solve and no queue entry.
+- [reference_speaker_2026-12-14/](reference_speaker_2026-12-14/DECISION_RECORD.md) - compact two-way reference speaker: the v1-v7 acoustic decision record (driver adjudication, directivity returns, robust-v2 selection grid, HF16K selection tranches, the 220 mm spacing study) with its configs, data and scripts. No folder README; `DECISION_RECORD.md` is the entry point.

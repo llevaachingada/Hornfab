@@ -1,0 +1,43 @@
+set,hash,band,status,error,guard,n_dof,cache_key
+R7,f9e06f122c15,A,hf_ok,,None,5563.0,f9e06f122c15-7403f9476bab-6c10b5fa06d6
+R7,f9e06f122c15,B,hf_ok,,None,10815.0,f9e06f122c15-bbfb0e01a111-c1aa410b978a
+R7,c9c87b86c8b7,A,hf_ok,,None,5846.0,c9c87b86c8b7-7403f9476bab-6c10b5fa06d6
+R7,c9c87b86c8b7,B,hf_ok,,None,11516.0,c9c87b86c8b7-bbfb0e01a111-c1aa410b978a
+R7,b8675f98dee6,A,hf_ok,,None,5382.0,b8675f98dee6-7403f9476bab-6c10b5fa06d6
+R7,b8675f98dee6,B,hf_ok,,None,10495.0,b8675f98dee6-bbfb0e01a111-c1aa410b978a
+calib,2c313fc0707c,A,hf_ok,,None,4629.0,2c313fc0707c-7403f9476bab-e2751b64876a
+calib,2c313fc0707c,B,hf_ok,,None,8988.0,2c313fc0707c-bbfb0e01a111-b1f3d57b4636
+calib,7f8f6b53cf36,A,hf_ok,,None,21298.0,7f8f6b53cf36-7403f9476bab-2c748915cd18
+calib,7f8f6b53cf36,B,hf_band_refused_dof,"mesh triangle/DOF cap: mesh build failed: generated mesh contains 83,584 triangles, exceed",mesh_triangle_cap,,
+calib,e3225da2241d,A,hf_ok,,None,5488.0,e3225da2241d-7403f9476bab-2c748915cd18
+calib,e3225da2241d,B,hf_ok,,None,10793.0,e3225da2241d-bbfb0e01a111-b8298639bd9a
+calib,16d1b116ee4c,A,hf_ok,,None,10539.0,16d1b116ee4c-18cc3c5cb781-e012c99e44d1
+calib,16d1b116ee4c,B,hf_ok,,None,20691.0,16d1b116ee4c-370c2c2936b2-c470bc13778e
+calib,633fd6ee2f61,A,hf_ok,,None,15535.0,633fd6ee2f61-7403f9476bab-2c748915cd18
+calib,633fd6ee2f61,B,hf_band_refused_dof,"mesh triangle/DOF cap: mesh build failed: generated mesh contains 61,037 triangles, exceed",mesh_triangle_cap,,
+calib,1a98dfdd578f,A,hf_ok,,None,12050.0,1a98dfdd578f-18cc3c5cb781-e012c99e44d1
+calib,1a98dfdd578f,B,hf_band_refused_dof,"mesh triangle/DOF cap: 23803 dofs (46671 triangles, 23667 vertices) exceeds the dof cap 23",mesh_triangle_cap,,
+calib,560560538705,A,hf_band_refused_mesh,"GeometryInvalidError: FREEFORM.grid: grid rows: unknown key(s) ['driver', 'implementation_",None,,
+calib,560560538705,B,hf_band_refused_mesh,"GeometryInvalidError: FREEFORM.grid: grid rows: unknown key(s) ['driver', 'implementation_",None,,
+calib,429fb51658f1,A,hf_ok,,None,6738.0,429fb51658f1-18cc3c5cb781-4727dfd12767
+calib,429fb51658f1,B,hf_ok,,None,13088.0,429fb51658f1-370c2c2936b2-922ca897867f
+calib,20247d07ab7e,A,hf_ok,,None,6250.0,20247d07ab7e-7403f9476bab-6c10b5fa06d6
+calib,20247d07ab7e,B,hf_ok,,None,12219.0,20247d07ab7e-bbfb0e01a111-c1aa410b978a
+aperture,2e92fec2ee09,B,hf_ok,,None,12457.0,2e92fec2ee09-c6394d089de7-c1aa410b978a
+stageA_S1,ddef6e303c05,A,hf_ok,,None,7092.0,ddef6e303c05-7403f9476bab-6c10b5fa06d6
+ref_F1,7432736f593c,A,hf_ok,,None,8445.0,7432736f593c-7403f9476bab-2c748915cd18
+ref_F1,7432736f593c,B,hf_ok,,None,16632.0,7432736f593c-bbfb0e01a111-b8298639bd9a
+ref_F1,9d499c9cbb71,A,hf_ok,,None,8260.0,9d499c9cbb71-7403f9476bab-2c748915cd18
+ref_F1,9d499c9cbb71,B,hf_ok,,None,16268.0,9d499c9cbb71-bbfb0e01a111-b8298639bd9a
+ref_F1,6a8afac9bef6,A,hf_ok,,None,5493.0,6a8afac9bef6-7403f9476bab-6c10b5fa06d6
+ref_F1,6a8afac9bef6,B,hf_ok,,None,10701.0,6a8afac9bef6-bbfb0e01a111-c1aa410b978a
+ref_F1,5c6f935e8083,A,hf_ok,,None,5419.0,5c6f935e8083-7403f9476bab-6c10b5fa06d6
+ref_F1,5c6f935e8083,B,hf_ok,,None,10504.0,5c6f935e8083-bbfb0e01a111-c1aa410b978a
+ref_F1,d18619ed243c,A,hf_ok,,None,5863.0,d18619ed243c-7403f9476bab-6c10b5fa06d6
+ref_F1,d18619ed243c,B,hf_ok,,None,11421.0,d18619ed243c-bbfb0e01a111-c1aa410b978a
+ref_F1,dd78be3866b6,A,hf_ok,,None,5903.0,dd78be3866b6-7403f9476bab-6c10b5fa06d6
+ref_F1,dd78be3866b6,B,hf_ok,,None,11461.0,dd78be3866b6-bbfb0e01a111-c1aa410b978a
+ref_F1,84318028b75d,A,hf_ok,,None,6127.0,84318028b75d-7403f9476bab-6c10b5fa06d6
+ref_F1,84318028b75d,B,hf_ok,,None,11935.0,84318028b75d-bbfb0e01a111-c1aa410b978a
+ref_F1,4f9521493af3,A,hf_ok,,None,10766.0,4f9521493af3-7403f9476bab-6c10b5fa06d6
+ref_F1,4f9521493af3,B,hf_ok,,None,21117.0,4f9521493af3-bbfb0e01a111-c1aa410b978a
