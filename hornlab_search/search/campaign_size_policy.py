@@ -49,6 +49,15 @@ def require_new_campaign(cfg, *, exception=None, optimizer=None):
     env, soft = info["envelope"], info["soft_penalty"]
     if soft is not None and optimizer in {"metric_composite_v1", "pareto"}:
         raise ConfigError(f"{optimizer} has no validated size5 objective contract; use CMA or scalar")
+    if optimizer == "metric_composite_v1_size5_exp":
+        # Explicit experimental successor route (C9): conditional admission only when the
+        # required size5 soft-penalty block is resolved.  Legacy metric_composite_v1/Pareto
+        # refusals above remain intact.
+        from ..bo.metric_lifecycle import LifecycleRefusal, experimental_policy_admitted
+        try:
+            experimental_policy_admitted(cfg, optimizer)
+        except LifecycleRefusal as exc:
+            raise ConfigError(f"{optimizer}: {exc.reason}: {exc.detail or ''}".strip()) from exc
     if cfg.objective_version < 11:
         return info
     baseline = (env["mode"] == "exploration" and env["max_utilization"] == BASELINE_CAP
