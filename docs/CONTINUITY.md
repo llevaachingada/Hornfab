@@ -1,5 +1,13 @@
 # CONTINUITY
 
+## 2026-12-15 23:10 ET (Installed GUI lane) — startup SyntaxError fixed (missing paren in hw_installed.js)
+
+- Owner hit `Uncaught SyntaxError: missing ) after argument list` on GUI boot: the PEQ-row
+  `forEach` wiring in `hw_installed.js` was missing one closing paren (module parse failure
+  takes down the whole app shell). Fixed; every `gui/static/*.js` now passes a module-goal
+  `node --check`, and the lifecycle harness passes. (The harness's loader had masked the
+  parse error; module-goal check is now the gate for static files.)
+
 ## 2026-12-15 23:15 ET (Engineering) — explicit-geometry seam landed; E1 parity exact; solve queued behind live GPU job
 
 - **Seam:** identity-bound explicit point-grid geometry through `build_installed` /

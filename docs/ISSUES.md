@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-15 23:10 ET (Installed GUI lane) — GUI startup SyntaxError fixed
+
+- CLOSED: `missing ) after argument list` boot failure from a missing closing paren in
+  `hw_installed.js` PEQ wiring. Owner action: hard-reload (Ctrl+Shift+R) once; no restart
+  needed for a static-only fix when the GUI server serves from this checkout.
+- OPEN (unchanged): browser visual pass of `#/hw/installed` + first live dispatch authorization.
+
 ## 2026-12-15 23:15 ET (Engineering) — E1 parity holds; solve waiting on live GPU job
 
 - DONE: explicit-geometry seam + neutral parity (no neutral solve needed); E1 case built

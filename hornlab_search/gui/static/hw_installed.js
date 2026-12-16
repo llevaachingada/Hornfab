@@ -902,7 +902,7 @@ export async function viewInstalled(root, query = "") {
     rail.querySelectorAll?.("[data-peq-del]").forEach(btn => btn.addEventListener("click", () => {
       const idx = Number(btn.dataset.peqDel);
       applyEdit(name, p => { p.woofer_peq = (p.woofer_peq || []).filter((_, i) => i !== idx); });
-    });
+    }));
     on("#hwi-peq-add", "click", () => {
       applyEdit(name, p => { p.woofer_peq = [...(p.woofer_peq || []), [300, -3, 1.2]]; });
     });
