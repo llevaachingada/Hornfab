@@ -78,6 +78,27 @@ c9c87.
   the request's, not universal defaults; the actual 1-inch body/flange/support/excursion remains
   UNPROVEN.
 
+### 1.2 2026-12-15 08:30 results — R1 solved (verification fix), R6 solved, 12C/10C v3, stale GPU lock
+
+**The next agent must read `HANDOFF_2026-12-15_0830.md` first.** No solve is live; `runs/.gpu.lock`
+is held by a dead pid (the 10C job is stale at 78 rows / 41 valid) and the c9c87 job never started.
+Do not delete the lock; recover through the supported queue/gate take-over.
+
+| Work | Result |
+|---|---|
+| R1 `_r1b` | **solved**: e9bb…, g51, 51 freqs, 15,542 dof, 456.4 s, fields `0557032…`; post-solve `fields_case_record` refused (likely the case record's top-level pose path spelling vs the normalized producer manifest) — inspect/fix the record, **never re-solve** |
+| R6 `_land10p5c` | **solved and verified**: 0665…, g51, 51 freqs, 12,405 dof, 299.4 s, fields `4d0446…`; box 10in_28L 29.74 L/10.5 mm |
+| 12C f9e06 | exit 75 watchdog, 79/79 ok; best **2.929427** (v3, 12in); not promoted |
+| SPK-10C f9e06 28L | stale/dead at 78 rows / **41 valid**; best `8fdd9e777ec8` speaker **3.082464**, L_spk 2.591205, 10in_28L, 5,857 dof, 61.3 s; resume with `search --resume` after lock recovery |
+| R5 / R2 / R7 / HF16K | all exit 0 in the C night; R7/A+B 3/3; HF16K 5 hf_ok / 3 band-B DOF / 1 config refusal |
+| One-inch | `oneinch_2e92_10in28L` prepared, preflight/size pass; proposed pending Claude |
+| R4 | half-span route + synthetic D=0 geometry/identity test pass (43 tests); actual oracle needs Claude arrays/E1 |
+| Lane A | docs-only check-in `4fd559ce` (08:02 ET) from another lane; preserved, not staged |
+
+Actual executable coverage after the stale 10C is **not 24 h**: the 10C resume + c9c87 + one-inch
+(one solve) are the ready/quasi-ready items; 253d v3, 30–40 HF and R6b remain proposed/blocked.
+The handoff file carries the exact receipts and order.
+
 ## 2. Inherited-work disposition (current bytes)
 
 **COMMITTED AND VERIFIED** — `3dd0879e`: the entire component library (package, 53 tests, extension

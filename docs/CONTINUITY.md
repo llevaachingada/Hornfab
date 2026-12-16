@@ -1,5 +1,24 @@
 # CONTINUITY
 
+## 2026-12-15 08:30 ET (Engineering) - R1 solved (verification fix), R6 solved, 12C/10C v3, stale lock
+
+- **R1** `_r1b` is solved: e9bb…, g51, 51 frequencies, 15,542 dof, 456.4 s, fields
+  `0557032…`; the post-solve `fields_case_record` refused (likely the case record's top-level pose
+  path spelling vs the normalized producer manifest). The fields exist; fix the record, never
+  re-solve. Publish the receipt to Claude.
+- **R6** `_land10p5c` solved and verified: 0665…, 51, 12,405 dof, 299.4 s, fields `4d0446…`;
+  box 10in_28L 29.74 L/10.5 mm; publish as the matched control.
+- **12C f9e06** exit 75 watchdog after 79/79 ok; best **2.929427** (v3, 12in), separate from the v2
+  253d 2.937924; not promoted. **SPK-10C 28L** is stale at 78 rows/41 valid; best `8fdd9e777ec8`
+  speaker **3.082464**, L_spk 2.591205, 5,857 dof, 61.3 s; resume after the supported lock
+  take-over. c9c87 never ran.
+- **GPU:** no live solve; `runs/.gpu.lock` is held by a dead pid (10C job). Do not delete it; use
+  the queue/gate take-over. **Lane A** docs-only check-in `4fd559ce` (08:02 ET) is preserved;
+  Claude/Components and the plan file remain unstaged.
+- **Next:** read `HANDOFF_2026-12-15_0830.md`; recover the 10C resume/c9c87 through the queue; fix
+  the R1 verification; publish R1/R6/12C receipts; one-inch pending Claude; HF16K 560560/3 DOF;
+  R4 D=0 arrays/E1; R6b feasibility. Actual coverage is not 24 h.
+
 ## 2026-12-15 08:55 ET (Engineering) — R1 reuse repaired; GPU recovered; 220 mm one-inch study built
 
 - **R1 read-boundary repair (D-ENG-24).** `fields_case_record` refused the solved `_r1b` case

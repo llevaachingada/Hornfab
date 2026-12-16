@@ -1,5 +1,13 @@
 # ISSUES
 
+## 2026-12-15 08:30 ET (Engineering) - R1 verification fix, R6 solved, stale 10C lock
+
+- R1 `_r1b` solved (e9bb…, 15,542 dof, 456.4 s, fields `0557032…`) but the post-solve
+  `fields_case_record` refused; fix the case record (pose path spelling), do not re-solve; publish.
+- R6 `_land10p5c` solved/verified (0665…, 12,405 dof, 299.4 s, fields `4d0446…`); publish.
+- 12C f9e06 v3 best 2.929427 (79/79 watchdog); 10C 28L stale at 41/60, best 3.082464; c9c87 not
+  run. Recover the stale lock through the supported queue; resume the 10C; no manual lock delete.
+- One-inch config prepared/proposed; HF16K 560560/3 DOF priced; R4 D=0 synthetic; R6b feasibility.
 ## 2026-12-15 08:55 ET (Engineering) — R1 reuse closed; 10C resume live; one-inch spacing study queued
 
 - CLOSED: R1 `_r1b` could not be reused (`fields_case_record` returned None on a physically correct

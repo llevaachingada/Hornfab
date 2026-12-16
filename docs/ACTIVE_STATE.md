@@ -1,5 +1,17 @@
 # ACTIVE_STATE — current pointer
 
+2026-12-15 (08:30 ET) — **R1 solved but its post-solve verification needs a fix; R6 solved; 12C f9e06
+and the 10C are v3; the GPU lock is stale on a dead 10C pid.** R1 `_r1b` is e9bb…, g51, 51 freqs,
+15,542 dof, 456.4 s, fields `0557032…`; its `fields_case_record` refused (likely the top-level pose
+path spelling), so fix the case record, do not re-solve. R6 `_land10p5c` is solved/verified (0665…,
+12,405 dof, 299.4 s, fields `4d0446…`, 10in_28L 29.74 L/10.5 mm). 12C f9e06 exited 75 after 79/79 ok
+with best **2.929427** (v3, separate from v2 253d 2.937924). The 10C 28L is stale at 41/60, best
+`8fdd9e777ec8` speaker **3.082464**, L_spk 2.591205; resume it after the supported lock take-over.
+The c9c87 never ran. One-inch `oneinch_2e92_10in28L` is prepared but proposed pending Claude. R5/R2/
+R7/HF16K all exit 0. **Read `docs/coordination/installed_system/HANDOFF_2026-12-15_0830.md` first.**
+Never delete `runs/.gpu.lock`; no second solve; Lane A's `4fd559ce` and Claude/Components files are
+not ours.
+
 2026-12-15 (08:55 ET) — **GPU recovered; R1 reusable; one-inch spacing study built and queued.** The 10C strict run `20261215T075608Z-screen-6247e2` is **resuming** from 78 rows under the frozen runtime `hornlab-runtime-rev6k` (the only tree whose `lib_shas` match; strict identity accepted, committed draws replayed with no duplicate `design_hash`, generation 3 told, generation 4 running). Cause of the 04:23 stop: host power/sleep failure (Kernel-Power 41 at 07:59:55, no app error, no traceback, last write 04:23:34); the lock was taken over by the runner, never deleted. Queue `spk_c_queue4_2026-12-15` (detached, keep-awake): 10C resume → X04 band A+B → X06 band A+B → X04 220 mm installed spacing study (control + 220/+80 + 220/+120, g51). **R1** (`_r1b`, `e9bb…246ca`, 51 f, 15542 DOFs) now reopens through the production session with **zero solver calls** (`fields_sha256 055703…6f29`, bytes unchanged) after the read-boundary `horn_mesh_path` repair (`_portable_stored_pose`) — no replacement solve; receipt `REQUESTS/engineering_2026-12-15T0850_r1_receipt_gpu_recovery.md`. Owner amendment 2026-12-15 (spacing first) recorded as D-ENG-23; the 220 mm study reproduces the handoff's geometry (220/+80: 12.584 mm box gap, 40.652/42.448 mm forward; 220/+120: 31.809, 80.652/82.448; nominal 20.000). X04 band B native through 17.959 kHz (`hf_ok`, 11,836 DOFs, 40.0 s, peak 2801 MiB); X06 standalone `20261215T132440Z-screen-dd01b1` J 8.17565. The 12C run `20261215T052534Z-screen-a1f13c` stays stopped at 79 rows (48 solved, 31 angle-gate; not resumed). One GPU solve machine-wide; `HORNLAB_GPU_LOCK=refuse` on the night.
 
 
