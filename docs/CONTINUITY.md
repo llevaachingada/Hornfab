@@ -1,5 +1,32 @@
 # CONTINUITY
 
+## 2026-12-15 21:15 ET (repository integration pass 2) - 289 untracked paths reconciled; 2 commits
+
+- **Starting state:** branch `task/rev55-sci-2026-12-11` in sync with upstream, no GPU lock, no
+  julia host, campaign finished; 3 tracked-modified docs and 289 untracked paths (242 in
+  `reference_speaker_2026-12-14`, 24 in `crowex_1in_system_2026-12-14`, the rest coordination,
+  handoffs and two crowex configs). No code was uncommitted in this pass.
+- **Committed:** `32cc45ac` the two completed research evidence packages (one-inch Crowe-X
+  installed-system study; reference-speaker v1-v7 decision record) with their INDEX and CATALOG
+  entries, plus the X06/X08 crowex loading configs; `4fba9807` the 2026-12-14/15
+  Acoustics<->Engineering request stream, the refreshed ACOUSTICS.md and readiness-plan update,
+  and five research handoffs (HF16K throat/source adjudication, HF16K diverse archive selection,
+  the owner's HF16K enrichment proposal, the v4 scoring-replay review, and the asymmetric
+  integration addendum). INDEX gained the evidence and handoff lines, CATALOG a 2026-12-15
+  integration-pass section.
+- **Validation:** nothing executable changed except evidence scripts - 60 new `.py` files
+  compile (`compileall` exit 0); no secrets in the added text; every INDEX link added resolves to
+  a real file; 19.4 MB committed, largest file 3.24 MB (`pool.csv`). No solver, queue, cache,
+  lock or contract touched.
+- **Deliberately excluded (active lane):** the coordination files written at 21:04-21:12 on
+  2026-12-15 (`HANDOFF_2026-12-15_0830.md` was committed by the lane itself in `0e92682f`;
+  `senior_2026-12-15T2104_X04_results_and_X08.md`,
+  `engineering_2026-12-15T2105_220_pair_solved.md`,
+  `engineering_2026-12-15T2112_x08_screen_gate_question.md` remain untracked). `PR_BODY.md`
+  stays untracked as before - a stale artefact, not content.
+- **Hygiene note:** `docs/INDEX.md` contains pre-existing double-encoded em dashes (`a-euro-`
+  sequences); the lines added here use plain ASCII instead of propagating that corruption.
+
 ## 2026-12-15 08:30 ET (Engineering) - R1 solved (verification fix), R6 solved, 12C/10C v3, stale lock
 
 - **R1** `_r1b` is solved: e9bb…, g51, 51 frequencies, 15,542 dof, 456.4 s, fields

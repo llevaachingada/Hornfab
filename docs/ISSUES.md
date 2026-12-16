@@ -1,5 +1,24 @@
 # ISSUES
 
+## 2026-12-15 (repository integration pass 2) - evidence and coordination archived; live coordination stream open
+
+- CLOSED (integrator): 289 untracked paths and 3 modified docs. Grouped into two reviewable
+  commits: the two completed research evidence packages (with INDEX/CATALOG entries) and the
+  2026-12-14/15 coordination request stream plus five research handoffs and the readiness-plan
+  update. Validation record: `docs/CONTINUITY.md` 2026-12-15 21:15 entry.
+- OPEN (active lanes): the coordination request stream is still being produced. Untracked and
+  intentionally uncommitted at hand-off time:
+  `docs/coordination/installed_system/REQUESTS/senior_2026-12-15T2104_X04_results_and_X08.md`,
+  `.../engineering_2026-12-15T2105_220_pair_solved.md`,
+  `.../engineering_2026-12-15T2112_x08_screen_gate_question.md`. Owner: the coordinating lane;
+  no blocker, they are simply newer writes.
+- OPEN (pre-existing, owner decision): `PR_BODY.md` at the repo root is a stale earlier-session
+  artefact ("58 commits ahead of origin/main, no upstream") and stays untracked.
+- OPEN (pre-existing, unchanged by this pass): `docs/INDEX.md` carries double-encoded em dashes
+  from an earlier bulk edit. New lines avoid them; a normalisation pass would touch many lines
+  and should be done deliberately, not as a side effect of an integration commit.
+- Plan reference: `docs/plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md`.
+
 ## 2026-12-15 08:30 ET (Engineering) - R1 verification fix, R6 solved, stale 10C lock
 
 - R1 `_r1b` solved (e9bb…, 15,542 dof, 456.4 s, fields `0557032…`) but the post-solve
