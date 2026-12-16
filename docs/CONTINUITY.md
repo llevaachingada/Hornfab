@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-15 23:40 ET (Installed GUI lane) — GUI start-up slowness fixed (disk-backed run index + TTL caches)
+
+- Root cause of "GUI won't open / tabs never load": every restart re-parsed 457 MB of
+  `search.ndjson` across 1,857 runs in the warm-up thread (149 s cold in-process), starving
+  all request threads via the GIL (live server: `/api/status` 76 s during warm-up). Repeat
+  calls stayed slow because `list_runs` re-walked/stat/resolve()d ~2k dirs per call,
+  `/api/status` (~2 s, polled every 10 s) and `/api/hw/designs` (~2–9 s, five uncached store
+  scans) recomputed constantly, and leaders cost ~4.7 s uncached.
+- Fix: stamp-validated **disk-backed** run-summary cache (`runs/.gui_cache/run_summaries.json.gz`),
+  15 s directory-walk cache, no per-run `resolve()`, 5 s status TTL, 20 s hw_designs TTL,
+  30 s leaders TTL keyed by a campaigns fingerprint; warm-up now warms only `/api/runs` and
+  the browser opens after ≤5 s instead of waiting 30 s.
+- Measured fresh-process: `list_runs` 149 s → **1.0 s** (repeat 0.23 s); status 0.62 s → 0.00 s
+  cached; hw_designs 1.6 s → 0.00 s cached; leaders 1.9 s → 0.00 s cached. Live server after
+  restart: `/api/runs` 0.52 s. Focused GUI suites pass (172 tests).
+
 ## 2026-12-15 23:45 ET (Engineering) — E1_D80 solved; gate replay passes 800–900 Hz
 
 - E1_D80 half-model solve completed after the 930 s gate wait behind `woofer_live48`:

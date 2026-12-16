@@ -1437,9 +1437,11 @@ def warm_in_background(app: App, delay_s: float = 1.0) -> threading.Timer:
     materializes every geometry and costs tens of seconds of CPU.
     """
     def _warm() -> None:
-        # Everything Home asks for on first paint, one after another through the single-flight
-        # get() so a browser that arrives mid-warm-up joins this work instead of repeating it.
-        for path in ("/api/runs", "/api/campaigns", "/api/leaders"):
+        # Only /api/runs: it is the multi-second computation Home's first paint waits on (now
+        # disk-cache backed after its first run). Campaigns/leaders warm themselves on first
+        # use (TTL-cached since) — warming them here serialized minutes of GIL-hogging parses
+        # ahead of every other request, which read as a frozen GUI after every restart.
+        for path in ("/api/runs",):
             try:
                 app.get(path, {})
             except Exception:  # noqa: BLE001 - a warm-up must never crash the process
@@ -1463,10 +1465,10 @@ def serve(root: Path, port: int = DEFAULT_PORT, open_browser: bool = True, runs:
     warm = warm_in_background(app)
     if open_browser:
         def _open() -> None:
-            # Open the tab once the run index is warm (bounded: never hold the browser back more
-            # than 30 s), so the first page load is not a long blank "Loading…".
+            # Open the tab promptly (bounded grace for the common warm-cache case): holding the
+            # browser for the full warm-up read as a dead GUI on a cold index.
             print("warming the run index (first start takes a few seconds)...", flush=True)
-            warm.warm_done.wait(30)
+            warm.warm_done.wait(5)
             webbrowser.open(url)
         threading.Thread(target=_open, daemon=True).start()
     try:

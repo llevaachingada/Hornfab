@@ -1,5 +1,15 @@
 # ISSUES
 
+## 2026-12-15 23:40 ET (Installed GUI lane) — GUI start-up freeze fixed; 3-D idle rendering remains
+
+- CLOSED: restart warm-up re-parsing the full run archive blocked every tab for minutes.
+  Disk-backed summary cache + walk/status/designs/leaders TTL caches landed; fresh-process
+  `list_runs` 149 s → 1.0 s. Owner server restarted onto the fix and verified live
+  (`/api/runs` 0.52 s).
+- OPEN (follow-up, not blocking): hw3d/view3d/installed 3-D viewers render unconditionally on
+  `requestAnimationFrame` (60 fps idle GPU/CPU); switch to render-on-demand. Static JS is
+  `no-store` (573 KB `app.js` re-downloads per reload) — versioned caching is a later cleanup.
+
 ## 2026-12-15 23:45 ET (Engineering) — E1 done; falsifier is Acoustics'
 
 - DONE: E1_D80 solved + gate replay published (`4debae98…`); neutral parity held, no neutral
