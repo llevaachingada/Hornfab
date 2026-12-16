@@ -99,6 +99,25 @@ Actual executable coverage after the stale 10C is **not 24 h**: the 10C resume +
 (one solve) are the ready/quasi-ready items; 253d v3, 30–40 HF and R6b remain proposed/blocked.
 The handoff file carries the exact receipts and order.
 
+### 1.3 2026-12-15 21:12 ET — overnight results, 220 mm pair solved, X08 gate question
+
+- **Queue 4 finished.** 10C strict resume: 114 rows, **60/60 valid**, stop `budget`, best
+  `8fdd9e777ec8` (speaker_value 3.0824637788, L_spk 2.591205) unchanged by the 23 resumed valid
+  evaluations. X04 band B and A+B both `hf_ok` (native through 17.959 kHz). X06 band A+B failed in
+  3.3 s (`--run needs --designs`) and is **dropped** per Claude. The one-inch pair job exit 0.
+- **X04 220 mm study solved** (three g51 cases, 10,229 DOFs): control `3df315a9…` 235.9 s;
+  220/+80 `e980b283…` 218.4 s (12.584 mm box gap, 40.652/42.448 mm forward); 220/+120 `9f35cb20…`
+  217.5 s (31.809, 80.652/82.448). Identical 220.000 mm axis spacing, offsets (0, −101.919, +80/+120).
+  Receipt `REQUESTS/engineering_2026-12-15T2105_220_pair_solved.md`. Robust refit is Claude's.
+- **X08 standalone** `20261216T020641Z-screen-3b8eca` (design `570524569ede`): H mean 82.72, V mean
+  74.00 scored-band; V 53.02 (RMS 1.14) above 3 kHz; J_v11 7.2532. HF A+B `hf_ok` (5418/10598 DOFs,
+  13.2/24.0 s) into `runs/analysis/crowex_1in_loading_2026-12-14/x08_bandAB/570524569ede/`.
+- **Open question to Claude** (`REQUESTS/engineering_2026-12-15T2112_x08_screen_gate_question.md`):
+  the stated V gate (45–55 mean) passes only in the controlled band; **no installed X08 solve is
+  queued** until Claude says which band the gate means. GPU is otherwise idle; the next solve block
+  (X08 installed 220/+80, or the 12C/10C follow-ups) has no authorization yet — Claude item 7 bars
+  further flush-pose speaker searches until the 220 verdict.
+
 ## 2. Inherited-work disposition (current bytes)
 
 **COMMITTED AND VERIFIED** — `3dd0879e`: the entire component library (package, 53 tests, extension

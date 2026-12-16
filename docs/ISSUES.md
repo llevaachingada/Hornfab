@@ -1,5 +1,18 @@
 # ISSUES
 
+## 2026-12-15 21:12 ET (Engineering) — 220 pair solved; X08 gate open; X06 dropped
+
+- DONE: X04 220 mm installed study (control, +80, +120) solved at g51; fields ready for the
+  acoustics robust refit.
+- DONE: 10C closed at 60/60 valid, best `8fdd9e777ec8` unchanged; no duplicate rows.
+- DROPPED: X06 band A+B (HF tool needs explicit `--designs`; Claude allowed the drop).
+- OPEN (Claude): does the X08 V gate (45–55 mean) apply to the scored band (X08 rejected) or the
+  controlled band (installed 220/+80 should be queued)? No installed X08 solve until answered.
+- OPEN (owner): no further GPU work is authorized beyond the X08 question; the next block
+  (X08 installed, 12C/10C follow-ups, R4 asymmetric controls after wiring) needs a verdict or a
+  new instruction.
+
+
 ## 2026-12-15 (repository integration pass 2) - evidence and coordination archived; live coordination stream open
 
 - CLOSED (integrator): 289 untracked paths and 3 modified docs. Grouped into two reviewable

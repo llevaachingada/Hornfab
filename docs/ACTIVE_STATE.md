@@ -1,5 +1,8 @@
 # ACTIVE_STATE — current pointer
 
+2026-12-15 (21:12 ET) — **Overnight results in; 220 mm one-inch pair solved; X08 awaiting one gate answer.** 10C strict resume closed 60/60 valid (114 rows, best `8fdd9e777ec8` speaker_value 3.0824637788 unchanged). X04 220 mm installed study solved as three g51 cases (control `3df315a9…`, 220/+80 `e980b283…`, 220/+120 `9f35cb20…`; 10,229 DOFs, 217–236 s; box gaps 20.000 / 12.584 / 31.809 mm; frame 40.652/80.652 and cone 42.448/82.448 mm forward). X08 standalone `570524569ede` H 82.72 / V 74.00 scored-band, V 53.02 (RMS 1.14) above 3 kHz, HF A+B `hf_ok`. X06 A+B dropped (tool needs explicit `--designs`). **No installed X08 solve queued**: Claude must say whether its V gate (45–55) applies to the scored or controlled band (`REQUESTS/engineering_2026-12-15T2112_x08_screen_gate_question.md`). GPU idle otherwise; no new flush-pose speaker search authorized until the 220 verdict.
+
+
 2026-12-15 (08:30 ET) — **R1 solved but its post-solve verification needs a fix; R6 solved; 12C f9e06
 and the 10C are v3; the GPU lock is stale on a dead 10C pid.** R1 `_r1b` is e9bb…, g51, 51 freqs,
 15,542 dof, 456.4 s, fields `0557032…`; its `fields_case_record` refused (likely the top-level pose

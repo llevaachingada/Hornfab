@@ -1,5 +1,22 @@
 # CONTINUITY
 
+## 2026-12-15 21:12 ET (Engineering) — 10C closed, 220 mm pair solved, X08 measured
+
+- 10C strict resume `20261215T075608Z-screen-6247e2`: 114 rows, 60/60 valid, stop `budget`;
+  best `8fdd9e777ec8` (speaker_value 3.0824637788, L_spk 2.591205) unchanged. The 12 pre-crash
+  rows were told exactly once and the in-flight candidate completed once; no duplicate row.
+- X04 220 mm installed study solved on `10in_28L` at fixed 220.000 mm spacing: control
+  `3df315a9…` 235.9 s, 220/+80 `e980b283…` 218.4 s, 220/+120 `9f35cb20…` 217.5 s; 51-pt g51,
+  10,229 DOFs, 25.4 mm exit keyed. Study gates: box gap 20.000 / 12.584 / 31.809 mm; frame and
+  cone forward 40.652/42.448 and 80.652/82.448 mm; all pass. Receipt
+  `REQUESTS/engineering_2026-12-15T2105_220_pair_solved.md`.
+- X08 standalone `20261216T020641Z-screen-3b8eca` H 82.72 / V 74.00 scored-band, V 53.02 (RMS
+  1.14) above 3 kHz; HF A+B `hf_ok`. Its installed 220/+80 run is gated on Claude's V-gate band
+  interpretation (`engineering_2026-12-15T2112_x08_screen_gate_question.md`). X06 A+B dropped.
+- `tools/analysis/oneinch_installed_pair.py` solved the pair it built; the night was relaunched
+  once for the X08 HF job after the controller had already exited (exit 0).
+
+
 ## 2026-12-15 21:15 ET (repository integration pass 2) - 289 untracked paths reconciled; 2 commits
 
 - **Starting state:** branch `task/rev55-sci-2026-12-11` in sync with upstream, no GPU lock, no
