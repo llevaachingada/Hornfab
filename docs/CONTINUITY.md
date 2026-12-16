@@ -1,5 +1,26 @@
 # CONTINUITY
 
+## 2026-12-15 22:xx ET (Engineering) — X08 installed 220/+80 solved; bounded refinement + spacing-first wiring landed
+
+- **Senior 21:18 decision applied (D-ENG-25):** X08 qualified on comparison bands H 1.2–12.7 /
+  V 2–12.7 kHz. One installed case solved exactly once on `10in_28L`: identity `d3f60ab1…f1ae`,
+  g51/51f, 9,867 dof, 210.8 s, fields `71f8b8d4…a9418`; spacing 220.000 mm recomputed from the
+  mesh, +80 mm projection (offset `[0, -93.708715, +80]`); study gates PASS 15.963/42.537/42.469 mm.
+  No nominal-control solve, no repeated standalone. Body/support/excursion UNPROVEN.
+- **Bounded CPU refinement (D-ENG-26):** `system/alignment_refinement.py` ports the senior coarse
+  scan + fine grid (0.00125 ms / 0.025 dB, exact 25-point verification); fires only on close
+  misses (−0.55 dB ≤ margin < 0), no new hard gate, scoring untouched. X04 900 Hz −0.388 → −0.193,
+  dd78 900 Hz −0.016 → +0.009, X08 robust pass at 850/875/900 Hz. Unsupported distinct from miss.
+- **Spacing-first wiring:** opt-in `search.speaker_placement {spacing_mm, projection_mm[, box]}`;
+  absent = legacy flush byte-identical; failure = explicit `speaker_placement_unsupported`.
+  Search-derived poses are provisional (~1 ulp / ~5–7 µm vs recorded case). Independent verifier
+  PASS ×5 claims; box-pin and reader-authority findings repaired.
+- **Tests:** 124 passed exit 0 (junitxml 124/0/0/0) — `tests/system/test_alignment_refinement.py`
+  + placement tests in `tests/test_rev6_speaker_fitness.py`. Receipt:
+  `REQUESTS/engineering_2026-12-15T2200_x08_installed_and_refinement.md`.
+- **Next:** Claude Acoustics compares X08 vs X04 at 220/+80 on stored fields; no further GPU work
+  authorized beyond that until a new instruction.
+
 ## 2026-12-15 21:12 ET (Engineering) — 10C closed, 220 mm pair solved, X08 measured
 
 - 10C strict resume `20261215T075608Z-screen-6247e2`: 114 rows, 60/60 valid, stop `budget`;

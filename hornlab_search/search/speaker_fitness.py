@@ -81,6 +81,9 @@ __all__ = [
     "PHYSICAL_IDENTITY_SCHEMA",
     "PRODUCER_MANIFEST_SCHEMA",
     "PhysicalIdentityError",
+    "PLACEMENT_ENV",
+    "PLACEMENT_BOX_KEY",
+    "PLACEMENT_KEYS",
     "UNSOLVED_VALUE",
     "angle_gate",
     "box_for_run",
@@ -93,7 +96,10 @@ __all__ = [
     "speaker_case_dir",
     "speaker_fitness",
     "speaker_identity",
+    "speaker_placement_of",
     "speaker_terms_for",
+    "spacing_pose_offset_from_mesh",
+    "spacing_pose_offset_mm",
     "verified_cache_decision",
     "verified_cache_request",
 ]
@@ -304,6 +310,202 @@ def box_for_run(cfg=None) -> str:
 
 
 CASE_CACHE_SUBDIR = "speaker_cases"
+
+
+#: Opt-in freestanding placement (owner amendment 2026-12-15: start from vertical driver spacing).
+#: The block is ``{"spacing_mm": <axis-to-axis>, "projection_mm": <foremost point ahead of the
+#: baffle>[, "box": <speaker_solve.BOXES key>]}``.  The validated
+#: :class:`~hornlab_search.config.SearchSettings.speaker_placement` field is authoritative; a raw
+#: ``cfg.raw["search"]["speaker_placement"]`` is read too and must agree with it.  The env mirror
+#: ``HORNLAB_SPEAKER_PLACEMENT`` (JSON, or ``"220,80"``) is the last fallback, for exactly the
+#: reason :func:`box_for_run`'s env route exists.  Absent block == the historical flush placement,
+#: byte-identical replay.
+PLACEMENT_ENV = "HORNLAB_SPEAKER_PLACEMENT"
+PLACEMENT_KEY = "speaker_placement"
+PLACEMENT_KEYS = ("spacing_mm", "projection_mm")
+#: Optional key: the pinned cabinet/woofer.  Without it the placement inherits ``box_for_run``,
+#: which defaults to ``"12in"`` -- a 10in_28L design would then be placed on the wrong driver
+#: height (dy off by 29 mm for the 10in_28L / 12in pair), so a search that means a specific box
+#: should pin it here.
+PLACEMENT_BOX_KEY = "box"
+
+#: Quadrant code -> the mirror axes that restore the whole horn from its fundamental domain.
+#: ``mirror_quarter`` runs both axes, so the quarter is handled separately.
+_QUADRANT_MIRROR_AXES: dict[str, tuple[int, ...] | None] = {"1234": None, "14": (0,), "12": (1,),
+                                                            "1": (0, 1)}
+
+
+def _validated_placement(block, where: str) -> dict:
+    """One placement block as ``{spacing_mm, projection_mm[, box]}``, or :class:`ValueError`."""
+    from ..system.speaker_solve import BOXES
+
+    if not isinstance(block, dict):
+        raise ValueError(f"{where} must be a mapping with {list(PLACEMENT_KEYS)} "
+                         f"(and optionally {PLACEMENT_BOX_KEY!r}), got {block!r}")
+    unknown = set(block) - set(PLACEMENT_KEYS) - {PLACEMENT_BOX_KEY}
+    if unknown:
+        raise ValueError(f"{where}: unknown key(s) {sorted(unknown)}; expected "
+                         f"{list(PLACEMENT_KEYS)} and optionally {PLACEMENT_BOX_KEY!r}")
+    values: dict = {}
+    for key in PLACEMENT_KEYS:
+        if key not in block:
+            raise ValueError(f"{where}.{key} is required")
+        try:
+            values[key] = float(block[key])
+        except (TypeError, ValueError):
+            raise ValueError(f"{where}.{key} must be a number, got {block[key]!r}") from None
+        if not np.isfinite(values[key]):
+            raise ValueError(f"{where}.{key} must be finite, got {block[key]!r}")
+    if values["spacing_mm"] <= 0.0:
+        raise ValueError(f"{where}.spacing_mm must be positive (axis-to-axis spacing), "
+                         f"got {values['spacing_mm']!r}")
+    if block.get(PLACEMENT_BOX_KEY) is not None:
+        box = str(block[PLACEMENT_BOX_KEY]).strip()
+        if box not in BOXES:
+            raise ValueError(f"{where}.{PLACEMENT_BOX_KEY} {box!r} is not a wired speaker box; "
+                             f"known {sorted(BOXES)}")
+        values[PLACEMENT_BOX_KEY] = box
+    return values
+
+
+def speaker_placement_of(cfg=None) -> dict | None:
+    """The opt-in ``search.speaker_placement`` block, or ``None`` for the flush placement.
+
+    Sources, in order, and never mixed silently:
+
+    1. ``cfg.search.speaker_placement`` (the validated config field);
+    2. ``cfg.raw["search"]["speaker_placement"]`` (the same block before validation);
+    3. env ``HORNLAB_SPEAKER_PLACEMENT`` (JSON, or ``"spacing,projection"``).
+
+    When (1) and (2) are both present they must resolve to the same block; a disagreement raises
+    instead of picking one.  ``spacing_mm``/``projection_mm`` are required and finite
+    (``spacing_mm`` positive; ``projection_mm`` is the foremost horn point ahead of the baffle, so
+    negative is behind it).  The optional ``"box"`` names the cabinet/woofer and must be a
+    :data:`speaker_solve.BOXES` key; without it the caller falls back to :func:`box_for_run`.
+    Any malformed block raises :class:`ValueError` with the reason: a caller must record an
+    explicit refusal, never fall back to flush.
+
+    A returned offset is a **search-derived, provisional** placement: it is not the recorded
+    installed case's identity (see :func:`spacing_pose_offset_mm`).
+    """
+    field_block = None
+    raw_block = None
+    if cfg is not None:
+        field_block = getattr(getattr(cfg, "search", None), "speaker_placement", None)
+        raw = getattr(cfg, "raw", None)
+        if isinstance(raw, dict):
+            raw_search = raw.get("search")
+            if isinstance(raw_search, dict):
+                raw_block = raw_search.get(PLACEMENT_KEY)
+    if field_block is not None and raw_block is not None:
+        field_values = _validated_placement(field_block, f"search.{PLACEMENT_KEY}")
+        raw_values = _validated_placement(raw_block, f"{PLACEMENT_KEY} (config raw)")
+        if field_values != raw_values:
+            raise ValueError(
+                f"search.{PLACEMENT_KEY} disagrees between the validated search section "
+                f"({field_values!r}) and the raw config ({raw_values!r}); refusing to pick one "
+                "silently")
+        return field_values
+    if field_block is not None:
+        return _validated_placement(field_block, f"search.{PLACEMENT_KEY}")
+    if raw_block is not None:
+        return _validated_placement(raw_block, f"{PLACEMENT_KEY} (config raw)")
+    env = os.environ.get(PLACEMENT_ENV, "").strip()
+    if not env:
+        return None
+    try:
+        block = json.loads(env)
+    except ValueError:
+        parts = [p for p in env.replace(";", ",").split(",") if p.strip()]
+        block = dict(zip(PLACEMENT_KEYS, parts))
+    return _validated_placement(block, PLACEMENT_ENV)
+
+
+def spacing_pose_offset_mm(points_mm, tris, tags, box: str, spacing_mm: float,
+                           projection_mm: float, *, quadrants: str | None = None
+                           ) -> tuple[float, float, float]:
+    """The additive pose offset ``[dx, dy, dz]`` mm for one spacing-first placement.
+
+    Exactly the 2026-12-15 handoff transform, in the centred cabinet frame, millimetres::
+
+        horn_axis_y  = woofer_y (BOXES[box]["driver_y_m"]) + spacing_mm
+        translate_y  = horn_axis_y - throat_ring_centroid_y      # THROAT vertices, never the mouth
+        translate_z  = projection_mm - max(local_z)
+        offset       = translate - nominal_translation_m           # additive, dx = 0
+
+    The horn axis comes from the throat **ring centroid** (tag :data:`speaker_solve.THROAT`), not
+    from the mouth midpoint: on an asymmetric horn those differ, and copying an offset across
+    designs is forbidden.  ``points_mm``/``tris``/``tags`` is a built horn mesh (``tags`` are the
+    per-triangle physical tags, as :func:`speaker_solve.read_mesh` returns them); when
+    ``quadrants`` names a fundamental-domain mesh the surface is expanded symmetrically first, so
+    the throat centroid and the envelope are those of the whole horn.
+
+    Raises :class:`ValueError` with the reason for an unknown box, a malformed mesh, a missing
+    throat tag, or a non-finite input: the caller must refuse, never assume flush.
+
+    The result is a **provisional, search-derived** offset, not the recorded installed case's
+    identity: the search mesh differs from the installed rebuild in envelope (about 5-7 um on
+    X04/X08) and the float serialisation differs by roughly one ulp, so a placement-enabled
+    search builds and verifies its own installed case instead of reproducing the recorded one.
+    Final cases re-derive the offset through the installed build; never force bit-exact reuse.
+    """
+    from ..system import speaker_solve as solver
+
+    if box not in solver.BOXES:
+        raise ValueError(f"box {box!r} is not a wired speaker box; known {sorted(solver.BOXES)}")
+    for name, value in (("spacing_mm", spacing_mm), ("projection_mm", projection_mm)):
+        try:
+            finite = np.isfinite(float(value))
+        except (TypeError, ValueError):
+            finite = False
+        if not finite:
+            raise ValueError(f"{name} must be a finite number, got {value!r}")
+    if float(spacing_mm) <= 0.0:
+        raise ValueError(f"spacing_mm must be positive, got {spacing_mm!r}")
+
+    points = np.asarray(points_mm, float)
+    triangles = np.asarray(tris, int)
+    tri_tags = np.asarray(tags, int).ravel()
+    if points.ndim != 2 or points.shape[1] != 3 or points.shape[0] == 0:
+        raise ValueError(f"horn points must be (n, 3) in mm, got {points.shape}")
+    if triangles.ndim != 2 or triangles.shape[1] != 3 or triangles.shape[0] != tri_tags.size:
+        raise ValueError(f"need one tag per triangle: tris {triangles.shape}, "
+                         f"tags {tri_tags.shape}")
+    if not np.all(np.isfinite(points)):
+        raise ValueError("horn points carry non-finite coordinates")
+
+    if quadrants is not None:
+        code = str(quadrants)
+        if code not in _QUADRANT_MIRROR_AXES:
+            raise ValueError(f"unknown quadrants {quadrants!r}; known {sorted(_QUADRANT_MIRROR_AXES)}")
+        axes = _QUADRANT_MIRROR_AXES[code]
+        if axes == (0, 1):
+            points, triangles, tri_tags = solver.mirror_quarter(points, triangles, tri_tags)
+        elif axes is not None:
+            points, triangles, tri_tags = solver.mirror_axis(points, triangles, tri_tags, axes[0])
+
+    throat = tri_tags == int(solver.THROAT)
+    if not throat.any():
+        raise ValueError(f"the built horn mesh has no throat (tag {int(solver.THROAT)}) triangles; "
+                         "the horn axis must come from the throat ring, never a mouth midpoint")
+    ring = points[np.unique(triangles[throat])]
+    horn_axis_y = 1.0e3 * float(solver.BOXES[box]["driver_y_m"]) + float(spacing_mm)
+    translate_y = horn_axis_y - float(ring[:, 1].mean())
+    translate_z = float(projection_mm) - float(points[:, 2].max())
+    nominal = np.asarray(solver.nominal_translation_m(points * 1.0e-3, box), float) * 1.0e3
+    return (0.0, translate_y - float(nominal[1]), translate_z - float(nominal[2]))
+
+
+def spacing_pose_offset_from_mesh(mesh_path, box: str, *, spacing_mm: float,
+                                  projection_mm: float, quadrants: str | None = None
+                                  ) -> tuple[float, float, float]:
+    """:func:`spacing_pose_offset_mm` from a built horn ``.msh`` (metres on disk), no solver."""
+    from ..system import speaker_solve as solver
+
+    points_m, triangles, tri_tags = solver.read_mesh(Path(mesh_path))
+    return spacing_pose_offset_mm(points_m * 1.0e3, triangles, tri_tags, box,
+                                  spacing_mm, projection_mm, quadrants=quadrants)
+
 
 
 def _pose_key(pose_offset_mm) -> list[float] | str:

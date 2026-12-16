@@ -180,6 +180,11 @@ class SearchSettings:
                                        # objective J) | 'home_w1_v1' (research Home fitness from
                                        # the W1 measurement, search/home_fitness.py; J kept as
                                        # terms['J_v11'])
+    speaker_placement: dict | None = None  # owner amendment 2026-12-15 (spacing-first), opt-in:
+                                       # {spacing_mm, projection_mm} for speaker_v1 installed
+                                       # evaluations; absent = historical flush placement,
+                                       # byte-identical replay. Parsed/validated in
+                                       # search/speaker_fitness.speaker_placement_of.
 
 
 @dataclass
@@ -1719,7 +1724,8 @@ def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str |
     search = _build(SearchSettings, _require(raw, "search", where), f"{where}:search",
                     optional=("popsize", "infeasible_penalty", "restarts", "qd", "pipeline_prefetch",
                               "budget_counts", "max_attempts", "links", "warm_start",
-                              "surrogate", "error_policy", "record_gate", "fitness"))
+                              "surrogate", "error_policy", "record_gate", "fitness",
+                              "speaker_placement"))
     if "popsize" not in raw["search"]:
         search.popsize = None
     if "budget_counts" not in raw["search"]:

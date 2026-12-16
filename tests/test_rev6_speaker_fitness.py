@@ -1968,3 +1968,398 @@ def test_a_refused_solve_leaves_no_reusable_artifact_and_a_retry_can_succeed(tmp
     with np.load(case_dir / "fields.npz") as z:
         assert np.array_equal(np.asarray(z["freqs_hz"], dtype=float),
                               np.asarray(installed_frequencies(), dtype=float))
+
+
+# --------------------------------------------------------------------------- spacing-first placement
+#: A minimal asymmetric horn: a planar throat ring at y = 0 (centroid), a mouth whose midpoint is
+#: 16.67 mm below it, and max(local_z) = 100 mm.  Millimetres, as the helper takes them.
+_THROAT_MESH = (
+    np.array([[0.0, -10.0, 5.0], [0.0, 10.0, 5.0], [0.0, 0.0, 5.0],
+              [-30.0, -50.0, 100.0], [30.0, -50.0, 100.0], [0.0, 50.0, 100.0]]),
+    np.array([[0, 1, 2],
+              [0, 3, 4], [0, 4, 1], [1, 4, 5], [1, 5, 2], [2, 5, 3], [2, 3, 0]]),
+    np.array([2, 1, 1, 1, 1, 1, 1]),
+)
+
+
+def _placement_cfg(cfg, block):
+    """A cfg whose raw ``search:`` block carries the opt-in placement (the validated dataclass
+    does not know the key yet, so the reader is cfg.raw-based by design)."""
+    raw = dict(cfg.raw)
+    raw["search"] = dict(raw["search"], speaker_placement=block)
+    return dataclasses.replace(cfg, raw=raw)
+
+
+def test_spacing_pose_offset_is_the_handoff_transform():
+    """horn_axis_y = woofer_y + spacing; translate_y = axis - THROAT centroid y; dz = projection."""
+    points, tris, tags = _THROAT_MESH
+    offset = sf.spacing_pose_offset_mm(points, tris, tags, "10in_28L", 220.0, 80.0)
+    # nominal flush translation: (0, top 235 + GAP 20 - min(y) -50, -max(z) -100) = (0, 305, -100)
+    # translate: (0, 94 + 220 - 0 = 314, 80 - 100 = -20) -> additive (0, 9, 80)
+    assert offset == pytest.approx((0.0, 9.0, 80.0))
+    # The mouth midpoint is deliberately NOT the axis: it would give dy = 25.67.
+    assert offset[1] != pytest.approx(25.6666666, abs=1e-3)
+    assert offset[0] == 0.0
+
+
+def test_spacing_pose_offset_uses_the_box_driver_y_and_refuses_an_unknown_box():
+    points, tris, tags = _THROAT_MESH
+    ten = sf.spacing_pose_offset_mm(points, tris, tags, "10in_28L", 220.0, 80.0)
+    twelve = sf.spacing_pose_offset_mm(points, tris, tags, "12in", 220.0, 80.0)
+    # driver_y rises by 46 mm while the taller 12-inch cabinet raises the nominal rim by 75 mm.
+    assert twelve[1] - ten[1] == pytest.approx(1.0e3 * ((0.14 - 0.094) - (0.62 - 0.47) / 2.0))
+    with pytest.raises(ValueError, match="not a wired speaker box"):
+        sf.spacing_pose_offset_mm(points, tris, tags, "15in", 220.0, 80.0)
+
+
+def test_spacing_pose_offset_moves_only_with_the_projection():
+    points, tris, tags = _THROAT_MESH
+    near = sf.spacing_pose_offset_mm(points, tris, tags, "10in_28L", 220.0, 80.0)
+    far = sf.spacing_pose_offset_mm(points, tris, tags, "10in_28L", 220.0, 120.0)
+    assert far[2] - near[2] == pytest.approx(40.0)
+    assert far[0] == near[0] and far[1] == near[1]
+
+
+def test_spacing_pose_offset_refuses_a_missing_throat_tag():
+    points, tris, tags = _THROAT_MESH
+    no_throat = np.where(tags == 2, 1, tags)
+    with pytest.raises(ValueError, match="no throat"):
+        sf.spacing_pose_offset_mm(points, tris, no_throat, "10in_28L", 220.0, 80.0)
+
+
+@pytest.mark.parametrize("bad", [0.0, -220.0, float("nan")])
+def test_spacing_pose_offset_refuses_a_bad_spacing(bad):
+    points, tris, tags = _THROAT_MESH
+    with pytest.raises(ValueError):
+        sf.spacing_pose_offset_mm(points, tris, tags, "10in_28L", bad, 80.0)
+
+
+def test_spacing_pose_offset_refuses_malformed_inputs():
+    points, tris, tags = _THROAT_MESH
+    with pytest.raises(ValueError, match="finite"):
+        sf.spacing_pose_offset_mm(points, tris, tags, "10in_28L", 220.0, float("inf"))
+    with pytest.raises(ValueError, match="points must be"):
+        sf.spacing_pose_offset_mm(points[:, :2], tris, tags, "10in_28L", 220.0, 80.0)
+    with pytest.raises(ValueError, match="one tag per triangle"):
+        sf.spacing_pose_offset_mm(points, tris, tags[:-1], "10in_28L", 220.0, 80.0)
+    with pytest.raises(ValueError, match="unknown quadrants"):
+        sf.spacing_pose_offset_mm(points, tris, tags, "10in_28L", 220.0, 80.0, quadrants="12a")
+
+
+def _quarter_mesh():
+    """The x >= 0, y >= 0 fundamental domain of a synthetic symmetric horn (mm)."""
+    points = np.array([[0.0, 0.0, 5.0], [6.0, 0.0, 5.0], [0.0, 4.0, 5.0],
+                       [0.0, 0.0, 90.0], [20.0, 0.0, 90.0], [0.0, 40.0, 90.0]])
+    tris = np.array([[0, 2, 1],
+                     [0, 1, 4], [0, 4, 3], [1, 2, 5], [1, 5, 4], [2, 0, 3], [2, 3, 5]])
+    tags = np.array([2, 1, 1, 1, 1, 1, 1])
+    return points, tris, tags
+
+
+def test_spacing_pose_offset_expands_a_fundamental_domain_to_the_whole_horn():
+    """A quarter mesh must give the whole-horn throat centroid, not the quarter's."""
+    from hornlab_search.system import speaker_solve as solver
+
+    points, tris, tags = _quarter_mesh()
+    full = solver.mirror_quarter(points, tris, tags)
+    whole = sf.spacing_pose_offset_mm(full[0], full[1], full[2], "10in_28L", 220.0, 80.0)
+    quarter = sf.spacing_pose_offset_mm(points, tris, tags, "10in_28L", 220.0, 80.0,
+                                        quadrants="1")
+    assert quarter == pytest.approx(whole)
+    # whole horn: throat centroid y = 0, min y = -40, max z = 90 -> (0, 94+220-0-295, 80)
+    assert whole == pytest.approx((0.0, 19.0, 80.0))
+    # The quarter alone is biased in both y and min(y): proof the expansion matters.
+    assert sf.spacing_pose_offset_mm(points, tris, tags, "10in_28L", 220.0, 80.0) != pytest.approx(
+        whole)
+
+    # x >= 0 half (y signed) with quadrants "14" and the y >= 0 half with "12" both restore it.
+    full_points, full_tris, full_tags = full
+    keep_x = full_points[full_tris][:, :, 0].min(axis=1) >= 0.0
+    half_x = _subset(full_points, full_tris, full_tags, keep_x)
+    assert sf.spacing_pose_offset_mm(*half_x, "10in_28L", 220.0, 80.0,
+                                     quadrants="14") == pytest.approx(whole)
+    keep_y = full_points[full_tris][:, :, 1].min(axis=1) >= 0.0
+    half_y = _subset(full_points, full_tris, full_tags, keep_y)
+    assert sf.spacing_pose_offset_mm(*half_y, "10in_28L", 220.0, 80.0,
+                                     quadrants="12") == pytest.approx(whole)
+
+
+def _subset(points, tris, tags, keep):
+    kept = np.asarray(tris)[keep]
+    used = sorted({int(i) for i in kept.ravel()})
+    remap = {old: new for new, old in enumerate(used)}
+    return (np.asarray(points, float)[used],
+            np.array([[remap[int(i)] for i in tri] for tri in kept]),
+            np.asarray(tags)[keep])
+
+
+def test_spacing_pose_offset_from_mesh_reads_a_written_msh(tmp_path):
+    from hornlab_search.system import speaker_solve as solver
+
+    points, tris, tags = _THROAT_MESH
+    path = tmp_path / "horn_full.msh"
+    solver.write_mesh(path, points * 1.0e-3, tris, tags)
+    assert sf.spacing_pose_offset_from_mesh(path, "10in_28L", spacing_mm=220.0,
+                                            projection_mm=80.0) == pytest.approx((0.0, 9.0, 80.0))
+
+
+def test_speaker_placement_is_none_by_default(monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    assert sf.speaker_placement_of(None) is None
+    assert sf.speaker_placement_of(type("C", (), {"raw": {"search": {}}})()) is None
+
+
+def test_speaker_placement_reads_the_raw_search_block(monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    cfg = type("C", (), {"raw": {"search": {"speaker_placement": {"spacing_mm": 220,
+                                                                 "projection_mm": 80}}}})()
+    assert sf.speaker_placement_of(cfg) == {"spacing_mm": 220.0, "projection_mm": 80.0}
+
+
+def _field_cfg(cfg, block, *, raw_block=None):
+    """A config whose *validated* search field carries the block (the parent's new field)."""
+    raw = dict(cfg.raw)
+    raw["search"] = dict(raw["search"])
+    if raw_block is not None:
+        raw["search"]["speaker_placement"] = raw_block
+    return dataclasses.replace(cfg, search=dataclasses.replace(cfg.search,
+                                                              speaker_placement=block),
+                               raw=raw)
+
+
+def test_speaker_placement_reads_the_validated_search_field(smoke_cfg, monkeypatch):
+    """A programmatic Config with the field set but no raw copy must not be silently ignored."""
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    cfg = _field_cfg(smoke_cfg, {"spacing_mm": 220, "projection_mm": 80})
+    assert "speaker_placement" not in cfg.raw["search"]
+    assert sf.speaker_placement_of(cfg) == {"spacing_mm": 220.0, "projection_mm": 80.0}
+
+
+def test_speaker_placement_prefers_the_field_and_accepts_an_agreeing_raw_copy(smoke_cfg,
+                                                                            monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    cfg = _field_cfg(smoke_cfg, {"spacing_mm": 220.0, "projection_mm": 80.0, "box": "10in_28L"},
+                     raw_block={"spacing_mm": 220, "projection_mm": 80, "box": "10in_28L"})
+    assert sf.speaker_placement_of(cfg) == {"spacing_mm": 220.0, "projection_mm": 80.0,
+                                            "box": "10in_28L"}
+
+
+def test_speaker_placement_refuses_a_raw_and_field_disagreement(smoke_cfg, monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    cfg = _field_cfg(smoke_cfg, {"spacing_mm": 220, "projection_mm": 80},
+                     raw_block={"spacing_mm": 220, "projection_mm": 100})
+    with pytest.raises(ValueError, match="refusing to pick one silently"):
+        sf.speaker_placement_of(cfg)
+    different_box = _field_cfg(smoke_cfg, {"spacing_mm": 220, "projection_mm": 80},
+                              raw_block={"spacing_mm": 220, "projection_mm": 80,
+                                         "box": "12in"})
+    with pytest.raises(ValueError, match="refusing to pick one silently"):
+        sf.speaker_placement_of(different_box)
+
+
+def test_speaker_placement_may_pin_its_box(monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    cfg = type("C", (), {"raw": {"search": {"speaker_placement": {
+        "spacing_mm": 220, "projection_mm": 80, "box": "10in_28L"}}}})()
+    block = sf.speaker_placement_of(cfg)
+    assert block == {"spacing_mm": 220.0, "projection_mm": 80.0, "box": "10in_28L"}
+    # The pinned box drives the transform: 10in_28L, not the 12in default.
+    points, tris, tags = _THROAT_MESH
+    pinned = sf.spacing_pose_offset_mm(points, tris, tags, block["box"], 220.0, 80.0)
+    assert pinned == pytest.approx((0.0, 9.0, 80.0))
+    default = sf.spacing_pose_offset_mm(points, tris, tags, sf.box_for_run(None), 220.0, 80.0)
+    assert pinned[1] - default[1] == pytest.approx(29.0)      # the 12in default sits 29 mm lower
+
+
+def test_speaker_placement_without_a_box_keeps_box_for_run(monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    cfg = type("C", (), {"raw": {"search": {"speaker_placement": {"spacing_mm": 220,
+                                                                 "projection_mm": 80}}}})()
+    assert "box" not in sf.speaker_placement_of(cfg)
+
+
+@pytest.mark.parametrize("box", ["15in", "10in_28l", ""])
+def test_speaker_placement_refuses_an_unknown_box(box, monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    cfg = type("C", (), {"raw": {"search": {"speaker_placement": {
+        "spacing_mm": 220, "projection_mm": 80, "box": box}}}})()
+    with pytest.raises(ValueError, match="not a wired speaker box"):
+        sf.speaker_placement_of(cfg)
+
+
+def test_speaker_placement_env_mirror(monkeypatch):
+    monkeypatch.setenv(sf.PLACEMENT_ENV, '{"spacing_mm": 220, "projection_mm": 80}')
+    assert sf.speaker_placement_of(None) == {"spacing_mm": 220.0, "projection_mm": 80.0}
+    monkeypatch.setenv(sf.PLACEMENT_ENV, "220,80")
+    assert sf.speaker_placement_of(None) == {"spacing_mm": 220.0, "projection_mm": 80.0}
+    monkeypatch.setenv(sf.PLACEMENT_ENV, "not a placement")
+    with pytest.raises(ValueError):
+        sf.speaker_placement_of(None)
+
+
+@pytest.mark.parametrize("block, match", [
+    ({"spacing_mm": 220}, "projection_mm is required"),
+    ({"projection_mm": 80}, "spacing_mm is required"),
+    ({"spacing_mm": 0, "projection_mm": 80}, "spacing_mm must be positive"),
+    ({"spacing_mm": "wide", "projection_mm": 80}, "spacing_mm must be a number"),
+    ({"spacing_mm": 220, "projection_mm": 80, "extra": 1}, "unknown key"),
+    (["220", "80"], "must be a mapping"),
+])
+def test_speaker_placement_refuses_a_malformed_block(monkeypatch, block, match):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    cfg = type("C", (), {"raw": {"search": {"speaker_placement": block}}})()
+    with pytest.raises(ValueError, match=match):
+        sf.speaker_placement_of(cfg)
+
+
+def test_a_placement_block_is_absent_from_a_legacy_config(smoke_cfg, tmp_path, monkeypatch):
+    """Default-off: the speaker call is exactly the historical one and no placement key appears."""
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    seen: dict = {}
+
+    def capture(design, cfg, **kwargs):
+        seen.update(kwargs)
+        return 0.5, {"fitness_id": sf.FITNESS_ID, "speaker_status": "solved"}
+
+    def never_read(*args, **kwargs):
+        raise AssertionError("a flush candidate must not read the built mesh for a pose")
+
+    monkeypatch.setattr(sf, "speaker_terms_for", capture)
+    monkeypatch.setattr(sf, "spacing_pose_offset_from_mesh", never_read)
+    cfg = fast_cfg(smoke_cfg, fitness="speaker_v1")
+    ev = _run_eval(tmp_path / "a", cfg, monkeypatch)
+    assert "pose_offset_mm" not in seen
+    assert "box" not in seen                  # the historical call passes neither
+    assert not any(k.startswith("speaker_placement") for k in ev.terms)
+    assert ev.objective == pytest.approx(0.5)
+    assert ev.terms["speaker_status"] == "solved"
+    assert ev.terms["fitness_id"] == sf.FITNESS_ID
+
+
+def test_a_placement_block_derives_the_pose_and_passes_it(smoke_cfg, tmp_path, monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    seen: dict = {}
+    derive: dict = {}
+
+    def capture(design, cfg, **kwargs):
+        seen.update(kwargs)
+        return 0.5, {"fitness_id": sf.FITNESS_ID, "speaker_status": "solved"}
+
+    def derived(mesh_path, box, *, spacing_mm, projection_mm, quadrants=None):
+        derive.update({"mesh_path": str(mesh_path), "box": box,
+                       "spacing_mm": spacing_mm, "projection_mm": projection_mm,
+                       "quadrants": quadrants})
+        return (0.0, -101.91851991984834, 80.0)
+
+    monkeypatch.setattr(sf, "speaker_terms_for", capture)
+    monkeypatch.setattr(sf, "spacing_pose_offset_from_mesh", derived)
+    cfg = _placement_cfg(fast_cfg(smoke_cfg, fitness="speaker_v1"),
+                         {"spacing_mm": 220.0, "projection_mm": 80.0})
+    ev = _run_eval(tmp_path / "b", cfg, monkeypatch)
+    assert seen["pose_offset_mm"] == pytest.approx((0.0, -101.91851991984834, 80.0))
+    assert (derive["spacing_mm"], derive["projection_mm"]) == (220.0, 80.0)
+    assert derive["box"] == sf.box_for_run(cfg)
+    # The installed build gets the SAME box the offset was derived on, not its own default.
+    assert seen["box"] == derive["box"] == sf.box_for_run(cfg)
+    assert ev.terms["speaker_placement_spacing_mm"] == 220.0
+    assert ev.terms["speaker_placement_projection_mm"] == 80.0
+    assert ev.terms["speaker_placement_box"] == sf.box_for_run(cfg)
+    assert ev.terms["speaker_status"] == "solved"
+    assert ev.objective == pytest.approx(0.5)
+
+
+def test_a_pinned_box_reaches_the_installed_build_as_well_as_the_offset(smoke_cfg, tmp_path,
+                                                                       monkeypatch):
+    """A pinned block must not derive on 10in_28L and then build/score on the 12in default."""
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    seen: dict = {}
+    derive: dict = {}
+
+    def capture(design, cfg, **kwargs):
+        seen.update(kwargs)
+        return 0.5, {"fitness_id": sf.FITNESS_ID, "speaker_status": "solved"}
+
+    def derived(mesh_path, box, *, spacing_mm, projection_mm, quadrants=None):
+        derive["box"] = box
+        return (0.0, -93.70871510346467, 80.0)
+
+    monkeypatch.setattr(sf, "speaker_terms_for", capture)
+    monkeypatch.setattr(sf, "spacing_pose_offset_from_mesh", derived)
+    cfg = _placement_cfg(fast_cfg(smoke_cfg, fitness="speaker_v1"),
+                         {"spacing_mm": 220.0, "projection_mm": 80.0, "box": "10in_28L"})
+    assert sf.box_for_run(cfg) == "12in"          # the run default really is elsewhere
+    ev = _run_eval(tmp_path / "pinned", cfg, monkeypatch)
+    assert derive["box"] == "10in_28L"
+    assert seen["box"] == "10in_28L"              # speaker_terms_for is told the pinned box
+    assert seen["pose_offset_mm"] == pytest.approx((0.0, -93.70871510346467, 80.0))
+    assert ev.terms["speaker_placement_box"] == "10in_28L"
+    assert ev.terms["speaker_status"] == "solved"
+
+
+def test_a_validated_field_block_reaches_the_evaluator(smoke_cfg, tmp_path, monkeypatch):
+    """The validated ``search.speaker_placement`` field alone must enable the placement."""
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+    seen: dict = {}
+    derive: dict = {}
+
+    def capture(design, cfg, **kwargs):
+        seen.update(kwargs)
+        return 0.5, {"fitness_id": sf.FITNESS_ID, "speaker_status": "solved"}
+
+    def derived(mesh_path, box, *, spacing_mm, projection_mm, quadrants=None):
+        derive["box"] = box
+        return (0.0, -93.70871510346467, 80.0)
+
+    monkeypatch.setattr(sf, "speaker_terms_for", capture)
+    monkeypatch.setattr(sf, "spacing_pose_offset_from_mesh", derived)
+    cfg = _field_cfg(fast_cfg(smoke_cfg, fitness="speaker_v1"),
+                     {"spacing_mm": 220.0, "projection_mm": 80.0, "box": "10in_28L"})
+    assert "speaker_placement" not in cfg.raw["search"]
+    ev = _run_eval(tmp_path / "field", cfg, monkeypatch)
+    assert derive["box"] == seen["box"] == "10in_28L"
+    assert seen["pose_offset_mm"] == pytest.approx((0.0, -93.70871510346467, 80.0))
+    assert ev.terms["speaker_placement_box"] == "10in_28L"
+    assert ev.objective == pytest.approx(0.5)
+
+
+def test_an_underivable_placement_is_a_refusal_not_a_flush_fallback(smoke_cfg, tmp_path,
+                                                                   monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+
+    def refuse(*args, **kwargs):
+        raise ValueError("the built horn mesh has no throat tag")
+
+    def never(*args, **kwargs):
+        raise AssertionError("an underivable placement must not fall back to a flush solve")
+
+    monkeypatch.setattr(sf, "speaker_terms_for", never)
+    monkeypatch.setattr(sf, "spacing_pose_offset_from_mesh", refuse)
+    cfg = _placement_cfg(fast_cfg(smoke_cfg, fitness="speaker_v1"),
+                         {"spacing_mm": 220.0, "projection_mm": 80.0})
+    ev = _run_eval(tmp_path / "c", cfg, monkeypatch)
+    assert ev.terms["speaker_status"] == "speaker_placement_unsupported"
+    assert ev.terms["fitness_id"] == sf.FITNESS_ID
+    assert "no throat tag" in ev.terms["speaker_reason"]
+    assert ev.terms["speaker_l_spk"] is None
+    assert ev.objective == sf.UNSOLVED_VALUE
+    assert ev.terms["speaker_value"] == sf.UNSOLVED_VALUE
+    # The requested placement is still visible, and the v11 J is preserved beside it.
+    assert ev.terms["speaker_placement_spacing_mm"] == 220.0
+    assert ev.terms["speaker_placement_projection_mm"] == 80.0
+    assert "J_v11" in ev.terms and "F" in ev.terms
+
+
+def test_a_malformed_placement_block_is_a_refusal_not_a_flush_solve(smoke_cfg, tmp_path,
+                                                                   monkeypatch):
+    monkeypatch.delenv(sf.PLACEMENT_ENV, raising=False)
+
+    def never(*args, **kwargs):
+        raise AssertionError("a malformed placement must not fall back to a flush solve")
+
+    monkeypatch.setattr(sf, "speaker_terms_for", never)
+    cfg = _placement_cfg(fast_cfg(smoke_cfg, fitness="speaker_v1"),
+                         {"spacing_mm": 0.0, "projection_mm": 80.0})
+    ev = _run_eval(tmp_path / "d", cfg, monkeypatch)
+    assert ev.terms["speaker_status"] == "speaker_placement_unsupported"
+    assert "spacing_mm must be positive" in ev.terms["speaker_reason"]
+    assert ev.objective == sf.UNSOLVED_VALUE

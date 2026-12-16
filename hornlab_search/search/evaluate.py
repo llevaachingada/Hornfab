@@ -1082,7 +1082,7 @@ def evaluate(design: Design, space, cfg, mode: str, run_dir, store, backend, *,
         if fitness_key == "speaker_v1":
             # Rev 6.2 §3.3 (OD-8, opt-in): speaker_v1 = L_spk + kappa*F, beside the Home branch.
             # A gated/failed candidate returns UNSOLVED_VALUE with its own status terms.
-            from .speaker_fitness import speaker_terms_for
+            from . import speaker_fitness as sf
 
             # The speaker score splices the standalone horn response above the installed solve's
             # top frequency, but _persist writes response.npz only AFTER this call.  Write the
@@ -1091,9 +1091,63 @@ def evaluate(design: Design, space, cfg, mode: str, run_dir, store, backend, *,
             # not (smoke runs 20261212T054310Z-screen-75010c and 20261212T123200Z-screen-a734ae).
             design_dir.mkdir(parents=True, exist_ok=True)
             solve_cache.save_response(design_dir / "response.npz", st["resp"])
-            sfit, sterms = speaker_terms_for(
-                design, cfg, run_dir=run_dir, design_dir=design_dir, backend=backend,
-                f_value=float(fit), f_terms=fterms, cache_dir=ctx.cache_dir)
+            # Owner amendment 2026-12-15 (spacing-first): an opt-in search.speaker_placement block
+            # selects a freestanding overhang from the candidate's own built standalone mesh.  With
+            # the block absent, pose_offset_mm is never passed and the call, cache key and terms
+            # stay byte-identical to the historical flush path.  A block that cannot be derived is
+            # an explicit refusal (distinct from an acoustic miss), never a silent flush fallback.
+            placement_terms: dict = {}
+            pose_offset_mm = None
+            box_name = None
+            placement_refusal = ""
+            try:
+                placement = sf.speaker_placement_of(cfg)
+                if placement is not None:
+                    placement_terms = {
+                        "speaker_placement_spacing_mm": placement["spacing_mm"],
+                        "speaker_placement_projection_mm": placement["projection_mm"]}
+                    # The block may pin the cabinet/woofer; without it the run's own box applies.
+                    # A 10in_28L design on the "12in" default would sit 29 mm too low, so the
+                    # resolved box is recorded with the request AND passed to the installed build:
+                    # the derived offset and the cabinet it is built on must be one decision.
+                    box_name = placement.get(sf.PLACEMENT_BOX_KEY) or sf.box_for_run(cfg)
+                    placement_terms["speaker_placement_box"] = box_name
+                    built = st.get("mesh")
+                    mesh_path = getattr(built, "path", None)
+                    if mesh_path is None:
+                        raise ValueError("no standalone horn mesh was built for this candidate")
+                    pose_offset_mm = sf.spacing_pose_offset_from_mesh(
+                        mesh_path, box_name,
+                        spacing_mm=placement["spacing_mm"],
+                        projection_mm=placement["projection_mm"],
+                        quadrants=getattr(built, "quadrants", None))
+                    from ..system.speaker_solve import normalise_pose_offset
+
+                    pose_offset_mm = normalise_pose_offset(pose_offset_mm)
+            except Exception as exc:  # noqa: BLE001 - an underivable placement is a refusal
+                pose_offset_mm = None
+                box_name = None
+                placement_refusal = f"{type(exc).__name__}: {exc}"[:800]
+            if placement_refusal:
+                sfit = sf.UNSOLVED_VALUE
+                sterms = {"fitness_id": sf.FITNESS_ID, "speaker_score_id": sf.SCORE_ID,
+                          "speaker_kappa": sf.KAPPA, "speaker_kappa_frozen": sf.KAPPA_IS_FROZEN,
+                          "speaker_status": "speaker_placement_unsupported",
+                          "speaker_reason": placement_refusal,
+                          "speaker_l_spk": None, "speaker_value": sf.UNSOLVED_VALUE,
+                          **placement_terms}
+            elif pose_offset_mm is None:
+                # No placement block: neither a pose nor a box is passed, so the installed case,
+                # its cache key and its terms are exactly the historical flush ones.
+                sfit, sterms = sf.speaker_terms_for(
+                    design, cfg, run_dir=run_dir, design_dir=design_dir, backend=backend,
+                    f_value=float(fit), f_terms=fterms, cache_dir=ctx.cache_dir)
+            else:
+                sfit, sterms = sf.speaker_terms_for(
+                    design, cfg, run_dir=run_dir, design_dir=design_dir, backend=backend,
+                    f_value=float(fit), f_terms=fterms, cache_dir=ctx.cache_dir,
+                    box=box_name, pose_offset_mm=pose_offset_mm)
+                sterms = {**placement_terms, **sterms}
             ev = dataclasses.replace(ev, objective=float(sfit),
                                      terms={**ev.terms, **fterms, **sterms,
                                             "J_v11": float(ev.objective), "F": float(fit)})

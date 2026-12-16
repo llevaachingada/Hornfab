@@ -5,7 +5,7 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 `REQUESTS/`; this file and `DECISIONS.md` are the durable engineering record.
 
 **State: ACTIVE — sole engineering, integration, Git and campaign orchestrator (owner confirmation 2026-12-14 21:5x ET)**
-**Last updated:** 2026-12-15 08:55 ET
+**Last updated:** 2026-12-15 22:xx ET (§1.4)
 
 ## 1. Live state
 
@@ -117,6 +117,30 @@ The handoff file carries the exact receipts and order.
   queued** until Claude says which band the gate means. GPU is otherwise idle; the next solve block
   (X08 installed 220/+80, or the 12C/10C follow-ups) has no authorization yet — Claude item 7 bars
   further flush-pose speaker searches until the 220 verdict.
+
+### 1.4 2026-12-15 21:18 ET senior decision applied — X08 installed 220/+80 solved; refinement next
+
+- **Decision (D-ENG-25):** X08 qualifies on the previously established comparison bands
+  (H 1.2–12.7 kHz, V 2–12.7 kHz; X08 H 77.91°/2.57°, V 54.27°/2.60° on native screen samples;
+  68.28° × 49.64° at 16 kHz). Canonical scoring unchanged; no new hard gate; scored-band
+  statistics and low-frequency widening retained.
+- **Existing-work check before dispatch:** no X08 installed case existed; GPU lock free
+  (VRAM 931 MiB baseline, `gpu-clean` verified). One case built and solved exactly once:
+  `570524569ede__10in_28L__spacing220_p80`, identity `d3f60ab1…f1ae`, g51/51f, 9,867 dof,
+  210.8 s, exit 0, fields `71f8b8d4…a9418`. Spacing recomputed from the exact mesh (220.000 mm),
+  +80 mm projection (offset `[0, -93.708715, +80]`), study gates PASS (15.963 / 42.537 / 42.469 mm).
+  No nominal-control solve, no repeated standalone. Body/flange/support/excursion UNPROVEN.
+- **Completed (D-ENG-26):** spacing-first optimizer integration (opt-in
+  `search.speaker_placement {spacing_mm, projection_mm[, box]}`; absent ⇒ legacy flush
+  byte-identical; derivation failure ⇒ explicit `speaker_placement_unsupported`, never a silent
+  flush fallback) and bounded CPU delay/gain refinement of close misses only (−0.55 dB ≤ margin
+  < 0; senior fine grid 0.00125 ms / 0.025 dB, exact 25-point verification) — continuous scoring
+  and historical results preserved, no additional hard discovery gates. Replay: X04 900 Hz
+  −0.388 → −0.193 (refined miss), dd78 900 Hz −0.016 → +0.009 (refined pass), X08 robust pass at
+  850/875/900 Hz. Receipt `REQUESTS/engineering_2026-12-15T2200_x08_installed_and_refinement.md`;
+  independent verifier PASS on all five claims (findings on provisional search-derived pose,
+  box pin and reader authority repaired and retested: 124 tests, junitxml 124/0/0/0). Next GPU
+  work needs a new instruction; the acoustics X08-vs-X04 comparison is Claude's lane.
 
 ## 2. Inherited-work disposition (current bytes)
 

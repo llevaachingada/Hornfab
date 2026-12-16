@@ -1,5 +1,18 @@
 # ISSUES
 
+## 2026-12-15 22:xx ET (Engineering) — X08 gate closed; refinement + spacing-first landed
+
+- CLOSED (senior 21:18, D-ENG-25): X08 V-gate band question — comparison bands H 1.2–12.7 /
+  V 2–12.7 kHz; X08 installed 220/+80 solved (`d3f60ab1…`), robust pass at 850/875/900 Hz on
+  stored-field replay, miss at 1000 Hz. No nominal control solved.
+- DONE (D-ENG-26): bounded CPU refinement before discard (close misses only, no new hard gate);
+  spacing-first opt-in wiring with explicit unsupported refusal; verifier findings repaired
+  (box pin reaches the build; field/raw reader authority; provisional search pose recorded).
+- OPEN (Claude Acoustics): X08-vs-X04 acoustic comparison at 220/+80 (branch crossing, phase
+  residual, worst angle/frequency) on the stored fields; engineering receipt names the numbers.
+- OPEN (mechanical): actual 1-inch body/flange/support/leads/excursion UNPROVEN at 220/+80.
+- OPEN (owner): no further GPU allocation beyond the completed X08 case until instructed.
+
 ## 2026-12-15 21:12 ET (Engineering) — 220 pair solved; X08 gate open; X06 dropped
 
 - DONE: X04 220 mm installed study (control, +80, +120) solved at g51; fields ready for the

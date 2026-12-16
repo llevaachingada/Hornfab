@@ -495,3 +495,76 @@ through the production session (`mode="reuse"`) with zero solver calls, unchange
 `fields_sha256 055703…6f29`. Focused regressions: pose-path equivalence (relative / canonical /
 runtime junction), changed pose value, changed path, non-string path, changed mesh content, wrong
 identity, wrong requested offset. No replacement solve.
+
+## D-ENG-25 - X08 qualifies on the comparison bands; one installed 220 mm / +80 mm case solved
+
+**Date:** 2026-12-15 - **State:** ACCEPTED (senior 21:18) / SOLVED - **Owner:** Senior (decision) /
+Engineering (execution)
+**Request:** `REQUESTS/senior_2026-12-15T2118_X08_delay_refinement.md`, answering
+`REQUESTS/engineering_2026-12-15T2112_x08_screen_gate_question.md`.
+
+X08 (`570524569ede`, `X08_kv1_ah39p6_av25_L190.yaml` sha256 `a0bafc08…d3ea6`) advances to one
+installed comparison under the existing conditional pilot allocation, judged on the predeclared
+comparison bands — **H 1.2-12.7 kHz and V 2-12.7 kHz** (Acoustics 09:16 §5) — retaining the original
+scored-band statistics and low-frequency widening. On that basis (native screen samples, arithmetic
+means, population RMS) X08 is H 77.91° / 2.57° and V 54.27° / 2.60°, and the A+B report shows
+68.28° x 49.64° at 16 kHz. This does not change canonical scoring, and smooth 3-5° horns stay
+eligible under the owner rule; no new hard gate is introduced.
+
+Executed exactly once (no nominal-control solve, no repeated standalone, no duplicate solver):
+X08 on `10in_28L` (10PR320 compact cabinet), **220 mm** axis spacing (woofer y 94.0 + 220 = horn
+axis y 314.0 mm, recomputed from the exact built mesh throat ring), **+80 mm** foremost projection
+(additive pose offset `[0, -93.708715, +80]` mm), full g51 (`g51_a7aba877`, 51 frequencies),
+9,867 dofs, 210.8 s, exit 0. Case
+`system_runs/campaign_home_2026-12-11_epw8/cases/570524569ede__10in_28L__spacing220_p80/case`;
+physical identity **`d3f60ab13142644a22484b7b8922f3bd2033e8072f6dc1b6348c40f1ac81f1ae`**;
+fields sha256 `71f8b8d44de16c221f9fc83acb6f30d1f912164473a1b4ae5d2f140be73a9418`; mesh sha256
+`5302902c…4f`. Study gates PASS: horn-cabinet 15.963 mm, cone (R 117.10 mm) 42.537 mm, frame
+(R 130.5 mm) 42.469 mm. VRAM baseline 935 MiB before the solve; `gpu-clean` after (1,061 MiB).
+Exact source occurrence: run `20261216T020641Z-screen-3b8eca` design `570524569ede`, driver exit
+25.4 mm / 2° resolved from `brief.driver` (non-legacy).
+
+Unsolved mechanical items stay UNPROVEN: actual 1-inch body, flange, studs, leads, support and
+excursion. The HF1440 124 mm proxy reading (17.0 mm vs its 25 mm proxy gap) is NOT_APPLICABLE to
+this driver and is not a gate. CPU acoustic comparison (X08 vs X04 at 220/+80, 850/875/900/1000 Hz)
+is the acoustics lane's; engineering refinement evidence follows D-ENG-26.
+
+## D-ENG-26 - Bounded CPU refinement before any discard; spacing-first opt-in wiring
+
+**Date:** 2026-12-15 - **State:** ACCEPTED / IMPLEMENTED, independently verified - **Owner:**
+Engineering (integration) / Senior (direction in `REQUESTS/senior_2026-12-15T2118_X08_delay_refinement.md`
+and `REQUESTS/senior_2026-12-15_spacing_first.md`)
+
+**Refinement.** `hornlab_search/system/alignment_refinement.py` ports the senior coarse scan and
+bounded fine grid to production primitives (zero solver calls, stored fields only): coarse delay
+tau ±28×0.025 ms / gain ±18×0.25 dB over LR2/LR4/LR8 with the 3/3/6 dB study limits; fine
+±72×0.00125 ms / ±40×0.025 dB (clipped |gain| ≤ 4.5 dB) around the coarse seed, slope fixed,
+exact 25-point tolerance verification (±0.05 ms / ±0.5 dB) with disagreement >1e-6 dB raising
+instead of reporting. Refinement fires only on a coarse close miss (−0.55 dB ≤ margin < 0) — a
+compute bound, **not** a discovery gate: far misses keep their coarse margin
+(`coarse_miss_far_not_refined`), passes stay `coarse_robust_pass`, unsupported (missing
+fields/support) is distinct from a miss. Nominal pass, worst-over-tolerance and limiting metric
+(seated loss / ripple / vertical drop) are reported separately; `woofer_delay_ms` is physical
+(positive = woofer delayed after conjugating stored fields), `horn_gain_db` relative to branch
+normalisation. No scoring, selection, objective or `L_spk` code changed; historical results and
+replay identities untouched. Evidence: X04 220/+80 850 Hz +0.55838, 900 Hz coarse −0.38762 →
+refined −0.19300; dd78 900 Hz −0.01644 → +0.00908 (senior false-rejection case); X08 220/+80
+robust pass at 850/875/900 (+0.745/+0.521/+0.152 coarse), forced-refined +0.909/+0.628/+0.222,
+1000 Hz coarse miss −1.066 not refined (forced −0.999). Receipt:
+`REQUESTS/engineering_2026-12-15T2200_x08_installed_and_refinement.md`.
+
+**Spacing-first wiring.** Opt-in `search.speaker_placement: {spacing_mm, projection_mm[, box]}`
+(validated `SearchSettings` field; `HORNLAB_SPEAKER_PLACEMENT` env mirror). Absent ⇒ legacy flush
+placement, byte-identical replay. Present ⇒ per-candidate additive pose derived from the built
+mesh throat ring (never the mouth midpoint, never a copied −103 mm) before `speaker_terms_for`;
+any derivation failure is an explicit `speaker_placement_unsupported` refusal with
+`speaker_terms_for` never called — no silent flush fallback. Verifier findings accepted and
+recorded: (a) search-derived offsets are provisional — float serialisation differs ~1 ulp from the
+recorded case and the search mesh envelope differs ~5–7 µm from the installed mesh, so a
+placement-enabled search builds its own verified case rather than reproducing the recorded
+identity; final cases re-derive via the installed build; (b) the block carries its own `box`
+(the 12in default otherwise applies); (c) the reader prefers the validated field and refuses
+raw/field disagreement. Band-split derivation uses the top-band mesh, which under current specs
+is the same mesh build as the single-mesh path. Focused tests: 124 passed (junitxml 124/0/0/0),
+independent audit PASS on all five claims; the verifier's box-pin and raw/field reader findings
+are repaired (the pinned box now reaches both the offset derivation and the installed build).
