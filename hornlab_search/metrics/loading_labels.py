@@ -131,6 +131,7 @@ class LoadingLabel:
     sign_convention: str = "X = Im(z) as stored (reactive sign retained, never negated or clipped)"
     units: str = "normalized specific impedance z (dimensionless); R=Re(z), X=Im(z)"
     reference: str = LABEL_REFERENCE
+    frequency_axis: dict = field(default_factory=dict)
 
     @property
     def ok(self) -> bool:
@@ -170,14 +171,15 @@ class LoadingLabel:
             "raw_x": list(self.raw_x), "raw_checksum": self.raw_checksum,
             "source_identity": dict(self.source_identity),
             "sign_convention": self.sign_convention, "units": self.units,
-            "reference": self.reference,
+            "reference": self.reference, "frequency_axis": dict(self.frequency_axis),
         }
 
 
 def loading_label_from_arrays(freqs_hz, z_throat, *, band: str = BAND_LF,
                               source_identity: Mapping | None = None,
                               min_dwell_octaves: float = 0.0,
-                              max_log_gap_oct: float = MAX_LOG_GAP_OCT) -> LoadingLabel:
+                              max_log_gap_oct: float = MAX_LOG_GAP_OCT,
+                              physical_frequency_factor: float | None = None) -> LoadingLabel:
     """Compute one replayable loading label from stored frequencies and complex z."""
     if band not in BANDS:
         return LoadingLabel(status=STATUS_REFUSED, reason=REASON_INVALID_INPUT,
@@ -210,6 +212,35 @@ def loading_label_from_arrays(freqs_hz, z_throat, *, band: str = BAND_LF,
         return LoadingLabel(status=STATUS_REFUSED, reason=REASON_INVALID_INPUT,
                             detail=str(exc), band_name=band,
                             band_requested_hz=(lo_req, hi_req), source_identity=ident)
+    # Frequency-axis provenance: caller-declared geometric scaling (e.g. x18) is recorded
+    # explicitly; without a declared factor the stored grid is reported as stored (never guessed).
+    if physical_frequency_factor is not None:
+        try:
+            factor = float(physical_frequency_factor)
+        except (TypeError, ValueError):
+            factor = float("nan")
+        if not math.isfinite(factor) or factor <= 0.0:
+            return LoadingLabel(status=STATUS_REFUSED, reason=REASON_INVALID_INPUT,
+                                detail="physical_frequency_factor must be finite and positive",
+                                band_name=band, band_requested_hz=(lo_req, hi_req))
+        f_use = f_all * factor
+        axis_info = {"stored_freqs_hz": [float(v) for v in f_all],
+                     "physical_freqs_hz": [float(v) for v in f_use],
+                     "physical_frequency_factor": factor,
+                     "source": "caller_declared_geometric_scale",
+                     "verified": False,
+                     "note": ("factor supplied by caller; raw stored frequencies are preserved "
+                              "and not rewritten")}
+    else:
+        f_use = f_all
+        axis_info = {"stored_freqs_hz": [float(v) for v in f_all],
+                     "physical_freqs_hz": None,
+                     "physical_frequency_factor": 1.0,
+                     "source": "stored_axis_not_scaled",
+                     "verified": False,
+                     "note": ("no physical frequency transform declared; labels use stored "
+                              "frequencies and do not assume geometric similarity")}
+    f_all = f_use
     finite_mask = np.isfinite(re_all) & np.isfinite(im_all)
     in_band = (f_all >= lo_req) & (f_all <= hi_req)
     n_in = int(in_band.sum())
@@ -332,13 +363,14 @@ def loading_label_from_arrays(freqs_hz, z_throat, *, band: str = BAND_LF,
         plane_wave_proxy_rms=proxy_rms, plane_wave_proxy_max=proxy_max,
         raw_freqs_hz=tuple(float(v) for v in f), raw_r=tuple(float(v) for v in r),
         raw_x=tuple(float(v) for v in x), raw_checksum=checksum,
-        source_identity=ident)
+        source_identity=ident, frequency_axis=axis_info)
 
 
 def loading_label_from_response(resp, *, band: str = BAND_LF,
                                 source_identity: Mapping | None = None,
                                 min_dwell_octaves: float = 0.0,
-                                max_log_gap_oct: float = MAX_LOG_GAP_OCT) -> LoadingLabel:
+                                max_log_gap_oct: float = MAX_LOG_GAP_OCT,
+                                physical_frequency_factor: float | None = None) -> LoadingLabel:
     """Read ``freqs_hz``/``z_throat`` from a stored ``Response`` (or mapping)."""
     ident = dict(source_identity or {})
     meta = getattr(resp, "meta", None) if not isinstance(resp, Mapping) else resp.get("meta")
@@ -359,7 +391,8 @@ def loading_label_from_response(resp, *, band: str = BAND_LF,
                             band_requested_hz=BANDS.get(band), source_identity=ident)
     return loading_label_from_arrays(freqs, z, band=band, source_identity=ident,
                                      min_dwell_octaves=min_dwell_octaves,
-                                     max_log_gap_oct=max_log_gap_oct)
+                                     max_log_gap_oct=max_log_gap_oct,
+                                     physical_frequency_factor=physical_frequency_factor)
 
 
 # ------------------------------------------------------------------ constraint + fractions

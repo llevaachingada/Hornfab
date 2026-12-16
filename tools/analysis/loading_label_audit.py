@@ -141,6 +141,16 @@ def main(argv=None) -> int:
             "cohort": key, "n_rows": len(rows),
             "lf_complete": lf_complete, "home_complete": home_complete,
             "frequency_counts": sorted({r["frequency_count"] for r in rows}),
+            "all_rows": [{"run_id": r["run_id"], "design_hash": r["design_hash"],
+                          "objective": r["objective"], "frequency_count": r["frequency_count"],
+                          "lf_status": r["lf_700_1000"]["status"],
+                          "lf_complete": r["lf_700_1000"]["complete"],
+                          "lf_n_finite": r["lf_700_1000"]["n_finite_in_band"],
+                          "lf_reasons": r["lf_700_1000"]["completeness_reasons"],
+                          "home_complete": r["home_900_5600"]["complete"],
+                          "home_min_r": r["home_900_5600"]["min_r"],
+                          "frequency_axis": r["lf_700_1000"].get("frequency_axis")}
+                         for r in rows],
             "sampled": [{"role": role, **r} for role, r in sampled],
         })
     lf_total = sum(c["n_rows"] for c in cohort_reports)
