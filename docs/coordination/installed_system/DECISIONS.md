@@ -593,7 +593,7 @@ need).
 
 ## D-ENG-28 - X08 nominal flush control solved; E1_D80 via identity-bound explicit geometry
 
-**Date:** 2026-12-15 - **State:** SOLVED (nominal) / IN PROGRESS (E1 seam) - **Owner:** Engineering
+**Date:** 2026-12-15 - **State:** SOLVED (nominal and E1_D80) - **Owner:** Engineering
 **Request:** `REQUESTS/ACOUSTICS_2026-12-15T2227_x08_overall_crossover_and_next_solves.md`
 
 X08 nominal flush on `10in_28L` solved into the already-built case: identity
@@ -606,3 +606,10 @@ identity (absent ⇒ historical identities byte-identical), because rebuilding f
 recipe would silently regenerate the neutral surface. Neutral half-vs-quarter parity is checked
 on CPU before the one requested E1 half-model solve; no generator knob is added (grid.py digest
 replay implications) and no extra solve is spent on the neutral arm unless parity fails.
+Closure (23:45 ET): parity held exactly (neutral offset −101.918510 vs quarter −101.918520;
+gates within 0.14 mm), so no neutral solve was spent. E1_D80 solved half-model, identity
+`4debae98…`, 5,116 dofs, 189.9 s, fields `2447044a…dee13a`; gate replay passes 800–900 Hz
+(+0.739 coarse at 900 vs X04 quarter −0.388), vertical drop limiting. Caveat recorded: E1
+fields are half-model vs full-model X04 fields — acoustic parity was geometric only; a neutral
+half solve (~3 GPU-min) remains available if Acoustics wants the model route eliminated.
+Receipt `REQUESTS/engineering_2026-12-15T2345_e1d80_solved.md`.

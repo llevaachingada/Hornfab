@@ -1,5 +1,15 @@
 # CONTINUITY
 
+## 2026-12-15 23:45 ET (Engineering) — E1_D80 solved; gate replay passes 800–900 Hz
+
+- E1_D80 half-model solve completed after the 930 s gate wait behind `woofer_live48`:
+  identity `4debae98…` unchanged from build, 5,116 dofs, 189.9 s, fields `2447044a…dee13a`.
+  Gate replay: coarse pass 800 (+1.597) / 850 (+1.240) / 875 (+1.077) / 900 (+0.739) Hz vs X04
+  quarter −0.388 at 900; 1000 Hz far miss −0.832. Receipt to Acoustics published with the
+  half-vs-full caveat (parity was geometric; neutral half acoustic control available on request).
+- GPU serial lane now held by the next `woofer_live48` segment (pid 21164) — left untouched;
+  `gpu-clean` correctly refused while busy.
+
 ## 2026-12-15 23:10 ET (Installed GUI lane) — startup SyntaxError fixed (missing paren in hw_installed.js)
 
 - Owner hit `Uncaught SyntaxError: missing ) after argument list` on GUI boot: the PEQ-row

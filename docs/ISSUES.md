@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-15 23:45 ET (Engineering) — E1 done; falsifier is Acoustics'
+
+- DONE: E1_D80 solved + gate replay published (`4debae98…`); neutral parity held, no neutral
+  solve spent; D-ENG-28 closed.
+- OPEN (Claude): overall-score falsifier on E1 fields (≥0.3 improvement at 882 Hz ⇒ lip curl
+  matters, port to X08); frozen X08-nominal prediction scoring; decide whether the neutral
+  half acoustic control is wanted to eliminate the model-route caveat.
+- OPEN (queue): GPU lane held by `woofer_live48` segments; engineering queue otherwise empty.
+
 ## 2026-12-15 23:10 ET (Installed GUI lane) — GUI startup SyntaxError fixed
 
 - CLOSED: `missing ) after argument list` boot failure from a missing closing paren in
