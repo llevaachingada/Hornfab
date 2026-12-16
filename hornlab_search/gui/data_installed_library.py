@@ -295,7 +295,12 @@ def scan_case_rows(root, runs_root=None) -> tuple[list[dict], list[dict]]:
             continue
         coverage.append({"root": label, "present": base.is_dir(),
                          "entries": sum(1 for r in rows if r["source_kind"] == label)})
+    # Ranking for the picker: verified-looking first (solved, then build-only, then anything
+    # needing attention), newest first inside each group — a flat date sort interleaved
+    # build-only duplicates among solved results and read as noise.
+    _rank = {"solved": 0, "build_only": 1, "needs_attention": 2}
     rows.sort(key=lambda r: (r["date"] or "", r["ref"]), reverse=True)
+    rows.sort(key=lambda r: _rank.get(r["result_state"], 3))
     return rows, coverage
 
 

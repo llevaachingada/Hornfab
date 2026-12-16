@@ -1,5 +1,19 @@
 # CONTINUITY
 
+## 2026-12-15 23:55 ET (Installed GUI lane) — installed workspace legibility pass (layout, library ranking, 3-D fit)
+
+- Owner screenshots: library panel pushed the workspace below the fold, DSP rail scrolled away
+  from charts, library rows read as hash gibberish with build-only duplicates interleaved, and
+  the 3-D framing shrank/off-centred assemblies. Fixes: library auto-collapses on pick and its
+  rows scroll in a capped region; DSP rail is sticky; library sorts solved→build-only→attention
+  (newest first), groups duplicateobservations of one assembly behind a solved representative
+  with a `(+N more)` count, and shows family, full date/time, state pill, freq count; verdict
+  lines no longer run together; 3-D camera fit uses the union only for shared scale (centre is
+  always the assembly's own) at a proper fit distance; section gains Horn/Woofer/Cabinet labels.
+- Note: several new E1 explicit-geometry cases (metadata "solved") currently fail
+  `fields_case_record` verification on open — correct refusal, Engineering producer/reader
+  mismatch in their lane; verified rows (e.g. `..._D60_F3_r2`, `..._F_dav-5_r2`) open normally.
+
 ## 2026-12-15 23:40 ET (Installed GUI lane) — GUI start-up slowness fixed (disk-backed run index + TTL caches)
 
 - Root cause of "GUI won't open / tabs never load": every restart re-parsed 457 MB of

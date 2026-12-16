@@ -53,6 +53,16 @@ export function sectionSvg(payload) {
     extras.push(`<line x1="${dx}" y1="${Y(throatY)}" x2="${dx}" y2="${Y(coneY)}" stroke="var(--ink)" stroke-width="1.2"/>`);
     extras.push(`<text x="${dx + 4}" y="${(Y(throatY) + Y(coneY)) / 2}" font-size="11" fill="var(--ink)" transform="rotate(-90 ${dx + 4} ${(Y(throatY) + Y(coneY)) / 2})" text-anchor="middle">${Math.round(dims.spacing_axis_to_axis ?? (throatY - coneY))} mm</text>`);
   }
+  if (markers.horn_throat_centroid) {
+    const t = markers.horn_throat_centroid;
+    extras.push(`<text x="${X(t[2]) + 8}" y="${Y(t[1]) - 6}" font-size="11" font-weight="600" fill="var(--accent-strong)">Horn throat</text>`);
+  }
+  if (coneY != null && markers.woofer_center) {
+    extras.push(`<text x="${X(markers.woofer_center[2]) - 8}" y="${Y(coneY) + 14}" font-size="11" font-weight="600" fill="#c97a2e" text-anchor="end">Woofer</text>`);
+  }
+  if (baffleZ != null && topY != null) {
+    extras.push(`<text x="${X(zMin) + 6}" y="${Y(yMin) + 16}" font-size="11" font-weight="600" fill="var(--muted)">Cabinet</text>`);
+  }
   if (hornMaxZ != null && baffleZ != null && throatY != null) {
     const dy = Y(throatY) - 14;
     extras.push(`<line x1="${X(baffleZ)}" y1="${dy}" x2="${X(hornMaxZ)}" y2="${dy}" stroke="var(--ink)" stroke-width="1.2"/>`);
@@ -100,7 +110,7 @@ export async function mountInstalled3D(host, payload, opts = {}) {
     catch (e) { throw new Error("orbit controls unavailable"); }
     if (disposed || !host.isConnected) throw new Error("unmounted");
 
-    const width = Math.max(280, host.clientWidth || 460), height = 300;
+    const width = Math.max(280, host.clientWidth || 460), height = 240;
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
@@ -136,18 +146,26 @@ export async function mountInstalled3D(host, payload, opts = {}) {
     scene.add(sceneGroup);
     sceneGroup.traverse(o => { if (o.geometry) o.geometry.computeBoundingBox?.(); });
     const bbox = new THREE.Box3().setFromObject(sceneGroup);
-    if (opts.unionBoundsMm) {
-      const u = opts.unionBoundsMm;
-      bbox.expandByPoint(new THREE.Vector3(u.min_mm[0] * 0.001, u.min_mm[1] * 0.001, u.min_mm[2] * 0.001));
-      bbox.expandByPoint(new THREE.Vector3(u.max_mm[0] * 0.001, u.max_mm[1] * 0.001, u.max_mm[2] * 0.001));
-      bbox.getCenter(new THREE.Vector3()); // union only widens the fit; centre stays this assembly's
-    }
     const center = new THREE.Vector3(); bbox.getCenter(center);
     const size = new THREE.Vector3(); bbox.getSize(size);
-    const maxDim = Math.max(size.x, size.y, size.z) || 0.5;
-    const camera = new THREE.PerspectiveCamera(40, width / height, maxDim / 100, maxDim * 50);
-    const fitPos = center.clone().add(new THREE.Vector3(maxDim * 0.85, maxDim * 0.55, maxDim * 1.35));
-    camera.position.copy(fitPos);
+    const ownDim = Math.max(size.x, size.y, size.z) || 0.5;
+    // Shared scale for A/B linking comes from the union SIZE only; the centre and framing are
+    // always this assembly's own box (expanding the box moved the centre and shrank A).
+    let fitDim = ownDim;
+    if (opts.unionBoundsMm) {
+      const u = opts.unionBoundsMm;
+      const unionDim = Math.max(u.max_mm[0] - u.min_mm[0], u.max_mm[1] - u.min_mm[1],
+                                 u.max_mm[2] - u.min_mm[2]) * 0.001;
+      fitDim = Math.max(ownDim, unionDim);
+    }
+    const maxDim = ownDim;
+    const fov = 38, aspect = width / height;
+    const fitV = (fitDim / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
+    const fitH = (fitDim / 2) / (Math.tan(THREE.MathUtils.degToRad(fov / 2)) * aspect);
+    const fitDist = Math.max(fitV, fitH) * 1.12;
+    const camera = new THREE.PerspectiveCamera(fov, aspect, maxDim / 100, maxDim * 60);
+    const viewDir = new THREE.Vector3(0.62, 0.42, 1.0).normalize();
+    camera.position.copy(center).addScaledVector(viewDir, fitDist);
     camera.lookAt(center);
     controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(center);

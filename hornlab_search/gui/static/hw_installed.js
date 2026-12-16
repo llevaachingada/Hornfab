@@ -64,8 +64,13 @@ const HWI_CSS = `
 .hwi .hwi-card { border:1px solid var(--rule); border-radius:12px; background:var(--surface); padding:12px; min-width:0; }
 .hwi .hwi-card.active { outline:2px solid var(--accent); outline-offset:-2px; }
 .hwi .hwi-card h3 { margin:0 0 2px; font-size:0.95rem; }
-.hwi .hwi-view3d { min-height:220px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:var(--viz-canvas); }
-.hwi .hwi-section-svg { width:100%; height:auto; display:block; }
+.hwi .hwi-view3d { min-height:200px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:var(--viz-canvas); }
+.hwi .hwi-section-svg { width:auto; max-width:100%; max-height:250px; height:auto; display:block; margin:0 auto; }
+.hwi .hwi-rail { position:sticky; top:10px; max-height:calc(100vh - 20px); overflow-y:auto; }
+.hwi .hwi-librows { max-height:42vh; overflow-y:auto; padding-right:4px; }
+.hwi .hwi-libfilters { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:end; }
+.hwi .hwi-libfilters label { display:flex; flex-direction:column; gap:2px; font-size:0.82rem; }
+.hwi .hwi-verdict > div { padding:3px 0; }
 .hwi .hwi-kv { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; margin:8px 0; font-size:0.82rem; }
 .hwi .hwi-kv dt { color:var(--muted); } .hwi .hwi-kv dd { margin:0; }
 .hwi .hwi-refusal { border:1px solid var(--bad); border-radius:8px; padding:10px 12px; margin:8px 0; }
@@ -204,6 +209,11 @@ export async function viewInstalled(root, query = "") {
       }
       slot.detail = detail;
       slot.status = "ready";
+      {   // Picking a case collapses the library so the workspace (cards + DSP rail) is what
+          // fills the screen; the toolbar button reopens it. (Screenshot feedback 23:41.)
+        const lib = root.querySelector?.("#hwi-library");
+        if (lib && !lib.hidden) { lib.hidden = true; state.libraryOpen = false; if (state.mode === "library") state.mode = ""; }
+      }
       try { sessionStorage?.setItem("hwi-active-ref", ref); } catch (_) { /* private mode */ }
       renderSlot(name); renderPairBar(); renderRail();
       await loadGeometry(name, gen);
@@ -584,7 +594,7 @@ export async function viewInstalled(root, query = "") {
         <b>${num(worst.margin_db, 2)} dB headroom</b> (${num(worst.value_db, 2)} dB vs ${num(worst.limit_db, 1)} dB limit).${dropSentence}</span>`);
     }
     const cell = slot => slot.lastResult?.point ? `${esc(slot.lastResult.point.delay_channel)} ${num(slot.lastResult.point.delay_ms, 4)} ms` : "";
-    host.innerHTML = (parts.length ? parts.join("") : `<span class="muted">Open a solved speaker to see its verdict here.</span>`)
+    host.innerHTML = (parts.length ? parts.map(p => `<div>${p}</div>`).join("") : `<div><span class="muted">Open a solved speaker to see its verdict here.</span></div>`)
       + `<div class="hint" style="margin-top:6px">Tolerance basis: 25 gain/delay perturbations (±0.05 ms, ±0.5 dB per slot choice) · simulated ideal sources · research reading, not a product clearance.</div>`;
   }
 
@@ -688,12 +698,47 @@ export async function viewInstalled(root, query = "") {
       const res = await apiGet(`/api/hw/installed-library?q=${q}&state=${st}&box=${box}&grid=${grid}&limit=25${cursor}`);
       if (!root.isConnected) return;
       state.libraryCursor = res.next_cursor;
-      const rowsHtml = (res.rows || []).map(row => `
+      const fmtDate = iso => {
+        const d = new Date(iso || "");
+        return isNaN(d) ? MISSING : d.toLocaleString(undefined,
+          { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      };
+      const statePill = row => row.result_state === "solved"
+        ? pill("Solved", "good", "Stored metadata says solved; field bytes are verified when you open the row")
+        : row.result_state === "build_only"
+          ? pill("Build only", "warn", "Mesh built, no solved fields in this record")
+          : pill("Needs attention", "bad", row.attention_reason || "This record needs attention before use");
+      // Collapse duplicate observations of the same assembly (server sorts solved first, so
+      // the group's first row is the representative): "solved (+3 builds)" instead of 4 rows
+      // of near-identical gibberish. Grouping only on the unfiltered "all" view.
+      let displayRows = res.rows || [];
+      const groupCounts = new Map();
+      if (!append && st === "all") {
+        const seen = new Set();
+        displayRows = displayRows.filter(row => {
+          const key = [row.horn_design, row.box,
+            row.spacing_mm != null ? Math.round(row.spacing_mm) : "?",
+            row.projection_mm != null ? Math.round(row.projection_mm) : "?"].join("|");
+          groupCounts.set(key, (groupCounts.get(key) || 0) + 1);
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+        for (const row of displayRows) {
+          const key = [row.horn_design, row.box,
+            row.spacing_mm != null ? Math.round(row.spacing_mm) : "?",
+            row.projection_mm != null ? Math.round(row.projection_mm) : "?"].join("|");
+          row._groupCount = groupCounts.get(key) || 1;
+        }
+      }
+      const rowsHtml = displayRows.map(row => `
         <div class="hwi-librow">
           <div>
-            <b>${esc(row.label || row.horn_design || "Speaker")}</b>
-            <span class="muted"> · ${esc(row.box || "")} · ${esc(row.grid_id || "")} · ${esc(row.result_state)}</span>
-            <div class="hint">${row.spacing_mm != null ? `${num(row.spacing_mm, 0)} mm spacing${row.projection_mm != null ? ` · +${num(row.projection_mm, 0)} mm` : ""} · ` : ""}${esc(row.driver_label || "")}${row.cabinet_mm ? ` · ${row.cabinet_mm.map(v => num(v, 0)).join("×")} mm` : ""} · ${esc((row.date || "").slice(0, 10))}</div>
+            <b>${esc(row.horn_family || "Speaker")} ${esc(row.horn_design || "")}</b>
+            ${statePill(row)}
+            ${row._groupCount > 1 ? `<span class="hint">(+${row._groupCount - 1} more observation${row._groupCount > 2 ? "s" : ""})</span>` : ""}
+            <div class="hint">${row.spacing_mm != null ? `${num(row.spacing_mm, 0)} mm spacing${row.projection_mm != null ? ` · +${num(row.projection_mm, 0)} mm ahead` : ""} · ` : ""}${esc(row.box || "")}${row.cabinet_mm ? ` (${row.cabinet_mm.map(v => num(v, 0)).join("×")} mm)` : ""} · ${esc(row.driver_label || "")} · ${row.n_frequencies ? `${esc(row.n_frequencies)} freq` : ""} · ${fmtDate(row.date)}${row.score_present ? " · scored" : ""}</div>
+            ${row.attention_reason ? `<div class="hint">${esc(row.attention_reason)}</div>` : ""}
           </div>
           <div class="hwi-actions">
             <button type="button" class="btn btn-sm" data-hwi-open="A" data-ref="${esc(row.ref)}">Pin as A</button>
@@ -976,7 +1021,7 @@ export async function viewInstalled(root, query = "") {
       <h3>Open solved speakers</h3>
       <p class="hint">Metadata first — opening a row verifies its stored field bytes before any acoustic use.
         A valid field may have no score. Rejected and historical rows stay findable under "needs attention".</p>
-      <div class="hwi-btnrow">
+      <div class="hwi-libfilters">
         <label>Search <input id="hwi-lib-q" type="search" value="${esc(state.libraryQuery)}" placeholder="horn, box, id…"></label>
         <label>State <select id="hwi-lib-state">
           <option value="all">all</option><option value="solved">solved</option>
@@ -987,7 +1032,7 @@ export async function viewInstalled(root, query = "") {
         <button type="button" class="btn btn-sm" id="hwi-lib-go">Search</button>
         <button type="button" class="btn btn-sm" id="hwi-lib-rescan">Rescan</button>
       </div>
-      <div id="hwi-library-rows"><p class="hint" role="status">Candidates appear while rows verify on open.</p></div>
+      <div id="hwi-library-rows" class="hwi-librows"><p class="hint" role="status">Candidates appear while rows verify on open.</p></div>
     </section>
     <div class="hwi-pairbar" id="hwi-pairbar"></div>
     <div class="hwi-matched" id="hwi-matched" style="margin-bottom:10px"></div>

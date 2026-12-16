@@ -1,5 +1,14 @@
 # ISSUES
 
+## 2026-12-15 23:55 ET (Installed GUI lane) — workspace legibility pass landed
+
+- DONE: sticky DSP rail, auto-collapsing library with capped scroll region, solved-first
+  ranked + grouped library rows with full dates, verdict line separation, corrected 3-D fit,
+  labelled section. Live server restarted onto the fix and verified (`/api/runs` 0.79 s).
+- OPEN (Engineering): E1 explicit-geometry cases fail `fields_case_record` verification on
+  open despite "solved" metadata — producer/reader mismatch to reconcile in their lane.
+- OPEN (unchanged): render-on-demand for 3-D RAF loops; browser visual pass still owner-eyeball.
+
 ## 2026-12-15 23:40 ET (Installed GUI lane) — GUI start-up freeze fixed; 3-D idle rendering remains
 
 - CLOSED: restart warm-up re-parsing the full run archive blocked every tab for minutes.
