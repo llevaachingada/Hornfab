@@ -1,5 +1,8 @@
 # START HERE — task to first file
 
+**Scoring and optimizer work:** read [throat-loading scoring transition](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) and [SCORING_REFERENCE](knowledge/SCORING_REFERENCE.md) before choosing or changing objectives, training labels, brief templates, proposal/ranking policies or campaign scoring. See AGENTS.md for current versus post-promotion default and explicit legacy exceptions.
+
+
 One-screen routing for hornlab-search. When a topic is unknown, search in this order:
 [INDEX](INDEX.md) → [TOOLS](TOOLS.md) → [knowledge](knowledge/README.md) →
 [research/README](research/README.md) → [evidence/CATALOG](evidence/CATALOG.md).

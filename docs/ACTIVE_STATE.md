@@ -1,5 +1,10 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-16 17:31 ET - Throat-loading scoring transition (planned; not implemented or promoted)
+
+Owner directs a continuous broadband loading cost that accounts for resistance and reactance, no acoustic hard gates. Start at [senior implementation handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md). Current sanctioned scoring remains in force until explicit validated promotion; after promotion, use the adopted policy for applicable new work unless explicitly instructed otherwise. Historical replay, pinned resumes and control arms remain versioned. Reconcile the newly landed metric BO C4/C5 work before implementation. No GPU launch or default change authorized by this entry. See AGENTS.md owner amendment and [scoring reference](knowledge/SCORING_REFERENCE.md).
+
+
 2026-12-16 (13:30 ET) — **Rev 6.2 Lane A check-in:** Lane A **0 GPU-h**; queue still empty, waiting on B's `g_k` widening for `spk12h` and the `spk12l` decision. GPU lock held by the other lane's **reference-speaker T17 `fav010_rollback`** screen (pid 23044, since 13:00, budget 8, owner 2026-12-16 size exception); GPU 0 % between phases, Julia 5972. No campaign night in the window; disk 69.9 GB. No Home segment, A.9 unchanged; 24 h §7.1 not met by Lane A. [check-in 13:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-16_1330.md).
 
 2026-12-16 (07:30 ET) — **Rev 6.2 Lane A check-in:** Lane A **0 GPU-h**; queue still empty, waiting on B's `g_k` widening for `spk12h` and the `spk12l` decision (`STATUS_B`/`STATUS_S` unchanged since 12-13). External: FAV-011 12in installed solve finished and scored (design `359540d37d77`, J 5.614, 01:29–01:36), FAV-011 opt night exit 0, and the **reference-speaker CMA** `P60_pinched_cma` (budget 374, owner 2026-12-16 size-policy exception) resumed 07:23 (pid 5460, GPU 99 %). External ~0.3 h, idle ~5.7 h of the 6 h window. No Home segment, A.9 unchanged; 24 h §7.1 not met by Lane A. [check-in 07:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-16_0730.md).

@@ -1,5 +1,8 @@
 # CLAUDE.md — hornlab-search
 
+**Scoring/optimization:** read the [owner throat-loading transition](AGENTS.md#owner-amendment-2026-12-16-throat-loading-scoring-transition) and [implementation handoff](docs/handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) before choosing a scoring policy. Current scoring remains in force until validated promotion; afterward use the adopted policy for applicable new work, with explicit legacy exceptions only.
+
+
 Project instructions live in [`AGENTS.md`](AGENTS.md); where this file conflicts, `AGENTS.md` wins.
 
 For new v11+ campaigns, the mandatory [size policy](docs/knowledge/SIZE_POLICY.md) in AGENTS.md supersedes historical hard-envelope guidance.

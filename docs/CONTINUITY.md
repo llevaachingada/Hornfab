@@ -1,5 +1,10 @@
 # CONTINUITY
 
+## 2026-12-16 17:31 ET - Throat-loading scoring transition (planned; not implemented or promoted)
+
+Owner directs a continuous broadband loading cost that accounts for resistance and reactance, no acoustic hard gates. Start at [senior implementation handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md). Current sanctioned scoring remains in force until explicit validated promotion; after promotion, use the adopted policy for applicable new work unless explicitly instructed otherwise. Historical replay, pinned resumes and control arms remain versioned. Reconcile the newly landed metric BO C4/C5 work before implementation. No GPU launch or default change authorized by this entry. See AGENTS.md owner amendment and [scoring reference](knowledge/SCORING_REFERENCE.md).
+
+
 ## 2026-12-16 09:30 ET (Installed GUI lane) — Horn+woofer GUI senior audit handoff written (docs-only, no code change)
 
 - New `docs/handoffs/HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md` (+ INDEX entry at top): complete

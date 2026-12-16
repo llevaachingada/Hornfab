@@ -14,6 +14,14 @@ intentionally non-CD horns. New construction/objective priorities: `hornlab-typo
 source and the skills to use in order. Check it for settled negatives before proposing a shape. A new or changed type
 is not done until its map row, card entry and laws are updated; `tests/test_family_map.py` enforces the row.
 
+## Owner amendment 2026-12-16: Throat-loading scoring transition
+
+**Mandatory before any new horn optimization, scoring, BO/CMA campaign, seed selection or ranking:** read [the throat-loading handoff](docs/handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) and [the scoring reference](docs/knowledge/SCORING_REFERENCE.md). The new continuous broadband complex-impedance loading objective is a planned, opt-in research implementation, not yet an approved production scorer. Until validated and explicitly promoted in the scoring reference and active state, use the currently sanctioned scorer for the applicable task and identify its exact policy; do not silently change existing runs.
+
+After owner-approved promotion, the adopted loading-aware scoring policy is the default for applicable new campaigns, candidate ranking, brief creation and optimizer proposals. Do not silently fall back to old resistance-only metrics, old objective/fitness IDs, or legacy templates for new work; exceptions require explicit current owner instruction or a documented applicability limitation with an approved alternative. Historical replay, pinned resumes, and explicit control/ablation arms retain their original identities. No cross-policy ranking without a comparable rescore. No new acoustic hard gates for R, X or loading onset. Keep H/V equally important and respect non-CD/woofer-handoff intent.
+
+Implementation is not complete until the integrator publishes the actual policy ID, code/config entry points, validated applicability, migration/default behavior, preflight or tests detecting accidental legacy fallback, and updates AGENTS, SCORING_REFERENCE, CODE_MAP, CONTINUITY, ACTIVE_STATE, INDEX and relevant agent routing/skills/templates. Commit scoped changes and push through the parent integrator; do not edit frozen runtimes, disturb live jobs, or mutate Git from a subagent. Follow the consolidated-checkout rule below.
+
 ## Precedence (which instruction wins)
 
 1. Dated **owner amendments in this file** override older plan or handoff text.

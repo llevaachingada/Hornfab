@@ -1,5 +1,10 @@
 # ISSUES
 
+## 2026-12-16 17:31 ET - OPEN: broadband soft throat-loading policy
+
+See [senior handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md). Outstanding: scale-aware archive correction, signed impedance/source validity, new continuous objective and exact replay, BO/CMA integration, matched dense validation, and explicit promotion/default migration. No acoustic R/X/onset hard gates. Current scorer remains sanctioned until promotion; no silent legacy fallback afterward. No GPU launch or production change by this docs entry.
+
+
 ## 2026-12-16 09:30 ET (Installed GUI lane) — HW GUI senior audit filed; findings tracked in-report
 
 - FILED: `docs/handoffs/HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md` is the senior-agent entry

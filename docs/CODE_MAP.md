@@ -1,5 +1,10 @@
 # Code map
 
+## Throat-loading scoring transition (2026-12-16; planned)
+
+[Senior handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md). Current legacy costs: `hornlab_search/objective/scalar_v7.py::_load_v7` (inherited v11), `search/home_fitness.py::load_deficit`, `search/evaluate.py` fitness dispatch; experimental R3/R4 and x18 mapping in `docs/evidence/reference_speaker_2026-12-14/scripts/handoff_cma.py`. Reuse `metrics/loading.py`, `metrics/reflection.py`, `objective/loading_policy.py`, `tools/analysis/xo_loading_report.py`, `driver/compression.py`; newer C4/C5: `search/home_fitness_composite.py`, `metrics/loading_labels.py`, `tools/analysis/loading_label_audit.py`, [metric BO restoration](evidence/metric_bo_restore_2026-12-16/README.md). C5 labels/constraints are research-only; do not turn them into acoustic gates. C4 excludes unsupported labels in training but retains legacy F; coordinate a new versioned component/identity rather than silently changing it. New objective not yet wired. At promotion update actual registered ID, dispatch, config, cache/resume identity, BO/CMA proposal/ranking paths, GUI/Explorer, default templates, tests and agent routing.
+
+
 [Installed system path from fixed_preview and speaker_solve through speaker_score, calibration and DSP](plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md) (2026-12-14) — Proposed execution amendment and CPU evidence. No campaign change.
 
 Integrated Opus review (PROPOSED, 2026-12-09): [handoff and reference oracle](handoffs/acoustic_intelligence_2026-12-09/README.md). Placement audit anchors: `system/assembly_pose.py`, `system/woofer_seed.py`, `tools/system/two_way_library.py`, `system/crossover_study.py`, `gui/data_hw.py`, `gui/data_hw_new.py`, `gui/data_hw_stage.py`; production WP7a regression integration is OPEN, not implemented.

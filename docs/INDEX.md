@@ -1,5 +1,8 @@
 # Docs index â€” topic catalog
 
+[Throat-loading scoring transition: senior implementation handoff (2026-12-16)](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) - **OWNER DIRECTION / PLANNED, NOT PROMOTED**: broadband complex mismatch, no new acoustic hard gates, corrected x18 physical frequencies, CPU replay, matched validation and post-promotion default/legacy policy. Mandatory reading for scoring and optimization work.
+
+
 [Horn + woofer GUI senior audit & code map (2026-12-16)](handoffs/HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md) - **AUDIT / SENIOR HANDOFF, NO CODE CHANGE**: every `#/hw*` view's controls, charts, button press-order, backend connectors, job kinds, disk stores and identity tokens; pure-horn ⇄ loudspeaker seams both ways; duplications, dead surfaces, decision gates 1–6, and a phased keep/merge/kill + unification plan for the senior agent. No solve/DSP authorization.
 
 [Installed system readiness, phase audit, placement, validation gates and implementation assignments](plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md) (2026-12-14) — Proposed execution amendment and CPU evidence. No campaign change.
