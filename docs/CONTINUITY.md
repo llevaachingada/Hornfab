@@ -1,5 +1,14 @@
 # CONTINUITY
 
+## 2026-12-15 22:45 ET (Engineering) — X08 nominal flush solved; E1 explicit-geometry seam next
+
+- X08 nominal on `10in_28L` solved into the already-built case (identity `9f696015…` unchanged,
+  188.1 s, fields `90ee118b…7283`). Gate replay: pass 800/850 Hz, refined miss 875/900 Hz —
+  flush fails where 220/+80 passes. Receipt to Acoustics published; their frozen-prediction
+  scoring is the remaining verdict step.
+- E1_D80: arrays hash-verified; explicit-geometry installed-build seam (identity-bound) being
+  implemented before the one requested half solve. No neutral re-solve unless parity fails.
+
 ## 2026-12-15 22:40 ET (Engineering) — R4 signed-y half builder route landed (CPU); X08 nominal solve queued next
 
 - **R4 (D-ENG-27):** `speaker_solve.declared_row_span` + quadrants `"14"` build, direct signed-y

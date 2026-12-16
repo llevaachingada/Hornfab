@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-15 22:45 ET (Engineering) — X08 nominal done; E1 seam in progress
+
+- DONE: X08 nominal flush control solved (`9f696015…`); strict-gate replay published to Acoustics.
+- OPEN (Engineering): identity-bound explicit-geometry installed build for E1_D80 arrays;
+  neutral parity CPU check, then one half-model solve if parity holds.
+- OPEN (Claude): score the frozen nominal prediction (L_spk mean @784/@833 Hz) on these fields.
+
 ## 2026-12-15 22:40 ET (Engineering) — R4 CPU route done; X08 nominal + E1 solves requested
 
 - DONE: R4 signed-y half through the installed builder (CPU, D-ENG-27); quarter byte-identical.

@@ -590,3 +590,19 @@ quarter regression, D=0 synthetic parity — identical nominal translation/offse
 half-vs-quarter parity build and the acoustic parity solve (T0036 item 4, priced). The
 `tools/system/two_way_library.py` facade does not re-export the new helper names (no functional
 need).
+
+## D-ENG-28 - X08 nominal flush control solved; E1_D80 via identity-bound explicit geometry
+
+**Date:** 2026-12-15 - **State:** SOLVED (nominal) / IN PROGRESS (E1 seam) - **Owner:** Engineering
+**Request:** `REQUESTS/ACOUSTICS_2026-12-15T2227_x08_overall_crossover_and_next_solves.md`
+
+X08 nominal flush on `10in_28L` solved into the already-built case: identity
+`9f696015da20f5b3956e344395c112fd7ae048efe910ece787e88cc3e1c7d697` (unchanged from build),
+51 frequencies, 9,867 dofs, 188.1 s, fields `90ee118b…7283`. Stored-field gate replay: pass at
+800/850 Hz, refined miss at 875 (−0.057) and 900 Hz (−0.203) — flush does not hold the strict
+gates where 220/+80 passes. For E1_D80 the arrays verify (`40a6_N` af4268c2…, `40a6_E1_D80`
+807fcd64…); the installed builder gains an explicit-geometry path bound into the physical
+identity (absent ⇒ historical identities byte-identical), because rebuilding from the design
+recipe would silently regenerate the neutral surface. Neutral half-vs-quarter parity is checked
+on CPU before the one requested E1 half-model solve; no generator knob is added (grid.py digest
+replay implications) and no extra solve is spent on the neutral arm unless parity fails.
