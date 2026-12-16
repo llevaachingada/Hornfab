@@ -105,8 +105,15 @@ class MetricAcquisitionScores:
 
 def build_metric_acquisition(model_result, *, acq_seed: int = 0,
                              sample_shape: int = SAMPLER_SAMPLE_SHAPE,
-                             X_baseline=None, X_pending=None) -> MetricAcquisitionResult:
-    """Build the composite ``qLogNEI`` acquisition over the fitted ``ModelListGP``."""
+                             X_baseline=None, X_pending=None,
+                             objective_fn=None, policy_override: str | None = None
+                             ) -> MetricAcquisitionResult:
+    """Build the composite ``qLogNEI`` acquisition over the fitted ``ModelListGP``.
+
+    ``objective_fn`` (optional) replaces the default ``-sum(samples)`` MC objective; the default
+    path is unchanged (same sampler, settings and policy identity).  ``policy_override`` labels
+    a derivative objective (used by the research size-aware composite) without changing v1.
+    """
     started = time.perf_counter()
     versions = library_versions()
     if model_result is None or getattr(model_result, "status", None) != STATUS_OK \
@@ -173,7 +180,8 @@ def build_metric_acquisition(model_result, *, acq_seed: int = 0,
         sampler = engine["SobolQMCNormalSampler"](
             torch.Size([int(sample_shape)]), seed=int(acq_seed))
         objective = engine["GenericMCObjective"](
-            lambda samples, X: -samples.sum(dim=-1))
+            objective_fn if objective_fn is not None
+            else (lambda samples, X: -samples.sum(dim=-1)))
         acq = engine["qLogNEI"](
             model=model_result.model,
             X_baseline=torch.as_tensor(baseline_arr, dtype=torch.float64),
@@ -196,7 +204,7 @@ def build_metric_acquisition(model_result, *, acq_seed: int = 0,
         X_baseline=np.array(baseline_arr, dtype=np.float64, copy=True),
         X_pending=None if pending_arr is None else pending_arr.copy(),
         acq_seed=int(acq_seed), sample_shape=int(sample_shape), prune_baseline=False,
-        policy=METRIC_COMPOSITE_POLICY, library_versions=versions,
+        policy=(policy_override or METRIC_COMPOSITE_POLICY), library_versions=versions,
         timing_s=time.perf_counter() - started)
 
 
