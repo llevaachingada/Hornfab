@@ -1,5 +1,7 @@
 # Docs index â€” topic catalog
 
+[Horn + woofer GUI senior audit & code map (2026-12-16)](handoffs/HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md) - **AUDIT / SENIOR HANDOFF, NO CODE CHANGE**: every `#/hw*` view's controls, charts, button press-order, backend connectors, job kinds, disk stores and identity tokens; pure-horn ⇄ loudspeaker seams both ways; duplications, dead surfaces, decision gates 1–6, and a phased keep/merge/kill + unification plan for the senior agent. No solve/DSP authorization.
+
 [Installed system readiness, phase audit, placement, validation gates and implementation assignments](plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md) (2026-12-14) — Proposed execution amendment and CPU evidence. No campaign change.
 
 [Compression-driver measurement evidence (2026-12-15)](research/compression_driver_measurements_2026-12-14/README.md) - **RESEARCH EVIDENCE / L1 ONLY**: 155 acquisition attempts (153 stored), digitized Voice Coil DH450-8/5530ND, Faital HF108/HF1440/HF146, Celestion CDX1-1720/1425, PRV D290Py-B and RCF CD350 SPL; same-driver PWT-vs-horn +5.7 dB; 800-1600 Hz crossover matrix; no phase reconstructed, RCF impedance withheld, no production change.

@@ -1,5 +1,18 @@
 # CONTINUITY
 
+## 2026-12-16 09:30 ET (Installed GUI lane) — Horn+woofer GUI senior audit handoff written (docs-only, no code change)
+
+- New `docs/handoffs/HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md` (+ INDEX entry at top): complete
+  code map of the `#/hw*` portion for a senior agent — per-view controls + charts, button
+  press-order happy paths with code-enforced vs implied gates, backend `data_hw*`/
+  `data_installed*` surface, `hornlab_search/system/` package roles, job kinds + workers,
+  disk census (114 BL manifests, 158 installed case.json, `runs/gui_installed/` = reviews only,
+  `examples/systems/user/` absent), identity-token rules, and pure-horn ⇄ loudspeaker seams
+  (Run/Elites/Explorer → HW exist; HW → horn has **no** hrefs back).
+- Judgement recorded in-report: keep Installed workspace as template; merge Designs+Cases,
+  wizard+quick-launch fork, three compares, two DSP surfaces; decisions 1–6 still open in
+  `readiness.yaml` (both GUI solves + DSP sum locked). No code, config or authorization changed.
+
 ## 2026-12-16 13:30 ET (Lane A 6 h check-in) - Lane A still idle; reference T17 screen holds the GPU
 
 - **Lane A: 0 GPU-h.** B's `g_k` widening for `spk12h` and the `spk12l` decision are still absent;

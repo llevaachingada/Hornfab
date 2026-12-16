@@ -1,5 +1,16 @@
 # ISSUES
 
+## 2026-12-16 09:30 ET (Installed GUI lane) — HW GUI senior audit filed; findings tracked in-report
+
+- FILED: `docs/handoffs/HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md` is the senior-agent entry
+  point for any loudspeaker-GUI improve/expand/recompile work. Headline open items it records:
+  decision 6 blocks both `hw-solve` and `installed-bem` (dead primary buttons today);
+  decision 3 blocks the crossover system sum; HW→horn provenance is not navigable (one-way
+  seams); three case libraries / two DSP surfaces / three compares; dead `/api/hw/overview`;
+  hard-coded compare pairs and installed test path; DSP presets in localStorage only.
+- No code changed by the audit. Owner Phase-0 decisions (readiness.yaml 1–6) remain the gate
+  for Phase 1 wiring in the report's sequenced plan.
+
 ## 2026-12-16 08:10 ET (Installed GUI lane) — Runs Solves column invisible: fixed
 
 - CLOSED: runs-table score-identity column ballooned to 731px (unwrappable long brief labels),
