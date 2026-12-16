@@ -1,6 +1,20 @@
 # CONTINUITY
 
-## 2026-12-16 08:10 ET (Installed GUI lane) — Runs table: Solves column pushed off-screen by identity label; capped
+## 2026-12-16 07:30 ET (Lane A 6 h check-in) - Lane A idle; reference-speaker CMA takes the GPU
+
+- **Lane A: 0 GPU-h.** Queue empty; B's `g_k` widening for `spk12h` and the `spk12l` decision are
+  still absent (`STATUS_B.md`/`STATUS_S.md` unchanged since 12-13). The 24 h section 7.1 test is not
+  met by Lane A; no bound was invented.
+- **External:** FAV-011 12in installed solve finished and scored 01:29-01:36 (brief `8b7afcc0b593`,
+  design `359540d37d77`, J 5.614); the FAV-011 opt night ran 01:36-01:38 exit 0; the
+  reference-speaker CMA `P60_pinched_cma` (budget 374, owner 2026-12-16 02:43 size-policy exception)
+  resumed 07:23 (pid 5460, GPU 99 %, Julia 18740).
+- **Accounting:** external ~0.3 h, Lane A 0 h, idle ~5.7 h of the 6 h window; disk 71.9 GB. No Home
+  segment, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- **Next:** B's g_k/spk12l artifacts; Lane A appends the spk12h child when they exist; verify-tier
+  solves for `933f443cba78`/`v4_wrap220` at the next free boundary.
+
+## 2026-12-16 08:10 ET (Installed GUI lane) - Runs table: Solves column pushed off-screen by identity label; capped
 
 - Owner screenshot: SOLVES DONE column blank on every row. Data was correct (`/api/runs/unified`
   carries `n` on 1912/1912 rows, `budget` on 884; the running X10 row reads n=28/budget=55) and the
