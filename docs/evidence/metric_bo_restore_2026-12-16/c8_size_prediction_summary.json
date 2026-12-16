@@ -1,0 +1,71 @@
+{
+ "arms": {
+  "A_scalar_total_gp_posterior_mean": {
+   "best_at_1": 2.8296532295660617,
+   "best_at_3": 2.5531746372739335,
+   "mae_predicted_vs_actual": 0.1852267073129114,
+   "regret_at_3": 0.11613590773489424,
+   "top_decile_recall": 0.42857142857142855
+  },
+  "B_acoustic_gp_plus_exact_archived_size_oracle": {
+   "best_at_1": 2.533918514129522,
+   "best_at_3": 2.437038729539039,
+   "mae_predicted_vs_actual": 0.13105724098418625,
+   "regret_at_3": 0.0,
+   "top_decile_recall": 1.0
+  },
+  "C_acoustic_gp_plus_predicted_size": {
+   "best_at_1": 2.533918514129522,
+   "best_at_3": 2.437038729539039,
+   "mae_predicted_vs_actual": 0.13679457720149726,
+   "regret_at_3": 0.0,
+   "top_decile_recall": 1.0
+  },
+  "D_descriptor_residual": {
+   "best_at_1": null,
+   "best_at_3": null,
+   "mae_predicted_vs_actual": null,
+   "regret_at_3": null,
+   "top_decile_recall": null
+  }
+ },
+ "cohort": "n420_d5f6_v11",
+ "full_artifact": {
+  "path": "runs/metric_bo_restore_2026-12-16/c8_size_prediction.json",
+  "sha256": "2e6ae24c2b97f8c1d3e7258f8116a975c6e4db40c6e83c2420063c2e2e73aa0c"
+ },
+ "n_test": 64,
+ "n_train": 96,
+ "near_boundary": {
+  "n": 30,
+  "n_oversize": 1,
+  "note": "near-boundary subset of the chronological holdout; shortages are disclosed",
+  "penalty_error_at_mean_on_near": 0.014590221931292831,
+  "penalty_error_expected_on_near": 0.015693026442316318,
+  "shortage": false,
+  "target_mae_near": 0.0031743986420607623
+ },
+ "schema": "c8-size-prediction-summary-v1",
+ "shortlist_reconciliation": {
+  "reconcile_improved_rank": true,
+  "selected_actual_total": 2.3627077843218207,
+  "selected_regret": 0.0,
+  "shortlist_recall": 1.0,
+  "status": "ok"
+ },
+ "size_targets_utilization": {
+  "abs_max": 0.021108878710070056,
+  "abs_p50": 0.0015983604970077336,
+  "abs_p90": 0.0073286721183706055,
+  "mae": 0.0031743986420607623,
+  "mean_signed": -0.0020633222634343067,
+  "rmse": 0.004972048679112627
+ },
+ "timing_s": {
+  "composite_fit": 4.118430800008355,
+  "note": "reported as absolute CPU seconds; archive scan time is separate",
+  "scalar_fit": 4.633570200006943,
+  "scalar_selection": 0.0007962999952724203,
+  "size_target_fits": 1.690466900006868
+ }
+}
