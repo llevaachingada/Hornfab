@@ -1,0 +1,469 @@
+{
+ "cohorts": [
+  {
+   "curves": {
+    "100": {
+     "leakage_removed_n": 0,
+     "methods": {
+      "home4_component_composite_qlognei": {
+       "best_at_1": 1.0578158809360967,
+       "best_at_3": 0.842881478630689,
+       "fit_s": 1.7723857000091812,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "home4_composite_posterior_mean": {
+       "best_at_1": 0.8925368521794997,
+       "best_at_3": 0.842881478630689,
+       "fit_s": 1.7723857000091812,
+       "mae_predicted_vs_actual": 0.11231739735499673,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "random": {
+       "best_at_1": 0.9356245975325057,
+       "best_at_3": 0.9356245975325057,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.09274311890181675,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "scalar_posterior_mean": {
+       "best_at_1": 0.9331478236979,
+       "best_at_3": 0.888622248982891,
+       "fit_s": 0.5016176000062842,
+       "mae_predicted_vs_actual": 0.19276888044972948,
+       "regret_at_3": 0.04574077035220203,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "scalar_total_F_gp_qlognei": {
+       "best_at_1": 0.9331478236979,
+       "best_at_3": 0.888622248982891,
+       "fit_s": 0.5016176000062842,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.04574077035220203,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "sobol": {
+       "best_at_1": 0.9606894990124963,
+       "best_at_3": 0.9606894990124963,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.11780802038180738,
+       "status": null,
+       "top_decile_recall": 0.0
+      }
+     },
+     "n_test": 30,
+     "n_train": 100,
+     "status": "ok"
+    },
+    "150": {
+     "leakage_removed_n": 0,
+     "methods": {},
+     "n_test": null,
+     "n_train": null,
+     "status": "unavailable"
+    },
+    "40": {
+     "leakage_removed_n": 0,
+     "methods": {
+      "home4_component_composite_qlognei": {
+       "best_at_1": 1.3165201590611906,
+       "best_at_3": 1.3146900389167693,
+       "fit_s": 0.9042721000005258,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.4310844820016546,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "home4_composite_posterior_mean": {
+       "best_at_1": 1.3165201590611906,
+       "best_at_3": 0.8836055569151147,
+       "fit_s": 0.9042721000005258,
+       "mae_predicted_vs_actual": 0.5226766221554416,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "random": {
+       "best_at_1": 2.0153162381097482,
+       "best_at_3": 1.2854434201459652,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.4018378632308506,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "scalar_posterior_mean": {
+       "best_at_1": 1.0052843860886718,
+       "best_at_3": 1.0052843860886718,
+       "fit_s": 4.510051399993245,
+       "mae_predicted_vs_actual": 0.5718454178229269,
+       "regret_at_3": 0.1216788291735571,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "scalar_total_F_gp_qlognei": {
+       "best_at_1": 1.3165201590611906,
+       "best_at_3": 1.0052843860886718,
+       "fit_s": 4.510051399993245,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.1216788291735571,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "sobol": {
+       "best_at_1": 2.064090262041031,
+       "best_at_3": 2.064090262041031,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 1.1804847051259162,
+       "status": null,
+       "top_decile_recall": 0.0
+      }
+     },
+     "n_test": 30,
+     "n_train": 40,
+     "status": "ok"
+    },
+    "70": {
+     "leakage_removed_n": 0,
+     "methods": {
+      "home4_component_composite_qlognei": {
+       "best_at_1": 1.0618791163792332,
+       "best_at_3": 1.009054766071847,
+       "fit_s": 2.114232699997956,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.1060428147522563,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "home4_composite_posterior_mean": {
+       "best_at_1": 1.0618791163792332,
+       "best_at_3": 1.009054766071847,
+       "fit_s": 2.114232699997956,
+       "mae_predicted_vs_actual": 0.24406816637031709,
+       "regret_at_3": 0.1060428147522563,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "random": {
+       "best_at_1": 0.9670817628336825,
+       "best_at_3": 0.9030119513195907,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "scalar_posterior_mean": {
+       "best_at_1": 0.9030119513195907,
+       "best_at_3": 0.9030119513195907,
+       "fit_s": 0.3046831999963615,
+       "mae_predicted_vs_actual": 0.17138110270809873,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "scalar_total_F_gp_qlognei": {
+       "best_at_1": 1.0846625487052193,
+       "best_at_3": 1.009054766071847,
+       "fit_s": 0.3046831999963615,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.1060428147522563,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "sobol": {
+       "best_at_1": 1.2134798726532794,
+       "best_at_3": 0.9647575773529827,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.061745626033392065,
+       "status": null,
+       "top_decile_recall": 0.0
+      }
+     },
+     "n_test": 30,
+     "n_train": 70,
+     "status": "ok"
+    }
+   },
+   "name": "n420_d5f6_fit",
+   "refusals": {
+    "missing_term": 30
+   },
+   "unique_rows": 131
+  },
+  {
+   "curves": {
+    "100": {
+     "leakage_removed_n": 0,
+     "methods": {
+      "home4_component_composite_qlognei": {
+       "best_at_1": 0.6324381147221989,
+       "best_at_3": 0.6324381147221989,
+       "fit_s": 1.3620740999904228,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.6666666666666666
+      },
+      "home4_composite_posterior_mean": {
+       "best_at_1": 0.6324381147221989,
+       "best_at_3": 0.6324381147221989,
+       "fit_s": 1.3620740999904228,
+       "mae_predicted_vs_actual": 0.025438252192013046,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 1.0
+      },
+      "random": {
+       "best_at_1": 0.7166041596971087,
+       "best_at_3": 0.6770403897470798,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0446022750248809,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "scalar_posterior_mean": {
+       "best_at_1": 0.6515703364628671,
+       "best_at_3": 0.6324381147221989,
+       "fit_s": 0.6687135000101989,
+       "mae_predicted_vs_actual": 0.022248614602238752,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.6666666666666666
+      },
+      "scalar_total_F_gp_qlognei": {
+       "best_at_1": 0.6515703364628671,
+       "best_at_3": 0.6324381147221989,
+       "fit_s": 0.6687135000101989,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.6666666666666666
+      },
+      "sobol": {
+       "best_at_1": 0.6412843405010656,
+       "best_at_3": 0.6412843405010656,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.008846225778866734,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      }
+     },
+     "n_test": 30,
+     "n_train": 100,
+     "status": "ok"
+    },
+    "150": {
+     "leakage_removed_n": 0,
+     "methods": {
+      "home4_component_composite_qlognei": {
+       "best_at_1": 0.6617460456435623,
+       "best_at_3": 0.6275110032241553,
+       "fit_s": 0.9587652000045637,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "home4_composite_posterior_mean": {
+       "best_at_1": 0.6617460456435623,
+       "best_at_3": 0.6275110032241553,
+       "fit_s": 0.9587652000045637,
+       "mae_predicted_vs_actual": 0.008325776948762579,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "random": {
+       "best_at_1": 0.6348728366933651,
+       "best_at_3": 0.6348728366933651,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.007361833469209822,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "scalar_posterior_mean": {
+       "best_at_1": 0.6553374176320437,
+       "best_at_3": 0.6275110032241553,
+       "fit_s": 0.25924939999822527,
+       "mae_predicted_vs_actual": 0.010722157336647145,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "scalar_total_F_gp_qlognei": {
+       "best_at_1": 0.6553374176320437,
+       "best_at_3": 0.6275110032241553,
+       "fit_s": 0.25924939999822527,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "sobol": {
+       "best_at_1": 0.641054433635613,
+       "best_at_3": 0.6275110032241553,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      }
+     },
+     "n_test": 30,
+     "n_train": 150,
+     "status": "ok"
+    },
+    "40": {
+     "leakage_removed_n": 0,
+     "methods": {
+      "home4_component_composite_qlognei": {
+       "best_at_1": 0.733725432985352,
+       "best_at_3": 0.6959106819030974,
+       "fit_s": 0.7035471999988658,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.030247996853384862,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "home4_composite_posterior_mean": {
+       "best_at_1": 0.6959106819030974,
+       "best_at_3": 0.6953745385407235,
+       "fit_s": 0.7035471999988658,
+       "mae_predicted_vs_actual": 0.0679679329746126,
+       "regret_at_3": 0.02971185349101102,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "random": {
+       "best_at_1": 0.6959106819030974,
+       "best_at_3": 0.6959106819030974,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.030247996853384862,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "scalar_posterior_mean": {
+       "best_at_1": 0.8890019319133442,
+       "best_at_3": 0.6875931034807188,
+       "fit_s": 0.2889971999975387,
+       "mae_predicted_vs_actual": 0.14897808134656215,
+       "regret_at_3": 0.021930418431006293,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "scalar_total_F_gp_qlognei": {
+       "best_at_1": 0.8890019319133442,
+       "best_at_3": 0.6875931034807188,
+       "fit_s": 0.2889971999975387,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.021930418431006293,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "sobol": {
+       "best_at_1": 0.9288403611887059,
+       "best_at_3": 0.6656626850497125,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      }
+     },
+     "n_test": 30,
+     "n_train": 40,
+     "status": "ok"
+    },
+    "70": {
+     "leakage_removed_n": 0,
+     "methods": {
+      "home4_component_composite_qlognei": {
+       "best_at_1": 0.6429144873522508,
+       "best_at_3": 0.6429144873522508,
+       "fit_s": 1.1080684999906225,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "home4_composite_posterior_mean": {
+       "best_at_1": 0.6429144873522508,
+       "best_at_3": 0.6429144873522508,
+       "fit_s": 1.1080684999906225,
+       "mae_predicted_vs_actual": 0.06291350804182748,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.6666666666666666
+      },
+      "random": {
+       "best_at_1": 1.1256910018911506,
+       "best_at_3": 0.6429144873522508,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.0,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      },
+      "scalar_posterior_mean": {
+       "best_at_1": 0.7357431852818792,
+       "best_at_3": 0.676289515119044,
+       "fit_s": 0.5519471000006888,
+       "mae_predicted_vs_actual": 0.09145197168502696,
+       "regret_at_3": 0.03337502776679324,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "scalar_total_F_gp_qlognei": {
+       "best_at_1": 0.7357431852818792,
+       "best_at_3": 0.676289515119044,
+       "fit_s": 0.5519471000006888,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.03337502776679324,
+       "status": null,
+       "top_decile_recall": 0.0
+      },
+      "sobol": {
+       "best_at_1": 0.7077689131178069,
+       "best_at_3": 0.6721380960474755,
+       "fit_s": 0.0,
+       "mae_predicted_vs_actual": null,
+       "regret_at_3": 0.02922360869522478,
+       "status": null,
+       "top_decile_recall": 0.3333333333333333
+      }
+     },
+     "n_test": 30,
+     "n_train": 70,
+     "status": "ok"
+    }
+   },
+   "name": "hyb_ba_fit",
+   "refusals": {
+    "cached_row": 1
+   },
+   "unique_rows": 249
+  }
+ ],
+ "full_artifact": {
+  "path": "runs/metric_bo_restore_2026-12-16/c11_home_benchmark.json",
+  "sha256": "2ba856882b8660203e210754fb2442cbd5872fbda56a857ffd5a14fe2f0ec462"
+ },
+ "note": "exploratory learning-curve comparison on archived forward slates from single runs; correlated slates, not independent run-level validation; Home predicted-size arm NOT TESTED; no promotion. Tool exited under PowerShell wrapper with warnings though report written successfully.",
+ "schema": "home-fitness-offline-comparison-summary-v1"
+}
