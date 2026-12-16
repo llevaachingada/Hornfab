@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-16 18:10 ET - Collaborator snapshot verified, branch content reconciliation
+
+02bfac15 verified on GitHub. Recovered 26 previously absent HF research/evidence files from 7121bfab; core HF code already identical. README/Pages, BO preflight, and reseed implementation are already present. Archive 127 files uploaded and checksummed. Concurrent QD edits left untouched. Corrected optional speaker_placement contract test (49 config + 17 placement tests passed locally); older CI branch requires selective review; no release or solve change. [Publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
+
 ## 2026-12-16 18:04 ET - Collaborator publication checkpoint (development snapshot; not release validated)
 
 Owner requested consolidated GitHub handoff. Snapshot of current canonical source, tests, configurations, geometry recipes, research, agent guidance and reviewed evidence; six previously local commits included. No solver or objective promotion, queue interruption, or runtime changes authorized. Remaining branches, CI and bulk artifacts tracked in [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).

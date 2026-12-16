@@ -1,5 +1,9 @@
 # Code map
 
+## HF research recovery (development, not production promotion)
+
+Existing HF extension/profile/report paths are unchanged. Recovered historical experimental FDTD tooling under `tools/fdtd/` and its original test `tests/test_fdtd_bem_side.py`; read [lane B closeout](evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md) before use.
+
 ## Development snapshot additions (2026-12-16; validation pending)
 
 - QD archive selection: `hornlab_search/design_intelligence/qd_acoustics.py`, `qd_geometry.py`, `qd_portfolio.py`, `qd_selection.py`; tests `tests/test_di_qd_portfolio.py`.

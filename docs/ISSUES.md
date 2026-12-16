@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-16 18:10 ET - Publication reconciliation
+
+GitHub issue list empty at preflight; PR #90 remains release blocked. HF research recovered; archive verified. Current docs CI failed on optional speaker_placement contract; corrected test explicitly asserts historical absent default, targeted config and placement checks passed locally. Remote CI rerun pending. Full/native validation and old CI branch reconciliation remain open. [Register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
+
 ## 2026-12-16 18:04 ET - GitHub publication / integration
 
 GitHub open issue list returned no items at preflight; preserve internal outstanding work below. PR [#90](https://github.com/llevaachingada/Hornfab/pull/90) has failed docs and test checks at preflight; snapshot is not release validated. Branch reconciliation, CI validation and external archive verification remain open; see [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).

@@ -1,5 +1,7 @@
 # Docs index â€” topic catalog
 
+[HF speed lane A evidence](evidence/hf_speed_2026-12-11/laneA/A10_STATUS.md) and [lane B closeout](evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md) - recovered original research files; no production promotion. [Git consolidation archive manifest](handoffs/GIT_CONSOLIDATION_ARCHIVE_MANIFEST_2026-12-16.json).
+
 [GitHub collaborator publication register (2026-12-16)](handoffs/GIT_CONSOLIDATION_2026-12-16.md) - development snapshot, integration status, artifact retrieval and remaining validation gates.
 
 [Throat-loading scoring transition: senior implementation handoff (2026-12-16)](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) - **OWNER DIRECTION / PLANNED, NOT PROMOTED**: broadband complex mismatch, no new acoustic hard gates, corrected x18 physical frequencies, CPU replay, matched validation and post-promotion default/legacy policy. Mandatory reading for scoring and optimization work.

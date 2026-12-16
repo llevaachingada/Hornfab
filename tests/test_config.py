@@ -40,7 +40,9 @@ OPTIONAL_FIELDS = {"search.popsize", "search.restarts", "search.qd", "mesh.band_
                    "solve.freq_batch_size",
                    # Day 2026-11-12 group B: all opt-in; absent = today's behaviour.
                    # (max_attempts unset in 'valid' mode means 4 x budget at runtime.)
-                   "search.max_attempts", "search.links", "search.warm_start", "search.surrogate"}
+                   "search.max_attempts", "search.links", "search.warm_start", "search.surrogate",
+                   # Owner 2026-12-15: absent preserves historical flush placement.
+                   "search.speaker_placement"}
 
 
 def _load_example(name):
@@ -63,6 +65,8 @@ def test_examples_load_with_no_none_in_required_fields(name):
                 if key in OPTIONAL_FIELDS:
                     continue
                 assert getattr(value, sf.name) is not None, f"{name}: {key} is None"
+    # These historical standalone examples must not silently opt into placement.
+    assert cfg.search.speaker_placement is None
     assert cfg.name and cfg.family
     assert cfg.seed_params and cfg.bounds_raw and cfg.target_raw and cfg.weights
 

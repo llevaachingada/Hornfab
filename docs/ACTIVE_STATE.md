@@ -1,5 +1,9 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-16 18:10 ET - Collaborator development branch published
+
+Snapshot 02bfac15 is remotely verified; read [current handoff and artifact locations](handoffs/GIT_CONSOLIDATION_2026-12-16.md). Main remains gated by CI and native validation; no scoring/queue change. Other agents may have newer local WIP.
+
 ## 2026-12-16 18:04 ET - GitHub collaborator handoff
 
 Development snapshot in task/rev55-sci-2026-12-11; see [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md). No queue or scoring-default change. Runtime trees remain pinned; below entries retain their original campaign status and must be rechecked before dispatch.
