@@ -1174,6 +1174,12 @@ tbody tr.row-flat td { opacity:0.62; }
 tbody tr.row-flat:hover td { opacity:1; }
 /* identifiers carry <wbr> break points (brk()); keep cells top-aligned when they wrap */
 #runs-table td { vertical-align:top; }
+/* Score identity labels are long (score-kind · brief · mode) and never wrap in an auto-layout
+   table, so this column ballooned past the viewport and pushed Solves/Family/Brief off-screen
+   (the values were in the DOM but unreachable without horizontal scrolling). Cap the column
+   and ellipsize the label; the full label stays available on the span's title tooltip. */
+#runs-table td:nth-child(3) { max-width:340px; }
+#runs-table td:nth-child(3) > .mono { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 /* typology cards: the per-brief launch list sits behind a count */
 .typ-fits-wrap > summary { cursor:pointer; font-size:0.8rem; margin-top:4px; }
 .typ-fits-wrap[open] > summary { margin-bottom:6px; }

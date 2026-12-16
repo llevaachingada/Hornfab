@@ -1,5 +1,16 @@
 # ISSUES
 
+## 2026-12-16 08:10 ET (Installed GUI lane) — Runs Solves column invisible: fixed
+
+- CLOSED: runs-table score-identity column ballooned to 731px (unwrappable long brief labels),
+  pushing Solves done/Family/Brief off-screen right in the 1,767px-wide table. Capped at 340px with
+  ellipsis + title tooltip; measured table width 1,375px and cell values present in-browser.
+- OPEN (from senior GUI audit, owner decisions first): verify-from-unverified-run still CLI-only;
+  Overview findings acknowledge endpoint unwired; sandbox/brief/campaign dead ends; HW duplications
+  (3 libraries, 2 DSP, 3 compares) and locked solves pending readiness decisions 3 and 6. Full audit
+  and phased consolidation proposal delivered in chat 2026-12-16.
+- OPEN (minor): Runs list does not poll — a live run's solves count refreshes on reload/filter change.
+
 ## 2026-12-15 23:55 ET (Installed GUI lane) — workspace legibility pass landed
 
 - DONE: sticky DSP rail, auto-collapsing library with capped scroll region, solved-first

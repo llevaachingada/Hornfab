@@ -1,5 +1,18 @@
 # CONTINUITY
 
+## 2026-12-16 08:10 ET (Installed GUI lane) — Runs table: Solves column pushed off-screen by identity label; capped
+
+- Owner screenshot: SOLVES DONE column blank on every row. Data was correct (`/api/runs/unified`
+  carries `n` on 1912/1912 rows, `budget` on 884; the running X10 row reads n=28/budget=55) and the
+  cells rendered — but the Score identity label (score-kind · long brief name · mode) never wraps, so
+  the auto-layout table grew to 1,767px in a horizontally scrolling wrapper and Solves/Family/Brief sat
+  off-screen right. Fix: cap the score column at 340px, ellipsize the identity label (full text on
+  `title` tooltip, both run and study row templates). Table now 1,375px — fits the main area at desktop
+  widths with no horizontal scroll. Verified in the in-app browser (column 731→340px; cell text present).
+- Same-day senior GUI audit delivered in chat (all tabs/controls/backend/job ledgers mapped; consolidation
+  proposal 19 nav → 6). No code change from the audit itself; Phase 0 decisions (readiness.yaml 1–6)
+  remain with the owner.
+
 ## 2026-12-16 01:30 ET (Lane A check-in) - 17.5 h delta; Lane A idle, external lanes active
 
 - **Coverage gap:** no Lane A check-in between 2026-12-15 08:00 and this note (17.5 h); the 6 h

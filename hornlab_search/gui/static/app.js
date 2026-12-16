@@ -2302,7 +2302,7 @@ function renderRunsList(allRuns, status = null, studies = null, favs = null, uni
           <td class="muted mono" style="font-size:0.76rem;white-space:nowrap">${isRunning ? `<span class="live-dot" title="recorded executing/preparing">●</span> ` : "◎ "}study<br><span style="font-size:0.7rem">${esc(stateText)}</span></td>
           <td><b>${brk(r.name)}</b> <span class="pill">study</span><br><span class="mono muted" style="font-size:0.72rem">${esc(r.study_root_label || r.study_root || "")}</span>${detail}
             <br><span class="muted" style="font-size:0.72rem">${r.package_id ? `package ${esc(String(r.package_id).slice(0, 12))}…` : "no package"}${r.worker_state ? ` · worker ${esc(r.worker_state)}` : ""}</span></td>
-          <td class="r num"><span class="mono muted" style="font-size:0.68rem">${esc(scoreIdentityLabel(r))}</span><br>– → <b>${fmt(r.best_j)}</b>${r.best_verify_j != null ? `<br><span class="mono muted" style="font-size:0.66rem">verify ${fmt(r.best_verify_j)}</span>` : ""}</td>
+          <td class="r num"><span class="mono muted" style="font-size:0.68rem" title="${esc(scoreIdentityLabel(r))}">${esc(scoreIdentityLabel(r))}</span><br>– → <b>${fmt(r.best_j)}</b>${r.best_verify_j != null ? `<br><span class="mono muted" style="font-size:0.66rem">verify ${fmt(r.best_verify_j)}</span>` : ""}</td>
           <td class="r muted" title="A study row has no seed-run baseline; the monitor records calls, not a change percentage">—</td>
           <td class="r">${Number(r.n || 0).toLocaleString()}<br><span class="mono muted" style="font-size:0.66rem">${Number(r.n_ok || 0).toLocaleString()} physical</span></td>
           <td>${brk(r.family || "–")}</td>
@@ -2324,7 +2324,7 @@ function renderRunsList(allRuns, status = null, studies = null, favs = null, uni
         <td class="muted mono" style="font-size:0.76rem;white-space:nowrap">${isRunning ? `<span class="live-dot" title="rows written in the last 2 min">●</span> ` : "⏸ "}${timeSince(r.last || r.started)}<br><span style="font-size:0.7rem">started ${timeSince(r.started)}</span></td>
         <td><b>${brk(r.name)}</b>${favoriteMarkHtml(favOf(r))} ${runModeBadgesHtml(r, isRunning)}${studyLink}${mirrorBadge}<br><span class="mono muted" style="font-size:0.72rem">${brk(r.id)}</span>${runParentLineHtml(r)}
           <br><span class="muted" style="font-size:0.72rem">${r.dims ? esc(dimStr(r.dims)) : "size –"} · ${nf > 0 ? `<span class="warn-text">${esc(failPct)} failed</span>` : "no failures"}</span></td>
-        <td class="r num"><span class="mono muted" style="font-size:0.68rem">${esc(scoreIdentityLabel(r))}</span><br>${r.seed_j != null && r.seed_j < 900 ? fmt(r.seed_j) : "–"} → <b>${fmt(r.best_j)}</b></td>
+        <td class="r num"><span class="mono muted" style="font-size:0.68rem" title="${esc(scoreIdentityLabel(r))}">${esc(scoreIdentityLabel(r))}</span><br>${r.seed_j != null && r.seed_j < 900 ? fmt(r.seed_j) : "–"} → <b>${fmt(r.best_j)}</b></td>
         <td class="r ${chCls}">${ch}</td>
         <td class="r">${solvesProgressHtml(r)}${r.resumed && r.session_n != null ? `<br><span class="mono muted" style="font-size:0.66rem" title="rows in the current session (resumed ×${r.n_resumes})">sess ${r.session_n.toLocaleString()}</span>` : ""}</td>
         <td>${brk(r.family || "–")}</td>
