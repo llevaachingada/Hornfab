@@ -5,7 +5,7 @@
 - OPEN: H narrows from 8 to 12.7 kHz on P1-based horns; `hf21` searches queued from the P3 body.
 - OPEN: speaker loss shifts 0.13-0.32 with a 20-point horn response; score finalists with the 30-point one.
 - OPEN (older, fails at HEAD too): `tests/test_gui_overview_findings.py::test_later_run_in_same_line_resolves_budget`.
-- DONE: owner mesh policy (8 mm wall, rear factor 3) adopted for new freestanding campaigns.
+- DONE: owner mesh policy adopted: rear factor 3 and a 5, 4 or 3 mm wall that does not fold (8 mm folded behind rolled lips; fixed 21:20).
 
 ## 2026-12-16 (component assembly closeout)
 

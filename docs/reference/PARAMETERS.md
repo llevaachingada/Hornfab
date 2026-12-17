@@ -8609,7 +8609,7 @@ Domains covered: `generators`, `rows`, `native`
 - **Formula:** not stated
 - **Physical effect:** Changes the printed wall thickness only.
 - **Context:** `native`
-- **Default:** 8.0 (source: `examples/freeform_hv.yaml` `seed_params.wall_thickness_mm`)
+- **Default:** 5.0 (source: `examples/freeform_hv.yaml` `seed_params.wall_thickness_mm`)
 - **Search bounds:** none (this is a block value, not a searched knob)
 - **Hard limits:** lo=0.0, hi=—, kind=float, section=mesh (`hornlab_search/design/families.py` `FAMILY_KEYS.FREEFORM.wall_thickness_mm`)
 - **Code:** `hornlab_search.design.families.FAMILY_KEYS`

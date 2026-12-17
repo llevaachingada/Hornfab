@@ -22,6 +22,13 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 - Parent 2376a1d5e4c5. Expect slower V opening and distributed length to improve loading. Check for lost midband control and steering. Actual asymmetric 10-inch saddle, 220 mm, no pinch. Seed 275 x 180 x 128 mm meshed. Lower roll moves forward or back independently of the upper edge in the aligned comparison. Expect less projection than rigid translation for the same exposed return. Acoustic effect unknown.
 - P1/P3/N19 pull, reduced roll, P3 upper compensation and fitted pocket variants, negative shell result and full paths in [A12](../evidence/reference_speaker_2026-12-14/DECISION_RECORD.md). [Section comparison](../evidence/reference_speaker_2026-12-14/figures/section_P3_aligned.png). Keep both natural and aligned controls. No claim of 16 kHz support from this screen.
 
+### 2026-12-16 21:15 Outer walls folded behind tight rolled lips - FIXED for new horns
+- What happened: an outward offset thicker than the lip's bend radius turns inside out behind the lip. Lips here bend at 2-6 mm. Of 40 horns near P3, 15 were accepted at 8 mm and all 15 folded. `check_self_approach` cannot see it.
+- Clean at 5 / 4 / 3 mm: 12 / 18 / 31 of 40 near P3, 11 / 24 / 33 near the P1 start.
+- Mesh: 5 mm saves about 5 % over 3 mm. The saving comes from `rear_res_factor` 3.
+- Also tried and dropped: thinning the wall along the curl (doubled the mesh) and filling the lip solid (builds on 78 of 80 horns, same mesh size, but a different rear surface). Code kept in `runs/analysis/solid_lip_shell_unused.py`.
+- Affected: solves between 18:30 and the end of `hf21_p3_60` on 16 December with `wall_thickness_mm` 6 or 8. Inside faces are right. Clean re-solves of the leaders are queued (`clean21_*`).
+
 ### 2026-12-16 18:55 HF-hold search from the P3 body (`hf21_p3_60`, `hf21_p3_50`) - QUEUED
 - Who and parent: Acoustics lead; parent P3 = `2376a1d5e4c5`, module `hf_family.py` (`nest_hf_21_v1`), 12 free knobs.
 - Change and why: owner wants the high-frequency narrowing fixed. Over about 110 horns solved today, P3 holds H 83 +-3 degrees to 7.5 kHz and 75 at 12.6. P1 gives 62, and P1 with 25-30 mm more throat 56-61. P3 has a slower throat rate `k` (2.65 against 3.26, locked until now), a wider 45-degree wall (31.9 against 24.4) and a 275 x 183 mm mouth.

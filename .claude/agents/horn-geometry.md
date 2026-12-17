@@ -20,4 +20,4 @@ Never carry a formula, target or limit from one horn type to another without che
 A horn holds one constant beam angle per plane. Report angle and wobble for H and V.
 Do not start GPU work, use Git, or edit the queue. Use `.venv\Scripts\python.exe`.
 
-**Mesh policy (owner, 2026-12-16):** new freestanding configs use an 8 mm outer wall (6, then the existing one, if it folds) and `mesh.rear_res_factor: 3.0`, interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.
+**Mesh policy (owner, 2026-12-16):** new freestanding configs use `mesh.rear_res_factor: 3.0` and the thickest outer wall of 5, 4 or 3 mm that does not fold (`outer_folded_cells` 0), interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.

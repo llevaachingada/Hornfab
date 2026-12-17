@@ -49,6 +49,7 @@ the wire-in note at the bottom of this module.
 from __future__ import annotations
 
 import json
+import logging
 import math
 import time
 from pathlib import Path
@@ -120,7 +121,24 @@ def _resolve_grid(grid: dict, *, enclosure: dict | None = None
             raise ValueError(
                 f"outer_points {outer.shape} must match inner_points {inner.shape}")
         grid_gen.check_self_approach(inner, outer, t)
+    folded = folded_cells(inner, outer)
+    meta["outer_folded_cells"] = folded          # report only: stored recipes must keep building
+    if folded:
+        logging.getLogger("hornlab_mesher.grid_shell").warning(
+            "outer wall self-intersects: %d cells of the %g mm shell run backwards behind the inner wall "
+            "(a bend tighter than the wall)", folded, t)
     return inner, outer, t, meta, closed
+
+
+def folded_cells(inner, outer) -> int:
+    """Cells whose outer wall runs backwards along the inner wall, i.e. an offset turned inside out.
+
+    ``check_self_approach`` cannot see this: it measures gaps between distant stations (2026-12-16).
+    """
+    inner, outer = np.asarray(inner, dtype=float), np.asarray(outer, dtype=float)
+    d_i = [np.diff(np.hypot(a[..., 0], a[..., 1]), axis=1) for a in (inner, outer)]
+    d_z = [np.diff(a[..., 2], axis=1) for a in (inner, outer)]
+    return int((d_i[0] * d_i[1] + d_z[0] * d_z[1] <= 0.0).sum())
 
 
 def source_cap_radius_mm(cfg) -> float | None:

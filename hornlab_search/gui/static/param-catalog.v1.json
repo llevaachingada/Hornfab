@@ -7126,7 +7126,7 @@
           "contexts": [
             "native"
           ],
-          "default": 8.0,
+          "default": 5.0,
           "default_source": {
             "file": "examples/freeform_hv.yaml",
             "key": "seed_params.wall_thickness_mm"

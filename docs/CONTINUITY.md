@@ -1,5 +1,10 @@
 # CONTINUITY
 
+## 2026-12-16 21:20 ET - Mesh policy corrected: 5, 4 or 3 mm wall, whichever does not fold
+
+- The 8 mm wall adopted at 19:05 folded behind rolled lips. Owner: thickness is not the goal, a coarse rear that does not collide is. `rear_res_factor` 3 stays. `mesh/grid_build.py` now counts folded cells (`outer_folded_cells`, warning).
+- Night `pair21_20261216`: `hf21_p3_60` finishes unchanged; clean re-solves of the leaders and four `*21b_*` searches with the clean wall follow. [Geometry log](knowledge/GEOMETRY_LOG.md).
+
 ## 2026-12-16 19:30 ET (Lane A 6 h check-in) - Lane A still idle; pair21 nest holds the GPU
 
 - **Lane A: 0 GPU-h.** B's `g_k` widening and the `spk12l` decision are still absent; no bound was

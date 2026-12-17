@@ -4,7 +4,7 @@ family: FREEFORM
 # FREEFORM profile from hornlab-waveguide-mesher examples/freeform-bare.toml,
 # with a superellipse cross-section schedule (per 03_TASK_SCAFFOLD step 5).
 seed_params:
-  wall_thickness_mm: 8.0      # owner mesh policy 2026-12-16: outer shell only; 6 then the old wall if the offset cannot close
+  wall_thickness_mm: 5.0      # owner mesh policy 2026-12-16 (hornlab_search/mesh/policy.py)
   profileH:
     points: [[0.0, 12.7], [60.0, 80.0], [120.0, 160.0]]
     throatAngleDeg: 15.5

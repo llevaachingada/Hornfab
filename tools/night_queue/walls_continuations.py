@@ -226,7 +226,7 @@ def main(argv=None) -> int:
         succ_dir.mkdir(parents=True, exist_ok=True)
         succ_path = succ_dir / f"{short}_w1.yaml"
         succ_path.write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True), encoding="utf-8")
-        # a successor is a NEW campaign: 8 mm wall (6, then the parent's) and rear factor 3
+        # a successor is a NEW campaign: 5 mm wall (4, then the parent's) and rear factor 3
         from hornlab_search.mesh.policy import resolve_config
         try:
             cfg, wall, _refused = resolve_config(succ_path, succ_path)

@@ -1579,7 +1579,7 @@ def _check_directivity(cfg, path: str, report: dict) -> None:
 # ------------------------------------------------------------------ reporting
 
 def _check_mesh_policy(cfg, path: str, report: dict) -> None:
-    """Owner mesh policy 2026-12-16 (8 mm wall, rear factor 3): name every new config that misses it."""
+    """Owner mesh policy 2026-12-16 (5-4-3 mm wall, rear factor 3): name every new config that misses it."""
     from hornlab_search.mesh.policy import warning
 
     note = warning(getattr(cfg, "raw", None) or {})

@@ -180,13 +180,14 @@ for tests and the CPU-only night dry-run. Older contradictory guidance is supers
 
 ## Owner amendment 2026-12-16: mesh policy for new freestanding horns
 
-New freestanding campaigns (native, GRID, rolled, sculpted, asymmetric) use an **8 mm nominal outer wall** and
-**`mesh.rear_res_factor: 3.0`**. Do not revert to 3 mm and 1.5. If the 8 mm offset folds, intersects or cannot close, use 6 mm,
-then the existing valid wall; never bend the interior to fit a thicker wall. Keep the bore at 6 EPW and keep the mouth curvature
-and clearance guards. **16 kHz** is the routine solve ceiling; a screen with a lower top keeps sizing to its own top. Extended-HF
-studies the owner asks for are exceptions. CAD/STEP, MEH and enclosure routes keep their own handling.
-Write it in with `.venv\Scripts\python.exe -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`, which regenerates and checks the
-real shell. Absent-key defaults stay 1.0 and 3 mm: they identify stored runs. Never change the policy inside a resumed campaign.
+New freestanding campaigns (native, GRID, rolled, sculpted, asymmetric) use **`mesh.rear_res_factor: 3.0`** and the thickest outer
+wall of **5, 4 or 3 mm that does not fold**. The aim is a coarse rear surface that never crosses itself or the front face; thickness
+is not a goal (owner, 20:59, replacing the 8 mm of 18:19, which turned inside out behind every rolled lip tested). Never bend the
+interior to fit a wall. `mesh/grid_build.py` counts folded cells, warns, and stores `outer_folded_cells`: it must be 0 for a new horn.
+Keep the bore at 6 EPW and keep the curvature and clearance guards. **16 kHz** is the routine solve ceiling; a screen with a lower top
+keeps sizing to its own top. Extended-HF studies the owner asks for are exceptions. CAD/STEP, MEH and enclosure routes keep their own
+handling. Write it in with `.venv\Scripts\python.exe -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Absent-key defaults stay
+1.0 and 3 mm: they identify stored runs. Never change the policy inside a resumed campaign.
 
 ## The three silent killers
 

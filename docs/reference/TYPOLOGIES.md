@@ -350,7 +350,7 @@ Domains covered: `generators`, `rows`, `native`
 | `profileH.mouthAngleDeg` | Only the mouth angle is searched here [profileH.mouthAngleDeg] | — | 70.0 | 40.0 .. 90.0 | — | — | The horizontal anchors are pinned; the config searches the horizontal mouth angle. |
 | `profileV` | Only the mouth angle is searched here | — | {'points': [[0.0, 12.7], [60.0, 60.0], [120.0, 110.0]], 'throatAngleDeg': 15.5, 'mouthAngleDeg': 60.0} | — | — | — | The vertical anchors are pinned; the config searches the vertical mouth angle. |
 | `profileV.mouthAngleDeg` | Only the mouth angle is searched here [profileV.mouthAngleDeg] | — | 60.0 | 40.0 .. 80.0 | — | — | The vertical anchors are pinned; the config searches the vertical mouth angle. |
-| `wall_thickness_mm` | Native shell thickness | mm | 8.0 | — | 0.0 | — | Mesh-section shell thickness for the native families. |
+| `wall_thickness_mm` | Native shell thickness | mm | 5.0 | — | 0.0 | — | Mesh-section shell thickness for the native families. |
 
 ## `freeform_sculpt`
 

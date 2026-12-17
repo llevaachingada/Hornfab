@@ -1,6 +1,7 @@
 """Mesh policy for NEW freestanding horn campaigns (owner directive, 2026-12-16).
 
-* outer shell 8 mm nominal; where the offset cannot close, 6 mm, then the config's own valid wall;
+* outer shell 5 mm nominal, then 4 mm, then the config's own wall: the thickest that does not fold (owner, 20:59;
+  the 8 mm first asked for turned inside out behind every rolled lip tested, and thickness itself saves only ~5 %);
 * ``mesh.rear_res_factor: 3.0`` (outer shell and rear only; the bore keeps its 6 EPW);
 * 16 kHz routine upper solve frequency; a screen with a lower top keeps sizing to its own top.
 
@@ -18,8 +19,8 @@ import logging
 from pathlib import Path
 
 POLICY_ID = "freestanding_mesh_2026-12-16"
-WALL_MM = 8.0
-WALL_FALLBACK_MM = 6.0
+WALL_MM = 5.0
+WALL_FALLBACK_MM = 4.0
 REAR_RES_FACTOR = 3.0
 ROUTINE_F_MAX_HZ = 16000.0
 _OTHER_ROUTES = ("step", "cad", "meh")
@@ -44,10 +45,11 @@ def wall_of(raw: dict) -> float:
 
 
 def wall_candidates(existing_mm: float) -> tuple[float, ...]:
-    """8, then 6, then the existing valid wall. A wall already thicker than 8 mm is kept."""
-    if existing_mm >= WALL_MM:
-        return (float(existing_mm),)
-    return tuple(dict.fromkeys(w for w in (WALL_MM, WALL_FALLBACK_MM, float(existing_mm)) if w >= existing_mm))
+    """5, then 4, then the existing valid wall. A thicker existing wall is tried first."""
+    keep = float(existing_mm)
+    if keep >= WALL_MM:
+        return tuple(dict.fromkeys((keep, WALL_MM, WALL_FALLBACK_MM)))
+    return tuple(dict.fromkeys(w for w in (WALL_MM, WALL_FALLBACK_MM, keep) if w >= keep))
 
 
 def apply(raw: dict, wall_mm: float | None = WALL_MM) -> dict:
@@ -72,9 +74,8 @@ def deviations(raw: dict) -> list[str]:
     if factor != REAR_RES_FACTOR:
         found.append(f"mesh.rear_res_factor {factor:g} (policy {REAR_RES_FACTOR:g})")
     wall = wall_of(raw)
-    if wall < WALL_MM:
-        found.append(f"wall_thickness_mm {wall:g} (policy {WALL_MM:g}, fallback {WALL_FALLBACK_MM:g}; "
-                     "thinner only when the offset cannot close)")
+    if wall > WALL_MM:
+        found.append(f"wall_thickness_mm {wall:g} (policy {WALL_MM:g}; a thicker shell folds behind rolled lips)")
     grid = (raw.get("solve") or {}).get("screen_grid") or {}
     freqs = [float(f) for f in (grid.get("freqs_hz") or [])]
     if freqs and max(freqs) > ROUTINE_F_MAX_HZ:
