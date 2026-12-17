@@ -511,3 +511,35 @@ favorites:
     g_vt_hold: 0.011584
     g_vt_mm: 180.022156
   status: active
+- id: FAV-016
+  added: '2026-12-17'
+  added_by: owner (GUI star)
+  title: load21c_p3_60 (7d50c7035552)
+  owner_note: We need to rerun this window top portion sending out past the side vertical portion Try it in a diff
+    little wire width as well
+  design_hash: 7d50c7035552
+  family: FREEFORM
+  generator: grid / rows.type nest_hf_21c_v1
+  config: runs/nest21_2026-12-16/load21c_p3_60.yaml
+  brief: runs/nest21_2026-12-16/p3_brief.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261217T040117Z-screen-5c62ed
+      eval_no: 1
+      J: 6.094593496745131
+  gui: http://127.0.0.1:8765/#/run/20261217T040117Z-screen-5c62ed
+  knobs:
+    g_r_a_d: -1.512451
+    g_r_a_h: 35.592649
+    g_r_a_v: 30.742954
+    g_r_flare_h: 0.714984
+    g_r_flare_v: 0.813723
+    g_r_h: 175.861884
+    g_r_k: 2.410414
+    g_r_n: 4.770028
+    g_r_open: 9.703638
+    g_r_q: 1.549878
+    g_r_throat: 2.893357
+    g_r_w: 310.480476
+  status: active

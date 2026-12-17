@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-17 00:48 ET - Collaborator publication follow-up
+
+Eight newer commits already synchronized through 50aff16c. Capture FAV-016, its historical configuration and brief, HF archive discovery re-audit and bounds census handoff with original analysis scripts/data. Current owner campaign decisions and experimental loading policy unchanged. Prior external archive matches all 127 local originals by SHA-256. Docs CI passed at 50aff16c; full test CI failed (152 failures, 52 errors, 8681 passed, 114 skipped). See [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
+
 ## 2026-12-17 00:30 ET - Reference speaker: bad horns dropped, complete speakers first
 
 - Owner review: the P3 and wide-body searches had corners 45-150 mm ahead of the top and centrelines bulging outward. Sections confirm it. Those jobs are removed. [Review, patents, plan](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).

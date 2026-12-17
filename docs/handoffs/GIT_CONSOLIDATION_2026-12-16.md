@@ -35,3 +35,7 @@ PLACEMENT_EXIT=0
 ```
 
 Full CI/native not run locally; prior PR tests pending.
+
+## Follow-up 2026-12-17 00:48 ET
+
+Eight subsequent commits already pushed through 50aff16c. Captured two pending research handoffs, bounds census and scripts, FAV-016 and exact historical config/brief. All 127 archived originals still match manifest. Root PR_BODY.md and three transient logs remain local, oversized files/CAD remain remotely archived; no data deleted. Docs CI passed; full CI run 49984707047: 152 failed, 52 errors, 8681 passed, 114 skipped. Main not release-ready.

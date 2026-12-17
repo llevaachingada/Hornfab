@@ -1,0 +1,128 @@
+name: load21c_p3_60
+family: FREEFORM
+brief_file: p3_brief.yaml
+description: Loading-aware 80 x 60 search, start = model optimum of 220 P3-type solves
+generator:
+  name: grid
+  seed_policy: explicit
+  span: half
+  wall_thickness_mm: 5.0
+  rows:
+    type: nest_hf_21c_v1
+    row_span: half
+    schema: p3_60
+seed_params:
+  g_r_w: 316.301313
+  g_r_h: 173.150336
+  g_r_a_h: 35.905558
+  g_r_a_v: 29.154345
+  g_r_a_d: 1.262355
+  g_r_flare_h: 0.73304
+  g_r_flare_v: 0.819395
+  g_r_k: 2.185858
+  g_r_q: 1.537507
+  g_r_n: 4.817517
+  g_r_open: 12.358388
+  g_r_throat: 5.012619
+bounds:
+  g_r_w:
+    lo: 220.0
+    hi: 450.0
+    search: true
+  g_r_h:
+    lo: 140.0
+    hi: 260.0
+    search: true
+  g_r_a_h:
+    lo: 24.0
+    hi: 54.0
+    search: true
+  g_r_a_v:
+    lo: 12.0
+    hi: 36.0
+    search: true
+  g_r_a_d:
+    lo: -8.0
+    hi: 20.0
+    search: true
+  g_r_flare_h:
+    lo: 0.5
+    hi: 0.93
+    search: true
+  g_r_flare_v:
+    lo: 0.5
+    hi: 0.95
+    search: true
+  g_r_k:
+    lo: 1.0
+    hi: 5.0
+    search: true
+  g_r_q:
+    lo: 1.0
+    hi: 4.5
+    search: true
+  g_r_n:
+    lo: 2.4
+    hi: 8.0
+    search: true
+  g_r_open:
+    lo: -30.0
+    hi: 24.0
+    search: true
+  g_r_throat:
+    lo: 0.0
+    hi: 40.0
+    search: true
+mesh:
+  epw: 6.0
+  quadrants: '14'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 3.0
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  screen_grid:
+    freqs_hz:
+    - 250
+    - 500
+    - 643
+    - 826
+    - 900
+    - 1065
+    - 1200
+    - 1370
+    - 1550
+    - 2000
+    - 2269
+    - 2573
+    - 3311
+    - 4260
+    - 5500
+    - 7000
+    - 8000
+    - 9000
+    - 10079
+    - 11314
+    - 12699
+search:
+  algorithm: cma
+  popsize: 14
+  budget: 250
+  budget_counts: valid
+  max_attempts: 450
+  sigma0: 0.07
+  seed: 121762
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_nest_load_12699_w10_v60_v1

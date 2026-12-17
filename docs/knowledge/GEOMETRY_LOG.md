@@ -21,7 +21,7 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 ### 2026-12-17 00:30 P3 and wide-body searches (`hf21*`, `wide21*`, `load21*`, `delay21*`) - FAILED geometry, dropped by the owner
 - Corners 46 mm (P3) and 149 mm (wide) ahead of the top; top, bottom and side centrelines bulge outward (wide body: plus-shaped sections). Scores improved all the same, because no score term sees the shape.
 - Cause: free corner angle `a_d` down to -24 and a signed `open` knob that can push the side centreline out. Do not reuse either without a section check. [Review](../evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).
-- Replaced by X08 wrapped round the woofer, with `lead`, `pin_tb` and `pin_s` as single changes. First result: a 30 % wrap keeps wobble at 3.4 and 5.6 degrees; a full wrap gives 8.4 and 10.1.
+- Replaced by X08 wrapped round the woofer, with `lead`, `pin_tb` and `pin_s` as single changes. First result: a 30 % wrap keeps wobble at 3.4 and 5.6 degrees; a full wrap gives 8.4 and 10.1. Pulling the top and bottom centreline in 15 % (`pin_tb`) at 60 % wrap is best so far: H wobble 3.0, V 6.3, all three crossover losses lower. Side pinch and a 20 mm lead were worse (one solve each).
 
 ### 2026-12-16 23:40 Top/bottom expansion delayed on its own (`delay21_*`, `load21d_*`) - QUEUED
 - Why: [archive study](../evidence/throat_archive_learning_2026-12-16/README.md). P3 reaches 1.5 x radius in 23-28 mm at the top, the archive's best in about 42 (1-inch scale).

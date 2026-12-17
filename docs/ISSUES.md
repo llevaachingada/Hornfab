@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-17 00:48 ET - Publication follow-up and remaining CI
+
+GitHub open issue list empty at check. PR #90 docs passed at 50aff16c, test CI failed (152 failed, 52 errors, 8681 passed, 114 skipped). Major clusters include torch.jit missing script and absent machine-local case manifests; also unrelated GUI/search assertions. Full CI/native release gate remains open; do not loosen tests or mark as validated.
+
 ## 2026-12-16 late - QD v2 corrective wave
 
 - OPEN (owner decision): accept 42% FAV-010 structural floor in diverse portfolio under soft 20/30/40% caps or authorize new solves / relaxed envelope for greater lineage breadth.

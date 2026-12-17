@@ -32,6 +32,21 @@ Owner direction 23:47 and 23:50: the horn shapes in the queue are wrong, pause w
 
 Unwrapped X08 (`1b379d0d28e8`) alone: H 75-79 degrees and V 52-54 from 3.8 to 12.7 kHz, wobble 2.2 and 4.3. It never had the high-frequency narrowing that the P1 and P3 searches chased. Its complete-speaker search had stopped after 8 designs. Weak points: 475 mm wide, and resistance at 830 Hz only .12.
 
+## First results, 00:45: the top and bottom pinch works
+
+One solve each, 10-inch, 220 mm spacing, 60 % wrap. Lower is better.
+
+| Change | J | Loss 833 / 882 / 980 Hz | H, wobble | V, wobble |
+|---|---:|---|---|---|
+| none (control) | 2.56 | 1.51 / 1.67 / 2.28 | 78, 5.3 | 53, 7.5 |
+| **top and bottom centreline in, 15 %** (`pin_tb`) | **2.22** | 1.44 / 1.63 / 2.01 | 80, 3.0 | 55, 6.3 |
+| left and right in near the throat, 20 % (`pin_s`) | 2.95 | 1.56 / 1.69 / 2.01 | 80, 9.4 | 53, 7.5 |
+| top and bottom 20 mm further forward (`lead`) | 2.98 | 1.59 / 1.73 / 2.15 | 78, 7.2 | 50, 9.6 |
+
+- The owner's pinch improves every number except mean V (55 against 53) and holds H at 77-79 degrees from 6 to 12.7 kHz.
+- Loading barely moves: R at 830 Hz .13 against .12. Its benefit here is directivity and the woofer match.
+- The lead moves the speaker's horn 15 mm further forward as well, so this is not a clean test of the front edge.
+
 ## Running now
 
 [wrap_speakers.py](scripts/wrap_speakers.py): up to 60 complete speakers, X08 wrapped round a 10- or 12-inch woofer. Box, woofer and horn in one model at 28 points, 300-4000 Hz; the same wrapped horn alone to 12.7 kHz; crossover, delay, gain, slope and polarity solved near 833, 882 and 980 Hz. 17 single-change designs first. The best are then solved as one model from 200 Hz to 8 kHz at 22 points ([full_band.py](scripts/full_band.py)).

@@ -1,5 +1,9 @@
 # Code map
 
+## Parameter-bound audit preservation (2026-12-17)
+
+[Original offline census and scripts](evidence/parameter_bounds_census_2026-12-16/README.md); existing analysis paths `tools/analysis/walls.py`, `search/pin_from_cma.py`, `tools/night_queue/walls_continuations.py`, `tools/search_preflight.py`. Advisory only; no optimizer code changes.
+
 ## HF research recovery (development, not production promotion)
 
 Existing HF extension/profile/report paths are unchanged. Recovered historical experimental FDTD tooling under `tools/fdtd/` and its original test `tests/test_fdtd_bem_side.py`; read [lane B closeout](evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md) before use.
