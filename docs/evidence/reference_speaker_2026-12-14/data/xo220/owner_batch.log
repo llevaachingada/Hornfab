@@ -1,0 +1,30 @@
+gpu-clean: no project Julia/BEAT processes found
+gpu-clean: VRAM used 1078 MiB
+E1_D80 0 runs/20261216T054629Z-screen-a59ec6 58c2c5273ecd
+D60_F3 0 runs/20261216T055053Z-screen-7525b9 e64d527eff38
+F_dav-5 0 runs/20261216T055300Z-screen-5a3ac9 c74093e81863
+X09_hourglass_a40 0 runs/20261216T055457Z-screen-0678fb f3c7e01a9392
+X09_hourglass_a30 0 runs/20261216T055608Z-screen-89bcef 8247ac71f97c
+gpu-clean: killed 2 process(es): [10200, 7612]
+gpu-clean: VRAM used 1091 MiB
+hf E1_D80 exit 1
+hf D60_F3 exit 1
+hf F_dav-5 exit 1
+hf X09_hourglass_a40 exit 1
+hf X09_hourglass_a30 exit 1
+gpu-clean: no project Julia/BEAT processes found
+gpu-clean: VRAM used 1090 MiB
+installed X09_hourglass_a40 exit 0
+installed X09_hourglass_a30 exit 0
+gpu-clean: killed 2 process(es): [23044, 22112]
+gpu-clean: VRAM used 1110 MiB
+Wed Dec 16 01:13:40 EST 2026
+BATCHDONE
+hfabs E1_D80 exit 0
+hfabs D60_F3 exit 0
+hfabs F_dav-5 exit 0
+hfabs X09_hourglass_a40 exit 0
+hfabs X09_hourglass_a30 exit 0
+gpu-clean: no project Julia/BEAT processes found
+gpu-clean: VRAM used 1159 MiB
+HFDONE

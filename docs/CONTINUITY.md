@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-17 00:50 ET - Publication sweep: historical solve log receipts
+
+All 13 named branches matched their remotes; canonical 922f9e25 published, with census and FAV-016 captured in 656027cc. Preserve three small historical xo220 solve logs as evidence, not current GPU state. No solver/config change.
+
 ## 2026-12-17 00:48 ET - Collaborator publication follow-up
 
 Eight newer commits already synchronized through 50aff16c. Capture FAV-016, its historical configuration and brief, HF archive discovery re-audit and bounds census handoff with original analysis scripts/data. Current owner campaign decisions and experimental loading policy unchanged. Prior external archive matches all 127 local originals by SHA-256. Docs CI passed at 50aff16c; full test CI failed (152 failures, 52 errors, 8681 passed, 114 skipped). See [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).

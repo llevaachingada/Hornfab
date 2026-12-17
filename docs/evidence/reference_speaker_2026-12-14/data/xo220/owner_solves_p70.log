@@ -1,0 +1,92 @@
+owner-authorised in chat 2026-12-16 00:34 ET; night queue state done, no GPU lock
+Wed Dec 16 00:35:12 EST 2026
+gpu-clean: no project Julia/BEAT processes found
+gpu-clean: VRAM used 1092 MiB
+
+
+
+
+
+
+
+
+
+
+
+
+E1_D80 build verified_solver_input True 71170283e43394ad037db382214afa6a803cc1679525c95ba1861c36a1e5506d {'sha256': '92e4ebf4f7b5b149d4f2dbcff00fd8443715c5adafa1adcdbf1ab711947cca08', 'kind': 'x08_E1_D80', 'shape': [97, 97, 3], 'row_span': 'half', 'declared_span': 'half', 'outer_points_sha256': '9ed1a85a15f1ad639a7dfa3d9398b1c69ae0bba52435bb5ac533c92c449215fe'}
+
+
+
+
+
+
+
+
+E1_D80 auto solved True 71170283e43394ad037db382214afa6a803cc1679525c95ba1861c36a1e5506d {'sha256': '92e4ebf4f7b5b149d4f2dbcff00fd8443715c5adafa1adcdbf1ab711947cca08', 'kind': 'x08_E1_D80', 'shape': [97, 97, 3], 'row_span': 'half', 'declared_span': 'half', 'outer_points_sha256': '9ed1a85a15f1ad639a7dfa3d9398b1c69ae0bba52435bb5ac533c92c449215fe'}
+E1 exit 0
+Wed Dec 16 00:37:43 EST 2026
+
+
+
+
+
+
+
+
+
+
+
+
+D60_F3 build verified_solver_input True 222f33aced6836deedbf6c72358354ff502febf4dbd7db41747592383a3316b0 {'sha256': '9c0d2153ea7882bd95e633188bcfb5d6e744c106fd286c3ede77d9a5b8ae1f34', 'kind': 'x08_D60_F3', 'shape': [97, 97, 3], 'row_span': 'half', 'declared_span': 'half', 'outer_points_sha256': 'dae80314c2c15cb73bef81b136d5a474122ec69c1319c5e7d8127b97bb19061c'}
+
+
+
+
+
+
+
+
+
+
+
+
+D60_F3 build verified_solver_input True 222f33aced6836deedbf6c72358354ff502febf4dbd7db41747592383a3316b0 {'sha256': '9c0d2153ea7882bd95e633188bcfb5d6e744c106fd286c3ede77d9a5b8ae1f34', 'kind': 'x08_D60_F3', 'shape': [97, 97, 3], 'row_span': 'half', 'declared_span': 'half', 'outer_points_sha256': 'dae80314c2c15cb73bef81b136d5a474122ec69c1319c5e7d8127b97bb19061c'}
+
+
+
+
+
+
+
+
+D60_F3 auto solved True 222f33aced6836deedbf6c72358354ff502febf4dbd7db41747592383a3316b0 {'sha256': '9c0d2153ea7882bd95e633188bcfb5d6e744c106fd286c3ede77d9a5b8ae1f34', 'kind': 'x08_D60_F3', 'shape': [97, 97, 3], 'row_span': 'half', 'declared_span': 'half', 'outer_points_sha256': 'dae80314c2c15cb73bef81b136d5a474122ec69c1319c5e7d8127b97bb19061c'}
+D60 exit 0
+Wed Dec 16 00:40:29 EST 2026
+
+
+
+
+
+
+
+
+
+
+
+
+F_dav-5 build verified_solver_input True 39353c31945f2a7833777c07379d5fdec0c860f3e1b552ed80f8f519174e9382 {'sha256': '0950eaa020b08be0efdfbdf6079cbfdf82f12da3e00741aff7792faf2b31776e', 'kind': 'x08_F_dav-5', 'shape': [97, 97, 3], 'row_span': 'half', 'declared_span': 'half', 'outer_points_sha256': '3a236003363b926cf428079c38d6e811f845ec56617f61ab571733fb1515cdd4'}
+
+
+
+
+
+
+
+
+F_dav-5 auto solved True 39353c31945f2a7833777c07379d5fdec0c860f3e1b552ed80f8f519174e9382 {'sha256': '0950eaa020b08be0efdfbdf6079cbfdf82f12da3e00741aff7792faf2b31776e', 'kind': 'x08_F_dav-5', 'shape': [97, 97, 3], 'row_span': 'half', 'declared_span': 'half', 'outer_points_sha256': '3a236003363b926cf428079c38d6e811f845ec56617f61ab571733fb1515cdd4'}
+F exit 0
+Wed Dec 16 00:42:23 EST 2026
+gpu-clean: killed 2 process(es): [32328, 5896]
+gpu-clean: VRAM used 1092 MiB
+ALLDONE

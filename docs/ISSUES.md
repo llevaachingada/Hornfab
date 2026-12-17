@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-17 00:50 ET - CI reconciliation remains open
+
+PR #90 latest complete full test CI at 50aff16c had 152 failed and 52 errors; one confirmed collection defect is duplicate module names tests/components/test_cli.py and tests/system/test_cli.py. Torch/BoTorch initialization error (torch.jit.script absent), missing machine-local case data and other failures need focused triage. Do not weaken tests or merge main until required gates. New CI running at 922f9e25.
+
 ## 2026-12-17 00:48 ET - Publication follow-up and remaining CI
 
 GitHub open issue list empty at check. PR #90 docs passed at 50aff16c, test CI failed (152 failed, 52 errors, 8681 passed, 114 skipped). Major clusters include torch.jit missing script and absent machine-local case manifests; also unrelated GUI/search assertions. Full CI/native release gate remains open; do not loosen tests or mark as validated.

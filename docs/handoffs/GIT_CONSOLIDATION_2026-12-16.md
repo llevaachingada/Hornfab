@@ -39,3 +39,7 @@ Full CI/native not run locally; prior PR tests pending.
 ## Follow-up 2026-12-17 00:48 ET
 
 Eight subsequent commits already pushed through 50aff16c. Captured two pending research handoffs, bounds census and scripts, FAV-016 and exact historical config/brief. All 127 archived originals still match manifest. Root PR_BODY.md and three transient logs remain local, oversized files/CAD remain remotely archived; no data deleted. Docs CI passed; full CI run 49984707047: 152 failed, 52 errors, 8681 passed, 114 skipped. Main not release-ready.
+
+## Final evidence sweep 2026-12-17 00:50 ET
+
+The 15 intended follow-up files were included in concurrent integrator commit 656027cc; 922f9e25 normalized trailing whitespace and was verified remote. All 13 named branches matched upstream. Three historical xo220 logs now included; the obsolete root PR_BODY.md remains local (superseded draft, not a deliverable). 127 external assets match manifest; do not delete local originals. CI also reports duplicate test_cli module collection; full/native validation remains open.
