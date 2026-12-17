@@ -1,5 +1,9 @@
 # Code map
 
+## Rev 6.2 Lane A evidence (2026-12-17)
+
+[13:30 check-in](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-17_1330.md): verification launch receipt and queue blockers; runtime code unchanged.
+
 ## Parameter-bound audit preservation (2026-12-17)
 
 [Original offline census and scripts](evidence/parameter_bounds_census_2026-12-16/README.md); existing analysis paths `tools/analysis/walls.py`, `search/pin_from_cma.py`, `tools/night_queue/walls_continuations.py`, `tools/search_preflight.py`. Advisory only; no optimizer code changes.

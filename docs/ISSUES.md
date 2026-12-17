@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-17 16:52 ET - publication audit
+
+GitHub open issues: none (verified). PR #90 at published tip `c23f7b6d`: docs SUCCESS, test FAILURE, merge state UNSTABLE. Main release gate remains open; no weakening of tests. Lane A campaign queue remains blocked by `g_k` widening and the `spk12l` decision as recorded in the [13:30 check-in](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-17_1330.md); owner verify-tier work is separate. No new engineering conclusion.
+
 ## 2026-12-17 00:50 ET - CI reconciliation remains open
 
 PR #90 latest complete full test CI at 50aff16c had 152 failed and 52 errors; one confirmed collection defect is duplicate module names tests/components/test_cli.py and tests/system/test_cli.py. Torch/BoTorch initialization error (torch.jit.script absent), missing machine-local case data and other failures need focused triage. Do not weaken tests or merge main until required gates. New CI running at 922f9e25.

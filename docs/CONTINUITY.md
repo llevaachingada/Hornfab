@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-17 16:52 ET - development publication reconciliation
+
+- HAL audit: all 17 worktrees had zero modified/staged tracked files; one local commit (`df0129fc`, 13:30 Lane A check-in) awaited publication. Other 12 named branches already matched their upstreams.
+- Reviewed the check-in and linked it from INDEX/CODE_MAP; synchronized ISSUES with the empty GitHub open-issue list. PR #90 docs check passed and test check failed at the previously published GUI tip `c23f7b6d`; main remains release-gated.
+- Untracked exceptions unchanged: stale PR draft, three oversized evidence originals and 124 build-lane STEP files already externally archived. No runtime edits, active-job changes, or new solve authorization. Publish on the development branch only.
+
 ## 2026-12-17 13:30 ET (Lane A 6 h check-in) - owner verify night launched at the free boundary
 
 - **GPU was free at the read** (lock absent, 0 %, no Julia); external `pair21` done 04:07 and the
