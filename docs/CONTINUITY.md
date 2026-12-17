@@ -1,5 +1,20 @@
 # CONTINUITY
 
+## 2026-12-17 01:30 ET (Lane A 6 h check-in) - Lane A idle >24 h; repeated B blocker; external pair21 fills the GPU
+
+- **Lane A: 0 GPU-h, no legal work for >24 h.** B's one-time `g_k` widening for `spk12h` and the
+  `spk12l` refusal-rate decision are absent for the fourth consecutive cycle; no bound was invented.
+  The 24 h section 7.1 ready-work test remains unmet by Lane A.
+- **External `pair21_20261216`** filled the window: `wide21_lean_waist` 214 evals (191 valid, 20
+  invalid geometry, exit 75), `hf21_p3_60` 209 (173), `load21_p3_60` 98 (51), `load21_wide_50` 42
+  (30), `load21c_p3_60` 154 (148), plus probes/picks/holds; `wrap_speakers_60b` is solving an
+  installed case at 01:29 (pid 5656, GPU 99 %, Julia 35588).
+- **State:** disk 52.4 GB; no Home segment, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact
+  REFUSED).
+- **Escalation:** this is the fourth consecutive cycle with the same missing artifact. B/owner must
+  deliver g_k/spk12l; Lane A then appends the spk12h child. Verify-tier solves for
+  `933f443cba78`/`v4_wrap220` remain owed (owner acoustic lane, not section 7.1).
+
 ## 2026-12-17 01:40 ET - Shape rules and complete-speaker findings written into the instructions
 
 - New `tools/horn_sections.py` slices any horn and warns on trenches, corners ahead of the top and a short top or bottom. It flags both dropped bodies and passes X08.
