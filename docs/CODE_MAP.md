@@ -6,7 +6,8 @@ Existing HF extension/profile/report paths are unchanged. Recovered historical e
 
 ## Development snapshot additions (2026-12-16; validation pending)
 
-- QD archive selection: `hornlab_search/design_intelligence/qd_acoustics.py`, `qd_geometry.py`, `qd_portfolio.py`, `qd_selection.py`; tests `tests/test_di_qd_portfolio.py`.
+- QD archive selection (v1 evidence preserved): `hornlab_search/design_intelligence/qd_acoustics.py`, `qd_geometry.py`, `qd_portfolio.py`, `qd_selection.py`; tests `tests/test_di_qd_portfolio.py`.
+- QD v2 corrective wave (expanded census, production geometry v2, mechanism/lineage portfolios, common-band validation, sensitivity consensus, verification pricing): `hornlab_search/design_intelligence/qd_portfolio_v2.py`; evidence `docs/evidence/qd_archive_elites_2026-12-16/V2_REPORT.md`, `V2_RUNLOG.md`, `V2_IMPLEMENTATION_PLAN.md`, `VERIFICATION_PROPOSAL.md`; artifacts `scratch/qd_archive_2026-12-16_v2/`.
 - Component assembly and installed preview: `hornlab_search/system/component_assembly.py` (exact cabinet identity, shared draft preview, native/interpolation gates), `gui/data_installed_preview.py` (+ `/api/hw/assembly-fit`, `/api/hw/installed-previews*`), `gui/static/hw_installed_preview.js`, `tools/system/cabinet_reference.py` (CPU preflight + one bounded matching-source cabinet solve), `tools/system/cabinet_reference_artifact.py`, `tools/system/component_cabinet_validation.py`, `tools/system/component_assembly_check.py`; tests under `tests/system/`; evidence `docs/evidence/component_assembly_2026-12-16/`.
 - Explorer live: `hornlab_search/explorer/live.py`, `explorer/__main__.py`, `tests/test_explorer_live.py`. See [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
 

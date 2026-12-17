@@ -26,6 +26,47 @@ STATUS_CENSORED = "censored"
 STATUS_MISSING = "missing"
 STATUS_UNSUPPORTED = "unsupported"
 
+#: Exact shared stored bins of the 36 mm 10 m home/landscape 8 kHz grids (g500 24-bin and
+#: addf 18-bin).  A common-band view restricts both grids to these actual bins; it is a
+#: secondary comparison protocol, never a replacement for each context's native W1 ranking.
+COMMON_BAND_ID = "common_18bin_250_8000_v1"
+COMMON_BAND_FREQS = (250.0, 315.0, 400.0, 500.0, 643.33, 827.75, 1065.04, 1370.35, 1763.18,
+                     2268.63, 2573.0, 2918.96, 3311.0, 3755.72, 4260.0, 4832.36, 6217.63, 8000.0)
+
+
+def _match_common_indices(freqs: np.ndarray, common=COMMON_BAND_FREQS) -> list[int] | None:
+    out = []
+    for cf in common:
+        idx = int(np.argmin(np.abs(freqs - cf)))
+        if abs(float(freqs[idx]) - cf) > 1e-4 * max(1.0, cf):
+            return None
+        out.append(idx)
+    return out
+
+
+def common_band_w1(freqs: np.ndarray, ml_h, cens_h, ml_v, cens_v, profile: dict) -> dict:
+    """Common-band W1 view on the exact shared stored bins (same kernel, boundary interp)."""
+    idx = _match_common_indices(np.asarray(freqs, dtype=float))
+    out = {"protocol_id": COMMON_BAND_ID, "status": STATUS_UNSUPPORTED,
+           "reason": "", "freqs_hz": list(COMMON_BAND_FREQS)}
+    if idx is None:
+        out["reason"] = "grid_does_not_contain_all_common_bins"
+        return out
+    f = np.asarray([COMMON_BAND_FREQS[i] for i in range(len(COMMON_BAND_FREQS))], dtype=float)
+    wh = np.asarray(ml_h, dtype=float)[idx]
+    wv = np.asarray(ml_v, dtype=float)[idx]
+    ch = np.asarray(cens_h, dtype=float)[idx]
+    cv = np.asarray(cens_v, dtype=float)[idx]
+    h = plane_screen(f, wh, ch, profile["h"]["band_lo_hz"], profile["h"]["band_hi_hz"])
+    v = plane_screen(f, wv, cv, profile["v"]["band_lo_hz"], profile["v"]["band_hi_hz"])
+    h["window_miss_deg"] = window_miss(h["mean_deg"], profile["h"]["angle_lo_deg"],
+                                      profile["h"]["angle_hi_deg"])
+    v["window_miss_deg"] = window_miss(v["mean_deg"], profile["v"]["angle_lo_deg"],
+                                      profile["v"]["angle_hi_deg"])
+    out.update({"status": STATUS_VALID if (h["status"] == STATUS_VALID and v["status"] == STATUS_VALID)
+                else STATUS_CENSORED, "w1_h": h, "w1_v": v})
+    return out
+
 
 def _trapz(y, x):
     fn = getattr(np, "trapezoid", None) or getattr(np, "trapz")
@@ -331,6 +372,8 @@ def indexed_metrics(row: dict, policy: dict) -> dict | None:
         "loading_700_1000": loading_screen(freqs, feats["re_z"], 700.0, 1000.0),
         "loading_800_1100": loading_screen(freqs, feats["re_z"], 800.0, 1100.0),
         "offaxis": offaxis_screen(freqs, feats, prof["h"]["band_lo_hz"], prof["h"]["band_hi_hz"]),
+        "common_band": common_band_w1(freqs, feats["ml_h"], feats["ml_h_cens"], feats["ml_v"],
+                                      feats["ml_v_cens"], prof),
     }
     fm = float(freqs[-1]) if len(freqs) else 0.0
     h16 = out["hf_127_16"]["h"]["status"] == STATUS_VALID
@@ -441,6 +484,42 @@ def raw_measure_screen(root: Path, row: dict, policy: dict) -> dict:
         }
     out["freqs_n"] = int(len(r.freqs_hz))
     out["freq_max_hz"] = float(r.freqs_hz[-1])
+    out["status"] = "ok"
+    return out
+
+
+def raw_measure_common_band(root: Path, row: dict, policy: dict) -> dict:
+    """Raw measure_home on the exact common-bin subset for parity validation."""
+    from ..metrics.home_measurement import HomePolicy, PlanePolicy, measure_home
+    from ..solve.cache import load_response
+
+    rp = Path(root) / str(row["key"]) / "response.npz"
+    out = {"key": row.get("key"), "status": "failed", "reason": "", "common_band": None}
+    if not rp.is_file():
+        out["reason"] = "missing_response_npz"
+        return out
+    try:
+        r = load_response(rp)
+    except Exception as exc:  # noqa: BLE001
+        out["reason"] = f"unreadable_response:{type(exc).__name__}"
+        return out
+    idx = _match_common_indices(np.asarray(r.freqs_hz, dtype=float))
+    if idx is None:
+        out["reason"] = "response_grid_does_not_contain_common_bins"
+        return out
+    f = np.asarray(r.freqs_hz, dtype=float)[idx]
+    prof = policy["profile"]
+    home = HomePolicy(
+        h=PlanePolicy(prof["h"]["band_lo_hz"], prof["h"]["band_hi_hz"],
+                      prof["h"]["angle_lo_deg"], prof["h"]["angle_hi_deg"]),
+        v=PlanePolicy(prof["v"]["band_lo_hz"], prof["v"]["band_hi_hz"],
+                      prof["v"]["angle_lo_deg"], prof["v"]["angle_hi_deg"]),
+    )
+    m = measure_home(h_freqs_hz=f, h_angles_deg=r.h_angles_deg, h_spl_db=r.spl_h_db[idx, :],
+                     v_freqs_hz=f, v_angles_deg=r.v_angles_deg, v_spl_db=r.spl_v_db[idx, :],
+                     policy=home)
+    out["common_band"] = {"status": m.status, "h": _plane_from_measurement(m.h),
+                          "v": _plane_from_measurement(m.v)}
     out["status"] = "ok"
     return out
 

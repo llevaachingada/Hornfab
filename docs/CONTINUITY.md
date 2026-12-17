@@ -1,5 +1,32 @@
 # CONTINUITY
 
+## 2026-12-16 (late) - QD v2 corrective wave: expanded archive, production geometry, three portfolios
+
+- CPU-only corrective wave on the owner's QD review: pinned live.db **rev 3491** (40,087
+  scorable clean rows; 40k ledger) and included historical 18-bin grid `addf0f077f2f2e8f`
+  (509 qualified 80x50 + 42 80x60), verify grid, 25.4 mm/80x60/2-inch contexts; incompatible
+  contexts flagged research-only and ranked separately. Common-band protocol validated
+  60/63 selected rows (max raw delta 2.66e-15); 63/63 selected raw replay ok (232 rows).
+- Production `qd_geometry.py` reconciled to v2: terminal-rim semantics, strict forward-branch
+  rollback, source exit radius+angle identity, span/symmetry guards, strict distance-boundary
+  (no collapse at 1.0); production fixtures 17/17 and 1,586 real pairs as a consistency
+  check (424 endpoints/12 contexts, run-disjoint split, structural zeros — not a false-merge
+  rate); no human labels, G2 remains BLOCKED/provisional.
+- Three separate 26-row portfolios (4 slots intentionally unfilled, no weak fill):
+  `acoustic_performance` (median worst RMS 2.34°, 22 FAV-010/4 FAV-008, mechanisms 3),
+  `diverse_mechanisms` (FAV-010 11, FAV-008 8, hybrid 4, FREEFORM 2, OSSE 1; 9 mechanisms;
+  3.69°), `compact_loading_woofer_ready` (FAV-010 8, FAV-008 8, FREEFORM 5, hybrid 4, OSSE 1;
+  4.25°, width median 499 mm). Soft lineage caps 20/30/40% all give FAV-010 11/26 (42%) vs
+  unrestricted 17/26 (65%) — structural admissible/redundant/context-cap floor documented.
+- Sensitivity: 27 variants, 697 candidates, 9 consensus (≥70%), 45 sensitive (≤30%). v2 atlas
+  regenerated 78 rows/0 render failures, 18 phone JPEGs (<735 KB). Priced verification
+  proposal: 12 context-stratified targets + 3 repeatability anchors = 15 solves, 22 freqs,
+  ~9.36 GPU-min lower bound / 0.0254 GB —
+  **NOT AUTHORIZED**; no GPU/queue/lock/objective change. Evidence:
+  `docs/evidence/qd_archive_elites_2026-12-16/V2_REPORT.md`, `V2_RUNLOG.md`,
+  `GEOMETRY_CALIBRATION_V2.md`, `VERIFICATION_PROPOSAL.md`, `V2_IMPLEMENTATION_PLAN.md`.
+- Tests: `tests/test_di_qd_portfolio.py` 36 passed; existing DI/geometry focused 17 passed.
+
 ## 2026-12-16 21:20 ET - Mesh policy corrected: 5, 4 or 3 mm wall, whichever does not fold
 
 - The 8 mm wall adopted at 19:05 folded behind rolled lips. Owner: thickness is not the goal, a coarse rear that does not collide is. `rear_res_factor` 3 stays. `mesh/grid_build.py` now counts folded cells (`outer_folded_cells`, warning).

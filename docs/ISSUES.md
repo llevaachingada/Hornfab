@@ -1,5 +1,13 @@
 # ISSUES
 
+## 2026-12-16 late - QD v2 corrective wave
+
+- OPEN (owner decision): accept 42% FAV-010 structural floor in diverse portfolio under soft 20/30/40% caps or authorize new solves / relaxed envelope for greater lineage breadth.
+- OPEN (owner approval): priced verification batch 12 context-stratified targets + 3 repeatability anchors / 15 solves / 22 freqs (~9.36 GPU-min lower bound) — not authorized; no GPU solve launched.
+- OPEN (G2): human redundant/distinct pair labels still absent; production geometry fixtures 17/17 and proxy real-pair calibration pass, but near-duplicate proxy is P0-defined and pair-level split; G2 provisional/opt-in.
+- OPEN (acoustic evidence): all selected portfolios are provisional 8 kHz; 16 kHz bins missing; loading sparse 1–2 bins for most selected; installed-system/woofer crossover evidence missing. 67 geometry descriptor errors/refusals (generator/config fitness allowlists) are typed and excluded.
+- DONE: expanded census rev 3491 (historical 18-bin grid included, contexts separated), production qd_geometry v2, three portfolios, sensitivity consensus, v2 atlas and evidence manifest.
+
 ## 2026-12-16 19:05 ET - Reference speaker lane
 
 - OPEN: H narrows from 8 to 12.7 kHz on P1-based horns; `hf21` searches queued from the P3 body.

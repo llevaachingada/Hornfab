@@ -1,5 +1,7 @@
 # Docs index â€” topic catalog
 
+[QD archive elite selection — v2 corrective wave (2026-12-16)](evidence/qd_archive_elites_2026-12-16/V2_REPORT.md) - **CPU-ONLY IMPLEMENTATION, G4 OWNER REVIEW PENDING, NO GPU AUTHORIZATION**: expanded archive census (live.db rev 3491; historical 18-bin grid), production `qd_geometry.py` v2 with 17/17 fixtures and 1,586-pair consistency check, three 26-row portfolios (acoustic / diverse mechanisms / compact-loading), soft lineage attention 20/30/40/unrestricted, 27-variant sensitivity consensus, common-band validation, regenerated atlas and priced verification proposal (~9.36 GPU-min lower bound). v1 evidence preserved; see `V2_HANDOFF_CONTEXT_2026-12-16.md`, `DECISIONS.md`, `WORKPACKAGES.md`, `MANIFEST.json`.
+
 [HF speed lane A evidence](evidence/hf_speed_2026-12-11/laneA/A10_STATUS.md) and [lane B closeout](evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md) - recovered original research files; no production promotion. [Git consolidation archive manifest](handoffs/GIT_CONSOLIDATION_ARCHIVE_MANIFEST_2026-12-16.json).
 
 [GitHub collaborator publication register (2026-12-16)](handoffs/GIT_CONSOLIDATION_2026-12-16.md) - development snapshot, integration status, artifact retrieval and remaining validation gates.

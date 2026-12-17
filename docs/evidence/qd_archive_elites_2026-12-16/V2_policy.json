@@ -1,0 +1,144 @@
+{
+  "default_profile": "home_80x50",
+  "discovery": {
+    "context_key": [
+      "profile",
+      "grid",
+      "tier",
+      "distance_m",
+      "driver_exit_radius_mm",
+      "conv_key",
+      "size_scope"
+    ],
+    "description": "all scorable clean archive rows; target profiles 80x50/80x60 and all measured contexts included; incompatible contexts flagged research-only and ranked separately",
+    "quarantine_run_prefixes": [
+      "20261026T020452Z-screen-03ede0",
+      "20261025T191415Z-screen-335571",
+      "20261121T031239Z-screen-5f5b94",
+      "20261214T173611Z-screen-b2e150",
+      "20261214T173647Z-screen-bccf9f",
+      "20261214T173717Z-screen-6d66af"
+    ],
+    "relabel_grids": [
+      "110dc229a9094298",
+      "856d4e51db3be122",
+      "e2bc1241e11a1179"
+    ],
+    "target_distance_m": 10.0,
+    "target_exits_radius_mm": [
+      12.7,
+      18.0,
+      25.4
+    ]
+  },
+  "frozen_utc": "2026-12-16",
+  "geometry_policy_default": "P1",
+  "known_controls": {
+    "024a01a2a8da": {
+      "label": "scale_identity_unresolved_P1_700refusal",
+      "qualified": false
+    },
+    "570524569ede": {
+      "label": "control_X08_low_Re_0.12_0.16_near_crossover",
+      "qualified": false
+    },
+    "e914a2d42736": {
+      "label": "known_hf_failure_H42.6_at_16k_verify_a058b7",
+      "qualified": false
+    }
+  },
+  "note": "80x60 V 55-65 is a proposed research view; all 8 kHz archive evidence is provisional unless verified; no 16 kHz claim without stored bins/raw replay.",
+  "policy_id": "qd-portfolio-policy-2026-12-16-v2",
+  "portfolio_context_caps": {
+    "80x50|3df44bfd8f78c6f2|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": 1,
+    "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": 11,
+    "80x50|526f55338d4a96db|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": 1,
+    "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": 9,
+    "80x50|addf0f077f2f2e8f|screen|d10.0|x25.4|c04050540f2f7|freestanding_solve_domain": 1,
+    "80x50|f0777d33db34ed07|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": 1,
+    "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": 1,
+    "80x60|3df44bfd8f78c6f2|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": 1,
+    "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": 2,
+    "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": 2
+  },
+  "profiles": {
+    "home_80x50": {
+      "band_id": "home_80x50",
+      "h": {
+        "angle_hi_deg": 85.0,
+        "angle_lo_deg": 75.0,
+        "band_hi_hz": 8000.0,
+        "band_lo_hz": 900.0
+      },
+      "v": {
+        "angle_hi_deg": 55.0,
+        "angle_lo_deg": 45.0,
+        "band_hi_hz": 8000.0,
+        "band_lo_hz": 1600.0
+      }
+    },
+    "research_80x60": {
+      "band_id": "research_80x60_proposed_view",
+      "h": {
+        "angle_hi_deg": 85.0,
+        "angle_lo_deg": 75.0,
+        "band_hi_hz": 8000.0,
+        "band_lo_hz": 900.0
+      },
+      "v": {
+        "angle_hi_deg": 65.0,
+        "angle_lo_deg": 55.0,
+        "band_hi_hz": 8000.0,
+        "band_lo_hz": 1600.0
+      }
+    }
+  },
+  "quality_floor": {
+    "require_complete_w1": true,
+    "soft_rms_reference_deg": 5.0
+  },
+  "raw_replay": {
+    "parity_tol": {
+      "mean_deg": 1e-09,
+      "rms_deg": 1e-09
+    },
+    "require_selected": true
+  },
+  "schema": "qd-portfolio-policy-v2",
+  "selection": {
+    "cvt_cells": [
+      30,
+      60,
+      120
+    ],
+    "cvt_seed": 20261216,
+    "default_lineage_cap_fraction": 0.3,
+    "limit": 30,
+    "lineage_cap_fractions": [
+      0.2,
+      0.3,
+      0.4,
+      null
+    ],
+    "mechanism_regret_band_deg": 2.0,
+    "pareto_eps": [
+      0.25,
+      0.25,
+      0.05,
+      10.0
+    ],
+    "portfolio_quality_envelope_deg": 5.0,
+    "regret_band_deg": 1.0,
+    "regret_bands_sensitivity": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  },
+  "severe_failure": {
+    "hf_excursion_deg": 15.0,
+    "hf_min_deg": 20.0,
+    "loading_min_re_z": 0.0,
+    "lobe_outside_db": -1.0
+  }
+}

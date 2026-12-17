@@ -1,0 +1,235 @@
+{
+  "capture_seconds": 13.37,
+  "captured_utc_unix": 1797460986,
+  "cohorts": {
+    "primary_36mm_80x50_g500": {
+      "denominators": {
+        "acoustic_qualified": 2237,
+        "reason:duplicate_marker": 358,
+        "reason:known_control:known_hf_failure_H42.6_at_16k_verify_a058b7": 1,
+        "reason:mean_h_outside_window": 1776,
+        "reason:mean_v_outside_window": 1438,
+        "reason:response_conflict": 22,
+        "reason:state_duplicate": 358,
+        "rows": 5216,
+        "state:duplicate": 358,
+        "state:scorable": 4858
+      },
+      "display_cap": 25,
+      "filter": {
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 18.0,
+        "grid": "500093b8cb6508f2",
+        "tier": "screen"
+      },
+      "profile": "home_80x50",
+      "rows": 5216
+    },
+    "x12p7_80x50_g1a42": {
+      "denominators": {
+        "reason:hf_127_16_h_severe_window_excursion": 16,
+        "reason:hf_127_16_v_severe_window_excursion": 9,
+        "reason:hf_8_127_h_severe_window_excursion": 13,
+        "reason:hf_8_127_v_severe_window_excursion": 4,
+        "reason:mean_h_outside_window": 17,
+        "reason:mean_v_outside_window": 18,
+        "reason:multilobe_island_in_band": 2,
+        "rows": 18,
+        "state:scorable": 18
+      },
+      "display_cap": 0,
+      "filter": {
+        "brief_like": "%80x50%",
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 12.7,
+        "grid": "1a42500e4c52a7ba"
+      },
+      "profile": "home_80x50",
+      "rows": 18
+    },
+    "x12p7_80x50_g3d4a": {
+      "denominators": {
+        "acoustic_qualified": 2,
+        "reason:hf_8_127_h_severe_window_excursion": 16,
+        "reason:hf_8_127_v_severe_window_excursion": 2,
+        "reason:mean_h_outside_window": 27,
+        "reason:mean_v_outside_window": 29,
+        "rows": 31,
+        "state:scorable": 31
+      },
+      "display_cap": 1,
+      "filter": {
+        "brief_like": "%80x50%",
+        "brief_not_like": [
+          "%_a7%",
+          "%a14p5%"
+        ],
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 12.7,
+        "grid": "3d4a51e95ce14938"
+      },
+      "profile": "home_80x50",
+      "rows": 31
+    },
+    "x12p7_80x50_g526f": {
+      "denominators": {
+        "acoustic_qualified": 18,
+        "reason:duplicate_marker": 48,
+        "reason:known_control:control_X08_low_Re_0.12_0.16_near_crossover": 4,
+        "reason:mean_h_outside_window": 24,
+        "reason:mean_v_outside_window": 64,
+        "reason:response_conflict": 1,
+        "reason:state_duplicate": 48,
+        "rows": 150,
+        "state:duplicate": 48,
+        "state:scorable": 102
+      },
+      "display_cap": 2,
+      "filter": {
+        "brief_like": "%80x50%",
+        "brief_not_like": [
+          "%_a7%",
+          "%a14p5%"
+        ],
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 12.7,
+        "grid": "526f55338d4a96db"
+      },
+      "profile": "home_80x50",
+      "rows": 150
+    },
+    "x18_80x60_g110dc": {
+      "denominators": {
+        "reason:research_only:scale_relabel_unverified": 527,
+        "rows": 527,
+        "state:scorable": 527
+      },
+      "display_cap": 0,
+      "filter": {
+        "brief_like": "%80x60%",
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 18.0,
+        "grid": "110dc229a9094298"
+      },
+      "profile": "research_80x60",
+      "rows": 527
+    },
+    "x18_80x60_g856d": {
+      "denominators": {
+        "reason:research_only:scale_relabel_unverified": 127,
+        "rows": 127,
+        "state:scorable": 127
+      },
+      "display_cap": 0,
+      "filter": {
+        "brief_like": "%80x60%",
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 18.0,
+        "grid": "856d4e51db3be122"
+      },
+      "profile": "research_80x60",
+      "rows": 127
+    },
+    "x18_80x60_g8886": {
+      "denominators": {
+        "acoustic_qualified": 50,
+        "reason:duplicate_marker": 2,
+        "reason:mean_h_outside_window": 15,
+        "reason:mean_v_outside_window": 14,
+        "reason:multilobe_island_in_band": 5,
+        "reason:state_duplicate": 2,
+        "rows": 75,
+        "state:duplicate": 2,
+        "state:scorable": 73
+      },
+      "display_cap": 2,
+      "filter": {
+        "brief_like": "%80x60%",
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 18.0,
+        "grid": "8886144e1778616c"
+      },
+      "profile": "research_80x60",
+      "rows": 75
+    },
+    "x18_80x60_gdd18": {
+      "denominators": {
+        "reason:hf_127_16_h_severe_window_excursion": 5,
+        "reason:hf_127_16_v_severe_window_excursion": 2,
+        "reason:hf_8_127_h_severe_window_excursion": 5,
+        "reason:hf_8_127_v_severe_narrowing": 2,
+        "reason:hf_8_127_v_severe_window_excursion": 3,
+        "reason:mean_h_outside_window": 2,
+        "reason:mean_v_outside_window": 3,
+        "reason:multilobe_island_in_band": 2,
+        "rows": 5,
+        "state:scorable": 5
+      },
+      "display_cap": 0,
+      "filter": {
+        "brief_like": "%80x60%",
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 18.0,
+        "grid": "dd18b89f97d4d6be"
+      },
+      "profile": "research_80x60",
+      "rows": 5
+    },
+    "x18_80x60_ge2bc": {
+      "denominators": {
+        "reason:research_only:scale_relabel_unverified": 28,
+        "rows": 28,
+        "state:scorable": 28
+      },
+      "display_cap": 0,
+      "filter": {
+        "brief_like": "%80x60%",
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 18.0,
+        "grid": "e2bc1241e11a1179"
+      },
+      "profile": "research_80x60",
+      "rows": 28
+    },
+    "x25p4_2in_80x50_control": {
+      "denominators": {
+        "acoustic_qualified": 4,
+        "reason:duplicate_marker": 2,
+        "reason:mean_h_outside_window": 738,
+        "reason:mean_v_outside_window": 675,
+        "reason:missing_mesh": 144,
+        "reason:missing_response": 202,
+        "reason:response_conflict": 8,
+        "reason:state_duplicate": 2,
+        "reason:state_pending": 2,
+        "reason:state_refused": 200,
+        "rows": 1021,
+        "state:duplicate": 2,
+        "state:pending": 2,
+        "state:refused": 200,
+        "state:scorable": 817
+      },
+      "display_cap": 0,
+      "filter": {
+        "brief_like": "%2in%",
+        "distance_m": 10.0,
+        "driver_exit_radius_mm": 25.4
+      },
+      "profile": "home_80x50",
+      "rows": 1021
+    }
+  },
+  "content_sha": "cd7ce98a061dc810439591134c0d38ff178c79cc8171527c607673677e2e9e14",
+  "db": "runs/explorer/live.db",
+  "ledger_file": "census_ledger.jsonl.gz",
+  "ledger_sha256": "d9150775a27b5cdd243b89460fa134175a09b886577349035dc58097b04fbea3",
+  "mode": "ro_consistent_transaction",
+  "policy_id": "qd-portfolio-policy-2026-12-16-v1",
+  "policy_refresh_note": "denominators recomputed from frozen ledger under the final policy; live.db revision/content_sha unchanged",
+  "policy_sha256": "6b5ab9554bcf05de441db9373596b9cbbda62f644aa943dd5559387f92f1b4b5",
+  "revision": 3210,
+  "revision_utc": "2026-12-16T22:02:16+00:00",
+  "row_digest_sha256": "51e0178cc030c067c765f74c9b203af37a1c115a39ff5ad116e5a560b41fdd32",
+  "rows": 7198,
+  "schema": "qd-census-v1"
+}

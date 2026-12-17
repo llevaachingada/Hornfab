@@ -15,7 +15,8 @@ from pathlib import Path
 
 import numpy as np
 
-SCHEMA = "qd-geometry-v1"
+SCHEMA = "qd-geometry-v2"
+BOUNDARY_EPS = 1e-6
 
 #: Candidate distance policies.  Tolerances are fixed engineering scales in mm/deg,
 #: never sample min-max ranges.  P0 is conservative (near-clone), P1 is the proposed
@@ -28,7 +29,7 @@ DISTANCE_POLICIES: dict[str, dict] = {
                    "local_factor": 1.5, "min_common_targets": 2},
         "body": {"halfwidth_mm": 4.0, "shape": 0.08, "local_factor": 2.0},
         "rim": {"halfwidth_mm": 4.0, "angle_deg": 4.0, "local_factor": 1.5, "n_stations": 6},
-        "redundancy_threshold": 1.0,
+        "redundancy_threshold": 1.0, "boundary_eps": BOUNDARY_EPS,
         "acoustic_veto": {"mean_deg": 3.0, "rms_deg": 1.5, "hf_mean_deg": 5.0,
                            "loading_re_z": 0.12},
     },
@@ -39,7 +40,7 @@ DISTANCE_POLICIES: dict[str, dict] = {
                    "local_factor": 2.0, "min_common_targets": 2},
         "body": {"halfwidth_mm": 7.0, "shape": 0.12, "local_factor": 2.0},
         "rim": {"halfwidth_mm": 7.0, "angle_deg": 6.0, "local_factor": 2.0, "n_stations": 6},
-        "redundancy_threshold": 1.0,
+        "redundancy_threshold": 1.0, "boundary_eps": BOUNDARY_EPS,
         "acoustic_veto": {"mean_deg": 3.0, "rms_deg": 1.5, "hf_mean_deg": 5.0,
                            "loading_re_z": 0.12},
     },
@@ -50,16 +51,16 @@ DISTANCE_POLICIES: dict[str, dict] = {
                    "local_factor": 2.0, "min_common_targets": 2},
         "body": {"halfwidth_mm": 12.0, "shape": 0.18, "local_factor": 2.0},
         "rim": {"halfwidth_mm": 12.0, "angle_deg": 9.0, "local_factor": 2.0, "n_stations": 6},
-        "redundancy_threshold": 1.0,
+        "redundancy_threshold": 1.0, "boundary_eps": BOUNDARY_EPS,
         "acoustic_veto": {"mean_deg": 3.0, "rms_deg": 1.5, "hf_mean_deg": 5.0,
                            "loading_re_z": 0.12},
     },
 }
 
 #: Frozen CVT feature scales (engineering scales, in the feature's own unit).
-CVT_FEATURE_NAMES = ("mouth_w_mm", "mouth_h_mm", "depth_mm", "throat_h_z10_mm",
+CVT_FEATURE_NAMES = ("terminal_w_mm", "terminal_h_mm", "depth_mm", "throat_h_z10_mm",
                      "throat_v_z10_mm", "body_sqrt_area_mid_mm", "body_sqrt_area_late_mm",
-                     "mouth_aspect", "mouth_shape_index", "rollback")
+                     "terminal_aspect", "terminal_shape_index", "rollback")
 CVT_FEATURE_SCALES = (50.0, 50.0, 50.0, 5.0, 5.0, 20.0, 20.0, 0.2, 0.15, 1.0)
 
 
@@ -77,15 +78,18 @@ def _plane_points(rec, frac: float) -> np.ndarray:
 
 
 def _fixed_z_profile(mer: np.ndarray, targets: list[float]) -> dict:
-    """Forward-branch radius/angle at fixed physical z; no interpolation across rollback."""
+    """Forward-branch radius/angle at fixed physical z; strict prefix, no rollback crossing."""
     z = mer[:, 2]
     r = np.hypot(mer[:, 0], mer[:, 1])
-    # Forward branch: up to the first station with maximal z (never cross a rollback).
-    imax = int(np.argmax(z))
-    zf = z[:imax + 1]
-    rf = r[:imax + 1]
+    # Strict forward prefix: stop at the first station where z decreases (reversal).
+    end = len(z) - 1
+    for i in range(1, len(z)):
+        if z[i] < z[i - 1] - 1e-9:
+            end = i - 1
+            break
+    zf = z[:end + 1]
+    rf = r[:end + 1]
     if len(zf) >= 2:
-        # keep a strictly increasing z subsequence for interpolation
         keep = [0]
         for i in range(1, len(zf)):
             if zf[i] > zf[keep[-1]] + 1e-9:
@@ -109,8 +113,13 @@ def _fixed_z_profile(mer: np.ndarray, targets: list[float]) -> dict:
 
 
 def record_descriptor(rec, *, design_hash: str = "", family: str = "",
-                      generator_type: str | None = None) -> dict:
-    """Compact JSON-serialisable descriptor from a SurfaceRecord."""
+                      generator_type: str | None = None, span: str | None = None,
+                      symmetry: str | None = None, source_exit_radius_mm: float | None = None,
+                      source_exit_angle_deg: float | None = None,
+                      construction_label: str | None = None,
+                      parent_id: str | None = None,
+                      recipe_type: str | None = None) -> dict:
+    """Compact JSON-serialisable descriptor from a SurfaceRecord (terminal-rim semantics)."""
     from ..geometry.record import descriptors
 
     d = descriptors(rec)
@@ -127,6 +136,12 @@ def record_descriptor(rec, *, design_hash: str = "", family: str = "",
     area = [float(x) for x in d["area_mm2"]]
     aspect = [float(x) for x in d["aspect"]]
     shape = [float(x) for x in d["shape_index"]]
+    # Terminal-rim quantities use the last canonical station, never the global maximum.
+    term_w = _fin(2.0 * planes["h"]["halfwidth_mm"][-1]) if planes["h"]["halfwidth_mm"] else None
+    term_h = _fin(2.0 * planes["v"]["halfwidth_mm"][-1]) if planes["v"]["halfwidth_mm"] else None
+    term_aspect = _fin(aspect[-1]) if aspect else None
+    term_shape = _fin(shape[-1]) if shape else None
+    term_area = _fin(area[-1]) if area else None
     out = {
         "schema": SCHEMA,
         "design_hash": design_hash,
@@ -139,10 +154,22 @@ def record_descriptor(rec, *, design_hash: str = "", family: str = "",
         "wall_thickness_mm": rec.wall_thickness_mm,
         "shape": [int(rec.n_phi), int(rec.n_s)],
         "rollback": bool(d.get("rollback")),
+        "span": (str(span).lower() if span else "unknown"),
+        "symmetry": (str(symmetry).lower() if symmetry else "unknown"),
+        "source_exit_radius_mm": _fin(source_exit_radius_mm),
+        "source_exit_angle_deg": _fin(source_exit_angle_deg),
+        "construction_label": construction_label,
+        "parent_id": parent_id,
+        "recipe_type": recipe_type,
         "mouth_width_mm": _fin(d.get("mouth_width_mm")),
         "mouth_height_mm": _fin(d.get("mouth_height_mm")),
         "depth_mm": _fin(d.get("depth_mm")),
-        "mouth_area_mm2": _fin(d.get("mouth_area_mm2", area[-1] if area else None)),
+        "terminal_width_mm": term_w,
+        "terminal_height_mm": term_h,
+        "terminal_area_mm2": term_area,
+        "terminal_aspect": term_aspect,
+        "terminal_shape_index": term_shape,
+        "mouth_area_mm2": _fin(d.get("mouth_area_mm2", term_area)),
         "areas_mm2": area,
         "aspect": aspect,
         "shape_index": shape,
@@ -183,32 +210,49 @@ def _angle_group(av, bv, tol: float, local_factor: float = 2.0) -> float | None:
 
 
 def geometry_distance(da: dict | None, db: dict | None, policy: dict,
-                      symmetry_a: str | None = "hv", symmetry_b: str | None = "hv") -> dict:
-    """Grouped normalized distance between two descriptors.
+                      symmetry_a: str | None = None, symmetry_b: str | None = None) -> dict:
+    """Grouped normalized dissimilarity between two realized descriptors.
 
-    Returns ``{"exact": bool, "distance": float|None, "groups": {...}, "comparable": bool}``.
-    A group that cannot be supported on both descriptors is ``None`` and forces
-    ``comparable=False`` (unknowns are never collapsed).
+    ``Dg = max(group normalized residuals)``; it is a dissimilarity, not a metric.
+    A missing group yields ``comparable=False`` (unknowns never collapse).  Exact
+    equivalence additionally requires identical span, symmetry and source exit identity.
     """
     out = {"exact": False, "distance": None, "comparable": False, "groups": {},
-           "unavailable_groups": [], "reason": ""}
+           "unavailable_groups": [], "reason": "", "symmetry_ok": False, "source_ok": False,
+           "span_ok": False, "boundary_eps": float(policy.get("boundary_eps", BOUNDARY_EPS))}
     if not da or not db:
         out["reason"] = "missing_descriptor"
         return out
-    if da.get("record_sha256") and da.get("record_sha256") == db.get("record_sha256"):
-        out["exact"] = True
-        out["distance"] = 0.0
-        out["comparable"] = True
-        out["reason"] = "identical_record_digest"
-        return out
+    sym_a = symmetry_a if symmetry_a is not None else da.get("symmetry")
+    sym_b = symmetry_b if symmetry_b is not None else db.get("symmetry")
+    sym_ok = bool(sym_a and sym_b and str(sym_a).lower() == str(sym_b).lower())
+    span_ok = bool(da.get("span") and db.get("span") and str(da.get("span")).lower() == str(db.get("span")).lower()
+                   and str(da.get("span")).lower() == "quarter")
+    src_a = (_fin(da.get("source_exit_radius_mm")), _fin(da.get("source_exit_angle_deg")))
+    src_b = (_fin(db.get("source_exit_radius_mm")), _fin(db.get("source_exit_angle_deg")))
+    source_ok = bool(src_a[0] is not None and src_b[0] is not None
+                     and src_a[1] is not None and src_b[1] is not None
+                     and src_a == src_b)
+    out["symmetry_ok"] = sym_ok
+    out["source_ok"] = source_ok
+    out["span_ok"] = span_ok
     if da.get("schema") != SCHEMA or db.get("schema") != SCHEMA:
         out["reason"] = "schema_mismatch"
         return out
+    if (da.get("record_sha256") and da.get("record_sha256") == db.get("record_sha256")
+            and sym_ok and span_ok and source_ok):
+        out["exact"] = True
+        out["distance"] = 0.0
+        out["comparable"] = True
+        out["groups"] = {"scale": 0.0, "throat": 0.0, "body": 0.0, "rim": 0.0,
+                         "asym": 0.0, "source": 0.0}
+        out["reason"] = "identical_record_digest_and_identity"
+        return out
     groups: dict[str, float | None] = {}
-    # scale
+    # scale (terminal-rim metrics; global max is not a mouth equivalence measure)
     sc = policy["scale_mm"]
     vals = []
-    for k, key in (("mouth_w", "mouth_width_mm"), ("mouth_h", "mouth_height_mm"),
+    for k, key in (("mouth_w", "terminal_width_mm"), ("mouth_h", "terminal_height_mm"),
                    ("depth", "depth_mm")):
         a, b = _fin(da.get(key)), _fin(db.get(key))
         if a is None or b is None:
@@ -286,14 +330,16 @@ def geometry_distance(da: dict | None, db: dict | None, policy: dict,
     else:
         groups["rim"] = None
     # asymmetry/symmetry: only collapse when both records declare the same support
-    if symmetry_a and symmetry_b and symmetry_a == symmetry_b:
-        groups["asym"] = 0.0
+    groups["asym"] = 0.0 if sym_ok else None
+    # source identity: same exit radius and angle (hard no-collapse if unknown/mismatch)
+    groups["source"] = 0.0 if source_ok else None
+    if not span_ok:
+        groups["span"] = None
     else:
-        groups["asym"] = None
+        groups["span"] = 0.0
     out["groups"] = groups
     missing = [k for k, v in groups.items() if v is None]
     out["unavailable_groups"] = missing
-    out["symmetry_ok"] = bool(groups.get("asym") is not None)
     available = [float(v) for k, v in groups.items() if v is not None]
     if not available:
         out["comparable"] = False
@@ -302,8 +348,6 @@ def geometry_distance(da: dict | None, db: dict | None, policy: dict,
     out["distance"] = float(max(available))
     out["comparable"] = (len(missing) == 0)
     if missing:
-        # Partial geometry still yields a novelty distance on supported groups, but
-        # must never collapse to another design (unknown masks stay separate).
         out["reason"] = "unsupported_groups:" + ",".join(missing)
     return out
 
@@ -352,10 +396,9 @@ def cvt_vector(desc: dict | None) -> list[float] | None:
             return None
         mid = math.sqrt(max(0.0, area[16]))
         late = math.sqrt(max(0.0, area[27]))
-        vals = [desc.get("mouth_width_mm"), desc.get("mouth_height_mm"), desc.get("depth_mm"),
+        vals = [desc.get("terminal_width_mm"), desc.get("terminal_height_mm"), desc.get("depth_mm"),
                 fz_h.get("halfwidth_mm"), fz_v.get("halfwidth_mm"), mid, late,
-                desc.get("aspect")[-1] if desc.get("aspect") else None,
-                desc.get("shape_index")[-1] if desc.get("shape_index") else None,
+                desc.get("terminal_aspect"), desc.get("terminal_shape_index"),
                 1.0 if desc.get("rollback") else 0.0]
         if any(v is None or not math.isfinite(float(v)) for v in vals):
             return None
@@ -430,9 +473,42 @@ def load_design_host(root: Path, run: str, design_hash: str) -> dict:
         return {"error": f"design_construct: {type(exc).__name__}: {str(exc)[:200]}"}
     gen = dj.get("generator") or getattr(cfg, "generator", None) or {}
     gen_type = ((gen.get("rows") or {}).get("type") if isinstance(gen, dict) else None)
+    # Scope/provenance metadata from stored mesh_meta and config/design (read-only).
+    mesh_meta = {}
+    mm_path = ddir / "mesh_meta.json"
+    if mm_path.is_file():
+        try:
+            mesh_meta = json.loads(mm_path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            mesh_meta = {}
+    gmeta = ((mesh_meta.get("grid") or {}).get("meta") or {}) if isinstance(mesh_meta, dict) else {}
+    gspan = ((mesh_meta.get("grid") or {}).get("row_span") if isinstance(mesh_meta, dict) else None)
+    brief = getattr(cfg, "brief", None) or {}
+    driver = brief.get("driver") or {}
+    span = gmeta.get("row_span") or gmeta.get("span") or gspan
+    if not span:
+        quarter = gmeta.get("quarter")
+        span = "quarter" if quarter is True else None
+    if not span and isinstance(gen, dict):
+        span = gen.get("span")
+    if not span:
+        quad = str(getattr(getattr(cfg, "mesh", None), "quadrants", "") or "")
+        span = {"1": "quarter", "2": "half", "4": "full"}.get(quad)
+    symmetry = brief.get("symmetry") or gmeta.get("symmetry_plane")
+    source_exit = driver.get("exit_radius_mm")
+    source_angle = driver.get("exit_angle_deg", gmeta.get("source_auto_angle_deg"))
+    recipe_meta = gen.get("recipe_meta") if isinstance(gen, dict) else None
+    parent_id = gmeta.get("parent_id") or (recipe_meta.get("parent_id") if isinstance(recipe_meta, dict) else None)
+    construction_label = gmeta.get("construction_label") or (recipe_meta.get("construction_label") if isinstance(recipe_meta, dict) else None)
+    if not construction_label and isinstance(gen, dict):
+        construction_label = gen.get("construction_label")
+    recipe_type = ((gen.get("rows") or {}).get("type") if isinstance(gen, dict) else None) or gmeta.get("rows_type")
     return {"error": None, "cfg": cfg, "design": design, "design_hash": design.hash(),
             "family": fam, "generator_type": gen_type, "config_file": str(cfg_file),
-            "design_dir": str(ddir)}
+            "design_dir": str(ddir), "span": span, "symmetry": symmetry,
+            "source_exit_radius_mm": source_exit, "source_exit_angle_deg": source_angle,
+            "construction_label": construction_label, "parent_id": parent_id,
+            "recipe_type": recipe_type, "mesh_meta": mesh_meta}
 
 
 def extract_one(root: Path, row: dict, *, targets: list[float] | None = None) -> dict:
@@ -442,7 +518,9 @@ def extract_one(root: Path, row: dict, *, targets: list[float] | None = None) ->
     host = load_design_host(root, str(row["run"]), str(row["design_hash"]))
     out = {"key": row.get("key"), "run": row.get("run"), "design_hash": row.get("design_hash"),
            "family": row.get("family"), "status": "error", "reason": "",
-           "record_sha256": None, "descriptor": None}
+           "record_sha256": None, "descriptor": None, "span": None, "symmetry": None,
+           "source_exit_radius_mm": None, "source_exit_angle_deg": None,
+           "construction_label": None, "parent_id": None, "recipe_type": None}
     if host.get("error"):
         out["reason"] = host["error"]
         return out
@@ -451,6 +529,17 @@ def extract_one(root: Path, row: dict, *, targets: list[float] | None = None) ->
         return out
     out["family"] = host.get("family")
     out["generator_type"] = host.get("generator_type")
+    span = host.get("span") or "unknown"
+    symmetry = (row.get("symmetry") or host.get("symmetry") or "unknown")
+    source_exit = row.get("driver_exit_radius_mm")
+    if source_exit is None:
+        source_exit = host.get("source_exit_radius_mm")
+    source_angle = host.get("source_exit_angle_deg")
+    out.update({"span": span, "symmetry": symmetry,
+                "source_exit_radius_mm": source_exit,
+                "source_exit_angle_deg": source_angle,
+                "construction_label": host.get("construction_label"),
+                "parent_id": host.get("parent_id"), "recipe_type": host.get("recipe_type")})
     try:
         rec = record_for_design(host["design"], host["cfg"])
     except RecordRefusal as exc:
@@ -465,13 +554,28 @@ def extract_one(root: Path, row: dict, *, targets: list[float] | None = None) ->
     try:
         desc = record_descriptor(rec, design_hash=str(row.get("design_hash")),
                                  family=str(host.get("family") or ""),
-                                 generator_type=host.get("generator_type"))
+                                 generator_type=host.get("generator_type"),
+                                 span=str(span), symmetry=str(symmetry),
+                                 source_exit_radius_mm=source_exit,
+                                 source_exit_angle_deg=source_angle,
+                                 construction_label=host.get("construction_label"),
+                                 parent_id=host.get("parent_id"),
+                                 recipe_type=host.get("recipe_type"))
     except Exception as exc:  # noqa: BLE001
         out["status"] = "error"
         out["reason"] = f"descriptor_error:{type(exc).__name__}:{str(exc)[:200]}"
         return out
-    out.update({"status": "ok", "reason": "", "record_sha256": desc.get("record_sha256"),
-                "descriptor": desc})
+    out["record_sha256"] = desc.get("record_sha256")
+    out["descriptor"] = desc
+    if str(span).lower() != "quarter":
+        out["status"] = "unsupported_scope"
+        out["reason"] = f"span_{span}"
+        return out
+    if not symmetry or str(symmetry).lower() == "unknown":
+        out["status"] = "unsupported_scope"
+        out["reason"] = "symmetry_unknown"
+        return out
+    out.update({"status": "ok", "reason": ""})
     return out
 
 

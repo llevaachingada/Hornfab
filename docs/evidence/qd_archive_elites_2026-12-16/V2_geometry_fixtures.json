@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "exact_same_identity_redundant",
+      "pass": true
+    },
+    {
+      "detail": "{'scale': 0.0, 'throat': 0.0, 'body': 0.0, 'rim': 0.0, 'asym': 0.0, 'source': None, 'span': 0.0}",
+      "name": "source_radius_mismatch_no_collapse",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "source_angle_mismatch_no_collapse",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "symmetry_mismatch_no_collapse",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "half_span_unsupported_no_collapse",
+      "pass": true
+    },
+    {
+      "detail": "{'scale': 0.0, 'throat': 2.048014223991121, 'body': 0.5819876952473779, 'rim': 0.1861584404642572, 'asym': 0.0, 'source': 0.0, 'span': 0.0}",
+      "name": "same_bbox_different_throat",
+      "pass": true
+    },
+    {
+      "detail": "{'scale': 0.0, 'throat': 8.368681464735793, 'body': 6.858793362780019, 'rim': 3.6671146474216503, 'asym': 0.0, 'source': 0.0, 'span': 0.0}",
+      "name": "same_mouth_different_flare",
+      "pass": true
+    },
+    {
+      "detail": "{'scale': 5.0, 'throat': 2.5353238461368366, 'body': 4.1570549660527, 'rim': 6.578599939486392, 'asym': 0.0, 'source': 0.0, 'span': 0.0}",
+      "name": "hv_swap_not_redundant",
+      "pass": true
+    },
+    {
+      "detail": "{'scale': 2.25, 'throat': 0.5999999999999995, 'body': 1.9463923177615583, 'rim': 2.980262483663583, 'asym': 0.0, 'source': 0.0, 'span': 0.0}",
+      "name": "absolute_scale_not_redundant",
+      "pass": true
+    },
+    {
+      "detail": "{'scale': 2.4375, 'throat': 4.736951571734001e-15, 'body': 0.0, 'rim': 14.51922080710758, 'asym': 0.0, 'source': 0.0, 'span': 0.0}",
+      "name": "rollback_mismatch_penalty",
+      "pass": true
+    },
+    {
+      "detail": "{'20.0': {'halfwidth_mm': 69.75, 'wall_angle_deg': 73.84879486152566, 'supported': True}, '70.0': {'halfwidth_mm': None, 'wall_angle_deg': None, 'supported': False}}",
+      "name": "rollback_forward_branch_no_interp_across_reversal",
+      "pass": true
+    },
+    {
+      "detail": "{'mouth_width': 364.045166015625, 'terminal_width': 270.0}",
+      "name": "terminal_rim_semantics_used",
+      "pass": true
+    },
+    {
+      "detail": "{'scale': 0.0, 'throat': 0.0, 'body': 0.0, 'rim': 0.0, 'asym': 0.0, 'source': 0.0, 'span': 0.0}",
+      "name": "scale_uses_terminal_not_global_max",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "partial_identical_supported_groups_no_collapse",
+      "pass": true
+    },
+    {
+      "detail": "{'scale': 1.0, 'throat': 0.0, 'body': 0.0, 'rim': 0.0, 'asym': 0.0, 'source': 0.0, 'span': 0.0}",
+      "name": "distance_boundary_not_collapsed",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "acoustic_veto_blocks_exact_collapse",
+      "pass": true
+    },
+    {
+      "detail": "{'AB': 0.7675033262734129, 'BC': 0.7675033262734129, 'AC': 1.5350066525468258}",
+      "name": "ABC_no_single_linkage",
+      "pass": true
+    }
+  ],
+  "n": 17,
+  "n_pass": 17,
+  "schema": "qd-geometry-calibration-v2-fixtures"
+}

@@ -1,0 +1,19 @@
+{
+  "descriptor_digest": "209712c376a4ec9d53537f88167f8c946ecceade4c97e6bba944eb0ad19b1ce9",
+  "entries": 2311,
+  "file_sha256": "530ae3173ae1facbd74953450bc9ed9ef01ddcc6bbc38c2c3583d1d7121fa90a",
+  "policy_id": "qd-portfolio-policy-2026-12-16-v1",
+  "reasons": {
+    "config_load: ConfigError: config.yaml: search.fitness must be 'home_w1_v1', 'home_w1_12k7_v1', 'speaker_v1' (or empty/absent), got 'home_handoff_12k7_r1'": 14,
+    "record_error:GeneratorError:V5g saved recipe implementation/schema mismatch": 30
+  },
+  "rows_requested": 2311,
+  "schema": "qd-descriptors-v1",
+  "seconds": 129.03,
+  "status": {
+    "error": 44,
+    "ok": 2267
+  },
+  "unique_run_design": 2311,
+  "workers": 2
+}

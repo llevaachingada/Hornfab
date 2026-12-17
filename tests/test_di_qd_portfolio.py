@@ -82,7 +82,13 @@ def _desc(dh="a" * 12, *, w=450.0, h=350.0, depth=260.0, throat=18.0, flare=1.0,
         "sampler_version": "record-v2.0", "descriptor_version": "desc-v1.0",
         "record_sha256": "rec-" + dh, "route": "grid_rows", "wall_thickness_mm": 3.0,
         "shape": [61, 65], "rollback": bool(rollback),
+        "span": "quarter", "symmetry": "hv",
+        "source_exit_radius_mm": 18.0, "source_exit_angle_deg": 2.0,
+        "construction_label": "fixture", "parent_id": None, "recipe_type": None,
         "mouth_width_mm": w, "mouth_height_mm": h, "depth_mm": depth,
+        "terminal_width_mm": float(2.0 * widths[-1]), "terminal_height_mm": float(2.0 * heights[-1]),
+        "terminal_area_mm2": float(4.0 * widths[-1] * heights[-1] * shape),
+        "terminal_aspect": float(aspect), "terminal_shape_index": float(shape),
         "mouth_area_mm2": w * h * shape,
         "areas_mm2": (4.0 * widths * heights * shape).tolist(),
         "aspect": [float(aspect)] * n, "shape_index": [float(shape)] * n,
@@ -516,3 +522,218 @@ def test_raw_replay_missing_response_typed(tmp_path):
     rec = A.replay_raw(tmp_path, {"key": "runs/x/designs/aaaaaaaaaaaa", "run": "runs/x",
                                   "design_hash": "aaaaaaaaaaaa"}, P.default_policy())
     assert rec["status"] == "failed" and rec["reason"] == "missing_response_npz"
+
+
+def test_partial_geometry_identical_supported_groups_never_redundant():
+    a = _desc("a")
+    b = _desc("b")
+    b["record_sha256"] = "different"
+    for z in a["planes"]["h"]["fixed_z"]:
+        a["planes"]["h"]["fixed_z"][z]["supported"] = False
+        a["planes"]["v"]["fixed_z"][z]["supported"] = False
+        b["planes"]["h"]["fixed_z"][z] = copy.deepcopy(a["planes"]["h"]["fixed_z"][z])
+        b["planes"]["v"]["fixed_z"][z] = copy.deepcopy(a["planes"]["v"]["fixed_z"][z])
+    for p in ("h", "v", "diag"):
+        b["planes"][p]["halfwidth_mm"] = list(a["planes"][p]["halfwidth_mm"])
+        b["planes"][p]["wall_angle_deg"] = list(a["planes"][p]["wall_angle_deg"])
+    b["aspect"] = list(a["aspect"])
+    b["shape_index"] = list(a["shape_index"])
+    b["areas_mm2"] = list(a["areas_mm2"])
+    d = G.geometry_distance(a, b, _gp())
+    assert not d["comparable"] and d["distance"] == 0.0
+    reps = {"a": {"descriptor": a, "metrics": _metrics()},
+            "b": {"descriptor": b, "metrics": _metrics()}}
+    rel = S._relation(reps, "a", "b", _gp(), {"a": "hv", "b": "hv"})
+    assert rel["redundant"] is False
+
+
+def test_same_design_and_exact_geometry_mirror_do_not_vote():
+    items = _build_items(3)
+    dup_design = copy.deepcopy(items[0])
+    dup_design["row"]["key"] = "runs/mirror/designs/" + dup_design["row"]["design_hash"]
+    dup_design["row"]["run"] = "runs/mirror"
+    dup_design["key"] = dup_design["row"]["key"]
+    res = S.select_portfolio(items + [dup_design], policy=_view(), geom_policy=_gp(),
+                             limit=10, regret_band=5.0)
+    pair = {items[0]["key"], dup_design["key"]}
+    assert len(pair & set(res["selected"])) == 1  # mirror is not a second vote
+    other = next(k for k in pair if k not in set(res["selected"]))
+    assert res["status"][other]["reason"] in ("same_design_duplicate",
+                                              "exact_geometry_duplicate")
+
+
+def test_known_control_and_scaled_identity_not_eligible():
+    policy = dict(_view(), known_controls={
+        "024a01a2a8da": {"qualified": False, "label": "scale_identity_unresolved"},
+        "e914a2d42736": {"qualified": False, "label": "known_hf_failure"},
+    })
+    r = _row(1, design_hash="024a01a2a8da")
+    q = S.acoustic_qualification(r, _metrics(), policy)
+    assert not q["qualified"] and any("known_control" in x for x in q["reasons"])
+    r2 = _row(2, design_hash="e914a2d42736")
+    assert not S.acoustic_qualification(r2, _metrics(), policy)["qualified"]
+
+
+def test_symmetry_mismatch_never_collapses_even_at_zero_distance():
+    a = _desc("a")
+    b = _desc("b")
+    b["record_sha256"] = "different"
+    for p in ("h", "v", "diag"):
+        b["planes"][p]["halfwidth_mm"] = list(a["planes"][p]["halfwidth_mm"])
+        b["planes"][p]["wall_angle_deg"] = list(a["planes"][p]["wall_angle_deg"])
+    for plane in ("h", "v"):
+        b["planes"][plane]["fixed_z"] = copy.deepcopy(a["planes"][plane]["fixed_z"])
+    b["aspect"] = list(a["aspect"])
+    b["shape_index"] = list(a["shape_index"])
+    b["areas_mm2"] = list(a["areas_mm2"])
+    reps = {"a": {"descriptor": a, "metrics": _metrics()},
+            "b": {"descriptor": b, "metrics": _metrics()}}
+    rel = S._relation(reps, "a", "b", _gp(), {"a": "hv", "b": "unknown"})
+    assert rel["comparable"] is False and rel["redundant"] is False
+
+
+def test_policy_hash_includes_pareto_epsilon():
+    p1 = P.default_policy()
+    p2 = copy.deepcopy(p1)
+    p2["selection"]["pareto_eps"][0] = 0.3
+    assert S.sha256_json(p1) != S.sha256_json(p2)
+
+
+def test_exact_record_digest_requires_symmetry_compatibility():
+    a = _desc("a")
+    b = _desc("a")  # same record digest
+    assert G.geometry_distance(a, b, _gp(), symmetry_a="hv", symmetry_b="hv")["exact"]
+    d = G.geometry_distance(a, b, _gp(), symmetry_a="hv", symmetry_b="unknown")
+    assert d["exact"] is False and d["symmetry_ok"] is False and not d["comparable"]
+    reps = {"a": {"descriptor": a, "metrics": _metrics()},
+            "b": {"descriptor": b, "metrics": _metrics()}}
+    rel = S._relation(reps, "a", "b", _gp(), {"a": "hv", "b": "unknown"})
+    assert rel["redundant"] is False
+
+
+def test_distance_boundary_is_indeterminate_not_collapse():
+    a = _desc("a")
+    b = copy.deepcopy(a)
+    b["record_sha256"] = "boundary"
+    # P1 scale tolerance 20 mm; change only terminal width by exactly 20 mm
+    b["terminal_width_mm"] = float(a["terminal_width_mm"]) + 20.0
+    d = G.geometry_distance(a, b, _gp())
+    assert d["comparable"] and abs(d["distance"] - 1.0) < 1e-9
+    reps = {"a": {"descriptor": a, "metrics": _metrics()},
+            "b": {"descriptor": b, "metrics": _metrics()}}
+    rel = S._relation(reps, "a", "b", _gp(), {"a": "hv", "b": "hv"})
+    assert rel["redundant"] is False and rel.get("indeterminate") is True
+
+
+def test_source_exit_mismatch_blocks_exact_collapse():
+    a = _desc("a")
+    b = copy.deepcopy(a)
+    b["source_exit_radius_mm"] = 12.7
+    d = G.geometry_distance(a, b, _gp())
+    assert d["source_ok"] is False and not d["exact"] and not d["comparable"]
+    reps = {"a": {"descriptor": a, "metrics": _metrics()},
+            "b": {"descriptor": b, "metrics": _metrics()}}
+    rel = S._relation(reps, "a", "b", _gp(), {"a": "hv", "b": "hv"})
+    assert rel["redundant"] is False
+
+
+def test_v2_source_identity_keeps_separate_observations_and_never_collapses():
+    a = _desc("same")
+    b = copy.deepcopy(a)
+    b["source_exit_radius_mm"] = 12.7  # same record digest, different source exit
+    r1 = _row(1, design_hash="same", key="runs/r1/designs/same")
+    r2 = _row(2, design_hash="same", key="runs/r2/designs/same")
+    it1 = _item(r1, a, metrics=_metrics())
+    it2 = _item(r2, b, metrics=_metrics())
+    res = S.select_portfolio([it1, it2], policy=_view(), geom_policy=_gp(), limit=5,
+                             regret_band=5.0)
+    assert len(res["selected"]) == 2  # source identity keeps them separate and non-redundant
+
+
+def test_v2_mechanism_lineage_soft_caps():
+    from hornlab_search.design_intelligence import qd_portfolio_v2 as V2
+    items = _build_items(12)
+    for i, it in enumerate(items):
+        r = it["row"]
+        if i < 6:
+            r["lineage_broad"] = "FAV-010"; r["mechanism_class"] = "M1"
+        elif i < 9:
+            r["lineage_broad"] = "FAV-008"; r["mechanism_class"] = "M2"
+        else:
+            r["lineage_broad"] = "OSSE_native"; r["mechanism_class"] = "M3"
+    view = _view()
+    counts = {}
+    for label, frac in (("20pct", 0.2), ("30pct", 0.3), ("40pct", 0.4), ("unrestricted", None)):
+        res = V2.select_mechanism_hierarchical(
+            items, policy=view, geom_policy=_gp(), limit=6, regret_band=5.0,
+            variant="quality", lineage_cap_fraction=frac)
+        c = sum(1 for k in res["selected"] if res["reps"][k]["row"]["lineage_broad"] == "FAV-010")
+        counts[label] = c
+        if frac is not None:
+            cap = max(1, math.ceil(frac * 6))
+            assert c <= cap, (label, c, cap)
+    assert counts["unrestricted"] >= counts["20pct"]
+    # determinism under shuffle
+    perm = list(items)
+    random.Random(11).shuffle(perm)
+    a = V2.select_mechanism_hierarchical(items, policy=view, geom_policy=_gp(), limit=6,
+                                         regret_band=5.0, variant="quality",
+                                         lineage_cap_fraction=0.3)
+    b = V2.select_mechanism_hierarchical(perm, policy=view, geom_policy=_gp(), limit=6,
+                                         regret_band=5.0, variant="quality",
+                                         lineage_cap_fraction=0.3)
+    assert a["selected"] == b["selected"]
+
+
+def test_v2_quality_first_require_loading_and_caps():
+    from hornlab_search.design_intelligence import qd_portfolio_v2 as V2
+    items = _build_items(5)
+    items[0]["metrics"]["loading_700_1000"]["status"] = A.STATUS_UNSUPPORTED
+    items[0]["metrics"]["loading_700_1000"]["min_re_z"] = None
+    res = V2.select_quality_first(items, policy=_view(), geom_policy=_gp(), limit=5,
+                                  variant="compact_loading", ignore_regret=True,
+                                  require_loading=True)
+    assert items[0]["key"] not in res["selected"]
+    assert len(res["selected"]) == 4
+
+
+def test_v2_classify_profile_lineage_mechanism():
+    from hornlab_search.design_intelligence import qd_portfolio_v2 as V2
+    assert V2.classify_profile("room_landscape_80x50_700_hf1440_v7") == "80x50"
+    assert V2.classify_profile("room_80x60_700_hf1440_v7") == "80x60"
+    assert V2.classify_profile("b3bt_pa_90x60_600_load_tall_v5") == "other"
+    d = _desc("a")
+    d["parent_id"] = "FAV-010"; d["construction_label"] = "sculpted-rosse-dir-v2p"
+    assert V2.classify_lineage(d) == "FAV-010"
+    assert "sculpted_rosse_v2p" in V2.classify_mechanism(d)
+    d2 = _desc("b"); d2["family"] = "OSSE"; d2["parent_id"] = None; d2["construction_label"] = None
+    assert V2.classify_lineage(d2) == "OSSE"
+
+
+def test_v2_common_band_requires_exact_shared_bins():
+    from hornlab_search.design_intelligence import qd_portfolio_v2 as V2
+    prof = _profile()
+    f = np.asarray(A.COMMON_BAND_FREQS, dtype=float)
+    yh = np.full(len(f), 80.0)
+    yv = np.full(len(f), 50.0)
+    c = A.common_band_w1(f, yh, np.zeros(len(f)), yv, np.zeros(len(f)), prof)
+    assert c["status"] == A.STATUS_VALID and c["w1_h"]["rms_deg"] == 0.0
+    # dropping a shared bin -> unavailable (never interpolate a missing protocol bin)
+    keep = np.arange(len(f)) != 5
+    c2 = A.common_band_w1(f[keep], yh[keep], np.zeros(len(f) - 1),
+                          yv[keep], np.zeros(len(f) - 1), prof)
+    assert c2["status"] == A.STATUS_UNSUPPORTED
+    pol = V2.corrective_policy()
+    assert sum(pol["portfolio_context_caps"].values()) == 30
+    assert pol["selection"]["lineage_cap_fractions"] == [0.2, 0.3, 0.4, None]
+
+
+def test_loading_preference_does_not_reward_high_re_resonance():
+    row = _row(1)
+    high_re = _metrics(loading=1.5)
+    high_re["loading_700_1000"]["max_abs_im_z"] = 2.0
+    sane = _metrics(loading=0.55)
+    sane["loading_700_1000"]["max_abs_im_z"] = 0.5
+    k_high = S.preference_key(row, high_re, None, _view(), variant="loading")
+    k_sane = S.preference_key(row, sane, None, _view(), variant="loading")
+    assert k_sane < k_high  # deficit 0 both; lower |Im| wins, not the high-Re resonance

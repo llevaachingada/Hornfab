@@ -1,0 +1,319 @@
+{
+  "policy_id": "qd-portfolio-policy-2026-12-16-v2",
+  "policy_sha256": "4c11fe5f3d473ed181700c447352e9210f79aadd6d659de7e926686bf8438646",
+  "portfolios": {
+    "acoustic_performance": {
+      "contexts": {
+        "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 11,
+          "lineage_counts": {
+            "FAV-010": 11
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 11
+          },
+          "ordered_candidates": 22,
+          "pool": 2207,
+          "selected": 11
+        },
+        "80x50|526f55338d4a96db|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {},
+          "mechanism_counts": {},
+          "ordered_candidates": 0,
+          "pool": 4,
+          "selected": 0
+        },
+        "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 9,
+          "lineage_counts": {
+            "FAV-008": 2,
+            "FAV-010": 7
+          },
+          "mechanism_counts": {
+            "fav008_roll|rollback|monotone|landscape": 2,
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 7
+          },
+          "ordered_candidates": 18,
+          "pool": 502,
+          "selected": 9
+        },
+        "80x50|addf0f077f2f2e8f|screen|d10.0|x25.4|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {},
+          "mechanism_counts": {},
+          "ordered_candidates": 0,
+          "pool": 3,
+          "selected": 0
+        },
+        "80x50|f0777d33db34ed07|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {
+            "FAV-010": 1
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|waist|square": 1
+          },
+          "ordered_candidates": 2,
+          "pool": 7,
+          "selected": 1
+        },
+        "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {
+            "FAV-010": 1
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 1
+          },
+          "ordered_candidates": 7,
+          "pool": 12,
+          "selected": 1
+        },
+        "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 2,
+          "lineage_counts": {
+            "FAV-008": 2
+          },
+          "mechanism_counts": {
+            "fav008_roll|rollback|monotone|landscape": 2
+          },
+          "ordered_candidates": 7,
+          "pool": 50,
+          "selected": 2
+        },
+        "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 2,
+          "lineage_counts": {
+            "FAV-010": 2
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 2
+          },
+          "ordered_candidates": 2,
+          "pool": 42,
+          "selected": 2
+        }
+      },
+      "description": "Best demonstrated acoustic performance per context: quality-first non-redundant acoustic leaderboard; lineage unrestricted.",
+      "selected_count": 26
+    },
+    "compact_loading_woofer_ready": {
+      "contexts": {
+        "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 11,
+          "lineage_counts": {
+            "FAV-008": 1,
+            "FAV-010": 2,
+            "FREEFORM": 4,
+            "HYPOTHESIS_HYBRID": 4
+          },
+          "mechanism_counts": {
+            "fav008_roll|rollback|monotone|landscape": 1,
+            "hypothesis_hybrid|rollback|monotone|landscape": 4,
+            "native_freeform|rollback|monotone|landscape": 4,
+            "sculpted_rosse_v2p|rollback|monotone|square": 2
+          },
+          "ordered_candidates": 88,
+          "pool": 2207,
+          "selected": 11
+        },
+        "80x50|526f55338d4a96db|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {},
+          "mechanism_counts": {},
+          "ordered_candidates": 0,
+          "pool": 4,
+          "selected": 0
+        },
+        "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 9,
+          "lineage_counts": {
+            "FAV-008": 5,
+            "FAV-010": 2,
+            "FREEFORM": 1,
+            "OSSE": 1
+          },
+          "mechanism_counts": {
+            "fav008_roll|rollback|monotone|landscape": 5,
+            "native_freeform|rollback|monotone|landscape": 1,
+            "native_osse|forward|monotone|landscape": 1,
+            "sculpted_rosse_v2p|rollback|monotone|square": 1,
+            "sculpted_rosse_v2p|rollback|waist|square": 1
+          },
+          "ordered_candidates": 72,
+          "pool": 502,
+          "selected": 9
+        },
+        "80x50|addf0f077f2f2e8f|screen|d10.0|x25.4|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {},
+          "mechanism_counts": {},
+          "ordered_candidates": 0,
+          "pool": 3,
+          "selected": 0
+        },
+        "80x50|f0777d33db34ed07|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {
+            "FAV-010": 1
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|waist|square": 1
+          },
+          "ordered_candidates": 2,
+          "pool": 7,
+          "selected": 1
+        },
+        "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {
+            "FAV-010": 1
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 1
+          },
+          "ordered_candidates": 7,
+          "pool": 12,
+          "selected": 1
+        },
+        "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 2,
+          "lineage_counts": {
+            "FAV-008": 2
+          },
+          "mechanism_counts": {
+            "fav008_roll|rollback|monotone|landscape": 2
+          },
+          "ordered_candidates": 8,
+          "pool": 50,
+          "selected": 2
+        },
+        "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 2,
+          "lineage_counts": {
+            "FAV-010": 2
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 2
+          },
+          "ordered_candidates": 2,
+          "pool": 42,
+          "selected": 2
+        }
+      },
+      "description": "Best compact, loading-capable and woofer-ready candidates: compact/loading preference within quality envelope, global soft broad-lineage cap 30% for diversity; loading is 2-bin sparse screening only; installed system evidence is missing.",
+      "selected_count": 26
+    },
+    "diverse_mechanisms": {
+      "contexts": {
+        "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 11,
+          "lineage_counts": {
+            "FAV-008": 2,
+            "FAV-010": 3,
+            "FREEFORM": 2,
+            "HYPOTHESIS_HYBRID": 4
+          },
+          "mechanism_counts": {
+            "fav008_roll|rollback|monotone|landscape": 2,
+            "hypothesis_hybrid|rollback|monotone|landscape": 4,
+            "native_freeform|rollback|monotone|landscape": 2,
+            "sculpted_rosse_v2f|rollback|monotone|landscape": 1,
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 1,
+            "sculpted_rosse_wall|rollback|monotone|landscape": 1
+          },
+          "ordered_candidates": 88,
+          "pool": 2207,
+          "selected": 11
+        },
+        "80x50|526f55338d4a96db|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {},
+          "mechanism_counts": {},
+          "ordered_candidates": 0,
+          "pool": 4,
+          "selected": 0
+        },
+        "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 9,
+          "lineage_counts": {
+            "FAV-008": 4,
+            "FAV-010": 4,
+            "OSSE": 1
+          },
+          "mechanism_counts": {
+            "fav008_roll|rollback|monotone|landscape": 4,
+            "native_freeform|rollback|monotone|landscape": 1,
+            "native_osse|forward|monotone|landscape": 1,
+            "sculpted_rosse_v2f|rollback|monotone|landscape": 1,
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 1,
+            "sculpted_rosse_v2p|rollback|monotone|square": 1
+          },
+          "ordered_candidates": 39,
+          "pool": 502,
+          "selected": 9
+        },
+        "80x50|addf0f077f2f2e8f|screen|d10.0|x25.4|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {},
+          "mechanism_counts": {},
+          "ordered_candidates": 0,
+          "pool": 3,
+          "selected": 0
+        },
+        "80x50|f0777d33db34ed07|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {
+            "FAV-010": 1
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|waist|square": 1
+          },
+          "ordered_candidates": 2,
+          "pool": 7,
+          "selected": 1
+        },
+        "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 1,
+          "lineage_counts": {
+            "FAV-010": 1
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 1
+          },
+          "ordered_candidates": 5,
+          "pool": 12,
+          "selected": 1
+        },
+        "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 2,
+          "lineage_counts": {
+            "FAV-008": 2
+          },
+          "mechanism_counts": {
+            "fav008_roll|rollback|monotone|landscape": 2
+          },
+          "ordered_candidates": 7,
+          "pool": 50,
+          "selected": 2
+        },
+        "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+          "cap": 2,
+          "lineage_counts": {
+            "FAV-010": 2
+          },
+          "mechanism_counts": {
+            "sculpted_rosse_v2p|rollback|monotone|landscape": 2
+          },
+          "ordered_candidates": 2,
+          "pool": 42,
+          "selected": 2
+        }
+      },
+      "description": "Best diverse mechanisms for further research/optimization: hierarchical mechanism coverage + geometry novelty, regret band 2.0 deg, global soft broad-lineage cap 30% (20/40/unrestricted variants reported separately).",
+      "selected_count": 26
+    }
+  },
+  "schema": "qd-portfolios-v2"
+}

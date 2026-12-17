@@ -1,0 +1,101 @@
+{
+  "schema": "qd6-experiment-matrix-v1",
+  "status": "prepared_not_authorized",
+  "authorization_gate": "G4 acceptance plus explicit owner-approved priced batch (GPU-minutes and disk measured); no GPU solve launched by QD3/QD4 work",
+  "parent_plan": "docs/evidence/qd_archive_elites_2026-12-16/QD_ALGORITHM_AND_EXPERIMENT_PLAN.md",
+  "frozen_identity": {
+    "brief_context": "one brief/context per block; same bounds/links/seed policy/mesh grid/dof caps/solver/angle set/distance/budget_counts and failure policy across arms",
+    "never_mix": ["objective version", "brief", "grid", "score identity", "J/F/L_spk"],
+    "evaluation_atlas": {
+      "policy_id": "qd-eval-atlas-v1-proposed",
+      "axes": ["H RMS about own mean (deg, minimise)", "V RMS about own mean (deg, minimise)"],
+      "hypervolume_tool": "tools/analysis/qd_compare.py (2-D only, frozen reference strictly worse than every eligible point)",
+      "cvt_cells": 60,
+      "rule": "project every successful observation from every arm onto this same frozen atlas; never compare arm-internal archive scores across descriptor definitions"
+    },
+    "cache_isolation": "separate cache_dir per arm; report backend_calls; budget caps non-cached evals only"
+  },
+  "arms": {
+    "A0": "repeated CMA-ES multi-start (same brief/family/budget, independent seeds)",
+    "A1": "existing W1 H/V CMA-ME angle-diversity control (cma-me-archive-v4-w1, 10x10)",
+    "A2": "geometry-QD CMA-ME (opt-in geo-v1; proposed descriptor protocol cma-me-archive-v5-geo)",
+    "A3": "geometry-QD CMA-MAE (same archive; soft search archive only under search.qd.maes; hard result archive authoritative)",
+    "A4": "BO/BOP-Elites separate bayes-venv harness only (BoTorch absent from production .venv); deferred to QD7; not in pilot"
+  },
+  "families": [
+    "F1 FREEFORM grid sub-420 space (qd_n420_d5f6_w1.yaml)",
+    "F2 one native classic profile family (existing OSSE/ATH config)",
+    "F3 optional native R-OSSE/rolled family (only if preflight passes)"
+  ],
+  "geometry_qd_protocol_proposal": {
+    "protocol_id": "cma-me-archive-v5-geo",
+    "descriptor_source": "post-links, post-throat-derivation design -> record_for_design -> desc-v1.0",
+    "grid_first_axes": ["mouth_aspect", "H wall angle at mouth"],
+    "size_policy": "absolute size stays in quality/penalty path; not a hard grid admission range",
+    "refusals": "RecordRefusal/non-finite/unknown symmetry are typed exclusions, never archive cells",
+    "identity_fields": ["descriptor code version", "axes/names/ranges", "admission policy", "centroid digest if CVT", "protocol id"],
+    "cv_descriptor_cache": "in-process only for v1; run-local cache needs explicit parent decision",
+    "legacy_compatibility": "existing cma-me-archive-v3/v4-w1 protocols byte-compatible; resume protocol mismatch refused"
+  },
+  "stages": [
+    {
+      "stage": 0,
+      "description": "CPU preflight: descriptor preflight 30-60 designs, CVT training+digest, atlas freeze, dry-run, campaign_size_policy on resolved configs",
+      "gpu_minutes": 0,
+      "status": "required_before_launch"
+    },
+    {
+      "stage": 1,
+      "arms": ["A0", "A1", "A2"],
+      "families": ["F1", "F2"],
+      "seed_repeats": 3,
+      "valid_budget_per_run": 44,
+      "batch_size_rationale": "integer multiple of resolved ribs batch (4+int(3 ln d), e.g. 11 for 13-knob space -> 4 generations)",
+      "runs": 18,
+      "planned_valid": 792,
+      "gpu_minutes": "N_disp * t_solve / 60 where N_disp = runs * B * a; a=attempts/valid measured per arm; t_solve measured per dof/angle set (owner supplies price)"
+    },
+    {
+      "stage": 2,
+      "arms": ["A2-CVT60", "A3"],
+      "families": ["F1", "F2"],
+      "seed_repeats": 3,
+      "valid_budget_per_run": 44,
+      "runs": 12,
+      "planned_valid": 528,
+      "gate": "only if Stage 1 predeclared gates pass"
+    },
+    {
+      "stage": 3,
+      "description": "survivors only: resume to 132 valid/run with recorded cap extension",
+      "runs": 12,
+      "additional_valid": 1056,
+      "gate": "separate approval after Stage 1 report"
+    }
+  ],
+  "metrics": [
+    "qualified distinct elites (declared rule)",
+    "best verified quality (sanctioned scalar per context only)",
+    "coverage (occupied cells, uniform null n/C, nearest-centroid distance)",
+    "regret per cell and 2-D hypervolume on frozen atlas (descriptive)",
+    "useful elites per GPU-hour",
+    "attempted/valid/refused/failed/cached/backend_calls, wall minutes, disk",
+    "held-out raw verify top-3 per run, priced separately, never told back"
+  ],
+  "kill_futility": [
+    "stop on infrastructure/unknown outcome and clear hosts before resume",
+    "stop arm if typed refusal/failure >40% of attempts",
+    "stop at priced budget; no cherry-picked seed or mid-flight descriptor/axis change",
+    "record negative result and stop expansion if A2/A3 fail to exceed A1 qualified distinct elites at 2/3 seeds and quality not worse",
+    "stop if atlas degenerate (>50% valid rows in one cell or <3 cells with qualified member)"
+  ],
+  "owner_decisions_required": [
+    "approve or reject 80x60 research view V 55-65",
+    "resolve x18 scale/frequency mapping before any HF claim",
+    "accept 8 kHz-only qualified archive or authorize priced 16 kHz batch",
+    "register geo-QD descriptor identity and grid-first vs CVT-first",
+    "approve any new GPU solve/batch with measured t_solve and disk",
+    "decide BO/BOP-Elites separate harness (bayes-venv) or defer"
+  ],
+  "current_approval": "NOT APPROVED - prepared only; no launch"
+}

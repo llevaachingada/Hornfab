@@ -53,7 +53,8 @@ def quality_summary(metrics: dict | None, row: dict) -> dict:
            "hf_h_excursion_deg": None, "hf_v_excursion_deg": None,
            "hf_8_127_h_min_deg": None, "hf_8_127_v_min_deg": None,
            "hf_127_16_h_min_deg": None, "hf_127_16_v_min_deg": None,
-           "loading_700_1000_min_re": None, "loading_800_1100_min_re": None,
+           "loading_700_1000_min_re": None, "loading_700_1000_max_abs_im": None,
+           "loading_800_1100_min_re": None,
            "offaxis_outside_max_db": None, "di_mean_db": None, "islands_max": None}
     if not metrics:
         return out
@@ -68,6 +69,7 @@ def quality_summary(metrics: dict | None, row: dict) -> dict:
         "hf_127_16_h_min_deg": (((metrics.get("hf_127_16") or {}).get("h") or {}).get("min_deg")),
         "hf_127_16_v_min_deg": (((metrics.get("hf_127_16") or {}).get("v") or {}).get("min_deg")),
         "loading_700_1000_min_re": (metrics.get("loading_700_1000") or {}).get("min_re_z"),
+        "loading_700_1000_max_abs_im": (metrics.get("loading_700_1000") or {}).get("max_abs_im_z"),
         "loading_800_1100_min_re": (metrics.get("loading_800_1100") or {}).get("min_re_z"),
         "offaxis_outside_max_db": _max_optional([
             (metrics.get("offaxis") or {}).get("cut_out_h_max_db"),
@@ -113,6 +115,8 @@ def acoustic_qualification(row: dict, metrics: dict | None, policy: dict) -> dic
     cohort_flag = str(row.get("cohort_flag") or "")
     if cohort_flag:
         reasons.append(f"research_only:{cohort_flag}")
+    if str(row.get("profile") or "") == "other":
+        reasons.append("brief_not_target_profile")
     state = str(row.get("state") or "")
     if state != "scorable":
         reasons.append(f"state_{state or 'unknown'}")
@@ -207,19 +211,31 @@ def preference_key(row: dict, metrics: dict | None, desc: dict | None,
     hf_missing = 1 if hf_exc is None else 0
     hf_val = hf_exc if hf_exc is not None else 999.0
     lmin = q["loading_700_1000_min_re"]
-    loading = -float(lmin) if lmin is not None else 999.0
+    lim = q["loading_700_1000_max_abs_im"]
+    # Loading preference is a deficit from the declared 0.5 diagnostic reference, not a
+    # reward for arbitrarily high Re (a high-Re resonance can be worse). Lower |Im| is
+    # preferred only as a tie-break; both raw Re and signed Im are reported separately.
+    load_def = max(0.0, 0.5 - float(lmin)) if lmin is not None else 999.0
+    load_im = float(lim) if lim is not None else 999.0
     outside = q["offaxis_outside_max_db"]
     outside_pen = float(outside) if outside is not None else 0.0  # more negative better
     width = q["width_mm"] if q["width_mm"] is not None else 1e6
     key_stable = stable_key(row)
     if variant == "loading":
-        return (round(loading, 6), round(miss, 6), round(worst, 6), round(sym, 6),
-                hf_missing, round(hf_val, 6), round(outside_pen, 6), round(width, 3), key_stable)
+        return (round(load_def, 6), round(load_im, 6), round(miss, 6), round(worst, 6),
+                round(sym, 6), hf_missing, round(hf_val, 6), round(outside_pen, 6),
+                round(width, 3), key_stable)
     if variant == "compact":
         return (round(width, 3), round(miss, 6), round(worst, 6), round(sym, 6),
-                hf_missing, round(hf_val, 6), round(loading, 6), round(outside_pen, 6), key_stable)
+                hf_missing, round(hf_val, 6), round(load_def, 6), round(load_im, 6),
+                round(outside_pen, 6), key_stable)
+    if variant == "compact_loading":
+        return (round(width, 3), round(load_def, 6), round(load_im, 6), round(miss, 6),
+                round(worst, 6), round(sym, 6), hf_missing, round(hf_val, 6),
+                round(outside_pen, 6), key_stable)
     return (round(miss, 6), round(worst, 6), round(sym, 6), hf_missing, round(hf_val, 6),
-            round(loading, 6), round(outside_pen, 6), round(width, 3), key_stable)
+            round(load_def, 6), round(load_im, 6), round(outside_pen, 6), round(width, 3),
+            key_stable)
 
 
 def pareto_axes(row: dict, metrics: dict | None, policy: dict) -> tuple[float, ...]:
@@ -227,7 +243,7 @@ def pareto_axes(row: dict, metrics: dict | None, policy: dict) -> tuple[float, .
     h = 999.0 if q["h_rms_deg"] is None else float(q["h_rms_deg"])
     v = 999.0 if q["v_rms_deg"] is None else float(q["v_rms_deg"])
     lmin = q["loading_700_1000_min_re"]
-    loading = -float(lmin) if lmin is not None else 999.0
+    loading = max(0.0, 0.5 - float(lmin)) if lmin is not None else 999.0
     width = 1e6 if q["width_mm"] is None else float(q["width_mm"])
     return (h, v, loading, width)
 
@@ -311,62 +327,76 @@ def _relation(reps: dict, a_key: str, b_key: str, geom_policy: dict,
     a, b = reps[a_key], reps[b_key]
     rel = G.geometry_distance(a.get("descriptor"), b.get("descriptor"), geom_policy,
                               symmetry_a=sym_of.get(a_key), symmetry_b=sym_of.get(b_key))
-    if rel.get("distance") is not None and rel["distance"] <= float(
-            geom_policy["redundancy_threshold"]) and not rel.get("exact"):
-        veto, why = G.acoustic_veto(a.get("metrics"), b.get("metrics"), geom_policy)
-        rel["acoustic_veto"] = veto
-        rel["acoustic_veto_reasons"] = why
-        rel["redundant"] = (not veto)
-    elif rel.get("exact"):
-        veto, why = G.acoustic_veto(a.get("metrics"), b.get("metrics"), geom_policy)
-        rel["acoustic_veto"] = veto
-        rel["acoustic_veto_reasons"] = why
-        rel["redundant"] = (not veto)
-    elif rel.get("comparable") and rel.get("symmetry_ok", True) and rel.get(
-            "distance") is not None and rel["distance"] <= float(geom_policy["redundancy_threshold"]):
+    identity_ok = (rel.get("comparable") and rel.get("symmetry_ok", False)
+                   and rel.get("source_ok", False) and rel.get("span_ok", False))
+    threshold = float(geom_policy.get("redundancy_threshold", 1.0))
+    eps = float(geom_policy.get("boundary_eps", 1e-6))
+    near_boundary = rel.get("distance") is not None and abs(rel["distance"] - threshold) <= eps
+    if rel.get("exact"):
+        if identity_ok:
+            veto, why = G.acoustic_veto(a.get("metrics"), b.get("metrics"), geom_policy)
+            rel["acoustic_veto"] = veto
+            rel["acoustic_veto_reasons"] = why
+            rel["redundant"] = (not veto)
+        else:
+            rel["acoustic_veto"] = False
+            rel["acoustic_veto_reasons"] = []
+            rel["redundant"] = False
+            rel["indeterminate"] = True
+    elif (identity_ok and rel.get("distance") is not None
+          and rel["distance"] < threshold - eps and not near_boundary):
         veto, why = G.acoustic_veto(a.get("metrics"), b.get("metrics"), geom_policy)
         rel["acoustic_veto"] = veto
         rel["acoustic_veto_reasons"] = why
         rel["redundant"] = (not veto)
     else:
-        # Partial/unknown geometry mask never collapses two designs.
+        # Partial/unknown geometry, identity mismatch or boundary interval: never collapse.
         rel["acoustic_veto"] = False
         rel["acoustic_veto_reasons"] = []
         rel["redundant"] = False
+        if near_boundary:
+            rel["indeterminate"] = True
     return rel
 
 
+def _identity_key(desc: dict | None) -> tuple:
+    d = desc or {}
+    return (d.get("record_sha256"), d.get("span"), d.get("symmetry"),
+            d.get("source_exit_radius_mm"), d.get("source_exit_angle_deg"))
+
+
 def _prep_reps(items: list[dict], geom_policy: dict) -> tuple[list[str], dict, dict]:
-    """Canonical qualified representatives (unique design_hash and exact record)."""
-    # items each: {key, row, metrics, descriptor_entry, descriptor, preference}
+    """Canonical qualified representatives (unique design/record identity, not mirrors)."""
     items = sorted(items, key=lambda x: (x["preference"], stable_key(x["row"])))
     reps: dict[str, dict] = {}
     dropped: dict[str, dict] = {}
-    seen_design: dict[str, str] = {}
-    seen_record: dict[str, str] = {}
+    seen_design: dict[tuple, str] = {}
+    seen_record: dict[tuple, str] = {}
     for it in items:
         row = it["row"]
         k = str(row["key"])
         dh = str(row.get("design_hash") or "")
-        rec_sha = (it.get("descriptor") or {}).get("record_sha256")
-        if dh in seen_design:
+        key_id = _identity_key(it.get("descriptor"))
+        design_key = (dh, key_id[2], key_id[3], key_id[4])  # design + source/symmetry identity
+        if design_key in seen_design:
             dropped[k] = {"status": "rejected", "reason": "same_design_duplicate",
-                          "representative": seen_design[dh]}
+                          "representative": seen_design[design_key]}
             continue
-        if rec_sha and rec_sha in seen_record:
+        if key_id[0] and key_id in seen_record:
             dropped[k] = {"status": "rejected", "reason": "exact_geometry_duplicate",
-                          "representative": seen_record[rec_sha]}
+                          "representative": seen_record[key_id]}
             continue
-        seen_design[dh] = k
-        if rec_sha:
-            seen_record[rec_sha] = k
+        seen_design[design_key] = k
+        if key_id[0]:
+            seen_record[key_id] = k
         reps[k] = it
     return list(reps.keys()), reps, dropped
 
 
 def select_portfolio(items: list[dict], *, policy: dict, geom_policy: dict,
                      limit: int = 30, regret_band: float | None = None,
-                     variant: str = "quality", anchors: bool = True) -> dict:
+                     variant: str = "quality", anchors: bool = True,
+                     compute_competitors: bool = True) -> dict:
     """Quality-constrained greedy max-min selection over qualified representatives."""
     keys, reps, dropped = _prep_reps(items, geom_policy)
     sym_of = {k: (reps[k]["row"].get("symmetry") or None) for k in keys}
@@ -418,12 +448,19 @@ def select_portfolio(items: list[dict], *, policy: dict, geom_policy: dict,
         if admissible:
             _add_anchor(min(admissible, key=lambda k: pref_of[k]), "quality")
             # best loading, best compact, best HF among admissible (ties by preference)
-            def _lmin(k):
-                return quality_summary(reps[k].get("metrics"), reps[k]["row"])[
-                    "loading_700_1000_min_re"]
-            load_keys = [k for k in admissible if _lmin(k) is not None]
+            def _load_key(k):
+                qs = quality_summary(reps[k].get("metrics"), reps[k]["row"])
+                lmin = qs["loading_700_1000_min_re"]
+                lim = qs["loading_700_1000_max_abs_im"]
+                if lmin is None:
+                    return (999.0, 999.0, pref_of[k])
+                return (max(0.0, 0.5 - float(lmin)),
+                        float(lim) if lim is not None else 999.0, pref_of[k])
+            load_keys = [k for k in admissible
+                         if quality_summary(reps[k].get("metrics"), reps[k]["row"])[
+                             "loading_700_1000_min_re"] is not None]
             if load_keys:
-                _add_anchor(min(load_keys, key=lambda k: (-float(_lmin(k)), pref_of[k])), "loading")
+                _add_anchor(min(load_keys, key=_load_key), "loading")
             widths = [k for k in admissible if quality_summary(reps[k].get("metrics"),
                                                                reps[k]["row"])["width_mm"] is not None]
             if widths:
@@ -441,6 +478,15 @@ def select_portfolio(items: list[dict], *, policy: dict, geom_policy: dict,
     redundant_with: dict[str, str] = {}
     noncomparable: set[str] = set()
     veto_edges: set[tuple[str, str]] = set()
+    dist_to_selected: dict[str, dict[str, dict]] = {}
+
+    def _record(s: str, k: str, rel: dict) -> None:
+        dist_to_selected.setdefault(s, {})[k] = {
+            "distance": rel.get("distance"), "comparable": bool(rel.get("comparable")),
+            "redundant": bool(rel.get("redundant")),
+            "acoustic_veto": bool(rel.get("acoustic_veto")),
+            "veto_reasons": rel.get("acoustic_veto_reasons") or [],
+        }
 
     if selected:
         # update all against each existing anchor (in order)
@@ -452,6 +498,7 @@ def select_portfolio(items: list[dict], *, policy: dict, geom_policy: dict,
                         "same_design_duplicate", "exact_geometry_duplicate"):
                     continue
                 rel = _relation(reps, k, s, geom_policy, sym_of)
+                _record(s, k, rel)
                 d = rel.get("distance")
                 if d is None:
                     noncomparable.add(k)
@@ -497,6 +544,7 @@ def select_portfolio(items: list[dict], *, policy: dict, geom_policy: dict,
                     "same_design_duplicate", "exact_geometry_duplicate"):
                 continue
             rel = _relation(reps, kk, k, geom_policy, sym_of)
+            _record(k, kk, rel)
             d = rel.get("distance")
             if d is None:
                 noncomparable.add(kk)
@@ -546,18 +594,23 @@ def select_portfolio(items: list[dict], *, policy: dict, geom_policy: dict,
     excluded = [k for k in keys if k not in sel_set]
     for s in selected:
         nearest_geom = []
-        for k in excluded:
-            rel = G.geometry_distance(reps[s].get("descriptor"), reps[k].get("descriptor"),
-                                      geom_policy, symmetry_a=sym_of.get(s),
-                                      symmetry_b=sym_of.get(k))
-            if rel.get("comparable") and rel.get("distance") is not None:
-                veto, why = G.acoustic_veto(reps[s].get("metrics"), reps[k].get("metrics"),
-                                            geom_policy)
-                nearest_geom.append({"key": k, "design_hash": reps[k]["row"].get("design_hash"),
-                                     "distance": rel["distance"],
-                                     "status": status.get(k, {}).get("reason"),
-                                     "acoustic_veto": veto, "veto_reasons": why})
-        nearest_geom.sort(key=lambda x: (x["distance"], x["design_hash"]))
+        if compute_competitors:
+            cached = dist_to_selected.get(s, {})
+            for k in excluded:
+                rec = cached.get(k)
+                if rec is None:
+                    rel = _relation(reps, s, k, geom_policy, sym_of)
+                    rec = {"distance": rel.get("distance"),
+                           "comparable": bool(rel.get("comparable")),
+                           "acoustic_veto": bool(rel.get("acoustic_veto")),
+                           "veto_reasons": rel.get("acoustic_veto_reasons") or []}
+                if rec.get("comparable") and rec.get("distance") is not None:
+                    nearest_geom.append({"key": k, "design_hash": reps[k]["row"].get("design_hash"),
+                                         "distance": rec["distance"],
+                                         "status": status.get(k, {}).get("reason"),
+                                         "acoustic_veto": rec.get("acoustic_veto", False),
+                                         "veto_reasons": rec.get("veto_reasons", [])})
+            nearest_geom.sort(key=lambda x: (x["distance"], x["design_hash"]))
         # quality competitor: closest in preference rank (or best better-quality)
         q_sorted = sorted(excluded, key=lambda k: (pref_of[k], stable_key(reps[k]["row"])))
         nearest_q = [
@@ -565,7 +618,7 @@ def select_portfolio(items: list[dict], *, policy: dict, geom_policy: dict,
              "status": status.get(k, {}).get("reason"),
              "preference": list(pref_of[k][:5]), "worst_rms_deg": worst_of[k]}
             for k in q_sorted[:3]
-        ]
+        ] if compute_competitors else []
         competitors[str(reps[s]["row"]["key"])] = {
             "selected_design_hash": reps[s]["row"].get("design_hash"),
             "nearest_geometric_excluded": nearest_geom[:3],

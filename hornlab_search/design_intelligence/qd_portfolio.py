@@ -123,7 +123,8 @@ def default_policy() -> dict:
 
 def _profile_view(policy: dict, profile_name: str) -> dict:
     view = dict(policy)
-    view["profile"] = policy["profiles"][profile_name]
+    profiles = policy.get("profiles") or {}
+    view["profile"] = profiles.get(profile_name, profiles.get(policy.get("default_profile", "home_80x50"), {}))
     return view
 
 
@@ -536,11 +537,24 @@ def build_selection(root: Path, out_dir: Path, policy: dict, *, policy_path: Pat
             r["cvt_vector"] = cvt
             by_cohort.setdefault(cid, []).append(r)
     policy_hash = S.sha256_json(policy)
+    cohort_by_id = {c["id"]: c for c in policy["cohorts"]}
     cohort_results = {}
     selected_all = []
+    primary_status_by_cohort: dict[str, dict] = {}
     benchmark = {"schema": "qd-benchmark-v1", "policy_id": policy["policy_id"],
                  "policy_sha256": policy_hash, "cohorts": {},
-                 "evidence": {"census_revision": None, "ledger_sha256": None}}
+                 "evidence": {}}
+    try:
+        census_meta = json.loads((out_dir / "CENSUS.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        census_meta = {}
+    benchmark["evidence"] = {
+        "census_revision": census_meta.get("revision"),
+        "census_content_sha": census_meta.get("content_sha"),
+        "census_ledger_sha256": census_meta.get("ledger_sha256"),
+        "census_row_digest_sha256": census_meta.get("row_digest_sha256"),
+        "census_policy_sha256": census_meta.get("policy_sha256"),
+    }
     for cohort in policy["cohorts"]:
         cid = cohort["id"]
         view = _profile_view(policy, cohort["profile"])
@@ -567,6 +581,7 @@ def build_selection(root: Path, out_dir: Path, policy: dict, *, policy_path: Pat
         primary = S.select_portfolio(items, policy=view, geom_policy=geom_policies["P1"],
                                      limit=cap if cap > 0 else 1,
                                      regret_band=float(policy["selection"]["regret_band_deg"]))
+        primary_status_by_cohort[cid] = primary["status"]
         # CVT baseline for coverage metrics
         cvt_res = S.baseline_cvt(items, policy=view, geom_policy=geom_policies["P1"],
                                  limit=max(1, cap), k_cells=60)
@@ -600,7 +615,8 @@ def build_selection(root: Path, out_dir: Path, policy: dict, *, policy_path: Pat
         for pname in ("P0", "P2"):
             alt = S.select_portfolio(items, policy=view, geom_policy=geom_policies[pname],
                                      limit=cap if cap > 0 else 1,
-                                     regret_band=float(policy["selection"]["regret_band_deg"]))
+                                     regret_band=float(policy["selection"]["regret_band_deg"]),
+                                     compute_competitors=False)
             sens[f"geom_{pname}"] = {
                 "jaccard": S.jaccard(primary["selected"], alt["selected"]),
                 "selected_keys": alt["selected"],
@@ -608,7 +624,8 @@ def build_selection(root: Path, out_dir: Path, policy: dict, *, policy_path: Pat
                                              cvt_cells=cell_of)}
         for band in policy["selection"]["regret_bands_sensitivity"]:
             alt = S.select_portfolio(items, policy=view, geom_policy=geom_policies["P1"],
-                                     limit=cap if cap > 0 else 1, regret_band=float(band))
+                                     limit=cap if cap > 0 else 1, regret_band=float(band),
+                                     compute_competitors=False)
             sens[f"regret_{band}"] = {
                 "jaccard": S.jaccard(primary["selected"], alt["selected"]),
                 "selected_keys": alt["selected"],
@@ -618,7 +635,7 @@ def build_selection(root: Path, out_dir: Path, policy: dict, *, policy_path: Pat
             alt = S.select_portfolio(items, policy=view, geom_policy=geom_policies["P1"],
                                      limit=cap if cap > 0 else 1,
                                      regret_band=float(policy["selection"]["regret_band_deg"]),
-                                     variant=variant)
+                                     variant=variant, compute_competitors=False)
             sens[f"view_{variant}"] = {
                 "jaccard": S.jaccard(primary["selected"], alt["selected"]),
                 "selected_keys": alt["selected"],
@@ -693,15 +710,10 @@ def build_selection(root: Path, out_dir: Path, policy: dict, *, policy_path: Pat
         elif r.get("cvt_vector") is None:
             reason = "cvt_projection_missing"
         else:
-            cr = cohort_results.get(cid, {})
-            pool = [x for x in by_cohort.get(cid, []) if x.get("cvt_vector") is not None]
-            # find status from primary selection for cohort if available
-            st = None
-            for rec in selected_all:
-                if rec["cohort_id"] == cid:
-                    st = rec["selection"]["status"].get(r["key"])
-                    break
-            if st:
+            st = primary_status_by_cohort.get(cid, {}).get(r["key"])
+            if int(cohort_by_id.get(cid, {}).get("display_cap", 0)) == 0:
+                reason = "research_or_control_cohort_display_cap_0"
+            elif st:
                 reason = st.get("reason", "not_selected")
                 if st.get("representative"):
                     reason += f":{st.get('representative')}"
@@ -719,6 +731,9 @@ def build_selection(root: Path, out_dir: Path, policy: dict, *, policy_path: Pat
     out = {
         "schema": S.SCHEMA, "policy_id": policy["policy_id"], "policy_sha256": policy_hash,
         "generated_utc_unix": int(time.time()),
+        "census": {k: census_meta.get(k) for k in
+                   ("revision", "content_sha", "ledger_sha256", "row_digest_sha256",
+                    "policy_sha256", "db", "mode")},
         "cohorts": {k: {kk: vv for kk, vv in v.items() if kk not in ("selected",)}
                     for k, v in cohort_results.items()},
         "selected": portfolio_rows,
@@ -808,7 +823,7 @@ def replay_selected(root: Path, out_dir: Path, policy: dict) -> dict:
     for ro in sel.get("selected", []):
         targets[ro["key"]] = ("selected", ro.get("profile") or "home_80x50")
         nc = ro.get("nearest_competitors") or {}
-        for c in (nc.get("nearest_geometric_excluded") or [])[:2] + (nc.get("nearest_quality_excluded") or [])[:2]:
+        for c in (nc.get("nearest_geometric_excluded") or []) + (nc.get("nearest_quality_excluded") or []):
             k = c.get("key")
             if k and k in by_key:
                 targets.setdefault(k, ("nearest_competitor", by_key[k].get("profile") or "home_80x50"))
@@ -843,13 +858,145 @@ def replay_selected(root: Path, out_dir: Path, policy: dict) -> dict:
     return summary
 
 
+def export_niche_artifacts(root: Path, out_dir: Path, policy: dict) -> dict:
+    """Write CVT centroids, niche_members.jsonl.gz and bounded per-niche fronts for primary."""
+    import numpy as np
+
+    out_dir = Path(out_dir)
+    rows = read_ledger(out_dir)
+    raw = load_raw_screen(out_dir)
+    descs = load_descriptors(out_dir)
+    sel = json.loads((out_dir / "selection.json").read_text(encoding="utf-8"))
+    selected_keys = {r["key"] for r in sel.get("selected", [])}
+    rejected = json.loads((out_dir / "rejected_controls.json").read_text(encoding="utf-8"))
+    reason_by_key = {r["key"]: r["reason"] for r in rejected.get("rows", [])}
+    cohort_id = "primary_36mm_80x50_g500"
+    cohort = next(c for c in policy["cohorts"] if c["id"] == cohort_id)
+    view = _profile_view(policy, cohort["profile"])
+    items = []
+    for r in rows:
+        if r.get("cohort_id") != cohort_id:
+            continue
+        m = _raw_effective_metrics(r.get("metrics_indexed"), raw.get(r["key"], {}))
+        _apply_window_miss(m, view["profile"])
+        q = S.acoustic_qualification(r, m, view)
+        if not q["qualified"]:
+            continue
+        de = descs.get((str(r["run"]), str(r["design_hash"])))
+        if not de or de.get("status") != "ok":
+            continue
+        d = de["descriptor"]
+        v = G.normalized_cvt_vector(d)
+        if v is None:
+            continue
+        items.append({"key": r["key"], "row": r, "metrics": m, "descriptor": d,
+                      "cvt": v, "preference": S.preference_key(r, m, d, view)})
+    # Match the exact representative order/dedup used by build_selection's CVT baseline.
+    rep_keys, reps, _dropped = S._prep_reps(items, G.DISTANCE_POLICIES["P1"])
+    ordered = [reps[k] for k in rep_keys]
+    vecs = [x["cvt"] for x in ordered]
+    k = int(policy["selection"].get("cvt_k_cells", 60))
+    cvt = S.fit_cvt(vecs, k, seed=int(policy["selection"].get("cvt_seed", 20261216)))
+    c = cvt["centroids"]
+    np.save(out_dir / "centroids_k60.npy", np.ascontiguousarray(c, dtype="<f8"))
+    (out_dir / "centroids_k60.json").write_text(json.dumps({
+        "k": cvt["k"], "seed": cvt["seed"], "centroid_sha256": cvt["centroid_sha256"],
+        "feature_names": cvt["feature_names"], "feature_scales": cvt["feature_scales"],
+        "cohort_id": cohort_id, "policy_id": policy["policy_id"],
+        "n_pool_items": len(items), "n_representatives": len(ordered),
+        "note": "centroids fitted on qualified deduplicated representatives; cells are niches, not equivalence"},
+        indent=2, sort_keys=True), encoding="utf-8")
+    cells: dict[int, list[dict]] = {}
+    members = []
+    for it in ordered:
+        ci = S.assign_cvt_vector(it["cvt"], c)
+        it["cell"] = ci
+        cells.setdefault(ci, []).append(it)
+        members.append({
+            "key": it["key"], "design_hash": it["row"].get("design_hash"),
+            "run": it["row"].get("run"), "cohort_id": cohort_id, "cvt_cell": ci,
+            "status": "selected" if it["key"] in selected_keys else "not_selected",
+            "reason": "selected" if it["key"] in selected_keys else reason_by_key.get(it["key"], "not_selected"),
+            "quality": S.quality_summary(it["metrics"], it["row"]),
+            "preference": list(it["preference"][:8]),
+        })
+    with gzip.open(out_dir / "niche_members.jsonl.gz", "wt", encoding="utf-8", newline="\n") as fh:
+        for m in sorted(members, key=lambda x: (x["cvt_cell"], x["design_hash"] or "")):
+            fh.write(json.dumps(m, sort_keys=True, default=str) + "\n")
+    fronts = {}
+    for ci, members_i in sorted(cells.items()):
+        axes_fn = lambda it: S.pareto_axes(it["row"], it["metrics"], view)
+        eps = tuple(policy["selection"].get("pareto_eps", S.PARETO_EPS))
+        front = S.epsilon_nondominated(members_i, axes_fn, eps)
+        front_sorted = sorted(front, key=lambda it: (it["preference"], S.stable_key(it["row"])))
+        fronts[f"cvt60-{ci:03d}"] = {
+            "cell": ci, "members": len(members_i),
+            "local_quality_winner": min(members_i, key=lambda it: (it["preference"], S.stable_key(it["row"])))["row"].get("design_hash"),
+            "front_count": len(front_sorted),
+            "displayed": [{"design_hash": it["row"].get("design_hash"), "key": it["key"],
+                           "worst_rms_deg": max(S.quality_summary(it["metrics"], it["row"])["h_rms_deg"] or 999,
+                                                S.quality_summary(it["metrics"], it["row"])["v_rms_deg"] or 999),
+                           "selected": it["key"] in selected_keys,
+                           "axes": list(axes_fn(it))}
+                          for it in front_sorted[:5]],
+            "backing_keys": [it["key"] for it in front_sorted],
+            "note": "display cap 5 is presentation only; backing_keys retains the full bounded front",
+        }
+    (out_dir / "niche_fronts.json").write_text(json.dumps({
+        "schema": "qd-niche-fronts-v1", "cohort_id": cohort_id,
+        "k": cvt["k"], "centroid_sha256": cvt["centroid_sha256"],
+        "epsilons": list(policy["selection"].get("pareto_eps", S.PARETO_EPS)),
+        "cells": fronts}, indent=2, sort_keys=True, default=str), encoding="utf-8")
+    return {"k": cvt["k"], "centroid_sha256": cvt["centroid_sha256"],
+            "items": len(items), "occupied_cells": len(cells),
+            "centroid_file": "centroids_k60.npy", "members": "niche_members.jsonl.gz",
+            "fronts": "niche_fronts.json"}
+
+
+def refresh_census_from_ledger(out_dir: Path, policy: dict) -> dict:
+    """Recompute CENSUS.json qualification/denominators from the frozen ledger under current policy.
+
+    Does not reopen live.db: revision/content_sha/ledger hashes stay pinned to the captured
+    transaction; only the policy hash and derived denominators are refreshed.
+    """
+    out_dir = Path(out_dir)
+    rows = read_ledger(out_dir)
+    summary = json.loads((out_dir / "CENSUS.json").read_text(encoding="utf-8"))
+    cohort_stats = {}
+    for cohort in policy["cohorts"]:
+        view = _profile_view(policy, cohort["profile"])
+        mine = [r for r in rows if r.get("cohort_id") == cohort["id"]]
+        cstat = Counter()
+        for row in mine:
+            cstat["rows"] += 1
+            cstat[f"state:{row.get('state')}"] += 1
+            qual = S.acoustic_qualification(row, row.get("metrics_indexed"), view)
+            row["acoustic_qualification"] = qual
+            if qual["qualified"]:
+                cstat["acoustic_qualified"] += 1
+            for rsn in qual["reasons"]:
+                cstat[f"reason:{rsn}"] += 1
+            if row.get("quarantined"):
+                cstat["quarantined"] += 1
+        cohort_stats[cohort["id"]] = {"filter": cohort["filters"], "profile": cohort["profile"],
+                                      "display_cap": cohort.get("display_cap", 0),
+                                      "denominators": dict(cstat), "rows": len(mine)}
+    summary["cohorts"] = cohort_stats
+    summary["policy_sha256"] = S.sha256_json(policy)
+    summary["policy_refresh_note"] = ("denominators recomputed from frozen ledger under the "
+                                      "final policy; live.db revision/content_sha unchanged")
+    (out_dir / "CENSUS.json").write_text(json.dumps(summary, indent=2, sort_keys=True),
+                                         encoding="utf-8")
+    return summary
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="HornFab QD archive elite selection (CPU-only, read-only sidecar)")
     ap.add_argument("--root", default=".")
     ap.add_argument("--out", default="scratch/qd_archive_2026-12-16")
     ap.add_argument("--policy", default=None)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("census", "raw-screen", "descriptors", "select", "replay", "all"):
+    for name in ("census", "raw-screen", "descriptors", "select", "replay", "niches", "all"):
         sp = sub.add_parser(name)
         if name == "descriptors":
             sp.add_argument("--workers", type=int, default=2)
@@ -881,6 +1028,8 @@ def main(argv=None) -> int:
     if args.cmd in ("replay", "all"):
         print(json.dumps({k: v for k, v in replay_selected(root, out_dir, policy).items()
                           if k != "records"}, indent=1)[:3000])
+    if args.cmd in ("niches", "all"):
+        print(json.dumps(export_niche_artifacts(root, out_dir, policy), indent=1)[:3000])
     return 0
 
 

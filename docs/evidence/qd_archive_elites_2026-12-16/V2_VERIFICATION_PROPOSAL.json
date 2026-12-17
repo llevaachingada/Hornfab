@@ -1,0 +1,330 @@
+{
+  "estimate_class": "lower_bound_historical_8k_proxy",
+  "g4_gate": "requires owner approval of G4 and priced batch before any GPU solve",
+  "measured_history": {
+    "median_mesh_seconds": 1.546133900003042,
+    "median_solve_seconds_per_frequency": 1.6306467611110647,
+    "n_timing_samples_unique": 63,
+    "note": "derived from stored status.json timings and n_freqs for unique selected designs; historical screen timings are a cost proxy and lower bound, not a fresh benchmark"
+  },
+  "policy_id": "qd-portfolio-policy-2026-12-16-v2",
+  "price_estimate": {
+    "assumptions": [
+      "one GPU solve at a time; existing lock/queue/watchdog; no parallel launcher",
+      "per-frequency cost linear with frequency count (historical 8 kHz screen grid)",
+      "historical mesh cost median; dense EPW/16k mesh may increase cost; this price is a lower bound",
+      "includes 3 repeatability re-solves; excludes owner review/analysis CPU time",
+      "price must be refreshed from actual measured t_solve before dispatch"
+    ],
+    "estimated_disk_gb": 0.02538161,
+    "estimated_gpu_minutes": 9.355090661111616,
+    "estimated_wall_hours": 0.1559181776851936,
+    "formula": "N_solves * (median_mesh_s + n_freqs * median_solve_s_per_freq)",
+    "n_designs": 12,
+    "n_solves": 15
+  },
+  "proposed_frequency_plan": {
+    "dense_loading_700_1100_hz": [
+      700,
+      750,
+      800,
+      850,
+      900,
+      950,
+      1000,
+      1050,
+      1100
+    ],
+    "hf_extension_hz": [
+      8000,
+      10000,
+      11300,
+      12700,
+      14200,
+      16000
+    ],
+    "midband_checks_hz": [
+      1200,
+      1600,
+      2000,
+      3000,
+      4000,
+      6000,
+      7000
+    ],
+    "n_frequencies": 22,
+    "note": "proposed bins; native source/mesh preflight, EPW/mesh convergence and repeatability required; no 16k claim without convergence/support; 16 kHz mesh/EPW may raise cost above the 8 kHz historical proxy"
+  },
+  "repeatability_designs": 3,
+  "repeatability_targets": [
+    {
+      "context_id": "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "0e53d881a4a2",
+      "historical": {
+        "mesh_bytes": 575064,
+        "mesh_seconds": 1.3843880000058562,
+        "n_freqs": 24,
+        "response_bytes": 830454,
+        "solve_seconds": 31.21941829996649,
+        "total_seconds": 33.49054879997857
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/0e53d881a4a2",
+      "portfolio": "acoustic_performance"
+    },
+    {
+      "context_id": "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "4f9521493af3",
+      "historical": {
+        "mesh_bytes": 997257,
+        "mesh_seconds": 3.221673499996541,
+        "n_freqs": 18,
+        "response_bytes": 631802,
+        "solve_seconds": 66.60406700000749,
+        "total_seconds": 72.44892429999891
+      },
+      "key": "runs/20261201T024417Z-screen-89002b/designs/4f9521493af3",
+      "portfolio": "acoustic_performance"
+    },
+    {
+      "context_id": "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "b2d354d3d0f6",
+      "historical": {
+        "mesh_bytes": 1695407,
+        "mesh_seconds": 4.383267100012745,
+        "n_freqs": 26,
+        "response_bytes": 557886,
+        "solve_seconds": 209.39335350001056,
+        "total_seconds": 217.5830971999967
+      },
+      "key": "runs/20261214T050951Z-screen-586226/designs/b2d354d3d0f6",
+      "portfolio": "acoustic_performance"
+    }
+  ],
+  "schema": "qd-verification-proposal-v1",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "target_contexts": [
+    "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+    "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+    "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+    "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+    "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain"
+  ],
+  "targets": [
+    {
+      "context_id": "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "0e53d881a4a2",
+      "h_mean": 76.46473701697604,
+      "h_rms": 1.82380386669572,
+      "historical": {
+        "mesh_bytes": 575064,
+        "mesh_seconds": 1.3843880000058562,
+        "n_freqs": 24,
+        "response_bytes": 830454,
+        "solve_seconds": 31.21941829996649,
+        "total_seconds": 33.49054879997857
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/0e53d881a4a2",
+      "portfolio": "acoustic_performance",
+      "v_mean": 51.03306392263696,
+      "v_rms": 1.7233609398334895
+    },
+    {
+      "context_id": "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "4f9521493af3",
+      "h_mean": 79.67367663974099,
+      "h_rms": 2.2401624016387434,
+      "historical": {
+        "mesh_bytes": 997257,
+        "mesh_seconds": 3.221673499996541,
+        "n_freqs": 18,
+        "response_bytes": 631802,
+        "solve_seconds": 66.60406700000749,
+        "total_seconds": 72.44892429999891
+      },
+      "key": "runs/20261201T024417Z-screen-89002b/designs/4f9521493af3",
+      "portfolio": "acoustic_performance",
+      "v_mean": 50.457165686841904,
+      "v_rms": 1.9289927918391274
+    },
+    {
+      "context_id": "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "b2d354d3d0f6",
+      "h_mean": 79.9071579741613,
+      "h_rms": 3.173087516112566,
+      "historical": {
+        "mesh_bytes": 1695407,
+        "mesh_seconds": 4.383267100012745,
+        "n_freqs": 26,
+        "response_bytes": 557886,
+        "solve_seconds": 209.39335350001056,
+        "total_seconds": 217.5830971999967
+      },
+      "key": "runs/20261214T050951Z-screen-586226/designs/b2d354d3d0f6",
+      "portfolio": "acoustic_performance",
+      "v_mean": 56.243288416410834,
+      "v_rms": 2.8028048458950354
+    },
+    {
+      "context_id": "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "179a981dad52",
+      "h_mean": 75.20235080419559,
+      "h_rms": 4.404258939645049,
+      "historical": {
+        "mesh_bytes": 369658,
+        "mesh_seconds": 1.1521435999893583,
+        "n_freqs": 18,
+        "response_bytes": 631810,
+        "solve_seconds": 11.294923100009328,
+        "total_seconds": 13.472052500001155
+      },
+      "key": "runs/20261201T003943Z-screen-1e93ab/designs/179a981dad52",
+      "portfolio": "acoustic_performance",
+      "v_mean": 58.89520694872266,
+      "v_rms": 4.767241876329349
+    },
+    {
+      "context_id": "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "0bd4e9795ca3",
+      "h_mean": 79.65958286924649,
+      "h_rms": 4.3522851576451185,
+      "historical": {
+        "mesh_bytes": 490994,
+        "mesh_seconds": 1.3624141999753192,
+        "n_freqs": 24,
+        "response_bytes": 830450,
+        "solve_seconds": 29.596140900044702,
+        "total_seconds": 31.940912600024603
+      },
+      "key": "runs/20261212T033943Z-screen-e1d1be/designs/0bd4e9795ca3",
+      "portfolio": "compact_loading_woofer_ready",
+      "v_mean": 54.54248967812693,
+      "v_rms": 4.1747055200489545
+    },
+    {
+      "context_id": "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "770578deb98f",
+      "h_mean": 77.47842715346682,
+      "h_rms": 4.723662988582,
+      "historical": {
+        "mesh_bytes": 484241,
+        "mesh_seconds": 1.265342700004112,
+        "n_freqs": 18,
+        "response_bytes": 631810,
+        "solve_seconds": 21.482059000001755,
+        "total_seconds": 24.07704420000664
+      },
+      "key": "runs/20261201T061614Z-screen-b6d293/designs/770578deb98f",
+      "portfolio": "compact_loading_woofer_ready",
+      "v_mean": 53.56271154541578,
+      "v_rms": 3.505778709768162
+    },
+    {
+      "context_id": "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "b0d76d1207ff",
+      "h_mean": 80.36963191860639,
+      "h_rms": 3.2988024880323272,
+      "historical": {
+        "mesh_bytes": 1621068,
+        "mesh_seconds": 4.042803000018466,
+        "n_freqs": 26,
+        "response_bytes": 557894,
+        "solve_seconds": 203.21096759999637,
+        "total_seconds": 210.4546418999671
+      },
+      "key": "runs/20261212T181331Z-screen-fe7b79/designs/b0d76d1207ff",
+      "portfolio": "compact_loading_woofer_ready",
+      "v_mean": 56.04781570693531,
+      "v_rms": 2.954186341951958
+    },
+    {
+      "context_id": "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "22fec8f5ebfd",
+      "h_mean": 77.96366630356928,
+      "h_rms": 4.999110523465184,
+      "historical": {
+        "mesh_bytes": 405009,
+        "mesh_seconds": 1.2619082999881357,
+        "n_freqs": 18,
+        "response_bytes": 631762,
+        "solve_seconds": 13.798977700003888,
+        "total_seconds": 16.462745199998608
+      },
+      "key": "runs/20261201T003943Z-screen-1e93ab/designs/22fec8f5ebfd",
+      "portfolio": "compact_loading_woofer_ready",
+      "v_mean": 58.269012445494276,
+      "v_rms": 3.3859041719106266
+    },
+    {
+      "context_id": "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "4da087ab5775",
+      "h_mean": 77.06709318815562,
+      "h_rms": 2.043581329264752,
+      "historical": {
+        "mesh_bytes": 563290,
+        "mesh_seconds": 1.580822599993553,
+        "n_freqs": 24,
+        "response_bytes": 2666450,
+        "solve_seconds": 30.950648199999705,
+        "total_seconds": 34.30206109996652
+      },
+      "key": "runs/20261210T151642Z-screen-e5b55e/designs/4da087ab5775",
+      "portfolio": "diverse_mechanisms",
+      "v_mean": 50.9854126651739,
+      "v_rms": 2.3090020136764102
+    },
+    {
+      "context_id": "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "beb4685b8d6f",
+      "h_mean": 82.18414157034368,
+      "h_rms": 3.7000903703718118,
+      "historical": {
+        "mesh_bytes": 721755,
+        "mesh_seconds": 2.777668499998981,
+        "n_freqs": 18,
+        "response_bytes": 631806,
+        "solve_seconds": 38.02781939999841,
+        "total_seconds": 44.83387909999874
+      },
+      "key": "runs/20261203T043221Z-screen-7d4f19/designs/beb4685b8d6f",
+      "portfolio": "diverse_mechanisms",
+      "v_mean": 54.585186102037326,
+      "v_rms": 3.650048937340986
+    },
+    {
+      "context_id": "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "b9622f9118b9",
+      "h_mean": 81.14919958962344,
+      "h_rms": 3.2949716909071425,
+      "historical": {
+        "mesh_bytes": 1639840,
+        "mesh_seconds": 3.9299163999967277,
+        "n_freqs": 26,
+        "response_bytes": 557846,
+        "solve_seconds": 201.3845469999942,
+        "total_seconds": 208.4296236000373
+      },
+      "key": "runs/20261212T181331Z-screen-fe7b79/designs/b9622f9118b9",
+      "portfolio": "diverse_mechanisms",
+      "v_mean": 55.991384635750464,
+      "v_rms": 3.214500816442551
+    },
+    {
+      "context_id": "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "design_hash": "d22f9a6d46cd",
+      "h_mean": 77.63292006858458,
+      "h_rms": 2.214655550340925,
+      "historical": {
+        "mesh_bytes": 545344,
+        "mesh_seconds": 1.5239137000171468,
+        "n_freqs": 29,
+        "response_bytes": 995990,
+        "solve_seconds": 68.03254859999288,
+        "total_seconds": 71.10628030000953
+      },
+      "key": "runs/20261210T071704Z-verify-cde65f/designs/d22f9a6d46cd",
+      "portfolio": "diverse_mechanisms",
+      "v_mean": 51.07744541296931,
+      "v_rms": 1.9464870922177553
+    }
+  ]
+}

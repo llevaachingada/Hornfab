@@ -1,0 +1,13 @@
+{
+  "examples_outside_tol": [],
+  "failed": 0,
+  "ok": 2311,
+  "parity": {
+    "max_abs_mean_delta": 0.0,
+    "max_abs_rms_delta": 0.0,
+    "outside_tol": 0,
+    "within_tol": 2311
+  },
+  "rows": 2311,
+  "seconds": 0.7
+}
