@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-17 00:30 ET - Reference speaker: bad horns dropped, complete speakers first
+
+- Owner review: the P3 and wide-body searches had corners 45-150 mm ahead of the top and centrelines bulging outward. Sections confirm it. Those jobs are removed. [Review, patents, plan](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).
+- Running: `wrap_speakers_60b`, at most 60 complete speakers (box, 10- or 12-inch woofer, X08 horn wrapped round it), then the best from 200 Hz to 8 kHz as one model.
+- Unwrapped X08 already holds H 75-79 and V 52-54 degrees from 3.8 to 12.7 kHz.
+
 ## 2026-12-16 23:40 ET - Top/bottom throat expansion gets its own knob
 
 - Owner archive study published: slower top/bottom expansion loads and widens H at 8 kHz on 36 mm horns. On 1-inch horns to 12.7 kHz the width effect is small on the P1 body (+0.4 to +1.4 degrees) and untestable on the P3 and wide bodies, which had no separate control. [Study and check](evidence/throat_archive_learning_2026-12-16/README.md).

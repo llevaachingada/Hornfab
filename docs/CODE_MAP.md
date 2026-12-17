@@ -13,6 +13,8 @@ Existing HF extension/profile/report paths are unchanged. Recovered historical e
 
 ## Throat-loading scoring transition (2026-12-16; planned)
 
+Complete speakers with a woofer-wrapping horn: [wrap_speakers.py](evidence/reference_speaker_2026-12-14/scripts/wrap_speakers.py), [full_band.py](evidence/reference_speaker_2026-12-14/scripts/full_band.py) (one model, 200 Hz-8 kHz); section check [queue_sections.py](evidence/reference_speaker_2026-12-14/scripts/queue_sections.py).
+
 Top/bottom throat delay knob: [delay_v.py](evidence/reference_speaker_2026-12-14/scripts/delay_v.py), runner and reader [load21d.py](evidence/reference_speaker_2026-12-14/scripts/load21d.py).
 
 Running experiment, not the default: [load_match.py](evidence/reference_speaker_2026-12-14/scripts/load_match.py) (mismatch cost) and [load21.py](evidence/reference_speaker_2026-12-14/scripts/load21.py) (ids `home_nest_load_12699_w10_v60_v1`, `_v50_v1`); test `tests/test_load_match_experiment.py`; [results](evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md).
