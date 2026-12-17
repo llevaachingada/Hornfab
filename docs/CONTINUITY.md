@@ -1,5 +1,18 @@
 # CONTINUITY
 
+## 2026-12-17 07:30 ET (Lane A 6 h check-in) - pair21 done; Lane A still idle, fifth missing-artifact cycle
+
+- **External `pair21_20261216` completed 30/30, QUEUE DONE 04:07:56** (`wrap_speakers_60b` exit 0
+  after 3.8 h). Then idle 04:07-07:30; the reference lane's manual
+  `full_band.py wrap051` took the lock at 07:30 (pid 35080, GPU 9 %, Julia 36892).
+- **Lane A: 0 GPU-h, queue empty >30 h.** B's `g_k` widening for `spk12h` and the `spk12l` decision
+  are still absent (fifth consecutive cycle); no bound was invented and the 24 h section 7.1 test
+  remains unmet by Lane A.
+- **Accounting:** external 2.58 h + 3.4 h idle in the window; disk 64.8 GB. No Home segment, so A.9
+  is unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- **Next/escalation:** B or owner delivers g_k/spk12l; Lane A appends the spk12h child immediately.
+  Verify-tier solves for `933f443cba78`/`v4_wrap220` remain owed at the next free boundary.
+
 ## 2026-12-17 01:30 ET (Lane A 6 h check-in) - Lane A idle >24 h; repeated B blocker; external pair21 fills the GPU
 
 - **Lane A: 0 GPU-h, no legal work for >24 h.** B's one-time `g_k` widening for `spk12h` and the
