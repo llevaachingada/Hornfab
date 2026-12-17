@@ -22,6 +22,8 @@ GitHub open issue list empty at check. PR #90 docs passed at 50aff16c, test CI f
 - OPEN: speaker loss shifts 0.13-0.32 with a 20-point horn response; score finalists with the 30-point one.
 - OPEN (older, fails at HEAD too): `tests/test_gui_overview_findings.py::test_later_run_in_same_line_resolves_budget`.
 - CLOSED without a solve: `delay21_*` removed with the P3 and wide bodies (bad front edge, owner review 2026-12-17).
+- OPEN: Acoustic fields cannot show a complete speaker; installed solves do not save surface pressure. Horn-alone captures for the best three are queued.
+- OPEN: the installed sum leaves out the port (speaker score convention); only relevant near the bottom of the 200 Hz range.
 - PARTLY DONE: `tools/horn_sections.py` checks shape before queueing. Still OPEN: no search runs it by itself, and no score term sees shape.
 - OPEN: throat loading is weak on every nested horn (R at 830 Hz .12-.38). `load21c_*` searches use the new mismatch score; no driver model yet, no matched weight-0 control.
 - OPEN: the old Home score rewards missing impedance (3.03 against 4.05 for one horn); fixed only in the new experimental ids.

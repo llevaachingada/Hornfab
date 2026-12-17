@@ -239,7 +239,12 @@ def _row_for(root: Path, case_dir: Path, source_root: str) -> dict:
         row["attention_reason"] = "case.json is not an object"
         return row
     row["horn_design"] = record.get("design_hash")
-    row["label"] = record.get("title") or row["label"]
+    # Search runs name the folder, not the record: show "wrap051 · speaker_v1 <hash>" so the name is searchable.
+    title = record.get("title")
+    if title and str(title).startswith("speaker_v1"):
+        row["label"] = f"{row['label'].removeprefix('sloop_')} · {title}"
+    else:
+        row["label"] = title or row["label"]
     row["box"] = record.get("box")
     row["model"] = record.get("model") or ("half" if record.get("half") else "full")
     row["grid_id"] = record.get("grid_id")

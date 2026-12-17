@@ -38,6 +38,12 @@ def propose(E, n):
     for k, (lo, hi) in B.items(): x[k] = float(np.clip((a if random.random() < .65 else b)["x"].get(k, 0.)+(random.gauss(0, random.choice((.08, .2)))*(hi-lo) if random.random() < .4 else 0), lo, hi))
     return dict(arm="X", woofer=w, x=x, how=f"from {a['id']} and {b['id']}")
 def read(): return [json.loads(l) for l in open(LOG)] if LOG.exists() else []
+def save_settings(e):
+    """the solved crossovers beside the case, so the GUI directivity panel uses them"""
+    o = []
+    for k, b in e["best"].items(): a, d, _ = b["slopes"].split("/"); o.append(dict(name=f"{b['fx']:.0f} Hz", ref_hz=float(k), crossing_hz=b["fx"], horn_hz=b["fh"], woofer_hz=b["fw"], horn_slope=a, woofer_slope=d, delay_ms=b["delay"], horn_gain_db=b["gain"], polarity=b["pol"], loss=b["L_mean"]))
+    for t in (f"sloop_{e['id']}", f"sloop_{e['id']}_full8k"):
+        if (SL.CASES/t).is_dir(): (SL.CASES/t/"crossovers.json").write_text(json.dumps(dict(schema="hornlab-solved-crossovers-v1", source="wrap_speakers.py "+e["id"], settings=o), indent=1))
 def status():
     E = read(); ok = sorted([e for e in E if e.get("J")], key=lambda e: e["J"]); T = [f"# Horn-plus-woofer speakers\n\n{time.strftime('%d %b %H:%M')}. Scored {len(ok)}, failed {sum('fail' in e for e in E)}, cap {CAP}. Lower is better.\n\n| id | woofer | J | loss 833 | 882 | 980 Hz | horn W x H x D | spacing / forward | H (rms) | V (rms) | change |\n|---|---|---|---|---|---|---|---|---|---|---|\n"]
     for e in ok: q = e["pattern"]; T.append(f"| {e['id']} | {e['woofer']} | **{e['J']:.2f}** | {e['L833']:.2f} | {e['L882']:.2f} | {e['L980']:.2f} | {e['w']:.0f} x {e['h']:.0f} x {e['depth']:.0f} | {e['x']['S']:.0f} / {e['projection']:.0f} | {q['H_mean']:.0f} ({q['H_rms']:.1f}) | {q['V_mean']:.0f} ({q['V_rms']:.1f}) | {e.get('how', '')} |\n")
@@ -46,8 +52,9 @@ def wide(E, k):
     """the best k as one model to 8 kHz (full_band.py), one per woofer first"""
     ok = sorted([e for e in E if e.get("J")], key=lambda e: e["J"]); T = ok[:k]
     for e in T:
-        if (SL.CASES/f"sloop_{e['id']}_wide").exists(): continue
+        if (SL.CASES/f"sloop_{e['id']}_full8k").exists(): continue
         with open(W/"spec"/(e["id"]+".wide.log"), "w", encoding="utf8") as lg: r = subprocess.run([SL.PY, "-B", str(Path(__file__).with_name("full_band.py")), e["id"]], stdout=lg, stderr=subprocess.STDOUT, timeout=5400, cwd=str(SL.ROOT)).returncode
+        save_settings(e)
         print("to 8 kHz", e["id"], "exit", r, flush=True)
 def main(N):
     (W/"spec").mkdir(parents=True, exist_ok=True); random.seed(1217); E = read(); n = len(E); q = seeds()[n:]; pend = {}
@@ -55,7 +62,7 @@ def main(N):
         for k in list(pend):
             e, fs = pend[k]
             if all(f.done() for f in fs):
-                try: e.update(SL.total(e, [f.result() for f in fs]))
+                try: e.update(SL.total(e, [f.result() for f in fs])); save_settings(e)
                 except Exception as x: e["fail"] = "score: "+repr(x)[:200]
                 open(LOG, "a").write(json.dumps(e, default=float)+"\n"); del pend[k]; status()
     with ProcessPoolExecutor(7) as ex:

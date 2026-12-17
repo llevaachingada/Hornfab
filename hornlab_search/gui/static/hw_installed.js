@@ -24,6 +24,7 @@ import { tip } from "./glossary.js";
 import { chart } from "./charts.js";
 import { mountInstalled3D, sectionSvg } from "./hw_installed_visuals.js";
 import { mountComponentPreview } from "./hw_installed_preview.js";
+import { directivityHtml, mountDirectivity } from "./hw_installed_directivity.js";
 
 const MISSING = "—";
 const ROUTE = "#/hw/installed";
@@ -285,6 +286,7 @@ export async function viewInstalled(root, query = "") {
         else renderRail();
       }
       renderCharts(); renderVerdict();
+      directivity?.slotChanged(name);
       return res;
     } catch (e) {
       if (e?.name === "AbortError" || gen !== slot.generation) return null;
@@ -295,6 +297,7 @@ export async function viewInstalled(root, query = "") {
     }
   }
 
+  let directivity = null;  // directivity maps and 3D balloon (hw_installed_directivity.js)
   let previewTimer = null;
   let previewCtl = null;   // additive "Component preview (CPU)" panel (hw_installed_preview.js)
   function schedulePreview(name) {
@@ -724,7 +727,7 @@ export async function viewInstalled(root, query = "") {
       if (!append && st === "all") {
         const seen = new Set();
         displayRows = displayRows.filter(row => {
-          const key = [row.horn_design, row.box,
+          const key = [row.horn_design, row.box, row.grid_id,
             row.spacing_mm != null ? Math.round(row.spacing_mm) : "?",
             row.projection_mm != null ? Math.round(row.projection_mm) : "?"].join("|");
           groupCounts.set(key, (groupCounts.get(key) || 0) + 1);
@@ -733,7 +736,7 @@ export async function viewInstalled(root, query = "") {
           return true;
         });
         for (const row of displayRows) {
-          const key = [row.horn_design, row.box,
+          const key = [row.horn_design, row.box, row.grid_id,
             row.spacing_mm != null ? Math.round(row.spacing_mm) : "?",
             row.projection_mm != null ? Math.round(row.projection_mm) : "?"].join("|");
           row._groupCount = groupCounts.get(key) || 1;
@@ -742,7 +745,7 @@ export async function viewInstalled(root, query = "") {
       const rowsHtml = displayRows.map(row => `
         <div class="hwi-librow">
           <div>
-            <b>${esc(row.horn_family || "Speaker")} ${esc(row.horn_design || "")}</b>
+            <b>${esc(/^wrap|\u00b7/.test(row.label || "") ? row.label.replace("speaker_v1 ", "") : `${row.horn_family || "Speaker"} ${row.horn_design || ""}`)}</b>
             ${statePill(row)}
             ${row._groupCount > 1 ? `<span class="hint">(+${row._groupCount - 1} more observation${row._groupCount > 2 ? "s" : ""})</span>` : ""}
             <div class="hint">${row.spacing_mm != null ? `${num(row.spacing_mm, 0)} mm spacing${row.projection_mm != null ? ` · +${num(row.projection_mm, 0)} mm ahead` : ""} · ` : ""}${esc(row.box || "")}${row.cabinet_mm ? ` (${row.cabinet_mm.map(v => num(v, 0)).join("×")} mm)` : ""} · ${esc(row.driver_label || "")} · ${row.n_frequencies ? `${esc(row.n_frequencies)} freq` : ""} · ${fmtDate(row.date)}${row.score_present ? " · scored" : ""}</div>
@@ -1067,6 +1070,7 @@ export async function viewInstalled(root, query = "") {
       <svg id="hwi-chart-second" role="img" aria-label="Branch detail chart"></svg>
       <div class="hwi-verdict" id="hwi-verdict" role="status"></div>
     </section>
+    ${directivityHtml()}
     <section class="hwi-card" style="margin-top:16px" aria-label="Saved comparisons">
       <h3>Saved comparisons</h3>
       <div id="hwi-saved"><p class="hint" role="status">Loading…</p></div>
@@ -1516,6 +1520,8 @@ export async function viewInstalled(root, query = "") {
   // Additive "Component preview (CPU)" panel. Mounting is inert: it paints the mode strip and
   // the truth line only. Inventory/preview/fit/save requests exist only after an explicit user
   // action, and it never sees a job, build or solve handle. Slot A's verified result is untouched.
+  const dirHost = $("#hwi-directivity");
+  if (dirHost) directivity = mountDirectivity(dirHost, { getSlot: n => slots[n], post: apiPost });
   previewCtl = mountComponentPreview($("#hwi-preview-host"), {
     getSlotName: () => state.activeSlot,
     getRef: () => slots[state.activeSlot].ref,
@@ -1568,6 +1574,7 @@ export async function viewInstalled(root, query = "") {
   return () => {
     state.disposed = true;
     previewCtl?.dispose?.();
+    directivity?.dispose?.();
     clearTimeout(previewTimer);
     for (const t of buildState.timers) clearInterval(t);
     buildState.timers.clear();

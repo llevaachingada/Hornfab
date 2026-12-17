@@ -17,6 +17,8 @@ Existing HF extension/profile/report paths are unchanged. Recovered historical e
 
 ## Throat-loading scoring transition (2026-12-16; planned)
 
+Solved-speaker directivity: `hornlab_search/gui/data_installed_directivity.py` (POST `/api/hw/installed-directivity`), `gui/static/hw_installed_directivity.js`, `tests/system/test_gui_installed_directivity.py`.
+
 Shape check for any horn: `tools/horn_sections.py` (front-to-back slices, front edge, trench warning; `tests/test_horn_sections.py`).
 
 Complete speakers with a woofer-wrapping horn: [wrap_speakers.py](evidence/reference_speaker_2026-12-14/scripts/wrap_speakers.py), [full_band.py](evidence/reference_speaker_2026-12-14/scripts/full_band.py) (one model, 200 Hz-8 kHz); section check [queue_sections.py](evidence/reference_speaker_2026-12-14/scripts/queue_sections.py).

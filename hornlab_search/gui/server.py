@@ -1126,6 +1126,10 @@ class App:
                 # CPU-only DSP replay on a verified stored field; identity-bound, no solver/job.
                 from . import data_installed_replay as REP
                 return REP.installed_replay(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-directivity"]:
+                # Stored field + crossover -> H/V maps and the full sphere. CPU only, read-only.
+                from . import data_installed_directivity as DIRV
+                return DIRV.installed_directivity(self.root, body or {}, runs_root=self.runs)
             if parts == ["hw", "installed-fit"]:
                 # Bounded CPU fit search; returns a candidate for explicit Apply, never applies.
                 from . import data_installed_replay as REP

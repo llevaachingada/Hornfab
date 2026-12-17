@@ -24,12 +24,11 @@ def refine(P, T, G, z0, size):
 def run(i):
     from hornlab_search.system import speaker_solve as ss, installed_session as SS; from hornlab_search.config import load_config; from tools.analysis import oneinch_installed_pair as pair; from tools.shape_check import DesignSpace
     e = json.loads((SL.ROOT/"runs/wrap_speakers_2026-12-17/spec"/(i+".done.json")).read_text()); d = SL.ROOT/"runs"/("sloop_"+i); b = SL.BX[e["woofer"]]; old = ss.installed_grid_frequencies; cab = ss.cabinet_mesh
-    def cabinet(box, *a, **k):
-        src = Path(cab(box, *a, **k)); f = SL.ROOT/"runs/wrap_speakers_2026-12-17"/f"box_{box}_8k.msh"
-        if not f.exists(): P, T, G = ss.read_mesh(src); ss.write_mesh(f, *refine(P, T, G, -.08, .008))
-        return f
-    ss.installed_grid_frequencies = lambda name="search": GRID.copy() if name == "wide" else old(name); ss.INSTALLED_GRID_NAMES = ss.INSTALLED_GRID_NAMES+("wide",); ss.cabinet_mesh = cabinet
+    lib = SL.ROOT/"system_runs/two_way_library_8k"; f = lib/"cabinets"/b["box"]/"exterior.msh"                       # its own library, so the case record names the box that was really solved
+    if not f.exists(): f.parent.mkdir(parents=True, exist_ok=True); P, T, G = ss.read_mesh(Path(cab(b["box"]))); ss.write_mesh(f, *refine(P, T, G, -.08, .008))
+    ss.LIBRARY = lib
+    ss.installed_grid_frequencies = lambda name="search": GRID.copy() if name == "wide" else old(name); ss.INSTALLED_GRID_NAMES = ss.INSTALLED_GRID_NAMES+("wide",)
     cfg = load_config(d/"config.yaml"); des = DesignSpace.from_config(cfg).seed; h = des.hash(); t = d/"wide"; t.mkdir(exist_ok=True); mesh = ss._horn_full_from_design(des, cfg, t, 5.5, TOP); ax = pair._mesh_axis(mesh)
-    sel = SS.select_assembly((d, h), box=b["box"], model="half", pose_request=dict(dx_mm=0., dy_mm=b["y"]+e["x"]["S"], dz_mm=e["projection"]-ax["local_max_z_mm"], layout="freestanding"), horn_mesh=mesh); out = SL.CASES/f"sloop_{i}_wide"; build = len(sys.argv) > 2 and sys.argv[2] == "build"
+    sel = SS.select_assembly((d, h), box=b["box"], model="half", pose_request=dict(dx_mm=0., dy_mm=b["y"]+e["x"]["S"], dz_mm=e["projection"]-ax["local_max_z_mm"], layout="freestanding"), horn_mesh=mesh); out = SL.CASES/f"sloop_{i}_full8k"; build = len(sys.argv) > 2 and sys.argv[2] == "build"
     r = SS.run_installed_session(sel, out_dir=out if not build else t/"check", source=(d, h), mode="build" if build else "auto", grid="wide", horn_epw=5.5, f_max_hz=TOP, authorized_by="owner-chat-2026-12-16T2347"); c = json.loads((Path(r["case_dir"])/"case.json").read_text()); print(i, r.get("status"), r["case_dir"], "points", c["mesh"]["points"], "triangles", c["mesh"]["triangles"], c["mesh"]["edge_mm"], "seconds", r.get("seconds"))
 if __name__ == "__main__": run(sys.argv[1])

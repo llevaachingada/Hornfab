@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-17 07:50 ET - Solved speakers show directivity in the GUI; full-range solves restarted
+
+- Installed page: new directivity panel (H and V maps, -6 dB width, 3D balloon) for horn, woofer or the sum, using the crossover solved for that speaker (`crossovers.json` beside the case) or the page filters. Speakers are listed and searchable by name. Restart the GUI to get it.
+- 60 complete speakers scored overnight; best `wrap051` 2.03, narrower `wrap054` 2.06. [Results](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).
+- The 200 Hz-8 kHz solves had not run; 13 started at 07:30. The refined box has its own library (`system_runs/two_way_library_8k`) so the records verify.
+
 ## 2026-12-17 07:30 ET (Lane A 6 h check-in) - pair21 done; Lane A still idle, fifth missing-artifact cycle
 
 - **External `pair21_20261216` completed 30/30, QUEUE DONE 04:07:56** (`wrap_speakers_60b` exit 0
