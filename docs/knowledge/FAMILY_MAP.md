@@ -98,6 +98,7 @@ Source of truth: `hornlab_search/design/generators/family_registry.py`. Almost a
 
 | Type | Card | Evidence |
 |---|---|---|
+| `nest_hf_21d_v1`, `nest_wide_21d_v1` | [sculpted R-OSSE](typologies/sculpted_rosse_crowe.md) | the next row plus `g_r_delay_v`, top/bottom expansion alone: [hf_family_d.py](../evidence/reference_speaker_2026-12-14/scripts/hf_family_d.py), [wide_family_d.py](../evidence/reference_speaker_2026-12-14/scripts/wide_family_d.py), local registration only |
 | `nest_hf_21c_v1`, `nest_wide_21c_v1` | [sculpted R-OSSE](typologies/sculpted_rosse_crowe.md) | the next row, but a 3 mm wall that still folds is kept and logged; wide `q` from 1.0: [hf_family_c.py](../evidence/reference_speaker_2026-12-14/scripts/hf_family_c.py), [wide_family_c.py](../evidence/reference_speaker_2026-12-14/scripts/wide_family_c.py), local registration only |
 | `nest_hf_21b_v1`, `nest_wide_21b_v1` | [sculpted R-OSSE](typologies/sculpted_rosse_crowe.md) | the two below with a wall that cannot fold and wider `q` and corner limits: [hf_family_b.py](../evidence/reference_speaker_2026-12-14/scripts/hf_family_b.py), [wide_family_b.py](../evidence/reference_speaker_2026-12-14/scripts/wide_family_b.py), local registration only |
 | `nest_hf_21_v1` | [sculpted R-OSSE](typologies/sculpted_rosse_crowe.md) | P3 body, 12 knobs, top-octave hold: [hf_family.py](../evidence/reference_speaker_2026-12-14/scripts/hf_family.py), local registration only |

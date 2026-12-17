@@ -18,6 +18,12 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-16 23:40 Top/bottom expansion delayed on its own (`delay21_*`, `load21d_*`) - QUEUED
+- Why: [archive study](../evidence/throat_archive_learning_2026-12-16/README.md). P3 reaches 1.5 x radius in 23-28 mm at the top, the archive's best in about 42 (1-inch scale).
+- Change: top/bottom wall points move forward -6, +6 or +12 mm at a quarter of the depth, fading to 0 at the driver and near the mouth. Sides, mouth, lip, depth fixed. Never narrower than the driver.
+- Watch: at +12 the P3 top wall goes from 7 degrees at 20 mm to 55 at 60 mm. That is close to the S-bend the owner rejected; prefer 6 or less unless the gain is large.
+- Result: pending. `load21d.py read`.
+
 ### 2026-12-16 23:10 Loading-aware searches (`load21_*`, `pick21c_*`, `load21c_*`) - SOLVING
 - Acoustics lead. Parents: P3-type `#109` (`e250b1ba0352`) and wide P1-type `#181` (`f8b79d95c55b`). Same knobs and limits as `hf21`/`wide21`; new score with the throat mismatch, [details](../evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md).
 - Result: wide `#9` (`8968bf98262a`) R at 830 Hz .36 against .22, H 72 wobble 2.7, 66 at 12.7 kHz, V 46, score 6.58. P3: nothing beats `#109` (6.16: H 78 wobble 3.3, 78 at 12.7 kHz, V 64, R .12).

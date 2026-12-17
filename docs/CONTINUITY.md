@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-16 23:40 ET - Top/bottom throat expansion gets its own knob
+
+- Owner archive study published: slower top/bottom expansion loads and widens H at 8 kHz on 36 mm horns. On 1-inch horns to 12.7 kHz the width effect is small on the P1 body (+0.4 to +1.4 degrees) and untestable on the P3 and wide bodies, which had no separate control. [Study and check](evidence/throat_archive_learning_2026-12-16/README.md).
+- New `g_r_delay_v` (families `nest_hf_21d_v1`, `nest_wide_21d_v1`): moves the top/bottom expansion -6 to +14 mm; sides, mouth, lip and depth fixed. Queued: six direct comparisons, then `load21d_wide_50` (replaces `load21c_wide_50`) and `load21d_p3_60`.
+- `load21c_p3_60` at 81 of 250: best 5.73 against 6.16 at the start (R at 830 Hz .19 from .12, H 75 and 76 at 12.7 kHz, V 57). No refusals since the wall rule changed.
+
 ## 2026-12-16 23:10 ET - Loading-aware search score (experiment)
 
 - New ids `home_nest_load_12699_w10_v60_v1` / `_v50_v1`: the resistance deficit and resonance guard are replaced by 8 x the log-frequency mean of |(z-1)/(z+1)|^2, 650-5600 Hz, with a smooth 700-1500 Hz emphasis. No gate; old ids unchanged; not adopted as a default. [Formula, weight, results, limits](evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md).

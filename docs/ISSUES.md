@@ -13,6 +13,7 @@
 - OPEN: H narrows from 8 to 12.7 kHz on P1-based horns; `hf21` searches queued from the P3 body.
 - OPEN: speaker loss shifts 0.13-0.32 with a 20-point horn response; score finalists with the 30-point one.
 - OPEN (older, fails at HEAD too): `tests/test_gui_overview_findings.py::test_later_run_in_same_line_resolves_budget`.
+- OPEN: does slowing only the top/bottom throat widen H and load at 12.7 kHz on 1-inch horns? Six `delay21_*` solves queued.
 - OPEN: throat loading is weak on every nested horn (R at 830 Hz .12-.38). `load21c_*` searches use the new mismatch score; no driver model yet, no matched weight-0 control.
 - OPEN: the old Home score rewards missing impedance (3.03 against 4.05 for one horn); fixed only in the new experimental ids.
 - DONE: owner mesh policy adopted: rear factor 3 and a 5, 4 or 3 mm wall that does not fold (8 mm folded behind rolled lips; fixed 21:20).
