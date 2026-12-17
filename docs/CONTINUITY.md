@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-16 19:30 ET (Lane A 6 h check-in) - Lane A still idle; pair21 nest holds the GPU
+
+- **Lane A: 0 GPU-h.** B's `g_k` widening and the `spk12l` decision are still absent; no bound was
+  invented and the 24 h section 7.1 test is not met by Lane A.
+- **External:** `pair21_20261216` is running `wide21_lean_waist` (budget 250, 133 rows, pid 39900,
+  since 18:35) after `p3_saddle21` (45 evals, watchdog) and `pair21 lean_open` (50 evals). Another
+  lane's nest/search; Lane A does not duplicate it.
+- **State:** GPU 1272 MiB, 0 % at read, Julia 38352, disk 60.7 GB. No Home segment, so A.9 is
+  unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- **Next:** B's g_k/spk12l artifacts; Lane A appends the spk12h child when they exist; verify-tier
+  solves for `933f443cba78`/`v4_wrap220` at the next free boundary.
+
 ## 2026-12-16 19:05 ET - Owner mesh policy adopted; HF-narrowing searches queued
 
 - New freestanding campaigns use an 8 mm outer wall (6, then existing, if it folds) and `rear_res_factor` 3; 16 kHz routine top. `hornlab_search/mesh/policy.py`, admission and preflight warnings, templates, skills, AGENTS.md. Absent-key defaults and stored identities unchanged; applied to every unstarted job.
