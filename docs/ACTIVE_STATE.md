@@ -1,5 +1,20 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-16 (closeout) - Component assembly preview: matched cabinet solve + positive workflow
+
+Matching-source 10in_28L cabinet-only reference solved once through the existing GPU lock/backend
+(79.59 s, 5,349 DOFs, 51 freqs, tags `[3,4]`; raw `system_runs/cabinet_reference_10in_28L/`),
+converted to registered artifact `system_runs/component_artifacts/cabinet_10in_28L_reference.json`
+(component `a078c1e00c6a4c03`, identity `46a680c390e7d946`). Exact cabinet identity, frequency/
+spatial gates, shared draft preview service, GUI draft/placement/save/reopen/fit/compare/review
+workflow and CLI `assembly-preview`/`assembly-fit` are implemented; positive tests pass.
+Matched validation shows material missing-installation error (cabinet cone H/V relative RMS
+0.11 / 0.54 / 0.60; total 900 LR8 H/V relative RMS 0.08 / 0.31 / 0.29; on-axis band max error
+1.25 / 3.34 / 1.09 dB),
+so approximate preview remains excluded from optimizer ranking and no installed pass badge is
+claimed. Phase note clarified; root AGPLv3 `LICENSE` added. Evidence:
+`docs/evidence/component_assembly_2026-12-16/README.md`. No campaign/queue/objective change.
+
 ## 2026-12-16 18:10 ET - Collaborator development branch published
 
 Snapshot 02bfac15 is remotely verified; read [current handoff and artifact locations](handoffs/GIT_CONSOLIDATION_2026-12-16.md). Main remains gated by CI and native validation; no scoring/queue change. Other agents may have newer local WIP.

@@ -1276,9 +1276,15 @@ def test_real_case_mesh_lineage_is_disclosed_not_claimed_exact() -> None:
     assert lineage["case_horn_mesh_sha256"]
     assert lineage["same_mesh_identity"] is False
     assert lineage["disclosed_difference"]
-    # The case has no cabinet field, so this is the refusal path, but the binding is reported.
-    assert preview["ok"] is False
-    assert preview["refusal"]["code"] == ca.REFUSED_NO_INDEPENDENT_COMPLEX_CABINET_FIELD
+    # A matching registered cabinet artifact makes this a positive preview on this checkout;
+    # without one it is the typed refusal path.  The mesh-lineage disclosure is required either way.
+    assert preview.get("ok") in (True, False)
+    if preview.get("ok") is True:
+        assert (preview.get("frequency") or {}).get("native_support_qualified") is False
+        assert preview.get("metrics") is None
+        assert (preview.get("gate") or {}).get("verdict") == "NOT_APPLICABLE"
+    else:
+        assert preview["refusal"]["code"] == ca.REFUSED_NO_INDEPENDENT_COMPLEX_CABINET_FIELD
 
 
 def test_preview_for_case_refuses_a_fields_hash_mismatch(tmp_path: Path) -> None:

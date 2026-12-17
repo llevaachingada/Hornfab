@@ -1,6 +1,14 @@
 # HornFab: reusable acoustic components and live system assembly
 ## Senior thinking-agent implementation amendment | 2026-12-16
 
+> **Status (2026-12-16 closeout):** implemented and superseded in detail by the closeout evidence
+> [`docs/evidence/component_assembly_2026-12-16/README.md`](../evidence/component_assembly_2026-12-16/README.md)
+> (acceptance amendments: [`COMPONENT_ASSEMBLY_SENIOR_ACCEPTANCE_AND_CLOSEOUT_2026-12-16.md`](COMPONENT_ASSEMBLY_SENIOR_ACCEPTANCE_AND_CLOSEOUT_2026-12-16.md)).
+> One owner-authorized matching-source 10in_28L cabinet-only reference solve was completed through
+> the existing GPU lock/backend; the CPU preview/GUI/CLI workflow is positive and tested, but
+> matched validation shows material installation error, so it remains research/diagnostic and
+> excluded from optimizer ranking. No second GUI/solver/scheduler/objective was created.
+
 **Decision:** integrate a CPU-first, phase-coherent component assembly preview into the existing Horn + woofer / Installed workflow. Borrow Boundary Lab's reusable package, interpolation, validation and fixed-source infrastructure wherever it fits; retain HornFab's authoritative installed solver and geometry ownership. Do not create a second crossover engine, a second desktop application, a new scheduler or another universal objective. This is a bounded amendment to Rev 6 and the December 15 Installed GUI handoff, not a replacement master plan.
 
 ## 0. Assignment to the senior reasoning agent

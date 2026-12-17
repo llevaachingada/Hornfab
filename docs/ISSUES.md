@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-16 (component assembly closeout)
+
+Component assembly preview foundation implemented and verified on CPU; one owner-authorized matching-source 10in_28L cabinet-only solve completed through the existing GPU lock (79.59 s, 5,349 DOFs, 51 freqs, artifact `a078c1e00c6a4c03`). Matched validation shows material installation error (cabinet cone H/V relative RMS 0.11 / 0.54 / 0.60; 900 Hz LR8 total preview H/V relative RMS 0.08 / 0.31 / 0.29; horn native overlap only 400 Hz, quarter vs full mesh), so approximate preview remains research/diagnostic and excluded from production optimizer ranking; installed BEM remains the verified reference. Open: isolated-server browser pixel/keyboard walkthrough; further preview caching for GUI latency targets. Evidence: [component assembly closeout](evidence/component_assembly_2026-12-16/README.md).
+
 ## 2026-12-16 18:10 ET - Publication reconciliation
 
 GitHub issue list empty at preflight; PR #90 remains release blocked. HF research recovered; archive verified. Current docs CI failed on optional speaker_placement contract; corrected test explicitly asserts historical absent default, targeted config and placement checks passed locally. Remote CI rerun pending. Full/native validation and old CI branch reconciliation remain open. [Register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).

@@ -1,5 +1,14 @@
 # HornFab | Installed system readiness and geometry decisions
 
+> **2026-12-16 closeout status:** component-assembly preview and one matching-source 10in_28L
+> cabinet-only reference solve are recorded in
+> [`docs/evidence/component_assembly_2026-12-16/README.md`](../evidence/component_assembly_2026-12-16/README.md).
+> Matched validation shows material installation error (cabinet cone H/V relative RMS 0.11 / 0.54 /
+> 0.60 for control/p80/p120; total 900 LR8 H/V RMS 0.08 / 0.31 / 0.29; native horn/installed
+> overlap only 400 Hz). The preview is research/diagnostic only, excluded from optimizer ranking;
+> the installed reference remains the only verified result. No scoring, campaign or objective
+> change; see the superseding upstream/licensing note in that evidence folder.
+
 14 December 2026 · Senior decision record and proposed execution amendment · CPU review, no launch or scoring change
 
 **Start with the installed reference.** The existing search can find interesting combinations under a prescribed drive. It cannot yet specify a physical delay, choose a production driver or demonstrate that reshaping the underside improves a built speaker. Spend the next incremental effort on phase, support and pose fidelity. Continue approved existing campaigns and prepare geometry in parallel. A successful outcome may be a better pose and crossover with the original horn.

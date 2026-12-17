@@ -154,7 +154,8 @@ def _cmd_component_inventory(args: argparse.Namespace) -> int:
 
     result = CA.inventory_components(
         root=args.root, design_hash=args.design, case_dir=args.case_dir,
-        runs_root=args.runs_root, include_prototypes=bool(args.prototypes))
+        box=getattr(args, "box", None), runs_root=args.runs_root,
+        include_prototypes=bool(args.prototypes))
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     if bool(getattr(args, "strict", False)) and not result.get("ok"):
         return 1
@@ -448,6 +449,7 @@ def main(argv: list[str] | None = None) -> int:
         help="component eligibility metadata (horn/cabinet artifacts; no solve or NPZ load)")
     p_ci.add_argument("--design", default=None, help="horn design hash")
     p_ci.add_argument("--case-dir", default=None, help="stored installed case directory")
+    p_ci.add_argument("--box", default=None, help="cabinet box identity (when no case_dir)")
     p_ci.add_argument("--root", default=".", help="approved repository root")
     p_ci.add_argument("--runs-root", default=None, help="saved-response root override")
     p_ci.add_argument("--prototypes", action="store_true",

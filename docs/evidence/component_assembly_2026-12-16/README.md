@@ -1,9 +1,11 @@
 # Reusable acoustic components — senior reconciliation and CPU evidence (2026-12-16)
 
-**Status:** CPU-only implementation and paired diagnostic evidence. No new BEM solve, GPU job,
-engine upgrade, installation or production scoring change. The installed reference remains the
-only verified loudspeaker result; component preview carries `SCREEN_COMPLEX_APPROX`, no installed
-pass badge.
+**Status:** originally CPU-only research implementation and paired diagnostic evidence; **updated
+by the closeout section below** after the owner-authorized matching-source 10in_28L cabinet-only
+solve (one bounded GPU job). No engine upgrade, installation, production scoring/objective change,
+or optimizer ranking authorization. The installed reference remains the only verified loudspeaker
+result; component preview carries `SCREEN_COMPLEX_APPROX`, no installed pass badge. See also the
+[superseding note](SUPERSEDING_NOTE_2026-12-16.md) for corrected upstream claims and licensing.
 
 **Canonical checkout:** `C:/Users/hunte/Hrns/hornlab-search` at `8314dca1` (`task/rev55-sci-2026-12-11`)
 with other lanes' uncommitted docs/explorer work preserved. Active GPU lane left untouched
@@ -196,3 +198,83 @@ Browser visual/responsive acceptance and a real new cabinet-only solve remain op
 `runs/gui_installed` currently has reviews only (no dispatches). The GUI initial GET now renders
 the typed cabinet refusal in the real `ok:false` + `cabinet.refusal` shape (backend also mirrors a
 top-level `refusal` as defense in depth), and keeps horn availability + piston fallback visible.
+
+## 7. Closeout update (2026-12-16, senior acceptance P0-A..E)
+
+**P0-A exact identity.** Cabinet inventory now requires exact box, exact `box_parameters`,
+cabinet mesh sha/canonical recipe equivalence, source role/channel tags, source motion,
+prescribed-unit-axial-acceleration termination, and a verified field byte hash; a missing case
+driver is never a wildcard (`WRONG_DRIVER` repro refused with `REFUSED_CABINET_IDENTITY`),
+ambiguous/truncated/mutated candidates refuse, and exact `artifact_ref` lookup is available.
+Manifest-only availability is not eligibility until the field bytes verify.
+
+**P0-B matching-source cabinet solve.** CPU preflight (`tools/system/cabinet_reference.py`) proved
+the exact 10in_28L cabinet mesh (`sha256 195bd73e...`), closed/positive orientation, tag-3/4 areas
+matching the installed case, source tags `[3,4]` (wall tag 2 never driven), source motion axial,
+frame origin `[0, 0.4159185199198483, 0]`, distance 10 m and the g51 51-freq/73-angle/2048-balloon
+grid. One bounded GPU solve through the existing lock/backend (`HORNLAB_GPU_LOCK=refuse`):
+**79.59 s**, **5,349 DOFs**, 51 frequencies, channels `[3,4]`, fields sha256
+`b3f702f0e4a91b1bf91d4e8caccc0df5268f21ead1399b7e195124c189727f1e`, authorization
+`owner:2026-12-16 component-assembly closeout (matching-source 10in_28L cabinet reference)`.
+Raw case: `system_runs/cabinet_reference_10in_28L/`.
+Converted once via `component_from_cabinet_fields` (cone tag 3 as woofer trace, port tag 4 kept
+in provenance only, acceleration-to-velocity conjugation once) to registered artifact
+`system_runs/component_artifacts/cabinet_10in_28L_reference.json`:
+component_id `a078c1e00c6a4c03`, identity `46a680c390e7d946`, field sha256
+`548f20af913a703d8941b0ef524d8a8dbb914d3365b1fadb294280c791fa321d`, origin
+`assembly_frame_origin` = case frame origin, prototype/research only (not a calibration or
+production box artifact). No campaign or active queue changed.
+
+**P0-C frequency/spatial gates.** Native intersection is preserved; interpolation is bounded by
+a declared max bracket gap (0.5 oct) with per-role native masks/brackets; any interpolation sets
+`native_support_qualified=false`, makes metrics/gate/tolerance unavailable (curves remain labelled
+approximate), and refuses `detail='check'`/fit (`REFUSED_NATIVE_SUPPORT`). Per-direction radii are
+used in interpolation/propagation; `REFUSED_NEAR_FIELD` guards the finite-distance radial model.
+Cuts-only fields never synthesize DI/sound-power/balloon claims.
+
+**Matched validation (existing installed cases, identical source/native grids/frame).** Tool:
+`tools/system/component_cabinet_validation.py --plot
+docs/evidence/component_assembly_2026-12-16/matched_cabinet_comparison.png`; JSON:
+`matched_cabinet_validation.json`. Installed channels and cabinet channel are converted once to
+the same canonical exp(+jwt) velocity basis; X04 control nominal / p80 / p120 share the exact
+cabinet observation frame and 51-frequency grid. Only one native frequency (400 Hz) is common
+with the standalone horn response (quarter-mesh quadrants='1' vs installed full '1234'), so no
+native total-metric/ranking claim is made.
+
+| Case (500-2500 Hz unless noted) | cabinet-only cone vs installed cone: H/V front rel RMS | sphere rel RMS | 900 Hz on-axis level / phase diff | total preview vs installed 900 LR8: H/V rel RMS | sphere rel RMS | on-axis band max err |
+|---|---:|---:|---:|---:|---:|---:|
+| control nominal | 0.110 | 0.129 | -0.30 dB / -3.2 deg | 0.083 | 0.118 | 1.25 dB |
+| spacing220 p80 | 0.540 | 0.536 | -5.20 dB / -14.9 deg | 0.308 | 0.369 | 3.34 dB |
+| spacing220 p120 | 0.597 | 0.573 | -5.84 dB / +6.9 deg | 0.290 | 0.364 | 1.09 dB |
+
+Other DSP points (900 LR4, 1000 LR4 polarity -1) show larger total errors (H/V rel RMS ~1.5-2.0).
+This confirms the missing horn/cabinet installation scattering is material and pose-dependent;
+independent component superposition is **not** an acoustically qualified result and remains
+outside production optimizer ranking. Same-horn poses are not independent families; no rank
+correlation/top-k/generalization claim. Comparison plot: `matched_cabinet_comparison.png`.
+
+**P0-D/P0-E workflow.** Existing Installed workspace panel now uses the shared core draft-preview
+service (GUI decodes only opaque refs; CLI/API use the same Python service), edits placement via
+the existing New combination builder, shows resolved pose/clearance/support/identity, approximate
+curves with gap-safe charts, native/interpolation/frequency-support labels, save/reopen separate
+approximate previews, bounded approximate fit (refused when native support unqualified),
+compare-with-pinned-A labels, and a review bridge into the existing installed plan (never an auto
+job). API/CLI positive tests cover real ref and draft preview, placement change, stale expected
+identity, save/reopen/stale, deliberate installed-plan review (no job), fit refusal, and strict
+CLI exit semantics. No solver/job/GPU path is reachable from preview endpoints.
+
+**Measured performance (owner machine, CPU, current code; no claim of target met).** Cold
+HTTP preview request ~5.0 s wall including App startup (core timing 1.51 s); warm repeated DSP
+requests ~1.1-1.7 s; pose change ~1.4 s; fit refusal ~1.16 s; result payload ~28 KB. These exceed
+the earlier 150 ms/300 ms/1 s aspirational GUI targets; further selection/inventory/field caching
+is a follow-up optimization, not hidden by lowering any gate.
+
+**Phase and license closeout.** Installed producer convention verified exp(-iwt) (9-10 deg vs
+121-137 deg sign test) and the conditional note in `installed_session.py` clarified; root
+`LICENSE` now carries unmodified official AGPLv3 text (SHA-256
+`0D96A4FF68AD6D4B6F1F30F713B18D5184912BA8DD389F86AA7710DB079ABCB0`), preserving GPLv3 upstream
+notices/source obligations noted in the superseding note. Positive workflow tests:
+`tests/system/test_gui_installed_preview.py` (9 tests) +
+`tests/system/test_gui_installed_preview_lifecycle.py` + core suite (75 tests) all pass; Node
+lifecycle 146 checks pass. Browser pixel/keyboard walkthrough on an isolated server remains open
+(no live service restart).

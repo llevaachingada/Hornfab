@@ -1487,6 +1487,7 @@ def write_component_artifact(directory: Any, *, component: Mapping[str, Any],
     np.savez(npz_path, **payload)
     manifest = {
         "schema": ARTIFACT_SCHEMA,
+        "component_id": art.get("component_id") or component.get("component_id"),
         "role": str(art["role"]),
         "box": art.get("box"),
         "driver_id": art.get("driver_id"),
@@ -2275,9 +2276,14 @@ def _identity_differences(required: Mapping[str, Any],
                     "be PASS/closed/outward)")
     required_tags = set(required.get("source_tags") or [])
     declared_tags = set(declared.get("source_tags") or [])
-    if required_tags and not required_tags <= declared_tags:
-        problems.append(f"source_tags {sorted(declared_tags)} lack the installed case drive tags "
-                        f"{sorted(required_tags)}")
+    # A cabinet-only component cannot carry the horn throat source (tag 2; tag 2 is the outer
+    # wall on the cabinet-only mesh).  Its hard source identity is the cabinet drive subset
+    # (cone tag 3, optional port tag 4); the throat belongs to the horn component.
+    throat_tag = int(required.get("throat_channel_tag") or THROAT_CHANNEL_TAG)
+    cabinet_required_tags = required_tags - {throat_tag}
+    if cabinet_required_tags and not cabinet_required_tags <= declared_tags:
+        problems.append(f"source_tags {sorted(declared_tags)} lack the installed case cabinet "
+                        f"drive tags {sorted(cabinet_required_tags)}")
     if int(declared.get("component_channel_tag") or 0) != CONE_CHANNEL_TAG:
         problems.append(f"component_channel_tag {declared.get('component_channel_tag')!r} is not "
                         f"the cone channel tag {CONE_CHANNEL_TAG}")
@@ -3861,9 +3867,12 @@ def evaluate_components(components: Mapping[str, Mapping[str, Any]],
         obs_replay = None
         replay_reason = ("the installed metric definitions need at least 2 evaluation "
                          "frequencies")
-    if obs_replay is not None and not bool(plan["native_support_qualified"]):
-        # Interpolation must never satisfy the native support gate (no metrics, no fit, no pass).
-        obs_replay = None
+    native_support_unqualified = bool(obs_replay is not None
+                                      and not bool(plan["native_support_qualified"]))
+    if native_support_unqualified:
+        # Interpolation must never satisfy the native support gate (no metrics, no fit, no
+        # pass).  The preview series/curves are still shown for the research draft, but the
+        # installed metrics, gate and tolerance are explicitly unavailable.
         replay_reason = (
             "native frequency support is not qualified: "
             + ", ".join(f"{role} {data['n_interpolated']} interpolated"
@@ -3871,6 +3880,10 @@ def evaluate_components(components: Mapping[str, Mapping[str, Any]],
             + f" (max bracket {plan['max_bracket_oct']:.3f} oct, limit "
               f"{plan['max_interpolation_gap_oct']:.3f}); installed metrics/tolerance are not "
               "evaluated")
+        if detail == "check":
+            raise _refuse("REFUSED_NATIVE_SUPPORT", replay_reason,
+                          "request native common frequencies or use detail='preview' for "
+                          "approximate curves without gated metrics")
 
     frame_geometry_id = contracts.assembly_geometry_id({
         "policy_id": ASSEMBLY_PREVIEW_POLICY_ID,
@@ -4176,11 +4189,33 @@ def evaluate_components(components: Mapping[str, Mapping[str, Any]],
         else:
             result["cache"]["variant"] = "miss"
             try:
-                dsp_result = _evaluate_replay_point(ctx, point_obj, detail=detail, levels=levels)
+                if native_support_unqualified:
+                    # Curves/phase are research preview data on interpolated frequencies; the
+                    # installed metric/gate/tolerance definitions stay unavailable.
+                    full = replay.evaluate_point(ctx, point_obj, detail="preview")
+                    dsp_result = {
+                        "point": full.get("point"), "point_digest": full.get("point_digest"),
+                        "normalization_sample_hz": full.get("normalization_sample_hz"),
+                        "metrics": None, "nominal_margin_db": None,
+                        "gate": {"verdict": "NOT_APPLICABLE", "support": None,
+                                 "reason": replay_reason},
+                        "series": full.get("series"), "vertical": full.get("vertical"),
+                        "tolerance": {"status": "not_evaluated", "note": replay_reason},
+                        "warnings": list(full.get("warnings") or []) + [
+                            "approximate interpolated-frequency curves only: installed metrics, "
+                            "gate and tolerance are not evaluated (native support unqualified)"],
+                    }
+                    if isinstance(dsp_result["series"], dict):
+                        dsp_result["series"]["approximate_frequency_support"] = True
+                else:
+                    dsp_result = _evaluate_replay_point(ctx, point_obj, detail=detail,
+                                                        levels=levels)
             except ss.UnsupportedCurve as exc:
                 dsp_result = None
                 replay_reason = ("the observation grid cannot carry the installed metric "
                                  f"definitions: {exc}")
+            except AssemblyRefusal:
+                raise
             if dsp_result is not None:
                 _VARIANT_CACHE.put(variant_key, dsp_result, _nbytes_of(dsp_result))
     if dsp_result is not None:
@@ -4193,6 +4228,8 @@ def evaluate_components(components: Mapping[str, Mapping[str, Any]],
         result["series"] = dsp_result.get("series")
         result["vertical"] = dsp_result.get("vertical")
         result["tolerance"] = dsp_result.get("tolerance")
+        if dsp_result.get("metrics") is None:
+            result["metrics_unavailable_reason"] = replay_reason
         result["warnings"] = warnings + list(dsp_result.get("warnings") or [])
     else:
         if detail == "check":
@@ -5123,8 +5160,9 @@ def preview_for_draft(root: Any = ".", draft: Any = None, *, point: Any = None,
             "grid": grid, "placement": _jsonable(placement),
             "pose_offset_mm": [float(v) for v in selection.pose_offset_mm],
             "horn_translation_m": horn_translation, "frame_origin_m": frame_origin,
-            "distance_m": distance, "source": str(source) if isinstance(source, str) else
-            [str(v) for v in source],
+            "distance_m": distance,
+            "source": (str(source) if not isinstance(source, (tuple, list))
+                       else [str(v) for v in source]),
         }),
         "design_hash": selection.design_hash, "box": selection.box, "model": selection.model,
         "grid": grid, "pose_offset_mm": [float(v) for v in selection.pose_offset_mm],

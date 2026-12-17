@@ -1,5 +1,12 @@
 # HornFab Master Plan — Rev 6.2 (whole loudspeaker first)
 
+> **2026-12-16 component-assembly status:** CPU-first component preview, exact cabinet identity,
+> shared draft workflow, and one authorized matching-source 10in_28L cabinet-only reference solve
+> are recorded in [`docs/evidence/component_assembly_2026-12-16/README.md`](../evidence/component_assembly_2026-12-16/README.md).
+> Matched validation shows material installation physics error; preview stays research/diagnostic
+> and is excluded from optimizer ranking/finalization. Rev 6 campaigns, scoring identities and
+> objective versions are unchanged.
+
 Date: 2026-12-11. Owner direction this revision implements:
 - the end game is **building speakers**, so combined horn + woofer optimization is the main program;
 - the GPU starts working **now**, on existing code, while agents build and fix software in parallel;

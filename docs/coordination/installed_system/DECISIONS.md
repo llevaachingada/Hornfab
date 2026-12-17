@@ -613,3 +613,26 @@ gates within 0.14 mm), so no neutral solve was spent. E1_D80 solved half-model, 
 fields are half-model vs full-model X04 fields — acoustic parity was geometric only; a neutral
 half solve (~3 GPU-min) remains available if Acoustics wants the model route eliminated.
 Receipt `REQUESTS/engineering_2026-12-15T2345_e1d80_solved.md`.
+
+---
+
+## D-ENG-29 - Component assembly preview: matched cabinet reference, exact identity, research-only ranking gate (2026-12-16)
+
+**State:** EXECUTED (research foundation) — **Owner:** engineering/integration parent
+
+1. Exact cabinet identity is mandatory: exact box/`box_parameters`, cabinet mesh sha or canonical
+   recipe equivalence, source role/channel tags, source motion and prescribed-unit-axial-
+   acceleration termination; missing case driver is never a wildcard; field bytes verify before
+   eligibility; ambiguity/truncation/mutation refuse.
+2. One bounded matching-source 10in_28L cabinet-only GPU solve is authorized under the user
+   closeout request and completed through the existing lock/backend (79.59 s, 5,349 DOFs, tags
+   [3,4], cone tag 3 trace, port tag 4 provenance only). Artifact:
+   `system_runs/component_artifacts/cabinet_10in_28L_reference.json`.
+3. Frequency/spatial gates: native frequency intersection preserved; interpolation limited to
+   0.5 oct bracket and marks `native_support_qualified=false`; metrics/gate/tolerance and fit are
+   unavailable/refused under interpolation; cuts-only never synthesizes DI/power; near-field
+   requests refuse outside the declared radial domain.
+4. Approximate preview stays research/diagnostic and is excluded from production optimizer
+   ranking/finalization until paired held-out evidence establishes predictive accuracy. No new
+   objective, score identity, scheduler, GUI shell or solver change.
+5. Phase-convention note clarified and root AGPLv3 LICENSE added; GPLv3 upstream obligations stay.

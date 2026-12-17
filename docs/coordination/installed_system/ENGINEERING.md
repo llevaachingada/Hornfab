@@ -5,7 +5,7 @@ Owned and exclusively maintained by the engineering/integration lead. Other lane
 `REQUESTS/`; this file and `DECISIONS.md` are the durable engineering record.
 
 **State: ACTIVE — sole engineering, integration, Git and campaign orchestrator (owner confirmation 2026-12-14 21:5x ET)**
-**Last updated:** 2026-12-15 22:xx ET (§1.4)
+**Last updated:** 2026-12-16 (component assembly preview closeout appended below; §1 live state is historical to 2026-12-15)
 
 ## 1. Live state
 
@@ -319,3 +319,28 @@ Read this file, `DECISIONS.md`, the governing plan
 `docs/plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md` (Owner priority), then
 `git status -sb`, `git log --oneline -5`, `.venv\Scripts\python.exe tools/night_status.py`,
 `nvidia-smi`, and the newest files under `REQUESTS/`. Never trust a count above without re-running it.
+
+## Component assembly preview closeout (2026-12-16)
+
+**Status:** research foundation accepted, NOT acoustically qualified / NOT optimizer-ready.
+- Exact cabinet identity (box_parameters + cabinet mesh/recipe + source tags/channel/motion +
+  prescribed-unit-axial-acceleration termination + verified field bytes; no None-driver wildcard)
+  and bounded registry/ambiguity/truncation refusals are implemented.
+- One authorized matching-source 10in_28L cabinet-only solve completed through the existing GPU
+  lock/backend (79.59 s, 5,349 DOFs, 51 freqs, tags [3,4]); raw case
+  `system_runs/cabinet_reference_10in_28L/`; registered artifact
+  `system_runs/component_artifacts/cabinet_10in_28L_reference.json` (component
+  `a078c1e00c6a4c03`, identity `46a680c390e7d946`).
+- Matched validation (X04 control/p80/p120, identical source/grid/frame) shows cabinet cone H/V
+  relative RMS 0.11 / 0.54 / 0.60 and 900 Hz LR8 total preview H/V relative RMS 0.08 / 0.31 / 0.29
+  (on-axis band max error 1.25 / 3.34 / 1.09 dB); horn standalone shares only 400 Hz native with
+  the installed grid and uses a quarter mesh. Approximate preview is excluded from optimizer
+  ranking and finalization; installed BEM remains the verified result.
+- Shared CPU service (`system/component_assembly.py::preview_for_draft`/`preview_for_case`) backs
+  GUI and CLI; existing Installed workspace adds draft/placement preview, save/reopen approximate
+  previews, fit candidate (refused when native support unqualified), compare labels and the
+  existing installed review bridge. No new GUI/solver/scheduler/objective.
+- Phase-convention note clarified; root AGPLv3 LICENSE added (unmodified official text; GPLv3
+  upstream notices/source obligations preserved). Evidence:
+  `docs/evidence/component_assembly_2026-12-16/README.md` + `SUPERSEDING_NOTE_2026-12-16.md`.
+- Request record: `REQUESTS/senior_2026-12-16_component_cabinet_reference.md`.

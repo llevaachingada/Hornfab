@@ -90,3 +90,21 @@ Return: system mode, fidelity level, `system_objective_version`, exact artifact 
 the number is raw or masked, which axes are calibrated vs modelled, and what the data cannot
 support. A standalone J is never complete system merit; existing system skills and lanes keep
 their own authority, and this skill authorizes no solve, DSP or production objective change.
+
+## 8. Component assembly preview (2026-12-16 closeout)
+
+- Use `hornlab_search.system.component_assembly` (shared CPU service) through
+  `preview_for_case`/`preview_for_draft` and CLI `component-inventory`, `assembly-preview`,
+  `assembly-fit`. GUI uses the same service.
+- Exact cabinet identity requires box/`box_parameters`, cabinet mesh sha or canonical recipe,
+  source channel tags/motion, prescribed-unit-axial-acceleration termination and verified field
+  bytes; a missing case driver is never a wildcard; `independent_cabinet_field` and source role
+  must be true. Manifest-only availability is not eligibility.
+- Frequency interpolation is bounded (0.5 oct) and never qualifies native support: interpolated
+  preview curves are diagnostic only; installed metrics/gate/tolerance and fit are unavailable
+  (`REFUSED_NATIVE_SUPPORT`). Do not rank candidates, run optimizers or claim a pass badge on an
+  approximate preview. One matching cabinet solve does not establish predictive accuracy.
+- The installed coupled BEM remains the verified reference. Promotion is the existing reviewed
+  `installed-plan` + explicit single `installed-bem` solve, preserving the draft and pinned A.
+- Matched validation evidence and corrected BL/Deploy/BEAT claims/licensing:
+  `docs/evidence/component_assembly_2026-12-16/README.md` and `SUPERSEDING_NOTE_2026-12-16.md`.

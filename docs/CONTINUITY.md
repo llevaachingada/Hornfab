@@ -1,5 +1,24 @@
 # CONTINUITY
 
+## 2026-12-16 (closeout) - Component assembly preview accepted as research infrastructure only
+
+Matching-source 10in_28L cabinet-only reference solved through the existing GPU lock/backend
+(79.59 s, 5,349 DOFs, 51 freqs, tags `[3,4]`; authorization `owner:2026-12-16 component-assembly
+closeout`); converted once to registered artifact `a078c1e00c6a4c03` (cone tag 3 trace, port tag 4
+provenance). Core P0-A/C/E fixes: exact box_parameters/cabinet mesh/source/termination identity
+(no `None` driver wildcard), field-byte verification before eligibility, bounded interpolation gap
+(0.5 oct) with `native_support_qualified=false` blocking metrics/fit, per-direction radii,
+near-field refusal, caps and typed errors; shared `preview_for_draft` used by GUI and CLI.
+GUI existing Installed workspace now supports draft/placement preview, gap-safe charts,
+save/reopen approximate previews, fit candidate (refused on unqualified native support), compare
+labels and installed-review bridge; no solver/job reachable from preview. Matched validation on
+X04 control/p80/p120 shows material installation error (cabinet cone H/V rel RMS 0.11/0.54/0.60;
+900 LR8 total H/V rel RMS 0.08/0.31/0.29; on-axis band max err 1.25/3.34/1.09 dB; only 400 Hz
+common native horn/installed frequency, horn quarter vs full mesh), so approximate preview is
+not acoustically qualified or optimizer-ranked. Phase note contradiction resolved; root AGPLv3
+`LICENSE` added (unmodified official text; GPLv3 upstream notices preserved). Evidence:
+`docs/evidence/component_assembly_2026-12-16/README.md` and `SUPERSEDING_NOTE_2026-12-16.md`.
+
 ## 2026-12-16 18:10 ET - Collaborator snapshot verified, branch content reconciliation
 
 02bfac15 verified on GitHub. Recovered 26 previously absent HF research/evidence files from 7121bfab; core HF code already identical. README/Pages, BO preflight, and reseed implementation are already present. Archive 127 files uploaded and checksummed. Concurrent QD edits left untouched. Corrected optional speaker_placement contract test (49 config + 17 placement tests passed locally); older CI branch requires selective review; no release or solve change. [Publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
