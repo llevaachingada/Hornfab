@@ -5,6 +5,8 @@ description: Prove a hornlab-search run has somewhere to go before spending GPU 
 
 # hornlab search economy
 
+**Mesh policy (owner, 2026-12-16):** new freestanding configs use an 8 mm outer wall (6, then the existing one, if it folds) and `mesh.rear_res_factor: 3.0`, interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.
+
 A run can only improve on its start point. Before GPU time, prove three things: (1) the start is
 not already the converged optimum, (2) the sampler can reach the region where a better design
 lives, (3) enough valid evaluations survive refusals to try. `tools/search_preflight.py` computes

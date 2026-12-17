@@ -6,6 +6,8 @@ description: Plan, launch, monitor, re-order or recover unattended GPU solve que
 
 # hornlab night queue
 
+**Mesh policy (owner, 2026-12-16):** new freestanding configs use an 8 mm outer wall (6, then the existing one, if it folds) and `mesh.rear_res_factor: 3.0`, interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.
+
 Tools (all in the repo): `tools/run_campaign_night.py` (one night file, strictly sequential jobs),
 `tools/night_queue/queue.ps1` (several nights back to back, keep-awake, cutoff, optional wait-for-runner),
 `tools/night_queue/launch_detached.ps1` (WMI launch, outside the session), `tools/night_status.py` (status).

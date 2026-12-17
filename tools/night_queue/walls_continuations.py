@@ -226,6 +226,13 @@ def main(argv=None) -> int:
         succ_dir.mkdir(parents=True, exist_ok=True)
         succ_path = succ_dir / f"{short}_w1.yaml"
         succ_path.write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        # a successor is a NEW campaign: 8 mm wall (6, then the parent's) and rear factor 3
+        from hornlab_search.mesh.policy import resolve_config
+        try:
+            cfg, wall, _refused = resolve_config(succ_path, succ_path)
+            widened.append(f"mesh policy: wall {wall:g} mm, rear factor 3")
+        except ValueError as exc:
+            widened.append(f"mesh policy not applied, kept the parent's mesh: {exc}")
         # preflight through the same path as the parent CLI's config loader
         pf = subprocess.run([sys.executable, "tools/search_preflight.py", str(succ_path)],
                             cwd=ROOT, capture_output=True, text=True)

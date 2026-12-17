@@ -22,6 +22,24 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 - Parent 2376a1d5e4c5. Expect slower V opening and distributed length to improve loading. Check for lost midband control and steering. Actual asymmetric 10-inch saddle, 220 mm, no pinch. Seed 275 x 180 x 128 mm meshed. Lower roll moves forward or back independently of the upper edge in the aligned comparison. Expect less projection than rigid translation for the same exposed return. Acoustic effect unknown.
 - P1/P3/N19 pull, reduced roll, P3 upper compensation and fitted pocket variants, negative shell result and full paths in [A12](../evidence/reference_speaker_2026-12-14/DECISION_RECORD.md). [Section comparison](../evidence/reference_speaker_2026-12-14/figures/section_P3_aligned.png). Keep both natural and aligned controls. No claim of 16 kHz support from this screen.
 
+### 2026-12-16 18:55 HF-hold search from the P3 body (`hf21_p3_60`, `hf21_p3_50`) - QUEUED
+- Who and parent: Acoustics lead; parent P3 = `2376a1d5e4c5`, module `hf_family.py` (`nest_hf_21_v1`), 12 free knobs.
+- Change and why: owner wants the high-frequency narrowing fixed. Over about 110 horns solved today, P3 holds H 83 +-3 degrees to 7.5 kHz and 75 at 12.6. P1 gives 62, and P1 with 25-30 mm more throat 56-61. P3 has a slower throat rate `k` (2.65 against 3.26, locked until now), a wider 45-degree wall (31.9 against 24.4) and a 275 x 183 mm mouth.
+- Score: `home_nest_hf_12699_w10_v60_v1` and `_v50_v1`, the paired score plus the top-octave drift, H weighted twice V.
+- Expected: V comes down from 69 without losing H at 12.6 kHz. Loading may stay weak; if so, throat length trades directly against HF width.
+
+### 2026-12-16 18:35 Wide-box searches and nine probes (`wide21_*`, `probe21_*`) - WORKING
+- Change and why: in `pair21_lean_open` the best horns sat on three limits (side angle, waist, height). Limits are now two to three times wider, ten knobs are free, and `open` replaces `waist`: a signed throat angle, from pinch to faster than the driver.
+- Probes from the best pinned horn (score v50, 4.39): corner angle -4 degrees **4.26**; opening throat 4.46 and 6.12; side angle 47 4.59, 52 10.09; height 160 4.70; width 380 5.11.
+- `wide21_lean_waist`: 3.95 after 63 tries, against 4.39 for 50 in the old box.
+- Lesson: check each knob's place in its range during the first 20 solves. Never switch off the pinned-knob stop without reading it.
+
+### 2026-12-16 17:30 Finished sets - SUMMARY
+- W (31 wall-law horns): best W14 7.24, W27 7.78 (80 x 50 and 80 x 60, not comparable). They keep 58-78 degrees at 12.7 kHz but wobble 7-15 degrees in the middle.
+- L (low horns): 12.8-19.4, failed; vertical falls to 24-43 degrees.
+- R1 real ATH BLD 15.74, R2 without pinch 16.12 on our 80 x 60 score.
+- P3 saddle CMA: best 4.65, plain P3 4.00. Saddle and throat stretch hurt.
+
 ### 2026-12-16 14:16 N15-N20 ATH-style throat from the driver face - WORKED for loading, costs side width
 - Who and parent: Acoustics lead; proven horn P1 (`088231143735`), ten-knob module v3 (`rosse_lean_v3`, frozen `proven_family_v3_1aaf138f.py`).
 - Change and why: owner rejected the earlier throats, which ran "like a straight cylinder" and then pinched. Now the wall narrows **at the driver face** (20 degrees for a 17 mm waist; the real BLD 28), in one curve. `throat` stretches that curve over its first 80 mm instead of adding a tube. The pinch fades to nothing by 90 % of the depth, so no ridge reaches the side edge.

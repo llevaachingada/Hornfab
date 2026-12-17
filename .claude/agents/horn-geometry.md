@@ -19,3 +19,5 @@ AGENTS.md, owner amendments and frozen contracts win. Start at `docs/knowledge/F
 Never carry a formula, target or limit from one horn type to another without checking it applies. Never invent a knob, config key, range or source. Say "unknown" instead of guessing.
 A horn holds one constant beam angle per plane. Report angle and wobble for H and V.
 Do not start GPU work, use Git, or edit the queue. Use `.venv\Scripts\python.exe`.
+
+**Mesh policy (owner, 2026-12-16):** new freestanding configs use an 8 mm outer wall (6, then the existing one, if it folds) and `mesh.rear_res_factor: 3.0`, interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.

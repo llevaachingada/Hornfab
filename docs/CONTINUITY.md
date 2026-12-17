@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-16 19:05 ET - Owner mesh policy adopted; HF-narrowing searches queued
+
+- New freestanding campaigns use an 8 mm outer wall (6, then existing, if it folds) and `rear_res_factor` 3; 16 kHz routine top. `hornlab_search/mesh/policy.py`, admission and preflight warnings, templates, skills, AGENTS.md. Absent-key defaults and stored identities unchanged; applied to every unstarted job.
+- Live night `pair21_20261216`: wide-limit searches, then `hf21_p3_60` and `hf21_p3_50` aimed at the high-frequency narrowing. [Status 19:05](evidence/reference_speaker_2026-12-14/STATUS_2026-12-16_1905.md).
+- Complete-speaker scores made since about 14:40 with a 20-point horn response read 0.13-0.32 too high; do not rank them against earlier ones.
+
 ## 2026-12-16 (closeout) - Component assembly preview accepted as research infrastructure only
 
 Matching-source 10in_28L cabinet-only reference solved through the existing GPU lock/backend

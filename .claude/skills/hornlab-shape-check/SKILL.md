@@ -5,6 +5,8 @@ description: Design or edit a horn geometry variant in hornlab-search (new confi
 
 # hornlab shape check
 
+**Mesh policy (owner, 2026-12-16):** new freestanding configs use an 8 mm outer wall (6, then the existing one, if it folds) and `mesh.rear_res_factor: 3.0`, interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.
+
 ## Read and write the geometry log
 
 Read `docs/knowledge/GEOMETRY_LOG.md` first (throats: `docs/knowledge/typologies/throat_constriction.md`), add an entry for each new shape or hybrid, and

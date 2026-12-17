@@ -647,6 +647,10 @@ def _cmd_run(args, argv) -> int:
         from hornlab_search.search.campaign_size_policy import require_new_campaign, report
         reason = getattr(args, "size_policy_exception", None)
         print(report(require_new_campaign(cfg, exception=reason), reason))
+        from hornlab_search.mesh.policy import warning as mesh_policy_warning
+        note = mesh_policy_warning(cfg.raw)
+        if note:
+            print(note)
     worker.install_handlers()
     if args.dry_run:
         return _dry_run(cfg, args.mode)
@@ -754,6 +758,10 @@ def _search_body(args, argv, d) -> int:
     else:
         require_constant_angle(cfg)
         print(report(require_new_campaign(cfg, exception=reason), reason))
+        from hornlab_search.mesh.policy import warning as mesh_policy_warning
+        note = mesh_policy_warning(cfg.raw)
+        if note:
+            print(note)
         run_dir = rundir.new_run_dir(d["runs"], args.mode)
     try:
         _apply_restarts_cli(cfg, getattr(args, "restarts_mode", None),

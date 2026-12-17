@@ -178,6 +178,16 @@ historical run briefs or mix size scores on resume. Do not launch size5 metric-c
 or Pareto BO until objective parity is implemented and tested. Follow the linked contract
 for tests and the CPU-only night dry-run. Older contradictory guidance is superseded.
 
+## Owner amendment 2026-12-16: mesh policy for new freestanding horns
+
+New freestanding campaigns (native, GRID, rolled, sculpted, asymmetric) use an **8 mm nominal outer wall** and
+**`mesh.rear_res_factor: 3.0`**. Do not revert to 3 mm and 1.5. If the 8 mm offset folds, intersects or cannot close, use 6 mm,
+then the existing valid wall; never bend the interior to fit a thicker wall. Keep the bore at 6 EPW and keep the mouth curvature
+and clearance guards. **16 kHz** is the routine solve ceiling; a screen with a lower top keeps sizing to its own top. Extended-HF
+studies the owner asks for are exceptions. CAD/STEP, MEH and enclosure routes keep their own handling.
+Write it in with `.venv\Scripts\python.exe -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`, which regenerates and checks the
+real shell. Absent-key defaults stay 1.0 and 3 mm: they identify stored runs. Never change the policy inside a resumed campaign.
+
 ## The three silent killers
 
 BEM returns smooth, plausible, wrong answers instead of crashing.

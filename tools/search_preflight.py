@@ -1578,12 +1578,22 @@ def _check_directivity(cfg, path: str, report: dict) -> None:
 
 # ------------------------------------------------------------------ reporting
 
+def _check_mesh_policy(cfg, path: str, report: dict) -> None:
+    """Owner mesh policy 2026-12-16 (8 mm wall, rear factor 3): name every new config that misses it."""
+    from hornlab_search.mesh.policy import warning
+
+    note = warning(getattr(cfg, "raw", None) or {})
+    if note:
+        report["findings"].append(_finding("INFO", "mesh_policy", note, path))
+
+
 def _analyze(cfg, path: str, args, other, prior_bests) -> dict:
     report = _new_report(cfg, path)
     report["searched_keys"] = sorted(_searched_bounds(cfg))
     _check_job_kind(cfg, path, report)
     _check_seed(cfg, path, report)
     _check_directivity(cfg, path, report)
+    _check_mesh_policy(cfg, path, report)
     try:
         space = DesignSpace.from_config(cfg)
     except Exception as exc:  # noqa: BLE001 - a broken box is a hard config fault

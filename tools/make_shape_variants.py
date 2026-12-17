@@ -44,6 +44,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from hornlab_search.gui import data as D  # noqa: E402
+from hornlab_search.mesh.policy import apply as apply_mesh_policy  # noqa: E402
 
 OUT_DIR = ROOT / "examples" / "typologies" / "shape_variants"
 # legacy / duplicate / symmetry-check configs are not typologies to search
@@ -197,7 +198,7 @@ def main(argv=None) -> int:
             report.append(f"| - | {c['name']} | - | base seed does not preview | - | skipped |")
             continue
         for kind in kinds:
-            raw = _variant_raw(base_raw, base_path, kind, dims)
+            raw = apply_mesh_policy(_variant_raw(base_raw, base_path, kind, dims))
             path = OUT_DIR / f"{raw['name']}.yaml"
             new_keys = [k for k, b in raw["bounds"].items()
                         if (k.startswith("morph_") or k.startswith("gcurve_")) and b.get("search", True)]

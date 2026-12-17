@@ -249,7 +249,7 @@ def mesh_findings(mesh: dict) -> list[dict]:
         + "; ".join(f"{r['label']}: {r['dof_reduction_pct']['v']:.1f}% ({r['evidence']})" for r in other) + ".",
         "The saving is real where the outer shell is meshed separately; CAD is inert and the point-grid class "
         "has mesh evidence only.",
-        "Keep 1.5 explicit for the tested formula classes; no universal factor; GPU timing still unmeasured.",
+        "Superseded for new freestanding horns by the owner's 2026-12-16 mesh policy (factor 3.0, 8 mm wall); this row is the evidence for 1.5.",
         [r["id"] for r in rows], {"worst_bw": worst["max_bw_delta_deg"]}, "decision",
         plain=(f"A coarser mesh on the back of the horn cuts the simulation size by "
                f"{f'about {lo:.0f}%' if round(lo) == round(hi) else f'{lo:.0f}–{hi:.0f}%'} on the "
@@ -257,7 +257,7 @@ def mesh_findings(mesh: dict) -> list[dict]:
                "it does nothing for CAD-built horns."),
         steps=[_step("measure_gpu", "Time one factor-1.5 vs 1.0 solve pair on the GPU lane.", gpu=True,
                      owner_approval=True),
-               _step("keep_policy", "Keep rear_res_factor 1.5 explicit in new formula-class configs.", gpu=False,
+               _step("keep_policy", "Use hornlab_search/mesh/policy.py (factor 3.0, 8 mm wall) in new freestanding configs.", gpu=False,
                      owner_approval=False)],
         scope="variable-mesh audit 2026-11-23; CPU acoustic A/B on frozen grids",
         strength=f"{len(ac)} acoustic cases, one design each")]

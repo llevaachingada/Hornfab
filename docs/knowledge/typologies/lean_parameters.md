@@ -37,6 +37,10 @@ A search needs about 25 solves per knob to be worth comparing: 250 for ten knobs
 
 With the ATH-style throat (v3): `throat` 25 mm gives loading 0.60; 45 mm is resonant, so stay near 15-30. A waist needs a smaller `a_h` (about 28-33 instead of 37) to hold H near 80 degrees, and a smaller `a_h` moves the side lips forward. The v1 and v2 modules are in `scripts/frozen/`; N01-N10 are v1, N11-N14 v2, N15-N20 v3.
 
+## Wider knobs (2026-12-16 evening)
+
+`wide_family.py` and `hf_family.py` (research only) replace `waist` with `open`, the signed side-wall angle at the driver, and free `a_d` (45-degree corner angle), `k` (throat rate) and `n` (mouth squareness). `k` was judged weak inside the P1 cluster, where it hardly varied; between P1 and P3 it is one of the main differences and goes with the high-frequency hold. **A knob that looks dead inside one cluster may not be dead outside it.** Added throat length costs about 6 degrees of H at 12.6 kHz per 25-30 mm.
+
 ## Rules
 
 1. Start from a solved good horn. The seed must reproduce it.

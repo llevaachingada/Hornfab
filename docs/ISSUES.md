@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-16 19:05 ET - Reference speaker lane
+
+- OPEN: H narrows from 8 to 12.7 kHz on P1-based horns; `hf21` searches queued from the P3 body.
+- OPEN: speaker loss shifts 0.13-0.32 with a 20-point horn response; score finalists with the 30-point one.
+- OPEN (older, fails at HEAD too): `tests/test_gui_overview_findings.py::test_later_run_in_same_line_resolves_budget`.
+- DONE: owner mesh policy (8 mm wall, rear factor 3) adopted for new freestanding campaigns.
+
 ## 2026-12-16 (component assembly closeout)
 
 Component assembly preview foundation implemented and verified on CPU; one owner-authorized matching-source 10in_28L cabinet-only solve completed through the existing GPU lock (79.59 s, 5,349 DOFs, 51 freqs, artifact `a078c1e00c6a4c03`). Matched validation shows material installation error (cabinet cone H/V relative RMS 0.11 / 0.54 / 0.60; 900 Hz LR8 total preview H/V relative RMS 0.08 / 0.31 / 0.29; horn native overlap only 400 Hz, quarter vs full mesh), so approximate preview remains research/diagnostic and excluded from production optimizer ranking; installed BEM remains the verified reference. Open: isolated-server browser pixel/keyboard walkthrough; further preview caching for GUI latency targets. Evidence: [component assembly closeout](evidence/component_assembly_2026-12-16/README.md).

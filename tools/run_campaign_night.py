@@ -648,6 +648,10 @@ def check_size_admission(job, root):
         return
     reason = resolved_flag("--size-policy-exception")
     print(f"  job {job.id}: " + report(require_new_campaign(cfg, exception=reason), reason))
+    from hornlab_search.mesh.policy import warning as mesh_policy_warning
+    note = mesh_policy_warning(cfg.raw)
+    if note:
+        print(f"  job {job.id}: {note}")
 
 
 def _search_argv(job_id: str, spec: dict, cli_exe: Path) -> tuple[str, ...]:
