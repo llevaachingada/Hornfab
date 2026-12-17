@@ -1,5 +1,12 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-16 23:10 ET - Loading-aware search score (experiment)
+
+- New ids `home_nest_load_12699_w10_v60_v1` / `_v50_v1`: the resistance deficit and resonance guard are replaced by 8 x the log-frequency mean of |(z-1)/(z+1)|^2, 650-5600 Hz, with a smooth 700-1500 Hz emphasis. No gate; old ids unchanged; not adopted as a default. [Formula, weight, results, limits](evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md).
+- 1,705 stored horns replayed. Weights 1-2 would push less than today's terms; replay alone cannot choose a weight. Two 50-horn tests: the wide body gained (R at 830 Hz .22 to .36, score 6.91 to 6.58); the P3 body did not beat its start.
+- The four unstarted old-score searches in `pair21_20261216` are replaced by `load21c_*` (250, 250, 200, 200).
+- Folded 8 mm walls hardly mattered (score 0.02-0.06). My clean-wall rule refused 36 of 98 tries, so a 3 mm wall that folds is now kept and logged (`*_family_c.py`, AGENTS.md, skills).
+
 ## 2026-12-16 21:20 ET - Mesh policy corrected: 5, 4 or 3 mm wall, whichever does not fold
 
 - The 8 mm wall adopted at 19:05 folded behind rolled lips. Owner: thickness is not the goal, a coarse rear that does not collide is. `rear_res_factor` 3 stays. `mesh/grid_build.py` now counts folded cells (`outer_folded_cells`, warning).

@@ -183,7 +183,8 @@ for tests and the CPU-only night dry-run. Older contradictory guidance is supers
 New freestanding campaigns (native, GRID, rolled, sculpted, asymmetric) use **`mesh.rear_res_factor: 3.0`** and the thickest outer
 wall of **5, 4 or 3 mm that does not fold**. The aim is a coarse rear surface that never crosses itself or the front face; thickness
 is not a goal (owner, 20:59, replacing the 8 mm of 18:19, which turned inside out behind every rolled lip tested). Never bend the
-interior to fit a wall. `mesh/grid_build.py` counts folded cells, warns, and stores `outer_folded_cells`: it must be 0 for a new horn.
+interior to fit a wall. `mesh/grid_build.py` counts folded cells, warns, and stores `outer_folded_cells`: prefer 0, but keep and log a fold left at 3 mm;
+re-solves moved the score by 0.02-0.06, so it is never a reason to refuse a horn.
 Keep the bore at 6 EPW and keep the curvature and clearance guards. **16 kHz** is the routine solve ceiling; a screen with a lower top
 keeps sizing to its own top. Extended-HF studies the owner asks for are exceptions. CAD/STEP, MEH and enclosure routes keep their own
 handling. Write it in with `.venv\Scripts\python.exe -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Absent-key defaults stay

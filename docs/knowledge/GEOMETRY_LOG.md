@@ -18,6 +18,12 @@ Rules: state one expected effect **before** the solve. Change one idea at a time
 
 ## Entries
 
+### 2026-12-16 23:10 Loading-aware searches (`load21_*`, `pick21c_*`, `load21c_*`) - SOLVING
+- Acoustics lead. Parents: P3-type `#109` (`e250b1ba0352`) and wide P1-type `#181` (`f8b79d95c55b`). Same knobs and limits as `hf21`/`wide21`; new score with the throat mismatch, [details](../evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md).
+- Result: wide `#9` (`8968bf98262a`) R at 830 Hz .36 against .22, H 72 wobble 2.7, 66 at 12.7 kHz, V 46, score 6.58. P3: nothing beats `#109` (6.16: H 78 wobble 3.3, 78 at 12.7 kHz, V 64, R .12).
+- Cheap ways to load, from the fits: narrower V and corners, and a wall that opens faster at the driver. Added throat loads too but costs about 3 degrees at 12.7 kHz per 3 mm on P3 and per 9 mm on the wide body.
+- Folded rear walls: clean re-solves moved the score 0.02-0.06. Not a reason to refuse a horn.
+
 ### 2026-12-16 P3 saddle and rear-aligned rollback - SOLVING
 - Parent 2376a1d5e4c5. Expect slower V opening and distributed length to improve loading. Check for lost midband control and steering. Actual asymmetric 10-inch saddle, 220 mm, no pinch. Seed 275 x 180 x 128 mm meshed. Lower roll moves forward or back independently of the upper edge in the aligned comparison. Expect less projection than rigid translation for the same exposed return. Acoustic effect unknown.
 - P1/P3/N19 pull, reduced roll, P3 upper compensation and fitted pocket variants, negative shell result and full paths in [A12](../evidence/reference_speaker_2026-12-14/DECISION_RECORD.md). [Section comparison](../evidence/reference_speaker_2026-12-14/figures/section_P3_aligned.png). Keep both natural and aligned controls. No claim of 16 kHz support from this screen.
