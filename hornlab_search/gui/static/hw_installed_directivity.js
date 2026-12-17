@@ -72,7 +72,7 @@ export function mountDirectivity(host, { getSlot, post }) {
   function draw() {
     if (!data) return;
     const f = data.freqs_hz, set = data.settings.find(s => s.name === data.setting);
-    const opts = { H: 300, f0: data.setting === "page" ? getSlot($("slot").value)?.point?.xo_hz : set?.crossing_hz };
+    const opts = { H: 300, f0Label: "crossover", f0: data.setting === "page" ? getSlot($("slot").value)?.point?.xo_hz : set?.crossing_hz };
     isobarMap($("h"), data.horizontal_db, data.angles_deg, f, { ...opts, target: 80 });
     isobarMap($("v"), data.vertical_db, data.angles_deg, f, { ...opts, target: 50 });
     const line = (ys, color) => ({ pts: f.map((x, i) => [x, ys[i]]).filter(p => p[1] != null), color, w: 1.8 });

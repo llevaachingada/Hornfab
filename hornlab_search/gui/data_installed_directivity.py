@@ -114,14 +114,26 @@ def installed_directivity(root, body, runs_root=None) -> dict:
            "freqs_hz": [round(float(x), 1) for x in f], "angles_deg": [float(a) for a in angles],
            "horizontal_db": np.round(H, 2).tolist(), "vertical_db": np.round(V, 2).tolist(),
            "width_h_deg": [_width(r, angles) for r in H], "width_v_deg": [_width(r, angles) for r in V],
-           "balloon": None, "note": "relative to this speaker's own on-axis level at each frequency; simulated ideal sources"}
+           "on_axis_db": _on_axis(ctx, h, w), "di_db": None, "balloon": None, "note": "relative to this speaker's own on-axis level at each frequency; simulated ideal sources"}
     grid = _sphere_grid(np.asarray(obs.dirs)[np.asarray(obs.balloon)])
     if grid:
+        wt = np.asarray(obs.balloon_weights, dtype=float)
+        mean = (abs(p[:, np.asarray(obs.balloon)]) ** 2) @ wt / wt.sum()
+        out["di_db"] = np.round(axis - 10 * np.log10(mean + 1e-60), 2).tolist()
         B = _rows(p, np.asarray(obs.balloon), axis)
         out["balloon"] = {"freqs_hz": out["freqs_hz"], "balloon_grid": list(grid), "min_db": MIN_DB,
                           "max_above_axis_db": np.round(B.max(axis=1), 2).tolist(),
                           "spl": np.round(np.clip(B, MIN_DB, 0.0), 1).tolist()}
     return out
+
+
+def _on_axis(ctx: dict, h: np.ndarray, w: np.ndarray) -> dict:
+    """On-axis level of the sum and both drivers, dB re the sum's own 300-3000 Hz mean. No equaliser."""
+    db = {k: 20 * np.log10(abs(v[:, ctx["on_col"]]) + 1e-30) for k, v in (("total", h + w), ("horn", h), ("woofer", w))}
+    f = ctx["freqs"]
+    mid = (f >= 300) & (f <= 3000)
+    ref = float(db["total"][mid].mean()) if mid.any() else float(db["total"].mean())
+    return {k: np.round(v - ref, 2).tolist() for k, v in db.items()}
 
 
 def _sphere_grid(d: np.ndarray) -> tuple[int, int] | None:

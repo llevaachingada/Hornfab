@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-17 08:20 ET - Speakers section in the GUI
+
+- New `#/speakers` (ranked list) and `#/speaker/<name>` (one page per complete speaker, laid out like a run): whole speaker in 3D, radiation in 3D, H and V maps, beam width, on-axis response, directivity index, side view, solved crossovers, compare. Two solves of one speaker are one row. The old Installed page is now "Crossover tuner".
+- The 3D model showed only the solved half; it is now mirrored. The side view uses one scale.
+- All 13 speakers solved from 200 Hz to 8 kHz (11 with the 10-inch, 2 with the 12-inch).
+
 ## 2026-12-17 07:50 ET - Solved speakers show directivity in the GUI; full-range solves restarted
 
 - Installed page: new directivity panel (H and V maps, -6 dB width, 3D balloon) for horn, woofer or the sum, using the crossover solved for that speaker (`crossovers.json` beside the case) or the page filters. Speakers are listed and searchable by name. Restart the GUI to get it.

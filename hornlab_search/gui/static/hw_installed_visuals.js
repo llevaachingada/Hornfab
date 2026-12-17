@@ -2,7 +2,7 @@
 // Reuses view3d.js primitives (loadThree, buildSmoothGeometry); the legacy hw3d.js viewer is
 // untouched. Coordinates arrive in mm from the placed mesh and are scaled once for display;
 // saved camera state is {position, target} in display units and never alters stored vertices.
-import { loadThree, buildSmoothGeometry } from "./view3d.js";
+import { loadThree, buildSmoothGeometry, mirrorMesh } from "./view3d.js";
 
 export const ROLE_COLORS = {
   horn_shell: "#2b7fb8",
@@ -28,8 +28,10 @@ export function sectionSvg(payload) {
   // Plot axes: horizontal = z (forward, toward listener at right), vertical = y (up).
   const W = 640, H = 420, padL = 46, padR = 96, padT = 30, padB = 34;
   const zMin = lo[2] - 16, zMax = hi[2] + 16, yMin = lo[1] - 16, yMax = hi[1] + 16;
-  const X = z => padL + (z - zMin) / (zMax - zMin) * (W - padL - padR);
-  const Y = y => H - padB - (y - yMin) / (yMax - yMin) * (H - padT - padB);
+  const scale = Math.min((W - padL - padR) / (zMax - zMin), (H - padT - padB) / (yMax - yMin));   // one scale for both axes
+  const x0 = padL + (W - padL - padR - scale * (zMax - zMin)) / 2;
+  const X = z => x0 + (z - zMin) * scale;
+  const Y = y => H - padB - (y - yMin) * scale;
   const lines = [];
   for (const [role, list] of Object.entries(segs)) {
     const color = ROLE_COLORS[role] || ROLE_COLORS.unknown;
@@ -110,7 +112,7 @@ export async function mountInstalled3D(host, payload, opts = {}) {
     catch (e) { throw new Error("orbit controls unavailable"); }
     if (disposed || !host.isConnected) throw new Error("unmounted");
 
-    const width = Math.max(280, host.clientWidth || 460), height = 240;
+    const width = Math.max(280, host.clientWidth || 460), height = opts.height || 240;
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
@@ -136,7 +138,9 @@ export async function mountInstalled3D(host, payload, opts = {}) {
     const sceneGroup = new THREE.Group();
     for (const [role, flat] of Object.entries(roleTrisFlat)) {
       if (!flat.length) continue;
-      const geo = buildSmoothGeometry(THREE, points, flat);
+      // The solver models one side of a symmetric speaker; show the whole speaker.
+      const whole = mirrorMesh(points, flat, payload.symmetry?.quadrants);
+      const geo = buildSmoothGeometry(THREE, whole.verts, whole.tris);
       const mat = new THREE.MeshStandardMaterial({
         color: new THREE.Color(ROLE_COLORS[role] || ROLE_COLORS.unknown),
         roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide,

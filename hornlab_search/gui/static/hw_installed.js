@@ -1014,7 +1014,8 @@ export async function viewInstalled(root, query = "") {
   root.innerHTML = `<div class="hwi" id="hwi-root">
     <div class="hwi-head">
       <p class="eyebrow">Horn + woofer / Installed</p>
-      <h2>Installed speakers</h2>
+      <h2>Crossover tuner</h2>
+      <p>Change filters by hand and compare two speakers. To browse results, open <a href="#/speakers">Speakers</a>.</p>
       <p class="hint" style="margin:0">Applied-placement field worker · simulated ideal sources · research readings,
         not product clearances. DSP edits replay against stored fields on the CPU — <b>no slider here can start a solve</b>.</p>
       <p class="hwi-id mono muted" data-hwi-claim>stored BEM fields · unit acceleration drive · report-only alignment</p>

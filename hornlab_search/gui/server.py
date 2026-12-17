@@ -791,6 +791,9 @@ class App:
         if sub == "installed-compare" and len(parts) == 1:
             from . import data_installed as INS
             return INS.installed_compare(self.root, q)
+        if sub == "speakers" and len(parts) == 1:
+            from . import data_speakers as SPK
+            return SPK.speakers(self.root, runs_root=self.runs)
         if sub == "installed-library" and len(parts) == 1:
             from . import data_installed_library as LIB
             return LIB.installed_library(self.root, q, runs_root=self.runs)

@@ -42,8 +42,9 @@ def save_settings(e):
     """the solved crossovers beside the case, so the GUI directivity panel uses them"""
     o = []
     for k, b in e["best"].items(): a, d, _ = b["slopes"].split("/"); o.append(dict(name=f"{b['fx']:.0f} Hz", ref_hz=float(k), crossing_hz=b["fx"], horn_hz=b["fh"], woofer_hz=b["fw"], horn_slope=a, woofer_slope=d, delay_ms=b["delay"], horn_gain_db=b["gain"], polarity=b["pol"], loss=b["L_mean"]))
+    q = e["pattern"]; u = dict(series="X08 wrapped round the woofer", score=e["J"], h_deg=q["H_mean"], h_rms_deg=q["H_rms"], v_deg=q["V_mean"], v_rms_deg=q["V_rms"], horn_w_mm=e["w"], horn_h_mm=e["h"], horn_d_mm=e["depth"], horn_run=Path(e["standalone"]).parents[1].name)
     for t in (f"sloop_{e['id']}", f"sloop_{e['id']}_full8k"):
-        if (SL.CASES/t).is_dir(): (SL.CASES/t/"crossovers.json").write_text(json.dumps(dict(schema="hornlab-solved-crossovers-v1", source="wrap_speakers.py "+e["id"], settings=o), indent=1))
+        if (SL.CASES/t).is_dir(): (SL.CASES/t/"crossovers.json").write_text(json.dumps(dict(schema="hornlab-solved-crossovers-v1", source="wrap_speakers.py "+e["id"], settings=o, summary=u), indent=1))
 def status():
     E = read(); ok = sorted([e for e in E if e.get("J")], key=lambda e: e["J"]); T = [f"# Horn-plus-woofer speakers\n\n{time.strftime('%d %b %H:%M')}. Scored {len(ok)}, failed {sum('fail' in e for e in E)}, cap {CAP}. Lower is better.\n\n| id | woofer | J | loss 833 | 882 | 980 Hz | horn W x H x D | spacing / forward | H (rms) | V (rms) | change |\n|---|---|---|---|---|---|---|---|---|---|---|\n"]
     for e in ok: q = e["pattern"]; T.append(f"| {e['id']} | {e['woofer']} | **{e['J']:.2f}** | {e['L833']:.2f} | {e['L882']:.2f} | {e['L980']:.2f} | {e['w']:.0f} x {e['h']:.0f} x {e['depth']:.0f} | {e['x']['S']:.0f} / {e['projection']:.0f} | {q['H_mean']:.0f} ({q['H_rms']:.1f}) | {q['V_mean']:.0f} ({q['V_rms']:.1f}) | {e.get('how', '')} |\n")

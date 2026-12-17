@@ -971,7 +971,7 @@ export function isobarLegendHtml({ target = false, f0 = false, over = false, bel
  *                      (already /2).  pref_plus plots at +v and pref_minus at −v as dotted "1 2"
  *                      (non-penalized centre); min_plus / max_plus are mirrored to ±v and drawn
  *                      dashed "4 3" (the scored constraints).  Legend-only labels. */
-export function isobarMap(svg, rows, angles, freqs, { H = 300, title = "", angleTicks = null, xlim, f0, target, legend = true,
+export function isobarMap(svg, rows, angles, freqs, { H = 300, title = "", angleTicks = null, xlim, f0, f0Label = "f0", target, legend = true,
     targetLoHz, belowMode, illustrativeCurve, floorRays, corridorEdgeCurves } = {}) {
   svg.innerHTML = "";
   if (!rows || !rows.length || !angles || !angles.length || !freqs || freqs.length < 2) return;
@@ -1160,7 +1160,7 @@ export function isobarMap(svg, rows, angles, freqs, { H = 300, title = "", angle
                  "stroke-width": 0.8, "stroke-dasharray": "2 2" }, clipped);
     const anchor = (lx - m.l) < 0.12 * pw ? "start" : (lx > m.l + pw - 0.12 * pw) ? "end" : "middle";
     el("text", { x: lx + (anchor === "start" ? -2 : anchor === "end" ? 2 : 0), y: m.t - 3, "text-anchor": anchor,
-      style: `fill:${muted};font-size:9px` }, svg).textContent = `f0 ${Number.isInteger(f0n) ? f0n : +f0n.toFixed(1)} Hz`;
+      style: `fill:${muted};font-size:9px` }, svg).textContent = `${f0Label} ${Number.isInteger(f0n) ? f0n : +f0n.toFixed(1)} Hz`;
   }
   if (title) el("text", { x: m.l, y: 13, class: "iso-title" }, svg).textContent = title;
 

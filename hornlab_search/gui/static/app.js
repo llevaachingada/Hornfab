@@ -22,6 +22,7 @@ import { viewOverview } from "./overview.js";
 import { viewHwScreens, viewHwScreen } from "./hw_screen.js";
 import { viewHwNew, viewHwLaunch, viewHwDiscover } from "./hw_new.js";
 import { viewInstalled } from "./hw_installed.js";
+import { viewSpeaker, viewSpeakers } from "./speakers.js";
 import { viewHwQuick } from "./hw_quick.js";
 import { viewHwCompare } from "./hw_compare.js";
 import { viewHwDsp } from "./hw_dsp.js";
@@ -330,6 +331,8 @@ const ROUTES = [
   { re: /^#\/typology\/([^\/?#]+)$/,    fn: m => viewTypologySandbox(ROOT, m[1]) },
   { re: /^#\/glossary$/,                fn: () => viewGlossary() },
   // Horn + woofer system (read-only G0 views; hw.js)
+  { re: /^#\/speakers$/,                 fn: () => viewSpeakers(ROOT) },
+  { re: /^#\/speaker\/([^\/?#]+)(?:\?(.*))?$/, query: true, fn: m => viewSpeaker(ROOT, decodeURIComponent(m[1]), m[2] || "") },
   { re: /^#\/hw$/,                       fn: () => viewHwOverview(ROOT) },
   { re: /^#\/hw\/quick(?:\?(.*))?$/,    query: true, fn: m => viewHwQuick(ROOT, m[1] || "") },
   { re: /^#\/hw\/new(?:\?(.*))?$/,      query: true, fn: m => viewHwNew(ROOT, m[1] || "") },
@@ -414,6 +417,7 @@ function updateNav(hash) {
       (h === "#/compose" && hash.split("?")[0] === "#/launch") ||   // one "New run" item covers both modes
       (h === "#/launch" && hash === "#/launch") ||
       (h === "#/typologies" && (hash === "#/typologies" || hash.startsWith("#/typology/"))) ||
+      (h === "#/speakers" && (hash === "#/speakers" || hash.startsWith("#/speaker/"))) ||
       (h === "#/hw" && hash === "#/hw") ||
       (h === "#/hw/quick" && hash.startsWith("#/hw/quick")) ||
       (h === "#/hw/new" && (hash === "#/hw/new" || hash === "#/hw/launch")) ||
