@@ -1,0 +1,7383 @@
+{
+ "case": "system_runs/two_way_library/cases/FAV-006__10in",
+ "case_name": "FAV-006__10in",
+ "cohort": "EPW6",
+ "frozen_38": true,
+ "grid_signature": {
+  "n_offsets": 61,
+  "first_ms": -1.5,
+  "last_ms": 1.5,
+  "step_ms": 0.05,
+  "score_id": "speaker_l_spk_v1",
+  "module_sha": "9233844d04ebe7f4"
+ },
+ "l_spk": 2.9499215939954193,
+ "choice": {
+  "xo_hz": 800.0,
+  "crossover_type": "LR2",
+  "relative_delay_ms": 0.85,
+  "polarity_woofer": -1.0,
+  "delay_centre_ms": 0.0,
+  "delay_offset_ms": 0.85
+ },
+ "runner_up": {
+  "xo_hz": 800.0,
+  "crossover_type": "LR2",
+  "relative_delay_ms": 0.9,
+  "polarity_woofer": -1.0,
+  "l_spk": 3.0150344305833423,
+  "l_spk_installed_only": 2.995168526265309,
+  "delta_l_spk": 0.065112836587923
+ },
+ "terms": {
+  "l_spk_installed_only": 2.686427305597496
+ },
+ "diagnostics": {
+  "f_fitness": 8.926943683660587,
+  "crossover_dips": {
+   "status": "FAIL: vertical/oblique null",
+   "axis": "crossover_physics",
+   "detail": "on-axis smooth (ripple 1.947 dB) but v_m40 dips 9.387 dB > 6.000 dB in the crossover band",
+   "band_hz": [
+    565.685424949238,
+    1131.370849898476
+   ],
+   "worst_drop_db": 9.387025066771841,
+   "worst_direction": "v_m40",
+   "on_axis_ripple_db": 1.9467411560510897,
+   "dips": {
+    "v_m40": 9.387025066771841,
+    "v_m10": 0.0,
+    "v_p10": 9.16724253932334,
+    "v_p40": 4.406838039144901
+   },
+   "proves_absence": false,
+   "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+  },
+  "combo_table": [
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.463754881685396,
+    "l_spk_installed_only": 5.688455004975365
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.587237011426253,
+    "l_spk_installed_only": 5.794306655293781
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.580651001949393,
+    "l_spk_installed_only": 5.78848383636609
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.131284382385251,
+    "l_spk_installed_only": 6.491581939726938
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.602617743822059,
+    "l_spk_installed_only": 5.869484458780578
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.786207108184177,
+    "l_spk_installed_only": 6.114587022674554
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.144602686255829,
+    "l_spk_installed_only": 6.537037589235108
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.657665533629576,
+    "l_spk_installed_only": 5.901146071318886
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.438129361483443,
+    "l_spk_installed_only": 5.670870863250219
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.197432171792386,
+    "l_spk_installed_only": 5.440741220203854
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.0117149780091665,
+    "l_spk_installed_only": 5.257626598913064
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.8071979741647874,
+    "l_spk_installed_only": 5.0196204388638686
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.730645308026134,
+    "l_spk_installed_only": 4.90176527979339
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.741140381167694,
+    "l_spk_installed_only": 4.912734574497739
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.871688548297557,
+    "l_spk_installed_only": 5.132362830509715
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.0022196535875425,
+    "l_spk_installed_only": 5.34063445361023
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.988558800822734,
+    "l_spk_installed_only": 5.316177954537901
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.900046506195756,
+    "l_spk_installed_only": 5.196667162955427
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.769738067644566,
+    "l_spk_installed_only": 5.031505513608206
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.705442647721515,
+    "l_spk_installed_only": 4.985143388394965
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.780062889916577,
+    "l_spk_installed_only": 5.170775798354338
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.915277871020078,
+    "l_spk_installed_only": 5.364905515892875
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.963073383771395,
+    "l_spk_installed_only": 5.385085330326513
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.960999790080853,
+    "l_spk_installed_only": 5.390567190083582
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.917802981018597,
+    "l_spk_installed_only": 5.328150917513213
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.02444976911266,
+    "l_spk_installed_only": 5.489998959019037
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.507220780807657,
+    "l_spk_installed_only": 6.115913991719085
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.163809921774135,
+    "l_spk_installed_only": 6.86257629172283
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.026730958634667,
+    "l_spk_installed_only": 7.858804751472297
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.850974558578892,
+    "l_spk_installed_only": 7.655490636001373
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.15601331838929,
+    "l_spk_installed_only": 6.770862334132184
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.386030217827686,
+    "l_spk_installed_only": 5.839091832667984
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.749080339645603,
+    "l_spk_installed_only": 4.972784060814808
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.094762795327742,
+    "l_spk_installed_only": 3.9863234526890863
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.7031631522472277,
+    "l_spk_installed_only": 3.342659506295436
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.691841092546165,
+    "l_spk_installed_only": 3.209692861169179
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.678784270097741,
+    "l_spk_installed_only": 3.0268504432809777
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.5952039182261566,
+    "l_spk_installed_only": 2.7510781771425763
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.5557066885042197,
+    "l_spk_installed_only": 2.483088361463527
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.5078007722108513,
+    "l_spk_installed_only": 2.331915456057112
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.436566110285929,
+    "l_spk_installed_only": 2.269972243415494
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.4352150582384047,
+    "l_spk_installed_only": 2.3137110792858993
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.4753249478372115,
+    "l_spk_installed_only": 2.4117723212385496
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.512005280285708,
+    "l_spk_installed_only": 2.4990086085196808
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.50378566011524,
+    "l_spk_installed_only": 2.5818178087132084
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.3801900576967676,
+    "l_spk_installed_only": 2.6278483429162076
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.1430427690506417,
+    "l_spk_installed_only": 2.633253437478699
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 2.9499215939954193,
+    "l_spk_installed_only": 2.686427305597496
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.0150344305833423,
+    "l_spk_installed_only": 2.995168526265309
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.597988546855338,
+    "l_spk_installed_only": 3.803982032037581
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.541281016350672,
+    "l_spk_installed_only": 4.976328501604893
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.786103418187521,
+    "l_spk_installed_only": 6.515025041041589
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.245121611312276,
+    "l_spk_installed_only": 8.260811964776234
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 8.600063024504667,
+    "l_spk_installed_only": 9.891568685323012
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.046573553981872,
+    "l_spk_installed_only": 7.922280350771353
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.655131024839127,
+    "l_spk_installed_only": 6.253242101291688
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.958195546302099,
+    "l_spk_installed_only": 5.48352678329042
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.5447172690398006,
+    "l_spk_installed_only": 4.953619040918416
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.233330568187208,
+    "l_spk_installed_only": 4.486257102502018
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.088552043070373,
+    "l_spk_installed_only": 4.252833583181566
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.053392580293783,
+    "l_spk_installed_only": 4.139042882472533
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.5501782854243285,
+    "l_spk_installed_only": 4.049078292450053
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.652006721912408,
+    "l_spk_installed_only": 4.174100368774699
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.753349383375868,
+    "l_spk_installed_only": 4.294890532644825
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.436683460950482,
+    "l_spk_installed_only": 5.138980300071669
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.001192579743953,
+    "l_spk_installed_only": 4.578339703819094
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.085887293070832,
+    "l_spk_installed_only": 4.662418953513054
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.164477943981373,
+    "l_spk_installed_only": 4.7419675243666966
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.855741610229515,
+    "l_spk_installed_only": 4.35305989074015
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.601748418290072,
+    "l_spk_installed_only": 4.0532233312988595
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.405739744517624,
+    "l_spk_installed_only": 3.839092729545288
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.2655251025967535,
+    "l_spk_installed_only": 3.6945527919336154
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.1313874884020905,
+    "l_spk_installed_only": 3.5504449441271952
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.01731628501358,
+    "l_spk_installed_only": 3.426060957762507
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9548667602411838,
+    "l_spk_installed_only": 3.3664331898472035
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9550439734108065,
+    "l_spk_installed_only": 3.3875187265422735
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.005702206829766,
+    "l_spk_installed_only": 3.4711681396762
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.062208421086608,
+    "l_spk_installed_only": 3.5586919263670067
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.075747657063825,
+    "l_spk_installed_only": 3.5915612296621315
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.046196065235803,
+    "l_spk_installed_only": 3.5758522934443846
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.005364606920988,
+    "l_spk_installed_only": 3.5610021534276672
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.978322809035255,
+    "l_spk_installed_only": 3.576487752632753
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.960924343367645,
+    "l_spk_installed_only": 3.6065277316737263
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9467122746902894,
+    "l_spk_installed_only": 3.6405092704553708
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.948864163182524,
+    "l_spk_installed_only": 3.6966004289640573
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.01867086150393,
+    "l_spk_installed_only": 3.8386922892492983
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.246445930284149,
+    "l_spk_installed_only": 4.172301656041112
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.703566020444962,
+    "l_spk_installed_only": 4.7758443842995995
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.285276615670902,
+    "l_spk_installed_only": 5.514246816088139
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.188632476875464,
+    "l_spk_installed_only": 6.63913806115727
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.860363540676753,
+    "l_spk_installed_only": 6.2126653539203
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.304012618454965,
+    "l_spk_installed_only": 5.478344301168327
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.596362677052831,
+    "l_spk_installed_only": 4.509817328142749
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.008778004970436,
+    "l_spk_installed_only": 3.6318064669831904
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.635737814199555,
+    "l_spk_installed_only": 2.9754118725746386
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.498851038812634,
+    "l_spk_installed_only": 2.6149119561055967
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.5539377239746752,
+    "l_spk_installed_only": 2.54280047518994
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.677327391627766,
+    "l_spk_installed_only": 2.6266697100356744
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7805099863657676,
+    "l_spk_installed_only": 2.7022907518718497
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.844561244265541,
+    "l_spk_installed_only": 2.7407055281799604
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.874432102492607,
+    "l_spk_installed_only": 2.7502334909759023
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.875879859024818,
+    "l_spk_installed_only": 2.744518536393456
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8543470376197626,
+    "l_spk_installed_only": 2.727202432713586
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.812454679732511,
+    "l_spk_installed_only": 2.6986395581188356
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.744031041120539,
+    "l_spk_installed_only": 2.6523049917680077
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.641839930462978,
+    "l_spk_installed_only": 2.5858360809616396
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.5151052733803754,
+    "l_spk_installed_only": 2.5174988018833
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.3954739362333655,
+    "l_spk_installed_only": 2.4883576239858884
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.308272076051643,
+    "l_spk_installed_only": 2.551307261323647
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.3227610925492654,
+    "l_spk_installed_only": 2.821531006782874
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.6312622069965235,
+    "l_spk_installed_only": 3.4350093008281632
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.264096762261602,
+    "l_spk_installed_only": 4.375012826508968
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.157533875269328,
+    "l_spk_installed_only": 5.556304926215701
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.1630322868216485,
+    "l_spk_installed_only": 6.823266932806273
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 7.140232620467885,
+    "l_spk_installed_only": 8.0404018677107
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.999082503732844,
+    "l_spk_installed_only": 6.610119992855837
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.874262232789907,
+    "l_spk_installed_only": 5.178453845501661
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.148015551032546,
+    "l_spk_installed_only": 4.199551922428766
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.799973742751034,
+    "l_spk_installed_only": 3.6499905458905246
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.6957356444710148,
+    "l_spk_installed_only": 3.385372716421192
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.694629630653687,
+    "l_spk_installed_only": 3.2538094221505123
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7158933230302704,
+    "l_spk_installed_only": 3.1771427488492447
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.171304773507934,
+    "l_spk_installed_only": 3.2793246355433965
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.271828118074884,
+    "l_spk_installed_only": 3.403255483639494
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.429598799131551,
+    "l_spk_installed_only": 3.593924670565292
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.195853686234669,
+    "l_spk_installed_only": 4.537905828801785
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.730077514594903,
+    "l_spk_installed_only": 3.935314455689378
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.650913839252814,
+    "l_spk_installed_only": 3.8148288845859364
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.642335840425351,
+    "l_spk_installed_only": 3.789602371727609
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.544353361508696,
+    "l_spk_installed_only": 3.6648253796156247
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.420838419175597,
+    "l_spk_installed_only": 3.518366958355953
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.319959353182384,
+    "l_spk_installed_only": 3.4040881664835636
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.246860962417077,
+    "l_spk_installed_only": 3.3229472090145595
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.180787209100185,
+    "l_spk_installed_only": 3.246648104830842
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.11559896311844,
+    "l_spk_installed_only": 3.168571394237356
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.051626326896322,
+    "l_spk_installed_only": 3.0907408887425936
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.995542674543723,
+    "l_spk_installed_only": 3.022407529869199
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9549480192704776,
+    "l_spk_installed_only": 2.9746549780139317
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9714169927091794,
+    "l_spk_installed_only": 3.000539419945702
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9911380679947848,
+    "l_spk_installed_only": 3.0334655234270453
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9872812580019006,
+    "l_spk_installed_only": 3.0403517747949103
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.961800629639601,
+    "l_spk_installed_only": 3.0241425548100245
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9173005392256166,
+    "l_spk_installed_only": 2.9895034574804322
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8686999183586313,
+    "l_spk_installed_only": 2.9590470114012986
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8451884890498507,
+    "l_spk_installed_only": 2.9698472370390094
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.841739354114866,
+    "l_spk_installed_only": 3.018093666473116
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.894566625640336,
+    "l_spk_installed_only": 3.148479071893699
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.029674251566137,
+    "l_spk_installed_only": 3.3863785755655034
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.293939838602663,
+    "l_spk_installed_only": 3.7772145121221
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.65688951320758,
+    "l_spk_installed_only": 4.268291528666297
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.494059649187753,
+    "l_spk_installed_only": 5.32068454383951
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.989142762609049,
+    "l_spk_installed_only": 4.656746619373033
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.5861529788751625,
+    "l_spk_installed_only": 4.077554291053726
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.204917306723203,
+    "l_spk_installed_only": 3.491878525666618
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.950564298450254,
+    "l_spk_installed_only": 3.0606581698866666
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8865345761766203,
+    "l_spk_installed_only": 2.8967626333155967
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9013011701561915,
+    "l_spk_installed_only": 2.8641591813185228
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9534980443954413,
+    "l_spk_installed_only": 2.895878399142327
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.020161704661798,
+    "l_spk_installed_only": 2.9560579326971936
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.085744857543711,
+    "l_spk_installed_only": 3.0138846515779076
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.133063630514262,
+    "l_spk_installed_only": 3.0470236211224995
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.160571241622331,
+    "l_spk_installed_only": 3.060399504206325
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.159051062501156,
+    "l_spk_installed_only": 3.0441788388212325
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.130932173721254,
+    "l_spk_installed_only": 3.0026379669648913
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.076314129381037,
+    "l_spk_installed_only": 2.9366740523538417
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9966426130079467,
+    "l_spk_installed_only": 2.8486224646436757
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.896221000358541,
+    "l_spk_installed_only": 2.7447233181210025
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.789134582300795,
+    "l_spk_installed_only": 2.6446089679462106
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.694712348853699,
+    "l_spk_installed_only": 2.568616974495934
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.62902024716046,
+    "l_spk_installed_only": 2.5625354310139317
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.627253614164129,
+    "l_spk_installed_only": 2.6745864853385433
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7464134457185665,
+    "l_spk_installed_only": 2.964712768197298
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.054352027534426,
+    "l_spk_installed_only": 3.4847061935735466
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.50231387228915,
+    "l_spk_installed_only": 4.14932879449338
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.006804626221064,
+    "l_spk_installed_only": 4.8505243340461295
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.78325786086555,
+    "l_spk_installed_only": 5.836101752098634
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.034230152901619,
+    "l_spk_installed_only": 4.860250613994507
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.461482891680029,
+    "l_spk_installed_only": 4.061136754637808
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.067173477808988,
+    "l_spk_installed_only": 3.4691868698734982
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.895159597089929,
+    "l_spk_installed_only": 3.153175195707419
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.866692464606974,
+    "l_spk_installed_only": 3.0364122916848832
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.911582715535609,
+    "l_spk_installed_only": 3.031077286908192
+   },
+   {
+    "xo_hz": 800.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9766254650949184,
+    "l_spk_installed_only": 3.0630280674066093
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.668203227379088,
+    "l_spk_installed_only": 5.864313865588185
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.870055804196455,
+    "l_spk_installed_only": 6.053521383074838
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.921843713542439,
+    "l_spk_installed_only": 6.13562360992985
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.917956494061199,
+    "l_spk_installed_only": 6.137696564597849
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.841667080513572,
+    "l_spk_installed_only": 6.082147050216216
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.143704459695827,
+    "l_spk_installed_only": 6.475419696681976
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.640051461341505,
+    "l_spk_installed_only": 7.063542239278728
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.157891589143757,
+    "l_spk_installed_only": 6.423805132902967
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.661331047965508,
+    "l_spk_installed_only": 7.093409625643568
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.742410222302482,
+    "l_spk_installed_only": 6.016448451260757
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.731875561396085,
+    "l_spk_installed_only": 6.055528712686384
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.331430797660042,
+    "l_spk_installed_only": 5.568182763168852
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.161833387785718,
+    "l_spk_installed_only": 5.329483151924712
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.090013383486302,
+    "l_spk_installed_only": 5.23789492354765
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.219166623655175,
+    "l_spk_installed_only": 5.453121015096235
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.315076963955373,
+    "l_spk_installed_only": 5.619339294966667
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.230910303897976,
+    "l_spk_installed_only": 5.49401408436872
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.092715702858467,
+    "l_spk_installed_only": 5.304886502842221
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.938382607562039,
+    "l_spk_installed_only": 5.100078830422311
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.807447118711362,
+    "l_spk_installed_only": 4.966650653412029
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.782223488725585,
+    "l_spk_installed_only": 5.040508554483724
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.775009969179154,
+    "l_spk_installed_only": 5.070469808375702
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.72695219114123,
+    "l_spk_installed_only": 4.9688726096721005
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.650895742999564,
+    "l_spk_installed_only": 4.90401136436471
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.570409798611317,
+    "l_spk_installed_only": 4.800801759444189
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.672321690203503,
+    "l_spk_installed_only": 4.953890148265748
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.157257086969381,
+    "l_spk_installed_only": 5.604802316437718
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.789607728000249,
+    "l_spk_installed_only": 6.310085035198695
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.416280422128145,
+    "l_spk_installed_only": 7.005817942254748
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.003475104769931,
+    "l_spk_installed_only": 7.7807811235644575
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.905532364386582,
+    "l_spk_installed_only": 7.628449032719281
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.32385508636999,
+    "l_spk_installed_only": 6.960293240696661
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.597201678466931,
+    "l_spk_installed_only": 6.011920699154147
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.834403088098167,
+    "l_spk_installed_only": 4.904582060580844
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.325405270327787,
+    "l_spk_installed_only": 4.15068007100766
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.25163009352986,
+    "l_spk_installed_only": 3.97893521309709
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.071922375925422,
+    "l_spk_installed_only": 3.561703778303966
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.78630792134875,
+    "l_spk_installed_only": 3.0129958411502646
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.656397860568261,
+    "l_spk_installed_only": 2.5760863610985822
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.5822137138799857,
+    "l_spk_installed_only": 2.3578295601131076
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.473406043357611,
+    "l_spk_installed_only": 2.255596198522002
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.458617662889835,
+    "l_spk_installed_only": 2.3057327372424252
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.5407788112592145,
+    "l_spk_installed_only": 2.443523390807103
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.6386300544449153,
+    "l_spk_installed_only": 2.5716624188322923
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.6610055570704416,
+    "l_spk_installed_only": 2.6896046924642176
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.5334053838382102,
+    "l_spk_installed_only": 2.7481032879455167
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.3195623184017338,
+    "l_spk_installed_only": 2.7455084925598086
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.093419361440233,
+    "l_spk_installed_only": 2.753619879907421
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.137872762023206,
+    "l_spk_installed_only": 3.07622643032843
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.8109093402798453,
+    "l_spk_installed_only": 4.0003283988653875
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.8095852524367775,
+    "l_spk_installed_only": 5.275054589999679
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.0679034179752325,
+    "l_spk_installed_only": 6.829972951737474
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.624850011689048,
+    "l_spk_installed_only": 8.698192454238828
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 8.275525838965065,
+    "l_spk_installed_only": 9.480860159676265
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.518845562607805,
+    "l_spk_installed_only": 7.325169139845467
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.240877835218763,
+    "l_spk_installed_only": 5.772839104139855
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.596007902725374,
+    "l_spk_installed_only": 5.012151135152735
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.266388019509916,
+    "l_spk_installed_only": 4.530441710202682
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.05800576848088,
+    "l_spk_installed_only": 4.142358032651515
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.9953692326363788,
+    "l_spk_installed_only": 3.9983102842354143
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.067253643396331,
+    "l_spk_installed_only": 3.9899273410824705
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.608342600939322,
+    "l_spk_installed_only": 4.040017767436137
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.660871541484552,
+    "l_spk_installed_only": 4.101788764938412
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.735371004898294,
+    "l_spk_installed_only": 4.189996913418811
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.807752833793183,
+    "l_spk_installed_only": 4.2762225577893815
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.924470126822932,
+    "l_spk_installed_only": 4.415654962493861
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.232074374785307,
+    "l_spk_installed_only": 4.78750171249567
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.422742607652629,
+    "l_spk_installed_only": 5.010474333797166
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.232069390235086,
+    "l_spk_installed_only": 4.765417226614655
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.802167781241175,
+    "l_spk_installed_only": 5.4886848955215
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.8746732848341345,
+    "l_spk_installed_only": 4.353236643516122
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.713549716497764,
+    "l_spk_installed_only": 4.174841799727854
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.421866992737509,
+    "l_spk_installed_only": 3.8216388804282992
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.239373197896972,
+    "l_spk_installed_only": 3.594938024413728
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.126400221987802,
+    "l_spk_installed_only": 3.45478348020628
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.111241280402519,
+    "l_spk_installed_only": 3.442058860076992
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.155850797586907,
+    "l_spk_installed_only": 3.5044010137723394
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.19591559838634,
+    "l_spk_installed_only": 3.5542725406931637
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.178347669523161,
+    "l_spk_installed_only": 3.5279150232967775
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.12004674479693,
+    "l_spk_installed_only": 3.4568772878146734
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.042597527489115,
+    "l_spk_installed_only": 3.375120011378377
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.985836032683432,
+    "l_spk_installed_only": 3.329197863171119
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9204459136951617,
+    "l_spk_installed_only": 3.2736075674563097
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8646358492748316,
+    "l_spk_installed_only": 3.23154581961316
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8182168928281115,
+    "l_spk_installed_only": 3.2112735288824137
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.825198458339008,
+    "l_spk_installed_only": 3.2735176803923975
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.986370382105229,
+    "l_spk_installed_only": 3.547923546129434
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.3322405467025344,
+    "l_spk_installed_only": 4.0495305385161675
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.820950792407496,
+    "l_spk_installed_only": 4.710748204261232
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.364282258245863,
+    "l_spk_installed_only": 5.424265554773041
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.9096089095128175,
+    "l_spk_installed_only": 6.132785509275559
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.238122326490524,
+    "l_spk_installed_only": 6.561656135686377
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.663636266019867,
+    "l_spk_installed_only": 5.8370198504548405
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.829260548866721,
+    "l_spk_installed_only": 4.738878021726467
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.1372550451858014,
+    "l_spk_installed_only": 3.7484743341402718
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.719888470076951,
+    "l_spk_installed_only": 3.033605228330246
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.6785474092232686,
+    "l_spk_installed_only": 2.770894131690569
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7293129510279237,
+    "l_spk_installed_only": 2.6882724528455393
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7632187543483706,
+    "l_spk_installed_only": 2.629887219578116
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7804552620044105,
+    "l_spk_installed_only": 2.5827275981895363
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7893112695874276,
+    "l_spk_installed_only": 2.5561024145174644
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8002354361409534,
+    "l_spk_installed_only": 2.554566937371421
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8164309472597138,
+    "l_spk_installed_only": 2.577578573412456
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8153746560516204,
+    "l_spk_installed_only": 2.5968564079333385
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7848645741160585,
+    "l_spk_installed_only": 2.5995666463855827
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7158106567174323,
+    "l_spk_installed_only": 2.5815298144640506
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.6118079448955664,
+    "l_spk_installed_only": 2.5389219089547197
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.4902939266881714,
+    "l_spk_installed_only": 2.5089345602142363
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.416679573070456,
+    "l_spk_installed_only": 2.576663277695869
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.487522396741503,
+    "l_spk_installed_only": 2.9072909794143005
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8231978755979026,
+    "l_spk_installed_only": 3.5690389740249624
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.518647586284592,
+    "l_spk_installed_only": 4.596368857359741
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.4808451696850735,
+    "l_spk_installed_only": 5.867475982934386
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.545079298601855,
+    "l_spk_installed_only": 7.209596945146982
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.849710927440199,
+    "l_spk_installed_only": 7.575599183195811
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.619863326166559,
+    "l_spk_installed_only": 5.994119718483434
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.655592294836593,
+    "l_spk_installed_only": 4.699182503996418
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.04907304196618,
+    "l_spk_installed_only": 3.8053508402890084
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7688388171579748,
+    "l_spk_installed_only": 3.298647446889409
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.68300498539853,
+    "l_spk_installed_only": 3.0786211357270314
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.6790135674524773,
+    "l_spk_installed_only": 2.987347472180997
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7008779605087545,
+    "l_spk_installed_only": 2.943997347512953
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.10105898019051,
+    "l_spk_installed_only": 3.0068724675931193
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.152665670589693,
+    "l_spk_installed_only": 3.079576976764698
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.234847225211888,
+    "l_spk_installed_only": 3.192916300774449
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.346818396134566,
+    "l_spk_installed_only": 3.344711364022671
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.520394687902837,
+    "l_spk_installed_only": 3.573019807572835
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.737660564473234,
+    "l_spk_installed_only": 3.853827894403564
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.8669222849556055,
+    "l_spk_installed_only": 4.0225889225067055
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.933427486281679,
+    "l_spk_installed_only": 4.111322882163686
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.609644355548175,
+    "l_spk_installed_only": 4.960272282223218
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.7297805628362175,
+    "l_spk_installed_only": 3.860897673641748
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.433088573979454,
+    "l_spk_installed_only": 3.4839099136096205
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.217640620924492,
+    "l_spk_installed_only": 3.1989137140643296
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.008003660702281,
+    "l_spk_installed_only": 2.913021831675855
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8840009666061137,
+    "l_spk_installed_only": 2.733258939227885
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8045606295836567,
+    "l_spk_installed_only": 2.612925291436235
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8057024598281113,
+    "l_spk_installed_only": 2.5966418000364184
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.843446549677603,
+    "l_spk_installed_only": 2.6300942728355494
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.893235804139373,
+    "l_spk_installed_only": 2.6828468651981505
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9224716104715087,
+    "l_spk_installed_only": 2.7134002960816206
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9220608069597227,
+    "l_spk_installed_only": 2.711025606621405
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9029638683262293,
+    "l_spk_installed_only": 2.691244273838847
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.856144154050155,
+    "l_spk_installed_only": 2.6455519217604384
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.815641729242225,
+    "l_spk_installed_only": 2.620026633025347
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.789798484178892,
+    "l_spk_installed_only": 2.6286915058921254
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.818344484035424,
+    "l_spk_installed_only": 2.721708407261109
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9123667639787145,
+    "l_spk_installed_only": 2.9070921889375323
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.096427503709904,
+    "l_spk_installed_only": 3.2165927313728577
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.361394991357521,
+    "l_spk_installed_only": 3.6279145764453453
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.700613793110806,
+    "l_spk_installed_only": 4.1195381158608635
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.0629743560866025,
+    "l_spk_installed_only": 4.617971364158237
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.502001793037559,
+    "l_spk_installed_only": 5.181662375880332
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.112994082985547,
+    "l_spk_installed_only": 4.670568482020042
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.48396239076358,
+    "l_spk_installed_only": 3.8122105865756297
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.082529894102623,
+    "l_spk_installed_only": 3.1961154288041853
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.849634069404747,
+    "l_spk_installed_only": 2.7765775955272716
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7581962235509923,
+    "l_spk_installed_only": 2.5567254896561216
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7571916002071135,
+    "l_spk_installed_only": 2.49231693960743
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.82727223109861,
+    "l_spk_installed_only": 2.53303493468967
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9035748017812177,
+    "l_spk_installed_only": 2.59353288973234
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.951266582059237,
+    "l_spk_installed_only": 2.627115798941101
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.967848859955931,
+    "l_spk_installed_only": 2.634313792301585
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.954044168719024,
+    "l_spk_installed_only": 2.620459623714191
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9193210781482732,
+    "l_spk_installed_only": 2.5769010712350657
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8646856631775157,
+    "l_spk_installed_only": 2.5052719546374176
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7918259557445855,
+    "l_spk_installed_only": 2.4279409599702237
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.714814783097962,
+    "l_spk_installed_only": 2.367409756575941
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.6471850155756185,
+    "l_spk_installed_only": 2.343736895285676
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.6226106919096193,
+    "l_spk_installed_only": 2.4066888961746393
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.704283669588752,
+    "l_spk_installed_only": 2.6445487224988895
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.931468949853709,
+    "l_spk_installed_only": 3.0900685679354893
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.3217924791727445,
+    "l_spk_installed_only": 3.721108844511339
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.837713943209609,
+    "l_spk_installed_only": 4.4590467362293165
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.457263258232417,
+    "l_spk_installed_only": 5.269878011219971
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.686640854562832,
+    "l_spk_installed_only": 5.537808762508925
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.9366072931887315,
+    "l_spk_installed_only": 4.529087102566248
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.416416881499078,
+    "l_spk_installed_only": 3.7648839104301386
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.0900419985529854,
+    "l_spk_installed_only": 3.2312390570540446
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.918151336018295,
+    "l_spk_installed_only": 2.909536998581415
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8542501000764946,
+    "l_spk_installed_only": 2.7589961561980383
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.857251369372957,
+    "l_spk_installed_only": 2.704262229310247
+   },
+   {
+    "xo_hz": 900.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8832586591305134,
+    "l_spk_installed_only": 2.6914639157270983
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.170025675305567,
+    "l_spk_installed_only": 6.362524683903403
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.448149389250657,
+    "l_spk_installed_only": 6.6397516557536065
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.462236373305798,
+    "l_spk_installed_only": 6.688380997693894
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.256048886175405,
+    "l_spk_installed_only": 6.4228729006449345
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.075830851554658,
+    "l_spk_installed_only": 6.2352791999998605
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.0797197751776615,
+    "l_spk_installed_only": 6.258194498633989
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.352208095606528,
+    "l_spk_installed_only": 6.5614103084421735
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.304970591954807,
+    "l_spk_installed_only": 6.459782916579263
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.239319347923924,
+    "l_spk_installed_only": 6.41091529914452
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.072274574663288,
+    "l_spk_installed_only": 6.264999398431938
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.138437331315352,
+    "l_spk_installed_only": 6.414756985979805
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.806222453825679,
+    "l_spk_installed_only": 6.009661177121596
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.1152494407262274,
+    "l_spk_installed_only": 6.368127917067383
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.714412924687318,
+    "l_spk_installed_only": 5.862300369132679
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.943784822827681,
+    "l_spk_installed_only": 6.192645091092623
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.908137463213187,
+    "l_spk_installed_only": 6.203032737519489
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.7341554210336945,
+    "l_spk_installed_only": 5.945374092595111
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.587266905584949,
+    "l_spk_installed_only": 5.728638188352716
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.465093111374575,
+    "l_spk_installed_only": 5.5499267882622085
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.230942488816814,
+    "l_spk_installed_only": 5.281727362308969
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.119034113857435,
+    "l_spk_installed_only": 5.247033749379743
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.013422556494734,
+    "l_spk_installed_only": 5.165897063476503
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.879100970092058,
+    "l_spk_installed_only": 4.948852597927771
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.753220881102992,
+    "l_spk_installed_only": 4.832109427454371
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.590144554659903,
+    "l_spk_installed_only": 4.63470182799549
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.66747774891066,
+    "l_spk_installed_only": 4.756524615325992
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.067542652699871,
+    "l_spk_installed_only": 5.333640170856889
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.596033350693486,
+    "l_spk_installed_only": 5.901854804975727
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.9903913256084484,
+    "l_spk_installed_only": 6.313549758512693
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.209569722772816,
+    "l_spk_installed_only": 6.656996183225029
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.1271272924842535,
+    "l_spk_installed_only": 6.5192600120745245
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.184860396007684,
+    "l_spk_installed_only": 6.6631923119516525
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.919959898061662,
+    "l_spk_installed_only": 7.568096766807254
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.76840355682635,
+    "l_spk_installed_only": 5.966701238684493
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.197917241953745,
+    "l_spk_installed_only": 5.171172298363369
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.129227850809247,
+    "l_spk_installed_only": 5.062509528289274
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.689850979599853,
+    "l_spk_installed_only": 4.283409435662471
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.108619422599217,
+    "l_spk_installed_only": 3.3758888358788095
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.852442788791488,
+    "l_spk_installed_only": 2.7246766596646594
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.731431832959229,
+    "l_spk_installed_only": 2.397348663653864
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.5756255349472195,
+    "l_spk_installed_only": 2.235858058177348
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.502464090841875,
+    "l_spk_installed_only": 2.3079973944902115
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.629758504938502,
+    "l_spk_installed_only": 2.481256695929988
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.82271048855603,
+    "l_spk_installed_only": 2.629661347236608
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.8880413980580446,
+    "l_spk_installed_only": 2.787462251791501
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.739745214329436,
+    "l_spk_installed_only": 2.8763213286043143
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.512441113706867,
+    "l_spk_installed_only": 2.8771807412640027
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.3134003249540838,
+    "l_spk_installed_only": 2.835898280053641
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.303190303384592,
+    "l_spk_installed_only": 3.15153911868143
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.03177396652667,
+    "l_spk_installed_only": 4.149987764075508
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.028455847992886,
+    "l_spk_installed_only": 5.485947625147052
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.28338812396453,
+    "l_spk_installed_only": 7.087422744770748
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.565103659630476,
+    "l_spk_installed_only": 8.600310309131727
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.618826243841211,
+    "l_spk_installed_only": 7.442256962642931
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.7219024863487125,
+    "l_spk_installed_only": 6.271711045552719
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.924966543055437,
+    "l_spk_installed_only": 5.2544324586703155
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.531293508610318,
+    "l_spk_installed_only": 4.781702035398735
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.2971998909685745,
+    "l_spk_installed_only": 4.375065817920557
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.1426589801695695,
+    "l_spk_installed_only": 4.041695010654581
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.136599426462823,
+    "l_spk_installed_only": 3.9726404872858727
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.253227356352126,
+    "l_spk_installed_only": 4.023729112751997
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.082199132746982,
+    "l_spk_installed_only": 4.520666408266435
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.107416167631154,
+    "l_spk_installed_only": 4.54130543079824
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.064596795845054,
+    "l_spk_installed_only": 4.474072601809394
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.954874918270883,
+    "l_spk_installed_only": 4.3274840573580855
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.8805287210318165,
+    "l_spk_installed_only": 4.228533309902523
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.867913735203567,
+    "l_spk_installed_only": 4.205164459338933
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.88737167875119,
+    "l_spk_installed_only": 4.221346200790965
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.939176525407107,
+    "l_spk_installed_only": 4.286887727331743
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.91789625422636,
+    "l_spk_installed_only": 4.278088844105067
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.892746835450744,
+    "l_spk_installed_only": 4.275754884551277
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.8992549348404975,
+    "l_spk_installed_only": 4.307270200616147
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.796633694765249,
+    "l_spk_installed_only": 4.184955511863228
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.1921270740776055,
+    "l_spk_installed_only": 4.671487758914729
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.771126373995228,
+    "l_spk_installed_only": 4.134020856750965
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.771070192575996,
+    "l_spk_installed_only": 4.127087528687509
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.731104332779577,
+    "l_spk_installed_only": 4.066962728902334
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.655543212858685,
+    "l_spk_installed_only": 3.9488228210912526
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.592279099725597,
+    "l_spk_installed_only": 3.838013308798625
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.492531999784917,
+    "l_spk_installed_only": 3.6906146747020947
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.330927407360917,
+    "l_spk_installed_only": 3.4882002482176375
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.222637345684159,
+    "l_spk_installed_only": 3.369273695228363
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.1310487525316635,
+    "l_spk_installed_only": 3.2734944137240753
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.036094027015746,
+    "l_spk_installed_only": 3.1720822596720963
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9345613803716044,
+    "l_spk_installed_only": 3.073133210390614
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8992446895336768,
+    "l_spk_installed_only": 3.0788482188456694
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.971860044338956,
+    "l_spk_installed_only": 3.239602461009268
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.189085217908748,
+    "l_spk_installed_only": 3.5823255563368104
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.477493402431171,
+    "l_spk_installed_only": 3.999739615144531
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.780677641474156,
+    "l_spk_installed_only": 4.424615598781455
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.02245737910302,
+    "l_spk_installed_only": 4.775902991707021
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.211246214732221,
+    "l_spk_installed_only": 5.073699961957807
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.381845424425894,
+    "l_spk_installed_only": 5.335847075309919
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.998508219858802,
+    "l_spk_installed_only": 6.105551022335988
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.967755498456022,
+    "l_spk_installed_only": 4.748316248704623
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.487224097938058,
+    "l_spk_installed_only": 4.009092845008552
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.2786739176786295,
+    "l_spk_installed_only": 3.5608180043497812
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.088243458563829,
+    "l_spk_installed_only": 3.1374062826627243
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.91074884483705,
+    "l_spk_installed_only": 2.7322095476171704
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.807095287587919,
+    "l_spk_installed_only": 2.4679195362580106
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.772560965495287,
+    "l_spk_installed_only": 2.3592472053851825
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7898856224959148,
+    "l_spk_installed_only": 2.3613019029850317
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.839700608647115,
+    "l_spk_installed_only": 2.456957377273403
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8872539538733526,
+    "l_spk_installed_only": 2.5622406496562187
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.909927099097216,
+    "l_spk_installed_only": 2.6260256818000665
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.88515663414652,
+    "l_spk_installed_only": 2.6444049093798103
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.790645010799935,
+    "l_spk_installed_only": 2.640795112357133
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.675042097429415,
+    "l_spk_installed_only": 2.625549837990057
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.597057366746599,
+    "l_spk_installed_only": 2.682503769724721
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.6987064610029616,
+    "l_spk_installed_only": 3.000344963739394
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.014159470333666,
+    "l_spk_installed_only": 3.644746554115294
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.663982738673863,
+    "l_spk_installed_only": 4.626975239763629
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.556836422022039,
+    "l_spk_installed_only": 5.81462067063589
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.587778510088414,
+    "l_spk_installed_only": 7.1039560934655785
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.50413702892615,
+    "l_spk_installed_only": 5.699937155892213
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.834847157550373,
+    "l_spk_installed_only": 4.760090075857258
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.33701103906499,
+    "l_spk_installed_only": 3.9865872315597137
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.004310064120366,
+    "l_spk_installed_only": 3.440659196218837
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.842075772086874,
+    "l_spk_installed_only": 3.1229971487365544
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7873697533377473,
+    "l_spk_installed_only": 2.9584475710822447
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.7805985594561076,
+    "l_spk_installed_only": 2.87646749186334
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8064128640602566,
+    "l_spk_installed_only": 2.8570130489845393
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.572436418241171,
+    "l_spk_installed_only": 3.4514503381929766
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.515395850888901,
+    "l_spk_installed_only": 3.3664812685013734
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.480625518567155,
+    "l_spk_installed_only": 3.3123092514283172
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.40574661171688,
+    "l_spk_installed_only": 3.213378848199831
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.339827042617509,
+    "l_spk_installed_only": 3.1335186447353123
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.2796823327553,
+    "l_spk_installed_only": 3.0699762047206574
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.265922005130889,
+    "l_spk_installed_only": 3.072792095754446
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.284047625924762,
+    "l_spk_installed_only": 3.1216078455161345
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.305862161025223,
+    "l_spk_installed_only": 3.1779571483982734
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.326687728544427,
+    "l_spk_installed_only": 3.2315062104792496
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.368574330939298,
+    "l_spk_installed_only": 3.303518113135272
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.458559409227251,
+    "l_spk_installed_only": 3.420545283030952
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.901667036133216,
+    "l_spk_installed_only": 3.9593576370958394
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.525633055730938,
+    "l_spk_installed_only": 3.4577156733214593
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.397775085134901,
+    "l_spk_installed_only": 3.25972987279028
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.344743417977259,
+    "l_spk_installed_only": 3.1568964410213107
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.3290002875254725,
+    "l_spk_installed_only": 3.103721565788958
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.310849689899637,
+    "l_spk_installed_only": 3.0491009841156105
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.282695138111878,
+    "l_spk_installed_only": 2.98341876598655
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.242545394529634,
+    "l_spk_installed_only": 2.9063821080576293
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.176820553883767,
+    "l_spk_installed_only": 2.8042530200243014
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.099384196458898,
+    "l_spk_installed_only": 2.707788195654798
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.045493916417954,
+    "l_spk_installed_only": 2.6511348240328267
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9967847416084346,
+    "l_spk_installed_only": 2.612037307269291
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9765593000925925,
+    "l_spk_installed_only": 2.6196513683311773
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.989426043440345,
+    "l_spk_installed_only": 2.6950553135256445
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.046839838348163,
+    "l_spk_installed_only": 2.8409967441348822
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.1462546225139585,
+    "l_spk_installed_only": 3.052582814416873
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.263137008261888,
+    "l_spk_installed_only": 3.295507926672961
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.388905172489566,
+    "l_spk_installed_only": 3.5448959694915736
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.532095976366694,
+    "l_spk_installed_only": 3.80235093334285
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.781011877743948,
+    "l_spk_installed_only": 4.162443282778952
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.3235182459193275,
+    "l_spk_installed_only": 4.836104646732759
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.555031711921101,
+    "l_spk_installed_only": 3.8032811188118565
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.164613893195336,
+    "l_spk_installed_only": 3.181102634439532
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9653839211429203,
+    "l_spk_installed_only": 2.772280491787008
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9007986060391926,
+    "l_spk_installed_only": 2.5491852527168746
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.905137219135857,
+    "l_spk_installed_only": 2.4470939248936174
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9322246342014306,
+    "l_spk_installed_only": 2.4156405876205094
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.943574132378333,
+    "l_spk_installed_only": 2.4419528292382218
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9572824113222627,
+    "l_spk_installed_only": 2.4817778913928086
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.96678708726742,
+    "l_spk_installed_only": 2.515082559929734
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9685561725517466,
+    "l_spk_installed_only": 2.536715935008673
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9606606321274413,
+    "l_spk_installed_only": 2.544692126670146
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9436245034488953,
+    "l_spk_installed_only": 2.539038868489637
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9102906570906932,
+    "l_spk_installed_only": 2.5098766220386572
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.873107161612961,
+    "l_spk_installed_only": 2.4907506874039473
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8457432912174796,
+    "l_spk_installed_only": 2.5612474483867804
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9034352226095326,
+    "l_spk_installed_only": 2.7757239803187783
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.0752856810067435,
+    "l_spk_installed_only": 3.1467853205827074
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.399037034737494,
+    "l_spk_installed_only": 3.6976891525713236
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.900078840824922,
+    "l_spk_installed_only": 4.415575453034338
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.557556768581539,
+    "l_spk_installed_only": 5.25695066417285
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.781743875275067,
+    "l_spk_installed_only": 4.233461769453655
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.330108418455126,
+    "l_spk_installed_only": 3.551853388906032
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.070007584209739,
+    "l_spk_installed_only": 3.0780468759469857
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9396354844980896,
+    "l_spk_installed_only": 2.7753291111343446
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.893458979587329,
+    "l_spk_installed_only": 2.6059581865302723
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8852709520170046,
+    "l_spk_installed_only": 2.5217986023308265
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.8833952045752618,
+    "l_spk_installed_only": 2.5055242189777704
+   },
+   {
+    "xo_hz": 1000.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.89388161994438,
+    "l_spk_installed_only": 2.5069448588424788
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.969648043266798,
+    "l_spk_installed_only": 7.12059109501197
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.6663850014770105,
+    "l_spk_installed_only": 7.9183994047678095
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.467762348829436,
+    "l_spk_installed_only": 7.727692457680144
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.9425603729058345,
+    "l_spk_installed_only": 7.0282683749001995
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.717892006273008,
+    "l_spk_installed_only": 6.77465344938927
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.416305821740925,
+    "l_spk_installed_only": 6.434974276042714
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.7824235112095455,
+    "l_spk_installed_only": 6.869876620245587
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.70401415779609,
+    "l_spk_installed_only": 6.712427089302756
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.630298096133294,
+    "l_spk_installed_only": 6.6419222067759875
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.521522046869482,
+    "l_spk_installed_only": 6.545239518693301
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.427782807740154,
+    "l_spk_installed_only": 6.509311189845656
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.231742774042619,
+    "l_spk_installed_only": 6.276033987861597
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.192902757121786,
+    "l_spk_installed_only": 6.217420819033844
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.3183149614397,
+    "l_spk_installed_only": 6.37617564895137
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.878725571416183,
+    "l_spk_installed_only": 7.131523830394899
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.698207066663178,
+    "l_spk_installed_only": 6.968884734408844
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.93422201391998,
+    "l_spk_installed_only": 7.181412640648824
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.4545458496334085,
+    "l_spk_installed_only": 6.5224993296211675
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.942392394158893,
+    "l_spk_installed_only": 7.053001118903179
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.198070566287468,
+    "l_spk_installed_only": 6.120672888018749
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.965827375088407,
+    "l_spk_installed_only": 5.938746436910275
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.776604577977209,
+    "l_spk_installed_only": 5.763001841975209
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.528088102055968,
+    "l_spk_installed_only": 5.381538797771224
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.3483119585222365,
+    "l_spk_installed_only": 5.2166216246031825
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.117333679621517,
+    "l_spk_installed_only": 4.91977052859557
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.101853291475679,
+    "l_spk_installed_only": 4.924055581502078
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.406682030914757,
+    "l_spk_installed_only": 5.425890486016467
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.741753982940434,
+    "l_spk_installed_only": 5.735907245505725
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.880170261085965,
+    "l_spk_installed_only": 5.82238176121365
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.884470475125623,
+    "l_spk_installed_only": 5.932298904005523
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.605968735345819,
+    "l_spk_installed_only": 5.5553514994337245
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.608887096870939,
+    "l_spk_installed_only": 5.647868227453472
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.211381220525464,
+    "l_spk_installed_only": 6.392723494562201
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.540704432312362,
+    "l_spk_installed_only": 6.60232570352413
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.657768146177993,
+    "l_spk_installed_only": 6.698212662198342
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.8367354713558095,
+    "l_spk_installed_only": 6.986823518853309
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.789243897302137,
+    "l_spk_installed_only": 5.411205057573213
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.826999951118969,
+    "l_spk_installed_only": 4.068199962606073
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.462311558405709,
+    "l_spk_installed_only": 3.1514481227173183
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.243443534374863,
+    "l_spk_installed_only": 2.5853919515209554
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.781491819696176,
+    "l_spk_installed_only": 2.3062799718275313
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.602129607664285,
+    "l_spk_installed_only": 2.3070460149649774
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.8050722202254423,
+    "l_spk_installed_only": 2.5549845761581214
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.09577949738015,
+    "l_spk_installed_only": 2.7574443024275754
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.238781793149651,
+    "l_spk_installed_only": 2.966448522494715
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.096261106220576,
+    "l_spk_installed_only": 3.108847434477596
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.848670804442154,
+    "l_spk_installed_only": 3.1037084633213725
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.690054365689032,
+    "l_spk_installed_only": 2.9637921790839235
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.560162169862468,
+    "l_spk_installed_only": 3.113271784929565
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.21955413902296,
+    "l_spk_installed_only": 4.046383746647438
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.297780400562763,
+    "l_spk_installed_only": 5.5663447807975315
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.167422825758475,
+    "l_spk_installed_only": 8.02459153438318
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.129819970410804,
+    "l_spk_installed_only": 7.837550279283326
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.842611237241941,
+    "l_spk_installed_only": 6.218665481644993
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.165008511291472,
+    "l_spk_installed_only": 5.226807020620839
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.892804187210832,
+    "l_spk_installed_only": 4.817122847908232
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.76242736621019,
+    "l_spk_installed_only": 4.722842911151905
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.608068544613959,
+    "l_spk_installed_only": 4.437491108848912
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.468903770672545,
+    "l_spk_installed_only": 4.162224647347565
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.547733371174839,
+    "l_spk_installed_only": 4.207534187378509
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.750519657481181,
+    "l_spk_installed_only": 4.31954566222492
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.019918881500588,
+    "l_spk_installed_only": 5.369078153256035
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.259346170039178,
+    "l_spk_installed_only": 5.660305163232628
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.043056292813729,
+    "l_spk_installed_only": 5.369727950894106
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.645220397129109,
+    "l_spk_installed_only": 4.856737487590845
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.416051901381047,
+    "l_spk_installed_only": 4.564850305378355
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.247763285661824,
+    "l_spk_installed_only": 4.353040985603392
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.258548507420709,
+    "l_spk_installed_only": 4.362447287441846
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.275332841716812,
+    "l_spk_installed_only": 4.385427578035643
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.266872234410888,
+    "l_spk_installed_only": 4.3937248966484
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.220472091559355,
+    "l_spk_installed_only": 4.367970353059354
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.101139827316501,
+    "l_spk_installed_only": 4.237838878930395
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.013284699618604,
+    "l_spk_installed_only": 4.126594254468814
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.092066161466514,
+    "l_spk_installed_only": 4.215784775434578
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.303215448120401,
+    "l_spk_installed_only": 4.4729520817676525
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.671436166722335,
+    "l_spk_installed_only": 4.930061841709258
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.633319507383211,
+    "l_spk_installed_only": 4.862493670254247
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.842668497499691,
+    "l_spk_installed_only": 5.068183368330941
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.620247152557172,
+    "l_spk_installed_only": 4.718061229504366
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.639291961016823,
+    "l_spk_installed_only": 4.686704225534414
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.255133057454559,
+    "l_spk_installed_only": 4.196707289993696
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.978780368313002,
+    "l_spk_installed_only": 3.8772505473035004
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.796316810600237,
+    "l_spk_installed_only": 3.666270072764096
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.628316188995695,
+    "l_spk_installed_only": 3.4599421282925085
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.486012204808375,
+    "l_spk_installed_only": 3.289498705617002
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.372637688875409,
+    "l_spk_installed_only": 3.180339454066914
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.336910755179119,
+    "l_spk_installed_only": 3.206239318389146
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.436569301033799,
+    "l_spk_installed_only": 3.403591413513176
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.570440756945022,
+    "l_spk_installed_only": 3.6284213254746804
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.701332447942147,
+    "l_spk_installed_only": 3.8483587112901008
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.716710798282031,
+    "l_spk_installed_only": 3.9437627189986966
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.687725113672024,
+    "l_spk_installed_only": 4.0004347966434075
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.8908334535634825,
+    "l_spk_installed_only": 4.323987835818223
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.297124620934165,
+    "l_spk_installed_only": 4.8592786915752955
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.82904914714593,
+    "l_spk_installed_only": 5.495457774591141
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.151183495710437,
+    "l_spk_installed_only": 5.8419239428907455
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.938597575025359,
+    "l_spk_installed_only": 5.488640972288119
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.239798517540638,
+    "l_spk_installed_only": 4.44796418148564
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.580946115991509,
+    "l_spk_installed_only": 3.3721620284340377
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.205776578594611,
+    "l_spk_installed_only": 2.6292122917408474
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.034233822301131,
+    "l_spk_installed_only": 2.342230140814455
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9724524832465313,
+    "l_spk_installed_only": 2.3347466670566805
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.009556909162642,
+    "l_spk_installed_only": 2.4746379649146206
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.0898649173113455,
+    "l_spk_installed_only": 2.639938773979366
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.160819875508847,
+    "l_spk_installed_only": 2.775065896012238
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.187311123107981,
+    "l_spk_installed_only": 2.8657857694247997
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.1527060689305575,
+    "l_spk_installed_only": 2.8968477715046714
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.0718554735022305,
+    "l_spk_installed_only": 2.861098355796108
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9758651242351126,
+    "l_spk_installed_only": 2.8401004920112918
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.046688172988761,
+    "l_spk_installed_only": 3.0992352801106606
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.39241226857543,
+    "l_spk_installed_only": 3.7302859939061195
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.187725827735952,
+    "l_spk_installed_only": 4.9015455016105065
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.383199213142769,
+    "l_spk_installed_only": 6.476009276649129
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.4176713245093975,
+    "l_spk_installed_only": 6.4757952242582375
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.391016411414074,
+    "l_spk_installed_only": 5.085465960490707
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.720591426377894,
+    "l_spk_installed_only": 4.116231314548132
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.385377209339431,
+    "l_spk_installed_only": 3.5685116281560365
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.27351853335115,
+    "l_spk_installed_only": 3.3090768442452285
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.21120286029455,
+    "l_spk_installed_only": 3.1655959874175617
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.171454430575341,
+    "l_spk_installed_only": 3.0741034026543503
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.162529460932117,
+    "l_spk_installed_only": 3.0154859701061403
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.202735412702326,
+    "l_spk_installed_only": 3.030515577935838
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.612915638525475,
+    "l_spk_installed_only": 4.632945768932788
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.6014710712864435,
+    "l_spk_installed_only": 4.6024718711323676
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.4190336237497,
+    "l_spk_installed_only": 4.346353534724277
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.133668595509336,
+    "l_spk_installed_only": 3.9558990958240257
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.850452651112123,
+    "l_spk_installed_only": 3.57263936603138
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.665700805054154,
+    "l_spk_installed_only": 3.324687683739676
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.541754037969337,
+    "l_spk_installed_only": 3.166438511848895
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.4843688330897296,
+    "l_spk_installed_only": 3.1023540848537707
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.5015184942171285,
+    "l_spk_installed_only": 3.1391466273847692
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.526941890637049,
+    "l_spk_installed_only": 3.191367843354476
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.57452159347965,
+    "l_spk_installed_only": 3.273970983817514
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.675501055304007,
+    "l_spk_installed_only": 3.423490702686971
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.86206511880376,
+    "l_spk_installed_only": 3.676343318209549
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.106276570324935,
+    "l_spk_installed_only": 3.993124715175271
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.425718007933543,
+    "l_spk_installed_only": 4.392187542060672
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.50882244813352,
+    "l_spk_installed_only": 4.481711405299808
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.617265139274692,
+    "l_spk_installed_only": 4.588078622050157
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.503808298430121,
+    "l_spk_installed_only": 4.404017459712904
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.3480162773380915,
+    "l_spk_installed_only": 4.158924379086623
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.115439920218739,
+    "l_spk_installed_only": 3.8180792706863445
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.8259353317900935,
+    "l_spk_installed_only": 3.415864838128151
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.615722231458513,
+    "l_spk_installed_only": 3.1330056552786774
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.4568241240827975,
+    "l_spk_installed_only": 2.9383022754182675
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.358446243819362,
+    "l_spk_installed_only": 2.8383248807368266
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.283161169407826,
+    "l_spk_installed_only": 2.780961417249757
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.255089862342897,
+    "l_spk_installed_only": 2.7915847945753196
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.2767262591520865,
+    "l_spk_installed_only": 2.8693156827572084
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.324455199422612,
+    "l_spk_installed_only": 2.981906593924861
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.396428091943024,
+    "l_spk_installed_only": 3.124313152253511
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.504770320089174,
+    "l_spk_installed_only": 3.311231287737308
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.64623905817691,
+    "l_spk_installed_only": 3.5310170294068643
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.862344006801438,
+    "l_spk_installed_only": 3.8223183659151543
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.202484162814155,
+    "l_spk_installed_only": 4.241861062808496
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.605631507765883,
+    "l_spk_installed_only": 4.72191364958039
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.68686134751369,
+    "l_spk_installed_only": 4.774538268047062
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.419167916500509,
+    "l_spk_installed_only": 4.347491879392848
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.05658077952172,
+    "l_spk_installed_only": 3.801970617831758
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.72446978493244,
+    "l_spk_installed_only": 3.297659570018106
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.4751385743254435,
+    "l_spk_installed_only": 2.9275409102795775
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.333442920236465,
+    "l_spk_installed_only": 2.741047285920582
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.271341563486162,
+    "l_spk_installed_only": 2.694517514088614
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.253531468550765,
+    "l_spk_installed_only": 2.714388013178053
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.260671768216506,
+    "l_spk_installed_only": 2.7658308475947284
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.271361496152764,
+    "l_spk_installed_only": 2.8159620771463247
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.275450948843113,
+    "l_spk_installed_only": 2.8500219981566595
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.276219760546214,
+    "l_spk_installed_only": 2.8714710669171635
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.291553396753406,
+    "l_spk_installed_only": 2.9039609617285658
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.3693421620296125,
+    "l_spk_installed_only": 3.0201307569019127
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.526316989913067,
+    "l_spk_installed_only": 3.2503153447293074
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.808095759392781,
+    "l_spk_installed_only": 3.6541950238546432
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.2529318103390334,
+    "l_spk_installed_only": 4.334978744776848
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.832008183288664,
+    "l_spk_installed_only": 5.128372859951738
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.866422050488043,
+    "l_spk_installed_only": 5.158297771914883
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.314523026487313,
+    "l_spk_installed_only": 4.38099090425694
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.868101875628927,
+    "l_spk_installed_only": 3.742251135868351
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.5659710427955655,
+    "l_spk_installed_only": 3.302340431711408
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.377060052903642,
+    "l_spk_installed_only": 3.0161849096581026
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.283615439542868,
+    "l_spk_installed_only": 2.8760234838907355
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.236137862055708,
+    "l_spk_installed_only": 2.8063693910602323
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.212895380725696,
+    "l_spk_installed_only": 2.7707287325769347
+   },
+   {
+    "xo_hz": 1100.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.21172260481525,
+    "l_spk_installed_only": 2.759993946011294
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.140015627027848,
+    "l_spk_installed_only": 7.3898579602651555
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 8.062503997766049,
+    "l_spk_installed_only": 8.464601027673512
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.759251509774846,
+    "l_spk_installed_only": 8.148360161406185
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.099363031286227,
+    "l_spk_installed_only": 7.271663653730236
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.140112330108385,
+    "l_spk_installed_only": 7.356881414547918
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.4717323832044595,
+    "l_spk_installed_only": 6.564562979519687
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.053940181260609,
+    "l_spk_installed_only": 7.271871132269973
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.804303497639502,
+    "l_spk_installed_only": 6.893978556127768
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.7753545505947015,
+    "l_spk_installed_only": 6.871227032016853
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.627809931269033,
+    "l_spk_installed_only": 6.713974992087872
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.5742177616601385,
+    "l_spk_installed_only": 6.737466338722462
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.341785737085498,
+    "l_spk_installed_only": 6.457168657301133
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.267121177931897,
+    "l_spk_installed_only": 6.365941756790408
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.42295114202255,
+    "l_spk_installed_only": 6.555713116183399
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.792398837460818,
+    "l_spk_installed_only": 7.072324139643738
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.8180420217256845,
+    "l_spk_installed_only": 7.168037718963998
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.994088013041831,
+    "l_spk_installed_only": 7.293037771049255
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.611007424135906,
+    "l_spk_installed_only": 6.75126161425135
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 8.723768374661255,
+    "l_spk_installed_only": 9.31591102068988
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.442883017707575,
+    "l_spk_installed_only": 6.45028445612602
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.2609493494899455,
+    "l_spk_installed_only": 6.325722341553002
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.178762660971321,
+    "l_spk_installed_only": 6.287561690700475
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.760730221163005,
+    "l_spk_installed_only": 5.683351193191218
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.562884618123465,
+    "l_spk_installed_only": 5.509290092088065
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.315600986139694,
+    "l_spk_installed_only": 5.193578520500702
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.253020970617282,
+    "l_spk_installed_only": 5.1217306268458
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.527930821526468,
+    "l_spk_installed_only": 5.592351865047859
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.7773965069070226,
+    "l_spk_installed_only": 5.775260371574185
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.817542004862919,
+    "l_spk_installed_only": 5.729554639746654
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.748438207083197,
+    "l_spk_installed_only": 5.772897162089983
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.381366255925936,
+    "l_spk_installed_only": 5.275202050580422
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.432071033059909,
+    "l_spk_installed_only": 5.431100443097105
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.098013250170679,
+    "l_spk_installed_only": 6.258563096116527
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.342821250502537,
+    "l_spk_installed_only": 6.349318993348373
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.744774795251439,
+    "l_spk_installed_only": 6.82188755438902
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.518044922959206,
+    "l_spk_installed_only": 7.8927607968128335
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 6.138957178060618,
+    "l_spk_installed_only": 5.8809824501032715
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.020559109617581,
+    "l_spk_installed_only": 4.405276196944188
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.595603536137766,
+    "l_spk_installed_only": 3.3845502681716955
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.283191193291644,
+    "l_spk_installed_only": 2.687457062222421
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.7525729446840357,
+    "l_spk_installed_only": 2.3236162698729568
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.554040823235142,
+    "l_spk_installed_only": 2.279676079790206
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.753080326922755,
+    "l_spk_installed_only": 2.5458386841019003
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.081109975695039,
+    "l_spk_installed_only": 2.7646992370117704
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.252158286888337,
+    "l_spk_installed_only": 2.998064448886831
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.105881996936482,
+    "l_spk_installed_only": 3.16331482949075
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.8512019593117133,
+    "l_spk_installed_only": 3.1679597750677004
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.721265946839093,
+    "l_spk_installed_only": 3.0244606710228576
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": -1.0,
+    "l_spk": 3.591415553441567,
+    "l_spk_installed_only": 3.1837386384798663
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.341500091319627,
+    "l_spk_installed_only": 4.174544211370897
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.48758938153779,
+    "l_spk_installed_only": 5.766452996045361
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.6179615797552005,
+    "l_spk_installed_only": 8.557340251163954
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": -1.0,
+    "l_spk": 7.043656101871621,
+    "l_spk_installed_only": 7.663978200548198
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.816489402767139,
+    "l_spk_installed_only": 6.131476134249743
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": -1.0,
+    "l_spk": 5.137375905988836,
+    "l_spk_installed_only": 5.129059708807551
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.843302106792727,
+    "l_spk_installed_only": 4.7229879617063375
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.795740108822731,
+    "l_spk_installed_only": 4.758605915165739
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.673010375596768,
+    "l_spk_installed_only": 4.518321929663889
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.5411908325241415,
+    "l_spk_installed_only": 4.270086769350021
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.652143801256068,
+    "l_spk_installed_only": 4.361570188904207
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": -1.0,
+    "l_spk": 4.887536944324031,
+    "l_spk_installed_only": 4.499290321174589
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.217563935713135,
+    "l_spk_installed_only": 5.686169951911074
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 7.053699632916564,
+    "l_spk_installed_only": 6.72558504395562
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.534610055399481,
+    "l_spk_installed_only": 6.058276608224086
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.916651736142779,
+    "l_spk_installed_only": 5.271914337545297
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.787075301758441,
+    "l_spk_installed_only": 5.108689514541752
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.3871007026863165,
+    "l_spk_installed_only": 4.6075436090665
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.509446059185425,
+    "l_spk_installed_only": 4.751795747947985
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.475721624251211,
+    "l_spk_installed_only": 4.707096610303392
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.434806705590436,
+    "l_spk_installed_only": 4.668940728671007
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.360496721951828,
+    "l_spk_installed_only": 4.609047436033797
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.217964019993626,
+    "l_spk_installed_only": 4.442898037479023
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.084573382604766,
+    "l_spk_installed_only": 4.2659290184827
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.125097665856397,
+    "l_spk_installed_only": 4.308404379686645
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.269162649289197,
+    "l_spk_installed_only": 4.490423495334424
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.479702665921593,
+    "l_spk_installed_only": 4.766445073663165
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.599171601650743,
+    "l_spk_installed_only": 4.900668464057779
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.794687105310338,
+    "l_spk_installed_only": 5.076084738429018
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.799413271509636,
+    "l_spk_installed_only": 4.99175032483341
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 7.969558118206315,
+    "l_spk_installed_only": 7.640831727836293
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.7004541948071825,
+    "l_spk_installed_only": 4.800088772342716
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.3969747905069525,
+    "l_spk_installed_only": 4.4651129951000685
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.104010336736131,
+    "l_spk_installed_only": 4.120975940129238
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.8943019856668855,
+    "l_spk_installed_only": 3.8515538334381363
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.67736851091623,
+    "l_spk_installed_only": 3.5734948869156744
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.492314442788576,
+    "l_spk_installed_only": 3.348878041883043
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.398936385822271,
+    "l_spk_installed_only": 3.2910524946702173
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.461506814108851,
+    "l_spk_installed_only": 3.4290067828552164
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.550319581814241,
+    "l_spk_installed_only": 3.5761873657692234
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.621731676420621,
+    "l_spk_installed_only": 3.699719656541667
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.55435874956728,
+    "l_spk_installed_only": 3.6743771076083007
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.5063825359607925,
+    "l_spk_installed_only": 3.7060738287241906
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.676519429797,
+    "l_spk_installed_only": 3.995559517576763
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.057566110719943,
+    "l_spk_installed_only": 4.508632152361145
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.509832893948653,
+    "l_spk_installed_only": 5.073572027401845
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.360125181511407,
+    "l_spk_installed_only": 6.13152662188662
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 7.195387689702301,
+    "l_spk_installed_only": 7.1501817398166185
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.718580152439065,
+    "l_spk_installed_only": 5.186616931421324
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.701308308676519,
+    "l_spk_installed_only": 3.6722382814053427
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.181328026598399,
+    "l_spk_installed_only": 2.7289883617586286
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9870504299922382,
+    "l_spk_installed_only": 2.297369716780214
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.91048531635158,
+    "l_spk_installed_only": 2.284497508611146
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.951543853104564,
+    "l_spk_installed_only": 2.441313191777963
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.055377021367504,
+    "l_spk_installed_only": 2.640445939752698
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.157314088590642,
+    "l_spk_installed_only": 2.812969539101302
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.208659482280605,
+    "l_spk_installed_only": 2.9387013107158415
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.183877972475862,
+    "l_spk_installed_only": 2.993573245884459
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.090325846721894,
+    "l_spk_installed_only": 2.94489521370598
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 3.9691798607119946,
+    "l_spk_installed_only": 2.9074668933443535
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.02633480404136,
+    "l_spk_installed_only": 3.115647848118229
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.455715441208778,
+    "l_spk_installed_only": 3.806696911289934
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.38745540155798,
+    "l_spk_installed_only": 5.122511566751879
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 7.107984474419851,
+    "l_spk_installed_only": 7.3140038595917805
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.621671369684695,
+    "l_spk_installed_only": 6.629203627227923
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.345077354406694,
+    "l_spk_installed_only": 4.92393590851462
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.696593732150047,
+    "l_spk_installed_only": 3.9923752277163755
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.398463171299232,
+    "l_spk_installed_only": 3.5207751906215323
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.322674450303616,
+    "l_spk_installed_only": 3.3525326291277278
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.279554937753272,
+    "l_spk_installed_only": 3.273103485359163
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.22885532202319,
+    "l_spk_installed_only": 3.173547689655696
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.215509684444878,
+    "l_spk_installed_only": 3.108584472163321
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR4",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.28402266206899,
+    "l_spk_installed_only": 3.161747229382809
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.889664940455171,
+    "l_spk_installed_only": 4.9816003660068935
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.856560810043794,
+    "l_spk_installed_only": 6.187722224209934
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.304172114714029,
+    "l_spk_installed_only": 5.481295078714989
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.585512191845514,
+    "l_spk_installed_only": 4.560446259421094
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.266248509835814,
+    "l_spk_installed_only": 4.142071798924185
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.956850811197586,
+    "l_spk_installed_only": 3.744222363234366
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.781369455213767,
+    "l_spk_installed_only": 3.519184974884255
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.704941865697549,
+    "l_spk_installed_only": 3.4207272860859788
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.690475268115282,
+    "l_spk_installed_only": 3.403265311436591
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.679024354611748,
+    "l_spk_installed_only": 3.3937658029230615
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.680446855991235,
+    "l_spk_installed_only": 3.404701384206017
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.699950141885177,
+    "l_spk_installed_only": 3.4430890408398054
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.759309727273999,
+    "l_spk_installed_only": 3.535324965477032
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.908756751220385,
+    "l_spk_installed_only": 3.7395799390491478
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.037356883810885,
+    "l_spk_installed_only": 3.909558722588181
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.20598346847931,
+    "l_spk_installed_only": 4.114012265019021
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.444460805031799,
+    "l_spk_installed_only": 4.386017245985403
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.769991187978798,
+    "l_spk_installed_only": 4.748488753533774
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 8.09594786875984,
+    "l_spk_installed_only": 7.602771396037199
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.746963697733664,
+    "l_spk_installed_only": 4.616749549103365
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.221614226752266,
+    "l_spk_installed_only": 3.9242010779748737
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.851139814779044,
+    "l_spk_installed_only": 3.4431739703976927
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.621607856516859,
+    "l_spk_installed_only": 3.1548579116164017
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.4602443750648835,
+    "l_spk_installed_only": 2.967055812602122
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.361630708083462,
+    "l_spk_installed_only": 2.872492643740165
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.306319316993611,
+    "l_spk_installed_only": 2.8444074650967366
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.2892055874777775,
+    "l_spk_installed_only": 2.8718686668732163
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.32656713916639,
+    "l_spk_installed_only": 2.969311867315672
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.3974726391033165,
+    "l_spk_installed_only": 3.104972072531537
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": -0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.46801638216208,
+    "l_spk_installed_only": 3.2320585233611254
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.549066996080054,
+    "l_spk_installed_only": 3.359765112672167
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.681561018474049,
+    "l_spk_installed_only": 3.5342522840193067
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.924838854000665,
+    "l_spk_installed_only": 3.826738933891131
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.3519436403791,
+    "l_spk_installed_only": 4.349352895628493
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.094221250840082,
+    "l_spk_installed_only": 5.293662105443829
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.94810514913956,
+    "l_spk_installed_only": 6.3352034290930375
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.57462909078685,
+    "l_spk_installed_only": 4.516601690153816
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.908683368843922,
+    "l_spk_installed_only": 3.5495964205631716
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.509034835055507,
+    "l_spk_installed_only": 2.978435777416937
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.3071523227453525,
+    "l_spk_installed_only": 2.7140086514505324
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.228806742212576,
+    "l_spk_installed_only": 2.6536527341809526
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.55,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.21537624339241,
+    "l_spk_installed_only": 2.692879883603063
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.6,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.2399923627396,
+    "l_spk_installed_only": 2.778734068641479
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.65,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.269919261472831,
+    "l_spk_installed_only": 2.863077915094858
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.7,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.287580444238917,
+    "l_spk_installed_only": 2.9207606185730377
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.75,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.297230381870021,
+    "l_spk_installed_only": 2.954059605498034
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.8,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.310454062510877,
+    "l_spk_installed_only": 2.974471880443976
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.357179712447527,
+    "l_spk_installed_only": 3.0226960499829563
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.9,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.482165346275359,
+    "l_spk_installed_only": 3.167280562455554
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.781197947962432,
+    "l_spk_installed_only": 3.60727265745079
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.0,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.425743578816569,
+    "l_spk_installed_only": 4.518193837905786
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.05,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.678465603209977,
+    "l_spk_installed_only": 6.128133349108621
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.1,
+    "polarity_woofer": 1.0,
+    "l_spk": 6.389499864046666,
+    "l_spk_installed_only": 5.718821989190403
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.15,
+    "polarity_woofer": 1.0,
+    "l_spk": 5.423363430116193,
+    "l_spk_installed_only": 4.4039494405881285
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.2,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.912046710933817,
+    "l_spk_installed_only": 3.7142394867096966
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.25,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.62964194444463,
+    "l_spk_installed_only": 3.341551190876068
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.3,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.4670350743321645,
+    "l_spk_installed_only": 3.1350362937406664
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.35,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.367822819055606,
+    "l_spk_installed_only": 3.0171724787796306
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.4,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.302537279897733,
+    "l_spk_installed_only": 2.942010125901769
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.45,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.26524188079755,
+    "l_spk_installed_only": 2.896946183594076
+   },
+   {
+    "xo_hz": 1200.0,
+    "crossover_type": "LR8",
+    "relative_delay_ms": 1.5,
+    "polarity_woofer": 1.0,
+    "l_spk": 4.276914579937818,
+    "l_spk_installed_only": 2.905635536966744
+   }
+  ],
+  "design_hash": "aa8c16949362",
+  "horn": "FAV-006",
+  "box": "10in"
+ }
+}

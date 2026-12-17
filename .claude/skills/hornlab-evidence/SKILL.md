@@ -30,7 +30,7 @@ the data.
   a peak appears.
 - File names carry the date (`NAME_YYYY-MM-DD.md`). When quoting numbers scoped by a mandatory caveat in a
   prior evidence doc, quote that caveat verbatim — never paraphrase. Fork-ladder evidence states the
-  installed SHA and how it was proven (doctor pinned-shas / direct_url.json), per `docs/FORKS.md`.
+  installed SHA and how it was proven (doctor pinned-shas / direct_url.json), per `docs/guides/FORKS.md`.
 
 ## 4. Before publishing
 

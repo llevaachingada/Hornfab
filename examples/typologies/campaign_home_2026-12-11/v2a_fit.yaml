@@ -1,0 +1,64 @@
+name: v2a_fit
+family: FREEFORM
+description: Compact Crowe V2A area/aspect (4 keys) sub-400 research lineage; upgraded
+  scorer.
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+generator:
+  name: crowe_hv_area_aspect_v1
+  n_anchors: 29
+  wall_thickness_mm: 3.0
+  width_h_active_mm: 375.0
+  p_mouth: 3.25
+  throat_round_hold_mm: 0.0
+  seed_policy: explicit
+seed_params:
+  height_v_active_mm: 310.0
+  L_forward_mm: 220.0
+  area_mid_bias: 0.0
+  aspect_timing_u50: 0.45
+bounds:
+  height_v_active_mm:
+    lo: 280.0
+    hi: 365.0
+    search: true
+  L_forward_mm:
+    lo: 180.0
+    hi: 280.0
+    search: true
+  area_mid_bias:
+    lo: -0.15
+    hi: 0.15
+    search: true
+  aspect_timing_u50:
+    lo: 0.2
+    hi: 0.7
+    search: true
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.18
+  seed: 912261
+  budget: 100
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  budget_counts: valid
+  max_attempts: 300
+  error_policy: retry_same_then_stop
+  fitness: home_w1_v1

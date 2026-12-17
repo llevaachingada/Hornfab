@@ -1,0 +1,24 @@
+{
+  "nest21_P3_saddle": {
+    "sample_gap_mm": 7.347475726875837,
+    "closed_volume_l": 44.54897877360694,
+    "triangles": 11330,
+    "cone_radius_mm": 105.09687459947389,
+    "tags": [
+      2,
+      3,
+      4
+    ]
+  },
+  "nest21_P3_flush": {
+    "sample_gap_mm": 7.294790453156518,
+    "closed_volume_l": 44.5752640817994,
+    "triangles": 10738,
+    "cone_radius_mm": 105.09687459947389,
+    "tags": [
+      2,
+      3,
+      4
+    ]
+  }
+}

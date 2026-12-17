@@ -1,0 +1,69 @@
+{
+  "generated_utc": "2026-12-14T13:30:06Z",
+  "cutoff_utc": "2026-12-14T13:26:02Z",
+  "window_start_utc": "2026-11-30T05:00:00Z",
+  "root": "C:\\Users\\hunte\\Hrns\\hornlab-search",
+  "n_run_dirs": 2256,
+  "by_week": {
+    "pre-2026-11-25": {
+      "runs": 1420.0,
+      "rows": 86207.0,
+      "ok": 73957.0,
+      "not_ok": 12250.0,
+      "cached": 6993.0,
+      "solve_seconds": 1576720.707,
+      "unique_designs": 86162.0
+    },
+    "ctx-1125..1129": {
+      "runs": 140.0,
+      "rows": 4659.0,
+      "ok": 4110.0,
+      "not_ok": 549.0,
+      "cached": 13.0,
+      "solve_seconds": 121335.281,
+      "unique_designs": 4659.0
+    },
+    "unknown": {
+      "runs": 4.0,
+      "rows": 15.0,
+      "ok": 11.0,
+      "not_ok": 4.0,
+      "cached": 0.0,
+      "solve_seconds": 1149.324,
+      "unique_designs": 15.0
+    },
+    "w1-1130..1206": {
+      "runs": 378.0,
+      "rows": 1448.0,
+      "ok": 1370.0,
+      "not_ok": 78.0,
+      "cached": 22.0,
+      "solve_seconds": 58814.49,
+      "unique_designs": 1448.0
+    },
+    "w2-1207..1214": {
+      "runs": 314.0,
+      "rows": 5404.0,
+      "ok": 5189.0,
+      "not_ok": 215.0,
+      "cached": 306.0,
+      "solve_seconds": 199647.369,
+      "unique_designs": 5404.0
+    }
+  },
+  "family_ok_by_week": {
+    "ctx-1125..1129|FREEFORM": 3759,
+    "ctx-1125..1129|OSSE": 351,
+    "pre-2026-11-25|FREEFORM": 37187,
+    "pre-2026-11-25|ICW": 1856,
+    "pre-2026-11-25|OSSE": 29696,
+    "pre-2026-11-25|R-OSSE": 2069,
+    "pre-2026-11-25|None": 3149,
+    "unknown|None": 11,
+    "w1-1130..1206|FREEFORM": 1333,
+    "w1-1130..1206|OSSE": 22,
+    "w1-1130..1206|None": 15,
+    "w2-1207..1214|FREEFORM": 4943,
+    "w2-1207..1214|OSSE": 246
+  }
+}

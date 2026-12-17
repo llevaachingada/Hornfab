@@ -1,0 +1,176 @@
+# Crowe-X (osse_rollback) EXPANDED sub-400 CMA config (geometry specialist follow-on, 2026-12-10).
+# Parent: scratch/closeout_queue_2026-12-10/geometry/configs/crowe_x_compact_w400_cma.yaml
+#   (generator block, seed, W400 brief, Home cohort mesh/solve and 8900 caps unchanged).
+# Active set chosen from a geometry-only activity / neutral-parity probe at the seed
+#   (rows fast path: grid.envelope_extents + grid.rows_grid_points; no gmsh, no mesh):
+#   seed outer W/H/D = 352.5919 / 254.0386 / 183.1946 mm.
+# ADDED (material, non-redundant):
+#   g_r_lip_mm [8,30]  (B5 study box; seed 12): r_lip 0/8/12/20/30 -> W 324.515/343.233/
+#     352.592/371.310/394.708, H 232.343/246.728/254.039/268.803/287.842. Only searched
+#     lip control; local rim-roll lever. Partially size-like with L/a_h but not identical.
+#   g_sf_amt [0.10,0.38] (seed 0.20): amt 0/0.10/0.20/0.30/0.38 -> W 374.494/363.539/
+#     352.592/341.655/332.914, H 259.052/251.866/254.039/263.563/272.194. UNIQUE aspect
+#     direction: W falls while H rises. lo 0.10 > 0 keeps the sf_ab/sf_start pair active.
+# REJECTED (measured):
+#   g_n: 3/4/5 -> W 365.882/352.592/342.261, H 266.162/254.039/244.561; same-sign size
+#     response collinear with k/s and only ~11 mm over +/-1, and the seed 4.0 lies outside
+#     the B5 n study box [1.8,3.2]. Not searched.
+#   g_sf_ab: 0.70/0.85/1.00/1.15/1.30 -> W 388.455/366.991/352.592/342.520/335.249,
+#     H 230.246/241.830/254.039/264.416/273.626. Material, but it is the morph amplitude's
+#     shape multiplier: same W-down/H-up direction as sf_amt (confounded), seed 1.0 is the
+#     neutral point, and the B5 box [0.7,0.9] excludes the seed. Not searched.
+#   g_sf_start: 0.0..0.80 -> max |dW| 0.157 mm, max |dH| 0.101 mm; at amt=0.10 a 0->0.80
+#     sweep moves W 0.074 mm. Inert for mouth/envelope. Not searched.
+#   g_wrap_deg: 80..200 -> W/H change <= 1.42 mm and 100..160 change < 0.001 mm; only the
+#     lip curl changes. Not searched (module cap 200; historical searched wrap <=160; the
+#     active search stays at the seed 120).
+# NEUTRAL PARITY (all exact):
+#   sf_amt=0: outer W/H/D 374.4943/259.0523/183.1697; sf_ab 0.70 vs 1.30 and sf_start 0.0
+#     vs 0.80 both give max |extent diff| = 0.0 (dormant pair).
+#   r_lip=0: outer 324.5148/232.3431/183.0000; wrap 80 vs 200 max |extent diff| = 0.0.
+#   a_h=a_v=38 with sf_amt=0, r_lip=0: outer W=H=346.6867, D=183.0000, mouth 340.6867
+#     square, max row-radius deviation across phi 8.5e-14 mm (axisymmetric parent exact).
+#     a_h=a_v=38 at seed morph/lip: W=H=352.5919 (4-fold morph preserves axis equality).
+# Coupling: sf_ab 0.70->1.30 at sf_amt 0/0.10/0.38 gives dW 0.0/-26.6/-101.0 mm;
+#   sf_start 0->0.80 gives dW 0.0/+0.074/+0.363 mm. sf_amt lo=0.10 keeps them non-dormant.
+#   Self-approach at r_lip 8/12/20/30 = 11.382/12.022/12.788/13.977 mm (limit 8);
+#   at sf_amt 0.10/0.20/0.38 = 12.028/12.022/12.119 mm. No seed-side self-approach.
+# Budget 140 valid (band 120-160): 7 free dims, default pop ~10 -> ~14 generations;
+#   parent 5-D arm used 100 (20 valid per dim) and 140/7 keeps that density while giving
+#   the two added axes real resolution. max_attempts 400 (2.86x) for refusal resampling.
+# sigma0 0.10: measured central-difference Jacobian at the seed (+/-1% of each new box):
+#   dW/dx = +125.9 (L), +119.6 (a_h), 0 (a_v), -103.5 (k), +103.2 (s), +51.5 (r_lip),
+#   -30.6 (sf_amt); dH/dx = +88.3, +32.4, +50.7, -84.7, +95.8, +40.2, +23.7 mm/unit.
+#   Root-sum-square at 1 sigma: W 23.5 mm, H 17.3 mm. The +2 sigma linear W projection is
+#   399.5 mm (0.09: 394.8; 0.12: 408.9); P(W>400) = 2.2% per draw (0.09: 1.2%; 0.12: 4.6%).
+#   0.10 is the largest step whose 2 sigma projection stays inside the 400 mm promotion
+#   width with the measured expansion; the parent 0.12 would cross it at 2 sigma.
+# Expected failure modes:
+#   (a) lip envelope growth: r_lip 30 alone is W 394.7 mm; with L/a_h/s high the corner
+#       exceeds 400 mm (soft penalty, not refusal) and can approach the 520 mm candidate cap;
+#   (b) sf_amt shrink: amt 0.10 widens W to 363.5 mm and lowers H to 251.9 mm; the low-X
+#       side can lose the sub-400 width trade the seed's 0.20 buys;
+#   (c) self-approach: seed-side is clean, but combined r_lip/sf_amt/L corners can reduce
+#       the 8 mm inner/outer clearance; preflight records the real corner refusals;
+#   (d) W>400 at corners: exact W/L corners reach >400 mm (soft-penalised exploration).
+# No joint law is narrowed: k>0, n>0, s>=0, 0<q<=1, a_h/a_v in [5,85], L in [10,1000],
+#   wrap in [0,200], sf_amt in [0,1.5]. The osse_rollback family has no versioned digest.
+name: crowe_x_expanded_w400_cma
+family: FREEFORM
+description: osse_rollback Crowe-X expanded sub-400 CMA; L140-210, a_H32-45, a_V18-30, k1-5, s0-0.5, r_lip8-30, sf_amt0.10-0.38; n/q/sf_ab/sf_start/wrap pinned; W400 brief.
+brief_file: ../../briefs/home_two_way_80x50_xo900_w400_v1.yaml
+generator:
+  name: grid
+  rows:
+    type: osse_rollback
+  n_phi: 49
+  n_s: 96
+  wall_thickness_mm: 3.0
+  seed_policy: explicit
+  span: quarter
+seed_params:
+  g_L_mm: 180.0
+  g_a_h_deg: 38.0
+  g_a_v_deg: 24.0
+  g_k: 1.5
+  g_n: 4.0
+  g_q: 0.996
+  g_r_lip_mm: 12.0
+  g_s: 0.3
+  g_sf_ab: 1.0
+  g_sf_amt: 0.2
+  g_sf_m: 4.0
+  g_sf_n1: 2.0
+  g_sf_n2: 7.0
+  g_sf_start: 0.25
+  g_wrap_deg: 120.0
+bounds:
+  g_L_mm:
+    lo: 140.0
+    hi: 210.0
+    search: true
+  g_a_h_deg:
+    lo: 32.0
+    hi: 45.0
+    search: true
+  g_a_v_deg:
+    lo: 18.0
+    hi: 30.0
+    search: true
+  g_k:
+    lo: 1.0
+    hi: 5.0
+    search: true
+  g_n:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  g_q:
+    lo: 0.996
+    hi: 0.996
+    search: false
+  g_r_lip_mm:
+    lo: 8.0
+    hi: 30.0
+    search: true
+  g_s:
+    lo: 0.0
+    hi: 0.5
+    search: true
+  g_sf_ab:
+    lo: 1.0
+    hi: 1.0
+    search: false
+  g_sf_amt:
+    lo: 0.1
+    hi: 0.38
+    search: true
+  g_sf_m:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  g_sf_n1:
+    lo: 2.0
+    hi: 2.0
+    search: false
+  g_sf_n2:
+    lo: 7.0
+    hi: 7.0
+    search: false
+  g_sf_start:
+    lo: 0.25
+    hi: 0.25
+    search: false
+  g_wrap_deg:
+    lo: 120.0
+    hi: 120.0
+    search: false
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 140
+  budget_counts: valid
+  max_attempts: 400
+  sigma0: 0.1
+  seed: 121011
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop

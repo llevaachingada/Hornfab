@@ -1,0 +1,17 @@
+{
+  "description": "V12-A grid-resolution sensitivity stratum: 12 dense 45x91 single-row neck runs. Not a ranking cohort.",
+  "runs": [
+    {"path": "runs/20261211T013215Z-screen-07c25c", "label": "neck_01"},
+    {"path": "runs/20261211T013344Z-screen-8a646a", "label": "neck_02"},
+    {"path": "runs/20261211T013521Z-screen-31309e", "label": "neck_03"},
+    {"path": "runs/20261211T013703Z-screen-65dd69", "label": "neck_04"},
+    {"path": "runs/20261211T013856Z-screen-e2a689", "label": "neck_05"},
+    {"path": "runs/20261211T014048Z-screen-d921a8", "label": "neck_06"},
+    {"path": "runs/20261211T014213Z-screen-b75ba6", "label": "neck_07"},
+    {"path": "runs/20261211T014352Z-screen-2709d2", "label": "neck_08"},
+    {"path": "runs/20261211T014532Z-screen-d67d15", "label": "neck_09"},
+    {"path": "runs/20261211T014717Z-screen-23be51", "label": "neck_10"},
+    {"path": "runs/20261211T014902Z-screen-5e0490", "label": "neck_11"},
+    {"path": "runs/20261211T015045Z-screen-5467b1", "label": "neck_12"}
+  ]
+}

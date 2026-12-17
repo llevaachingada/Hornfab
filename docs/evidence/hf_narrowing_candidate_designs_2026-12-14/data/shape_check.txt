@@ -1,0 +1,38 @@
+﻿| config | ok | dofs / cap | mouth W x H mm | depth mm | envelope | driver coupling | note |
+|---|---|---|---|---|---|---|---|
+
+
+| b_cx36_angles | yes | 6498 / 24000 | 522 x 339 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| be_cx36_hv3_angles | yes | 6222 / 24000 | 522 x 302 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| c_slot00 | yes | 5576 / 24000 | 494 x 344 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| c_slot05 | yes | 5576 / 24000 | 494 x 344 | 219 | fits (exploration) | round, matches the exit |  |
+
+
+| c_slot10 | yes | 5577 / 24000 | 494 x 344 | 224 | fits (exploration) | round, matches the exit |  |
+
+
+| c_slot20 | yes | 5570 / 24000 | 494 x 344 | 234 | fits (exploration) | round, matches the exit |  |
+
+
+| cx25_ctl | yes | 6397 / 24000 | 509 x 354 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| cx36_ctl | yes | 6513 / 24000 | 511 x 356 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| d_straight | yes | 6624 / 24000 | 498 x 349 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| e_cx25_hv2 | yes | 6231 / 24000 | 509 x 337 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| e_cx25_hv3 | yes | 6072 / 24000 | 509 x 322 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| e_cx36_hv3 | yes | 6173 / 24000 | 511 x 315 | 214 | fits (exploration) | round, matches the exit |  |

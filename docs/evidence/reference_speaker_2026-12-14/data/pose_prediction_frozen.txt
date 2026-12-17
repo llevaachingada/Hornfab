@@ -1,0 +1,49 @@
+                          set     fc      rule  l_spk  drop20                       status  floor20  seated   refl  ripple slope  delay  gain   vm40   vp40
+4              solved nominal  900.0     fixed   2.65   10.94  FAIL: vertical/oblique null    -9.76   -3.90 -25.22    1.19   LR2   0.42   0.0  -9.87 -12.44
+5              solved nominal  900.0  frozen_L   2.37   10.00  FAIL: vertical/oblique null    -8.92   -2.42 -20.18    1.21   LR2   0.47   2.0 -14.22 -13.00
+6              solved nominal  900.0    window   2.73    7.64  FAIL: vertical/oblique null    -6.32   -1.86 -30.99    1.19   LR4   0.42   2.0 -10.27 -13.16
+7              solved nominal  900.0      free   1.95    0.00                  SCREEN_ONLY   -19.22  -13.34 -27.97    3.68   LR2   0.12   2.0  -8.97 -11.31
+24                est nominal  900.0     fixed   2.77   10.99  FAIL: vertical/oblique null    -9.54   -3.82 -25.59    0.87   LR2   0.42   0.0 -10.08 -12.78
+25                est nominal  900.0  frozen_L   2.49    9.92  FAIL: vertical/oblique null    -8.98   -2.36 -21.81    0.99   LR2   0.47   2.0 -14.82 -13.27
+26                est nominal  900.0    window   3.52    8.16  FAIL: vertical/oblique null    -6.34   -1.60 -54.76    2.31   LR8   0.42  -2.0  -9.77 -10.74
+27                est nominal  900.0      free   2.05    0.00                  SCREEN_ONLY   -20.09  -13.17 -31.14    3.58   LR2   0.12   2.0  -9.47 -10.26
+44       est pose (-103, +80)  900.0     fixed   3.38    5.58                         PASS    -4.19   -1.44 -29.48    0.68   LR4   0.19   0.0 -21.92 -16.96
+45       est pose (-103, +80)  900.0  frozen_L   2.52    6.42  FAIL: vertical/oblique null    -5.70   -2.09 -25.74    1.08   LR2   0.29   2.0 -19.19 -29.28
+46       est pose (-103, +80)  900.0    window   3.21    4.14                         PASS    -2.77   -0.72 -17.75    1.97   LR8   0.19   2.0 -21.09 -13.39
+47       est pose (-103, +80)  900.0      free   2.11   23.69  FAIL: vertical/oblique null   -25.97   -8.91 -26.99    1.84   LR2   0.49   2.0 -10.60 -10.43
+64  est height only (-103, 0)  900.0     fixed   2.91    7.50  FAIL: vertical/oblique null    -5.63   -2.96 -29.63    0.87   LR2   0.42   0.0 -27.31 -33.90
+65  est height only (-103, 0)  900.0  frozen_L   2.51    6.98  FAIL: vertical/oblique null    -6.26   -2.15 -32.76    1.08   LR2   0.52   2.0 -15.39 -24.07
+66  est height only (-103, 0)  900.0    window   3.08    4.45                         PASS    -3.01   -0.72 -24.42    1.96   LR8   0.42   2.0 -18.81 -17.46
+67  est height only (-103, 0)  900.0      free   2.00    0.00                  SCREEN_ONLY   -20.77  -10.15 -14.21    3.58   LR2   0.12   2.0 -10.85 -10.05
+84    est depth only (0, +80)  900.0     fixed   3.21   11.60  FAIL: vertical/oblique null   -10.31   -3.89 -24.75    0.87   LR2   0.19   0.0 -10.28 -15.77
+85    est depth only (0, +80)  900.0  frozen_L   2.58    9.12  FAIL: vertical/oblique null    -8.18   -2.38 -25.27    0.99   LR2   0.24   2.0 -12.06 -15.74
+86    est depth only (0, +80)  900.0    window   3.21    7.27  FAIL: vertical/oblique null    -5.82   -1.31 -29.47    1.97   LR8   0.19   2.0  -9.34 -17.44
+87    est depth only (0, +80)  900.0      free   2.17   30.62  FAIL: vertical/oblique null   -19.37   -9.04 -23.72    1.57   LR2   0.44   2.0 -25.26 -10.83
+
+fixed SYS-18 worst drop within +/-20 deg (dB)
+fc                         800.0   900.0   1000.0  1100.0  1200.0
+set                                                              
+solved nominal                8.3    10.9    12.6    16.1    26.4
+est nominal                   8.7    11.0    12.3    16.3     0.0
+est pose (-103, +80)          6.1     5.6     5.6    11.9    11.8
+est height only (-103, 0)     5.6     7.5     8.5    11.1     0.0
+est depth only (0, +80)       9.2    11.6    13.5    18.7    23.2
+  PREDICTED pose = solved + (est pose - est nominal): {800.0: 5.8, 900.0: 5.5, 1000.0: 5.9, 1100.0: 11.7, 1200.0: 38.2}
+frozen_L SYS-18 worst drop within +/-20 deg (dB)
+fc                         800.0   900.0   1000.0  1100.0  1200.0
+set                                                              
+solved nominal                8.6    10.0    13.5    11.6    16.3
+est nominal                   8.9     9.9    12.7    11.3     NaN
+est pose (-103, +80)          5.8     6.4     7.8     6.7     8.5
+est height only (-103, 0)     6.3     7.0     8.7     7.6     9.4
+est depth only (0, +80)       8.2     9.1    11.4    13.1     NaN
+  PREDICTED pose = solved + (est pose - est nominal): {800.0: 5.4, 900.0: 6.5, 1000.0: 8.6, 1100.0: 7.0, 1200.0: nan}
+window SYS-18 worst drop within +/-20 deg (dB)
+fc                         800.0   900.0   1000.0  1100.0  1200.0
+set                                                              
+solved nominal                5.1     7.6    10.1    11.6    16.3
+est nominal                   5.0     8.2     9.7    11.3     NaN
+est pose (-103, +80)          3.4     4.1     5.1     6.5     8.0
+est height only (-103, 0)     3.5     4.5     5.3     5.8     7.9
+est depth only (0, +80)       5.3     7.3     9.0    12.3     NaN
+  PREDICTED pose = solved + (est pose - est nominal): {800.0: 3.5, 900.0: 3.6, 1000.0: 5.5, 1100.0: 6.8, 1200.0: nan}

@@ -1,0 +1,166 @@
+- id: delay21_p3_m6
+  kind: command
+  timeout_s: 1200
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21d.py
+  - run
+  - --config
+  - runs/nest21_2026-12-16/delay21_p3_m6.yaml
+  - --mode
+  - screen
+- id: delay21_p3_p6
+  kind: command
+  timeout_s: 1200
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21d.py
+  - run
+  - --config
+  - runs/nest21_2026-12-16/delay21_p3_p6.yaml
+  - --mode
+  - screen
+- id: delay21_p3_p12
+  kind: command
+  timeout_s: 1200
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21d.py
+  - run
+  - --config
+  - runs/nest21_2026-12-16/delay21_p3_p12.yaml
+  - --mode
+  - screen
+- id: delay21_wide_m6
+  kind: command
+  timeout_s: 1200
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21d.py
+  - run
+  - --config
+  - runs/nest21_2026-12-16/delay21_wide_m6.yaml
+  - --mode
+  - screen
+- id: delay21_wide_p6
+  kind: command
+  timeout_s: 1200
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21d.py
+  - run
+  - --config
+  - runs/nest21_2026-12-16/delay21_wide_p6.yaml
+  - --mode
+  - screen
+- id: delay21_wide_p12
+  kind: command
+  timeout_s: 1200
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21d.py
+  - run
+  - --config
+  - runs/nest21_2026-12-16/delay21_wide_p12.yaml
+  - --mode
+  - screen
+- id: delay21_starts
+  kind: command
+  timeout_s: 600
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21d.py
+  - starts
+- id: load21d_wide_50
+  kind: command
+  timeout_s: 36000
+  watchdog:
+    no_gain_valid: 60
+    stall_valid: 80
+    refusal_max: 0.6
+    min_attempts: 40
+    pin_ignore:
+    - g_r_throat
+    - g_r_delay_v
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21d.py
+  - search
+  - --config
+  - runs/nest21_2026-12-16/load21d_wide_50.yaml
+  - --budget
+  - '250'
+  - --mode
+  - screen
+- id: load21d_p3_60
+  kind: command
+  timeout_s: 36000
+  watchdog:
+    no_gain_valid: 60
+    stall_valid: 80
+    refusal_max: 0.6
+    min_attempts: 40
+    pin_ignore:
+    - g_r_throat
+    - g_r_delay_v
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21d.py
+  - search
+  - --config
+  - runs/nest21_2026-12-16/load21d_p3_60.yaml
+  - --budget
+  - '250'
+  - --mode
+  - screen
+- id: load21c_x08_d60
+  kind: command
+  timeout_s: 36000
+  watchdog:
+    no_gain_valid: 60
+    stall_valid: 80
+    refusal_max: 0.6
+    min_attempts: 40
+    pin_ignore:
+    - g_r_throat
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21.py
+  - search
+  - --config
+  - runs/nest21_2026-12-16/load21c_x08_d60.yaml
+  - --budget
+  - '200'
+  - --mode
+  - screen
+- id: load21c_x08_e1
+  kind: command
+  timeout_s: 36000
+  watchdog:
+    no_gain_valid: 60
+    stall_valid: 80
+    refusal_max: 0.6
+    min_attempts: 40
+    pin_ignore:
+    - g_r_throat
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - docs/evidence/reference_speaker_2026-12-14/scripts/load21.py
+  - search
+  - --config
+  - runs/nest21_2026-12-16/load21c_x08_e1.yaml
+  - --budget
+  - '200'
+  - --mode
+  - screen

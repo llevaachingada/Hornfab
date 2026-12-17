@@ -5,9 +5,24 @@ description: Design or edit a horn geometry variant in hornlab-search (new confi
 
 # hornlab shape check
 
+**Mesh policy (owner, 2026-12-16):** new freestanding configs use `mesh.rear_res_factor: 3.0` and the thickest outer wall of 5, 4 or 3 mm that does not fold (a fold left at 3 mm is logged in `outer_folded_cells`, never a refusal), interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.
+
+## Slice it first (owner, 2026-12-17)
+
+`.venv\Scripts\python.exe tools/horn_sections.py CONFIG_OR_RUN [...] --png OUT.png` cuts the horn front to back and checks the owner's rules: top and bottom
+never behind the sides, corners never ahead of the top, wall centrelines pinched in or flat, never bulging out. Open the PNG and look.
+Run it on the seed, on samples across the bounds and on the best horn after about 20 solves. A warning means fix the shape or its limits, or ask the owner;
+it is not a refusal in the score. Meshing and good scores prove nothing about shape.
+
+## Read and write the geometry log
+
+Read `docs/knowledge/GEOMETRY_LOG.md` first (throats: `docs/knowledge/typologies/throat_constriction.md`), add an entry for each new shape or hybrid, and
+update it with the solved result. Wide horns: `docs/knowledge/typologies/wide_horn_design_rules.md`; report the working mouth (wall at 60 degrees) beside the outer size. Report lip depth at side, corner and top, and look at a top-down render: size and side-cut checks alone
+missed 16 horns whose sides reached further forward than top and bottom (2026-12-16).
+
 ## Read the family's laws before choosing bounds
 
-Before writing any `bounds:`, open `docs/knowledge/FAMILY_LAWS.md` and the family card under
+Find the type in `docs/knowledge/FAMILY_MAP.md` first. Before writing any `bounds:`, open `docs/knowledge/FAMILY_LAWS.md` and the family card under
 `docs/knowledge/typologies/`, and read **all** of that family's joint validity laws — not only the one a
 refusal happened to name. A bound legal in isolation can be illegal against the seed's other values, and
 each violation surfaces as a separate refused eval. Examples in code: rolled axial relief ≤ 10 % of depth

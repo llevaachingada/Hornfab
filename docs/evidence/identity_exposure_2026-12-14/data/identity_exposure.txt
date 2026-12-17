@@ -1,0 +1,22 @@
+installed field directories under the canonical checkout (runtime copies excluded): 72
+  fields vs their own record (grid/count/shape): {'True': 72}
+  v3 fields by recorded driver exit: {}
+  v2/unknown-manifest fields: 72
+
+stored installed score records (runtime copies excluded): 72
+  schema: {'hornlab-speaker-fitness-cache-v2': 72}
+  classification: {'AMBIGUOUS': 72}
+    AMBIGUOUS: cache\speaker_cases\bdf59a55d7cc45ef\02750cee1407\score.json; cache\speaker_cases\bdf59a55d7cc45ef\0523bad3409d\score.json; cache\speaker_cases\bdf59a55d7cc45ef\0b62bcfa1b7b\score.json; cache\speaker_cases\bdf59a55d7cc45ef\0bbdc69b6886\score.json; cache\speaker_cases\bdf59a55d7cc45ef\0ce545b64d2d\score.json; cache\speaker_cases\bdf59a55d7cc45ef\0d220c09c3c5\score.json
+
+search rows that recorded speaker_cache: {'hit': 46, 'solved': 113}
+  examples of 'hit': runs\20261215T003310Z-screen-101fcc\search.ndjson; runs\smoke_speaker_v1d\20261214T183530Z-screen-1e4445\search.ndjson; runs\smoke_speaker_v1d\20261214T183530Z-screen-1e4445\search.ndjson; runs\smoke_speaker_v1d\20261214T183530Z-screen-1e4445\search.ndjson; runs\smoke_speaker_v1d\20261214T183530Z-screen-1e4445\search.ndjson; runs\smoke_speaker_v1d\20261214T183530Z-screen-1e4445\search.ndjson
+
+frozen runtime C:\Users\hunte\Hrns\hornlab-runtime-rev6d: exists=True
+  speaker_fitness has physical identity: False; MeshSpec has driver_exit: False
+  queue configs named: examples/typologies/campaign_rev6_2026-12-12/spk12h_7b8c.yaml, examples/typologies/campaign_rev6_2026-12-12/spk12l_0523.yaml
+  queue config exit/fitness lines: {
+  "fitness: SPK-12H on 7b8c). Copy of hl2_child_7b8c.yaml with speaker_v1 fitness, height bounds": 1,
+  "fitness: (12in = 12PR300). Opt-in research fitness, never ranked against J or F.'": 2,
+  "fitness: fitness: speaker_v1": 2,
+  "fitness: SPK-12H on 7b8c). Copy of hl3_child_0523.yaml with speaker_v1 fitness, height bounds": 1
+}

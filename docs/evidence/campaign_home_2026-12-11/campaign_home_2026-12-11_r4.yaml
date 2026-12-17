@@ -1,0 +1,182 @@
+night: campaign_home_2026-12-11_r4
+lane: gpu
+protected_lanes: docs/evidence/campaign_home_2026-12-11/protected_lanes_successor_2026-12-11.yaml
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.5
+jobs:
+- id: g_r4_disk
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/gate.py
+  - disk
+  - campaign_home_2026-12-11_r4
+  - '20'
+  timeout_s: 900
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: g_r4_gain
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/gate.py
+  - any_improved
+  - campaign_home_2026-12-11_r4
+  - campaign_home_2026-12-11_r2
+  - '0.10'
+  - n420_d5f6_fit_c2:2.75
+  - n400_748a_fit_c2:3.15
+  - n420_2964_fit_c2:2.88
+  timeout_s: 900
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: n420_d5f6_fit_c3
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/n420_d5f6_fit.yaml
+  budget: 249
+  mode: screen
+  timeout_s: 9000
+  resume: runs/20261211T003653Z-screen-b5551e
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: n400_748a_fit_c3
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/n400_748a_fit.yaml
+  budget: 249
+  mode: screen
+  timeout_s: 9000
+  resume: runs/20261211T015220Z-screen-0b19f9
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: n420_2964_fit_c3
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/n420_2964_fit.yaml
+  budget: 249
+  mode: screen
+  timeout_s: 9000
+  resume: runs/20261211T022459Z-screen-c0ec91
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: turbo_narrow_r2
+  kind: command
+  argv:
+  - C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/turbo_follow.py
+  - turbo
+  - --night
+  - campaign_home_2026-12-11_r4
+  - --family
+  - narrow_r2
+  - --run-dir
+  - runs/20261211T003653Z-screen-b5551e
+  - --run-dir
+  - runs/20261211T015220Z-screen-0b19f9
+  - --run-dir
+  - runs/20261211T022459Z-screen-c0ec91
+  timeout_s: 9000
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: verify_final_n420_d5f6_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --summary
+  - campaign_home_2026-12-11_r4
+  - --job
+  - n420_d5f6_fit_c3
+  - --top
+  - '3'
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: verify_final_n400_748a_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --summary
+  - campaign_home_2026-12-11_r4
+  - --job
+  - n400_748a_fit_c3
+  - --top
+  - '3'
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: verify_final_n420_2964_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --summary
+  - campaign_home_2026-12-11_r4
+  - --job
+  - n420_2964_fit_c3
+  - --top
+  - '3'
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: readout_r4
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/readout.py
+  - campaign_home_2026-12-11_r4
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse

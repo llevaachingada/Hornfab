@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -265,7 +266,26 @@ def _readiness(row: Mapping[str, Any], *, has_plan: bool, has_record: bool,
             "next": "Inspect the placement and prepare the assembly."}
 
 
+_HW_DESIGNS_CACHE: dict = {}
+_HW_DESIGNS_TTL_S = 20.0
+
+
 def hw_designs(root: str | Path, store: str | Path) -> dict[str, Any]:
+    """One row per installed design (case), plus the study-backed analysis count.
+
+    Memoized for 20 s: the composition below runs five full store scans (cases, stage plans,
+    drivers, calibration index, studies) and the Horn + Woofer landing paid that on every
+    visit — seconds each time, with nothing changing between visits minutes apart."""
+    key = (str(root), str(store))
+    hit = _HW_DESIGNS_CACHE.get(key)
+    if hit is not None and (time.monotonic() - hit[0]) < _HW_DESIGNS_TTL_S:
+        return hit[1]
+    out = _hw_designs_compute(root, store)
+    _HW_DESIGNS_CACHE[key] = (time.monotonic(), out)
+    return out
+
+
+def _hw_designs_compute(root: str | Path, store: str | Path) -> dict[str, Any]:
     """One row per installed design (case), plus the study-backed analysis count."""
     cases = HW.hw_cases(Path(root), Path(store))
     rows = cases.get("cases") or []

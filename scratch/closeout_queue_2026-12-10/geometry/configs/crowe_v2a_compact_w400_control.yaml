@@ -1,0 +1,55 @@
+# crowe_hv_area_aspect_v1 V2A compact W400 single-design seed baseline (zero free dimensions, budget=1).
+# Home-goal hypothesis under the strict-CD brief; not a like-for-like CD arm.
+# Same seed geometry as crowe_v2a_compact_w400_cma; all bounds frozen at the seed values.
+# Run with `hornlab-search run --config <this file> --mode screen`; never `search`.
+# This is an improvement-over-seed reference, not a bound-attribution arm.
+name: crowe_v2a_compact_w400_control
+family: FREEFORM
+description: 'crowe_hv_area_aspect_v1 V2A compact W400 single-design seed baseline; Home-goal hypothesis under the strict-CD brief, not a like-for-like CD arm; zero free dimensions; budget 1; run with hornlab-search run --config <yaml> --mode screen, never search; improvement-over-seed reference, not a bound-attribution arm.'
+brief_file: ../briefs/home_two_way_80x50_xo900_w400_v1.yaml
+generator:
+  name: crowe_hv_area_aspect_v1
+  n_anchors: 29
+  wall_thickness_mm: 3.0
+  width_h_active_mm: 375.0
+  p_mouth: 3.25
+  throat_round_hold_mm: 0.0
+  seed_policy: explicit
+seed_params:
+  height_v_active_mm: 310.0
+  L_forward_mm: 220.0
+  area_mid_bias: 0.0
+  aspect_timing_u50: 0.45
+bounds:
+  height_v_active_mm: {lo: 310.0, hi: 310.0, search: false}
+  L_forward_mm: {lo: 220.0, hi: 220.0, search: false}
+  area_mid_bias: {lo: 0.0, hi: 0.0, search: false}
+  aspect_timing_u50: {lo: 0.45, hi: 0.45, search: false}
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.0001
+  seed: 121013
+  budget: 1
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  budget_counts: valid
+  max_attempts: 5
+  error_policy: retry_same_then_stop

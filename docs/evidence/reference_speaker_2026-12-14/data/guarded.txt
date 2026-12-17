@@ -1,0 +1,16 @@
+                    PASS     L  drop   refl
+fc     rule                                
+800.0  guarded        31  2.71  5.76 -27.95
+       guarded_LR4    31  2.71  5.76 -27.95
+900.0  guarded        19  3.17  5.86 -17.67
+       guarded_LR4     8  3.00  5.75 -21.45
+1000.0 guarded         2  3.76  5.94 -19.40
+       guarded_LR4     1  3.13  5.94 -18.73
+slope               LR2  LR4  LR8
+fc     rule                      
+800.0  guarded       24    7    0
+       guarded_LR4   24    7    0
+900.0  guarded        2    6   11
+       guarded_LR4    2    6    0
+1000.0 guarded        0    1    1
+       guarded_LR4    0    1    0

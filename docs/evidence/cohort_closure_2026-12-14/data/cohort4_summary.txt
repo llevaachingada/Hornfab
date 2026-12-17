@@ -1,0 +1,98 @@
+control grid: n=51 first=39.685000 last=4031.747000
+HOME-A__10in     n= 51 identical_to_control=True
+HOME-A__12in     n= 51 identical_to_control=True
+HOME-B__10in     n= 51 identical_to_control=True
+HOME-B__12in     n= 51 identical_to_control=True
+all_four_matched=True
+
+== reconcile: four rules, four cases ==
+                 feasible     L  drop20  seated   refl  ripple
+fc     rule                                                   
+800.0  fixed            4  2.82    6.93   -3.80 -23.97    2.27
+       free             4  2.00   16.99   -8.78 -17.51    1.16
+       frozen_L         4  2.65    6.46   -2.33 -28.95    2.85
+       window           4  3.41    4.62   -1.09 -21.19    2.56
+900.0  fixed            4  2.96   11.25   -4.36 -25.07    1.75
+       free             4  2.31    0.00  -12.45 -22.11    3.44
+       frozen_L         4  2.73    8.48   -2.88 -28.61    2.34
+       window           4  3.24    6.10   -1.23 -20.15    2.41
+1000.0 fixed            4  3.06   13.56   -4.88 -39.33    2.10
+       free             4  2.49   23.54  -11.18 -23.00    2.05
+       frozen_L         4  3.00    9.69   -2.65 -19.39    1.45
+       window           4  3.13    7.42   -1.66 -20.65    1.24
+1100.0 fixed            4  3.36   14.85   -6.61 -19.38    2.81
+       free             4  2.77   28.01  -13.76 -21.74    1.09
+       frozen_L         4  3.26   10.87   -2.57 -21.75    1.72
+       window           4  3.44   10.11   -2.06 -20.60    1.43
+1200.0 fixed            4  3.52    0.00   -8.69 -20.16    4.48
+       free             4  2.94   21.93  -16.23 -28.84    1.92
+       frozen_L         3  3.58   13.58   -2.71 -13.90    2.77
+       window           3  3.62   13.31   -2.71 -13.83    2.77
+
+== reconcile: per case, frozen_L and window choices ==
+                       delay           l_spk       
+rule                frozen_L window frozen_L window
+case         fc                                    
+HOME-A__10in 800.0     0.593  0.543    2.764  3.550
+             900.0     0.585  0.585    2.688  3.336
+             1000.0    0.667  0.617    2.881  3.130
+             1100.0    0.696  0.646    3.262  3.419
+             1200.0    0.695  0.695    3.476  3.627
+HOME-A__12in 800.0     0.567  0.517    2.572  3.307
+             900.0     0.615  0.565    2.763  3.136
+             1000.0    0.660  0.610    3.034  3.137
+             1100.0    0.658  0.658    3.239  3.432
+             1200.0    0.658  0.658    3.580  3.580
+HOME-B__10in 800.0     0.639  0.539    2.721  3.417
+             900.0     0.675  0.575    2.646  3.252
+             1000.0    0.663  0.613    2.974  3.093
+             1100.0    0.658  0.658    3.248  3.448
+HOME-B__12in 800.0     0.615  0.515    2.560  3.410
+             900.0     0.611  0.561    2.979  3.221
+             1000.0    0.660  0.610    3.055  3.196
+             1100.0    0.670  0.620    3.298  3.475
+             1200.0    0.674  0.674    3.619  3.619
+
+== reconcile: chosen slope ==
+rule                frozen_L window
+case         fc                    
+HOME-A__10in 800.0       LR2    LR8
+             900.0       LR2    LR8
+             1000.0      LR2    LR8
+             1100.0      LR4    LR8
+             1200.0      LR4    LR8
+HOME-A__12in 800.0       LR2    LR8
+             900.0       LR2    LR8
+             1000.0      LR4    LR8
+             1100.0      LR4    LR8
+             1200.0      LR8    LR8
+HOME-B__10in 800.0       LR2    LR8
+             900.0       LR2    LR8
+             1000.0      LR4    LR8
+             1100.0      LR4    LR8
+HOME-B__12in 800.0       LR2    LR8
+             900.0       LR4    LR8
+             1000.0      LR4    LR8
+             1100.0      LR4    LR8
+             1200.0      LR8    LR8
+
+== guarded rule ==
+                    PASS     L  drop   refl
+fc     rule                                
+800.0  guarded         4  2.75  5.49 -26.46
+       guarded_LR4     4  2.75  5.49 -26.46
+900.0  guarded         2  3.01  5.79 -17.16
+       guarded_LR4     2  3.01  5.79 -17.16
+1000.0 guarded         0   NaN   NaN    NaN
+       guarded_LR4     0   NaN   NaN    NaN
+
+== guarded: every case at 900 Hz ==
+        case    fc        rule  passed  l_spk slope  drop  seated    refl  gain
+HOME-A__10in 900.0     guarded    True  2.979   LR4 5.859  -2.258 -17.667   2.0
+HOME-B__10in 900.0     guarded    True  3.038   LR4 5.723  -2.148 -16.645   2.0
+HOME-A__12in 900.0     guarded   False    NaN   NaN   NaN     NaN     NaN   NaN
+HOME-B__12in 900.0     guarded   False    NaN   NaN   NaN     NaN     NaN   NaN
+HOME-A__10in 900.0 guarded_LR4    True  2.979   LR4 5.859  -2.258 -17.667   2.0
+HOME-B__10in 900.0 guarded_LR4    True  3.038   LR4 5.723  -2.148 -16.645   2.0
+HOME-A__12in 900.0 guarded_LR4   False    NaN   NaN   NaN     NaN     NaN   NaN
+HOME-B__12in 900.0 guarded_LR4   False    NaN   NaN   NaN     NaN     NaN   NaN

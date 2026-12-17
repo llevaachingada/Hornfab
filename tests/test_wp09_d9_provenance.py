@@ -105,6 +105,23 @@ def json_replace(payload, old, new):
     return json.loads(text)
 
 
+def test_classify_record_body_half_span():
+    inner = np.zeros((5, 4, 3))
+    inner[:, :, 0] = np.array([0.0, 0.05, 0.10, 0.15, 0.0])[:, None]
+    inner[:, :, 1] = np.linspace(-0.2, 0.2, 4)[None, :]
+    inner[:, :, 2] = np.linspace(0.0, 0.3, 4)[None, :]
+    half = _points_digest(inner, row_span="half")
+    quarter = _points_digest(inner)
+    assert half != quarter
+    good = {"family": "FREEFORM", "generator": {"name": "grid"},
+            "params": _rows_block("canonical_record_v2", implementation_sha256=half,
+                                  points=inner.tolist(), sampler_version="record-v2.0",
+                                  row_span="half")}
+    assert classify_design(good)[0] == REBUILDABLE
+    wrong = json_replace(good, half, quarter)
+    assert classify_design(wrong)[0] == RECORD_REFUSED
+
+
 def test_classify_record_body_and_param_routes():
     inner = (np.arange(65 * 61 * 3, dtype=float).reshape(65, 61, 3) * 0.001)
     digest = _points_digest(inner)

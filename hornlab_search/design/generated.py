@@ -39,6 +39,12 @@ _MAX_STORED_OVERSHOOT = 10.0
 
 
 def brief_hash(brief: dict) -> str:
+    """LEGACY 12-char recipe/catalog identity: resolved brief minus ``path``.
+
+    Kept unchanged so saved generator recipes and catalog rows keep replaying. New, location-free
+    content identity is ``objective.replay.brief_content_hash`` (Phase 3.2 / D-15); do not swap it
+    into this function.
+    """
     body = {k: v for k, v in brief.items() if k != "path"}
     return hashlib.sha256(json.dumps(body, sort_keys=True, default=str).encode()).hexdigest()[:12]
 

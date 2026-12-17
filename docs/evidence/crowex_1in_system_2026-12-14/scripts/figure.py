@@ -1,0 +1,11 @@
+import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); from poses import *
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+d = pd.read_csv(H/"data/crossover_map.csv"); fig, ax = plt.subplots(1, 3, figsize=(16, 5.2), gridspec_kw=dict(width_ratios=[1.25, 1, 1]))
+R = [("7432 (36 mm)","12in","current rule (flush, 20 mm gap)","#777777","-","7432, 12 in, as solved (368 mm)"),("4f95 scaled","10in","current rule (flush, 20 mm gap)","#d1662a","-","4f95 at 1 in, 10 in box, flush (305 mm)"),("ddef scaled","10in","current rule (flush, 20 mm gap)","#2a8f57","-","ddef at 1 in, 10 in box, flush (271 mm)"),("ddef scaled","10in","60 mm forward, lowest","#2a8f57","--","ddef, 60 mm forward (220 mm)"),("7432 (36 mm)","10in","80 mm forward, lowest","#777777","--","7432, 10 in, 80 mm forward (236 mm, covers 16% of cone)")]
+for h, b, p, c, s, l in R: t = d[(d.horn == h)&(d.box == b)&(d.pose == p)]; ax[0].plot(t.fc, t.drop20, s, color=c, marker="o", ms=4, label=l)
+ax[0].axhline(6, color="#000", lw=1); ax[0].text(805, 6.15, "limit 6 dB", fontsize=8); ax[0].set_xlabel("Crossover, Hz"); ax[0].set_ylabel("Worst vertical dip within +/-20 deg, dB (lower is better)"); ax[0].legend(fontsize=8, frameon=False); ax[0].grid(alpha=.25); ax[0].set_title("Screening estimate, not installed solves"); ax[0].set_ylim(0, 17)
+X, D = points(*HORNS["ddef x0.706"])
+for a, f, t in ((ax[1], 0, "ddef at 1 in: flush, lowest legal"), (ax[2], 60, "ddef at 1 in: 60 mm forward")):
+    y = lowest(X, D, f, "10in"); cy, rf, rc = BOX["10in"]; z = X[:, 2]-X[:, 2].max()+f; k = abs(X[:, 0]) < 6; a.add_patch(plt.Rectangle((-420, -310), 420, 620, fc="#e8e4dc", ec="#555")); a.scatter(z[k], X[k, 1]+y, s=1.5, color="#2a8f57"); dz = D[:, 2]-X[:, 2].max()+f
+    a.add_patch(plt.Rectangle((dz.min(), y-61.5), 52, 123, fc="#999", ec="#444")); a.plot([0, 0], [cy-rc, cy+rc], color="#b03030", lw=5); a.plot([75, 75], [cy, y], color="#000", lw=1); a.text(80, (cy+y)/2, f"{y-cy:.0f} mm", fontsize=9); a.set_aspect("equal"); a.set_xlim(-440, 170); a.set_ylim(-330, 620); a.set_title(t); a.set_xlabel("depth, mm (baffle at 0)"); a.grid(alpha=.2)
+plt.tight_layout(); plt.savefig(H/"figures/crossover_and_pose.png", dpi=125)

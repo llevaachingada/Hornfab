@@ -1,0 +1,80 @@
+[
+  {
+    "dataset": "faitalpro_hf108_spl",
+    "file": "hf108_fr_digitized.csv",
+    "source_pdf": "faitalpro_hf108/HF108_curves_8.pdf",
+    "source_png_page_sha": "05f218725f607b9cde35ce4de2a3798dd4d8df5c32f43625162324f9d04fc539",
+    "points": 25,
+    "x_cal": "log10f=1.985058+0.001058*px",
+    "y_cal": "value=183.928711+-0.094073*px",
+    "value_range": [
+      76.54396786662015,
+      111.30407536675423
+    ]
+  },
+  {
+    "dataset": "faitalpro_hf108_impedance",
+    "file": "hf108_z_digitized.csv",
+    "source_pdf": "faitalpro_hf108/HF108_curves_8.pdf",
+    "source_png_page_sha": "05f218725f607b9cde35ce4de2a3798dd4d8df5c32f43625162324f9d04fc539",
+    "points": 25,
+    "x_cal": "log10f=1.985058+0.001058*px",
+    "y_cal": "value=434.099979+-0.141101*px",
+    "value_range": [
+      6.847497548954834,
+      47.78429620334838
+    ]
+  },
+  {
+    "dataset": "faitalpro_hf1440_spl",
+    "file": "hf1440_fr_digitized.csv",
+    "source_pdf": "faitalpro_hf1440/HF1440_curves_8.pdf",
+    "source_png_page_sha": "68f3a5192cc32da712cc27301ee9c0fbd84b0b8737101ad63242eeadc2c09e78",
+    "points": 25,
+    "x_cal": "log10f=1.976217+0.001058*px",
+    "y_cal": "value=187.852365+-0.094073*px",
+    "value_range": [
+      75.10548775778479,
+      113.25222000652383
+    ]
+  },
+  {
+    "dataset": "faitalpro_hf1440_impedance",
+    "file": "hf1440_z_digitized.csv",
+    "source_pdf": "faitalpro_hf1440/HF1440_curves_8.pdf",
+    "source_png_page_sha": "68f3a5192cc32da712cc27301ee9c0fbd84b0b8737101ad63242eeadc2c09e78",
+    "points": 25,
+    "x_cal": "log10f=1.976217+0.001058*px",
+    "y_cal": "value=351.988053+-0.112880*px",
+    "value_range": [
+      8.493033784517934,
+      125.21135445541054
+    ]
+  },
+  {
+    "dataset": "faitalpro_hf146_spl",
+    "file": "hf146_fr_digitized.csv",
+    "source_pdf": "faitalpro_hf146/HF146_curves_16.pdf",
+    "source_png_page_sha": "3b89635fe2ae6383c4b00318782f6ec91502bfa3811f6d96cd7b686156c420ce",
+    "points": 25,
+    "x_cal": "log10f=1.976201+0.001058*px",
+    "y_cal": "value=183.931368+-0.094073*px",
+    "value_range": [
+      77.39329631587137,
+      111.63599666269855
+    ]
+  },
+  {
+    "dataset": "faitalpro_hf146_impedance",
+    "file": "hf146_z_digitized.csv",
+    "source_pdf": "faitalpro_hf146/HF146_curves_16.pdf",
+    "source_png_page_sha": "3b89635fe2ae6383c4b00318782f6ec91502bfa3811f6d96cd7b686156c420ce",
+    "points": 25,
+    "x_cal": "log10f=1.976201+0.001058*px",
+    "y_cal": "value=520.934738+-0.169321*px",
+    "value_range": [
+      13.818063804467272,
+      98.09763791038215
+    ]
+  }
+]

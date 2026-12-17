@@ -1,0 +1,16 @@
+800 n 33 feasible 31 SYS18@20 PASS 30 median drop 4.8 floor -3.7 refl -20.5 L_spk 3.41 vs L-optimal 2.70 {'LR8': 29, 'LR4': 2}
+900 n 33 feasible 33 SYS18@20 PASS 12 median drop 6.1 floor -4.8 refl -17.4 L_spk 3.33 vs L-optimal 2.81 {'LR8': 32, 'LR4': 1}
+1000 n 33 feasible 33 SYS18@20 PASS 0 median drop 7.7 floor -6.6 refl -22.6 L_spk 3.20 vs L-optimal 3.03 {'LR8': 33}
+1100 n 33 feasible 32 SYS18@20 PASS 0 median drop 11.5 floor -9.8 refl -19.8 L_spk 3.45 vs L-optimal 3.28 {'LR8': 31, 'LR4': 1}
+1200 n 33 feasible 19 SYS18@20 PASS 0 median drop 13.3 floor -11.8 refl -14.5 L_spk 3.59 vs L-optimal 3.57 {'LR8': 19}
+                   case    fc  l_spk  floor20   refl                        sys18   drop slope  l_min
+55   7432736f593c__12in   800   2.86    -3.96 -20.83                         PASS   5.06   LR8   2.18
+56   7432736f593c__12in   900   2.73    -6.32 -30.99  FAIL: vertical/oblique null   7.64   LR4   2.37
+57   7432736f593c__12in  1000   3.15    -8.17 -21.53  FAIL: vertical/oblique null  10.08   LR8   2.46
+58   7432736f593c__12in  1100   2.95   -10.08 -18.73  FAIL: vertical/oblique null  11.61   LR4   2.95
+59   7432736f593c__12in  1200   3.34   -14.46  -9.69  FAIL: vertical/oblique null  16.31   LR8   3.34
+110  dd78be3866b6__10in   800   3.48    -2.92 -24.48                         PASS   3.88   LR8   2.81
+111  dd78be3866b6__10in   900   3.33    -3.86 -20.82                         PASS   5.20   LR8   2.57
+112  dd78be3866b6__10in  1000   3.15    -4.75 -13.18  FAIL: vertical/oblique null   6.48   LR8   2.72
+113  dd78be3866b6__10in  1100   3.39    -7.09 -25.47  FAIL: vertical/oblique null   8.66   LR8   3.21
+114  dd78be3866b6__10in  1200   3.59    -9.76 -20.26  FAIL: vertical/oblique null  11.01   LR8   3.39

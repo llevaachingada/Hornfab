@@ -1,0 +1,18 @@
+{
+ "runs/nights/pair21_20261216.yaml": "ea0788abe8c9d4a42d04dda4472a831d6ffa8c50b903215a8853c81a4af793b9",
+ "runs/nest21_2026-12-16/brief.yaml": "9f6d0728d14cdca8d98f01a63c21c90b1412a395c1fdfaa3d873ea801bea46e6",
+ "runs/nest21_2026-12-16/paired/p3_saddle21_20261216.yaml": "5c7e369086f0472637b54b9afddc87c03560292df6446baa152a94df79f9d8ff",
+ "runs/nest21_2026-12-16/pair21_lean_open.yaml": "7f8cd501619a10c1efb6251fa5347fb8167825552f74c61713280288bbf4d8d8",
+ "runs/nest21_2026-12-16/pair21_lean_waist.yaml": "06d0ea5fe36669766773920ca9b39b1bd82ea6df7e96e448dc13dbfae855102f",
+ "runs/nest21_2026-12-16/pair21_x08_d60.yaml": "38f536563a50a231a7c1c4e97940ff7c5fc375d8c70d35b84ef7dd03ae4d3c41",
+ "runs/nest21_2026-12-16/pair21_x08_e1.yaml": "0c1a1ebea2faa45400d42502a8a67823b13b974296c752d6ef85dcc3e3d49583",
+ "docs/evidence/reference_speaker_2026-12-14/scripts/paired21.py": "c88a1dbfa5c113a0ba80a9186785a2e246bac2aa2c6c018eda3492aa8cb57a3f",
+ "docs/evidence/reference_speaker_2026-12-14/scripts/p3_cma21.py": "ac62d225b46bd67959658a86cc6e912cd6ce3eb6d2d824f27b930b6039e07f1a",
+ "docs/evidence/reference_speaker_2026-12-14/scripts/pair_family.py": "1140e6d1794640d12335baeb358cd4fb4fcfa040474b45a9d8042ce42efc13d1",
+ "docs/evidence/reference_speaker_2026-12-14/scripts/p3_saddle.py": "dfcb7db0f70a94eb0a9ee8b6c38884f3f6608c5ec2c70428fed64e3fd26e58a7",
+ "docs/evidence/reference_speaker_2026-12-14/scripts/proven_family.py": "2f07ce831094af7f4fe985a9b1eabbf77b6c128bcbc10f9c6c06387d06f29d86",
+ "docs/evidence/reference_speaker_2026-12-14/scripts/handoff_cma.py": "bd8cc85d3b2e56c1702e8608d5cdda9cc59cbdf190225c789fe85834ff77a85d",
+ "docs/evidence/reference_speaker_2026-12-14/scripts/e1_geometry.py": "205df74d5828848be4479ae8342080bfd7acdd523e54cc0bd6f481a1fa437cec",
+ "docs/evidence/reference_speaker_2026-12-14/scripts/pull_up.py": "cd9dd0156030e92d0abf5b80d51e1af9144d055fb068c3ba27cc10cd3474aa12",
+ "docs/evidence/reference_speaker_2026-12-14/scripts/nest21.py": "361e8dbdac92d50a359dfb413fbae613446b930e49ff02f0752ffb56e3648f31"
+}

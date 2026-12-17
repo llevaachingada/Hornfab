@@ -6,7 +6,7 @@ description: The operational recipe for any GPU measurement or solve job in horn
 # hornlab GPU job
 
 The "GPU / Julia hygiene" rules 1–7 (CLAUDE.md == AGENTS.md, same numbering) are LAW; this skill is the
-operational recipe, not the rules. Fork installs follow `docs/FORKS.md`; machine numbers live in
+operational recipe, not the rules. Fork installs follow `docs/guides/FORKS.md`; machine numbers live in
 `TOOLCHAIN.md`.
 
 ## 1. Pre-job (every GPU job)
@@ -29,7 +29,7 @@ operational recipe, not the rules. Fork installs follow `docs/FORKS.md`; machine
   entry silently serves old-solver responses as "new").
 - f. Preflight: `hornlab-search doctor` (cheap) reports `gpu-hygiene` and `pinned-shas`. Installed SHA ≠
   pyproject pin on a fork lane ⇒ the pinned-shas WARNING and the `test_mesh_pin` failure are the INTENDED
-  guard (docs/FORKS.md), not a regression — never "fix" them by hand.
+  guard (docs/guides/FORKS.md), not a regression — never "fix" them by hand.
 
 ## 2. Job execution
 

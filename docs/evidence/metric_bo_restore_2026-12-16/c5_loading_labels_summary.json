@@ -1,0 +1,313 @@
+{
+ "cohorts": [
+  {
+   "cohort": "spk_smoke_10_speaker_v1|FREEFORM",
+   "frequency_counts": [
+    24
+   ],
+   "home_complete": 2,
+   "lf_complete": 0,
+   "n_rows": 2,
+   "sampled": [
+    {
+     "checked_flags": [
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          643.33,
+          827.75
+         ],
+         "source": "bracket_lo_hz"
+        }
+       ],
+       "hz": 700.0,
+       "max_bracket_gap_oct": 0.36363613908591697,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          643.33,
+          827.75
+         ],
+         "source": "bracket_lo_hz"
+        }
+       ],
+       "hz": 800.0,
+       "max_bracket_gap_oct": 0.36363613908591697,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "hz": 900.0,
+       "status": "sampled"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          900.0,
+          1065.04
+         ],
+         "source": "bracket_hi_hz"
+        }
+       ],
+       "hz": 1000.0,
+       "max_bracket_gap_oct": 0.24291070860785172,
+       "status": "bracketed_not_interpolated"
+      }
+     ],
+     "design_hash": "7b8c0a55d1f3",
+     "home_complete": true,
+     "lf_complete": false,
+     "lf_n_finite": 2,
+     "lf_reasons": [
+      "fewer_than_3_finite_in_band_samples",
+      "endpoint_lo_unsupported_or_gap_too_large",
+      "max_log_gap_exceeds_0.25_octave"
+     ],
+     "lf_status": "ok",
+     "objective": 3.2490088197641533,
+     "role": "strongest"
+    },
+    {
+     "checked_flags": [
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          643.33,
+          827.75
+         ],
+         "source": "bracket_lo_hz"
+        }
+       ],
+       "hz": 700.0,
+       "max_bracket_gap_oct": 0.36363613908591697,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          643.33,
+          827.75
+         ],
+         "source": "bracket_lo_hz"
+        }
+       ],
+       "hz": 800.0,
+       "max_bracket_gap_oct": 0.36363613908591697,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "hz": 900.0,
+       "status": "sampled"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          900.0,
+          1065.04
+         ],
+         "source": "bracket_hi_hz"
+        }
+       ],
+       "hz": 1000.0,
+       "max_bracket_gap_oct": 0.24291070860785172,
+       "status": "bracketed_not_interpolated"
+      }
+     ],
+     "design_hash": "f32108df63cc",
+     "home_complete": true,
+     "lf_complete": false,
+     "lf_n_finite": 2,
+     "lf_reasons": [
+      "fewer_than_3_finite_in_band_samples",
+      "endpoint_lo_unsupported_or_gap_too_large",
+      "max_log_gap_exceeds_0.25_octave"
+     ],
+     "lf_status": "ok",
+     "objective": 3.268888340221975,
+     "role": "weakest"
+    }
+   ]
+  },
+  {
+   "cohort": "atlas__hyb_osse_h_hypex_v|FREEFORM",
+   "frequency_counts": [
+    12
+   ],
+   "home_complete": 0,
+   "lf_complete": 0,
+   "n_rows": 2,
+   "sampled": [
+    {
+     "checked_flags": [
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          643.33,
+          827.75
+         ],
+         "source": "bracket_lo_hz"
+        }
+       ],
+       "hz": 700.0,
+       "max_bracket_gap_oct": 0.36363613908591697,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          643.33,
+          827.75
+         ],
+         "source": "bracket_lo_hz"
+        }
+       ],
+       "hz": 800.0,
+       "max_bracket_gap_oct": 0.36363613908591697,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          827.75,
+          1065.04
+         ],
+         "source": "bracket_hi_hz"
+        }
+       ],
+       "hz": 900.0,
+       "max_bracket_gap_oct": 0.36364060442788954,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          827.75,
+          1065.04
+         ],
+         "source": "bracket_hi_hz"
+        }
+       ],
+       "hz": 1000.0,
+       "max_bracket_gap_oct": 0.36364060442788954,
+       "status": "bracketed_not_interpolated"
+      }
+     ],
+     "design_hash": "0d9f1018e67d",
+     "home_complete": false,
+     "lf_complete": false,
+     "lf_n_finite": 1,
+     "lf_reasons": [
+      "fewer_than_3_finite_in_band_samples",
+      "endpoint_lo_unsupported_or_gap_too_large",
+      "endpoint_hi_unsupported_or_gap_too_large",
+      "max_log_gap_exceeds_0.25_octave"
+     ],
+     "lf_status": "ok",
+     "objective": 3.8821252342633223,
+     "role": "strongest"
+    },
+    {
+     "checked_flags": [
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          643.33,
+          827.75
+         ],
+         "source": "bracket_lo_hz"
+        }
+       ],
+       "hz": 700.0,
+       "max_bracket_gap_oct": 0.36363613908591697,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          643.33,
+          827.75
+         ],
+         "source": "bracket_lo_hz"
+        }
+       ],
+       "hz": 800.0,
+       "max_bracket_gap_oct": 0.36363613908591697,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          827.75,
+          1065.04
+         ],
+         "source": "bracket_hi_hz"
+        }
+       ],
+       "hz": 900.0,
+       "max_bracket_gap_oct": 0.36364060442788954,
+       "status": "bracketed_not_interpolated"
+      },
+      {
+       "brackets": [
+        {
+         "bracket_hz": [
+          827.75,
+          1065.04
+         ],
+         "source": "bracket_hi_hz"
+        }
+       ],
+       "hz": 1000.0,
+       "max_bracket_gap_oct": 0.36364060442788954,
+       "status": "bracketed_not_interpolated"
+      }
+     ],
+     "design_hash": "fe0b67e5c88b",
+     "home_complete": false,
+     "lf_complete": false,
+     "lf_n_finite": 1,
+     "lf_reasons": [
+      "fewer_than_3_finite_in_band_samples",
+      "endpoint_lo_unsupported_or_gap_too_large",
+      "endpoint_hi_unsupported_or_gap_too_large",
+      "max_log_gap_exceeds_0.25_octave"
+     ],
+     "lf_status": "ok",
+     "objective": 3.930145625851778,
+     "role": "weakest"
+    }
+   ]
+  }
+ ],
+ "full_artifact": {
+  "path": "runs/metric_bo_restore_2026-12-16/c5_loading_labels.json",
+  "sha256": "b1f7fcd3982c444caf50f40ccf1dab99438065bdd930b02a09705a5245abb159"
+ },
+ "lf_700_1000_complete_rows": 0,
+ "lf_700_1000_status": "NOT TESTED",
+ "n_cohorts": 2,
+ "n_rows_sampled": 4,
+ "note": "labels are solver-free replays from stored response.npz; a sparse screen grid is reported as incomplete and never filled or extrapolated. No new solve is authorized by this audit.",
+ "proposed_verification_frequency_additions_hz": [
+  700.0,
+  800.0,
+  900.0,
+  1000.0
+ ],
+ "runs_scanned": 2,
+ "schema": "loading-label-c5-audit-v1"
+}

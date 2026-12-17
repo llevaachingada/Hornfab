@@ -98,6 +98,14 @@ __all__ = [
     "MAX_GRID_POINTS",
     "NULL_DEPTH_DB",
     "STUDY_DOMAIN",
+    "TERMINAL_SOLVE_KINDS",
+    "TERMINAL_TRANSFER_BASES",
+    "TERMINAL_TRANSFER_SOURCES",
+    "TOKEN_INDEPENDENT_PORT",
+    "TOKEN_TERMINAL_MISMATCH",
+    "TOKEN_TERMINAL_NOT_VALIDATED",
+    "TOKEN_TERMINAL_UNPROVEN",
+    "TOKEN_WOOFER_TERMINAL",
     "admit_reference_sum",
     "analysis_identity",
     "audit_to_markdown",
@@ -105,11 +113,14 @@ __all__ = [
     "band_slice",
     "case_identity",
     "channel_for_excitation",
+    "combine_woofer_terminal",
     "plan_from_case",
+    "preview_terminal_sum",
     "run_case_study",
     "run_crossover_study",
     "study_to_report_markdown",
     "synthetic_fixture",
+    "terminal_transfer_provenance",
 ]
 
 #: Domain separation for the derived report identity (never a horn or physics id).
@@ -1468,7 +1479,11 @@ def _phase_alignment_seed(*, freqs: np.ndarray, curve: _Curve, fc: float) -> dic
     woofer = complex(np.asarray(curve.fields[channels["woofer"]][index, 0], dtype=np.complex128))
     if abs(horn) <= 0.0 or abs(woofer) <= 0.0:
         return {"status": "UNAVAILABLE", "reason": "a channel is zero at the crossover sample"}
-    delta = math.atan2(woofer.imag, woofer.real) - math.atan2(horn.imag, horn.real)
+    # Contract sign (contracts.DspPoint, dsp.filter_bank): ``relative_delay_ms`` delays the
+    # HORN (positive = horn later) as exp(-j 2 pi f tau).  Under exp(+j omega t) a horn that
+    # LEADS by tau carries phase +2 pi f tau, so the seed is arg(horn) - arg(woofer).  The
+    # former arg(w) - arg(h) was the opposite sign (WP7a section 3.1 row 11 / D-06).
+    delta = math.atan2(horn.imag, horn.real) - math.atan2(woofer.imag, woofer.real)
     delta = (delta + math.pi) % (2.0 * math.pi) - math.pi
     delay_ms = math.degrees(delta) / (360.0 * float(fc)) * 1e3
     return {
@@ -1476,7 +1491,7 @@ def _phase_alignment_seed(*, freqs: np.ndarray, curve: _Curve, fc: float) -> dic
         "freq_hz": float(np.asarray(freqs, dtype=np.float64)[index]),
         "relative_delay_ms": float(delay_ms),
         "source": ("unfiltered calibrated channel phases at the stored sample nearest fc; a "
-                   "seed for where to look, not an optimum"),
+                   "seed for where to look, not an optimum; sign matches DspPoint"),
         "phase_deg_per_ms": float(360.0 * float(fc) * 1e-3),
     }
 
@@ -1638,6 +1653,505 @@ def channel_for_excitation(name: str) -> str:
 
 
 # --------------------------------------------------------------------------- the study
+
+#: The two closed terminal-transfer source bases of :func:`preview_terminal_sum`.
+#: ``diagnostic`` is the existing relative two-terminal replay (no validated terminal claim);
+#: ``validated_terminal`` additionally requires evidence that each stored field already is a
+#: passive-inclusive **voltage-terminal** transfer. No new contract key is introduced: the check
+#: reads the Boundary Lab result provenance (:mod:`boundarylab.bl_results`) and the frozen
+#: calibration vocabulary only.
+TERMINAL_TRANSFER_BASES: tuple[str, ...] = ("diagnostic", "validated_terminal")
+
+#: Refusal tokens (messages are ``"<TOKEN>: detail"``), so a caller/test can match a reason.
+TOKEN_TERMINAL_UNPROVEN = "CROSSOVER_TERMINAL_TRANSFER_UNPROVEN"
+TOKEN_TERMINAL_MISMATCH = "CROSSOVER_TERMINAL_TRANSFER_MISMATCH"
+TOKEN_TERMINAL_NOT_VALIDATED = "CROSSOVER_TERMINAL_TRANSFER_NOT_VALIDATED"
+TOKEN_INDEPENDENT_PORT = "CROSSOVER_INDEPENDENT_PORT_REFUSED"
+TOKEN_WOOFER_TERMINAL = "CROSSOVER_WOOFER_TERMINAL_INVALID"
+
+#: Boundary Lab solve kinds whose voltage-port column already carries the coupled driver,
+#: cabinet and port (the passive network is inside the solve, not a post-hoc matrix).
+TERMINAL_SOLVE_KINDS: tuple[str, ...] = ("coupled_bem_fem", "coupled_fem_bem_lem")
+
+#: Real (non-synthetic) declared sources of a complex terminal transfer. ``synthetic`` is
+#: deliberately absent: a synthetic driver model cannot prove a passive-inclusive terminal.
+TERMINAL_TRANSFER_SOURCES: tuple[str, ...] = (
+    "measured", "identified", "documented_physical_model")
+
+#: Scenario level policies that can carry a per-volt terminal claim (frozen calibration
+#: vocabulary: ``PER_VOLT_NOT_PER_WATT`` / ``PER_VOLT_VALIDATED``). A relative-only sandbox
+#: (``GEOMETRY_NORMALIZED`` / ``SYNTHETIC_DRIVER_SCENARIO`` / legacy ``UNSPECIFIED``) cannot.
+_TERMINAL_SPL_POLICIES: tuple[str, ...] = ("PER_VOLT_NOT_PER_WATT", "PER_VOLT_VALIDATED")
+
+
+def _hex_digest(value: Any) -> str | None:
+    """Return ``value`` when it is a 64-hex digest, else ``None`` (never a guessed digest)."""
+    text = str(value or "")
+    return text if len(text) == 64 and all(c in "0123456789abcdef" for c in text.lower()) else None
+
+
+def terminal_transfer_provenance(response: C.SystemResponse,
+                                 record: Any) -> dict[str, Any]:
+    """Validate and return the passive-inclusive terminal-transfer provenance, or refuse.
+
+    This is the **only** accepted source basis for a validated terminal claim. It refuses with
+    :data:`TOKEN_TERMINAL_UNPROVEN` when no artifact proves the basis and with
+    :data:`TOKEN_TERMINAL_MISMATCH` when an artifact is present but says something else (a
+    normal-velocity port, an uncoupled solve, a partial result, a relative-only calibration
+    scenario, a frequency-flat unit rescale); a producer commit that is
+    not bound to the bytes of the manifest the result addresses is refused with the calibration
+    helper's own token (``CALIBRATION_TERMINAL_PRODUCER_MANIFEST_MISSING`` / ``_UNREADABLE`` /
+    ``_DIGEST_MISMATCH`` / ``_PRODUCER_COMMIT_MISSING`` / ``_PRODUCER_COMMIT_INVALID``). Names are
+    never accepted as evidence; the checks read the recorded port basis, solve kind, digests,
+    manifest bytes and scenario.
+
+    Accepted bases, both of which must declare one target per volt:
+
+    * ``bl_coupled_voltage_port`` — a ``boundary_lab_headless_result`` whose ``bl_result`` says
+      ``status: complete``, ``solve_kind`` in :data:`TERMINAL_SOLVE_KINDS``, carries the manifest
+      and compiled-system digests, the source pins, and a recorded ``unit_conversion`` per
+      excitation with ``to_per_input == "V_rms"``. The producer commit is not taken from the
+      block and never from this machine's installed Boundary Lab revision: it is read from the
+      retained manifest the block addresses by digest, through
+      :func:`calibration.require_coupled_all_vrms_terminal` (the single implementation of that
+      rule, so this gate and that helper cannot disagree). ``bl_install_commit`` is recorded as
+      ``reader_commit_used`` metadata only and admits nothing. The coupled solve then includes the
+      passive driver/cabinet/port network by construction (it is not re-derived here).
+    * ``measured_complex_terminal_transfer`` — a ``user_complex`` calibration record whose
+      declared ``driver_transfer_source`` is real (measured/identified/documented physical
+      model), with every channel declared ``input_unit == "V_rms"``.
+
+    Both cases additionally require every response excitation to be Pa per ``V_rms`` and the
+    record to validate against the response grid, band, frame and identities
+    (:func:`calibration.validate_calibration`), so a calibration, frame or grid mismatch cannot
+    pass. Nothing here fits a transfer, interpolates or averages.
+    """
+    from . import calibration
+
+    if not isinstance(record, calibration.CalibrationRecord):
+        raise C.DataQualityError(
+            f"{TOKEN_TERMINAL_UNPROVEN}: a validated terminal basis needs an explicit "
+            f"CalibrationRecord scenario, got {type(record).__name__}")
+    names = tuple(str(name) for name in (response.excitation_names or ()))
+    if not names:
+        raise C.DataQualityError(f"{TOKEN_TERMINAL_UNPROVEN}: the response declares no terminals")
+    for name in names:
+        basis = dict(response.excitation_bases or {}).get(name)
+        per_input = getattr(basis, "per_input", None)
+        if per_input != "V_rms":
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_UNPROVEN}: terminal {name!r} is stored Pa per {per_input!r}, "
+                "not a voltage terminal; a normal-velocity port needs an actual motor/throat "
+                "load mapping before it can be called a terminal transfer")
+    if str(response.fidelity) == "SCREEN_MAGNITUDE":
+        raise C.DataQualityError(
+            f"{TOKEN_TERMINAL_UNPROVEN}: a magnitude-only screen carries no complex terminal "
+            "transfer")
+
+    spec = calibration.require_scenario_sum(record)
+    if spec.spl_policy not in _TERMINAL_SPL_POLICIES:
+        raise C.DataQualityError(
+            f"{TOKEN_TERMINAL_UNPROVEN}: calibration scenario {spec.scenario!r} has level policy "
+            f"{spec.spl_policy!r}; a passive-inclusive terminal transfer needs one of "
+            f"{list(_TERMINAL_SPL_POLICIES)} (declared per 1 V RMS), not a relative-only sandbox")
+
+    # Grid, band, identities and the channel set are the frozen calibration contract's check.
+    calibration.validate_calibration(response, record)
+    channels = dict(record.channels)
+    for name in names:
+        channel = dict(channels.get(name) or {})
+        if str(channel.get("input_unit")) != "V_rms":
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_MISMATCH}: calibration channel {name!r} declares "
+                f"input_unit {channel.get('input_unit')!r}, not 'V_rms'")
+
+    prov = dict(response.physics_provenance or {})
+    payload: dict[str, Any] = {
+        "basis": "validated_terminal",
+        "terminals": {
+            name: {
+                "per_input": "V_rms",
+                "input_unit": "V_rms",
+                "angular_frame": getattr(response.excitation_bases[name], "angular_frame", None),
+                "distance_m": getattr(response.excitation_bases[name], "distance_m", None),
+                "origin_xyz_m": getattr(response.excitation_bases[name], "origin_xyz_m", None),
+                "source_geometry_hash": getattr(
+                    response.excitation_bases[name], "source_geometry_hash", None),
+            }
+            for name in names
+        },
+        "grid": {
+            "samples": int(np.asarray(response.frequencies_hz).size),
+            "first_hz": float(np.asarray(response.frequencies_hz)[0]),
+            "last_hz": float(np.asarray(response.frequencies_hz)[-1]),
+            "interpolated": False,
+        },
+        "calibration": {
+            "calibration_id": calibration.calibration_id(record),
+            "kind": record.kind,
+            "quality": record.quality,
+            "scenario": spec.scenario,
+            "spl_policy": spec.spl_policy,
+            "validity_band_hz": list(record.validity_band_hz),
+        },
+        "passive_effects": (
+            "declared inside the stored terminal transfer; this preview applies the recorded "
+            "transfer once and models no network of its own"),
+    }
+
+    if prov.get("source") == "boundary_lab_headless_result":
+        bl = prov.get("bl_result")
+        if not isinstance(bl, Mapping):
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_UNPROVEN}: a Boundary Lab response declares no bl_result "
+                "block, so its port basis, solve kind and digests cannot be audited")
+        if str(bl.get("status")) != "complete":
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_MISMATCH}: bl_result.status is {bl.get('status')!r}, not "
+                "'complete'; an incomplete result is not a terminal transfer")
+        solve_kind = str(bl.get("solve_kind") or "")
+        if solve_kind not in TERMINAL_SOLVE_KINDS:
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_MISMATCH}: bl_result.solve_kind {solve_kind!r} is not one of "
+                f"{list(TERMINAL_SOLVE_KINDS)}; an exterior/decoupled solve does not carry the "
+                "passive terminal network")
+        manifest = _hex_digest(bl.get("manifest_sha256"))
+        compiled = _hex_digest(bl.get("compiled_system_sha256"))
+        if not manifest or not compiled:
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_UNPROVEN}: bl_result lacks the manifest/compiled-system "
+                "sha256 digests that identify the solved artifact")
+        # The reader's installed revision is metadata about THIS machine, never an admission.
+        reader_commit = str(bl.get("bl_install_commit") or "")
+        if not tuple(bl.get("source_pins") or ()):
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_UNPROVEN}: bl_result records no source pins, so the schema the "
+                "ports were read with is unattributable")
+        conversions = {str(entry.get("excitation_id")): entry
+                       for entry in (prov.get("unit_conversion") or ())
+                       if isinstance(entry, Mapping)}
+        for name in names:
+            entry = conversions.get(name)
+            if entry is None:
+                raise C.DataQualityError(
+                    f"{TOKEN_TERMINAL_UNPROVEN}: no recorded unit conversion for terminal "
+                    f"{name!r}; the stored basis cannot be proven to be Pa per V_rms")
+            if (str(entry.get("from_per_input")) != "V_rms"
+                    or str(entry.get("to_per_input")) != "V_rms"
+                    or str(entry.get("to_unit")) != "Pa"):
+                raise C.DataQualityError(
+                    f"{TOKEN_TERMINAL_MISMATCH}: terminal {name!r} was converted "
+                    f"{entry.get('from_per_input')!r} -> {entry.get('to_per_input')!r} "
+                    f"{entry.get('to_unit')!r}; a validated terminal needs V_rms -> V_rms Pa")
+        # The wired gate delegates the producer-commit rule to the calibration helper, so this
+        # path and `calibration.require_coupled_all_vrms_terminal` cannot disagree: the commit is
+        # read from the manifest the result itself addresses by digest, and a caller string or
+        # `bl_install_commit == BL_INSTALL_COMMIT` admits nothing.  Its refusals propagate with
+        # their own specific tokens (CALIBRATION_TERMINAL_PRODUCER_MANIFEST_*).
+        admission = calibration.require_coupled_all_vrms_terminal(response, record)
+        payload["source"] = "bl_coupled_voltage_port"
+        payload["bl"] = {
+            "manifest_sha256": manifest,
+            "compiled_system_sha256": compiled,
+            "solve_kind": solve_kind,
+            "producer_manifest_kind": admission["producer"]["manifest_kind"],
+            "producer_manifest_path": admission["producer"]["manifest_path"],
+            "producer_manifest_sha256": admission["producer"]["manifest_sha256"],
+            "producer_commit": admission["producer"]["commit"],
+            # Metadata only: the revision this checkout has installed. Never an admission input.
+            "reader_commit_used": reader_commit,
+            "source_geometry_hash": bl.get("source_geometry_hash"),
+            "project_sha256": bl.get("project_sha256"),
+        }
+    else:
+        if str(record.kind) != "user_complex":
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_MISMATCH}: a {record.kind!r} record converts a drive() velocity "
+                "channel, so it cannot prove a passive-inclusive terminal transfer; declare a "
+                "measured/identified complex terminal transfer instead")
+        if str(record.quality) not in ("DRIVER_INFORMED", "MEASURED"):
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_MISMATCH}: calibration quality {record.quality!r} cannot carry a "
+                "terminal claim")
+        source = str(dict(record.provenance or {}).get("driver_transfer_source") or "").lower()
+        if source not in TERMINAL_TRANSFER_SOURCES:
+            raise C.DataQualityError(
+                f"{TOKEN_TERMINAL_UNPROVEN}: no declared real driver_transfer_source "
+                f"({source or None!r}); accepted: {list(TERMINAL_TRANSFER_SOURCES)}")
+        payload["source"] = "measured_complex_terminal_transfer"
+        payload["driver_transfer_source"] = source
+
+    payload["digest"] = C.domain_sha16("system.terminal_transfer_v1", payload)
+    return payload
+
+
+def _require_single_terminal_filter(name: str, values: Any, nf: int) -> np.ndarray:
+    """One finite, frequency-only complex filter per terminal (never per observation)."""
+    a = np.asarray(values)
+    if (a.shape not in ((nf,), (nf, 1)) or a.dtype.kind not in "fci"
+            or not np.isfinite(a).all()):
+        raise C.DataQualityError(
+            f"expected one finite filter per terminal, shared by all angles (terminal {name!r}, "
+            f"shape {a.shape})")
+    return a.reshape(nf).astype(np.complex128)
+
+
+def preview_terminal_sum(response: C.SystemResponse, record, filters: Mapping[str, Any], *,
+                         transfer_basis: str = "diagnostic"):
+    """Offline two-terminal preview using the existing calibration and sum gates.
+
+    Exactly one finite, frequency-only filter per terminal (``excitation:horn`` /
+    ``excitation:woofer``) is admitted and it applies identically to every observation
+    direction. A separate port excitation or filter is refused
+    (:data:`TOKEN_INDEPENDENT_PORT`): a vented woofer is one electrical terminal whose cone and
+    port move together, not two independently equalised sources. A second calibration is refused.
+
+    ``transfer_basis`` selects what the caller may claim:
+
+    ``"diagnostic"`` (default)
+        The existing relative experiment. The returned provenance carries an explicit
+        ``terminal_basis`` block saying ``validated_terminal_transfer: False`` and why, so the
+        numbers are never presented as a validated terminal transfer.
+    ``"validated_terminal"``
+        :func:`terminal_transfer_provenance` must prove a passive-inclusive voltage-terminal
+        basis; otherwise the call refuses (:data:`TOKEN_TERMINAL_UNPROVEN` /
+        :data:`TOKEN_TERMINAL_MISMATCH`). Its provenance is carried into the preview result.
+
+    Each stored field is used exactly once: ``p_total = H_h*T_h*F_h + H_w*T_w*F_w`` with the
+    record's complex transfers applied once by :func:`calibration.apply_calibration` and no
+    second normalisation, level or EQ knob. This makes no realizability or physical claim.
+    """
+    from . import calibration
+
+    if transfer_basis not in TERMINAL_TRANSFER_BASES:
+        raise C.DataQualityError(
+            f"transfer_basis must be one of {list(TERMINAL_TRANSFER_BASES)}, got "
+            f"{transfer_basis!r}")
+
+    terminals = {"excitation:horn", "excitation:woofer"}
+    names = tuple(str(name) for name in (response.excitation_names or ()))
+    extra_filters = sorted(set(filters) - terminals)
+    extra_terminals = sorted(set(names) - terminals)
+    if extra_filters or extra_terminals:
+        raise C.DataQualityError(
+            f"{TOKEN_INDEPENDENT_PORT}: the preview admits only {sorted(terminals)}; got filters "
+            f"{extra_filters or []} and excitations {extra_terminals or []}. A separate port "
+            "basis needs a validated upstream network and is refused here; the woofer cone and "
+            "port are one terminal (see combine_woofer_terminal)")
+    if set(names) != terminals or set(filters) != terminals:
+        raise C.DataQualityError(
+            "expected only horn and woofer terminals, no independent port "
+            f"(response {sorted(names)}, filters {sorted(filters)})")
+    if "calibration" in dict(response.physics_provenance or {}):
+        raise C.DataQualityError("refusing a second calibration")
+    if not isinstance(record, calibration.CalibrationRecord) or not record.scenario:
+        raise C.DataQualityError("explicit calibration scenario required")
+    calibration.require_scenario_sum(record)
+
+    validated = (terminal_transfer_provenance(response, record)
+                 if transfer_basis == "validated_terminal" else None)
+
+    nf = len(response.frequencies_hz)
+    bank = {name: _require_single_terminal_filter(name, values, nf)
+            for name, values in filters.items()}
+    calibrated = calibration.apply_calibration(response, record)
+    combined = combine.combine(calibrated, bank, {name: 1.0 for name in bank})
+
+    provenance = dict(combined.physics_provenance or {})
+    if validated is not None:
+        provenance["terminal_basis"] = validated
+    else:
+        provenance["terminal_basis"] = {
+            "basis": "diagnostic",
+            "validated_terminal_transfer": False,
+            "token": TOKEN_TERMINAL_NOT_VALIDATED,
+            "reason": (
+                "no stored artifact in this checkout proves a passive-inclusive voltage-terminal "
+                "transfer for BOTH terminals: every stored Boundary Lab assembly solves a "
+                "normal-velocity horn port beside a voltage woofer port, so the horn channel "
+                "would need an actual motor/throat load mapping. These numbers are a relative "
+                "two-terminal experiment, never a validated terminal transfer"),
+            "observed": {
+                "per_input": {
+                    name: getattr(dict(response.excitation_bases or {}).get(name),
+                                  "per_input", None)
+                    for name in sorted(terminals)},
+                "bl_solve_kind": (dict(dict(response.physics_provenance or {})
+                                       .get("bl_result") or {}).get("solve_kind")),
+                "calibration_scenario": calibration.scenario_of(record),
+                "calibration_quality": record.quality,
+            },
+            "terminals": sorted(terminals),
+            "filters": ("one finite frequency-only transfer per terminal, identical for every "
+                        "observation direction"),
+            "port_control": (f"{TOKEN_INDEPENDENT_PORT}: a separate port excitation is not a "
+                             "terminal"),
+            "grid": {"samples": int(nf), "interpolated": False},
+        }
+    return dataclasses.replace(combined, physics_provenance=provenance)
+
+
+def _per_volt_velocity(value: Any, nf: int, what: str) -> np.ndarray:
+    """One finite complex per-volt surface velocity, ``(m/s)/V``, broadcast over observations."""
+    array = np.asarray(value, dtype=np.complex128)
+    if array.shape not in ((nf,), (nf, 1)):
+        raise C.DataQualityError(
+            f"{TOKEN_WOOFER_TERMINAL}: {what} must be ({nf},) or ({nf}, 1), got {array.shape}")
+    if not np.isfinite(array).all():
+        raise C.DataQualityError(f"{TOKEN_WOOFER_TERMINAL}: {what} contains non-finite values")
+    return array.reshape(nf, 1)
+
+
+def combine_woofer_terminal(response: C.SystemResponse, *,
+                            cone_excitation: str,
+                            cone_velocity_per_v: Any,
+                            port_excitation: str | None = None,
+                            port_velocity_per_v: Any = None,
+                            terminal_name: str = "excitation:woofer") -> C.SystemResponse:
+    """Build one woofer voltage terminal from its cone and port motion:
+
+    ``H_w = H_cone * v_cone/V + H_port * v_port/V`` in matching units.
+
+    ``H_cone``/``H_port`` are Pa per normal velocity (``normal_velocity_mps``); ``v/V`` are the
+    complex per-volt surface velocities (``(m/s)/V``, shape ``(nf,)`` or ``(nf, 1)``, broadcast
+    over observations), so each term is Pa per 1 V RMS and the two add once.
+    ``port_excitation=None`` is the sealed/blocked-port branch (no port field, no
+    port term), and a zero port velocity is the blocked-port limit. Every other excitation (the
+    horn) is carried through unchanged and the new terminal is appended, so the caller ends with
+    exactly one woofer terminal.
+
+    The cone and port fields must share one observation frame and source geometry (the frozen
+    :meth:`contracts.SourceBasis.compatible_for_sum_with` values, via
+    :func:`contracts.require_compatible_bases`). No network is fitted, no matrix is assembled, no
+    provisional/B1 operator is used: the per-volt velocities are declared by the caller and
+    recorded as such. The result carries one terminal and therefore one filter; there is no
+    independent port EQ, gain or phase knob, and no second normalisation.
+    """
+    if response.p_by_excitation is None or not response.excitation_names:
+        raise C.PhaseUnavailable(
+            "coherent woofer-terminal combination refused: MAGNITUDE_ONLY / "
+            "PHASE_ALIGNMENT_UNAVAILABLE")
+    fields = dict(response.p_by_excitation)
+    names = tuple(str(name) for name in response.excitation_names)
+    if cone_excitation not in names:
+        raise C.DataQualityError(
+            f"{TOKEN_WOOFER_TERMINAL}: cone excitation {cone_excitation!r} is not one of "
+            f"{list(names)}")
+    if port_excitation is not None:
+        if port_excitation == cone_excitation:
+            raise C.DataQualityError(
+                f"{TOKEN_WOOFER_TERMINAL}: cone and port must be two fields, got "
+                f"{cone_excitation!r} twice (a field added twice is not two passive terms)")
+        if port_excitation not in names:
+            raise C.DataQualityError(
+                f"{TOKEN_WOOFER_TERMINAL}: port excitation {port_excitation!r} is not one of "
+                f"{list(names)}")
+        if port_velocity_per_v is None:
+            raise C.DataQualityError(
+                f"{TOKEN_WOOFER_TERMINAL}: a port field needs its per-volt surface velocity")
+    elif port_velocity_per_v is not None:
+        raise C.DataQualityError(
+            f"{TOKEN_WOOFER_TERMINAL}: port velocities were supplied without a port excitation")
+    if terminal_name in names:
+        raise C.DataQualityError(
+            f"{TOKEN_WOOFER_TERMINAL}: terminal {terminal_name!r} already exists; refusing to "
+            "overwrite a stored field")
+
+    bases = dict(response.excitation_bases or {})
+    used = [cone_excitation] + ([port_excitation] if port_excitation is not None else [])
+    for name in used:
+        basis = bases.get(name)
+        per_input = getattr(basis, "per_input", None)
+        if per_input != "normal_velocity_mps":
+            raise C.IncompatibleBasis(
+                f"{TOKEN_WOOFER_TERMINAL}: {name!r} is Pa per {per_input!r}; the cone/port "
+                "combination needs two Pa per normal-velocity fields multiplied by (m/s)/V "
+                "per-volt velocities (matching units, no rescaling)")
+    if port_excitation is not None:
+        C.require_compatible_bases(bases, tuple(used))
+
+    cone = np.asarray(fields[cone_excitation], dtype=np.complex128)
+    if cone.ndim != 2:
+        raise C.DataQualityError(
+            f"{TOKEN_WOOFER_TERMINAL}: field {cone_excitation!r} must be (nf, nobs), got "
+            f"{cone.shape}")
+    nf, nobs = cone.shape
+    if cone.shape[0] != np.asarray(response.frequencies_hz).size:
+        raise C.DataQualityError(
+            f"{TOKEN_WOOFER_TERMINAL}: {cone_excitation!r} frequency axis does not match the "
+            "response grid")
+    if not np.isfinite(cone).all():
+        raise C.DataQualityError(
+            f"{TOKEN_WOOFER_TERMINAL}: field {cone_excitation!r} contains non-finite values")
+
+    terms: dict[str, np.ndarray] = {
+        "cone": cone * _per_volt_velocity(cone_velocity_per_v, nf, "cone_velocity_per_v")}
+    if port_excitation is not None:
+        port = np.asarray(fields[port_excitation], dtype=np.complex128)
+        if port.shape != cone.shape:
+            raise C.DataQualityError(
+                f"{TOKEN_WOOFER_TERMINAL}: port field shape {port.shape} != cone field shape "
+                f"{cone.shape}; the two terms share one observation set")
+        if not np.isfinite(port).all():
+            raise C.DataQualityError(
+                f"{TOKEN_WOOFER_TERMINAL}: field {port_excitation!r} contains non-finite values")
+        terms["port"] = port * _per_volt_velocity(
+            port_velocity_per_v, nf, "port_velocity_per_v")
+
+    terminal = terms["cone"]
+    if "port" in terms:
+        terminal = terminal + terms["port"]        # each passive term exactly once
+
+    cone_basis = bases[cone_excitation]
+    terminal_basis = C.SourceBasis(
+        per_input="V_rms",
+        time_convention=cone_basis.time_convention,
+        quantity=cone_basis.quantity,
+        distance_m=cone_basis.distance_m,
+        origin_xyz_m=cone_basis.origin_xyz_m,
+        angular_frame=cone_basis.angular_frame,
+        source_geometry_hash=cone_basis.source_geometry_hash,
+    )
+    kept = [name for name in names if name not in used]
+    out_fields = {name: fields[name] for name in kept}
+    out_fields[terminal_name] = np.ascontiguousarray(terminal, dtype=np.complex128)
+    out_bases = {name: bases[name] for name in kept}
+    out_bases[terminal_name] = terminal_basis
+
+    provenance = dict(response.physics_provenance or {})
+    provenance["woofer_terminal"] = {
+        "cone_excitation": cone_excitation,
+        "port_excitation": port_excitation,
+        "terminal": terminal_name,
+        "terms": list(terms),
+        "expression": "H_w = H_cone*v_cone/V + H_port*v_port/V",
+        "units": {
+            "fields": "Pa per normal_velocity_mps",
+            "velocities": "(m/s) per V_rms",
+            "terminal": "Pa per 1 V_rms",
+        },
+        "network_provenance": "caller_declared",
+        "moved_together": "one terminal, one filter: no independent port EQ/gain/phase control",
+        "passive_terms_added_once": True,
+        "n_velocity_samples": int(nf),
+    }
+    if port_excitation is None:
+        provenance["woofer_terminal"]["branch"] = "sealed_or_blocked_port"
+    data_quality = dict(response.data_quality or {})
+    data_quality["woofer_terminal"] = {
+        "terms": list(terms), "network_provenance": "caller_declared"}
+
+    return dataclasses.replace(
+        response,
+        excitation_names=tuple(kept) + (terminal_name,),
+        p_by_excitation=out_fields,
+        excitation_bases=out_bases,
+        p_total=None,
+        magnitude_screen=None,
+        physics_provenance=provenance,
+        data_quality=data_quality,
+    )
+
 
 def run_crossover_study(response_calibrated: C.SystemResponse,
                         plan: Any,

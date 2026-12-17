@@ -1,0 +1,24 @@
+# TEMPLATE for Campaign A. Not in runs/nights, not released. Stage A only; no Stage B/C jobs. Sum of timeouts exceeds 15 min: A stops at the 15-min ceiling.
+night: c1in_stage_a
+lane: gpu
+jobs:
+- id: s1_ddef_hf
+  kind: command
+  argv: [.venv/Scripts/python.exe, C:/Users/hunte/Hrns/hornlab-search/.claude/worktrees/hf-research/tools/hf/hf_band_audit.py, --cohort, docs/evidence/crowex_1in_system_2026-12-14/stage_a/cohort_s1_ddef.json, --profile, ext, --epw-a, '6', --epw-b, '6', --bands, A, --runs-root, C:/Users/hunte/Hrns/hornlab-search/runs, --cache-dir, C:/Users/hunte/Hrns/hornlab-search/cache, --out, C:/Users/hunte/Hrns/hornlab-search/runs/analysis/crowex_1in_system_2026-12-14/s1]
+  timeout_s: 180
+  env: {HORNLAB_GPU_LOCK: refuse, OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1', NUMEXPR_NUM_THREADS: '1', VECLIB_MAXIMUM_THREADS: '1', PYTHONUNBUFFERED: '1', HORNLAB_BEAT_FUSED_BM_CUDA: '1', PYTHONPATH: C:/Users/hunte/Hrns/hornlab-search/.claude/worktrees/hf-research}
+- id: x04_kv3
+  kind: command
+  argv: [.venv/Scripts/python.exe, -m, hornlab_search.cli, run, --config, docs/evidence/crowex_1in_loading_2026-12-14/configs/X04_kv3.yaml, --mode, screen]
+  timeout_s: 240
+  env: &e {HORNLAB_GPU_LOCK: refuse, OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1', NUMEXPR_NUM_THREADS: '1', VECLIB_MAXIMUM_THREADS: '1', PYTHONUNBUFFERED: '1'}
+- id: x05_bracket
+  kind: command
+  argv: [.venv/Scripts/python.exe, -m, hornlab_search.cli, run, --config, docs/evidence/crowex_1in_loading_2026-12-14/configs/X05_kh2_kv4_ah42.yaml, --mode, screen]
+  timeout_s: 240
+  env: *e
+- id: s2_4f95_dense
+  kind: command
+  argv: [.venv/Scripts/python.exe, -m, hornlab_search.cli, run, --config, docs/evidence/crowex_1in_system_2026-12-14/stage_a/S2_4f95_dense.yaml, --mode, screen]
+  timeout_s: 480
+  env: *e

@@ -239,6 +239,28 @@ def test_identical_cache_key_dedupes_even_with_different_bytes(tmp_path: Path) -
     assert result.assets[0].geometry.physical_solve_id is not None
 
 
+def test_duplicate_physical_solve_preserves_gui_run_aliases(tmp_path: Path) -> None:
+    from hornlab_search.gui import data_hw_new as GUI
+
+    root = tmp_path / "repo"
+    runs = root / "runs"
+    runs.mkdir(parents=True)
+    design_hash = "0123456789ab"
+    for label in ("old", "new"):
+        run = make_run(runs, label)
+        make_design(run, design_hash, make_response(REAL_ACCEL_META), _ok_status(design_hash))
+    result = H.inventory_runs(runs)
+    assert len(result.assets) == 1
+    asset = result.assets[0]
+    assert set(result.run_aliases[(asset.asset_id, design_hash)]) == {
+        str(runs / "old"), str(runs / "new")
+    }
+    rows = GUI.hw_assets(root, root / "system_runs", limit=40)["assets"]
+    assert len(rows) == 1
+    assert rows[0]["asset_id"] == asset.asset_id
+    assert rows[0]["runs"] == ["runs/new", "runs/old"]
+
+
 def test_limit_scans_newest_run_directories(tmp_path: Path) -> None:
     for index, name in enumerate(("old", "middle", "new")):
         run = make_run(tmp_path, name)

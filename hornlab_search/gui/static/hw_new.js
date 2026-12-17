@@ -76,8 +76,9 @@ async function api(path) {
   return r.json();
 }
 
-async function apiPost(path, body) {
+async function apiPost(path, body, signal) {
   const r = await fetch(path, {
+    signal,
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -177,6 +178,7 @@ function modeSwitchHtml(active) {
   return `<nav class="run-tabs new-run-modes" aria-label="New system mode">
     ${b("guided", "Guided", "— step by step")}
     ${b("launch", "Quick launch", "— from a saved spec")}
+    ${b("discover", "Discover", "— across the archive")}
   </nav>`;
 }
 
@@ -208,6 +210,26 @@ const NEW_CSS = `
   color:var(--ink); font-weight:600; border-bottom-color:var(--accent); }
 #hw-new-view .hwn-mode:focus-visible, #hw-launch-view .hwn-mode:focus-visible {
   outline:2px solid var(--accent); outline-offset:-2px; border-radius:4px; }
+.hwd-page { min-width:0; }
+.hwd-page [hidden] { display:none !important; }
+.hwd-page .hwn-mode {
+  background:none; border:0; border-bottom:2px solid transparent;
+  font:inherit; color:var(--label); cursor:pointer; padding:8px 14px; text-align:left; }
+.hwd-page .hwn-mode[aria-pressed="true"] {
+  color:var(--ink); font-weight:600; border-bottom-color:var(--accent); }
+.hwd-page .hwn-mode:focus-visible {
+  outline:2px solid var(--accent); outline-offset:-2px; border-radius:4px; }
+.hwd-scroll { overflow-x:auto; max-width:100%; }
+.hwd-table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+.hwd-table th, .hwd-table td {
+  text-align:left; padding:4px 8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+.hwd-table th {
+  font-family:var(--f-mono); font-size:0.74rem; color:var(--muted); font-weight:600; }
+.hwd-group { border:1px solid var(--rule); border-radius:8px; background:var(--surface);
+  padding:8px 12px; }
+.hwd-group > summary { cursor:pointer; }
+.hwd-group > summary > .muted { margin-left:6px; }
+.hwd-list { margin:6px 0 0; padding-left:20px; font-size:0.84rem; }
 #hw-new-view .form-label, #hw-launch-view .form-label {
   font-family:var(--f-mono); font-size:0.8rem; color:var(--muted);
   padding-top:8px; white-space:nowrap; }
@@ -369,10 +391,12 @@ const meshPill = a => {
 
 function assetMatches(a, needle) {
   if (!needle) return true;
-  const hay = [a.name, a.brief_id, a.asset_id, a.design_hash, a.quality]
+  const hay = [a.name, a.brief_id, a.asset_id, a.design_hash, a.quality, ...(a.runs || [])]
     .filter(Boolean).join(" ").toLowerCase();
   return hay.indexOf(needle) >= 0;
 }
+
+const screenableAsset = a => !!a && ["MAGNITUDE_ONLY", "EXACT_COMPLEX"].includes(a.quality);
 
 function assetSummaryHtml(a) {
   if (!a) {
@@ -544,6 +568,8 @@ export async function viewHwNew(root, query = "") {
     runningHw: (Array.isArray(jobs) ? jobs : []).find(
       j => j && String(j.kind || "").startsWith("hw-") && j.status === "running") || null,
     preview: { busy: false, ok: false, error: null, command: null },
+    fixedPreviewController: null,
+    fixedPreviewGeneration: 0,
     saving: false,
     saveConfirmOpen: false,
     assetFilter: "",
@@ -596,6 +622,23 @@ export async function viewHwNew(root, query = "") {
     state.assetId = matches[0].asset_id;
   }
   resolveExact();
+  // An exact deep link may be older than the bounded inventory. Resolve only that
+  // explicitly named run/design, and keep it preview-only rather than making it a
+  // selectable launch target by changing the inventory contract.
+  if (state.design && state.runId && state.linkStatus &&
+      ["missing", "run-missing"].includes(state.linkStatus.status)) {
+    try {
+      const found = await apiPost("/api/hw/fixed-asset", {
+        run: runIdOf(state.runId), design: state.design,
+      });
+      if (!root.isConnected) return;
+      if (found && found.preview_only === true && found.design_hash === state.design &&
+          runsOf(found).includes(runIdOf(state.runId)) && found.asset_id && screenableAsset(found)) {
+        assets = assets.filter(a => a.asset_id !== found.asset_id).concat([found]);
+        resolveExact();
+      }
+    } catch { /* Keep the exact missing status and do not substitute another asset. */ }
+  }
 
   function exactStatusHtml() {
     const st = state.linkStatus;
@@ -628,7 +671,7 @@ export async function viewHwNew(root, query = "") {
       <b>Exact linked asset.</b> design hash <span class="mono">${esc(state.design)}</span>${
         state.runId ? ` · run <span class="mono">${esc(state.runId)}</span>` : ""}
       · full-domain mesh <b>${a.full_domain_mesh ? "recorded" : "not recorded"}</b>
-      · band ${bandLabel(a)}.</div>`;
+      · band ${bandLabel(a)}.${a.preview_only ? " This exact asset is available for read-only preview only." : ""}</div>`;
   }
 
   function selectedSummaryHtml() {
@@ -735,7 +778,11 @@ export async function viewHwNew(root, query = "") {
     }
     state.assetsLoadingAll = false;
     if (!stepBody.isConnected) return;
+    const exactPreviewOnly = selectedAsset() && selectedAsset().preview_only ? selectedAsset() : null;
     assets = Array.isArray(data.assets) ? data.assets : assets;
+    if (exactPreviewOnly && !assets.some(a => a.design_hash === state.design && runsOf(a).includes(runIdOf(state.runId)))) {
+      assets = assets.filter(a => a.asset_id !== exactPreviewOnly.asset_id).concat([exactPreviewOnly]);
+    }
     state.assetsFull = true;
     state.assetsError = null;
     // The full inventory may now contain the exact linked design; re-resolve before painting.
@@ -776,6 +823,8 @@ export async function viewHwNew(root, query = "") {
   // ── Mode switch ───────────────────────────────────────────────────────────
   root.querySelectorAll(".hwn-mode").forEach(btn => btn.addEventListener("click", () => {
     if (btn.dataset.mode === "guided") return;
+    if (btn.dataset.mode === "discover") { location.hash = ROUTE_DISCOVER; return; }
+    if (selectedAsset() && selectedAsset().preview_only) return;
     const p = new URLSearchParams();
     if (state.specPath) p.set("spec", state.specPath);
     if (state.assetId) p.set("asset", state.assetId);
@@ -796,7 +845,14 @@ export async function viewHwNew(root, query = "") {
   wireStepper();
 
   // ── Step rendering ────────────────────────────────────────────────────────
+  function cancelFixedPreview() {
+    state.fixedPreviewGeneration += 1;
+    if (state.fixedPreviewController) state.fixedPreviewController.abort();
+    state.fixedPreviewController = null;
+  }
+
   function renderStep(focusHead = true) {
+    cancelFixedPreview();
     const head = root.querySelector("#hwn-head-id");
     if (head) head.innerHTML = brk(`guided · step ${state.step} of 4`);
     stepper.innerHTML = stepperHtml(state.step);
@@ -846,6 +902,7 @@ export async function viewHwNew(root, query = "") {
       </div>
       <div class="hwn-actions">
         <button type="button" class="primary" id="hwn-next">Next: woofer drivers →</button>
+        <button type="button" class="btn" id="hwn-to-preview">Review all drivers with current spec →</button>
         <span class="hint" role="status" id="hwn-next-why"></span>
       </div>
     </section>`;
@@ -855,6 +912,8 @@ export async function viewHwNew(root, query = "") {
     const more = stepBody.querySelector("#hwn-more");
     const moreNote = stepBody.querySelector("#hwn-more-note");
     const summary = stepBody.querySelector("#hwn-asset-summary");
+    const toPreview = stepBody.querySelector("#hwn-to-preview");
+    toPreview.addEventListener("click", () => { if (!toPreview.disabled) goStep(4); });
     const next = stepBody.querySelector("#hwn-next");
     const why = stepBody.querySelector("#hwn-next-why");
 
@@ -864,7 +923,12 @@ export async function viewHwNew(root, query = "") {
     }
     function updateNext() {
       const sel = selectedAsset();
-      if (sel) {
+      toPreview.disabled = !sel || !screenableAsset(sel) || !state.spec;
+      if (sel && !screenableAsset(sel)) {
+        next.disabled = true;
+        next.title = "This horn has no verified screenable response.";
+        why.textContent = next.title;
+      } else if (sel) {
         next.disabled = false;
         next.title = "";
         why.innerHTML = `<span class="good-text">✓ Horn picked.</span>`;
@@ -915,7 +979,8 @@ export async function viewHwNew(root, query = "") {
       // A manual pick that is not the linked asset replaces the deep-link provenance; keeping a
       // stale design/run in the URL would claim an identity this draft no longer has.
       const picked = selectedAsset();
-      if (state.design && (!picked || String(picked.design_hash || "") !== state.design)) {
+      if (state.design && (!picked || !state.linkStatus ||
+          state.linkStatus.status !== "ok" || state.linkStatus.asset !== picked.asset_id)) {
         state.design = "";
         state.runId = "";
         state.linkStatus = null;
@@ -988,12 +1053,14 @@ export async function viewHwNew(root, query = "") {
 
   // ── Step 3 data: the frozen contract's own field names ────────────────────
   const SPEC_RANGES = [
+    { group: "dsp", key: "xo_hz_range", label: "Crossover search", unit: "Hz", step: "1",
+      help: "Active CPU screen bound; evaluates saved frequency samples only. Home research: compare 800-1100 Hz around 900 Hz. This is not a calibrated DSP crossover." },
     { group: "cabinet", key: "external_width_mm_range", label: "Width", unit: "mm", step: "1",
-      help: "Search bound for the external width — not a claimed enclosure size." },
+      help: "Advisory only at this tier: the screen derives external width — not a claimed enclosure size." },
     { group: "cabinet", key: "external_height_mm_range", label: "Height", unit: "mm", step: "1",
-      help: "Search bound for the external height." },
+      help: "Advisory only: the screen derives the external height." },
     { group: "cabinet", key: "external_depth_mm_range", label: "Depth", unit: "mm", step: "1",
-      help: "Search bound for the external depth." },
+      help: "Advisory only: the screen derives the external depth." },
     { group: "cabinet", key: "net_volume_l_range", label: "Net volume", unit: "L", step: "0.1",
       help: "Search bound for the net internal volume." },
     { group: "cabinet", key: "tuning_hz_range", label: "Tuning", unit: "Hz", step: "0.1", tip: "fb_tuning",
@@ -1003,17 +1070,17 @@ export async function viewHwNew(root, query = "") {
     { group: "cabinet", key: "port_nfr_range", label: "Port flare (NFR)", unit: "ratio", step: "0.01",
       help: "NFR search range. The LF screen carries it but records nfr_ignored_at_lf_tier." },
     { group: "target", key: "beamwidth_h_deg", label: "Coverage H", unit: "°", step: "1",
-      help: "Target horizontal coverage range the screen reports against; not a promise." },
+      help: "Design intent only: not scored by this seed screen." },
     { group: "target", key: "beamwidth_v_deg", label: "Coverage V", unit: "°", step: "1",
-      help: "Target vertical coverage range the screen reports against; not a promise." },
+      help: "Design intent only: not scored by this seed screen." },
     { group: "target", key: "listening_angle_h_deg", label: "Listening window H", unit: "°", step: "1",
       help: "Horizontal listening window the screen reports against." },
     { group: "target", key: "listening_angle_v_deg", label: "Listening window V", unit: "°", step: "1",
       help: "Vertical listening window the screen reports against." },
     { group: "assembly", key: "woofer_center_y_mm_range", label: "Woofer centre Y", unit: "mm", step: "1",
-      help: "Vertical placement range on the front baffle." },
+      help: "Advisory only: seed derives legal vertical spacing." },
     { group: "assembly", key: "horn_mounting_offset_z_mm_range", label: "Horn offset Z", unit: "mm", step: "1",
-      help: "Horn mounting offset range." },
+      help: "Advisory only: seed uses its fixed 0, 25 and 50 mm offset samples." },
   ];
   const SPEC_SINGLES = [
     { group: "cabinet", key: "wall_mm", label: "Wall thickness", unit: "mm", step: "0.1",
@@ -1024,14 +1091,14 @@ export async function viewHwNew(root, query = "") {
   const SPEC_SELECTS = [
     { group: "cabinet", key: "port_type", label: "Port type",
       help: "The LF screen treats round flared and round straight as an area-equivalent round port.",
-      options: [["round_flared", "Round, flared"], ["round_straight", "Round, straight"], ["slot", "Slot"]] },
+      options: [["round_flared", "Round, flared"], ["round_straight", "Round, straight"], ["slot", "Slot (unsupported in CPU screen)"]] },
     { group: "assembly", key: "horn_layout", label: "Horn layout",
       help: "How the horn sits on the enclosure.",
       options: [["separate_above", "Separate, above"], ["separate_side_baffle", "Separate, side baffle"],
                 ["flush_baffle", "Flush baffle"]] },
   ];
   const SPEC_X_RANGE = { group: "assembly", key: "woofer_center_x_mm_range", label: "Woofer centre X",
-    unit: "mm", step: "1", help: "Horizontal placement range (advanced)." };
+    unit: "mm", step: "1", help: "Advisory only: not applied by the seed screen." };
 
   const fieldSlug = f => `${f.group}-${f.key}`.replace(/[^A-Za-z0-9_-]+/g, "-");
   const groupPath = f => f.group + "." + f.key;
@@ -1215,7 +1282,8 @@ export async function viewHwNew(root, query = "") {
     const saveBtn = card.querySelector("#hwn-save");
     const saveWhy = card.querySelector("#hwn-save-why");
     if (saveBtn) {
-      const why = !state.validation ? "Waiting for the spec check."
+      const why = selectedAsset() && selectedAsset().preview_only ? "This exact asset is available for read-only preview only."
+        : !state.validation ? "Waiting for the spec check."
         : !valid ? "Fix the spec field errors first."
         : !name ? "Type a name for the file."
         : !nameOk ? "Use letters, digits, _ . - and no path."
@@ -1236,13 +1304,14 @@ export async function viewHwNew(root, query = "") {
       const reasons = [];
       if (!state.validation) reasons.push("the spec check has not finished");
       else if (!valid) reasons.push("the spec is not valid");
-      if (!state.specPath) reasons.push("save the spec first — the screen runs a real file");
+      if (!screenableAsset(selectedAsset())) reasons.push("pick a screenable horn in step 1");
+      if (state.spec.cabinet.kind !== "vented" || state.spec.cabinet.port_type === "slot") reasons.push("CPU screening requires a vented box with a round port");
       nextBtn.disabled = reasons.length > 0;
       nextBtn.title = reasons.length ? reasons.join("; ") : "";
       if (nextWhy) {
         nextWhy.innerHTML = reasons.length
           ? `<span class="warn-text">⚠ ${esc(reasons.join("; "))}.</span>`
-          : `<span class="good-text">✓ Spec valid and ready.</span>`;
+          : `<span class="good-text">✓ Ready for read-only preview. Launch needs selected drivers and a saved spec.</span>`;
       }
     }
   }
@@ -1267,10 +1336,37 @@ export async function viewHwNew(root, query = "") {
       <span class="pill ${s.ok ? "good" : "bad"}">${s.ok ? "valid" : "invalid"}</span>
       <span class="mono muted">${esc(s.path || "")}</span>
       ${s.experiment_id ? `<span class="muted">experiment: <code>${esc(s.experiment_id)}</code></span>` : ""}
-      ${s.ok ? `<a href="#/hw/launch?spec=${encodeURIComponent(s.path || "")}">Quick launch this spec →</a>` : ""}
+      ${s.ok ? `<button type="button" class="btn hwn-load-spec" data-path="${esc(s.path || "")}">Load into form</button>
+      <a href="#/hw/launch?spec=${encodeURIComponent(s.path || "")}">Quick launch this spec →</a>` : ""}
       ${!s.ok && s.error
         ? `<div class="alert error" role="alert" style="flex-basis:100%">${esc(s.error)}</div>` : ""}
     </div>`).join("") + note;
+    wireSpecLoadButtons();
+  }
+
+  function wireSpecLoadButtons() {
+    const host = stepBody.querySelector("#hwn-specs-list");
+    if (!host) return;
+    host.querySelectorAll(".hwn-load-spec").forEach(btn => btn.addEventListener("click", async () => {
+      const errHost = stepBody.querySelector("#hwn-save-error");
+      if (errHost) errHost.innerHTML = "";
+      btn.disabled = true;
+      try {
+        const loaded = await api("/api/hw/spec?path="
+          + encodeURIComponent(btn.getAttribute("data-path") || ""));
+        if (!state.spec || !stepBody.isConnected) return;
+        state.spec = loaded.spec;
+        state.savedPath = loaded.path;
+        state.savedSnapshot = JSON.stringify(loaded.spec);
+        state.validation = null;
+        state.specPath = null;
+        recomputeSpecPath();
+        renderStep3();
+      } catch (err) {
+        if (btn.isConnected) btn.disabled = false;
+        if (errHost) errHost.innerHTML = errBanner("Could not load the saved spec - " + err.message);
+      }
+    }));
   }
 
   async function refreshSpecs() {
@@ -1331,7 +1427,7 @@ export async function viewHwNew(root, query = "") {
   async function doSave(replace, nameOverride = "") {
     const name = nameOverride || currentSaveName();
     const errHost = stepBody.querySelector("#hwn-save-error");
-    if (!state.spec || !isValidName(name)) return;
+    if (!state.spec || !isValidName(name) || (selectedAsset() && selectedAsset().preview_only)) return;
     const specAtSave = JSON.stringify(state.spec);
     state.saving = true;
     updateGate3();
@@ -1418,7 +1514,7 @@ export async function viewHwNew(root, query = "") {
           <dt>XO range</dt><dd>${pair(dsp.xo_hz_range, "Hz")} · ${esc(dspTypes)}</dd>
           <dt>PEQ bands</dt><dd>${dsp.peq_max_bands == null ? MISSING : esc(dsp.peq_max_bands)}</dd>
         </dl>
-        <p class="hint" role="status">These stay at the committed spec's own values. The screen takes
+        <p class="hint" role="status">The DSP filter settings are not calibrated in this tier. The screen takes
           the horn and drivers from steps 1–2; the crossover is locked until a
           ${tip("calibration_policy", "calibration policy")} is set (owner decision 3).</p>
       </details>
@@ -1494,13 +1590,16 @@ export async function viewHwNew(root, query = "") {
   function previewJob() {
     const a = selectedAsset();
     const ids = driverIds();
-    if (!state.specPath || !a || !ids.length) return null;
+    if (!state.specPath || !a || a.preview_only || !ids.length) return null;
     return { kind: "hw-screen", args: { spec: state.specPath, asset_id: a.asset_id, drivers: ids } };
   }
 
   function missingReason() {
     if (!selectedAsset()) return "Pick a horn in step 1.";
+    if (selectedAsset().preview_only) return "This exact asset is available for read-only preview only.";
+    if (!screenableAsset(selectedAsset())) return "Pick a horn with a verified screenable response in step 1.";
     if (!driverIds().length) return "Pick at least one woofer driver in step 2.";
+    if (state.spec && (state.spec.cabinet.kind !== "vented" || state.spec.cabinet.port_type === "slot")) return "CPU screening requires a vented box with a round port.";
     if (!state.specPath) return "Save the spec in step 3 — the screen runs a real file.";
     return null;
   }
@@ -1635,6 +1734,7 @@ export async function viewHwNew(root, query = "") {
     const cab = (spec && spec.cabinet) || {};
     const asm = (spec && spec.assembly) || {};
     const tgt = (spec && spec.target) || {};
+    const dsp = (spec && spec.dsp) || {};
     const pairText = (v, unit) => Array.isArray(v) && v.length >= 2
       ? `${rangeVal(v[0])}–${rangeVal(v[1])}${unit ? " " + unit : ""}` : MISSING;
     const layoutLabel = {
@@ -1643,11 +1743,21 @@ export async function viewHwNew(root, query = "") {
       flush_baffle: "flush baffle",
     }[asm.horn_layout] || asm.horn_layout || MISSING;
     const missingShape = pickedDrivers.filter(d => d.geometry && !d.geometry.complete);
+    const previewRuns = [...new Set(runsOf(a))];
+    const linkedRun = runIdOf(state.runId);
+    const previewRun = previewRuns.includes(linkedRun) ? linkedRun
+      : previewRuns.length === 1 ? previewRuns[0] : "";
 
     stepBody.innerHTML = `<section class="card stack" style="gap:12px">
       <h3 tabindex="-1" style="margin:0">4 · ${tip("hw_screen", "Screen")}</h3>
       <p class="hint" role="status">The screen is a fast CPU estimate. It narrows the field and never
         names a single winner; the numbers are estimates, not results.</p>
+      <p class="hint" role="status">This page does <b>Preview</b> (CPU screening of the current box
+        limits) and, after you save a spec, one authorized CPU <b>Screen</b> job. A screen is never
+        an installed solve. Recorded installed cases, readiness and comparisons are separate
+        read-only views: <a href="#/hw/cases">Cases</a>,
+        <a href="#/hw/compare">Compare</a>, <a href="#/hw/readiness">Readiness</a>; saved screen
+        results reopen under <a href="#/hw/screens">Screens</a>.</p>
       <dl class="hwn-summary">
         <dt>Horn</dt><dd>${a
           ? `${esc(a.name || a.asset_id)} · <span class="mono">${esc(a.asset_id)}</span>
@@ -1676,8 +1786,9 @@ export async function viewHwNew(root, query = "") {
           · listening H ${pairText(tgt.listening_angle_h_deg, "°")}
           · V ${pairText(tgt.listening_angle_v_deg, "°")}
           · F3 max ${tgt.low_freq_f3_hz_max == null ? MISSING : num(tgt.low_freq_f3_hz_max, 1) + " Hz"}</dd>
+        <dt>Crossover search</dt><dd>${pairText(dsp.xo_hz_range, "Hz")} (saved samples; no calibrated DSP)</dd>
         <dt>Study label</dt><dd><code>${esc((spec && spec.experiment_id) || MISSING)}</code>
-          <span class="muted">(the output directory label)</span></dd>
+          <span class="muted">(output directory includes an input fingerprint; see command below)</span></dd>
       </dl>
       ${a && a.quality === "MAGNITUDE_ONLY"
         ? `<div class="alert warn" role="note">Screen only: no phase or delay claims for this horn.</div>`
@@ -1687,6 +1798,25 @@ export async function viewHwNew(root, query = "") {
            ${esc(missingShape.map(d => d.name || d.driver_id).join(", "))}. The screen uses the fields
            that are present; the driver chips in step 2 list what is missing.</div>`
         : ""}
+      <div class="card stack" style="background:var(--bg);gap:10px" id="hwn-fixed-preview">
+        <h3 style="margin:0;font-size:1rem">Compare all woofers · research preview</h3>
+        <p class="hint">Uses this exact saved horn and the current box limits, including unsaved edits.
+          This CPU preview is exploratory: LF and placement are partial-fit estimates, angular matching
+          uses the saved response, and it does not establish calibrated combined sound, a winner,
+          buildability, or measured performance. No job or spec is saved. Cancel stops the display;
+          CPU work already started may still finish.</p>
+        <label for="hwn-fixed-run">Exact saved run</label>
+        <select id="hwn-fixed-run" aria-label="Exact saved run">
+          <option value="">${previewRuns.length ? "Choose a run" : "No recorded run available"}</option>
+          ${previewRuns.map(r => `<option value="${esc(r)}"${r === previewRun ? " selected" : ""}>${esc(r)}</option>`).join("")}
+        </select>
+        <div class="hwn-actions">
+          <button type="button" class="btn" id="hwn-fixed-start">Preview all drivers</button>
+          <button type="button" class="btn" id="hwn-fixed-cancel" hidden>Cancel preview</button>
+        </div>
+        <div id="hwn-fixed-status" class="hint" role="status"></div>
+        <div id="hwn-fixed-results"></div>
+      </div>
       <div class="card" style="background:var(--bg)">
         <div class="eyebrow" style="margin-bottom:6px">Command preview</div>
         <pre class="hwn-cmd" id="hwn-cmd">— complete steps 1–3 to see the exact command</pre>
@@ -1703,6 +1833,96 @@ export async function viewHwNew(root, query = "") {
       <div id="hwn-job-status"></div>
     </section>`;
 
+    const fixedRun = stepBody.querySelector("#hwn-fixed-run");
+    const fixedStart = stepBody.querySelector("#hwn-fixed-start");
+    const fixedCancel = stepBody.querySelector("#hwn-fixed-cancel");
+    const fixedStatus = stepBody.querySelector("#hwn-fixed-status");
+    const fixedResults = stepBody.querySelector("#hwn-fixed-results");
+    function fixedGate() {
+      const why = !a ? "Pick a horn in step 1." : !screenableAsset(a)
+        ? "This horn has no usable saved response." : !spec ? "A system spec is required."
+        : !fixedRun.value ? "Choose the exact saved run for this horn." : "";
+      fixedStart.disabled = !!why || !!state.fixedPreviewController;
+      fixedStart.title = why;
+      if (why) fixedStatus.textContent = why;
+      else if (!state.fixedPreviewController) fixedStatus.textContent = "Ready to compare all available drivers.";
+    }
+    function finishFixed() {
+      state.fixedPreviewController = null;
+      fixedCancel.hidden = true;
+      fixedGate();
+    }
+    fixedRun.addEventListener("change", () => {
+      cancelFixedPreview();
+      fixedResults.innerHTML = "";
+      fixedCancel.hidden = true;
+      fixedGate();
+    });
+    fixedCancel.addEventListener("click", () => {
+      cancelFixedPreview();
+      fixedResults.innerHTML = "";
+      fixedCancel.hidden = true;
+      fixedGate();
+      fixedStatus.textContent = "Preview cancelled.";
+    });
+    fixedStart.addEventListener("click", async () => {
+      if (fixedStart.disabled || !a || !spec || !fixedRun.value) return;
+      cancelFixedPreview();
+      const generation = state.fixedPreviewGeneration;
+      const controller = new AbortController();
+      state.fixedPreviewController = controller;
+      const run = fixedRun.value;
+      const specSnapshot = JSON.stringify(spec);
+      const payload = { run, design: a.design_hash, asset_id: a.asset_id,
+                        spec: JSON.parse(specSnapshot) };
+      fixedStart.disabled = true;
+      fixedCancel.hidden = false;
+      fixedStatus.textContent = "Comparing available drivers on the CPU…";
+      fixedResults.innerHTML = "";
+      try {
+        const result = await apiPost("/api/hw/fixed-preview", payload, controller.signal);
+        if (generation !== state.fixedPreviewGeneration || !stepBody.isConnected || state.step !== 4
+            || selectedAsset() !== a || fixedRun.value !== run || JSON.stringify(state.spec) !== specSnapshot) return;
+        const rows = Array.isArray(result.drivers) ? result.drivers : [];
+        const warnings = Array.isArray(result.warnings) ? result.warnings : [];
+        fixedResults.innerHTML = `<p class="hint">Asset ${esc(result.asset_id)} · quality ${esc(result.quality)}
+          · brief ${esc(result.brief_id)} · request <code>${esc(result.request_sha256)}</code></p>
+          ${warnings.map(w => `<div class="alert warn" role="note">${esc(w)}</div>`).join("")}
+          ${rows.length ? rows.map(row => {
+            const rep = row.representative;
+            const box = rep && rep.box || {};
+            const pose = rep && rep.pose || {};
+            const xo = rep && rep.xo || {};
+            const grid = row.grid || {};
+            const xoState = xo.good_match === true ? "within screen match threshold"
+              : xo.good_match === false ? "fallback: no sampled match passed the threshold" : "match status unavailable";
+            const xoSamples = Array.isArray(xo.band_hz) && xo.band_hz.length
+              ? xo.band_hz.map(v => fmtHz(v)).join(", ") : "not recorded";
+            const aes = rep && rep.aes_probe_fits === true ? "passes" : rep && rep.aes_probe_fits === false ? "does not pass" : "unavailable";
+            const reasons = row.reasons && typeof row.reasons === "object" ? Object.entries(row.reasons) : [];
+            const counts = row.counts && typeof row.counts === "object" ? Object.entries(row.counts) : [];
+            return `<div class="card" style="margin-top:8px"><b>${esc(row.driver_id)}</b>
+              <p class="hint">${counts.map(([k,v]) => `${esc(k)}: ${esc(v)}`).join(" · ") || "No counts recorded"}
+                ${grid.truncated === true ? " · enclosure sample truncated" : grid.truncated === false ? " · enclosure sample not truncated" : " · sample coverage unavailable"}</p>
+              ${reasons.length ? `<details><summary class="hint">${reasons.length} recorded reason${reasons.length === 1 ? "" : "s"} · show details</summary><ul class="hint">${reasons.map(([k,v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join("")}</ul></details>` : ""}
+              ${rep ? `<p class="hint">Example (not a ranked winner): box ${num(box.external_width_mm,1)} × ${num(box.external_height_mm,1)} × ${num(box.external_depth_mm,1)} mm · net ${num(box.net_volume_l,1)} L · tuning ${fmtHz(box.derived_tuning_hz)} · F3 ${fmtHz(rep.f3_hz)}<br>
+                spacing ${num(pose.vertical_spacing_mm,1)} mm · mouth Z ${num(pose.mouth_z_mm,1)} mm
+                ${pose.within_frontier_depth === false ? '<strong class="warn-text">Outside placement depth policy</strong>' : ""}
+                · XO ${fmtHz(xo.hz)} · H ${num(xo.h_db2,2)} dB² · V ${num(xo.v_db2,2)} dB²<br>
+                ${esc(xoState)} · actual frequency samples: ${esc(xoSamples)}<br>
+                AES port-velocity probes at 40/63 Hz: ${esc(aes)} (advisory; not a full-band or safe-output assessment)</p>`
+                : `<p class="hint">No representative candidate for this driver.</p>`}</div>`;
+          }).join("") : `<p class="hint">No driver results returned.</p>`}`;
+        finishFixed();
+        fixedStatus.textContent = `Preview complete: ${rows.length} driver${rows.length === 1 ? "" : "s"}.`;
+      } catch (error) {
+        if (generation !== state.fixedPreviewGeneration || !stepBody.isConnected || state.step !== 4) return;
+        finishFixed();
+        fixedStatus.textContent = error && error.name === "AbortError" ? "Preview cancelled."
+          : `Preview failed: ${error && error.message ? error.message : String(error)}`;
+      }
+    });
+    fixedGate();
     stepBody.querySelector("#hwn-back").addEventListener("click", () => goStep(3));
     stepBody.querySelector("#hwn-refresh").addEventListener("click", refreshPreview);
     stepBody.querySelector("#hwn-launch").addEventListener("click", launchScreen);
@@ -2037,6 +2257,7 @@ export async function viewHwLaunch(root, query = "") {
     if (!state.specPath) return "Pick a system spec.";
     if (state.assetId && !selectedAsset()) return "Load all saved horns to confirm the selected asset.";
     if (!selectedAsset()) return "Pick a horn asset.";
+    if (!screenableAsset(selectedAsset())) return "Pick a horn with a verified screenable response.";
     if (!driverIds().length) return "Pick at least one woofer driver.";
     return null;
   }
@@ -2182,6 +2403,7 @@ export async function viewHwLaunch(root, query = "") {
 
   root.querySelectorAll(".hwn-mode").forEach(btn => btn.addEventListener("click", () => {
     if (btn.dataset.mode === "launch") return;
+    if (btn.dataset.mode === "discover") { location.hash = ROUTE_DISCOVER; return; }
     const p = new URLSearchParams();
     p.set("step", "1");
     if (state.assetId) p.set("asset", state.assetId);
@@ -2230,4 +2452,284 @@ export async function viewHwLaunch(root, query = "") {
   updateDriverHint();
   syncUrl();
   refreshPreview();
+}
+
+// ----------------------------------------------------------------------------
+// Archive discovery - #/hw/discover
+//
+// Read-only: one POST to /api/hw/archive-discovery returns a cohort of saved horns and the
+// screening fronts of their legal box/XO combinations. Nothing here creates a job, writes a
+// file or asks for a solve; the server function is bounded and single-flight.
+// ----------------------------------------------------------------------------
+
+export const ROUTE_DISCOVER = "#/hw/discover";
+const DISCOVER_SIZES = [8, 12, 24];
+
+const fmtInt = v => (v == null || !isFinite(Number(v))) ? MISSING
+  : Number(v).toLocaleString("en-US");
+const fmtFootprint = v => (v == null || !isFinite(Number(v))) ? MISSING
+  : fmtInt(Math.round(Number(v))) + " mm\u00b2";
+
+function discoverSourceLabel(report, observation) {
+  const source = (report.sources || {})[observation];
+  if (!source) return `<span class="mono">${esc(String(observation || "").slice(0, 12))}...</span>`;
+  const href = `#/hw/new?run=${encodeURIComponent(source.run)}&design=${encodeURIComponent(source.design)}&step=2`;
+  return `<span class="mono" title="${esc(source.observation_digest)}"><a href="${esc(href)}" title="Open this horn in the guided set-up">${esc(source.run)}/${esc(source.design)}</a></span>`;
+}
+
+function discoverReportHtml(report) {
+  if (!report) return "";
+  const counts = report.counts || {};
+  const cohort = report.cohort;
+  const observations = cohort && Array.isArray(cohort.observations) ? cohort.observations : [];
+  const pills = [
+    `${fmtInt(counts.observations)} observations`,
+    `${fmtInt(counts.groups)} groups`,
+    `${fmtInt(counts.pairs)} box/XO pairs`,
+    `${fmtInt(counts.front_rows)} front rows`,
+    `${fmtInt(counts.unique_assemblies_global)} unique assemblies`,
+    `${fmtInt(counts.refused)} refused`,
+    `${num(report.timings && report.timings.total_s, 1)} s`,
+  ].map(text => `<span class="pill">${esc(text)}</span>`).join("");
+
+  const digests = cohort ? `<p class="mono muted" style="font-size:0.78rem;overflow-wrap:anywhere">
+    cohort policy ${esc(cohort.policy)} - policy ${esc(String(cohort.policy_sha256 || "").slice(0, 16))}...
+    - inventory ${esc(String(cohort.inventory_sha256 || "").slice(0, 16))}...
+    - ${esc(cohort.policy_text || "")}</p>` : "";
+
+  const cohortTable = observations.length ? `<details class="hwd-group" open>
+    <summary><b>${fmtInt(observations.length)} saved horns</b>
+      <span class="muted">exact source of every observation</span></summary>
+    <div class="hwd-scroll"><table class="hwd-table">
+      <caption class="sr-only">Cohort observations with their exact sources</caption>
+      <thead><tr><th>#</th><th>bucket</th><th>family</th><th>brief</th><th>run / design</th>
+        <th>asset</th><th>quality</th><th>band</th></tr></thead>
+      <tbody>${observations.map((o, i) => `<tr>
+        <td>${i + 1}</td><td class="mono">${esc(o.bucket)}</td><td>${esc(o.family)}</td>
+        <td class="mono">${esc(o.brief_id)}</td>
+        <td class="mono"><a href="${esc(`#/hw/new?run=${encodeURIComponent(o.run)}&design=${encodeURIComponent(o.design)}&step=2`)}" title="Open this horn in the guided set-up">${esc(o.run)}/${esc(o.design)}</a></td>
+        <td class="mono">${esc(o.asset_id)}</td><td>${esc(o.quality)}</td>
+        <td class="mono">${fmtHz(o.freq_lo_hz)} - ${fmtHz(o.freq_hi_hz)}</td></tr>`).join("")}</tbody>
+    </table></div></details>` : "";
+
+  const groups = Array.isArray(report.groups) ? report.groups : [];
+  const groupBlocks = groups.length ? groups.map((g, index) => `<details class="hwd-group"${index === 0 ? " open" : ""}>
+    <summary><b>Group ${index + 1}</b> <span class="mono muted">${esc(String(g.key || "").slice(0, 16))}...</span>
+      <span class="muted">${fmtInt(g.pairs)} pairs - ${fmtInt(g.front_rows)} front rows -
+      ${fmtInt(g.unique_assemblies)} unique assemblies</span></summary>
+    <div class="hwd-scroll"><table class="hwd-table">
+      <caption class="sr-only">Non-dominated candidates in this comparability group</caption>
+      <thead><tr><th>driver</th><th>XO</th><th>vertical spacing</th><th>F3</th><th>footprint</th>
+        <th>worst plane</th><th>source</th></tr></thead>
+      <tbody>${g.front.map(row => `<tr>
+        <td class="mono">${esc(row.driver)}</td>
+        <td>${fmtHz(row.hz)}</td>
+        <td>${num(row.axes && row.axes[1], 1)} mm</td>
+        <td>${num(row.axes && row.axes[2], 1)} Hz</td>
+        <td>${fmtFootprint(row.axes && row.axes[3])}</td>
+        <td>${num(row.axes && row.axes[0], 2)} dB\u00b2</td>
+        <td>${discoverSourceLabel(report, row.observation)}</td></tr>`).join("")}</tbody>
+    </table></div></details>`).join("") : `<div class="hint">
+      No comparable group survived. Every observation was refused or produced no candidate.</div>`;
+
+  const refused = Array.isArray(report.refused) ? report.refused : [];
+  const refusedBlock = refused.length ? `<details class="hwd-group">
+    <summary><b>${fmtInt(refused.length)} refused observation${refused.length === 1 ? "" : "s"}</b>
+      <span class="muted">kept visible, never silently dropped</span></summary>
+    <ul class="hwd-list">${refused.map(r => `<li class="mono">${esc(r.run)}/${esc(r.design)} -
+      ${esc(r.reason)}</li>`).join("")}</ul></details>` : "";
+
+  const notes = Array.isArray(report.notes) ? report.notes : [];
+  return `<div class="stack" style="gap:12px">
+    <div class="pill-row">${pills}</div>
+    ${digests}
+    ${cohortTable}
+    ${groupBlocks}
+    ${refusedBlock}
+    ${notes.length ? `<ul class="hwd-list muted">${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+  </div>`;
+}
+
+export async function viewHwDiscover(root, query = "") {
+  ensureStyles();
+  skel(root, "Loading the committed spec for archive discovery");
+  const [defR, spR] = await Promise.allSettled([
+    api("/api/hw/spec-defaults"),
+    api("/api/hw/specs"),
+  ]);
+  busyDone(root);
+
+  if (defR.status !== "fulfilled") {
+    root.innerHTML = `<div class="stack" style="gap:14px">
+      ${errBanner("Archive discovery could not load the committed spec - " + defR.reason.message)}
+      <div class="btn-row"><a class="btn" href="#/hw/discover">Reload</a>
+        <a class="btn" href="#/hw/new">Guided set-up</a></div></div>`;
+    return;
+  }
+  const defaults = defR.value || {};
+  const spec = defaults.spec;
+  const specSource = String(defaults.source || "committed example");
+  const specs = (spR.status === "fulfilled" && spR.value && Array.isArray(spR.value.specs))
+    ? spR.value.specs : [];
+  const savedSpecs = specs.filter(s => s && s.ok && s.path);
+
+  const q = readQuery(query);
+  const fromUrl = Number(q.get("n"));
+  const state = {
+    n: DISCOVER_SIZES.includes(fromUrl) ? fromUrl : 12,
+    specPath: "",
+    busy: false, report: null, error: null, note: null, controller: null,
+  };
+
+  root.innerHTML = `<div class="hwd-page stack" style="gap:18px">
+    ${pageHead({ eyebrow: "Horn + woofer - Archive discovery",
+                 title: "Discover systems across the archive",
+                 id: "read-only - no job dispatch" })}
+    ${modeSwitchHtml("discover")}
+    <p class="hint">Scores a bounded, deterministic cohort of saved horns against the screening
+      spec: legal cabinet, pose and crossover hypotheses with their exact sources. Every row links
+      to the guided set-up for the same saved horn. Nothing is launched, solved or written. Axes
+      are screening numbers, not acoustic results.</p>
+    <div class="form-grid">
+      <div class="form-label">Cohort size</div>
+      <div class="pill-row" role="group" aria-label="Cohort size">
+        ${DISCOVER_SIZES.map(n => `<button type="button" class="btn hwd-size" data-n="${n}"
+          aria-pressed="${state.n === n}">${n} horns</button>`).join("")}
+      </div>
+      <div class="form-label">Spec</div>
+      ${savedSpecs.length
+        ? `<div class="stack" style="gap:4px">
+             <select id="hwd-spec" aria-label="Screening spec">
+               <option value="">Committed example - ${esc(specSource)}</option>
+               ${savedSpecs.map(s => `<option value="${esc(s.path || "")}">Saved: ${esc(s.name)}
+                 (${esc(s.path || "")})</option>`).join("")}
+             </select>
+             <p class="hint" style="margin:0">Screening fidelity only. A saved spec is read through
+               the frozen parser and is never modified by discovery.</p>
+           </div>`
+        : `<p class="mono muted" style="margin:0;overflow-wrap:anywhere">
+             ${brk(specSource)} <span class="muted">- screening fidelity only</span></p>`}
+      <div class="form-label">Run</div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="hwd-run">Run discovery</button>
+        <button type="button" class="btn btn-ghost" id="hwd-cancel" hidden>Cancel</button>
+        <span id="hwd-status" role="status" aria-live="polite" class="muted">Ready.</span>
+      </div>
+    </div>
+    <div id="hwd-report" aria-live="polite"></div>
+  </div>`;
+
+  const runBtn = root.querySelector("#hwd-run");
+  const cancelBtn = root.querySelector("#hwd-cancel");
+  const statusEl = root.querySelector("#hwd-status");
+  const reportEl = root.querySelector("#hwd-report");
+  const specEl = root.querySelector("#hwd-spec");
+  if (specEl) specEl.addEventListener("change", () => {
+    if (state.busy) return;
+    state.specPath = specEl.value || "";
+    state.report = null;
+    const chosen = savedSpecs.find(s => s.path === state.specPath);
+    state.note = state.specPath
+      ? `Screening spec set to saved ${chosen ? chosen.name : state.specPath}. Press Run discovery.`
+      : "Screening spec set to the committed example. Press Run discovery.";
+    statusEl.textContent = "Ready.";
+    renderReport();
+  });
+
+  function setBusy(busy) {
+    state.busy = busy;
+    runBtn.disabled = busy;
+    runBtn.setAttribute("aria-busy", busy ? "true" : "false");
+    cancelBtn.hidden = !busy;
+    root.querySelectorAll(".hwd-size").forEach(btn => {
+      btn.disabled = busy;
+      btn.setAttribute("aria-pressed",
+        String(Number(btn.getAttribute("data-n")) === state.n));
+    });
+    if (reportEl && reportEl.setAttribute) {
+      if (busy) reportEl.setAttribute("aria-busy", "true");
+      else reportEl.removeAttribute("aria-busy");
+    }
+  }
+
+  function renderReport() {
+    if (state.error) {
+      reportEl.innerHTML = errBanner(state.error);
+      return;
+    }
+    if (!state.report) {
+      reportEl.innerHTML = state.note ? `<p class="hint">${esc(state.note)}</p>` : "";
+      return;
+    }
+    reportEl.innerHTML = discoverReportHtml(state.report);
+  }
+
+  async function run() {
+    if (state.busy) return;
+    state.error = null;
+    state.note = null;
+    const controller = new AbortController();
+    state.controller = controller;
+    setBusy(true);
+    statusEl.textContent = `Running a ${state.n}-horn cohort (bounded, quick screen)...`;
+    try {
+      let activeSpec = spec;
+      let activeSource = specSource;
+      if (state.specPath) {
+        const loaded = await api("/api/hw/spec?path=" + encodeURIComponent(state.specPath));
+        if (controller.signal.aborted) return;
+        activeSpec = loaded.spec;
+        activeSource = loaded.source || state.specPath;
+      }
+      if (!activeSpec) throw new Error("No screening spec is available.");
+      const payload = await apiPost("/api/hw/archive-discovery",
+        { n: state.n, spec: activeSpec }, controller.signal);
+      if (controller.signal.aborted) return;   // late result after cancel: discarded
+      state.report = payload;
+      statusEl.textContent = `Done - ${state.report.counts.observations} observations, `
+        + `${state.report.counts.groups} groups in ${num(state.report.timings.total_s, 1)} s.`
+        + ` Spec: ${activeSource}. No job was created.`;
+    } catch (err) {
+      if (controller.signal.aborted) {
+        state.note = "Cancelled - the server may finish its bounded CPU call, but no job was "
+          + "created and no result is shown.";
+        statusEl.textContent = "Cancelled.";
+      } else {
+        state.error = String((err && err.message) || err);
+        statusEl.textContent = "Failed - nothing was launched.";
+      }
+    } finally {
+      state.controller = null;
+      setBusy(false);
+      renderReport();
+    }
+  }
+
+  runBtn.addEventListener("click", run);
+  cancelBtn.addEventListener("click", () => {
+    if (!state.controller) return;
+    state.controller.abort();
+    state.note = "Cancelled - the server may finish its bounded CPU call, but no job was "
+      + "created and no result is shown.";
+    statusEl.textContent = "Cancelled.";
+  });
+  root.querySelectorAll(".hwn-mode").forEach(btn => btn.addEventListener("click", () => {
+    if (btn.dataset.mode === "discover") return;
+    if (btn.dataset.mode === "launch") { location.hash = ROUTE_LAUNCH; return; }
+    location.hash = ROUTE_NEW;
+  }));
+  root.querySelectorAll(".hwd-size").forEach(btn => btn.addEventListener("click", () => {
+    if (state.busy) return;
+    state.n = Number(btn.getAttribute("data-n"));
+    state.report = null;
+    state.note = `Cohort size set to ${state.n}. Press Run discovery.`;
+    root.querySelectorAll(".hwd-size").forEach(
+      other => other.setAttribute("aria-pressed",
+        String(Number(other.getAttribute("data-n")) === state.n)));
+    statusEl.textContent = `Ready - ${state.n} saved horns.`;
+    renderReport();
+  }));
+
+  renderReport();
+  if (q.get("run") === "1") await run();
 }

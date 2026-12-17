@@ -1,0 +1,231 @@
+night: campaign_home_2026-12-11_system8
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.5
+jobs:
+- id: g_sys_disk
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/gate.py
+  - disk
+  - campaign_home_2026-12-11_system8
+  - '20'
+  timeout_s: 900
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j1_compare_bl
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - tools/system/two_way_library.py
+  - compare-bl
+  - --bl-case
+  - system_runs/system/hf_assemblies_2026-12-01/20261201T054239Z-assembly-64500-dedea434
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j2_LEAD-500_12in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/sys_block_2026-12-11/library_leaders.py
+  - solve
+  - --leader
+  - LEAD-500
+  - --box
+  - 12in
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j2_LEAD-500_10in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/sys_block_2026-12-11/library_leaders.py
+  - solve
+  - --leader
+  - LEAD-500
+  - --box
+  - 10in
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j2_LEAD-420_12in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/sys_block_2026-12-11/library_leaders.py
+  - solve
+  - --leader
+  - LEAD-420
+  - --box
+  - 12in
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j2_LEAD-420_10in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/sys_block_2026-12-11/library_leaders.py
+  - solve
+  - --leader
+  - LEAD-420
+  - --box
+  - 10in
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j4_repeat_lead500_12in
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/sys_block_2026-12-11/library_leaders.py
+  - --library-root
+  - system_runs/sys_block_2026-12-11/repeat
+  - solve
+  - --leader
+  - LEAD-500
+  - --box
+  - 12in
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j5_w1_2
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/sys_block_2026-12-11/library_leaders.py
+  - additional
+  - --entry
+  - W1-2
+  - --box
+  - 12in
+  - --run-name
+  - 20261210T071704Z-verify-cde65f
+  - --solve
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j5_w1_3
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/sys_block_2026-12-11/library_leaders.py
+  - additional
+  - --entry
+  - W1-3
+  - --box
+  - 12in
+  - --run-name
+  - 20261210T110453Z-screen-4b1fea
+  - --solve
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j6_pose_sweep
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/sys_block_2026-12-11/library_leaders.py
+  - pose-sweep
+  - --leader
+  - LEAD-500
+  - --box
+  - 12in
+  - --solve
+  timeout_s: 9000
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: j8_readout
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/sys_block_2026-12-11/library_overlay.py
+  - readout
+  - --out
+  - docs/evidence/sys_block_2026-12-11/readout.md
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__10in
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-420__12in
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-420__10in
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/W1-2__12in
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/W1-3__12in
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x25_y0
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x50_y0
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x100_y0
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x0_y50
+  - --case-dir
+  - system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x50_y50
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse

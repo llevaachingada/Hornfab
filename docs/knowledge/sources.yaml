@@ -281,23 +281,25 @@
 
 - id: SRC-GU-101121100025389
   type: journal_article
-  title: "Finite enclosure horn directivity (Gu, You, Shen)"
+  title: "Directivity of horns mounted in finite enclosures: A multimodal formulation"
   year: 2024
   identity:
     doi: 10.1121/10.0025389
-    authors: Gu, You, Shen
+    authors: Hao Dong, Jean-Baptiste Doc, Simon Felix
     landing_url: https://doi.org/10.1121/10.0025389
     secondary_url: https://univ-lemans.hal.science/hal-04798282
     pubmed_id: "38546169"
-  aliases: ["Gu 2024 finite enclosure", "10.1121/10.0025389"]
+  aliases: ["Gu 2024 finite enclosure (legacy misattribution)", "Dong/Doc/Felix 2024 finite enclosure", "10.1121/10.0025389"]
   access_status: abstract_seen
   rights: unknown
   access_observations: [{level: abstract_seen, on: 2026-11-30, note: "local register marks an open author manuscript as available; not acquired here"}]
   dossier_refs:
     - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L37
     - docs/plan/12_RESEARCH_BASIS.md#L1054
-  independence_group: gu_you_shen_enclosure_directivity_line
+  independence_group: dong_doc_felix_enclosure_directivity_line
   what_it_does_not_establish: "Axisymmetric horn in a cylindrical enclosure; not a universal size/directivity law."
+  corrections:
+    - "2026-12-10 [verified_here] PubMed PMID 38546169 lists Hao Dong, Jean-Baptiste Doc, Simon Felix, not Gu, You, Shen. Legacy ID retained for route compatibility; not an author claim. Abstract read, not full text."
 
 - id: SRC-GU-101121100039253
   type: journal_article
@@ -341,8 +343,9 @@
   title: "Rectangular horn mounted in an enclosure: impedance matching"
   year: 2023
   identity:
+    doi: 10.1016/j.apacoust.2023.109619
     publisher_item: S0003682X23004176
-    authors: Xiao, Dong, Lyu, Feng, Shen
+    authors: He Xiao, Hao Dong, Yuzhen Lyu, Xuelei Feng, Yong Shen
     landing_url: https://www.sciencedirect.com/science/article/pii/S0003682X23004176
   aliases: ["S0003682X23004176", "Xiao et al. 2023 impedance matching", "Xiao/Dong/Lyu/Feng/Shen"]
   access_status: abstract_seen
@@ -354,6 +357,7 @@
   corrections:
     - "2026-12-01 [reported_by_audit_unverified] first-author misattribution: this work is Xiao/Dong/Lyu/Feng/Shen, not 'Gu et al.'. Before this correction the record and the local source register (P23 of 04_SOURCE_REGISTER.md, which this lane does not own) both carried 'Gu et al.'. Identity was corrected from family names only; initials, author order and the full title were NOT re-verified here (no text held locally). Reported by the 2026-12-01 independent audit."
     - "2026-12-01 [verified_here] id SRC-GU-S0003682X23004176 is PRESERVED because routes and the concept map reference it; the 'GU' token in the id is now known to be wrong and is NOT an author claim. Never re-use this id for a Gu work."
+    - "2026-12-10 [verified_here] Publisher abstract/metadata confirms full author names and order, DOI 10.1016/j.apacoust.2023.109619. No full-text read in this pass."
   what_it_does_not_establish: "Impedance matching with realistic radiation is a different question from directivity control."
 
 - id: SRC-DONG-101121100003568
@@ -640,6 +644,7 @@
   year: 2019
   identity:
     doi: 10.17743/jaes.2019.0022
+    aes_elibrary_id: '20543'
     authors: R. Sridhar, J. G. Tylka, E. E. Choueiri
     venue: JAES; 3D3A Princeton
     landing_url: https://3d3a.princeton.edu/publications/generalized-metrics-constant-directivity
@@ -647,11 +652,14 @@
   rights: unknown
   access_observations:
     - {level: excerpt_seen, on: 2026-11-30, note: "local CD matrix cites five metrics and Eqs. 2-13; the PDF is named locally but not acquired in this pass"}
+    - {level: excerpt_seen, 'on': '2026-12-11', note: "author-site 3D3A abstract read: five metrics; M2 = average of spectral distortions within a specified angular listening window; M1 reflective/dynamic, M2/M3 treated/static, M4/M5 high-amplitude. No PDF fetched; status stays excerpt_seen."}
   dossier_refs:
     - docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md#L12
     - docs/research/typologies/rx_freestanding_2026-11-28/04_SOURCE_REGISTER.md#L50
   independence_group: sridhar_constant_directivity_metrics_line
-  what_it_does_not_establish: "It defines metrics; it does not prescribe the v11 weights, tolerances or corridor values."
+  corrections: ["Exact title is 'Generalized Metrics for Constant Directivity'; the parenthetical author list is disambiguation, not title. Existing author string 'E. E. Choueiri' does not match the indexed form 'E. Y. Choueiri' (Crossref has a 'Choueri' typo); verify before changing."]
+  what_source_actually_establishes: "Definitions and application mapping: M1 contour Fourier, M2 average spectral distortion within a specified angular listening window, M3 frontal solid angle, M4 DI standard deviation, M5 polar cross-correlation; M1 reflective/dynamic, M2/M3 treated/static, M4/M5 high-amplitude."
+  what_it_does_not_establish: "It defines metrics; it does not prescribe the v11 weights, tolerances or corridor values, and it does not prescribe V12's 1 dB scale, 1.6-8 kHz band or A2's +/-30 H/10 V window. A2 is related to but is not M2."
 
 - id: SRC-SRIDHAR-18200
   type: conference_paper
@@ -1178,3 +1186,221 @@
     - docs/research/typologies/hf16k_throat_mechanisms_2026-12-01/01_RESEARCH_RECONCILIATION.md#3-continuous-quadratic-style-throat-wp3-basis
   what_source_actually_establishes: "Per-plane construction: straight wall at coverage half-angle joined to the throat by a circular arc that is perpendicular to the throat entrance and tangent to the straight wall; both planes share one apex in the throat-entrance plane (claim 1); elliptical corner portions to a round entrance; area quasi-quadratic in x in the arc region. Measured (1/3-oct): 0.875-inch example V beamwidth closer to target, lower 2nd/3rd harmonic."
   what_it_does_not_establish: "No diagonal interpolation or aspect-progression law; no measured HF beamwidth widening (the large-throat example narrowed above 5 kHz and is confounded by a smaller 1.6-inch entry); no link between the top-end limit and the driver phase plug. 'No astigmatism / one-parameter wave' is asserted, not shown."
+
+- id: SRC-HUGHES-AES5016
+  type: conference_paper
+  title: A Generalized Horn Design to Optimize Directivity Control and Wavefront Curvature
+  year: 1999
+  identity:
+    authors: Charles E. Hughes
+    aes_elibrary_id: '8164'
+    landing_url: https://aes.org/publications/elibrary-page/?id=8164
+  access_status: excerpt_seen
+  rights: unknown
+  access_observations:
+  - level: excerpt_seen
+    'on': '2026-12-10'
+    note: Author-hosted PDF printed pp. 3-4 inspected visually and as text, not full
+      read.
+  dossier_refs:
+  - docs/evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md#1-literature-audit-and-contrary-evidence
+  what_it_does_not_establish: QT area and wavefront construction; not universal fold
+    sign.
+
+- id: SRC-RIENSTRA-1002413040
+  type: journal_article
+  title: Webster's Horn Equation Revisited
+  year: 2004
+  identity:
+    authors: Sjoerd W. Rienstra
+    doi: 10.1137/S0036139902413040
+    landing_url: https://doi.org/10.1137/S0036139902413040
+  access_status: abstract_seen
+  rights: unknown
+  access_observations:
+  - level: abstract_seen
+    'on': '2026-12-10'
+    note: SIAM abstract read.
+  dossier_refs:
+  - docs/evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md#1-literature-audit-and-contrary-evidence
+  what_it_does_not_establish: Low-frequency slowly varying duct scope; not arbitrary
+    3D multimodal wavefront equivalence.
+
+- id: SRC-TYLKA-17906
+  type: conference_paper
+  title: A Database of Loudspeaker Polar Radiation Measurements
+  year: 2015
+  identity:
+    authors: Joseph G. Tylka, Rahulram Sridhar, Edgar Choueiri
+    aes_elibrary_id: '17906'
+    landing_url: https://aes.org/publications/elibrary-page/?id=17906
+  access_status: abstract_seen
+  rights: unknown
+  access_observations:
+  - level: abstract_seen
+    'on': '2026-12-10'
+    note: AES engineering brief abstract read.
+  dossier_refs:
+  - docs/evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md#1-literature-audit-and-contrary-evidence
+  what_it_does_not_establish: Full/partial DI and distinct metrics; no validation
+    of our regional RMS or fold sign.
+  independence_group: sridhar_constant_directivity_metrics_line
+
+- id: SRC-TOOLE-13686
+  type: journal_article
+  title: Loudspeakers and Rooms for Sound Reproduction - A Scientific Review
+  year: 2006
+  identity:
+    authors: Floyd E. Toole
+    aes_elibrary_id: '13686'
+    landing_url: https://aes.org/publications/elibrary-page/?id=13686
+  access_status: abstract_seen
+  rights: unknown
+  access_observations:
+  - level: abstract_seen
+    'on': '2026-12-10'
+    note: AES abstract read.
+  dossier_refs:
+  - docs/evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md#1-literature-audit-and-contrary-evidence
+  - docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md#L1510
+  independence_group: toole_room_review_line
+  what_source_actually_establishes: "Review: above a ~300 Hz transition, natural reflections in small rooms are perceptible and their judged effects range from neutral to positive; comprehensive anechoic data predicts subjectively judged sound quality above the low bass; below the transition, modal behaviour dominates."
+  what_it_does_not_establish: "Not a penalty on reflections, not a room-curve target, and not a 'wide coverage sounds spacious' preference: that repo claim (ROOM_TARGETS.md#L22) runs through secondary sources and conflicts with the dossier's own E06 ('inconclusive preference for width'). It reports reflection effects 'from neutral to positive', so it cannot by itself justify charging reflected-sound spectral inconsistency."
+
+- id: SRC-MARBURG-DISCRETIZATION2008
+  type: book_chapter
+  title: 'Discretization requirements: How many elements per wavelength are necessary?'
+  year: 2008
+  identity:
+    authors: Steffen Marburg
+    venue: Computational Acoustics of Noise Propagation in Fluids, pp. 309-332 (book
+      chapter)
+    landing_url: https://portal.fis.tum.de/en/publications/discretization-requirements-how-many-elements-per-wavelength-are-/
+  access_status: abstract_seen
+  rights: unknown
+  access_observations:
+  - level: abstract_seen
+    'on': '2026-12-10'
+    note: TUM abstract read; chapter in an edited volume.
+  dossier_refs:
+  - docs/evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md#1-literature-audit-and-contrary-evidence
+  what_it_does_not_establish: Discretization/order/node-placement dependence; no universal
+    EPW accuracy guarantee.
+
+- id: SRC-KIRKUP-APP9081642
+  type: journal_article
+  title: 'The Boundary Element Method in Acoustics: A Survey'
+  year: 2019
+  identity:
+    authors: Stephen Kirkup
+    doi: 10.3390/app9081642
+    landing_url: https://www.mdpi.com/2076-3417/9/8/1642
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+  - level: relevant_sections_read
+    'on': '2026-12-10'
+    note: Section 6.1.2 read on publisher HTML.
+    proof: https://www.mdpi.com/2076-3417/9/8/1642 (section 6.1.2; source-use ledger records scope, no local full text)
+  dossier_refs:
+  - docs/evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md#1-literature-audit-and-contrary-evidence
+  what_it_does_not_establish: Frequency and discretization order affect BEM resolution;
+    no HornFab mesh convergence proof.
+
+# --- V12-A source recovery (2026-12-11): perceptual/technical works cited by the V12-A proposal.
+# Identity verified from AES/Crossref/OpenAlex metadata; access levels are recorded honestly and
+# do not promote any V12 term. A2-A7 remain diagnostics under D-21 item 3.
+
+- id: SRC-OLIVE-12847
+  type: conference_paper
+  title: "A Multiple Regression Model for Predicting Loudspeaker Preference Using Objective Measurements: Part II - Development of the Model"
+  year: 2004
+  identity:
+    authors: Sean E. Olive
+    aes_elibrary_id: '12847'
+    venue: "AES 117th Convention, convention paper 6190 (October 2004)"
+    landing_url: https://aes.org/publications/elibrary-page/?id=12847
+  aliases: ["Olive 2004 Part II", "AES paper 6190"]
+  access_status: abstract_seen
+  rights: unknown
+  access_observations:
+    - {level: abstract_seen, 'on': '2026-12-11', note: "publisher abstract read via an AES-indexed result and the OpenAlex record; AES page returned 403 and no PDF was acquired"}
+  dossier_refs:
+    - docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md#L1509
+    - docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md#L1646
+  independence_group: olive_preference_model_line
+  corrections:
+    - "Two earlier repo docs place Part II at the 116th Convention (SCORING_NON_CD_SOURCES_2026-11-15.md#L40, ONAXIS_WEIGHTING_2026-11-14.md#L139); the AES record is 117th, paper 6190, October 2004. Part I is the 116th/Berlin/preprint-6113 paper."
+    - "The '70-speaker study' is this 2004 Part II, not an Olive 2015 work; SCORING_NON_CD_SOURCES_2026-11-15.md#L54/L199 conflates them."
+    - "A locally reproduced model form (ONAXIS_WEIGHTING_2026-11-14.md#L38) is secondary provenance, not verified against the paper in this pass. That form uses on-axis NBD and predicted-in-room NBD/smoothness; it contains no listening-window or early-reflections term, so V12 A2's listening-window framing is not derived from it."
+  what_source_actually_establishes: "A preference model from anechoic measurements tested on 70 loudspeakers in 19 listening tests; models based on sound power alone are less accurate because they ignore the perceptually important direct and early-reflected sounds; reported correlations 1.0 (model), 0.91 (in-room 1/20-oct), 0.87 (sound power), 0.75 (in-room 1/3-oct), -0.22 (CU)."
+  what_it_does_not_establish: "No horn-specific target, no room-curve/target-curve prescription, and no V12 weights, windows or tolerances. If the locally reproduced form is accurate, the model is built on predicted in-room response, not an early-reflections window. The '14% direct / 44% early / 44% late' split used in V4_TOLERANCE_RESEARCH_2026-10-27.md is sourced there to an Acoustic Frontiers summary, not to this paper."
+  verified_on: 2026-12-11
+
+- id: SRC-OLIVE-12794
+  type: conference_paper
+  title: "A Multiple Regression Model for Predicting Loudspeaker Preference Using Objective Measurements: Part I - Listening Test Results"
+  year: 2004
+  identity:
+    authors: Sean E. Olive
+    aes_elibrary_id: '12794'
+    venue: "AES 116th Convention, Berlin, preprint 6113 (May 2004)"
+    landing_url: https://aes.org/publications/elibrary-page/?id=12794
+  aliases: ["Olive 2004 Part I", "AES preprint 6113"]
+  access_status: metadata_only
+  rights: unknown
+  access_observations:
+    - {level: metadata_only, 'on': '2026-12-11', note: "identity from convention-preprint citations (preprint 6113, 116th, Berlin, May 2004); dossier-supplied e-library id 12794 was not resolved (AES 403) and the abstract was not read"}
+  dossier_refs:
+    - docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md#L1645
+  independence_group: olive_preference_model_line
+  corrections: ["Companion to Part II (paper 6190): one line of work, not two independent sources. Some secondary reference lists place Part I at the 117th Convention; Toole (2006) and an author-hosted reference list give 116th/Berlin/preprint 6113."]
+  what_it_does_not_establish: "Abstract not read in this pass; do not cite Part I alone for the preference-model result that Part II's abstract states directly."
+  verified_on: 2026-12-11
+
+- id: SRC-TOOLE-OLIVE-5163
+  type: journal_article
+  title: "The Modification of Timbre by Resonances: Perception and Measurement"
+  year: 1988
+  identity:
+    authors: Floyd E. Toole, Sean E. Olive
+    aes_elibrary_id: '5163'
+    venue: "Journal of the Audio Engineering Society 36(3):122-142 (March 1988)"
+    landing_url: https://aes.org/publications/elibrary-page/?id=5163
+  aliases: ["Toole & Olive 1988", "Toole-Olive resonance audibility"]
+  access_status: abstract_seen
+  rights: unknown
+  access_observations:
+    - {level: abstract_seen, 'on': '2026-12-11', note: "AES abstract read via an AES-indexed result; no PDF acquired"}
+  dossier_refs:
+    - docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md#L732
+    - docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md#L1511
+  independence_group: toole_olive_resonance_line
+  corrections: ["Dossier short title drops the leading 'The'; exact published title is 'The Modification of Timbre by Resonances: Perception and Measurement'."]
+  what_source_actually_establishes: "Review plus experiments: audibility thresholds of added resonances vary with frequency, Q/bandwidth, relative amplitude, time delay, program material, listener hearing, loudspeaker directivity and reverberation."
+  what_it_does_not_establish: "No horn residual scale, no RMS/P95 definition, no V12 coefficient. The paper's finding that bandwidth/Q changes audibility is not encoded by an unweighted residual RMS or P95; thresholds are for added resonances in programme material, not on-axis BEM residuals."
+  verified_on: 2026-12-11
+
+- id: SRC-UDAWALPOLA-NME2132
+  type: journal_article
+  title: "Optimization of an acoustic horn with respect to efficiency and directivity"
+  year: 2008
+  identity:
+    doi: 10.1002/nme.2132
+    authors: Rajitha Udawalpola, Martin Berggren
+    venue: "International Journal for Numerical Methods in Engineering 73(11):1571-1606 (12 March 2008; Wiley copyright 2007)"
+    landing_url: https://doi.org/10.1002/nme.2132
+  aliases: ["Udawalpola & Berggren 2007/2008", "nme.2132"]
+  access_status: abstract_seen
+  rights: unknown
+  access_observations:
+    - {level: abstract_seen, 'on': '2026-12-11', note: "Crossref metadata (volume/issue/pages/DOI) and publisher abstract via OpenAlex; PDF not acquired"}
+  dossier_refs:
+    - docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md#L718
+    - docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md#L1516
+    - docs/handoffs/acoustic_intelligence_2026-12-09/HornFab_Integrated_Opus_Architecture_Review_Rev2_2026-12-09.md#L1648
+  independence_group: udawalpola_berggren_horn_optimisation_line
+  corrections: ["One work cited as 2007/2008: copyright/online 2007, print issue 12 March 2008. Use 2008 or '2007/2008'; do not create two records."]
+  what_source_actually_establishes: "Two-dimensional (planar/cylindrical) FEM Helmholtz horn shape optimisation; transmission efficiency monitored by back-reflections into the feeding waveguide; far-field directivity from an integral expression; adjoint gradients; efficiency optimisation also improves directivity, but explicit directivity requirements are associated with substantial efficiency loss."
+  what_it_does_not_establish: "Not a proof that normalised Re(z) from a curved source cap is efficiency or reflection; no 3-D, no 0.5/0.15 thresholds, no 900-5600 Hz band. The reported efficiency-vs-directivity trade-off limits joint-optimisation optimism."
+  verified_on: 2026-12-11

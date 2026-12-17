@@ -1,0 +1,26 @@
+dataset,model,quantity,unit,frequency_hz,value,uncertainty,evidence_class,fixture
+faitalpro_hf146_spl,HF146,SPL_dB,dB,200.542,77.393,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,242.899,87.224,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,294.203,91.199,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,356.342,96.79,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,431.607,101.523,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,522.768,104.669,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,633.184,109.214,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,766.922,109.896,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,928.906,110.366,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,1125.105,109.067,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,1362.743,109.531,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,1650.573,109.613,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,1999.197,110.342,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,2421.456,111.119,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,2932.902,111.636,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,3552.372,110.554,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,4302.683,107.92,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,5211.47,107.544,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,6312.206,108.814,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,7645.433,108.967,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,9260.256,109.825,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,11216.153,110.972,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,13585.163,104.698,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,16454.541,105.192,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed
+faitalpro_hf146_spl,HF146,SPL_dB,dB,19929.972,97.995,0.485,digitized_plot_vector,FaitalPRO datasheet curve sheet; measurement load/horn condition not printed

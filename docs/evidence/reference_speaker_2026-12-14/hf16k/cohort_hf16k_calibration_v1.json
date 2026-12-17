@@ -1,0 +1,50 @@
+{
+ "schema": "hf18k_cohort_v1",
+ "designs": [
+  {
+   "label": "2c313fc0707c",
+   "design_hash": "2c313fc0707c",
+   "source_run": "20261209T224138Z-screen-b9bc90"
+  },
+  {
+   "label": "7f8f6b53cf36",
+   "design_hash": "7f8f6b53cf36",
+   "source_run": "20261122T223153Z-screen-98b41d"
+  },
+  {
+   "label": "e3225da2241d",
+   "design_hash": "e3225da2241d",
+   "source_run": "20261126T053226Z-screen-8e286d"
+  },
+  {
+   "label": "16d1b116ee4c",
+   "design_hash": "16d1b116ee4c",
+   "source_run": "optimizer_benchmark_home_goal_2026-12-08/fav008/rep3_turbo"
+  },
+  {
+   "label": "633fd6ee2f61",
+   "design_hash": "633fd6ee2f61",
+   "source_run": "20261124T084536Z-screen-2d02b3"
+  },
+  {
+   "label": "1a98dfdd578f",
+   "design_hash": "1a98dfdd578f",
+   "source_run": "20261121T142221Z-screen-54497b"
+  },
+  {
+   "label": "560560538705",
+   "design_hash": "560560538705",
+   "source_run": "20261116T145634Z-screen-e4c778"
+  },
+  {
+   "label": "429fb51658f1",
+   "design_hash": "429fb51658f1",
+   "source_run": "nights/reseed_home_2026-12-08/reseed_results/fav010_dir_finish/verify/429fb51658f1"
+  },
+  {
+   "label": "20247d07ab7e",
+   "design_hash": "20247d07ab7e",
+   "source_run": "20261212T170210Z-screen-b615db"
+  }
+ ]
+}

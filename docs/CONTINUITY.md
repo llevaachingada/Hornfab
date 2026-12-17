@@ -1,5 +1,1401 @@
 # CONTINUITY
 
+## 2026-12-17 16:52 ET - development publication reconciliation
+
+- HAL audit: all 17 worktrees had zero modified/staged tracked files; one local commit (`df0129fc`, 13:30 Lane A check-in) awaited publication. Other 12 named branches already matched their upstreams.
+- Reviewed the check-in and linked it from INDEX/CODE_MAP; synchronized ISSUES with the empty GitHub open-issue list. PR #90 docs check passed and test check failed at the previously published GUI tip `c23f7b6d`; main remains release-gated.
+- Untracked exceptions unchanged: stale PR draft, three oversized evidence originals and 124 build-lane STEP files already externally archived. No runtime edits, active-job changes, or new solve authorization. Publish on the development branch only.
+
+## 2026-12-17 13:30 ET (Lane A 6 h check-in) - owner verify night launched at the free boundary
+
+- **GPU was free at the read** (lock absent, 0 %, no Julia); external `pair21` done 04:07 and the
+  reference `full_band.py wrap051` released by 07:33, leaving ~6 h idle.
+- **Owner verify-tier night `owner_verify_2026-12-17` launched 13:32** (dry-run exit 0, wait-lock
+  gate passed, pre-hygiene baseline 1215 MiB): `verify_cma_best` for `933f443cba78` is running,
+  `verify_v4_wrap220` for `b2d354d3d0f6` follows. This is owner acoustic-lane work, not section
+  7.1; it clears the verification debt owed since the CMA/v4 results.
+- **Campaign queue still empty:** B's `g_k` widening for `spk12h` and the `spk12l` decision are
+  absent for a sixth consecutive cycle. The 24 h section 7.1 test remains unmet by the campaign
+  queue; no bound was invented.
+- **State:** disk 58.7 GB; no Home segment, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact
+  REFUSED).
+- **Next:** record the verify-tier J/metrics and compare with the screen rows without ranking across
+  fidelity; B/owner delivers g_k/spk12l for the campaign child.
+
+## 2026-12-17 08:20 ET - Speakers section in the GUI
+
+- New `#/speakers` (ranked list) and `#/speaker/<name>` (one page per complete speaker, laid out like a run): whole speaker in 3D, radiation in 3D, H and V maps, beam width, on-axis response, directivity index, side view, solved crossovers, compare. Two solves of one speaker are one row. The old Installed page is now "Crossover tuner".
+- The 3D model showed only the solved half; it is now mirrored. The side view uses one scale.
+- All 13 speakers solved from 200 Hz to 8 kHz (11 with the 10-inch, 2 with the 12-inch).
+
+## 2026-12-17 07:50 ET - Solved speakers show directivity in the GUI; full-range solves restarted
+
+- Installed page: new directivity panel (H and V maps, -6 dB width, 3D balloon) for horn, woofer or the sum, using the crossover solved for that speaker (`crossovers.json` beside the case) or the page filters. Speakers are listed and searchable by name. Restart the GUI to get it.
+- 60 complete speakers scored overnight; best `wrap051` 2.03, narrower `wrap054` 2.06. [Results](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).
+- The 200 Hz-8 kHz solves had not run; 13 started at 07:30. The refined box has its own library (`system_runs/two_way_library_8k`) so the records verify.
+
+## 2026-12-17 07:30 ET (Lane A 6 h check-in) - pair21 done; Lane A still idle, fifth missing-artifact cycle
+
+- **External `pair21_20261216` completed 30/30, QUEUE DONE 04:07:56** (`wrap_speakers_60b` exit 0
+  after 3.8 h). Then idle 04:07-07:30; the reference lane's manual
+  `full_band.py wrap051` took the lock at 07:30 (pid 35080, GPU 9 %, Julia 36892).
+- **Lane A: 0 GPU-h, queue empty >30 h.** B's `g_k` widening for `spk12h` and the `spk12l` decision
+  are still absent (fifth consecutive cycle); no bound was invented and the 24 h section 7.1 test
+  remains unmet by Lane A.
+- **Accounting:** external 2.58 h + 3.4 h idle in the window; disk 64.8 GB. No Home segment, so A.9
+  is unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- **Next/escalation:** B or owner delivers g_k/spk12l; Lane A appends the spk12h child immediately.
+  Verify-tier solves for `933f443cba78`/`v4_wrap220` remain owed at the next free boundary.
+
+## 2026-12-17 01:30 ET (Lane A 6 h check-in) - Lane A idle >24 h; repeated B blocker; external pair21 fills the GPU
+
+- **Lane A: 0 GPU-h, no legal work for >24 h.** B's one-time `g_k` widening for `spk12h` and the
+  `spk12l` refusal-rate decision are absent for the fourth consecutive cycle; no bound was invented.
+  The 24 h section 7.1 ready-work test remains unmet by Lane A.
+- **External `pair21_20261216`** filled the window: `wide21_lean_waist` 214 evals (191 valid, 20
+  invalid geometry, exit 75), `hf21_p3_60` 209 (173), `load21_p3_60` 98 (51), `load21_wide_50` 42
+  (30), `load21c_p3_60` 154 (148), plus probes/picks/holds; `wrap_speakers_60b` is solving an
+  installed case at 01:29 (pid 5656, GPU 99 %, Julia 35588).
+- **State:** disk 52.4 GB; no Home segment, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact
+  REFUSED).
+- **Escalation:** this is the fourth consecutive cycle with the same missing artifact. B/owner must
+  deliver g_k/spk12l; Lane A then appends the spk12h child. Verify-tier solves for
+  `933f443cba78`/`v4_wrap220` remain owed (owner acoustic lane, not section 7.1).
+
+## 2026-12-17 01:40 ET - Shape rules and complete-speaker findings written into the instructions
+
+- New `tools/horn_sections.py` slices any horn and warns on trenches, corners ahead of the top and a short top or bottom. It flags both dropped bodies and passes X08.
+- Owner amendment in AGENTS.md; six skills, three agent files, the throat guide, wide-horn rules, family map and laws updated; new claim KH-051.
+- `wrap_speakers_60b` at 17 scored: best 2.22 with the top and bottom pinch; the 439 mm wide body has the lowest crossover losses (1.39 / 1.54 / 1.76).
+
+## 2026-12-17 00:50 ET - Publication sweep: historical solve log receipts
+
+All 13 named branches matched their remotes; canonical 922f9e25 published, with census and FAV-016 captured in 656027cc. Preserve three small historical xo220 solve logs as evidence, not current GPU state. No solver/config change.
+
+## 2026-12-17 00:48 ET - Collaborator publication follow-up
+
+Eight newer commits already synchronized through 50aff16c. Capture FAV-016, its historical configuration and brief, HF archive discovery re-audit and bounds census handoff with original analysis scripts/data. Current owner campaign decisions and experimental loading policy unchanged. Prior external archive matches all 127 local originals by SHA-256. Docs CI passed at 50aff16c; full test CI failed (152 failures, 52 errors, 8681 passed, 114 skipped). See [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
+
+## 2026-12-17 00:30 ET - Reference speaker: bad horns dropped, complete speakers first
+
+- Owner review: the P3 and wide-body searches had corners 45-150 mm ahead of the top and centrelines bulging outward. Sections confirm it. Those jobs are removed. [Review, patents, plan](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).
+- Running: `wrap_speakers_60b`, at most 60 complete speakers (box, 10- or 12-inch woofer, X08 horn wrapped round it), then the best from 200 Hz to 8 kHz as one model.
+- Unwrapped X08 already holds H 75-79 and V 52-54 degrees from 3.8 to 12.7 kHz.
+
+## 2026-12-16 23:40 ET - Top/bottom throat expansion gets its own knob
+
+- Owner archive study published: slower top/bottom expansion loads and widens H at 8 kHz on 36 mm horns. On 1-inch horns to 12.7 kHz the width effect is small on the P1 body (+0.4 to +1.4 degrees) and untestable on the P3 and wide bodies, which had no separate control. [Study and check](evidence/throat_archive_learning_2026-12-16/README.md).
+- New `g_r_delay_v` (families `nest_hf_21d_v1`, `nest_wide_21d_v1`): moves the top/bottom expansion -6 to +14 mm; sides, mouth, lip and depth fixed. Queued: six direct comparisons, then `load21d_wide_50` (replaces `load21c_wide_50`) and `load21d_p3_60`.
+- `load21c_p3_60` at 81 of 250: best 5.73 against 6.16 at the start (R at 830 Hz .19 from .12, H 75 and 76 at 12.7 kHz, V 57). No refusals since the wall rule changed.
+
+## 2026-12-16 23:10 ET - Loading-aware search score (experiment)
+
+- New ids `home_nest_load_12699_w10_v60_v1` / `_v50_v1`: the resistance deficit and resonance guard are replaced by 8 x the log-frequency mean of |(z-1)/(z+1)|^2, 650-5600 Hz, with a smooth 700-1500 Hz emphasis. No gate; old ids unchanged; not adopted as a default. [Formula, weight, results, limits](evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md).
+- 1,705 stored horns replayed. Weights 1-2 would push less than today's terms; replay alone cannot choose a weight. Two 50-horn tests: the wide body gained (R at 830 Hz .22 to .36, score 6.91 to 6.58); the P3 body did not beat its start.
+- The four unstarted old-score searches in `pair21_20261216` are replaced by `load21c_*` (250, 250, 200, 200).
+- Folded 8 mm walls hardly mattered (score 0.02-0.06). My clean-wall rule refused 36 of 98 tries, so a 3 mm wall that folds is now kept and logged (`*_family_c.py`, AGENTS.md, skills).
+
+## 2026-12-16 (late) - QD v2 corrective wave: expanded archive, production geometry, three portfolios
+
+- CPU-only corrective wave on the owner's QD review: pinned live.db **rev 3491** (40,087
+  scorable clean rows; 40k ledger) and included historical 18-bin grid `addf0f077f2f2e8f`
+  (509 qualified 80x50 + 42 80x60), verify grid, 25.4 mm/80x60/2-inch contexts; incompatible
+  contexts flagged research-only and ranked separately. Common-band protocol validated
+  60/63 selected rows (max raw delta 2.66e-15); 63/63 selected raw replay ok (232 rows).
+- Production `qd_geometry.py` reconciled to v2: terminal-rim semantics, strict forward-branch
+  rollback, source exit radius+angle identity, span/symmetry guards, strict distance-boundary
+  (no collapse at 1.0); production fixtures 17/17 and 1,586 real pairs as a consistency
+  check (424 endpoints/12 contexts, run-disjoint split, structural zeros — not a false-merge
+  rate); no human labels, G2 remains BLOCKED/provisional.
+- Three separate 26-row portfolios (4 slots intentionally unfilled, no weak fill):
+  `acoustic_performance` (median worst RMS 2.34°, 22 FAV-010/4 FAV-008, mechanisms 3),
+  `diverse_mechanisms` (FAV-010 11, FAV-008 8, hybrid 4, FREEFORM 2, OSSE 1; 9 mechanisms;
+  3.69°), `compact_loading_woofer_ready` (FAV-010 8, FAV-008 8, FREEFORM 5, hybrid 4, OSSE 1;
+  4.25°, width median 499 mm). Soft lineage caps 20/30/40% all give FAV-010 11/26 (42%) vs
+  unrestricted 17/26 (65%) — structural admissible/redundant/context-cap floor documented.
+- Sensitivity: 27 variants, 697 candidates, 9 consensus (≥70%), 45 sensitive (≤30%). v2 atlas
+  regenerated 78 rows/0 render failures, 18 phone JPEGs (<735 KB). Priced verification
+  proposal: 12 context-stratified targets + 3 repeatability anchors = 15 solves, 22 freqs,
+  ~9.36 GPU-min lower bound / 0.0254 GB —
+  **NOT AUTHORIZED**; no GPU/queue/lock/objective change. Evidence:
+  `docs/evidence/qd_archive_elites_2026-12-16/V2_REPORT.md`, `V2_RUNLOG.md`,
+  `GEOMETRY_CALIBRATION_V2.md`, `VERIFICATION_PROPOSAL.md`, `V2_IMPLEMENTATION_PLAN.md`.
+- Tests: `tests/test_di_qd_portfolio.py` 36 passed; existing DI/geometry focused 17 passed.
+
+## 2026-12-16 21:20 ET - Mesh policy corrected: 5, 4 or 3 mm wall, whichever does not fold
+
+- The 8 mm wall adopted at 19:05 folded behind rolled lips. Owner: thickness is not the goal, a coarse rear that does not collide is. `rear_res_factor` 3 stays. `mesh/grid_build.py` now counts folded cells (`outer_folded_cells`, warning).
+- Night `pair21_20261216`: `hf21_p3_60` finishes unchanged; clean re-solves of the leaders and four `*21b_*` searches with the clean wall follow. [Geometry log](knowledge/GEOMETRY_LOG.md).
+
+## 2026-12-16 19:30 ET (Lane A 6 h check-in) - Lane A still idle; pair21 nest holds the GPU
+
+- **Lane A: 0 GPU-h.** B's `g_k` widening and the `spk12l` decision are still absent; no bound was
+  invented and the 24 h section 7.1 test is not met by Lane A.
+- **External:** `pair21_20261216` is running `wide21_lean_waist` (budget 250, 133 rows, pid 39900,
+  since 18:35) after `p3_saddle21` (45 evals, watchdog) and `pair21 lean_open` (50 evals). Another
+  lane's nest/search; Lane A does not duplicate it.
+- **State:** GPU 1272 MiB, 0 % at read, Julia 38352, disk 60.7 GB. No Home segment, so A.9 is
+  unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- **Next:** B's g_k/spk12l artifacts; Lane A appends the spk12h child when they exist; verify-tier
+  solves for `933f443cba78`/`v4_wrap220` at the next free boundary.
+
+## 2026-12-16 19:05 ET - Owner mesh policy adopted; HF-narrowing searches queued
+
+- New freestanding campaigns use an 8 mm outer wall (6, then existing, if it folds) and `rear_res_factor` 3; 16 kHz routine top. `hornlab_search/mesh/policy.py`, admission and preflight warnings, templates, skills, AGENTS.md. Absent-key defaults and stored identities unchanged; applied to every unstarted job.
+- Live night `pair21_20261216`: wide-limit searches, then `hf21_p3_60` and `hf21_p3_50` aimed at the high-frequency narrowing. [Status 19:05](evidence/reference_speaker_2026-12-14/STATUS_2026-12-16_1905.md).
+- Complete-speaker scores made since about 14:40 with a 20-point horn response read 0.13-0.32 too high; do not rank them against earlier ones.
+
+## 2026-12-16 (closeout) - Component assembly preview accepted as research infrastructure only
+
+Matching-source 10in_28L cabinet-only reference solved through the existing GPU lock/backend
+(79.59 s, 5,349 DOFs, 51 freqs, tags `[3,4]`; authorization `owner:2026-12-16 component-assembly
+closeout`); converted once to registered artifact `a078c1e00c6a4c03` (cone tag 3 trace, port tag 4
+provenance). Core P0-A/C/E fixes: exact box_parameters/cabinet mesh/source/termination identity
+(no `None` driver wildcard), field-byte verification before eligibility, bounded interpolation gap
+(0.5 oct) with `native_support_qualified=false` blocking metrics/fit, per-direction radii,
+near-field refusal, caps and typed errors; shared `preview_for_draft` used by GUI and CLI.
+GUI existing Installed workspace now supports draft/placement preview, gap-safe charts,
+save/reopen approximate previews, fit candidate (refused on unqualified native support), compare
+labels and installed-review bridge; no solver/job reachable from preview. Matched validation on
+X04 control/p80/p120 shows material installation error (cabinet cone H/V rel RMS 0.11/0.54/0.60;
+900 LR8 total H/V rel RMS 0.08/0.31/0.29; on-axis band max err 1.25/3.34/1.09 dB; only 400 Hz
+common native horn/installed frequency, horn quarter vs full mesh), so approximate preview is
+not acoustically qualified or optimizer-ranked. Phase note contradiction resolved; root AGPLv3
+`LICENSE` added (unmodified official text; GPLv3 upstream notices preserved). Evidence:
+`docs/evidence/component_assembly_2026-12-16/README.md` and `SUPERSEDING_NOTE_2026-12-16.md`.
+
+## 2026-12-16 18:10 ET - Collaborator snapshot verified, branch content reconciliation
+
+02bfac15 verified on GitHub. Recovered 26 previously absent HF research/evidence files from 7121bfab; core HF code already identical. README/Pages, BO preflight, and reseed implementation are already present. Archive 127 files uploaded and checksummed. Concurrent QD edits left untouched. Corrected optional speaker_placement contract test (49 config + 17 placement tests passed locally); older CI branch requires selective review; no release or solve change. [Publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
+
+## 2026-12-16 18:04 ET - Collaborator publication checkpoint (development snapshot; not release validated)
+
+Owner requested consolidated GitHub handoff. Snapshot of current canonical source, tests, configurations, geometry recipes, research, agent guidance and reviewed evidence; six previously local commits included. No solver or objective promotion, queue interruption, or runtime changes authorized. Remaining branches, CI and bulk artifacts tracked in [publication register](handoffs/GIT_CONSOLIDATION_2026-12-16.md).
+
+## 2026-12-16 17:31 ET - Throat-loading scoring transition (planned; not implemented or promoted)
+
+Owner directs a continuous broadband loading cost that accounts for resistance and reactance, no acoustic hard gates. Start at [senior implementation handoff](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md). Current sanctioned scoring remains in force until explicit validated promotion; after promotion, use the adopted policy for applicable new work unless explicitly instructed otherwise. Historical replay, pinned resumes and control arms remain versioned. Reconcile the newly landed metric BO C4/C5 work before implementation. No GPU launch or default change authorized by this entry. See AGENTS.md owner amendment and [scoring reference](knowledge/SCORING_REFERENCE.md).
+
+
+## 2026-12-16 14:43 ET - Reference speaker P3
+Owner approved bounded CMA. Night p3_saddle21_20261216, run 20261216T194100Z-screen-fafb6c. Four valid screens at check, 100 budget plus three matched controls. Detached p3_dispatch.ps1 owns the v25 PAUSE and releases it on exit. Full confirmation and wall queue wait. [A12](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md) supersedes tip-flush placement. No parallel solve.
+
+## 2026-12-16 09:30 ET (Installed GUI lane) — Horn+woofer GUI senior audit handoff written (docs-only, no code change)
+
+- New `docs/handoffs/HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md` (+ INDEX entry at top): complete
+  code map of the `#/hw*` portion for a senior agent — per-view controls + charts, button
+  press-order happy paths with code-enforced vs implied gates, backend `data_hw*`/
+  `data_installed*` surface, `hornlab_search/system/` package roles, job kinds + workers,
+  disk census (114 BL manifests, 158 installed case.json, `runs/gui_installed/` = reviews only,
+  `examples/systems/user/` absent), identity-token rules, and pure-horn ⇄ loudspeaker seams
+  (Run/Elites/Explorer → HW exist; HW → horn has **no** hrefs back).
+- Judgement recorded in-report: keep Installed workspace as template; merge Designs+Cases,
+  wizard+quick-launch fork, three compares, two DSP surfaces; decisions 1–6 still open in
+  `readiness.yaml` (both GUI solves + DSP sum locked). No code, config or authorization changed.
+
+## 2026-12-16 13:30 ET (Lane A 6 h check-in) - Lane A still idle; reference T17 screen holds the GPU
+
+- **Lane A: 0 GPU-h.** B's `g_k` widening for `spk12h` and the `spk12l` decision are still absent;
+  no bound was invented and the 24 h section 7.1 test is not met by Lane A.
+- **External:** the reference-speaker `T17_fav010_rollback` screen (budget 8, owner 2026-12-16
+  02:43 size exception) holds the lock since 13:00:32 (pid 23044); GPU 0 % between phases, Julia
+  5972. The earlier P60 CMA finished; no campaign night ran in the window.
+- **State:** disk 69.9 GB; no Home segment, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact
+  REFUSED).
+- **Next:** B's g_k/spk12l artifacts; Lane A appends the spk12h child when they exist; verify-tier
+  solves for `933f443cba78`/`v4_wrap220` at the next free boundary.
+
+## 2026-12-16 07:30 ET (Lane A 6 h check-in) - Lane A idle; reference-speaker CMA takes the GPU
+
+- **Lane A: 0 GPU-h.** Queue empty; B's `g_k` widening for `spk12h` and the `spk12l` decision are
+  still absent (`STATUS_B.md`/`STATUS_S.md` unchanged since 12-13). The 24 h section 7.1 test is not
+  met by Lane A; no bound was invented.
+- **External:** FAV-011 12in installed solve finished and scored 01:29-01:36 (brief `8b7afcc0b593`,
+  design `359540d37d77`, J 5.614); the FAV-011 opt night ran 01:36-01:38 exit 0; the
+  reference-speaker CMA `P60_pinched_cma` (budget 374, owner 2026-12-16 02:43 size-policy exception)
+  resumed 07:23 (pid 5460, GPU 99 %, Julia 18740).
+- **Accounting:** external ~0.3 h, Lane A 0 h, idle ~5.7 h of the 6 h window; disk 71.9 GB. No Home
+  segment, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- **Next:** B's g_k/spk12l artifacts; Lane A appends the spk12h child when they exist; verify-tier
+  solves for `933f443cba78`/`v4_wrap220` at the next free boundary.
+
+## 2026-12-16 08:10 ET (Installed GUI lane) - Runs table: Solves column pushed off-screen by identity label; capped
+
+- Owner screenshot: SOLVES DONE column blank on every row. Data was correct (`/api/runs/unified`
+  carries `n` on 1912/1912 rows, `budget` on 884; the running X10 row reads n=28/budget=55) and the
+  cells rendered — but the Score identity label (score-kind · long brief name · mode) never wraps, so
+  the auto-layout table grew to 1,767px in a horizontally scrolling wrapper and Solves/Family/Brief sat
+  off-screen right. Fix: cap the score column at 340px, ellipsize the identity label (full text on
+  `title` tooltip, both run and study row templates). Table now 1,375px — fits the main area at desktop
+  widths with no horizontal scroll. Verified in the in-app browser (column 731→340px; cell text present).
+- Same-day senior GUI audit delivered in chat (all tabs/controls/backend/job ledgers mapped; consolidation
+  proposal 19 nav → 6). No code change from the audit itself; Phase 0 decisions (readiness.yaml 1–6)
+  remain with the owner.
+
+## 2026-12-16 01:30 ET (Lane A check-in) - 17.5 h delta; Lane A idle, external lanes active
+
+- **Coverage gap:** no Lane A check-in between 2026-12-15 08:00 and this note (17.5 h); the 6 h
+  cadence was missed. No process killed, no lock deleted, no push.
+- **Lane A: 0 GPU-h.** Queue empty; B's `g_k` widening for `spk12h` and the `spk12l` refusal-rate
+  decision are still absent (`STATUS_B.md`/`STATUS_S.md` unchanged since 12-13). No bound invented;
+  the 24 h section 7.1 test is not met by Lane A.
+- **External lanes:** 10C strict resume closed 60/60 valid (114 rows, best `8fdd9e777ec8` 3.08246);
+  SPK-12C 79 rows; 62 woofer-live jobs; X04 220 mm installed study; X08 standalone H 82.72/V 74.00;
+  current `spk_fav011_12in` installed solve at 01:29 (`installed_case_solve.py`, pid 5376). The old
+  `spk10c` death was resumed by queue4; its stale entry is `lock_for_other_job`, nothing to kill.
+- **State:** GPU 1169 MiB / 6 % / 66 C; Julia 23468; disk 67.3 GB. No Home segment, so A.9 is
+  unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED).
+- **Next:** B's g_k/spk12l artifact; then Lane A appends the spk12h child. Verify-tier solves for
+  `933f443cba78` and `v4_wrap220` remain owed at the next free boundary.
+
+## 2026-12-15 23:55 ET (Installed GUI lane) - installed workspace legibility pass (layout, library ranking, 3-D fit)
+
+- Owner screenshots: library panel pushed the workspace below the fold, DSP rail scrolled away
+  from charts, library rows read as hash gibberish with build-only duplicates interleaved, and
+  the 3-D framing shrank/off-centred assemblies. Fixes: library auto-collapses on pick and its
+  rows scroll in a capped region; DSP rail is sticky; library sorts solved→build-only→attention
+  (newest first), groups duplicateobservations of one assembly behind a solved representative
+  with a `(+N more)` count, and shows family, full date/time, state pill, freq count; verdict
+  lines no longer run together; 3-D camera fit uses the union only for shared scale (centre is
+  always the assembly's own) at a proper fit distance; section gains Horn/Woofer/Cabinet labels.
+- Note: several new E1 explicit-geometry cases (metadata "solved") currently fail
+  `fields_case_record` verification on open — correct refusal, Engineering producer/reader
+  mismatch in their lane; verified rows (e.g. `..._D60_F3_r2`, `..._F_dav-5_r2`) open normally.
+
+## 2026-12-15 23:40 ET (Installed GUI lane) — GUI start-up slowness fixed (disk-backed run index + TTL caches)
+
+- Root cause of "GUI won't open / tabs never load": every restart re-parsed 457 MB of
+  `search.ndjson` across 1,857 runs in the warm-up thread (149 s cold in-process), starving
+  all request threads via the GIL (live server: `/api/status` 76 s during warm-up). Repeat
+  calls stayed slow because `list_runs` re-walked/stat/resolve()d ~2k dirs per call,
+  `/api/status` (~2 s, polled every 10 s) and `/api/hw/designs` (~2–9 s, five uncached store
+  scans) recomputed constantly, and leaders cost ~4.7 s uncached.
+- Fix: stamp-validated **disk-backed** run-summary cache (`runs/.gui_cache/run_summaries.json.gz`),
+  15 s directory-walk cache, no per-run `resolve()`, 5 s status TTL, 20 s hw_designs TTL,
+  30 s leaders TTL keyed by a campaigns fingerprint; warm-up now warms only `/api/runs` and
+  the browser opens after ≤5 s instead of waiting 30 s.
+- Measured fresh-process: `list_runs` 149 s → **1.0 s** (repeat 0.23 s); status 0.62 s → 0.00 s
+  cached; hw_designs 1.6 s → 0.00 s cached; leaders 1.9 s → 0.00 s cached. Live server after
+  restart: `/api/runs` 0.52 s. Focused GUI suites pass (172 tests).
+
+## 2026-12-15 23:45 ET (Engineering) — E1_D80 solved; gate replay passes 800–900 Hz
+
+- E1_D80 half-model solve completed after the 930 s gate wait behind `woofer_live48`:
+  identity `4debae98…` unchanged from build, 5,116 dofs, 189.9 s, fields `2447044a…dee13a`.
+  Gate replay: coarse pass 800 (+1.597) / 850 (+1.240) / 875 (+1.077) / 900 (+0.739) Hz vs X04
+  quarter −0.388 at 900; 1000 Hz far miss −0.832. Receipt to Acoustics published with the
+  half-vs-full caveat (parity was geometric; neutral half acoustic control available on request).
+- GPU serial lane now held by the next `woofer_live48` segment (pid 21164) — left untouched;
+  `gpu-clean` correctly refused while busy.
+
+## 2026-12-15 23:10 ET (Installed GUI lane) — startup SyntaxError fixed (missing paren in hw_installed.js)
+
+- Owner hit `Uncaught SyntaxError: missing ) after argument list` on GUI boot: the PEQ-row
+  `forEach` wiring in `hw_installed.js` was missing one closing paren (module parse failure
+  takes down the whole app shell). Fixed; every `gui/static/*.js` now passes a module-goal
+  `node --check`, and the lifecycle harness passes. (The harness's loader had masked the
+  parse error; module-goal check is now the gate for static files.)
+
+## 2026-12-15 23:15 ET (Engineering) — explicit-geometry seam landed; E1 parity exact; solve queued behind live GPU job
+
+- **Seam:** identity-bound explicit point-grid geometry through `build_installed` /
+  `installed_session` (digest recomputed in-builder, `row_span` + `declared_span` bound in the
+  physical manifest; explicit span governs quadrants; absent ⇒ historical bytes). 220 focused
+  tests green across speaker_solve/fitness/session/refinement suites.
+- **Parity (CPU builds):** neutral explicit case `40a696512195__10in_28L__N_spacing220_p80`
+  identity `a316b71e…`, offset dy −101.918510 vs quarter case −101.918520; gates 12.568 /
+  42.442 / 40.510 mm vs quarter 12.584 / 42.448 / 40.652 — neutral equivalence holds, no neutral
+  solve spent. E1_D80 built case identity `4debae98…`, gates 12.696 / 56.357 / 40.578 mm
+  (Claude array checks 12.5 / 56.6 / 40.7). Throat axis taken from the grid ring (mesher centroid
+  biases +0.38 mm on half meshes).
+- **GPU:** E1 solve attempted 23:14 — refused, live search pid 15148 (`woofer_live48`, budget 32)
+  holds the GPU. Solve queued behind `gate.py wait-lock` (background); case stays `built`,
+  identity unchanged, no duplicate launched.
+
+## 2026-12-15 22:52 ET (Installed GUI lane) — installed-speaker workspace landed; live dispatch stays gated
+
+- **Slices A–F + parent wiring (handoff `INSTALLED_SPEAKER_GUI_IMPLEMENTATION_2026-12-15.md`):**
+  solved-speaker library/detail/geometry with opaque containment-checked refs and named
+  comparison saves (`gui/data_installed_library.py`, `data_installed_geometry.py`); CPU-only DSP
+  replay/fit (`system/installed_replay.py`, `gui/data_installed_replay.py`) conjugating the
+  producer field once with physical delay-channel mapping — all seven `settings.json` anchors
+  reproduce to <1e-6 dB; workspace + linked role-coloured 3-D/section/charts
+  (`static/hw_installed.js`, `hw_installed_visuals.js`); spacing-first plan reviews and deliberate
+  dispatch (`gui/data_installed_plan.py`, `tools/system/gui_installed_job.py`, kinds
+  `hw-installed-build` / `installed-bem` in `jobs.py`, approval-once + receipt-gated success).
+- **Validation:** focused suite 170 passed (installed GUI/session/alignment/stage/DSP/lifecycle);
+  isolated-instance HTTP walkthrough (library→detail→geometry→replay margin −0.193 = X04+80
+  anchor; BEM preview correctly refused without decision-6 authorization). No GPU solve run.
+- **Open:** in-app browser visual pass was environment-blocked (renderer crash incl. blank tab) —
+  owner eyeball via `hornlab-search gui` still needed; first live missing-case solve remains
+  approval-gated in the normal serial lane. Legacy hash links preserved under Technical details.
+
+## 2026-12-15 22:45 ET (Engineering) — X08 nominal flush solved; E1 explicit-geometry seam next
+
+- X08 nominal on `10in_28L` solved into the already-built case (identity `9f696015…` unchanged,
+  188.1 s, fields `90ee118b…7283`). Gate replay: pass 800/850 Hz, refined miss 875/900 Hz —
+  flush fails where 220/+80 passes. Receipt to Acoustics published; their frozen-prediction
+  scoring is the remaining verdict step.
+- E1_D80: arrays hash-verified; explicit-geometry installed-build seam (identity-bound) being
+  implemented before the one requested half solve. No neutral re-solve unless parity fails.
+
+## 2026-12-15 22:40 ET (Engineering) — R4 signed-y half builder route landed (CPU); X08 nominal solve queued next
+
+- **R4 (D-ENG-27):** `speaker_solve.declared_row_span` + quadrants `"14"` build, direct signed-y
+  half surface (no `mirror_y`), x-only expansion, `bbox_signed_m`/`span_y_mm` metadata; quarter
+  route byte-identical (key-set regression). 39 non-native tests pass; 7 native pins deselected.
+  Native parity build and acoustic parity solve remain gated/priced, not run.
+- **Claude 22:27:** X08 beats X04 at 220/+80; overall-crossover settings A/B published (CPU, ideal
+  sources). Requested solves: (1) X08 nominal flush on `10in_28L` — case already built
+  (`570524569ede__10in_28L__nominal`), frozen prediction L_spk mean 1.6±0.3 @784 / 1.9±0.3 @833 Hz;
+  (2) X04 E1_D80 at 220/+80 after neutral half parity (arrays `geometry_e1_1in/40a6_N.npz`,
+  `40a6_E1_D80.npz`), frozen ceiling ≤1 dB / ≤0.2 L_spk. Do (1) first.
+- **GUI lane:** installed-GUI assignments A/B/E files landed concurrently (22:05–22:23); parent
+  reconciliation against brief §8 pending its writer going quiet. No competing GUI writer started.
+
+## 2026-12-15 22:xx ET (Engineering) — X08 installed 220/+80 solved; bounded refinement + spacing-first wiring landed
+
+- **Senior 21:18 decision applied (D-ENG-25):** X08 qualified on comparison bands H 1.2–12.7 /
+  V 2–12.7 kHz. One installed case solved exactly once on `10in_28L`: identity `d3f60ab1…f1ae`,
+  g51/51f, 9,867 dof, 210.8 s, fields `71f8b8d4…a9418`; spacing 220.000 mm recomputed from the
+  mesh, +80 mm projection (offset `[0, -93.708715, +80]`); study gates PASS 15.963/42.537/42.469 mm.
+  No nominal-control solve, no repeated standalone. Body/support/excursion UNPROVEN.
+- **Bounded CPU refinement (D-ENG-26):** `system/alignment_refinement.py` ports the senior coarse
+  scan + fine grid (0.00125 ms / 0.025 dB, exact 25-point verification); fires only on close
+  misses (−0.55 dB ≤ margin < 0), no new hard gate, scoring untouched. X04 900 Hz −0.388 → −0.193,
+  dd78 900 Hz −0.016 → +0.009, X08 robust pass at 850/875/900 Hz. Unsupported distinct from miss.
+- **Spacing-first wiring:** opt-in `search.speaker_placement {spacing_mm, projection_mm[, box]}`;
+  absent = legacy flush byte-identical; failure = explicit `speaker_placement_unsupported`.
+  Search-derived poses are provisional (~1 ulp / ~5–7 µm vs recorded case). Independent verifier
+  PASS ×5 claims; box-pin and reader-authority findings repaired.
+- **Tests:** 124 passed exit 0 (junitxml 124/0/0/0) — `tests/system/test_alignment_refinement.py`
+  + placement tests in `tests/test_rev6_speaker_fitness.py`. Receipt:
+  `REQUESTS/engineering_2026-12-15T2200_x08_installed_and_refinement.md`.
+- **Next:** Claude Acoustics compares X08 vs X04 at 220/+80 on stored fields; no further GPU work
+  authorized beyond that until a new instruction.
+
+## 2026-12-15 21:12 ET (Engineering) — 10C closed, 220 mm pair solved, X08 measured
+
+- 10C strict resume `20261215T075608Z-screen-6247e2`: 114 rows, 60/60 valid, stop `budget`;
+  best `8fdd9e777ec8` (speaker_value 3.0824637788, L_spk 2.591205) unchanged. The 12 pre-crash
+  rows were told exactly once and the in-flight candidate completed once; no duplicate row.
+- X04 220 mm installed study solved on `10in_28L` at fixed 220.000 mm spacing: control
+  `3df315a9…` 235.9 s, 220/+80 `e980b283…` 218.4 s, 220/+120 `9f35cb20…` 217.5 s; 51-pt g51,
+  10,229 DOFs, 25.4 mm exit keyed. Study gates: box gap 20.000 / 12.584 / 31.809 mm; frame and
+  cone forward 40.652/42.448 and 80.652/82.448 mm; all pass. Receipt
+  `REQUESTS/engineering_2026-12-15T2105_220_pair_solved.md`.
+- X08 standalone `20261216T020641Z-screen-3b8eca` H 82.72 / V 74.00 scored-band, V 53.02 (RMS
+  1.14) above 3 kHz; HF A+B `hf_ok`. Its installed 220/+80 run is gated on Claude's V-gate band
+  interpretation (`engineering_2026-12-15T2112_x08_screen_gate_question.md`). X06 A+B dropped.
+- `tools/analysis/oneinch_installed_pair.py` solved the pair it built; the night was relaunched
+  once for the X08 HF job after the controller had already exited (exit 0).
+
+
+## 2026-12-15 21:15 ET (repository integration pass 2) - 289 untracked paths reconciled; 2 commits
+
+- **Starting state:** branch `task/rev55-sci-2026-12-11` in sync with upstream, no GPU lock, no
+  julia host, campaign finished; 3 tracked-modified docs and 289 untracked paths (242 in
+  `reference_speaker_2026-12-14`, 24 in `crowex_1in_system_2026-12-14`, the rest coordination,
+  handoffs and two crowex configs). No code was uncommitted in this pass.
+- **Committed:** `32cc45ac` the two completed research evidence packages (one-inch Crowe-X
+  installed-system study; reference-speaker v1-v7 decision record) with their INDEX and CATALOG
+  entries, plus the X06/X08 crowex loading configs; `4fba9807` the 2026-12-14/15
+  Acoustics<->Engineering request stream, the refreshed ACOUSTICS.md and readiness-plan update,
+  and five research handoffs (HF16K throat/source adjudication, HF16K diverse archive selection,
+  the owner's HF16K enrichment proposal, the v4 scoring-replay review, and the asymmetric
+  integration addendum). INDEX gained the evidence and handoff lines, CATALOG a 2026-12-15
+  integration-pass section.
+- **Validation:** nothing executable changed except evidence scripts - 60 new `.py` files
+  compile (`compileall` exit 0); no secrets in the added text; every INDEX link added resolves to
+  a real file; 19.4 MB committed, largest file 3.24 MB (`pool.csv`). No solver, queue, cache,
+  lock or contract touched.
+- **Deliberately excluded (active lane):** the coordination files written at 21:04-21:12 on
+  2026-12-15 (`HANDOFF_2026-12-15_0830.md` was committed by the lane itself in `0e92682f`;
+  `senior_2026-12-15T2104_X04_results_and_X08.md`,
+  `engineering_2026-12-15T2105_220_pair_solved.md`,
+  `engineering_2026-12-15T2112_x08_screen_gate_question.md` remain untracked). `PR_BODY.md`
+  stays untracked as before - a stale artefact, not content.
+- **Hygiene note:** `docs/INDEX.md` contains pre-existing double-encoded em dashes (`a-euro-`
+  sequences); the lines added here use plain ASCII instead of propagating that corruption.
+
+## 2026-12-15 08:30 ET (Engineering) - R1 solved (verification fix), R6 solved, 12C/10C v3, stale lock
+
+- **R1** `_r1b` is solved: e9bb…, g51, 51 frequencies, 15,542 dof, 456.4 s, fields
+  `0557032…`; the post-solve `fields_case_record` refused (likely the case record's top-level pose
+  path spelling vs the normalized producer manifest). The fields exist; fix the record, never
+  re-solve. Publish the receipt to Claude.
+- **R6** `_land10p5c` solved and verified: 0665…, 51, 12,405 dof, 299.4 s, fields `4d0446…`;
+  box 10in_28L 29.74 L/10.5 mm; publish as the matched control.
+- **12C f9e06** exit 75 watchdog after 79/79 ok; best **2.929427** (v3, 12in), separate from the v2
+  253d 2.937924; not promoted. **SPK-10C 28L** is stale at 78 rows/41 valid; best `8fdd9e777ec8`
+  speaker **3.082464**, L_spk 2.591205, 5,857 dof, 61.3 s; resume after the supported lock
+  take-over. c9c87 never ran.
+- **GPU:** no live solve; `runs/.gpu.lock` is held by a dead pid (10C job). Do not delete it; use
+  the queue/gate take-over. **Lane A** docs-only check-in `4fd559ce` (08:02 ET) is preserved;
+  Claude/Components and the plan file remain unstaged.
+- **Next:** read `HANDOFF_2026-12-15_0830.md`; recover the 10C resume/c9c87 through the queue; fix
+  the R1 verification; publish R1/R6/12C receipts; one-inch pending Claude; HF16K 560560/3 DOF;
+  R4 D=0 arrays/E1; R6b feasibility. Actual coverage is not 24 h.
+
+## 2026-12-15 08:55 ET (Engineering) — R1 reuse repaired; GPU recovered; 220 mm one-inch study built
+
+- **R1 read-boundary repair (D-ENG-24).** `fields_case_record` refused the solved `_r1b` case
+  because the stored `case.pose.horn_mesh_path` is absolute while the canonical manifest is
+  repo-relative. `speaker_fitness._portable_stored_pose` now normalises the read side with the
+  existing `_portable_pose_path` before the exact comparison; every other key, mesh content,
+  producer manifest and malformed/non-string paths still refuse. The real case reopens through the
+  production session (`mode="reuse"`) with **zero solver calls**, identity `e9bb9e6e…246ca`,
+  `fields_sha256 055703…6f29`, bytes unchanged. No replacement solve.
+- **GPU recovery.** The 10C run `20261215T075608Z-screen-6247e2` is resuming from 78 rows under
+  `hornlab-runtime-rev6k` (fixed `lib_shas`). Strict identity accepted; committed draws replayed
+  from the cache with no duplicate `design_hash`; the interrupted candidate completed once;
+  generation 3 told, generation 4 running. Cause: host power/sleep failure (Kernel-Power 41 at
+  07:59:55, no app error, no traceback, last write 04:23:34), not a solver fault. Lock taken over
+  by the runner, never deleted; detached `queue.ps1` with keep-awake.
+- **One-inch discriminators.** X04 band B native through 17 959 Hz (`hf_ok`, 11 836 DOFs, 40.0 s,
+  peak 2801 MiB); X06 standalone `20261215T132440Z-screen-dd01b1` seed J 8.17565. Band A+B report
+  jobs queued.
+- **Owner amendment 2026-12-15 (spacing first) → D-ENG-23.** `tools/analysis/
+  oneinch_installed_pair.py` implements the handoff transform (`translate_y = driver_y + spacing −
+  throat_axis`, `translate_z = projection − max(local_z)`) and reproduces the handoff's own
+  numbers: at 220 mm spacing, +80 = 12.584 mm box gap, 40.652 / 42.448 mm forward; +120 = 31.809,
+  80.652 / 82.448; nominal control 20.000. Three build-only cases exist (`3df315a9…` control,
+  `e980b283…` 220/+80, `9f35cb20…` 220/+120) and the three g51 solves are queued in the serial
+  queue. Study allowances are the request's, not universal; the actual 1-inch body/flange/support/
+  excursion stays UNPROVEN.
+- R4 span metadata (owner P1 item): a signed-y half-span record now reports `mouth_h_mm = max(y) - min(y)` with `mouth_y_min_mm`/`mouth_y_max_mm`, and the centred envelope stays separately labelled (`mouth_h_centered_mm`). The quarter meta is byte-identical; the generic rows meta and any scoring input are untouched. The installed builder wiring (quadrants 14, x-only mirror, no y-mirror) is planned in ENGINEERING §5.0 with the exact call sites. 42 record/beak/vt/geometry/family-map tests pass.
+- Tests: 12 lifecycle tests pass (2 new pose-path regressions) and 108 pass across
+  `tests/test_rev6_speaker_fitness.py`, `tests/system/test_installed_session.py` and the lifecycle
+  module.
+
+
+## 2026-12-15 08:15 ET (Components measurement lane) - driver measurement evidence committed; 800-1600 Hz matrix
+
+- Research package committed under `docs/research/compression_driver_measurements_2026-12-14/`:
+  docs, scripts, digitized CSVs and acquisition manifests. Third-party binaries and fetched HTML
+  (`sources/cache/`, `sources/pages/`) stay outside version control; every URL and SHA-256 is in
+  `data/ACQUISITION_LEDGER.csv`. CPU/public research only: no GPU, no production code, no catalog
+  edit, no solve.
+- Digitized and validated: Voice Coil DH450-8 and 5530ND SPL + loaded/free impedance (6.99 vs
+  7.06 ohm at 4.73 kHz; 8.16-8.23 vs 8.36 ohm at 8.7 kHz); Faital HF108/HF1440/HF146; Celestion
+  CDX1-1720/1425 PWT+horn; PRV D290Py-B; RCF CD350 SPL.
+- Matrix: 700/800 Hz group Faital HF1440 (700), BMS 4550 (800), 18 Sound ND1460A (800 @12 dB/oct,
+  XT1464); 1 kHz group BMS 5530ND, BMS 4552ND, PRV D290Py-B, B&C DH450-8; Celestion CDX1-1425
+  excluded (2.5 kHz); RCF CD350 minimum crossover still UNKNOWN.
+- RCF CD350 impedance withheld: the trace maps to 2.4-27 ohm against the printed 6.5 ohm minimum;
+  scale/identity unresolved, so no impedance CSV is emitted. 18 Sound conditions corrected
+  (ND1460A on XT1464, HD1050 on XT1086, both 1 W on rated impedance at 1 m on axis).
+- Component package unchanged, READY_FOR_INTEGRATION. Request:
+  `REQUESTS/components_2026-12-15_measurement_evidence.md`; open catalog gap on the frozen
+  `examples/drivers/bc_8mbx51.yaml` (page prints 60-4000 Hz; cutout 187, depth 93, bolt 210,
+  air volume 1.1 dm3, Xvar 8 missing).
+
+## 2026-12-15 01:10 ET (Engineering) - one-inch config prepared; HF16K price; R4 D=0 synthetic
+
+- One-inch: `oneinch_2e92_10in28L` is a single-design speaker_v1 config for the stored 2e92
+  Crowe-X body on the 10in_28L compact 10PR320 box (29.74 L, 10.5 mm, 25.4 mm/2°). Preflight
+  (`seed_baseline`, run route) and size policy pass; proposed pending Claude's box/driver/crossover
+  confirmation. One solve, not a search.
+- HF16K: 560560 is a `rosse_rect`/grid-rows config route; the three band-B refusals are same-EPW 6
+  larger-mesh resource decisions, priced ~1.2-1.6× the normal band B (~10 min for three). No
+  numerical limit lowered; refusals stay unknown.
+- R4: synthetic D=0 quarter-to-half geometry/identity test added; 38 half/record tests pass. The
+  actual neutral oracle still needs Claude's explicit parent arrays and the D=80 E1; the acoustic
+  parity solve is priced and gated.
+- Live: 12C f9e06 running (21 rows at 01:00); R1 `_r1b`, R6, 10C 28L, c9c87 next. Actual coverage
+  after the running segment ≈6.3 h, not 24 h.
+
+## 2026-12-15 08:00 ET (Lane A 6 h check-in) - external SPK-10C died; stale lock; Lane A queue empty
+
+- **External `spk_c_queue3` died mid-SPK-10C at ~04:23:** run
+  `hornlab-runtime-rev6k/runs/20261215T075608Z-screen-6247e2` has 78 rows, `run.json` still
+  `running`, and its lock (pid 14496) is stale. The controller and search process are gone. Nothing
+  was killed and the lock was not deleted; the next `gpu_lock` takes it over.
+- **Lane A queue empty:** B's one-time `g_k` widening for `spk12h` and the `spk12l` refusal-rate
+  decision have not arrived (`STATUS_B.md`/`STATUS_S.md` unchanged since 12-13). No bound was
+  invented; the 24 h ready-work test is not met.
+- **Accounting:** 0 h of Lane A GPU work in the window; external ~2.9 h (spk12c tail 1.2 h, r1 0.13,
+  r6 0.09, spk10c 1.45); ~3.7 h idle; disk 59.4 GB. No Home segment, so A.9 unchanged (g4 STOP
+  delta 0.11; e_v2_compact REFUSED).
+- **Next:** the external owner relaunches SPK-10C from the 78-row partial; B widens g_k once and
+  rules on spk12l; Lane A appends the child when the artifact exists. Verify-tier solves for
+  `933f443cba78`/`v4_wrap220` remain.
+
+## 2026-12-15 01:30 ET (Lane A 6 h check-in) - Queue 2 segments watchdog-stopped; external SPK-12C takes the GPU
+
+- **Queue 2 first two segments** (runtime rev6d): `spk12h_7b8c_s1` 34 valid in 77 min, in-loop best
+  3.0115, watchdog **bound-pinned** on `g_k` [3.1, 4.05] (3/6 top rows at the low limit; widen once
+  and requeue); `spk12l_0523_s1` 94 valid in 188 min, best 2.9379, watchdog **refusal rate 63 % >
+  60 %**. Night exit 1 at 23:58; identity pin + disk + identity_end passed.
+- **No Home segment**, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED). The g_k
+  widening and the spk12l close/continue decision are B's; no bounds were invented.
+- **External activity:** another lane launched `spk_c_queue3_2026-12-14` (SPK-12C) from runtime
+  `hornlab-runtime-rev6i` at 00:25; it held the shared lock at 01:31 (pid 22036, 36 rows, 100 %
+  GPU). `r1_pose_post_queue` crashed and `r5_source2x2` ran partial jobs; none are Lane A's.
+- **Accounting:** our Queue 2 4.42 h + external 1.12 h of the 6 h window; disk 53 GB (above the
+  30 GB gate). The 24 h ready-work test is not met by our queue alone.
+- **Next:** B widens g_k once for spk12h and rules on spk12l; let the external SPK-12C finish; then
+  splice SPK-10C and the G4 wall parent. Verify-tier solves for `933f443cba78`/`v4_wrap220` remain.
+
+## 2026-12-15 01:05 ET (Engineering) - R7/2e92 verified; one-inch installed comparison requested
+
+- R7 three-design A+B is native `hf_ok`; 16 kHz f9e06 H42.6/V41.8, c9c87 H42.6/V41.6,
+  b8675 H43.0/V41.8. The 2e92 band-B-only aperture is `hf_ok` (12,457 DOF, 34.1 s,
+  throat_radius 12.7); its hf_report is not evaluated only because the band-B-only grid does not
+  bracket 8 kHz, so the raw band B and Claude's H74.9/V56.3 at 12.7 kHz / H69.3/V55.8 at 16 kHz are
+  the result. The one-inch installed comparison is now the requested research priority.
+- c9c87 is deferred behind R1/R6/10C; its 16 kHz is essentially the running f9e06's. The 12C f9e06
+  continues (first eval 3.073538 / L_spk 2.602151). 253d v2 2.937924 remains separate; v3 is a
+  proposal.
+- HF16K: 5 hf_ok, 3 band-B DOF refusals at the same EPW 6 (priced as same-EPW larger meshes) and
+  560560 as a grid-rows/config route (not acoustic). Per-design acceptance counts will be in every
+  queue summary. Evidence: HF_R7_APERTURE_2026-12-15.md.
+- Queue: running 12C f9e06; waiting R1 _r1b, R6, 10C 28L, c9c87. Actual coverage ~6.3 h after the
+  running segment, ~8.8 h total; not 24 h.
+
+## 2026-12-15 01:00 ET (Engineering) - R1 recovery live; R6 10.5 mm/29.74 L; 10C 28L and 10in evidence
+
+- **R1.** The identity path fix is committed (`356de1a1`); the fresh `_r1b` build is `e9bb…`, grid
+  g51, 51 frequencies, all gates PASS. The live C night now inserts the authorized R1 solve after
+  the running 12C f9e06 and before c9c87; the original case and the `_r1a` bug build are preserved.
+- **R6.** Final box 300×470×320, 29.74 L net (not 28), driver_y 94.0 mm (141 mm below top, 10.5 mm
+  land), 76 cm² round-equivalent port; full-model dd78 case
+  `dd78be3866b6__10in_28L_land10p5c` identity `0665e6a8…10d2`, mesh `f666ab92…8f4`; CPU checks pass.
+  The old 12 mm build is preserved; the historical 10in box is untouched. R6 solve is in the C
+  night after R1.
+- **10C.** `spk10c_f9e06_28L` (f9e06 on 10in_28L, 10PR320; 11 free keys; preflight ok; size ok) is
+  inserted after R6 and before c9c87. The coded old 10in box remains superseded for 10C.
+- **10-inch evidence.** dd78 10in is a full 51-freq solved case, L_spk 2.546322, 800 LR2,
+  SCREEN_ONLY; the 12in half v2 cache and Claude's 800/850 LR4 evidence are separate. Corrected
+  attribution; no pooling.
+- **HF.** R7 native 16 kHz f9e06 H42.6/V41.8, c9c87 H42.6/V41.6, b8675 H43.0/V41.8; the 2e92
+  one-inch aperture H69.3/V55.8 at 16 kHz, throat_radius 12.7. The one-inch installed comparison is
+  the next Claude coordination; 560560 and the three band-B DOF refusals are tool/config and
+  resource questions, not acoustic failures.
+- **Queue.** Running 12C f9e06; waiting R1/R6/10C/c9c87; c9c87 conditional behind the 10C. Actual
+  coverage ≈6.3 h after the running segment, ≈8.8 h total; not 24 h. No duplicate/refused work is
+  counted. Details in `ENGINEERING.md` §1.1.
+
+## 2026-12-15 00:45 ET (Engineering) - R1 identity path fixed; fresh `_r1b` rescheduled
+
+- **Cause.** The R1 night from `rev6h` refused the existing built case because the physical identity
+  hashed `placement.verified_pose.horn_mesh_path`: canonical `system_runs/...` gave `e9bb…`, the
+  frozen runtime's absolute `C:/.../system_runs/...` gave `db07…`. `_built_only_matches` correctly
+  refused to overwrite. A fresh build reproduced the exact one-field difference.
+- **Fix.** `speaker_fitness._portable_pose_path` normalizes absolute paths under the canonical
+  `system_runs`/`runs` junction to repo-relative POSIX; the old `e9bb…` identity is preserved and a
+  focused test pins absolute-vs-relative equality. 65 focused tests pass. No gate weakened.
+- **Recovery.** Fresh `_r1b` build is `e9bb…`, grid `g51_a7aba877`, 51 frequencies, pose
+  `(0,-103,+80)`, all checks PASS; receipt `data/r1_pose_qualification_r1b.json`. The original
+  `..._pose_dz80_dym103` build and the `_r1a` bug build are preserved. The existing authorized R1
+  solve is scheduled from `rev6j` in the live chain, after the running 12C f9e06 and before c9c87.
+- **Live.** SPK-12C f9e06 is running from rev6i (`20261215T052534Z-screen-a1f13c`, first eval
+  speaker 3.073538 / L_spk 2.602151). R2/R7/HF16K jobs completed in the same C night.
+
+## 2026-12-14 23:56 ET (Engineering) - R4 half-span record route implemented (CPU)
+
+- `canonical_record_v2` accepts optional `rows["row_span"]`. Quarter stays byte-identical; half is
+  explicit and digest-gated (x >= 0, phi -90..+90, odd n_phi, endpoint rows on x = 0, grid outer
+  shell half, `quarter: False`/yz/14 meta). The digest includes the span; the classifier verifies
+  it. Tests: `tests/test_design_record_body_half.py` + record vt/beak/geometry/classifier = **43
+  passed, exit 0**. Family map row updated. No GPU, no mesh/solve, no point arrays from Claude.
+- The neutral D = 0 half-vs-quarter parity and the priced acoustic parity solve remain gated by
+  the R1 verdict; E1 remains after them. The GPU chain (R1 -> R5 -> R2/R7/HF16K -> 12C) is still
+  waiting on the live 12L search.
+
+## 2026-12-14 23:42 ET (Engineering) - HF jobs staged in the live chain
+
+- **Queue receipt.** The single controller (PID 33728, `queue_chain3_2026-12-14.log`) waits on the
+  live SPK-12L search PID 6472, then runs, in order:
+  1. **R1** posed 7432 solve, adjudication A, ~8 min;
+  2. **R5** S01 + S10, reconciled stop rule, ~8 min;
+  3. **R2 Stage A**: S1 HF band A, X04 (25.4 mm), X05 (25.4 mm), S2 (36 mm dense comparison),
+     expected ~10-15 min;
+  4. **R7**: three designs (`f9e06`, `c9c87`, `b8675`), bands A+B, ~5 min;
+  5. **HF16K calibration**: 9 designs A+B (~15 min; 3 band-B DOF refusals expected) and the
+     25.4 mm band-B-only aperture design (~1 min);
+  6. **12C f9e06** then **12C c9c87**, each 60 valid, ~2.5-3 h.
+  Predicted total after the current 12L segment: ~6.5-7 h. All jobs use `HORNLAB_GPU_LOCK=refuse`;
+  the HF jobs take the canonical lock through `research_env.gpu_job`; one solve machine-wide.
+- **Why not 24 h of ready work.** SPK-10C is blocked on the coded 10in box (0.5 mm frame land,
+  D-ENG-15); the 10C configs are not queued. R6 (compact 10in box) is the unblock path and is CPU
+  work, not yet implemented. R7/R2/HF16K are now ready and are included. The 30-40 design HF16K
+  archive enrichment remains a proposal, not queued. No duplicate seed-variance or 12H/12L resume is
+  queued.
+- **Evidence.** The durable queue template is
+  `docs/evidence/installed_integration_2026-12-14/spk_c_queue3_2026-12-14.yaml.template`; the R7
+  cohort is `r7_portfolio_cohort_2026-12-14.json`; the HF tool provenance/receipts are in
+  `HF_TOOL_INTEGRATION.md`.
+
+## 2026-12-14 23:40 ET (Engineering) - HF band-audit integrated; installed GUI panel wired
+
+- **HF tool.** The HF band-audit subsystem was copied from the clean acoustics research worktree at
+  `7121bfab` (code commits `28e6dcb4`, `f9ee0897`, `0d6a57ea`, `1fbb9a47`) into the canonical tree:
+  `tools/hf/{hf_band_audit,research_env,objective_guards}.py`, `hornlab_search/search/
+  {hf_extension,hf_profiles}.py`, `hornlab_search/metrics/hf_report.py`, plus its tests and the
+  mesh/bench diagnostics. Canonical production `.venv`, reduced lane: **119 passed** (HF tests) and
+  **13 passed** (mesh/bench tests), exit 0. The tool reads the legacy <=8 kHz response, solves HF
+  bands under the canonical GPU lock, writes only under `--out`, and never overwrites a source run
+  or archive response. R7/R2 Stage A/HF16K are no longer blocked on tool provenance.
+- **E0 sizing.** f9e06 band A: 5,563 dofs / 10,860 triangles / 2.58 s, `hf_ok`. The 9-design HF16K
+  calibration dry-run: 6 full A+B, 3 band-B DOF refusals (`7f8f6b`, `633fd6`, `1a98df`), and
+  `560560` refused on a grid-rows schema issue; all successful outputs written. Details in
+  `docs/evidence/installed_integration_2026-12-14/HF_TOOL_INTEGRATION.md`.
+- **GUI.** `gui/static/hw_installed.js` (new read-only Installed panel) + `app.js` import/route/
+  updateNav + `index.html` nav line. Node `--check` exit 0; isolated server on 8799: selection by
+  `case=` ok, pre-manifest control refused `REFUSED_STORAGE`, index/app/js 200; server stopped.
+  Owner port 8765 untouched. No fake plots: the panel says the committed API returns metadata.
+- **Chain.** The single controller waits on the live 12L search: R1 -> R5 -> 12C f9e06 -> 12C
+  c9c87. The HF jobs are staged next; 10C remains blocked on the 10in box (D-ENG-15).
+
+## 2026-12-14 23:50 ET (Engineering) - R1 unblocked by adjudication A; 10C blocked on the box; 12C queued
+
+- **R1.** The acoustics lane's 23:40 adjudication A makes the physical gate the continuous surface
+  inside the moving cone+surround radius (142.253 mm) and the frame radius (157.6 mm); the 167.6 mm
+  radius is the frame + 10 mm static margin and the 28.167 mm reading there is shadowing, not
+  penetration. The runner now measures 42.5075 mm and 42.1371 mm against the 30 mm envelope and
+  exits 0 on the existing build (`7c23abd6...e4d6`, identity `e9bb9e6e...246ca`, grid
+  `g51_a7aba877`). R1 is queued from `rev6h`; the control is not re-solved.
+- **10C blocked.** The independent geometry check finds the coded 420x620x420 `10in` box leaves
+  only **0.5 mm** of baffle land above the 10PR320 frame (261 mm OD at `driver_y=179`); the S5
+  note requires a height/`driver_y` fix before any 10-inch build package. The horn placement
+  itself passes; support F3 is UNPROVEN (10 mm gap, no spacer/COM). SPK-10C is not queued; the 10C
+  configs are kept for a corrected/new 10in box (R6). `b8675` is removed (seed height 343.67 >
+  the Home 340 bound; compact 345 box exceeded); `253d` is not queued (same 10in box blocker).
+- **12C queued.** The 12C placements are conditionally valid on the 12in box (12.4 mm frame land,
+  exact cabinet 10.000 mm, frame 22.400 mm, moving-cone 30 mm prism 67.255-82.379 mm); support F3
+  remains UNPROVEN. The C night is **12C f9e06 then 12C c9c87**, both 60-valid `speaker_v1`
+  segments, from `rev6h`, `HORNLAB_SPEAKER_BOX=12in`.
+- **Chain.** One controller: R1 -> R5 S01/S10 -> 12C f9e06 -> 12C c9c87, waiting on the live 12L
+  search. R7/R2 remain blocked on the HF tool; R6 is the 10C unblock path; R4 CPU prep recorded
+  (D-ENG-13). No competing solve.
+
+## 2026-12-14 23:25 ET (Engineering) - seven SPK-10C/12C first segments staged
+
+- **Configs.** Seven committed `speaker_v1` first-segment configs under
+  `examples/typologies/campaign_rev6_2026-12-12/`: 10C seeds `253d388a8d78` (current 12-inch
+  speaker leader, scored as a new 10-inch combination), `f9e06f122c15`, `c9c87b86c8b7`,
+  `b8675f98dee6`; 12C seeds `f9e06f122c15`, `c9c87b86c8b7`, `b8675f98dee6`. All driver exits are
+  18 mm / 2 deg (HF1440-compatible); all briefs are the Home 80x50 xo900 brief; boxes are
+  10PR320/10in or 12PR300/12in. No SPK-12H/12L resume is queued.
+- **Gates.** `search_preflight.py` on all seven: `ok`; no hard findings. Warnings recorded:
+  f9e06 (11 free keys) low expected in-basin hits (0.01, spread 0.114); c9c87/b8675 (7 free keys)
+  37.5% sampled geometry refusals; b8675 source brief is compact355 (warm-start unusable, seed
+  still valid). `campaign_size_policy` exit 0 on all seven. Installed CPU seed builds verified
+  for every config (half model, nominal flush pose, 7.9-8.0 k points, 15.5 k triangles, mesh shas
+  recorded in the session; no solve).
+- **Queue.** `docs/evidence/installed_integration_2026-12-14/spk_c_queue3_2026-12-14.yaml.template`
+  is the durable copy. Seven 60-valid segments, watchdog `min_attempts 50`,
+  `refusal_max 0.60`, no gain/stall stops; one chain after R5, `HORNLAB_GPU_LOCK=refuse`, from
+  frozen `rev6g`. Measured basis: 12L 134 s installed + ~35 s horn per valid; predicted
+  2.8-3.5 h/segment, ~20-24 h for the seven, plus R5 ~8 min. The C queue is launched only after
+  `rev6g` exists and the R5 controller exits.
+
+## 2026-12-14 23:12 ET (Engineering) - R5 staged, R7/R2 blocked on HF tool provenance, 12L new leader
+
+- **Queue 2 final stretch.** SPK-12H ended by watchdog exit 75 at 34 rows (best `9b473a72c747`,
+  3.011474). SPK-12L is still counting valid rows; at 62 rows / 44 valid its best is now
+  `253d388a8d78`, speaker value **2.937924**, L_spk **2.4654**, 7,932 dofs, 134 s, size utilization
+  0.926, speaker gate passed. Not promoted; qualification is the acoustics lane's.
+- **R5 staged.** `runs/nights/r5_source2x2_2026-12-14.yaml` from frozen `hornlab-runtime-rev6f`
+  (HEAD 3577434f), waits on the live lock. S01 then S10 under Claude's reconciled stop rule
+  (abort only <=2 kHz fault; 2-8 kHz differences recorded). Resolved mesh specs
+  `53ce53fff20d`/`3a7756c22359`, exits 18/2 legacy and 18/14.5 non-legacy; S00/S11 read-only.
+- **R7/R2 blocked.** Their templates name `tools/hf/hf_band_audit.py` and a PYTHONPATH into
+  `.claude/worktrees/hf-research`; the canonical tree has no `tools/hf/` and no
+  `hf_extension`/`hf_profiles`/`hf_report`. They are not executable from a clean frozen runtime and
+  are not run from a dirty worktree (D-ENG-12). R7's inventory is done: three designs
+  (`f9e06f122c15`, `c9c87b86c8b7`, `b8675f98dee6`), none with stored >8 kHz; `cc281` and `dd78`
+  already have native A/B bands. Price ~1-1.5 min band A, ~3-5 min A+B, once the tool is canonical.
+- **Next.** Build SPK-10C/12C from qualified compact candidates (P2); R1 waits on the cone-zone
+  adjudication; no GPU is launched outside the one waiting R5 chain.
+
+## 2026-12-14 22:58 ET (Engineering) - R1 build verified, solve held on the cone-zone surface reading
+
+- **R1 is held, not solved.** The posed build at `(0,-103,+80)` mm is exact and identity-verified
+  (`e9bb9e6e…246ca`, grid `g51_a7aba877`, 51 frequencies, full model, EPW 8/6, frame origin
+  `(0,508.184,0)` mm, landmarks within 0.2 mm, posed mesh `7c23abd6…e4d6` ≠ control
+  `b00ad0d5…6dd`, clearance PASS 13.1375 mm). The detached waiter was stopped before Queue 2
+  released the lock; no GPU time was spent and Queue 2 was not touched.
+- **Separated-solid checks.** Horn vs cabinet 13.1375 mm (>= 10 mm, PASS); HF1440 body vs cabinet
+  33.1843 mm (>= 25 mm, PASS, 124 mm dia x 75 + 30 mm terminals). Cone zone: vertex min 32.3645 mm
+  (point reading passes; 0 vertices in 0-30 mm) but the exact continuous surface reaches 28.1669 mm
+  at the outer edge of the 167.6 mm radius (1.8331 mm inside 30 mm). Moving cone/surround clear by
+  >= 12.5 mm and frame by >= 12.1 mm.
+- **Gate and request.** `tools/analysis/r1_pose_solve.py` now computes all three checks and exits 2
+  on the surface reading; 3 focused tests pin the exact surface minimum. Adjudication request
+  `REQUESTS/engineering_2026-12-14T2258_r1_cone_zone_hold.md`; decisions D-ENG-10 (hold) and
+  D-ENG-11 (post-Queue-2 order). Evidence `docs/evidence/installed_integration_2026-12-14/`.
+- **Queue.** Queue 2 `spk12l_0523_s1` at 50/60 rows at 22:42 ET; after it, R5 S01 (then S10 only on
+  the S01 diagnostic), R2 Stage A after provenance review, R7 after native-band inventory, then the
+  P2 speaker segments. R1 goes to the head of the next night when the adjudication lands.
+
+## 2026-12-14 22:00 ET (Engineering repair) - installed identity: audited defects closed, gate v2, exposure measured
+
+- **Scope.** Independent audits of the installed-system slice (HEAD `f0e4ab1c` plus working tree)
+  found two must-fix defects and four API risks. Both defects are fixed with regressions; the
+  support gate is now `installed_support_gate_v2`; a bounded read-only inventory shows no stored
+  installed case is affected. CPU only: no solve, no GPU, no queue change, no cache rewrite.
+- **Grid integrity.** `_solve_and_store` refuses any solver response whose frequency vector is not
+  exactly the requested manifest grid (length, finiteness, ordering, exact sampling within 1e-6 Hz)
+  and whose pressure/balloon arrays, angle count or balloon count disagree with it, before a byte is
+  written. `_cache_is_current` re-verifies the stored vector and shapes at the read boundary;
+  `_case_matches_physical` requires the exact requested count (the 51/34 legacy exemption is
+  removed). The two incompatible test fixtures were rebuilt on the requested grid; the guard was
+  not weakened. Evidence: `docs/evidence/identity_audit_2026-12-14/`.
+- **Legacy v2 ambiguity.** `speaker_terms_for` never serves a pre-manifest v2 case automatically in
+  either direction; a legacy-compatible miss re-solves into the request's v3 identity and records
+  `speaker_legacy_v2_refused`. Historical bytes stay readable through
+  `installed_session.historical_field_record`. A verified field without a derived score is reused
+  as `field_hit`/`verified_field_reuse` with zero solver calls; `_solve_and_store` refuses to
+  overwrite a verified field case.
+- **Support gate v2.** A detector PASS is reported as PASS only when every required direction
+  carries enough finite, distinct in-band samples; the PASS says it is a coverage-qualified reading,
+  the detector's own `proves_absence` is recorded and never upgraded, a detected FAIL is preserved,
+  and v1 stays addressable for old reports. Answers the acoustics finding of 21:40.
+- **Exposure.** `docs/evidence/identity_exposure_2026-12-14/`: 66 `system_runs` and 72 cache fields
+  all agree with their own declared grid; every run that produced or consumed the installed v2
+  cache used the legacy 18/2 exit; no installed run used an alternate exit; the audit CSV's
+  collision rows are October standalone horn caches. Minimal recomputation list: empty.
+- **Cohort closure (R3.1).** The four out-of-cohort cases
+  (`home_next_2026-12-09_epw8/{HOME-A,HOME-B}__{10in,12in}`) scored with the existing reconcile and
+  guarded rules on the identical 51-point vector: 10-inch passes the guarded rule at 900 Hz
+  (L 2.979/3.038), 12-inch does not. `docs/evidence/cohort_closure_2026-12-14/`.
+- **Components.** Handoff accepted: 53 tests re-run green in this checkout; INDEX/CODE_MAP lines
+  verified (already present); no extension record promoted; PRV air-load conflict kept as a declared
+  caveat (D-ENG-07).
+- **Receipts.** Speaker fitness + session + lifecycle + support gate + alignment: **138 passed**;
+  driver-exit identity, 12k7 fitness, solve, freestanding e2e, stage packet, nested run and
+  components: **115 passed** (production `.venv`, reduced-capability lane, `-p no:cacheprovider`).
+  Focused receipts, not a capability-matrix release.
+- **Owner amendment recorded.** Home beamwidth screening (≈5° RMS soft reference, no cutoff) added
+  to `AGENTS.md`; scoring-reference note added. Screening guidance only, no rescoring, no new runs.
+
+## 2026-12-14 22:45 ET (Components lane delivery) - additive component library and compact enclosure study
+
+- **Scope.** Temporary Components lane (compact affordable active two-way main with an external
+  subwoofer near 80 Hz) delivered, per the owner brief: inventory/interface, an early affordable
+  compression-driver shortlist, six verified catalog additions, a bounded CPU NET-volume trade
+  study, tested selection helpers and normalised parameter tables. Everything is additive: no
+  existing tracked file was modified by the lane, no GPU job, no launch, no queue change.
+- **Delivered paths.** `hornlab_search/components/` (companions, library, selection, enclosure,
+  CLI), `tests/components/` (53 tests), `drivers/catalog_extensions/` (D290Py-B-8, D2200Ph-8,
+  DE10-8, DE160-8, CDX1-1010-8, CDX1-1425-8; production schema/parser, duplicate refusal),
+  `drivers/market/` (dated US economics + published body mechanics companions),
+  `examples/systems/driver_ts|driver_geometry/{faitalpro_8pr155,prv_10w650a}.yaml`,
+  `docs/evidence/component_library_2026-12-14/`, `docs/coordination/installed_system/COMPONENTS.md`
+  and this lane's `REQUESTS/components_*.md`.
+- **Receipts.** `tests/components` **53 passed** (JUnit errors 0/failures 0/skipped 0/tests 53);
+  catalog-adjacent suites (`test_driver_catalog`, `test_bass_reference`, `test_woofer_seed`,
+  `test_bassbox`, `test_teninch_catalog_2026_12_01`) **149 passed in 82.25s**; `compileall` exit 0.
+  The production 18-anchor catalog and `DEFAULT_DRIVER_STEMS` are unchanged and still asserted.
+- **Decisions applied.** Engineering D-ENG-01 (extension root, one parser, no price in identity,
+  no promotion) and D-ENG-02 (exploratory NET bands, acoustic-only 80 Hz handoff, LF estimates kept
+  in their own evidence class) are respected. `bassbox` subwoofer defaults were audited and not
+  reused.
+- **Commit:** `1e79ffcc` on `task/rev55-sci-2026-12-11` (components, docs, extension data and evidence only; no shared-code hunk). Pushed to origin; the working tree keeps the other lanes' uncommitted slices untouched.
+- **Open, for the owning lanes.** Manufacturer drawings/measurements for exit-angle convention,
+  phase-plug construction, terminal position, CD diaphragm area, woofer Xmech and cone
+  depth/surround; most US prices; PRV 10W650A one-sided vs two-sided air-load convention (recorded,
+  not "fixed"); passive-radiator and port-noise models refused. Engineering remains sole owner of
+  the installed-system slice, the GPU queue and further commits to shared code.
+
+## 2026-12-14 20:40 ET (parent integration pass 2) - ownership consolidated; Queue 2 preserved
+
+- **Ownership.** Parent orchestrator took exclusive Git/integration ownership after S, the
+  driver-exit cache lane and the installed-session lane finished writing (last source edit
+  17:18). Queue 2 (`rev6_queue2_2026-12-12`, runtime `hornlab-runtime-rev6d`, `spk12h_7b8c_s1`
+  live) is untouched; one GPU solve machine-wide. The GUI on 8765 was restarted at 20:17 from
+  the canonical checkout (new routes respond) and is inspected, not killed.
+- **Pushed prior local commits:** `7d54d3c3` (saved specs/discovery to guided setup),
+  `3afa8707` (S3 attempt-d disposition + clean re-verification), `dd1df6b2` (Rev 6.2 19:30
+  check-in) and this docs commit carrying the two-lead decision record in the readiness plan.
+  Remote was `5059feb3`; `git fetch` showed no divergence.
+- **Next in this pass:** integrate the standalone driver-exit cache fix + 12.7 kHz fitness
+  (Claude), the v3 physical-identity installed cache + pose build (Campaign S) and the
+  installed session/support-gate candidates; then fix the three senior-review defects (51-freq
+  reference grid selection/validation, session field reuse vs derived score, support gate wired
+  to the filtered complex sum). Tracker: `docs/handoffs/SYSTEM_INTEGRATION_STATUS_2026-12-14.md`.
+
+## 2026-12-14 19:30 ET (Lane A 6 h check-in) - S3 PASS; Queue 2 LIVE from rev6d
+
+- **S3 v1d PASS** (13:35-14:01, 0.44 h): main 31 evaluations, 28 solved, 3 angle-gate refusals,
+  seed J 3.24901/best 3.08412; the fresh replay reproduced **11/11 first-run designs as
+  `speaker_cache: "hit"` with identical solve seconds**; `SMOKE CHECK: PASS`, checker exit 0. The
+  failed first-attempt main run is preserved at `runs/smoke_speaker_v1d_failed_20261214T123520Z`.
+- **B sign-off satisfied:** `science/S1_S2_S3_REVIEW.md` has S1/S2/S3 = PASS with the replay as the
+  only cost proof; v1d now supplies it.
+- **Queue 2 launched** 19:33 from the new frozen runtime `hornlab-runtime-rev6d` (git worktree at
+  HEAD `3afa8707`; `.venv`/`runs`/`system_runs`/`cache`/`dataset` junctions to main; import proof
+  resolves to rev6d; night dry-run exit 0). First job `spk12h_7b8c_s1` took the shared lock at
+  19:33:10; `spk12l_0523_s1` follows, 60 valid each, 12in box, `speaker_v1`.
+  - `rev6c` was not used: it predates the S3 fixes and its `rev6_installed.py` is corrupted; the
+    Queue 2 YAML itself calls for a current-HEAD copy.
+- **Accounting:** this window had 0.44 h of our GPU work and 5.56 h idle (the pass finished at
+  14:01; Queue 2 launched at 19:33). No external night in the window.
+- **Gates:** A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED). The 24 h section 7.1 test is
+  now met by the live 72 h Queue 2 block.
+- **Next:** checkpoint each 60-candidate segment; continue only if it beats the new-geometry
+  speakers; splice SPK-12C/10C and the G4 wall parent below the marked line; verify
+  `933f443cba78` and `v4_wrap220` at verify tier.
+
+## 2026-12-14 17:20 ET (repository integration pass) - dirty tree reconciled; 14 commits; pose/fitness lane left uncommitted
+
+- **Starting state:** 469 dirty paths (60 tracked-modified + 409 untracked, expanded), branch
+  `task/rev55-sci-2026-12-11` 2 commits ahead of upstream with no lock, no GPU job and no
+  divergence (`0 2`).
+- **Committed in this pass (7, ordered by dependency):** `c6e60863` agent/skill/preset sync
+  (plugin `doctor` exit 0, preset mirror byte-identical); `6b34a07a` rolled-family rect v2 /
+  section v3 / pinch v1 / fav008 roll v4 generators with FAMILY_MAP and the typology cards;
+  `2209ee71` system port-end model, coupled-terminal contract, crossover alignment study,
+  installed work audit and `InventoryResult.run_aliases`; `0f752a74` rev6 lane analysis tools
+  and section-v3 diagnostics; `e174bb6e` Rev 6.2 campaign lane check-ins; `7254b896` eleven
+  2026-12-14 evidence packages plus handoffs/plans/briefs and the INDEX/CODE_MAP lines;
+  `d7b0a9a3` a fixture gate on the new stored-calibration identity test.
+- **Reconciled concurrent work:** a parallel lane committed `afc6e975` (deterministic archive
+  cohort + read-only discovery API), `349c74f2` (fixed-horn preview routes, discover page),
+  `934d4b70` (full-group Pareto oracle and row accounting) and `cf12ede2` (isolated UI
+  receipts) at 17:06. They are included in this push; validated here as 32 passed
+  (test_portfolio + test_fixed_preview), node GUI lifecycle 1/1, compileall 0.
+- **Fixes made while integrating:** removed a UTF-8 BOM from `system/placement/preview.py`
+  (the pre-commit gate rejects it; HEAD had none); gated
+  `tests/test_tools_analysis_rev6_b2_join.py` and the new stored-calibration identity test with
+  `conftest.requires_local_path` - both read gitignored `system_runs/` and would fail on a clean
+  CI checkout; assertions unchanged and the gate is inert where the data exists.
+- **Validation (production `.venv`, Python 3.12.10):** compileall `hornlab_search`/`tools`/`tests`
+  exit 0; every changed test file collects; per-group junit counters 59, 160 (+16 after the BOM
+  fix), 2, 14, 32, 38 with 0 failures and 0 skips; the pre-integration targeted run was 335
+  passed. `node --test tests/gui_hw_lifecycle.mjs` 1/1 pass. Full offline suite on an exported
+  copy of `7254b896`: 8327 tests, 68 failures, 25 errors, 101 skipped - 62 of those fail
+  identically in the real worktree (BoTorch/Bo studies lanes; `bayes-venv` is absent on this
+  machine) and 30 are export-only because gitignored `system_runs/`/`runs/` are absent from an
+  export; all remaining ungated cases in that set are pre-existing at the upstream base.
+- **Deliberately NOT committed (active lane, files written at 17:01-17:15):**
+  `system/speaker_solve.py`, `search/speaker_fitness.py`, `config.py`, `types.py`,
+  `search/evaluate.py`, `search/home_fitness.py`, `system/fixed_preview.py`,
+  `gui/server.py`, `gui/data_hw_new.py`, `gui/static/hw_new.js`,
+  `tests/test_rev6_speaker_solve.py`, `tests/test_rev6_speaker_fitness.py`,
+  `tests/test_driver_exit_cache_identity.py`, `tests/test_home_fitness_12k7.py`,
+  `system/installed_session.py` and `docs/evidence/crowex_1in_system_2026-12-14/`. They form
+  the freestanding pose-offset + driver-exit identity + Stage A installed-system lane. The
+  integrator does not snapshot a file an agent is still writing.
+- **Hygiene note:** `PR_BODY.md` (1078 B, repo root) is a stale artefact from an earlier session
+  claiming "58 commits ahead of origin/main, no upstream"; it is not content and stays untracked.
+
+## 2026-12-14 13:30 ET (Lane A 6 h check-in) - BO smoke passes; S3 v1d stops on a BEAT connection reset
+
+- **BO arm-1 smoke exit 0** (07:32:41-07:35:00): 2 solved, 1 skipped (solved in the earlier
+  attempt), 0 refused, 0 pending; no-solve resume proof passed. The runner `--max` fix works.
+- **S3 v1d first attempt exit 4** (07:35:18-08:15:42): main smoke 17/20 solved, 2 angle-gate,
+  3 speaker-invalid; row 19 `ee96e8c39bd3` got `ConnectionResetError(10054)` from the BEAT worker,
+  was scored as `installed_solve_failed`, and the strict loop stopped (`strict_uneligible`); the
+  chain refused the checker and never ran the replay. Main run moved to
+  `runs/smoke_speaker_v1d_failed_20261214T123520Z` (not deleted).
+- **Classification gap is now the blocker:** an infrastructure failure (worker reset) is still a
+  design refusal and a penalty row. The NOTES_FOR_SENIOR proposal (GPU/worker failure ->
+  `CATEGORY_TRANSIENT`, strict seed -> `strict_infrastructure`, generation retries the same
+  candidate) is the next code change if the clean rerun repeats it.
+- **Chain fixes:** the preflight's `run_campaign_night` test was a substring match and a shell
+  containing that text blocked the smoke; now a basename match. A duplicate b/c controller
+  ping-pong ended by itself (no kill); the `..._d` night took the lock at 13:35:28.
+- **External GPU use:** `senior_firm_2026-12-14` ran 12:23-13:08 (16 jobs, exit 1) from another
+  lane; not Rev 6.2, no conflict with our lock.
+- **Accounting:** our GPU use 1.45 h of the 6 h window (S3 0.67 h, BO 0.03 h, external 0.75 h);
+  ~4.55 h idle. A.9 unchanged; S3 unsigned, Queue 2 parked; 24 h section 7.1 not met.
+- **Next:** finish the `..._d` v1d smoke; if it passes, B signs S3 and Queue 2 launches with
+  `-WaitPid`; if the reset repeats, implement the transient classification with a focused test.
+
+## 2026-12-14 (freestanding placement + P0 stage-packet verification) - integrated, 219 passed
+
+- **Freestanding placement (owner correction) integrated end to end:** new
+  `geometry_first_placement_freestanding_v1` profile (legacy flush digest
+  `228a98ed82ca9e4a` preserved as explicit control); front-projection/AABB/cone
+  overlap is diagnostic only, finite 3-D sweep + exact cabinet/frame solids refuse.
+  Shared exact F2/F4 cone sweep, moving-radius mode, proxy excursion UNPROVEN,
+  cone-shadow diagnostic row, frontier explicit dy grid, driver-body-vs-world
+  checks. Render evidence on the stored Nov22 mesh:
+  `docs/evidence/freestanding_placement_2026-12-14/` (P1/P2b/P3 clear cabinet+frame
+  only, cone overlap 17.6 % at P2b with material z ≥ 101.6 mm; P2 refused).
+- **Defaults resolved by parent integrator:** freestanding is the default for NEW
+  discovery requests (fixed_preview `_resolve_profile`, web_preview, CLIs, GUI
+  `screen_argv`, archive pilot); legacy only when explicitly selected (historical
+  replay retains its policy). A concurrent lane's legacy-opt-in edit to
+  `fixed_preview.py` was reverted at those two sites and kept elsewhere.
+- **P0 stage-packet verification:** `inspect_stage_plan` now rebuilds the woofer
+  frame from independently verified driver geometry + declared mounting position
+  and refuses frame-free packets; placement policy is reconstructed from values
+  with digest verification in both `StagePlanV1` and the inspector (resealed
+  forgery tests included). Mechanically FAILed preview variants can no longer
+  become representatives (retained for research, UNPROVEN variants eligible).
+- **Archive pilot:** `docs/evidence/freestanding_archive_pilot_2026-12-14/` —
+  2 evidence / 1 duplicate / 1 refused, 108 pairs, 9 unique assemblies,
+  permutation-identical. Fixture counts only.
+- **Tests:** `219 passed in 97.53s`, EXIT=0 (fixed_preview, preview_identity,
+  stage_plan, stage_packet_verification, assembly_pose, gui_hw_new, placement/,
+  woofer_seed, freestanding_e2e; thread caps 1). No solves/meshing.
+- **Open:** production installed-evaluator wiring remains lane S (mock proves
+  serialization/interface only); excursion/support UNPROVEN for catalog drivers;
+  inspector still requires horn/full-domain files to share one sha.
+
+## 2026-12-14 07:30 ET (Lane A 6 h check-in) - combined block done, BO/S3 reruns silently skipped then relaunched
+
+- **Combined block 14/14 exit 0** (01:35:55-02:38:11, 1.03 h): six compact seedchecks (F 1.6982,
+  1.9359, 2.0589, 3.1622, 8.6857, 26.839) and eight installed horn+woofer solves (6.5-7.3 min,
+  peak 4.6 GB) writing `system_runs/campaign_home_2026-12-11_epw8/cases/<hash>__12in/`. The cases
+  have no `score.json`; the S2 `L_spk` ranking is still owed (CPU).
+- **Queue trap found:** a failed job is `done` for its night name, so relaunching
+  `rev6_bo_arm1_smoke_2026-12-13` and `rev6_s3_smoke_2026-12-13` exited 0 in ~1 s without rerunning.
+  New names `..._2026-12-14` created and launched 07:32: BO pid 21924 (solving proposal 1), S3 v1d
+  pid 31984 waiting.
+- **GPU:** 1.03 h busy of the 6 h window; **4.97 h idle** because of the skipped reruns. Disk
+  74.1 GB; no Julia; lock free at read.
+- **Gates:** A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED); S3 unsigned, Queue 2
+  parked; 24 h section 7.1 not met; no new B/S artifacts.
+- **Next:** finish BO smoke + S3 v1d; score the 8 installed cases with S2; verify `933f443cba78`
+  and `v4_wrap220` at verify tier; Queue 2 only after B signs S3.
+
+## 2026-12-14 01:30 ET (Lane A 6 h check-in) - owner night done, CMA J 3.5586, three defects stopped the tail
+
+- **GPU:** free, 0 %, 45 C, no Julia, 76.6 GB disk; no live night. Our work used 3.86 h of the 6 h
+  window (CMA 2.03 h, owner night 1.80 h, failed tail ~5 min).
+- **CMA final:** 45 rows, 9,473 GPU s, best **J 3.55855** `933f443cba78` (H 79.8/RMS 3.5, V 55.6/RMS
+  3.0, Re(z) 0.958, LFP20 545). Verify tier still owed.
+- **Owner night 20/20:** v4 `wrap220` **J 3.4900** (epw 12) beats neutral parity 3.59288; `rect6`
+  4.0906; other v4 controls 11-43. Hybrid 8 kHz: native ref 14.76, others 52-88; diagnostic only.
+  HF J values are report-only and not comparable.
+- **Three failures, all diagnosed:** (1) combined block - seedcheck argv `-m hornlab_search` (needs
+  `.cli`) and `rev6_installed.py:109` SyntaxError (lost `"/"` literals) in main and rev6c;
+  (2) BO smoke - runner `--max` slices before the already-solved skip; (3) S3 v1d -
+  `smoke_v1d_chain.py` `parents[3]` resolves to `docs`, so the `gpu-clean` interpreter is missing.
+- **Gates unchanged:** S3 unsigned, Queue 2 parked; A.9 g4 STOP / e_v2_compact REFUSED; 24 h
+  section 7.1 not met; no new B/S artifacts. Next: fix the three defects, rerun the combined block
+  from main, BO smoke and v1d, then verify the two best designs.
+
+## 2026-12-13 23:00 ET (queue restored + BO/S3 code landed) - five-stage chain, unplug caused no loss
+
+- **Unplug:** the detached WMI controllers and the Roll V2 CMA survived; a new row landed at
+  22:44:23 ET and the CMA sits at 31/32 rows (best still the seed J 3.59288). No restart was needed,
+  nothing was killed, no lock was deleted.
+- **Queue order (all detached, each waits on the previous):** CMA pid 30040 -> `rev6c` combined
+  block pid 17640 (6 seedchecks + 8 installed horn+woofer solves) -> owner night pid 32612
+  (5 HF + 7 v4 + 8 hybrid) -> BO arm-1 smoke pid 30148 -> S3 v1d smoke pid 35808.
+- **Correction to the Lane S entry below:** the v1c replay failure was not only GPU contention.
+  The in-loop speaker solve locked `<repo>/runs/.gpu.lock` while its search held
+  `<runs-dir>/.gpu.lock`, so a foreign holder became a scored design. Fixed in `91214442`
+  (in-loop solve nests under its own runs root) with two tests.
+- **Code landed:** `72ad7a76` `tools/analysis/rev6_bo_arm.py` (journal proposals -> real solves);
+  `5663450d` `tools/analysis/rev6_bo_arm_loop.py` (propose->solve cycles, no-solve resume proof);
+  `b07ffe42` cross-run speaker case cache (`<cache>/speaker_cases/<identity>/<hash>`, identity =
+  score+grid+box+model), so B's fresh-dir `--replay` cache-hit criterion is satisfiable.
+- **BO state:** arm-1 cohort proven on CPU (40 rows, 8 controls, trigger 24, fit 2.8 s), one
+  proposal `3119047b7448` issued, no-solve resume unchanged (journal sha stable), tests 38 passed.
+  The smoke night is dry-run valid; the real 3 solves run in the chain. The 60-solve arm follows
+  only after the smoke is clean.
+- **S3 state:** replay root cause fixed and documented; the fresh replay now hits the shared case
+  cache instead of re-solving. Tests 66 + 54 passed; checker self-test PASS; the v1d night is
+  dry-run valid and queued. Still open for B/owner: the `GpuBusyError` -> `CATEGORY_TRANSIENT`
+  classification proposal in NOTES_FOR_SENIOR (fix A removed the trigger, not the classification).
+- **Runs started before 2026-12-13** keep their per-run speaker cases and re-solve once; never
+  stale. The live rev6c runtime is frozen and unaffected by the main-checkout edits.
+
+## 2026-12-13 (Lane S) - S3 smoke: rows and resume PASS, replay pending a free GPU
+
+- **Smoke v1c** `runs/smoke_speaker_v1c/20261212T161357Z-screen-a5a42b` (config
+  `spk_smoke_10_speaker_v1`, sha `1af7d82d93bf`, seed 121201): 16 rows, **15 solved** (`l_spk`
+  2.7788-3.0842, fc 800, 100.7-136.0 s each) and one legitimate `angle_gate_failed` (delta H -5.74 /
+  V 1.19). `speaker/smoke_check.py` says `SMOKE CHECK: PASS` for the rows and the resume proof: both
+  pre-kill cases keep their `case.json` mtime and solve seconds (129.0 / 112.4 s).
+- **Replay pending:** `runs/smoke_speaker_v1c_replay/20261212T171750Z-screen-b62d67` (same config sha
+  and cma seed) stopped at its seed with `GpuBusyError` (the `g4_v2p_wall_seed` job held the lock), so
+  the cross-run cache-hit proof is not earned yet. Rerun it on a free GPU; nothing in the code failed.
+- **Strict-loop fix:** the gate refusal ended the smoke with `stop_reason: strict_uneligible`, i.e. one
+  out-of-window horn would end a Queue-2 search. `outcomes` now marks a gate refusal `resample=True`
+  (not `deterministic_refusal`, so GPU accounting still counts the backend call) and the strict loop
+  draws a replacement, like a geometry refusal. Pinned by
+  `test_strict_resample_replaces_a_gate_refusal_instead_of_stopping`.
+- **Earlier S3 fixes in the same lane** (already landed): in-loop `solver_meta`, the standalone
+  `designs/<hash>/response.npz` written before the score, and speaker validity accounting
+  (`speaker_invalid` is not a valid budget unit; `speaker_failed: N of M`; three consecutive pipeline
+  refusals abort resumably).
+- **State:** S1 PASS (B), S2 PASS (B), GRID/KAPPA/BO_TOOL/S4/S5 READY. Queue 2 waits on B's S3
+  signature after the replay. Focused suites: 217 passed (speaker + outcome + budget + cma/cma_me +
+  strict-resume + evaluate).
+- **Committed by this lane:** `outcomes.py`, `cma.py` (resample flag), the two smoke-check tools,
+  `tests/test_rev6_speaker_fitness.py` additions, `speaker/STATUS_S.md` and the plan status block.
+- **Pointers:** the plan section 6.S status block and `docs/ACTIVE_STATE.md` carry the same status;
+  this is the second commit of the same push, and both commits update CONTINUITY and ISSUES.
+
+
+## 2026-12-13 22:31 ET (queue extension) - combined horn+woofer block revived behind the CMA; BO blocked on its runner
+
+- **Owner question:** why were BO and horn+woofer work missing. Answer: the combined work was queued
+  but stopped, and BO was never armed because its proposal runner does not exist.
+- **Revived:** removed `runs/nights/rev6_queue1c_2026-12-12/STOP` (placed 2026-12-12 12:22) and
+  relaunched the rev6c queue from the frozen `hornlab-runtime-rev6c` (dry-run exit 0). Its 15
+  pending jobs are section 7.1 items 6-7: 6 `seedcheck_*`, 8 installed `seg_*` horn+woofer solves,
+  `q1c_identity_end`. Detached controller pid **17640** waits on the Roll V2 CMA pid **30040**.
+- **Chained behind it:** the owner acoustic night `rev6_hf_v4_hybrid_2026-12-12` (dry-run exit 0)
+  via detached controller pid **32612**, `-WaitPid 17640 -WaitMatch launch_rev6.ps1`. Order is
+  CMA -> rev6c combined block -> 5 HF + 7 v4 + 8 hybrid.
+- **Shared state:** `hornlab-runtime-rev6c/runs` is a junction to
+  `hornlab-search/runs`, so the GPU lock and run outputs are one tree; the lock stays
+  machine-wide.
+- **BO:** `tools/analysis/rev6_bo_follow.py` is B PASS v2 and the four arms meet their triggers
+  (24/21/24/33 rows against 40/40/120/200), but the tool emits journal proposals only and no
+  consumer of `BenchmarkJournal.recover()` exists; `runs/bo_follow/` is empty and the 3-solve smoke
+  never ran. The missing piece is a runner adapter; the arms are horn-objective (F/J), not gated by S3.
+- **Horn+woofer / Queue 2:** S1 and S2 are PASS; S3 is FAIL. The fresh v1c smoke finished
+  2026-12-12 11:47 (16 rows, 4 non-cached, 4 speaker solves, 1 angle-gate refusal) but
+  `SMOKE CHECK: FAIL (20 problems)` - the replay run reproduced 0 of 15 designs (all MISSING).
+  No signed S3, so the 72 h SPK-12H/12L/12C/10C block stays parked. The plan budget for
+  whole-speaker work is 72 h of 120 h (60 %).
+- **Accounting:** this change adds ~1.2-2.7 h of queued combined work; queue now covers roughly
+  4-6 h after the CMA. No solve was started and nothing was killed.
+
+## 2026-12-13 19:31 ET (Lane A delta) - GPU busy on the external HF audit; CMA still blocked
+
+- **Delta since 18:45:** no Rev 6.2 change. `rev6c` stopped 16/31; S3 unsigned (`STATUS_S.md`
+  unchanged since 2026-12-12 10:27); Queue 2 parked; no new run dirs; no segment finished, so the
+  A.9 decisions stand and delta was not lowered. No section 7.1 splice (no new B/S artifacts).
+- **GPU:** 5107 MiB, 100 %, 84 C, no thermal slowdown. Lock pid 11324 (`hf_band_audit.py`, cohort
+  `cohort_top5`, profile `audit`, out `audit_top5`) since 19:12:19; the research lane ran three
+  audit passes back to back (`ext_finalist` 18:50, `ext_priority` 18:52, `audit_top5` 19:12).
+  Julia pid 17904 belongs to that audit. Disk 86.7 GB free.
+- **CMA:** still 13 rows (best seed J 3.59288); resume refused while the audit holds the lock. The
+  `resume-roll-v2-cma` automation retries every 15 min and will not kill or delete anything.
+- **Accounting:** 18:50-19:31 was ~0.68 GPU-h of external research audit; 0 Rev 6.2 GPU-h and
+  0 CMA GPU-h. The 28.6 h idle stretch from the previous check-in is over.
+- **Next:** CMA when the lock frees, then the dry-run-valid 20-job HF+v4+hybrid night; S3 remains
+  the only Queue 2 gate.
+
+## 2026-12-13 18:45 ET (Rev 6.2 Lane A check-in) - server restart killed the CMA; 28.6 h idle
+
+- **Incident:** the server restart cancelled the owner Roll V2 CMA shell. Run
+  `20261212T181331Z-screen-fe7b79` holds 13 rows, best still the seed **J 3.59288**; it used
+  2,425.9 GPU s (0.67 h) and stopped writing at 2026-12-12T18:56:09Z. The lock (pid 39540) is
+  STALE, pid gone; it was not manually deleted. At 18:50:43 a live HF band audit (pid 19016,
+  `hf-research` worktree) took it over; the CMA resume was refused and an automation will retry
+  when the lock frees.
+- **GPU:** 1072 MiB, 37 %, 57 C, no thermal slowdown; no Julia; 90.3 GB free; no live Rev 6.2 night.
+- **Rev 6.2:** `rev6c` 16/31, STOP since 2026-12-12 12:22:58, 15 pending section 7.1 items 6-7.
+  S3 is unsigned (no signed review; `STATUS_S.md` still lists it open), so Queue 2 stays parked.
+  No new Rev 6.2 segment; the existing A.9 decisions stand (g4 STOP delta 0.11; e_v2_compact
+  REFUSED, no frozen delta). The 24 h section 7.1 test is not met; only the stopped 1-2 h items
+  are ready and no new B/S artifacts arrived.
+- **Current lane:** the v4 rect sweep (6 variants + neutral, all <= 500 mm) and the 20-job
+  HF+v4+hybrid night are ready; the night is dry-run valid (exit 0). No acoustic result in the
+  29 h window. Next: resume the CMA, then launch the 20-job night.
+- **Accounting:** 0.67 GPU-h busy of 29.3 h; ~28.6 h idle due to the dead CMA and stale lock.
+
+## 2026-12-12 13:30 ET (Rev 6.2 Lane A check-in) - rev6c stopped; GPU on Roll V2 CMA; S3 unsigned
+
+- **Status:** `rev6c` is 16/31 with `STOP` at 12:22:58; 15 pending section 7.1 items 6-7 (6 compact
+  seedchecks, 8 installed segment solves, identity_end). No live Rev 6.2 night. The GPU lock
+  (pid 39540) is held by the owner-approved Roll V2 CMA (`roll_v2_80x60_cma32`, run
+  `20261212T181331Z-screen-fe7b79`), 4 rows at read, seed J 3.59288; 2409 MiB / 100 % / 79 C, no
+  thermal slowdown; 2 live Julia hosts; 67.6 GB free. Nothing was killed and no lock was deleted.
+- **S3 / Queue 2:** no signed S1-S3 review found. `STATUS_S.md` reports the checker/accounting
+  fixes ready, but the v1c smoke was invalidated by the G4 lock (0 new replay solves); Queue 2
+  remains parked.
+- **Checkpoints:** `g4_v2p_wall_seed` (run `20261212T170210Z-screen-b615db`) = **STOP**, delta
+  0.11 unchanged, segment 60 not reached (27 attempts, best W1 worst RMS 2.1435), no promotion.
+  `e_v2_compact` = **REFUSED** (no frozen compact delta; not invented or lowered).
+- **24 h test:** not met; only ~1-2 h of stopped items 6-7 are ready and no new B/S artifacts
+  (compact delta, G1 follow-up bounds, SPK-12C/10C, S3 sign-off) arrived.
+- **GPU accounting (12:31-18:32 Z):** Rev 6.2 1.86 h; owner geometry/Roll lane ~0.72 h; ~2.58 h busy
+  of 6.02 h. The 300 s HF gate wait was lock wait, not GPU.
+- **Next:** finish the Roll V2 CMA; re-queue the 8-16 kHz diagnostic after the lock; then the 8-arm
+  hybrid screen and v4 rect variants. B/S owe the compact delta and a clean S3 sign-off. The 15
+  stopped `rev6c` items must be pruned or deliberately revived by owner decision.
+
+## 2026-12-12 07:30 ET (Rev 6.2 Lane A check-in) — S3 fails again on a new cause; 5.4 h of GPU lost
+
+- **Status:** `rev6b` done (`cl1_ffef` 212/200 best F 1.45115; `cl3_a6b3` 200/200 best F 1.64856);
+  `rev6c` (29 jobs) running since 08:12 on `g1_a_centre`. `rev6_queue2` dry-run valid but gated on S3.
+- **S3:** the smoke v1b run (`runs/smoke_speaker_v1b/20261212T123200Z-screen-a734ae`) exits 0 and the
+  CLI prints `search OK` with "10 valid of 10 budget", but only the seed scores. 9 of 10 new
+  candidates are `score_failed` on `no standalone horn response (response.npz + metrics.json)`, and
+  one is `angle_gate_failed`; all carry `J = 1000.0`. `speaker/smoke_check.py` returns
+  `FAIL (73 problems)`. Second defect: `ok=True` and `valid` are counted from the row, not from the
+  objective, so a failed speaker term still counts as a valid evaluation.
+- **Lost time:** `rev6c` was parked on an armed `PAUSE` 02:09–08:12 waiting for Lane A's own attention
+  → **5.4 h GPU idle**, 1.3 GPU-hours busy in the 6 h window. Decision **A-8** forbids parking a live
+  queue on Lane A's attention; the queue is released before Lane A waits on anything.
+- **Blocked on others:** B owes the compact-lineage delta (two finished A.9 checkpoints REFUSED), the
+  G1 follow-up bounds, and the S3 sign-off; S owes the two S3 fixes and the SPK-12C/10C configs (only
+  12H/12L exist, so Queue 2 cannot be authored for 12C/10C without invented bounds).
+- **Next:** let `rev6c` run ~7–9 h; S fixes the score/validity wiring; then a 3-solve smoke satisfies
+  B's BO condition and a 10-candidate smoke plus one resume completes S3 → Queue 2 at a gapless
+  boundary.
+
+## 2026-12-12 01:30 ET (Rev 6.2 Lane A check-in) — S3 is the only gate left for Queue 2
+
+- **Status:** campaign live and busy. `rev6b` on its last job (`cl3_a6b3`, compact 200-budget screen,
+  started 01:06, best F 1.678 at 77 rows); `rev6c` (29 jobs) armed behind it on `-WaitPid` and held by
+  an armed `PAUSE` so the S3 smoke can run at that boundary. GPU 1699 MiB / 45 % / 69 °C, thermal
+  slowdown Not Active; disk 72.7 GB free; ≈3.6 GPU-hours used in the 6 h window.
+- **Verdicts:** B — **S1 PASS v2**, **S2 PASS v2**, **S3 FAIL v3**, **BO_TOOL PASS v2**
+  (`rev6_bo_follow.py` sha `c9561330da59775f`; arms need a 3-solve smoke + one resume). S — SMOKE
+  BLOCKED v5 (owner parked it), S3_CHECKER READY v4, LAND READY v3.
+- **Landed:** `8499b4b9` (parity v2 evidence, both cases `all_pass true`), `32c570ef`
+  (`speaker/smoke_check.py` + selftest `SELF TEST PASS`, STATUS_S v5). LAND v3's module content was
+  already in HEAD via `0059df74`; verified rather than re-committed. 89/89 focused tests pass.
+- **Improved:** CL-1 closed at 212 attempts / 200 valid, **best F 1.45115**; S1 parity sample-to-sample
+  both PASS; the SPK-12H/12L configs are tracked, so **Queue 2 is gated on S3 alone**.
+- **Stopped:** `hl3_child_0523` (exit 1, 23.1 min, results kept) and smoke v2 (owner instruction at
+  8/10; every row `score_failed`, `J = 1000.0`, invalid). No lock was deleted — the runner took over
+  the stale one.
+- **Next:** at the `rev6b`→`rev6c` boundary run the smoke from the main checkout (`runs/smoke_speaker_v1b`,
+  budget 10, `HORNLAB_SPEAKER_BOX=12in`), resume it at budget 12 for the resume proof, verify with
+  `smoke_check.py`, hand S3 to B, then launch Queue 2 and release `rev6c`.
+- **Decisions:** A-6 the smoke must run from the main checkout (a frozen copy's `-m` import would
+  shadow the fix); A-7 `rev6c` parks rather than starting, because a ~30 min hold is cheaper than an
+  8 h delay to Queue 2.
+
+## 2026-12-12 (integrator cleanup + handoff batch) - all work committed, PR #90 open into main
+
+- **Status:** cleanup and handoff batch complete. Branch `task/rev55-sci-2026-12-11` pushed with 58 commits ahead of `origin/main`; PR #90 open into `main` targeting contributor who will import down from main. All files committed including large v12_diag readout.json files (15.6 MB + 48.8 MB, per user directive overriding 10 MB gate). Targeted validation green: 101 pytest passed in 27.35s, node --test on 4 .mjs files all pass, node --check on 5 static JS files exit 0, compileall exit 0.
+
+- **Index/CODE_MAP coverage:** New INDEX lines added for ~15 new docs (gui_unification, v12_diag, rev6 handoffs, KH-046, etc.). New CODE_MAP lines added for run_union, study_monitor, v12_diagnostics, rev6 tools.
+
+- **CONVENTIONAL COMMITS:** 6 groups on `task/rev55-sci-2026-12-11`: feat(gui), feat(test), feat(metrics), feat(rev6), docs(rev6), docs(gui).
+
+- **Targeted tests only** (not full offline suite) passed before push.
+
+- **Umbrella mirror** `C:/Users/hunte/Hrns/.opencode/oh-my-opencode-slim.json` synced to match repo copy (pinned `:1017` model IDs); `doctor` exits 0.
+
+## 2026-12-12 (01:05 ET, integrator sweep) - all-branch close-out: Rev6 parity v2 PASS, smoke S3 FAIL, push-rule debt closed
+
+- **Status:** parent-integrator sweep across every branch/worktree at the owner's direction. Branch `task/rev55-sci-2026-12-11` (61 commits over `origin/main` at sweep start, no upstream) is pushed herewith together with this checkpoint; the `research/hf-speed-2026-12-11` dirty set is committed on its own branch in the same sweep and pushed. All other tracked branches were verified in sync with their upstreams after `git fetch` (2026-12-12 00:35 ET). Unmerged-but-pushed branches (no push gap; merge is a separate decision): `claude/hungry-sinoussi-4bc609`, `docs/readme-refresh`, `fix/targeted-bo-preflight-2026-11-30`, `research/hf-speed-2026-12-11`, `task/08-home-reseed-2026-12-08`. Frozen runtime copies `hornlab-runtime-rev6a/b/c` were clean and stayed read-only.
+- **Push-rule debt (recorded, not rewritten):** an independent audit verified that no commit after `0048b162` touched `CONTINUITY.md`, `ISSUES.md` or `ACTIVE_STATE.md`, yet the branch was about to be pushed. History was **not** rewritten (runtime pins and lane receipts cite commit hashes); this entry, the companion `ISSUES.md` section and the corrected `ACTIVE_STATE.md` close the debt in the pushing commit. Lanes other than the integrator should keep their own cluster commits but must not push without both logs in the same commit.
+- **Rev 6 measured updates since the 19:30 entry:** S2 PASS v2 stands (`speaker_fitness.py` kappa pinned, grid identity derived). S1 parity v1 FAIL (~2.3-2.5 dB on-axis, interpolation across 180-degree phase steps; shared samples agreed <=0.01 dB) was superseded by parity v2: commit `8499b4b9` records **both cases all_pass**. Smoke v2 then **FAILS S3**: `speaker_score` refuses every fresh solve because `case.json` has no `solver_meta`; S3 FAIL, Queue 2 stays blocked, SPK-12H/12L configs committed for the record only (no launch sign-off implied).
+- **Pause-driver defects found by audit, fixed by the owning lane:** `pause_and_run.ps1`/`smoke_kill_resume.ps1` resolved the repo root one level short (cwd landed in `docs\`) and a first relaunched session aborted on PS 5.1 stderr promotion, leaving the queue parked. Fixed on disk (four-level resolution + `pyproject.toml` guard; native calls under Continue inside try/finally so PAUSE is always removed on the step path) and relaunched ~00:33 ET; at the 01:04 check the queue was correctly `paused` inside the session. Residual: the wait window must exceed the longest job timeout (9000 s class) or the driver can time out before the boundary.
+- **Lanes committed their own clusters during the sweep** (not integrator-authored): GUI study monitor / run union (`a7b6d66f`), `test_runner --workers` (`ffd16a34`), STATUS_A parity/smoke record (`8499b4b9`). Remaining working-tree state deliberately **not** committed here, with reasons in `ISSUES.md` 2026-12-12: lane watcher state (`.seen_*.json`), live session `.out` logs still being appended, and the build-lane STEP B-reps.
+- **Build-lane STEPs:** `hornfab-build-lane` dirty entries are exclusively 124 untracked STEP files under `docs/evidence/printable_horns_2026-12-08/` (~229 MB in that folder). Per the existing INDEX precedent (STEP B-reps regenerate in ~2 minutes; STL committed), they stay uncommitted pending an owner storage/ignore decision - see `ISSUES.md`.
+- **Next:** Lane S/A closes the smoke `solver_meta` refusal; Lane A re-pins/verifies the rev6c runtime (audit found STATUS_A claiming `50fcbcce` vs disk `7ec2ef91`); Queue 2 remains gated on S1-S3 sign-off. No ranking or promotion is claimed by this sweep.
+
+## 2026-12-11 (19:30 ET, Rev 6.2 campaign start) - frozen runtime, Queue 1 live, R1-R5 fixed
+
+- **Status:** the Rev 6.2 whole-loudspeaker campaign is LIVE. Queue 1 runs from the frozen runtime
+  copy `hornlab-runtime-rev6a` (`ff6ccbc3`); a second frozen copy `hornlab-runtime-rev6b`
+  (`3884cd4b`) waits on the rev6a runner pid and starts Queue 1 items 4-5 automatically, so the GPU
+  never idles between copies and never has two controllers. §5.1 proof: [REV6_RUNTIME_PROOF](../evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md);
+  state: [STATE_W0](../evidence/campaign_rev6_2026-12-12/STATE_W0.md); check-in: [CHECKIN 19:30](../evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-11_1930.md).
+- **Measured:** installed solve p50 **8.6 min** (7b8c 8.7, 5f97 8.5), baseline 1222 MiB, peak
+  3585 MiB. Charge so far ≈0.5 h of the 120 h budget.
+- **Runtime fixes R1-R5 (main checkout, tests):** R1 typed seed logging (`_loggable_terms`, logging
+  only), R2 GRID wall analysis reads `params.grid.knobs` and reports unresolvable knobs instead of
+  dropping every grid knob, R3 stale-runner truth (three conditions + lock ownership; the 692-min
+  phantom is now `STALE (lock_for_other_job)` with no alert), R4 append-only night reload (done or
+  running jobs cannot be edited, removed or reordered past a pending job) + `gate.py identity --pin`,
+  R5 resume receipts where **(b) is BLOCKED** by the conservative valid-under-count (163 draws for a
+  160-cap extension, first 160 vectors identical) - fallback is fixed-cap child segments.
+- **Focused receipt:** 257 offline tests, 256 passed; the one failure
+  (`test_home_fitness_support.py::test_replay_equality_on_all_saved_cohort_responses`, `669 != 127`)
+  reproduces in the pristine runtime worktree and is a repository-count constant on git-ignored
+  `runs/`, not a replay failure. Recorded in NOTES_FOR_SENIOR; not weakened.
+- **Queue 1:** items 1-2 = 18 installed solves over the existing EPW 8 / EPW 6 system8 library
+  (12 in + 5 at 10 in), item 3 = HL-1 exact resume +150, items 4-5 = B1's HL-3/HL-2 and CL-1/2/3
+  (validated: size policy, shape_check, preflight 64 samples, seed parity, brief diff, solve-spec
+  equality). Items 6-8 (compact seed check, day-0 speaker loop, overflow) need B/S artifacts and are
+  spliced at the next check-in.
+- **Next:** check-in ~01:30 ET; Queue 2 (speaker search, 72 h) gates on B signing S1-S3.
+
+## 2026-12-11 (Scientific AI Rev 5.5) - hybrid compositions, append-night solves, discovery loop
+
+- **Status:** Rev 5.5 programme complete and shipped as docs/examples/evidence (branch `task/rev55-sci-2026-12-11`); the 21-job append night `rev55_sci_append_2026-12-11` ran unattended (16:57-17:13 UTC, 21/21 ok, peak ~1.37 GB) and its analysis is in evidence. No production module/config/queue/lock touched; `hornlab_search/` freeze honored throughout (registration package prepared in scratch, not applied). Handoff: [Rev 5.5 status and ship](handoffs/HORNFAB_REV55_STATUS_AND_SHIP_2026-12-11.md); results: [append-night results](evidence/rev55_append_2026-12-11/RESULTS_2026-12-11.md).
+- **Crowe termination (measured, resolves Rev 5.4's ambiguity):** C-direction CONFIRMED (load 0.306 at gap 2.55 → 0.589 at gap 1.41, monotone); C-gap REJECTED as pure-gap - at identical gap 2.348, n=2.70 gives 0.3241 vs (2.58, 0.232) 0.3606, so **(g_n, g_s) stay separate axes**; gap-quartic preferred over inverse-gap at the n<2 corner (0.589 measured vs 0.530 predicted). s_v per-plane split: more V-side flare improves load (0.3117 at s_v 0.45 vs neutral 0.3243 vs 0.3457 at 0.25); the split path itself is NOT a no-op (neutral 0.3243 vs archived absent-key parent 0.396) - path-scoped comparisons only.
+- **v2p rollback depth (measured):** at the W1 leader, deepening H is mildly worse (2.67 vs 1.77-class), deepening V clearly degrades V steadiness (4.14) and drifts the V angle, shallow falsifier degrades sharply (corridor miss). The leader already sits at the interior optimum - **composition A dose search closed, axis kept** for composition C registration.
+- **rows_bb_v1 hybrids (first cross-family screens):** control 12.24 → bb_h065 8.69 → bb_h100 7.71 (screen J, v11cd brief); V-backbone addition costs (+3.1). Candidates for verify-stage promotion: bb_h065/v000, bb_h100/v000.
+- **FAV008 axial:** both h_exit extremes (0.30/0.49) lose to their parents on both parents (6.20/5.57 vs 4.63; 10.49/7.19 vs 6.83) - consistent with the 0.38-0.42 interior optimum; the D-package centre cell remains the one unsolved confirm.
+- **Discovery tooling (reusable):** 1263-row v2p dataset assembled (seed-vs-eval knob bug fixed en route); ARD Matérn-5/2 GP LOAO MAE H 0.074°/V 0.053° (ridge2 0.158/0.116) after the unit-cube normalization fix - the raw-unit ARD fit silently pins (crowe screen self-check 0.199→0.046); loop scripts `discover_loop.py`/`analyze_group2.py` exercised end-to-end on real results; Composition-C dossier + pre-registration tests in scratch (mechanical once the freeze lifts - now lifted).
+- **ShinkaEvolve:** bounded grammar PoC, corrected protocol, two runs - NO MARGIN (equal best, guided mean slightly better only). Revisit only after composition C registration expands the grammar. TabICL STOP stands; SMT/SALib DEFER.
+- **Next:** composition C registration (checklist in scratch `06_registration/`), bb_h verify-stage promotion, the FAV008 centre solve, third-root Crowe dose (higher n at parent s).
+
+## 2026-12-11 (research join) - Scientific AI Rev 5.2/5.3: geometry discoveries, dispositions, ready package
+
+- **Status:** research-only scratch programme complete; no production module/config/queue/lock, no GPU solve, no sealed rep3 row. Scratch is git-ignored; the durable summary is [Scientific AI Rev 5.2/5.3 handoff](handoffs/HORNFAB_SCIENTIFIC_AI_REV53_2026-12-11.md). No production code was added, so CODE_MAP is unchanged; INDEX gets this one handoff line.
+- **Representation (decisive):** native generator knobs vs the frozen F1/F2/F3 ratios, same rows/folds: FAV008 H-RMS GP MAE 0.630 vs 1.962 (R2 0.881 vs -0.109); Crowe LOAD 0.0268 vs 0.1054 (0.939 vs 0.164). A compact 8-9 descriptor set loses 1.07-3.22x MAE and is not a literal shared vector.
+- **PySR on native knobs:** FAV008 leave-one-root-out structures put an interior `g_h_exit_frac` optimum at 0.3949/0.3941 (1-D quadratic check 0.380/0.403/0.424); fold equations test MAE 1.698/1.784 vs quadratic ridge 0.798/0.946. Crowe form `1.354/(g_n-g_s)^4 + 0.0476*(g_a_h+g_a_v) - 2.624`, per-fold refit R2 0.908/0.883, MAE 0.0372/0.0354; better than linear ridge (0.047/0.052), close to quadratic (0.028/0.021).
+- **Replay:** the pre-registered isotropic GP loses to random (+0.0848/+0.0854 deg simple regret; 34/68 flat steps); a healthy Matern/ARD GP gives -0.0923 deg / -0.0239 AUC (2/2/0, 4 paired units) - kernel health, not an information limit.
+- **TabPFN:** native knobs are a tie on FAV008 (0.4938 vs GP 0.4975 MAE) and a win on Crowe-X (0.0139 vs 0.0203) at ~0.19 s/row; offline only. Production GP is ARD Matern-5/2 with one MLL attempt; a bound-pinned flat fit would still pass finite-only gates - report-only diagnostics proposed, no rewrite.
+- **Dispositions:** FAV h_exit/h_entry optima CONTINUE; H/V alignment DEFER (unconfirmed); Crowe form CONTINUE (third root needed); descriptors STOP as replacement; C1 coupled transition CONTINUE; C2 body/termination hybrid DEFER (recipe ready); C3 area/aspect DEFER; TabICL/Shinka STOP.
+- **Ready package:** `scratch/scientific_ai_rev3_2026-12-10/08_rev53/D_package/` - 10 screen candidates (2 parents x 2x2 h_exit/v_entry + centre) + 2 archived controls; 10/10 dry-run preflight OK (5,295-5,552 dofs, cap 8,900). Not launched; owner authorization and GPU window required. 2-4 verify solves only if the screen shows a clear, consistent improvement.
+- **Holds:** D-package authorization/window, a third Crowe root, production GP diagnostics. No ranking or production adoption is proposed.
+
+## 2026-12-11 (03:07 ET) - Owner-directed horn+woofer block staged and queued after r2
+
+- **Research first:** `docs/evidence/sys_block_2026-12-11/{PLAN.md, PREREGISTRATION.md}`. State: no admissible system winner (all crossover cases `admissible_rows: []`), ideal-piston woofer, no measured two-way, no real driver model. The block is research-grade system characterization and model prioritization, **not** speaker optimization or a build claim.
+- **Adapters:** `library_leaders.py` (leader -> library case, EPW=8, frozen J6 poses, identity/ambiguity refusals, `--run-name`) and `library_overlay.py` (one accel->velocity conversion, raw DSP sum, `sin(theta)` balloon weights, J8 `readout`). 28 block tests + 148 existing system tests pass; no GPU.
+- **Free matched 10/12 diagnostic (CPU, pre-registered):** 22 EPW=6 cases, 132 width rows, 44 E_level rows, 44 raw sums, 0 refusals. Every row `fixed_pose_control`, `absolute_spl=false`, D-20 diagnostic only; 900 Hz H cone width 10in 107.7-138.5 deg vs 12in 99.8-124.4 deg. No winner.
+- **Queue:** controller swapped 35932 -> 24536 at 03:07 ET (controller-only stop; r2 runner 3700 preserved), order `r2 -> system8 -> r3 -> r4`; `system8` dry-run exit 0. The four installed fixed-pose leader cases moved from r3 into system8 J2 (no duplicate spend). J3 deferred (horn-identity confound); J5 runs pinned exactly. Live r2 unchanged.
+
+## 2026-12-11 (02:36 ET) - Successor r2 LIVE (owner-authorized restart)
+
+- Controller pid 35932 detached; `runs/nights/queue_campaign_home_2026-12-11_successor.log` shows `starting campaign_home_2026-12-11_r2`; chain r2 -> r3 -> r4.
+- Gates admitted: disk 93.42 GiB; `requires` on the P1 pair + 748a (30/30/32 valid, coherent checkpoints, run-id pins).
+- First resume `n420_d5f6_fit_c2` (`--resume runs/20261211T003653Z-screen-b5551e --budget 153`); the stale lock pid 39788 was taken over by the documented path and now names the live resume; first new row n=30 design `d1c88f079a6e`, objective 1.1961, not cached. GPU 1711/8188 MiB, 100% during the solve.
+- Runtime frozen: no imported-code or campaign-config edits until the queue completes or an integrity incident requires a pause. Old p1..p4 PAUSE files remain; successor nights have none.
+- Known setup-window limitation (OPEN, ISSUES has the exact fix): a resume writes `last_generation: null` until its first completed tell; a hard kill inside that window is a typed hold, not silent corruption. The live b5551e job completed its first tell (told 33, generation 3, `last_generation` present). The 189-row rosse cohort claim reproduces with the exact command recorded in ISSUES.
+
+## 2026-12-11 - Campaign closeout repair: scoring support, strict continuity, TuRBO/CMA-ME, gates and successor (CPU-only)
+
+- **Status:** branch `task/closeout-scorer-queue-2026-12-10`, HEAD `4d4371c1` + this commit. Focused validation: 346 + 236 + 180 production-lane tests (0 failed; 6 BoTorch capability skips in the production lane) and 64 in the sanctioned bayes lane (0 skipped); four strict-resume checks, P1 gate admission and three night dry-runs exit 0. No GPU/solve/mesh/launch; the stale lock was not touched. Owner authorization for restart still required.
+- **A (scoring):** Q-F is latent, not material - 127/127 P1 responses have full in-band impedance support, load 0, rank delta 0 on the 85 F rows. `home_w1_v1` semantics frozen; additive `fit_load_status`/`fit_size_status` support keys and an exact replay test (17) pin it. D-25.
+- **B1 (continuity):** all four narrow runs are strictly resumable at HEAD (stored `spec_sha` reproduced, 0-dispatch replay, bit-identical pending-generation vectors). Fixed a resume-only `generation` double-advance (one guarded line) that would have refused the next chunk; bounded paid-work tails 7/7/9/9 recorded and compensated at staging (153/153/151/151 -> 160 physical). D-24.
+- **B2 (TuRBO):** production `b5-journal-v2` verified (no defect); benchmark now journals exact x before evaluation with idempotent recovery; `bo/cohort.py` strict typed admission (normalize refusal, identity/dedup/constant/nonfinite, exact vs reconstructed) and one bounded fit retry. Archived rosse cohort 189 rows fits on reconstructed coordinates (the original crash is not byte-reproduced). `turbo_follow` consumes the admission and holds typed below 100 rows.
+- **B3 (CMA-ME):** opt-in `cma-me-archive-v4-w1` (W1 H 75-85 / V 45-55, 1 deg cells) added; legacy v3 archives byte-compatible; mixed/swapped pairs refused. New `qd_n420_d5f6_w1.yaml` (150 valid) admitted.
+- **C (orchestration):** gate receipts use actual valid unique rows and typed 0/75/124 classes; `resume_latest` requires an explicit pinned run (`--check`, no dispatch); lane coverage rejects double skips and pass+error; `night_status` labels F vs J; readout uses solved-mesh `size_feasibility` and support; promotion builds an explicit W1 candidate list plus native control; `turbo_follow` uses canonical W1. **Runner:** a protected advisory keeps polling (a later refusal storm still stops), NaN/Inf is a refusal, and the scoped protected-lanes file covers the four narrow configs only.
+- **Successor:** `runs/nights/campaign_home_2026-12-11_r2/r3/r4.yaml`, manifest `docs/evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md`. r2 narrow continuation + verified resumes + TuRBO/CMA-ME W1; r3 compact/hybrids + fixed-pose installed controls; r4 conditional on the frozen 0.10 deg gate. V2A, W400-J and ATH held. No launch.
+- **Backlog:** controller policy v2 (doc 12 historical section), strict `lib_shas {}` weakness, additive tail-reconciliation field, `home_w1_v1` knowledge registration. See ISSUES.
+
+## 2026-12-11 - W400 close-out: D-15 identity, preflight hardening, geometry packet (CPU-only)
+
+- **Status:** branch `task/closeout-scorer-queue-2026-12-10`, HEAD `be6b5eb4` + this commit; 180 focused tests pass; `ruff` clean; no GPU/solve/mesh/launch. Independent `horn-verifier` PASS after two audit rounds.
+- **D-15:** `objective/replay.py` adds path-free `brief_content_hash` (`brief-content-v1`), source-file provenance and inline-brief handling; `rundir`/`campaign_size_policy` add the field additively; legacy `Brief.brief_hash`, the 12-char catalog hashes and score identity are untouched. 13-config Brief==dict matrix; the historical-provenance resume hazard is documented in `NOTES_FOR_SENIOR.md`.
+- **Preflight:** seed-design hash + full generator-block hash, no-brief target/weights, `fitness`, warm-start/restarts, sigma/popsize/tolfun and more solver fields; malformed YAML is a reported load failure (exit 2); the four live control/CMA pairs remain `seed_baseline`.
+- **Geometry:** nine W400 configs + three follow-ons (`v2p_broad`, `crowe_x_expanded`, ATH `s1/s2` research-only); 12/12 size policy and preflight exit 0; seed hashes unchanged; follow-ons geometry-only (v2p 81/15, crowe_x 96/0, ATH 96/0 via `resolve_geometry`).
+- **Mapping:** `scratch/closeout_queue_2026-12-10/geometry/SUCCESSOR_QUEUE_MAPPING_2026-12-10.md` splits W400-J from W500-F and P3 carry-over; no successor YAML (would duplicate P3 or mix identities). The V2A non-CD reference is diagnostic-only.
+- **Holds:** budget ruling, D-21 J/F successor decision, V2A hold/isolate, full-mesh for the two new arms, ATH cohort, stale GPU lock pid 39788 (not removed), tracked-vs-scratch brief path. Handoff: [W400 close-out](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md); ledger: [D-15/preflight](evidence/closeout_2026-12-10/D15_AND_PREFLIGHT_LEDGER_2026-12-10.md).
+
+## 2026-12-10 (22:47 ET) - Signed fold study: provisional evidence preserved (CPU-only)
+- 100/100 screen responses, 45 paired contrasts, 5/5 parity; W1 profile 816cb3e56efdf5dd. A/B and roll unbeaten on W1, finish V out3 3.394 -> 2.821 deg (H 75.73 +/-2.82, V 50.11 +/-2.25). Only three modified arms beat their parent's W1 worst RMS with both mean angles in the window; all finish. This qualifies item 4 of 07_GPU_QUEUE_REFILL (leading A/B locally stable, not every parent).
+- Outward lower diagonal spectral RMS 41/45 and transition-region RMS 43/45; inward higher sampled minimum Re(z) and lower complex plane-wave reference mismatch 45/45. Dependent pairs, sparse 8 kHz screen, ideal source, no interior fields or causation, no universal geometry rule. Historical SHA 118fae69, no provenance sidecars, D-11 non-poolable; beak replay refusal unchanged.
+- Evidence [fold study](evidence/fold_study_2026-12-10/README.md), audit.py + audit.json (per-arm hashes), [literature/next experiment](evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md), [KH-045](knowledge/claims/KH-045_signed_body_sculpt_screen_tradeoff.md) unreviewed. Corrected Dong/Doc/Felix 2024 and verified Xiao et al. 2023 attribution without changing legacy source IDs. Cross-linked family cards and catalogs. Proposed area-preserving study and compact/diverse controls are HOLD, not staged. No GPU/mesh, queue, solver/scorer, contract or git mutation. Parent integrator to review shared docs before commit.
+
+## 2026-12-10 (21:40 ET) - Phase 4.1-4.5 complete (WP7a placement); gate G1 verified PASS
+
+- **Phase 4.1-4.5 (D-06, R-12..R-15; Agent S):** tests first, then `exact_triangle_box_v2` added
+  additively to `system/boundarylab/collision.py` (v1 byte-identical), new `system/placement/**`
+  (policy v1 record, F1-F4 predicates with witnesses, deterministic frontier), the phase-seed sign
+  fixed to `arg(horn) - arg(woofer)` (diagnostic; not a stored identity), ~1.3 MB vendored fixtures,
+  and `docs/evidence/placement_frontier_2026-12-10/`. Focused `tests/system/placement` +
+  `tests/system/test_clearance.py`: **62 passed, 0 failed, 0 skipped** (junit
+  `placement_phase4_reconcile.xml`); adjacent system suites 97 passed; mutation harness **8/8 killed**.
+  Clearance tests no longer skip on the gitignored `system_runs/`. Two findings recorded in
+  `NOTES_FOR_SENIOR.md`: a v1 edge-witness defect (v1 frozen; v2 corrects it) and a
+  `test_assembly_pose.py` vendored-fixture patch for its owner.
+- **Gate G1 verified PASS** by the independent verifier from primary artifacts: 1.1 revert recorded,
+  1.2 parity log + bounded re-run identical, 1.3 allowlist tool-authorship proven byte-for-byte,
+  1.4 refusal reproduced, 1.5 13/13 provenance tests, 1.6 cohort counts reproduced. Findings
+  reconciled here: the committed beak probes now find the repo root from their own location
+  (verifier F2), `phase0_state.txt` now carries the real 0.2 bytes instead of a command-less
+  transcript (F4), and the latent parity-tool ambiguity gap is recorded as OPEN with its exact repair
+  (F1). F3/F5/F6 wording tightened in the evidence files.
+- **4.6 blocked** (edits `config.py`/mesher adapter; campaign live); G4 stays open until it lands.
+- **First live sidecar cohort audit (D-11 in use):** 17 `provenance.json` entries so far. The 19:20 ET
+  `s4_probe` records `M hornlab_search/search/cma.py` + `M hornlab_search/search/rundir.py` (the Q2
+  edits were uncommitted when it started) — the only job with search-code dirty paths; Q2 adds only
+  the sidecar write, not scoring. Every later job is search-pure (dirty paths are `system/` only, which
+  the search does not import), so the campaign's search implementation is one state.
+- Also in the follow-up commit: the G1 reconciliation artifacts themselves (runnable probe copies,
+  the real phase-0 output bytes, tightened wording in `beak_identity.md`/`cohorts.md`).
+
+## 2026-12-10 (21:38 ET) - D-13 adopted: project preset `ollama-cloud-flash`
+
+- Owner answered D-13: adopt the working-tree preset. Committed `.opencode/oh-my-opencode-slim.json`
+  (preset `ollama-cloud-flash`, models `ollama-cloud/deepseek-v4.1-flash`; preset blocks byte-identical
+  to the umbrella mirror) and updated the AGENTS.md "Agent routing" line. Plugin validator `doctor`
+  exits 0 and reports `[preset] ollama-cloud-flash ✓` for both project layers.
+- The umbrella mirror `C:/Users/hunte/Hrns/.opencode/oh-my-opencode-slim.json` already contains the
+  same preset blocks; that umbrella directory is a git repo with no commits yet (`.opencode/` is
+  untracked there), so nothing was committed in it.
+
+## 2026-12-10 (19:58 ET) - Parity 100 % identical; d6fb8c allow-listed by the tool; Phase 6 premise broken
+
+- **1.2 parity rebuild (D-02, S-02):** 1148 designs, 1185 s, exit 0. `identical` every design with a saved mesh; `different 0`, `failed 0`, `ambiguous 0`; 6 `no_mesh` records. Per digest: 344c386e 14/14, 3ce85c 865/871 (+6 no_mesh), d6fb8c 200/200, 3c0e 63/63. Evidence `docs/evidence/closeout_2026-12-10/phase1_parity.md` (log is UTF-16).
+- **1.3 allowlist:** condition met (every d6fb8c design identical) -> `--write-allowlist` run; tool added `d6fb8c3a1154be44…` (200 identical) and refreshed the counts/dates of `344c386e…` and `3ce85c…`. Hand edits: none. The generator digest stays `3c0e…`; the beak census still refuses (`beak_v1_identity_drift`), so C stays closed.
+- **Phase 6 finding (D-09):** the four `C:/Users/hunte/Hrns/.hf_stage_hunter*` folders are already **empty** (0 files, Force-checked; last write 09:23-09:24 ET, before the plan was authored). This pass deleted/moved/uploaded nothing. The public HF dataset still holds `labs/hunter-4060/{manifest,text,solve,dataset}` tars; `manifest-000.tar` restored with `dataset/MANIFEST.json` byte-identical (sha256 `96950827…`). A full content restore (1.9-2.2 GB per tar) is an owner decision. `F_SUMMARY.md`, `f_manifests/` (zero-line manifests).
+- Phase 4 (WP7a placement) delegated to `horn-systems`; it is editing `system/boundarylab/collision.py`, `system/crossover_study.py` and `tests/system/test_clearance.py` in its own scope (not part of this commit).
+
+## 2026-12-10 (19:40 ET) - Code agent: S.3 green, Q2 provenance sidecar, phases 0-2.2 recorded
+
+- **S.3 (D-21 G-S3):** full offline suite `runs/junit/closeout_S3_full.xml`: 7440 passed / 58 failed / 40 skipped / 4 errors in 574 s; ID-level vs `baseline_2026-12-01.xml`: **0 new failures**, 13 baseline failures now pass. The 62 non-pass IDs are the BoTorch/gpytorch capability group for the bayes lane (D-04); one new capability skip (`two_way_library[turbo]`). Evidence `docs/evidence/closeout_2026-12-10/S3_full_suite.md`.
+- **Phase 0:** 0.2 digest `3c0e0079...` + True; inventory 1148 designs, multi_digest 0; grid diff empty; PRs #85-88 MERGED, #89 CLOSED. 0.5 worktree inventory written (build lane 124 untracked STEP; cleanup/explorer clean; hungry-sinoussi branch not in main). 1.1 ISSUES P0 re-apply closed WONTFIX (D-02).
+- **Q2 (D-11) provenance sidecar:** `rundir.write_run_provenance()` -> `<run_dir>/provenance.json` (`hornfab-run-provenance-v1`, one entry per start/resume: git head/branch/dirty/porcelain sha/scoped dirty paths, import path, interpreter, generators-tree sha256, family digest, config sha, path-free brief hash; best effort, never raises). Wired at `cma._prepare`, the CLI verify new-run block and `gui.study_jobs.prepare_verify_run`; `run.json` keys unchanged. 13 new tests; `--target search` 1182 passed / 47 failed / 27 skipped / 4 errors in 649 s, all 51 non-passes the pre-existing BoTorch capability group (51 in the same 128 files in S3; 18/18 captured IDs match; full-suite rerun is Phase 2.3).
+- **1.4 (D-03):** beak_v1 strict intake: 201 distinct knob vectors -> 200 distinct rebuilt designs (0 collapsed); the only recorded-vs-rebuilt diff is `params.grid.rows.parent_rows.implementation_sha256` (historical 3ce85c/d6fb vs today 3c0e) -> typed refusal `beak_v1_identity_drift`; C stays closed. Evidence `docs/evidence/closeout_2026-12-10/beak_identity.md`.
+- **1.6:** 130 runs in 2026-12-09T20:00Z..2026-12-10T23:59Z; 118fae69 (102), 0d1e30f6 (17), 23ccca8b (3), a0d75877 (8); the first three non-poolable per D-11. `cohorts.md`.
+- **2.1:** install-check.yml run 48679533370 **success** on macOS + Windows (3m10s); doctor 12 checks, 2 failed = backend + gpu (the allowed set); versions in `phase2_install_check.md`.
+- **2.2:** `tools/agent/lane_coverage.py` (union coverage, capability/env-gate classes, `--routed ID=ISSUE`) + 9 synthetic-XML tests; the two real full-suite lanes wait for an idle machine.
+- **1.2** native parity rebuild running (`parity_rebuild.log`); allowlist write only if every design is identical.
+- Campaign paused by owner at 19:22 ET (`runs/nights/campaign_home_2026-12-11_p1/PAUSE`) so this commit is the single code state the campaign resumes on; PAUSE removed after the push.
+- Also in this commit: the D-07 `mounting.aperture_blend_mm` owner amendment in AGENTS.md (Phase 4.6 precondition; sanctioned key, default 0 unchanged).
+
+## 2026-12-10 (19:20 ET) - Home campaign LAUNCHED (owner yes)
+
+- `campaign_home_2026-12-11_p1..p4` launched 19:20 ET, controller pid 22700, log `runs/nights/queue_campaign_home_2026-12-11.log`; pre-launch lanes free, VRAM 1146 MiB. First jobs: disk gate (admitted), `s4_probe` (scorer end-to-end) then `g_s4`.
+- Code freeze on imported `hornlab_search/` while it runs; code agent continues tests/docs and Q1-Q3, splice HF/source/TuRBO items after.
+- CODE_MAP: `search/home_fitness.py`; INDEX: campaign manifest; ACTIVE_STATE: live night.
+
+## 2026-12-10 (20:00 ET) - 4-night Home campaign staged for sign-off (NOT launched)
+
+- `docs/evidence/campaign_home_2026-12-11/MANIFEST.md`: nights p1-p4 (~3.5-4 days), upgraded scorer on
+  every new search, ~half the search time on sub-420/sub-400 arms, matched v11-vs-fitness pilot,
+  Crowe-neck pilot, CMA-ME, TuRBO, Crowe-X, biradial, 500-class hybrids, horn+woofer installed controls.
+  Pausable (chunked resumes + PAUSE file). Dry-run exit 0 for all four; size admission all pass.
+- Archive W1 scan (22,538 solves): no sub-400 design <= 3 deg; best <=420 is 2.75 deg; V 45-60 or H 70-85
+  windows add nothing at <=420 mm; the H plane limits narrow horns. HF/source brackets not staged.
+- Refill night (07) superseded.
+
+## 2026-12-10 (19:10 ET) - Phase S upgraded Home scorer; plan split between a code agent and the queue agent
+
+- **Phase S (D-21, owner yes):** opt-in `search.fitness: home_w1_v1` (`search/home_fitness.py`;
+  config parse; evaluator hook after size5). F = W1 A1 + load hinge/3 + angle miss + size5, capped
+  500; unmeasurable 700; failures 1000; v11 J kept in `terms.J_v11`. No objective version.
+  AGENTS.md owner amendment sanctions the key (and `mounting.aperture_blend_mm`).
+- **Evidence:** 8 unit tests; screen->verify |dF| <= 0.011 on five verify leaders; Spearman(F, W1)
+  0.96 vs 0.47 for J on cma_a; size-policy admits it; targeted 335 passed / 0 failed / 0 skipped.
+  Full offline suite (S.3) and GPU gates S4/S5 open.
+- **Plan:** Phase S placed before any GPU queue; D-21 rewritten (corrected, non-circular acceptance);
+  `08_CODE_AGENT_HANDOFF.md` hands phases S.3 and 0-6 to a second local agent with file ownership,
+  two-agent git rules and a no-runtime-edits-during-a-night rule. Queue work continues separately
+  (campaign gate script `docs/evidence/campaign_home_2026-12-11/gate.py`).
+
+## 2026-12-10 (evening) - Home goal met at verify tier under W1; refill queue staged, NOT launched
+
+- **W1 readout** (CPU, `HOME_POLICY_V1`, first connected -6 dB width) of the verify-tier responses
+  the `ig_promote_*` jobs already produced: `04d3561b8b20` 479 x 317 x 275 mm, H 77.46 +/- 1.77,
+  V 50.85 +/- 2.18, worst-plane RMS **2.18 deg**; `d22f9a6d46cd` 2.21; `cd7f1fa3199c` 2.40;
+  `63e75b9a7af8` 2.43; `8cebebf89fe7` 2.52; `d029476d576b` 2.85. The ISSUES goal (<= 500 mm,
+  windows, <= 3 deg per plane on the finer grid) is met in simulation (ideal source, unbaffled).
+- **Fitness misalignment:** Spearman(J, W1 worst RMS) 0.47 (cma_a) / 0.58 (cma_b); 0.57 / 0.70 after
+  an offline re-score under the home-goal brief. cma_a's best W1 by thirds 2.04 -> 2.13 -> 2.10; its
+  J winner beats its own seed by 0.03 deg. Resumes not staged.
+- **Refusals recorded:** the home-goal brief fails size-policy admission for search (J 1225 > half
+  the refusal penalty); every v2f `g_roundover_mm` > 0 on `d029476d576b` fails the meridian guard.
+- **Staged, not launched (owner hold for a parallel plan review):** `runs/nights/refill_home_2026-12-11.yaml`
+  - `hyb_ab` / `hyb_ba` knob-union hybrids (11 free, reseed brief, 150 evals each) + verify top 3 +
+  W1 readout; size5 admission, shape check, geometry preflight 64/64 and dry-run exit 0. Evidence
+  `docs/evidence/refill_home_2026-12-11/`; plan `07_GPU_QUEUE_REFILL.md`.
+- **New decisions:** D-21 V12-A integrated as a gated research fitness (no V12 code existed; A1 = W1;
+  Phase 3b); D-22 8-inch / dual 6-inch woofers deferred until the 10/12-inch pairing is dialled in.
+
+## 2026-12-10 (close-out) - senior decisions made and hardened into an executable plan
+
+- **Status:** docs only. The owner asked for the senior decision packet's owner questions to be
+  decided and turned into a plan a lower-reasoning orchestrator can run to completion. New package
+  [`docs/plan/closeout_2026-12-10/`](plan/closeout_2026-12-10/00_README.md): D-01..D-20 decided
+  with repo and external grounding, Phase 0-8 runbook with exact commands and gates, science
+  rulebook R-01..R-16, paste-ready agent briefs naming the skills each agent loads, acceptance
+  templates, sources with access levels (E1-E33; a Sonnet web-research pass, claims re-checked).
+- **Key decisions:** permanent `grid.py` revert (`3c0e...` is the identity; performance changes ship
+  as new versioned modules); `beak_v1` cohort = bounded repair (distinct rows collapse to one
+  re-materialised hash, so first suspect the intake reconstruction) with typed refusal fallback;
+  two validation lanes proved by union coverage (`tools/agent/lane_coverage.py`, to write); W1
+  first-connected -6 dB width is the headline (outermost = diagnostic), V band from 1600 Hz
+  approved, W3 policy ids derived from W1; WP7a placement policy v1 values fixed; new
+  `mounting.aperture_blend_mm` key via a dated amendment; run provenance sidecar `provenance.json`;
+  F verify-only; install-check dispatch; ranking across campaigns by W1, never J.
+- **Verified at authoring:** digest `3c0e0079...` accepted; lanes free, no running job;
+  `home_extension_2026-12-09` finished 11:59 ET exit 1; TuRBO failures are `GP fit failed:
+  ModelFittingError` and `GeneratedSpace.normalize: design was not produced by this space`;
+  `_phase_alignment_seed` sign is opposite to the WP7a/DspPoint contract; OpenCode preset in the
+  working tree is `deepseek-flash` (doctor exit 0), contradicting AGENTS.md (owner choice, D-13).
+- Updated: ACTIVE_STATE pointer, INDEX, integration-ledger post-merge status note, packet header
+  (decided + errata: commit `58b5a5a5`, checklist S-01..S-13). No code, GPU, install or deletion.
+- **Next:** Phase 0 steps 0.3-0.5, then Phase 1; the GPU queue refill (`07_GPU_QUEUE_REFILL.md`) is
+  researched and staged next, not launched.
+
 ## 2026-12-10 (later) - evidence and research artifacts committed for handoff
 
 - Added the waveguide RFC, the integrated Opus Rev2 dossier/plan/WP7a/oracle, the archive scoring

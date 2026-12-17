@@ -1,0 +1,16 @@
+== G-S1 screen vs verify stability (size penalty 0; reseed W500 brief fits all)
+04d3561b8b20 screen F=0.6849 (worst 2.14) verify F=0.6956 (worst 2.18) shift=+0.0108
+63e75b9a7af8 screen F=0.7659 (worst 2.44) verify F=0.7618 (worst 2.43) shift=-0.0040
+8cebebf89fe7 screen F=0.7756 (worst 2.49) verify F=0.7773 (worst 2.52) shift=+0.0018
+cd7f1fa3199c screen F=0.7638 (worst 2.36) verify F=0.7642 (worst 2.40) shift=+0.0004
+d029476d576b screen F=0.8939 (worst 2.80) verify F=0.9022 (worst 2.85) shift=+0.0083
+rank agreement screen->verify: kendall tau 0.8
+
+== G-S2 what the fitness would pick inside each J-driven run
+runs/20261210T081511Z-screen-cb8e6f n 164 spearman(F,W1worst)= 0.96 spearman(J,W1worst)= 0.468
+  best by F: 16bc6f629782 0.677 W1 2.04 | best by J: 04d3561b8b20 2.003 W1 2.14
+  load term nonzero rows: 0 angle-miss nonzero rows: 1
+runs/20261210T110453Z-screen-4b1fea n 139 spearman(F,W1worst)= 0.519 spearman(J,W1worst)= 0.584
+  best by F: 9fbac5b6df9f 0.701 W1 2.17 | best by J: 8cebebf89fe7 2.27 W1 2.49
+  load term nonzero rows: 0 angle-miss nonzero rows: 52
+size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_tw

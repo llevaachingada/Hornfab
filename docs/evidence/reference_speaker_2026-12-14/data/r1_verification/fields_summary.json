@@ -1,0 +1,9 @@
+{
+ "woofer_field_change_rms_db_700_1200_all_angles": 5.667791070956945,
+ "tau_ms": {
+  "800.0": 0.11044550732148303,
+  "900.0": 0.16012201676320906,
+  "1000.0": 0.25280739168592975
+ },
+ "note": "robust refit: run scripts/robust_q2.py-style search on both cases (separate step); clearances not tested by the runner: UNRESOLVED"
+}

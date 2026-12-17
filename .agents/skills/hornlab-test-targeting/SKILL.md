@@ -26,15 +26,20 @@ mesher/CAD/real-solve work and `FULL` when the change can affect anything, and n
 ## 2. Order of escalation
 
 1. Changed-path mapping, then the focused file(s) it names.
-2. `--target <core|gui|mesh|search|research|native>` for the touched subsystem (serial, pinned
-   caps).
+2. `--target <core|gui|mesh|search|research|native>` for the touched subsystem (serial by default,
+   pinned caps). For a substantial safe offline selection, explicitly use `--workers 2` or `3`
+   when resources permit; native remains serial. A live full-suite holder blocks parallel targets.
 3. `--full` only once, when the mapping says FULL or the change is genuinely cross-cutting. It
    takes `runs/.locks/test_runner_full.lock`; a second `--full` refuses with exit code 3.
 4. Never two full suites for one change, and never a duplicate full run "to be sure".
 
 Do not use `-n auto`. Every mode sets `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`,
 `MKL_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS` to 1; dropping them inflates
-the parallel suite ~1.8x (measured 2026-11-13). `--workers` defaults to 6; 8 was measured slower.
+the parallel suite ~1.8x (measured 2026-11-13). Full-suite workers default to 6; 8 was measured
+slower. Offline targeted and mapped selections default to serial and accept explicit 1–4 workers;
+native stays serial. Mapped FULL uses the full-suite worker policy and locking runner.
+Use `git grep` / `git ls-files` and named paths for searches; consult existing JUnit timings before
+running another benchmark.
 
 ## 3. Native is a category, not a skip
 
@@ -59,7 +64,7 @@ run a broad suite merely to validate a prompt or a docs change. If a test fails 
 capability is missing, that is a capability gap, not a pass:
 
 - optional BoTorch/gpytorch engine absent → `capability_missing` / `Unavailable` (see
-  `docs/handoffs/TEST_FAILURES_HANDOFF_2026-12-02.md` §1);
+  `docs/archive/2026-12/TEST_FAILURES_HANDOFF_2026-12-02.md` §1);
 - `requires_ribs` in `tests/conftest.py` skips when the optional `[qd]` extra is not installed;
 - `pytest.importorskip` on torch/botorch/gpytorch marks the test unrun, never green.
 

@@ -5,9 +5,12 @@ adapter and Lane B's plan land): no solver, no GPU, no Boundary Lab, no file IO.
 """
 from __future__ import annotations
 
+import hashlib
+import itertools
 import json
 import math
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -16,8 +19,11 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from hornlab_search.meh import dsp as meh_dsp  # noqa: E402
+from hornlab_search.system import calibration as CAL  # noqa: E402
+from hornlab_search.system import combine  # noqa: E402
 from hornlab_search.system import contracts as C  # noqa: E402
 from hornlab_search.system import crossover_study as X  # noqa: E402
+from hornlab_search.system import dsp as sys_dsp  # noqa: E402
 from hornlab_search.system import reference  # noqa: E402
 
 # A stored grid that contains every allowed crossover centre exactly (no interpolation).
@@ -927,3 +933,660 @@ def test_a_frequency_shaped_record_is_not_treated_as_flat() -> None:
                          "woofer": {**shaped.to_dict()["channels"]["woofer"],
                                     "transfer_re": [0.353] * n}},
         })) is False
+
+
+# --------------------------------------------------------------------------- terminal preview
+#
+# The terminal preview is exercised on synthetic fixtures only: no stored solve, no GPU, no
+# Boundary Lab call. The "validated terminal" fixtures declare provenance values so the gate's
+# accept/refuse logic is testable; they are contract fixtures, not evidence that such an
+# artifact exists (none does in this checkout - see the diagnostic marker test).
+
+_PREVIEW_FREQS = np.array([400.0, 500.0, 800.0, 1000.0, 2000.0, 2500.0])
+_TERMINAL_BAND = (400.0, 2500.0)
+_TERMINAL_GEOMETRY = "geom-terminal-1"
+_TERMINAL_DOMAIN = "observation:probe:on_axis_2m"
+_PINNED_BL_COMMIT = "15f9a89245a9adfec8c2f0006c164953ce381e58"
+_PRODUCER_COMMIT = "0123456789abcdef0123456789abcdef01234567"
+
+#: Per-test directory for the retained producer manifests the fixtures write.
+_PRODUCER_STORE: Path | None = None
+_ARTIFACT_SEQ = itertools.count(1)
+
+
+@pytest.fixture(autouse=True)
+def _terminal_producer_store(tmp_path: Path) -> Iterator[Path]:
+    """Give every test its own directory for the retained producer artifacts it writes."""
+    global _PRODUCER_STORE
+    _PRODUCER_STORE = tmp_path
+    try:
+        yield tmp_path
+    finally:
+        _PRODUCER_STORE = None
+
+
+def _retain_manifest(payload: dict) -> tuple[str, str]:
+    """Write one retained producer manifest; return ``(path, sha256 of its own bytes)``."""
+    assert _PRODUCER_STORE is not None, "the producer store fixture is not active"
+    path = _PRODUCER_STORE / f"manifest-{next(_ARTIFACT_SEQ)}.json"
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+    return str(path), hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _terminal_identities(*, geometry: str = _TERMINAL_GEOMETRY,
+                         domain: str = _TERMINAL_DOMAIN) -> dict:
+    return {"case_id": "case-terminal-1", "project_id": "proj-terminal-1",
+            "solve_id": "solve-terminal-1", "source_geometry_hash": geometry,
+            "domain_id": domain}
+
+
+def _terminal_basis(per_input: str, *, frame: str = _TERMINAL_DOMAIN,
+                    geometry: str = _TERMINAL_GEOMETRY) -> C.SourceBasis:
+    return C.SourceBasis(per_input=per_input, distance_m=2.0, origin_xyz_m=(0.0, 0.0, 0.0),
+                         angular_frame=frame, source_geometry_hash=geometry)
+
+
+def _terminal_response(horn, woofer, *, per_input=("V_rms", "V_rms"),
+                       provenance: dict | None = None,
+                       fidelity: str = "COUPLED_VENTED_FEM_BEM_LEM",
+                       geometry: str = _TERMINAL_GEOMETRY) -> C.SystemResponse:
+    """Two excitation fields on the preview grid, one filter-able column per direction."""
+    nf = _PREVIEW_FREQS.size
+    h = np.asarray(horn, dtype=np.complex128)
+    w = np.asarray(woofer, dtype=np.complex128)
+    h = h.reshape(nf, 1) if h.ndim == 1 else h
+    w = w.reshape(nf, 1) if w.ndim == 1 else w
+    assert h.shape == w.shape and h.shape[0] == nf
+    nobs = h.shape[1]
+    frame = _TERMINAL_DOMAIN if nobs == 1 else "cartesian_dirs"
+    if nobs == 1:
+        directions = np.array([[0.0, 0.0, 1.0]])
+    else:
+        az = np.linspace(-0.6, 0.6, nobs)
+        directions = np.stack([np.sin(az), np.zeros(nobs), np.cos(az)], axis=1)
+    return C.SystemResponse(
+        frequencies_hz=_PREVIEW_FREQS.copy(),
+        excitation_names=("excitation:horn", "excitation:woofer"),
+        p_by_excitation={"excitation:horn": h, "excitation:woofer": w},
+        excitation_bases={"excitation:horn": _terminal_basis(per_input[0], frame=frame,
+                                                             geometry=geometry),
+                          "excitation:woofer": _terminal_basis(per_input[1], frame=frame,
+                                                               geometry=geometry)},
+        p_total=None, magnitude_screen=None,
+        observation_directions=directions,
+        observation_angles_deg=None,
+        fidelity=fidelity,
+        physics_provenance=dict(provenance or {}),
+        data_quality={"quality": "SYNTHETIC"},
+    )
+
+
+def _terminal_record(*, transfers: dict | None = None, inputs=("V_rms", "V_rms"),
+                     kind: str = "user_complex", quality: str = "DRIVER_INFORMED",
+                     scenario: str = "REAL_DRIVER_INFORMED",
+                     provenance: dict | None = None,
+                     identities: dict | None = None) -> "CAL.CalibrationRecord":
+    nf = _PREVIEW_FREQS.size
+    transfers = dict(transfers or {})
+    channels = {}
+    for name, unit in zip(("excitation:horn", "excitation:woofer"), inputs):
+        transfer = np.broadcast_to(
+            np.asarray(transfers.get(name, 1.0 + 0.0j), dtype=np.complex128).reshape(-1),
+            (nf,))
+        channels[name] = {
+            "input_unit": unit, "output_unit": "Pa", "target_per_input": "V_rms",
+            "freq_hz": [float(f) for f in _PREVIEW_FREQS],
+            "transfer_re": [float(v.real) for v in transfer],
+            "transfer_im": [float(v.imag) for v in transfer],
+            "delay_ms": 0.0, "gain_db": 0.0,
+        }
+    declared = {"driver_transfer_source": "identified", "method": "synthetic test fixture"}
+    declared.update(provenance or {})
+    return CAL.CalibrationRecord(
+        kind=kind, channels=channels, frequencies_hz=tuple(float(f) for f in _PREVIEW_FREQS),
+        reference_v_rms=1.0, polarity=1, time_convention=C.TIME_CONVENTION,
+        validity_band_hz=_TERMINAL_BAND, quality=quality, provenance=declared,
+        identities=dict(identities or _terminal_identities()),
+        assumptions={"delay_ms": 0.0, "gain_db": 0.0}, scenario=scenario)
+
+
+def _unit_record(response: C.SystemResponse, *, band=_TERMINAL_BAND) -> "CAL.CalibrationRecord":
+    """The declared unit sandbox record (relative-only; never a validated terminal claim)."""
+    return CAL.unit_normalized_record(
+        response=response, coefficient=1.0, identities=_terminal_identities(
+            geometry=str(response.excitation_bases[response.excitation_names[0]]
+                         .source_geometry_hash)),
+        validity_band_hz=band, description="terminal-preview test fixture")
+
+
+def _terminal_filters(*, horn_delay_ms: float = 0.0, woofer_delay_ms: float = 0.0,
+                      woofer_gain: float = 1.0, woofer_polarity: float = 1.0,
+                      phase_rad: float = 0.0) -> dict:
+    f = _PREVIEW_FREQS
+    horn = np.exp(-2j * np.pi * f * horn_delay_ms * 1e-3)
+    woofer = woofer_gain * woofer_polarity * np.exp(
+        -2j * np.pi * f * woofer_delay_ms * 1e-3 + 1j * phase_rad)
+    return {"excitation:horn": horn, "excitation:woofer": woofer}
+
+
+def _bl_provenance(*, solve_kind: str = "coupled_bem_fem", status: str = "complete",
+                   reader_commit: str = _PINNED_BL_COMMIT,
+                   conversions: tuple | None = None,
+                   source_geometry_hash: str = _TERMINAL_GEOMETRY,
+                   domain: str = _TERMINAL_DOMAIN,
+                   digests: bool = True,
+                   producer_commit: str | None = _PRODUCER_COMMIT,
+                   retain: bool = True,
+                   digest_mismatch: bool = False) -> dict:
+    """A Boundary Lab result block whose producer commit is bound to a retained manifest.
+
+    ``retain=False`` leaves the digests declared but retains nothing (the reader-commit-only
+    counterexample). ``digest_mismatch=True`` declares a digest that the retained bytes do not
+    hash to. ``producer_commit=None`` retains a manifest without the producer's own field.
+    """
+    manifest = "a" * 64 if digests else None
+    compiled = "b" * 64 if digests else None
+    if conversions is None:
+        conversions = tuple(
+            {"excitation_id": name, "from_per_input": "V_rms", "to_per_input": "V_rms",
+             "to_unit": "Pa", "from_unit": "Pa", "factor": 1.0,
+             "basis_declared_by": "compiled-system"}
+            for name in ("excitation:horn", "excitation:woofer"))
+    bl = {
+        "status": status,
+        "solve_kind": solve_kind,
+        "manifest_sha256": manifest,
+        "compiled_system_sha256": compiled,
+        "project_sha256": "c" * 64,
+        # The reader's installed revision: the pinned commit here, so an implementation that
+        # substituted it for the producer's commit would pass silently.
+        "bl_install_commit": reader_commit,
+        "source_geometry_hash": source_geometry_hash,
+        "source_pins": [["src/blab/system_solve.py", "215-230", "d" * 64]],
+    }
+    if digests and retain:
+        payload = {"schema": "boundary-lab-headless-result", "schema_version": 2}
+        if producer_commit is not None:
+            payload["producer_commit"] = producer_commit
+        path, digest = _retain_manifest(payload)
+        bl["manifest_path"] = path
+        bl["manifest_sha256"] = "f" * 64 if digest_mismatch else digest
+    return {
+        "source": "boundary_lab_headless_result",
+        "domain": {"domain_id": domain},
+        "bl_result": bl,
+        "unit_conversion": list(conversions),
+    }
+
+
+def _validated_identities(provenance: dict) -> dict:
+    bl = provenance["bl_result"]
+    return {"case_id": "case-terminal-1", "project_id": bl["project_sha256"],
+            "solve_id": bl["manifest_sha256"],
+            "source_geometry_hash": bl["source_geometry_hash"],
+            "domain_id": provenance["domain"]["domain_id"]}
+
+
+def _motion_response(cone, port, horn, *, per_input=("normal_velocity_mps",
+                                                    "normal_velocity_mps",
+                                                    "normal_velocity_mps")):
+    """Cone/port/horn unit-velocity fields, all in one declared frame."""
+    nf = _PREVIEW_FREQS.size
+    names = ("excitation:cone", "excitation:port", "excitation:horn")
+    arrays = [np.asarray(values, dtype=np.complex128).reshape(nf, 1)
+              for values in (cone, port, horn)]
+    return C.SystemResponse(
+        frequencies_hz=_PREVIEW_FREQS.copy(),
+        excitation_names=names,
+        p_by_excitation=dict(zip(names, arrays)),
+        excitation_bases={name: _terminal_basis(per_input[index])
+                          for index, name in enumerate(names)},
+        p_total=None, magnitude_screen=None,
+        observation_directions=np.array([[0.0, 0.0, 1.0]]),
+        observation_angles_deg=None,
+        fidelity="COUPLED_VENTED_FEM_BEM_LEM",
+        physics_provenance={"source": "synthetic_motion_fixture"},
+        data_quality={"quality": "SYNTHETIC"},
+    )
+
+
+def test_terminal_preview_matches_an_analytic_complex_combination() -> None:
+    f = _PREVIEW_FREQS
+    horn = np.array([0.5 + 0.3j, 0.4 - 0.2j, 0.9 + 0.1j, 1.2 - 0.4j, 0.7 + 0.6j, 0.3 - 0.1j])
+    woofer = np.array([1.1 + 0.0j, 1.0 - 0.1j, 0.8 + 0.2j, 0.6 - 0.3j, 0.5 + 0.4j, 0.4 + 0.2j])
+    raw = _terminal_response(horn, woofer)
+    record = _unit_record(raw)
+    bank = _terminal_filters(horn_delay_ms=0.35, woofer_gain=0.25, phase_rad=np.pi / 3.0)
+
+    out = X.preview_terminal_sum(raw, record, bank)
+
+    expected = (horn * bank["excitation:horn"]
+                + woofer * bank["excitation:woofer"])
+    np.testing.assert_allclose(out.p_total[:, 0], expected, rtol=0.0, atol=1e-15)
+    # Two independent terms: neither branch is a power sum and no level is added.
+    assert not np.allclose(out.p_total[:, 0], horn * bank["excitation:horn"]
+                           + np.abs(woofer * bank["excitation:woofer"]), atol=1e-6)
+    assert out.p_total.shape == (f.size, 1)
+    assert np.iscomplexobj(out.p_total)
+
+
+def test_terminal_preview_applies_the_calibration_transfer_exactly_once() -> None:
+    horn = np.linspace(0.3 + 0.2j, 1.1 - 0.4j, _PREVIEW_FREQS.size)
+    woofer = np.linspace(1.2 + 0.0j, 0.4 + 0.3j, _PREVIEW_FREQS.size)
+    raw = _terminal_response(horn, woofer)
+    transfer = {"excitation:horn": 0.5 * np.exp(0.1j * np.arange(_PREVIEW_FREQS.size)),
+                "excitation:woofer": np.linspace(0.9, 0.6, _PREVIEW_FREQS.size) * (1 - 0.2j)}
+    record = _terminal_record(transfers=transfer)
+    bank = _terminal_filters(horn_delay_ms=0.1, woofer_gain=0.8)
+
+    out = X.preview_terminal_sum(raw, record, bank)
+
+    t_h = transfer["excitation:horn"]
+    t_w = transfer["excitation:woofer"]
+    expected = (horn * t_h * bank["excitation:horn"]
+                + woofer * t_w * bank["excitation:woofer"])
+    np.testing.assert_allclose(out.p_total[:, 0], expected, rtol=0.0, atol=1e-15)
+    # The transfer is applied once: a doubly applied transfer is a different number.
+    squared = (horn * t_h ** 2 * bank["excitation:horn"]
+               + woofer * t_w ** 2 * bank["excitation:woofer"])
+    assert np.max(np.abs(out.p_total[:, 0] - squared)) > 1e-3
+    assert out.physics_provenance["calibration"]["calibration_id"] == CAL.calibration_id(record)
+    assert out.physics_provenance["calibration"]["input_basis"] == {
+        "excitation:horn": "V_rms", "excitation:woofer": "V_rms"}
+    assert out.data_quality["calibrated"] is True
+    assert out.data_quality["calibration_quality"] == "DRIVER_INFORMED"
+
+
+def test_woofer_terminal_adds_cone_and_port_once_and_moves_them_together() -> None:
+    nf = _PREVIEW_FREQS.size
+    cone = np.linspace(1.0 + 0.2j, 0.4 + 0.1j, nf)
+    port = np.linspace(0.2 - 0.3j, 0.9 + 0.2j, nf)
+    horn = np.full(nf, 0.7 + 0.1j)
+    v_cone = np.linspace(0.05 + 0.01j, 0.02 - 0.004j, nf)
+    v_port = np.linspace(-0.01 + 0.02j, 0.03 + 0.005j, nf)
+    motion = _motion_response(cone, port, horn)
+
+    combined = X.combine_woofer_terminal(
+        motion, cone_excitation="excitation:cone", port_excitation="excitation:port",
+        cone_velocity_per_v=v_cone, port_velocity_per_v=v_port)
+
+    assert combined.excitation_names == ("excitation:horn", "excitation:woofer")
+    assert "excitation:port" not in combined.excitation_names
+    assert "excitation:cone" not in combined.excitation_names
+    expected = cone * v_cone + port * v_port
+    np.testing.assert_allclose(combined.p_by_excitation["excitation:woofer"][:, 0],
+                               expected, rtol=0.0, atol=1e-18)
+    np.testing.assert_allclose(combined.p_by_excitation["excitation:horn"][:, 0],
+                               horn, rtol=0.0, atol=0.0)
+    assert combined.excitation_bases["excitation:woofer"].per_input == "V_rms"
+    assert combined.excitation_bases["excitation:horn"].per_input == "normal_velocity_mps"
+    block = combined.physics_provenance["woofer_terminal"]
+    assert block["terms"] == ["cone", "port"]
+    assert block["passive_terms_added_once"] is True
+    assert block["network_provenance"] == "caller_declared"
+    assert "no independent port" in block["moved_together"]
+
+    # One woofer filter moves both passive terms together, exactly once.
+    record = _unit_record(combined)
+    f_w = np.exp(-2j * np.pi * _PREVIEW_FREQS * 0.42e-3)
+    out = X.preview_terminal_sum(
+        combined, record,
+        {"excitation:horn": np.zeros(nf, dtype=np.complex128), "excitation:woofer": f_w})
+    np.testing.assert_allclose(out.p_total[:, 0], f_w * expected, rtol=0.0, atol=1e-18)
+    doubled = f_w * (2.0 * cone * v_cone + 2.0 * port * v_port)
+    assert np.max(np.abs(out.p_total[:, 0] - doubled)) > 1e-3
+
+
+def test_woofer_terminal_sealed_and_blocked_port_limits() -> None:
+    nf = _PREVIEW_FREQS.size
+    cone = np.linspace(0.8 + 0.1j, 0.3 - 0.2j, nf)
+    port = np.linspace(0.4 + 0.3j, 0.9 - 0.1j, nf)
+    horn = np.ones(nf, dtype=np.complex128)
+    v_cone = np.linspace(0.06, 0.01, nf) + 0.0j
+    motion = _motion_response(cone, port, horn)
+
+    blocked = X.combine_woofer_terminal(
+        motion, cone_excitation="excitation:cone", port_excitation="excitation:port",
+        cone_velocity_per_v=v_cone, port_velocity_per_v=np.zeros(nf))
+    np.testing.assert_allclose(blocked.p_by_excitation["excitation:woofer"][:, 0],
+                               cone * v_cone, rtol=0.0, atol=0.0)
+    assert blocked.physics_provenance["woofer_terminal"]["terms"] == ["cone", "port"]
+
+    sealed_motion = C.SystemResponse(
+        frequencies_hz=_PREVIEW_FREQS.copy(),
+        excitation_names=("excitation:cone", "excitation:horn"),
+        p_by_excitation={"excitation:cone": cone[:, None], "excitation:horn": horn[:, None]},
+        excitation_bases={
+            "excitation:cone": _terminal_basis("normal_velocity_mps"),
+            "excitation:horn": _terminal_basis("normal_velocity_mps")},
+        p_total=None, magnitude_screen=None,
+        observation_directions=np.array([[0.0, 0.0, 1.0]]),
+        observation_angles_deg=None, fidelity="COUPLED_VENTED_FEM_BEM_LEM",
+        physics_provenance={"source": "synthetic_motion_fixture"},
+        data_quality={"quality": "SYNTHETIC"})
+    sealed = X.combine_woofer_terminal(
+        sealed_motion, cone_excitation="excitation:cone", cone_velocity_per_v=v_cone)
+    assert sealed.excitation_names == ("excitation:horn", "excitation:woofer")
+    np.testing.assert_allclose(sealed.p_by_excitation["excitation:woofer"][:, 0],
+                               cone * v_cone, rtol=0.0, atol=0.0)
+    assert sealed.physics_provenance["woofer_terminal"]["branch"] == "sealed_or_blocked_port"
+
+    # The port term vanishes continuously: each reduction brings the terminal to cone-only.
+    previous = np.inf
+    for scale in (1.0, 0.5, 0.1, 0.0):
+        mixed = X.combine_woofer_terminal(
+            motion, cone_excitation="excitation:cone", port_excitation="excitation:port",
+            cone_velocity_per_v=v_cone, port_velocity_per_v=scale * np.linspace(-0.01, 0.03, nf))
+        gap = float(np.max(np.abs(mixed.p_by_excitation["excitation:woofer"][:, 0]
+                                  - cone * v_cone)))
+        assert gap <= previous + 1e-18
+        previous = gap
+    assert previous == 0.0
+
+    # Units and shapes are enforced, never rescaled silently.
+    with pytest.raises(C.IncompatibleBasis, match=X.TOKEN_WOOFER_TERMINAL):
+        X.combine_woofer_terminal(
+            _motion_response(cone, port, horn, per_input=("V_rms", "normal_velocity_mps",
+                                                         "normal_velocity_mps")),
+            cone_excitation="excitation:cone", port_excitation="excitation:port",
+            cone_velocity_per_v=v_cone, port_velocity_per_v=v_cone)
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_WOOFER_TERMINAL):
+        X.combine_woofer_terminal(
+            motion, cone_excitation="excitation:cone", port_excitation="excitation:port",
+            cone_velocity_per_v=v_cone, port_velocity_per_v=np.ones(nf + 1))
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_WOOFER_TERMINAL):
+        X.combine_woofer_terminal(
+            motion, cone_excitation="excitation:cone", port_excitation="excitation:port",
+            cone_velocity_per_v=v_cone, port_velocity_per_v=None)
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_WOOFER_TERMINAL):
+        X.combine_woofer_terminal(
+            motion, cone_excitation="excitation:cone", cone_velocity_per_v=v_cone,
+            port_velocity_per_v=v_cone)
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_WOOFER_TERMINAL):
+        X.combine_woofer_terminal(
+            motion, cone_excitation="excitation:cone", port_excitation="excitation:cone",
+            cone_velocity_per_v=v_cone, port_velocity_per_v=v_cone)
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_WOOFER_TERMINAL):
+        X.combine_woofer_terminal(
+            motion, cone_excitation="excitation:cone", port_excitation="excitation:port",
+            cone_velocity_per_v=v_cone, port_velocity_per_v=v_cone,
+            terminal_name="excitation:horn")
+
+
+def test_terminal_preview_polarity_and_delay_signs() -> None:
+    nf = _PREVIEW_FREQS.size
+    horn = np.full(nf, 1.0 + 0.0j)
+    woofer = np.full(nf, 1.0 + 0.0j)
+    raw = _terminal_response(horn, woofer)
+    record = _unit_record(raw)
+
+    cancelled = X.preview_terminal_sum(
+        raw, record,
+        _terminal_filters(woofer_polarity=-1.0))
+    np.testing.assert_allclose(cancelled.p_total, 0.0, atol=1e-15)
+
+    tau_ms = 0.25
+    delayed = X.preview_terminal_sum(raw, record, _terminal_filters(horn_delay_ms=tau_ms))
+    expected = np.exp(-2j * np.pi * _PREVIEW_FREQS * tau_ms * 1e-3) + 1.0
+    np.testing.assert_allclose(delayed.p_total[:, 0], expected, rtol=0.0, atol=1e-15)
+    # The sign convention is the contract's exp(+j omega t): a positive delay is a negative
+    # phase. At 1000 Hz a 0.25 ms delay is -90 deg, so the sum's phase is -45 deg.
+    index = int(np.where(_PREVIEW_FREQS == 1000.0)[0][0])
+    assert abs(np.angle(delayed.p_total[index, 0]) - (-np.pi / 4.0)) < 1e-12
+
+    negative = X.preview_terminal_sum(raw, record, _terminal_filters(horn_delay_ms=-tau_ms))
+    np.testing.assert_allclose(negative.p_total[:, 0], np.conj(expected), rtol=0.0, atol=1e-15)
+    assert abs(np.angle(negative.p_total[index, 0]) - (np.pi / 4.0)) < 1e-12
+
+
+def test_terminal_preview_applies_the_same_dsp_at_every_angle() -> None:
+    nf = _PREVIEW_FREQS.size
+    nobs = 5
+    horn = np.stack([np.linspace(0.4 + 0.1j * j, 1.0 - 0.05j * j, nf) for j in range(nobs)],
+                    axis=1)
+    woofer = np.stack([np.linspace(1.0 - 0.1j * j, 0.5 + 0.02j * j, nf) for j in range(nobs)],
+                      axis=1)
+    raw = _terminal_response(horn, woofer)
+    record = _unit_record(raw)
+    bank = _terminal_filters(horn_delay_ms=0.2, woofer_gain=0.7)
+
+    out = X.preview_terminal_sum(raw, record, bank)
+
+    for j in range(nobs):
+        np.testing.assert_allclose(
+            out.p_total[:, j],
+            horn[:, j] * bank["excitation:horn"] + woofer[:, j] * bank["excitation:woofer"],
+            rtol=0.0, atol=1e-15)
+    # A per-observation (per-angle) filter is not a terminal filter and is refused.
+    with pytest.raises(C.DataQualityError, match="shared by all angles"):
+        X.preview_terminal_sum(
+            raw, record,
+            {"excitation:horn": np.repeat(bank["excitation:horn"][:, None], nobs, axis=1),
+             "excitation:woofer": bank["excitation:woofer"]})
+
+
+def test_terminal_preview_refuses_an_independent_port_control() -> None:
+    nf = _PREVIEW_FREQS.size
+    raw = _terminal_response(np.full(nf, 0.5 + 0.0j), np.full(nf, 1.0 + 0.0j))
+    record = _unit_record(raw)
+    bank = _terminal_filters()
+    port = np.exp(-2j * np.pi * _PREVIEW_FREQS * 0.1e-3)
+
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_INDEPENDENT_PORT):
+        X.preview_terminal_sum(raw, record, {**bank, "excitation:port": port})
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_INDEPENDENT_PORT):
+        X.preview_terminal_sum(
+            _motion_response(np.ones(nf), np.ones(nf), np.ones(nf)), record, bank)
+    with pytest.raises(C.DataQualityError, match="only horn and woofer terminals"):
+        X.preview_terminal_sum(raw, record, {"excitation:horn": bank["excitation:horn"]})
+    with pytest.raises(C.DataQualityError, match="transfer_basis"):
+        X.preview_terminal_sum(raw, record, bank, transfer_basis="measured")
+
+
+def test_terminal_preview_refuses_missing_or_wrong_passive_provenance() -> None:
+    nf = _PREVIEW_FREQS.size
+    horn = np.full(nf, 0.6 + 0.2j)
+    woofer = np.full(nf, 1.0 - 0.1j)
+    bank = _terminal_filters(horn_delay_ms=0.15, woofer_gain=0.5)
+
+    # (1) No BL provenance and a relative-only sandbox record: unproven.
+    plain = _terminal_response(horn, woofer)
+    sandbox = _unit_record(plain)
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_TERMINAL_UNPROVEN):
+        X.preview_terminal_sum(plain, sandbox, bank, transfer_basis="validated_terminal")
+
+    # (2) A normal-velocity horn port is not a voltage terminal, whatever the name says.
+    velocity_horn = _terminal_response(
+        horn, woofer, per_input=("normal_velocity_mps", "V_rms"),
+        provenance=_bl_provenance())
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_TERMINAL_UNPROVEN):
+        X.preview_terminal_sum(
+            velocity_horn,
+            _terminal_record(identities=_validated_identities(_bl_provenance())),
+            bank, transfer_basis="validated_terminal")
+
+    # (3) An exterior (decoupled) solve, a partial result, a missing digest pair and a missing
+    # terminal conversion are all present-but-wrong, not silently accepted.
+    for provenance, token in (
+        (_bl_provenance(solve_kind="exterior_bem"), X.TOKEN_TERMINAL_MISMATCH),
+        (_bl_provenance(status="running"), X.TOKEN_TERMINAL_MISMATCH),
+        (_bl_provenance(digests=False), X.TOKEN_TERMINAL_UNPROVEN),
+        (_bl_provenance(conversions=()), X.TOKEN_TERMINAL_UNPROVEN),
+    ):
+        response = _terminal_response(horn, woofer, provenance=provenance)
+        with pytest.raises(C.DataQualityError, match=token):
+            X.preview_terminal_sum(
+                response, _terminal_record(identities=_validated_identities(provenance)),
+                bank, transfer_basis="validated_terminal")
+
+    # (4) A drive()-style velocity conversion can never be a passive-inclusive terminal when no
+    # coupled solve backs it.
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_TERMINAL_MISMATCH):
+        X.preview_terminal_sum(
+            _terminal_response(horn, woofer),
+            _terminal_record(kind="driver_informed", quality="DRIVER_INFORMED"),
+            bank, transfer_basis="validated_terminal")
+
+    # (5) The diagnostic basis keeps the relative experiment but states the refusal: it never
+    # claims a validated terminal transfer.
+    out = X.preview_terminal_sum(plain, sandbox, bank)
+    marker = out.physics_provenance["terminal_basis"]
+    assert marker["basis"] == "diagnostic"
+    assert marker["validated_terminal_transfer"] is False
+    assert marker["token"] == X.TOKEN_TERMINAL_NOT_VALIDATED
+    assert "normal-velocity horn port" in marker["reason"]
+    assert marker["observed"]["per_input"] == {
+        "excitation:horn": "V_rms", "excitation:woofer": "V_rms"}
+    assert marker["observed"]["calibration_scenario"] == "GEOMETRY_NORMALIZED"
+    assert X.TOKEN_INDEPENDENT_PORT in marker["port_control"]
+    assert marker["grid"]["samples"] == nf
+
+
+def test_terminal_preview_accepts_only_a_proven_passive_inclusive_basis() -> None:
+    nf = _PREVIEW_FREQS.size
+    horn = np.full(nf, 0.6 + 0.2j)
+    woofer = np.full(nf, 1.0 - 0.1j)
+    bank = _terminal_filters(horn_delay_ms=0.15, woofer_gain=0.5)
+
+    # A coupled Boundary Lab voltage port (contract fixture: the recorded provenance values a
+    # real artifact would have to carry; this is not evidence that one exists).
+    provenance = _bl_provenance()
+    response = _terminal_response(horn, woofer, provenance=provenance)
+    transfers = {"excitation:horn": 1.0 / 2.83 * np.exp(0.05j * np.arange(nf)),
+                 "excitation:woofer": 1.0 / 2.83 + 0.0j}
+    record = _terminal_record(transfers=transfers, quality="MEASURED",
+                              scenario="MEASURED_VALIDATED",
+                              provenance={"driver_transfer_source": "measured",
+                                          "validation": {"method": "contract fixture"}},
+                              identities=_validated_identities(provenance))
+
+    out = X.preview_terminal_sum(response, record, bank, transfer_basis="validated_terminal")
+    carried = out.physics_provenance["terminal_basis"]
+    assert carried["basis"] == "validated_terminal"
+    assert carried["source"] == "bl_coupled_voltage_port"
+    assert carried["bl"]["solve_kind"] == "coupled_bem_fem"
+    assert carried["bl"]["manifest_sha256"] == provenance["bl_result"]["manifest_sha256"]
+    assert carried["bl"]["compiled_system_sha256"] == "b" * 64
+    # The producer's commit is bound to the retained manifest's own bytes; the reader's installed
+    # revision is recorded beside it as metadata and admits nothing.
+    assert carried["bl"]["producer_commit"] == _PRODUCER_COMMIT
+    assert carried["bl"]["producer_manifest_sha256"] == hashlib.sha256(
+        Path(provenance["bl_result"]["manifest_path"]).read_bytes()).hexdigest()
+    assert carried["bl"]["reader_commit_used"] == _PINNED_BL_COMMIT
+    assert "bl_install_commit" not in carried["bl"]
+    assert carried["grid"] == {"samples": nf, "first_hz": 400.0, "last_hz": 2500.0,
+                               "interpolated": False}
+    assert carried["terminals"]["excitation:horn"]["per_input"] == "V_rms"
+    assert carried["calibration"]["calibration_id"] == CAL.calibration_id(record)
+    assert len(carried["digest"]) == 16
+    expected = (horn * transfers["excitation:horn"] * bank["excitation:horn"]
+                + woofer * transfers["excitation:woofer"] * bank["excitation:woofer"])
+    np.testing.assert_allclose(out.p_total[:, 0], expected, rtol=0.0, atol=1e-15)
+
+    # A measured/identified complex transfer without BL provenance is the other accepted basis.
+    measured = _terminal_record(transfers=transfers, quality="MEASURED",
+                                scenario="MEASURED_VALIDATED",
+                                provenance={"driver_transfer_source": "documented_physical_model",
+                                            "validation": {"method": "contract fixture"}})
+    out_measured = X.preview_terminal_sum(
+        _terminal_response(horn, woofer), measured, bank, transfer_basis="validated_terminal")
+    assert out_measured.physics_provenance["terminal_basis"]["source"] == (
+        "measured_complex_terminal_transfer")
+
+    # A synthetic driver scenario is relative-only: it is never upgraded to a terminal transfer.
+    synthetic = _terminal_record(kind="driver_informed", quality="APPROXIMATION",
+                                 scenario="SYNTHETIC_DRIVER_SCENARIO",
+                                 provenance={"driver_transfer_source": "synthetic"})
+    with pytest.raises(C.DataQualityError, match=X.TOKEN_TERMINAL_UNPROVEN):
+        X.preview_terminal_sum(
+            _terminal_response(horn, woofer), synthetic, bank,
+            transfer_basis="validated_terminal")
+
+
+def test_the_wired_gate_binds_the_producer_commit_and_refuses_reader_equality_alone() -> None:
+    """The production gate (:func:`terminal_transfer_provenance`) and the helper agree."""
+    from hornlab_search.system.boundarylab import bl_results as BL
+
+    nf = _PREVIEW_FREQS.size
+    horn = np.full(nf, 0.6 + 0.2j)
+    woofer = np.full(nf, 1.0 - 0.1j)
+
+    def gate(provenance: dict) -> dict:
+        response = _terminal_response(horn, woofer, provenance=provenance)
+        return X.terminal_transfer_provenance(
+            response, _terminal_record(identities=_validated_identities(provenance)))
+
+    # (a) reader-commit equality alone, retaining no manifest: REFUSED with the binding token.
+    unbound = _bl_provenance(retain=False)
+    assert unbound["bl_result"]["bl_install_commit"] == BL.BL_INSTALL_COMMIT == _PINNED_BL_COMMIT
+    with pytest.raises(C.DataQualityError, match=CAL.TERMINAL_TOKEN_MANIFEST_MISSING):
+        gate(unbound)
+
+    # (b) an addressed manifest that is absent from disk: REFUSED.
+    absent = _bl_provenance(retain=False)
+    absent["bl_result"]["manifest_path"] = str(_PRODUCER_STORE / "never-written.json")
+    with pytest.raises(C.DataQualityError, match=CAL.TERMINAL_TOKEN_MANIFEST_MISSING):
+        gate(absent)
+
+    # (c) bytes that do not hash to the declared digest: REFUSED.
+    with pytest.raises(C.DataQualityError, match=CAL.TERMINAL_TOKEN_MANIFEST_DIGEST_MISMATCH):
+        gate(_bl_provenance(digest_mismatch=True))
+
+    # (d) a digest-clean manifest with no producer commit field: REFUSED.
+    with pytest.raises(C.DataQualityError, match=CAL.TERMINAL_TOKEN_COMMIT_MISSING) as exc:
+        gate(_bl_provenance(producer_commit=None))
+    assert "BL_INSTALL_COMMIT is not a substitute" in str(exc.value)
+
+    # (e) the bound producer commit: ADMITTED, and the reader's pin is metadata only.
+    carried = gate(_bl_provenance())["bl"]
+    assert carried["producer_commit"] == _PRODUCER_COMMIT != _PINNED_BL_COMMIT
+    assert carried["reader_commit_used"] == _PINNED_BL_COMMIT
+
+    # (f) the same rule for the helper, so the two cannot disagree.
+    response = _terminal_response(horn, woofer, provenance=_bl_provenance(retain=False))
+    record = _terminal_record(identities=_validated_identities(_bl_provenance(retain=False)))
+    with pytest.raises(C.DataQualityError, match=CAL.TERMINAL_TOKEN_MANIFEST_MISSING):
+        CAL.require_coupled_all_vrms_terminal(response, record)
+    assert CAL.COUPLED_SOLVE_KINDS == X.TERMINAL_SOLVE_KINDS
+
+
+def test_positive_terminal_replay_matches_the_frozen_v2_dsp_point() -> None:
+    # Frozen v2 identity tokens (never edited by this lane).
+    assert X.METRICS_SCHEMA == "crossover_metrics_v2"
+    assert X.STUDY_DOMAIN == "system.crossover_study_v1"
+    # The stored v2 study's regression fixture names this DSP point; the id scheme is frozen.
+    assert X.point_id(800.0, "LR4", 1.0, -18.0, -0.5) == "xo800|LR4|pos|g-18.00|d-0.500"
+
+    nf = FREQS.size
+    horn = np.full(nf, 0.8 + 0.2j)
+    woofer = np.full(nf, 1.0 - 0.15j)
+    raw = C.SystemResponse(
+        frequencies_hz=np.array(FREQS, dtype=np.float64),
+        excitation_names=("excitation:horn", "excitation:woofer"),
+        p_by_excitation={"excitation:horn": horn[:, None], "excitation:woofer": woofer[:, None]},
+        excitation_bases={"excitation:horn": _terminal_basis("V_rms", frame="synthetic_probe"),
+                          "excitation:woofer": _terminal_basis("V_rms",
+                                                               frame="synthetic_probe")},
+        p_total=None, magnitude_screen=None,
+        observation_directions=np.array([[0.0, 0.0, 1.0]]),
+        observation_angles_deg=None, fidelity="COUPLED_VENTED_FEM_BEM_LEM",
+        physics_provenance={"source": "synthetic_test_fixture"},
+        data_quality={"quality": "SYNTHETIC"})
+    record = _unit_record(raw, band=(float(FREQS[0]), float(FREQS[-1])))
+
+    point = C.DspPoint(crossover_type="LR4", xo_hz=800.0, gain_db_woofer=0.0,
+                       gain_db_horn=-18.0, relative_delay_ms=-0.5, polarity_woofer=1.0)
+    by_channel = sys_dsp.filter_bank(point, np.asarray(FREQS, dtype=np.float64))
+    bank = {"excitation:horn": by_channel["horn"],
+            "excitation:woofer": by_channel["woofer"]}
+    engine = combine.combine(raw, bank, {name: 1.0 for name in raw.excitation_names})
+
+    replayed = X.preview_terminal_sum(raw, record, bank)
+
+    # The preview is the frozen v2 summation, applied once, byte for byte.
+    np.testing.assert_array_equal(replayed.p_total, engine.p_total)
+    np.testing.assert_allclose(
+        replayed.p_total[:, 0],
+        horn * bank["excitation:horn"] + woofer * bank["excitation:woofer"],
+        rtol=0.0, atol=1e-13)
+    assert replayed.physics_provenance["terminal_basis"]["validated_terminal_transfer"] is False

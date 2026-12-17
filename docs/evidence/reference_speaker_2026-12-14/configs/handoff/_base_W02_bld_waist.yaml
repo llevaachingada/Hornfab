@@ -1,0 +1,184 @@
+name: W02_bld_waist
+family: FREEFORM
+brief_file: brief_handoff2_v60_x18_16k.yaml
+description: Throat as narrow as the real BLD. Wall-angle law with the throat pinch
+  built in, 80 x 60, scored to 16 kHz. Exact 36 mm enlargement of a 1-inch horn; knobs
+  are REAL 1-inch mm and deg.
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+  size_policy: report_only
+  rows:
+    type: directional_wall_v1
+    scale: 1.4173228346456694
+seed_params:
+  g_w_waist: 4.8
+  g_w_pinch_in: 20.0
+  g_w_turn_h: 1.5
+  g_w_turn_v: 0.9
+  g_w_a_h: 43.0
+  g_w_a_d: 41.0
+  g_w_a_v: 27.5
+  g_w_ridge: 0.0
+  g_w_pow: 4.0
+  g_w_v_in: 18.0
+  g_w_w: 250.0
+  g_w_h: 230.0
+  g_w_depth: 140.0
+  g_w_lead: 16.0
+  g_w_sweep: 10.0
+  g_w_n: 4.5
+  g_w_rho_h: 20.0
+  g_w_rho_v: 20.0
+  g_w_wrap: 200.0
+  g_w_blend: 0.5
+  g_w_pre: 0.0
+  g_w_wide: 0.0
+  g_w_blend_v: -1.0
+bounds:
+  g_w_waist:
+    lo: 4.5
+    hi: 12.7
+    search: true
+  g_w_pinch_in:
+    lo: 14.0
+    hi: 27.0
+    search: true
+  g_w_turn_h:
+    lo: 1.0
+    hi: 2.1
+    search: true
+  g_w_turn_v:
+    lo: 0.3
+    hi: 1.3
+    search: true
+  g_w_a_h:
+    lo: 36.0
+    hi: 49.0
+    search: true
+  g_w_a_d:
+    lo: 34.0
+    hi: 47.0
+    search: true
+  g_w_a_v:
+    lo: 23.5
+    hi: 31.5
+    search: true
+  g_w_ridge:
+    lo: 0.0
+    hi: 14.0
+    search: true
+  g_w_pow:
+    lo: 2.5
+    hi: 6.0
+    search: true
+  g_w_v_in:
+    lo: 8.0
+    hi: 22.0
+    search: true
+  g_w_w:
+    lo: 222.0
+    hi: 264.0
+    search: true
+  g_w_h:
+    lo: 210.0
+    hi: 246.0
+    search: true
+  g_w_depth:
+    lo: 130.0
+    hi: 164.0
+    search: true
+  g_w_lead:
+    lo: 4.0
+    hi: 34.0
+    search: true
+  g_w_sweep:
+    lo: 0.0
+    hi: 26.0
+    search: true
+  g_w_n:
+    lo: 2.8
+    hi: 8.0
+    search: true
+  g_w_rho_h:
+    lo: 13.0
+    hi: 27.0
+    search: true
+  g_w_rho_v:
+    lo: 13.0
+    hi: 27.0
+    search: true
+  g_w_wrap:
+    lo: 200.0
+    hi: 200.0
+    search: false
+  g_w_blend:
+    lo: 0.0
+    hi: 1.0
+    search: true
+  g_w_pre:
+    lo: 0.0
+    hi: 45.0
+    search: true
+  g_w_wide:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_w_blend_v:
+    lo: -1.0
+    hi: -1.0
+    search: false
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 4.0
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  screen_grid:
+    freqs_hz:
+    - 176.39
+    - 352.78
+    - 453.52
+    - 583.05
+    - 635.0
+    - 751.44
+    - 846.67
+    - 966.61
+    - 1093.61
+    - 1411.11
+    - 1600.91
+    - 1815.39
+    - 2336.09
+    - 3005.67
+    - 3880.56
+    - 4938.89
+    - 5644.44
+    - 6335.68
+    - 7982.45
+    - 8960.0
+search:
+  algorithm: cma
+  popsize: 13
+  budget: 1
+  budget_counts: valid
+  max_attempts: 4000
+  sigma0: 0.18
+  seed: 121900
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_12k7_v1

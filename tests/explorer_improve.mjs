@@ -544,6 +544,28 @@ assert.ok(Array.isArray(E.FIELDS), "FIELDS must be exported for the URL test");
     "the index-missing sentence is fixed wording");
   assert.ok(missingHtml.includes("build-index --gen G"), "the build command is shown verbatim");
   assert.ok(missingHtml.includes("CPU only"), "and is marked CPU only");
+
+  // Empty index-derived arrays are unknown when the companion index is absent or stale.
+  for (const status of ["missing", "stale"]) {
+    const unavailable = clone(HISTORY);
+    unavailable.index = {status};
+    unavailable.descendants = []; unavailable.same_geometry = []; unavailable.experiments = [];
+    unavailable.came_from = {launchpad: {status: "unavailable", reason: "<lookup failed>"},
+      warm_start_sources: [{run: "runs/earlier", source_design_hashes: ["one", "two"]}]};
+    const view = E.historyHtml(unavailable);
+    assert.ok(view.includes("Search descendants unavailable") && view.includes("Other solves unavailable") &&
+      view.includes("Experiments unavailable"));
+    assert.ok(!view.includes("No search was started") && !view.includes("No other solve") &&
+      !view.includes("No reviewed experiment"));
+    assert.ok(view.includes("Earlier search provenance unavailable: &lt;lookup failed&gt;"));
+    assert.ok(!view.includes("A search started from another horn"));
+    assert.ok(view.includes("2 designs"), "warm-start count uses source_design_hashes");
+  }
+  const empty = clone(HISTORY);
+  empty.descendants = []; empty.same_geometry = []; empty.experiments = [];
+  const emptyHtml = E.historyHtml(empty);
+  assert.ok(emptyHtml.includes("No search was started") && emptyHtml.includes("No other solve") &&
+    emptyHtml.includes("No reviewed experiment"), "a complete empty index can assert no records");
 }
 
 // ── 17. URL plumbing: UI-only names never reach the strict query API ──────────────────────

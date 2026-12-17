@@ -27,7 +27,7 @@ from __future__ import annotations
 import math
 import time
 import warnings
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Mapping
 
 import numpy as np
@@ -413,6 +413,33 @@ def fit_model(training_set, model_policy=None, seed: int = 0) -> ModelFitResult:
         timing_s=time.perf_counter() - started, warnings=tuple(captured))
 
 
+def fit_with_retry(training_set, model_policy=None, seed: int = 0, *, _fit=None) -> ModelFitResult:
+    """D-17 bounded retry: one deterministic refit after ``model_unavailable`` only.
+
+    The locked policy is unchanged: the retry repeats :func:`fit_model` with the same
+    training set, policy and seed.  It never repairs a refusal by changing the data,
+    the model policy, a hyperparameter prior or the objective, and it never fabricates a
+    prediction.  The returned ``fit`` dict records the first failure and the fact that
+    the retry was bounded to exactly one attempt.  ``_fit`` is a test seam with the same
+    signature as :func:`fit_model`.
+    """
+    fitter = fit_model if _fit is None else _fit
+    first = fitter(training_set, model_policy=model_policy, seed=seed)
+    if first.status == STATUS_OK or first.reason != REASON_MODEL_UNAVAILABLE:
+        return first
+    second = fitter(training_set, model_policy=model_policy, seed=seed)
+    retry = {
+        "attempted": True,
+        "bounded": 1,
+        "first_reason": first.reason,
+        "first_detail": first.detail,
+        "second_reason": second.reason,
+        "second_detail": second.detail,
+        "second_status": second.status,
+    }
+    return replace(second, fit={**dict(second.fit or {}), "retry": retry})
+
+
 def _extract_hyperparameters(model) -> dict:
     try:
         lengthscales = model.covar_module.base_kernel.lengthscale.detach().cpu().numpy()
@@ -596,6 +623,7 @@ __all__ = [
     "PredictionResult",
     "library_versions",
     "fit_model",
+    "fit_with_retry",
     "predict_j",
     "summarize_j",
 ]

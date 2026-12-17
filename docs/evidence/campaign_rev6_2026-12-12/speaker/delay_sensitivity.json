@@ -1,0 +1,2982 @@
+{
+ "generated_utc": "2026-12-12T01:25:25.473011+00:00",
+ "grid_signature": {
+  "n_offsets": 61,
+  "first_ms": -1.5,
+  "last_ms": 1.5,
+  "step_ms": 0.05,
+  "score_id": "speaker_l_spk_v1",
+  "module_sha": "9233844d04ebe7f4"
+ },
+ "cases": [
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-420__10in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.379010855710955,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.8539431608241871,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.634 dB) but v_m10 dips 8.155 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 8.154799708528103,
+      "worst_direction": "v_m10",
+      "on_axis_ripple_db": 2.6344723281086715,
+      "dips": {
+       "v_m40": 5.980481406797722,
+       "v_m10": 8.154799708528103,
+       "v_p10": 0.0,
+       "v_p40": 3.333346806969587
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.3162883691758593,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.3,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.3
+    },
+    "diagnostics": {
+     "f_fitness": 0.8539431608241871,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.671 dB) but v_m40 dips 8.376 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 8.375821639694607,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.671021475677037,
+      "dips": {
+       "v_m40": 8.375821639694607,
+       "v_m10": 6.728979221357093,
+       "v_p10": 0.0,
+       "v_p40": 5.759010113472954
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "d5f665f17c37",
+     "horn": "LEAD-420",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-420__12in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.4747665932024665,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.8539431608241871,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.615 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.615119443626668,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.371432293874385,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.9,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.9
+    },
+    "diagnostics": {
+     "f_fitness": 0.8539431608241871,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.610 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.6100928968003956,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "d5f665f17c37",
+     "horn": "LEAD-420",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__10in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.457219252164731,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.603 dB) but v_m10 dips 7.973 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 7.973248213855541,
+      "worst_direction": "v_m10",
+      "on_axis_ripple_db": 2.6032628312879496,
+      "dips": {
+       "v_m40": 5.634380406043547,
+       "v_m10": 7.973248213855541,
+       "v_p10": 0.0,
+       "v_p40": 2.2825340087641592
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.359942546113097,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.3,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.3
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.523 dB) but v_m40 dips 7.661 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 7.6614640027390095,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.5225118575045542,
+      "dips": {
+       "v_m40": 7.6614640027390095,
+       "v_m10": 6.342199805802238,
+       "v_p10": 0.0,
+       "v_p40": 4.433493951890043
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "04d3561b8b20",
+     "horn": "LEAD-500",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.622806879132055,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.660 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.660453933664229,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.4931430145857885,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.674 dB) but v_m40 dips 10.636 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 10.636197523976904,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.673701815163355,
+      "dips": {
+       "v_m40": 10.636197523976904,
+       "v_m10": 0.0,
+       "v_p10": 7.78391167015306,
+       "v_p40": 9.592399720777536
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "04d3561b8b20",
+     "horn": "LEAD-500",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x0_y50",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.8015762552039267,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.129 dB) but v_p40 dips 8.851 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 8.85051734151591,
+      "worst_direction": "v_p40",
+      "on_axis_ripple_db": 2.1294845011340584,
+      "dips": {
+       "v_m40": 2.728470584210939,
+       "v_m10": 7.610839895447981,
+       "v_p10": 0.0,
+       "v_p40": 8.85051734151591
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.4799131681563633,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.724 dB) but v_m40 dips 16.470 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 16.47018332801386,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.7239721814406437,
+      "dips": {
+       "v_m40": 16.47018332801386,
+       "v_m10": 0.0,
+       "v_p10": 8.978651592021748,
+       "v_p40": 7.781027042263304
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "04d3561b8b20",
+     "horn": "LEAD-500",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x100_y0",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.638922373823,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.823 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.823380615120257,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.4628520890637238,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.773 dB) but v_m40 dips 11.208 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 11.208021426778132,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.7726598396177025,
+      "dips": {
+       "v_m40": 11.208021426778132,
+       "v_m10": 0.0,
+       "v_p10": 7.815813945081558,
+       "v_p40": 9.242556645849874
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "04d3561b8b20",
+     "horn": "LEAD-500",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x25_y0",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.62251245820565,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.669 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.6694262489825746,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.4896831896443423,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.680 dB) but v_m40 dips 10.682 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 10.681609716569127,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.680014615215356,
+      "dips": {
+       "v_m40": 10.681609716569127,
+       "v_m10": 0.0,
+       "v_p10": 7.7862340556285545,
+       "v_p40": 9.570637209642712
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "04d3561b8b20",
+     "horn": "LEAD-500",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x50_y0",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.622900177268958,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.698 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.697898784909839,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.4815052911282,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.699 dB) but v_m40 dips 10.808 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 10.807970199590372,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.6985474331627586,
+      "dips": {
+       "v_m40": 10.807970199590372,
+       "v_m10": 0.0,
+       "v_p10": 7.793499780079202,
+       "v_p40": 9.505080859379191
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "04d3561b8b20",
+     "horn": "LEAD-500",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/LEAD-500__12in__pose_x50_y50",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.8305357905100896,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.157 dB) but v_p40 dips 8.851 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 8.851371341862247,
+      "worst_direction": "v_p40",
+      "on_axis_ripple_db": 2.1567650148306683,
+      "dips": {
+       "v_m40": 2.7733293069085647,
+       "v_m10": 7.657498725893234,
+       "v_p10": 0.0,
+       "v_p40": 8.851371341862247
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.493620203876798,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.748 dB) but v_m40 dips 16.631 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 16.63135775024557,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.747551750693603,
+      "dips": {
+       "v_m40": 16.63135775024557,
+       "v_m10": 0.0,
+       "v_p10": 8.963668775471163,
+       "v_p40": 7.709139791318606
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "04d3561b8b20",
+     "horn": "LEAD-500",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/W1-2__12in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.509124845188679,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.7165904970289034,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.153 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.15302870335978,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.4256387138179276,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.7165904970289034,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.045 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.0450167602255505,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "d22f9a6d46cd",
+     "horn": "W1-2",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/W1-3__12in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.552676150303283,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.7637651418290747,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.144 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.1440406351464105,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.4226329470339723,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.9,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.9
+    },
+    "diagnostics": {
+     "f_fitness": 0.7637651418290747,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.135 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.1353783256337664,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "cd7f1fa3199c",
+     "horn": "W1-3",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/home_next_2026-12-09_epw8/cases/HOME-A__10in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.289248492835662,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.7359461216690137,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.004 dB) but v_m10 dips 7.016 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 7.015923765051923,
+      "worst_direction": "v_m10",
+      "on_axis_ripple_db": 2.00438156210555,
+      "dips": {
+       "v_m40": 6.49613578029809,
+       "v_m10": 7.015923765051923,
+       "v_p10": 0.0,
+       "v_p40": 2.7312484541544393
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.223550212163067,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.3,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.3
+    },
+    "diagnostics": {
+     "f_fitness": 0.7359461216690137,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.030 dB) but v_m40 dips 8.504 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 8.504353511598097,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.0302485867264721,
+      "dips": {
+       "v_m40": 8.504353511598097,
+       "v_m10": 5.585920381178681,
+       "v_p10": 0.0,
+       "v_p40": 4.268707596840002
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "d22f9a6d46cd",
+     "horn": "HOME-A",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/home_next_2026-12-09_epw8/cases/HOME-A__12in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.517269635520626,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.7359461216690137,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.153 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.1530290622033874,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.4201413532799654,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.7359461216690137,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.045 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.045016058988679,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "d22f9a6d46cd",
+     "horn": "HOME-A",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/home_next_2026-12-09_epw8/cases/HOME-B__10in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.2097506928431567,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.9004969960131584,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.634 dB) but v_m40 dips 7.884 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 7.88352933076068,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.6338676282162226,
+      "dips": {
+       "v_m40": 7.88352933076068,
+       "v_m10": 6.899385248135957,
+       "v_p10": 0.0,
+       "v_p40": 5.094758357783661
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.2097506928431567,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.9004969960131584,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.634 dB) but v_m40 dips 7.884 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 7.88352933076068,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.6338676282162226,
+      "dips": {
+       "v_m40": 7.88352933076068,
+       "v_m10": 6.899385248135957,
+       "v_p10": 0.0,
+       "v_p40": 5.094758357783661
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "292200a5570a",
+     "horn": "HOME-B",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/home_next_2026-12-09_epw8/cases/HOME-B__12in",
+   "cohort": "EPW8",
+   "old": {
+    "l_spk": 2.4161997704460445,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.9004969960131584,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.977 dB) but v_p40 dips 7.711 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 7.711060078453784,
+      "worst_direction": "v_p40",
+      "on_axis_ripple_db": 2.9772948184910177,
+      "dips": {
+       "v_m40": 7.48663072318935,
+       "v_m10": 7.360122293153509,
+       "v_p10": 0.0,
+       "v_p40": 7.711060078453784
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.3257847342007,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.9004969960131584,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.349 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.3490393871592516,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "292200a5570a",
+     "horn": "HOME-B",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/sys_block_2026-12-11/repeat/cases/LEAD-500__12in",
+   "cohort": "REPEAT",
+   "old": {
+    "l_spk": 2.62280648485838,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.660 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.660456172459135,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.4931427288118835,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 0.6848509653375331,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.674 dB) but v_m40 dips 10.636 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 10.636198139158424,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.6737005480022873,
+      "dips": {
+       "v_m40": 10.636198139158424,
+       "v_m10": 0.0,
+       "v_p10": 7.783910174113359,
+       "v_p40": 9.592400831704552
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "04d3561b8b20",
+     "horn": "LEAD-500",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-001__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 1.9666059826801376,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 3.5322254192347633,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.472 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.4720465050221065,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 1.9666059826801376,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 3.5322254192347633,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.472 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.4720465050221065,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "4140768780f0",
+     "horn": "FAV-001",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-001__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.254915840864915,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 3.5322254192347633,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.402 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.4018257387285615,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.1656460649821723,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.9,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.9
+    },
+    "diagnostics": {
+     "f_fitness": 3.5322254192347633,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.598 dB) but v_m40 dips 20.118 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 20.11756284675525,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.5977398226856536,
+      "dips": {
+       "v_m40": 20.11756284675525,
+       "v_m10": 0.0,
+       "v_p10": 12.016853607449136,
+       "v_p40": 4.620725317260863
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "4140768780f0",
+     "horn": "FAV-001",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-002__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.7317995933488186,
+    "choice": {
+     "xo_hz": 900.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 7.380063534275674,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.908 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.908001002211961,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.553250357344445,
+    "choice": {
+     "xo_hz": 900.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.9,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.9
+    },
+    "diagnostics": {
+     "f_fitness": 7.380063534275674,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.665 dB) but v_m40 dips 14.806 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "worst_drop_db": 14.805653558129066,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.6649450412623992,
+      "dips": {
+       "v_m40": 14.805653558129066,
+       "v_m10": 0.0,
+       "v_p10": 14.099832944611407,
+       "v_p40": 8.241316581339902
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "7d60f705c030",
+     "horn": "FAV-002",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-002__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.9164894358779314,
+    "choice": {
+     "xo_hz": 900.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 7.380063534275674,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.791 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.790745714474269,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.621952209735208,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.9,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.9
+    },
+    "diagnostics": {
+     "f_fitness": 7.380063534275674,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.911 dB) but v_m40 dips 20.042 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 20.042186046510665,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.9114189956887628,
+      "dips": {
+       "v_m40": 20.042186046510665,
+       "v_m10": 0.0,
+       "v_p10": 12.781420123947896,
+       "v_p40": 4.166478694792275
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "7d60f705c030",
+     "horn": "FAV-002",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-003__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.3327047361851974,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 9.701057831039616,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.613 dB) but v_m10 dips 11.767 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 11.76744093586089,
+      "worst_direction": "v_m10",
+      "on_axis_ripple_db": 2.613330994404677,
+      "dips": {
+       "v_m40": 4.4669827746868265,
+       "v_m10": 11.76744093586089,
+       "v_p10": 0.0,
+       "v_p40": 11.594913408863604
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.3327047361851974,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 9.701057831039616,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.613 dB) but v_m10 dips 11.767 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 11.76744093586089,
+      "worst_direction": "v_m10",
+      "on_axis_ripple_db": 2.613330994404677,
+      "dips": {
+       "v_m40": 4.4669827746868265,
+       "v_m10": 11.76744093586089,
+       "v_p10": 0.0,
+       "v_p40": 11.594913408863604
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "c6f0d22ff2b0",
+     "horn": "FAV-003",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-003__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.670788314822135,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 9.701057831039616,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.501 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.5005033587056147,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.6028331043837563,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.2,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.2
+    },
+    "diagnostics": {
+     "f_fitness": 9.701057831039616,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.809 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.809212953638877,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "c6f0d22ff2b0",
+     "horn": "FAV-003",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-004__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.9409539038582855,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 12.538818336448234,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.098 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.098362262578107,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.8438555746719656,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.9,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.9
+    },
+    "diagnostics": {
+     "f_fitness": 12.538818336448234,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.221 dB) but v_m40 dips 11.402 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 11.401599050664643,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.220641894163748,
+      "dips": {
+       "v_m40": 11.401599050664643,
+       "v_m10": 0.0,
+       "v_p10": 9.134285761181445,
+       "v_p40": 5.530653253308017
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "d5667867185e",
+     "horn": "FAV-004",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-004__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 3.08296096470284,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 12.538818336448234,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.916 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.915743791453153,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.9263121614362877,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.9,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.9
+    },
+    "diagnostics": {
+     "f_fitness": 12.538818336448234,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.732 dB) but v_m40 dips 24.071 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 24.070938186867878,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.7322174003608808,
+      "dips": {
+       "v_m40": 24.070938186867878,
+       "v_m10": 0.0,
+       "v_p10": 11.806021322355306,
+       "v_p40": 3.925076808129276
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "d5667867185e",
+     "horn": "FAV-004",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-005__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.92828937632616,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 7.411556232906223,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.698 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.698350792209396,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.5504785476020975,
+    "choice": {
+     "xo_hz": 900.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.95,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.95
+    },
+    "diagnostics": {
+     "f_fitness": 7.411556232906223,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.598 dB) but v_p10 dips 14.173 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "worst_drop_db": 14.173427055519326,
+      "worst_direction": "v_p10",
+      "on_axis_ripple_db": 1.5976273816876727,
+      "dips": {
+       "v_m40": 13.791822673529893,
+       "v_m10": 0.0,
+       "v_p10": 14.173427055519326,
+       "v_p40": 8.9396763824072
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "bd66cfff0b40",
+     "horn": "FAV-005",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-005__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.988663597690598,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 7.411556232906223,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.762 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.761705715137836,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.703234249962745,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.95,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.95
+    },
+    "diagnostics": {
+     "f_fitness": 7.411556232906223,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.374 dB) but v_m40 dips 21.107 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 21.106594810559557,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.373757604664064,
+      "dips": {
+       "v_m40": 21.106594810559557,
+       "v_m10": 0.0,
+       "v_p10": 12.80946750868192,
+       "v_p40": 4.560156241118335
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "bd66cfff0b40",
+     "horn": "FAV-005",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-006__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 3.5539377239746752,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 8.926943683660587,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.021 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.0209747146748356,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.9499215939954193,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 8.926943683660587,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.947 dB) but v_m40 dips 9.387 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 9.387025066771841,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.9467411560510897,
+      "dips": {
+       "v_m40": 9.387025066771841,
+       "v_m10": 0.0,
+       "v_p10": 9.16724253932334,
+       "v_p40": 4.406838039144901
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "aa8c16949362",
+     "horn": "FAV-006",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-006__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 3.8146020151522375,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 8.926943683660587,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.961 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.9613483678303396,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.883414365686355,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.85,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.85
+    },
+    "diagnostics": {
+     "f_fitness": 8.926943683660587,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.202 dB) but v_m40 dips 11.245 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 11.244806629064655,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.2016994170455177,
+      "dips": {
+       "v_m40": 11.244806629064655,
+       "v_m10": 0.0,
+       "v_p10": 10.946936416687109,
+       "v_p40": 2.910778668267085
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "aa8c16949362",
+     "horn": "FAV-006",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-007__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 4.446822643602168,
+    "choice": {
+     "xo_hz": 900.0,
+     "crossover_type": "LR8",
+     "relative_delay_ms": -0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": -0.25
+    },
+    "diagnostics": {
+     "f_fitness": 18.727234500406652,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.902 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.901502198386197,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 3.658020417159128,
+    "choice": {
+     "xo_hz": 900.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.4,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.4
+    },
+    "diagnostics": {
+     "f_fitness": 18.727234500406652,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.414 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.4138029103777825,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "ce14b43d58c8",
+     "horn": "FAV-007",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-007__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 4.347241136228182,
+    "choice": {
+     "xo_hz": 900.0,
+     "crossover_type": "LR8",
+     "relative_delay_ms": -0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": -0.25
+    },
+    "diagnostics": {
+     "f_fitness": 18.727234500406652,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.683 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.6833628829991056,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 3.778550717275352,
+    "choice": {
+     "xo_hz": 900.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 1.0,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 1.0
+    },
+    "diagnostics": {
+     "f_fitness": 18.727234500406652,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.487 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       636.3961030678928,
+       1272.7922061357856
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.4868381310107566,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "ce14b43d58c8",
+     "horn": "FAV-007",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-008__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 4.252157226386965,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": -0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": -0.25
+    },
+    "diagnostics": {
+     "f_fitness": 1.870363903704919,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 6.258 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 6.25752684316754,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 3.296814861556824,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 1.3,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 1.3
+    },
+    "diagnostics": {
+     "f_fitness": 1.870363903704919,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.878 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.877609433817753,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "6a04b927cdaa",
+     "horn": "FAV-008",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-008__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 4.3955018553003065,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": -0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": -0.25
+    },
+    "diagnostics": {
+     "f_fitness": 1.870363903704919,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.424 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.423611037816926,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 3.5608271406177328,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 1.3,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 1.3
+    },
+    "diagnostics": {
+     "f_fitness": 1.870363903704919,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.886 dB) but v_m40 dips 23.122 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 23.121561324242947,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.8861902068083936,
+      "dips": {
+       "v_m40": 23.121561324242947,
+       "v_m10": 0.0,
+       "v_p10": 17.32400895814098,
+       "v_p40": 3.891339857987788
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "6a04b927cdaa",
+     "horn": "FAV-008",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-009__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 1.8744418303463508,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 2.2731921764636995,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.535 dB) but v_m40 dips 14.077 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 14.077283643313365,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.5345974487134555,
+      "dips": {
+       "v_m40": 14.077283643313365,
+       "v_m10": 2.8004070563541035,
+       "v_p10": 1.5615812270641527,
+       "v_p40": 9.305689645443394
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 1.6171326180057446,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.15,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.15
+    },
+    "diagnostics": {
+     "f_fitness": 2.2731921764636995,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.379 dB) but v_m40 dips 9.132 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 9.131859864472062,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.3786292643275715,
+      "dips": {
+       "v_m40": 9.131859864472062,
+       "v_m10": 4.93981393419574,
+       "v_p10": 0.559198918463494,
+       "v_p40": 4.629683762769304
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "ade407ab4ebf",
+     "horn": "FAV-009",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-009__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 1.945460496925153,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.0,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.0
+    },
+    "diagnostics": {
+     "f_fitness": 2.2731921764636995,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 4.390 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 4.389935607630775,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 1.7690817762516433,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.1,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.1
+    },
+    "diagnostics": {
+     "f_fitness": 2.2731921764636995,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.265 dB) but v_m40 dips 7.087 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 7.086711546159492,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.2650957018667413,
+      "dips": {
+       "v_m40": 7.086711546159492,
+       "v_m10": 6.915650461480524,
+       "v_p10": 0.0,
+       "v_p40": 5.373086336857838
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "ade407ab4ebf",
+     "horn": "FAV-009",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-010__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 4.293591419075748,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": -0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": -0.25
+    },
+    "diagnostics": {
+     "f_fitness": 1.6996728093797329,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 5.245 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 5.245480682790031,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 3.4221340528477584,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 1.35,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 1.35
+    },
+    "diagnostics": {
+     "f_fitness": 1.6996728093797329,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.776 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.775561523338922,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "29362ea758c4",
+     "horn": "FAV-010",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-010__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 4.432844076651641,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": -0.25,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": -0.25
+    },
+    "diagnostics": {
+     "f_fitness": 1.6996728093797329,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 3.602 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 3.6021742557636003,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 3.5807879652112655,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 1.35,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 1.35
+    },
+    "diagnostics": {
+     "f_fitness": 1.6996728093797329,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 2.530 dB) but v_m40 dips 17.561 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 17.561404079516237,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 2.530228261033727,
+      "dips": {
+       "v_m40": 17.561404079516237,
+       "v_m10": 0.0,
+       "v_p10": 16.679591749822535,
+       "v_p40": 4.286185612028234
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "29362ea758c4",
+     "horn": "FAV-010",
+     "box": "12in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-011__10in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.3006862059999396,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.25,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.25
+    },
+    "diagnostics": {
+     "f_fitness": 2.1971962057591776,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.885 dB) but v_m40 dips 11.478 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 11.477596362055678,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 1.8846837069478255,
+      "dips": {
+       "v_m40": 11.477596362055678,
+       "v_m10": 3.626773964798417,
+       "v_p10": 1.4535474271100668,
+       "v_p40": 7.829469807832268
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.0728504288855403,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.15,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.15
+    },
+    "diagnostics": {
+     "f_fitness": 2.1971962057591776,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 0.348 dB) but v_m40 dips 7.181 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 7.180677897156301,
+      "worst_direction": "v_m40",
+      "on_axis_ripple_db": 0.3475474602135762,
+      "dips": {
+       "v_m40": 7.180677897156301,
+       "v_m10": 6.14779308509857,
+       "v_p10": 0.23934410765666314,
+       "v_p40": 4.432143126313605
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "359540d37d77",
+     "horn": "FAV-011",
+     "box": "10in"
+    }
+   }
+  },
+  {
+   "case": "system_runs/two_way_library/cases/FAV-011__12in",
+   "cohort": "EPW6",
+   "old": {
+    "l_spk": 2.6201969055330414,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR4",
+     "relative_delay_ms": 0.0,
+     "polarity_woofer": 1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.0
+    },
+    "diagnostics": {
+     "f_fitness": 2.1971962057591776,
+     "crossover_dips": {
+      "status": "SCREEN_ONLY",
+      "axis": "crossover_physics",
+      "detail": "on-axis ripple 5.292 dB exceeds smoothness 3.000 dB; null detector not applicable",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 0.0,
+      "worst_direction": null,
+      "on_axis_ripple_db": 5.292126266764086,
+      "dips": {},
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     }
+    }
+   },
+   "new": {
+    "l_spk": 2.3244938288346093,
+    "choice": {
+     "xo_hz": 800.0,
+     "crossover_type": "LR2",
+     "relative_delay_ms": 0.1,
+     "polarity_woofer": -1.0,
+     "delay_centre_ms": 0.0,
+     "delay_offset_ms": 0.1
+    },
+    "diagnostics": {
+     "f_fitness": 2.1971962057591776,
+     "crossover_dips": {
+      "status": "FAIL: vertical/oblique null",
+      "axis": "crossover_physics",
+      "detail": "on-axis smooth (ripple 1.970 dB) but v_m10 dips 7.922 dB > 6.000 dB in the crossover band",
+      "band_hz": [
+       565.685424949238,
+       1131.370849898476
+      ],
+      "worst_drop_db": 7.921687136387348,
+      "worst_direction": "v_m10",
+      "on_axis_ripple_db": 1.9697373326634278,
+      "dips": {
+       "v_m40": 5.568994723780264,
+       "v_m10": 7.921687136387348,
+       "v_p10": 0.0,
+       "v_p40": 4.529525575364659
+      },
+      "proves_absence": false,
+      "drop_convention": "positive dB = that direction's crossover-band minimum below the on-axis band mean, clamped at 0"
+     },
+     "design_hash": "359540d37d77",
+     "horn": "FAV-011",
+     "box": "12in"
+    }
+   }
+  }
+ ],
+ "post_freeze": [
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/0523bad3409d__12in",
+   "new_l_spk": 2.608323989298807,
+   "choice": {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.95,
+    "polarity_woofer": -1.0,
+    "delay_centre_ms": 0.0,
+    "delay_offset_ms": 0.95
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/4086770a3c43__12in",
+   "new_l_spk": 2.4799611046373737,
+   "choice": {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": -1.0,
+    "delay_centre_ms": 0.0,
+    "delay_offset_ms": 0.85
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/5f97d52b0b2d__12in",
+   "new_l_spk": 2.4060176177162225,
+   "choice": {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": -1.0,
+    "delay_centre_ms": 0.0,
+    "delay_offset_ms": 0.85
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/7b8c0a55d1f3__12in",
+   "new_l_spk": 2.483375751366853,
+   "choice": {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": -1.0,
+    "delay_centre_ms": 0.0,
+    "delay_offset_ms": 0.85
+   }
+  },
+  {
+   "case": "system_runs/campaign_home_2026-12-11_epw8/cases/8cebebf89fe7__12in",
+   "new_l_spk": 2.3826256097303604,
+   "choice": {
+    "xo_hz": 800.0,
+    "crossover_type": "LR2",
+    "relative_delay_ms": 0.85,
+    "polarity_woofer": -1.0,
+    "delay_centre_ms": 0.0,
+    "delay_offset_ms": 0.85
+   }
+  }
+ ],
+ "kappa": {
+  "calibration": [
+   "HOME-B__10in",
+   "HOME-A__10in",
+   "LEAD-420__10in",
+   "HOME-B__12in",
+   "LEAD-500__10in",
+   "LEAD-420__12in",
+   "W1-2__12in",
+   "HOME-A__12in",
+   "W1-3__12in",
+   "LEAD-500__12in__pose_x25_y0",
+   "LEAD-500__12in",
+   "LEAD-500__12in__pose_x50_y0",
+   "LEAD-500__12in__pose_x100_y0",
+   "LEAD-500__12in__pose_x0_y50",
+   "LEAD-500__12in__pose_x50_y50"
+  ],
+  "missing": [],
+  "old_l": [
+   2.2097506928431567,
+   2.289248492835662,
+   2.379010855710955,
+   2.4161997704460445,
+   2.457219252164731,
+   2.4747665932024665,
+   2.509124845188679,
+   2.517269635520626,
+   2.552676150303283,
+   2.62251245820565,
+   2.622806879132055,
+   2.622900177268958,
+   2.638922373823,
+   2.8015762552039267,
+   2.8305357905100896
+  ],
+  "old_f": [
+   0.9004969960131584,
+   0.7359461216690137,
+   0.8539431608241871,
+   0.9004969960131584,
+   0.6848509653375331,
+   0.8539431608241871,
+   0.7165904970289034,
+   0.7359461216690137,
+   0.7637651418290747,
+   0.6848509653375331,
+   0.6848509653375331,
+   0.6848509653375331,
+   0.6848509653375331,
+   0.6848509653375331,
+   0.6848509653375331
+  ],
+  "new_l": [
+   2.2097506928431567,
+   2.223550212163067,
+   2.3162883691758593,
+   2.3257847342007,
+   2.359942546113097,
+   2.371432293874385,
+   2.4256387138179276,
+   2.4201413532799654,
+   2.4226329470339723,
+   2.4896831896443423,
+   2.4931430145857885,
+   2.4815052911282,
+   2.4628520890637238,
+   2.4799131681563633,
+   2.493620203876798
+  ],
+  "new_f": [
+   0.9004969960131584,
+   0.7359461216690137,
+   0.8539431608241871,
+   0.9004969960131584,
+   0.6848509653375331,
+   0.8539431608241871,
+   0.7165904970289034,
+   0.7359461216690137,
+   0.7637651418290747,
+   0.6848509653375331,
+   0.6848509653375331,
+   0.6848509653375331,
+   0.6848509653375331,
+   0.6848509653375331,
+   0.6848509653375331
+  ],
+  "iqr_old_l": 0.18614401689511872,
+  "iqr_f": 0.12400318598909787,
+  "iqr_new_l": 0.13784558948538317,
+  "kappa_old": 0.7505614287663712,
+  "kappa_new": 0.555814709057162,
+  "kappa_sha": "cfdf60a43df3eaaf"
+ },
+ "nominal": [
+  {
+   "case": "two_way_library/cases/FAV-009__10in",
+   "case_name": "FAV-009__10in",
+   "fc_hz": 800.0,
+   "crossover_type": "LR2",
+   "tau_horn_ms": -7.512923857263148,
+   "tau_woofer_ms": -7.214341967342431,
+   "nominal_ms": -0.2985818899207171,
+   "nominal_opposite_ms": 0.2985818899207171,
+   "nominal_by_window_ms": [
+    4.097099151684219,
+    -0.2985818899207171,
+    3.570658696819665
+   ],
+   "gd_window_spread_ms": 4.395681041604936,
+   "phase_delay_ms": 0.39950553868506805,
+   "phase_at_hz": 800.0,
+   "filter_gd_hp_ms": 0.19939354831575437,
+   "filter_gd_lp_ms": 0.19939354831575443,
+   "filter_gd_diff_ms": -5.551115123125783e-17,
+   "horn_depth_ms": 0.6194957400948726,
+   "optimum_ms": 0.15,
+   "difference_ms": -0.4485818899207171,
+   "abs_difference_ms": 0.4485818899207171,
+   "phase_difference_ms": 0.24950553868506806
+  },
+  {
+   "case": "two_way_library/cases/FAV-001__12in",
+   "case_name": "FAV-001__12in",
+   "fc_hz": 800.0,
+   "crossover_type": "LR2",
+   "tau_horn_ms": -7.975880404777633,
+   "tau_woofer_ms": -7.035492413876961,
+   "nominal_ms": -0.940387990900672,
+   "nominal_opposite_ms": 0.940387990900672,
+   "nominal_by_window_ms": [
+    3.5760368002704563,
+    -0.940387990900672,
+    3.1106208646323013
+   ],
+   "gd_window_spread_ms": 4.516424791171128,
+   "phase_delay_ms": 0.5658455696648098,
+   "phase_at_hz": 800.0,
+   "filter_gd_hp_ms": 0.19939354831575437,
+   "filter_gd_lp_ms": 0.19939354831575443,
+   "filter_gd_diff_ms": -5.551115123125783e-17,
+   "horn_depth_ms": 0.7594074642023666,
+   "optimum_ms": 0.9,
+   "difference_ms": -1.840387990900672,
+   "abs_difference_ms": 1.840387990900672,
+   "phase_difference_ms": -0.3341544303351902
+  },
+  {
+   "case": "two_way_library/cases/FAV-010__12in",
+   "case_name": "FAV-010__12in",
+   "fc_hz": 800.0,
+   "crossover_type": "LR2",
+   "tau_horn_ms": -8.384597759871296,
+   "tau_woofer_ms": -7.188377053398521,
+   "nominal_ms": -1.1962207064727748,
+   "nominal_opposite_ms": 1.1962207064727748,
+   "nominal_by_window_ms": [
+    3.156937668400791,
+    -1.1962207064727748,
+    2.648184758999776
+   ],
+   "gd_window_spread_ms": 4.353158374873566,
+   "phase_delay_ms": -0.27590515094207607,
+   "phase_at_hz": 800.0,
+   "filter_gd_hp_ms": 0.19939354831575437,
+   "filter_gd_lp_ms": 0.19939354831575443,
+   "filter_gd_diff_ms": -5.551115123125783e-17,
+   "horn_depth_ms": 1.2051233214345756,
+   "optimum_ms": 1.35,
+   "difference_ms": -2.546220706472775,
+   "abs_difference_ms": 2.546220706472775,
+   "phase_difference_ms": -1.625905150942076
+  },
+  {
+   "case": "home_next_2026-12-09_epw8/cases/HOME-B__10in",
+   "case_name": "HOME-B__10in",
+   "fc_hz": 800.0,
+   "crossover_type": "LR2",
+   "tau_horn_ms": -7.830149843700049,
+   "tau_woofer_ms": -7.113508530030263,
+   "nominal_ms": -0.7166413136697862,
+   "nominal_opposite_ms": 0.7166413136697862,
+   "nominal_by_window_ms": [
+    3.66364864063267,
+    -0.7166413136697862,
+    3.1803846376822307
+   ],
+   "gd_window_spread_ms": 4.380289954302456,
+   "phase_delay_ms": 0.5386038872495073,
+   "phase_at_hz": 800.0,
+   "filter_gd_hp_ms": 0.19939354831575437,
+   "filter_gd_lp_ms": 0.19939354831575443,
+   "filter_gd_diff_ms": -5.551115123125783e-17,
+   "horn_depth_ms": 0.7879694294410154,
+   "optimum_ms": 0.25,
+   "difference_ms": -0.9666413136697862,
+   "abs_difference_ms": 0.9666413136697862,
+   "phase_difference_ms": 0.28860388724950725
+  },
+  {
+   "case": "campaign_home_2026-12-11_epw8/cases/LEAD-420__12in",
+   "case_name": "LEAD-420__12in",
+   "fc_hz": 800.0,
+   "crossover_type": "LR2",
+   "tau_horn_ms": -7.884231362942131,
+   "tau_woofer_ms": -7.020053478453494,
+   "nominal_ms": -0.8641778844886376,
+   "nominal_opposite_ms": 0.8641778844886376,
+   "nominal_by_window_ms": [
+    3.538674253095608,
+    -0.8641778844886376,
+    3.061654305944538
+   ],
+   "gd_window_spread_ms": 4.4028521375842455,
+   "phase_delay_ms": 0.5522209497600974,
+   "phase_at_hz": 800.0,
+   "filter_gd_hp_ms": 0.19939354831575437,
+   "filter_gd_lp_ms": 0.19939354831575443,
+   "filter_gd_diff_ms": -5.551115123125783e-17,
+   "horn_depth_ms": 0.825363684268859,
+   "optimum_ms": 0.9,
+   "difference_ms": -1.7641778844886375,
+   "abs_difference_ms": 1.7641778844886375,
+   "phase_difference_ms": -0.34777905023990263
+  },
+  {
+   "case": "campaign_home_2026-12-11_epw8/cases/7b8c0a55d1f3__12in",
+   "case_name": "7b8c0a55d1f3__12in",
+   "fc_hz": 800.0,
+   "crossover_type": "LR2",
+   "tau_horn_ms": -7.8843459487862395,
+   "tau_woofer_ms": -7.0176347666996275,
+   "nominal_ms": -0.866711182086612,
+   "nominal_opposite_ms": 0.866711182086612,
+   "nominal_by_window_ms": [
+    3.528327916386477,
+    -0.866711182086612,
+    3.0685958333983425
+   ],
+   "gd_window_spread_ms": 4.395039098473089,
+   "phase_delay_ms": 0.537405344985408,
+   "phase_at_hz": 800.0,
+   "filter_gd_hp_ms": 0.19939354831575437,
+   "filter_gd_lp_ms": 0.19939354831575443,
+   "filter_gd_diff_ms": -5.551115123125783e-17,
+   "horn_depth_ms": 0.805452623662767,
+   "optimum_ms": 0.85,
+   "difference_ms": -1.716711182086612,
+   "abs_difference_ms": 1.716711182086612,
+   "phase_difference_ms": -0.31259465501459194
+  }
+ ]
+}

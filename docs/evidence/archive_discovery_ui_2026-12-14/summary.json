@@ -1,0 +1,80 @@
+[
+ {
+  "base": "http://127.0.0.1:8799",
+  "serverPid": "23004",
+  "width": 390,
+  "observations": 8,
+  "reportRows": 623,
+  "discoveryPosts": 1,
+  "jobPosts": 0,
+  "otherWrites": [],
+  "sources": 8,
+  "frontObservations": 7,
+  "request": {
+   "n": 8,
+   "limit": 8,
+   "batch_size": 3,
+   "budget_s": 120,
+   "scan_limit": 200,
+   "placement_profile": "freestanding",
+   "placement_policy_id": "geometry_first_placement_freestanding_v1"
+  },
+  "overflow": {
+   "doc": 390,
+   "viewport": 390
+  },
+  "pageErrors": []
+ },
+ {
+  "base": "http://127.0.0.1:8799",
+  "serverPid": "23004",
+  "width": 768,
+  "observations": 8,
+  "reportRows": 623,
+  "discoveryPosts": 1,
+  "jobPosts": 0,
+  "otherWrites": [],
+  "sources": 8,
+  "frontObservations": 7,
+  "request": {
+   "n": 8,
+   "limit": 8,
+   "batch_size": 3,
+   "budget_s": 120,
+   "scan_limit": 200,
+   "placement_profile": "freestanding",
+   "placement_policy_id": "geometry_first_placement_freestanding_v1"
+  },
+  "overflow": {
+   "doc": 768,
+   "viewport": 768
+  },
+  "pageErrors": []
+ },
+ {
+  "base": "http://127.0.0.1:8799",
+  "serverPid": "23004",
+  "width": 1440,
+  "observations": 8,
+  "reportRows": 623,
+  "discoveryPosts": 1,
+  "jobPosts": 0,
+  "otherWrites": [],
+  "sources": 8,
+  "frontObservations": 7,
+  "request": {
+   "n": 8,
+   "limit": 8,
+   "batch_size": 3,
+   "budget_s": 120,
+   "scan_limit": 200,
+   "placement_profile": "freestanding",
+   "placement_policy_id": "geometry_first_placement_freestanding_v1"
+  },
+  "overflow": {
+   "doc": 1440,
+   "viewport": 1440
+  },
+  "pageErrors": []
+ }
+]

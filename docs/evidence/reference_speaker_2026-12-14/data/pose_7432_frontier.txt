@@ -1,0 +1,10 @@
+
+nominal: throat z -211.13, mouth z 0.00, axis y 508.18, spacing 368.18 {'horn_over_cabinet': 20.0, 'horn_in_cone_zone': 0, 'driver_over_cabinet': 136.19398258815409, 'driver_in_cone_zone': 0}
+mouth    0 mm ahead | axis y  498.2 spacing  358.2 | throat z  -211.1 | offset_mm (0.0, np.float64(-10.0), np.float64(0.0)) | horn-top gap 10.0 driver-top gap 126.2
+mouth   40 mm ahead | axis y  495.7 spacing  355.7 | throat z  -171.1 | offset_mm (0.0, np.float64(-12.5), np.float64(40.0)) | horn-top gap 10.2 driver-top gap 123.7
+mouth   60 mm ahead | axis y  482.7 spacing  342.7 | throat z  -151.1 | offset_mm (0.0, np.float64(-25.5), np.float64(60.0)) | horn-top gap 74.9 driver-top gap 110.7
+mouth   70 mm ahead | axis y  412.2 spacing  272.2 | throat z  -141.1 | offset_mm (0.0, np.float64(-96.0), np.float64(70.0)) | horn-top gap 10.3 driver-top gap 40.2
+mouth   80 mm ahead | axis y  405.2 spacing  265.2 | throat z  -131.1 | offset_mm (0.0, np.float64(-103.0), np.float64(80.0)) | horn-top gap 10.6 driver-top gap 33.2
+mouth   90 mm ahead | axis y  399.7 spacing  259.7 | throat z  -121.1 | offset_mm (0.0, np.float64(-108.5), np.float64(90.0)) | horn-top gap 11.6 driver-top gap 27.7
+mouth  100 mm ahead | axis y  393.2 spacing  253.2 | throat z  -111.1 | offset_mm (0.0, np.float64(-115.0), np.float64(100.0)) | horn-top gap 10.5 driver-top gap 21.2
+mouth  120 mm ahead | axis y  382.7 spacing  242.7 | throat z   -91.1 | offset_mm (0.0, np.float64(-125.5), np.float64(120.0)) | horn-top gap 10.4 driver-top gap 10.7

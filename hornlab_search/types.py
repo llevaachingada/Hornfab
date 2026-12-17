@@ -61,6 +61,11 @@ class MeshSpec:
     # Without this the cap never entered the mesh identity, so a cap change reused the auto mesh
     # and its cached response (measured: three cap variants, one mesh hash, two cache hits).
     source_cap_mm: float = 0.0
+    # 2026-12-14: the brief's round driver exit (radius mm, half-angle deg) when it is not the
+    # historical 18 mm / 2 deg. It shapes the throat but lives in the brief, not in the design, so
+    # without it two drivers shared one key and the second was served the first one's response
+    # (measured: 12.7 and 18 mm exits, one key, "cached": true). None keeps every 18/2 hash.
+    driver_exit: tuple[float, float] | None = None
 
     def hash(self) -> str:
         d = asdict(self)
@@ -68,6 +73,8 @@ class MeshSpec:
             d.pop("curvature_npts", None)    # default: the hash input is byte-identical to before
         if not d.get("source_cap_mm"):
             d.pop("source_cap_mm", None)     # default: every stored mesh hash is unchanged
+        if not d.get("driver_exit"):
+            d.pop("driver_exit", None)
         return _hash(_canon(d))
 
 

@@ -1,0 +1,4 @@
+wall start angle changes the wall itself (H plane radius mm at z):
+  a0  2.0: cap radius  515.8 mm, cap sagitta 0.31 mm | H [18.14, 18.59, 19.95, 24.4, 36.99, 67.46] V [18.1, 18.36, 19.08, 21.45, 28.72, 48.12] | proxy Re z 900/1200 [0.3, 0.64]
+  a0  7.0: cap radius  147.7 mm, cap sagitta 1.10 mm | H [18.31, 19.01, 20.73, 25.66, 38.67, 69.35] V [18.27, 18.79, 19.89, 22.88, 30.85, 50.74] | proxy Re z 900/1200 [0.29, 0.56]
+  a0 14.5: cap radius   71.9 mm, cap sagitta 2.29 mm | H [18.58, 19.64, 21.87, 27.5, 41.13, 72.18] V [18.54, 19.43, 21.09, 24.92, 33.89, 54.54] | proxy Re z 900/1200 [0.26, 0.47]

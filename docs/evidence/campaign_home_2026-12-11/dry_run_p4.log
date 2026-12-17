@@ -1,0 +1,21 @@
+night: campaign_home_2026-12-11_p4 lane=gpu (10 job(s))
+  1. g_p4_disk [command] timeout=900s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/gate.py disk campaign_home_2026-12-11_p4 20
+  2. g_p4_gain [command] timeout=900s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/gate.py any_improved campaign_home_2026-12-11_p4 campaign_home_2026-12-11_p2 0.10 n420_d5f6_fit_c2:2.75 n400_748a_fit_c2:3.15 n420_2964_fit_c2:2.88
+  3. n420_d5f6_fit_c3 [command] timeout=9000s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/resume_latest.py n420_d5f6_fit 260
+  4. n400_748a_fit_c3 [command] timeout=9000s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/resume_latest.py n400_748a_fit 260
+  5. n420_2964_fit_c3 [command] timeout=9000s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/resume_latest.py n420_2964_fit 260
+  6. turbo_narrow_r2 [command] timeout=9000s
+     argv: C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/turbo_follow.py turbo --night campaign_home_2026-12-11_p4 --family narrow_r2 --cma n420_d5f6_fit n400_748a_fit n420_2964_fit
+  7. verify_final_d5f6 [command] timeout=2400s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/promote_latest.py --config-name n420_d5f6_fit --top 3
+  8. verify_final_748a [command] timeout=2400s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/promote_latest.py --config-name n400_748a_fit --top 3
+  9. verify_final_2964 [command] timeout=2400s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/promote_latest.py --config-name n420_2964_fit --top 3
+  10. readout_p4 [command] timeout=1800s
+     argv: .venv/Scripts/python.exe docs/evidence/campaign_home_2026-12-11/readout.py campaign_home_2026-12-11_p4

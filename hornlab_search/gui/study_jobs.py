@@ -599,6 +599,8 @@ def prepare_verify_run(run_dir, cfg, *, study_id: str, design_hash: str, family:
         "started_utc": rundir.utc_now(),
     }
     rundir.write_json_atomic(run_dir / "run.json", meta)
+    # D-11 (2026-12-10): provenance sidecar beside run.json (run.json keys unchanged).
+    rundir.write_run_provenance(run_dir, cfg, event="study-verify")
     return {"run_dir": run_dir, "run_id": run_dir.name, "run_json": meta}
 
 

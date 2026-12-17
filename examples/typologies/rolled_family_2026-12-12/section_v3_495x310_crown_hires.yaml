@@ -1,0 +1,83 @@
+name: section_v3_495x310_crown_hires
+family: FREEFORM
+brief_file: ../../briefs/home_goal_2026-12-08/home_two_way_80x60_xo900_w500_steady_2026-12-12.yaml
+generator:
+  name: grid
+  rows:
+    type: rolled_family_section_v3
+    mode: smooth
+  seed_policy: explicit
+  span: quarter
+  n_phi: 65
+  n_s: 128
+  wall_thickness_mm: 3.0
+seed_params:
+  g_width_mm: 495.0
+  g_height_mm: 310.0
+  g_depth_mm: 255.0
+  g_h_depth_scale: 1.0
+  g_crown_mm: 40.0
+  g_junction_power: 32.0
+  g_throat_blend_mm: 20.0
+  g_diagonal_expansion_mm: 0.0
+bounds:
+  g_width_mm:
+    lo: 495.0
+    hi: 495.0
+    search: false
+  g_height_mm:
+    lo: 310.0
+    hi: 310.0
+    search: false
+  g_junction_power:
+    lo: 32.0
+    hi: 32.0
+    search: false
+  g_throat_blend_mm:
+    lo: 20.0
+    hi: 20.0
+    search: false
+  g_diagonal_expansion_mm:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_depth_mm:
+    lo: 245.0
+    hi: 270.0
+  g_h_depth_scale:
+    lo: 0.99
+    hi: 1.01
+  g_crown_mm:
+    lo: 40.0
+    hi: 40.0
+    search: false
+mesh:
+  epw: 12.0
+  quadrants: '1'
+  dof_cap_screen: 30000
+  dof_cap_verify: 60000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.15
+  seed: 1234
+  budget: 1
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: flat
+description: '495x310_crown: section v3 seed screen on the 80 H x 60 V / 900 Hz home
+  brief; junction 32.0, diagonal 0.0 mm, crown 40.0 mm; landscape, outer width <=
+  500 mm; budget 1 screen, no acoustic claim HIRES epw 12 throat ~1.8 mm; geometry
+  unchanged.'

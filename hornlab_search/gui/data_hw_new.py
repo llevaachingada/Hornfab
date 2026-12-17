@@ -52,6 +52,7 @@ __all__ = [
     "hw_specs",
     "validate_spec",
     "save_spec",
+    "load_spec",
     "screen_argv",
 ]
 
@@ -230,6 +231,7 @@ def hw_assets(root: str | Path, store: str | Path, *, limit: int = DEFAULT_SCAN_
         band_hz = [lo, hi] if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) else None
         full = full_index.get(str(design_hash)) if design_hash else None
         run_dir = row.get("run_dir")
+        aliases = result.run_aliases.get((asset.asset_id, asset.design_hash), ())
         assets.append({
             "asset_id": row.get("asset_id"),
             "name": row.get("brief_id") or row.get("family") or design_hash,
@@ -238,7 +240,8 @@ def hw_assets(root: str | Path, store: str | Path, *, limit: int = DEFAULT_SCAN_
             "quality": row.get("quality"),
             "band_hz": band_hz,
             "full_domain_mesh": bool(full),
-            "runs": [_label(repo, run_dir)] if run_dir else [],
+            "runs": [_label(repo, path) for path in aliases] if aliases else (
+                [_label(repo, run_dir)] if run_dir else []),
         })
 
     if result.assets and not full_index:
@@ -409,6 +412,31 @@ def hw_specs(root: str | Path) -> dict:
     return {"specs": specs, "notes": notes}
 
 
+def load_spec(root: str | Path, path: Any) -> dict:
+    """Read one saved user spec under ``examples/systems/user/`` through the frozen parser.
+
+    Accepts the repo-relative label returned by :func:`hw_specs` (or the bare file name).  Only a
+    file directly in the user dir with a validated name is readable; the result is the same
+    ``{"source", "path", "spec"}`` shape :func:`hw_spec_defaults` returns, so the guided wizard can
+    reopen a saved spec.  Read-only, never writes.
+    """
+    repo = _root(root)
+    base = (repo / USER_SPEC_DIR).resolve()
+    raw_path = str(path or "").strip()
+    name = raw_path.replace("\\", "/").split("/")[-1]
+    if not name or not _KEY_PART.fullmatch(Path(name).stem):
+        raise ValueError("spec must be a saved user spec under examples/systems/user/")
+    target = (base / name).resolve()
+    if target.parent != base:
+        raise ValueError("spec must be a saved user spec under examples/systems/user/")
+    if not target.is_file():
+        raise FileNotFoundError((USER_SPEC_DIR / name).as_posix())
+    raw = yaml.safe_load(target.read_text(encoding="utf-8")) or {}
+    spec = C.parse_system_spec_dict(raw)
+    rel = (USER_SPEC_DIR / name).as_posix()
+    return {"source": rel, "path": rel, "spec": _spec_dict(spec)}
+
+
 def validate_spec(payload: Mapping[str, Any]) -> dict:
     """Validate one spec mapping through the frozen parser; field-named errors, no invention."""
     if not isinstance(payload, Mapping):
@@ -519,8 +547,8 @@ def screen_argv(root: str | Path, payload: Mapping[str, Any], *,
     ``backend`` is accepted only as ``beat_cpu``; the emitted argv contains no backend/GPU flag at
     all because ``woofer_seed`` is a CPU screen.
 
-    ``study`` is the output directory *label* under ``<store>/screens/`` (default: the spec's own
-    ``experiment_id``). The deterministic ``study_id`` is computed by ``woofer_seed`` from the
+    ``study`` is the output directory *label* under ``<store>/screens/`` (default: experiment
+    id plus a fingerprint of the requested inputs). The deterministic ``study_id`` is computed by ``woofer_seed`` from the
     inputs and appears in the JSON; pass a distinct label for a deliberate replay so both runs are
     retained (P2 groups them by that recorded id).
     """
@@ -552,12 +580,39 @@ def screen_argv(root: str | Path, payload: Mapping[str, Any], *,
         raise ScreenArgError(
             "study: must match ^[A-Za-z0-9][A-Za-z0-9_.-]{0,120}$ and contain no '..'")
 
+    # New GUI discovery requests default to freestanding (owner 2026-12-14);
+    # legacy flush policies only when explicitly selected in the payload.
+    placement_policy = payload.get("placement_policy") or payload.get(
+        "placement_profile")
+    _profile_map = {"legacy_flush": "envelope_above",
+                    "legacy": "envelope_above"}
+    if placement_policy in _profile_map:
+        placement_policy = _profile_map[str(placement_policy)]
+    if placement_policy in (None, ""):
+        placement_policy = "freestanding"
+    if placement_policy not in ("envelope_above", "seated_overhang",
+                                "freestanding"):
+        raise ScreenArgError(
+            "placement_policy: must be envelope_above, seated_overhang or "
+            "freestanding")
+
     scan_limit = _int_arg(payload.get("scan_limit"), SCAN_LIMIT_MIN, SCAN_LIMIT_MAX,
                           "scan_limit", DEFAULT_SCAN_LIMIT)
     limit_boxes = _int_arg(payload.get("limit_boxes"), LIMIT_BOXES_MIN, LIMIT_BOXES_MAX,
                            "limit_boxes", DEFAULT_LIMIT_BOXES)
     shortlist_size = _int_arg(payload.get("shortlist_size"), SHORTLIST_SIZE_MIN,
                               SHORTLIST_SIZE_MAX, "shortlist_size", DEFAULT_SHORTLIST_SIZE)
+
+    if raw_study in (None, ""):
+        # Different GUI selections must not overwrite one another. Keep explicit labels for
+        # existing callers; this is a directory label, not the acoustic study identity.
+        suffix = C.domain_sha16("gui.hw_screen_label_v1", {
+            "spec": _spec_dict(spec), "asset": asset_id, "drivers": sorted(drivers),
+            "limit_boxes": limit_boxes, "shortlist_size": shortlist_size,
+            "scan_limit": scan_limit,
+            "placement_policy": str(placement_policy),
+        })
+        study = f"{study[:104]}-{suffix}"
 
     # Do not resolve the store: the canonical ``system_runs`` can be a junction, and keeping the
     # literal repo path lets the preview stay clean. An external absolute store stays absolute.
@@ -570,7 +625,7 @@ def screen_argv(root: str | Path, payload: Mapping[str, Any], *,
     except ValueError:
         out = target.as_posix()
 
-    return [
+    argv = [
         "screen",
         "--spec", spec_rel,
         "--asset-id", asset_id,
@@ -581,3 +636,5 @@ def screen_argv(root: str | Path, payload: Mapping[str, Any], *,
         "--limit-boxes", str(limit_boxes),
         "--shortlist-size", str(shortlist_size),
     ]
+    argv += ["--placement-policy", str(placement_policy)]
+    return argv

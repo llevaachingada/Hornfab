@@ -35,6 +35,10 @@ cabinet:
 assembly:
   horn_layout: separate_above
   woofer_center_y_mm_range: [90, 400]
+  # Declared intent, not a flush workaround. The legacy flush policy (geometry_first_placement_v1)
+  # cannot admit a 270-314 mm forward mouth, which is why the earlier diagnostic widened this range;
+  # that expansion is withdrawn. Under the freestanding profile a forward mouth is legal, so this
+  # range is evaluated as written and the intended native range still needs confirmation.
   horn_mounting_offset_z_mm_range: [-80, 80]
 
 dsp:

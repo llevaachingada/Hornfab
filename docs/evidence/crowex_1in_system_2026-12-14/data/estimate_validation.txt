@@ -1,0 +1,4 @@
+A. field check, same case: standalone horn moved to its installed pose vs installed horn field (dB / deg error, +/-20 deg, 500-2000 Hz)
+bc883f25e3f6__12in skip UnsupportedCurve("C:\\Users\\hunte\\Hrns\\hornlab-search\\runs\\20261030T064105Z-screen-12
+33 cases; median rms [0.25 1.73] worst [0.33 2.3 ]
+B. +/-20 deg floor: solved vs estimated with ANOTHER horn's woofer field (donor 7432 12in / dd78 10in)

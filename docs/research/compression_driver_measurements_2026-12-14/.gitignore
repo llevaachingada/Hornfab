@@ -1,0 +1,4 @@
+# Third-party source copies and fetched HTML stay outside version control.
+# URLs, HTTP status and SHA-256 of every stored byte are in data/ACQUISITION_LEDGER.csv.
+sources/cache/
+sources/pages/

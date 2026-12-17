@@ -1,0 +1,204 @@
+name: T08_flat_front
+family: FREEFORM
+brief_file: brief_handoff2_v60_x18_16k.yaml
+description: Flat front, like the photos. True native throat pinch, rectangular mouth,
+  80 x 60, scored to 16 kHz. Exact 36 mm enlargement of a 1-inch horn (real size [272,
+  220, 142] mm).
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+  size_policy: report_only
+  rows:
+    type: directional_parent_v1
+    parent_spec:
+      r0: 18.0
+      wall_thickness_mm: 3.0
+      n_phi: 49
+      n_core: 140
+      n_ret: 40
+      station_gamma: 1.35
+      join_deg: 72.0
+      entry:
+        length_mm: 6.0
+        angle_deg: 2.0
+      return:
+        rho_mm: 30.0
+        end_deg: 200.0
+        blend_mm: 12.0
+      laws:
+        R:
+          superellipse:
+            a: 200.0
+            b: 155.0
+            n: 6.0
+          lobes:
+          - psi_deg: 34.2284197296052
+            width_deg: 9.5
+            amp: 12.0
+        a:
+          anchors:
+          - 40.0
+          - 37.0
+          - 31.9
+          - 27.55
+          - 25.0
+        a0:
+          anchors:
+          - 8.0
+          - 8.0
+          - 8.0
+          - 8.0
+          - 8.0
+          pinch:
+            amp: 30.106819443598397
+            pow: 4.0
+            axis: h
+        k: 2.5
+        q: 3.0
+        r: 0.25
+        m: 0.82
+        b: 0.29
+      slot:
+        depth_h_mm: 25.0
+        depth_v_mm: 0.0
+        recover_mm: 70.0
+        pow: 2.0
+        k: 1.0
+      front_plane: max
+    parent_id: c2_p75h25
+seed_params:
+  g_dp_amp: 29.283203125
+  g_dp_a0: 9.0
+  g_dp_delay_h: 0.0
+  g_dp_delay_v: 0.0
+  g_dp_recover: 45.0
+  g_dp_a_h: 40.0
+  g_dp_a_d: 34.0
+  g_dp_a_v: 28.0
+  g_dp_k: 4.2
+  g_dp_q: 3.0
+  g_dp_rx: 217.1010742500019
+  g_dp_ry: 147.69921215345926
+  g_dp_ridge: 3.0
+  g_dp_corner: 3.0
+bounds:
+  g_dp_amp:
+    lo: 24.2832
+    hi: 34.2832
+    search: true
+  g_dp_a0:
+    lo: 9.0
+    hi: 9.0
+    search: false
+  g_dp_delay_h:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_dp_delay_v:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_dp_recover:
+    lo: 45.0
+    hi: 45.0
+    search: false
+  g_dp_a_h:
+    lo: 36.0
+    hi: 44.0
+    search: true
+  g_dp_a_d:
+    lo: 34.0
+    hi: 34.0
+    search: false
+  g_dp_a_v:
+    lo: 24.0
+    hi: 32.0
+    search: true
+  g_dp_k:
+    lo: 4.2
+    hi: 4.2
+    search: false
+  g_dp_q:
+    lo: 3.0
+    hi: 3.0
+    search: false
+  g_dp_rx:
+    lo: 217.1010742500019
+    hi: 217.1010742500019
+    search: false
+  g_dp_ry:
+    lo: 147.69921215345926
+    hi: 147.69921215345926
+    search: false
+  g_dp_ridge:
+    lo: 3.0
+    hi: 3.0
+    search: false
+  g_dp_corner:
+    lo: 3.0
+    hi: 3.0
+    search: false
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 4.0
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  screen_grid:
+    freqs_hz:
+    - 176.39
+    - 222.25
+    - 282.22
+    - 352.78
+    - 453.52
+    - 583.05
+    - 635.0
+    - 751.44
+    - 846.67
+    - 966.61
+    - 1093.61
+    - 1243.89
+    - 1411.11
+    - 1600.91
+    - 1815.39
+    - 2059.52
+    - 2336.09
+    - 2650.07
+    - 3005.67
+    - 3409.24
+    - 3880.56
+    - 4387.14
+    - 4938.89
+    - 5644.44
+    - 6335.68
+    - 7111.56
+    - 7982.45
+    - 8960.0
+    - 10056.99
+    - 11288.89
+search:
+  algorithm: cma
+  popsize: 7
+  budget: 8
+  budget_counts: valid
+  max_attempts: 80
+  sigma0: 0.25
+  seed: 121708
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_handoff_16k_r4v60_x18

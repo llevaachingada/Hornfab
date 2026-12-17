@@ -1,0 +1,16 @@
+{
+ "canary_plan": "docs/evidence/metric_bo_restore_2026-12-16/c11_canary_plan.json",
+ "corrected_ordinary_v11_comparison": "docs/evidence/metric_bo_restore_2026-12-16/c7_benchmark_v2_summary.json",
+ "home_comparison": {
+  "cohorts": {
+   "hyb_ba_fit": 249,
+   "n420_d5f6_fit": 131
+  },
+  "status": "ok (report written; correlated forward slates, not independent run-level)",
+  "summary": "docs/evidence/metric_bo_restore_2026-12-16/c11_home_benchmark_summary.json"
+ },
+ "note": "No promotion; existing archive results are correlated forward slates from single runs, not run-level validation.",
+ "predicted_size_comparison": "docs/evidence/metric_bo_restore_2026-12-16/c8_size_prediction_summary.json",
+ "schema": "metric-bo-c11-validation-summary-v1",
+ "status": "COMPLETE_PARTIAL (ordinary-v11 + predicted-size + Home scalar-vs-component comparison done; run-level validation still NOT TESTED)"
+}

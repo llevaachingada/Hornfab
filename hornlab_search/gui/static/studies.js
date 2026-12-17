@@ -5,7 +5,7 @@ export const STUDY_PHASES = ["overview", "data", "explain", "propose", "execute"
 export const LIVE_PHASE = "live";
 // P1 Results workspace: read-only review of the stored observations.  The three tabs share the
 // existing `#/bayes/study/<id>` route family; the old authoring phases stay untouched.
-export const RESULT_PHASES = ["results", "horns", "explore"];
+export const RESULT_PHASES = ["results", "horns", "explore", "learning", "setup"];
 const ROUTE_PHASES = [LIVE_PHASE, ...STUDY_PHASES, ...RESULT_PHASES];
 const LIVE_POLL_MS = 10000;
 const PHASE_LABELS = {live: "Live", overview: "Overview", data: "Data", explain: "Explain", propose: "Propose", execute: "Run & Verify", decide: "Decide", results: "Results", horns: "Horns", explore: "Explore"};
@@ -101,9 +101,27 @@ export function hasPackageData(data) {
 }
 
 // Packages seen this session (per module instance); used to decide whether the Live tab shows.
+// The key is root-qualified: the same study id may legitimately exist in two independent roots.
 const packagedStudies = new Set();
+const studyKey = (id, root) => `${id}|${root || ""}`;
+
+function monitorOf(study) {
+  const monitor = study?.monitor;
+  return monitor && typeof monitor === "object" ? monitor : null;
+}
+
+function studyStateText(study) {
+  const monitor = monitorOf(study);
+  const state = String(monitor?.state || study?.status || "unknown");
+  return MONITOR_STATE_LABELS[state] || label(state);
+}
 
 function studyIsRunning(study, data) {
+  const monitor = monitorOf(study);
+  if (monitor) {
+    // A recorded "running" package with a missing/unconfirmed worker is not live work.
+    return ["executing", "stopping", "preparing", "queued"].includes(monitor.state);
+  }
   const running = ["running", "queued"];
   const jobStatus = data?.run_status?.status ?? data?.job_status ?? data?.job?.status;
   return running.includes(study?.status) || running.includes(jobStatus);
@@ -785,6 +803,31 @@ function renderBo(phase, data, study, rootId) {
   return chunks.join("");
 }
 
+/** Stage 2 Learning workspace: compose the already-recorded BO diagnostics without new fitting.
+ *  `data` is the merged `bo` object from the execute/explain/data panels.  Every block is the
+ *  existing component; the caveat says what the numbers are and are not. */
+export function renderLearningWorkspace(data, study, rootId) {
+  const bo = data?.bo && typeof data.bo === "object" ? data.bo : {};
+  const present = view => view && typeof view === "object" && view.status !== "not_applicable";
+  const chunks = [];
+  if (present(bo.run)) chunks.push(renderRunStrip(bo.run, bo.convergence));
+  if (present(bo.convergence)) chunks.push(renderConvergence(bo.convergence));
+  if (present(bo.trust_region)) chunks.push(renderTrustRegion(bo.trust_region));
+  if (present(bo.calibration)) chunks.push(renderCalibration(bo.calibration));
+  if (present(bo.sensitivity)) chunks.push(renderSensitivity(bo.sensitivity));
+  if (present(bo.pareto)) chunks.push(renderPareto(bo.pareto, study, "execute", rootId));
+  if (present(bo.data_summary)) chunks.push(renderDataSummary(bo.data_summary));
+  if (present(bo.design_space)) chunks.push(renderDesignSpace(bo.design_space));
+  if (!chunks.length) {
+    return `<section class="study-learning" aria-label="Learning"><h2>Learning</h2><p class="muted">No recorded BO diagnostics are available for this study. Missing artifacts stay missing; nothing is fitted in the browser.</p></section>`;
+  }
+  return `<section class="study-learning" aria-label="Learning">
+    <h2>Learning</h2>
+    <p class="muted">Recorded model diagnostics, convergence, trust region and Pareto evidence. Scalar acquisition values are relative; GP lengthscales are conditional associations, not causal sensitivity. No new fit, refit or global-optimum claim is made here.</p>
+    ${chunks.join("")}
+  </section>`;
+}
+
 function artifactChip(artifact) {
   if (artifact == null) return null;
   const key = typeof artifact === "string" ? artifact : (artifact.sha256 || artifact.kind || artifact.id);
@@ -898,7 +941,7 @@ export function renderStudyPanel(study, panel, selected = null, notice = "", sta
   const renderState = {busy:state?.busy === true, artifact:state?.artifact || null};
   const isLive = phase === LIVE_PHASE;
   const linkPhase = isLive ? "execute" : phase;
-  const hasPackage = state?.hasPackage === true || packagedStudies.has(study.id) || hasPackageData(data);
+  const hasPackage = state?.hasPackage === true || packagedStudies.has(studyKey(study.id, study.root)) || hasPackageData(data);
   const liveTab = hasPackage ? `<a href="${esc(studyRoute(study.id, LIVE_PHASE, study.root || null))}"${isLive ? ' aria-current="page"' : ""}>${esc(PHASE_LABELS[LIVE_PHASE])}</a>` : "";
   const resultsTab = `<a href="${esc(studyRoute(study.id, "results", study.root || null))}"${RESULT_PHASES.includes(phase) ? ' aria-current="page"' : ""}>${esc(PHASE_LABELS.results)}</a>`;
   const tabs = [liveTab, resultsTab, ...STUDY_PHASES.map(p => `<a href="${esc(studyRoute(study.id, p, study.root || null))}"${p === phase ? ' aria-current="page"' : ""}>${esc(PHASE_LABELS[p])}</a>`)].filter(Boolean).join(" · ");
@@ -930,14 +973,23 @@ export function renderStudyPanel(study, panel, selected = null, notice = "", sta
     : hasSolveRows
       ? `<p class="muted">An explicit selection is not recorded on this authoring tab. Open <a href="${esc(studyRoute(study.id, "horns", study.root || null))}">Results → Horns</a> for the default best verified / screen horn.</p>`
       : '<p class="muted">No horn is recorded yet.</p>';
-  return `<section class="study-workspace" aria-label="Study workspace"><header><p><a href="#/bayes/studies">Bayes</a> / Studies</p><h1>${esc(study.name || study.question || study.spec?.question || "Study")}</h1><p>Revision ${esc(study.revision)} · ${esc(study.status || "unknown")} · ${esc(study.protocol || "bo-study-v1.1")}${study.root_label ? ` · ${esc(study.root_label)}` : ""}</p><nav aria-label="Study phases">${tabs}</nav></header>
+  const monitor = monitorOf(study);
+  const monitorHtml = monitor
+    ? (["stale_running", "running_unconfirmed"].includes(monitor.state)
+      ? `<p role="status" class="alert warn"><strong>Recorded ${esc(label(monitor.state))}.</strong> ${esc(monitor.status_detail || "Worker evidence is not confirmed.")}</p>`
+      : monitor.state === "terminal"
+        ? `<p class="alert info"><strong>Terminal:</strong> ${esc(label(String(monitor.raw_status || "unknown")))}. No completion timestamp is recorded.</p>`
+        : `<p class="muted">Package <span class="mono">${esc(String(monitor.package?.id || "—").slice(0, 16))}</span> · worker ${esc(monitor.worker?.state || "not recorded")}${monitor.timestamps?.registry_mtime_utc ? ` · registry mtime ${esc(monitor.timestamps.registry_mtime_utc)}` : ""}</p>`)
+    : "";
+  return `<section class="study-workspace" aria-label="Study workspace"><header><p><a href="#/bayes/studies">Bayes</a> / Studies</p><h1>${esc(study.name || study.question || study.spec?.question || "Study")}</h1><p>Revision ${esc(study.revision)} · ${esc(studyStateText(study))} · ${esc(study.protocol || "bo-study-v1.1")}${study.root_label ? ` · ${esc(study.root_label)}` : ""}</p><nav aria-label="Study phases">${tabs}</nav></header>
+  ${monitorHtml}
   ${notice ? `<p role="alert">${esc(notice)}</p>` : ""}
   <p role="status"><strong>Artifact validation: ${esc(label(status))}</strong>${STATES[status] ? `: ${esc(STATES[status])}` : ""}</p>
   ${Array.isArray(panel.reasons) && panel.reasons.length ? display(panel.reasons) : ""}
   <div class="study-layout"><main><h2>${esc(PHASE_LABELS[phase])}</h2>${bodyHtml}${artifactHtml}<details class="study-advanced"><summary>Provenance and raw identities</summary><h3>Provenance</h3>${display(panel.provenance || null)}</details>${selector}<p>${renderLinks(data, study.id, linkPhase, study.root || null)}</p></main>
   <aside aria-label="Selected horn"><h2>Selected horn</h2><p>Predicted, screen, and verified results are distinct.</p>${asideBody}${renderLinks(selected, study.id, linkPhase, study.root || null)}</aside></div>
   <section aria-label="Next action"><h2>Next action</h2>${actionHtml || '<p class="muted">No action is currently available.</p>'}</section>
-  <p><a href="/api/studies/${encodeURIComponent(study.id)}/export" download="study-${esc(study.id)}.json">Export study record and artifact identities</a></p>
+  <p><a href="/api/studies/${encodeURIComponent(study.id)}/export${study.root ? `?root=${encodeURIComponent(study.root)}` : ""}" download="study-${esc(study.id)}.json">Export study record and artifact identities</a></p>
   <p class="muted">Acquisition values are technical ranking diagnostics, not horn quality. No chart selection starts a solve.</p></section>`;
 }
 
@@ -964,16 +1016,28 @@ function actionFailure(error) {
  * (studyId, kind, payload, {signal}). No URLs, argv or user code come from artifacts.
  */
 export function mountStudy(root, {studyId, phase = "overview", api, pollMs = 5000, onError = () => {}, rootId = null, drawCharts = null}) {
-  if (!root || !ID.test(studyId || "") || !ROUTE_PHASES.includes(phase) || !api || typeof api.getStudy !== "function" || typeof api.getPanel !== "function") throw new Error("Invalid study mount");
+  if (!root || !ID.test(studyId || "") || !ROUTE_PHASES.includes(phase) || !api || (typeof api.getStudy !== "function" && typeof api.getStudyMonitor !== "function") || typeof api.getPanel !== "function") throw new Error("Invalid study mount");
+  const apiGetStudy = api.getStudy;
+  const getStudy = async (id, opts) => {
+    if (typeof api.getStudyMonitor === "function") {
+      try { return await api.getStudyMonitor(id, opts); }
+      catch (error) {
+        // A new static bundle can outlive the Python process that serves it (dev server not yet
+        // restarted). Fall back to the legacy record rather than blanking the page.
+        if (error?.status !== 404 && error?.status !== 405) throw error;
+      }
+    }
+    return apiGetStudy(id, opts);
+  };
   let rootRef = isId(rootId || "") ? rootId : null;
-  let disposed = false, controller = null, timer = null, generation = 0, busy = false, refreshing = false;
+  let disposed = false, controller = null, metaController = null, timer = null, metaTimer = null, generation = 0, busy = false, refreshing = false;
   let study = null, panel = null, selected = null, notice = "", pendingKey = null, artifact = null;
   const isLive = phase === LIVE_PHASE;
   const fetchPhase = isLive ? "execute" : phase;
   const makeKey = () => globalThis.crypto?.randomUUID?.() || `study-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const draw = () => {
     if (disposed || !study || !panel) return;
-    root.innerHTML = renderStudyPanel(study, panel, selected, notice, {busy, artifact, hasPackage: packagedStudies.has(studyId) || hasPackageData(panel.data)});
+    root.innerHTML = renderStudyPanel(study, panel, selected, notice, {busy, artifact, hasPackage: packagedStudies.has(studyKey(studyId, rootRef)) || hasPackageData(panel.data)});
     if (typeof drawCharts === "function") {
       try { drawCharts(root, panel); }
       catch (error) { onError(error); }
@@ -987,13 +1051,13 @@ export function mountStudy(root, {studyId, phase = "overview", api, pollMs = 500
     const current = ++generation;
     controller?.abort(); controller = new AbortController();
     try {
-      const [nextStudy, nextPanel] = await Promise.all([api.getStudy(studyId, {root: rootRef, signal: controller.signal}), api.getPanel(studyId, fetchPhase, {root: rootRef, signal: controller.signal})]);
+      const [nextStudy, nextPanel] = await Promise.all([getStudy(studyId, {root: rootRef, signal: controller.signal}), api.getPanel(studyId, fetchPhase, {root: rootRef, signal: controller.signal})]);
       if (disposed || current !== generation) return;
       if (!rootRef && isId(nextStudy?.root || "")) rootRef = nextStudy.root;
       if (study && study.revision !== nextStudy.revision) selected = null;
-      if (hasPackageData(nextPanel?.data)) packagedStudies.add(studyId);
+      if (hasPackageData(nextPanel?.data)) packagedStudies.add(studyKey(studyId, rootRef));
       // The Live view is only for studies with a run package; otherwise land on Overview.
-      if (isLive && !packagedStudies.has(studyId)) { location.hash = studyRoute(studyId, "overview", rootRef || null); return; }
+      if (isLive && !packagedStudies.has(studyKey(studyId, rootRef))) { location.hash = studyRoute(studyId, "overview", rootRef || null); return; }
       study = nextStudy; panel = isLive ? {...nextPanel, phase: LIVE_PHASE} : nextPanel; draw();
     } catch (error) {
       if (disposed || current !== generation || error?.name === "AbortError") return;
@@ -1001,6 +1065,29 @@ export function mountStudy(root, {studyId, phase = "overview", api, pollMs = 500
       if (!study || !panel) root.innerHTML = `<p role="alert">${esc(notice)}</p>`;
     } finally {
       refreshing = false;
+    }
+  }
+  // Metadata-only poll: detects an external draft->queued->terminal change without reloading
+  // observations or charts.  A revision/status change escalates to a full refresh.
+  async function refreshMeta() {
+    if (disposed || busy || refreshing) return;
+    metaController?.abort(); metaController = new AbortController();
+    try {
+      const next = await getStudy(studyId, {root: rootRef, signal: metaController.signal});
+      if (disposed || !next || !isId(next.id || "")) return;
+      const nextMonitor = monitorOf(next);
+      const prevMonitor = monitorOf(study);
+      const changed = !study || study.revision !== next.revision
+        || study.status !== next.status
+        || (prevMonitor?.package?.status !== nextMonitor?.package?.status)
+        || (prevMonitor?.worker?.state !== nextMonitor?.worker?.state);
+      if (!study || study.revision !== next.revision) { await refresh(); return; }
+      study = next;
+      if (changed) draw();
+      if (nextMonitor && ["executing", "preparing", "queued"].includes(nextMonitor.state)
+          && panel?.status !== "ready") await refresh();
+    } catch (error) {
+      if (error?.name !== "AbortError") onError(error);
     }
   }
   async function loadArtifact(key) {
@@ -1128,71 +1215,254 @@ export function mountStudy(root, {studyId, phase = "overview", api, pollMs = 500
   }
   root.addEventListener("click", click);
   refresh();
-  // Live polls every 10 s, and only while the study is running; the timer is cleared on dispose.
+  // Live polls every 10 s, and only while the study is actually executing; the timer is
+  // cleared on dispose.  A slower metadata poll follows drafts/terminal studies so an external
+  // change (draft -> queued -> terminal) is still detected without reloading observations.
+  // Register the metadata timer first so the heavy poll stays the last interval callback
+  // (the existing lifecycle test drives the last registered interval).
+  if (Number.isFinite(pollMs) && pollMs > 0) metaTimer = setInterval(() => {
+    if (typeof document !== "undefined" && document.hidden) return;
+    void refreshMeta();
+  }, Math.max(15000, pollMs * 3));
   const livePoll = isLive ? LIVE_POLL_MS : pollMs;
   if (Number.isFinite(livePoll) && livePoll > 0) timer = setInterval(() => {
     if (busy) return;
     if (isLive && !studyIsRunning(study, panel?.data)) return;
     refresh();
   }, Math.max(1000, livePoll));
-  return () => { disposed = true; generation++; controller?.abort(); if (timer != null) clearInterval(timer); root.removeEventListener("click", click); };
+  return () => {
+    disposed = true; generation++;
+    controller?.abort(); metaController?.abort();
+    if (timer != null) clearInterval(timer);
+    if (metaTimer != null) clearInterval(metaTimer);
+    root.removeEventListener("click", click);
+  };
 }
 
-export function renderStudyList(studies, notice = "") {
-  if (!Array.isArray(studies) || studies.length > 100) throw new Error("Invalid study list");
-  const rows = studies.map(s => ID.test(s?.id || "") ? `<li><a href="${esc(studyRoute(s.id, LIVE_PHASE, s.root || null))}">${esc(s.name || s.question || s.id)}</a> · revision ${esc(s.revision ?? "unknown")} · ${esc(s.status || "draft")}${s.root_label ? ` · <span class="muted mono">${esc(s.root_label)}</span>` : ""}<span class="study-obs-chip" data-obs-chip="${esc(s.id)}" hidden></span></li>` : "").join("");
-  return `<section aria-label="Studies"><h1>Studies</h1><p><a href="#/analysis">Analysis reports</a> · <a href="#/bayes/board">Method board</a></p>${notice ? `<p role="alert">${esc(notice)}</p>` : ""}<h2>Existing studies</h2>${rows ? `<ul>${rows}</ul>` : "<p>No studies are available.</p>"}<h2>New draft</h2><form data-study-create><label>Study question <input name="question" maxlength="500" required></label><label>Horn task <select name="task"><option value="p80x60__osse_ext_throat_home700_v7_seed5678">Home 80 × 60 / 700 Hz — current solver cohort, seed 5678 (v7)</option><option value="p80x60__osse_ext_throat_home700_v7">Home 80 × 60 / 700 Hz — original cohort (v7)</option><option value="native__ath_core_v4">Frozen native ATH validation (v4)</option></select></label><fieldset><legend>Compatible measured cohort (explicit paths for home task)</legend><label>Offline scores JSON <input name="scores_json"></label><label>Catalog CSV <input name="catalog_csv"></label><label>Dataset directory <input name="dataset_root"></label><label>Candidate pool JSON (optional) <input name="pool_json"></label></fieldset><button type="submit">Save draft</button></form></section>`;
+const MONITOR_STATE_LABELS = {
+  draft: "draft", ready: "ready", preparing: "preparing", queued: "queued",
+  executing: "executing", stopping: "stop requested", stale_running: "worker missing",
+  running_unconfirmed: "worker unconfirmed", terminal: "terminal", unknown: "unknown",
+};
+
+function monitorStatusClass(state) {
+  if (["executing", "stopping", "preparing", "queued"].includes(state)) return "good";
+  if (["stale_running", "running_unconfirmed", "unknown"].includes(state)) return "warn";
+  if (state === "terminal") return "";
+  return "";
 }
 
-/** List/create entry point. api.listStudies({signal}); api.createStudy({spec,key},{signal}). */
-export function mountStudyList(root, {api, onError = () => {}, onCreated = () => {}}) {
-  if (!root || !api || typeof api.listStudies !== "function") throw new Error("Invalid study list mount");
-  const controller = new AbortController();
-  let disposed = false, busy = false, list = [], notice = "", pending = null;
-  // Observation chips (loaded lazily, bounded concurrency): which studies have measured designs.
-  const obsState = new Map();
-  const fillObsChips = () => {
-    if (disposed || typeof root.querySelectorAll !== "function") return;
-    root.querySelectorAll("[data-obs-chip]").forEach(el => {
-      const value = obsState.get(el.getAttribute("data-obs-chip"));
-      if (!value) return;
-      el.hidden = false;
-      el.className = value.className;
-      el.textContent = value.label;
-    });
+function fmtJ(value, version) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return "—";
+  return `${n.toFixed(3)}${version != null ? ` <span class="muted">v${esc(version)}</span>` : ""}`;
+}
+
+function renderMonitorRows(studies, filters) {
+  const q = String(filters.q || "").trim().toLowerCase();
+  const stateFilter = String(filters.state || "");
+  const rootFilter = String(filters.root || "");
+  const visible = studies.filter(s => {
+    if (!ID.test(s?.id || "")) return false;
+    if (stateFilter && (s.status || s.state || "unknown") !== stateFilter) return false;
+    if (rootFilter && s.root !== rootFilter) return false;
+    if (!q) return true;
+    return [s.name, s.question, s.task, s.family, s.optimizer, s.id, s.root_label]
+      .filter(Boolean).some(value => String(value).toLowerCase().includes(q));
+  });
+  if (!visible.length) return `<p class="muted">No study matches the current filter.</p>`;
+  const rows = visible.map(s => {
+    const state = String(s.status || s.state || "unknown");
+    const pkg = s.package || {};
+    const worker = s.worker || {};
+    const counters = s.counters || {};
+    const attempts = counters.attempts || {};
+    const callsByKind = attempts.calls_by_kind || {};
+    const planned = pkg.planned_budget || {};
+    const plannedTotal = planned.total_calls ?? planned.attempts;
+    const best = counters.best || {};
+    const timestamps = s.timestamps || {};
+    const detailText = s.status_detail ? String(s.status_detail).replace(/^recorded running;\s*/i, "") : "";
+    const detail = detailText ? `<br><span class="muted study-status-detail">${esc(detailText)}</span>` : "";
+    const raw = [
+      `study ${s.id}`,
+      s.root ? `root ${s.root_label || s.root}` : null,
+      s.revision != null ? `revision ${s.revision}` : null,
+      s.event_seq != null ? `event_seq ${s.event_seq}` : null,
+      pkg.id ? `package ${pkg.id}` : null,
+      pkg.status ? `package status ${pkg.status}${pkg.active ? " (active)" : ""}` : null,
+      worker.pid != null ? `worker PID ${worker.pid} (${worker.state})` : `worker ${worker.state || "not recorded"}`,
+      attempts.unknown ? `${attempts.unknown} unknown attempt(s), ${attempts.reserved || 0} reserved` : null,
+      s.decision ? `decision ${s.decision}` : null,
+      `registry mtime ${timestamps.registry_mtime_utc || "unknown"}`,
+    ].filter(Boolean).join(" · ");
+    return `<tr data-study-row="${esc(s.id)}" data-study-root="${esc(s.root || "")}">
+      <td data-label="Study">
+        <span class="study-name"><a href="${esc(studyRoute(s.id, LIVE_PHASE, s.root || null))}" title="${esc(s.name || s.question || s.id)}">${esc(s.name || s.question || s.id)}</a></span>
+        <span class="study-root-line muted mono">${esc(s.root_label || s.root || "—")}</span>
+        <details class="study-raw"><summary>identities</summary><span class="mono">${esc(raw)}</span></details>
+      </td>
+      <td data-label="Task / optimizer" class="study-task" title="${esc(s.task || s.family || "")}">${esc(s.task || s.family || "—")}${s.optimizer ? `<br><span class="muted mono">${esc(label(s.optimizer))}</span>` : ""}</td>
+      <td data-label="Phase / status"><span class="pill ${monitorStatusClass(state)}">${esc(MONITOR_STATE_LABELS[state] || label(state))}</span>${detail}</td>
+      <td data-label="Calls / planned" class="r mono">${esc(attempts.calls ?? 0)}${plannedTotal != null ? ` / ${esc(plannedTotal)}` : ""}<br><span class="muted study-calls-detail">screen ${esc(callsByKind.screen ?? 0)} · verify ${esc(callsByKind.verify ?? 0)}${callsByKind.audit ? ` · audit ${esc(callsByKind.audit)}` : ""}</span></td>
+      <td data-label="Best screen / verify J" class="r mono">${fmtJ(best.screen?.j, best.screen?.objective_version)}<br>${fmtJ(best.verify?.j, best.verify?.objective_version)}</td>
+      <td data-label="Worker">${esc(worker.state || "not recorded")}${worker.pid != null ? `<br><span class="muted mono">PID ${esc(worker.pid)}</span>` : ""}</td>
+      <td data-label="Last activity">${esc(timestamps.last_activity_utc || "unknown")}<br><span class="muted study-activity-detail">${esc(counters.observations?.unique_physical ?? 0)} unique physical</span></td>
+      <td data-label="Results"><a href="#/bayes/study/${encodeURIComponent(s.id)}/results${s.root ? `?root=${encodeURIComponent(s.root)}` : ""}">Results</a></td>
+    </tr>`;
+  }).join("");
+  return `<div class="tbl-wrap"><table class="study-monitor-table">
+    <thead><tr><th>Study</th><th>Task / optimizer</th><th>Phase / status</th><th class="r">Calls / planned</th><th class="r">Best screen / verify J</th><th>Worker</th><th>Last activity</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+export function renderStudyList(studiesOrPayload, notice = "", opts = {}) {
+  const payload = Array.isArray(studiesOrPayload) ? null : (studiesOrPayload || {});
+  const studies = Array.isArray(studiesOrPayload) ? studiesOrPayload : (payload.studies || []);
+  if (!Array.isArray(studies) || studies.length > 500) throw new Error("Invalid study list");
+  const filters = opts.filters || {q: "", state: "", root: ""};
+  const total = Number.isFinite(Number(payload?.total)) ? Number(payload.total) : studies.length;
+  const shown = opts.shown || (studies.length ? `1–${studies.length}` : "0");
+  const roots = Array.isArray(payload?.roots) ? payload.roots : [];
+  const errors = Array.isArray(payload?.errors) ? payload.errors : [];
+  const generated = payload?.generated_utc || null;
+  const pageSize = Number(payload?.limit) || null;
+  const newNotice = opts.newNotice ? `<p role="status" class="alert info">${esc(opts.newNotice)}</p>` : "";
+  const freshness = payload
+    ? `<p class="muted" data-study-freshness>${esc(shown)} of ${esc(total)} studies · ${esc(roots.length)} registries${pageSize ? ` · ${esc(pageSize)}/page` : ""}${generated ? ` · snapshot ${esc(generated)}` : ""}${errors.length ? ` · ${esc(errors.length)} unreadable root(s)` : ""}</p>`
+    : "";
+  const rootErrors = errors.length
+    ? `<div role="alert" class="alert warn"><strong>${esc(errors.length)} registry root(s) could not be read.</strong> Other rows are still shown. <details><summary>details</summary>${errors.map(e => `<p class="mono">${esc(e.label || e.root)}: ${esc(e.error)}</p>`).join("")}</details></div>`
+    : "";
+  const stateOptions = ["", "executing", "preparing", "queued", "stale_running", "running_unconfirmed", "ready", "draft", "terminal", "unknown"]
+    .map(value => `<option value="${esc(value)}"${filters.state === value ? " selected" : ""}>${esc(value || "All states")}</option>`).join("");
+  const rootOptions = [`<option value="">All registries</option>`].concat(roots.map(r => `<option value="${esc(r.id)}"${filters.root === r.id ? " selected" : ""}>${esc(r.label)}</option>`)).join("");
+  const controls = payload
+    ? `<div class="filter-bar" data-study-controls>
+        <input type="search" data-study-filter-q placeholder="Filter by name / task / question…" aria-label="filter studies" value="${esc(filters.q)}">
+        <select data-study-filter-state aria-label="filter study state">${stateOptions}</select>
+        <select data-study-filter-root aria-label="filter study registry">${rootOptions}</select>
+        <button type="button" data-study-refresh>Refresh</button>
+        ${opts.refreshing ? `<span class="muted" role="status">Refreshing…</span>` : ""}
+      </div>`
+    : "";
+  return `<section aria-label="Studies">
+    <h1>Studies</h1>
+    <p><a href="#/analysis">Analysis reports</a> · <a href="#/bayes/board">Method board</a> · <a href="#/launch">Launch</a> · <a href="#/explorer">Explorer</a></p>
+    ${notice ? `<p role="alert" class="alert warn">${esc(notice)}</p>` : ""}
+    ${newNotice}
+    ${rootErrors}
+    <h2>Existing studies</h2>
+    ${freshness}
+    ${controls}
+    ${renderMonitorRows(studies, filters)}
+    <h2>New draft (legacy)</h2>
+    <p class="muted">This legacy form writes an unvalidated draft. The task names below are historical; use <a href="#/launch">Launch</a> or <a href="#/explorer">Explorer</a> for a task admitted against the current capability catalog.</p>
+    <form class="study-legacy-form" data-study-create><label>Study question <input name="question" maxlength="500" required></label><label>Horn task <select name="task"><option value="p80x60__osse_ext_throat_home700_v7_seed5678">Home 80 × 60 / 700 Hz — current solver cohort, seed 5678 (v7)</option><option value="p80x60__osse_ext_throat_home700_v7">Home 80 × 60 / 700 Hz — original cohort (v7)</option><option value="native__ath_core_v4">Frozen native ATH validation (v4)</option></select></label><fieldset><legend>Compatible measured cohort (explicit paths for home task)</legend><label>Offline scores JSON <input name="scores_json"></label><label>Catalog CSV <input name="catalog_csv"></label><label>Dataset directory <input name="dataset_root"></label><label>Candidate pool JSON (optional) <input name="pool_json"></label></fieldset><button type="submit">Save draft</button></form>
+  </section>`;
+}
+
+/** List/create entry point.  Uses the read-only monitor when available and falls back to the
+ * legacy `listStudies` contract.  Polls metadata only; it never requests observations per row. */
+export function mountStudyList(root, {api, onError = () => {}, onCreated = () => {}, pollMs = 10000}) {
+  if (!root || !api || (typeof api.listStudies !== "function" && typeof api.listStudyMonitor !== "function")) throw new Error("Invalid study list mount");
+  let disposed = false, busy = false, loading = false, notice = "", pending = null;
+  let payload = null, list = [], timer = null, failures = 0, newNotice = "", lastGoodUtc = null;
+  let monitorUnavailable = false;
+  const filters = {q: "", state: "", root: ""};
+  let controller = new AbortController();
+  const draw = () => {
+    if (disposed) return;
+    const y = typeof window !== "undefined" && Number.isFinite(window.scrollY) ? window.scrollY : 0;
+    root.innerHTML = renderStudyList(payload || list, notice, {filters, shown: payload ? `${payload.rows_shown || ""}` : null, newNotice, refreshing: loading});
+    if (typeof window !== "undefined" && Number.isFinite(window.scrollY) && y) window.scrollTo(0, y);
   };
-  const loadObsCounts = async () => {
-    if (disposed || typeof api.getObservations !== "function") return;
-    const ids = (Array.isArray(list) ? list : []).filter(s => ID.test(s?.id || "")).map(s => ({id: s.id, root: s.root || null}));
-    for (let i = 0; i < ids.length; i += 6) {
-      if (disposed) return;
-      await Promise.allSettled(ids.slice(i, i + 6).map(async ({id, root: studyRoot}) => {
-        let payload = null;
-        try { payload = await api.getObservations(id, {page: 1, pageSize: 1, root: studyRoot, signal: controller.signal}); }
-        catch (error) { if (error?.name === "AbortError") return; payload = null; }
-        if (disposed) return;
-        const measured = Number.isFinite(Number(payload?.states?.measured)) ? Number(payload.states.measured)
-          : payload?.status === "ok" ? Number(payload?.n_total ?? 0) : NaN;
-        if (!Number.isFinite(measured)) obsState.set(id, {className: "study-obs-chip study-obs-unknown", label: "? unknown"});
-        else if (measured > 0) obsState.set(id, {className: "study-obs-chip study-obs-measured", label: `● ${String(measured)} measured`});
-        else obsState.set(id, {className: "study-obs-chip study-obs-notlaunched", label: "○ not launched"});
-      }));
-      fillObsChips();
-    }
-  };
-  const draw = () => { if (!disposed) { root.innerHTML = renderStudyList(list, notice); fillObsChips(); } };
-  const load = async () => {
+  const keys = rows => new Set((Array.isArray(rows) ? rows : []).map(s => `${s.root || ""}|${s.id}`));
+  const load = async ({force = false, silent = false} = {}) => {
+    if (disposed || loading) return;
+    loading = true;
+    if (!silent) draw();
+    controller = new AbortController();
     try {
-      const rows = await api.listStudies({signal: controller.signal});
-      if (disposed) return;
-      list = Array.isArray(rows) ? rows : rows.studies;
-      if (!Array.isArray(list) || list.length > 100) throw new Error("Invalid study list");
-      draw();
-      void loadObsCounts();
+      if (typeof api.listStudyMonitor === "function" && !monitorUnavailable) {
+        const merged = [];
+        let cursor = 0, total = 0, first = null;
+        for (let page = 0; page < 20; page++) {
+          const part = await api.listStudyMonitor({limit: 50, cursor, refresh: force && page === 0, signal: controller.signal});
+          if (disposed || controller.signal.aborted) return;
+          if (!part || !Array.isArray(part.studies)) throw new Error("Invalid study monitor payload");
+          first = first || part;
+          total = Number(part.total ?? total);
+          merged.push(...part.studies);
+          cursor = part.next_cursor;
+          if (cursor == null || cursor >= 1000) break;
+        }
+        const seen = new Set();
+        const unique = merged.filter(s => {
+          const key = `${s.root || ""}|${s.id}`;
+          if (seen.has(key)) return false;
+          seen.add(key); return true;
+        });
+        const previous = keys(payload?.studies);
+        const added = unique.filter(s => !previous.has(`${s.root || ""}|${s.id}`)).length;
+        payload = {
+          ...first, studies: unique, total,
+          rows_shown: unique.length ? `1–${unique.length}` : "0",
+        };
+        list = unique;
+        newNotice = previous.size && added ? `${added} new study record(s) since the last successful snapshot.` : "";
+        lastGoodUtc = payload.generated_utc || lastGoodUtc;
+        notice = "";
+      } else {
+        const rows = await api.listStudies({signal: controller.signal});
+        if (disposed) return;
+        list = Array.isArray(rows) ? rows : (rows && rows.studies);
+        if (!Array.isArray(list) || list.length > 500) throw new Error("Invalid study list");
+        payload = null; notice = ""; newNotice = "";
+      }
+      failures = 0;
     } catch (error) {
       if (disposed || error?.name === "AbortError") return;
-      notice = "Studies could not be loaded. Check the service status."; onError(error); draw();
+      if ((error?.status === 404 || error?.status === 405)
+          && typeof api.listStudies === "function" && !monitorUnavailable) {
+        // New static assets against an older Python process: keep the page usable until the GUI
+        // server is restarted, but say clearly that status/coverage are unavailable.
+        monitorUnavailable = true;
+        try {
+          const rows = await api.listStudies({signal: controller.signal});
+          if (disposed) return;
+          list = Array.isArray(rows) ? rows : (rows && rows.studies);
+          if (!Array.isArray(list)) throw new Error("Invalid legacy study list");
+          payload = null;
+          notice = "This GUI server does not expose the read-only study monitor yet; showing the legacy list without live status. Restart the GUI server to load the monitor.";
+          failures = 0;
+        } catch (legacyError) {
+          if (disposed || legacyError?.name === "AbortError") return;
+          failures += 1;
+          notice = "Studies could not be loaded. Check the service status.";
+          onError(legacyError);
+        }
+      } else {
+        failures += 1;
+        notice = `Studies could not be refreshed. Showing the last successful snapshot${lastGoodUtc ? ` from ${lastGoodUtc}` : ""}.`;
+        onError(error);
+      }
+    } finally {
+      loading = false;
+      draw();
+      schedule();
     }
+  };
+  const schedule = () => {
+    if (disposed) return;
+    if (timer != null) clearTimeout(timer);
+    const interval = Number.isFinite(pollMs) && pollMs > 0 ? Math.max(5000, pollMs) : 0;
+    if (!interval) return;
+    const delay = failures ? Math.min(60000, interval * Math.pow(2, Math.min(failures, 3))) : interval;
+    timer = setTimeout(() => {
+      if (typeof document !== "undefined" && document.hidden) { schedule(); return; }
+      void load({silent: true});
+    }, delay);
   };
   const submit = async event => {
     if (!event.target?.matches?.("[data-study-create]")) return;
@@ -1212,12 +1482,43 @@ export function mountStudyList(root, {api, onError = () => {}, onCreated = () =>
       const created = await api.createStudy({spec, key:pending.key}, {signal:controller.signal});
       if (disposed) return;
       if (!ID.test(created?.id || "")) throw new Error("Invalid created study identity");
-      pending = null; notice = "Draft saved."; await load(); if (!disposed) onCreated(created);
+      pending = null; notice = "Draft saved."; await load({force: true}); if (!disposed) onCreated(created);
     } catch (error) {
       if (disposed || error?.name === "AbortError") return;
       notice = "Draft creation was not confirmed. Retry to check the same request."; onError(error); draw();
     } finally { busy = false; }
   };
-  root.addEventListener("submit", submit); draw(); load();
-  return () => { disposed = true; controller.abort(); root.removeEventListener("submit", submit); };
+  const input = event => {
+    const target = event.target;
+    if (!target?.matches?.("[data-study-filter-q]")) return;
+    filters.q = String(target.value || "");
+    draw();
+  };
+  const change = event => {
+    const target = event.target;
+    if (target?.matches?.("[data-study-filter-state]")) filters.state = String(target.value || "");
+    else if (target?.matches?.("[data-study-filter-root]")) filters.root = String(target.value || "");
+    else return;
+    draw();
+  };
+  const click = event => {
+    if (event.target?.closest?.("[data-study-refresh]") && root.contains?.(event.target)) { void load({force: true}); }
+  };
+  root.addEventListener("input", input);
+  root.addEventListener("change", change);
+  root.addEventListener("click", click);
+  // Register submit last: minimal DOM shims in tests keep only the last registered handler.
+  root.addEventListener("submit", submit);
+  const onVisible = () => { if (typeof document !== "undefined" && !document.hidden && !loading) void load({silent: true}); };
+  if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVisible);
+  draw(); load({silent: true});
+  return () => {
+    disposed = true; controller.abort();
+    if (timer != null) clearTimeout(timer);
+    root.removeEventListener("input", input);
+    root.removeEventListener("change", change);
+    root.removeEventListener("click", click);
+    root.removeEventListener("submit", submit);
+    if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
+  };
 }

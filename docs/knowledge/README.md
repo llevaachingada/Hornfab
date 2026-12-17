@@ -45,6 +45,22 @@ not evidence and not an authorization.
 | MEH / multiple-entry | [Family card](typologies/meh.md) |
 | Derived morphs / rolled and experimental forms | [Family card](typologies/experimental_morphs.md) |
 | Directional sculpt, RX-style free-standing (HF throat sculpts) | [Family card](typologies/directional_sculpt_rx.md) |
+| Sculpted R-OSSE (v2p and add-ons), FAV-008, Crowe-inspired | [Family card](typologies/sculpted_rosse_crowe.md) |
+| favL / `osse_rollback` | [Family card](typologies/favl_canonical.md) |
+| Rolled rectangle and section | [Family card](typologies/rolled.md) |
+| CD backbone hybrids | [Family card](typologies/cd_backbone.md) |
+| Rim beak | [Family card](typologies/rim_beak.md) |
+| Klangfilm-Lamé | [Family card](typologies/klangfilm_lame.md) |
+| Wide 80 x 50-60 horns: design rules learned from our solved horns (provisional) | [Rules](typologies/wide_horn_design_rules.md) |
+| Fewer knobs, each with a measured job (provisional) | [Lean parameters](typologies/lean_parameters.md) |
+| Throat constriction: correct build, known wrong builds, evidence (provisional) | [Guide](typologies/throat_constriction.md) |
+| Throat sculpting | [Family card](typologies/throat_sculpt.md) |
+
+**Queueing a horn?** Slice it with `tools/horn_sections.py` and look: corners never ahead of the top, centrelines never bulging out (owner, 2026-12-17).
+
+**Changing a shape or making a hybrid?** Read the [geometry log](GEOMETRY_LOG.md) first and add your choices and results to it.
+
+**Not sure which card, or adding/changing a type? Start at [FAMILY_MAP.md](FAMILY_MAP.md):** every type in the code, its card, its source and the steps to follow.
 
 Hybrid and new-law **construction contracts** (draft, 2026-11-18): [contracts/](contracts/README.md).
 

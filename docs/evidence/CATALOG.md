@@ -19,6 +19,8 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 ## Acoustic integrity
 
+- [Signed body sculpting](fold_study_2026-12-10/README.md) - 2026-12-10 - **PROVISIONAL**: 100 saved screens, 45 matched pairs, 5/5 neutral parity; W1 A/B unchanged, finish V out3 improves 3.39 -> 2.82 deg; D-11 non-poolable; literature, CPU audit and follow-on proposal.
+
 - [docs/evidence/throat_loading_coupling_2026-11-27/](throat_loading_coupling_2026-11-27) — 2026-11-27 — CPU-only release: bb_h policy mismatch (h065 study fail +0.0270 @ 896.28 Hz; v11/gate pass), loading/source contract, 18-driver registry, coupling pilot, policy audit, WP6 R0; no solve.
 
 ## Horn + woofer system
@@ -79,6 +81,10 @@ Companion catalogs: [research by topic](../research/README.md) ·
 ## System, mounting, measurement and MEH
 
 - [docs/evidence/horn_over_cabinet_2026-11-22/](horn_over_cabinet_2026-11-22) — 2026-11-22 — One pose resolved, legal and CPU-solved at three placements; one pose refused for penetration; not calibrated.
+- [docs/evidence/freestanding_placement_2026-12-14/](freestanding_placement_2026-12-14) — 2026-12-14 — Owner freestanding-placement correction replayed on the stored Nov22 horn mesh: above/overhang/cone-overlap poses exact-clear (cone shadow diagnostic only), P2 frame penetration refused; sweep/support UNPROVEN, no solve.
+- [docs/evidence/freestanding_archive_pilot_2026-12-14/](freestanding_archive_pilot_2026-12-14) - 2026-12-14 - Reproducible freestanding archive pilot after P0 stage-packet verification (verified woofer frame in inspector, policy digest reconstruction): 2 evidence / 1 duplicate / 1 refused, 108 pairs, 9 unique assemblies, permutation-identical; fixture counts only, no acoustic claim.
+- [docs/evidence/fixed_preview_controls_2026-12-14/](fixed_preview_controls_2026-12-14) - 2026-12-14 - Matched 80x50 controls vs the 80x60 mismatch asset: the legacy flush flag read zero for every asset because the spec could not express the shift, not because of the brief; freestanding profile supersedes for freestanding, legacy flag preserved as control; no selection claim.
+- [docs/evidence/archive_pilot_2026-12-14/](archive_pilot_2026-12-14) - 2026-12-14 - Stratified archive pilot on the freestanding profile: explicit 12/24 occurrence lists, 16/4410/654 and 20/8946/968 groups/pairs/front rows, 1260/2772 unique assemblies, one-shot = incremental = permuted, 407 evaluator files byte-identical across runs; counts only, historical 280/140 not reproduced.
 - [docs/evidence/system_evidence_2026-11-19/](system_evidence_2026-11-19) — 2026-11-19 — CPU BL cases run; wrong-port attempt retained; all single-mesh; 10 m vs 2 m max 1.38 dB.
 - [docs/evidence/anchor_st260_2026-11-18/](anchor_st260_2026-11-18) — 2026-11-18 — Config corrected to STL refit; no admissible measured build; ST260 not solved.
 - [docs/evidence/meh_2026-11-01/](meh_2026-11-01) — 2026-11-01 — Two winners: T2 screen/verify J 9.530/11.894; T1 13.228/14.512; mesh-limited top band.
@@ -140,6 +146,7 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 ## Typologies and geometry authority
 
+- [fav008_roll_v4 rect sweep](fav008_roll_v4_rect_sweep_2026-12-12/README.md) — 2026-12-12 — **GEOMETRY ONLY**: neutral + six one-knob v4 configs on actual epw-6 solver meshes; all actual widths ≤ 500 mm; no axis-local forward beak, the strong plan sweep is inherited from the join depths, the exponent deepens the diagonal ridge but leaves the terminal axial profile unchanged; a mouth-local azimuthal lip axial offset is the missing DOF. No acoustic claim.
 - [docs/evidence/wp43_b2_authority/](wp43_b2_authority) — 2026-11-18 — Only V terminal width passes (32.32 deg V) but costs +2.30 J; four others inert below 3 deg.
 - [docs/evidence/wp42_u3_biradial/](wp42_u3_biradial) — 2026-11-18 — PASS: max band delta 0.997 deg against the 1 deg bound; bandwidth check true.
 - [docs/evidence/SOLANA_WG_2026-11-01.md](SOLANA_WG_2026-11-01.md) — 2026-11-01 — Screen seed solves J 41.906 at 4,284 dofs; CD-only, qualitative guide comparison.
@@ -343,3 +350,14 @@ Sixteen folders present in the checkout but absent from this catalog; recorded h
 - [v04_hthroat_2026-12-01/](v04_hthroat_2026-12-01/README.md) — owner-directed h-throat design/research basis pass.
 - [v11_common_ledger_2026-11-30/](v11_common_ledger_2026-11-30/) — V11 common evidence ledger source; no folder README, counts verified in CONTINUITY 2026-12-02 preflight.
 - [v11_horn_woofer_2026-12-01/](v11_horn_woofer_2026-12-01/) — v11-scored horn+woofer system runs; no folder README, replay spec in `docs/evidence/horn_woofer_system_2026-11-30/`.
+- [queue_audit_2026-12-11/](queue_audit_2026-12-11/SENIOR_PLAN_2026-12-11.md) - per-run Home queue audit + senior plan; review-ready, r4 held.
+
+## Campaigns (catalogued by the 2026-12-12 integrator sweep)
+
+- [campaign_rev6_2026-12-12/](campaign_rev6_2026-12-12/STATE_W0.md) - 2026-12-12 - Rev 6.2 whole-loudspeaker campaign: frozen runtime copies rev6a/b/c, Queue 1/1b/1c + staged Queue 2, lane status (A/B/S), parity v2 both all_pass, smoke v2 S3 FAIL (`solver_meta` refusal), Queue 2 blocked. Start at `STATE_W0.md` / `queue/STATUS_A.md`.
+- [campaign_home_2026-12-11/](campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md) - 2026-12-12 (catalogued in sweep) - Home successor r2/r3/r4 manifest and gate receipts; r2 done, r3 stopped after hyb_ba verify, r4 held out of the controller; r2/r3/freeform readouts alongside.
+
+## Integration pass 2026-12-15 - newly catalogued evidence folders
+
+- [crowex_1in_system_2026-12-14/](crowex_1in_system_2026-12-14/README.md) - 1-inch Crowe-X in the box: Stage A packet, X04 preferred over the near-equivalent `e_cx25_hv3`, horn position outweighing horn choice for the vertical null, and the crossover-spacing cost. Stage A held; no solve and no queue entry.
+- [reference_speaker_2026-12-14/](reference_speaker_2026-12-14/DECISION_RECORD.md) - compact two-way reference speaker: the v1-v7 acoustic decision record (driver adjudication, directivity returns, robust-v2 selection grid, HF16K selection tranches, the 220 mm spacing study) with its configs, data and scripts. No folder README; `DECISION_RECORD.md` is the entry point.

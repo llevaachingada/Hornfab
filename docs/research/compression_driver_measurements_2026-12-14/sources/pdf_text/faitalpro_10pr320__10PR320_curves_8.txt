@@ -1,0 +1,66 @@
+                                                                                   10PR320
+                                                                                   10” - 300W - 96 dB - 8Ω
+
+
+
+
+                           Frequency response 0 degree
+                           Frequency response 45 degree
+120
+ dB
+110
+
+100
+
+ 90
+
+ 80
+
+ 70
+
+ 60
+
+ 50
+
+ 40
+
+ 30
+
+ 20
+      20    Hz        50    100        200         500         1K        2K            5K        10K       20K
+
+
+
+                           Impedance
+120
+
+Ohm
+
+100
+
+
+
+ 80
+
+
+
+ 60
+
+
+
+ 40
+
+
+
+ 20
+
+
+
+  0
+      10   Hz    20        50     100        200         500        1K        2K         5K       10K      20K
+
+
+
+
+                                                                                            www.faitalpro.com
+

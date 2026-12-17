@@ -1,0 +1,91 @@
+horn,woofer,pose,fc,n_nominal,robust,worst,slope,best_nominal
+36mm 7432,12in,flush,800,8,False,,,4.961542783948161
+36mm 7432,12in,flush,900,0,False,,,
+36mm 7432,12in,flush,1000,0,False,,,
+36mm 7432,12in,flush,1100,0,False,,,
+36mm 7432,12in,flush,1200,0,False,,,
+36mm 7432,12in,"R1 (-103,+80)",800,93,True,4.102996734474289,LR8,3.323281665695035
+36mm 7432,12in,"R1 (-103,+80)",900,38,True,5.130669009552918,LR4,3.8566538639869776
+36mm 7432,12in,"R1 (-103,+80)",1000,14,False,,,4.720619565950713
+36mm 7432,12in,"R1 (-103,+80)",1100,1,False,,,5.839436069873244
+36mm 7432,12in,"R1 (-103,+80)",1200,0,False,,,
+36mm 7432,12in,flush -30mm (pocket),800,26,True,5.58318853563209,LR8,4.2737103219268135
+36mm 7432,12in,flush -30mm (pocket),900,0,False,,,
+36mm 7432,12in,flush -30mm (pocket),1000,0,False,,,
+36mm 7432,12in,flush -30mm (pocket),1100,0,False,,,
+36mm 7432,12in,flush -30mm (pocket),1200,0,False,,,
+36mm 7432,10in,flush,800,28,False,,,4.266573871191781
+36mm 7432,10in,flush,900,4,False,,,5.547981305092321
+36mm 7432,10in,flush,1000,0,False,,,
+36mm 7432,10in,flush,1100,0,False,,,
+36mm 7432,10in,flush,1200,0,False,,,
+36mm 7432,10in,"R1 (-103,+80)",800,119,True,3.1865545021179997,LR8,2.4821859341442547
+36mm 7432,10in,"R1 (-103,+80)",900,87,True,4.212098355502775,LR4,3.1664893191314007
+36mm 7432,10in,"R1 (-103,+80)",1000,47,True,5.275100725142622,LR8,3.7993974482797057
+36mm 7432,10in,"R1 (-103,+80)",1100,17,False,,,4.717277360667211
+36mm 7432,10in,"R1 (-103,+80)",1200,3,False,,,5.544882251927078
+36mm 7432,10in,flush -30mm (pocket),800,53,True,5.083379405313153,LR4,3.65822769108145
+36mm 7432,10in,flush -30mm (pocket),900,19,False,,,4.706190145255377
+36mm 7432,10in,flush -30mm (pocket),1000,2,False,,,5.799666746448011
+36mm 7432,10in,flush -30mm (pocket),1100,0,False,,,
+36mm 7432,10in,flush -30mm (pocket),1200,0,False,,,
+1in 310ddd,12in,flush,800,9,False,,,4.982575342009142
+1in 310ddd,12in,flush,900,0,False,,,
+1in 310ddd,12in,flush,1000,0,False,,,
+1in 310ddd,12in,flush,1100,0,False,,,
+1in 310ddd,12in,flush,1200,0,False,,,
+1in 310ddd,12in,"R1 (-103,+80)",800,96,True,4.381868199987551,LR4,3.3486179502888405
+1in 310ddd,12in,"R1 (-103,+80)",900,42,True,5.50533679731511,LR8,3.8755448927689145
+1in 310ddd,12in,"R1 (-103,+80)",1000,13,False,,,4.790861558601392
+1in 310ddd,12in,"R1 (-103,+80)",1100,1,False,,,5.959865130313403
+1in 310ddd,12in,"R1 (-103,+80)",1200,0,False,,,
+1in 310ddd,12in,flush -30mm (pocket),800,26,True,5.929437152621418,LR2,4.316929277971951
+1in 310ddd,12in,flush -30mm (pocket),900,0,False,,,
+1in 310ddd,12in,flush -30mm (pocket),1000,0,False,,,
+1in 310ddd,12in,flush -30mm (pocket),1100,0,False,,,
+1in 310ddd,12in,flush -30mm (pocket),1200,0,False,,,
+1in 310ddd,10in,flush,800,29,False,,,4.355077364374523
+1in 310ddd,10in,flush,900,4,False,,,5.75494053835034
+1in 310ddd,10in,flush,1000,0,False,,,
+1in 310ddd,10in,flush,1100,0,False,,,
+1in 310ddd,10in,flush,1200,0,False,,,
+1in 310ddd,10in,"R1 (-103,+80)",800,120,True,3.25001340349759,LR8,2.5423606824464855
+1in 310ddd,10in,"R1 (-103,+80)",900,84,True,4.45232397288008,LR8,3.2268722548532907
+1in 310ddd,10in,"R1 (-103,+80)",1000,52,True,5.554111981916506,LR2,3.9858736285296317
+1in 310ddd,10in,"R1 (-103,+80)",1100,18,False,,,4.809570208608818
+1in 310ddd,10in,"R1 (-103,+80)",1200,3,False,,,5.6991265409202185
+1in 310ddd,10in,flush -30mm (pocket),800,52,True,5.1616466989138985,LR4,3.6999252796321684
+1in 310ddd,10in,flush -30mm (pocket),900,18,False,,,4.996132385181511
+1in 310ddd,10in,flush -30mm (pocket),1000,1,False,,,5.855763926100636
+1in 310ddd,10in,flush -30mm (pocket),1100,0,False,,,
+1in 310ddd,10in,flush -30mm (pocket),1200,0,False,,,
+1in X05,12in,flush,800,7,False,,,5.1407926786285145
+1in X05,12in,flush,900,0,False,,,
+1in X05,12in,flush,1000,0,False,,,
+1in X05,12in,flush,1100,0,False,,,
+1in X05,12in,flush,1200,0,False,,,
+1in X05,12in,"R1 (-103,+80)",800,87,True,4.404300358436714,LR8,3.3387754854120857
+1in X05,12in,"R1 (-103,+80)",900,40,True,5.670853879682298,LR8,3.949018052279868
+1in X05,12in,"R1 (-103,+80)",1000,13,False,,,4.814952998843424
+1in X05,12in,"R1 (-103,+80)",1100,2,False,,,5.775310788172973
+1in X05,12in,"R1 (-103,+80)",1200,0,False,,,
+1in X05,12in,flush -30mm (pocket),800,24,True,5.931758691070598,LR8,4.467786337657671
+1in X05,12in,flush -30mm (pocket),900,1,False,,,5.8708996778947125
+1in X05,12in,flush -30mm (pocket),1000,0,False,,,
+1in X05,12in,flush -30mm (pocket),1100,0,False,,,
+1in X05,12in,flush -30mm (pocket),1200,0,False,,,
+1in X05,10in,flush,800,23,True,5.965364337123006,LR8,4.382053275276093
+1in X05,10in,flush,900,2,False,,,5.713273784912147
+1in X05,10in,flush,1000,0,False,,,
+1in X05,10in,flush,1100,0,False,,,
+1in X05,10in,flush,1200,0,False,,,
+1in X05,10in,"R1 (-103,+80)",800,105,True,3.312174238778752,LR8,2.5910849477458555
+1in X05,10in,"R1 (-103,+80)",900,81,True,4.456200603424108,LR8,3.196556056286525
+1in X05,10in,"R1 (-103,+80)",1000,53,True,5.612645538956514,LR8,3.9034166532432693
+1in X05,10in,"R1 (-103,+80)",1100,22,False,,,4.646342661037721
+1in X05,10in,"R1 (-103,+80)",1200,6,False,,,5.364262528475578
+1in X05,10in,flush -30mm (pocket),800,46,True,5.087032232771449,LR8,3.784144183874133
+1in X05,10in,flush -30mm (pocket),900,17,False,,,4.874971785093706
+1in X05,10in,flush -30mm (pocket),1000,2,False,,,5.8618873086675904
+1in X05,10in,flush -30mm (pocket),1100,0,False,,,
+1in X05,10in,flush -30mm (pocket),1200,0,False,,,

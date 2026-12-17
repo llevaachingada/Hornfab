@@ -1,0 +1,9 @@
+dense designs: 72 (>= 12 native points 8-16.5 kHz)
+11.3+16                                H: Spearman +0.72, hidden collapse >5 deg 8/72, median overstatement 0.0 deg
+11.3+16                                V: Spearman +0.51, hidden collapse >5 deg 25/72, median overstatement 2.8 deg
+10+12.7+16                             H: Spearman +0.76, hidden collapse >5 deg 6/72, median overstatement 0.0 deg
+10+12.7+16                             V: Spearman +0.63, hidden collapse >5 deg 17/72, median overstatement 0.4 deg
+11.3+12.7+16                           H: Spearman +0.75, hidden collapse >5 deg 7/72, median overstatement 0.0 deg
+11.3+12.7+16                           V: Spearman +0.52, hidden collapse >5 deg 24/72, median overstatement 2.8 deg
+ext A+B (8,9,10,11.3,12.7,14.3,16)     H: Spearman +0.84, hidden collapse >5 deg 2/72, median overstatement 0.0 deg
+ext A+B (8,9,10,11.3,12.7,14.3,16)     V: Spearman +0.75, hidden collapse >5 deg 12/72, median overstatement 0.2 deg

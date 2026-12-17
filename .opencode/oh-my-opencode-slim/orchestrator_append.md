@@ -66,6 +66,10 @@ pasted file contents. If the packet needs more than ~40 lines, the slice is prob
 - Pick the domain role by risk, not by filename or line count. Mechanical tasks go direct, to Fixer,
   or to Designer. A complex scientific task takes one domain specialist, plus `horn-verifier` when
   the claim is high-risk or contract-bearing.
+- A queue-bound config/brief/manifest set is contract-bearing: after the writer finishes, route the
+  **artifact set** (not just the claim) to `horn-verifier` for an independent read-only pass, then
+  reconcile its PASS/FAIL/BLOCKED/NOT TESTED ledger yourself. A zero-free-dimension seed baseline is
+  a `kind: command` job (`hornlab-search run --config <yaml> --mode screen`), never `kind: search`.
 - Never load acoustic or research skills for UI, copy, path or routine test fixes.
 - Every delegation names the goal, owned paths, read budget, relevant routes/claim IDs, authority,
   inputs, required evidence and acceptance test. Use `hornlab-find` before inventing a tool.

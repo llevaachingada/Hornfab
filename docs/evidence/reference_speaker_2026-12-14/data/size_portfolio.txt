@@ -1,0 +1,79 @@
+responses 69853, W1-valid 48186, with stored size 10684, unique horns with size 10145 (missing size: 34420 hashes)
+
+horns inside both angle windows (mean), by width band:
+             n  best_worst_rms  q10_worst  best_load  n_worst<=3  n_worst<=3_and_load>=0.5
+band                                                                                      
+<=14 in    221            4.19       4.36       0.93           0                         0
+14-15 in    67            4.05       4.33       0.93           0                         0
+15-16 in   226            2.77       3.07       1.05          16                        16
+16-18 in   903            1.85       2.12       1.06         500                       500
+>18 in    1092            1.79       2.24       0.98         303                       301
+
+Pareto front (width, W1 worst RMS, -min Re z), 211 horns; per band the 3 with lowest worst RMS:
+           band       w       h       d  worst  h_mean  v_mean  re900_5600                             run            id
+59113   <=14 in  349.51  347.56  260.89   4.19   78.78   53.88        0.65  20261212T033943Z-screen-e1d1be  9dbd798a252a
+59179   <=14 in  348.43  343.67  252.84   4.21   79.56   54.74        0.90  20261212T033943Z-screen-e1d1be  b8675f98dee6
+59177   <=14 in  347.49  345.74  252.57   4.24   79.64   54.57        0.90  20261212T033943Z-screen-e1d1be  0bd4e9795ca3
+56507  14-15 in  368.02  339.14  274.39   4.05   79.33   51.92        0.72  20261209T204746Z-screen-fad467  c9c87b86c8b7
+56449  14-15 in  373.16  336.38  260.78   4.18   76.60   53.05        0.76  20261209T204746Z-screen-fad467  39a449e6fac9
+56436  14-15 in  372.22  354.51  275.72   4.19   77.00   52.53        0.78  20261209T204746Z-screen-fad467  1947c69a8a9e
+58134  15-16 in  400.00  324.24  255.30   2.77   77.83   54.32        0.90  20261211T015220Z-screen-0b19f9  f9e06f122c15
+58133  15-16 in  398.40  330.20  253.27   2.81   77.90   54.56        0.90  20261211T015220Z-screen-0b19f9  79f7e0898c77
+58131  15-16 in  399.92  325.63  259.83   2.82   76.49   53.24        0.90  20261211T015220Z-screen-0b19f9  355451e99708
+58663  16-18 in  457.14  310.90  281.77   1.85   76.07   50.45        0.89  20261211T144842Z-screen-f95f7c  cc281ea5e199
+67107  16-18 in  456.92  310.68  274.24   1.88   76.52   51.24        0.82               smoke_speaker_v1d  84318028b75d
+58700  16-18 in  456.78  313.78  278.61   1.89   76.83   50.78        0.91  20261211T144842Z-screen-f95f7c  4086770a3c43
+58685    >18 in  465.84  311.28  286.22   1.79   76.36   50.30        0.88  20261211T144842Z-screen-f95f7c  e914a2d42736
+58455    >18 in  459.40  309.70  280.15   1.83   76.71   50.41        0.87  20261211T144842Z-screen-f95f7c  050f5eb095ac
+58626    >18 in  459.37  308.75  280.39   1.86   75.79   50.32        0.89  20261211T144842Z-screen-f95f7c  9e61710a0bd7
+
+marginal benefit of size: best worst-RMS reachable within each width cap (inside windows)
+  width <= 330.0 mm: best worst RMS 6.81 deg (n 7); with min Re z >= 0.5: 6.81 (n 3)
+  width <= 355.6 mm: best worst RMS 4.19 deg (n 221); with min Re z >= 0.5: 4.19 (n 197)
+  width <= 381.0 mm: best worst RMS 4.05 deg (n 288); with min Re z >= 0.5: 4.05 (n 264)
+  width <= 406.0 mm: best worst RMS 2.77 deg (n 514); with min Re z >= 0.5: 2.77 (n 484)
+  width <= 432.0 mm: best worst RMS 2.33 deg (n 988); with min Re z >= 0.5: 2.33 (n 957)
+  width <= 457.0 mm: best worst RMS 1.88 deg (n 1411); with min Re z >= 0.5: 1.88 (n 1376)
+  width <= 508.0 mm: best worst RMS 1.79 deg (n 2214); with min Re z >= 0.5: 1.79 (n 2082)
+  width <= 600.0 mm: best worst RMS 1.79 deg (n 2395); with min Re z >= 0.5: 1.79 (n 2229)
+
+family known for 2107 of 2509 in-window horns (exit radius 18 mm unless noted)
+                                                   n   best    med
+fam                                    band                       
+FREEFORM/                              16-18 in   17   2.49   3.72
+                                       >18 in     45   2.14   4.11
+grid/beak_v1                           15-16 in    6   9.33  10.43
+                                       16-18 in    5   8.85  12.06
+                                       >18 in      9   9.13  13.44
+grid/directional_throat_v2             16-18 in    5   8.34   8.56
+grid/directional_throat_v4             15-16 in   29  13.49  13.77
+                                       16-18 in   39   8.93   9.99
+grid/directional_throat_v5gd           >18 in     32  12.27  12.39
+grid/fav008_roll_v1                    >18 in     25   4.22   5.17
+grid/fav008_roll_v2                    >18 in     93   3.17   4.22
+grid/klangfilm_lame_hv_core            16-18 in    6  10.04  13.02
+grid/osse_rollback                     >18 in      4   6.83   8.20
+grid/sculpted_rosse_dir_v2             <=14 in    87   4.85   5.86
+                                       >18 in      6   4.50   5.50
+grid/sculpted_rosse_dir_v2f            >18 in     98   2.75   3.41
+grid/sculpted_rosse_dir_v2p            <=14 in   129   4.19   4.55
+                                       14-15 in   40   4.05   4.99
+                                       15-16 in  178   2.77   3.39
+                                       16-18 in  718   1.85   2.92
+                                       >18 in    286   1.79   2.34
+grid/sculpted_rosse_dir_v2p_midbody_v1 14-15 in    9   4.69   5.20
+grid/sculpted_rosse_dir_v2p_throat_v1  14-15 in   15   4.68   6.28
+                                       15-16 in   10   4.05   8.58
+                                       16-18 in    6   2.10   3.12
+grid/sculpted_rosse_dir_v2p_wall_v1    >18 in     23   2.14   3.24
+grid/sculpted_rosse_meridians_v1       16-18 in    3   5.69   5.79
+                                       >18 in    168   3.85   4.26
+
+same grid size only (n_f == 18, screen):
+            n  best   q10
+band                     
+<=14 in    11  7.17  7.51
+14-15 in   34  4.68  5.19
+15-16 in   47  4.05  4.37
+16-18 in   62  5.19  8.48
+>18 in    310  2.24  3.98

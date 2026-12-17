@@ -57,6 +57,30 @@ def test_legitimate_large_objective_is_complete_never_a_failure():
     assert not out.deterministic_refusal and not out.infrastructure
 
 
+def test_speaker_v1_penalty_row_is_a_refusal_not_a_complete_score():
+    """Smoke 20261212T123200Z-screen-a734ae: an error-free 1000-point speaker row must not count
+    as a valid evaluation, or a systematic failure burns the whole budget and reports clean."""
+    terms = {"fitness_id": "speaker_v1", "speaker_status": "score_failed",
+             "speaker_reason": "no standalone horn response"}
+    out = outcomes.classify(_ev(objective=1000.0, terms=terms))
+    assert out.category == outcomes.CATEGORY_SPEAKER
+    assert not out.complete and not out.strict_tell_eligible
+    assert not out.budget_counts_valid
+    assert not out.deterministic_refusal and not out.infrastructure
+
+
+def test_speaker_v1_solved_row_is_a_complete_score():
+    terms = {"fitness_id": "speaker_v1", "speaker_status": "solved", "speaker_l_spk": 2.9}
+    out = outcomes.classify(_ev(objective=3.2, terms=terms))
+    assert out.category == outcomes.CATEGORY_COMPLETE and out.strict_tell_eligible
+
+
+def test_speaker_v1_angle_gate_refusal_is_not_valid_either():
+    terms = {"fitness_id": "speaker_v1", "speaker_status": "angle_gate_failed"}
+    out = outcomes.classify(_ev(objective=1000.0, terms=terms))
+    assert out.category == outcomes.CATEGORY_SPEAKER and not out.budget_counts_valid
+
+
 @pytest.mark.parametrize("kind,category,det", [
     ("invalid_geometry", outcomes.CATEGORY_GEOMETRY, True),
     ("invalid_envelope", outcomes.CATEGORY_ENVELOPE, True),

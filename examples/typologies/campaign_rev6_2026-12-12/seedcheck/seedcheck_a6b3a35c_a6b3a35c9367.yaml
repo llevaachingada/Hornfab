@@ -1,0 +1,131 @@
+name: seedcheck_a6b3a35c
+family: FREEFORM
+brief_file: ../../../briefs/compact355_2026-12-12/compact355_80x50_xo900_c12_v1.yaml
+description: 'Queue-1 item 6 compact seed check: a6b3a35c9367 (CL-3 native v2) from
+  20261130T224602Z-screen-e9a52b. One screen solve under compact355_80x50_xo900_c12_v1;
+  evaluated knobs, all bounds fixed. Not a search.'
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 1
+  budget_counts: valid
+  max_attempts: 1
+  sigma0: 0.05
+  seed: 121401
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_v1
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    parent_id: FAV-010
+    type: sculpted_rosse_dir_v2
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_angle_d_deg: 29.4948527515
+  g_angle_h_deg: 38.4646671265
+  g_angle_v_deg: 20.1964672133
+  g_apex_radius: 0.2883775271
+  g_apex_shift: 0.787810732
+  g_exponent: 3.7777236151
+  g_height_mm: 275.7526057214
+  g_k: 2.5748864124
+  g_q: 2.4001911753
+  g_tmax: 0.938570421
+  g_width_mm: 338.1331300735
+bounds:
+  g_angle_d_deg:
+    lo: 29.4948527515
+    hi: 29.4948527515
+    search: false
+  g_angle_h_deg:
+    lo: 38.4646671265
+    hi: 38.4646671265
+    search: false
+  g_angle_v_deg:
+    lo: 20.1964672133
+    hi: 20.1964672133
+    search: false
+  g_apex_radius:
+    lo: 0.2883775271
+    hi: 0.2883775271
+    search: false
+  g_apex_shift:
+    lo: 0.787810732
+    hi: 0.787810732
+    search: false
+  g_exponent:
+    lo: 3.7777236151
+    hi: 3.7777236151
+    search: false
+  g_height_mm:
+    lo: 275.7526057214
+    hi: 275.7526057214
+    search: false
+  g_k:
+    lo: 2.5748864124
+    hi: 2.5748864124
+    search: false
+  g_q:
+    lo: 2.4001911753
+    hi: 2.4001911753
+    search: false
+  g_tmax:
+    lo: 0.938570421
+    hi: 0.938570421
+    search: false
+  g_width_mm:
+    lo: 338.1331300735
+    hi: 338.1331300735
+    search: false

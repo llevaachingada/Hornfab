@@ -6,6 +6,19 @@ description: Add or change a horn generator/typology implementation in hornlab-s
 
 # hornlab generator family
 
+**Mesh policy (owner, 2026-12-16):** new freestanding configs use `mesh.rear_res_factor: 3.0` and the thickest outer wall of 5, 4 or 3 mm that does not fold (a fold left at 3 mm is logged in `outer_folded_cells`, never a refusal), interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.
+
+## Before and after
+
+- **Log it:** read `docs/knowledge/GEOMETRY_LOG.md` before a new shape law (throats: `docs/knowledge/typologies/throat_constriction.md` too) and add
+  an entry with choice, reason and checks; update it when the solve returns. Prefer knobs that each move one measurable property. See
+  `docs/knowledge/typologies/lean_parameters.md`; size and shape wishes are score costs, never refusals (owner, 2026-12-16).
+
+- **Before code:** find the parent type in `docs/knowledge/FAMILY_MAP.md`, read its card, source and settled negatives, and
+  its laws in `docs/knowledge/FAMILY_LAWS.md`. A new shape law needs `hornlab-typology-research` first.
+- **Same change as the code:** add the map row, the card entry (kind, module, knobs, ranges) and any joint law with its
+  enforcing `file:line`. `tests/test_family_map.py` fails without the row.
+
 ## The implementation digest (read this first)
 
 A saved recipe records `rows.schema` and `rows.implementation_sha256`; loading it re-hashes the family's
@@ -30,6 +43,13 @@ def implementation_digest():
   while rim beak hashes its own module and kernel.
 - **Knob defaults stay additive**; changing geometry for every existing hash is a different task.
 - Widen a family's `_sources()` only deliberately — it is a recipe-breaking change; say so in the commit.
+
+## New shape knobs: check both ends (owner, 2026-12-17)
+
+Run `tools/horn_sections.py` (`check(inner)`) at zero, at both limits and on random samples of a new family. A signed knob must not be able to push a
+wall centreline outward, and a free corner angle must not stretch the corners ahead of the top: `g_r_open` and `g_r_a_d` did both and cost two searches.
+For a pinch, scale the height of the top and bottom rows by an even function of azimuth that fades out at the driver and the lip (`pin_tb` in
+`docs/evidence/reference_speaker_2026-12-14/scripts/wrap_speakers.py`). Zero must reproduce the parent exactly.
 
 ## Register through the existing family registry (2026-11-29 owner decision)
 

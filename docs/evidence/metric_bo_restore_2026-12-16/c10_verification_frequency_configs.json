@@ -1,0 +1,19 @@
+{
+  "schema": "loading-frequency-verification-configs-v1",
+  "status": "PREPARED_NOT_LAUNCHED",
+  "authorization": "No solve is authorized by this file; requires owner queue approval",
+  "goal": "verify 700/800/900/1000 Hz support and coarse-vs-dense crossover sampling without globally increasing screen counts",
+  "proposed_point_frequencies_hz": [700.0, 800.0, 900.0, 1000.0],
+  "suggested_grids": {
+    "coarse_reference_hz": [300, 400, 500, 600, 700, 830, 900, 1000, 1200, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000],
+    "crossover_quarter_octave_hz": [630, 707, 750, 794, 841, 891, 944, 1000, 1059, 1122, 1189, 1260, 1335, 1414, 1498, 1587, 1682, 1782, 1800],
+    "crossover_dense_1_24_octave_band_hz": [630, 663, 698, 735, 774, 815, 858, 903, 951, 1001, 1054, 1109, 1168, 1229, 1294, 1362, 1434, 1509, 1589, 1673, 1761, 1800]
+  },
+  "frequency_axis_warning": "x18 campaigns may have geometrically scaled geometry/source; raw stored frequencies must be transformed only from verified config/provenance (e.g. stored / (12.7/18)). Do not assume the same factor for other 18 mm runs.",
+  "reactance_sign_warning": "metrics/loading.py header vs driver/compression.py and tools/analysis/xo_loading_report.py disagree on exp(-i omega t) sign for engineering X=-Im(z_stored); verify before any driver coupling claim. The mismatch metric |Gamma|^2 is sign-invariant.",
+  "comparison_plan": [
+    "same geometry solved at coarse_reference and crossover_dense grids (one geometry first, no campaign)",
+    "compare objective error, candidate rankings, resonant pockets and mesh convergence",
+    "only scale screen frequency counts after coarse-vs-dense evidence supports it"
+  ]
+}

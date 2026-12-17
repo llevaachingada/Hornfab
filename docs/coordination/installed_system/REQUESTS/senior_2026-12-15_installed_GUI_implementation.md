@@ -1,0 +1,7 @@
+# Engineering handoff · installed speaker GUI · 15 December 2026
+
+The owner requested a full implementation handoff for visual comparison, stored-field DSP tuning and deliberate BEM initiation and monitoring. Use the [implementation brief and copyable assignments](../../../handoffs/INSTALLED_SPEAKER_GUI_IMPLEMENTATION_2026-12-15.md#9-copyable-assignments). This expands the [earlier X08 visual reference](senior_2026-12-15_X08_installed_visuals.md). Keep one GUI and one GPU lane.
+
+Parent integrator · GPT-5.4-mini high. Begin with the existing Installed route. Deliver a working comparison of solved assemblies and CPU-only tuning before connecting new GPU dispatch. The existing reference hw-solve is CPU-only. Leave its calibration and job behavior intact. Keep the strict matched test for pose changes and add independent side-by-side viewing for different horns.
+
+All four real cases opened through the current reader without a score file. I independently replayed the seven [saved points](../../../handoffs/installed_speaker_gui_2026-12-15/settings.json) over all 25 perturbations each using the physical delayed channel. All seven matched the recorded limits and margin within 1e-8 dB. Use the settings for read-only acceptance. No new solve is needed to test them. Integrate the document, two reference images and JSON together. Production code, live service and dispatch were unchanged in this handoff.

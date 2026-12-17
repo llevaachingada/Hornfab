@@ -460,7 +460,7 @@ import {readFile} from "node:fs/promises";
 const src = await readFile(process.argv[2], "utf8");
 const m = await import("data:text/javascript;base64," + Buffer.from(src).toString("base64"));
 
-// ---- disposal clears the poll interval
+// ---- disposal clears both poll intervals (metadata poll + heavy live poll)
 let tick = null, cleared = 0, armed = 0;
 const realSet = globalThis.setInterval, realClear = globalThis.clearInterval;
 globalThis.setInterval = (fn, ms) => { armed++; tick = fn; return 41; };
@@ -470,10 +470,10 @@ const api = {getStudy:async () => ({id:"study1", revision:1}),
              getPanel:async () => ({phase:"overview",status:"ready",revision:1,data:{}})};
 const dispose = m.mountStudy(root,{studyId:"study1",phase:"overview",api,pollMs:0.5});
 await new Promise(r => setImmediate(r));
-assert.equal(armed, 1);
+assert.equal(armed, 2);   // metaTimer (draft/terminal watch) + the heavy poll
 assert.equal(typeof tick, "function");
 dispose();
-assert.equal(cleared, 1);
+assert.equal(cleared, 2); // dispose() must clear both, not just the heavy poll
 globalThis.setInterval = realSet; globalThis.clearInterval = realClear;
 
 // ---- a late stale response cannot overwrite the newer revision

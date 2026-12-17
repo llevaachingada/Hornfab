@@ -1,0 +1,34 @@
+[
+  {
+    "dataset": "prv_d290pyb_fr",
+    "file": "prv_d290pyb_fr.csv",
+    "source_image": "sources\\cache\\prv_d290pyb\\PRV-Audio-D290Py-B-Frequency-Response.png",
+    "source_sha256": "211dda64a7091bdd93d28c0b320b8d3958261ee6575307a30fa887a06dc0cbdd",
+    "x_cal": "log10f=2.000571+0.002508*px",
+    "y_cal": "value=125.945259+-0.134394*px",
+    "value_range": [
+      68.358,
+      111.162
+    ],
+    "frequency_range_hz": [
+      207.3,
+      22045.9
+    ]
+  },
+  {
+    "dataset": "prv_d290pyb_z",
+    "file": "prv_d290pyb_z.csv",
+    "source_image": "sources\\cache\\prv_d290pyb\\PRV-Audio-D290Py-B-Impedance.png",
+    "source_sha256": "6bb7041e5f8758b9cc1a5bec30a36c8ed712c91d45f80bd6d78c7fecfd8eac06",
+    "x_cal": "log10f=0.093180+0.004553*px",
+    "y_cal": "value=27.406288+-0.048753*px",
+    "value_range": [
+      5.833,
+      13.3
+    ],
+    "frequency_range_hz": [
+      5.3,
+      21916.8
+    ]
+  }
+]

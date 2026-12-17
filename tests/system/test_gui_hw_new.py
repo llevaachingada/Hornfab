@@ -231,6 +231,28 @@ def test_save_spec_refuses_an_invalid_spec_with_the_parser_message(tmp_path: Pat
         H.save_spec(tmp_path / "repo", "bad", doc)
 
 
+def test_load_spec_reopens_a_saved_user_spec(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    rel = H.save_spec(root, "my_spec", _spec_doc())
+    got = H.load_spec(root, rel)
+    assert got["source"] == rel and got["path"] == rel
+    assert got["spec"]["experiment_id"] == "two_way_80x50_700_pilot"
+    assert H.load_spec(root, "my_spec.yaml")["path"] == rel
+    assert set(got["spec"]) == set(H.hw_spec_defaults(REPO)["spec"])
+
+
+@pytest.mark.parametrize("path", [
+    "../escape.yaml", "a/b.yaml", "missing.yaml", "", "..", None, "bad space.yaml",
+])
+def test_load_spec_refuses_traversal_and_missing(tmp_path: Path, path) -> None:
+    root = tmp_path / "repo"
+    base = root / "examples" / "systems" / "user"
+    base.mkdir(parents=True, exist_ok=True)
+    (base / "ok.yaml").write_text("not: [valid\n", encoding="utf-8")
+    with pytest.raises((ValueError, FileNotFoundError)):
+        H.load_spec(root, path)
+
+
 # --------------------------------------------------------------------------- hw-screen argv
 
 
@@ -244,6 +266,7 @@ def test_hw_screen_argv_is_cpu_only_and_points_at_screens(tmp_path: Path) -> Non
         "--drivers", "faitalpro_12pr300",
         "--out", "system_runs/screens/study1", "--runs-root", "runs",
         "--scan-limit", "50", "--limit-boxes", "2", "--shortlist-size", "3",
+        "--placement-policy", "freestanding",
     ]
     assert "--backend" not in argv
     assert not any("cuda" in str(x).lower() or "gpu" in str(x).lower() for x in argv)
@@ -253,7 +276,15 @@ def test_hw_screen_defaults_come_from_the_spec_and_the_cli() -> None:
     # defaults are checked through the data-layer helper so no temp tree is needed for the study
     argv = H.screen_argv(REPO, {"spec": SPEC_REL, "asset_id": ASSET,
                                 "drivers": ["faitalpro_12pr300"]})
-    assert argv[argv.index("--out") + 1] == "system_runs/screens/two_way_80x50_700_pilot"
+    output = argv[argv.index("--out") + 1]
+    assert output.startswith("system_runs/screens/two_way_80x50_700_pilot-")
+    assert len(output.rsplit("-", 1)[-1]) == 16
+    other = H.screen_argv(REPO, {"spec": SPEC_REL, "asset_id": "fedcba9876543210",
+                                "drivers": ["faitalpro_12pr300"]})
+    assert other[other.index("--out") + 1] != output
+    repeat = H.screen_argv(REPO, {"spec": SPEC_REL, "asset_id": ASSET,
+                                 "drivers": ["faitalpro_12pr300"]})
+    assert repeat == argv
     assert argv[argv.index("--scan-limit") + 1] == "300"
     assert argv[argv.index("--limit-boxes") + 1] == str(H.DEFAULT_LIMIT_BOXES) == "8"
     assert argv[argv.index("--shortlist-size") + 1] == str(H.DEFAULT_SHORTLIST_SIZE)
@@ -305,7 +336,8 @@ def test_preview_and_job_view_show_the_real_entry_command(tmp_path: Path) -> Non
         "--spec examples/systems/two_way_80x50_700_research.yaml "
         "--asset-id 0123456789abcdef --drivers faitalpro_12pr300 "
         "--out system_runs/screens/study1 --runs-root runs "
-        "--scan-limit 50 --limit-boxes 2 --shortlist-size 3")
+        "--scan-limit 50 --limit-boxes 2 --shortlist-size 3 "
+        "--placement-policy freestanding")
     job = jm._new_job("hw-screen", preview["argv"], False)
     assert job.entry == "tools/system/gui_system_job.py"
     assert job.view()["command"] == preview["command"]

@@ -47,6 +47,7 @@ target:
 weights: {cov: 1.0, rip: 1.0, di: 0.3, dislope: 0.5, flat: 0.5, load: 0.0}
 
 mesh:
+  rear_res_factor: 3.0  # owner mesh policy 2026-12-16 (hornlab_search/mesh/policy.py)
   epw: 6.0
   quadrants: "1"              # ICW is phi-independent; quarter domain (HANDOFF_6b.md)
   dof_cap_screen: 5000

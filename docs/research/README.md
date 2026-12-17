@@ -10,6 +10,8 @@ research, start at [`docs/evidence/CATALOG.md`](../evidence/CATALOG.md); for que
 
 ## Scoring, objectives and acoustic truth
 
+- [Signed body sculpting literature and next experiments](../evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md) - 2026-12-10 - **PROVISIONAL**: source-access ledger, corrected attributions, area-preserving hypothesis, 5-parent screen limits, no universal fold sign or CWS claim. [KH-045](../knowledge/claims/KH-045_signed_body_sculpt_screen_tradeoff.md).
+
 - [docs/research/cd_metrics_2026-11-20/V11_CD_MATRIX.md](cd_metrics_2026-11-20/V11_CD_MATRIX.md) — 2026-11-20 — V11 adds v10 plus CD-brief-only `cd_lw`, `cd_di_std`, `cd_nacc` and `offaxis_smooth`; M1/M3 are report-only.
 - [docs/research/HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md](HORNFAB_ACOUSTIC_TRUTH_MASTER_PLAN_2026-11-17.md) — 2026-11-17 — Stop spending scarce solves on poorly resolved goals; make the solver-bound surface and scoring fidelity measurable first.
 - [docs/research/ONAXIS_WEIGHTING_2026-11-14.md](ONAXIS_WEIGHTING_2026-11-14.md) — 2026-11-14 — Do not just raise on-axis weight; fix flat to start at crossover and score the listening window.

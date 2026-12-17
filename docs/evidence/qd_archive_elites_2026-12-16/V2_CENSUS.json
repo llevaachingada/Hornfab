@@ -1,0 +1,1525 @@
+{
+  "capture_seconds": 51.32,
+  "captured_utc_unix": 1797474165,
+  "content_sha": "a5b484519879c4aafddfed590f6154d22d04bb12fca8447d5d6b8424c5b1a719",
+  "contexts": {
+    "80x50|110dc229a9094298|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x50_woofermatch_h200_2026-12-16_r12p7_enlarged_x18_a2": 319
+      },
+      "context_id": "80x50|110dc229a9094298|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "scale_relabel_unverified",
+      "freq_max_hz": 8960.0,
+      "grid": "110dc229a9094298",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:scale_relabel_unverified": 319
+      },
+      "rows": 319,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|1a42500e4c52a7ba|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x50_xo900_w500_hf12k7_2026-12-14_exit_r12p7_a2_16k": 18
+      },
+      "context_id": "80x50|1a42500e4c52a7ba|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": "verified_16k",
+      "flag": null,
+      "freq_max_hz": 16000.0,
+      "grid": "1a42500e4c52a7ba",
+      "profile": "80x50",
+      "reasons": {
+        "hf_127_16_h_severe_window_excursion": 16,
+        "hf_127_16_v_severe_window_excursion": 9,
+        "hf_8_127_h_severe_window_excursion": 13,
+        "hf_8_127_v_severe_window_excursion": 4,
+        "mean_h_outside_window": 17,
+        "mean_v_outside_window": 18,
+        "multilobe_island_in_band": 2
+      },
+      "rows": 18,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|22f86470897dbffa|screen|d10.0|x18.0|c04050540f2f7|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "room_landscape_80x50_700_hf1440_v7_smooth_dense": 5
+      },
+      "context_id": "80x50|22f86470897dbffa|screen|d10.0|x18.0|c04050540f2f7|unknown",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "size_scope_not_freestanding",
+      "freq_max_hz": 8000.0,
+      "grid": "22f86470897dbffa",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:size_scope_not_freestanding": 5
+      },
+      "rows": 5,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "80x50|3d4a51e95ce14938|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 2,
+      "briefs": {
+        "home_two_way_80x50_xo900_w500_hf12k7_2026-12-14_exit_r12p7_a2_16k": 31
+      },
+      "context_id": "80x50|3d4a51e95ce14938|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": "provisional_12k7",
+      "flag": null,
+      "freq_max_hz": 12699.21,
+      "grid": "3d4a51e95ce14938",
+      "profile": "80x50",
+      "reasons": {
+        "hf_8_127_h_severe_window_excursion": 16,
+        "hf_8_127_v_severe_window_excursion": 2,
+        "mean_h_outside_window": 27,
+        "mean_v_outside_window": 29
+      },
+      "rows": 31,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|3df44bfd8f78c6f2|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 10,
+      "briefs": {
+        "nest21_80x50_20261216": 250
+      },
+      "context_id": "80x50|3df44bfd8f78c6f2|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": "provisional_12k7",
+      "flag": null,
+      "freq_max_hz": 12699.0,
+      "grid": "3df44bfd8f78c6f2",
+      "profile": "80x50",
+      "reasons": {
+        "hf_8_127_h_severe_window_excursion": 186,
+        "hf_8_127_v_severe_window_excursion": 1,
+        "mean_h_outside_window": 89,
+        "mean_v_outside_window": 201,
+        "multilobe_island_in_band": 23,
+        "w1_h_censored": 1
+      },
+      "rows": 250,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 2237,
+      "briefs": {
+        "compact355_80x50_xo900_c12_v1": 401,
+        "home_80x50_xo900_w400_steady_study_2026-12-10": 12,
+        "home_two_way_80x50_xo900_w500_steady": 4425
+      },
+      "context_id": "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "500093b8cb6508f2",
+      "profile": "80x50",
+      "reasons": {
+        "known_control:known_hf_failure_H42.6_at_16k_verify_a058b7": 1,
+        "mean_h_outside_window": 1776,
+        "mean_v_outside_window": 1438
+      },
+      "rows": 4838,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|500093b8cb6508f2|screen|d10.0|x25.4|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 1,
+      "briefs": {
+        "home_two_way_80x50_xo900_w500_steady_2in": 65
+      },
+      "context_id": "80x50|500093b8cb6508f2|screen|d10.0|x25.4|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 25.4,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "500093b8cb6508f2",
+      "profile": "80x50",
+      "reasons": {
+        "mean_h_outside_window": 61,
+        "mean_v_outside_window": 44
+      },
+      "rows": 65,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|500093b8cb6508f2|screen|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "compact355_80x50_xo900_c12_v1": 1
+      },
+      "context_id": "80x50|500093b8cb6508f2|screen|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "distance_not_10m_incompatible",
+      "freq_max_hz": 8000.0,
+      "grid": "500093b8cb6508f2",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:distance_not_10m_incompatible": 1
+      },
+      "rows": 1,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|526f55338d4a96db|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 18,
+      "briefs": {
+        "home_two_way_80x50_handoff1500_hf12k7_2026-12-16_r12p7_a2": 64,
+        "home_two_way_80x50_xo900_w500_hf12k7_2026-12-14_exit_r12p7_a2": 37,
+        "home_two_way_80x50_xo900_w500_hf12k7_2026-12-14_exit_r12p7_a7": 1
+      },
+      "context_id": "80x50|526f55338d4a96db|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": "provisional_12k7",
+      "flag": null,
+      "freq_max_hz": 12699.21,
+      "grid": "526f55338d4a96db",
+      "profile": "80x50",
+      "reasons": {
+        "known_control:control_X08_low_Re_0.12_0.16_near_crossover": 1,
+        "mean_h_outside_window": 24,
+        "mean_v_outside_window": 65
+      },
+      "rows": 102,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|526f55338d4a96db|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x50_xo900_w500_hf12k7_2026-12-14_exit_r18_a14p5": 1,
+        "home_two_way_80x50_xo900_w500_hf12k7_2026-12-14_exit_r18_a14p5__S10_a14p5_cap516": 1,
+        "home_two_way_80x50_xo900_w500_hf12k7_2026-12-14_exit_r18_a2__S01_a2_cap72": 1,
+        "home_two_way_80x50_xo900_w500_hf12k7_2026-12-14_exit_r18_a7": 1
+      },
+      "context_id": "80x50|526f55338d4a96db|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_12k7",
+      "flag": null,
+      "freq_max_hz": 12699.21,
+      "grid": "526f55338d4a96db",
+      "profile": "80x50",
+      "reasons": {
+        "hf_8_127_h_severe_window_excursion": 3,
+        "mean_h_outside_window": 4,
+        "mean_v_outside_window": 1
+      },
+      "rows": 4,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|5347709bacf0c91e|verify|d10.0|x18.0|c04050540f2f7|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "room_landscape_80x50_900_hf1440_v11cd": 7
+      },
+      "context_id": "80x50|5347709bacf0c91e|verify|d10.0|x18.0|c04050540f2f7|unknown",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "size_scope_not_freestanding",
+      "freq_max_hz": 8000.0,
+      "grid": "5347709bacf0c91e",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:size_scope_not_freestanding": 7
+      },
+      "rows": 7,
+      "size_scope": "unknown",
+      "tier": "verify"
+    },
+    "80x50|856d4e51db3be122|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x50_woofermatch_h200_2026-12-16_r12p7_enlarged_x18_a2_16k": 49
+      },
+      "context_id": "80x50|856d4e51db3be122|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "scale_relabel_unverified",
+      "freq_max_hz": 11288.89,
+      "grid": "856d4e51db3be122",
+      "profile": "80x50",
+      "reasons": {
+        "known_control:scale_identity_unresolved_P1_700refusal": 1,
+        "research_only:scale_relabel_unverified": 49
+      },
+      "rows": 49,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|8a45b8d73721a67f|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x50_xo900_w500_hf16k_diag_2026-12-14": 1
+      },
+      "context_id": "80x50|8a45b8d73721a67f|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "verified_16k",
+      "flag": null,
+      "freq_max_hz": 16000.0,
+      "grid": "8a45b8d73721a67f",
+      "profile": "80x50",
+      "reasons": {
+        "known_control:known_hf_failure_H42.6_at_16k_verify_a058b7": 1
+      },
+      "rows": 1,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "80x50|952f9946ad533096|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 1,
+      "briefs": {
+        "room_landscape_80x50_700_hf1440_v11cd_size5": 1
+      },
+      "context_id": "80x50|952f9946ad533096|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 11288.89,
+      "grid": "952f9946ad533096",
+      "profile": "80x50",
+      "reasons": {},
+      "rows": 1,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 509,
+      "briefs": {
+        "compact400_xo1000_1400_hf1440_v10xo": 1130,
+        "compact400_xo1000_1400_hf1440_v10xo_open": 291,
+        "fav008_compact500_xo1000_v11cd_pm5const": 371,
+        "room_landscape_80x50_700_hf1440_v10": 644,
+        "room_landscape_80x50_700_hf1440_v10_open": 233,
+        "room_landscape_80x50_700_hf1440_v11cd": 1506,
+        "room_landscape_80x50_700_hf1440_v11cd_open": 1062,
+        "room_landscape_80x50_700_hf1440_v7": 2748,
+        "room_landscape_80x50_700_hf1440_v7_smooth": 309,
+        "room_landscape_80x50_900_hf1440_v11cd": 341,
+        "room_landscape_80x50_900_hf1440_v11cd_open115": 2115,
+        "room_landscape_80x50_900_hf1440_v11cd_open115_pm5const_size5": 858
+      },
+      "context_id": "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "80x50",
+      "reasons": {
+        "mean_h_outside_window": 10154,
+        "mean_v_outside_window": 5835,
+        "multilobe_island_in_band": 139,
+        "severe_lobe_outside_peak": 50,
+        "w1_h_censored": 45,
+        "w1_v_censored": 4
+      },
+      "rows": 12048,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "compact400_xo1000_w90x50_hf1440_v11cd": 80,
+        "compact500_xo900_80x50_hf1440_v11cd": 123,
+        "compact500_xo900_80x50_hf1440_v11cd_open": 211,
+        "room_landscape_80x50_700_hf1440_rosse_rect_v7": 291,
+        "room_landscape_80x50_700_hf1440_v10": 124,
+        "room_landscape_80x50_700_hf1440_v11cd": 698,
+        "room_landscape_80x50_700_hf1440_v11cd_open": 184,
+        "room_landscape_80x50_700_hf1440_v7": 1940,
+        "room_landscape_80x50_700_hf1440_v7_smooth": 1553,
+        "room_landscape_80x50_700_hf1440a9_v11cd": 82,
+        "room_landscape_80x50_900_hf1440_v11cd": 135,
+        "room_landscape_80x50_900_hf1440_v11cd_sculpted_cma": 90
+      },
+      "context_id": "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|unknown",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "size_scope_not_freestanding",
+      "freq_max_hz": 8000.0,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:size_scope_not_freestanding": 5529
+      },
+      "rows": 5529,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "80x50|addf0f077f2f2e8f|screen|d10.0|x25.4|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 3,
+      "briefs": {
+        "compact500_xo900_80x50_hf2in_v11cd_open115": 148,
+        "compact500_xo900_80x50_hf2in_v11cd_open115_pm5const": 198,
+        "compact500_xo900_80x50_hf2in_v11cd_open115_pm5const_size5": 149
+      },
+      "context_id": "80x50|addf0f077f2f2e8f|screen|d10.0|x25.4|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 25.4,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "80x50",
+      "reasons": {
+        "mean_h_outside_window": 428,
+        "mean_v_outside_window": 455
+      },
+      "rows": 495,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|addf0f077f2f2e8f|screen|d10.0|x25.4|c04050540f2f7|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "compact500_xo900_80x50_hf2in_v11cd": 87,
+        "room_landscape_80x50_700_hf2in_v11cd": 162
+      },
+      "context_id": "80x50|addf0f077f2f2e8f|screen|d10.0|x25.4|c04050540f2f7|unknown",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 25.4,
+      "evidence_tier": "provisional_8k",
+      "flag": "size_scope_not_freestanding",
+      "freq_max_hz": 8000.0,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:size_scope_not_freestanding": 249
+      },
+      "rows": 249,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "80x50|addf0f077f2f2e8f|screen|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "compact400_xo1000_1400_hf1440_v10xo": 31
+      },
+      "context_id": "80x50|addf0f077f2f2e8f|screen|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "distance_not_10m_incompatible",
+      "freq_max_hz": 8000.0,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:distance_not_10m_incompatible": 31
+      },
+      "rows": 31,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|addf0f077f2f2e8f|screen|dNone|x18.0|c2669c60ce0aa|noscope": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "room_landscape_80x50_700_hf1440_v11cd": 15
+      },
+      "context_id": "80x50|addf0f077f2f2e8f|screen|dNone|x18.0|c2669c60ce0aa|noscope",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": null,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "distance_not_10m_incompatible;size_scope_unknown",
+      "freq_max_hz": 8000.0,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:distance_not_10m_incompatible;size_scope_unknown": 15
+      },
+      "rows": 15,
+      "size_scope": null,
+      "tier": "screen"
+    },
+    "80x50|e2bc1241e11a1179|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x50_woofermatch_h200_2026-12-16_r12p7_enlarged_x18_a2_16k": 14
+      },
+      "context_id": "80x50|e2bc1241e11a1179|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "scale_relabel_unverified",
+      "freq_max_hz": 8960.0,
+      "grid": "e2bc1241e11a1179",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:scale_relabel_unverified": 14
+      },
+      "rows": 14,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|f0777d33db34ed07|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 9,
+      "briefs": {
+        "room_400box_80x50_hconst_hf1440_v11cd_2026-12-01": 9
+      },
+      "context_id": "80x50|f0777d33db34ed07|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "f0777d33db34ed07",
+      "profile": "80x50",
+      "reasons": {},
+      "rows": 9,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 12,
+      "briefs": {
+        "compact400_xo1000_1400_hf1440_v10xo": 9,
+        "home_two_way_80x50_xo900_w500_steady": 31,
+        "room_400box_80x50_hconst_hf1440_v11cd_2026-12-01": 1,
+        "room_landscape_80x50_700_hf1440_v10": 7,
+        "room_landscape_80x50_700_hf1440_v11cd": 4,
+        "room_landscape_80x50_700_hf1440_v7": 35,
+        "room_landscape_80x50_900_hf1440_v11cd": 54
+      },
+      "context_id": "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "f790b6b2c88fe30e",
+      "profile": "80x50",
+      "reasons": {
+        "mean_h_outside_window": 99,
+        "mean_v_outside_window": 88
+      },
+      "rows": 141,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "compact500_xo900_80x50_hf1440_v11cd": 1,
+        "room_landscape_80x50_700_hf1440_v10": 1,
+        "room_landscape_80x50_700_hf1440_v11cd": 7,
+        "room_landscape_80x50_700_hf1440_v7": 6
+      },
+      "context_id": "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|unknown",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "size_scope_not_freestanding",
+      "freq_max_hz": 8000.0,
+      "grid": "f790b6b2c88fe30e",
+      "profile": "80x50",
+      "reasons": {
+        "research_only:size_scope_not_freestanding": 15
+      },
+      "rows": 15,
+      "size_scope": "unknown",
+      "tier": "verify"
+    },
+    "80x60|110dc229a9094298|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x60_woofermatch_h200_2026-12-16_r12p7_enlarged_x18_a2": 527
+      },
+      "context_id": "80x60|110dc229a9094298|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "scale_relabel_unverified",
+      "freq_max_hz": 8960.0,
+      "grid": "110dc229a9094298",
+      "profile": "80x60",
+      "reasons": {
+        "research_only:scale_relabel_unverified": 527
+      },
+      "rows": 527,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x60|3df44bfd8f78c6f2|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 11,
+      "briefs": {
+        "p3_80x60_12699_10in": 187
+      },
+      "context_id": "80x60|3df44bfd8f78c6f2|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": "provisional_12k7",
+      "flag": null,
+      "freq_max_hz": 12699.0,
+      "grid": "3df44bfd8f78c6f2",
+      "profile": "80x60",
+      "reasons": {
+        "hf_8_127_h_severe_window_excursion": 21,
+        "hf_8_127_v_severe_window_excursion": 25,
+        "mean_h_outside_window": 96,
+        "mean_v_outside_window": 158,
+        "multilobe_island_in_band": 138
+      },
+      "rows": 187,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x60|856d4e51db3be122|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x60_woofermatch_h200_2026-12-16_r12p7_enlarged_x18_a2_16k": 127
+      },
+      "context_id": "80x60|856d4e51db3be122|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "scale_relabel_unverified",
+      "freq_max_hz": 11288.89,
+      "grid": "856d4e51db3be122",
+      "profile": "80x60",
+      "reasons": {
+        "research_only:scale_relabel_unverified": 127
+      },
+      "rows": 127,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 50,
+      "briefs": {
+        "home_two_way_80x60_xo900_w500_steady_2026-12-12": 73
+      },
+      "context_id": "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "8886144e1778616c",
+      "profile": "80x60",
+      "reasons": {
+        "mean_h_outside_window": 15,
+        "mean_v_outside_window": 14,
+        "multilobe_island_in_band": 5
+      },
+      "rows": 73,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 42,
+      "briefs": {
+        "print_pa_80x60_700_v7": 3,
+        "room_80x60_700_hf1440_v7": 1747,
+        "room_80x60_700_hf1440_v7_cov": 567,
+        "room_landscape_80x60_700_hf1440_v11cd_home400B": 155
+      },
+      "context_id": "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "80x60",
+      "reasons": {
+        "mean_h_outside_window": 2261,
+        "mean_v_outside_window": 1697,
+        "multilobe_island_in_band": 27,
+        "severe_lobe_outside_peak": 35,
+        "w1_h_censored": 2,
+        "w1_v_censored": 1
+      },
+      "rows": 2472,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x60|dd18b89f97d4d6be|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x60_xo900_w500_hf16k_diag_2026-12-12": 5
+      },
+      "context_id": "80x60|dd18b89f97d4d6be|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "verified_16k",
+      "flag": null,
+      "freq_max_hz": 16000.0,
+      "grid": "dd18b89f97d4d6be",
+      "profile": "80x60",
+      "reasons": {
+        "hf_127_16_h_severe_window_excursion": 5,
+        "hf_127_16_v_severe_window_excursion": 2,
+        "hf_8_127_h_severe_window_excursion": 5,
+        "hf_8_127_v_severe_narrowing": 2,
+        "hf_8_127_v_severe_window_excursion": 3,
+        "mean_h_outside_window": 2,
+        "mean_v_outside_window": 3,
+        "multilobe_island_in_band": 2
+      },
+      "rows": 5,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x60|e2bc1241e11a1179|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_two_way_80x60_woofermatch_h200_2026-12-16_r12p7_enlarged_x18_a2_16k": 28
+      },
+      "context_id": "80x60|e2bc1241e11a1179|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": "scale_relabel_unverified",
+      "freq_max_hz": 8960.0,
+      "grid": "e2bc1241e11a1179",
+      "profile": "80x60",
+      "reasons": {
+        "research_only:scale_relabel_unverified": 28
+      },
+      "rows": 28,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x60|f0777d33db34ed07|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 4,
+      "briefs": {
+        "room_landscape_80x60_700_hf1440_v11cd_home400B__xband16k_diag": 4
+      },
+      "context_id": "80x60|f0777d33db34ed07|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "f0777d33db34ed07",
+      "profile": "80x60",
+      "reasons": {},
+      "rows": 4,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "80x60|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "room_80x60_700_hf1440_v7": 27,
+        "room_80x60_700_hf1440_v7_cov": 6
+      },
+      "context_id": "80x60|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": "provisional_8k",
+      "flag": null,
+      "freq_max_hz": 8000.0,
+      "grid": "f790b6b2c88fe30e",
+      "profile": "80x60",
+      "reasons": {
+        "mean_h_outside_window": 32,
+        "mean_v_outside_window": 29
+      },
+      "rows": 33,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "other|126a49be3e494cae|screen|d2.0|x25.4|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "native_ath_core_2in_v4_atlas2": 6
+      },
+      "context_id": "other|126a49be3e494cae|screen|d2.0|x25.4|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 25.4,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "126a49be3e494cae",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 6,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 6
+      },
+      "rows": 6,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|26b22c14c1f443f4|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "hf950_inspired_90x50_36mm_v11_size5": 18
+      },
+      "context_id": "other|26b22c14c1f443f4|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile",
+      "freq_max_hz": null,
+      "grid": "26b22c14c1f443f4",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 18,
+        "research_only:brief_not_target_profile": 18
+      },
+      "rows": 18,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|29fe111c02b03031|screen|d2.0|x12.7|c2669c60ce0aa|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "meh_home_90x60_t1": 31
+      },
+      "context_id": "other|29fe111c02b03031|screen|d2.0|x12.7|c2669c60ce0aa|unknown",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding",
+      "freq_max_hz": null,
+      "grid": "29fe111c02b03031",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 31,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding": 31
+      },
+      "rows": 31,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "other|29fe111c02b03031|screen|d2.0|x17.4|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "75x35": 110
+      },
+      "context_id": "other|29fe111c02b03031|screen|d2.0|x17.4|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 17.4,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;source_exit_unexpected",
+      "freq_max_hz": null,
+      "grid": "29fe111c02b03031",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 110,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;source_exit_unexpected": 110
+      },
+      "rows": 110,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|29fe111c02b03031|screen|d2.0|x17.4|c2669c60ce0aa|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "75x35": 55
+      },
+      "context_id": "other|29fe111c02b03031|screen|d2.0|x17.4|c2669c60ce0aa|unknown",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 17.4,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected",
+      "freq_max_hz": null,
+      "grid": "29fe111c02b03031",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 55,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected": 55
+      },
+      "rows": 55,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "other|29fe111c02b03031|screen|d2.0|x17.9|c2669c60ce0aa|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "meh_home_90x60_t2": 38
+      },
+      "context_id": "other|29fe111c02b03031|screen|d2.0|x17.9|c2669c60ce0aa|unknown",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 17.9,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected",
+      "freq_max_hz": null,
+      "grid": "29fe111c02b03031",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 38,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected": 38
+      },
+      "rows": 38,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "other|4666c0c611588760|verify|d2.0|x12.7|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "axi_90x90_1in_12k": 2,
+        "hifi_90x60_1in_12k": 4
+      },
+      "context_id": "other|4666c0c611588760|verify|d2.0|x12.7|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "4666c0c611588760",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 6,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 6
+      },
+      "rows": 6,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "other|4666c0c611588760|verify|d2.0|x12.7|ca99e82fbac8e|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "axi_90x90_1in_12k": 8,
+        "hifi_90x60_1in_12k": 7
+      },
+      "context_id": "other|4666c0c611588760|verify|d2.0|x12.7|ca99e82fbac8e|freestanding_solve_domain",
+      "conv_key": "a99e82fbac8e",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "4666c0c611588760",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 15,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 15
+      },
+      "rows": 15,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "other|4666c0c611588760|verify|d2.0|x12.7|cb499d276cb28|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "axi_90x90_1in_12k": 1,
+        "hifi_90x60_1in_12k": 2
+      },
+      "context_id": "other|4666c0c611588760|verify|d2.0|x12.7|cb499d276cb28|freestanding_solve_domain",
+      "conv_key": "b499d276cb28",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "4666c0c611588760",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 3,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 3
+      },
+      "rows": 3,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "other|87305fdc552830ee|screen|d2.0|x12.7|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "sawmod_control_1in_100x70": 4
+      },
+      "context_id": "other|87305fdc552830ee|screen|d2.0|x12.7|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "87305fdc552830ee",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 4,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 4
+      },
+      "rows": 4,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|87305fdc552830ee|screen|d2.0|x12.7|c2669c60ce0aa|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "native_lecleach_1200_1in": 75,
+        "native_lecleach_1200_1in_v4": 402
+      },
+      "context_id": "other|87305fdc552830ee|screen|d2.0|x12.7|c2669c60ce0aa|unknown",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding",
+      "freq_max_hz": null,
+      "grid": "87305fdc552830ee",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 477,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding": 477
+      },
+      "rows": 477,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "other|87305fdc552830ee|screen|d2.0|x17.0|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "7040use": 125
+      },
+      "context_id": "other|87305fdc552830ee|screen|d2.0|x17.0|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 17.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;source_exit_unexpected",
+      "freq_max_hz": null,
+      "grid": "87305fdc552830ee",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 125,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;source_exit_unexpected": 125
+      },
+      "rows": 125,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|87305fdc552830ee|screen|d2.0|x17.0|c2669c60ce0aa|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "7040use": 133
+      },
+      "context_id": "other|87305fdc552830ee|screen|d2.0|x17.0|c2669c60ce0aa|unknown",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 17.0,
+      "evidence_tier": null,
+      "flag": "cache_collision_quarantined;brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected",
+      "freq_max_hz": null,
+      "grid": "87305fdc552830ee",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 133,
+        "cache_collision_quarantined": 32,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected": 101,
+        "research_only:cache_collision_quarantined;brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected": 32
+      },
+      "rows": 133,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "other|87305fdc552830ee|screen|d2.0|x17.78|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "native_twinray_380_14in": 1,
+        "native_twinray_380_14in_v4": 120
+      },
+      "context_id": "other|87305fdc552830ee|screen|d2.0|x17.78|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 17.78,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;source_exit_unexpected",
+      "freq_max_hz": null,
+      "grid": "87305fdc552830ee",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 121,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;source_exit_unexpected": 121
+      },
+      "rows": 121,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|87305fdc552830ee|screen|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "b1t_hifi_90x60_850_tall": 14,
+        "b1t_hifi_90x60_850_tall_v4": 140,
+        "b1w_hifi_90x60_850_wide": 112,
+        "b1w_hifi_90x60_850_wide_v4": 728,
+        "b2t_pa_60x40_1200_tall_v4": 142,
+        "b2w_pa_60x40_1200_big_v4": 1101,
+        "b2w_pa_60x40_1200_wide": 2,
+        "b2w_pa_60x40_1200_wide_v4": 279,
+        "b3a_pa_90x90_400_square": 3,
+        "b3a_pa_90x90_400_square_v4": 458,
+        "b3bt_pa_90x60_600_load_tall_v4": 192,
+        "b3bw_pa_90x60_600_load_wide_v4": 132
+      },
+      "context_id": "other|87305fdc552830ee|screen|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "87305fdc552830ee",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 3307,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 3307
+      },
+      "rows": 3307,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|87305fdc552830ee|screen|d2.0|x18.0|c2669c60ce0aa|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "b1t_hifi_90x60_850_tall_rows": 2,
+        "b1t_hifi_90x60_850_tall_rows_diag_v4": 538,
+        "b1t_hifi_90x60_850_tall_rows_v4": 368,
+        "b2t_pa_60x40_1200_tall_deep_v4": 41,
+        "b2t_pa_60x40_1200_tall_rows": 22,
+        "b2t_pa_60x40_1200_tall_rows_v4": 322,
+        "b2t_pa_60x40_1200_tall_v4": 32,
+        "b3a_pa_90x90_400_square_rows": 1,
+        "b3a_pa_90x90_400_square_rows_v4": 194,
+        "b3a_pa_90x90_400_square_v4": 653,
+        "b3bt_pa_90x60_600_load_tall_rows": 13,
+        "b3bt_pa_90x60_600_load_tall_rows_v4": 332
+      },
+      "context_id": "other|87305fdc552830ee|screen|d2.0|x18.0|c2669c60ce0aa|unknown",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding",
+      "freq_max_hz": null,
+      "grid": "87305fdc552830ee",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 2518,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding": 2518
+      },
+      "rows": 2518,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "other|87305fdc552830ee|screen|d2.0|x25.4|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "native_ath_core_2in": 123,
+        "native_ath_core_2in_diag_v4": 69,
+        "native_ath_core_2in_v4": 3226
+      },
+      "context_id": "other|87305fdc552830ee|screen|d2.0|x25.4|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 25.4,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "87305fdc552830ee",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 3418,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 3418
+      },
+      "rows": 3418,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|87305fdc552830ee|screen|d2.0|x25.4|c2669c60ce0aa|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "axi_2in_large": 42
+      },
+      "context_id": "other|87305fdc552830ee|screen|d2.0|x25.4|c2669c60ce0aa|unknown",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 25.4,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding",
+      "freq_max_hz": null,
+      "grid": "87305fdc552830ee",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 42,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding": 42
+      },
+      "rows": 42,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "other|8f12a3ed6a8a66b7|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "hf950_inspired_90x50_xo900_v11cd_size5_2026-12-01": 50
+      },
+      "context_id": "other|8f12a3ed6a8a66b7|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile",
+      "freq_max_hz": null,
+      "grid": "8f12a3ed6a8a66b7",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 50,
+        "research_only:brief_not_target_profile": 50
+      },
+      "rows": 50,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|a5fcee43aaeb3257|verify|d2.0|x12.7|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "sawmod_control_1in_100x70": 3
+      },
+      "context_id": "other|a5fcee43aaeb3257|verify|d2.0|x12.7|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 12.7,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "a5fcee43aaeb3257",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 3,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 3
+      },
+      "rows": 3,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "other|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "b1w_hifi_90x60_850_wide_v5": 446,
+        "b3a_pa_80x80_600_square_v5": 286,
+        "b3a_pa_90x90_480_square_v5": 286,
+        "b3bt_pa_90x60_600_load_tall_v5": 175,
+        "room_90x60_800_shelf_v5": 261,
+        "room_w90x50_700_hf1440_v11cd": 42
+      },
+      "context_id": "other|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile",
+      "freq_max_hz": null,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 1496,
+        "research_only:brief_not_target_profile": 1496
+      },
+      "rows": 1496,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home_hifi_range_60_90x40_60_v9_h12_pilot": 56,
+        "room_w90x50_700_hf1440_v11cd": 79,
+        "room_w90x50_700_hf1440_v11cd_open": 192,
+        "room_w90x60_700_hf1440_v11cd": 58
+      },
+      "context_id": "other|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|unknown",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;size_scope_not_freestanding",
+      "freq_max_hz": null,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 385,
+        "research_only:brief_not_target_profile;size_scope_not_freestanding": 385
+      },
+      "rows": 385,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "other|addf0f077f2f2e8f|screen|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "b1w_hifi_90x60_850_wide_v5": 1,
+        "b3a_pa_90x90_480_square_v5": 1,
+        "b3bt_pa_90x60_600_load_tall_v5": 1,
+        "room_90x60_800_shelf_v5": 1
+      },
+      "context_id": "other|addf0f077f2f2e8f|screen|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 4,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 4
+      },
+      "rows": 4,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|addf0f077f2f2e8f|screen|dNone|xNone|c04050540f2f7|unknown": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "None": 11
+      },
+      "context_id": "other|addf0f077f2f2e8f|screen|dNone|xNone|c04050540f2f7|unknown",
+      "conv_key": "04050540f2f7",
+      "distance_m": null,
+      "driver_exit_radius_mm": null,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected",
+      "freq_max_hz": null,
+      "grid": "addf0f077f2f2e8f",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 11,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected": 11
+      },
+      "rows": 11,
+      "size_scope": "unknown",
+      "tier": "screen"
+    },
+    "other|ba49cfd947bae418|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "home10_transition_v11_size5_qd_pilot_20261202": 1,
+        "home12_transition_v11_size5_qd_pilot_20261202": 1
+      },
+      "context_id": "other|ba49cfd947bae418|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile",
+      "freq_max_hz": null,
+      "grid": "ba49cfd947bae418",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 2,
+        "research_only:brief_not_target_profile": 2
+      },
+      "rows": 2,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|bb13d3a88082f8b1|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "loading_home": 6
+      },
+      "context_id": "other|bb13d3a88082f8b1|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile",
+      "freq_max_hz": null,
+      "grid": "bb13d3a88082f8b1",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 6,
+        "research_only:brief_not_target_profile": 6
+      },
+      "rows": 6,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "screen"
+    },
+    "other|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "b3a_pa_90x90_480_square_v5": 1,
+        "b3bt_pa_90x60_600_load_tall_v5": 1
+      },
+      "context_id": "other|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain",
+      "conv_key": "04050540f2f7",
+      "distance_m": 10.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile",
+      "freq_max_hz": null,
+      "grid": "f790b6b2c88fe30e",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 2,
+        "research_only:brief_not_target_profile": 2
+      },
+      "rows": 2,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "other|f790b6b2c88fe30e|verify|d2.0|x17.78|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "native_twinray_380_14in_v4": 1
+      },
+      "context_id": "other|f790b6b2c88fe30e|verify|d2.0|x17.78|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 17.78,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible;source_exit_unexpected",
+      "freq_max_hz": null,
+      "grid": "f790b6b2c88fe30e",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 1,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible;source_exit_unexpected": 1
+      },
+      "rows": 1,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "other|f790b6b2c88fe30e|verify|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "b3a_pa_90x90_480_square_v5": 1,
+        "b3bt_pa_90x60_600_load_tall_v5": 1
+      },
+      "context_id": "other|f790b6b2c88fe30e|verify|d2.0|x18.0|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 18.0,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "f790b6b2c88fe30e",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 2,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 2
+      },
+      "rows": 2,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    },
+    "other|f790b6b2c88fe30e|verify|d2.0|x25.4|c2669c60ce0aa|freestanding_solve_domain": {
+      "acoustic_qualified": 0,
+      "briefs": {
+        "native_ath_core_2in_v4_atlas2": 5
+      },
+      "context_id": "other|f790b6b2c88fe30e|verify|d2.0|x25.4|c2669c60ce0aa|freestanding_solve_domain",
+      "conv_key": "2669c60ce0aa",
+      "distance_m": 2.0,
+      "driver_exit_radius_mm": 25.4,
+      "evidence_tier": null,
+      "flag": "brief_not_target_profile;distance_not_10m_incompatible",
+      "freq_max_hz": null,
+      "grid": "f790b6b2c88fe30e",
+      "profile": "other",
+      "reasons": {
+        "brief_not_target_profile": 5,
+        "research_only:brief_not_target_profile;distance_not_10m_incompatible": 5
+      },
+      "rows": 5,
+      "size_scope": "freestanding_solve_domain",
+      "tier": "verify"
+    }
+  },
+  "db": "runs/explorer/live.db",
+  "flags": {
+    "brief_not_target_profile": 1574,
+    "brief_not_target_profile;distance_not_10m_incompatible": 6773,
+    "brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding": 3068,
+    "brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected": 205,
+    "brief_not_target_profile;distance_not_10m_incompatible;source_exit_unexpected": 357,
+    "brief_not_target_profile;size_scope_not_freestanding": 385,
+    "cache_collision_quarantined;brief_not_target_profile;distance_not_10m_incompatible;size_scope_not_freestanding;source_exit_unexpected": 32,
+    "distance_not_10m_incompatible": 32,
+    "distance_not_10m_incompatible;size_scope_unknown": 15,
+    "scale_relabel_unverified": 1064,
+    "size_scope_not_freestanding": 5805
+  },
+  "ledger_file": "census_ledger.jsonl.gz",
+  "ledger_sha256": "60151334963905c9cb534d175cce0d07a5f6c56097508158ed311b9fbf39e86f",
+  "mode": "ro_consistent_transaction",
+  "n_contexts": 63,
+  "n_contexts_with_qualified": 14,
+  "policy_declaration_note": "Census captured rev 3491 before display cap table was added; qualification and context denominators re-verified under the preserved final policy with 0 mismatches. Context caps were declared after denominator inspection and before portfolio selection (pre-winner).",
+  "policy_file_sha256": "37c65343be8581b5162fb25f59f7ab2fcae7d161c7764587f181fe7359694a0f",
+  "policy_id": "qd-portfolio-policy-2026-12-16-v2",
+  "policy_sha256": "4c11fe5f3d473ed181700c447352e9210f79aadd6d659de7e926686bf8438646",
+  "profiles": {
+    "80x50": 24237,
+    "80x60": 3456,
+    "other": 12394
+  },
+  "revision": 3491,
+  "revision_utc": "2026-12-17T02:19:44+00:00",
+  "row_digest_sha256": "6fd780b90b7e47930a75f238c3974324f9d7f6b3dde3dda5a7d51d29cb4fabc7",
+  "rows": 40087,
+  "schema": "qd-census-v2"
+}

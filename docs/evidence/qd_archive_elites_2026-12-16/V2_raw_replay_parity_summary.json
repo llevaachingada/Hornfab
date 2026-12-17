@@ -1,0 +1,10 @@
+{
+  "failed": [],
+  "records_sha256": "32756ec011eb3315fa7fc217b22cfab8e8c69d788d9cae0ae2d9a7a071bc5c0b",
+  "rows": 232,
+  "schema": "qd-raw-replay-v2",
+  "seconds": 1.98,
+  "selected_failed": 0,
+  "selected_ok": 63,
+  "selected_unique": 63
+}

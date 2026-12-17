@@ -1,0 +1,822 @@
+{
+  "checks": [
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/0e53d881a4a2",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/fe1f6721ef5f",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/36ff45267970",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 4.440892098500626e-16
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/2f0f3d1ca6bc",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 8.881784197001252e-16
+      },
+      "key": "runs/20261210T081511Z-screen-cb8e6f/designs/16bc6f629782",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/smoke_speaker_v1d/20261214T183530Z-screen-1e4445/designs/657e59843f65",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 8.881784197001252e-16,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 4.440892098500626e-16
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/3c8b9f031dd0",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 1.7763568394002505e-15
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/25832c003ace",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261210T081511Z-screen-cb8e6f/designs/0450ffd96448",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/609bf233bd59",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 1.7763568394002505e-15,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261211T144842Z-screen-f95f7c/designs/55a9433cf2e9",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T024417Z-screen-89002b/designs/4f9521493af3",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T011511Z-screen-bfbb2a/designs/9d5f6c424b9a",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T023823Z-screen-a643a6/designs/72a26831f8fe",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T003330Z-screen-d15e39/designs/18be42d89f42",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T052731Z-screen-536421/designs/884b10da3d16",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T023657Z-screen-c57f09/designs/6ca546702670",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T011511Z-screen-bfbb2a/designs/b53cdb64c48d",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261203T043221Z-screen-7d4f19/designs/beb4685b8d6f",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261203T023110Z-screen-a1df06/designs/a6d19b050fd1",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261214T050951Z-screen-586226/designs/b2d354d3d0f6",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261212T181331Z-screen-fe7b79/designs/964c5913dc54",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T003943Z-screen-1e93ab/designs/179a981dad52",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 8.881784197001252e-16
+      },
+      "key": "runs/20261201T003943Z-screen-1e93ab/designs/22fec8f5ebfd",
+      "status": "ok"
+    },
+    {
+      "key": "runs/20261210T071704Z-verify-cde65f/designs/d22f9a6d46cd",
+      "reason": "grid_does_not_contain_all_common_bins",
+      "status": "unavailable"
+    },
+    {
+      "key": "runs/20261201T134306Z-screen-7cf951/designs/a35f06dd73ee",
+      "reason": "grid_does_not_contain_all_common_bins",
+      "status": "unavailable"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261210T151642Z-screen-e5b55e/designs/4da087ab5775",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 1.7763568394002505e-15,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261212T170210Z-screen-b615db/designs/b5643f9545f1",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 4.440892098500626e-16,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 8.881784197001252e-16
+      },
+      "key": "runs/nights/reseed_home_2026-12-08/reseed_results/fav010_dir_finish/turbo_fav010_dir_finish/designs/429fb51658f1",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep2_turbo/designs/9d499c9cbb71",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/fav008/rep3_turbo/designs/16d1b116ee4c",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/fav008/rep1_turbo/designs/ce1590c4b473",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep3_sobol/designs/c22fddaadf54",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep3_cma/designs/b73a09cbddf5",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261210T153612Z-screen-e3baa6/designs/5b875efe5f8c",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep2_turbo/designs/cd714ebb5bbe",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261124T084536Z-screen-2d02b3/designs/633fd6ee2f61",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 8.881784197001252e-16,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261203T043221Z-screen-7d4f19/designs/c01afbb445fa",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261203T023110Z-screen-a1df06/designs/15c191a9c291",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261126T041521Z-screen-eb2c41/designs/ff9e4aefda22",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T002048Z-screen-979117/designs/78aebda49ba6",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261201T061614Z-screen-b6d293/designs/770578deb98f",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261212T181331Z-screen-fe7b79/designs/b9622f9118b9",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261212T033943Z-screen-e1d1be/designs/0bd4e9795ca3",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261212T033943Z-screen-e1d1be/designs/e5c363a28a4c",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 8.881784197001252e-16,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261210T154955Z-screen-d7c81c/designs/5f941a827485",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep3_turbo/designs/1ac151dd41c9",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/fav008/rep2_turbo/designs/0b3302176f1f",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261210T154104Z-screen-393538/designs/96609b84543f",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep2_turbo/designs/371d220c84b9",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261210T154656Z-screen-af3e2a/designs/8800440a5939",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261210T153022Z-screen-8eb91d/designs/7e9a9b36d170",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 8.881784197001252e-16
+      },
+      "key": "runs/optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep2_turbo/designs/b6757a56ba89",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 8.881784197001252e-16
+      },
+      "key": "runs/20261201T070202Z-screen-8ff202/designs/6bb9fa649900",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 2.6645352591003757e-15,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261203T051114Z-screen-b0be29/designs/3a804c9e16a9",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261203T043221Z-screen-7d4f19/designs/1438244c3021",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261203T023110Z-screen-a1df06/designs/a2213da147da",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261203T043221Z-screen-7d4f19/designs/bbd100e1c4c4",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261129T220246Z-screen-af69d3/designs/1684ca10e3d8",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261115T185505Z-scalar-9d248c/designs/c21b29bcfc69",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261212T181331Z-screen-fe7b79/designs/b0d76d1207ff",
+      "status": "ok"
+    },
+    {
+      "common_band_status": "valid",
+      "deltas": {
+        "h_mean_deg": 0.0,
+        "h_rms_deg": 0.0,
+        "v_mean_deg": 0.0,
+        "v_rms_deg": 0.0
+      },
+      "key": "runs/20261212T181331Z-screen-fe7b79/designs/690c047a74f6",
+      "status": "ok"
+    },
+    {
+      "key": "runs/20261210T071840Z-verify-b1292e/designs/292200a5570a",
+      "reason": "grid_does_not_contain_all_common_bins",
+      "status": "unavailable"
+    }
+  ],
+  "common_bins_hz": [
+    250.0,
+    315.0,
+    400.0,
+    500.0,
+    643.33,
+    827.75,
+    1065.04,
+    1370.35,
+    1763.18,
+    2268.63,
+    2573.0,
+    2918.96,
+    3311.0,
+    3755.72,
+    4260.0,
+    4832.36,
+    6217.63,
+    8000.0
+  ],
+  "context_leaders": {
+    "80x50|500093b8cb6508f2|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "common_band_status": "valid",
+      "common_band_w1": {
+        "h": 76.36460778747309,
+        "h_rms": 2.0637483553658096,
+        "v": 51.03067189059419,
+        "v_rms": 1.8821660042103747
+      },
+      "design_hash": "0e53d881a4a2",
+      "native_w1": {
+        "h": 76.46473701697604,
+        "h_rms": 1.82380386669572,
+        "v": 51.03306392263696,
+        "v_rms": 1.7233609398334895
+      }
+    },
+    "80x50|526f55338d4a96db|screen|d10.0|x12.7|c04050540f2f7|freestanding_solve_domain": {
+      "common_band_status": "unsupported",
+      "common_band_w1": null,
+      "design_hash": "8247ac71f97c",
+      "native_w1": {
+        "h": 81.81771170155214,
+        "h_rms": 8.707933731953496,
+        "v": 53.73773078659275,
+        "v_rms": 10.389339744171687
+      }
+    },
+    "80x50|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "common_band_status": "valid",
+      "common_band_w1": {
+        "h": 79.67367663974099,
+        "h_rms": 2.2401624016387434,
+        "v": 50.457165686841904,
+        "v_rms": 1.9289927918391274
+      },
+      "design_hash": "4f9521493af3",
+      "native_w1": {
+        "h": 79.67367663974099,
+        "h_rms": 2.2401624016387434,
+        "v": 50.457165686841904,
+        "v_rms": 1.9289927918391274
+      }
+    },
+    "80x50|addf0f077f2f2e8f|screen|d10.0|x25.4|c04050540f2f7|freestanding_solve_domain": {
+      "common_band_status": "valid",
+      "common_band_w1": {
+        "h": 75.20695367414933,
+        "h_rms": 7.600618986979744,
+        "v": 54.3876550294255,
+        "v_rms": 6.753506407044693
+      },
+      "design_hash": "4b47062b836f",
+      "native_w1": {
+        "h": 75.20695367414933,
+        "h_rms": 7.600618986979744,
+        "v": 54.3876550294255,
+        "v_rms": 6.753506407044694
+      }
+    },
+    "80x50|f0777d33db34ed07|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "common_band_status": "unsupported",
+      "common_band_w1": null,
+      "design_hash": "a35f06dd73ee",
+      "native_w1": {
+        "h": 75.90594837473354,
+        "h_rms": 4.692995795610635,
+        "v": 54.121879827748714,
+        "v_rms": 3.7727373666216453
+      }
+    },
+    "80x50|f790b6b2c88fe30e|verify|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "common_band_status": "unsupported",
+      "common_band_w1": null,
+      "design_hash": "d22f9a6d46cd",
+      "native_w1": {
+        "h": 77.63292006858458,
+        "h_rms": 2.214655550340925,
+        "v": 51.07744541296931,
+        "v_rms": 1.9464870922177553
+      }
+    },
+    "80x60|8886144e1778616c|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "common_band_status": "valid",
+      "common_band_w1": {
+        "h": 79.90539074825796,
+        "h_rms": 3.0919815314565624,
+        "v": 56.63289926553744,
+        "v_rms": 2.726532102264815
+      },
+      "design_hash": "b2d354d3d0f6",
+      "native_w1": {
+        "h": 79.9071579741613,
+        "h_rms": 3.173087516112566,
+        "v": 56.243288416410834,
+        "v_rms": 2.8028048458950354
+      }
+    },
+    "80x60|addf0f077f2f2e8f|screen|d10.0|x18.0|c04050540f2f7|freestanding_solve_domain": {
+      "common_band_status": "valid",
+      "common_band_w1": {
+        "h": 75.20235080419559,
+        "h_rms": 4.404258939645049,
+        "v": 58.89520694872266,
+        "v_rms": 4.767241876329349
+      },
+      "design_hash": "179a981dad52",
+      "native_w1": {
+        "h": 75.20235080419559,
+        "h_rms": 4.404258939645049,
+        "v": 58.89520694872266,
+        "v_rms": 4.767241876329349
+      }
+    }
+  },
+  "max_abs_mean_delta_vs_raw": 0.0,
+  "max_abs_rms_delta_vs_raw": 2.6645352591003757e-15,
+  "note": "Common-band view uses exactly the shared stored bins of the 18-bin and 24-bin grids; it is a secondary validated comparison, never a pooled ranking replacement.",
+  "protocol_id": "common_18bin_250_8000_v1",
+  "schema": "qd-common-band-validation-v1",
+  "selected_rows_checked": 63,
+  "selected_rows_ok": 60,
+  "selected_rows_unavailable": 3
+}

@@ -1,0 +1,24 @@
+{
+  "descriptor_digest": "205ae30c0a351fa7c60fc046f03c8fb64ba3b757fb0fde99816e3fa2f0cc89f6",
+  "entries": 2932,
+  "file_sha256": "72339f2fcbb13d90ad3303e5328b52a72e0de932cae6d59b688775cd76948673",
+  "policy_id": "qd-portfolio-policy-2026-12-16-v2",
+  "reasons": {
+    "RecordRefusal:nonmonotone_azimuth": 7,
+    "config_load: ConfigError: config.yaml: search.fitness must be 'home_w1_v1', 'home_w1_12k7_v1', 'speaker_v1' (or empty/absent), got 'home_handoff_12k7_r1'": 14,
+    "config_load: ConfigError: config.yaml: search.fitness must be 'home_w1_v1', 'home_w1_12k7_v1', 'speaker_v1' (or empty/absent), got 'home_nest_hf_12699_w10_v60_v1'": 11,
+    "config_load: ConfigError: config.yaml: search.fitness must be 'home_w1_v1', 'home_w1_12k7_v1', 'speaker_v1' (or empty/absent), got 'home_nest_pair_12699_w10_v50_v1'": 10,
+    "record_error:GeneratorError:V5g saved recipe implementation/schema mismatch": 30,
+    "record_error:GeneratorError:v2p mid-body recipe digest mismatch": 2
+  },
+  "rows_requested": 2932,
+  "schema": "qd-descriptors-v2",
+  "seconds": 38.65,
+  "status": {
+    "error": 67,
+    "ok": 2858,
+    "refused": 7
+  },
+  "unique_run_design": 2932,
+  "workers": 4
+}

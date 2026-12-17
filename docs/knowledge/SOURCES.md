@@ -11,6 +11,7 @@ Preserve source access limits and read correction headers before relying on clai
 | ATH / OSSE / morph sources | [ATH dossier](../research/typologies/ATH_CORE_TWINRAY_MORPH_2026-10-25.md) |
 | Non-CD objective applicability | [Corrected source review](../research/typologies/SCORING_NON_CD_SOURCES_2026-11-15.md) |
 | Detailed source links across topics | [Imported compilation](imported/HornFab_Research_Knowledge_Base_2026-11-16.md) |
+| Signed body relief / diagonal radiation (provisional) | [Source-use audit and access limits](../evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md) |
 | Original plan bibliography | [Research basis](../plan/12_RESEARCH_BASIS.md) |
 
 Direct starter anchors (not reverified in this integration):

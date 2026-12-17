@@ -1,0 +1,45 @@
+# hornlab-search preflight
+
+### hyb_ab
+
+`examples/typologies/home_refill_2026-12-11/hyb_ab.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_angle_d_deg, g_angle_h_deg, g_angle_v_deg, g_apex_radius, g_apex_radius_v, g_apex_shift, g_apex_shift_v, g_height_mm, g_k, g_q, g_width_mm |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | NO - seed matches a prior best (headroom by construction) |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.075; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=64 refused=0; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 1; predicted valid evals 185; [none] |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### hyb_ba
+
+`examples/typologies/home_refill_2026-12-11/hyb_ba.yaml`
+
+| item | value |
+| --- | --- |
+| family | FREEFORM (generator: grid) |
+| searched keys | g_angle_d_deg, g_angle_h_deg, g_angle_v_deg, g_apex_radius, g_apex_radius_v, g_apex_shift, g_apex_shift_v, g_height_mm, g_k, g_q, g_width_mm |
+| seed in box | yes |
+| seed key missing | none |
+| seed headroom | seed hash cd7f1fa3199c differs from prior best |
+| history | unusable (WARN history_unusable) |
+| sigma / hits | config 0.08; recommended n/a; spread n/a; expected hits n/a (min 3) |
+| sampling | geometry-only (generated pre-mesh _generator_error only; no gmsh); N=64; valid=64 refused=0; uniform box sample (an upper bound away from the seed; CMA concentrates near it) |
+| refusals | valid fraction 1; predicted valid evals 165; [none] |
+| graded penalty | resample_strict; sampled refusals 0; invalid_envelope 0 |
+
+### WARN / HARD
+
+- WARN `no_headroom` (examples/typologies/home_refill_2026-12-11/hyb_ab.yaml): seed design hash 04d3561b8b20 EQUALS the prior best from runs\20261210T081511Z-screen-cb8e6f; the run starts at the old optimum and can only match it (2026-11-14 evidence)
+- WARN `history_unusable` (examples/typologies/home_refill_2026-12-11/hyb_ab.yaml): generator history is unusable: fewer than 2 usable prior rows (0)
+- WARN `history_unusable` (examples/typologies/home_refill_2026-12-11/hyb_ab.yaml): warm-start history is unusable: runs\20261210T081511Z-screen-cb8e6f: warm_start refuses knob-name mismatch (run ['g_angle_d_deg', 'g_angle_h_deg', 'g_angle_v_deg', 'g_apex_shift', 'g_apex_shift_v', 'g_height_mm', 'g_k', 'g_q', 'g_width_mm'] vs this config ['g_angle_d_deg', 'g_angle_h_deg', 'g_angle_v_deg', 'g_apex_radius', 'g_apex_radius_v', 'g_apex_shift', 'g_apex_shift_v', 'g_height_mm', 'g_k', 'g_q', 'g_width_mm'] — the SAME searched knobs are required)
+- WARN `history_unusable` (examples/typologies/home_refill_2026-12-11/hyb_ba.yaml): generator history is unusable: fewer than 2 usable prior rows (0)
+- WARN `history_unusable` (examples/typologies/home_refill_2026-12-11/hyb_ba.yaml): warm-start history is unusable: runs\20261210T081511Z-screen-cb8e6f: warm_start refuses knob-name mismatch (run ['g_angle_d_deg', 'g_angle_h_deg', 'g_angle_v_deg', 'g_apex_shift', 'g_apex_shift_v', 'g_height_mm', 'g_k', 'g_q', 'g_width_mm'] vs this config ['g_angle_d_deg', 'g_angle_h_deg', 'g_angle_v_deg', 'g_apex_radius', 'g_apex_radius_v', 'g_apex_shift', 'g_apex_shift_v', 'g_height_mm', 'g_k', 'g_q', 'g_width_mm'] — the SAME searched knobs are required)
+
+Result: ok with 5 warning(s) (use --strict to refuse).

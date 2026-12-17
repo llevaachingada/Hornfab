@@ -1,0 +1,3 @@
+N lower edge y 153.1 (81.9 below top) | box gap 12.5 | frame/cone ahead of baffle [41.2, 42.4] | rearmost point over the baffle 24.1 | sha af4268c2422bb214
+E1_D80 lower edge y 154.6 (80.4 below top) | box gap 12.5 | frame/cone ahead of baffle [40.7, 56.6] | rearmost point over the baffle 24.0 | sha 807fcd64dc707f3e
+F_dav-5 lower edge y 165.7 (69.3 below top) | box gap 15.9 | frame/cone ahead of baffle [42.4, 42.5] | rearmost point over the baffle 30.0 | sha 19070aaff1e5cec9

@@ -1,0 +1,8 @@
+Displacement-limited SPL, 1 m half space, rms, at Xmax (one-way peak), before box/port help; LR4 80 Hz main high-pass is -6 dB at 80 Hz
+B&C 8MBX51           Vd  132 cm3 | 80 Hz 107.1 | 100 Hz 110.9 | 150 Hz 118.0
+FaitalPRO 8PR155     Vd   77 cm3 | 80 Hz 102.4 | 100 Hz 106.3 | 150 Hz 113.3
+FaitalPRO 10PR320    Vd  256 cm3 | 80 Hz 112.8 | 100 Hz 116.7 | 150 Hz 123.7
+18 Sound 10NW650     Vd  242 cm3 | 80 Hz 112.3 | 100 Hz 116.2 | 150 Hz 123.2
+B&C 10NW76           Vd  218 cm3 | 80 Hz 111.4 | 100 Hz 115.3 | 150 Hz 122.3
+FaitalPRO 12PR300    Vd  262 cm3 | 80 Hz 113.0 | 100 Hz 116.9 | 150 Hz 123.9
+B&C 12NDL88          Vd  418 cm3 | 80 Hz 117.1 | 100 Hz 120.9 | 150 Hz 128.0

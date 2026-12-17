@@ -1,0 +1,91 @@
+# section_v3 470x270_diag, 2026-12-12 seed screen.
+# Diagonal throat expansion A=4 mm on the 470x270 target: the C1 window peaks at
+# 40% of the 20 mm blend (z ~= 8.9 mm) and is zero at the source, blend end and
+# H/V axes. Depth seed 235 mm (bounds 225-245) gives width/depth 2.00 (was 2.37 at depth 198).
+# Analytic diagonal at z=15 is 27.34 mm with the 4 mm overlay (26.68 mm at diagonal 0); the dense
+# diagonal curvature stays below ~0.4/mm; the minimum wall radius is strictly
+# monotone and the transverse-area ripple stays below the 2e-4 numerical guard.
+# Brief: 80 H x 60 V home two-way, 900 Hz crossover, owner 500 mm hard width.
+# Budget 1 screen of the seed; the live depth / h_depth_scale / crown box is the
+# existing v7 section box, not the mechanism under test. No acoustic claim.
+name: section_v3_470x270_diag
+family: FREEFORM
+brief_file: ../../briefs/home_goal_2026-12-08/home_two_way_80x60_xo900_w500_steady_2026-12-12.yaml
+generator:
+  name: grid
+  rows:
+    type: rolled_family_section_v3
+    mode: smooth
+  seed_policy: explicit
+  span: quarter
+  n_phi: 65
+  n_s: 128
+  wall_thickness_mm: 3.0
+seed_params:
+  g_width_mm: 470.0
+  g_height_mm: 270.0
+  g_depth_mm: 235.0
+  g_h_depth_scale: 1.0
+  g_crown_mm: 20.0
+  g_junction_power: 32.0
+  g_throat_blend_mm: 20.0
+  g_diagonal_expansion_mm: 4.0
+bounds:
+  g_width_mm:
+    lo: 470.0
+    hi: 470.0
+    search: false
+  g_height_mm:
+    lo: 270.0
+    hi: 270.0
+    search: false
+  g_junction_power:
+    lo: 32.0
+    hi: 32.0
+    search: false
+  g_throat_blend_mm:
+    lo: 20.0
+    hi: 20.0
+    search: false
+  g_diagonal_expansion_mm:
+    lo: 4.0
+    hi: 4.0
+    search: false
+  g_depth_mm:
+    lo: 225.0
+    hi: 245.0
+  g_h_depth_scale:
+    lo: 0.99
+    hi: 1.01
+  g_crown_mm:
+    lo: 18.0
+    hi: 22.0
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 10000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.15
+  seed: 1234
+  budget: 1
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: flat
+description: '470x270_diag: section v3 seed screen on the 80 H x 60 V / 900 Hz home brief;
+  junction 32.0, diagonal 4.0 mm, crown 20.0 mm; landscape, outer width <= 500 mm;
+  budget 1 screen, no acoustic claim'

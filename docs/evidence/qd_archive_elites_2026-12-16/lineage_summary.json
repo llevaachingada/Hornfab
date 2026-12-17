@@ -1,0 +1,85 @@
+{
+  "pool_qualified_geometry_ok": 2207,
+  "representatives": 2200,
+  "primary_pool_items": 2207,
+  "primary_representatives": 2200,
+  "selected": 27,
+  "pool_lineages": [
+    [
+      "FAV-010",
+      1833
+    ],
+    [
+      "fav008-roll-v2",
+      229
+    ],
+    [
+      "LABELED HYPOTHESIS-SHAPE EXPERIMENT (owner-direc",
+      68
+    ],
+    [
+      "unknown",
+      50
+    ],
+    [
+      "sculpted-rosse-pilot-v1",
+      18
+    ],
+    [
+      "9c5bef58145a",
+      1
+    ],
+    [
+      "derived_9c5bef58145a_roll_24_155",
+      1
+    ]
+  ],
+  "selected_lineages": [
+    [
+      "FAV-010",
+      24
+    ],
+    [
+      "LABELED HYPOTHESIS-SHAPE EXPERIMENT (owner-direc",
+      1
+    ],
+    [
+      "fav008-roll-v4",
+      1
+    ],
+    [
+      "fav008-roll-v2",
+      1
+    ]
+  ],
+  "primary_non_fav010_representatives": 367,
+  "primary_non_fav010_representatives_within_5deg": 209,
+  "primary_non_fav010_best_worst_rms_deg": 2.3090020136764102,
+  "primary_non_fav010_lineages": [
+    [
+      "fav008-roll-v2",
+      229
+    ],
+    [
+      "LABELED HYPOTHESIS-SHAPE EXPERIMENT (owner-direc",
+      68
+    ],
+    [
+      "unknown",
+      50
+    ],
+    [
+      "sculpted-rosse-pilot-v1",
+      18
+    ],
+    [
+      "9c5bef58145a",
+      1
+    ],
+    [
+      "derived_9c5bef58145a_roll_24_155",
+      1
+    ]
+  ],
+  "note": "Lineage derived from mesh_meta.grid.meta.parent_id / construction_label; missing labels stay unknown. Counts are deduplicated representatives after exact design/record collapses; mirrors are not counted as independent designs."
+}

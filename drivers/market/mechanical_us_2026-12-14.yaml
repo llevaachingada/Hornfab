@@ -1,0 +1,86 @@
+schema: hornfab_component_mechanical_v1
+retrieved_utc: "2026-12-14"
+# Companion published body mechanics that hornfab_driver_catalog_v1 cannot carry. Values are the
+# manufacturer's own published figures from the page named in source_url. terminal_clearance_mm is
+# null wherever the manufacturer publishes no terminal/lead clearance; null means unknown and is
+# never filled from the body diameter or from a lower terminal height on another model.
+records:
+  - component_id: DE10-8
+    component_kind: compression_driver
+    body_od_mm: 90.0
+    body_depth_mm: 53.0
+    weight_kg: 0.8
+    terminal_clearance_mm: null
+    source_url: https://www.bcspeakers.com/en/products/hf-driver/1/8/DE10
+    observed_utc: "2026-12-14"
+    notes: "Overall diameter 90 mm (3.5 in), depth 53 mm, net weight 0.8 kg."
+
+  - component_id: DE160-8
+    component_kind: compression_driver
+    body_od_mm: 102.0
+    body_depth_mm: 61.0
+    weight_kg: 1.7
+    terminal_clearance_mm: null
+    source_url: https://www.bcspeakers.com/en/products/hf-driver/1/8/DE160
+    observed_utc: "2026-12-14"
+    notes: "Overall diameter 102 mm (4 in), depth 61 mm, net weight 1.7 kg."
+
+  - component_id: DE250-8
+    component_kind: compression_driver
+    body_od_mm: 120.0
+    body_depth_mm: 62.0
+    weight_kg: 2.15
+    terminal_clearance_mm: null
+    source_url: https://www.bcspeakers.com/en/products/hf-driver/1/8/DE250
+    observed_utc: "2026-12-14"
+    notes: "Existing production anchor; body figures read from the same page on 2026-12-14 (overall diameter 120 mm, depth 62 mm, 2.15 kg)."
+
+  - component_id: D2200Ph-8
+    component_kind: compression_driver
+    body_od_mm: 133.0
+    body_depth_mm: 65.5
+    weight_kg: 2.9
+    terminal_clearance_mm: null
+    source_url: https://prvaudio.com/products/d2200ph/
+    observed_utc: "2026-12-14"
+    notes: "Overall diameter 5.24 in (133 mm), overall depth 2.58 in (65.5 mm), 6.39 lb (2.9 kg)."
+
+  - component_id: D290Py-B-8
+    component_kind: compression_driver
+    body_od_mm: 120.0
+    body_depth_mm: 64.0
+    weight_kg: 2.05
+    terminal_clearance_mm: null
+    source_url: https://prvaudio.com/products/d290py-b/
+    observed_utc: "2026-12-14"
+    notes: "Overall diameter 4.72 in (120 mm), overall depth 2.52 in (64 mm), 4.52 lb (2.05 kg)."
+
+  - component_id: CDX1-1010-8
+    component_kind: compression_driver
+    body_od_mm: 90.0
+    body_depth_mm: 52.8
+    weight_kg: 0.8
+    terminal_clearance_mm: null
+    source_url: https://celestion.com/product/cdx1-1010/
+    observed_utc: "2026-12-14"
+    notes: "Width 90 mm, depth 52.8 mm, 0.8 kg. Screw fitting, 35 mm thread diameter."
+
+  - component_id: CDX1-1425-8
+    component_kind: compression_driver
+    body_od_mm: 90.0
+    body_depth_mm: 58.0
+    weight_kg: 0.39
+    terminal_clearance_mm: null
+    source_url: https://celestion.com/product/cdx1-1425/
+    observed_utc: "2026-12-14"
+    notes: "Width 90 mm, depth 58 mm, 0.39 kg."
+
+  - component_id: HF108-8
+    component_kind: compression_driver
+    body_od_mm: 87.0
+    body_depth_mm: 41.0
+    weight_kg: 0.8
+    terminal_clearance_mm: null
+    source_url: https://faitalpro.com/en/products/HF_Drivers/product_details/index.php?id=502010170
+    observed_utc: "2026-12-14"
+    notes: "Existing production anchor; overall diameter 87 mm, depth 41 mm, 800 g."

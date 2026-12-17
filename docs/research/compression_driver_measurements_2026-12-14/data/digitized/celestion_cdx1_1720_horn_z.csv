@@ -1,0 +1,26 @@
+dataset,model,quantity,unit,frequency_hz,value,uncertainty,evidence_class,fixture
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,201.622,7.698,0.631,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,243.86,7.903,0.637,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,294.947,8.416,0.652,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,356.735,9.135,0.674,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,431.468,10.349,0.71,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,521.856,12.257,0.768,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,631.179,12.419,0.773,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,763.405,10.799,0.724,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,923.331,10.777,0.723,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,1116.76,11.906,0.757,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,1350.71,11.188,0.736,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,1633.671,10.264,0.708,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,1975.909,9.34,0.68,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,2389.842,9.34,0.68,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,2890.49,8.93,0.668,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,3496.02,8.724,0.662,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,4228.401,8.724,0.662,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,5114.21,8.724,0.662,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,6185.586,8.724,0.662,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,7481.406,8.724,0.662,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,9048.687,8.724,0.662,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,10944.298,8.724,0.662,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,13237.02,8.724,0.662,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,16010.046,8.93,0.668,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm
+celestion_cdx1_1720_horn_z,CDX1-1720,impedance_ohm_magnitude,ohm,19363.993,8.93,0.668,digitized_plot,Celestion published horn (model not printed) chart; right axis 0-70 ohm

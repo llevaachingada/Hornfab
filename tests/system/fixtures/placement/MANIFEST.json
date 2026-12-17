@@ -1,0 +1,128 @@
+{
+  "files": {
+    "bl_horn_assembly/adapter_spec.json": {
+      "fixture_bytes": 1611,
+      "source_path_at_vendoring": "byte copy from the recorded case",
+      "source_sha256": "85c287db3935902c7e037f87078a5d620fe6ecf89885fdbe4e4baa60271ec676"
+    },
+    "bl_horn_assembly/exterior.msh": {
+      "bbox_max_m": [
+        0.16,
+        0.25,
+        0.0
+      ],
+      "bbox_min_m": [
+        -0.16,
+        -0.25,
+        -0.36
+      ],
+      "fixture_bytes": 123813,
+      "points": 1007,
+      "source_bytes": 123813,
+      "source_path_at_vendoring": "system_runs/system/bl_horn_assembly/20261118T224519Z-assembly-11000-4a85a0f8/bl_output/vented_enclosure_6606b08311f34cb389e0c02b0250a274/exterior.msh",
+      "source_sha256": "e5b3955d3dae2491ff746391d2ab2790ea263ceef05e746e4f3c3545b0229887",
+      "triangles": 2010
+    },
+    "bl_ref_case/adapter_spec.json": {
+      "fixture_bytes": 1655,
+      "source_path_at_vendoring": "byte copy from the recorded case",
+      "source_sha256": "4af5df55eb4e95d8f8ee896b808f5a6e47df8eed55ad52b6d607af9841e1c720"
+    },
+    "bl_ref_case/exterior.msh": {
+      "bbox_max_m": [
+        0.16,
+        0.25,
+        0.0
+      ],
+      "bbox_min_m": [
+        -0.16,
+        -0.25,
+        -0.36
+      ],
+      "fixture_bytes": 123811,
+      "points": 1007,
+      "source_bytes": 123811,
+      "source_path_at_vendoring": "system_runs/system/bl_ref_case/20261118T231100Z-assembly-62864-f62bf799/bl_output/vented_enclosure_3f2b7d6ddee443fc9c8e44f14829965a/exterior.msh",
+      "source_sha256": "37b3ff43101c96a2524ed4011969dfcf9cca6bc75d023f95c22991ee0f2a4bc4",
+      "triangles": 2010
+    },
+    "cabinets/12in/exterior.npz": {
+      "bbox_max_m": [
+        0.21,
+        0.31,
+        0.0
+      ],
+      "bbox_min_m": [
+        -0.21,
+        -0.31,
+        -0.42
+      ],
+      "fixture_bytes": 240345,
+      "points": 9306,
+      "source_bytes": 1226180,
+      "source_path_at_vendoring": "system_runs/home_next_2026-12-09_epw8/cabinets/12in/exterior.msh",
+      "source_sha256": "b3b5df2d07fd98432f77a958d3581c05f3e74a5e96b1167b4004342cba82be23",
+      "triangles": 18608
+    },
+    "dedea434/assembly_spec.json": {
+      "fixture_bytes": 6648,
+      "source_path_at_vendoring": "byte copy from the recorded case",
+      "source_sha256": "e0e9638c528813c46d0f85ea28a9fd5c555357a65ee6a6a34217d804ae758b45"
+    },
+    "dedea434/mesh.msh": {
+      "bbox_max_m": [
+        0.1166727878710462,
+        0.1166727878710462,
+        0.1398738872624888
+      ],
+      "bbox_min_m": [
+        -0.1166727878710462,
+        -0.1166727878710462,
+        -0.003000000000000001
+      ],
+      "fixture_bytes": 381105,
+      "points": 2977,
+      "source_bytes": 381105,
+      "source_path_at_vendoring": "system_runs/system/ref_case/horn_full/lecleach_rollback_1in_v6_9e02db06ecc3/mesh.msh",
+      "source_sha256": "9b4057c27ba72779dc07bbf4a50f910ea9223fb982f0071cb0fb3139cf49815d",
+      "triangles": 5950
+    },
+    "home/HOME-A_d22f9a6d46cd.npz": {
+      "bbox_max_m": [
+        0.2274674559807989,
+        0.1568613147673466,
+        0.2696103266635673
+      ],
+      "bbox_min_m": [
+        -0.2274674559807989,
+        -0.1568613147673466,
+        -0.003
+      ],
+      "fixture_bytes": 220524,
+      "points": 6500,
+      "source_bytes": 845436,
+      "source_path_at_vendoring": "system_runs/home_next_2026-12-09_epw8/horns/HOME-A_d22f9a6d46cd/mesh.msh",
+      "source_sha256": "bcdc8ac767325ae54cadeef3f9d0c3b6a4532428c6be1c519491eeef61e18dff",
+      "triangles": 12996
+    },
+    "home/HOME-B_292200a5570a.npz": {
+      "bbox_max_m": [
+        0.2146437195042,
+        0.17027483782965003,
+        0.2702735142982683
+      ],
+      "bbox_min_m": [
+        -0.2146437195042,
+        -0.17027483782965003,
+        -0.0030000000000000022
+      ],
+      "fixture_bytes": 218358,
+      "points": 6442,
+      "source_bytes": 837755,
+      "source_path_at_vendoring": "system_runs/home_next_2026-12-09_epw8/horns/HOME-B_292200a5570a/mesh.msh",
+      "source_sha256": "5158816e4fcc71d1c2e134b02c65e79fa46d996d97c28c4e279a3bab0b6af3ee",
+      "triangles": 12880
+    }
+  },
+  "kind": "placement_fixture_manifest_v1"
+}

@@ -1,5 +1,6 @@
 # Throat sculpt (directional throat constriction / angular slot)
 
+- **Building or judging a constriction? Start at [throat_constriction.md](throat_constriction.md).** This card covers the older overlay, which does not reproduce the BLD throat.
 - Status: navigation summary. **LABELED HYPOTHESIS** overlay (`throat_sculpt_v1`), 2026-11-25. Reference
   mechanism verified on CAD: ATH ST260-BLD (Batik) is an R-OSSE with a signed angular throat angle
   `a0 = 8 - 35 sin^4 p`; its wall enters the source disk to 0.38 r0 at z 25 mm on one axis while the

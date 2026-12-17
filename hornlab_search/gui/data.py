@@ -209,7 +209,23 @@ def _is_run_dir(p: Path) -> bool:
             or (p / "run.json").is_file())
 
 
+_RUN_DIRS_CACHE: dict[str, tuple[float, list[Path]]] = {}
+_RUN_DIRS_TTL_S = 15.0
+
+
 def _run_dirs(runs: Path) -> list[Path]:
+    """Directory walk, cached briefly: the walk itself is cheap, but on a ~2k-run tree every
+    stat/resolve per call added seconds to each home/status/leaders refresh."""
+    key = str(runs)
+    hit = _RUN_DIRS_CACHE.get(key)
+    if hit is not None and (time.monotonic() - hit[0]) < _RUN_DIRS_TTL_S:
+        return list(hit[1])
+    out = _run_dirs_uncached(runs)
+    _RUN_DIRS_CACHE[key] = (time.monotonic(), out)
+    return list(out)
+
+
+def _run_dirs_uncached(runs: Path) -> list[Path]:
     """Every run under ``runs``, at any depth (owner rule: anything that runs and saves in the
     folder must show up).
 
@@ -318,7 +334,9 @@ def run_summary(run_dir: Path, run_id: str | None = None) -> dict:
     stamp = ((nd, rj, verify_stamp, score_stamp)
              if (nd is not None or rj is not None or verify_stamp is not None
                  or score_stamp is not None) else None)
-    key = str(run_dir.resolve())
+    # Absolute keys straight from the walk (no per-run resolve(): ~2k resolve() calls per
+    # list_runs dominated the warm-cache path on Windows).
+    key = str(run_dir) if run_dir.is_absolute() else str(run_dir.resolve())
     sum_id = run_id or run_dir.name
     hit = _RUN_SUMMARY_CACHE.get(key)
     if stamp is not None and hit is not None and hit[0] == stamp:
@@ -335,6 +353,79 @@ def run_summary(run_dir: Path, run_id: str | None = None) -> dict:
 
 #: ``resolved run dir -> ((ndjson mtime_ns, size), run_summary dict)``.
 _RUN_SUMMARY_CACHE: dict[str, tuple] = {}
+
+# Disk-backed summary cache: cold-parsing every run's search.ndjson (hundreds of MB across the
+# archive) took minutes per GUI restart and starved every request behind the GIL. Summaries are
+# stamp-validated exactly as in memory; the gz file under runs/.gui_cache/ (already pruned from
+# the run walk) makes a restart's first list_runs cost the same as a warm one.
+_SUMMARY_DISK_LOCK = threading.Lock()
+_SUMMARY_DISK_LOADED: set[str] = set()
+_SUMMARY_DISK_SAVED_SIZE = -1
+
+
+def _disk_cache_path(runs: Path) -> Path:
+    return Path(runs) / ".gui_cache" / "run_summaries.json.gz"
+
+
+def _stamp_from_json(raw):
+    if not isinstance(raw, (list, tuple)) or len(raw) != 4:
+        return None
+    out = []
+    for part in raw:
+        out.append(tuple(part) if isinstance(part, (list, tuple)) and len(part) == 2 else None)
+    return tuple(out)
+
+
+def _ensure_disk_summary_cache(runs) -> None:
+    root_key = str(Path(runs).resolve())
+    if root_key in _SUMMARY_DISK_LOADED:
+        return
+    _SUMMARY_DISK_LOADED.add(root_key)
+    path = _disk_cache_path(runs)
+    try:
+        import gzip
+
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            payload = json.load(fh)
+        entries = payload.get("entries") if isinstance(payload, dict) else None
+        if isinstance(entries, dict):
+            with _SUMMARY_DISK_LOCK:
+                for key, pair in entries.items():
+                    if key in _RUN_SUMMARY_CACHE or not (isinstance(pair, (list, tuple)) and len(pair) == 2):
+                        continue
+                    stamp = _stamp_from_json(pair[0])
+                    if stamp is not None and isinstance(pair[1], dict):
+                        _RUN_SUMMARY_CACHE[key] = (stamp, pair[1])
+    except (OSError, ValueError, EOFError):
+        pass  # a missing/corrupt cache is just a cold start, never an error path
+
+
+def _save_disk_summary_cache(runs) -> None:
+    global _SUMMARY_DISK_SAVED_SIZE
+    with _SUMMARY_DISK_LOCK:
+        size = len(_RUN_SUMMARY_CACHE)
+        if size == _SUMMARY_DISK_SAVED_SIZE or size < 50:
+            return
+        root_prefix = str(Path(runs).resolve()) + os.sep
+        entries = {k: [[list(p) if p else None for p in stamp], summary]
+                   for k, (stamp, summary) in list(_RUN_SUMMARY_CACHE.items())
+                   if k.startswith(root_prefix)}
+        if len(entries) < 50:
+            return
+        if len(entries) > 6000:  # keep the newest summaries; stamps revalidate the rest
+            entries = dict(list(entries.items())[-6000:])
+        path = _disk_cache_path(runs)
+        try:
+            import gzip
+
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.parent / (".run_summaries.tmp-%d.gz" % os.getpid())
+            with gzip.open(tmp, "wt", encoding="utf-8") as fh:
+                json.dump({"version": 1, "entries": entries}, fh)
+            os.replace(tmp, path)
+            _SUMMARY_DISK_SAVED_SIZE = size
+        except (OSError, TypeError, ValueError):
+            pass
 
 
 def _run_summary(run_dir: Path, run_id: str | None = None) -> dict:
@@ -401,6 +492,10 @@ def _run_summary(run_dir: Path, run_id: str | None = None) -> dict:
         # config's search.algorithm (cma, cma_me, ...).
         "algorithm": _run_algorithm(rj_sum, cfg),
         "source_study": rj_sum.get("source_study"),
+        "package_id": rj_sum.get("package_id"),
+        "study_id": rj_sum.get("study_id"),
+        "fitness": ((cfg.get("search") or {}).get("fitness")
+                    if isinstance(cfg.get("search"), dict) else None),
     })
     # A reference run's production score.json is authoritative for DISPLAY (owner direction
     # 2026-12-01 section 3): the stored solve-time metric row under-reported the DI/CD terms. The
@@ -441,8 +536,10 @@ def _run_algorithm(rj: dict, cfg: dict) -> str:
 
 def list_runs(runs: Path, limit: int | None = None) -> list[dict]:
     """Every run under ``runs`` at any depth (no cap: anything a search wrote must show up)."""
+    _ensure_disk_summary_cache(runs)
     dirs = _run_dirs(runs)
     out = [run_summary(d, _run_id(runs, d)) for d in (dirs if limit is None else dirs[:limit])]
+    _save_disk_summary_cache(runs)
     # Additive (GUI plan WP4): mark parents that have a linked verify run, so the Runs list can
     # badge "verified designs" without the client cross-referencing. Copies: run_summary is cached.
     parents = {s.get("verify_of_run_id") for s in out if s.get("verify_of_run_id")}
@@ -2414,7 +2511,18 @@ def _cpu_current(runs: Path, cpu_lock: dict | None, cpu_job: dict | None,
     return None
 
 
+_STATUS_CACHE: dict = {}
+_STATUS_TTL_S = 5.0
+
+
 def status(root: Path, runs: Path) -> dict:
+    # Polled every 10 s by the nav pill and the Status page, but each uncached call spawns
+    # process/VRAM probes and re-reads queue logs (~seconds). 5 s memoization collapses
+    # concurrent tabs/polls into one computation without hiding lock changes for long.
+    _skey = (str(root), str(runs))
+    _hit = _STATUS_CACHE.get(_skey)
+    if _hit is not None and (time.monotonic() - _hit[0]) < _STATUS_TTL_S:
+        return _hit[1]
     import shutil
     from hornlab_search.search import hygiene
     from hornlab_search.search.gpulock import _lock_path, lane_lock_path
@@ -2472,7 +2580,7 @@ def status(root: Path, runs: Path) -> dict:
 
     gpu_hosts = _lane_hosts(runs, "gpu")
     cpu_hosts = _lane_hosts(runs, "cpu")
-    return clean({
+    out = clean({
         "gpu_lock": lock, "vram_mib": vram, "julia_procs": len(procs), "disk": disk,
         "hosts": {"gpu": gpu_hosts["live"], "cpu": cpu_hosts["live"],
                   "stale": gpu_hosts["stale"] + cpu_hosts["stale"]},
@@ -2483,6 +2591,8 @@ def status(root: Path, runs: Path) -> dict:
         "queue_log": queues[0] if queues else None,
         "current": run_progress(cur) if (lock and lock.get("alive") and (cur := current_run(runs))) else None,
     })
+    _STATUS_CACHE[_skey] = (time.monotonic(), out)
+    return out
 
 
 # ---------------------------------------------------------------------------- configs and catalog
@@ -3146,7 +3256,31 @@ def _leader_run_facts(summary: dict | None) -> dict:
             "last_activity": summary.get("last")}
 
 
+_LEADERS_CACHE: dict = {}
+_LEADERS_TTL_S = 30.0
+
+
 def leaders(runs: Path, snap: _Snapshot | None = None) -> list[dict]:
+    # Campaign detail reads made this a multi-second call; the leaderboard changes only when a
+    # campaign lands, so a 30 s memo keyed by runs+generation+ a campaigns fingerprint (dir
+    # count + newest campaign.json stamp) is ample (see _STATUS_CACHE).
+    try:
+        _camp_dirs = [p for p in Path(runs).iterdir() if p.is_dir() and CAMPAIGN_ID.match(p.name)]
+        _camp_fp = (len(_camp_dirs),
+                    max(((p / "campaign.json").stat().st_mtime_ns
+                         for p in _camp_dirs if (p / "campaign.json").exists()), default=0))
+    except OSError:
+        _camp_fp = None
+    _lkey = (str(runs), str(getattr(snap, "generation", "") or ""), _camp_fp)
+    _hit = _LEADERS_CACHE.get(_lkey)
+    if _hit is not None and (time.monotonic() - _hit[0]) < _LEADERS_TTL_S:
+        return _hit[1]
+    out = _leaders_uncached(runs, snap)
+    _LEADERS_CACHE[_lkey] = (time.monotonic(), out)
+    return out
+
+
+def _leaders_uncached(runs: Path, snap: _Snapshot | None = None) -> list[dict]:
     """Per brief, the leading family of the latest campaign of the strongest tier (compare beats
     screen; dry-run has no scores). 'clearly_ahead' applies the ranking rule: the leader's median beats
     the runner-up's by more than both spreads (screen tier has one repeat: never 'clearly').

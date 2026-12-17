@@ -380,3 +380,166 @@ favorites:
     g_tmax: 0.92998
     g_width_mm: 370.562972
   status: active
+- id: FAV-012
+  added: '2026-12-12'
+  added_by: owner (GUI star)
+  title: rect_v2_470x270_return240 (2a01ac015629)
+  owner_note: Looks cool needs more work for sure
+  design_hash: 2a01ac015629
+  family: FREEFORM
+  generator: grid / rows.type rolled_family_rect_v2
+  config: examples/typologies/rolled_family_2026-12-12/rect_v2_470x270_return240.yaml
+  brief: examples/briefs/home_goal_2026-12-08/home_two_way_80x60_xo900_w500_steady_2026-12-12.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261212T172559Z-screen-bc681d
+      eval_no: 0
+      J: 96.44380045950963
+  gui: http://127.0.0.1:8765/#/run/20261212T172559Z-screen-bc681d
+  knobs:
+    g_axial_h_mm: 0.0
+    g_axial_v_mm: 0.0
+    g_decay: 0.7
+    g_depth_h_ratio: 0.68
+    g_depth_mm: 240.0
+    g_depth_v_ratio: 1.0
+    g_height_mm: 270.0
+    g_inward_h_mm: 0.0
+    g_inward_v_mm: 0.0
+    g_pucker_h_mm: 0.0
+    g_pucker_start_deg: 170.0
+    g_pucker_v_mm: 0.0
+    g_rect_exponent: 12.0
+    g_rect_turn_deg: 65.0
+    g_relief_end_s: 0.96
+    g_relief_peak_s: 0.8
+    g_relief_start_s: 0.5
+    g_terminal_h_deg: 240.0
+    g_terminal_v_deg: 270.0
+    g_throat_turn_deg: 25.0
+    g_width_mm: 470.0
+  status: active
+- id: FAV-013
+  added: '2026-12-14'
+  added_by: owner (GUI star)
+  title: hyb_ba_fit_best_hf16k (e914a2d42736)
+  owner_note: we gotta work on the high frequency directivity here We gotta work on the high frequency directivity
+    here
+  design_hash: e914a2d42736
+  family: FREEFORM
+  generator: grid / rows.type sculpted_rosse_dir_v2p
+  config: examples\typologies\home_hf16k_2026-12-14\hyb_ba_fit_best_hf16k.yaml
+  brief: examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_hf16k_diag_2026-12-14.yaml
+  objective: v11
+  runs:
+    verify:
+      run_dir: runs/20261214T164111Z-verify-a058b7
+      eval_no: 0
+      J: 0.5855556802804832
+  gui: http://127.0.0.1:8765/#/run/20261214T164111Z-verify-a058b7
+  knobs:
+    g_angle_d_deg: 23.196195
+    g_angle_h_deg: 36.930122
+    g_angle_v_deg: 25.133288
+    g_apex_radius: 0.430418
+    g_apex_radius_v: 0.311901
+    g_apex_shift: 0.785852
+    g_apex_shift_v: 0.795953
+    g_exponent: 4.825794
+    g_height_mm: 311.275407
+    g_k: 3.111887
+    g_q: 2.272981
+    g_tmax: 0.977033
+    g_width_mm: 465.843525
+  status: active
+- id: FAV-014
+  added: '2026-12-16'
+  added_by: owner (GUI star)
+  title: X10_handoff_cma (8ba2b31adf10)
+  owner_note: Can we try making this a little smaller
+  design_hash: 8ba2b31adf10
+  family: FREEFORM
+  generator: grid / rows.type osse_rollback
+  config: C:\Users\hunte\Hrns\hornlab-search\docs\evidence\reference_speaker_2026-12-14\configs\handoff\X10_handoff_cma.yaml
+  brief: C:/Users/hunte/Hrns/hornlab-search/docs/evidence/reference_speaker_2026-12-14/configs/handoff/brief_handoff_r12p7_a2.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261216T072953Z-screen-b49d9c
+      eval_no: 28
+      J: 2.1992430183918916
+  gui: http://127.0.0.1:8765/#/run/20261216T072953Z-screen-b49d9c
+  knobs:
+    g_L_mm: 192.30242
+    g_a_h_deg: 42.950147
+    g_a_v_deg: 25.440007
+    g_k: 1.138122
+    g_k_v: 0.684612
+    g_n: 3.208985
+    g_q: 0.996
+    g_r_lip_mm: 22.683489
+    g_s: 0.310618
+    g_sf_ab: 0.709216
+    g_sf_amt: 0.070503
+    g_sf_m: 4.0
+    g_sf_n1: 1.8
+    g_sf_n2: 7.0
+    g_sf_start: 0.25
+    g_wrap_deg: 163.921048
+  status: active
+- id: FAV-015
+  added: '2026-12-16'
+  added_by: owner (GUI star)
+  title: p3_cma21 (878390e64689)
+  owner_note: Has the Hornwoofer kind of cut out let's give this more time on CMA
+  design_hash: 878390e64689
+  family: FREEFORM
+  generator: grid / rows.type p3_saddle_21_v1
+  config: runs/nest21_2026-12-16/p3_cma21.yaml
+  brief: runs/nest21_2026-12-16/p3_brief.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261216T194100Z-screen-fafb6c
+      eval_no: 25
+      J: 4.749510529151927
+  gui: http://127.0.0.1:8765/#/run/20261216T194100Z-screen-fafb6c
+  knobs:
+    g_beak_v_mm: 4.838708
+    g_r_throat: 19.799253
+    g_vt_hold: 0.011584
+    g_vt_mm: 180.022156
+  status: active
+- id: FAV-016
+  added: '2026-12-17'
+  added_by: owner (GUI star)
+  title: load21c_p3_60 (7d50c7035552)
+  owner_note: We need to rerun this window top portion sending out past the side vertical portion Try it in a diff
+    little wire width as well
+  design_hash: 7d50c7035552
+  family: FREEFORM
+  generator: grid / rows.type nest_hf_21c_v1
+  config: runs/nest21_2026-12-16/load21c_p3_60.yaml
+  brief: runs/nest21_2026-12-16/p3_brief.yaml
+  objective: v11
+  runs:
+    screen:
+      run_dir: runs/20261217T040117Z-screen-5c62ed
+      eval_no: 1
+      J: 6.094593496745131
+  gui: http://127.0.0.1:8765/#/run/20261217T040117Z-screen-5c62ed
+  knobs:
+    g_r_a_d: -1.512451
+    g_r_a_h: 35.592649
+    g_r_a_v: 30.742954
+    g_r_flare_h: 0.714984
+    g_r_flare_v: 0.813723
+    g_r_h: 175.861884
+    g_r_k: 2.410414
+    g_r_n: 4.770028
+    g_r_open: 9.703638
+    g_r_q: 1.549878
+    g_r_throat: 2.893357
+    g_r_w: 310.480476
+  status: active

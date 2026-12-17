@@ -1,0 +1,2 @@
+800 Hz guarded pass 31/33 (median drop 5.76) | chosen on half the frequencies, still passes on all: 24 | survives delay +/-0.05 ms: 1 | gain +/-0.5 dB: 18 | both: 1 (median worst 99.00) | slopes {'LR2': 24, 'LR4': 7}
+900 Hz guarded pass 19/33 (median drop 5.86) | chosen on half the frequencies, still passes on all: 16 | survives delay +/-0.05 ms: 0 | gain +/-0.5 dB: 7 | both: 0 (median worst 99.00) | slopes {'LR8': 11, 'LR4': 6, 'LR2': 2}

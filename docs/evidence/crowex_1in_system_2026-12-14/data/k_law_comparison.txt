@@ -1,0 +1,13 @@
+knobs that differ: {'g_k': (1.0, 1.7320508075688772), 'g_k_v': (3.0, None), 'g_throat_hv_ratio': (None, 3.0)}
+briefs brief_r12p7_a2.yaml ../../../../examples/briefs/home_goal_2026-12-08/exit_study/home_hf12k7_exit_r12p7_a2.yaml | same solve: True same mesh: True generator: True
+azimuth    0 deg  X04-e_hv3 radius at z 10/20/40/80/150: [0.0, 0.0, 0.0, 0.0, 0.0] max +0.00 mm at z 0
+azimuth   15 deg  X04-e_hv3 radius at z 10/20/40/80/150: [-0.09, -0.22, -0.4, -0.54, -0.63] max -0.67 mm at z 205
+azimuth   30 deg  X04-e_hv3 radius at z 10/20/40/80/150: [-0.16, -0.48, -1.03, -1.55, -1.98] max -2.18 mm at z 205
+azimuth   45 deg  X04-e_hv3 radius at z 10/20/40/80/150: [-0.12, -0.4, -1.03, -1.85, -2.46] max -2.69 mm at z 205
+azimuth   60 deg  X04-e_hv3 radius at z 10/20/40/80/150: [-0.05, -0.18, -0.54, -1.17, -1.68] max -1.83 mm at z 205
+azimuth   75 deg  X04-e_hv3 radius at z 10/20/40/80/150: [-0.01, -0.04, -0.13, -0.33, -0.52] max -0.58 mm at z 205
+azimuth   90 deg  X04-e_hv3 radius at z 10/20/40/80/150: [0.0, 0.0, 0.0, 0.0, 0.0] max +0.00 mm at z 0
+largest difference mm, azimuth, z: [2.73, 40.0, 205.0, -2.73]
+section area ratio at z 10/20/40/80/150: [0.99, 0.9744, 0.9613, 0.9652, 0.9773]
+X04 proxy Re z {800: 0.126, 900: 0.161, 1000: 0.252, 1100: 0.34, 1200: 0.43, 1600: 0.778} size [509.1, 321.8, 211.2]
+e_hv3 proxy Re z {800: 0.121, 900: 0.157, 1000: 0.243, 1100: 0.325, 1200: 0.41, 1600: 0.74} size [509.1, 321.8, 211.2]

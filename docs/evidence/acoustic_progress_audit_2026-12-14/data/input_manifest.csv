@@ -1,0 +1,32 @@
+path,sha256,size_bytes,role
+docs/handoffs/HORNFAB_14_DAY_ACOUSTIC_PROGRESS_AND_PROTOTYPE_AUDIT_2026-12-14.md,cfa1586322a68d7b378abaf3dc5034c3be1592fef9383b937041dd7b61d56f5d,31926,assignment and output contract
+dataset/index.jsonl,4507462730f4a137420c0147debc37c69420347fa6feef0b252304d203fc26df,15913647,"unique-solve registry; LIVE, hashed at delivery (row count filtered to cutoff at read)"
+dataset_cpu/index.jsonl,85bbe9f688a5ed409833802174b8de33fe6ba004d656cad1217e0a7594a29ccd,503326,CPU solve registry (2026-11-12..11-18 only)
+docs/evidence/campaign_rev6_2026-12-12/build/FINALIST_REVIEW.md,023e699c61e68a67231487b9422b35c5875d75aa2044cf9819250addb454993c,6522,Home/Compact finalist table and gates (prose)
+docs/evidence/campaign_rev6_2026-12-12/selection/SEED_SHORTLIST_B2.md,638d94869b1fe2b1998cefbe436c0388bad705ec6d4c75803e10295c7d59c800,6098,B2 seed shortlist and 700-900 Hz loading definition
+docs/evidence/campaign_rev6_2026-12-12/selection/shortlist.json,15f64a1be569f624e142cffa85978f52f6961c148e78d171e4b31626e4a1bb9d,68284,machine-readable B2 shortlist
+docs/evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-14_0730.md,e79f944aba3e06431fa7aaded384303fa803eae56f498af4f59a4961c7954c1c,5548,8-case installed L_spk table (lines 76-95) and queue state
+docs/evidence/campaign_rev6_2026-12-12/speaker/S2_readout_v2.md,8add0b2422aa0a62dd7439f08e5c30b401aef537344b2878497ebc76551b5b89,14387,stored S2 v2 speaker scores and F-vs-L_spk correlation
+docs/evidence/home_goal_2026-12-08/README.md,55cada9069b6f513f16d8a178e29b13a5735ce48ffd58bcf62a50d6b523b3390,4227,"owner Home goal: one constant angle, XO 800-1100 Hz"
+docs/knowledge/SCORING_REFERENCE.md,96b834121fcc79a660f1d6f5a0aacfe9d02ac38bc6f32b7e3cedc95a8d4505d1,21375,objective versions and identity changes (6552 example)
+hornlab_search/search/home_fitness.py,fb0729c80962036ee54e111f0a911bd0395a1bd1ddf884c6e4cb399268cf6972,5533,"home_w1_v1 definition, LOAD band 900-5600 Hz"
+hornlab_search/metrics/home_measurement.py,ed1cb7f0d296f5d653a130b4b23f49dd2314dab42ca16f1c9a889da4c35a39b8,39721,"HOME_POLICY_V1 measurement (planes, bins, statistics)"
+hornlab_search/system/speaker_score.py,83334fabbc557339b3a659d3f482f1ddf209becb74e0aaf7681c2fa2b2496809,89852,"score_case implementation, SYS-18, splice, normalisation"
+hornlab_search/system/speaker_solve.py,2ff972d55abf2f1507900def395a65cc7750deac16d815cec38f56eb0cb6aee2,48708,"BOXES, driver proxies, unit-acceleration drive"
+tools/analysis/rev6_w1_replay.py,d10345831b037684e957784c2cf0118363630b05022b842cdaa2568e26106860,22159,official W1 replay used for the 455-response scan
+runs/20261211T144842Z-screen-f95f7c/run.json,c439b42103e2c25e51c487a0ade5146590e0810d633a984d0fef2a411bf5568e,20578,winning run config/seed/rows (best field is stale)
+runs/20261211T144842Z-screen-f95f7c/best.json,97e3c5d4b09b9d43b2abbb146c4d253c40d4628859eb5b3f0967ce4ff8dd4a4d,3665,"authoritative winning-run best (e914, F 0.5896)"
+runs/20261211T160728Z-screen-b0a825/best.json,d77f755449af3b0275e16e2ae9648dce8a2aa440457efdf6e8ae59cbc116961d,2740,live run best (F 1.9711) for the seed-probe/waste finding
+runs/20261211T160728Z-screen-b0a825/run.json,559e53fcc005acfd849cdeaa2a4874d0b0a39776b1f37ffd7a3be0362c6107f4,19569,live run state; run.json best lagged best.json at snapshot
+runs/20261211T144842Z-screen-f95f7c/designs/e914a2d42736/design.json,232cb890c0fbb2adfcb2f0f881962a29661eec3d289fb0b9b8eeebbc29d001de,3641,finalist geometry identity/knobs
+runs/20261211T144842Z-screen-f95f7c/designs/e914a2d42736/metrics.json,075d26a0fc2f0d6dba40f7319d1890e564d6126126db135356859f3632daf134,5056,stored DI/loading metrics for the finalist
+runs/20261211T144842Z-screen-f95f7c/designs/e914a2d42736/response.npz,4ed2a44ac81177af94cfbcd54a92769c722f24c4507d61ce9b6cf2ce91130f81,830418,finalist response replayed by this audit
+runs/20261211T144842Z-screen-f95f7c/designs/e914a2d42736/status.json,764439761da496304a4165f62d8098d3e57dbb53f4b92d0ed07142652e476f9e,3155,finalist solve timing (screen tier)
+runs/20261116T145634Z-screen-e4c778/verify/designs/570c5fce85a0/response.npz,2f4123a9a6f2108544fa9f45764b87c3580f8db085dc792c6dc9fabafccd76c0,996126,best pre-window design (verify tier)
+runs/20261201T002755Z-screen-4fbb0f/designs/34c1edbce8ec/response.npz,b1bedf8ac08810c8996dd76475dcb328328cae78811b70647c787bd425b38efa,631742,best pre-December RX design
+runs/20261203T023110Z-screen-a1df06/verify/designs/099892745abd/response.npz,5f3ebbc42f830eb004c844d6d7860605d72aea480ed2d2fff5332fec159d4a9e,995994,FAV008 v2 (J 3.9683 verify)
+system_runs/campaign_home_2026-12-11_epw8/cases/e914a2d42736__12in/case.json,52235215e8bcdd318f94e9cb39cbb4675bf619787bdf8627695714b69bac83b0,3392,installed-case identity for the finalist
+system_runs/campaign_home_2026-12-11_epw8/cases/e914a2d42736__12in/fields.npz,7e4bd75ba09706e8eecc721b46d4891afb4bc3ae79279f67d3ebced764aa19db,2283395,installed complex fields; SYS-18 audit recompute
+system_runs/campaign_home_2026-12-11_epw8/cases/a6b3a35c9367__10in/case.json,1cbe09b29679cd2778f3df12f6888246f4f076419943a7c8ad02ebcbbf61bfa9,3401,best EPW8 installed case after audit replay (10-inch)
+docs/evidence/campaign_rev6_2026-12-12/build/GEOMETRY_PACKAGES.md,50fd48844c344316a2028ad97ff11e23ac323cdae4f1b797b10b1fe041921ea2,58051,CAD/export/section plan and Home overhang
+docs/evidence/campaign_rev6_2026-12-12/build/MEASUREMENT_PLAN.md,5eadb845fdf69cac4fce3c9a0c21798ce110083c971dfe8392e2312111af9360,55614,bench measurement plan and compact gate

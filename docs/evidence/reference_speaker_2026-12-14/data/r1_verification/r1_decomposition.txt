@@ -1,0 +1,68 @@
+{
+ "V +-20": {
+  "woofer solved/control dB,deg": [
+   3.01,
+   6.8
+  ],
+  "horn solved/estimate dB,deg": [
+   0.32,
+   2.0
+  ]
+ },
+ "V +-40": {
+  "woofer solved/control dB,deg": [
+   3.11,
+   16.2
+  ],
+  "horn solved/estimate dB,deg": [
+   0.66,
+   3.4
+  ]
+ },
+ "H +-40": {
+  "woofer solved/control dB,deg": [
+   2.3,
+   3.1
+  ],
+  "horn solved/estimate dB,deg": [
+   0.28,
+   0.4
+  ]
+ }
+}
+
+level change dB (W = woofer solved/control, H = horn solved/estimate), vertical angle:
+     f  W-40  W-20  W+0  W+20  W+40  H-40  H-20  H+0  H+20  H+40
+ 317.5   0.7   0.6  0.3   0.2   0.6   1.6   0.7 -0.6  -1.5  -1.8
+ 423.8  -1.7  -0.6  1.7   1.9   1.9   2.3   0.4 -1.6  -1.0  -0.2
+ 475.7  -0.0  -1.3  0.9   2.9   3.0   2.5  -0.5 -1.4  -0.1   0.3
+ 533.9   1.9  -0.6 -1.8   1.0   2.9   1.5  -2.3 -1.0  -0.3  -0.1
+ 599.3   2.9  -0.1 -2.8  -1.0   2.1  -0.4  -2.5 -0.6  -0.2   0.3
+ 672.7   2.0   0.1 -2.3  -2.4   0.9  -1.6  -1.7 -0.3   0.2   0.7
+ 755.1  -2.6  -0.7 -2.0  -3.8  -0.3  -1.6  -0.9 -0.2   0.3   0.2
+ 847.6  -6.3  -3.2 -2.6  -3.9  -1.7  -1.7   0.0  0.3   0.3  -0.5
+ 951.4  -4.2  -3.5 -4.5  -3.2  -2.9  -1.4   0.3  0.4  -0.1  -0.1
+1067.9   1.0  -1.7 -2.4  -5.0  -2.5  -1.1   0.3  0.2  -0.5  -0.5
+1198.6   2.8  -0.0 -0.1  -4.7  -2.5  -1.3   0.1  0.0  -0.2  -0.2
+1345.4   1.0   1.2  0.5  -1.6  -4.4  -1.0   0.3 -0.3  -0.5  -0.1
+1510.2  -0.0   0.5 -1.0   1.4  -2.6  -0.2   0.7 -0.2  -0.0   0.0
+1695.1   1.2  -0.1 -0.6   1.2   0.1   0.8   0.7 -0.2  -0.3  -0.2
+1902.7   2.4  -1.0 -0.7  -0.2   1.5   1.2   0.0 -0.1  -0.2  -0.4
+
+robust worst corner (blank = not robust):
+fc                            800   850   900   1000
+case                                                
+control solved                 NaN   NaN   NaN   NaN
+R1 estimate                   4.38  4.79  5.13   NaN
+R1 solved                     4.82  5.55   NaN   NaN
+est horn + solved woofer      4.98  5.72   NaN   NaN
+solved horn + control woofer  4.06  4.71  4.91  5.98
+
+best nominal drop:
+fc                            800   850   900   1000
+case                                                
+control solved                4.92  5.83   NaN   NaN
+R1 estimate                   3.32  3.59  3.85  4.72
+R1 solved                     3.79  4.41  4.85   NaN
+est horn + solved woofer      3.72  4.53  5.18   NaN
+solved horn + control woofer  3.17  3.45  3.64  4.59

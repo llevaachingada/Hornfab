@@ -1,0 +1,164 @@
+start Wed Dec 16 01:11:53 EST 2026 pid 2761
+GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+AH_X_w10_t0_c0_p60 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+AH_X_w10_t50_c0_p60 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+ATH_twinray_w10_t0_c0_p50 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+ATH_twinray_w10_t100_c0_p50 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+X08_w10_t50_c80_p70 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+X08_w10_t100_c0_p70 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+X09_a40_w10_t50_c0_p70 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+small_a6b3_w10_t50_c0_p90 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+[hornlab-mesher] outer wall clearance wants 5.197 mm on 1 of 97 rings, finer than the 5.359 mm this build requests anywhere; holding at 5.359 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+[hornlab-mesher] outer wall clearance wants 5.197 mm on 1 of 97 rings, finer than the 5.359 mm this build requests anywhere; holding at 5.359 mm. The outer shell may still chord through its own wall there -- reduce the wall thickness or open the throat curvature. The acoustic (inner) surface is unaffected.
+
+
+
+
+
+
+
+
+
+
+JBL_biradial_w10_t50_c0_p100 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+X08_w12_t0_c0_p70 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+X08_w12_t50_c80_p70 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+AH_X_w12_t50_c0_p60 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+
+
+
+
+
+
+
+
+
+
+small_a6b3_w12_t50_c0_p100 FAILED SessionRefusal installed solve failed: GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+INSTALLED_DONE Wed Dec 16 01:30:46 EST 2026
+GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+standalone pull_AH_X_w10_t0_c0_p60 exit 3 from
+standalone pull_AH_X_w10_t50_c0_p60 exit 3 from
+standalone pull_AH_X_w12_t50_c0_p60 exit 3 from
+standalone pull_ATH_twinray_w10_t0_c0_p50 exit 3 from
+standalone pull_ATH_twinray_w10_t100_c0_p50 exit 3 from
+standalone pull_JBL_biradial_w10_t50_c0_p100 exit 3 from
+standalone pull_X08_w10_t100_c0_p70 exit 3 from
+standalone pull_X08_w10_t50_c80_p70 exit 3 from
+standalone pull_X08_w12_t0_c0_p70 exit 3 from
+standalone pull_X08_w12_t50_c80_p70 exit 3 from
+standalone pull_X09_a40_w10_t50_c0_p70 exit 3 from
+standalone pull_small_a6b3_w10_t50_c0_p90 exit 3 from
+standalone pull_small_a6b3_w12_t50_c0_p100 exit 3 from
+GPU busy: hunte running "speaker_solve case" (pid 5376) since 2026-12-16T01:29:05
+PULLDONE Wed Dec 16 01:31:47 EST 2026

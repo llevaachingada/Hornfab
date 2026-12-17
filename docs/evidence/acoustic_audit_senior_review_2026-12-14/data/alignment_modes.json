@@ -1,0 +1,4101 @@
+[
+ {
+  "study_id": "alignment_study_v1",
+  "case": "0523bad3409d__10in",
+  "design_hash": "0523bad3409d",
+  "box": "10in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.20137673885384,
+   "err_deg_exp_plus_iwt": 121.16525914863928
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 74,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6469373721209257,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.4136345650439566,
+    "sys18_contract": -7.653216101571884,
+    "coverage_edge": -9.264050480675026,
+    "reflection": -34.57865047135995
+   },
+   "on_axis_ripple_db": 2.5747659609550384,
+   "l_spk": 3.058246736687824,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.566160787294976,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.574765960955048
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 35.09524594869039,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.574765960955048
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6882748823795709,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.293416749448832,
+    "sys18_contract": -8.918215998770856,
+    "coverage_edge": -12.885136581333176,
+    "reflection": -39.37278147784388
+   },
+   "on_axis_ripple_db": 2.4378165453929594,
+   "l_spk": 3.154552891807441,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 9.389119797106389,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.4378165453929483
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 45.51903193445412,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.4378165453929483
+   }
+  },
+  "constrained": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6882748823795715,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.7418554123631997,
+    "sys18_contract": -7.233744857994968,
+    "coverage_edge": -9.62244375867872,
+    "reflection": -26.972798691553326
+   },
+   "on_axis_ripple_db": 2.8950966941109,
+   "l_spk": 2.9232329840665345,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.491851904362804,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.8950966941109186
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.637349025417578,
+    "worst_direction": "v+40",
+    "on_axis_ripple_db": 2.8950966941109186
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.39693737212092606,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -7.425038644984728,
+    "sys18_contract": -13.031916464617774,
+    "coverage_edge": -20.296315686459337,
+    "reflection": -18.954544923816535
+   },
+   "on_axis_ripple_db": 1.078734571804141,
+   "l_spk": 2.250583019010027,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.457800313710294,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.078734571804148
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.73220571522007,
+    "worst_direction": "v-27.5",
+    "on_axis_ripple_db": 1.078734571804148
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "0523bad3409d__12in",
+  "design_hash": "0523bad3409d",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.618767420885781,
+   "err_deg_exp_plus_iwt": 134.93706390515672
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 57,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.618816459116069,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.841375069750701,
+    "sys18_contract": -7.991946770198821,
+    "coverage_edge": -9.866751196070833,
+    "reflection": -20.56045408324758
+   },
+   "on_axis_ripple_db": 2.1702953102751223,
+   "l_spk": 3.1652077016287232,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 8.323976361922249,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.170295310275108
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.79808981849574,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.170295310275108
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.665424804166801,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.417698133435667,
+    "sys18_contract": -10.64397676053306,
+    "coverage_edge": -15.79458293048557,
+    "reflection": -27.83780391303743
+   },
+   "on_axis_ripple_db": 1.849585415205398,
+   "l_spk": 3.224040930205187,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.343949349669401,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.8495854152053823
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.52735764784739,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.8495854152053823
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6688164591160696,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.383502965704726,
+    "sys18_contract": -5.626030544496513,
+    "coverage_edge": -8.56115624001243,
+    "reflection": -23.535044762646017
+   },
+   "on_axis_ripple_db": 2.827533489848406,
+   "l_spk": 2.86818670403397,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.1276170841092465,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.827533489848406
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.031848790217936,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.827533489848406
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.9188164591160698,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.485942386208281,
+    "sys18_contract": -30.77399396696822,
+    "coverage_edge": -14.418968287903462,
+    "reflection": -15.419380805740673
+   },
+   "on_axis_ripple_db": 3.615907330571891,
+   "l_spk": 2.4061679259200153,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.6159073305718863
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.6159073305718863
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "05fe12484ab9__10in",
+  "design_hash": "05fe12484ab9",
+  "box": "10in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.706971302316234,
+   "err_deg_exp_plus_iwt": 130.46197129926472
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 61,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.48993197394150023,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -2.9859777175387543,
+    "sys18_contract": -5.85922286009886,
+    "coverage_edge": -8.072769351781284,
+    "reflection": -24.48288528226474
+   },
+   "on_axis_ripple_db": 2.8265177601625164,
+   "l_spk": 2.8622970913809067,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.703019696463841,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.826517760162517
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 23.87803107162901,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.826517760162517
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5225025069379992,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.6596890026474105,
+    "sys18_contract": -9.006870463061599,
+    "coverage_edge": -11.733597229699548,
+    "reflection": -19.573512569396904
+   },
+   "on_axis_ripple_db": 2.101327195900565,
+   "l_spk": 3.0633237663037054,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 9.595897107150208,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.1013271959005806
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.86672773907478,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.1013271959005806
+   }
+  },
+  "constrained": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5725025069379998,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.1759901290478596,
+    "sys18_contract": -6.224959289326821,
+    "coverage_edge": -10.626040990130772,
+    "reflection": -21.09995272982687
+   },
+   "on_axis_ripple_db": 2.9620813597937223,
+   "l_spk": 2.7817513491223,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.347152198859291,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.9620813597937143
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.886455396709295,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.9620813597937143
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.18993197394150052,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.111603406863392,
+    "sys18_contract": -19.63457494060873,
+    "coverage_edge": -21.385894847624503,
+    "reflection": -12.865978522386175
+   },
+   "on_axis_ripple_db": 1.3352912034407012,
+   "l_spk": 2.0196211786191913,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 17.66445687938561,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.335291203440704
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.068261304000785,
+    "worst_direction": "v-22.5",
+    "on_axis_ripple_db": 1.335291203440704
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "05fe12484ab9__12in",
+  "design_hash": "05fe12484ab9",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.227199468373708,
+   "err_deg_exp_plus_iwt": 140.85727681304928
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 52,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.46563497908682894,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.5638794950164683,
+    "sys18_contract": -6.798450206857377,
+    "coverage_edge": -10.410362106796285,
+    "reflection": -19.949945333370522
+   },
+   "on_axis_ripple_db": 2.023245111778072,
+   "l_spk": 2.9716005289240095,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.91532160398441,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.023245111778067
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 34.915558837711345,
+    "worst_direction": "v-32.5",
+    "on_axis_ripple_db": 2.023245111778067
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5067058872793267,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.422015553593312,
+    "sys18_contract": -9.791296440895486,
+    "coverage_edge": -14.486789095702903,
+    "reflection": -26.75717725250766
+   },
+   "on_axis_ripple_db": 1.478850432096097,
+   "l_spk": 3.1379537776508837,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.414301149802839,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.4788504320961096
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.14269032551536,
+    "worst_direction": "v-30",
+    "on_axis_ripple_db": 1.4788504320961096
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.4656349790868295,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.857743252024167,
+    "sys18_contract": -5.46859643588526,
+    "coverage_edge": -8.600497925138429,
+    "reflection": -22.345337828361224
+   },
+   "on_axis_ripple_db": 2.6757124660752214,
+   "l_spk": 2.6742259729635975,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.333594021335998,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.675712466075211
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.133097278116004,
+    "worst_direction": "v+37.5",
+    "on_axis_ripple_db": 2.675712466075211
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.7656349790868298,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.62334329647659,
+    "sys18_contract": -27.723470527768672,
+    "coverage_edge": -17.317264391447733,
+    "reflection": -27.145719219383736
+   },
+   "on_axis_ripple_db": 4.205312527759949,
+   "l_spk": 2.2062705012576385,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 4.2053125277599435
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 4.2053125277599435
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "0e53d881a4a2__12in",
+  "design_hash": "0e53d881a4a2",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.953673025360915,
+   "err_deg_exp_plus_iwt": 136.946562264967
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 59,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5422543123374988,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.865262219173477,
+    "sys18_contract": -7.308227781511995,
+    "coverage_edge": -9.330300069270173,
+    "reflection": -20.07038472861296
+   },
+   "on_axis_ripple_db": 1.95875786904252,
+   "l_spk": 2.986389436717296,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.596743783133135,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.9587578690425147
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.02646897650581,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 1.9587578690425147
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5919102872213999,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.397292252580516,
+    "sys18_contract": -10.44849687173425,
+    "coverage_edge": -14.604175402730707,
+    "reflection": -25.318363216520055
+   },
+   "on_axis_ripple_db": 1.5828407179557595,
+   "l_spk": 3.1401642047618603,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.219481421547073,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5828407179557615
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.01599514351556,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.5828407179557615
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6422543123374994,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.2566275353669063,
+    "sys18_contract": -6.926713896407442,
+    "coverage_edge": -11.514944431803432,
+    "reflection": -24.583787295480537
+   },
+   "on_axis_ripple_db": 2.999486984763686,
+   "l_spk": 2.6809018472616337,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.431555655899388,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.999486984763692
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.39385770067699,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 2.999486984763692
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.24225431233749906,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.147630861854681,
+    "sys18_contract": -23.932411085370923,
+    "coverage_edge": -17.528126885838905,
+    "reflection": -12.372250119598622
+   },
+   "on_axis_ripple_db": 1.6647682121452667,
+   "l_spk": 2.2400187141720047,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.650893098116754,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.664768212145276
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.650893098116754,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.664768212145276
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "29c776e4f4f4__12in",
+  "design_hash": "29c776e4f4f4",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.848180233170295,
+   "err_deg_exp_plus_iwt": 135.03900744389335
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 58,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5783828542925673,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.820096624424594,
+    "sys18_contract": -7.477947289534486,
+    "coverage_edge": -9.219258290622273,
+    "reflection": -21.29801232689644
+   },
+   "on_axis_ripple_db": 2.074828786528699,
+   "l_spk": 3.038435824509019,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.732470121646742,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.0748287865286983
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.51002444380084,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.0748287865286983
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6250831930872658,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.353279884844506,
+    "sys18_contract": -10.755861727858342,
+    "coverage_edge": -14.971780819383318,
+    "reflection": -25.119076024299325
+   },
+   "on_axis_ripple_db": 1.6297533845603522,
+   "l_spk": 3.1562017797837623,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.443115339726091,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.6297533845603596
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.224487860972005,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.6297533845603596
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6283828542925679,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.33976166269066,
+    "sys18_contract": -5.384710250593874,
+    "coverage_edge": -8.320347380229036,
+    "reflection": -26.518748652427888
+   },
+   "on_axis_ripple_db": 2.894896107641966,
+   "l_spk": 2.73692580817431,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.859414737116424,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.8948961076419693
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.927576188014584,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.8948961076419693
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.8783828542925681,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.296398724978083,
+    "sys18_contract": -27.81749244983676,
+    "coverage_edge": -15.698818220199618,
+    "reflection": -16.374245101877897
+   },
+   "on_axis_ripple_db": 3.6749335363011175,
+   "l_spk": 2.2631160827119516,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.6749335363011113
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.6749335363011113
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "2ce83d8cfd0d__12in",
+  "design_hash": "2ce83d8cfd0d",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.919288952345578,
+   "err_deg_exp_plus_iwt": 136.62704097515186
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 58,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5528165851737117,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.8891047156422114,
+    "sys18_contract": -7.421219548825714,
+    "coverage_edge": -9.435649177418497,
+    "reflection": -19.882670152713725
+   },
+   "on_axis_ripple_db": 1.988963347176278,
+   "l_spk": 2.992912951655188,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.714692236582465,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.9889633471762806
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.57265976147017,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 1.9889633471762806
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6018726390042015,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.359607618996325,
+    "sys18_contract": -10.594242652743933,
+    "coverage_edge": -14.904362821467705,
+    "reflection": -25.99446602259186
+   },
+   "on_axis_ripple_db": 1.598001138932117,
+   "l_spk": 3.1390188323433805,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.346926917234114,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.598001138932105
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.29570269252041,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.598001138932105
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6028165851737123,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.423032165021763,
+    "sys18_contract": -5.387876102736508,
+    "coverage_edge": -8.461311378587554,
+    "reflection": -32.231825226576206
+   },
+   "on_axis_ripple_db": 2.811108167789807,
+   "l_spk": 2.708346741835263,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.849487577494642,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.8111081677898113
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.76087734132326,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.8111081677898113
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.25281658517371197,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.161753633423976,
+    "sys18_contract": -24.07066864893565,
+    "coverage_edge": -17.38006216320731,
+    "reflection": -12.244474520079665
+   },
+   "on_axis_ripple_db": 1.7338157643297185,
+   "l_spk": 2.2533632232570144,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.74498126658949,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7338157643297336
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.74498126658949,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7338157643297336
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "4086770a3c43__12in",
+  "design_hash": "4086770a3c43",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.06300730025812,
+   "err_deg_exp_plus_iwt": 137.45674730389678
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 59,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5349708440416574,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.8687277233517428,
+    "sys18_contract": -7.154803681761768,
+    "coverage_edge": -9.285229823762203,
+    "reflection": -19.98201275555326
+   },
+   "on_axis_ripple_db": 2.017338009915965,
+   "l_spk": 2.927570264061342,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.403048547625872,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.0173380099159743
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.54292322240761,
+    "worst_direction": "v+37.5",
+    "on_axis_ripple_db": 2.0173380099159743
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5839253491315627,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.389967744607149,
+    "sys18_contract": -10.559676856874646,
+    "coverage_edge": -14.617423327810048,
+    "reflection": -25.773325310677233
+   },
+   "on_axis_ripple_db": 1.6030638833790165,
+   "l_spk": 3.054914490170965,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.31065243262411,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.603063883379022
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.72115618322051,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.603063883379022
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.584970844041658,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.422594629269621,
+    "sys18_contract": -5.24813185422016,
+    "coverage_edge": -8.396520214756531,
+    "reflection": -31.935112644615526
+   },
+   "on_axis_ripple_db": 2.840721576253683,
+   "l_spk": 2.716614729473332,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.78862261801126,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.8407215762536993
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.66079202554964,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.8407215762536993
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.2349708440416577,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.154071281182036,
+    "sys18_contract": -24.016436599401942,
+    "coverage_edge": -17.296647815542904,
+    "reflection": -12.15879372387948
+   },
+   "on_axis_ripple_db": 1.4855132144859784,
+   "l_spk": 2.273500502365167,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.788846158993863,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.4855132144859624
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.788846158993863,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.4855132144859624
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "5f97d52b0b2d__12in",
+  "design_hash": "5f97d52b0b2d",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.939757778283726,
+   "err_deg_exp_plus_iwt": 137.21133519231432
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 62,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5176501435696022,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.783629806554311,
+    "sys18_contract": -6.878182634365478,
+    "coverage_edge": -8.964029114031622,
+    "reflection": -21.235229925759768
+   },
+   "on_axis_ripple_db": 2.0300173319485406,
+   "l_spk": 2.8502557677138047,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.123689136996603,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.030017331948528
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.76768078421705,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.030017331948528
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5661769682952448,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.344920609860105,
+    "sys18_contract": -10.371704321535606,
+    "coverage_edge": -14.022574349683383,
+    "reflection": -24.291690531911293
+   },
+   "on_axis_ripple_db": 1.5839468986911007,
+   "l_spk": 2.982973233088142,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.22419455102127,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5839468986910958
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.824989187026127,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.5839468986910958
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5676501435696027,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.368127586441576,
+    "sys18_contract": -5.061380728943574,
+    "coverage_edge": -8.086044077081617,
+    "reflection": -30.55077895432253
+   },
+   "on_axis_ripple_db": 2.852305132198101,
+   "l_spk": 2.6205458871787277,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.635356115733217,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.8523051321980972
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.23044108520625,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.8523051321980972
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.21765014356960244,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.051463443731267,
+    "sys18_contract": -23.495548801219744,
+    "coverage_edge": -17.520415923764226,
+    "reflection": -11.259350246222247
+   },
+   "on_axis_ripple_db": 1.2804534503890581,
+   "l_spk": 2.2041745985324885,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.325272034599422,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.2804534503890466
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.325272034599422,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.2804534503890466
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "5fe365795748__12in",
+  "design_hash": "5fe365795748",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.993212429021964,
+   "err_deg_exp_plus_iwt": 136.78989710542857
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 62,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5169615648243024,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.86957294299356,
+    "sys18_contract": -6.864110384248359,
+    "coverage_edge": -8.859257267559965,
+    "reflection": -22.992175495930734
+   },
+   "on_axis_ripple_db": 2.037685137216772,
+   "l_spk": 2.882136314525452,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.213792179482098,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.0376851372167692
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.00789065671681,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.0376851372167692
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5662581032629604,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.322788475847423,
+    "sys18_contract": -10.560696036234663,
+    "coverage_edge": -13.647660247928608,
+    "reflection": -22.838814492718758
+   },
+   "on_axis_ripple_db": 1.7417918001773482,
+   "l_spk": 3.0392252968357836,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.559049404252704,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7417918001773671
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.64976601489137,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.7417918001773671
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.566961564824303,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.411921662875753,
+    "sys18_contract": -5.073998366732018,
+    "coverage_edge": -7.942708427141576,
+    "reflection": -29.32406307543385
+   },
+   "on_axis_ripple_db": 2.861914179096045,
+   "l_spk": 2.6069092798071907,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.580572019768155,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.861914179096047
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.907204536096543,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.861914179096047
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.21696156482430273,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.106295388560495,
+    "sys18_contract": -23.694494185000256,
+    "coverage_edge": -17.395252725948392,
+    "reflection": -10.89023185753887
+   },
+   "on_axis_ripple_db": 1.5259995045450685,
+   "l_spk": 2.2213437424767632,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.423718106126756,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5259995045450694
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.423718106126756,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5259995045450694
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "6fb3054c3a3f__12in",
+  "design_hash": "6fb3054c3a3f",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.297797303285957,
+   "err_deg_exp_plus_iwt": 135.57013410938546
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 61,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5230916618874043,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.6478075398013172,
+    "sys18_contract": -6.676769873536491,
+    "coverage_edge": -8.612391244747977,
+    "reflection": -23.077102817228354
+   },
+   "on_axis_ripple_db": 2.1022907095312457,
+   "l_spk": 2.8090470517472292,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.791667937148688,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.102290709531232
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.95733106242153,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.102290709531232
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.567379391165789,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.118665189172771,
+    "sys18_contract": -10.377707829111005,
+    "coverage_edge": -13.612632388254259,
+    "reflection": -23.083608390502075
+   },
+   "on_axis_ripple_db": 1.5848139537851775,
+   "l_spk": 2.9794363791646203,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.30279684097691,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5848139537851722
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.373617093925972,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.5848139537851722
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5730916618874049,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.2414609476645966,
+    "sys18_contract": -4.883602782845032,
+    "coverage_edge": -7.76682064901382,
+    "reflection": -27.299643798730425
+   },
+   "on_axis_ripple_db": 2.9096813507140924,
+   "l_spk": 2.538810164135503,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.540712409342078,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.909681350714095
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.83578366034682,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.909681350714095
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.2230916618874046,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.875845427826123,
+    "sys18_contract": -22.792162402485697,
+    "coverage_edge": -17.61611213227011,
+    "reflection": -11.508974806355983
+   },
+   "on_axis_ripple_db": 1.2199741521808076,
+   "l_spk": 2.131981046316145,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 20.681331257704528,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.2199741521808107
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 20.681331257704528,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.2199741521808107
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "7b8c0a55d1f3__10in",
+  "design_hash": "7b8c0a55d1f3",
+  "box": "10in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.035629201731814,
+   "err_deg_exp_plus_iwt": 124.0493751174861
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 78,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.562692326753588,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.3496002074359192,
+    "sys18_contract": -6.727923474550181,
+    "coverage_edge": -7.616928228444131,
+    "reflection": -27.8090442940567
+   },
+   "on_axis_ripple_db": 2.6126076507284024,
+   "l_spk": 2.839481151076618,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.534135874985054,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.612607650728407
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.643407721582733,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.612607650728407
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6079370503081902,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.6093687763110887,
+    "sys18_contract": -9.38686362387989,
+    "coverage_edge": -12.62160638258521,
+    "reflection": -24.330877164322274
+   },
+   "on_axis_ripple_db": 2.20723055236584,
+   "l_spk": 2.9563872744725983,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.005049255272496,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.207230552365843
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 41.61474357139024,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.207230552365843
+   }
+  },
+  "constrained": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6079370503081908,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.982884686452229,
+    "sys18_contract": -7.277710227758957,
+    "coverage_edge": -9.38800221491915,
+    "reflection": -30.614586076133236
+   },
+   "on_axis_ripple_db": 2.7007234437050576,
+   "l_spk": 2.792117213153059,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.799079900670691,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.7007234437050585
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.39389579299652,
+    "worst_direction": "v+40",
+    "on_axis_ripple_db": 2.7007234437050585
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.3126923267535884,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -7.388154724715449,
+    "sys18_contract": -13.097055885341856,
+    "coverage_edge": -23.065397921265976,
+    "reflection": -18.0455782797951
+   },
+   "on_axis_ripple_db": 0.8223515929145154,
+   "l_spk": 2.025280265235275,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.812904701363976,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 0.8223515929145151
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 27.874630514865217,
+    "worst_direction": "v-27.5",
+    "on_axis_ripple_db": 0.8223515929145151
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "7b8c0a55d1f3__12in",
+  "design_hash": "7b8c0a55d1f3",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.04437129410397,
+   "err_deg_exp_plus_iwt": 136.7861201484839
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 61,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5374053449854083,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.8692424769787337,
+    "sys18_contract": -7.114472281205129,
+    "coverage_edge": -9.14831600072748,
+    "reflection": -20.66913657658884
+   },
+   "on_axis_ripple_db": 2.0610585681510494,
+   "l_spk": 2.923068602029052,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.390040178030489,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.0610585681510543
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.952663797157513,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.0610585681510543
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5870146461889036,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.342700718809193,
+    "sys18_contract": -10.501734716105009,
+    "coverage_edge": -14.34830571854098,
+    "reflection": -24.589233253134196
+   },
+   "on_axis_ripple_db": 1.6432272581655567,
+   "l_spk": 3.044667878029323,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.28087123326678,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.6432272581655667
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.592317248668266,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.6432272581655667
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5874053449854089,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.4187559469979516,
+    "sys18_contract": -5.225386390729941,
+    "coverage_edge": -8.276591881638337,
+    "reflection": -31.432248844896055
+   },
+   "on_axis_ripple_db": 2.8892996390333634,
+   "l_spk": 2.7012624727632133,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.760127995164652,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.889299639033368
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.00961409516007,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.889299639033368
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.23740534498540855,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.146323030493921,
+    "sys18_contract": -24.04229339989889,
+    "coverage_edge": -17.29216586216574,
+    "reflection": -11.466275132394927
+   },
+   "on_axis_ripple_db": 1.5240868365965794,
+   "l_spk": 2.289947793736843,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.764334739151067,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.524086836596581
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.764334739151067,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.524086836596581
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "8cebebf89fe7__12in",
+  "design_hash": "8cebebf89fe7",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.808005674981358,
+   "err_deg_exp_plus_iwt": 137.4263994580076
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 55,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.537006022788534,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.8891271058425274,
+    "sys18_contract": -6.98527280509138,
+    "coverage_edge": -9.098936350049438,
+    "reflection": -19.84756453920325
+   },
+   "on_axis_ripple_db": 2.017258525234234,
+   "l_spk": 2.926819684875208,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.133376110516409,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.0172585252342117
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.774132896071997,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.0172585252342117
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5846435338168933,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.565070870960371,
+    "sys18_contract": -10.463866085524726,
+    "coverage_edge": -14.270740677938726,
+    "reflection": -25.02483799833634
+   },
+   "on_axis_ripple_db": 1.6906226655201597,
+   "l_spk": 3.0769741727981597,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.105904868814847,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.6906226655201522
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.46695978320769,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.6906226655201522
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5870060227885346,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.4535193867550062,
+    "sys18_contract": -5.12985295230002,
+    "coverage_edge": -8.32222400652944,
+    "reflection": -30.71177816357452
+   },
+   "on_axis_ripple_db": 2.8350250908189785,
+   "l_spk": 2.6254515180169467,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.762305257298095,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.8350250908189736
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.550625517016094,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.8350250908189736
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.23700602278853433,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.087951777975546,
+    "sys18_contract": -23.678428958808166,
+    "coverage_edge": -17.51828318355098,
+    "reflection": -12.292359786136162
+   },
+   "on_axis_ripple_db": 1.406402731854472,
+   "l_spk": 2.17720949289394,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.545815462208537,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.4064027318544703
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.545815462208537,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.4064027318544703
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "9398657f75fe__12in",
+  "design_hash": "9398657f75fe",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 6.299058448138726,
+   "err_deg_exp_plus_iwt": 132.29918474413594
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 19,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.3646255931366503,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.3037886619716215,
+    "sys18_contract": -6.115519889140346,
+    "coverage_edge": -7.90870167894596,
+    "reflection": -28.120892400177816
+   },
+   "on_axis_ripple_db": 3.046585068826004,
+   "l_spk": 3.5565493601892335,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.0465850688260048
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.0465850688260048
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.420025263640074,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -6.399612119006617,
+    "sys18_contract": -11.586953123391782,
+    "coverage_edge": -12.77507168194951,
+    "reflection": -21.977925704757016
+   },
+   "on_axis_ripple_db": 4.222201449554515,
+   "l_spk": 4.241105451363465,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 4.222201449554518
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 4.222201449554518
+   }
+  },
+  "constrained": {
+   "fc_hz": 1100.0,
+   "slope": "LR8",
+   "woofer_delay_ms": 0.6004564438482758,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.9566868717216144,
+    "sys18_contract": -9.408029455359678,
+    "coverage_edge": -19.082678095455098,
+    "reflection": -17.59126867418615
+   },
+   "on_axis_ripple_db": 2.1205162534622524,
+   "l_spk": 4.144537396264823,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.216473087384571,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.120516253462256
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.04529841658607,
+    "worst_direction": "v-37.5",
+    "on_axis_ripple_db": 2.120516253462256
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.3146255931366508,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -4.301814426495934,
+    "sys18_contract": -5.707960488422977,
+    "coverage_edge": -7.687170413292266,
+    "reflection": -30.05551299659551
+   },
+   "on_axis_ripple_db": 3.314478045663554,
+   "l_spk": 3.154785971542083,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.3144780456635345
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.3144780456635345
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "a6b3a35c9367__10in",
+  "design_hash": "a6b3a35c9367",
+  "box": "10in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 7.888302760241598,
+   "err_deg_exp_plus_iwt": 121.99266476284609
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 64,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.44678431046044076,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -2.0685972511632817,
+    "sys18_contract": -3.643523590198263,
+    "coverage_edge": -4.702898566781579,
+    "reflection": -30.574986743835865
+   },
+   "on_axis_ripple_db": 3.9976663135382475,
+   "l_spk": 2.6378166046174374,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.997666313538261
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.997666313538261
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.43866834226596135,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -2.7081121436892723,
+    "sys18_contract": -5.2546380991626185,
+    "coverage_edge": -6.90935923917473,
+    "reflection": -27.01689353541316
+   },
+   "on_axis_ripple_db": 2.6341174407580055,
+   "l_spk": 2.8064159603975902,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.1315132708751605,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.634117440758004
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 40.849923174825314,
+    "worst_direction": "v-37.5",
+    "on_axis_ripple_db": 2.634117440758004
+   }
+  },
+  "constrained": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5386683422659619,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -2.365242470031321,
+    "sys18_contract": -6.740620209289325,
+    "coverage_edge": -10.771632411760043,
+    "reflection": -21.694619222919663
+   },
+   "on_axis_ripple_db": 2.9219319329385662,
+   "l_spk": 2.7991029662128204,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.883842092456334,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.921931932938577
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.56979114575028,
+    "worst_direction": "v+37.5",
+    "on_axis_ripple_db": 2.921931932938577
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.14678431046044105,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -6.890537215921549,
+    "sys18_contract": -13.496883185738838,
+    "coverage_edge": -24.00800258881447,
+    "reflection": -24.079081973616823
+   },
+   "on_axis_ripple_db": 3.4920657573435765,
+   "l_spk": 1.935404388429328,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.4920657573435676
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.4920657573435676
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "a6b3a35c9367__12in",
+  "design_hash": "a6b3a35c9367",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 8.146699922830813,
+   "err_deg_exp_plus_iwt": 135.46297410279087
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 50,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.417255541192409,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -2.177297518168742,
+    "sys18_contract": -4.1681110632438125,
+    "coverage_edge": -6.600372750830514,
+    "reflection": -33.456669382409686
+   },
+   "on_axis_ripple_db": 2.815242417595123,
+   "l_spk": 2.7386627420157925,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 4.570892189662473,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.8152424175951296
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 36.42888232904812,
+    "worst_direction": "v-37.5",
+    "on_axis_ripple_db": 2.8152424175951296
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.42732161783842976,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.3336494906854917,
+    "sys18_contract": -6.043417724371471,
+    "coverage_edge": -8.837930160493153,
+    "reflection": -21.326418746273514
+   },
+   "on_axis_ripple_db": 1.996790524917368,
+   "l_spk": 2.9478750453195315,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.210057151541619,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.9967905249173725
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.8297521935268,
+    "worst_direction": "v+37.5",
+    "on_axis_ripple_db": 1.9967905249173725
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.31725554119240945,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.7781929504093297,
+    "sys18_contract": -6.2860335685418525,
+    "coverage_edge": -10.151671398199502,
+    "reflection": -22.223151400066875
+   },
+   "on_axis_ripple_db": 2.9957350553472457,
+   "l_spk": 2.5220492379264865,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.799400143342751,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.9957350553472537
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.624344022852682,
+    "worst_direction": "v-37.5",
+    "on_axis_ripple_db": 2.9957350553472537
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.11725554119240927,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -7.8299462240861715,
+    "sys18_contract": -18.750840764655646,
+    "coverage_edge": -22.1083376535773,
+    "reflection": -19.211740187215828
+   },
+   "on_axis_ripple_db": 2.79760359968943,
+   "l_spk": 2.089129547477107,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 17.509840657060224,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.797603599689424
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 25.771905874055136,
+    "worst_direction": "v-22.5",
+    "on_axis_ripple_db": 2.797603599689424
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "ad0f100fd1c8__12in",
+  "design_hash": "ad0f100fd1c8",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.013965216560226,
+   "err_deg_exp_plus_iwt": 136.62624679408898
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 59,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.542617952431537,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.876977985420141,
+    "sys18_contract": -7.3381276671826265,
+    "coverage_edge": -9.315078645440956,
+    "reflection": -20.52185422431289
+   },
+   "on_axis_ripple_db": 1.9719768450946138,
+   "l_spk": 2.986067128230042,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.675117856172847,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.9719768450946162
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.76001262287869,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 1.9719768450946162
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5921306471946265,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.322428393541855,
+    "sys18_contract": -10.55073544309895,
+    "coverage_edge": -14.656469998527479,
+    "reflection": -25.24603536249714
+   },
+   "on_axis_ripple_db": 1.5813164431225255,
+   "l_spk": 3.137451766158195,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.354573664630138,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5813164431225175
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.628583846215406,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.5813164431225175
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5926179524315376,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.412036290867622,
+    "sys18_contract": -5.342281479758386,
+    "coverage_edge": -8.313415005483805,
+    "reflection": -31.82296000830629
+   },
+   "on_axis_ripple_db": 2.795248264659275,
+   "l_spk": 2.6987279463030758,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.760626391598521,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.7952482646592784
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.38435947904883,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.7952482646592784
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.24261795243153728,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.144106708506069,
+    "sys18_contract": -23.884112486006455,
+    "coverage_edge": -17.48380500650007,
+    "reflection": -11.771092199611463
+   },
+   "on_axis_ripple_db": 1.7005169735258527,
+   "l_spk": 2.261699357704965,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.566468763063156,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7005169735258505
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.566468763063156,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7005169735258505
+   }
+  }
+ },
+ {
+  "case": "bc883f25e3f6__12in",
+  "error": "UnsupportedCurve(\"C:\\\\Users\\\\hunte\\\\Hrns\\\\hornlab-search\\\\runs\\\\20261030T064105Z-screen-1206a5\\\\designs\\\\bc883f25e3f6\\\\response.npz: standalone observation distance 2.0 m differs from the installed ca"
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "c0c68e441525__12in",
+  "design_hash": "c0c68e441525",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.558038550381841,
+   "err_deg_exp_plus_iwt": 137.51651999526456
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 56,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5290563744717185,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.759751774250697,
+    "sys18_contract": -6.623228397899824,
+    "coverage_edge": -8.932080734016951,
+    "reflection": -20.558907642006513
+   },
+   "on_axis_ripple_db": 2.101856204780229,
+   "l_spk": 2.8167397028376957,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.664445008064732,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.101856204780219
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.71526011280035,
+    "worst_direction": "v+37.5",
+    "on_axis_ripple_db": 2.101856204780219
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.574153833151698,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.438163961831233,
+    "sys18_contract": -10.248013789814072,
+    "coverage_edge": -13.868804491312147,
+    "reflection": -24.930412720425075
+   },
+   "on_axis_ripple_db": 1.6276751883139915,
+   "l_spk": 2.9131370222005124,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.851545458782724,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.6276751883140008
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.77093572751312,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.6276751883140008
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5790563744717191,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.3652763010284312,
+    "sys18_contract": -5.028224048654893,
+    "coverage_edge": -8.21969910292789,
+    "reflection": -27.948376843651985
+   },
+   "on_axis_ripple_db": 2.9613018633386705,
+   "l_spk": 2.545400848716249,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.812952260662385,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.961301863338676
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.69709443751593,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.961301863338676
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.22905637447171878,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.06195083451615,
+    "sys18_contract": -23.482487243216656,
+    "coverage_edge": -17.179198202070836,
+    "reflection": -11.420566248779203
+   },
+   "on_axis_ripple_db": 1.2719841587981109,
+   "l_spk": 2.150486188831852,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.44248379481604,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.2719841587981051
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.44248379481604,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.2719841587981051
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "d18619ed243c__12in",
+  "design_hash": "d18619ed243c",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.472912486682565,
+   "err_deg_exp_plus_iwt": 137.13568967877924
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 52,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.4935593592579699,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.6542475335722733,
+    "sys18_contract": -6.452931941870128,
+    "coverage_edge": -9.088642199925577,
+    "reflection": -19.631646979179184
+   },
+   "on_axis_ripple_db": 2.031080567410907,
+   "l_spk": 2.768987333076394,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.324765866002906,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.0310805674109105
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.275600540510382,
+    "worst_direction": "v+37.5",
+    "on_axis_ripple_db": 2.0310805674109105
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5357999031284233,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.626234892980768,
+    "sys18_contract": -10.131217804816195,
+    "coverage_edge": -14.0515268630689,
+    "reflection": -28.811307987893677
+   },
+   "on_axis_ripple_db": 1.4216335725190177,
+   "l_spk": 2.887580465352093,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.624989017459058,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.4216335725190277
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.90470825263538,
+    "worst_direction": "v-30",
+    "on_axis_ripple_db": 1.4216335725190277
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5435593592579705,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.324267953435662,
+    "sys18_contract": -5.030181207929601,
+    "coverage_edge": -8.602826879008504,
+    "reflection": -24.525829436064814
+   },
+   "on_axis_ripple_db": 2.9787262128498955,
+   "l_spk": 2.5557437721344463,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.868713191240985,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.9787262128498924
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 35.486922546414434,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.9787262128498924
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.1935593592579702,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.950276720730692,
+    "sys18_contract": -22.08736885087028,
+    "coverage_edge": -17.188892492025225,
+    "reflection": -13.370669215386899
+   },
+   "on_axis_ripple_db": 1.1854054577187436,
+   "l_spk": 2.0539545628376312,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 20.32160226330207,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.1854054577187298
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.69681826132934,
+    "worst_direction": "v-22.5",
+    "on_axis_ripple_db": 1.1854054577187298
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "d3c79e648fd3__12in",
+  "design_hash": "d3c79e648fd3",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.927612779680821,
+   "err_deg_exp_plus_iwt": 133.84225630355658
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 57,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6027810126882661,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.7308904283874083,
+    "sys18_contract": -7.64539975892829,
+    "coverage_edge": -9.294617800052897,
+    "reflection": -21.363156011897896
+   },
+   "on_axis_ripple_db": 2.125717194451107,
+   "l_spk": 3.0783056913889997,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.895629938221973,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.1257171944510986
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.432264263777775,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.1257171944510986
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6487878265275666,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.484269217468601,
+    "sys18_contract": -10.511132612152906,
+    "coverage_edge": -15.125072777055578,
+    "reflection": -25.21854279852532
+   },
+   "on_axis_ripple_db": 1.7286071544175077,
+   "l_spk": 3.1842332331765637,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.183773773566998,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.728607154417503
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.015925089312574,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.728607154417503
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6527810126882667,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.3279217389013733,
+    "sys18_contract": -5.403934862737007,
+    "coverage_edge": -8.332167937876914,
+    "reflection": -22.828928085217264
+   },
+   "on_axis_ripple_db": 2.869505530581452,
+   "l_spk": 2.792678748183077,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.935033479683085,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.8695055305814634
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.64293930156275,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.8695055305814634
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.9027810126882669,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.243325768139911,
+    "sys18_contract": -30.03766946030193,
+    "coverage_edge": -15.402727968434252,
+    "reflection": -14.613011722965208
+   },
+   "on_axis_ripple_db": 3.6580755226570236,
+   "l_spk": 2.335113521302551,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.6580755226570147
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.6580755226570147
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "e3225da2241d__12in",
+  "design_hash": "e3225da2241d",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 8.486182180455696,
+   "err_deg_exp_plus_iwt": 131.9138897878638
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 7,
+  "fixed": {
+   "fc_hz": 1000.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6802925069816176,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.817414163843428,
+    "sys18_contract": -8.393257718812846,
+    "coverage_edge": -12.772077895268259,
+    "reflection": -28.87340736020592
+   },
+   "on_axis_ripple_db": 4.399367046984279,
+   "l_spk": 4.128444525884617,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 4.399367046984281
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 4.399367046984281
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.681855421293823,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.653036463668621,
+    "sys18_contract": -8.090588984362379,
+    "coverage_edge": -12.623098470183152,
+    "reflection": -26.408882390674123
+   },
+   "on_axis_ripple_db": 4.075600881276765,
+   "l_spk": 4.442314983100031,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 4.075600881276756
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 4.075600881276756
+   }
+  },
+  "constrained": {
+   "fc_hz": 1000.0,
+   "slope": "LR8",
+   "woofer_delay_ms": 0.580292506981618,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.847025816004578,
+    "sys18_contract": -8.27265730838029,
+    "coverage_edge": -12.892449969613665,
+    "reflection": -26.426904590774075
+   },
+   "on_axis_ripple_db": 2.0889117999736895,
+   "l_spk": 3.849830932075591,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 9.267774785225242,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.088911799973701
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 27.666853955750028,
+    "worst_direction": "v-30",
+    "on_axis_ripple_db": 2.088911799973701
+   }
+  },
+  "free": {
+   "fc_hz": 1000.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.4302925069816179,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -10.298532109921108,
+    "sys18_contract": -16.913034242830573,
+    "coverage_edge": -23.655380930827494,
+    "reflection": -33.512233156050186
+   },
+   "on_axis_ripple_db": 7.862217196669645,
+   "l_spk": 3.14474942876585,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 7.862217196669661
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 7.862217196669661
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "e914a2d42736__12in",
+  "design_hash": "e914a2d42736",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.977435070068434,
+   "err_deg_exp_plus_iwt": 136.45189762384808
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 57,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5620362084023892,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.902879019246021,
+    "sys18_contract": -7.559978971595607,
+    "coverage_edge": -9.56013138496867,
+    "reflection": -19.54826672614683
+   },
+   "on_axis_ripple_db": 1.9530564847751863,
+   "l_spk": 3.031705749133235,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.8492646527426615,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.9530564847752032
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.07163300944575,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 1.9530564847752032
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6110618103815164,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.4118544336411905,
+    "sys18_contract": -10.570035182544048,
+    "coverage_edge": -15.103294514621826,
+    "reflection": -26.525476901406076
+   },
+   "on_axis_ripple_db": 1.580939978751227,
+   "l_spk": 3.1638612415000944,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.298206358845064,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.580939978751232
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.659923027066014,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.580939978751232
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6620362084023899,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.3098725247323513,
+    "sys18_contract": -7.017270759691103,
+    "coverage_edge": -11.74139027596416,
+    "reflection": -25.655169508138084
+   },
+   "on_axis_ripple_db": 2.995685957803786,
+   "l_spk": 2.723404365428566,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.498635319360844,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.9956859578037864
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.00466638687533,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 2.9956859578037864
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.2620362084023895,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.161058306417083,
+    "sys18_contract": -24.00826459133141,
+    "coverage_edge": -17.462373795323845,
+    "reflection": -12.675014321384168
+   },
+   "on_axis_ripple_db": 1.8603662574705235,
+   "l_spk": 2.273837769189476,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.654611648516592,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.8603662574705169
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.654611648516592,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.8603662574705169
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "ffef21b39989__10in",
+  "design_hash": "ffef21b39989",
+  "box": "10in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 8.688655248926732,
+   "err_deg_exp_plus_iwt": 131.6822406929447
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 55,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.47216308999069834,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -2.8795462257846545,
+    "sys18_contract": -5.452648753349546,
+    "coverage_edge": -7.558933458129208,
+    "reflection": -23.323558108921276
+   },
+   "on_axis_ripple_db": 3.1835368936648916,
+   "l_spk": 2.659422465565711,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.1835368936648933
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.1835368936648933
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.49409358338165765,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.108082314639376,
+    "sys18_contract": -8.717736110697494,
+    "coverage_edge": -11.301970195806497,
+    "reflection": -18.92780056153988
+   },
+   "on_axis_ripple_db": 1.7486083679323756,
+   "l_spk": 2.8235720570322265,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 8.990203906822302,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7486083679323912
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 35.04936390428301,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.7486083679323912
+   }
+  },
+  "constrained": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5940935833816583,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.7296206950550097,
+    "sys18_contract": -8.815119879378836,
+    "coverage_edge": -15.932042996877975,
+    "reflection": -31.874284793030633
+   },
+   "on_axis_ripple_db": 2.731723642044941,
+   "l_spk": 2.569323563431275,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 9.842896753860131,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.7317236420449547
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.1171747167439,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.7317236420449547
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.17216308999069863,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.068175631006412,
+    "sys18_contract": -16.40089236761501,
+    "coverage_edge": -29.944027105412374,
+    "reflection": -16.045176082444836
+   },
+   "on_axis_ripple_db": 1.9077312339146624,
+   "l_spk": 1.79571986596632,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 14.761297169033895,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.9077312339146602
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.668481842317064,
+    "worst_direction": "v-25",
+    "on_axis_ripple_db": 1.9077312339146602
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "ffef21b39989__12in",
+  "design_hash": "ffef21b39989",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 8.933254620478815,
+   "err_deg_exp_plus_iwt": 143.2496066974363
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 44,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.4480084640050628,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.4130332908753185,
+    "sys18_contract": -6.565965640687152,
+    "coverage_edge": -10.267176268336184,
+    "reflection": -18.74920085695485
+   },
+   "on_axis_ripple_db": 1.9852176395854497,
+   "l_spk": 2.730194822027898,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.597236395036674,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.9852176395854428
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 40.64582455131789,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.9852176395854428
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.4831882445083716,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.607623021437051,
+    "sys18_contract": -9.56756674766376,
+    "coverage_edge": -14.4057612942818,
+    "reflection": -33.16684174411756
+   },
+   "on_axis_ripple_db": 1.316138748448997,
+   "l_spk": 2.853066447956828,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 9.920345594452058,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.3161387484490064
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 34.342355818551155,
+    "worst_direction": "v-30",
+    "on_axis_ripple_db": 1.3161387484490064
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.44800846400506333,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.7346866933853775,
+    "sys18_contract": -5.348854122851941,
+    "coverage_edge": -8.493368430489706,
+    "reflection": -27.015945382944892
+   },
+   "on_axis_ripple_db": 2.726641717800794,
+   "l_spk": 2.5115028128710684,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.3651399319654445,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.7266417178008027
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 35.75268378239369,
+    "worst_direction": "v+37.5",
+    "on_axis_ripple_db": 2.7266417178008027
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.14800846400506307,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.10370362113654,
+    "sys18_contract": -21.069283764629336,
+    "coverage_edge": -16.757561781634024,
+    "reflection": -14.156148800846662
+   },
+   "on_axis_ripple_db": 1.527561534636507,
+   "l_spk": 1.973551375115532,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 19.740181861028773,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5275615346365043
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 25.209124583344874,
+    "worst_direction": "v-22.5",
+    "on_axis_ripple_db": 1.5275615346365043
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "LEAD-420__10in",
+  "design_hash": "d5f665f17c37",
+  "box": "10in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.440394035866785,
+   "err_deg_exp_plus_iwt": 128.58996956931384
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 56,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5750336278348683,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.7944344064080116,
+    "sys18_contract": -7.335218822516656,
+    "coverage_edge": -9.151021278116305,
+    "reflection": -36.865332817342015
+   },
+   "on_axis_ripple_db": 2.3153276825321183,
+   "l_spk": 2.809737149142886,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.955940722275912,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.3153276825321143
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 39.61184052561401,
+    "worst_direction": "v+40",
+    "on_axis_ripple_db": 2.3153276825321143
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6129741051409786,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.233965033088348,
+    "sys18_contract": -10.78887082756098,
+    "coverage_edge": -14.914028955395915,
+    "reflection": -25.821775829987146
+   },
+   "on_axis_ripple_db": 1.7967975689018814,
+   "l_spk": 2.8110145510511417,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.85358619583755,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7967975689019084
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 29.210430556026026,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.7967975689019084
+   }
+  },
+  "constrained": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.7129741051409793,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.943738746700861,
+    "sys18_contract": -9.350985524685786,
+    "coverage_edge": -17.087932854415165,
+    "reflection": -30.38617594756923
+   },
+   "on_axis_ripple_db": 2.6307062080252837,
+   "l_spk": 2.6257350329310127,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.149766560751146,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.6307062080252877
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.080188897809606,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.6307062080252877
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.2750336278348686,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.724049466828031,
+    "sys18_contract": -17.507109987322913,
+    "coverage_edge": -23.295821849503852,
+    "reflection": -18.325720820322392
+   },
+   "on_axis_ripple_db": 0.6904914057625342,
+   "l_spk": 1.98769961847101,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 15.54639262332175,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 0.6904914057625149
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.864080493730185,
+    "worst_direction": "v-25",
+    "on_axis_ripple_db": 0.6904914057625149
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "LEAD-420__12in",
+  "design_hash": "d5f665f17c37",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.689308681566706,
+   "err_deg_exp_plus_iwt": 138.65147418861918
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 45,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5522209497600975,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.051798150206476,
+    "sys18_contract": -7.826681153058368,
+    "coverage_edge": -10.929928049074775,
+    "reflection": -18.94006900823426
+   },
+   "on_axis_ripple_db": 1.8201796175496014,
+   "l_spk": 2.893080688732395,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.656512576038438,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.8201796175495986
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.0362154407876,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.8201796175495986
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5970083515625776,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.872403593156799,
+    "sys18_contract": -11.139962959132681,
+    "coverage_edge": -17.135304160058627,
+    "reflection": -32.17248918493838
+   },
+   "on_axis_ripple_db": 1.743000319044691,
+   "l_spk": 2.951608664845624,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.416900232131098,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7430003190446968
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.93963508551006,
+    "worst_direction": "v-30",
+    "on_axis_ripple_db": 1.7430003190446968
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6022209497600981,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.5707376938118687,
+    "sys18_contract": -5.603556387982815,
+    "coverage_edge": -9.66695922113192,
+    "reflection": -22.658591970996795
+   },
+   "on_axis_ripple_db": 2.7403081563686102,
+   "l_spk": 2.6635545142951917,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.475596966992526,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.7403081563685987
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 34.28390906777486,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 2.7403081563685987
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.2522209497600978,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.373415885006116,
+    "sys18_contract": -22.160490489688847,
+    "coverage_edge": -15.880016610192168,
+    "reflection": -22.604034071889995
+   },
+   "on_axis_ripple_db": 1.5344942266250454,
+   "l_spk": 2.1604316703507203,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 20.285904735666847,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5344942266250428
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.149306088164337,
+    "worst_direction": "v-22.5",
+    "on_axis_ripple_db": 1.5344942266250428
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "LEAD-500__10in",
+  "design_hash": "04d3561b8b20",
+  "box": "10in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.288229859812255,
+   "err_deg_exp_plus_iwt": 125.52069545030507
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 83,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5560535679488225,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.3443420391446876,
+    "sys18_contract": -6.924811004989271,
+    "coverage_edge": -7.885238099332143,
+    "reflection": -24.532333029509342
+   },
+   "on_axis_ripple_db": 2.5662221384534236,
+   "l_spk": 2.861073710201712,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.8658166214400325,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.566222138453412
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 25.43404985464295,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.566222138453412
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6005658706914704,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.4843491168605794,
+    "sys18_contract": -9.497353884780415,
+    "coverage_edge": -12.774539420627221,
+    "reflection": -23.55503195554347
+   },
+   "on_axis_ripple_db": 2.17701777138423,
+   "l_spk": 3.04729800989753,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.241376330868064,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.1770177713842145
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 46.35535887413701,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.1770177713842145
+   }
+  },
+  "constrained": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6005658706914709,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.8859282028574116,
+    "sys18_contract": -7.36727259857136,
+    "coverage_edge": -9.486836815190312,
+    "reflection": -35.42449124358407
+   },
+   "on_axis_ripple_db": 2.655290304303822,
+   "l_spk": 2.796016357581376,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.933664418049574,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.6552903043038327
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 38.20279157467694,
+    "worst_direction": "v+40",
+    "on_axis_ripple_db": 2.6552903043038327
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.3060535679488229,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -7.566771900579932,
+    "sys18_contract": -13.44607469452513,
+    "coverage_edge": -23.926363036123846,
+    "reflection": -17.55719130958313
+   },
+   "on_axis_ripple_db": 0.7289179104801699,
+   "l_spk": 2.0421438901941498,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.15782166163443,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 0.7289179104801633
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 26.314380913902568,
+    "worst_direction": "v-27.5",
+    "on_axis_ripple_db": 0.7289179104801633
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "LEAD-500__12in",
+  "design_hash": "04d3561b8b20",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.080179364607451,
+   "err_deg_exp_plus_iwt": 137.99303602649667
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 62,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5302110192850567,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.9245098242660177,
+    "sys18_contract": -7.352553695256125,
+    "coverage_edge": -9.497276388511033,
+    "reflection": -20.855026407820333
+   },
+   "on_axis_ripple_db": 1.9226672722266724,
+   "l_spk": 2.9954254545009324,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.798144422277787,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.9226672722266755
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.123468173661323,
+    "worst_direction": "v+37.5",
+    "on_axis_ripple_db": 1.9226672722266755
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5793967294868295,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.274934032022927,
+    "sys18_contract": -10.605306362530001,
+    "coverage_edge": -14.683525036925193,
+    "reflection": -25.458163805807423
+   },
+   "on_axis_ripple_db": 1.593789733106563,
+   "l_spk": 3.1030687304699596,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.485079095483457,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5937897331065614
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 35.17243372627501,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.5937897331065614
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6302110192850573,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.2866812989128196,
+    "sys18_contract": -6.991841654228946,
+    "coverage_edge": -11.664112557463502,
+    "reflection": -22.04352640893965
+   },
+   "on_axis_ripple_db": 2.951863586056629,
+   "l_spk": 2.6950753261014695,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.472859078154983,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.9518635860566462
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.037199529929524,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 2.9518635860566462
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.23021101928505694,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.27546938299597,
+    "sys18_contract": -24.469319464237653,
+    "coverage_edge": -17.13757389728926,
+    "reflection": -12.174142282139819
+   },
+   "on_axis_ripple_db": 1.739297146333526,
+   "l_spk": 2.2833850048726045,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 22.119764624358908,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7392971463335272
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 22.119764624358908,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7392971463335272
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "W1-2__12in",
+  "design_hash": "d22f9a6d46cd",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.00522507915961,
+   "err_deg_exp_plus_iwt": 137.72801907016202
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 62,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5170801516610816,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.8298388587023684,
+    "sys18_contract": -6.879711657600066,
+    "coverage_edge": -9.061329653303417,
+    "reflection": -22.37076091085232
+   },
+   "on_axis_ripple_db": 2.0485014557189034,
+   "l_spk": 2.843078508957019,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.153449391702068,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.048501455718906
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.403399573646496,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.048501455718906
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5653995200903285,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.326224758867317,
+    "sys18_contract": -10.500791755889171,
+    "coverage_edge": -14.115300944381113,
+    "reflection": -24.59670415646823
+   },
+   "on_axis_ripple_db": 1.5950804393030882,
+   "l_spk": 2.924531699048976,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.444091394963763,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.595080439303075
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.930503155194643,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.595080439303075
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5670801516610822,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.3931348341687766,
+    "sys18_contract": -5.091985433654907,
+    "coverage_edge": -8.145310328494235,
+    "reflection": -28.81325914398979
+   },
+   "on_axis_ripple_db": 2.8697314713387043,
+   "l_spk": 2.5814459593809147,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.67974933310019,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.869731471338696
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.434542652868743,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.869731471338696
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.21708015166108185,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.140423081877595,
+    "sys18_contract": -23.855318059960222,
+    "coverage_edge": -17.09126428193594,
+    "reflection": -11.012700044020027
+   },
+   "on_axis_ripple_db": 1.3782969477182339,
+   "l_spk": 2.1995896376124837,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.641340109275433,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.3782969477182405
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.641340109275433,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.3782969477182405
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "W1-3__12in",
+  "design_hash": "cd7f1fa3199c",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.880563329647746,
+   "err_deg_exp_plus_iwt": 135.92995946233552
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 54,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5721329634839063,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.8649516738994993,
+    "sys18_contract": -7.253827843025739,
+    "coverage_edge": -9.157024209151157,
+    "reflection": -19.629111296254056
+   },
+   "on_axis_ripple_db": 2.1196974417714074,
+   "l_spk": 2.9936899904721934,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.3789508404941415,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.119697441771393
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 34.461454897623604,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.119697441771393
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6192544232119516,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.52924502624663,
+    "sys18_contract": -10.548842632381412,
+    "coverage_edge": -14.620680235143249,
+    "reflection": -24.888378178629345
+   },
+   "on_axis_ripple_db": 1.6949253093624606,
+   "l_spk": 3.150094843404988,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.140977700965749,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.6949253093624606
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.454906430566,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.6949253093624606
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6221329634839069,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.421886389127146,
+    "sys18_contract": -5.264880006987886,
+    "coverage_edge": -8.462162351910898,
+    "reflection": -28.214967146778534
+   },
+   "on_axis_ripple_db": 2.93990621270621,
+   "l_spk": 2.7060645598860678,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.907733132258642,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.9399062127062194
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 34.04417351459393,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 2.9399062127062194
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.8721329634839071,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.361319384375633,
+    "sys18_contract": -26.917117091634086,
+    "coverage_edge": -15.467102509882773,
+    "reflection": -17.07912571573091
+   },
+   "on_axis_ripple_db": 3.8852377364935484,
+   "l_spk": 2.2499445855012983,
+   "sys18_20": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.8852377364935364
+   },
+   "sys18_40": {
+    "status": "SCREEN_ONLY",
+    "worst_drop_db": 0.0,
+    "worst_direction": null,
+    "on_axis_ripple_db": 3.8852377364935364
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "HOME-A__10in",
+  "design_hash": "d22f9a6d46cd",
+  "box": "10in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.640560792645328,
+   "err_deg_exp_plus_iwt": 124.75943418105373
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 79,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5427465238787037,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.1997879285440294,
+    "sys18_contract": -6.575259149713699,
+    "coverage_edge": -7.386809474655704,
+    "reflection": -25.56062580868179
+   },
+   "on_axis_ripple_db": 2.6449950194136966,
+   "l_spk": 2.7225347207595636,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.338959267726963,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.644995019413699
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 26.08043722583723,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.644995019413699
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5851129733691306,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.5745492472581923,
+    "sys18_contract": -9.520108233920464,
+    "coverage_edge": -12.461674079646945,
+    "reflection": -25.394787449274723
+   },
+   "on_axis_ripple_db": 2.1219561293884905,
+   "l_spk": 2.9388060820105997,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.2757661133477,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.1219561293884794
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 51.14182115875418,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.1219561293884794
+   }
+  },
+  "constrained": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5851129733691312,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.9473218471448486,
+    "sys18_contract": -7.3734790341862855,
+    "coverage_edge": -9.295177725976023,
+    "reflection": -30.350376511870437
+   },
+   "on_axis_ripple_db": 2.6497355676482144,
+   "l_spk": 2.6883152036986275,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 8.016172258065424,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.6497355676482357
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 33.194379960274624,
+    "worst_direction": "v+40",
+    "on_axis_ripple_db": 2.6497355676482357
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.29274652387870403,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -7.302152174444364,
+    "sys18_contract": -13.019328002583963,
+    "coverage_edge": -24.09509620561357,
+    "reflection": -17.996081899606843
+   },
+   "on_axis_ripple_db": 0.9449542332892984,
+   "l_spk": 1.9420663787743493,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 10.811241636488774,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 0.9449542332892804
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 25.459135860648388,
+    "worst_direction": "v-27.5",
+    "on_axis_ripple_db": 0.9449542332892804
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "HOME-A__12in",
+  "design_hash": "d22f9a6d46cd",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.005225941811387,
+   "err_deg_exp_plus_iwt": 137.72802114082293
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 62,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5170801771106651,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.8298389530639083,
+    "sys18_contract": -6.8797127243427365,
+    "coverage_edge": -9.061329640498407,
+    "reflection": -22.370766261567674
+   },
+   "on_axis_ripple_db": 2.048500822205137,
+   "l_spk": 2.8607400398890763,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.15345115532169,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.0485008222051277
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 28.403413335562192,
+    "worst_direction": "v-35",
+    "on_axis_ripple_db": 2.0485008222051277
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5653995563395506,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.326224471623718,
+    "sys18_contract": -10.500790382568585,
+    "coverage_edge": -14.115300377322846,
+    "reflection": -24.596693840171287
+   },
+   "on_axis_ripple_db": 1.5950804910469658,
+   "l_spk": 2.999932535651079,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.44409405395912,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.5950804910469714
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.930524005932632,
+    "worst_direction": "v+32.5",
+    "on_axis_ripple_db": 1.5950804910469714
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5670801771106657,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.393134774714164,
+    "sys18_contract": -5.091986167103507,
+    "coverage_edge": -8.145310129964422,
+    "reflection": -28.81325338809713
+   },
+   "on_axis_ripple_db": 2.869730705874767,
+   "l_spk": 2.5718403476735983,
+   "sys18_20": {
+    "status": "PASS",
+    "worst_drop_db": 5.67974905749513,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.869730705874744
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 30.434536210812155,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.869730705874744
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.2170801771106654,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.140423779463935,
+    "sys18_contract": -23.85531829112082,
+    "coverage_edge": -17.091265189763053,
+    "reflection": -11.012698992923644
+   },
+   "on_axis_ripple_db": 1.3782978244937494,
+   "l_spk": 2.1812678234590726,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.64133968801893,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.378297824493771
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 21.64133968801893,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.378297824493771
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "HOME-B__10in",
+  "design_hash": "292200a5570a",
+  "box": "10in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 10.989451697997046,
+   "err_deg_exp_plus_iwt": 129.22789935154836
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 57,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5386038872495073,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -3.7708575342297044,
+    "sys18_contract": -6.99680654150637,
+    "coverage_edge": -8.741412523959161,
+    "reflection": -31.94720026446084
+   },
+   "on_axis_ripple_db": 2.4863490540175404,
+   "l_spk": 2.777474032534095,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 6.697466999118191,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 2.486349054017552
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 34.68456253451927,
+    "worst_direction": "v+40",
+    "on_axis_ripple_db": 2.486349054017552
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5752880861576284,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.401318650933472,
+    "sys18_contract": -10.863626646064313,
+    "coverage_edge": -14.698974474838849,
+    "reflection": -24.735753533298997
+   },
+   "on_axis_ripple_db": 1.73961065206147,
+   "l_spk": 2.857929747011056,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.063474717022586,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.7396106520614723
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.22957272563673,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.7396106520614723
+   }
+  },
+  "constrained": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.675288086157629,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.9026098606604016,
+    "sys18_contract": -8.986954039396252,
+    "coverage_edge": -15.80832885898894,
+    "reflection": -30.374617731308057
+   },
+   "on_axis_ripple_db": 2.43146975122921,
+   "l_spk": 2.6458394302570865,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 9.694244081733629,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.4314697512292014
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 31.128779303704768,
+    "worst_direction": "v-40",
+    "on_axis_ripple_db": 2.4314697512292014
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.23860388724950754,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -8.421922041385661,
+    "sys18_contract": -16.619501376024395,
+    "coverage_edge": -24.126541410582032,
+    "reflection": -17.025277443158497
+   },
+   "on_axis_ripple_db": 0.6726418894463851,
+   "l_spk": 1.8779895181630237,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 14.704205013988698,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 0.6726418894463819
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 22.708488461899293,
+    "worst_direction": "v-25",
+    "on_axis_ripple_db": 0.6726418894463819
+   }
+  }
+ },
+ {
+  "study_id": "alignment_study_v1",
+  "case": "HOME-B__12in",
+  "design_hash": "292200a5570a",
+  "box": "12in",
+  "phase_check": {
+   "err_deg_exp_minus_iwt": 9.9553524399094,
+   "err_deg_exp_plus_iwt": 139.70800237168856
+  },
+  "floor_db": -3.0,
+  "n_grid": 1215,
+  "n_admissible": 47,
+  "fixed": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5151074664015177,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.08031950484674,
+    "sys18_contract": -7.68326794339823,
+    "coverage_edge": -10.798986196444215,
+    "reflection": -18.803783642161573
+   },
+   "on_axis_ripple_db": 1.6606359711613672,
+   "l_spk": 2.9043224088843926,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 7.568196680947196,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.6606359711613834
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 44.163527286455654,
+    "worst_direction": "v+35",
+    "on_axis_ripple_db": 1.6606359711613834
+   }
+  },
+  "fixed_at_900": {
+   "fc_hz": 900.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.5609043347022828,
+   "horn_gain_db": 0.0,
+   "cancellation_floor_db": {
+    "seated": -4.969282832917017,
+    "sys18_contract": -11.238984892791098,
+    "coverage_edge": -17.10105365724369,
+    "reflection": -31.98748020369535
+   },
+   "on_axis_ripple_db": 1.769461354937366,
+   "l_spk": 2.971471205787539,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 11.588319698264158,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.769461354937377
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.791606567663024,
+    "worst_direction": "v-30",
+    "on_axis_ripple_db": 1.769461354937377
+   }
+  },
+  "constrained": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.6151074664015184,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -2.2862944001755325,
+    "sys18_contract": -7.334210617975961,
+    "coverage_edge": -12.742675524040683,
+    "reflection": -30.930690953376804
+   },
+   "on_axis_ripple_db": 2.868352205300222,
+   "l_spk": 2.559715046636334,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 8.023323446023568,
+    "worst_direction": "v+20",
+    "on_axis_ripple_db": 2.8683522053002264
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 32.77314901818788,
+    "worst_direction": "v+30",
+    "on_axis_ripple_db": 2.8683522053002264
+   }
+  },
+  "free": {
+   "fc_hz": 800.0,
+   "slope": "LR2",
+   "woofer_delay_ms": 0.215107466401518,
+   "horn_gain_db": 2.0,
+   "cancellation_floor_db": {
+    "seated": -9.235286893028187,
+    "sys18_contract": -21.05979570242567,
+    "coverage_edge": -16.32490237876255,
+    "reflection": -20.399511823395052
+   },
+   "on_axis_ripple_db": 1.4187172938900616,
+   "l_spk": 2.05594259199111,
+   "sys18_20": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 19.26761885766456,
+    "worst_direction": "v-20",
+    "on_axis_ripple_db": 1.4187172938900545
+   },
+   "sys18_40": {
+    "status": "FAIL: vertical/oblique null",
+    "worst_drop_db": 22.46245498537614,
+    "worst_direction": "v-22.5",
+    "on_axis_ripple_db": 1.4187172938900545
+   }
+  }
+ }
+]

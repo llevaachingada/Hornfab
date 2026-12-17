@@ -1,0 +1,30 @@
+{
+ "arms": [
+  "scalar TuRBO via tools/analysis/rev6_bo_follow.py (operational comparator)",
+  "experimental composite lifecycle engine hornlab_search.bo.metric_lifecycle.MetricCompositeOptimizer with BenchmarkJournal (journal-compatible with tools/analysis/rev6_bo_arm.py and rev6_bo_arm_loop.py)"
+ ],
+ "budget_per_arm": {
+  "dense_verify_solves": 2,
+  "refit_every_accepted_unique_screen_observations": 4,
+  "screen_solves": 8
+ },
+ "cancellation_conditions": [
+  "stale identity or changed size policy",
+  "GPU busy/infrastructure failure",
+  "candidate cost authority mismatch (missing cost or conflicting vector)",
+  "two consecutive identical proposals/duplicate physical solve",
+  "budget or wall-time cap reached"
+ ],
+ "decision_after_canary": "HOLD unless verified improvement over verified incumbent under matched fidelity; no automatic promotion; Pareto/legacy unchanged",
+ "note": "No GPU work authorized by this file.",
+ "policy_id": "metric_composite_v1_size5_exp",
+ "prerequisites": [
+  "owner GPU/queue authorization",
+  "HORNLAB_GPU_LOCK=refuse and idle GPU lock",
+  "fresh cohort identity proof (same brief/source/mounting/mesh/frequency/fidelity/fitness/size policy)",
+  "paired identical seed/cohort/bounds/solve mesh/candidate budget",
+  "one GPU lane only, no parallel solves"
+ ],
+ "schema": "metric-size5-prospective-canary-plan-v1",
+ "status": "PREPARED_NOT_AUTHORIZED"
+}

@@ -1,0 +1,169 @@
+# v2p BROAD sub-400 CMA config (geometry specialist follow-on, 2026-12-10).
+# Parent: scratch/closeout_queue_2026-12-10/geometry/configs/v2p_compact_w400_cma.yaml
+#   (itself the b395_cma seed with brief_file repointed to the W400 brief).
+# Generator block, seed, brief, mesh and solve are UNCHANGED from the parent.
+# ONLY the search box is widened to the senior handoff 2026-12-10 section 4 proposal,
+#   "only where actual legal per-family validation admits":
+#   W350-399, H280-375, H angle32-48, V18-32, D18-34, apex shifts .70-.89,
+#   apex radii .26-.46. 9 active knobs; k/q/tmax/exponent stay frozen (sensitivity later).
+# Family limits checked (sculpted_rosse_dir_v2p_family.py:132-138 + _sculpted_rosse_v1.py:94-111):
+#   width > height > 2*r0 (36 mm), exponent [2,10], k [0.5,10], q [1,10], tmax [0.8,1],
+#   apex shift [0.5,0.99], apex radius [0.05,2], interpolated angle [5,75] deg.
+#   The independent W/H rectangle contains a W<=H corner band (measured below); those
+#   corners are refused by the kernel, not silently accepted. No joint narrowing invented.
+# Budget 200 valid (handoff band 180-220); max_attempts 350 absorbs generator/envelope refusals.
+# sigma0 0.07: SAME step as the b395_cma / compact incumbent (9-D tight-bound precedent).
+#   Measured seed Jacobian (central difference, +/-1% of each new box, no mesh):
+#   dW/dx=49.0 mm, dH/dx=95.0 mm, dD/dx from H angle +11.7, V angle -13.3, D angle -202.4,
+#   apex shift +40.3/+52.4, apex radius -27.9/-36.3. At sigma0 0.07 a 1-sigma step is
+#   W 3.43 mm (0.86% of 400), H 6.65 mm, diagonal angle 1.12 deg and depth 14.2 mm
+#   (5.2% of the 272.5 mm seed depth; 0.52x the 27.5 mm soft-depth headroom to 300 mm).
+#   sigma0 0.10 would make the 1-sigma depth move 20.2 mm (0.74x the soft headroom) and
+#   the diagonal step 1.6 deg; that is coarser than the measured depth fringe can absorb.
+# Expected failure modes:
+#   (a) depth envelope fringe: seed 272.5 mm; 1-sigma depth move 14.2 mm; exact corners can
+#       exceed the 300 mm soft box (soft penalty, not refusal) and the 390 mm candidate limit;
+#   (b) W<=H corner band: the independent W350-399/H280-375 rectangle contains illegal
+#       landscape corners (e.g. W350/H375), refused by the generator (kernel width>height);
+#   (c) rolled/apex validity at corners: apex/angle corners can fail the one-forward-branch
+#       and returned-lip/collar checks;
+#   (d) width: the generator meta caps at the g_width knob (<=399 mm); a post-mesh shell
+#       normal offset can measure >400 mm at the high-width corner, soft-penalised only.
+name: v2p_broad_w400_cma
+family: FREEFORM
+description: sculpted_rosse_dir_v2p BROAD sub-400 CMA; W350-399, H280-375, angles H32-48/V18-32/D18-34, apex shifts .70-.89, radii .26-.46; k/q/tmax/exponent frozen; W400 brief.
+brief_file: ../../briefs/home_two_way_80x50_xo900_w400_v1.yaml
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_dir_v2p
+    parent_id: FAV-010
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_angle_d_deg: 23.8493177296
+  g_angle_h_deg: 37.6326825083
+  g_angle_v_deg: 25.2997923357
+  g_apex_radius: 0.4015688295
+  g_apex_radius_v: 0.2950324585
+  g_apex_shift: 0.7723888579
+  g_apex_shift_v: 0.7789016052
+  g_exponent: 4.8257936083
+  g_height_mm: 312.3732955335
+  g_k: 3.276623899
+  g_q: 2.2721191965
+  g_tmax: 0.9770332426
+  g_width_mm: 395.0
+bounds:
+  g_angle_d_deg:
+    lo: 18
+    hi: 34
+    search: true
+  g_angle_h_deg:
+    lo: 32
+    hi: 48
+    search: true
+  g_angle_v_deg:
+    lo: 18
+    hi: 32
+    search: true
+  g_apex_radius:
+    lo: 0.26
+    hi: 0.46
+    search: true
+  g_apex_radius_v:
+    lo: 0.26
+    hi: 0.46
+    search: true
+  g_apex_shift:
+    lo: 0.7
+    hi: 0.89
+    search: true
+  g_apex_shift_v:
+    lo: 0.7
+    hi: 0.89
+    search: true
+  g_exponent:
+    lo: 4.8257936083
+    hi: 4.8257936083
+    search: false
+  g_height_mm:
+    lo: 280
+    hi: 375
+    search: true
+  g_k:
+    lo: 3.276623899
+    hi: 3.276623899
+    search: false
+  g_q:
+    lo: 2.2721191965
+    hi: 2.2721191965
+    search: false
+  g_tmax:
+    lo: 0.9770332426
+    hi: 0.9770332426
+    search: false
+  g_width_mm:
+    lo: 350
+    hi: 399
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 200
+  budget_counts: valid
+  max_attempts: 350
+  sigma0: 0.07
+  seed: 121010
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop

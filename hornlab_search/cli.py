@@ -647,6 +647,10 @@ def _cmd_run(args, argv) -> int:
         from hornlab_search.search.campaign_size_policy import require_new_campaign, report
         reason = getattr(args, "size_policy_exception", None)
         print(report(require_new_campaign(cfg, exception=reason), reason))
+        from hornlab_search.mesh.policy import warning as mesh_policy_warning
+        note = mesh_policy_warning(cfg.raw)
+        if note:
+            print(note)
     worker.install_handlers()
     if args.dry_run:
         return _dry_run(cfg, args.mode)
@@ -754,6 +758,10 @@ def _search_body(args, argv, d) -> int:
     else:
         require_constant_angle(cfg)
         print(report(require_new_campaign(cfg, exception=reason), reason))
+        from hornlab_search.mesh.policy import warning as mesh_policy_warning
+        note = mesh_policy_warning(cfg.raw)
+        if note:
+            print(note)
         run_dir = rundir.new_run_dir(d["runs"], args.mode)
     try:
         _apply_restarts_cli(cfg, getattr(args, "restarts_mode", None),
@@ -823,9 +831,11 @@ def _search_body(args, argv, d) -> int:
           f"10,000 = {g(ph.get('10000'))} h")
     bc = run.get("budget_counts") or None         # B.4: present only for valid-only / capped budgets
     if bc:
+        failed = int(bc.get("speaker_invalid") or 0)
+        extra = f", speaker_failed {failed} of {bc.get('attempts')} attempts" if failed else ""
         print(f"  budget counts: {bc.get('mode')}, {bc.get('valid')} valid of "
               f"{bc.get('budget')} budget, {bc.get('refused_free')} refusals free, "
-              f"attempts {bc.get('attempts')}/{bc.get('attempts_cap')}")
+              f"attempts {bc.get('attempts')}/{bc.get('attempts_cap')}{extra}")
     if seed is not None and best is not None:
         verdict = ("improved on the seed" if best.objective < seed - 1e-12 else "did NOT improve on the seed")
         print(f"  seed J={seed:.6g}  best J={best.objective:.6g} ({verdict}); stop: {run.get('stop_reason')}")
@@ -1026,6 +1036,8 @@ def _verify_body(args, argv, d) -> int:
             "verify_of": {"run": str(run_dir.resolve()), "top": len(top),
                           "brief": str(brief) if brief else None, "backend": cfg.solve.backend},
             "status": "running", "started_utc": rundir.utc_now(), "dataset_dir": str(store.root)})
+        # D-11 (2026-12-10): the sidecar, never a run.json key.
+        rundir.write_run_provenance(vdir, cfg, event="verify")
     worker.warm(backend)
     ctx = make_context(cfg, store, cache_dir=d["cache"], trace_fraction=args.trace_fraction,
                        ndjson=vdir / "search.ndjson")

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import logging
 import math
+import numbers
 import os
 import time
 from collections import Counter
@@ -52,6 +53,32 @@ from .evaluate import (DETERMINISTIC_KINDS, collect_lib_shas, error_kind, evalua
 
 log = logging.getLogger("hornlab_search.search.cma")
 
+
+def _loggable_terms(terms) -> dict:
+    """A log-safe view of an objective ``terms`` dict -- LOGGING ONLY.
+
+    ``terms`` is typed: it carries text fields (``fitness_id``, ``w1_status``), numbers and
+    ``None`` on a refusal. The seed log used ``round(v, 4)`` on every value, which raised on the
+    first text field AFTER the seed had already been recorded. Numbers keep exactly the old
+    rounding; non-finite numbers become the strings ``"nan"``/``"inf"`` so ``%s`` stays readable;
+    other objects fall back to ``repr``. ``bool`` is checked before ``Number`` (it is an ``int``
+    subclass) so ``True`` stays ``True``. Never mutates or replaces ``terms`` itself.
+    """
+    out = {}
+    for key, value in terms.items():
+        if isinstance(value, bool) or value is None or isinstance(value, str):
+            out[key] = value
+        elif isinstance(value, numbers.Number):
+            number = float(value)
+            if math.isfinite(number):
+                out[key] = round(number, 4)
+            else:
+                out[key] = "nan" if math.isnan(number) else ("inf" if number > 0 else "-inf")
+        else:
+            out[key] = repr(value)
+    return out
+
+
 EVALS_PER_PROJECTION = (1000, 10000)
 
 # B.4 (day 2026-11-12): with ``search.budget_counts: valid`` the budget counts only VALID
@@ -75,7 +102,8 @@ STRICT_REPLACEMENTS = RESAMPLE_CAP          # per-slot deterministic replacement
 STRICT_BACKEND_ATTEMPTS = 2                 # total backend calls for one transient candidate
 
 STRICT_COUNTER_KEYS = ("draws", "replacements", "refusals", "cached_refusals", "attempts",
-                       "backend_calls", "retries", "scored", "told", "unknown_attempts", "valid")
+                       "backend_calls", "retries", "scored", "told", "unknown_attempts",
+                       "speaker_invalid", "valid")
 
 
 def strict_active(cfg) -> bool:
@@ -144,6 +172,7 @@ def _strict_boundary(ss: dict, state: dict) -> dict:
               "slot": int(ss.get("slot", 0)),
               "n_new": int(state.get("n_new", 0)),
               "n_valid": int(state.get("n_valid", 0)),
+              "n_speaker_invalid": int(state.get("n_speaker_invalid", 0)),
               "n_refused_free": int(state.get("n_refused_free", 0))})
     return b
 
@@ -227,16 +256,28 @@ def budget_policy(cfg, budget=None) -> dict:
 
 def budget_count(state: dict, ev: Evaluation) -> None:
     """Accumulate the budget counters of ONE evaluation (call for every evaluation, cached or
-    not: a cache hit consumes no budget and writes no counter today, unchanged)."""
+    not: a cache hit consumes no budget and writes no counter today, unchanged).
+
+    A speaker_v1 row whose whole-speaker score was refused (``speaker_status != "solved"``) is
+    error-free in ``ev.error`` but is a 1000-point penalty; it is counted as ``speaker_invalid``
+    and NOT as a valid budget unit, so a systematic speaker failure cannot burn a clean budget
+    and report "valid of budget" (science/S3_CHECKER_REVIEW.md, 2026-12-12).
+    """
     if ev.cached:
         return
+    terms = ev.terms if isinstance(ev.terms, dict) else {}
+    refused = (terms.get("fitness_id") == "speaker_v1"
+               and terms.get("speaker_status") not in (None, "solved"))
     kind = error_kind(ev.error)
     state.setdefault("attempts", 0)
     state.setdefault("n_valid", 0)
     state.setdefault("n_refused_free", 0)
+    state.setdefault("n_speaker_invalid", 0)
     state["n_new"] += 1
     state["attempts"] += 1
-    if not ev.error:
+    if refused:
+        state["n_speaker_invalid"] += 1
+    elif not ev.error:
         state["n_valid"] += 1
     elif kind in REFUSAL_KINDS:
         state["n_refused_free"] += 1
@@ -261,13 +302,16 @@ def budget_counts_block(state: dict, policy: dict) -> dict | None:
     an unconfigured run.json keeps exactly today's schema."""
     if policy["mode"] == "new" and policy["attempts_cap"] is None:
         return None
-    return {
+    block = {
         "mode": policy["mode"], "budget": policy["budget"],
         "attempts_cap": None if policy["attempts_cap"] is None else int(policy["attempts_cap"]),
         "attempts": int(state.get("attempts", 0)),
         "valid": int(state.get("n_valid", 0)),
         "refused_free": int(state.get("n_refused_free", 0)),
     }
+    if int(state.get("n_speaker_invalid") or 0):
+        block["speaker_invalid"] = int(state["n_speaker_invalid"])
+    return block
 
 
 def covariance_summary(
@@ -388,6 +432,37 @@ class SolverUnhealthyError(RuntimeError):
     """Too many consecutive solver failures; the run stops (resumable) instead of scoring them."""
 
 
+#: Three consecutive error-free speaker_v1 refusals mean the whole-speaker path is broken, not the
+#: designs.  Without this, the first smoke run scored 15 penalties as "valid" and finished "clean"
+#: (2026-12-12).  The run stops resumably, exactly like a dead solver.
+MAX_CONSECUTIVE_SPEAKER_FAILURES = 3
+
+
+class SpeakerUnhealthyError(SolverUnhealthyError):
+    """Too many consecutive speaker_v1 refusals; the whole-speaker pipeline needs a fix."""
+
+
+def speaker_failed(ev: Evaluation) -> bool:
+    """An error-free evaluation whose whole-speaker score was refused (1000-point penalty)."""
+    terms = ev.terms if isinstance(ev.terms, dict) else {}
+    return (terms.get("fitness_id") == "speaker_v1"
+            and terms.get("speaker_status") not in (None, "solved"))
+
+
+#: Speaker statuses that are a measured design refusal (the horn's W1 angles sit outside the
+#: owner's one-constant-angle window).  The strict loop draws a replacement, exactly as it does
+#: for a geometry/envelope refusal; a pipeline failure still stops the run.
+#: (defined once in :mod:`outcomes` as ``SPEAKER_DESIGN_STATUSES``)
+
+
+def speaker_pipeline_failed(ev: Evaluation) -> bool:
+    """A speaker refusal that says the whole-speaker path itself failed (not the design)."""
+    if not speaker_failed(ev):
+        return False
+    terms = ev.terms if isinstance(ev.terms, dict) else {}
+    return str(terms.get("speaker_status")) not in outcomes.SPEAKER_DESIGN_STATUSES
+
+
 def summarize(evals: list[Evaluation], wall_seconds: list[float]) -> dict:
     """The honest answer to "how fast is this": counts, failures by reason, GPU seconds, mean
     seconds per candidate, candidates per hour, projected hours for 1,000 and 10,000."""
@@ -482,6 +557,8 @@ def _prepare(cfg, run_dir: Path, mode: str, backend, store, cache_dir, trace_fra
         base.pop("started_utc")
         base["resumes"] = resumes
         rundir.update_run_json(run_dir, **base)
+    # D-11 (2026-12-10): one provenance entry per start/resume, beside run.json (keys unchanged).
+    rundir.write_run_provenance(run_dir, cfg, event="start" if first else "resume")
     return run_dir, backend, ctx
 
 
@@ -737,6 +814,16 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
                     f"Clear hosts (gpu-clean) and continue with --resume")
         elif not ev.cached:
             state["solve_fail_streak"] = 0
+        if not ev.cached and speaker_pipeline_failed(ev):
+            state["speaker_fail_streak"] = int(state.get("speaker_fail_streak", 0)) + 1
+            if state["speaker_fail_streak"] >= MAX_CONSECUTIVE_SPEAKER_FAILURES:
+                terms = ev.terms if isinstance(ev.terms, dict) else {}
+                raise SpeakerUnhealthyError(
+                    f"{state['speaker_fail_streak']} consecutive speaker_v1 refusals (last: "
+                    f"{str(terms.get('speaker_reason'))[:200]}); the whole-speaker pipeline is "
+                    f"unhealthy, not the designs. Fix it (run the smoke) and continue with --resume")
+        elif not ev.cached:
+            state["speaker_fail_streak"] = 0
         return ev
 
     def finish(status: str, *, cov: dict | None = None) -> None:
@@ -783,8 +870,11 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
         suffix = ""
         if bc is not None:
             cap_txt = "none" if bc["attempts_cap"] is None else str(bc["attempts_cap"])
+            failed = int(bc.get("speaker_invalid") or 0)
             suffix = (f", valid {bc['valid']} (budget counts), refusals free {bc['refused_free']}"
                       f", attempts {bc['attempts']}/{cap_txt}")
+            if failed:
+                suffix += f", speaker_failed {failed} of {bc['attempts']} attempts"
         log.info("search %s: %d evaluations (%d new, %d cached), %d failures %s, GPU %.1f s, "
                  "%.1f s/candidate, %.0f candidates/h, 1k evals = %.1f h, 10k = %.1f h%s",
                  status, stats["evaluations"], stats["non_cached"], stats["cache_hits"],
@@ -848,6 +938,7 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
         strict_state["boundary"] = boundary
         state["n_new"] = int(boundary.get("n_new", strict_state["draws"]) or 0)
         state["n_valid"] = int(boundary.get("n_valid", strict_state["valid"]) or 0)
+        state["n_speaker_invalid"] = int(boundary.get("n_speaker_invalid", 0) or 0)
         state["attempts"] = int(strict_state["attempts"])
         state["n_refused_free"] = int(boundary.get("n_refused_free",
                                                    strict_state["refusals"]) or 0)
@@ -913,6 +1004,9 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
                 state["n_refused_free"] = int(state.get("n_refused_free", 0)) + 1
             if out.category == outcomes.CATEGORY_UNKNOWN:
                 ss["unknown_attempts"] += 1
+            if out.category == outcomes.CATEGORY_SPEAKER:
+                ss["speaker_invalid"] += 1
+                state["n_speaker_invalid"] = int(state.get("n_speaker_invalid", 0)) + 1
         if out.strict_tell_eligible:
             if not replaying and not ev.cached:
                 ss["scored"] += 1
@@ -931,6 +1025,16 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
                     f"Clear hosts (gpu-clean) and continue with --resume")
         elif not ev.cached:
             state["solve_fail_streak"] = 0
+        if not ev.cached and speaker_pipeline_failed(ev):
+            state["speaker_fail_streak"] = int(state.get("speaker_fail_streak", 0)) + 1
+            if state["speaker_fail_streak"] >= MAX_CONSECUTIVE_SPEAKER_FAILURES:
+                terms = ev.terms if isinstance(ev.terms, dict) else {}
+                raise SpeakerUnhealthyError(
+                    f"{state['speaker_fail_streak']} consecutive speaker_v1 refusals (last: "
+                    f"{str(terms.get('speaker_reason'))[:200]}); the whole-speaker pipeline is "
+                    f"unhealthy, not the designs. Fix it (run the smoke) and continue with --resume")
+        elif not ev.cached:
+            state["speaker_fail_streak"] = 0
         return ev, out
 
     def run_strict() -> str:
@@ -1003,7 +1107,7 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
                     break
                 ev, out = strict_eval(space.denormalize(x))
                 slot_replacements: list[list[float]] = []
-                while resample_strict and out.deterministic_refusal:
+                while resample_strict and (out.deterministic_refusal or out.resample):
                     # Name the cap that actually fired (budget/max_evals/strict_draw_cap); only
                     # the per-slot replacement cap gets its own reason.
                     reason = _caps_hit(gen_replaying)
@@ -1064,7 +1168,11 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
                 es.logger.add()
             except Exception:  # noqa: BLE001 - cma's own logging is optional
                 pass
-            gen += 1
+            if not gen_replaying:
+                # Only a generation told for the FIRST time advances the counter: a replayed
+                # generation is already counted in ``boundary`` (resuming used to add it again, so
+                # ``generation``/``pending.generation`` doubled on every resume).
+                gen += 1
             log.info("strict generation %d: best overall %s (%d draws, %d told, stop %r)", gen,
                      None if state["best"] is None else round(state["best"].objective, 4),
                      ss["draws"], ss["told"], ss["stop_reason"])
@@ -1080,7 +1188,7 @@ def search(cfg, run_dir, mode="screen", resume=None, *, backend=None, budget: in
         seed_ev = run_one(space.seed)
         state["seed_ev"] = seed_ev
         log.info("seed J=%.4f terms=%s", seed_ev.objective,
-                 {k: round(v, 4) for k, v in seed_ev.terms.items()})
+                 _loggable_terms(seed_ev.terms))
         cap = int(max_evals) if max_evals else None
 
         def exhausted() -> bool:

@@ -1,5 +1,7 @@
 # Adoption decision and integration contract
 
+> **Superseded for new freestanding horns by the owner, 2026-12-16:** factor 3.0, wall 5, 4 or 3 mm, whichever does not fold. See AGENTS.md and `hornlab_search/mesh/policy.py`. The evidence below is unchanged.
+
 **Decision date:** 2026-11-24 (evidence executed 2026-11-23/24)
 **Owner of the shared files:** the designated integrator; `hornlab_search/config.py` is owned by
 the concurrent 12 kHz orchestrator and was **not edited** by this pass.

@@ -1,0 +1,10 @@
+| config | ok | dofs / cap | mouth W x H mm | depth mm | envelope | driver coupling | note |
+|---|---|---|---|---|---|---|---|
+
+
+| hyb_ab | yes | 4462 / 24000 | 479 x 317 | 275 | fits (exploration) | round, matches the exit |  |
+
+
+| hyb_ba | yes | 4549 / 24000 | 441 x 309 | 291 | fits (exploration) | round, matches the exit |  |
+
+

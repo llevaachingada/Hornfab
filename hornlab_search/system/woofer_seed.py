@@ -433,6 +433,9 @@ def placement_legality(
     woofer_frame_center_y_mm: float = 0.0,
     horn_points_mm: "Any" = None,
     placement_policy: str = "envelope_above",
+    woofer_moving_diameter_mm: float | None = None,
+    woofer_xmech_mm: float | None = None,
+    woofer_surround_height_mm: float | None = None,
 ) -> PlacementCheck:
     """Spacing + 3-D AABB collision/clearance check for one mechanical placement.
 
@@ -459,20 +462,36 @@ def placement_legality(
             envelope, cabinet, layout=layout, clearance_mm=gap,
             woofer_frame_radius_mm=woofer_frame_radius_mm,
             woofer_frame_center_y_mm=frame_cy)
-    elif placement_policy == "seated_overhang":
+    elif placement_policy in ("seated_overhang", "freestanding"):
         from hornlab_search.system.assembly_pose import min_legal_dy_mm
 
-        if horn_points_mm is None:
+        if horn_points_mm is None and placement_policy == "seated_overhang":
             raise ValueError(
                 "placement_policy='seated_overhang' needs the full-domain horn points; "
                 "a bbox cannot show that only the throat is over the cabinet top")
-        derived = min_legal_dy_mm(
-            horn_points_mm, dz_mm=dz, clearance_mm=gap,
-            cabinet={"external_width_mm": float(cabinet.external_width_mm),
-                     "external_height_mm": float(cabinet.external_height_mm),
-                     "external_depth_mm": float(cabinet.external_depth_mm)},
-            dx_mm=dx)
-        if derived is None:
+        derived = None
+        if horn_points_mm is not None:
+            derived = min_legal_dy_mm(
+                horn_points_mm, dz_mm=dz, clearance_mm=gap,
+                cabinet={"external_width_mm": float(cabinet.external_width_mm),
+                         "external_height_mm": float(cabinet.external_height_mm),
+                         "external_depth_mm": float(cabinet.external_depth_mm)},
+                dx_mm=dx)
+        if placement_policy == "freestanding":
+            # Seed only, never a gate (owner 2026-12-14): below-top / forward /
+            # cone-overlapping poses are decided by the exact finite-volume
+            # check below, not by this derived height and not by AABB overlap.
+            dy_min = derived if derived is not None else float("nan")
+            notes.append(
+                "freestanding: min_legal_dy is a seed only, not a gate; "
+                "front-view/AABB overlap is broad-phase uncertainty, exact "
+                "3-D clearance decides")
+            if derived is None:
+                notes.append(
+                    f"cantilever seed unavailable at dz={dz:.1f} mm (no horn "
+                    "geometry over the cabinet top); explicit dy is sampled "
+                    "and support stays UNPROVEN")
+        elif derived is None:
             dy_min = math.inf
             notes.append(
                 f"cantilever: dz={dz:.1f} mm leaves no horn geometry over the cabinet top; "
@@ -481,11 +500,12 @@ def placement_legality(
             dy_min = derived
     else:
         raise ValueError(
-            f"placement_policy must be 'envelope_above' or 'seated_overhang', "
-            f"got {placement_policy!r}")
+            f"placement_policy must be 'envelope_above', 'seated_overhang' or "
+            f"'freestanding', got {placement_policy!r}")
 
     reasons: list[str] = []
-    if math.isfinite(dy_min) and dy + 1e-9 < dy_min:
+    if placement_policy != "freestanding" and math.isfinite(dy_min) \
+            and dy + 1e-9 < dy_min:
         reasons.append(
             f"illegal spacing: dy={dy:.1f} mm < derived-legal minimum {dy_min:.1f} mm "
             f"(placement_policy={placement_policy}; real horn geometry + cabinet frame + "
@@ -511,7 +531,7 @@ def placement_legality(
             "3-D AABB overlap on every axis without the required "
             f"{gap:.1f} mm clearance (gaps x={gaps['x']:.1f}, y={gaps['y']:.1f}, "
             f"z={gaps['z']:.1f} mm)")
-        if placement_policy == "seated_overhang":
+        if placement_policy in ("seated_overhang", "freestanding"):
             # Broad phase only: a mouth hanging in front of the baffle overlaps the box
             # silhouette while the solids stay apart. The exact triangle-vs-cabinet check
             # runs at stage time and is the only collision authority.
@@ -538,12 +558,112 @@ def placement_legality(
         gaps["woofer_frame"] = float(frame_gap)
         min_clearance = min(min_clearance, frame_gap)
         if frame_gap < gap - 1e-9:
-            reasons.append(
-                f"woofer frame clearance {frame_gap:.1f} mm < required {gap:.1f} mm")
+            if placement_policy == "freestanding":
+                notes.append(
+                    f"woofer-frame AABB overlap ({frame_gap:.1f} mm axis gap) is "
+                    "broad-phase uncertainty only; exact frame/sweep solids decide")
+            else:
+                reasons.append(
+                    f"woofer frame clearance {frame_gap:.1f} mm < required {gap:.1f} mm")
 
-    accepted = not reasons
+    exact_status: str | None = None
+    if placement_policy == "freestanding":
+        # Narrow phase with the existing exact routines on the stored horn
+        # surface (envelope mesh_path).  AABB overlap alone never refuses;
+        # a true penetration / sub-clearance exact distance does.  Missing
+        # surface or driver dimensions stay UNPROVEN, never PASS.
+        exact_status = "UNPROVEN"
+        reasons = []
+        mesh_path = getattr(envelope, "mesh_path", None)
+        if mesh_path and Path(mesh_path).is_file():
+            from hornlab_search.system.boundarylab import collision as _K
+            from hornlab_search.system.placement.feasibility import (
+                DriverGeometry as _DG, Prism as _Prism, cone_sweep_prism as _sweep,
+                triangle_prism_distance as _tpd)
+
+            placed = _K.transform_surface(
+                _K.read_surface(mesh_path, label="horn"),
+                translation_mm=(dx, dy, dz))
+            cab_box = _K.box_from_cabinet_mm(
+                width_mm=w, height_mm=h, depth_mm=d)
+            cab_rep = _K.triangle_surface_box_distance_v2(
+                placed, cab_box, cutoff_m=max(0.05, 4.0 * gap / 1e3))
+            exact_gaps = {"cabinet": float(cab_rep["min_distance_m"]) * 1e3}
+            violations: list[str] = []
+            if bool(cab_rep["intersecting"]) \
+                    or float(cab_rep["min_distance_m"]) * 1e3 < gap - 1e-9 \
+                    or not bool(cab_rep["exact"]):
+                if bool(cab_rep["intersecting"]) \
+                        or float(cab_rep["min_distance_m"]) * 1e3 < gap - 1e-9:
+                    violations.append(
+                        f"exact horn-vs-cabinet clearance "
+                        f"{exact_gaps['cabinet']:.3f} mm < required {gap:.1f} mm")
+            if woofer_frame_radius_mm is not None \
+                    and woofer_rear_depth_mm is not None:
+                frame_prism = _Prism(
+                    centre_xy_mm=(0.0, frame_cy),
+                    radius_mm=float(woofer_frame_radius_mm),
+                    z0_mm=-float(woofer_rear_depth_mm), z1_mm=0.0,
+                    label="woofer_frame_exact")
+                finfo = _tpd(placed, frame_prism, cutoff_m=0.05)
+                exact_gaps["woofer_frame_exact_mm"] = \
+                    float(finfo["min_distance_m"]) * 1e3
+                if bool(finfo["intersecting"]) \
+                        or float(finfo["min_distance_m"]) * 1e3 < gap - 1e-9:
+                    violations.append(
+                        f"exact horn-vs-woofer-frame clearance "
+                        f"{exact_gaps['woofer_frame_exact_mm']:.3f} mm "
+                        f"< required {gap:.1f} mm")
+            else:
+                notes.append("exact woofer-frame dimensions missing; frame UNPROVEN")
+                violations = violations  # cabinet result still counts
+            sweep_driver = _DG(
+                driver_id="freestanding-seed",
+                frame_od_mm=(None if woofer_frame_radius_mm is None
+                             else 2.0 * float(woofer_frame_radius_mm)),
+                depth_mm=woofer_rear_depth_mm,
+                moving_diameter_mm=woofer_moving_diameter_mm,
+                xmech_mm=woofer_xmech_mm,
+                surround_height_mm=woofer_surround_height_mm)
+
+            from hornlab_search.system.placement.contract import freestanding_policy as _fsp
+            _policy = _fsp(dz_bounds_mm=(-1e5, 1e5), dy_bounds_mm=(-1e5, 1e5))
+            sweep = _sweep(sweep_driver, y_w_mm=frame_cy, policy=_policy)
+            if sweep["prism"] is None:
+                notes.append(f"cone sweep UNPROVEN: {sweep['reason']}")
+                sweep_unproven = True
+            else:
+                sweep_unproven = False
+                sinfo = _tpd(placed, sweep["prism"], cutoff_m=0.05)
+                exact_gaps["cone_sweep_mm"] = \
+                    float(sinfo["min_distance_m"]) * 1e3
+                if bool(sinfo["intersecting"]) \
+                        or float(sinfo["min_distance_m"]) <= 1e-9:
+                    violations.append(
+                        "exact horn material inside the finite cone sweep "
+                        "(surround + xmech + c_req)")
+            notes.append("exact gaps mm: " + ", ".join(
+                f"{k}={v:.3f}" for k, v in exact_gaps.items()))
+            if violations:
+                reasons = violations
+                exact_status = "FAIL"
+            elif sweep_unproven or woofer_frame_radius_mm is None \
+                    or woofer_rear_depth_mm is None:
+                exact_status = "UNPROVEN"
+            else:
+                # Cabinet non-exact lower bound below gap without violation
+                # evidence stays UNPROVEN rather than PASS.
+                exact_status = "PASS" if bool(cab_rep["exact"]) else "UNPROVEN"
+        else:
+            notes.append("no stored horn surface (mesh_path missing); "
+                         "freestanding clearance UNPROVEN")
+
+    accepted = (exact_status == "PASS") if exact_status is not None \
+        else not reasons
     return PlacementCheck(
-        accepted=accepted, status="PASS" if accepted else "FAIL",
+        accepted=accepted,
+        status=(exact_status if exact_status is not None
+                else ("PASS" if accepted else "FAIL")),
         reasons=tuple(reasons), dy_min_mm=dy_min,
         transform=mount_transform(dx_mm=dx, dy_mm=dy, dz_mm=dz),
         horn_bbox_mm=horn_bbox, cabinet_bbox_mm=cab_bbox, gaps_mm=gaps,
@@ -1305,14 +1425,14 @@ def run_seed_screen(
             "no usable stored horn fingerprint plane: "
             + "; ".join(r for fp in fingerprints.values() for r in fp.reasons))
 
-    if placement_policy not in ("envelope_above", "seated_overhang"):
+    if placement_policy not in ("envelope_above", "seated_overhang", "freestanding"):
         raise ValueError(
-            f"placement_policy must be 'envelope_above' or 'seated_overhang', "
-            f"got {placement_policy!r}")
+            f"placement_policy must be 'envelope_above', 'seated_overhang' or "
+            f"'freestanding', got {placement_policy!r}")
     env = envelope if envelope is not None else derive_horn_envelope(
         asset, full_domain_provenance=full_domain_provenance)
     horn_points_mm = None
-    if placement_policy == "seated_overhang":
+    if placement_policy in ("seated_overhang", "freestanding"):
         from hornlab_search.system.assembly_pose import load_horn_points_mm
 
         env_mesh = getattr(env, "mesh_path", None)
@@ -1497,6 +1617,12 @@ def run_seed_screen(
                             cabinet={"external_width_mm": float(point.external_width_mm),
                                      "external_height_mm": float(point.external_height_mm),
                                      "external_depth_mm": float(point.external_depth_mm)})
+                        if dy_min is None and placement_policy == "freestanding":
+                            # Seed unavailable (all points forward): sample the
+                            # explicit above-top height instead of discarding
+                            # the pose; support stays UNPROVEN in the row.
+                            dy_min = (float(point.external_height_mm) / 2.0
+                                      + float(clearance_mm) - float(env.y_min_mm))
                         if dy_min is None:
                             counts["placements_rejected"] += 1
                             ledger.append({
@@ -1507,6 +1633,7 @@ def run_seed_screen(
                                     "over the cabinet top; an explicit mount would be "
                                     "needed and is not modelled by this screen"]})
                             continue
+                    _g = entry.driver.geometry_mm
                     check = placement_legality(
                         env, point, dx_mm=0.0, dy_mm=dy_min, dz_mm=float(dz),
                         layout=assembly.horn_layout, clearance_mm=clearance_mm,
@@ -1514,8 +1641,16 @@ def run_seed_screen(
                         woofer_rear_depth_mm=rear_depth,
                         woofer_frame_center_y_mm=float(panel_fit["driver_y_m"]) * 1e3,
                         horn_points_mm=horn_points_mm,
-                        placement_policy=placement_policy)
-                    if not check.accepted:
+                        placement_policy=placement_policy,
+                        woofer_moving_diameter_mm=(
+                            2.0 * math.sqrt(entry.cone.sd_m2 / math.pi) * 1e3
+                            if entry.cone.sd_m2 and entry.cone.sd_m2 > 0 else None),
+                        woofer_xmech_mm=getattr(_g, "xmech_mm", None),
+                        woofer_surround_height_mm=getattr(
+                            _g, "surround_height_mm", None))
+                    if check.status == "FAIL" or (
+                            placement_policy != "freestanding"
+                            and not check.accepted):
                         counts["placements_rejected"] += 1
                         ledger.append({
                             "stage": "placement", "driver_id": entry.driver_id,
@@ -1565,14 +1700,20 @@ def run_seed_screen(
                             "dy_min_mm": float(dy_min),
                             "translation_mm": [0.0, float(dy_min), float(dz)],
                             "placement_policy": placement_policy,
-                            "support": ("seated_on_cabinet_top" if check.accepted else None),
+                            "placement_status": check.status,
+                            "support": (None if placement_policy == "freestanding"
+                                        else ("seated_on_cabinet_top"
+                                              if check.accepted else None)),
                             "transform": [list(r) for r in check.transform],
                             "woofer_frame_center_y_mm": check.woofer_frame_center_y_mm,
                             "min_clearance_mm": check.min_clearance_mm,
                             "gaps_mm": dict(check.gaps_mm),
                             "aabb_overlaps": check.aabb_overlaps,
                             "notes": list(check.notes),
-                            "requires_exact_clearance": bool(check.aabb_overlaps),
+                            "requires_exact_clearance": bool(
+                                check.aabb_overlaps
+                                or (placement_policy == "freestanding"
+                                    and check.status != "PASS")),
                         },
                         "match": {
                             "H": planes["H"].to_dict(),
@@ -1587,7 +1728,9 @@ def run_seed_screen(
                                 "driver_and_brace"].startswith("FAIL"),
                             "f3_gate": bool(box_eval["f3_ok"]),
                             "bl_panel_fit": True,
-                            "placement_legal": True,
+                            "placement_legal": (check.status == "PASS"
+                                                if placement_policy == "freestanding"
+                                                else True),
                             "xo_data": True,
                         },
                         "lf": dict(lf),
@@ -1595,7 +1738,8 @@ def run_seed_screen(
                         "data_quality": (
                             "SCREEN_MAGNITUDE level-only match; LF SCREEN_MAGNITUDE; "
                             "placement derived from real envelope; no coherent/phase claim"),
-                        "status": "PASS",
+                        "status": (check.status
+                                   if placement_policy == "freestanding" else "PASS"),
                     })
                     kept.append(row)
                     counts["candidates_kept"] += 1
@@ -1719,12 +1863,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--shortlist-size", type=int, default=DEFAULT_SHORTLIST_SIZE)
     parser.add_argument("--ts-dir", default=str(DEFAULT_TS_DIR))
     parser.add_argument("--geometry-dir", default=str(DEFAULT_GEOMETRY_DIR))
-    parser.add_argument("--placement-policy", default="envelope_above",
-                        choices=("envelope_above", "seated_overhang"),
-                        help="'envelope_above' keeps the whole horn envelope above the "
-                             "cabinet top; 'seated_overhang' lets the mouth hang in front "
-                             "of the baffle and derives the closest legal height from the "
-                             "real horn mesh (exact clearance is still proven at stage time)")
+    parser.add_argument("--placement-policy", default="freestanding",
+                        choices=("envelope_above", "seated_overhang", "freestanding"),
+                        help="'freestanding' (owner 2026-12-14, default for new "
+                             "discovery requests) allows front-view overlap "
+                             "including of the cone -- only exact 3-D penetration / "
+                             "inadequate clearance / sweep interference refuses, and "
+                             "missing surface/driver data stays UNPROVEN; "
+                             "'envelope_above' (legacy flush control, explicit "
+                             "selection/historical replay only) keeps the whole horn "
+                             "envelope above the cabinet top; 'seated_overhang' lets "
+                             "the mouth hang in front of the baffle and derives the "
+                             "closest legal height from the real horn mesh (exact "
+                             "clearance is still proven at stage time)")
     args = parser.parse_args(argv)
 
     spec_doc = yaml.safe_load(Path(args.spec).read_text(encoding="utf-8"))

@@ -1,0 +1,102 @@
+[
+  {
+    "dataset": "celestion_cdx1_1720_pwt",
+    "source_image": "sources\\cache\\celestion_cdx1_1720\\CDX1-1720_PWT_curve-1.jpg",
+    "source_sha256": "b8b44fdafda21f126589d0853aa1f20577f73356bb79d158b50b890268cb8f15",
+    "model": "CDX1-1720",
+    "condition": "PWT",
+    "note": "",
+    "frame": [
+      34,
+      375,
+      72,
+      927
+    ],
+    "x_cal": "log10f=1.048398+0.003509*px",
+    "spl_cal": "dB=126.979472+-0.205279*px",
+    "z_cal": "ohm=76.979472+-0.205279*px",
+    "spl_range_db": [
+      85.0,
+      105.12
+    ],
+    "z_range_ohm": [
+      7.7,
+      12.83
+    ]
+  },
+  {
+    "dataset": "celestion_cdx1_1720_horn",
+    "source_image": "sources\\cache\\celestion_cdx1_1720\\CDX1-1720_curve-1.jpg",
+    "source_sha256": "b20b8b0d73ea43feef4d57cb8d51d15c08f87e63403bd34a3c2b7fe305187cb7",
+    "model": "CDX1-1720",
+    "condition": "horn (model not printed)",
+    "note": "",
+    "frame": [
+      34,
+      375,
+      72,
+      927
+    ],
+    "x_cal": "log10f=1.048398+0.003509*px",
+    "spl_cal": "dB=126.979472+-0.205279*px",
+    "z_cal": "ohm=76.979472+-0.205279*px",
+    "spl_range_db": [
+      70.22,
+      108.94
+    ],
+    "z_range_ohm": [
+      7.7,
+      12.42
+    ]
+  },
+  {
+    "dataset": "celestion_cdx1_1425_pwt",
+    "source_image": "sources\\cache\\celestion_cdx1_1425\\CDX1-1425_PWT_curve-1.jpg",
+    "source_sha256": "d3cc96555b130a5c7c7d02029bd643b317bbc83aa651054d5a04d01696116a47",
+    "model": "CDX1-1425",
+    "condition": "PWT",
+    "note": "SPL axis printed 40 dB above the horn sheets; absolute level not comparable",
+    "frame": [
+      34,
+      375,
+      72,
+      927
+    ],
+    "x_cal": "log10f=1.048398+0.003509*px",
+    "spl_cal": "dB=166.979472+-0.205279*px",
+    "z_cal": "ohm=76.979472+-0.205279*px",
+    "spl_range_db": [
+      126.44,
+      141.22
+    ],
+    "z_range_ohm": [
+      7.49,
+      9.75
+    ]
+  },
+  {
+    "dataset": "celestion_cdx1_1425_horn",
+    "source_image": "sources\\cache\\celestion_cdx1_1425\\CDX1-1425_curve-1.jpg",
+    "source_sha256": "6631f8cea01d014560d234356c670d7587513ed6cd95a6b4e80143eb260f7b8a",
+    "model": "CDX1-1425",
+    "condition": "horn (model not printed)",
+    "note": "",
+    "frame": [
+      34,
+      375,
+      72,
+      927
+    ],
+    "x_cal": "log10f=1.048398+0.003509*px",
+    "spl_cal": "dB=126.979472+-0.205279*px",
+    "z_cal": "ohm=76.979472+-0.205279*px",
+    "spl_range_db": [
+      78.53,
+      106.14
+    ],
+    "z_range_ohm": [
+      7.49,
+      9.75
+    ]
+  }
+]

@@ -199,7 +199,13 @@ def recompute_bounds_hash(payload: Mapping[str, Any]) -> str:
 
 def score_payload(*, objective_version: int, brief_hash: str, score_hash: str,
                   score_module: str | None = None) -> dict:
-    """Canonical score payload.  Objective version alone is never sufficient."""
+    """Canonical score payload.  Objective version alone is never sufficient.
+
+    ``brief_hash`` is an opaque token here by design: existing score identities pass the legacy
+    ``Brief.brief_hash()`` and must keep doing so. New cohort/BO identity work should pass
+    ``objective.replay.brief_content_hash`` explicitly through a new identity field/version; never
+    swap the token in place (that would silently rewrite stored score identities).
+    """
     try:
         version = int(objective_version)
     except (TypeError, ValueError) as exc:

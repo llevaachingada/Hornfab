@@ -1,0 +1,1113 @@
+﻿{
+  "records": [
+    {
+      "component_id": "2451H-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "JBL Professional",
+      "model": "2451H/J",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": null,
+      "sensitivity_db": 111.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.6364,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "min_crossover",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "1cec1d89cdaf6a3f",
+      "interface": {
+        "nominal_exit": "1.5 in",
+        "actual_exit_diameter_mm": 38.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "none",
+        "mounting": "4 x 1/4-20 threaded holes on 114 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "2451J-16",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "JBL Professional",
+      "model": "2451H/J",
+      "impedance_ohm": 16.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": null,
+      "sensitivity_db": 111.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.6364,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "min_crossover",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "b1a4087da03b92e3",
+      "interface": {
+        "nominal_exit": "1.5 in",
+        "actual_exit_diameter_mm": 38.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "none",
+        "mounting": "4 x 1/4-20 threaded holes on 114 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "4590-16",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "BMS Speakers",
+      "model": "4590",
+      "impedance_ohm": 16.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 300.0,
+      "sensitivity_db": 118.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.5455,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "power_rating",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "2007c79d2b391703",
+      "interface": {
+        "nominal_exit": "2 in",
+        "actual_exit_diameter_mm": 50.8,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "4 x M6 on 101.6 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "4590-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "BMS Speakers",
+      "model": "4590",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 300.0,
+      "sensitivity_db": 118.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.5455,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "power_rating",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "ba022e306c2f9149",
+      "interface": {
+        "nominal_exit": "2 in",
+        "actual_exit_diameter_mm": 50.8,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "4 x M6 on 101.6 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "Axi2050-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "Celestion",
+      "model": "Axi2050",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": null,
+      "sensitivity_db": 108.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.5455,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "min_crossover",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "89434a3b949fa631",
+      "interface": {
+        "nominal_exit": "2 in",
+        "actual_exit_diameter_mm": 50.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "4 x M6 on 102 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "CDX1-1010-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "Celestion",
+      "model": "CDX1-1010",
+      "impedance_ohm": 8.0,
+      "price_usd": 52.5,
+      "price_tier": "under_75",
+      "availability": "in_stock",
+      "min_crossover_hz": 2200.0,
+      "sensitivity_db": 107.0,
+      "physical_size_mm": 90.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "00fc51fb3a1d3a69",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "screw fitting, 35 mm (1.38 in) thread diameter (thread pitch not stated on the page)",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "CDX1-1412-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "Celestion",
+      "model": "CDX1-1412",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 2000.0,
+      "sensitivity_db": 106.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.6364,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "b52cc82387453296",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "2 x M5 on 52 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "CDX1-1425-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "Celestion",
+      "model": "CDX1-1425",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "back_ordered",
+      "min_crossover_hz": 2500.0,
+      "sensitivity_db": 108.0,
+      "physical_size_mm": 90.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.7273,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "price"
+      ],
+      "identity_key": "a5301b263c2d9ed5",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "2 x M6 on 76 mm (3 in) PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "CDX14-3050-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "Celestion",
+      "model": "CDX14-3050",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 1000.0,
+      "sensitivity_db": 106.5,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.6364,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "0b50c437d4021b45",
+      "interface": {
+        "nominal_exit": "1.4 in",
+        "actual_exit_diameter_mm": 36.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "4 x M6 on 102 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "CDX20-3000-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "Celestion",
+      "model": "CDX20-3000",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 800.0,
+      "sensitivity_db": 107.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.6364,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "62c3fd559ffb84ab",
+      "interface": {
+        "nominal_exit": "2 in",
+        "actual_exit_diameter_mm": 50.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "4 x M6 on 102 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "D2200Ph-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "PRV Audio",
+      "model": "D2200Ph",
+      "impedance_ohm": 8.0,
+      "price_usd": 69.91,
+      "price_tier": "under_75",
+      "availability": "in_stock",
+      "min_crossover_hz": 800.0,
+      "sensitivity_db": 107.0,
+      "physical_size_mm": 133.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "19b1bf7f8634bdf0",
+      "interface": {
+        "nominal_exit": "2 in",
+        "actual_exit_diameter_mm": 50.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "4 x M6 on 101.6 mm (4 in) bolt circle",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "D290Py-B-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "PRV Audio",
+      "model": "D290Py-B",
+      "impedance_ohm": 8.0,
+      "price_usd": 69.91,
+      "price_tier": "under_75",
+      "availability": "in_stock",
+      "min_crossover_hz": 1000.0,
+      "sensitivity_db": 109.0,
+      "physical_size_mm": 120.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "7f7a211b3e348af0",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.4,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "2 x M6 on 76.2 mm (3 in) bolt circle + 3 x M6 on 61.1 mm (2.4 in) bolt circle",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "DE10-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "B&C Speakers",
+      "model": "DE10",
+      "impedance_ohm": 8.0,
+      "price_usd": 62.1,
+      "price_tier": "under_75",
+      "availability": "in_stock",
+      "min_crossover_hz": 2500.0,
+      "sensitivity_db": 107.0,
+      "physical_size_mm": 90.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "94f81417d6622e6a",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "2 x M5 180 deg on 76 mm (3 in) PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "DE1085TN-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "B&C Speakers",
+      "model": "DE1085TN",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 800.0,
+      "sensitivity_db": 109.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.6364,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "d00dba6927f2bc55",
+      "interface": {
+        "nominal_exit": "2 in",
+        "actual_exit_diameter_mm": 50.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "4 x M6 on 102 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "DE1090TN-16",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "B&C Speakers",
+      "model": "DE1090TN",
+      "impedance_ohm": 16.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 800.0,
+      "sensitivity_db": 109.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.6364,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "e7ee5c74c1e43575",
+      "interface": {
+        "nominal_exit": "1.4 in",
+        "actual_exit_diameter_mm": 36.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "4 x M6 on 102 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "DE160-8",
+      "kind": "compression_driver",
+      "registry": "extension",
+      "manufacturer": "B&C Speakers",
+      "model": "DE160",
+      "impedance_ohm": 8.0,
+      "price_usd": 121.2,
+      "price_tier": "75_to_125",
+      "availability": "unknown",
+      "min_crossover_hz": 2000.0,
+      "sensitivity_db": 107.0,
+      "physical_size_mm": 102.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "10a9831d5d5afca6",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "2 x M6 180 deg on 76 mm (3 in) PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "DE250-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "B&C Speakers",
+      "model": "DE250",
+      "impedance_ohm": 8.0,
+      "price_usd": 137.46,
+      "price_tier": "125_to_200",
+      "availability": "unknown",
+      "min_crossover_hz": 1600.0,
+      "sensitivity_db": 108.5,
+      "physical_size_mm": 120.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat"
+      ],
+      "identity_key": "73480d63f0b57f6d",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "2 x M6 180 deg on 76 mm PCD + 3 x M6 120 deg on 57 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "HD1480T-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "Eighteen Sound",
+      "model": "HD1480T",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 800.0,
+      "sensitivity_db": 109.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.5455,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "mounting",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "316e178ba1191b6e",
+      "interface": {
+        "nominal_exit": "1.4 in",
+        "actual_exit_diameter_mm": 35.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "unpublished",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm",
+          "mounting"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "HF108-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "FaitalPRO",
+      "model": "HF108",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 1300.0,
+      "sensitivity_db": 109.0,
+      "physical_size_mm": 87.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.8182,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "price"
+      ],
+      "identity_key": "6126a44ddfcc0410",
+      "interface": {
+        "nominal_exit": "1 in",
+        "actual_exit_diameter_mm": 25.4,
+        "exit_angle_deg": 31.0,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "conical",
+        "mounting": "2 x M5 on 76 mm PCD",
+        "unresolved": [
+          "exit_angle_convention",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "HF1440-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "FaitalPRO",
+      "model": "HF1440",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 700.0,
+      "sensitivity_db": 109.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.7273,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "429205a3dc6f60de",
+      "interface": {
+        "nominal_exit": "1.4 in",
+        "actual_exit_diameter_mm": 35.8,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "combined_exit",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "none",
+        "mounting": "4 x M6 on 102 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "HF146-16",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "FaitalPRO",
+      "model": "HF146",
+      "impedance_ohm": 16.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 900.0,
+      "sensitivity_db": 109.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.7273,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "3e328b7649d5277e",
+      "interface": {
+        "nominal_exit": "1.4 in",
+        "actual_exit_diameter_mm": 35.6,
+        "exit_angle_deg": 29.0,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "conical",
+        "mounting": "4 x M6 on 102 mm PCD",
+        "unresolved": [
+          "exit_angle_convention",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "HF200-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "FaitalPRO",
+      "model": "HF200",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 900.0,
+      "sensitivity_db": 109.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.7273,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "e122cc5b3bff2095",
+      "interface": {
+        "nominal_exit": "2 in",
+        "actual_exit_diameter_mm": 50.8,
+        "exit_angle_deg": 24.0,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "conical",
+        "mounting": "4 x M6 on 102 mm PCD",
+        "unresolved": [
+          "exit_angle_convention",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "HMF200-8",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "FaitalPRO",
+      "model": "HMF200",
+      "impedance_ohm": 8.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 450.0,
+      "sensitivity_db": 108.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.7273,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "af52e273a6247462",
+      "interface": {
+        "nominal_exit": "2 in",
+        "actual_exit_diameter_mm": 50.8,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "combined_exit",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "none",
+        "mounting": "4 x M6 on 102 mm PCD",
+        "unresolved": [
+          "exit_angle_deg",
+          "adaptation_throat_length_mm"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "ND1460A-16",
+      "kind": "compression_driver",
+      "registry": "production",
+      "manufacturer": "Eighteen Sound",
+      "model": "ND1460A",
+      "impedance_ohm": 16.0,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": 800.0,
+      "sensitivity_db": 110.0,
+      "physical_size_mm": null,
+      "net_volume_l": null,
+      "evidence_completeness": 0.5455,
+      "evidence_missing": [
+        "exit_angle_convention",
+        "adaptation_throat",
+        "mounting",
+        "body_dimensions",
+        "price"
+      ],
+      "identity_key": "a6d22fa371a44ae9",
+      "interface": {
+        "nominal_exit": "1.4 in",
+        "actual_exit_diameter_mm": 35.0,
+        "exit_angle_deg": null,
+        "exit_angle_convention": "unknown",
+        "angle_is_canonical_scalar": false,
+        "adaptation_throat": "unknown",
+        "mounting": "unpublished",
+        "unresolved": [
+          "exit_angle_deg",
+          "exit_angle_convention",
+          "adaptation_throat",
+          "adaptation_throat_length_mm",
+          "mounting"
+        ]
+      },
+      "cabinet": null
+    },
+    {
+      "component_id": "faitalpro_10pr300",
+      "kind": "woofer",
+      "registry": "system_catalog",
+      "manufacturer": "FaitalPRO",
+      "model": "FaitalPRO 10PR300",
+      "impedance_ohm": null,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": null,
+      "sensitivity_db": 98.0,
+      "physical_size_mm": 261.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.9,
+      "evidence_missing": [
+        "price"
+      ],
+      "identity_key": "43738ffd4b144caa",
+      "interface": null,
+      "cabinet": {
+        "cutout_mm": 232.0,
+        "frame_od_mm": 261.0,
+        "depth_mm": 115.3,
+        "complete_for_installed_bem": false,
+        "missing_fields": [
+          "cone_depth_mm",
+          "surround_width_mm",
+          "dust_cap_diameter_mm",
+          "mounting_depth_behind_baffle_mm"
+        ]
+      }
+    },
+    {
+      "component_id": "faitalpro_10pr320",
+      "kind": "woofer",
+      "registry": "system_catalog",
+      "manufacturer": "FaitalPRO",
+      "model": "FaitalPRO 10PR320",
+      "impedance_ohm": null,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": null,
+      "sensitivity_db": 96.0,
+      "physical_size_mm": 261.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.9,
+      "evidence_missing": [
+        "price"
+      ],
+      "identity_key": "85b4765ef965e295",
+      "interface": null,
+      "cabinet": {
+        "cutout_mm": 230.0,
+        "frame_od_mm": 261.0,
+        "depth_mm": 110.0,
+        "complete_for_installed_bem": false,
+        "missing_fields": [
+          "cone_depth_mm",
+          "surround_width_mm",
+          "dust_cap_diameter_mm",
+          "mounting_depth_behind_baffle_mm"
+        ]
+      }
+    },
+    {
+      "component_id": "faitalpro_12pr300",
+      "kind": "woofer",
+      "registry": "system_catalog",
+      "manufacturer": "FaitalPRO",
+      "model": "FaitalPRO 12PR300",
+      "impedance_ohm": null,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": null,
+      "sensitivity_db": 99.0,
+      "physical_size_mm": 315.2,
+      "net_volume_l": null,
+      "evidence_completeness": 0.9,
+      "evidence_missing": [
+        "price"
+      ],
+      "identity_key": "a85d350f7230eca7",
+      "interface": null,
+      "cabinet": {
+        "cutout_mm": 283.0,
+        "frame_od_mm": 315.2,
+        "depth_mm": 140.6,
+        "complete_for_installed_bem": false,
+        "missing_fields": [
+          "cone_depth_mm",
+          "surround_width_mm",
+          "dust_cap_diameter_mm",
+          "mounting_depth_behind_baffle_mm"
+        ]
+      }
+    },
+    {
+      "component_id": "faitalpro_12pr320",
+      "kind": "woofer",
+      "registry": "system_catalog",
+      "manufacturer": "FaitalPRO",
+      "model": "FaitalPRO 12PR320",
+      "impedance_ohm": null,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": null,
+      "sensitivity_db": 97.0,
+      "physical_size_mm": 316.0,
+      "net_volume_l": null,
+      "evidence_completeness": 0.9,
+      "evidence_missing": [
+        "price"
+      ],
+      "identity_key": "936f6c72f0b97a42",
+      "interface": null,
+      "cabinet": {
+        "cutout_mm": 282.0,
+        "frame_od_mm": 316.0,
+        "depth_mm": 135.0,
+        "complete_for_installed_bem": false,
+        "missing_fields": [
+          "cone_depth_mm",
+          "surround_width_mm",
+          "dust_cap_diameter_mm",
+          "mounting_depth_behind_baffle_mm"
+        ]
+      }
+    },
+    {
+      "component_id": "faitalpro_8pr155",
+      "kind": "woofer",
+      "registry": "system_catalog",
+      "manufacturer": "FaitalPRO",
+      "model": "FaitalPRO 8PR155",
+      "impedance_ohm": null,
+      "price_usd": null,
+      "price_tier": null,
+      "availability": "unknown",
+      "min_crossover_hz": null,
+      "sensitivity_db": 97.0,
+      "physical_size_mm": 223.7,
+      "net_volume_l": null,
+      "evidence_completeness": 0.9,
+      "evidence_missing": [
+        "price"
+      ],
+      "identity_key": "b193df2eb3d7e0b1",
+      "interface": null,
+      "cabinet": {
+        "cutout_mm": 183.0,
+        "frame_od_mm": 223.7,
+        "depth_mm": 98.5,
+        "complete_for_installed_bem": false,
+        "missing_fields": [
+          "cone_depth_mm",
+          "surround_width_mm",
+          "dust_cap_diameter_mm",
+          "mounting_depth_behind_baffle_mm"
+        ]
+      }
+    },
+    {
+      "component_id": "prv_10w650a",
+      "kind": "woofer",
+      "registry": "system_catalog",
+      "manufacturer": "PRV Audio",
+      "model": "PRV Audio 10W650A",
+      "impedance_ohm": null,
+      "price_usd": 77.91,
+      "price_tier": "75_to_125",
+      "availability": "in_stock",
+      "min_crossover_hz": null,
+      "sensitivity_db": 97.0,
+      "physical_size_mm": 257.0,
+      "net_volume_l": null,
+      "evidence_completeness": 1.0,
+      "evidence_missing": [],
+      "identity_key": "33d6e297b96232fd",
+      "interface": null,
+      "cabinet": {
+        "cutout_mm": 235.0,
+        "frame_od_mm": 257.0,
+        "depth_mm": 110.0,
+        "complete_for_installed_bem": false,
+        "missing_fields": [
+          "cone_depth_mm",
+          "surround_width_mm",
+          "dust_cap_diameter_mm",
+          "mounting_depth_behind_baffle_mm"
+        ]
+      }
+    }
+  ],
+  "rejected": []
+}

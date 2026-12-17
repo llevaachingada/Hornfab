@@ -26,6 +26,7 @@ from ..types import Evaluation
 
 CATEGORY_COMPLETE = "complete_score"
 CATEGORY_MEASURED_GATE = "measured_gate"
+CATEGORY_SPEAKER = "speaker_invalid"
 CATEGORY_GEOMETRY = "geometry_refusal"
 CATEGORY_ENVELOPE = "envelope_refusal"
 CATEGORY_RESOURCE = "resource_refusal"
@@ -33,7 +34,7 @@ CATEGORY_TRANSIENT = "transient"
 CATEGORY_METRIC = "metric_error"
 CATEGORY_UNKNOWN = "unknown_error"
 
-CATEGORIES = (CATEGORY_COMPLETE, CATEGORY_MEASURED_GATE, CATEGORY_GEOMETRY,
+CATEGORIES = (CATEGORY_COMPLETE, CATEGORY_MEASURED_GATE, CATEGORY_SPEAKER, CATEGORY_GEOMETRY,
               CATEGORY_ENVELOPE, CATEGORY_RESOURCE, CATEGORY_TRANSIENT, CATEGORY_METRIC,
               CATEGORY_UNKNOWN)
 
@@ -42,6 +43,11 @@ DETERMINISTIC_CATEGORIES = (CATEGORY_GEOMETRY, CATEGORY_ENVELOPE, CATEGORY_RESOU
 
 #: Infrastructure categories eligible for same-candidate retry then resumable stop.
 INFRASTRUCTURE_CATEGORIES = (CATEGORY_TRANSIENT, CATEGORY_METRIC, CATEGORY_UNKNOWN)
+
+#: Speaker statuses that are a measured design refusal (the horn's W1 angles sit outside the
+#: owner's one-constant-angle window).  The strict loop draws a replacement, exactly as it does
+#: for a geometry/envelope refusal; a pipeline failure (score/box/solve) still stops the run.
+SPEAKER_DESIGN_STATUSES = ("angle_gate_failed",)
 
 
 def _kind(error: str) -> str:
@@ -61,6 +67,10 @@ class Outcome:
     deterministic_refusal: bool
     infrastructure: bool
     retry_same_candidate: bool
+    #: A measured design refusal the strict loop should replace instead of telling a penalty
+    #: (a speaker_v1 angle-gate refusal); distinct from ``deterministic_refusal`` because the
+    #: backend WAS called and the campaign GPU accounting must keep counting it.
+    resample: bool = False
 
     @property
     def strict_tell_eligible(self) -> bool:
@@ -84,6 +94,21 @@ def classify(ev: Evaluation) -> Outcome:
     error = str(ev.error or "")
     if not error:
         terms = ev.terms if isinstance(ev.terms, dict) else {}
+        speaker_status = terms.get("speaker_status")
+        if terms.get("fitness_id") == "speaker_v1" and speaker_status not in (None, "solved"):
+            # A speaker_v1 row can be error-free and still be a 1000-point fitness penalty (the
+            # angle gate refused the horn, the box/cabinet could not be built, the installed solve
+            # failed, or the whole-speaker score refused).  It is a real declared refusal of the
+            # whole-speaker objective: never tell-eligible, never a valid budget unit, and it must
+            # not masquerade as a complete score that burned the budget cleanly
+            # (science/S3_CHECKER_REVIEW.md, 2026-12-12).
+            return Outcome(
+                category=CATEGORY_SPEAKER, kind="speaker_refused",
+                error=f"speaker_refused: {speaker_status}",
+                complete=False, measured_gate=False, deterministic_refusal=False,
+                infrastructure=False, retry_same_candidate=False,
+                resample=str(speaker_status) in SPEAKER_DESIGN_STATUSES,
+            )
         gate_failed = bool(terms.get("gate_failed"))
         # A hard-gate penalty is tell-eligible ONLY when the scorer explicitly records that the
         # gate input was measured (``gate_measured``).  An error-free 1e3 gate penalty with a

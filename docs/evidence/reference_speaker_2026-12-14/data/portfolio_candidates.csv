@@ -1,0 +1,11 @@
+id,role,W,H,D,in_,H_mean,H_rms,V_mean,V_rms,min_Re_z,n_f,tier,hf_hold,installed,run
+9dbd798a252a,<=14 in leader,350,348,261,13.8,78.8,4.19,53.9,4.17,0.65,24,screen,not solved,none,20261212T033943Z-screen-e1d1be
+b8675f98dee6,"<=14 in, best loading",348,344,253,13.7,79.6,4.21,54.7,4.01,0.9,29,verify,not solved,none,20261212T033943Z-screen-e1d1be
+c9c87b86c8b7,14-15 in leader,368,339,274,14.5,79.3,4.05,51.9,3.15,0.72,24,screen,not solved,none,20261209T204746Z-screen-fad467
+f9e06f122c15,15-16 in leader,400,324,255,15.7,77.8,2.77,54.3,2.73,0.9,29,verify,not solved,none,20261211T015220Z-screen-0b19f9
+cc281ea5e199,16-18 in leader,457,311,282,18.0,76.1,1.84,50.4,1.85,0.89,24,screen,not solved,none,20261211T144842Z-screen-f95f7c
+4086770a3c43,"16-18 in, installed",457,314,279,18.0,76.8,1.87,50.8,1.89,0.91,29,verify,not solved,12in,20261211T144842Z-screen-f95f7c
+e914a2d42736,">18 in leader, installed",466,311,286,18.3,76.4,1.79,50.3,1.7,0.88,24,screen,not solved,12in,20261211T144842Z-screen-f95f7c
+dd78be3866b6,installed 10-in best,452,304,261,17.8,80.4,2.45,52.0,2.13,0.69,24,screen,join failed,10in,smoke_speaker_v1d
+7432736f593c,"Crowe-X, best 36 mm HF hold",511,356,214,20.1,74.3,2.41,55.2,1.81,0.36,24,screen,H 6.2 / V 2.0 deg; H at 12.7k 63,12in,optimizer_benchmark_home_goal_2026-12-08
+9d499c9cbb71,Crowe-X sibling,510,342,210,20.1,75.3,2.66,54.2,2.8,0.35,24,screen,H 6.7 / V 2.2 deg; H at 12.7k 63,none,optimizer_benchmark_home_goal_2026-12-08

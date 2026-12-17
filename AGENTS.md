@@ -1,5 +1,9 @@
 # AGENTS.md — hornlab-search
 
+## Owner publication amendment (2026-12-16)
+
+A completed implementation, research deliverable or handoff is not complete until its source, tests, configuration, durable evidence and routing updates are committed and pushed. Every implementation plan MUST name the parent integrator and include a publication checkpoint and final Git reconciliation. Subagents report exact changed paths, tests, blockers and ownership to that integrator; they do not independently mutate Git in the shared checkout. The integrator stages reviewed files, commits and pushes at each completed milestone and before handback; verify the remote SHA, and report any remaining dirty files or unpublished work explicitly. WIP may be published on the designated development branch with validation status clearly marked; do not claim release readiness or merge main before the required gates. Never allow unfinished tests to prevent safe preservation of reviewed work. No force-push, hook bypass, or destructive cleanup; preserve active runtime worktrees and solve data. Use the existing artifact store and checksummed manifests for oversized reproducibility assets.
+
 ## Acoustic knowledge before decisions
 
 Before acoustic, geometry, scoring or optimization decisions, read
@@ -8,6 +12,19 @@ Before acoustic, geometry, scoring or optimization decisions, read
 Never generalize acoustic formulas, targets or heuristics across typologies without checking
 applicability; Keele mouth sizing is not a universal limit, and CD scoring is not imposed on
 intentionally non-CD horns. New construction/objective priorities: `hornlab-typology-research`.
+
+**Understanding, changing or creating a horn type:** start at
+[`docs/knowledge/FAMILY_MAP.md`](docs/knowledge/FAMILY_MAP.md). It lists every type in the code with its card,
+source and the skills to use in order. Check it for settled negatives before proposing a shape. A new or changed type
+is not done until its map row, card entry and laws are updated; `tests/test_family_map.py` enforces the row.
+
+## Owner amendment 2026-12-16: Throat-loading scoring transition
+
+**Mandatory before any new horn optimization, scoring, BO/CMA campaign, seed selection or ranking:** read [the throat-loading handoff](docs/handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) and [the scoring reference](docs/knowledge/SCORING_REFERENCE.md). The new continuous broadband complex-impedance loading objective is a planned, opt-in research implementation, not yet an approved production scorer. Until validated and explicitly promoted in the scoring reference and active state, use the currently sanctioned scorer for the applicable task and identify its exact policy; do not silently change existing runs.
+
+After owner-approved promotion, the adopted loading-aware scoring policy is the default for applicable new campaigns, candidate ranking, brief creation and optimizer proposals. Do not silently fall back to old resistance-only metrics, old objective/fitness IDs, or legacy templates for new work; exceptions require explicit current owner instruction or a documented applicability limitation with an approved alternative. Historical replay, pinned resumes, and explicit control/ablation arms retain their original identities. No cross-policy ranking without a comparable rescore. No new acoustic hard gates for R, X or loading onset. Keep H/V equally important and respect non-CD/woofer-handoff intent.
+
+Implementation is not complete until the integrator publishes the actual policy ID, code/config entry points, validated applicability, migration/default behavior, preflight or tests detecting accidental legacy fallback, and updates AGENTS, SCORING_REFERENCE, CODE_MAP, CONTINUITY, ACTIVE_STATE, INDEX and relevant agent routing/skills/templates. Commit scoped changes and push through the parent integrator; do not edit frozen runtimes, disturb live jobs, or mutate Git from a subagent. Follow the consolidated-checkout rule below.
 
 ## Precedence (which instruction wins)
 
@@ -29,6 +46,71 @@ intentionally non-CD horns. New construction/objective priorities: `hornlab-typo
 - A corridor without `objective.constancy` breaks the rule. `hornlab-search search` refuses it. Never weaken that check or its tests.
 - The old corridor rule is allowed only when the owner asks for it in the current conversation. Older briefs, plans and scores are not permission.
 - Full goal: `docs/evidence/home_goal_2026-12-08/README.md`.
+
+## Owner amendment 2026-12-14: Home beamwidth screening
+
+For new Home shortlists, use **about 5° RMS per plane as a soft reference**. Report H and V separately in
+degrees of full −6 dB beamwidth variation around each plane's own mean over the stated band. This is separate
+from the ±5° allowance on the mean angle above. Neither 3° nor 3% is required. Crossing 5° alone neither
+rejects nor qualifies a design. Keep promising tradeoffs visible and flag abrupt narrowing, lobes or nulls
+even at low RMS. Consider installed crossover performance, loading, size and cost before spending more solves
+on small reductions in wobble.
+
+Keep minimizing wobble continuously in CMA, BO and other optimizers. Preserve the existing scoring scales,
+historical campaign gates and replay identities. Do not import those gates into general candidate screening.
+See [Scoring reference](docs/knowledge/SCORING_REFERENCE.md).
+
+## Owner amendment 2026-12-10: Home research search fitness
+
+`search.fitness: home_w1_v1` is a sanctioned config key (close-out plan D-21): CMA/CMA-ME optimise
+the W1-based Home fitness (`search/home_fitness.py`) while the v11 J stays in `terms.J_v11`. Opt-in
+only; no objective version; never rank it against J. `mounting.aperture_blend_mm` (D-07) is
+sanctioned the same way when Phase 4.6 lands.
+
+## Owner amendment 2026-12-10 (close-out plan): `mounting.aperture_blend_mm`
+
+`mounting.aperture_blend_mm` is a sanctioned brief key: the radius in mm of the mouth-to-baffle
+blend, >= 0, default 0 (unchanged geometry), distinct from `edge_mm`; `plan_type 1` only. Adding it
+does not change any stored identity at 0.
+
+## Owner amendment 2026-12-11: Rev 6.2 whole-loudspeaker campaign
+
+The owner delegated the Rev 6 decisions; they are recorded in `docs/plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md` §11.
+Sanctioned for this campaign: `search.fitness: speaker_v1` (opt-in, not an objective version, never ranked against J or F); the brief
+`compact355_80x50_xo900_c12_v1`; and read-only detached runtime worktrees `hornlab-runtime-rev6*`, used only by the GPU queue. The one-constant-angle rule,
+size policy and frozen contracts are unchanged.
+
+## Owner amendment 2026-12-14: freestanding horn placement
+
+A freestanding horn is a separate object that may hang in front of the cabinet, below
+its top edge, and overlap the woofer cone in front projection. Two-dimensional overlap
+(front-view silhouette, AABB, or cabinet-envelope overlap) is **not** a collision and
+never an automatic refusal; acoustic shadowing is a diagnostic with no hard percentage
+limit and is decided by phase-correct installed acoustics. Only actual finite 3-D solid
+penetration, clearance below `c_req`, or interference with the moving cone/frame sweep
+refuses a pose. The legacy flush policy (`geometry_first_placement_v1`) is preserved as
+the historical control; the freestanding profile
+(`geometry_first_placement_freestanding_v1`, explicit spec translation bounds, no forced
+mouth flush and no forced rear extent inside the cabinet) is a separate versioned
+policy/digest. Unknown support/geometry/excursion stays UNPROVEN; this amendment does
+not promote unsupported placements or authorize new solves.
+
+## Owner amendment 2026-12-15: start with vertical driver spacing
+
+For new freestanding horn-over-woofer designs, set the **vertical axis-to-axis
+spacing** from the intended acoustic crossover and listening window first.
+Hold it fixed while testing fore–aft positions, including overhang. Compare
+shorter vertical mouths at the same spacing. Increase separation only by the
+smallest required amount once actual 3-D interference or required clearances
+exclude all allowed fore–aft positions at the target. Report the limiting
+part and clearance. Missing evidence stays UNPROVEN. Preserve historical
+flush controls and their replay identities.
+
+Start the present 10PR320, 900–1000 Hz study at **220 mm**. This is an
+experiment target, not a universal optimum or a guarantee against lobing.
+DSP can align arrival times on a reference axis. Check the combined response
+above and below that axis with installed fields at each physical placement.
+See the [implementation handoff and evidence](docs/coordination/installed_system/REQUESTS/senior_2026-12-15_spacing_first.md).
 
 ## One consolidated checkout (owner amendment 2026-11-12)
 
@@ -95,6 +177,31 @@ Never change
 historical run briefs or mix size scores on resume. Do not launch size5 metric-composite
 or Pareto BO until objective parity is implemented and tested. Follow the linked contract
 for tests and the CPU-only night dry-run. Older contradictory guidance is superseded.
+
+## Owner amendment 2026-12-16: mesh policy for new freestanding horns
+
+New freestanding campaigns (native, GRID, rolled, sculpted, asymmetric) use **`mesh.rear_res_factor: 3.0`** and the thickest outer
+wall of **5, 4 or 3 mm that does not fold**. The aim is a coarse rear surface that never crosses itself or the front face; thickness
+is not a goal (owner, 20:59, replacing the 8 mm of 18:19, which turned inside out behind every rolled lip tested). Never bend the
+interior to fit a wall. `mesh/grid_build.py` counts folded cells, warns, and stores `outer_folded_cells`: prefer 0, but keep and log a fold left at 3 mm;
+re-solves moved the score by 0.02-0.06, so it is never a reason to refuse a horn.
+Keep the bore at 6 EPW and keep the curvature and clearance guards. **16 kHz** is the routine solve ceiling; a screen with a lower top
+keeps sizing to its own top. Extended-HF studies the owner asks for are exceptions. CAD/STEP, MEH and enclosure routes keep their own
+handling. Write it in with `.venv\Scripts\python.exe -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Absent-key defaults stay
+1.0 and 3 mm: they identify stored runs. Never change the policy inside a resumed campaign.
+
+## Owner amendment 2026-12-17: horn shape check and complete speakers first
+
+- **Slice every new horn shape before it is queued:** `.venv\Scripts\python.exe tools/horn_sections.py CONFIG_OR_RUN --png OUT.png`; research families
+  call `check(inner)`. Look at the picture. Check the start, samples across the knob ranges, and the best horn after about 20 solves.
+  Scores do not see shape: two searches improved for hours while their corners ran 47 and 149 mm ahead of the top.
+- **Wall centrelines pinch in toward the driver axis. They never bulge out into a trench.** Top and bottom edges are never behind the sides, and
+  corners never ahead of the top. A warning means fix the shape or its limits, or ask the owner. It is not a score refusal.
+- **Complete speakers come first** for the reference two-way: box, woofer and horn solved together, about 20-28 frequencies dense near the crossover,
+  with delay, gain and slopes solved per design. Horn-alone searches support that work; they do not replace it. Prefer horns that wrap round the woofer.
+- **At most 60 solves per search** in the current pass. Ask the owner before going longer.
+
+Evidence and patents: [queue review](docs/evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md), [throat guide](docs/knowledge/typologies/throat_constriction.md).
 
 ## The three silent killers
 
@@ -187,8 +294,9 @@ scripts clear their workers; a crash/OOM counts only after it reproduces clean (
 
 ## Agent routing and skills
 
-All agents use `opencode-go-max` in `.opencode/oh-my-opencode-slim.json` (mirror
-`Hrns/.opencode/oh-my-opencode-slim.json`; keep the preset blocks identical). Background concurrency
+All agents use the project preset `ollama-cloud-flash` (models `ollama-cloud/deepseek-v4.1-flash`) in
+`.opencode/oh-my-opencode-slim.json` (mirror `Hrns/.opencode/oh-my-opencode-slim.json`; keep the
+preset blocks identical; owner decision D-13, 2026-12-10: adopted over `opencode-go-max`). Background concurrency
 is not a config key on this plugin version (native lifecycle); the hard cap here is 3 concurrent
 writers, and one GPU solve at a time. The project config is only active when the installed plugin's
 own validator passes: `node "$env:USERPROFILE\.cache\opencode\packages\oh-my-opencode-slim@3.0.8\node_modules\oh-my-opencode-slim\dist\cli\index.js" doctor`
@@ -202,6 +310,7 @@ Skills (`.claude/skills/`): `hornlab-gpu-job`, `hornlab-night-queue`, `hornlab-e
 Domain specialists (project config, `agents.<id>`): `horn-acoustics`, `horn-geometry`,
 `horn-optimization`, `horn-systems`, `horn-research` (read-only) and `horn-verifier` (read-only).
 They are advisory routing plus explicit skills; they do not add scientific authority.
+Claude Code has `horn-geometry`, `horn-research` and `horn-verifier` in `.claude/agents/`.
 Umbrella sessions get the skills through `Hrns/.opencode/opencode.jsonc`; verify with
 `opencode debug skill`. If a skill is unavailable, move to the canonical checkout (see
 `docs/guides/AGENT_BOOTSTRAP_CONTAINER.md`).

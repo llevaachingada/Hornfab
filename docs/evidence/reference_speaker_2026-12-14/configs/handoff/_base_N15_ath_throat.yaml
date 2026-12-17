@@ -1,0 +1,129 @@
+name: N15_ath_throat
+family: FREEFORM
+brief_file: brief_handoff2_v50_x18_16k.yaml
+description: 'ATH style: narrows from the driver face. Proven R-OSSE wide horn 088231143735
+  with ten knobs, 80 x 50, scored to 16 kHz. Exact 36 mm enlargement of a 1-inch horn;
+  knobs are REAL 1-inch mm and deg.'
+generator:
+  name: grid
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+  size_policy: report_only
+  rows:
+    type: rosse_lean_v3
+    scale: 1.4173228346456694
+seed_params:
+  g_r_w: 321.731585
+  g_r_h: 210.56194
+  g_r_a_h: 37.325229
+  g_r_a_v: 25.564616
+  g_r_flare_h: 0.776358
+  g_r_flare_v: 0.809978
+  g_r_q: 2.173366
+  g_r_waist: 8.5
+  g_r_throat: 0.0
+  g_r_front: 0.0
+bounds:
+  g_r_w:
+    lo: 230.0
+    hi: 450.0
+    search: true
+  g_r_h:
+    lo: 150.0
+    hi: 230.0
+    search: true
+  g_r_a_h:
+    lo: 33.0
+    hi: 46.0
+    search: true
+  g_r_a_v:
+    lo: 20.0
+    hi: 34.0
+    search: true
+  g_r_flare_h:
+    lo: 0.7
+    hi: 0.86
+    search: true
+  g_r_flare_v:
+    lo: 0.7
+    hi: 0.89
+    search: true
+  g_r_q:
+    lo: 1.9
+    hi: 2.9
+    search: true
+  g_r_waist:
+    lo: 6.0
+    hi: 12.7
+    search: true
+  g_r_throat:
+    lo: 0.0
+    hi: 45.0
+    search: true
+  g_r_front:
+    lo: 0.0
+    hi: 1.0
+    search: true
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 4.0
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  screen_grid:
+    freqs_hz:
+    - 176.39
+    - 222.25
+    - 282.22
+    - 352.78
+    - 453.52
+    - 583.05
+    - 635.0
+    - 751.44
+    - 846.67
+    - 966.61
+    - 1093.61
+    - 1243.89
+    - 1411.11
+    - 1600.91
+    - 1815.39
+    - 2059.52
+    - 2336.09
+    - 2650.07
+    - 3005.67
+    - 3409.24
+    - 3880.56
+    - 4387.14
+    - 4938.89
+    - 5644.44
+    - 6335.68
+    - 7111.56
+    - 7982.45
+    - 8960.0
+    - 10056.99
+    - 11288.89
+search:
+  algorithm: cma
+  popsize: 11
+  budget: 1
+  budget_counts: valid
+  max_attempts: 2000
+  sigma0: 0.15
+  seed: 123000
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_12k7_v1

@@ -170,15 +170,25 @@ class App:
             if not match:
                 continue
             label = match.group(1).replace("\\", "/").strip("/")
-            # One registry, not the whole index: a night step names its own study root, and
-            # opening every registered root on a 10 s poll made the Status page crawl.
+            # Read the named registry directly (read-only SQLite).  The previous path built a
+            # StudyService, whose store constructor runs directory creation + migrations on a
+            # GET; the monitor never mutates.
             try:
-                _root_id, service = self._study_index().service_for_path(self.root / label)
-                study = service.list_studies(limit=1)[0]
+                from . import study_monitor as SM
+                rows = SM.studies_at_path(self._study_index(), self.root / label)
             except Exception:  # noqa: BLE001 - unknown/broken root: leave the step unlinked
                 continue
-            step["study_id"] = study.get("id")
-            step["study_label"] = study.get("name") or study.get("question") or study.get("id")
+            root_id = self._study_index().root_id_for(self.root / label)
+            step["study_root"] = root_id
+            if len(rows) == 1:
+                study = rows[0]
+                step["study_id"] = study.get("id")
+                step["study_label"] = study.get("name") or study.get("question") or study.get("id")
+            else:
+                # More than one study in this registry: do not pick the newest as a proxy for
+                # the exact job.  Link the registry with an explicit warning instead.
+                step["study_label"] = f"{len(rows)} studies in registry"
+                step["study_link_note"] = "exact study not recorded in the queue step"
         return payload
 
     def _study_run_bridge(self, service=None):
@@ -486,7 +496,19 @@ class App:
                              show_legacy=bool(_q_bool(q, "legacy", False)))
         if head == "studies":
             from .data_studies import build_study_view, study_summaries
+            from . import study_monitor as SM
             index = self._study_index()
+            if parts == ["studies", "monitor"]:
+                # Read-only census/monitor: direct mode=ro SQLite reads, no StudyService and no
+                # job bridge.  The legacy list below keeps its 1..50 contract for old consumers.
+                return SM.collect(
+                    index,
+                    limit=_q_int(q, "limit", SM.DEFAULT_PAGE),
+                    cursor=_q_int(q, "cursor", 0),
+                    force=bool(_q_bool(q, "refresh", False)),
+                )
+            if len(parts) == 3 and parts[2] == "monitor":
+                return SM.detail(index, parts[1], root_id=(q.get("root") or [None])[0])
             if len(parts) == 1:
                 return {"studies": study_summaries(index.list_studies(limit=50)),
                         "roots": [{"id": item["id"], "label": item["label"]}
@@ -606,6 +628,11 @@ class App:
                 return method_board_view(match["spec"], root=self.root, runs_root=self.runs,
                                          service_for=service_for)
         if head == "runs":
+            if len(parts) == 2 and parts[1] == "unified":
+                # Stage 2 read-only union: ordinary runs + unmirrored studies, exact package join.
+                from . import run_union as RU
+                return RU.annotate(D.list_runs(self.runs), self.runs, self._study_index(),
+                                   study_limit=_q_int(q, "study_limit", 200))
             return D.list_runs(self.runs)
         if head == "favorites":
             from . import favorites as FAV
@@ -750,8 +777,51 @@ class App:
         if sub == "specs" and len(parts) == 1:
             from . import data_hw_new as NEW
             return NEW.hw_specs(self.root)
+        if sub == "spec" and len(parts) == 1:
+            from . import data_hw_new as NEW
+            return NEW.load_spec(self.root, (q.get("path") or [""])[0])
         if sub == "overview" and len(parts) == 1:
             return HW.hw_overview(self.root, self.system_store)
+        if sub == "installed-selection" and len(parts) == 1:
+            from . import data_installed as INS
+            return INS.installed_selection(self.root, q)
+        if sub == "installed-case" and len(parts) == 1:
+            from . import data_installed as INS
+            return INS.installed_case(self.root, q)
+        if sub == "installed-compare" and len(parts) == 1:
+            from . import data_installed as INS
+            return INS.installed_compare(self.root, q)
+        if sub == "speakers" and len(parts) == 1:
+            from . import data_speakers as SPK
+            return SPK.speakers(self.root, runs_root=self.runs)
+        if sub == "installed-library" and len(parts) == 1:
+            from . import data_installed_library as LIB
+            return LIB.installed_library(self.root, q, runs_root=self.runs)
+        if sub == "installed-detail" and len(parts) == 1:
+            from . import data_installed_library as LIB
+            return LIB.installed_detail(self.root, q, runs_root=self.runs)
+        if sub == "installed-geometry" and len(parts) == 1:
+            from . import data_installed_geometry as GEO
+            return GEO.installed_geometry(self.root, q, runs_root=self.runs)
+        if sub == "installed-pairs" and len(parts) == 1:
+            from . import data_installed_library as LIB
+            return LIB.installed_pairs(self.root, q, runs_root=self.runs)
+        if sub == "installed-pair" and len(parts) == 1:
+            from . import data_installed_library as LIB
+            return LIB.installed_pair_get(self.root, q, runs_root=self.runs)
+        if sub == "installed-receipt" and len(parts) == 1:
+            from . import data_installed_plan as PLAN
+            return PLAN.installed_receipt(self.root, self.runs,
+                                          str((q.get("review_id") or [""])[0]))
+        if sub == "component-inventory" and len(parts) == 1:
+            from . import data_installed_preview as PREV
+            return PREV.component_inventory(self.root, q, runs_root=self.runs)
+        if sub == "installed-previews" and len(parts) == 1:
+            from . import data_installed_preview as PREV
+            return PREV.installed_previews(self.root, q, runs_root=self.runs)
+        if sub == "installed-preview" and len(parts) == 1:
+            from . import data_installed_preview as PREV
+            return PREV.installed_preview_get(self.root, q, runs_root=self.runs)
         if sub == "stage-options" and len(parts) == 1:
             from . import data_hw_stage as HWS
             return HWS.stage_options(self.root, self.system_store)
@@ -1012,6 +1082,17 @@ class App:
             # no solver and no Boundary Lab import happens here.
             from . import data_hw_screen as SW
             from . import data_hw_new as NEW
+            if parts == ["hw", "fixed-asset"]:
+                from ..system.fixed_preview import exact_row
+                return exact_row(self.root, body)
+            if parts == ["hw", "fixed-preview"]:
+                from ..system.fixed_preview import web_preview
+                return web_preview(self.root, body)
+            if parts == ["hw", "archive-discovery"]:
+                # Read-only archive discovery: deterministic cohort + bounded preview. No job,
+                # no write, no solver; single-flight inside portfolio.archive_discovery.
+                from ..system import portfolio as PF
+                return PF.archive_discovery(self.root, body or {})
             if len(parts) == 2 and parts[1] == "panel-fit":
                 return SW.panel_fit(body or {})
             if len(parts) == 3 and parts[1] == "spec" and parts[2] == "validate":
@@ -1039,6 +1120,39 @@ class App:
                 # the translation was decided.  May materialise a content-addressed pose file.
                 from . import data_hw_stage as HWS
                 return HWS.stage_preview(self.root, self.system_store, body or {})
+            if parts == ["hw", "installed-pairs", "save"]:
+                # Named comparison save: identity-bound slots, atomic replace, revision check.
+                # Pure record write under <runs>/gui_installed/pairs — no solver, no job.
+                from . import data_installed_library as LIB
+                return LIB.installed_pair_save(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-replay"]:
+                # CPU-only DSP replay on a verified stored field; identity-bound, no solver/job.
+                from . import data_installed_replay as REP
+                return REP.installed_replay(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-directivity"]:
+                # Stored field + crossover -> H/V maps and the full sphere. CPU only, read-only.
+                from . import data_installed_directivity as DIRV
+                return DIRV.installed_directivity(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-fit"]:
+                # Bounded CPU fit search; returns a candidate for explicit Apply, never applies.
+                from . import data_installed_replay as REP
+                return REP.installed_fit(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-plan"]:
+                # Pure assembly review: resolve, identity, reuse candidates. No build/solve/dispatch.
+                from . import data_installed_plan as PLAN
+                return PLAN.installed_plan(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "assembly-preview"]:
+                # CPU-only isolated-component preview; refused when no independent cabinet field
+                # exists. Never dispatches a job, solver or GPU.
+                from . import data_installed_preview as PREV
+                return PREV.assembly_preview(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "assembly-fit"]:
+                # Bounded CPU preview candidate search; returns a candidate, never applies it.
+                from . import data_installed_preview as PREV
+                return PREV.assembly_fit(self.root, body or {}, runs_root=self.runs)
+            if parts == ["hw", "installed-previews", "save"]:
+                from . import data_installed_preview as PREV
+                return PREV.installed_preview_save(self.root, body or {}, runs_root=self.runs)
             raise FileNotFoundError(path)
         if head == "studies":
             from hornlab_search.studies.schema import StudyError
@@ -1090,7 +1204,7 @@ class App:
             if head == "preview":                       # the exact command a launch would run (same validation)
                 kind = str(body.get("kind", ""))
                 args = body.get("args") or {}
-                if kind.startswith("hw-") or kind in ("overview-snapshot", "research-snapshot", "field-backfill"):
+                if kind.startswith("hw-") or kind == "installed-bem" or kind in ("overview-snapshot", "research-snapshot", "field-backfill"):
                     # These jobs run through a repo entry script, not the stock CLI; the preview
                     # must print the command that will really run (never a lie).
                     prev = self.jobs.preview(kind, args)
@@ -1101,7 +1215,21 @@ class App:
                 return {"command": "hornlab-search " + " ".join(_quote(x) for x in argv), "gpu": gpu,
                         "gpu_busy": self.jobs.gpu_busy() if gpu else None}
             if head == "jobs":
-                job = self.jobs.launch(str(body.get("kind", "")), body.get("args") or {})
+                kind = str(body.get("kind", ""))
+                args = body.get("args") or {}
+                if kind in ("installed-bem", "hw-installed-build"):
+                    # Re-check at the jobs route itself: a direct POST cannot bypass the
+                    # reviewed digest, the standing authorization, or approval-once.
+                    from . import data_installed_plan as PLAN
+                    PLAN.validate_review(self.root, self.runs,
+                                         str(args.get("review_id") or ""),
+                                         solve=(kind == "installed-bem"))
+                job = self.jobs.launch(kind, args)
+                if kind in ("installed-bem", "hw-installed-build"):
+                    from . import data_installed_plan as PLAN
+                    PLAN.stamp_job(self.runs, str(args.get("review_id") or ""), job.id)
+                    if kind == "installed-bem":
+                        PLAN.stamp_approval(self.runs, str(args.get("review_id") or ""), job.id)
                 return {"id": job.id, "status": job.status,
                         "position": self.jobs.queue_position(job)}
             if head == "job" and len(parts) == 3 and parts[2] == "cancel":
@@ -1337,9 +1465,11 @@ def warm_in_background(app: App, delay_s: float = 1.0) -> threading.Timer:
     materializes every geometry and costs tens of seconds of CPU.
     """
     def _warm() -> None:
-        # Everything Home asks for on first paint, one after another through the single-flight
-        # get() so a browser that arrives mid-warm-up joins this work instead of repeating it.
-        for path in ("/api/runs", "/api/campaigns", "/api/leaders"):
+        # Only /api/runs: it is the multi-second computation Home's first paint waits on (now
+        # disk-cache backed after its first run). Campaigns/leaders warm themselves on first
+        # use (TTL-cached since) — warming them here serialized minutes of GIL-hogging parses
+        # ahead of every other request, which read as a frozen GUI after every restart.
+        for path in ("/api/runs",):
             try:
                 app.get(path, {})
             except Exception:  # noqa: BLE001 - a warm-up must never crash the process
@@ -1363,10 +1493,10 @@ def serve(root: Path, port: int = DEFAULT_PORT, open_browser: bool = True, runs:
     warm = warm_in_background(app)
     if open_browser:
         def _open() -> None:
-            # Open the tab once the run index is warm (bounded: never hold the browser back more
-            # than 30 s), so the first page load is not a long blank "Loading…".
+            # Open the tab promptly (bounded grace for the common warm-cache case): holding the
+            # browser for the full warm-up read as a dead GUI on a cold index.
             print("warming the run index (first start takes a few seconds)...", flush=True)
-            warm.warm_done.wait(30)
+            warm.warm_done.wait(5)
             webbrowser.open(url)
         threading.Thread(target=_open, daemon=True).start()
     try:

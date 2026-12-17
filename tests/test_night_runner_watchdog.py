@@ -172,6 +172,49 @@ def test_pin_ignore_skips_hard_limit_knobs():
         night._resolve_watchdog(None, {"pin_ignore": "g_tmax"}, "x")
 
 
+def test_nan_or_infinite_objective_is_a_refusal_not_a_valid_row():
+    rows = [ok(0, 5.0)]
+    rows += [{"n": i, "ok": True, "objective": float("nan")} if i % 2 else bad(i) for i in range(1, 40)]
+    assert "refusal rate" in night.watchdog_verdict(rows, CFG)
+    inf_rows = [ok(0, 5.0)] + [{"n": i, "ok": True, "objective": float("inf")} for i in range(1, 40)]
+    assert "refusal rate" in night.watchdog_verdict(inf_rows, CFG)
+
+
+def test_protected_pin_advises_once_and_a_refusal_storm_still_stops(tmp_path):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    script = tmp_path / "pin_then_refuse.py"
+    script.write_text(textwrap.dedent(f"""\
+        import json, pathlib, time
+        d = pathlib.Path(r"{runs}") / "20991231T000000Z-screen-pin001"
+        d.mkdir()
+        (d / "config.yaml").write_text("bounds:\\n  g_width_mm:\\n    lo: 360\\n    hi: 420\\n")
+        with open(d / "search.ndjson", "w") as f:
+            for i in range(30):
+                f.write(json.dumps({{"n": i, "ok": True, "objective": 5.0 - i * 0.001,
+                                     "params": {{"g_width_mm": 420.0}}}}) + "\\n")
+                f.flush()
+            time.sleep(1.0)
+            for i in range(30, 90):
+                f.write(json.dumps({{"n": i, "ok": False, "objective": 1000.0,
+                                     "kind": "invalid_geometry"}}) + "\\n")
+                f.flush()
+                time.sleep(0.01)
+        time.sleep(10)
+        """), encoding="utf-8")
+    job = night.Job(id="protected_pin", kind="command", argv=(sys.executable, str(script), "search"),
+                    timeout_s=60, watchdog=tuple(sorted(CFG.items())), protected=True)
+    runner = night.NightRunner(repo_root=tmp_path, runs_root=runs, lane="cpu")
+    runner.watchdog_poll_s = 0.2
+    log = tmp_path / "protected_pin.log"
+    code, timed_out = runner.run(job, log)
+    text = log.read_text(encoding="utf-8")
+    assert (code, timed_out) == (night.WATCHDOG_EXIT, False)
+    assert text.count("=== WATCHDOG ADVISORY (protected lane)") == 1
+    assert "bound-pinned" in text
+    assert "=== WATCHDOG refusal rate" in text
+
+
 def test_resumed_run_judges_only_new_rows(tmp_path):
     runs = tmp_path / "runs"; run = runs / "20990101T000000Z-screen-old001"; run.mkdir(parents=True)
     old = [{"n": i, "ok": True, "objective": 3.0} for i in range(60)]          # converged: would trip no-gain/stall

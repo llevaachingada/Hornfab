@@ -177,3 +177,6 @@ Points for the contrast: (a) az_a_sf_amp is a native hypothesis knob, not a publ
 - Open: the station-definition ambiguity (phi = pi/4 arc vs the meridian arc); legacy pucker
   configs that only the CLI can run; the acoustic justification of the section H/V ranges
   [unverified].
+
+## Later evidence pointer (2026-12-10; not a construction amendment)
+[KH-045](../claims/KH-045_signed_body_sculpt_screen_tradeoff.md) and [completed study](../../evidence/fold_study_2026-12-10/README.md) tested signed radial relief on five explicit-record bodies. The physical ray azimuth/local-z window differs from the normalized section angle/station of this contract. No result validates reversal of this family's inward-only rule or widens the legal bounds. The proposed fixed-z area-normalized Fourier basis is an unimplemented hypothesis.

@@ -1,0 +1,217 @@
+{
+  "description": "Reference replay of simulated H + W pressure, physical channel delay, 25 tolerance tests. No calibrated hardware drive.",
+  "perturbations": {
+    "woofer_delay_ms": [
+      -0.05,
+      -0.025,
+      0,
+      0.025,
+      0.05
+    ],
+    "horn_gain_db": [
+      -0.5,
+      -0.25,
+      0,
+      0.25,
+      0.5
+    ]
+  },
+  "cases": [
+    {
+      "case": "system_runs/campaign_home_2026-12-11_epw8/cases/40a696512195__10in_28L__control_nominal/case",
+      "physical_identity": "3df315a92d14298c9e892f95ad5e27991df6cc25d9fba3ab5f6071ac5e66bfd4",
+      "fields_sha256": "9b7e5886d5f4ef3be33aa846ddd1ec1d94dc956173e1725ee29f4aa161707087",
+      "mesh_sha256": "6d26aec748ebc33c047be500abc27c8d6f6159463d5cd79d3c97692017227d22",
+      "grid_id": "g51_a7aba877",
+      "frame_origin_m": [
+        0.0,
+        0.4159185199198483,
+        0.0
+      ],
+      "point": {
+        "xo_hz": 900,
+        "slope": "LR4",
+        "delay_channel": "woofer",
+        "delay_ms": 0.4111732467029115,
+        "horn_gain_db": 3.725,
+        "woofer_polarity": 1,
+        "woofer_peq": [],
+        "normalization": "relative_at_nearest_xo_sample"
+      },
+      "expected_db": {
+        "worst_loss": 1.9001160576564524,
+        "worst_ripple": 3.7516094709435857,
+        "worst_drop": 6.760597247168635,
+        "margin": -0.7605972471686346
+      }
+    },
+    {
+      "case": "system_runs/campaign_home_2026-12-11_epw8/cases/40a696512195__10in_28L__spacing220_p80/case",
+      "physical_identity": "e980b283266348c938e320ea0c00f01f9c833be2bf1592c72d6346b497edabfb",
+      "fields_sha256": "c9463dfbb51f1bc25899a6b4985a79b4e48edf1c8e1fadca74b975a23cd1169e",
+      "mesh_sha256": "8b13c0671d0ef70f582224a4c51c14103ed7664dce2cdeb14c329216ba1d17e3",
+      "grid_id": "g51_a7aba877",
+      "frame_origin_m": [
+        0.0,
+        0.4159185199198483,
+        0.0
+      ],
+      "point": {
+        "xo_hz": 900,
+        "slope": "LR8",
+        "delay_channel": "woofer",
+        "delay_ms": 0.06864632399501898,
+        "horn_gain_db": 3.925,
+        "woofer_polarity": 1,
+        "woofer_peq": [],
+        "normalization": "relative_at_nearest_xo_sample"
+      },
+      "expected_db": {
+        "worst_loss": 2.2830251560903663,
+        "worst_ripple": 3.193000222097288,
+        "worst_drop": 6.192254685500888,
+        "margin": -0.19300022209729084
+      }
+    },
+    {
+      "case": "system_runs/campaign_home_2026-12-11_epw8/cases/40a696512195__10in_28L__spacing220_p120/case",
+      "physical_identity": "9f35cb20962b7a83fbbba27d5dfd5ea844ceb8ecbd7d978afb4d69057cdc2baa",
+      "fields_sha256": "61c5051be1d259a4633ff61174b633cf96a43641a2a797410484e461595bf238",
+      "mesh_sha256": "f12f109859eea30346da1d9f204c4a64b1c7d23f04da5ecaf2b6d782fac5fdbe",
+      "grid_id": "g51_a7aba877",
+      "frame_origin_m": [
+        0.0,
+        0.4159185199198483,
+        0.0
+      ],
+      "point": {
+        "xo_hz": 900,
+        "slope": "LR8",
+        "delay_channel": "horn",
+        "delay_ms": 0.02213145291281135,
+        "horn_gain_db": 2.775,
+        "woofer_polarity": 1,
+        "woofer_peq": [],
+        "normalization": "relative_at_nearest_xo_sample"
+      },
+      "expected_db": {
+        "worst_loss": 3.5201863803232945,
+        "worst_ripple": 4.334915829664359,
+        "worst_drop": 7.349826220851693,
+        "margin": -1.3498262208516927
+      }
+    },
+    {
+      "case": "system_runs/campaign_home_2026-12-11_epw8/cases/570524569ede__10in_28L__spacing220_p80/case",
+      "physical_identity": "d3f60ab13142644a22484b7b8922f3bd2033e8072f6dc1b6348c40f1ac81f1ae",
+      "fields_sha256": "71f8b8d44de16c221f9fc83acb6f30d1f912164473a1b4ae5d2f140be73a9418",
+      "mesh_sha256": "5302902c388813c1c58133be87a435f48d01dff7b937331b91bb327b2169244f",
+      "grid_id": "g51_a7aba877",
+      "frame_origin_m": [
+        0.0,
+        0.40770871510346474,
+        0.0
+      ],
+      "point": {
+        "xo_hz": 900,
+        "slope": "LR8",
+        "delay_channel": "woofer",
+        "delay_ms": 0.029290764829034182,
+        "horn_gain_db": 2.25,
+        "woofer_polarity": 1,
+        "woofer_peq": [],
+        "normalization": "relative_at_nearest_xo_sample"
+      },
+      "expected_db": {
+        "worst_loss": 2.187705667959211,
+        "worst_ripple": 2.778161917118364,
+        "worst_drop": 5.777271108155082,
+        "margin": 0.22183808288163664
+      }
+    },
+    {
+      "case": "system_runs/campaign_home_2026-12-11_epw8/cases/570524569ede__10in_28L__spacing220_p80/case",
+      "physical_identity": "d3f60ab13142644a22484b7b8922f3bd2033e8072f6dc1b6348c40f1ac81f1ae",
+      "fields_sha256": "71f8b8d44de16c221f9fc83acb6f30d1f912164473a1b4ae5d2f140be73a9418",
+      "mesh_sha256": "5302902c388813c1c58133be87a435f48d01dff7b937331b91bb327b2169244f",
+      "grid_id": "g51_a7aba877",
+      "frame_origin_m": [
+        0.0,
+        0.40770871510346474,
+        0.0
+      ],
+      "point": {
+        "xo_hz": 875,
+        "slope": "LR8",
+        "delay_channel": "woofer",
+        "delay_ms": 0.02469907239557802,
+        "horn_gain_db": 1.975,
+        "woofer_polarity": 1,
+        "woofer_peq": [],
+        "normalization": "relative_at_nearest_xo_sample"
+      },
+      "expected_db": {
+        "worst_loss": 1.9988128220045163,
+        "worst_ripple": 2.371532318605613,
+        "worst_drop": 5.370054815463512,
+        "margin": 0.6284676813943912
+      }
+    },
+    {
+      "case": "system_runs/campaign_home_2026-12-11_epw8/cases/570524569ede__10in_28L__spacing220_p80/case",
+      "physical_identity": "d3f60ab13142644a22484b7b8922f3bd2033e8072f6dc1b6348c40f1ac81f1ae",
+      "fields_sha256": "71f8b8d44de16c221f9fc83acb6f30d1f912164473a1b4ae5d2f140be73a9418",
+      "mesh_sha256": "5302902c388813c1c58133be87a435f48d01dff7b937331b91bb327b2169244f",
+      "grid_id": "g51_a7aba877",
+      "frame_origin_m": [
+        0.0,
+        0.40770871510346474,
+        0.0
+      ],
+      "point": {
+        "xo_hz": 850,
+        "slope": "LR8",
+        "delay_channel": "woofer",
+        "delay_ms": 0.0186551946773197,
+        "horn_gain_db": 0.675,
+        "woofer_polarity": 1,
+        "woofer_peq": [],
+        "normalization": "relative_at_nearest_xo_sample"
+      },
+      "expected_db": {
+        "worst_loss": 1.916142020191636,
+        "worst_ripple": 2.0901093193944416,
+        "worst_drop": 5.090569042544632,
+        "margin": 0.9094309574553678
+      }
+    },
+    {
+      "case": "system_runs/campaign_home_2026-12-11_epw8/cases/570524569ede__10in_28L__spacing220_p80/case",
+      "physical_identity": "d3f60ab13142644a22484b7b8922f3bd2033e8072f6dc1b6348c40f1ac81f1ae",
+      "fields_sha256": "71f8b8d44de16c221f9fc83acb6f30d1f912164473a1b4ae5d2f140be73a9418",
+      "mesh_sha256": "5302902c388813c1c58133be87a435f48d01dff7b937331b91bb327b2169244f",
+      "grid_id": "g51_a7aba877",
+      "frame_origin_m": [
+        0.0,
+        0.40770871510346474,
+        0.0
+      ],
+      "point": {
+        "xo_hz": 1000,
+        "slope": "LR8",
+        "delay_channel": "woofer",
+        "delay_ms": 0.06983309861214845,
+        "horn_gain_db": 4.0,
+        "woofer_polarity": 1,
+        "woofer_peq": [],
+        "normalization": "relative_at_nearest_xo_sample"
+      },
+      "expected_db": {
+        "worst_loss": 2.9069375625904055,
+        "worst_ripple": 3.4463303132726364,
+        "worst_drop": 6.998859937840461,
+        "margin": -0.9988599378404608
+      }
+    }
+  ]
+}

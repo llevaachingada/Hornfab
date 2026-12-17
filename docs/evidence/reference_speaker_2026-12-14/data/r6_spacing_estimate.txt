@@ -1,0 +1,9 @@
+        set  fc  n_nominal  robust  worst slope  best_nominal
+est nominal 800         35    True   5.40   LR4          3.81
+est nominal 850         24    True   5.96   LR4          4.50
+est nominal 900         14   False    NaN   NaN          5.17
+est nominal 950          6   False    NaN   NaN          5.57
+ est +10 mm 800         29    True   5.70   LR4          4.04
+ est +10 mm 850         16   False    NaN   NaN          4.76
+ est +10 mm 900         12   False    NaN   NaN          5.45
+ est +10 mm 950          1   False    NaN   NaN          5.84

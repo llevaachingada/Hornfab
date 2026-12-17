@@ -1,0 +1,147 @@
+night: campaign_home_2026-12-11_p2
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.5
+jobs:
+- id: g_p2_disk
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/gate.py
+  - disk
+  - campaign_home_2026-12-11_p2
+  - '20'
+  timeout_s: 900
+  env: &id001
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: g_p2_req
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/gate.py
+  - requires
+  - campaign_home_2026-12-11_p2
+  - campaign_home_2026-12-11_p1
+  - n420_d5f6_fit_c1
+  - n420_d5f6_v11_c1
+  timeout_s: 900
+  env: *id001
+- id: n420_d5f6_fit_c2
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/resume_latest.py
+  - n420_d5f6_fit
+  - '160'
+  timeout_s: 7800
+  env: *id001
+- id: n420_d5f6_v11_c2
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/resume_latest.py
+  - n420_d5f6_v11
+  - '160'
+  timeout_s: 7800
+  env: *id001
+- id: n400_748a_fit_c2
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/resume_latest.py
+  - n400_748a_fit
+  - '160'
+  timeout_s: 7800
+  env: *id001
+- id: n420_2964_fit_c2
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/resume_latest.py
+  - n420_2964_fit
+  - '160'
+  timeout_s: 7800
+  env: *id001
+- id: verify_n420_d5f6_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - n420_d5f6_fit
+  - --top
+  - '3'
+  timeout_s: 2400
+  env: *id001
+- id: verify_n420_d5f6_v11
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - n420_d5f6_v11
+  - --top
+  - '3'
+  timeout_s: 2400
+  env: *id001
+- id: verify_n400_748a_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - n400_748a_fit
+  - --top
+  - '3'
+  timeout_s: 2400
+  env: *id001
+- id: verify_n420_2964_fit
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/refill_home_2026-12-11/promote_latest.py
+  - --config-name
+  - n420_2964_fit
+  - --top
+  - '3'
+  timeout_s: 2400
+  env: *id001
+- id: turbo_narrow
+  kind: command
+  argv:
+  - C:/Users/hunte/Hrns/oc-wt/bo-study/bayes-venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/turbo_follow.py
+  - turbo
+  - --night
+  - campaign_home_2026-12-11_p2
+  - --family
+  - narrow
+  - --cma
+  - n420_d5f6_fit
+  - n400_748a_fit
+  - n420_2964_fit
+  timeout_s: 9000
+  env: *id001
+- id: qd_n420_d5f6
+  kind: search
+  config: examples/typologies/campaign_home_2026-12-11/qd_n420_d5f6.yaml
+  budget: 150
+  mode: screen
+  timeout_s: 10800
+  env: *id001
+- id: readout_p2
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/readout.py
+  - campaign_home_2026-12-11_p2
+  timeout_s: 1800
+  env: *id001

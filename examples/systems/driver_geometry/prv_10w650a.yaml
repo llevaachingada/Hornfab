@@ -1,0 +1,8 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-14 (Components lane).
+driver_id: prv_10w650a
+measured_by: manufacturer
+cutout_mm: 235
+frame_od_mm: 257
+depth_mm: 110
+sourced_from:
+- https://prvaudio.com/products/10w650a/

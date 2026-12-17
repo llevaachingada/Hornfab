@@ -189,6 +189,30 @@ def _validate_pose(pose: Mapping[str, Any], *, pose_geometry_id: str,
         raise C.DataQualityError(
             "stage plan: the pose was resolved against another horn mesh "
             f"({pose_sha[:12]}... != {horn_mesh_sha256[:12]}...)")
+    # Optional placement-policy identity (freestanding poses carry it in
+    # detail; historical poses without it remain valid replay controls).
+    detail = pose.get("detail")
+    if isinstance(detail, Mapping) and detail.get("placement_policy") is not None:
+        policy = detail["placement_policy"]
+        if not isinstance(policy, Mapping):
+            raise C.DataQualityError(
+                "stage plan: pose.detail.placement_policy must be a mapping")
+        _require_text(policy.get("id"), "pose.detail.placement_policy.id")
+        digest = _require_text(policy.get("digest"),
+                               "pose.detail.placement_policy.digest")
+        if not _HEX16.fullmatch(digest):
+            raise C.DataQualityError(
+                "stage plan: pose.detail.placement_policy.digest must be a "
+                "16-hex PlacementPolicy digest")
+        # Independently reconstruct from the declared values: an altered
+        # value with a stale (or forged) digest is refused here, even if an
+        # outer packet seal was recomputed.
+        from hornlab_search.system.placement.contract import (
+            PlacementPolicyError, policy_from_record)
+        try:
+            policy_from_record(policy)
+        except PlacementPolicyError as exc:
+            raise C.DataQualityError(f"stage plan: {exc}") from exc
     dims = pose.get("cabinet_dims_mm")
     if not isinstance(dims, (list, tuple)) or len(dims) != 3:
         raise C.DataQualityError("stage plan: pose.cabinet_dims_mm must carry three numbers")

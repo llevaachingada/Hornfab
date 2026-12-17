@@ -1,0 +1,69 @@
+# crowe_hv_area_aspect_v1 V2A compact W400 NON-CD REFERENCE -- single design, zero free dimensions.
+#
+# ONE-DESIGN REFERENCE, NOT A SEARCH. Every bound is pinned (search: false), so CMA-ES would start
+# from x0=[] and die. Load it with:
+#   .venv\Scripts\hornlab-search.exe run --config scratch/closeout_queue_2026-12-10/geometry/configs/crowe_v2a_compact_w400_noncd_ref.yaml --mode screen
+# NEVER with `hornlab-search search`.
+#
+# Same V2A generator block, seed_params and fixed values as crowe_v2a_compact_w400_cma.yaml; the only
+# scoring input that differs is brief_file (name/description label this reference). The brief is the
+# family-appropriate objective-v7 NON-CD reference
+# (../briefs/home_two_way_80x50_room700_noncd_ref.yaml), a different score identity from the W400
+# strict-CD v11 brief used by the eight W400 search/seed-baseline configs. This run is a cross-brief
+# diagnostic only: compare it through common physical measurements (W/H/D, measured coverage, DI,
+# loading), never by raw J against the W400 brief.
+#
+# Generator fixed values (V2A contract): width_h_active_mm=375 (outer bbox W ~= 375 + 2*3 = 381 mm),
+# p_mouth=3.25, throat_round_hold_mm=0, n_anchors=29, wall_thickness_mm=3.0.
+# Seed: height_v_active_mm=310, L_forward_mm=220, area_mid_bias=0, aspect_timing_u50=0.45.
+# Mesh/solve/search blocks are copied from the budget-1 seed-baseline config; search is not run.
+name: crowe_v2a_compact_w400_noncd_ref
+family: FREEFORM
+description: crowe_hv_area_aspect_v1 V2A compact W400 single-design NON-CD reference; all four bounds pinned at the crowe_v2a_compact_w400_cma seed; objective v7 non-CD brief (different score identity from the W400 strict-CD brief); run only with `hornlab-search run --mode screen`.
+brief_file: ../briefs/home_two_way_80x50_room700_noncd_ref.yaml
+generator:
+  name: crowe_hv_area_aspect_v1
+  n_anchors: 29
+  wall_thickness_mm: 3.0
+  width_h_active_mm: 375.0
+  p_mouth: 3.25
+  throat_round_hold_mm: 0.0
+  seed_policy: explicit
+seed_params:
+  height_v_active_mm: 310.0
+  L_forward_mm: 220.0
+  area_mid_bias: 0.0
+  aspect_timing_u50: 0.45
+bounds:
+  height_v_active_mm: {lo: 310.0, hi: 310.0, search: false}
+  L_forward_mm: {lo: 220.0, hi: 220.0, search: false}
+  area_mid_bias: {lo: 0.0, hi: 0.0, search: false}
+  aspect_timing_u50: {lo: 0.45, hi: 0.45, search: false}
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.0001
+  seed: 121013
+  budget: 1
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  budget_counts: valid
+  max_attempts: 5
+  error_policy: retry_same_then_stop

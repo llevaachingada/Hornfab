@@ -36,13 +36,20 @@ RMS vs peak
 """
 from __future__ import annotations
 
+import hashlib
+import inspect
+import itertools
+import json
 import math
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pytest
+
+from conftest import requires_local_path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -606,3 +613,432 @@ def test_record_dict_round_trip_is_lossless() -> None:
     assert again.to_dict() == record.to_dict()
     assert again.channels == record.channels
 
+
+def test_terminal_only_preview_cancellation_delay_and_refusals():
+    from hornlab_search.system.crossover_study import preview_terminal_sum
+    raw = _mixed_response(horn=np.ones((3, 1)), woofer=np.ones((3, 1)))
+    record = cal.unit_normalized_record(response=raw, coefficient=1.0, identities=IDENTITIES,
+                                        validity_band_hz=(500., 2000.))
+    horn, woofer = raw.excitation_names
+    delay = np.exp(-2j * np.pi * np.asarray(GRID) * .0002)
+    bank = {horn: delay, woofer: -delay[:, None]}
+    cancelled = preview_terminal_sum(raw, record, bank)
+    np.testing.assert_allclose(cancelled.p_total, 0, atol=1e-14)
+    together = preview_terminal_sum(raw, record, {horn: delay, woofer: delay})
+    np.testing.assert_allclose(together.p_total[:, 0], 2 * delay, atol=1e-14)
+    assert together.physics_provenance["calibration"]["scenario_spl_policy"] == "RELATIVE_ONLY"
+    for bad in ({**bank, "port": delay}, {**bank, horn: np.ones((3, 2))},
+                {**bank, horn: np.full(3, np.nan)}):
+        with pytest.raises(C.DataQualityError):
+            preview_terminal_sum(raw, record, bad)
+    with pytest.raises(C.DataQualityError, match="second calibration"):
+        preview_terminal_sum(together, record, bank)
+    with pytest.raises(C.DataQualityError, match="scenario"):
+        preview_terminal_sum(raw, None, bank)
+
+
+
+# --------------------------------------------------------------------------- coupled terminal
+#
+# Evidence-gated all-V_rms terminal path (B2, 2026-12-14).  Every fixture sets the reader's own
+# installed revision (``bl_result.bl_install_commit``) to the pinned Boundary Lab commit AND
+# retains a real producer manifest whose bytes hash to the digest the result names, so an
+# implementation that substituted the reader's revision (or accepted a caller-supplied commit
+# string) would pass silently.  These tests would fail, which is the point: the producer commit
+# must be bound to the bytes of the manifest the result itself addresses.
+
+READER_COMMIT = "15f9a89245a9adfec8c2f0006c164953ce381e58"
+PRODUCER_COMMIT = "0123456789abcdef0123456789abcdef01234567"
+_DEFAULT_MANIFEST = object()
+TERMINAL_IDENTITIES = {
+    "case_id": "case-1",
+    "project_id": "proj-1",
+    "solve_id": "a" * 64,
+    "source_geometry_hash": "geom-1",
+    "domain_id": "observation:horizontal-polar",
+}
+
+#: Per-test directory holding the retained producer artifacts (a fixture, never a fixed path).
+_PRODUCER_STORE: Path | None = None
+
+#: The most recently built coupled fixture, so ``_terminal_record`` can declare its identities.
+_LAST_RESPONSE: C.SystemResponse | None = None
+
+#: Distinguishes the artifacts one test writes (nothing is overwritten).
+_ARTIFACT_SEQ = itertools.count(1)
+
+
+@pytest.fixture(autouse=True)
+def _isolated_producer_store(tmp_path: Path) -> Iterator[Path]:
+    """Give every test its own directory for the retained producer artifacts it writes."""
+    global _PRODUCER_STORE
+    _PRODUCER_STORE = tmp_path
+    try:
+        yield tmp_path
+    finally:
+        _PRODUCER_STORE = None
+
+
+def _retain(name: str, payload: Any) -> tuple[str, str]:
+    """Write one retained artifact; return ``(path, sha256 of its own bytes)``.
+
+    Every call gets a distinct file, so an earlier fixture's declared digest keeps describing the
+    bytes it was computed from (no fixture silently rewrites another fixture's artifact).
+    """
+    assert _PRODUCER_STORE is not None, "the producer store fixture is not active"
+    path = _PRODUCER_STORE / name
+    stem, suffix = path.stem, path.suffix
+    path = path.with_name(f"{stem}-{next(_ARTIFACT_SEQ)}{suffix}")
+    if isinstance(payload, bytes):
+        path.write_bytes(payload)
+    else:
+        path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+    return str(path), hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _coupled_manifest(**over: Any) -> dict[str, Any]:
+    manifest = {"schema": "boundary-lab-headless-result", "schema_version": 2,
+                "producer_commit": PRODUCER_COMMIT}
+    manifest.update(over)
+    return manifest
+
+
+def _bl_of(response: C.SystemResponse) -> dict[str, Any]:
+    """The mutable ``bl_result`` block of a fixture response."""
+    return dict(response.physics_provenance or {})["bl_result"]
+
+
+def _republish(response: C.SystemResponse, payload: Any,
+               *, kind: str = "manifest") -> tuple[str, str]:
+    """Replace the retained artifact and re-address the result block to its new bytes."""
+    artifact = (cal.PRODUCER_MANIFEST_ARTIFACT if kind == "manifest"
+                else cal.PRODUCER_COMPILED_SYSTEM_ARTIFACT)
+    path, digest = _retain(artifact, payload)
+    bl = _bl_of(response)
+    if kind == "manifest":
+        bl["manifest_path"], bl["manifest_sha256"] = path, digest
+    else:
+        bl["compiled_system_path"], bl["compiled_system_sha256"] = path, digest
+    return path, digest
+
+
+def _coupled_response(*, freqs=GRID, horn=None, woofer=None, conversions=None,
+                      solve_kind="coupled_bem_fem", status="complete",
+                      source="boundary_lab_headless_result",
+                      manifest=_DEFAULT_MANIFEST) -> C.SystemResponse:
+    """Two voltage terminals from a completed coupled Boundary Lab run with a retained manifest."""
+    f = np.asarray(freqs, dtype=np.float64)
+    names = ("excitation:horn", "excitation:woofer")
+    horn_arr = (np.full((f.size, 1), 1.0 + 0.0j) if horn is None
+                else np.asarray(horn, dtype=np.complex128).reshape(f.size, -1))
+    woofer_arr = (np.full((f.size, 1), 0.5 + 0.0j) if woofer is None
+                  else np.asarray(woofer, dtype=np.complex128).reshape(f.size, -1))
+    entries = conversions if conversions is not None else [
+        {"excitation_id": name, "from_quantity": "pressure", "from_unit": "Pa",
+         "from_per_input": "V_rms", "to_quantity": "pressure", "to_unit": "Pa",
+         "to_per_input": "V_rms", "factor": 1.0, "phasor_from": C.TIME_CONVENTION,
+         "phasor_to": C.TIME_CONVENTION, "conjugated": False,
+         "basis_declared_by": "test"}
+        for name in names]
+    manifest_path, manifest_sha256 = _retain(
+        cal.PRODUCER_MANIFEST_ARTIFACT,
+        _coupled_manifest() if manifest is _DEFAULT_MANIFEST else manifest)
+    compiled_path, compiled_sha256 = _retain(
+        cal.PRODUCER_COMPILED_SYSTEM_ARTIFACT, {"schema_version": 2, "meshes": []})
+    bl = {"status": status, "solve_kind": solve_kind,
+          "manifest_path": manifest_path, "manifest_sha256": manifest_sha256,
+          "compiled_system_path": compiled_path,
+          "compiled_system_sha256": compiled_sha256,
+          "output_dir": str(_PRODUCER_STORE), "source_geometry_hash": "geom-1",
+          "project_sha256": "proj-1",
+          # The reader's installed revision: identical to the pinned commit, NOT the producer's.
+          "bl_install_commit": READER_COMMIT}
+    response = C.SystemResponse(
+        frequencies_hz=f,
+        excitation_names=names,
+        p_by_excitation={"excitation:horn": horn_arr, "excitation:woofer": woofer_arr},
+        excitation_bases={name: _basis("V_rms") for name in names},
+        p_total=None,
+        magnitude_screen=None,
+        observation_directions=np.array([[0.0, 0.0, 1.0]]),
+        observation_angles_deg=None,
+        fidelity="COUPLED_VENTED_FEM_BEM_LEM",
+        physics_provenance={"source": source, "bl_result": bl,
+                            "domain": {"domain_id": "observation:horizontal-polar"},
+                            "unit_conversion": entries},
+        data_quality={"quality": "EXACT_COMPLEX"},
+    )
+    global _LAST_RESPONSE
+    _LAST_RESPONSE = response
+    return response
+
+
+def _identities_of(response: C.SystemResponse) -> dict[str, str]:
+    """The record identities this response declares (its retained manifest digest is solve_id)."""
+    bl = _bl_of(response)
+    declared = bl.get("manifest_sha256")
+    return {"case_id": "case-1", "project_id": "proj-1",
+            "solve_id": str(declared or TERMINAL_IDENTITIES["solve_id"]),
+            "source_geometry_hash": "geom-1",
+            "domain_id": "observation:horizontal-polar"}
+
+
+def _terminal_record(*, freqs=GRID, band=(500.0, 2000.0), kind="user_complex",
+                     quality="DRIVER_INFORMED", provenance=None, identities=None,
+                     horn_transfer=None, woofer_transfer=None,
+                     horn_unit="V_rms", woofer_unit="V_rms",
+                     target="V_rms") -> cal.CalibrationRecord:
+    n = len(freqs)
+    horn = np.ones(n) if horn_transfer is None else np.asarray(horn_transfer, dtype=complex)
+    woofer = np.full(n, 0.5) if woofer_transfer is None else np.asarray(woofer_transfer,
+                                                                        dtype=complex)
+    channels = {
+        "excitation:horn": _channel(horn_unit, horn, target=target, freqs=freqs),
+        "excitation:woofer": _channel(woofer_unit, woofer, target=target, freqs=freqs),
+    }
+    return cal.CalibrationRecord(
+        kind=kind,
+        channels=channels,
+        frequencies_hz=tuple(freqs),
+        reference_v_rms=1.0,
+        polarity=1,
+        time_convention=C.TIME_CONVENTION,
+        validity_band_hz=band,
+        quality=quality,
+        provenance=provenance if provenance is not None else {
+            "method": "measured complex terminal transfer",
+            "driver_transfer_source": "measured"},
+        identities=identities if identities is not None else (
+            _identities_of(_LAST_RESPONSE) if _LAST_RESPONSE is not None
+            else dict(TERMINAL_IDENTITIES)),
+        assumptions={"delay_ms": 0.0},
+        interpolation="exact",
+    )
+
+
+def _admit(response, record):
+    return cal.require_coupled_all_vrms_terminal(response, record)
+
+
+def _refusal(response, record, *, token=None, exc_type=None):
+    with pytest.raises(exc_type or C.DataQualityError) as exc:
+        _admit(response, record)
+    reason = str(exc.value)
+    assert token is not None and reason.startswith(str(token) + ":"), reason
+    return reason
+
+
+def test_a_coupled_all_vrms_terminal_is_admitted_and_the_transfer_is_applied_once() -> None:
+    response = _coupled_response()
+    record = _terminal_record(horn_transfer=np.full(3, 2.0),
+                              woofer_transfer=np.full(3, 0.25))
+    evidence = _admit(response, record)
+
+    assert evidence["basis"] == "coupled_all_vrms_terminal"
+    assert evidence["producer"]["commit"] == PRODUCER_COMMIT
+    assert evidence["producer"]["solve_kind"] == "coupled_bem_fem"
+    # The commit is bound to the bytes of the manifest the result itself addresses.
+    bl = _bl_of(response)
+    assert evidence["producer"]["manifest_kind"] == "manifest"
+    assert evidence["producer"]["manifest_path"] == bl["manifest_path"]
+    assert evidence["producer"]["manifest_sha256"] == bl["manifest_sha256"]
+    assert evidence["producer"]["manifest_sha256"] == hashlib.sha256(
+        Path(bl["manifest_path"]).read_bytes()).hexdigest()
+    assert set(evidence["terminals"]) == {"excitation:horn", "excitation:woofer"}
+    # Exactly where each conversion runs: not here, motor/port inside the solve, one factor.
+    assert "never re-applied" in evidence["where_applied"]["voltage_reference_and_motor_port"]
+    assert evidence["where_applied"]["reader_unit_conversion"].startswith("recorded identity")
+    assert evidence["where_applied"]["calibration_transfer"].startswith("once")
+
+    applied = cal.apply_calibration(response, record)
+    # p_out = p_stored * T exactly: 1.0 * 2.0 and 0.5 * 0.25, no 1/2.83 and no second factor.
+    np.testing.assert_allclose(applied.p_by_excitation["excitation:horn"], 2.0, rtol=0.0, atol=0.0)
+    np.testing.assert_allclose(applied.p_by_excitation["excitation:woofer"], 0.125,
+                               rtol=0.0, atol=0.0)
+    assert {basis.per_input for basis in applied.excitation_bases.values()} == {"V_rms"}
+
+
+def test_a_velocity_terminal_in_the_response_is_refused_before_any_conversion() -> None:
+    response = _coupled_response()
+    response.excitation_bases["excitation:horn"] = _basis("normal_velocity_mps")
+    _refusal(response, _terminal_record(), token=cal.TERMINAL_TOKEN_MIXED_PER_INPUT,
+             exc_type=C.IncompatibleBasis)
+
+
+def test_a_velocity_channel_in_the_record_is_refused() -> None:
+    _refusal(_coupled_response(), _terminal_record(woofer_unit="normal_velocity_mps"),
+             token=cal.TERMINAL_TOKEN_MIXED_PER_INPUT, exc_type=C.IncompatibleBasis)
+
+
+def test_a_record_targeting_velocity_is_refused() -> None:
+    _refusal(_coupled_response(), _terminal_record(target="normal_velocity_mps"),
+             token=cal.TERMINAL_TOKEN_MIXED_PER_INPUT, exc_type=C.IncompatibleBasis)
+
+
+def test_an_exterior_solve_is_not_a_coupled_terminal_transfer() -> None:
+    _refusal(_coupled_response(solve_kind="exterior_bem"), _terminal_record(),
+             token=cal.TERMINAL_TOKEN_NOT_COUPLED)
+
+
+def test_an_incomplete_or_non_boundary_lab_response_is_not_coupled() -> None:
+    _refusal(_coupled_response(status="running"), _terminal_record(),
+             token=cal.TERMINAL_TOKEN_NOT_COUPLED)
+    _refusal(_coupled_response(source="synthetic_fixture"), _terminal_record(),
+             token=cal.TERMINAL_TOKEN_NOT_COUPLED)
+
+
+def test_the_recorded_unit_conversion_is_required() -> None:
+    _refusal(_coupled_response(conversions=[]), _terminal_record(),
+             token=cal.TERMINAL_TOKEN_CONVERSION_MISSING)
+
+
+def test_a_recorded_conversion_that_is_not_an_identity_is_refused() -> None:
+    entries = [{"excitation_id": name, "from_per_input": "V_rms", "to_per_input": "V_rms",
+                "to_unit": "Pa", "factor": 2.83}
+               for name in ("excitation:horn", "excitation:woofer")]
+    _refusal(_coupled_response(conversions=entries), _terminal_record(),
+             token=cal.TERMINAL_TOKEN_CONVERSION_MISMATCH, exc_type=C.IncompatibleBasis)
+    entries = [{"excitation_id": name, "from_per_input": "normal_velocity_mps",
+                "to_per_input": "V_rms", "to_unit": "Pa", "factor": 1.0}
+               for name in ("excitation:horn", "excitation:woofer")]
+    _refusal(_coupled_response(conversions=entries), _terminal_record(),
+             token=cal.TERMINAL_TOKEN_CONVERSION_MISMATCH)
+
+
+def test_reader_commit_equality_alone_is_refused_and_a_bound_commit_is_admitted() -> None:
+    """The exact counterexample: the reader's pin equals the BL commit here; it admits nothing."""
+    response = _coupled_response()
+    record = _terminal_record()
+    # The fixture's reader revision IS the pinned Boundary Lab commit ...
+    assert _bl_of(response)["bl_install_commit"] == R.BL_INSTALL_COMMIT == READER_COMMIT
+    # ... and there is no argument left by which a caller can assert a producer commit.
+    assert "producer_manifest" not in inspect.signature(
+        cal.require_coupled_all_vrms_terminal).parameters
+    with pytest.raises(TypeError):
+        cal.require_coupled_all_vrms_terminal(
+            response, record, producer_manifest={"producer_commit": PRODUCER_COMMIT})
+
+    # (a) reader-commit equality alone: the block names a manifest digest but retains no artifact.
+    unbound = _coupled_response()
+    unbound_bl = _bl_of(unbound)
+    for key in ("manifest_path", "compiled_system_path", "output_dir"):
+        unbound_bl.pop(key, None)
+    unbound_bl["manifest_sha256"] = "a" * 64
+    assert unbound_bl["bl_install_commit"] == R.BL_INSTALL_COMMIT
+    reason = _refusal(unbound, record, token=cal.TERMINAL_TOKEN_MANIFEST_MISSING)
+    assert "not evidence" in reason
+
+    # (b) an addressed manifest that is absent from disk.
+    absent = _coupled_response()
+    _bl_of(absent)["manifest_path"] = str(_PRODUCER_STORE / "not-retained.json")
+    reason = _refusal(absent, record, token=cal.TERMINAL_TOKEN_MANIFEST_MISSING)
+    assert "absent" in reason
+
+    # (c) the retained bytes do not hash to the declared digest.
+    mismatch = _coupled_response()
+    _bl_of(mismatch)["manifest_sha256"] = "f" * 64
+    reason = _refusal(mismatch, record, token=cal.TERMINAL_TOKEN_MANIFEST_DIGEST_MISMATCH)
+    assert "f" * 64 in reason
+
+    # (d) a digest-clean artifact that is not UTF-8 JSON.
+    unreadable = _coupled_response()
+    _republish(unreadable, b"{ this is not json")
+    _refusal(unreadable, record, token=cal.TERMINAL_TOKEN_MANIFEST_UNREADABLE)
+
+    # (e) a digest-clean manifest without the producer's own commit field.
+    silent = _coupled_response()
+    _republish(silent, {"schema": "boundary-lab-headless-result"})
+    reason = _refusal(silent, record, token=cal.TERMINAL_TOKEN_COMMIT_MISSING)
+    assert "BL_INSTALL_COMMIT is not a substitute" in reason
+    _republish(silent, _coupled_manifest(producer_commit=""))
+    _refusal(silent, record, token=cal.TERMINAL_TOKEN_COMMIT_MISSING)
+
+    # (f) a digest-clean manifest whose commit is not a 40-hex revision.
+    invalid = _coupled_response()
+    _republish(invalid, _coupled_manifest(producer_commit="not-a-sha"))
+    _refusal(invalid, record, token=cal.TERMINAL_TOKEN_COMMIT_INVALID)
+
+    # (g) the bound producer commit (different from the reader's) is ADMITTED.
+    evidence = _admit(response, record)
+    assert evidence["producer"]["commit"] == PRODUCER_COMMIT != READER_COMMIT
+
+
+def test_a_result_that_retains_only_the_compiled_system_pair_can_still_be_audited() -> None:
+    """Whichever artifact the result declares: the digest of its own bytes binds the commit."""
+    response = _coupled_response()
+    bl = _bl_of(response)
+    bl.pop("manifest_path")
+    bl.pop("manifest_sha256")
+    bl.pop("output_dir")
+    path, digest = _republish(response, {"schema_version": 2,
+                                         "producer_commit": PRODUCER_COMMIT},
+                              kind="compiled_system")
+    evidence = _admit(response, _terminal_record())
+    assert evidence["producer"]["manifest_kind"] == "compiled_system"
+    assert evidence["producer"]["manifest_path"] == path
+    assert evidence["producer"]["manifest_sha256"] == digest
+    assert evidence["producer"]["commit"] == PRODUCER_COMMIT
+
+    # A compiled-system artifact whose bytes do not match its declared digest is refused too.
+    _bl_of(response)["compiled_system_sha256"] = "e" * 64
+    _refusal(response, _terminal_record(),
+             token=cal.TERMINAL_TOKEN_MANIFEST_DIGEST_MISMATCH)
+
+
+def test_the_coupled_solve_kind_tuple_matches_the_crossover_study_gate() -> None:
+    """``COUPLED_SOLVE_KINDS`` is restated here to keep this module free of the study module."""
+    from hornlab_search.system import crossover_study as study
+
+    assert cal.COUPLED_SOLVE_KINDS == study.TERMINAL_SOLVE_KINDS
+    assert len(set(cal.COUPLED_SOLVE_KINDS)) == len(cal.COUPLED_SOLVE_KINDS)
+    assert "exterior_bem" not in cal.COUPLED_SOLVE_KINDS
+
+
+def test_a_drive_bridge_record_would_double_convert_the_motor_and_port() -> None:
+    bridge = _terminal_record(kind="driver_informed",
+                              provenance={"method": "driver.compression.drive -> throat "
+                                                    "velocity per volt",
+                                          "impedance_provenance": "standalone_isolated_horn"})
+    _refusal(_coupled_response(), bridge, token=cal.TERMINAL_TOKEN_DOUBLE_CONVERSION,
+             exc_type=C.IncompatibleBasis)
+    declared = _terminal_record(provenance={"method": "measured complex terminal transfer",
+                                            "velocity_channel": "excitation:horn"})
+    _refusal(_coupled_response(), declared, token=cal.TERMINAL_TOKEN_DOUBLE_CONVERSION,
+             exc_type=C.IncompatibleBasis)
+
+
+def test_the_frozen_grid_and_identity_checks_still_apply() -> None:
+    grid = (500.0, 1000.0, 2500.0)          # same band, a different grid
+    _refusal(_coupled_response(), _terminal_record(freqs=grid),
+             token="CALIBRATION_GRID_MISMATCH")
+    wrong = dict(TERMINAL_IDENTITIES, solve_id="solve-1")
+    _refusal(_coupled_response(), _terminal_record(identities=wrong),
+             token="CALIBRATION_IDENTITY_MISMATCH")
+    _refusal(_coupled_response(), _terminal_record(band=(600.0, 2000.0)),
+             token="CALIBRATION_OUT_OF_BAND")
+
+
+@requires_local_path("system_runs/system/calibrations")
+def test_legacy_stored_calibration_identities_are_unchanged() -> None:
+    """Every stored record still reconstructs and hashes exactly as before the terminal path."""
+    from hornlab_search.system import calibration as cal_mod
+
+    root = Path(__file__).resolve().parents[2] / "system_runs" / "system" / "calibrations"
+    paths = sorted(root.glob("*.json"))
+    assert paths, "the stored calibration records are the legacy identity fixture"
+    records = 0
+    for path in paths:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if "channels" not in payload:
+            continue                       # a catalog/index file, not a record
+        records += 1
+        record = cal_mod.CalibrationRecord.from_dict(payload)
+        assert record.to_dict() == payload, f"{path.name} no longer round-trips losslessly"
+        assert cal_mod.calibration_id(record) == cal_mod.calibration_id(
+            cal_mod.CalibrationRecord.from_dict(record.to_dict()))
+    assert records >= 5, "the stored calibration records are the legacy identity fixture"
+    pinned = root / ("bl_g6_offset30_20261118T235110Z-assembly-21668-c17f7cf6"
+                     "__observation_horizontal-polar.json")
+    assert cal_mod.calibration_id(
+        cal_mod.CalibrationRecord.from_dict(
+            json.loads(pinned.read_text(encoding="utf-8")))) == "987fc45e49385894"

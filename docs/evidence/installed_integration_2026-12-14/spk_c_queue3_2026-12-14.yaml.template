@@ -1,0 +1,296 @@
+night: spk_c_queue3_2026-12-14
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.6
+  pin_ignore:
+  - g_width_mm
+  - g_height_mm
+jobs:
+- id: c3_wait_gpu
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_rev6_2026-12-12/queue/gate.py
+  - wait-lock
+  - --timeout-s
+  - '21600'
+  - --poll-s
+  - '30'
+  timeout_s: 22200
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i
+- id: r2_s1_hf
+  kind: command
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - tools/hf/hf_band_audit.py
+  - --cohort
+  - C:/Users/hunte/Hrns/hornlab-search/docs/evidence/crowex_1in_system_2026-12-14/stage_a/cohort_s1_ddef.json
+  - --profile
+  - ext
+  - --epw-a
+  - '6'
+  - --epw-b
+  - '6'
+  - --bands
+  - A
+  - --runs-root
+  - C:/Users/hunte/Hrns/hornlab-search/runs
+  - --cache-dir
+  - C:/Users/hunte/Hrns/hornlab-search/cache
+  - --out
+  - C:/Users/hunte/Hrns/hornlab-search/runs/analysis/crowex_1in_system_2026-12-14/s1
+- id: r2_x04
+  kind: command
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - C:/Users/hunte/Hrns/hornlab-search/docs/evidence/crowex_1in_loading_2026-12-14/configs/X04_kv3.yaml
+  - --mode
+  - screen
+- id: r2_x05
+  kind: command
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - C:/Users/hunte/Hrns/hornlab-search/docs/evidence/crowex_1in_loading_2026-12-14/configs/X05_kh2_kv4_ah42.yaml
+  - --mode
+  - screen
+- id: r2_s2
+  kind: command
+  timeout_s: 480
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - C:/Users/hunte/Hrns/hornlab-search/docs/evidence/crowex_1in_system_2026-12-14/stage_a/S2_4f95_dense.yaml
+  - --mode
+  - screen
+- id: r7_portfolio_ab
+  kind: command
+  timeout_s: 900
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - tools/hf/hf_band_audit.py
+  - --cohort
+  - C:/Users/hunte/Hrns/hornlab-search/docs/evidence/installed_integration_2026-12-14/r7_portfolio_cohort_2026-12-14.json
+  - --profile
+  - ext
+  - --epw-a
+  - '6'
+  - --epw-b
+  - '6'
+  - --runs-root
+  - C:/Users/hunte/Hrns/hornlab-search/runs
+  - --cache-dir
+  - C:/Users/hunte/Hrns/hornlab-search/cache
+  - --out
+  - C:/Users/hunte/Hrns/hornlab-search/runs/analysis/reference_speaker_2026-12-14/hf_portfolio
+- id: hf16k_calibration_ab
+  kind: command
+  timeout_s: 1200
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - tools/hf/hf_band_audit.py
+  - --cohort
+  - C:/Users/hunte/Hrns/hornlab-search/docs/evidence/reference_speaker_2026-12-14/hf16k/cohort_hf16k_calibration_v1.json
+  - --profile
+  - ext
+  - --epw-a
+  - '6'
+  - --epw-b
+  - '6'
+  - --runs-root
+  - C:/Users/hunte/Hrns/hornlab-search/runs
+  - --cache-dir
+  - C:/Users/hunte/Hrns/hornlab-search/cache
+  - --out
+  - C:/Users/hunte/Hrns/hornlab-search/runs/analysis/reference_speaker_2026-12-14/hf16k_calibration
+- id: hf16k_aperture_bandB
+  kind: command
+  timeout_s: 300
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - tools/hf/hf_band_audit.py
+  - --cohort
+  - C:/Users/hunte/Hrns/hornlab-search/docs/evidence/reference_speaker_2026-12-14/hf16k/cohort_hf16k_aperture_bandB_v1.json
+  - --profile
+  - ext
+  - --epw-a
+  - '6'
+  - --epw-b
+  - '6'
+  - --bands
+  - B
+  - --runs-root
+  - C:/Users/hunte/Hrns/hornlab-search/runs
+  - --cache-dir
+  - C:/Users/hunte/Hrns/hornlab-search/cache
+  - --out
+  - C:/Users/hunte/Hrns/hornlab-search/runs/analysis/reference_speaker_2026-12-14/hf16k_aperture_bandB
+- id: spk12c_f9e06_s1
+  kind: search
+  config: examples/typologies/campaign_rev6_2026-12-12/spk12c_f9e06.yaml
+  budget: 60
+  mode: screen
+  timeout_s: 18000
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    HORNLAB_SPEAKER_BOX: 12in
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i
+- id: r1_pose_r1b
+  kind: command
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6j
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - tools/analysis/r1_pose_solve.py
+  - --out
+  - C:/Users/hunte/Hrns/hornlab-search/system_runs/campaign_home_2026-12-11_epw8/cases/7432736f593c__12in__pose_dz80_dym103_r1b
+  - --authorized-by
+  - owner:2026-12-14-r1-placement-request
+- id: r6_box_land10p5
+  kind: command
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6k
+  argv:
+  - .venv/Scripts/python.exe
+  - -B
+  - C:/Users/hunte/Hrns/hornlab-runtime-rev6k/tools/analysis/r6_box_solve.py
+  - --out
+  - C:/Users/hunte/Hrns/hornlab-search/system_runs/campaign_home_2026-12-11_epw8/cases/dd78be3866b6__10in_28L_land10p5c
+  - --authorized-by
+  - owner:2026-12-15-r6-compact-box
+- id: spk10c_f9e06_28L_s1
+  kind: search
+  config: C:/Users/hunte/Hrns/hornlab-search/examples/typologies/campaign_rev6_2026-12-12/spk10c_f9e06_28L.yaml
+  budget: 60
+  mode: screen
+  timeout_s: 18000
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    HORNLAB_SPEAKER_BOX: 10in_28L
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6k
+- id: spk12c_c9c87_s1
+  kind: search
+  config: examples/typologies/campaign_rev6_2026-12-12/spk12c_c9c87.yaml
+  budget: 60
+  mode: screen
+  timeout_s: 18000
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    HORNLAB_SPEAKER_BOX: 12in
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6i

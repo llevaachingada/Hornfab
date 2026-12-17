@@ -34,7 +34,7 @@ globalThis.requestAnimationFrame = () => 0;
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 globalThis.fetch = () => Promise.reject(new Error("offline shim"));
 const app = await import(pathToFileURL(process.argv[2]).href);
-const { laneChipsHtml, runModeMatches, runModeBadgesHtml, runParentLineHtml, compareOptionsHtml, homeLeadersFilter, runIsLive, sortRunsForTable, runIsVerify } = app;
+const { laneChipsHtml, runModeMatches, runModeBadgesHtml, runParentLineHtml, compareOptionsHtml, homeLeadersFilter, runIsLive, sortRunsForTable, runIsVerify, betterPct, solvesProgressHtml } = app;
 
 // lane lines: both lanes always listed, busy marker, empty payload renders nothing
 assert.equal(laneChipsHtml(null), "");
@@ -101,6 +101,15 @@ const ok = verificationCardHtml({ kind: "pairs", comparable: true, summary: { n_
 assert.ok(ok.includes("5 designs verified") && ok.includes("screen #1 is verify #2") && ok.includes("19.1% optimistic") && ok.includes("#/run/R4/verify"), ok);
 const nc = verificationCardHtml({ kind: "pairs", comparable: false, comparable_reason: "different bands", summary: { n_verified: 3 } }, "R5");
 assert.ok(nc.includes("no ranking across them"), nc);
+// Runs page: percent improvement and solves done/remaining are per-run facts, not hidden columns.
+assert.equal(betterPct(10, 7.7), "23 % better");
+assert.equal(betterPct(10, 10), "no change");
+assert.equal(betterPct(1000, 8), "–");   // a failed start (penalty) has no meaningful percentage
+const sp = solvesProgressHtml({ n: 29, budget: 200 });
+assert.ok(sp.includes("29 / 200") && sp.includes("171 remaining"), sp);
+assert.ok(solvesProgressHtml({ n: 250, budget: 200 }).includes("over budget"));
+assert.equal(solvesProgressHtml({ n: 1 }), "1 eval");
+assert.equal(solvesProgressHtml({ n: 0 }), "0 evals");
 console.log("WP5 OK");
 '''
 
@@ -138,3 +147,13 @@ def test_verify_runs_omit_search_history_panels():
     # not gated: the Verification card fetch and the gate audit
     assert 'api(`/api/verify/${encodeURIComponent(id)}`)' in src
     assert "${gateAuditHtml(d.gate_audit)}" in src
+
+
+def test_runs_table_keeps_change_and_solves_in_view():
+    """The Runs page's percent improvement and solves-done/remaining columns sit before Family
+    and Brief, which are the wide wrapping columns that used to push them off the right edge."""
+    src = APPJS.read_text(encoding="utf-8")
+    head = src.split("<th>Started</th><th>Name</th>", 1)[1].split("</tr></thead>", 1)[0]
+    assert head.index("Change") < head.index("<th>Family</th>")
+    assert head.index("Solves done / remaining") < head.index("<th>Family</th>")
+    assert "solvesProgressHtml(r)" in src

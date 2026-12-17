@@ -1,0 +1,151 @@
+bounds:
+  g_width_mm:
+    lo: 470.0
+    hi: 470.0
+    search: false
+  g_height_mm:
+    lo: 270.0
+    hi: 270.0
+    search: false
+  g_depth_mm:
+    lo: 240.0
+    hi: 240.0
+    search: false
+  g_depth_h_ratio:
+    lo: 0.68
+    hi: 0.68
+    search: false
+  g_decay:
+    lo: 0.7
+    hi: 0.7
+    search: false
+  g_rect_exponent:
+    lo: 10.0
+    hi: 10.0
+    search: false
+  g_rect_turn_deg:
+    lo: 65.0
+    hi: 65.0
+    search: false
+  g_throat_turn_deg:
+    lo: 35.0
+    hi: 35.0
+    search: false
+  g_terminal_deg:
+    lo: 270.0
+    hi: 270.0
+    search: false
+  g_inward_h_mm:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_inward_v_mm:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_axial_h_mm:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_axial_v_mm:
+    lo: 0.0
+    hi: 0.0
+    search: false
+  g_relief_start_s:
+    lo: 0.5
+    hi: 0.5
+    search: false
+  g_relief_peak_s:
+    lo: 0.8
+    hi: 0.8
+    search: false
+  g_relief_end_s:
+    lo: 0.96
+    hi: 0.96
+    search: false
+  g_cd_h_deg:
+    lo: 10.0
+    hi: 10.0
+    search: false
+  g_cd_v_deg:
+    lo: 6.0
+    hi: 6.0
+    search: false
+  g_cd_start_s:
+    lo: 0.3
+    hi: 0.3
+    search: false
+  g_cd_peak_s:
+    lo: 0.6
+    hi: 0.6
+    search: false
+  g_cd_end_s:
+    lo: 0.88
+    hi: 0.88
+    search: false
+brief_file: ../../briefs/home_goal_2026-12-08/home_two_way_80x60_xo900_w500_steady_2026-12-12.yaml
+description: 'CD-dose 470x270 rolled-rect high-res pilot: +10 H / +6 V pre-roll wall-angle
+  dose to widen HF; throat_turn 35, rect_exponent 10, epw 12.'
+family: FREEFORM
+generator:
+  n_phi: 65
+  n_s: 128
+  name: grid
+  rows:
+    mode: smooth
+    type: rolled_family_rect_cd_v1
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+mesh:
+  dof_cap_final: 60000
+  dof_cap_screen: 30000
+  dof_cap_verify: 60000
+  dof_per_triangle: 0.51
+  epw: 12.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+name: cd_470x270_dose
+search:
+  algorithm: cma
+  budget: 1
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  infeasible_penalty: resample_strict
+  max_attempts: 400
+  popsize: null
+  seed: 61912
+  sigma0: 0.1
+  tolfun: 0.001
+seed_params:
+  g_width_mm: 470.0
+  g_height_mm: 270.0
+  g_depth_mm: 240.0
+  g_depth_h_ratio: 0.68
+  g_decay: 0.7
+  g_rect_exponent: 10.0
+  g_rect_turn_deg: 65.0
+  g_throat_turn_deg: 35.0
+  g_terminal_deg: 270.0
+  g_inward_h_mm: 0.0
+  g_inward_v_mm: 0.0
+  g_axial_h_mm: 0.0
+  g_axial_v_mm: 0.0
+  g_relief_start_s: 0.5
+  g_relief_peak_s: 0.8
+  g_relief_end_s: 0.96
+  g_cd_h_deg: 10.0
+  g_cd_v_deg: 6.0
+  g_cd_start_s: 0.3
+  g_cd_peak_s: 0.6
+  g_cd_end_s: 0.88
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900

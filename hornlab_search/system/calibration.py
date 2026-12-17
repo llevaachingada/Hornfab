@@ -82,8 +82,11 @@ installed asset whose declared physical identity does not match the source horn.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Mapping
 
 import numpy as np
@@ -104,6 +107,21 @@ __all__ = [
     "DEFAULT_DELAY_ENVELOPE_MS",
     "INSTALLED_ASSET_TOKEN",
     "INSTALLED_ASSET_UNVERIFIED_TOKEN",
+    "TERMINAL_PRODUCER_COMMIT_FIELD",
+    "COUPLED_SOLVE_KINDS",
+    "TERMINAL_TOKEN_NOT_RECORD",
+    "TERMINAL_TOKEN_MIXED_PER_INPUT",
+    "TERMINAL_TOKEN_NOT_COUPLED",
+    "TERMINAL_TOKEN_CONVERSION_MISSING",
+    "TERMINAL_TOKEN_CONVERSION_MISMATCH",
+    "TERMINAL_TOKEN_MANIFEST_MISSING",
+    "TERMINAL_TOKEN_COMMIT_MISSING",
+    "TERMINAL_TOKEN_COMMIT_INVALID",
+    "TERMINAL_TOKEN_DOUBLE_CONVERSION",
+    "TERMINAL_TOKEN_MANIFEST_UNREADABLE",
+    "TERMINAL_TOKEN_MANIFEST_DIGEST_MISMATCH",
+    "producer_manifest_evidence",
+    "require_coupled_all_vrms_terminal",
     "INTERPOLATION_MODES",
     "INTERPOLATION_AXIS",
     "CALIBRATION_TARGETS",
@@ -174,6 +192,146 @@ DEFAULT_DELAY_ENVELOPE_MS: tuple[float, float] = (-0.5, 0.5)
 #: Named refusal tokens for the installed-asset identity check.
 INSTALLED_ASSET_TOKEN = "CALIBRATION_INSTALLED_ASSET_MISMATCH"
 INSTALLED_ASSET_UNVERIFIED_TOKEN = "CALIBRATION_INSTALLED_ASSET_UNVERIFIED"
+
+#: Evidence-gated all-``V_rms`` terminal path (B2, 2026-12-14).  The producer commit must be
+#: written by the producer into its own result manifest, and that manifest must be the one the
+#: result addresses by digest: :func:`producer_manifest_evidence` loads the retained artifact,
+#: hashes its bytes and requires an exact match before the commit is read.  The reader's installed
+#: revision (``boundarylab.bl_results.BL_INSTALL_COMMIT``) is a different fact about this machine
+#: and is never substituted for it: a result whose manifest lacks the field is NOT ELIGIBLE.
+TERMINAL_PRODUCER_COMMIT_FIELD = "producer_commit"
+#: Solve kinds that carry the passive driver/cabinet/port network by construction.  Same two
+#: literals as ``crossover_study.TERMINAL_SOLVE_KINDS``; restated here so this module stays free
+#: of the study module (``tests/system/test_calibration.py`` pins the parity).
+COUPLED_SOLVE_KINDS: tuple[str, ...] = ("coupled_bem_fem", "coupled_fem_bem_lem")
+TERMINAL_TOKEN_NOT_RECORD = "CALIBRATION_TERMINAL_NOT_A_RECORD"
+TERMINAL_TOKEN_MIXED_PER_INPUT = "CALIBRATION_TERMINAL_MIXED_PER_INPUT"
+TERMINAL_TOKEN_NOT_COUPLED = "CALIBRATION_TERMINAL_NOT_COUPLED"
+TERMINAL_TOKEN_CONVERSION_MISSING = "CALIBRATION_TERMINAL_UNIT_CONVERSION_MISSING"
+TERMINAL_TOKEN_CONVERSION_MISMATCH = "CALIBRATION_TERMINAL_UNIT_CONVERSION_MISMATCH"
+TERMINAL_TOKEN_MANIFEST_MISSING = "CALIBRATION_TERMINAL_PRODUCER_MANIFEST_MISSING"
+TERMINAL_TOKEN_COMMIT_MISSING = "CALIBRATION_TERMINAL_PRODUCER_COMMIT_MISSING"
+TERMINAL_TOKEN_COMMIT_INVALID = "CALIBRATION_TERMINAL_PRODUCER_COMMIT_INVALID"
+TERMINAL_TOKEN_DOUBLE_CONVERSION = "CALIBRATION_TERMINAL_DOUBLE_CONVERSION"
+TERMINAL_TOKEN_MANIFEST_UNREADABLE = "CALIBRATION_TERMINAL_PRODUCER_MANIFEST_UNREADABLE"
+TERMINAL_TOKEN_MANIFEST_DIGEST_MISMATCH = (
+    "CALIBRATION_TERMINAL_PRODUCER_MANIFEST_DIGEST_MISMATCH")
+
+#: Artifact names a Boundary Lab result directory retains (``boundarylab.bl_results`` reads the
+#: same two: ``root / "manifest.json"`` and ``root / "compiled-system.json"``).  A result block
+#: addresses one of them with a sha256; the artifact is what carries the producer's own commit.
+PRODUCER_MANIFEST_ARTIFACT = "manifest.json"
+PRODUCER_COMPILED_SYSTEM_ARTIFACT = "compiled-system.json"
+
+#: ``(kind, explicit path key, digest key, default name inside output_dir)``, in the order a
+#: result block is asked for an address.  The manifest is preferred: it is where the producer
+#: writes ``producer_commit``.  The compiled-system pair is used only when no manifest digest is
+#: declared, so a result that retains only that artifact can still be audited.
+_PRODUCER_ADDRESS_FIELDS: tuple[tuple[str, str, str, str], ...] = (
+    ("manifest", "manifest_path", "manifest_sha256", PRODUCER_MANIFEST_ARTIFACT),
+    ("compiled_system", "compiled_system_path", "compiled_system_sha256",
+     PRODUCER_COMPILED_SYSTEM_ARTIFACT),
+)
+
+
+def _sha256_hex(value: Any) -> str | None:
+    """Return ``value`` when it is a 64-hex sha256, else ``None`` (never a repaired digest)."""
+    text = str(value or "").strip().lower()
+    return text if len(text) == 64 and all(ch in "0123456789abcdef" for ch in text) else None
+
+
+def _sha256_file(path: Path) -> str:
+    """sha256 of the file's own bytes (the only thing a manifest digest may describe)."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _producer_artifact_address(
+        bl_result: Mapping[str, Any]) -> tuple[str, Path, str] | None:
+    """Where the result block says its retained producer artifact lives, and its digest."""
+    for kind, path_key, digest_key, artifact_name in _PRODUCER_ADDRESS_FIELDS:
+        declared = bl_result.get(digest_key)
+        if declared is None or str(declared).strip() == "":
+            continue
+        explicit = bl_result.get(path_key)
+        if isinstance(explicit, str) and explicit.strip():
+            return kind, Path(explicit).expanduser(), str(declared).strip()
+        output_dir = bl_result.get("output_dir")
+        if isinstance(output_dir, str) and output_dir.strip():
+            return kind, Path(output_dir).expanduser() / artifact_name, str(declared).strip()
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_MANIFEST_MISSING}: the result block declares {digest_key} but "
+            f"neither {path_key!r} nor 'output_dir', so the retained {kind} artifact cannot be "
+            "located; an unlocatable manifest is not evidence")
+    return None
+
+
+def producer_manifest_evidence(bl_result: Mapping[str, Any]) -> dict[str, Any]:
+    """Bind a result's ``producer_commit`` to the bytes of the manifest that result addresses.
+
+    This is the **only** admitted source of the producer's revision.  The block the response
+    carries is a set of *addresses* (a path plus a sha256), never a claim: this function locates
+    the retained manifest (or, when no manifest digest is declared, the retained compiled-system
+    artifact), hashes its bytes, requires an exact match with the declared digest and reads
+    ``producer_commit`` out of the loaded artifact.  A caller-supplied commit string has no route
+    into this function at all, and the reader's installed revision is never consulted.
+
+    Returns ``{"manifest_kind", "manifest_path", "manifest_sha256", "manifest",
+    "producer_commit"}``.  Raises ``DataQualityError`` with a named token when the artifact is
+    unaddressed (:data:`TERMINAL_TOKEN_MANIFEST_MISSING`), unreadable or not a JSON object
+    (:data:`TERMINAL_TOKEN_MANIFEST_UNREADABLE`) or does not hash to the declared digest
+    (:data:`TERMINAL_TOKEN_MANIFEST_DIGEST_MISMATCH`).  The returned ``producer_commit`` is only
+    the raw field; :func:`require_coupled_all_vrms_terminal` checks that it is usable.
+    """
+    if not isinstance(bl_result, Mapping):
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_MANIFEST_MISSING}: expected the producer's result block, got "
+            f"{type(bl_result).__name__}")
+    address = _producer_artifact_address(bl_result)
+    if address is None:
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_MANIFEST_MISSING}: the result block addresses no retained producer "
+            "artifact (manifest_sha256 / compiled_system_sha256); the producer commit is a caller "
+            "assertion, not evidence")
+    kind, path, declared = address
+    if not path.is_file():
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_MANIFEST_MISSING}: the addressed {kind} artifact {str(path)!r} is "
+            "absent (or not a regular file); a result that does not retain its manifest cannot "
+            "prove its producer commit")
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_MANIFEST_UNREADABLE}: the addressed {kind} artifact {str(path)!r} "
+            f"cannot be read ({exc.__class__.__name__}: {exc}); NOT ELIGIBLE") from exc
+    actual = hashlib.sha256(raw).hexdigest()
+    expected = _sha256_hex(declared)
+    if expected is None or actual != expected:
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_MANIFEST_DIGEST_MISMATCH}: the addressed {kind} artifact "
+            f"{str(path)!r} hashes to {actual!r}, not the declared {declared!r}; the manifest the "
+            "response names is not the manifest it carries")
+    try:
+        manifest = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_MANIFEST_UNREADABLE}: the addressed {kind} artifact {str(path)!r} "
+            f"is not UTF-8 JSON ({exc.__class__.__name__}); NOT ELIGIBLE") from exc
+    if not isinstance(manifest, Mapping):
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_MANIFEST_UNREADABLE}: the addressed {kind} artifact {str(path)!r} is "
+            f"a JSON {type(manifest).__name__}, not an object; NOT ELIGIBLE")
+    return {
+        "manifest_kind": kind,
+        "manifest_path": str(path),
+        "manifest_sha256": actual,
+        "manifest": manifest,
+        "producer_commit": manifest.get(TERMINAL_PRODUCER_COMMIT_FIELD),
+    }
 
 
 #: Boundary Lab's default voltage-port drive (``src/blab/config.py:17``): a "V_rms" basis imported
@@ -1096,6 +1254,193 @@ def _voltage_reference(provenance: Mapping[str, Any], channel: str,
             f"channel {channel!r} but the artifact declares {surfaced!r}; an explicit value may "
             "confirm the artifact, never silently replace it")
     return value, "caller_provenance"
+
+
+# --------------------------------------------------------------------------- coupled terminal
+
+def require_coupled_all_vrms_terminal(
+    response: C.SystemResponse,
+    record: CalibrationRecord,
+    *,
+    expected_identities: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
+    """Admit a genuinely coupled, all-``V_rms`` terminal response; never converts anything.
+
+    A two-way terminal response may be called *calibrated* only when every one of these holds:
+
+    1. **all terminals are** ``Pa`` per ``V_rms`` -- both the stored bases and every record
+       channel.  A normal-velocity terminal is refused: turning it into a voltage terminal
+       would need an actual motor/throat load mapping, and this path never fabricates one.
+    2. **the producer result is coupled** -- ``physics_provenance["source"] ==
+       "boundary_lab_headless_result"``, a ``bl_result`` block with ``status == "complete"`` and
+       a ``solve_kind`` in :data:`COUPLED_SOLVE_KINDS`, so the passive driver/cabinet/port
+       network is inside the solve by construction rather than modelled here.
+    3. **an explicit unit conversion is recorded** for every terminal: ``V_rms -> V_rms``,
+       ``to_unit == "Pa"`` and ``factor == 1.0``.  A non-unit factor would rescale a basis that is
+       already per ``V_rms``, i.e. the record would apply it a second time.
+    4. **the producer commit is bound to the result's own bytes**: the result block addresses a
+       retained manifest (``manifest_sha256``, or the compiled-system pair when that is what it
+       declares), :func:`producer_manifest_evidence` hashes that artifact and requires an exact
+       digest match, and the commit (:data:`TERMINAL_PRODUCER_COMMIT_FIELD`, 40 hex) is read from
+       the loaded artifact.  There is no argument by which a caller can supply the commit; the
+       reader's installed revision (``bl_results.BL_INSTALL_COMMIT``) is never consulted and never
+       substituted.  An unaddressed, absent, unreadable or digest-mismatched manifest is NOT
+       ELIGIBLE.
+    5. **the frozen calibration contract still holds**: :func:`validate_calibration` checks the
+       channel set, grid, validity band, phase and case/solve/domain identities exactly as for
+       every other record.
+
+    Where each conversion is applied, exactly once:
+
+    * the producer applies the voltage-port reference and the motor/port network inside the
+      coupled solve, and records the (identity) unit conversion;
+    * this function applies nothing -- it only audits the evidence;
+    * :func:`apply_calibration` then applies the record transfer once, ``p_out = p_stored * T``.
+
+    Returns the admission evidence; raises ``DataQualityError``/``IncompatibleBasis``/
+    ``PhaseUnavailable`` with a named token for every refusal.  It writes nothing and never
+    calls :func:`driver_informed_record`.
+    """
+    if not isinstance(record, CalibrationRecord):
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_NOT_RECORD}: expected a CalibrationRecord, got "
+            f"{type(record).__name__}")
+    names = tuple(str(name) for name in (response.excitation_names or ()))
+    if not names:
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_NOT_COUPLED}: the response declares no terminals")
+    if response.p_by_excitation is None:
+        raise C.PhaseUnavailable(PHASE_REFUSAL)
+
+    # 1. all terminals Pa per V_rms, in the stored bases and in the record.
+    bases = dict(response.excitation_bases or {})
+    channels = dict(record.channels)
+    base_units = {name: getattr(bases.get(name), "per_input", None) for name in names}
+    record_units = {name: str((channels.get(name) or {}).get("input_unit"))
+                    for name in names if name in channels}
+    offenders = [f"{name} (stored {base_units[name]!r}, record {record_units.get(name)!r})"
+                 for name in names
+                 if base_units[name] != "V_rms"
+                 or (record_units.get(name) is not None and record_units[name] != "V_rms")]
+    if offenders:
+        raise C.IncompatibleBasis(
+            f"{TERMINAL_TOKEN_MIXED_PER_INPUT}: " + "; ".join(offenders)
+            + " are not Pa per 'V_rms'; a velocity terminal would need a fabricated "
+              "motor/throat conversion, which this path refuses")
+    if str(record.target_per_input) != "V_rms":
+        raise C.IncompatibleBasis(
+            f"{TERMINAL_TOKEN_MIXED_PER_INPUT}: the record targets "
+            f"{record.target_per_input!r}, not 'V_rms'; an all-V_rms terminal sum needs one "
+            "voltage basis")
+
+    # 2. a genuinely coupled producer result.
+    prov = dict(response.physics_provenance or {})
+    bl = prov.get("bl_result")
+    if str(prov.get("source")) != "boundary_lab_headless_result" or not isinstance(bl, Mapping):
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_NOT_COUPLED}: the response carries no Boundary Lab result block "
+            "(physics_provenance.source / bl_result); an unproven basis cannot be a coupled "
+            "terminal transfer")
+    if str(bl.get("status")) != "complete":
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_NOT_COUPLED}: bl_result.status is {bl.get('status')!r}, not "
+            "'complete'; an incomplete run is not a terminal transfer")
+    solve_kind = str(bl.get("solve_kind") or "")
+    if solve_kind not in COUPLED_SOLVE_KINDS:
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_NOT_COUPLED}: bl_result.solve_kind {solve_kind!r} is not one of "
+            f"{list(COUPLED_SOLVE_KINDS)}; an exterior/decoupled solve does not carry the "
+            "passive terminal network")
+
+    # 3. one explicit, identity unit conversion per terminal.
+    conversions = {str(entry.get("excitation_id")): entry
+                   for entry in (prov.get("unit_conversion") or ())
+                   if isinstance(entry, Mapping)}
+    for name in names:
+        entry = conversions.get(name)
+        if entry is None:
+            raise C.DataQualityError(
+                f"{TERMINAL_TOKEN_CONVERSION_MISSING}: no recorded unit conversion for terminal "
+                f"{name!r}; the stored basis cannot be proven to be Pa per V_rms")
+        if (str(entry.get("from_per_input")) != "V_rms"
+                or str(entry.get("to_per_input")) != "V_rms"
+                or str(entry.get("to_unit")) != "Pa"):
+            raise C.DataQualityError(
+                f"{TERMINAL_TOKEN_CONVERSION_MISMATCH}: terminal {name!r} was recorded as "
+                f"{entry.get('from_per_input')!r} -> {entry.get('to_per_input')!r} "
+                f"{entry.get('to_unit')!r}; this path admits V_rms -> V_rms Pa only")
+        factor = entry.get("factor")
+        if (isinstance(factor, bool) or not isinstance(factor, (int, float))
+                or not math.isfinite(float(factor)) or float(factor) != 1.0):
+            raise C.IncompatibleBasis(
+                f"{TERMINAL_TOKEN_CONVERSION_MISMATCH}: the recorded conversion factor for "
+                f"terminal {name!r} is {factor!r}, not 1.0; rescaling an already-V_rms basis "
+                "and then applying the record transfer would convert twice")
+
+    # 4. no second (velocity) conversion: this record must not be a drive()/motor bridge.
+    provenance = dict(record.provenance or {})
+    bridge = sorted(key for key in ("velocity_channel", "impedance_provenance",
+                                    "throat_velocity_mps_complex")
+                    if key in provenance)
+    drive_method = str(provenance.get("method", "")).startswith("driver.compression.drive")
+    if str(record.kind) != "user_complex" or bridge or drive_method:
+        raise C.IncompatibleBasis(
+            f"{TERMINAL_TOKEN_DOUBLE_CONVERSION}: record kind {record.kind!r} "
+            f"(bridge markers {bridge}{', drive() method' if drive_method else ''}) is a "
+            "drive()/motor/throat bridge; the coupled producer result already contains the "
+            "motor/port network, so applying it again would double-convert. Declare a "
+            "measured/identified user_complex terminal transfer instead")
+
+    # 5. the producer's commit, bound to the bytes of the manifest this result addresses.
+    producer = producer_manifest_evidence(bl)
+    commit = producer["producer_commit"]
+    if not isinstance(commit, str) or not commit.strip():
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_COMMIT_MISSING}: the retained {producer['manifest_kind']} artifact "
+            f"{producer['manifest_path']!r} has no {TERMINAL_PRODUCER_COMMIT_FIELD!r}; Boundary Lab "
+            "0.5.0 does not write it, so this result is NOT ELIGIBLE (the reader's "
+            "BL_INSTALL_COMMIT is not a substitute)")
+    commit = commit.strip().lower()
+    if len(commit) != 40 or any(ch not in "0123456789abcdef" for ch in commit):
+        raise C.DataQualityError(
+            f"{TERMINAL_TOKEN_COMMIT_INVALID}: producer commit {commit!r} is not a 40-hex git "
+            "commit; an unattributable revision cannot carry a terminal claim")
+
+    # 6. the frozen calibration contract.
+    validate_calibration(response, record, expected_identities=expected_identities)
+
+    evidence: dict[str, Any] = {
+        "basis": "coupled_all_vrms_terminal",
+        "terminals": {
+            name: {
+                "per_input": "V_rms",
+                "input_unit": "V_rms",
+                "conversion": dict(conversions[name]),
+                "angular_frame": getattr(bases[name], "angular_frame", None),
+                "distance_m": getattr(bases[name], "distance_m", None),
+                "origin_xyz_m": getattr(bases[name], "origin_xyz_m", None),
+                "source_geometry_hash": getattr(bases[name], "source_geometry_hash", None),
+            }
+            for name in names
+        },
+        "producer": {"commit": commit, "solve_kind": solve_kind,
+                     "manifest_kind": producer["manifest_kind"],
+                     "manifest_path": producer["manifest_path"],
+                     "manifest_sha256": producer["manifest_sha256"],
+                     "compiled_system_sha256": bl.get("compiled_system_sha256")},
+        "calibration": {"calibration_id": calibration_id(record), "kind": record.kind,
+                        "quality": record.quality,
+                        "validity_band_hz": list(record.validity_band_hz)},
+        # Exactly where each conversion is applied (and that none is applied here).
+        "where_applied": {
+            "voltage_reference_and_motor_port": "inside the coupled producer solve; never "
+                                                "re-applied by this module",
+            "reader_unit_conversion": "recorded identity V_rms -> V_rms Pa; no rescale applied",
+            "calibration_transfer": "once, by apply_calibration: p_out = p_stored * T",
+        },
+    }
+    evidence["digest"] = C.domain_sha16("system.calibration_terminal_v1", evidence)
+    return evidence
 
 
 def driver_informed_record(*, drive_result: Mapping[str, Any], frequencies_hz,

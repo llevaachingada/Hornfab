@@ -179,8 +179,109 @@ class Brief:
     source_path: str | None = None
 
     def brief_hash(self) -> str:
+        """LEGACY score identity (kept bit-for-bit; includes the loader ``path``).
+
+        Do not use for new cohort/identity work: the same brief resolves to a different hash
+        when a caller spells its path differently (NOTES_FOR_SENIOR 2026-12-09). Use
+        :func:`brief_content_hash` for location-independent content identity.
+        """
         return _hash({"kind": "brief", "raw": _plain(self.raw),
                       "name": self.name, "version": self.objective_version})
+
+    def content_hash(self) -> str:
+        """Location-independent content identity (Phase 3.2 / D-15); see module function."""
+        return brief_content_hash(self)
+
+
+#: Schema tag of the path-free brief-content identity. The payload is the resolved brief with
+#: loader metadata removed; it was introduced as the D-15 provenance field and is frozen here so
+#: every caller shares one rule. Bump only with a new field, never by changing this payload.
+BRIEF_CONTENT_SCHEMA = "brief-content-v1"
+#: Loader metadata that describes *where* the brief was read, not *what* the task is.
+_BRIEF_LOADER_KEYS = ("path", "config")
+
+
+def brief_content_payload(brief) -> dict:
+    """Canonical payload of a **fully resolved** brief, independent of filesystem location.
+
+    Accepts a :class:`Brief` or the plain dict stored on ``Config.brief`` (the production shape).
+    The resolved ``raw`` already contains inherited ``extends:`` content, so an inherited field
+    changes the identity exactly like a local one. Only loader metadata (``path`` / ``config``)
+    is removed; source location is reported separately by :func:`brief_source_provenance`.
+    """
+    if isinstance(brief, Brief):
+        raw = dict(brief.raw or {})
+        fallback_name, fallback_version = brief.name, brief.objective_version
+    elif isinstance(brief, dict):
+        raw = dict(brief)
+        fallback_name, fallback_version = raw.get("name"), raw.get("objective_version")
+    else:
+        raise TypeError(f"brief content identity needs a Brief or dict, got {type(brief).__name__}")
+    # ``brief_from_config`` wraps the resolved brief as ``{"config": path, "brief": {...}}``; unwrap
+    # it so the content identity is the brief, not the config envelope. ``load_brief_context`` and
+    # ``Config.brief`` already carry the brief directly and are unaffected.
+    if set(raw) <= {"config", "brief"} and isinstance(raw.get("brief"), dict):
+        raw = dict(raw["brief"])
+    # One canonical form for both inputs: take name/version from the resolved content when present,
+    # else from the object, else the loader default (1). This is what makes a resolved Brief and its
+    # raw dict hash identically while keeping the objective block itself as content.
+    block = raw.get("objective") if isinstance(raw.get("objective"), dict) else None
+    version = block.get("version") if block is not None else None
+    if version is None:
+        version = raw.get("objective_version")
+    if version is None:
+        version = fallback_version
+    if version is None:
+        version = 1
+    try:
+        version = int(version)
+    except (TypeError, ValueError):
+        pass
+    name = raw.get("name") or fallback_name
+    payload = {k: v for k, v in raw.items() if k not in _BRIEF_LOADER_KEYS}
+    return {"kind": "brief-content", "raw": _plain(payload), "name": name, "version": version}
+
+
+def brief_content_hash(brief) -> str:
+    """Location-independent sha256 of the resolved brief content (:data:`BRIEF_CONTENT_SCHEMA`)."""
+    return _hash(brief_content_payload(brief))
+
+
+def brief_source_provenance(brief) -> dict:
+    """Source location and source-file bytes identity, kept separate from content identity.
+
+    Returns ``{"path": str|None, "sha256": str|None, "reason": str|None}``. The file hash is the
+    top-level brief file as read (inherited files are covered by :func:`brief_content_hash`).
+    Best effort: a missing/unreadable file yields ``sha256=None`` and a reason, never a raise.
+    """
+    if isinstance(brief, Brief):
+        raw = dict(brief.raw or {})
+        source_path = brief.source_path
+    elif isinstance(brief, dict):
+        raw = dict(brief)
+        source_path = None
+    else:
+        raw, source_path = {}, None
+    wrapped = set(raw) <= {"config", "brief"} and isinstance(raw.get("brief"), dict)
+    if wrapped:
+        raw = dict(raw["brief"])
+    # A resolved file brief carries its own ``path``. For an inline brief the wrapper's config
+    # path is NOT the brief's source: report no source rather than hashing the config file.
+    path = raw.get("path")
+    if path is None and not wrapped:
+        path = source_path
+    if not path:
+        reason = ("inline brief records no source path" if wrapped
+                  else "brief records no source path")
+        return {"path": None, "sha256": None, "reason": reason}
+    try:
+        from pathlib import Path
+
+        data = Path(str(path)).read_bytes()
+    except OSError as exc:
+        return {"path": str(path), "sha256": None,
+                "reason": f"source file unreadable: {type(exc).__name__}: {exc}"}
+    return {"path": str(path), "sha256": hashlib.sha256(data).hexdigest(), "reason": None}
 
 
 

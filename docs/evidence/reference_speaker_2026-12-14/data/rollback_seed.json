@@ -1,0 +1,24 @@
+{
+  "P3 CMA seed": {
+    "spacing": 220,
+    "back_depths_mm": [
+      12.357662393449843,
+      20.17040717264682,
+      21.759133895038076
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.447766133484351
+      },
+      {
+        "projection": 13.0,
+        "sampled_gap_mm": 7.340972619526829
+      },
+      {
+        "projection": 23.0,
+        "sampled_gap_mm": 7.592940616386366
+      }
+    ]
+  }
+}

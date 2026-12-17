@@ -1069,6 +1069,91 @@ def evaluate(design: Design, space, cfg, mode: str, run_dir, store, backend, *,
             ev = dataclasses.replace(
                 ev, objective=float(ev.objective) + extra["size_penalty"],
                 terms={**ev.terms, **extra, "J_acoustic": float(ev.objective)})
+    fitness_key = str(getattr(cfg.search, "fitness", "") or "")
+    if fitness_key and not kind and st.get("resp") is not None:
+        # Close-out D-21 (opt-in): the optimiser sees the W1-based Home research fitness; the v11 J
+        # (with any size5 penalty) is kept in terms. Failures keep their penalty J untouched.
+        from .home_fitness import FITNESS_ID, POLICIES, home_w1_fitness
+
+        # speaker_v1's F is the unmodified home_w1_v1 value (kappa was calibrated on it).
+        fit, fterms = home_w1_fitness(
+            st["resp"], float(ev.terms.get("size_penalty", 0.0) or 0.0),
+            fitness_id=fitness_key if fitness_key in POLICIES else FITNESS_ID)
+        if fitness_key == "speaker_v1":
+            # Rev 6.2 §3.3 (OD-8, opt-in): speaker_v1 = L_spk + kappa*F, beside the Home branch.
+            # A gated/failed candidate returns UNSOLVED_VALUE with its own status terms.
+            from . import speaker_fitness as sf
+
+            # The speaker score splices the standalone horn response above the installed solve's
+            # top frequency, but _persist writes response.npz only AFTER this call.  Write the
+            # horn response now (same bytes _persist writes) so the score can never run without it;
+            # without this the seed (a stored library design) scores and every new candidate does
+            # not (smoke runs 20261212T054310Z-screen-75010c and 20261212T123200Z-screen-a734ae).
+            design_dir.mkdir(parents=True, exist_ok=True)
+            solve_cache.save_response(design_dir / "response.npz", st["resp"])
+            # Owner amendment 2026-12-15 (spacing-first): an opt-in search.speaker_placement block
+            # selects a freestanding overhang from the candidate's own built standalone mesh.  With
+            # the block absent, pose_offset_mm is never passed and the call, cache key and terms
+            # stay byte-identical to the historical flush path.  A block that cannot be derived is
+            # an explicit refusal (distinct from an acoustic miss), never a silent flush fallback.
+            placement_terms: dict = {}
+            pose_offset_mm = None
+            box_name = None
+            placement_refusal = ""
+            try:
+                placement = sf.speaker_placement_of(cfg)
+                if placement is not None:
+                    placement_terms = {
+                        "speaker_placement_spacing_mm": placement["spacing_mm"],
+                        "speaker_placement_projection_mm": placement["projection_mm"]}
+                    # The block may pin the cabinet/woofer; without it the run's own box applies.
+                    # A 10in_28L design on the "12in" default would sit 29 mm too low, so the
+                    # resolved box is recorded with the request AND passed to the installed build:
+                    # the derived offset and the cabinet it is built on must be one decision.
+                    box_name = placement.get(sf.PLACEMENT_BOX_KEY) or sf.box_for_run(cfg)
+                    placement_terms["speaker_placement_box"] = box_name
+                    built = st.get("mesh")
+                    mesh_path = getattr(built, "path", None)
+                    if mesh_path is None:
+                        raise ValueError("no standalone horn mesh was built for this candidate")
+                    pose_offset_mm = sf.spacing_pose_offset_from_mesh(
+                        mesh_path, box_name,
+                        spacing_mm=placement["spacing_mm"],
+                        projection_mm=placement["projection_mm"],
+                        quadrants=getattr(built, "quadrants", None))
+                    from ..system.speaker_solve import normalise_pose_offset
+
+                    pose_offset_mm = normalise_pose_offset(pose_offset_mm)
+            except Exception as exc:  # noqa: BLE001 - an underivable placement is a refusal
+                pose_offset_mm = None
+                box_name = None
+                placement_refusal = f"{type(exc).__name__}: {exc}"[:800]
+            if placement_refusal:
+                sfit = sf.UNSOLVED_VALUE
+                sterms = {"fitness_id": sf.FITNESS_ID, "speaker_score_id": sf.SCORE_ID,
+                          "speaker_kappa": sf.KAPPA, "speaker_kappa_frozen": sf.KAPPA_IS_FROZEN,
+                          "speaker_status": "speaker_placement_unsupported",
+                          "speaker_reason": placement_refusal,
+                          "speaker_l_spk": None, "speaker_value": sf.UNSOLVED_VALUE,
+                          **placement_terms}
+            elif pose_offset_mm is None:
+                # No placement block: neither a pose nor a box is passed, so the installed case,
+                # its cache key and its terms are exactly the historical flush ones.
+                sfit, sterms = sf.speaker_terms_for(
+                    design, cfg, run_dir=run_dir, design_dir=design_dir, backend=backend,
+                    f_value=float(fit), f_terms=fterms, cache_dir=ctx.cache_dir)
+            else:
+                sfit, sterms = sf.speaker_terms_for(
+                    design, cfg, run_dir=run_dir, design_dir=design_dir, backend=backend,
+                    f_value=float(fit), f_terms=fterms, cache_dir=ctx.cache_dir,
+                    box=box_name, pose_offset_mm=pose_offset_mm)
+                sterms = {**placement_terms, **sterms}
+            ev = dataclasses.replace(ev, objective=float(sfit),
+                                     terms={**ev.terms, **fterms, **sterms,
+                                            "J_v11": float(ev.objective), "F": float(fit)})
+        else:
+            ev = dataclasses.replace(ev, objective=float(fit),
+                                     terms={**ev.terms, **fterms, "J_v11": float(ev.objective)})
     if str(getattr(cfg.search, "record_gate", "") or "") == "shadow":
         # WP 3.3 (opt-in): annotate the row with the PRE-MESH record's worst envelope margin and
         # whether the record's inside/outside prediction agrees with the deterministic refusal.

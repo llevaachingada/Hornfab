@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://celestion.com/wp-content/uploads/2022/03/CDX1-1720_PWT_curve-1.jpg",
+    "path": "sources/cache/celestion_cdx1_1720/CDX1-1720_PWT_curve-1.jpg",
+    "status": 200,
+    "bytes": 91738,
+    "sha256": "b8b44fdafda21f126589d0853aa1f20577f73356bb79d158b50b890268cb8f15",
+    "retrieved_utc": "2026-12-15T03:50:38Z",
+    "group": "celestion_cdx1_1720",
+    "note": "retrieved via webfetch tool (direct urllib gets 403 from celestion.com)"
+  },
+  {
+    "url": "https://celestion.com/wp-content/uploads/2022/03/CDX1-1720_curve-1.jpg",
+    "path": "sources/cache/celestion_cdx1_1720/CDX1-1720_curve-1.jpg",
+    "status": 200,
+    "bytes": 92934,
+    "sha256": "b20b8b0d73ea43feef4d57cb8d51d15c08f87e63403bd34a3c2b7fe305187cb7",
+    "retrieved_utc": "2026-12-15T03:50:38Z",
+    "group": "celestion_cdx1_1720",
+    "note": "retrieved via webfetch tool (direct urllib gets 403 from celestion.com)"
+  },
+  {
+    "url": "https://celestion.com/wp-content/uploads/2022/03/CDX1-1425_PWT_curve-1.jpg",
+    "path": "sources/cache/celestion_cdx1_1425/CDX1-1425_PWT_curve-1.jpg",
+    "status": 200,
+    "bytes": 88147,
+    "sha256": "d3cc96555b130a5c7c7d02029bd643b317bbc83aa651054d5a04d01696116a47",
+    "retrieved_utc": "2026-12-15T03:50:38Z",
+    "group": "celestion_cdx1_1425",
+    "note": "retrieved via webfetch tool (direct urllib gets 403 from celestion.com)"
+  },
+  {
+    "url": "https://celestion.com/wp-content/uploads/2022/03/CDX1-1425_curve-1.jpg",
+    "path": "sources/cache/celestion_cdx1_1425/CDX1-1425_curve-1.jpg",
+    "status": 200,
+    "bytes": 88162,
+    "sha256": "6631f8cea01d014560d234356c670d7587513ed6cd95a6b4e80143eb260f7b8a",
+    "retrieved_utc": "2026-12-15T03:50:38Z",
+    "group": "celestion_cdx1_1425",
+    "note": "retrieved via webfetch tool (direct urllib gets 403 from celestion.com)"
+  }
+]

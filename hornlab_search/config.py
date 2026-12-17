@@ -46,10 +46,14 @@ FINALIST_DOF_FACTOR = 2
 # dispatches on this value; anything else is refused at load time with a ``search.algorithm`` prefix.
 SEARCH_ALGORITHMS = ("cma", "cma_me")
 
-# WP11b: the descriptor functions shipped for CMA-ME quality-diversity runs. Each is the MEAN of a
-# MetricSet beamwidth over the in-band frequency indices (cfg.target.band_lo_hz..band_hi_hz),
-# NaN-safe. Names are part of the ``search.qd`` schema; extend here and in search/cma_me.py together.
-QD_DESCRIPTORS = ("mean_bw_h_deg", "mean_bw_v_deg")
+# WP11b: the descriptor functions shipped for CMA-ME quality-diversity runs. Names are part of the
+# ``search.qd`` schema; extend here and in search/cma_me.py together. Two archive identities exist:
+#   * ``mean_bw_h_deg`` / ``mean_bw_v_deg`` - the legacy MetricSet beamwidth means over the brief's
+#     in-band frequencies (NaN-safe), archived on the fixed 0-180 deg range;
+#   * ``w1_h_mean_deg`` / ``w1_v_mean_deg`` - the opt-in Home (HOME_POLICY_V1) log-frequency mean
+#     angle from the raw stored cuts, archived on the inclusive H 75-85 / V 45-55 deg range.
+# The pair selects the archive protocol; a mixed pair is refused by ``_validate_qd``.
+QD_DESCRIPTORS = ("mean_bw_h_deg", "mean_bw_v_deg", "w1_h_mean_deg", "w1_v_mean_deg")
 
 # WP4 (senior pass 2026-10-24): the verify grid's HF-density extension starts at 5 kHz — below
 # that the frozen 25-point verify grid is already dense enough for every measured epw decision.
@@ -172,6 +176,15 @@ class SearchSettings:
     record_gate: str = ""              # WP 3.3 (2026-11-17): '' (default, today) | 'shadow'
                                        # (record margin + agreement row keys) | 'resample'
                                        # (outside-record candidates replaced before evaluation)
+    fitness: str = ""                  # close-out D-21 (2026-12-10): '' (default: optimise the
+                                       # objective J) | 'home_w1_v1' (research Home fitness from
+                                       # the W1 measurement, search/home_fitness.py; J kept as
+                                       # terms['J_v11'])
+    speaker_placement: dict | None = None  # owner amendment 2026-12-15 (spacing-first), opt-in:
+                                       # {spacing_mm, projection_mm} for speaker_v1 installed
+                                       # evaluations; absent = historical flush placement,
+                                       # byte-identical replay. Parsed/validated in
+                                       # search/speaker_fitness.speaker_placement_of.
 
 
 @dataclass
@@ -1000,6 +1013,14 @@ def _validate_qd(block, where: str) -> dict | None:
     solve-spec hash. Unknown sub-keys, unknown descriptor names and mis-typed bins are refused with
     a ``search.qd`` prefix so a YAML typo is never silent.
 
+    The descriptor pair selects ONE archive identity and must not be mixed: any pair drawn from
+    the legacy ``mean_bw_h_deg`` / ``mean_bw_v_deg`` names keeps the existing legacy archive
+    (protocol ``cma-me-archive-v3``, 0-180 deg ranges); the ordered pair
+    ``w1_h_mean_deg`` / ``w1_v_mean_deg`` selects the opt-in W1 Home archive (protocol
+    ``cma-me-archive-v4-w1``, inclusive H 75-85 / V 45-55 deg ranges). One legacy + one W1 name,
+    a swapped W1 pair or any other combination is refused here so a run can never be resumed under
+    a different descriptor identity by accident.
+
     B.8 (day 2026-11-12): the optional sub-block ``maes: {learning_rate, j_threshold}`` opts the
     CMA-ME run into CMA-MAE (Fontaine & Nikolaidis 2023): GridArchive(learning_rate in
     [0.01, 0.1], threshold_min = -j_threshold as the MAXIMISED objective), emitter ranker
@@ -1023,6 +1044,18 @@ def _validate_qd(block, where: str) -> dict | None:
         if not isinstance(v, str) or v not in QD_DESCRIPTORS:
             raise ConfigError(f"{where}: {key} must be one of {list(QD_DESCRIPTORS)}, got {v!r}")
         names[key] = v
+    legacy = {"mean_bw_h_deg", "mean_bw_v_deg"}
+    w1 = {"w1_h_mean_deg", "w1_v_mean_deg"}
+    h_name, v_name = names["descriptor_h"], names["descriptor_v"]
+    if h_name in legacy and v_name in legacy:
+        pass                                   # legacy pair: any H/V assignment stays legacy
+    elif (h_name, v_name) != ("w1_h_mean_deg", "w1_v_mean_deg"):
+        if (h_name in legacy) != (v_name in legacy) or (h_name in w1 or v_name in w1):
+            raise ConfigError(
+                f"{where}: mixed or mis-ordered descriptor identity "
+                f"({h_name!r}, {v_name!r}); use either the legacy pair "
+                f"('mean_bw_h_deg', 'mean_bw_v_deg') or the W1 pair "
+                f"('w1_h_mean_deg', 'w1_v_mean_deg'); the pair selects the archive protocol")
     out = dict(names)
     for key in ("bins_h", "bins_v"):
         if key not in block:
@@ -1691,7 +1724,8 @@ def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str |
     search = _build(SearchSettings, _require(raw, "search", where), f"{where}:search",
                     optional=("popsize", "infeasible_penalty", "restarts", "qd", "pipeline_prefetch",
                               "budget_counts", "max_attempts", "links", "warm_start",
-                              "surrogate", "error_policy", "record_gate"))
+                              "surrogate", "error_policy", "record_gate", "fitness",
+                              "speaker_placement"))
     if "popsize" not in raw["search"]:
         search.popsize = None
     if "budget_counts" not in raw["search"]:
@@ -1731,6 +1765,14 @@ def load_config(path, *, brief=None, cma_seed: int | None = None, backend: str |
         raise ConfigError(f"{where}: search.record_gate: resample is only supported with "
                           f"search.algorithm: cma (got {search.algorithm!r})")
     search.record_gate = gate
+    fitness = "" if search.fitness is None else str(search.fitness).strip()
+    # Rev 6.2 owner decision (OD-8): speaker_v1 is a sanctioned opt-in research fitness. It is not an
+    # objective version and is never ranked against J or F; the allowlist is the only gate here.
+    # Owner gate 2026-12-14: home_w1_12k7_v1 is home_w1_v1 with both W1 bands judged to 12.7 kHz.
+    if fitness not in ("", "home_w1_v1", "home_w1_12k7_v1", "speaker_v1"):
+        raise ConfigError(f"{where}: search.fitness must be 'home_w1_v1', 'home_w1_12k7_v1', 'speaker_v1' "
+                          f"(or empty/absent), got {search.fitness!r}")
+    search.fitness = fitness
     search.budget_counts = _validate_budget_counts(search.budget_counts, f"{where}:search")
     search.max_attempts = _validate_max_attempts(search.max_attempts, f"{where}:search")
     if "links" not in raw["search"]:
@@ -2145,7 +2187,82 @@ def mesh_spec(mode: Mode, cfg: Config) -> MeshSpec:
         allow_large_mesh=False,
         curvature_npts=float(getattr(cfg.mesh, "curvature_npts", 0.0) or 0.0),
         source_cap_mm=_brief_source_cap_mm(cfg),
+        driver_exit=_brief_driver_exit(cfg),
     )
+
+
+#: The exit every stored mesh hash was written for; only other exits enter the mesh identity.
+_LEGACY_DRIVER_EXIT = (18.0, 2.0)
+
+
+def resolved_driver_exit(cfg) -> dict:
+    """Canonical resolved driver exit from the loaded brief (never a silent legacy default).
+
+    Returns ``{"radius_mm", "angle_deg", "legacy", "source"}``. Raises :class:`ConfigError` when
+    the resolved config has no brief/driver exit or the numbers are missing, malformed, non-finite
+    or out of range.  A missing/malformed exit is NOT the legacy 18 mm / 2 deg exit.
+    """
+    brief = getattr(cfg, "brief", None)
+    if not isinstance(brief, dict):
+        raise ConfigError("resolved config has no brief; a driver exit is required for physical identity")
+    driver = brief.get("driver")
+    if not isinstance(driver, dict):
+        raise ConfigError("resolved brief lacks driver.exit_radius_mm/exit_angle_deg")
+    values = {}
+    for key in ("exit_radius_mm", "exit_angle_deg"):
+        raw = driver.get(key)
+        if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+            raise ConfigError(f"resolved brief driver.{key} must be a number, got {raw!r}")
+        value = float(raw)
+        if not math.isfinite(value):
+            raise ConfigError(f"resolved brief driver.{key} must be finite, got {raw!r}")
+        values[key] = round(value, 9)
+    radius, angle = values["exit_radius_mm"], values["exit_angle_deg"]
+    if not (0.0 < radius < 100.0) or not (0.0 <= angle < 45.0):
+        raise ConfigError(
+            f"resolved driver exit must have radius in (0, 100) mm and angle in [0, 45) deg; "
+            f"got radius={radius!r}, angle={angle!r}")
+    return {"status": "resolved", "radius_mm": radius, "angle_deg": angle,
+            "legacy": (radius, angle) == _LEGACY_DRIVER_EXIT,
+            "source": "brief.driver"}
+
+
+def resolved_source_definition(cfg) -> dict:
+    """Canonical resolved brief source cap from the loaded config (never guessed)."""
+    brief = getattr(cfg, "brief", None)
+    if not isinstance(brief, dict):
+        raise ConfigError("resolved config has no brief; a source definition is required for physical identity")
+    source = brief.get("source")
+    if source is None:
+        cap = "auto"
+    elif not isinstance(source, dict):
+        raise ConfigError("resolved brief source must be a mapping")
+    else:
+        cap = source.get("cap", "auto")
+    if cap == "auto" or cap is None:
+        return {"cap": "auto", "radius_mm": None, "source": "auto_angle"}
+    if isinstance(cap, bool) or not isinstance(cap, (int, float)):
+        raise ConfigError(f"resolved brief source.cap must be 'auto' or a positive radius, got {cap!r}")
+    radius = float(cap)
+    if not math.isfinite(radius) or radius <= 0.0:
+        raise ConfigError(f"resolved brief source.cap must be finite and positive, got {cap!r}")
+    return {"cap": round(radius, 9), "radius_mm": round(radius, 9), "source": "brief.source.cap"}
+
+
+def _brief_driver_exit(cfg) -> tuple[float, float] | None:
+    """``(exit_radius_mm, exit_angle_deg)`` from the brief, or None for the explicit legacy exit.
+
+    A config without any brief keeps the historical non-brief mesh hash (``None``); it is not a
+    claim that a missing brief exit is the legacy exit.  A brief whose driver exit is missing or
+    malformed raises :class:`ConfigError` instead of silently colliding with the legacy key.
+    """
+    brief = getattr(cfg, "brief", None)
+    if brief is None:
+        return None
+    exit_ = resolved_driver_exit(cfg)
+    if exit_["legacy"]:
+        return None
+    return (exit_["radius_mm"], exit_["angle_deg"])
 
 
 def _brief_source_cap_mm(cfg) -> float:
@@ -2156,11 +2273,10 @@ def _brief_source_cap_mm(cfg) -> float:
     value enters the hash, so the mesh and the solve cache cannot hand back the auto response.
     """
     brief = getattr(cfg, "brief", None)
-    cap = ((brief or {}).get("source") or {}).get("cap", "auto") if isinstance(brief, dict) else "auto"
-    if cap is None or isinstance(cap, bool) or not isinstance(cap, (int, float)):
+    if brief is None:
         return 0.0
-    radius = float(cap)
-    return radius if radius > 0.0 and np.isfinite(radius) else 0.0
+    info = resolved_source_definition(cfg)
+    return 0.0 if info["radius_mm"] is None else float(info["radius_mm"])
 
 
 def solve_spec(mode: Mode, cfg: Config) -> SolveSpec:

@@ -46,9 +46,13 @@ _KERNEL_KINDS = {
 }
 
 
-def _points_digest(inner: np.ndarray, sampler_version: str = "record-v2.0") -> str:
+def _points_digest(inner: np.ndarray, sampler_version: str = "record-v2.0", *,
+                   row_span: str = "quarter") -> str:
     h = hashlib.sha256()
-    h.update(f"{sampler_version}|{inner.shape}".encode())
+    if row_span == "quarter":
+        h.update(f"{sampler_version}|{inner.shape}".encode())
+    else:
+        h.update(f"{sampler_version}|{row_span}|{inner.shape}".encode())
     h.update(np.ascontiguousarray(inner, dtype="<f8").tobytes())
     return h.hexdigest()
 
@@ -103,7 +107,9 @@ def classify_design(payload: dict) -> tuple[str, str]:
             return UNVERIFIED, "canonical_record_v2 without inline points/digest"
         try:
             inner = np.asarray(pts, dtype=float)
-            got = _points_digest(inner, str(rows.get("sampler_version") or "record-v2.0"))
+            span = str(rows.get("row_span") or "quarter")
+            got = _points_digest(inner, str(rows.get("sampler_version") or "record-v2.0"),
+                                 row_span=span)
         except Exception as exc:  # noqa: BLE001
             return UNVERIFIED, f"points not hashable: {type(exc).__name__}"
         if got == want:

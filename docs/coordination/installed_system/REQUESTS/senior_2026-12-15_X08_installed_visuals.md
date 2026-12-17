@@ -1,0 +1,9 @@
+# X08 installed result and GUI reference · 15 December 2026
+
+The pending X08 comparison in [the previous request](senior_2026-12-15T2118_X08_delay_refinement.md) now exists. Reuse `system_runs/campaign_home_2026-12-11_epw8/cases/570524569ede__10in_28L__spacing220_p80/case`, identity d3f60ab13142, g51_a7aba877. No rerun. The local CPU replay used the same gain/delay refinement on X04 and X08. X08 at 900 Hz LR8 passed all 25 perturbations. Worst seated loss 2.188 dB, ripple 2.778 dB, vertical drop 5.777 dB at −20° and 951.366 Hz. Margin +0.222 dB. X04 +80 gave −0.193 dB. Both use ideal sources with their own fitted DSP. The horn designs differ in several dimensions. Preserve the actual frame origins for phase work. Checked pass/fail with robust_v2_gated.tol. Acoustics should confirm the transfer to a real driver before promotion.
+
+## Engineering GUI follow-up · GPT-5.4-mini medium
+
+Use the existing read-only Installed comparison panel in hornlab_search/gui/static/hw_installed.js and data_installed.py. The placeholder currently has metadata only. Reference the local, Git-ignored runs/analysis/senior_alignment_2026-12-15/fit.png and angles.png. plotfit.py produced the DSP choices, fit.py rendered the actual installed meshes and checked the plotted minima against the detector. These are local research examples only.
+
+For a selected solved pair expose validated server-side results for matched-scale mesh views, center sections, axis spacing, projection, lip and box clearance. Show signed vertical response with nominal and worst tolerance traces, limiting frequency and angle, physical delayed channel, DSP settings and filter provenance. Keep overall margin separate from vertical drop. Reuse existing field identity checks. Missing geometry, unverified DSP or missing fields should produce explicit unavailable states. Never start a solve from the viewer or show an old result after the pose changes. Use X04 +80 and X08 +80 as the first acceptance pair.

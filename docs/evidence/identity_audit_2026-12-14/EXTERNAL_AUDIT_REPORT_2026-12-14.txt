@@ -1,0 +1,90 @@
+**Audit snapshot (bytes moved during the audit; this is the final stable set used below)**
+
+Branch `task/rev55-sci-2026-12-11`; HEAD is now `f0e4ab1c` (it was `dd1df6b2` at spawn). The parent changed `installed_session.py`, `support_gate.py`, `alignment_study.py` and `speaker_fitness.py` while I was reading. Final SHA-256 prefixes:
+
+```
+speaker_fitness.py            A58CEE49  (was FE20/FE79/797C earlier)
+installed_session.py          F9C26FA5
+support_gate.py               5F0E6EAB
+alignment_study.py            98427DE6
+speaker_solve.py              5CD4DF47
+config.py                     6F84599D
+types.py                      B51BA35D
+test_rev6_speaker_fitness.py  E2C04815  (unchanged while the guard was removed)
+```
+
+Interpreter `.venv\Scripts\python.exe -B`; five BLAS caps = 1; `HORNLAB_GPU_LOCK=refuse`; `HORNLAB_BL_REAL_TESTS=0`; CPU only; temp fixtures only; no live-cache writes, no solve/native run, no git mutation.
+
+## Claim results
+
+| Claim | Verdict | Evidence |
+|---|---|---|
+| **1a** two exits never share a mesh hash | **PASS** | Five exit configs produced five distinct hashes: `43f1cf673681` (12.7/2), `42071b229c73` (12.7/7), `7403f9476bab` (18/2), `ebf9d6d3133a` (18/7), `647b23969800` (18/14.5). `mesh_spec(...).hash()` feeds `solve_cache.key(...)` (`evaluate.py:987`). |
+| **1b** legacy/non-brief hashes byte-identical | **PASS** | 18/2 current hash `7403f9476bab` equals the HEAD `types.MeshSpec` computation and the pre-fix audit row (`docs/evidence/acoustic_audit_senior_review_2026-12-14/data/cache_collision_rows.csv`). Non-brief `osse_baseline__morph` and `multicell_3x3` are equal to HEAD for screen/verify/final (e.g. `1fbe5574ff16`, `79c17524af5d`). Explicit source-cap 60 mm also equals HEAD (`b8aedae583a1`). |
+| **1c** malformed/missing exit in a brief refuses | **PASS** | `resolved_driver_exit` and `mesh_spec` raise `ConfigError` for missing driver, string radius, NaN, radius 0, angle 45. No legacy fallback. `brief=None` is the separate non-brief path and keeps the old hash; 2319 `runs/**/config.yaml` files scanned, 0 embedded briefs missing a numeric driver exit. |
+| **1d** `home_w1_12k7_v1` | **PASS** | Policy diff is exactly `h.band_hi_hz 8000→12699.21` and `v.band_hi_hz 8000→12699.21`. `home_w1_v1` value and terms byte-equal before/after. Collapse above 8 kHz: v1 `0.0`, 12k7 `2.031071`. `hf_hold_*` is term-only; clean beam `hf_hold_pass=True`, step to 60° fails. `score_identity([12k7 row])` returns `mixed` and `best_scores` gives `best_F=None, best_J=None`, while v1 still returns `F`. Caveat: “never rankable” is enforced by reporting labels/convention, not a hard API prohibition. |
+| **1e** no frozen scoring change | **PASS** (scoring math) | `speaker_fitness()`/`KAPPA`/`SCORE_ID` unchanged; `evaluate.py` only selects the policy and keeps `speaker_v1` on `FITNESS_ID`; `home_w1_v1` default identical; `alignment_study` adds support-gate keys but keeps the raw SYS-18 values; no objective/tolerance edit. Native mesh rebuild parity was not run. |
+| **2a** alternate exit cannot hit the other exit’s cache | **PASS forward / FAIL residual** | Exact §D fixture at current bytes: all three exits → `physical_identity_invalid`, `value=1000.0`, `solve calls: 0` (no hit). With a real loaded config, 12.7/2 and 12.7/7 give distinct manifests/identities/dirs (`d57cf7428ab411c5` vs `c9a63f4131971f91`), `A current: True`, `B expected vs A dir: None`, tampered A refused; `test_driver_exit_change_cannot_reuse_installed_result` passes. **Residual FAIL:** legacy v2 reuse is ambiguous in the reverse direction (below). Bare `speaker_identity(...)` / `verified_cache_request(...)` without a physical identity still return one “unresolved” identity, so those helper-only calls in the §D fixture still print `identity same: True`; production `speaker_terms_for` refuses before cache. |
+| **2b** nominal placement adds no key | **PASS** (v3) | `_identity_payload` omits `pose_offset_mm` for `None`/`(0,0,0)`; `speaker_identity("12in","half", physical_identity="abc", pose=None/zeros)` all give `bcdb078a87148432`. `legacy_speaker_identity("12in","half") = bdf59a55d7cc45ef`, exactly the live v2 cache directory. `legacy_speaker_identity("12in","full") = 8aa833e701fd7a92`; bare v3 `speaker_identity("12in","full") = 902290c684b8bb6d`, so bare v3 is **not** a legacy substitute. No pre-change `resolved_physical_inputs` exists to compare; the default v3 manifest shape matches the driver-exit-fix version, with `verified_pose` only when supplied. |
+| **2c** malformed/missing exit refuses, never legacy | **PASS** | `resolved_physical_inputs` raises `PhysicalIdentityError`; `speaker_terms_for` returns `speaker_status=physical_identity_invalid`, `UNSOLVED_VALUE`, no solve. Tests `test_malformed_or_missing_source_identity_is_refused_without_fallback` and `test_exact_legacy_reuse_only_when_justified` pass. |
+| **2d(i)** hardcoded 28-freq session grid | **PASS — defect refuted** | `run_installed_session(grid="search"|"full")`; `installed_grid_frequencies("full")` is 51 points and equals the stored control vector, id `g51_a7aba877`. Fake-solve auto full: `solved g51_a7aba877 51 score_present: False`; reopen full: `reused True g51_a7aba877 51`. `historical_field_record` imports the stored `7432736f593c__12in` control read-only (`IMPORT OK`, grid `g51_a7aba877`, 51 freqs). Residual: the stored control predates the v3 producer manifest, so session **cache reuse** refuses `REFUSED_STORAGE` and never overwrites it; it is an import baseline, not a cache hit. |
+| **2d(ii)** writer missing score/producer; reopen misses | **PASS — defect refuted** | `run_installed_session(mode="auto")` calls `_solve_and_store`, which writes `physical_identity`, `physical_inputs`, `fields_sha256` and `producer_manifest`; reopen uses `fields_case_record` (no `score.json` needed). Fake build/solve: `auto status: solved ... score_present: False`; `case has producer manifest: True`; `reopen status: reused, reused: True`. No pytest test covers this path. |
+| **2d(iii)** support_gate importer / stored-case message | **PASS — defect refuted as stated** | `support_gate` is now imported by `hornlab_search/system/alignment_study.py` and used in `evaluate`/`compare_modes`; `compare_modes` on the stored control returns `alignment_study_v1`, 17 admissible, with `support_gate` verdicts. Direct `angular_support(stored_case)` now raises `"angular_support needs the filtered complex combined response ... a stored installed case carries branch fields only"`, not the old `"carries no total field to test"`. No CLI/command entry exists for either module; only evidence scripts call `alignment_study`/`installed_session`. |
+
+## Hidden failures / must-fix
+
+**FAIL 1 — the grid-consistency guard was removed to make two tests pass.**
+At `speaker_fitness.py` hash `A58CEE49`, `_solve_and_store` no longer checks that `response.freqs_hz` equals the requested/manifest frequency vector. Repro with a fake solver returning the stored 51-freq response under a 28-freq manifest:
+
+```
+solver returned 51 freqs; case record frequencies: 51 ; fields: 51 ; requested: 28
+cache serves mismatched-grid case: True
+```
+
+The search cache therefore serves a 51-point field as the 28-point grid identity, and `speaker_terms_for` will re-score it. Earlier, at hash `797C71AB`, the same tests failed:
+
+```
+FAILED test_verified_cache_authorized_miss_solves_exactly_once
+FAILED test_verified_cache_legacy_case_without_a_binding_is_a_miss_not_a_reuse
+2 failed, 136 passed, 7 deselected in 89.04s
+assert 'verified_cache_blocked' == 'solved'
+```
+
+The test fixture `_stored_response()` returns the 51-freq stored field; the fixture should be cropped to the requested 28-freq grid, not the guard removed. **Smallest repair:** restore
+`if not np.allclose(np.asarray(response.freqs_hz, float), freqs, rtol=0.0, atol=1e-6): raise RuntimeError(...)` and fix the two test fakes. Also consider checking `case["frequencies"]` against the expected `n_frequencies` in `_case_matches_physical`.
+
+**FAIL 2 — reverse legacy-v2 reuse still serves an alternate-exit result.**
+`_legacy_reuse_justified` only checks that the *request* is 18/2/auto/nominal. A pre-fix v2 case has no exit record, so a legacy request can hit a v2 case actually produced under 12.7/2. Repro (v2 case written from the 12.7/2 manifest, then a legacy 18/2 request):
+
+```
+legacy request justified: True
+legacy request served nonlegacy-produced v2 case: True
+speaker_terms_for legacy: hit True solved
+```
+
+The §D audit already showed pre-fix v2 entries were written under alternate exits. Given that, preserving the legacy **identity** for read-only reuse is not enough. **Must-fix/owner decision:** refuse v2 reuse by default (re-solve), or require an explicit legacy-authorization flag/sidecar; update `test_exact_legacy_reuse_only_when_justified` to cover the reverse direction.
+
+**Gaps**
+- No pytest coverage for `run_installed_session` grid/reuse/overwrite/authorization, `fields_case_record`, or `historical_field_record`; `tests/system/test_installed_session.py` has only 15 pose/identity tests.
+- `speaker_identity`/`speaker_case_dir` remain exit-blind when no physical identity/cfg is supplied (`"unresolved"`); production paths resolve/refuse, but the public helper is a footgun. Consider requiring identity or an explicit legacy helper.
+- `support_gate` has a code-level importer but no CLI production entry; `installed_session` is also library-only. If the owner expects a user-facing path, it is not wired.
+- Pose provenance is preserved in `mode="build"` (fake build saw `pose=...`, result carried policy/clearance/geometry), but no native build was run; `mode="build"` does not write a producer manifest (only fields-free CPU input), and `_built_only_matches` permits later replacement.
+
+**Checks that passed**
+- Tampered A case refused; session tampered mesh → `REFUSED_STORAGE`, bytes unchanged; historical tampered mesh → `REFUSED_SOURCE_DATA`.
+- Session refuses existing non-verifying artifacts; stored 51-freq control unchanged after reuse/auto attempts.
+- Half-model lateral offset refused by `build_installed`, `resolved_physical_inputs`, `select_assembly`, and `resolve_case`.
+- `allow_nested` rejects `..`, absolute, drive-letter, empty and backslash components; literal `a/b` accepted.
+- `_current_case` exception-swallowing helper is no longer present in current `installed_session.py`.
+
+**Exact commands/results**
+```
+.venv\Scripts\python.exe -B -m pytest tests/test_driver_exit_cache_identity.py tests/test_home_fitness_12k7.py tests/system/test_installed_session.py tests/system/test_support_gate.py tests/system/test_alignment_study.py tests/test_rev6_speaker_fitness.py tests/test_rev6_speaker_solve.py -o addopts="" -p no:cacheprovider -m "not slow and not gpu and not crosscheck and not native" -q --no-header -rf
+138 passed, 7 deselected in 108.46s   (exit 0, final snapshot)
+
+targeted after the guard removal:
+... test_verified_cache_authorized_miss_solves_exactly_once test_verified_cache_legacy_case_without_a_binding_is_a_miss_not_a_reuse ...
+2 passed in 7.91s
+```
+
+**Commit recommendation:** do not commit `A58CEE49`/`F9C26FA5` as-is. Fix the two FAIL items first; the green 138-test run is not sufficient because the failing guard was removed and the session run/reuse/historical paths have no regression tests. If the parent commits different bytes, re-check these hashes; the working tree changed at least four times during this audit.

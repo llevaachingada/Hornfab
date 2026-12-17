@@ -1,6 +1,49 @@
 # Docs index â€” topic catalog
 
+[Rev 6.2 Lane A 13:30 check-in (2026-12-17)](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-17_1330.md) - owner verify-tier night launched at the free GPU boundary; campaign queue still gated. Historical timestamped receipt, not a new authorization.
+
+[HF archive discovery senior re-audit](handoffs/HF_ARCHIVE_DISCOVERY_SENIOR_REAUDIT_2026-12-16.md) and [parameter-bound empirical addendum](handoffs/HORN_PARAMETER_BOUNDS_EMPIRICAL_ADDENDUM_2026-12-16.md) - advisory research, with [published census/scripts](evidence/parameter_bounds_census_2026-12-16/README.md); no new campaign authority. [FAV-016 archived config](evidence/reference_speaker_2026-12-14/configs/fav016/README.md).
+
+[QD archive elite selection — v2 corrective wave (2026-12-16)](evidence/qd_archive_elites_2026-12-16/V2_REPORT.md) - **CPU-ONLY IMPLEMENTATION, G4 OWNER REVIEW PENDING, NO GPU AUTHORIZATION**: expanded archive census (live.db rev 3491; historical 18-bin grid), production `qd_geometry.py` v2 with 17/17 fixtures and 1,586-pair consistency check, three 26-row portfolios (acoustic / diverse mechanisms / compact-loading), soft lineage attention 20/30/40/unrestricted, 27-variant sensitivity consensus, common-band validation, regenerated atlas and priced verification proposal (~9.36 GPU-min lower bound). v1 evidence preserved; see `V2_HANDOFF_CONTEXT_2026-12-16.md`, `DECISIONS.md`, `WORKPACKAGES.md`, `MANIFEST.json`.
+
+[HF speed lane A evidence](evidence/hf_speed_2026-12-11/laneA/A10_STATUS.md) and [lane B closeout](evidence/hf_speed_2026-12-11/laneB/CLOSEOUT_2026-12-12.md) - recovered original research files; no production promotion. [Git consolidation archive manifest](handoffs/GIT_CONSOLIDATION_ARCHIVE_MANIFEST_2026-12-16.json).
+
+[GitHub collaborator publication register (2026-12-16)](handoffs/GIT_CONSOLIDATION_2026-12-16.md) - development snapshot, integration status, artifact retrieval and remaining validation gates.
+
+[Throat-loading scoring transition: senior implementation handoff (2026-12-16)](handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) - **OWNER DIRECTION / PLANNED, NOT PROMOTED**: broadband complex mismatch, no new acoustic hard gates, corrected x18 physical frequencies, CPU replay, matched validation and post-promotion default/legacy policy. Mandatory reading for scoring and optimization work.
+
+
+[Reusable acoustic components — senior reconciliation and closeout evidence (2026-12-16)](evidence/component_assembly_2026-12-16/README.md) - **CPU IMPLEMENTATION + ONE MATCHED CABINET SOLVE, RESEARCH ONLY**: upstream BL/Deploy/BEAT reuse map and corrected claims; shared CPU preview/CLI/GUI draft workflow; exact cabinet identity; matching-source 10in_28L cabinet-only reference solve (79.59 s, 5,349 DOFs, artifact `a078c1e00c6a4c03`) and paired validation showing material installation/error limitation; approximate preview excluded from optimizer ranking; phase note and root AGPL LICENSE resolved. Superseding note: [upstream/licensing corrections](evidence/component_assembly_2026-12-16/SUPERSEDING_NOTE_2026-12-16.md).
+
+[Horn + woofer GUI senior audit & code map (2026-12-16)](handoffs/HORN_WOOFER_GUI_SENIOR_AUDIT_2026-12-16.md) - **AUDIT / SENIOR HANDOFF, NO CODE CHANGE**: every `#/hw*` view's controls, charts, button press-order, backend connectors, job kinds, disk stores and identity tokens; pure-horn ⇄ loudspeaker seams both ways; duplications, dead surfaces, decision gates 1–6, and a phased keep/merge/kill + unification plan for the senior agent. No solve/DSP authorization.
+
+[Installed system readiness, phase audit, placement, validation gates and implementation assignments](plan/HORNFAB_INSTALLED_SYSTEM_READINESS_AND_GEOMETRY_2026-12-14.md) (2026-12-14) — Proposed execution amendment and CPU evidence. No campaign change.
+
+[Compression-driver measurement evidence (2026-12-15)](research/compression_driver_measurements_2026-12-14/README.md) - **RESEARCH EVIDENCE / L1 ONLY**: 155 acquisition attempts (153 stored), digitized Voice Coil DH450-8/5530ND, Faital HF108/HF1440/HF146, Celestion CDX1-1720/1425, PRV D290Py-B and RCF CD350 SPL; same-driver PWT-vs-horn +5.7 dB; 800-1600 Hz crossover matrix; no phase reconstructed, RCF impedance withheld, no production change.
+
+[BO arm runner handoff (2026-12-13)](handoffs/BO_RUNNER_HANDOFF_2026-12-13.md) - **IMPLEMENTATION ENTRY POINT / NOT IMPLEMENTED**: the missing consumer of `rev6_bo_follow.py` journal proposals; owner approved building it now. Background, contract R1-R12, code map, four arms, open decisions, acceptance tests.
+
 [Integrated Opus architecture review, Rev 2 (2026-12-09)](handoffs/acoustic_intelligence_2026-12-09/README.md) - **REFERENCE / REVIEW DRAFT**: V12 research, canonical measurements and Home ranking, Astra campaign recovery, installed-system geometry-first placement and mandatory regression proposal. No implementation or dispatch authorization.
+
+[Fixed-preview controls and depth diagnosis (2026-12-14)](evidence/fixed_preview_controls_2026-12-14/README.md) - **REVIEW EVIDENCE, NO SELECTION CLAIM**: matched 80x50 controls vs the 80x60 mismatch asset; the legacy flush flag read zero for every asset because the spec could not express the required shift, not because of the brief; freestanding profile supersedes for freestanding, legacy flag preserved as the control; settled gate 428 passed / 3 skipped.
+
+[Stratified archive pilot (2026-12-14)](evidence/archive_pilot_2026-12-14/README.md) - **COUNTS ONLY, NO ACOUSTIC CLAIM**: explicit 12 then 24 observations on the freestanding profile, 16/4,410/654 and 20/8,946/968 groups/pairs/front rows, 407 evaluator files byte-identical across both runs, one-shot = incremental = permuted; historical 280/140 and 464/136/17 not reproduced.
+
+[Signed body sculpting study](evidence/fold_study_2026-12-10/README.md) - **PROVISIONAL / RESEARCH ONLY**: 100 completed screen solves, W1 replay, regional radiation and complex-loading proxy, source audit, additional parent candidates; [KH-045](knowledge/claims/KH-045_signed_body_sculpt_screen_tradeoff.md). No new solve or production ranking.
+
+[Geometry review: compact 80x60 radial variants (2026-12-12)](evidence/geom_review_2026-12-12/GEOMETRY_EVIDENCE.md) - **GEOMETRY EVIDENCE / NO ACOUSTIC CLAIM**: signed H/V radial relief v2, independent H/V returns and depth, ES600 swept-panel v3 junction/diagonal diagnostic, throat area/curvature/fidelity, 420x240/470x270/495x310 seeds; 12-screen queue armed behind the live G4 solve.
+
+[Rev 6.2 whole-loudspeaker campaign (2026-12-11)](plan/HORNFAB_INTEGRATED_RESEARCH_AND_PRODUCT_DEVELOPMENT_REV6_2026-12-11.md) - **LIVE**: Queue 1 launched from the frozen runtime `hornlab-runtime-rev6a`; state [STATE_W0](evidence/campaign_rev6_2026-12-12/STATE_W0.md), runtime proof [REV6_RUNTIME_PROOF](evidence/campaign_rev6_2026-12-12/REV6_RUNTIME_PROOF.md), queue script [rev6_installed.py](evidence/campaign_rev6_2026-12-12/queue/rev6_installed.py); S3 replay root cause + queued rerun [S3_REPLAY_ROOT_CAUSE](evidence/campaign_rev6_2026-12-12/speaker/S3_REPLAY_ROOT_CAUSE_2026-12-13.md); §11 decisions resolved by the owner.
+
+[Successor manifest (2026-12-11)](evidence/campaign_home_2026-12-11/SUCCESSOR_MANIFEST_2026-12-11.md) - **STAGED, NOT LAUNCHED**: repaired P1-P4 continuation (`r2`/`r3`/`r4`), compensated caps, holds and admission receipts.
+
+[Home queue audit + senior plan (2026-12-11)](evidence/queue_audit_2026-12-11/SENIOR_PLAN_2026-12-11.md) - **REVIEW-READY**: per-run audit, winning `hyb_ba` geometry, freeform/system/literature grounding, ranked next experiments; `r4` held.
+
+[W400 close-out handoff (2026-12-11)](handoffs/W400_CLOSEOUT_HANDOFF_2026-12-11.md) - **NEXT-AGENT ENTRY POINT**: state, evidence, decisions and release holds for the W400/D-15 packet.
+
+[Scientific AI Rev 5.2/5.3 handoff (2026-12-11)](handoffs/HORNFAB_SCIENTIFIC_AI_REV53_2026-12-11.md) - **RESEARCH COMPLETE**: native-knob representation, PySR geometry discoveries, GP-health replay, TabPFN comparison and a preflighted 10-candidate FAV008 package; no production/GPU change.
+
+[D-15 / preflight ledger (2026-12-10)](evidence/closeout_2026-12-10/D15_AND_PREFLIGHT_LEDGER_2026-12-10.md) - brief content identity, preflight A/B hardening, command log and artifact hashes.
 
 [Home archive scoring review and implementation handoff](evidence/archive_rescore_audit_2026-12-08/SCORING_REVIEW.md#implementation-handoff) — measurement rules, replay checks, score history and calibration.
 
@@ -22,6 +65,7 @@
 
 [Six-hour discovery campaign](evidence/sixh_night_2026-12-02/README.md) - 2026-12-03 executed night (304 min, 33 jobs): FAV008 widened-box extension 4.5536 -> 3.6176 with verified design `099892745abd`, R-OSSE width-only 371->400 -> 5.6737 with the 1.3-1.6 kHz narrowing unchanged, RX V5 -> 9.3037 via shoulder relief; Home12/10 QD pilot and BO stayed held. **CURRENT**.
 [FAV008 roll v3 low-side arm](evidence/fav008_v3_2026-12-03/README.md) - 2026-12-03 predeclared falsifier (60 valid, 2566 s): opening `g_rho_v_mm` [12,28]->[6,28] on `fav008_roll_v3` produced no design below 13.2 mm and no J gain (best = seed 3.61756); `g_rho_v_mm` is the mouth-side V rim rollover radius; kernel floor rho_v > 3.0. **CURRENT**.
+[FAV008 roll v4 construction lane](knowledge/typologies/sculpted_rosse_crowe.md#fav008-roll-v4-2026-12-12-provisional-construction-lane) - 2026-12-12 **PROVISIONAL / CONSTRUCTION ONLY**: new versioned kernel+adapter opening the v2 frozen H/V return, wrap, wall-angle, entry/exit and mouth controls; the neutral seed is bit-identical to `fav008_roll_v2`; a measured outer width over 500 mm is refused; no acoustic claim, no search or GPU authorization. Rect sweep: [six one-knob configs + neutral](evidence/fav008_roll_v4_rect_sweep_2026-12-12/README.md) on actual epw-6 meshes — no axis-local beak, the plan sweep is inherited from the join depths, and a mouth-local azimuthal lip axial offset is the missing DOF. **CURRENT**.
 
 [1.4-inch drivers for a 700-900 Hz crossover](evidence/driver_crossover_2026-12-08/README.md) - 2026-12-09: six catalog drivers x eight favourite horns; builder matrix of lowest sensible crossover, every number marked published / modelled / assumed; no 1.4-inch Xmax published, absolute horn SPL not validated. Reproduce: `evidence/driver_crossover_2026-12-08/reproduce.py`. **CURRENT**.
 
@@ -35,10 +79,19 @@
 
 [**Consolidated integration handoff 2026-12-10**](handoffs/INTEGRATION_HANDOFF_2026-12-10.md) - one work ledger for the Dec 9 specialist reconciliation: P0 generator parity/release block, D1-D4 validation, W1-W6 scoring, WP7a/WP12 system, optimizer/Bayesian, geometry/enclosure, R-SOLVER, data preservation; contradictions resolved; owner decisions and sequencing. **CURRENT**.
 
+[**Senior decision packet 2026-12-10**](handoffs/SENIOR_DECISION_PACKET_2026-12-10.md) - post-merge close-out handoff for independent verification: verified state, decision register D-01-D-12 with recommendations, external research and access levels, senior review checklist S-01-S-12, and the remaining-work skeleton. **DECIDED** by the close-out plan below.
+
+[**Close-out implementation plan 2026-12-10**](plan/closeout_2026-12-10/00_README.md) - decisions D-01..D-22 baked in (Phase S upgraded scorer first; `08_CODE_AGENT_HANDOFF.md` for the code agent) (with repo + external grounding), phased runbook with exact commands and gates, science rulebook R-01..R-16, paste-ready agent briefs with the skills each loads, acceptance templates, sources with access levels, and the GPU queue refill. **CURRENT**.
+
+[**Home campaign 2026-12-11 (LIVE, 4 nights)**](evidence/campaign_home_2026-12-11/MANIFEST.md) - launched 2026-12-10 19:20 ET: upgraded scorer, sub-420/sub-400 priority, Crowe neck, CMA-ME, TuRBO, compact Crowe-X/biradial/V2A, horn+woofer installed controls; gates, pause/stop, readouts.
+
+[Home refill night 2026-12-11 (staged, not launched)](evidence/refill_home_2026-12-11/README.md) - W1 readout of the verify-tier Home leaders (goal met: `04d3561b8b20` 2.18 deg), J-vs-W1 alignment (Spearman 0.47-0.70), two hybrid arms with preflight and dry-run; held for review against a parallel plan.
+
 [Universal scoring + canonical comparison](handoffs/universal_scoring_2026-12-02/06_ORCHESTRATOR_ADJUDICATION.md) - 2026-12-02/03: senior adjudication over the Explorer archive (canonical J covers 2 of 6 families), [hardening protocol](handoffs/universal_scoring_2026-12-02/07_SENIOR_HARDENING_AND_PILOT_PROTOCOL.md) H01-H08, and the [Gate 3 pilot results](handoffs/universal_scoring_2026-12-02/08_PILOT_RESULTS.md) (2 m and 10 m comparison columns, ledger agreement, sensitivity). Experimental 2 m brief: `examples/briefs/cd_v11_2026-12-02/compare_2m_90x90_700_hf5500_v11cd.yaml`. **CURRENT**.
 
 [Explorer live index](evidence/explorer_live_2026-12-08/README.md) - 2026-12-09: derived SQLite index over every `runs/` design folder (`explorer/live.py`), state accounting with a reason per folder, one OS-locked writer, 20-point kill test, measured 12.5 s routine sweep / 2.9 s active sweep / 6.3 s view; brief identity from `config.yaml` (R8); live strip on the page. **CURRENT**.
 [W3 score-evidence identity](../hornlab_search/explorer/score_evidence.py) - 2026-12-10: versioned `score-profile-v1` identity (resolved weights, brief, envelope, support/measurement policy, scorer manifest), artifact identity (content + response + tier/design/grid/dims), strict tier selection, per-term support/admission, one-time target-box correction, retained native IDs, release validate/pin/rollback; 19 tests. Not yet wired to the live DB or GUI. **CURRENT**.
+[Close-out code pass 2026-12-10](evidence/closeout_2026-12-10/) - S.3 full offline suite (0 new failures vs baseline), Q2 `provenance.json` sidecar (D-11), `beak_v1` typed refusal (D-03), cohort labels, install-check success, lane union-coverage tool `tools/agent/lane_coverage.py` (D-04). **CURRENT**.
 [Explorer live-index hardening](evidence/explorer_live_2026-12-08/HARDENING_2026-12-09.md) - 2026-12-09: HTTP tests for the live route (ready/deferred/index-less/crashed), atomic `LiveView` publish + single flight, `seal()` through the published reader and the DI companion index, logic/schema migration; 179-test verification set green; WP3 per-goal J still open. **CURRENT**.
 
 [Final home brief and rules](evidence/home_goal_2026-12-08/FINAL_BRIEF_AND_RULES.md) - 2026-12-09: registered `examples/briefs/home_goal_2026-12-08/home_two_way_80x50_xo900_w500_steady_2026-12-08.yaml` (H 900, V 1600, equal weight, strict constancy 2/0.0625, 500x390x300 soft), below-knee rules BK-1..3, mouth height 390 mm, driver-class routing, [goals file](examples/explorer_goals.yaml), and the [500 mm wobble preregistration](plan/HOME_500MM_WOBBLE_SEARCH_PREREGISTRATION_2026-12-08.md). **CURRENT**; no run has used the brief yet.
@@ -87,6 +140,10 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 ## Acoustic knowledge
 
 - [knowledge/README.md](knowledge/README.md) â€” canonical navigation and applicability guidance for acoustic, geometry, scoring and optimization decisions. **CURRENT**
+- [knowledge/typologies/throat_constriction.md](knowledge/typologies/throat_constriction.md) - how to build a true throat constriction, known wrong builds, evidence so far. **PROVISIONAL**
+- [knowledge/typologies/wide_horn_design_rules.md](knowledge/typologies/wide_horn_design_rules.md) - wide 80 x 50-60 horns: rules learned from 755 solved horns and Keele. **PROVISIONAL**
+- [knowledge/typologies/lean_parameters.md](knowledge/typologies/lean_parameters.md) - which knobs matter for wide R-OSSE horns, from 1,873 solves, and the ten-knob formula. **PROVISIONAL**
+- [knowledge/GEOMETRY_LOG.md](knowledge/GEOMETRY_LOG.md) - running log of horn shape choices and results; every geometry agent reads and adds to it. **CURRENT**
 - [knowledge/SOURCES.md](knowledge/SOURCES.md) â€” source catalog. **CURRENT**
 - [knowledge/sources.yaml](knowledge/sources.yaml) - source metadata. **CURRENT**
 - [knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md](knowledge/RESEARCH_BASIS_SCHEMA_2026-12-01.md) - research-basis schema freeze: work records, claims, concepts, routes, retrieval CLI. **CURRENT**
@@ -117,8 +174,10 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 
 ## Families
 
+- [knowledge/FAMILY_MAP.md](knowledge/FAMILY_MAP.md): every horn type in the code, its card, its source and the steps to change it. **CURRENT**
 - [knowledge/FAMILY_LAWS.md](knowledge/FAMILY_LAWS.md) â€” FAMILY_LAWS â€” joint validity laws across generator families. **CURRENT**
 - [biradial.md](knowledge/typologies/biradial.md) â€” Biradial. **REFERENCE**
+ - [BIRADIAL_IDENTITY_2026-12-12.md](knowledge/typologies/BIRADIAL_IDENTITY_2026-12-12.md) - Biradial identity register: construction test, approved aliases, rejected claims. **CURRENT**
 - [cd_backbone.md](knowledge/typologies/cd_backbone.md) â€” CD wall-angle backbone (returned-lip hybrids). **CURRENT**
 - [classical.md](knowledge/typologies/classical.md) â€” Classical profiles: conical, exponential, tractrix. **REFERENCE**
 - [experimental_morphs.md](knowledge/typologies/experimental_morphs.md) â€” Experimental morphs and reconstructions. **REFERENCE**
@@ -134,6 +193,7 @@ Status tags: **CURRENT** = use this; **REFERENCE** = useful background; **SUPERS
 - [sculpted_rosse_crowe.md](knowledge/typologies/sculpted_rosse_crowe.md) â€” Sculpted R-OSSE meridians / Crowe-inspired sections. **CURRENT**
 - [throat_sculpt.md](knowledge/typologies/throat_sculpt.md) â€” Throat sculpt (directional throat constriction / angular slot). **REFERENCE**
 - [directional_sculpt_rx.md](knowledge/typologies/directional_sculpt_rx.md) â€” RX-style free-standing directional sculpt (per-azimuth R-OSSE laws, outward V relief, rounded return): construction, matched screens, mesh convergence, 4â€“12 kHz sweep, lessons for HF throat sculpts. **REFERENCE**
+- [Sculpted R-OSSE OS-SE termination term research](knowledge/typologies/SCULPTED_ROSSE_OSSE_TERM_RESEARCH_2026-12-11.md) — Rev 5.5 prepared composition (v2p body + per-plane OS-SE rollout term): source table, construction math, checkable prototype properties, registration plan. **PREPARED (not registered)**
 - [BLD-landscape parents (T1)](evidence/directional_sculpt_bld_landscape_2026-11-29/README.md) â€” L0â€“L4 BLD parent bank + authority report (L0 = R4_entry byte-identical; coupled constrictionâ€“coverage law is the missing element). **CURRENT**
 - [Throat wave 1](evidence/directional_sculpt_throat_bank_2026-11-29_wave1/README.md) â€” 8 variants: all V-channel arms carry the 8482 Hz neck node (fail G1,G3,G4,G5); `H_only_r10p5` node-free, fails only G3 by 0.1Â°; 0 CANDIDATE. **CURRENT**
 - [Directional parent baselines](../examples/typologies/directional_parents_2026-11-29/parents.yaml) â€” P1 E6_replay / P5 RX10c / P6 RX28_E6 parent baseline bank (multi-parent infra, `tests/test_directional_multiparent.py`). **CURRENT**
@@ -239,6 +299,11 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [HANDOFF_SYSTEM_CLOSEOUT_2026-11-21.md](handoffs/HANDOFF_SYSTEM_CLOSEOUT_2026-11-21.md) â€” Horn + woofer system closeout â€” senior handoff (2026-11-21). **REFERENCE**
 - [HORN_WOOFER_SYSTEM_HANDBOOK_2026-11-19.md](handoffs/HORN_WOOFER_SYSTEM_HANDBOOK_2026-11-19.md) â€” HornLab + Horn/Woofer System â€” Complete Senior Handoff Handbook. **REFERENCE**
 - [REPO_FINDABILITY_HANDOFF_2026-11-25.md](handoffs/REPO_FINDABILITY_HANDOFF_2026-11-25.md) â€” Senior handoff: make existing tools, research and evidence findable (2026-11-25). **CURRENT**
+- [HF16K_THROAT_SOURCE_DESIGN_ADJUDICATION_2026-12-14.md](handoffs/HF16K_THROAT_SOURCE_DESIGN_ADJUDICATION_2026-12-14.md) - design adjudication for holding roughly 80 x 50 through 16 kHz: measured -6 dB first crossings, cut-on and equivalent-radiator diagnostics, no new scorer or authorization. **REFERENCE**
+- [HF16K_DIVERSE_ARCHIVE_SELECTION_2026-12-14.md](handoffs/HF16K_DIVERSE_ARCHIVE_SELECTION_2026-12-14.md) - implementation handoff for selecting physically distinct HF16K exemplars from existing archives: which selection tools are reusable and which deficiency they inherit. **REFERENCE**
+- [HF16K_ARCHIVE_ENRICHMENT_OWNER_PROPOSAL_2026-12-14.md](handoffs/HF16K_ARCHIVE_ENRICHMENT_OWNER_PROPOSAL_2026-12-14.md) - owner proposal for HF16K archive enrichment and targeted reseeding (P0-P3 allocation; a proposal, not a launch grant). **REFERENCE**
+- [INSTALLED_SYSTEM_V4_SCORING_REPLAY_REVIEW_2026-12-14.md](handoffs/INSTALLED_SYSTEM_V4_SCORING_REPLAY_REVIEW_2026-12-14.md) - independent v4 review: withdraws the archive-wide scoring replay in favour of product and research priorities. **REFERENCE**
+- [HORNFAB_ASYMMETRIC_INTEGRATION_RESEARCH_ADDENDUM_2026-12-15.md](handoffs/HORNFAB_ASYMMETRIC_INTEGRATION_RESEARCH_ADDENDUM_2026-12-15.md) - senior research addendum on asymmetric horn/woofer integration once a system is selected (decision support, not a new master plan). **REFERENCE**
 
 ## GUI
 
@@ -358,3 +423,31 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 [GUI freeze fix](evidence/gui_freeze_2026-12-08/README.md) - 2026-12-09: seed-shape check moved to one single-flight child (`gui/seed_check.py`), additive `seed_check` keys, `/api/status` under 1 s while it runs, crashed child retryable; 92/92 pages swept at 1440/390 in both themes. **CURRENT**.
 
 [Repository cleanup inventory](evidence/repo_cleanup_2026-12-08/SUMMARY.md) - 2026-12-09: all 8,896 tracked files sorted into current / history / remove before any move (1,152 rows); removes are only `scratch/` and root `scratch_*.json`; 4 move-first fixture rows name `tests/test_gui_views_analysis_m1.py:23`; `verify_inventory.py` re-checks coverage. **CURRENT**.
+
+## Integration additions 2026-12-11/12
+
+- [plan/HORNFAB_GUI_UNIFICATION_2026-12-10.md](plan/HORNFAB_GUI_UNIFICATION_2026-12-10.md) and [handoffs/HORNFAB_GUI_UNIFICATION_HANDOFF_2026-12-10.md](handoffs/HORNFAB_GUI_UNIFICATION_HANDOFF_2026-12-10.md) - GUI unification (studies / study-results / live surfaces); evidence [gui_unification_s1](evidence/gui_unification_s1_2026-12-10/README.md), [gui_unification_s2](evidence/gui_unification_s2_2026-12-11/README.md). **CURRENT**
+- 2026-12-10/11 plan set catalogued by the integrator sweep: [CPU workflow acceleration](plan/CPU_WORKFLOW_ACCELERATION_2026-12-10.md), [broadband solver + search architecture research](plan/HORNFAB_BROADBAND_SOLVER_AND_SEARCH_ARCHITECTURE_RESEARCH_2026-12-11.md), [Scientific AI architecture Rev 4](plan/HORNFAB_SCIENTIFIC_AI_ARCHITECTURE_REV4_2026-12-10.md) and [Rev 5.2](plan/HORNFAB_SCIENTIFIC_AI_ARCHITECTURE_REV5_2_2026-12-11.md) (superseded by the Rev 5.5 ship handoff), [Rev 6.0 superseded plan](plan/HORNFAB_REV6_0_SUPERSEDED_2026-12-11.md) (read Rev 6.2 instead), plus untracked-until-sweep handoffs [compact home + rolling campaign](handoffs/HORNFAB_COMPACT_HOME_AND_ROLLING_CAMPAIGN_HANDOFF_2026-12-11.md), [Rev6 Opus integration](handoffs/HORNFAB_REV6_OPUS_INTEGRATION_HANDOFF_2026-12-11.md) and [WCGO Rev5.5 senior addendum](handoffs/HORNFAB_WCGO_REV55_SENIOR_ARCHITECTURE_ADDENDUM_2026-12-11.md). Proposals/runbooks - none carries launch authority. **CURRENT**
+
+- [Fixed-horn system adjudication (2026-12-13)](plan/FIXED_HORN_SYSTEM_ADJUDICATION_2026-12-13.md) — CPU baseline, staged validation and release criteria. Planning only.
+
+- [HF band-audit tool integration (2026-12-14)](evidence/installed_integration_2026-12-14/HF_TOOL_INTEGRATION.md) - provenance, reviewed imports, 119+13 tests, the R7/HF16K E0 dry-run receipts and the limits.
+- [R1 recovery: identity path fix (2026-12-15)](evidence/installed_integration_2026-12-14/R1_RECOVERY_2026-12-15.md) - the rev6h REFUSED_STORAGE cause, the normalization fix, and the fresh _r1b receipt.
+- [R6 final compact 10PR320 box (2026-12-15)](evidence/installed_integration_2026-12-14/R6_BOX_FINAL_2026-12-15.md) - 29.74 L, 10.5 mm land, round-equivalent port, full-model case/identity.
+- [HF16K integrity: 560560 and the band-B refusals (2026-12-15)](evidence/installed_integration_2026-12-14/HF16K_INTEGRITY_2026-12-15.md) - the grid-rows/config route, same-EPW larger-mesh pricing and per-design acceptance counts.
+- [R7, one-inch aperture and HF16K integrity (2026-12-15)](evidence/installed_integration_2026-12-14/HF_R7_APERTURE_2026-12-15.md) - the 16 kHz R7 results, the 2e92 band-B aperture, the c9c87 decision and the HF16K typed refusals/pricing.
+- [dd78 10-inch installed evidence (2026-12-15)](evidence/installed_integration_2026-12-14/DD78_10IN_EVIDENCE_2026-12-15.md) - the real full 51-freq case, L_spk and SCREEN_ONLY, separate from the 12-inch v2 cache.
+- [R4 half-span record route preparation (2026-12-14)](evidence/installed_integration_2026-12-14/R4_HALF_SPAN_ROUTE_PREP.md) - existing half support, the quarter-only record gap and the bounded digest-gated route.
+- [R1 posed placement qualification (2026-12-14)](evidence/installed_integration_2026-12-14/R1_QUALIFICATION.md) - exact posed build, separated-solid 10/25 mm checks, and the cone-zone surface hold.
+- [Installed-identity audit and repair (2026-12-14)](evidence/identity_audit_2026-12-14/README.md) - two independent audits, the grid-integrity and reverse legacy-v2 defects, and the fix with negative regressions.
+- [Historical installed-identity exposure (2026-12-14)](evidence/identity_exposure_2026-12-14/README.md) - bounded read-only inventory: 66 + 72 fields agree with their grids, every installed producer is on the legacy exit, empty recomputation list.
+- [Four-case cohort closure (2026-12-14)](evidence/cohort_closure_2026-12-14/README.md) - the four installed cases outside the 33-case cohort scored with the existing reconcile/guarded rules on the identical 51-point grid.
+[Component library and compact enclosure evidence (2026-12-14)](evidence/component_library_2026-12-14/README.md) - **ADDITIVE, SCREEN-ONLY**: joined read-only component records (18 production + 6 extension compression drivers, 6 woofers), dated US economics and body-mechanics companions, bounded 8/10/12-inch NET-volume trade study at an 80 Hz LR4 reporting view, deterministic filters/Pareto, 53 dedicated tests; no shared code, GPU, queue or contract change.
+- [One-inch Crowe-X installed system study (2026-12-14)](evidence/crowex_1in_system_2026-12-14/README.md) - Stage A packet for the 1-inch horn in the box: X04 preferred over the near-equivalent `e_cx25_hv3`, horn position (forward and down) outweighs horn choice for the vertical null, 900 Hz retained because 1.0-1.2 kHz needs about 220-250 mm spacing; Stage A held, no solve.
+- [Directional throat expansion, 2026-12-16](evidence/throat_archive_learning_2026-12-16/README.md) - archive study of 2,217 horns (slower top/bottom against slower sides) and the 1-inch check to 12.7 kHz; [full report](handoffs/THROAT_ARCHIVE_EMPIRICAL_LEARNING_2026-12-16.md).
+- [Queue review and change of course, 2026-12-17](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md) - sections of every queued horn, what Keele, Altec and Krix patents say about pinch and wall length, complete-speaker plan.
+- [Throat-loading score experiment, 2026-12-16](evidence/reference_speaker_2026-12-14/LOADING_SCORE_2026-12-16.md) - complex impedance mismatch in the live CMA searches: formula, weight, replay, two test searches, limits.
+- [Reference speaker status, 2026-12-16 19:05](evidence/reference_speaker_2026-12-14/STATUS_2026-12-16_1905.md) - live searches, high-frequency narrowing, mesh policy, corrections, what is left.
+- [Reference speaker decision record and screening evidence (2026-12-14/15)](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md) - **RESEARCH RECORD**: v1-v7 acoustic decision record for the compact two-way (driver adjudication, directivity returns, robust-v2 selection grid, HF16K selection tranches, the 220 mm spacing study) with its configs, data and scripts. Entry point `DECISION_RECORD.md`; no folder README.
+
+- [P3 saddle and rollback sections](evidence/reference_speaker_2026-12-14/DECISION_RECORD.md) A12. Local scripts in [reference speaker](evidence/reference_speaker_2026-12-14/scripts/) include nest21, nest21_pockets, render_nest21, rollback_sections, p3_saddle, p3_cma21, p3_dispatch, replay_signed_hf, replay_x08_fixed and recover_variants.

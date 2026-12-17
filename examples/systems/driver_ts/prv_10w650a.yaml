@@ -1,0 +1,32 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-14 (Components lane).
+name: PRV Audio 10W650A
+kind: cone
+re_ohm: 6.1
+le_mh: 0.79
+bl_tm: 14.09
+sd_cm2: 415
+xmax_mm: 4.5
+p_aes_w: 325
+fs_hz: 72.31
+qms: 16.34
+mms_g: 34.04
+vas_l: 34.04
+cutout_mm: 235
+depth_mm: 110
+frame_od_mm: 257
+sens_db_2v83: 97
+source: https://prvaudio.com/products/10w650a/
+notes: 'Manufacturer source reviewed 2026-12-14. Published 2.83 V/1 m sensitivity; Qes 0.47
+  Qts 0.46; -10 dB range 75-5500 Hz; recommended high-pass 150 Hz 12 dB/oct for full power
+  handling. Xmax is the manufacturer formula (winding 13.0 mm, gap 8.0 mm), not a Klippel
+  displacement limit. 2.5 in CCAW coil, Kapton former, stamped steel frame, woven-cloth dustcap,
+  non-pressed paper cone; overall depth 120 mm with 110 mm mounting depth; 4.75 kg. Chosen as a
+  lower-cost 10-inch alternative to the FaitalPRO references. MASS CONVENTION CONFLICT (recorded,
+  not resolved): the page publishes Mms 34.04 g and Mmd 29.24 g, a 4.80 g difference that matches a
+  ONE-sided air load for Sd 415, while the production C7 model subtracts a TWO-sided load (9.75 g).
+  With the published Mmd the model moving mass is 38.99 g and derived Qts is 0.53 against the
+  published Qts 0.46; the published Qes/Qms pair is internally consistent with Mms 34.04 g. The
+  frozen C7 convention is not changed here. Cone depth, surround width, dust-cap diameter and
+  terminal clearance remain unverified; installed-tier geometry incomplete.'
+mmd_g: 29.24
+cms_mm_per_n: 0.142

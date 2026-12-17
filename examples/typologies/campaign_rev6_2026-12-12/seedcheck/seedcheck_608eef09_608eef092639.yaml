@@ -1,0 +1,60 @@
+name: seedcheck_608eef09
+family: OSSE
+brief_file: ../../../briefs/compact355_2026-12-12/compact355_80x50_xo900_c12_v1.yaml
+description: 'Queue-1 item 6 compact seed check: 608eef092639 (S1 seed, 90x70, OSSE
+  native) from 20261027T051600Z-screen-ed1da9. One screen solve under compact355_80x50_xo900_c12_v1;
+  evaluated knobs, all bounds fixed. Not a search.'
+mesh:
+  dof_cap_final: 12000
+  dof_cap_screen: 12000
+  dof_cap_verify: 12000
+  dof_per_triangle: 0.51
+  epw: 6.0
+  quadrants: '1'
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 512
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 2.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 1
+  budget_counts: valid
+  max_attempts: 1
+  sigma0: 0.05
+  seed: 121401
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_v1
+seed_params:
+  L_mm: 137.5195404586
+  a0_deg: 2.5
+  a_deg: 51.1324386853
+  aspect_ratio: 1.0
+  exponent: 2.0
+  gcurve_aspect_ratio: 0.7458526014
+  gcurve_dist: 0.9803285703
+  gcurve_rot_deg: 0.0
+  gcurve_se_n: 6.3265561291
+  gcurve_type: 1
+  gcurve_width_mm: 301.4032727704
+  k: 1.0
+  morph_allow_shrinkage: 0
+  morph_corner_mm: 18.837608402
+  morph_exponent: 4.0
+  morph_fixed: 0.0324237299
+  morph_height_mm: 291.3
+  morph_rate: 0.5001177936
+  morph_target: 1
+  morph_width_mm: 335.0
+  n: 4.0
+  q: 0.995
+  r0_mm: 18.0
+  s: 0.7

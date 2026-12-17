@@ -49,7 +49,11 @@ KNOBS = ("g_bb_h", "g_bb_throat_frac", "g_bb_rollin_frac", "g_morph_frac")
 
 
 def brief_hash(brief: Any) -> str | None:
-    """sha256[:12] of the brief without ``path`` (same rule as design.generated.brief_hash)."""
+    """LEGACY 12-char catalog identity of the brief without ``path``.
+
+    Kept for existing source/catalog rows. New content identity is
+    ``objective.replay.brief_content_hash`` (Phase 3.2 / D-15); this function must not change.
+    """
     if not isinstance(brief, dict):
         return None
     body = {k: v for k, v in brief.items() if k != "path"}

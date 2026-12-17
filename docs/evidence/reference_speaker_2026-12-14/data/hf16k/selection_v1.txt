@@ -1,0 +1,53 @@
+
+preselected 582 from 6323 pool rows; 18 kinds
+selected 48 kinds 18 runs 42 max share of one run 0.06
+aliases found 4 ; controls (>=16k) 10
+                             kind         hash                                      run  worst  h_mean  v_mean  re900_5600      w  v_a20  h_a40    nn_dist
+                             OSSE 69aca6e15dca           20261119T135116Z-screen-28debc   6.02   70.67   55.45        0.90    NaN  -5.01  -1.71  18.497128
+                             OSSE 96772bda9405           20261120T002250Z-screen-a5dee1   6.55   71.28   47.11        0.86    NaN   7.48  23.33    5.19362
+                             OSSE 633fd6ee2f61           20261124T084536Z-screen-2d02b3   3.77   75.42   52.54        0.56    NaN   4.86   4.86   4.840178
+                             OSSE 71672f1a54d7           20261119T152446Z-screen-d98c8d   5.87   74.79   49.22        0.71    NaN  10.18  26.79   6.644068
+                          beak_v1 69053f074750           20261209T224138Z-screen-b9bc90   4.79   70.11   51.83        0.56 483.59  13.83  26.10   1.508893
+                          beak_v1 ea3089c5fa31           20261210T070823Z-screen-daa70b   5.04   71.27   51.27        0.47 456.03  14.63  29.06   1.508893
+                          beak_v1 2c313fc0707c           20261209T224138Z-screen-b9bc90   4.68   72.42   51.71        0.43 468.02  15.63  30.32    1.85554
+              canonical_record_v2 5b875efe5f8c           20261210T153612Z-screen-e3baa6   2.52   75.67   50.56        0.91 444.01   6.48  32.37   0.280728
+              canonical_record_v2 8e8cbd601afb           20261210T155701Z-screen-3c89cb   3.46   79.94   56.42        0.96 499.98   2.73  21.59   0.128087
+              canonical_record_v2 39490111d54d           20261210T153809Z-screen-1420e9   3.64   77.12   50.22        0.81 444.01   6.48  32.45    0.48648
+              canonical_record_v2 835b2e984c5a           20261210T162954Z-screen-1c7809   2.82   75.73   50.11        0.67 496.64   5.66  32.70   0.494435
+                   fav008_roll_v1 26dc9d3b4d2e           20261130T131616Z-screen-333db9   4.42   78.04   52.75        0.97 499.98   4.05  32.27   1.346432
+                   fav008_roll_v2 16d1b116ee4c optimizer_benchmark_home_goal_2026-12-08   3.08   79.67   54.61        0.96 499.97   2.96  24.20   0.532229
+                   fav008_roll_v2 106a90ac818d           20261203T062058Z-screen-ceef57   3.13   79.46   57.63        0.96 499.98   3.12  21.99   0.289848
+                   fav008_roll_v2 b878b3c080c5           20261203T051114Z-screen-b0be29   3.28   80.00   56.63        0.96 499.98   3.43  20.65   0.519308
+                   fav008_roll_v2 b5bd1c641cb6           20261212T181331Z-screen-fe7b79   3.32   80.12   56.23        0.96 499.98   2.75  20.77   0.157461
+                   fav008_roll_v3 661d86469f2d           20261203T072517Z-screen-f1d4f4   3.17   80.18   57.31        0.95 499.98   3.34  23.57   0.462489
+                   fav008_roll_v3 2181d89cf5ba           20261203T072517Z-screen-f1d4f4   3.54   79.91   59.84        0.96 499.96   2.98  21.01   0.289848
+                   fav008_roll_v4 b2d354d3d0f6           20261214T050951Z-screen-586226   3.17   79.91   56.24        0.96 499.98   2.73  21.58   0.128087
+           klangfilm_lame_hv_core e3225da2241d           20261126T053226Z-screen-8e286d   6.72   74.56   53.30        0.88 394.98   5.43   4.97   5.182199
+                    osse_rollback 4259b7673e63           20261125T233857Z-screen-244189   2.10   73.31   59.48        0.79 500.53  14.94  35.14   6.661003
+                    osse_rollback a691ec8a6202           20261122T232104Z-screen-2cc59b   3.07   70.68   53.52        0.93    NaN   7.57  25.41    5.19362
+                    osse_rollback 45f719af8a4b optimizer_benchmark_home_goal_2026-12-08   2.42   74.56   55.44        0.46 500.40  15.96  35.42   6.644068
+                    osse_rollback 8c2311eca47f           20261126T004808Z-screen-d3037f   3.86   75.79   59.94        0.70 449.80  18.42  38.65   6.661003
+         rolled_family_rect_bb_v1 2a269fbccc61           20261126T012130Z-screen-30b545   6.95   71.89   57.09        0.95 651.28   3.45  16.37   1.970614
+                       rosse_rect 3aed83fbb7b3           20261119T162153Z-screen-d2b7d3   4.13   73.78   44.81        1.03    NaN    NaN    NaN        0.0
+                       rosse_rect c6843064e299           20261117T044541Z-screen-ffe3dc   4.32   74.84   46.93        1.03    NaN    NaN    NaN        0.0
+                       rosse_rect 1e01a29874ae           20261117T044541Z-screen-ffe3dc   4.17   72.73   45.87        1.02    NaN    NaN    NaN        0.0
+                       rosse_rect 477aca2d1d41           20261117T044541Z-screen-ffe3dc   4.57   75.33   52.81        1.03    NaN    NaN    NaN        0.0
+            sculpted_rosse_dir_v2 99cbf3fd8aca           20261201T000101Z-screen-b7e0fc   3.25   71.91   46.19        0.91 566.92   5.05  29.34   0.342939
+            sculpted_rosse_dir_v2 294f44b9ff7d           20261130T235741Z-screen-b6c29d   5.15   85.25   49.48        0.90 566.92   5.09  38.00   2.160069
+            sculpted_rosse_dir_v2 422be87fde36           20261212T060645Z-screen-54599b   4.84   78.16   56.40        0.51 346.06   6.34  33.90   1.554772
+           sculpted_rosse_dir_v2f 429fb51658f1                                   nights   2.57   75.18   49.79        0.88 490.63   6.21  32.71   0.410507
+           sculpted_rosse_dir_v2f 0eddf531e7d1           20261209T230747Z-screen-cc188d   3.29   70.19   45.47        0.77 476.22   5.20  29.61   1.021771
+           sculpted_rosse_dir_v2f fa3addc392d4           20261210T134650Z-screen-09bdbf   2.92   73.82   47.31        0.72 500.09   5.31  31.84   0.494435
+           sculpted_rosse_dir_v2p 7b8c0a55d1f3           20261211T144842Z-screen-f95f7c   1.91   76.71   50.28        0.91 453.87   6.33  32.50   0.280728
+           sculpted_rosse_dir_v2p fe46d53becba                                   nights   2.11   71.94   51.32        0.91 448.57   6.54  28.29   0.836308
+           sculpted_rosse_dir_v2p d4f1f08cb472           20261211T022459Z-screen-c0ec91   2.39   75.14   52.81        0.91 417.20   7.09  32.07     0.6848
+           sculpted_rosse_dir_v2p ba9d5f4c1d70           20261212T031637Z-screen-c326f5   2.21   73.78   48.62        0.92 471.59   5.87  29.87    0.81611
+sculpted_rosse_dir_v2p_midbody_v1 a35f06dd73ee           20261201T134306Z-screen-7cf951   4.69   75.91   54.12        0.86 370.56   5.81  42.80   0.721886
+sculpted_rosse_dir_v2p_midbody_v1 ac41a95875cc           20261201T130431Z-screen-504594   5.27   75.89   54.26        0.85 370.56    NaN    NaN        0.0
+ sculpted_rosse_dir_v2p_throat_v1 75a075db01db           20261210T072234Z-screen-a27aaa   2.10   77.66   51.02        0.88 454.93   5.99  32.83   0.263442
+ sculpted_rosse_dir_v2p_throat_v1 4d1a5a1a2bb0           20261201T065425Z-screen-8d5c70   5.48   76.30   54.09        0.90 370.56   5.79  39.92   0.721886
+   sculpted_rosse_dir_v2p_wall_v1 20247d07ab7e           20261212T170210Z-screen-b615db   2.14   77.47   50.84        0.86 479.17   6.15  32.58   0.263442
+      sculpted_rosse_meridians_v1 1a98dfdd578f           20261121T142221Z-screen-54497b   3.37   75.00   49.82        0.91    NaN   4.83  28.71    0.60036
+      sculpted_rosse_meridians_v1 acfaee51ab3e           20261126T134417Z-screen-73885f   3.80   72.24   48.31        0.91 575.46   5.28  29.88   0.342939
+      sculpted_rosse_meridians_v1 daa9c50abcda           20261126T113028Z-screen-9d0e73   4.24   74.11   48.50        0.91 575.46   5.25  29.85   0.519844
+      sculpted_rosse_meridians_v1 ccc60f071de0           20261126T041521Z-screen-eb2c41   4.16   78.74   48.88        0.91 567.20   4.38  31.10   1.020765

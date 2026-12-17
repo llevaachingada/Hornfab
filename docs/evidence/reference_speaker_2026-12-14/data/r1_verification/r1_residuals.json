@@ -1,0 +1,32 @@
+{
+ "V +-20": {
+  "woofer solved/control dB,deg": [
+   3.01,
+   6.8
+  ],
+  "horn solved/estimate dB,deg": [
+   0.32,
+   2.0
+  ]
+ },
+ "V +-40": {
+  "woofer solved/control dB,deg": [
+   3.11,
+   16.2
+  ],
+  "horn solved/estimate dB,deg": [
+   0.66,
+   3.4
+  ]
+ },
+ "H +-40": {
+  "woofer solved/control dB,deg": [
+   2.3,
+   3.1
+  ],
+  "horn solved/estimate dB,deg": [
+   0.28,
+   0.4
+  ]
+ }
+}

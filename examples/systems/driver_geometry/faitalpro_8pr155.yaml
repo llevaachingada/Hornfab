@@ -1,0 +1,8 @@
+# Additive sourced 8-ohm system catalog entry; 2026-12-14 (Components lane).
+driver_id: faitalpro_8pr155
+measured_by: manufacturer
+cutout_mm: 183
+frame_od_mm: 223.7
+depth_mm: 98.5
+sourced_from:
+- https://faitalpro.com/en/products/LF_Loudspeakers/product_details/index.php?id=101030145

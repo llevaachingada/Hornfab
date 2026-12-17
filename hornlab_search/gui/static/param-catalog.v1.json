@@ -6792,7 +6792,8 @@
         "profileH",
         "profileH.mouthAngleDeg",
         "profileV",
-        "profileV.mouthAngleDeg"
+        "profileV.mouthAngleDeg",
+        "wall_thickness_mm"
       ],
       "knobs": [
         {
@@ -7116,6 +7117,49 @@
           },
           "summary": "The vertical anchors are pinned; the config searches the vertical mouth angle.",
           "unit": null
+        },
+        {
+          "base_knob": "wall_thickness_mm",
+          "bounds_source": null,
+          "code_ref": "hornlab_search.design.families.FAMILY_KEYS",
+          "context": "native",
+          "contexts": [
+            "native"
+          ],
+          "default": 5.0,
+          "default_source": {
+            "file": "examples/freeform_hv.yaml",
+            "key": "seed_params.wall_thickness_mm"
+          },
+          "detail": "This is the mesher's offset distance, not the generator's generated shell knob, although both are printed-wall thicknesses. The mesher validates curvature against it.",
+          "doc_ref": [
+            "docs/research/typologies/MESHER_TYPOLOGIES.md",
+            "## 7. Geometric / cross-section model (all formulas)"
+          ],
+          "documented": true,
+          "flags": [],
+          "formula": null,
+          "hard": {
+            "choices": null,
+            "hi": null,
+            "kind": "float",
+            "lo": 0.0,
+            "note": null,
+            "section": "mesh",
+            "source": {
+              "file": "hornlab_search/design/families.py",
+              "key": "FAMILY_KEYS.FREEFORM.wall_thickness_mm"
+            }
+          },
+          "knob": "wall_thickness_mm",
+          "label": "Native shell thickness",
+          "physical": "Changes the printed wall thickness only.",
+          "plane": null,
+          "prefix": "",
+          "role": null,
+          "search": null,
+          "summary": "Mesh-section shell thickness for the native families.",
+          "unit": "mm"
         }
       ],
       "name": "freeform_hv",

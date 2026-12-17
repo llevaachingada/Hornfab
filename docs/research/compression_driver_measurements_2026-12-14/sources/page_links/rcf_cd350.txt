@@ -1,0 +1,13 @@
+https://www.rcf.it/documents/20124/27869403/1_icon.svg
+https://www.rcf.it/documents/20124/27869403/1_icon_active.svg
+https://www.rcf.it/documents/20124/27869403/2_icon.svg
+https://www.rcf.it/documents/20124/27869403/3_icon.svg
+https://www.rcf.it/documents/20124/27869403/3_icon_active.svg
+https://www.rcf.it/documents/20124/27869403/4_icon.svg
+https://www.rcf.it/documents/20124/27869403/4_icon_active.svg
+https://www.rcf.it/documents/20128/825112/000_CD350_singolo_gallery.png
+https://www.rcf.it/documents/20128/825112/001_CD350_gallery.jpg
+https://www.rcf.it/o/admin-theme/images/clay/icons.svg
+https://www.rcf.it/o/rcf-site-theme/images/clay/icons.svg
+https://www.rcf.it/o/rcf-site-theme/images/favicon/apple-touch-icon.png
+https://www.rcf.it/o/rcf-site-theme/images/favicon/safari-pinned-tab.svg

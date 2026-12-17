@@ -1,0 +1,11 @@
+| config | ok | dofs / cap | mouth W x H mm | depth mm | envelope | driver coupling | note |
+|---|---|---|---|---|---|---|---|
+
+
+| 7432_kv050 | yes | 6695 / 24000 | 511 x 369 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| 7432_kv150 | yes | 6387 / 24000 | 511 x 344 | 214 | fits (exploration) | round, matches the exit |  |
+
+
+| S00_a2_capauto | yes | 6513 / 24000 | 511 x 356 | 214 | fits (exploration) | round, matches the exit |  |

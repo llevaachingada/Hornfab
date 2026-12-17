@@ -1,0 +1,424 @@
+night: rev55_sci_append_2026-12-11
+lane: gpu
+watchdog:
+  no_gain_valid: 0
+  stall_valid: 0
+  min_attempts: 50
+  refusal_max: 0.5
+jobs:
+- id: g_r55_disk
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - docs/evidence/campaign_home_2026-12-11/gate.py
+  - disk
+  - rev55_sci_append_2026-12-11
+  - '20'
+  timeout_s: 900
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c4_gap_n_only
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c4_gap_n_only.yaml
+  - --mode
+  - screen
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c4_gap_equal
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c4_gap_equal.yaml
+  - --mode
+  - screen
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c4_gap_s_only
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c4_gap_s_only.yaml
+  - --mode
+  - screen
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c4_gap_wide
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c4_gap_wide.yaml
+  - --mode
+  - screen
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c4_gap_narrow
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c4_gap_narrow.yaml
+  - --mode
+  - screen
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c4_model_split
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c4_model_split.yaml
+  - --mode
+  - screen
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_r55_rollH_deep
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/r55_rollH_deep.yaml
+  - --mode
+  - screen
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_r55_rollV_deep
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/r55_rollV_deep.yaml
+  - --mode
+  - screen
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_r55_rollH_short
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/r55_rollH_short.yaml
+  - --mode
+  - screen
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_r55_sV_045
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/r55_sV_045.yaml
+  - --mode
+  - screen
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_r55_sV_025
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/r55_sV_025.yaml
+  - --mode
+  - screen
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_r55_sV_neutral_sV045
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/r55_sV_neutral_sV045.yaml
+  - --mode
+  - screen
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_lcar_control
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/lcar_control.yaml
+  - --mode
+  - screen
+  - --size-policy-exception
+  - rows_bb_v1 lecleach_ar hybrid group anchored to archived UNPENALIZED v11cd evidence (runs/20261125T163109Z-verify-6aaa2d
+    design b6cfe52392bc, verify tier, 2026-11-25); comparability requires the legacy hard envelope WITHOUT soft
+    penalty (production 600x480x480 box unchanged, no relaxation, utilization inside limits); Rev 5.5 owner assignment
+    authorizes controlled hybrid groups with compatible archived controls (2026-12-11)
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_lcar_bb_h065_v000_t25_r30
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/lcar_bb_h065_v000_t25_r30.yaml
+  - --mode
+  - screen
+  - --size-policy-exception
+  - rows_bb_v1 lecleach_ar hybrid group anchored to archived UNPENALIZED v11cd evidence (runs/20261125T163109Z-verify-6aaa2d
+    design b6cfe52392bc, verify tier, 2026-11-25); comparability requires the legacy hard envelope WITHOUT soft
+    penalty (production 600x480x480 box unchanged, no relaxation, utilization inside limits); Rev 5.5 owner assignment
+    authorizes controlled hybrid groups with compatible archived controls (2026-12-11)
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_lcar_bb_h100_v000_t25_r30
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/lcar_bb_h100_v000_t25_r30.yaml
+  - --mode
+  - screen
+  - --size-policy-exception
+  - rows_bb_v1 lecleach_ar hybrid group anchored to archived UNPENALIZED v11cd evidence (runs/20261125T163109Z-verify-6aaa2d
+    design b6cfe52392bc, verify tier, 2026-11-25); comparability requires the legacy hard envelope WITHOUT soft
+    penalty (production 600x480x480 box unchanged, no relaxation, utilization inside limits); Rev 5.5 owner assignment
+    authorizes controlled hybrid groups with compatible archived controls (2026-12-11)
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_lcar_bb_h100_v100_t25_r30
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/lcar_bb_h100_v100_t25_r30.yaml
+  - --mode
+  - screen
+  - --size-policy-exception
+  - rows_bb_v1 lecleach_ar hybrid group anchored to archived UNPENALIZED v11cd evidence (runs/20261125T163109Z-verify-6aaa2d
+    design b6cfe52392bc, verify tier, 2026-11-25); comparability requires the legacy hard envelope WITHOUT soft
+    penalty (production 600x480x480 box unchanged, no relaxation, utilization inside limits); Rev 5.5 owner assignment
+    authorizes controlled hybrid groups with compatible archived controls (2026-12-11)
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c1x_A_hx0.300_ve0.395
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c1x_A_hx0.300_ve0.395.yaml
+  - --mode
+  - screen
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c1x_A_hx0.490_ve0.395
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c1x_A_hx0.490_ve0.395.yaml
+  - --mode
+  - screen
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c1x_B_hx0.300_ve0.395
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c1x_B_hx0.300_ve0.395.yaml
+  - --mode
+  - screen
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+- id: r55_c1x_B_hx0.490_ve0.395
+  kind: command
+  argv:
+  - .venv/Scripts/python.exe
+  - -m
+  - hornlab_search.cli
+  - run
+  - --config
+  - examples/typologies/rev55_append_2026-12-11/c1x_B_hx0.490_ve0.395.yaml
+  - --mode
+  - screen
+  timeout_s: 2400
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse

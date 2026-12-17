@@ -1,5 +1,6 @@
 # Directional sculpt, RX-style free-standing horn (continuous directional flare, throat relief, rounded return)
 
+- **Throat work:** read [throat_constriction.md](throat_constriction.md) and the [geometry log](../GEOMETRY_LOG.md) first; log every shape change there.
 - **Status:** navigation summary and lessons, 2026-11-28. **LABELED HYPOTHESIS / screening evidence only.**
   - Historical 2026-11-28 status: not registered; no production optimizer exposure.
   - **Local checkout correction 2026-11-30 (not release status):** V1/V2 registered for CMA; V2 has completed real screen runs.
@@ -146,3 +147,6 @@ Production CMA (2026-11-29): `directional_throat_v1` is a registered family (`fa
      rows_bb replay allow-list and finish capability-specific BO identity validation;
    - an HF screen identity (see `docs/plan/HF_SCREEN_10K_PROPOSAL_2026-11-28.md`);
    - full 3D shell clearance before fabrication.
+
+## Related body-relief evidence (2026-12-10; different mechanism)
+[KH-045](../claims/KH-045_signed_body_sculpt_screen_tradeoff.md) and [literature/next protocol](../../evidence/fold_study_2026-12-10/RESEARCH_AND_NEXT.md) concern mid/late radial body folds beyond the source collar, not the RX throat-waist/slot mechanisms. KH-043 is the existing separate area compensation precedent; KH-044 constrains source claims above 9.26/11.62 kHz. Do not transfer the observed sign trend across these constructions.

@@ -12,6 +12,11 @@ const STYLE_ID = "explorer-style";
 const CSS = `
 .ex-grid{display:grid;grid-template-columns:minmax(270px,320px) minmax(0,1fr);gap:16px;align-items:start}
 .ex-grid>*{min-width:0}
+.ex-source{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 10px}
+.ex-source p{margin:0}
+.ex-filters{margin:0 0 8px}
+.ex-filters>summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+.ex-card-score{margin:.2em 0 .4em;font-size:.85rem}
 .ex-atlas-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:10px}
 .ex-atlas-layout>*{min-width:0}.ex-atlas-layout select{max-width:100%}
 .ex-atlas-members{display:grid;gap:5px;max-height:400px;overflow:auto}
@@ -25,7 +30,7 @@ const CSS = `
 .ex-atlas-hit{background:var(--accent-soft);color:var(--accent-strong);cursor:pointer;font-size:.65rem;line-height:1}
 .ex-atlas-hit:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 @media(max-width:600px){.ex-atlas-layout{grid-template-columns:1fr}.ex-atlas-grid{gap:1px}.ex-atlas-hit{font-size:0}}
-@media (max-width:900px){.ex-grid{grid-template-columns:1fr}#ex-right{order:-1}}
+@media (max-width:900px){.ex-grid{grid-template-columns:1fr}}
 .ex-form fieldset{border:1px solid var(--rule);border-radius:6px;padding:8px 10px;margin:0 0 10px}
 .ex-form legend{font-weight:600;font-size:.85rem;color:var(--label);padding:0 4px}
 .ex-form label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.85rem;margin:4px 0}
@@ -48,7 +53,7 @@ const CSS = `
 .ex-pref input,.ex-pref select{width:100%;min-width:0;font-size:.78rem}
 .ex-meth{max-height:9em;overflow:auto;font-size:.78rem;border:1px solid var(--rule);border-radius:4px;padding:3px 6px}
 .ex-meth label{justify-content:flex-start;margin:1px 0}
-.ex-tray{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--rule);padding:6px 0;margin-top:8px}
+.ex-tray{background:var(--surface);border-top:1px solid var(--rule);padding:6px 0;margin:8px 0}
 .ex-presets{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
 .ex-hp-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:14px;align-items:start;margin:8px 0}
 @media (max-width:900px){.ex-hp-top{grid-template-columns:1fr}}
@@ -162,6 +167,66 @@ const CSS = `
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const fmt = (v, d = 2) => (v == null || !Number.isFinite(+v)) ? "—" : (+v).toFixed(d);
 
+// Live revisions are transient views, not published snapshot generation tokens.
+export const isLiveGeneration = gen => /^live-\d+$/.test(gen || "");
+export const meshFailureLabel = error => error.status === 404 && /no stored mesh\.msh/i.test(error.message || "")
+  ? "no stored mesh" : "mesh preview unavailable";
+
+export function explorerHref(q, generation) {
+  const p = new URLSearchParams(q);
+  if (generation) p.set("gen", generation); else p.delete("gen");
+  p.delete("page");
+  p.delete("inv");
+  p.delete("pr");
+  return "#/explorer" + (p.size ? "?" + p.toString() : "");
+}
+
+// The existing capabilities route resolves CURRENT and identifies the published generation.
+// Switch only on request, and verify the horn is in that snapshot before opening its DI page.
+export function mountPublishedSwitch(host, q) {
+  if (!host) return;
+  const button = host.querySelector("[data-open-published]");
+  const status = host.querySelector("[data-published-status]");
+  button?.addEventListener("click", async () => {
+    button.disabled = true;
+    status.textContent = "Checking the published archive…";
+    try {
+      const caps = await api("/api/explorer/di/capabilities");
+      const gen = caps.index?.generation;
+      if (!gen) throw new Error("No published generation was reported.");
+      const key = q.get("horn");
+      if (key) {
+        try {
+          await api("/api/explorer/obs?" + new URLSearchParams({key, gen}));
+        } catch (e) {
+          if (e.status !== 404 || !e.message.includes("no observation")) throw e;
+          const list = new URLSearchParams(q);
+          for (const k of ["horn", ...DI_UI_FIELDS]) list.delete(k);
+          if (host.isConnected) status.innerHTML = `This horn is not in the latest published archive. <a href="${esc(explorerHref(list, gen))}">Browse horns with published analysis</a>.`;
+          return;
+        }
+      }
+      if (host.isConnected) location.hash = explorerHref(q, gen);
+    } catch (e) {
+      if (host.isConnected) status.textContent = e.status === 404
+        ? "The published archive is unavailable. Check again after a snapshot is built."
+        : "Could not open the published archive. " + e.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+export const publishedSwitchHtml = (label = "Open published archive") =>
+  `<button class="btn" type="button" data-open-published>${esc(label)}</button> <span role="status" data-published-status></span>`;
+
+export function scoreSummary(nativeJ, sharedJ) {
+  return [
+    Number.isFinite(nativeJ) ? `<b>Run J ${fmt(nativeJ, 3)}</b>` : "Run J unavailable",
+    Number.isFinite(sharedJ) ? `Home700 V11 J ${fmt(sharedJ, 3)}` : "",
+  ].filter(Boolean).join(" · ");
+}
+
 async function api(path, signal) {
   const r = await fetch(path, {signal});
   if (!r.ok) {
@@ -240,6 +305,7 @@ function formHtml(meta, q) {
   return `<div class="ex-presets" aria-label="starting points">${Object.keys(PRESETS).map(k =>
       `<button type="button" class="btn" data-preset="${esc(k)}">${esc(k)}</button>`).join("")}</div>
   <form class="ex-form" id="ex-form" autocomplete="off">
+  <details class="ex-filters"><summary>Fine-tune search filters</summary>
   <fieldset><legend title="hard limits on the solved outer size">Size</legend>
     ${numIn("w_max", "Max width", "mm", q)}${numIn("h_max", "Max height", "mm", q)}${numIn("d_max", "Max depth", "mm", q)}
     <details><summary class="ex-help">minimum size…</summary>
@@ -292,6 +358,7 @@ function formHtml(meta, q) {
   </fieldset>
   <div style="display:flex;gap:8px"><button type="submit" class="btn">Find horns</button>
     <button type="button" class="btn" id="ex-reset">Reset</button></div>
+  </details>
 </form>`;
 }
 
@@ -599,6 +666,7 @@ function resultsHtml(r, meta, q, selKey, tray) {
       <td class="num">${d ? d.map(v => fmt(v, 0)).join("×") : "?"}</td>
       ${isCorr ? `<td class="num">${cr.frac != null ? `${fmt(cr.wfrac_band, 2)} / ${fmt(cr.frac, 2)} / ${fmt(cr.worst_dev, 0)}°` : esc(cr.status || "")}</td>` : ""}
       <td class="num">${fmt(x.canonical_j, 3)}</td>
+      <td class="num">${fmt(x.native_j, 3)}</td>
       <td>${esc(x.tier)}</td>
       <td class="muted" style="font-size:.72rem">${x.why ? esc(x.why) : why}</td></tr>`;
   }).join("");
@@ -618,14 +686,18 @@ function resultsHtml(r, meta, q, selKey, tray) {
   return `<div class="ex-plain" role="status">
       <p style="font-size:1.05rem;margin:.2em 0"><b>${c.ranked.toLocaleString()} horn${c.ranked === 1 ? "" : "s"}</b> match what you asked,
         ${ranking}. <span class="muted">(${c.total.toLocaleString()} stored; ${c.excluded.toLocaleString()} don't fit, ${c.unknown.toLocaleString()} couldn't be checked because some data is missing${c.unranked_missing_sort_value ? `, ${c.unranked_missing_sort_value.toLocaleString()} lack the value used for sorting` : ""}.)</span></p>
-      ${toggle}</div>
+    ${toggle}</div>
+    <p class="ex-help">Run J is the saved score for each run’s own goal. Compare J values only when the goal and scoring version match.</p>
     ${relax}
-    ${q.get("show") && q.get("show") !== "ranked" ? "" : atlasControlsHtml()}
+    ${q.get("show") && q.get("show") !== "ranked" ? "" : isLiveGeneration(r.generation)
+      ? ""
+      : atlasControlsHtml()}
     ${r.comparability?.warnings?.length ? `<div class="card" role="note"><p class="ex-help" style="color:var(--warn)">⚠ Some of these horns were simulated with the listener at a different distance (2 m or 10 m); beam widths are close but not identical. Pick one distance under “Source, observation and loading” for a strict comparison.</p></div>` : ""}
+    <div id="ex-tray"></div>
     ${view === "cards" ? cardsHtml(r, q, tray) : `${showSel}
     <div class="tbl-wrap"><table class="compact ex-tbl"><thead><tr><th title="compare">⊕</th><th>#</th><th>Typology</th><th>method</th><th>${esc(rk.label)}</th><th>W×H×D mm</th>
-      ${isCorr ? "<th title='share of the band inside your range / share of sampled frequencies inside / worst miss'>coverage fit</th>" : ""}<th>Home700 J</th><th>tier</th><th>${q.get("show") && q.get("show") !== "ranked" ? "reason" : "why (binding term bold)"}</th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="10" class="muted">nothing on this page</td></tr>`}</tbody></table></div>`}
+      ${isCorr ? "<th title='share of the band inside your range / share of sampled frequencies inside / worst miss'>coverage fit</th>" : ""}<th>Home700 V11 J</th><th title="Score against the run's own goal">Run J</th><th>tier</th><th>${q.get("show") && q.get("show") !== "ranked" ? "reason" : "why (binding term bold)"}</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="${isCorr ? 11 : 10}" class="muted">nothing on this page</td></tr>`}</tbody></table></div>`}
     <div class="ex-pager"><button class="btn" id="ex-prev"${pg <= 0 ? " disabled" : ""}>← Prev</button>
       <span>page ${pg + 1} of ${Math.max(1, Math.ceil(r.n_pool / r.page_size))}</span>
       <button class="btn" id="ex-next"${r.has_more ? "" : " disabled"}>Next →</button></div>
@@ -645,9 +717,9 @@ function resultsHtml(r, meta, q, selKey, tray) {
     <p class="ex-help">Ranked by <b>${esc(rk.label)}</b> (${esc(rk.better)} is better), exact over all ${c.ranked} rankable eligible horns; ties broken by artifact path.
       ${rk.criteria ? `Criteria: ${rk.criteria.map(p => `${esc(p.key)} aim ${fmt(p.aspiration, 2)} ± ${fmt(p.tolerance, 2)} ×${fmt(p.weight, 1)}`).join("; ")}.` : ""}
       ${isCorr ? "Corridor column: band share demonstrated / sampled-bin share / worst deviation." : ""}</p>
-    <p><button class="btn" id="ex-export">Export manifest</button> <button class="btn" id="ex-proposals">Bayesian proposals (not measured)</button></p>
+    ${isLiveGeneration(r.generation) ? '<p class="ex-help">Export and study proposals are available in the published archive.</p>'
+      : '<p><button class="btn" id="ex-export">Export manifest</button> <button class="btn" id="ex-proposals">Study proposals</button> <span role="status" id="ex-export-status"></span></p>'}
     </details>
-    <div id="ex-tray"></div>
     <div id="ex-props"></div>
     <div id="ex-detail"></div>`;
 }
@@ -664,8 +736,6 @@ function proposalsHtml(p) {
 const TRAY_KEY = "hornlab.explorer.tray";
 const loadTray = () => { try { return new Set(JSON.parse(sessionStorage.getItem(TRAY_KEY) || "[]")); } catch { return new Set(); } };
 const saveTray = t => sessionStorage.setItem(TRAY_KEY, JSON.stringify([...t].slice(0, 6)));
-
-let _gen = 0;
 
 function liveAgoText(iso) {
   if (!iso) return "not scanned yet";
@@ -687,12 +757,13 @@ export function liveStripHtml(s) {
   const bad = Number(c.refused || 0) + Number(c.failed || 0);
   const acc = `scorable ${c.scorable ?? "?"} · band-short ${c.band_short ?? "?"} · duplicate ${c.duplicate ?? "?"} · refused/failed ${bad} · pending ${c.pending ?? "?"} of ${s.folder_total ?? "?"} folders`;
   const n = s.new_since_revision;
-  const newBit = (typeof n === "number" && n > 0)
-    ? ` · <b>${n}</b> new horn${n === 1 ? "" : "s"} — <a href="#" id="ex-live-show">show</a>` : "";
-  const lag = (typeof s.revision === "number" && typeof s.view_revision === "number") ? s.revision - s.view_revision : null;
-  const lagBit = (lag != null && lag > 0)
-    ? ` · this page is ${lag} revision${lag === 1 ? "" : "s"} behind — <a href="#" id="ex-live-show">refresh</a>` : "";
-  return `<p class="ex-help" id="ex-live-line" role="status" title="${esc(acc)}"><span class="muted">${esc(liveAgoText(s.last_scan_utc))}</span>${newBit}${lagBit} · live revision ${s.revision ?? "?"} · <span class="muted">${esc(acc)}</span></p>`;
+  const shown = s.result_revision ?? s.view_revision;
+  const newBit = n > 0 ? ` · <b>${n}</b> new design folder${n === 1 ? "" : "s"} indexed since this result list` : "";
+  const ready = typeof shown === "number" && s.view_revision > shown;
+  const pending = typeof shown === "number" && s.revision > shown && !ready;
+  const refresh = ready ? ' · <button type="button" class="btn" id="ex-live-show">Update results</button>'
+    : pending ? " · New index data is waiting to become available for browsing." : "";
+  return `<p class="ex-help" id="ex-live-line" role="status" title="${esc(acc)}"><span class="muted">${esc(liveAgoText(s.last_scan_utc))}</span>${newBit}${refresh} · index revision ${s.revision ?? "?"} · <span class="muted">${esc(acc)}</span></p>`;
 }
 
 // The accounting table: every state the index can hold, its folder count, and the recorded reasons
@@ -725,15 +796,27 @@ export function liveAccountingHtml(s) {
     + `<p class="ex-help muted">Scanned ${esc(liveAgoText(s.last_scan_utc))}; a folder moves between states only when its stored evidence changes.</p></details>`;
 }
 
-async function mountLiveStrip(host, q) {
+function mountLiveStrip(host, generation) {
   if (!host) return;
-  if (q.get("gen")) { host.innerHTML = ""; return; }        // a pinned generation is not live
-  try {
-    const s = await api("/api/explorer/live");
-    host.innerHTML = liveStripHtml(s) + liveAccountingHtml(s);
-    const a = host.querySelector("#ex-live-show");
-    if (a) a.addEventListener("click", ev => { ev.preventDefault(); location.reload(); });
-  } catch (e) { host.innerHTML = ""; }
+  const resultRevision = Number(generation.slice("live-".length));
+  host.innerHTML = '<button type="button" class="btn">Check for updates</button><div data-live-status></div>';
+  const button = host.querySelector("button");
+  const status = host.querySelector("[data-live-status]");
+  const check = async () => {
+    button.disabled = true;
+    try {
+      const s = await api("/api/explorer/live?since=" + resultRevision);
+      if (!host.isConnected) return;
+      status.innerHTML = liveStripHtml({...s, result_revision: resultRevision}) + liveAccountingHtml(s);
+      status.querySelector("#ex-live-show")?.addEventListener("click", () => location.reload());
+    } catch (e) {
+      if (host.isConnected) status.innerHTML = '<p role="status">Could not check for new results. Try again.</p>';
+    } finally {
+      button.disabled = false;
+    }
+  };
+  button.addEventListener("click", check);
+  check();
 }
 
 export async function viewExplorer(root, query = "") {
@@ -743,28 +826,53 @@ export async function viewExplorer(root, query = "") {
   }
   const q = new URLSearchParams(query || "");
   for (const k of [...q.keys()]) if (!FIELDS.includes(k)) q.delete(k);
+  // Recover links produced by older versions that incorrectly pinned a live revision.
+  if (isLiveGeneration(q.get("gen"))) {
+    q.delete("gen");
+    history.replaceState(null, "", "#/explorer" + (q.toString() ? "?" + q.toString() : ""));
+  }
   if (q.get("horn")) return viewHorn(root, q);
   const blank = ![...q.keys()].some(k => !["gen", "view", ...DI_UI_FIELDS].includes(k));
   const guide = blank && q.get("view") === "guide";
   if (blank && !guide) for (const [k, v] of Object.entries(PRESETS[HOME_GOAL])) q.set(k, v);      // open on the main goal
   root.innerHTML = `<header><h2 style="margin:.2em 0">Horn Explorer</h2>
     <p class="muted" style="margin:0 0 10px">Find horns that were already solved — by any optimizer, study or manual run — by real size and measured coverage. Browsing never starts a solve.</p></header>
-    <div id="ex-live"></div>
-    <div class="ex-grid"><div id="ex-left"><p class="muted">Loading…</p></div><div id="ex-right" aria-live="polite"></div></div>`;
+    <div id="ex-source"></div><div id="ex-live"></div>
+    <div class="ex-grid"><div id="ex-left"><p class="muted" role="status">Loading Explorer…</p></div><div id="ex-right"></div></div>`;
+  const left = root.querySelector("#ex-left"), right = root.querySelector("#ex-right");
   let meta;
   try { meta = await api("/api/explorer/meta" + (q.get("gen") ? "?gen=" + encodeURIComponent(q.get("gen")) : "")); }
   catch (e) {
-    root.querySelector("#ex-left").innerHTML = `<div class="card"><p><b>No Explorer index yet.</b> Build it once (CPU only, a few minutes the first time):</p>
-      <pre>.venv\\Scripts\\python.exe -m hornlab_search.explorer build</pre><p class="muted">${esc(e.message)}</p></div>`;
+    if (!left.isConnected) return;
+    left.innerHTML = `<div class="card" role="alert"><p><b>Could not load Explorer.</b> ${esc(e.message)}</p>
+      ${q.get("gen") ? `<p><a href="${esc(explorerHref(q, null))}">Return to live results</a></p>` : ""}</div>`;
     return;
   }
-  const left = root.querySelector("#ex-left"), right = root.querySelector("#ex-right");
-  mountLiveStrip(root.querySelector("#ex-live"), q);
-  left.innerHTML = `<p><a class="btn" href="#/explorer?view=guide">3 simple questions</a></p>` + formHtml(meta, q) + `<p class="ex-help">${meta.n_observations} observations · ${meta.n_proposals} study proposals · built ${esc(meta.built_utc)} · ${esc(meta.cohort)}</p>`;
+  if (!left.isConnected) return;
+  const renderSource = generation => {
+    const host = root.querySelector("#ex-source");
+    const live = isLiveGeneration(generation);
+    const date = generation === meta.generation ? new Date(meta.built_utc) : null;
+    const dateLabel = date && Number.isFinite(+date) ? ` · ${esc(date.toLocaleString())}` : "";
+    host.innerHTML = `<div class="card ex-source"><p><b>${live ? "Live results" : "Published archive"}</b>${live ? " · Includes recent solves" : dateLabel}</p>
+      ${live ? publishedSwitchHtml("Published archive and design tools") : `<a class="btn" href="${esc(explorerHref(q, null))}">Browse live results</a>`}</div>`;
+    mountPublishedSwitch(host, q);
+  };
+  if (meta.generation && !isLiveGeneration(meta.generation) && !q.get("gen")) q.set("gen", meta.generation);
+  renderSource(meta.generation);
   const go = p => { location.hash = "#/explorer" + (p.toString() ? "?" + p.toString() : ""); };
+  const applyFilters = p => {
+    if (q.get("gen")) p.set("gen", q.get("gen"));
+    if (!p.has("view") && q.get("view") === "table") p.set("view", "table");
+    go(p);
+  };
+  const guideParams = new URLSearchParams({view: "guide"});
+  if (q.get("gen")) guideParams.set("gen", q.get("gen"));
+  left.innerHTML = (guide ? "" : `<p><a class="btn" href="#/explorer?${esc(guideParams.toString())}"><b>Help me choose a horn</b></a></p>`)
+    + '<p class="ex-help">Pick a starting point or adjust the search filters.</p>' + formHtml(meta, q);
   const form = left.querySelector("#ex-form");
-  form.addEventListener("submit", ev => { ev.preventDefault(); go(readForm(form)); });
-  left.querySelector("#ex-reset").addEventListener("click", () => go(new URLSearchParams()));
+  form.addEventListener("submit", ev => { ev.preventDefault(); applyFilters(readForm(form)); });
+  left.querySelector("#ex-reset").addEventListener("click", () => applyFilters(new URLSearchParams()));
   form.querySelector("select[name=rank]").addEventListener("change", ev => {
     form.querySelector("#ex-sort").hidden = ev.target.value === "pref";
     form.querySelector("#ex-prefs").hidden = ev.target.value !== "pref";
@@ -777,7 +885,7 @@ export async function viewExplorer(root, query = "") {
   for (const b of left.querySelectorAll("[data-preset]")) b.addEventListener("click", () => {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(PRESETS[b.dataset.preset])) (Array.isArray(v) ? v : [v]).forEach(x => p.append(k, x));
-    go(p);
+    applyFilters(p);
   });
 
   if (guide) {
@@ -785,22 +893,29 @@ export async function viewExplorer(root, query = "") {
     right.querySelector("#ex-guide-form").addEventListener("submit", ev => {
       ev.preventDefault();
       const f = new FormData(ev.target);
-      go(guidedQuery(f.get("g_size"), f.get("g_cov"), f.get("g_goal")));
+      applyFilters(guidedQuery(f.get("g_size"), f.get("g_cov"), f.get("g_goal")));
     });
     return;
   }
-  const my = ++_gen;
-  right.innerHTML = `<p class="muted">Ranking…</p>`;
+  right.innerHTML = `<p class="muted" role="status">Finding horns…</p>`;
   let r;
   try { r = await api("/api/explorer/query?" + serverQuery(q)); }
-  catch (e) { if (my === _gen) right.innerHTML = `<div class="card"><p><b>Query refused:</b> ${esc(e.message)}</p></div>`; return; }
-  if (my !== _gen) return;                         // a newer query superseded this one
+  catch (e) {
+    if (right.isConnected) {
+      right.innerHTML = `<div class="card" role="alert"><p><b>Could not find horns.</b> ${esc(e.message)}</p></div>`;
+      form.querySelector(".ex-filters").open = true;
+    }
+    return;
+  }
+  if (!right.isConnected) return;
   // Pin this query to the generation that answered it: later pages, detail, export and refresh
   // reuse the same snapshot instead of silently crossing a rebuild.
-  if (!q.get("gen") && r.generation) {
+  if (!q.get("gen") && r.generation && !isLiveGeneration(r.generation)) {
     q.set("gen", r.generation);
-    history.replaceState(null, "", "#/explorer?" + q.toString());
   }
+  if (q.get("gen")) history.replaceState(null, "", "#/explorer?" + q.toString());
+  if (r.generation !== meta.generation) renderSource(r.generation);
+  if (isLiveGeneration(r.generation)) mountLiveStrip(root.querySelector("#ex-live"), r.generation);
   let selKey = null;
   const tray = loadTray();
   const withGen = obj => { const u = new URLSearchParams(obj); if (q.get("gen")) u.set("gen", q.get("gen")); return u; };
@@ -810,15 +925,19 @@ export async function viewExplorer(root, query = "") {
     const keys = [...tray];
     host.innerHTML = `<div class="ex-tray"><b>Compare (${keys.length})</b> <button class="btn" id="ex-tray-clear">clear</button><div id="ex-tray-body" class="muted">loading…</div></div>`;
     host.querySelector("#ex-tray-clear").addEventListener("click", () => { tray.clear(); saveTray(tray); render(); });
-    const ds = await Promise.all(keys.map(k => api("/api/explorer/obs?" + withGen({key: k})).catch(() => null)));
-    const ok = ds.filter(Boolean);
-    if (!ok.length) { host.querySelector("#ex-tray-body").textContent = "not in this generation"; return; }
-    host.querySelector("#ex-tray-body").innerHTML = curveSvg(ok[0].curves, q, ok.slice(1).map(d => d.curves)) +
-      `<div class="tbl-wrap"><table class="compact"><thead><tr><th>horn</th><th>method</th><th>W×H×D</th><th>DI slope</th><th>f_load</th><th>Home700 J</th></tr></thead><tbody>${
+    const body = host.querySelector("#ex-tray-body");
+    const ds = await Promise.allSettled(keys.map(k => api("/api/explorer/obs?" + withGen({key: k}))));
+    if (!body.isConnected) return;
+    const ok = ds.filter(d => d.status === "fulfilled").map(d => d.value);
+    const missing = keys.length - ok.length;
+    const notice = missing ? `<p role="status">${missing} selected horn${missing === 1 ? "" : "s"} could not be loaded from this index.</p>` : "";
+    if (!ok.length) { body.innerHTML = notice; return; }
+    body.innerHTML = notice + curveSvg(ok[0].curves, q, ok.slice(1).map(d => d.curves)) +
+      `<div class="tbl-wrap"><table class="compact"><thead><tr><th>Horn</th><th>Method</th><th>W×H×D (mm)</th><th>DI slope</th><th>Loading frequency (Hz)</th><th>Run J</th><th>Home700 V11 J</th></tr></thead><tbody>${
         ok.map((d, k) => { const o = d.observation, s = o.scalars || {}, can = (o.ledger || {}).canonical || {};
           return `<tr><td>${k ? ["dash", "dot", "dash-dot"][(k - 1) % 3] : "solid"} · ${esc(o.family)} ${esc(o.design_hash)} (${esc(o.tier)})</td><td>${esc(o.method)}</td>
             <td class="num">${o.dims_mm ? o.dims_mm.map(v => fmt(v, 0)).join("×") : "?"}</td><td class="num">${fmt(s.di_slope_db_per_dec, 2)}</td>
-            <td class="num">${fmt(s.f_load_hz, 0)}</td><td class="num">${can.status === "exact_complete" ? fmt(can.j_acoustic, 3) : "—"}</td></tr>`; }).join("")}</tbody></table></div>`;
+            <td class="num">${fmt(s.f_load_hz, 0)}</td><td class="num">${fmt(o.native_j, 3)}</td><td class="num">${can.status === "exact_complete" ? fmt(can.j_acoustic, 3) : "—"}</td></tr>`; }).join("")}</tbody></table></div>`;
   };
   const render = () => {
     right.innerHTML = resultsHtml(r, meta, q, selKey, tray);
@@ -932,11 +1051,24 @@ export async function viewExplorer(root, query = "") {
     right.querySelector("#ex-prev")?.addEventListener("click", () => page(-1));
     right.querySelector("#ex-next")?.addEventListener("click", () => page(1));
     right.querySelector("#ex-show")?.addEventListener("change", ev => { const p = new URLSearchParams(q); p.set("show", ev.target.value); p.delete("page"); go(p); });
-    right.querySelector("#ex-export")?.addEventListener("click", async () => {
-      const m = await api("/api/explorer/manifest?" + serverQuery(q));
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(m, null, 1)], {type: "application/json"}));
-      a.download = `horn-explorer-${m.query_hash}.json`; a.click(); URL.revokeObjectURL(a.href);
+    right.querySelector("#ex-export")?.addEventListener("click", async ev => {
+      const button = ev.currentTarget, status = right.querySelector("#ex-export-status");
+      button.disabled = true;
+      status.textContent = "Preparing export…";
+      try {
+        const m = await api("/api/explorer/manifest?" + serverQuery(q));
+        if (!button.isConnected) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(m, null, 1)], {type: "application/json"}));
+        a.download = `horn-explorer-${m.query_hash}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 0);
+        status.textContent = "Export prepared.";
+      } catch (e) {
+        status.textContent = "Could not export these results. " + e.message;
+      } finally {
+        button.disabled = false;
+      }
     });
     right.querySelector("#ex-proposals")?.addEventListener("click", async () => {
       const host = right.querySelector("#ex-props");
@@ -950,12 +1082,15 @@ export async function viewExplorer(root, query = "") {
       const host = right.querySelector("#ex-detail");
       host.querySelectorAll("[data-v3d]").forEach(el => { if (el._dispose3d) el._dispose3d(); });
       host.innerHTML = `<p class="muted">Loading detail…</p>`;
+      const loading = host.firstElementChild;
       try {
-        host.innerHTML = detailHtml(await api("/api/explorer/obs?" + withGen({key})), q);
+        const detail = await api("/api/explorer/obs?" + withGen({key}));
+        if (!loading.isConnected) return;
+        host.innerHTML = detailHtml(detail, q);
         host.scrollIntoView({block: "nearest"});
         load3d(host, "/api/explorer/mesh?" + withGen({key}));
       }
-      catch (e) { host.innerHTML = `<p class="muted">Detail unavailable: ${esc(e.message)}</p>`; }
+      catch (e) { if (loading.isConnected) host.innerHTML = `<p class="muted" role="status">Detail unavailable: ${esc(e.message)}</p>`; }
     };
     for (const tr of right.querySelectorAll("tr[data-key]")) {
       tr.addEventListener("click", ev => { if (!ev.target.matches("input[data-tray]")) open(tr.dataset.key); });
@@ -967,7 +1102,7 @@ export async function viewExplorer(root, query = "") {
     });
     for (const c of right.querySelectorAll("circle[data-key]")) c.addEventListener("click", () => open(c.dataset.key));
     renderTray();
-    wireCards(right, q);
+    wireCards(right, q, r.generation);
   };
   render();
 }
@@ -999,6 +1134,9 @@ function glanceHtml(o, c) {
   items.push(d ? `About <b>${fmt(d[0] / 10, 1)} × ${fmt(d[1] / 10, 1)} cm</b> at the mouth and <b>${fmt(d[2] / 10, 1)} cm</b> deep (the solved surface; a printed shell adds wall thickness).`
                : "Its outer size was not recorded.");
   items.push(`${METHOD_WORDS(o.method).replace(/^./, s => s.toUpperCase())}.`);
+  const shared = o.ledger?.canonical;
+  items.push(scoreSummary(o.native_j, shared?.status === "exact_complete" ? shared.j_acoustic : null)
+    + " <span class='muted'>Lower is better for the same goal and scoring version.</span>");
   const f = c?.freqs_hz || [];
   if (f.length) {
     items.push(`Evidence: a ${o.tier === "verify" ? "higher-fidelity verification" : "quick screening"} solve at ${f.length} frequencies from ${fmt(f[0], 0)} Hz to ${fmt(f[f.length - 1] / 1000, 1)} kHz${o.features?.distance_m ? `, listened to from ${o.features.distance_m} m` : ""}.`);
@@ -1240,10 +1378,11 @@ async function viewHorn(root, q) {
     if (missingExplorerGeneration(e, q.get("gen"))) {
       const current = new URLSearchParams(q); current.delete("gen");
       host.innerHTML = `<p class="di-banner" role="alert">This index generation is no longer available. <a href="#/explorer?${esc(current.toString())}">Open the current index</a></p>`;
-    } else host.innerHTML = `<div class="card"><p><b>This horn is not in the current index.</b> ${esc(e.message)}</p></div>`;
+    } else host.innerHTML = `<div class="card" role="alert"><p><b>${e.status === 404 ? "Horn unavailable in this index." : "Could not load this horn."}</b> ${esc(e.message)}</p></div>`;
     return;
   }
   if (!host.isConnected) return;
+  if (!q.get("gen") && d.generation && !isLiveGeneration(d.generation)) q.set("gen", d.generation);
   const o = d.observation, c = d.curves, L = d.links || {}, led = o.ledger || {}, sz = o.size || {};
   const kv = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
   const can = led.canonical || {};
@@ -1310,7 +1449,7 @@ async function viewHorn(root, q) {
       ${kv("Its own search score", `${fmt(o.native_j, 3)} <span class="muted">(each search had its own brief; not comparable between horns)</span>`)}
       ${kv("Identity", `${esc(o.physical_id || "—")} · metrics ${esc((o.metrics_sha256 || "").slice(0, 12))}`)}
     </dl></section>
-    ${nextHtml(o, L)}
+    ${nextHtml(o, L, isLiveGeneration(d.generation))}
     <section class="card"><h3 style="margin:.1em 0">Open in the full analysis</h3>
       ${L.run_id ? `<p><a class="btn" href="${esc(L.run)}" title="every horn of that search, its history and verification">The search it came from →</a>
         ${L.balloon ? `<a class="btn" href="${esc(L.balloon)}" title="the stored full-sphere radiation of this horn in 3D">3D balloon of this horn →</a>` : ""}
@@ -1321,6 +1460,7 @@ async function viewHorn(root, q) {
     </section>`;
   load3d(host, "/api/explorer/mesh?" + withGen({key}));
   wireNext(host, o, L, q);
+  mountPublishedSwitch(host.querySelector("#hp-next"), q);
   mountDI(host, q, d, auxSvg);
   const iso = host.querySelector("#hp-iso"), par = host.querySelector("#hp-params");
   const showFallback = () => {
@@ -1421,18 +1561,20 @@ function readOverrides(host, d) {
   return out;
 }
 
-function nextHtml(o, L) {
+function nextHtml(o, L, live) {
   const screened = o.tier !== "verify";
   return `<section class="card" id="hp-next"><h3 style="margin:.1em 0">What next?</h3>
     <p>${screened
       ? "This horn was only <b>screened</b> (a quick, coarser solve). Before investing in a new search, verifying it re-solves the same shape at higher fidelity."
       : "This horn has a <b>higher-fidelity verification</b> solve. A new search can refine the shape around it."}</p>
     <p>${screened && L.run_id ? `<button class="btn" id="hp-verify">Verify this horn…</button> ` : ""}
-       <a class="btn" href="#/hw/quick?${esc(new URLSearchParams({horn: o.key}))}" title="beam match, crossover and bass with a real woofer">Try with a woofer →</a>
-       <button class="btn" id="hp-refine" title="CMA search: small steps around this exact shape"><b>Refine it…</b></button>
+       <a class="btn" href="#/hw/quick?${esc(new URLSearchParams({horn: o.key}))}" title="beam match, crossover and bass with a real woofer">Try with a woofer →</a></p>
+    ${live ? `<p class="ex-help">Refining this shape or starting a new search uses the published archive.</p>
+       <p>${publishedSwitchHtml("Check this horn in the published archive")}</p>`
+      : `<p><button class="btn" id="hp-refine" title="CMA search: small steps around this exact shape"><b>Refine it…</b></button>
        <button class="btn" id="hp-explore" title="CMA-ME: deliberately varied shapes with different beam widths">Explore around it…</button>
        <button class="btn" id="hp-bayes" title="Bayesian optimisation: a model trained on every compatible solved horn proposes new shapes">Let the model propose…</button></p>
-    <p class="ex-help"><b>Refine</b> = fine-tune this shape. <b>Explore</b> = look for different beam widths nearby. <b>Model</b> = a Bayesian study learns from all similar solved horns (needs at least 100 of this family).</p>
+       <p class="ex-help"><b>Refine</b> fine-tunes this shape. <b>Explore</b> looks for different beam widths nearby. A <b>model study</b> uses compatible solved horns to propose shapes.</p>`}
     <div id="hp-action" aria-live="polite"></div>
     <p class="ex-help">Nothing runs until you press a Launch button. The GPU solves one job at a time; a busy GPU is refused, not queued silently.</p>
   </section>`;
@@ -1616,7 +1758,8 @@ function cardsHtml(r, q, tray) {
         <div class="ex-card-head"><b>${x.rank == null ? "" : "#" + (x.rank + 1) + " · "}${esc(x.family || "Horn")}</b>
           <span class="ex-pill">${x.tier === "verify" ? "verified" : "screened"}</span> <span class="ex-pill">${esc(SHORT_METHOD(x.method))}</span></div>
         <p class="ex-card-why">${whyHtml(x) || "<span class='muted'>no summary values recorded</span>"}</p>
-        <div class="ex-card-actions"><a class="btn" href="${esc(hornHref(q, x.key))}"><b>Open</b></a>
+        <p class="ex-card-score">${scoreSummary(x.native_j, x.canonical_j)}</p>
+        <div class="ex-card-actions"><a class="btn" href="${esc(hornHref(q, x.key))}"><b>View horn</b></a>
           <label class="ex-help" style="margin:0"><input type="checkbox" data-tray="${esc(x.key)}"${tray.has(x.key) ? " checked" : ""}> compare</label></div>
       </div></article>`).join("")}</div>`;
 }
@@ -2009,14 +2152,14 @@ export function paintHorn(canvas, m, cacheKey) {
   return true;
 }
 
-function wireCards(right, q) {
+function wireCards(right, q, revision) {
   const gen = q.get("gen");
   warmThumbs();
   const load = async cv => {
     if (cv.dataset.done) return;
     cv.dataset.done = "1";
     const key = cv.dataset.thumb;
-    const cacheKey = `${gen || ""}|${key}`;
+    const cacheKey = `${gen || revision || ""}|${key}`;
     try {
       let m = _meshCache.get(cacheKey);
       if (!m) {
@@ -2029,7 +2172,7 @@ function wireCards(right, q) {
       let ok = false;
       try { ok = paintHorn(cv, m, cacheKey); } catch { ok = false; }
       if (!ok) cv.replaceWith(Object.assign(document.createElement("div"), {className: "ex-thumb ex-nothumb", textContent: "no picture"}));
-    } catch { if (cv.isConnected) cv.replaceWith(Object.assign(document.createElement("div"), {className: "ex-thumb ex-nothumb", textContent: "no stored mesh"})); }
+    } catch (e) { if (cv.isConnected) cv.replaceWith(Object.assign(document.createElement("div"), {className: "ex-thumb ex-nothumb", textContent: meshFailureLabel(e), title: e.message || "Mesh request failed"})); }
   };
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { io.unobserve(e.target); load(e.target); }

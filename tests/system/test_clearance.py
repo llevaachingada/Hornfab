@@ -165,56 +165,60 @@ def test_stage_reference_project_has_no_clearance_record(
 
 
 # --------------------------------------------------------------------------- real-case replay
+#
+# WP7a D-06 (2026-12-10) vendors the two recorded assembly cases plus the dedea434 horn
+# mesh under tests/system/fixtures/placement/.  These tests no longer depend on the
+# gitignored system_runs/ store: a missing fixture is a hard failure, not a skip.
 
-_RUNS = Path(__file__).resolve().parents[2] / "system_runs" / "system"
-_REAL_CASES = {
+_FIXTURES = Path(__file__).resolve().parents[0] / "fixtures" / "placement"
+_FIXTURE_HORN = _FIXTURES / "dedea434" / "mesh.msh"
+_FIXTURE_CASES = {
     # staged, never solved: horn rear 3 mm inside the enclosure front plane
-    "bl_ref_case/20261118T231100Z-assembly-62864-f62bf799": "BODY_CLEARANCE_VIOLATION",
+    "bl_ref_case": "BODY_CLEARANCE_VIOLATION",
     # the 20 mm assembly the smoke/G4 solves used (17 mm standoff)
-    "bl_horn_assembly/20261118T224519Z-assembly-11000-4a85a0f8": "PASS",
+    "bl_horn_assembly": "PASS",
 }
 
 
-@pytest.mark.parametrize("case, expected", sorted(_REAL_CASES.items()))
+@pytest.mark.parametrize("case, expected", sorted(_FIXTURE_CASES.items()))
 def test_real_staged_cases_replay(case: str, expected: str) -> None:
-    case_dir = _RUNS / case
+    case_dir = _FIXTURES / case
     spec_path = case_dir / "adapter_spec.json"
-    exteriors = sorted(case_dir.glob("bl_output/*/exterior.msh"))
-    if not spec_path.is_file() or not exteriors:
-        pytest.skip(f"gitignored run dir not on disk: {case}")
-    horn = json.loads(spec_path.read_text(encoding="utf-8"))["horn"]
-    if not Path(horn["mesh_path"]).is_file():
-        pytest.skip(f"horn mesh not on disk: {horn['mesh_path']}")
-    rep = CL.body_clearance(horn["mesh_path"], exteriors, translation_mm=horn["translation_mm"],
+    exteriors = sorted(case_dir.glob("exterior.msh"))
+    assert spec_path.is_file(), f"vendored adapter spec missing: {spec_path}"
+    assert exteriors, f"vendored exterior mesh missing under {case_dir}"
+    assert _FIXTURE_HORN.is_file(), f"vendored dedea434 mesh missing: {_FIXTURE_HORN}"
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    horn = spec["horn"]
+    rep = CL.body_clearance(_FIXTURE_HORN, exteriors, translation_mm=horn["translation_mm"],
                             scale_factor=horn.get("scale_factor", 1.0))
     assert rep.status == expected
 
 
 # --------------------------------------------------------------------------- exact stage gate
 
-_REAL_CASES_EXACT = {
+_FIXTURE_CASES_EXACT = {
     # dy = 0 puts the mouth ring in the middle of the cabinet: 27 horn vertices are inside
     # the solid, so the exact gate proves a collision the legacy AABB guard called ambiguous.
-    "bl_ref_case/20261118T231100Z-assembly-62864-f62bf799": "VIOLATION",
+    "bl_ref_case": "VIOLATION",
     # the 20 mm forward assembly the smoke/G4 solves used: 17 mm standoff.
-    "bl_horn_assembly/20261118T224519Z-assembly-11000-4a85a0f8": "PASS",
+    "bl_horn_assembly": "PASS",
 }
 
 
-@pytest.mark.parametrize("case, expected", sorted(_REAL_CASES_EXACT.items()))
+@pytest.mark.parametrize("case, expected", sorted(_FIXTURE_CASES_EXACT.items()))
 def test_real_staged_cases_exact_horn_box_gate(case: str, expected: str) -> None:
     from hornlab_search.system.boundarylab import collision as K
 
-    case_dir = _RUNS / case
+    case_dir = _FIXTURES / case
     spec_path = case_dir / "adapter_spec.json"
-    exteriors = sorted(case_dir.glob("bl_output/*/exterior.msh"))
-    if not spec_path.is_file() or not exteriors:
-        pytest.skip(f"gitignored run dir not on disk: {case}")
+    exteriors = sorted(case_dir.glob("exterior.msh"))
+    assert spec_path.is_file(), f"vendored adapter spec missing: {spec_path}"
+    assert exteriors, f"vendored exterior mesh missing under {case_dir}"
+    assert _FIXTURE_HORN.is_file(), f"vendored dedea434 mesh missing: {_FIXTURE_HORN}"
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     horn, source = spec["horn"], spec["source"]
-    if not Path(horn["mesh_path"]).is_file():
-        pytest.skip(f"horn mesh not on disk: {horn['mesh_path']}")
-    placed = K.transform_surface(K.read_surface(horn["mesh_path"]),
+    placed = K.transform_surface(K.read_surface(_FIXTURE_HORN),
                                  translation_mm=horn["translation_mm"],
                                  scale_factor=horn.get("scale_factor", 1.0))
     box = K.box_from_cabinet_mm(width_mm=source["width_m"] * 1e3,

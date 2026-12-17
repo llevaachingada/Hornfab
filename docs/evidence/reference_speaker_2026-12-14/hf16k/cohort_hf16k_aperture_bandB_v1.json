@@ -1,0 +1,10 @@
+{
+ "schema": "hf18k_cohort_v1",
+ "designs": [
+  {
+   "label": "2e92fec2ee09_r12p7",
+   "design_hash": "2e92fec2ee09",
+   "source_run": "20261214T175112Z-screen-310ddd"
+  }
+ ]
+}

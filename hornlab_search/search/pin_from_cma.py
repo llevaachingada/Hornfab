@@ -297,6 +297,29 @@ def _param_get(family: str, params: dict, key: str):
     return _families.param_get(family, params, key)
 
 
+def grid_knob_value(params: dict, key: str):
+    """The evaluated point-grid knob value, or ``KeyError`` when this is not a grid design.
+
+    A grid design carries ``params == {"grid": {...}}`` and its search keys are the *evaluated*
+    knob values under ``params["grid"]["knobs"]``; the family path finder cannot read them, which
+    is why wall analysis used to drop every grid knob silently (WO-R2).
+    """
+    grid = params.get("grid") if isinstance(params, dict) else None
+    knobs = grid.get("knobs") if isinstance(grid, dict) else None
+    if not isinstance(knobs, dict) or key not in knobs:
+        raise KeyError(key)
+    return knobs[key]
+
+
+def resolve_knob_value(family: str, params: dict, key: str):
+    """Actual evaluated value: point-grid knobs first, then the family's own path."""
+    try:
+        return grid_knob_value(params, key)
+    except KeyError:
+        return _param_get(family, params, key)
+
+
+
 def wall_analysis(rows: list[dict], bounds: dict, *, family: str = "OSSE",
                   wall_frac: float = DEFAULT_WALL_FRAC) -> dict:
     """Per searched knob: the top-decile span and lo/hi wall fractions (top decile AND all
@@ -317,16 +340,23 @@ def wall_analysis(rows: list[dict], bounds: dict, *, family: str = "OSSE",
         tol = float(wall_frac) * span
 
         def _vals(rs):
+            """(values, None) when every row resolves, else (None, typed reason)."""
             vs = []
             for r in rs:
                 try:
-                    vs.append(float(_param_get(family, r["params"], key)))
-                except Exception:  # noqa: BLE001 - missing/unwrappable key: not countable
-                    return None
-            return vs
+                    vs.append(float(resolve_knob_value(family, r["params"], key)))
+                except KeyError:
+                    return None, f"KeyError: '{key}' is not present in this row's params"
+                except (TypeError, ValueError) as exc:
+                    return None, f"{type(exc).__name__}: {exc}"
+            return vs, None
 
-        vs_top, vs_all = _vals(top), _vals(valid)
+        vs_top, why_top = _vals(top)
+        vs_all, why_all = _vals(valid)
         if vs_top is None or vs_all is None:
+            # WO-R2: an unresolvable knob is REPORTED, never silently omitted from the analysis.
+            knobs[str(key)] = {"lo": lo, "hi": hi, "status": "unsupported",
+                               "reason": why_top or why_all}
             continue
 
         def _frac(vs, wall):
@@ -362,6 +392,8 @@ def narrow_bounds(analysis: dict, bounds: dict, *, wall_mass: float = DEFAULT_WA
         info = ka.get(key)
         if not info:
             continue
+        if info.get("status") == "unsupported":
+            continue          # WO-R2: a reported data gap is not a proposed bound change
         b = new_bounds[key]
         lo, hi = float(info["lo"]), float(info["hi"])
         span = hi - lo

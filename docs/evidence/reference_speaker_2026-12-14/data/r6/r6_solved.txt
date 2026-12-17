@@ -1,0 +1,48 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+dd78 flush throat y,z mm [ 407.1 -258.4]
+
+1in 2e92 flush throat y,z mm [ 432.2 -211.2]
+
+1in X04 flush throat y,z mm [ 415.9 -211.2]
+
+1in X05 flush throat y,z mm [ 409.4 -211.2]
+V +-20 p_woofer R6/control level rms dB 0.61
+V +-20 p_horn R6/control level rms dB 0.23
+H +-20 p_woofer R6/control level rms dB 0.38
+H +-20 p_horn R6/control level rms dB 0.22
+
+robust worst corner:
+fc              800   850   900   1000
+case                                  
+control solved  5.12   5.7   NaN   NaN
+R6 solved        NaN   NaN   NaN   NaN
+dd78 est on R6  5.67   NaN   NaN   NaN
+1in 2e92        5.94   NaN   NaN   NaN
+1in X04         5.65   NaN   NaN   NaN
+1in X05         5.45   NaN   NaN   NaN
+
+best nominal:
+fc              800   850   900   1000
+case                                  
+control solved  3.70  4.25  4.65   NaN
+R6 solved       4.39  4.78  5.13  5.93
+dd78 est on R6  4.26  4.62  5.22  5.97
+1in 2e92        4.57  5.10  5.90   NaN
+1in X04         4.29  4.79  5.45   NaN
+1in X05         4.14  4.60  5.28  5.88

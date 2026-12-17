@@ -1,0 +1,46 @@
+{
+ "schema": "rev6-bo-follow-roundtrip-v1",
+ "note": "Chosen real stored designs for --roundtrip-check (design -> unit search vector -> design). Hashes are read from each run's designs/<hash>/design.json; the tool re-proves the round trip.",
+ "types": {
+  "fav008_roll_v2": {
+   "run": "runs/20261203T023110Z-screen-a1df06",
+   "designs": [
+    "c428ea5e7e6a",
+    "b86ecb6797d7",
+    "8a96509f854b"
+   ]
+  },
+  "osse_rollback": {
+   "run": "runs/20261028T150022Z-screen-c19113",
+   "designs": [
+    "a90c8db23856",
+    "133bf7a1b223",
+    "a2f8cc7ad8c7"
+   ]
+  },
+  "biradial": {
+   "run": "runs/20261211T142129Z-screen-fcaaa2",
+   "designs": [
+    "56aeac1d883a",
+    "64ddd943726b",
+    "8b3775a66f3d"
+   ]
+  },
+  "sculpted_rosse_dir_v2p": {
+   "run": "runs/20261201T003943Z-screen-1e93ab",
+   "designs": [
+    "22fec8f5ebfd",
+    "fec7873859a1",
+    "f053766f4b6b"
+   ]
+  },
+  "native_v2_OSSE": {
+   "run": "runs/20261030T170642Z-screen-fbab4f",
+   "designs": [
+    "84cb6f3dd48e",
+    "2fdd7fca2cd2",
+    "09aba3a25173"
+   ]
+  }
+ }
+}

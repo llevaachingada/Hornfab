@@ -1,0 +1,39 @@
+night: r1_pose_post_queue_2026-12-14
+lane: gpu
+# R1 matched placement solve of the stored 7432/12-inch control after Queue 2. Request:
+# docs/coordination/installed_system/REQUESTS/ACOUSTICS_2026-12-14T2045_R1-R3_placement_stageA.md
+# and the author's 2026-12-14T2340 cone-zone adjudication A. Pose (0,-103,+80) mm, full model,
+# horn EPW 8, cabinet EPW 6, grid "full" (g51_a7aba877), frozen frame origin.
+#
+# The exact posed build is identity e9bb9e6e...246ca, mesh 7c23abd6...e4d6, and passes the
+# adjudicated gates: horn/cabinet 13.1375 mm, HF1440 body 33.1843 mm, moving cone+surround
+# 42.508 mm and frame 42.137 mm vs the 30 mm envelope; the 167.6 mm static margin (28.167 mm)
+# is a diagnostic only. This night runs from frozen runtime hornlab-runtime-rev6h.
+jobs:
+- id: r1_wait_gpu
+  kind: command
+  argv: [.venv/Scripts/python.exe, docs/evidence/campaign_rev6_2026-12-12/queue/gate.py, wait-lock,
+         --timeout-s, '21600', --poll-s, '30']
+  timeout_s: 22200
+  env: &cpu_env
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6h
+- id: r1_pose_full
+  kind: command
+  argv: [.venv/Scripts/python.exe, -B, tools/analysis/r1_pose_solve.py,
+         --out, system_runs/campaign_home_2026-12-11_epw8/cases/7432736f593c__12in__pose_dz80_dym103,
+         --authorized-by, owner:2026-12-14-r1-placement-request]
+  timeout_s: 1800
+  env:
+    OMP_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    NUMEXPR_NUM_THREADS: '1'
+    VECLIB_MAXIMUM_THREADS: '1'
+    HORNLAB_GPU_LOCK: refuse
+    PYTHONPATH: C:/Users/hunte/Hrns/hornlab-runtime-rev6h

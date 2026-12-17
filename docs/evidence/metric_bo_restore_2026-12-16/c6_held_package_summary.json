@@ -1,0 +1,38 @@
+{
+ "code_hash": "2e0b20d02eef8da77f4cbc4de2b9444d456a3924f07b54dfbda3b9fa3f174f86",
+ "dry_run": {
+  "approval_label": "HELD_FOR_SENIOR_REVIEW (not APPROVED_FOR_CANARY)",
+  "backend_calls": 0,
+  "held": true,
+  "n_candidates": 40,
+  "package_id": "007847ea5b379b2b43e72362273fc57ad5d9f6e3b52d77ed78f908552040a609",
+  "policy_label": "metric-size5-v1",
+  "reason": "held_release_requires_owner_authorization",
+  "refit_policy": {
+   "every_accepted_unique_screen_observations": 4
+  },
+  "status": "dry_run_ok",
+  "table_checksum": "49a6f29081ce4eec86c2ab4db37bdb595946cd0bac5bc34b7ab6bd6f1a166d86",
+  "would_execute": false
+ },
+ "execute_held": {
+  "backend_calls": 0,
+  "integrity_ok": true,
+  "integrity_reason": "ok",
+  "package_id": "007847ea5b379b2b43e72362273fc57ad5d9f6e3b52d77ed78f908552040a609",
+  "reason": "held_release_requires_owner_authorization",
+  "solver_called": false,
+  "status": "refused"
+ },
+ "full_package": {
+  "path": "runs/metric_bo_restore_2026-12-16/c6_held_package.json",
+  "sha256": "ecf866b2454f18f59cfc1984c4e2c597871655f38caf91fdda8ae3d462a3c2a2"
+ },
+ "n_candidates": 40,
+ "n_cost_records": 163,
+ "package_id": "007847ea5b379b2b43e72362273fc57ad5d9f6e3b52d77ed78f908552040a609",
+ "policy_label": "metric-size5-v1",
+ "schema": "metric-size5-held-package-summary-v1",
+ "status": "HELD_FOR_SENIOR_REVIEW",
+ "table_checksum": "49a6f29081ce4eec86c2ab4db37bdb595946cd0bac5bc34b7ab6bd6f1a166d86"
+}

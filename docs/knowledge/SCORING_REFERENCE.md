@@ -1,6 +1,19 @@
 # Scoring reference (objective v1–v11)
 
+## Throat-loading scoring transition (owner direction 2026-12-16)
+
+Status: **planned research, not implemented/promoted**. [Senior handoff](../handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md) is mandatory for new scoring/optimization work; [AGENTS owner amendment](../../AGENTS.md) governs precedence. Do not introduce hard resistance, reactance or loading-onset gates. Test a single broadband normalized complex-mismatch cost against existing scoring, with source/port validity and physical-frequency scaling, before migration. C4 Home composite and C5 loading labels are research-only, not the replacement. Until validated and explicitly promoted use the sanctioned current scorer; after promotion, use the published loading-aware policy for applicable new campaigns unless explicitly instructed otherwise. Retain legacy scores for pinned historical replay, resumes and explicit controls; never mix identities or silently fall back. The implementing integrator must replace this status with the validated policy ID, applicability, weight/band, config example, migration and tests before declaring adoption complete.
+
+
 > **OWNER RULE:** one constant angle, not anything inside a corridor. New corridor searches need `objective.constancy`. See `AGENTS.md`.
+
+> **Home screening preference (2026-12-14).** Use approximately 5° RMS per plane as a guide for review.
+> Report both H/V means, both RMS values and their frequency bands. Keep the ±5° mean-angle allowance
+> distinct from RMS wobble. Neither 3° nor 3% is required, and 5° is no cutoff or audibility threshold.
+> For example, a smooth 4.2° result remains eligible. Inspect the polar curves and installed performance.
+> The 3° divisor in [Home fitness](../../hornlab_search/search/home_fitness.py) scales a continuous cost.
+> [Rev 6 replay](../../tools/analysis/rev6_w1_replay.py) labels belong to that campaign. Preserve both
+> when replaying earlier work. Apply the [owner amendment](../../AGENTS.md) to new shortlists.
 
 Queryable reference for the scalar objective. **Source of truth for versions is
 `hornlab_search/objective/versions.py`**, not `AGENTS.md` (its one-line version list predates

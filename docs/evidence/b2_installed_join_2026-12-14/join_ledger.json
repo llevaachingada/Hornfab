@@ -1,0 +1,246 @@
+{
+ "schema": "hornlab.system.b2_join_ledger.v1",
+ "rows": [
+  {
+   "source": "assembly_1_lecleach_12pr300_area_equiv_p2b_dz013.json",
+   "plan_id": "6a903e62e48f0a1e",
+   "spec_id": "ecbf55495a21ab54",
+   "candidate_id": "6be1211367f6679f",
+   "blockers": [
+    "NO_CASE_FOR_PLAN",
+    "BL_PROJECT_NOT_VALIDATED",
+    "NO_DISPATCH_GRANT",
+    "DRY_EVIDENCE_ONLY"
+   ],
+   "dispatch_allowed": false,
+   "evidence_sha256": "68d50d40457e60534dac6f7ee0fd1fda77a4c975669b87f32f4cb446eaf115d4",
+   "files": [
+    {
+     "path": "system_runs\\system\\ref_case\\horn_full\\lecleach_rollback_1in_v6_9e02db06ecc3\\mesh.msh",
+     "sha256": "9b4057c27ba72779dc07bbf4a50f910ea9223fb982f0071cb0fb3139cf49815d"
+    },
+    {
+     "path": "system_runs\\system\\ref_case\\horn_full\\lecleach_rollback_1in_v6_9e02db06ecc3\\mesh.msh",
+     "sha256": "9b4057c27ba72779dc07bbf4a50f910ea9223fb982f0071cb0fb3139cf49815d"
+    },
+    {
+     "path": "examples\\systems\\driver_ts\\faitalpro_12pr300.yaml",
+     "sha256": "22e470b505c98a8854cb90bbb602696f19f50bc7c77d00845b710384aa7cabb3"
+    },
+    {
+     "path": "examples\\systems\\driver_geometry\\faitalpro_12pr300.yaml",
+     "sha256": "f9f5ba558c3b1367e13aebc970486f9760c796bcd9ac6a87dd69fe83cdd647c5"
+    }
+   ],
+   "status": "DRY_EVIDENCE_ONLY",
+   "capability": {
+    "token": "BL_CAPABILITY_OK",
+    "found": true,
+    "reasons": [],
+    "roots": [
+     {
+      "path": "C:\\Users\\hunte\\Github\\boundary-lab",
+      "kind": "checkout",
+      "version": "0.5.0",
+      "git_head": "15f9a89245a9adfec8c2f0006c164953ce381e58",
+      "python_executable": "C:\\Users\\hunte\\Github\\boundary-lab\\.venv\\Scripts\\python.exe",
+      "cli_entry": "C:\\Users\\hunte\\Github\\boundary-lab\\.venv\\Scripts\\blab.exe",
+      "provider_dir": "C:\\Users\\hunte\\Github\\boundary-lab\\geometry_providers\\vented_enclosure",
+      "verified": true,
+      "status": "BL_CAPABILITY_OK",
+      "missing": [],
+      "hashes": {
+       "pyproject.toml": "f94cca251409f1414ef0efb741008295b22bc85db0ee8c2f74a9b8bc03c85b90",
+       "src/blab/headless.py": "8eed65739086d7d865c5296e2ce4040e322ab84be257e58bb8d5adcf1c923fee",
+       "src/blab/project_cli.py": "90edcdee6c80c907a9da085811237d3e58dc98e66bca92351f3730e9e63276ae",
+       "src/blab/generators/__init__.py": "6977f6cdf5113c50ccb5aecea8d2a284dc7e9a55b3d5c8edc3df92975ca73942",
+       "src/blab/generators/base.py": "76912c07aa30df654952949097fdaf057d9ab8830f8b6725e0a309c317fca275",
+       "geometry_providers/vented_enclosure/provider.json": "c23473653c1aa88ee4cc3bd004ba4286123c5243d695b6c6698ad6b54df4476d",
+       "geometry_providers/vented_enclosure/enclosure/parameters.py": "51f8e82071ce9984ff651d1266a208d2ba51ff0e9df2fcb2edd22ff3cc0d78c5",
+       "geometry_providers/vented_enclosure/enclosure/worker.py": "2f4c950a186c80a33d47d99927dc4d650fe1bb92efb5c8943a581da79e451df9",
+       "geometry_providers/vented_enclosure/enclosure/backend.py": "987683655a8fb804730c08f64ff6563b76422d0fdcef25d66f0dc07582a8d3ac"
+      }
+     }
+    ]
+   },
+   "case": {
+    "path": "system_runs/system/hf_assemblies_2026-11-30/assembly_1_lecleach_12pr300_area_equiv_p2b_dz013",
+    "exists": false,
+    "solved": false
+   }
+  },
+  {
+   "source": "assembly_2_lecleach_10pr320_p3_dz040.json",
+   "plan_id": "329b8fe30054d6bf",
+   "spec_id": "949b2895ab07399a",
+   "candidate_id": "906cd1e75b26772e",
+   "blockers": [
+    "NO_CASE_FOR_PLAN",
+    "BL_PROJECT_NOT_VALIDATED",
+    "NO_DISPATCH_GRANT",
+    "DRY_EVIDENCE_ONLY"
+   ],
+   "dispatch_allowed": false,
+   "evidence_sha256": "c56c9ee87a8296a96d81241c8f9c4f101eae12d89d792c45a2cdf07cba3d14ef",
+   "files": [
+    {
+     "path": "system_runs\\system\\ref_case\\horn_full\\lecleach_rollback_1in_v6_9e02db06ecc3\\mesh.msh",
+     "sha256": "9b4057c27ba72779dc07bbf4a50f910ea9223fb982f0071cb0fb3139cf49815d"
+    },
+    {
+     "path": "system_runs\\system\\ref_case\\horn_full\\lecleach_rollback_1in_v6_9e02db06ecc3\\mesh.msh",
+     "sha256": "9b4057c27ba72779dc07bbf4a50f910ea9223fb982f0071cb0fb3139cf49815d"
+    },
+    {
+     "path": "examples\\systems\\driver_ts\\faitalpro_10pr320.yaml",
+     "sha256": "758740dc454cbda8256b7627b273e754f324985c2fad4ea122ddb03191a14a97"
+    },
+    {
+     "path": "examples\\systems\\driver_geometry\\faitalpro_10pr320.yaml",
+     "sha256": "41a4ad8c7cd41a58e37e241beeef45160f63c1f01f7b40de2692d3b3655b2fc1"
+    }
+   ],
+   "status": "DRY_EVIDENCE_ONLY",
+   "capability": {
+    "token": "BL_CAPABILITY_OK",
+    "found": true,
+    "reasons": [],
+    "roots": [
+     {
+      "path": "C:\\Users\\hunte\\Github\\boundary-lab",
+      "kind": "checkout",
+      "version": "0.5.0",
+      "git_head": "15f9a89245a9adfec8c2f0006c164953ce381e58",
+      "python_executable": "C:\\Users\\hunte\\Github\\boundary-lab\\.venv\\Scripts\\python.exe",
+      "cli_entry": "C:\\Users\\hunte\\Github\\boundary-lab\\.venv\\Scripts\\blab.exe",
+      "provider_dir": "C:\\Users\\hunte\\Github\\boundary-lab\\geometry_providers\\vented_enclosure",
+      "verified": true,
+      "status": "BL_CAPABILITY_OK",
+      "missing": [],
+      "hashes": {
+       "pyproject.toml": "f94cca251409f1414ef0efb741008295b22bc85db0ee8c2f74a9b8bc03c85b90",
+       "src/blab/headless.py": "8eed65739086d7d865c5296e2ce4040e322ab84be257e58bb8d5adcf1c923fee",
+       "src/blab/project_cli.py": "90edcdee6c80c907a9da085811237d3e58dc98e66bca92351f3730e9e63276ae",
+       "src/blab/generators/__init__.py": "6977f6cdf5113c50ccb5aecea8d2a284dc7e9a55b3d5c8edc3df92975ca73942",
+       "src/blab/generators/base.py": "76912c07aa30df654952949097fdaf057d9ab8830f8b6725e0a309c317fca275",
+       "geometry_providers/vented_enclosure/provider.json": "c23473653c1aa88ee4cc3bd004ba4286123c5243d695b6c6698ad6b54df4476d",
+       "geometry_providers/vented_enclosure/enclosure/parameters.py": "51f8e82071ce9984ff651d1266a208d2ba51ff0e9df2fcb2edd22ff3cc0d78c5",
+       "geometry_providers/vented_enclosure/enclosure/worker.py": "2f4c950a186c80a33d47d99927dc4d650fe1bb92efb5c8943a581da79e451df9",
+       "geometry_providers/vented_enclosure/enclosure/backend.py": "987683655a8fb804730c08f64ff6563b76422d0fdcef25d66f0dc07582a8d3ac"
+      }
+     }
+    ]
+   },
+   "case": {
+    "path": "system_runs/system/hf_assemblies_2026-11-30/assembly_2_lecleach_10pr320_p3_dz040",
+    "exists": false,
+    "solved": false
+   }
+  },
+  {
+   "source": "assembly_3_native_lecleach_1200_1in_v4_fd63b53adeaf_p2b_dz013.json",
+   "plan_id": "2f436acb47af649a",
+   "spec_id": "32ceb66647cf1ff8",
+   "candidate_id": "104c2948d3f0b2b5",
+   "blockers": [
+    "NO_CASE_FOR_PLAN",
+    "BL_PROJECT_NOT_VALIDATED",
+    "NO_DISPATCH_GRANT",
+    "DRY_EVIDENCE_ONLY"
+   ],
+   "dispatch_allowed": false,
+   "evidence_sha256": "5ec2f0e8728ae19f57fd816a58354252edaeec4c9b7f32817bc9260d88a1e68e",
+   "files": [
+    {
+     "path": "runs\\20261027T064411Z-screen-019599\\designs\\fd63b53adeaf\\mesh.msh",
+     "sha256": "2eb2feb2ca3d6af7c56f2e95ebdf6a92992e2cf17b104025785ab71e22aca384"
+    },
+    {
+     "path": "runs\\20261027T064411Z-screen-019599\\designs\\fd63b53adeaf\\mesh.msh",
+     "sha256": "2eb2feb2ca3d6af7c56f2e95ebdf6a92992e2cf17b104025785ab71e22aca384"
+    },
+    {
+     "path": "examples\\systems\\driver_ts\\faitalpro_12pr300.yaml",
+     "sha256": "22e470b505c98a8854cb90bbb602696f19f50bc7c77d00845b710384aa7cabb3"
+    },
+    {
+     "path": "examples\\systems\\driver_geometry\\faitalpro_12pr300.yaml",
+     "sha256": "f9f5ba558c3b1367e13aebc970486f9760c796bcd9ac6a87dd69fe83cdd647c5"
+    }
+   ],
+   "status": "DRY_EVIDENCE_ONLY",
+   "capability": {
+    "token": "BL_CAPABILITY_OK",
+    "found": true,
+    "reasons": [],
+    "roots": [
+     {
+      "path": "C:\\Users\\hunte\\Github\\boundary-lab",
+      "kind": "checkout",
+      "version": "0.5.0",
+      "git_head": "15f9a89245a9adfec8c2f0006c164953ce381e58",
+      "python_executable": "C:\\Users\\hunte\\Github\\boundary-lab\\.venv\\Scripts\\python.exe",
+      "cli_entry": "C:\\Users\\hunte\\Github\\boundary-lab\\.venv\\Scripts\\blab.exe",
+      "provider_dir": "C:\\Users\\hunte\\Github\\boundary-lab\\geometry_providers\\vented_enclosure",
+      "verified": true,
+      "status": "BL_CAPABILITY_OK",
+      "missing": [],
+      "hashes": {
+       "pyproject.toml": "f94cca251409f1414ef0efb741008295b22bc85db0ee8c2f74a9b8bc03c85b90",
+       "src/blab/headless.py": "8eed65739086d7d865c5296e2ce4040e322ab84be257e58bb8d5adcf1c923fee",
+       "src/blab/project_cli.py": "90edcdee6c80c907a9da085811237d3e58dc98e66bca92351f3730e9e63276ae",
+       "src/blab/generators/__init__.py": "6977f6cdf5113c50ccb5aecea8d2a284dc7e9a55b3d5c8edc3df92975ca73942",
+       "src/blab/generators/base.py": "76912c07aa30df654952949097fdaf057d9ab8830f8b6725e0a309c317fca275",
+       "geometry_providers/vented_enclosure/provider.json": "c23473653c1aa88ee4cc3bd004ba4286123c5243d695b6c6698ad6b54df4476d",
+       "geometry_providers/vented_enclosure/enclosure/parameters.py": "51f8e82071ce9984ff651d1266a208d2ba51ff0e9df2fcb2edd22ff3cc0d78c5",
+       "geometry_providers/vented_enclosure/enclosure/worker.py": "2f4c950a186c80a33d47d99927dc4d650fe1bb92efb5c8943a581da79e451df9",
+       "geometry_providers/vented_enclosure/enclosure/backend.py": "987683655a8fb804730c08f64ff6563b76422d0fdcef25d66f0dc07582a8d3ac"
+      }
+     }
+    ]
+   },
+   "case": {
+    "path": "system_runs/system/hf_assemblies_2026-11-30/assembly_3_native_lecleach_1200_1in_v4_fd63b53adeaf_p2b_dz013",
+    "exists": false,
+    "solved": false
+   }
+  }
+ ],
+ "controls": [
+  {
+   "control": "malformed: json is not a stage plan",
+   "ok": true,
+   "result": "DataQualityError: stage plan: kind must be 'system.stage_plan_v1', got None"
+  },
+  {
+   "control": "missing field: drop pose",
+   "ok": true,
+   "result": "DataQualityError: stage plan: missing required key(s) ['pose']"
+  },
+  {
+   "control": "wrong plan_id",
+   "ok": true,
+   "result": "DataQualityError: stage plan: declared plan_id '0000000000000000' does not match the payload ('6a903e62e48f0a1e'); the file was edited or mismatched"
+  },
+  {
+   "control": "stale spec: declared spec_id does not match the body",
+   "ok": true,
+   "result": "ValueError: stale stage spec"
+  },
+  {
+   "control": "changed/frozen request",
+   "ok": true,
+   "result": "ValueError: stage evidence differs from frozen request"
+  },
+  {
+   "control": "missing mesh evidence",
+   "ok": true,
+   "result": "ValueError: mesh mismatch or distinct full-domain join unsupported"
+  },
+  {
+   "control": "replay miss: no case dir",
+   "ok": true,
+   "result": "blocked: NO_CASE_FOR_PLAN"
+  }
+ ]
+}

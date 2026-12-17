@@ -1,0 +1,89 @@
+name: biradial_fit
+family: FREEFORM
+description: Compact patent biradial (c>=0 coupled bounds) sub-400 lineage; upgraded
+  scorer.
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+generator:
+  name: typology
+  profile_h:
+    type: biradial
+  profile_v:
+    type: biradial
+  n_anchors: 16
+  max_wall_deg: 80.0
+  mouth: superellipse
+  seed_policy: explicit
+seed_params:
+  L_mm: 175.0
+  h_a_deg: 35.0
+  v_a_deg: 22.0
+  h_rm_mm: 182.0
+  v_rm_mm: 155.0
+  h_n: 5.0
+  v_n: 5.0
+  h_throat_blend_mm: 25.0
+  v_throat_blend_mm: 25.0
+  mouth_exponent: 3.0
+bounds:
+  L_mm:
+    lo: 140.0
+    hi: 200.0
+  h_a_deg:
+    lo: 30.0
+    hi: 38.0
+  v_a_deg:
+    lo: 18.0
+    hi: 28.0
+  h_rm_mm:
+    lo: 175.0
+    hi: 190.0
+  v_rm_mm:
+    lo: 130.0
+    hi: 180.0
+  h_n:
+    lo: 3.0
+    hi: 7.0
+  v_n:
+    lo: 3.0
+    hi: 7.0
+  h_throat_blend_mm:
+    lo: 25.0
+    hi: 25.0
+    search: false
+  v_throat_blend_mm:
+    lo: 25.0
+    hi: 25.0
+    search: false
+  mouth_exponent:
+    lo: 2.2
+    hi: 5.0
+mesh:
+  epw: 6.0
+  quadrants: '1'
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_cap_final: 24000
+  dof_per_triangle: 0.51
+  rear_res_factor: 1.5
+solve:
+  backend: beat_cuda
+  distance_m: 10.0
+  angle_count: 73
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+  cuda_fused: true
+search:
+  algorithm: cma
+  sigma0: 0.15
+  seed: 912251
+  budget: 100
+  popsize: null
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  budget_counts: valid
+  max_attempts: 300
+  error_policy: retry_same_then_stop
+  fitness: home_w1_v1

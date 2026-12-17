@@ -1,0 +1,150 @@
+# v2p sub-400 CMA config (geometry specialist 2026-12-10).
+# Source: scratch/compact_ath_rx_2026-12-10/configs/b395_cma.yaml
+# Change: brief_file reference to W400 brief in this output folder (instead of inline brief).
+# All seed/bounds/generator fields are identical to b395_cma.
+# This is a narrow refinement of the FAV-010 incumbent box (W370-399/H300-365), not the
+# handoff's broader W350-399/H280-375 exploration; the low half of that range is not used,
+# and no new bounds work is done in this pass.
+# 9 active knobs: g_width_mm [370,399], g_height_mm [300,365],
+#   g_angle_h_deg [34,45], g_angle_v_deg [20,31], g_angle_d_deg [19,31],
+#   g_apex_shift [.70,.85], g_apex_shift_v [.70,.89],
+#   g_apex_radius [.30,.46], g_apex_radius_v [.26,.39].
+# k/q/tmax/exponent frozen at FAV-010 incumbent values.
+name: v2p_compact_w400_cma
+family: FREEFORM
+description: sculpted_rosse_dir_v2p compact sub-400 mm CMA; W370-399, H300-365, angles H34-45/V20-31/D19-31, apex knobs; k/q/tmax/exponent frozen.
+brief_file: ../briefs/home_two_way_80x50_xo900_w400_v1.yaml
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_dir_v2p
+    parent_id: FAV-010
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_angle_d_deg: 23.8493177296
+  g_angle_h_deg: 37.6326825083
+  g_angle_v_deg: 25.2997923357
+  g_apex_radius: 0.4015688295
+  g_apex_radius_v: 0.2950324585
+  g_apex_shift: 0.7723888579
+  g_apex_shift_v: 0.7789016052
+  g_exponent: 4.8257936083
+  g_height_mm: 312.3732955335
+  g_k: 3.276623899
+  g_q: 2.2721191965
+  g_tmax: 0.9770332426
+  g_width_mm: 395.0
+bounds:
+  g_angle_d_deg:
+    lo: 19
+    hi: 31
+    search: true
+  g_angle_h_deg:
+    lo: 34
+    hi: 45
+    search: true
+  g_angle_v_deg:
+    lo: 20
+    hi: 31
+    search: true
+  g_apex_radius:
+    lo: 0.3
+    hi: 0.46
+    search: true
+  g_apex_radius_v:
+    lo: 0.26
+    hi: 0.39
+    search: true
+  g_apex_shift:
+    lo: 0.7
+    hi: 0.85
+    search: true
+  g_apex_shift_v:
+    lo: 0.7
+    hi: 0.89
+    search: true
+  g_exponent:
+    lo: 4.8257936083
+    hi: 4.8257936083
+    search: false
+  g_height_mm:
+    lo: 300
+    hi: 365
+    search: true
+  g_k:
+    lo: 3.276623899
+    hi: 3.276623899
+    search: false
+  g_q:
+    lo: 2.2721191965
+    hi: 2.2721191965
+    search: false
+  g_tmax:
+    lo: 0.9770332426
+    hi: 0.9770332426
+    search: false
+  g_width_mm:
+    lo: 370
+    hi: 399
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 4096
+  balloon_points_verify: 4096
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 160
+  budget_counts: valid
+  max_attempts: 250
+  sigma0: 0.07
+  seed: 121010
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop

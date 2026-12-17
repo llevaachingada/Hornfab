@@ -1,0 +1,143 @@
+name: hl3_child_0523
+family: FREEFORM
+brief_file: ../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml
+description: 'HL-3 (Rev 6.2): child of 0523bad3409d, the loading-rich 800 Hz Home
+  parent. seed_policy explicit with the evaluated knobs of that design (run 20261210T050931Z-screen-a7d662).
+  Width 430-500 and height 280-330 per plan 7.2; every other bound is copied from
+  that seed run (k, q, tmax and g_exponent fixed there). Brief d5f27 and fitness
+  home_w1_v1 unchanged.'
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_dir_v2p
+    parent_id: FAV-010
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_angle_d_deg: 22.6761254675
+  g_angle_h_deg: 39.8208010432
+  g_angle_v_deg: 24.0336768046
+  g_apex_radius: 0.3356213149
+  g_apex_radius_v: 0.3487582927
+  g_apex_shift: 0.7590138142
+  g_apex_shift_v: 0.8036180197
+  g_exponent: 4.2
+  g_height_mm: 306.4409856166
+  g_k: 3.5822810027
+  g_q: 2.3098004828
+  g_tmax: 0.9299796804
+  g_width_mm: 470.3402871729
+bounds:
+  g_angle_d_deg:
+    lo: 19
+    hi: 36
+    search: true
+  g_angle_h_deg:
+    lo: 32
+    hi: 49
+    search: true
+  g_angle_v_deg:
+    lo: 17
+    hi: 33
+    search: true
+  g_apex_radius:
+    lo: 0.282
+    hi: 0.35
+    search: true
+  g_apex_radius_v:
+    lo: 0.315
+    hi: 0.38
+    search: true
+  g_apex_shift:
+    lo: 0.7
+    hi: 0.88
+    search: true
+  g_apex_shift_v:
+    lo: 0.67
+    hi: 0.83
+    search: true
+  g_exponent:
+    lo: 4.2
+    hi: 4.2
+    search: false
+  g_height_mm:
+    lo: 280
+    hi: 330
+    search: true
+  g_k:
+    lo: 3.5822810027
+    hi: 3.5822810027
+    search: false
+  g_q:
+    lo: 2.3098004828
+    hi: 2.3098004828
+    search: false
+  g_tmax:
+    lo: 0.9299796804
+    hi: 0.9299796804
+    search: false
+  g_width_mm:
+    lo: 430
+    hi: 500
+    search: true
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 200
+  budget_counts: valid
+  max_attempts: 560
+  sigma0: 0.085
+  seed: 121202
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_v1

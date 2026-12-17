@@ -6,10 +6,18 @@ description: Prove a hornlab-search run has somewhere to go before spending GPU 
 
 # hornlab search economy
 
+**Mesh policy (owner, 2026-12-16):** new freestanding configs use `mesh.rear_res_factor: 3.0` and the thickest outer wall of 5, 4 or 3 mm that does not fold (a fold left at 3 mm is logged in `outer_folded_cells`, never a refusal), interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.
+
 A run can only improve on its start point. Before GPU time, prove three things: (1) the start is
 not already the converged optimum, (2) the sampler can reach the region where a better design
 lives, (3) enough valid evaluations survive refusals to try. `tools/search_preflight.py` computes
 all three from the config and the prior runs; run it before writing the night file.
+
+## Are you searching the right thing? (owner, 2026-12-17)
+
+Before GPU time: (1) slice the start and the corners of the box with `tools/horn_sections.py`; the score does not see shape. (2) Compare with the best horns
+already solved, on the same plot: plain X08 already held 75-79 degrees H to 12.7 kHz while two searches chased that on weaker bodies. (3) Prefer single-change
+tests against a control, then a search of at most 60 solves.
 
 ## The gate
 
@@ -102,6 +110,13 @@ Everything else is a report computed from the config and history, never a fixed 
 - Record the predicted best-at and first-improvement eval before launching; compare at readout.
 - No treatment without a control in the same lane, same seed, same budget, same objective
   version and brief.
+- A `budget: 1`, zero-free-dimension control is a **seed baseline**, not a matched optimization
+  arm. Evaluate it with `hornlab-search run --config <yaml> --mode screen` (night `kind: command`),
+  never `search`: production refuses `x0=[]`. `--ab` against it must warn, and that warning is true.
+- A/B claims require controlled scientific identity (same generator implementation, resolved brief
+  content, physical source/mounting, mesh/solve fidelity) and **equivalent evaluation budgets**. A
+  different brief, family, fidelity or budget is a benchmark/diagnostic, never an A/B.
+- Preflight success is not acoustic verification and not queue authorization.
 - State the expected refusal fraction and how it was measured (box sample or prior run).
 - Put the owner's priority first; a cutoff must never leave a treatment without its control.
 - Add `search.warm_start` when the seed came from a prior run of the same family:

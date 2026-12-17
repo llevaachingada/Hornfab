@@ -1,0 +1,158 @@
+bounds:
+  g_L_mm:
+    hi: 190.0
+    lo: 190.0
+    search: false
+  g_a_h_deg:
+    hi: 39.6
+    lo: 39.6
+    search: false
+  g_a_v_deg:
+    hi: 25.0
+    lo: 25.0
+    search: false
+  g_k:
+    hi: 1.0
+    lo: 1.0
+    search: false
+  g_k_v:
+    hi: 1.0
+    lo: 1.0
+    search: false
+  g_n:
+    hi: 2.9175221833
+    lo: 2.9175221833
+    search: false
+  g_q:
+    hi: 0.996
+    lo: 0.996
+    search: false
+  g_r_lip_mm:
+    hi: 20.3901381825
+    lo: 20.3901381825
+    search: false
+  g_s:
+    hi: 0.3548030707
+    lo: 0.3548030707
+    search: false
+  g_sf_ab:
+    hi: 0.71
+    lo: 0.71
+    search: false
+  g_sf_amt:
+    hi: 0.3
+    lo: 0.3
+    search: false
+  g_sf_m:
+    hi: 4.0
+    lo: 4.0
+    search: false
+  g_sf_n1:
+    hi: 1.8
+    lo: 1.8
+    search: false
+  g_sf_n2:
+    hi: 7.0
+    lo: 7.0
+    search: false
+  g_sf_start:
+    hi: 0.25
+    lo: 0.25
+    search: false
+  g_wrap_deg:
+    hi: 157.1211036944
+    lo: 157.1211036944
+    search: false
+brief_file: brief_r12p7_a2.yaml
+description: Short 1-inch Crowe-X for the 220 mm spacing study (25.4 mm / 2 deg exit,
+  auto cap). Keeps the fast V throat (g_k_v 1, the variant that held 16 kHz) and takes
+  the height out of length (g_L 190) and wall angle, using the measured coverage =
+  2.0 x wall angle rule (a_h 39.6, a_v 25). Acoustics lane 2026-12-15.
+family: FREEFORM
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    type: osse_rollback
+  seed_policy: explicit
+  span: quarter
+  wall_thickness_mm: 3.0
+mesh:
+  dof_cap_final: 24000
+  dof_cap_screen: 24000
+  dof_cap_verify: 24000
+  dof_per_triangle: 0.51
+  epw: 6.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+name: c1in_X09_hourglass_a30
+search:
+  algorithm: cma
+  budget: 1
+  budget_counts: valid
+  error_policy: retry_same_then_stop
+  fitness: home_w1_12k7_v1
+  infeasible_penalty: flat
+  max_attempts: 1
+  popsize: null
+  seed: 121471
+  sigma0: 0.08
+  tolfun: 0.0
+seed_params:
+  g_L_mm: 190.0
+  g_a_h_deg: 39.6
+  g_a_v_deg: 25.0
+  g_k: 1.0
+  g_k_v: 1.0
+  g_n: 2.9175221833
+  g_q: 0.996
+  g_r_lip_mm: 20.3901381825
+  g_s: 0.3548030707
+  g_sf_ab: 0.71
+  g_sf_amt: 0.3
+  g_sf_m: 4.0
+  g_sf_n1: 1.8
+  g_sf_n2: 7.0
+  g_sf_start: 0.25
+  g_wrap_deg: 157.1211036944
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  screen_grid:
+    freqs_hz:
+    - 250.0
+    - 315.0
+    - 400.0
+    - 500.0
+    - 642.79
+    - 826.37
+    - 900.0
+    - 1065.04
+    - 1200.0
+    - 1370.0
+    - 1550.0
+    - 1763.0
+    - 2000.0
+    - 2269.0
+    - 2573.0
+    - 2919.0
+    - 3311.0
+    - 3756.0
+    - 4260.0
+    - 4832.0
+    - 5500.0
+    - 6218.0
+    - 7000.0
+    - 8000.0
+    - 8979.7
+    - 10079.37
+    - 11313.71
+    - 12699.21
+  timeout_s: 900

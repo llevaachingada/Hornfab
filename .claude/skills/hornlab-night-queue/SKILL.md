@@ -5,9 +5,16 @@ description: Plan, launch, monitor, re-order or recover unattended GPU solve que
 
 # hornlab night queue
 
+**Mesh policy (owner, 2026-12-16):** new freestanding configs use `mesh.rear_res_factor: 3.0` and the thickest outer wall of 5, 4 or 3 mm that does not fold (a fold left at 3 mm is logged in `outer_folded_cells`, never a refusal), interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.
+
 Tools (all in the repo): `tools/run_campaign_night.py` (one night file, strictly sequential jobs),
 `tools/night_queue/queue.ps1` (several nights back to back, keep-awake, cutoff, optional wait-for-runner),
 `tools/night_queue/launch_detached.ps1` (WMI launch, outside the session), `tools/night_status.py` (status).
+
+## Shape admission and search length (owner, 2026-12-17)
+
+Before launching or splicing a horn search, run `tools/horn_sections.py` on its start and on samples of its limits, and look at the picture.
+Keep each search to 60 solves in the current pass. Put complete horn-plus-woofer solves ahead of horn-alone searches.
 
 ## Size admission (mandatory)
 
@@ -26,7 +33,7 @@ a live job or historical configuration. Check again after any queue rewrite.
    its lifetime. Wall-clock deadlines inside waiters jump across sleep.
 3. **Never start a runner while another runs.** Every job's pre-hygiene KILLS `julia.exe`. Wait on the live
    runner (`-WaitPid <pid> -WaitMatch <text from its command line>`), never on a sleep. **Exception** once the
-   lane-aware runner is merged (`docs/OPENCODE_HANDOFF_2026-11-12.md` L1, `lane: cpu`, `.cpu.lane.lock`): ONE
+   lane-aware runner is merged (`docs/archive/2026-11/OPENCODE_HANDOFF_2026-11-12.md` L1, `lane: cpu`, `.cpu.lane.lock`): ONE
    `lane: gpu` and ONE `lane: cpu` runner may run together — only if `run_campaign_night.py` has no `taskkill /F /IM julia.exe`.
 4. **During a live night: no pytest solver tests, no GPU work, and no `hornlab-search run --dry-run`** (it calls
    `worker.install_handlers()` before the dry-run branch). Mesh checks: `tools/shape_check.py` (CPU, safe).

@@ -1,0 +1,13 @@
+night: refill_home_2026-12-11 lane=gpu (5 job(s))
+  1. hyb_ab [search] timeout=10800s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_refill_2026-12-11/hyb_ab.yaml --budget 150 --mode screen
+  2. verify_hyb_ab [command] timeout=2400s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/promote_latest.py --config-name hyb_ab --top 3
+  3. hyb_ba [search] timeout=10800s
+     argv: C:\Users\hunte\Hrns\hornlab-search\.venv\Scripts\hornlab-search.exe search --config examples/typologies/home_refill_2026-12-11/hyb_ba.yaml --budget 150 --mode screen
+  4. verify_hyb_ba [command] timeout=2400s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/promote_latest.py --config-name hyb_ba --top 3
+  5. w1_readout [command] timeout=900s
+     argv: .venv/Scripts/python.exe docs/evidence/refill_home_2026-12-11/w1_readout.py
+  job hyb_ab: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "65587a664a653daad9f32ba798332ada9d81a6697972226aede4fd658c7c193d", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}
+  job hyb_ba: size-policy: {"admission_id": "02ccd4cec6efed8d717f383246ba6a6ffbca2eb61035f46f9bf8fa045a9c20ca", "brief_name": "home_two_way_80x50_xo900_w500_steady", "envelope": {"axes": ["width", "height", "depth"], "candidate_limits_mm": [650.0, 507.0, 390.0], "max_utilization": 1.3, "mesh_limits_mm": [650.0, 507.0, 390.0], "mode": "exploration", "policy_id": "envelope-v1-b5143a85eea60b64", "product_limits_mm": [500.0, 390.0, 300.0], "product_tolerance_mm": 0.5, "sanity_max_mm": 1200.0, "version": 1}, "exception": null, "objective_version": 11, "resolved_brief_sha256": "65587a664a653daad9f32ba798332ada9d81a6697972226aede4fd658c7c193d", "soft_penalty": {"tolerance": 0.05, "weight": 1.0}}

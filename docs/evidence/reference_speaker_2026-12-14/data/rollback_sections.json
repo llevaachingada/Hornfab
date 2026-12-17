@@ -1,0 +1,174 @@
+{
+  "P3 natural": {
+    "spacing": 220,
+    "back_depths_mm": [
+      11.589192055040982,
+      20.05409869163765,
+      22.407971093522107
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.347475726875837
+      },
+      {
+        "projection": 12.0,
+        "sampled_gap_mm": 7.319486129913476
+      },
+      {
+        "projection": 23.0,
+        "sampled_gap_mm": 7.4729352135751705
+      }
+    ]
+  },
+  "P3 flattened": {
+    "spacing": 220,
+    "back_depths_mm": [
+      11.58916819014324,
+      11.001942176777604,
+      11.027252648115152
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.294790453156518
+      },
+      {
+        "projection": 12.0,
+        "sampled_gap_mm": 7.578762371064098
+      }
+    ]
+  },
+  "L15 natural": {
+    "spacing": 195.0,
+    "back_depths_mm": [
+      20.12703759613524,
+      23.238077353573473,
+      33.977071556681636
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.466490993209901
+      },
+      {
+        "projection": 21.0,
+        "sampled_gap_mm": 7.468058609034025
+      },
+      {
+        "projection": 34.0,
+        "sampled_gap_mm": 7.471320494323356
+      }
+    ]
+  },
+  "L15 flattened": {
+    "spacing": 195.0,
+    "back_depths_mm": [
+      20.127037050475053,
+      21.599599225654288,
+      28.15534984161971
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.447495309645241
+      },
+      {
+        "projection": 21.0,
+        "sampled_gap_mm": 7.441518506370708
+      },
+      {
+        "projection": 29.0,
+        "sampled_gap_mm": 7.6431220067112475
+      }
+    ]
+  },
+  "L16 natural": {
+    "spacing": 228.0,
+    "back_depths_mm": [
+      20.29352751300283,
+      23.393420744983757,
+      32.53109867255856
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.351267260769937
+      },
+      {
+        "projection": 21.0,
+        "sampled_gap_mm": 7.307121645706518
+      },
+      {
+        "projection": 33.0,
+        "sampled_gap_mm": 7.367857783106546
+      }
+    ]
+  },
+  "L16 flattened": {
+    "spacing": 228.0,
+    "back_depths_mm": [
+      20.293524109160273,
+      21.868996200836108,
+      27.627583945410905
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.341264665957488
+      },
+      {
+        "projection": 21.0,
+        "sampled_gap_mm": 7.336560183600602
+      },
+      {
+        "projection": 28.0,
+        "sampled_gap_mm": 7.3944244451438585
+      }
+    ]
+  },
+  "T10 natural": {
+    "spacing": 205.0,
+    "back_depths_mm": [
+      17.605149027442195,
+      19.542356672668205,
+      29.670754580632348
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.380033346439715
+      },
+      {
+        "projection": 18.0,
+        "sampled_gap_mm": 7.380033346439655
+      },
+      {
+        "projection": 30.0,
+        "sampled_gap_mm": 7.50259244484647
+      }
+    ]
+  },
+  "T10 flattened": {
+    "spacing": 205.0,
+    "back_depths_mm": [
+      17.605145043634565,
+      18.751416373576575,
+      23.469200883406984
+    ],
+    "poses": [
+      {
+        "projection": 0.0,
+        "sampled_gap_mm": 7.4420081941432175
+      },
+      {
+        "projection": 18.0,
+        "sampled_gap_mm": 7.442051096695254
+      },
+      {
+        "projection": 24.0,
+        "sampled_gap_mm": 7.444431960246814
+      }
+    ]
+  }
+}

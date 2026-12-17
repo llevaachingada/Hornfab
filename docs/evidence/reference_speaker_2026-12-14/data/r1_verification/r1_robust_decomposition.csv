@@ -1,0 +1,21 @@
+case,fc,n_nominal,robust,worst,slope,best_nominal
+control solved,800,10,False,,,4.9216638648135955
+control solved,850,2,False,,,5.8263114148307835
+control solved,900,0,False,,,
+control solved,1000,0,False,,,
+R1 estimate,800,94,True,4.3829162155901145,LR8,3.320393485625715
+R1 estimate,850,62,True,4.789442791375194,LR8,3.594505252763966
+R1 estimate,900,38,True,5.127262388860288,LR4,3.85390419303954
+R1 estimate,1000,14,False,,,4.721243795564803
+R1 solved,800,58,True,4.821788191703419,LR8,3.7906410289725443
+R1 solved,850,25,True,5.553889022640234,LR8,4.412549487312717
+R1 solved,900,11,False,,,4.847303741629133
+R1 solved,1000,0,False,,,
+est horn + solved woofer,800,52,True,4.9766492991060005,LR4,3.7185333059872505
+est horn + solved woofer,850,26,True,5.72223422870681,LR8,4.527094380382181
+est horn + solved woofer,900,3,False,,,5.181029734752784
+est horn + solved woofer,1000,0,False,,,
+solved horn + control woofer,800,101,True,4.059721287580814,LR8,3.169313938637785
+solved horn + control woofer,850,72,True,4.7131498381350525,LR8,3.4515350672718768
+solved horn + control woofer,900,46,True,4.908330154043739,LR4,3.6429151507101096
+solved horn + control woofer,1000,18,True,5.983081001891492,LR4,4.585767572858515

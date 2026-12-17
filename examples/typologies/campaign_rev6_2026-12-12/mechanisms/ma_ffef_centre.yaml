@@ -1,0 +1,141 @@
+name: ma_ffef_centre
+family: FREEFORM
+brief_file: ../../../briefs/compact355_2026-12-12/compact355_80x50_xo900_c12_v1.yaml
+description: 'M-A per-plane roll timing on ffef21b39989: g_apex_shift 0.7773, g_apex_shift_v
+  0.7279 (seed +-0.04, matched aperture: width and height fixed). Single-design verify
+  run; App. A.7 M-A.'
+generator:
+  n_phi: 49
+  n_s: 96
+  name: grid
+  rows:
+    body:
+      angle_deg:
+        d: 28.0
+        h: 37.5
+        v: 20.0
+      apex_radius:
+        d: 0.2820232949
+        h: 0.2820232949
+        v: 0.2820232949
+      apex_shift:
+        d: 0.85
+        h: 0.85
+        v: 0.85
+      bend:
+        d: 0.0002388511
+        h: 0.0002388511
+        v: 0.0002388511
+      exponent: 6.9356460581
+      height_mm: 442.9517420413
+      k: 2.4794610419
+      q: 3.0
+      tmax: 0.9669894771
+      width_mm: 575.4637409703
+    finish_start:
+      d: 0.76
+      h: 0.76
+      v: 0.76
+    type: sculpted_rosse_dir_v2p
+    parent_id: FAV-010
+  seed_policy: explicit
+  size_policy: report_only
+  span: quarter
+  wall_thickness_mm: 3.0
+seed_params:
+  g_angle_d_deg: 25.241888536
+  g_angle_h_deg: 39.0497032957
+  g_angle_v_deg: 25.0825625355
+  g_apex_radius: 0.4069866653
+  g_apex_radius_v: 0.3332323392
+  g_apex_shift: 0.7772837243
+  g_apex_shift_v: 0.7279345207
+  g_exponent: 4.8257936083
+  g_height_mm: 344.6151071952
+  g_k: 3.276623899
+  g_q: 2.2721191965
+  g_tmax: 0.9770332426
+  g_width_mm: 353.2640447495
+bounds:
+  g_angle_d_deg:
+    lo: 25.241888536
+    hi: 25.241888536
+    search: false
+  g_angle_h_deg:
+    lo: 39.0497032957
+    hi: 39.0497032957
+    search: false
+  g_angle_v_deg:
+    lo: 25.0825625355
+    hi: 25.0825625355
+    search: false
+  g_apex_radius:
+    lo: 0.4069866653
+    hi: 0.4069866653
+    search: false
+  g_apex_radius_v:
+    lo: 0.3332323392
+    hi: 0.3332323392
+    search: false
+  g_apex_shift:
+    lo: 0.7772837243
+    hi: 0.7772837243
+    search: false
+  g_apex_shift_v:
+    lo: 0.7279345207
+    hi: 0.7279345207
+    search: false
+  g_exponent:
+    lo: 4.8257936083
+    hi: 4.8257936083
+    search: false
+  g_height_mm:
+    lo: 344.6151071952
+    hi: 344.6151071952
+    search: false
+  g_k:
+    lo: 3.276623899
+    hi: 3.276623899
+    search: false
+  g_q:
+    lo: 2.2721191965
+    hi: 2.2721191965
+    search: false
+  g_tmax:
+    lo: 0.9770332426
+    hi: 0.9770332426
+    search: false
+  g_width_mm:
+    lo: 353.2640447495
+    hi: 353.2640447495
+    search: false
+mesh:
+  dof_cap_final: 8900
+  dof_cap_screen: 24000
+  dof_cap_verify: 8900
+  dof_per_triangle: 0.51
+  epw: 8.0
+  quadrants: '1'
+  rear_res_factor: 1.5
+solve:
+  angle_count: 73
+  backend: beat_cuda
+  balloon: true
+  balloon_points_screen: 1024
+  balloon_points_verify: 1024
+  cuda_fused: true
+  distance_m: 10.0
+  gmres_tol: 1.0e-05
+  timeout_s: 900
+search:
+  algorithm: cma
+  popsize: null
+  budget: 1
+  budget_counts: valid
+  max_attempts: 1
+  sigma0: 0.05
+  seed: 121301
+  tolfun: 0.0
+  infeasible_penalty: resample_strict
+  error_policy: retry_same_then_stop
+  fitness: home_w1_v1
