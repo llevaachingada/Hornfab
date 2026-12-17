@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-17 13:30 ET (Lane A 6 h check-in) - owner verify night launched at the free boundary
+
+- **GPU was free at the read** (lock absent, 0 %, no Julia); external `pair21` done 04:07 and the
+  reference `full_band.py wrap051` released by 07:33, leaving ~6 h idle.
+- **Owner verify-tier night `owner_verify_2026-12-17` launched 13:32** (dry-run exit 0, wait-lock
+  gate passed, pre-hygiene baseline 1215 MiB): `verify_cma_best` for `933f443cba78` is running,
+  `verify_v4_wrap220` for `b2d354d3d0f6` follows. This is owner acoustic-lane work, not section
+  7.1; it clears the verification debt owed since the CMA/v4 results.
+- **Campaign queue still empty:** B's `g_k` widening for `spk12h` and the `spk12l` decision are
+  absent for a sixth consecutive cycle. The 24 h section 7.1 test remains unmet by the campaign
+  queue; no bound was invented.
+- **State:** disk 58.7 GB; no Home segment, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact
+  REFUSED).
+- **Next:** record the verify-tier J/metrics and compare with the screen rows without ranking across
+  fidelity; B/owner delivers g_k/spk12l for the campaign child.
+
 ## 2026-12-17 08:20 ET - Speakers section in the GUI
 
 - New `#/speakers` (ranked list) and `#/speaker/<name>` (one page per complete speaker, laid out like a run): whole speaker in 3D, radiation in 3D, H and V maps, beam width, on-axis response, directivity index, side view, solved crossovers, compare. Two solves of one speaker are one row. The old Installed page is now "Crossover tuner".
