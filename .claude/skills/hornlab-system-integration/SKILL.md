@@ -83,6 +83,13 @@ support correction and stage candidate/screen trace IDs landed earlier — check
 its status before citing it as current capability. Sparse-support refusals and empty admissible
 rows are evidence, not an obstacle to route around.
 
+## Complete-speaker search (owner, 2026-12-17)
+
+For the reference two-way, search the complete speaker, not the horn alone. Runner: `docs/evidence/reference_speaker_2026-12-14/scripts/wrap_speakers.py`
+(X08 wrapped round a 10- or 12-inch woofer; installed 28-point solve, the same wrapped horn alone to 12.7 kHz, then delay, gain, slope and polarity per crossover).
+`full_band.py` beside it solves one speaker as a single model from 200 Hz to 8 kHz, with the box front refined for 8 kHz.
+Use the **wrapped** horn's own response above 4 kHz, never its symmetric parent: a full wrap changes H by up to 9 degrees there (13 near 1.8 kHz).
+
 ## 7. Reporting
 
 Return: system mode, fidelity level, `system_objective_version`, exact artifact locator, whether

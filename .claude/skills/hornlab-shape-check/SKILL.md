@@ -7,6 +7,13 @@ description: Design or edit a horn geometry variant in hornlab-search (new confi
 
 **Mesh policy (owner, 2026-12-16):** new freestanding configs use `mesh.rear_res_factor: 3.0` and the thickest outer wall of 5, 4 or 3 mm that does not fold (a fold left at 3 mm is logged in `outer_folded_cells`, never a refusal), interior at 6 EPW, routine top 16 kHz. Apply with `python -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Never in a resume.
 
+## Slice it first (owner, 2026-12-17)
+
+`.venv\Scripts\python.exe tools/horn_sections.py CONFIG_OR_RUN [...] --png OUT.png` cuts the horn front to back and checks the owner's rules: top and bottom
+never behind the sides, corners never ahead of the top, wall centrelines pinched in or flat, never bulging out. Open the PNG and look.
+Run it on the seed, on samples across the bounds and on the best horn after about 20 solves. A warning means fix the shape or its limits, or ask the owner;
+it is not a refusal in the score. Meshing and good scores prove nothing about shape.
+
 ## Read and write the geometry log
 
 Read `docs/knowledge/GEOMETRY_LOG.md` first (throats: `docs/knowledge/typologies/throat_constriction.md`), add an entry for each new shape or hybrid, and

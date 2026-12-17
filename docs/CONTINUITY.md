@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-17 01:40 ET - Shape rules and complete-speaker findings written into the instructions
+
+- New `tools/horn_sections.py` slices any horn and warns on trenches, corners ahead of the top and a short top or bottom. It flags both dropped bodies and passes X08.
+- Owner amendment in AGENTS.md; six skills, three agent files, the throat guide, wide-horn rules, family map and laws updated; new claim KH-051.
+- `wrap_speakers_60b` at 17 scored: best 2.22 with the top and bottom pinch; the 439 mm wide body has the lowest crossover losses (1.39 / 1.54 / 1.76).
+
 ## 2026-12-17 00:50 ET - Publication sweep: historical solve log receipts
 
 All 13 named branches matched their remotes; canonical 922f9e25 published, with census and FAV-016 captured in 656027cc. Preserve three small historical xo220 solve logs as evidence, not current GPU state. No solver/config change.

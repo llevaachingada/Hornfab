@@ -10,6 +10,22 @@
 Straight walls with a thin lip are the classic midrange-narrowing shape. The proven horn `088231143735` keeps opening all the way: top wall 14, 19, 25, 30, 34 degrees and side wall 31, 38, 46, 53, 62 at 20, 40, 60, 80, 100 mm.
 **Use walls that keep opening from throat to lip, in both planes.** Do not trust the learned model for shapes unlike the archive.
 
+## Start from X08 for a speaker, 2026-12-17 [measured]
+
+Plain X08 (`570524569ede`, an `osse_rollback` horn; same shape as `1b379d0d28e8`) holds H 75-79 and V 52-54 degrees from 3.8 to 12.7 kHz, wobble 2.2 and 4.3. None of the P1 or P3 bodies below does that. It is 475 mm wide and weakly loaded at 830 Hz (R .12).
+
+**Wrapping it round the woofer is a trade:** one solve each, 10-inch at 220 mm.
+
+| Wrap | Loss 833 / 882 / 980 Hz | H wobble | V wobble |
+|---|---|---:|---:|
+| 30 % | 1.63 / 1.75 / 2.13 | 3.4 | 5.6 |
+| 60 % | 1.51 / 1.67 / 2.28 | 5.3 | 7.5 |
+| 100 % | 1.45 / 1.63 / 1.90 | 8.4 | 10.1 |
+| 60 %, 15 % top and bottom pinch | 1.44 / 1.63 / 2.01 | 3.0 | 6.3 |
+| 60 %, shorter body (439 mm wide, 172 deep) | 1.39 / 1.54 / 1.76 | 5.2 | 8.7 |
+
+More wrap improves the crossover and spoils the beam. The pinch recovers most of the beam. The shorter body has the best crossover so far. The two are not yet combined on purpose. The 12-inch speakers have no good setting near 980 Hz (loss 3.4-5).
+
 ## Words
 
 - **Outer mouth:** the overall size, lip included.

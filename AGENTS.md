@@ -190,6 +190,19 @@ keeps sizing to its own top. Extended-HF studies the owner asks for are exceptio
 handling. Write it in with `.venv\Scripts\python.exe -m hornlab_search.mesh.policy CONFIG --out NEW.yaml`. Absent-key defaults stay
 1.0 and 3 mm: they identify stored runs. Never change the policy inside a resumed campaign.
 
+## Owner amendment 2026-12-17: horn shape check and complete speakers first
+
+- **Slice every new horn shape before it is queued:** `.venv\Scripts\python.exe tools/horn_sections.py CONFIG_OR_RUN --png OUT.png`; research families
+  call `check(inner)`. Look at the picture. Check the start, samples across the knob ranges, and the best horn after about 20 solves.
+  Scores do not see shape: two searches improved for hours while their corners ran 47 and 149 mm ahead of the top.
+- **Wall centrelines pinch in toward the driver axis. They never bulge out into a trench.** Top and bottom edges are never behind the sides, and
+  corners never ahead of the top. A warning means fix the shape or its limits, or ask the owner. It is not a score refusal.
+- **Complete speakers come first** for the reference two-way: box, woofer and horn solved together, about 20-28 frequencies dense near the crossover,
+  with delay, gain and slopes solved per design. Horn-alone searches support that work; they do not replace it. Prefer horns that wrap round the woofer.
+- **At most 60 solves per search** in the current pass. Ask the owner before going longer.
+
+Evidence and patents: [queue review](docs/evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md), [throat guide](docs/knowledge/typologies/throat_constriction.md).
+
 ## The three silent killers
 
 BEM returns smooth, plausible, wrong answers instead of crashing.

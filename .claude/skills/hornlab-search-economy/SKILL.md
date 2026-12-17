@@ -12,6 +12,12 @@ not already the converged optimum, (2) the sampler can reach the region where a 
 lives, (3) enough valid evaluations survive refusals to try. `tools/search_preflight.py` computes
 all three from the config and the prior runs; run it before writing the night file.
 
+## Are you searching the right thing? (owner, 2026-12-17)
+
+Before GPU time: (1) slice the start and the corners of the box with `tools/horn_sections.py`; the score does not see shape. (2) Compare with the best horns
+already solved, on the same plot: plain X08 already held 75-79 degrees H to 12.7 kHz while two searches chased that on weaker bodies. (3) Prefer single-change
+tests against a control, then a search of at most 60 solves.
+
 ## The gate
 
 ```powershell

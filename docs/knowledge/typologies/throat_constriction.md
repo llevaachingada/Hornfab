@@ -27,7 +27,7 @@ On this square, equal-angle body the pinched **sides** end 20 mm further forward
 ## Rules for a correct build
 
 1. Put the constriction in the **wall law of every row**. Never add a dent and then return to the old wall.
-2. Only the side walls turn in. Top and bottom open from the start and never stall.
+2. **Centrelines pinch in, never out** [owner, 2026-12-17]. Looking into the mouth, no wall centreline may form a trench. Two builds are valid: the left and right walls turn in near the driver (ATH, Keele, Altec, Krix), or the top and bottom centreline is pulled in along the horn (owner; best on X08, below). Do not let a signed knob do the reverse.
 3. Gradual in, gradual out, blending into the side walls [owner]. Aim for at most about 1.8 degrees per mm. Turn fastest at the waist, then ease off slowly; avoid a throat joined to a straight wall.
 4. **Top and bottom walls reach further forward than the sides; corners sweep back** [owner, 2026-12-16]. The vertical angle is the narrower one, so it needs the longer wall. Seen from above, the front edge is furthest forward at the centre and falls back to the corners.
 5. Set the waist by its **measured width**, not by a commanded angle (KH-024).
@@ -48,12 +48,14 @@ On this square, equal-angle body the pinched **sides** end 20 mm further forward
 | Crease from Gaussian lobes | fold along the side-wall centre | first 2026-12-16 options |
 | Straight tube, then a pinch | side half-width flat for the first 5-20 mm | N04, N05, N13, N14 |
 | Ridge running to the side edge | side-wall centre sticks in 10-22 mm near the lip | v25 number 17 |
+| **Trenches: centrelines bulging out, plus-shaped sections** | `tools/horn_sections.py` bulge above 10 % | P3 and wide-body searches, 2026-12-16: 43 and 61 % |
+| **Corners ahead of the top** | corner reach above top reach | the same: 47 and 149 mm, from a free corner angle down to -24 degrees |
 | **Sides longer than top and bottom** | lip depth at 0 degrees > lip depth at 90 degrees | 16 of the 25 "v25" horns |
 
 ## Checks before any solve
 
 Report all of these with a top-down render, a front render and a horizontal cut: narrowest half-width and where; steepest degrees per mm; smallest passage area / exit area; lip depth at side, corner and top; mouth size; mesh at the search size **and** at true size.
-Tool: `docs/evidence/reference_speaker_2026-12-14/scripts/wall_geo.py` (`check`), limits in its output. Show the owner the renders.
+Start with `tools/horn_sections.py` (front-to-back slices, front edge, trench check). Then `docs/evidence/reference_speaker_2026-12-14/scripts/wall_geo.py` (`check`), limits in its output. Show the owner the renders.
 
 ## Knobs that each move one thing
 
@@ -81,7 +83,27 @@ The older R-OSSE knobs are coupled: side-wall angle also moves depth, lip and th
 
 **ATH-style throat on the same horn, 2026-12-16** [measured, one solve each]: starting at the driver face and stretched by 25 mm, loading at 830 Hz rose from 0.22 to 0.60-0.92 with the vertical angle kept. The pinch without the extra length gave only 0.24. 45 mm was resonant. Again no wider top octave (12.7 kHz: 56-67 degrees).
 
+## Which walls to pinch: first matched test, 2026-12-17 [measured, one solve each]
+
+X08, 1-inch, wrapped 60 % round a 10-inch woofer, complete speaker. Lower J and loss are better.
+
+| Change | J | Loss 882 Hz | H wobble | V wobble | H at 6 / 10 / 12.7 kHz | R at 830 Hz |
+|---|---:|---:|---:|---:|---|---:|
+| none | 2.56 | 1.67 | 5.3 | 7.5 | 73 / 74 / 80 | .12 |
+| **top and bottom centreline in, 15 % at mid-depth** | **2.22** | **1.63** | **3.0** | **6.3** | 79 / 77 / 77 | .13 |
+| left and right in, 20 % near the throat | 2.95 | 1.69 | 9.4 | 7.5 | 73 / 70 / 67 | .12 |
+
+- The top and bottom pinch fades to nothing at the driver and at the lip, and follows sin^6 of azimuth, so there is no crease.
+- It helped directivity and the woofer match. It did **not** add useful loading.
+- The side pinch tested is a mild version, not the 18 mm slot of Keele or the ATH waist. This does not show that those are wrong.
+- It also suits a horn over a woofer: the lower centreline rises where the woofer sits.
+
+**Patents** (text read 2026-12-17, drawings not): US4308932A, US4187926A and US7044265B2 squeeze left and right and make top and bottom the longer pair (815 against 299 mm in Keele's 80 x 36 example). None claims a loading gain from the squeeze. US7686129B2 (Klipsch) has raised shapes in the corners, not on a centreline.
+
 ## Open questions
+
+- Does more than 15 % help, and does it survive on other bodies and the 12-inch speaker?
+- Does a longer top and bottom edge help when the horn is not moved forward? The 20 mm lead test (J 2.98) also moved the horn 15 mm forward.
 
 - Does a pinch beat the same horn without one?
 - Is a slow opening after the waist what narrows the top octave? (`W06_quick_open`)

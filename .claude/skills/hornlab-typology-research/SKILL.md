@@ -11,6 +11,12 @@ Le Cléac'h-specific (docs/TYPOLOGY_PLAN.md s2 row R9; acceptance s9 V6: match t
 ship under a neutral name until the construction matches a published table). This skill extends that pattern
 to every typology. It is the research discipline those gates imply, not new policy.
 
+## Throats and mouths: what is already settled
+
+Read `docs/knowledge/typologies/throat_constriction.md` and KH-051 before proposing a pinch or a front edge. Keele, Altec Manta-Ray and Krix patents agree: the walls
+that control the narrower angle are the longer pair and start at the driver. They squeeze the left and right walls. On our X08 the opposite pair (top and bottom
+centreline) worked better in one matched test. Give the source for each; do not merge them into one rule.
+
 ## 1. When this fires (and when NOT)
 
 - FIRES: a plan WP that adds/tweaks typologies, generators, grid/point-grid shape laws, mounting, or briefs for a

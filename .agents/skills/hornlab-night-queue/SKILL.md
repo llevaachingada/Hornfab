@@ -12,6 +12,11 @@ Tools (all in the repo): `tools/run_campaign_night.py` (one night file, strictly
 `tools/night_queue/queue.ps1` (several nights back to back, keep-awake, cutoff, optional wait-for-runner),
 `tools/night_queue/launch_detached.ps1` (WMI launch, outside the session), `tools/night_status.py` (status).
 
+## Shape admission and search length (owner, 2026-12-17)
+
+Before launching or splicing a horn search, run `tools/horn_sections.py` on its start and on samples of its limits, and look at the picture.
+Keep each search to 60 solves in the current pass. Put complete horn-plus-woofer solves ahead of horn-alone searches.
+
 ## Size admission (mandatory)
 
 Read AGENTS.md and docs/knowledge/SIZE_POLICY.md. Before launching/splicing a new

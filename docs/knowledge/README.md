@@ -56,6 +56,8 @@ not evidence and not an authorization.
 | Throat constriction: correct build, known wrong builds, evidence (provisional) | [Guide](typologies/throat_constriction.md) |
 | Throat sculpting | [Family card](typologies/throat_sculpt.md) |
 
+**Queueing a horn?** Slice it with `tools/horn_sections.py` and look: corners never ahead of the top, centrelines never bulging out (owner, 2026-12-17).
+
 **Changing a shape or making a hybrid?** Read the [geometry log](GEOMETRY_LOG.md) first and add your choices and results to it.
 
 **Not sure which card, or adding/changing a type? Start at [FAMILY_MAP.md](FAMILY_MAP.md):** every type in the code, its card, its source and the steps to follow.

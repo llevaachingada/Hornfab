@@ -1,5 +1,11 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-17 01:40 ET - Shape rules and complete-speaker findings written into the instructions
+
+- New `tools/horn_sections.py` slices any horn and warns on trenches, corners ahead of the top and a short top or bottom. It flags both dropped bodies and passes X08.
+- Owner amendment in AGENTS.md; six skills, three agent files, the throat guide, wide-horn rules, family map and laws updated; new claim KH-051.
+- `wrap_speakers_60b` at 17 scored: best 2.22 with the top and bottom pinch; the 439 mm wide body has the lowest crossover losses (1.39 / 1.54 / 1.76).
+
 ## 2026-12-17 00:30 ET - Reference speaker: bad horns dropped, complete speakers first
 
 - Owner review: the P3 and wide-body searches had corners 45-150 mm ahead of the top and centrelines bulging outward. Sections confirm it. Those jobs are removed. [Review, patents, plan](evidence/reference_speaker_2026-12-14/QUEUE_REVIEW_2026-12-17.md).

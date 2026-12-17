@@ -43,6 +43,13 @@ def implementation_digest():
 - **Knob defaults stay additive**; changing geometry for every existing hash is a different task.
 - Widen a family's `_sources()` only deliberately — it is a recipe-breaking change; say so in the commit.
 
+## New shape knobs: check both ends (owner, 2026-12-17)
+
+Run `tools/horn_sections.py` (`check(inner)`) at zero, at both limits and on random samples of a new family. A signed knob must not be able to push a
+wall centreline outward, and a free corner angle must not stretch the corners ahead of the top: `g_r_open` and `g_r_a_d` did both and cost two searches.
+For a pinch, scale the height of the top and bottom rows by an even function of azimuth that fades out at the driver and the lip (`pin_tb` in
+`docs/evidence/reference_speaker_2026-12-14/scripts/wrap_speakers.py`). Zero must reproduce the parent exactly.
+
 ## Register through the existing family registry (2026-11-29 owner decision)
 
 Use `hornlab_search/design/generators/family_registry.py`. The former inline dispatch
