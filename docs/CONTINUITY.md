@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-18 07:30 ET (Lane A check-in) - seed verify 3.15547; v4 wrap -5.1 % at verify fidelity; HF diag running
+
+- **Coverage gap:** last check-in 2026-12-17 19:30; the 01:30 slot was missed (12.2 h delta).
+- **Seed verify landed:** Roll V2 `cc2df68522be` screen 3.59288 -> **verify 3.15547**. Same-fidelity
+  verify J: CMA best `933f443cba78` **3.04569** (-0.110, -3.5 %), v4 `b2d354d3d0f6`
+  (`v4_wrap220`) **2.99452** (-0.161, -5.1 %). Both verifies 0 failed, DI balloon. Caveat: verify
+  mesh equals screen mesh; only frequency count and balloon size differ.
+- **v4 winner 8-16 kHz diagnostic running:** `fav008_roll_v4_wrap220_hf16k.yaml` (HF brief, epw 6),
+  night `owner_hfdiag_v4_2026-12-18`, pid 33260 from 07:43; mesh-policy warning
+  `rear_res_factor 1.5` inherited from the v4 parent and recorded.
+- **Campaign queue still empty:** B's `g_k` widening and `spk12l` decision absent for a seventh
+  cycle; no bound invented; 24 h section 7.1 unmet by the campaign queue. No Home segment, A.9
+  unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED). Disk 55.5 GB.
+- **Next:** read the HF per-plane H/V/DI (report-only); B/owner delivers g_k/spk12l for the spk12h
+  child; record the verify deltas in the evidence note.
+
 ## 2026-12-17 19:30 ET (Lane A 6 h check-in) - verify results: v4 wrap 2.99452, CMA best 3.04569
 
 - **Owner verify night `owner_verify_2026-12-17` 3/3 exit 0** (13:32-13:40). Same-fidelity verify J:
