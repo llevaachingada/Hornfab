@@ -1,5 +1,20 @@
 # CONTINUITY
 
+## 2026-12-18 15:30 ET (Lane A check-in) - verify deltas confirmed; HF grid defect fixed; corrected run in flight
+
+- **Verify comparison (same fidelity):** seed `cc2df68522be` **3.15547**; CMA best `933f443cba78`
+  **3.04569** (-0.110, -3.5 %); v4 `b2d354d3d0f6` (`v4_wrap220`) **2.99452** (-0.161, -5.1 %).
+  Verify mesh equals screen mesh; only frequency count/balloon differ.
+- **HF grid defect:** the first v4 HF run used 12 frequencies (500-10000 Hz) because the config
+  lacked `solve.screen_grid`; its J 4.254/H 66.7 at 10 kHz is not the diagnostic. Fixed by adding
+  the 31-point 250-16000 Hz grid from `roll_v2_hf16k_diag.yaml`; corrected run `hfdiagb_v4_wrap220`
+  (night `owner_hfdiag_v4b_2026-12-18`, pid 12808, started 15:52) is in flight.
+- **Campaign queue still empty:** B's `g_k` and `spk12l` artifacts absent for a seventh cycle; no
+  bound invented; 24 h section 7.1 unmet by the campaign queue. No Home segment, A.9 unchanged
+  (g4 STOP delta 0.11; e_v2_compact REFUSED). Disk 55.2 GB.
+- **Coverage gap:** last check-in 07:30; the 13:30 slot was missed (8.3 h delta).
+- **Next:** read the corrected HF per-plane H/V/DI; B/owner g_k/spk12l; record verify deltas.
+
 ## 2026-12-18 07:30 ET (Lane A check-in) - seed verify 3.15547; v4 wrap -5.1 % at verify fidelity; HF diag running
 
 - **Coverage gap:** last check-in 2026-12-17 19:30; the 01:30 slot was missed (12.2 h delta).
