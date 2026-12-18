@@ -1,5 +1,20 @@
 # CONTINUITY
 
+## 2026-12-17 19:30 ET (Lane A 6 h check-in) - verify results: v4 wrap 2.99452, CMA best 3.04569
+
+- **Owner verify night `owner_verify_2026-12-17` 3/3 exit 0** (13:32-13:40). Same-fidelity verify J:
+  `933f443cba78` (CMA best) **3.04569** (screen 3.55855); `b2d354d3d0f6` (`v4_wrap220`) **2.99452**
+  (screen 3.49000). Both 0 failed, DI balloon. The command notes the verify mesh equals the screen
+  mesh; only frequency count and balloon size differ.
+- **Seed baseline verify** of `cc2df68522be` (Roll V2, screen 3.59288) is running now
+  (`owner_verify_seed_2026-12-17`, pid 8900, started 19:32:21) so the v4/CMA deltas can be stated
+  against a same-fidelity seed.
+- **Campaign queue still empty:** B's `g_k` widening and the `spk12l` decision are absent for a
+  sixth cycle; no bound was invented; the 24 h section 7.1 test remains unmet by the campaign queue.
+- **State:** disk 54.8 GB; no Home segment, so A.9 is unchanged (g4 STOP delta 0.11; e_v2_compact
+  REFUSED).
+- **Next:** seed verify result; 8-16 kHz diagnostic for the v4 winner; B/owner g_k/spk12l.
+
 ## 2026-12-17 16:52 ET - development publication reconciliation
 
 - HAL audit: all 17 worktrees had zero modified/staged tracked files; one local commit (`df0129fc`, 13:30 Lane A check-in) awaited publication. Other 12 named branches already matched their upstreams.
