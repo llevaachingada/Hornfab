@@ -1,5 +1,20 @@
 # CONTINUITY
 
+## 2026-12-21 15:15 ET (Lane A check-in) - v4 HF diagnostic: low band holds, H collapses above ~11 kHz
+
+- **Coverage gap:** last check-in 2026-12-18 15:30; the weekend 6 h slots were missed (~72 h).
+- **Corrected v4 8-16 kHz diagnostic** `runs/20261218T205217Z-screen-b6be2a` (12,919 dofs, epw 6,
+  31-point 250-16000 Hz, J 16.9567 report-only): H 80.1/RMS 3.4 in 900-8k, then 71.5 (9k), 66.7
+  (10k), 57.4 (11.2k), 48.9 (12.5k), 42.1 (14k), **36.8 (16k)**; V 56.2/RMS 2.7, then 54.7 -> 36.2.
+  The v4 `wrap220` winner **does not hold angle above ~11 kHz**; it joins the A10 H-collapse cohort.
+- **Verified low band:** seed `cc2df68522be` 3.15547; CMA best `933f443cba78` 3.04569; v4
+  `b2d354d3d0f6` (`v4_wrap220`) **2.99452** (-0.161, -5.1 % vs seed, same verify fidelity).
+- **Campaign queue empty:** B's `g_k` widening and `spk12l` decision absent for an eighth cycle; no
+  bound invented; 24 h section 7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11;
+  e_v2_compact REFUSED). Disk 48.2 GB; GPU idle ~71.7 h.
+- **Next:** v4 evidence note (verify + HF table + A10 caveat); B/owner g_k/spk12l; independent HF
+  metric review before any HF shape verdict.
+
 ## 2026-12-18 15:30 ET (Lane A check-in) - verify deltas confirmed; HF grid defect fixed; corrected run in flight
 
 - **Verify comparison (same fidelity):** seed `cc2df68522be` **3.15547**; CMA best `933f443cba78`
