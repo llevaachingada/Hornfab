@@ -1,5 +1,19 @@
 # CONTINUITY
 
+## 2026-12-22 18:15 ET (Lane A check-in) - v4 evidence note written; Lane A still idle
+
+- **Coverage gap:** last check-in 2026-12-21 15:15; the 6 h slots were missed (~27 h).
+- **v4 `wrap220` evidence note written:**
+  `docs/evidence/fav008_roll_v4_wrap220_verify_2026-12-18/EVIDENCE.md`. It records the verified
+  low band (design `b2d354d3d0f6`, verify 2.99452, -5.1 % vs seed verify 3.15547), the corrected
+  250-16000 Hz diagnostic (`20261218T205217Z-screen-b6be2a`, J 16.9567 report-only, H 74.7 deg at
+  8 kHz -> 36.8 deg at 16 kHz), the commands and the A10 caveat. No promotion.
+- **Campaign queue still empty:** B's `g_k` widening and the `spk12l` decision are absent for a
+  ninth cycle; no bound invented; the 24 h section 7.1 test remains unmet. No Home segment, A.9
+  unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED). Disk 48.2 GB; GPU idle/free.
+- **Next:** independent HF metric review before any HF shape verdict; B/owner g_k/spk12l; use the
+  v4 verified low band if a build candidate is needed, with the HF limitation stated.
+
 ## 2026-12-21 15:15 ET (Lane A check-in) - v4 HF diagnostic: low band holds, H collapses above ~11 kHz
 
 - **Coverage gap:** last check-in 2026-12-18 15:30; the weekend 6 h slots were missed (~72 h).
