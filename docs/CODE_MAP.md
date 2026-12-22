@@ -1,5 +1,9 @@
 # Code map
 
+## QD GUI integration handoff packet (2026-12-22; docs only, no code change)
+
+[Existing-GUI/CMA-ME/DI map](handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md): the four "archives" kept apart (CMA-ME runtime cells `archive.json`/`archive_heatmap.json` via `search/cma_me.py` → `GET /api/archive/<run>` `gui/data.py:1668-1692` → `#/run/<id>/archive`; Explorer snapshot/live `?gen=`; DI observed atlas/recipe cards; QD v2 portfolios), DI route/workflow map (`design_intelligence/http.py`, `contracts.py`, `service.py`, `atlas.py`, `neighborhoods.py`; GUI `explorer_di.js`), explore→select→improve exits (`explorer/launchpad.py` draft→save-draft→jobs, `explorer/experiment_setup.py` approval digest, verify via `/api/jobs`), and the QD seam gaps (no `/api/qd*`, no view/fixtures, no census→generation mapping; shared identity = `design_hash`/`key`/`run` only). Design/runbook/briefs: [packet folder](handoffs/qd_gui_integration_2026-12-17/00_RUNBOOK.md).
+
 ## Rev 6.2 Lane A evidence (2026-12-17)
 
 [13:30 check-in](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-17_1330.md): verification launch receipt and queue blockers; runtime code unchanged.

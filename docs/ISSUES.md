@@ -1,5 +1,25 @@
 # ISSUES
 
+## 2026-12-22 18:26 ET - QD v2 GUI integration (map filed; implementation OPEN)
+
+- DONE (docs): existing-GUI/CMA-ME/DI factual map filed at
+  `docs/handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md`,
+  with runbook/design/briefs packet tracked in the same commit; INDEX/CODE_MAP/
+  ACTIVE_STATE/START_HERE/CONTINUITY updated in the same commit.
+- OPEN (design decisions, map §7): where QD lives in the GUI (Explorer tab vs new
+  hash route vs Elites — different identity semantics); which store it reads
+  (`live.db` read-only vs a separately published QD artifact, and who publishes it;
+  live-generation DI is refused by design); how score identity is shown/joined
+  (QD rows carry no `score_id`; Explorer rows never render `objective_version`/
+  `score_id` — deliberate or unplumbed `_row_public`?); CMA-ME v3 vs v4-w1 cell
+  pooling refusal and whether indexing cells into Explorer occurrences needs an ADR.
+- OPEN (prerequisite hazards): compare tray keys carry no generation
+  (`explorer.js:736-738,929-934` — gen-scope `gen|key` before portfolio work?);
+  `#/hw/quick?horn=` drops the `gen` pin (`explorer.js:1571`).
+- OPEN (unchanged, see 2026-12-16 QD v2 below): G4 owner review; 42% FAV-010
+  structural floor decision; G2 human pair labels; priced verification batch not
+  authorized; provisional 8 kHz / sparse loading / missing installed-system evidence.
+
 ## 2026-12-17 16:52 ET - publication audit
 
 GitHub open issues: none (verified). PR #90 at published tip `c23f7b6d`: docs SUCCESS, test FAILURE, merge state UNSTABLE. Main release gate remains open; no weakening of tests. Lane A campaign queue remains blocked by `g_k` widening and the `spk12l` decision as recorded in the [13:30 check-in](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-17_1330.md); owner verify-tier work is separate. No new engineering conclusion.

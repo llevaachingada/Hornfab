@@ -1,5 +1,15 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-22 18:26 ET - QD GUI integration map recorded (implementation still open)
+
+- Filed `docs/handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md`
+  (with the previously untracked runbook/design/briefs packet now tracked): CMA-ME
+  connectors, Explorer+DI layout/workflows, explore→select→improve exits, QD v2
+  shapes/semantics, reusable seams, open decisions. No code, GPU or objective change.
+- Next GUI work on this topic starts there and in `01_DESIGN.md`; open decisions are
+  tracked in ISSUES 2026-12-22. QD v2 itself remains CPU-only evidence, G4 review
+  pending, verification proposal not authorized.
+
 ## 2026-12-17 08:20 ET - Speakers section in the GUI
 
 - New `#/speakers` (ranked list) and `#/speaker/<name>` (one page per complete speaker, laid out like a run): whole speaker in 3D, radiation in 3D, H and V maps, beam width, on-axis response, directivity index, side view, solved crossovers, compare. Two solves of one speaker are one row. The old Installed page is now "Crossover tuner".

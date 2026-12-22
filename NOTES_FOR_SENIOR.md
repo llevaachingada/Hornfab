@@ -3076,3 +3076,9 @@ the case directory and the verified request. No further decision is needed on th
    AGPL-3.0-or-later declaration in pyproject.toml/README.md. GPLv3 upstream notices and
    source obligations for Boundary Lab / BEAT-derived files remain unchanged; this is not a
    relicensing of GPL-covered upstream parts and is not legal advice.
+
+### 2026-12-22 - QD GUI integration map recorded (docs only)
+
+1. Filed docs/handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md: factual map of CMA-ME GUI connectors, Explorer/DI layout and workflows, explore->select->improve exits, QD v2 shapes/semantics, reusable seams and open design decisions. The previously untracked packet (00_RUNBOOK/01_DESIGN/02_BRIEFS/verify_steps.json) is tracked in the same commit.
+2. Routing updated in the same commit: CONTINUITY, ISSUES (open QD-GUI decisions), INDEX, CODE_MAP, ACTIVE_STATE, START_HERE. No code, GPU, queue or objective change; QD v2 GUI implementation remains unbuilt and the priced verification proposal remains NOT AUTHORIZED.
+3. Senior-agent entry for any QD GUI work: the map first, then 01_DESIGN.md/00_RUNBOOK.md in the same folder. Watch the named hazards: generation-less compare-tray keys, gen-dropping #/hw/quick?horn=, and QD rows carrying no score_id (join identity from snapshot/replay, never pool contexts).

@@ -1,5 +1,25 @@
 # CONTINUITY
 
+## 2026-12-22 18:26 ET - QD GUI integration: existing-GUI/CMA-ME/DI map recorded; packet tracked
+
+- **Filed (docs only, no code/GPU/objective change):** `docs/handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md`
+  — factual map of the four "archives" (CMA-ME runtime cells, Explorer snapshot/live,
+  DI observed atlas + recipe cards, QD v2 portfolios), the CMA-ME→GUI connectors
+  (`/api/archive/<run>`, `#/run/<id>/archive`, launchpad `QD_DEFAULT`), DI
+  tabs/routes/workflow, every explore→select→improve exit with launch gates, QD v2
+  data shapes/semantics, reusable seams, and §7 gaps/open questions.
+- **Packet now tracked in git:** `00_RUNBOOK.md`, `01_DESIGN.md`, `02_BRIEFS.md`,
+  `03_EXISTING_GUI_MAP_2026-12-22.md`, `verify_steps.json` (previously untracked).
+  Runbook file table cross-links the new map.
+- **Routing updated in the same commit:** INDEX, CODE_MAP, ACTIVE_STATE, START_HERE,
+  ISSUES (open QD-GUI decisions), NOTES_FOR_SENIOR. Status: map recorded; QD GUI
+  implementation still unbuilt (no `/api/qd*`, no view/fixtures) — design decisions in
+  map §7 / ISSUES 2026-12-22 remain OPEN. G4 owner review of QD v2 and the priced
+  verification proposal remain not-authorized/unapproved as before.
+- **Publication:** committed and pushed on `task/rev55-sci-2026-12-11` by the parent
+  integrator in this commit (which also publishes the five preceding local Lane A
+  check-in commits); unrelated untracked files in the shared checkout were left unstaged.
+
 ## 2026-12-22 18:15 ET (Lane A check-in) - v4 evidence note written; Lane A still idle
 
 - **Coverage gap:** last check-in 2026-12-21 15:15; the 6 h slots were missed (~27 h).

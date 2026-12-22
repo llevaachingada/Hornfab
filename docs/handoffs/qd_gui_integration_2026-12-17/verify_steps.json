@@ -1,0 +1,85 @@
+[
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/home", "ms": 3000},
+  {"do": "shot", "name": "v01_home"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/shortlists", "ms": 3000},
+  {"do": "waitText", "text": "Shortlists", "ms": 20000},
+  {"do": "wait", "ms": 1500},
+  {"do": "shot", "name": "v02_shortlists_index"},
+  {"do": "shot", "name": "v02_shortlists_index_full", "full": true},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/shortlists/qd/diverse_mechanisms?release=qd-v2-2026-12-16", "ms": 3000},
+  {"do": "waitText", "text": "in its group", "ms": 20000},
+  {"do": "wait", "ms": 2000},
+  {"do": "shot", "name": "v03_curated_diverse"},
+  {"do": "shot", "name": "v03_curated_diverse_full", "full": true},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/shortlists/qd/diverse_mechanisms?release=qd-v2-2026-12-16&sel=1", "ms": 3000},
+  {"do": "waitText", "text": "Why it was picked", "ms": 20000},
+  {"do": "wait", "ms": 1500},
+  {"do": "scrollTo", "selector": ".sl-drawer"},
+  {"do": "shot", "name": "v04_drawer_member1"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/shortlists/qd/diverse_mechanisms?release=qd-v2-2026-12-16&view=table", "ms": 3000},
+  {"do": "wait", "ms": 2000},
+  {"do": "shot", "name": "v05_curated_table"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/shortlists/qd/acoustic_performance?release=qd-v2-2026-12-16", "ms": 3000},
+  {"do": "wait", "ms": 2500},
+  {"do": "shot", "name": "v06_curated_acoustic"},
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/shortlists/qd/compact_loading_woofer_ready?release=qd-v2-2026-12-16", "ms": 3000},
+  {"do": "wait", "ms": 2500},
+  {"do": "shot", "name": "v07_curated_compact"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/explorer?horn=runs%2F20261210T151642Z-screen-e5b55e%2Fdesigns%2F4da087ab5775&gen=20261211T140811Z-95790024b1", "ms": 3500},
+  {"do": "wait", "ms": 3000},
+  {"do": "shot", "name": "v08_horn_pub_top"},
+  {"do": "shot", "name": "v08_horn_pub_full", "full": true},
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/explorer?horn=runs%2F20261210T151642Z-screen-e5b55e%2Fdesigns%2F4da087ab5775&gen=20261211T140811Z-95790024b1&tab=improve", "ms": 3500},
+  {"do": "wait", "ms": 4000},
+  {"do": "shot", "name": "v09_horn_pub_improve_header"},
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/explorer?horn=runs%2F20261210T151642Z-screen-e5b55e%2Fdesigns%2F4da087ab5775&gen=20261211T140811Z-95790024b1&tab=history", "ms": 3500},
+  {"do": "wait", "ms": 3000},
+  {"do": "shot", "name": "v10_horn_pub_history_full", "full": true},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/explorer?horn=runs%2F20261211T144842Z-screen-f95f7c%2Fdesigns%2F0e53d881a4a2", "ms": 3500},
+  {"do": "wait", "ms": 3000},
+  {"do": "shot", "name": "v11_horn_live_top"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/explorer?gen=20261211T140811Z-95790024b1", "ms": 3500},
+  {"do": "waitText", "text": "horns match", "ms": 30000},
+  {"do": "wait", "ms": 2500},
+  {"do": "shot", "name": "v12_explorer_pub_cards"},
+  {"do": "eval", "js": "(()=>{const b=[...document.querySelectorAll('input[data-tray]')].slice(0,3); b.forEach(e=>e.click()); return b.length})()"},
+  {"do": "wait", "ms": 2000},
+  {"do": "shot", "name": "v13_tray_dock"},
+  {"do": "clickText", "text": "Open compare"},
+  {"do": "wait", "ms": 3000},
+  {"do": "shot", "name": "v14_tray_compare_panel"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/explorer?gen=20261211T140811Z-95790024b1&view=table", "ms": 3500},
+  {"do": "waitText", "text": "horns match", "ms": 30000},
+  {"do": "wait", "ms": 2000},
+  {"do": "shot", "name": "v15_explorer_table"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/run/20261115T005614Z-screen-6d55fa/archive", "ms": 3000},
+  {"do": "wait", "ms": 2000},
+  {"do": "shot", "name": "v16_cma_atlas"},
+  {"do": "eval", "js": "(()=>{const c=document.querySelector('[data-cell],[data-design-hash],rect[data-hash]'); if(!c) return 'no cell selector'; c.dispatchEvent(new MouseEvent('click',{bubbles:true})); return 'clicked'})()"},
+  {"do": "wait", "ms": 1500},
+  {"do": "shot", "name": "v17_cma_atlas_cell_panel"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/elites", "ms": 3000},
+  {"do": "wait", "ms": 2500},
+  {"do": "shot", "name": "v18_elites"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/compare", "ms": 3000},
+  {"do": "wait", "ms": 1500},
+  {"do": "clickText", "text": "Horns"},
+  {"do": "wait", "ms": 2000},
+  {"do": "shot", "name": "v19_compare_horns_tab"},
+
+  {"do": "goto", "url": "http://127.0.0.1:8766/#/shortlists/qd/diverse_mechanisms?release=qd-v2-2026-12-16&gen=does-not-exist", "ms": 3000},
+  {"do": "wait", "ms": 1500},
+  {"do": "shot", "name": "v20_unknown_gen_404"}
+]
