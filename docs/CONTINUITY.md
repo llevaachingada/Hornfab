@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-22 19:30 ET (Lane A delta) - no change since 18:15
+
+- Requested 1.25 h after the 18:15 check-in, not a 6 h boundary. Lane A 0 GPU-h; GPU free (lock
+  absent); no campaign night; B's `g_k`/`spk12l` artifacts still absent; disk 54.2 GB. A.9
+  unchanged. The v4 `wrap220` evidence note remains the last Lane A deliverable.
+- Next: independent HF metric review; B/owner g_k/spk12l; next 6 h check-in ~2026-12-23 00:15 ET.
+
 ## 2026-12-22 18:26 ET - QD GUI integration: existing-GUI/CMA-ME/DI map recorded; packet tracked
 
 - **Filed (docs only, no code/GPU/objective change):** `docs/handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md`
