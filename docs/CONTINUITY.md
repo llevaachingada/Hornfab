@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-24 - HornFab README refresh
+
+Updated the project overview, two-way example, setup and measurement invitation. Reused the horn detail screenshot from #91 at 68da44aa. Documentation only. No change to runs, scoring or launch procedures.
+
 ## 2026-12-24 08:10 ET - HF refresh upload verified (publishing checkpoint)
 
 - **Upload COMPLETED and verified:** root + `labs/hunter-4060/` of

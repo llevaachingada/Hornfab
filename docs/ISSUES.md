@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-24 - HornFab README (CLOSED - documentation)
+
+Clarified the Boundary Lab / HornLab solver lineage and empty Explorer on a fresh clone. The GUI preview is from #91, which remains separate.
+
 ## 2026-12-24 08:10 ET - HF refresh upload (CLOSED - verified)
 
 - First HF dataset upload since 2026-11-14 is complete and verified: 20 shards / 37.17 GB
