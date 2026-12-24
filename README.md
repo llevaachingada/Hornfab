@@ -1,48 +1,65 @@
 # HornFab
 
-HornFab is a Python application for parametric loudspeaker horn design, acoustic simulation with the boundary element method (BEM) and numerical optimization. It has a local web interface and a command-line interface, `hornlab-search`.
+HornFab searches for loudspeaker horn geometries that meet a specified coverage pattern, driver exit diameter and size envelope. It generates and meshes each candidate, runs a boundary element simulation (BEM), and stores the geometry, radiation pattern and complex throat impedance for comparison across runs.
 
-You can define a horn profile, vary its geometry against a coverage target, and compare the resulting radiation patterns and acoustic impedance at the throat. We’re building a searchable library of these simulations so we can reuse a horn with different compression drivers, woofers and crossover settings.
+We’re using it to design a two-way loudspeaker with a compression driver and a direct-radiating woofer. The current work is split between optimizing the horn itself and matching its radiation to the woofer through the crossover.
 
-The acoustic solver comes from [JWSound’s Boundary Lab](https://github.com/JWSound/boundary-lab). We use its **BEAT Engine** through [our fork](https://github.com/llevaachingada/hornlab-beat-bem/blob/38e5b1f8ca840ebf6351c54611a08fedb1a0750f/VENDORING.md) of [Magnus’s HornLab package](https://github.com/m3gnus/hornlab-beat-bem). We’re grateful to both projects for making this work possible.
+The acoustic solver comes from [JWSound’s Boundary Lab](https://github.com/JWSound/boundary-lab). We use its **BEAT Engine** through [our fork](https://github.com/llevaachingada/hornlab-beat-bem/blob/38e5b1f8ca840ebf6351c54611a08fedb1a0750f/VENDORING.md) of [Magnus’s HornLab package](https://github.com/m3gnus/hornlab-beat-bem).
 
 ![Horn Explorer with horizontal and vertical beamwidth curves beside each simulated horn](docs/images/readme/horn-explorer.jpg)
 
-*Horn Explorer in the [GUI development branch](https://github.com/llevaachingada/Hornfab/pull/91). Blue and orange show horizontal and vertical −6 dB beamwidth versus frequency. “No near-copies” hides similar results from the search.*
+*Horn Explorer, [development preview](https://github.com/llevaachingada/Hornfab/pull/91). Each card pairs a solved geometry with its horizontal and vertical −6 dB beamwidth curves.*
 
-## Horn design and optimization
+## Searching the horn library
 
-A configuration file specifies the starting geometry, which dimensions can change, their bounds, the mesh and the solver settings. A separate brief lets you apply the same acoustic targets and size constraints to several horn families.
+Our [80° × 50° brief](docs/evidence/home_goal_2026-12-08/README.md) calls for a horn no wider than 500 mm and a crossover around 900 Hz. We evaluate horizontal coverage from 900 Hz to 8 kHz and vertical coverage from 1.6 to 8 kHz. Below 1.6 kHz we want the vertical pattern to open up smoothly toward the woofer’s coverage.
 
-- **Geometry.** The [OSSE example](examples/osse_baseline.yaml) fixes the throat diameter and varies parameters including length, flare angle and aspect ratio. The [freeform example](examples/freeform_sculpt.yaml) varies control points along the horizontal and vertical wall profiles. See the [geometry catalog](docs/reference/TYPOLOGIES.md) and [parameter reference](docs/reference/PARAMETERS.md).
-- **Simulation.** HornFab generates a surface mesh and runs BEAT Engine at the selected frequencies. Results include polar responses, beamwidth, directivity index, on-axis response and complex throat impedance.
-- **CMA-ES.** The optimizer samples a population of shapes, evaluates them against a [weighted objective](docs/knowledge/SCORING_REFERENCE.md) and adjusts the parameter distribution for the next generation. Use `search` for one configuration or `campaign` to compare families under a common brief.
-- **Bayesian optimization.** [Studies](docs/guides/BAYESIAN_STUDIES_RUNBOOK.md) fit a model to compatible evaluations from earlier runs. You can inspect the proposed dimensions and prediction uncertainty before committing GPU time. BoTorch fits the model on the CPU. Proposed horns go through the same mesh and BEM evaluation as a CMA-ES candidate.
+The [December 8 archive analysis](docs/evidence/home_goal_2026-12-08/steady_first.py) used log-frequency averages of the −6 dB beamwidth. Two examples from that screen are shown below.
 
-## Working with saved results
+| Horn | Width × height × depth | Mean horizontal beamwidth | Mean vertical beamwidth | Vertical at 900 Hz |
+| --- | --- | ---: | ---: | ---: |
+| `48a606bb82e8` | 400 × 330 × 251 mm | 76° | 54° | 108° |
+| `9df2eed7d038` | 500 × 390 × 292 mm | 82° | 53° | 92° |
 
-In Explorer, filter by size and horn family, inspect the response curves and select candidates for comparison. The [updated Explorer](https://github.com/llevaachingada/Hornfab/pull/91) also lets you show one result per run or family. This helps when a search has converged on dozens of variations of the same profile.
+The two horns have nearly the same vertical coverage above 1.6 kHz. At the crossover they differ by 16°. In one cabinet simulation the 12-inch woofer covered about 118° vertically at 900 Hz. The smaller horn comes closer there and leaves more room to reduce driver spacing. The next check is the summed vertical response through the crossover, including the off-axis nulls.
+
+Explorer can rank stored horns against a new coverage target without running the solver again. The [GUI update](https://github.com/llevaachingada/Hornfab/pull/91) adds filtering by near-duplicate, run or geometry family. A saved design can seed a new search with different parameter bounds.
+
+## Generating and optimizing horns
+
+The [geometry configuration](examples/osse_baseline.yaml) defines a starting profile, fixed dimensions and search bounds. A [brief](examples/briefs/hifi_90x60_1in.yaml) specifies the acoustic targets and constraints shared across a campaign. For example, an OSSE search can vary length, flare angle and aspect ratio at a fixed throat diameter. A [freeform search](examples/freeform_sculpt.yaml) can move the wall control points independently along the horizontal and vertical sections.
+
+| Method | How HornFab uses it |
+| --- | --- |
+| CMA-ES | Evaluates a population of geometries and updates the search distribution from their rankings. `search` runs one configuration. `campaign` runs several families against the same brief. |
+| [Bayesian optimization](docs/guides/BAYESIAN_STUDIES_RUNBOOK.md) | Fits a model to compatible prior evaluations with BoTorch, then proposes new parameter sets for BEM evaluation. Predictions and their uncertainties can be reviewed before launching the solves. |
+
+Both methods use the same geometry, meshing and simulation code. The [objective version](docs/knowledge/SCORING_REFERENCE.md) and brief determine how the acoustic results are weighted. Scores from different objectives aren’t directly comparable.
 
 ![Single horn view with the mesh, profile sections and horizontal, vertical and diagonal directivity maps](docs/images/readme/horn-detail.jpg)
 
-*Development preview. This 497 mm wide horn ranked first out of 300 candidates in its run. Its horizontal beamwidth was about 72° against an 80° target. The vertical beamwidth opened to 108° at 900 Hz.*
+*Horn detail, development preview. The profile sections and polar maps show where coverage changes with frequency. This screening run sampled 18 frequencies up to 8 kHz.*
 
-For our [80° × 50° two-way design](docs/evidence/home_goal_2026-12-08/README.md), that last figure matters because we’re looking at a crossover near 900 Hz. We compare the horn and woofer at those frequencies before deciding whether to change the mouth height, driver spacing or crossover.
+We re-solve selected horns on finer meshes and denser frequency grids. A screen ending at 8 kHz leaves high-frequency narrowing above that point unknown. Coarse spacing can also miss [narrow resonances in the throat load](https://github.com/llevaachingada/Hornfab/blob/68da44aa25885c4cb41631961640dded2aa39f36/docs/research/THROAT_RESONANCE_2026-12-24.md).
 
-The score depends on the brief and objective version. Check the frequency range and mesh resolution before comparing runs. The example above ends at 8 kHz. To check for narrowing above that, re-solve the shortlisted geometry with a mesh and frequency grid that cover the higher band.
+## Compression driver and horn
 
-## Compression drivers and two-way systems
+The standalone horn solve applies unit normal acceleration at the throat. It gives us the radiation pattern and acoustic load for that geometry. We inspect both resistance and reactance, particularly around the intended crossover.
 
-| Calculation | Inputs and results |
-| --- | --- |
-| Horn loading | The standalone BEM solve uses an ideal source at the throat. Inspect resistance and reactance versus frequency to see how the acoustic load changes with the horn profile. |
-| Compression driver response | The [lumped driver model](hornlab_search/driver/compression.py) uses the stored throat impedance to estimate level and diaphragm excursion. You can compare drivers with the same exit diameter without repeating the horn solve. These estimates are reported separately from the geometry search. |
-| Crossover preview | The [assembly preview](hornlab_search/system/component_assembly.py) sums the complex fields of compatible, separately solved components. Change placement, gain, delay, polarity or filters and inspect the combined response on the CPU. |
-| Installed response | The preview omits scattering from the shared baffle and interaction between components. Checking those effects requires a separate BEM solve of the horn, woofer and cabinet in their installed positions. |
+The [compression driver model](hornlab_search/driver/compression.py) applies a lumped electromechanical model to the stored load. This lets us estimate on-axis SPL, electrical impedance and diaphragm excursion for several drivers with the same exit diameter from one horn solve. These estimates are separate from the geometry optimization.
 
-## Installation
+## Horn and woofer integration
 
-[Browse the project atlas](https://llevaachingada.github.io/Hornfab/atlas/) without installing anything. **A fresh clone starts with an empty Explorer.** Ask the maintainer for the [Explorer data bundle](docs/guides/EXPLORER_DATA_BUNDLE.md) to browse a sample of previous runs.
+The [assembly preview](hornlab_search/system/component_assembly.py) combines the complex pressure fields of separately solved components. Placement, delay, polarity, gain and crossover filters can be changed on the CPU without remeshing. We use it to compare the summed response and vertical lobing across candidate layouts.
+
+The preview omits scattering from the shared baffle and interaction between the components. Evaluating those effects requires an installed BEM solve with the horn, woofer and cabinet in their actual positions.
+
+## Running HornFab locally
+
+The local web interface and CLI share the same run directories. Git contains the code and configuration files. Explorer reads a separate index of simulation results, so it starts empty on a fresh checkout. See [Explorer data](docs/guides/EXPLORER_DATA_BUNDLE.md) and the [archive manifest notes](docs/evidence/HF_UPLOAD_2026-12-24.md).
+
+<details>
+<summary>Windows setup and example CMA-ES run</summary>
 
 For a new Windows checkout with Git and Python 3.12, run this in PowerShell. Our GPU simulations also use Julia 1.12 via juliaup and a recent NVIDIA driver. See the [toolchain notes](TOOLCHAIN.md) and [first-run guide](docs/guides/BETA_QUICKSTART.md).
 
@@ -57,7 +74,7 @@ py -3.12 -m venv .venv
 
 Open [localhost:8765](http://127.0.0.1:8765). The command-line program is called `hornlab-search`.
 
-## Example search
+### Example search
 
 From the repository root in PowerShell, mesh the OSSE seed and check the mesh size against the configured limit. This step runs without starting the acoustic solver.
 
@@ -82,10 +99,10 @@ Use the run directory printed by the search in place of `<run-dir>`. Generate th
 
 Run one GPU job at a time. For STEP export, install the optional `cad` extra and see `hornlab-search export-step --help`.
 
-## Getting involved
+</details>
 
-We’d especially like to hear from anyone who has built and measured a horn. If you can share the profile, driver model, measurement distance and a few off-axis curves, please [open an issue](https://github.com/llevaachingada/Hornfab/issues). A case where the simulation and measurements disagree would be particularly useful.
+[Geometry catalog](docs/reference/TYPOLOGIES.md) · [Parameter reference](docs/reference/PARAMETERS.md) · [Code map](docs/CODE_MAP.md) · [Project atlas](https://llevaachingada.github.io/Hornfab/atlas/)
 
-For code contributions, see the [contributing guide](CONTRIBUTING.md) and [guide to the source](docs/START_HERE.md). The [pinned dependencies](pyproject.toml) include HornLab’s [waveguide mesher](https://github.com/m3gnus/hornlab-waveguide-mesher), [plotting tools](https://github.com/m3gnus/hornlab-plots) and optional [Bempp solver](https://github.com/m3gnus/hornlab-bempp-bem) for cross-checks.
+The [pinned dependencies](pyproject.toml) include HornLab’s [waveguide mesher](https://github.com/m3gnus/hornlab-waveguide-mesher), [plotting tools](https://github.com/m3gnus/hornlab-plots) and optional [Bempp solver](https://github.com/m3gnus/hornlab-bempp-bem) for cross-checks.
 
 HornFab is licensed under [AGPL-3.0-or-later](LICENSE).

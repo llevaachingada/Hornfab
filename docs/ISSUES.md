@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-24 - README archive example (CLOSED)
+
+Revised #92 around the Dec 8 two-way comparison, solver reuse and installed checks. Removed outreach and folded setup into a reference section. Documentation only.
+
 ## 2026-12-24 - README workflow revision (CLOSED - documentation)
 
 Expanded #92 with the search workflow, preview limits and CLI example. GUI implementation remains in #91.

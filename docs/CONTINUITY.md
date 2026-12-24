@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-24 - README archive example
+
+Revised #92 around the Dec 8 two-way comparison, solver reuse and installed checks. Removed outreach and folded setup into a reference section. Documentation only.
+
 ## 2026-12-24 - README workflow revision
 
 Documented CMA-ES, Bayesian studies, driver and assembly model limits, and the OSSE CLI example. Explorer JPEG from #91 at 68da44aa. No runtime changes.
