@@ -1329,8 +1329,11 @@ def observation_detail(snap: Snapshot, key: str, resolve=None) -> dict:
     same_geometry = [{"key": snap.obs[j]["key"], "tier": snap.obs[j].get("tier"), "method": snap.obs[j].get("method"),
                       "physical_id": snap.obs[j].get("physical_id"), "dup_of": snap.obs[j].get("dup_of")}
                      for j in snap.by_hash.get(o["design_hash"], []) if j != i]
+    curve = snap.curve(i)
     return {"generation": snap.generation, "content_identity": snap.meta.get("content_identity"),
-            "schema": SNAPSHOT_SCHEMA, "observation": o, "curves": snap.curve(i),
+            "schema": SNAPSHOT_SCHEMA, "observation": o, "curves": curve,
+            "home": home_hold(*(curve[k] for k in ("freqs_hz", "bw_h_deg", "bw_v_deg"))) if curve
+            else {"reason": "no stored beamwidth samples"},
             "proposals": [p for p in snap.proposals if p.get("attempt_id") in att],
             "same_geometry": same_geometry,
             "links": run_links(snap, o, resolve)}

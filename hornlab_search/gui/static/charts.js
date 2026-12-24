@@ -177,7 +177,7 @@ export function measuredWidth(svg, fallback) {
   return w >= 120 ? w : fallback;
 }
 
-const tickName = t => String(t >= 1000 ? t / 1000 + "k" : t);
+const tickName = t => t >= 1000 ? `${+(t / 1000).toPrecision(t < 10000 ? 2 : 3)}k` : String(+t.toPrecision(3));
 /** The end of a frequency axis is always named; an inner name that would run into it ("5k" beside "5.5k") is left out. */
 const hitsAxisEnd = (t, ticks, X) => { const end = ticks[ticks.length - 1];
   return t !== end && Math.abs(X(end) - X(t)) < (tickName(t).length + tickName(end).length) * 3.4 + 2; };
@@ -200,7 +200,7 @@ export function chart(svg, opts) {
   let { W = 460, H = 240, xlog = false, ylog = false, xlim, ylim,
     xticks, yticks, xlabel, ylabel, band, hlines = [], vlines = [], series, fill, area = [],
     yMinor, refLines = [], markers = false, unscored = [], corridorBand = null,
-    ariaLabel, square = false } = opts;
+    ariaLabel, square = false, breakGaps = false } = opts;      // breakGaps: a missing sample ends the line instead of being drawn across
   svg.innerHTML = "";
   W = measuredWidth(svg, W);
   const m = { l: 44, r: 12, t: ylabel ? 20 : 10, b: 32 };   // unit label sits above the plot, clear of the top tick
@@ -405,7 +405,8 @@ export function chart(svg, opts) {
         el("circle", { cx: X(p[0]), cy, r: s.r || 2.0, fill: s.color, opacity: s.opacity ?? 0.8 }, plot);
       }
     } else {
-      const ppath = pts.map((p, i) => { const cy = Y(clipY(p[1])); return cy == null ? null : (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + cy.toFixed(1); }).filter(Boolean);
+      const after = new Set(breakGaps ? s.pts.filter((p, i) => i && !pts.includes(s.pts[i - 1])) : []);
+      const ppath = pts.map((p, i) => { const cy = Y(clipY(p[1])); return cy == null ? null : (i && !after.has(p) ? "L" : "M") + X(p[0]).toFixed(1) + "," + cy.toFixed(1); }).filter(Boolean);
       if (ppath.length) el("path", { d: ppath.join(""),
         fill: "none", stroke: s.color, "stroke-width": s.w || 1.8,
         "stroke-dasharray": s.dash ? "5 4" : "none", "stroke-linejoin": "round" }, plot);

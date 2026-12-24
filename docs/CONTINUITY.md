@@ -1,5 +1,19 @@
 # CONTINUITY
 
+## 2026-12-24 11:12 ET - GUI refresh 4: horn page, compare list, side-by-side page
+
+- **Horn page** (`#/explorer?horn=`): the same reading order as the run page. Header on every tab (angle held, size, score with its
+  place in the run, loading, V at 900 Hz), then Overview, Improve (where it strays, what costs points, numbers at a search limit,
+  follow-up search, design checks) and History (parent, other solves, searches started from it).
+- **Compare list:** one list for the whole app (`static/tray.js`). A `+` on Explorer cards, Runs rows, run pages and horn pages; a bar at
+  the foot of the page; up to 6 horns, kept over reloads, each with a fixed colour.
+- **Side by side** (`#/explorer?cmp=`): horns as columns, all curves on shared axes, maps, and the shape numbers that differ. Scores
+  of another brief, version or fitness are marked "not comparable" and get no difference.
+- **Server:** `GET /api/run/<id>/horn/<hash>` and `GET /api/horn/<hash>/follow-ups` (`gui/data_horn.py`), read-only. A horn solved
+  minutes ago can now be starred, verified and refined; before, only horns in the published archive could.
+- **Fixed on the way:** Runs score labels ran over the next column on current data; one unmeasured plane was reported as "no side beams".
+- **Limits, checks, pictures:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver, brief or launch change.
+
 ## 2026-12-24 07:56 ET - GUI refresh 3: Runs list and run page
 
 - **Runs:** one line per run with the H and V angle its best horn holds, wobble, size, score with its version, and solves. Order by

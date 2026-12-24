@@ -108,3 +108,34 @@ owner's PC. The first open of a run with 1,400 designs takes about 2 s to group 
 ![Runs after](runs_after.jpg)
 ![Run page before](run_before.jpg)
 ![Run page after](run_after.jpg)
+
+## 4. Horn page and comparison: is this the one, and against what?
+
+| Problem seen in the browser | Now |
+|---|---|
+| The horn page titled every horn by family and size; the run it came from was a link at the bottom | Named by its run, with its hash, brief, method and date |
+| Held angle, place in its run, brief range and score terms were not on the page | In the header, on all three tabs |
+| "At a glance" was eight sentences; beam width was given at four frequencies | Six figures, then shape and maps on the first screen |
+| Horns could be picked and compared only inside the Explorer, in one browser tab | One list for the whole app: pick on Explorer, Runs, a run or a horn; it has its own address, so a comparison can be bookmarked |
+| Compared horns shared one chart, told apart by dash style, over a table without angle or wobble | Each horn a column with its own colour: angle, wobble, size, loading, directivity, side beams, score; curves on shared axes; maps; differing shape numbers |
+| Scores of different briefs stood in one column; the caution was in a help note elsewhere on the page | Marked "not comparable" beside the scores, and no difference is worked out |
+| Improve held only the design checks; the follow-up search was at the bottom of Overview | Improve shows where the horn strays, what costs points, which numbers sit at a search limit, the follow-up search, then the checks |
+| History did not know what was searched from a horn | Lists those searches with their best horn's angle, size and score change (FAV-001: 8 searches, 2 setups not launched here) |
+| A horn solved since the last publication could not be starred, verified or refined | It can; an address that pins a published archive still means that archive |
+| Directivity from an unknown source was labelled "estimated" | Says "full sphere" or "estimated" only when the solve recorded it |
+
+| Check | Result |
+|---|---|
+| Browser walk at 1440 x 900: pick in Explorer and Runs, compare, remove, reload, a seventh horn, clear, tabs by mouse and arrow key, Back, unknown horn | 16 of 16 as expected after one fix: a comparison of only unknown horns crashed the page |
+| Four typologies with four different briefs and score versions side by side | scores marked not comparable, no shape table, missing values shown as a dash |
+| FAV-001 (`4140768780f0`) history on the owner's current data | 6 other solves and 8 searches listed |
+| Dark and light, 1440 x 900 and 2048 x 1120 | no sideways scroll |
+| Six deliberate faults put into the new code | all six caught by `tests/horn_page.mjs` |
+| GUI and Explorer test files | 1,241 passed, 23 skipped, 0 failed |
+
+Limits: the copies of the data used here hold 141 meshes and few polar files, so most horns show curves but no shape or map.
+The page says so. `tests/explorer_improve.mjs` section 19 looked for the old headings in the source text; it now renders the page.
+
+![Horn page before](horn_before.jpg)
+![Horn page after](horn_after.jpg)
+![Compare after](compare_after.jpg)

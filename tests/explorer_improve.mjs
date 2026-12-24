@@ -647,18 +647,28 @@ assert.ok(Array.isArray(E.FIELDS), "FIELDS must be exported for the URL test");
   assert.equal(fetchCalls.length, 0, "rendering made no network call: " + JSON.stringify(fetchCalls));
 }
 
-// ── 19. the Overview tab is untouched (source tripwire) ───────────────────────────────────
+// ── 19. one horn page: every section is rendered, and launching keeps its one place ────────
+// Re-pinned 2026-12-24, when the horn page moved to horn_page.js. The check used to look for headings in the source
+// text; it now renders the page, so a section that is written but never shown fails too.
 {
   const src = readFileSync(fileURLToPath(new URL("../hornlab_search/gui/static/explorer.js", import.meta.url)), "utf8");
-  const from = src.indexOf("async function viewHorn(");
-  const to = src.indexOf('// ---------------------------------------------------------------- "What next?"');
-  assert.ok(from > 0 && to > from, "viewHorn sits between the horn-page marker and the What next marker");
-  const overview = src.slice(from, to);
-  for (const heading of ["At a glance", "Coverage", "Directivity and loading", "Shape parameters",
-    "Where it came from", "Open in the full analysis"]) {
-    assert.ok(overview.includes(`>${heading}</h3>`), `Overview still carries its "${heading}" section`);
-  }
-  assert.ok(src.includes(">What next?</h3>"), "the Overview still carries the What next? section");
+  const { hornModel, headHtml, overviewHtml, improveHtml, historyHtml } = await import("../hornlab_search/gui/static/horn_page.js");
+  const freqs = [500, 1000, 2000, 4000, 8000], all = v => freqs.map(() => v);
+  const m = hornModel({ observation: { key: "runs/r/designs/abc", design_hash: "abc", tier: "screen", family: "FREEFORM", scalars: {}, features: {}, has_mesh: true },
+    curves: { freqs_hz: freqs, bw_h_deg: all(80), bw_v_deg: all(50), di_fullsphere_db: all(10), re_z_throat: all(1) },
+    home: { h_deg: 80, h_wobble: 1, v_deg: 50, v_wobble: 1 }, links: { run: "#/run/r", run_id: "r" }, same_geometry: [], run: { name: "beak", brief: "room" } }, null, null, "not stored");
+  const words = html => html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  const head = words(headHtml(m)), overview = words(overviewHtml(m)), improve = words(improveHtml(m, "")), history = words(historyHtml(m));
+  for (const [tab, html, sections] of [
+    ["the header", head, ["Holds H", "Holds V", "Size", "Score", "Loads from", "V at 900 Hz", "its run"]],        // was "At a glance" and "Open in the full analysis"
+    ["Overview", overview, ["Shape", "Directivity (isobars)", "horizontal", "vertical", "Directivity index", "Throat impedance", "Shape parameters", "Record"]],   // was "Coverage", "Directivity and loading"
+    ["Improve", improve, ["How far it strays", "what costs points", "end of their range", "Design checks"]],
+    ["History", history, ["Where it came from", "Other solves of this exact shape", "Searches started from this horn", "Experiments and warm starts"]]])
+    for (const s of sections) assert.ok(html.includes(s), `${tab} still shows "${s}"`);
+  for (const id of ["hp-verify", "hp-refine", "hp-explore", "hp-bayes"].map(x => x.slice(3)))
+    assert.ok(src.includes(`id="hp-${id}"`) || src.includes(`choice("${id}"`), `the page still offers ${id}`);
+  assert.equal((src.match(/id="hp-verify"/g) || []).length, 1, "one Verify button");
+  for (const [tab, html] of [["Overview", overviewHtml(m)], ["History", historyHtml(m)]]) assert.ok(!/id="hp-(refine|explore|bayes)"/.test(html), `${tab} offers no launch`);
   assert.ok(/const STYLE_ID = "explorer-style";/.test(src),
     "styles stay in the module's own injected CSS block");
   assert.ok(src.includes(".di-tabs{"), "the DI styles live in that same CSS string");

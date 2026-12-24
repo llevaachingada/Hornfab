@@ -37,6 +37,7 @@ assert.ok(app.runMatchesText(a, "") && app.runMatchesText(a, "freeform ROOM") &&
 const html = app.runRowHtml(row("20261126T023830Z-screen-8991b8", { name: "beak", hold: hold(72.1, 4.66, 51.6, 6.3) }), null);
 assert.ok(text(html).includes("72° ±4.7") && text(html).includes("52° ±6.3") && text(html).includes("500 × 390 × 280"));
 assert.ok(html.includes('data-href="#/run/20261126T023830Z-screen-8991b8"') && html.includes("8991b8</span>") && text(html).includes("10% failed"));
+assert.ok(app.runRowHtml(row("P~verify", { best_hash: "abc", hold: hold(80, 4, 50, 4) }), null).includes('data-tray-key="runs/P/verify/designs/abc"'), "a run's best horn can be picked from the list");
 const bare = text(app.runRowHtml(none, null));
 assert.ok(!/NaN|undefined|null/.test(bare) && !/±/.test(bare), "nothing solved is a dash, not a number: " + bare);
 assert.ok(app.runRowHtml(row("x", { name: "<img src=x>" }), null).includes("&lt;img"), "names are text");
@@ -86,6 +87,7 @@ assert.ok(lines[0].includes("best score, shown above") && lines[1].includes("+1 
 assert.ok(lines[2].includes("★") && lines[2].includes("near copy of #2") && lines[3].includes("98") && lines[3].includes("steadiest"));
 assert.ok(table.includes(encodeURIComponent("runs/P/verify/designs/024ea43d39ec")) && table.includes("&amp;tab=improve"), "a nested run's key uses its real path");
 assert.equal((table.match(/class="shape-cuts"/g) || []).length, 1, "a wall is drawn only for the horn whose mesh is here");
+assert.ok(table.includes('data-tray-key="runs/P/verify/designs/e4c1f7c32297"'), "each horn can be picked for the side-by-side page");
 assert.ok(!page.runDesignsHtml({ ...rep, designs: [horn("e4c1f7c32297")] }, { runId: "r" }).includes("Shape, H and V cut"), "no mesh in the folder: no empty column");
 assert.ok(!/NaN|undefined/.test(table));
 const note = page.runDesignsNote(rep, win);

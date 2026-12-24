@@ -1,4 +1,5 @@
-import { esc, fmt, numIn, hornHref, isLiveGeneration, mountPublishedSwitch, publishedSwitchHtml } from "./explorer.js";
+import { esc, fmt, numIn, hornHref, isLiveGeneration } from "./explorer.js";
+import { TRAY_MAX, trayAdd, trayHas, trayItems } from "./tray.js";
 
 // ---------------------------------------------------------------- Design Intelligence (Improve / History)
 // Render-only layer for /api/explorer/di/*. Every number comes from the server; nothing here
@@ -803,7 +804,8 @@ export function planHtml(plan, investigation = null, setupCheck = false) {
 
 // ---------------------------------------------------------------- history
 
-export function historyHtml(h, q = null) {
+/** `related: false` leaves out what the page already shows itself: other solves of the shape, and searches from it. */
+export function historyHtml(h, q = null, {related = true} = {}) {
   if (!h) return "";
   const idx = h.index || {};
   const came = h.came_from || {};
@@ -833,7 +835,7 @@ export function historyHtml(h, q = null) {
         (${warm.reduce((t, w) => t + (w.source_design_hashes || []).length, 0)} designs):
         ${warm.map(w => `<span class="di-mono">${esc(w.run || "run not recorded")}</span>`).join(", ")}</li>` : ""}
       </ul>` : `<p class="di-help">No earlier search or warm start is recorded for this horn.</p>`}
-    <h3 class="di-inv-head">Searches started from this horn</h3>
+    ${!related ? "" : `<h3 class="di-inv-head">Searches started from this horn</h3>
     ${descendants.length ? `<div class="di-tblwrap"><table class="di-tbl">
       <thead><tr><th>run</th><th>how it relates</th><th>horns</th><th>top horn in that run</th><th>setup</th><th>setup edited?</th></tr></thead>
       <tbody>${descendants.map(d => `<tr data-relationship="${esc(d.relationship || "")}">
@@ -848,7 +850,7 @@ export function historyHtml(h, q = null) {
     ${same.length ? `<ul class="di-hyps">${same.map(s => `<li>${esc(DI_RELATION[s.relationship] || s.relationship || "not recorded")}
       ${s.tier ? `(${esc(s.tier)})` : ""}${s.solver_sha ? `, solver ${esc(String(s.solver_sha).slice(0, 10))}` : ""} —
       <a href="${esc(diHref(q, s.key || "", q?.get("gen") || null))}">Open</a></li>`).join("")}</ul>`
-      : `<p class="di-help">${idx.status === "ok" ? "No other solve of this shape is recorded." : "Other solves unavailable until the companion index is built."}</p>`}
+      : `<p class="di-help">${idx.status === "ok" ? "No other solve of this shape is recorded." : "Other solves unavailable until the companion index is built."}</p>`}`}
     <h3 class="di-inv-head">Experiments this horn is part of</h3>
     ${experiments.length ? `<ul class="di-hyps">${experiments.map(e => `<li>${esc(e.role || "role not recorded")} · experiment ${esc(e.experiment_id || "not recorded")}
       · <span class="di-mono">${esc(e.manifest || "")}</span>${e.provenance_only ? ' · unreviewed setup provenance only; no matched-control claim' : ""}${e.other_key ? ' · <a href="'+esc(diHref(q,e.other_key,q?.get("gen")||null))+'">Open related horn</a>' : ""}${e.href ? ` — <a href="${esc(e.href)}">evidence</a>` : ""}</li>`).join("")}</ul>`
@@ -895,6 +897,23 @@ export async function diFetch(path, signal, options = {}, preserveText = false) 
   return preserveText ? {body, raw} : body;
 }
 
+/** The same horn in the newest published archive: its record and generation, or the reason there is none. */
+async function publishedCopy(key, signal) {
+  const build = "python -m hornlab_search.explorer build";
+  let gen;
+  try { gen = (await diFetch("/api/explorer/di/capabilities", signal)).index?.generation; }
+  catch (e) {
+    if (e.name === "AbortError" || e.status !== 404) throw e;
+  }
+  if (!gen) return {why: `These come from a published archive, and none has been built yet. Build one on the CPU: <code class="di-mono">${build}</code>`};
+  try { return {gen, detail: await diFetch("/api/explorer/obs?" + new URLSearchParams({key, gen}), signal)}; }
+  catch (e) {
+    if (e.name === "AbortError" || e.status !== 404) throw e;
+    const at = generationDate(gen);
+    return {why: `This horn is newer than the last published archive${at ? ` (${at.toLocaleDateString(undefined, {dateStyle: "medium"})})` : ""}. Publish a new one to see it here: <code class="di-mono">${build}</code>`};
+  }
+}
+
 export function missingExplorerGeneration(error, generation) {
   if (error.status !== 404 || !generation) return false;
   const message = `not found: Explorer generation ${generation} is no longer available`;
@@ -906,41 +925,55 @@ function diNavigate(q, updates) {
   for (const [k, v] of Object.entries(updates)) v == null ? p.delete(k) : p.set(k, v);
   location.hash = "#/explorer?" + p.toString();
 }
+
+/** When an archive was published, from its own name ("20261224T110720Z-..."). */
+export function generationDate(gen) {
+  const m = /^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z-/.exec(gen || "");
+  return m ? new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`) : null;
+}
+
+let tabChosen = false;            // the page is drawn again on a tab change: hand the keyboard back to the tab
+/** Wire the tabs of a horn's page, and the design checks where the tab shown has a place for them. */
 export function mountDI(host, q, detail, renderAuxChart, showPairComparison = null) {
-  const seq = ++diSeq, controller = new AbortController();
-  diController = controller;
-  const valid = () => seq === diSeq && host.isConnected && !controller.signal.aborted;
-  const tab = q.get("tab") || "overview", key = q.get("horn"), content = host.querySelector("[data-di-content]");
   const tabs = [...host.querySelectorAll("[data-di-tab]")];
   tabs.forEach((button, i) => {
-    button.addEventListener("click", () => diNavigate(q, {tab: button.dataset.diTab}));
+    button.addEventListener("click", () => { tabChosen = true; diNavigate(q, {tab: button.dataset.diTab}); });
     button.addEventListener("keydown", e => {
       const n = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i + tabs.length - 1) % tabs.length
         : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
       if (n >= 0) { e.preventDefault(); tabs[n].focus(); }
     });
   });
-  host.querySelector(`[id="di-panel-${tab}"] h3`)?.focus();
-  if (tab === "overview") {
-    if (sessionStorage.getItem("hornlab.di.verify") === key) {
-      sessionStorage.removeItem("hornlab.di.verify"); host.querySelector("#hp-verify")?.click();
-    }
-    return;
-  }
-  if (isLiveGeneration(detail.generation)) {
-    content.innerHTML = `<p class="di-note">${tab === "history" ? "Related solves and experiments" : "Design findings and suggested checks"} use the published archive.</p>
-      <p>${publishedSwitchHtml("Check this horn in the published archive")}</p>`;
-    mountPublishedSwitch(content, q);
-    return;
-  }
+  if (tabChosen) { tabChosen = false; tabs.find(b => b.getAttribute("aria-selected") === "true")?.focus({preventScroll: true}); }
+  if (host.querySelector("[data-di-content]")) mountChecks(host, q, detail, renderAuxChart, showPairComparison);
+}
+
+/** Findings, plans and records for one horn. They only exist over a published archive, so a page showing live results
+ *  reads the newest archive that holds the same horn and says which. `page` is the page's own address: a setting made
+ *  here is written into it without drawing the page again. */
+function mountChecks(host, page, shown, renderAuxChart, showPairComparison) {
+  const seq = ++diSeq, controller = new AbortController();
+  diController = controller;
+  const valid = () => seq === diSeq && host.isConnected && !controller.signal.aborted;
+  const tab = page.get("tab"), key = page.get("horn"), content = host.querySelector("[data-di-content]");
+  let q = page, detail = shown;
+  const remount = () => {
+    content.replaceWith(content.cloneNode(false));      // drops this mount's listeners
+    cancelDI();
+    mountChecks(host, page, shown, renderAuxChart, showPairComparison);
+  };
+  const setAddress = updates => {
+    for (const [k, v] of Object.entries(updates)) v == null ? page.delete(k) : page.set(k, v);
+    history.replaceState(history.state, "", "#/explorer?" + page.toString());
+    remount();
+  };
   const fail = e => {
     if (!valid() || e.name === "AbortError") return;
     if (missingExplorerGeneration(e, q.get("gen"))) {
-      const p = new URLSearchParams(q); p.delete("gen");
+      const p = new URLSearchParams(page); p.delete("gen");
       content.innerHTML = `<p class="di-banner" role="alert">This index generation is no longer available. <a href="#/explorer?${esc(p.toString())}">Open the current index</a></p>`;
     } else content.innerHTML = `<p class="di-note" role="alert">${esc(e.message)}</p>`;
   };
-  const params = diParams(q, key);
   const getCached = async (name, url) => {
     const ck = name + "|" + url;
     if (diCache.has(ck)) return diCache.get(ck);
@@ -948,10 +981,21 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
   };
   (async () => {
     try {
+      if (isLiveGeneration(detail.generation)) {
+        const found = await publishedCopy(key, controller.signal);
+        if (!valid()) return;
+        if (!found.detail) { content.innerHTML = `<p class="muted">${found.why}</p>`; return; }
+        q = new URLSearchParams(page); q.set("gen", found.gen); detail = found.detail;
+        const at = generationDate(found.gen), line = host.querySelector("[data-di-source]");
+        content.innerHTML = `<p class="muted">${tab === "history" ? "Reading its records…" : "Working through the checks…"}</p>`;
+        if (line) line.textContent = `read from the archive published ${at ? at.toLocaleString(undefined, {dateStyle: "medium", timeStyle: "short"}) : esc(found.gen)}`;
+      }
+      const params = diParams(q, key);
       if (tab === "history") {
         const hp = new URLSearchParams({key}); if (q.get("gen")) hp.set("gen", q.get("gen"));
-        const history = await getCached("history", "/api/explorer/di/history?" + hp);
-        if (valid()) content.innerHTML = historyHtml(history, q);
+        const record = await getCached("history", "/api/explorer/di/history?" + hp);
+        if (valid()) content.innerHTML = record.index?.status === "ok" ? historyHtml(record, q, {related: false})
+          : `<p class="muted">The companion index for this archive is not built, so its experiments and warm starts cannot be listed.${record.index?.build_command ? ` Build it once, on the CPU: <code class="di-mono">${esc(record.index.build_command)}</code>` : ""}</p>`;
         return;
       }
       const cp = new URLSearchParams(); if (q.get("gen")) cp.set("gen", q.get("gen"));
@@ -963,7 +1007,7 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
       // If the original brief cannot be resolved, select an available user goal explicitly.
       if (!q.get("goal") && report.goal?.status !== "resolved") {
         const hasSelection = ["band_lo", "band_hi", "h_lo", "h_hi", "v_lo", "v_hi"].some(k => q.get(k));
-        diNavigate(q, {goal: hasSelection && caps.goals?.includes("selection") ? "selection" : "explicit"});
+        setAddress({goal: hasSelection && caps.goals?.includes("selection") ? "selection" : "explicit"});
         return;
       }
       // Verify reuses the Overview control, which only exists for an addressable run.
@@ -1017,12 +1061,12 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
       };
       draw();
       content.addEventListener("change", e => {
-        if (e.target.matches("[data-di-goal]")) diNavigate(q, {goal: e.target.value, inv: null, pr: null});
+        if (e.target.matches("[data-di-goal]")) setAddress({goal: e.target.value, inv: null, pr: null});
       });
       content.querySelector("#di-goalform")?.addEventListener("submit", e => {
         e.preventDefault(); const updates = {goal: "explicit", inv: null, pr: null};
         for (const name of DI_GOAL_FIELDS) updates[name] = new FormData(e.currentTarget).get(name) || null;
-        diNavigate(q, updates);
+        setAddress(updates);
       });
       const selectFinding = id => { selected = findings.find(f => f.id === id) || selected; draw(); };
       content.addEventListener("keydown", e => {
@@ -1139,15 +1183,14 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
         const hyp = e.target.closest("[data-di-hyp]");
         if (hyp) { const slot = hyp.closest("[data-finding-id]").querySelector(".di-hyp-slot"); slot.hidden = !slot.hidden; hyp.setAttribute("aria-expanded", String(!slot.hidden)); return; }
         const verify = e.target.closest("[data-di-verify]");
-        if (verify) { sessionStorage.setItem("hornlab.di.verify", key); diNavigate(q, {tab: "overview"}); return; }
+        if (verify) { host.querySelector("#hp-verify")?.click(); return; }
         const tray = e.target.closest("[data-di-tray]");
         if (tray) {
-          let set; try { set = new Set(JSON.parse(sessionStorage.getItem("hornlab.explorer.tray") || "[]")); } catch { set = new Set(); }
-          const keys = [tray.dataset.diTray, tray.dataset.diTrayPartner].filter(Boolean);
-          if (new Set([...set, ...keys]).size > 6) {
-            tray.textContent = "Compare holds at most 6 horns; this pair can still be viewed below";
+          const keys = [tray.dataset.diTray, tray.dataset.diTrayPartner].filter(Boolean), fresh = keys.filter(k => !trayHas(k));
+          if (trayItems().length + fresh.length > TRAY_MAX) {
+            tray.textContent = `Compare holds at most ${TRAY_MAX} horns; this pair can still be viewed below`;
           } else {
-            keys.forEach(k => set.add(k)); sessionStorage.setItem("hornlab.explorer.tray", JSON.stringify([...set])); tray.textContent = "Added to compare";
+            fresh.forEach(k => trayAdd(k)); tray.textContent = "Added to compare";
           }
           const output = tray.closest(".di-prec")?.querySelector("[data-di-comparison]");
           if (output && keys.length === 2 && showPairComparison) showPairComparison(output, keys, q, controller.signal);
@@ -1161,11 +1204,7 @@ export function mountDI(host, q, detail, renderAuxChart, showPairComparison = nu
             const state = await geometryPost("authority");
             if (state.status === "computed") {
               for (const k of [...diCache.keys()]) if (k.startsWith("improve|")) diCache.delete(k);
-              if (valid()) {
-                content.replaceWith(content.cloneNode(false));  // drops this mount's listeners
-                cancelDI();
-                mountDI(host, q, detail, renderAuxChart, showPairComparison);
-              }
+              if (valid()) remount();
             } else if (valid()) status.textContent = "Knob doses are not available for this horn: " + (state.reason || "no reason given");
           } catch (err) {
             if (valid() && err.name !== "AbortError") { status.textContent = err.message; compute.disabled = false; }

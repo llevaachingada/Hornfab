@@ -1,17 +1,25 @@
 // run_page.js — what a run's page says about its horns: the angle the best one holds, what that horn pays points
 // for, which shape numbers mattered, and which other horns the search found. Every function takes the server's
 // answer and returns HTML or plain values; app.js places them on the page. Nothing here ranks across runs.
-import { beamDomain, beamLegendHtml, beamSvg, holdPlaneHtml, windowMiss, wobbleBarHtml, HOLD_FROM_HZ } from "./beam.js";
+import { beamDomain, beamLegendHtml, beamSvg, holdPlaneHtml, windowMiss, wobbleBarHtml, HOLD_FROM_HZ, HOLD_TO_HZ } from "./beam.js";
 import { tip } from "./glossary.js";
+import { trayButtonHtml } from "./tray.js";
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const num = v => typeof v === "number" && Number.isFinite(v);
 const khz = f => f >= 1000 ? `${+(f / 1000).toFixed(f < 9950 ? 1 : 0)} kHz` : `${Math.round(f)} Hz`;
 const PLANES = [["h", "H", "horizontal", "0.9–8 kHz"], ["v", "V", "vertical", "1.6–8 kHz"]];
 
-/** Link to one horn of a run. Run ids write a nested folder as `a~b`; the horn's own key uses the real path. */
+/** A long name cut in its middle, because the names here differ at the end as often as at the start. */
+export function midCutHtml(text, tail = 14) {
+  const s = String(text ?? ""), at = s.length - tail;
+  return at < 4 ? esc(s) : `<span class="mid-cut"><span>${esc(s.slice(0, at))}</span><span>${esc(s.slice(at))}</span></span>`;
+}
+
+/** The key one horn of a run has everywhere. Run ids write a nested folder as `a~b`; the key uses the real path. */
+export const hornKey = (runId, hash) => `runs/${String(runId).replaceAll("~", "/")}/designs/${hash}`;
 export function hornLink(runId, hash, tab = "") {
-  return `#/explorer?horn=${encodeURIComponent(`runs/${String(runId).replaceAll("~", "/")}/designs/${hash}`)}${tab ? `&tab=${tab}` : ""}`;
+  return `#/explorer?horn=${encodeURIComponent(hornKey(runId, hash))}${tab ? `&tab=${tab}` : ""}`;
 }
 
 /** Where this brief lets each plane's ONE angle sit. Only when its range is the same at every scored frequency:
@@ -41,6 +49,29 @@ export function scoredHold(freqs, widths, from, to) {
   const deg = pts.reduce((a, p, i) => a + w[i] * p[1], 0) / W;
   return { deg, wobble: Math.sqrt(pts.reduce((a, p, i) => a + w[i] * (p[1] - deg) ** 2, 0) / W),
            from: pts[0][0], to: pts[pts.length - 1][0], gaps: band.length - pts.length };
+}
+
+/** Each plane's angle and wobble over the band its own brief scores: from the corridor's first scored frequency, else
+ *  that plane's scored onset (`lo`), else the brief's band. Without a stored brief there is only the reading every
+ *  page shares, so it is that number and not a second one. */
+export function heldBy({ freqs, bw_h, bw_v }, { hold = null, profile = null, lo = {}, bandLo = null, bandHi = null } = {}) {
+  const read = (p, widths) => {
+    const pref = profile?.[p + "_pref"], first = Array.isArray(pref) ? pref.findIndex(v => v != null) : -1;
+    const from = first >= 0 ? profile.freqs_hz[first] : lo[p] ?? bandLo ?? null;
+    return from == null && hold?.[p + "_deg"] != null
+      ? { deg: hold[p + "_deg"], wobble: hold[p + "_wobble"], from: p === "h" ? 900 : 1600, to: 8000, gaps: 0 }
+      : scoredHold(freqs, widths, from ?? HOLD_FROM_HZ[p], bandHi || HOLD_TO_HZ);      // a verify solve runs past the scored band
+  };
+  return { h: read("h", bw_h), v: read("v", bw_v) };
+}
+
+/** The sentence above a beamwidth chart: what this plane holds, how far it wanders, and where the brief lets it sit. */
+export function heldSentence(x, plane, window = null) {
+  if (!x) return "Too few solved points in the scored band to say what angle it holds.";
+  const w = window?.[plane], miss = windowMiss(plane, x.deg, window);
+  return `Averages <b>${x.deg.toFixed(0)}°</b> and wobbles <b>±${x.wobble.toFixed(1)}°</b> from ${khz(x.from)} to ${khz(x.to)}`
+    + (w ? `; this brief allows ${w[0]}–${w[1]}°${miss ? `, so it sits <b>${miss}</b>` : ""}` : "")
+    + (x.gaps ? ` (${x.gaps} solved point${x.gaps === 1 ? "" : "s"} there had no measurable width)` : "") + ".";
 }
 
 /** The two headline tiles. `hold` is the reading every page uses (same band in Explorer, Runs and here). Where the
@@ -85,7 +116,7 @@ const WHY = { steadiest: ["steadiest", "Its worse plane wobbles less than any ot
               smallest: ["smallest", "Smallest outer box among the better-scoring half of this run"] };
 
 /** The different horns one run found, by its own score. `rep` is /api/run/<id>/designs. */
-export function runDesignsHtml(rep, { runId, bestHash = "", starred = {}, window = null } = {}) {
+export function runDesignsHtml(rep, { runId, runName = "", bestHash = "", starred = {}, window = null } = {}) {
   const rows = rep?.designs || [];
   if (!rows.length) return `<p class="muted">${rep?.solved ? `${rep.solved} designs solved, but none kept its stored response, so they cannot be drawn or compared here.` : "No design of this run has solved yet."}</p>`;
   const domain = beamDomain(rows.map(r => r.curve), { window }), best = Math.min(...rows.map(r => r.j));
@@ -104,7 +135,7 @@ export function runDesignsHtml(rep, { runId, bestHash = "", starred = {}, window
       <td class="r">${r.dims ? r.dims.map(v => Math.round(v)).join(" × ") : "–"}</td><td class="r"><b>${r.j.toFixed(2)}</b></td>
       <td class="r muted">${r.j > best ? `+${(r.j - best).toFixed(2)}` : "best"}</td>
       <td><span class="rd-horn"><a class="mono" href="${esc(hornLink(runId, r.hash))}">${esc(r.hash)}</a>${star ? `<span class="fav-mark" title="${esc(star)}, owner favorite">★</span>` : ""}${tags}</span></td>
-      <td class="r"><a href="${esc(hornLink(runId, r.hash, "improve"))}" title="Prepare a follow-up search that starts from this horn">Improve</a></td></tr>`;
+      <td class="r rd-do">${trayButtonHtml(hornKey(runId, r.hash), `${runName || r.hash} · ${String(r.hash).slice(0, 6)}`, { small: true })} <a href="${esc(hornLink(runId, r.hash, "improve"))}" title="Prepare a follow-up search that starts from this horn">Improve</a></td></tr>`;
   }).join("")}</tbody></table></div>`;
 }
 
@@ -120,40 +151,42 @@ export function runDesignsNote(rep, window) {
     rep.no_response ? `${n(rep.no_response)} left out: no stored response` : ""].filter(Boolean).join("; ") + `. ${beamLegendHtml({ window, held: !reason })}`;
 }
 
-/** Which terms cost this horn the most, in one sentence. The score is a sum of costs, so a big share is a weakness. */
-export function costSentence(rows) {
+/** Which terms cost a horn the most, in one sentence. The score is a sum of costs, so a big share is a weakness. */
+export function costSentence(rows, who = "the best horn") {
   const paid = rows.filter(r => num(r.best) && r.best > 0).sort((a, b) => b.best - a.best), total = paid.reduce((a, r) => a + r.best, 0);
   if (!paid.length) return "";
   const pct = r => `${Math.round(r.best / total * 100)}%`;
-  return `${paid[0].label} costs the best horn most: ${paid[0].best.toFixed(2)} of its ${total.toFixed(2)} points (${pct(paid[0])})`
+  return `${paid[0].label} costs ${who} most: ${paid[0].best.toFixed(2)} of its ${total.toFixed(2)} points (${pct(paid[0])})`
     + (paid.length > 1 ? `, then ${paid.slice(1, 3).map(r => `${r.label} (${pct(r)})`).join(" and ")}` : "") + ".";
 }
 
-/** Score breakdown as a table: every weighted term, its cost for the best and the starting design, and its share. */
-export function scoreTableHtml(rows) {
+/** Score breakdown as a table: every weighted term, its cost for the horn shown (`best`) and the one it is set against
+ *  (`seed`), and its share. The run page compares its best with its start; a horn's page compares it with its run's best. */
+export function scoreTableHtml(rows, { main = "Best", other = "Start" } = {}) {
   const val = v => num(v) ? v : 0, off = rows.filter(r => r.wLabel === "(w=0)" && !val(r.best) && !val(r.seed)), used = rows.filter(r => !off.includes(r));
   const top = Math.max(...used.flatMap(r => [val(r.best), val(r.seed)]), 1e-9), total = used.reduce((a, r) => a + val(r.best), 0);
   const start = used.some(r => num(r.seed)), bar = (v, cls) => `<i class="${cls}" style="width:${(Math.max(0, val(v)) / top * 100).toFixed(1)}%"></i>`;
-  return `<div class="tbl-wrap"><table class="score-table"><thead><tr><th>Term</th><th class="r">Weight</th><th aria-label="cost bars"></th><th class="r">Best</th>${start ? `<th class="r">Start</th>` : ""}<th class="r">Share</th></tr></thead><tbody>${
+  return `<div class="tbl-wrap"><table class="score-table"><thead><tr><th>Term</th><th class="r">Weight</th><th aria-label="cost bars"></th><th class="r">${main}</th>${start ? `<th class="r">${other}</th>` : ""}<th class="r">Share</th></tr></thead><tbody>${
     used.map(r => `<tr><td>${tip(r.key, esc(r.label))}</td><td class="r muted">${esc(r.wLabel.replace(/^×/, ""))}</td>
       <td class="score-bars">${bar(r.best, "is-best")}${num(r.seed) ? bar(r.seed, "is-start") : ""}</td><td class="r"><b>${num(r.best) ? r.best.toFixed(2) : "–"}</b></td>
       ${start ? `<td class="r muted">${num(r.seed) ? r.seed.toFixed(2) : "–"}</td>` : ""}<td class="r">${total > 0 && num(r.best) ? `${Math.round(r.best / total * 100)}%` : "–"}</td></tr>`).join("")
   }</tbody></table></div>${off.length ? `<p class="cap">Not scored by this brief: ${off.map(r => esc(r.label)).join(", ")}.</p>` : ""}`;
 }
 
-/** The shape numbers the search varied: where the best design sits inside each limit, and what moved the score. */
-export function paramTableHtml(sens, label = esc) {
+/** The shape numbers the search varied: where one design sits inside each limit, and what moved the score. The run page
+ *  marks its best design; a horn's page names itself (`main`) and passes its own numbers as `value`. */
+export function paramTableHtml(sens, label = esc, { main = "Best" } = {}) {
   if (!sens?.length) return `<p class="muted">Not stored for this run: too few solved designs, or no search limits in its config.</p>`;
   const three = v => num(v) ? String(+v.toPrecision(4)) : "–";
-  return `<div class="tbl-wrap"><table class="param-table"><thead><tr><th>${tip("knob", "Parameter")}</th><th class="r">Low</th><th>Best ● and best six ▬</th><th class="r">High</th>
-      <th class="r">Best</th><th colspan="2">${tip("rho", "Influence")}</th><th>${tip("pinned", "At limit")}</th></tr></thead><tbody>${sens.map(p => {
+  return `<div class="tbl-wrap"><table class="param-table"><thead><tr><th>${tip("knob", "Parameter")}</th><th class="r">Low</th><th>${main} ● and best six ▬</th><th class="r">High</th>
+      <th class="r">${main}</th><th colspan="2">${tip("rho", "Influence")}</th><th>${tip("pinned", "At limit")}</th></tr></thead><tbody>${sens.map(p => {
     const at = v => num(v) && p.hi > p.lo ? Math.max(0, Math.min(100, (v - p.lo) / (p.hi - p.lo) * 100)) : null;
-    const b = at(p.best), l = at(p.top_lo), h = at(p.top_hi), rho = num(p.rho) ? p.rho : null;
+    const own = "value" in p ? p.value : p.best, b = at(own), l = at(p.top_lo), h = at(p.top_hi), rho = num(p.rho) ? p.rho : null;
     const pin = [[p.at_lo, "low"], [p.at_hi, "high"]].filter(([n]) => n >= 2).map(([n, w]) => `<span class="${n >= 4 ? "pill bad" : "muted"}" title="${n} of the 6 best designs sit at the ${w} limit${n >= 4 ? ": the search wants to go past it" : ""}">${n}/6 ${w}</span>`).join(" ");
     return `<tr><td class="mono">${label(p.key)}</td><td class="r muted">${three(p.lo)}</td>
-      <td class="pbar" title="${esc(`best ${three(p.best)} between ${three(p.lo)} and ${three(p.hi)}${l != null && h != null ? `; the 6 best designs use ${three(p.top_lo)} to ${three(p.top_hi)}` : ""}`)}"><span>${
+      <td class="pbar" title="${esc(`${main.toLowerCase()} ${three(own)} between ${three(p.lo)} and ${three(p.hi)}${l != null && h != null ? `; the 6 best designs use ${three(p.top_lo)} to ${three(p.top_hi)}` : ""}`)}"><span>${
         l != null && h != null ? `<i style="left:${l.toFixed(1)}%;width:${Math.max(1, h - l).toFixed(1)}%"></i>` : ""}${b != null ? `<b style="left:${b.toFixed(1)}%"></b>` : ""}</span></td>
-      <td class="r muted">${three(p.hi)}</td><td class="r"><b>${three(p.best)}</b></td>
+      <td class="r muted">${three(p.hi)}</td><td class="r"><b>${three(own)}</b></td>
       <td class="r">${rho == null ? "–" : (rho > 0 ? "+" : "") + rho.toFixed(2)}</td>
       <td class="rho" title="${rho == null ? "" : rho > 0 ? "a larger value scored worse" : "a larger value scored better"}"><span><i style="${rho == null ? "" : rho < 0 ? `right:50%;width:${(-rho * 50).toFixed(1)}%` : `left:50%;width:${(rho * 50).toFixed(1)}%`}"></i></span></td>
       <td>${pin}</td></tr>`;

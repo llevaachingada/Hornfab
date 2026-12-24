@@ -28,8 +28,10 @@ import { viewHwCompare } from "./hw_compare.js";
 import { viewHwDsp } from "./hw_dsp.js";
 import { viewExplorer } from "./explorer.js";
 import { mountJump } from "./jump.js";
-import { holdPlaneHtml, windowMiss, wireBeamHover, HOLD_FROM_HZ, HOLD_TO_HZ } from "./beam.js";
-import { costSentence, holdTilesHtml, hornLink, paramTableHtml, runDesignsHtml, runDesignsNote, runWindow, scoredHold,
+import { mountTrayDock, trayButtonHtml } from "./tray.js";
+import { favoritesOfRun, wireFavoriteStar } from "./favorites.js";
+import { holdPlaneHtml, wireBeamHover } from "./beam.js";
+import { costSentence, heldBy, heldSentence, holdTilesHtml, hornKey, hornLink, midCutHtml, paramTableHtml, runDesignsHtml, runDesignsNote, runWindow,
          scoreTableHtml } from "./run_page.js";
 
 // ── XSS helper ─────────────────────────────────────────────────────
@@ -2215,12 +2217,6 @@ function runMatchesText(r, text) {
   return String(text || "").toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
 
-/** A long name cut in its middle, because the names here differ at the end as often as at the start. */
-function midCutHtml(text, tail = 14) {
-  const s = String(text ?? ""), at = s.length - tail;
-  return at < 4 ? esc(s) : `<span class="mid-cut"><span>${esc(s.slice(0, at))}</span><span>${esc(s.slice(at))}</span></span>`;
-}
-
 /** Today's work in elapsed time, anything older as a date. */
 function whenText(iso) {
   const t = new Date(iso);
@@ -2243,11 +2239,12 @@ function runRowHtml(r, fav, sort = "active") {
     r.mode === "verify" ? `<span class="pill warn" title="${esc(r.verify_of_run_id ? `Re-solved designs of ${r.verify_of_run_id} at higher resolution` : "One design solved at higher resolution; no parent run in this folder")}">verify</span>`
       : r.has_inline_verify || r.has_verify_runs ? `<span class="run-ok" title="Some of its designs were re-solved at higher resolution" aria-label="has verified designs">✓<span> verified</span></span>` : "",
     !study && r.study_href ? `<a class="pill" href="${esc(r.study_href)}" title="${esc(r.study_detail || "The study this run belongs to")}">study</a>` : ""].join("");
-  const score = `<span class="muted">${esc(String(r.score_label || "").replace(/^J (v\d+)$/, "$1"))}</span> <b>${fmt(r.best_j)}</b>`;
+  const score = `<span class="run-score"><span class="muted">${esc(String(r.score_label || "").replace(/^J (v\d+)$/, "$1"))}</span> <b>${fmt(r.best_j)}</b></span>`;
   const ch = study ? "–" : betterPct(r.seed_j, r.best_j);
   return `<tr class="run-row${live ? " run-live" : !study && ch === "no change" && r.n > 1 ? " row-flat" : ""}" data-href="${esc(href)}">
     <td class="cut" title="started ${esc(r.started || "–")}, last result ${esc(r.last || "–")}">${live ? `<span class="live-dot" title="writing results now">●</span> ` : ""}${esc(whenText(sort === "date" ? r.started : r.last || r.started))}</td>
-    <td><div class="run-name"><a href="${esc(href)}" title="${esc(r.name)} (${esc(r.id)})">${esc(r.name)}</a>${favoriteMarkHtml(fav)}${short ? `<span class="mono muted">${short}</span>` : ""}${tags ? `<span class="run-tags">${tags}</span>` : ""}</div></td>
+    <td><div class="run-name"><a href="${esc(href)}" title="${esc(r.name)} (${esc(r.id)})">${esc(r.name)}</a>${favoriteMarkHtml(fav)}${short ? `<span class="mono muted">${short}</span>` : ""}${
+      !study && r.best_hash && r.hold ? trayButtonHtml(hornKey(r.id, r.best_hash), `${r.name} · ${String(r.best_hash).slice(0, 6)}`, { small: true }) : ""}${tags ? `<span class="run-tags">${tags}</span>` : ""}</div></td>
     <td>${holdPlaneHtml(r.hold, "h", { letter: false, bar: true })}</td><td>${holdPlaneHtml(r.hold, "v", { letter: false, bar: true })}</td>
     <td class="r">${r.dims ? esc(dimStr(r.dims).replaceAll(" mm", "")) : "–"}</td>
     <td class="r" title="${esc(scoreIdentityLabel(r))}">${score}</td>
@@ -6374,74 +6371,10 @@ function favoriteForRun(favs, runId, bestHash) {
   return id ? (favs.favorites.find(f => f.id === id) || null) : null;
 }
 
-/** Pure: this run's active stars, split by the horn they name. `mine` is the star on the run's best design (or an
- *  entry that names only the run); `others` are stars on other horns of the run, which its best design does not own. */
-function favoritesOfRun(favs, runId, bestHash) {
-  const list = (favs && Array.isArray(favs.favorites) && favs.favorites) || [], byId = id => list.find(f => f.id === id);
-  const all = [...((favs && favs.by_run && favs.by_run[runId]) || []), bestHash && favs && favs.by_hash && favs.by_hash[bestHash]].filter(Boolean).map(byId).filter(Boolean);
-  const here = [...new Set(all)], mine = here.find(f => bestHash && f.design_hash === bestHash) || here.find(f => !f.design_hash) || null;
-  return { mine, others: here.filter(f => f !== mine && f.design_hash) };
-}
-
 /** Pure: the star marker shown next to a run / elite name ("" when not a favorite). */
 function favoriteMarkHtml(fav) {
   if (!fav) return "";
   return `<span class="fav-mark" title="${esc(fav.id)} — owner favorite${fav.title ? ": " + esc(fav.title) : ""}" aria-label="favorite ${esc(fav.id)}">★</span>`;
-}
-
-async function wireFavoriteStar(runId, bestHash, root) {
-  const slot = root.querySelector("#fav-slot");
-  if (!slot) return;
-  let favs;
-  try { favs = await api("/api/favorites"); }
-  catch (e) { slot.innerHTML = `<span class="muted" style="font-size:0.78rem">favorites unavailable: ${esc(e.message)}</span>`; return; }
-  if (root !== currentRoot()) return;
-  const { mine: fav, others } = favoritesOfRun(favs, runId, bestHash);
-  // A star on another horn of this run must not read as a star on the horn shown here.
-  const also = others.map(f => `<a class="fav-other" href="${esc(hornLink(runId, f.design_hash))}" title="${esc(f.title || "")} — ${esc(f.owner_note || "")}">★ ${esc(f.id)} is another horn of this run (${esc(String(f.design_hash).slice(0, 12))}) →</a>`).join("");
-  const err = favs.error ? `<div class="warn-text" style="font-size:0.78rem">FAVORITES.yaml: ${esc(favs.error)}</div>` : "";
-  if (fav) {
-    slot.innerHTML = `${err}<div class="fav-row">
-        <span class="fav-badge on" title="Starred in ${esc(favs.path)}">★ ${esc(fav.id)}</span>
-        <span class="fav-title">${esc(fav.title || "")}</span>
-        <button class="btn-sm" id="fav-unstar" title="Retires the entry (status: retired); the registry never deletes">Un-star…</button>${also}
-      </div>
-      ${fav.owner_note ? `<blockquote class="fav-note">${esc(fav.owner_note)}</blockquote>` : ""}
-      <div class="fav-form" id="fav-form" hidden>
-        <label for="fav-note-in">Why remove the star? (saved as <code>retired_note</code>)</label>
-        <textarea id="fav-note-in" rows="2"></textarea>
-        <div class="fav-actions"><button class="btn-sm primary" id="fav-save">Retire ${esc(fav.id)}</button>
-          <button class="btn-sm" id="fav-cancel">Cancel</button><span class="hint" id="fav-msg" role="status"></span></div>
-      </div>`;
-  } else {
-    slot.innerHTML = `${err}<div class="fav-row">
-        <button class="fav-badge" id="fav-star" title="Add this run's best design to ${esc(favs.path)}">☆ Star this horn</button>${also}
-      </div>
-      <div class="fav-form" id="fav-form" hidden>
-        <label for="fav-note-in">Owner note — why this horn? (saved as <code>owner_note</code>)</label>
-        <textarea id="fav-note-in" rows="3" placeholder="e.g. best directivity plots I've seen; H and V clearly distinct"></textarea>
-        <label for="fav-title-in">Title (optional)</label>
-        <input id="fav-title-in" type="text" placeholder="defaults to config name + design hash">
-        <div class="fav-actions"><button class="btn-sm primary" id="fav-save">Star ${esc(bestHash || "best design")}</button>
-          <button class="btn-sm" id="fav-cancel">Cancel</button><span class="hint" id="fav-msg" role="status"></span></div>
-      </div>`;
-  }
-  const form = slot.querySelector("#fav-form");
-  const opener = slot.querySelector(fav ? "#fav-unstar" : "#fav-star");
-  opener.addEventListener("click", () => { form.hidden = false; slot.querySelector("#fav-note-in").focus(); });
-  slot.querySelector("#fav-cancel").addEventListener("click", () => { form.hidden = true; });
-  slot.querySelector("#fav-save").addEventListener("click", async () => {
-    const msg = slot.querySelector("#fav-msg");
-    const note = slot.querySelector("#fav-note-in").value.trim();
-    if (!note) { msg.textContent = "A note is required."; return; }
-    msg.textContent = "Saving…";
-    const titleIn = slot.querySelector("#fav-title-in");
-    const body = fav ? { action: "retire", id: fav.id, note }
-                     : { action: "star", run_id: runId, owner_note: note, title: titleIn ? titleIn.value.trim() : "" };
-    const r = await post("/api/favorites", body);
-    if (r && r.ok) { wireFavoriteStar(runId, bestHash, root); }
-    else msg.textContent = (r && r.error) || "Save failed.";
-  });
 }
 
 /** The one breakdown row that is not a scoring term; every other label comes from the glossary. */
@@ -6532,6 +6465,7 @@ async function viewRunDetail(id) {
       <div class="run-head">
         <h2>${esc(sum.name || id)}</h2>
         <span class="run-head-tags">${runModeBadgesHtml(sum, runIsLive(sum))}</span>
+        ${unsolved ? "" : trayButtonHtml(hornKey(id, best), `${sum.name || id} · ${String(best).slice(0, 6)}`)}
         <div id="fav-slot" class="fav-slot"></div>
         <p class="run-head-meta">${facts} ${provBadges}</p>
         ${runParentLineHtml(sum).replace(/^<br>/, "")}
@@ -6719,7 +6653,7 @@ async function viewRunDetail(id) {
     </div>`;
 
   wireScrollHints(ROOT);   // gate-audit tables: reveal the scroll hint when clipped
-  if (best) wireFavoriteStar(id, best, ROOT);   // owner star toggle (docs/favorites/FAVORITES.yaml)
+  if (best) wireFavoriteStar(ROOT.querySelector("#fav-slot"), id, best);   // owner star toggle (docs/favorites/FAVORITES.yaml)
 
   // KPI strip: what the best horn does, then what was asked of it and how the search ran.
   // Name the fidelity on every score: a screen "best" is not a verified best (GUI plan G12/F6).
@@ -6805,19 +6739,8 @@ async function viewRunDetail(id) {
     return pairs.reduce((a, [, v]) => a + v, 0) / pairs.length;
   }
 
-  // The band this brief scores one plane over: its corridor's first scored frequency, else the plane's onset.
-  function scoredFrom(plane) {
-    const pref = sv && sv.profile ? sv.profile[plane + "_pref"] : null, first = Array.isArray(pref) ? pref.findIndex(v => v != null) : -1;
-    return first >= 0 ? sv.profile.freqs_hz[first] : scoreLoFor(plane) ?? t.band_lo_hz ?? null;
-  }
-  // Without a stored brief there is only the reading every page shares, so it is that number and not a second one.
-  function heldBy(plane) {
-    const from = scoredFrom(plane), hold = sum.hold || {}, to = t.band_hi_hz || HOLD_TO_HZ;      // a verify solve runs past the scored band
-    return from == null && hold[plane + "_deg"] != null
-      ? { deg: hold[plane + "_deg"], wobble: hold[plane + "_wobble"], from: plane === "h" ? 900 : 1600, to: 8000, gaps: 0 }
-      : scoredHold(F, B["bw_" + plane], from ?? HOLD_FROM_HZ[plane], to);
-  }
-  const held = { h: heldBy("h"), v: heldBy("v") };
+  const held = heldBy({ freqs: F, bw_h: B.bw_h, bw_v: B.bw_v }, { hold: sum.hold, profile: sv && sv.profile,
+    lo: { h: scoreLoFor("h"), v: scoreLoFor("v") }, bandLo: t.band_lo_hz, bandHi: t.band_hi_hz });
   const askedWindow = runWindow(sv && sv.profile);
   document.getElementById("kpi-strip").innerHTML = holdTilesHtml(sum.hold, held, askedWindow) + lead.join("");
   document.getElementById("run-facts").innerHTML = kpis.filter(Boolean).join("");
@@ -6827,11 +6750,11 @@ async function viewRunDetail(id) {
     api(`/api/run/${encodeURIComponent(id)}/designs?limit=8`).then(async rep => {
       const starred = (await favs).by_hash || {};
       if (here !== currentRoot() || !box.isConnected) return;
-      box.innerHTML = runDesignsHtml(rep, { runId: id, bestHash: best, starred, window: askedWindow });
+      box.innerHTML = runDesignsHtml(rep, { runId: id, runName: sum.name, bestHash: best, starred, window: askedWindow });
       note.innerHTML = runDesignsNote(rep, askedWindow);
       box.addEventListener("click", ev => {
         const row = ev.target.closest("tr[data-href]");
-        if (row && !ev.target.closest("a") && !String(getSelection())) location.hash = row.dataset.href;
+        if (row && !ev.target.closest("a,button") && !String(getSelection())) location.hash = row.dataset.href;
       });
       wireBeamHover(box);
     }).catch(e => { if (box.isConnected) box.innerHTML = `<p class="muted">This run's designs could not be read: ${esc(e.message)}</p>`; });
@@ -6942,15 +6865,6 @@ async function viewRunDetail(id) {
   function drawBwCharts() {
     // Owner goal: the horn must hold ONE constant angle. Say whether this brief scores that, and how steady the best is.
     const steady = !!(d.objective && d.objective.constancy);
-    // The sentence above each chart, over the band this brief scores (the tiles at the top use one fixed band).
-    function leadHtml(plane) {
-      const x = held[plane], w = askedWindow && askedWindow[plane];
-      if (!x) return B.bw_h ? `Too few solved points in the scored band to say what angle it holds.` : "";
-      const miss = windowMiss(plane, x.deg, askedWindow);
-      return `Averages <b>${x.deg.toFixed(0)}°</b> and wobbles <b>±${x.wobble.toFixed(1)}°</b> from ${fmtHz(x.from)} to ${fmtHz(x.to)}`
-        + (w ? `; this brief allows ${w[0]}–${w[1]}°${miss ? `, so it sits <b>${miss}</b>` : ""}` : "")
-        + (x.gaps ? ` (${x.gaps} solved point${x.gaps === 1 ? "" : "s"} there had no measurable width)` : "") + ".";
-    }
     const th = t.coverage_h_deg, tv = t.coverage_v_deg;
     // Caption text: the historical wording for runs without the additive payload; the truthful
     // scored-target wording (P0) whenever scoring_view is present.  Old runs render unchanged.
@@ -7070,7 +6984,7 @@ async function viewRunDetail(id) {
       // Its own average as one level line: the eye sees the wobble as the distance from it.
       const own = held[plane];
       if (own && B[key]) seriesList.push({ pts: [[own.from, own.deg], [own.to, own.deg]], color: css("--best"), w: 1, dash: true, markers: false, hover: false });
-      document.getElementById(plane === "h" ? "lead-bwh" : "lead-bwv").innerHTML = leadHtml(plane);
+      document.getElementById(plane === "h" ? "lead-bwh" : "lead-bwv").innerHTML = B.bw_h ? heldSentence(held[plane], plane, askedWindow) : "";
       document.getElementById(plane === "h" ? "leg-bwh" : "leg-bwv").innerHTML = `<span><i style="color:var(--best)"></i>best</span>`
         + (own ? `<span><i style="color:var(--best)" class="dash"></i>its own average, ${own.deg.toFixed(0)}°</span>` : "")
         + (showStart() && S[key] ? `<span><i style="color:var(--seed)"></i>start</span>` : "");
@@ -8185,10 +8099,10 @@ async function viewCompare() {
     const dA = cmp.a || {}, dB = cmp.b || {};
     const FA = dA.freqs || [], FB = dB.freqs || [];
     const F = FA.length ? FA : FB;
-    // The brief band rides in each side's solve-group fingerprint (freqs_hz identity); fall back
-    // to the historical default only when an older response carries no identity.
+    // The brief band rides in each side's solve-group fingerprint (freqs_hz identity). An older
+    // response carries none: the axis then spans the solved points, never an invented band.
     const gIdent = (cmp.group_a && cmp.group_a.freqs_hz) || (cmp.group_b && cmp.group_b.freqs_hz) || {};
-    const band = [gIdent.band_lo_hz ?? 700, gIdent.band_hi_hz ?? 5500];
+    const band = [gIdent.band_lo_hz, gIdent.band_hi_hz];
     const xlim = freqAxisLimits(band, F);          // same full-band axis as run detail
     const f0c = Number(cmp.f0_hz ?? (cmp.target || {}).f0_hz ?? dA.f0_hz ?? dB.f0_hz);
     const f0Compare = isFinite(f0c) && f0c > 0 ? f0c : null;
@@ -10100,7 +10014,7 @@ document.addEventListener("click", async ev => {
   setTimeout(() => { btn.textContent = was; }, 2000);
 });
 document.addEventListener("DOMContentLoaded", startNavRunPill, { once: true });
-document.addEventListener("DOMContentLoaded", () => mountJump({ api }), { once: true });
+document.addEventListener("DOMContentLoaded", () => { mountJump({ api }); mountTrayDock(document.getElementById("tray-dock")); }, { once: true });
 
 // Redraw charts on theme change. route() replaces #view-root, so snapshot scroll and
 // filter/form state, re-render, then restore once the async view has settled. The one

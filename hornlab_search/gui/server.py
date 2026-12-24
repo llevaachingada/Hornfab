@@ -154,6 +154,16 @@ class App:
                 extra_roots=self._extra_study_roots)
         return self._study_index_obj
 
+    def _explorer_view(self, pinned: str | None):
+        """The Explorer snapshot a request reads: the pinned generation exactly (404 when it is gone), else the live
+        index when it is ready, else the published one. A setup is prepared from the same view its page came from."""
+        from ..explorer import query as EX
+        if pinned is None and self._live_view is not None:
+            snap = self._live_view.current()[0]
+            if snap is not None:
+                return snap
+        return EX.load_snapshot(self.root, generation=pinned)
+
     def _study_href(self, study_id: str) -> str | None:
         """The page of the study that proposed a run's designs; None when no registry here holds it."""
         try:
@@ -492,11 +502,7 @@ class App:
                 # It always needs a published generation (a live row has no sealed cohort).
                 from ..design_intelligence import http as DIH
                 return DIH.get(self.root, EX.load_snapshot(self.root, generation=pinned), parts[2:], q)
-            snap = None
-            if pinned is None and self._live_view is not None:
-                snap = self._live_view.current()[0]
-            if snap is None:
-                snap = EX.load_snapshot(self.root, generation=pinned)
+            snap = self._explorer_view(pinned)
             if parts == ["explorer", "meta"]:
                 return EX.meta(snap)
             if parts == ["explorer", "query"]:
@@ -510,6 +516,8 @@ class App:
                                             resolve=lambda rid: D._direct_run_path(self.runs, rid) is not None)
                 from ..explorer import launchpad as LP
                 det["lineage"] = LP.lineage(self.root, snap, det["observation"]["key"])
+                rid = det["links"].get("run_id")
+                det["run"] = D.run_labels(self.runs, [rid]).get(rid) if rid else None
                 return det
             if parts == ["explorer", "manifest"]:
                 return EX.manifest(snap, q)
@@ -734,6 +742,14 @@ class App:
             from .data_run_designs import run_designs
             return run_designs(D._resolve_run(self.runs, parts[1]), limit=_q_int(q, "limit", 8),
                                keep=FAV.load_favorites(self.root)["by_hash"])
+        if head == "run" and len(parts) == 4 and parts[2] == "horn":
+            # One design as its own run sees it (place, score terms, limits); works before any index holds it.
+            from . import data_horn as DH
+            return DH.horn_in_run(D._resolve_run(self.runs, parts[1]), parts[1], parts[3],
+                                  tier=_q_str(q, "tier", "") or "screen")
+        if head == "horn" and len(parts) == 3 and parts[2] == "follow-ups":
+            from . import data_horn as DH
+            return {"follow_ups": DH.follow_ups(self.root, self.runs, parts[1])}
         if head == "campaigns":
             return D.list_campaigns(self.runs)
         if head == "campaign" and len(parts) == 2:
@@ -1135,9 +1151,9 @@ class App:
         if head == "explorer" and len(parts) == 2 and parts[1] in ("draft", "save-draft"):
             # Horn Explorer launchpad: draft + CPU checks, or save the checked draft to
             # examples/explorer/ (never overwrites, never launches; launching is POST /api/jobs).
-            from ..explorer import launchpad as LP, query as EX
+            from ..explorer import launchpad as LP
             b = body or {}
-            snap = EX.load_snapshot(self.root, generation=str(b.get("gen") or "") or None)
+            snap = self._explorer_view(str(b.get("gen") or "") or None)      # the view the page was read from
             kw = {k: b[k] for k in ("range_frac", "sigma0", "budget", "bounds", "apply_size_policy", "goal", "policy",
                                     "brief_override")
                   if k in b}
@@ -1152,7 +1168,8 @@ class App:
             action = str((body or {}).get("action") or "")
             if action == "star":
                 return FAV.star_run(self.root, self.runs, str(body.get("run_id") or ""),
-                                    str(body.get("owner_note") or ""), body.get("title"))
+                                    str(body.get("owner_note") or ""), body.get("title"),
+                                    design_hash=str(body.get("design_hash") or "") or None)
             if action == "retire":
                 return FAV.retire_favorite(self.root, str(body.get("id") or ""),
                                            str(body.get("note") or ""))
