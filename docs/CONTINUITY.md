@@ -1,5 +1,29 @@
 # CONTINUITY
 
+## 2026-12-24 07:05 ET (HF metric audit) - H/V sound, not an artifact; premise corrected; v4 consistent with cohort
+
+- **Independent `horn-verifier` audit returned** (read-only; packet:
+  `docs/evidence/campaign_rev6_2026-12-12/science/HF_METRIC_AUDIT_2026-12-24.md`). H/V widths are
+  sound measurements of the computed field, **not** a balloon/source artifact: H/V come from the
+  cuts (balloon feeds DI only); a 25.4 vs 36 mm exit control moves H by 12 deg; the steepest H
+  narrowing is 8-10 kHz, below the 11.62 kHz cut-on. The source bracket only plausibly binds at the
+  top of the band (+/-5 deg H, +/-7-10 deg V).
+- **Premise corrected:** H narrows monotonically from 7-8 kHz; 11.62 kHz is the throat (0,1)
+  cut-on/source-validity boundary, not the collapse onset. The "H rms 26-29 at 8 kHz" is a band
+  statistic over 8-17.96 kHz; the 8 kHz bin is 69.8-72.6 deg across the 21 designs. The 8 kHz angle
+  is the same physical angle as the corridor, but the bars differ (corridor 75/85 soft vs HF hard
+  <65 + rms>6 vs W1 mean).
+- **v4 `wrap220` re-measured:** H rms **26.65** over 8-16 kHz, V rms **11.20**, H collapse True,
+  V collapse False; consistent with the 21-design cohort (21 H, 0 V, V min 35.69-36.50). Its HF row
+  is the v1 `bw` series, **not** a frozen `hf_report_v1` row: the 16 kHz grid top is below the
+  17.96 kHz report edge (`unsupported`), so it is a truncated-band diagnostic; the 16x32 balloon
+  under-resolves DI above 12.5 kHz.
+- **Correct statement:** "the 36 mm-throat Home family cannot hold 80 deg above ~8 kHz under an
+  ideal piston; >=11.6 kHz carries a +/-5 deg excitation bracket" - not "all HF designs collapse
+  above 11.6 kHz". The v4 evidence note was corrected and links the audit.
+- **Remaining gaps:** distance/far-field convergence (needs a solve; NOT TESTED) and the
+  balloon-extracted H cut vs the 73-point cut (CPU-only falsifier; NOT TESTED).
+
 ## 2026-12-24 06:55 ET (owner decision) - size gate removed; reference-speaker data published
 
 - **Owner decision (this conversation): the pre-commit 10 MB/size limit is removed.** Evidence
