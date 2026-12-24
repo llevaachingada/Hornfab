@@ -1,5 +1,18 @@
 # CONTINUITY
 
+## 2026-12-24 06:55 ET (owner decision) - size gate removed; reference-speaker data published
+
+- **Owner decision (this conversation): the pre-commit 10 MB/size limit is removed.** Evidence
+  data is committed; the generated/data path ban (`runs/`, caches, `scratch_*`), the skills-mirror
+  check, the BOM check and the CONTINUITY/ISSUES push rule are unchanged. `git_gate.py`'s
+  `staged_problems` now takes staged paths only; its test renamed
+  (`test_staged_problems_block_data_paths_only`), expectations narrowed to the two banned paths —
+  this is the owner-directed policy change, not a test weakening.
+- Published the three previously gated reference-speaker artifacts: `family_table.csv`,
+  `land_pool.npz`, `pool.npz` (~50 MB) under `docs/evidence/reference_speaker_2026-12-14/data/`.
+- `tests/test_agent_tooling.py` 11/11 pass after the change; gate smoke `git_gate.py pre-commit`
+  exits 0 with the >10 MB files staged.
+
 ## 2026-12-24 06:40 ET (parent integrator) - pre-push checkpoint for the cloud agent
 
 - Landed the PR #90 CI-repair leftovers that the 06:15 Lane A check-in commit (fce612e0) skipped:

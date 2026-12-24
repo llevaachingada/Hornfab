@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-24 06:55 ET - size gate removed by owner decision (CLOSED)
+
+- The pre-commit 10 MB/size limit in `tools/agent/git_gate.py` is removed (owner direction:
+  evidence data must be publishable). Generated/data-path, skills-mirror and BOM checks remain.
+  Reference-speaker `family_table.csv` / `land_pool.npz` / `pool.npz` are now committed.
+
 ## 2026-12-22 20:20 ET - PR #90 CI repair; quarter-mesh placement (OPEN)
 
 - PR #90: CI root causes fixed in this commit; merge waits for green CI. GitHub open issues: none.
