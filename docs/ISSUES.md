@@ -2,7 +2,7 @@
 
 ## 2026-12-24 - README scope (CLOSED)
 
-Condensed #92 to a project overview, Explorer preview, capabilities, attribution and links. Documentation only.
+Updated #92 to cover parametric search, reuse of stored simulations and installed modeling alongside the Explorer preview and solver credits. Documentation only.
 
 ## 2026-12-24 - README archive example (CLOSED)
 
