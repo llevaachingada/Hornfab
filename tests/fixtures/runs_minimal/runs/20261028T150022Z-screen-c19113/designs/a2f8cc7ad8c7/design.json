@@ -1,0 +1,54 @@
+{
+ "design_hash": "a2f8cc7ad8c7",
+ "family": "FREEFORM",
+ "generator": {
+  "brief": "b3a_pa_90x90_400_square_v4",
+  "brief_hash": "01a2a95c645e",
+  "derived": {},
+  "knobs": {
+   "g_L_mm": 198.6024106414,
+   "g_a_h_deg": 47.3000842276,
+   "g_a_v_deg": 46.9839140881,
+   "g_k": 1.2288016041,
+   "g_r_lip_mm": 25.9663843385,
+   "g_ripple_amp_mm": 11.3318267083,
+   "g_ripple_lobes": 10.0,
+   "g_ripple_start": 0.3001059218,
+   "g_wrap_cos_amp": 0.3743281508,
+   "g_wrap_deg": 117.891047898
+  },
+  "name": "grid",
+  "spec": {
+   "n_phi": 25,
+   "n_s": 40,
+   "name": "grid",
+   "rows": {
+    "type": "osse_rollback"
+   },
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ },
+ "params": {
+  "grid": {
+   "knobs": {
+    "g_L_mm": 198.6024106414,
+    "g_a_h_deg": 47.3000842276,
+    "g_a_v_deg": 46.9839140881,
+    "g_k": 1.2288016041,
+    "g_r_lip_mm": 25.9663843385,
+    "g_ripple_amp_mm": 11.3318267083,
+    "g_ripple_lobes": 10.0,
+    "g_ripple_start": 0.3001059218,
+    "g_wrap_cos_amp": 0.3743281508,
+    "g_wrap_deg": 117.891047898
+   },
+   "n_phi": 25,
+   "n_s": 40,
+   "rows": {
+    "type": "osse_rollback"
+   },
+   "wall_thickness_mm": 3.0
+  }
+ }
+}

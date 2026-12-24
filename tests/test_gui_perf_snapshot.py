@@ -76,7 +76,14 @@ def test_leaders_walks_runs_and_briefs_at_most_once_per_call(perf_repo, monkeypa
     assert len(brief_calls) == 1, "the briefs were not read at all: a cache is hiding the parse"
     first = (len(auto_calls), len(brief_calls))
 
-    # A second call is a second request: the snapshot is per-call, never a module-level cache.
+    # Inside the TTL (b24e52f1, 2026-12-15) a repeat request is answered without a second walk.
+    [row] = D.leaders(runs)
+    assert row["campaign_id"] == AUTO_ID
+    assert (len(auto_calls), len(brief_calls)) == first
+
+    # Past the TTL everything is read again: the snapshot itself never outlives one call.
+    D._LEADERS_CACHE.clear()
+    assert D._LEADERS_TTL_S <= 30.0
     [row] = D.leaders(runs)
     assert row["campaign_id"] == AUTO_ID
     assert len(brief_calls) == first[1] + 1

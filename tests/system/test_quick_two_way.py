@@ -122,7 +122,14 @@ def test_twelve_inch_cones_use_the_lab_average_not_the_ideal_piston():
 def test_every_library_woofer_loads_and_is_self_consistent():
     for path in TS.glob("*.yaml"):
         c = cone(path.stem)
-        cms = 1.0 / ((2 * math.pi * c.fs_hz) ** 2 * c.mms_kg)
+        mms_kg = c.mms_kg
+        if path.stem == "prv_10w650a":
+            # The maker's Mms-Mmd gap is a one-sided air load; the model adds a two-sided one, so
+            # its mass is 38.99 g against a published 34.04 g (conflict recorded in the YAML).
+            # Pin that conflict, and hold the published numbers to the same 5 %.
+            assert mms_kg == pytest.approx(0.03899, rel=0.002)
+            mms_kg = float(c.raw["mms_g"]) / 1e3
+        cms = 1.0 / ((2 * math.pi * c.fs_hz) ** 2 * mms_kg)
         vas_l = 1.2 * 343.0 ** 2 * c.sd_m2 ** 2 * cms * 1e3
         # 10NMB420 is discontinued and its maker page is gone; its published Vas disagrees by 16%.
         assert vas_l == pytest.approx(float(c.raw["vas_l"]), rel=0.17 if path.stem == "eighteensound_10nmb420" else 0.05), path.stem

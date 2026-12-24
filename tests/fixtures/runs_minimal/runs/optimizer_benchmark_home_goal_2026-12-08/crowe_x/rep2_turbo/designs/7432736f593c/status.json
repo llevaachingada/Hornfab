@@ -1,0 +1,79 @@
+{
+ "cached": false,
+ "error": "",
+ "key": "7432736f593c-8e789cd0deef-f24e7c3251dd",
+ "kind": "",
+ "mode": "screen",
+ "objective": 4.142754243443774,
+ "ok": true,
+ "seconds": {
+  "mesh": 1.0168372999760322,
+  "solve": 19.02815290002036,
+  "total": 20.910338799993042
+ },
+ "size_feasibility": {
+  "accuracy": "mesh_bounds",
+  "candidate_fit": "inside",
+  "depth_mm": 214.1072150376845,
+  "descriptor_id": "mesh-size-v1-aa18f6ab2c3759fb",
+  "envelope_volume_mm3": 38956238.01535799,
+  "height_mm": 356.3251093374514,
+  "manufacturing_feasibility": "unassessed",
+  "max_utilization": 1.021243432651326,
+  "mouth_aperture": {
+   "height_mm": 338.00555534806125,
+   "source": "sampled_terminal_inner_rim_projection",
+   "width_mm": 491.22338946305985
+  },
+  "n_dof": 3415,
+  "policy_id": "envelope-v1-b5143a85eea60b64",
+  "product_fit": "outside",
+  "product_margins": {
+   "depth": -0.2863092832077183,
+   "height": -0.08634587349371436,
+   "width": 0.021243432651326
+  },
+  "solid_volume_mm3": null,
+  "source": "solved_mesh_bbox",
+  "status": "mesh_measured",
+  "surface_identity": {
+   "design_hash": "7432736f593c",
+   "mesh_spec_hash": "8e789cd0deef"
+  },
+  "surface_scope": "freestanding_solve_domain",
+  "width_mm": 510.621716325663
+ },
+ "terms": {
+  "J_acoustic": 3.962240871119204,
+  "cd_di_std": 0.3097511114622414,
+  "cd_lw": 0.13059272728269075,
+  "cd_nacc": 0.09115917781937766,
+  "cd_omega_2pi": 0.7802931974065408,
+  "cd_status_code": 0.0,
+  "constancy": 0.4896017363613614,
+  "cov_profile": 0.024928069135884422,
+  "di_estimated": 0.0,
+  "di_roughness": 0.3862310517561544,
+  "diag": 0.703970857962189,
+  "dislope": 0.5648609781079892,
+  "distd": 0.7511803439049021,
+  "f11_hz": 5600.0,
+  "flat": 0.983688234323688,
+  "flat_cv": 0.5419218496978082,
+  "hf_floor": 0.0,
+  "lfp20_hz": 710.6961518342811,
+  "lfp50_hz": 1069.4992735663484,
+  "load": 1.5947461233968083,
+  "loaded_hi_hz": 5600.0,
+  "n_in_band": 22,
+  "n_nan": 0,
+  "oa_excess_raw": 30.0,
+  "offaxis_smooth": 0.5495376984038519,
+  "penalty": 0.0,
+  "rez_min_from_fx": 0.3589559542935838,
+  "rip": 0.0881007878505992,
+  "size_penalty": 0.18051337232456943,
+  "size_utilization": 1.021243432651326,
+  "total": 3.962240871119204
+ }
+}

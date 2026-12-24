@@ -1,0 +1,88 @@
+{
+ "schema": "hornlab-two-way-library-v1",
+ "horn": "FAV-001",
+ "design_hash": "4140768780f0",
+ "title": "Crowe-X on OS-SE CD (v11 completion best)",
+ "box": "12in",
+ "box_parameters": {
+  "cap_diameter_m": 0.05,
+  "cone_depth_m": 0.04,
+  "depth_m": 0.42,
+  "height_m": 0.62,
+  "width_m": 0.42,
+  "wall_m": 0.018,
+  "port_area_m2": 0.002827433388,
+  "port_length_m": 0.22,
+  "port_nfr": 0.12,
+  "port_roundover_m": 0.008,
+  "port_wall_m": 0.003,
+  "port_y_m": -0.13,
+  "surround_width_m": 0.012,
+  "driver_diameter_m": 0.26050655986823856,
+  "driver_y_m": 0.14
+ },
+ "horn_translation_m": [
+  0.0,
+  0.5551309533613076,
+  -0.26047676022141175
+ ],
+ "frame_origin_m": [
+  0.0,
+  0.5551309533613076,
+  0.0
+ ],
+ "cone_center_m": [
+  0.0,
+  0.14,
+  0.0
+ ],
+ "port_center_m": [
+  0.0,
+  -0.13,
+  0.0
+ ],
+ "mesh": {
+  "points": 16214,
+  "triangles": 32420,
+  "tags": {
+   "1": 30794,
+   "2": 72,
+   "3": 1142,
+   "4": 412
+  },
+  "edge_mm": {
+   "median": 12.62,
+   "p99": 16.0,
+   "max": 19.33
+  },
+  "bbox_m": [
+   -0.29368,
+   -0.31,
+   -0.42,
+   0.29368,
+   0.78026,
+   0.0
+  ],
+  "sha256": "cd0c0867ef594ee8912cb0f884ddbaf1434ba3bc046c392b6170f83157c4abce"
+ },
+ "f_max_hz": 4000.0,
+ "elements_per_wavelength": 6.0,
+ "status": "solved",
+ "seconds": 435.1,
+ "distance_m": 10.0,
+ "dofs": 16214,
+ "tag_areas_m2": {
+  "2": 0.0009921324185084392,
+  "3": 0.057372874440838724,
+  "4": 0.0059926114422008386
+ },
+ "frequencies": 51,
+ "drive": "one surface at a time, unit axial ACCELERATION (solver basis); multiply by -i*omega for unit velocity",
+ "solver_meta": {
+  "cuda_fused": true,
+  "source_motion": "axial",
+  "spl_reference": "absolute dB re 20 uPa for unit normal acceleration of tag 2",
+  "angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, +Y on vertical",
+  "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)"
+ }
+}

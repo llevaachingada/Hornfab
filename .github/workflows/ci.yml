@@ -57,7 +57,7 @@ jobs:
           # QD/CMA-ME tests (incl. the failure-isolation safety suite) need ribs: pinned [qd] extra.
           python -m pip install "ribs==0.12.0"
           # Phase-2 surrogate tests need CPU torch (otherwise they importorskip).
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "torch>=2.4,<2.16" --index-url https://download.pytorch.org/whl/cpu
           # 2026-11-28: ~475 tests import the mesher (geometry generators, GUI previews, system) or
           # the BO stack (metric-aware BO). They were red in CI, not gated. Install the same pinned
           # mesher fork as pyproject.toml (pulls gmsh + meshio) and the pinned [bayes] extra (CPU torch above).

@@ -344,7 +344,8 @@ def test_terms_keep_fitness_identity_and_never_impersonate_j_v11():
 # ---------------------------------------------------------------- saved-response replay
 
 #: The real 2026-12-11 P1 / neck-screen cohort: five multi-row runs plus the twelve
-#: single-row neck runs (127 stored responses in total).
+#: single-row neck runs. 127 responses were stored when this was written; the multi-row runs then
+#: continued overnight (669 on 2026-12-22). Every stored response is replayed; 127 is the floor.
 _COHORT_RUNS = (
     "20261211T002017Z-screen-ad8ae2",
     "20261211T003653Z-screen-b5551e",
@@ -381,7 +382,7 @@ def _recorded_terms(run: str) -> dict[str, dict]:
 @pytest.mark.skipif(not _COHORT_RESPONSES,
                     reason="requires the local 2026-12-11 campaign responses (runs/ is not in the checkout)")
 def test_replay_equality_on_all_saved_cohort_responses():
-    assert len(_COHORT_RESPONSES) == 127
+    assert len(_COHORT_RESPONSES) >= 127
     recorded = {run: _recorded_terms(run) for run in _COHORT_RUNS}
     checked_fitness_rows = 0
     for path in _COHORT_RESPONSES:
@@ -417,4 +418,4 @@ def test_replay_equality_on_all_saved_cohort_responses():
             assert row_terms["fit_raw"] == pytest.approx(new_terms["fit_raw"], rel=0.0, abs=1e-12)
             assert "J_v11" in row_terms
             assert np.isfinite(row_terms["J_v11"])
-    assert checked_fitness_rows == 85
+    assert checked_fitness_rows >= 85  # 485 on 2026-12-22, see _COHORT_RUNS

@@ -19,6 +19,7 @@ import dataclasses
 import hashlib
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -390,6 +391,7 @@ def test_a_verified_pose_with_a_canonical_absolute_path_reopens_without_a_solve(
     assert read(pose_offset_mm=(0.0, -103.0, 80.0)) is None
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="backslash paths and mklink junctions are Windows-only")
 def test_portable_pose_path_maps_relative_canonical_and_runtime_spellings(tmp_path, monkeypatch):
     """The provenance spelling is keyed on the resolved location, not the separator/path form."""
     root = tmp_path / "repo"

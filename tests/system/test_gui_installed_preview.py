@@ -126,6 +126,26 @@ def test_positive_draft_placement_change_stale_and_fit_refusal():
     json.dumps(fit, allow_nan=False)
 
 
+def test_draft_preview_refuses_when_the_recorded_horn_mesh_is_missing(monkeypatch):
+    """A lost horn mesh is a refusal; the run's quarter mesh would shift the horn by 156 mm."""
+    from hornlab_search.system import component_assembly as CA
+
+    real = CA._read_json_optional
+
+    def moved(path):
+        record = real(path)
+        if isinstance(record, dict) and isinstance(record.get("pose"), dict):
+            record = {**record, "pose": {**record["pose"],
+                                         "horn_mesh_path": "system_runs/gone/horn_full.msh"}}
+        return record
+
+    monkeypatch.setattr(CA, "_read_json_optional", moved)
+    out = CA.preview_for_draft(REPO, {**_draft(80.0), "clone_ref": str(CASE)})
+    assert out["ok"] is False
+    assert out["refusal"]["code"] == "REFUSED_SOURCE_DATA"
+    assert "missing" in out["refusal"]["message"]
+
+
 def test_preview_refusal_without_cabinet_and_stale_case_identity(monkeypatch):
     from hornlab_search.system import installed_session, speaker_solve
 

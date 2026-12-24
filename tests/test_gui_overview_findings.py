@@ -11,6 +11,7 @@ from pathlib import Path
 
 import yaml
 
+from hornlab_search.gui import data as D
 from hornlab_search.gui import data_overview as O
 from hornlab_search.gui import data_overview_findings as F
 
@@ -93,6 +94,7 @@ def test_later_run_in_same_line_resolves_budget(tmp_path):
     assert len(open_budget) == 1 and open_budget[0]["status"] == "open"
 
     later = _run(runs, "c4_morph_cont", "home_v10", 10, [2.0, 1.6, 1.4], minutes_ago=5)
+    D._RUN_DIRS_CACHE.clear()  # past the 15 s run-directory TTL
     fs = F.findings(_ov(root, runs), runs)
     budget = _of_kind(fs, "budget")
     assert len(budget) == 1

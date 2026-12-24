@@ -1,5 +1,35 @@
 # CONTINUITY
 
+## 2026-12-24 06:15 ET (Lane A check-in) - still idle; independent HF metric audit dispatched
+
+- **Coverage gap:** last check-in 2026-12-22 19:30; the 6 h slots were missed (~35 h). Lane A 0
+  GPU-h; GPU free (lock absent); no campaign night; disk 95.2 GB (cleanup +47 GB).
+- **Independent HF audit dispatched** to `horn-verifier` (read-only, no solves): is the uniform H
+  collapse above ~11.6 kHz (A10 cohort + v4 `wrap220` `20261218T205217Z-screen-b6be2a`) a design
+  property or a metric/source artifact, what would falsify the metric hypothesis, and is the v4 HF
+  result consistent with the cohort? Returns PASS/FAIL/BLOCKED/NOT TESTED with repro.
+- **Campaign queue still empty:** B's `g_k` widening and the `spk12l` decision absent for a tenth
+  cycle; no bound invented; 24 h section 7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta
+  0.11; e_v2_compact REFUSED).
+- **Next:** record the verifier packet; B/owner g_k/spk12l; keep HF report-only until the metric
+  review lands.
+
+## 2026-12-22 20:20 ET - CI repair for PR #90; canonical checkout moved to `main`
+
+- **Status:** owner moved work to `main`: local `main` fast-forwarded to the task branch tip; GitHub
+  `main` still waits for PR #90 and its gates. Parent integrator: this Claude session.
+- **Torch:** 2.16 removed `torch.jit.script`, which the pinned BoTorch stack needs. Capped at `<2.16`
+  in `pyproject.toml` and CI (last green CI used 2.15.0).
+- **Local-only files:** the hash-locked `tests/fixtures/runs_minimal` bundle now carries the stored
+  cases, cabinets and runs those tests open; three ignored placement meshes are committed. Library,
+  plan and frozen-v1 gates now name every stored case they need, so they skip in CI as before.
+- **Contract tests updated:** driver exit required (480a174f), GUI TTL caches (b24e52f1), size-policy
+  stub, PRV 10W650A mass convention, replay cohort grown from 127 to 669 (all replay exactly).
+- **Product fixes:** a draft preview refuses when the case's horn mesh is missing (it used the run's
+  quarter mesh and shifted the offset 156 mm); absolute POSIX study roots link from Status.
+- **Local full suite:** 9072 tests, 3 failures, 8 skipped. One was the cohort count, fixed and rerun;
+  two were time limits missed while a second suite was running (rerun recorded on the PR).
+
 ## 2026-12-22 19:30 ET (Lane A delta) - no change since 18:15
 
 - Requested 1.25 h after the 18:15 check-in, not a 6 h boundary. Lane A 0 GPU-h; GPU free (lock

@@ -1,0 +1,749 @@
+{
+ "backend": "beat_cuda",
+ "budget": 60,
+ "budget_counts": {
+  "attempts": 1,
+  "attempts_cap": 168,
+  "budget": 60,
+  "mode": "valid",
+  "refused_free": 0,
+  "speaker_invalid": 1,
+  "valid": 0
+ },
+ "cma_seed": 121601,
+ "command": "hornlab-search search --config C:/Users/hunte/Hrns/hornlab-search/examples/typologies/campaign_rev6_2026-12-12/spk12_fav011_12in.yaml --budget 60 --mode screen",
+ "config": {
+  "bounds": {
+   "g_angle_d_deg": {
+    "hi": 35.0,
+    "lo": 22.0,
+    "search": true
+   },
+   "g_angle_h_deg": {
+    "hi": 44.0,
+    "lo": 30.0,
+    "search": true
+   },
+   "g_angle_v_deg": {
+    "hi": 30.0,
+    "lo": 18.0,
+    "search": true
+   },
+   "g_apex_radius": {
+    "hi": 0.38,
+    "lo": 0.26,
+    "search": true
+   },
+   "g_apex_radius_v": {
+    "hi": 0.42,
+    "lo": 0.28,
+    "search": true
+   },
+   "g_apex_shift": {
+    "hi": 0.86,
+    "lo": 0.7,
+    "search": true
+   },
+   "g_apex_shift_v": {
+    "hi": 0.84,
+    "lo": 0.66,
+    "search": true
+   },
+   "g_exponent": {
+    "hi": 3.2247005905,
+    "lo": 3.2247005905,
+    "search": false
+   },
+   "g_height_mm": {
+    "hi": 390.0,
+    "lo": 300.0,
+    "search": true
+   },
+   "g_k": {
+    "hi": 4.05,
+    "lo": 3.1,
+    "search": true
+   },
+   "g_q": {
+    "hi": 2.8,
+    "lo": 1.9,
+    "search": true
+   },
+   "g_tmax": {
+    "hi": 0.9299796804,
+    "lo": 0.9299796804,
+    "search": false
+   },
+   "g_width_mm": {
+    "hi": 410.0,
+    "lo": 340.0,
+    "search": true
+   }
+  },
+  "brief": {
+   "description": "Owner home goal 2026-12-08: one constant angle per plane inside H 75-85 / V 45-55, H and V equal, 500 mm wide, XO 900; V free to widen below 1600 Hz. Steadiness is the strongest weight the scorer safety limit accepts.",
+   "driver": {
+    "exit_angle_deg": 2.0,
+    "exit_radius_mm": 18.0
+   },
+   "envelope": {
+    "enforce": false,
+    "max_depth_mm": 300.0,
+    "max_mouth_h_mm": 390.0,
+    "max_mouth_w_mm": 500.0,
+    "max_utilization": 1.3,
+    "sanity_max_mm": 1200.0,
+    "soft_penalty": {
+     "tolerance": 0.05,
+     "weight": 1.0
+    }
+   },
+   "grid": {
+    "screen_extra_hz": [
+     250,
+     315,
+     400,
+     900,
+     1200,
+     1550,
+     2000,
+     2573,
+     3311,
+     4260,
+     5500,
+     7000
+    ],
+    "verify_points_per_octave": 6
+   },
+   "name": "home_two_way_80x50_xo900_w500_steady",
+   "objective": {
+    "cd": {
+     "band_hz": [
+      1600.0,
+      8000.0
+     ],
+     "di_std": {
+      "tolerance_db": 1.0,
+      "weight": 0.75
+     },
+     "lw": {
+      "tolerance_db": 1.5,
+      "weight": 1.5
+     },
+     "nacc": {
+      "tolerance": 0.02,
+      "weight": 0.75
+     },
+     "offaxis": {
+      "angles_h_deg": [
+       -40,
+       -30,
+       30,
+       40
+      ],
+      "angles_v_deg": [
+       -25,
+       -10,
+       10,
+       25
+      ],
+      "band_hz": [
+       2500.0,
+       8000.0
+      ],
+      "reference": "band_mean",
+      "tolerance_db": 1.0,
+      "weight": 1.0
+     },
+     "report": {
+      "contour": false,
+      "omega": true
+     },
+     "window_h_deg": 30.0,
+     "window_v_deg": 10.0
+    },
+    "constancy": {
+     "mode": "strict",
+     "tolerance": 0.165,
+     "weight": 1.0
+    },
+    "cov_below_f0": "one_sided",
+    "cov_narrow_ratio": 2.0,
+    "cov_v_weight": 1.0,
+    "flat_band": "scored",
+    "lfp_crossover_ratio": 1.6,
+    "lfp_re_z": 0.2,
+    "loaded_re_z": 0.5,
+    "ripple_region": "preferred_edge",
+    "tolerances": {
+     "cov_profile": 3.0,
+     "di_roughness": 1.0,
+     "dislope": 9.0,
+     "flat": 1.5,
+     "flat_cv": 1.5,
+     "load": 0.3,
+     "rip": 1.0
+    },
+    "version": 11
+   },
+   "source": {
+    "cap": "auto"
+   },
+   "symmetry": "hv",
+   "target": {
+    "band_hi_hz": 8000.0,
+    "band_lo_hz": 350.0,
+    "coverage_h_deg": 80.0,
+    "coverage_profile": {
+     "h": [
+      {
+       "hz": 900,
+       "max_deg": 85,
+       "min_deg": 75,
+       "preferred_deg": 80
+      },
+      {
+       "hz": 8000,
+       "max_deg": 85,
+       "min_deg": 75,
+       "preferred_deg": 80
+      }
+     ],
+     "interpolation": "log_frequency",
+     "mode": "corridor",
+     "v": [
+      {
+       "hz": 1600,
+       "max_deg": 55,
+       "min_deg": 45,
+       "preferred_deg": 50
+      },
+      {
+       "hz": 8000,
+       "max_deg": 55,
+       "min_deg": 45,
+       "preferred_deg": 50
+      }
+     ]
+    },
+    "coverage_v_deg": 50.0,
+    "coverage_v_down_deg": null,
+    "coverage_v_up_deg": null,
+    "di_slope_target": 0.0,
+    "di_target_db": null,
+    "driver_exit_radius_mm": null,
+    "f0_hz": 900.0,
+    "f0_v_hz": 900.0,
+    "loaded_hi_hz": 5600.0,
+    "z_min": 0.5
+   },
+   "weights": {
+    "cov_profile": 1.0,
+    "di_roughness": 0.0,
+    "dislope": 0.0,
+    "flat": 0.5,
+    "flat_cv": 0.5,
+    "load": 1.0,
+    "rip": 0.5
+   }
+  },
+  "brief_file": "../../briefs/home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml",
+  "description": "Installed-pipeline optimization seeded from the GUI quick-check horn FAV-011 rd2c_B_y01 (359540d37d77, 18 mm throat, 18 mm / 2 deg source) on the 12in library cabinet (420 x 620 x 420 vented rig; owner choice 2026-12-16). Same family, rows and brief as the Rev 6.2 12C line; Home brief, speaker_v1 (L_spk + kappa*F), kappa/score/grid frozen. First segment 60 valid. This is a research fitness, not an objective version.",
+  "family": "FREEFORM",
+  "feasibility": {
+   "derivation": [
+    {
+     "knob": "-",
+     "note": "seed_policy explicit: derivation skipped"
+    }
+   ],
+   "envelope_mouth_h_mm": 390.0,
+   "envelope_mouth_w_mm": 500.0,
+   "f0_hz": 900.0,
+   "f0_v_hz": 900.0,
+   "feasible_v": false,
+   "feasible_w": true,
+   "held_coverage_v_deg": 72.36467236467236,
+   "held_coverage_w_deg": 56.44444444444444,
+   "required_mouth_h_mm": 564.4444444444445,
+   "required_mouth_w_mm": 352.77777777777777,
+   "rule": "d = KEELE_K / (f0 * coverage) mm (KEELE_K = 25,400 m-deg-Hz)",
+   "screen_freqs_below_f0": 3,
+   "screen_freqs_total": 12,
+   "verify_freqs_below_f0": 9,
+   "verify_freqs_total": 25
+  },
+  "generator": {
+   "n_phi": 49,
+   "n_s": 96,
+   "name": "grid",
+   "rows": {
+    "body": {
+     "angle_deg": {
+      "d": 28.0,
+      "h": 37.5,
+      "v": 20.0
+     },
+     "apex_radius": {
+      "d": 0.2820232949,
+      "h": 0.2820232949,
+      "v": 0.2820232949
+     },
+     "apex_shift": {
+      "d": 0.85,
+      "h": 0.85,
+      "v": 0.85
+     },
+     "bend": {
+      "d": 0.0002388511,
+      "h": 0.0002388511,
+      "v": 0.0002388511
+     },
+     "exponent": 6.9356460581,
+     "height_mm": 442.9517420413,
+     "k": 2.4794610419,
+     "q": 3.0,
+     "tmax": 0.9669894771,
+     "width_mm": 575.4637409703
+    },
+    "finish_start": {
+     "d": 0.76,
+     "h": 0.76,
+     "v": 0.76
+    },
+    "parent_id": "FAV-010",
+    "type": "sculpted_rosse_dir_v2p"
+   },
+   "seed_policy": "explicit",
+   "size_policy": "report_only",
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  },
+  "grid": {
+   "screen_extra_hz": [
+    250,
+    315,
+    400,
+    900,
+    1200,
+    1550,
+    2000,
+    2573,
+    3311,
+    4260,
+    5500,
+    7000
+   ],
+   "verify_points_per_octave": 6
+  },
+  "mesh": {
+   "dof_cap_final": 8900,
+   "dof_cap_screen": 24000,
+   "dof_cap_verify": 8900,
+   "dof_per_triangle": 0.51,
+   "epw": 8.0,
+   "quadrants": "1",
+   "rear_res_factor": 1.5
+  },
+  "name": "spk12_fav011_12in",
+  "objective": {
+   "cd": {
+    "band_hz": [
+     1600.0,
+     8000.0
+    ],
+    "di_std": {
+     "tolerance_db": 1.0,
+     "weight": 0.75
+    },
+    "lw": {
+     "tolerance_db": 1.5,
+     "weight": 1.5
+    },
+    "nacc": {
+     "tolerance": 0.02,
+     "weight": 0.75
+    },
+    "offaxis": {
+     "angles_h_deg": [
+      -40,
+      -30,
+      30,
+      40
+     ],
+     "angles_v_deg": [
+      -25,
+      -10,
+      10,
+      25
+     ],
+     "band_hz": [
+      2500.0,
+      8000.0
+     ],
+     "reference": "band_mean",
+     "tolerance_db": 1.0,
+     "weight": 1.0
+    },
+    "report": {
+     "contour": false,
+     "omega": true
+    },
+    "window_h_deg": 30.0,
+    "window_v_deg": 10.0
+   },
+   "constancy": {
+    "mode": "strict",
+    "tolerance": 0.165,
+    "weight": 1.0
+   },
+   "cov_below_f0": "one_sided",
+   "cov_narrow_ratio": 2.0,
+   "cov_v_weight": 1.0,
+   "flat_band": "scored",
+   "lfp_crossover_ratio": 1.6,
+   "lfp_re_z": 0.2,
+   "loaded_re_z": 0.5,
+   "ripple_region": "preferred_edge",
+   "tolerances": {
+    "cov_profile": 3.0,
+    "di_roughness": 1.0,
+    "dislope": 9.0,
+    "flat": 1.5,
+    "flat_cv": 1.5,
+    "load": 0.3,
+    "rip": 1.0
+   },
+   "version": 11
+  },
+  "search": {
+   "algorithm": "cma",
+   "budget": 60,
+   "budget_counts": "valid",
+   "error_policy": "retry_same_then_stop",
+   "fitness": "speaker_v1",
+   "infeasible_penalty": "resample_strict",
+   "max_attempts": 168,
+   "popsize": null,
+   "seed": 121601,
+   "sigma0": 0.1,
+   "tolfun": 0.0
+  },
+  "seed_params": {
+   "g_angle_d_deg": 28.5830081342,
+   "g_angle_h_deg": 36.5,
+   "g_angle_v_deg": 23.5551581097,
+   "g_apex_radius": 0.3180021232,
+   "g_apex_radius_v": 0.3503763353,
+   "g_apex_shift": 0.7804037103,
+   "g_apex_shift_v": 0.7552556701,
+   "g_exponent": 3.2247005905,
+   "g_height_mm": 344.2817073468,
+   "g_k": 3.5822810027,
+   "g_q": 2.3098004828,
+   "g_tmax": 0.9299796804,
+   "g_width_mm": 370.5629716207
+  },
+  "solve": {
+   "angle_count": 73,
+   "backend": "beat_cuda",
+   "balloon": true,
+   "balloon_points_screen": 1024,
+   "balloon_points_verify": 1024,
+   "cuda_fused": true,
+   "distance_m": 10.0,
+   "gmres_tol": 1e-05,
+   "timeout_s": 900
+  },
+  "target": {
+   "band_hi_hz": 8000.0,
+   "band_lo_hz": 350.0,
+   "coverage_h_deg": 80.0,
+   "coverage_profile": {
+    "h": [
+     {
+      "hz": 900,
+      "max_deg": 85,
+      "min_deg": 75,
+      "preferred_deg": 80
+     },
+     {
+      "hz": 8000,
+      "max_deg": 85,
+      "min_deg": 75,
+      "preferred_deg": 80
+     }
+    ],
+    "interpolation": "log_frequency",
+    "mode": "corridor",
+    "v": [
+     {
+      "hz": 1600,
+      "max_deg": 55,
+      "min_deg": 45,
+      "preferred_deg": 50
+     },
+     {
+      "hz": 8000,
+      "max_deg": 55,
+      "min_deg": 45,
+      "preferred_deg": 50
+     }
+    ]
+   },
+   "coverage_v_deg": 50.0,
+   "coverage_v_down_deg": null,
+   "coverage_v_up_deg": null,
+   "di_slope_target": 0.0,
+   "di_target_db": null,
+   "driver_exit_radius_mm": null,
+   "f0_hz": 900.0,
+   "f0_v_hz": 900.0,
+   "loaded_hi_hz": 5600.0,
+   "z_min": 0.5
+  },
+  "weights": {
+   "cov_profile": 1.0,
+   "di_roughness": 0.0,
+   "dislope": 0.0,
+   "flat": 0.5,
+   "flat_cv": 0.5,
+   "load": 1.0,
+   "rip": 0.5
+  }
+ },
+ "config_name": "spk12_fav011_12in",
+ "config_path": "C:/Users/hunte/Hrns/hornlab-search/examples/typologies/campaign_rev6_2026-12-12/spk12_fav011_12in.yaml",
+ "config_sha": "200f72516a4c",
+ "created_utc": "2026-12-16T06:37:50Z",
+ "dataset_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\dataset",
+ "envelope_policy": {
+  "axes": [
+   "width",
+   "height",
+   "depth"
+  ],
+  "candidate_limits_mm": [
+   650.0,
+   507.0,
+   390.0
+  ],
+  "max_utilization": 1.3,
+  "mesh_limits_mm": [
+   650.0,
+   507.0,
+   390.0
+  ],
+  "mode": "exploration",
+  "policy_id": "envelope-v1-b5143a85eea60b64",
+  "product_limits_mm": [
+   500.0,
+   390.0,
+   300.0
+  ],
+  "product_tolerance_mm": 0.5,
+  "sanity_max_mm": 1200.0,
+  "version": 1
+ },
+ "family": "FREEFORM",
+ "finished_utc": "2026-12-16T06:38:11Z",
+ "last_invocation": {
+  "cache_hits": 0,
+  "candidates_per_hour": 178.14275577612392,
+  "evaluations": 1,
+  "failures": 0,
+  "failures_by_reason": {},
+  "mean_seconds_per_candidate": 20.208511899996665,
+  "non_cached": 1,
+  "projected_hours": {
+   "1000": 5.613475527776852,
+   "10000": 56.13475527776852
+  },
+  "total_gpu_seconds": 18.344013599999016,
+  "total_mesh_seconds": 0.6576817000022857
+ },
+ "lib_shas": {
+  "hornlab_beat_bem": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f",
+  "hornlab_bempp_bem": "8e6910602ece9abb2e9ce0db7a637f4bedf17f53",
+  "hornlab_mesher": "55da4f46d662d8dcd7a9f94a609eeea4009fcd62",
+  "hornlab_plots": "9e4a6d0dd2ccb6e735dd00233dccccb50d12ed44",
+  "hornlab_search": "8ad648ad18003db3219f3dc2b63b76ae1b2157b8"
+ },
+ "mode": "screen",
+ "objective_version": 11,
+ "run_id": "20261216T063730Z-screen-29ce71",
+ "runtime": {
+  "gpu": [
+   "NVIDIA GeForce RTX 4060 Laptop GPU, 610.62, 8188 MiB"
+  ],
+  "julia": "julia version 1.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "sources": [
+   {
+    "module": "hornlab_beat_bem",
+    "n_files": 111,
+    "sha256": "2fb5ad6c0f0900ef68c2a79761208474815a583d4b6c782bb8c08486561e5543"
+   },
+   {
+    "module": "hornlab_mesher",
+    "n_files": 66,
+    "sha256": "47d00e50f8d7cb8de813b3dcb41d1bcdf893d404424a7689d70f2ca5792949da"
+   },
+   {
+    "module": "hornlab_bempp_bem",
+    "n_files": 21,
+    "sha256": "08f71637ae90cc4900971b15b043320ef4e0a26a3fe884aaacecb35b5c8fc794"
+   }
+  ]
+ },
+ "seed": {
+  "design_hash": "359540d37d77",
+  "objective": 1000.0,
+  "terms": {
+   "F": 2.186507427669353,
+   "J_acoustic": 5.528830174943238,
+   "J_v11": 5.528830174943238,
+   "cd_di_std": 0.46091078949258735,
+   "cd_lw": 0.18155422602591734,
+   "cd_nacc": 0.13299569813698953,
+   "cd_omega_2pi": 0.8074175658217729,
+   "cd_status_code": 0.0,
+   "constancy": 2.988213972012163,
+   "cov_profile": 0.14776315741302756,
+   "di_estimated": 0.0,
+   "di_roughness": 0.4768553779018826,
+   "diag": 1.8797893817668714,
+   "dislope": 1.1433804135292203,
+   "distd": 1.033258517214107,
+   "f11_hz": 5600.0,
+   "fit_A1": 1.6562268744548188,
+   "fit_angle_miss": 0.5302805532145345,
+   "fit_load": 0.0,
+   "fit_load_min_re_z": 0.7827648837431047,
+   "fit_load_n_band": 15,
+   "fit_load_n_finite": 15,
+   "fit_load_status": "valid",
+   "fit_load_support_reason": "",
+   "fit_min_re_z": 0.7827648837431047,
+   "fit_raw": 2.186507427669353,
+   "fit_saturated": false,
+   "fit_size": 0.0,
+   "fit_size_status": "valid",
+   "fit_size_support_reason": "",
+   "fitness_id": "speaker_v1",
+   "flat": 0.8153838729563407,
+   "flat_cv": 0.752032286226897,
+   "hf_floor": 0.0,
+   "lfp20_hz": 536.2224174158051,
+   "lfp50_hz": 796.1745378804645,
+   "load": 0.0,
+   "loaded_hi_hz": 5600.0,
+   "n_in_band": 22,
+   "n_nan": 0,
+   "oa_excess_raw": 30.0,
+   "offaxis_smooth": 0.8548235727978465,
+   "penalty": 0.0,
+   "rez_min_from_fx": 0.7827648837431047,
+   "rip": 0.07312037673504661,
+   "size_penalty": 0.0,
+   "size_utilization": 0.8827736085815262,
+   "speaker_f_value": 2.186507427669353,
+   "speaker_gate_reason": "mean angle more than 5 deg outside the window: h_low by 7.16 deg, v_high by 6.40 deg",
+   "speaker_gate_status": "failed",
+   "speaker_gate_tol_deg": 5.0,
+   "speaker_kappa": 0.49933954412631865,
+   "speaker_kappa_frozen": true,
+   "speaker_kappa_sha": "2fbd08b5547c2a89",
+   "speaker_kappa_status": "frozen 2026-12-12 on speaker_l_spk_v2, grid g28_5dd2b042 (installed search grid (28 samples; emulated from stored fields)); leave-one-out kappa 0.3827-0.6661",
+   "speaker_l_spk": null,
+   "speaker_mean_h_deg": 72.8407435635058,
+   "speaker_mean_v_deg": 56.40218349606606,
+   "speaker_score_id": "speaker_l_spk_v2",
+   "speaker_status": "angle_gate_failed",
+   "speaker_value": 1000.0,
+   "speaker_window_delta_h_deg": -7.1592564364942035,
+   "speaker_window_delta_v_deg": 6.402183496066058,
+   "speaker_window_h_deg": 80.0,
+   "speaker_window_v_deg": 50.0,
+   "total": 5.528830174943238,
+   "w1_h_mean_deg": 72.8407435635058,
+   "w1_h_miss_deg": 2.1592564364942035,
+   "w1_h_rms_deg": 5.546194934098727,
+   "w1_h_status": "valid",
+   "w1_profile_id": "816cb3e56efdf5dd",
+   "w1_status": "valid",
+   "w1_sym_rms_deg": 4.391166312630186,
+   "w1_v_mean_deg": 56.40218349606606,
+   "w1_v_miss_deg": 1.4021834960660584,
+   "w1_v_rms_deg": 2.7936365052264738,
+   "w1_v_status": "valid",
+   "w1_worst_rms_deg": 5.546194934098727
+  }
+ },
+ "started_utc": "2026-12-16T06:37:50Z",
+ "stats": {
+  "cache_hits": 0,
+  "candidates_per_hour": 178.55069862275917,
+  "evaluations": 1,
+  "failures": 0,
+  "failures_by_reason": {},
+  "mean_seconds_per_candidate": 20.16234059999988,
+  "non_cached": 1,
+  "projected_hours": {
+   "1000": 5.600650166666633,
+   "10000": 56.00650166666634
+  },
+  "total_gpu_seconds": 18.344013599999016,
+  "total_mesh_seconds": 0.6576817000022857
+ },
+ "status": "finished",
+ "stop_reason": "strict_uneligible_seed",
+ "strict": {
+  "attempts": 1,
+  "backend_calls": 1,
+  "cached_refusals": 0,
+  "caps": {
+   "budget": 60,
+   "deadline_s": null,
+   "draws": 168,
+   "max_attempts": 168
+  },
+  "code": "hornlab_search.search.cma/strict/1",
+  "draws": 1,
+  "extensions": [],
+  "generation": 0,
+  "last_generation": null,
+  "protocol": "strict-cma-v1",
+  "refusals": 0,
+  "replacements": 0,
+  "retries": 0,
+  "scored": 0,
+  "seed": {
+   "cached": false,
+   "category": "speaker_invalid",
+   "design_hash": "359540d37d77",
+   "eligible": false,
+   "kind": "speaker_refused",
+   "objective": 1000.0
+  },
+  "slot": 0,
+  "speaker_invalid": 1,
+  "stop_reason": "strict_uneligible_seed",
+  "told": 0,
+  "unknown_attempts": 0,
+  "valid": 0
+ },
+ "toolchain": {
+  "beat_status": "`{'available': True, 'reason': 'NVIDIA GPU detected and Julia CUDA.functional() confirmed a usable device', 'state': 'ready', 'version': '0.2.0', 'backend': 'cuda'}`",
+  "cpu": "Intel(R) Core(TM) i7-14650HX, 16 cores / 24 threads",
+  "driver": "610.62; CUDA UMD version 13.3",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop, 8 GB (8188 MiB)",
+  "os": "Microsoft Windows 11 Pro 10.0.26200, build 26200",
+  "present": true,
+  "python": "`C:\\Users\\hunte\\Hrns\\hornlab-search\\.venv\\Scripts\\python.exe` 3.12.10",
+  "ram": "31.7 GB",
+  "sha256": "7e829ed0af8ece14"
+ },
+ "trace_fraction": 0.05
+}

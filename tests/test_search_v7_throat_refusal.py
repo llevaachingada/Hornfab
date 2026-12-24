@@ -17,7 +17,7 @@ import pytest
 
 meshio = pytest.importorskip("meshio")
 
-from hornlab_search.config import _validate_objective_block  # noqa: E402
+from hornlab_search.config import ConfigError, _validate_objective_block  # noqa: E402
 from hornlab_search.design.space import DesignSpace  # noqa: E402
 from hornlab_search.objective.scalar_v7 import V7_ALL_KEYS, V7_WEIGHTED_KEYS  # noqa: E402
 from hornlab_search.search import evaluate as ev_mod  # noqa: E402
@@ -104,9 +104,13 @@ def test_run_without_a_brief_driver_is_never_checked(smoke_cfg, tmp_path, monkey
     _install_mesh(monkeypatch, tmp_path, 13.0, 18.0, be)            # would fail the check
     ev = _evaluate(smoke_cfg, tmp_path, be)                          # no brief at all
     assert not ev.error and be.calls == 1
-    # A brief that carries no driver is equally exempt.
-    be2 = SyntheticBackend()
+
+
+def test_a_brief_without_a_driver_exit_is_refused_before_any_solve(smoke_cfg, tmp_path, monkeypatch):
+    """Since 480a174f (2026-12-14) a missing exit is never read as the legacy exit."""
+    be = SyntheticBackend()
     cfg = _v5_cfg(smoke_cfg, {"name": "nodriver"})
-    _install_mesh(monkeypatch, tmp_path, 13.0, 18.0, be2)
-    ev2 = _evaluate(cfg, tmp_path, be2)
-    assert not ev2.error and be2.calls == 1
+    _install_mesh(monkeypatch, tmp_path, 13.0, 18.0, be)
+    with pytest.raises(ConfigError, match="exit_radius_mm/exit_angle_deg"):
+        _evaluate(cfg, tmp_path, be)
+    assert be.calls == 0

@@ -73,7 +73,9 @@ def test_brief_loader_accepts_and_validates_the_block(tmp_path):
 
 
 def _with_envelope(cfg, envelope):
-    brief = {**(cfg.brief or {}), "envelope": envelope}
+    # A brief must declare its driver exit (480a174f, 2026-12-14); 18 mm / 2 deg is the legacy exit.
+    brief = {"driver": {"exit_radius_mm": 18.0, "exit_angle_deg": 2.0}, **(cfg.brief or {}),
+             "envelope": envelope}
     return dataclasses.replace(cfg, brief=brief, raw={**cfg.raw, "brief": brief})
 
 
