@@ -121,3 +121,29 @@ collapse above 11.6 kHz".
 .venv\Scripts\python.exe -c "import json,glob;b=r'.claude/worktrees/hf-research/research_runs/hf_speed_2026-12-11/laneA/A10/ext_priority';rows=[json.load(open(p)) for p in sorted(glob.glob(b+r'\*\hf_report.json'))];print(len(rows),sum(d['planes']['h']['collapse'] for d in rows),sum(d['planes']['v']['collapse'] for d in rows),min(d['planes']['v']['min_width_deg'] for d in rows),max(d['planes']['v']['min_width_deg'] for d in rows))"
 # -> 21 21 0 35.693876788591524 36.5008609494905
 ```
+
+## Balloon-cut falsifier - follow-up result (2026-12-24)
+
+The cheapest remaining falsifier was run read-only on the A10 45x91 band balloons (21 designs x 5
+stored frequencies: 8.0, 10.08, 12.7, 16.0, 17.96 kHz). Method: the exact same -6.0206 dB,
+on-axis-reference, linear-in-dB crossing rule as the 73-point cut; the H plane (+X meridian,
+theta 0..90) is sampled every 4.0909 deg and the crossing is interpolated; the -X half is mirrored
+(the stored cuts are mirror-symmetric to 4.8e-5 dB; the unsampled 180-deg meridian changes the width
+by <=0.03 deg).
+
+- **Delta (balloon - 73-point cut): max |Delta| 0.27 deg at 8 kHz, mean -0.19 deg; 0.04-0.19 deg at
+  the other four frequencies.** All 105 cases formed with exactly two crossings, no islands or
+  censoring.
+- Level agreement at shared angles (0/45/90 deg): <=4.97e-3 dB over 105 cases. Interpolation
+  curvature bound (quadratic vs linear crossing): <=0.137 deg, about 1.4x the observed 8 kHz
+  residual; without interpolation the width error would be up to 7.93 deg, so linear interpolation
+  is mandatory and adequate.
+- **Verdict: cut sampling is not implicated.** The 30-35 deg H collapse is not an artifact of the
+  2.5 deg cut or the balloon layout; the 2.5 deg cut under-reports the width by at most a quarter of
+  a degree. This closes the cut-sampling axis.
+- The v4 `wrap220` 16x32 balloon has no theta=90 sample, so an exact H cut cannot be formed from it;
+  that is a DI-resolution caveat for the v4 (already flagged), not an H-width caveat for the A10
+  result.
+- Remaining untested axis: observation distance/far-field convergence (`distance_m = 10.0`; needs a
+  solve). The ideal-source bracket remains the measured +/-5 deg H at 12.7 kHz, not a sampling
+  effect.

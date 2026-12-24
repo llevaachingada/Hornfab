@@ -86,8 +86,9 @@ Full per-frequency rows: `scratch/beak_hybrid_queue/report_candidates.py runs/20
 
 1. The independent HF metric audit is done (`science/HF_METRIC_AUDIT_2026-12-24.md`): the H/V
    numbers are sound measurements of the computed field, not a metric artifact, and not a shape
-   verdict. Follow its remaining gaps before citing HF as a build gate: distance/far-field
-   convergence (needs a solve) and the balloon-extracted H cut (CPU-only).
+   verdict. The balloon-cut falsifier passed (A10: max |Delta| 0.27 deg across 21 designs x 5
+   frequencies; the v4's 16x32 balloon cannot form an exact H cut, a DI caveat). Only
+   distance/far-field convergence remains (needs a solve).
 2. If the owner wants a build candidate, use the v4 `wrap220` verified low-band result and state the
    HF limitation plainly; do not present the 8-16 kHz J as a score.
 3. Campaign: B's `g_k` widening for `spk12h` and the `spk12l` decision are still the gate for the

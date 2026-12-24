@@ -21,8 +21,15 @@
 - **Correct statement:** "the 36 mm-throat Home family cannot hold 80 deg above ~8 kHz under an
   ideal piston; >=11.6 kHz carries a +/-5 deg excitation bracket" - not "all HF designs collapse
   above 11.6 kHz". The v4 evidence note was corrected and links the audit.
-- **Remaining gaps:** distance/far-field convergence (needs a solve; NOT TESTED) and the
-  balloon-extracted H cut vs the 73-point cut (CPU-only falsifier; NOT TESTED).
+- **Balloon-cut falsifier passed (follow-up):** 21 designs x 5 stored frequencies, balloon-derived
+  H width vs the 73-point cut, max |Delta| **0.27 deg** at 8 kHz, mean -0.19; 0.04-0.19 deg
+  elsewhere; interpolation curvature bound <=0.137 deg; mirror-vs-unsampled-meridian <=0.03 deg; all
+  105 cases formed with two crossings and shared-angle level agreement <=4.97e-3 dB. Cut sampling is
+  not implicated; the 2.5 deg cut under-reports the width by at most a quarter degree. The v4's
+  16x32 balloon has no theta=90 sample, so an exact H cut cannot be formed from it - a DI-resolution
+  caveat only.
+- **Remaining gap:** distance/far-field convergence (`distance_m = 10.0`; needs a solve; NOT
+  TESTED). The ideal-source bracket remains the measured +/-5 deg H at 12.7 kHz.
 
 ## 2026-12-24 06:55 ET (owner decision) - size gate removed; reference-speaker data published
 
