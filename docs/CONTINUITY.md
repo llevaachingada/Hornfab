@@ -1,5 +1,9 @@
 # CONTINUITY
 
+## 2026-12-24 - README scope
+
+Condensed #92 to a project overview, Explorer preview, capabilities, attribution and links. Documentation only.
+
 ## 2026-12-24 - README archive example
 
 Revised #92 around the Dec 8 two-way comparison, solver reuse and installed checks. Removed outreach and folded setup into a reference section. Documentation only.
