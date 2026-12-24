@@ -1,5 +1,14 @@
 # CONTINUITY
 
+## 2026-12-24 07:30 ET (Lane A delta) - no change since the 06:15 check-in / audit commits
+
+- Requested 1.25 h after 06:15, not a 6 h boundary. Lane A 0 GPU-h; GPU free (lock absent); no
+  campaign night; disk 63.8 GB; B's `g_k`/`spk12l` still absent. The HF audit (`84651989`) and
+  balloon-cut falsifier (`26435474`) remain the last deliverables; only distance/far-field
+  convergence is left in the HF measurement audit.
+- A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED); 24 h section 7.1 unmet. Next 6 h
+  boundary ~12:15 ET.
+
 ## 2026-12-24 07:15 ET - HF refresh upload starts (first since 2026-11-14); systems group added
 
 - `tools/hf_sync.py` gains the ``systems`` group (system_runs/ stores: cases, cabinets, placement
