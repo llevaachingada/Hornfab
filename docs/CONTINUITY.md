@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-24 07:56 ET - GUI refresh 3: Runs list and run page
+
+- **Runs:** one line per run with the H and V angle its best horn holds, wobble, size, score with its version, and solves. Order by
+  steadiness, size, improvement or age; a score order is grouped so only comparable scores share a group. Filters live in the link.
+- **Run page:** rebuilt around the horn: held angle, size, shape and maps first, then the run's different horns
+  (`GET /api/run/<id>/designs`, `gui/data_run_designs.py`), then curves, then how the search went. Pure markup in `static/run_page.js`.
+- **One reading:** `run_summary` stores `hold` from `explorer/query.py::home_hold`; older cached summaries are re-read once.
+- **Explorer:** `run=<id>` narrows it to one run and folds only that run's copies.
+- **Wrong before, fixed:** a run without a stored brief drew a 90 x 90 directivity target and a 700 Hz-5.5 kHz band; a star on
+  another horn of the run looked like the best horn's star.
+- **Limits, checks, pictures:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver, brief or launch change.
+
 ## 2026-12-24 07:35 ET - `main` merged into the GUI branch; PR #91 now aims at `main`
 
 - PR #90 merged to `main` at 06:29 ET and the laptop pushed six more commits, so `main` (`7ad96aed`) is the newest combined

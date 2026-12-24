@@ -128,10 +128,10 @@ export function beamSvg(curve, { W = 230, H = 116, domain, hold = null, window =
     ${axes}<g clip-path="url(#${id}-c)">${windows}${held}${line(curve.bw_h_deg, "beam-line beam-h")}${line(curve.bw_v_deg, "beam-line beam-v")}</g></svg>`;
 }
 
-/** One key for a page of small charts. Pass the window only when it is drawn. */
-export function beamLegendHtml({ window = null } = {}) {
+/** One key for a page of small charts. Name only what is drawn: the window, and the held angle. */
+export function beamLegendHtml({ window = null, held = true } = {}) {
   return `<span class="beam-legend"><span><i class="hold-key hold-h"></i>H beam width</span><span><i class="hold-key hold-v"></i>V beam width</span>`
-    + `<span title="Each horn's own mean width over the band it is judged on">thin line: angle held</span>`
+    + (held ? `<span title="Each horn's own mean width over the band it is judged on">thin line: angle held</span>` : "")
     + `${window ? `<span title="${esc([window.h ? `H ${window.h.join("–")}°` : "", window.v ? `V ${window.v.join("–")}°` : ""].filter(Boolean).join(", "))}"><i class="beam-legend-win"></i>${esc(window.name || "target")}</span>` : ""}</span>`;
 }
 

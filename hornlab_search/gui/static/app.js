@@ -28,6 +28,9 @@ import { viewHwCompare } from "./hw_compare.js";
 import { viewHwDsp } from "./hw_dsp.js";
 import { viewExplorer } from "./explorer.js";
 import { mountJump } from "./jump.js";
+import { holdPlaneHtml, windowMiss, wireBeamHover, HOLD_FROM_HZ, HOLD_TO_HZ } from "./beam.js";
+import { costSentence, holdTilesHtml, hornLink, paramTableHtml, runDesignsHtml, runDesignsNote, runWindow, scoredHold,
+         scoreTableHtml } from "./run_page.js";
 
 // ── XSS helper ─────────────────────────────────────────────────────
 function esc(s) {
@@ -298,7 +301,7 @@ const ROUTES = [
   { re: /^#\/status$/,                  fn: () => viewStatus() },
   { re: /^#\/campaigns$/,               fn: () => viewCampaignsList() },
   { re: /^#\/campaign\/(.+)$/,          fn: m => viewCampaignDetail(m[1]) },
-  { re: /^#\/runs$/,                    fn: () => viewRunsList() },
+  { re: /^#\/runs(?:\?(.*))?$/,         query: true, fn: m => viewRunsList(m[1] || "") },
   { re: /^#\/run\/([^\/?#]+)\/verify\/compare(?:\?(.*))?$/, fn: m => viewVerify(ROOT, m[1], "compare", m[2] || ""), query: true },
   { re: /^#\/run\/([^\/?#]+)\/verify(?:\?(.*))?$/,         fn: m => viewVerify(ROOT, m[1], "table",   m[2] || ""), query: true },
   { re: /^#\/run\/(.+)\/3d$/,           fn: m => viewRun3D(m[1]) },
@@ -392,7 +395,7 @@ function route() {
     // Verify routes own their query string (design/sort/compare selection); every other route
     // matches the bare path so a stray ?param cannot leak into a captured run id.
     const m = (query ? hash : path).match(re);
-    if (m) { updateNav(path); return fn(m); }
+    if (m) { updateNav(path); const done = fn(m); keepPlace(globalThis.history?.state?.y || 0, fresh, done); return done; }
   }
   ROOT.innerHTML = "";
   const p = document.createElement("p"); p.className = "muted";
@@ -437,6 +440,31 @@ function updateNav(hash) {
 
 window.addEventListener("hashchange", route);
 
+// ── Back and Forward return to the same spot ───────────────────────
+// The place is kept in the browser's own history entry. A page opened by a link is a new entry without one, so it
+// starts at its top.
+let _savePlace = 0;
+window.addEventListener("scroll", () => {
+  clearTimeout(_savePlace);
+  const page = location.href, y = Math.round(window.scrollY);      // a link clicked right after scrolling is already another page
+  _savePlace = setTimeout(() => { if (location.href === page) history.replaceState({ ...history.state, y }, ""); }, 120);
+}, { passive: true });
+
+/** Scroll `view` to `y`. Views fill in stages and push each other down, so the place is set again while the page
+ *  settles, unless the reader takes over. */
+function keepPlace(y, view, done) {
+  window.scrollTo?.(0, y);
+  if (!y) return;
+  const stop = new AbortController();
+  for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
+    window.addEventListener(type, () => stop.abort(), { passive: true, signal: stop.signal });
+  const again = () => { if (!stop.signal.aborted && view.isConnected) window.scrollTo(0, y); };
+  Promise.resolve(done).then(again, again).then(() => {
+    for (const ms of [250, 700, 1600]) setTimeout(again, ms);
+    setTimeout(() => stop.abort(), 1700);
+  });
+}
+
 // ── Shared helpers ─────────────────────────────────────────────────
 
 function skel(msg = "") {
@@ -470,20 +498,16 @@ function betterPct(seed, best) {
 }
 
 /** Runs-table "solves" cell: evaluations done, the run's recorded budget and what is left.
- *  `n` counts every row of the run; an over-budget run says so instead of showing a negative
- *  remainder.  A run with no recorded budget shows only the honest count — never an invented
- *  target. */
+ *  `n` counts every row of the run; a run past its budget shows no remainder.  A run with no
+ *  recorded budget shows only the honest count — never an invented target. */
 function solvesProgressHtml(r) {
   const done = Number(r && r.n) || 0;
   const budget = Number(r && r.budget);
-  const known = isFinite(budget) && budget > 0;
-  const left = known ? Math.max(0, budget - done) : null;
-  const over = known && done > budget;
-  const line = `${done.toLocaleString()}${known ? ` / ${budget.toLocaleString()}` : ` eval${done === 1 ? "" : "s"}`}`;
-  const sub = known
-    ? `<br><span class="mono muted" style="font-size:0.66rem" title="recorded budget minus evaluations already in this run">${over ? "over budget" : `${left.toLocaleString()} remaining`}</span>`
-    : "";
-  return line + sub;
+  if (!(isFinite(budget) && budget > 0)) return `${done.toLocaleString()} eval${done === 1 ? "" : "s"}`;
+  const line = `${done.toLocaleString()} / ${budget.toLocaleString()}`, left = (budget - done).toLocaleString();
+  return done > budget ? `<span title="over budget: a resumed run keeps every earlier evaluation">${line}</span>`
+    : done === budget ? line
+    : `${line} · <span class="muted" title="${left} remaining of the recorded budget">${left} left</span>`;
 }
 
 /** Brief, non-blocking message in the corner (replaces alert()). */
@@ -602,19 +626,21 @@ function homeLeadersHtml(leaders, pending = false) {
   const rows = shown.slice().sort((x, y) => String(y.last_activity || "").localeCompare(String(x.last_activity || ""))).map(l => {
     // Two separate facts: how the family ranking was decided (campaign tier), and whether the leading
     // design has been re-solved at verify resolution.
-    const lead = l.tier !== "compare" ? "one pass each" : l.clearly_ahead ? `<span class="good-text">clearly ahead</span>` : `<span class="warn-text">too close to call</span>`;
+    const race = l.tier !== "compare" ? "one pass each" : l.clearly_ahead ? `<span class="good-text">clearly ahead</span>` : `<span class="warn-text">too close to call</span>`;
+    const lead = l.n_families > 1 ? `${race} <span class="muted">of ${esc(l.n_families)}</span>` : `<span class="muted">only one tried</span>`;
     const family = l.best_run_id ? `<a href="#/run/${esc(l.best_run_id)}">${esc(l.family)}</a>` : esc(l.family);
-    return `<tr><td class="cut" title="${esc(l.brief)}">${esc(l.brief)}</td><td class="cut" title="${esc(l.family)}">${family}</td>
+    return `<tr><td class="cut" title="${esc(l.brief)}">${midCutHtml(l.brief, 18)}</td><td class="cut" title="${esc(l.family)}">${family}</td>
+      <td>${holdPlaneHtml(l.hold, "h", { letter: false })}</td><td>${holdPlaneHtml(l.hold, "v", { letter: false })}</td>
       <td class="r"><b>${fmt(l.median_j)}</b></td><td class="r">${esc(l.dims ? dimStr(l.dims).replaceAll(" mm", "") : "–")}</td>
       <td>${l.verified ? `<span class="good-text">verified</span>` : `<span class="muted">not yet</span>`}</td><td>${lead}</td>
       <td class="cut muted" title="${esc(l.runner_up || "")}">${l.runner_up ? `${esc(l.runner_up)} (+${fmt(l.gap)})` : "–"}</td>
-      <td class="r">${esc(l.n_families)}</td><td class="muted">${l.last_activity ? esc(String(l.last_activity).slice(0, 10)) : "–"}</td></tr>`;
+      <td class="muted">${l.last_activity ? esc(String(l.last_activity).slice(0, 10)) : "–"}</td></tr>`;
   }).join("");
   const more = hidden ? `${hidden} older brief${hidden === 1 ? "" : "s"} hidden (no activity in ${HOME_RECENT_DAYS} days). <a href="#" id="home-show-all-briefs">Show all briefs</a>`
     : _homeShowAllBriefs ? `<a href="#" id="home-show-recent-briefs">Show recent briefs only</a>` : "";
   return `<p class="muted" style="font-size:0.82rem">The family with the lowest median score in each brief's latest campaign of its strongest tier. Scores compare within one brief only. ${more}</p>
-    <div class="tbl-wrap"><table class="home-leaders"><thead><tr><th>Brief</th><th>Leading family</th><th class="r">Score</th><th class="r">W × H × D mm</th>
-      <th>Verified</th><th>Lead</th><th>Next family</th><th class="r">Families</th><th>Last run</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="tbl-wrap"><table class="home-leaders"><thead><tr><th>Brief</th><th>Leading family</th><th>${tip("held_angle", "H held")}</th><th>${tip("held_angle", "V held")}</th><th class="r">Score</th><th class="r">W × H × D mm</th>
+      <th>Verified</th><th>Lead</th><th>Next family</th><th>Last run</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 /** Pure: the run page's Verification card from a /api/verify report (plan §3.1). States:
@@ -624,32 +650,26 @@ function verificationCardHtml(rep, runId) {
   const cmd = `hornlab-search verify --run "runs/${runId}" --top 5`;
   const open = `<a class="btn primary" href="#/run/${esc(runId)}/verify">Open verify view →</a>`;
   if (!rep) return "";
+  const line = (html, cls = "") => `<div class="card run-next${cls}" role="note">${html}</div>`;
   if (rep.kind === "redirect") {
     const parent = rep.redirect_to
       ? `<a class="btn primary" href="#/run/${esc(rep.redirect_to)}/verify">Open the parent's verify view →</a> <a class="btn" href="#/run/${esc(rep.redirect_to)}">Parent run →</a>`
       : `<span class="muted">Its parent run is not in this runs folder (moved or deleted).</span>`;
-    return `<div class="alert info card" role="note"><b>This is a verification run.</b> It re-solved designs from another run at higher resolution; its rows are not a search, so search-history panels below do not apply.<div class="btn-row" style="margin-top:8px;gap:8px">${parent}</div></div>`;
+    return line(`<b>This is a verification run.</b> It re-solved designs from another run at higher resolution; its rows are not a search, so search-history panels below do not apply. ${parent}`);
   }
-  if (rep.kind === "standalone") {
-    const s = rep.summary || {};
-    return `<div class="card"><div class="eyebrow">Verification</div>
-      <p style="margin:4px 0 8px"><b>Single-design verification.</b> One design solved at verify resolution (verify J ${fmt(s.best_verify_j)}); there is no screen run to compare it against.</p>${open}</div>`;
-  }
+  if (rep.kind === "standalone")
+    return line(`<b>Single-design verification.</b> One design solved at verify resolution (verify J ${fmt((rep.summary || {}).best_verify_j)}); there is no screen run to compare it against. ${open}`);
   const s = rep.summary || {};
   const n = s.n_verified || 0;
-  if (rep.kind === "none" || !n) {
-    return `<div class="card"><div class="eyebrow">Next step</div>
-      <p style="margin:4px 0 8px"><b>Not verified yet.</b> Screen scores are a fast first pass and are usually optimistic. Verify the best designs at higher resolution before choosing one to print:</p>
-      <div class="log-tail mono" style="max-height:none;user-select:all">${esc(cmd)}</div></div>`;
-  }
+  if (rep.kind === "none" || !n)
+    return line(`<b>Not verified yet.</b> Screen scores usually flatter a horn. Re-solve the best ones before you print: <code class="mono">${esc(cmd)}</code> <button type="button" class="btn-sm" data-copy="${esc(cmd)}">Copy</button>`);
   const rank = s.screen1_verify_rank != null ? `screen #1 is verify #${s.screen1_verify_rank}` : "";
   const bias = s.bias_median_pct != null ? `screen scores were ${fmt(Math.abs(s.bias_median_pct), 1)}% ${s.bias_median_pct >= 0 ? "optimistic" : "pessimistic"} (median)` : "";
-  const facts = [`${n} design${n === 1 ? "" : "s"} verified`, s.n_failed ? `${s.n_failed} failed` : "",
+  const facts = [`<b>${n} design${n === 1 ? "" : "s"} verified</b>`, s.n_failed ? `${s.n_failed} failed` : "",
     `best verify J ${fmt(s.best_verify_j)}${s.best_verify_hash ? ` (${esc(String(s.best_verify_hash).slice(0, 12))})` : ""}`, rank, bias]
     .filter(Boolean).join(" · ");
-  const warn = rep.comparable === false ? `<p class="warn-text" style="margin:6px 0 0">Screen and verify were scored differently (${esc(rep.comparable_reason || "different settings")}), so no ranking across them.</p>` : "";
-  return `<div class="card"><div class="eyebrow">Verification · next step</div>
-    <p style="margin:4px 0 8px">${facts}. Pick a design to print from the verified ones, not from the screen score.</p>${warn}${open}</div>`;
+  const warn = rep.comparable === false ? `<span class="warn-text">Screen and verify were scored differently (${esc(rep.comparable_reason || "different settings")}), so no ranking across them.</span>` : "";
+  return line(`<span>${facts}. Pick a design to print from the verified ones, not from the screen score.</span>${warn}${open}`);
 }
 
 const HOME_RECENT_DAYS = 31;   // owner decision 2026-11-12: 31 days (was 14); every brief on the real tree is active within 30 days, so this hides nothing there
@@ -1384,16 +1404,18 @@ function laneChipsHtml(lanes) {
 }
 
 async function pollNavOnce() {
-  const [jobs, st, runs, lanes] = await Promise.all([
+  const [jobs, st, lanes] = await Promise.all([
     api("/api/jobs").catch(() => null),
     api("/api/status").catch(() => null),
-    api("/api/runs").catch(() => null),   // run summaries: the resume run-id validation (mode/budget/n)
     api("/api/lanes").catch(() => null),  // both solve lanes for the sidebar lane lines
   ]);
   if (lanes) _pillLanes = lanes;
   if (jobs) _pillJobs = jobs;
   if (st) _pillStatus = st;
-  if (runs) _pillRuns = runs;
+  // The run list (1 MB on a full archive) only checks the run id a Resume button would use, so it is read
+  // when there is one to offer and not on every tick of every open page.
+  if (toolbarPillFor(_pillJobs, _pillStatus?.gpu_lock, null).state === "resume")
+    _pillRuns = await api("/api/runs").catch(() => _pillRuns);
   renderNavPill();
 }
 
@@ -1971,7 +1993,7 @@ async function viewCampaignDetail(id) {
             const endY = mean + slope * (Math.log10(xlim[1]) - Math.log10(scoreLo));
             if (!(slope === 0 && diRef.length)) {
               diRef.push({ pts: [[scoreLo, mean], [xlim[1], endY]],
-                           label: "slope-only guide " + fmt(slope, 2) + " dB/dec (display-only intercept)", dash: true });
+                           label: "slope guide " + fmt(slope, 2) + " dB/dec", dash: true });
               dall.push(endY);
             }
           }
@@ -2085,26 +2107,31 @@ async function viewCampaignDetail(id) {
 
 // ── View 3: Runs list ──────────────────────────────────────────────
 
-async function viewRunsList() {
+/** What /api/runs/unified last answered, so Back from a run paints the list at once; a fresh answer follows. */
+let _runsSeen = null;
+
+async function viewRunsList(query = "") {
   const ROOT = currentRoot();     // this view's own container (see route())
-  skel();
-  let runs, status, studies, favs, union;
+  let list = null;
+  if (_runsSeen) { list = mountRunsList(ROOT, query); list.show(_runsSeen); }
+  else skel();
+  let fresh;
   try {
     // Stage 2: one read-only union row per proven package.  The route falls back to the legacy
     // /api/runs list when an older Python server is still serving the new static bundle.
-    [union, status, studies, favs] = await Promise.all([
+    const [union, status, studies, favs] = await Promise.all([
       api("/api/runs/unified?study_limit=200").catch(() => null),
       api("/api/status").catch(() => null),
       api("/api/studies/monitor?limit=50").catch(() => api("/api/studies").catch(() => null)),
       api("/api/favorites").catch(() => null),
     ]);
-    if (Array.isArray(union)) runs = union;
-    else if (union && Array.isArray(union.rows)) runs = union.rows;
-    else runs = await api("/api/runs");
+    const rows = Array.isArray(union) ? union : Array.isArray(union?.rows) ? union.rows : await api("/api/runs");
+    fresh = { rows, status, studies, favs, counts: union?.counts || null };
   }
-  catch (e) { ROOT.innerHTML = errBanner(e.message); return; }
+  catch (e) { if (ROOT === currentRoot()) ROOT.innerHTML = errBanner(e.message); return; }
   if (ROOT !== currentRoot()) return;   // the user navigated away while this loaded
-  renderRunsList(runs, status, studies, favs, Array.isArray(union) ? null : union);
+  _runsSeen = fresh;
+  (list || mountRunsList(ROOT, query)).show(fresh);
 }
 
 /** Study ids the night is working on right now (from the annotated open queue steps). */
@@ -2124,198 +2151,236 @@ function openStepStudyIds(status) {
   return ids;
 }
 
-/** The BoTorch studies this page must not hide: the ones running now, plus a pointer to the rest. */
+/** The studies the night is working on now. "" when none is: finished studies live on Bayes → Studies. */
 function studiesOnNightHtml(studies, status) {
-  const list = studies && Array.isArray(studies.studies) ? studies.studies : [];
   const runningIds = openStepStudyIds(status);
-  const running = list.filter(s => s && (runningIds.has(`${s.root || ""}|${s.id}`) || runningIds.has(s.id)));
-  const statePill = s => {
+  const running = (Array.isArray(studies?.studies) ? studies.studies : [])
+    .filter(s => s && (runningIds.has(`${s.root || ""}|${s.id}`) || runningIds.has(s.id)));
+  if (!running.length) return "";
+  return `<div class="card" style="min-width:0"><div class="eyebrow" style="margin-bottom:6px">Studies running now</div>${running.map(s => {
     const state = String(s.status || s.state || "unknown");
     const cls = state === "executing" ? "good" : state.startsWith("stale") || state.includes("unconfirmed") ? "warn" : "";
-    return pill(state.replace(/_/g, " "), cls);
-  };
-  const rows = running.map(s => `<tr>
-      <td><a href="#/bayes/study/${encodeURIComponent(s.id)}/live${s.root ? `?root=${encodeURIComponent(s.root)}` : ""}">${esc(s.name || s.question || s.id)}</a></td>
-      <td class="mono">${esc(s.root_label || "")}</td>
-      <td class="r">${esc(String(s.revision ?? ""))}</td>
-      <td>${statePill(s)}</td>
-    </tr>`).join("");
-  const total = studies && Number.isFinite(Number(studies.total)) ? Number(studies.total) : list.length;
-  const pointer = `<p class="muted" style="font-size:0.82rem;margin:6px 0 0">A BoTorch study is its own entity (registry + package), not a <code>runs/&lt;ts&gt;-screen-*</code> folder, so completed studies stay on <a href="#/bayes/studies">Bayes → Studies</a>${total ? ` (${total} recorded)` : ""}.</p>`;
-  return `<div class="card" style="min-width:0">
-    <div class="eyebrow" style="margin-bottom:10px">BoTorch studies</div>
-    ${rows ? `<div class="tbl-wrap"><table><thead><tr><th>Study</th><th>Registry root</th><th class="r">Rev</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="muted">No study is running right now.</p>`}
-    ${pointer}
-  </div>`;
+    return `<div><a href="#/bayes/study/${encodeURIComponent(s.id)}/live${s.root ? `?root=${encodeURIComponent(s.root)}` : ""}">${esc(s.name || s.question || s.id)}</a>
+      ${pill(state.replace(/_/g, " "), cls)} <span class="muted mono" style="font-size:0.74rem">${esc(s.root_label || "")}${s.revision != null ? ` · rev ${esc(s.revision)}` : ""}</span></div>`;
+  }).join("")}</div>`;
 }
 
-function renderRunsList(allRuns, status = null, studies = null, favs = null, union = null) {
-  // Owner favorites (FAVORITES.yaml): a star on each run whose id or best design is starred.
-  const favOf = r => favoriteForRun(favs, r.id, r.best_hash);
-  const nFav = allRuns.filter(favOf).length;
-  // Collect unique briefs and families for filter dropdowns
-  const briefs = [...new Set(allRuns.map(r => r.brief).filter(Boolean))].sort();
-  const families = [...new Set(allRuns.map(r => r.family).filter(Boolean))].sort();
-  const counts = union && union.counts ? union.counts : null;
-  const unionNote = counts
-    ? `<p class="muted" style="font-size:0.82rem">${esc(counts.joined)} mirrored solve(s) joined to their exact study package; ${esc(counts.unmirrored)} unmirrored study row(s); ${esc(counts.ambiguous)} ambiguous mirror(s) left uncollapsed${counts.studies_not_runs ? `; ${esc(counts.studies_not_runs)} draft/ready study record(s) stay on <a href="#/bayes/studies">Bayes → Studies</a>` : ""}.</p>`
-    : "";
+const _worseWobble = r => r.hold?.h_wobble == null || r.hold?.v_wobble == null ? null : Math.max(r.hold.h_wobble, r.hold.v_wobble);
+const _runBox = r => r.dims ? r.dims.mouth_w_mm * r.dims.mouth_h_mm * r.dims.depth_mm : null;
+const _runGain = r => r.seed_j > 0 && r.seed_j < 900 && r.best_j != null ? 1 - r.best_j / r.seed_j : null;
 
+/** What the Runs list can be ordered by: [name in the menu, value of a row, whether big values come first]. */
+const RUN_SORTS = {
+  active: ["Recently active", r => r.last || r.started, true],
+  date:   ["Newest first", r => r.started, true],
+  steady: ["Steadiest beam", _worseWobble, false],            // judged on each run's worse plane
+  h:      ["Steadiest horizontal", r => r.hold?.h_wobble, false],
+  v:      ["Steadiest vertical", r => r.hold?.v_wobble, false],
+  size:   ["Smallest horn", _runBox, false],
+  score:  ["Best score, by brief", r => r.best_j, false],
+  change: ["Most improved on its start", _runGain, true],
+  solves: ["Most solves", r => r.n, true],
+  name:   ["Name", r => String(r.name || r.id), false],
+  family: ["Family", r => r.family, false],
+  brief:  ["Brief", r => r.brief, false],
+};
+
+/** Runs in the asked order, as [heading, rows] blocks. Only a score sort needs headings: scores compare
+ *  inside one identity (brief, objective version, fidelity, optimizer), so each identity is its own block and
+ *  the block with the newest work comes first. A row without the value sorts last in either direction. */
+function orderRuns(rows, sort, flipped = false) {
+  const [, value, bigFirst] = RUN_SORTS[sort] || RUN_SORTS.active;
+  const sign = bigFirst !== flipped ? -1 : 1;
+  const cmp = (a, b) => {
+    const x = value(a), y = value(b);
+    if (x == null || y == null) return (x == null) - (y == null);
+    return sign * (typeof x === "string" ? x.localeCompare(y) : x - y);
+  };
+  if (sort !== "score") return [["", [...rows].sort(cmp)]];
+  const blocks = new Map();
+  for (const r of rows) {
+    const key = scoreIdentity(r);
+    if (!blocks.has(key)) blocks.set(key, []);
+    blocks.get(key).push(r);
+  }
+  const newest = list => list.reduce((t, r) => { const x = String(r.last || r.started || ""); return x > t ? x : t; }, "");
+  return [...blocks.values()].sort((a, b) => newest(b).localeCompare(newest(a)))
+    .map(list => [blocks.size > 1 ? `${scoreIdentityLabel(list[0])} · ${optimizerLabel(list[0].algorithm)}` : "", list.sort(cmp)]);
+}
+
+/** Every typed word must appear somewhere in what identifies the run. */
+function runMatchesText(r, text) {
+  const hay = [r.name, r.id, r.family, r.generator, r.brief, r.best_hash, optimizerLabel(r.algorithm), r.study_id, r.package_id]
+    .filter(Boolean).join(" ").toLowerCase();
+  return String(text || "").toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+/** A long name cut in its middle, because the names here differ at the end as often as at the start. */
+function midCutHtml(text, tail = 14) {
+  const s = String(text ?? ""), at = s.length - tail;
+  return at < 4 ? esc(s) : `<span class="mid-cut"><span>${esc(s.slice(0, at))}</span><span>${esc(s.slice(at))}</span></span>`;
+}
+
+/** Today's work in elapsed time, anything older as a date. */
+function whenText(iso) {
+  const t = new Date(iso);
+  if (!iso || isNaN(t)) return "–";
+  if (Date.now() - t < 86400000) return timeSince(iso);
+  const day = t.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return t.getFullYear() === new Date().getFullYear() ? `${day} ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}` : `${day} ${t.getFullYear()}`;
+}
+
+function runRowHtml(r, fav, sort = "active") {
+  const live = rowIsLive(r), study = isStudyRow(r);
+  const href = study ? r.study_href || `#/bayes/study/${encodeURIComponent(r.id)}/overview` : `#/run/${r.id}`;
+  const short = /-([0-9a-f]{6})$/.exec(r.id)?.[1];
+  const failed = study ? 0 : r.n - r.n_ok;
+  const tags = [
+    live && !study ? pill("running", "good") : "",
+    study ? pill(`study · ${String(r.status || r.state || "unknown").replace(/_/g, " ")}`, "") : "",
+    !study && r.algorithm && r.algorithm !== "cma" ? `<span class="pill${r.mirror_state ? " warn" : ""}" title="${esc(`optimizer that proposed these designs${
+      r.mirror_state === "unresolved" ? "; the study this run was copied from is not in this folder" : r.mirror_state === "ambiguous" ? "; more than one run matches its study, so they are listed separately" : ""}`)}">${esc(optimizerLabel(r.algorithm))}</span>` : "",
+    r.mode === "verify" ? `<span class="pill warn" title="${esc(r.verify_of_run_id ? `Re-solved designs of ${r.verify_of_run_id} at higher resolution` : "One design solved at higher resolution; no parent run in this folder")}">verify</span>`
+      : r.has_inline_verify || r.has_verify_runs ? `<span class="run-ok" title="Some of its designs were re-solved at higher resolution" aria-label="has verified designs">✓<span> verified</span></span>` : "",
+    !study && r.study_href ? `<a class="pill" href="${esc(r.study_href)}" title="${esc(r.study_detail || "The study this run belongs to")}">study</a>` : ""].join("");
+  const score = `<span class="muted">${esc(String(r.score_label || "").replace(/^J (v\d+)$/, "$1"))}</span> <b>${fmt(r.best_j)}</b>`;
+  const ch = study ? "–" : betterPct(r.seed_j, r.best_j);
+  return `<tr class="run-row${live ? " run-live" : !study && ch === "no change" && r.n > 1 ? " row-flat" : ""}" data-href="${esc(href)}">
+    <td class="cut" title="started ${esc(r.started || "–")}, last result ${esc(r.last || "–")}">${live ? `<span class="live-dot" title="writing results now">●</span> ` : ""}${esc(whenText(sort === "date" ? r.started : r.last || r.started))}</td>
+    <td><div class="run-name"><a href="${esc(href)}" title="${esc(r.name)} (${esc(r.id)})">${esc(r.name)}</a>${favoriteMarkHtml(fav)}${short ? `<span class="mono muted">${short}</span>` : ""}${tags ? `<span class="run-tags">${tags}</span>` : ""}</div></td>
+    <td>${holdPlaneHtml(r.hold, "h", { letter: false, bar: true })}</td><td>${holdPlaneHtml(r.hold, "v", { letter: false, bar: true })}</td>
+    <td class="r">${r.dims ? esc(dimStr(r.dims).replaceAll(" mm", "")) : "–"}</td>
+    <td class="r" title="${esc(scoreIdentityLabel(r))}">${score}</td>
+    <td class="r ${ch.endsWith("better") ? "good-text" : "muted"}" title="${study ? "A study has no starting design to compare with" : `start ${esc(r.seed_j < 900 ? fmt(r.seed_j) : "failed")}, best ${esc(fmt(r.best_j))}`}">${ch.replace(" %", "%")}</td>
+    <td class="r cut"${failed ? ` title="${failed.toLocaleString()} of ${r.n.toLocaleString()} did not solve"` : ""}>${study ? `${Number(r.n || 0).toLocaleString()} calls` : solvesProgressHtml(r)}${failed ? ` · <span class="${failed > r.n / 2 ? "warn-text" : "muted"}">${(failed / r.n * 100).toFixed(0)}% failed</span>` : ""}</td>
+    <td class="cut" title="${esc([r.family, r.generator].filter(Boolean).join(" · "))}">${esc(r.family)}</td>
+    <td class="cut" title="${esc(r.brief || "no brief")}">${midCutHtml(r.brief)}</td></tr>`;
+}
+
+const RUN_ROWS_FIRST = 250;     // rows drawn before "Show all"; the filters always search every run
+
+/** Build the Runs page once and return `show(data)`, so a fresher answer updates the rows without taking the
+ *  text the user is typing. Filters and order live in the link: Back, a bookmark and a reload keep them. */
+function mountRunsList(ROOT, query) {
+  const q = new URLSearchParams(query);
+  let data = null, all = false;
   ROOT.innerHTML = `
-    <div class="stack" style="gap:20px">
-      <div>
-        <div class="eyebrow">All runs</div>
-        <h2>Runs</h2>
-        <p class="muted" style="font-size:0.85rem">Every search, verification and study record. ${allRuns.length} rows. Screen runs are fast first-pass searches; verify runs re-solve the best designs at higher resolution; study rows are registry work without a mirrored run folder.</p>
-        ${unionNote}
-        <div id="runs-version-banner"></div>
+    <div class="stack" style="gap:14px">
+      <div class="page-head"><h2>Runs</h2><span id="runs-count" class="muted" role="status"></span><span class="sp"></span>
+        <a class="btn" href="#/bayes/studies">Bayesian studies</a><a class="btn primary" href="#/launch">New run →</a></div>
+      <div id="runs-now"></div>
+      <div class="filter-bar runs-filter">
+        <input id="run-filter" name="q" type="search" placeholder="Name, id, design hash, brief, family…" aria-label="filter runs" autocomplete="off">
+        <select id="run-filter-brief" name="brief" aria-label="filter by brief"></select>
+        <select id="run-filter-family" name="family" aria-label="filter by family"></select>
+        <select id="run-filter-mode" name="mode" aria-label="filter by run mode"></select>
+        <select id="run-filter-algo" name="algo" aria-label="filter by optimizer"></select>
+        <select id="run-filter-version" name="v" aria-label="filter by objective version"></select>
+        <label class="fav-filter" title="Runs whose id or best design you starred"><input type="checkbox" id="run-filter-fav" name="fav"> <span class="fav-mark" style="margin:0">★</span> <span id="run-fav-n">Favorites</span></label>
+        <select id="run-sort" name="sort" class="sort-sel" aria-label="sort runs">${Object.entries(RUN_SORTS).map(([k, [label]]) => `<option value="${k}">${esc(label)}</option>`).join("")}</select>
       </div>
-      ${nightRunningCardHtml(status)}
-      ${studiesOnNightHtml(studies, status)}
-      <div class="filter-bar">
-        <input id="run-filter" type="search" placeholder="Filter by name / family / brief…" aria-label="filter runs">
-        <select id="run-filter-brief" aria-label="filter by brief">
-          <option value="">All briefs</option>
-          ${briefs.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("")}
-        </select>
-        <select id="run-filter-family" aria-label="filter by family">
-          <option value="">All families</option>
-          ${families.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("")}
-        </select>
-        <select id="run-filter-mode" aria-label="filter by run mode">
-          <option value="">Screen + verify + study</option>
-          <option value="screen">Screen runs</option>
-          <option value="verify">Verify runs</option>
-          <option value="has_verify">Runs with verified designs</option>
-          <option value="study">Study registry rows</option>
-        </select>
-        <select id="run-filter-algo" aria-label="filter by optimizer">
-          <option value="">All optimizers</option>
-          ${[...new Set(allRuns.map(r => r.algorithm || "cma"))].sort().map(a => `<option value="${esc(a)}">${esc(optimizerLabel(a))} (${allRuns.filter(r => (r.algorithm || "cma") === a).length})</option>`).join("")}
-          <option value="bo">Any BO / TuRBO</option>
-        </select>
-        <select id="run-filter-version" aria-label="filter by objective version">
-          <option value="">All versions</option>
-          ${objectiveVersions(allRuns).map(v => `<option value="${v}">J v${v} (${allRuns.filter(r => objectiveVersionOf(r) === v).length})</option>`).join("")}
-        </select>
-        <label class="fav-filter" title="Runs whose id or best design is in docs/favorites/FAVORITES.yaml"><input type="checkbox" id="run-filter-fav"${nFav ? "" : " disabled"}> <span class="fav-mark" style="margin:0">★</span> Favorites (${nFav})</label>
-        <select id="run-sort" class="sort-sel" aria-label="sort runs">
-          <option value="active" selected>Recently active</option>
-          <option value="date">Newest first</option>
-          <option value="best_j">${tip("J", "Score")} (best first)</option>
-          <option value="name">Name</option>
-        </select>
-      </div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap runs-wrap">
         <table id="runs-table">
           <thead><tr>
             <th>Started</th><th>Name</th>
-            <th class="r">${tip("J", "Score start → best")}</th>
-            <th class="r">Change</th>
-            <th class="r">Solves done / remaining</th>
+            <th data-sort="h">${tip("held_angle", "H held")}</th><th data-sort="v">${tip("held_angle", "V held")}</th>
+            <th class="r" data-sort="size">W × H × D mm</th>
+            <th class="r" data-sort="score">${tip("J", "Score")}</th>
+            <th class="r" data-sort="change">Change</th>
+            <th class="r" data-sort="solves">Solves done / remaining</th>
             <th>Family</th><th>Brief</th>
           </tr></thead>
           <tbody id="runs-tbody"></tbody>
         </table>
       </div>
     </div>`;
+  const $ = id => ROOT.querySelector("#" + id);
+  const fields = [...ROOT.querySelectorAll(".runs-filter [name]")], tbody = $("runs-tbody");
+  const heads = [...ROOT.querySelectorAll("#runs-table th")];
+  [["active", 0], ["name", 1], ["family", 8], ["brief", 9]].forEach(([k, i]) => { heads[i].dataset.sort = k; });
 
-  function render() {
-    const q = document.getElementById("run-filter").value.toLowerCase();
-    const bf = document.getElementById("run-filter-brief").value;
-    const ff = document.getElementById("run-filter-family").value;
-    const vf = document.getElementById("run-filter-version").value;
-    const sort = document.getElementById("run-sort").value;
-    const mf = document.getElementById("run-filter-mode").value;
-    const af = document.getElementById("run-filter-algo").value;
-    const favOnly = document.getElementById("run-filter-fav").checked;
-    let filtered = allRuns.filter(r =>
-      (!favOnly || favOf(r)) &&
-      runModeMatches(r, mf) &&
-      optimizerMatches(r, af) &&
-      (!bf || r.brief === bf) &&
-      (!ff || r.family === ff) &&
-      (!vf || objectiveVersionOf(r) === Number(vf)) &&
-      (!q || (r.name || "").toLowerCase().includes(q) ||
-             (r.family || "").toLowerCase().includes(q) ||
-             (r.brief || "").toLowerCase().includes(q))
-    );
-    // Stage 2 identity guard: a table that mixes J versions, F fitness, or score profiles must
-    // not rank across them.  Best-J sort is disabled (falls back to activity) and the banner says
-    // why; relative change stays per row only.
-    const identities = new Set(filtered.map(scoreIdentity));
-    const mixedIdentities = identities.size > 1;
-    const identityLabels = [...new Set(filtered.map(scoreIdentityLabel))];
-    const effectiveSort = sort === "best_j" && mixedIdentities ? "active" : sort;
-    if (sort === "best_j" && mixedIdentities) {
-      const sel = document.getElementById("run-sort");
-      if (sel) sel.value = "active";
-    }
-    filtered = sortRunsForTable(filtered, effectiveSort);
-    // Live runs/studies are pinned on top whatever the sort.
-    filtered = [...filtered.filter(rowIsLive), ...filtered.filter(r => !rowIsLive(r))];
+  const setOptions = (id, name, options) => {
+    // A filter from the link stays selected even when no run has that value, so the empty list explains itself.
+    const want = $(id).value || q.get(name) || "";
+    if (want && !options.some(([v]) => v === want)) options.push([want, `${want} (0)`]);
+    $(id).innerHTML = options.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+    $(id).value = want;
+  };
+  const counted = (rows, of) => {
+    const n = new Map();
+    for (const r of rows) { const v = of(r); if (v != null && v !== "") n.set(String(v), (n.get(String(v)) || 0) + 1); }
+    return [...n].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+  };
 
-    const banner = document.getElementById("runs-version-banner");
-    if (banner) banner.innerHTML = objectiveVersionBannerHtml(filtered)
-      + (mixedIdentities ? `<div class="alert warn" role="note">This view mixes score/brief/fidelity identities (${identityLabels.slice(0, 8).map(esc).join(", ")}${identityLabels.length > 8 ? "…" : ""}). Best-J sorting is disabled; each row keeps its own labelled score and its own seed/best change.</div>` : "");
-
-    const tbody = document.getElementById("runs-tbody");
-    if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">No matching runs. <a href="#/launch">Launch a search →</a></td></tr>`;
-      return;
-    }
-
-    tbody.innerHTML = filtered.map(r => {
-      const isRunning = rowIsLive(r);
-      if (isStudyRow(r)) {
-        const state = String(r.status || r.state || "unknown");
-        const stateText = state.replace(/_/g, " ");
-        const href = r.study_href || `#/bayes/study/${encodeURIComponent(r.id)}/overview`;
-        const detail = r.status_detail ? `<br><span class="muted" style="font-size:0.72rem">${esc(r.status_detail)}</span>` : "";
-        return `<tr class="clickable" onclick="location.hash='${esc(href)}'" ${isRunning ? 'style="background:var(--accent-soft)"' : ""}>
-          <td class="muted mono" style="font-size:0.76rem;white-space:nowrap">${isRunning ? `<span class="live-dot" title="recorded executing/preparing">●</span> ` : "◎ "}study<br><span style="font-size:0.7rem">${esc(stateText)}</span></td>
-          <td><b>${brk(r.name)}</b> <span class="pill">study</span><br><span class="mono muted" style="font-size:0.72rem">${esc(r.study_root_label || r.study_root || "")}</span>${detail}
-            <br><span class="muted" style="font-size:0.72rem">${r.package_id ? `package ${esc(String(r.package_id).slice(0, 12))}…` : "no package"}${r.worker_state ? ` · worker ${esc(r.worker_state)}` : ""}</span></td>
-          <td class="r num"><span class="mono muted" style="font-size:0.68rem" title="${esc(scoreIdentityLabel(r))}">${esc(scoreIdentityLabel(r))}</span><br>– → <b>${fmt(r.best_j)}</b>${r.best_verify_j != null ? `<br><span class="mono muted" style="font-size:0.66rem">verify ${fmt(r.best_verify_j)}</span>` : ""}</td>
-          <td class="r muted" title="A study row has no seed-run baseline; the monitor records calls, not a change percentage">—</td>
-          <td class="r">${Number(r.n || 0).toLocaleString()}<br><span class="mono muted" style="font-size:0.66rem">${Number(r.n_ok || 0).toLocaleString()} physical</span></td>
-          <td>${brk(r.family || "–")}</td>
-          <td>${brk(r.brief || "–")}</td>
-        </tr>`;
-      }
-      const nf = r.n - r.n_ok;
-      const ch = betterPct(r.seed_j, r.best_j);
-      const chCls = ch.endsWith("better") ? "good-text" : "";
-      const failPct = r.n > 0 ? ((nf / r.n) * 100).toFixed(0) + "%" : "–";
-      const flat = !isRunning && ch === "no change";
-      const studyLink = r.study_href
-        ? ` <a class="pill" href="${esc(r.study_href)}" onclick="event.stopPropagation();" title="${esc(r.study_detail || "Open the exact study registry record")}">Study</a>` : "";
-      const mirrorBadge = r.mirror_state === "unresolved"
-        ? ` <span class="pill warn" title="${esc(r.mirror_reason || "no matching package in the study census")}">mirror unresolved</span>`
-        : r.mirror_state === "ambiguous"
-          ? ` <span class="pill warn" title="More than one mirror matches this package; the row is not collapsed">mirror ambiguous</span>` : "";
-      return `<tr class="clickable${flat ? " row-flat" : ""}" onclick="location.hash='#/run/${esc(r.id)}'" ${isRunning ? 'style="background:var(--accent-soft)"' : ""}>
-        <td class="muted mono" style="font-size:0.76rem;white-space:nowrap">${isRunning ? `<span class="live-dot" title="rows written in the last 2 min">●</span> ` : "⏸ "}${timeSince(r.last || r.started)}<br><span style="font-size:0.7rem">started ${timeSince(r.started)}</span></td>
-        <td><b>${brk(r.name)}</b>${favoriteMarkHtml(favOf(r))} ${runModeBadgesHtml(r, isRunning)}${studyLink}${mirrorBadge}<br><span class="mono muted" style="font-size:0.72rem">${brk(r.id)}</span>${runParentLineHtml(r)}
-          <br><span class="muted" style="font-size:0.72rem">${r.dims ? esc(dimStr(r.dims)) : "size –"} · ${nf > 0 ? `<span class="warn-text">${esc(failPct)} failed</span>` : "no failures"}</span></td>
-        <td class="r num"><span class="mono muted" style="font-size:0.68rem" title="${esc(scoreIdentityLabel(r))}">${esc(scoreIdentityLabel(r))}</span><br>${r.seed_j != null && r.seed_j < 900 ? fmt(r.seed_j) : "–"} → <b>${fmt(r.best_j)}</b></td>
-        <td class="r ${chCls}">${ch}</td>
-        <td class="r">${solvesProgressHtml(r)}${r.resumed && r.session_n != null ? `<br><span class="mono muted" style="font-size:0.66rem" title="rows in the current session (resumed ×${r.n_resumes})">sess ${r.session_n.toLocaleString()}</span>` : ""}</td>
-        <td>${brk(r.family || "–")}</td>
-        <td>${brk(r.brief || "–")}</td>
-      </tr>`;
+  const render = () => {
+    const f = Object.fromEntries(fields.map(el => [el.name, el.type === "checkbox" ? el.checked : el.value]));
+    const favOf = r => favoriteForRun(data.favs, r.id, r.best_hash);
+    const rows = data.rows.filter(r => (!f.fav || favOf(r)) && runModeMatches(r, f.mode) && optimizerMatches(r, f.algo)
+      && (!f.brief || r.brief === f.brief) && (!f.family || r.family === f.family)
+      && (!f.v || objectiveVersionOf(r) === Number(f.v)) && runMatchesText(r, f.q));
+    const flipped = q.get("flip") === "1";
+    const blocks = orderRuns(rows, f.sort, flipped);
+    if (f.sort === "active" && !flipped) blocks[0][1].sort((a, b) => rowIsLive(b) - rowIsLive(a));   // working now comes first
+    let room = all ? Infinity : RUN_ROWS_FIRST;
+    const html = blocks.map(([heading, list]) => {
+      const shown = list.slice(0, Math.max(0, room)); room -= shown.length;
+      return shown.length ? (heading ? `<tr class="run-group"><th colspan="10" scope="rowgroup">${esc(heading)} <span class="muted">· ${list.length} run${list.length === 1 ? "" : "s"}</span></th></tr>` : "")
+        + shown.map(r => runRowHtml(r, favOf(r), f.sort)).join("") : "";
     }).join("");
-  }
+    const filtered = rows.length < data.rows.length, hidden = all ? 0 : Math.max(0, rows.length - RUN_ROWS_FIRST);
+    tbody.innerHTML = html + (hidden ? `<tr><td colspan="10"><button type="button" class="btn" data-all>Show ${hidden.toLocaleString()} more</button></td></tr>` : "")
+      || `<tr><td colspan="10" class="muted" style="text-align:center;padding:24px">${data.rows.length ? `No run matches these filters. <button type="button" class="btn" data-clear>Clear them</button>`
+        : `No runs in this folder yet. <a href="#/launch">Launch a search →</a>`}</td></tr>`;
+    $("runs-count").innerHTML = filtered ? `${rows.length.toLocaleString()} of ${data.rows.length.toLocaleString()} · <button type="button" class="linkish" data-clear>clear filters</button>` : data.rows.length.toLocaleString();
+    heads[0].textContent = f.sort === "date" ? "Started" : "Updated";      // the column shows what it is ordered by
+    heads[0].dataset.sort = f.sort === "date" ? "date" : "active";
+    const bigFirst = RUN_SORTS[f.sort][2] !== flipped;
+    for (const th of heads) th.setAttribute("aria-sort", th.dataset.sort === f.sort ? (bigFirst ? "descending" : "ascending") : "none");
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries(f)) if (v && !(k === "sort" && v === "active")) p.set(k, v === true ? "1" : v);
+    if (flipped) p.set("flip", "1");
+    if (ROOT === currentRoot()) history.replaceState(history.state, "", "#/runs" + (String(p) ? "?" + p : ""));
+  };
+  const sortBy = key => { q.set("flip", key === $("run-sort").value && q.get("flip") !== "1" ? "1" : ""); $("run-sort").value = key; render(); };
 
-  render();
-  document.getElementById("run-filter").addEventListener("input", render);
-  document.getElementById("run-filter-brief").addEventListener("change", render);
-  document.getElementById("run-filter-family").addEventListener("change", render);
-  document.getElementById("run-filter-version").addEventListener("change", render);
-  document.getElementById("run-sort").addEventListener("change", render);
-  document.getElementById("run-filter-mode").addEventListener("change", render);
-  document.getElementById("run-filter-algo").addEventListener("change", render);
-  document.getElementById("run-filter-fav").addEventListener("change", render);
+  for (const th of heads) {
+    th.tabIndex = 0; th.classList.add("sortable");
+    th.addEventListener("click", () => sortBy(th.dataset.sort));
+    th.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); sortBy(th.dataset.sort); } });
+  }
+  for (const el of fields) el.addEventListener(el.type === "search" ? "input" : "change", () => { if (el.name === "sort") q.delete("flip"); render(); });
+  ROOT.addEventListener("click", ev => {
+    if (ev.target.closest("[data-clear]")) { for (const el of fields) if (el.name !== "sort") el.type === "checkbox" ? el.checked = false : el.value = ""; return render(); }
+    if (ev.target.closest("[data-all]")) { all = true; return render(); }
+    const row = ev.target.closest("tr[data-href]");
+    if (row && !ev.target.closest("a,button") && !String(getSelection())) location.hash = row.dataset.href;
+  });
+
+  return { show(fresh) {
+    const first = !data;
+    data = fresh;
+    const rows = data.rows, n = f => rows.filter(f).length;
+    const pick = (blank, pairs, label = v => v) => [["", blank], ...pairs.map(([v, c]) => [v, `${label(v)} (${c})`])];
+    setOptions("run-filter-brief", "brief", pick("All briefs", counted(rows, r => r.brief)));
+    setOptions("run-filter-family", "family", pick("All families", counted(rows, r => r.family)));
+    setOptions("run-filter-mode", "mode", [["", "Every kind"], ["screen", `Screen (${n(r => runModeMatches(r, "screen"))})`], ["verify", `Verify (${n(r => runModeMatches(r, "verify"))})`],
+      ["has_verify", `With verified designs (${n(r => runModeMatches(r, "has_verify"))})`], ["study", `Studies (${n(isStudyRow)})`]]);
+    // "bo" is both one recorded optimizer name and the filter for all Bayesian ones; the menu offers the filter.
+    const algos = counted(rows, r => r.algorithm || "cma").filter(([a]) => a !== "bo");
+    setOptions("run-filter-algo", "algo", [...pick("All optimizers", algos, optimizerLabel), ["bo", `Any Bayesian (${n(isBoRun)})`]]);
+    setOptions("run-filter-version", "v", pick("All score versions", counted(rows, objectiveVersionOf).reverse(), v => `J v${v}`));
+    const starred = n(r => favoriteForRun(data.favs, r.id, r.best_hash));
+    $("run-fav-n").textContent = data.favs?.error ? "Favorites unreadable" : `Favorites (${starred})`;
+    $("run-filter-fav").disabled = !starred && !$("run-filter-fav").checked;
+    if (first) {
+      $("run-filter").value = q.get("q") || ""; $("run-filter-fav").checked = q.get("fav") === "1";
+      $("run-sort").value = q.get("sort") in RUN_SORTS ? q.get("sort") : "active";
+    }
+    const c = data.counts;
+    $("runs-now").innerHTML = nightRunningCardHtml(data.status) + studiesOnNightHtml(data.studies, data.status)
+      + (c?.ambiguous ? `<p class="warn-text" role="note">${c.ambiguous} stud${c.ambiguous === 1 ? "y matches" : "ies match"} more than one run folder, so each is listed on its own row.</p>` : "");
+    render();
+  } };
 }
 
 /** Pure: <option>s for the Compare pickers, filtered by free text (name/family/brief/id) and
@@ -6259,7 +6324,8 @@ export { analysisPageHtml, analysisIndexHtml, analysisSectionsOf, analysisErrors
          analysisSurrogateSectionHtml, _anDrawGeometryNavigation, _anDrawQdFront };
 
 export { continueRunAvailable, continueRunArgs, runIsVerify };
-export { scoreBreakdownRows, favoriteForRun, favoriteMarkHtml, eliteFavorite };
+export { scoreBreakdownRows, favoriteForRun, favoritesOfRun, favoriteMarkHtml, eliteFavorite };
+export { orderRuns, runMatchesText, runRowHtml, whenText, RUN_SORTS };
 
 
 /** Compact run-detail card: top up an opened search run with N NEW evaluations while reusing the
@@ -6308,6 +6374,15 @@ function favoriteForRun(favs, runId, bestHash) {
   return id ? (favs.favorites.find(f => f.id === id) || null) : null;
 }
 
+/** Pure: this run's active stars, split by the horn they name. `mine` is the star on the run's best design (or an
+ *  entry that names only the run); `others` are stars on other horns of the run, which its best design does not own. */
+function favoritesOfRun(favs, runId, bestHash) {
+  const list = (favs && Array.isArray(favs.favorites) && favs.favorites) || [], byId = id => list.find(f => f.id === id);
+  const all = [...((favs && favs.by_run && favs.by_run[runId]) || []), bestHash && favs && favs.by_hash && favs.by_hash[bestHash]].filter(Boolean).map(byId).filter(Boolean);
+  const here = [...new Set(all)], mine = here.find(f => bestHash && f.design_hash === bestHash) || here.find(f => !f.design_hash) || null;
+  return { mine, others: here.filter(f => f !== mine && f.design_hash) };
+}
+
 /** Pure: the star marker shown next to a run / elite name ("" when not a favorite). */
 function favoriteMarkHtml(fav) {
   if (!fav) return "";
@@ -6321,13 +6396,15 @@ async function wireFavoriteStar(runId, bestHash, root) {
   try { favs = await api("/api/favorites"); }
   catch (e) { slot.innerHTML = `<span class="muted" style="font-size:0.78rem">favorites unavailable: ${esc(e.message)}</span>`; return; }
   if (root !== currentRoot()) return;
-  const fav = favoriteForRun(favs, runId, bestHash);
+  const { mine: fav, others } = favoritesOfRun(favs, runId, bestHash);
+  // A star on another horn of this run must not read as a star on the horn shown here.
+  const also = others.map(f => `<a class="fav-other" href="${esc(hornLink(runId, f.design_hash))}" title="${esc(f.title || "")} — ${esc(f.owner_note || "")}">★ ${esc(f.id)} is another horn of this run (${esc(String(f.design_hash).slice(0, 12))}) →</a>`).join("");
   const err = favs.error ? `<div class="warn-text" style="font-size:0.78rem">FAVORITES.yaml: ${esc(favs.error)}</div>` : "";
   if (fav) {
     slot.innerHTML = `${err}<div class="fav-row">
         <span class="fav-badge on" title="Starred in ${esc(favs.path)}">★ ${esc(fav.id)}</span>
         <span class="fav-title">${esc(fav.title || "")}</span>
-        <button class="btn-sm" id="fav-unstar" title="Retires the entry (status: retired); the registry never deletes">Un-star…</button>
+        <button class="btn-sm" id="fav-unstar" title="Retires the entry (status: retired); the registry never deletes">Un-star…</button>${also}
       </div>
       ${fav.owner_note ? `<blockquote class="fav-note">${esc(fav.owner_note)}</blockquote>` : ""}
       <div class="fav-form" id="fav-form" hidden>
@@ -6338,7 +6415,7 @@ async function wireFavoriteStar(runId, bestHash, root) {
       </div>`;
   } else {
     slot.innerHTML = `${err}<div class="fav-row">
-        <button class="fav-badge" id="fav-star" title="Add this run's best design to ${esc(favs.path)}">☆ Star this horn</button>
+        <button class="fav-badge" id="fav-star" title="Add this run's best design to ${esc(favs.path)}">☆ Star this horn</button>${also}
       </div>
       <div class="fav-form" id="fav-form" hidden>
         <label for="fav-note-in">Owner note — why this horn? (saved as <code>owner_note</code>)</label>
@@ -6367,15 +6444,8 @@ async function wireFavoriteStar(runId, bestHash, root) {
   });
 }
 
-/** Labels for weighted terms the glossary does not carry (v7+ and the v11 CD matrix). */
-const BREAKDOWN_LABELS = {
-  cov_profile: "Coverage profile", flat_cv: "Flatness CV", di_roughness: "DI roughness",
-  cd_lw: "CD listening window", cd_di_std: "CD DI std", cd_nacc: "CD NACC",
-  offaxis_smooth: "CD off-axis", hf_floor: "HF floor", constancy: "Constancy",
-  distd: "DI std", diag: "H/V diagonal", load_near: "Near-band loading", z_smooth: "Z smoothness",
-  cov_pat: "Coverage pattern", di_rise: "DI rise", size_penalty: "Size penalty (brief)",
-  unattributed: "Penalty / other",
-};
+/** The one breakdown row that is not a scoring term; every other label comes from the glossary. */
+const BREAKDOWN_LABELS = { unattributed: "Penalty / other" };
 
 /** Pure: the run page's score-breakdown rows. Uses the server's per-version breakdown
  *  (data_breakdown.py: every weighted term, weights as the objective resolves them, bars sum to
@@ -6435,41 +6505,53 @@ async function viewRunDetail(id) {
   const failPct = sum.n > 0 ? ((nf / sum.n) * 100).toFixed(1) : "–";
   const ch = betterPct(sum.seed_j, sum.best_j);
   const pinnedSens = (d.sens || []).filter(s => Math.max(s.at_lo, s.at_hi) >= 4);
-  const coverTarget = `${fmtDeg(t.coverage_h_deg)} × ${fmtDeg(t.coverage_v_deg)}`;
-  const bandStr = `${fmtHz(t.band_lo_hz)} – ${fmtHz(t.band_hi_hz)}`;
+  const coverTarget = t.coverage_h_deg || t.coverage_v_deg ? `${fmtDeg(t.coverage_h_deg)} × ${fmtDeg(t.coverage_v_deg)}` : "not stored";
+  const bandStr = t.band_lo_hz && t.band_hi_hz ? `${fmtHz(t.band_lo_hz)} – ${fmtHz(t.band_hi_hz)}` : "not stored";
   const dimsStr = sum.dims ? dimStr(sum.dims) : "–";
 
   // G1 provenance strip (plan §7, re-read from the reader's solve_group): the identity baseline
   // (backend + grid) always shows, plus every non-default key the run carries — read-and-show
   // straight from run_detail, tooltip naming solve_group.<key>.
   const prov = runProvenanceGroup(d);
+  if (sum.algorithm) delete prov.group.qd_algorithm;       // the badge beside the name already says it
   const provBadges = renderProvenanceBadges(prov.group, "", prov.tips);
-  const provStripHtml = provBadges ? `<div class="pill-row" style="margin:8px 0 0">${provBadges}</div>` : "";
 
+  const best = sum.best_hash;
+  const facts = [`<span class="mono">${esc(id)}</span>`, sum.brief ? `brief ${esc(sum.brief)}` : "", sum.family ? `${esc(sum.family)} mesh` : "",
+    sum.mode ? `${esc(sum.mode)} fidelity` : "", sum.cma_seed != null ? `random seed ${esc(sum.cma_seed)}` : "",
+    !sum.source_study ? "" : sum.study_href ? `<a href="${esc(sum.study_href)}">the study that proposed it →</a>` : `study <span class="mono">${esc(sum.source_study)}</span>`].filter(Boolean).join(" · ");
+
+  // Nothing solved: no angle, shape, chart or score to show. One sentence says so instead of a page of empty boxes.
+  const unsolved = !(B.freqs || []).length;
+  const noHorn = !unsolved ? "" : runIsLive(sum) ? "This run is still working on its first designs. Nothing has solved yet; reload the page in a minute."
+    : !sum.n ? "This run stopped before it tried a design, so there is no horn to show."
+    : nf === sum.n ? `None of its ${sum.n} designs solved, so there is no horn to show. The reasons are under Failures below.`
+    : "The stored response of its best design is not in this runs folder, so it cannot be drawn.";
   ROOT.innerHTML = `
-    <div class="stack" style="gap:24px">
-      <div>
-        <div class="eyebrow">Run · ${esc(sum.generator ? "typology generator" : "mesher family")} · ${esc(sum.family || "")} mesh · ${esc(sum.mode || "")} fidelity${sum.brief ? " · brief " + esc(sum.brief) : ""} · optimizer ${esc(optimizerLabel(sum.algorithm))}${sum.cma_seed != null ? " · random seed " + esc(sum.cma_seed) : ""}${sum.source_study ? ` · study <span class="mono">${esc(sum.source_study)}</span>` : ""}</div>
+    <div class="stack run-page${unsolved ? " is-unsolved" : ""}">
+      <div class="run-head">
         <h2>${esc(sum.name || id)}</h2>
-        <p class="mono muted" style="font-size:0.78rem">${esc(id)}</p>
+        <span class="run-head-tags">${runModeBadgesHtml(sum, runIsLive(sum))}</span>
         <div id="fav-slot" class="fav-slot"></div>
-        ${provStripHtml}
-        ${f11CaveatHtml(d)}
+        <p class="run-head-meta">${facts} ${provBadges}</p>
+        ${runParentLineHtml(sum).replace(/^<br>/, "")}
       </div>
 
-      <!-- Verdict first: the key numbers (best score, change, size) lead, reference facts follow -->
+      <!-- Verdict first: the angle each plane holds, then size and score; the brief's own facts follow -->
       <div class="kpis run-kpis" id="kpi-strip"></div>
+      <div class="run-facts" id="run-facts"></div>
+      ${noHorn ? `<p class="card run-next" role="note">${noHorn}</p>` : ""}
+      ${f11CaveatHtml(d)}
 
       <!-- Verification card + next step (GUI plan WP4): filled from /api/verify/<id> after paint -->
       <div id="verify-card"></div>
-      ${verifyBlockHtml(d.verify)}
 
       <!-- View tabs (pages about this run) + the run's actions, kept apart -->
       <div class="run-toolbar">
         <nav class="run-tabs" aria-label="Views of this run">
           <a class="run-tab-link" aria-current="page" href="#/run/${esc(id)}">Overview</a>
           <a class="run-tab-link" href="#/run/${esc(id)}/3d">3D</a>
-          ${sum.best_hash ? `<a class="run-tab-link" href="/acoustic-fields.html?run=${encodeURIComponent(id)}&amp;design=${encodeURIComponent(sum.best_hash)}" title="Open the best design from this exact run if its boundary trace was archived">Acoustic field (best)</a>` : ""}
+          ${best ? `<a class="run-tab-link" href="/acoustic-fields.html?run=${encodeURIComponent(id)}&amp;design=${encodeURIComponent(best)}" title="Open the best design from this exact run if its boundary trace was archived">Acoustic field (best)</a>` : ""}
           <a class="run-tab-link" href="#/run/${esc(id)}/balloon" title="The stored directivity balloon in 3D — shape + colour = SPL, isobar rings, radar slicer, freq × angle slice">Balloon</a>
           ${isVerify ? "" : `<a class="run-tab-link" href="#/run/${esc(id)}/evolution">Evolution</a>
           <a class="run-tab-link" href="#/run/${esc(id)}/umap" title="2-D cloud of OK designs in the searchable unit box (UMAP if installed, else PCA); color by param quartiles or total J">Design cloud</a>
@@ -6477,7 +6559,8 @@ async function viewRunDetail(id) {
           <a class="run-tab-link" href="#/compare?a=${esc(id)}">Compare…</a>
         </nav>
         <div class="run-actions">
-          ${sum.best_hash ? `<a class="btn btn-sm" href="#/hw/new?design=${encodeURIComponent(sum.best_hash)}&run=${encodeURIComponent(id)}"
+          ${best ? `<a class="btn btn-sm" href="${esc(hornLink(id, best, "improve"))}" title="Prepare a follow-up search that starts from this run's best horn">Improve this horn →</a>
+          <a class="btn btn-sm" href="#/hw/new?design=${encodeURIComponent(best)}&run=${encodeURIComponent(id)}"
             title="Use this run's exact best design in a system draft; identity is rechecked there">Use in system →</a>` : ""}
           <span id="report-slot">${sum.has_report
             ? `<a class="btn btn-sm" href="/runs/${esc(id)}/report.html" target="_blank" rel="noopener">Full report ↗</a>`
@@ -6487,147 +6570,112 @@ async function viewRunDetail(id) {
       </div>
       <div id="run-files" class="run-files"></div>
 
-      <!-- Acoustic performance charts (C11 order: Isobars → BW H/V → DI → On-axis → Impedance → Wall → 3D) -->
-
-      <!-- Shared "show starting design" toggle (C5/C6): controls start curves on ALL charts below -->
-      <div class="fig-head" style="margin-bottom:4px">
-        <label class="evo-opt" style="color:var(--ink)"><input type="checkbox" id="show-start" checked> show starting design</label>
+      <!-- The horn: its shape beside its isobars. A runs folder copied without its meshes has no shape to draw:
+           say so in one line and give the maps the width. -->
+      ${best && !B.profile?.h ? `<p class="muted run-noshape" role="note">The mesh of this horn is not in this runs folder, so its shape cannot be drawn. Everything below is its stored solve.</p>` : ""}
+      <div class="run-top${best && !B.profile?.h ? " no-shape" : ""}">
+        <div class="fig run-shape">
+          <div class="fig-head"><h3>Shape</h3><span class="cap" id="inline3d-note" role="status"></span>
+            <label class="evo-opt"><input type="checkbox" id="inline3d-shadows"> shadows</label><a href="#/run/${esc(id)}/3d">Full 3D view →</a></div>
+          <div id="inline-3d" data-v3d class="run-3d-box" title="Drag to orbit, scroll to zoom, right-drag to pan"><div class="view3d-fallback">Loading 3D…</div></div>
+          <svg id="c-prof"></svg>
+          <div class="legend" title="Full horizontal and vertical cuts through the solved mesh, same mm scale, throat at the bottom; outer shell and rear included">
+            <span><i style="color:var(--best)"></i>best, cut through the wall</span>
+            <span><i style="color:var(--seed)" class="dash"></i>start</span>
+          </div>
+        </div>
+        <div class="fig run-iso">
+          <div class="fig-head"><h3>${tip("polar", "Directivity (isobars)")}</h3>
+            <div class="run-iso-opts">
+              ${S.polar_h ? `<label class="evo-opt"><input type="checkbox" id="iso-start"> starting design too</label>` : ""}
+              <div class="seg-toggle" role="group" aria-label="Directivity view">
+                <button type="button" data-isoview="rect" aria-pressed="true">Rectangular</button>
+                <button type="button" data-isoview="globe" aria-pressed="false">Globe</button>
+                <button type="button" data-isoview="globe360" aria-pressed="false">Full globe</button>
+              </div></div></div>
+          <div class="maps iso-maps" id="polar-maps"></div>
+          <details class="cap-more"><summary>How to read these maps</summary><div id="polar-legend"></div>
+          <div class="cap" id="cap-polar">Level relative to on-axis at 2 m, in 3 dB colour bands (thin lines every 3 dB; the heavier line is the −6 dB beamwidth edge). A good design keeps its −6 dB edge on the coverage-target guides. Hover for values. Interpolated between the ${((d.best || {}).freqs || []).length} solved frequencies (screen fidelity), ticked below the frequency axis. Globe view: the cut data wrapped into a half-circle (front at the bottom, frequency rising outward from the centre). Full globe: the stored balloon sampled right around the circle (front at the bottom, ±180° at the top) — no extra solves, just a different slice of the same data. Axis spans the brief band; the colour map is drawn only across the solved frequencies. The 45° diagonal is sampled from the stored balloon (positive toward +X/+Y, negative toward −X/−Y); it is diagnostic, with no H/V target guides. Angular interpolation cannot recover unsampled lobes.</div></details>
+        </div>
       </div>
 
-      <!-- Polar maps (isobars) — first per C11 order -->
-      <div class="fig">
-        <div class="fig-head"><h3>${tip("polar", "Directivity (isobars)")}</h3>
-          <div class="seg-toggle" role="group" aria-label="Directivity view">
-            <button type="button" data-isoview="rect" aria-pressed="true">Rectangular</button>
-            <button type="button" data-isoview="globe" aria-pressed="false">Globe</button>
-            <button type="button" data-isoview="globe360" aria-pressed="false">Full globe</button>
-          </div></div>
-        <div class="cap" id="cap-polar">Level relative to on-axis at 2 m, in 3 dB colour bands (thin lines every 3 dB; the heavier line is the −6 dB beamwidth edge). A good design keeps its −6 dB edge on the coverage-target guides. Hover for values. Interpolated between the ${((d.best || {}).freqs || []).length} solved frequencies (screen fidelity), ticked below the frequency axis. Globe view: the cut data wrapped into a half-circle (front at the bottom, frequency rising outward from the centre). Full globe: the stored balloon sampled right around the circle (front at the bottom, ±180° at the top) — no extra solves, just a different slice of the same data. Axis spans the brief band; the colour map is drawn only across the solved frequencies. The 45° diagonal is sampled from the stored balloon (positive toward +X/+Y, negative toward −X/−Y); it is diagnostic, with no H/V target guides. Angular interpolation cannot recover unsampled lobes.</div>
-        <div id="polar-legend"></div>
-        <div class="maps iso-maps" id="polar-maps"></div>
+      <!-- What else the search found: filled from /api/run/<id>/designs after paint -->
+      <div class="fig run-others" id="run-others"${sum.n_ok > 1 ? "" : " hidden"}>
+        <div class="fig-head"><h3>${isVerify ? "Designs in this run" : "Different horns in this run"}</h3>
+          <a href="#/explorer?${esc(String(new URLSearchParams({ run: id, sort: "home_fit_deg", one_per: "kind" })))}">Filter and compare them in Explorer →</a></div>
+        <div id="run-designs"><p class="muted">Reading this run's designs…</p></div>
+        <div class="cap" id="run-designs-note"></div>
       </div>
 
-      <!-- Beamwidth H/V small multiples (C6) -->
+      <!-- Response charts, in the C11 order: beamwidth H/V → DI → on-axis → impedance → off-axis -->
+      <div class="fig-head run-curves-head"><h3>Response of the best design</h3>
+        ${S.bw_h ? `<label class="evo-opt"><input type="checkbox" id="show-start" checked> show starting design</label>` : ""}</div>
       <div class="grid2">
         <div class="fig">
-          <h3>${tip("bw", "Beamwidth (−6 dB)")} — horizontal vs target</h3>
-          <div class="cap" id="cap-bwh">Total angle between the −6 dB points. Panel: the brief band. Dashed marker: the scoring floor f0. Shaded band: target ±10 %. Dotted line: target. Markers at solved frequencies.</div>
-          <div class="legend">
-            <span><i style="color:var(--best)"></i>best</span>
-            <span><i style="color:var(--seed)"></i>start</span>
-          </div>
+          <h3>${tip("bw", "Beamwidth (−6 dB)")} — horizontal</h3>
+          <p class="fig-lead" id="lead-bwh"></p>
+          <div class="legend" id="leg-bwh"></div>
           <svg id="c-bwh"></svg>
+          <details class="cap-more"><summary>How to read this</summary><div class="cap" id="cap-bwh">Total angle between the −6 dB points. Panel: the brief band. Dashed marker: the scoring floor f0. Shaded band: target ±10 %. Dotted line: target. Markers at solved frequencies.</div></details>
         </div>
         <div class="fig">
-          <h3>${tip("bw", "Beamwidth (−6 dB)")} — vertical vs target</h3>
-          <div class="cap" id="cap-bwv">Total angle between the −6 dB points. Shaded band: target ±10 %. Dotted line: target. Markers at solved frequencies.</div>
-          <div class="legend">
-            <span><i style="color:var(--best)"></i>best</span>
-            <span><i style="color:var(--seed)"></i>start</span>
-          </div>
+          <h3>${tip("bw", "Beamwidth (−6 dB)")} — vertical</h3>
+          <p class="fig-lead" id="lead-bwv"></p>
+          <div class="legend" id="leg-bwv"></div>
           <svg id="c-bwv"></svg>
+          <details class="cap-more"><summary>How to read this</summary><div class="cap" id="cap-bwv">Total angle between the −6 dB points. Shaded band: target ±10 %. Dotted line: target. Markers at solved frequencies.</div></details>
         </div>
       </div>
 
-      <!-- DI + On-axis -->
-      <div class="grid2">
+      <div class="run-curves">
         <div class="fig">
           <h3>${tip("di_db", "Directivity index")} vs target</h3>
-          <div class="cap" id="cap-di">0–15 dB fixed range. Dotted line: DI target from brief. Markers at solved frequencies.</div>
-          <div class="legend">
-            <span><i style="color:var(--seed)"></i>start</span>
-            <span><i style="color:var(--best)"></i>best</span>
-          </div>
+          <div class="cap" id="cap-di"></div>
           <svg id="c-di"></svg>
         </div>
         <div class="fig">
           <h3>${tip("on_axis", "On-axis response")} (mean removed)</h3>
-          <div class="cap">−15..+10 dB fixed range. Dotted line: 0 dB reference. Hatched region: not scored (below f0). Markers at solved frequencies.</div>
-          <div class="legend">
-            <span><i style="color:var(--seed)"></i>start</span>
-            <span><i style="color:var(--best)"></i>best</span>
-          </div>
+          <div class="cap">Relative level at 2 m, not calibrated SPL. Hatched: not scored.</div>
           <svg id="c-axis"></svg>
         </div>
-      </div>
-
-      <!-- Throat impedance -->
-      <div class="grid2">
         <div class="fig">
           <h3>${tip("z_re", "Throat impedance")}</h3>
-          <div class="cap">Normalised to ρc. Resistance near 1 = good loading; below 0.7 = poor. Reactance: + = mass-like. Dotted lines: 1 ρc, 0.7 ρc (loading floor). Markers at solved frequencies.</div>
-          <div class="legend">
-            <span><i style="color:var(--best)"></i>resistance (best)</span>
-            <span><i style="color:var(--best)" class="dash"></i>reactance (best)</span>
-            <span><i style="color:var(--seed)"></i>start</span>
-          </div>
+          <div class="cap">Solid: resistance, near 1 ρc loads the driver well, below 0.7 poorly. Dashed: reactance, + is mass-like.</div>
           <svg id="c-zre"></svg>
         </div>
         <!-- Off-axis response family (C13) -->
         <div class="fig">
           <h3>Off-axis responses — horizontal (normalised)</h3>
-          <div class="cap">One curve per angle 0°/15°/30°/45°/60°/75°/90°, normalised to on-axis. Markers at solved frequencies.</div>
           <div id="c-offaxis-legend" class="legend"></div>
           <svg id="c-offaxis"></svg>
         </div>
       </div>
 
-      <!-- Wall profile -->
-      <div class="fig">
-        <h3>Wall cross-section</h3>
-        <div class="cap">Full horizontal and vertical cuts through the solved mesh, same mm scale, throat at the bottom. Includes the outer shell and rear. Band = horn wall, interior = sound bore; dashed amber = starting design; dot = throat.</div>
-        <div class="legend">
-          <span><i style="color:var(--best)"></i>best (filled)</span>
-          <span><i style="color:var(--seed)" class="dash"></i>start</span>
-        </div>
-        <svg id="c-prof"></svg>
-      </div>
-
-      <!-- Inline 3D (lazy): the best design rendered right here — the dedicated 3D page stays -->
-      <div class="fig run-3d-fig">
-        <div class="fig-head"><h3>Best design in 3D</h3>
-          <label class="evo-opt" style="color:var(--ink)"><input type="checkbox" id="inline3d-shadows"> wall shadows</label></div>
-        <div class="cap">The solved mesh of the best design, loaded in place after the page settles (no tab click needed). Drag to orbit · scroll to zoom · right-drag to pan. Full-screen version on the <a href="#/run/${esc(id)}/3d">3D view</a>.</div>
-        <div id="inline-3d" data-v3d style="position:relative;height:clamp(460px,72vh,780px);border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--viz-canvas,#e9edf0)">
-          <div class="view3d-fallback">Loading 3D…</div>
-        </div>
-        <div class="hint" id="inline3d-note" role="status"></div>
-      </div>
-
-      <!-- Setup & controls: how this run was configured, and continuing it — reference, not the result -->
-      <details class="card run-setup" id="run-setup">
-        <summary><b>Run setup &amp; controls</b> <span class="muted">— seed derivation, restart schedule${isVerify ? "" : ", continue this run"}</span></summary>
-        <div class="stack" style="gap:16px;margin-top:12px">
-      ${restartScheduleHtml(d, id)}
-
-      ${seedDerivationHtml(d.feasibility, d.objective, d.seed_policy)}
-
-      ${isVerify ? "" : continueRunCardHtml(d, sum)}
-        </div>
-      </details>
-
-      <hr class="sep">
-
-      <!-- Gate audit: below the response charts (it can list hundreds of designs; see gateAuditSplit) -->
-      ${gateAuditHtml(d.gate_audit)}
-
       ${isVerify ? "" : `<!-- Search history -->
-      <h3>How the search went</h3>
-      <div class="grid2">
-        <div class="fig"><h3>Convergence</h3>
-          <div class="cap" id="conv-cap">Every eval (dots) and running best (line). Out-of-range evals (▲) and failures (×) are marked in the strip below the axis.</div>
-          <svg id="c-conv"></svg>
-          <div class="cap" id="conv-cap2" style="margin-top:4px"></div>
+      <div class="fig-head run-curves-head"><h3>How the search went</h3></div>`}
+      <div class="run-search">
+        ${isVerify ? "" : `<div class="fig">
+          <h3>${tip("J", "Score")}: what costs points</h3>
+          <p class="fig-lead" id="terms-lead"></p>
+          <div id="c-terms"></div>
+          <div class="cap" id="c-terms-sum"></div>
         </div>
-        <div class="fig"><h3>${tip("J", "Score")} breakdown: start vs best</h3>
-          <div class="cap">Weighted contribution (term × weight) for every weighted term of this run's ${esc(jVersionLabel(d))} objective; the bars add up to the score. Sorted by best contribution. Upper bar = start, lower = best.</div>
-          <svg id="c-terms"></svg>
-          <div class="cap mono" id="c-terms-sum" style="margin-top:4px"></div>
+        <div class="fig"><h3>Convergence</h3>
+          <div class="cap" id="conv-cap">Every eval (dots) and running best (line); dashed: the starting design. Below the axis: evals above the range (▲) and failures (×).</div>
+          <svg id="c-conv"></svg>
+          <div class="cap" id="conv-cap2"></div>
+        </div>`}
+        <div class="fig"${isVerify && !(d.sens || []).length ? " hidden" : ""}>
+          <h3>${tip("knob", "Shape parameters")}</h3>
+          <div class="cap">Most influential first. ${tip("rho", "Influence")} is a rank correlation with the score: a negative number means larger values scored better.</div>
+          <div id="sens-table"></div>
         </div>
       </div>
 
+      <!-- Reference, not the result: opened on demand -->
+      ${isVerify ? "" : `<details class="fig run-more" id="run-internals"><summary><b>Optimizer internals</b> <span class="muted" id="run-internals-note"></span></summary>
       <!-- Search dynamics (H5): CMA internals from cma/*.dat; hidden when absent -->
-      <div class="fig" id="cma-dynamics-block" style="display:none">
+      <div id="cma-dynamics-block" style="display:none">
         <h3>${tip("cma_cov", "Search dynamics")}</h3>
         <div class="cap">σ shrinking = the search is narrowing in; axis ratio growing = some knobs matter much more than others; a flat σ late = still exploring.</div>
         <div class="grid2" style="gap:8px">
@@ -6635,18 +6683,9 @@ async function viewRunDetail(id) {
           <div><div class="cap" style="font-weight:600">Axis ratio (log)</div><svg id="c-dyn-axratio"></svg></div>
         </div>
         <div style="margin-top:8px"><div class="cap" style="font-weight:600">Per-parameter σ (normalised to bound width)</div><div class="cap" style="font-size:0.74rem">Bar = final σ; band = min–max over generations. Shared σ scale; params with no data are labelled.</div><svg id="c-dyn-stddev" style="width:100%"></svg></div>
-      </div>`}
-
-      <!-- Sensitivity -->
-      <div class="fig">
-        <h3>${tip("knob", "Shape parameters")}</h3>
-        <div class="cap">${tip("rho", "Influence")} = Spearman ρ. ${tip("pinned", "At-limit")} = of the 6 best designs how many sit at each bound. Sparkline = best-so-far value vs eval.</div>
-        <div class="tbl-wrap"><table id="sens-table"></table></div>
       </div>
-
-      ${!isVerify && isBoRun(sum) ? `<div class="cap muted">No CMA covariance or pin plan: this run's designs were proposed by ${esc(optimizerLabel(sum.algorithm))} (BoTorch study <span class="mono">${esc(sum.source_study || "")}</span>), not CMA-ES. Its model diagnostics are on Bayes → Studies.</div>` : ""}
       ${isVerify ? "" : `<!-- CMA covariance (search distribution; absent on older runs) -->
-      <div class="fig" id="cma-cov-block" style="display:none">
+      <div id="cma-cov-block" style="display:none">
         <h3>${tip("cma_cov", "CMA covariance")}</h3>
         <div class="cap" id="cma-cov-cap">Unit-box search scales from the final ES. Large ${tip("cma_std", "σ√Cᵢᵢ")} ⇒ still exploring that knob; eigenvectors are coupled J-directions, not acoustic Sobol indices.</div>
         <div class="tbl-wrap"><table id="cma-cov-table"></table></div>
@@ -6657,37 +6696,54 @@ async function viewRunDetail(id) {
           <div class="tbl-wrap"><table id="pin-plan-table"></table></div>
         </div>
       </div>`}
+      </details>`}
 
-      <!-- Failures -->
-      <div class="stack" style="gap:6px">
-        <h3>${tip("failures", "Failures")}</h3>
-        <div class="pill-row">${failurePills(sum.failures)}</div>
-      </div>
+      ${d.verify?.rows?.length ? `<details class="run-more run-more-plain"><summary class="card"><b>Verify re-solves in this folder</b> <span class="muted">${d.verify.rows.length} rows, by solver backend</span></summary>${verifyBlockHtml(d.verify)}</details>` : ""}
 
-      ${d.command ? `<div class="stack" style="gap:6px"><h3>Command</h3><div class="log-tail" style="max-height:60px">${esc(d.command)}</div></div>` : ""}
+      <!-- Setup & controls: how this run was configured, and continuing it — reference, not the result -->
+      <details class="card run-setup" id="run-setup"${unsolved ? " open" : ""}>
+        <summary><b>Run setup &amp; controls</b> <span class="muted">— ${isVerify ? "" : "continue this run, "}seed derivation, restart schedule, failures, command</span></summary>
+        <div class="stack" style="gap:16px;margin-top:12px">
+      ${restartScheduleHtml(d, id)}
+
+      ${seedDerivationHtml(d.feasibility, d.objective, d.seed_policy)}
+
+      ${isVerify ? "" : continueRunCardHtml(d, sum)}
+          <div class="stack" style="gap:6px"><h3>${tip("failures", "Failures")}</h3><div class="pill-row">${failurePills(sum.failures)}</div></div>
+          ${d.command ? `<div class="stack" style="gap:6px"><h3>Command</h3><div class="log-tail" style="max-height:60px">${esc(d.command)}</div></div>` : ""}
+        </div>
+      </details>
+
+      <!-- Gate audit: last, it can list hundreds of designs (see gateAuditSplit) -->
+      ${gateAuditHtml(d.gate_audit)}
     </div>`;
 
   wireScrollHints(ROOT);   // gate-audit tables: reveal the scroll hint when clipped
-  wireFavoriteStar(id, sum.best_hash, ROOT);   // owner star toggle (docs/favorites/FAVORITES.yaml)
+  if (best) wireFavoriteStar(id, best, ROOT);   // owner star toggle (docs/favorites/FAVORITES.yaml)
 
-  // KPI strip (designer-first order)
+  // KPI strip: what the best horn does, then what was asked of it and how the search ran.
   // Name the fidelity on every score: a screen "best" is not a verified best (GUI plan G12/F6).
   const tierWord = (sum.mode || d.mode) === "verify" ? "verify" : "screen";
+  const inSmall = html => `<small style="font-family:var(--f-mono);font-size:0.6rem;color:var(--muted)">${html}</small>`;
+  const kpiHtml = ([k, v, cls, key]) => `<div class="kpi${key ? " kpi-key" : ""}"><span>${k}</span><b${cls ? ` class="${cls}"` : ""}>${v}</b></div>`;
+  const lead = [
+    [`${tip("dims", "Size")} ${inSmall("W×H×D mm")}`, sum.dims ? esc(dimsStr.replaceAll(" mm", "")) : "–"],
+    [`${tip("J", tierWord === "verify" ? "Verified score" : "Screen score")} ${inSmall(esc(jVersionLabel(d)))}`, fmt(sum.best_j), "", "key"],
+    ...(isVerify ? [] : [
+      ["Change vs start", ch, ch.endsWith("better") ? "good" : "", "key"],
+      [`${tip("J", "Start score")} ${inSmall(esc(jVersionLabel(d)))}`, fmt(sum.seed_j && sum.seed_j < 900 ? sum.seed_j : null)],
+    ]),
+  ].map(kpiHtml);
   const kpis = [
     [`${tip("bw", "Coverage target")}`, coverTarget],
     [`${tip("band", "Band")}`, bandStr],
-    [`${tip("dims", "Horn size")} <small style="font-family:var(--f-mono);font-size:0.6rem;color:var(--muted)">W×H×D outer</small>`, dimsStr],
-    [`${tip("J", `Start ${tierWord} score`)} <small style="font-family:var(--f-mono);font-size:0.6rem;color:var(--muted)">${esc(jVersionLabel(d))}</small>`, fmt(sum.seed_j && sum.seed_j < 900 ? sum.seed_j : null)],
-    [`${tip("J", `Best ${tierWord} score`)} <small style="font-family:var(--f-mono);font-size:0.6rem;color:var(--muted)">${esc(jVersionLabel(d))}</small>`, fmt(sum.best_j), "", "key"],
     ...(isVerify ? [] : [
-      ["Change vs start", ch, ch.endsWith("better") ? "good" : "", "key"],
       [`${tip("budget", "Budget used")}`, budgetKpi(sum.n, sum.budget, d.command).text, budgetKpi(sum.n, sum.budget, d.command).cls],
     ]),
-    [`${tip("failures", "Failures")}`, `${nf} (${failPct}%)`],
-    [`${tip("pinned", "At limit")}`, pinnedSens.length > 0 ? `<b class="bad">${pinnedSens.length}</b>` : pill("0", "good")],
-  ].map(([k, v, cls, key]) => `<div class="kpi${key ? " kpi-key" : ""}"><span>${k}</span><b${cls ? ` class="${cls}"` : ""}>${v}</b></div>`);
+    [`${tip("failures", "Failures")}`, sum.n ? `${nf} (${failPct}%)` : "none"],
+    [`${tip("pinned", "At limit")}`, !(d.sens || []).length ? "not stored" : pinnedSens.length ? `${pinnedSens.length} of ${(d.sens || []).length} parameters` : "none", pinnedSens.length ? "bad" : ""],
+  ].map(kpiHtml);
   kpis.splice(2, 0, f0KpiHtml(t));          // right after Band; "" when the brief carries no f0
-  document.getElementById("kpi-strip").innerHTML = kpis.filter(Boolean).join("");
   {
     const card = document.getElementById("verify-card"), here = currentRoot();
     if (card) api(`/api/verify/${encodeURIComponent(id)}`)
@@ -6696,7 +6752,7 @@ async function viewRunDetail(id) {
   }
 
   const F = S.freqs || B.freqs || [];
-  const band = [t.band_lo_hz || 700, t.band_hi_hz || 5500];
+  const band = t.band_lo_hz && t.band_hi_hz ? [t.band_lo_hz, t.band_hi_hz] : null;      // no stored brief: no band is shaded
   const xlim = freqAxisLimits(band, F);            // full brief band, unioned with the solved grid
   const f0 = Number(t.f0_hz);
   const f0Finite = isFinite(f0) && f0 > 0 ? f0 : null;
@@ -6706,6 +6762,7 @@ async function viewRunDetail(id) {
   const showStartBox = document.getElementById("show-start");
   function showStart() { return !showStartBox || showStartBox.checked; }
   if (showStartBox) showStartBox.onchange = () => redrawCharts();
+  document.getElementById("iso-start")?.addEventListener("change", () => drawIsobars());
 
   // Build a standard vlines array: f0 marker line
   const f0vline = f0Finite ? [{ x: f0Finite, color: css("--warn"), dash: true, label: "f0 " + fmtHz(f0Finite) }] : [];
@@ -6748,6 +6805,38 @@ async function viewRunDetail(id) {
     return pairs.reduce((a, [, v]) => a + v, 0) / pairs.length;
   }
 
+  // The band this brief scores one plane over: its corridor's first scored frequency, else the plane's onset.
+  function scoredFrom(plane) {
+    const pref = sv && sv.profile ? sv.profile[plane + "_pref"] : null, first = Array.isArray(pref) ? pref.findIndex(v => v != null) : -1;
+    return first >= 0 ? sv.profile.freqs_hz[first] : scoreLoFor(plane) ?? t.band_lo_hz ?? null;
+  }
+  // Without a stored brief there is only the reading every page shares, so it is that number and not a second one.
+  function heldBy(plane) {
+    const from = scoredFrom(plane), hold = sum.hold || {}, to = t.band_hi_hz || HOLD_TO_HZ;      // a verify solve runs past the scored band
+    return from == null && hold[plane + "_deg"] != null
+      ? { deg: hold[plane + "_deg"], wobble: hold[plane + "_wobble"], from: plane === "h" ? 900 : 1600, to: 8000, gaps: 0 }
+      : scoredHold(F, B["bw_" + plane], from ?? HOLD_FROM_HZ[plane], to);
+  }
+  const held = { h: heldBy("h"), v: heldBy("v") };
+  const askedWindow = runWindow(sv && sv.profile);
+  document.getElementById("kpi-strip").innerHTML = holdTilesHtml(sum.hold, held, askedWindow) + lead.join("");
+  document.getElementById("run-facts").innerHTML = kpis.filter(Boolean).join("");
+  {
+    const here = currentRoot(), box = document.getElementById("run-designs"), note = document.getElementById("run-designs-note");
+    const favs = api("/api/favorites").catch(() => ({}));       // the star is a mark on a row, never a reason to hide the list
+    api(`/api/run/${encodeURIComponent(id)}/designs?limit=8`).then(async rep => {
+      const starred = (await favs).by_hash || {};
+      if (here !== currentRoot() || !box.isConnected) return;
+      box.innerHTML = runDesignsHtml(rep, { runId: id, bestHash: best, starred, window: askedWindow });
+      note.innerHTML = runDesignsNote(rep, askedWindow);
+      box.addEventListener("click", ev => {
+        const row = ev.target.closest("tr[data-href]");
+        if (row && !ev.target.closest("a") && !String(getSelection())) location.hash = row.dataset.href;
+      });
+      wireBeamHover(box);
+    }).catch(e => { if (box.isConnected) box.innerHTML = `<p class="muted">This run's designs could not be read: ${esc(e.message)}</p>`; });
+  }
+
   // C7 helpers: yticks for fixed axes
   function bwTicks(lo, hi, major) { const t = []; for (let v = lo; v <= hi + 1e-9; v += major) t.push(+v.toFixed(4)); return t; }
 
@@ -6756,7 +6845,7 @@ async function viewRunDetail(id) {
     const mapsEl = document.getElementById("polar-maps");
     if (!mapsEl) return;
     mapsEl.innerHTML = "";
-    const withStart = showStart() && S.polar_h;
+    const withStart = !!(S.polar_h && document.getElementById("iso-start")?.checked);
     const profile = sv && sv.profile ? sv.profile : null;
     // v9 corridor edge spirals from the SAME per-plane arrays, converted to half-angles (/2)
     // exactly like the scored ±half target. Null (below-onset) samples are dropped.
@@ -6781,11 +6870,11 @@ async function viewRunDetail(id) {
       };
       return (out.pref_plus || out.min_plus || out.max_plus) ? out : null;
     };
-    // one shared scale + line key above the small multiples, instead of a colour bar on every map
+    // what each line on the maps means; every map carries its own colour bar
     const legEl = document.getElementById("polar-legend");
     const anyOver = [B.polar_h, B.polar_v, B.polar_d45, withStart ? S.polar_h : null, withStart ? S.polar_v : null, withStart ? S.polar_d45 : null]
       .some(r => Array.isArray(r) && r.some(row => Array.isArray(row) && row.some(v => v != null && v > 1)));
-    if (legEl) legEl.innerHTML = "" && isobarLegendHtml({ target: !!(t.coverage_h_deg || t.coverage_v_deg), f0: !!f0Finite, over: anyOver, below: wideBelow, floor: !!svFloor, illustrative: false,
+    if (legEl) legEl.innerHTML = isobarLegendHtml({ target: !!(t.coverage_h_deg || t.coverage_v_deg), f0: !!f0Finite, over: anyOver, below: wideBelow, floor: !!svFloor, illustrative: false,
       corridor: !!profile, preferred: !!profile });
     // Truthful isobar caption (additive; absent payload = byte-identical old caption).
     const capPolar = document.getElementById("cap-polar");
@@ -6803,6 +6892,11 @@ async function viewRunDetail(id) {
       b.onclick = () => { try { localStorage.setItem("hl.isoView", b.dataset.isoview); } catch (_) { /* ignore */ } drawIsobars(); };
     });
     mapsEl.classList.toggle("iso-globes", view !== "rect");
+    const mapH = mapsEl.clientWidth > 1250 ? 480 : 320;      // beside the shape panel on a wide screen: as tall as it is
+    if (!B.polar_h && !B.polar_v) {
+      mapsEl.innerHTML = `<p class="muted">The polar response of this design is not in this runs folder, so its maps cannot be drawn. The beamwidth curves below come from its stored metrics.</p>`;
+      return;
+    }
     for (const [lbl, rows, D2, diagonal = false] of plots) {
       const vert = /vertical/.test(lbl);
       const angles = diagonal ? D2.angles_d45 : D2.angles;
@@ -6837,9 +6931,9 @@ async function viewRunDetail(id) {
         requestAnimationFrame(() => globePlot(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: 320, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays, corridorEdgeCurves }));
       } else if (corridorEdgeCurves) {
         // v9 profile run: add the scored corridor spirals; the legacy call below stays byte-identical.
-        requestAnimationFrame(() => isobarMap(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: 300, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays, corridorEdgeCurves }));
+        requestAnimationFrame(() => isobarMap(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: mapH, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays, corridorEdgeCurves }));
       } else {
-        requestAnimationFrame(() => isobarMap(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: 300, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays }));
+        requestAnimationFrame(() => isobarMap(svgEl, rows, angles || [], D2.freqs || F, { title: lbl, H: mapH, xlim, f0: f0Finite, target: tgt, targetLoHz: tgtLoHz, belowMode: wideBelow, illustrativeCurve: null, floorRays: floorRays }));
       }
     }
   }
@@ -6848,15 +6942,14 @@ async function viewRunDetail(id) {
   function drawBwCharts() {
     // Owner goal: the horn must hold ONE constant angle. Say whether this brief scores that, and how steady the best is.
     const steady = !!(d.objective && d.objective.constancy);
-    function holds(plane) {
-      const lo = scoreLoFor(plane), key = plane === "v" ? "bw_v" : "bw_h", on = sv && sv.profile;
-      const pref = on ? on[plane === "v" ? "v_pref" : "h_pref"] : null;
-      const from = Array.isArray(pref) ? on.freqs_hz[pref.findIndex(v => v != null)] : lo;
-      const pts = (F || []).map((f, i) => [f, (B[key] || [])[i]]).filter(([f, v]) => v != null && f >= (from || 0) * 0.98 && f <= xlim[1] * 1.01);
-      if (pts.length < 4) return "";
-      const x = pts.map(q => Math.log2(q[0])), w = x.map((v, i) => ((x[i + 1] ?? v) - (x[i - 1] ?? v)) / 2), W = w.reduce((a, b) => a + b, 0);
-      const mean = pts.reduce((a, q, i) => a + w[i] * q[1], 0) / W, sd = Math.sqrt(pts.reduce((a, q, i) => a + w[i] * (q[1] - mean) ** 2, 0) / W);
-      return `Best horn averages ${mean.toFixed(0)}° and wobbles ±${sd.toFixed(1)}° from ${Math.round(pts[0][0])} Hz up.`;
+    // The sentence above each chart, over the band this brief scores (the tiles at the top use one fixed band).
+    function leadHtml(plane) {
+      const x = held[plane], w = askedWindow && askedWindow[plane];
+      if (!x) return B.bw_h ? `Too few solved points in the scored band to say what angle it holds.` : "";
+      const miss = windowMiss(plane, x.deg, askedWindow);
+      return `Averages <b>${x.deg.toFixed(0)}°</b> and wobbles <b>±${x.wobble.toFixed(1)}°</b> from ${fmtHz(x.from)} to ${fmtHz(x.to)}`
+        + (w ? `; this brief allows ${w[0]}–${w[1]}°${miss ? `, so it sits <b>${miss}</b>` : ""}` : "")
+        + (x.gaps ? ` (${x.gaps} solved point${x.gaps === 1 ? "" : "s"} there had no measurable width)` : "") + ".";
     }
     const th = t.coverage_h_deg, tv = t.coverage_v_deg;
     // Caption text: the historical wording for runs without the additive payload; the truthful
@@ -6872,7 +6965,6 @@ async function viewRunDetail(id) {
       const profileCaption = sv && sv.profile;
       if (profileCaption) {
         // v9: the corridor IS the scored region; the ±10 % guide is not drawn at all.
-        parts.unshift(holds(plane));
         parts.push(steady ? "Shaded: allowed angles. The horn must hold one constant angle in there; wobble costs points even inside it."
                           : "Shaded: the scored corridor. OLD RULE: this brief has no steadiness term, so beam width can wander inside the corridor without a coverage penalty.");
       } else if (tgtDeg != null) {
@@ -6935,7 +7027,7 @@ async function viewRunDetail(id) {
         if (top.length >= 2) corridorBand = { top, bottom, color: css("--best"), opacity: 0.10 };
         pushRef(pMax, "corridor max", { dash: "4 3" });     // scored upper edge
         pushRef(pMin, "corridor min", { dash: "4 3" });     // scored lower edge
-        pushRef(pPref, steady ? "target centre — any constant angle in the band is fine" : "old rule — no coverage penalty inside corridor", { style: "preferred" });
+        pushRef(pPref, steady ? "target centre" : "old rule: no cost inside", { style: "preferred" });
         // Explicit v9 HF floor: its own weighted term, always labelled with its weight.
         const hf = d.objective && d.objective.hf_floor ? d.objective.hf_floor : null;
         if (hf) {
@@ -6972,9 +7064,16 @@ async function viewRunDetail(id) {
       const ticks = bwTicks(range.lo, range.hi, spec.major);
       const yMinorBw = bwTicks(range.lo, range.hi, spec.minor || 15);
       const seriesList = [
-        ...(showStart() && S[key] ? [{ pts: F.map((f, i) => [f, S[key][i] ?? null]), color: css("--seed"), w: 1.7 }] : []),
-        ...(B[key] ? [{ pts: F.map((f, i) => [f, B[key][i] ?? null]), color: css("--best"), w: 2.2 }] : []),
+        ...(showStart() && S[key] ? [{ pts: F.map((f, i) => [f, S[key][i] ?? null]), color: css("--seed"), w: 1.7, name: "start" }] : []),
+        ...(B[key] ? [{ pts: F.map((f, i) => [f, B[key][i] ?? null]), color: css("--best"), w: 2.2, name: "best" }] : []),
       ];
+      // Its own average as one level line: the eye sees the wobble as the distance from it.
+      const own = held[plane];
+      if (own && B[key]) seriesList.push({ pts: [[own.from, own.deg], [own.to, own.deg]], color: css("--best"), w: 1, dash: true, markers: false, hover: false });
+      document.getElementById(plane === "h" ? "lead-bwh" : "lead-bwv").innerHTML = leadHtml(plane);
+      document.getElementById(plane === "h" ? "leg-bwh" : "leg-bwv").innerHTML = `<span><i style="color:var(--best)"></i>best</span>`
+        + (own ? `<span><i style="color:var(--best)" class="dash"></i>its own average, ${own.deg.toFixed(0)}°</span>` : "")
+        + (showStart() && S[key] ? `<span><i style="color:var(--seed)"></i>start</span>` : "");
       chart(svg, {
         xlog: true, xlim, ylim: [range.lo, range.hi], fill, area, corridorBand,
         yticks: ticks, yMinor: yMinorBw, xlabel: "Hz", ylabel: "deg", band, refLines,
@@ -6994,7 +7093,7 @@ async function viewRunDetail(id) {
   function drawDiChart() {
     const svg = document.getElementById("c-di");
     if (!svg || !F.length || (!S.di && !B.di)) return;
-    const dit = t.di_target_db ?? diFromCuts(t.coverage_h_deg || 90, t.coverage_v_deg || 90);
+    const dit = t.di_target_db ?? (t.coverage_h_deg && t.coverage_v_deg ? diFromCuts(t.coverage_h_deg, t.coverage_v_deg) : null);
     const allDi = [...(S.di || []), ...(B.di || []), ...(svDi ? [] : [dit])].filter(v => v != null);
     // DI level line ONLY when that term is scored; the level is otherwise not a scored anchor.
     const refLines = [];
@@ -7015,7 +7114,7 @@ async function viewRunDetail(id) {
         const endY = mean + slope * (Math.log10(xlim[1]) - Math.log10(scoreLo));
         if (!(slope === 0 && svDi.level_scored && svDi.level_db != null)) {
           refLines.push({ pts: [[scoreLo, mean], [xlim[1], endY]],
-                          label: "slope-only guide " + fmt(slope, 2) + " dB/dec (display-only intercept)", dash: true });
+                          label: "slope guide " + fmt(slope, 2) + " dB/dec", dash: true });
           allDi.push(endY);
         }
       }
@@ -7029,8 +7128,8 @@ async function viewRunDetail(id) {
       refLines,
       vlines: f0Finite ? [{ x: f0Finite, color: css("--warn"), dash: true, label: "f0 " + fmtHz(f0Finite) }] : [],
       series: [
-        ...(showStart() && S.di ? [{ pts: F.map((f, i) => [f, S.di[i] ?? null]), color: css("--seed"), w: 1.7 }] : []),
-        ...(B.di ? [{ pts: F.map((f, i) => [f, B.di[i] ?? null]), color: css("--best"), w: 2.2 }] : []),
+        ...(showStart() && S.di ? [{ pts: F.map((f, i) => [f, S.di[i] ?? null]), color: css("--seed"), w: 1.7, name: "start" }] : []),
+        ...(B.di ? [{ pts: F.map((f, i) => [f, B.di[i] ?? null]), color: css("--best"), w: 2.2, name: "best" }] : []),
       ],
       markers: true, unscored, ariaLabel: "Directivity index vs target",
     });
@@ -7046,7 +7145,7 @@ async function viewRunDetail(id) {
       if (tgtSlope != null) segs.push("target " + fmt(tgtSlope, 2) + " dB/dec");
       capEl.innerHTML = "Fitted DI slope over scored band" + (segs.length ? ": " + segs.join(" · ") : "")
         + " — slope is scored; when di weight is 0 the intercept is NOT (translation-invariant).";
-    }
+    } else if (capEl) capEl.textContent = dit != null ? "Dotted line: the directivity index this brief asks for." : "No brief is stored with this run, so there is no target to draw.";
   }
 
   // ── On-axis response (C2: fixed −15..+10 dB) ────────────────────────────────────────────────
@@ -7064,8 +7163,8 @@ async function viewRunDetail(id) {
       refLines: [{ y: 0, label: "0 dB" }],
       vlines: f0vline,
       series: [
-        ...(showStart() && S.on_axis ? [{ pts: F.map((f, i) => [f, S.on_axis[i] ?? null]), color: css("--seed"), w: 1.7 }] : []),
-        ...(B.on_axis ? [{ pts: F.map((f, i) => [f, B.on_axis[i] ?? null]), color: css("--best"), w: 2.2 }] : []),
+        ...(showStart() && S.on_axis ? [{ pts: F.map((f, i) => [f, S.on_axis[i] ?? null]), color: css("--seed"), w: 1.7, name: "start" }] : []),
+        ...(B.on_axis ? [{ pts: F.map((f, i) => [f, B.on_axis[i] ?? null]), color: css("--best"), w: 2.2, name: "best" }] : []),
       ],
       markers: true, unscored, ariaLabel: "On-axis response mean removed",
     });
@@ -7092,12 +7191,12 @@ async function viewRunDetail(id) {
       vlines: f0vline,
       series: [
         ...(showStart() && S.z_re ? [
-          { pts: F.map((f, i) => [f, S.z_re[i] ?? null]), color: css("--seed"), w: 1.7 },
-          { pts: F.map((f, i) => [f, Xreact(S)[i] ?? null]), color: css("--seed"), w: 1.4, dash: true },
+          { pts: F.map((f, i) => [f, S.z_re[i] ?? null]), color: css("--seed"), w: 1.7, name: "start, resistance" },
+          { pts: F.map((f, i) => [f, Xreact(S)[i] ?? null]), color: css("--seed"), w: 1.4, dash: true, name: "start, reactance" },
         ] : []),
         ...(B.z_re ? [
-          { pts: F.map((f, i) => [f, B.z_re[i] ?? null]), color: css("--best"), w: 2.2 },
-          { pts: F.map((f, i) => [f, Xreact(B)[i] ?? null]), color: css("--best"), w: 1.8, dash: true },
+          { pts: F.map((f, i) => [f, B.z_re[i] ?? null]), color: css("--best"), w: 2.2, name: "best, resistance" },
+          { pts: F.map((f, i) => [f, Xreact(B)[i] ?? null]), color: css("--best"), w: 1.8, dash: true, name: "best, reactance" },
         ] : []),
       ],
       markers: true, unscored, ariaLabel: "Throat impedance normalised to rho c",
@@ -7111,14 +7210,14 @@ async function viewRunDetail(id) {
     const legDiv = document.getElementById("c-offaxis-legend");
     if (!svg || !B.polar_h || !B.angles || !F.length) {
       if (svg) svg.innerHTML = "";
-      if (legDiv) legDiv.innerHTML = "";
+      if (legDiv) legDiv.innerHTML = B.polar_h ? "" : `<span class="muted">Not stored in this runs folder.</span>`;
       return;
     }
     const angles = B.angles;
     const rows = B.polar_h;         // [nf][na]
     const targetAngles = [0, 15, 30, 45, 60, 75, 90];
-    // sequential colour ramp light → dark by angle
-    const rampColors = ["#aed6e8", "#78b8d8", "#4096c0", "#1a7aa8", "#0a5e88", "#064a6e", "#032e4c"];
+    // one hue, strongest on axis and fading with angle; the steps are chosen per theme so 90° stays visible
+    const rampColors = targetAngles.map((_, i) => css(`--ramp-${i}`));
     // find nearest angle index
     const nearestIdx = (a) => {
       let best = 0, bestD = Infinity;
@@ -7145,7 +7244,7 @@ async function viewRunDetail(id) {
         if (v == null || ref == null) return [f, null];
         return [f, v - ref];
       });
-      seriesList.push({ pts, color: rampColors[ai], w: 1.5 + (ai === 0 ? 0.5 : 0) });
+      seriesList.push({ pts, color: rampColors[ai], w: 1.5 + (ai === 0 ? 0.5 : 0), name: `${realA}°` });
       legendItems.push(`<span><i style="color:${rampColors[ai]};border-top-color:${rampColors[ai]}"></i>${realA}°</span>`);
     }
     if (legDiv) legDiv.innerHTML = legendItems.join("");
@@ -7176,17 +7275,17 @@ async function viewRunDetail(id) {
   redrawCharts();
 
   // Wall cross-section (true aspect): best filled, start as an outline
-  wallSection(document.getElementById("c-prof"), [
+  if (!document.querySelector(".run-top.no-shape")) wallSection(document.getElementById("c-prof"), [
     ...(S.profile ? [{ profile: S.profile, color: css("--seed"), dash: true }] : []),
     ...(B.profile ? [{ profile: B.profile, color: css("--best"), filled: true }] : []),
-  ], { H: 230, split: true });
+  ], { H: 190, split: true });
 
   // Inline 3D for the best design (no tab click needed). Lazy by design: the page has rendered,
   // only now does the mesh fetch start — and if the user navigated away in the meantime the build
   // is skipped, because route() disposes [data-v3d] containers while they are still attached and
   // a scene must never start inside a detached container (that is how renderers leak). The inline
   // viewer is the only AUTO-loaded 3D scene for this design; the dedicated 3D page stays click-only.
-  const inline3d = document.getElementById("inline-3d");
+  const inline3d = document.querySelector(".run-top:not(.no-shape) #inline-3d");
   const inlineNote = document.getElementById("inline3d-note");
   if (inline3d) {
     const inlineHash = B.hash || sum.best_hash;
@@ -7203,10 +7302,8 @@ async function viewRunDetail(id) {
       const paintInlineNote = () => {
         if (!inlineNote) return;
         if (inlineTri == null) { inlineNote.textContent = ""; return; }
-        inlineNote.textContent =
-          `${inlineTri} triangles in the meshed domain (${inlineQNote})` +
-          (inlineKind ? ` · ${inlineKind}` : "") +
-          (inlineDecimated ? ` · ${inlineDecimated}` : "") + ".";
+        inlineNote.textContent = [inlineKind || "mesh", inlineDecimated].filter(Boolean).join(" · ");
+        inlineNote.title = `${inlineTri} triangles in the meshed domain (${inlineQNote})`;
       };
       api("/api/mesh/" + id + "/" + inlineHash).then(meshD => {
         if (!inline3d.isConnected) return;               // navigated away while the mesh was loading
@@ -7222,9 +7319,9 @@ async function viewRunDetail(id) {
           ? `display decimated to ${Math.floor((((meshD && meshD.tris) || []).length) / 3)} of ${meshD.n_tris != null ? meshD.n_tris : "?"} triangles`
           : "";
         paintInlineNote();
-        const start = () => init3d(inline3d, meshD, B.profile, S.profile, shBox.checked).catch(() => {
+        const start = () => init3d(inline3d, meshD, B.profile, S.profile, shBox.checked, { fill: true, controls: false }).catch(() => {
           if (inline3d.isConnected && inlineNote) inlineNote.textContent =
-            "3D could not start (three.js did not load) — the wall cross-section above carries the geometry.";
+            "3D could not start (three.js did not load): the wall section below shows the shape.";
         });
         start();
         if (shBox) shBox.onchange = () => {
@@ -7234,7 +7331,7 @@ async function viewRunDetail(id) {
         };
       }).catch(() => {
         if (inline3d.isConnected) inline3d.innerHTML =
-          `<div class="view3d-fallback">Could not load the mesh for this design — the 2D wall cross-section above carries the geometry.</div>`;
+          `<div class="view3d-fallback">Could not load the mesh for this design. The wall section below shows the shape.</div>`;
         if (inline3d.isConnected && inlineNote) inlineNote.textContent = "";
       });
     }
@@ -7303,7 +7400,7 @@ async function viewRunDetail(id) {
       // draw convergence: dots for ok evals, running best line, IQR band fill, median
       const svgEl = svg;
       svgEl.innerHTML = "";
-      const cW = svgEl.clientWidth || 500, cH = 220;
+      const cW = svgEl.clientWidth || 500, cH = 300;
       svgEl.setAttribute("viewBox", `0 0 ${cW} ${cH}`);
       const PAD = { l: 46, r: 20, t: 14, b: 48 };
       const xScale = v => PAD.l + (v / nTotal) * (cW - PAD.l - PAD.r);
@@ -7396,88 +7493,30 @@ async function viewRunDetail(id) {
     }
   }
 
-  // ── H9: Score breakdown with weights ─────────────────────────────────────────────────────────
-  if (d.terms_seed || d.terms_best) {
-    const svgT = document.getElementById("c-terms");
-    if (svgT) {
-      svgT.innerHTML = "";
-      const bd = scoreBreakdownRows(d, w);
-      const rowsT = bd.rows;
-      const W = 480, rowH = 32, H = rowsT.length * rowH + 30;
-      svgT.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      const vmax = Math.max(...rowsT.flatMap(r => [r.seed || 0, r.best || 0]), 1e-9);
-      const L = 128, R = 54, X = v => L + Math.max(0, v) / vmax * (W - L - R);
-      rowsT.forEach((r, i) => {
-        const y = 6 + i * rowH;
-        const lab = el("text", { x: L - 8, y: y + 11, "text-anchor": "end", "font-size": "10", fill: css("--label") }, svgT);
-        lab.textContent = r.label;
-        const wlab = el("text", { x: L - 8, y: y + 22, "text-anchor": "end", "font-size": "9", fill: css("--muted") }, svgT);
-        wlab.textContent = r.wLabel;
-        [[r.seed, "--seed", 0], [r.best, "--best", 12]].forEach(([v, c, dy]) => {
-          if (v == null) return;
-          el("rect", { x: L, y: y + dy, width: Math.max(0.5, X(v) - L), height: 10, rx: 2, fill: css(c) }, svgT);
-          const tv = el("text", { x: X(v) + 4, y: y + dy + 9, "font-size": "9" }, svgT); tv.textContent = v.toFixed(3);
-        });
-      });
-      const sumEl = document.getElementById("c-terms-sum");
-      if (sumEl) sumEl.textContent = bd.sumLine;
-      const lg = el("text", { x: 6, y: H - 4, "font-size": "9", fill: css("--muted") }, svgT);
-      lg.textContent = "upper = start · lower = best · sorted by best contribution";
-    }
+  // ── H9: score breakdown with weights, and the shape numbers behind it ─────────────────────────
+  const termsBox = document.getElementById("c-terms");
+  if (termsBox) {
+    const bd = d.terms_seed || d.terms_best ? scoreBreakdownRows(d, w) : null;
+    termsBox.innerHTML = bd ? scoreTableHtml(bd.rows) : `<p class="muted">No scored design is stored for this run.</p>`;
+    document.getElementById("terms-lead").textContent = bd ? costSentence(bd.rows) : "";
+    document.getElementById("c-terms-sum").textContent = bd ? bd.sumLine : "";
   }
-
-  // ── Sensitivity table (H6: sparkline + bounds bar) ────────────────────────────────────────────
-  const sensT = document.getElementById("sens-table");
-  if (d.sens && d.sens.length) {
-    // Build best-so-far sparkline data from d.J if available (H6)
-    const jArr = d.J || [];
-    const FAIL_THRESH2 = 999.0;
-    // sens sparklines need per-param best-so-far: use sens order × evals from run.json sens_history if available
-    // If sens_history not present, omit sparkline (but still show bounds bar)
-    const hasSensHist = d.sens_history && Array.isArray(d.sens_history) && d.sens_history.length;
-    let s = `<thead><tr>
-      <th>Parameter</th><th class="r">Low limit</th><th class="r">High limit</th>
-      <th class="r">Best value</th><th class="r">${tip("rho", "Influence ρ")}</th><th></th>
-      <th class="r">${tip("pinned", "Top-6 at low")}</th><th class="r">at high</th>
-      <th>${tip("knob", "Best over evals")}</th></tr></thead><tbody>`;
-    for (const p of d.sens) {
-      const bar = `<svg width="90" height="10" viewBox="0 0 90 10" aria-hidden="true">
-        <rect x="45" y="0" width="0.8" height="10" fill="${css("--muted")}"/>
-        <rect x="${p.rho < 0 ? 45 + p.rho * 45 : 45}" y="2" width="${Math.abs(p.rho || 0) * 45}" height="6" rx="1"
-          fill="${css(p.rho > 0 ? "--seed" : "--best")}"/></svg>`;
-      const flag = v => v >= 4 ? `<span class="pill bad">${v}/6</span>` : v >= 2 ? `<span class="pill warn">${v}/6</span>` : `${v}/6`;
-      const atHi = p.at_hi != null ? p.at_hi : 0;
-      // H6: bounds bar with best marker and top-6 spread
-      const lo = p.lo ?? 0, hi = p.hi ?? 1, bv = p.best ?? lo;
-      const rng = hi - lo || 1;
-      const bPct = Math.max(0, Math.min(100, ((bv - lo) / rng) * 100));
-      const sp6lo = p.top6_lo != null ? Math.max(0, ((p.top6_lo - lo) / rng) * 100) : null;
-      const sp6hi = p.top6_hi != null ? Math.min(100, ((p.top6_hi - lo) / rng) * 100) : null;
-      const boundsBar = `<svg width="80" height="14" viewBox="0 0 80 14" aria-label="bounds bar for ${esc(p.key)}" role="img">
-        <rect x="2" y="6" width="76" height="2" rx="1" fill="${css("--muted")}"/>
-        ${sp6lo != null && sp6hi != null ? `<rect x="${2 + sp6lo * 0.76}" y="4" width="${(sp6hi - sp6lo) * 0.76}" height="6" rx="1" fill="${css("--band")}" opacity="0.6"/>` : ""}
-        <circle cx="${2 + bPct * 0.76}" cy="7" r="4" fill="${css("--best")}"/>
-      </svg>`;
-      s += `<tr><td class="mono">${paramTipHtml(sum.name, p.key, p.key)}</td>
-        <td class="r">${fmt(p.lo, 3)}</td><td class="r">${fmt(p.hi, 3)}</td>
-        <td class="r">${fmt(p.best, 3)}</td>
-        <td class="r">${p.rho != null ? p.rho.toFixed(2) : "–"}</td>
-        <td>${bar}</td><td class="r">${flag(p.at_lo || 0)}</td><td class="r">${flag(atHi)}</td>
-        <td>${boundsBar}</td></tr>`;
-    }
-    sensT.innerHTML = s + "</tbody>";
-  } else {
-    sensT.innerHTML = "<tr><td class='muted'>No sensitivity data.</td></tr>";
-  }
+  document.getElementById("sens-table").innerHTML = paramTableHtml(d.sens, key => paramTipHtml(sum.name, key, key));
 
   // ── H5: Search dynamics card ──────────────────────────────────────────────────────────────────
-  const dynBlock = document.getElementById("cma-dynamics-block");
+  // Drawn when the section is first opened: a chart in a closed section has no width to draw into.
+  const dynBlock = document.getElementById("cma-dynamics-block"), internals = document.getElementById("run-internals");
   const dyn2 = d.cma_dynamics || {};
-  if (dynBlock) {
-    if (!dyn2.available) {
-      dynBlock.style.display = "";
-      dynBlock.innerHTML = `<p class="muted" style="padding:12px 0">Search dynamics not available — no <code>cma/</code> diagnostic files in this run.</p>`;
-    } else {
+  if (internals) {
+    const has = [dyn2.available ? "step size and axis ratio over the search" : "", (d.cma_covariance?.coordinates || []).length ? "which knobs were still open when it stopped, pin plan" : ""].filter(Boolean);
+    document.getElementById("run-internals-note").textContent = has.length ? has.join("; ")
+      : isBoRun(sum) ? `none: this run's designs were proposed by ${optimizerLabel(sum.algorithm)}, not CMA-ES. Its model diagnostics are on its study's page`
+      : "none stored for this run (no cma/ diagnostic files)";
+    internals.classList.toggle("is-empty", !has.length);
+    internals.addEventListener("toggle", () => { if (internals.open) drawDynamics(); }, { once: true });
+  }
+  function drawDynamics() {
+    if (dynBlock && dyn2.available) {
       dynBlock.style.display = "";
       const gens = dyn2.gens || [];
       const nG = gens.length;
@@ -8216,7 +8255,7 @@ async function viewCompare() {
             const endY = mean + slope * (Math.log10(xlim[1]) - Math.log10(lo));
             if (!(slope === 0 && s.di.level_scored && s.di.level_db != null)) {
               refs.push({ pts: [[lo, mean], [xlim[1], endY]],
-                          label: (sides.length > 1 ? s.tag + " " : "") + "slope-only guide " + fmt(slope, 2) + " dB/dec (display-only intercept)", dash: true });
+                          label: (sides.length > 1 ? s.tag + " " : "") + "slope guide " + fmt(slope, 2) + " dB/dec", dash: true });
               values.push(endY);
             }
           }
@@ -10051,6 +10090,15 @@ route();
 // The nav pill's dedicated 10 s poll starts once the page has loaded. Modules run before
 // DOMContentLoaded fires, so the event always lands after boot; the listener keeps the offline
 // node import of this module timer-free (its shim's addEventListener is a no-op).
+/** Any `<button data-copy="text">` copies its text and says so on the button itself. */
+document.addEventListener("click", async ev => {
+  const btn = ev.target && ev.target.closest ? ev.target.closest("button[data-copy]") : null;
+  if (!btn) return;
+  const was = btn.textContent;
+  try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
+  catch { btn.textContent = "Select the text and press Ctrl+C"; }      // no clipboard access in this browser
+  setTimeout(() => { btn.textContent = was; }, 2000);
+});
 document.addEventListener("DOMContentLoaded", startNavRunPill, { once: true });
 document.addEventListener("DOMContentLoaded", () => mountJump({ api }), { once: true });
 

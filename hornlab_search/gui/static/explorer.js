@@ -290,7 +290,7 @@ async function api(path, signal) {
 export const FIELDS = ["w_max","h_max","d_max","w_min","h_min","d_min","family","method","tier","grade_max","evidence",
                 "cohort","dedup","size_basis","band_lo","band_hi","h_lo","h_hi","v_lo","v_hi","corridor_min_frac",
                 "corridor_min_wfrac","max_gap_oct","require_endpoints","no_multilobe","rank","sort","pref","rho",
-                "px","py","page","page_size","show","gen","one_per","width_basis","max_outside_db","max_balloon_outside_db",
+                "px","py","page","page_size","show","gen","one_per","run","width_basis","max_outside_db","max_balloon_outside_db",
                 "load_threshold","load_dwell","load_onset_max","conv","distance","source_motion","horn","view",
                 "tab","goal","inv","pr","g_band_lo","g_band_hi","g_h_lo","g_h_hi","g_v_lo","g_v_hi",
                 "g_max_gap_oct","g_width_basis","g_load_threshold","g_di_slope","g_di_slope_tol"];
@@ -373,7 +373,7 @@ export function activeMoreFilters(q) {
 
 /** Which starting point the current search still equals, so its button can show as active. */
 function activePreset(q) {
-  const plain = p => JSON.stringify([...p.entries()].filter(([k]) => !["gen", "view", "page", ...DI_UI_FIELDS].includes(k)).sort());
+  const plain = p => JSON.stringify([...p.entries()].filter(([k]) => !["gen", "view", "page", "run", ...DI_UI_FIELDS].includes(k)).sort());
   return Object.keys(PRESETS).find(name => {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(PRESETS[name])) (Array.isArray(v) ? v : [v]).forEach(x => p.append(k, x));
@@ -405,6 +405,8 @@ function formHtml(meta, q, {guideHref = "", guide = false} = {}) {
     <div class="ex-field"><span id="ex-similar">Close copies</span><div class="ex-seg" role="radiogroup" aria-labelledby="ex-similar">${SIMILAR.map(([v, t, why]) =>
       `<label title="${esc(why)}"><input type="radio" name="one_per" value="${v}"${v === (q.get("one_per") || "") ? " checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div></div>
     <button type="submit" class="btn primary">Find</button><button type="button" class="btn" id="ex-reset">Reset</button>
+    ${q.get("run") ? `<span class="ex-run-scope">Only run <a href="#/run/${esc(q.get("run"))}">${esc(q.get("run"))}</a>
+      <input type="hidden" name="run" value="${esc(q.get("run"))}"><button type="button" class="linkish" id="ex-run-clear" aria-label="search every run again">✕</button></span>` : ""}
   </div>
   <details class="ex-filters"><summary>More filters${more.length ? ` <b>(${more.length} active: ${esc(more.join(", "))})</b>` : ""}</summary><div class="ex-filter-grid">
   <fieldset><legend title="coverage corridor on the −6 dB beam width">How wide the sound spreads</legend>
@@ -1033,6 +1035,7 @@ export async function viewExplorer(root, query = "") {
     el.addEventListener("change", () => applyFilters(readForm(form)));
   form.addEventListener("submit", ev => { ev.preventDefault(); applyFilters(readForm(form)); });
   left.querySelector("#ex-reset").addEventListener("click", () => applyFilters(new URLSearchParams()));
+  left.querySelector("#ex-run-clear")?.addEventListener("click", ev => { ev.target.previousElementSibling.disabled = true; applyFilters(readForm(form)); });
   form.querySelector("select[name=rank]").addEventListener("change", ev => {
     form.querySelector("#ex-sort").hidden = ev.target.value === "pref";
     form.querySelector("#ex-prefs").hidden = ev.target.value !== "pref";
@@ -1045,6 +1048,7 @@ export async function viewExplorer(root, query = "") {
   for (const b of left.querySelectorAll("[data-preset]")) b.addEventListener("click", () => {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(PRESETS[b.dataset.preset])) (Array.isArray(v) ? v : [v]).forEach(x => p.append(k, x));
+    if (q.get("run")) p.set("run", q.get("run"));
     applyFilters(p);
   });
 
@@ -1634,6 +1638,7 @@ async function viewHorn(root, q) {
     ${nextHtml(o, L, isLiveGeneration(d.generation))}
     <section class="card"><h3 style="margin:.1em 0">Open in the full analysis</h3>
       ${L.run_id ? `<p><a class="btn" href="${esc(L.run)}" title="every horn of that search, its history and verification">The search it came from →</a>
+        <a class="btn" href="#/explorer?${esc(withGen({run: L.run_id, sort: "home_fit_deg", one_per: "kind"}))}" title="this search's other horns, near-copies folded">Its other horns →</a>
         ${L.balloon ? `<a class="btn" href="${esc(L.balloon)}" title="the stored full-sphere radiation of this horn in 3D">3D balloon of this horn →</a>` : ""}
         ${L.studies?.length ? L.studies.map(s => `<a class="btn" href="${esc(s.href)}">Study horns →</a>`).join(" ") : ""}</p>
         ${L.balloon ? `<p class="ex-help">The balloon opens on click; nothing 3D is loaded here.</p>` : `<p class="ex-help">A 3D balloon is stored for search-run horns; this is a verify-tier re-check, so the run page's balloon shows the run's best design instead.</p>`}

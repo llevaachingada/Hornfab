@@ -154,6 +154,14 @@ class App:
                 extra_roots=self._extra_study_roots)
         return self._study_index_obj
 
+    def _study_href(self, study_id: str) -> str | None:
+        """The page of the study that proposed a run's designs; None when no registry here holds it."""
+        try:
+            root, _service, _study = self._study_index().resolve(study_id)
+        except Exception:  # noqa: BLE001 - a link is extra; a missing or damaged registry must not hide the run
+            return None
+        return f"#/bayes/study/{study_id}/overview?root={root['id']}"
+
     def _annotate_night_studies(self, payload):
         """Name the study a running queue step prepares or runs, so Status can link to it.
 
@@ -717,7 +725,15 @@ class App:
         if head == "elites":
             return D.elites_catalog(self.runs, self.root)
         if head == "run" and len(parts) == 2:
-            return D.run_detail(self.runs, parts[1], root=self.root)
+            detail = D.run_detail(self.runs, parts[1], root=self.root)
+            if study := detail["summary"].get("study_id"):
+                detail["summary"]["study_href"] = self._study_href(study)
+            return detail
+        if head == "run" and len(parts) == 3 and parts[2] == "designs":
+            from . import favorites as FAV
+            from .data_run_designs import run_designs
+            return run_designs(D._resolve_run(self.runs, parts[1]), limit=_q_int(q, "limit", 8),
+                               keep=FAV.load_favorites(self.root)["by_hash"])
         if head == "campaigns":
             return D.list_campaigns(self.runs)
         if head == "campaign" and len(parts) == 2:

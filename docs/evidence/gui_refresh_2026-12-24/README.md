@@ -40,6 +40,9 @@ Checks:
 Limits: "best per typology" can only show the typologies recorded in the archive (three in this data). Names come from
 the run's own config, so two runs with one name look alike until the design code beside them is read.
 
+![Explorer before](explorer_before.jpg)
+![Explorer after](explorer_after.jpg)
+
 ## 2. Menu, search box, density and the slow Typologies page
 
 | Problem seen in the browser | Now |
@@ -69,3 +72,39 @@ Checks:
 
 Limits: the search box reuses its lists for 20 s, so a run started seconds ago can be missing for that long. Speakers were
 searched with test data only, because no solved speaker is in the published dataset.
+
+![Best per brief before](home_before.jpg)
+![Best per brief after](home_after.jpg)
+
+## 3. Runs list and run page: what did this search find?
+
+| Problem seen in the browser | Now |
+|---|---|
+| Runs: 5 rows on a laptop screen, each 200 px tall; the page was 51,000 px long | 27 rows; one line per run, filters in one row, first 250 drawn and the rest on request |
+| No run said what angle its horn holds, on any list | H and V held, with wobble, on Runs, Best per brief and the run page; the same reading as the Explorer |
+| Runs could be ordered by score across briefs, or not at all | Ordered by steadiness, size, improvement, age and more; a score order is split into groups whose scores compare |
+| Filters and order were lost on Back or reload | They live in the link; Back returns to the same row |
+| Run page: the first screen was ten boxes and two paragraphs; the horn was further down | Angle, size, score, shape in 3D and in section, and the maps start on the first screen; page 5,975 to 3,400 px |
+| A run showed one horn, its best score | "Different horns in this run": near copies folded, the steadiest and the smallest always listed |
+| A star on a run showed as if its best horn was the starred one (FAV-004, FAV-009) | It says the star is on another horn of this run and links to that horn |
+| Score terms were coded names in a bar chart | One sentence ("Constancy costs the best horn most: 4.62 of its 9.47 points") and a table with plain names |
+| Charts had no value readout | Every line chart reads out its solved samples under the pointer |
+| Runs without a stored brief drew a 90 x 90 target line and a 700 Hz-5.5 kHz band nobody had asked for | No band and no target; the page says no brief is stored |
+| A run with nothing solved, no mesh or a short band showed empty boxes | One sentence says what is missing and why |
+
+| Check | Result |
+|---|---|
+| Run page and Explorer agree on run 8991b8 | both: 180 different horns among 300, 120 near copies folded |
+| Held angle: run row, run page, Explorer, horn | one function (`explorer/query.py::home_hold`); a test compares them |
+| `/api/runs/unified` | 1.5-1.9 s to 0.24 s once warm |
+| Browser walk of the run page: hover, copy, row, Back, map views, scope link, starting design | 12 of 12 as expected. It found that a link opened the next page scrolled down; fixed |
+| Six odd runs (no brief, no mesh, nothing solved, short band, Bayesian, CMA-ME) at 1440 x 900 | no overflow, no empty panel without a reason |
+| 114 GUI and Explorer test files | 1,230 passed, 23 skipped, 0 failed |
+
+Limits: this copy of the data holds 141 meshes for 63,775 horns, so "no stored mesh" shows far more here than on the
+owner's PC. The first open of a run with 1,400 designs takes about 2 s to group them.
+
+![Runs before](runs_before.jpg)
+![Runs after](runs_after.jpg)
+![Run page before](run_before.jpg)
+![Run page after](run_after.jpg)

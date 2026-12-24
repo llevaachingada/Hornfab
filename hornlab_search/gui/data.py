@@ -356,11 +356,16 @@ def run_summary(run_dir: Path, run_id: str | None = None) -> dict:
     sum_id = run_id or run_dir.name
     hit = _RUN_SUMMARY_CACHE.get(key)
     if stamp is not None and hit is not None and hit[0] == stamp:
+        # Re-read while there is nothing to show: a cache written before held angles were stored, or a
+        # response file that reached the disk after its row.
+        if (hit[1].get("hold") or {"reason": NO_RESPONSE}).get("reason") == NO_RESPONSE:
+            hit[1]["hold"] = _best_hold(run_dir, hit[1].get("best_hash"))
         hit[1]["active"] = bool(nd_mtime is not None and (time.time() - nd_mtime) < 120.0)
         # The cached body was computed for this same directory; only the caller's display id can
         # differ (``_run_dirs`` may name a nested run by its relative path).
         return hit[1] if hit[1].get("id") == sum_id else dict(hit[1], id=sum_id)
     out = _run_summary(run_dir, sum_id)
+    out["hold"] = _best_hold(run_dir, out.get("best_hash"))
     out["active"] = bool(nd_mtime is not None and (time.time() - nd_mtime) < 120.0)
     if stamp is not None:
         _RUN_SUMMARY_CACHE[key] = (stamp, dict(out))
@@ -539,6 +544,23 @@ def _run_summary(run_dir: Path, run_id: str | None = None) -> dict:
             "created_utc": prod.get("created_utc"),
         })
     return out
+
+
+NO_RESPONSE = "no stored response for its best design"
+
+
+def _best_hold(run_dir: Path, best_hash: str | None) -> dict:
+    """The angle a run's best horn holds in each plane and its wobble, or ``{"reason": ...}``.
+
+    ``explorer.query.home_hold`` owns the definition, so a run and its horn cannot show two angles.
+    """
+    from ..explorer.query import home_hold
+    if not best_hash:
+        return {"reason": "no design solved yet"}
+    m = _read_json(run_dir / "designs" / str(best_hash) / "metrics.json")
+    if not isinstance(m, dict):
+        return {"reason": NO_RESPONSE}
+    return clean(home_hold(m.get("freqs_hz"), m.get("bw_h_deg"), m.get("bw_v_deg")))
 
 
 def _run_algorithm(rj: dict, cfg: dict) -> str:
@@ -1036,7 +1058,9 @@ def sensitivity(rows: list[dict], bounds: dict) -> list[dict]:
         out.append({"key": key, "lo": lo, "hi": hi,
                     "rho": _spearman(x[fin], J[fin]),
                     "best": float(x[int(np.argmin(np.where(fin, J, np.inf)))]),
-                    "at_lo": int(np.sum(xt <= lo + tol)), "at_hi": int(np.sum(xt >= hi - tol))})
+                    "at_lo": int(np.sum(xt <= lo + tol)), "at_hi": int(np.sum(xt >= hi - tol)),
+                    "top_lo": float(xt.min()) if xt.size else None,      # do the best designs agree on it?
+                    "top_hi": float(xt.max()) if xt.size else None})
     out.sort(key=lambda s: -abs(s["rho"] or 0))
     return clean(out)
 
@@ -3294,11 +3318,12 @@ TIER_RANK = {"compare": 2, "screen": 1}
 
 def _leader_run_facts(summary: dict | None) -> dict:
     """Additive leaderboard fields from the leading run's summary: whether any of its designs were
-    verified (inline verify folder or a linked verify run), and its last activity (newest row)."""
+    verified (inline verify folder or a linked verify run), its last activity (newest row), and the angle
+    its best horn holds."""
     if not summary:
-        return {"verified": False, "last_activity": None}
+        return {"verified": False, "last_activity": None, "hold": None}
     return {"verified": bool(summary.get("has_inline_verify") or summary.get("has_verify_runs")),
-            "last_activity": summary.get("last")}
+            "last_activity": summary.get("last"), "hold": summary.get("hold")}
 
 
 _LEADERS_CACHE: dict = {}

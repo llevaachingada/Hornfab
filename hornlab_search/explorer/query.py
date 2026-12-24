@@ -98,7 +98,7 @@ _SCALAR_FIELDS = {"w_max", "h_max", "d_max", "w_min", "h_min", "d_min", "tier", 
                   "corridor_min_frac", "corridor_min_wfrac", "max_gap_oct", "require_endpoints",
                   "no_multilobe", "rank", "sort", "rho", "width_basis", "max_outside_db",
                   "max_balloon_outside_db", "load_threshold", "load_dwell", "load_onset_max", "conv",
-                  "distance", "source_motion", "px", "py", "page", "page_size", "show", "gen", "one_per"}
+                  "distance", "source_motion", "px", "py", "page", "page_size", "show", "gen", "one_per", "run"}
 _LIST_FIELDS = {"family", "method", "pref"}
 _ALLOWED = _SCALAR_FIELDS | _LIST_FIELDS
 _TRUE, _FALSE = ("1", "true", "yes", "on"), ("0", "false", "no", "off", "")
@@ -516,6 +516,8 @@ def normalize(params: dict, snap: Snapshot) -> dict:
     q["px"], q["py"] = px, py
     if one("one_per") not in (None, ""):          # absent = no key, so earlier query hashes are unchanged
         q["one_per"] = _choice(one("one_per"), "one_per", ("kind", "run", "family"), None)
+    if one("run") not in (None, ""):              # likewise; a run id as the run pages write it, its verify folder included
+        q["run"] = str(one("run"))
     q["page"] = _int(one("page"), "page", 0, 1e6, 0)
     q["page_size"] = _int(one("page_size"), "page_size", 1, MAX_PAGE, 50)
     q["show"] = _choice(one("show"), "show", ("ranked", "unknown", "excluded"), "ranked")
@@ -759,6 +761,11 @@ def _filter(snap: Snapshot, q: dict, skip: str | None = None):
         funnel.append({"stage": label, "remaining": int(alive.sum())})
 
     obs = snap.obs
+    scope = None
+    if q.get("run"):                       # a scope, not a limit: horns of other runs did not fail anything
+        scope = _bool_arr([_run_id_for(o["run"])[0] == q["run"] for o in obs])
+        alive &= scope
+        stage(f"designs of run {q['run']}")
     if q["evidence"] == "measured" and skip != "evidence":
         ex = _bool_arr([o.get("exclusion") is not None for o in obs])
         for i in np.nonzero(ex & alive)[0]:
@@ -766,7 +773,9 @@ def _filter(snap: Snapshot, q: dict, skip: str | None = None):
         alive &= ~ex
         stage("evidence: measured (metrics.json present, solve not failed)")
     if q["dedup"] and skip != "dedup":
-        drop(_bool_arr([o.get("dup_of") is not None for o in obs]),
+        # Inside one run only its own repeats fold; a solve it shares with an earlier run is still its design.
+        own = lambda head: scope is None or (head in snap.by_key and bool(scope[snap.by_key[head]]))   # noqa: E731
+        drop(_bool_arr([o.get("dup_of") is not None and own(o["dup_of"]) for o in obs]),
              "duplicate occurrence of an already-counted physical solve", excluded)
         stage("one row per physical solve (identical response links folded)")
     if q["cohort"] == "v11_ledger" and skip != "cohort":
