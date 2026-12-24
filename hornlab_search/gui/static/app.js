@@ -27,6 +27,7 @@ import { viewHwQuick } from "./hw_quick.js";
 import { viewHwCompare } from "./hw_compare.js";
 import { viewHwDsp } from "./hw_dsp.js";
 import { viewExplorer } from "./explorer.js";
+import { mountJump } from "./jump.js";
 
 // ── XSS helper ─────────────────────────────────────────────────────
 function esc(s) {
@@ -403,10 +404,12 @@ function updateNav(hash) {
   document.querySelectorAll("#app-nav ul li a").forEach(a => {
     const h = a.getAttribute("href");
     const isActive =
-      (h === "#/home" && (hash === "#/" || hash === "#/home")) ||
+      (h === "#/overview" && (hash === "#/" || hash === "#/overview")) ||
+      (h === "#/explorer" && hash === "#/explorer") ||
+      (h === "#/home" && hash === "#/home") ||
       (h === "#/status" && hash === "#/status") ||
       (h === "#/campaigns" && (hash === "#/campaigns" || hash.startsWith("#/campaign/"))) ||
-      (h === "#/runs" && (hash === "#/runs" || (hash.startsWith("#/run/") && !hash.endsWith("/3d")))) ||
+      (h === "#/runs" && (hash === "#/runs" || hash.startsWith("#/run/"))) ||
       (h === "#/analysis" && (hash === "#/analysis" || hash.startsWith("#/analysis/"))) ||
       (h === "#/bayes/studies" && (hash === "#/bayes/studies" || hash.startsWith("#/bayes/study/"))) ||
       (h === "#/bayes/board" && hash === "#/bayes/board") ||
@@ -428,6 +431,7 @@ function updateNav(hash) {
       (h === "#/hw/readiness" && hash === "#/hw/readiness") ||
       (h === "#/glossary" && hash === "#/glossary");
     a.classList.toggle("active", isActive);
+    if (isActive) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
 }
 
@@ -589,43 +593,28 @@ function dimStr(dims) {
 // still current (a newer render, or a different ROOT after navigation, supersedes it).
 let _homeEpoch = 0;
 
-/** "Best horn per brief" block for the Home dashboard. Extracted so the slow /api/leaders
- *  response can repaint just this region (#home-leaders) after the rest of Home has painted. */
+/** The leading family of every brief, newest work first. Extracted so the slow /api/leaders response can
+ *  repaint just this region (#home-leaders) after the rest of the page has painted. */
 function homeLeadersHtml(leaders, pending = false) {
-  if (pending) {
-    return `<div class="card">
-      <div class="eyebrow">Best horn per brief</div>
-      <p class="muted">Loading leaderboard…</p>
-    </div>`;
-  }
-  if (!leaders || !leaders.length) {
-    return `<div class="card"><div class="eyebrow">Best horn per brief</div><p class="muted">No scored campaigns yet. Run a screen campaign from Launch.</p></div>`;
-  }
+  if (pending) return `<p class="muted">Loading leaderboard…</p>`;
+  if (!leaders || !leaders.length) return `<p class="muted">No scored campaigns yet. Start one from <a href="#/compose">New run</a>.</p>`;
   const { shown, hidden } = homeLeadersFilter(leaders, _homeShowAllBriefs);
-  const rows = shown.map(l => {
-    // Two separate facts, two pills: how the family ranking was decided (campaign tier), and
-    // whether the leading design has been re-solved at verify resolution.
-    const verdict = l.tier === "compare"
-      ? (l.clearly_ahead ? pill("clearly ahead", "good") : pill("not separated", "warn"))
-      : pill("single screen pass", "warn");
-    const ver = l.verified ? pill("verified designs", "good") : pill("not verified yet", "warn");
-    const link = l.best_run_id ? `href="#/run/${esc(l.best_run_id)}"` : "";
-    return `<a class="best-brief-row" ${link}>
-      <div>
-        <div class="bbr-name">${brk(l.brief)}</div>
-        <div class="bbr-meta">${brk(l.family)} · ${esc(l.dims ? dimStr(l.dims) : "–")} · ${verdict} ${ver}</div>
-        <div class="bbr-meta muted">${esc(l.tier)} campaign, ${esc(l.n_families)} families${l.runner_up ? `; next: ${esc(l.runner_up)} (+${fmt(l.gap)})` : ""}</div>
-      </div>
-      <div class="bbr-score" title="median score over repeats (lower is better)">${fmt(l.median_j)}</div>
-    </a>`;
+  const rows = shown.slice().sort((x, y) => String(y.last_activity || "").localeCompare(String(x.last_activity || ""))).map(l => {
+    // Two separate facts: how the family ranking was decided (campaign tier), and whether the leading
+    // design has been re-solved at verify resolution.
+    const lead = l.tier !== "compare" ? "one pass each" : l.clearly_ahead ? `<span class="good-text">clearly ahead</span>` : `<span class="warn-text">too close to call</span>`;
+    const family = l.best_run_id ? `<a href="#/run/${esc(l.best_run_id)}">${esc(l.family)}</a>` : esc(l.family);
+    return `<tr><td class="cut" title="${esc(l.brief)}">${esc(l.brief)}</td><td class="cut" title="${esc(l.family)}">${family}</td>
+      <td class="r"><b>${fmt(l.median_j)}</b></td><td class="r">${esc(l.dims ? dimStr(l.dims).replaceAll(" mm", "") : "–")}</td>
+      <td>${l.verified ? `<span class="good-text">verified</span>` : `<span class="muted">not yet</span>`}</td><td>${lead}</td>
+      <td class="cut muted" title="${esc(l.runner_up || "")}">${l.runner_up ? `${esc(l.runner_up)} (+${fmt(l.gap)})` : "–"}</td>
+      <td class="r">${esc(l.n_families)}</td><td class="muted">${l.last_activity ? esc(String(l.last_activity).slice(0, 10)) : "–"}</td></tr>`;
   }).join("");
-  return `<div class="card">
-    <div class="eyebrow" style="margin-bottom:10px">Best horn per brief</div>
-    <p class="muted" style="margin:0 0 8px;font-size:0.82rem">Median score of the leading family in the latest campaign for each brief (lower is better). Size is the outer mouth width × height × depth of its best design.</p>
-    <div class="best-brief-grid">${rows}</div>
-    ${hidden ? `<p class="muted" style="margin:8px 0 0;font-size:0.82rem">${hidden} older brief${hidden === 1 ? "" : "s"} hidden (no activity in ${HOME_RECENT_DAYS} days). <a href="#" id="home-show-all-briefs">Show all briefs</a></p>`
-      : _homeShowAllBriefs ? `<p class="muted" style="margin:8px 0 0;font-size:0.82rem"><a href="#" id="home-show-recent-briefs">Show recent briefs only</a></p>` : ""}
-  </div>`;
+  const more = hidden ? `${hidden} older brief${hidden === 1 ? "" : "s"} hidden (no activity in ${HOME_RECENT_DAYS} days). <a href="#" id="home-show-all-briefs">Show all briefs</a>`
+    : _homeShowAllBriefs ? `<a href="#" id="home-show-recent-briefs">Show recent briefs only</a>` : "";
+  return `<p class="muted" style="font-size:0.82rem">The family with the lowest median score in each brief's latest campaign of its strongest tier. Scores compare within one brief only. ${more}</p>
+    <div class="tbl-wrap"><table class="home-leaders"><thead><tr><th>Brief</th><th>Leading family</th><th class="r">Score</th><th class="r">W × H × D mm</th>
+      <th>Verified</th><th>Lead</th><th>Next family</th><th class="r">Families</th><th>Last run</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 /** Pure: the run page's Verification card from a /api/verify report (plan §3.1). States:
@@ -692,10 +681,7 @@ async function patchHomeLeaders(ROOT, myEpoch) {
   const box = ROOT.querySelector("#home-leaders");
   if (!box) return;
   if (error) {
-    box.innerHTML = `<div class="card">
-      <div class="eyebrow">Best horn per brief</div>
-      <p class="muted">Leaderboard unavailable — ${esc(error.message || String(error))}</p>
-    </div>`;
+    box.innerHTML = `<p class="muted">Leaderboard unavailable — ${esc(error.message || String(error))}</p>`;
     return;
   }
   const list = Array.isArray(leaders) ? leaders : [];
@@ -769,27 +755,20 @@ async function viewHome() {
       </div>
     </div>`;
   } else {
-    gpuCard = `<div class="card status-card gpu-idle-card">
-      <div class="label">GPU</div>
-      <div class="value">Idle</div>
-      <div class="btn-row" style="margin-top:8px">
-        <a class="btn primary" href="#/launch">Launch a dry-run →</a>
-        <a class="btn" href="#/status">Status</a>
-      </div>
-    </div>`;
+    gpuCard = "";          // idle: the menu's lane lines already say so on every page
   }
 
   // CPU second lane card (2026-11-12): same running-card treatment as the GPU lane, from the
   // additive cpu_current block (or the older cpu_job/cpu_lock shape). Sits right after the GPU
   // card so the two running lanes read as a pair.
-  const cpuCard = cpuRunningCardHtml(statusData, { home: true });
+  const cpuCard = cpuRunningCardHtml(statusData);
 
   // Best horn per brief: from /api/leaders (latest campaign of the strongest tier per brief, ranked by
   // median score; never from raw runs, which include superseded and out-of-envelope designs).
   // leaders arrive after first paint: #home-leaders is patched in place by patchHomeLeaders().
   const bestBriefHtml = homeLeadersHtml([], true);
 
-  const guideHtml = `<details class="card guide" ${(() => { try { return localStorage.getItem("hl-guide-seen") ? "" : "open"; } catch { return "open"; } })()} id="guide">
+  const guideHtml = `<details class="card guide" id="guide">
     <summary><b>How to use this</b> <span class="muted">— four steps from a target to a printable horn</span></summary>
     <ol class="guide-steps">
       <li><b>Pick a brief</b> (<a href="#/briefs">Briefs</a>): the target coverage, frequency band and maximum size. Save a copy to change it.</li>
@@ -800,28 +779,16 @@ async function viewHome() {
     <p class="muted" style="margin:6px 0 0">Lower score = closer to the brief. Hover any underlined label for what it means, or open the <a href="#/glossary">Glossary</a>.</p>
   </details>`;
 
-  const quickLinks = `<div class="btn-row">
-    <a class="btn" href="#/runs">Browse runs</a>
-    <a class="btn" href="#/campaigns">Campaigns</a>
-    <a class="btn" href="#/briefs">Briefs</a>
-  </div>`;
-
-  ROOT.innerHTML = `<div class="stack" style="gap:22px">
-    <div>
-      <div class="eyebrow">Dashboard</div>
-      <h2>Home</h2>
-    </div>
-    ${guideHtml}
+  ROOT.innerHTML = `<div class="stack" style="gap:14px">
+    <div class="page-head"><h2>Best per brief</h2><span class="sp"></span>
+      <a class="btn" href="#/campaigns">Campaigns</a><a class="btn" href="#/briefs">Briefs</a><a class="btn primary" href="#/launch">New run →</a></div>
     <div class="home-lane-cards">${gpuCard}${cpuCard}</div>
     <div id="home-lanes"></div>
     ${nightRunningCardHtml(statusData)}
     <div id="home-leaders">${bestBriefHtml}</div>
     ${queuesBlockHtml(statusData)}
-    ${quickLinks}
+    ${guideHtml}
   </div>`;
-  document.getElementById("guide")?.addEventListener("toggle", e => {
-    try { if (!e.target.open) localStorage.setItem("hl-guide-seen", "1"); else localStorage.removeItem("hl-guide-seen"); } catch {}
-  });
 
   // The first paint is done; the slow leaderboard (/api/leaders) fills in later, in place.
   patchHomeLeaders(ROOT, myEpoch);
@@ -842,7 +809,8 @@ async function patchHomeLanes(ROOT, myEpoch) {
   }
   if (myEpoch !== _homeEpoch || ROOT !== currentRoot()) return;
   const box = ROOT.querySelector("#home-lanes");
-  if (box) box.innerHTML = lanesPanelHtml(lanes);
+  const busy = lanes && (lanes.alert || (lanes.lanes || []).some(l => l.lock || l.job));
+  if (box && busy) box.innerHTML = lanesPanelHtml(lanes);
 }
 
 // ── View 1: Status ─────────────────────────────────────────────────
@@ -1182,12 +1150,14 @@ function resumeableSearchJob(j) {
  *  which renders nothing (absence honest). Returns {state: "stop"|"external"|"resume"|"idle",
  *  job?, args?, lock?, note?}. External beats resume: with the GPU held the launch would only be
  *  refused, so the pill stays quiet about it. */
-function toolbarPillFor(jobs, lock, runs) {
+const RESUME_OFFER_DAYS = 3;     // later than this, resuming is a choice made on the run's own page
+
+function toolbarPillFor(jobs, lock, runs, now = Date.now()) {
   const stop = stopAffordanceFor(jobs, lock);
   if (stop.state === "gui-cancel") return { state: "stop", job: stop.job, note: stop.note };
   if (stop.state === "external") return { state: "external", lock: stop.lock };
   const list = Array.isArray(jobs) ? jobs : [];
-  const cands = list.filter(resumeableSearchJob);
+  const cands = list.filter(j => resumeableSearchJob(j) && !(now - Date.parse(j.ended) > RESUME_OFFER_DAYS * 86400000));
   if (cands.length) {
     const job = cands.slice().sort((a, b) => String(a.id).localeCompare(String(b.id))).slice(-1)[0];
     return { state: "resume", job, args: resumeArgsFor(job, runs) };
@@ -10082,6 +10052,7 @@ route();
 // DOMContentLoaded fires, so the event always lands after boot; the listener keeps the offline
 // node import of this module timer-free (its shim's addEventListener is a no-op).
 document.addEventListener("DOMContentLoaded", startNavRunPill, { once: true });
+document.addEventListener("DOMContentLoaded", () => mountJump({ api }), { once: true });
 
 // Redraw charts on theme change. route() replaces #view-root, so snapshot scroll and
 // filter/form state, re-render, then restore once the async view has settled. The one

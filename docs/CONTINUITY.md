@@ -1,5 +1,18 @@
 # CONTINUITY
 
+## 2026-12-24 07:05 ET - GUI refresh 2: menu, search box, page density, slow Typologies page
+
+- **Menu:** all 24 pages fit one 1440 x 900 screen (was 25 at 43 px, cut off on both test screens); groups are Results, New
+  work, Speakers, Machine; no two items share a name (`#/hw` is "Systems", `#/home` is "Best per brief"); Overview and Explorer
+  now highlight; the menu folds to a 46 px rail and remembers it.
+- **Search box (Ctrl+K or "/"):** runs, design codes, favorites, speakers, campaigns, typologies and pages; pasted paths work.
+  `GET /api/jump` (`gui/data_jump.py`, `App._jump`), `static/jump.js`. A favorite opens the starred horn itself: FAV-004 and
+  FAV-009 opened runs whose best design is another horn.
+- **Speed:** `/api/typologies` 44.2 s to 2.3 s, same bytes. It parsed all 1,771 example files for about 60 cards and built full
+  curve payloads to read one cross-section. `_yaml_load` remembers parsed text by content (19 MB for every config on disk).
+- **Orphan process:** the GUI's seed-shape check outlived the app and grew past 2 GB; it now ends when the app closes.
+- **Limits and checks:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver, brief or launch change.
+
 ## 2026-12-24 06:45 ET - GUI refresh 1: Explorer shows directivity and finds different horns
 
 - **Branch:** `claude/sweet-franklin-zp7v30`, from `task/rev55-sci-2026-12-11` at `b5b54b7d`. Cloud session: no GPU, no solve,

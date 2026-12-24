@@ -29,6 +29,7 @@ import pytest
 import yaml
 
 from hornlab_search.gui import data as D
+from hornlab_search.gui.seed_check import ABANDONED
 from hornlab_search.gui.server import App, make_handler
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,6 +129,22 @@ def test_finished_check_returns_the_synchronous_answer(tree):
     assert {n: (r["seed_check"], r["disabled"]) for n, r in done.items()} == {
         "broken": ("known", True), "conical": ("known", False)}
     assert {n: r["disabled"] for n, r in done.items()} == sync
+
+
+def test_a_check_ends_when_the_app_closes(tree):
+    """A closed or restarted GUI leaves no check behind: each one held a core and grew past 2 GB."""
+    cfg = tree / "examples" / "typologies" / "conical_good.yaml"
+    started = D._seed_check_start([{"id": i, "path": str(cfg)} for i in range(200_000)])
+    proc = started["proc"]
+    try:
+        assert proc.poll() is None
+        proc.stdin.close()              # what the operating system does when the parent goes away
+        assert proc.wait(timeout=90) == ABANDONED
+        assert not started["result"].exists()
+    finally:
+        proc.kill()
+        proc.wait(timeout=10)
+        shutil.rmtree(started["workdir"], ignore_errors=True)
 
 
 # ------------------------------------------------------------------ 2. single flight

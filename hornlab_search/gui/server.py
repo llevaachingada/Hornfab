@@ -15,12 +15,13 @@ import mimetypes
 import os
 import sqlite3
 import threading
+import time
 import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Mapping
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from . import data as D
 from . import data_verify as DV
@@ -70,12 +71,18 @@ def _q_bool(q: dict, key: str, default: bool | None = None):
     raise ValueError(f"{key} must be a boolean")
 
 
+#: How long the search box reuses the lists it filters. Long enough that typing never walks runs/ per key.
+JUMP_HOLD_S = 20.0
+
+
 class App:
     def __init__(self, root: Path, runs: Path | None = None, analysis_dir: Path | None = None,
                  study_service=None, study_jobs=None, study_runs=None, study_launcher=None,
                  study_roots=(), system_store: Path | None = None):
         self._inflight: dict = {}                       # single-flight GETs (see get())
         self._inflight_lock = threading.Lock()
+        self._jump_held: dict = {}                      # search box: kind -> (when, list), see _jump()
+        self._jump_lock = threading.Lock()
         self.root = root.resolve()
         # Horn + woofer system store (read-only #/hw views); the system package's isolated
         # store lives beside the repo's runs/, never inside it.
@@ -376,6 +383,65 @@ class App:
                 if self._inflight.get(key) is slot:
                     del self._inflight[key]
 
+    def _jump(self, text: str) -> dict:
+        """One search over runs, horn codes, favorites, speakers, campaigns and typologies (read-only)."""
+        from ..explorer import query as EX
+        from . import data_jump as J
+        from . import data_speakers as SPK
+        from . import favorites as FAV
+
+        def held(kind, load):
+            def read():
+                with self._jump_lock:                    # one loader at a time: keystrokes wait, not pile up
+                    was = self._jump_held.get(kind)
+                    if was is None or time.monotonic() - was[0] > JUMP_HOLD_S:
+                        was = self._jump_held[kind] = (time.monotonic(), load())
+                    return was[1]
+            return read
+
+        def favorites():
+            reg = FAV.load_favorites(self.root)
+            if reg.get("error"):
+                raise ValueError(reg["error"])
+            return reg["favorites"]
+
+        def index():
+            live = self._live_view.current()[0] if self._live_view is not None else None
+            return (live, "") if live is not None else (
+                (snap := EX.load_snapshot(self.root)), f"&gen={quote(str(snap.generation))}")
+
+        def horn_page(key, pin):
+            return f"#/explorer?horn={quote(key, safe='')}{pin}"
+
+        def find_horns(prefix, limit):
+            snap, pin = index()
+            rows, total = EX.find_designs(snap, prefix, limit)
+            return [{**r, "href": horn_page(r["key"], pin)} for r in rows], total
+
+        def favorite_link(fav):
+            """The starred horn itself: its run's best design is often a different one."""
+            runs = [str(r.get("run_dir") or "") for r in (fav.get("runs") or {}).values() if isinstance(r, dict)]
+            try:
+                snap, pin = index()
+                for run in runs:
+                    if (key := f"{run}/designs/{fav.get('design_hash')}") in snap.by_key:
+                        return horn_page(key, pin), None
+            except (OSError, ValueError):
+                pass                                    # no Explorer index: the run page still opens
+            for run in runs:
+                rid = "~".join(run.split("/")[1:])
+                if rid and D._direct_run_path(self.runs, rid) is not None:
+                    return f"#/run/{rid}", None
+            return None, "run not on this computer"
+
+        return J.jump(text, {
+            "favorite": held("favorite", favorites),
+            "run": held("run", lambda: D.list_runs(self.runs)),
+            "speaker": held("speaker", lambda: SPK.speakers(self.root, runs_root=self.runs).get("speakers") or []),
+            "campaign": held("campaign", lambda: D.list_campaigns(self.runs)),
+            "typology": held("typology", lambda: D.typology_names(self.root)),
+        }, find_horns=find_horns, favorite_link=favorite_link, run_names=lambda ids: D.run_labels(self.runs, ids))
+
     def _get_uncoalesced(self, path: str, q: dict) -> object:
         parts = [unquote(p) for p in path.strip("/").split("/")[1:]]      # drop "api"
         head = parts[0] if parts else ""
@@ -641,6 +707,8 @@ class App:
         if head == "favorites":
             from . import favorites as FAV
             return FAV.load_favorites(self.root)
+        if head == "jump":
+            return self._jump(_q_str(q, "q", ""))
         if head == "analysis" and len(parts) == 1:
             return D.analysis_sets(self.analysis_dir)
         if head == "analysis" and len(parts) == 2:

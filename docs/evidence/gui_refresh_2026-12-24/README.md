@@ -39,3 +39,33 @@ Checks:
 
 Limits: "best per typology" can only show the typologies recorded in the archive (three in this data). Names come from
 the run's own config, so two runs with one name look alike until the design code beside them is read.
+
+## 2. Menu, search box, density and the slow Typologies page
+
+| Problem seen in the browser | Now |
+|---|---|
+| 25 menu items at 43 px ran off both a 1440 x 900 and a 2048 x 1120 screen | 24 items plus GPU and CPU state fit both without scrolling; the menu folds to a narrow rail |
+| Two items named "Overview"; Overview and Explorer never lit up as the current page | Every item has its own name, and exactly the current page is lit |
+| No way to reach a run, horn or favorite by name, id, code or number | Ctrl+K or "/" searches all of them from any page, pasted paths included |
+| A favorite opened its run, whose best design can be another horn (FAV-004, FAV-009) | It opens the starred horn, or says "run not on this computer" |
+| Home: tutorial and two "idle" cards first, then 8 briefs as cards | "Best per brief": 22 briefs in one table, newest first; running work appears only when there is some |
+| Overview spent 250 px on its header | One row |
+| Page title, table rows, cards and margins were spaced for a phone | Tighter shared rules in `app.css`; every page gained room at once |
+| Typologies took 44 s to answer | 2.3 s, same bytes |
+| Closing the GUI left its seed-shape check running, up to 2.7 GB each | It ends with the app |
+| A search stopped on 25 November still showed a warning on every page a month later | Offered for three days, then left to the run's own page |
+
+Checks:
+
+| Check | Result |
+|---|---|
+| `/api/typologies`, committed code against new | identical JSON, 62 families; 44.2 to 2.3 s, 1.95 s when repeated |
+| Cross-section on a family card against the full design payload | 58 of 58 runs with a stored mesh identical |
+| `/api/leaders` (91 rows) and 12 campaign pages, committed code against new | identical |
+| `/api/jump` on 1,089 runs and 63,775 horns | 11 to 85 ms once the lists are read; the first search after a start takes about 7 s |
+| Keyboard walk: open, type, up, down, Enter, "/", Esc, no match, rail, reload | as expected, no console errors. It found that Esc first cleared the text instead of closing; fixed |
+| 22 pages at 1440 x 900 | no sideways scroll, no broken layout |
+| 114 GUI and Explorer test files | 16 failures, all present on the untouched commit |
+
+Limits: the search box reuses its lists for 20 s, so a run started seconds ago can be missing for that long. Speakers were
+searched with test data only, because no solved speaker is in the published dataset.

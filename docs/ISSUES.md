@@ -4,6 +4,9 @@
 
 - FIXED: Explorer hid directivity, let one run fill the results, took up to 27 s to fold near-copies, dropped a 7th compared
   horn silently, showed `J` without its version and reported "no stored horn" when horns fitted but lacked the sort value.
+- FIXED: menu overflowed the screen, two items were called "Overview", Overview and Explorer never highlighted; Home led with a
+  tutorial and two idle-GPU cards; a month-old stopped search kept a warning in the menu on every page (now three days).
+- FIXED: Typologies took 44 s; a closed GUI left its seed-shape check running (seen: four orphans, one at 2.7 GB).
 - UNCHANGED: the PR #90 test failures. A clean Linux checkout of `b5b54b7d` already shows 133 failures and 52 errors before any
   of this work (no BoTorch, no local run folders).
 - OPEN: compare-tray keys still carry no generation, and `#/hw/quick?horn=` still drops it (see 2026-12-22 below).

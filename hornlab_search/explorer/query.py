@@ -716,6 +716,27 @@ def _row_public(o: dict, extra: dict) -> dict:
             "exclusion": o.get("exclusion"), **extra}
 
 
+def _home_row(snap: Snapshot, i: int) -> dict | None:
+    """One horn's held angles and wobble, or None when its solve cannot support the reading."""
+    if not np.isfinite(snap._cols["home_fit_deg"][i]):
+        return None
+    return {"h_deg": float(snap.home["h_level"][i]), "h_wobble": float(snap._cols["h_wobble_deg"][i]),
+            "v_deg": float(snap.home["v_level"][i]), "v_wobble": float(snap._cols["v_wobble_deg"][i]),
+            "v_900_deg": float(snap.home["v_900"][i])}
+
+
+def find_designs(snap: Snapshot, prefix: str, limit: int = 20) -> tuple[list[dict], int]:
+    """Every stored solve whose design code starts with ``prefix``, newest run first, and how many there are."""
+    hits = sorted((i for i, o in enumerate(snap.obs) if str(o.get("design_hash") or "").startswith(prefix)),
+                  key=lambda i: snap.obs[i]["key"], reverse=True)
+    rows = []
+    for i in hits[:limit]:
+        o = snap.obs[i]
+        rows.append({**{k: o.get(k) for k in ("key", "run", "design_hash", "tier", "family", "dims_mm")},
+                     "run_id": _run_id_for(o["key"].split("/designs/")[0])[0], "home": _home_row(snap, i)})
+    return rows, len(hits)
+
+
 def _bool_arr(xs) -> np.ndarray:
     return np.array(xs, dtype=bool)
 
@@ -1132,10 +1153,8 @@ def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
                 e["corridor"] = {k: float(corr[k][i]) for k in _CORR_KEYS}
             elif int(i) in corr_reason:
                 e["corridor"] = {"status": "unknown", "reason": corr_reason[int(i)]}
-        if np.isfinite(snap._cols["home_fit_deg"][i]):
-            e["home"] = {"h_deg": float(snap.home["h_level"][i]), "h_wobble": float(snap._cols["h_wobble_deg"][i]),
-                         "v_deg": float(snap.home["v_level"][i]), "v_wobble": float(snap._cols["v_wobble_deg"][i]),
-                         "v_900_deg": float(snap.home["v_900"][i])}
+        if (home := _home_row(snap, i)):
+            e["home"] = home
         fv = {k: float(corr[k][i]) for k in _FEAT_KEYS if k in corr and np.isfinite(corr[k][i])}
         if "loading_status" in corr and corr["loading_status"][i] != "missing":
             fv["loading_status"] = str(corr["loading_status"][i])
