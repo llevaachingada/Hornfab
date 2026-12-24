@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-24 - README workflow revision (CLOSED - documentation)
+
+Expanded #92 with the search workflow, preview limits and CLI example. GUI implementation remains in #91.
+
 ## 2026-12-24 - HornFab README (CLOSED - documentation)
 
 Clarified the Boundary Lab / HornLab solver lineage and empty Explorer on a fresh clone. The GUI preview is from #91, which remains separate.
