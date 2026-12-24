@@ -13,6 +13,23 @@
   minutes ago can now be starred, verified and refined; before, only horns in the published archive could.
 - **Fixed on the way:** Runs score labels ran over the next column on current data; one unmeasured plane was reported as "no side beams".
 - **Limits, checks, pictures:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver, brief or launch change.
+- `main` (`8f49d37c`, two documentation commits from the laptop) merged in the next commit; only this log conflicted, both sides kept.
+
+## 2026-12-24 08:10 ET - HF refresh upload verified (publishing checkpoint)
+
+- **Upload COMPLETED and verified:** root + `labs/hunter-4060/` of
+  `chingadalleva/hornlab-search-data` carry the same 20 tar shards / 37.17 GB; every LFS sha256
+  matches `stage_hashes_20261224.json` (`ALL_MATCH TRUE 20` root, labs 20/20 TRUE). Census:
+  62,447 rows / 126 shards, lab `hunter-4060`. Record:
+  [docs/evidence/HF_UPLOAD_2026-12-24.md](docs/evidence/HF_UPLOAD_2026-12-24.md) (+ INDEX line);
+  verifier `ops/hf_verify_2026-12-24.py`, machine record `Hrns/hf_verify_20261224.json`.
+- Hub commits: root `317ee2b4`, labs `6b52c363`, stale `labs/hunter-4060/manifest-000.tar` removed
+  at `25b23d8b` (old 31,287-row census superseded by the one inside `dataset-000.tar`).
+- Ops lessons recorded: PS 5.1 + `ErrorActionPreference=Stop` kills `hf` on its own stderr
+  progress (use the `.cmd` redirect helper); a background wrapper's 10-min timeout can kill a
+  mid-hash upload; `hf upload` is resumable (17+3 shards across attempts, hashes unchanged).
+- Stage cleanup left to the owner: `C:\Users\hunte\Hrns\.hf_stage_hunter_20261224` (37 GB) can be
+  deleted once the hashes file is kept; `Hrns/hf_verify_20261224.json` holds the verification.
 
 ## 2026-12-24 07:56 ET - GUI refresh 3: Runs list and run page
 
@@ -33,6 +50,15 @@
   (both sides kept, newest first). `gui/server.py` merged cleanly. PR #91 retargeted from the merged task branch to `main`.
 - No GUI behaviour changes in this commit. The stored speaker cases and runs that `main` added under
   `tests/fixtures/runs_minimal/` are now what the speaker pages get checked against.
+
+## 2026-12-24 07:30 ET (Lane A delta) - no change since the 06:15 check-in / audit commits
+
+- Requested 1.25 h after 06:15, not a 6 h boundary. Lane A 0 GPU-h; GPU free (lock absent); no
+  campaign night; disk 63.8 GB; B's `g_k`/`spk12l` still absent. The HF audit (`84651989`) and
+  balloon-cut falsifier (`26435474`) remain the last deliverables; only distance/far-field
+  convergence is left in the HF measurement audit.
+- A.9 unchanged (g4 STOP delta 0.11; e_v2_compact REFUSED); 24 h section 7.1 unmet. Next 6 h
+  boundary ~12:15 ET.
 
 ## 2026-12-24 07:15 ET - HF refresh upload starts (first since 2026-11-14); systems group added
 

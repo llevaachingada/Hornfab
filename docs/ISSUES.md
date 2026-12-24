@@ -1,10 +1,13 @@
 # ISSUES
 
-## 2026-12-24 07:15 ET - HF refresh upload in flight (IN PROGRESS)
+## 2026-12-24 08:10 ET - HF refresh upload (CLOSED - verified)
 
-- First HF dataset upload since 2026-11-14. `tools/hf_sync.py` now packs system_runs (``systems``
-  group). Upload to `chingadalleva/hornlab-search-data` in progress this morning; meshes excluded
-  (as in both prior uploads). Verification + evidence doc to follow when the upload completes.
+- First HF dataset upload since 2026-11-14 is complete and verified: 20 shards / 37.17 GB
+  (text, solve, dataset, systems), root + `labs/hunter-4060/` sha256-identical to
+  `stage_hashes_20261224.json`. Census 62,447 rows / 126 shards. Meshes and CPU-lane stores
+  remain local-only by the 2026-11 convention. See docs/evidence/HF_UPLOAD_2026-12-24.md.
+
+## 2026-12-24 07:15 ET - HF refresh upload in flight (CLOSED by the 08:10 entry)
 
 ## 2026-12-24 06:55 ET - size gate removed by owner decision (CLOSED)
 
