@@ -1,5 +1,17 @@
 # ISSUES
 
+## 2026-12-24 07:15 ET - HF refresh upload in flight (IN PROGRESS)
+
+- First HF dataset upload since 2026-11-14. `tools/hf_sync.py` now packs system_runs (``systems``
+  group). Upload to `chingadalleva/hornlab-search-data` in progress this morning; meshes excluded
+  (as in both prior uploads). Verification + evidence doc to follow when the upload completes.
+
+## 2026-12-24 06:55 ET - size gate removed by owner decision (CLOSED)
+
+- The pre-commit 10 MB/size limit in `tools/agent/git_gate.py` is removed (owner direction:
+  evidence data must be publishable). Generated/data-path, skills-mirror and BOM checks remain.
+  Reference-speaker `family_table.csv` / `land_pool.npz` / `pool.npz` are now committed.
+
 ## 2026-12-24 06:45 ET - GUI refresh (in progress on `claude/sweet-franklin-zp7v30`)
 
 - FIXED: Explorer hid directivity, let one run fill the results, took up to 27 s to fold near-copies, dropped a 7th compared
@@ -7,11 +19,21 @@
 - FIXED: menu overflowed the screen, two items were called "Overview", Overview and Explorer never highlighted; Home led with a
   tutorial and two idle-GPU cards; a month-old stopped search kept a warning in the menu on every page (now three days).
 - FIXED: Typologies took 44 s; a closed GUI left its seed-shape check running (seen: four orphans, one at 2.7 GB).
-- UNCHANGED: the PR #90 test failures. A clean Linux checkout of `b5b54b7d` already shows 133 failures and 52 errors before any
-  of this work (no BoTorch, no local run folders).
+- CLOSED by the 2026-12-22 CI repair: the old PR #90 test failures (133 failures, 52 errors on a clean Linux checkout of
+  `b5b54b7d`, before any of this work). `main` was merged into this branch at 07:35 ET and is the new baseline.
 - OPEN: compare-tray keys still carry no generation, and `#/hw/quick?horn=` still drops it (see 2026-12-22 below).
 - OPEN: 26 stored designs refuse to remesh because their generator changed (digest guard, expected). Their cards say
   "no stored mesh" wherever the original mesh was not kept.
+
+## 2026-12-22 20:20 ET - PR #90 CI repair; quarter-mesh placement (OPEN)
+
+- PR #90: CI root causes fixed in this commit; merge waits for green CI. GitHub open issues: none.
+- OPEN: `component_assembly.preview_for_draft` with a run + design (or bare hash) source reads the
+  stored fundamental-domain mesh as a whole horn. On 40a696512195 (quadrants 1, 220/80 mm) it
+  reports offset y 53.668 mm instead of -101.914 mm and places the horn at y 308.668 mm instead of
+  314.0 mm. The `quadrants` condition is inverted, and `installed_session.select_assembly` takes its
+  nominal from the same unexpanded points; `data_installed_plan` needs the same check. Fix the
+  expansion once, with identity regressions. Clones of a stored case are not affected.
 
 ## 2026-12-22 18:26 ET - QD v2 GUI integration (map filed; implementation OPEN)
 

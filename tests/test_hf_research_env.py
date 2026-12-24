@@ -27,12 +27,12 @@ def test_canonical_roots_are_the_canonical_checkout():
     assert env.CANONICAL_CACHE == roots["cache"]
 
 
-def test_assert_worktree_import_accepts_the_worktree(monkeypatch):
+def test_assert_worktree_import_accepts_the_worktree(tmp_path, monkeypatch):
     import hornlab_search
 
-    fake = Path(r"C:\tmp\wt\hornlab_search\__init__.py")
+    fake = tmp_path / "wt" / "hornlab_search" / "__init__.py"
     monkeypatch.setattr(hornlab_search, "__file__", str(fake))
-    assert env.assert_worktree_import(Path(r"C:\tmp\wt")) == fake
+    assert env.assert_worktree_import(tmp_path / "wt") == fake
 
 
 def test_assert_worktree_import_rejects_the_canonical_checkout(monkeypatch):

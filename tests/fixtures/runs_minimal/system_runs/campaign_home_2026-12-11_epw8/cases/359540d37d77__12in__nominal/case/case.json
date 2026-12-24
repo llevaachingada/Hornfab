@@ -1,0 +1,421 @@
+{
+ "schema": "hornlab-two-way-library-v1",
+ "horn": "speaker_v1 359540d37d77",
+ "design_hash": "359540d37d77",
+ "title": "speaker_v1 359540d37d77",
+ "box": "12in",
+ "box_parameters": {
+  "cap_diameter_m": 0.05,
+  "cone_depth_m": 0.04,
+  "depth_m": 0.42,
+  "height_m": 0.62,
+  "width_m": 0.42,
+  "wall_m": 0.018,
+  "port_area_m2": 0.002827433388,
+  "port_length_m": 0.22,
+  "port_nfr": 0.12,
+  "port_roundover_m": 0.008,
+  "port_wall_m": 0.003,
+  "port_y_m": -0.13,
+  "surround_width_m": 0.012,
+  "driver_diameter_m": 0.26050655986823856,
+  "driver_y_m": 0.14
+ },
+ "horn_translation_m": [
+  0.0,
+  0.5021408536733976,
+  -0.23218334330727522
+ ],
+ "horn_translation_nominal_m": [
+  0.0,
+  0.5021408536733976,
+  -0.23218334330727522
+ ],
+ "pose_offset_mm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "pose_source": "manual_offset",
+ "frame_origin_m": [
+  0.0,
+  0.5021408536733976,
+  0.0
+ ],
+ "frame_origin_policy": "frozen_nominal",
+ "cone_center_m": [
+  0.0,
+  0.14,
+  0.0
+ ],
+ "port_center_m": [
+  0.0,
+  -0.13,
+  0.0
+ ],
+ "mesh": {
+  "points": 13174,
+  "triangles": 26340,
+  "tags": {
+   "1": 24682,
+   "2": 104,
+   "3": 1142,
+   "4": 412
+  },
+  "edge_mm": {
+   "median": 13.96,
+   "p99": 16.32,
+   "max": 22.8
+  },
+  "bbox_m": [
+   -0.21,
+   -0.31,
+   -0.42,
+   0.21,
+   0.67428,
+   0.0
+  ],
+  "sha256": "f435833f2ad8ede4eb873d8341fa07117578bd1bf4f5044d6402e3b83443a947"
+ },
+ "f_max_hz": 4000.0,
+ "elements_per_wavelength": 8.0,
+ "cabinet_mesh_path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\two_way_library\\cabinets\\12in\\exterior.msh",
+ "cabinet_mesh_sha256": "b3b5df2d07fd98432f77a958d3581c05f3e74a5e96b1167b4004342cba82be23",
+ "cabinet_epw": 6.0,
+ "cabinet_snap_m": 0.004,
+ "half": false,
+ "quadrants": "1234",
+ "symmetry_plane": null,
+ "status": "solved",
+ "seconds": 382.9,
+ "dofs": 13174,
+ "distance_m": 10.0,
+ "frequencies": 51,
+ "grid_id": "g51_a7aba877",
+ "n_frequencies": 51,
+ "tag_areas_m2": {
+  "2": 0.0010065029832663764,
+  "3": 0.057372874440838724,
+  "4": 0.0059926114422008386
+ },
+ "solver_meta": {
+  "cuda_fused": true,
+  "source_motion": "axial",
+  "spl_reference": "absolute dB re 20 uPa for unit normal acceleration of tag 2",
+  "angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, +Y on vertical",
+  "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)"
+ },
+ "drive": "one surface at a time, unit axial ACCELERATION (solver basis); multiply by -i*omega for unit velocity",
+ "leader_run": "20261201T014950Z-screen-a09307",
+ "fields_sha256": "3b8546352726f1602563b313c5665cebedf34002e44be37a8b47eb6b787e2586",
+ "physical_identity": "be51ad1df2071c35914357ec294f9ca69bc34479e1e042a73cb9309d7fca49f5",
+ "physical_inputs": {
+  "schema": "hornlab-installed-physical-identity-v1",
+  "design": {
+   "hash": "359540d37d77",
+   "family": "FREEFORM",
+   "params_sha256": "74d61482d9e5c7aa346a8a4319afabc5b3b0124b4a00ab7f8808ee1271419a69"
+  },
+  "driver_exit": {
+   "status": "resolved",
+   "radius_mm": 18.0,
+   "angle_deg": 2.0,
+   "legacy": true,
+   "source": "brief.driver"
+  },
+  "source": {
+   "cap": "auto",
+   "radius_mm": null,
+   "source": "auto_angle",
+   "source_motion": "axial",
+   "excitation_tags": [
+    2,
+    3,
+    4
+   ],
+   "drive": "one surface at a time, unit axial ACCELERATION (solver basis); multiply by -i*omega for unit velocity"
+  },
+  "geometry": {
+   "mesh_spec": {
+    "hash": "006290a3c13b",
+    "epw": 8.0,
+    "f_max_hz": 4000.0,
+    "quadrants": "1",
+    "max_triangles": 216471,
+    "allow_large_mesh": false,
+    "curvature_npts": 0.0,
+    "source_cap_mm": 0.0,
+    "driver_exit": null
+   },
+   "mesh_cache_key": "359540d37d77-006290a3c13b-rear1.5",
+   "rear_res_factor": 1.5,
+   "mounting": null,
+   "effective_scale": 1.0,
+   "units": "metres (mesher scale_to_metres=True; solver mesh_scale=1.0)"
+  },
+  "placement": {
+   "profile": "legacy_separate_above_centered_v1",
+   "pose_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gap_m": 0.02,
+   "frame_origin_policy": "frozen_nominal",
+   "reference": "horn centred on x=0; mouth plane at z=0; rim gap above cabinet top"
+  },
+  "cabinet": {
+   "box": "12in",
+   "box_parameters": {
+    "cap_diameter_m": 0.05,
+    "cone_depth_m": 0.04,
+    "depth_m": 0.42,
+    "driver_diameter_m": 0.26050655986823856,
+    "driver_y_m": 0.14,
+    "height_m": 0.62,
+    "port_area_m2": 0.002827433388,
+    "port_length_m": 0.22,
+    "port_nfr": 0.12,
+    "port_roundover_m": 0.008,
+    "port_wall_m": 0.003,
+    "port_y_m": -0.13,
+    "surround_width_m": 0.012,
+    "wall_m": 0.018,
+    "width_m": 0.42
+   },
+   "cabinet_mesh_relpath": "cabinets/12in/exterior.msh",
+   "cabinet_mesh_sha256": "b3b5df2d07fd98432f77a958d3581c05f3e74a5e96b1167b4004342cba82be23"
+  },
+  "numerical": {
+   "model": "full",
+   "half": false,
+   "quadrants": "1234",
+   "symmetry_plane": null,
+   "cabinet_snap_m": null,
+   "grid_id": "g51_a7aba877",
+   "n_frequencies": 51,
+   "frequencies_hz": [
+    39.685,
+    50.0,
+    62.996,
+    79.37,
+    100.0,
+    125.992,
+    158.74,
+    200.0,
+    251.984,
+    317.48,
+    400.0,
+    423.785,
+    448.985,
+    475.683,
+    503.968,
+    533.936,
+    565.685,
+    599.323,
+    634.96,
+    672.717,
+    712.719,
+    755.099,
+    800.0,
+    847.57,
+    897.97,
+    951.366,
+    1007.937,
+    1067.872,
+    1131.371,
+    1198.646,
+    1269.921,
+    1345.434,
+    1425.438,
+    1510.199,
+    1600.0,
+    1695.141,
+    1795.939,
+    1902.731,
+    2015.874,
+    2135.744,
+    2262.742,
+    2397.291,
+    2539.842,
+    2690.869,
+    2850.876,
+    3020.398,
+    3200.0,
+    3390.282,
+    3591.879,
+    3805.463,
+    4031.747
+   ],
+   "frequencies_sha256": "a7aba87740315d27c9aa09a90bb00f2186e615282ceffc1dba2ae3b9301fc60e",
+   "solver": {
+    "backend": "beat_cuda",
+    "source_motion": "axial",
+    "cuda_fused": true,
+    "angle_count": 73,
+    "balloon_points": 2048,
+    "distance_m": 10.0,
+    "gmres_tol": 1e-05,
+    "mesh_scale": 1.0
+   }
+  }
+ },
+ "producer_manifest": {
+  "schema": "hornlab-installed-producer-manifest-v1",
+  "physical_identity": "be51ad1df2071c35914357ec294f9ca69bc34479e1e042a73cb9309d7fca49f5",
+  "physical_inputs": {
+   "schema": "hornlab-installed-physical-identity-v1",
+   "design": {
+    "hash": "359540d37d77",
+    "family": "FREEFORM",
+    "params_sha256": "74d61482d9e5c7aa346a8a4319afabc5b3b0124b4a00ab7f8808ee1271419a69"
+   },
+   "driver_exit": {
+    "status": "resolved",
+    "radius_mm": 18.0,
+    "angle_deg": 2.0,
+    "legacy": true,
+    "source": "brief.driver"
+   },
+   "source": {
+    "cap": "auto",
+    "radius_mm": null,
+    "source": "auto_angle",
+    "source_motion": "axial",
+    "excitation_tags": [
+     2,
+     3,
+     4
+    ],
+    "drive": "one surface at a time, unit axial ACCELERATION (solver basis); multiply by -i*omega for unit velocity"
+   },
+   "geometry": {
+    "mesh_spec": {
+     "hash": "006290a3c13b",
+     "epw": 8.0,
+     "f_max_hz": 4000.0,
+     "quadrants": "1",
+     "max_triangles": 216471,
+     "allow_large_mesh": false,
+     "curvature_npts": 0.0,
+     "source_cap_mm": 0.0,
+     "driver_exit": null
+    },
+    "mesh_cache_key": "359540d37d77-006290a3c13b-rear1.5",
+    "rear_res_factor": 1.5,
+    "mounting": null,
+    "effective_scale": 1.0,
+    "units": "metres (mesher scale_to_metres=True; solver mesh_scale=1.0)"
+   },
+   "placement": {
+    "profile": "legacy_separate_above_centered_v1",
+    "pose_offset_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gap_m": 0.02,
+    "frame_origin_policy": "frozen_nominal",
+    "reference": "horn centred on x=0; mouth plane at z=0; rim gap above cabinet top"
+   },
+   "cabinet": {
+    "box": "12in",
+    "box_parameters": {
+     "cap_diameter_m": 0.05,
+     "cone_depth_m": 0.04,
+     "depth_m": 0.42,
+     "driver_diameter_m": 0.26050655986823856,
+     "driver_y_m": 0.14,
+     "height_m": 0.62,
+     "port_area_m2": 0.002827433388,
+     "port_length_m": 0.22,
+     "port_nfr": 0.12,
+     "port_roundover_m": 0.008,
+     "port_wall_m": 0.003,
+     "port_y_m": -0.13,
+     "surround_width_m": 0.012,
+     "wall_m": 0.018,
+     "width_m": 0.42
+    },
+    "cabinet_mesh_relpath": "cabinets/12in/exterior.msh",
+    "cabinet_mesh_sha256": "b3b5df2d07fd98432f77a958d3581c05f3e74a5e96b1167b4004342cba82be23"
+   },
+   "numerical": {
+    "model": "full",
+    "half": false,
+    "quadrants": "1234",
+    "symmetry_plane": null,
+    "cabinet_snap_m": null,
+    "grid_id": "g51_a7aba877",
+    "n_frequencies": 51,
+    "frequencies_hz": [
+     39.685,
+     50.0,
+     62.996,
+     79.37,
+     100.0,
+     125.992,
+     158.74,
+     200.0,
+     251.984,
+     317.48,
+     400.0,
+     423.785,
+     448.985,
+     475.683,
+     503.968,
+     533.936,
+     565.685,
+     599.323,
+     634.96,
+     672.717,
+     712.719,
+     755.099,
+     800.0,
+     847.57,
+     897.97,
+     951.366,
+     1007.937,
+     1067.872,
+     1131.371,
+     1198.646,
+     1269.921,
+     1345.434,
+     1425.438,
+     1510.199,
+     1600.0,
+     1695.141,
+     1795.939,
+     1902.731,
+     2015.874,
+     2135.744,
+     2262.742,
+     2397.291,
+     2539.842,
+     2690.869,
+     2850.876,
+     3020.398,
+     3200.0,
+     3390.282,
+     3591.879,
+     3805.463,
+     4031.747
+    ],
+    "frequencies_sha256": "a7aba87740315d27c9aa09a90bb00f2186e615282ceffc1dba2ae3b9301fc60e",
+    "solver": {
+     "backend": "beat_cuda",
+     "source_motion": "axial",
+     "cuda_fused": true,
+     "angle_count": 73,
+     "balloon_points": 2048,
+     "distance_m": 10.0,
+     "gmres_tol": 1e-05,
+     "mesh_scale": 1.0
+    }
+   }
+  },
+  "design_hash": "359540d37d77",
+  "mesh_sha256": "f435833f2ad8ede4eb873d8341fa07117578bd1bf4f5044d6402e3b83443a947",
+  "fields_sha256": "3b8546352726f1602563b313c5665cebedf34002e44be37a8b47eb6b787e2586"
+ }
+}

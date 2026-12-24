@@ -72,10 +72,12 @@ def test_validate_rejects_non_kebab_ids():
     assert any("kebab-case" in e for e in sync_skills.validate("Bad_Name", SKILL.format(id="Bad_Name")))
 
 
-def test_staged_problems_block_data_and_big_files():
-    errs = git_gate.staged_problems([("runs/x/search.ndjson", 10), ("scratch_seed.json", 5),
-                                     ("docs/big.csv", 11 * 1024 * 1024), ("tools/ok.py", 900)])
-    assert len(errs) == 3 and not any("tools/ok.py" in e for e in errs)
+def test_staged_problems_block_data_paths_only():
+    # The 10 MB size limit was removed by owner decision 2026-12-24 (evidence data is
+    # committed); generated/data paths are still banned.
+    errs = git_gate.staged_problems(["runs/x/search.ndjson", "scratch_seed.json",
+                                     "docs/big.csv", "tools/ok.py"])
+    assert len(errs) == 2 and not any("tools/ok.py" in e or "docs/big.csv" in e for e in errs)
 
 
 def test_push_rule_only_guards_main_and_integration_branches():

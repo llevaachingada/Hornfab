@@ -25,7 +25,7 @@ dependencies = [
 [project.optional-dependencies]
 crosscheck = ["hornlab-bempp-bem @ git+https://github.com/m3gnus/hornlab-bempp-bem.git@8e6910602ece9abb2e9ce0db7a637f4bedf17f53"]
 dev = ["pytest>=8", "pytest-timeout", "pytest-xdist>=3"]
-surrogate = ["torch>=2.2"]
+surrogate = ["torch>=2.2,<2.16"]
 # bo-study-v1.1 advisory Bayesian engine (B3/M2). Optional and lazily imported; the normal GUI/CMA
 # startup must work when this extra is absent. The sanctioned offline engine is the isolated
 # bayes-venv recorded in docs/research/bo_study/PARENT_M0_FREEZE.md section 6.
@@ -34,7 +34,9 @@ surrogate = ["torch>=2.2"]
 # numpy>=2.0, inside `numpy>=1.26,<3`), torch (botorch 0.18.1 needs >=2.4), scipy and
 # scikit-learn, and no pin here disagrees with another.
 bayes = [
-  "torch>=2.2",
+  # torch 2.16 removed torch.jit.script, which the pinned gpytorch/linear_operator/botorch stack
+  # calls at import (CI red 2026-12-17..22). Raise the cap only together with those pins.
+  "torch>=2.4,<2.16",
   "botorch==0.18.1",
   "gpytorch==1.15.2",
   "linear_operator==0.6.1",

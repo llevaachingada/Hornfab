@@ -22,7 +22,8 @@ Legacy single-owner flow (predates the labs prefix; still works, documented in
 and ``pull-all`` downloads everything. Use the labs flow for per-lab data.
 
 Groups (``--groups``): ``text`` runs/**/ *.json *.ndjson *.yaml *.html (small, the readable results),
-``solve`` cache/solve, ``dataset`` dataset/, ``meshes`` cache/mesh + runs/**/*.msh (largest; optional).
+``solve`` cache/solve, ``dataset`` dataset/, ``systems`` system_runs/ (the two-way system campaign
+stores: cases, cabinets, placement fixtures), ``meshes`` cache/mesh + runs/**/*.msh (largest; optional).
 
 Usage (python 3.13 with huggingface_hub, or the venv after ``pip install huggingface_hub``)::
 
@@ -66,6 +67,7 @@ MANIFEST_ARCNAME = "dataset/MANIFEST.json"
 
 #: Overridable roots (tests point these at fixtures; the real run reads the repo tree).
 RUNS_ROOT = REPO / "runs"
+SYSTEMS_ROOT = REPO / "system_runs"
 
 
 def _run(cmd: list[str], *, env: dict[str, str] | None = None) -> None:
@@ -87,6 +89,8 @@ def _files(group: str, *, dataset_root: Path | None = None) -> list[Path]:
         return [p for p in (REPO / "cache" / "solve").rglob("*") if p.is_file()]
     if group == "dataset":
         return [p for p in (dataset_root or REPO / "dataset").rglob("*") if p.is_file()]
+    if group == "systems":
+        return [p for p in SYSTEMS_ROOT.rglob("*") if p.is_file()]
     if group == "meshes":
         return ([p for p in (REPO / "cache" / "mesh").rglob("*") if p.is_file()]
                 + [p for p in RUNS_ROOT.rglob("*.msh") if p.is_file()])

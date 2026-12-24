@@ -1,0 +1,88 @@
+{
+ "design_hash": "4140768780f0",
+ "family": "FREEFORM",
+ "generator": {
+  "brief": "room_landscape_80x50_700_hf1440_v11cd",
+  "brief_hash": "c3ad3481e9c9",
+  "derived": {},
+  "knobs": {
+   "g_L_mm": 260.3130381464,
+   "g_a_h_deg": 34.8933034795,
+   "g_a_v_deg": 26.757225392,
+   "g_k": 1.0,
+   "g_n": 2.5626991237,
+   "g_q": 0.996,
+   "g_r_lip_mm": 18.2138278197,
+   "g_s": 0.4370597301,
+   "g_sf_ab": 0.8307639652,
+   "g_sf_amt": 0.1880415375,
+   "g_sf_m": 4.0,
+   "g_sf_n1": 1.8,
+   "g_sf_n2": 7.0,
+   "g_sf_start": 0.25,
+   "g_wrap_deg": 81.3898015929
+  },
+  "name": "grid",
+  "recipe_meta": {
+   "mode": "freestanding",
+   "record_digest": {
+    "source": "not_recorded",
+    "value": null
+   },
+   "schema": "recipe_meta_v2",
+   "source_cap": {
+    "angle_deg": 2.0,
+    "curvature": 0,
+    "radius_mm": 515.7667502611888,
+    "radius_param": -1.0,
+    "shape": 1,
+    "source": "point_grid_resolved"
+   },
+   "termination": {
+    "kind": null,
+    "source": "not_recorded"
+   },
+   "wall_thickness_mm": {
+    "source": "recipe",
+    "value": 3.0
+   }
+  },
+  "spec": {
+   "n_phi": 25,
+   "n_s": 40,
+   "name": "grid",
+   "rows": {
+    "type": "osse_rollback"
+   },
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ },
+ "params": {
+  "grid": {
+   "knobs": {
+    "g_L_mm": 260.3130381464,
+    "g_a_h_deg": 34.8933034795,
+    "g_a_v_deg": 26.757225392,
+    "g_k": 1.0,
+    "g_n": 2.5626991237,
+    "g_q": 0.996,
+    "g_r_lip_mm": 18.2138278197,
+    "g_s": 0.4370597301,
+    "g_sf_ab": 0.8307639652,
+    "g_sf_amt": 0.1880415375,
+    "g_sf_m": 4.0,
+    "g_sf_n1": 1.8,
+    "g_sf_n2": 7.0,
+    "g_sf_start": 0.25,
+    "g_wrap_deg": 81.3898015929
+   },
+   "n_phi": 25,
+   "n_s": 40,
+   "rows": {
+    "type": "osse_rollback"
+   },
+   "wall_thickness_mm": 3.0
+  }
+ }
+}

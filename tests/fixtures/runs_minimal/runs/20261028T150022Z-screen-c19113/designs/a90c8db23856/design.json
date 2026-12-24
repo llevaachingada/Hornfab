@@ -1,0 +1,54 @@
+{
+ "design_hash": "a90c8db23856",
+ "family": "FREEFORM",
+ "generator": {
+  "brief": "b3a_pa_90x90_400_square_v4",
+  "brief_hash": "01a2a95c645e",
+  "derived": {},
+  "knobs": {
+   "g_L_mm": 230.0,
+   "g_a_h_deg": 45.0,
+   "g_a_v_deg": 45.0,
+   "g_k": 1.0,
+   "g_r_lip_mm": 40.0,
+   "g_ripple_amp_mm": 12.0,
+   "g_ripple_lobes": 10.0,
+   "g_ripple_start": 0.3,
+   "g_wrap_cos_amp": 0.35,
+   "g_wrap_deg": 115.0
+  },
+  "name": "grid",
+  "spec": {
+   "n_phi": 25,
+   "n_s": 40,
+   "name": "grid",
+   "rows": {
+    "type": "osse_rollback"
+   },
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ },
+ "params": {
+  "grid": {
+   "knobs": {
+    "g_L_mm": 230.0,
+    "g_a_h_deg": 45.0,
+    "g_a_v_deg": 45.0,
+    "g_k": 1.0,
+    "g_r_lip_mm": 40.0,
+    "g_ripple_amp_mm": 12.0,
+    "g_ripple_lobes": 10.0,
+    "g_ripple_start": 0.3,
+    "g_wrap_cos_amp": 0.35,
+    "g_wrap_deg": 115.0
+   },
+   "n_phi": 25,
+   "n_s": 40,
+   "rows": {
+    "type": "osse_rollback"
+   },
+   "wall_thickness_mm": 3.0
+  }
+ }
+}

@@ -176,7 +176,8 @@ class App:
             match = re.search(r"--root[=\s]+\"?([^\s\"]+)", str(step.get("command") or ""))
             if not match:
                 continue
-            label = match.group(1).replace("\\", "/").strip("/")
+            # Trailing separators only: a leading "/" makes a POSIX root absolute.
+            label = match.group(1).replace("\\", "/").rstrip("/")
             # Read the named registry directly (read-only SQLite).  The previous path built a
             # StudyService, whose store constructor runs directory creation + migrations on a
             # GET; the monitor never mutates.

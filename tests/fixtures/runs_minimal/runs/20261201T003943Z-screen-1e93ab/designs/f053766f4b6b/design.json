@@ -1,0 +1,162 @@
+{
+ "design_hash": "f053766f4b6b",
+ "family": "FREEFORM",
+ "generator": {
+  "brief": "room_landscape_80x60_700_hf1440_v11cd_home400B",
+  "brief_hash": "ef74aace3a03",
+  "derived": {},
+  "knobs": {
+   "g_angle_d_deg": 31.4566280164,
+   "g_angle_h_deg": 38.5492703311,
+   "g_angle_v_deg": 19.5313548598,
+   "g_apex_radius": 0.3525364709,
+   "g_apex_radius_v": 0.4188738362,
+   "g_apex_shift": 0.7270107401,
+   "g_apex_shift_v": 0.7924542177,
+   "g_exponent": 3.5412827662,
+   "g_height_mm": 318.44870543,
+   "g_k": 3.5843786296,
+   "g_q": 2.4649067745,
+   "g_tmax": 0.9336298469,
+   "g_width_mm": 407.5799040611
+  },
+  "name": "grid",
+  "recipe_meta": {
+   "mode": "freestanding",
+   "record_digest": {
+    "source": "not_recorded",
+    "value": null
+   },
+   "schema": "recipe_meta_v2",
+   "source_cap": {
+    "angle_deg": 2.0,
+    "curvature": 0,
+    "radius_mm": 515.7667502611888,
+    "radius_param": -1.0,
+    "shape": 1,
+    "source": "point_grid_resolved"
+   },
+   "termination": {
+    "kind": null,
+    "source": "not_recorded"
+   },
+   "wall_thickness_mm": {
+    "source": "recipe",
+    "value": 3.0
+   }
+  },
+  "spec": {
+   "n_phi": 49,
+   "n_s": 96,
+   "name": "grid",
+   "rows": {
+    "body": {
+     "angle_deg": {
+      "d": 28.0,
+      "h": 37.5,
+      "v": 20.0
+     },
+     "apex_radius": {
+      "d": 0.2820232949,
+      "h": 0.2820232949,
+      "v": 0.2820232949
+     },
+     "apex_shift": {
+      "d": 0.85,
+      "h": 0.85,
+      "v": 0.85
+     },
+     "bend": {
+      "d": 0.0002388511,
+      "h": 0.0002388511,
+      "v": 0.0002388511
+     },
+     "exponent": 6.9356460581,
+     "height_mm": 442.9517420413,
+     "k": 2.4794610419,
+     "q": 3.0,
+     "tmax": 0.9669894771,
+     "width_mm": 575.4637409703
+    },
+    "finish_start": {
+     "d": 0.76,
+     "h": 0.76,
+     "v": 0.76
+    },
+    "parent_id": "FAV-010",
+    "type": "sculpted_rosse_dir_v2p"
+   },
+   "size_policy": "report_only",
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ },
+ "params": {
+  "grid": {
+   "knobs": {
+    "g_angle_d_deg": 31.4566280164,
+    "g_angle_h_deg": 38.5492703311,
+    "g_angle_v_deg": 19.5313548598,
+    "g_apex_radius": 0.3525364709,
+    "g_apex_radius_v": 0.4188738362,
+    "g_apex_shift": 0.7270107401,
+    "g_apex_shift_v": 0.7924542177,
+    "g_exponent": 3.5412827662,
+    "g_height_mm": 318.44870543,
+    "g_k": 3.5843786296,
+    "g_q": 2.4649067745,
+    "g_tmax": 0.9336298469,
+    "g_width_mm": 407.5799040611
+   },
+   "n_phi": 49,
+   "n_s": 96,
+   "rows": {
+    "body": {
+     "angle_deg": {
+      "d": 28.0,
+      "h": 37.5,
+      "v": 20.0
+     },
+     "apex_radius": {
+      "d": 0.2820232949,
+      "h": 0.2820232949,
+      "v": 0.2820232949
+     },
+     "apex_shift": {
+      "d": 0.85,
+      "h": 0.85,
+      "v": 0.85
+     },
+     "bend": {
+      "d": 0.0002388511,
+      "h": 0.0002388511,
+      "v": 0.0002388511
+     },
+     "exponent": 6.9356460581,
+     "height_mm": 442.9517420413,
+     "k": 2.4794610419,
+     "q": 3.0,
+     "tmax": 0.9669894771,
+     "width_mm": 575.4637409703
+    },
+    "driver": {
+     "angle_deg": 2.0,
+     "cap": "auto",
+     "radius_mm": 18.0
+    },
+    "finish_start": {
+     "d": 0.76,
+     "h": 0.76,
+     "v": 0.76
+    },
+    "implementation_sha256": "880554ca5e61415e680d88221e7ef81b4df536d74842556674500e879e1a24a0",
+    "parent_id": "FAV-010",
+    "schema": "sculpted-rosse-dir-v2p",
+    "type": "sculpted_rosse_dir_v2p"
+   },
+   "size_policy": "report_only",
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ }
+}

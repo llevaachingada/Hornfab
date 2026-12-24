@@ -23,6 +23,10 @@ CASES = REPO / "system_runs" / "campaign_home_2026-12-11_epw8" / "cases"
 X04_P80 = CASES / "40a696512195__10in_28L__spacing220_p80" / "case"
 pytestmark = pytest.mark.skipif(not (X04_P80 / "case.json").is_file(),
                                 reason="reference installed campaign not present")
+#: The offline fixture bundle carries the p80 case but not the stored p120 solve.
+needs_p120 = pytest.mark.skipif(
+    not (CASES / "40a696512195__10in_28L__spacing220_p120" / "case" / "fields.npz").is_file(),
+    reason="the stored p120 reference solve is not in this checkout")
 
 
 def _ref80() -> str:
@@ -36,6 +40,7 @@ def _draft(projection=120):
             "placement": {"kind": "spacing", "spacing_mm": 220, "projection_mm": projection}}
 
 
+@needs_p120
 def test_plan_clone_to_p120_finds_exact_stored_hit(tmp_path):
     out = PLAN.installed_plan(REPO, {"draft": _draft(120)}, runs_root=tmp_path)
     assert out["ok"] is True
@@ -87,6 +92,7 @@ def test_bem_argv_requires_authorization_and_approval_is_once(tmp_path, monkeypa
         PLAN.installed_bem_argv(REPO, tmp_path, {"review_id": review_id})
 
 
+@needs_p120
 def test_worker_reuses_stored_hit_without_calling_runner(tmp_path):
     import gui_installed_job as worker
 

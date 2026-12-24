@@ -12,6 +12,7 @@ Contract under test:
 from __future__ import annotations
 
 import copy
+import os
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -50,8 +51,14 @@ def test_content_identity_ignores_path_spelling_and_location(tmp_path, monkeypat
 
     assert brief_content_hash(a) == brief_content_hash(b) == brief_content_hash(c)
     # Legacy score identity is deliberately path-inclusive; pin that contract, do not "fix" it.
-    assert a.brief_hash().startswith(LEGACY_RELATIVE_PREFIX)
     assert a.brief_hash() != b.brief_hash()
+
+
+@pytest.mark.skipif(os.sep != "\\", reason="the frozen legacy hash is of the Windows path spelling")
+def test_legacy_relative_identity_is_frozen(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    a = load_brief_context(str(LEGACY_BRIEF.relative_to(ROOT)))
+    assert a.brief_hash().startswith(LEGACY_RELATIVE_PREFIX)
 
 
 @pytest.mark.parametrize("path", [

@@ -115,6 +115,8 @@ def test_cpu_search_progress_without_job_log_output_line(tmp_path: Path, monkeyp
     shutil.rmtree(fresh)
     now = dt.datetime.now().timestamp()
     os.utime(runs / OLD / "search.ndjson", (now, now))
+    D._STATUS_CACHE.clear()  # past the 5 s status TTL: this is about attribution, not caching
+    D._RUN_DIRS_CACHE.clear()
     out2 = _status(root, runs, monkeypatch)
     assert out2["cpu_current"] is None
 

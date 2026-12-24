@@ -19,7 +19,8 @@ def cfg(**changes):
     if envelope["enforce"]:
         envelope.pop("max_utilization", None)
         envelope.pop("soft_penalty", None)
-    return SimpleNamespace(brief={"name": "same-name", "envelope": envelope}, objective_version=11)
+    return SimpleNamespace(brief={"name": "same-name", "envelope": envelope}, objective_version=11,
+                           raw={})
 
 def test_size5_baseline_and_drift():
     baseline = P.require_new_campaign(cfg())

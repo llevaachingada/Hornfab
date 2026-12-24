@@ -1,0 +1,113 @@
+{
+  "box": "12in",
+  "box_parameters": {
+    "cap_diameter_m": 0.05,
+    "cone_depth_m": 0.04,
+    "depth_m": 0.42,
+    "driver_diameter_m": 0.26050655986823856,
+    "driver_y_m": 0.14,
+    "height_m": 0.62,
+    "port_area_m2": 0.002827433388,
+    "port_length_m": 0.22,
+    "port_nfr": 0.12,
+    "port_roundover_m": 0.008,
+    "port_wall_m": 0.003,
+    "port_y_m": -0.13,
+    "surround_width_m": 0.012,
+    "wall_m": 0.018,
+    "width_m": 0.42
+  },
+  "cabinet_epw": 6.0,
+  "cabinet_mesh_path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\campaign_home_2026-12-11_epw8\\cabinets\\12in\\exterior.msh",
+  "cabinet_mesh_sha256": "b3b5df2d07fd98432f77a958d3581c05f3e74a5e96b1167b4004342cba82be23",
+  "cone_center_m": [
+    0.0,
+    0.14,
+    0.0
+  ],
+  "design_hash": "7432736f593c",
+  "distance_m": 10.0,
+  "dofs": 15542,
+  "drive": "one surface at a time, unit axial ACCELERATION (solver basis); multiply by -i*omega for unit velocity",
+  "elements_per_wavelength": 8.0,
+  "epw_note": "horn mesh at EPW=8; the cabinet surface is the library's EPW=6 mesh, reused byte-identically; elements_per_wavelength names the horn mesh",
+  "f_max_hz": 4000.0,
+  "frame_origin_m": [
+    0.0,
+    0.508184326301248,
+    0.0
+  ],
+  "frequencies": 51,
+  "horn": "7432736f593c",
+  "horn_epw": 8.0,
+  "horn_mesh_path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\campaign_home_2026-12-11_epw8\\horns\\7432736f593c_7432736f593c\\mesh.msh",
+  "horn_mesh_sha256": "442f0db4153244fb4206fbeb9b39df6991402ee2a60d2e5fd8a5cbedeeb443cb",
+  "horn_translation_m": [
+    0.0,
+    0.508184326301248,
+    -0.21112704565019622
+  ],
+  "horn_translation_nominal_m": [
+    0.0,
+    0.508184326301248,
+    -0.21112704565019622
+  ],
+  "leader_run": "optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep2_turbo",
+  "mesh": {
+    "bbox_m": [
+      -0.25531,
+      -0.31,
+      -0.42,
+      0.25531,
+      0.68637,
+      0.0
+    ],
+    "edge_mm": {
+      "max": 18.98,
+      "median": 11.74,
+      "p99": 15.85
+    },
+    "points": 15542,
+    "sha256": "b00ad0d549ba538c82f8d9ff2b5bc3f419a22da087d3b533669524095a1364dd",
+    "tags": {
+      "1": 29418,
+      "2": 104,
+      "3": 1142,
+      "4": 412
+    },
+    "triangles": 31076
+  },
+  "mixed_epw": true,
+  "not_a_product_pose": true,
+  "port_center_m": [
+    0.0,
+    -0.13,
+    0.0
+  ],
+  "pose_declaration": "declared research offset; not a product pose",
+  "pose_label": "fixed_pose_control",
+  "pose_offset_mm": [
+    0.0,
+    0.0
+  ],
+  "pose_research_only": true,
+  "schema": "hornlab-two-way-library-v1",
+  "seconds": 414.5,
+  "solved_utc": "2026-12-14T18:08:14Z",
+  "solver_meta": {
+    "angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, +Y on vertical",
+    "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)",
+    "cuda_fused": true,
+    "source_motion": "axial",
+    "spl_reference": "absolute dB re 20 uPa for unit normal acceleration of tag 2"
+  },
+  "staged_by": "docs/evidence/sys_block_2026-12-11/library_leaders.py",
+  "staged_utc": "2026-12-14T18:00:59Z",
+  "status": "solved",
+  "tag_areas_m2": {
+    "2": 0.0010065030551584411,
+    "3": 0.057372874440838724,
+    "4": 0.0059926114422008386
+  },
+  "title": "7432736f593c (optimizer_benchmark_home_goal_2026-12-08/crowe_x/rep2_turbo/7432736f593c)"
+}

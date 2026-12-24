@@ -1,0 +1,139 @@
+{
+ "angular": {
+  "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)",
+  "balloon_n": 2048,
+  "h_n": 73,
+  "v_n": 73
+ },
+ "band_hz": [
+  39.685,
+  4031.747
+ ],
+ "basis": {
+  "angular_frame": "cartesian_dirs",
+  "per_input": "normal_velocity_mps",
+  "quantity": "pressure_pa",
+  "reference": {
+   "declaration": "1 m/s normal-velocity reference (converted cone channel)",
+   "per_input": "normal_velocity_mps",
+   "unit": "m/s",
+   "value": 1.0
+  },
+  "time_convention": "exp(+jomega_t)"
+ },
+ "box": "10in_28L",
+ "cabinet_identity": {
+  "box": "10in_28L",
+  "box_parameters": {
+   "cap_diameter_m": 0.05,
+   "cone_depth_m": 0.04,
+   "depth_m": 0.32,
+   "driver_diameter_m": 0.21019374919894776,
+   "driver_y_m": 0.094,
+   "height_m": 0.47,
+   "port_area_m2": 0.0076,
+   "port_length_m": 0.18,
+   "port_nfr": 0.0,
+   "port_roundover_m": 0.008,
+   "port_wall_m": 0.003,
+   "port_y_m": -0.145,
+   "surround_width_m": 0.012,
+   "wall_m": 0.018,
+   "width_m": 0.3
+  },
+  "cabinet_geometry_recipe": null,
+  "cabinet_mesh_sha256": "195bd73ea3c6f3848d9c4f3f47ead633f7b30b320c27cec4ab740345e25cadb6",
+  "component_channel_tag": 3,
+  "driver_id": null,
+  "frame_origin_policy": "frozen_nominal",
+  "frequency_grid_sha256": "a7aba87740315d27c9aa09a90bb00f2186e615282ceffc1dba2ae3b9301fc60e",
+  "grid_id": "g51_a7aba877",
+  "identity_id": "46a680c390e7d946",
+  "n_frequencies": 51,
+  "observation": {
+   "angle_convention": "ascending -90..+90 deg; +angle = +X on horizontal, +Y on vertical",
+   "angles_deg": [
+    73
+   ],
+   "balloon_layout": "theta-major; theta 0..180 from +Z, phi 0..360 from +X toward +Y; NOT equal-area: weight by sin(theta)",
+   "balloon_n": 2048,
+   "distance_m": 10.0,
+   "frame_origin_m": [
+    0.0,
+    0.4159185199198483,
+    0.0
+   ],
+   "grid_id": "g51_a7aba877",
+   "n_angles": 73
+  },
+  "port_channel_tag": 4,
+  "source_motion": "axial",
+  "source_tags": [
+   3,
+   4
+  ],
+  "termination": "prescribed_unit_axial_acceleration",
+  "throat_channel_tag": 2,
+  "verified_by": "cabinet_only_solve"
+ },
+ "claims": {
+  "allowed": [
+   "isolated_component_field",
+   "relative_angular_complex",
+   "screen_complex_approx_assembly"
+  ],
+  "refused": [
+   "installed_directivity",
+   "installed_system_score",
+   "calibrated_sensitivity",
+   "absolute_spl",
+   "optimizer_authorization",
+   "measured_driver_transfer"
+  ]
+ },
+ "component_id": "a078c1e00c6a4c03",
+ "design_hash": null,
+ "distance_m": 10.0,
+ "driver_id": null,
+ "field": {
+  "bytes": 1845820,
+  "file": "cabinet_10in_28L_reference.npz",
+  "sha256": "548f20af913a703d8941b0ef524d8a8dbb914d3365b1fadb294280c791fa321d"
+ },
+ "geometry_digest": "195bd73ea3c6f3848d9c4f3f47ead633f7b30b320c27cec4ab740345e25cadb6",
+ "independent_cabinet_field": true,
+ "medium": {
+  "sound_speed_m_per_s": 343.0
+ },
+ "n_freqs": 51,
+ "notes": [],
+ "origin_kind": "assembly_frame_origin",
+ "origin_xyz_m": [
+  0.0,
+  0.4159185199198483,
+  0.0
+ ],
+ "prototype": true,
+ "provenance": {
+  "channel_tags": [
+   3,
+   4
+  ],
+  "cone_channel_tag": 3,
+  "impedance_present": true,
+  "kind": "cabinet_only_solve",
+  "port_channel_tag": 4,
+  "port_note": "the port channel (tag 4) is preserved in provenance only; it is not added into the cone trace, so no port radiation is claimed",
+  "port_present": true,
+  "stored_native": true,
+  "throat_channel_tag": 2
+ },
+ "role": "woofer",
+ "schema": "hornfab-component-artifact-v1",
+ "symmetry": null,
+ "warnings": [
+  "matching-source cabinet-only BEM reference: exact 10in_28L exterior mesh, cone tag 3 and port tag 4 prescribed unit axial acceleration, no horn geometry",
+  "cone channel 3 is the woofer trace; port channel 4 is preserved in provenance only and is not added to the cone trace",
+  "converted once from solver-native unit acceleration exp(-iwt) to canonical exp(+jwt) velocity basis; relative preview only, not calibrated electrical sensitivity"
+ ]
+}

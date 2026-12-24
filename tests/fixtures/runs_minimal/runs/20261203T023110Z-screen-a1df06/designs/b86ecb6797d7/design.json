@@ -1,0 +1,79 @@
+{
+ "design_hash": "b86ecb6797d7",
+ "family": "FREEFORM",
+ "generator": {
+  "brief": "fav008_compact500_xo1000_v11cd_pm5const",
+  "brief_hash": "a674ef42371f",
+  "derived": {},
+  "knobs": {
+   "g_h_entry_frac": 0.2893336889,
+   "g_h_exit_frac": 0.3819592574,
+   "g_join_d_mm": 247.4396630744,
+   "g_join_h_mm": 189.6350358811,
+   "g_join_v_mm": 268.6034698275,
+   "g_rho_v_mm": 19.4843260508,
+   "g_v_angle_deg": 47.8426795744,
+   "g_v_entry_frac": 0.3843317908
+  },
+  "name": "grid",
+  "recipe_meta": {
+   "mode": "freestanding",
+   "record_digest": {
+    "source": "not_recorded",
+    "value": null
+   },
+   "schema": "recipe_meta_v2",
+   "source_cap": {
+    "angle_deg": 2.0,
+    "curvature": 0,
+    "radius_mm": 515.7667502611888,
+    "radius_param": -1.0,
+    "shape": 1,
+    "source": "point_grid_resolved"
+   },
+   "termination": {
+    "kind": null,
+    "source": "not_recorded"
+   },
+   "wall_thickness_mm": {
+    "source": "recipe",
+    "value": 3.0
+   }
+  },
+  "spec": {
+   "n_phi": 73,
+   "n_s": 257,
+   "name": "grid",
+   "rows": {
+    "type": "fav008_roll_v2"
+   },
+   "size_policy": "report_only",
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ },
+ "params": {
+  "grid": {
+   "knobs": {
+    "g_h_entry_frac": 0.2893336889,
+    "g_h_exit_frac": 0.3819592574,
+    "g_join_d_mm": 247.4396630744,
+    "g_join_h_mm": 189.6350358811,
+    "g_join_v_mm": 268.6034698275,
+    "g_rho_v_mm": 19.4843260508,
+    "g_v_angle_deg": 47.8426795744,
+    "g_v_entry_frac": 0.3843317908
+   },
+   "n_phi": 73,
+   "n_s": 257,
+   "rows": {
+    "implementation_sha256": "3afbe434b30b2cc9b3616fd432c4fd0896bb79b6289b9811cdbb028685f40e5b",
+    "schema": "fav008-roll-v2",
+    "type": "fav008_roll_v2"
+   },
+   "size_policy": "report_only",
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  }
+ }
+}

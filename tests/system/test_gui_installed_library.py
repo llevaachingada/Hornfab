@@ -22,8 +22,13 @@ CASES = REPO / "system_runs" / "campaign_home_2026-12-11_epw8" / "cases"
 X04_P80 = CASES / "40a696512195__10in_28L__spacing220_p80" / "case"
 X08_P80 = CASES / "570524569ede__10in_28L__spacing220_p80" / "case"
 
+#: Every reference case these tests open; the offline fixture bundle carries only X04_P80.
+REFERENCE_CASES = (X04_P80, X08_P80) + tuple(
+    CASES / f"40a696512195__10in_28L__{name}" / "case"
+    for name in ("control_nominal", "nominal", "spacing220_p120"))
+
 pytestmark = pytest.mark.skipif(
-    not (X04_P80 / "case.json").is_file() or not SETTINGS.is_file(),
+    not all((c / "case.json").is_file() for c in REFERENCE_CASES) or not SETTINGS.is_file(),
     reason="reference installed campaign not present in this checkout")
 
 

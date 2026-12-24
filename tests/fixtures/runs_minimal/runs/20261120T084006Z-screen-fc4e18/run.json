@@ -1,0 +1,818 @@
+{
+ "backend": "beat_cuda",
+ "best": {
+  "design_hash": "4140768780f0",
+  "eval_no": 44,
+  "objective": 4.996463749003073
+ },
+ "budget": 50,
+ "budget_counts": {
+  "attempts": 61,
+  "attempts_cap": 300,
+  "budget": 50,
+  "mode": "valid",
+  "refused_free": 11,
+  "valid": 50
+ },
+ "cma_seed": 1234,
+ "command": "hornlab-search search --config examples/typologies/cd_v11_completion_2026-11-20/cd11c__crowe_x_osse_cd.yaml --budget 50 --mode screen",
+ "config": {
+  "bounds": {
+   "g_L_mm": {
+    "hi": 285.0,
+    "lo": 200.0
+   },
+   "g_a_h_deg": {
+    "hi": 40.0,
+    "lo": 33.0
+   },
+   "g_a_v_deg": {
+    "hi": 28.0,
+    "lo": 20.0
+   },
+   "g_k": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "search": false
+   },
+   "g_n": {
+    "hi": 3.2,
+    "lo": 1.8
+   },
+   "g_q": {
+    "hi": 0.996,
+    "lo": 0.996,
+    "search": false
+   },
+   "g_r_lip_mm": {
+    "hi": 30.0,
+    "lo": 8.0
+   },
+   "g_s": {
+    "hi": 0.45,
+    "lo": 0.2
+   },
+   "g_sf_ab": {
+    "hi": 0.9,
+    "lo": 0.7
+   },
+   "g_sf_amt": {
+    "hi": 0.38,
+    "lo": 0.15
+   },
+   "g_sf_m": {
+    "hi": 4,
+    "lo": 4,
+    "search": false
+   },
+   "g_sf_n1": {
+    "hi": 1.8,
+    "lo": 1.8,
+    "search": false
+   },
+   "g_sf_n2": {
+    "hi": 7.0,
+    "lo": 7.0,
+    "search": false
+   },
+   "g_sf_start": {
+    "hi": 0.25,
+    "lo": 0.25,
+    "search": false
+   },
+   "g_wrap_deg": {
+    "hi": 160.0,
+    "lo": 80.0
+   }
+  },
+  "brief": {
+   "description": "(objective v11) CD MATRIX: corridor H 60-90 (pref 80) from 700 Hz, V 40-60 (pref 50) from 1000 Hz, ripple_region preferred_edge, loading on, plus the v11 CD block (M2 listening window 1.5 dB, M4 DI std 1.0 dB, M5 NACC 0.02, band-mean off-axis smoothness 2.5-8 kHz); HF1440, 600x480x480; band 350-8000 Hz. CD-only identity, loud-home 110 dB max; never rankable against v7/v9/v10.",
+   "driver": {
+    "exit_angle_deg": 2.0,
+    "exit_radius_mm": 18.0
+   },
+   "envelope": {
+    "max_depth_mm": 480.0,
+    "max_mouth_h_mm": 480.0,
+    "max_mouth_w_mm": 600.0
+   },
+   "grid": {
+    "screen_extra_hz": [
+     250,
+     315,
+     400,
+     2573,
+     3311,
+     4260
+    ],
+    "verify_points_per_octave": 6
+   },
+   "name": "room_landscape_80x50_700_hf1440_v11cd",
+   "objective": {
+    "cd": {
+     "band_hz": [
+      700.0,
+      8000.0
+     ],
+     "di_std": {
+      "tolerance_db": 1.0,
+      "weight": 0.75
+     },
+     "lw": {
+      "tolerance_db": 1.5,
+      "weight": 1.5
+     },
+     "nacc": {
+      "tolerance": 0.02,
+      "weight": 0.75
+     },
+     "offaxis": {
+      "angles_h_deg": [
+       -40,
+       -30,
+       30,
+       40
+      ],
+      "angles_v_deg": [
+       -25,
+       -10,
+       10,
+       25
+      ],
+      "band_hz": [
+       2500.0,
+       8000.0
+      ],
+      "reference": "band_mean",
+      "tolerance_db": 1.0,
+      "weight": 1.0
+     },
+     "report": {
+      "contour": false,
+      "omega": true
+     },
+     "window_h_deg": 30.0,
+     "window_v_deg": 10.0
+    },
+    "cov_below_f0": "one_sided",
+    "cov_narrow_ratio": 2.0,
+    "cov_v_weight": 0.5,
+    "flat_band": "scored",
+    "lfp_crossover_ratio": 1.6,
+    "lfp_re_z": 0.2,
+    "loaded_re_z": 0.5,
+    "ripple_region": "preferred_edge",
+    "tolerances": {
+     "cov_profile": 3.0,
+     "di_roughness": 1.0,
+     "dislope": 9.0,
+     "flat": 1.5,
+     "flat_cv": 1.5,
+     "load": 0.3,
+     "rip": 1.0
+    },
+    "version": 11
+   },
+   "source": {
+    "cap": "auto"
+   },
+   "symmetry": "hv",
+   "target": {
+    "band_hi_hz": 8000.0,
+    "band_lo_hz": 350.0,
+    "coverage_h_deg": 80.0,
+    "coverage_profile": {
+     "h": [
+      {
+       "hz": 700,
+       "max_deg": 90,
+       "min_deg": 60,
+       "preferred_deg": 80
+      },
+      {
+       "hz": 8000,
+       "max_deg": 90,
+       "min_deg": 60,
+       "preferred_deg": 80
+      }
+     ],
+     "interpolation": "log_frequency",
+     "mode": "corridor",
+     "v": [
+      {
+       "hz": 1000,
+       "max_deg": 60,
+       "min_deg": 40,
+       "preferred_deg": 50
+      },
+      {
+       "hz": 8000,
+       "max_deg": 60,
+       "min_deg": 40,
+       "preferred_deg": 50
+      }
+     ]
+    },
+    "coverage_v_deg": 50.0,
+    "coverage_v_down_deg": null,
+    "coverage_v_up_deg": null,
+    "di_slope_target": 0.0,
+    "di_target_db": null,
+    "driver_exit_radius_mm": null,
+    "f0_hz": 700.0,
+    "f0_v_hz": 700.0,
+    "freq_weights": {
+     "band_hz": [
+      [
+       2500.0,
+       5500.0,
+       2.0
+      ]
+     ]
+    },
+    "loaded_hi_hz": 5600.0,
+    "z_min": 0.5
+   },
+   "weights": {
+    "cov_profile": 1.0,
+    "di_roughness": 0.5,
+    "dislope": 0.5,
+    "flat": 0.5,
+    "flat_cv": 0.5,
+    "load": 1.0,
+    "rip": 0.5
+   }
+  },
+  "brief_file": "../../briefs/cd_v11_2026-11-20/room_landscape_80x50_700_hf1440_v11cd.yaml",
+  "description": "v11 CD completion: seed = best of 20261120T062647Z-screen-9cd14e (4be8fdb4b00d, J 5.2952); 50 valid, watchdog off",
+  "family": "FREEFORM",
+  "feasibility": {
+   "derivation": [
+    {
+     "knob": "-",
+     "note": "seed_policy explicit: derivation skipped"
+    }
+   ],
+   "envelope_mouth_h_mm": 480.0,
+   "envelope_mouth_w_mm": 600.0,
+   "f0_hz": 700.0,
+   "f0_v_hz": 700.0,
+   "feasible_v": false,
+   "feasible_w": true,
+   "held_coverage_v_deg": 75.5952380952381,
+   "held_coverage_w_deg": 60.476190476190474,
+   "required_mouth_h_mm": 725.7142857142857,
+   "required_mouth_w_mm": 453.57142857142856,
+   "rule": "d = KEELE_K / (f0 * coverage) mm (KEELE_K = 25,400 m-deg-Hz)",
+   "screen_freqs_below_f0": 2,
+   "screen_freqs_total": 12,
+   "verify_freqs_below_f0": 7,
+   "verify_freqs_total": 25
+  },
+  "generator": {
+   "n_phi": 25,
+   "n_s": 40,
+   "name": "grid",
+   "rows": {
+    "type": "osse_rollback"
+   },
+   "seed_policy": "explicit",
+   "span": "quarter",
+   "wall_thickness_mm": 3.0
+  },
+  "grid": {
+   "screen_extra_hz": [
+    250,
+    315,
+    400,
+    2573,
+    3311,
+    4260
+   ],
+   "verify_points_per_octave": 6
+  },
+  "mesh": {
+   "dof_cap_final": 24000,
+   "dof_cap_screen": 24000,
+   "dof_cap_verify": 24000,
+   "dof_per_triangle": 0.51,
+   "epw": 6.0,
+   "quadrants": "1"
+  },
+  "name": "cd11c__crowe_x_osse_cd",
+  "objective": {
+   "cd": {
+    "band_hz": [
+     700.0,
+     8000.0
+    ],
+    "di_std": {
+     "tolerance_db": 1.0,
+     "weight": 0.75
+    },
+    "lw": {
+     "tolerance_db": 1.5,
+     "weight": 1.5
+    },
+    "nacc": {
+     "tolerance": 0.02,
+     "weight": 0.75
+    },
+    "offaxis": {
+     "angles_h_deg": [
+      -40,
+      -30,
+      30,
+      40
+     ],
+     "angles_v_deg": [
+      -25,
+      -10,
+      10,
+      25
+     ],
+     "band_hz": [
+      2500.0,
+      8000.0
+     ],
+     "reference": "band_mean",
+     "tolerance_db": 1.0,
+     "weight": 1.0
+    },
+    "report": {
+     "contour": false,
+     "omega": true
+    },
+    "window_h_deg": 30.0,
+    "window_v_deg": 10.0
+   },
+   "cov_below_f0": "one_sided",
+   "cov_narrow_ratio": 2.0,
+   "cov_v_weight": 0.5,
+   "flat_band": "scored",
+   "lfp_crossover_ratio": 1.6,
+   "lfp_re_z": 0.2,
+   "loaded_re_z": 0.5,
+   "ripple_region": "preferred_edge",
+   "tolerances": {
+    "cov_profile": 3.0,
+    "di_roughness": 1.0,
+    "dislope": 9.0,
+    "flat": 1.5,
+    "flat_cv": 1.5,
+    "load": 0.3,
+    "rip": 1.0
+   },
+   "version": 11
+  },
+  "search": {
+   "algorithm": "cma",
+   "budget": 50,
+   "budget_counts": "valid",
+   "error_policy": "retry_same_then_stop",
+   "infeasible_penalty": "resample_strict",
+   "max_attempts": 300,
+   "popsize": null,
+   "seed": 1234,
+   "sigma0": 0.1,
+   "tolfun": 0.001
+  },
+  "seed_params": {
+   "g_L_mm": 251.9567512146,
+   "g_a_h_deg": 36.071139384,
+   "g_a_v_deg": 24.5167126624,
+   "g_k": 1.0,
+   "g_n": 2.1820764768,
+   "g_q": 0.996,
+   "g_r_lip_mm": 21.7748912281,
+   "g_s": 0.3968741952,
+   "g_sf_ab": 0.8424630217,
+   "g_sf_amt": 0.215409831,
+   "g_sf_m": 4.0,
+   "g_sf_n1": 1.8,
+   "g_sf_n2": 7.0,
+   "g_sf_start": 0.25,
+   "g_wrap_deg": 93.1934351181
+  },
+  "solve": {
+   "angle_count": 73,
+   "backend": "beat_cuda",
+   "balloon": true,
+   "balloon_points_screen": 512,
+   "balloon_points_verify": 1024,
+   "cuda_fused": true,
+   "distance_m": 10.0,
+   "gmres_tol": 1e-05,
+   "timeout_s": 900
+  },
+  "target": {
+   "band_hi_hz": 8000.0,
+   "band_lo_hz": 350.0,
+   "coverage_h_deg": 80.0,
+   "coverage_profile": {
+    "h": [
+     {
+      "hz": 700,
+      "max_deg": 90,
+      "min_deg": 60,
+      "preferred_deg": 80
+     },
+     {
+      "hz": 8000,
+      "max_deg": 90,
+      "min_deg": 60,
+      "preferred_deg": 80
+     }
+    ],
+    "interpolation": "log_frequency",
+    "mode": "corridor",
+    "v": [
+     {
+      "hz": 1000,
+      "max_deg": 60,
+      "min_deg": 40,
+      "preferred_deg": 50
+     },
+     {
+      "hz": 8000,
+      "max_deg": 60,
+      "min_deg": 40,
+      "preferred_deg": 50
+     }
+    ]
+   },
+   "coverage_v_deg": 50.0,
+   "coverage_v_down_deg": null,
+   "coverage_v_up_deg": null,
+   "di_slope_target": 0.0,
+   "di_target_db": null,
+   "driver_exit_radius_mm": null,
+   "f0_hz": 700.0,
+   "f0_v_hz": 700.0,
+   "freq_weights": {
+    "band_hz": [
+     [
+      2500.0,
+      5500.0,
+      2.0
+     ]
+    ]
+   },
+   "loaded_hi_hz": 5600.0,
+   "z_min": 0.5
+  },
+  "weights": {
+   "cov_profile": 1.0,
+   "di_roughness": 0.5,
+   "dislope": 0.5,
+   "flat": 0.5,
+   "flat_cv": 0.5,
+   "load": 1.0,
+   "rip": 0.5
+  }
+ },
+ "config_name": "cd11c__crowe_x_osse_cd",
+ "config_path": "examples/typologies/cd_v11_completion_2026-11-20/cd11c__crowe_x_osse_cd.yaml",
+ "config_sha": "27ab56e27e78",
+ "created_utc": "2026-11-20T08:40:23Z",
+ "dataset_dir": "C:\\Users\\hunte\\Hrns\\hornlab-search\\dataset",
+ "family": "FREEFORM",
+ "finished_utc": "2026-11-20T08:56:26Z",
+ "last_invocation": {
+  "cache_hits": 1,
+  "candidates_per_hour": 231.16167987561784,
+  "evaluations": 62,
+  "failures": 11,
+  "failures_by_reason": {
+   "invalid_envelope": 11
+  },
+  "mean_seconds_per_candidate": 15.573515480321252,
+  "non_cached": 61,
+  "projected_hours": {
+   "1000": 4.325976522311459,
+   "10000": 43.25976522311459
+  },
+  "total_gpu_seconds": 900.6979049000656,
+  "total_mesh_seconds": 26.243573899846524
+ },
+ "lib_shas": {
+  "hornlab_beat_bem": "38e5b1f8ca840ebf6351c54611a08fedb1a0750f",
+  "hornlab_bempp_bem": "8e6910602ece9abb2e9ce0db7a637f4bedf17f53",
+  "hornlab_mesher": "55da4f46d662d8dcd7a9f94a609eeea4009fcd62",
+  "hornlab_plots": "9e4a6d0dd2ccb6e735dd00233dccccb50d12ed44",
+  "hornlab_search": "a3f1f3496be342270c3695fab3e7c273bb47d8cb"
+ },
+ "mode": "screen",
+ "objective_version": 11,
+ "run_id": "20261120T084006Z-screen-fc4e18",
+ "runtime": {
+  "gpu": [
+   "NVIDIA GeForce RTX 4060 Laptop GPU, 610.62, 8188 MiB"
+  ],
+  "julia": "julia version 1.12.7",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "sources": [
+   {
+    "module": "hornlab_beat_bem",
+    "n_files": 111,
+    "sha256": "2fb5ad6c0f0900ef68c2a79761208474815a583d4b6c782bb8c08486561e5543"
+   },
+   {
+    "module": "hornlab_mesher",
+    "n_files": 66,
+    "sha256": "47d00e50f8d7cb8de813b3dcb41d1bcdf893d404424a7689d70f2ca5792949da"
+   },
+   {
+    "module": "hornlab_bempp_bem",
+    "n_files": 21,
+    "sha256": "08f71637ae90cc4900971b15b043320ef4e0a26a3fe884aaacecb35b5c8fc794"
+   }
+  ]
+ },
+ "seed": {
+  "design_hash": "4be8fdb4b00d",
+  "objective": 5.29515011623764,
+  "terms": {
+   "cd_di_std": 0.423278484086777,
+   "cd_lw": 0.30213127903589204,
+   "cd_nacc": 0.2760956325037589,
+   "cd_omega_2pi": 0.7397937365043793,
+   "cd_status_code": 0.0,
+   "constancy": 0.0,
+   "cov_profile": 0.007479512430228686,
+   "di_estimated": 0.0,
+   "di_roughness": 0.23291017335927425,
+   "diag": 0.3824233340947341,
+   "dislope": 0.19955786672881895,
+   "distd": 0.44492109171188593,
+   "f11_hz": 5600.0,
+   "flat": 0.8861307139426166,
+   "flat_cv": 0.5785041543217692,
+   "hf_floor": 0.0,
+   "lfp20_hz": 686.4352532965978,
+   "lfp50_hz": 1009.5213193066859,
+   "load": 2.7354316925034947,
+   "loaded_hi_hz": 5600.0,
+   "n_in_band": 16,
+   "n_nan": 0,
+   "oa_excess_raw": 30.0,
+   "offaxis_smooth": 0.5673246504351317,
+   "penalty": 0.0,
+   "rez_min_from_fx": 0.32921112262010127,
+   "rip": 0.11727060139161229,
+   "total": 5.29515011623764
+  }
+ },
+ "started_utc": "2026-11-20T08:40:23Z",
+ "stats": {
+  "cache_hits": 1,
+  "candidates_per_hour": 231.3067924949806,
+  "evaluations": 62,
+  "failures": 11,
+  "failures_by_reason": {
+   "invalid_envelope": 11
+  },
+  "mean_seconds_per_candidate": 15.563745280321244,
+  "non_cached": 61,
+  "projected_hours": {
+   "1000": 4.323262577867013,
+   "10000": 43.232625778670126
+  },
+  "total_gpu_seconds": 900.6979049000656,
+  "total_mesh_seconds": 26.243573899846524
+ },
+ "status": "finished",
+ "stop_reason": "budget",
+ "strict": {
+  "attempts": 61,
+  "backend_calls": 50,
+  "cached_refusals": 0,
+  "caps": {
+   "budget": 50,
+   "deadline_s": null,
+   "draws": 300,
+   "max_attempts": 300
+  },
+  "code": "hornlab_search.search.cma/strict/1",
+  "draws": 62,
+  "extensions": [],
+  "generation": 5,
+  "last_generation": {
+   "design_hashes": [
+    "139d0ab74563",
+    "5f19c5b9191e",
+    "f3955e88c660",
+    "246dc2b4336e",
+    "334729909500",
+    "3eca06caccb8",
+    "bae9e5567ca6",
+    "b0a7be933cfc",
+    "fbe423fa14e6",
+    "d2c2ccefd935"
+   ],
+   "generation": 4,
+   "originals": [
+    [
+     0.7445228410578048,
+     0.47271947407544757,
+     0.8422803895755052,
+     0.5063350273364489,
+     0.535486704755326,
+     0.838362975045563,
+     0.9797208416988646,
+     0.2318572872233049,
+     0.028303904575028807
+    ],
+    [
+     0.6369462707743481,
+     0.39057277210247243,
+     0.793593198745844,
+     0.5662940846876634,
+     0.5898373322079415,
+     0.8047014834902724,
+     0.7386062038607675,
+     0.26654454761926727,
+     0.2359133531673349
+    ],
+    [
+     0.6362940946810609,
+     0.08848027126548813,
+     0.9525990613780141,
+     0.46529196716121024,
+     0.3666894456249057,
+     0.8905435714143579,
+     0.7264546182051923,
+     0.11688936311024654,
+     0.15434686215386867
+    ],
+    [
+     0.5446405821380402,
+     0.36980317373621713,
+     0.7382029689959322,
+     0.44974962402930596,
+     0.48111004024320714,
+     0.7974955645404878,
+     0.6217620383947581,
+     0.194131205669507,
+     0.0686870918310682
+    ],
+    [
+     0.7150708129080648,
+     0.2133759999411673,
+     0.7847374043261027,
+     0.4987637648997229,
+     0.43554087748513753,
+     0.6968186365129134,
+     0.7569061058013166,
+     0.32528055405570017,
+     0.003429785827594608
+    ],
+    [
+     0.6783008462044512,
+     0.4397651981639271,
+     0.8772930309632531,
+     0.4519530967125883,
+     0.29282211529688684,
+     0.8857441799895228,
+     0.8511861367722926,
+     0.07288654199846889,
+     0.050117944228413314
+    ],
+    [
+     0.6877782244414689,
+     0.2710967948324634,
+     0.8329587256134638,
+     0.5225238667888707,
+     0.4302949225394973,
+     0.7025204446770242,
+     0.764735133800765,
+     0.13530929146552537,
+     0.32870326784801157
+    ],
+    [
+     0.8106323822852994,
+     0.3340609516615974,
+     0.6915296995706556,
+     0.5727996017625684,
+     0.3172916353223827,
+     0.7275734997446792,
+     0.8638654509332275,
+     0.1930084459732785,
+     0.1584278636811069
+    ],
+    [
+     0.7038966441839135,
+     0.2718585774159431,
+     0.7934481761717809,
+     0.5664373467560335,
+     0.5140141076218538,
+     0.7768407556036315,
+     0.8370336264986431,
+     0.06952157983070334,
+     0.0892741049498106
+    ],
+    [
+     0.7537727729486504,
+     0.24390673352786696,
+     0.9860333760864469,
+     0.47983994086740517,
+     0.3080678671963577,
+     0.815870526698959,
+     0.7014923990590659,
+     0.2454257813689779,
+     0.15076098119117182
+    ]
+   ],
+   "replacements": [
+    [
+     [
+      0.7827400824934221,
+      0.4786163465461475,
+      0.8437398859300752,
+      0.47287571734322265,
+      0.4293252429275965,
+      0.9891204057668762,
+      0.7432887738424598,
+      0.15050215352025115,
+      0.0195129934517664
+     ],
+     [
+      0.7445228410578048,
+      0.47271947407544757,
+      0.8422803895755052,
+      0.5063350273364489,
+      0.535486704755326,
+      0.838362975045563,
+      0.9797208416988646,
+      0.2318572872233049,
+      0.028303904575028807
+     ]
+    ],
+    [
+     [
+      0.6369462707743481,
+      0.39057277210247243,
+      0.793593198745844,
+      0.5662940846876634,
+      0.5898373322079415,
+      0.8047014834902724,
+      0.7386062038607675,
+      0.26654454761926727,
+      0.2359133531673349
+     ]
+    ],
+    [
+     [
+      0.6362940946810609,
+      0.08848027126548813,
+      0.9525990613780141,
+      0.46529196716121024,
+      0.3666894456249057,
+      0.8905435714143579,
+      0.7264546182051923,
+      0.11688936311024654,
+      0.15434686215386867
+     ]
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "protocol": "strict-cma-v1",
+  "refusals": 11,
+  "replacements": 11,
+  "retries": 0,
+  "scored": 50,
+  "seed": {
+   "cached": true,
+   "category": "complete_score",
+   "design_hash": "4be8fdb4b00d",
+   "eligible": true,
+   "kind": "",
+   "objective": 5.29515011623764
+  },
+  "slot": 0,
+  "stop_reason": "budget",
+  "told": 50,
+  "unknown_attempts": 0,
+  "valid": 50
+ },
+ "toolchain": {
+  "beat_status": "`{'available': True, 'reason': 'NVIDIA GPU detected and Julia CUDA.functional() confirmed a usable device', 'state': 'ready', 'version': '0.2.0', 'backend': 'cuda'}`",
+  "cpu": "Intel(R) Core(TM) i7-14650HX, 16 cores / 24 threads",
+  "driver": "610.62; CUDA UMD version 13.3",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop, 8 GB (8188 MiB)",
+  "os": "Microsoft Windows 11 Pro 10.0.26200, build 26200",
+  "present": true,
+  "python": "`C:\\Users\\hunte\\Hrns\\hornlab-search\\.venv\\Scripts\\python.exe` 3.12.10",
+  "ram": "31.7 GB",
+  "sha256": "7e829ed0af8ece14"
+ },
+ "trace_fraction": 0.05
+}

@@ -504,7 +504,13 @@ CASE_JSON_DIR = Path(__file__).resolve().parents[1] / (
     "docs/evidence/campaign_rev6_2026-12-12/speaker/cases")
 
 
-@requires_local_path("system_runs", "docs/evidence/campaign_rev6_2026-12-12/speaker/cases")
+def _frozen_case_dirs() -> list[str]:
+    """Every stored case the frozen v1 records name; the fixture bundle carries only one of them."""
+    records = (json.loads(p.read_text(encoding="utf-8")) for p in sorted(CASE_JSON_DIR.glob("*.json")))
+    return [r["case"] for r in records if r.get("frozen_38")]
+
+
+@requires_local_path(*_frozen_case_dirs())
 def test_stored_case_json_reproduces_in_v1_historical_mode():
     """The 38 frozen v1 per-case JSONs reproduce exactly through the historical v1 path.
 

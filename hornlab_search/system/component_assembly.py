@@ -5026,8 +5026,13 @@ def preview_for_draft(root: Any = ".", draft: Any = None, *, point: Any = None,
         candidate = Path(raw_mesh)
         if not candidate.is_absolute():
             candidate = root_p / candidate
-        if candidate.is_file():
-            horn_mesh = candidate
+        if not candidate.is_file():
+            # Never substitute the run's stored mesh: it is a fundamental-domain search mesh, and
+            # read as a whole horn it moves the placement silently (156 mm on 40a696512195).
+            return refuse("REFUSED_SOURCE_DATA",
+                          f"the horn mesh this case was placed with is missing: {candidate}",
+                          "restore that mesh, or prepare geometry (CPU) again")
+        horn_mesh = candidate
     if horn_mesh is None and resolved.stored_mesh is not None:
         candidate = Path(resolved.stored_mesh)
         if candidate.is_file():

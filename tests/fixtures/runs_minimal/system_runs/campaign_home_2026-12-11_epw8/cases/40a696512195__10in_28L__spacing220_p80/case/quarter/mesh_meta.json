@@ -1,0 +1,274 @@
+{
+ "grid": {
+  "closed": false,
+  "meta": {
+   "L_mm": 211.19665850088015,
+   "a_fold": 2.0,
+   "a_h_deg": 38.0336424791,
+   "a_union": 0.0,
+   "a_v_deg": 27.6439542703,
+   "construction_label": "LABELED HYPOTHESIS-SHAPE EXPERIMENT (owner-directed hybrid 2026-10-28): per-azimuth OS/OSSE wall from Magnus's profile_points formula (the constant-directivity throat), the even-lobe flute ripple, and the [inferred] tangent-continuous curled lip. Not a published construction; no published name is used.",
+   "family": "grid",
+   "half_model": false,
+   "k": 1.0,
+   "lip_model": "[inferred] tangent-continuous circular lip arc (C1 at the joint) curling back; wrap(phi) = wrap_deg (1 + wrap_cos_amp cos(N phi))",
+   "min_cross_row_distance_limit_mm": 8.0,
+   "min_cross_row_distance_mm": 1.0550797291618668,
+   "min_cross_row_distance_scope": "REPORT ONLY: different-row stations at or beyond station 24 (~25% arc); rows share the throat by construction, so the fan near the throat is excluded",
+   "min_self_approach_limit_mm": 8.0,
+   "min_self_approach_mm": 12.72808747047275,
+   "min_self_approach_scope": "inner sheet only, per row; grid_outer_points also guards the inner+outer shell",
+   "mouth_h_mm": 321.81279287265755,
+   "mouth_radius_h_mm": 244.8658830463548,
+   "mouth_radius_v_mm": 151.7453571443807,
+   "mouth_w_mm": 509.0080016338087,
+   "n": 2.9175221833,
+   "n_phi": 49,
+   "n_phi_quarter": 49,
+   "n_s": 96,
+   "phi_origin_deg": 0.0,
+   "phi_span_deg": 90.0,
+   "q": 0.996,
+   "quadrants": "1",
+   "quarter": true,
+   "r_lip_mm": 20.3901381825,
+   "ripple_amp_mm": 0.0,
+   "ripple_lobes": 0,
+   "ripple_start": 0.0,
+   "row_span": "quarter",
+   "rows_type": "osse_rollback",
+   "s": 0.3548030707,
+   "sf_ab": 0.7095067976,
+   "sf_amt": 0.1504137657,
+   "sf_m": 4.0,
+   "sf_n1": 1.8,
+   "sf_n2": 7.0,
+   "sf_start": 0.25,
+   "source_auto_angle_deg": 2.0,
+   "span": "quarter",
+   "split_plane_law": "k(phi) = k cos^2 + k_v sin^2, s(phi) = s cos^2 + s_v sin^2 on the a(phi) weights; H row keeps k and s (P1, FAV_SPLIT_PLANE_PROPOSALS_2026-11-20)",
+   "symmetry_plane": "yz+xz",
+   "throat_radius_mm": 12.7,
+   "union_blend_deg": 0.0,
+   "wall_thickness_mm": 3.0,
+   "wrap_cos_amp": 0.0,
+   "wrap_deg": 157.1211036944,
+   "x_max_mm": 211.19665850088015,
+   "x_min_mm": 0.0,
+   "x_span_mm": 211.19665850088015
+  },
+  "n_phi": 49,
+  "n_s": 96,
+  "row_span": "quarter",
+  "wall_thickness_mm": 3.0
+ },
+ "key": null,
+ "mesh_route": "grid",
+ "mesher": {
+  "meshAllowLarge": false,
+  "meshDomainMultiplier": 4.0,
+  "meshEffectiveTriangleLimit": 54118,
+  "meshTopologyMode": "acoustic",
+  "meshTriangleCount": 2439,
+  "meshTriangleDominantRegion": "waveguide wall",
+  "meshTriangleDominantTargetMm": 9.678781765364592,
+  "meshTriangleEstimate": 2655,
+  "meshTriangleEstimateFullDomain": 10620,
+  "meshTriangleLimit": 216471,
+  "meshTriangleLimitExceeded": false,
+  "mouthRimClearance": {
+   "capActive": true,
+   "cappedSizeAtRimMm": 10.322250932738594,
+   "clearanceFraction": 0.35,
+   "requestedMouthResolutionMm": 14.291666666666666,
+   "sizeOvershoot": 1.25,
+   "wallThicknessMm": 3.0
+  },
+  "outerWallClearance": {
+   "capActive": true,
+   "cappedSizeAtMinRadiusMm": 7.830153348500285,
+   "clearanceFraction": 0.35,
+   "minOuterCurvatureRadiusMm": 11.92963196819759,
+   "requestedRearResolutionMm": 21.4375,
+   "sizeOvershoot": 1.25,
+   "wallThicknessMm": 3.0
+  },
+  "quality": {
+   "chord_deviation": {
+    "above_threshold_count": 0,
+    "above_threshold_fraction": 0.0,
+    "deviation_threshold_mm": 3.0,
+    "edge_count": 3583,
+    "max_deviation_mm": 2.7370253963617386,
+    "max_turn_deg": 114.62883590858152,
+    "median_deviation_mm": 0.13280272005269736,
+    "p99_deviation_mm": 2.1672765762870596,
+    "worst": [
+     {
+      "deviation_mm": 2.7370253963617386,
+      "radius": 0.18156960583799148,
+      "turn_deg": 109.3638122245262,
+      "z": 0.1735745893692138
+     },
+     {
+      "deviation_mm": 2.57322914043667,
+      "radius": 0.2447196636540239,
+      "turn_deg": 98.6690271991059,
+      "z": 0.1733320429456366
+     },
+     {
+      "deviation_mm": 2.4602470608870064,
+      "radius": 0.2258549950793227,
+      "turn_deg": 113.30135158302849,
+      "z": 0.17324884286053036
+     },
+     {
+      "deviation_mm": 2.458054690673545,
+      "radius": 0.20576028593760903,
+      "turn_deg": 114.26006468339861,
+      "z": 0.17338719263537594
+     },
+     {
+      "deviation_mm": 2.453758400343826,
+      "radius": 0.21923940282190485,
+      "turn_deg": 114.62883590858152,
+      "z": 0.1732911882792132
+     },
+     {
+      "deviation_mm": 2.4300223837540034,
+      "radius": 0.1870776329748323,
+      "turn_deg": 109.40411634335446,
+      "z": 0.173531744161971
+     },
+     {
+      "deviation_mm": 2.4021815566375557,
+      "radius": 0.24463268094190974,
+      "turn_deg": 97.88948202195716,
+      "z": 0.17329018537094687
+     },
+     {
+      "deviation_mm": 2.380263137321077,
+      "radius": 0.19297787145467957,
+      "turn_deg": 111.13224012110736,
+      "z": 0.17348552387511912
+     }
+    ]
+   },
+   "element_shape": {
+    "excluded_count": 0,
+    "mean_radius_ratio": 0.9616914892191004,
+    "median_angle_deg": 56.599505276378174,
+    "min_angle_deg": 4.179022075201322,
+    "min_radius_ratio": 0.1396752387574491,
+    "p1_angle_deg": 16.61253657745756,
+    "p1_radius_ratio": 0.4877051403754798,
+    "p5_angle_deg": 41.581079306879744,
+    "sliver_angle_deg": 10.0,
+    "sliver_count": 8,
+    "sliver_fraction": 0.003280032800328003,
+    "triangle_count": 2439,
+    "worst": [
+     {
+      "min_angle_deg": 4.179022075201322,
+      "radius": 0.15130969884793574,
+      "radius_ratio": 0.1396752387574491,
+      "z": 0.1743730003246086
+     },
+     {
+      "min_angle_deg": 4.189255231256073,
+      "radius": 0.24436246391659916,
+      "radius_ratio": 0.14016962993491347,
+      "z": 0.17393788485551034
+     },
+     {
+      "min_angle_deg": 4.195749944583416,
+      "radius": 0.24346040164616875,
+      "radius_ratio": 0.1399392146602703,
+      "z": 0.17513612507134954
+     },
+     {
+      "min_angle_deg": 4.2063349134698145,
+      "radius": 0.15038872304146986,
+      "radius_ratio": 0.1404743822684308,
+      "z": 0.175556251549148
+     },
+     {
+      "min_angle_deg": 4.223106066392522,
+      "radius": 0.1516169443485938,
+      "radius_ratio": 0.1418617842553786,
+      "z": 0.17397859824909093
+     },
+     {
+      "min_angle_deg": 4.226569527574405,
+      "radius": 0.2446632357136812,
+      "radius_ratio": 0.14202166316436154,
+      "z": 0.17353848657747353
+     },
+     {
+      "min_angle_deg": 4.250286864021171,
+      "radius": 0.2431596296958296,
+      "radius_ratio": 0.1426398584653041,
+      "z": 0.1755355233493863
+     },
+     {
+      "min_angle_deg": 4.253915854096589,
+      "radius": 0.1500814776248846,
+      "radius_ratio": 0.14283264980293262,
+      "z": 0.17595065362466575
+     }
+    ]
+   },
+   "measured": true,
+   "vertex_units": "m"
+  }
+ },
+ "rear_res_factor": 1.5,
+ "result": {
+  "bbox_m": [
+   0.0,
+   0.0,
+   -0.003,
+   0.2545639755210925,
+   0.16091851991984832,
+   0.2111799318866053
+  ],
+  "n_dof": null,
+  "n_triangles": 2439,
+  "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\campaign_home_2026-12-11_epw8\\cases\\40a696512195__10in_28L__spacing220_p80\\case\\quarter\\mesh.msh",
+  "quadrants": "1",
+  "res_mm": {
+   "mouth": 14.291666666666666,
+   "rear": 21.4375,
+   "throat": 7.145833333333333
+  },
+  "seconds": 1.0156313000006776,
+  "symmetry_plane": "yz+xz",
+  "terminal_rim_wh_mm": [
+   489.7317660927096,
+   303.4907142887614
+  ]
+ },
+ "summary": {
+  "area_m2": 0.11823328872566244,
+  "bbox_m": [
+   0.0,
+   0.0,
+   -0.003,
+   0.2545639755210925,
+   0.16091851991984832,
+   0.2111799318866053
+  ],
+  "format": "2.2 0 8",
+  "n_nodes": 1296,
+  "n_nodes_used": 1296,
+  "n_triangles": 2439,
+  "tag_names": {
+   "1": "SD1G0",
+   "2": "SD1D1001"
+  },
+  "tags": {
+   "1": 2423,
+   "2": 16
+  }
+ }
+}

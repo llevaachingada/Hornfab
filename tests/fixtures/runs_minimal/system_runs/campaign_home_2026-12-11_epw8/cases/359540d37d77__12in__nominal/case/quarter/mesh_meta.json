@@ -1,0 +1,232 @@
+{
+ "grid": {
+  "closed": false,
+  "meta": {
+   "construction_label": "sculpted-rosse-dir-v2p",
+   "mouth_h_mm": 344.2817073467951,
+   "mouth_w_mm": 370.56297162069524,
+   "parent_id": "FAV-010",
+   "quarter": true,
+   "row_span": "quarter",
+   "sampled_clearance_mm": 12.29572655838187,
+   "schema": "sculpted-rosse-dir-v2p",
+   "size_policy": "report_only",
+   "source_auto_angle_deg": 2.0,
+   "throat_radius_mm": 18.0,
+   "x_span_mm": 232.33484191844212
+  },
+  "n_phi": 49,
+  "n_s": 96,
+  "row_span": "quarter",
+  "wall_thickness_mm": 3.0
+ },
+ "key": null,
+ "mesh_route": "grid",
+ "mesher": {
+  "meshAllowLarge": false,
+  "meshDomainMultiplier": 4.0,
+  "meshEffectiveTriangleLimit": 54118,
+  "meshTopologyMode": "acoustic",
+  "meshTriangleCount": 1933,
+  "meshTriangleDominantRegion": "waveguide wall",
+  "meshTriangleDominantTargetMm": 7.9602733414103355,
+  "meshTriangleEstimate": 2237,
+  "meshTriangleEstimateFullDomain": 8948,
+  "meshTriangleLimit": 216471,
+  "meshTriangleLimitExceeded": false,
+  "mouthRimClearance": {
+   "capActive": true,
+   "cappedSizeAtRimMm": 9.790586266606283,
+   "clearanceFraction": 0.35,
+   "requestedMouthResolutionMm": 10.71875,
+   "sizeOvershoot": 1.25,
+   "wallThicknessMm": 3.0
+  },
+  "outerWallClearance": {
+   "capActive": true,
+   "cappedSizeAtMinRadiusMm": 8.876581137526776,
+   "clearanceFraction": 0.35,
+   "minOuterCurvatureRadiusMm": 15.18156486069497,
+   "requestedRearResolutionMm": 16.078125,
+   "sizeOvershoot": 1.25,
+   "wallThicknessMm": 3.0
+  },
+  "quality": {
+   "chord_deviation": {
+    "above_threshold_count": 1,
+    "above_threshold_fraction": 0.00035335689045936394,
+    "deviation_threshold_mm": 3.0,
+    "edge_count": 2830,
+    "max_deviation_mm": 3.0321159423650608,
+    "max_turn_deg": 104.87529368652233,
+    "median_deviation_mm": 0.09677896909565531,
+    "p99_deviation_mm": 2.1380244507908612,
+    "worst": [
+     {
+      "deviation_mm": 3.0321159423650608,
+      "radius": 0.2012159596531326,
+      "turn_deg": 80.84964516149701,
+      "z": 0.20096807979627185
+     },
+     {
+      "deviation_mm": 2.902354472910394,
+      "radius": 0.20094681048433552,
+      "turn_deg": 79.77832983965156,
+      "z": 0.1891543225503284
+     },
+     {
+      "deviation_mm": 2.8366705654553357,
+      "radius": 0.1972976144579978,
+      "turn_deg": 79.02993025411814,
+      "z": 0.17592520136371853
+     },
+     {
+      "deviation_mm": 2.800302147210475,
+      "radius": 0.18828401704050954,
+      "turn_deg": 77.481308170788,
+      "z": 0.15600011841865816
+     },
+     {
+      "deviation_mm": 2.620959264149012,
+      "radius": 0.1857866413845077,
+      "turn_deg": 104.67796285536986,
+      "z": 0.14851763538236437
+     },
+     {
+      "deviation_mm": 2.579871781943422,
+      "radius": 0.19896589761155747,
+      "turn_deg": 80.44763728241995,
+      "z": 0.20690155392347936
+     },
+     {
+      "deviation_mm": 2.5038391636508814,
+      "radius": 0.1654509797548457,
+      "turn_deg": 43.266139089079935,
+      "z": 0.228065174646833
+     },
+     {
+      "deviation_mm": 2.445674749190151,
+      "radius": 0.17230248370583898,
+      "turn_deg": 79.95381027249604,
+      "z": 0.2091732029605458
+     }
+    ]
+   },
+   "element_shape": {
+    "excluded_count": 0,
+    "mean_radius_ratio": 0.956033794761735,
+    "median_angle_deg": 55.741944479542276,
+    "min_angle_deg": 4.386203751616312,
+    "min_radius_ratio": 0.14611828913598768,
+    "p1_angle_deg": 17.893880165183184,
+    "p1_radius_ratio": 0.5209797744335022,
+    "p5_angle_deg": 37.48595091900286,
+    "sliver_angle_deg": 10.0,
+    "sliver_count": 8,
+    "sliver_fraction": 0.004138644593895499,
+    "triangle_count": 1933,
+    "worst": [
+     {
+      "min_angle_deg": 4.386203751616312,
+      "radius": 0.1714523810550695,
+      "radius_ratio": 0.14611828913598768,
+      "z": 0.20840962557432632
+     },
+     {
+      "min_angle_deg": 4.438846715543866,
+      "radius": 0.17001681112022693,
+      "radius_ratio": 0.1479125689149853,
+      "z": 0.2079731108767513
+     },
+     {
+      "min_angle_deg": 4.441536701337168,
+      "radius": 0.1719305248118856,
+      "radius_ratio": 0.148853191100132,
+      "z": 0.20855476009386334
+     },
+     {
+      "min_angle_deg": 4.49477396876802,
+      "radius": 0.16953821915476053,
+      "radius_ratio": 0.1506075445738765,
+      "z": 0.20782784024645765
+     },
+     {
+      "min_angle_deg": 4.50993154732554,
+      "radius": 0.18378477297070805,
+      "radius_ratio": 0.14859326875982642,
+      "z": 0.14684400292391722
+     },
+     {
+      "min_angle_deg": 4.5772458950203605,
+      "radius": 0.18508875042629636,
+      "radius_ratio": 0.15307298198603095,
+      "z": 0.14759283974751683
+     },
+     {
+      "min_angle_deg": 4.608925614187807,
+      "radius": 0.18335067807470654,
+      "radius_ratio": 0.15352809484792454,
+      "z": 0.14659599366405454
+     },
+     {
+      "min_angle_deg": 4.650354340339105,
+      "radius": 0.18291706141941771,
+      "radius_ratio": 0.15566148025455076,
+      "z": 0.14634825747065028
+     }
+    ]
+   },
+   "measured": true,
+   "vertex_units": "m"
+  }
+ },
+ "rear_res_factor": 1.5,
+ "result": {
+  "bbox_m": [
+   0.0,
+   0.0,
+   -0.003000000000000001,
+   0.1852814858103476,
+   0.1721408536733976,
+   0.23218334330727522
+  ],
+  "n_dof": null,
+  "n_triangles": 1933,
+  "path": "C:\\Users\\hunte\\Hrns\\hornlab-search\\system_runs\\campaign_home_2026-12-11_epw8\\cases\\359540d37d77__12in__nominal\\case\\quarter\\mesh.msh",
+  "quadrants": "1",
+  "res_mm": {
+   "mouth": 10.71875,
+   "rear": 16.078125,
+   "throat": 5.359375
+  },
+  "seconds": 0.6923068000032799,
+  "symmetry_plane": "yz+xz",
+  "terminal_rim_wh_mm": [
+   370.56297162069524,
+   344.2817073467951
+  ]
+ },
+ "summary": {
+  "area_m2": 0.08500453216645275,
+  "bbox_m": [
+   0.0,
+   0.0,
+   -0.003000000000000001,
+   0.1852814858103476,
+   0.1721408536733976,
+   0.23218334330727522
+  ],
+  "format": "2.2 0 8",
+  "n_nodes": 1037,
+  "n_nodes_used": 1037,
+  "n_triangles": 1933,
+  "tag_names": {
+   "1": "SD1G0",
+   "2": "SD1D1001"
+  },
+  "tags": {
+   "1": 1907,
+   "2": 26
+  }
+ }
+}

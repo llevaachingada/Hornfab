@@ -7,8 +7,10 @@ which agent or model is driving. Activate once per clone::
 
 pre-commit (blocks the commit):
   * the .agents/skills mirror must match .claude/skills (tools/agent/sync_skills.py)
-  * no staged file larger than 10 MB (data belongs in runs/, which is gitignored)
   * no staged path under runs/, .venv/, cache/, dataset/ or a root-level scratch_* path
+  * no staged .py file starting with a UTF-8 BOM (tools reading source as utf-8 skip it)
+  (the former 10 MB/size limit was removed by owner decision 2026-12-24: evidence data
+  is committed; the generated/data path ban still applies)
   * no staged .py file starting with a UTF-8 BOM (tools reading source as utf-8 skip it)
 pre-push (blocks the push) for main and hornfab-all-*:
   * the pushed range must touch docs/CONTINUITY.md AND docs/ISSUES.md (the repo push rule)
@@ -25,7 +27,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sync_skills  # noqa: E402
 
-MAX_FILE_BYTES = 10 * 1024 * 1024
 BLOCKED_PREFIXES = ("runs/", ".venv/", "cache/", "dataset/", "cache_cpu/", "dataset_cpu/")
 BLOCKED_ROOT = re.compile(r"^scratch_[^/]*")
 PROTECTED_REFS = re.compile(r"^refs/heads/(main|hornfab-all-[\w.-]+)$")
@@ -41,14 +42,12 @@ def git(*args: str) -> str:
     return r.stdout
 
 
-def staged_problems(staged: list[tuple[str, int]]) -> list[str]:
-    """Pure: problems for a list of (path, size_bytes) staged additions/modifications."""
+def staged_problems(names: list[str]) -> list[str]:
+    """Pure: problems for the staged additions/modifications (paths)."""
     errs = []
-    for path, size in staged:
+    for path in names:
         if path.startswith(BLOCKED_PREFIXES) or BLOCKED_ROOT.match(path):
             errs.append(f"{path}: generated/data path must not be committed (keep it in runs/)")
-        elif size > MAX_FILE_BYTES:
-            errs.append(f"{path}: {size / 1e6:.1f} MB > 10 MB; commit a summary, keep the data in runs/")
     return errs
 
 
@@ -66,15 +65,8 @@ def push_rule_problems(ref: str, changed: list[str]) -> list[str]:
 def pre_commit() -> list[str]:
     root = Path(git("rev-parse", "--show-toplevel").strip())
     names = [n for n in git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z").split("\0") if n]
-    staged = []
-    for n in names:
-        try:
-            size = int(git("cat-file", "-s", f":{n}").strip())
-        except (RuntimeError, ValueError):
-            size = 0
-        staged.append((n, size))
-    errs = staged_problems(staged)
-    errs += bom_problems(n for n, _ in staged)
+    errs = staged_problems(names)
+    errs += bom_problems(names)
     errs += [f"skills: {e}" for e in sync_skills.check(root)]
     return errs
 

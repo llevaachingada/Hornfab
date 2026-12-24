@@ -61,10 +61,21 @@ Full per-frequency rows: `scratch/beak_hybrid_queue/report_candidates.py runs/20
 - **Low band:** the v4 `wrap220` design is the best verified candidate in this cohort, **-5.1 %**
   against the Roll V2 seed at the same verify fidelity. It keeps the 900-8k angle corridor
   (H 80.1 +/- 3.4, V 56.2 +/- 2.7, DI 11.96 +/- 0.35, LFP20 553 Hz, min Re(z) 0.961).
-- **HF:** it **does not hold angle above ~11 kHz**; H falls from 74.7 deg at 8 kHz to 36.8 deg at
-  16 kHz. This joins the A10 finding (uniform H collapse on the 21-design audit cohort): the v4
-  winner does not change the HF behaviour, and the "HF fail" reading should not be treated as a
-  shape verdict until the A10 metric/criterion question is reviewed independently.
+- **HF:** the H width narrows monotonically from 7-8 kHz; H is 74.7 deg at 8 kHz and 36.8 deg at
+  16 kHz. This is not a new mechanism: the independent 2026-12-24 audit
+  (`science/HF_METRIC_AUDIT_2026-12-24.md`) re-measured the stored response at **H rms 26.65 deg
+  over 8-16 kHz** (cohort 26.27-27.48) and H collapse True, **V rms 11.20, V collapse False**,
+  matching the A10 cohort. The correct statement is "the 36 mm-throat Home family cannot hold
+  80 deg above ~8 kHz under an ideal piston; the >=11.6 kHz portion carries a +/-5 deg excitation
+  bracket", not "collapse above 11.6 kHz".
+- **HF-row provenance:** the table above is the v1 `bw` series from `search.ndjson`; the frozen
+  `hf_report_v1` cannot score this run because its 31-point grid stops at 16 kHz, below the
+  report's 17.96 kHz top (`unsupported`). The numbers are a truncated-band diagnostic, not a
+  sanctioned report row. The 16x32 balloon (512 directions) also under-resolves DI above 12.5 kHz.
+- **Criterion distinction (audit):** the 8 kHz angle is the same physical angle as the low-band
+  corridor, but the bars differ - corridor 75/85 with a soft 3 deg band-average penalty vs HF hard
+  collapse below 65 and rms > 6 deg against the legacy W1 mean. "Corridor pass" and "HF failure"
+  are different bars, not a contradiction.
 - **No promotion:** the screen row, the verify row and the HF row are different fidelities/bands.
   Do not rank them across identities. The verify row is the strongest low-band evidence; the HF row
   is diagnostic only.
@@ -73,8 +84,11 @@ Full per-frequency rows: `scratch/beak_hybrid_queue/report_candidates.py runs/20
 
 ## Next
 
-1. Independent HF metric review (`horn-verifier`/`horn-acoustics`): is the uniform H collapse a
-   design property or a metric/source property above ~11.6 kHz?
+1. The independent HF metric audit is done (`science/HF_METRIC_AUDIT_2026-12-24.md`): the H/V
+   numbers are sound measurements of the computed field, not a metric artifact, and not a shape
+   verdict. The balloon-cut falsifier passed (A10: max |Delta| 0.27 deg across 21 designs x 5
+   frequencies; the v4's 16x32 balloon cannot form an exact H cut, a DI caveat). Only
+   distance/far-field convergence remains (needs a solve).
 2. If the owner wants a build candidate, use the v4 `wrap220` verified low-band result and state the
    HF limitation plainly; do not present the 8-16 kHz J as a score.
 3. Campaign: B's `g_k` widening for `spk12h` and the `spk12l` decision are still the gate for the

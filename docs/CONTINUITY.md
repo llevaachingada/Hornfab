@@ -1,5 +1,56 @@
 # CONTINUITY
 
+## 2026-12-24 07:35 ET - `main` merged into the GUI branch; PR #91 now aims at `main`
+
+- PR #90 merged to `main` at 06:29 ET and the laptop pushed six more commits, so `main` (`7ad96aed`) is the newest combined
+  branch and carries the full local state. Merged into `claude/sweet-franklin-zp7v30`; the only conflicts were these two logs
+  (both sides kept, newest first). `gui/server.py` merged cleanly. PR #91 retargeted from the merged task branch to `main`.
+- No GUI behaviour changes in this commit. The stored speaker cases and runs that `main` added under
+  `tests/fixtures/runs_minimal/` are now what the speaker pages get checked against.
+
+## 2026-12-24 07:15 ET - HF refresh upload starts (first since 2026-11-14); systems group added
+
+- `tools/hf_sync.py` gains the ``systems`` group (system_runs/ stores: cases, cabinets, placement
+  fixtures) so the two-way system campaign data travels to Hugging Face too; docstring group list
+  updated; `tests/test_tools_hf_sync.py` 9/9 pass. No default/group-behaviour change.
+- Refresh upload to the public dataset repo `chingadalleva/hornlab-search-data` (legacy root
+  layout, same names as the 2026-11-13/14 stages, so shards replace and no stale file remains):
+  groups text, solve, dataset, systems (~37 GB estimated), meshes excluded as in both prior
+  uploads. Stage `C:\Users\hunte\Hrns\.hf_stage_hunter_20261224`; pack regenerates
+  `dataset/MANIFEST.json` first (L5 census, lab hunter-4060). No GPU night running (both locks
+  absent at pack time); classic LFS path (`HF_HUB_DISABLE_XET=1`, per 2026-11-02 measurement).
+
+## 2026-12-24 07:05 ET (HF metric audit) - H/V sound, not an artifact; premise corrected; v4 consistent with cohort
+
+- **Independent `horn-verifier` audit returned** (read-only; packet:
+  `docs/evidence/campaign_rev6_2026-12-12/science/HF_METRIC_AUDIT_2026-12-24.md`). H/V widths are
+  sound measurements of the computed field, **not** a balloon/source artifact: H/V come from the
+  cuts (balloon feeds DI only); a 25.4 vs 36 mm exit control moves H by 12 deg; the steepest H
+  narrowing is 8-10 kHz, below the 11.62 kHz cut-on. The source bracket only plausibly binds at the
+  top of the band (+/-5 deg H, +/-7-10 deg V).
+- **Premise corrected:** H narrows monotonically from 7-8 kHz; 11.62 kHz is the throat (0,1)
+  cut-on/source-validity boundary, not the collapse onset. The "H rms 26-29 at 8 kHz" is a band
+  statistic over 8-17.96 kHz; the 8 kHz bin is 69.8-72.6 deg across the 21 designs. The 8 kHz angle
+  is the same physical angle as the corridor, but the bars differ (corridor 75/85 soft vs HF hard
+  <65 + rms>6 vs W1 mean).
+- **v4 `wrap220` re-measured:** H rms **26.65** over 8-16 kHz, V rms **11.20**, H collapse True,
+  V collapse False; consistent with the 21-design cohort (21 H, 0 V, V min 35.69-36.50). Its HF row
+  is the v1 `bw` series, **not** a frozen `hf_report_v1` row: the 16 kHz grid top is below the
+  17.96 kHz report edge (`unsupported`), so it is a truncated-band diagnostic; the 16x32 balloon
+  under-resolves DI above 12.5 kHz.
+- **Correct statement:** "the 36 mm-throat Home family cannot hold 80 deg above ~8 kHz under an
+  ideal piston; >=11.6 kHz carries a +/-5 deg excitation bracket" - not "all HF designs collapse
+  above 11.6 kHz". The v4 evidence note was corrected and links the audit.
+- **Balloon-cut falsifier passed (follow-up):** 21 designs x 5 stored frequencies, balloon-derived
+  H width vs the 73-point cut, max |Delta| **0.27 deg** at 8 kHz, mean -0.19; 0.04-0.19 deg
+  elsewhere; interpolation curvature bound <=0.137 deg; mirror-vs-unsampled-meridian <=0.03 deg; all
+  105 cases formed with two crossings and shared-angle level agreement <=4.97e-3 dB. Cut sampling is
+  not implicated; the 2.5 deg cut under-reports the width by at most a quarter degree. The v4's
+  16x32 balloon has no theta=90 sample, so an exact H cut cannot be formed from it - a DI-resolution
+  caveat only.
+- **Remaining gap:** distance/far-field convergence (`distance_m = 10.0`; needs a solve; NOT
+  TESTED). The ideal-source bracket remains the measured +/-5 deg H at 12.7 kHz.
+
 ## 2026-12-24 07:05 ET - GUI refresh 2: menu, search box, page density, slow Typologies page
 
 - **Menu:** all 24 pages fit one 1440 x 900 screen (was 25 at 43 px, cut off on both test screens); groups are Results, New
@@ -13,6 +64,19 @@
 - **Orphan process:** the GUI's seed-shape check outlived the app and grew past 2 GB; it now ends when the app closes.
 - **Limits and checks:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver, brief or launch change.
 
+## 2026-12-24 06:55 ET (owner decision) - size gate removed; reference-speaker data published
+
+- **Owner decision (this conversation): the pre-commit 10 MB/size limit is removed.** Evidence
+  data is committed; the generated/data path ban (`runs/`, caches, `scratch_*`), the skills-mirror
+  check, the BOM check and the CONTINUITY/ISSUES push rule are unchanged. `git_gate.py`'s
+  `staged_problems` now takes staged paths only; its test renamed
+  (`test_staged_problems_block_data_paths_only`), expectations narrowed to the two banned paths —
+  this is the owner-directed policy change, not a test weakening.
+- Published the three previously gated reference-speaker artifacts: `family_table.csv`,
+  `land_pool.npz`, `pool.npz` (~50 MB) under `docs/evidence/reference_speaker_2026-12-14/data/`.
+- `tests/test_agent_tooling.py` 11/11 pass after the change; gate smoke `git_gate.py pre-commit`
+  exits 0 with the >10 MB files staged.
+
 ## 2026-12-24 06:45 ET - GUI refresh 1: Explorer shows directivity and finds different horns
 
 - **Branch:** `claude/sweet-franklin-zp7v30`, from `task/rev55-sci-2026-12-11` at `b5b54b7d`. Cloud session: no GPU, no solve,
@@ -25,6 +89,54 @@
   new `gui/static/beam.js`. Query hashes of existing searches are unchanged.
 - **Checks and limits:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). `gui/**` is inside the execution
   code list, so a preflight made before this commit must be repeated before launch (queue was empty on 2026-12-22).
+
+## 2026-12-24 06:40 ET (parent integrator) - pre-push checkpoint for the cloud agent
+
+- Landed the PR #90 CI-repair leftovers that the 06:15 Lane A check-in commit (fce612e0) skipped:
+  the 2026-12-22 20:20 ISSUES entry and the installed-library/plan skip guards (the two changed
+  files pass 18/18 against the stored reference cases).
+- Committed the untracked rolled-family HF16K diagnostic example (`fav008_roll_v4_wrap220_hf16k.yaml`)
+  and the reference-speaker shape-study artifacts (`family_table.csv`, `land_pool.npz`,
+  `pool.npz`, ~50 MB, outputs the scripts reference). `PR_BODY.md` stays untracked scratch.
+- Next: fast-forward push of `main` (+224 commits) to GitHub `origin/main` so the cloud agent
+  starts from the full local state; `task/rev55-sci-2026-12-11` pushed to keep PR #90's head in sync.
+
+## 2026-12-24 06:15 ET (Lane A check-in) - still idle; independent HF metric audit dispatched
+
+- **Coverage gap:** last check-in 2026-12-22 19:30; the 6 h slots were missed (~35 h). Lane A 0
+  GPU-h; GPU free (lock absent); no campaign night; disk 95.2 GB (cleanup +47 GB).
+- **Independent HF audit dispatched** to `horn-verifier` (read-only, no solves): is the uniform H
+  collapse above ~11.6 kHz (A10 cohort + v4 `wrap220` `20261218T205217Z-screen-b6be2a`) a design
+  property or a metric/source artifact, what would falsify the metric hypothesis, and is the v4 HF
+  result consistent with the cohort? Returns PASS/FAIL/BLOCKED/NOT TESTED with repro.
+- **Campaign queue still empty:** B's `g_k` widening and the `spk12l` decision absent for a tenth
+  cycle; no bound invented; 24 h section 7.1 unmet. No Home segment, A.9 unchanged (g4 STOP delta
+  0.11; e_v2_compact REFUSED).
+- **Next:** record the verifier packet; B/owner g_k/spk12l; keep HF report-only until the metric
+  review lands.
+
+## 2026-12-22 20:20 ET - CI repair for PR #90; canonical checkout moved to `main`
+
+- **Status:** owner moved work to `main`: local `main` fast-forwarded to the task branch tip; GitHub
+  `main` still waits for PR #90 and its gates. Parent integrator: this Claude session.
+- **Torch:** 2.16 removed `torch.jit.script`, which the pinned BoTorch stack needs. Capped at `<2.16`
+  in `pyproject.toml` and CI (last green CI used 2.15.0).
+- **Local-only files:** the hash-locked `tests/fixtures/runs_minimal` bundle now carries the stored
+  cases, cabinets and runs those tests open; three ignored placement meshes are committed. Library,
+  plan and frozen-v1 gates now name every stored case they need, so they skip in CI as before.
+- **Contract tests updated:** driver exit required (480a174f), GUI TTL caches (b24e52f1), size-policy
+  stub, PRV 10W650A mass convention, replay cohort grown from 127 to 669 (all replay exactly).
+- **Product fixes:** a draft preview refuses when the case's horn mesh is missing (it used the run's
+  quarter mesh and shifted the offset 156 mm); absolute POSIX study roots link from Status.
+- **Local full suite:** 9072 tests, 3 failures, 8 skipped. One was the cohort count, fixed and rerun;
+  two were time limits missed while a second suite was running (rerun recorded on the PR).
+
+## 2026-12-22 19:30 ET (Lane A delta) - no change since 18:15
+
+- Requested 1.25 h after the 18:15 check-in, not a 6 h boundary. Lane A 0 GPU-h; GPU free (lock
+  absent); no campaign night; B's `g_k`/`spk12l` artifacts still absent; disk 54.2 GB. A.9
+  unchanged. The v4 `wrap220` evidence note remains the last Lane A deliverable.
+- Next: independent HF metric review; B/owner g_k/spk12l; next 6 h check-in ~2026-12-23 00:15 ET.
 
 ## 2026-12-22 18:26 ET - QD GUI integration: existing-GUI/CMA-ME/DI map recorded; packet tracked
 

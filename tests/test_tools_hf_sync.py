@@ -76,6 +76,27 @@ def test_pack_without_the_dataset_group_still_ships_the_manifest(fake_dataset, t
     assert doc["lab"] == "collin"
 
 
+def test_pack_with_the_systems_group_carries_the_system_stores(tmp_path, monkeypatch):
+    system_runs = tmp_path / "system_runs" / "campaign_x" / "cases" / "a__12in" / "case"
+    system_runs.mkdir(parents=True)
+    for name in ("case.json", "fields.npz", "mesh.msh"):
+        (system_runs / name).write_bytes(b"x")
+    monkeypatch.setattr(hf_sync, "SYSTEMS_ROOT", tmp_path / "system_runs")
+
+    stage = tmp_path / "stage"
+    hf_sync.pack(stage, ["systems"], False, dataset_root=tmp_path / "dataset_absent",
+                 lab="hunter-4060")
+
+    with tarfile.open(stage / "systems-000.tar") as tf:
+        names = set(tf.getnames())
+    assert any(n.startswith("system_runs/campaign_x/cases/") for n in names)
+    assert all(n in names for n in ("system_runs/campaign_x/cases/a__12in/case/case.json",
+                                    "system_runs/campaign_x/cases/a__12in/case/fields.npz",
+                                    "system_runs/campaign_x/cases/a__12in/case/mesh.msh"))
+    # no dataset root at the given path: no manifest census, no manifest tar
+    assert not (tmp_path / "stage" / "manifest-000.tar").exists()
+
+
 # ------------------------------------------------------------------ push
 
 def _commands(monkeypatch):
