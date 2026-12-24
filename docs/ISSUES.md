@@ -42,10 +42,12 @@
 - OPEN: 26 stored designs refuse to remesh because their generator changed (digest guard, expected). Their cards say
   "no stored mesh" wherever the original mesh was not kept.
 
-## 2026-12-22 20:20 ET - PR #90 CI repair; quarter-mesh placement (OPEN)
+## 2026-12-22 20:20 ET - PR #90 CI repair; quarter-mesh placement (CLOSED 2026-12-24)
 
 - PR #90: CI root causes fixed in this commit; merge waits for green CI. GitHub open issues: none.
-- OPEN: `component_assembly.preview_for_draft` with a run + design (or bare hash) source reads the
+- FIXED 2026-12-24 (`speaker_solve.read_whole_horn`, 10 regression tests): review, preview, session and placement now give the solved
+  case's numbers for a run + design. The report as filed:
+- `component_assembly.preview_for_draft` with a run + design (or bare hash) source reads the
   stored fundamental-domain mesh as a whole horn. On 40a696512195 (quadrants 1, 220/80 mm) it
   reports offset y 53.668 mm instead of -101.914 mm and places the horn at y 308.668 mm instead of
   314.0 mm. The `quadrants` condition is inverted, and `installed_session.select_assembly` takes its

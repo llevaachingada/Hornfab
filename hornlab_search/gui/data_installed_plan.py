@@ -94,14 +94,6 @@ def _source_from_record(record: dict, runs_root):
     raise LibraryArgError("review record has an unknown source kind")
 
 
-def _quadrants_for(resolved, record: dict | None) -> str | None:
-    if isinstance(record, dict) and record.get("quadrants"):
-        return str(record["quadrants"])
-    mesh = getattr(getattr(resolved, "cfg", None), "mesh", None)
-    value = getattr(mesh, "quadrants", None)
-    return str(value) if value else None
-
-
 def _recorded_horn_mesh(root: Path, record: dict | None) -> Path | None:
     """A stored case's own recorded horn mesh path (handoff §6: reuse it, never substitute)."""
     if not isinstance(record, dict):
@@ -139,12 +131,8 @@ def _offset_for(draft: dict, resolved, box: str, record: dict | None,
             raise LibraryArgError(
                 "spacing placement needs the horn mesh to locate the throat axis; "
                 "prepare geometry (CPU) first, then review again")
-        # A recorded full horn mesh needs no quadrant expansion; a run-design fundamental
-        # domain mesh takes the quadrants its own cfg declares.
-        quadrants = None if mesh_override is not None else _quadrants_for(resolved, None)
         return tuple(SF.spacing_pose_offset_from_mesh(
-            mesh_path, box, spacing_mm=spacing, projection_mm=projection,
-            quadrants=quadrants))
+            mesh_path, box, spacing_mm=spacing, projection_mm=projection))
     raise LibraryArgError(f"unknown placement kind {kind!r} (spacing | flush | offset)")
 
 
@@ -224,6 +212,11 @@ def _adopt_stored_identity(draft: dict, record: dict | None, selection,
     return physical_identity, "recomputed"
 
 
+#: Two placements closer than this are one placement. The offset is read off a mesh of the horn, and a run's own mesh puts the
+#: rim about 0.005 mm from where the installed build's puts it; a tighter limit asks for a second solve of a solved speaker.
+SAME_PLACEMENT_MM = 0.02
+
+
 def _reuse_candidates(root: Path, runs_root, selection, grid_id: str | None, physical_identity: str | None):
     rows, _ = scan_case_rows(root, runs_root)
     offset = tuple(float(v) for v in selection.pose_offset_mm)
@@ -233,7 +226,7 @@ def _reuse_candidates(root: Path, runs_root, selection, grid_id: str | None, phy
             continue
         row_offset = row.get("pose_offset_mm")
         offset_match = isinstance(row_offset, list) and len(row_offset) == 3 \
-            and all(abs(float(a) - b) < 1e-3 for a, b in zip(row_offset, offset))
+            and all(abs(float(a) - b) < SAME_PLACEMENT_MM for a, b in zip(row_offset, offset))
         identity_match = bool(physical_identity and row["physical_identity"] == physical_identity)
         if not (offset_match or identity_match):
             continue

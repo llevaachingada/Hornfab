@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-24 12:50 ET - A picked horn now lands where the solved speaker stands
+
+- **Was wrong:** a speaker started from a run and a design read that run's own mesh, a quarter of the horn, as the whole horn. The
+  review refused `40a696512195` at 220/80 mm ("1727 horn vertices inside the cabinet") although that speaker is solved and
+  clears the box by 12.6 mm; the preview put the horn 5 mm low. Stored cases and their clones were never affected.
+- **Fix, in one place:** `system/speaker_solve.py::read_whole_horn` asks the mesh's own points which part it holds and mirrors the rest.
+  Review, preview, session, pose and spacing placement now share it; two private copies of the rule are gone.
+- **Now:** same height (314.0 mm), offset (-101.9 mm) and clearance as the solved case, the solve is found, and no rebuild is asked for.
+  Whole-horn files keep their identities; a pose taken from a quarter file says so in its identity.
+- **Tests:** `tests/system/test_quarter_mesh_placement.py`, 10 pass; 9 of them fail on the code before this fix. Closes the 2026-12-22 20:20 issue.
+- No solver, mesher, scoring or launch change.
+
 ## 2026-12-24 12:20 ET - Resonances: throat-load swing shown, scoring only proposed
 
 - **Owner question:** are resonances scored, shown and considered enough? Answer: not in scoring, and not in the app until now.

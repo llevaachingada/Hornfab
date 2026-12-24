@@ -5027,8 +5027,8 @@ def preview_for_draft(root: Any = ".", draft: Any = None, *, point: Any = None,
         if not candidate.is_absolute():
             candidate = root_p / candidate
         if not candidate.is_file():
-            # Never substitute the run's stored mesh: it is a fundamental-domain search mesh, and
-            # read as a whole horn it moves the placement silently (156 mm on 40a696512195).
+            # Never substitute the run's stored mesh: it is another mesh of the horn, and this case's pose was
+            # resolved on the one that is missing.
             return refuse("REFUSED_SOURCE_DATA",
                           f"the horn mesh this case was placed with is missing: {candidate}",
                           "restore that mesh, or prepare geometry (CPU) again")
@@ -5052,17 +5052,9 @@ def preview_for_draft(root: Any = ".", draft: Any = None, *, point: Any = None,
                 raise ss.DesignResolutionError("placement.pose_offset_mm must be [dx, dy, dz] mm")
             offset = tuple(ss.normalise_pose_offset(tuple(float(v) for v in raw)))
         elif kind == "spacing":
-            spacing = _finite_float(placement.get("spacing_mm", 220.0), "spacing_mm")
-            projection = _finite_float(placement.get("projection_mm", 80.0), "projection_mm")
-            quadrants = None
-            stored_mesh = Path(resolved.stored_mesh) if resolved.stored_mesh else None
-            if stored_mesh is None or horn_mesh != stored_mesh:
-                mesh_cfg = getattr(getattr(resolved, "cfg", None), "mesh", None)
-                declared = getattr(mesh_cfg, "quadrants", None)
-                quadrants = str(declared) if declared else None
             offset = tuple(SF.spacing_pose_offset_from_mesh(
-                horn_mesh, box, spacing_mm=spacing, projection_mm=projection,
-                quadrants=quadrants))
+                horn_mesh, box, spacing_mm=_finite_float(placement.get("spacing_mm", 220.0), "spacing_mm"),
+                projection_mm=_finite_float(placement.get("projection_mm", 80.0), "projection_mm")))
     except (ss.DesignResolutionError, AssemblyRefusal) as exc:
         return refuse("REFUSED_POSE", str(exc), "fix the placement controls")
     try:
@@ -5075,7 +5067,7 @@ def preview_for_draft(root: Any = ".", draft: Any = None, *, point: Any = None,
         return refuse("REFUSED_DESIGN", f"{type(exc).__name__}: {exc}",
                       "pick an exact saved horn occurrence and a supported cabinet")
 
-    points = ss.read_mesh(horn_mesh)[0]
+    points = ss.read_whole_horn(horn_mesh)[0]
     nominal_m = [float(v) for v in ss.nominal_translation_m(points, selection.box)]
     pose = selection.pose if isinstance(selection.pose, Mapping) else None
     if pose and isinstance(pose.get("translation_mm"), (list, tuple)) \
