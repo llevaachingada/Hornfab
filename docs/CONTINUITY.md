@@ -1,5 +1,18 @@
 # CONTINUITY
 
+## 2026-12-24 06:45 ET - GUI refresh 1: Explorer shows directivity and finds different horns
+
+- **Branch:** `claude/sweet-franklin-zp7v30`, from `task/rev55-sci-2026-12-11` at `b5b54b7d`. Cloud session: no GPU, no solve,
+  no scoring, objective, brief, mesh or launch change. The owner's PC was not reachable, so uncommitted work there is unknown.
+- **Explorer:** every result card and table row draws the stored H and V beam width with the angle held and its wobble; search
+  bar on top, results full width; "Close copies" offers all / no near-copies / best per run / best per typology; compare tray
+  docks at the bottom and refuses a 7th horn out loud; run `J` always carries its version.
+- **Code:** `explorer/query.py` (`plane_hold`, `home_hold`: one held-angle definition; `_one_per_kind` with a tree search, same
+  rows as before, 27 s to 0.3 s at worst; `_one_per_group`; `curves`), route `/api/explorer/curves`, `gui/data.py::run_labels`,
+  new `gui/static/beam.js`. Query hashes of existing searches are unchanged.
+- **Checks and limits:** [GUI refresh evidence](evidence/gui_refresh_2026-12-24/README.md). `gui/**` is inside the execution
+  code list, so a preflight made before this commit must be repeated before launch (queue was empty on 2026-12-22).
+
 ## 2026-12-22 18:26 ET - QD GUI integration: existing-GUI/CMA-ME/DI map recorded; packet tracked
 
 - **Filed (docs only, no code/GPU/objective change):** `docs/handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md`

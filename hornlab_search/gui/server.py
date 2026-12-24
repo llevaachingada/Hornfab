@@ -426,6 +426,10 @@ class App:
                 return EX.meta(snap)
             if parts == ["explorer", "query"]:
                 return EX.run_query(snap, q)
+            if parts == ["explorer", "curves"]:
+                out = EX.curves(snap, q)
+                names = D.run_labels(self.runs, set(out["run_ids"].values()))
+                return {**out, "runs": {f: names[r] for f, r in out["run_ids"].items() if r in names}}
             if parts == ["explorer", "obs"]:
                 det = EX.observation_detail(snap, _q_str(q, "key", ""),
                                             resolve=lambda rid: D._direct_run_path(self.runs, rid) is not None)

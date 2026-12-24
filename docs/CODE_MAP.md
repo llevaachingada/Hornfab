@@ -50,6 +50,7 @@ Design Intelligence release verification runs the real GUI dispatcher on private
 
 Quick two-way (2026-12-08): `hornlab_search/system/quick_two_way.py` (model join), `gui/data_hw_quick.py` (`/api/hw/quick`), `gui/static/hw_quick.js`; knob-effect runner `tools/analysis/di_pair_runs.py`.
 Explorer home goal: `explorer/query.py::Snapshot._home_goal`, `_one_per_kind`; tests `tests/test_explorer_home_goal.py`.
+Held angle and wobble (one definition for every page): `explorer/query.py::plane_hold`, `home_hold`; drawn by `gui/static/beam.js` (`holdPlaneHtml`, `beamSvg`, `beamDomain`); samples from `/api/explorer/curves` (`query.py::curves`, run names from `gui/data.py::run_labels`). Views of a search: `one_per=kind|run|family`. Tests `tests/test_explorer_variety.py`, `tests/explorer_results.mjs`.
 Home reseed campaign: [evidence and scripts](evidence/reseed_2026-12-08/README.md). `follow_on.py` takes fresh stock CMA output through the existing benchmark TuRBO arm, verifies the three top measured designs, and writes the family readout.
 Full-range horn + woofer GPU library: `tools/system/two_way_library.py`. Optimizer audit: `tools/analysis/optimizer_benchmark.py`, `tools/analysis/gp_calibration.py`; tests `tests/test_two_way_library.py`.
 

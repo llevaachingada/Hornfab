@@ -548,6 +548,22 @@ def list_runs(runs: Path, limit: int | None = None) -> list[dict]:
     return out
 
 
+def run_labels(runs: Path, run_ids) -> dict[str, dict]:
+    """What to call each run next to one of its horns: name, brief, generator and score identity.
+
+    A bare J means nothing without the version and goal it was scored with, so the cards carry both.
+    Reads the memoized run summary; a folder the run pages cannot address is left out, not guessed.
+    """
+    _ensure_disk_summary_cache(runs)
+    out = {}
+    for rid in run_ids:
+        d = _direct_run_path(runs, rid)
+        if d is not None:
+            s = run_summary(d, rid)
+            out[rid] = {k: s.get(k) for k in ("id", "name", "brief", "generator", "objective_version", "fitness")}
+    return out
+
+
 def _direct_run_path(runs: Path, run_id: str) -> Path | None:
     """Resolve an id to a run directory without walking the tree (``_run_id``'s inverse).
 

@@ -1,5 +1,15 @@
 # ISSUES
 
+## 2026-12-24 06:45 ET - GUI refresh (in progress on `claude/sweet-franklin-zp7v30`)
+
+- FIXED: Explorer hid directivity, let one run fill the results, took up to 27 s to fold near-copies, dropped a 7th compared
+  horn silently, showed `J` without its version and reported "no stored horn" when horns fitted but lacked the sort value.
+- UNCHANGED: the PR #90 test failures. A clean Linux checkout of `b5b54b7d` already shows 133 failures and 52 errors before any
+  of this work (no BoTorch, no local run folders).
+- OPEN: compare-tray keys still carry no generation, and `#/hw/quick?horn=` still drops it (see 2026-12-22 below).
+- OPEN: 26 stored designs refuse to remesh because their generator changed (digest guard, expected). Their cards say
+  "no stored mesh" wherever the original mesh was not kept.
+
 ## 2026-12-22 18:26 ET - QD v2 GUI integration (map filed; implementation OPEN)
 
 - DONE (docs): existing-GUI/CMA-ME/DI factual map filed at

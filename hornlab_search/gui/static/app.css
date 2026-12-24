@@ -1232,6 +1232,13 @@ button.btn-sm, .btn.btn-sm { min-height:28px; padding:4px 10px; font-size:0.8rem
 input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea {
   border-color:var(--control-border) !important; }
 input:not([type=checkbox]):not([type=radio]):not([type=range]), select { min-height:32px; }
+/* the look of a control no page has styled: without this the browser's own grey boxes show through.
+   Zero specificity (:where), so every page that styles its own controls keeps its own rules. */
+:where(input:not([type=checkbox], [type=radio], [type=range], [type=file]), select, textarea) {
+  font:inherit; font-size:0.84rem; background-color:var(--bg); color:var(--ink);
+  border:1px solid var(--control-border); border-radius:5px; padding:4px 8px; }
+:where(input, select, textarea):focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+:where(input)::placeholder { color:var(--muted); opacity:0.8; }
 /* one segmented toggle everywhere: Rectangular|Globe, Horizontal|Vertical, Best picks|All passing */
 .seg-toggle, .toggle-row, .elites-mode { display:inline-flex; border:1px solid var(--control-border);
   border-radius:6px; overflow:hidden; gap:0 !important; }
@@ -1757,3 +1764,33 @@ tbody tr[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offs
 .filter-bar .fav-filter { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font-size:0.82rem;
   padding:0 6px; color:var(--ink); }
 .filter-bar .fav-filter input { width:auto; min-width:0; flex:none; margin:0; }
+
+/* ── Held angle ± wobble, and the small beamwidth charts (beam.js) ───────────────────────────────
+   Identity comes from the coloured key beside the text; the text itself stays in the ink tokens. */
+.holds { display:inline-flex; flex-wrap:wrap; gap:1px 14px; }
+.hold { display:inline-flex; align-items:baseline; gap:4px; font-size:0.86rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.hold b { font-weight:650; }
+.hold-wob { color:var(--label); }
+.hold-none { color:var(--muted); white-space:normal; font-size:0.8rem; }
+.hold-miss { color:var(--warn); font-size:0.74rem; }
+.hold-key { display:inline-block; width:10px; height:10px; border-radius:2px; align-self:center; flex-shrink:0; }
+.hold-key.hold-h, .hold-bar i.hold-h { background:var(--cat-1); }
+.hold-key.hold-v, .hold-bar i.hold-v { background:var(--cat-2); }
+/* Wobble length, full scale 15°; the tick marks the owner's 5° soft reference. Never a verdict. */
+.hold-bar { position:relative; display:inline-block; width:54px; height:6px; border-radius:3px; background:var(--viz-canvas); align-self:center; margin-left:4px; }
+.hold-bar i { display:block; height:100%; border-radius:3px; }
+.hold-bar::after { content:""; position:absolute; left:33.3%; top:-2px; bottom:-2px; width:1px; background:var(--label); }
+svg.beam { display:block; width:100%; height:auto; }
+svg.beam text { font-family:var(--f-mono); font-size:9.5px; fill:var(--muted); }
+.beam-grid { stroke:var(--rule); stroke-width:0.6; opacity:0.55; }
+.beam-line path { fill:none; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round; }
+.beam-line.beam-h path { stroke:var(--cat-1); } .beam-line.beam-h circle { fill:var(--cat-1); }
+.beam-line.beam-v path { stroke:var(--cat-2); } .beam-line.beam-v circle { fill:var(--cat-2); }
+.beam-win { opacity:0.15; } .beam-win.beam-h { fill:var(--cat-1); } .beam-win.beam-v { fill:var(--cat-2); }
+.beam-held { stroke-width:1; opacity:0.6; } .beam-held.beam-h { stroke:var(--cat-1); } .beam-held.beam-v { stroke:var(--cat-2); }
+.beam-cursor { stroke:var(--label); stroke-width:1; }
+.beam-tip { position:fixed; z-index:300; pointer-events:none; background:var(--ink); color:var(--bg); border-radius:4px;
+  padding:3px 8px; font-family:var(--f-mono); font-size:0.75rem; white-space:pre; }
+.beam-legend { display:inline-flex; flex-wrap:wrap; gap:2px 12px; font-size:0.76rem; color:var(--label); }
+.beam-legend > span { display:inline-flex; align-items:center; gap:5px; }
+.beam-legend-win { display:inline-block; width:16px; height:10px; background:var(--cat-1); opacity:0.25; border-radius:2px; }

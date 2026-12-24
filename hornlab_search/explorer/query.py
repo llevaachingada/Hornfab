@@ -108,11 +108,61 @@ _TRUE, _FALSE = ("1", "true", "yes", "on"), ("0", "false", "no", "off", "")
 HOME_PLANES = (("h", 880.0, 75.0, 85.0), ("v", 1568.0, 45.0, 55.0))
 HOME_TOP_HZ = 8100.0
 #: ``one_per=kind`` folds a horn into a better one of the same family when size and both angles are this close.
+#: ``one_per=run`` keeps each run's best horn, then folds near-copies; ``one_per=family`` keeps one per typology.
 KIND_SIZE_MM, KIND_ANGLE_DEG = 15.0, 3.0
 
 
 class QueryError(ValueError):
     pass
+
+
+# ---------------------------------------------------------------- held angle (one definition for every page)
+
+def home_band_covered(freqs) -> bool:
+    """Whether a stored grid spans the band the held angles are measured over."""
+    f = np.asarray(freqs, float)
+    return bool(f.size and f.min() <= 900.0 and f.max() >= 7500.0)
+
+
+def plane_hold(freqs, widths, lo_hz: float) -> tuple[np.ndarray, np.ndarray] | None:
+    """Each row's own angle (log-frequency mean width) and wobble (rms about it) from ``lo_hz`` to 8 kHz.
+
+    This is the owner's "one constant angle" reading. The Explorer ranking, the run list and the run
+    page all call it, so one horn cannot show two different angles. None = fewer than five stored bins.
+    """
+    f = np.asarray(freqs, float)
+    use = (f >= lo_hz) & (f <= HOME_TOP_HZ)
+    if use.sum() < 5:
+        return None
+    x, w = np.log2(f[use]), np.zeros(int(use.sum()))
+    w[:-1] += np.diff(x) / 2
+    w[1:] += np.diff(x) / 2
+    w /= w.sum()
+    width = np.asarray(widths)[:, use].astype(float)
+    level = width @ w
+    return level, np.sqrt(((width - level[:, None]) ** 2) @ w)
+
+
+def home_hold(freqs, bw_h, bw_v) -> dict:
+    """One horn's held angles in the shape of an Explorer row's ``home``, or ``{"reason": ...}``.
+
+    A band the solve does not reach, or a width it could not measure, is reported as unmeasured.
+    """
+    nums = lambda a: np.array([np.nan if v is None else v for v in (a if a is not None else [])], float)  # noqa: E731
+    f, h, v = nums(freqs), nums(bw_h), nums(bw_v)
+    if not f.size or f.size != h.size or f.size != v.size or not np.all(np.isfinite(f)):
+        return {"reason": "no stored beamwidth samples"}
+    if not home_band_covered(f):
+        return {"reason": f"solved {f.min():.0f}-{f.max():.0f} Hz, which does not cover 900 Hz-8 kHz"}
+    held = [plane_hold(f, w[None, :], lo_hz) for w, (_ax, lo_hz, _lo, _hi) in zip((h, v), HOME_PLANES)]
+    if any(x is None for x in held):
+        return {"reason": "fewer than five stored frequencies in the band"}
+    (hl, hw), (vl, vw) = [(float(a[0]), float(b[0])) for a, b in held]
+    if not all(math.isfinite(x) for x in (hl, hw, vl, vw)):
+        return {"reason": "beamwidth missing at one or more frequencies in the band"}
+    v900 = float(v[int(np.argmin(np.abs(np.log(f / 900.0))))])
+    return {"h_deg": hl, "h_wobble": hw, "v_deg": vl, "v_wobble": vw,
+            "v_900_deg": v900 if math.isfinite(v900) else None}
 
 
 # ---------------------------------------------------------------- snapshot cache
@@ -191,19 +241,13 @@ class Snapshot:
         fit = np.zeros(len(self.obs))
         for g in self.grids.values():
             f, rows = np.asarray(g["freqs"], float), g["rows"].astype(int)
-            covered = f.min() <= 900.0 and f.max() >= 7500.0
+            covered = home_band_covered(f)
             for ax, lo_hz, lo, hi in HOME_PLANES:
-                use = (f >= lo_hz) & (f <= HOME_TOP_HZ)
-                if not covered or use.sum() < 5:
+                held = plane_hold(f, g[f"bw_{ax}"], lo_hz) if covered else None
+                if held is None:
                     fit[rows] = np.nan
                     continue
-                x, w = np.log2(f[use]), np.zeros(int(use.sum()))
-                w[:-1] += np.diff(x) / 2
-                w[1:] += np.diff(x) / 2
-                w /= w.sum()
-                width = g[f"bw_{ax}"][:, use].astype(float)
-                level = width @ w
-                wobble = np.sqrt(((width - level[:, None]) ** 2) @ w)
+                level, wobble = held
                 c[f"{ax}_level"][rows], self._cols[f"{ax}_wobble_deg"][rows] = level, wobble
                 fit[rows] += wobble + np.maximum(0.0, lo - level) + np.maximum(0.0, level - hi)
             if covered:
@@ -471,7 +515,7 @@ def normalize(params: dict, snap: Snapshot) -> dict:
             raise QueryError(f"{k} {v}: no inherent better direction, so Pareto dominance is undefined")
     q["px"], q["py"] = px, py
     if one("one_per") not in (None, ""):          # absent = no key, so earlier query hashes are unchanged
-        q["one_per"] = _choice(one("one_per"), "one_per", ("kind",), None)
+        q["one_per"] = _choice(one("one_per"), "one_per", ("kind", "run", "family"), None)
     q["page"] = _int(one("page"), "page", 0, 1e6, 0)
     q["page_size"] = _int(one("page_size"), "page_size", 1, MAX_PAGE, 50)
     q["show"] = _choice(one("show"), "show", ("ranked", "unknown", "excluded"), "ranked")
@@ -997,17 +1041,37 @@ def _comparability(snap: Snapshot, q: dict, ranked: np.ndarray) -> dict:
 
 
 def _one_per_kind(snap: Snapshot, ranked: np.ndarray) -> np.ndarray:
-    """Keep the best-ranked horn of each kind. A horn without stored home angles is never folded."""
-    family = np.array([snap.obs[i].get("family") or "?" for i in ranked])
+    """Keep the best-ranked horn of each kind. A horn without stored home angles is never folded.
+
+    The tree only finds the neighbours to look at; the exact limit test below decides, so the result is
+    the same as comparing every pair (which took 27 s on 48,000 horns).
+    """
+    if not ranked.size:
+        return ranked
+    from scipy.spatial import cKDTree
+    family = np.array([snap.obs[i].get("family") or "?" for i in ranked.tolist()])
     limit = np.array([KIND_SIZE_MM] * 3 + [KIND_ANGLE_DEG] * 2)
     x = np.column_stack([snap._cols[k][ranked] for k in ("width_mm", "height_mm", "depth_mm")]
-                        + [snap.home[k][ranked] for k in ("h_level", "v_level")]) / limit if ranked.size else np.empty((0, 5))
-    open_, keep = np.ones(len(ranked), bool), []
-    for n in range(len(ranked)):
-        if open_[n]:
-            keep.append(n)
-            open_[n:] &= ~((np.abs(x[n:] - x[n]) <= 1.0).all(axis=1) & (family[n:] == family[n]))
+                        + [snap.home[k][ranked] for k in ("h_level", "v_level")]) / limit
+    known = np.isfinite(x).all(axis=1)
+    keep = ~known
+    for name in np.unique(family[known]):
+        rows = np.nonzero(known & (family == name))[0]
+        pts = x[rows]
+        tree, open_ = cKDTree(pts), np.ones(rows.size, bool)
+        for n in range(rows.size):
+            if open_[n]:
+                keep[rows[n]] = True
+                near = np.asarray(tree.query_ball_point(pts[n], 1.0 + 1e-6, p=np.inf))
+                near = near[near > n]
+                open_[near[(np.abs(pts[near] - pts[n]) <= 1.0).all(axis=1)]] = False
     return ranked[keep]
+
+
+def _one_per_group(snap: Snapshot, ranked: np.ndarray, field: str) -> np.ndarray:
+    """The best-ranked horn of each run (its verify folder counts as the same run) or typology."""
+    names = np.array([str(snap.obs[i].get(field) or "?").removesuffix("/verify") for i in ranked.tolist()])
+    return ranked[np.sort(np.unique(names, return_index=True)[1])] if ranked.size else ranked
 
 
 def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
@@ -1038,9 +1102,11 @@ def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
     order = np.lexsort((keys, direction * sv[ranked])) if ranked.size else np.array([], int)
     ranked = ranked[order]
     folded = 0
-    if q.get("one_per") == "kind":
-        kinds = _one_per_kind(snap, ranked)
-        folded, ranked = int(ranked.size - kinds.size), kinds
+    if q.get("one_per"):
+        kept = ranked if q["one_per"] == "kind" else _one_per_group(snap, ranked, q["one_per"])
+        if q["one_per"] != "family":        # each run's own best first, then near-copies between runs
+            kept = _one_per_kind(snap, kept)
+        folded, ranked = int(ranked.size - kept.size), kept
     if _rank_consumer is not None:
         _rank_consumer(q, ranked, sv)
 
@@ -1136,6 +1202,36 @@ def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
     }
     resp["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
     return resp
+
+
+def curves(snap: Snapshot, params: dict) -> dict:
+    """Stored H/V beamwidth samples for up to ``MAX_PAGE`` horns: what the result cards draw.
+
+    A separate route, so a query, its hash and its export stay exactly as they were. Nothing is
+    interpolated, and a key without samples is listed with its reason instead of being left out.
+    """
+    flat = {k: (v if isinstance(v, list) else [v]) for k, v in (params or {}).items()}
+    bad = sorted(set(flat) - {"key", "gen"})
+    if bad:
+        raise QueryError(f"unknown curve field(s): {', '.join(bad)}")
+    keys = list(dict.fromkeys(str(k) for k in flat.get("key") or [] if k))
+    if not keys:
+        raise QueryError("key: at least one observation key is required")
+    if len(keys) > MAX_PAGE:
+        raise QueryError(f"key: at most {MAX_PAGE} at once")
+    grids, out, missing = {}, {}, {}
+    for key in keys:
+        i = snap.by_key.get(key)
+        c = snap.curve(i) if i is not None else None
+        if c is None:
+            missing[key] = "not in this generation" if i is None else "no stored beamwidth samples"
+            continue
+        grids[c["grid"]] = c["freqs_hz"]
+        out[key] = {"grid": c["grid"], **{k: [None if v is None else round(v, 2) for v in c[k]]
+                                          for k in ("bw_h_deg", "bw_v_deg")}}
+    folders = {key.split("/designs/")[0] for key in out}
+    return {"generation": snap.generation, "grids": grids, "curves": out, "missing": missing,
+            "run_ids": {f: rid for f in sorted(folders) if (rid := _run_id_for(f)[0])}}
 
 
 def manifest(snap: Snapshot, params: dict, limit: int = 200) -> dict:
