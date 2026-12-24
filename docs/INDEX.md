@@ -288,6 +288,7 @@ plugin's `doctor` must exit 0 or the whole project layer is ignored.
 - [BRIEF_AND_SCORING_GUIDE_2026-10-25.md](guides/BRIEF_AND_SCORING_GUIDE_2026-10-25.md) â€” Brief and scoring guide â€” the S1a driver pass (2026-10-25). **REFERENCE**
 - [CLOUD_GPU_RUNBOOK.md](guides/CLOUD_GPU_RUNBOOK.md) â€” Cloud GPU runbook (RunPod-first). **CURRENT**
 - [COLLABORATOR_PULL_RUNBOOK_2026-11-02.md](guides/COLLABORATOR_PULL_RUNBOOK_2026-11-02.md) â€” Runbook: pull the campaign solves (agent-executable, 2026-11-02). **CURRENT**
+- [HF_UPLOAD_2026-12-24.md](evidence/HF_UPLOAD_2026-12-24.md) - HF dataset refresh record: 20 shards / 37.2 GB (text, solve, dataset, new systems group), root + labs trees verified sha256-identical to `stage_hashes_20261224.json`; collaborator pull commands and operational lessons. **CURRENT**
 - [DRIVER_MODEL.md](guides/DRIVER_MODEL.md) â€” Horn loudness and the compression-driver model (P12, 2026-10-27). **CURRENT**
 - [FORKS.md](guides/FORKS.md) â€” Forks of Magnus's packages: how we change the solver or mesher. **CURRENT**
 

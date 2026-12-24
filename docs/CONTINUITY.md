@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-24 08:10 ET - HF refresh upload verified (publishing checkpoint)
+
+- **Upload COMPLETED and verified:** root + `labs/hunter-4060/` of
+  `chingadalleva/hornlab-search-data` carry the same 20 tar shards / 37.17 GB; every LFS sha256
+  matches `stage_hashes_20261224.json` (`ALL_MATCH TRUE 20` root, labs 20/20 TRUE). Census:
+  62,447 rows / 126 shards, lab `hunter-4060`. Record:
+  [docs/evidence/HF_UPLOAD_2026-12-24.md](docs/evidence/HF_UPLOAD_2026-12-24.md) (+ INDEX line);
+  verifier `ops/hf_verify_2026-12-24.py`, machine record `Hrns/hf_verify_20261224.json`.
+- Hub commits: root `317ee2b4`, labs `6b52c363`, stale `labs/hunter-4060/manifest-000.tar` removed
+  at `25b23d8b` (old 31,287-row census superseded by the one inside `dataset-000.tar`).
+- Ops lessons recorded: PS 5.1 + `ErrorActionPreference=Stop` kills `hf` on its own stderr
+  progress (use the `.cmd` redirect helper); a background wrapper's 10-min timeout can kill a
+  mid-hash upload; `hf upload` is resumable (17+3 shards across attempts, hashes unchanged).
+- Stage cleanup left to the owner: `C:\Users\hunte\Hrns\.hf_stage_hunter_20261224` (37 GB) can be
+  deleted once the hashes file is kept; `Hrns/hf_verify_20261224.json` holds the verification.
+
 ## 2026-12-24 07:30 ET (Lane A delta) - no change since the 06:15 check-in / audit commits
 
 - Requested 1.25 h after 06:15, not a 6 h boundary. Lane A 0 GPU-h; GPU free (lock absent); no
