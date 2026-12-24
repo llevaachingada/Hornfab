@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-24 - README scope
+
+Updated #92 to cover parametric search, reuse of stored simulations and installed modeling alongside the Explorer preview and solver credits. Documentation only.
+
+## 2026-12-24 - README archive example
+
+Revised #92 around the Dec 8 two-way comparison, solver reuse and installed checks. Removed outreach and folded setup into a reference section. Documentation only.
+
+## 2026-12-24 - README workflow revision
+
+Documented CMA-ES, Bayesian studies, driver and assembly model limits, and the OSSE CLI example. Explorer JPEG from #91 at 68da44aa. No runtime changes.
+
+## 2026-12-24 - HornFab README refresh
+
+Updated the project overview, two-way example, setup and measurement invitation. Reused the horn detail screenshot from #91 at 68da44aa. Documentation only. No change to runs, scoring or launch procedures.
+
 ## 2026-12-24 08:10 ET - HF refresh upload verified (publishing checkpoint)
 
 - **Upload COMPLETED and verified:** root + `labs/hunter-4060/` of

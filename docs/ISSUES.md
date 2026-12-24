@@ -1,5 +1,21 @@
 # ISSUES
 
+## 2026-12-24 - README scope (CLOSED)
+
+Updated #92 to cover parametric search, reuse of stored simulations and installed modeling alongside the Explorer preview and solver credits. Documentation only.
+
+## 2026-12-24 - README archive example (CLOSED)
+
+Revised #92 around the Dec 8 two-way comparison, solver reuse and installed checks. Removed outreach and folded setup into a reference section. Documentation only.
+
+## 2026-12-24 - README workflow revision (CLOSED - documentation)
+
+Expanded #92 with the search workflow, preview limits and CLI example. GUI implementation remains in #91.
+
+## 2026-12-24 - HornFab README (CLOSED - documentation)
+
+Clarified the Boundary Lab / HornLab solver lineage and empty Explorer on a fresh clone. The GUI preview is from #91, which remains separate.
+
 ## 2026-12-24 08:10 ET - HF refresh upload (CLOSED - verified)
 
 - First HF dataset upload since 2026-11-14 is complete and verified: 20 shards / 37.17 GB
