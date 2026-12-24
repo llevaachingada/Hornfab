@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-24 07:15 ET - HF refresh upload in flight (IN PROGRESS)
+
+- First HF dataset upload since 2026-11-14. `tools/hf_sync.py` now packs system_runs (``systems``
+  group). Upload to `chingadalleva/hornlab-search-data` in progress this morning; meshes excluded
+  (as in both prior uploads). Verification + evidence doc to follow when the upload completes.
+
 ## 2026-12-24 06:55 ET - size gate removed by owner decision (CLOSED)
 
 - The pre-commit 10 MB/size limit in `tools/agent/git_gate.py` is removed (owner direction:

@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-24 07:15 ET - HF refresh upload starts (first since 2026-11-14); systems group added
+
+- `tools/hf_sync.py` gains the ``systems`` group (system_runs/ stores: cases, cabinets, placement
+  fixtures) so the two-way system campaign data travels to Hugging Face too; docstring group list
+  updated; `tests/test_tools_hf_sync.py` 9/9 pass. No default/group-behaviour change.
+- Refresh upload to the public dataset repo `chingadalleva/hornlab-search-data` (legacy root
+  layout, same names as the 2026-11-13/14 stages, so shards replace and no stale file remains):
+  groups text, solve, dataset, systems (~37 GB estimated), meshes excluded as in both prior
+  uploads. Stage `C:\Users\hunte\Hrns\.hf_stage_hunter_20261224`; pack regenerates
+  `dataset/MANIFEST.json` first (L5 census, lab hunter-4060). No GPU night running (both locks
+  absent at pack time); classic LFS path (`HF_HUB_DISABLE_XET=1`, per 2026-11-02 measurement).
+
 ## 2026-12-24 07:05 ET (HF metric audit) - H/V sound, not an artifact; premise corrected; v4 consistent with cohort
 
 - **Independent `horn-verifier` audit returned** (read-only; packet:
