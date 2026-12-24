@@ -82,6 +82,15 @@ const empty = P.hornModel({ observation: { key: "runs/r/designs/abc", design_has
 for (const [what, html] of [["header", P.headHtml(empty)], ["Overview", P.overviewHtml(empty)], ["Improve", P.improveHtml(empty, "")], ["History", P.historyHtml(empty)]]) { clean(html, `an empty horn's ${what}`); assert.ok(!/(^|\s)0(\.0+)? (dB|kHz|Hz)/.test(text(html)), `${what}: missing is not zero`); }
 assert.ok(text(P.headHtml(empty)).includes("not stored") && text(P.overviewHtml(empty)).includes("No response curves are stored"));
 
+// ── the throat load's swing: one reading, on every view of the horn ─
+const fell = { db: 8.39, peak_hz: 700, peak: 3.39, dip_hz: 1065, dip: 0.491, points: 13, gap_oct: 1 / 3 }, even = { db: 0, points: 13, gap_oct: 1 / 3 };
+const swings = { ...m, swing: fell };
+assert.ok(text(P.headHtml(swings)).includes("8.4 dB") && text(P.headHtml(swings)).includes("3.39 ρc at 700 Hz, 0.49 at 1.1 kHz"));
+assert.ok(text(P.overviewHtml(swings)).includes("Falls from 3.39 at 700 Hz") && text(P.overviewHtml(swings)).includes("could hide between them"));
+assert.ok(text(P.headHtml(empty)).includes("Load swing – not measured") && text(P.overviewHtml(empty)).includes("No response curves are stored"));
+const byLoad = text(C.compareHtml([swings, { ...horn("ade407ab4ebf"), swing: even }, { ...horn("abc"), swing: { reason: "no stored throat resistance" } }]));
+assert.ok(byLoad.includes("Load swing") && byLoad.includes("8.4 dB") && byLoad.includes("none") && byLoad.includes("no stored throat resistance"), byLoad);
+
 // ── Improve and History ────────────────────────────────────────────
 const improve = P.improveHtml(m, `<div id="hp-next"><h3>Prepare a follow-up search</h3></div>`);
 assert.ok(text(improve).includes("g_n") && text(improve).includes("Design checks") && improve.includes(`id="hp-next"`) && improve.includes("data-di-content"), "strays, limits, a follow-up and the checks share one tab");

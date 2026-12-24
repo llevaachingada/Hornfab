@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { beamDomain, beamLegendHtml, beamReadout, beamSvg, HOME_WINDOW, holdHtml, holdPlaneHtml, holdText,
          SOFT_WOBBLE_DEG, windowMiss } from "../hornlab_search/gui/static/beam.js";
-import { activeMoreFilters, emptyResultHtml, foldedText, goalWindow } from "../hornlab_search/gui/static/explorer.js";
+import { activeMoreFilters, emptyResultHtml, foldedText, goalWindow, tableHtml, whyHtml } from "../hornlab_search/gui/static/explorer.js";
 
 const hold = { h_deg: 75.2, h_wobble: 5.31, v_deg: 57.4, v_wobble: 2.9, v_900_deg: 99 };
 // Angle and wobble are always shown together, for both planes.
@@ -62,4 +62,13 @@ assert.equal(emptyResultHtml({ counts: { ranked: 3, eligible: 3 } }, q), "");
 
 // A filter hidden inside "More filters" is counted on the closed panel; server defaults are not filters.
 assert.deepEqual(activeMoreFilters(new URLSearchParams("w_max=500&evidence=measured&h_lo=70&cohort=all")), ["h_lo"]);
+// Load swing: a column to sort by, a fact on the card, and a dash where the load was not solved over the band.
+const listed = (hash, swing) => ({ key: `runs/r/designs/${hash}`, run: "runs/r", design_hash: hash, family: "OSSE", home: hold, dims_mm: [500, 390, 280], rank: 0, native_j: 4, load_swing_db: swing, features: {} });
+const byLoad = { rows: [listed("aaa", 0.42), listed("bbb", null)], counts: {}, ranking: { mode: "sort", key: "load_swing_db", label: "Load swing" }, query: { rank: "sort", sort: "load_swing_db" } };
+globalThis.localStorage ??= { getItem: () => null };
+const table = tableHtml(byLoad, new URLSearchParams("sort=load_swing_db"), null), cells = table.split("<tr").slice(2);
+assert.ok(/aria-sort="ascending"[^>]*><a[^>]*>Load swing/.test(table) && cells[0].includes(">0.4</td>") && cells[1].includes(">—</td>") && !/NaN|undefined/.test(table));
+assert.equal((table.match(/Load swing/g) || []).length, 1, "the column in use is not listed twice");
+assert.ok(whyHtml(byLoad.rows[0]).includes("load swing 0.4 dB") && !whyHtml(byLoad.rows[1]).includes("load swing"));
+assert.deepEqual(activeMoreFilters(new URLSearchParams("load_swing_max=2")), ["load_swing_max"]);
 console.log("explorer results ok");

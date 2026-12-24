@@ -172,6 +172,9 @@ def test_no_geometry_item_for_incomplete_findings_except_collect_data(rec_repo):
     assert "registered_knob" not in types
     cd = [i for i in inv["items"] if i["type"] == "collect_data"][0]
     assert "adjacent stored frequencies" in cd["why"]
+    ripple = next(x for x in diag2["findings"] if x["code"] == "REZ_RIPPLE")
+    assert ripple["status"] == "unsupported" and ripple["missing"]
+    assert not any(ripple["id"] in i["addresses"] for i in inv["items"])     # a search grid is no reason to solve again
 
 
 def test_no_supported_action_when_nothing_qualifies(rec_repo):

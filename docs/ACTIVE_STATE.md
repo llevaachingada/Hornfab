@@ -2,7 +2,9 @@
 
 ## 2026-12-24 06:45 ET - GUI refresh in progress
 
-- Branch `claude/sweet-franklin-zp7v30`. Done: Explorer; menu, search box, density; Runs and run page; horn page and compare. Next: speaker flow.
+- Branch `claude/sweet-franklin-zp7v30`. Done: Explorer; menu, search box, density; Runs and run page; horn page and compare; throat-load
+  swing. Next: speaker flow.
+- Resonances: shown, not scored. Three owner decisions wait in [the resonance note](research/THROAT_RESONANCE_2026-12-24.md).
   [What changed, checks, limits](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver or launch change.
 
 ## 2026-12-22 18:26 ET - QD GUI integration map recorded (implementation still open)

@@ -44,6 +44,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..metrics.throat_swing import load_swing, swing_rows
 from . import METRIC_CONTENT_SCHEMA, QUERY_SCHEMA, SNAPSHOT_SCHEMA
 from .build import current_snapshot_path
 
@@ -80,6 +81,8 @@ SORT_KEYS: dict[str, tuple[str, str, int]] = {
     "di_band_slope_db_per_dec": ("Full-sphere DI slope over band", "dB/dec", 0),
     "outside_peak_db": ("Strongest detached lobe above the -6 dB threshold in band (H/V cuts; -6 = none)", "dB re axis", 1),
     "loading_onset_hz": ("Loading onset: Re(z_throat) sustained >= threshold", "Hz", 1),
+    # metrics/throat_swing.py; a description, in no score
+    "load_swing_db": ("Load swing: largest fall of throat resistance after a peak, 700 Hz-8 kHz", "dB", 1),
 }
 #: Columns that need a query band (band_lo/band_hi) and response-derived features.
 _BAND_KEYS = ("di_band_mean_db", "di_band_slope_db_per_dec", "outside_peak_db")
@@ -98,7 +101,8 @@ _SCALAR_FIELDS = {"w_max", "h_max", "d_max", "w_min", "h_min", "d_min", "tier", 
                   "corridor_min_frac", "corridor_min_wfrac", "max_gap_oct", "require_endpoints",
                   "no_multilobe", "rank", "sort", "rho", "width_basis", "max_outside_db",
                   "max_balloon_outside_db", "load_threshold", "load_dwell", "load_onset_max", "conv",
-                  "distance", "source_motion", "px", "py", "page", "page_size", "show", "gen", "one_per", "run"}
+                  "distance", "source_motion", "px", "py", "page", "page_size", "show", "gen", "one_per", "run",
+                  "load_swing_max"}
 _LIST_FIELDS = {"family", "method", "pref"}
 _ALLOWED = _SCALAR_FIELDS | _LIST_FIELDS
 _TRUE, _FALSE = ("1", "true", "yes", "on"), ("0", "false", "no", "off", "")
@@ -274,6 +278,10 @@ class Snapshot:
             for key in ("f_load_hz", "di_slope_db_per_dec", "di_mean_db"):
                 if sc.get(key) is not None:
                     c[key][i] = sc[key]
+        for g in self.grids.values():
+            swing = swing_rows(g["freqs"], g["re_z"]) if "re_z" in g else None
+            if swing is not None:
+                c["load_swing_db"][g["rows"].astype(int)] = swing[0]
         return c
 
     def curve(self, i: int) -> dict | None:
@@ -518,6 +526,8 @@ def normalize(params: dict, snap: Snapshot) -> dict:
         q["one_per"] = _choice(one("one_per"), "one_per", ("kind", "run", "family"), None)
     if one("run") not in (None, ""):              # likewise; a run id as the run pages write it, its verify folder included
         q["run"] = str(one("run"))
+    if one("load_swing_max") not in (None, ""):   # likewise
+        q["load_swing_max"] = _num(one("load_swing_max"), "load_swing_max", 0.0, 60.0)
     q["page"] = _int(one("page"), "page", 0, 1e6, 0)
     q["page_size"] = _int(one("page_size"), "page_size", 1, MAX_PAGE, 50)
     q["show"] = _choice(one("show"), "show", ("ranked", "unknown", "excluded"), "ranked")
@@ -912,6 +922,11 @@ def _filter(snap: Snapshot, q: dict, skip: str | None = None):
         drop(st == "not_reached", f"Re(z) never stays >= {q['load_threshold']:g}", excluded)
         drop(np.isfinite(v) & (v > q["load_onset_max"]), f"loading onset > {q['load_onset_max']:g} Hz", excluded)
         stage(f"loading onset <= {q['load_onset_max']:g} Hz (Re(z) >= {q['load_threshold']:g}, dwell {q['load_dwell']})")
+    if q.get("load_swing_max") is not None and skip != "load_swing_max":
+        v, most = snap._cols["load_swing_db"], q["load_swing_max"]
+        drop(~np.isfinite(v), "load swing unknown (no throat resistance stored over 700 Hz-8 kHz)", unknown)
+        drop(np.isfinite(v) & (v > most), f"load swing > {most:g} dB", excluded)
+        stage(f"load swing <= {most:g} dB")
     return alive, funnel, excluded, unknown, (corr, corr_reason)
 
 
@@ -992,15 +1007,15 @@ def _col(snap: Snapshot, corr: dict, key: str) -> np.ndarray:
 
 _RELAXABLE = ("w_max", "h_max", "d_max", "w_min", "h_min", "d_min", "size_basis", "no_multilobe", "corridor_min_frac",
               "corridor_min_wfrac", "family", "method", "tier", "grade_max", "cohort", "max_outside_db",
-              "max_balloon_outside_db", "load_onset_max", "conv")
+              "max_balloon_outside_db", "load_onset_max", "load_swing_max", "conv")
 
 
 def _relaxations(snap: Snapshot, q: dict, score_key: str | None) -> list[dict]:
     """For an empty result: what removing ONE active constraint would admit (never applied)."""
     out = []
     for c in _RELAXABLE:
-        active = q.get(c) not in (None, False, [], "any", "browse", "all")
-        if not active:
+        v = q.get(c)
+        if v is None or v is False or v in ([], "any", "browse", "all"):          # a limit of 0 is a limit
             continue
         alive, *_rest, (corr, _r) = _filter(snap, q, skip=c)
         n_ok = int(alive.sum())
@@ -1057,7 +1072,7 @@ def _comparability(snap: Snapshot, q: dict, ranked: np.ndarray) -> dict:
     used |= {k for k in (q["px"], q["py"]) if k}
     pattern = bool(used & _PATTERN_KEYS) or q["h_lo"] is not None or q["v_lo"] is not None \
         or q["max_outside_db"] is not None or q["max_balloon_outside_db"] is not None
-    loading = "loading_onset_hz" in used or q["load_onset_max"] is not None
+    loading = bool(used & {"loading_onset_hz", "load_swing_db"}) or q["load_onset_max"] is not None or "load_swing_max" in q
     warnings = []
     if pattern and len([k for k in dist if k != "None"]) > 1:
         warnings.append("ranked set mixes observation distances " + ", ".join(f"{k} m ({v})" for k, v in sorted(dist.items())
@@ -1164,6 +1179,8 @@ def run_query(snap: Snapshot, params: dict, *, _rank_consumer=None) -> dict:
                 e["corridor"] = {"status": "unknown", "reason": corr_reason[int(i)]}
         if (home := _home_row(snap, i)):
             e["home"] = home
+        if np.isfinite(swing := snap._cols["load_swing_db"][i]):
+            e["load_swing_db"] = float(swing)
         fv = {k: float(corr[k][i]) for k in _FEAT_KEYS if k in corr and np.isfinite(corr[k][i])}
         if "loading_status" in corr and corr["loading_status"][i] != "missing":
             fv["loading_status"] = str(corr["loading_status"][i])
@@ -1334,6 +1351,7 @@ def observation_detail(snap: Snapshot, key: str, resolve=None) -> dict:
             "schema": SNAPSHOT_SCHEMA, "observation": o, "curves": curve,
             "home": home_hold(*(curve[k] for k in ("freqs_hz", "bw_h_deg", "bw_v_deg"))) if curve
             else {"reason": "no stored beamwidth samples"},
+            "load_swing": load_swing(curve["freqs_hz"], curve.get("re_z_throat")) if curve else load_swing(None, None),
             "proposals": [p for p in snap.proposals if p.get("attempt_id") in att],
             "same_geometry": same_geometry,
             "links": run_links(snap, o, resolve)}

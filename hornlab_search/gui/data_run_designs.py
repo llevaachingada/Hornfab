@@ -5,18 +5,21 @@ best). Near-copy means what it means in the Explorer: every outer dimension with
 angles within ``KIND_ANGLE_DEG``. A run solved over too short a band has no held angles; there, size alone folds and
 ``folded_by`` says so.
 
-Two horns are worth a look whatever their score, so they are listed and labelled (``why``) even when far down it:
-the steadiest (its worse plane wobbles least; H and V count the same) and the smallest of the better-scoring half.
-Both are facts about this one run, not a ranking across runs and not a verdict.
+Three horns are worth a look whatever their score, so they are listed and labelled (``why``) even when far down it:
+the steadiest (its worse plane wobbles least; H and V count the same), the smallest of the better-scoring half and, when
+the best score has a clearly uneven throat load, the one of that half whose load falls back least. No score counts the
+last one. All are facts about this one run, not a ranking across runs and not a verdict.
 """
 from __future__ import annotations
 
 from pathlib import Path
 
 from ..explorer.query import KIND_ANGLE_DEG, KIND_SIZE_MM, home_hold
+from ..metrics.throat_swing import load_swing
 from . import data as D
 
 MAX_READ = 1500                 # designs whose stored response is read; more than this and the answer says it stopped
+SMOOTHER_DB = 1.0               # a smaller gain in load swing than this is not worth an extra row
 
 
 def _far(a: dict, b: dict) -> bool:
@@ -31,13 +34,19 @@ def _far(a: dict, b: dict) -> bool:
 
 
 def _notable(kinds: list[dict]) -> None:
-    """Label the steadiest horn and the smallest one of the better-scoring half. ``kinds`` is best score first."""
-    held = [k for k in kinds if k["angles"] is not None]
-    sized = [k for k in kinds[:(len(kinds) + 1) // 2] if k["dims"] is not None]
+    """Label the steadiest horn, and the smallest and the evenest-loading one of the better-scoring half.
+
+    ``kinds`` is best score first.
+    """
+    held, better = [k for k in kinds if k["angles"] is not None], kinds[:(len(kinds) + 1) // 2]
+    sized = [k for k in better if k["dims"] is not None]
+    even = min((k for k in better if "db" in k["load_swing"]), key=lambda k: k["load_swing"]["db"], default=None)
     if len(held) > 1:
         min(held, key=lambda k: max(k["hold"]["h_wobble"], k["hold"]["v_wobble"]))["why"].append("steadiest")
     if len(sized) > 1:
         min(sized, key=lambda k: k["dims"][0] * k["dims"][1] * k["dims"][2])["why"].append("smallest")
+    if even is not None and kinds[0]["load_swing"].get("db", 0.0) - even["load_swing"]["db"] >= SMOOTHER_DB:
+        even["why"].append("even_load")
 
 
 def run_designs(run_dir: Path, *, limit: int = 8, keep=()) -> dict:
@@ -57,6 +66,7 @@ def run_designs(run_dir: Path, *, limit: int = 8, keep=()) -> dict:
         hold, dims = home_hold(m.get("freqs_hz"), m.get("bw_h_deg"), m.get("bw_v_deg")), D.horn_dims(row)
         no_angle += "reason" in hold
         one = {"hash": h, "eval": n, "j": row["objective"], "hold": hold, "similar": 0,
+               "load_swing": load_swing(m.get("freqs_hz"), m.get("z_throat_real")),
                "dims": [dims["mouth_w_mm"], dims["mouth_h_mm"], dims["depth_mm"]] if dims else None,
                "angles": None if "reason" in hold else (hold["h_deg"], hold["v_deg"]), "kept": [], "why": [],
                "curve": {k: m.get(k) for k in ("freqs_hz", "bw_h_deg", "bw_v_deg")}}

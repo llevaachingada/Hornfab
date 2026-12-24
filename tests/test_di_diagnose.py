@@ -30,6 +30,8 @@ from hornlab_search.types import Response
 ANG = np.arange(-90.0, 90.0001, 2.5)          # 73 samples, 0 included, 2.5 deg steps
 FREQS = [round(f, 4) for f in np.geomspace(500.0, 8000.0, 13)]   # 0.3333 oct steps
 NF = len(FREQS)
+FINE = [round(f, 4) for f in np.geomspace(500.0, 8000.0, 49)]    # 1/12 oct steps
+PART_FINE = [f for f in FREQS if f < 4000.0] + FINE[36:]         # 1/3 oct below 4 kHz, 1/12 oct above
 CONV = {"distance_m": 10.0, "source_motion": "normal",
         "z_throat_convention": "exp(-i*omega*t); z = Z_specific/(rho*c)",
         "spl_reference": "axis_at_unit_velocity", "angle_convention": "polar_cw_from_axis",
@@ -264,6 +266,13 @@ def di_repo(tmp_path_factory):
         "driver:\n  exit_radius_mm: 25.0\n  exit_angle_deg: 2.0\n")
     _write_design(root, "runs/dath3", "d3aaaaaaaaaa", freqs=wide, v_specs=[_W] * len(wide),
                   fam="ath_reference", re_z=[0.8] * len(wide))
+
+    # r1-r3: throat ripple on sweeps fine enough to show it (1/12 octave), r3 only from 4 kHz up
+    _run(root, "runs/dr")
+    for h, grid, z in (("r1aaaaaaaaaa", FINE, [0.8 - 0.3 * (k == 30) for k in range(len(FINE))]),
+                       ("r2aaaaaaaaaa", FINE, [0.4 + 0.01 * k for k in range(len(FINE))]),
+                       ("r3aaaaaaaaaa", PART_FINE, [0.4 + 0.01 * k for k in range(len(PART_FINE))])):
+        _write_design(root, "runs/dr", h, freqs=grid, v_specs=[_W] * len(grid), re_z=z)
 
     # ledger: a9 carries di_source=cuts_estimate; c5 carries size utilisation 1.2
     led = root / "runs/ledgers/di"
@@ -878,15 +887,34 @@ def test_no_response_caveat_and_legacy(di_repo):
     assert "NO_RESPONSE" in codes and "LEGACY_WIDTH_ONLY" in codes
 
 
-def test_rez_ripple_symptom_typed(di_repo):
+def _ripple(di_repo, key):
     root, snap = di_repo
-    # a design with a narrow dip in Re(z): ripple_flags must flag it; the finding reports it
-    root2, snap2 = di_repo
-    key = "runs/da/designs/a2aaaaaaaaaa"
-    goal = _goal(BAND, CORR_H, CORR_V, loading={"z_min": 0.7, "band_hz": list(BAND)})
-    rep = diagnose(snap2, root2, _obs_ref(snap2, key), goal)
-    f = _one(rep, "REZ_RIPPLE")
-    assert f["status"] == "not_observed" and f["measure"]["n_flags"] == 0
+    rep = diagnose(snap, root, _obs_ref(snap, key), _goal(BAND, CORR_H, CORR_V))
+    return rep, _one(rep, "REZ_RIPPLE")
+
+
+def test_a_ripple_is_reported_where_the_sweep_can_show_it(di_repo):
+    _, f = _ripple(di_repo, "runs/dr/designs/r1aaaaaaaaaa")
+    assert f["status"] == "observed" and f["measure"]["n_flags"] >= 1
+    dip = min(f["measure"]["flags"], key=lambda x: x["residual_db"])
+    assert dip["kind"] == "dip" and dip["f_hz"] == pytest.approx(FINE[30])
+
+
+def test_no_ripple_is_claimed_only_for_the_points_that_could_show_one(di_repo):
+    _, f = _ripple(di_repo, "runs/dr/designs/r2aaaaaaaaaa")
+    inside = [x for x in FINE[1:-1] if BAND[0] <= x <= BAND[1]]
+    assert f["status"] == "not_observed" and f["measure"]["n_checked"] == len(inside)
+    assert f["band_hz"] == [pytest.approx(inside[0]), pytest.approx(inside[-1])]
+    _, f = _ripple(di_repo, "runs/dr/designs/r3aaaaaaaaaa")
+    assert f["status"] == "not_observed" and f["band_hz"][0] == pytest.approx(4000.0, rel=0.01)   # not the whole goal band
+
+
+def test_a_search_grid_cannot_say_there_is_no_ripple(di_repo):
+    """Until 2026-12-24 this grid reported "not observed": 1/3-octave points were never close enough to flag anything."""
+    rep, f = _ripple(di_repo, "runs/da/designs/a2aaaaaaaaaa")
+    assert f["status"] == "unsupported" and f["missing"] == ["grid_too_coarse_for_ripple"]
+    assert f["measure"]["point_gap_oct"] == pytest.approx(1 / 3, abs=1e-3) and "n_flags" not in f["measure"]
+    assert rep["summary"]["unsupported"] >= 1
 
 
 # --------------------------------------------------------------------------- hypotheses

@@ -8,7 +8,7 @@ import { tip } from "./glossary.js";
 import { drawBeam, drawDi, drawLoad, drawMaps, drawOnAxis, drawWall, hornKeyHtml, hzLimits, mapToggleHtml, mapView } from "./horn_charts.js";
 import { corridorEdges, corridorOf, diRange, hornLabel, loadsFrom, methodWords, sideBeams } from "./horn_page.js";
 import { paramTipHtml } from "./paramtips.js";
-import { shapeExtent, shapeSvg } from "./run_page.js";
+import { shapeExtent, shapeSvg, swingText } from "./run_page.js";
 import { TRAY_COLORS, slotsFor } from "./tray.js";
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -47,6 +47,7 @@ export function compareTableHtml(models, { gen = "" } = {}) {
     [tip("dims", "W × H × D"), "", m => { const d = m.o.dims_mm || m.run?.dims; return d ? `${d.map(v => Math.round(v)).join(" × ")} mm` : NONE; }],
     ["V at 900 Hz", "What a woofer has to meet if you cross near 900 Hz", m => { const v = m.hold.v_900_deg; return num(v) ? (v >= 180 ? "180°+" : `${v.toFixed(0)}°`) : NONE; }],
     ["Loads from", "From this frequency up the throat resistance stays above 0.7 of ρc", loads],
+    [tip("load_swing", "Load swing"), "", m => { const x = swingText(m.swing); return `${x.value}${x.value === "none" ? "" : `<br><span class="muted">${esc(x.note)}</span>`}`; }],
     [tip("di_db", "Directivity"), "Lowest to highest over 0.9–8 kHz", di],
     ["Side beams", "Level outside the main beam, from the stored cuts", m => sideBeams(m.o, m.c)],
     [`${tip("J", "Score")}${same ? "" : ` <span class="cmp-warn">not comparable</span>`}`, same ? "Same brief and version: lower is better" : "These scores answer different briefs or score versions",

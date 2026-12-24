@@ -105,11 +105,13 @@ const CSS = `
 .ex-res-head p{margin:0}.ex-res-left{color:var(--muted);font-size:.82rem}.ex-res-left a{color:var(--label)}
 .ex-res-tools{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .ex-res-tools .ex-pager{margin:0}
-.ex-tbl .beam-spark{width:120px;height:30px}
+.ex-tbl .beam-spark{width:120px;min-width:84px;height:30px}
+@media (max-width:1699px){.ex-tbl .hold-bar{width:38px}}
 .ex-tbl td{vertical-align:middle;padding-top:3px;padding-bottom:3px}
-.ex-tbl-name{max-width:min(34vw,420px);overflow:hidden;text-overflow:ellipsis}
+.ex-tbl-name{max-width:min(18.5vw,420px);overflow:hidden;text-overflow:ellipsis}
 .ex-tbl-name a{font-weight:600;color:var(--ink);text-decoration:none}.ex-tbl-name a:hover{color:var(--accent);text-decoration:underline}
-.ex-tbl th a{color:inherit;text-decoration:none;white-space:nowrap}
+.ex-tbl th{white-space:normal;vertical-align:bottom}
+.ex-tbl th a{color:inherit;text-decoration:none}
 .ex-tbl th a:hover{color:var(--accent)}
 .ex-tbl th[aria-sort] a{color:var(--accent)}
 .ex-viewtoggle .btn.ex-on{background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
@@ -276,7 +278,7 @@ export const FIELDS = ["w_max","h_max","d_max","w_min","h_min","d_min","family",
                 "cohort","dedup","size_basis","band_lo","band_hi","h_lo","h_hi","v_lo","v_hi","corridor_min_frac",
                 "corridor_min_wfrac","max_gap_oct","require_endpoints","no_multilobe","rank","sort","pref","rho",
                 "px","py","page","page_size","show","gen","one_per","run","width_basis","max_outside_db","max_balloon_outside_db",
-                "load_threshold","load_dwell","load_onset_max","conv","distance","source_motion","horn","view","cmp",
+                "load_threshold","load_dwell","load_onset_max","load_swing_max","conv","distance","source_motion","horn","view","cmp",
                 "tab","goal","inv","pr","g_band_lo","g_band_hi","g_h_lo","g_h_hi","g_v_lo","g_v_hi",
                 "g_max_gap_oct","g_width_basis","g_load_threshold","g_di_slope","g_di_slope_tol"];
 
@@ -343,12 +345,12 @@ const SORT_SHORT = {home_fit_deg: "Home two-way fit", h_wobble_deg: "H wobble", 
   width_mm: "Width", height_mm: "Height", depth_mm: "Depth", box_volume_l: "Box volume",
   f_load_hz: "Loading frequency", di_slope_db_per_dec: "DI slope (stored)", di_mean_db: "Mean DI (stored)",
   di_band_mean_db: "Mean DI over the band", di_band_slope_db_per_dec: "DI slope over the band",
-  outside_peak_db: "Strongest side beam", loading_onset_hz: "Loading onset"};
+  outside_peak_db: "Strongest side beam", loading_onset_hz: "Loading onset", load_swing_db: "Load swing"};
 
 // Filters inside "More filters": counted on the closed summary so an active one is never hidden.
 const MORE_FIELDS = ["w_min","h_min","d_min","size_basis","band_lo","band_hi","h_lo","h_hi","v_lo","v_hi",
   "corridor_min_frac","corridor_min_wfrac","max_gap_oct","width_basis","max_outside_db","require_endpoints","no_multilobe",
-  "distance","source_motion","load_onset_max","load_threshold","evidence","cohort","grade_max","method","dedup","pref","px","py"];
+  "distance","source_motion","load_onset_max","load_swing_max","load_threshold","evidence","cohort","grade_max","method","dedup","pref","px","py"];
 const MORE_DEFAULTS = {size_basis: "browse", width_basis: "legacy", source_motion: "any", evidence: "measured", cohort: "all"};
 // The server applies these when a field is absent, so leaving them out keeps the link short and the query identical.
 const FORM_DEFAULTS = {...MORE_DEFAULTS, tier: "any", rank: "sort"};
@@ -393,7 +395,7 @@ function formHtml(meta, q, {guideHref = "", guide = false} = {}) {
     ${q.get("run") ? `<span class="ex-run-scope">Only run <a href="#/run/${esc(q.get("run"))}">${esc(q.get("run"))}</a>
       <input type="hidden" name="run" value="${esc(q.get("run"))}"><button type="button" class="linkish" id="ex-run-clear" aria-label="search every run again">✕</button></span>` : ""}
   </div>
-  <details class="ex-filters"><summary>More filters${more.length ? ` <b>(${more.length} active: ${esc(more.join(", "))})</b>` : ""}</summary><div class="ex-filter-grid">
+  <details class="ex-filters"><summary>More filters${more.length ? ` <b>(${more.length} active: ${esc(more.join(", ").replaceAll("_", " "))})</b>` : ""}</summary><div class="ex-filter-grid">
   <fieldset><legend title="coverage corridor on the −6 dB beam width">How wide the sound spreads</legend>
     ${numIn("band_lo", "Check from", "Hz", q)}${numIn("band_hi", "Check up to", "Hz", q)}
     ${numIn("h_lo", "Wide: at least", "°", q)}${numIn("h_hi", "Wide: at most", "°", q)}
@@ -411,6 +413,7 @@ function formHtml(meta, q, {guideHref = "", guide = false} = {}) {
     ${sel("distance", "Observation distance", [["", "any (warn if mixed)"], ...(meta.distances || []).map(d => [String(d), d + " m"])], q.get("distance") || "")}
     ${sel("source_motion", "Source motion", [["any", "any"], ["normal", "normal (breathing cap)"], ["axial", "axial (rigid piston)"]], q.get("source_motion") || "any")}
     ${numIn("load_onset_max", "Loading onset at most", "Hz", q)}
+    ${numIn("load_swing_max", "Load swing at most", "dB", q, "0.5")}
     ${numIn("load_threshold", "Loading threshold Re(z/ρc) ≥", "", q, "0.05")}
     <details><summary class="ex-help">What loading means here</summary><p class="ex-help">Widths and DI are finite-radius pressures at the recorded distance (2 m and 10 m exist); a ranking that mixes them is flagged. Loading is Re(z_throat)/ρc, sustained from the onset upward (default 0.7, 2 bins), from the stored throat impedance; it depends on the source model, not the distance.</p></details>
   </fieldset>
@@ -778,9 +781,9 @@ function pagerHtml(r, where) {
       <button class="btn" type="button" data-page-step="1" aria-label="next page"${r.has_more ? "" : " disabled"}>→</button></div>`;
 }
 
-const TABLE_SORTS = {home_fit_deg: 1, h_wobble_deg: 1, v_wobble_deg: 1, width_mm: 1, height_mm: 1, depth_mm: 1};
+const TABLE_SORTS = {home_fit_deg: 1, h_wobble_deg: 1, v_wobble_deg: 1, load_swing_db: 1, width_mm: 1, height_mm: 1, depth_mm: 1};
 
-function tableHtml(r, q, selKey) {
+export function tableHtml(r, q, selKey) {
   const rk = r.ranking, bySort = rk.mode && !rk.mode.startsWith("pref") ? rk.key : null;
   const isCorr = r.query.h_lo != null || r.query.v_lo != null, ranked = !q.get("show") || q.get("show") === "ranked";
   const target = goalWindow(r.query), extraSort = !bySort || !TABLE_SORTS[bySort];
@@ -799,6 +802,7 @@ function tableHtml(r, q, selKey) {
       <td>${holdPlaneHtml(x.home, "h", {window: target === HOME_WINDOW ? target : null, bar: true, letter: false})}</td>
       <td>${holdPlaneHtml(x.home, "v", {window: target === HOME_WINDOW ? target : null, bar: true, letter: false})}</td>
       <td class="num">${x.home?.v_900_deg == null ? "–" : x.home.v_900_deg >= 180 ? "180+" : fmt(x.home.v_900_deg, 0)}</td>
+      <td class="num">${fmt(x.load_swing_db, 1)}</td>
       <td class="num">${d ? fmt(d[0], 0) : "?"}</td><td class="num">${d ? fmt(d[1], 0) : "?"}</td><td class="num">${d ? fmt(d[2], 0) : "?"}</td>
       ${extraSort ? `<td class="num">${x.sort_value == null ? "–" : fmt(x.sort_value, 3)}</td>` : ""}
       ${isCorr ? `<td class="num">${cr.frac != null ? `${fmt(cr.wfrac_band, 2)} / ${fmt(cr.frac, 2)} / ${fmt(cr.worst_dev, 0)}°` : esc(cr.status || "")}</td>` : ""}
@@ -809,6 +813,7 @@ function tableHtml(r, q, selKey) {
   }).join("");
   return `<div class="tbl-wrap"><table class="compact ex-tbl"><thead><tr><th title="compare">⊕</th><th class="r">#</th><th>Horn</th><th>H, V width</th>
       ${th("h_wobble_deg", "H holds", "mean −6 dB width over 0.9–8 kHz ± rms wobble about it. Click to sort by wobble; the tick on the bar is 5°.", "")}${th("v_wobble_deg", "V holds", "mean −6 dB width over 1.6–8 kHz ± rms wobble about it. Click to sort by wobble; the tick on the bar is 5°.", "")}<th class="r" title="vertical −6 dB width near 900 Hz">V at 900</th>
+      ${th("load_swing_db", "Load swing", "dB. How far throat resistance falls back after a peak, 700 Hz–8 kHz: a sign of sound coming back down the horn. Click to sort.")}
       ${th("width_mm", "W mm")}${th("height_mm", "H mm")}${th("depth_mm", "D mm")}
       ${extraSort ? `<th class="r" title="${esc(rk.label)}">${esc(SORT_SHORT[rk.key] || "match R")}</th>` : ""}
       ${isCorr ? "<th class='r' title='share of the band inside your range / share of sampled frequencies inside / worst miss'>coverage fit</th>" : ""}<th class="r" title="each run's own score, for its own goal and version. Not comparable between runs.">Run J</th>${
@@ -1534,10 +1539,11 @@ const SHORT_METHOD = m => !m ? "origin unknown"
       verification: "re-check"})[m] || m;
 
 /** The facts a card adds to the angles: size, the vertical opening at the crossover, and anything the search asked about. */
-function whyHtml(x) {
+export function whyHtml(x) {
   const bits = [], g = x.home, d = x.dims_mm;
   if (d) bits.push(`<b>${fmt(d[0], 0)} × ${fmt(d[1], 0)} × ${fmt(d[2], 0)}</b> mm`);
   if (g?.v_900_deg != null) bits.push(`V ${g.v_900_deg >= 180 ? "180° or more" : fmt(g.v_900_deg, 0) + "°"} at 900 Hz`);
+  if (x.load_swing_db != null) bits.push(`load swing ${fmt(x.load_swing_db, 1)} dB`);
   const c = x.corridor;
   if (c && c.wfrac_band != null) bits.push(`inside your range over ${fmt(c.wfrac_band * 100, 0)} % of the band` +
                                            (c.worst_dev > 0.5 ? `, worst miss ${fmt(c.worst_dev, 0)}°` : ", never outside"));

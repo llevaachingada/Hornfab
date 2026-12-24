@@ -361,14 +361,16 @@ export function findingHtml(f, selected = false) {
   const hid = `di-hyp-${f.id || "unknown"}`;
   // diFindingTitle() is fixed wording plus server numbers only (no user strings), so it is
   // inserted as-is; that keeps the apostrophes of the frozen wording readable in both a11y and text.
-  const title = diFindingTitle(f);
+  const title = diFindingTitle(f), oct = v => `1/${Math.round(1 / v)} octave`;
+  const cannot = f.missing?.includes("grid_too_coarse_for_ripple") && m.point_gap_oct && m.max_width_octaves
+    ? `The closest solved points are ${oct(m.point_gap_oct)} apart and this check needs ${oct(m.max_width_octaves)}. The Overview's load swing shows the broad rise and fall.` : "";
   return `<article class="di-finding${selected ? " di-finding-sel" : ""}" data-finding-id="${esc(f.id || "")}"
       data-status="${esc(f.status || "")}" data-plane="${esc(f.plane || "")}">
     <div class="di-finding-head" tabindex="0" role="button" aria-label="${title}">
       <p class="di-finding-title">${statusPill(f.status)} <span>${title}</span></p>
       <p class="di-finding-where">${esc(diBand(f.band_hz))} · ${esc(DI_POSITION[f.position] || "position not recorded")}</p>
     </div>
-    <p class="di-finding-nums">${[devs.join(" · "), bins].filter(Boolean).join(" · ") || "No numbers recorded."}</p>
+    <p class="di-finding-nums">${[devs.join(" · "), bins].filter(Boolean).join(" · ") || cannot || (m.n_checked ? `${m.n_checked} solved points are close enough together to show one.` : "No numbers recorded.")}</p>
     <p class="di-help">${[basis, support].filter(Boolean).join(" · ")}</p>
     ${method ? `<p class="di-help">Method: ${method}</p>` : ""}
     <p class="di-finding-actions">

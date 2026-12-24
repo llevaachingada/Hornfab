@@ -1404,3 +1404,103 @@
   what_source_actually_establishes: "Two-dimensional (planar/cylindrical) FEM Helmholtz horn shape optimisation; transmission efficiency monitored by back-reflections into the feeding waveguide; far-field directivity from an integral expression; adjoint gradients; efficiency optimisation also improves directivity, but explicit directivity requirements are associated with substantial efficiency loss."
   what_it_does_not_establish: "Not a proof that normalised Re(z) from a curved source cap is efficiency or reflection; no 3-D, no 0.5/0.15 thresholds, no 900-5600 Hz band. The reported efficiency-vs-directivity trade-off limits joint-optimisation optimism."
   verified_on: 2026-12-11
+
+- id: SRC-TOOLE-JAES-2015-0064
+  type: journal_article
+  title: "The Measurement and Calibration of Sound Reproducing Systems"
+  year: 2015
+  identity:
+    doi: 10.17743/jaes.2015.0064
+    authors: Floyd E. Toole
+    venue: "Journal of the Audio Engineering Society 63(7/8):512-541 (July/August 2015)"
+    landing_url: https://linkwitzlab.com/Toole-Room%20calibration.pdf
+  aliases: ["Toole 2015", "Toole room calibration"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-24', note: "author copy on linkwitzlab.com read as text: Fig. 20-21 discussion of resonances (p. 534) and question 4 on frequency resolution", proof: "public URL https://linkwitzlab.com/Toole-Room%20calibration.pdf fetched 2026-12-24, sha256 0f7408126641a2e2b9de595bf46d2a389832e04c31b703ae75e5e6e803aa763f; quotes in docs/research/THROAT_RESONANCE_2026-12-24.md"}
+  dossier_refs:
+    - docs/research/THROAT_RESONANCE_2026-12-24.md
+  independence_group: toole_olive_resonance_line
+  what_source_actually_establishes: "The spectral bump, not the ringing, is the most reliable indicator that a resonance is audible; a broad (low-Q) one dominates; high resolution, e.g. 1/20 octave, is needed to reveal and characterise resonances; minimum-phase transducer resonances can be corrected with matched parametric filters when centre frequency and Q are known from high-resolution data."
+  what_it_does_not_establish: "No horn-specific threshold, no dB limit for a throat-impedance swing, and no statement about simulated on-axis or impedance curves."
+  verified_on: 2026-12-24
+
+- id: SRC-NORELAND-UMINF-10-1
+  type: technical_report
+  title: "An efficient loudspeaker horn designed by numerical optimization: an experimental study"
+  year: 2010
+  identity:
+    authors: D. Noreland, R. Udawalpola, P. Seoane, E. Wadbro, M. Berggren
+    venue: "Report UMINF 10.1, Department of Computing Science, Umea University (January 2010)"
+    landing_url: https://webapps.cs.umu.se/uminf/reports/2010/001/part1.pdf
+  aliases: ["Noreland et al. 2010", "UMINF 10.01"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-24', note: "part 1 read as text: abstract, introduction, optimisation set-up", proof: "public URL https://webapps.cs.umu.se/uminf/reports/2010/001/part1.pdf fetched 2026-12-24, sha256 64aea5ded77841fae802eed6b06640c43ae63241a08ad88ba1a42e5b7056adec; quotes in docs/research/THROAT_RESONANCE_2026-12-24.md"}
+  dossier_refs:
+    - docs/research/THROAT_RESONANCE_2026-12-24.md
+    - docs/handoffs/THROAT_LOADING_SOFT_OBJECTIVE_SENIOR_HANDOFF_2026-12-16.md#L30
+  independence_group: udawalpola_berggren_horn_optimisation_line
+  what_source_actually_establishes: "Horn resonances are heard as a coloration and are worth reducing; linear filters can counteract them, but each system must be tuned individually. An axisymmetric horn for a 1.5-inch driver was optimised for the least reflection at 31 frequencies, 12 per octave from 1.6 to 9.05 kHz, built, and measured close to the ideal throat impedance."
+  what_it_does_not_establish: "Efficiency objective only: no beam-width target, one axisymmetric horn, and nothing below 1.6 kHz. It sets no limit for how much swing is acceptable."
+  verified_on: 2026-12-24
+
+- id: SRC-KOLBREK-AUDIOXPRESS-2008
+  type: magazine_article
+  title: "Horn Theory: An Introduction, Parts 1 and 2"
+  year: 2008
+  identity:
+    authors: Bjorn Kolbrek
+    venue: "audioXpress, 2008 (two parts)"
+    landing_url: https://audioXpress.com/assets/upload/files/kolbrek2884.pdf
+  aliases: ["Kolbrek horn theory", "kolbrek2884", "kolbrek2885"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-24', note: "both parts read as text; part 2 at https://audioXpress.com/assets/upload/files/kolbrek2885.pdf", proof: "public URLs fetched 2026-12-24, sha256 fa9db71496bacf89cf6b33a237ca0e6fe5ff4d13f124fc3d7aefbb24c5389310 (part 1), 5034d5fce6a813357bae9a4c74d450d91357839cd06b1838792722083edb79aa (part 2); quotes in docs/research/THROAT_RESONANCE_2026-12-24.md"}
+  dossier_refs:
+    - docs/research/THROAT_RESONANCE_2026-12-24.md
+  what_source_actually_establishes: "Tutorial statement that strong reflections show as large variations of throat impedance and imply standing waves; peaks move closer together in a longer horn; directivity control often costs driver loading; a flat response does not guarantee a clean impulse response; some hypex flares have a throat peak of their own."
+  what_it_does_not_establish: "A tutorial, not an experiment: no measured limits, and nothing about modern free-form horns."
+  verified_on: 2026-12-24
+
+- id: SRC-POST-HIXSON-1994
+  type: thesis
+  title: "A Modeling and Measurement Study of Acoustic Horns"
+  year: 1994
+  identity:
+    authors: John T. Post, Elmer L. Hixson
+    venue: "Electroacoustics Research Laboratory, The University of Texas at Austin (May 1994)"
+    landing_url: https://audioroundtable.com/misc/post_hixson_horns.pdf
+  aliases: ["Post & Hixson 1994"]
+  access_status: relevant_sections_read
+  rights: unknown
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-24', note: "read as text: throat impedance results for exponential and tractrix horns", proof: "public URL https://audioroundtable.com/misc/post_hixson_horns.pdf fetched 2026-12-24, sha256 aff355eb67794a2d3d1424ba630093fb3b7ccb267258a7ddfef39f777828aca6; quotes in docs/research/THROAT_RESONANCE_2026-12-24.md"}
+  dossier_refs:
+    - docs/research/THROAT_RESONANCE_2026-12-24.md
+  what_source_actually_establishes: "Measured: an exponential horn that ends abruptly shows much larger throat-impedance ripples than a tractrix horn, whose rapidly flaring mouth reflects less and gives a more monotonic throat impedance."
+  what_it_does_not_establish: "Classical profiles only; no listening test and no audibility limit."
+  verified_on: 2026-12-24
+
+- id: SRC-AARTS-2610-20371
+  type: preprint
+  title: "Continued fractions and passive ladder networks for acoustic impedances: the baffled piston and the horn"
+  year: 2026
+  identity:
+    arxiv: '2610.20371'
+    authors: Ronald M. Aarts
+    venue: "arXiv eess.AS, version 1 of 2026-10-14; not peer reviewed at that date"
+    landing_url: https://arxiv.org/abs/2610.20371
+  aliases: ["Aarts 2026"]
+  access_status: relevant_sections_read
+  rights: open_license
+  access_observations:
+    - {level: relevant_sections_read, 'on': '2026-12-24', note: "HTML version: start of paper and section 8 (throat impedance of a finite exponential horn)", proof: "public URL https://arxiv.org/html/2610.20371v1 read 2026-12-24; quotes in docs/research/THROAT_RESONANCE_2026-12-24.md"}
+  dossier_refs:
+    - docs/research/THROAT_RESONANCE_2026-12-24.md
+  what_source_actually_establishes: "Above cut-off the throat impedance of a finite horn oscillates around the infinite-horn curve because the mouth reflects part of the wave, and the ripple depends strongly on the mouth model."
+  what_it_does_not_establish: "One 0.8 m exponential horn, analytic models only; no relation between ripple spacing and horn length is given."
+  verified_on: 2026-12-24

@@ -3082,3 +3082,17 @@ the case directory and the verified request. No further decision is needed on th
 1. Filed docs/handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md: factual map of CMA-ME GUI connectors, Explorer/DI layout and workflows, explore->select->improve exits, QD v2 shapes/semantics, reusable seams and open design decisions. The previously untracked packet (00_RUNBOOK/01_DESIGN/02_BRIEFS/verify_steps.json) is tracked in the same commit.
 2. Routing updated in the same commit: CONTINUITY, ISSUES (open QD-GUI decisions), INDEX, CODE_MAP, ACTIVE_STATE, START_HERE. No code, GPU, queue or objective change; QD v2 GUI implementation remains unbuilt and the priced verification proposal remains NOT AUTHORIZED.
 3. Senior-agent entry for any QD GUI work: the map first, then 01_DESIGN.md/00_RUNBOOK.md in the same folder. Watch the named hazards: generation-less compare-tray keys, gen-dropping #/hw/quick?horn=, and QD rows carrying no score_id (join identity from snapshot/replay, never pool contexts).
+
+### 2026-12-24 - throat-load swing, and a design check that reported "not seen" without looking
+
+1. `design_intelligence/diagnose.py::_rule_ripple` returned "not observed" for sweeps whose points are too far apart to show a
+   ripple. Rule R-RIPPLE needs points at most 1/10 octave apart; 539 of 64,891 archived solves have that. It now reports only the
+   points it could test, or "unsupported" with `grid_too_coarse_for_ripple` and the point spacing. `tests/test_di_diagnose.py`
+   held one test that expected the old answer; it was replaced, not loosened. `RULEBOOK_VERSION` is unchanged: the rule text
+   always asked for this, only the code did not. The clarification in 02_SCIENCE_RULEBOOK.md is dated.
+2. `explorer/query.py::_relaxations` ignored a limit of 0 when naming what blocks a search, because `0 == False`.
+3. New report-only number, `metrics/throat_swing.py`. No objective reads it and no gate uses it. Archive numbers, sources and three
+   decisions for the owner: docs/research/THROAT_RESONANCE_2026-12-24.md. Decision 2 (a soft term under a new score name) needs
+   an A/B on the GPU and the owner's approval; nothing of it is in the code.
+4. `tools/analysis/throat_swing_report.py` borrows `load_match.py` from the 2026-12-14 evidence folder for the experimental loading
+   cost L. If that script is promoted into the package, point the tool at the promoted version.

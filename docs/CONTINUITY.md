@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-24 12:20 ET - Resonances: throat-load swing shown, scoring only proposed
+
+- **Owner question:** are resonances scored, shown and considered enough? Answer: not in scoring, and not in the app until now.
+  [What the solves show, sources, three owner decisions](research/THROAT_RESONANCE_2026-12-24.md).
+- **New number:** "load swing", the largest fall of throat resistance after a peak, 700 Hz to 8 kHz (`metrics/throat_swing.py`). On the
+  horn, run, Runs and Compare pages, and sortable and filterable in the Explorer. Report only: no score term, no gate, no pass mark.
+- **Fixed:** the design check "ripple in throat loading: not seen" was given for solves whose points are too far apart to show one (all but
+  539 of 64,891). It now says which points it could check, or that it can't check.
+- **Archive numbers** (published data, 25,636 readable solves): median 1.0 dB, 18% at 3 dB or more; no relation to scores v7, v10, v11, and none
+  to the home fit. [Output](evidence/throat_resonance_2026-12-24/README.md), `tools/analysis/throat_swing_report.py`.
+- **Library:** five sources added to `docs/knowledge/sources.yaml` with reading level and file hash.
+- **Needs the owner:** (1) fine sweep of finalists, (2) A/B of a soft swing term under a new score name, (3) 2000 and 7053 Hz in new briefs. Nothing
+  was launched. No scoring, solver, brief or launch change. [Pictures and checks](evidence/gui_refresh_2026-12-24/README.md), section 5.
+- **Tests:** 9,053 passed, 111 skipped with the CI settings. One geometry test (`test_throat_sculpt_geometry.py`) lost its worker to a memory
+  limit in that run; its file passes alone (11 of 11) and neither it nor its code changed. Cause filed in ISSUES.
+
 ## 2026-12-24 11:12 ET - GUI refresh 4: horn page, compare list, side-by-side page
 
 - **Horn page** (`#/explorer?horn=`): the same reading order as the run page. Header on every tab (angle held, size, score with its

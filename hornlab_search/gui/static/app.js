@@ -32,7 +32,8 @@ import { mountTrayDock, trayButtonHtml } from "./tray.js";
 import { favoritesOfRun, wireFavoriteStar } from "./favorites.js";
 import { holdPlaneHtml, wireBeamHover } from "./beam.js";
 import { costSentence, heldBy, heldSentence, holdTilesHtml, hornKey, hornLink, midCutHtml, paramTableHtml, runDesignsHtml, runDesignsNote, runWindow,
-         scoreTableHtml } from "./run_page.js";
+         loadFigHtml, scoreTableHtml, swingText, swingTileHtml } from "./run_page.js";
+import { swingMark } from "./horn_charts.js";
 
 // ── XSS helper ─────────────────────────────────────────────────────
 function esc(s) {
@@ -2178,6 +2179,7 @@ const RUN_SORTS = {
   steady: ["Steadiest beam", _worseWobble, false],            // judged on each run's worse plane
   h:      ["Steadiest horizontal", r => r.hold?.h_wobble, false],
   v:      ["Steadiest vertical", r => r.hold?.v_wobble, false],
+  load:   ["Evenest throat load", r => r.load_swing?.db, false],
   size:   ["Smallest horn", _runBox, false],
   score:  ["Best score, by brief", r => r.best_j, false],
   change: ["Most improved on its start", _runGain, true],
@@ -2240,12 +2242,13 @@ function runRowHtml(r, fav, sort = "active") {
       : r.has_inline_verify || r.has_verify_runs ? `<span class="run-ok" title="Some of its designs were re-solved at higher resolution" aria-label="has verified designs">✓<span> verified</span></span>` : "",
     !study && r.study_href ? `<a class="pill" href="${esc(r.study_href)}" title="${esc(r.study_detail || "The study this run belongs to")}">study</a>` : ""].join("");
   const score = `<span class="run-score"><span class="muted">${esc(String(r.score_label || "").replace(/^J (v\d+)$/, "$1"))}</span> <b>${fmt(r.best_j)}</b></span>`;
-  const ch = study ? "–" : betterPct(r.seed_j, r.best_j);
+  const ch = study ? "–" : betterPct(r.seed_j, r.best_j), load = swingText(r.load_swing);
   return `<tr class="run-row${live ? " run-live" : !study && ch === "no change" && r.n > 1 ? " row-flat" : ""}" data-href="${esc(href)}">
     <td class="cut" title="started ${esc(r.started || "–")}, last result ${esc(r.last || "–")}">${live ? `<span class="live-dot" title="writing results now">●</span> ` : ""}${esc(whenText(sort === "date" ? r.started : r.last || r.started))}</td>
     <td><div class="run-name"><a href="${esc(href)}" title="${esc(r.name)} (${esc(r.id)})">${esc(r.name)}</a>${favoriteMarkHtml(fav)}${short ? `<span class="mono muted">${short}</span>` : ""}${
       !study && r.best_hash && r.hold ? trayButtonHtml(hornKey(r.id, r.best_hash), `${r.name} · ${String(r.best_hash).slice(0, 6)}`, { small: true }) : ""}${tags ? `<span class="run-tags">${tags}</span>` : ""}</div></td>
     <td>${holdPlaneHtml(r.hold, "h", { letter: false, bar: true })}</td><td>${holdPlaneHtml(r.hold, "v", { letter: false, bar: true })}</td>
+    <td class="r" title="${esc(load.note)}">${load.value}</td>
     <td class="r">${r.dims ? esc(dimStr(r.dims).replaceAll(" mm", "")) : "–"}</td>
     <td class="r" title="${esc(scoreIdentityLabel(r))}">${score}</td>
     <td class="r ${ch.endsWith("better") ? "good-text" : "muted"}" title="${study ? "A study has no starting design to compare with" : `start ${esc(r.seed_j < 900 ? fmt(r.seed_j) : "failed")}, best ${esc(fmt(r.best_j))}`}">${ch.replace(" %", "%")}</td>
@@ -2281,6 +2284,7 @@ function mountRunsList(ROOT, query) {
           <thead><tr>
             <th>Started</th><th>Name</th>
             <th data-sort="h">${tip("held_angle", "H held")}</th><th data-sort="v">${tip("held_angle", "V held")}</th>
+            <th class="r" data-sort="load">${tip("load_swing", "Load swing")}</th>
             <th class="r" data-sort="size">W × H × D mm</th>
             <th class="r" data-sort="score">${tip("J", "Score")}</th>
             <th class="r" data-sort="change">Change</th>
@@ -2294,7 +2298,7 @@ function mountRunsList(ROOT, query) {
   const $ = id => ROOT.querySelector("#" + id);
   const fields = [...ROOT.querySelectorAll(".runs-filter [name]")], tbody = $("runs-tbody");
   const heads = [...ROOT.querySelectorAll("#runs-table th")];
-  [["active", 0], ["name", 1], ["family", 8], ["brief", 9]].forEach(([k, i]) => { heads[i].dataset.sort = k; });
+  [["active", 0], ["name", 1], ["family", 9], ["brief", 10]].forEach(([k, i]) => { heads[i].dataset.sort = k; });
 
   const setOptions = (id, name, options) => {
     // A filter from the link stays selected even when no run has that value, so the empty list explains itself.
@@ -2321,12 +2325,12 @@ function mountRunsList(ROOT, query) {
     let room = all ? Infinity : RUN_ROWS_FIRST;
     const html = blocks.map(([heading, list]) => {
       const shown = list.slice(0, Math.max(0, room)); room -= shown.length;
-      return shown.length ? (heading ? `<tr class="run-group"><th colspan="10" scope="rowgroup">${esc(heading)} <span class="muted">· ${list.length} run${list.length === 1 ? "" : "s"}</span></th></tr>` : "")
+      return shown.length ? (heading ? `<tr class="run-group"><th colspan="11" scope="rowgroup">${esc(heading)} <span class="muted">· ${list.length} run${list.length === 1 ? "" : "s"}</span></th></tr>` : "")
         + shown.map(r => runRowHtml(r, favOf(r), f.sort)).join("") : "";
     }).join("");
     const filtered = rows.length < data.rows.length, hidden = all ? 0 : Math.max(0, rows.length - RUN_ROWS_FIRST);
-    tbody.innerHTML = html + (hidden ? `<tr><td colspan="10"><button type="button" class="btn" data-all>Show ${hidden.toLocaleString()} more</button></td></tr>` : "")
-      || `<tr><td colspan="10" class="muted" style="text-align:center;padding:24px">${data.rows.length ? `No run matches these filters. <button type="button" class="btn" data-clear>Clear them</button>`
+    tbody.innerHTML = html + (hidden ? `<tr><td colspan="11"><button type="button" class="btn" data-all>Show ${hidden.toLocaleString()} more</button></td></tr>` : "")
+      || `<tr><td colspan="11" class="muted" style="text-align:center;padding:24px">${data.rows.length ? `No run matches these filters. <button type="button" class="btn" data-clear>Clear them</button>`
         : `No runs in this folder yet. <a href="#/launch">Launch a search →</a>`}</td></tr>`;
     $("runs-count").innerHTML = filtered ? `${rows.length.toLocaleString()} of ${data.rows.length.toLocaleString()} · <button type="button" class="linkish" data-clear>clear filters</button>` : data.rows.length.toLocaleString();
     heads[0].textContent = f.sort === "date" ? "Started" : "Updated";      // the column shows what it is ordered by
@@ -6574,8 +6578,7 @@ async function viewRunDetail(id) {
         </div>
         <div class="fig">
           <h3>${tip("z_re", "Throat impedance")}</h3>
-          <div class="cap">Solid: resistance, near 1 ρc loads the driver well, below 0.7 poorly. Dashed: reactance, + is mass-like.</div>
-          <svg id="c-zre"></svg>
+          ${loadFigHtml(B.load_swing, `<svg id="c-zre"></svg>`)}
         </div>
         <!-- Off-axis response family (C13) -->
         <div class="fig">
@@ -6659,15 +6662,15 @@ async function viewRunDetail(id) {
   // Name the fidelity on every score: a screen "best" is not a verified best (GUI plan G12/F6).
   const tierWord = (sum.mode || d.mode) === "verify" ? "verify" : "screen";
   const inSmall = html => `<small style="font-family:var(--f-mono);font-size:0.6rem;color:var(--muted)">${html}</small>`;
-  const kpiHtml = ([k, v, cls, key]) => `<div class="kpi${key ? " kpi-key" : ""}"><span>${k}</span><b${cls ? ` class="${cls}"` : ""}>${v}</b></div>`;
+  const kpiHtml = ([k, v, cls, key, note]) => `<div class="kpi${key ? " kpi-key" : ""}"><span>${k}</span><b${cls ? ` class="${cls}"` : ""}>${v}</b>${note ? `<em>${note}</em>` : ""}</div>`;
   const lead = [
     [`${tip("dims", "Size")} ${inSmall("W×H×D mm")}`, sum.dims ? esc(dimsStr.replaceAll(" mm", "")) : "–"],
     [`${tip("J", tierWord === "verify" ? "Verified score" : "Screen score")} ${inSmall(esc(jVersionLabel(d)))}`, fmt(sum.best_j), "", "key"],
     ...(isVerify ? [] : [
-      ["Change vs start", ch, ch.endsWith("better") ? "good" : "", "key"],
-      [`${tip("J", "Start score")} ${inSmall(esc(jVersionLabel(d)))}`, fmt(sum.seed_j && sum.seed_j < 900 ? sum.seed_j : null)],
+      ["Change vs start", ch, ch.endsWith("better") ? "good" : "", "key", sum.seed_j && sum.seed_j < 900 ? `it started at ${fmt(sum.seed_j)}` : "its start did not solve"],
     ]),
   ].map(kpiHtml);
+  lead.splice(1, 0, swingTileHtml(sum.load_swing));          // beside its size: what the horn does, before how it scored
   const kpis = [
     [`${tip("bw", "Coverage target")}`, coverTarget],
     [`${tip("band", "Band")}`, bandStr],
@@ -7100,7 +7103,7 @@ async function viewRunDetail(id) {
     chart(svg, {
       xlog: true, xlim, ylim: [zlo, zhi],
       yticks: ticks, xlabel: "Hz", ylabel: "×ρc", band,
-      refLines: [{ y: 1.0, label: "1 ρc" }, { y: 0.7, label: "0.7 ρc" }],
+      refLines: [{ y: 1.0, label: "1 ρc" }, { y: 0.7, label: "0.7 ρc" }, ...swingMark(B.load_swing)],
       hlines: [{ y: 0, color: css("--label") }],
       vlines: f0vline,
       series: [
@@ -7411,7 +7414,7 @@ async function viewRunDetail(id) {
   const termsBox = document.getElementById("c-terms");
   if (termsBox) {
     const bd = d.terms_seed || d.terms_best ? scoreBreakdownRows(d, w) : null;
-    termsBox.innerHTML = bd ? scoreTableHtml(bd.rows) : `<p class="muted">No scored design is stored for this run.</p>`;
+    termsBox.innerHTML = bd ? scoreTableHtml(bd.rows, { swing: B.load_swing }) : `<p class="muted">No scored design is stored for this run.</p>`;
     document.getElementById("terms-lead").textContent = bd ? costSentence(bd.rows) : "";
     document.getElementById("c-terms-sum").textContent = bd ? bd.sumLine : "";
   }

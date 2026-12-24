@@ -243,6 +243,12 @@ assert.ok(Array.isArray(E.FIELDS), "FIELDS must be exported for the URL test");
     REZ_RIPPLE: "Ripple in throat loading",
     SIZE_OVER_ENVELOPE: "Larger than the goal's size envelope",
   };
+  // A sweep too coarse to show a ripple says so with its own spacing; a finer one says over which points it looked.
+  const ripple = more => render("ripple", E.findingHtml({ ...clone(FINDING), code: "REZ_RIPPLE", rule: "R-RIPPLE", hypotheses: [], ...more }, false));
+  const coarse = ripple({ status: "unsupported", missing: ["grid_too_coarse_for_ripple"], measure: { point_gap_oct: 1 / 6, max_width_octaves: 0.1 } });
+  assert.ok(coarse.includes("closest solved points are 1/6 octave apart") && coarse.includes("1/10 octave") && coarse.includes("load swing"), coarse);
+  const looked = ripple({ status: "not_observed", missing: [], measure: { n_flags: 0, n_checked: 11 }, band_hz: [4000, 8000] });
+  assert.ok(looked.includes("11 solved points are close enough together") && !looked.includes("octave apart"), looked);
   for (const [code, text] of Object.entries(titles)) {
     const f = { ...clone(FINDING), code, hypotheses: [] };
     const one = render("findingHtml:" + code, E.findingHtml(f, false));

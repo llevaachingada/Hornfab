@@ -27,6 +27,8 @@ from typing import Any
 import numpy as np
 import yaml
 
+from ..metrics.throat_swing import load_swing
+
 RUN_ID = re.compile(r"^[0-9]{8}T[0-9]{6}Z-[a-z]+-[0-9a-f]{6}$")
 CAMPAIGN_ID = re.compile(r"^campaign_[0-9]{8}T[0-9]{6}Z$")
 #: Path parts under ``runs/`` that are never themselves run directories and whose subtrees the
@@ -356,16 +358,16 @@ def run_summary(run_dir: Path, run_id: str | None = None) -> dict:
     sum_id = run_id or run_dir.name
     hit = _RUN_SUMMARY_CACHE.get(key)
     if stamp is not None and hit is not None and hit[0] == stamp:
-        # Re-read while there is nothing to show: a cache written before held angles were stored, or a
-        # response file that reached the disk after its row.
-        if (hit[1].get("hold") or {"reason": NO_RESPONSE}).get("reason") == NO_RESPONSE:
-            hit[1]["hold"] = _best_hold(run_dir, hit[1].get("best_hash"))
+        # The stamp says the run did not change. Read its best horn again all the same when the readings are defined
+        # differently now, or when there was nothing to read (a response file can reach the disk after its row).
+        if hit[1].get("reading") != READING or hit[1]["hold"].get("reason") == NO_RESPONSE:
+            hit[1].update(_best_reading(run_dir, hit[1].get("best_hash")))
         hit[1]["active"] = bool(nd_mtime is not None and (time.time() - nd_mtime) < 120.0)
         # The cached body was computed for this same directory; only the caller's display id can
         # differ (``_run_dirs`` may name a nested run by its relative path).
         return hit[1] if hit[1].get("id") == sum_id else dict(hit[1], id=sum_id)
     out = _run_summary(run_dir, sum_id)
-    out["hold"] = _best_hold(run_dir, out.get("best_hash"))
+    out.update(_best_reading(run_dir, out.get("best_hash")))
     out["active"] = bool(nd_mtime is not None and (time.time() - nd_mtime) < 120.0)
     if stamp is not None:
         _RUN_SUMMARY_CACHE[key] = (stamp, dict(out))
@@ -547,20 +549,22 @@ def _run_summary(run_dir: Path, run_id: str | None = None) -> dict:
 
 
 NO_RESPONSE = "no stored response for its best design"
+READING = 2         # bump when ``home_hold`` or ``load_swing`` is defined differently: summaries cached on disk outlive the code
 
 
-def _best_hold(run_dir: Path, best_hash: str | None) -> dict:
-    """The angle a run's best horn holds in each plane and its wobble, or ``{"reason": ...}``.
+def _best_reading(run_dir: Path, best_hash: str | None) -> dict:
+    """What a run's best horn does: ``hold``, its angle and wobble in each plane, and ``load_swing``. Each, or its reason.
 
-    ``explorer.query.home_hold`` owns the definition, so a run and its horn cannot show two angles.
+    ``explorer.query.home_hold`` and ``metrics.throat_swing.load_swing`` own the definitions, so a run and its horn cannot
+    show two numbers.
     """
     from ..explorer.query import home_hold
-    if not best_hash:
-        return {"reason": "no design solved yet"}
-    m = _read_json(run_dir / "designs" / str(best_hash) / "metrics.json")
+    m = _read_json(run_dir / "designs" / str(best_hash) / "metrics.json") if best_hash else None
     if not isinstance(m, dict):
-        return {"reason": NO_RESPONSE}
-    return clean(home_hold(m.get("freqs_hz"), m.get("bw_h_deg"), m.get("bw_v_deg")))
+        why = {"reason": NO_RESPONSE if best_hash else "no design solved yet"}
+        return {"reading": READING, "hold": why, "load_swing": dict(why)}
+    return clean({"reading": READING, "hold": home_hold(m.get("freqs_hz"), m.get("bw_h_deg"), m.get("bw_v_deg")),
+                  "load_swing": load_swing(m.get("freqs_hz"), m.get("z_throat_real"))})
 
 
 def _run_algorithm(rj: dict, cfg: dict) -> str:
@@ -998,6 +1002,7 @@ def design_curves_at(design_dir: Path, config_dir: Path, h: str) -> dict | None:
         "on_axis": _rnd(np.asarray(m["on_axis_db"], float) - np.nanmean(m["on_axis_db"]), 3),
         "rip_h": _rnd(m["ripple_h_db"], 3), "rip_v": _rnd(m["ripple_v_db"], 3),
         "z_re": _rnd(m["z_throat_real"], 3) if m.get("z_throat_real") is not None else None,
+        "load_swing": load_swing(m["freqs_hz"], m.get("z_throat_real")),
         "scalars": m.get("scalars") or {},
     }
     try:

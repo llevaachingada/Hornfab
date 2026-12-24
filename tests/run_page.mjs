@@ -111,6 +111,28 @@ const named = page.paramTableHtml([{ key: "throat_mm", lo: 20.5, hi: 44, best: 3
 assert.ok(named.includes('<abbr title="Throat">throat_mm</abbr>') && /20\.5.*44.*36/s.test(text(named)), "the raw key with its explanation, then low, high and best");
 assert.ok(text(page.paramTableHtml([])).includes("Not stored for this run"));
 
+// ── the throat load's fall after its peak ──────────────────────────
+const fell = { db: 8.39, peak_hz: 700, peak: 3.39, dip_hz: 1065, dip: 0.491, points: 13, gap_oct: 1 / 3, below: { hz: 643.3, r: 4.639 } };
+const inBand = { db: 6.1, peak_hz: 1763.2, peak: 2.0, dip_hz: 2573, dip: 0.49, points: 13, gap_oct: 1 / 3 }, never = { db: 0, points: 13, gap_oct: 1 / 12 }, unread = { reason: "solved 900-8000 Hz, which does not cover 700 Hz-8 kHz" };
+assert.deepEqual(page.swingText(fell), { value: "8.4 dB", note: "3.39 ρc at 700 Hz, 0.49 at 1.1 kHz" });
+assert.deepEqual([page.swingText(never).value, page.swingText(unread), page.swingText(null)], ["none", { value: "–", note: unread.reason }, { value: "–", note: "not measured" }], "no reading is a dash with its reason, never 0 dB");
+assert.equal(text(page.swingSentence(fell)), "Falls from 3.39 at 700 Hz to 0.49 by 1.1 kHz: a swing of 8.4 dB . Its peak, 4.64 at 643 Hz, is below the range counted.");
+assert.equal(text(page.swingSentence(inBand)), "Peaks at 2.00 near 1.8 kHz, then falls back to 0.49 by 2.6 kHz: a swing of 6.1 dB .");
+const figure = page.loadFigHtml(fell, "<svg></svg>");
+assert.ok(text(figure).includes("up to 1/3 octave apart; a narrower resonance could hide") && text(figure).includes("Dashed: reactance"));
+assert.equal(figure.replace(/<div class="cap">[^]*?<\/div>|<p[^]*?<\/p>/g, "").match(/<div>/g).length, 2, "words above and plot below: the figures of one row line up in three parts");
+assert.ok(text(page.loadFigHtml(unread, "<svg></svg>", { reactance: false })).includes("not read: solved 900-8000 Hz") && !page.loadFigHtml(unread, "").includes("could hide"));
+assert.ok(text(page.scoreTableHtml([{ key: "constancy", label: "Constancy", wLabel: "×1", best: 4.62 }], { swing: fell })).includes("No term measures the throat load's swing, 8.4 dB here."));
+for (const [what, rows, swing] of [["a score with a smoothness term", [{ key: "z_smooth", label: "Z", wLabel: "×1", best: 1 }], fell], ["an even load", terms.slice(0, 1), never], ["an unread load", terms.slice(0, 1), unread]])
+  assert.ok(!page.scoreTableHtml(rows, { swing }).includes("No term measures"), what);
+const loads = page.runDesignsHtml({ ...rep, designs: [horn("a", { load_swing: fell }), horn("b", { load_swing: never, why: ["even_load"] }), horn("c", { load_swing: unread })] }, { runId: "r" });
+assert.ok(text(loads).includes("Load swing") && text(loads).includes("8.4 dB") && text(loads).includes("evenest load") && loads.includes(`title="${unread.reason}"`));
+assert.ok(!table.includes("Load swing"), "no throat load in the folder: no empty column");
+const [bad, good, unknown] = [row("bad", { load_swing: fell }), row("good", { load_swing: never }), row("unknown", { load_swing: unread })];
+assert.deepEqual(flat(app.orderRuns([unknown, bad, good], "load")), ["good", "bad", "unknown"]);
+assert.deepEqual(flat(app.orderRuns([unknown, bad, good], "load", true)), ["bad", "good", "unknown"], "a run without a reading stays last either way");
+assert.ok(text(app.runRowHtml(bad, null)).includes("8.4 dB") && app.runRowHtml(unknown, null).includes(`title="${unread.reason}"`));
+
 // ── the readout under the pointer ──────────────────────────────────
 const frame = { X: x => x, Y: y => y, W: 100, H: 50, m: { l: 0, r: 0, t: 0, b: 0 }, series: [{ name: "best", color: "c", pts: [[10, 1], [20, null], [30, 3]] }, { name: "start", color: "d", pts: [[10, 5], [20, 6]] }] };
 assert.deepEqual(chartReadout(frame, 19), { x: 20, at: 20, rows: [{ name: "start", color: "d", dash: false, y: 6 }] }, "a line with no sample there is not read");

@@ -112,6 +112,11 @@ frequency and onsets come from the GoalRef (01 section 4.2).
 - `metrics.loading.ripple_flags(freqs, re_z)` -> `REZ_RIPPLE` `observed` (symptom). Mechanism candidates must
   include termination reflection **as a hypothesis only**, with the note "a reflection proxy is not localisation or
   proof" (spec section 3.D).
+- Clarified 2026-12-24 (01 section 4.3 applied, the rule itself is unchanged): `ripple_flags` can flag a sample only if
+  its nearer neighbour is within 0.1 octave; it now returns those samples as `testable_hz`. `not_observed` names their
+  span in `band_hz` and their number in `measure.n_checked`. With none of them in the band the finding is `unsupported`,
+  `missing: ["grid_too_coarse_for_ripple"]`, with the closest spacing in `measure.point_gap_oct`. Before this date such
+  a sweep was reported `not_observed` over the whole goal band, although nothing in it could have shown a ripple.
 
 ### R-SIZE (size is a trade-off, not a defect)
 
@@ -275,6 +280,9 @@ Investigation types, in the order they are considered:
    or `MECH_NUMERICAL_DISCRETIZATION` is the only hypothesis with evidence. Action: the existing Verify flow.
 2. `collect_data`: a finding is `incomplete` or `unsupported` because of missing arrays, sparse grid or censoring.
    Action text names exactly what is missing (for example "full-sphere balloon at verify fidelity").
+   Clarified 2026-12-24: `grid_too_coarse_for_ripple` stays on its finding and creates no item here. It is true of every
+   search grid, and a finer sweep of 32 horns moved their throat load by 0.9 dB at most
+   ([evidence](../../research/THROAT_RESONANCE_2026-12-24.md)).
 3. `registered_knob`, `record_edit_preview`, `cross_family_seed`, `two_parent_hybrid`: only for `observed` findings
    whose hypotheses include a mechanism with `applies` or `unknown` evidence and a geometry role that some operator
    with authority `active` or `conditional` carries.

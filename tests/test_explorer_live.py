@@ -690,6 +690,7 @@ def test_live_and_published_agree_on_every_filter(tmp_path):
     queries = [
         {},
         {"sort": "home_fit_deg"},
+        {"sort": "load_swing_db", "load_swing_max": "6"},
         dict(_BAND, width_basis="main_lobe", h_lo="60", h_hi="90", sort="corridor_worst_dev"),
         dict(_BAND, max_outside_db="-6", sort="outside_peak_db"),
         {"load_onset_max": "800", "load_threshold": "0.7", "load_dwell": "2",

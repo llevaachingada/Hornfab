@@ -156,7 +156,8 @@ def test_a_summary_cached_before_angles_existed_or_before_the_response_landed_is
         {"freqs_hz": F, "bw_h_deg": [80.0] * len(F), "bw_v_deg": [50.0] * len(F), "scalars": {}}))
     assert D.run_summary(run)["hold"]["h_deg"] == pytest.approx(80)        # the row did not change, the response file did
     for stamp, body in D._RUN_SUMMARY_CACHE.values():
-        body.pop("hold", None)                                            # a cache file from an older version
+        for key in ("hold", "load_swing", "reading"):
+            body.pop(key)                                                 # a cache file from an older version
     assert D.run_summary(run)["hold"]["v_deg"] == pytest.approx(50)
 
 

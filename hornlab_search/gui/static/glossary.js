@@ -65,6 +65,8 @@ export const TERMS = {
               long: "Pressure on axis at 2 m for constant diaphragm acceleration, shown relative to its own mean. Not a calibrated SPL." },
   z_re:     { label: "Throat resistance", unit: "×ρc", short: "Re Z at the throat, normalised",
               long: "Real part of the specific acoustic impedance at the throat over ρc. Near 1 = the horn loads the driver like an infinite tube; it falls toward 0 below the horn's cut-off." },
+  load_swing: { label: "Load swing", unit: "dB", short: "How far the throat load falls back after its peak",
+              long: "The largest fall of throat resistance after a peak, 700 Hz–8 kHz, in dB. A big one usually means a resonance: sound coming back from the mouth or from a step in the wall. The number does not say which, and a few flares peak like this on their own. For a given cone speed the output falls by the same amount; with 1.4-inch drivers, modelled, about two thirds of it is left. 0 = the load never falls back. The home scores (v7 to v11) do not count it." },
   polar:    { label: "Directivity isobars", unit: "dB", short: "Level vs frequency and angle",
               long: "Level relative to on-axis at 2 m: frequency across (log), angle up (+90° to −90°). Colours are 3 dB bands from −30 dB (navy) to 0 dB (dark red), and white lines mark every 3 dB; the heavier white line is −6 dB, the beamwidth edge. Hover for frequency / angle / level. Values between the solved frequencies are interpolated, so narrow features between them are not shown. Same style as Boundary Lab's isobar plots." },
 

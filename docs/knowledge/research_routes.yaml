@@ -228,6 +228,7 @@ routes:
     out_of_corpus_evidence:
       - "docs/evidence/directivity_review_2026-11-30"
       - "runs/*/fields (dense sweeps)"
+      - "docs/research/THROAT_RESONANCE_2026-12-24.md (throat-load swing: archive numbers, sources, open decisions)"
 
   - id: dome_bullet_tweeter
     question: "A dome or bullet-tweeter request: which radiator model applies, and what can a linear BEM not prove?"

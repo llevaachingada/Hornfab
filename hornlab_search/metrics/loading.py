@@ -945,6 +945,9 @@ def ripple_flags(freqs_hz, r, smooth_fraction=0.1, max_width_octaves=0.1) -> dic
 
     This is a descriptive screen, not a gate: it never changes a value and missing samples
     only make the baseline unknown (NaN residual) rather than zero.
+
+    ``testable_hz`` lists the samples a ripple could have been flagged at: a finite neighbour on each
+    side, the nearer one within ``max_width_octaves``. No flags means "no ripple" there and nowhere else.
     """
     f = validate_frequency_grid(freqs_hz)
     values = np.asarray(r, dtype=float)
@@ -967,6 +970,7 @@ def ripple_flags(freqs_hz, r, smooth_fraction=0.1, max_width_octaves=0.1) -> dic
             "status": "missing",
             "reason": "fewer than three finite samples",
             "max_width_octaves": float(max_width),
+            "testable_hz": [],
         }
 
     log_f = np.log2(f)
@@ -978,22 +982,23 @@ def ripple_flags(freqs_hz, r, smooth_fraction=0.1, max_width_octaves=0.1) -> dic
         baseline[i] = float(np.mean(values[window]))
         residual[i] = float(values[i] - baseline[i])
 
-    flags = []
+    flags, testable = [], []
     finite_idx = np.flatnonzero(finite)
     for pos in range(1, finite_idx.size - 1):
         i = int(finite_idx[pos])
         left = int(finite_idx[pos - 1])
         right = int(finite_idx[pos + 1])
+        width = min(
+            float(log_f[i] - log_f[left]), float(log_f[right] - log_f[i])
+        )
+        if width > max_width + 1e-12:
+            continue
+        testable.append(float(f[i]))
         left_slope = values[i] - values[left]
         right_slope = values[right] - values[i]
         if left_slope == 0.0 or right_slope == 0.0:
             continue
         if left_slope * right_slope >= 0.0:
-            continue
-        width = min(
-            float(log_f[i] - log_f[left]), float(log_f[right] - log_f[i])
-        )
-        if width > max_width + 1e-12:
             continue
         flags.append({
             "hz": float(f[i]),
@@ -1010,6 +1015,7 @@ def ripple_flags(freqs_hz, r, smooth_fraction=0.1, max_width_octaves=0.1) -> dic
         "status": "valid",
         "reason": None,
         "max_width_octaves": float(max_width),
+        "testable_hz": testable,
     }
 
 

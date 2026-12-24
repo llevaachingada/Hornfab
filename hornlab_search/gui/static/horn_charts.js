@@ -84,12 +84,18 @@ export const drawOnAxis = (svg, horns, { xlim, H = 260 } = {}) => lines(svg, hor
   spec: AXES.onAxis, H, xlim, ylabel: "dB", floor: null, refLines: [{ y: 0, label: "0 dB" }], none: "No on-axis level is stored.",
   ariaLabel: "On-axis response with its mean removed, against frequency" });
 
-/** Throat load. One horn shows resistance and reactance; several show resistance only, or the lines could not be told apart. */
-export function drawLoad(svg, horns, { xlim, H = 260 } = {}) {
+/** The load swing drawn on its curve: down to the dip, and level with the peak it is measured from. Nothing below half a
+ *  dB, where the mark would hide the line it explains. */
+export const swingMark = s => num(s?.db) && s.db >= 0.5
+  ? [{ pts: [[s.dip_hz, s.dip], [s.dip_hz, s.peak]] }, { pts: [[s.peak_hz, s.peak], [s.dip_hz, s.peak]], label: `falls ${s.db.toFixed(1)} dB` }] : [];
+
+/** Throat load. One horn shows resistance and reactance, with its load swing marked; several show resistance only, or the
+ *  lines could not be told apart. */
+export function drawLoad(svg, horns, { xlim, H = 260, swing = null } = {}) {
   const one = horns.length === 1 ? horns[0] : null, react = one?.r?.z_im?.map(v => v == null ? null : -v);
   return lines(svg, horns, "z_re", {
     spec: AXES.zrho, H, xlim, ylabel: "×ρc", none: "No throat impedance is stored.", unit: one ? "resistance" : "",
-    refLines: [{ y: 1, label: "1 ρc" }, { y: 0.7, label: "0.7 ρc" }], hlines: [{ y: 0, color: css("--label") }],
+    refLines: [{ y: 1, label: "1 ρc" }, { y: 0.7, label: "0.7 ρc" }, ...swingMark(one && swing)], hlines: [{ y: 0, color: css("--label") }],
     extra: react ? [{ pts: pts(one.r.freqs, react), color: css(one.color), w: 1.6, dash: true, name: "reactance" }] : [],
     ariaLabel: "Throat impedance as a share of rho c, against frequency" });
 }

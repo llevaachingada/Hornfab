@@ -139,3 +139,35 @@ The page says so. `tests/explorer_improve.mjs` section 19 looked for the old hea
 ![Horn page before](horn_before.jpg)
 ![Horn page after](horn_after.jpg)
 ![Compare after](compare_after.jpg)
+
+## 5. Resonances in the throat load: shown, sortable, and an honest design check
+
+Owner question of 2026-12-24. What it means, the sources and the scoring proposal: [the resonance note](../../research/THROAT_RESONANCE_2026-12-24.md).
+
+| Problem | Now |
+|---|---|
+| A resonance was a line on one chart, with no number and no remark. A search winner whose throat load falls 8.4 dB between 700 Hz and 1.1 kHz looked like any other | "Load swing" beside size and angle on the horn, run and Compare pages, marked on the chart, with the widest gap between solved points |
+| No way to look for an even load | Column and order in Runs, column, order and "at most" filter in the Explorer, "evenest load" among a run's horns |
+| The score table was silent about it | Says when no term of that score measures the swing |
+| The design check said "ripple: not seen" for 99% of solves, whose points are too far apart to show one | Names the points it could check, or says it can't check and how close the points are |
+| A search with a limit of 0 found nothing and did not name that limit as the cause | Named with the others |
+| Runs kept showing a number after its definition changed, because summaries are cached on disk | Each cached reading carries a definition number and is read again when it is old |
+
+| Check | Result |
+|---|---|
+| The number against comparing every pair of points, 300 made-up curves on 5 grids | equal to 1e-9 |
+| The same horn in the run list, on the run page, in the Explorer row and in its detail | one number |
+| Old Explorer searches | same query hash; published and live index give the same rows |
+| Archive study, 25,636 readable horns | [output](../throat_resonance_2026-12-24/README.md) |
+| Ten deliberate faults put into the new code | all ten caught by the tests |
+| Full offline suite, CI settings | 9,053 passed, 111 skipped; one file rerun alone after its worker ran out of memory, 11 passed |
+| 1440 x 900 and 2048 x 1120, dark and light | no sideways scroll; the Explorer table, 23 px too wide before, now fits |
+
+`tests/test_di_diagnose.py` had one test that expected "not observed" from a 1/3-octave sweep. That was the defect, so the test
+now expects "can't check", and three tests on fine sweeps were added.
+
+Limits: solved points are up to 1/3 octave apart in a search, so a narrow resonance can still hide; the page says so. The number is
+not proof of an echo and has no pass mark. No score, brief, solver or launch path changed.
+
+![Throat load before and after](throat_load_before_after.jpg)
+![The horns of one run before and after](run_horns_before_after.jpg)

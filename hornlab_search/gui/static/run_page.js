@@ -112,8 +112,35 @@ export function shapeExtent(profiles) {
   return { r: Math.max(1, ...pts.map(p => Math.abs(p[1]))), z0: Math.min(...z), z1: Math.max(...z) };
 }
 
+// ---------------------------------------------------------------- load swing: the server reads it, these words show it
+
+const octaves = gap => gap < 0.75 ? `1/${Math.round(1 / gap)} octave` : `${gap.toFixed(1)} octaves`;
+
+/** How far a horn's throat load falls back after its peak: the number, and where. Without a reading, the reason. */
+export function swingText(s) {
+  if (!num(s?.db)) return { value: "–", note: s?.reason || "not measured" };
+  return s.db < 0.05 ? { value: "none", note: "never falls back above 700 Hz" }
+    : { value: `${s.db.toFixed(1)} dB`, note: `${s.peak.toFixed(2)} ρc at ${khz(s.peak_hz)}, ${s.dip.toFixed(2)} at ${khz(s.dip_hz)}` };
+}
+export const swingTileHtml = s => { const x = swingText(s); return `<div class="kpi"><span>${tip("load_swing", "Load swing")}</span><b>${x.value}</b><em>${esc(x.note)}</em></div>`; };
+
+/** The same reading as a sentence. A peak under 700 Hz is named but not counted: the crossover turns the horn down there. */
+export function swingSentence(s) {
+  if (!num(s?.db)) return `Load swing not read: ${esc(s?.reason || "not measured")}.`;
+  if (s.db < 0.05) return "Never falls back above 700 Hz, at the solved points.";
+  const from = `<b>${s.peak.toFixed(2)}</b>`, to = `<b>${s.dip.toFixed(2)}</b> by ${khz(s.dip_hz)}: a swing of <b>${s.db.toFixed(1)} dB</b>.`;
+  return s.peak_hz > 700 ? `Peaks at ${from} near ${khz(s.peak_hz)}, then falls back to ${to}`
+    : `Falls from ${from} at 700 Hz to ${to}${s.below ? ` Its peak, ${s.below.r.toFixed(2)} at ${khz(s.below.hz)}, is below the range counted.` : ""}`;
+}
+
+/** The words around a throat-load chart: the reading above the plot, what the solved points can hide under it. */
+export const loadFigHtml = (s, svg, { reactance = true } = {}) => `<div><p class="fig-lead">${swingSentence(s)}</p>
+    <div class="cap">${reactance ? "Solid: resistance, best near 1 ρc. Dashed: reactance, + is mass-like." : "Resistance, best near 1 ρc."}</div></div>
+  <div>${svg}${num(s?.gap_oct) ? `<div class="cap">Solved points are up to ${octaves(s.gap_oct)} apart; a narrower resonance could hide between them.</div>` : ""}</div>`;
+
 const WHY = { steadiest: ["steadiest", "Its worse plane wobbles less than any other horn of this run. That is one fact, not a verdict: check its angle and its score"],
-              smallest: ["smallest", "Smallest outer box among the better-scoring half of this run"] };
+              smallest: ["smallest", "Smallest outer box among the better-scoring half of this run"],
+              even_load: ["evenest load", "Its throat load falls back least among the better-scoring half of this run, and at least 1 dB less than the best score's. The home scores do not count this"] };
 
 /** The different horns one run found, by its own score. `rep` is /api/run/<id>/designs. */
 export function runDesignsHtml(rep, { runId, runName = "", bestHash = "", starred = {}, window = null } = {}) {
@@ -122,7 +149,8 @@ export function runDesignsHtml(rep, { runId, runName = "", bestHash = "", starre
   const domain = beamDomain(rows.map(r => r.curve), { window }), best = Math.min(...rows.map(r => r.j));
   const twin = new Map(rows.map(r => [r.hash, r.rank])), extent = shapeExtent(rows.map(r => r.profile));
   const holds = rows.some(r => num(r.hold?.h_deg) || num(r.hold?.v_deg));      // a run solved over a short band has none
-  return `<div class="tbl-wrap"><table class="run-designs"><thead><tr><th class="r rd-rank">#</th><th class="rd-beam">Beam width</th>${extent ? `<th class="rd-shape" title="Cut through the wall, all horns at the same scale">Shape, H and V cut</th>` : ""}${holds ? `<th class="rd-hold">Holds H</th><th class="rd-hold">Holds V</th>` : ""}
+  const loads = rows.some(r => num(r.load_swing?.db));
+  return `<div class="tbl-wrap"><table class="run-designs"><thead><tr><th class="r rd-rank">#</th><th class="rd-beam">Beam width</th>${extent ? `<th class="rd-shape" title="Cut through the wall, all horns at the same scale">Shape, H and V cut</th>` : ""}${holds ? `<th class="rd-hold">Holds H</th><th class="rd-hold">Holds V</th>` : ""}${loads ? `<th class="r rd-num">${tip("load_swing", "Load swing")}</th>` : ""}
       <th class="r rd-dims">W × H × D mm</th><th class="r rd-num">Score</th><th class="r rd-num">vs best</th><th>Horn</th><th></th></tr></thead><tbody>${rows.map(r => {
     const star = starred[r.hash], copy = r.near_copy_of, main = r.hash === bestHash;
     const tags = [main ? `<span class="pill good">best score, shown above</span>` : "", ...(r.why || []).filter(w => WHY[w]).map(w => `<span class="pill" title="${esc(WHY[w][1])}">${WHY[w][0]}</span>`),
@@ -132,6 +160,7 @@ export function runDesignsHtml(rep, { runId, runName = "", bestHash = "", starre
       <td class="rd-beam">${beamSvg(r.curve, { W: 300, H: 44, domain, hold: r.hold, window, spark: true, label: `Beam width of ${r.hash}` })}</td>
       ${extent ? `<td class="rd-shape">${shapeSvg(r.profile, { extent, label: `Wall of ${r.hash}, horizontal and vertical cut` }) || `<span class="muted" title="This horn's mesh is not in this runs folder">–</span>`}</td>` : ""}
       ${holds ? ["h", "v"].map(p => `<td>${holdPlaneHtml(r.hold, p, { letter: false, bar: true, window })}</td>`).join("") : ""}
+      ${loads ? `<td class="r" title="${esc(swingText(r.load_swing).note)}">${swingText(r.load_swing).value}</td>` : ""}
       <td class="r">${r.dims ? r.dims.map(v => Math.round(v)).join(" × ") : "–"}</td><td class="r"><b>${r.j.toFixed(2)}</b></td>
       <td class="r muted">${r.j > best ? `+${(r.j - best).toFixed(2)}` : "best"}</td>
       <td><span class="rd-horn"><a class="mono" href="${esc(hornLink(runId, r.hash))}">${esc(r.hash)}</a>${star ? `<span class="fav-mark" title="${esc(star)}, owner favorite">★</span>` : ""}${tags}</span></td>
@@ -162,7 +191,7 @@ export function costSentence(rows, who = "the best horn") {
 
 /** Score breakdown as a table: every weighted term, its cost for the horn shown (`best`) and the one it is set against
  *  (`seed`), and its share. The run page compares its best with its start; a horn's page compares it with its run's best. */
-export function scoreTableHtml(rows, { main = "Best", other = "Start" } = {}) {
+export function scoreTableHtml(rows, { main = "Best", other = "Start", swing = null } = {}) {
   const val = v => num(v) ? v : 0, off = rows.filter(r => r.wLabel === "(w=0)" && !val(r.best) && !val(r.seed)), used = rows.filter(r => !off.includes(r));
   const top = Math.max(...used.flatMap(r => [val(r.best), val(r.seed)]), 1e-9), total = used.reduce((a, r) => a + val(r.best), 0);
   const start = used.some(r => num(r.seed)), bar = (v, cls) => `<i class="${cls}" style="width:${(Math.max(0, val(v)) / top * 100).toFixed(1)}%"></i>`;
@@ -170,7 +199,8 @@ export function scoreTableHtml(rows, { main = "Best", other = "Start" } = {}) {
     used.map(r => `<tr><td>${tip(r.key, esc(r.label))}</td><td class="r muted">${esc(r.wLabel.replace(/^×/, ""))}</td>
       <td class="score-bars">${bar(r.best, "is-best")}${num(r.seed) ? bar(r.seed, "is-start") : ""}</td><td class="r"><b>${num(r.best) ? r.best.toFixed(2) : "–"}</b></td>
       ${start ? `<td class="r muted">${num(r.seed) ? r.seed.toFixed(2) : "–"}</td>` : ""}<td class="r">${total > 0 && num(r.best) ? `${Math.round(r.best / total * 100)}%` : "–"}</td></tr>`).join("")
-  }</tbody></table></div>${off.length ? `<p class="cap">Not scored by this brief: ${off.map(r => esc(r.label)).join(", ")}.</p>` : ""}`;
+  }</tbody></table></div>${off.length ? `<p class="cap">Not scored by this brief: ${off.map(r => esc(r.label)).join(", ")}.</p>` : ""}${
+    num(swing?.db) && swing.db >= 1 && !rows.some(r => r.key === "z_smooth") ? `<p class="cap">No term measures the throat load's swing, ${swing.db.toFixed(1)} dB here.</p>` : ""}`;
 }
 
 /** The shape numbers the search varied: where one design sits inside each limit, and what moved the score. The run page

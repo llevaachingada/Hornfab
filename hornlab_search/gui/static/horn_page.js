@@ -8,7 +8,7 @@ import { isobarLegendHtml } from "./charts.js";
 import { TERMS as GLOSSARY, tip } from "./glossary.js";
 import { drawBeam, drawDi, drawLoad, drawMaps, drawOffAxis, drawOnAxis, drawStray, drawWall, hzLimits, mapToggleHtml, mapView, response, strayPoints } from "./horn_charts.js";
 import { paramTipHtml } from "./paramtips.js";
-import { costSentence, heldBy, heldSentence, holdTilesHtml, hornKey, midCutHtml, paramTableHtml, runWindow, scoreTableHtml } from "./run_page.js";
+import { costSentence, heldBy, heldSentence, holdTilesHtml, hornKey, midCutHtml, paramTableHtml, runWindow, loadFigHtml, scoreTableHtml, swingTileHtml } from "./run_page.js";
 import { compareHref, trayButtonHtml } from "./tray.js";
 import { init3d } from "./view3d.js";
 
@@ -38,8 +38,8 @@ export function hornModel(d, run = null, dp = null, missing = "") {
   const hold = num(d.home?.h_deg) ? d.home : run?.hold || d.home || { reason: "no stored beamwidth samples" };
   const band = num(t.band_lo_hz) && num(t.band_hi_hz) ? [t.band_lo_hz, t.band_hi_hz] : null, label = d.run || run?.run || {};
   const lo = Object.fromEntries(["h", "v"].map(p => [p, dp?.score_window?.[p + "_lo_hz"] ?? sv?.coverage?.[p + "_lo_hz"] ?? null]));
-  const horn = { name: "this horn", color: "--best", r };
-  return { d, o, c, r, run, dp, missing, t, sv, profile, hold, band, label, horn,
+  const horn = { name: "this horn", color: "--best", r }, swing = num(dp?.load_swing?.db) ? dp.load_swing : d.load_swing || dp?.load_swing || null;
+  return { d, o, c, r, run, dp, missing, t, sv, profile, hold, swing, band, label, horn,
            held: r ? heldBy(r, { hold, profile, lo, bandLo: t.band_lo_hz, bandHi: t.band_hi_hz }) : {},
            window: runWindow(profile), xlim: r ? hzLimits([horn], band) : null, name: label.name || `${o.family || "Unnamed"} horn`,
            best: run?.rank === 1, hasShape: !!(o.has_mesh || dp?.profile?.h?.length) };
@@ -98,7 +98,7 @@ export function tilesHtml(m, gen = "") {
   return holdTilesHtml(m.hold, m.held, m.window)
     + tile(tip("dims", "Size"), dims ? dims.map(v => Math.round(v)).join(" × ") : "–", dims ? "mm, W × H × D" : "not recorded")
     + tile(`${tip("J", "Score")} <small>${version}</small>`, num(j) ? j.toFixed(2) : "–", !num(j) ? "not stored" : run?.rank ? `#${run.rank} of ${run.of}${gap}` : "lower is better", "kpi-key")
-    + tile(`<span title="From this frequency up the throat resistance stays above 0.7 of ρc, so the driver has a load to push on">Loads from</span>`, load.value, load.note)
+    + tile(`<span title="From this frequency up the throat resistance stays above 0.7 of ρc, so the driver has a load to push on">Loads from</span>`, load.value, load.note) + swingTileHtml(m.swing)
     + tile(`<span title="What a woofer has to meet if you cross near 900 Hz">V at 900 Hz</span>`, num(v900) ? (v900 >= 180 ? "180°+" : `${v900.toFixed(0)}°`) : "–", num(v900) ? "vertical opening" : "not measured");
 }
 
@@ -136,7 +136,7 @@ const scoreHtml = m => {
   const rows = scoreRows(m.run);
   if (!rows.length) return `<p class="muted">${esc(m.run ? m.run.breakdown?.reason || "No score terms are stored for this horn." : NO_RUN)}</p>`;
   const sum = m.run.breakdown.best;
-  return `<p class="fig-lead">${costSentence(rows, "this horn")}</p>${scoreTableHtml(rows, { main: "This", other: "Run's best" })}
+  return `<p class="fig-lead">${costSentence(rows, "this horn")}</p>${scoreTableHtml(rows, { main: "This", other: "Run's best", swing: m.swing })}
     <div class="cap">Lower is better, and only against horns of this brief and score version.${sum?.total != null ? ` The terms add up to ${sum.sum.toFixed(3)}; the stored score is ${sum.total.toFixed(3)}.` : ""}${m.run.regenerated ? ` Scored again from its stored response; the search stored ${num(m.run.regenerated.stored_j) ? m.run.regenerated.stored_j.toFixed(3) : "no score"}.` : ""}</div>`;
 };
 
@@ -173,7 +173,7 @@ export function overviewHtml(m) {
     <div class="cap horn-beam-key">Solid: solved samples. Dashed: the angle this horn averages, so the distance between the two is its wobble.${m.window ? " Shaded: where its brief lets that one angle sit." : m.profile ? " Shaded: the corridor its brief scored." : ""}${r.main_h || r.main_v ? " Grey: the main beam alone, where a side beam widens the −6 dB width." : ""}</div>
     <div class="run-curves">${small("di", tip("di_db", "Directivity index"), { true: "Over the full sphere at each solved frequency.", false: "Estimated from the stored cuts: read its shape, not its level." }[diRange(r)?.sphere] || "How far the beam concentrates the sound.")}
       ${small("axis", `${tip("on_axis", "On-axis response")} (mean removed)`, "Relative level, not calibrated SPL.")}
-      ${small("load", tip("z_re", "Throat impedance"), dp ? "Solid: resistance, near 1 ρc loads the driver well, below 0.7 poorly. Dashed: reactance, + is mass-like." : "Resistance: near 1 ρc loads the driver well, below 0.7 poorly.")}
+      <div class="fig"><h3>${tip("z_re", "Throat impedance")}</h3>${loadFigHtml(m.swing, `<svg data-draw="load"></svg>`, { reactance: !!dp })}</div>
       ${maps ? small("off", "Off-axis levels, horizontal, relative to on-axis", "") : ""}</div>` : `<p class="card muted">No response curves are stored for this horn, so nothing about its beam can be shown.</p>`}
     <div class="run-search"><div class="fig"><h3>${tip("J", "Score")}: what costs points</h3>${scoreHtml(m)}</div>
       <div class="fig"><h3>${tip("knob", "Shape parameters")}</h3>${shapeNumbersHtml(m)}</div></div>
@@ -220,7 +220,7 @@ export function drawOverview(host, m, meshUrl) {
   for (const p of ["h", "v"]) drawBeam(svg("beam-" + p), [horn], p, { xlim, corridor: corridorOf(profile, p), target: t[`coverage_${p}_deg`], held: [held] });
   drawDi(svg("di"), [horn], { xlim });
   drawOnAxis(svg("axis"), [horn], { xlim });
-  drawLoad(svg("load"), [horn], { xlim });
+  drawLoad(svg("load"), [horn], { xlim, swing: m.swing });
   drawOffAxis(svg("off"), horn, { xlim, key: host.querySelector("[data-off-key]") });
 }
 

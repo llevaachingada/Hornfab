@@ -26,6 +26,14 @@
 - FIXED: the horn page hid the held angle, its place in its run and what cost it points; compare worked only inside the
   Explorer, without angle or wobble; a horn missing from the published archive could not be starred or refined; the old Compare page
   assumed a 700 Hz-5.5 kHz band when none was stored.
+- FIXED: throat resonances were neither shown nor sortable, and one design check said "not seen" for sweeps that could not show a
+  ripple; an Explorer limit of 0 was left out of the "what blocks this search" list; cached run summaries kept an old definition.
+- OPEN (owner): resonance decisions 1 to 3 in [the resonance note](research/THROAT_RESONANCE_2026-12-24.md): fine sweep of finalists, A/B of a
+  soft swing term under a new score name, 2000 and 7053 Hz in new briefs. Each needs GPU time or a scoring approval.
+- OPEN: beam width between the normal search points. 17 of 32 finely swept horns hide a miss over 5 degrees, mostly near 2 kHz and 7 kHz.
+- OPEN: `design/generators/grid.py::_cross_row_min_distance` holds every pair of points at once: 7.5 GB per call on the throat-sculpt test horn.
+  Three of those at a time overran a 16 GB machine and killed test workers. The number is report-only; a chunked version would give the same value.
+  Not changed here: generator source, bound to recipe identities.
 - FIXED: Typologies took 44 s; a closed GUI left its seed-shape check running (seen: four orphans, one at 2.7 GB).
 - CLOSED by the 2026-12-22 CI repair: the old PR #90 test failures (133 failures, 52 errors on a clean Linux checkout of
   `b5b54b7d`, before any of this work). `main` was merged into this branch at 07:35 ET and is the new baseline.
