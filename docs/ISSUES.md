@@ -1,5 +1,15 @@
 # ISSUES
 
+## 2026-12-22 20:20 ET - PR #90 CI repair; quarter-mesh placement (OPEN)
+
+- PR #90: CI root causes fixed in this commit; merge waits for green CI. GitHub open issues: none.
+- OPEN: `component_assembly.preview_for_draft` with a run + design (or bare hash) source reads the
+  stored fundamental-domain mesh as a whole horn. On 40a696512195 (quadrants 1, 220/80 mm) it
+  reports offset y 53.668 mm instead of -101.914 mm and places the horn at y 308.668 mm instead of
+  314.0 mm. The `quadrants` condition is inverted, and `installed_session.select_assembly` takes its
+  nominal from the same unexpanded points; `data_installed_plan` needs the same check. Fix the
+  expansion once, with identity regressions. Clones of a stored case are not affected.
+
 ## 2026-12-22 18:26 ET - QD v2 GUI integration (map filed; implementation OPEN)
 
 - DONE (docs): existing-GUI/CMA-ME/DI factual map filed at

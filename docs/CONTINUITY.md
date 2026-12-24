@@ -1,5 +1,16 @@
 # CONTINUITY
 
+## 2026-12-24 06:40 ET (parent integrator) - pre-push checkpoint for the cloud agent
+
+- Landed the PR #90 CI-repair leftovers that the 06:15 Lane A check-in commit (fce612e0) skipped:
+  the 2026-12-22 20:20 ISSUES entry and the installed-library/plan skip guards (the two changed
+  files pass 18/18 against the stored reference cases).
+- Committed the untracked rolled-family HF16K diagnostic example (`fav008_roll_v4_wrap220_hf16k.yaml`)
+  and the reference-speaker shape-study artifacts (`family_table.csv`, `land_pool.npz`,
+  `pool.npz`, ~50 MB, outputs the scripts reference). `PR_BODY.md` stays untracked scratch.
+- Next: fast-forward push of `main` (+224 commits) to GitHub `origin/main` so the cloud agent
+  starts from the full local state; `task/rev55-sci-2026-12-11` pushed to keep PR #90's head in sync.
+
 ## 2026-12-24 06:15 ET (Lane A check-in) - still idle; independent HF metric audit dispatched
 
 - **Coverage gap:** last check-in 2026-12-22 19:30; the 6 h slots were missed (~35 h). Lane A 0
