@@ -6,6 +6,8 @@ folder and runs this module in HornFab's own Python for anything that needs Horn
 
     python -m hornlab_search.system.boundarylab.link mesh <folder>      folder/recipe.json -> meshes + built.json
     python -m hornlab_search.system.boundarylab.link file <solve.json>  a finished solve   -> score, filed as a run
+    python -m hornlab_search.system.boundarylab.link library <folder>   -> the horns, horn types and goals to pick from
+    python -m hornlab_search.system.boundarylab.link horn <folder>      folder/ask.json    -> the recipe of the one picked
 
 A solve is scored by ``search.evaluate`` itself. Boundary Lab only takes the solver's place (:class:`_Delivered`), so there
 is no second copy of the scoring, the gates or the run format, and it refuses to answer for any mesh it did not solve.
@@ -93,15 +95,24 @@ def _labels(family: str, knobs: dict) -> tuple[str | None, dict]:
     cat = _read(Path(__file__).resolve().parents[2] / "gui" / "static" / "param-catalog.v1.json", {}) or {}
     kin = [t for t in (cat.get("typologies") or {}).values() if t.get("family") == family]
     fits = [t for t in kin if {k["knob"] for k in t.get("knobs", [])} >= set(knobs)]
+    fits = [t for t in fits if not str(t.get("description") or "").startswith("Config present in")] or fits
     best = min(fits, key=lambda t: len(t["knobs"]), default=None)
     names = {k: _spelled(k) for k in knobs}
     for k in (k for t in [*kin, *([best] if best else [])] for k in t.get("knobs", [])):       # the best fit has the last word
         if k["knob"] in names:
-            names[k["knob"]] = (k["label"].replace(" (rows)", ""), {"deg": "°"}.get(k.get("unit"), k.get("unit") or ""))
-    kind = ((best or {}).get("description") or "").split(";")[0].split(",")[0].removeprefix("HOME ")
-    if kind.count("(") > kind.count(")"):                # the comma was inside brackets
-        kind = kind[:kind.rindex("(")].rstrip()
-    return kind or None, names
+            names[k["knob"]] = (_plain(k["label"]) or names[k["knob"]][0], {"deg": "°"}.get(k.get("unit"), k.get("unit") or ""))
+    from .library import NAMES
+    return NAMES.get((best or {}).get("name")), names
+
+
+def _plain(label: str) -> str:
+    """A catalogue label as a person reads it, or "" when it only makes sense to someone who has the file open."""
+    if "[" in label or "here" in label.split() or label.startswith(("Present but", "Alias into")):
+        return ""
+    for a, b in ((" (rows)", ""), (" in this config", ""), ("H-plane ", "Horizontal "), ("V-plane ", "Vertical "), ("Labeled ", ""), ("Verified ", ""),
+                 ("Searched ", ""), ("Inferred ", ""), ("Reconstructed ", ""), ("Utility comparison ", ""), ("Native ", ""), ("Diagnostic-out ", ""), ("Rows ", "")):
+        label = label.replace(a, b)
+    return label[:1].upper() + label[1:]
 
 
 def _load_cfg(text: str):
@@ -169,6 +180,13 @@ def _rows(run_dir: Path) -> list[dict]:
     return ev_mod.read_ndjson(run_dir / "search.ndjson")
 
 
+def run_folder(runs, run_id: str, design_hash: str) -> Path:
+    """The folder of a run named by a project or the panel. Those can come from anyone, so the name must be a plain one."""
+    if not re.fullmatch(r"[\w.+~-]+", str(run_id)) or ".." in str(run_id) or not re.fullmatch(r"[0-9a-f]{12}", str(design_hash)):
+        raise LinkRefusal("This project does not name a HornFab run.")
+    return Path(runs).joinpath(*str(run_id).split("~"))
+
+
 def recipe(run_dir: Path, run_id: str, design_hash: str) -> dict:
     """Everything the panel needs to draw, change and solve one stored horn."""
     run_dir = Path(run_dir)
@@ -177,15 +195,21 @@ def recipe(run_dir: Path, run_id: str, design_hash: str) -> dict:
         raise FileNotFoundError(f"run {run_id} has no design {design_hash}")
     text = (run_dir / "config.yaml").read_text(encoding="utf-8")
     cfg = _load_cfg(text)
-    if ev_mod.meh_block_of(cfg) is not None or ev_mod.band_split_of(cfg) is not None:
-        raise LinkRefusal("This horn is fed by several drivers or solved on several meshes. The link handles one driver "
-                          "and one mesh for now.")
-    _same_physics(cfg)
     row = min((r for r in _rows(run_dir) if r.get("design_hash") == design_hash and r.get("ok")),
               key=lambda r: r["objective"], default={})
     family, params = stored["family"], stored["params"]
     grid = params.get("grid") if isinstance(params.get("grid"), dict) else {}
     knobs = (stored.get("generator") or row.get("generator") or {}).get("knobs") or grid.get("knobs") or {}
+    return recipe_of(cfg, text, family, params, knobs, {"run": run_id, "design": design_hash, "name": cfg.name, "score": row.get("objective")},
+                     row.get("bbox_m"))
+
+
+def recipe_of(cfg, text: str, family: str, params: dict, knobs: dict, horn: dict, bbox_m=None) -> dict:
+    """The recipe itself, for a stored horn or for a horn type's starting shape (``horn["run"]`` is then empty)."""
+    if ev_mod.meh_block_of(cfg) is not None or ev_mod.band_split_of(cfg) is not None:
+        raise LinkRefusal("This horn is fed by several drivers or solved on several meshes. The link handles one driver "
+                          "and one mesh for now.")
+    _same_physics(cfg)
     moving = {k: b for k, b in cfg.bounds_raw.items() if b.get("search", True) and float(b["hi"]) > float(b["lo"])}
     if not cfg.generator:
         knobs = {k: families.param_get(family, params, k) for k in moving}
@@ -195,13 +219,13 @@ def recipe(run_dir: Path, run_id: str, design_hash: str) -> dict:
                 "lo": float(b["lo"]), "hi": float(b["hi"])} for k, b in moving.items() if k in knobs]
     spec = config_mod.mesh_spec("screen", cfg)
     out = {"protocol": PROTOCOL, "family": family, "params": params, "knobs": knobs, "sliders": sliders, "config": text,
-           "horn": {"run": run_id, "design": design_hash, "type": kind or cfg.name, "name": cfg.name,
-                    "score": row.get("objective"), "objective_version": cfg.objective_version},
+           "horn": {"type": kind or cfg.name, **horn, "objective_version": cfg.objective_version},
+           "goal": {"id": "", "name": _goal_of(cfg), "version": cfg.objective_version, "own": True},
            "good_to_hz": spec.f_max_hz}
     if cfg.generator and sliders:
         # Moving a slider rebuilds the horn from its sliders, so they must give back this exact horn first.
         try:
-            same = horn_of(out)[0].hash() == design_hash
+            same = horn_of(out)[0].hash() == horn["design"] or not horn["run"]
         except (LinkRefusal, ValueError):
             same = False
         if not same:
@@ -209,15 +233,25 @@ def recipe(run_dir: Path, run_id: str, design_hash: str) -> dict:
             out["locked"] = "Made with an older recipe, so its shape is locked here. It can still be solved."
     if not out["sliders"] and "locked" not in out:
         out["locked"] = "This run had no free dimensions, so there is nothing to slide."
-    freqs = config_mod.mode_freqs("screen", cfg)
-    box = np.abs(np.asarray(row.get("bbox_m") or [0.35, 0.35, 0.35], dtype=float))
-    corner = np.maximum(box[:3], box[3:]) if box.size == 6 else box
-    # The largest arc step that still contains every one of HornFab's own angles.
-    out["solve"] = {**frequency_plan(freqs, float(cfg.target_raw.get("band_lo_hz") or 0.0)),
-                    "angle_step_deg": 180.0 / (int(cfg.solve.angle_count) - 1), "distance_m": float(cfg.solve.distance_m),
-                    "sphere_step_deg": dialect.sphere_step_deg(float(np.linalg.norm(corner)), max(freqs),
-                                                               _symmetry(cfg.mesh.quadrants))}
+    box = np.abs(np.asarray(bbox_m or [0.35, 0.35, 0.35], dtype=float))
+    out["solve"] = solve_plan(cfg, float(np.linalg.norm(np.maximum(box[:3], box[3:]) if box.size == 6 else box)))
     return out
+
+
+def solve_plan(cfg, radius_m: float | None) -> dict:
+    """What Boundary Lab has to be set to for this horn's own test. ``radius_m`` is the horn's farthest corner."""
+    freqs, radius_m = config_mod.mode_freqs("screen", cfg), float(radius_m or 0.61)
+    # The largest arc step that still contains every one of HornFab's own angles.
+    return {**frequency_plan(freqs, float(cfg.target_raw.get("band_lo_hz") or 0.0)),
+            "angle_step_deg": 180.0 / (int(cfg.solve.angle_count) - 1), "distance_m": float(cfg.solve.distance_m), "size_m": radius_m,
+            "sphere_step_deg": dialect.sphere_step_deg(radius_m, max(freqs), _symmetry(cfg.mesh.quadrants))}
+
+
+def _goal_of(cfg) -> str:
+    """The run's own goal in words, from its numbers."""
+    from .library import goal_words
+    brief = (cfg.raw or {}).get("brief") or {}
+    return goal_words({"target": cfg.target_raw, "envelope": brief.get("envelope")})
 
 
 def _symmetry(quadrants: str) -> str:
@@ -319,13 +353,13 @@ def _response(meta: dict, z, cfg, symmetry: str) -> tuple[Response, float]:
         raise LinkRefusal(f"This solve used a sound speed of {c:g} m/s. HornFab uses {C_AIR:g}, and scores can't be converted "
                           "between the two. Set the air in Boundary Lab to 343 m/s and solve again.")
     if "sphere" not in z.files or not z["sphere"].size:
-        raise LinkRefusal("This solve has no sphere samples, so there is no score. In Boundary Lab open Edit, Preferences, "
+        raise LinkRefusal("This solve has no sphere samples, so there is no score. In Boundary Lab open Edit, Project Configuration, "
                           "turn on spherical sampling, and solve again.")
     to_ours = lambda p: dialect.pressure_from_bl(p[order], f, rho)  # noqa: E731
     unit = lambda p: p / np.linalg.norm(p, axis=1, keepdims=True)   # noqa: E731
     if len(z["sphere_points"]) < dialect.FEWEST:
         raise LinkRefusal(f"This solve has only {len(z['sphere_points'])} sphere samples, too few for a score. In Boundary Lab open "
-                          f"Edit, Preferences, set the balloon to {meta['recipe']['solve']['sphere_step_deg']:g} degrees, and solve again.")
+                          f"Edit, Project Configuration, set the balloon to {meta['recipe']['solve']['sphere_step_deg']:g} degrees, and solve again.")
     fit = dialect.sphere_fit(unit(z["sphere_points"]), to_ours(z["sphere"]), symmetry,
                              unit(np.vstack([z["h_points"], z["v_points"]])),
                              np.hstack([to_ours(z["h"]), to_ours(z["v"])]))
@@ -417,6 +451,23 @@ def _parent_score(run_dir: Path, design_hash: str, freqs) -> float | None:
     return None if ev.error else float(ev.objective)
 
 
+def _held(m, f, target: dict) -> dict:
+    """Each plane's angle and how far it wanders (rms), over the range where the goal judges that plane, not where it leaves it free."""
+    lo, hi = float(target["band_lo_hz"]), float(target["band_hi_hz"])
+    profile, wide, wander, judged = target.get("coverage_profile") or {}, [], [], []
+    for plane, bw, f0 in (("h", m.bw_h_deg, target.get("f0_hz")), ("v", m.bw_v_deg, target.get("f0_v_hz") or target.get("f0_hz"))):
+        points = [float(p["hz"]) for p in profile.get(plane) or []]
+        a, b = (max(lo, min(points)), min(hi, max(points))) if points else (max(lo, float(f0 or lo)), hi)
+        x = np.asarray(bw, float)[(f >= a * (1 - FREQ_TOL)) & (f <= b * (1 + FREQ_TOL))]
+        ok = x.size > 0 and bool(np.isfinite(x).all())     # one missing width means the angle was not held there
+        wide.append(float(x.mean()) if ok else None)
+        wander.append(float(x.std()) if ok else None)
+        judged.append([round(a), round(b)])
+    di = np.asarray(m.di_db, float)[(f >= lo) & (f <= hi)]
+    return {"width_deg": wide, "wander_deg": wander, "judged_hz": judged, "di_db": float(np.nanmean(di)) if np.isfinite(di).any() else None,
+            "want_deg": [target.get("coverage_h_deg"), target.get("coverage_v_deg")]}
+
+
 def _listing(hz) -> str:
     return ", ".join(f"{x:.0f}" for x in hz[:4]) + (f" and {len(hz) - 4} more" if len(hz) > 4 else "") + " Hz"
 
@@ -437,9 +488,9 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
         raise LinkRefusal("The horn was resized in Boundary Lab. Set its scale back to 1 and use the sliders to change its size.")
     design, cfg, _space = horn_of(rec)
     alone, horn = bool(meta.get("alone")), rec["horn"]
-    if not re.fullmatch(r"[\w.+~-]+", str(horn["run"])) or ".." in horn["run"] or not re.fullmatch(r"[0-9a-f]{12}", str(horn["design"])):
-        raise LinkRefusal("This project does not name a HornFab run.")       # a project file can come from anyone
-    parent_dir = runs.joinpath(*str(horn["run"]).split("~"))
+    parent_dir = run_folder(runs, horn["run"], horn["design"]) if horn["run"] else None
+    goal = rec.get("goal") or {"id": "", "name": _goal_of(cfg), "version": cfg.objective_version, "own": True}
+    known = parent_dir is not None and goal["own"]         # the stored run was judged by this very goal
     with np.load(solve_path.with_suffix(".npz"), allow_pickle=False) as z:
         resp, sphere_error = _response(meta, z, cfg, _symmetry(cfg.mesh.quadrants) if alone else meta["symmetry"])
 
@@ -458,8 +509,8 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
             raise LinkRefusal(f"Only {int(inside.sum())} of the solved frequencies are inside this horn's range, "
                               f"{band_lo:.0f} to {band_hi:.0f} Hz. Set Boundary Lab's range to that and solve again.")
         resp = _take(resp, np.flatnonzero(inside), np.minimum(np.round(have[inside], 2), band_hi))
-        notes.append(f"Solved at {int(inside.sum())} evenly spaced frequencies, the run used {len(want)} others, so the "
-                     "scores are close but not the same test.")
+        notes.append(f"Solved at {int(inside.sum())} evenly spaced frequencies, " + (f"the run used {len(want)} others, so the "
+                     "scores are close but not the same test." if known else f"this goal asks for {len(want)} others."))
     if sphere_error > dialect.SPHERE_TOL:
         notes.append(f"The sphere samples are too coarse for the top of the range ({100 * sphere_error:.1f}% error). Use a "
                      f"finer balloon setting, {rec['solve']['sphere_step_deg']:g} degrees or less.")
@@ -469,20 +520,23 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
         notes.append("The horn was moved off centre in Boundary Lab, so the angles are measured from another point.")
     if abs(float(meta["distance_m"]) - float(cfg.solve.distance_m)) > 1e-6:
         notes.append(f"Measured at {meta['distance_m']:g} m, the run used {cfg.solve.distance_m:g} m. "
-                     "Set the observation distance to that in Boundary Lab, under Edit, Preferences.")
+                     "Set the observation distance to that in Boundary Lab, under Edit, Project Configuration.")
     if resp.z_throat is None:
         notes.append("Boundary Lab gives no throat load for this kind of solve, so any part of the score that reads it is missing.")
     if str(getattr(cfg.search, "fitness", "") or "") == "speaker_v1":
         notes.append("That run scores whole speakers. This is the horn's own score.")
-    other_points = None if same_points else notes[0]
+    if same_points and not known:
+        notes.insert(0, "Solved at this goal's own frequencies.")
+    other_points = None if same_points and known else notes[0]
     clean = all(n.startswith("Not solved:") or n is other_points for n in notes)
-    fair = same_points and clean
+    fair = same_points and known and clean
 
     engine = meta.get("engine") or {}
-    key = hashlib.sha256(json.dumps([horn["run"], [round(x, 2) for x in resp.freqs_hz], alone, meta["distance_m"], engine],
+    key = hashlib.sha256(json.dumps([horn["run"] or horn["design"], [round(x, 2) for x in resp.freqs_hz], alone, meta["distance_m"], engine,
+                                     *([] if known else [goal["id"], goal["version"]])],
                                     sort_keys=True).encode()).hexdigest()[:12]
     run_id = next((r["run"] for r in reversed(done) if r.get("group") == key and (runs / r["run"] / "run.json").is_file()), None)
-    about = (f"Solved in Boundary Lab's window from run {horn['run']}, "
+    about = (f"Solved in Boundary Lab's window from {'run ' + horn['run'] if horn['run'] else 'the starting shape of ' + horn['name']}, "
              + ("the horn alone." if alone else "with the other parts of that project."))
     sub = _run_config(cfg, [float(x) for x in resp.freqs_hz], meta["distance_m"], f"{horn['name']} in Boundary Lab", about)
     run_dir = runs / run_id if run_id else rundir.new_run_dir(runs, "screen")
@@ -514,7 +568,7 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
     rundir.update_run_json(run_dir, status="finished", finished_utc=rundir.utc_now(),
                            best=best and {"design_hash": best["design_hash"], "objective": best["objective"], "eval_no": best["n"]})
 
-    parent = {"run": horn["run"], "design": horn["design"], "score": horn.get("score"), "same_points": None}
+    parent = {"run": horn["run"], "design": horn["design"], "score": horn.get("score") if known else None, "same_points": None}
     if fair and parent_dir.is_dir():
         try:
             parent["same_points"] = _parent_score(parent_dir, horn["design"], [float(x) for x in resp.freqs_hz])
@@ -533,12 +587,12 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
             here = next((r["score"] for r in reversed(done) if r.get("group") == key and r["design"] == horn["design"]
                          and r.get("score") is not None), None)
             if here is None:
-                notes[0] += " Solve the stored horn here once, and your changes can be compared with it."
+                notes[0] += f" Solve the {'stored horn here' if known else 'horn unchanged'} once, and your changes can be compared with it."
             else:
                 parent["same_points"], fair = here, True
                 notes[0] = f"Both horns were solved here at the same {len(resp.freqs_hz)} frequencies, so they can be compared."
     out = {"ok": True, "bl_run": meta["bl_run"], "sha256": meta["mesh_sha256"], "group": key, "run": run_dir.name,
-           "design": ev.design_hash, "edited": ev.design_hash != horn["design"], "alone": alone, "parent": parent,
+           "design": ev.design_hash, "edited": ev.design_hash != horn["design"], "alone": alone, "parent": parent, "goal": goal["name"],
            "objective_version": sub.objective_version, "score": float(ev.objective) if scored else None,
            "fair": bool(fair and scored), "notes": notes, "filed_utc": rundir.utc_now()}
     if ev.error:
@@ -553,11 +607,7 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
         out["refused"] = "No score. " + why
         notes[:] = [x for x in notes if x is not other_points and not x.startswith("Boundary Lab gives no throat load")]
     if not ev.error:
-        m, f = ev.metrics, np.asarray(resp.freqs_hz, float)
-        inb = (f >= band_lo) & (f <= band_hi)
-        mean = lambda x: float(np.nanmean(np.asarray(x, float)[inb])) if np.isfinite(np.asarray(x, float)[inb]).any() else None  # noqa: E731
-        out |= {"width_deg": [mean(m.bw_h_deg), mean(m.bw_v_deg)], "di_db": mean(m.di_db),
-                "want_deg": [cfg.target_raw.get("coverage_h_deg"), cfg.target_raw.get("coverage_v_deg")]}
+        out |= _held(ev.metrics, np.asarray(resp.freqs_hz, float), cfg.target_raw)
     log.parent.mkdir(parents=True, exist_ok=True)
     ev_mod.append_ndjson(log, out)
     return out
@@ -601,10 +651,19 @@ def main(argv: list[str] | None = None) -> int:
     """Run by the plugin. The answer is one JSON file beside the input, never the console: other libraries print there."""
     what, target = (sys.argv[1:] if argv is None else argv)[:2]
     target = Path(target).resolve()
-    answer = target / "built.json" if what == "mesh" else target.with_name(target.stem + ".answer.json")
+    answer = {"mesh": target / "built.json", "library": target / "answer.json", "horn": target / "answer.json"}.get(
+        what, target.with_name(target.stem + ".answer.json"))
     try:
         if what == "mesh":
             build(_read(target / "recipe.json", {}), target)
+            return 0
+        if what in ("library", "horn"):                    # <runs>/.boundary_lab/ask/<one folder>
+            from . import library
+            runs = target.parents[2]
+            if what == "library":
+                library.draw(runs, *library.answer(runs, target))
+            else:
+                rundir.write_json_atomic(answer, library.horn(runs, _read(target / "ask.json", {})))
             return 0
         if what != "file":
             raise SystemExit(f"unknown command {what!r}")

@@ -1,5 +1,13 @@
 # CONTINUITY
 
+## 2026-12-25 09:52 ET - Boundary Lab local run: stage 1 passed on Windows and the graphics card
+
+- **The link works on the owner's PC.** The gate passed 29 of 29 lines on the RTX 4060: beams within 0.0005 dB, scores within 0.0001, same meshes, nothing lost.
+  The app's own button, a solve by hand and Boundary Lab's beam map were checked in the real window. [E26](evidence/boundary_lab_integration_2026-12-25/README.md).
+- Fixed on the way: angles are now each plane's held angle and wander where the goal judges it; menu names; the robot closes the window properly; the gate checks for leftovers.
+- Started for stage 3: `library.py` (horn list, horn types, goals, pictures) and the panel's lists. Offline link tests pass; not yet tried in the window.
+- No scoring, solver, dataset or launch change. Parent integrator: the local session.
+
 ## 2026-12-25 07:30 ET (Lane A check-in) - no change; checkout on claude/happy-mccarthy-hhbfgp
 
 - Lane A 0 GPU-h in the 6 h window; GPU free (lock absent; 923 MiB, no night); disk 114.4 GB. B's

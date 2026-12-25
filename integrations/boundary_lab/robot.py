@@ -4,7 +4,7 @@
 
 It opens the real Boundary Lab window on <project>. Steps come in as files in <folder>/do, what the HornFab panel says goes out,
 one change per line, to <folder>/robot.ndjson. Boundary Lab's own files are not touched. A question box is answered with Cancel
-and written down. This is a test tool, not part of the plugin: it reaches into Boundary Lab's window, which the plugin never does.
+and written down, except the one about unsaved changes when the robot closes the window: there it presses Discard. This is a test tool, not part of the plugin: it reaches into Boundary Lab's window, which the plugin never does.
 """
 import json
 import os
@@ -15,13 +15,13 @@ from pathlib import Path
 
 from PySide6.QtCore import QPoint, Qt, QTimer
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QLabel
+from PySide6.QtWidgets import QAbstractButton, QApplication, QLabel
 
 import blab.ui.main_window as main_window
 from blab.cli import main
 
 FOLDER, ENGINE, PROJECT = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
-SEEN = ("name", "status", "score", "against", "detail", "notes", "range", "gpu")
+SEEN = ("name", "status", "score", "judged", "against", "detail", "notes", "range", "gpu")
 began, last, held = time.time(), {}, {}
 
 
@@ -61,8 +61,23 @@ def act(step, w, ed):
         say("saved", bool(w.project_workflow._save_project_to_path(Path(step["to"]), True)))
     elif op == "picture":
         w.grab().save(step["to"])
-    elif op == "close":
-        type(w).closeEvent = lambda _self, event: event.accept()
+    elif op == "tab":
+        ed.widget.setCurrentIndex(step["at"])
+    elif op == "find":                                     # type in the search box, then load the first row, as Enter does
+        page = (ed.horns, ed.types)[step["at"] - 1]
+        ed.widget.setCurrentIndex(step["at"])
+        page.box.setFocus()
+        page.box.clear()
+        QTest.keyClicks(page.box, step["text"])
+        QTest.keyClick(page.box, Qt.Key_Return)
+    elif op == "goal":
+        at = ed.goal.findData(step["id"])
+        if at < 0:
+            raise RuntimeError(f"the goal {step['id']!r} is not in the list")
+        ed.goal.setCurrentIndex(at)
+        ed.goal.activated.emit(at)
+    elif op == "close":                                    # the real way, so its settings are saved and its engine is stopped
+        held["closing"] = True
         QTimer.singleShot(0, w.close)
     else:
         raise ValueError(f"unknown step {op!r}")
@@ -73,11 +88,13 @@ def look():
     if box is not None and box is not held.get("box"):
         held["box"] = box
         say("question", [type(box).__name__, box.windowTitle(), *(x.text()[:300] for x in box.findChildren(QLabel) if x.text())])
-        QTimer.singleShot(0, box.reject)
+        discard = next((b for b in box.findChildren(QAbstractButton) if "discard" in b.text().lower()), None)
+        QTimer.singleShot(0, discard.click if held.get("closing") and discard else box.reject)
     w, ed = panel()
     if ed is None or not hasattr(ed, "against"):
         return
-    now = {k: getattr(ed, k).text() for k in SEEN} | {"busy": ed.busy, "knobs": ed.source.get("knobs"), "horn": ed.source.get("horn")}
+    now = {k: getattr(ed, k).text() for k in SEEN} | {"busy": ed.busy, "knobs": ed.source.get("knobs"), "horn": ed.source.get("horn"),
+                                                      "goal_id": (ed.source.get("goal") or {}).get("id"), "lists": bool(ed.known)}
     for key, value in now.items():
         if last.get(key) != json.dumps(value):             # as text, because the panel changes its own dictionaries in place
             last[key] = json.dumps(value)

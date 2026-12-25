@@ -15,9 +15,9 @@ Update this table in every commit. States: `not started`, `working`, `passed`, `
 | Stage | What the owner gets | Needs | State | Proof |
 |---|---|---|---|---|
 | 0 Get ready | Nothing on screen | - | passed | Panel installed in `boundary-lab-hornfab` (`5033c9d`), engine doctor exit 0, link tests 38 passed |
-| 1 The link on Windows | Send a horn, press Solve, get the score, on the real PC and the real graphics card | 0 | working | Computer use allowed. Waiting for another program's graphics card job to end |
+| 1 The link on Windows | Send a horn, press Solve, get the score, on the real PC and the real graphics card | 0 | passed | [E26](../../evidence/boundary_lab_integration_2026-12-25/README.md): 29 of 29 lines on the RTX 4060, beams within 0.0005 dB, four boxes ticked |
 | 2 GPU test of their engine | A yes or no: may nights move to their engine later | 0 | not started | |
-| 3 The panel | Horn list, every horn type, goals, inside Boundary Lab | 1 | not started | |
+| 3 The panel | Horn list, every horn type, goals, inside Boundary Lab | 1 | working | Horn list, types and goals written, not yet tried in the window |
 | 4 Whole speakers | Horn, box, woofer and crossover in one Boundary Lab file | 1 | not started | |
 | 5 Nights feed it | Last night's best horns waiting in the panel, plots drawn | 1 | not started | |
 | 6 Wrap up | One pull request, ready for the owner to merge | the rest | not started | |

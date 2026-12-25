@@ -13,7 +13,7 @@ PROTOCOL = 1
 MODULE = "hornlab_search.system.boundarylab.link"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 #: Panel-side notes that are not part of a horn's recipe.
-PANEL_KEYS = ("draw_on_open", "stored_knobs", "whole")
+PANEL_KEYS = ("draw_on_open", "stored_knobs", "own_goal", "whole")
 #: Designs whose horn needs a second drawing, left by the builder for the panel (see backend.STEP).
 draw_again = set()
 
@@ -75,6 +75,36 @@ def run(args, log):
 def start(what, target, log):
     """``mesh <folder>`` or ``file <solve.json>``: the two commands of HornFab's link."""
     return run(["-m", MODULE, what, str(target)], log)
+
+
+class Ask:
+    """One question to HornFab (``library`` or ``horn``), answered by a file while Boundary Lab stays usable."""
+
+    def __init__(self, what, question=None):
+        self.what, self.folder, self.told = what, shared_folder() / "ask" / uuid.uuid4().hex[:12], False
+        write(self.folder / "ask.json", question or {})
+        self.process = start(what, self.folder, self.folder / "hornfab.log")
+
+    def answer(self):
+        """The answer, once. None while there is none yet."""
+        ended = self.process.poll() is not None
+        got = None if self.told else read(self.folder / "answer.json")
+        if got is None and ended and not self.told:
+            got = {"ok": False, "message": "HornFab stopped before it answered: " + last_line(self.folder / "hornfab.log")}
+        self.told = self.told or got is not None
+        return got
+
+    def over(self):
+        """True when nothing more comes. The lists go on drawing pictures after they answered."""
+        if self.process.poll() is None:
+            return False
+        for p in self.folder.glob("*"):
+            p.unlink(missing_ok=True)
+        try:
+            self.folder.rmdir()
+        except OSError:
+            pass
+        return True
 
 
 def last_line(log):

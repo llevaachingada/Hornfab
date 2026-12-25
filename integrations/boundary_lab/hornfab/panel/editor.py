@@ -14,10 +14,11 @@ from pathlib import Path
 import numpy as np
 from PySide6.QtCore import QCoreApplication, Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import (QCheckBox, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QPushButton, QScrollArea, QSlider, QVBoxLayout,
-                               QWidget)
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QPushButton, QScrollArea, QSlider,
+                               QTabWidget, QVBoxLayout, QWidget)
 
 from . import courier, shared
+from .picker import Picker, horn_rows, type_rows
 
 STEPS = 1000
 
@@ -39,6 +40,7 @@ class Editor:
         self.accepted = None     # the recipe of the horn Boundary Lab now holds
         self.shown = None        # the sliders of the horn whose score is on screen
         self.last_run, self.futures, self.beat, self.drawing = None, [], 0.0, False
+        self.lists, self.asking, self.wanted = None, None, False      # the lists being fetched, the horn being fetched, a fetch still to do
         self._build_ui(parent)
         try:
             self.settings, problem = shared.settings(), ""
@@ -54,17 +56,24 @@ class Editor:
         self.timer.timeout.connect(self.tick)
         if self.settings:
             self.timer.start(250)
+            self._fill(shared.read(self.folder / "library.json"))
             QCoreApplication.instance().aboutToQuit.connect(self.dispose)
         host.services.subscribe(self.event)
 
     # ------------------------------------------------------------------ what it looks like
 
     def _build_ui(self, parent):
-        self.widget = QScrollArea(parent)
-        self.widget.setWidgetResizable(True)
+        self.widget = QTabWidget(parent)
+        page = QScrollArea()
+        page.setWidgetResizable(True)
         inner = QWidget()
         col = QVBoxLayout(inner)
-        self.widget.setWidget(inner)
+        page.setWidget(inner)
+        self.horns = Picker("Find a horn by name, goal or day", "Load this horn", self.pick, self.refresh_lists)
+        self.types = Picker("Find a horn type", "Start from this type", self.pick, self.refresh_lists)
+        for name, w in (("This horn", page), ("My horns", self.horns), ("New horn", self.types)):
+            self.widget.addTab(w, name)
+        self.widget.currentChanged.connect(lambda i: self.refresh_lists() if i and self.lists is None and not self.horns.rows.all else None)
         top = QHBoxLayout()
         title = _text(4, True)
         title.setText("HornFab")
@@ -74,7 +83,7 @@ class Editor:
         top.addWidget(self.app)
         col.addLayout(top)
         self.name = _text()
-        self.name.setText("No horn yet. In the HornFab app, open a horn and press Open in Boundary Lab.")
+        self.name.setText("No horn yet. Pick one under My horns or New horn, or press Open in Boundary Lab in the HornFab app.")
         self.gpu = _text()
         col.addWidget(self.name)
         col.addWidget(self.gpu)
@@ -96,10 +105,18 @@ class Editor:
         col.addWidget(self.range)
         scored = QGroupBox("HornFab score, lower is better")
         box = QVBoxLayout(scored)
+        self.goal = QComboBox()
+        self.goal.setAccessibleName("Goal this horn is judged by")
+        self.goal.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.goal.setMinimumContentsLength(12)
+        self.goal.activated.connect(self.change_goal)
+        self.judged = _text()
+        box.addWidget(QLabel("Goal"))
+        box.addWidget(self.goal)
         self.score, self.against, self.detail, self.notes = _text(14, True), _text(), _text(), _text()
         self.score.setText("–")
         self.detail.setText("Press Solve. The score appears here and in the HornFab app.")
-        for w in (self.score, self.against, self.detail, self.notes):
+        for w in (self.score, self.judged, self.against, self.detail, self.notes):
             box.addWidget(w)
         col.addWidget(scored)
         self.status = _text()
@@ -141,10 +158,13 @@ class Editor:
     def _refresh(self):
         horn, edited = self.source.get("horn") or {}, self.edited()
         if horn:
-            score = "" if horn.get("score") is None else f", scored {horn['score']:.2f} there"
-            self.name.setText(f"<b>{horn['type']}</b><br>Horn {horn['design']} from {horn['name']}{score}"
+            score = "" if horn.get("score") is None else f", scored {horn['score']:.2f} in its own run"
+            what = "Starting shape" if not horn.get("run") else horn["type"] if horn["type"] != horn["name"] else "Stored horn"
+            self.name.setText(f"<b>{horn['name']}</b><br>{what}{score}"
                               + ("<br><b>Changed here</b>, not solved yet" if edited and not self._is_shown() else ""))
         self.shape.setVisible(bool(horn))
+        self.reset.setText("Back to the stored horn" if horn.get("run") else "Back to the starting shape")
+        self._goals()
         self.locked.setText(self.source.get("locked") or "")
         self.locked.setVisible(bool(self.source.get("locked")))
         self.whole.blockSignals(True)
@@ -156,11 +176,79 @@ class Editor:
         for slider, _v, _s in self.rows.values():
             slider.setEnabled(not self.busy)
 
+    def _goals(self):
+        """The goal list, with the horn's own goal first and the one in use picked."""
+        now, own = self.source.get("goal") or {}, self.source.get("own_goal") or self.source.get("goal") or {}
+        rows = [("This horn's own: " + own.get("name", "not named"), "")] + [(g["name"], g["id"]) for g in (self.known or {}).get("goals") or []]
+        self.goal.blockSignals(True)
+        if [self.goal.itemText(i) for i in range(self.goal.count())] != [name for name, _id in rows]:
+            self.goal.clear()
+            for name, key in rows:
+                self.goal.addItem(name, key)
+        self.goal.setCurrentIndex(max(0, self.goal.findData(now.get("id") or "")))
+        self.goal.setToolTip(self.goal.currentText())
+        self.goal.blockSignals(False)
+        self.goal.setEnabled(bool(self.source.get("family")) and not self.busy and self.asking is None)
+
     def edited(self):
         return bool(self.rows) and self.source.get("knobs") != self.source.get("stored_knobs", self.source.get("knobs"))
 
     def _is_shown(self):
         return self.shown == self.source.get("knobs")
+
+    # ------------------------------------------------------------------ picking a horn, a type or a goal
+
+    known = None                 # the last lists HornFab gave
+
+    def _fill(self, got):
+        if got and got.get("ok"):
+            self.known = got
+            self.horns.fill(horn_rows(got))
+            self.types.fill(type_rows(got))
+            self._goals()
+
+    def refresh_lists(self):
+        if self.settings and self.lists is None:
+            self.lists = shared.Ask("library")
+
+    def pick(self, row):
+        self.fetch(row["ask"], f"Getting {row['title'].removeprefix('★ ')}")
+
+    def change_goal(self, _index):
+        if self.source.get("family") and self.goal.currentData() != ((self.source.get("goal") or {}).get("id") or ""):
+            self.fetch({"recipe": shared.recipe(self.source), "goal": self.goal.currentData()}, "Changing the goal")
+
+    def fetch(self, question, said):
+        if self.busy or self.asking is not None or not self.settings:
+            return self.status.setText("Boundary Lab is busy. Try again when it is done.")
+        self.widget.setCurrentIndex(0)
+        self.asking = shared.Ask("horn", question)
+        self.status.setText(said)
+        self._refresh()
+
+    def _answers(self):
+        if self.lists is not None:
+            got = self.lists.answer()
+            if got and got.get("ok"):
+                shared.write(self.folder / "library.json", got)
+                self._fill(got)
+            elif got:
+                for page in (self.horns, self.types):
+                    page.note.setText(got.get("message") or "HornFab could not give the list.")
+            if self.lists.over():                          # pictures drawn meanwhile come on screen now
+                self.lists = None
+                self.horns.list.viewport().update()
+                self.types.list.viewport().update()
+        if self.asking is not None:
+            got = self.asking.answer()
+            if got:
+                self.asking.over()
+                self.asking = None
+                if got.get("ok"):
+                    self.pending = {**got["recipe"], "stored_knobs": got["stored_knobs"], "own_goal": got["own_goal"]}
+                else:
+                    self.status.setText(got.get("message") or "HornFab could not give this horn.")
+                self._refresh()
 
     # ------------------------------------------------------------------ horn in
 
@@ -205,6 +293,7 @@ class Editor:
         for future, then in [x for x in self.futures if x[0].done()]:
             self.futures.remove((future, then))
             then(future)
+        self._answers()
         if self.pending is None:
             self._collect()
         if self.busy:
@@ -215,11 +304,12 @@ class Editor:
         elif self.pending is not None:
             rec, self.pending = self.pending, None
             self.score.setText("–")
+            self.judged.setText("")
             self.against.setText("")
             self.notes.setText("")
             self.detail.setText("Press Solve. The score appears here and in the HornFab app.")
             self.shown = None
-            self.put({**rec, "stored_knobs": rec["knobs"], "whole": bool(self.source.get("whole"))})
+            self.put({**rec, "stored_knobs": rec.get("stored_knobs") or rec["knobs"], "whole": bool(self.source.get("whole"))})
         elif self.source.get("draw_on_open"):
             self.put({**{k: v for k, v in self.source.items() if k != "draw_on_open"}, "stored_knobs": self.source["knobs"]})
         self._deliver()
@@ -333,24 +423,27 @@ class Editor:
 
     def _answer(self, a):
         self.score.setText("No score" if a["score"] is None else f"{a['score']:.2f}")
+        self.judged.setText(f"<b>For the goal:</b> {a['goal']} (scoring version {a['objective_version']})")
+        stored = "Stored horn" if a["parent"].get("run") and (self.source.get("goal") or {}).get("own", True) else "Unchanged horn"
         there = (a["parent"].get("same_points") if a["fair"] else None) or a["parent"].get("score")
         if a["score"] is None or there is None:
             self.against.setText("")
         elif a["fair"]:
             gap = a["score"] - there
-            self.against.setText(f"Stored horn: {there:.2f}. " + ("Same score." if abs(gap) < 0.005 else
+            self.against.setText(f"{stored}: {there:.2f}. " + ("Same score." if abs(gap) < 0.005 else
                                  f"This one is {abs(gap):.2f} {'better' if gap < 0 else 'worse'}."))
         else:
-            self.against.setText(f"Stored horn: {there:.2f}, but don't rank the two. See below.")
+            self.against.setText(f"{stored}: {there:.2f}, but don't rank the two. See below.")
         said = [a["refused"].removeprefix("No score. ")] if a.get("refused") else []
         if a.get("width_deg"):
-            (w, h), want, di = a["width_deg"], a["want_deg"], a["di_db"]
-            deg = lambda x: "not measured" if x is None else f"{x:.0f}°"  # noqa: E731
-            said.append(f"Width {deg(w)} (goal {deg(want[0])}), height {deg(h)} (goal {deg(want[1])})"
-                        + ("" if di is None else f", DI {di:.1f} dB"))
+            for what, x, off, want, (lo, hi) in zip(("Width", "Height"), a["width_deg"], a["wander_deg"], a["want_deg"], a["judged_hz"]):
+                said.append(f"{what} " + ("not measured everywhere" if x is None else f"{x:.0f}°, wanders ±{off:.1f}°")
+                            + ("" if want is None else f" (goal {want:.0f}°, {_hz(lo)} to {_hz(hi)})"))
+            if a["di_db"] is not None:
+                said.append(f"DI {a['di_db']:.1f} dB")
         self.detail.setText("<br>".join(said))
         self.notes.setText("<br>".join(a["notes"]))
-        self.status.setText(f"Saved in HornFab as horn {a['design']}" + (", your changed version" if a["edited"] else ""))
+        self.status.setText("Saved in HornFab" + (" as your changed version" if a["edited"] else ""))
         self._refresh()
 
     # ------------------------------------------------------------------ the browser app
@@ -364,7 +457,7 @@ class Editor:
         app = shared.read(shared.shared_folder(s) / "app.json", {}) or {}
         if app.get("port") and _listening(app["port"]):
             horn = self.source.get("horn") or {}
-            where = f"#/run/{horn['run']}" if horn else ""
+            where = f"#/run/{horn['run']}" if horn.get("run") else ""
             QDesktopServices.openUrl(QUrl(f"http://127.0.0.1:{app['port']}/{where}"))
             return
         port = next(p for p in range(8766, 8790) if not _listening(p))      # 8765 is also Boundary Lab's own server port
@@ -376,6 +469,10 @@ class Editor:
             (self.folder / "panel.json").unlink(missing_ok=True)      # so the app knows at once that nobody is here
         self.timer.stop()
         self.settle.stop()
+
+
+def _hz(f):
+    return f"{f / 1000:.3g} kHz" if f >= 1000 else f"{f:.0f} Hz"
 
 
 def _mesh_of(system, me):

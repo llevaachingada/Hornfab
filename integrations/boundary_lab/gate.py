@@ -31,6 +31,7 @@ from hornlab_search.gui import boundary_lab as app  # noqa: E402
 from hornlab_search.gui import data  # noqa: E402
 from hornlab_search.search import evaluate as ev_mod  # noqa: E402
 from hornlab_search.search.gpulock import GpuBusyError, gpu_lock  # noqa: E402
+from hornlab_search.solve import worker  # noqa: E402
 from hornlab_search.solve.cache import load_response  # noqa: E402
 from hornlab_search.system.boundarylab import link  # noqa: E402
 from hornlab_search.types import Design  # noqa: E402
@@ -39,6 +40,8 @@ from hornlab_search.types import Design  # noqa: E402
 BEAM_DB, SCORE = 0.05, 0.01
 #: Beams are compared where they are within this many dB of the loudest point at each frequency, as in evidence E18.
 LOUD_DB = 20.0
+#: Other programs move the card's memory by about this much on their own.
+CARD_MB = 150
 FAILED = ("could not", "stopped", "not the one", "was not drawn", "different version", "refused", "too few", "Only ")
 
 
@@ -169,6 +172,24 @@ def kill_scoring(folder: Path, seconds=120) -> bool:
             return True
         time.sleep(0.2)
     return False
+
+
+def card_mb():
+    """Memory in use on the graphics card, or None without an NVIDIA one."""
+    try:
+        return int(subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.split()[0])
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def left_behind(place: str) -> list[str]:
+    """Processes started from Boundary Lab's folder that are still there: its window, its Julia, its Python."""
+    if os.name == "nt":
+        out = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'julia|python' } | "
+                              "ForEach-Object { \"$($_.ProcessId) $($_.Name) $($_.CommandLine)\" }"], capture_output=True, text=True).stdout
+    else:
+        out = subprocess.run(["pgrep", "-af", "julia|python"], capture_output=True, text=True).stdout
+    return [" ".join(x.split()[:2]) for x in out.splitlines() if place.lower() in x.lower()]
 
 
 class Gate:
@@ -317,9 +338,23 @@ class Gate:
         print(f"\n{'PASSED' if ok else 'FAILED'}  {sum(x['ok'] for x in self.lines)} of {len(self.lines)} lines. {self.folder / 'report.md'}")
         return 0 if ok else 1
 
+    def clean(self, before):
+        """Nothing of Boundary Lab stays behind once its window is closed, and the card is as free as before."""
+        end = time.time() + 40
+        worker.shutdown(verify=True)                       # our own engine, started here for the comparison
+        while (left := left_behind(self.installed["cwd"])) and time.time() < end:
+            time.sleep(1)
+        self.line("nothing of Boundary Lab is left running", ", ".join(left) or "nothing", ok=not left)
+        after = card_mb()
+        while before is not None and after - before > CARD_MB and time.time() < end:
+            time.sleep(1)
+            after = card_mb()
+        if before is not None:
+            self.line("graphics card memory still in use, in MB more than before", after - before, CARD_MB)
+
     def run(self, horns):
         self.folder.mkdir(parents=True, exist_ok=True)
-        stopped = None
+        stopped, before = None, card_mb()
         try:
             for run, _design in horns:                     # better now than after the first solve
                 _backend(config_mod.load_config(data._resolve_run(self.runs, run) / "config.yaml"))
@@ -337,6 +372,10 @@ class Gate:
                 self.window.do("picture", to=str(self.folder / "last.png"))
                 time.sleep(1)
                 self.window.close()
+            try:
+                self.clean(before)
+            except Exception as exc:  # noqa: BLE001 - the report says so, whatever it was
+                self.line("cleaning up", str(exc), ok=False)
         return self.report(stopped)
 
 

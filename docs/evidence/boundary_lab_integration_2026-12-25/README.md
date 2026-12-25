@@ -464,7 +464,40 @@ the same tests. What is left belongs to this container, for example `4.675518308
 
 It also showed a score of `700.00` for a solve of 4 frequencies. That number is HornFab's placeholder for "not measured" (`UNMEASURED_FITNESS`). The panel now says **No score** and which range to solve.
 
-**Still not shown by any of this:** Windows, a GPU, a packaged Boundary Lab, a microphone.
+**Not shown by E25:** Windows, a GPU (see E26), a packaged Boundary Lab, a microphone.
+
+## E26. The gate on the owner's Windows PC and graphics card
+
+Windows 11, RTX 4060 Laptop 8 GB (driver 610.62), Boundary Lab `5033c9d`, BEAT Engine 0.15.0 (`beat_cuda`), Julia 1.12.7, HornFab branch at `ba4e2fb6`.
+
+[measured] `gate.py --engine beat_cuda`: **29 of 29 lines passed**, exit 0 ([log](logs/33_gate_windows_gpu.log)).
+
+| Horn | Type | Largest beam difference | Score there | HornFab's own engine | Solve to score |
+|---|---|---|---|---|---|
+| `c558c5e25df7` | R-OSSE, round to rectangle morph, 7,193 points | 0.0001 dB | 1.0343 | 1.0343 | 95.5 s (first start) |
+| `e914a2d42736` | December campaign best (V11, FAV-013), 4,601 points | 0.0003 dB | 0.6095 | 0.6095 | 82.8 s |
+| `8ba7846b4d70` | OSSE, 2,688 points | 0.0004 dB | 10.5256 | 10.5255 | see log |
+| `fd99260a1ccf` | The OSSE with one slider moved | 0.0005 dB | 12.6059 | 12.6060 | 14.8 s |
+
+The first horn's archived solve has the same frequencies: beams within 0.0001 dB and the same score. Save, reopen, scoring killed half way, and filed again by itself all passed.
+
+**By hand, in the real window** (computer use, settings saved by Boundary Lab itself): the app's own button opened the horn, Solve was pressed once, the beam map was drawn, the card was 100 % busy and
+peaked at 1,408 MiB. After closing, no Boundary Lab, Python or Julia process of it was left.
+
+![Solved by hand on Windows, beam map drawn](images/windows_solved_by_hand.jpg)
+
+![The morph horn during the gate](images/windows_gate_morph_horn.png)
+
+**Found by looking, and fixed**
+
+| Found | Now |
+|---|---|
+| The robot closed its window in a way that skipped saving Boundary Lab's settings, so a normal start showed "plugin is disabled" | The robot closes the window the real way. The gate also checks that no process and no graphics memory is left behind |
+| "Height 83° (goal 50°)" for a horn that holds 50°: the average included low frequencies where that goal leaves the height free | Each plane's angle and how far it wanders, only where the goal judges that plane. It now matches the app: 76° and 50° |
+| Messages said Edit, Preferences for distance and balloon. In this version they are under Edit, Project Configuration | Corrected |
+| The beam maps were hidden in the owner's saved window layout | Turned on once, under View |
+
+**Settings changed in Boundary Lab's shared store** (both copies use it): HornFab ticked, solver from CPU to Nvidia CUDA, both beam maps shown.
 
 ## Run it again (reconstructed command lines)
 

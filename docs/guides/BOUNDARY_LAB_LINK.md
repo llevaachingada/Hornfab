@@ -41,8 +41,8 @@ Lab closes.
 |---|---|---|
 | Set the frequencies first | A plugin can't set Boundary Lab's range. A horn sent to an already open window meets the old one | Type in the range and count it shows |
 | Close but not the same test | The run used frequencies an evenly spaced list can't land on. Most current campaign runs do | Solve the stored horn there once. After that, your changes are compared with that solve |
-| The sphere samples are too coarse | The balloon setting is too wide for this horn's size and top frequency | Edit, Preferences, set the balloon to the degrees it names |
-| Measured at 2 m, the run used 10 m | A horn sent to an already open window meets the old distance | Edit, Preferences, set the observation distance it names. Or close Boundary Lab and send the horn again |
+| The sphere samples are too coarse | The balloon setting is too wide for this horn's size and top frequency | Edit, Project Configuration, set the balloon to the degrees it names |
+| Measured at 2 m, the run used 10 m | A horn sent to an already open window meets the old distance | Edit, Project Configuration, set the observation distance it names. Or close Boundary Lab and send the horn again |
 | Solved with other parts in the project | A box or another horn was in the same solve | Nothing wrong. It is an in-place result, not a horn-alone one |
 | The horn in the panel is not the one that was solved | A slider moved, or Symmetry was changed after the horn was drawn | Press Generate, then Solve |
 | HornFab stopped while scoring. The solve is safe | HornFab broke or was closed half way | Press Try again. It also goes again by itself when Boundary Lab next opens |
@@ -59,7 +59,7 @@ Close Boundary Lab, then in the HornFab folder:
 
 It opens the real Boundary Lab window, and a small robot (`integrations/boundary_lab/robot.py`) presses its buttons. Three stored horns go over and come back, one gets changed, one project is
 saved, reopened and has its scoring killed half way, and HornFab's own engine checks every number. It ends with PASSED or FAILED and leaves a report in
-`runs/.boundary_lab/gate/`. It ticks **HornFab** in Boundary Lab's plugin list, and leaves it ticked.
+`runs/.boundary_lab/gate/`. It ticks **HornFab** in Boundary Lab's plugin list and leaves it ticked. With `--engine beat_cuda` it also leaves Boundary Lab set to the graphics card.
 
 ## The contract, for agents
 

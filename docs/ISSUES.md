@@ -1,5 +1,10 @@
 # ISSUES
 
+## 2026-12-25 09:52 ET - Boundary Lab local run, stage 1
+
+- RESOLVED: WP1's Windows gate and "not tested on Windows or a GPU" ([E26](evidence/boundary_lab_integration_2026-12-25/README.md)).
+- OPEN, owner should know: both copies of Boundary Lab share one settings store. HornFab is now ticked and the solver is Nvidia CUDA in both.
+
 ## 2026-12-25 02:35 ET - Boundary Lab local run, found on the way
 
 - RESOLVED: "start the local run". It is running; see the Progress table in [05](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md).
