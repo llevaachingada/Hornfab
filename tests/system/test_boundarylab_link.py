@@ -32,7 +32,7 @@ from hornlab_search.search import evaluate as ev_mod  # noqa: E402
 from hornlab_search.search import rundir  # noqa: E402
 from hornlab_search.solve.base import (arc_angles_deg, balloon_dirs_from_angles, balloon_grid_shape,  # noqa: E402
                                        spl_from_pressure)
-from hornlab_search.system.boundarylab import dialect, link  # noqa: E402
+from hornlab_search.system.boundarylab import dialect, library, link  # noqa: E402
 from hornlab_search.types import MeshResult, Response, SolveOutcome  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -130,7 +130,7 @@ def _deliver(runs, rec, name="bl1", freqs=None, points=900, rough=0.0, drop=(), 
     box = link.folder(runs) / "from_bl"
     box.mkdir(parents=True, exist_ok=True)
     built = link.build(rec, box.parent / ("built_" + name))
-    meta = {"protocol": 1, "bl_run": name, "recipe": rec, "mesh_sha256": built["sha256"]["reduced"], "scale": 1.0,
+    meta = {"protocol": link.PROTOCOL, "bl_run": name, "recipe": rec, "mesh_sha256": built["sha256"]["reduced"], "scale": 1.0,
             "offset_m": [0, 0, 0], "alone": True, "air": [RHO_BL, 343.0], "symmetry": "xy", "distance_m": D, "seconds": 1.0,
             "engine": {"name": "BEAT Engine", "version": "0.15.0"}, "app": {"name": "Boundary Lab"}, **over}
     np.savez(box / f"{name}.npz", **{k: v for k, v in arrays.items() if k not in drop})
@@ -363,6 +363,136 @@ def test_the_result_line_in_the_browser_code():
     assert done.returncode == 0, done.stderr[-3000:]
 
 
+# ------------------------------------------------------------------ horns, types and goals to pick from
+
+
+GOAL = "home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml"
+
+
+def test_only_goals_with_one_steady_angle_that_load_today_are_offered():
+    got = library.goals()
+    assert GOAL in [g["id"] for g in got] and len({g["name"] for g in got}) == len(got)
+    for g in got:
+        assert config_mod.load_brief(library.BRIEFS / g["id"])["objective"]["constancy"]
+    assert not any("steady_2026-12-08.yaml" in g["id"] for g in got)         # the settings check turns that one down
+    assert next(g for g in got if g["id"] == GOAL)["name"].startswith("80 × 50°, 900 Hz to 8 kHz, up to 500 mm wide")
+
+
+def test_every_horn_type_has_a_name_and_a_group():
+    kinds = library.types()
+    assert len(kinds) == len(library.catalog()) and set(library.NAMES) == set(library.catalog())
+    assert {k["group"] for k in kinds} <= set(library.GROUPS.values()) and len({k["name"] for k in kinds}) == len(kinds)
+
+
+@pytest.mark.parametrize("kind", ["osse_baseline", "conical", "rosse_baseline", "icw_rollback", "freeform_hv", "salmon_elliptical"])
+def test_a_type_starts_from_its_own_shape_and_a_goal_never_changes_the_horn(tmp_path, kind):
+    got = library.horn(tmp_path, {"type": kind})
+    rec = got["recipe"]
+    assert rec["horn"]["run"] == "" and rec["horn"]["score"] is None and rec["goal"]["own"] and rec["sliders"]
+    design = link.horn_of(rec)[0]
+    assert design.hash() == rec["horn"]["design"]
+    judged = library.horn(tmp_path, {"recipe": rec, "goal": GOAL})["recipe"]
+    assert judged["goal"] == {"id": GOAL, "name": "80 × 50°, 900 Hz to 8 kHz, up to 500 mm wide", "version": 11, "own": False}
+    assert link.horn_of(judged)[0].hash() == design.hash()
+    cfg = link._load_cfg(judged["config"])
+    assert cfg.objective_version == 11 and cfg.target_raw["coverage_v_deg"] == 50.0
+    back = library.horn(tmp_path, {"recipe": judged, "goal": ""})["recipe"]
+    assert back["config"] == rec["config"] and back["goal"]["own"]
+
+
+def test_a_moved_slider_survives_a_change_of_goal(tmp_path):
+    rec = library.horn(tmp_path, {"type": "osse_baseline"})["recipe"]
+    moved = json.loads(json.dumps(rec))
+    moved["knobs"]["a_deg"] += 1.5
+    got = library.horn(tmp_path, {"recipe": moved, "goal": GOAL})
+    assert got["recipe"]["knobs"] == moved["knobs"] and got["stored_knobs"] == rec["knobs"] and got["own_goal"] == rec["goal"]
+
+
+def test_a_type_that_cannot_be_used_says_why(tmp_path):
+    with pytest.raises(link.LinkRefusal, match="several drivers"):
+        library.horn(tmp_path, {"type": "meh_t1_search"})
+    with pytest.raises(link.LinkRefusal, match="CAD"):
+        library.horn(tmp_path, {"type": "multicell_3x3"})
+    with pytest.raises(link.LinkRefusal, match="no goal by that name"):
+        library.horn(tmp_path, {"type": "conical", "goal": "../../pyproject.toml"})
+    with pytest.raises(link.LinkRefusal, match="does not name a HornFab run"):
+        library.horn(tmp_path, {"run": "../..", "design": "0" * 12})
+
+
+def _start(stored, tmp_path):
+    """The stored run's settings as a horn type would give them: a starting shape without a run."""
+    runs, run, h = stored
+    rec = link.recipe(runs / run, run, h)
+    return runs, {**rec, "horn": {**rec["horn"], "run": "", "score": None}}
+
+
+def test_a_starting_shape_is_filed_and_only_compared_with_itself(stored, tmp_path):
+    runs, rec = _start(stored, tmp_path)
+    first = link.file_solve(runs, _deliver(runs, rec, "t1"))
+    assert first["score"] is not None and not first["fair"] and first["parent"]["score"] is None
+    assert first["goal"] == rec["goal"]["name"] and "compared with this solve" in first["notes"][0]
+    changed = json.loads(json.dumps(rec))
+    changed["knobs"]["a_deg"] += 2.0
+    second = link.file_solve(runs, _deliver(runs, changed, "t2"))
+    assert second["fair"] and second["edited"] and second["parent"]["same_points"] == first["score"] and second["run"] == first["run"]
+
+
+def test_scores_for_different_goals_are_never_compared(stored):
+    runs, run, h = stored
+    rec = link.recipe(runs / run, run, h)
+    own = link.file_solve(runs, _deliver(runs, rec, "g1"))
+    assert own["fair"] and own["parent"]["score"] is not None
+    other = json.loads(json.dumps(rec))
+    other["goal"] = {"id": "x.yaml", "name": "another goal", "version": rec["goal"]["version"], "own": False}
+    changed = json.loads(json.dumps(other))
+    changed["knobs"]["a_deg"] += 2.0
+    out = link.file_solve(runs, _deliver(runs, changed, "g2"))
+    assert not out["fair"] and out["parent"]["score"] is None and out["run"] != own["run"] and out["goal"] == "another goal"
+    link.file_solve(runs, _deliver(runs, other, "g3"))
+    again = link.file_solve(runs, _deliver(runs, changed, "g4"))
+    assert again["fair"] and again["parent"]["same_points"] is not None
+
+
+def test_an_angle_is_judged_only_where_the_goal_judges_it():
+    from types import SimpleNamespace
+    f = np.array([800.0, 1000.0, 1600.0, 4000.0, 8000.0])
+    m = SimpleNamespace(bw_h_deg=np.array([120.0, 80, 80, 80, 80]), bw_v_deg=np.array([150.0, 110, 48, 50, 52]), di_db=np.array([5.0, 8, 9, 10, 11]))
+    corridor = lambda lo: [{"hz": lo}, {"hz": 8000}]  # noqa: E731
+    target = {"band_lo_hz": 900, "band_hi_hz": 8000, "coverage_h_deg": 80, "coverage_v_deg": 50, "coverage_profile": {"h": corridor(900), "v": corridor(1600)}}
+    held = link._held(m, f, target)
+    assert held["width_deg"] == [80.0, 50.0] and held["judged_hz"] == [[900, 8000], [1600, 8000]] and held["wander_deg"][0] == 0
+    m.bw_v_deg[3] = np.nan
+    assert link._held(m, f, target)["width_deg"] == [80.0, None]
+
+
+def test_the_library_command_answers_with_the_three_lists_and_draws_pictures(stored, monkeypatch):
+    runs, run, h = stored
+    ask = link.folder(runs) / "ask" / "one"
+    ask.mkdir(parents=True)
+    drawn = []
+    monkeypatch.setattr(library, "draw", lambda r, rows, kinds: drawn.append((rows, kinds)))
+    assert link.main(["library", str(ask)]) == 0
+    got = json.loads((ask / "answer.json").read_text(encoding="utf-8"))
+    assert [(x["run"], x["design"]) for x in got["horns"]] == [(run, h)] and got["types"] and got["goals"] and len(drawn) == 1
+    (ask / "ask.json").write_text(json.dumps({"run": run, "design": h}))
+    assert link.main(["horn", str(ask)]) == 0
+    assert json.loads((ask / "answer.json").read_text(encoding="utf-8"))["recipe"]["horn"]["design"] == h
+    (ask / "ask.json").write_text(json.dumps({"type": "nothing like it"}))
+    assert link.main(["horn", str(ask)]) == 2
+    assert not json.loads((ask / "answer.json").read_text(encoding="utf-8"))["ok"]
+    from PIL import Image
+    out = library.picture(runs / run / "designs" / h / "mesh.msh", runs / "p.png")
+    assert Image.open(out).size == (176, 176) and Image.open(out).getextrema()[3][1] == 255
+
+
+def test_a_project_saved_by_the_first_panel_still_opens(stored):
+    runs, run, h = stored
+    old = link.recipe(runs / run, run, h)
+    del old["goal"]
+    old["protocol"] = 1
+    assert link.file_solve(runs, _deliver(runs, old))["fair"]
+
+
 # ------------------------------------------------------------------ the plugin
 
 
@@ -446,3 +576,96 @@ def test_the_frozen_config_reader_accepts_a_filed_run(stored):
     out = link.file_solve(runs, _deliver(runs, link.recipe(runs / run, run, h)))
     cfg = config_mod.load_config(runs / out["run"] / "config.yaml")
     assert cfg.name.endswith("in Boundary Lab") and DesignSpace.from_config(cfg).keys()
+
+
+# ------------------------------------------------------------------ whole speakers and nights
+
+
+def _speaker(**over):
+    from hornlab_search.system.boundarylab import speaker as sp
+    f = np.geomspace(300, 4000, 28)
+    s = {"name": "882 Hz", "ref_hz": 900.0, "crossing_hz": 882.0, "horn_hz": 958.6, "woofer_hz": 1133.4, "horn_slope": "LR2", "woofer_slope": "LR8", "delay_ms": 0.146,
+         "horn_gain_db": 5.8, "polarity": 1.0, "loss": 1.6, **over}
+    phase = np.exp(-1j * f / 700)
+    return sp, sp.Speaker("x", Path("."), {"box": "10in_28L"}, {"882 Hz": s}, "run", f, (0.8 + f / 9000) * phase, 1.7 / (1 + (f / 2500) ** 2) * phase ** 2)
+
+
+def _their_channel(c, f, volts=2.83):
+    """Boundary Lab's own channel formula (blab/channel_synthesis.py, exp(+iwt)), written out here from its source."""
+    from scipy import signal
+    out = 10 ** (c["level_db"] / 20) * c["polarity"] * np.exp(-2j * np.pi * f * c["delay_ms"] / 1000)
+    for x in (c["hpf"], c["lpf"]):
+        if x:
+            order = x["order"] // 2 if x["filter"] == "linkwitz_riley" else x["order"]
+            h = signal.freqs(*signal.butter(order, 2 * np.pi * x["frequency_hz"], x["type"], analog=True), worN=2 * np.pi * f)[1]
+            out = out * (h * h if x["filter"] == "linkwitz_riley" else h)
+    return out
+
+
+@pytest.mark.parametrize("over", [{}, {"delay_ms": -0.39, "polarity": -1.0, "horn_slope": "LR4"}])
+@pytest.mark.parametrize("real_woofer", [False, True])
+def test_the_solved_crossover_sums_the_same_in_boundary_labs_channels(over, real_woofer):
+    from hornlab_search.gui.data_installed_directivity import _solved_branches
+    sp, s = _speaker(**over)
+    f, setting = s.freqs, s.settings["882 Hz"]
+    h, w = _solved_branches({"freqs": f, "on_col": 0, "H0": s.horn[:, None], "W0": s.woofer[:, None]}, setting)
+    ours = (h + w)[:, 0]
+    push = 240.0                                                             # the real cone's acceleration at the channel's voltage
+    c = sp.channels(s, "882 Hz", push if real_woofer else None)
+    iw = 2j * np.pi * f
+    theirs = s.horn * iw * _their_channel(c["horn"], f) + s.woofer * (push if real_woofer else iw) * _their_channel(c["woofer"], f)
+    theirs = theirs if real_woofer else theirs / iw
+    gap = 20 * np.log10(np.abs(theirs / ours))
+    assert np.ptp(gap) < 0.02 and all(x["delay_ms"] >= 0 for x in c.values())
+
+
+def test_positions_are_whole_millimetres_and_keep_the_gap():
+    from hornlab_search.system.boundarylab import speaker as sp
+    horn, box = sp.places({"frame_origin_m": [0, 0.39636, 0], "horn_translation_m": [0, 0.31074, -0.11404]})
+    assert box == [0, -396, 0] and horn == [0, -85, -114]
+
+
+def test_a_night_runs_from_noon_to_noon():
+    import datetime as dt
+
+    from hornlab_search.system.boundarylab import nights
+    local = lambda *a: dt.datetime(*a).astimezone().astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
+    assert nights.night_of(local(2026, 12, 17, 4, 7)) == nights.night_of(local(2026, 12, 16, 23, 0)) == "2026-12-16"
+    assert nights.night_of(local(2026, 12, 17, 13, 0)) == "2026-12-17"
+
+
+def test_last_nights_horns_are_ranked_only_within_one_goal(stored, monkeypatch):
+    from hornlab_search.gui import data
+    from hornlab_search.system.boundarylab import nights
+    runs, run, h = stored
+    mine = {**next(s for s in data.list_runs(runs) if s["id"] == run), "active": False}
+    other = {**mine, "id": "other", "brief": "another goal", "best_j": -99.0, "n_ok": 0}
+    monkeypatch.setattr(data, "list_runs", lambda _runs: [mine, other])
+    real = data._resolve_run
+    monkeypatch.setattr(data, "_resolve_run", lambda r, i: real(r, run))
+    night, rows = nights.pick(runs, best=1)
+    assert [(r["run"], r["design"]) for r in rows] == [(run, h)] and night == nights.night_of(mine.get("last") or mine["started"])
+    s = rows[0]["solve"]
+    back = dialect.pressure_from_bl(s["h"], s["f"], 1.21)
+    np.testing.assert_allclose(back, np.load(runs / run / "designs" / h / "response.npz")["p_h"], rtol=1e-5)
+    with pytest.raises(link.LinkRefusal, match="No night"):
+        nights.pick(runs, best=2)
+    monkeypatch.setattr(data, "list_runs", lambda _runs: [{**mine, "active": True}])
+    with pytest.raises(link.LinkRefusal, match="No night"):                  # a night that is still running is left alone
+        nights.pick(runs, best=1)
+
+
+def test_the_app_hands_over_a_speaker_with_the_picked_crossover(tmp_path, monkeypatch):
+    from hornlab_search.system.boundarylab import speaker as sp
+    runs, asked, started = tmp_path / "runs", [], []
+    link.folder(runs).mkdir(parents=True)
+    fake = tmp_path / "python.exe"
+    fake.touch()
+    app = App(tmp_path, runs=runs)
+    with pytest.raises(ValueError, match="isn't connected yet"):
+        app.post("/api/boundary-lab/speaker", {"name": "wrap051"})
+    (link.folder(runs) / "install.json").write_text(json.dumps({"command": [str(fake)], "cwd": str(tmp_path), "plugin": str(tmp_path / "p" / "hornfab")}))
+    monkeypatch.setattr(sp, "project", lambda root, r, name, setting, installed: asked.append((name, setting)) or {"project": str(tmp_path / "s.blab.json"), "speaker": name, "setting": setting})
+    monkeypatch.setattr(page.subprocess, "Popen", lambda argv, **kw: started.append(argv))
+    got = app.post("/api/boundary-lab/speaker", {"name": "wrap051", "setting": "980 Hz"})
+    assert asked == [("wrap051", "980 Hz")] and started == [[str(fake), str(tmp_path / "s.blab.json")]] and "980 Hz crossover" in got["note"]

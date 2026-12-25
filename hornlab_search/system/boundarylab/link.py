@@ -8,6 +8,7 @@ folder and runs this module in HornFab's own Python for anything that needs Horn
     python -m hornlab_search.system.boundarylab.link file <solve.json>  a finished solve   -> score, filed as a run
     python -m hornlab_search.system.boundarylab.link library <folder>   -> the horns, horn types and goals to pick from
     python -m hornlab_search.system.boundarylab.link horn <folder>      folder/ask.json    -> the recipe of the one picked
+    python -m hornlab_search.system.boundarylab.link night <runs>       the newest night   -> its best horns as files with plots
 
 A solve is scored by ``search.evaluate`` itself. Boundary Lab only takes the solver's place (:class:`_Delivered`), so there
 is no second copy of the scoring, the gates or the run format, and it refuses to answer for any mesh it did not solve.
@@ -46,7 +47,9 @@ from ...solve.cache import load_response
 from ...types import Design, Response, SolveOutcome
 from . import dialect
 
-PROTOCOL = 1
+PROTOCOL = 2
+#: Recipes of these versions are still understood, so a project saved by an older panel opens. Version 2 added the goal.
+READS = (1, 2)
 FOLDER = ".boundary_lab"
 BACKEND = "boundary_lab"
 PROVIDER_ID = "hornfab.link"
@@ -78,15 +81,16 @@ def _sha256(path) -> str:
 # ------------------------------------------------------------------ horn out
 
 
-_WORDS = {"h": "horizontal", "v": "vertical", "d": "diagonal"}
+_WORDS = {"h": "horizontal", "v": "vertical", "d": "diagonal", "profileH": "horizontal curve", "profileV": "vertical curve", "mouthAngleDeg": "mouth angle",
+          "icw": "rollback", "seed": "", "tmax": "extent"}
 _UNITS = {"deg": "°", "mm": "mm", "hz": "Hz"}
 
 
 def _spelled(knob: str) -> tuple[str, str]:
     """(words, unit) from a knob's own name, for the ones the catalogue has no words for: g_angle_h_deg -> Angle horizontal, °."""
-    parts = [w for w in knob.replace(".", "_").split("_") if w and w != "g"]
+    parts = [w for w in re.sub(r"points\.(\d+)\.1$", r"point_\1_width", knob).replace(".", "_").split("_") if w and w != "g"]
     unit = _UNITS.get(parts[-1].lower(), "") if len(parts) > 1 else ""
-    words = " ".join(_WORDS.get(w, w) for w in (parts[:-1] if unit else parts))
+    words = " ".join(x for w in (parts[:-1] if unit else parts) if (x := _WORDS.get(w, w)))
     return words[:1].upper() + words[1:], unit
 
 
@@ -98,6 +102,8 @@ def _labels(family: str, knobs: dict) -> tuple[str | None, dict]:
     fits = [t for t in fits if not str(t.get("description") or "").startswith("Config present in")] or fits
     best = min(fits, key=lambda t: len(t["knobs"]), default=None)
     names = {k: _spelled(k) for k in knobs}
+    if not knobs:                                          # nothing to tell one type from another by
+        return None, names
     for k in (k for t in [*kin, *([best] if best else [])] for k in t.get("knobs", [])):       # the best fit has the last word
         if k["knob"] in names:
             names[k["knob"]] = (_plain(k["label"]) or names[k["knob"]][0], {"deg": "°"}.get(k.get("unit"), k.get("unit") or ""))
@@ -135,7 +141,7 @@ def _same_physics(cfg) -> None:
 
 def horn_of(recipe: dict):
     """(design, config, space) for a recipe, built the way a search builds it: sliders, links, then the throat rule."""
-    if recipe.get("protocol") != PROTOCOL:
+    if recipe.get("protocol") not in READS:
         raise LinkRefusal("The HornFab plugin and the HornFab app are from different versions. Run the plugin installer "
                           "again, then restart Boundary Lab.")
     if not recipe.get("family"):
@@ -653,6 +659,11 @@ def main(argv: list[str] | None = None) -> int:
     target = Path(target).resolve()
     answer = {"mesh": target / "built.json", "library": target / "answer.json", "horn": target / "answer.json"}.get(
         what, target.with_name(target.stem + ".answer.json"))
+    if what == "night":
+        from . import nights
+        got = nights.feed(target)
+        print(f"{len(got['horns'])} horns of the night of {got['night']} are ready in Boundary Lab")
+        return 0 if got["ok"] else 1
     try:
         if what == "mesh":
             build(_read(target / "recipe.json", {}), target)

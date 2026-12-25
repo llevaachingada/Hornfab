@@ -1178,6 +1178,9 @@ class App:
         if parts == ["boundary-lab", "send"]:
             from . import boundary_lab as BL
             return BL.send(self.runs, body or {})
+        if parts == ["boundary-lab", "speaker"]:
+            from . import boundary_lab as BL
+            return BL.speaker(self.root, self.runs, body or {})
         if head == "favorites":
             # Owner star toggle (docs/favorites/FAVORITES.yaml, append-only; un-star = retire).
             # ValueError (already starred, empty note, unknown id) maps to 400.

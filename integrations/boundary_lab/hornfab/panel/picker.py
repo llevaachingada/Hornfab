@@ -16,7 +16,9 @@ class Rows(QAbstractListModel):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.all, self.shown, self.icons = [], [], {}
-        self.blank = QIcon(QPixmap(PICTURE, PICTURE))
+        empty = QPixmap(PICTURE, PICTURE)
+        empty.fill(Qt.transparent)                         # a new pixmap holds whatever was in memory
+        self.blank = QIcon(empty)
 
     def fill(self, rows):
         self.all, self.icons = rows, {}
@@ -141,8 +143,13 @@ def horn_rows(got):
         return {"title": ("★ " if h.get("star") else "") + str(h["name"]), "ask": {"run": h["run"], "design": h["design"]},
                 "lines": [beam + (f", {size[0]} × {size[1]} × {size[2]} mm" if size else ""), f"{score} for {h['goal'] or 'its own goal'}, {h['day']}"],
                 "picture": f"{got['pictures']}/{h['design']}.png", "find": f"{h['name']} {h['goal']} {h['design']} {h['day']}".lower()}
+    def ready(h):
+        return {"title": h["name"], "open": h["file"], "lines": [f"score {h['score']:.2f} for {h['goal']}", "opens in a new window, plots drawn"],
+                "picture": f"{got['pictures']}/{h['design']}.png", "find": f"{h['name']} {h['goal']} {h['design']} night {night['night']}".lower()}
+    night = got.get("night")
+    last = [{"title": f"From last night ({night['night']}), best first", "head": True}, *map(ready, night["horns"])] if night else []
     stars, rest = ([h for h in got["horns"] if bool(h.get("star")) == s] for s in (True, False))
-    out = [{"title": "Starred", "head": True}, *map(row, stars)] if stars else []
+    out = last + [{"title": "Starred", "head": True}, *map(row, stars)] if stars else last
     return [*out, {"title": "Newest first, the best horn of each run", "head": True}, *map(row, rest)]
 
 

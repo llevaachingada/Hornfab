@@ -16,6 +16,8 @@ You need Boundary Lab 0.5.1 or newer. **Don't update the 0.5.0 folder the speake
 2. In the HornFab folder: `.venv\Scripts\python.exe integrations\boundary_lab\install.py`
    If it can't find Boundary Lab: add `--boundary-lab "C:\path\to\boundary-lab"`.
 3. Start Boundary Lab. **Edit > Generator Plugins**, tick **HornFab**, OK.
+4. **Edit > Preferences**, set **Solver** to BEAT Engine (Nvidia CUDA). On the processor a horn takes many times longer.
+5. **View > Horizontal Isobar** and **Vertical Isobar** show the beam maps, if they are hidden.
 
 Run step 2 again after HornFab or Boundary Lab moves, and after a HornFab update that changes `integrations/`. To take it
 out, delete `geometry_providers/hornfab` in the Boundary Lab folder.
@@ -28,6 +30,27 @@ out, delete `geometry_providers/hornfab` in the Boundary Lab folder.
 | Move a slider | HornFab panel | HornFab redraws the horn |
 | **Solve** | Boundary Lab's own button | A normal Boundary Lab solve |
 | Read the score | Panel, and the line under the button in the app | The solve is filed as a normal HornFab run |
+
+**Without leaving Boundary Lab.** The panel has three tabs:
+
+| Tab | What it does |
+|---|---|
+| **This horn** | Sliders, goal, score. The goal's name always stands next to the score |
+| **My horns** | Last night's best (see below), your starred horns, then the best horn of every run, newest first, with a picture. Type to search, double-click to load |
+| **New horn** | Every horn type, in the browser app's groups. It starts from that type's own shape. Grey ones say why they can't be used here |
+
+**Pick a goal** in the list above the score. The horn stays the same and is judged by the new goal from the next solve on. New types you load keep that goal, so you can try
+several for one goal. Scores for different goals are never set against each other. Only goals that ask for one steady angle per plane are offered.
+
+**A whole speaker:** on a speaker's page in the HornFab app, pick a crossover and press **Use in Boundary Lab**. A new window opens with the horn, the box with its real woofer, both in
+place, and the crossover in two channels. Press **Solve** there. With the air in the box it takes a few minutes.
+
+**After a night:** run the command below, or let a night run it as its last step. The five best horns then wait under My horns, and open in a new window with their plots
+drawn. Nothing is solved again.
+
+```powershell
+.venv\Scripts\python.exe -m hornlab_search.system.boundarylab.link night runs
+```
 
 **To put the horn on a box:** tick **Whole horn** in the panel first, then add Boundary Lab's Vented Enclosure with the **+** tab. Their
 box needs the whole horn. The horn already has its own channel, called `horn`, so it can get its own crossover.
@@ -75,6 +98,9 @@ of every run list. The plugin starts HornFab's Python for anything that needs Ho
 | `projects/<design>.blab.json` | app | Boundary Lab | A starter project, project schema 10 |
 | `from_bl/<run>.json` + `.npz` | panel | `link file` | A finished solve. Stays until it is filed. Refused ones move to `from_bl/refused/` |
 | `results.ndjson` | `link file` | app | One line for every solve that was filed |
+| `ask/<id>/` | panel, `link library`, `link horn` | both | One question and its answer. Removed when read |
+| `library.json`, `pictures/` | panel, `link library` | panel | The last lists, so they show at once next time, and a picture per horn and type |
+| `nights/<date>/*.blab`, `nights/latest.json` | `link night` | panel | Last night's best horns, solved, with plots |
 
 Commands, run with HornFab's Python from the repo root. The answer is a file, never the console:
 
@@ -82,6 +108,9 @@ Commands, run with HornFab's Python from the repo root. The answer is a file, ne
 |---|---|---|
 | `python -m hornlab_search.system.boundarylab.link mesh <folder>` | `recipe.json` | `full.msh`, `reduced.msh`, `built.json` |
 | `python -m hornlab_search.system.boundarylab.link file <solve.json>` | the solve | `<solve>.answer.json` |
+| `python -m hornlab_search.system.boundarylab.link library <folder>` | nothing | `answer.json`: horns, types, goals, last night. Then it draws missing pictures |
+| `python -m hornlab_search.system.boundarylab.link horn <folder>` | `ask.json`: `run` and `design`, or `type`, or `recipe`, and `goal` | `answer.json`: the recipe |
+| `python -m hornlab_search.system.boundarylab.link night <runs>` | nothing | `nights/` |
 
 Exit 2 with `{"ok": false, "message": ...}` is a refusal meant for the person at the screen. Anything else that is not 0 is a
 bug, and the solve stays in the folder.
@@ -100,13 +129,23 @@ Rules that must hold:
 5. **Filed runs are ordinary runs**, `backend: boundary_lab`, with a `boundary_lab` block in `run.json` and
    `designs/<hash>/boundary_lab.json`. They are not written to the training dataset, because another engine build made them.
 6. **`PROTOCOL` changes on both sides together.** A mismatch is refused and says to run the installer again.
+   It is 2 now. Recipes saved by version 1 still open.
 7. The plugin uses Boundary Lab's public plugin calls only, and Boundary Lab's own files are never changed.
+8. **A goal never changes the horn.** It brings its target, weights, scoring, size box and frequencies. Driver, symmetry and mounting stay the horn's own, and the design hash is
+   checked. A goal HornFab's settings check turns down is not offered.
+9. **Whole speakers** (`speaker.py`, `runner_tabs.py`) and **solved files** (`nights.py`, `runner_results.py`) are built by Boundary Lab's own Python with the calls its window makes.
+   Those two runners import `blab` and never `hornlab_search`. Boundary Lab drives an ideal source at constant velocity, so the horn's channel carries a 1 Hz first-order
+   low-pass that turns it into the constant acceleration HornFab's crossover was solved for.
 
 ## What it can't do yet
 
 - Horns fed by several drivers, or solved on several meshes, are refused.
+- Sixteen of the 76 horn types: several drivers, CAD-only shapes, stiff-piston throats, or a drawing tool of their own. The list says which.
+- Horns from runs with a campaign-only score id (`home_nest_*`, `home_handoff_*`) can't be loaded: those scores live in campaign scripts.
+- A solved whole speaker is not scored or filed in HornFab yet. The comparison tool is `integrations/boundary_lab/speaker_gate.py`.
+- A file from the last night opens in a window of its own, because a plugin can't open a project in the window it is in.
 - A run scored as a whole speaker (`speaker_v1`) gets the horn's own score, with a note.
 - Boundary Lab older than 0.5.1 is refused by the installer: it can't be started with a horn in it. Leave the pinned 0.5.0
   checkout alone (`bl_results.BL_SOURCE_PINS`) and install a newer copy next to it.
 - Boundary Lab release 0.5.1 solves the whole horn instead of a quarter, so more slowly. The change came on 2026-12-07.
-- Not yet run on Windows, on a graphics card, or against a microphone.
+- Not yet checked against a microphone, or with a packaged Boundary Lab.

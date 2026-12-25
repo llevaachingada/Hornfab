@@ -1,5 +1,10 @@
 # ISSUES
 
+## 2026-12-25 10:29 ET - Boundary Lab local run, stage 2
+
+- ANSWERED: may nights move to Boundary Lab's engine? Yes by measurement ([E27](evidence/boundary_lab_integration_2026-12-25/README.md)). OPEN, OWNER: whether to do it (WP6). It needs a contract amendment.
+- OPEN: their engine still lacks a source louder in the middle and the close-surface correction. An adapter must refuse those by name.
+
 ## 2026-12-25 09:52 ET - Boundary Lab local run, stage 1
 
 - RESOLVED: WP1's Windows gate and "not tested on Windows or a GPU" ([E26](evidence/boundary_lab_integration_2026-12-25/README.md)).

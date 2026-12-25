@@ -9,7 +9,7 @@ import time
 import uuid
 from pathlib import Path
 
-PROTOCOL = 1
+PROTOCOL = 2
 MODULE = "hornlab_search.system.boundarylab.link"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 #: Panel-side notes that are not part of a horn's recipe.
@@ -70,6 +70,12 @@ def run(args, log):
     with open(log, "wb") as out:
         return subprocess.Popen([s["python"], *args], cwd=s["root"], env=env, stdin=subprocess.DEVNULL, stdout=out,
                                 stderr=subprocess.STDOUT, creationflags=NO_WINDOW, start_new_session=True)
+
+
+def open_window(installed, project):
+    """Another Boundary Lab window on ``project``, started the way the HornFab app starts one."""
+    return subprocess.Popen([*installed["command"], str(project)], cwd=installed.get("cwd") or None, stdin=subprocess.DEVNULL,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NO_WINDOW, start_new_session=True)
 
 
 def start(what, target, log):

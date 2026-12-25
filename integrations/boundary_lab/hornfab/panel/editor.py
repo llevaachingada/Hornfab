@@ -23,8 +23,16 @@ from .picker import Picker, horn_rows, type_rows
 STEPS = 1000
 
 
+class Line(QLabel):
+    """A label that takes no room while it has nothing to say."""
+
+    def setText(self, text):  # noqa: N802 - Qt's own name
+        super().setText(text)
+        self.setVisible(bool(text))
+
+
 def _text(size=0, bold=False):
-    label = QLabel("")
+    label = Line("")
     label.setWordWrap(True)
     font = label.font()
     font.setPointSize(font.pointSize() + size)
@@ -40,7 +48,7 @@ class Editor:
         self.accepted = None     # the recipe of the horn Boundary Lab now holds
         self.shown = None        # the sliders of the horn whose score is on screen
         self.last_run, self.futures, self.beat, self.drawing = None, [], 0.0, False
-        self.lists, self.asking, self.wanted = None, None, False      # the lists being fetched, the horn being fetched, a fetch still to do
+        self.lists, self.asking = None, None      # the lists and the horn being fetched
         self._build_ui(parent)
         try:
             self.settings, problem = shared.settings(), ""
@@ -73,7 +81,6 @@ class Editor:
         self.types = Picker("Find a horn type", "Start from this type", self.pick, self.refresh_lists)
         for name, w in (("This horn", page), ("My horns", self.horns), ("New horn", self.types)):
             self.widget.addTab(w, name)
-        self.widget.currentChanged.connect(lambda i: self.refresh_lists() if i and self.lists is None and not self.horns.rows.all else None)
         top = QHBoxLayout()
         title = _text(4, True)
         title.setText("HornFab")
@@ -166,7 +173,6 @@ class Editor:
         self.reset.setText("Back to the stored horn" if horn.get("run") else "Back to the starting shape")
         self._goals()
         self.locked.setText(self.source.get("locked") or "")
-        self.locked.setVisible(bool(self.source.get("locked")))
         self.whole.blockSignals(True)
         self.whole.setChecked(bool(self.source.get("whole")))
         self.whole.blockSignals(False)
@@ -198,7 +204,7 @@ class Editor:
 
     # ------------------------------------------------------------------ picking a horn, a type or a goal
 
-    known = None                 # the last lists HornFab gave
+    known, fetched = None, False     # the last lists HornFab gave, and whether this window asked for new ones
 
     def _fill(self, got):
         if got and got.get("ok"):
@@ -212,7 +218,19 @@ class Editor:
             self.lists = shared.Ask("library")
 
     def pick(self, row):
-        self.fetch(row["ask"], f"Getting {row['title'].removeprefix('★ ')}")
+        """A new type is judged by the goal in use, so several types can be tried for one goal. A stored horn comes with its own."""
+        if row.get("open"):
+            return self.open_file(row)
+        goal = (self.source.get("goal") or {}).get("id") if "type" in row["ask"] else None
+        self.fetch({**row["ask"], **({"goal": goal} if goal else {})}, f"Getting {row['title'].removeprefix('★ ')}")
+
+    def open_file(self, row):
+        """A file with its results opens in a window of its own: a plugin can't open one in this window, and this one may hold work."""
+        got = shared.read(self.folder / "install.json", {}) or {}
+        if not got.get("command") or not os.path.isfile(row["open"]):
+            return self.horns.note.setText("That file is no longer there. Press Refresh.")
+        shared.open_window(got, row["open"])
+        self.horns.note.setText(f"Opening {row['title']} in a new window.")
 
     def change_goal(self, _index):
         if self.source.get("family") and self.goal.currentData() != ((self.source.get("goal") or {}).get("id") or ""):
@@ -298,6 +316,9 @@ class Editor:
             self._collect()
         if self.busy:
             return
+        if not self.fetched and self.pending is None and not self.source.get("draw_on_open"):
+            self.fetched = True                            # once per window, after the horn is drawn: the lists may have changed since
+            self.refresh_lists()
         if self.host.document_id in shared.draw_again:
             shared.draw_again.discard(self.host.document_id)
             self.put(self.source)

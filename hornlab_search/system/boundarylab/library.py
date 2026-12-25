@@ -14,6 +14,7 @@ import copy
 import hashlib
 import json
 import os
+import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -92,8 +93,11 @@ def _version(brief: dict) -> int:
 
 
 def goals() -> list[dict]:
-    """Every goal that asks for one steady angle per plane, newest first. Two that read the same also get their own name."""
-    found, same = [], {}
+    """Every goal that asks for one steady angle per plane, newest first. Two that read the same also get their own name.
+
+    A goal HornFab's own settings check turns down today is left out, so nobody can pick one that then fails.
+    """
+    found, same, plain = [], {}, yaml.safe_load(_type_recipe("conical")["config"])
     for path in sorted(BRIEFS.rglob("*.yaml"), key=lambda p: (len(p.parts), p.as_posix())):
         try:
             if "constancy:" not in path.read_text(encoding="utf-8"):
@@ -102,7 +106,7 @@ def goals() -> list[dict]:
         except (OSError, ValueError, KeyError, yaml.YAMLError):
             continue
         judged = json.dumps([brief.get(k) for k in ("target", "weights", "objective", "envelope", "grid")], sort_keys=True, default=str)
-        if (brief.get("objective") or {}).get("constancy") and not brief.get("meh") and judged not in same:
+        if (brief.get("objective") or {}).get("constancy") and not brief.get("meh") and judged not in same and _loads(plain, brief):
             same[judged] = path                            # the horn keeps its own driver, so briefs that differ only there are one goal
             found.append({"id": path.relative_to(BRIEFS).as_posix(), "words": goal_words(brief), "own_name": str(brief["name"]).replace("_", " "),
                           "version": _version(brief)})
@@ -110,6 +114,14 @@ def goals() -> list[dict]:
     for g in found:
         g["name"] = g["words"] if said.count(g["words"]) == 1 else f"{g['words']} ({g['own_name']})"
     return sorted(found, key=lambda g: (g["id"].split("/")[0][-10:], g["id"]), reverse=True)
+
+
+def _loads(raw: dict, brief: dict) -> bool:
+    try:
+        link._load_cfg(yaml.safe_dump(_judged_by(raw, brief), sort_keys=False))
+    except ValueError:                                     # ConfigError is one
+        return False
+    return True
 
 
 def types() -> list[dict]:
@@ -168,14 +180,24 @@ def _type_recipe(type_id: str) -> dict:
     return rec
 
 
-def with_goal(rec: dict, goal_id: str) -> dict:
-    """The same horn judged by another goal. Only what the goal owns changes: target, weights, scoring, size box and frequencies."""
-    path = (BRIEFS / goal_id).resolve()
-    if not path.is_file() or not path.is_relative_to(BRIEFS.resolve()):
-        raise link.LinkRefusal("HornFab has no goal by that name any more. Press Refresh.")
-    goal, raw = config_mod.load_brief(path), yaml.safe_load(rec["config"])
-    own = raw.get("brief") or {}
-    if not own.get("driver"):
+def _throat(rec: dict) -> dict | None:
+    """The driver exit of a horn whose settings name no goal file, from its own throat. None when it isn't written there either."""
+    p = rec["params"]
+    for part in (p, p.get("icw_seed") if isinstance(p.get("icw_seed"), dict) else {}):
+        if isinstance(part.get("r0_mm"), (int, float)):
+            return {"exit_radius_mm": float(part["r0_mm"]), "exit_angle_deg": float(part.get("a0_deg") or 0.0)}
+    for curve in (p.get("profileH"),):
+        points = (curve or {}).get("points") if isinstance(curve, dict) else None
+        if points:
+            return {"exit_radius_mm": float(points[0][1]), "exit_angle_deg": float(curve.get("throatAngleDeg") or 0.0)}
+    return None
+
+
+def _judged_by(raw: dict, goal: dict, driver: dict | None = None) -> dict:
+    """A horn's settings with the goal's target, weights, scoring, size box and frequencies in place of its own."""
+    raw = copy.deepcopy(raw)
+    own = {"driver": driver, "symmetry": "hv", **(raw.get("brief") or {})}
+    if not own["driver"]:
         raise link.LinkRefusal("This horn's own settings don't say which driver it is for, so it can't be judged by another goal yet.")
     keep = {k: copy.deepcopy(own[k]) for k in ("driver", "source", "symmetry", "mounting") if k in own}
     raw["brief"] = {k: v for k, v in goal.items() if k not in ("path", "driver", "source", "symmetry", "mounting", "gates", "verify_only")} | keep
@@ -188,6 +210,16 @@ def with_goal(rec: dict, goal_id: str) -> dict:
         raw["solve"].pop(k, None)
     for k in ("fitness", "speaker_placement"):             # campaign scores belong to the run's own goal
         (raw.get("search") or {}).pop(k, None)
+    return raw
+
+
+def with_goal(rec: dict, goal_id: str) -> dict:
+    """The same horn judged by another goal. Only what the goal owns changes: target, weights, scoring, size box and frequencies."""
+    path = (BRIEFS / goal_id).resolve()
+    if not path.is_file() or not path.is_relative_to(BRIEFS.resolve()):
+        raise link.LinkRefusal("HornFab has no goal by that name any more. Press Refresh.")
+    goal = config_mod.load_brief(path)
+    raw = _judged_by(yaml.safe_load(rec["config"]), goal, _throat(rec))
     out = {**rec, "config": yaml.safe_dump(raw, sort_keys=False)}
     cfg = link._load_cfg(out["config"])
     if link.horn_of(out)[0].hash() != link.horn_of(rec)[0].hash():
@@ -268,6 +300,9 @@ def draw_type(job) -> None:
         why = None
     except Exception as exc:  # noqa: BLE001 - shown to the person as the reason
         why = (str(exc).strip().splitlines() or [type(exc).__name__])[0][:240]
+        if not isinstance(exc, link.LinkRefusal):
+            print(f"{type_id}: {why}", file=sys.stderr)    # the log keeps the real words
+            why = "This type has a drawing tool of its own in HornFab. The link can't use it yet."
     rundir.write_json_atomic(said, {"stamp": stamp, "why": why})
 
 
@@ -311,10 +346,18 @@ def draw(runs: Path, rows: list[dict], kinds: list[dict], seconds: float = 240.0
                 break
 
 
+def _night(runs: Path) -> dict | None:
+    """What ``nights.py`` left ready, as long as its files are still there."""
+    got = link._read(link.folder(runs) / "nights" / "latest.json") or {}
+    kept = [h for h in got.get("horns") or [] if Path(h["file"]).is_file()]
+    return {**got, "horns": kept} if kept else None
+
+
 def answer(runs: Path, folder: Path) -> list[dict]:
     """Write the lists at once; the pictures come after, so the panel never waits for them."""
     kinds, rows, seen = types(), horns(runs), pictures(runs)
     for t in kinds:
         t["why"] = (link._read(seen / f"type_{t['id']}.json") or {}).get("why")
-    rundir.write_json_atomic(folder / "answer.json", {"ok": True, "horns": rows, "types": kinds, "goals": goals(), "pictures": str(seen)})
+    rundir.write_json_atomic(folder / "answer.json", {"ok": True, "horns": rows, "types": kinds, "goals": goals(), "pictures": str(seen),
+                                                    "night": _night(runs)})
     return [rows, kinds]

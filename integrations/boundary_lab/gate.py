@@ -4,8 +4,8 @@
     .venv\\Scripts\\python.exe integrations\\boundary_lab\\gate.py --horn <run> <design> --horn <run> <design>
 
 Three stored horns of different types go to the real Boundary Lab window, get solved with its own Solve button, and come back
-scored. One is changed there. One is saved, reopened, and has its scoring killed half way. HornFab's own engine then solves the
-same horns at the same frequencies, and the two are compared. A robot (robot.py) does the clicking.
+scored. One is changed there. One is saved, reopened, and has its scoring killed half way. Then a goal is picked in the panel and five horn types are built for it. HornFab's
+own engine solves the same horns at the same frequencies, and the two are compared. A robot (robot.py) does the clicking.
 
 Exit 0: every line passed. 1: a line failed, or something stopped. 3: the graphics card is busy, nothing was done.
 The report is ``runs/.boundary_lab/gate/<time>/report.md`` with ``report.json`` and the logs beside it.
@@ -33,7 +33,7 @@ from hornlab_search.search import evaluate as ev_mod  # noqa: E402
 from hornlab_search.search.gpulock import GpuBusyError, gpu_lock  # noqa: E402
 from hornlab_search.solve import worker  # noqa: E402
 from hornlab_search.solve.cache import load_response  # noqa: E402
-from hornlab_search.system.boundarylab import link  # noqa: E402
+from hornlab_search.system.boundarylab import library, link  # noqa: E402
 from hornlab_search.types import Design  # noqa: E402
 
 #: Pass lines of WP1 (docs/handoffs/boundary_lab_integration_2026-12-25/04_WORK_PACKAGES.md). Never widen them here.
@@ -42,6 +42,9 @@ BEAM_DB, SCORE = 0.05, 0.01
 LOUD_DB = 20.0
 #: Other programs move the card's memory by about this much on their own.
 CARD_MB = 150
+#: Five types that are built in different ways, all judged by one of the owner's own goals.
+TYPES = ("conical", "osse_baseline", "rosse_baseline", "hl__biradial_es_style_v7", "salmon_elliptical")
+GOAL = "home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml"
 FAILED = ("could not", "stopped", "not the one", "was not drawn", "different version", "refused", "too few", "Only ")
 
 
@@ -54,11 +57,12 @@ class Window:
 
     def __init__(self, folder: Path, minutes: float):
         self.folder, self.log, self.at, self.minutes = folder, folder / "robot.ndjson", 0, minutes
-        self.state, self.events = {}, []
+        self.state, self.events, self.steps = {}, [], 0
         (folder / "do").mkdir(parents=True, exist_ok=True)
 
     def do(self, op, **kw):
-        tmp = self.folder / "do" / f"{time.time_ns()}.tmp"
+        self.steps += 1                                    # Windows' clock can give two steps the same time
+        tmp = self.folder / "do" / f"{self.steps:06d}.tmp"
         tmp.write_text(json.dumps({"op": op, **kw}), encoding="utf-8")
         tmp.replace(tmp.with_suffix(".json"))
 
@@ -321,6 +325,40 @@ class Gate:
         again = self.window.wait("the solve to be sent again", lambda: next(iter(link.results(self.runs, 10**9)[had:]), None), 5, may_fail=True)
         self.line("the next start filed it by itself, as the same horn", again["design"], ok=again["design"] == row["design"])
 
+    def lists(self, horn):
+        """My horns, New horn and the goal, used the way a person does."""
+        print("\nPicked in the panel: a stored horn, a goal, and five horn types for it", flush=True)
+        self.window.wait("the lists", lambda: self.window.state.get("lists"), 2, may_fail=True)
+        self.window.do("tab", at=1)
+        time.sleep(2)
+        self.window.do("picture", to=str(self.folder / "my_horns.png"))
+        self.load(1, horn, horn)
+        self.line("a horn picked under My horns is drawn", horn, ok=True)
+        self.window.state.pop("status", None)
+        self.window.do("goal", id=GOAL)
+        self.window.wait("the goal to change", lambda: self.window.state.get("goal_id") == GOAL and self.window.state.get("status") == "Ready to solve"
+                         and self.window.state.get("busy") is False, 2)
+        self.window.do("tab", at=2)
+        time.sleep(1)
+        self.window.do("picture", to=str(self.folder / "new_horn.png"))
+        for kind in TYPES:
+            rec = library.horn(self.runs, {"type": kind, "goal": GOAL})["recipe"]
+            print(f"\n{rec['horn']['name']}", flush=True)
+            self.load(2, f"{rec['horn']['name']} {kind}", rec["horn"]["design"])
+            self.line(f"{rec['horn']['name']} is judged by the goal picked before it", self.window.state.get("goal_id"), ok=self.window.state.get("goal_id") == GOAL)
+            self.window.do("frequencies", **{k: rec["solve"][k] for k in ("min_hz", "max_hz", "count")})
+            time.sleep(1.5)
+            row = self.solve()
+            self.window.do("picture", to=str(self.folder / f"type_{kind}.png"))
+            self.line("the goal's name stands next to the score", row["goal"], ok=row["goal"] in str(self.window.state.get("judged")) and row["goal"] == rec["goal"]["name"])
+            self.against_ours(row)
+            self.line("and it is in HornFab's list of runs", row["run"], ok=any(s["id"] == row["run"] for s in data.list_runs(self.runs)))
+
+    def load(self, tab, text, design):
+        self.window.state.pop("status", None)
+        self.window.do("find", at=tab, text=text)
+        self.window.ready(design, 3)
+
     # ---------------------------------------------------------------- the report
 
     def report(self, stopped=None):
@@ -352,16 +390,19 @@ class Gate:
         if before is not None:
             self.line("graphics card memory still in use, in MB more than before", after - before, CARD_MB)
 
-    def run(self, horns):
+    def run(self, horns, lists_only=False):
         self.folder.mkdir(parents=True, exist_ok=True)
         stopped, before = None, card_mb()
         try:
             for run, _design in horns:                     # better now than after the first solve
                 _backend(config_mod.load_config(data._resolve_run(self.runs, run) / "config.yaml"))
-            for run, design in horns:
-                rec, _row = self.there_and_back(run, design)
-            row = self.change_it(rec)
-            self.save_reopen_kill(rec, row)
+            if lists_only:
+                self.send(*horns[0], link.recipe(data._resolve_run(self.runs, horns[0][0]), *horns[0])["solve"]["distance_m"])
+            else:
+                for run, design in horns:
+                    rec, _row = self.there_and_back(run, design)
+                self.save_reopen_kill(rec, self.change_it(rec))
+            self.lists(horns[0][1])
         except Exception as exc:  # noqa: BLE001 - a crash still closes the window and still leaves a report
             stopped = str(exc) or type(exc).__name__
             if not isinstance(exc, Stop):
@@ -383,6 +424,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Test the Boundary Lab link for real.")
     ap.add_argument("--horn", nargs=2, action="append", metavar=("RUN", "DESIGN"), help="use these instead of picking three")
     ap.add_argument("--runs", type=Path, default=ROOT / "runs")
+    ap.add_argument("--lists-only", action="store_true", help="only the part that picks a goal and builds five horn types")
     ap.add_argument("--engine", default="auto", help="beat_cuda or beat_cpu; default: what Boundary Lab is set to")
     ap.add_argument("--minutes", type=float, default=30, help="longest wait for one solve (the first one also prepares Julia)")
     a = ap.parse_args()
@@ -398,7 +440,7 @@ def main() -> int:
             if not horns:
                 print("No stored horn fits. Give some with --horn RUN DESIGN.")
                 return 1
-            return gate.run(horns)
+            return gate.run(horns, a.lists_only)
     except GpuBusyError as exc:
         print(exc)
         return 3

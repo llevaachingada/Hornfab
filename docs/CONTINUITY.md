@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-25 10:29 ET - Boundary Lab local run: stage 2 passed, their engine is good enough for nights
+
+- **BEAT Engine 0.15.0 against our fork on the RTX 4060:** every pass line met. Beams within 0.0017 dB, three scores within 0.000004, same card memory, clean after a killed worker, whole candidates at
+  0.77 to 1.08 times our time. Above about 9,000 points it is roughly 15 to 35 percent slower. [E27](evidence/boundary_lab_integration_2026-12-25/README.md). Nothing was switched.
+- Built, being tested: the panel's horn list, types and goals (stage 3), whole speakers with their crossover (stage 4), last night's horns as solved files (stage 5).
+- No scoring, solver, dataset or launch change. Parent integrator: the local session.
+
 ## 2026-12-25 09:52 ET - Boundary Lab local run: stage 1 passed on Windows and the graphics card
 
 - **The link works on the owner's PC.** The gate passed 29 of 29 lines on the RTX 4060: beams within 0.0005 dB, scores within 0.0001, same meshes, nothing lost.

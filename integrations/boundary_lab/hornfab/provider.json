@@ -7,6 +7,6 @@
   "source_schema_version": 1,
   "backend": "panel.backend:create_backend",
   "editor": "panel.editor:create_editor",
-  "default_source": {"protocol": 1, "family": "", "params": {}, "knobs": {}, "sliders": [], "config": "", "horn": {}},
+  "default_source": {"protocol": 2, "family": "", "params": {}, "knobs": {}, "sliders": [], "config": "", "horn": {}},
   "mesh_scale_factor": 1.0
 }

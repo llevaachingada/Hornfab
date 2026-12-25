@@ -499,6 +499,46 @@ peaked at 1,408 MiB. After closing, no Boundary Lab, Python or Julia process of 
 
 **Settings changed in Boundary Lab's shared store** (both copies use it): HornFab ticked, solver from CPU to Nvidia CUDA, both beam maps shown.
 
+## E27. Their engine against ours on the RTX 4060 (WP5)
+
+**May nights move to it? Yes, for searches and verify solves.** It gave the same answers, used the same memory, cleaned up after itself, and a whole candidate took 0.77 to 1.08 times our time. On very
+large meshes (above about 9,000 points) it is roughly 15 to 35 percent slower. Nothing was switched: WP6 is a separate decision.
+
+BEAT Engine 0.15.0 (wheel sha256 `a5937ecc…`) in its own Python environment, against our fused CUDA fork `38e5b1f8`. Same mesh files, same points, same air, same sitting, one job at a time under the GPU lock.
+Three frequencies (1, 4, 8 kHz), each case in a fresh process, the first run thrown away. 30 of the 60 minutes used.
+[Log](logs/34_engine_test_gpu.log), [scripts](probes/wp5/).
+
+| Case | Points | Ours, s | Theirs, s | Ratio | Largest beam gap | Card memory ours / theirs |
+|---|---:|---:|---:|---:|---:|---|
+| Typical search horn | 2,688 | 2.11 | 1.89 | 0.90 | 0.0017 dB | 202 / 202 MiB |
+| Mid | 4,601 | 3.95 | 3.97 | 1.00 | 0.0013 dB | 316 / 330 |
+| Known point | 8,919 | 11.65 | 13.51 | 1.16 | 0.0010 dB | 810 / 842 |
+| Known ceiling | 15,878 | 41.25 | 47.60 | 1.15 | 0.0011 dB | 2,186 / 2,218 |
+| Known ceiling | 20,152 | 58.15 | 78.38 | 1.35 | 0.0010 dB | 3,402 / 3,434 |
+| Full ring, no symmetry | 10,294 | 6.45 | 6.16 | 0.95 | 0.0017 dB | 1,002 / 1,066 |
+
+| Whole candidate, all its frequencies | Ours, s | Theirs, s | Ratio | Score ours | Score theirs |
+|---|---:|---:|---:|---:|---:|
+| December best (V11), 24 frequencies | 27.07 | 26.59 | 0.98 | 0.589597 | 0.589593 |
+| OSSE, 24 frequencies | 12.06 | 9.34 | 0.77 | 10.756952 | 10.756953 |
+| Morph, 12 frequencies, 7,193 points | 31.90 | 34.30 | 1.08 | 1.034321 | 1.034321 |
+
+| Pass line | Limit | Measured | |
+|---|---|---|---|
+| Any cut, any frequency | 0.2 dB | 0.0017 dB | pass |
+| Beam width | 1 degree | 0.0004 degrees | pass |
+| Score, 3 stored horns | 0.01 | 0.000004 | pass |
+| Time for a whole candidate | 1.15 times ours | 0.77, 0.98, 1.08 | pass |
+| 20,152 points without spilling | shared memory flat | 80 MiB before and during, for both | pass |
+| Card back to baseline after closing, and after a killed worker | baseline | within 5 MiB after closing, 1 MiB after a kill | pass |
+
+- Starting cold costs more on theirs: about 33 s to start and 22 to 25 s for the first solve, against 14 s and 3 to 5 s. Once per night, not per horn.
+- Our own 20,152-point case takes the same 3,402 MiB as in November.
+- Two cases were measured twice, because other work on the PC overlapped their first timing. The table has the quiet repeat ([log](logs/35_engine_test_gpu_repeats.log)). The first time: 2.06 against 1.87 s (0.91) and
+  35.37 against 44.05 s (1.25). Our own engine differed by 17 percent between the two, so read these ratios as plus or minus that much.
+- **What it can't do that ours can** is unchanged: a source louder in the middle, and the close-surface correction. An adapter has to refuse those by name.
+- Matching is not validation: ours is a patched copy of theirs.
+
 ## Run it again (reconstructed command lines)
 
 Paths are placeholders. Boundary Lab and HornFab each need their own Python environment.

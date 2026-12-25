@@ -28,6 +28,13 @@ async function postJson(path, body, signal) {
   if (!r.ok) throw new Error(`${r.status} ${(await r.text().catch(() => "")).slice(0, 200)}`);
   return r.json();
 }
+/** Hand a whole speaker to Boundary Lab. The server's own sentence comes back, also when it refuses. */
+export async function sendSpeaker(name, setting) {
+  const r = await fetch("/api/boundary-lab/speaker", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, setting }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error || `error ${r.status}`);
+  return j;
+}
 const errorHtml = e => `<div class="alert error" role="alert"><b>Error:</b> ${esc(e.message || e)}</div>`;
 
 // ── list ─────────────────────────────────────────────────────────
@@ -142,7 +149,8 @@ export async function viewSpeaker(root, name, query = "") {
         <a class="run-tab-link" aria-current="page" href="${href(s.name)}">Overview</a>
         ${s.horn_run ? `<a class="run-tab-link" href="#/run/${esc(s.horn_run)}" title="The same horn solved without the box and woofer, to 12.7 kHz">Horn on its own</a>` : ""}
         <a class="run-tab-link" href="#/hw/installed?a=${encodeURIComponent(s.solves[0].ref)}&slot=A" title="Change filters by hand and compare two speakers">Crossover tuner</a></nav>
-      <div class="run-actions">${prev ? `<a class="btn btn-sm" href="${href(prev.name)}">← #${prev.rank} ${esc(prev.name)}</a>` : ""}${next ? `<a class="btn btn-sm" href="${href(next.name)}">#${next.rank} ${esc(next.name)} →</a>` : ""}</div></div>
+      <div class="run-actions">${s.crossovers.length && s.horn_run ? `<button type="button" class="btn-sm" data-c="bl" title="Horn, box, real woofer and this crossover as one Boundary Lab project, with the air in the box">Use in Boundary Lab</button>` : ""}${prev ? `<a class="btn btn-sm" href="${href(prev.name)}">← #${prev.rank} ${esc(prev.name)}</a>` : ""}${next ? `<a class="btn btn-sm" href="${href(next.name)}">#${next.rank} ${esc(next.name)} →</a>` : ""}</div></div>
+    <div class="bl-line" data-k="bl" role="status" hidden></div>
     <div class="filter-bar" style="margin:0" role="group" aria-label="What the plots show">
       <label>Crossover <select data-c="setting"><option value="">Solved settings</option></select></label>
       <label>Show <select data-c="source"><option value="total">Horn + woofer</option><option value="horn">Horn only</option><option value="woofer">Woofer only</option></select></label>
@@ -173,6 +181,13 @@ export async function viewSpeaker(root, name, query = "") {
   let data = null, other = null, balloon = null, gen = 0, ctl = null, geometry = null;
   if (params.get("solve") && c("solve")) c("solve").value = params.get("solve");
   if (params.get("vs")) c("vs").value = params.get("vs");
+  c("bl")?.addEventListener("click", async e => {              // the crossover picked for the plots goes along
+    const line = k("bl"), say = text => { line.textContent = text; line.hidden = false; };
+    e.target.disabled = true;
+    say("Building the speaker in Boundary Lab. This takes about 15 seconds.");
+    try { say((await sendSpeaker(s.name, s.crossovers.includes(c("setting").value) ? c("setting").value : "")).note); } catch (err) { say(err.message); }
+    e.target.disabled = false;
+  });
   if (params.get("show")) c("source").value = params.get("show");
   const solve = () => s.solves[Number(c("solve")?.value || 0)] || s.solves[0];
 

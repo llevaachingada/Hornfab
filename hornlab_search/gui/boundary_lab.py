@@ -48,7 +48,25 @@ def send(runs: Path, body: dict) -> dict:
     if time.monotonic() - _started.get(runs, -STARTING_S) < STARTING_S:
         link.hand_over(runs, rec)
         return {"sent": "starting", "note": "Boundary Lab is still starting. This horn shows up when it is ready."}
-    project = link.save_starter(runs, rec)
+    _open(runs, install, link.save_starter(runs, rec))
+    return {"sent": "opening", "note": "Opening Boundary Lab with this horn. The first start can take a while. If the horn doesn't "
+                                       "show, tick HornFab there under Edit, Generator Plugins."}
+
+
+def speaker(root: Path, runs: Path, body: dict) -> dict:
+    """A solved speaker as one Boundary Lab project, in a window of its own: a plugin can't swap the project of an open window."""
+    from ..system.boundarylab import speaker as sp
+    install = _installed(runs)
+    if install is None:
+        raise ValueError(NOT_SET_UP)
+    got = sp.project(Path(root), runs, str(body.get("name") or ""), str(body.get("setting") or ""), installed=json.loads(
+        (link.folder(runs) / "install.json").read_text(encoding="utf-8")))
+    _open(runs, install, Path(got["project"]))
+    return {"sent": "opening", "setting": got["setting"], "note": f"Opening {got['speaker']} in Boundary Lab with its {got['setting']} crossover: horn, box, "
+                                                                   "real woofer and the air in the box. Press Solve there."}
+
+
+def _open(runs: Path, install: dict, project: Path) -> None:
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("PYTHONPATH", "PYTHONHOME"))}
     try:                                                # the graphics card picked in Boundary Lab's own start script
         gpu = (Path(install["cwd"]) / "boundary_lab_gpu_choice.txt").read_text(encoding="utf-8").strip()
@@ -61,8 +79,6 @@ def send(runs: Path, body: dict) -> dict:
                          stdout=log, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                          start_new_session=True)        # closing this app must not close Boundary Lab
     _started[runs] = time.monotonic()
-    return {"sent": "opening", "note": "Opening Boundary Lab with this horn. The first start can take a while. If the horn doesn't "
-                                       "show, tick HornFab there under Edit, Generator Plugins."}
 
 
 def announce(runs: Path, port: int) -> None:
