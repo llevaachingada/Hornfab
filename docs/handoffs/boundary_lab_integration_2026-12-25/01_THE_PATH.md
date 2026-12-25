@@ -13,7 +13,7 @@ window. `E1` to `E17` are test results in the [evidence folder](../../evidence/b
 
 ```mermaid
 flowchart LR
-  subgraph BL["Boundary Lab, main window"]
+  subgraph BL["Boundary Lab"]
     P["HornFab panel<br/>sliders, score"]
     W["Their box, woofer, foam,<br/>crossover, plots, Solve button"]
   end
@@ -103,7 +103,7 @@ any of that. **A fork only makes sense if** JW Sound stops working on it, blocks
 | If this happens | Then |
 |---|---|
 | JW Sound ships an optimizer first | Good news. Plug our horns, scoring and memory into theirs. Skip our search button |
-| They change or close the plugin slot | Pass `.blab` files both ways instead. That already works without a plugin (E13, E16) |
+| They change or close the plugin slot | Pass project files instead. Opening ours in their app already works without a plugin (E13), and we can read their results (E12) |
 | Their engine is slower or doesn't fit on your 4060 | Nights stay on our engine. Nothing else changes |
 | The air inside the box doesn't change which speaker wins | Boundary Lab is a final check, not part of the search |
 

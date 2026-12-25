@@ -10,6 +10,7 @@
   2.9 s after the click, solves with their button and comes back scored, an edit made there too (E14). Our horn and their ported box in one project,
   reopened with both live (E15). A solve we already had opens with plots drawn (E16). Our browser app inside their window crashed (E17).
 - **Not tested:** any GPU, Windows, a microphone, either project's test suite.
+- Not checked: that the horn the panel rebuilds has the same mesh hash as the archived one (the beams match to 0.0004 dB). WP1's gate covers it.
 - Waiting on the owner's go-ahead for WP1. Parent integrator for this packet: the cloud session on `claude/happy-mccarthy-hhbfgp`.
 
 ## 2026-12-24 23:20 ET - Boundary Lab review: HornFab runs on it today, no fork needed (docs and evidence only)

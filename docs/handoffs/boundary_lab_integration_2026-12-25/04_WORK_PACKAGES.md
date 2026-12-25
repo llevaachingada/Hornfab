@@ -98,7 +98,8 @@ reopen the project: the panel still knows the horn. Close HornFab: the panel say
 - No `hornlab_search` import in the plugin. No scoring in the plugin.
 
 **Gate:** a new user on Windows installs it, picks a goal, builds 5 horn types, solves, gets the same score as HornFab, runs 10 tries, saves the winner,
-finds it in Explorer. **Stop if** the plugin API breaks twice in two months: fall back to `.blab` files both ways (E13, E16), which need no plugin.
+finds it in Explorer. **Stop if** the plugin API breaks twice in two months: fall back to project files. Opening ours needs no plugin (E13) and
+our reader takes their results (E12).
 
 ## WP3. Whole speakers as one project
 

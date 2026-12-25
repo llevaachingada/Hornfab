@@ -9,6 +9,7 @@
   [E14](evidence/boundary_lab_integration_2026-12-25/README.md). No scoring change made.
 - OPEN: showing our browser app inside Boundary Lab's window crashed every time on Linux without a GPU, cause unknown (E17). The plan
   doesn't depend on it. One retry on Windows.
+- OPEN: the rebuilt horn's mesh hash was not compared with the archived one in E14. Beams match to 0.0004 dB relative to on axis. In WP1's gate.
 - OPEN: a Boundary Lab plugin that answers with a single mesh is refused once the project has a box. Answer with an assembly instead (E15).
 
 ## 2026-12-24 23:20 ET - Boundary Lab review findings
