@@ -1,5 +1,14 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-25 07:30 ET - Lane A check-in: no change; checkout on a feature branch
+
+- GPU free (lock absent; 923 MiB / 0 %, no night), disk 114.4 GB. B's `g_k`/`spk12l` still absent
+  (fourteenth cycle); Lane A **0 GPU-h**. HF audit + balloon falsifier remain the last deliverables;
+  only distance/far-field convergence is left. A.9 unchanged; 24 h §7.1 unmet.
+  [check-in 07:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-25_0730.md).
+- Lane A did not switch branches or push; this entry is appended on the current
+  `claude/happy-mccarthy-hhbfgp` checkout for reconciliation to `main`.
+
 ## 2026-12-25 02:35 ET - Boundary Lab local run started on the owner's PC
 
 - **Parent integrator: this local Claude Code session** (Opus 5.6), on `claude/happy-mccarthy-hhbfgp`. It is the only one that commits and pushes this branch.
