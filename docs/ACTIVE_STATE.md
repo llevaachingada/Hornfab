@@ -1,5 +1,11 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-25 02:35 ET - Boundary Lab local run started on the owner's PC
+
+- **Parent integrator: this local Claude Code session** (Opus 5.6), on `claude/happy-mccarthy-hhbfgp`. It is the only one that commits and pushes this branch.
+- Progress: the table in [05 The local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md). Stage 0 passed.
+- Second Boundary Lab: `C:\Users\hunte\Github\boundary-lab-hornfab`, commit `5033c9d`. The 0.5.0 folder is untouched.
+
 ## 2026-12-25 02:00 ET - Boundary Lab: next is one local session that finishes steps 1 to 4
 
 - **Owner direction, 2026-12-25:** Boundary Lab is the base software and main window. HornFab extends it. The browser app may stay.

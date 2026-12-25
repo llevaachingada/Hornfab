@@ -14,8 +14,8 @@ Update this table in every commit. States: `not started`, `working`, `passed`, `
 
 | Stage | What the owner gets | Needs | State | Proof |
 |---|---|---|---|---|
-| 0 Get ready | Nothing on screen | - | not started | |
-| 1 The link on Windows | Send a horn, press Solve, get the score, on the real PC and the real graphics card | 0 | not started | |
+| 0 Get ready | Nothing on screen | - | passed | Panel installed in `boundary-lab-hornfab` (`5033c9d`), engine doctor exit 0, link tests 38 passed |
+| 1 The link on Windows | Send a horn, press Solve, get the score, on the real PC and the real graphics card | 0 | working | Computer use allowed. Waiting for another program's graphics card job to end |
 | 2 GPU test of their engine | A yes or no: may nights move to their engine later | 0 | not started | |
 | 3 The panel | Horn list, every horn type, goals, inside Boundary Lab | 1 | not started | |
 | 4 Whole speakers | Horn, box, woofer and crossover in one Boundary Lab file | 1 | not started | |

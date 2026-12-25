@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-25 02:35 ET - Boundary Lab local run, found on the way
+
+- RESOLVED: "start the local run". It is running; see the Progress table in [05](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md).
+- OPEN: horns whose run used a campaign-only score id (`home_nest_*`, `home_handoff_*`, set up by scripts, not by `config.py`) are refused by the link with a raw config message.
+- OPEN: 13 types in `param-catalog.v1.json` have the placeholder description "Config present in examples/typologies/ but not listed in examples/catalog.yaml", which the panel shows as the horn's type.
+
 ## 2026-12-25 02:00 ET - Boundary Lab local run
 
 - OPEN, OWNER: start [the local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md). It replaces "run WP1's gate" below, and starting it answers the GPU test decision. Not blocking: the message to

@@ -1,5 +1,13 @@
 # CONTINUITY
 
+## 2026-12-25 02:35 ET - Boundary Lab local run: stage 0 passed
+
+- The owner closed the way for it: the HornFab app and the Explorer live server were running from this folder and were stopped with their OK. No night or search was running.
+- A second copy of Boundary Lab at `5033c9d` with its own Python 3.12 environment, BEAT Engine 0.15.0 for the graphics card and the CPU (`doctor` exit 0), and the HornFab panel installed in it.
+  Offline link tests: 38 passed on Windows.
+- Boundary Lab's shared settings were written down first, in `runs/.boundary_lab/settings_before_2026-12-25.txt`.
+- **Next:** stage 1, the gate on the graphics card. Parent integrator: the local session.
+
 ## 2026-12-25 02:00 ET - Boundary Lab: a local run that can finish on its own
 
 - Owner asked for the next step and a handoff that runs without stopping, on their own PC and with computer use. **New: [05 The local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md)**:
