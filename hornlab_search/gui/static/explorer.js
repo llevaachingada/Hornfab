@@ -1264,7 +1264,7 @@ async function viewHorn(root, q) {
   if (!q.get("gen") && d.generation && !isLiveGeneration(d.generation)) q.set("gen", d.generation);
   const page = body => {
     show(`${headHtml(m, {gen: q.get("gen") || ""})}
-      <div class="run-toolbar">${diTabsHtml(tab)}<div class="run-actions">${hornActionsHtml(o, L)}</div></div>
+      <div class="run-toolbar">${diTabsHtml(tab)}<div class="run-actions">${hornActionsHtml(o, L, withGen({horn: o.key}))}</div></div>
       ${tab === "improve" ? "" : `<div id="hp-action" aria-live="polite"></div>`}<div class="stack" id="di-panel-${tab}" role="tabpanel" aria-labelledby="di-tab-${tab}">${body}</div>`);
     if (L.run_id) wireFavoriteStar(host.querySelector("[data-fav]"), L.run_id, hash, {picked: m.run?.run?.best_hash !== hash});
     wireNext(host, o, L, q);
@@ -1311,9 +1311,9 @@ async function viewCompareHorns(root, q) {
 }
 
 /** What can be done with this horn from any tab. Launching stays behind its own checked, explicit button. */
-function hornActionsHtml(o, L) {
+function hornActionsHtml(o, L, pair) {
   return `${o.tier !== "verify" && L.run_id ? `<button type="button" class="btn-sm" id="hp-verify" title="This horn was only screened: a quick, coarser solve. Verifying re-solves the same shape at higher fidelity">Verify…</button>` : ""}
-    <a class="btn btn-sm" href="#/hw/quick?${esc(new URLSearchParams({horn: o.key}))}" title="Beam match, crossover and bass with a real woofer">Try with a woofer →</a>
+    <a class="btn btn-sm" href="#/hw/quick?${esc(pair)}" title="Beam match, crossover and bass with a real woofer">Try with a woofer →</a>
     ${L.run_id ? `<a class="btn btn-sm" href="#/hw/new?design=${encodeURIComponent(o.design_hash)}&run=${encodeURIComponent(L.run_id)}" title="Use this exact horn in a system draft; its identity is checked again there">Use in system →</a>` : ""}`;
 }
 

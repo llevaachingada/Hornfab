@@ -8,13 +8,11 @@ from hornlab_search.driver.catalog import load_catalog
 from hornlab_search.meh.drivers import load_cone
 from hornlab_search.system import quick_two_way as QT
 
+from .data_hw_horns import default_horn, find_horn
 from .data_hw_new import DRIVER_TS_DIR
 from .favorites import load_favorites
 
 _STEM = re.compile(r"[A-Za-z0-9_-]+\Z")
-_HASH = re.compile(r"[0-9a-f]{8,64}\Z")
-#: Opened when the page has no horn yet: a pilot that is also in the collaborator data bundle.
-DEFAULT_HORN = "4140768780f0"
 
 
 def _compression_drivers() -> list[dict]:
@@ -28,30 +26,15 @@ def _compression_drivers() -> list[dict]:
     return sorted(out, key=lambda d: (d["exit"], d["name"], d["ohm"]))
 
 
-def _snapshot(root):
+def _view(root):
     from ..explorer.query import load_snapshot
     return load_snapshot(Path(root))
 
 
-def _find(snap, horn: str) -> int:
-    """An exact Explorer key, or a design hash (the verified solve wins over the screen)."""
-    if horn in snap.by_key:
-        return snap.by_key[horn]
-    if not _HASH.fullmatch(horn):
-        raise ValueError("horn must be an Explorer horn key or a design hash of at least 8 characters")
-    hits = [i for i, o in enumerate(snap.obs) if str(o.get("design_hash") or "").startswith(horn[:12])
-            and o.get("exclusion") is None and snap.row_grid.get(i) is not None]
-    if not hits:
-        raise FileNotFoundError(f"no solved horn {horn} in the Explorer snapshot")
-    if len({snap.obs[i]["design_hash"][:12] for i in hits}) > 1:
-        raise ValueError(f"{horn} matches more than one horn; give more of the hash")
-    return max(hits, key=lambda i: (snap.obs[i].get("tier") == "verify", snap.curve(i).get("re_z_throat") is not None,
-                                    len(snap.curve(i)["freqs_hz"]), snap.obs[i]["key"]))
-
-
-def hw_quick_options(root) -> dict:
+def hw_quick_options(root, view=None) -> dict:
+    """Woofers, compression drivers and the horn to start on. ``view()`` answers the Explorer index the app reads."""
     ts = Path(root) / DRIVER_TS_DIR
-    woofers, notes = [], []
+    woofers, notes, start = [], [], None
     for path in sorted(ts.glob("*.yaml")):
         try:
             cone = load_cone(path.stem, directory=ts)
@@ -61,24 +44,11 @@ def hw_quick_options(root) -> dict:
             continue
         woofers.append({"id": path.stem, "name": cone.name, "sd_cm2": round(cone.sd_cm2, 1), "fs_hz": cone.fs_hz,
                         "measured": measured is not None})
-    horns, seen = [], set()
     try:
-        snap = _snapshot(root)
+        start = default_horn((view or (lambda: _view(root)))(), load_favorites(Path(root))["favorites"])
     except FileNotFoundError as exc:
-        return {"woofers": woofers, "compression_drivers": _compression_drivers(), "horns": [],
-                "default_horn": None, "notes": [*notes, f"{exc}. See docs/guides/EXPLORER_DATA_BUNDLE.md."]}
-    for fav in load_favorites(Path(root))["favorites"]:
-        h = str(fav.get("design_hash") or "")
-        if fav.get("status") == "retired" or h in seen:
-            continue
-        seen.add(h)
-        try:
-            _find(snap, h)
-        except (FileNotFoundError, ValueError):
-            continue
-        horns.append({"id": h, "name": f"{fav.get('id')} {fav.get('title')}"})
-    return {"woofers": woofers, "compression_drivers": _compression_drivers(), "horns": horns,
-            "default_horn": DEFAULT_HORN, "notes": notes}
+        notes.append(f"{exc}. See docs/guides/EXPLORER_DATA_BUNDLE.md.")
+    return {"woofers": woofers, "compression_drivers": _compression_drivers(), "default_horn": start, "notes": notes}
 
 
 def _alternatives(root, ts: Path, curve: dict, box: dict, pairing: dict) -> list[dict]:
@@ -102,7 +72,7 @@ def _alternatives(root, ts: Path, curve: dict, box: dict, pairing: dict) -> list
     return sorted(out, key=lambda r: r["name"])
 
 
-def hw_quick(root, q: dict) -> dict:
+def hw_quick(root, q: dict, view=None) -> dict:
     one = lambda name, default=None: ((q.get(name) or [default])[0] or default)  # noqa: E731
     woofer = str(one("woofer", ""))
     ts = Path(root) / DRIVER_TS_DIR
@@ -117,8 +87,10 @@ def hw_quick(root, q: dict) -> dict:
     measured = QT.load_measurements(root, woofer)
     limit = (measured or {}).get("upper_crossover") or {}
     cone, excursion = QT.with_measured_excursion(cone, measured)
-    snap = _snapshot(root)
-    i = _find(snap, str(one("horn", DEFAULT_HORN)))
+    if not one("horn"):
+        raise ValueError("pick a horn first")
+    snap = (view or (lambda: _view(root)))()
+    i = find_horn(snap, str(one("horn")))
     row, curve = snap.obs[i], snap.curve(i)
     if curve is None:
         raise ValueError("this horn has no stored beam-width curve")

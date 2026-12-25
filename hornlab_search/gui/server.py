@@ -402,27 +402,38 @@ class App:
                 if self._inflight.get(key) is slot:
                     del self._inflight[key]
 
+    def _held(self, kind, load):
+        """``load()``'s answer, kept ``JUMP_HOLD_S``: the search boxes ask for these lists on every keystroke."""
+        def read():
+            with self._jump_lock:                        # one loader at a time: keystrokes wait, not pile up
+                was = self._jump_held.get(kind)
+                if was is None or time.monotonic() - was[0] > JUMP_HOLD_S:
+                    was = self._jump_held[kind] = (time.monotonic(), load())
+                return was[1]
+        return read
+
+    def _favorites(self) -> list:
+        from . import favorites as FAV
+        reg = FAV.load_favorites(self.root)
+        if reg.get("error"):
+            raise ValueError(reg["error"])
+        return reg["favorites"]
+
+    def _speaker_horns(self, q: dict) -> dict:
+        """The horns a speaker can be built on, from the same index the Explorer page reads (read-only)."""
+        from . import data_hw_horns as HORNS
+        snap = self._explorer_view(_q_str(q, "gen", "") or None)
+        names = lambda ids: D.run_labels(self.runs, ids)  # noqa: E731
+        if (horn := _q_str(q, "horn", "")):
+            return HORNS.one_horn(snap, horn, run_names=names)
+        return HORNS.horns(snap, _q_str(q, "q", ""), favorites=self._held("favorite", self._favorites),
+                           runs=self._held("run", lambda: D.list_runs(self.runs)), run_names=names)
+
     def _jump(self, text: str) -> dict:
         """One search over runs, horn codes, favorites, speakers, campaigns and typologies (read-only)."""
         from ..explorer import query as EX
         from . import data_jump as J
         from . import data_speakers as SPK
-        from . import favorites as FAV
-
-        def held(kind, load):
-            def read():
-                with self._jump_lock:                    # one loader at a time: keystrokes wait, not pile up
-                    was = self._jump_held.get(kind)
-                    if was is None or time.monotonic() - was[0] > JUMP_HOLD_S:
-                        was = self._jump_held[kind] = (time.monotonic(), load())
-                    return was[1]
-            return read
-
-        def favorites():
-            reg = FAV.load_favorites(self.root)
-            if reg.get("error"):
-                raise ValueError(reg["error"])
-            return reg["favorites"]
 
         def index():
             live = self._live_view.current()[0] if self._live_view is not None else None
@@ -454,11 +465,11 @@ class App:
             return None, "run not on this computer"
 
         return J.jump(text, {
-            "favorite": held("favorite", favorites),
-            "run": held("run", lambda: D.list_runs(self.runs)),
-            "speaker": held("speaker", lambda: SPK.speakers(self.root, runs_root=self.runs).get("speakers") or []),
-            "campaign": held("campaign", lambda: D.list_campaigns(self.runs)),
-            "typology": held("typology", lambda: D.typology_names(self.root)),
+            "favorite": self._held("favorite", self._favorites),
+            "run": self._held("run", lambda: D.list_runs(self.runs)),
+            "speaker": self._held("speaker", lambda: SPK.speakers(self.root, runs_root=self.runs).get("speakers") or []),
+            "campaign": self._held("campaign", lambda: D.list_campaigns(self.runs)),
+            "typology": self._held("typology", lambda: D.typology_names(self.root)),
         }, find_horns=find_horns, favorite_link=favorite_link, run_names=lambda ids: D.run_labels(self.runs, ids))
 
     def _get_uncoalesced(self, path: str, q: dict) -> object:
@@ -867,12 +878,12 @@ class App:
             except (TypeError, ValueError):
                 raise ValueError(f"limit must be an int, got {raw!r}") from None
             return NEW.hw_assets(self.root, self.system_store, limit=limit)
-        if sub == "quick" and len(parts) == 1:
-            from .data_hw_quick import hw_quick
-            return hw_quick(self.root, q)
-        if sub == "quick-options" and len(parts) == 1:
-            from .data_hw_quick import hw_quick_options
-            return hw_quick_options(self.root)
+        if sub == "horns" and len(parts) == 1:
+            return self._speaker_horns(q)
+        if sub in ("quick", "quick-options") and len(parts) == 1:
+            from . import data_hw_quick as QUICK
+            view = lambda: self._explorer_view(_q_str(q, "gen", "") or None)  # noqa: E731
+            return QUICK.hw_quick(self.root, q, view) if sub == "quick" else QUICK.hw_quick_options(self.root, view)
         if sub == "drivers" and len(parts) == 1:
             from . import data_hw_new as NEW
             return NEW.hw_drivers(self.root, self.system_store)

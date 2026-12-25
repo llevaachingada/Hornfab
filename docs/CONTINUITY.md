@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-24 20:35 ET - GUI refresh 5, first part: one horn picker, Quick two-way rebuilt (WIP, rest of increment 5 open)
+
+- **Was wrong:** Quick two-way offered only starred horns, always opened on one hard-coded horn and could not see a fresh solve. Its links went nowhere.
+- **Horn picker:** `GET /api/hw/horns` (`gui/data_hw_horns.py`) and `static/horn_picker.js` find any solved horn by run or brief name, run id, design
+  code or favorite, with size, held angle, wobble and load swing. An exact horn is never swapped for a namesake.
+- **Quick two-way:** opens on the first starred horn held here, updates on every change, and leads on to the horn's page, New system and
+  the tuner's New combination, which now opens filled in. "Try with a woofer" links keep the pinned index.
+- **"How sure?" scale** (`static/how_sure.js`): estimate, solved apart, solved together, with real drivers, measured. On Quick two-way only so far.
+- **Not done yet:** the picker in New system and in New combination, the scale on the other speaker pages, their empty states and labels.
+- **Tests:** 1,289 GUI and Explorer tests run on Linux with no failure (23 skipped). Full suite and Windows not run on this commit.
+- No solver, mesher, scoring or launch change.
+
 ## 2026-12-24 20:20 ET - Seed-shape check no longer hangs on Windows
 
 - **Was wrong, introduced on this branch by `313cbec7`:** the check's child process watched for the app closing with a read that waits on

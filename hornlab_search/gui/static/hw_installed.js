@@ -1166,6 +1166,10 @@ export async function viewInstalled(root, query = "") {
       </div>
       <div id="hwi-build-summary"></div>
       <div id="hwi-build-monitor"></div>`;
+    if (legacy.run && legacy.design && !slots.A.ref && !slots.B.ref) {   // a link that names a horn fills the form with it
+      for (const [sel, value] of [["#hwi-build-src", "run_design"], ["#hwi-build-run", legacy.run], ["#hwi-build-design", legacy.design],
+                                  ["#hwi-build-box", params.get("box")]]) { const el = root.querySelector(sel); if (el && value) el.value = value; }
+    }
     root.querySelector("#hwi-build-review")?.addEventListener("click", planBuild);
     // Additive (component preview): a draft edit refreshes the preview. The panel debounces,
     // coalesces and aborts its own requests; nothing here dispatches or edits a slot.
