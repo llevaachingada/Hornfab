@@ -46,7 +46,16 @@ export function filterSpeakers(list, { q = "", woofer = "", show = "ranked", sor
     .sort((a, b) => key(a) - key(b) || a.name.localeCompare(b.name));
 }
 
-export async function viewSpeakers(root) {
+/** What the list was set to, as an address, so Back returns to the same list. Defaults stay out of it. */
+const LIST_KEYS = { q: "", show: "ranked", woofer: "", sort: "score" };
+export function listQuery(state) {
+  const p = new URLSearchParams();
+  for (const [k, d] of Object.entries(LIST_KEYS)) if ((state[k] ?? d) !== d) p.set(k, state[k]);
+  return String(p);
+}
+
+export async function viewSpeakers(root, query = "") {
+  const asked = new URLSearchParams(query);
   root.innerHTML = `<p class="muted">Loading speakers…</p>`;
   let d;
   try { d = await getJson("/api/hw/speakers"); } catch (e) { if (root.isConnected) root.innerHTML = errorHtml(e); return; }
@@ -68,8 +77,13 @@ export async function viewSpeakers(root) {
     <p class="muted" id="spk-count" role="status" style="font-size:0.82rem"></p></div>`;
   const $ = id => root.querySelector(id);
   const deg = (m, r) => m == null ? "–" : `${n0(m)}° <span class="muted">± ${fmt(r, 1)}</span>`;
+  for (const k of Object.keys(LIST_KEYS)) {
+    const el = $(`#spk-${k}`), v = asked.get(k);
+    if (v != null && (k === "q" || [...el.options].some(o => o.value === v))) el.value = v;      // an unknown choice keeps the default
+  }
   const paint = () => {
-    const rows = filterSpeakers(d.speakers, { q: $("#spk-q").value, woofer: $("#spk-woofer").value, show: $("#spk-show").value, sort: $("#spk-sort").value });
+    const state = Object.fromEntries(Object.keys(LIST_KEYS).map(k => [k, $(`#spk-${k}`).value])), rows = filterSpeakers(d.speakers, state), at = listQuery(state);
+    if (location.hash.split("?")[0] === "#/speakers") history.replaceState(history.state, "", "#/speakers" + (at ? `?${at}` : ""));
     $("#spk-rows").innerHTML = rows.map(s => {
       const top = Math.max(...s.solves.map(x => x.hi_hz || 0)), low = Math.min(...s.solves.map(x => x.lo_hz || Infinity));
       return `<tr data-name="${esc(s.name)}" style="cursor:pointer"><td class="r">${s.rank ?? "–"}</td>

@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-24 21:00 ET - GUI refresh: second pass through the running app
+
+- Clicked through the Explorer, a run, a speaker and its horn and back, bad links, and 17 other pages at 1440 x 900: no script error, no sideways scroll.
+- **Fixed:** Solved speakers kept no search or order after Back (now in the address); a missing run showed a raw 404 body; a link to an old
+  horn index was a dead end on Quick two-way (now offers today's index as a choice, never silently).
+- **Tests:** 1,279 GUI and Explorer tests run on Linux, 0 failed, 23 skipped. Full suite last run on the change before this one. Windows not run.
+
 ## 2026-12-24 20:50 ET - GUI refresh 5, second part: horn picker everywhere, speaker pages cleaned up
 
 - **New system and New combination** use the same horn picker as Quick two-way; no run id or design code to type. Horns whose run sits inside

@@ -95,7 +95,13 @@ export async function viewHwQuick(root, query = "") {
   root.innerHTML = `<p class="hint" role="status">Loading horns and woofers…</p>`;
   let o;
   try { o = await getJson(`/api/hw/quick-options?${new URLSearchParams(pin)}`); }
-  catch (e) { if (mine === seq) root.innerHTML = `<p class="alert error" role="alert">${esc(e.message)}</p>`; return; }
+  catch (e) {
+    if (mine !== seq) return;
+    const now = new URLSearchParams(q); now.delete("gen");
+    root.innerHTML = `<div class="stack"><h2>Quick two-way check</h2><p class="alert error" role="alert">${esc(e.message)}</p>${gen
+      ? `<p>This link asks for an older copy of the horn index. <a href="#/hw/quick?${esc(now)}">Open the same horn in today's index</a>; its numbers may differ.</p>` : ""}</div>`;
+    return;
+  }
   if (mine !== seq) return;
   const val = k => q.get(k) ?? DEFAULTS[k] ?? "";
   let horn = q.get("horn") || o.default_horn || "";

@@ -3,7 +3,7 @@
 ## 2026-12-24 06:45 ET - GUI refresh in progress
 
 - Branch `claude/sweet-franklin-zp7v30`. Done: Explorer; menu, search box, density; Runs and run page; horn page and compare; throat-load
-  swing; horn picker and speaker pages. Next: second-pass review.
+  swing; horn picker and speaker pages. Second pass done. Next: Windows check, merge.
 - Resonances: shown, not scored. Three owner decisions wait in [the resonance note](research/THROAT_RESONANCE_2026-12-24.md).
   [What changed, checks, limits](evidence/gui_refresh_2026-12-24/README.md). No scoring, solver or launch change.
 

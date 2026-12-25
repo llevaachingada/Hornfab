@@ -9,6 +9,7 @@
   flush placement; reading the throat height without a mesh is not built.
 - OPEN: New system and New combination cannot open a horn whose run sits inside another folder (3,562 of 73,878 in the published data). The
   picker says so; the exact-asset and installed-plan readers accept only top-level runs.
+- OPEN, cosmetic: Explorer cards ask for a 3D shape even when none is stored, so the browser log shows 404s; the card says "no picture".
 - OPEN: the "How sure?" scale is missing on Systems, New system, Screens and Cases; Cases and Screens still show disk paths as subtitles.
 - OPEN: rebuilding the design-history index over the current archive (about 55,800 designs) is estimated at 15 to 17 hours, and a stopped
   build loses everything because the cache is saved only at the end.

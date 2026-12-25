@@ -338,7 +338,7 @@ const ROUTES = [
   { re: /^#\/typology\/([^\/?#]+)$/,    fn: m => viewTypologySandbox(ROOT, m[1]) },
   { re: /^#\/glossary$/,                fn: () => viewGlossary() },
   // Horn + woofer system (read-only G0 views; hw.js)
-  { re: /^#\/speakers$/,                 fn: () => viewSpeakers(ROOT) },
+  { re: /^#\/speakers(?:\?(.*))?$/,      query: true, fn: m => viewSpeakers(ROOT, m[1] || "") },
   { re: /^#\/speaker\/([^\/?#]+)(?:\?(.*))?$/, query: true, fn: m => viewSpeaker(ROOT, decodeURIComponent(m[1]), m[2] || "") },
   { re: /^#\/hw$/,                       fn: () => viewHwOverview(ROOT) },
   { re: /^#\/hw\/quick(?:\?(.*))?$/,    query: true, fn: m => viewHwQuick(ROOT, m[1] || "") },
@@ -6427,7 +6427,12 @@ async function viewRunDetail(id) {
   skel();
   let d;
   try { d = await api("/api/run/" + id); }
-  catch (e) { ROOT.innerHTML = errBanner(e.message); return; }
+  catch (e) {
+    ROOT.innerHTML = /^404\b/.test(e.message || "")
+      ? `<div class="stack"><h2>Run not found</h2><p><code>${esc(id)}</code> is not in the runs folder on this computer. It may be on another computer, or have been moved.</p><p><a href="#/runs">All runs</a></p></div>`
+      : errBanner(e.message);
+    return;
+  }
   await loadParamCatalog();       // P9: catalog-grounded geometry-knob hover docs; failure degrades to raw keys
 
   const sum = d.summary || d;
