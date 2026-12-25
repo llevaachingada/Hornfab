@@ -2073,3 +2073,10 @@ button.tray-btn.tray-sm { width:24px; min-height:24px; padding:0; font-size:0.84
 @media (min-width:1700px) { .cmp-top.cmp-few { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); align-items:start; } .cmp-few .cmp-beams { grid-template-columns:minmax(0, 1fr); }
   .horn-page .run-search.horn-improve { grid-template-columns:minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width:1000px) { .horn-page .run-search, .horn-page .run-search.horn-improve, .horn-choices { grid-template-columns:minmax(0, 1fr); } }
+
+/* solved speakers: seven facts on one line; tuner with nothing open shows only what can be used */
+.spk-kpis.run-kpis { grid-template-columns:repeat(auto-fit, minmax(128px, 1fr)) !important; }
+.spk-kpis .kpi { min-width:0; } .spk-kpis .kpi span, .spk-kpis .kpi b { white-space:nowrap; }
+.spk-kpis .kpi b { font-size:0.98rem; }
+.hwi-empty :is(.hwi-pairbar, .hwi-matched, #hwi-railhost, [aria-label="Acoustic comparison"], #hwi-directivity) { display:none; }
+.hwi-empty:not(:has(#hwi-build:not([hidden]))) #hwi-preview-host { display:none; }   /* a new combination needs its preview */

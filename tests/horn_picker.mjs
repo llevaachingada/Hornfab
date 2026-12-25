@@ -1,6 +1,6 @@
 // The horn line and the search window's rows, and the "How sure?" scale: what they say, above all when something is missing.
 import assert from "node:assert/strict";
-import { hornHref, hornParts, hornRowsHtml, pickedHtml } from "../hornlab_search/gui/static/horn_picker.js";
+import { hornHref, hornParts, nestedWhy, hornRowsHtml, pickedHtml } from "../hornlab_search/gui/static/horn_picker.js";
 import { STEPS, howSureHtml } from "../hornlab_search/gui/static/how_sure.js";
 
 const horn = { key: "runs/nights/x/20261126T010000Z-screen-aaaaaa/designs/aaaaaaaaaaaa", design_hash: "aaaaaaaaaaaa", tier: "screen",
@@ -9,6 +9,7 @@ const horn = { key: "runs/nights/x/20261126T010000Z-screen-aaaaaa/designs/aaaaaa
 
 assert.deepEqual(hornParts(horn.key), { run: "nights~x~20261126T010000Z-screen-aaaaaa", design: "aaaaaaaaaaaa" });
 assert.deepEqual(hornParts("nonsense"), { run: "", design: "" });
+assert.ok(nestedWhy(horn).includes("inside another folder") && nestedWhy({ key: "runs/20261126T010000Z-screen-aaaaaa/designs/aaaaaaaaaaaa" }) === "");
 assert.ok(hornHref(horn.key, "g1").endsWith("&gen=g1") && !hornHref(horn.key).includes("gen"));
 
 const line = pickedHtml(horn);

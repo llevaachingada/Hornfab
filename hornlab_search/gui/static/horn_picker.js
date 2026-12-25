@@ -15,6 +15,8 @@ export const hornParts = key => {
   const m = /^runs\/(.+)\/designs\/([0-9a-f]+)$/.exec(String(key || ""));
   return m ? { run: m[1].replaceAll("/", "~"), design: m[2] } : { run: "", design: "" };
 };
+/** Why a page that asks for "this run's folder" cannot use a horn. Runs inside another folder are not opened there. */
+export const nestedWhy = r => hornParts(r.key).run.includes("~") ? "its run is inside another folder, which this page can't open" : "";
 const sizeText = d => d?.length === 3 ? d.map(v => Math.round(v)).join(" × ") : "–";
 const day = key => /\/(\d{4})(\d\d)(\d\d)T/.exec(key || "")?.slice(1).join("-") || "";
 const swingText = v => num(v) ? `${v.toFixed(1)} dB` : "–";

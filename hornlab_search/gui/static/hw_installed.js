@@ -21,6 +21,8 @@
 // repaint a slot it no longer belongs to. Class prefix: hwi- (never collides with app.css).
 
 import { tip } from "./glossary.js";
+import { howSureHtml } from "./how_sure.js";
+import { hornParts, mountHornPicker, nestedWhy } from "./horn_picker.js";
 import { chart } from "./charts.js";
 import { mountInstalled3D, sectionSvg } from "./hw_installed_visuals.js";
 import { mountComponentPreview } from "./hw_installed_preview.js";
@@ -1007,6 +1009,8 @@ export async function viewInstalled(root, query = "") {
   }
 
   function renderAll() {
+    // with nothing open there is nothing to tune or plot, so those panels stay out of the way
+    root.querySelector("#hwi-root")?.classList?.toggle("hwi-empty", !slots.A.ref && !slots.B.ref);
     renderPairBar(); renderSlot("A"); renderSlot("B"); renderRail(); renderCharts(); renderVerdict(); maybeMatchedCompare();
   }
 
@@ -1016,9 +1020,7 @@ export async function viewInstalled(root, query = "") {
       <p class="eyebrow">Horn + woofer / Installed</p>
       <h2>Crossover tuner</h2>
       <p>Change filters by hand and compare two speakers. To browse results, open <a href="#/speakers">Speakers</a>.</p>
-      <p class="hint" style="margin:0">Applied-placement field worker · simulated ideal sources · research readings,
-        not product clearances. DSP edits replay against stored fields on the CPU — <b>no slider here can start a solve</b>.</p>
-      <p class="hwi-id mono muted" data-hwi-claim>stored BEM fields · unit acceleration drive · report-only alignment</p>
+      <p class="hint" style="margin:0" data-hwi-claim>Works on stored solves with ideal drivers. <b>No slider here can start a solve.</b></p>
     </div>
     <div class="hwi-toolbar">
       <button type="button" class="btn primary btn-sm" id="hwi-open-lib">Open solved speakers</button>
@@ -1047,6 +1049,11 @@ export async function viewInstalled(root, query = "") {
       </div>
       <div id="hwi-library-rows" class="hwi-librows"><p class="hint" role="status">Candidates appear while rows verify on open.</p></div>
     </section>
+    <section id="hwi-build" class="hwi-card" style="margin-bottom:16px" aria-label="New combination" hidden>
+      <h3>New combination</h3>
+      <div id="hwi-build-host"><p class="hint">Clone a solved speaker or start from an exact horn occurrence, set spacing-first placement,
+        prepare geometry on the CPU, then review one deliberate BEM solve. The builder mounts in this panel.</p></div>
+    </section>
     <div class="hwi-pairbar" id="hwi-pairbar"></div>
     <div class="hwi-matched" id="hwi-matched" style="margin-bottom:10px"></div>
     <div class="hwi-grid">
@@ -1055,6 +1062,7 @@ export async function viewInstalled(root, query = "") {
       <div id="hwi-railhost">${railHtml()}</div>
     </div>
     <section class="hwi-card" style="margin-top:16px" aria-label="Acoustic comparison">
+      ${howSureHtml("together")}
       <div class="hwi-tabs" role="group" aria-label="Chart">
         <button type="button" class="btn btn-sm" data-hwi-tab="level" aria-pressed="${state.chartTab === "level"}">Combined level</button>
         <button type="button" class="btn btn-sm" data-hwi-tab="vertical" aria-pressed="${state.chartTab === "vertical"}">Vertical window</button>
@@ -1075,11 +1083,6 @@ export async function viewInstalled(root, query = "") {
     <section class="hwi-card" style="margin-top:16px" aria-label="Saved comparisons">
       <h3>Saved comparisons</h3>
       <div id="hwi-saved"><p class="hint" role="status">Loading…</p></div>
-    </section>
-    <section id="hwi-build" class="hwi-card" style="margin-top:16px" aria-label="New combination" hidden>
-      <h3>New combination</h3>
-      <div id="hwi-build-host"><p class="hint">Clone a solved speaker or start from an exact horn occurrence, set spacing-first placement,
-        prepare geometry on the CPU, then review one deliberate BEM solve. The builder mounts in this panel.</p></div>
     </section>
     <details class="hwi-tech" id="hwi-tech">
       <summary>Technical details — legacy inspection, identity records &amp; request log</summary>
@@ -1138,11 +1141,11 @@ export async function viewInstalled(root, query = "") {
         <label>Source <select id="hwi-build-src">
           <option value="cloneA"${slots.A.ref ? "" : " disabled"}>Clone A (${esc(slotLabel(slots.A))})</option>
           <option value="cloneB"${slots.B.ref ? "" : " disabled"}>Clone B (${esc(slotLabel(slots.B))})</option>
-          <option value="run_design">Exact run + design…</option>
+          <option value="run_design">A solved horn</option>
         </select></label>
-        <label>Run <input id="hwi-build-run" type="text" placeholder="20261215T…-screen-…" style="width:13em"></label>
-        <label>Design <input id="hwi-build-design" type="text" placeholder="12-hex hash" style="width:9em"></label>
+        <input id="hwi-build-run" type="hidden"><input id="hwi-build-design" type="hidden">
       </div>
+      <div id="hwi-build-horn"></div>
       <div class="hwi-btnrow">
         <label>Cabinet <select id="hwi-build-box">
           ${["10in_28L", "10in", "12in", "10in_narrow", "12in_narrow"].map(b =>
@@ -1170,6 +1173,9 @@ export async function viewInstalled(root, query = "") {
       for (const [sel, value] of [["#hwi-build-src", "run_design"], ["#hwi-build-run", legacy.run], ["#hwi-build-design", legacy.design],
                                   ["#hwi-build-box", params.get("box")]]) { const el = root.querySelector(sel); if (el && value) el.value = value; }
     }
+    if (!slots.A.ref && !slots.B.ref) { const src = root.querySelector("#hwi-build-src"); if (src) src.value = "run_design"; }
+    root.querySelector("#hwi-build-src")?.addEventListener("change", showBuildHorn);
+    showBuildHorn();
     root.querySelector("#hwi-build-review")?.addEventListener("click", planBuild);
     // Additive (component preview): a draft edit refreshes the preview. The panel debounces,
     // coalesces and aborts its own requests; nothing here dispatches or edits a slot.
@@ -1178,6 +1184,20 @@ export async function viewInstalled(root, query = "") {
                        "#hwi-build-projection", 'input[name="hwi-placement"]']) {
       root.querySelectorAll(sel).forEach(el => el.addEventListener("change", () => previewCtl?.draftChanged?.()));
     }
+  }
+  /** The horn the draft starts from, when it does not clone a solved speaker. */
+  function showBuildHorn() {
+    const host = root.querySelector("#hwi-build-horn"), run = root.querySelector("#hwi-build-run"), design = root.querySelector("#hwi-build-design");
+    if (!host || !run || !design) return;
+    host.hidden = root.querySelector("#hwi-build-src")?.value !== "run_design";
+    if (host.hidden) return;
+    mountHornPicker(host, { horn: run.value && design.value ? `runs/${run.value.replaceAll("~", "/")}/designs/${design.value}` : "", why: nestedWhy, onPick: r => {
+      const at = hornParts(r.key);
+      run.value = at.run; design.value = at.design;
+      const old = root.querySelector("#hwi-build-summary"); if (old) old.innerHTML = "";     // that review was of another horn
+      buildState.reviewId = null;
+      previewCtl?.draftChanged?.();
+    } });
   }
   // Additive (component preview): prefill the existing builder from a preview draft and run the
   // existing review only. No job, no solve, no GPU; the operator still reviews and confirms.
@@ -1206,6 +1226,7 @@ export async function viewInstalled(root, query = "") {
     const setVal = (sel, value) => { const el = $(sel); if (el && value != null) el.value = value; };
     setVal("#hwi-build-src", srcKind);
     if (srcKind === "run_design") { setVal("#hwi-build-run", draft.run); setVal("#hwi-build-design", draft.design); }
+    showBuildHorn();
     setVal("#hwi-build-box", draft.box);
     setVal("#hwi-build-model", draft.model);
     setVal("#hwi-build-grid", draft.grid);
@@ -1239,6 +1260,9 @@ export async function viewInstalled(root, query = "") {
       buildState.reviewId = null;
       return;
     }
+    // the server refuses a locked solve anyway; say so before the click, not after it
+    const auth = res.summary.exact_hit ? null : await apiGet("/api/hw/authorization").catch(() => null);
+    const locked = auth && auth.allowed === false ? auth.reason || "needs owner approval" : "";
     buildState.reviewId = res.review_id;
     buildState.digest = res.digest;
     buildState.summary = res.summary;
@@ -1260,11 +1284,11 @@ export async function viewInstalled(root, query = "") {
         <p class="hint">Solve cost estimate: ${cost}. Estimated time never becomes a progress percentage.</p>
         ${(s.warnings || []).map(w => `<p class="hint">${esc(w)}</p>`).join("")}
         ${reuseHtml}
-        ${s.exact_hit ? `<p class="hint"><b>Exact verified hit.</b> Opening it needs no solve.</p>` : ""}
+        ${s.exact_hit ? `<p class="hint"><b>This exact speaker is already solved.</b> Opening it needs no new solve.</p>` : ""}
         ${s.needs_build ? `<div class="hwi-btnrow"><button type="button" class="btn btn-sm" id="hwi-build-prepare">Prepare geometry (CPU)</button>
           <span class="hint">builds and verifies the solver input only — no acoustic solve</span></div>` : ""}
-        ${!s.exact_hit ? `<div class="hwi-btnrow"><button type="button" class="btn btn-sm primary" id="hwi-build-solve">Run one installed BEM solve</button>
-          <span class="hint">explicit GPU action for this reviewed case only</span></div>` : ""}
+        ${!s.exact_hit ? `<div class="hwi-btnrow"><button type="button" class="btn btn-sm primary" id="hwi-build-solve" ${locked ? "disabled" : ""}>Run one installed BEM solve</button>
+          <span class="hint">${locked ? `Locked: ${esc(locked)}. Everything up to here works without it.` : "explicit GPU action for this reviewed case only"}</span></div>` : ""}
         <div data-hwi-build-action></div>
       </div>`;
     status.textContent = "Reviewed — nothing has been dispatched.";
@@ -1411,6 +1435,7 @@ export async function viewInstalled(root, query = "") {
         renderBuild();
         const sel = $("#hwi-build-src");
         if (sel) sel.value = actBtn.dataset.slot === "B" ? "cloneB" : "cloneA";
+        showBuildHorn();
         buildHost.scrollIntoView?.({ block: "nearest" });
       }
       return;

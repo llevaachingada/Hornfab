@@ -1,5 +1,19 @@
 # CONTINUITY
 
+## 2026-12-24 20:50 ET - GUI refresh 5, second part: horn picker everywhere, speaker pages cleaned up
+
+- **New system and New combination** use the same horn picker as Quick two-way; no run id or design code to type. Horns whose run sits inside
+  another folder (3,562 of 73,878) are shown greyed out with the reason, because neither page can open them.
+- **New combination** sits at the top of the tuner, and says before the click that the GPU solve is locked (owner decision 6). The lock is unchanged.
+- **Systems:** all columns visible at 1440 px, titles say what was recorded instead of "Unknown horn + Unknown driver", an empty store says so.
+- **Solved speakers:** directivity maps before the 3D views, facts on one line, link to the horn's own page, "Lowest score" instead of
+  "Best overall score", and a note that list angles are the horn alone while the speaker page shows the whole speaker.
+- **Tuner with nothing open** hides the sliders and empty charts. The "How sure?" scale is on Quick two-way, Solved speakers, the tuner's
+  charts (solved together) and its instant preview (solved apart). Not on Systems, New system, Screens or Cases.
+- **Tests:** full offline suite on Linux, CI settings: 9,179 run, 0 failed, 111 skipped. A Systems page test was added after that run and
+  passes on its own. Windows not run. [Evidence and pictures](evidence/gui_refresh_2026-12-24/README.md).
+- No Python, solver, mesher, scoring or launch change in this commit.
+
 ## 2026-12-24 20:35 ET - GUI refresh 5, first part: one horn picker, Quick two-way rebuilt (WIP, rest of increment 5 open)
 
 - **Was wrong:** Quick two-way offered only starred horns, always opened on one hard-coded horn and could not see a fresh solve. Its links went nowhere.
