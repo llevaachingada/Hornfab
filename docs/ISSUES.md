@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-24 20:20 ET - Child processes that watch stdin on Windows
+
+- FIXED IN CODE, Windows run pending: the GUI seed-shape check hung on Windows (`gui/seed_check.py`, introduced by `313cbec7`). See CONTINUITY.
+- OPEN (lead, not reproduced): `gui/field_worker.py` also waits in a read on stdin. It starts the read after its server is up, so start-up is
+  unaffected, but a later first-time import inside a request could hang the same way. Check on Windows before changing it.
+- OPEN: `ci.yml` runs on Linux only, so Windows-only failures reach the owner's PC first. `install-check.yml` covers Windows by hand.
+
 ## 2026-12-24 08:10 ET - HF refresh upload (CLOSED - verified)
 
 - First HF dataset upload since 2026-11-14 is complete and verified: 20 shards / 37.17 GB

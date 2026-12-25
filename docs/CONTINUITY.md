@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-24 20:20 ET - Seed-shape check no longer hangs on Windows
+
+- **Was wrong, introduced on this branch by `313cbec7`:** the check's child process watched for the app closing with a read that waits on
+  its stdin. On Windows that read blocks every other use of the handle, numpy's import included, so the child never answered.
+  Found on the owner's PC by a local agent testing the merge: `test_finished_check_returns_the_synchronous_answer` fails there.
+- **Effect if merged as it was:** seed rows stay "checking" until the 900 s limit, then show an error; no answer is ever saved, so it repeats.
+- **Why it was missed:** the 9,053-test run and `ci.yml` are Linux only, where the same code works.
+- **Fix:** on Windows the child looks at the pipe twice a second (`PeekNamedPipe`) and never reads it. Same contract: app closed, exit 3.
+- **Tests:** `tests/test_gui_seed_check_async.py` 5 pass on Linux. The manual `install-check.yml` now runs that file on Windows and macOS;
+  its Windows result was not in when this was written.
+- No solver, mesher, scoring or launch change.
+
 ## 2026-12-24 12:50 ET - A picked horn now lands where the solved speaker stands
 
 - **Was wrong:** a speaker started from a run and a design read that run's own mesh, a quarter of the horn, as the whole horn. The
