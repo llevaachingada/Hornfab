@@ -1,5 +1,11 @@
 # CONTINUITY
 
+## 2026-12-25 11:03 ET - Boundary Lab local run: every usable horn type checked against an 8 kHz goal
+
+- 57 of the 60 usable types draw under the owner's 80 x 50 goal. The other three now say why in plain words (too big for 8 kHz, another throat, outside the goal's size limits).
+- Fixed: a goal picked in the panel was refused for types whose own file caps the mesh at 5,000 points. It now uses the production cap of 12,000. Stored runs keep theirs.
+- The newest night's five files open in 1.0 to 1.25 s from the list. First seven speakers of R3 are solved.
+
 ## 2026-12-25 10:42 ET - Boundary Lab local run: panel, whole speakers and night files work in the real window (WIP)
 
 - **December's best speaker (`wrap051`) opens in Boundary Lab with its crossover.** With box air off the summed response is within 0.099 dB of HornFab's. With a bare box's air on, the port's own

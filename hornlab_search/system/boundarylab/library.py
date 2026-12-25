@@ -27,11 +27,16 @@ from ...compare import mshio
 from ...design.space import DesignSpace
 from ...search import rundir
 from ...search.home_fitness import UNMEASURED_FITNESS
+from ...types import GeometryInvalidError
 from . import link
 
 ROOT = Path(__file__).resolve().parents[3]
 BRIEFS = ROOT / "examples" / "briefs"
 CATALOG = ROOT / "hornlab_search" / "gui" / "static" / "param-catalog.v1.json"
+
+#: Mesh points allowed for a horn judged by a goal picked in the panel: HornFab's production cap, which the 8 GB card holds with room to
+#: spare (docs/evidence/SPEED_ADOPTION_2026-11-14.md).
+MOST_POINTS = 12000
 
 #: The browser app's own names for its groups of horn types (``TYP_GROUP`` in app.js), in its order.
 GROUPS = {"home": "Home horns, wider than high", "classical": "Classical horns", "hybrid": "Hybrids", "organic": "Organic, rolled-back mouths",
@@ -209,6 +214,8 @@ def _judged_by(raw: dict, goal: dict, driver: dict | None = None) -> dict:
             raw[k] = copy.deepcopy(goal[k])
     for k in ("screen_grid", "freq_grid"):                 # the goal brings its own frequencies
         raw["solve"].pop(k, None)
+    # A goal with a higher top needs a finer mesh than the type's own file allows for. The cap only refuses, it never shapes the mesh.
+    raw["mesh"]["dof_cap_screen"] = max(int(raw["mesh"]["dof_cap_screen"]), MOST_POINTS)
     for k in ("fitness", "speaker_placement"):             # campaign scores belong to the run's own goal
         (raw.get("search") or {}).pop(k, None)
     return raw
@@ -222,8 +229,14 @@ def with_goal(rec: dict, goal_id: str) -> dict:
     goal = config_mod.load_brief(path)
     raw = _judged_by(yaml.safe_load(rec["config"]), goal, _throat(rec))
     out = {**rec, "config": yaml.safe_dump(raw, sort_keys=False)}
-    cfg = link._load_cfg(out["config"])
-    if link.horn_of(out)[0].hash() != link.horn_of(rec)[0].hash():
+    try:
+        cfg = link._load_cfg(out["config"])
+        design = link.horn_of(out)[0]
+    except link.LinkRefusal:
+        raise
+    except (ValueError, GeometryInvalidError) as exc:      # the goal's own limits turn this horn down before it is drawn
+        raise link.LinkRefusal("This horn doesn't fit the limits of that goal, so the two can't be combined.") from exc
+    if design.hash() != link.horn_of(rec)[0].hash():
         raise link.LinkRefusal("This goal would change the horn's throat, so the two can't be combined.")
     size = rec["solve"].get("size_m")
     return {**out, "solve": link.solve_plan(cfg, size), "good_to_hz": config_mod.mesh_spec("screen", cfg).f_max_hz,

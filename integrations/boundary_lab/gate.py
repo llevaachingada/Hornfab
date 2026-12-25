@@ -151,6 +151,8 @@ def our_engine(runs: Path, row: dict, folder: Path):
     """The same horn at the same frequencies on HornFab's own engine, today. (score, response)"""
     run = runs / row["run"]
     cfg = config_mod.load_config(run / "config.yaml")
+    if cfg.solve.backend == "beat_cuda":                   # the way the nights solve. Old type files still name the slow path
+        cfg.solve.cuda_fused = True
     d = link._read(run / "designs" / row["design"] / "design.json")
     work = folder / "ours" / row["design"]
     work.mkdir(parents=True, exist_ok=True)

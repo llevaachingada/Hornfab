@@ -2,11 +2,14 @@
 
 ## Boundary Lab link (2026-12-25)
 
-[Contract and use](guides/BOUNDARY_LAB_LINK.md). `system/boundarylab/link.py` (horn out: `recipe`, `starter_project`, `build`; solve in: `file_solve`; commands `mesh` and `file`),
+[Contract and use](guides/BOUNDARY_LAB_LINK.md). `system/boundarylab/link.py` (horn out: `recipe`, `starter_project`, `build`; solve in: `file_solve`; commands `mesh`, `file`, `library`, `horn` and `night`),
 `system/boundarylab/dialect.py` (every unit and sign conversion, `sphere_fit`), `gui/boundary_lab.py` (`POST /api/boundary-lab/send`, `GET /api/boundary-lab`),
 `gui/static/boundary_lab.js` (button and result line, run and horn page), `integrations/boundary_lab/install.py` (puts the panel into Boundary Lab),
-`integrations/boundary_lab/hornfab/panel/` (`editor.py` the panel, `backend.py` the horn builder, `courier.py` carries solves, `shared.py`; runs in Boundary Lab's Python, never
-imports HornFab), `integrations/boundary_lab/gate.py` (the whole link tested in the real window, one command) with `robot.py` (presses Boundary Lab's buttons).
+`system/boundarylab/library.py` (what the panel picks from: horns, the 76 types with plain names, goals, small pictures), `speaker.py` (a solved speaker with its crossover as one
+Boundary Lab project), `nights.py` (last night's best horns as solved files), `runner_tabs.py` and `runner_results.py` (run by Boundary Lab's own Python, never import HornFab),
+`integrations/boundary_lab/hornfab/panel/` (`editor.py` the panel, `picker.py` its lists, `backend.py` the horn builder, `courier.py` carries solves, `shared.py`; runs in Boundary Lab's Python, never
+imports HornFab), `integrations/boundary_lab/gate.py` (the whole link tested in the real window, one command) with `robot.py` (presses Boundary Lab's buttons),
+`integrations/boundary_lab/speaker_gate.py` (a whole speaker against HornFab's own sum, box air off and on), `POST /api/boundary-lab/speaker` (the button on a speaker's page).
 Tests: `tests/system/test_boundarylab_link.py`, `tests/boundary_lab.mjs`.
 Plan and evidence: [architecture](handoffs/boundary_lab_integration_2026-12-25/03_ARCHITECTURE_AND_CONTRACTS.md), [test rigs, not product code](evidence/boundary_lab_integration_2026-12-25/probes).
 

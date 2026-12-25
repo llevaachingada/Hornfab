@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-25 11:03 ET - Boundary Lab local run, horn types
+
+- OPEN, small: `cone_plughorn_2sh`, `cone_plughorn_7sh` and `throat_adapter` can be loaded with their own goal but not with the 80 x 50, 8 kHz one. The panel says so.
+
 ## 2026-12-25 10:42 ET - Boundary Lab local run, stages 3 to 5 (WIP)
 
 - OPEN: a whole speaker with box air needs about 7.8 of the 8 GB of graphics memory. Close other programs that use the card before pressing Solve.

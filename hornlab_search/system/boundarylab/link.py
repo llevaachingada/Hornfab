@@ -302,6 +302,9 @@ def build(rec: dict, out: Path) -> dict:
     except MeshConsistencyError:
         raise
     except Exception as exc:  # noqa: BLE001 - every refusal of the mesher is about the shape
+        if "dof cap" in str(exc):
+            raise LinkRefusal(f"This horn is too big to solve up to {config_mod.mesh_spec('screen', cfg).f_max_hz / 1000:.3g} kHz here. Make it smaller, or pick a goal "
+                              "that ends lower.") from exc
         raise LinkRefusal(f"HornFab can't draw this shape: {exc}") from exc
     q = cfg.mesh.quadrants
     symmetry = _symmetry(q)

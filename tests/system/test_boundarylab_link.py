@@ -413,6 +413,8 @@ def test_a_type_that_cannot_be_used_says_why(tmp_path):
         library.horn(tmp_path, {"type": "meh_t1_search"})
     with pytest.raises(link.LinkRefusal, match="CAD"):
         library.horn(tmp_path, {"type": "multicell_3x3"})
+    with pytest.raises(link.LinkRefusal, match="doesn't fit the limits of that goal"):
+        library.horn(tmp_path, {"type": "cone_plughorn_7sh", "goal": GOAL})
     with pytest.raises(link.LinkRefusal, match="no goal by that name"):
         library.horn(tmp_path, {"type": "conical", "goal": "../../pyproject.toml"})
     with pytest.raises(link.LinkRefusal, match="does not name a HornFab run"):

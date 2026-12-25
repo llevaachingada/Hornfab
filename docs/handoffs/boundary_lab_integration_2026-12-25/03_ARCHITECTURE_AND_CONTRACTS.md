@@ -122,6 +122,10 @@ This table caused most of the past bugs in both directions. Keep it in one modul
 | Cone mass | Datasheets give Mms | Wants Mmd, adds the air load itself | `hornlab_search/system/boundarylab/motor_map.py` |
 | System fields | `exp(+j w t)`, RMS | Volts per channel, reports at 2.83 V | State the voltage in every record |
 | Port length | Physical | Their box plugin counts both lips | Check on every new box type |
+| Horn drive in a whole speaker | Constant acceleration, like a driver on constant voltage | Constant velocity | A 1 Hz first-order low-pass on the horn's channel (`speaker.INTEGRATE_HZ`) |
+| Crossover | `LR2`, `LR4`, `LR8`, delay on the woofer, levels set equal at `ref_hz` | `linkwitz_riley` order 2, 4, 8 per channel | Same formulas. A negative delay goes to the horn (`speaker.channels`) |
+| Position | mm, any | whole mm, per tab | Rounded so the gap between horn and box is right (`speaker.places`) |
+| Frequencies | any | whole Hz ends, evenly spaced | Matched within 0.2 percent and called by HornFab's own number (`link._named`) |
 
 ## 6. Identity
 
@@ -149,6 +153,7 @@ This table caused most of the past bugs in both directions. Keep it in one modul
 | Save its own recipe in the project | Run with the window closed |
 | Start and cancel solves, one running and one waiting | Add its own dock or plot. Everything lives in the Generator pane |
 | Read results, also from Boundary Lab's own Solve button (E14). The last 4 are kept | Show a web page: crashed here (E17) |
+| Open a project file in the same window, with Qt's own `QFileOpenEvent`: Boundary Lab handles it and asks about unsaved work (stage 5) | |
 
 **Way around the "can't" column:** HornFab writes a starter project with frequencies, angle step and sphere samples already set, and the user
 opens that. No change needed on their side.
@@ -220,6 +225,9 @@ The owner's direction of 2026-12-25 (Boundary Lab is the base, HornFab extends i
 
 ## 12. Traps
 
+- **Settings are saved only when the window closes normally.** A killed window forgets a ticked plugin.
+- **The box plugin allows no symmetry**, so a whole speaker is solved whole. With the air inside about 10,000 surface points is what 8 GB of graphics memory holds.
+- **The box is bare inside.** Its standing waves and the port's pipe resonance show at full strength, up to 14 dB on the woofer near 700 Hz.
 - **Port 8765** is the default for both our GUI and `blab server`. Move one before running both.
 - **Several sources in one solve.** A whole speaker has a woofer and a horn. Pick the excitation whose id starts with the panel's own document id, never
   the first one. The first test scored the woofer.
@@ -233,4 +241,4 @@ The owner's direction of 2026-12-25 (Boundary Lab is the base, HornFab extends i
 - **Their version string is not an identity.** Record the commit.
 - **Generator file bytes are part of a HornFab design's identity.** Moving or reformatting `hornlab_search/design/generators/` orphans saved recipes.
 - **Matching is not validation.** Our engine is a patched copy of theirs. Only `bempp` or a microphone is an independent check.
-- **Our bridge code targets Windows paths and jobs** in places. It passed on Linux here, but the desktop flow needs a Windows run.
+- **Our bridge code targets Windows paths and jobs** in places. The desktop flow passed on Windows on 2026-12-25 (E26).
