@@ -1,8 +1,19 @@
 # ISSUES
 
+## 2026-12-25 00:10 ET - Boundary Lab link test findings
+
+- OPEN, OWNER: go-ahead for WP1, the link. Also open, not blocking: message to JW Sound, one GPU test on the 4060, GPL for the thin plugin.
+  [Packet](handoffs/boundary_lab_integration_2026-12-25/README.md). This replaces the five decisions below.
+- OPEN: our 512-point sphere grid reads DI 0.04 to 0.11 dB high against 8,192 points on one horn at three frequencies. Boundary Lab's 413 points
+  don't. The same horn scored 7.92 here and 7.81 from their solve. One shared sphere rule is needed before both share a ranking.
+  [E14](evidence/boundary_lab_integration_2026-12-25/README.md). No scoring change made.
+- OPEN: showing our browser app inside Boundary Lab's window crashed every time on Linux without a GPU, cause unknown (E17). The plan
+  doesn't depend on it. One retry on Windows.
+- OPEN: a Boundary Lab plugin that answers with a single mesh is refused once the project has a box. Answer with an assembly instead (E15).
+
 ## 2026-12-24 23:20 ET - Boundary Lab review findings
 
-- OPEN, OWNER: five decisions in the [packet](handoffs/boundary_lab_integration_2026-12-25/README.md): partner and no fork, message JW Sound, one GPU test on the 4060, freeze our
+- SUPERSEDED by the entry above, OWNER: five decisions in the [packet](handoffs/boundary_lab_integration_2026-12-25/README.md): partner and no fork, message JW Sound, one GPU test on the 4060, freeze our
   engine fork if it passes, GPL for the thin connector. No work package starts before they are answered.
 - OPEN: `ab-bl compare` warns about a "different mesh hash" when the quarter-symmetry project was solved (`hornlab_search/compare/cli.py:230`
   only knows the full mesh). False alarm, seen in [E2](evidence/boundary_lab_integration_2026-12-25/README.md).

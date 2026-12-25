@@ -1,0 +1,26 @@
+== a_web_alone
+web | loaded: [True] | title: hornlab-search
+== b_with_3d
+3D view up
+vtk+web | loaded: [True] | title: hornlab-search
+== c_with_3d_early
+3D view up
+vtk+web early | loaded: [True] | title: hornlab-search
+== d_with_3d_shared
+3D view up
+vtk+web early gles | loaded: [True] | title: hornlab-search
+== e_bl_late
+Boundary Lab up
+view made
+Fatal Python error: Segmentation fault
+== f_bl_early_share
+Boundary Lab up
+view made
+Fatal Python error: Segmentation fault
+== g_bl_webfirst
+web first, title: hornlab-search
+Fatal Python error: Segmentation fault
+== h_bl_single
+Boundary Lab up
+view made
+Fatal Python error: Segmentation fault

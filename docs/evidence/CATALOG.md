@@ -25,7 +25,7 @@ Companion catalogs: [research by topic](../research/README.md) ·
 
 ## Horn + woofer system
 
-- [docs/evidence/boundary_lab_integration_2026-12-25/](boundary_lab_integration_2026-12-25) - 2026-12-25 - HornFab on today's Boundary Lab (`5033c9d`, BEAT Engine 0.15.0), CPU only: 11 horn types identical on both engines, real search on their server, test panel in their window, horn on a ported box with inside air. No GPU, no Windows, no microphone. Plan: [packet](../handoffs/boundary_lab_integration_2026-12-25/README.md).
+- [docs/evidence/boundary_lab_integration_2026-12-25/](boundary_lab_integration_2026-12-25) - 2026-12-25 - HornFab on today's Boundary Lab (`5033c9d`, BEAT Engine 0.15.0), CPU only: 11 horn types identical on both engines, real search on their server, test panel in their window, horn on a ported box with inside air, browser app to their window and back, box and horn in one project. No GPU, no Windows, no microphone. Plan: [packet](../handoffs/boundary_lab_integration_2026-12-25/README.md).
 - [docs/evidence/horn_woofer_system_2026-11-30/](horn_woofer_system_2026-11-30) — 2026-11-30 — research-mode workflow: calibration adapter (quality `APPROXIMATION`, no compression-driver motor model), two staged `StagePlanV1` assemblies, crossover study on recorded two-channel cases; no solve, no GPU. **Superseded** by [`horn_woofer_correction_2026-12-01/`](horn_woofer_correction_2026-12-01/) and `docs/handoffs/HORN_WOOFER_INTEGRATION_CLOSEOUT_2026-12-01.md` (the v1 0.377 dB headline is null-masked; raw is 21.76 dB).
 
 ## CD backbone

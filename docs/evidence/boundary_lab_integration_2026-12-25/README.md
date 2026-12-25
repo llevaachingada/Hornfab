@@ -8,6 +8,8 @@ Evidence for the [integration packet](../../handoffs/boundary_lab_integration_20
 - Our horns, scoring and search run on today's Boundary Lab engine and give the same answers as our own engine.
 - A HornFab panel works inside the real Boundary Lab window.
 - The bridge we wrote in November still works, unchanged, up to a whole speaker with the air inside the box.
+- **Added later the same day (E14 to E17), for the owner's direction that Boundary Lab is the main window:** a horn goes from our browser app into their open
+  window and comes back solved and scored, a whole speaker lives in one of their project files, and a horn we already solved opens with its plots drawn.
 
 **What it does not show**
 
@@ -28,7 +30,8 @@ Evidence for the [integration packet](../../handoffs/boundary_lab_integration_20
 | Goal used in the loops | [toy_brief.yaml](probes/toy_brief.yaml): 75 x 60 degrees, 700 to 1600 Hz. Plumbing test only |
 
 Logs are in [logs/](logs). Blank lines and the mesher's `[hornlab-mesher]` notices were removed from logs 01, 02, 10 and 15, lines in 01, 15 and 16
-were cut for length, and log 14 is a short extract of a long JSON report. Nothing else was edited. The scripts in [probes/](probes) are test
+were cut for length, and log 14 is a short extract of a long JSON report. The solver's progress lines were removed from logs 18 and 22, and logs 20
+and 25 are extracts. Nothing else was edited. The scripts in [probes/](probes) are test
 rigs, not product code. Their command lines are below under "Run it again".
 
 ## E1. Eleven horn types, two engines, same answer
@@ -230,6 +233,125 @@ opened by the app's own command line in 5.3 s
 project file untouched: True
 ```
 
+## E14. One horn, there and back, live
+
+HornFab's real browser app, unchanged, plus four web calls and one button added from outside
+([link_service.py](probes/link/link_service.py)). Boundary Lab's real window with a new test panel, 125 lines of Python
+([plugin/](probes/link/plugin)). Click in the browser, horn appears in Boundary Lab, press Boundary Lab's own Solve button, the solve and score
+come back. Then move a slider in Boundary Lab and do it again. [Log](logs/18_horn_there_and_back.log).
+
+```text
+1798174793.231 browser: pressed "Open in Boundary Lab"
+1798174796.091    8.5s horn arrived and is drawn 8f862f6e1223 arrived at 1798174793.301
+1798174799.236   11.6s pressing Boundary Lab's own button: Solve (F5) enabled True
+1798174889.594  102.0s solve and score came back in 90.4 s: (7.8061951868488455, '8f862f6e1223', False)
+1798174894.149  106.5s slider moved in Boundary Lab: g_a_v_deg -> 22 ° | rebuilt True
+1798174980.815  193.2s solve and score came back in 85.2 s: (9.396821425778084, '9c700cd621f3', True)
+1798174982.555  194.9s dialogs seen: 0
+page errors: 0
+```
+
+[measured] Drawn 2.9 s after the click. The horn travels as 4,287 bytes, the solve comes back as 73,136 bytes. 12 frequencies, 500 to 1600 Hz, 4 CPU cores.
+The edited horn came home as a new horn with its own id. HornFab's own engine had solved the same horn in 18.5 s on this machine (from the run's own record, not kept as a log); most
+of the difference is the slow CPU setting in E3 [inferred].
+
+The run is called `hybrid_75x60_night`, but it is a 3-try daytime test on the CPU, not a real night.
+
+![HornFab's browser app with the new button, showing that Boundary Lab is open and what came back](images/hornfab_app_with_button.png)
+
+![The same horn in Boundary Lab, solved there and scored by HornFab](images/horn_solved_and_scored.png)
+
+**Same horn, two scores: 7.92 at home, 7.81 back from Boundary Lab.** The beams are the same. The sphere samples are not.
+[Log](logs/19_same_horn_two_scores.log).
+
+```text
+H: biggest difference 0.0434 dB absolute, 0.0004 dB relative to on axis
+stored solve, HornFab's own engine                         J 7.9248 | DI [ 8.13  8.82  9.54 10.27 10.94 11.45 11.75 12.   12.23 12.19 11.82 11.68]
+Boundary Lab solve, its sphere points, equal weights       J 7.8062 | DI [ 8.09  8.77  9.48 10.2  10.85 11.35 11.64 11.88 12.1  12.07 11.71 11.58]
+Boundary Lab beams with HornFab's sphere points            J 7.9280 | DI [ 8.17  8.86  9.58 10.32 10.99 11.5  11.8  12.04 12.27 12.23 11.86 11.73]
+```
+
+The constant 0.043 dB is air density: 1.21 there, 1.2041 here. **Whose DI is closer?** The same horn on HornFab's own engine with more and more sphere
+points, at 500, 943 and 1600 Hz ([log](logs/20_sphere_points_compared.log)):
+
+```text
+512 sphere points, grid [16, 32] DI [ 8.129 11.753 11.684] 6 s
+2048 sphere points, grid [32, 64] DI [ 8.096 11.667 11.602] 6 s
+8192 sphere points, grid [64, 128] DI [ 8.089 11.648 11.584] 7 s
+```
+
+[measured, one horn, three frequencies] It settles on Boundary Lab's numbers (8.09, 11.64, 11.58). HornFab's normal 512-point grid reads DI 0.04 to
+0.11 dB high. Small, but only one horn was checked. Both apps need one rule before their scores share a ranking.
+
+## E15. A whole speaker as one Boundary Lab project
+
+Boundary Lab's own Vented Enclosure plugin in one tab (600 x 620 x 420 mm, 330 mm cone, its default motor), our horn in the next, sent from the
+browser. Solved together, saved with results, horn edited in its own tab. [Log](logs/22_box_and_horn_one_project.log).
+
+```text
+   2.7s Boundary Lab built its box: True ['a930cafc82d7/driver']
+   8.0s horn from the HornFab app arrived: ['8f862f6e1223'] | parts now: ['a930cafc82d7/driver', '913e78873dad/source']
+  12.7s horn moved on top of the box: (0.0, 556.0, -268.0) mm
+ 117.4s saved with results: True 359 KB
+ 120.4s horn edited in its tab: g_a_h_deg 34.4 ° | rebuilt True | position kept (0.0, 556.0, -268.0) | parts ['a930cafc82d7/driver', '913e78873dad/source'] | channels {'a930cafc82d7/driver': 'woofer', '913e78873dad/source': 'horn'}
+ 120.4s dialogs seen: 0
+```
+
+[measured] 3 frequencies, 100 to 800 Hz, 103.3 s for the solve, air inside the box included. The two channels were set by the test script, not by the plugin.
+The horn's score in this log means nothing: 3 frequencies, mostly below the goal's band.
+
+A new window then opened the saved file: both tabs live, the solve there, nothing solved again. [Log](logs/23_speaker_file_reopened.log).
+
+```text
+   1.8s opened in 0.8 s | tabs: [('15 inch ported box', 'blab.vented_enclosure', 'live'), ('HornFab horn', 'hornfab.link', 'live')]
+   1.8s stored solve: 3 frequencies, complete True, status completed, engine beat_cpu | solving now: False
+```
+
+![Boundary Lab's own ported box in one tab and a HornFab horn in the next, drawn as one speaker](images/horn_and_box_one_project.png)
+
+**What failed first.** The plugin from E7 answers with one mesh. That works alone but is refused once a box is in the project
+([log](logs/21_box_and_horn_old_answer_refused.log)). The new panel answers the way Boundary Lab's own box plugin does, and that works in any order.
+
+```text
+   7.1s DIALOG ErrorDialog Geometry generation failed ['Generated mesh is not assigned to the physical system; configure its mesh resource first.', 'Generated mesh is not assigned to the physical system; configure its mesh resource first.']
+```
+
+## E16. A horn HornFab already solved, opened with its plots drawn
+
+HornFab's stored solve, converted and written into a `.blab` file, then opened in a new window. Nothing was solved again. The conversion was checked
+against Boundary Lab's own solve of the same horn first, phase included. [Log](logs/24_stored_solve_opens_with_plots.log).
+
+```text
+  500.0 Hz  donor over stored: level +0.0431 dB, spread 0.0003 dB, phase -0.001 deg
+ 1600.0 Hz  donor over stored: level +0.0431 dB, spread 0.0002 dB, phase -0.001 deg
+wrote night.blab 250 KB, 12 frequencies, front half only: that is what HornFab stores
+   1.7s opened in 0.7 s | tabs: [('waveguide', 'ath', 'live'), ('design', 'hornfab.link', 'live')]
+   1.7s stored solve: 12 frequencies, complete True, status completed, engine hornfab_archive | solving now: False
+```
+
+![A HornFab solve in Boundary Lab's own beam map, without solving again](images/stored_solve_opened.png)
+
+The map stops at 90 degrees because HornFab stores the front half only. The file was built from a project Boundary Lab had saved before; writing one
+from nothing was not tried.
+
+## E17. The browser app inside Boundary Lab's window: crashed here
+
+Tried because it would save a window. Boundary Lab's Qt includes a web view, and the real HornFab page loads in it, alone and next to a plain 3D view. With
+Boundary Lab's real window in the same program it crashed every time. [Log](logs/25_browser_app_inside_window_crashes.log).
+
+```text
+== b_with_3d
+3D view up
+vtk+web | loaded: [True] | title: hornlab-search
+== e_bl_late
+Boundary Lab up
+view made
+Fatal Python error: Segmentation fault
+```
+
+Cause unknown. This machine draws everything in software, so Windows may differ. **Design decision until then:** the browser app stays in the normal
+browser, which is what E14 used.
+
 ## Run it again (reconstructed command lines)
 
 Paths are placeholders. Boundary Lab and HornFab each need their own Python environment.
@@ -249,6 +371,12 @@ BOUNDARY_LAB_HOME=<boundary-lab checkout> python tools/system/real_bl_lane.py --
 ```bash
 python probes/whole_speaker_probe.py <boundary-lab checkout> <out>
 ```
+
+```bash
+probes/link/run_link.sh <out> <run name> 205 g_a_v_deg 0.25
+```
+
+That one is E14. For E15 set `GUI=probes/link/gui_two_tabs.py`. Every shell script in `probes/link/` needs its first path filled in.
 
 The other probes state their arguments in their first lines. `probes/engine_request.py` is the only file that knows both sets of conventions.
 

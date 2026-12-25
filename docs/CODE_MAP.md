@@ -2,7 +2,7 @@
 
 ## Boundary Lab integration packet (2026-12-25; docs only, no code change)
 
-[Architecture and contracts](handoffs/boundary_lab_integration_2026-12-25/03_ARCHITECTURE_AND_CONTRACTS.md): process layout, the four ways in, the unit and sign conversions, identity, where every
+[Architecture and contracts](handoffs/boundary_lab_integration_2026-12-25/03_ARCHITECTURE_AND_CONTRACTS.md): process layout, the five ways in, the link, the unit and sign conversions, identity, where every
 `hornlab_search` package goes, traps. Existing seams it builds on: `types.Backend`, `solve/base.py`, `search/cma.py::search(backend=)`,
 `compare/`, `system/boundarylab/`. Test rigs, not product code: [probes](evidence/boundary_lab_integration_2026-12-25/probes).
 

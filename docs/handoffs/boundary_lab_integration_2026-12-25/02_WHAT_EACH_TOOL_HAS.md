@@ -1,7 +1,7 @@
 # What each tool has
 
 Compared on 2026-12-25: Boundary Lab `main` at `5033c9d` (version 0.5.1, BEAT Engine 0.15.0) against HornFab `c417557`.
-Read from both source trees and from running both. `E1` to `E13` point to the
+Read from both source trees and from running both. `E1` to `E17` point to the
 [evidence folder](../../evidence/boundary_lab_integration_2026-12-25/README.md).
 Boundary Lab paths are relative to [JWSound/boundary-lab](https://github.com/JWSound/boundary-lab), HornFab paths to this repo.
 
@@ -59,7 +59,7 @@ CMA-ES is an evolutionary algorithm. The algorithm alone is not our edge. The li
 
 | Job | Theirs | Ours | Same answer? | What to do |
 |---|---|---|---|---|
-| **Solve a horn from the outside** | BEAT Engine 0.15.0 | Fork `hornlab-beat-bem` at `38e5b1f`, called by `hornlab_search/solve/beat.py` | **Yes.** 11 horn types, 0.0000 dB apart on CPU (E1) | Move to theirs once a GPU test passes. Freeze ours |
+| **Solve a horn from the outside** | BEAT Engine 0.15.0 | Fork `hornlab-beat-bem` at `38e5b1f`, called by `hornlab_search/solve/beat.py` | **Yes.** 11 horn types, 0.0000 dB apart on CPU (E1) | In the window, theirs. For nights, move to theirs once a GPU test passes, then freeze ours |
 | **Build a box** | `geometry_providers/vented_enclosure/enclosure/backend.py` | We already call theirs: `hornlab_search/system/speaker_solve.py` | Same code | Keep calling theirs |
 | **Beam maps, balloon, spinorama** | `src/blab/ui/plots.py`, `src/blab/ui/balloon.py`, `src/blab/spinorama.py` | `hornlab_search/gui/static/charts.js`, `hornlab_search/gui/static/balloon.js`, `hornlab_search/metrics/spinorama.py` | Horizontal and vertical cuts, yes (E2) | **Both.** Ours for flipping through hundreds, theirs for the deep look |
 | **Crossover** | Hands-on, live | Automatic: thousands of combinations, `hornlab_search/system/crossover_study.py` | Not compared | **Both.** We search, then write the answer into their channels |
@@ -67,7 +67,7 @@ CMA-ES is an evolutionary algorithm. The algorithm alone is not our edge. The li
 | **Add up parts solved separately** | `.blabsp` packages and Deploy | `hornlab_search/system/component_assembly.py`, research only | Not compared | Freeze ours, use their file format |
 | **Mesh checks** | `src/blab/mesh_topology.py`, `src/blab/mesh_quality.py` | `hornlab_search/mesh/topology.py` | Not compared | **Both.** Ours before GPU time, theirs on import |
 | **Solve on another computer** | `src/blab/server.py` | `tools/cloud/runpod_ctl.py` | Works with our search (E4, E5) | Theirs |
-| **The window** | Desktop app | Browser app: `hornlab_search/gui/server.py` | Different jobs | **Both.** Library and nights here, one speaker up close there |
+| **The window** | Desktop app | Browser app: `hornlab_search/gui/server.py` | Different jobs | **Theirs is the main window** (owner direction, 2026-12-25). Ours stays in the browser for library, goals and nights |
 
 ## D. Nobody has it
 
@@ -100,7 +100,7 @@ From their User Guide, docs and command help at `5033c9d`. Rows with an E number
 
 | Where | Function | Use for HornFab |
 |---|---|---|
-| Generator | Ath text editor, tabs per design, plugins through **Edit > Generator Plugins** | Our panel lives here (E7 to E9) |
+| Generator | Ath text editor, tabs per design, plugins through **Edit > Generator Plugins** | Our panel lives here (E7 to E9, E14, E15) |
 | 3D Mesh Preview | Every mesh, moving parts in blue, openings in green, motion arrows, isolate inside or outside, unknown counts | See the whole speaker before solving |
 | Horizontal and vertical isobar | Beam maps, choose channels, capture contours to overlay | Goal overlay, before and after |
 | On-axis response, group delay | Sum and each channel, phase | Crossover check |
@@ -118,9 +118,9 @@ From their User Guide, docs and command help at `5033c9d`. Rows with an E number
 | System > Interfaces | Join inside and outside meshes | Set by the bridge (E11) |
 | System > Components | Prescribed motion or electrodynamic driver, semi-inductance, small sealed rear chamber, driver text files | Fed from our driver catalogue |
 | Observation planes | SPL, phase, pressure, particle speed, flow arrows, animation, inside and outside together | The slice picture in E12 |
-| Project | `.blab` package with results, project settings, snapshots proposed in [#95](https://github.com/JWSound/boundary-lab/pull/95) | The shared file between both tools |
+| Project | `.blab` package with results, project settings, snapshots proposed in [#95](https://github.com/JWSound/boundary-lab/pull/95) | The shared file between both tools. Holds horn, box and solves (E15, E16) |
 | Command line | `blab project validate, solve, evaluate-fem, compare-fem, export-speaker, speaker-preflight`; `blab results inspect, query, report, plane, domain` | Our agents drive it without the window |
 | Server | `blab server`, one job at a time over the network, token optional | Solve on another machine (E4, E5) |
-| Plugin interface | Generate shapes, own panel, start solves, read results | Our panel (E7 to E9) |
+| Plugin interface | Generate shapes, own panel, start solves, read results | The main road between both tools (E7 to E9, E14, E15) |
 | Speaker packages | Levels 1 to 3 for the Deploy app | Finished speakers into arrays |
 | MCP automation | Proposed, not merged: [#90](https://github.com/JWSound/boundary-lab/pull/90) | Agents could drive the open window |

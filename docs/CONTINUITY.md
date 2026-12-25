@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-25 00:10 ET - Boundary Lab: one path, their window is the base (docs and evidence only)
+
+- Owner found the five options hard to follow and gave a direction: Boundary Lab stays the base software and main interface, HornFab extends it, our
+  browser app may stay, horns and solves must pass smoothly. **No product code changed.**
+- Packet rewritten around that: [the path](handoffs/boundary_lab_integration_2026-12-25/01_THE_PATH.md) replaces the options page, and the work packages are renumbered so
+  WP1 to WP4 are the four steps. Older notes that name WP numbers mean the old order.
+- **Tested the same day on Boundary Lab `5033c9d`, CPU only** ([evidence](evidence/boundary_lab_integration_2026-12-25/README.md)): a horn from our real browser app is drawn in their open window
+  2.9 s after the click, solves with their button and comes back scored, an edit made there too (E14). Our horn and their ported box in one project,
+  reopened with both live (E15). A solve we already had opens with plots drawn (E16). Our browser app inside their window crashed (E17).
+- **Not tested:** any GPU, Windows, a microphone, either project's test suite.
+- Waiting on the owner's go-ahead for WP1. Parent integrator for this packet: the cloud session on `claude/happy-mccarthy-hhbfgp`.
+
 ## 2026-12-24 23:20 ET - Boundary Lab review: HornFab runs on it today, no fork needed (docs and evidence only)
 
 - Owner asked for a deep comparison with Boundary Lab, options for joining the two, and a packet agents can continue from.
