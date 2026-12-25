@@ -6,13 +6,15 @@ import { initBalloon3d } from "./balloon.js";
 import { sectionSvg } from "./hw_installed_visuals.js";
 import { init3d } from "./view3d.js";
 import { settingLabel } from "./hw_installed_directivity.js";
+import { hornHref } from "./horn_picker.js";
+import { howSureHtml } from "./how_sure.js";
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const n0 = v => v == null || !isFinite(v) ? "–" : String(Math.round(v));
 const fmtHz = v => v == null || !isFinite(v) ? "–" : v >= 1000 ? `${Number((v / 1000).toFixed(2))} kHz` : `${Math.round(v)} Hz`;
 const size = s => s.horn_w_mm ? `${n0(s.horn_w_mm)} × ${n0(s.horn_h_mm)} × ${n0(s.horn_d_mm)}` : "–";
 const href = name => `#/speaker/${encodeURIComponent(name)}`;
-const COL_H = "#2b7fb8", COL_V = "#d97b2b";
+const COL_H = "var(--cat-1)", COL_V = "var(--cat-2)";
 
 const RESTART = "This page is newer than the running GUI. Close the GUI window and start it again.";
 async function getJson(path) {
@@ -30,7 +32,7 @@ const errorHtml = e => `<div class="alert error" role="alert"><b>Error:</b> ${es
 
 // ── list ─────────────────────────────────────────────────────────
 const SORTS = {
-  score: ["Best overall score", s => s.score ?? Infinity], loss: ["Best crossover match", s => s.loss_near_900 ?? Infinity],
+  score: ["Lowest score", s => s.score ?? Infinity], loss: ["Closest crossover match", s => s.loss_near_900 ?? Infinity],
   width: ["Narrowest horn", s => s.horn_w_mm ?? Infinity], h: ["Steadiest horizontal", s => s.h_rms_deg ?? Infinity],
   v: ["Steadiest vertical", s => s.v_rms_deg ?? Infinity], date: ["Newest", s => -Date.parse(s.date || 0)],
 };
@@ -44,15 +46,24 @@ export function filterSpeakers(list, { q = "", woofer = "", show = "ranked", sor
     .sort((a, b) => key(a) - key(b) || a.name.localeCompare(b.name));
 }
 
-export async function viewSpeakers(root) {
+/** What the list was set to, as an address, so Back returns to the same list. Defaults stay out of it. */
+const LIST_KEYS = { q: "", show: "ranked", woofer: "", sort: "score" };
+export function listQuery(state) {
+  const p = new URLSearchParams();
+  for (const [k, d] of Object.entries(LIST_KEYS)) if ((state[k] ?? d) !== d) p.set(k, state[k]);
+  return String(p);
+}
+
+export async function viewSpeakers(root, query = "") {
+  const asked = new URLSearchParams(query);
   root.innerHTML = `<p class="muted">Loading speakers…</p>`;
   let d;
   try { d = await getJson("/api/hw/speakers"); } catch (e) { if (root.isConnected) root.innerHTML = errorHtml(e); return; }
   if (!root.isConnected) return;
   const full = d.speakers.filter(s => s.solves.some(x => x.full_range)).length;
   root.innerHTML = `<div class="stack" style="gap:20px">
-    <div><div class="eyebrow">Horn + woofer</div><h2>Speakers</h2>
-      <p class="muted" style="font-size:0.85rem">Complete speakers: horn, woofer and box solved together. Click one to see it in 3D with its directivity. Lower scores are better.</p></div>
+    <div><div class="eyebrow">Horn + woofer</div><h2>Solved speakers</h2>
+      <p class="muted" style="font-size:0.85rem">Horn, woofer and box solved together. Click one to see it in 3D with its directivity. Lower scores are better. Angles here are the horn alone.</p>${howSureHtml("together")}</div>
     <div class="filter-bar">
       <input id="spk-q" type="search" placeholder="Find by name…" aria-label="Find a speaker by name">
       <select id="spk-show" aria-label="Which speakers"><option value="ranked">Scored (${d.ranked})</option><option value="full">Solved to 8 kHz (${full})</option><option value="all">All (${d.count})</option></select>
@@ -66,15 +77,20 @@ export async function viewSpeakers(root) {
     <p class="muted" id="spk-count" role="status" style="font-size:0.82rem"></p></div>`;
   const $ = id => root.querySelector(id);
   const deg = (m, r) => m == null ? "–" : `${n0(m)}° <span class="muted">± ${fmt(r, 1)}</span>`;
+  for (const k of Object.keys(LIST_KEYS)) {
+    const el = $(`#spk-${k}`), v = asked.get(k);
+    if (v != null && (k === "q" || [...el.options].some(o => o.value === v))) el.value = v;      // an unknown choice keeps the default
+  }
   const paint = () => {
-    const rows = filterSpeakers(d.speakers, { q: $("#spk-q").value, woofer: $("#spk-woofer").value, show: $("#spk-show").value, sort: $("#spk-sort").value });
+    const state = Object.fromEntries(Object.keys(LIST_KEYS).map(k => [k, $(`#spk-${k}`).value])), rows = filterSpeakers(d.speakers, state), at = listQuery(state);
+    if (location.hash.split("?")[0] === "#/speakers") history.replaceState(history.state, "", "#/speakers" + (at ? `?${at}` : ""));
     $("#spk-rows").innerHTML = rows.map(s => {
       const top = Math.max(...s.solves.map(x => x.hi_hz || 0)), low = Math.min(...s.solves.map(x => x.lo_hz || Infinity));
       return `<tr data-name="${esc(s.name)}" style="cursor:pointer"><td class="r">${s.rank ?? "–"}</td>
         <td><a href="${href(s.name)}"><b>${esc(s.name)}</b></a></td><td class="r"><b>${fmt(s.score, 2)}</b></td><td class="r">${fmt(s.loss_near_900, 2)}</td>
         <td class="r">${deg(s.h_deg, s.h_rms_deg)}</td><td class="r">${deg(s.v_deg, s.v_rms_deg)}</td><td class="r">${size(s)}</td>
-        <td>${s.woofer_in ? `${s.woofer_in}-inch` : "–"}</td><td>${top ? `${fmtHz(low)} – ${fmtHz(top)}` : "–"}${s.solves.some(x => x.full_range) ? ` <span class="pill good">full</span>` : ""}</td></tr>`;
-    }).join("") || `<tr><td colspan="9" class="muted">No speakers match. Try “All” or clear the search.</td></tr>`;
+        <td>${s.woofer_in ? `${s.woofer_in}-inch` : "–"}</td><td>${top ? `${fmtHz(low)} – ${fmtHz(top)}` : "–"}${s.solves.some(x => x.full_range) ? ` <span class="muted" title="Solved up to 7 kHz or higher">full</span>` : ""}</td></tr>`;
+    }).join("") || `<tr><td colspan="9" class="muted">${d.count ? "No speakers match. Try “All” or clear the search." : "No complete speaker has been solved on this computer yet. Start with <a href=\"#/hw/quick\">Quick two-way</a>."}</td></tr>`;
     $("#spk-count").textContent = `${rows.length} of ${d.count} speakers`;
   };
   ["#spk-q", "#spk-show", "#spk-woofer", "#spk-sort"].forEach(k => $(k).addEventListener("input", paint));
@@ -112,14 +128,14 @@ export async function viewSpeaker(root, name, query = "") {
   const lossText = Object.entries(s.losses).map(([k, v]) => `${esc(k)}: ${fmt(v, 2)}`).join(" · ");
   root.innerHTML = `<div class="stack" style="gap:24px">
     <div><div class="eyebrow"><a href="#/speakers">Speakers</a> · ${s.woofer_in ? `${s.woofer_in}-inch woofer` : "complete speaker"} · horn, woofer and box solved together</div>
-      <h2>${esc(s.name)}</h2><p class="mono muted" style="font-size:0.78rem">${esc(s.series || s.box || "")} · horn ${esc(s.horn_design || "")}</p></div>
-    <div class="kpis run-kpis">
+      <h2>${esc(s.name)}</h2><p class="mono muted" style="font-size:0.78rem">${esc(s.series || s.box || "")} · horn ${s.horn_run && s.horn_design ? `<a href="${hornHref(`runs/${s.horn_run}/designs/${s.horn_design}`)}">${esc(s.horn_design)}</a>` : esc(s.horn_design || "")}</p>${howSureHtml("together")}</div>
+    <div class="kpis run-kpis spk-kpis">
       <div class="kpi kpi-key"><span>Score${s.rank ? ` · #${s.rank} of ${s.ranked_of}` : ""}</span><b>${fmt(s.score, 2)}</b></div>
-      <div class="kpi"><span>Horizontal, <i data-k="band" style="font-style:normal"></i></span><b data-k="h">…</b></div>
-      <div class="kpi"><span>Vertical, same band</span><b data-k="v">…</b></div>
+      <div class="kpi"><span title="The whole speaker, box and woofer included. The list shows the horn alone.">H on the box</span><b data-k="h">…</b></div>
+      <div class="kpi"><span title="The whole speaker, box and woofer included. The list shows the horn alone.">V on the box</span><b data-k="v">…</b></div>
       <div class="kpi" title="${lossText}"><span>Crossover loss</span><b data-k="loss">${fmt(s.loss_near_900, 2)}</b></div>
-      <div class="kpi"><span>Horn W × H × D</span><b>${size(s)}${s.horn_w_mm ? " mm" : ""}</b></div>
-      <div class="kpi"><span>Box W × H × D</span><b>${s.cabinet_mm ? s.cabinet_mm.map(n0).join(" × ") + " mm" : "–"}</b></div>
+      <div class="kpi"><span>Horn W×H×D, mm</span><b>${size(s)}</b></div>
+      <div class="kpi"><span>Box W×H×D, mm</span><b>${s.cabinet_mm ? s.cabinet_mm.map(n0).join(" × ") : "–"}</b></div>
       <div class="kpi"><span>Horn to woofer</span><b>${n0(s.spacing_mm)} mm</b></div>
     </div>
     <div class="run-toolbar"><nav class="run-tabs" aria-label="Views of this speaker">
@@ -134,6 +150,10 @@ export async function viewSpeaker(root, name, query = "") {
       <label>Compare with <select data-c="vs"><option value="">Nothing</option>${all.filter(x => x !== s && (x.score != null || x.solves.some(y => y.full_range))).sort((a, b) => (a.score ?? 99) - (b.score ?? 99)).map(x => `<option value="${esc(x.name)}">${x.rank ? `#${x.rank} ` : ""}${esc(x.name)}</option>`).join("")}</select></label>
     </div>
     <p class="muted" data-k="status" role="status" style="margin:-12px 0 0;font-size:0.82rem">Loading directivity…</p>
+    <div class="fig" style="align-content:start"><h3>Directivity</h3><div class="cap">Level compared with straight ahead. The heavy line is the −6 dB edge. Dashed: 80° horizontal and 50° vertical targets. Dotted: crossover.</div>
+      ${isobarLegendHtml({ target: true, f0: true, over: true }).replace("f0 scoring floor", "crossover")}
+      <div class="grid2"><div><h4 data-k="ht">Horizontal</h4><svg data-k="hmap" role="img" aria-label="Horizontal directivity map"></svg></div>
+        <div><h4 data-k="vt">Vertical (up is towards the horn)</h4><svg data-k="vmap" role="img" aria-label="Vertical directivity map"></svg></div></div></div>
     <div class="grid2">
       <div class="fig" style="align-content:start"><div class="fig-head"><h3>The speaker</h3><button type="button" class="btn-sm" data-c="look" aria-pressed="false">View options</button></div><div class="cap">Drag to turn, scroll to zoom, right-drag to move.</div><div data-k="model" data-v3d style="position:relative;height:460px"></div></div>
       <div class="fig" style="align-content:start"><h3>Radiation in 3D</h3><div class="cap">How loud it is in every direction at one frequency. Distance and colour both show level.</div>
@@ -141,10 +161,6 @@ export async function viewSpeaker(root, name, query = "") {
         <div style="display:flex;gap:10px;align-items:center;min-height:36px"><input type="range" data-c="freq" min="0" max="0" step="1" value="0" style="flex:1;min-width:0" aria-label="Frequency of the 3D plot"><b class="mono" data-k="freq" style="min-width:5.5em;text-align:right"></b></div>
         <div class="mono muted" data-k="hover" style="font-size:0.76rem;min-height:1.3em"></div></div>
     </div>
-    <div class="fig" style="align-content:start"><h3>Directivity</h3><div class="cap">Level compared with straight ahead. The heavy line is the −6 dB edge. Dashed: 80° horizontal and 50° vertical targets. Dotted: crossover.</div>
-      ${isobarLegendHtml({ target: true, f0: true, over: true }).replace("f0 scoring floor", "crossover")}
-      <div class="grid2"><div><h4 data-k="ht">Horizontal</h4><svg data-k="hmap" role="img" aria-label="Horizontal directivity map"></svg></div>
-        <div><h4 data-k="vt">Vertical (up is towards the horn)</h4><svg data-k="vmap" role="img" aria-label="Vertical directivity map"></svg></div></div></div>
     <div class="grid2">
       <div class="fig" style="align-content:start"><h3>Beamwidth (−6 dB)</h3><div class="cap">Gaps: the level never falls 6 dB.</div><div class="legend" data-k="wleg"></div><svg data-k="width" role="img" aria-label="Beamwidth against frequency"></svg></div>
       <div class="fig" style="align-content:start"><h3>On-axis response</h3><div class="cap">Before any equaliser. Shows how the two drivers add up.</div><div class="legend"><span><i style="color:var(--ink)"></i>both</span><span><i style="color:${COL_H}"></i>horn</span><span><i style="color:${COL_V}"></i>woofer</span></div><svg data-k="axis" role="img" aria-label="On-axis response of the sum, horn and woofer"></svg></div>
@@ -185,7 +201,7 @@ export async function viewSpeaker(root, name, query = "") {
     const f = data.freqs_hz, set = data.settings.find(x => x.name === data.setting), xo = set ? set.crossing_hz : 900;
     const x2 = Math.min(f[f.length - 1], 12700), from = Math.min(1500, x2 / 2);
     const H = widthStats(f, data.width_h_deg, from, x2), V = widthStats(f, data.width_v_deg, from, x2);
-    k("band").textContent = `${fmtHz(from)} – ${fmtHz(x2)}`;
+    for (const x of ["h", "v"]) k(x).parentElement.title = `Average width and wander of the whole speaker, ${fmtHz(from)} – ${fmtHz(x2)}. The list shows the horn alone.`;
     k("h").textContent = H ? `${n0(H.mean)}° ± ${fmt(H.rms, 1)}` : "–"; k("v").textContent = V ? `${n0(V.mean)}° ± ${fmt(V.rms, 1)}` : "–";
     if (set?.loss != null) k("loss").textContent = fmt(set.loss, 2);
     k("status").textContent = set ? settingLabel(set).replace(/^Solved for this speaker: /, "Crossover ") : "No crossover was solved for this speaker here, so a plain 900 Hz one is used. It will look worse than it needs to.";

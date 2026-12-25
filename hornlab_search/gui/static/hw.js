@@ -464,50 +464,46 @@ export async function viewHwOverview(root) {
   const scenarioChip = sc => {
     const key = String((sc || {}).key || "raw");
     const cls = key === "measured" ? "good" : key === "driver_informed" ? "good" : "warn";
-    return `<span class="pill ${cls}" title="${esc((sc || {}).note || "")}">${esc((sc || {}).label || "RAW")}</span>`;
+    return `<span class="pill ${cls}" title="${esc((sc || {}).note || "")}">${esc(key === "driver_scenario" || /^synthetic/i.test((sc || {}).label || "") ? "synthetic" : String((sc || {}).label || "raw").toLowerCase())}</span>`;
   };
   const bandCell = row => {
     const s = row.samples || {};
     if (!row.band_text) return `<span class="muted">no solve</span>`;
-    const n = s.done != null && s.total != null ? `${s.done}/${s.total}` : "";
-    return `<b>${esc(row.band_text)}</b>${n ? ` <span class="muted">· ${esc(n)} samples</span>` : ""}`;
+    const n = s.done != null && s.total != null ? `${s.done} of ${s.total} frequencies` : "";
+    return `<span title="${esc(n)}">${esc(row.band_text)}</span>${n && s.done < s.total ? ` <span class="muted">${esc(n)}</span>` : ""}`;
   };
+
+  /** What the case recorded about itself. A horn or driver nobody wrote down is said once, small, not as the title. */
+  function nameOf(row) {
+    const horn = row.horn || {}, woofer = row.woofer || {};
+    const known = [/^unknown/i.test(horn.name || "unknown") ? "" : horn.name, /^unknown/i.test(woofer.name || "unknown") || /not recorded/i.test(woofer.display || "") ? "" : woofer.display || woofer.name].filter(Boolean);
+    const missing = [/^unknown/i.test(horn.name || "unknown") ? "horn" : "", known.includes(woofer.display || woofer.name) ? "" : "driver model"].filter(Boolean);
+    return { title: known.length ? known.join(" + ") : row.variant || row.title, showVariant: known.length > 0,
+      missing: missing.length ? `${missing.join(" and ")} not recorded` : "" };
+  }
 
   function rowHtml(row) {
     const possible = Array.isArray(row.woofer.possible_models) ? row.woofer.possible_models : [];
-    const readiness = row.readiness || {};
-    const links = [
-      `<a class="btn btn-sm" href="${caseHref(row.key)}" title="Open the design workspace">Open</a>`,
-    ];
+    const readiness = row.readiness || {}, c = row.cabinet || {}, name = nameOf(row);
+    const links = [];
     if (row.state === "solved") {
-      links.push(`<a class="btn btn-sm" href="${caseHref(row.key)}/crossover" title="Crossover workbench">Crossover</a>`);
-      links.push(`<a class="btn btn-sm" href="#/hw/compare?a=${encodeURIComponent(row.key)}" title="Compare this design">Compare</a>`);
+      links.push(`<a href="${caseHref(row.key)}/crossover" title="Crossover workbench">Crossover</a>`);
+      links.push(`<a href="#/hw/compare?a=${encodeURIComponent(row.key)}" title="Compare this system">Compare</a>`);
       const designMatch = String(row.key || "").match(/[0-9a-f]{12}/);
-      if (designMatch) {
-        links.push(`<a class="btn btn-sm" href="#/hw/installed?mode=library&horn=${designMatch[0]}" title="Open solved installed speakers for this horn">Open in Installed</a>`);
-      }
+      if (designMatch) links.push(`<a href="#/hw/installed?mode=library&horn=${designMatch[0]}" title="Solved speakers that use this horn">Same horn</a>`);
     }
     return `<tr data-key="${esc(row.key)}">
       <td class="hwp-design"><div class="hwp-design-cell">${figSvg(row)}<div>
-        <div class="hwp-title">${isFav(row) ? `<span class="hwp-star" title="Starred in FAVORITES.yaml">★</span>` : ""}${esc(row.title)}</div>
-        <div class="hwp-sub"><span class="hwp-variant">${esc(row.variant)}</span>
-          ${row.cabinet && row.cabinet.width_mm != null
-            ? `<span class="muted" title="recorded cabinet, not a product recommendation">· ${num(row.cabinet.width_mm)}×${num(row.cabinet.height_mm)}×${num(row.cabinet.depth_mm)} mm${row.cabinet.tuning_hz != null ? ` · Fb ${num(row.cabinet.tuning_hz)} Hz` : ""}</span>` : ""}
-          ${row.readiness && row.readiness.stage
-            ? `<span class="pill" style="font-size:.66rem">${esc(row.readiness.stage)}</span>` : ""}
-          ${row.packet ? `<span class="muted" title="stage packet">· packet <code>${esc(row.packet.plan_id)}</code></span>` : ""}
-          ${possible.length
-            ? `<span class="muted" title="area-equivalent cone diameter matches; the model is NOT declared for this case">· model not recorded — area-equivalent match: ${esc(possible.map(p => p.name).join(", "))}</span>`
-            : ""}</div>
-        <div class="hwp-sub mono muted">${esc(row.key)}</div>
+        <div class="hwp-title">${isFav(row) ? `<span class="hwp-star" title="Starred in FAVORITES.yaml">★</span>` : ""}<a href="${caseHref(row.key)}">${esc(name.title)}</a>
+          ${name.showVariant && row.variant ? `<span class="muted">${esc(row.variant)}</span>` : ""}</div>
+        ${name.missing ? `<div class="hwp-sub"${possible.length ? ` title="Same cone area as: ${esc(possible.map(p => p.name).join(", "))}. The model itself was not recorded."` : ""}>${esc(name.missing)}</div>` : ""}
+        <div class="hwp-sub mono hwp-key" title="${esc(row.key)}">${esc(row.key)}</div>
       </div></div></td>
-      <td>${bandCell(row)}</td>
-      <td>${stateChip(row)}<div class="hwp-sub">${esc(readiness.stage || "")}</div></td>
+      <td class="nowrap">${c.width_mm != null ? `${num(c.width_mm)} × ${num(c.height_mm)} × ${num(c.depth_mm)}` : `<span class="muted">–</span>`}</td>
+      <td class="nowrap">${bandCell(row)}</td>
+      <td>${stateChip(row)}</td>
       <td>${scenarioChip(row.scenario)}</td>
-      <td class="hwp-block">${readiness.blocker
-        ? `<span class="pill bad">blocker</span> ${esc(readiness.blocker)}`
-        : `<span class="pill good">no blocker</span>`}
-        <div class="hwp-sub">${esc(readiness.next || "")}</div></td>
+      <td class="hwp-block">${readiness.blocker ? `<b>Blocked:</b> ${esc(readiness.blocker)}. ` : ""}${esc(readiness.next || "")}</td>
       <td class="hwp-actions">${links.join(" ")}</td>
     </tr>`;
   }
@@ -529,27 +525,12 @@ export async function viewHwOverview(root) {
 
   root.innerHTML = `<div id="hw-designs-view" class="stack" style="gap:16px">
     ${pageHead({
-      eyebrow: "Horn + woofer · designs",
-      title: "Designs",
-      id: `${counts.designs || 0} installed · ${counts.solved || 0} solved · ${counts.analysed || 0} analysed`,
-      pills: [
-        `<span class="pill">${esc(counts.designs || 0)} cases</span>`,
-        `<span class="pill">${esc(counts.with_record || 0)} with a calibration record</span>`,
-        counts.blocked ? `<span class="pill warn">${esc(counts.blocked)} blocked</span>` : "",
-      ].filter(Boolean).join(" "),
+      eyebrow: "Horn + woofer · systems",
+      title: "Systems",
+      id: `${counts.designs || 0} assemblies · ${counts.solved || 0} solved · ${counts.analysed || 0} with a crossover study · ${counts.with_record || 0} with a calibration record · ${counts.blocked || 0} blocked`,
     })}
-    <div class="run-toolbar">
-      <div class="run-actions" style="flex-wrap:wrap">
-        <a class="btn primary btn-sm" href="#/hw/quick">Quick two-way check</a>
-        <a class="btn btn-sm" href="#/hw/installed?mode=library">Open solved speakers</a>
-        <a class="btn btn-sm" href="#/hw/installed?mode=build">New combination</a>
-        <a class="btn btn-sm" href="#/hw/new">New system…</a>
-        <a class="btn btn-sm" href="#/hw/screens">Screens</a>
-        <a class="btn btn-sm" href="#/hw/readiness">Readiness &amp; governance</a>
-      </div>
-      <span class="hint" role="status">Every row is an installed assembly or a staged attempt. Readiness
-        is artifact state, not a scientific admission.</span>
-    </div>
+    <p class="hint" style="margin:0">Horn, woofer and box put together, solved or only prepared. Finished ones with a score are in
+      <a href="#/speakers">Solved speakers</a>. To start one, use <a href="#/hw/quick">Quick two-way</a>.</p>
     <section class="card stack" style="gap:10px">
       <div class="run-toolbar" style="align-items:end">
         <label class="hwp-search"><span class="sr-only">Filter designs</span>
@@ -557,7 +538,7 @@ export async function viewHwOverview(root) {
         </label>
         <label><span class="sr-only">Show</span>
           <select id="hwp-filter">
-            <option value="all">All designs</option>
+            <option value="all">All systems</option>
             <option value="solved">Solved only</option>
             <option value="analysed">With a crossover study</option>
             <option value="blocked">Blocked</option>
@@ -571,8 +552,8 @@ export async function viewHwOverview(root) {
       <div class="tbl-wrap">
         <table class="hwp-table">
           <thead><tr>
-            <th>Design</th><th>Solved band</th><th>State</th><th>Calibration scenario</th>
-            <th>Blocker · next action</th><th>Open</th>
+            <th>System</th><th>Box W × H × D, mm</th><th>Solved band</th><th>State</th><th>Drivers</th>
+            <th>What it needs next</th><th>Open in</th>
           </tr></thead>
           <tbody id="hwp-rows"></tbody>
         </table>
@@ -589,12 +570,12 @@ export async function viewHwOverview(root) {
     const rows = visible();
     tbody.innerHTML = rows.length
       ? rows.map(rowHtml).join("")
-      : `<tr><td colspan="6" class="muted">${state.favOnly
-          ? `No installed design records one of the ${favHashes.length} owner-starred horn hashes.
+      : `<tr><td colspan="7" class="muted">${state.favOnly
+          ? `No system here records one of the ${favHashes.length} owner-starred horn hashes.
              Starred horns are design candidates, not installed cases —
              <a href="#/elites">browse starred horns →</a> and choose “Use in system”.`
-          : "No design matches this filter."}</td></tr>`;
-    counter.textContent = `${rows.length} of ${designs.length} designs shown.`;
+          : designs.length ? "No system matches this filter." : `No assembled horn, woofer and box is stored on this computer yet. Start with <a href="#/hw/quick">Quick two-way</a>.`}</td></tr>`;
+    counter.textContent = `${rows.length} of ${designs.length} shown`;
   };
   root.querySelector("#hwp-q").addEventListener("input", ev => {
     state.q = ev.target.value;
@@ -1609,23 +1590,25 @@ const HW_STEPS_CSS = `
 .hwp-table{width:100%;border-collapse:collapse;font-size:.86rem}
 .hwp-table th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;
   opacity:.7;padding:6px 8px;border-bottom:1px solid var(--line,#2a2f3a);white-space:nowrap}
-.hwp-table td{padding:8px;border-bottom:1px solid var(--line,#2a2f3a);vertical-align:top}
+.hwp-table td{padding:5px 8px;border-bottom:1px solid var(--line,#2a2f3a);vertical-align:top}
 .hwp-table tr:hover td{background:rgba(127,127,127,.06)}
-.hwp-design{min-width:16rem}
+.hwp-design{min-width:18rem;white-space:normal}
+.hwp-key{width:19rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hwp-title{font-weight:650;line-height:1.25}
 .hwp-sub{font-size:.76rem;opacity:.78;margin-top:2px;overflow-wrap:anywhere}
 .hwp-variant{display:inline-block;padding:0 6px;border:1px solid var(--line,#2a2f3a);
   border-radius:999px;font-size:.72rem;opacity:.9}
-.hwp-block{max-width:22rem;overflow-wrap:anywhere}
+.hwp-block{max-width:22rem;white-space:normal;overflow-wrap:anywhere}
+.hwp-table .nowrap{white-space:nowrap}
 .hwp-actions{white-space:nowrap}
-.hwp-actions .btn{margin:1px 0}
+.hwp-actions a{margin-right:10px}
 .hwp-search input{min-width:min(22rem,60vw)}
 .hwp-design-cell{display:flex;gap:10px;align-items:flex-start}
-.hwp-fig{flex:0 0 38px;width:38px;height:52px;border:1px solid var(--line,#2a2f3a);border-radius:4px;
+.hwp-fig{flex:0 0 38px;width:38px;height:44px;border:1px solid var(--line,#2a2f3a);border-radius:4px;
   background:var(--surface,#fff)}
 .hwp-star{color:#b8860b;font-size:1rem;line-height:1;margin-right:4px}
 .hwp-fav-toggle[aria-pressed="true"]{border-color:#b8860b;color:#b8860b}
-@media (max-width:900px){.hwp-table .hwp-block,.hwp-table th:nth-child(5){display:none}}
+@media (max-width:900px){.hwp-table .hwp-block,.hwp-table th:nth-child(6){display:none}}
 `;
 
 function ensureHwStepsStyles() {

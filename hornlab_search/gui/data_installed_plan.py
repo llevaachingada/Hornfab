@@ -129,8 +129,8 @@ def _offset_for(draft: dict, resolved, box: str, record: dict | None,
         mesh_path = mesh_override or (Path(resolved.stored_mesh) if resolved.stored_mesh else None)
         if mesh_path is None or not Path(mesh_path).is_file():
             raise LibraryArgError(
-                "spacing placement needs the horn mesh to locate the throat axis; "
-                "prepare geometry (CPU) first, then review again")
+                "this solve has no horn mesh on this computer, so the height of its throat cannot be read; "
+                "choose the flush placement, or another solve of this horn")
         return tuple(SF.spacing_pose_offset_from_mesh(
             mesh_path, box, spacing_mm=spacing, projection_mm=projection))
     raise LibraryArgError(f"unknown placement kind {kind!r} (spacing | flush | offset)")

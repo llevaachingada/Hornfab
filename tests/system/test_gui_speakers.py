@@ -50,8 +50,8 @@ def test_list_filter_and_width_statistics_in_the_browser_module(tmp_path):
 const L = [{name:"b",score:2,solves:[{full_range:true}],woofer_in:10,loss_near_900:1},{name:"a",score:1,solves:[{}],woofer_in:12,loss_near_900:3},{name:"c",solves:[{}]}];
 const n = o => filterSpeakers(L, o).map(s => s.name).join("");
 const w = widthStats([1000,2000,4000,8000],[null,80,80,80],1000,8000);
-console.log(JSON.stringify([n({}), n({sort:"loss"}), n({show:"full"}), n({show:"all",woofer:"12"}), n({q:"B"}), w.mean, w.rms, widthStats([1000,2000],[null,80],500,3000)]));
+console.log(JSON.stringify([n({}), n({sort:"loss"}), n({show:"full"}), n({show:"all",woofer:"12"}), n({q:"B"}), listQuery({q:"wrap 05",show:"ranked",woofer:"",sort:"width"}), listQuery({}), w.mean, w.rms, widthStats([1000,2000],[null,80],500,3000)]));
 """, encoding="utf8")
     out = subprocess.run(["node", str(tmp_path / "m.mjs")], capture_output=True, text=True, timeout=60)
     assert out.returncode == 0, out.stderr
-    assert json.loads(out.stdout) == ["ab", "ba", "b", "a", "b", 80, 0, None]
+    assert json.loads(out.stdout) == ["ab", "ba", "b", "a", "b", "q=wrap+05&sort=width", "", 80, 0, None]

@@ -48,6 +48,7 @@ Integrated Opus review (PROPOSED, 2026-12-09): [handoff and reference oracle](ha
 
 Design Intelligence release verification runs the real GUI dispatcher on private loopback ports. The [ship plan](plan/design_intelligence_2026-12-02/09_SHIP_PLAN_AND_AGENT_PROMPTS.md) maps route ownership, test commands and gates. The [candidate checkpoint](evidence/design_intelligence_2026-12-02/g3_workflow/README.md) links the replay drivers, artifacts and current deployment gap.
 
+Horn picker for the speaker pages (2026-12-24): `gui/data_hw_horns.py` (GET `/api/hw/horns?q=` or `?horn=`), `gui/static/horn_picker.js`; certainty scale `gui/static/how_sure.js`. Tests `tests/test_gui_hw_horns.py`, `tests/horn_picker.mjs`.
 Quick two-way (2026-12-08): `hornlab_search/system/quick_two_way.py` (model join), `gui/data_hw_quick.py` (`/api/hw/quick`), `gui/static/hw_quick.js`; knob-effect runner `tools/analysis/di_pair_runs.py`.
 Explorer home goal: `explorer/query.py::Snapshot._home_goal`, `_one_per_kind`; tests `tests/test_explorer_home_goal.py`.
 Held angle and wobble (one definition for every page): `explorer/query.py::plane_hold`, `home_hold`; drawn by `gui/static/beam.js` (`holdPlaneHtml`, `beamSvg`, `beamDomain`); samples from `/api/explorer/curves` (`query.py::curves`, run names from `gui/data.py::run_labels`). Views of a search: `one_per=kind|run|family`. Tests `tests/test_explorer_variety.py`, `tests/explorer_results.mjs`.

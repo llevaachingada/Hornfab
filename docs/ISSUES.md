@@ -5,6 +5,20 @@
 - CONFIRMED ON WINDOWS (2026-12-24 20:54 ET): the GUI seed-shape check hung on Windows (`gui/seed_check.py`, introduced by `313cbec7`); fixed in `878fb388` and verified on `main` - `tests/test_gui_seed_check_async.py` 5 passed, Typologies 62/62 rows known with no `seed_check` process left, GUI/Explorer suite 1264 passed. See CONTINUITY.
 - OPEN (lead, not reproduced): `gui/field_worker.py` also waits in a read on stdin. It starts the read after its server is up, so start-up is
   unaffected, but a later first-time import inside a request could hang the same way. Check on Windows before changing it.
+- OPEN: a solve without its own mesh on this computer cannot be placed by spacing; 12,514 of 61,551 solves in the published data carry no mesh record. The refusal now says so and offers the
+  flush placement; reading the throat height without a mesh is not built.
+- OPEN: New system and New combination cannot open a horn whose run sits inside another folder (3,562 of 73,878 in the published data). The
+  picker says so; the exact-asset and installed-plan readers accept only top-level runs.
+- OPEN, cosmetic: Explorer cards ask for a 3D shape even when none is stored, so the browser log shows 404s; the card says "no picture".
+- CONFIRMED ON WINDOWS (2026-12-24 21:10 ET): the speaker pages of 2026-12-24 20:35 to 21:00 ET (horn picker, Quick two-way,
+  Systems) run on Windows (`d4cb14db` merged to `main`); GUI/Explorer suite 1279 passed, 0 failures, 0 errors, 0 skipped, plus the
+  GUI checks (horn picker by name on Quick two-way, New combination Review refusing correctly on clearance, Systems and Solved
+  speakers lists, speaker `wrap051` directivity maps and its horn-code link). See CONTINUITY.
+- OPEN: New combination defaults to 220 mm axis spacing, which taller horns cannot clear on the 10in_28L box (seen: rolled_v3_s2 at 413 mm tall, cd11v__crowe_x_osse_cd at 450 mm). The refusal is correct, but the page should suggest the smallest spacing that clears.
+- OPEN: the Systems table scrolls sideways in windows narrower than about 1440 px.
+- OPEN: the "How sure?" scale is missing on Systems, New system, Screens and Cases; Cases and Screens still show disk paths as subtitles.
+- OPEN: rebuilding the design-history index over the current archive (about 55,800 designs) is estimated at 15 to 17 hours, and a stopped
+  build loses everything because the cache is saved only at the end.
 - OPEN: `ci.yml` runs on Linux only, so Windows-only failures reach the owner's PC first. `install-check.yml` covers Windows by hand.
 
 ## 2026-12-24 08:10 ET - HF refresh upload (CLOSED - verified)
@@ -45,7 +59,7 @@
 - CLOSED by the 2026-12-22 CI repair: the old PR #90 test failures (133 failures, 52 errors on a clean Linux checkout of
   `b5b54b7d`, before any of this work). `main` was merged into this branch at 07:35 ET and is the new baseline.
 - DECIDED: the compare list holds horn keys (run + design hash) and reads the current index; `#/explorer?cmp=...&gen=` pins a published
-  archive. A horn that index lacks is listed as "not shown", never dropped. OPEN: `#/hw/quick?horn=` still drops the pin.
+  archive. A horn that index lacks is listed as "not shown", never dropped. Fixed 2026-12-24 20:35 ET: `#/hw/quick?horn=` keeps the pin.
 - OPEN: 26 stored designs refuse to remesh because their generator changed (digest guard, expected). Their cards say
   "no stored mesh" wherever the original mesh was not kept.
 
@@ -76,7 +90,7 @@
   pooling refusal and whether indexing cells into Explorer occurrences needs an ADR.
 - OPEN (prerequisite hazards): compare tray keys carry no generation
   (`explorer.js:736-738,929-934` — gen-scope `gen|key` before portfolio work?);
-  `#/hw/quick?horn=` drops the `gen` pin (`explorer.js:1571`).
+  the `#/hw/quick?horn=` half is fixed (2026-12-24 20:35 ET).
 - OPEN (unchanged, see 2026-12-16 QD v2 below): G4 owner review; 42% FAV-010
   structural floor decision; G2 human pair labels; priced verification batch not
   authorized; provisional 8 kHz / sparse loading / missing installed-system evidence.

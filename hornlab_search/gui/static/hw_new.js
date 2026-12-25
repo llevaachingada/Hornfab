@@ -24,6 +24,7 @@
 // visible reasons for every disabled action; Esc closes a disclosure and returns focus.
 
 import { tip } from "./glossary.js";
+import { hornParts, mountHornPicker, nestedWhy } from "./horn_picker.js";
 
 // ── Helpers copied from hw_screen.js / hw.js / app.js (local there, not exported) ──
 
@@ -400,7 +401,7 @@ const screenableAsset = a => !!a && ["MAGNITUDE_ONLY", "EXACT_COMPLEX"].includes
 
 function assetSummaryHtml(a) {
   if (!a) {
-    return `<p class="hint" role="status">No horn picked yet. Pick one card above; the next step waits for it.</p>`;
+    return `<p class="hint" role="status">No horn picked yet. The next step waits for it.</p>`;
   }
   return `<div class="alert info" role="status">
       <b>Picked:</b> ${esc(a.name || a.asset_id)}
@@ -621,17 +622,19 @@ export async function viewHwNew(root, query = "") {
     state.linkStatus = { status: "ok", asset: matches[0].asset_id };
     state.assetId = matches[0].asset_id;
   }
-  resolveExact();
-  // An exact deep link may be older than the bounded inventory. Resolve only that
-  // explicitly named run/design, and keep it preview-only rather than making it a
-  // selectable launch target by changing the inventory contract.
-  if (state.design && state.runId && state.linkStatus &&
-      ["missing", "run-missing"].includes(state.linkStatus.status)) {
+  // An exact horn (a deep link, or one from the picker) may be older than the bounded inventory. Resolve
+  // only that explicitly named run/design, and keep it preview-only rather than making it a selectable
+  // launch target by changing the inventory contract.
+  async function resolveNamed() {
+    resolveExact();
+    if (!(state.design && state.runId && state.linkStatus &&
+        ["missing", "run-missing"].includes(state.linkStatus.status))) return;
+    const asked = state.design + "|" + state.runId;
     try {
       const found = await apiPost("/api/hw/fixed-asset", {
         run: runIdOf(state.runId), design: state.design,
       });
-      if (!root.isConnected) return;
+      if (!root.isConnected || asked !== state.design + "|" + state.runId) return;
       if (found && found.preview_only === true && found.design_hash === state.design &&
           runsOf(found).includes(runIdOf(state.runId)) && found.asset_id && screenableAsset(found)) {
         assets = assets.filter(a => a.asset_id !== found.asset_id).concat([found]);
@@ -639,6 +642,8 @@ export async function viewHwNew(root, query = "") {
       }
     } catch { /* Keep the exact missing status and do not substitute another asset. */ }
   }
+  await resolveNamed();
+  if (!root.isConnected) return;
 
   function exactStatusHtml() {
     const st = state.linkStatus;
@@ -671,12 +676,13 @@ export async function viewHwNew(root, query = "") {
       <b>Exact linked asset.</b> design hash <span class="mono">${esc(state.design)}</span>${
         state.runId ? ` · run <span class="mono">${esc(state.runId)}</span>` : ""}
       · full-domain mesh <b>${a.full_domain_mesh ? "recorded" : "not recorded"}</b>
-      · band ${bandLabel(a)}.${a.preview_only ? " This exact asset is available for read-only preview only." : ""}</div>`;
+      · band ${bandLabel(a)}.${a.preview_only ? " It can be previewed here, but a screen job can't be started on it." : ""}${
+        a.quality === "MAGNITUDE_ONLY" ? " Level only: no phase or delay claims." : ""}</div>`;
   }
 
   function selectedSummaryHtml() {
     const sel = selectedAsset();
-    if (sel) return exactMatchHtml(sel) + assetSummaryHtml(sel);
+    if (sel) return exactMatchHtml(sel) || assetSummaryHtml(sel);
     if (state.assetId) {
       return `<p class="hint" role="status"><span class="warn-text">Selected asset
         <code>${esc(state.assetId)}</code> is not in the loaded
@@ -880,9 +886,11 @@ export async function viewHwNew(root, query = "") {
     state.shown = state.shown || page;
     stepBody.innerHTML = `<section class="card stack" style="gap:12px">
       <h3 tabindex="-1" style="margin:0">1 · Pick a horn</h3>
-      <p class="hint" role="status">Pick one saved horn design. The screen reads its stored response —
-        nothing is re-meshed. A magnitude-only horn is allowed for a screen; it carries no phase or
-        delay claims.</p>
+      <div id="hwn-horn"></div>
+      <div id="hwn-asset-summary"></div>
+      <details id="hwn-saved"${state.savedOpen ? " open" : ""}><summary>Horns a screen job can be started on: the newest saved runs</summary>
+      <p class="hint" role="status">Any solved horn can be previewed. Starting a screen job needs one from this list.
+        A magnitude-only horn is fine for a screen; it carries no phase or delay claims.</p>
       <div class="hwn-filter">
         <input id="hwn-asset-q" type="search" value="${esc(state.assetFilter || "")}"
           placeholder="Search name, brief, design hash or asset id" aria-label="Search saved horns">
@@ -893,13 +901,13 @@ export async function viewHwNew(root, query = "") {
         <button type="button" class="btn" id="hwn-load-all">Load all saved horns (slower)</button>
         <span class="hint" role="status" id="hwn-load-all-note"></span>
       </div>
-      <div id="hwn-asset-summary"></div>
       <div class="hint" role="status" id="hwn-asset-count"></div>
       <div class="hwn-grid" id="hwn-assets" role="radiogroup" aria-label="Saved horns"></div>
       <div class="hwn-actions">
         <button type="button" class="btn" id="hwn-more">Show more</button>
         <span class="hint" role="status" id="hwn-more-note"></span>
       </div>
+      </details>
       <div class="hwn-actions">
         <button type="button" class="primary" id="hwn-next">Next: woofer drivers →</button>
         <button type="button" class="btn" id="hwn-to-preview">Review all drivers with current spec →</button>
@@ -963,6 +971,19 @@ export async function viewHwNew(root, query = "") {
       updateAssetLoadUi();
     }
     renderGrid();
+    stepBody.querySelector("#hwn-saved").addEventListener("toggle", e => { state.savedOpen = !!e.target.open; });
+    const lineHost = stepBody.querySelector("#hwn-horn");
+    const showLine = () => {
+      const sel = selectedAsset(), run = state.runId ? runIdOf(state.runId) : sel ? runsOf(sel)[0] : "", design = state.design || (sel ? sel.design_hash : "");
+      return mountHornPicker(lineHost, { horn: run && design ? `runs/${run.replaceAll("~", "/")}/designs/${design}` : "", why: nestedWhy, onPick: async r => {
+        const at = hornParts(r.key);
+        state.design = at.design; state.runId = at.run;
+        await resolveNamed();
+        if (!stepBody.isConnected || state.step !== 1 || state.design !== at.design || state.runId !== at.run) return;
+        renderExactStatus(); syncUrl(); renderGrid();
+      } });
+    };
+    showLine();
     stepBody.querySelector("#hwn-asset-q").addEventListener("input", e => {
       state.assetFilter = e.target.value;
       state.shown = page;
@@ -993,6 +1014,7 @@ export async function viewHwNew(root, query = "") {
       summary.innerHTML = selectedSummaryHtml();
       updateNext();
       updateAssetLoadUi();
+      showLine();
     });
     more.addEventListener("click", () => {
       state.shown = (state.shown || page) + page;

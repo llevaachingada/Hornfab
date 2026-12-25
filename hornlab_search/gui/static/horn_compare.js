@@ -57,7 +57,7 @@ export function compareTableHtml(models, { gen = "" } = {}) {
     ["Typology", "", m => esc(m.o.family || "not recorded")],
     ["Solved", "", m => `${m.o.tier === "verify" ? "verified" : "screened"}${m.r ? `, ${m.r.freqs.length} frequencies` : ""}`],
     ["Origin", "", m => esc(methodWords(m.o.method).replace(/^found by (an? )?/, "").replace(/^./, s => s.toUpperCase()))],
-    ["", "", m => `<a href="${esc(address(m.o.key, gen))}">Open</a> · <a href="${esc(address(m.o.key, gen, "improve"))}">Improve</a> · <a href="#/hw/quick?${esc(new URLSearchParams({ horn: m.o.key }))}">Try with a woofer</a>${
+    ["", "", m => `<a href="${esc(address(m.o.key, gen))}">Open</a> · <a href="${esc(address(m.o.key, gen, "improve"))}">Improve</a> · <a href="#/hw/quick?${esc(new URLSearchParams(gen ? { horn: m.o.key, gen } : { horn: m.o.key }))}">Try with a woofer</a>${
       m.d.links?.run_id ? ` · <a href="#/hw/new?design=${encodeURIComponent(m.o.design_hash)}&run=${encodeURIComponent(m.d.links.run_id)}">Use in system</a>` : ""}`],
   ].filter(Boolean);
   return `<div class="tbl-wrap"><table class="cmp-table"><thead><tr><td></td>${models.map((m, i) => `<th scope="col"><span class="cmp-name"><i style="background:var(${horns[i].color})"></i><a href="${esc(address(m.o.key, gen))}">${esc(m.name)}</a>

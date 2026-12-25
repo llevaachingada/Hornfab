@@ -106,7 +106,7 @@ def test_options_work_without_explorer_data(tmp_path):
     from hornlab_search.gui.data_hw_quick import hw_quick, hw_quick_options
     (tmp_path / "examples/systems").mkdir(parents=True)
     out = hw_quick_options(tmp_path)
-    assert out["horns"] == [] and "EXPLORER_DATA_BUNDLE" in out["notes"][-1]
+    assert out["default_horn"] is None and "EXPLORER_DATA_BUNDLE" in out["notes"][-1]
     with pytest.raises(ValueError, match="unknown woofer"):
         hw_quick(tmp_path, {"woofer": ["../secrets"]})
 

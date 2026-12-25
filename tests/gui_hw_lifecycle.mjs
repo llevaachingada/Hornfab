@@ -1029,6 +1029,7 @@ const dspPayload = () => {
   return payload;
 };
 
+let storedSystems = [];
 async function fakeFetch(input, init = {}) {
   const raw = typeof input === "string" ? input : (input && input.url) || String(input);
   const method = String(init.method || (input && input.method) || "GET").toUpperCase();
@@ -1073,7 +1074,7 @@ async function fakeFetch(input, init = {}) {
     return json(dspServed);
   }
   if (path === "/api/hw/overview") return json(overviewPayload());
-  if (path === "/api/hw/designs") return json({ designs: [], counts: { designs: 0, solved: 0, analysed: 0 } });
+  if (path === "/api/hw/designs") return json({ designs: storedSystems, counts: { designs: storedSystems.length, solved: 0, analysed: 0 } });
   if (path === "/api/hw/cases") return json(casesPayload());
   if (path === "/api/hw/readiness") return json(readinessPayload());
   if (path === "/api/hw/screens") return json(screensPayload());
@@ -1173,7 +1174,7 @@ const caseHash = key => "#/hw/case/" + String(key).split("/").map(encodeURICompo
 // ── 1. every view mounts, does not throw, and paints ───────────────────────────────────────
 {
   const mounts = [
-    ["hw overview", "#/hw", root => hw.viewHwOverview(root), "Designs"],
+    ["hw overview", "#/hw", root => hw.viewHwOverview(root), "Systems"],
     ["hw cases", "#/hw/cases", root => hw.viewHwCases(root), "Boundary Lab cases"],
     ["hw case", caseHash(KEY_A), root => hw.viewHwCase(root, KEY_A), "Story step 7"],
     ["hw readiness", "#/hw/readiness", root => hw.viewHwReadiness(root), "Readiness"],
@@ -1220,6 +1221,30 @@ const caseHash = key => "#/hw/case/" + String(key).split("/").map(encodeURICompo
   }
   assert.equal(liveListenerCount(), 0, "no listeners survive view disposal");
   assert.equal(liveObserverCount(), 0, "no observers survive view disposal");
+}
+
+// ── 1b. Systems: an empty store says so; a case that never recorded its horn is not titled "Unknown horn" ──
+{
+  const text = async () => {
+    const { root, error } = await mountView("#/hw", el => hw.viewHwOverview(el));
+    assert.equal(error, null, `systems must not throw${error ? ": " + error.stack : ""}`);
+    const html = root.innerHTML + (root.querySelector("#hwp-rows")?.innerHTML || "");
+    disposeRoot(root);
+    await tick(2);
+    return html;
+  };
+  const empty = await text();
+  assert.ok(empty.includes("No assembled horn, woofer and box is stored") && !empty.includes("No system matches"));
+  const row = (name, driver) => ({ key: "set/20261201T000000Z-a-1", title: `${name} + ${driver}`, variant: "seated overhang", state: "recorded",
+    horn: { name }, woofer: { name: driver, display: driver }, cabinet: {}, readiness: { blocker: "no solved run", next: "Prepare it." }, scenario: { label: "RAW" } });
+  storedSystems = [row("Unknown horn", "Unknown driver")];
+  const nameless = await text();
+  assert.ok(!nameless.includes("Unknown horn") && nameless.includes("seated overhang") && nameless.includes("horn and driver model not recorded"));
+  assert.ok(nameless.includes("no solve") && nameless.includes("no solved run"), "missing evidence stays visible");
+  storedSystems = [row("X08", "10PR320")];
+  const named = await text();
+  assert.ok(named.includes("X08 + 10PR320") && !named.includes("not recorded"));
+  storedSystems = [];
 }
 
 // ── 2. the 3D tab installs _dispose3d and the router sweep calls it once ───────────────────

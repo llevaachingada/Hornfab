@@ -38,6 +38,7 @@
 //   * timers, the abort controller and the single click listener are released by dispose(),
 //     and every callback re-checks host.isConnected.
 
+import { howSureHtml } from "./how_sure.js";
 import { chart, css } from "./charts.js";
 
 export const MODE_INSTALLED = "installed";
@@ -792,6 +793,7 @@ export function mountComponentPreview(host, ctx = {}) {
       ${st.result?.fidelity ? pill(String(st.result.fidelity)) : ""}
       <span class="hwp-note">${esc(PREVIEW_LABEL)}</span>
       <span style="flex:1"></span>
+      ${howSureHtml("apart")}
       <button type="button" class="btn btn-sm" data-hwp-refresh>Preview now</button>
       <button type="button" class="btn btn-sm" data-hwp-check>Check approximate tolerances</button>
     </div>`;

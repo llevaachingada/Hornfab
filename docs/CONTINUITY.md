@@ -1,5 +1,39 @@
 # CONTINUITY
 
+## 2026-12-24 21:10 ET - GUI refresh merged to main; Windows confirmation of the speaker pages
+
+- **Merged to `main`:** `claude/sweet-franklin-zp7v30` (`d4cb14db`) merged with `--no-commit --no-ff`, then completed and pushed.
+  The merge was automatic with no conflicts (the branch already contained `main` `9df66a01`, so both sides' entries were kept,
+  newest first). The Lane A 6 h check-in was paused for the merge and resumed after the push; no GPU job was running.
+- **Tests (Windows, `.venv\Scripts\python.exe`):** `tests/test_gui*.py`, `tests/test_explorer*.py`, `tests/system/test_gui*.py`,
+  `tests/system/test_quick_two_way.py` with `-m "not slow and not gpu and not crosscheck and not native"`: **1279 tests,
+  0 failures, 0 errors, 0 skipped** (272 s, exit 0, from the `--junitxml` counters). Same 1,279 count as the Linux run at 21:00
+  (there 23 skipped).
+- **GUI checks from this checkout, then closed:**
+  - Quick two-way: Change horn, searched `rolled_v3_s2` by name and picked it; the page updated to that horn (`aa8c16949362`,
+    598 × 413 × 252 mm, H 73° ±3.9, V 62° ±9.9, load swing 2.2 dB, screened).
+  - Place it on a box opened New combination (Crossover tuner) with that horn filled in. Review solve plan returned
+    `REFUSED_POSE_ILLEGAL` at the 220 mm / +80 mm defaults (minimum surface distance 0.00153 m < 0.003 m required); the default horn
+    `cd11v__crowe_x_osse_cd` refuses too (horn geometry inside the cabinet solid). Owner confirmed these are correct clearance
+    refusals, not merge problems. No solve was started.
+  - Systems loaded (81 assemblies, 34 solved) with all 7 columns present, but the table scrolls sideways in windows narrower than
+    about 1440 px (see ISSUES). Solved speakers loaded (60 scored of 158) with all 9 columns visible.
+  - Speaker `wrap051`: the Horizontal and Vertical directivity maps show, and its horn code `20c6d4bc5aec` opens the horn's page
+    (`sloop_wrap051`).
+- GUI then closed (server stopped, port 8765 free). `PR_BODY.md` left untracked and untouched.
+
+## 2026-12-24 21:15 ET - Main merged into the GUI branch after the Windows confirmation
+
+- `main` (`9df66a01`) merged into `claude/sweet-franklin-zp7v30`; only this file conflicted and every entry was kept. Main brought no code
+  the branch lacked. The speaker pages (20:35 to 21:00 entries) are the part not on `main` yet, and have not been run on Windows.
+
+## 2026-12-24 21:00 ET - GUI refresh: second pass through the running app
+
+- Clicked through the Explorer, a run, a speaker and its horn and back, bad links, and 17 other pages at 1440 x 900: no script error, no sideways scroll.
+- **Fixed:** Solved speakers kept no search or order after Back (now in the address); a missing run showed a raw 404 body; a link to an old
+  horn index was a dead end on Quick two-way (now offers today's index as a choice, never silently).
+- **Tests:** 1,279 GUI and Explorer tests run on Linux, 0 failed, 23 skipped. Full suite last run on the change before this one. Windows not run.
+
 ## 2026-12-24 20:54 ET - Windows confirmation of the seed-shape check fix
 
 - **Windows run confirmed** on `main` after merging `878fb388` (`fix(gui): seed-shape check no longer hangs on Windows`;
@@ -10,6 +44,32 @@
 - GUI/Explorer selection (`tests/test_gui*.py`, `tests/test_explorer*.py`, `tests/system/test_gui*.py`,
   `-m "not slow and not gpu and not crosscheck and not native" -q`): **1264 passed**, exit 0.
 - No solver, scoring or launch change.
+
+## 2026-12-24 20:50 ET - GUI refresh 5, second part: horn picker everywhere, speaker pages cleaned up
+
+- **New system and New combination** use the same horn picker as Quick two-way; no run id or design code to type. Horns whose run sits inside
+  another folder (3,562 of 73,878) are shown greyed out with the reason, because neither page can open them.
+- **New combination** sits at the top of the tuner, and says before the click that the GPU solve is locked (owner decision 6). The lock is unchanged.
+- **Systems:** all columns visible at 1440 px, titles say what was recorded instead of "Unknown horn + Unknown driver", an empty store says so.
+- **Solved speakers:** directivity maps before the 3D views, facts on one line, link to the horn's own page, "Lowest score" instead of
+  "Best overall score", and a note that list angles are the horn alone while the speaker page shows the whole speaker.
+- **Tuner with nothing open** hides the sliders and empty charts. The "How sure?" scale is on Quick two-way, Solved speakers, the tuner's
+  charts (solved together) and its instant preview (solved apart). Not on Systems, New system, Screens or Cases.
+- **Tests:** full offline suite on Linux, CI settings: 9,179 run, 0 failed, 111 skipped. A Systems page test was added after that run and
+  passes on its own. Windows not run. [Evidence and pictures](evidence/gui_refresh_2026-12-24/README.md).
+- No Python, solver, mesher, scoring or launch change in this commit.
+
+## 2026-12-24 20:35 ET - GUI refresh 5, first part: one horn picker, Quick two-way rebuilt (WIP, rest of increment 5 open)
+
+- **Was wrong:** Quick two-way offered only starred horns, always opened on one hard-coded horn and could not see a fresh solve. Its links went nowhere.
+- **Horn picker:** `GET /api/hw/horns` (`gui/data_hw_horns.py`) and `static/horn_picker.js` find any solved horn by run or brief name, run id, design
+  code or favorite, with size, held angle, wobble and load swing. An exact horn is never swapped for a namesake.
+- **Quick two-way:** opens on the first starred horn held here, updates on every change, and leads on to the horn's page, New system and
+  the tuner's New combination, which now opens filled in. "Try with a woofer" links keep the pinned index.
+- **"How sure?" scale** (`static/how_sure.js`): estimate, solved apart, solved together, with real drivers, measured. On Quick two-way only so far.
+- **Not done yet:** the picker in New system and in New combination, the scale on the other speaker pages, their empty states and labels.
+- **Tests:** 1,289 GUI and Explorer tests run on Linux with no failure (23 skipped). Full suite and Windows not run on this commit.
+- No solver, mesher, scoring or launch change.
 
 ## 2026-12-24 20:20 ET - Seed-shape check no longer hangs on Windows
 

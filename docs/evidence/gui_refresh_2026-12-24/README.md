@@ -4,8 +4,8 @@ What was wrong, what changed, how it was checked and what it does not prove. One
 
 **Data used.** The owner's own published results (Hugging Face dataset, branch `labs/hunter-4060`): 1,094 runs and
 63,775 stored horns, latest run 2026-11-28, read into an isolated app folder. Nothing was solved and no run was
-changed. December runs and the solved speakers live only on the owner's PC, so pages that need them were checked with
-the repository's test fixtures and are marked as such.
+changed. Sections 1 to 4 were checked on that copy. Section 6 used a later copy with runs to 2026-12-18 and 158 solved
+speakers.
 
 **Unchanged on purpose.** Scoring, objective versions, `J`, solver, meshing, briefs, admission and launch gates.
 Every number shown here is one the server already stored or already computed.
@@ -171,3 +171,31 @@ not proof of an echo and has no pass mark. No score, brief, solver or launch pat
 
 ![Throat load before and after](throat_load_before_after.jpg)
 ![The horns of one run before and after](run_horns_before_after.jpg)
+
+## 6. Speaker pages: from a horn to a speaker without typing codes
+
+| Problem | Now |
+|---|---|
+| Quick two-way knew only starred horns and always opened on one fixed horn | Any solved horn, found by name, run, code or star, with size, held angle, wobble and load swing |
+| New system listed only the newest 40 run folders; New combination wanted a typed run id and design code | The same horn picker on both |
+| The GPU solve button looked ready, and said it was locked only after the click | Greyed out, with the reason beside it. The lock itself is unchanged |
+| Systems showed one column of seven at 1440 px, and most titles read "Unknown horn" | All columns fit; the title is what the case did record |
+| A speaker's directivity maps were below two large 3D views, and its horn code led nowhere | Maps first; the code opens the horn's page |
+| The empty tuner showed dead sliders and blank charts | Only what can be used |
+| Estimates and solves looked alike | A "How sure?" scale on Quick two-way, Solved speakers, the tuner's charts and its instant preview |
+
+| Check | Result |
+|---|---|
+| Browser: pick a horn on New system, go to step 2; pick one on New combination, review, preview, change horn | works; changing the horn clears the old review |
+| The same with a horn that has no mesh here | refused, with the reason |
+| Links from the 60 scored speakers to their horns | 60 of 60 horns exist |
+| 1440 x 900 and 2048 x 1120, and light theme at 1440 x 900 | no sideways page scroll |
+| Full offline suite, CI settings, Linux | 9,179 run, 0 failed, 111 skipped |
+
+Limits: Windows was not run. Horns inside nested run folders (3,562 of 73,878) can't be opened by New system or New combination.
+The locked button was checked in the browser; no automated test covers it. The server's own refusal is unchanged.
+
+![Quick two-way before and after](quick_before_after.jpg)
+![Systems before and after](systems_before_after.jpg)
+![A solved speaker before and after](speaker_before_after.jpg)
+![Empty tuner before and after](tuner_before_after.jpg)
