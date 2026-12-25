@@ -1,5 +1,13 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-25 13:30 ET - Lane A check-in: no change
+
+- GPU free (lock absent; 197 MiB / 0 %, no night), disk 113.2 GB. Branch still
+  `claude/happy-mccarthy-hhbfgp`; the Boundary Lab lane's boundarylab edits are present and were
+  not touched. B's `g_k`/`spk12l` still absent (fifteenth cycle); Lane A **0 GPU-h**. HF audit +
+  balloon falsifier remain the last deliverables; only distance/far-field convergence is left.
+  A.9 unchanged; 24 h §7.1 unmet. [check-in 13:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-25_1330.md).
+
 ## 2026-12-25 07:30 ET - Lane A check-in: no change; checkout on a feature branch
 
 - GPU free (lock absent; 923 MiB / 0 %, no night), disk 114.4 GB. B's `g_k`/`spk12l` still absent
