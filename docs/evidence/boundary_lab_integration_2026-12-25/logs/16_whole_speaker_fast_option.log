@@ -1,0 +1,5 @@
+default        solve kind coupled_bem_fem | ports ['vented/voltage', 'excitation:horn'] | assembly (not set, BL picks)
+direct_system  solve kind coupled_bem_fem | ports ['vented/voltage', 'excitation:horn'] | assembly direct_system
+    500 Hz | worst relative difference 0.0e+00 | default {'coupled_bem_assembly': 'operators', 'coupled_bem_assembly_fallback_reason': None} | direct {'coupled_bem_assembly': 'operators', 'coupled_bem_assembly_fallback_reason': None}
+    800 Hz | worst relative difference 0.0e+00 | default {'coupled_bem_assembly': 'operators', 'coupled_bem_assembly_fallback_reason': None} | direct {'coupled_bem_assembly': 'operators', 'coupled_bem_assembly_fallback_reason': None}
+   1200 Hz | worst relative difference 0.0e+00 | default {'coupled_bem_assembly': 'operators', 'coupled_bem_assembly_fallback_reason': None} | direct {'coupled_bem_assembly': 'operators', 'coupled_bem_assembly_fallback_reason': None}

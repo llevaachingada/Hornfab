@@ -1,5 +1,11 @@
 # Code map
 
+## Boundary Lab integration packet (2026-12-25; docs only, no code change)
+
+[Architecture and contracts](handoffs/boundary_lab_integration_2026-12-25/03_ARCHITECTURE_AND_CONTRACTS.md): process layout, the four ways in, the unit and sign conversions, identity, where every
+`hornlab_search` package goes, traps. Existing seams it builds on: `types.Backend`, `solve/base.py`, `search/cma.py::search(backend=)`,
+`compare/`, `system/boundarylab/`. Test rigs, not product code: [probes](evidence/boundary_lab_integration_2026-12-25/probes).
+
 ## QD GUI integration handoff packet (2026-12-22; docs only, no code change)
 
 [Existing-GUI/CMA-ME/DI map](handoffs/qd_gui_integration_2026-12-17/03_EXISTING_GUI_MAP_2026-12-22.md): the four "archives" kept apart (CMA-ME runtime cells `archive.json`/`archive_heatmap.json` via `search/cma_me.py` → `GET /api/archive/<run>` `gui/data.py:1668-1692` → `#/run/<id>/archive`; Explorer snapshot/live `?gen=`; DI observed atlas/recipe cards; QD v2 portfolios), DI route/workflow map (`design_intelligence/http.py`, `contracts.py`, `service.py`, `atlas.py`, `neighborhoods.py`; GUI `explorer_di.js`), explore→select→improve exits (`explorer/launchpad.py` draft→save-draft→jobs, `explorer/experiment_setup.py` approval digest, verify via `/api/jobs`), and the QD seam gaps (no `/api/qd*`, no view/fixtures, no census→generation mapping; shared identity = `design_hash`/`key`/`run` only). Design/runbook/briefs: [packet folder](handoffs/qd_gui_integration_2026-12-17/00_RUNBOOK.md).

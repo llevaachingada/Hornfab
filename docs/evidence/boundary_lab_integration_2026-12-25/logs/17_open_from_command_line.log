@@ -1,0 +1,10 @@
+-- a HornFab horn (written by our November exporter)
+window: Boundary Lab Beta 0.5.1 | project open in it: horn_symmetric.blab.json
+messages on screen: []
+opened by the app's own command line in 6.4 s
+project file untouched: True
+-- a whole speaker: HornFab horn on a ported box (staged by our November bridge)
+window: Boundary Lab Beta 0.5.1 | project open in it: case.blab.json
+messages on screen: []
+opened by the app's own command line in 5.3 s
+project file untouched: True

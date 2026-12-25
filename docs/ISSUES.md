@@ -1,5 +1,21 @@
 # ISSUES
 
+## 2026-12-24 23:20 ET - Boundary Lab review findings
+
+- OPEN, OWNER: five decisions in the [packet](handoffs/boundary_lab_integration_2026-12-25/README.md): partner and no fork, message JW Sound, one GPU test on the 4060, freeze our
+  engine fork if it passes, GPL for the thin connector. No work package starts before they are answered.
+- OPEN: `ab-bl compare` warns about a "different mesh hash" when the quarter-symmetry project was solved (`hornlab_search/compare/cli.py:230`
+  only knows the full mesh). False alarm, seen in [E2](evidence/boundary_lab_integration_2026-12-25/README.md).
+- OPEN: `ab-bl compare` balloon row warns (2.03 dB, limit 2) because it fills in between two different sphere grids. At matching points the
+  difference is 0.0034 dB. Ask Boundary Lab for our own points instead.
+- OPEN: the whole-speaker project our bridge writes puts horn and woofer on one channel, so Boundary Lab refuses its impedance and max SPL plots.
+- OPEN: our GUI and `blab server` both default to port 8765.
+- OPEN: `SolveSpec.hash()` holds the backend name but not the engine version. Before any new engine is added, put the version in, or an engine
+  upgrade will silently reuse old solves.
+- OPEN, upstream question: `burton_miller_assembly = direct_system` made Boundary Lab's outside-only CPU solves 2.4 to 2.9 times faster with
+  under 0.003 dB change. Their CPU default is the slower one on purpose, reason unknown. No effect on solves with box air.
+- OPEN: `docs/plan/01_CONTRACTS.md` lists three backend names, the code has four (`beat_metal`).
+
 ## 2026-12-24 20:20 ET - Child processes that watch stdin on Windows
 
 - CONFIRMED ON WINDOWS (2026-12-24 20:54 ET): the GUI seed-shape check hung on Windows (`gui/seed_check.py`, introduced by `313cbec7`); fixed in `878fb388` and verified on `main` - `tests/test_gui_seed_check_async.py` 5 passed, Typologies 62/62 rows known with no `seed_check` process left, GUI/Explorer suite 1264 passed. See CONTINUITY.

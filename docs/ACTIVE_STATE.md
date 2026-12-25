@@ -1,5 +1,11 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-24 23:20 ET - Boundary Lab review done, waiting on the owner
+
+- HornFab's horns, scoring and search run on today's Boundary Lab. Recommendation: partner, don't fork. [Packet](handoffs/boundary_lab_integration_2026-12-25/README.md).
+- Five owner decisions are open. **No integration code until they are answered.** Then start with the "First hour" list in
+  [the work packages](handoffs/boundary_lab_integration_2026-12-25/04_WORK_PACKAGES.md). Untested: GPU, Windows, microphone.
+
 ## 2026-12-24 06:45 ET - GUI refresh in progress
 
 - Branch `claude/sweet-franklin-zp7v30`. Done: Explorer; menu, search box, density; Runs and run page; horn page and compare; throat-load

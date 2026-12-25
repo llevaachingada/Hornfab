@@ -1,0 +1,11 @@
+window open Boundary Lab Beta 0.5.1
+menu: []
+document: hornfab.horns design
+symmetry: xy freqs: FrequencyRange(min_hz=700, max_hz=1600, count=6)
+panel errors so far: []
+  21.3s  try 0 ['14.02', '1.98', '14.80', '0.17']
+  33.2s  try 1 ['184.24', '1.82', '9.81', '0.16']
+  41.0s  try 2 ['22.75', '1.66', '6.03', '0.16']
+  48.6s  try 3 ['17.51', '1.46', '5.90', '0.15']
+  58.7s  try 4 ['8.65', '1.59', '8.45', '0.16']
+phase idle | status: Done. 4 tries. Best 8.65, started at 14.02 | total 60.9 s

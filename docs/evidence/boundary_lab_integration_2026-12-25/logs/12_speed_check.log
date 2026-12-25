@@ -1,0 +1,4 @@
+  1264.9 Hz | operator_matrices assembly 7.93 s | direct_system assembly 2.71 s (2.9x) | max H-cut change 0.00077 dB
+  2004.8 Hz | operator_matrices assembly 7.33 s | direct_system assembly 2.80 s (2.6x) | max H-cut change 0.00068 dB
+  2831.8 Hz | operator_matrices assembly 7.82 s | direct_system assembly 2.76 s (2.8x) | max H-cut change 0.00125 dB
+  4000.0 Hz | operator_matrices assembly 7.46 s | direct_system assembly 3.06 s (2.4x) | max H-cut change 0.00248 dB

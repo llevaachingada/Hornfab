@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-24 23:20 ET - Boundary Lab review: HornFab runs on it today, no fork needed (docs and evidence only)
+
+- Owner asked for a deep comparison with Boundary Lab, options for joining the two, and a packet agents can continue from.
+  **No product code changed.** Folder names carry the UTC date. [Packet](handoffs/boundary_lab_integration_2026-12-25/README.md), [evidence](evidence/boundary_lab_integration_2026-12-25/README.md).
+- **Tested against Boundary Lab `5033c9d` (0.5.1, BEAT Engine 0.15.0)** on a Linux container, CPU only:
+  11 horn types on their engine and ours, 0.0000 dB apart; our real `search()` on a Boundary Lab server, scores within 0.003; a test panel
+  searching inside their real window; our November export and bridge unchanged, up to a horn on a ported box with the air inside.
+- **Not tested:** any GPU, Windows, a microphone, either project's test suite.
+- **Recommended:** partner, don't fork. "Open in Boundary Lab" button first, one GPU test on the 4060 alongside, then a small panel on top and
+  their engine underneath. Five owner decisions are open. Nothing is authorised to start.
+- Parent integrator for this packet: the cloud session on `claude/happy-mccarthy-hhbfgp`.
+
 ## 2026-12-24 21:10 ET - GUI refresh merged to main; Windows confirmation of the speaker pages
 
 - **Merged to `main`:** `claude/sweet-franklin-zp7v30` (`d4cb14db`) merged with `--no-commit --no-ff`, then completed and pushed.
