@@ -22,3 +22,10 @@ assert.match(blButtonHtml("R", "abc"), /data-bl-run="R" data-bl-horn="abc"/);
 const many = Array.from({ length: 7 }, (_, i) => r({ score: 7.92 - i }));
 assert.equal(lineHtml(state(many), "R", "abc").split("<li>").length - 1, 4, "the last four, newest first");
 console.log("boundary lab line ok");
+
+import { speakerLineHtml } from "../hornlab_search/gui/static/speakers.js";
+const sp = (over = {}) => ({ speaker: "wrap051", filed: "wrap051_air_abc", score: 2.4, own_score: 1.88, box_air: true, notes: ["<i>bare</i> box"], ...over });
+assert.equal(speakerLineHtml([sp()], "wrap052"), "", "another speaker's solve is not shown here");
+assert.match(speakerLineHtml([sp()], "wrap051"), /2\.40.*air in the box, 1\.88 in HornFab's own solve/s);
+assert.doesNotMatch(speakerLineHtml([sp()], "wrap051"), /better|worse|<i>/, "different physics is never ranked, and notes are text");
+console.log("speaker line ok");

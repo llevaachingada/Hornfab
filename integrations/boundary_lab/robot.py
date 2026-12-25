@@ -33,6 +33,7 @@ def say(key, value):
 def panel():
     w = held["window"]
     doc = next((d.id for d in w.generator_documents if d.provider_id == "hornfab.link"), None)
+    held["project"] = {"tabs": [d.name for d in w.generator_documents], "channels": sorted(w.project.channel_config_by_name)}
     return w, (w._provider_editors.get(doc) or (None,))[0]
 
 
@@ -63,13 +64,20 @@ def act(step, w, ed):
         w.grab().save(step["to"])
     elif op == "tab":
         ed.widget.setCurrentIndex(step["at"])
-    elif op == "find":                                     # type in the search box, then load the first row, as Enter does
+    elif op == "find":                                     # type in the search box, then double-click the first row of the kind asked for
         page, held["discard"] = (ed.horns, ed.types)[step["at"] - 1], True
         ed.widget.setCurrentIndex(step["at"])
         page.box.setFocus()
         page.box.clear()
         QTest.keyClicks(page.box, step["text"])
-        QTest.keyClick(page.box, Qt.Key_Return)
+        at = next((i for i, r in enumerate(page.rows.shown) if not r.get("head") and bool(r.get("open")) == bool(step.get("night"))), None)
+        if at is None:
+            raise RuntimeError(f"nothing in the list for {step['text']!r}")
+        index = page.rows.index(at)
+        page.list.scrollTo(index)
+        where = page.list.visualRect(index).center()
+        click(page.list.viewport(), where)
+        QTest.mouseDClick(page.list.viewport(), Qt.LeftButton, Qt.NoModifier, where)
     elif op == "goal":
         at = ed.goal.findData(step["id"])
         if at < 0:
@@ -98,8 +106,8 @@ def look():
         say("drawn", drawn)
     if ed is None or not hasattr(ed, "against"):
         return
-    now = {k: getattr(ed, k).text() for k in SEEN} | {"busy": ed.busy, "knobs": ed.source.get("knobs"), "horn": ed.source.get("horn"),
-                                                      "goal_id": (ed.source.get("goal") or {}).get("id"), "lists": bool(ed.known)}
+    now = {k: getattr(ed, k).text() for k in SEEN} | {"project": held["project"], "busy": ed.busy, "knobs": ed.source.get("knobs"), "horn": ed.source.get("horn"),
+                                                      "goal_id": (ed.source.get("goal") or {}).get("id"), "lists": bool(ed.known and ed.fetched and (ed.lists is None or ed.lists.told)), "night": ((ed.known or {}).get("night") or {}).get("night")}
     for key, value in now.items():
         if last.get(key) != json.dumps(value):             # as text, because the panel changes its own dictionaries in place
             last[key] = json.dumps(value)

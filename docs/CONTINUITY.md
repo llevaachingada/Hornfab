@@ -1,5 +1,12 @@
 # CONTINUITY
 
+## 2026-12-25 11:14 ET - Boundary Lab local run: a solved speaker comes back scored (WIP)
+
+- A whole speaker solved in Boundary Lab is filed as a solved speaker of its own (`system_runs/boundary_lab/`, one sound field per driver) and scored by `speaker_score.py` itself. The Speakers page
+  lists it, and the original speaker's page shows both numbers side by side without ranking them. 64 link tests pass; the window test is queued.
+- The newest night's five files passed every line of the window test: 1.0 to 1.25 s each, solved again with the same beams (0.0007 dB) and score. The one line that failed was graphics memory another
+  program of the owner had taken meanwhile. The gate now takes off what other running programs hold. The limit is unchanged.
+
 ## 2026-12-25 11:03 ET - Boundary Lab local run: every usable horn type checked against an 8 kHz goal
 
 - 57 of the 60 usable types draw under the owner's 80 x 50 goal. The other three now say why in plain words (too big for 8 kHz, another throat, outside the goal's size limits).

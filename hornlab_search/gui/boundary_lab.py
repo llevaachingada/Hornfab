@@ -31,7 +31,12 @@ def _installed(runs: Path) -> dict | None:
 
 
 def state(runs: Path) -> dict:
-    return {"installed": _installed(runs) is not None, "open": link.panel_open(runs), "results": link.results(runs)}
+    return {"installed": _installed(runs) is not None, "open": link.panel_open(runs), "results": link.results(runs), "speakers": _speakers(runs)}
+
+
+def _speakers(runs: Path) -> list[dict]:
+    log = link.folder(runs) / "speakers.ndjson"
+    return link.ev_mod.read_ndjson(log)[-50:] if log.is_file() else []
 
 
 def send(runs: Path, body: dict) -> dict:

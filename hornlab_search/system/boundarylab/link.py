@@ -496,6 +496,9 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
     done = [r for r in ev_mod.read_ndjson(log)] if log.is_file() else []
     if meta is None:
         raise LinkRefusal("The solve file can't be read.")
+    if meta.get("kind") == "speaker":
+        from . import speaker
+        return speaker.file_solve(speaker.ROOT, runs, solve_path, meta)
     again = next((r for r in done if r["bl_run"] == meta["bl_run"] and r["sha256"] == meta["mesh_sha256"]), None)
     if again:
         return again

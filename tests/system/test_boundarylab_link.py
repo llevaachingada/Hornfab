@@ -347,7 +347,7 @@ def test_an_open_panel_gets_the_horn_and_a_closed_one_is_started_with_it(stored,
     assert json.loads(sent.read_text())["horn"]["design"] == h
     link.save_starter(runs, link.recipe(runs / run, run, h))                 # a horn nobody picked up never beats a newer one
     assert not list((link.folder(runs) / "to_bl").iterdir())
-    assert app.get("/api/boundary-lab", {}) == {"installed": True, "open": True, "results": []}
+    assert app.get("/api/boundary-lab", {}) == {"installed": True, "open": True, "results": [], "speakers": []}
     assert not any(p.name.startswith(".") for p in runs.glob("2*"))          # the shared folder is not a run
 
 
@@ -677,3 +677,54 @@ def test_the_app_hands_over_a_speaker_with_the_picked_crossover(tmp_path, monkey
     monkeypatch.setattr(page.subprocess, "Popen", lambda argv, **kw: started.append(argv))
     got = app.post("/api/boundary-lab/speaker", {"name": "wrap051", "setting": "980 Hz"})
     assert asked == [("wrap051", "980 Hz")] and started == [[str(fake), str(tmp_path / "s.blab.json")]] and "980 Hz crossover" in got["note"]
+
+
+@pytest.mark.parametrize("box_air", [False, True])
+def test_a_solved_speaker_comes_back_as_one_field_per_driver(tmp_path, monkeypatch, box_air):
+    """The same formula field stands in for both drivers. What HornFab files must be what it would have solved itself."""
+    from hornlab_search.system.boundarylab import speaker as sp
+    root, runs, f = tmp_path, tmp_path / "runs", np.geomspace(300, 3000, 8)
+    ang = arc_angles_deg(73)
+    th, ph = np.meshgrid(np.linspace(0, 180, 12), np.arange(24) * 15.0, indexing="ij")
+    dirs = balloon_dirs_from_angles(th.ravel(), ph.ravel())
+    parent = root / "system_runs" / "x" / "case"
+    parent.mkdir(parents=True)
+    np.savez(parent / "fields.npz", angles_deg=ang, balloon_dirs=dirs, meta="{}")
+    (parent / "mesh.msh").write_text("m")
+    (parent / "mesh_meta.json").write_text("{}")
+    (parent.parent / "crossovers.json").write_text(json.dumps({"schema": "s", "settings": [], "summary": {"score": 2.0}}))
+    one = sp.Speaker("wrap9", parent, {"box": "10in_28L", "design_hash": "0" * 12, "status": "solved", "seconds": 9}, {}, "20260101T000000Z-screen-000000", f, f, f)
+    monkeypatch.setattr(sp, "find", lambda _root, _name: one)
+    monkeypatch.setattr(sp, "_score", lambda case, _horn: {"score": 1.5 if case == parent else 2.5, "crossover_hz": 900.0, "slope": "LR4", "id": "speaker_l_spk_v2"})
+    all_round, sphere = np.arange(-180, 180.1, 2.5), D * fibonacci_sphere(900)
+    volt = 3.0 / (2j * np.pi * f[:, None])                                   # a woofer on a voltage: constant acceleration, not constant velocity
+    both = lambda pts: np.stack([theirs(pts, f), theirs(pts, f) * (volt if box_air else 1)], 1)  # noqa: E731
+    box = link.folder(runs) / "from_bl"
+    box.mkdir(parents=True)
+    np.savez(box / "s1.npz", f=f, h=both(_arc(all_round, "h")), v=both(_arc(all_round, "v")), h_angles=all_round, h_points=_arc(all_round, "h"),
+             v_points=_arc(all_round, "v"), sphere=both(sphere), sphere_points=sphere)
+    kind = "voltage" if box_air else "normal_velocity"
+    meta = {"kind": "speaker", "bl_run": "s1", "air": [RHO_BL, 343.0], "meshes": [{"id": "m", "sha256": "0", "offset_m": [0, 0, 0]}], "seconds": 2.0,
+            "recipe": {"speaker": {"name": "wrap9", "setting": "882 Hz", "box": sp.BOX, "box_air": box_air}},
+            "ports": [{"id": "a", "component": sp.HORN + "/source", "kind": "normal_velocity"}, {"id": "b", "component": sp.BOX + "/driver", "kind": kind}]}
+    (box / "s1.json").write_text(json.dumps(meta))
+    monkeypatch.setattr(sp, "ROOT", root)
+    out = link.file_solve(runs, box / "s1.json")
+    assert out["score"] == 2.5 and out["own_score"] == 1.5 and any("bare box" in n for n in out["notes"]) == box_air
+    case = root / "system_runs" / "boundary_lab" / "cases" / out["filed"] / "case"
+    with np.load(case / "fields.npz") as z:
+        want = ours(_arc(ang, "h"), f)
+        np.testing.assert_allclose(z["pressure"][:, 0, 0], want, rtol=2e-3)
+        np.testing.assert_allclose(z["balloon_pressure"][:, 0], ours(D * dirs, f), atol=2e-3 * np.abs(want).max())
+        ratio = z["pressure"][:, 1, 0] / want                                # the woofer: the same field, times its drive
+        np.testing.assert_allclose(ratio, 3.0 if box_air else 1.0, rtol=2e-3)
+        assert z["channel_tags"].tolist() == [2, 3]
+    kept = json.loads((case / "case.json").read_text())
+    assert kept["status"] == "solved" and kept["boundary_lab"]["box_air"] is box_air
+    assert "summary" not in json.loads((case.parent / "crossovers.json").read_text())
+    assert link.file_solve(runs, box / "s1.json") == out                     # the same solve again is not filed twice
+    meta["bl_run"], meta["ports"] = "s2", meta["ports"][:1]
+    (box / "s2.json").write_text(json.dumps(meta))
+    shutil.copyfile(box / "s1.npz", box / "s2.npz")
+    with pytest.raises(link.LinkRefusal, match="not the horn and the woofer"):
+        link.file_solve(runs, box / "s2.json")

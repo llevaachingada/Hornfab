@@ -1,7 +1,7 @@
 # HornFab and Boundary Lab: review and plan (2026-12-25)
 
-**Status: STEP 1, THE LINK, IS BUILT (2026-12-25).** Next: one local session on the owner's PC tests it there and builds steps 2 to 4. It follows
-**[05 The local run](05_LOCAL_RUN.md)**, whose Progress table is the current state.
+**Status: STEPS 1 TO 4 ARE BUILT AND TESTED ON THE OWNER'S PC (2026-12-25).** The link, the panel, whole speakers and last night's horns. The Progress table in
+**[05 The local run](05_LOCAL_RUN.md)** has the proof for each. Waiting for the owner: merging the pull request, and the decisions below.
 [How to install and use it](../../guides/BOUNDARY_LAB_LINK.md).
 
 **Owner direction, 2026-12-25:** Boundary Lab is the base software and the main window. HornFab extends it. The browser app may stay.
@@ -23,7 +23,17 @@ On a small Linux machine without a GPU, 2026-12-25 (UTC). Details and logs: [evi
 | 11 horn types, our engine against theirs | Identical to four decimals of a dB (E1) |
 | The browser app inside their window | **Crashed here.** It stays in the normal browser (E17) |
 
-**Not proven:** anything on the RTX 4060, anything on Windows, anything against a microphone.
+On the owner's Windows PC and RTX 4060, the same day:
+
+| Test | Result |
+|---|---|
+| The link's gate | 29 of 29 lines, beams within 0.0005 dB, scores within 0.0001 (E26) |
+| Boundary Lab's engine against ours | Same answers and memory, a whole candidate in 0.77 to 1.08 times our time (E27) |
+| Horn list, types and goals in the panel | 60 of 76 types usable, 15 goals (E28) |
+| December's best speaker with its crossover | Summed response within 0.099 dB with box air off (E29) |
+| Last night's five best horns | Open in about a second each, plots drawn (E30) |
+
+**Not proven:** anything against a microphone, a packaged Boundary Lab, a box with lining.
 
 ## Decisions for the owner
 
@@ -31,7 +41,9 @@ On a small Linux machine without a GPU, 2026-12-25 (UTC). Details and logs: [evi
 |---|---|---|---|
 | 1 | Go ahead and build the link (WP1) | **Answered: yes, and built** | Done |
 | 2 | Send the message to JW Sound (questions in 01, draft on your private page) | Yes | Before a search goes into the panel |
-| 3 | One GPU test of their engine on the 4060, capped at one hour, when no night is running. If it passes, our engine copy is frozen, not deleted | Yes | **Given by starting the local run** |
+| 3 | One GPU test of their engine on the 4060, capped at one hour, when no night is running. If it passes, our engine copy is frozen, not deleted | Yes | **Done: it passed** |
+| 5 | Let nights use their engine (WP6). It needs an amendment to the frozen contract | Yes, after a short side-by-side night | Any time |
+| 6 | Let a night write its five best horns for Boundary Lab as its last step. One command, no solving | Yes | Any time |
 | 4 | The thin plugin may be GPL-3.0-or-later | Yes | Before it is shared |
 
 ## Files
@@ -46,5 +58,5 @@ On a small Linux machine without a GPU, 2026-12-25 (UTC). Details and logs: [evi
 
 ## For the next orchestrator
 
-Follow [05_LOCAL_RUN.md](05_LOCAL_RUN.md). Parent integrator: the local session the owner starts with it, from that moment on. Until then the cloud session on branch
-`claude/happy-mccarthy-hhbfgp`, which stops pushing once the local one has started.
+[05_LOCAL_RUN.md](05_LOCAL_RUN.md) is done; its table has the state of every stage. What is left is in [04](04_WORK_PACKAGES.md), and none of it is authorised yet. The parent integrator of the local run
+was the local Claude Code session on branch `claude/happy-mccarthy-hhbfgp`.

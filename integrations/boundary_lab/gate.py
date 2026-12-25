@@ -34,13 +34,14 @@ from hornlab_search.search.gpulock import GpuBusyError, gpu_lock  # noqa: E402
 from hornlab_search.solve import worker  # noqa: E402
 from hornlab_search.solve.cache import load_response  # noqa: E402
 from hornlab_search.system.boundarylab import library, link  # noqa: E402
+from hornlab_search.system.boundarylab import speaker as link_speaker  # noqa: E402
 from hornlab_search.types import Design  # noqa: E402
 
 #: Pass lines of WP1 (docs/handoffs/boundary_lab_integration_2026-12-25/04_WORK_PACKAGES.md). Never widen them here.
 BEAM_DB, SCORE = 0.05, 0.01
 #: Beams are compared where they are within this many dB of the loudest point at each frequency, as in evidence E18.
 LOUD_DB = 20.0
-#: Other programs move the card's memory by about this much on their own.
+#: Windows' own count per program is this coarse: the screen, the browser and the desktop move it by about as much on their own.
 CARD_MB = 150
 #: Five types that are built in different ways, all judged by one of the owner's own goals.
 TYPES = ("conical", "osse_baseline", "rosse_baseline", "hl__biradial_es_style_v7", "salmon_elliptical")
@@ -182,12 +183,26 @@ def kill_scoring(folder: Path, seconds=120) -> bool:
     return False
 
 
-def card_mb():
-    """Memory in use on the graphics card, or None without an NVIDIA one."""
+def card_mb(place: str):
+    """Memory in use on the graphics card that no other running program holds, or None without an NVIDIA one.
+
+    What Boundary Lab's folder or HornFab's engine still runs counts, and so does memory without an owner, which is what a crash leaves.
+    The owner's other programs come and go on the same card. They are taken off by what Windows says each one holds.
+    """
     try:
-        return int(subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.split()[0])
+        used = int(subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.split()[0])
     except (OSError, ValueError, IndexError):
         return None
+    if os.name != "nt":
+        return used
+    ask = ("$o=@{}; Get-CimInstance Win32_Process | ForEach-Object { $o[[string]$_.ProcessId] = \"$($_.Name) $($_.CommandLine)\" }; "
+           "(Get-Counter '\\GPU Process Memory(*)\\Dedicated Usage').CounterSamples | ForEach-Object { if ($_.InstanceName -match 'pid_(\\d+)_') "
+           "{ \"$([int]($_.CookedValue/1MB))|$($o[$Matches[1]])\" } }")
+    for line in subprocess.run(["powershell", "-NoProfile", "-Command", ask], capture_output=True, text=True, errors="replace").stdout.splitlines():
+        mb, _bar, who = line.partition("|")
+        if mb.strip().isdigit() and who.strip() and "julia" not in who.lower() and place.lower() not in who.lower() and "hornlab_beat_bem" not in who:
+            used -= int(mb)
+    return used
 
 
 def left_behind(place: str) -> list[str]:
@@ -367,13 +382,13 @@ class Gate:
         state = lambda k, what: (self.window.state.get(k) or {}).get(what)  # noqa: E731
         first = got["horns"][0]
         self.reopen(first["file"])                         # a window to start from; the clock runs for the list
-        self.window.wait("the lists", lambda: self.window.state.get("lists"), 2, may_fail=True)
+        self.window.wait("this night in the list", lambda: self.window.state.get("lists") and self.window.state.get("night") == got["night"], 2, may_fail=True)
         self.window.do("tab", at=1)
         time.sleep(1)
         self.window.do("picture", to=str(self.folder / "last_night.png"))
         for i, h in enumerate([*got["horns"][1:], first]):
             before, began = state("drawn", "run"), time.time()
-            self.window.do("find", at=1, text=f"{h['design']} night")
+            self.window.do("find", at=1, text=h["design"], night=True)
             self.window.wait("the plots", lambda: state("drawn", "plots") and state("drawn", "run") != before and state("horn", "design") == h["design"], 1, may_fail=True)  # noqa: B023
             self.line(f"{h['name']} opened with its plots drawn, seconds", round(time.time() - began, 2), OPEN_S)
             self.line("and it still knows its horn and run", h["design"], ok=state("horn", "run") == h["run"] and state("drawn", "solved") > 5)
@@ -390,6 +405,30 @@ class Gate:
             self.line("the change is compared with the right parent", row["parent"]["design"], ok=row["parent"]["design"] == first["design"] and row["parent"]["run"] == first["run"])
         else:
             print("        this night's horns have no free dimensions, so there is no slider to move")
+
+    def speaker(self, name):
+        """The button on a speaker's page: one project, solved with its own Solve button, the score back in HornFab."""
+        print(f"\n{name}, a whole speaker with its real woofer and the air in the box", flush=True)
+        app._installed = lambda _runs, r=self.robot(): r
+        log = lambda: app._speakers(self.runs)  # noqa: E731
+        had, began = len(log()), time.time()
+        got = app.speaker(ROOT, self.runs, {"name": name})
+        self.window.wait("the speaker", lambda: self.window.state.get("project") and self.window.state.get("busy") is False, 3, may_fail=True)
+        shown = self.window.state["project"]
+        self.line(f"built and open with horn, box and the {got['setting']} crossover, seconds", round(time.time() - began, 1), 60.0)
+        self.line("both parts are tabs, each driver has its own channel", f"{shown['tabs']} {shown['channels']}", ok=len(shown["tabs"]) == 2 and {"horn", "woofer"} <= set(shown["channels"]))
+        time.sleep(2)
+        self.window.do("solve")
+        row = self.window.wait("the speaker's score", lambda: next(iter(log()[had:]), None))
+        self.window.wait("the panel to show it", lambda: "whole speaker" in str(self.window.state.get("judged")), 1)
+        time.sleep(1)
+        self.window.do("picture", to=str(self.folder / "speaker.png"))
+        case = ROOT / "system_runs" / "boundary_lab" / "cases" / row["filed"] / "case"
+        again = link_speaker._score(case, data._resolve_run(self.runs, link_speaker.find(ROOT, name).horn_run) / "designs" / link_speaker.find(ROOT, name).case["design_hash"])
+        self.line(f"speaker score {row['score']:.3f} is what HornFab's own scorer gives the filed speaker", abs(row["score"] - again["score"]), SCORE)
+        self.line("nothing was changed on the way", json.loads((case / "case.json").read_text(encoding="utf-8"))["boundary_lab"]["as_sent"],
+                  ok=json.loads((case / "case.json").read_text(encoding="utf-8"))["boundary_lab"]["as_sent"] is True)
+        print(f"        HornFab's own solve, without the box air, scores {row['own_score']:.3f}. {round(time.time() - began)} s in all")
 
     def load(self, tab, text, design):
         self.window.state.pop("status", None)
@@ -420,28 +459,30 @@ class Gate:
         while (left := left_behind(self.installed["cwd"])) and time.time() < end:
             time.sleep(1)
         self.line("nothing of Boundary Lab is left running", ", ".join(left) or "nothing", ok=not left)
-        after = card_mb()
+        after = card_mb(self.installed["cwd"])
         while before is not None and after - before > CARD_MB and time.time() < end:
             time.sleep(1)
-            after = card_mb()
+            after = card_mb(self.installed["cwd"])
         if before is not None:
-            self.line("graphics card memory still in use, in MB more than before", after - before, CARD_MB)
+            self.line("graphics card memory left behind, in MB", after - before, CARD_MB)
 
     def run(self, horns, only=None):
         self.folder.mkdir(parents=True, exist_ok=True)
-        stopped, before = None, card_mb()
+        stopped, before = None, card_mb(self.installed["cwd"])
         try:
             for run, _design in horns:                     # better now than after the first solve
                 _backend(config_mod.load_config(data._resolve_run(self.runs, run) / "config.yaml"))
             if only == "night":
                 self.night()
+            elif only == "speaker":
+                self.speaker("wrap051")
             elif only == "lists":
                 self.send(*horns[0], link.recipe(data._resolve_run(self.runs, horns[0][0]), *horns[0])["solve"]["distance_m"])
             else:
                 for run, design in horns:
                     rec, _row = self.there_and_back(run, design)
                 self.save_reopen_kill(rec, self.change_it(rec))
-            if only != "night":
+            if only in (None, "lists"):
                 self.lists(horns[0][1])
         except Exception as exc:  # noqa: BLE001 - a crash still closes the window and still leaves a report
             stopped = str(exc) or type(exc).__name__
@@ -464,7 +505,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Test the Boundary Lab link for real.")
     ap.add_argument("--horn", nargs=2, action="append", metavar=("RUN", "DESIGN"), help="use these instead of picking three")
     ap.add_argument("--runs", type=Path, default=ROOT / "runs")
-    ap.add_argument("--only", choices=("lists", "night"), help="only the part that picks a goal and builds five horn types, or last night's files")
+    ap.add_argument("--only", choices=("lists", "night", "speaker"),
+                    help="only the part that picks a goal and builds five horn types, last night's files, or a whole speaker")
     ap.add_argument("--engine", default="auto", help="beat_cuda or beat_cpu; default: what Boundary Lab is set to")
     ap.add_argument("--minutes", type=float, default=30, help="longest wait for one solve (the first one also prepares Julia)")
     a = ap.parse_args()
@@ -476,8 +518,8 @@ def main() -> int:
         return 1
     try:
         with gpu_lock("boundary lab link gate", runs, "refuse"):
-            horns = a.horn or ([] if a.only == "night" else pick(runs, 1 if a.only else 3))
-            if not horns and a.only != "night":
+            horns = a.horn or ([] if a.only in ("night", "speaker") else pick(runs, 1 if a.only else 3))
+            if not horns and a.only not in ("night", "speaker"):
                 print("No stored horn fits. Give some with --horn RUN DESIGN.")
                 return 1
             return gate.run(horns, a.only)

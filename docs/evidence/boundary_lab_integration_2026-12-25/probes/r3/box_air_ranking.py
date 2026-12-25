@@ -39,6 +39,20 @@ np.savez(sys.argv[2], f=out["f"], p=np.array(out["p"])); print("ANSWER " + json.
 """
 
 
+def card_free(limit_mb=900, minutes=60):
+    """A whole speaker needs nearly all of the 8 GB. Wait, without touching it, while another program holds a part of the card."""
+    end, told = time.time() + 60 * minutes, False
+    while time.time() < end:
+        mb = int(subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.split()[0])
+        if mb < limit_mb:
+            return True
+        if not told:
+            print(f"waiting: another program holds {mb} MB of the card", flush=True)
+            told = True
+        time.sleep(5)
+    return False
+
+
 def used():
     return sum(float(p.read_text()) for p in BASE.glob("*/*/seconds.txt"))
 
@@ -63,6 +77,9 @@ def solve(names):
             points = np.vstack([np.c_[np.sin(a), 0 * a, np.cos(a)], np.c_[0 * a, np.sin(a), np.cos(a)], dirs]) * float(sp.case["distance_m"])
             (d / "request.json").write_text(json.dumps({"schema_version": 1, "frequencies_hz": [float(f) for f in sp.freqs], "include_project_observations": False,
                                                         "probes": [{"id": "hornfab", "points_m": points.tolist()}]}), encoding="utf-8")
+            if not card_free():
+                print(name, "not solved: the card stayed busy", flush=True)
+                continue
             t0 = time.time()
             done = subprocess.run([installed["command"][0], "-m", "blab.cli", "project", "solve", about["project"], "--request", str(d / "request.json"), "--backend",
                                    "beat_cuda", "--output", str(d / "run"), "--events", "ndjson"], cwd=installed["cwd"], capture_output=True, text=True, encoding="utf-8", errors="replace")

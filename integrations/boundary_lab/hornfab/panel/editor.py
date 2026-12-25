@@ -173,7 +173,7 @@ class Editor:
         horn, edited = self.source.get("horn") or {}, self.edited()
         if horn:
             score = "" if horn.get("score") is None else f", scored {horn['score']:.2f} in its own run"
-            what = "Starting shape" if not horn.get("run") else horn["type"] if horn["type"] != horn["name"] else "Stored horn"
+            what = f"The horn of speaker {self.source['speaker']['name']}" if self.source.get("speaker") else "Starting shape" if not horn.get("run") else horn["type"] if horn["type"] != horn["name"] else "Stored horn"
             self.name.setText(f"<b>{horn['name']}</b><br>{what}{score}"
                               + ("<br><b>Changed here</b>, not solved yet" if edited and not self._is_shown() else ""))
         self.shape.setVisible(bool(horn))
@@ -415,8 +415,28 @@ class Editor:
         if packed:
             self.status.setText("Scoring in HornFab")
 
+    def _pack_speaker(self, r, source):
+        """A whole speaker: one sound field per driver, and which meshes were solved."""
+        ports = {p.id: p for p in r.compiled_system.excitation_ports}
+        air = next(x for x in r.compiled_system.regions if str(x.kind) == "unbounded_air")
+        d, p = r.domains, lambda name: np.asarray(r.quantities["acoustic:pressure:" + name].values)
+        arrays = {"f": np.asarray(r.frequencies_hz)}
+        for k, name in (("h", "horizontal"), ("v", "vertical")):
+            at = d[f"observation:{name}-polar"].coordinates
+            arrays |= {k: p(f"{name}-polar"), k + "_angles": at["angle_deg"], k + "_points": at["points_m"]}
+        if "acoustic:pressure:sphere" in r.quantities:
+            arrays |= {"sphere": p("sphere"), "sphere_points": d["observation:sphere"].coordinates["points_m"]}
+        joined = [s for e in r.compiled_system.metadata.get("exterior_preparation") or [] for s in e["sources"]]
+        meshes = [{"id": str(s["id"]), "sha256": s["sha256"], "offset_m": [float(x) for x in s["translation_m"]]} for s in joined]
+        return _about(r, self.began) | {"kind": "speaker", "recipe": shared.recipe(source), "meshes": meshes,
+                                       "air": [float(air.density_kg_per_m3), float(air.sound_speed_m_per_s)],
+                                       "ports": [{"id": str(i), "component": str(ports[i].component_id), "kind": str(ports[i].kind)} for i in r.excitation_ids]}, arrays
+
     def _pack(self, r, source):
         me = self.host.document_id + "/"
+        speaker = source.get("speaker")
+        if speaker and any(str(x).startswith(speaker["box"] + "/") for x in r.excitation_ids):
+            return self._pack_speaker(r, source)
         ours = next((i for i, x in enumerate(r.excitation_ids) if str(x).startswith(me)), None)
         if ours is None:                                 # another design was solved without this horn in it
             return None
@@ -435,14 +455,10 @@ class Editor:
         if col is not None and "acoustic:radiation-impedance" in r.quantities:
             arrays |= {"impedance": np.asarray(r.quantities["acoustic:radiation-impedance"].values)[:, col],
                        "throat_area_m2": np.asarray(parts.coordinates["effective_area_m2"])[col]}
-        engine = (r.provenance.engine_runs[0].get("engine") or {}) if r.provenance.engine_runs else {}
-        meta = {"protocol": shared.PROTOCOL, "bl_run": r.run_id, "document": self.host.document_id, "recipe": shared.recipe(source),
-                **mesh, "alone": len(r.excitation_ids) == 1 and not others and len(r.compiled_system.regions) == 1,
+        meta = {**_about(r, self.began), "document": self.host.document_id, "recipe": shared.recipe(source), **mesh, "alone": len(r.excitation_ids) == 1 and not others and len(r.compiled_system.regions) == 1,
                 "air": [float(air.density_kg_per_m3), float(air.sound_speed_m_per_s)],
                 "symmetry": str(r.provenance.solver_options.get("symmetry") or "off"),
-                "distance_m": float(np.linalg.norm(arrays["h_points"][0])), "seconds": round(time.time() - self.began, 1),
-                "engine": {"backend": r.provenance.backend_id, "name": engine.get("name"), "version": engine.get("version")},
-                "app": _boundary_lab(), "solved_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                "distance_m": float(np.linalg.norm(arrays["h_points"][0]))}
         return meta, arrays
 
     def _deliver(self):
@@ -452,9 +468,18 @@ class Editor:
             self.again.setVisible(bool(answer.get("kept")))
             if answer.get("ok"):
                 self.shown = (meta.get("recipe") or {}).get("knobs")
-                self._answer(answer)
+                (self._answer_speaker if answer.get("kind") == "speaker" else self._answer)(answer)
             else:
                 self.status.setText(answer["message"])
+
+    def _answer_speaker(self, a):
+        self.score.setText(f"{a['score']:.2f}")
+        self.judged.setText(f"<b>For the whole speaker</b> {a['speaker']}, 300 Hz to 8 kHz (HornFab's speaker score, not the horn's)")
+        self.against.setText(f"HornFab's own solve of it: {a['own_score']:.2f}")
+        self.detail.setText(f"Best at {a['crossover_hz']:.0f} Hz, {a['slope']}. The plots here use the crossover that was sent, {a['setting']}.")
+        self.notes.setText("<br>".join(a["notes"]))
+        self.status.setText("Saved in HornFab, under Solved speakers")
+        self._refresh()
 
     def _answer(self, a):
         self.score.setText("No score" if a["score"] is None else f"{a['score']:.2f}")
@@ -504,6 +529,14 @@ class Editor:
             (self.folder / "panel.json").unlink(missing_ok=True)      # so the app knows at once that nobody is here
         self.timer.stop()
         self.settle.stop()
+
+
+def _about(r, began):
+    """What every solve says about itself."""
+    engine = (r.provenance.engine_runs[0].get("engine") or {}) if r.provenance.engine_runs else {}
+    return {"protocol": shared.PROTOCOL, "bl_run": r.run_id, "seconds": round(time.time() - began, 1),
+            "engine": {"backend": r.provenance.backend_id, "name": engine.get("name"), "version": engine.get("version")},
+            "app": _boundary_lab(), "solved_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
 def _hz(f):

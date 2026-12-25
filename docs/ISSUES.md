@@ -1,5 +1,9 @@
 # ISSUES
 
+## 2026-12-25 11:14 ET - Boundary Lab local run, stage 4
+
+- OPEN: a speaker score from Boundary Lab includes box air and the real woofer, HornFab's own doesn't. The two are shown side by side and never ranked.
+
 ## 2026-12-25 11:03 ET - Boundary Lab local run, horn types
 
 - OPEN, small: `cone_plughorn_2sh`, `cone_plughorn_7sh` and `throat_adapter` can be loaded with their own goal but not with the 80 x 50, 8 kHz one. The panel says so.
