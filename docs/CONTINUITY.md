@@ -1,11 +1,27 @@
 # CONTINUITY
 
+## 2026-12-24 21:15 ET - Main merged into the GUI branch after the Windows confirmation
+
+- `main` (`9df66a01`) merged into `claude/sweet-franklin-zp7v30`; only this file conflicted and every entry was kept. Main brought no code
+  the branch lacked. The speaker pages (20:35 to 21:00 entries) are the part not on `main` yet, and have not been run on Windows.
+
 ## 2026-12-24 21:00 ET - GUI refresh: second pass through the running app
 
 - Clicked through the Explorer, a run, a speaker and its horn and back, bad links, and 17 other pages at 1440 x 900: no script error, no sideways scroll.
 - **Fixed:** Solved speakers kept no search or order after Back (now in the address); a missing run showed a raw 404 body; a link to an old
   horn index was a dead end on Quick two-way (now offers today's index as a choice, never silently).
 - **Tests:** 1,279 GUI and Explorer tests run on Linux, 0 failed, 23 skipped. Full suite last run on the change before this one. Windows not run.
+
+## 2026-12-24 20:54 ET - Windows confirmation of the seed-shape check fix
+
+- **Windows run confirmed** on `main` after merging `878fb388` (`fix(gui): seed-shape check no longer hangs on Windows`;
+  the 19:30 check-in `0d562d36` stayed committed first; only `CONTINUITY.md` conflicted and both sides were kept, newest first).
+- `tests/test_gui_seed_check_async.py -v`: **5 passed** in 5.35 s, exit 0, none skipped.
+- GUI started from this checkout, opened Typologies: all **62/62** rows finished checking (`seed_check: known`, no
+  "checking" row), and no `seed_check` Python process was left; GUI then closed.
+- GUI/Explorer selection (`tests/test_gui*.py`, `tests/test_explorer*.py`, `tests/system/test_gui*.py`,
+  `-m "not slow and not gpu and not crosscheck and not native" -q`): **1264 passed**, exit 0.
+- No solver, scoring or launch change.
 
 ## 2026-12-24 20:50 ET - GUI refresh 5, second part: horn picker everywhere, speaker pages cleaned up
 
@@ -44,6 +60,26 @@
 - **Tests:** `tests/test_gui_seed_check_async.py` 5 pass on Linux. The manual `install-check.yml` now runs that file on Windows and macOS;
   its Windows result was not in when this was written.
 - No solver, mesher, scoring or launch change.
+
+## 2026-12-24 19:30 ET (Lane A check-in) - still idle; no campaign artifact
+
+- Lane A 0 GPU-h in the 6 h window; GPU free (0 MiB, lock absent), no campaign night; disk
+  63.3 GB. B's `g_k`/`spk12l` artifacts absent for a twelfth cycle; no bound invented; the 24 h
+  section 7.1 test remains unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11;
+  e_v2_compact REFUSED).
+- HF audit (`84651989`) and balloon-cut falsifier (`26435474`) remain the last deliverables; only
+  distance/far-field convergence is left (needs a solve).
+- Next 6 h check-in ~2026-12-25 01:30 ET.
+
+## 2026-12-24 13:30 ET (Lane A check-in) - still idle; no campaign artifact
+
+- Lane A 0 GPU-h in the 6 h window; GPU free (23 MiB, lock absent), no campaign night; disk
+  63.4 GB. B's `g_k`/`spk12l` artifacts absent for an eleventh cycle; no bound invented; the 24 h
+  section 7.1 test remains unmet. No Home segment, A.9 unchanged (g4 STOP delta 0.11;
+  e_v2_compact REFUSED).
+- The HF audit (`84651989`) and balloon-cut falsifier (`26435474`) remain the last deliverables;
+  only distance/far-field convergence is left (needs a solve).
+- Next 6 h check-in ~2026-12-24 19:30 ET.
 
 ## 2026-12-24 12:50 ET - A picked horn now lands where the solved speaker stands
 

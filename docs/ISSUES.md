@@ -2,7 +2,7 @@
 
 ## 2026-12-24 20:20 ET - Child processes that watch stdin on Windows
 
-- FIXED IN CODE, Windows run pending: the GUI seed-shape check hung on Windows (`gui/seed_check.py`, introduced by `313cbec7`). See CONTINUITY.
+- CONFIRMED ON WINDOWS (2026-12-24 20:54 ET): the GUI seed-shape check hung on Windows (`gui/seed_check.py`, introduced by `313cbec7`); fixed in `878fb388` and verified on `main` - `tests/test_gui_seed_check_async.py` 5 passed, Typologies 62/62 rows known with no `seed_check` process left, GUI/Explorer suite 1264 passed. See CONTINUITY.
 - OPEN (lead, not reproduced): `gui/field_worker.py` also waits in a read on stdin. It starts the read after its server is up, so start-up is
   unaffected, but a later first-time import inside a request could hang the same way. Check on Windows before changing it.
 - OPEN: a solve without its own mesh on this computer cannot be placed by spacing; 12,514 of 61,551 solves in the published data carry no mesh record. The refusal now says so and offers the
@@ -10,6 +10,7 @@
 - OPEN: New system and New combination cannot open a horn whose run sits inside another folder (3,562 of 73,878 in the published data). The
   picker says so; the exact-asset and installed-plan readers accept only top-level runs.
 - OPEN, cosmetic: Explorer cards ask for a 3D shape even when none is stored, so the browser log shows 404s; the card says "no picture".
+- OPEN: the speaker pages of 2026-12-24 20:35 to 21:00 ET (horn picker, Quick two-way, Systems) have not been run on Windows.
 - OPEN: the "How sure?" scale is missing on Systems, New system, Screens and Cases; Cases and Screens still show disk paths as subtitles.
 - OPEN: rebuilding the design-history index over the current archive (about 55,800 designs) is estimated at 15 to 17 hours, and a stopped
   build loses everything because the cache is saved only at the end.
