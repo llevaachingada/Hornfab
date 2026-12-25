@@ -3,7 +3,8 @@
 For orchestrator agents. Written 2026-12-25, reordered the same day around one path: **Boundary Lab is the main window, HornFab is its extension**
 ([01_THE_PATH.md](01_THE_PATH.md)). Package numbers changed with it.
 
-**WP1 was authorised and built on 2026-12-25.** Nothing else is authorised to start. Background:
+**WP1 was authorised and built on 2026-12-25.** WP1's Windows gate, WP5, and WP2 to WP4 as cut down in **[05 The local run](05_LOCAL_RUN.md)**, are authorised for
+the session the owner starts with that file's message. Nothing else is. Background:
 [architecture and contracts](03_ARCHITECTURE_AND_CONTRACTS.md). `E` numbers are tests in the
 [evidence folder](../../evidence/boundary_lab_integration_2026-12-25/README.md).
 
@@ -37,7 +38,7 @@ The top row is the path. The dotted row is engine work the owner never sees. It 
 | WP | What the owner gets | Size | GPU | Needs |
 |---|---|---|---|---|
 | **1 The link** | One horn goes over, gets solved there, comes back scored and filed | **Built** | No | Windows gate |
-| **2 The panel** | Library, goals, every horn type and short searches inside their window | M | Interactive | WP1, and JW Sound's answer |
+| **2 The panel** | Library, goals and every horn type inside their window. Short searches later | M | Interactive | WP1. The search part: JW Sound's answer |
 | **3 Whole speakers** | Horn, box, woofer and crossover in one file | M | Yes | WP2 |
 | **4 Nights feed it** | The best horns of a night waiting in the panel, plots already drawn | S to M | No extra | WP1. Better after WP3 |
 | 5 GPU test | Nothing on screen | S to run | **Yes** | Owner decision 3 |
@@ -210,7 +211,8 @@ Once a month: fetch Boundary Lab, run the E1, E7 and E11 to E16 checks on the ne
 ## First hour for the next orchestrator
 
 - [ ] Read this packet's [README](README.md) and sections 1 to 6 of the [contracts](03_ARCHITECTURE_AND_CONTRACTS.md)
-- [ ] WP1 is built. Check that its Windows gate has passed, and that the owner gave a go-ahead for the next package. Not given: stop and ask
+- [ ] On the owner's PC: follow [05 The local run](05_LOCAL_RUN.md) and nothing else on this list. Its Progress table says where things stand
+- [ ] For WP6 and later: check that the owner gave a go-ahead for that package. Not given: stop and ask
 - [ ] Fetch Boundary Lab and note how far `main` has moved past `5033c9d`
 - [ ] Check open pull requests [#90](https://github.com/JWSound/boundary-lab/pull/90), [#95](https://github.com/JWSound/boundary-lab/pull/95) and
       [#96](https://github.com/JWSound/boundary-lab/pull/96)

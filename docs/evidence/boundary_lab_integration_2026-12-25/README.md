@@ -451,6 +451,19 @@ converts. And their box needs symmetry Off, so the panel got a **Whole horn** ti
 from this change: the new page script broke the tests that load `app.js`. After the fix every failing file ran again next to an untouched copy of the branch, and both fail on
 the same tests. What is left belongs to this container, for example `4.675518308979258 == 4.6755183089792665`.
 
+## E25. The gate as one command
+
+`integrations/boundary_lab/gate.py` drives the real window through a robot, `robot.py`, and checks every number on HornFab's own engine. Same Linux container, CPU, Boundary Lab `5033c9d`.
+
+[measured] First full run: **31 of 33 lines passed** ([log](logs/32_gate_first_run.log)). Beams within 0.0022 dB on all four horns, scores within 0.0004. The two failed lines were real finds:
+
+| Failed line | Cause | Now |
+|---|---|---|
+| The changed V11 horn was not compared with its stored horn | It went to a window still set to 2 m by the horn before it. Its run measured at 10 m | The gate opens a fresh window when the distance differs. The panel's message now says where to set it |
+| The reopened project did not hold the changed horn | The robot, not the panel: it compared a list with itself while the panel changed it. The horn was filed as the right one afterwards | Fixed in `robot.py` |
+
+It also showed a score of `700.00` for a solve of 4 frequencies. That number is HornFab's placeholder for "not measured" (`UNMEASURED_FITNESS`). The panel now says **No score** and which range to solve.
+
 **Still not shown by any of this:** Windows, a GPU, a packaged Boundary Lab, a microphone.
 
 ## Run it again (reconstructed command lines)

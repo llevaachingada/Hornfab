@@ -6,7 +6,8 @@
 `system/boundarylab/dialect.py` (every unit and sign conversion, `sphere_fit`), `gui/boundary_lab.py` (`POST /api/boundary-lab/send`, `GET /api/boundary-lab`),
 `gui/static/boundary_lab.js` (button and result line, run and horn page), `integrations/boundary_lab/install.py` (puts the panel into Boundary Lab),
 `integrations/boundary_lab/hornfab/panel/` (`editor.py` the panel, `backend.py` the horn builder, `courier.py` carries solves, `shared.py`; runs in Boundary Lab's Python, never
-imports HornFab). Tests: `tests/system/test_boundarylab_link.py`, `tests/boundary_lab.mjs`.
+imports HornFab), `integrations/boundary_lab/gate.py` (the whole link tested in the real window, one command) with `robot.py` (presses Boundary Lab's buttons).
+Tests: `tests/system/test_boundarylab_link.py`, `tests/boundary_lab.mjs`.
 Plan and evidence: [architecture](handoffs/boundary_lab_integration_2026-12-25/03_ARCHITECTURE_AND_CONTRACTS.md), [test rigs, not product code](evidence/boundary_lab_integration_2026-12-25/probes).
 
 ## QD GUI integration handoff packet (2026-12-22; docs only, no code change)

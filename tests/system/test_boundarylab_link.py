@@ -258,12 +258,48 @@ def test_a_score_that_needs_the_throat_load_says_so_instead_of_showing_a_penalty
     assert out["score"] is None and "needs the throat load" in out["refused"] and out["width_deg"][0] > 0 and not out["fair"]
 
 
+def test_the_placeholder_for_not_measured_is_never_shown_as_a_score(stored, monkeypatch):
+    """Newer runs answer 700 when the solve doesn't reach the goal's whole band. That is not a score."""
+    runs, run, h = stored
+    real = ev_mod.evaluate
+
+    def too_narrow(*a, **k):
+        ev = real(*a, **k)
+        return dataclasses.replace(ev, objective=700.0, terms={**ev.terms, "fit_raw": 700.0, "fit_reason": "h: stored grid does not bracket"})
+
+    p = _deliver(runs, link.recipe(runs / run, run, h), freqs=np.geomspace(700, 1500, 4))
+    monkeypatch.setattr(ev_mod, "evaluate", too_narrow)
+    out = link.file_solve(runs, p)
+    assert out["score"] is None and not out["fair"] and "doesn't cover this goal. Solve 6 from 600 to 3000 Hz" in out["refused"]
+
+
 def test_other_frequencies_are_never_called_the_same_test(stored):
     runs, run, h = stored
     out = link.file_solve(runs, _deliver(runs, link.recipe(runs / run, run, h), freqs=np.geomspace(700, 2800, 7)))
     assert not out["fair"] and "not the same test" in " ".join(out["notes"])
     with pytest.raises(link.LinkRefusal, match="inside this horn's range"):
         link.file_solve(runs, _deliver(runs, link.recipe(runs / run, run, h), "high", freqs=[4000, 5000, 6000]))
+
+
+def test_a_stored_mesh_that_can_no_longer_be_made_is_scored_but_never_called_the_same_test(stored):
+    """The run is from an older mesher: its archived mesh isn't the one this HornFab draws, which is the one that was solved."""
+    runs, run, h = stored
+    old = runs / run / "designs" / h / "mesh.msh"
+    old.write_bytes(old.read_bytes().replace(b"SD1G0", b"SD1G9"))
+    out = link.file_solve(runs, _deliver(runs, link.recipe(runs / run, run, h)))
+    assert not out["fair"] and out["score"] is not None and "older HornFab" in out["notes"][0]
+
+
+@pytest.mark.parametrize("setting, says", [({"source_motion": "axial"}, "stiff piston"), ({"near_correction": True}, "close-surface"),
+                                           ({"source_profile_alpha": 0.3}, "louder in the middle")])
+def test_a_horn_solved_with_settings_boundary_lab_would_leave_out_is_refused_by_name(stored, setting, says):
+    runs, run, h = stored
+    path = runs / run / "config.yaml"
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    raw["solve"].update(setting, backend="beat_cpu")
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    with pytest.raises(link.LinkRefusal, match=says):
+        link.recipe(runs / run, run, h)
 
 
 def test_with_other_frequencies_a_change_is_compared_with_the_stored_horn_solved_the_same_way(stored):
@@ -335,6 +371,24 @@ def test_the_plugin_never_imports_hornfab_and_agrees_on_the_version():
     assert not any(re.search(r"^\s*(import|from)\s+hornlab", t, re.M) for t in text.values())
     assert f"PROTOCOL = {link.PROTOCOL}\n" in text["shared.py"]
     assert f'MODULE = "{link.__name__}"' in text["shared.py"] and f'"{link.FOLDER}"' in text["shared.py"]
+
+
+def test_a_file_held_by_another_program_for_a_moment_is_waited_for(tmp_path, monkeypatch):
+    """Windows refuses to replace a file someone is reading. The panel must not lose a solve over that."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("panel_shared", PLUGIN / "panel" / "shared.py")
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    real, tries = shared.os.replace, []
+
+    def held_twice(a, b):
+        tries.append(a)
+        if len(tries) < 3:
+            raise PermissionError("in use")
+        return real(a, b)
+    monkeypatch.setattr(shared.os, "replace", held_twice)
+    shared.write(tmp_path / "x.json", {"a": 1})
+    assert json.loads((tmp_path / "x.json").read_text()) == {"a": 1} and len(tries) == 3
 
 
 def test_the_installer_adds_one_folder_and_will_not_replace_a_strangers(tmp_path):

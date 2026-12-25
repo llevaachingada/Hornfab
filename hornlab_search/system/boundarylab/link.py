@@ -37,6 +37,7 @@ from ...mesh.build import MeshConsistencyError, build_mesh
 from ...objective.scalar import PENALTY_FAILED
 from ...search import evaluate as ev_mod
 from ...search import rundir
+from ...search.home_fitness import UNMEASURED_FITNESS
 from ...search.links import apply_links
 from ...solve.base import arc_angles_deg, balloon_dirs_from_angles, balloon_grid_shape, spl_from_pressure
 from ...solve.cache import load_response
@@ -110,6 +111,17 @@ def _load_cfg(text: str):
         return config_mod.load_config(p)
 
 
+def _same_physics(cfg) -> None:
+    """Refuse, by name, the solver settings Boundary Lab would silently leave out: it would be another horn's sound."""
+    s = cfg.solve
+    odd = [name for name, on in (("a throat that moves as a stiff piston", s.source_motion != "normal"),
+                                 ("a throat that is louder in the middle", bool(s.source_profile_alpha)),
+                                 ("the close-surface correction", bool(s.near_correction))) if on]
+    if odd:
+        raise LinkRefusal(f"This horn's run was solved with {' and '.join(odd)}. The link can't pass that to Boundary Lab yet, "
+                          "and without it the two solves would not be the same test.")
+
+
 def horn_of(recipe: dict):
     """(design, config, space) for a recipe, built the way a search builds it: sliders, links, then the throat rule."""
     if recipe.get("protocol") != PROTOCOL:
@@ -118,6 +130,7 @@ def horn_of(recipe: dict):
     if not recipe.get("family"):
         raise LinkRefusal("No horn yet. Press Open in Boundary Lab on a horn in the HornFab app.")
     cfg = _load_cfg(recipe["config"])
+    _same_physics(cfg)
     space = DesignSpace.from_config(cfg)
     knobs, params = recipe.get("knobs") or {}, recipe["params"]
     if cfg.generator and recipe.get("sliders"):
@@ -167,6 +180,7 @@ def recipe(run_dir: Path, run_id: str, design_hash: str) -> dict:
     if ev_mod.meh_block_of(cfg) is not None or ev_mod.band_split_of(cfg) is not None:
         raise LinkRefusal("This horn is fed by several drivers or solved on several meshes. The link handles one driver "
                           "and one mesh for now.")
+    _same_physics(cfg)
     row = min((r for r in _rows(run_dir) if r.get("design_hash") == design_hash and r.get("ok")),
               key=lambda r: r["objective"], default={})
     family, params = stored["family"], stored["params"]
@@ -454,7 +468,8 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
     if any(abs(float(x)) > 1e-6 for x in meta.get("offset_m") or [0]):
         notes.append("The horn was moved off centre in Boundary Lab, so the angles are measured from another point.")
     if abs(float(meta["distance_m"]) - float(cfg.solve.distance_m)) > 1e-6:
-        notes.append(f"Measured at {meta['distance_m']:g} m, the run used {cfg.solve.distance_m:g} m.")
+        notes.append(f"Measured at {meta['distance_m']:g} m, the run used {cfg.solve.distance_m:g} m. "
+                     "Set the observation distance to that in Boundary Lab, under Edit, Preferences.")
     if resp.z_throat is None:
         notes.append("Boundary Lab gives no throat load for this kind of solve, so any part of the score that reads it is missing.")
     if str(getattr(cfg.search, "fitness", "") or "") == "speaker_v1":
@@ -491,7 +506,9 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
     rundir.write_json_atomic(run_dir / "designs" / ev.design_hash / "boundary_lab.json",
                              {k: meta.get(k) for k in meta if k != "recipe"} | {"sphere_error": sphere_error})
     best = min((r for r in _rows(run_dir) if r.get("ok")), key=lambda r: r["objective"], default=None)
-    scored = not ev.error and float((ev.terms or {}).get("penalty") or 0.0) < PENALTY_FAILED
+    terms = ev.terms or {}
+    unread = bool(terms.get("fit_reason")) and float(terms.get("fit_raw") or 0.0) >= UNMEASURED_FITNESS    # 700 stands for "not measured"
+    scored = not ev.error and not unread and float(terms.get("penalty") or 0.0) < PENALTY_FAILED
     if scored and best and best["n"] == n:
         rundir.write_best(run_dir, ev, "screen", n)
     rundir.update_run_json(run_dir, status="finished", finished_utc=rundir.utc_now(),
@@ -499,13 +516,17 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
 
     parent = {"run": horn["run"], "design": horn["design"], "score": horn.get("score"), "same_points": None}
     if fair and parent_dir.is_dir():
-        parent["same_points"] = _parent_score(parent_dir, horn["design"], [float(x) for x in resp.freqs_hz])
+        try:
+            parent["same_points"] = _parent_score(parent_dir, horn["design"], [float(x) for x in resp.freqs_hz])
+        except LinkRefusal:                                # its stored mesh came from an older mesher and can't be made again
+            other_points, fair = "The stored horn was solved on a mesh from an older HornFab, so the scores are close but not the same test.", False
+            notes.insert(0, other_points)
         if parent["same_points"] is not None and parent["score"] is not None and (idx < 0).any() \
                 and abs(parent["same_points"] - parent["score"]) > SCORE_TOL:
             fair = False
             notes.append(f"On the same points the stored horn scores {parent['same_points']:.2f}. Compare with that number.")
     if other_points and clean and scored:
-        # The run's own points can't be had, but two solves made here with the same settings are the same test.
+        # The stored solve can't be matched exactly, but two solves made here with the same settings are the same test.
         if design.hash() == horn["design"]:
             notes[0] += " Changes you solve here from now on are compared with this solve."
         else:
@@ -523,9 +544,13 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
     if ev.error:
         out["refused"] = "No score. " + str(ev.error).strip().splitlines()[0].split(": ", 1)[-1][:300]
     elif not scored:
-        out["refused"] = "No score. " + (
-            "This run's score needs the throat load, and Boundary Lab doesn't give it when a box is solved with the horn."
-            if resp.z_throat is None else "HornFab could not judge this horn from this solve.")
+        why, s = "HornFab could not judge this horn from this solve.", rec["solve"]
+        if resp.z_throat is None:
+            why = "This run's score needs the throat load, and Boundary Lab doesn't give it when a box is solved with the horn."
+        elif unread and not same_points:
+            why = (f"The solve, {len(resp.freqs_hz)} frequencies from {resp.freqs_hz[0]:.0f} to {resp.freqs_hz[-1]:.0f} Hz, doesn't cover this goal. "
+                   f"Solve {s['count']} from {s['min_hz']:g} to {s['max_hz']:g} Hz.")
+        out["refused"] = "No score. " + why
         notes[:] = [x for x in notes if x is not other_points and not x.startswith("Boundary Lab gives no throat load")]
     if not ev.error:
         m, f = ev.metrics, np.asarray(resp.freqs_hz, float)

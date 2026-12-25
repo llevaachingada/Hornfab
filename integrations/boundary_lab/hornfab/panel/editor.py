@@ -282,11 +282,12 @@ class Editor:
         self.last_run = r.run_id
         try:
             packed = self._pack(r, source)
+            if packed:
+                courier.pack(self.folder, *packed)
         except Exception as exc:  # noqa: BLE001 - the solve stays in Boundary Lab; say what stopped it going further
             self.status.setText(f"This solve could not be sent to HornFab: {exc}")
             return
         if packed:
-            courier.pack(self.folder, *packed)
             self.status.setText("Scoring in HornFab")
 
     def _pack(self, r, source):

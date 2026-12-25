@@ -1,5 +1,17 @@
 # CONTINUITY
 
+## 2026-12-25 02:00 ET - Boundary Lab: a local run that can finish on its own
+
+- Owner asked for the next step and a handoff that runs without stopping, on their own PC and with computer use. **New: [05 The local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md)**:
+  seven stages with commands, pass lines, what to do when one is stuck, and a Progress table any session can pick up from. It covers WP1's Windows gate, WP5 (GPU test), and
+  WP2 to WP4 without the search in the panel, which waits for JW Sound's answer.
+- **New: `integrations/boundary_lab/gate.py` and `robot.py`**, WP1's gate as one command. It drives the real Boundary Lab window: horns over and back, a changed horn, save and reopen,
+  scoring killed half way, and HornFab's own engine as the check. [E25](evidence/boundary_lab_integration_2026-12-25/README.md): first full run on Linux, CPU, 31 of 33 lines. Both misses are explained and fixed, second run in progress.
+- Link fixes found while preparing it: a horn whose run used a stiff-piston throat, a weighted throat or the close-surface correction is now refused by name (Boundary Lab would have left it out
+  silently); a stored horn whose mesh an older mesher made is scored and labelled "not the same test" instead of refused; a file Windows holds for a moment is waited for; the 700 that means "not measured" is shown as No score, with the range to solve.
+- No scoring, solver, dataset or launch change. **Still not tested: Windows, any GPU, a microphone.**
+- Parent integrator: the cloud session until the local one starts, then the local one.
+
 ## 2026-12-25 01:32 ET - Boundary Lab link built (WP1), Windows test next
 
 - Owner gave the go-ahead ("Continue until implemented"). **New:** an **Open in Boundary Lab** button on the run and horn pages, a HornFab panel inside

@@ -1,10 +1,11 @@
 # ACTIVE_STATE — current pointer
 
-## 2026-12-25 01:32 ET - Boundary Lab link built, waiting for its Windows test
+## 2026-12-25 02:00 ET - Boundary Lab: next is one local session that finishes steps 1 to 4
 
 - **Owner direction, 2026-12-25:** Boundary Lab is the base software and main window. HornFab extends it. The browser app may stay.
 - WP1, the link, is built and ran end to end on Linux without a GPU. [Install, use, contract](guides/BOUNDARY_LAB_LINK.md).
-- **Next:** the owner's Windows gate in [the work packages](handoffs/boundary_lab_integration_2026-12-25/04_WORK_PACKAGES.md). WP2 (the bigger panel) needs a new go-ahead.
+- **Next:** [05 The local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md), on the owner's PC. Its Progress table is the current state. The owner starts it by pasting its
+  message, and that is the go-ahead for its stages. **From then on that session is the parent integrator** and the cloud session stops pushing.
 
 ## 2026-12-24 06:45 ET - GUI refresh in progress
 

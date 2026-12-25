@@ -5,6 +5,7 @@ Standard library only. This plugin never imports HornFab; it runs HornFab's own 
 import json
 import os
 import subprocess
+import time
 import uuid
 from pathlib import Path
 
@@ -40,13 +41,23 @@ def read(path, default=None):
         return default
 
 
+def replace(tmp, path):
+    """``os.replace`` that waits its turn: on Windows a virus scanner or a reader can hold either file for a moment."""
+    for _ in range(40):
+        try:
+            return os.replace(tmp, path)
+        except PermissionError:
+            time.sleep(0.05)
+    return os.replace(tmp, path)
+
+
 def write(path, obj):
     """Write beside, then rename: a reader never sees half a file."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.{uuid.uuid4().hex[:8]}")
     tmp.write_text(json.dumps(obj), encoding="utf-8")
-    os.replace(tmp, path)
+    replace(tmp, path)
     return path
 
 

@@ -3,7 +3,6 @@
 A solve is first written to the shared folder, then HornFab is asked to score and file it. If that is interrupted by
 anything, a crash, a closed window, a full disk, the files stay and go again when the panel next opens.
 """
-import os
 from pathlib import Path
 
 import numpy as np
@@ -20,7 +19,7 @@ def pack(folder, meta, arrays):
     tmp = box / f".{meta['bl_run']}.tmp"
     with open(tmp, "wb") as f:
         np.savez(f, **arrays)
-    os.replace(tmp, box / f"{meta['bl_run']}.npz")
+    shared.replace(tmp, box / f"{meta['bl_run']}.npz")
     return shared.write(box / f"{meta['bl_run']}.json", meta)
 
 
@@ -63,5 +62,5 @@ def step(folder):
         away.mkdir(exist_ok=True)
         for end in (".json", ".npz", ".log"):
             if solve.with_suffix(end).exists():
-                os.replace(solve.with_suffix(end), away / (solve.stem + end))
+                shared.replace(solve.with_suffix(end), away / (solve.stem + end))
     return meta, answer

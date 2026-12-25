@@ -1,6 +1,7 @@
 # HornFab and Boundary Lab: review and plan (2026-12-25)
 
-**Status: STEP 1, THE LINK, IS BUILT (2026-12-25). Waiting for its test on the owner's Windows PC.** Steps 2 to 4 are not started.
+**Status: STEP 1, THE LINK, IS BUILT (2026-12-25).** Next: one local session on the owner's PC tests it there and builds steps 2 to 4. It follows
+**[05 The local run](05_LOCAL_RUN.md)**, whose Progress table is the current state.
 [How to install and use it](../../guides/BOUNDARY_LAB_LINK.md).
 
 **Owner direction, 2026-12-25:** Boundary Lab is the base software and the main window. HornFab extends it. The browser app may stay.
@@ -29,8 +30,8 @@ On a small Linux machine without a GPU, 2026-12-25 (UTC). Details and logs: [evi
 | # | Decision | Recommended | Needed |
 |---|---|---|---|
 | 1 | Go ahead and build the link (WP1) | **Answered: yes, and built** | Done |
-| 2 | Send the message to JW Sound (questions in 01, draft on your private page) | Yes | Before WP2 |
-| 3 | One GPU test of their engine on the 4060, capped at one hour, when no night is running. If it passes, our engine copy is frozen, not deleted | Yes | Any time |
+| 2 | Send the message to JW Sound (questions in 01, draft on your private page) | Yes | Before a search goes into the panel |
+| 3 | One GPU test of their engine on the 4060, capped at one hour, when no night is running. If it passes, our engine copy is frozen, not deleted | Yes | **Given by starting the local run** |
 | 4 | The thin plugin may be GPL-3.0-or-later | Yes | Before it is shared |
 
 ## Files
@@ -41,8 +42,9 @@ On a small Linux machine without a GPU, 2026-12-25 (UTC). Details and logs: [evi
 | [02_WHAT_EACH_TOOL_HAS.md](02_WHAT_EACH_TOOL_HAS.md) | Both | What we lack, what we add, what is built twice, every Boundary Lab function |
 | [03_ARCHITECTURE_AND_CONTRACTS.md](03_ARCHITECTURE_AND_CONTRACTS.md) | Agents | Process layout, doors, the link, unit conversions, identity, where each module goes, traps |
 | [04_WORK_PACKAGES.md](04_WORK_PACKAGES.md) | Agents | Ordered packages with gates and stop rules, research questions, first hour |
+| **[05_LOCAL_RUN.md](05_LOCAL_RUN.md)** | The local session | Stages, commands, pass lines, what never to do, progress |
 
 ## For the next orchestrator
 
-WP1 is built. Next is its Windows gate in [04_WORK_PACKAGES.md](04_WORK_PACKAGES.md), then ask the owner before starting WP2.
-Parent integrator for this packet: the cloud session on branch `claude/happy-mccarthy-hhbfgp`. For the work itself: the session the owner starts.
+Follow [05_LOCAL_RUN.md](05_LOCAL_RUN.md). Parent integrator: the local session the owner starts with it, from that moment on. Until then the cloud session on branch
+`claude/happy-mccarthy-hhbfgp`, which stops pushing once the local one has started.

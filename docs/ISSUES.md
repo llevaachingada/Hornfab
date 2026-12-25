@@ -1,5 +1,12 @@
 # ISSUES
 
+## 2026-12-25 02:00 ET - Boundary Lab local run
+
+- OPEN, OWNER: start [the local run](handoffs/boundary_lab_integration_2026-12-25/05_LOCAL_RUN.md). It replaces "run WP1's gate" below, and starting it answers the GPU test decision. Not blocking: the message to
+  JW Sound (before a search goes into the panel), GPL-3.0-or-later for the plugin (before it is shared), merging the pull request.
+- OPEN: the link refuses horns solved with `source_motion: axial`, `source_profile_alpha` or `near_correction`. Boundary Lab has its own stiff-piston drive (`rigid_translation`), so the first could be added later.
+- OPEN: both copies of Boundary Lab on one PC share one settings store, so a preference changed in one changes the other.
+
 ## 2026-12-25 01:32 ET - Boundary Lab link built: what is left
 
 - OPEN, OWNER: run WP1's gate on the Windows PC. [Steps](guides/BOUNDARY_LAB_LINK.md). Also open, not blocking: message to JW Sound (before WP2), one GPU test on the 4060,

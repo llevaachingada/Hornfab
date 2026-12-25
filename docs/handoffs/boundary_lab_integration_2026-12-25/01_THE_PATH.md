@@ -151,7 +151,7 @@ Not legal advice. Read from the licence files on 2026-12-25 **[verified]**; the 
 
 | # | Decision | My pick | When |
 |---|---|---|---|
-| **1** | **Go ahead and build step 1, the link** | Yes | **Now. This is the only one holding things up** |
-| 2 | Send the message to JW Sound | Yes | Before step 2, so we don't build a search they are about to release |
-| 3 | One GPU test of their engine on your 4060, one hour at most, no night running. If it passes, new engine work goes to theirs and our copy is frozen, not deleted | Yes | Any time |
+| 1 | Go ahead and build step 1, the link | Yes | **Done, built 2026-12-25** |
+| **2** | **Send the message to JW Sound** | Yes | Before a search goes into the panel, so we don't build one they are about to release. Nothing else waits for it |
+| 3 | One GPU test of their engine on your 4060, one hour at most, no night running. If it passes, new engine work goes to theirs and our copy is frozen, not deleted | Yes | Given by starting the local run |
 | 4 | The thin plugin may be GPL-3.0-or-later, so JW Sound could adopt it. HornFab stays AGPL | Yes | Before it's shared |

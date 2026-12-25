@@ -1,0 +1,125 @@
+"""Presses Boundary Lab's own buttons, so the link can be tested without anyone at the mouse. Started by gate.py.
+
+    <Boundary Lab's python> robot.py <folder> <engine, or auto> <project>
+
+It opens the real Boundary Lab window on <project>. Steps come in as files in <folder>/do, what the HornFab panel says goes out,
+one change per line, to <folder>/robot.ndjson. Boundary Lab's own files are not touched. A question box is answered with Cancel
+and written down. This is a test tool, not part of the plugin: it reaches into Boundary Lab's window, which the plugin never does.
+"""
+import json
+import os
+import sys
+import time
+import traceback
+from pathlib import Path
+
+from PySide6.QtCore import QPoint, Qt, QTimer
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QLabel
+
+import blab.ui.main_window as main_window
+from blab.cli import main
+
+FOLDER, ENGINE, PROJECT = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+SEEN = ("name", "status", "score", "against", "detail", "notes", "range", "gpu")
+began, last, held = time.time(), {}, {}
+
+
+def say(key, value):
+    with open(FOLDER / "robot.ndjson", "a", encoding="utf-8") as f:
+        f.write(json.dumps({"t": round(time.time() - began, 1), "key": key, "value": value}, ensure_ascii=False) + "\n")
+
+
+def panel():
+    w = held["window"]
+    doc = next((d.id for d in w.generator_documents if d.provider_id == "hornfab.link"), None)
+    return w, (w._provider_editors.get(doc) or (None,))[0]
+
+
+def click(widget, at=None):
+    QTest.mouseClick(widget, Qt.LeftButton, Qt.NoModifier, at or widget.rect().center())
+
+
+def act(step, w, ed):
+    op = step["op"]
+    if op == "solve":
+        if not w.solve_button.isEnabled():
+            raise RuntimeError("Boundary Lab's Solve button is greyed out")
+        click(w.solve_button)
+    elif op == "frequencies":
+        w.freq_count_spin.setValue(step["count"])
+        w.frequency_control.set_range(step["min_hz"], step["max_hz"])
+        w._update_project_frequency()
+    elif op == "slide":
+        slider = ed.rows[step["key"]][0]
+        slider.setSliderDown(True)
+        slider.setValue(round(slider.maximum() * step["at"]))
+        slider.setSliderDown(False)
+    elif op == "whole":
+        click(ed.whole, QPoint(8, ed.whole.height() // 2))
+    elif op == "save":
+        say("saved", bool(w.project_workflow._save_project_to_path(Path(step["to"]), True)))
+    elif op == "picture":
+        w.grab().save(step["to"])
+    elif op == "close":
+        type(w).closeEvent = lambda _self, event: event.accept()
+        QTimer.singleShot(0, w.close)
+    else:
+        raise ValueError(f"unknown step {op!r}")
+
+
+def look():
+    box = QApplication.activeModalWidget()
+    if box is not None and box is not held.get("box"):
+        held["box"] = box
+        say("question", [type(box).__name__, box.windowTitle(), *(x.text()[:300] for x in box.findChildren(QLabel) if x.text())])
+        QTimer.singleShot(0, box.reject)
+    w, ed = panel()
+    if ed is None or not hasattr(ed, "against"):
+        return
+    now = {k: getattr(ed, k).text() for k in SEEN} | {"busy": ed.busy, "knobs": ed.source.get("knobs"), "horn": ed.source.get("horn")}
+    for key, value in now.items():
+        if last.get(key) != json.dumps(value):             # as text, because the panel changes its own dictionaries in place
+            last[key] = json.dumps(value)
+            say(key, value)
+    for path in sorted((FOLDER / "do").glob("*.json")):
+        step = json.loads(path.read_text(encoding="utf-8"))
+        path.unlink()
+        say("did", step)
+        act(step, w, ed)
+
+
+def tick():
+    try:
+        look()
+    except Exception:  # noqa: BLE001 - written down, and the window goes on
+        say("robot_error", traceback.format_exc()[-1500:])
+
+
+def with_robot(build):
+    def init(self, *args, **kwargs):
+        build(self, *args, **kwargs)
+        held["window"], held["timer"] = self, QTimer(self)
+        self.resize(1700, 1050)
+        held["timer"].timeout.connect(tick)
+        held["timer"].start(250)
+        say("window", {"pid": os.getpid(), "engine": self.preferences.solve_backend})
+    return init
+
+
+def with_our_settings(load):
+    """HornFab ticked, as in Edit > Generator Plugins, and the engine gate.py asked for. Boundary Lab saves both itself."""
+    def loaded(self):
+        got = load(self)
+        got.enabled_geometry_providers = tuple(sorted({*got.enabled_geometry_providers, "hornfab.link"}))
+        if ENGINE != "auto":
+            got.solve_backend = ENGINE
+        return got
+    return loaded
+
+
+if __name__ == "__main__":
+    (FOLDER / "do").mkdir(parents=True, exist_ok=True)
+    main_window.MainWindow._load_preferences = with_our_settings(main_window.MainWindow._load_preferences)
+    main_window.MainWindow.__init__ = with_robot(main_window.MainWindow.__init__)
+    main(["gui", PROJECT])
