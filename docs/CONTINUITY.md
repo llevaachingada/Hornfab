@@ -1,5 +1,13 @@
 # CONTINUITY
 
+## 2026-12-25 10:42 ET - Boundary Lab local run: panel, whole speakers and night files work in the real window (WIP)
+
+- **December's best speaker (`wrap051`) opens in Boundary Lab with its crossover.** With box air off the summed response is within 0.099 dB of HornFab's. With a bare box's air on, the port's own
+  resonance and the empty box's standing waves (650 to 760 Hz) change the woofer by up to 14 dB. R3 is solving 15 speakers.
+- **Last night's five best horns** open from the panel's list in 1.0 s each with plots drawn, in the same window.
+- Found and fixed: goals that end between two whole hertz (12,699.21 Hz) got no score, which hit all the newest horns.
+- Next: the gate for five horn types, the slider test on a night's file, R3's table. No scoring, solver, dataset or launch change.
+
 ## 2026-12-25 10:29 ET - Boundary Lab local run: stage 2 passed, their engine is good enough for nights
 
 - **BEAT Engine 0.15.0 against our fork on the RTX 4060:** every pass line met. Beams within 0.0017 dB, three scores within 0.000004, same card memory, clean after a killed worker, whole candidates at

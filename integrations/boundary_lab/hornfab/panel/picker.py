@@ -134,6 +134,13 @@ class Picker(QWidget):
                 return self.pick(self.rows.index(i))
 
 
+def _day(iso):
+    """``2026-12-16`` as ``16 December``."""
+    from datetime import date
+    d = date.fromisoformat(iso)
+    return f"{d.day} {d:%B}"
+
+
 def horn_rows(got):
     """HornFab's list of horns as rows, the starred ones first, then by day."""
     def row(h):
@@ -144,10 +151,10 @@ def horn_rows(got):
                 "lines": [beam + (f", {size[0]} × {size[1]} × {size[2]} mm" if size else ""), f"{score} for {h['goal'] or 'its own goal'}, {h['day']}"],
                 "picture": f"{got['pictures']}/{h['design']}.png", "find": f"{h['name']} {h['goal']} {h['design']} {h['day']}".lower()}
     def ready(h):
-        return {"title": h["name"], "open": h["file"], "lines": [f"score {h['score']:.2f} for {h['goal']}", "opens in a new window, plots drawn"],
+        return {"title": h["name"], "open": h["file"], "lines": [f"score {h['score']:.2f} for {h['goal']}", "already solved, opens with its plots drawn"],
                 "picture": f"{got['pictures']}/{h['design']}.png", "find": f"{h['name']} {h['goal']} {h['design']} night {night['night']}".lower()}
     night = got.get("night")
-    last = [{"title": f"From last night ({night['night']}), best first", "head": True}, *map(ready, night["horns"])] if night else []
+    last = [{"title": f"From the night of {_day(night['night'])}, best first", "head": True}, *map(ready, night["horns"])] if night else []
     stars, rest = ([h for h in got["horns"] if bool(h.get("star")) == s] for s in (True, False))
     out = last + [{"title": "Starred", "head": True}, *map(row, stars)] if stars else last
     return [*out, {"title": "Newest first, the best horn of each run", "head": True}, *map(row, rest)]

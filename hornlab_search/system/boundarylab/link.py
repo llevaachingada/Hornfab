@@ -457,6 +457,13 @@ def _parent_score(run_dir: Path, design_hash: str, freqs) -> float | None:
     return None if ev.error else float(ev.objective)
 
 
+def _named(have, want, band_hi: float) -> np.ndarray:
+    """Solved frequencies by the run's own name where they are the same (``FREQ_TOL``). Boundary Lab takes whole hertz only, and a goal
+    that ends at 12699.21 Hz doesn't judge a band that ends at 12699."""
+    near = np.asarray(want, float)[[int(np.argmin(np.abs(np.asarray(want, float) / h - 1.0))) for h in have]]
+    return np.where(np.abs(near / have - 1.0) < FREQ_TOL, near, np.minimum(np.round(have, 2), band_hi))
+
+
 def _held(m, f, target: dict) -> dict:
     """Each plane's angle and how far it wanders (rms), over the range where the goal judges that plane, not where it leaves it free."""
     lo, hi = float(target["band_lo_hz"]), float(target["band_hi_hz"])
@@ -514,7 +521,7 @@ def file_solve(runs: Path, solve_path: Path) -> dict:
         if inside.sum() < 3:
             raise LinkRefusal(f"Only {int(inside.sum())} of the solved frequencies are inside this horn's range, "
                               f"{band_lo:.0f} to {band_hi:.0f} Hz. Set Boundary Lab's range to that and solve again.")
-        resp = _take(resp, np.flatnonzero(inside), np.minimum(np.round(have[inside], 2), band_hi))
+        resp = _take(resp, np.flatnonzero(inside), _named(have[inside], want, band_hi))
         notes.append(f"Solved at {int(inside.sum())} evenly spaced frequencies, " + (f"the run used {len(want)} others, so the "
                      "scores are close but not the same test." if known else f"this goal asks for {len(want)} others."))
     if sphere_error > dialect.SPHERE_TOL:
@@ -661,7 +668,7 @@ def main(argv: list[str] | None = None) -> int:
         what, target.with_name(target.stem + ".answer.json"))
     if what == "night":
         from . import nights
-        got = nights.feed(target)
+        got = nights.feed(target, only=next(iter((sys.argv[1:] if argv is None else argv)[2:]), None))
         print(f"{len(got['horns'])} horns of the night of {got['night']} are ready in Boundary Lab")
         return 0 if got["ok"] else 1
     try:

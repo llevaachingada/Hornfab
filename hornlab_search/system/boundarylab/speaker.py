@@ -125,8 +125,13 @@ def places(case: dict) -> tuple[list[int], list[int]]:
     return [int(x) for x in np.round(box + np.asarray(case["horn_translation_m"], float) * 1000)], [int(x) for x in box]
 
 
-def project(root: Path, runs: Path, name: str, setting: str = "", *, box_air: bool = True, out: Path | None = None, installed: dict | None = None) -> dict:
-    """Write the project. ``{"project": path, "setting": name, "channels": {...}, ...}``."""
+def project(root: Path, runs: Path, name: str, setting: str = "", *, box_air: bool = True, damping: float = 0.0, out: Path | None = None,
+            installed: dict | None = None) -> dict:
+    """Write the project. ``{"project": path, "setting": name, "channels": {...}, ...}``.
+
+    The box is bare inside, as their plugin draws it. ``damping`` is Boundary Lab's bulk loss factor for that air, a stand-in for lining
+    and an assumption, not a measured one: 0.2 leaves its standing waves a Q of about 5.
+    """
     installed = installed or link._read(link.folder(runs) / "install.json")
     if not installed:
         raise link.LinkRefusal("Boundary Lab isn't connected yet. Run the plugin installer first.")
@@ -151,6 +156,7 @@ def project(root: Path, runs: Path, name: str, setting: str = "", *, box_air: bo
                  {"id": HORN, "name": "HornFab horn", "provider_id": link.PROVIDER_ID, "translation_mm": horn_at, "source": rec}],
         "channels": chan, "component_channels": {HORN + "/source": "horn", BOX + "/driver": "woofer"},
         "component_parameters": {BOX + "/driver": motor}, "sources": {HORN + "/source": piston},
+        "region_loss": {BOX + "/interior": {"model": "air", "bulk_loss_factor": float(damping)}} if damping else {},
         "preferences": {"freq_min_hz": int(round(lo)), "freq_max_hz": int(round(hi)), "freq_count": len(sp.freqs), "polar_angle_step_deg": 2.5,
                         "polar_observation_distance_m": float(sp.case["distance_m"]), "normalized_channel_correction": False,
                         "horizontal_normalization_angle": 0.0, "vertical_normalization_angle": 0.0}}
@@ -163,7 +169,7 @@ def project(root: Path, runs: Path, name: str, setting: str = "", *, box_air: bo
     got = json.loads(line[7:]) if line else {"ok": False, "message": (done.stderr or done.stdout).strip()[-400:]}
     if not got["ok"]:
         raise link.LinkRefusal(f"Boundary Lab could not build this speaker: {got['message']}")
-    about = {**got, "speaker": name, "setting": setting, "channels": copy.deepcopy(chan), "woofer": WOOFERS[sp.case["box"]], "box_air": box_air,
+    about = {**got, "speaker": name, "setting": setting, "channels": copy.deepcopy(chan), "woofer": WOOFERS[sp.case["box"]], "box_air": box_air, "damping": damping,
              "horn_mm": horn_at, "box_mm": box_at, "case": str(sp.case_dir)}
     rundir.write_json_atomic(out.with_name(out.name.replace(".blab.json", ".about.json")), about)
     return about

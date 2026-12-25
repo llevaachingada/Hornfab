@@ -4,7 +4,7 @@
 
 It opens the real Boundary Lab window on <project>. Steps come in as files in <folder>/do, what the HornFab panel says goes out,
 one change per line, to <folder>/robot.ndjson. Boundary Lab's own files are not touched. A question box is answered with Cancel
-and written down, except the one about unsaved changes when the robot closes the window: there it presses Discard. This is a test tool, not part of the plugin: it reaches into Boundary Lab's window, which the plugin never does.
+and written down, except the one about unsaved changes when the robot closes the window or opens another file: there it presses Discard. This is a test tool, not part of the plugin: it reaches into Boundary Lab's window, which the plugin never does.
 """
 import json
 import os
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QPoint, Qt, QTimer
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QAbstractButton, QApplication, QLabel
+from PySide6.QtWidgets import QAbstractButton, QApplication, QDockWidget, QLabel
 
 import blab.ui.main_window as main_window
 from blab.cli import main
@@ -64,7 +64,7 @@ def act(step, w, ed):
     elif op == "tab":
         ed.widget.setCurrentIndex(step["at"])
     elif op == "find":                                     # type in the search box, then load the first row, as Enter does
-        page = (ed.horns, ed.types)[step["at"] - 1]
+        page, held["discard"] = (ed.horns, ed.types)[step["at"] - 1], True
         ed.widget.setCurrentIndex(step["at"])
         page.box.setFocus()
         page.box.clear()
@@ -77,7 +77,7 @@ def act(step, w, ed):
         ed.goal.setCurrentIndex(at)
         ed.goal.activated.emit(at)
     elif op == "close":                                    # the real way, so its settings are saved and its engine is stopped
-        held["closing"] = True
+        held["discard"] = True
         QTimer.singleShot(0, w.close)
     else:
         raise ValueError(f"unknown step {op!r}")
@@ -89,8 +89,13 @@ def look():
         held["box"] = box
         say("question", [type(box).__name__, box.windowTitle(), *(x.text()[:300] for x in box.findChildren(QLabel) if x.text())])
         discard = next((b for b in box.findChildren(QAbstractButton) if "discard" in b.text().lower()), None)
-        QTimer.singleShot(0, discard.click if held.get("closing") and discard else box.reject)
+        QTimer.singleShot(0, discard.click if held.get("discard") and discard else box.reject)
     w, ed = panel()
+    drawn = {"solved": w.solve_session.solved_count, "plots": any(a.collections for p in (w.horizontal_plot, w.vertical_plot) for a in p.figure.axes),
+             "run": getattr(w.solve_session.solved_system, "run_id", None)}
+    if last.get("drawn") != drawn:
+        last["drawn"] = drawn
+        say("drawn", drawn)
     if ed is None or not hasattr(ed, "against"):
         return
     now = {k: getattr(ed, k).text() for k in SEEN} | {"busy": ed.busy, "knobs": ed.source.get("knobs"), "horn": ed.source.get("horn"),
@@ -118,6 +123,9 @@ def with_robot(build):
         build(self, *args, **kwargs)
         held["window"], held["timer"] = self, QTimer(self)
         self.resize(1700, 1050)
+        for dock in self.findChildren(QDockWidget):        # the beam maps, whatever the saved layout hides
+            if dock.windowTitle() in ("Horizontal Isobar", "Vertical Isobar"):
+                dock.show()
         held["timer"].timeout.connect(tick)
         held["timer"].start(250)
         say("window", {"pid": os.getpid(), "engine": self.preferences.solve_backend})

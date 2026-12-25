@@ -26,6 +26,7 @@ from ... import config as config_mod
 from ...compare import mshio
 from ...design.space import DesignSpace
 from ...search import rundir
+from ...search.home_fitness import UNMEASURED_FITNESS
 from . import link
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -151,7 +152,7 @@ def horns(runs: Path) -> list[dict]:
         seen.add(h)                                        # the same horn solved again is one line, its newest run's
         held, size = s.get("hold") or {}, s.get("dims") or {}
         out.append({"run": s["id"], "design": h, "name": s.get("name") or h, "goal": str(s.get("brief") or "").replace("_", " "),
-                    "score": s.get("best_j"), "version": s.get("objective_version"), "day": str(s.get("last") or s.get("started") or "")[:10],
+                    "score": s["best_j"] if s.get("best_j") is not None and s["best_j"] < UNMEASURED_FITNESS else None, "version": s.get("objective_version"), "day": str(s.get("last") or s.get("started") or "")[:10],
                     "tries": s.get("n_ok"), "star": h in stars,
                     "held": [round(float(held[k]), 1) for k in ("h_deg", "h_wobble", "v_deg", "v_wobble")] if held.get("h_deg") else None,
                     "size_mm": [round(float(size[k])) for k in ("mouth_w_mm", "mouth_h_mm", "depth_mm")] if size.get("depth_mm") else None})

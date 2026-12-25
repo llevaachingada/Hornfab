@@ -13,7 +13,7 @@ PROTOCOL = 2
 MODULE = "hornlab_search.system.boundarylab.link"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 #: Panel-side notes that are not part of a horn's recipe.
-PANEL_KEYS = ("draw_on_open", "stored_knobs", "own_goal", "whole")
+PANEL_KEYS = ("draw_on_open", "stored_knobs", "own_goal", "whole", "solved")
 #: Designs whose horn needs a second drawing, left by the builder for the panel (see backend.STEP).
 draw_again = set()
 

@@ -1,7 +1,9 @@
 """R3: does the air in the box, the port and the real woofer change which December speaker wins? Report only, no scoring change.
 
-    solve   box_air_ranking.py solve NAME [NAME ...]     Boundary Lab solves each speaker with box air at HornFab's own 28 frequencies and points
-    score   box_air_ranking.py score                     the December scoring code on both sound fields, crossover as solved and solved again
+    solve   box_air_ranking.py solve ARM NAME [NAME ...]  Boundary Lab solves each speaker with box air at HornFab's own 28 frequencies and points
+    score   box_air_ranking.py score ARM                  the December scoring code on both sound fields, crossover as solved and solved again
+
+ARM is ``bare`` (an empty box, as Boundary Lab's plugin draws it) or ``damped`` (its air with a bulk loss factor of 0.2, a stand-in for lining).
 
 Only the two sound fields are swapped, the horn's and the woofer's. Every rule, weight and penalty is wrap_speakers.py's own.
 Needs three hours of card time at most: ``solve`` refuses to start another speaker once the time used passes that.
@@ -18,7 +20,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[5]
 sys.path[:0] = [str(ROOT), str(ROOT / "integrations" / "boundary_lab"), str(ROOT / "docs/evidence/reference_speaker_2026-12-14/scripts")]
 RUNS = ROOT / "runs"
-OUT = RUNS / ".boundary_lab" / "r3"
+BASE = RUNS / ".boundary_lab" / "r3"
+ARMS = {"bare": 0.0, "damped": 0.2}
+ARM = sys.argv[2] if len(sys.argv) > 2 else "bare"
+OUT = BASE / ARM
 CAP_S = 3 * 3600.0
 SPLIT = r"""
 import json, sys
@@ -35,7 +40,7 @@ np.savez(sys.argv[2], f=out["f"], p=np.array(out["p"])); print("ANSWER " + json.
 
 
 def used():
-    return sum(float(p.read_text()) for p in OUT.glob("*/seconds.txt"))
+    return sum(float(p.read_text()) for p in BASE.glob("*/*/seconds.txt"))
 
 
 def solve(names):
@@ -52,7 +57,7 @@ def solve(names):
                 print(name, "already solved")
                 continue
             sp = speaker.find(ROOT, name)
-            about = speaker.project(ROOT, RUNS, name, out=d / "speaker.blab.json", installed=installed)
+            about = speaker.project(ROOT, RUNS, name, damping=ARMS[ARM], out=d / "speaker.blab.json", installed=installed)
             with np.load(sp.case_dir / "fields.npz") as z:
                 a, dirs = np.radians(z["angles_deg"]), z["balloon_dirs"]
             points = np.vstack([np.c_[np.sin(a), 0 * a, np.cos(a)], np.c_[0 * a, np.sin(a), np.cos(a)], dirs]) * float(sp.case["distance_m"])
@@ -124,17 +129,24 @@ def score():
         for case, air in ((evals[n]["case"], "off"), (str(OUT / n / "case"), "on")):
             for again in (False, True):
                 got = SL.total(evals[n], rows[(n, case, again)])
-                line[f"{air}_{'again' if again else 'as_solved'}"] = {k: got[k] for k in ("J", "L833", "L882", "L980")} | {"refused": [r.get("error") or r.get("sym_tol") for r in rows[(n, case, again)]]}
+                raw = {r["fx_target"]: r for r in rows[(n, case, again)] if "error" not in r}
+                # December counts 5 where a rule is broken. The raw loss still tells one speaker from another there.
+                uncapped = sum(w * raw[t]["L_mean"] for w, t in ((.4, 850.), (.4, 900.), (.2, 1000.))) + got["pen"] if len(raw) == 3 else float("nan")
+                line[f"{air}_{'again' if again else 'as_solved'}"] = {k: got[k] for k in ("J", "L833", "L882", "L980")} | {"raw": uncapped, "rows": [
+                    {k: r.get(k) for k in ("fx_target", "fx", "L_mean", "loss_w", "sym_tol", "delay", "gain", "error")} for r in rows[(n, case, again)]]}
         out.append(line)
     (OUT / "scores.json").write_text(json.dumps(out, indent=1, default=float), encoding="utf-8")
-    order = lambda k: {r["name"]: i + 1 for i, r in enumerate(sorted(out, key=lambda r: r[k]["J"]))}  # noqa: E731
+    order = lambda k: {r["name"]: i + 1 for i, r in enumerate(sorted(out, key=lambda r: r[k]["raw"]))}  # noqa: E731
     cols = ("off_as_solved", "off_again", "on_as_solved", "on_again")
     ranks = {k: order(k) for k in cols}
-    print("speaker  stored | " + " | ".join(f"{k:>16s}" for k in cols))
+    from scipy.stats import spearmanr
+    print("December's score, then the same without its cap of 5, then the place by the second\nspeaker  stored | " + " | ".join(f"{k:>17s}" for k in cols))
     for r in sorted(out, key=lambda r: r["stored"]):
-        print(f"{r['name']:8s} {r['stored']:5.2f}  | " + " | ".join(f"{r[k]['J']:9.2f} (#{ranks[k][r['name']]:2d})" for k in cols))
+        print(f"{r['name']:8s} {r['stored']:5.2f}  | " + " | ".join(f"{r[k]['J']:5.2f} {r[k]['raw']:5.2f} (#{ranks[k][r['name']]:2d})" for k in cols))
+    for k in cols[1:]:
+        print(f"order against 'off_as_solved': {k} rank correlation {spearmanr([r['off_as_solved']['raw'] for r in out], [r[k]['raw'] for r in out])[0]:.2f}")
     print(f"card time {used() / 60:.0f} minutes")
 
 
 if __name__ == "__main__":
-    score() if sys.argv[1] == "score" else solve(sys.argv[2:])
+    score() if sys.argv[1] == "score" else solve(sys.argv[3:])

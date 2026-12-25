@@ -45,6 +45,8 @@ CARD_MB = 150
 #: Five types that are built in different ways, all judged by one of the owner's own goals.
 TYPES = ("conical", "osse_baseline", "rosse_baseline", "hl__biradial_es_style_v7", "salmon_elliptical")
 GOAL = "home_two_way_2026-12-08/home_two_way_80x50_xo900_w500_steady.yaml"
+#: Stage 5's line: a solved file from the last night is on screen with its plots within this many seconds.
+OPEN_S = 5.0
 FAILED = ("could not", "stopped", "not the one", "was not drawn", "different version", "refused", "too few", "Only ")
 
 
@@ -354,6 +356,39 @@ class Gate:
             self.against_ours(row)
             self.line("and it is in HornFab's list of runs", row["run"], ok=any(s["id"] == row["run"] for s in data.list_runs(self.runs)))
 
+    def night(self):
+        """Last night's files: each opens with its plots, fast, and still knows its horn."""
+        got = link._read(self.shared / "nights" / "latest.json") or {}
+        if len(got.get("horns") or []) < 5:
+            raise Stop("no files from a night. Run: python -m hornlab_search.system.boundarylab.link night runs")
+        print(f"\nThe night of {got['night']}, opened from the panel's own list", flush=True)
+        state = lambda k, what: (self.window.state.get(k) or {}).get(what)  # noqa: E731
+        first = got["horns"][0]
+        self.reopen(first["file"])                         # a window to start from; the clock runs for the list
+        self.window.wait("the lists", lambda: self.window.state.get("lists"), 2, may_fail=True)
+        self.window.do("tab", at=1)
+        time.sleep(1)
+        self.window.do("picture", to=str(self.folder / "last_night.png"))
+        for i, h in enumerate([*got["horns"][1:], first]):
+            before, began = state("drawn", "run"), time.time()
+            self.window.do("find", at=1, text=f"{h['design']} night")
+            self.window.wait("the plots", lambda: state("drawn", "plots") and state("drawn", "run") != before and state("horn", "design") == h["design"], 1, may_fail=True)  # noqa: B023
+            self.line(f"{h['name']} opened with its plots drawn, seconds", round(time.time() - began, 2), OPEN_S)
+            self.line("and it still knows its horn and run", h["design"], ok=state("horn", "run") == h["run"] and state("drawn", "solved") > 5)
+            time.sleep(1)
+            self.window.do("picture", to=str(self.folder / f"night_{i + 1}.png"))
+        rec = link.recipe(data._resolve_run(self.runs, first["run"]), first["run"], first["design"])
+        self.window.do("frequencies", **{k: rec["solve"][k] for k in ("min_hz", "max_hz", "count")})
+        time.sleep(1.5)
+        row = self.solve()                                 # the horn itself first, then a change is the same test
+        self.line("solved again, it is the same horn from the same run", row["design"], ok=row["design"] == first["design"] and row["parent"]["run"] == first["run"])
+        self.against_ours(row)
+        if rec["sliders"]:
+            row = self.change_it(rec)
+            self.line("the change is compared with the right parent", row["parent"]["design"], ok=row["parent"]["design"] == first["design"] and row["parent"]["run"] == first["run"])
+        else:
+            print("        this night's horns have no free dimensions, so there is no slider to move")
+
     def load(self, tab, text, design):
         self.window.state.pop("status", None)
         self.window.do("find", at=tab, text=text)
@@ -390,19 +425,22 @@ class Gate:
         if before is not None:
             self.line("graphics card memory still in use, in MB more than before", after - before, CARD_MB)
 
-    def run(self, horns, lists_only=False):
+    def run(self, horns, only=None):
         self.folder.mkdir(parents=True, exist_ok=True)
         stopped, before = None, card_mb()
         try:
             for run, _design in horns:                     # better now than after the first solve
                 _backend(config_mod.load_config(data._resolve_run(self.runs, run) / "config.yaml"))
-            if lists_only:
+            if only == "night":
+                self.night()
+            elif only == "lists":
                 self.send(*horns[0], link.recipe(data._resolve_run(self.runs, horns[0][0]), *horns[0])["solve"]["distance_m"])
             else:
                 for run, design in horns:
                     rec, _row = self.there_and_back(run, design)
                 self.save_reopen_kill(rec, self.change_it(rec))
-            self.lists(horns[0][1])
+            if only != "night":
+                self.lists(horns[0][1])
         except Exception as exc:  # noqa: BLE001 - a crash still closes the window and still leaves a report
             stopped = str(exc) or type(exc).__name__
             if not isinstance(exc, Stop):
@@ -424,7 +462,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Test the Boundary Lab link for real.")
     ap.add_argument("--horn", nargs=2, action="append", metavar=("RUN", "DESIGN"), help="use these instead of picking three")
     ap.add_argument("--runs", type=Path, default=ROOT / "runs")
-    ap.add_argument("--lists-only", action="store_true", help="only the part that picks a goal and builds five horn types")
+    ap.add_argument("--only", choices=("lists", "night"), help="only the part that picks a goal and builds five horn types, or last night's files")
     ap.add_argument("--engine", default="auto", help="beat_cuda or beat_cpu; default: what Boundary Lab is set to")
     ap.add_argument("--minutes", type=float, default=30, help="longest wait for one solve (the first one also prepares Julia)")
     a = ap.parse_args()
@@ -436,11 +474,11 @@ def main() -> int:
         return 1
     try:
         with gpu_lock("boundary lab link gate", runs, "refuse"):
-            horns = a.horn or pick(runs)
-            if not horns:
+            horns = a.horn or ([] if a.only == "night" else pick(runs, 1 if a.only else 3))
+            if not horns and a.only != "night":
                 print("No stored horn fits. Give some with --horn RUN DESIGN.")
                 return 1
-            return gate.run(horns, a.lists_only)
+            return gate.run(horns, a.only)
     except GpuBusyError as exc:
         print(exc)
         return 3

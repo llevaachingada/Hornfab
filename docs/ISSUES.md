@@ -1,5 +1,11 @@
 # ISSUES
 
+## 2026-12-25 10:42 ET - Boundary Lab local run, stages 3 to 5 (WIP)
+
+- OPEN: a whole speaker with box air needs about 7.8 of the 8 GB of graphics memory. Close other programs that use the card before pressing Solve.
+- OPEN: the box in Boundary Lab is bare inside. Their plugin has no lining, so its standing waves show at full strength.
+- RESOLVED: horns judged to 12.7 kHz came back without a score, because Boundary Lab takes whole hertz only.
+
 ## 2026-12-25 10:29 ET - Boundary Lab local run, stage 2
 
 - ANSWERED: may nights move to Boundary Lab's engine? Yes by measurement ([E27](evidence/boundary_lab_integration_2026-12-25/README.md)). OPEN, OWNER: whether to do it (WP6). It needs a contract amendment.

@@ -1,9 +1,9 @@
 """The best horns of the last night, waiting in Boundary Lab with their plots drawn. Nothing is solved again.
 
-    python -m hornlab_search.system.boundarylab.link night <runs folder>
+    python -m hornlab_search.system.boundarylab.link night <runs folder> [<date the night began on>]
 
 One command for the end of a night. It writes five files to ``runs/.boundary_lab/nights/<date>/`` and a list the panel reads. Run by hand it
-does the same for the newest night on disk. A night is the stretch from noon to noon on this computer's clock. Its horns are only ranked
+does the same for the newest night on disk, or for the one that is named. A night is the stretch from noon to noon on this computer's clock. Its horns are only ranked
 against each other when goal, score version and search score are the same: the largest such group of the night is used.
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ def night_of(stamp: str) -> str:
     return (when - dt.timedelta(hours=12)).date().isoformat()
 
 
-def pick(runs: Path, best: int = BEST) -> tuple[str, list[dict]]:
+def pick(runs: Path, best: int = BEST, only: str | None = None) -> tuple[str, list[dict]]:
     """(night, its best horns) for the newest finished night with at least ``best`` horns that can be ranked together."""
     from ...gui import data
     nights = defaultdict(lambda: defaultdict(list))
@@ -44,7 +44,7 @@ def pick(runs: Path, best: int = BEST) -> tuple[str, list[dict]]:
         nights[night_of(s.get("last") or s["started"])][same].append(s)
     now = dt.datetime.now().astimezone()
     tonight = (now - dt.timedelta(hours=12)).date().isoformat()
-    for night in sorted(nights, reverse=True):
+    for night in sorted(nights if only is None else {only} & set(nights), reverse=True):
         if any(s.get("active") for group in nights[night].values() for s in group) and night == tonight:
             continue                                       # still running
         for _same, group in sorted(nights[night].items(), key=lambda kv: -sum(s.get("n_ok") or 0 for s in kv[1])):
@@ -84,19 +84,19 @@ def _solve(run_dir: Path, design: str) -> dict:
 
 def tab(rec: dict) -> dict:
     """The one-horn project of a recipe, as runner_tabs.py wants it."""
-    s = rec["solve"]
+    s, h, g = rec["solve"], rec["horn"], rec["goal"]
     return {"id": link.uuid.uuid4().hex[:12], "name": "HornFab horn", "provider_id": link.PROVIDER_ID, "translation_mm": [0, 0, 0],
-            "source": {**rec, "stored_knobs": rec["knobs"], "own_goal": rec["goal"]}}, {
+            "source": {**rec, "stored_knobs": rec["knobs"], "own_goal": g, "solved": {"score": h["score"], "goal": g["name"], "version": g["version"]}}}, {
         "freq_min_hz": s["min_hz"], "freq_max_hz": s["max_hz"], "freq_count": s["count"], "polar_angle_step_deg": s["angle_step_deg"],
         "polar_observation_distance_m": s["distance_m"], "spherical_sampling_enabled": True, "balloon_angle_precision_deg": s["sphere_step_deg"],
         "normalized_channel_correction": False, "horizontal_normalization_angle": 0.0, "vertical_normalization_angle": 0.0}
 
 
-def feed(runs: Path, best: int = BEST) -> dict:
+def feed(runs: Path, best: int = BEST, only: str | None = None) -> dict:
     installed = link._read(link.folder(runs) / "install.json")
     if not installed:
         raise link.LinkRefusal("Boundary Lab isn't connected yet. Run the plugin installer first.")
-    night, rows = pick(Path(runs), best)
+    night, rows = pick(Path(runs), best, only)
     out = link.folder(runs) / "nights" / night
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="hornfab_link_") as tmp:

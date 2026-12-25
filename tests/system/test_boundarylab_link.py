@@ -453,6 +453,12 @@ def test_scores_for_different_goals_are_never_compared(stored):
     assert again["fair"] and again["parent"]["same_points"] is not None
 
 
+def test_whole_hertz_still_reach_the_end_of_a_goals_band():
+    want = [250.0, 1000.0, 12699.21]
+    got = link._named(np.array([250.0, 1234.567, 12699.0]), want, 12699.21)
+    assert got.tolist() == [250.0, 1234.57, 12699.21]
+
+
 def test_an_angle_is_judged_only_where_the_goal_judges_it():
     from types import SimpleNamespace
     f = np.array([800.0, 1000.0, 1600.0, 4000.0, 8000.0])

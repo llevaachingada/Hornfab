@@ -4,7 +4,7 @@
 
 ``spec.json``: ``out`` (the .blab.json to write), ``folder`` (for the meshes), ``plugins`` (the plugin folder), ``tabs`` (id, name,
 provider_id, source, translation_mm), ``channels`` (name -> settings), ``component_channels``, ``component_parameters``, ``sources``
-(component -> prescribed-source parameters), ``preferences`` and ``box_air``. With ``box_air`` false the box is only its outside: the
+(component -> prescribed-source parameters), ``region_loss`` (region -> material), ``preferences`` and ``box_air``. With ``box_air`` false the box is only its outside: the
 cone moves as an ideal stiff piston and the port is shut, which is how HornFab models a woofer.
 
 Uses the same calls Boundary Lab's window makes when Generate is pressed. The answer is one JSON line. Standard library and blab only.
@@ -67,6 +67,8 @@ def main(spec: dict) -> dict:
     for c in system["components"]:
         c["parameters"] = {**(c.get("parameters") or {}), **(spec.get("component_parameters") or {}).get(c["id"], {})}
         c["parameters"] = (spec.get("sources") or {}).get(c["id"], c["parameters"])
+    for r in system["regions"]:
+        r["loss_model"] = (spec.get("region_loss") or {}).get(r["id"], r.get("loss_model") or {})
     if not spec.get("box_air", True):
         system = outside_only(system, spec["box"])
     compiled = PhysicalSystemCompiler().compile(physical_system_from_dict(system), symmetry_mode=project.symmetry)

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 from PySide6.QtCore import QCoreApplication, Qt, QTimer, QUrl
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtGui import QDesktopServices, QFileOpenEvent
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QPushButton, QScrollArea, QSlider,
                                QTabWidget, QVBoxLayout, QWidget)
 
@@ -33,6 +33,7 @@ class Line(QLabel):
 
 def _text(size=0, bold=False):
     label = Line("")
+    label.hide()
     label.setWordWrap(True)
     font = label.font()
     font.setPointSize(font.pointSize() + size)
@@ -74,6 +75,7 @@ class Editor:
         self.widget = QTabWidget(parent)
         page = QScrollArea()
         page.setWidgetResizable(True)
+        page.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)       # beside a beam map this pane is narrow: text wraps, nothing is cut off
         inner = QWidget()
         col = QVBoxLayout(inner)
         page.setWidget(inner)
@@ -99,14 +101,18 @@ class Editor:
         self.locked = _text()
         self.range = _text()
         self.grid = QGridLayout()
+        self.grid.setColumnStretch(0, 2)
+        self.grid.setColumnStretch(1, 3)
         self.reset = QPushButton("Back to the stored horn")
         self.reset.clicked.connect(self.restore)
-        self.whole = QCheckBox("Whole horn. Tick before adding a box or another horn. Slower to solve")
+        self.whole, hint = QCheckBox("Solve the whole horn"), _text()
+        hint.setText("Tick this before adding a box or another horn. It takes longer to solve.")
         self.whole.toggled.connect(lambda on: self.put({**self.source, "whole": on}))
         box.addWidget(self.locked)
         box.addLayout(self.grid)
         box.addWidget(self.reset)
         box.addWidget(self.whole)
+        box.addWidget(hint)
         self.shape.hide()
         col.addWidget(self.shape)
         col.addWidget(self.range)
@@ -141,7 +147,8 @@ class Editor:
                 self.grid.takeAt(0).widget().deleteLater()
             self.rows = {}
             for i, spec in enumerate(self.source["sliders"]):
-                slider, value, label = QSlider(Qt.Horizontal), QLabel(""), QLabel(spec["label"])
+                slider, value, label = QSlider(Qt.Horizontal), QLabel(""), _text()
+                label.setText(spec["label"])
                 slider.setRange(0, STEPS)
                 slider.setAccessibleName(spec["label"])
                 value.setMinimumWidth(value.fontMetrics().horizontalAdvance("0000.0 mm"))
@@ -225,12 +232,13 @@ class Editor:
         self.fetch({**row["ask"], **({"goal": goal} if goal else {})}, f"Getting {row['title'].removeprefix('★ ')}")
 
     def open_file(self, row):
-        """A file with its results opens in a window of its own: a plugin can't open one in this window, and this one may hold work."""
-        got = shared.read(self.folder / "install.json", {}) or {}
-        if not got.get("command") or not os.path.isfile(row["open"]):
-            return self.horns.note.setText("That file is no longer there. Press Refresh.")
-        shared.open_window(got, row["open"])
-        self.horns.note.setText(f"Opening {row['title']} in a new window.")
+        """Open a file with its results in this window, with Qt's own "open this document" event. Boundary Lab takes it the way it
+        takes a file opened from the desktop, and asks about unsaved work itself. If it doesn't, a new window opens."""
+        if self.busy or not os.path.isfile(row["open"]):
+            return self.horns.note.setText("Boundary Lab is busy. Try again when it is done." if self.busy else "That file is no longer there. Press Refresh.")
+        self.horns.note.setText(f"Opening {row['title']}")
+        if not QCoreApplication.sendEvent(QCoreApplication.instance(), QFileOpenEvent(row["open"])):
+            shared.open_window(shared.read(self.folder / "install.json", {}) or {}, row["open"])
 
     def change_goal(self, _index):
         if self.source.get("family") and self.goal.currentData() != ((self.source.get("goal") or {}).get("id") or ""):
@@ -274,6 +282,11 @@ class Editor:
         self.source = json.loads(json.dumps(source))
         self._sliders()
         self._refresh()
+        known = self.source.get("solved")
+        if known and self.shown is None and not self.edited():      # opened from last night's list: its solve is in the file
+            self.score.setText(f"{known['score']:.2f}")
+            self.judged.setText(f"<b>For the goal:</b> {known['goal']} (scoring version {known['version']})")
+            self.detail.setText("Solved overnight by HornFab. Move a slider and press Solve to try a change." if self.rows else "Solved overnight by HornFab.")
 
     def put(self, source, draw=True):
         snap = self.host.update_source(source, expected_revision=self.host.snapshot().revision)
@@ -330,6 +343,7 @@ class Editor:
             self.notes.setText("")
             self.detail.setText("Press Solve. The score appears here and in the HornFab app.")
             self.shown = None
+            self.source.pop("solved", None)
             self.put({**rec, "stored_knobs": rec.get("stored_knobs") or rec["knobs"], "whole": bool(self.source.get("whole"))})
         elif self.source.get("draw_on_open"):
             self.put({**{k: v for k, v in self.source.items() if k != "draw_on_open"}, "stored_knobs": self.source["knobs"]})
