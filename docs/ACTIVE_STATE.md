@@ -1,5 +1,13 @@
 # ACTIVE_STATE — current pointer
 
+## 2026-12-25 01:30 ET - Lane A check-in: no change
+
+- GPU free (lock absent; 1062 MiB / 30 % residual, no night), disk 124.8 GB; `main` clean after the
+  GUI merge `c4175579` (the 19:30 check-in landed as `0d562d36`).
+- B's `g_k`/`spk12l` still absent (thirteenth cycle); Lane A **0 GPU-h**. The HF audit + balloon
+  falsifier remain the last deliverables; only distance/far-field convergence is left.
+- A.9 unchanged; 24 h §7.1 unmet. [check-in 01:30](evidence/campaign_rev6_2026-12-12/queue/CHECKIN_2026-12-25_0130.md).
+
 ## 2026-12-24 06:45 ET - GUI refresh in progress
 
 - Branch `claude/sweet-franklin-zp7v30`. Done: Explorer; menu, search box, density; Runs and run page; horn page and compare; throat-load
