@@ -1,0 +1,421 @@
+"""The HornFab panel in Boundary Lab's Generator pane.
+
+A horn sent from the HornFab app appears here with its named sliders. Every finished solve, Boundary Lab's own Solve button
+included, goes back to HornFab and its score shows here. Uses only Boundary Lab's public plugin calls.
+"""
+import hashlib
+import json
+import os
+import socket
+import time
+from importlib import metadata
+from pathlib import Path
+
+import numpy as np
+from PySide6.QtCore import QCoreApplication, Qt, QTimer, QUrl
+from PySide6.QtGui import QDesktopServices
+from PySide6.QtWidgets import (QCheckBox, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QPushButton, QScrollArea, QSlider, QVBoxLayout,
+                               QWidget)
+
+from . import courier, shared
+
+STEPS = 1000
+
+
+def _text(size=0, bold=False):
+    label = QLabel("")
+    label.setWordWrap(True)
+    font = label.font()
+    font.setPointSize(font.pointSize() + size)
+    font.setBold(bold)
+    label.setFont(font)
+    return label
+
+
+class Editor:
+    def __init__(self, parent, host):
+        self.host, self.source, self.rows, self.busy, self.began = host, {}, {}, False, 0.0
+        self.pending = None      # a horn from the app, waiting for Boundary Lab to be free
+        self.accepted = None     # the recipe of the horn Boundary Lab now holds
+        self.shown = None        # the sliders of the horn whose score is on screen
+        self.last_run, self.futures, self.beat, self.drawing = None, [], 0.0, False
+        self._build_ui(parent)
+        try:
+            self.settings, problem = shared.settings(), ""
+        except ValueError as exc:
+            self.settings, problem = None, str(exc)
+        self.folder = shared.shared_folder(self.settings) if self.settings else None
+        self.status.setText(problem)
+        self.settle = QTimer(self.widget)
+        self.settle.setSingleShot(True)
+        self.settle.setInterval(400)
+        self.settle.timeout.connect(self.slid)
+        self.timer = QTimer(self.widget)
+        self.timer.timeout.connect(self.tick)
+        if self.settings:
+            self.timer.start(250)
+            QCoreApplication.instance().aboutToQuit.connect(self.dispose)
+        host.services.subscribe(self.event)
+
+    # ------------------------------------------------------------------ what it looks like
+
+    def _build_ui(self, parent):
+        self.widget = QScrollArea(parent)
+        self.widget.setWidgetResizable(True)
+        inner = QWidget()
+        col = QVBoxLayout(inner)
+        self.widget.setWidget(inner)
+        top = QHBoxLayout()
+        title = _text(4, True)
+        title.setText("HornFab")
+        self.app = QPushButton("Open the HornFab app")
+        self.app.clicked.connect(self.open_app)
+        top.addWidget(title, 1)
+        top.addWidget(self.app)
+        col.addLayout(top)
+        self.name = _text()
+        self.name.setText("No horn yet. In the HornFab app, open a horn and press Open in Boundary Lab.")
+        self.gpu = _text()
+        col.addWidget(self.name)
+        col.addWidget(self.gpu)
+        self.shape = QGroupBox("Shape")
+        box = QVBoxLayout(self.shape)
+        self.locked = _text()
+        self.range = _text()
+        self.grid = QGridLayout()
+        self.reset = QPushButton("Back to the stored horn")
+        self.reset.clicked.connect(self.restore)
+        self.whole = QCheckBox("Whole horn. Tick before adding a box or another horn. Slower to solve")
+        self.whole.toggled.connect(lambda on: self.put({**self.source, "whole": on}))
+        box.addWidget(self.locked)
+        box.addLayout(self.grid)
+        box.addWidget(self.reset)
+        box.addWidget(self.whole)
+        self.shape.hide()
+        col.addWidget(self.shape)
+        col.addWidget(self.range)
+        scored = QGroupBox("HornFab score, lower is better")
+        box = QVBoxLayout(scored)
+        self.score, self.against, self.detail, self.notes = _text(14, True), _text(), _text(), _text()
+        self.score.setText("–")
+        self.detail.setText("Press Solve. The score appears here and in the HornFab app.")
+        for w in (self.score, self.against, self.detail, self.notes):
+            box.addWidget(w)
+        col.addWidget(scored)
+        self.status = _text()
+        self.again = QPushButton("Try again")
+        self.again.clicked.connect(courier.retry)
+        self.again.hide()
+        col.addWidget(self.status)
+        col.addWidget(self.again)
+        col.addStretch(1)
+
+    def _sliders(self):
+        wanted = [s["key"] for s in self.source.get("sliders") or []]
+        if wanted != list(self.rows):
+            while self.grid.count():
+                self.grid.takeAt(0).widget().deleteLater()
+            self.rows = {}
+            for i, spec in enumerate(self.source["sliders"]):
+                slider, value, label = QSlider(Qt.Horizontal), QLabel(""), QLabel(spec["label"])
+                slider.setRange(0, STEPS)
+                slider.setAccessibleName(spec["label"])
+                value.setMinimumWidth(value.fontMetrics().horizontalAdvance("0000.0 mm"))
+                slider.valueChanged.connect(lambda n, key=spec["key"]: self.moved(key, n))
+                slider.sliderReleased.connect(self.settle.start)
+                for j, w in enumerate((label, slider, value)):
+                    self.grid.addWidget(w, i, j)
+                self.rows[spec["key"]] = (slider, value, spec)
+        for key, (slider, _value, spec) in self.rows.items():
+            slider.blockSignals(True)
+            slider.setValue(round(STEPS * (float(self.source["knobs"][key]) - spec["lo"]) / (spec["hi"] - spec["lo"])))
+            slider.blockSignals(False)
+            self._show(key)
+
+    def _show(self, key):
+        _slider, value, spec = self.rows[key]
+        x, unit = float(self.source["knobs"][key]), spec["unit"]
+        number = f"{x:.1f}" if unit in ("mm", "°") else f"{x:.0f}" if abs(x) >= 100 else f"{x:.3g}"
+        value.setText(number + ("°" if unit == "°" else f" {unit}" if unit else ""))
+
+    def _refresh(self):
+        horn, edited = self.source.get("horn") or {}, self.edited()
+        if horn:
+            score = "" if horn.get("score") is None else f", scored {horn['score']:.2f} there"
+            self.name.setText(f"<b>{horn['type']}</b><br>Horn {horn['design']} from {horn['name']}{score}"
+                              + ("<br><b>Changed here</b>, not solved yet" if edited and not self._is_shown() else ""))
+        self.shape.setVisible(bool(horn))
+        self.locked.setText(self.source.get("locked") or "")
+        self.locked.setVisible(bool(self.source.get("locked")))
+        self.whole.blockSignals(True)
+        self.whole.setChecked(bool(self.source.get("whole")))
+        self.whole.blockSignals(False)
+        self.whole.setEnabled(not self.busy)
+        self.reset.setVisible(bool(self.rows))
+        self.reset.setEnabled(edited and not self.busy)
+        for slider, _v, _s in self.rows.values():
+            slider.setEnabled(not self.busy)
+
+    def edited(self):
+        return bool(self.rows) and self.source.get("knobs") != self.source.get("stored_knobs", self.source.get("knobs"))
+
+    def _is_shown(self):
+        return self.shown == self.source.get("knobs")
+
+    # ------------------------------------------------------------------ horn in
+
+    def apply_source(self, source, revision):
+        self.source = json.loads(json.dumps(source))
+        self._sliders()
+        self._refresh()
+
+    def put(self, source, draw=True):
+        snap = self.host.update_source(source, expected_revision=self.host.snapshot().revision)
+        self.apply_source(snap.source, snap.revision)
+        if draw:
+            self.drawing = True
+            self.status.setText("Drawing the horn")
+            self.host.generate(expected_revision=snap.revision)
+
+    def moved(self, key, n):
+        spec = self.rows[key][2]
+        self.source["knobs"][key] = round(spec["lo"] + (spec["hi"] - spec["lo"]) * n / STEPS, 6)
+        self._show(key)
+        if not self.rows[key][0].isSliderDown():         # keys and wheel: wait for a pause, then draw once
+            self.settle.start()
+
+    def slid(self):
+        if self.busy or any(s.isSliderDown() for s, _v, _p in self.rows.values()):
+            self.settle.start()
+        elif self.source.get("knobs") != self.host.snapshot().source.get("knobs"):
+            self.put(self.source)
+
+    def restore(self):
+        self.put({**self.source, "knobs": self.source["stored_knobs"]})
+
+    def tick(self):
+        now = time.time()
+        if now - self.beat > 1.0:
+            self.beat = now
+            shared.write(self.folder / "panel.json", {"pid": os.getpid(), "protocol": shared.PROTOCOL})
+            since = shared.gpu_in_use(self.settings["runs"])
+            self.gpu.setText("" if since is None else f"<b>HornFab is using the graphics card</b> (since {since}). A solve now "
+                             "slows both down. Better to wait, or stop that run first.")
+            self.futures.append((self.host.services.context(), self.compare_range))
+        for future, then in [x for x in self.futures if x[0].done()]:
+            self.futures.remove((future, then))
+            then(future)
+        if self.pending is None:
+            self._collect()
+        if self.busy:
+            return
+        if self.host.document_id in shared.draw_again:
+            shared.draw_again.discard(self.host.document_id)
+            self.put(self.source)
+        elif self.pending is not None:
+            rec, self.pending = self.pending, None
+            self.score.setText("–")
+            self.against.setText("")
+            self.notes.setText("")
+            self.detail.setText("Press Solve. The score appears here and in the HornFab app.")
+            self.shown = None
+            self.put({**rec, "stored_knobs": rec["knobs"], "whole": bool(self.source.get("whole"))})
+        elif self.source.get("draw_on_open"):
+            self.put({**{k: v for k, v in self.source.items() if k != "draw_on_open"}, "stored_knobs": self.source["knobs"]})
+        self._deliver()
+
+    def compare_range(self, future):
+        """A plugin can't set Boundary Lab's frequencies, so say what to set when they differ from the horn's own run."""
+        try:
+            now = future.result()
+        except Exception:  # noqa: BLE001 - only a hint is lost
+            return
+        want = self.source.get("solve") or {}
+        ours = (want.get("min_hz"), want.get("max_hz"), want.get("count"))
+        same = not want or (round(now.freq_min_hz), round(now.freq_max_hz), now.freq_count) == ours
+        self.range.setText("" if same else f"<b>Set the frequencies first:</b> {ours[0]} to {ours[1]} Hz, {ours[2]} points, "
+                           "is what this horn's run used. With other ones the scores are not the same test.")
+
+    def _collect(self):
+        """The newest horn wins; older ones that were never picked up are cleared with it. The HornFab tab in front goes first."""
+        found = sorted((self.folder / "to_bl").glob("[0-9]*.json"))
+        if found and (self.widget.isVisible() or time.time() - int(found[-1].stem) / 1e9 > 1.5):
+            rec = shared.read(found[-1])
+            for p in found:
+                p.unlink(missing_ok=True)
+            if rec and rec.get("protocol") == shared.PROTOCOL:
+                self.pending = rec
+            else:
+                self.status.setText("The HornFab app is a different version from this plugin. Run the plugin installer again, "
+                                    "then restart Boundary Lab.")
+
+    # ------------------------------------------------------------------ solve back
+
+    def event(self, e):
+        if e.kind == "geometry_accepted" and self.host.document_id in shared.draw_again:
+            return                                       # only the step in between; tick draws the horn next
+        if e.kind == "geometry_accepted":
+            # Boundary Lab never accepts a mesh whose recipe changed meanwhile, so this is the horn it will solve.
+            self.accepted = self.host.snapshot().source
+            self.drawing = False
+            self.status.setText("Ready to solve")
+
+    def set_operation_state(self, state):                # called for every build and solve, whoever started it
+        was, self.busy = self.busy, state.active
+        if self.busy and not was:
+            self.began = time.time()
+        self._refresh()
+        if was and not self.busy:
+            if self.drawing and self.host.document_id not in shared.draw_again:
+                self.status.setText("The horn was not drawn. Boundary Lab still holds the one before it.")
+            self.drawing = False
+            QTimer.singleShot(150, lambda: self.futures.append((self.host.services.current_result(), self.finished)))
+
+    def finished(self, future):
+        try:
+            r = future.result()
+        except Exception:  # noqa: BLE001 - after a build there is no result to read, and that is all this means
+            return
+        source = self.accepted or self.host.snapshot().source
+        if r.run_id == self.last_run or not r.complete or not source.get("family") or not self.settings:
+            return
+        self.last_run = r.run_id
+        try:
+            packed = self._pack(r, source)
+        except Exception as exc:  # noqa: BLE001 - the solve stays in Boundary Lab; say what stopped it going further
+            self.status.setText(f"This solve could not be sent to HornFab: {exc}")
+            return
+        if packed:
+            courier.pack(self.folder, *packed)
+            self.status.setText("Scoring in HornFab")
+
+    def _pack(self, r, source):
+        me = self.host.document_id + "/"
+        ours = next((i for i, x in enumerate(r.excitation_ids) if str(x).startswith(me)), None)
+        if ours is None:                                 # another design was solved without this horn in it
+            return None
+        mesh, region, others = _mesh_of(r.compiled_system, me)
+        air = next(x for x in r.compiled_system.regions if x.id == region)
+        d = r.domains
+        p = lambda name: np.asarray(r.quantities["acoustic:pressure:" + name].values)[:, ours, :]  # noqa: E731
+        arrays = {"f": np.asarray(r.frequencies_hz)}
+        for k, name in (("h", "horizontal"), ("v", "vertical")):
+            at = d[f"observation:{name}-polar"].coordinates
+            arrays |= {k: p(f"{name}-polar"), k + "_angles": at["angle_deg"], k + "_points": at["points_m"]}
+        if "acoustic:pressure:sphere" in r.quantities:
+            arrays |= {"sphere": p("sphere"), "sphere_points": d["observation:sphere"].coordinates["points_m"]}
+        parts = d.get("components:radiators")
+        col = None if parts is None else next((i for i, x in enumerate(parts.coordinates["component_id"]) if str(x) == me + "source"), None)
+        if col is not None and "acoustic:radiation-impedance" in r.quantities:
+            arrays |= {"impedance": np.asarray(r.quantities["acoustic:radiation-impedance"].values)[:, col],
+                       "throat_area_m2": np.asarray(parts.coordinates["effective_area_m2"])[col]}
+        engine = (r.provenance.engine_runs[0].get("engine") or {}) if r.provenance.engine_runs else {}
+        meta = {"protocol": shared.PROTOCOL, "bl_run": r.run_id, "document": self.host.document_id, "recipe": shared.recipe(source),
+                **mesh, "alone": len(r.excitation_ids) == 1 and not others and len(r.compiled_system.regions) == 1,
+                "air": [float(air.density_kg_per_m3), float(air.sound_speed_m_per_s)],
+                "symmetry": str(r.provenance.solver_options.get("symmetry") or "off"),
+                "distance_m": float(np.linalg.norm(arrays["h_points"][0])), "seconds": round(time.time() - self.began, 1),
+                "engine": {"backend": r.provenance.backend_id, "name": engine.get("name"), "version": engine.get("version")},
+                "app": _boundary_lab(), "solved_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        return meta, arrays
+
+    def _deliver(self):
+        got = courier.step(self.folder)
+        if got:
+            meta, answer = got
+            self.again.setVisible(bool(answer.get("kept")))
+            if answer.get("ok"):
+                self.shown = (meta.get("recipe") or {}).get("knobs")
+                self._answer(answer)
+            else:
+                self.status.setText(answer["message"])
+
+    def _answer(self, a):
+        self.score.setText("No score" if a["score"] is None else f"{a['score']:.2f}")
+        there = (a["parent"].get("same_points") if a["fair"] else None) or a["parent"].get("score")
+        if a["score"] is None or there is None:
+            self.against.setText("")
+        elif a["fair"]:
+            gap = a["score"] - there
+            self.against.setText(f"Stored horn: {there:.2f}. " + ("Same score." if abs(gap) < 0.005 else
+                                 f"This one is {abs(gap):.2f} {'better' if gap < 0 else 'worse'}."))
+        else:
+            self.against.setText(f"Stored horn: {there:.2f}, but don't rank the two. See below.")
+        said = [a["refused"].removeprefix("No score. ")] if a.get("refused") else []
+        if a.get("width_deg"):
+            (w, h), want, di = a["width_deg"], a["want_deg"], a["di_db"]
+            deg = lambda x: "not measured" if x is None else f"{x:.0f}°"  # noqa: E731
+            said.append(f"Width {deg(w)} (goal {deg(want[0])}), height {deg(h)} (goal {deg(want[1])})"
+                        + ("" if di is None else f", DI {di:.1f} dB"))
+        self.detail.setText("<br>".join(said))
+        self.notes.setText("<br>".join(a["notes"]))
+        self.status.setText(f"Saved in HornFab as horn {a['design']}" + (", your changed version" if a["edited"] else ""))
+        self._refresh()
+
+    # ------------------------------------------------------------------ the browser app
+
+    def open_app(self):
+        try:
+            s = shared.settings()
+        except ValueError as exc:
+            self.status.setText(str(exc))
+            return
+        app = shared.read(shared.shared_folder(s) / "app.json", {}) or {}
+        if app.get("port") and _listening(app["port"]):
+            horn = self.source.get("horn") or {}
+            where = f"#/run/{horn['run']}" if horn else ""
+            QDesktopServices.openUrl(QUrl(f"http://127.0.0.1:{app['port']}/{where}"))
+            return
+        port = next(p for p in range(8766, 8790) if not _listening(p))      # 8765 is also Boundary Lab's own server port
+        shared.run(["-m", "hornlab_search.cli", "gui", "--port", str(port), "--runs-dir", s["runs"]], shared.shared_folder(s) / "app.log")
+        self.status.setText("Starting the HornFab app. It opens in your browser in a few seconds.")
+
+    def dispose(self):
+        if self.timer.isActive():
+            (self.folder / "panel.json").unlink(missing_ok=True)      # so the app knows at once that nobody is here
+        self.timer.stop()
+        self.settle.stop()
+
+
+def _mesh_of(system, me):
+    """(our mesh as it was solved, its air region, whether other meshes share that air).
+
+    Boundary Lab joins several meshes into one and records what went in. A single mesh is solved as the file itself.
+    """
+    place = lambda scale, offset: {"scale": float(scale), "offset_m": [float(x) for x in offset]}  # noqa: E731
+    for entry in system.metadata.get("exterior_preparation") or []:
+        for s in entry["sources"]:
+            if str(s["id"]).startswith(me):
+                return ({"mesh_sha256": s["sha256"], **place(s["scale_to_m"], s["translation_m"])}, entry["region_id"],
+                        len(entry["sources"]) > 1)
+    mesh = next(m for m in system.meshes if str(m.id).startswith(me))
+    region = next(x for x in system.regions if mesh.id in x.mesh_ids)
+    # Every drawing goes to its own new folder and is never written again, so this file is the one that was solved.
+    return ({"mesh_sha256": hashlib.sha256(Path(mesh.file).read_bytes()).hexdigest(), **place(mesh.scale_to_m, mesh.translation_m)},
+            region.id, len(region.mesh_ids) > 1)
+
+
+def _listening(port):
+    with socket.socket() as s:
+        s.settimeout(0.2)
+        return s.connect_ex(("127.0.0.1", int(port))) == 0
+
+
+def _boundary_lab():
+    """Version, and the exact commit when this is a source checkout, because the version alone is not an identity."""
+    try:
+        version = metadata.version("boundary-lab")
+    except metadata.PackageNotFoundError:
+        version = None
+    import blab
+    git, commit = Path(blab.__file__).resolve().parents[2] / ".git", None
+    try:
+        head = (git / "HEAD").read_text(encoding="utf-8").strip()
+        commit = head if not head.startswith("ref:") else (git / head[5:]).read_text(encoding="utf-8").strip()
+    except OSError:
+        pass
+    return {"name": "Boundary Lab", "version": version, "commit": commit}
+
+
+def create_editor(parent, host):
+    return Editor(parent, host)

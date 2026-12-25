@@ -3,7 +3,7 @@
 For orchestrator agents. Written 2026-12-25, reordered the same day around one path: **Boundary Lab is the main window, HornFab is its extension**
 ([01_THE_PATH.md](01_THE_PATH.md)). Package numbers changed with it.
 
-**Nothing here is authorised to start** until the owner gives the go-ahead in the [packet README](README.md). Background:
+**WP1 was authorised and built on 2026-12-25.** Nothing else is authorised to start. Background:
 [architecture and contracts](03_ARCHITECTURE_AND_CONTRACTS.md). `E` numbers are tests in the
 [evidence folder](../../evidence/boundary_lab_integration_2026-12-25/README.md).
 
@@ -36,7 +36,7 @@ The top row is the path. The dotted row is engine work the owner never sees. It 
 
 | WP | What the owner gets | Size | GPU | Needs |
 |---|---|---|---|---|
-| **1 The link** | One horn goes over, gets solved there, comes back scored and filed | S to M | No | The go-ahead |
+| **1 The link** | One horn goes over, gets solved there, comes back scored and filed | **Built** | No | Windows gate |
 | **2 The panel** | Library, goals, every horn type and short searches inside their window | M | Interactive | WP1, and JW Sound's answer |
 | **3 Whole speakers** | Horn, box, woofer and crossover in one file | M | Yes | WP2 |
 | **4 Nights feed it** | The best horns of a night waiting in the panel, plots already drawn | S to M | No extra | WP1. Better after WP3 |
@@ -61,28 +61,11 @@ The top row is the path. The dotted row is engine work the owner never sees. It 
 
 ## WP1. The link
 
-Everything in this package ran as a rough test on 2026-12-25 ([E14](../../evidence/boundary_lab_integration_2026-12-25/README.md)). The job is to build it
-properly.
-
-| Piece | Where | Test rig to learn from |
-|---|---|---|
-| The link contract, written first: four calls, field list, version number, size limit (section 4 of the contracts doc) | `docs/guides/BOUNDARY_LAB_LINK.md` | [link_service.py](../../evidence/boundary_lab_integration_2026-12-25/probes/link/link_service.py) |
-| **Horn out.** One function turns a stored design into the recipe the panel needs, with named sliders | new `hornlab_search/system/boundarylab/link.py` | `item()` in the same file |
-| **Solve in.** Turn a Boundary Lab horn solve into a HornFab `Response`, score it with the existing code, file it as a normal result with engine name, version and commit | same module, `hornlab_search/dataset/` | `score()` in the same file |
-| **Open in Boundary Lab** on the horn page and the run page, plus the four calls | `hornlab_search/gui/server.py`, `hornlab_search/gui/static/` | same |
-| The plugin: panel, backend, mesh worker | new `integrations/boundary_lab/hornfab/` | [plugin/](../../evidence/boundary_lab_integration_2026-12-25/probes/link/plugin) |
-| The dialect table (section 5 of the contracts doc) as one module with golden tests | new `hornlab_search/system/boundarylab/dialect.py`, `tests/` | same |
-| One rule for sphere samples, so scores from both apps can share a ranking | owner-approved scoring note. Numbers in E14 | [link_compare.py](../../evidence/boundary_lab_integration_2026-12-25/probes/link/link_compare.py) |
-
-Details that are easy to get wrong:
-
-- The panel must start HornFab when it isn't running, on a port other than 8765.
-- The panel checks `runs/.gpu.lock` before a solve and says so when a night is running.
-- A solve that can't be delivered stays in the panel until HornFab is back. Never drop it.
-- Refusals in plain words, as in E7.
+**Built 2026-12-25.** Contract, install steps and limits: [BOUNDARY_LAB_LINK.md](../../guides/BOUNDARY_LAB_LINK.md). Evidence: [E18 to E24](../../evidence/boundary_lab_integration_2026-12-25/README.md).
+Two things changed from the plan: a shared folder instead of four HTTP calls, and no scoring note, because the sphere is rebuilt on HornFab's own points.
 
 **Gate, on the owner's Windows PC:** three archived horns of different types and one edited horn make the full trip. Beams within 0.05 dB with
-the same air density, score within 0.01 once the sphere rule is set. The mesh the panel builds has the same sha256 as the archived one. Close and
+the same air density, score within 0.01. The mesh the panel builds has the same sha256 as the archived one. Close and
 reopen the project: the panel still knows the horn. Close HornFab: the panel says so and nothing is lost.
 **Stop if** any conversion needs a fudge factor.
 
@@ -227,9 +210,9 @@ Once a month: fetch Boundary Lab, run the E1, E7 and E11 to E16 checks on the ne
 ## First hour for the next orchestrator
 
 - [ ] Read this packet's [README](README.md) and sections 1 to 6 of the [contracts](03_ARCHITECTURE_AND_CONTRACTS.md)
-- [ ] Check that the owner gave the go-ahead for WP1. Not given: stop and ask
+- [ ] WP1 is built. Check that its Windows gate has passed, and that the owner gave a go-ahead for the next package. Not given: stop and ask
 - [ ] Fetch Boundary Lab and note how far `main` has moved past `5033c9d`
 - [ ] Check open pull requests [#90](https://github.com/JWSound/boundary-lab/pull/90), [#95](https://github.com/JWSound/boundary-lab/pull/95) and
       [#96](https://github.com/JWSound/boundary-lab/pull/96)
 - [ ] Record yourself as parent integrator in `docs/ACTIVE_STATE.md`
-- [ ] Write the link contract, then start WP1. Start WP5 alongside if decision 3 is yes and no night is running
+- [ ] Read the [link contract](../../guides/BOUNDARY_LAB_LINK.md). WP5 can start alongside if decision 3 is yes and no night is running

@@ -1,7 +1,7 @@
 # HornFab on today's Boundary Lab: what ran and what came out (2026-12-25)
 
 Evidence for the [integration packet](../../handoffs/boundary_lab_integration_2026-12-25/README.md).
-**Nothing in `hornlab_search/`, the installed packages or the archive was changed.** Every run used throwaway copies in a cloud container.
+E1 to E17 used test rigs and changed nothing in `hornlab_search/`. **E18 to E24 test the finished link.** Every run used throwaway copies in a cloud container.
 
 **What it shows**
 
@@ -351,6 +351,107 @@ Fatal Python error: Segmentation fault
 
 Cause unknown. This machine draws everything in software, so Windows may differ. **Design decision until then:** the browser app stays in the normal
 browser, which is what E14 used.
+
+## E18 to E24. The finished link
+
+From here on the code is the product itself, not a test rig: `hornlab_search/system/boundarylab/link.py`, `hornlab_search/gui/` and
+`integrations/boundary_lab/`. The installer put the panel into an unmodified copy of Boundary Lab `5033c9d`. A real HornFab server and the real
+Boundary Lab window ran, and a small robot pressed Boundary Lab's own buttons and the panel's sliders. Same machine as above, CPU only. The stored horns were solved first
+by HornFab's own engine with a coarser mesh (4 elements per wavelength), so they finish here. The scores say nothing about which horn is good.
+[Log of the whole run](logs/26_link_final_run.log).
+
+### E18. Three horn types, there and back
+
+| Horn | Kind | HornFab's score | Back from Boundary Lab | Largest beam difference | Sphere |
+|---|---|---|---|---|---|
+| `8443a5763be5` | OSSE, quarter model, scoring v1 | 22.5462 | 22.5466 | 0.0005 dB | 0.0008 dB |
+| `2a72b2c868bf` | Salmon rows with mouth ripple, half model, scoring v3 | 37.1218 | 37.1217 | 0.0005 dB | 0.0022 dB |
+| `ffef21b39989` | Sculpted R-OSSE from the December campaign, quarter model, scoring v11 | 1.6977 | 1.68, not the same test | not compared | not compared |
+
+[measured] Differences are over everything within 20 dB of the loudest point. Phase within 0.01 degrees, throat load within 0.002 percent. The mesh Boundary Lab solved
+has the same sha256 as the archived one in all three. [Comparison](logs/29_there_and_back_compared.log).
+
+The third horn's run uses 24 frequencies that no evenly spaced list lands on. Boundary Lab can only solve evenly spaced ones, so the panel says "don't rank the two". A
+**change** to that horn is then compared with the same horn solved there, which is the same test:
+
+```text
+ 418.6s    status: Saved in HornFab as horn eee865626139, your changed version
+ 418.6s    score: 1.92
+ 418.6s    against: Stored horn: 1.68. This one is 0.23 worse.
+ 418.6s    detail: Width 93° (goal 80°), height 89° (goal 50°), DI 9.9 dB
+ 418.6s    notes: Both horns were solved here at the same 24 frequencies, so they can be compared.
+```
+
+![The button and what came back, in HornFab's own app](images/link_button_and_results.png)
+
+### E19. A changed horn, with the HornFab app closed
+
+```text
+ 390.9s    status: Saved in HornFab as horn f4082489299b, your changed version
+ 390.9s    score: 14.28
+ 390.9s    against: Stored horn: 22.55. This one is 8.27 better.
+ 390.9s    detail: Width 74° (goal 75°), height 67° (goal 45°), DI 11.8 dB
+```
+
+[measured] A slider moved in the panel, HornFab's browser app was stopped, then Solve. The score still came, and the run was in HornFab's list when the app started again.
+
+![A changed horn in Boundary Lab, scored](images/link_changed_horn_scored.png)
+
+### E20. Save, close, open again
+
+[measured] A saved Boundary Lab project with the changed horn opened with that horn in the panel, and a new solve was filed as the same changed horn, `f4082489299b`.
+[Log](logs/27_reopened_and_scoring_killed.log).
+
+**Bug found and fixed on the first try:** that solve had a lower top frequency, HornFab sized its mesh from it, and refused the solve as "not the same horn". The
+filed run now keeps the element size.
+
+### E21. Scoring killed half way, a night running, the app button
+
+[measured] In the same run HornFab's process was killed while it scored:
+
+```text
+  27.2s    status: Scoring in HornFab
+  27.5s    status: HornFab stopped while scoring. The solve is safe. 
+```
+
+The files stayed on disk. The next start of Boundary Lab filed them by itself, score 13.62 at 3 frequencies. [Same log](logs/27_reopened_and_scoring_killed.log).
+
+[measured] With HornFab's GPU lock held, the panel warns that the graphics card is busy. The warning goes when the lock does. The night was a stand-in: a lock file and a live process.
+[Log](logs/30_night_warning_and_symmetry_bug.log).
+
+[measured] **Open the HornFab app** starts the app when it is closed. When it runs, the button opens this horn's run page. [Log](logs/31_app_button_and_box.log).
+
+### E22. A quarter horn, then a half horn, in one window
+
+Boundary Lab checks a new mesh against the symmetry the project still has, before it takes the plugin's new one. A half horn after a quarter horn is refused ([log](logs/30_night_warning_and_symmetry_bug.log)).
+The plugin now goes through Off by itself, with a tiny piece that fits both. [measured] It works in both directions tried: quarter to half, and half to whole.
+
+### E23. Beside their ported box
+
+![A horn beside their ported box](images/link_horn_beside_box.png)
+
+[measured] A whole horn and their ported box, one project, 2,916 points on the surfaces and 1,826 in the box air (their status bar, above), 3 frequencies, solved together. Horn and woofer have their own channels. Width, height and
+DI came back. **No score:** that scoring version needs the throat load, and Boundary Lab doesn't give it in this kind of solve. The horn was left in front of the
+box, not placed on it, so the numbers only prove the plumbing. [Log](logs/31_app_button_and_box.log).
+
+**Two bugs found and fixed here:** all air in a coupled solve must have the same density, so the horn now takes Boundary Lab's own 1.21 and HornFab
+converts. And their box needs symmetry Off, so the panel got a **Whole horn** tick box.
+
+### E24. Older versions
+
+| Version | Result |
+|---|---|
+| 0.5.0 (`15f9a89`, the checkout HornFab's speaker tools are pinned to) | Can't be started with a project in it. The installer refuses and changes nothing |
+| 0.5.1 (release of 2026-11-21, BEAT Engine 0.9.0) | Works, but solves the whole horn: 6,796 surface points ([their status bar](images/link_release_051.png)) instead of the 1,777 in the stored quarter mesh. One horn, 3 frequencies, solved and scored. [Log](logs/28_release_051.log) |
+| `5033c9d` (2026-12-23) | Works, quarter and half horns included |
+
+### Test suite
+
+[measured] The full offline suite (`-m "not slow and not gpu and not crosscheck and not native"`) on this container: 8,808 passed, 199 skipped, 96 failed, 29 errors. Some of those were
+from this change: the new page script broke the tests that load `app.js`. After the fix every failing file ran again next to an untouched copy of the branch, and both fail on
+the same tests. What is left belongs to this container, for example `4.675518308979258 == 4.6755183089792665`.
+
+**Still not shown by any of this:** Windows, a GPU, a packaged Boundary Lab, a microphone.
 
 ## Run it again (reconstructed command lines)
 

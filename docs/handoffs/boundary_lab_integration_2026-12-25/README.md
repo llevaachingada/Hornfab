@@ -1,6 +1,7 @@
 # HornFab and Boundary Lab: review and plan (2026-12-25)
 
-**Status: RESEARCH DONE, NOTHING BUILT, WAITING ON THE OWNER'S GO-AHEAD.** Docs and evidence only. No product code changed.
+**Status: STEP 1, THE LINK, IS BUILT (2026-12-25). Waiting for its test on the owner's Windows PC.** Steps 2 to 4 are not started.
+[How to install and use it](../../guides/BOUNDARY_LAB_LINK.md).
 
 **Owner direction, 2026-12-25:** Boundary Lab is the base software and the main window. HornFab extends it. The browser app may stay.
 
@@ -17,6 +18,7 @@ On a small Linux machine without a GPU, 2026-12-25 (UTC). Details and logs: [evi
 | Solved with their button, back to HornFab with a score | Works, and so does an edit made there (E14) |
 | Our horn and their ported box in one project, saved and reopened | Works, both tabs live (E15) |
 | A solve HornFab already had, opened there with its plots drawn | Works for one horn (E16) |
+| **The finished link:** three horn types and one changed horn, there and back | Same mesh, score within 0.001, beams within 0.001 dB (E18) |
 | 11 horn types, our engine against theirs | Identical to four decimals of a dB (E1) |
 | The browser app inside their window | **Crashed here.** It stays in the normal browser (E17) |
 
@@ -26,7 +28,7 @@ On a small Linux machine without a GPU, 2026-12-25 (UTC). Details and logs: [evi
 
 | # | Decision | Recommended | Needed |
 |---|---|---|---|
-| 1 | Go ahead and build the link (WP1) | Yes | **Now** |
+| 1 | Go ahead and build the link (WP1) | **Answered: yes, and built** | Done |
 | 2 | Send the message to JW Sound (questions in 01, draft on your private page) | Yes | Before WP2 |
 | 3 | One GPU test of their engine on the 4060, capped at one hour, when no night is running. If it passes, our engine copy is frozen, not deleted | Yes | Any time |
 | 4 | The thin plugin may be GPL-3.0-or-later | Yes | Before it is shared |
@@ -42,5 +44,5 @@ On a small Linux machine without a GPU, 2026-12-25 (UTC). Details and logs: [evi
 
 ## For the next orchestrator
 
-Start with the "First hour" list at the end of [04_WORK_PACKAGES.md](04_WORK_PACKAGES.md). If decision 1 is not answered, stop and ask the owner.
+WP1 is built. Next is its Windows gate in [04_WORK_PACKAGES.md](04_WORK_PACKAGES.md), then ask the owner before starting WP2.
 Parent integrator for this packet: the cloud session on branch `claude/happy-mccarthy-hhbfgp`. For the work itself: the session the owner starts.

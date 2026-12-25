@@ -7,6 +7,7 @@ import { init3d, mirrorMesh } from "./view3d.js";
 import { diTabsHtml, mountDI, cancelDI, missingExplorerGeneration } from "./explorer_di.js";
 import { HOME_WINDOW, beamDomain, beamLegendHtml, beamSvg, holdHtml, holdPlaneHtml, holdText, wireBeamHover } from "./beam.js";
 import { drawImprove, drawOverview, headHtml, historyHtml as hornHistoryHtml, hornLabel, hornModel, improveHtml, overviewHtml } from "./horn_page.js";
+import { blButtonHtml, blLineHtml } from "./boundary_lab.js";
 import { compareHtml, drawCompare } from "./horn_compare.js";
 import { TRAY_MAX, compareHref, trayAdd, trayButtonHtml, trayHas, trayRemove } from "./tray.js";
 import { loadParamCatalog } from "./paramtips.js";
@@ -1265,6 +1266,7 @@ async function viewHorn(root, q) {
   const page = body => {
     show(`${headHtml(m, {gen: q.get("gen") || ""})}
       <div class="run-toolbar">${diTabsHtml(tab)}<div class="run-actions">${hornActionsHtml(o, L, withGen({horn: o.key}))}</div></div>
+      ${L.run_id ? blLineHtml(L.run_id, o.design_hash) : ""}
       ${tab === "improve" ? "" : `<div id="hp-action" aria-live="polite"></div>`}<div class="stack" id="di-panel-${tab}" role="tabpanel" aria-labelledby="di-tab-${tab}">${body}</div>`);
     if (L.run_id) wireFavoriteStar(host.querySelector("[data-fav]"), L.run_id, hash, {picked: m.run?.run?.best_hash !== hash});
     wireNext(host, o, L, q);
@@ -1314,7 +1316,8 @@ async function viewCompareHorns(root, q) {
 function hornActionsHtml(o, L, pair) {
   return `${o.tier !== "verify" && L.run_id ? `<button type="button" class="btn-sm" id="hp-verify" title="This horn was only screened: a quick, coarser solve. Verifying re-solves the same shape at higher fidelity">Verify…</button>` : ""}
     <a class="btn btn-sm" href="#/hw/quick?${esc(pair)}" title="Beam match, crossover and bass with a real woofer">Try with a woofer →</a>
-    ${L.run_id ? `<a class="btn btn-sm" href="#/hw/new?design=${encodeURIComponent(o.design_hash)}&run=${encodeURIComponent(L.run_id)}" title="Use this exact horn in a system draft; its identity is checked again there">Use in system →</a>` : ""}`;
+    ${L.run_id ? `<a class="btn btn-sm" href="#/hw/new?design=${encodeURIComponent(o.design_hash)}&run=${encodeURIComponent(L.run_id)}" title="Use this exact horn in a system draft; its identity is checked again there">Use in system →</a>
+    ${blButtonHtml(L.run_id, o.design_hash)}` : ""}`;
 }
 
 

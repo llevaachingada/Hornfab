@@ -1,0 +1,98 @@
+# The Boundary Lab link
+
+Open a HornFab horn in Boundary Lab, change it, solve it there, and get HornFab's score back. Boundary Lab is the window you
+work in. HornFab is the panel inside it and the app in the browser.
+
+- First built 2026-12-25. Plan and evidence: `docs/handoffs/boundary_lab_integration_2026-12-25/`.
+- Code: `hornlab_search/system/boundarylab/link.py` and `dialect.py`, `hornlab_search/gui/boundary_lab.py`,
+  `hornlab_search/gui/static/boundary_lab.js`, `integrations/boundary_lab/`.
+- Tests: `tests/system/test_boundarylab_link.py`, `tests/boundary_lab.mjs`.
+
+## Set it up, once
+
+You need Boundary Lab 0.5.1 or newer. **Don't update the 0.5.0 folder the speaker tools use.** Install a newer copy next to it.
+
+1. Close Boundary Lab.
+2. In the HornFab folder: `.venv\Scripts\python.exe integrations\boundary_lab\install.py`
+   If it can't find Boundary Lab: add `--boundary-lab "C:\path\to\boundary-lab"`.
+3. Start Boundary Lab. **Edit > Generator Plugins**, tick **HornFab**, OK.
+
+Run step 2 again after HornFab or Boundary Lab moves, and after a HornFab update that changes `integrations/`. To take it
+out, delete `geometry_providers/hornfab` in the Boundary Lab folder.
+
+## Use it
+
+| Step | Where | What happens |
+|---|---|---|
+| **Open in Boundary Lab** | HornFab app, run page or horn page | Boundary Lab opens with that horn and its run's own settings. If the panel is already open, the horn goes to it |
+| Move a slider | HornFab panel | HornFab redraws the horn |
+| **Solve** | Boundary Lab's own button | A normal Boundary Lab solve |
+| Read the score | Panel, and the line under the button in the app | The solve is filed as a normal HornFab run |
+
+**To put the horn on a box:** tick **Whole horn** in the panel first, then add Boundary Lab's Vented Enclosure with the **+** tab. Their
+box needs the whole horn. The horn already has its own channel, called `horn`, so it can get its own crossover.
+
+**Open the HornFab app**, in the panel, starts the browser app if it isn't running. It then keeps running in the background after Boundary
+Lab closes.
+
+## What the messages mean
+
+| Message | Why | Do this |
+|---|---|---|
+| Set the frequencies first | A plugin can't set Boundary Lab's range. A horn sent to an already open window meets the old one | Type in the range and count it shows |
+| Close but not the same test | The run used frequencies an evenly spaced list can't land on. Most current campaign runs do | Solve the stored horn there once. After that, your changes are compared with that solve |
+| The sphere samples are too coarse | The balloon setting is too wide for this horn's size and top frequency | Edit, Preferences, set the balloon to the degrees it names |
+| Solved with other parts in the project | A box or another horn was in the same solve | Nothing wrong. It is an in-place result, not a horn-alone one |
+| The horn in the panel is not the one that was solved | A slider moved, or Symmetry was changed after the horn was drawn | Press Generate, then Solve |
+| HornFab stopped while scoring. The solve is safe | HornFab broke or was closed half way | Press Try again. It also goes again by itself when Boundary Lab next opens |
+| HornFab is using the graphics card | A search or a night is running | Wait, or stop that run |
+
+## The contract, for agents
+
+**One shared folder, `runs/.boundary_lab/`. No port, no HTTP, no import in either direction.** The leading dot keeps it out
+of every run list. The plugin starts HornFab's Python for anything that needs HornFab.
+
+| Path | Written by | Read by | What |
+|---|---|---|---|
+| `install.json` | installer | app | How to start Boundary Lab |
+| `app.json` | app | panel | The app's port, for "Open the HornFab app" |
+| `panel.json` | panel, every second, removed on closing | app | Older than 5 s means closed |
+| `to_bl/<ns>.json` | app | panel | A recipe. The newest wins, all are removed |
+| `projects/<design>.blab.json` | app | Boundary Lab | A starter project, project schema 10 |
+| `from_bl/<run>.json` + `.npz` | panel | `link file` | A finished solve. Stays until it is filed. Refused ones move to `from_bl/refused/` |
+| `results.ndjson` | `link file` | app | One line for every solve that was filed |
+
+Commands, run with HornFab's Python from the repo root. The answer is a file, never the console:
+
+| Command | In | Out |
+|---|---|---|
+| `python -m hornlab_search.system.boundarylab.link mesh <folder>` | `recipe.json` | `full.msh`, `reduced.msh`, `built.json` |
+| `python -m hornlab_search.system.boundarylab.link file <solve.json>` | the solve | `<solve>.answer.json` |
+
+Exit 2 with `{"ok": false, "message": ...}` is a refusal meant for the person at the screen. Anything else that is not 0 is a
+bug, and the solve stays in the folder.
+
+Rules that must hold:
+
+1. **No second scorer.** A delivered solve goes through `search.evaluate`, with the solve standing where the solver would.
+2. **No score without the same mesh.** HornFab rebuilds the horn and compares sha256 with the mesh that was solved. A quarter or half
+   mesh only counts when it was solved with its own symmetry, the whole mesh only with symmetry Off.
+3. **Conversions live only in `dialect.py`.** Sign, drive, air density and throat load are exact. A different sound speed is
+   refused. The sphere is rebuilt from spherical harmonics and its error is measured on the two arcs, which the fit never
+   sees. The air is left at Boundary Lab's own 1.21, because a box in the project must match it. Above `SPHERE_TOL` the result says so. No fudge factors.
+4. **`fair` is true only for the same test:** the horn alone, centred, same distance, all scored frequencies, throat load
+   present, sphere error inside the limit. Only then are two scores compared. When the run's own frequencies can't be had, the
+   comparison is with the stored horn solved in Boundary Lab at the same points, distance and engine, or there is none.
+5. **Filed runs are ordinary runs**, `backend: boundary_lab`, with a `boundary_lab` block in `run.json` and
+   `designs/<hash>/boundary_lab.json`. They are not written to the training dataset, because another engine build made them.
+6. **`PROTOCOL` changes on both sides together.** A mismatch is refused and says to run the installer again.
+7. The plugin uses Boundary Lab's public plugin calls only, and Boundary Lab's own files are never changed.
+
+## What it can't do yet
+
+- Horns fed by several drivers, or solved on several meshes, are refused.
+- A run scored as a whole speaker (`speaker_v1`) gets the horn's own score, with a note.
+- Boundary Lab older than 0.5.1 is refused by the installer: it can't be started with a horn in it. Leave the pinned 0.5.0
+  checkout alone (`bl_results.BL_SOURCE_PINS`) and install a newer copy next to it.
+- Boundary Lab release 0.5.1 solves the whole horn instead of a quarter, so more slowly. The change came on 2026-12-07.
+- Not yet run on Windows, on a graphics card, or against a microphone.

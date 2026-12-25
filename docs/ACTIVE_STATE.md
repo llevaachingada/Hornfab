@@ -1,11 +1,10 @@
 # ACTIVE_STATE — current pointer
 
-## 2026-12-25 00:10 ET - Boundary Lab is the main window, waiting for the go-ahead
+## 2026-12-25 01:32 ET - Boundary Lab link built, waiting for its Windows test
 
 - **Owner direction, 2026-12-25:** Boundary Lab is the base software and main window. HornFab extends it. The browser app may stay.
-- One path, no fork: a HornFab plugin in their window, our app in the background. [Packet](handoffs/boundary_lab_integration_2026-12-25/README.md). A rough version ran end to end.
-- **No integration code until the owner says go on WP1 (the link).** Then start with the "First hour" list in
-  [the work packages](handoffs/boundary_lab_integration_2026-12-25/04_WORK_PACKAGES.md). Untested: GPU, Windows, microphone.
+- WP1, the link, is built and ran end to end on Linux without a GPU. [Install, use, contract](guides/BOUNDARY_LAB_LINK.md).
+- **Next:** the owner's Windows gate in [the work packages](handoffs/boundary_lab_integration_2026-12-25/04_WORK_PACKAGES.md). WP2 (the bigger panel) needs a new go-ahead.
 
 ## 2026-12-24 06:45 ET - GUI refresh in progress
 

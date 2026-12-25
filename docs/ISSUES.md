@@ -1,5 +1,19 @@
 # ISSUES
 
+## 2026-12-25 01:32 ET - Boundary Lab link built: what is left
+
+- OPEN, OWNER: run WP1's gate on the Windows PC. [Steps](guides/BOUNDARY_LAB_LINK.md). Also open, not blocking: message to JW Sound (before WP2), one GPU test on the 4060,
+  GPL-3.0-or-later for the plugin (before it is shared).
+- ANSWERED: go-ahead for WP1. RESOLVED: one sphere rule (rebuilt on our points, E18) and the mesh hash check (same sha256, E18).
+- OPEN: Boundary Lab only takes evenly spaced frequencies, and most campaign runs use extra ones. Their scores are labelled "not the same test"; a change
+  is compared with the stored horn solved there. Worth asking upstream: let a plugin set the exact list.
+- OPEN, upstream: a plugin's new mesh is checked against the project's old symmetry before the plugin's new one is applied. We go through Off (E22).
+- OPEN: the pinned Boundary Lab 0.5.0 checkout can't be used with the link, and must not be updated (`bl_results.BL_SOURCE_PINS`). A newer copy goes next to it.
+- OPEN: horns with several drivers or several meshes are refused by the link. `speaker_v1` runs get the horn's own score.
+- OPEN, cosmetic: some slider names in `param-catalog.v1.json` read oddly out of context ("Half-angle in this config", "Termination enabled here").
+- OPEN, older than this change: `test_gui_horn_page.py::test_a_horn_only_the_live_index_holds_can_be_prepared_and_a_pin_still_means_that_generation` can fail on a busy machine. The app's
+  `explorer-warm` thread (`gui/server.py`) sets `_live_view` after the test did. Seen once, 4 clean repeats, not changed.
+
 ## 2026-12-25 00:10 ET - Boundary Lab link test findings
 
 - OPEN, OWNER: go-ahead for WP1, the link. Also open, not blocking: message to JW Sound, one GPU test on the 4060, GPL for the thin plugin.

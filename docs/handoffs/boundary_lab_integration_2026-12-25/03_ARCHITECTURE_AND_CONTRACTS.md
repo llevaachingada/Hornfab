@@ -76,40 +76,33 @@ A sixth door, MCP automation of the open window, is a proposal ([#90](https://gi
 
 **Pin by commit, not by version.** Boundary Lab has called itself 0.5.1 since 21 November while `main` kept moving.
 
-## 4. The link (new, to be written in WP1)
+## 4. The link (built in WP1)
 
-HornFab's browser server gains four calls. The test rig ran them on the real, unchanged app ([E14](../../evidence/boundary_lab_integration_2026-12-25/README.md)).
+**The contract is [docs/guides/BOUNDARY_LAB_LINK.md](../../guides/BOUNDARY_LAB_LINK.md).** What was built is simpler than the four HTTP calls planned here
+on 2026-12-25: both programs share one folder, `runs/.boundary_lab/`, and the panel runs HornFab's own Python. So HornFab's app doesn't have to be
+open, no port can clash, and a solve waits on disk if anything stops.
 
-| Call | Who calls | Carries | Answers |
-|---|---|---|---|
-| `POST /api/bl/send` | The button on the horn page | Run and design | ok |
-| `GET /api/bl/outbox?after=N` | The panel, four times a second | | Horns waiting: family, parameters, run settings, identity, and the sliders with plain names, units and limits. About 4 KB |
-| `POST /api/bl/result` | The panel, after every finished solve | Which horn, which run, engine, Boundary Lab run id, and one compressed array file: frequencies, angles, H, V and sphere pressures, sphere directions. 73 KB for 12 frequencies | Score, widths, DI, the horn's id, whether it was edited |
-| `GET /api/bl/state` | The browser page | | Is Boundary Lab open, and what came back |
-
-The server already refuses foreign `Host` and `Origin` headers (`hornlab_search/gui/server.py`), so these calls inherit that. Still to add: a
-protocol version, a size limit for this one route (the normal limit is 64 KB), a queue on the panel side for when HornFab is closed, and filing into
-the normal archive instead of a side folder.
+The browser app has two calls of its own, `POST /api/boundary-lab/send` and `GET /api/boundary-lab`.
 
 **What happens to one horn**
 
 ```mermaid
 sequenceDiagram
   participant O as Owner
-  participant H as HornFab server
+  participant H as HornFab app
+  participant F as Shared folder
   participant P as HornFab panel
   participant B as Boundary Lab
   O->>H: Open in Boundary Lab
-  P->>H: anything waiting?
-  H-->>P: recipe
+  H->>F: recipe (or a starter project, and start Boundary Lab)
+  P->>F: anything new?
   P->>B: update source, generate
-  B->>P: build this recipe
-  P-->>B: mesh from HornFab's mesher
-  B-->>P: geometry accepted, remember this recipe
+  B-->>P: horn accepted, mesh from HornFab's mesher
   O->>B: Solve
   B-->>P: finished
-  P->>H: solve plus recipe
-  H-->>P: score, horn id
+  P->>F: solve plus recipe
+  P->>H: score it (HornFab's Python, no window needed)
+  H-->>P: score, horn id, filed as a run
 ```
 
 ## 5. Dialect table

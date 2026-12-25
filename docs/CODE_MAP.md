@@ -1,10 +1,13 @@
 # Code map
 
-## Boundary Lab integration packet (2026-12-25; docs only, no code change)
+## Boundary Lab link (2026-12-25)
 
-[Architecture and contracts](handoffs/boundary_lab_integration_2026-12-25/03_ARCHITECTURE_AND_CONTRACTS.md): process layout, the five ways in, the link, the unit and sign conversions, identity, where every
-`hornlab_search` package goes, traps. Existing seams it builds on: `types.Backend`, `solve/base.py`, `search/cma.py::search(backend=)`,
-`compare/`, `system/boundarylab/`. Test rigs, not product code: [probes](evidence/boundary_lab_integration_2026-12-25/probes).
+[Contract and use](guides/BOUNDARY_LAB_LINK.md). `system/boundarylab/link.py` (horn out: `recipe`, `starter_project`, `build`; solve in: `file_solve`; commands `mesh` and `file`),
+`system/boundarylab/dialect.py` (every unit and sign conversion, `sphere_fit`), `gui/boundary_lab.py` (`POST /api/boundary-lab/send`, `GET /api/boundary-lab`),
+`gui/static/boundary_lab.js` (button and result line, run and horn page), `integrations/boundary_lab/install.py` (puts the panel into Boundary Lab),
+`integrations/boundary_lab/hornfab/panel/` (`editor.py` the panel, `backend.py` the horn builder, `courier.py` carries solves, `shared.py`; runs in Boundary Lab's Python, never
+imports HornFab). Tests: `tests/system/test_boundarylab_link.py`, `tests/boundary_lab.mjs`.
+Plan and evidence: [architecture](handoffs/boundary_lab_integration_2026-12-25/03_ARCHITECTURE_AND_CONTRACTS.md), [test rigs, not product code](evidence/boundary_lab_integration_2026-12-25/probes).
 
 ## QD GUI integration handoff packet (2026-12-22; docs only, no code change)
 

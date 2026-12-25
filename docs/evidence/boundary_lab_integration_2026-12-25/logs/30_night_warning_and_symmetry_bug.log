@@ -1,0 +1,13 @@
+# An earlier build, before the symmetry fix. The night is a stand-in: a GPU lock file held by a live process.
+  79.9s saved True
+  82.6s    gpu: <b>HornFab is using the graphics card</b> (since 2026-12-25 01:10). A solve now slows both down. Better to wait, or stop that run first.
+  83.8s    name: <b>salmon rows + even-lobe mouth ripple (12 lobes</b><br>Horn 2a72b2c868bf from salmon_rip
+  83.8s    status: Drawing the horn
+  83.8s    score: –
+  83.8s    against: 
+  83.8s    detail: Press Solve. The score appears here and in the HornFab app.
+  83.8s    busy: True
+  88.0s DIALOG ErrorDialog Geometry generation failed 
+  88.0s    busy: False
+ 117.1s    gpu: 
+ 187.3s DO {'op': 'close'}

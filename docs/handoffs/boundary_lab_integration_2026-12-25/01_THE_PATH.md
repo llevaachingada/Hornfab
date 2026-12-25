@@ -42,7 +42,8 @@ That is their real window. The box tab is theirs, the horn tab is yours, and it 
 | Send your best crossover along with the speaker | It lands in their Channels, ready to fine-tune | Not built |
 | Wake up after a night run | The best horns are waiting in the panel | Not built |
 
-"Ran" means a rough test on a small Linux machine, not something you can install.
+The first three rows are now a finished feature you can install ([guide](../../guides/BOUNDARY_LAB_LINK.md)). "Ran" on the others means a rough test. Everything
+so far ran on a small Linux machine.
 
 ## Who does what
 
@@ -62,7 +63,7 @@ Each step is useful on its own. You can stop after any of them.
 
 | Step | What you get | Size |
 |---|---|---|
-| **1. The link** | One horn goes over, gets solved there, comes back scored and saved. Installed on your PC | Small to medium. The rough version exists |
+| **1. The link** | One horn goes over, gets solved there, comes back scored and saved. Installed on your PC | **Built.** Windows test next |
 | **2. The panel** | Pick horns, goals and all horn types inside their window. Short searches. Old solves open with plots drawn | Medium |
 | **3. Whole speakers** | Horn, box, woofer and crossover go over as one file | Medium |
 | **4. Nights feed it** | The best results of a night waiting in the panel | Small to medium |
@@ -77,7 +78,7 @@ don't wait for this.
 | Nothing was tested on Windows, on your RTX 4060, or against a microphone | Step 1 ends with you clicking the button on your PC |
 | Two windows: their app and your browser. Putting the browser app inside their window crashed here (E17) | Step 2 puts the horn list in the panel, so you rarely need the browser. Retry the other way once on Windows |
 | One solve at a time, with their window open | Nights stay in HornFab |
-| The same horn scored 7.92 at home and 7.81 back from theirs. Same beams, but the two apps sample the sphere differently (E14) | One shared rule before both scores go in one ranking |
+| The two apps sample the sphere differently, which moved scores by up to 0.1 (E14) | **Solved.** The sphere is rebuilt on our own points, scores now match (E18). No scoring change |
 | Their window took about 90 seconds where HornFab took about 18 for the same horn, on a CPU | Their slow CPU setting. Your GPU is a different story, untested |
 | A plugin can't set the frequency list or sphere sampling (E8) | We ship a starter project with both set, and ask JW Sound |
 | Their plugin rules are young and may change | Lock to one version of Boundary Lab, check monthly |

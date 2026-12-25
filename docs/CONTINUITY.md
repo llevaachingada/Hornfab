@@ -1,5 +1,21 @@
 # CONTINUITY
 
+## 2026-12-25 01:32 ET - Boundary Lab link built (WP1), Windows test next
+
+- Owner gave the go-ahead ("Continue until implemented"). **New:** an **Open in Boundary Lab** button on the run and horn pages, a HornFab panel inside
+  Boundary Lab, and the score coming back by itself. [How to install and use it, and the contract](guides/BOUNDARY_LAB_LINK.md).
+- Simpler than planned: the two programs share one folder, `runs/.boundary_lab/`. No port, no HTTP between them, no import either way. A solve waits on
+  disk until it is filed, so nothing is lost if either program closes.
+- **No scoring, solver, dataset or launch change.** A delivered solve goes through the normal `evaluate`, with the solve in the solver's place, and is
+  refused unless its mesh has the same sha256 as the horn HornFab rebuilds.
+- The sphere question from E14 is solved without a scoring change: their sphere samples are rebuilt on our own 512 points, error measured each time.
+- **Tested in the real Boundary Lab window** (`5033c9d`, CPU, Linux; [E18 to E24](evidence/boundary_lab_integration_2026-12-25/README.md)): three horn types and one changed horn there and back,
+  save and reopen, HornFab closed, scoring killed half way, a stand-in night running, horn beside their ported box, release 0.5.1.
+- **Tests:** the full offline suite on this container gave 8,808 passed, 199 skipped, 96 failed, 29 errors. Every failing file was run again next to an untouched copy of the branch, after one
+  fix of mine (the new page script broke the tests that load `app.js`): the failures are now identical, so they belong to this container. 32 new link tests pass.
+- **Not tested:** Windows, any GPU, a microphone. WP1's gate is the Windows run. WP2 is not started and needs the owner's go-ahead.
+- Parent integrator: the cloud session on `claude/happy-mccarthy-hhbfgp`.
+
 ## 2026-12-25 00:10 ET - Boundary Lab: one path, their window is the base (docs and evidence only)
 
 - Owner found the five options hard to follow and gave a direction: Boundary Lab stays the base software and main interface, HornFab extends it, our
